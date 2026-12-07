@@ -4,6 +4,18 @@ import type { Page } from 'playwright';
 // Every focus change in the keyboard construction uses native Tab, never focus(), click(), or DOM writes.
 export async function fragmentTab(page: Page, selector: string, backwards = false) {
   const target = page.locator(selector);
+  await target.waitFor({ state: 'attached' });
+  const group = await target.evaluate((node) => {
+    const owner = node.closest<HTMLDetailsElement>('.inspector-group');
+    return owner && !owner.open && node !== owner.querySelector(':scope > summary') ? owner.id : '';
+  });
+  if (group) {
+    await fragmentTab(page, '#' + group + ' > summary', backwards);
+    await page.keyboard.press('Enter');
+    await page.locator('#' + group + '[open]').waitFor({ state: 'attached' });
+    await target.waitFor({ state: 'visible' });
+    backwards = false;
+  }
   const visited: string[] = [];
   // Each catalogue tile contributes several native focus stops. Bound by the actual DOM, not a fixed 300.
   const limit = await page.locator('button, a[href], input, select, textarea, summary, [tabindex]').count();

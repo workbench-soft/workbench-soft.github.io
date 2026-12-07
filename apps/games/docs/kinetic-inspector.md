@@ -115,7 +115,10 @@ visible. If a first endpoint was already armed, **Choose destination on
 mechanism** preserves the original source and port. Ready destinations have
 a green check mark. A diamond means an exact port must be selected through
 the compatible destination picker. The native picker remains available for
-keyboard and precise connections. The connection rail's Cancel action
+keyboard and precise connections. After reloading a workshop, Connections
+starts collapsed. Tab to its heading and press Enter (or tap the heading)
+to reveal the controls; the browser acceptance exercises this native
+sequence without setting accordion state or focus programmatically. The connection rail's Cancel action
 returns to ordinary selection. Switching to the mechanism does not submit
 an edit; only choosing a valid destination does, using the existing
 authoritative connection checks.
