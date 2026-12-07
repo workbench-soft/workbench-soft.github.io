@@ -14,12 +14,12 @@ export function roomInfo(room: PaintRoom, member: MemberRecord, status = 200) {
       initialized: record.initialized,
       revision: record.revision,
       documentVersion: record.documentVersion ?? 1,
-      ...(record.documentVersion === 2 ? { epoch: record.epoch } : {}),
+      ...((record.documentVersion ?? 1) >= 2 ? { epoch: record.epoch } : {}),
     },
     { status },
   );
 }
-export function roomState(room: PaintRoom, member: MemberRecord): State {
+export function roomState(room: PaintRoom, member: MemberRecord): State | (Omit<State, 'documentVersion'> & { documentVersion: 3 }) {
   const record = room.required();
   return {
     v: 1,
@@ -29,7 +29,7 @@ export function roomState(room: PaintRoom, member: MemberRecord): State {
     member: publicMember(member),
     revision: record.revision,
     documentVersion: record.documentVersion ?? 1,
-    ...(record.documentVersion === 2 ? { epoch: record.epoch } : {}),
+    ...((record.documentVersion ?? 1) >= 2 ? { epoch: record.epoch } : {}),
     update: base64(Y.encodeStateAsUpdate(room.doc)),
     durable: true,
     participants: room.peers.roster(),
