@@ -63,7 +63,14 @@ export function createV3CoordinatorActive(context: ActiveV3Context) {
     },
     state(): Partial<SharedRoomState> {
       if (!active)
-        return { mode: 'local', role: undefined, projectName: undefined, documentVersion: undefined, epoch: undefined, canReconnect: false };
+        return {
+          mode: 'local',
+          role: undefined,
+          projectName: undefined,
+          documentVersion: undefined,
+          epoch: undefined,
+          canReconnect: false,
+        };
       const status = active.transport?.status();
       return {
         mode: 'shared',
