@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'preact/hooks';
+import { useCallback, useEffect, useRef, useState } from 'preact/hooks';
 import {
   guestProfileClient,
   type GuestProfile,
@@ -9,6 +9,10 @@ import {
 
 export function useGuestProfile(onProfile: (profile?: GuestProfile) => void, client?: GuestProfileClient) {
   const api = useRef(client ?? guestProfileClient()).current;
+  const onProfileRef = useRef(onProfile);
+  useEffect(() => {
+    onProfileRef.current = onProfile;
+  }, [onProfile]);
   const [status, setStatus] = useState<GuestProfileStatus>();
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('Checking profile availability…');
@@ -17,43 +21,46 @@ export function useGuestProfile(onProfile: (profile?: GuestProfile) => void, cli
   const running = useRef(false);
   const pending = useRef(false);
   const profile = status?.kind === 'active' ? status.profile : undefined;
-  const read = async () => {
+  const read = useCallback(async () => {
     const next = await api.read();
     if (!active.current) return;
     setStatus(next);
     const current = next.kind === 'active' ? next.profile : undefined;
-    onProfile(current);
+    onProfileRef.current(current);
     setTransfer((previous) => (current && previous?.code.startsWith(current.profileId + '.') ? previous : undefined));
-  };
-  const run = async (work: () => Promise<string | void>, refresh = true) => {
-    if (!active.current || running.current) return;
-    running.current = true;
-    setBusy(true);
-    try {
-      const result = await work();
-      if (refresh) await read();
-      if (active.current) setMessage(result ?? '');
-    } catch (error) {
-      if (!active.current) return;
-      setStatus(undefined);
-      setTransfer(undefined);
-      onProfile(undefined);
-      setMessage(error instanceof Error ? error.message : 'Profile unavailable. Try again.');
-    } finally {
-      running.current = false;
-      if (active.current) {
-        setBusy(false);
-        if (pending.current) {
-          pending.current = false;
-          void run(read, false);
+  }, [api]);
+  const run = useCallback(
+    async function execute(work: () => Promise<string | void>, refresh = true) {
+      if (!active.current || running.current) return;
+      running.current = true;
+      setBusy(true);
+      try {
+        const result = await work();
+        if (refresh) await read();
+        if (active.current) setMessage(result ?? '');
+      } catch (error) {
+        if (!active.current) return;
+        setStatus(undefined);
+        setTransfer(undefined);
+        onProfileRef.current(undefined);
+        setMessage(error instanceof Error ? error.message : 'Profile unavailable. Try again.');
+      } finally {
+        running.current = false;
+        if (active.current) {
+          setBusy(false);
+          if (pending.current) {
+            pending.current = false;
+            void execute(read, false);
+          }
         }
       }
-    }
-  };
-  const refresh = () => {
+    },
+    [read],
+  );
+  const refresh = useCallback(() => {
     if (running.current) pending.current = true;
     else void run(read, false);
-  };
+  }, [read, run]);
   useEffect(() => {
     active.current = true;
     const visible = () => {
@@ -70,14 +77,14 @@ export function useGuestProfile(onProfile: (profile?: GuestProfile) => void, cli
       window.removeEventListener('online', visible);
       document.removeEventListener('visibilitychange', visible);
     };
-  }, []);
+  }, [refresh]);
   useEffect(() => {
     if (status?.kind !== 'active') return;
     const timer = setInterval(() => {
       if (document.visibilityState !== 'hidden' && navigator.onLine !== false) refresh();
     }, 30000);
     return () => clearInterval(timer);
-  }, [status?.kind]);
+  }, [status?.kind, refresh]);
   useEffect(() => {
     if (!transfer) return;
     const timer = setTimeout(() => setTransfer(undefined), Math.max(0, transfer.expiresAt - Date.now()));

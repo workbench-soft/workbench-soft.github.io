@@ -4,7 +4,7 @@ import { sameSite } from './origin.ts';
 import { routePrivateRoom } from './machine-private-router.ts';
 import { CAMPAIGN_HINT_PATH, campaignHintResponse } from './machine-campaign-hint.ts';
 import { PROFILE_PATH } from './machine-profile-credential.ts';
-import { routeProfile } from './machine-profile-router.ts';
+import { disabledProfileResponse, routeProfile } from './machine-profile-router.ts';
 
 export { RoomObject } from './room-object.ts';
 export { MachineRoom } from './machine-room.ts';
@@ -22,7 +22,7 @@ export default {
       (url.pathname.startsWith(PROFILE_PATH + '/') ||
         (url.pathname.startsWith('/games/ws/machine') && url.pathname.endsWith('/profile-link')))
     )
-      return new Response('Not found', { status: 404 });
+      return disabledProfileResponse(request);
     if (url.pathname.startsWith(PROFILE_PATH + '/')) return routeProfile(request, profileEnv.PROFILES);
     // The domain has no other site yet, so its root leads to the games.
     if (url.pathname === '/') return Response.redirect(`${url.origin}${BASE}/`, 302);

@@ -159,7 +159,9 @@ unrecoverable. Codes belong in request bodies, not links or backups.
 
 These are backend guest-profile identity endpoints, not signed-in accounts.
 The public route is disabled by default (`PROFILE_API_ENABLED=0`) until
-abuse controls and recovery acceptance are ready.
+abuse controls and recovery acceptance are ready. Same-origin availability reads
+return an explicit disabled state without accessing profile storage; writes and
+workshop links stay blocked while disabled.
 An explicit room-to-profile link requires both same-origin authenticated
 sessions. A room participant can link to only one profile; a conflicting
 link is refused. The room commits the earned-credit ledger and its delivery
