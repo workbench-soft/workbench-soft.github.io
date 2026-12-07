@@ -2,7 +2,7 @@ import type { en } from './en';
 
 export type Ui = typeof en;
 
-/** One project's text, in the order of src/data/projects.ts. A feature is [name, text]. */
+/** One project's text, in the order of src/data/projects.json. A feature is [name, text]. */
 export interface ProjectText {
   tagline: string;
   lede: string;

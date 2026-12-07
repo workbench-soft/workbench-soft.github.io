@@ -1,4 +1,4 @@
-// How one project is built, in one language. A file per project and language sits in ./<id>/<lang>.ts.
+// How one project is built, in one language. A typed loader per project and language sits in ./<id>/<lang>.ts; migrated data sits beside it in JSON.
 
 /** A technology or module, and the job it does in the project. */
 export interface Part {
@@ -6,7 +6,7 @@ export interface Part {
   role: string;
 }
 
-/** A project or outside service this one talks to. `to` is a project id from projects.ts, or a service name. */
+/** A project or outside service this one talks to. `to` is a project id from the project catalog, or a service name. */
 export interface Link {
   to: string;
   text: string;
@@ -51,6 +51,6 @@ export interface Arch {
   flow: string[];
   links: Link[];
   design: Design;
-  /** How each feature works, keyed by its English name in projects.ts, in every language. */
+  /** How each feature works, keyed by its English name in the project catalog, in every language. */
   features: Record<string, string>;
 }

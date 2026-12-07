@@ -595,3 +595,10 @@ The studio needed one public site for its apps and their installers.
 - **Links** the site link is <https://neurohop.workbench-soft.com>, the privacy link <https://neurohop.workbench-soft.com/privacy>. Android stays coming soon.
 - **Kept** `repo: 'neuroigry'` and the `neuroigry-v<version>` release tag, since the GitHub repo keeps its name.
 - **Changes** `src/data/projects.ts`, the 8 catalogs in `src/i18n/`, `src/data/architecture/neurohop/`, `src/assets/icons/neurohop.png`, `CHANGELOG.md`.
+
+## 2026-12-07 Declarative catalogs and historical feature reconciliation
+
+- **Content** migrate the English project catalog and eight translated catalogs to strict JSON, with typed loaders retaining the existing import interfaces. Static architecture data for Baristep, KeepPad, Memoire, Sky Altar and SongCatcher uses JSON with a small typed loader per language. Existing architecture records remain readable during migration.
+- **Validation** retain catalog keys, placeholders, feature order and architecture parity tests; the translated-feature loader checks each name/text pair has exactly two strings. JSON contains static data only; executable modules remain subject to the source-line rule.
+- **Coverage** document the Play edition and accessible guide controls of Baristep, KeepPad readability, Memoire recovery, Sky Altar first-use controls and the SongCatcher launcher widget in all nine languages, with implementation details in architecture. These entries describe the documented implementations, not independent native release verification.
+- **Audit** the workspace checker accepts the new project JSON and legacy TypeScript catalogs when inspecting historical revisions. No change to release gates.
