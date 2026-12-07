@@ -31,7 +31,11 @@ export async function verifyCompositionEditing(browser, url, axe) {
     await f.audit('Whole-composition adjustment dialog');
     const preview = f.dialog().getByRole('img', { name: 'Composition preview: Before / After' });
     await preview.waitFor();
-    await f.page.waitForFunction(() => document.querySelector('[aria-label="Composition preview: Before / After"]')?.getAttribute('aria-busy') === 'false');
+    await f.page.waitForFunction((expected) => {
+      const canvas = document.querySelector('[aria-label="Composition preview: Before / After"]');
+      return canvas?.getAttribute('aria-busy') === 'false' && canvas.width === 256 &&
+        [...canvas.getContext('2d').getImageData(120, 30, 1, 1).data].every((value, index) => value === expected[index]);
+    }, original);
     assert.deepEqual(await preview.evaluate((canvas) => [...canvas.getContext('2d').getImageData(120, 30, 1, 1).data]), original);
     await f.editExposure(0.5);
     const corrected = await f.pixel(120, 30);
