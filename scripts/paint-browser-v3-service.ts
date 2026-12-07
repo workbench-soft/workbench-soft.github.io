@@ -67,9 +67,16 @@ export async function browserV3Service(publish: (message: unknown) => void) {
     return Response.json(ack);
   };
   return {
-    credential, member, state, fetch, requests, doc,
+    credential,
+    member,
+    state,
+    fetch,
+    requests,
+    doc,
     pause() {
-      gate = new Promise<void>((resolve) => { release = resolve; });
+      gate = new Promise<void>((resolve) => {
+        release = resolve;
+      });
     },
     resume() {
       release?.();
