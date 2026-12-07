@@ -16,7 +16,12 @@ export async function transportGesture(page: Page, action: Action) {
   } else await page.locator('#' + action).click();
 }
 
-export async function recoverTransport(a: Page, watches: [RunWatch, RunWatch], faults: TransportFaults, action: Action) {
+export async function recoverTransport(
+  a: Page,
+  watches: [RunWatch, RunWatch],
+  faults: TransportFaults,
+  action: Action,
+) {
   const [owner, peer] = watches;
   const before = runView(peer);
   const revision = peer.current!.rev;
