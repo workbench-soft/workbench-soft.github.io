@@ -42,6 +42,9 @@ describe('Paint P25 Auto worker reply admission', () => {
     expect(admitAutoReply(work, null)).toBeNull();
     expect(admitAutoReply(work, { ...result, reasons: ['unknown'] })).toBeNull();
     expect(admitAutoReply(work, { ...result, reasons: ['exposure', 'exposure'] })).toBeNull();
+    expect(admitAutoReply(work, { ...result, reasons: [...result.reasons, 'shadow-detail'] })).toBeNull();
+    expect(admitAutoReply(work, { ...result, reasons: [...result.reasons, 'subtle-vibrance'] })).toBeNull();
+    expect(admitAutoReply(work, { ...result, reasons: ['already-balanced'] })).toBeNull();
     for (const modify of [
       (next: typeof result) => (next.proposed.values.shadows = 0),
       (next: typeof result) => (next.proposed.strength = 50),
