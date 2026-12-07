@@ -13,7 +13,11 @@ import type { StoredRoomAsset } from './room-storage-types';
 export async function captureRoomSourceV3(source: V3ShareSource, id: string, author: string) {
   const corrections = structuredClone(source.layers.map((layer) => layer.colorCorrection));
   const composition = structuredClone(source.compositionCorrection);
-  const captured = await captureRoomSourceV2(source, id, author);
+  const captured = await captureRoomSourceV2(
+    { width: source.width, height: source.height, layers: source.layers.map(({ colorCorrection: _correction, ...layer }) => layer) },
+    id,
+    author,
+  );
   const doc = new Y.Doc();
   try {
     Y.applyUpdate(doc, captured.document);
