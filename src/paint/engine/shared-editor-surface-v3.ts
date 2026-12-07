@@ -13,13 +13,16 @@ export function prepareSharedV3Surface<L extends { id: number; canvas: HTMLCanva
   objects?: SharedObjectSurfacePorts,
 ) {
   if (document.documentVersion !== 3) throw new TypeError('Expected a v3 shared surface.');
-  const compositionCorrection = document.compositionCorrection === undefined
-    ? undefined
-    : validateCompositionStack(document.compositionCorrection, document);
-  const corrections = new Map(document.layers.map((layer) => [
-    layer.id,
-    layer.colorCorrection === undefined ? undefined : validateCorrectionStack(layer.colorCorrection, document),
-  ]));
+  const compositionCorrection =
+    document.compositionCorrection === undefined
+      ? undefined
+      : validateCompositionStack(document.compositionCorrection, document);
+  const corrections = new Map(
+    document.layers.map((layer) => [
+      layer.id,
+      layer.colorCorrection === undefined ? undefined : validateCorrectionStack(layer.colorCorrection, document),
+    ]),
+  );
   const prepared = prepareSharedSurface({ ...document, documentVersion: 2 }, newLayer, blends, objects);
   return {
     ...prepared,
