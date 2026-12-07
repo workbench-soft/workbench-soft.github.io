@@ -5,9 +5,9 @@ import { retryDelay } from './reconnect-timer.ts';
 import { updateFeedback } from './feedback-ui.ts';
 import type { EditorState } from './state.ts';
 
-vi.mock('./feedback-ui.ts', () => ({ updateFeedback: vi.fn() }));
-vi.mock('./inspector.ts', () => ({ inspector: vi.fn() }));
-vi.mock('./outbox-ui.ts', () => ({ disconnectOutbox: vi.fn() }));
+vi.mock('./feedback-ui.ts', () => ({ updateFeedback: vi.fn<typeof updateFeedback>() }));
+vi.mock('./inspector.ts', () => ({ inspector: vi.fn<(state: EditorState) => void>() }));
+vi.mock('./outbox-ui.ts', () => ({ disconnectOutbox: vi.fn<(state: EditorState) => void>() }));
 
 const connect = vi.fn<() => Promise<void>>().mockResolvedValue(undefined);
 let state: EditorState;
@@ -20,7 +20,7 @@ beforeEach(() => {
   online = true;
   vi.spyOn(navigator, 'onLine', 'get').mockImplementation(() => online);
   vi.spyOn(document, 'visibilityState', 'get').mockReturnValue('visible');
-  state = { retry: 0, sound: { sync: vi.fn() } } as unknown as EditorState;
+  state = { retry: 0, sound: { sync: vi.fn<(running: boolean, connected: boolean) => void>() } } as unknown as EditorState;
   dispose = bindReconnectLifecycle(state, connect);
 });
 
