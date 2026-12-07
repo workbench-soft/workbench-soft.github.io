@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import * as Y from 'yjs';
 import { v2Document, v2Id, v2Layer, v2Member, v2Peer, v2PeerDocument } from './document-v2-fixture';
+import { documentV2Roots } from './document-v2-types';
 import { getDocumentV2Conditions } from './document-v2-context';
 import { readDocumentV2 } from './document-v2-read';
 import { initializeDocumentV3Corrections, transactDocumentV3Correction } from './document-v3-correction-command';
@@ -55,6 +56,19 @@ describe('Paint P25 version-three correction Yjs transactions', () => {
     before.destroy();
     after.destroy();
     cleared.destroy();
+  });
+
+  it('rejects viewer commands and mixed edits to the underlying raster document', () => {
+    const before = fresh();
+    const candidate = v2PeerDocument(before);
+    expect(() =>
+      transactDocumentV3Correction(candidate, { ...authority, role: 'viewer' }, request(), v2Id(10), 'local'),
+    ).toThrow('access denied');
+    transactDocumentV3Correction(candidate, authority, request(), v2Id(10), 'local');
+    candidate.getMap<Y.Map<unknown>>(documentV2Roots.layers).get(v2Layer)!.set('locked', true);
+    expect(() => validateDocumentV3CorrectionTransition(before, candidate, authority, 7)).toThrow('cannot mix');
+    before.destroy();
+    candidate.destroy();
   });
 
   it('refuses raw deletion, same-value rewrites and multiple changed correction targets', () => {
