@@ -12,8 +12,15 @@ export function createV3EditorCommands(options: {
 }): SharedEditorCommands {
   function capture() {
     const status = options.session().status();
-    if (options.role() === 'viewer' || status.phase !== 'ready' || status.busy || status.pending ||
-      status.revision === null || options.busy()) return null;
+    if (
+      options.role() === 'viewer' ||
+      status.phase !== 'ready' ||
+      status.busy ||
+      status.pending ||
+      status.revision === null ||
+      options.busy()
+    )
+      return null;
     return { epoch: options.epoch, revision: status.revision };
   }
   const move = (direction: 'undo' | 'redo') => {
@@ -28,7 +35,10 @@ export function createV3EditorCommands(options: {
       const status = options.session().status();
       if (localTools.has(tool) && options.role() !== 'viewer' && status.phase === 'ready' && !status.busy)
         return { allowed: true, reason: null };
-      return { allowed: false, reason: 'Only synchronized correction and local selection tools are available in this room.' };
+      return {
+        allowed: false,
+        reason: 'Only synchronized correction and local selection tools are available in this room.',
+      };
     },
     canUndo: () => !!capture() && options.session().status().canUndo,
     canRedo: () => !!capture() && options.session().status().canRedo,
