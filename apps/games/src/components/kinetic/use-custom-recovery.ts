@@ -6,7 +6,10 @@ import { withCustomAttempts } from '../../kinetic/custom-attempt-storage.ts';
 type RecoveryState = { kind: 'idle' | 'saving' | 'saved' | 'failed'; message: string };
 
 export function useCustomRecovery(challenge: PlayerChallenge) {
-  const [state, setState] = useState<RecoveryState>({ kind: 'idle', message: 'Edits are saved automatically on this device.' });
+  const [state, setState] = useState<RecoveryState>({
+    kind: 'idle',
+    message: 'Edits are saved automatically on this device.',
+  });
   const id = useRef<string | undefined>(undefined);
   const queue = useRef<Promise<void>>(Promise.resolve());
   const generation = useRef(0);
