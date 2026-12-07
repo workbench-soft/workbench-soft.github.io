@@ -25,7 +25,7 @@ export async function stageSharedCorrections(
   assertCurrent: () => void,
 ) {
   assertCurrent();
-  validateDocumentV2Header({ version: 1, ...size });
+  validateDocumentV2Header({ version: 1, width: size.width, height: size.height });
   if (target !== 'layer' && target !== 'composition') throw new TypeError('Invalid correction target.');
   const local = target === 'composition' ? validateCompositionStack(value, size) : validateLayerCorrection(value, size);
   const originals = Array.from(correctionRecords(local), (record) => validateCorrectionRecord(record, size));
