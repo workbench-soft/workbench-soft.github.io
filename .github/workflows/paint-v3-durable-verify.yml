@@ -1,0 +1,42 @@
+name: Paint v3 durable verification
+on:
+  push:
+    branches: [paint/p25-v3-durable-commits]
+permissions:
+  contents: read
+jobs:
+  worker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: apps/paint
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78
+        with:
+          working_directory: apps/paint
+      - run: mise x -- pnpm install --frozen-lockfile
+      - run: mise run check
+      - run: mise x -- pnpm build
+      - run: mise x -- pnpm exec wrangler deploy --dry-run --outdir dist/deploy
+  client:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: workbench-soft/ci/actions/setup@f1ac7108e19f1ccb1fa73caa538583f640e625b6
+      - run: mise x -- pnpm exec vitest run src/paint/collaboration/document-v3 src/paint/collaboration/document-v2-read src/paint/collaboration/shared-correction
+      - run: mise x -- pnpm exec astro check
+      - name: Check changed files
+        if: always()
+        run: |
+          git diff --name-only acd2bfb7f4115fcfdb1338c8eebdf65d9972f237 HEAD -- apps/paint src/paint > /tmp/paint-files
+          xargs -r mise x -- pnpm exec oxlint --deny-warnings < /tmp/paint-files
+          xargs -r mise x -- pnpm exec oxfmt < /tmp/paint-files
+          git diff --exit-code
