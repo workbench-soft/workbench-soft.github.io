@@ -20,14 +20,29 @@ export async function captureRoomSourceV3(source: V3ShareSource, id: string, aut
     const raster = readDocumentV2(doc);
     initializeDocumentV3Corrections(doc);
     const root = doc.getMap(documentV3CorrectionRoot);
-    async function install(key: string, target: 'layer' | 'composition', value: NonNullable<typeof corrections[number]>) {
-      const stack = await stageSharedCorrections(value, raster.header, target, async ({ ref, bytes }) => {
-        const asset: StoredRoomAsset = {
-          id: id + ':' + ref.asset, roomId: id, digest: ref.asset,
-          kind: 'rgba', width: ref.width, height: ref.height, bytes,
-        };
-        if (!captured.assets.has(ref.asset)) captured.assets.set(ref.asset, asset);
-      }, () => {});
+    async function install(
+      key: string,
+      target: 'layer' | 'composition',
+      value: NonNullable<(typeof corrections)[number]>,
+    ) {
+      const stack = await stageSharedCorrections(
+        value,
+        raster.header,
+        target,
+        async ({ ref, bytes }) => {
+          const asset: StoredRoomAsset = {
+            id: id + ':' + ref.asset,
+            roomId: id,
+            digest: ref.asset,
+            kind: 'rgba',
+            width: ref.width,
+            height: ref.height,
+            bytes,
+          };
+          if (!captured.assets.has(ref.asset)) captured.assets.set(ref.asset, asset);
+        },
+        () => {},
+      );
       root.set(key, { id: crypto.randomUUID(), author, stack } satisfies CorrectionEntry);
     }
     for (const [index, layer] of raster.layers.entries()) {
