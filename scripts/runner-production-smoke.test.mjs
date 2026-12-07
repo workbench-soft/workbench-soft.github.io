@@ -29,24 +29,39 @@ test('healthy public production passes and reports each endpoint', async () => {
   assert.equal(messages.length, 1);
 });
 test('a pending owner setup is not reported as healthy', async () => {
-  await assert.rejects(checkRunnerProduction(server({ health: '{"ready":false}' }), () => {}), /not ready/);
+  await assert.rejects(
+    checkRunnerProduction(server({ health: '{"ready":false}' }), () => {}),
+    /not ready/,
+  );
 });
 test('stale website commands fail even when service is ready', async () => {
-  await assert.rejects(checkRunnerProduction(server({ page: '<p>outdated</p>' }), () => {}), /mac-command/);
+  await assert.rejects(
+    checkRunnerProduction(server({ page: '<p>outdated</p>' }), () => {}),
+    /mac-command/,
+  );
 });
 test('a missing Lite-to-Full installer fails the smoke', async () => {
-  await assert.rejects(checkRunnerProduction(server({ windows: 'Legacy Full only' }), () => {}), /Lite needs 8 GiB/);
+  await assert.rejects(
+    checkRunnerProduction(server({ windows: 'Legacy Full only' }), () => {}),
+    /Lite needs 8 GiB/,
+  );
 });
 test('network and HTTP failures are identified without masking other endpoints', async () => {
   const request = server({ mac: new Response('unavailable', { status: 503 }) });
-  await assert.rejects(checkRunnerProduction(request, () => {}), /production endpoints failed/);
+  await assert.rejects(
+    checkRunnerProduction(request, () => {}),
+    /production endpoints failed/,
+  );
 });
 test('a redirect is forbidden for every public production check', async () => {
   await assert.rejects(
-    checkRunnerProduction(async (url, init) => {
-      assert.equal(init.redirect, 'error');
-      throw new Error('unexpected redirect');
-    }, () => {}),
+    checkRunnerProduction(
+      async (url, init) => {
+        assert.equal(init.redirect, 'error');
+        throw new Error('unexpected redirect');
+      },
+      () => {},
+    ),
     /production endpoints failed/,
   );
 });

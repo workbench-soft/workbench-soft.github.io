@@ -26,8 +26,9 @@ describe('GPU quality geometry and lifecycle', () => {
       const scene = new Scene();
       const low = createBatch(scene, kind, metal, 'low');
       const high = createBatch(scene, kind, metal, 'high');
-      expect(low.mesh.geometry.getAttribute('position').count)
-        .toBeLessThan(high.mesh.geometry.getAttribute('position').count);
+      expect(low.mesh.geometry.getAttribute('position').count).toBeLessThan(
+        high.mesh.geometry.getAttribute('position').count,
+      );
       expect(Boolean(low.detail)).toBe(Boolean(high.detail));
       disposeBatch(low);
       disposeBatch(high);

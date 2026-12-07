@@ -10,7 +10,10 @@ export class PartBatches {
   private readonly transform = new Object3D();
   private readonly tint = new Color();
   private readonly metal = new MeshStandardMaterial({ color: '#243b50', metalness: 0.3, roughness: 0.4 });
-  constructor(private readonly scene: Scene, private readonly tier: RenderTier = 'high') {}
+  constructor(
+    private readonly scene: Scene,
+    private readonly tier: RenderTier = 'high',
+  ) {}
 
   update(parts: Iterable<Part>) {
     for (const batch of this.batches.values()) batch.count = 0;

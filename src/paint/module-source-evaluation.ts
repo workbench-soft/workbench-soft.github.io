@@ -3,7 +3,8 @@ import { readdirSync, readFileSync } from 'node:fs';
 const root = new URL('../../', import.meta.url);
 const testOrFixture = /(?:\.(?:test|spec)\.|fixture[^/]*\.)[cm]?[jt]sx?$/;
 const editorSource = /editor-engine\.js|paint\/index\.html/;
-const executableSource = /\b(?:runInNewContext|runInContext|runInThisContext|eval)\s*\(|\bnew\s+(?:Function|Script)\s*\(/;
+const executableSource =
+  /\b(?:runInNewContext|runInContext|runInThisContext|eval)\s*\(|\bnew\s+(?:Function|Script)\s*\(/;
 
 export function evaluatesEditorSource(source: string) {
   return editorSource.test(source) && executableSource.test(source);

@@ -32,7 +32,8 @@ export function createBatch(scene: Scene, kind: Kind, metal: MeshStandardMateria
   let geometry: BufferGeometry;
   if (kind === 'hamster' || kind === 'switchedHamster') geometry = cageGeometry();
   else if (part.sphere) geometry = new SphereGeometry(part.w / 2, profile.sphereWidth, profile.sphereHeight);
-  else if (part.round) geometry = new CylinderGeometry(part.w / 2, part.w / 2, depth, profile.radial).rotateX(Math.PI / 2);
+  else if (part.round)
+    geometry = new CylinderGeometry(part.w / 2, part.w / 2, depth, profile.radial).rotateX(Math.PI / 2);
   else geometry = new BoxGeometry(part.w, part.h, depth);
   const material = new MeshStandardMaterial({
     color: '#ffffff',

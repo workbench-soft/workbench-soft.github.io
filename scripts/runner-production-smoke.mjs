@@ -23,9 +23,7 @@ async function readPublic(name, url, request) {
 
 export async function checkRunnerProduction(request = fetch, report = console.log) {
   const names = Object.keys(urls);
-  const settled = await Promise.allSettled(
-    names.map((name) => readPublic(name, urls[name], request)),
-  );
+  const settled = await Promise.allSettled(names.map((name) => readPublic(name, urls[name], request)));
   const failures = settled.flatMap((result, i) =>
     result.status === 'rejected' ? [new Error(`${names[i]}: ${result.reason?.message ?? result.reason}`)] : [],
   );
