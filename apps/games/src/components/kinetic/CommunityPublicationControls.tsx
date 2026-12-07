@@ -41,6 +41,9 @@ export function CommunityPublicationControls({ profileId, revision, disabled, cl
       {status === 'ready' && (
         <>
           <p>Community status: {listing ? labels[listing.state] : 'Private — not submitted'}</p>
+          {listing && (listing.state === 'rejected' || listing.state === 'withdrawn') && (
+            <p>Community review records expire after 30 days. Submitting again then creates a new review.</p>
+          )}
           {!listing && (
             <fieldset disabled={locked}>
               <legend>Confirm public submission</legend>
@@ -63,7 +66,10 @@ export function CommunityPublicationControls({ profileId, revision, disabled, cl
           {listing && listing.state !== 'withdrawn' && (
             <fieldset disabled={locked}>
               <legend>Remove community access</legend>
-              <p>Withdrawal is permanent for this listing. Previously downloaded challenges cannot be recalled.</p>
+              <p>
+                Withdrawal immediately hides this listing. Its community copy and review history are removed after 30
+                days. Previously downloaded challenges cannot be recalled.
+              </p>
               <label>
                 <input
                   type="checkbox"

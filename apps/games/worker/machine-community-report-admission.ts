@@ -44,3 +44,14 @@ export function admitCommunityReport(value: unknown, actor: string, now: number)
     return;
   return [...active, { actor, at: now }];
 }
+
+// The alarm only removes expired admissions, never resets a live quota.
+export function expireCommunityReportAdmission(value: unknown, now: number) {
+  const records = decodeAdmission(value);
+  const active = records.filter((entry) => now - entry.at < REPORT_WINDOW_MS);
+  return {
+    active,
+    changed: active.length !== records.length,
+    next: active.length ? active[0].at + REPORT_WINDOW_MS : undefined,
+  };
+}

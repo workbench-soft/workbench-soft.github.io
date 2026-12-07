@@ -294,3 +294,22 @@ quarantine abuse, including across object restarts and concurrent requests.
 They do not establish distinct human identities or eliminate distributed
 profile-creation abuse. Retention, upstream admission, operational moderation
 and real release acceptance remain required; keep the release flags disabled.
+
+### Community retention and scheduled cleanup
+
+Rejected and withdrawn listings remain hidden immediately. Their community
+snapshot, listing metadata and attached report history expire 30 days after
+retirement; the author's private verified revision is not touched. After
+expiry a deliberate resubmission receives a new listing ID and needs fresh
+moderator approval. Legacy terminal records without a timestamp begin the
+30-day retention window at first maintenance. Live, pending and quarantined
+listings are not silently evicted or approved. A reserved catalog Durable
+Object alarm removes expired snapshots even with no user traffic or disabled
+release flags. The serialized cleanup deletes terminal snapshots before
+removing their index entries, so failed writes are safely retryable and no
+active listing is exposed or orphaned. The temporary report-admission ledger
+also expires via the alarm after its ten-minute rolling window. Storage and
+alarm failures leave writes unaccepted or retryable; the service does not
+claim that backups or downloaded copies are erased. Full profile deletion,
+upstream identity admission, operational moderation and production acceptance
+remain separate release gates.

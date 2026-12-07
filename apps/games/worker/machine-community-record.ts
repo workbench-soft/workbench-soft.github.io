@@ -8,8 +8,10 @@ import {
   COMMUNITY_LIMIT,
   COMMUNITY_OWNER_LIMIT,
   COMMUNITY_REPORT_LIMIT,
+  COMMUNITY_TERMINAL_RETENTION_MS,
   isReportReason,
   isCommunityState,
+  isTerminalCommunityState,
   type ReportReason,
   type CommunityState,
 } from '../src/shared/machine-community-rules.ts';
@@ -23,6 +25,7 @@ export type CommunityRecord = {
   summary: CommunitySummary;
   state: CommunityState;
   reports: CommunityReport[];
+  retiredAt?: number;
 };
 
 function decodeReport(value: unknown): CommunityReport {
@@ -46,11 +49,22 @@ function decodeRecord(value: unknown): CommunityRecord {
   const reports = value.reports.map(decodeReport);
   if (new Set(reports.map((report) => report.reporterHash)).size !== reports.length)
     throw Error('Duplicate community report.');
+  const retiredAt = value.retiredAt;
+  if (
+    retiredAt !== undefined &&
+    (!isTerminalCommunityState(value.state) ||
+      typeof retiredAt !== 'number' ||
+      !Number.isSafeInteger(retiredAt) ||
+      retiredAt < 0 ||
+      retiredAt > 8.64e15 - COMMUNITY_TERMINAL_RETENTION_MS)
+  )
+    throw Error('Invalid community retention timestamp.');
   const record = {
     ownerId: value.ownerId,
     summary: decodeCommunitySummary(value.summary),
     state: value.state,
     reports,
+    ...(retiredAt !== undefined ? { retiredAt } : {}),
   };
   if (!matchesMissionValue(value, record)) throw Error('Invalid community record.');
   return record;

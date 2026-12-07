@@ -31,3 +31,9 @@ export type ReviewState = Extract<CommunityState, 'pending' | 'flagged'>;
 export function isReviewState(value: unknown): value is ReviewState {
   return value === 'pending' || value === 'flagged';
 }
+
+export const COMMUNITY_TERMINAL_RETENTION_MS = 30 * 24 * 60 * 60 * 1000;
+
+export function isTerminalCommunityState(value: CommunityState) {
+  return value === 'rejected' || value === 'withdrawn';
+}
