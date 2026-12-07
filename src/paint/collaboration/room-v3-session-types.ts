@@ -1,0 +1,37 @@
+import type { RoomCredential } from './room-api';
+import type { RoomHttpOptions } from './room-http';
+import type { CorrectionProjection } from './document-v3-projection';
+import type { RoomV3State } from './room-v3-state';
+import type { RoomSocket, RoomScheduler } from './room-session-types';
+import type { CorrectionTarget } from './document-v3-read';
+import type { LayerColorCorrection } from '../engine/color-correction-layer';
+
+export type V3SessionPhase = 'idle' | 'connecting' | 'ready' | 'offline' | 'blocked' | 'closed';
+export type V3SessionStatus = {
+  phase: V3SessionPhase;
+  busy: boolean;
+  revision: number | null;
+  pending: boolean;
+  canUndo: boolean;
+  canRedo: boolean;
+};
+export type V3SessionOptions = Omit<RoomHttpOptions, 'signal' | 'documentVersion'> & {
+  credential: RoomCredential;
+  memberId: string;
+  epoch: number;
+  consent: true;
+  assertActive: () => void;
+  publish: (projection: CorrectionProjection, state: RoomV3State) => void;
+  changed?: (status: V3SessionStatus) => void;
+  websocket?: (url: string, protocols: string[]) => RoomSocket;
+  scheduler?: RoomScheduler;
+  journalName?: string;
+  assetDatabase?: string;
+  uuid?: () => string;
+};
+export type V3CorrectionInput = {
+  epoch: number;
+  revision: number;
+  target: CorrectionTarget;
+  correction: LayerColorCorrection | null;
+};
