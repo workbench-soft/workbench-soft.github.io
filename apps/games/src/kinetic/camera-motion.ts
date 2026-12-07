@@ -1,4 +1,4 @@
-import { coast } from './camera.ts';
+import { clampPitch, clampYaw, coast } from './camera.ts';
 import type { EditorState } from './state.ts';
 
 type Motion = Pick<EditorState, 'velocity' | 'inertia' | 'orbit' | 'yaw' | 'pitch' | 'ox' | 'oy'>;
@@ -16,8 +16,8 @@ export function advanceCamera(s: Motion, dt: number, reducedMotion: boolean) {
   } else if (s.orbit) {
     const yaw = s.yaw + glide.dx * 0.006;
     const pitch = s.pitch + glide.dy * 0.006;
-    s.yaw = Math.max(-1.15, Math.min(1.15, yaw));
-    s.pitch = Math.max(-1.05, Math.min(1.05, pitch));
+    s.yaw = clampYaw(yaw);
+    s.pitch = clampPitch(pitch);
     if (yaw !== s.yaw) s.velocity.x = 0;
     if (pitch !== s.pitch) s.velocity.y = 0;
   } else s.velocity = { x: 0, y: 0 };

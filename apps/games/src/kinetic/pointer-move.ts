@@ -1,4 +1,5 @@
 import type { EditorState } from './state.ts';
+import { clampPitch, clampYaw } from './camera.ts';
 import { world } from './viewport.ts';
 import { moveTouch } from './pointer-touch.ts';
 import { movePartDrag } from './part-drag.ts';
@@ -17,8 +18,8 @@ export function bindPointerMove(s: EditorState) {
       if (s.samples.length > 20) s.samples.shift();
     }
     if (s.turning) {
-      s.yaw = Math.max(-1.15, Math.min(1.15, s.turning.yaw + (e.clientX - s.turning.x) * 0.006));
-      s.pitch = Math.max(-1.05, Math.min(1.05, s.turning.pitch + (e.clientY - s.turning.y) * 0.006));
+      s.yaw = clampYaw(s.turning.yaw + (e.clientX - s.turning.x) * 0.006);
+      s.pitch = clampPitch(s.turning.pitch + (e.clientY - s.turning.y) * 0.006);
     } else if (s.pan) {
       s.ox = e.clientX - s.pan.x;
       s.oy = e.clientY - s.pan.y;
