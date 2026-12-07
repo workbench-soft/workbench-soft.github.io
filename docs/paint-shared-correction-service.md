@@ -36,8 +36,10 @@ Service integration tests exercise default-off reservation, explicit
 version negotiation, access isolation, real private uploads, bad mask
 rejection, stale revisions, viewer and author restrictions, mixed edits,
 socket publication, durable retries, history asset pinning and restart.
-Client rendering and transport integration are still required; the
-current editor does not create or enter v3 rooms.
+The [negotiated editor](paint-shared-correction-editor.md) now attaches
+correction sessions. [Guarded raster appends](paint-shared-raster-v3.md)
+restrict ordinary V3 commit admission to one authorized, revision-bound
+patch while client outbox and combined history integration remain gated.
 
 Explicit resize, retained-generation recovery and epoch checkpoints
 remain disabled for v3 until correction-equivalence and history
