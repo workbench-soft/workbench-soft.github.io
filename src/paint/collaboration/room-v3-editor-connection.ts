@@ -7,10 +7,12 @@ import { createV3EditorCommands } from './room-v3-editor-commands';
 import { publishEditorStatus } from './editor-status';
 import { v3EditorStatus } from './room-v3-editor-status';
 
-export async function connectRoomV3Editor(options: Omit<V3SessionOptions, 'publish'> & {
-  target: EventTarget;
-  onError: (error: unknown) => void;
-}) {
+export async function connectRoomV3Editor(
+  options: Omit<V3SessionOptions, 'publish'> & {
+    target: EventTarget;
+    onError: (error: unknown) => void;
+  },
+) {
   if (options.consent !== true) throw new Error('Shared editing requires consent.');
   const port = getPaintPort(options.target, 'collaboration-editor') as SharedEditorPort | undefined;
   if (!port?.attachV3) throw new Error('The editor does not support shared corrections.');
@@ -35,8 +37,11 @@ export async function connectRoomV3Editor(options: Omit<V3SessionOptions, 'publi
     }
   }
   const commands = createV3EditorCommands({
-    session: () => session, role: (): SharedRole => state?.member.role ?? 'viewer',
-    epoch: options.epoch, busy: port.busy, failed: options.onError,
+    session: () => session,
+    role: (): SharedRole => state?.member.role ?? 'viewer',
+    epoch: options.epoch,
+    busy: port.busy,
+    failed: options.onError,
   });
   session = await openRoomV3Session({
     ...options,
@@ -48,7 +53,8 @@ export async function connectRoomV3Editor(options: Omit<V3SessionOptions, 'publi
         lease = await port.attachV3!(projection, commands, guard);
         guard();
         presentation = publishEditorStatus(options.target, v3EditorStatus(session.status(), next), {
-          leave, exportProject: port.exportProject,
+          leave,
+          exportProject: port.exportProject,
         });
       } else if (next.revision !== state?.revision) {
         await lease.replace(projection, guard);
