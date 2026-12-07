@@ -1,4 +1,5 @@
-import { decodeCampaign, type CampaignLedger } from '../shared/machine-campaign-ledger.ts';
+import type { VerifiedCredits } from '../shared/machine-verified-credit-ledger.ts';
+import { deviceCredits } from './personal-progress-credit-import.ts';
 import { currentMissionProgressIdentity } from '../shared/machine-mission-progress.ts';
 import { completed, result } from './outbox-idb.ts';
 import { decodeDeviceCompletion, deviceCompletion, type DeviceCompletion } from './personal-progress-record.ts';
@@ -32,17 +33,8 @@ export class PersonalProgressStorage {
     await writeCompletions(this.db, [entry]);
   }
 
-  importCredits(value: CampaignLedger) {
-    const ledger = decodeCampaign(value);
-    return writeCompletions(
-      this.db,
-      ledger.completed.map((level) => {
-        const entry = deviceCompletion(level, 'room-credit');
-        const identity = ledger.identities?.find((item) => item.missionId === level);
-        if (identity) entry.versions = [{ identity, source: 'room-credit' }];
-        return entry;
-      }),
-    );
+  importCredits(value: VerifiedCredits) {
+    return writeCompletions(this.db, deviceCredits(value));
   }
 
   merge(entries: DeviceCompletion[], finishImport = false) {
