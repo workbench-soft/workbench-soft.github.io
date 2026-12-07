@@ -8,6 +8,7 @@ import { verifyStackAppend } from './paint-browser-correction-stack-append.mjs';
 import { verifyStackReorder, verifyStackRemoval } from './paint-browser-correction-stack-move.mjs';
 import { verifyStackDuplicate, verifyStackUnsavedSwitch } from './paint-browser-correction-stack-duplicate.mjs';
 
+import { verifyBakeRecovery } from './paint-browser-correction-bake-recovery.mjs';
 import { verifyLayerCorrectionBake } from './paint-browser-correction-bake-layer.mjs';
 import { verifyCompositionBake } from './paint-browser-correction-bake-composition.mjs';
 import { verifyCompositionEditing } from './paint-browser-composition-edit.mjs';
@@ -32,4 +33,5 @@ export async function verifyCorrectionChecks(browser, url, axe) {
   await verifyCompositionRecords(browser, url, axe);
   await verifyLayerCorrectionBake(browser, url, axe);
   await verifyCompositionBake(browser, url, axe);
+  await verifyBakeRecovery(browser, url, axe);
 }
