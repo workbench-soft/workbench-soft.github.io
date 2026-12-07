@@ -13,7 +13,7 @@ export function createV3SessionState(options: V3SessionOptions, ports: V3Session
   const { identity, credential, api, cache, journal } = ports;
   let accepted: { state: RoomV3State; projection: CorrectionProjection } | undefined;
   const receiver = createRoomV3Receiver({
-    identity: { ...identity, epoch: options.epoch, revision: 0 },
+    identity: { ...identity, epoch: options.epoch, revision: options.minimumRevision ?? 0 },
     ensureAssets: cache.ensure,
     readAsset: cache.read,
     async publish(projection, state) {
@@ -36,7 +36,7 @@ export function createV3SessionState(options: V3SessionOptions, ports: V3Session
     const state = await api.state(credential, {
       memberId: identity.memberId,
       epoch: options.epoch,
-      revision: Math.max(revision, accepted?.state.revision ?? 0),
+      revision: Math.max(revision, options.minimumRevision ?? 0, accepted?.state.revision ?? 0),
     });
     assertActive();
     await receiver.state(state);
