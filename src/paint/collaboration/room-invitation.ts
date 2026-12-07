@@ -12,22 +12,23 @@ export function parseRoomInvitation(value: string) {
   const params = new URLSearchParams(url.hash.slice(1));
   const room = params.get('room');
   const invite = params.get('invite');
+  const v3 = params.get('version') === '3';
   if (
     url.origin + url.pathname !== publicPage ||
     url.search ||
     url.username ||
     url.password ||
-    [...params.keys()].sort().join(',') !== 'invite,room' ||
+    [...params.keys()].sort().join(',') !== (v3 ? 'invite,room,version' : 'invite,room') ||
     !room ||
     !/^[a-f0-9]{32}$/.test(room) ||
     !invite ||
     !/^[a-f0-9]{64}$/.test(invite)
   )
     throw new SharedRoomFailure('invitation');
-  return { room, invite };
+  return { room, invite, ...(v3 ? { documentVersion: 3 as const } : {}) };
 }
-export function roomInvitationUrl(room: string, invite: string) {
-  const url = publicPage + '#room=' + room + '&invite=' + invite;
+export function roomInvitationUrl(room: string, invite: string, documentVersion?: 3) {
+  const url = publicPage + '#room=' + room + '&invite=' + invite + (documentVersion === 3 ? '&version=3' : '');
   parseRoomInvitation(url);
   return url;
 }
