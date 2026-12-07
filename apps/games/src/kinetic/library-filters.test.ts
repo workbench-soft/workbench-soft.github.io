@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { LibraryAvailability } from '../components/kinetic/LibraryAvailability.tsx';
 import { LibraryFiltersView } from '../components/kinetic/LibraryFilters.tsx';
+import { LibrarySearch } from '../components/kinetic/LibrarySearch.tsx';
 import { LibraryOptions } from '../components/kinetic/LibraryOptions.tsx';
 import { defaultLibraryFilter, type LibraryFilter } from './library-model.ts';
 import { libraryElements } from './library-vnode-test-support.ts';
@@ -46,18 +47,26 @@ describe('Native library discovery filters', () => {
       onScope: () => {},
     };
     const controls = libraryElements(LibraryFiltersView({ ...props, expanded: false, setExpanded: () => {} }));
+    const search = libraryElements(LibrarySearch(props));
     const options = libraryElements(LibraryOptions(props));
-    expect(controls.find((node) => node.type === 'input')?.props).toMatchObject({
+    expect(controls.filter((node) => node.type === LibrarySearch)).toHaveLength(1);
+    expect(search.find((node) => node.type === 'input')?.props).toMatchObject({
       id: 'parts-search',
       type: 'search',
       'aria-describedby': 'parts-search-help',
     });
-    expect(controls.find((node) => node.type === 'label')?.props.htmlFor).toBe('parts-search');
+    expect(search.find((node) => node.type === 'label')?.props.htmlFor).toBe('parts-search');
     expect(options.filter((node) => node.type === 'select').map((node) => node.props['aria-label'])).toEqual([
       'Part category',
       'Part collection',
     ]);
-    expect(controls.find((node) => node.props.id === 'parts-search-help')?.props.children).toContain('wood');
+    expect(search.find((node) => node.props.id === 'parts-search-help')?.props.children).toContain('wood');
+    const mission = libraryElements(
+      LibraryFiltersView({ ...props, compactOptions: true, expanded: false, setExpanded: () => {} }),
+    );
+    expect(mission.find((node) => node.type === 'details')?.props.open).toBe(false);
+    expect(mission.filter((node) => node.type === LibrarySearch)).toHaveLength(1);
+    expect(mission.find((node) => node.type === LibrarySearch)?.props.compact).toBe(true);
   });
 
   it('closes only basic options by default and preserves explicit disclosure state', () => {
