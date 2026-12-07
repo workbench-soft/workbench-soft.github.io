@@ -12,21 +12,36 @@ type UpgradeResult = {
 // Only use this on a disposable anonymous smoke room. Never log request
 // headers, room identifiers, response bodies or membership credentials.
 export function probeRoomUpgrade(endpoint: URL): Promise<UpgradeResult> {
+  return probeRoom(endpoint, true);
+}
+
+// GET /membership is deliberately rejected (403) after the room initializes.
+// It cannot issue a membership, and only the disposable smoke room is probed.
+export function probeRoomAdmission(endpoint: URL): Promise<UpgradeResult> {
+  const url = new URL(endpoint);
+  url.pathname = url.pathname.replace(/\/$/, '') + '/membership';
+  url.search = '';
+  return probeRoom(url, false);
+}
+
+function probeRoom(endpoint: URL, upgrade: boolean): Promise<UpgradeResult> {
   const url = new URL(endpoint);
   url.protocol = url.protocol === 'wss:' ? 'https:' : 'http:';
   const request = url.protocol === 'https:' ? httpsRequest : httpRequest;
   return new Promise((resolve) => {
     const req = request(url, {
-      headers: {
-        Connection: 'Upgrade',
-        Upgrade: 'websocket',
-        'Sec-WebSocket-Version': '13',
-        'Sec-WebSocket-Key': randomBytes(16).toString('base64'),
-      },
+      headers: upgrade
+        ? {
+            Connection: 'Upgrade',
+            Upgrade: 'websocket',
+            'Sec-WebSocket-Version': '13',
+            'Sec-WebSocket-Key': randomBytes(16).toString('base64'),
+          }
+        : {},
     });
     const timer = setTimeout(() => {
       req.destroy();
-      finish({ error: 'upgrade probe timed out' });
+      finish({ error: 'room probe timed out' });
     }, 5000);
     function finish(result: UpgradeResult) {
       clearTimeout(timer);
@@ -51,7 +66,7 @@ export function probeRoomUpgrade(endpoint: URL): Promise<UpgradeResult> {
       );
       response.on('error', () => finish({ status: response.statusCode, error: 'response interrupted' }));
     });
-    req.on('error', (error: NodeJS.ErrnoException) => finish({ error: error.code ?? 'upgrade request failed' }));
+    req.on('error', (error: NodeJS.ErrnoException) => finish({ error: error.code ?? 'room request failed' }));
     req.end();
   });
 }
