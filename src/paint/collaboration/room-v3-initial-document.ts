@@ -14,7 +14,11 @@ export async function captureRoomSourceV3(source: V3ShareSource, id: string, aut
   const corrections = structuredClone(source.layers.map((layer) => layer.colorCorrection));
   const composition = structuredClone(source.compositionCorrection);
   const captured = await captureRoomSourceV2(
-    { width: source.width, height: source.height, layers: source.layers.map(({ colorCorrection: _correction, ...layer }) => layer) },
+    {
+      width: source.width,
+      height: source.height,
+      layers: source.layers.map(({ colorCorrection: _correction, ...layer }) => layer),
+    },
     id,
     author,
   );
