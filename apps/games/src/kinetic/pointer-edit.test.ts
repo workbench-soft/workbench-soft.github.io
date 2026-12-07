@@ -16,6 +16,9 @@ function dragged(sent = true) {
   return {
     connected: true,
     running: false,
+    phase: 'edit',
+    selected: base.id,
+    selectedIds: new Set([base.id]),
     design: { parts: [base], links: [] },
     drag: { id: base.id, x: 10, y: 20, startX: 10, startY: 20, base: { ...base } },
     current: new Map([[base.id, { ...base, x: 80, y: 90 }]]),
@@ -51,6 +54,7 @@ describe('part drag settlement', () => {
   it('restores authority when durable enqueue refuses the move', () => {
     const s = dragged(false);
     finish(s, true);
+    expect(s.send).toHaveBeenCalledOnce();
     expect(s.current.get('part')).toEqual(s.design.parts[0]);
     expect(s.drag).toBeNull();
   });

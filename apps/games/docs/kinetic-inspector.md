@@ -113,3 +113,9 @@ keyboard and precise connections. The connection rail's Cancel action
 returns to ordinary selection. Switching to the mechanism does not submit
 an edit; only choosing a valid destination does, using the existing
 authoritative connection checks.
+
+The quick Connect button also brings offscreen mechanisms into view. It
+preserves the existing camera if all parts and goals are already visible.
+The desktop and touch browser scenarios start with a wide mechanism that
+extends beyond the reset view, then use the expected fitted camera to
+click its source and destination and inspect the green marker pixels.
