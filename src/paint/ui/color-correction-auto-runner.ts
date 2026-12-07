@@ -1,5 +1,4 @@
 import { calculateAutoWork, type AutoResult, type AutoWork } from './color-correction-auto-job';
-
 import { admitAutoReply } from './color-correction-auto-reply';
 
 type WorkerPort = Pick<Worker, 'postMessage' | 'terminate' | 'onmessage' | 'onmessageerror' | 'onerror'>;
