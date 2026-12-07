@@ -7,6 +7,8 @@ import { PROFILE_PATH } from './machine-profile-credential.ts';
 import { disabledProfileResponse, routeProfile } from './machine-profile-router.ts';
 import { customOwnerAction, customOwnerEnabled } from './machine-custom-owner-path.ts';
 import { routeCustomOwner } from './machine-custom-owner-router.ts';
+import { CUSTOM_SHARE_PATH } from './machine-custom-share-code.ts';
+import { routeCustomShare } from './machine-custom-share-http.ts';
 
 export { RoomObject } from './room-object.ts';
 export { MachineRoom } from './machine-room.ts';
@@ -23,6 +25,8 @@ export default {
       PROFILE_API_ENABLED?: string;
       CUSTOM_PUBLICATION_ENABLED?: string;
     };
+    if (url.pathname === CUSTOM_SHARE_PATH)
+      return routeCustomShare(request, profileEnv.PROFILES, customOwnerEnabled(profileEnv));
     if (customOwnerAction(url.pathname))
       return routeCustomOwner(request, profileEnv.PROFILES, customOwnerEnabled(profileEnv));
     if (
