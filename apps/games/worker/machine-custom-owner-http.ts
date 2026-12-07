@@ -17,6 +17,7 @@ export class CustomOwnerHttp {
   private readonly publications: CustomPublicationStore;
   private readonly shares: CustomShareStore;
   private active = false;
+  private sharing = false;
 
   constructor(
     private readonly storage: RoomStorage,
@@ -26,9 +27,14 @@ export class CustomOwnerHttp {
     this.shares = new CustomShareStore(storage, this.publications);
   }
 
-  shared(request: Request, queue: RoomQueue) {
-    if (this.active) return ownerError(429, 'Custom mission service is busy');
-    return queue.run(() => sharedRevisionResponse(request, this.shares));
+  async shared(request: Request, queue: RoomQueue) {
+    if (this.active || this.sharing) return ownerError(429, 'Custom mission service is busy');
+    this.sharing = true;
+    try {
+      return await queue.run(() => sharedRevisionResponse(request, this.shares));
+    } finally {
+      this.sharing = false;
+    }
   }
 
   async respond(
@@ -45,14 +51,12 @@ export class CustomOwnerHttp {
     if (this.active) return ownerError(429, 'Custom mission verification is busy');
     this.active = true;
     try {
+      // Read before entering the profile queue so a stalled upload cannot block
+      // unrelated profile operations. Authenticate inside the queue before any write.
+      const body = await readCustomOwnerBody(request, action === 'custom-submit' ? undefined : 1024).catch(() => undefined);
       return await queue.run(async () => {
         if (!(await sessions.authenticate(credential.token))) return ownerError(403, 'Profile access denied');
-        let body;
-        try {
-          body = await readCustomOwnerBody(request, action === 'custom-submit' ? undefined : 1024);
-        } catch {
-          return ownerError(400, 'Invalid or oversized submission');
-        }
+        if (!body) return ownerError(400, 'Invalid, oversized or timed-out submission');
         if (body.expectedProfileId !== profileId) return ownerError(409, 'Profile session changed');
         if (action === 'custom-availability' || action === 'custom-list') {
           if (Object.keys(body).length !== 1) return ownerError(400, 'Invalid library or availability envelope');
