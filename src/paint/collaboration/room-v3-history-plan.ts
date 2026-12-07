@@ -47,7 +47,6 @@ export function requireHistoryPlan(
   stack: Parameters<typeof sameCorrectionStack>[0],
 ) {
   const plan = planCorrectionHistory(history, snapshot, memberId, direction);
-  if (!plan || plan.key !== key || !sameCorrectionStack(plan.stack, stack))
-    throw new SharedRoomFailure('conflict');
+  if (!plan || plan.key !== key || !sameCorrectionStack(plan.stack, stack)) throw new SharedRoomFailure('conflict');
   return plan;
 }
