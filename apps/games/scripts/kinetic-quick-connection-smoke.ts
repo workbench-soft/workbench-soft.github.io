@@ -9,6 +9,7 @@ import type { PortFixture } from './kinetic-port-fixture.ts';
 import { portActivate, portDestination, portSelect } from './kinetic-port-support.ts';
 
 export async function quickConnectionSmoke(page: Page, watches: HistoryWatch[], ids: PortFixture, touch = false) {
+  await page.bringToFront();
   await historySaved(page);
   await resetGroupView(page);
   const control = page.locator('#quick-connect');
@@ -71,4 +72,5 @@ async function keyboardConnection(page: Page, watches: HistoryWatch[], ids: Port
   assert.equal(await page.locator('#quick-connect').getAttribute('data-connecting'), 'false');
   assert.equal(await page.locator('#quick-connect').evaluate((node) => node === document.activeElement), true);
   await historyReverse(page, watches, 'undo', baseline);
+  console.log('Quick connection: native keyboard authored and undid a real link from the closed inspector group.');
 }
