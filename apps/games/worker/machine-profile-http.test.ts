@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { ProfileSessions } from './machine-profile-sessions.ts';
 import { ProfileProgress } from './machine-profile-progress.ts';
 import { profileResponse } from './machine-profile-http.ts';
+import { routeProfile } from './machine-profile-router.ts';
 import { PROFILE_COOKIE, PROFILE_PATH, profileCookie, profileCookieHeader } from './machine-profile-credential.ts';
 import { TranslationStorage } from './machine-translate-fixture.ts';
 
@@ -55,4 +56,39 @@ describe('Profile HTTP identity boundary', () => {
     const response = await profileResponse(request('read', other), id, 'read', sessions, new ProfileProgress(storage));
     expect(response.status).toBe(403);
   });
+});
+
+it('routes only explicit actions, forwards no unrelated cookies and denies cross-origin requests', async () => {
+  const requests: Request[] = [];
+  const binding = {
+    idFromName: (name: string) => name,
+    get: (name: string) => ({
+      fetch: async (req: Request) => {
+        requests.push(req);
+        return Response.json({ name });
+      },
+    }),
+  } as unknown as DurableObjectNamespace;
+  const token = 'b'.repeat(64);
+  const cookie = PROFILE_COOKIE + '=' + id + '.' + token;
+  const route = (action: string, headers: Record<string, string>, body?: object) =>
+    routeProfile(
+      new Request(origin + PROFILE_PATH + '/' + action, {
+        method: 'POST',
+        headers,
+        ...(body ? { body: JSON.stringify(body) } : {}),
+      }),
+      binding,
+    );
+  expect((await route(id + '/create', { Origin: origin })).status).toBe(404);
+  expect((await route('create', { Origin: 'https://foreign.test' })).status).toBe(403);
+  expect((await route('read', { Origin: origin }, { profileId: id })).status).toBe(403);
+  expect((await route('create', { Origin: origin, Cookie: cookie })).status).toBe(409);
+  expect(requests).toHaveLength(0);
+  await route('read', { Origin: origin, Cookie: 'other=private; ' + cookie });
+  expect(requests[0].headers.get('Cookie')).toBe(cookie);
+  expect(new URL(requests[0].url).pathname).toBe(PROFILE_PATH + '/' + id + '/read');
+  await route('redeem', { Origin: origin }, { code: id + '.' + token, profileId: 'c'.repeat(32) });
+  expect(new URL(requests[1].url).pathname).toBe(PROFILE_PATH + '/' + id + '/redeem');
+  expect(await requests[1].json()).toEqual({ secret: token });
 });
