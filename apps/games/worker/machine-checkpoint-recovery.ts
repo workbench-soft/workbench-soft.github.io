@@ -1,8 +1,10 @@
 import type { MachineRoomSession } from './machine-room-session.ts';
 
 export const CHECKPOINT_UNSAVED =
-  'Simulation paused: checkpoint could not be saved. Resume or pause again to retry. A restart may lose recent movement.';
-export const CHECKPOINT_RECOVERED = 'Simulation paused and checkpoint saved after a storage interruption. Resume when ready.';
+  'Simulation paused: checkpoint could not be saved. Resume or pause again to retry. ' +
+  'A restart may lose recent movement.';
+export const CHECKPOINT_RECOVERED =
+  'Simulation paused and checkpoint saved after a storage interruption. Resume when ready.';
 
 // The queue owns this operation. Stop physics before retrying, and never persist
 // an uncommitted victory as an ordinary paused checkpoint.
