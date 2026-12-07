@@ -14,10 +14,16 @@ import { limits } from '../src/protocol';
 import { fail, exactKeys, object } from './errors';
 import type { Asset } from './record';
 import { v2AssetReferences } from './schema-v2-assets';
+import { documentV3CorrectionRoot } from '../../../src/paint/collaboration/document-v3-correction-schema';
 
-export function validateV2(doc: Y.Doc, available: Record<string, Asset>, expectedEpoch: number) {
+function validateRasterDocument(
+  doc: Y.Doc,
+  available: Record<string, Asset>,
+  expectedEpoch: number,
+  allowedRoots: readonly string[],
+) {
   if (
-    Array.from(doc.share.keys()).some((key) => !Object.values(roots).includes(key as typeof roots.metadata)) ||
+    Array.from(doc.share.keys()).some((key) => !allowedRoots.includes(key)) ||
     doc.store.pendingStructs ||
     doc.store.pendingDs
   )
@@ -75,5 +81,11 @@ export function validateV2(doc: Y.Doc, available: Record<string, Asset>, expecte
     operations,
     ...v2AssetReferences(header, layers, operations, available),
   };
+}
+export function validateV2(doc: Y.Doc, available: Record<string, Asset>, expectedEpoch: number) {
+  return validateRasterDocument(doc, available, expectedEpoch, Object.values(roots));
+}
+export function validateV3Raster(doc: Y.Doc, available: Record<string, Asset>, expectedEpoch: number) {
+  return validateRasterDocument(doc, available, expectedEpoch, [...Object.values(roots), documentV3CorrectionRoot]);
 }
 export type V2Schema = ReturnType<typeof validateV2>;
