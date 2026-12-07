@@ -30,7 +30,10 @@ describe('Paint P25 conservative global Auto white balance', () => {
   });
 
   it('preserves mixed lighting even when one cast is more frequent', () => {
-    for (const casts of [[warm, warm, cool], [green, green, magenta]]) {
+    for (const casts of [
+      [warm, warm, cool],
+      [green, green, magenta],
+    ]) {
       const result = proposeAutoCorrection(scene(casts));
       expect(result.proposed.values.temperature).toBe(0);
       expect(result.proposed.values.tint).toBe(0);
