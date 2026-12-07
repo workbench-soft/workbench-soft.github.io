@@ -28,8 +28,14 @@ export async function sendRoomV3Correction(options: {
   signal?.throwIfAborted();
   const value = roomObject(await api.room(credential, '/commits', 'POST', draft.commit));
   roomKeys(value, ['v', 'type', 'id', 'epoch', 'revision', 'durable']);
-  if (value.v !== 1 || value.type !== 'ack' || value.durable !== true || value.id !== draft.commit.id ||
-    value.epoch !== draft.commit.epoch || value.revision !== draft.commit.expectedRevision + 1)
+  if (
+    value.v !== 1 ||
+    value.type !== 'ack' ||
+    value.durable !== true ||
+    value.id !== draft.commit.id ||
+    value.epoch !== draft.commit.epoch ||
+    value.revision !== draft.commit.expectedRevision + 1
+  )
     throw new SharedRoomFailure('operation');
   const receipt = { id: draft.commit.id, epoch: draft.commit.epoch, revision: value.revision as number };
   // Persist the receipt even if the caller leaves while the server commits.
