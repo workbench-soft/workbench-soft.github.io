@@ -4,15 +4,18 @@ on:
     branches: [paint/v3-raster-editor-gestures]
 permissions:
   contents: read
+concurrency:
+  group: paint-v3-raster-gesture-artifact
+  cancel-in-progress: true
 jobs:
   prepare:
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-          fetch-depth: 2
+          fetch-depth: 0
       - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78
       - run: mise x -- pnpm install --frozen-lockfile
       - name: Format changed sources and regenerate pinned editor
