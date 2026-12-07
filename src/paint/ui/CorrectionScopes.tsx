@@ -56,7 +56,10 @@ function ScopeContent({ source, current, comparison, copy, labels, locale, fullS
       {available && (
         <>
           <p className="guide">{labels.fullGuide}</p>
-          <button type="button" onClick={() => setRequested(request ? undefined : { source: fullScope, view, draft: current })}>
+          <button
+            type="button"
+            onClick={() => setRequested(request ? undefined : { source: fullScope, view, draft: current })}
+          >
             {request ? labels.fullBack : labels.fullMeasure}
           </button>
         </>
