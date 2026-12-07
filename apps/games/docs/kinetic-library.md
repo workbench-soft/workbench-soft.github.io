@@ -100,7 +100,7 @@ provenance, defaults, performance methodology and acceptance requirements.
 See [placement preview](kinetic-placement-preview.md) for placement input,
 confirmation, cancellation and angle behavior.
 
-### Task stock first
+## Task stock first
 
 The task inventory summary and illustrated part tiles take priority over
 catalogue metadata. The redundant unfiltered result count is announced
