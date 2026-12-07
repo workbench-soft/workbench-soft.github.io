@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Kinetic accessibility tooling:** upgrade the verified shared matcher/codemod to 0.2.0 with an immutable archive and lockfile. Interaction-level migration remains open; existing rendered audits and browser acceptance are retained.
+
 - **Kinetic DOM accessibility:** add the verified shared accessibility matcher and real Preact audits for library, placement and filter controls; preserve incomplete codemod coverage for follow-up.
 
 - **Kinetic accessibility:** audit a populated editor at normal light colours in the native Chromium accessibility matrix.
