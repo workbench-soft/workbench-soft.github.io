@@ -11,6 +11,10 @@ on:
       - 'apps/games/scripts/kinetic-incident-*.ts'
   workflow_dispatch:
     inputs:
+      probe_live:
+        description: Create a disposable room only after service quota is available
+        type: boolean
+        default: false
       incident_at:
         description: UTC timestamp of a synthetic incident
         default: '2026-12-07T22:17:08Z'
@@ -27,6 +31,7 @@ concurrency:
 
 jobs:
   live:
+    if: github.event_name == 'workflow_dispatch' && inputs.probe_live == true && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 3
     defaults:
