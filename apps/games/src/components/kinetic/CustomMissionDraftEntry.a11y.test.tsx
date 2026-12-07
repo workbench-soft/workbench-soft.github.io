@@ -1,13 +1,22 @@
 // @vitest-environment jsdom
 import { render } from 'preact';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import type { Blueprint } from '../../shared/machine.ts';
 import { createCustomDraft } from '../../shared/machine-custom-draft.ts';
 import { part } from '../../shared/machine-puzzle-builder.ts';
 import { CustomMissionDraftEntry } from './CustomMissionDraftEntry.tsx';
 
 const draft = createCustomDraft(
   { parts: [part('ball', 'ball', 480, 100), part('beam', 'beam', 480, 300)], links: [] },
-  { title: 'Recovered mission', description: 'Catch the ball.', hint: 'Use a beam', targetId: 'ball', lockedIds: [], x: 480, y: 270 },
+  {
+    title: 'Recovered mission',
+    description: 'Catch the ball.',
+    hint: 'Use a beam',
+    targetId: 'ball',
+    lockedIds: [],
+    x: 480,
+    y: 270,
+  },
 );
 
 function select(raw: string) {
@@ -25,17 +34,19 @@ describe('Reopen private mission draft', () => {
     render(<CustomMissionDraftEntry />, document.body);
     await expect(document.body).toBeAccessible();
     select(JSON.stringify(draft));
-    await vi.waitFor(() => expect(document.querySelector<HTMLInputElement>('input[maxlength="80"]')?.value).toBe('Recovered mission'));
+    await vi.waitFor(() =>
+      expect(document.querySelector<HTMLInputElement>('input[maxlength="80"]')?.value).toBe('Recovered mission'),
+    );
     expect(document.querySelector<HTMLSelectElement>('select')?.value).toBe('challenge-0');
     expect(document.querySelector('output')?.textContent).toContain('Private draft reopened');
-    expect(document.activeElement?.textContent).toContain('Private mission draft');
+    await vi.waitFor(() => expect(document.activeElement?.textContent).toContain('Private mission draft'));
     await expect(document.body).toBeAccessible();
     document.querySelector<HTMLButtonElement>('.campaign-actions > button:last-of-type')!.click();
     await vi.waitFor(() => expect(document.activeElement).toBe(document.querySelector('input[type="file"]')));
   });
 
   it('reports invalid files and permits a retry without modifying the workshop', async () => {
-    const snapshot = vi.fn();
+    const snapshot = vi.fn<() => Blueprint | undefined>();
     render(<CustomMissionDraftEntry snapshot={snapshot} />, document.body);
     select('{');
     await vi.waitFor(() => expect(document.querySelector('output')?.textContent).toContain('Invalid private mission JSON'));
