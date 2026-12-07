@@ -10,12 +10,14 @@ describe('durable v3 room membership', () => {
   it('stages source and owner-bound initial corrections before network, then retries the exact lost ACK', async () => {
     const f = await v3MembershipFixture();
     try {
-      await expect(createV3Membership(f, { name: 'Private art', identity: f.identity, source: f.source, consent: false as true }))
-        .rejects.toMatchObject({ code: 'operation' });
+      await expect(
+        createV3Membership(f, { name: 'Private art', identity: f.identity, source: f.source, consent: false as true }),
+      ).rejects.toMatchObject({ code: 'operation' });
       expect(f.requests).toHaveLength(0);
       f.loseResponse('/initialize');
-      await expect(createV3Membership(f, { name: 'Private art', identity: f.identity, source: f.source, consent: true }))
-        .rejects.toMatchObject({ code: 'network' });
+      await expect(
+        createV3Membership(f, { name: 'Private art', identity: f.identity, source: f.source, consent: true }),
+      ).rejects.toMatchObject({ code: 'network' });
       const records = await f.storage.list();
       expect(records).toHaveLength(1);
       const saved = records[0]!;
@@ -26,7 +28,13 @@ describe('durable v3 room membership', () => {
       expect(recovered.projection.document.layers[0]?.colorCorrection).toEqual(f.source.layers[0]!.colorCorrection);
       expect(recovered.projection.document.compositionCorrection).toEqual(f.source.compositionCorrection);
       const ready = await resumeV3Membership(f, saved.id);
-      expect(ready).toMatchObject({ id: saved.id, room: saved.room, token: saved.token, initialized: true, revision: 1 });
+      expect(ready).toMatchObject({
+        id: saved.id,
+        room: saved.room,
+        token: saved.token,
+        initialized: true,
+        revision: 1,
+      });
       const initializations = f.requests.filter((request) => request.path.endsWith('/initialize'));
       expect(initializations).toHaveLength(2);
       expect(initializations[0]).toEqual(initializations[1]);
@@ -45,11 +53,17 @@ describe('durable v3 room membership', () => {
   it('reuses a persisted join token across lost responses and removes the invitation secret after redemption', async () => {
     const f = await v3MembershipFixture();
     try {
-      const owner = await createV3Membership(f, { name: 'Artwork', identity: f.identity, source: f.source, consent: true });
+      const owner = await createV3Membership(f, {
+        name: 'Artwork',
+        identity: f.identity,
+        source: f.source,
+        consent: true,
+      });
       const invitation = roomInvitationUrl(owner.room, 'b'.repeat(64), 3);
       f.loseResponse('/join');
-      await expect(joinV3Membership(f, { invitation, identity: f.identity, consent: true }))
-        .rejects.toMatchObject({ code: 'network' });
+      await expect(joinV3Membership(f, { invitation, identity: f.identity, consent: true })).rejects.toMatchObject({
+        code: 'network',
+      });
       const pending = (await f.storage.list()).find((record) => record.invitation)!;
       expect(pending.invitation).toBe('b'.repeat(64));
       const ready = await joinV3Membership(f, { invitation, identity: f.identity, consent: true });
@@ -57,7 +71,7 @@ describe('durable v3 room membership', () => {
       expect(ready.member?.id).toBe(f.editor.id);
       expect(ready.invitation).toBeUndefined();
       expect((await f.storage.get(ready.id))?.invitation).toBeUndefined();
-      expect((await f.storage.list())).toHaveLength(2);
+      expect(await f.storage.list()).toHaveLength(2);
       const requests = f.requests.filter((request) => request.path.endsWith('/join'));
       expect(requests).toHaveLength(2);
       expect(requests[0]).toEqual(requests[1]);
