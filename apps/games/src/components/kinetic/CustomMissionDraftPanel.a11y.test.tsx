@@ -17,9 +17,9 @@ describe('Private mission draft controls', () => {
 
   it('exposes labeled fields and explicit private export', () => {
     expect(document.querySelector('select')?.options.length).toBe(2);
-    expect(
-      [...document.querySelectorAll('button')].find((item) => item.textContent?.trim() === 'Export private draft'),
-    ).toBeDefined();
+    expect(document.querySelector('.campaign-actions > button:nth-of-type(2)')?.textContent).toMatch(
+      /^\s*Export private draft\s*$/,
+    );
     expect(document.querySelectorAll('input[type="number"]')).toHaveLength(2);
   });
 
@@ -58,7 +58,8 @@ describe('Private mission draft close request', () => {
   beforeEach(() => {
     onClose.mockClear();
     render(<CustomMissionDraftPanel design={design} onClose={onClose} />, document.body);
-    const close = [...document.querySelectorAll('button')].find((item) => item.textContent?.trim() === 'Close draft')!;
+    const close = document.querySelector<HTMLButtonElement>('.campaign-actions > button:last-of-type')!;
+    expect(close.textContent).toMatch(/^\s*Close draft\s*$/);
     close.click();
   });
 
