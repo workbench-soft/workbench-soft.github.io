@@ -12,7 +12,7 @@ export function checkpointHooks(
 ): RunHooks {
   let pending = false;
   function save(periodic: boolean) {
-    if (periodic && pending) return;
+    if (periodic && pending) return false;
     if (periodic) pending = true;
     const runId = session.sim.clock.runId;
     void queue.run(async () => {
@@ -29,6 +29,7 @@ export function checkpointHooks(
         if (periodic) pending = false;
       }
     });
+    return true;
   }
 
   return {

@@ -76,6 +76,14 @@ attempts, use **Refresh personal progress** or reconnect to try again.
 A delayed sync does not undo a room victory or erase previously saved progress.
 The last confirmed counts remain visible while sync is delayed.
 
+During a shared simulation, the server requests a durable checkpoint after
+four active seconds or 240 simulation ticks, whichever comes first. At 2×
+speed the tick threshold requests a save sooner. Pausing and resuming also
+preserve the saved time budget. A restarted room restores the last compatible
+checkpoint in a paused state; movement after that checkpoint may be lost.
+The five-second rollback goal is a target, not a guarantee during storage
+failure or sustained overload.
+
 For connection recovery, the editor retries with bounded backoff and resumes
 when connectivity returns. Compatible servers support heartbeat checks while
 the editor is visible. An unresponsive connection is closed and re-established

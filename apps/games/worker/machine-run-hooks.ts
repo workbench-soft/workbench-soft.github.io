@@ -3,7 +3,7 @@ export type RunHooks = {
   broadcast: (value: unknown) => void;
   changed: () => void;
   victory: () => void;
-  checkpoint?: () => void;
+  checkpoint?: () => boolean | void;
   observed?: (force?: boolean) => void;
   frameBudget?: () => number;
 };
