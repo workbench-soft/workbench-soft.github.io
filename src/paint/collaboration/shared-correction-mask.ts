@@ -3,7 +3,6 @@ import { correctionMaskPixels, encodeCorrectionMask, validateCorrectionMask } fr
 import type { CorrectionMask } from '../engine/color-correction-mask';
 import { documentV2AssetId } from './document-v2-asset';
 import { v2Hash } from './document-v2-object';
-
 import { validateDocumentV2Header } from './document-v2-schema';
 
 type Size = { width: number; height: number };
@@ -13,7 +12,7 @@ export type SharedCorrectionMask = Omit<CorrectionMask, 'format' | 'data'> & {
 };
 
 export function validateSharedCorrectionMask(value: unknown, size: Size): SharedCorrectionMask {
-  validateDocumentV2Header({ version: 1, ...size });
+  validateDocumentV2Header({ version: 1, width: size.width, height: size.height });
   if (!correctionFields(value, ['format', 'asset', 'x', 'y', 'width', 'height']))
     throw new TypeError('Invalid shared correction mask fields.');
   const { format, asset, x, y, width, height } = value;
@@ -46,7 +45,7 @@ async function identity(bytes: Uint8Array<ArrayBuffer>, size: Size) {
 // Existing result masks are binary. Store feather coverage in the alpha of
 // canonical raw RGBA (zero RGB) so the existing immutable asset domain applies.
 export async function stageCorrectionMaskAsset(value: CorrectionMask, size: Size) {
-  validateDocumentV2Header({ version: 1, ...size });
+  validateDocumentV2Header({ version: 1, width: size.width, height: size.height });
   const mask = validateCorrectionMask(value, size);
   const alpha = correctionMaskPixels(mask);
   const bytes = new Uint8Array(alpha.length * 4);
