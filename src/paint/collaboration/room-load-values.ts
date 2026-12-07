@@ -11,7 +11,7 @@ export function roomKeys(value: object, keys: readonly string[]) {
   if (Object.keys(value).length !== keys.length || Object.keys(value).some((key) => !keys.includes(key)))
     throw new SharedRoomFailure('operation');
 }
-export function serverMember(value: unknown): Member {
+export function serverMember(value: unknown, cached = false): Member {
   const member = roomObject(value);
   roomKeys(member, ['id', 'role', 'expiresAt']);
   if (
@@ -19,7 +19,7 @@ export function serverMember(value: unknown): Member {
     !roomUuid.test(member.id) ||
     !['owner', 'editor', 'viewer'].includes(member.role as string) ||
     !Number.isSafeInteger(member.expiresAt) ||
-    (member.expiresAt as number) <= Date.now()
+    (member.expiresAt as number) <= (cached ? 0 : Date.now())
   )
     throw new SharedRoomFailure('access');
   return { id: member.id, role: member.role as Member['role'], expiresAt: member.expiresAt as number };
