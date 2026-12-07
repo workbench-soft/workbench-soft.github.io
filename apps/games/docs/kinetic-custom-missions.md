@@ -106,3 +106,17 @@ before running physics. This cooldown survives reconstruction and applies to
 failed attempts. Only the solution-free revision is returned, never its stored
 reference. Cross-profile reads, malformed payloads, forged wins and stale
 sessions are rejected. There is no public listing or sharing endpoint yet.
+
+### Author verification panel
+
+When both server gates are enabled and the current guest profile is authenticated,
+Campaign → Custom displays a collapsed **Verify and save a private mission
+revision** section. Export the private draft, play its matching challenge, and
+export the player attempt. Select both files, then explicitly choose **Verify
+and save to my profile**. The client rejects mismatched revisions before upload;
+the server independently checks the construction and stores a private revision.
+A successful response shows the exact verified revision ID. No reference is sent
+to a public route. Availability is probed with only the expected profile ID;
+when disabled, no upload controls appear. Files are not changed by a failed or
+cancelled submission. Stopping the wait cannot guarantee the server stopped,
+so retry after the cooldown. This workflow is not a public share link.

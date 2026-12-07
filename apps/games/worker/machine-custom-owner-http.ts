@@ -39,11 +39,15 @@ export class CustomOwnerHttp {
         if (!(await sessions.authenticate(credential.token))) return ownerError(403, 'Profile access denied');
         let body;
         try {
-          body = await readCustomOwnerBody(request, action === 'custom-read' ? 1024 : undefined);
+          body = await readCustomOwnerBody(request, action === 'custom-submit' ? undefined : 1024);
         } catch {
           return ownerError(400, 'Invalid or oversized submission');
         }
         if (body.expectedProfileId !== profileId) return ownerError(409, 'Profile session changed');
+        if (action === 'custom-availability') {
+          if (Object.keys(body).length !== 1) return ownerError(400, 'Invalid availability envelope');
+          return Response.json({ enabled: true, profileId }, { headers: CUSTOM_OWNER_HEADERS });
+        }
         const field = action === 'custom-read' ? 'revisionId' : 'submission';
         if (Object.keys(body).length !== 2 || !Object.hasOwn(body, field))
           return ownerError(400, 'Invalid submission envelope');
