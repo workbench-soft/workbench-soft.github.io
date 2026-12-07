@@ -51,3 +51,7 @@ Scope replies are checked before publication for exact typed-array geometry,
 finite nonnegative densities and bounded coverage/clipping counts. An invalid
 current reply retires the worker and retries the bounded local calculation.
 Old request IDs cannot displace a new scope measurement.
+
+The shared preview/scope runner also coalesces waiting views before the
+synchronous CPU fallback starts, avoiding obsolete scope calculations while
+preserving the latest request and the existing cancellation contract.

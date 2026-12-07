@@ -79,3 +79,11 @@ Preview frames must match the requested sides, typed pixel buffers and exact
 captured size. Invalid current replies retire the worker and retry the bounded
 CPU calculation. Old request IDs and queued callbacks from retired workers
 cannot replace a newer preview; disposal cancels the fallback as well.
+
+### Latest-only CPU fallback
+
+If the Worker cannot start or an active request fails, the scheduled CPU
+callback picks the newest requested view immediately before rendering. A
+superseded view costs no synchronous pixel calculation. The final view still
+uses the same renderer and reports success or failure; disposal cancels
+pending work. The regression counts renderer calls in a burst of 20 requests.
