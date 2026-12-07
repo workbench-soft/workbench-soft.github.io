@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Kinetic accessibility:** audit a populated editor at normal light colours in the native Chromium accessibility matrix.
+
 - **Kinetic campaign map:** choose a chapter directly and see verified
   completion counts per chapter and across the curated campaign.
 
