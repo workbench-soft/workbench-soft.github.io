@@ -4,8 +4,7 @@ const features: Arch['features'] = {
   'Compare a lease, a loan and cash':
     '原始金额、利率和日期校验涵盖即时及延迟值。无效时暂停结果视图，恢复提示展开并聚焦对应字段。',
   'Where the money goes': '比较结果在总额旁边给出它的各个组成。注释模块在每个数字旁写出明细和公式。',
-  'Lease and loan settings':
-    '表单模块把输入的文字变成数字，并把每次修改存进 localStorage。输了一半的值会留在屏幕上。',
+  'Lease and loan settings': '表单模块把输入的文字变成数字，并把每次修改存进 localStorage。输了一半的值会留在屏幕上。',
   'FBT by car type and start date': '规则模块按车型、起始日期和价格选出 FBT 税率和电动车豁免。每个常量都标明来源。',
   'Stamp duty by state': '规则模块里每个州一张表，按价格、车型和起始日期算出印花税。',
   'Account interest': '比较时按账户利率逐月计算账户，每个方案和不买车各算一遍。差额就是少得的利息。',
@@ -26,8 +25,7 @@ const features: Arch['features'] = {
   Ads: 'AdSense 在网站上投放自动广告。应用会给页面加标记，所以那里不加载 AdSense，改由 AdMob 显示原生横幅。',
   "No ads on the developer's phone":
     'Android 应用保存一把开发者密钥，由电脑一次性发到手机上。有了它，每个版本都会隐藏横幅。',
-  'iPhone app':
-    'Capacitor 从应用内部提供构建好的网站，所以离线也能打开。Swift 代码响应与 Android 应用相同的页面桥接。',
+  'iPhone app': 'Capacitor 从应用内部提供构建好的网站，所以离线也能打开。Swift 代码响应与 Android 应用相同的页面桥接。',
   'Remove ads on the iPhone': 'StoreKit 2 出售与 Google Play 相同 id 的商品。恢复购买会向 App Store 查询以往的购买。',
   'Share the result':
     '分享预览使用与结果相同的计算输入快照。假设数据仅在主动选择后加入；支持复制、手动选择及受支持的原生或 Web Share 分享。',

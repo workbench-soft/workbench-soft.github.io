@@ -27,8 +27,7 @@ const features: Arch['features'] = {
     'Android의 활동 보고와 마지막 주차 지점을 두른 300m 경계가 주행 서비스를 시작합니다. 재부팅이나 업데이트 뒤에는 투명한 화면이 다시 시작합니다.',
   'Over the limit':
     '도로 제한은 Overpass를 거쳐 OpenStreetMap에서 오고 휴대폰에 60일 남습니다. 제한을 5초 넘으면 Kotlin 검사가 말합니다.',
-  'School zones':
-    'OpenStreetMap의 시간대별 제한이 구역의 시간을 줍니다. 앱 안의 NSW 공개 학기 목록이 등교일을 줍니다.',
+  'School zones': 'OpenStreetMap의 시간대별 제한이 구역의 시간을 줍니다. 앱 안의 NSW 공개 학기 목록이 등교일을 줍니다.',
   'Loud warnings':
     '소리마다 내장 스피커에서 알람으로 울리고, 앱은 말이 끝날 때까지 볼륨을 올립니다. 설정의 스위치로 출력을 휴대폰에 돌려줍니다.',
   'Quiet over music':
@@ -53,8 +52,7 @@ const features: Arch['features'] = {
     'sherpa-onnx가 휴대폰에서 네트워크 없이 호출어를 듣습니다. 나머지는 Android 음성 서비스가 듣고, Photon이 장소를 찾습니다.',
   'Hey Spot, what street am I on?':
     '앱이 차 아래 OpenStreetMap 도로의 이름과 제한을 읽습니다. 휴대폰의 음성 합성이 그것을 말합니다.',
-  'Screen stays on':
-    '앱의 Android 창이 화면을 켜 두라고 시스템에 요청합니다. 앱이 백그라운드로 가면 요청이 끝납니다.',
+  'Screen stays on': '앱의 Android 창이 화면을 켜 두라고 시스템에 요청합니다. 앱이 백그라운드로 가면 요청이 끝납니다.',
   'Self-update':
     'GitHub 빌드는 GitHub Releases에 새 APK를 묻고 Android 설치 프로그램에 넘깁니다. Google Play 빌드에는 업데이트 코드가 빠져 있습니다.',
   'SpotTheCam Pro':

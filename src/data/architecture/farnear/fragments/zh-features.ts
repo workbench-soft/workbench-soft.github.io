@@ -7,8 +7,7 @@ const features: Arch['features'] = {
   'Recover a dropped call': '断线后，一方发出 ICE 重启请求，最多 3 次。每个对端一条队列，旧的应答不会覆盖新的。',
   'Return to a call':
     '浏览器记住正在进行的通话 30 分钟，所以链接会自动重新加入。每个房间一把 Web Lock，让较新的标签页接管通话。',
-  'Relay for blocked networks':
-    'Worker 通过套接字给每个浏览器发放短期的 TURN 设置。ICE 先试直连路径，不通再改走中继。',
+  'Relay for blocked networks': 'Worker 通过套接字给每个浏览器发放短期的 TURN 设置。ICE 先试直连路径，不通再改走中继。',
   'Share the call link': '邀请面板按应用语言为 Gmail、WhatsApp 或 Telegram 生成草稿。“其他应用”打开系统的分享菜单。',
   'Join with a room code':
     '房间码是房间密钥的哈希。房间里的设备在 Nostr 大厅里用 CPace 握手回应，监听的中继读不到链接。',
@@ -36,14 +35,12 @@ const features: Arch['features'] = {
   'Take a photo':
     'modern-screenshot 把可见的通话连同视频和白板截成 PNG。Android 应用把它存进下载文件夹，服务器拿不到它。',
   'Your name': '名字存在浏览器里，随加密的问候消息发给其他人。改名从下一次通话起生效。',
-  'Video background':
-    'MediaPipe 在设备上找出人像，画布把人画在模糊背景或图片上。这条画布轨道在发出前替换摄像头画面。',
+  'Video background': 'MediaPipe 在设备上找出人像，画布把人画在模糊背景或图片上。这条画布轨道在发出前替换摄像头画面。',
   'Call transcript and summary':
     '一台设备在浏览器里运行 Whisper，能用 WebGPU 时就用。文字经数据通道发给其他人，并存进 IndexedDB。Chrome 内置的摘要功能写出摘要。',
   'Recover stalled media': '健康检查每 3 秒读取每条轨道收到的字节和帧。卡住 15 秒就先修复 ICE，再重建这对连接。',
   'Shared call titles': '标题带着版本计数器，走加密的信令。每台设备上最新的版本胜出，Worker 读不到标题。',
-  'Shared documents on the board':
-    'PDF.js 在设备上绘制 PDF 页面，PowerPoint 渲染器绘制幻灯片。翻页和移除走控制通道。',
+  'Shared documents on the board': 'PDF.js 在设备上绘制 PDF 页面，PowerPoint 渲染器绘制幻灯片。翻页和移除走控制通道。',
   'Board text':
     '文字是带有文字和一个点的白板线条，所以它像笔迹一样同步、擦除和撤销。字高按白板高度的比例计算，任何缩放下都在原位。',
   'Board stamps': '印章是带一个点和类型的白板线条，因此会像墨迹一样同步、擦除和撤销。它的大小按白板高度的比例计算。',

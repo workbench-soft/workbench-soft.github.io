@@ -18,8 +18,7 @@ const advanced: Arch['features'] = {
     '人脸引擎和索引器在 NAS 上写状态文件。Node 服务器把它们变成一个用服务器推送事件更新的实时页面。',
   'Albums about a person': '相册文件记下这个人、出生日期和笔记。NAS 上的相册服务器按年龄的每一年排列照片。',
   'Turn a photo': '人脸引擎把每张照片转 90、180 和 270 度再试。手机设好 EXIF 方向，检查后替换 NAS 上的文件。',
-  'Edit a photo':
-    'Konva 在 Expo DOM 组件里运行编辑器。“保存副本”把 JPEG 写到手机和 NAS，“保存”在比对字节后替换文件。',
+  'Edit a photo': 'Konva 在 Expo DOM 组件里运行编辑器。“保存副本”把 JPEG 写到手机和 NAS，“保存”在比对字节后替换文件。',
   'Draw a new picture': '同一个 Konva 编辑器在空白画布上打开。保存时按上传规则把画写到手机和 NAS。',
   'Photos on the phone':
     '一个用 Kotlin 写的本地 Expo 模块凭一次授权读取相机文件夹。其中的文件和 NAS 文件进入同一个索引。',

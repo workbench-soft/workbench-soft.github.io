@@ -20,13 +20,11 @@ const features: Arch['features'] = {
   'Light and dark': '主题通过 React Native 跟随手机，或者跟随设置里的选择，选择保存在设备上。',
   Updates: 'GitHub 版本向 GitHub releases 查询更新的 APK，并打开 Android 安装器。Google Play 版本不含这个模块。',
   Ads: 'AdMob 在 Google 的同意表单之后显示横幅和全屏广告。去广告购买由 Google Play Billing 出售。',
-  'Tick-a-Lot Pro':
-    'Google Play Billing 经由 expo-iap 出售 Pro，应用每次启动都会再问一次 Play。一个模块决定每处锁定。',
+  'Tick-a-Lot Pro': 'Google Play Billing 经由 expo-iap 出售 Pro，应用每次启动都会再问一次 Play。一个模块决定每处锁定。',
   'The weekly shop for two':
     '一部手机从基础清单生成清单，并通过 Firestore 共享。另一部负责勾选，每次勾选几秒内同步回来。',
   'Songs to learn': '歌曲解析器只在逗号处拆分。每首歌都有指向 Guitar Upscale 以及和弦、谱子和视频网站的搜索链接。',
-  'Changing and deleting':
-    '每个字段在用户离开时写入 SQLite。删除只给这一行做标记，所以撤销和另一部手机都能正常工作。',
+  'Changing and deleting': '每个字段在用户离开时写入 SQLite。删除只给这一行做标记，所以撤销和另一部手机都能正常工作。',
   Languages: 'i18next 管理 9 个语言包，expo-localization 读取手机语言。清单里的文字保持输入时的样子。',
   'Finding Tick-a-Lot in search':
     'Expo 导出之后，构建脚本把指南、关于页和站点地图写成纯 HTML。应用页面带 noindex，因为上面是个人的清单。',
