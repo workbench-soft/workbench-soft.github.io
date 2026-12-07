@@ -8,7 +8,8 @@ export const de = {
   fullSource: 'sRGB-Messungen in voller Auflösung. Die Dichte wird logarithmisch dargestellt.',
   fullGuide: 'Messung auf Anforderung. Bearbeiten oder Zurückkehren zur Live-Vorschau bricht die Messung ab.',
   fullMeasuring: 'Volle Auflösung wird gemessen…',
-  fullUnavailable: 'Messung in voller Auflösung nicht verfügbar. Kehren Sie zur Live-Vorschau zurück und versuchen Sie es erneut.',
+  fullUnavailable:
+    'Messung in voller Auflösung nicht verfügbar. Kehren Sie zur Live-Vorschau zurück und versuchen Sie es erneut.',
   fullClippingDetected: 'Clipping im Bild mit voller Auflösung erkannt.',
   scopeView: 'Scope-Vergleich',
   histogram: 'Histogramm',
