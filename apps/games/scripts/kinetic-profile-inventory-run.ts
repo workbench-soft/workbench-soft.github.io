@@ -1,5 +1,7 @@
 import { auditProfileInventory, type InventoryApi } from './kinetic-profile-inventory.ts';
 
+import { auditProfileHistory } from './kinetic-profile-history.ts';
+
 const account = process.env.CLOUDFLARE_ACCOUNT_ID;
 const token = process.env.CLOUDFLARE_API_TOKEN;
 if (!account || !/^[a-f0-9]{32}$/i.test(account) || !token) throw Error('Inventory credentials unavailable');
@@ -24,6 +26,12 @@ try {
   if (inventory.storedProfileObjects !== 0) {
     console.error('Historical profile storage exists; migration or further evidence required.');
     process.exitCode = 1;
+  } else {
+    const history = await auditProfileHistory(api);
+    console.info('KINETIC_PROFILE_HISTORY', JSON.stringify(history));
+    const recheck = await auditProfileInventory(api);
+    if (recheck.profileObjects !== inventory.profileObjects || recheck.storedProfileObjects !== 0)
+      throw Error('Profile inventory changed during audit');
   }
 } catch {
   // Unexpected API errors can contain URLs or other sensitive metadata.
