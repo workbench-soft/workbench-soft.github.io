@@ -30,6 +30,7 @@ export function restore(state: DocumentSnapshot) {
     },
     restoreRevision: model.documentRevisions.restore,
     replaceLayers(next) {
+      model.compositionCorrection = state.compositionCorrection;
       model.layers = next;
     },
     restoreTextBounds(item) {

@@ -79,3 +79,25 @@ The live editor capture/restore/reset adapters and redraw/export paths still
 need to use the new snapshot field and transaction port together. No version-3
 project is admitted to the live editor, and no composition Apply entry is
 exposed by this slice. The runtime bundle remains unchanged.
+
+## Local document integration
+
+The local editor now captures, restores and clears composition metadata with
+its regular document snapshots. The portable project writer and recovery
+encoder retain version 3 independently for each checkpoint. Opening a
+corrected project preloads the optional renderer before adopting the document;
+disabled stacks retain their recipes without triggering a pixel correction.
+
+Live redraw uses the same post-blend adjustment function as staged
+publication. Dirty regions are recomposited from the original visible layers
+before correction in bounded tiles, avoiding accumulation. Applying an
+individual layer correction also stages the composition-adjusted result.
+Image export reads the live composited canvas. The sharing source rejects
+composition metadata rather than dropping it; a shared room can still be
+joined and the local snapshot restored on leaving.
+
+The browser regression opens a version-3 fixture, verifies displayed color,
+saves original raster data and adjustment metadata, edits a layer, exercises
+undo/redo, reopens the saved project, and checks disabled and legacy states.
+The separate whole-composition target selector and edit session UI remain
+outstanding; this checkpoint supports local projects containing the metadata.

@@ -6,6 +6,7 @@ import { surfaces } from './state-surfaces.js';
 import { documentState, warnBeforeUnload } from './document-capture.js';
 import { recoveryError, recoveryRequest, recoveryStatus } from './project-save.js';
 import { createAutosaveController } from '../engine/autosave-controller.js';
+import { encodeCompositionProject } from '../engine/color-correction-composition-project.js';
 import { versionCorrectionProject } from '../engine/color-correction-project.js';
 import { createProjectEncoder } from '../../../public/paint/modules/project-encoding.js';
 import { createRecoveryWriter } from '../engine/recovery-raster-storage.js';
@@ -31,7 +32,11 @@ export function initializeRecoveryAutosave() {
       opacityEdit: model.opacityTransaction.pending,
     }),
     snapshot: documentState,
-    encode: async (state, pixels) => versionCorrectionProject(await encode(state, pixels), state.layers),
+    encode: async (state, pixels) =>
+      encodeCompositionProject(
+        versionCorrectionProject(await encode(state, pixels), state.layers),
+        state.compositionCorrection,
+      ),
     write: createRecoveryWriter((record) =>
       recoveryRequest('readwrite', (store) => writeRecoveryProject(store, record)),
     ),
