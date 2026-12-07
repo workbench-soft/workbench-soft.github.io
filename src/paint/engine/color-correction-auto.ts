@@ -34,7 +34,8 @@ export function proposeAutoCorrection(
         const desired = clamp(0.3 * Math.log2(0.22 / Math.max(0.03, metrics.median)), -0.8, 0.8);
         const exposure = Math.round(desired * 10) / 10;
         // Round the gain down to the displayed EV step and leave room for other tonal/color controls.
-        const headroom = Math.max(0, Math.floor(10 * Math.log2(0.97 / Math.max(0.001, metrics.peak99))) / 10);
+        const peak = Math.max(0.001, metrics.peak99, metrics.peakUnclipped);
+        const headroom = Math.max(0, Math.floor(10 * Math.log2(0.97 / peak)) / 10);
         proposed.values.exposure = Math.min(exposure, headroom);
         if (exposure > headroom) reasons.push('highlight-headroom');
         if (Math.abs(proposed.values.exposure) >= 0.1) reasons.push('exposure');

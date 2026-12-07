@@ -8,6 +8,7 @@ export type CorrectionMetrics = {
   high: number;
   nearWhite: number;
   peak99: number;
+  peakUnclipped: number;
   neutralCount: number;
   castEvidence: CastEvidence;
   neutralRed: number;
@@ -38,6 +39,7 @@ export function measureColorCorrection(
   const sampleCount = Math.min(pixels, 16384);
   let random = 0x9e3779b9;
   let count = 0;
+  let peakUnclipped = 0;
   let neutralCount = 0;
   const castEvidence: CastEvidence = { warm: 0, cool: 0, green: 0, magenta: 0 };
   let neutralRed = 0;
@@ -64,6 +66,9 @@ export function measureColorCorrection(
     const luma = luminance(red, green, blue);
     histogram[Math.max(0, Math.min(255, Math.round(luma * 255)))] += weight;
     peakHistogram[Math.max(source[i], source[i + 1], source[i + 2])] += weight;
+    for (let channel = i; channel < i + 3; channel++) {
+      if (source[channel] < 255 && source[channel] > peakUnclipped) peakUnclipped = source[channel];
+    }
     count += weight;
     const range = Math.max(red, green, blue) - Math.min(red, green, blue);
     chroma += range * weight;
@@ -83,6 +88,7 @@ export function measureColorCorrection(
     high: percentile(histogram, count, 0.9),
     nearWhite: percentile(histogram, count, 0.99),
     peak99: srgbToLinear[Math.round(percentile(peakHistogram, count, 0.99) * 255)],
+    peakUnclipped: srgbToLinear[peakUnclipped],
     neutralCount,
     castEvidence,
     neutralRed: neutralRed / divisor,
