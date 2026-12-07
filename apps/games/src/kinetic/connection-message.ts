@@ -10,6 +10,7 @@ import { applyRunEvent } from './run-control-events.ts';
 import { runSnapshotFollows } from './run-control-state.ts';
 import { receiveInspection } from './inspection-events.ts';
 import { receiveReplay } from './replay-capture.ts';
+import { observeRunStream } from './run-stream-ui.ts';
 
 export function receiveRoomMessage(s: EditorState, msg: Incoming, socket: WebSocket) {
   if (receiveReplay(s, msg, socket)) return;
@@ -30,5 +31,6 @@ export function receiveRoomMessage(s: EditorState, msg: Incoming, socket: WebSoc
   else if (msg.t === 'run-state') {
     if (!applyRunEvent(s, msg)) return;
   } else applyRoomEvent(s, msg);
+  if (msg.t === 'state' || msg.t === 'run-state' || msg.t === 'frame') observeRunStream(s, socket);
   s.invalidate();
 }

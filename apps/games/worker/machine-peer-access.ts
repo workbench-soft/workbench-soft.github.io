@@ -1,6 +1,7 @@
 import type { Participant } from './machine-member-capability.ts';
 import type { InspectionAttachment } from './machine-inspection-attachment.ts';
 import type { FrameWindow } from './machine-frame-window.ts';
+import type { PublishedRoomCursor } from './machine-peer-publication.ts';
 
 export type Peer = {
   id: string;
@@ -13,12 +14,15 @@ export type Peer = {
   member?: Participant;
   revoked?: boolean;
   frameWindow?: FrameWindow;
+  publishedRun?: PublishedRoomCursor;
 };
 
 const closedPeers = new WeakSet<WebSocket>();
+const closingPeers = new WeakSet<WebSocket>();
+export const markPeerClosing = (ws: WebSocket) => closingPeers.add(ws);
 
 export function activePeer(ws: WebSocket): boolean {
-  if (closedPeers.has(ws)) return false;
+  if (closedPeers.has(ws) || closingPeers.has(ws)) return false;
   const peer = ws.deserializeAttachment() as Peer | null;
   return ws.readyState === 1 && !!peer && !peer.revoked;
 }
