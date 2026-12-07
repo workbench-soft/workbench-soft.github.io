@@ -18,14 +18,7 @@ export function PartIcon({ kind }: { kind: Kind }) {
       ) : p.round ? (
         <circle cx="50" cy="32" r={Math.min(25, p.w / 2)} fill={p.color} />
       ) : (
-        <rect
-          x={50 - width / 2}
-          y={32 - height / 2}
-          width={width}
-          height={height}
-          rx="3"
-          fill={p.color}
-        />
+        <rect x={50 - width / 2} y={32 - height / 2} width={width} height={height} rx="3" fill={p.color} />
       )}
       {p.belt !== undefined ? (
         <path
