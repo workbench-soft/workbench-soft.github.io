@@ -52,12 +52,19 @@ describe('download recovery', () => {
   });
 
   it('does not impose the metadata deadline on the streamed asset', async () => {
-    const request = vi.fn<typeof fetch>()
-      .mockResolvedValueOnce(Response.json([{
-        tag_name: 'reddit-desk-v1',
-        draft: false,
-        assets: [{ name: 'RedditDesk-1-windows-x64-setup.exe', url: 'https://api.github.com/repos/o/r/releases/assets/1' }],
-      }]))
+    const request = vi
+      .fn<typeof fetch>()
+      .mockResolvedValueOnce(
+        Response.json([
+          {
+            tag_name: 'reddit-desk-v1',
+            draft: false,
+            assets: [
+              { name: 'RedditDesk-1-windows-x64-setup.exe', url: 'https://api.github.com/repos/o/r/releases/assets/1' },
+            ],
+          },
+        ]),
+      )
       .mockResolvedValueOnce(new Response(null, { status: 302, headers: { Location: 'https://example.invalid/file' } }))
       .mockResolvedValueOnce(new Response('binary'));
     vi.stubGlobal('fetch', request);
