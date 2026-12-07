@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { verifyAssets, verifyRelease } from './kinetic-release-http.ts';
 import { openPeer, until, type SmokePeer } from './kinetic-release-peer.ts';
 import { multiPeerRecovery } from './kinetic-n05-recovery-smoke.ts';
-import { probeRoomUpgrade } from './kinetic-release-upgrade.ts';
+import { probeRoomAdmission, probeRoomUpgrade } from './kinetic-release-upgrade.ts';
 
 const origin = new URL(process.env.KINETIC_TEST_ORIGIN ?? 'http://127.0.0.1:8787');
 assert.ok(
@@ -27,7 +27,8 @@ async function join() {
     await until([peer], () => !!peer.state, 'initial authoritative snapshot');
   } catch (error) {
     peer.socket.close();
-    console.error('KINETIC_UPGRADE_DIAGNOSTIC', JSON.stringify(await probeRoomUpgrade(endpoint)));
+    const [upgrade, admission] = await Promise.all([probeRoomUpgrade(endpoint), probeRoomAdmission(endpoint)]);
+    console.error('KINETIC_UPGRADE_DIAGNOSTIC', JSON.stringify({ upgrade, admission }));
     throw error;
   }
   return peer;
