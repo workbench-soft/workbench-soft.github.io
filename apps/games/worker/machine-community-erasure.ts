@@ -1,4 +1,9 @@
-import { COMMUNITY_INDEX, communityRevisionKey, decodeCommunityIndex, type CommunityRecord } from './machine-community-record.ts';
+import {
+  COMMUNITY_INDEX,
+  communityRevisionKey,
+  decodeCommunityIndex,
+  type CommunityRecord,
+} from './machine-community-record.ts';
 import {
   COMMUNITY_REPORT_ADMISSION_KEY,
   expireCommunityReportAdmission,

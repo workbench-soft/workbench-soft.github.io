@@ -13,8 +13,7 @@ export type CommunityProfileGuard = (id: string) => Promise<CommunityProfileStat
 // Read-only, intentionally outside the profile queue. A deletion holding that
 // queue can wait on catalog cleanup without creating a circular queue dependency.
 export async function communityProfileStatus(request: Request, storage: RoomStorage) {
-  if (request.url !== PROFILE_COMMUNITY_STATUS || request.method !== 'POST')
-    return new Response(null, { status: 404 });
+  if (request.url !== PROFILE_COMMUNITY_STATUS || request.method !== 'POST') return new Response(null, { status: 404 });
   const entries = await storage.get([PROFILE_ACCESS_KEY, PROFILE_ERASURE_KEY]);
   if (entries.has(PROFILE_ERASURE_KEY)) return new Response(null, { status: 410 });
   return new Response(null, { status: decodeProfileAccess(entries.get(PROFILE_ACCESS_KEY)) ? 204 : 404 });

@@ -27,8 +27,7 @@ export class CommunityReview {
   submit(ownerId: string, revisionId: string, publications: Pick<CustomPublicationStore, 'read'>) {
     if (!validProfileId(ownerId) || !isCustomRevisionId(revisionId)) throw Error('Invalid listing request.');
     return this.storage.run(async (records) => {
-      if (this.profileGuard && (await this.profileGuard(ownerId)) !== 'active')
-        throw Error('Profile unavailable.');
+      if (this.profileGuard && (await this.profileGuard(ownerId)) !== 'active') throw Error('Profile unavailable.');
       const existing = records.find((r) => r.ownerId === ownerId && r.summary.revisionId === revisionId);
       if (existing) return { listingId: existing.summary.listingId, state: existing.state };
       if (

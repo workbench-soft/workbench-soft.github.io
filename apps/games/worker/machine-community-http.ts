@@ -45,7 +45,8 @@ export class CommunityHttp {
       const action = url.pathname.slice(1);
       const body = await readCustomOwnerBody(request, action === 'submit' ? undefined : 1024);
       if (url.pathname === COMMUNITY_ERASE_PATH) {
-        if (Object.keys(body).length !== 1 || !validProfileId(body.profileId)) return ownerError(400, 'Invalid profile');
+        if (Object.keys(body).length !== 1 || !validProfileId(body.profileId))
+          return ownerError(400, 'Invalid profile');
         await this.storage.eraseProfile(body.profileId, this.profileGuard);
         return new Response(null, { status: 204, headers: CUSTOM_OWNER_HEADERS });
       }
