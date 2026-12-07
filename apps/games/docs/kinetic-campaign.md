@@ -171,7 +171,8 @@ older snapshot cannot discard credit earned during the request. The room
 does not wait for remote delivery before committing a victory.
 
 Account-provider integration, accessible transfer UI, abuse limits,
-unlink/deletion controls and cross-device acceptance remain open. Offline data and arbitrary browser credit writes are never trusted as
+unlink/deletion controls and cross-device acceptance remain open. Offline data
+and arbitrary browser credit writes are never trusted as
 verified results. The storage tests do not establish signed-in synchronization.
 
 ## Content and compatibility contract
