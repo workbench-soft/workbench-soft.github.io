@@ -52,6 +52,9 @@
 
 - **Paint:** ignore stale project loads and automatic recovery after a document replacement; release failed Smart Selection workers immediately when a response cannot be read.
 
+- **Paint color correction:** reject invalid white-balance picker centers
+  even beside neutral pixels, and exclude colorful or clipped neighbors.
+
 - **Paint color correction:** enforce Auto-specific ranges and quantization
   in Worker replies and report only corrections consistent with unlocked controls.
 
