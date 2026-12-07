@@ -35,7 +35,8 @@ export function communityProfileGuard(binding: DurableObjectNamespace): Communit
 }
 
 export async function eraseProfileCommunity(binding: DurableObjectNamespace, profileId: string) {
-  const response = await binding.get(binding.idFromName(COMMUNITY_OBJECT_NAME)).fetch(COMMUNITY_ORIGIN + COMMUNITY_ERASE_PATH, {
+  const target = binding.get(binding.idFromName(COMMUNITY_OBJECT_NAME));
+  const response = await target.fetch(COMMUNITY_ORIGIN + COMMUNITY_ERASE_PATH, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ profileId }),

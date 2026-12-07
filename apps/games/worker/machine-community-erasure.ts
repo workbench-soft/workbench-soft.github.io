@@ -1,5 +1,8 @@
-import { COMMUNITY_INDEX, communityRevisionKey, type CommunityRecord } from './machine-community-record.ts';
-import { COMMUNITY_REPORT_ADMISSION_KEY, expireCommunityReportAdmission } from './machine-community-report-admission.ts';
+import { COMMUNITY_INDEX, communityRevisionKey, decodeCommunityIndex, type CommunityRecord } from './machine-community-record.ts';
+import {
+  COMMUNITY_REPORT_ADMISSION_KEY,
+  expireCommunityReportAdmission,
+} from './machine-community-report-admission.ts';
 import { scheduleCommunityCleanup, stampRetired, type CommunityBackend } from './machine-community-retention.ts';
 import { hashMemberToken, newMemberToken } from './machine-member-capability.ts';
 import { validProfileId } from './machine-profile-credential.ts';
@@ -36,7 +39,7 @@ export async function eraseCommunityRecords(
   const value = (await storage.get([COMMUNITY_REPORT_ADMISSION_KEY])).get(COMMUNITY_REPORT_ADMISSION_KEY);
   const { active } = expireCommunityReportAdmission(value, now);
   const remaining = active.filter((entry) => entry.actor !== actor);
-  const staged = stampRetired(sanitized, now);
+  const staged = decodeCommunityIndex(stampRetired(sanitized, now));
   if (own.length) await scheduleCommunityCleanup(storage, now + 60_000, now);
   // Hide owned records before deleting their blobs; a failed second write
   // leaves a terminal indexed record that can be safely retried.

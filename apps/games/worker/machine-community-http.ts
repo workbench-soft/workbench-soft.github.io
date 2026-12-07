@@ -22,7 +22,10 @@ export class CommunityHttp {
 
   private readonly storage: CommunityStorage;
 
-  constructor(storage: CommunityBackend, private readonly profileGuard: CommunityProfileGuard) {
+  constructor(
+    storage: CommunityBackend,
+    private readonly profileGuard: CommunityProfileGuard,
+  ) {
     this.storage = new CommunityStorage(storage);
     this.review = new CommunityReview(this.storage, profileGuard);
     this.catalog = new CommunityCatalog(this.storage);
@@ -34,10 +37,8 @@ export class CommunityHttp {
 
   async respond(request: Request, env: CommunityEnv) {
     const url = new URL(request.url);
-    if (url.origin !== COMMUNITY_ORIGIN || request.method !== 'POST')
-      return ownerError(404, 'Not found');
-    if (url.pathname !== COMMUNITY_ERASE_PATH && !communityEnabled(env))
-      return ownerError(404, 'Not found');
+    if (url.origin !== COMMUNITY_ORIGIN || request.method !== 'POST') return ownerError(404, 'Not found');
+    if (url.pathname !== COMMUNITY_ERASE_PATH && !communityEnabled(env)) return ownerError(404, 'Not found');
     if (this.active >= 8) return ownerError(429, 'Community service busy');
     this.active++;
     try {

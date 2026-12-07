@@ -2,7 +2,12 @@ import { DurableObject } from 'cloudflare:workers';
 import { ProfileSessions } from './machine-profile-sessions.ts';
 import { ProfileProgress } from './machine-profile-progress.ts';
 import { ProfileErasure } from './machine-profile-erasure.ts';
-import { communityProfileGuard, communityProfileStatus, eraseProfileCommunity, PROFILE_COMMUNITY_STATUS } from './machine-community-profile-guard.ts';
+import {
+  communityProfileGuard,
+  communityProfileStatus,
+  eraseProfileCommunity,
+  PROFILE_COMMUNITY_STATUS,
+} from './machine-community-profile-guard.ts';
 import { PROFILE_PATH, validProfileId } from './machine-profile-credential.ts';
 import { profileResponse } from './machine-profile-http.ts';
 import { RoomQueue } from './machine-room-queue.ts';
