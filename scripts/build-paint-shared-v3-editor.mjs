@@ -16,9 +16,14 @@ export async function buildPaintV3Editor() {
     write: false,
     metafile: true,
   });
-  const code = '// Generated from src/paint/engine/shared-v3-editor-entry.ts. Run pnpm paint:engine.\n' + result.outputFiles[0].text;
-  return { code, inputs: Object.keys(result.metafile.inputs),
-    imports: Object.values(result.metafile.outputs).flatMap((output) => output.imports) };
+  const code =
+    '// Generated from src/paint/engine/shared-v3-editor-entry.ts. Run pnpm paint:engine.\n' +
+    result.outputFiles[0].text;
+  return {
+    code,
+    inputs: Object.keys(result.metafile.inputs),
+    imports: Object.values(result.metafile.outputs).flatMap((output) => output.imports),
+  };
 }
 export async function syncPaintV3Editor() {
   await writeFile(v3EditorOutput, (await buildPaintV3Editor()).code);
