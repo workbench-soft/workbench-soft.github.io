@@ -28,13 +28,33 @@ describe('Private mission verification form', () => {
     expect(document.querySelector('form')).toBeNull();
   });
 
+  it('announces a failed availability check and supports retry', async () => {
+    const request = vi
+      .fn<typeof fetch>()
+      .mockResolvedValueOnce(new Response(null, { status: 503 }))
+      .mockResolvedValueOnce(Response.json({ enabled: true, profileId }));
+    render(<CustomPublicationEntry profileId={profileId} client={customPublicationClient(request)} />, document.body);
+    await vi.waitFor(() =>
+      expect(document.querySelector('output')?.textContent).toContain('temporarily unavailable'),
+    );
+    expect(document.querySelector('form')).toBeNull();
+    await expect(document.body).toBeAccessible();
+    document.querySelector('button')?.click();
+    await vi.waitFor(() => expect(document.querySelector('form')).not.toBeNull());
+    expect(request).toHaveBeenCalledTimes(2);
+    expect(document.querySelector('output')?.textContent).not.toContain('temporarily unavailable');
+  });
+
   it('requires both files and announces the server-verified revision accessibly', async () => {
     const input = customPublicationFixture();
     const challenge = input.attempt.challenge;
     const revisionId = await digest(challenge);
-    const request = vi.fn<typeof fetch>()
+    const request = vi
+      .fn<typeof fetch>()
       .mockResolvedValueOnce(Response.json({ enabled: true, profileId }))
-      .mockResolvedValueOnce(Response.json({ kind: 'stored', revision: { schemaVersion: 1, revisionId, challenge } }, { status: 201 }));
+      .mockResolvedValueOnce(
+        Response.json({ kind: 'stored', revision: { schemaVersion: 1, revisionId, challenge } }, { status: 201 }),
+      );
     render(<CustomPublicationEntry profileId={profileId} client={customPublicationClient(request)} />, document.body);
     await vi.waitFor(() => expect(document.querySelector('summary')).not.toBeNull());
     document.querySelector('summary')?.click();
@@ -46,7 +66,9 @@ describe('Private mission verification form', () => {
     expect(request).toHaveBeenCalledOnce();
     await expect(document.body).toBeAccessible();
     document.querySelector('form')?.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
-    await vi.waitFor(() => expect(document.querySelector('output')?.textContent).toContain('Verified private revision saved'));
+    await vi.waitFor(() =>
+      expect(document.querySelector('output')?.textContent).toContain('Verified private revision saved'),
+    );
     expect(document.querySelector<HTMLInputElement>('input[readonly]')?.value).toBe(revisionId);
     await expect(document.body).toBeAccessible();
   });

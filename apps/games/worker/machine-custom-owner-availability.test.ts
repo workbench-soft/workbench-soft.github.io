@@ -23,7 +23,10 @@ describe('Custom publication availability', () => {
           headers: { Origin: origin, Cookie: credential, 'Content-Type': 'application/json' },
           body: JSON.stringify(body),
         }),
-        id, 'custom-availability', sessions, queue,
+        id,
+        'custom-availability',
+        sessions,
+        queue,
       );
     const writes = storage.writes;
     expect((await reply({ expectedProfileId: id }, '')).status).toBe(403);
