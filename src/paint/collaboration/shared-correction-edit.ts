@@ -38,8 +38,7 @@ export function prepareSharedCorrectionEdit(
     if (!layer || layer.deleted || !layer.visible || layer.locked) throw new Error('Correction layer is unavailable.');
   }
   const current = admitSharedCorrectionDocument(base, before);
-  const stack =
-    request.stack === null ? null : validateSharedCorrectionStack(request.stack, base.header, target.kind);
+  const stack = request.stack === null ? null : validateSharedCorrectionStack(request.stack, base.header, target.kind);
   const previous =
     target.kind === 'composition'
       ? current.document.composition
