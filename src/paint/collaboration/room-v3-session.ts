@@ -19,10 +19,10 @@ export async function openRoomV3Session(options: V3SessionOptions) {
   const transport = createV3SessionTransport(options, ports, assertActive, (message, guard) =>
     runtime.queue(async () => {
       guard();
+      if (message.type === 'presence' || message.type === 'leave') return;
       if (message.type === 'state') await state.state(message);
       else if (message.type === 'update') await state.update(message);
-      else if (message.type !== 'presence' && message.type !== 'leave')
-        throw new SharedRoomFailure('operation');
+      else throw new SharedRoomFailure('operation');
       guard();
       await runtime.flags();
     }), runtime.fail);
@@ -55,7 +55,10 @@ export async function openRoomV3Session(options: V3SessionOptions) {
   return {
     connect,
     status: runtime.snapshot,
-    edit: (input: V3CorrectionInput) => runtime.action(() => commands.edit(structuredClone(input))),
+    edit(input: V3CorrectionInput) {
+      const captured = structuredClone(input);
+      return runtime.action(() => commands.edit(captured));
+    },
     undo: () => runtime.action(() => commands.inverse('undo')),
     redo: () => runtime.action(() => commands.inverse('redo')),
     retry: () => runtime.action(async () => {
@@ -64,8 +67,8 @@ export async function openRoomV3Session(options: V3SessionOptions) {
     }),
     close() {
       if (closing) return closing;
-      runtime.setPhase('closed');
       owner.abort();
+      runtime.setPhase('closed');
       transport.disconnect();
       state.dispose();
       closing = Promise.allSettled([connecting, runtime.drain()]).then(() => ports.close());
