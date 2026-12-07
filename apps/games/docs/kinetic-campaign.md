@@ -146,9 +146,22 @@ overflow explicitly rather than acknowledging lost credits.
 
 The internal profile storage adapter unions trusted room ledgers atomically,
 retains independent completions and handles idempotent retries. It is not a
-public credit-writing endpoint. Authenticated account namespaces, secure guest
-transfer, durable room-to-profile delivery and cross-device UI remain open.
-The storage tests do not establish signed-in cross-device synchronization.
+public credit-writing endpoint. The guest-profile API uses a separate
+SQLite Durable Object per profile, a random session secret in an HttpOnly,
+Secure, SameSite=Strict cookie scoped to /games/, and hashed credentials.
+An existing authorized device can issue one single-use transfer code, valid
+for ten minutes. Transfer redemption adds a device atomically; at most eight
+active devices are allowed. Creating or redeeming a profile requires an
+explicit sign-out of any existing profile. Revoking other devices invalidates
+outstanding transfer codes. Sessions expire after one year; signing out of the
+last device without another authorized device leaves the guest profile
+unrecoverable. Codes belong in request bodies, not links or backups.
+
+These are backend guest-profile identity endpoints, not signed-in accounts.
+Account-provider integration, accessible transfer UI, abuse limits,
+room-to-profile credit delivery, deletion and cross-device acceptance remain
+open. Offline data and arbitrary browser credit writes are never trusted as
+verified results. The storage tests do not establish signed-in synchronization.
 
 ## Content and compatibility contract
 
