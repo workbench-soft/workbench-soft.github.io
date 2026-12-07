@@ -23,7 +23,7 @@ export type V3SessionOptions = Omit<RoomHttpOptions, 'signal' | 'documentVersion
   epoch: number;
   consent: true;
   assertActive: () => void;
-  publish: (projection: CorrectionProjection, state: RoomV3State) => void;
+  publish: (projection: CorrectionProjection, state: RoomV3State) => void | Promise<void>;
   changed?: (status: V3SessionStatus) => void;
   websocket?: (url: string, protocols: string[]) => RoomSocket;
   scheduler?: RoomScheduler;
