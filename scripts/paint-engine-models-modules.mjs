@@ -1,6 +1,7 @@
 export const modelsModules = [
   'inpaint-mask',
   'inpaint-solve',
+  'inpaint',
   'inpaint-uniform',
   'inpaint-harmonic',
   'inpaint-donor-search',
