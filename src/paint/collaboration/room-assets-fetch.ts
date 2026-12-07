@@ -3,7 +3,7 @@ import { verifiedRoomAsset } from './room-assets-verify';
 import type { DocumentV2AssetRef } from './document-v2-types';
 import type { RoomStorage, StoredRoom } from './room-storage-types';
 
-export type RoomAssetContext = { storage: RoomStorage; record: StoredRoom; api?: RoomApi };
+export type RoomAssetContext = { storage: RoomStorage; record: Pick<StoredRoom, 'id' | 'origin' | 'room' | 'token'>; api?: RoomApi };
 export async function fetchRoomAsset(
   context: RoomAssetContext,
   digest: string,
