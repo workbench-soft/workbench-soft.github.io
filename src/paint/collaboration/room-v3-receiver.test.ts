@@ -41,7 +41,10 @@ describe('Paint v3 atomic peer projection', () => {
     const message = f.edit(1);
     const digest = f.stack.records[0]!.mask!.asset;
     const bytes = f.assets.get(digest)!;
-    f.assets.set(digest, bytes.map((byte) => byte ^ 1));
+    f.assets.set(
+      digest,
+      bytes.map((byte) => byte ^ 1),
+    );
     await expect(receiver.update(message)).rejects.toThrow('identity mismatch');
     expect(receiver.current()?.revision).toBe(1);
     expect(publish).toHaveBeenCalledOnce();
@@ -59,7 +62,12 @@ describe('Paint v3 atomic peer projection', () => {
     const f = await roomV3Fixture();
     let release!: () => void;
     const publish = vi.fn();
-    const ensureAssets = vi.fn(() => new Promise<void>((resolve) => { release = resolve; }));
+    const ensureAssets = vi.fn(
+      () =>
+        new Promise<void>((resolve) => {
+          release = resolve;
+        }),
+    );
     const receiver = createRoomV3Receiver({ identity, ensureAssets, readAsset: f.read, publish });
     const pending = receiver.state(f.state(1));
     const rejected = expect(pending).rejects.toMatchObject({ name: 'AbortError' });
