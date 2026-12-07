@@ -13,8 +13,9 @@ describe('Paint v3 session peer admission', () => {
     const publish = vi.mocked(f.options.publish);
     expect(publish.mock.calls.at(-1)?.[0].document.layers[0]?.colorCorrection).toEqual(f.local);
     expect(session.status().canUndo).toBe(false);
-    await expect(session.edit({ epoch: 1, revision: 1, target: { kind: 'layer', layerId: v2Layer }, correction: null }))
-      .rejects.toMatchObject({ code: 'conflict' });
+    await expect(
+      session.edit({ epoch: 1, revision: 1, target: { kind: 'layer', layerId: v2Layer }, correction: null }),
+    ).rejects.toMatchObject({ code: 'conflict' });
     expect(f.requests).toHaveLength(0);
     await session.close();
     f.doc.destroy();
