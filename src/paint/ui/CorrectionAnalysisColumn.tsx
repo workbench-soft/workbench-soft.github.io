@@ -4,15 +4,18 @@ import { CorrectionPreview } from './CorrectionPreview';
 import { CorrectionWhiteBalance } from './CorrectionWhiteBalance';
 import { CorrectionScopes } from './CorrectionScopes';
 import { scopeCopy } from './color-correction-scope-copy';
+import type { FullScopeSource } from './color-correction-full-scope-request';
 
 export function CorrectionAnalysisColumn({
   model,
   copy,
   locale,
+  fullScope,
 }: {
   model: ReturnType<typeof useColorCorrectionPanel>;
   copy: CorrectionCopy;
   locale?: string;
+  fullScope?: FullScopeSource;
 }) {
   const labels = scopeCopy(locale);
   return (
@@ -41,6 +44,7 @@ export function CorrectionAnalysisColumn({
         copy={copy}
         labels={labels}
         locale={locale}
+        fullScope={fullScope}
       />
     </div>
   );
