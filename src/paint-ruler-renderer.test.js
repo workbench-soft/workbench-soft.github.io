@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { createRulerRenderer } from '../public/paint/modules/ruler-renderer.js';
+import { createRulerRenderer as createStandaloneRulerRenderer } from '../public/paint/modules/ruler-renderer.js';
+import { createRulerRenderer as createCanonicalRulerRenderer } from './paint/engine/ruler-renderer';
 
 function fixture() {
   let width = 0;
@@ -44,7 +45,19 @@ function fixture() {
   return { canvas, counts: () => ({ width, height, allocations, paints }), restore: () => restored() };
 }
 
-describe('Paint ruler rendering', () => {
+describe.each([
+  { name: 'canonical', create: createCanonicalRulerRenderer },
+  { name: 'standalone', create: createStandaloneRulerRenderer },
+])('Paint ruler rendering ($name)', ({ create: createRulerRenderer }) => {
+  it('rejects invalid geometry without allocating or painting', () => {
+    const { canvas, counts } = fixture();
+    const draw = createRulerRenderer(canvas, false);
+    for (const zoom of [NaN, Infinity, 0, -1]) draw(800, 0, zoom, 1000, 1);
+    draw(-1, 0, 1, 1000, 1);
+    draw(800, 0, 1, -1, 1);
+    draw(800, 0, 1, 1000, 0);
+    expect(counts()).toEqual({ width: 0, height: 0, allocations: 0, paints: 0 });
+  });
   it('does not reallocate canvas buffers on panning or zoom', () => {
     const { canvas, counts } = fixture();
     const draw = createRulerRenderer(canvas, false);
