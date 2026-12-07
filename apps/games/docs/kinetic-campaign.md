@@ -158,6 +158,8 @@ last device without another authorized device leaves the guest profile
 unrecoverable. Codes belong in request bodies, not links or backups.
 
 These are backend guest-profile identity endpoints, not signed-in accounts.
+The public route is disabled by default (`PROFILE_API_ENABLED=0`) until
+credit delivery, abuse controls and the recovery interface are ready.
 Account-provider integration, accessible transfer UI, abuse limits,
 room-to-profile credit delivery, deletion and cross-device acceptance remain
 open. Offline data and arbitrary browser credit writes are never trusted as
