@@ -1,6 +1,8 @@
 import { useState } from 'preact/hooks';
 import { CampaignCards } from './CampaignCards.tsx';
 import { CampaignFilters } from './CampaignFilters.tsx';
+import { CampaignProgressScope } from './CampaignProgressScope.tsx';
+import type { RoomCampaignHistory } from '../../kinetic/room-campaign-history.ts';
 import { CampaignMap } from './CampaignMap.tsx';
 import { filteredCampaign, initialCampaignFilters, recommendedMission } from '../../kinetic/campaign-browser-model.ts';
 import type { CampaignRecord } from '../../kinetic/campaign-notebook.ts';
@@ -10,15 +12,26 @@ type Props = {
   connected: boolean;
   completed: ReadonlySet<number>;
   records: CampaignRecord[];
+  roomHistory?: RoomCampaignHistory;
+  roomConnected?: boolean;
   onChoose: (id: number) => void;
 };
 export function CuratedCampaign(props: Props) {
   const [filters, setFilters] = useState(initialCampaignFilters);
-  const missions = filteredCampaign(filters, props.completed);
-  const recommendation = recommendedMission(props.completed);
+  const [preferShared, setShared] = useState(false);
+  const shared = preferShared && !!props.roomHistory;
+  const completed = shared ? new Set(props.roomHistory!.completed) : props.completed;
+  const missions = filteredCampaign(filters, completed);
+  const recommendation = recommendedMission(completed);
   return (
     <>
       <p>Build from gravity experiments to complete causal machines. Difficulty and time are author estimates.</p>
+      <CampaignProgressScope
+        shared={shared}
+        history={props.roomHistory}
+        connected={props.roomConnected ?? false}
+        onChange={setShared}
+      />
       {recommendation && recommendation.id !== props.current && (
         <p class="campaign-recommendation">
           Recommended: <strong>{recommendation.title}</strong>{' '}
@@ -29,7 +42,7 @@ export function CuratedCampaign(props: Props) {
       )}
       <CampaignMap
         selected={filters.chapter}
-        completed={props.completed}
+        completed={completed}
         onSelect={(chapter) => setFilters({ ...filters, chapter })}
       />
       <CampaignFilters value={filters} onChange={setFilters} />
@@ -42,7 +55,7 @@ export function CuratedCampaign(props: Props) {
           </button>
         </p>
       )}
-      <CampaignCards {...props} missions={missions} />
+      <CampaignCards {...props} completed={completed} records={shared ? [] : props.records} missions={missions} />
     </>
   );
 }

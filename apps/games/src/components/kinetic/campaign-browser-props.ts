@@ -1,5 +1,6 @@
 import type { RecentProject } from '../../kinetic/recent-project-record.ts';
 import type { CampaignRecord } from '../../kinetic/campaign-notebook.ts';
+import type { RoomCampaignHistory } from '../../kinetic/room-campaign-history.ts';
 import type { Blueprint } from '../../shared/machine.ts';
 
 export type CampaignBrowserProps = {
@@ -7,6 +8,8 @@ export type CampaignBrowserProps = {
   room: string;
   connected: boolean;
   completed: number[];
+  roomHistory?: RoomCampaignHistory;
+  roomConnected?: boolean;
   records: CampaignRecord[];
   projects: RecentProject[];
   status: string;
