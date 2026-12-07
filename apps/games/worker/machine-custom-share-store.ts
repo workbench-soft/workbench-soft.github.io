@@ -1,6 +1,12 @@
 import { hashMemberToken, newMemberToken, validToken } from './machine-member-capability.ts';
-import { CUSTOM_REVISION_LIMIT, isRevisionId } from './machine-custom-publication-record.ts';
-import { CUSTOM_SHARES_KEY, CUSTOM_SHARE_LIFETIME, decodeCustomShares } from './machine-custom-share-record.ts';
+import { isRevisionId } from './machine-custom-publication-record.ts';
+import { isCustomShareMode, type CustomShareMode } from '../src/shared/machine-custom-share-mode.ts';
+import {
+  CUSTOM_SHARES_KEY,
+  CUSTOM_SHARE_LIFETIME,
+  CUSTOM_SHARE_LIMIT,
+  decodeCustomShares,
+} from './machine-custom-share-record.ts';
 import type { RoomStorage } from './machine-room-storage.ts';
 import type { CustomPublicationStore } from './machine-custom-publication-store.ts';
 
@@ -17,22 +23,22 @@ export class CustomShareStore {
     return decodeCustomShares(entries).filter((entry) => entry.expiresAt > now);
   }
 
-  async issue(revisionId: string, now = Date.now()) {
-    if (!isRevisionId(revisionId) || !(await this.publications.read(revisionId))) return;
-    const entries = (await this.active(now)).filter((entry) => entry.revisionId !== revisionId);
-    if (entries.length >= CUSTOM_REVISION_LIMIT) throw Error('Custom share limit reached');
+  async issue(revisionId: string, now = Date.now(), mode: CustomShareMode = 'player') {
+    if (!isRevisionId(revisionId) || !isCustomShareMode(mode) || !(await this.publications.read(revisionId))) return;
+    const entries = (await this.active(now)).filter((entry) => entry.revisionId !== revisionId || entry.mode !== mode);
+    if (entries.length >= CUSTOM_SHARE_LIMIT) throw Error('Custom share limit reached');
     const token = newMemberToken();
     const expiresAt = now + CUSTOM_SHARE_LIFETIME;
-    const share = { revisionId, hash: await hashMemberToken(token), expiresAt };
+    const share = { revisionId, hash: await hashMemberToken(token), expiresAt, mode };
     await this.storage.put({ [CUSTOM_SHARES_KEY]: [...entries, share] });
-    return { token, revisionId, expiresAt };
+    return { token, revisionId, expiresAt, mode };
   }
 
-  async revoke(revisionId: string, now = Date.now()) {
-    if (!isRevisionId(revisionId) || !(await this.publications.read(revisionId))) return false;
+  async revoke(revisionId: string, now = Date.now(), mode: CustomShareMode = 'player') {
+    if (!isRevisionId(revisionId) || !isCustomShareMode(mode) || !(await this.publications.read(revisionId))) return false;
     const entries = await this.active(now);
-    if (entries.some((entry) => entry.revisionId === revisionId))
-      await this.storage.put({ [CUSTOM_SHARES_KEY]: entries.filter((entry) => entry.revisionId !== revisionId) });
+    const remaining = entries.filter((entry) => entry.revisionId !== revisionId || entry.mode !== mode);
+    if (remaining.length !== entries.length) await this.storage.put({ [CUSTOM_SHARES_KEY]: remaining });
     return true;
   }
 
@@ -41,6 +47,7 @@ export class CustomShareStore {
     const hash = await hashMemberToken(token);
     const entry = (await this.active(now)).find((candidate) => candidate.hash === hash);
     if (!entry) return;
-    return this.publications.read(entry.revisionId);
+    const revision = await this.publications.read(entry.revisionId);
+    return revision ? { mode: entry.mode, revision } : undefined;
   }
 }

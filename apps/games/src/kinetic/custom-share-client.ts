@@ -1,3 +1,4 @@
+import { isCustomShareMode, type CustomShareMode } from '../shared/machine-custom-share-mode.ts';
 import { isMissionRecord, matchesMissionValue } from '../shared/machine-custom-canonical.ts';
 import { decodePlayerChallenge } from '../shared/machine-custom-player-import.ts';
 import { digest } from '../shared/machine-mission-rule-digest.ts';
@@ -5,9 +6,10 @@ import { validCustomRevisionId, validCustomShareCode } from './custom-share-addr
 
 const ROOT = '/games/profile/kinetic/';
 
-function ownerBody(profileId: string, revisionId: string) {
+function ownerBody(profileId: string, revisionId: string, mode?: CustomShareMode) {
   if (!validCustomRevisionId(revisionId)) throw Error('Enter a verified mission revision ID.');
-  return { expectedProfileId: profileId, revisionId };
+  if (mode !== undefined && !isCustomShareMode(mode)) throw Error('Invalid share mode.');
+  return { expectedProfileId: profileId, revisionId, ...(mode ? { mode } : {}) };
 }
 
 export function customShareClient(request = fetch) {
@@ -29,37 +31,38 @@ export function customShareClient(request = fetch) {
     return response;
   }
   return {
-    async issue(profileId: string, revisionId: string, signal: AbortSignal) {
-      const body = ownerBody(profileId, revisionId);
+    async issue(profileId: string, revisionId: string, signal: AbortSignal, mode?: CustomShareMode) {
+      const body = ownerBody(profileId, revisionId, mode);
+      const expectedMode = mode ?? 'player';
       const value: unknown = await (await post('custom-share', body, signal)).json();
       if (
         !isMissionRecord(value) ||
-        value.mode !== 'player' ||
+        value.mode !== expectedMode ||
         value.revisionId !== revisionId ||
         !validCustomShareCode(value.code) ||
         !value.code.startsWith(profileId + '.') ||
         typeof value.expiresAt !== 'number' ||
         !Number.isSafeInteger(value.expiresAt) ||
         value.expiresAt <= Date.now() ||
-        !matchesMissionValue(value, { mode: 'player', revisionId, code: value.code, expiresAt: value.expiresAt })
+        !matchesMissionValue(value, { mode: expectedMode, revisionId, code: value.code, expiresAt: value.expiresAt })
       )
         throw Error('Invalid share response.');
       return { code: value.code, expiresAt: value.expiresAt };
     },
-    async revoke(profileId: string, revisionId: string, signal: AbortSignal) {
-      const value: unknown = await (await post('custom-revoke-share', ownerBody(profileId, revisionId), signal)).json();
+    async revoke(profileId: string, revisionId: string, signal: AbortSignal, mode?: CustomShareMode) {
+      const value: unknown = await (await post('custom-revoke-share', ownerBody(profileId, revisionId, mode), signal)).json();
       if (!matchesMissionValue(value, { revoked: true })) throw Error('Invalid revocation response.');
     },
     async read(code: string, signal: AbortSignal) {
       if (!validCustomShareCode(code)) throw Error('Enter a valid player share code or link.');
       const value: unknown = await (await post('custom-shared-read', { code }, signal, true)).json();
-      if (!isMissionRecord(value) || value.mode !== 'player' || !isMissionRecord(value.revision))
+      if (!isMissionRecord(value) || !isCustomShareMode(value.mode) || !isMissionRecord(value.revision))
         throw Error('Invalid shared mission response.');
       const challenge = decodePlayerChallenge(value.revision.challenge);
       const revisionId = await digest(challenge);
-      if (!matchesMissionValue(value, { mode: 'player', revision: { schemaVersion: 1, revisionId, challenge } }))
+      if (!matchesMissionValue(value, { mode: value.mode, revision: { schemaVersion: 1, revisionId, challenge } }))
         throw Error('Invalid shared mission revision.');
-      return { challenge, revisionId };
+      return { challenge, revisionId, mode: value.mode };
     },
   };
 }

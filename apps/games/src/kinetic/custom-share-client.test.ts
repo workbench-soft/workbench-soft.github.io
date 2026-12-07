@@ -42,13 +42,17 @@ describe('Shared mission client', () => {
     const revisionId = await digest(challenge);
     const revision = { schemaVersion: 1, revisionId, challenge };
     request.mockResolvedValueOnce(Response.json({ mode: 'player', revision }));
-    expect(await client.read(code, signal)).toEqual({ challenge, revisionId });
+    expect(await client.read(code, signal)).toEqual({ challenge, revisionId, mode: 'player' });
     expect(request.mock.calls[0][1]).toMatchObject({
       credentials: 'omit',
       method: 'POST',
       body: JSON.stringify({ code }),
       referrerPolicy: 'no-referrer',
     });
+    request.mockResolvedValueOnce(Response.json({ mode: 'viewer', revision }));
+    expect(await client.read(code, signal)).toEqual({ challenge, revisionId, mode: 'viewer' });
+    request.mockResolvedValueOnce(Response.json({ mode: 'editor', revision }));
+    await expect(client.read(code, signal)).rejects.toThrow('Invalid shared mission response');
     request.mockResolvedValueOnce(Response.json({ mode: 'player', revision: { ...revision, reference: [] } }));
     await expect(client.read(code, signal)).rejects.toThrow('Invalid shared mission revision');
   });

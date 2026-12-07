@@ -163,3 +163,16 @@ to discover newly saved revisions. Listing uses a bounded same-origin
 revalidates the stored revision digest before returning summaries. The list
 contains no reference solution, hint, access code or token hash. It remains
 private and inaccessible when the release gates are disabled.
+
+### Viewer access
+
+Choose **Viewer — inspect only** or **Player — build and test locally** in
+**Manage mission sharing**. Each mode has its own seven-day capability; rotating
+or revoking one leaves the other intact. Existing player links retain their
+permissions. A viewer opens the read-only scene, goal, inventory and locked
+parts without construction or checkpoint controls. The role comes from the
+server's stored capability, not a URL parameter. Both modes expose only the
+solution-free challenge. Viewer mode controls this application's experience;
+it cannot prevent recipients from independently copying information they can
+read. Editor mode and attributed remixing are not enabled yet. All sharing
+remains behind the existing disabled release flags.

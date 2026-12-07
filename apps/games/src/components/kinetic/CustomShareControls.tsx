@@ -1,3 +1,4 @@
+import { isCustomShareMode } from '../../shared/machine-custom-share-mode.ts';
 import type { CustomShareClient } from '../../kinetic/custom-share-client.ts';
 import { useCustomShare } from './use-custom-share.ts';
 
@@ -9,11 +10,11 @@ type Props = {
   client?: CustomShareClient;
 };
 export function CustomShareControls({ profileId, initialRevision, fixedRevision, disabled, client }: Props) {
-  const { revision, link, busy, message, ready, select, run } = useCustomShare(profileId, initialRevision, client);
+  const { revision, mode, link, busy, message, ready, select, changeMode, run } = useCustomShare(profileId, initialRevision, client);
   return (
     <details>
-      <summary>Manage player sharing</summary>
-      <p>Anyone with the link can play this exact revision for seven days. The reference solution stays private.</p>
+      <summary>Manage mission sharing</summary>
+      <p>Links grant access to this exact revision for seven days. The reference solution stays private.</p>
       <fieldset disabled={disabled || busy}>
         <legend>Share a verified revision</legend>
         <label>
@@ -26,12 +27,25 @@ export function CustomShareControls({ profileId, initialRevision, fixedRevision,
             maxLength={64}
           />
         </label>
+        <label>
+          Access mode
+          <select
+            value={mode}
+            onChange={(event) => {
+              const value = event.currentTarget.value;
+              if (isCustomShareMode(value)) changeMode(value);
+            }}
+          >
+            <option value="player">Player — build and test locally</option>
+            <option value="viewer">Viewer — inspect only</option>
+          </select>
+        </label>
         <div class="campaign-actions">
           <button type="button" disabled={!ready} onClick={() => void run()}>
-            Generate or replace player link
+            Generate or replace {mode} link
           </button>
           <button type="button" disabled={!ready} onClick={() => void run(true)}>
-            Revoke player link
+            Revoke {mode} link
           </button>
         </div>
       </fieldset>
@@ -39,7 +53,7 @@ export function CustomShareControls({ profileId, initialRevision, fixedRevision,
       {link && (
         <div>
           <label>
-            Copy this player link
+            Copy this {mode} link
             <input type="text" readOnly value={link.url} onFocus={(event) => event.currentTarget.select()} />
           </label>
           <p>Expires {new Date(link.expiresAt).toLocaleString()}.</p>
