@@ -1,0 +1,53 @@
+name: Kinetic profile erasure acceptance
+
+# Destructive acceptance runs only against a fresh isolated local Worker.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'apps/games/worker/machine-profile*.ts'
+      - 'apps/games/worker/machine-room-profile*.ts'
+      - 'apps/games/worker/machine-community*.ts'
+      - 'apps/games/worker/machine-room*.ts'
+      - 'apps/games/worker/index.ts'
+      - 'apps/games/scripts/kinetic-profile-acceptance*.ts'
+      - 'apps/games/wrangler.jsonc'
+      - '.github/workflows/kinetic-profile-acceptance.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kinetic-profile-acceptance
+  cancel-in-progress: false
+
+jobs:
+  isolated:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: apps/games
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78
+        with:
+          working_directory: apps/games
+      - run: mise x -- pnpm install --frozen-lockfile
+      - run: mise run build
+      - name: Exercise deletion and alarm-driven unlink on disposable storage
+        run: |
+          state="$(mktemp -d "$RUNNER_TEMP/kinetic-profile.XXXXXX")"
+          log="$state/worker.log"
+          fixture="$(printf '%064d' 0)"
+          mise x -- pnpm exec wrangler dev --local --ip 127.0.0.1 --port 8787 --persist-to "$state/storage" \
+            --var PROFILE_API_ENABLED:1 --var PROFILE_ERASURE_ENABLED:1 \
+            --var "PROFILE_CREATION_ADMISSION_SECRET:$fixture" > "$log" 2>&1 &
+          worker=$!
+          trap 'kill "$worker" 2>/dev/null || true; rm -rf "$state"' EXIT
+          curl --fail --retry 30 --retry-connrefused --retry-delay 1 http://127.0.0.1:8787/games/kinetic/ > /dev/null
+          mise x -- node scripts/kinetic-profile-acceptance.ts
