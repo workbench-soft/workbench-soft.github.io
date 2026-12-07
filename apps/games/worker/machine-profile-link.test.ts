@@ -32,7 +32,10 @@ describe('Room-to-profile authorization', () => {
     expect((await link(req(editor.token, 'd'.repeat(64)))).status).toBe(403);
     expect((await link(req(editor.token, token, 'https://foreign.test'))).status).toBe(403);
     expect(await readProfileDeliveries(storage)).toEqual([]);
-    const stale = new Request(req(editor.token), { body: JSON.stringify({ expectedProfileId: 'c'.repeat(32) }) });
+    const stale = new Request(req(editor.token), {
+      method: 'POST',
+      body: JSON.stringify({ expectedProfileId: 'c'.repeat(32) }),
+    });
     expect((await link(stale)).status).toBe(409);
     expect(await readProfileDeliveries(storage)).toEqual([]);
     const linked = await link(req(editor.token));
