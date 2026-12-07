@@ -34,10 +34,20 @@ export async function run(t, context) {
     const message = await peer.wait((message) => message.type === 'update' && message.id === body.id);
     assert.equal(message.revision, ack.revision);
     assert.deepEqual(value(await state(service, f, viewer.token), key).stack.records[0].mask.asset, mask);
-    assert.deepEqual(new Uint8Array(await (await service.request(f.path + '/assets/' + mask, {
-      token: viewer.token,
-    })).arrayBuffer()), coverage);
-    assert.equal((await service.request(f.path + '/assets/' + mask, { method: 'DELETE', token: f.ownerToken })).status, 409);
+    assert.deepEqual(
+      new Uint8Array(
+        await (
+          await service.request(f.path + '/assets/' + mask, {
+            token: viewer.token,
+          })
+        ).arrayBuffer(),
+      ),
+      coverage,
+    );
+    assert.equal(
+      (await service.request(f.path + '/assets/' + mask, { method: 'DELETE', token: f.ownerToken })).status,
+      409,
+    );
     context.mask = mask;
     context.proposed = proposed;
     context.body = body;
