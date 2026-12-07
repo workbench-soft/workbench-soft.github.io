@@ -9,6 +9,8 @@ import { customOwnerAction, customOwnerEnabled } from './machine-custom-owner-pa
 import { routeCustomOwner } from './machine-custom-owner-router.ts';
 import { CUSTOM_SHARE_PATH } from './machine-custom-share-code.ts';
 import { routeCustomShare } from './machine-custom-share-http.ts';
+import { communityAction, type CommunityEnv } from './machine-community-path.ts';
+import { routeCommunity } from './machine-community-router.ts';
 
 export { RoomObject } from './room-object.ts';
 export { MachineRoom } from './machine-room.ts';
@@ -20,11 +22,8 @@ export default {
   async fetch(request, env): Promise<Response> {
     const url = new URL(request.url);
     if (url.pathname === CAMPAIGN_HINT_PATH) return campaignHintResponse(request);
-    const profileEnv = env as Env & {
-      PROFILES: DurableObjectNamespace;
-      PROFILE_API_ENABLED?: string;
-      CUSTOM_PUBLICATION_ENABLED?: string;
-    };
+    const profileEnv = env as Env & CommunityEnv & { PROFILES: DurableObjectNamespace };
+    if (communityAction(url.pathname)) return routeCommunity(request, profileEnv.PROFILES, profileEnv);
     if (url.pathname === CUSTOM_SHARE_PATH)
       return routeCustomShare(request, profileEnv.PROFILES, customOwnerEnabled(profileEnv));
     if (customOwnerAction(url.pathname))

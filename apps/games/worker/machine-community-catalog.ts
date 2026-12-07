@@ -29,6 +29,12 @@ export class CommunityCatalog {
     });
   }
 
+  ownerListings(ownerId: string) {
+    return this.storage.run(async (records) =>
+      records.filter((r) => r.ownerId === ownerId).map(({ summary, state }) => ({ summary, state })),
+    );
+  }
+
   // Internal moderation queue only. Never expose reporter identities or owner credentials.
   reviewQueue() {
     return this.storage.run(async (records) =>
