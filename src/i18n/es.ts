@@ -533,6 +533,10 @@ const es: Catalog = {
             ['Actualizaciones Android', 'El APK de GitHub instala su versión nueva. Play actualiza la suya.'],
             ['Anuncios', 'Anuncios hasta comprar Remove ads. El teléfono del desarrollador abre sin ellos.'],
             ['Idiomas', 'Las pantallas siguen al teléfono o al navegador, y las lecciones están en 10 idiomas.'],
+            [
+              'Recuperar descargas de sonidos',
+              'Vuelve a descargar los sonidos sin recargar la página. Cerrar el mensaje no interrumpe la descarga; el texto de ayuda y los enlaces mantienen su comportamiento habitual.',
+            ],
           ],
         },
       ],
@@ -591,6 +595,10 @@ const es: Catalog = {
             [
               'Listas largas',
               'En Android, un control verde en el borde derecho lleva una lista de 80 artículos a cualquier punto. Se desvanece 1,5 segundos después de parar.',
+            ],
+            [
+              'Guardar cambios y recuperar la opción Deshacer',
+              'Los valores editados se conservan hasta que se guardan correctamente. Listo y Atrás esperan los últimos cambios; puedes reintentar el guardado o la acción Deshacer si fallan.',
             ],
           ],
         },
@@ -1759,6 +1767,10 @@ const es: Catalog = {
             [
               'Reacciones y manos levantadas',
               'Un corazón, aplausos, risa, fiesta o fuegos artificiales suben desde tu recuadro y sobre la pizarra. Una mano levantada sigue ahí hasta que la bajas.',
+            ],
+            [
+              'Recuperar una invitación',
+              'Cancela o modifica la búsqueda de un código de sala mientras está en curso. Si falla la copia o el uso compartido, selecciona toda la invitación y envíala manualmente.',
             ],
           ],
         },

@@ -127,6 +127,8 @@ const arch: Arch = {
       "Une tâche de build rassemble le texte de licence de chaque paquet dans un fichier de l'app. L'écran des réglages les liste depuis ce fichier.",
     'Long lists':
       'Le paquet fast-scroll du studio enveloppe chaque longue liste. La liste suit le curseur à chaque image, et un curseur caché laisse passer les appuis.',
+    'Saving edits and recovering Undo':
+      'Le formulaire conserve le dernier brouillon jusqu’à confirmation de l’enregistrement. La navigation attend les écritures en cours et la barre d’annulation conserve l’action échouée pour la relancer.',
   },
 };
 

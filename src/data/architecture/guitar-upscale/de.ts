@@ -146,6 +146,8 @@ const arch: Arch = {
     Ads: 'AdMob zeigt Banner und Vollbildwerbung in den Apps. Ein Kauf von Remove ads in Google Play oder der Entwicklerschlüssel auf dem Telefon schaltet sie ab.',
     Languages:
       'i18next hält den App-Text in 10 Katalogen und folgt der Sprache von Telefon oder Browser. Die Lernseiten entstehen je Sprache unter einem eigenen Pfad.',
+    'Recovering sound downloads':
+      'Der Zustand der Sound-Bereitschaft speichert Ladefehler und lädt die Samples erneut. Das Schließen der Meldung ändert die Anzeige, ohne einen aktiven Download abzubrechen.',
   },
 };
 

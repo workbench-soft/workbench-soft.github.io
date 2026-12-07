@@ -159,6 +159,8 @@ const arch: Arch = {
       'Én felles modul viser boblen etter en hover eller et langt trykk. Et langt trykk viser navnet og trykker ikke på knappen.',
     'Close Farnear and take back its permissions':
       'Siden avslutter samtalen og ringingen og ber Android-skallet gi fra seg tillatelsene og lukke seg. En nettleser får stegene for å nullstille dem for hånd.',
+    'Recovering an invitation':
+      'Søket etter romkode beholder avbruddstilstanden og ignorerer sene svar. Hvis kopiering eller deling mislykkes, blir hele invitasjonen værende i et tekstfelt der den kan velges.',
   },
 };
 

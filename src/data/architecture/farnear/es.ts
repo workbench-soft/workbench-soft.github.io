@@ -169,6 +169,8 @@ const arch: Arch = {
       'Un módulo compartido muestra la burbuja tras pasar el ratón o una pulsación larga. La pulsación larga muestra el nombre y no pulsa el botón.',
     'Close Farnear and take back its permissions':
       'La página corta la llamada y el timbre, y pide al envoltorio de Android que suelte sus permisos y se cierre. Un navegador recibe los pasos para reiniciarlos a mano.',
+    'Recovering an invitation':
+      'La búsqueda del código conserva el estado de cancelación e ignora las respuestas tardías. Si falla el portapapeles o el envío, la invitación completa permanece como texto seleccionable.',
   },
 };
 

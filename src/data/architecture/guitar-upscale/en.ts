@@ -140,6 +140,8 @@ const arch: Arch = {
     Ads: 'AdMob shows the banner and the full screen ad in the phone apps. A Remove ads purchase in Google Play or the developer key on the phone turns them off.',
     Languages:
       'i18next holds the app text in 10 catalogs and follows the phone or browser language. The lesson pages are built per language under their own path.',
+    'Recovering sound downloads':
+      'The sound-readiness state retains download errors and retries loading samples; closing the message changes the display without cancelling an active request.',
   },
 };
 

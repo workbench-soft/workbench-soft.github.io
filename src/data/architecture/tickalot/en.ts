@@ -124,6 +124,8 @@ const arch: Arch = {
       'A build task collects the licence text of each package into a file inside the app. The Settings screen lists them from that file.',
     'Long lists':
       'The studio’s fast-scroll package wraps each long list. The list follows the dragged thumb once per frame, and a hidden thumb lets taps through.',
+    'Saving edits and recovering Undo':
+      'The form keeps the latest draft until the persistence boundary acknowledges it. Navigation waits for pending writes, and the Undo bar retains its failed action for retry.',
   },
 };
 

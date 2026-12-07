@@ -133,6 +133,8 @@ const arch: Arch = {
       'Una tarea de build reúne el texto de licencia de cada paquete en un archivo dentro de la app. La pantalla de Ajustes los lista desde ese archivo.',
     'Long lists':
       'El paquete fast-scroll del estudio envuelve cada lista larga. La lista sigue al control en cada fotograma, y un control oculto deja pasar los toques.',
+    'Saving edits and recovering Undo':
+      'El formulario conserva el último borrador hasta que se confirma la escritura. La navegación espera las operaciones pendientes y la barra Deshacer retiene la acción fallida para reintentarla.',
   },
 };
 
