@@ -4,12 +4,15 @@ import { ProfileProgress } from './machine-profile-progress.ts';
 import { PROFILE_PATH, validProfileId } from './machine-profile-credential.ts';
 import { profileResponse } from './machine-profile-http.ts';
 import { RoomQueue } from './machine-room-queue.ts';
+import { CustomOwnerHttp } from './machine-custom-owner-http.ts';
+import { customOwnerEnabled, isCustomOwnerAction, ownerError } from './machine-custom-owner-path.ts';
 import { internalProfileResponse, PROFILE_INTERNAL_ORIGIN } from './machine-profile-internal.ts';
 
 export class MachineProfile extends DurableObject<Env> {
   private readonly sessions = new ProfileSessions(this.ctx.storage);
   private readonly progress = new ProfileProgress(this.ctx.storage);
   private readonly queue = new RoomQueue();
+  private readonly custom = new CustomOwnerHttp(this.ctx.storage);
 
   fetch(request: Request) {
     const url = new URL(request.url);
@@ -19,6 +22,11 @@ export class MachineProfile extends DurableObject<Env> {
     const [profileId, action, extra] = path.slice(PROFILE_PATH.length + 1).split('/');
     if (!path.startsWith(PROFILE_PATH + '/') || !validProfileId(profileId) || !action || extra !== undefined)
       return new Response('Not found', { status: 404 });
+    if (isCustomOwnerAction(action)) {
+      const env = this.env as Env & { PROFILE_API_ENABLED?: string; CUSTOM_PUBLICATION_ENABLED?: string };
+      if (!customOwnerEnabled(env)) return ownerError(404, 'Not found');
+      return this.custom.respond(request, profileId, action, this.sessions, this.queue);
+    }
     return this.queue.run(() => profileResponse(request, profileId, action, this.sessions, this.progress));
   }
 }

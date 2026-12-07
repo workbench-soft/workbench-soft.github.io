@@ -6,11 +6,13 @@ import {
   fragmentLink,
   fragmentSetting,
 } from './kinetic-fragment-fixture-support.ts';
+import { openPanel } from './kinetic-panel-smoke-support.ts';
 import { connected, until } from './kinetic-smoke-helpers.ts';
 import { runReady } from './kinetic-run-support.ts';
 import type { TraceWatch } from './kinetic-trace-observer.ts';
 
 export async function traceFixture(host: Page, viewer: Page, watches: TraceWatch[]) {
+  await openPanel(host, 'inspector');
   await host.getByRole('button', { name: 'New private workshop', exact: true }).click();
   await host.waitForURL((url) => url.searchParams.get('room')?.startsWith('p-') === true);
   await runReady(host, watches[0]);

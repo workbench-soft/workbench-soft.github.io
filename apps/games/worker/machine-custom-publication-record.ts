@@ -26,6 +26,7 @@ export async function decodeCustomRevision(value: unknown, id: string): Promise<
     throw Error('Invalid custom revision.');
   const challenge = decodePlayerChallenge(value.challenge);
   const revision: CustomRevision = { schemaVersion: 1, revisionId: id, challenge };
-  if (!matchesMissionValue(value, revision) || (await digest(challenge)) !== id) throw Error('Invalid custom revision.');
+  if (!matchesMissionValue(value, revision) || (await digest(challenge)) !== id)
+    throw Error('Invalid custom revision.');
   return revision;
 }
