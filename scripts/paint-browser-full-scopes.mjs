@@ -21,7 +21,9 @@ export async function verifyFullScopeTargets(browser) {
     assert.equal(cases.composition.cases, 9);
     assert.equal(cases.composition.scratchCanvases, 18);
     assert.ok(cases.composition.maxPixels <= 65_536);
-    console.log('Full-resolution layer and composition scopes: exact densities, bounded canvases and cancellation passed');
+    console.log(
+      'Full-resolution layer and composition scopes: exact densities, bounded canvases and cancellation passed',
+    );
   } finally {
     await page.close();
   }
