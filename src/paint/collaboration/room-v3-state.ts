@@ -2,7 +2,7 @@ import type { State } from '../../../apps/paint/src/protocol';
 import { limits } from '../../../apps/paint/src/protocol';
 import { SharedRoomFailure } from './room-api';
 import { decodeRoomBytes } from './room-bytes';
-import { roomKeys, roomObject, roomUuid, serverMember, serverName } from './room-load-values';
+import { roomKeys, roomObject, roomUuid, serverMember, cachedServerMember, serverName } from './room-load-values';
 import { validatePaintPresence } from './presence-validation';
 import type { PresenceSize } from './presence-types';
 
@@ -24,7 +24,7 @@ export function readRoomV3State(value: unknown, expected: RoomV3Identity, size?:
     'durable',
     'participants',
   ]);
-  const member = serverMember(input.member, cached);
+  const member = (cached ? cachedServerMember : serverMember)(input.member);
   if (
     input.documentVersion !== 3 ||
     input.room !== expected.room ||
