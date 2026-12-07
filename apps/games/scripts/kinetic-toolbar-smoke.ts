@@ -14,10 +14,10 @@ export async function toolbarSmoke(a: Page, b: Page) {
   assert.ok(before?.orbit);
   const direction = before.yaw > 0 ? 'orbit-left' : 'orbit-right';
   await menu.selectOption(direction);
-  await a.waitForFunction(
-    ({ key, yaw }) => JSON.parse(localStorage.getItem(key) ?? 'null')?.yaw !== yaw,
-    { key: VIEW_KEY, yaw: before.yaw },
-  );
+  await a.waitForFunction(({ key, yaw }) => JSON.parse(localStorage.getItem(key) ?? 'null')?.yaw !== yaw, {
+    key: VIEW_KEY,
+    yaw: before.yaw,
+  });
   const after = decodeView(await a.evaluate((key) => localStorage.getItem(key), VIEW_KEY));
   assert.ok(after?.orbit);
   assert.ok(Math.abs(after.yaw - before.yaw) > 0.01);
