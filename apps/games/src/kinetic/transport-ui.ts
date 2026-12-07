@@ -6,12 +6,20 @@ import type { EditorState } from './state.ts';
 import { el } from './dom.ts';
 import { cancelPointers } from './pointer-edit.ts';
 import { setTool } from './inspector.ts';
+import { runClient } from './run-control-state.ts';
+import { runControlModel } from './run-control-model.ts';
+import { readSaveStatus } from './save-status-state.ts';
+import { submitRunControl } from './run-outbox-ui.ts';
+import { updateRunClock } from './run-clock-ui.ts';
+import { updateStarterHint } from './starter-hint.ts';
 
 const rendered = new WeakMap<EditorState, string>();
 
 function modelFor(s: EditorState) {
   const issue = s.running ? undefined : mechanicalRunIssue(s.design, s.level);
-  return transportModel(s.connected, s.phase, s.member?.role !== 'viewer', issue);
+  const run = runControlModel(s, runClient(s), readSaveStatus(s), issue);
+  const model = transportModel(s.connected, s.phase, s.member?.role !== 'viewer' && !run.reason, issue);
+  return { ...model, blockedReason: run.reason || model.blockedReason };
 }
 
 export function simulationAction(s: EditorState, action: TransportAction) {
@@ -25,8 +33,25 @@ export function simulationAction(s: EditorState, action: TransportAction) {
 
 export function updateTransport(s: EditorState) {
   const model = modelFor(s);
-  const key = JSON.stringify(model);
-  if (rendered.get(s) === key) return;
-  render(h(SimulationTransport, { model, onAction: (action) => simulationAction(s, action) }), el('transport-panel'));
+  const run = runControlModel(s, runClient(s), readSaveStatus(s), mechanicalRunIssue(s.design, s.level));
+  updateStarterHint(s, model, () => simulationAction(s, 'play'));
+  const { tick: _, elapsedMs: __, ...stable } = run;
+  const key = JSON.stringify([model, stable]);
+  if (rendered.get(s) === key) {
+    updateRunClock(s);
+    return;
+  }
+  render(
+    h(SimulationTransport, {
+      model,
+      run,
+      onAction: (action) => simulationAction(s, action),
+      onStep: () => submitRunControl(s, { t: 'step', expectedTick: runClient(s).view?.tick ?? 0 }),
+      onSpeed: (speed) => submitRunControl(s, { t: 'speed', speed }),
+      onTiming: () => updateRunClock(s),
+    }),
+    el('transport-panel'),
+  );
   rendered.set(s, key);
+  updateRunClock(s);
 }

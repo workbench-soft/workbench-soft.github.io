@@ -1,16 +1,29 @@
 import type { ConnectionModel } from '../../kinetic/connection-model.ts';
+import { PortControls, type PortHandlers } from './PortControls.tsx';
 
 type Props = { model: ConnectionModel; onAction: () => void };
-type ConnectProps = { model: ConnectionModel; onAction: (port?: 'set' | 'reset') => void };
+type ConnectProps = PortHandlers & { model: ConnectionModel; onAction: (port?: 'set' | 'reset') => void };
 
-export function ConnectAction({ model, onAction }: ConnectProps) {
+export function ConnectAction({ model, onAction, ...ports }: ConnectProps) {
   return (
     <>
-      <button id="connect-selected" disabled={!model.canConnect} onClick={() => onAction()}>
+      <PortControls model={model.ports} {...ports} />
+      <button
+        id="connect-selected"
+        disabled={!model.ports.hasPart}
+        aria-disabled={!model.canConnect || undefined}
+        aria-describedby="connection-preview connection-reason"
+        onClick={() => onAction()}
+      >
         {model.label}
       </button>
-      {model.namedPorts.map((port) => (
-        <button key={port} onClick={() => onAction(port)}>
+      {(model.hasNamedPorts ? (['set', 'reset'] as const) : []).map((port) => (
+        <button
+          key={port}
+          aria-disabled={!model.namedPorts.includes(port) || undefined}
+          aria-describedby="connection-reason"
+          onClick={() => onAction(port)}
+        >
           Connect to {port.toUpperCase()}
         </button>
       ))}
@@ -23,7 +36,13 @@ export function ConnectAction({ model, onAction }: ConnectProps) {
 
 export function DisconnectAction({ model, onAction }: Props) {
   return (
-    <button id="disconnect-selected" disabled={!model.canDisconnect} onClick={onAction}>
+    <button
+      id="disconnect-selected"
+      disabled={!model.ports.hasPart}
+      aria-disabled={!model.canDisconnect || undefined}
+      aria-describedby="connection-reason"
+      onClick={onAction}
+    >
       Disconnect all links from selected part
     </button>
   );

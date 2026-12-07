@@ -20,6 +20,8 @@ describe('Workbench toolbar model', () => {
     expect(toolbarModel({ ...state, placement: 'ball' }).select).toBe(false);
     expect(toolbarModel({ ...state, tool: 'pan', orbit: true })).toMatchObject({ pan: true, orbit: true });
     expect(toolbarModel({ ...state, tool: 'link' }).link).toBe(true);
+    expect(toolbarModel(state).quality).toBe('auto');
+    expect(toolbarModel({ ...state, quality: 'low' }).quality).toBe('low');
   });
 
   it('does not allow linking while disconnected, running or viewing', () => {

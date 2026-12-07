@@ -4,7 +4,7 @@ import {
   createRasterTransformCache,
   transformedBounds,
 } from '../../public/paint/modules/raster-transform-source.js';
-import { trimHistory } from '../../public/paint/modules/history-budget.js';
+import { trimHistory } from '../paint/engine/history-budget';
 
 describe('Paint raster transform source', () => {
   it('composes shrinking and enlarging into the original transform', () => {

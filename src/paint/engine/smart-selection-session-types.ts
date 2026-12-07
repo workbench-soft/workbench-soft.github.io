@@ -14,6 +14,7 @@ export type SmartPrompt = {
 export type SmartWorker = {
   onmessage: ((event: MessageEvent<Parameters<typeof dispatchSmartReply>[0]>) => void) | null;
   onerror: ((event: Pick<ErrorEvent, 'message' | 'preventDefault'>) => void) | null;
+  onmessageerror: (() => void) | null;
   terminate(): void;
   postMessage(prompt: SmartPrompt, transfer?: Transferable[]): void;
 };

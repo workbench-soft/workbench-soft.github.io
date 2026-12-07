@@ -51,7 +51,7 @@ export function libraryMatcher(filter: LibraryFilter): (row: LibraryRow) => bool
 
 const availability = (row: LibraryRow) => (!row.allowed ? 2 : row.available ? 0 : 1);
 
-export function libraryOrder(rows: LibraryRow[], recent: Kind[] = []): LibraryRow[] {
+export function libraryOrder(rows: LibraryRow[], recent: readonly Kind[] = []): LibraryRow[] {
   const rank = new Map(recent.map((kind, index) => [kind, index]));
   return rows.toSorted(
     (a, b) =>

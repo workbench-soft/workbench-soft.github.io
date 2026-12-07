@@ -32,7 +32,7 @@ export function useTutorialDialog(
     if (!document.querySelector('dialog[open]'))
       document.getElementById('tutorial-help')?.focus({ preventScroll: true });
   };
-  async function start() {
+  async function start(action: typeof onStart = onStart) {
     if (pending.current) return;
     pending.current = true;
     const token = ++intent.current;
@@ -40,7 +40,7 @@ export function useTutorialDialog(
     setBusy(true);
     setError('');
     try {
-      await onStart(current);
+      await action(current);
       if (current()) close();
     } catch (failure) {
       if (current())

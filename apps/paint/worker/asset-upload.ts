@@ -43,7 +43,7 @@ export async function writeAsset(
           width: String(width),
           height: String(height),
           kind,
-          version: room.required().documentVersion === 2 ? '2' : '1',
+          version: (room.required().documentVersion ?? 1) >= 2 ? '2' : '1',
         },
         httpMetadata: {
           contentType: kind === 'rgba' ? 'application/vnd.paint.rgba' : 'application/vnd.paint.mask8',

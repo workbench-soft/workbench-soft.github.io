@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from 'vitest';
 
 vi.mock('../../worker/room-object.ts', () => ({ RoomObject: vi.fn<() => void>() }));
 vi.mock('../../worker/machine-room.ts', () => ({ MachineRoom: vi.fn<() => void>() }));
+vi.mock('../../worker/machine-profile-object.ts', () => ({ MachineProfile: vi.fn<() => void>() }));
 
 // Keep Worker globals out of the browser TypeScript program while testing the real entry.
 const entryPath = '../../worker/index.ts';
@@ -25,6 +26,21 @@ describe('Kinetic final hint deployment route', () => {
     const asset = await worker.fetch(new Request('https://games.example.test/games/kinetic/'), env);
     expect(await asset.text()).toBe('asset');
     expect(fetch).toHaveBeenCalledOnce();
+  });
+
+  it('keeps the unfinished guest profile API closed by default', async () => {
+    const fetch = vi.fn<(request: Request) => Promise<Response>>(async () => new Response('asset'));
+    const response = await worker.fetch(
+      new Request('https://games.example.test/games/profile/kinetic/create', { method: 'POST' }),
+      { ASSETS: { fetch } },
+    );
+    expect(response.status).toBe(404);
+    const link = await worker.fetch(
+      new Request('https://games.example.test/games/ws/machine/' + 'a'.repeat(24) + '/profile-link', { method: 'POST' }),
+      { ASSETS: { fetch } },
+    );
+    expect(link.status).toBe(404);
+    expect(fetch).not.toHaveBeenCalled();
   });
 
   it('enables the exact public API path in Cloudflare asset-first routing', () => {

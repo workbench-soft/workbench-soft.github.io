@@ -10087,5 +10087,679 @@
         "kind": "heavyFrictionClutch"
       }
     ]
+  },
+  {
+    "title": "Double permission — exact route",
+    "description": "Two independent falling balls must trigger both sensors before the conveyor starts. Deliver the crate with the AND gate.",
+    "hint": "One permission should not run the machine.",
+    "parts": [
+      {
+        "id": "challenge-ball-a",
+        "kind": "ball",
+        "x": 100,
+        "y": 50,
+        "a": 0
+      },
+      {
+        "id": "challenge-ball-b",
+        "kind": "ball",
+        "x": 230,
+        "y": 70,
+        "a": 0
+      },
+      {
+        "id": "challenge-sensor-a",
+        "kind": "sensor",
+        "x": 100,
+        "y": 100,
+        "a": 0
+      },
+      {
+        "id": "challenge-sensor-b",
+        "kind": "sensor",
+        "x": 230,
+        "y": 135,
+        "a": 0
+      },
+      {
+        "id": "challenge-ball",
+        "kind": "crate",
+        "x": 385,
+        "y": 125,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "x": 535,
+        "y": 265,
+        "kind": "deliver",
+        "via": ["andGate", "switchedBelt"],
+        "viaIds": ["role-andGate", "role-switchedBelt"]
+      }
+    ],
+    "inventory": {
+      "andGate": 1,
+      "switchedBelt": 1
+    },
+    "budget": 2,
+    "wires": 3,
+    "evidenceRoles": [
+      {
+        "id": "role-andGate",
+        "kind": "andGate"
+      },
+      {
+        "id": "role-switchedBelt",
+        "kind": "switchedBelt"
+      }
+    ]
+  },
+  {
+    "title": "Either way — exact route",
+    "description": "Choose either trigger sensor to start the blower through an OR gate. Both paths can work; you only have two wires.",
+    "hint": "Pick one of the two sensors, wire it to OR, then wire OR to the blower.",
+    "parts": [
+      {
+        "id": "challenge-ball-a",
+        "kind": "ball",
+        "x": 100,
+        "y": 80,
+        "a": 0
+      },
+      {
+        "id": "challenge-ball-b",
+        "kind": "ball",
+        "x": 200,
+        "y": 80,
+        "a": 0
+      },
+      {
+        "id": "challenge-sensor-a",
+        "kind": "sensor",
+        "x": 100,
+        "y": 130,
+        "a": 0
+      },
+      {
+        "id": "challenge-sensor-b",
+        "kind": "sensor",
+        "x": 200,
+        "y": 130,
+        "a": 0
+      },
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 410,
+        "y": 130,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "x": 510,
+        "y": 240,
+        "kind": "deliver",
+        "via": ["orGate", "switchedFan"],
+        "viaIds": ["role-orGate", "role-switchedFan"]
+      }
+    ],
+    "inventory": {
+      "orGate": 1,
+      "switchedFan": 1
+    },
+    "budget": 2,
+    "wires": 2,
+    "evidenceRoles": [
+      {
+        "id": "role-orGate",
+        "kind": "orGate"
+      },
+      {
+        "id": "role-switchedFan",
+        "kind": "switchedFan"
+      }
+    ]
+  },
+  {
+    "title": "Overcome a competing gear motor — exact route",
+    "description": "Use the stronger motor to overcome a 120 N m motor turning against the desired motion.",
+    "hint": "A desired speed is not guaranteed when motors oppose each other.",
+    "parts": [
+      {
+        "id": "challenge-drive",
+        "kind": "gearDrive",
+        "x": 544,
+        "y": 300,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-drive",
+        "kind": "spin",
+        "x": 544,
+        "y": 300,
+        "spin": -2.7,
+        "via": "gearTorqueHeavy",
+        "viaIds": ["role-gearTorqueHeavy"]
+      }
+    ],
+    "inventory": {
+      "gearTorqueHeavy": 1
+    },
+    "budget": 1,
+    "transmissions": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-gearTorqueHeavy",
+        "kind": "gearTorqueHeavy"
+      }
+    ]
+  },
+  {
+    "title": "Overcome a competing belt motor — exact route",
+    "description": "Use the stronger motor to overcome a 120 N m motor turning against the desired motion.",
+    "hint": "The receiving shaft also applies torque.",
+    "parts": [
+      {
+        "id": "challenge-drive",
+        "kind": "pulleyDrive",
+        "x": 680,
+        "y": 300,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-drive",
+        "kind": "spin",
+        "x": 680,
+        "y": 300,
+        "spin": 2.7,
+        "via": "pulleyTorqueHeavy",
+        "viaIds": ["role-pulleyTorqueHeavy"]
+      }
+    ],
+    "inventory": {
+      "pulleyTorqueHeavy": 1
+    },
+    "budget": 1,
+    "transmissions": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-pulleyTorqueHeavy",
+        "kind": "pulleyTorqueHeavy"
+      }
+    ]
+  },
+  {
+    "title": "Straight line delivery — exact route",
+    "description": "Push the brass ball across a stationary track using a linear pusher.",
+    "hint": "Place the pusher at (300, 300) facing right, behind the ball.",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 350,
+        "y": 300,
+        "a": 0
+      },
+      {
+        "id": "challenge-track",
+        "kind": "longBeam",
+        "x": 400,
+        "y": 333,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "x": 445,
+        "y": 300,
+        "kind": "deliver",
+        "via": "linearPusher",
+        "viaIds": ["role-linearPusher"]
+      }
+    ],
+    "inventory": {
+      "linearPusher": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-linearPusher",
+        "kind": "linearPusher"
+      }
+    ]
+  },
+  {
+    "title": "Lift against gravity — exact route",
+    "description": "Raise the brass ball using the heavy lifting carriage.",
+    "hint": "The carriage moves along its selected axis.",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 480,
+        "y": 260,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "x": 480,
+        "y": 160,
+        "kind": "deliver",
+        "via": "liftingCarriage",
+        "motion": "up",
+        "viaIds": ["role-liftingCarriage"]
+      }
+    ],
+    "inventory": {
+      "liftingCarriage": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-liftingCarriage",
+        "kind": "liftingCarriage"
+      }
+    ]
+  },
+  {
+    "title": "Catch at the hinge — exact route",
+    "description": "Intercept the falling ball near the fixed axle of an offset lever, not its moving free end.",
+    "hint": "A lever moves least near its hinge.",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 480,
+        "y": 200,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "x": 480,
+        "y": 220,
+        "kind": "deliver",
+        "via": "offsetLever",
+        "viaIds": ["role-offsetLever"]
+      }
+    ],
+    "inventory": {
+      "offsetLever": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-offsetLever",
+        "kind": "offsetLever"
+      }
+    ]
+  },
+  {
+    "title": "Opposite hinges — exact route",
+    "description": "Intercept both balls using mirrored offset levers. Their long arms fall in opposite directions.",
+    "hint": "The stable side changes when the hinge changes side.",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 300,
+        "y": 200,
+        "a": 0
+      },
+      {
+        "id": "challenge-ball-b",
+        "kind": "ball",
+        "x": 660,
+        "y": 200,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "x": 300,
+        "y": 220,
+        "kind": "deliver",
+        "via": "offsetLever",
+        "viaIds": ["role-offsetLever"]
+      },
+      {
+        "id": "challenge-ball-b",
+        "x": 660,
+        "y": 220,
+        "kind": "deliver",
+        "via": "reverseOffsetLever",
+        "viaIds": ["role-reverseOffsetLever"]
+      }
+    ],
+    "inventory": {
+      "offsetLever": 1,
+      "reverseOffsetLever": 1
+    },
+    "budget": 2,
+    "evidenceRoles": [
+      {
+        "id": "role-offsetLever",
+        "kind": "offsetLever"
+      },
+      {
+        "id": "role-reverseOffsetLever",
+        "kind": "reverseOffsetLever"
+      }
+    ]
+  },
+  {
+    "title": "Engage the clutch — exact route",
+    "description": "A clock controls a passive belt clutch. Transfer rotation from the motor to the receiver only while engaged.",
+    "hint": "A clutch separates power availability from power transmission.",
+    "parts": [
+      {
+        "id": "challenge-drive",
+        "kind": "pulleyTorqueHeavy",
+        "x": 280,
+        "y": 300,
+        "a": 0
+      },
+      {
+        "id": "challenge-receiver",
+        "kind": "pulleySmall",
+        "x": 680,
+        "y": 300,
+        "a": 0
+      },
+      {
+        "id": "challenge-clock",
+        "kind": "clock",
+        "x": 480,
+        "y": 100,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-receiver",
+        "kind": "spin",
+        "x": 680,
+        "y": 300,
+        "spin": 3.6,
+        "via": "pulleyTorqueHeavy",
+        "viaIds": ["challenge-drive"]
+      }
+    ],
+    "inventory": {
+      "beltClutch": 1
+    },
+    "budget": 1,
+    "wires": 1,
+    "transmissions": 2
+  },
+  {
+    "title": "Soft landing: Wooden ball",
+    "description": "Catch the falling wooden ball on the impact cushion and bring it to rest in the receiver.",
+    "hint": "Place a cushion below the payload.",
+    "parts": [
+      {
+        "id": "challenge-payload",
+        "kind": "woodBall",
+        "x": 480,
+        "y": 100,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-payload",
+        "kind": "deliver",
+        "x": 480,
+        "y": 316,
+        "maxSpeed": 35,
+        "viaIds": ["role-cushion"]
+      }
+    ],
+    "inventory": {
+      "cushion": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-cushion",
+        "kind": "cushion"
+      }
+    ]
+  },
+  {
+    "title": "Soft landing: Hardwood cube",
+    "description": "Catch the falling hardwood cube on the impact cushion and bring it to rest in the receiver.",
+    "hint": "Place a cushion below the payload.",
+    "parts": [
+      {
+        "id": "challenge-payload",
+        "kind": "hardwoodCube",
+        "x": 480,
+        "y": 100,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-payload",
+        "kind": "deliver",
+        "x": 480,
+        "y": 314,
+        "maxSpeed": 35,
+        "viaIds": ["role-cushion"]
+      }
+    ],
+    "inventory": {
+      "cushion": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-cushion",
+        "kind": "cushion"
+      }
+    ]
+  },
+  {
+    "title": "Reach beyond the standard rail",
+    "description": "Catch the falling crate with the extended steel rail and keep it inside the receiver.",
+    "hint": "Use the long rail to reach the offset load.",
+    "parts": [
+      {
+        "id": "challenge-crate",
+        "kind": "crate",
+        "x": 575,
+        "y": 100,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-crate",
+        "kind": "deliver",
+        "x": 575,
+        "y": 318,
+        "maxSpeed": 35,
+        "viaIds": ["role-support"]
+      }
+    ],
+    "inventory": {
+      "extendedRail": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-support",
+        "kind": "extendedRail"
+      }
+    ]
+  },
+  {
+    "title": "Thin guide landing",
+    "description": "Catch the falling crate with the thin steel guide and keep it inside the receiver.",
+    "hint": "Support the crate with a narrow vertical profile.",
+    "parts": [
+      {
+        "id": "challenge-crate",
+        "kind": "crate",
+        "x": 480,
+        "y": 100,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-crate",
+        "kind": "deliver",
+        "x": 480,
+        "y": 322,
+        "maxSpeed": 35,
+        "viaIds": ["role-support"]
+      }
+    ],
+    "inventory": {
+      "thinGuide": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-support",
+        "kind": "thinGuide"
+      }
+    ]
+  },
+  {
+    "title": "Rubber brake landing",
+    "description": "Catch the falling crate with the rubber braking track and keep it inside the receiver.",
+    "hint": "Use the high-grip surface to settle the falling load.",
+    "parts": [
+      {
+        "id": "challenge-crate",
+        "kind": "crate",
+        "x": 480,
+        "y": 100,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-crate",
+        "kind": "deliver",
+        "x": 480,
+        "y": 318,
+        "maxSpeed": 35,
+        "viaIds": ["role-support"]
+      }
+    ],
+    "inventory": {
+      "rubberBrake": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-support",
+        "kind": "rubberBrake"
+      }
+    ]
+  },
+  {
+    "title": "Felt pad landing",
+    "description": "Catch the falling crate with the felt landing pad and keep it inside the receiver.",
+    "hint": "Place the low-rebound pad below the crate.",
+    "parts": [
+      {
+        "id": "challenge-crate",
+        "kind": "crate",
+        "x": 480,
+        "y": 100,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-crate",
+        "kind": "deliver",
+        "x": 480,
+        "y": 318,
+        "maxSpeed": 35,
+        "viaIds": ["role-support"]
+      }
+    ],
+    "inventory": {
+      "feltBrake": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-support",
+        "kind": "feltBrake"
+      }
+    ]
+  },
+  {
+    "title": "Release under load",
+    "description": "Use the falling iron weight to trigger a hinged gate. The gate must swing freely after receiving the release signal.",
+    "hint": "Place a pressure plate beneath the iron weight and wire it to the gate.",
+    "parts": [
+      {
+        "id": "challenge-weight",
+        "kind": "weight",
+        "x": 180,
+        "y": 100,
+        "a": 0
+      },
+      {
+        "id": "challenge-gate",
+        "kind": "releaseLatch",
+        "x": 520,
+        "y": 240,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-gate",
+        "kind": "spin",
+        "x": 520,
+        "y": 240,
+        "spin": 0.5,
+        "evidence": {
+          "schemaVersion": 1,
+          "sequence": [
+            {
+              "type": "signal-high",
+              "sourceId": "role-trigger",
+              "targetId": "challenge-gate",
+              "sourcePort": "signal-out",
+              "targetPort": "signal-in"
+            }
+          ]
+        }
+      }
+    ],
+    "inventory": {
+      "pressureSwitch": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-trigger",
+        "kind": "pressureSwitch"
+      }
+    ],
+    "wires": 1
   }
 ]

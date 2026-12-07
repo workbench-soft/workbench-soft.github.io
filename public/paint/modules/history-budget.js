@@ -1,12 +1,4 @@
-// Keep the longest recent suffix within the pixel budget. Shared copy-on-write
-// canvases count once, and the newest undo state is always retained.
-/**
- * @template {{ width: number, height: number }} C
- * @param {{ layers: readonly { canvas: C }[] }[]} history
- * @param {readonly { canvas: C }[]} layers
- * @param {number} [limit] @param {number} [budget]
- * @param {(canvas: C) => (C | null | undefined)} [retained]
- */
+// Generated from src/paint/engine/history-budget.ts. Do not edit directly.
 export function trimHistory(history, layers, limit = 25, budget = 96 * 1024 * 1024, retained = () => null) {
   const canvases = (items) => items.flatMap(({ canvas }) => [canvas, retained(canvas)].filter(Boolean));
   const seen = new Set(canvases(layers));

@@ -109,6 +109,8 @@ const arch: Arch = {
       "Un script PowerShell tourne depuis une copie temporaire et déplace le dossier. Il corrige ensuite chaque endroit qui nomme l'ancien chemin, des liens de worktree aux tâches planifiées.",
     'Sync the repos':
       'Un script Node clone chaque dépôt de la liste JSON qui manque au dossier. Il met à jour les autres avec git, 8 à la fois.',
+    'Agent context':
+      'La tâche vérifie le contexte des dépôts choisis. Elle signale les règles et skills manquants sans modifier les réglages.',
   },
 };
 

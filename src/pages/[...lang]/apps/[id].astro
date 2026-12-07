@@ -1,0 +1,54 @@
+---
+import Base from '../../../layouts/Base.astro';
+import AppLanguage from '../../../components/apps/AppLanguage.astro';
+import AppInstall from '../../../components/apps/AppInstall.astro';
+import { appPath, appSchema, publicApps } from '../../../data/public-apps';
+import { email } from '../../../data/studio';
+import type { Project } from '../../../data/projects';
+import { guideLinkFor } from '../../../data/guide-links';
+import { appCopy } from '../../../i18n/apps';
+import { ui } from '../../../i18n';
+import { defaultLang, langOf, locales, pathOf } from '../../../i18n/locales';
+export function getStaticPaths() {
+  return locales.flatMap(lang => publicApps(lang).map(app => ({
+    params: { lang: lang === defaultLang ? undefined : lang, id: app.id }, props: { app },
+  })));
+}
+interface Props { app: Project }
+const { app } = Astro.props;
+const lang = langOf(Astro.currentLocale);
+const t = appCopy[lang];
+const studio = ui(lang);
+const guide = guideLinkFor(app.id, lang);
+---
+<Base title={`${app.name} | Workbench Soft`} description={app.lede} path={appPath(app)} schema={[appSchema(app, Astro.site!.href, lang)]}>
+  <main class="wrap product">
+    <header>
+      <nav aria-label={t.breadcrumb}><a href={pathOf(lang)}>Workbench Soft</a> / <a href={`${pathOf(lang)}apps/`}>{studio.projects.kinds.app}</a> / {app.name}</nav>
+      <AppLanguage lang={lang} path={`apps/${app.id}/`} />
+    </header>
+    <h1>{app.name}</h1>
+    <p class="lead">{app.tagline}</p><p>{app.lede}</p>
+    <AppInstall app={app} lang={lang} />
+    {guide && <p><a href={guide.href} hreflang={guide.hreflang}>{guide.label}</a></p>}
+    <h2>{studio.projects.features}</h2>
+    {app.groups.map(group => <section>{group.title && <h3>{group.title}</h3>}<dl>{group.features.map(feature => <><dt>{feature.name}</dt><dd>{feature.text}</dd></>)}</dl></section>)}
+    <footer>
+      <p><a href={`${pathOf(lang)}about/`}>{studio.footer.about}</a> · <a href={`mailto:${email}`}>{email}</a> · <a href={`${pathOf(lang)}privacy-policy/`}>{studio.footer.privacy}</a></p>
+      <a href={`${pathOf(lang)}#${app.id}`}>{t.portfolio}</a>
+    </footer>
+  </main>
+</Base>
+<style>
+  .product { max-width: 860px; padding-top: 24px; padding-bottom: 64px; }
+  header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+  nav, footer { font-size: 14px; color: var(--muted); }
+  a { color: var(--cyan); }
+  a:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+  h1 { margin-top: 40px; font-size: clamp(2rem, 5vw, 3.6rem); }
+  .lead { font-size: 1.3rem; font-weight: 600; }
+  h2 { font-size: 1.5rem; max-width: none; margin-top: 32px; }
+  dt { font-weight: 600; margin-top: 16px; }
+  dd { margin: 4px 0 0; color: var(--soft); }
+  footer { margin-top: 32px; border-top: 1px solid var(--line); padding-top: 24px; }
+</style>

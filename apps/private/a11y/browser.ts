@@ -1,8 +1,9 @@
 import { createServer, type Server } from 'node:http';
 import { chromium, type Browser } from 'playwright';
 import { beforeAll, afterAll } from 'vitest';
-import { locales, type Lang } from '../../../src/i18n/locales.ts';
-import { page as catalogPage } from '../src/page.ts';
+import { type Lang } from '../../../src/i18n/locales.ts';
+import type { DownloadFailure } from '../src/download.ts';
+import { fixtureResponse } from './fixture-response.ts';
 
 export function createCatalogFixture() {
   let server: Server | undefined;
@@ -10,16 +11,7 @@ export function createCatalogFixture() {
   let origin: string;
 
   beforeAll(async () => {
-    server = createServer((request, response) => {
-      const url = new URL(request.url ?? '/', 'http://localhost');
-      const lang = url.searchParams.get('lang') ?? 'en';
-      if (request.method !== 'GET' || url.pathname !== '/private/' || !locales.includes(lang as Lang)) {
-        response.writeHead(404).end();
-        return;
-      }
-      response.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
-      response.end(catalogPage(lang as Lang, 'catalog-audit@example.test'));
-    });
+    server = createServer(fixtureResponse);
     await new Promise<void>((resolve, reject) => {
       server!.once('error', reject);
       server!.listen(0, '127.0.0.1', resolve);
@@ -39,7 +31,7 @@ export function createCatalogFixture() {
     if (failures.length) throw new AggregateError(failures, 'Private catalog fixture cleanup failed');
   });
 
-  async function open(theme: 'light' | 'dark', lang: Lang = 'en', width = 1280) {
+  async function open(theme: 'light' | 'dark', lang: Lang = 'en', width = 1280, failure?: DownloadFailure) {
     if (!browser) throw new Error('Private fixture browser is not initialized');
     const context = await browser.newContext({
       colorScheme: theme,
@@ -72,8 +64,8 @@ export function createCatalogFixture() {
       await socket.close();
     });
     try {
-      await page.goto(`${origin}/private/?lang=${lang}`);
-      await page.locator('article .download').first().waitFor();
+      await page.goto(`${origin}/private/?lang=${lang}${failure ? `&failure=${failure}` : ''}`);
+      await page.locator('h1').waitFor();
       const style = await page.evaluate(() => ({
         background: getComputedStyle(document.body).backgroundColor,
         fontSize: getComputedStyle(document.body).fontSize,

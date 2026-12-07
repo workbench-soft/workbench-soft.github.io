@@ -22,6 +22,37 @@ Smart selection is color-based, not semantic object recognition. Existing raster
 
 Use the layer stack to select the active layer, change its order, hide or lock it, adjust opacity and choose blending. Undo and redo restore editing history. Save a layered project when you want to reopen it and continue editing; an ordinary image export flattens the visible result.
 
+## Color correction
+
+In a local project, choose **Active layer / selection** (the default) or
+**Whole visible composition** in the Color correction sidebar, then open the
+panel. Layer correction requires a visible, unlocked layer. Composition
+correction works on the blended visible artwork, including locked visible
+layers, without modifying any source layer. Use Professional auto color correction for an editable
+proposal or adjust exposure, light, color, curves, levels, HSL and grading
+manually. While Auto analyzes, the same button becomes Cancel Auto analysis;
+manual edits also cancel pending automatic changes. Review the changed values and compare Before and After. Apply saves
+an editable recipe; Cancel leaves your artwork unchanged. Add, duplicate,
+reorder, disable or remove adjustments using the adjustment controls. Undo
+and Redo restore both the artwork and its settings. Save a layered project
+to retain the settings and original pixels. Image export includes the visible
+corrections.
+
+To deliberately turn saved adjustments into raster pixels, choose **Bake
+adjustments** and confirm **Bake now**. Layer baking preserves the layer's
+opacity and blend but rasterizes editable text. Composition baking combines
+all layers into one raster layer and requires every layer to be visible and
+unlocked. Undo restores the original editable layers and recipes.
+
+Open White balance eyedropper to sample a neutral gray area on the original
+preview, or enter its X and Y pixel coordinates and choose Sample neutral
+gray. Open Scopes to compare preview-resolution histograms, waveform, RGB
+parade, vectorscope and clipping before and after correction. Scopes and
+sampling run locally without uploading the artwork. A selection can be used
+for a layer adjustment, including feathered coverage. Whole-composition
+adjustments ignore the selection. Color correction in shared rooms is not yet
+available.
+
 ## Navigate the canvas
 
 Pan from the empty workspace, with Space held, or with the middle mouse button. Zoom around the pointer with the wheel; use the wheel preference to choose zoom or pan. Fit and actual size return to useful views. On touch screens, use a two-finger pinch; the hand tool also supports arrow-key panning. Zoom changes the view, not the image resolution.
@@ -43,6 +74,8 @@ Compare the result with Show original, save it as PNG, or explicitly choose Open
 ## Saving and unsaved changes
 
 Save project preserves the editable document and marks its current revision as saved. Image export does not replace the editable project or mark it saved. Opening or replacing an image, creating a new document, or leaving the page can warn about unsaved changes.
+
+Generate a before/after preview of the selected region first. Apply to commit the repair, or cancel (Escape) to keep the original and its history.
 
 ## Private Gemini generative fill (local launcher only)
 

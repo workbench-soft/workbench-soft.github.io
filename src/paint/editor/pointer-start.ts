@@ -35,7 +35,7 @@ export function start(e: PointerEvent) {
       loading: model.loadingProject,
       tool: input.tool,
       space: input.space,
-      sampling: input.sampling,
+      sampling: input.sampling || (input.tool === 'clone' && input.altHeld && input.altReturnTool === null),
       hasSource: Boolean(input.source),
       isSelection: input.selections.has(input.tool),
     }),

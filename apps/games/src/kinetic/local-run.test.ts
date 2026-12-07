@@ -65,15 +65,23 @@ describe('local practice uses the shared physics engine', () => {
     restored.advance(100);
     expect(restored.tick).toBe(run.tick);
   });
-  it('pauses slow scheduling without consuming physics time that was not simulated', () => {
+  it('pauses sustained overload without rewinding active time or discarding owed ticks', () => {
     const run = new LocalRun(project());
-    for (let i = 0; i < 600; i++) {
-      run.play();
+    run.play();
+    let callbacks = 0;
+    while (run.phase === 'running' && callbacks < 100) {
+      callbacks++;
       run.advance(200);
     }
     expect(run.phase).toBe('paused');
     expect(run.overloaded).toBe(true);
-    expect(run.tick).toBe(4800);
-    expect(run.elapsedMs).toBe(80000);
+    expect(run.elapsedMs).toBe(callbacks * 200);
+    expect(run.pendingSteps).toBeGreaterThanOrEqual(60);
+    const tick = run.tick,
+      timing = run.timing();
+    run.play();
+    run.advance(0);
+    expect(run.tick).toBe(tick + 8);
+    expect(run.timing()).toEqual(timing);
   });
 });

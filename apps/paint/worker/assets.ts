@@ -13,7 +13,7 @@ export async function assetResponse(room: PaintRoom, request: Request, member: M
   let record = room.required();
   if (
     request.method === 'PUT' &&
-    record.documentVersion === 2 &&
+    (record.documentVersion ?? 1) >= 2 &&
     Object.values(record.assets).some((asset) => !asset.pinned && asset.retiredAt !== undefined)
   ) {
     requireWriter(member);

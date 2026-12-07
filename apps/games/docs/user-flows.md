@@ -1,3 +1,13 @@
+## Start building in Kinetic
+
+1. Open Kinetic for the first time. The chooser explains that machines are made from parts and can be run.
+2. Choose **Show me how** for one-action-at-a-time practice, or **Play the campaign** for a clear level goal.
+3. Choose **Build freely** for a blank private workshop with no win condition. Select **Add parts**, then a part and its position on the scene (or Place at centre).
+4. Alternatively choose a working example. Run it, pause it, reset it, then move or reconnect its parts.
+5. Reopen the chooser with **Help**. Existing room, invitation and saved-project links bypass onboarding.
+
+Example workshops are copied into new rooms. A failed room request keeps the current design in place.
+
 # User flows
 
 ## Set Kinetic sound

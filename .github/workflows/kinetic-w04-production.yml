@@ -4,17 +4,63 @@ on:
     workflows: ['Games']
     types: [completed]
   workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/kinetic-w04-production.yml'
+      - 'apps/games/scripts/kinetic-production-w04-smoke.ts'
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
+  lint:
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78
+      - run: mise x -- actionlint .github/workflows/kinetic-w04-production.yml
+
+  deployed:
+    if: always() && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    outputs:
+      ready: ${{ steps.gate.outputs.ready }}
+    steps:
+      - name: Confirm the Games deployment actually succeeded
+        id: gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GAMES_RUN: ${{ github.event.workflow_run.id }}
+          EVENT_NAME: ${{ github.event_name }}
+          GAME_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          if [ "$EVENT_NAME" = 'workflow_dispatch' ]; then
+            echo 'ready=true' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [ "$GAME_BRANCH" != 'main' ]; then
+            echo 'Skipping W04 smoke: not a main branch deployment.'
+            exit 0
+          fi
+          deployed=$(gh api "repos/$REPOSITORY/actions/runs/$GAMES_RUN/jobs?per_page=100" \
+            --jq '.jobs[] | select(.name == "deploy") | .steps[]? | select(.name == "Deploy the games") | .conclusion')
+          if [ "$deployed" = 'success' ]; then
+            echo 'ready=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'Skipping W04 smoke: Games deploy did not succeed.'
+          fi
+
   production:
-    if: >-
-      github.event_name == 'workflow_dispatch' ||
-      (github.event.workflow_run.conclusion == 'success' &&
-       github.event.workflow_run.head_branch == 'main' &&
-       github.event.workflow_run.event == 'push')
+    needs: deployed
+    if: needs.deployed.outputs.ready == 'true'
+    concurrency:
+      group: kinetic-w04-production
+      cancel-in-progress: true
     runs-on: ubuntu-latest
     timeout-minutes: 10
     defaults:
@@ -25,7 +71,7 @@ jobs:
         with:
           ref: ${{ github.event.workflow_run.head_sha || github.sha }}
           persist-credentials: false
-      - uses: jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78
         with:
           working_directory: apps/games
       - run: mise x -- pnpm install --frozen-lockfile
@@ -33,10 +79,11 @@ jobs:
       - name: Verify W04 on the deployed Games Worker
         env:
           KINETIC_SCREENSHOT_DIR: /tmp/kinetic-w04-screenshots
+          KINETIC_EXPECTED_COMMIT: ${{ github.event.workflow_run.head_sha || '' }}
         run: mise x -- node scripts/kinetic-production-w04-smoke.ts
       - name: Preserve visual acceptance evidence
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: kinetic-w04-production
           path: /tmp/kinetic-w04-screenshots

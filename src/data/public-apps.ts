@@ -1,12 +1,13 @@
 import { projectsIn } from '../i18n';
 import type { Project } from './projects';
+import { pathOf, type Lang } from '../i18n/locales';
 
-export const publicApps = () => projectsIn('en').filter((project) => project.kind === 'app');
+export const publicApps = (lang: Lang = 'en') => projectsIn(lang).filter((project) => project.kind === 'app');
 
-export const appPath = (project: Project) => `/apps/${project.id}/`;
+export const appPath = (project: Project, lang: Lang = 'en') => `${pathOf(lang)}apps/${project.id}/`;
 
-export function appSchema(project: Project, home: string) {
-  const url = new URL(appPath(project), home).href;
+export function appSchema(project: Project, home: string, lang: Lang = 'en') {
+  const url = new URL(appPath(project, lang), home).href;
   return {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',

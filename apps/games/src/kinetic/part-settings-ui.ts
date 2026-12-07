@@ -1,3 +1,4 @@
+import { canEditScene } from './scene-edit-guard.ts';
 import { h, render } from 'preact';
 import { PartSettingsPanel } from '../components/kinetic/PartSettingsPanel.tsx';
 import { validPartSettings } from '../shared/machine-part-settings.ts';
@@ -15,13 +16,7 @@ import { buttonPanel } from './button-controls-ui.ts';
 import { selectionCount } from './selection-state.ts';
 
 const rendered = new WeakMap<EditorState, string>();
-const editable = (s: EditorState, part: Part) =>
-  s.connected &&
-  selectionCount(s) <= 1 &&
-  s.phase === 'edit' &&
-  !s.running &&
-  !locked(part.id) &&
-  s.member?.role !== 'viewer';
+const editable = (s: EditorState, part: Part) => canEditScene(s) && selectionCount(s) <= 1 && !locked(part.id);
 
 function setting(s: EditorState, part: Part, parameter: InstanceParameter, index: number) {
   const live = parameter.key === 'switchOn' ? liveSwitchSetting(s, part.id) : undefined;

@@ -2,8 +2,16 @@ import type { EditorState } from './state.ts';
 import { updateFeedback } from './feedback-ui.ts';
 import { inspector } from './inspector.ts';
 import { disconnectOutbox } from './outbox-ui.ts';
+import { ReconnectTimer } from './reconnect-timer.ts';
+
+const timers = new WeakMap<EditorState, ReconnectTimer>();
+
+export function cancelReconnect(s: EditorState) {
+  timers.get(s)?.cancel();
+}
 
 export function denyMembership(s: EditorState, message: string) {
+  cancelReconnect(s);
   s.membershipDenied = true;
   s.connected = false;
   s.sound.sync(false, false);
@@ -15,7 +23,38 @@ export function denyMembership(s: EditorState, message: string) {
 
 export function reconnect(s: EditorState, connect: () => Promise<void>) {
   if (s.membershipDenied) return;
-  updateFeedback('status', 'Reconnecting…');
-  const delay = Math.min(10000, 700 * 2 ** Math.min(s.retry++, 4));
-  setTimeout(() => void connect(), delay);
+  if (navigator.onLine === false) {
+    cancelReconnect(s);
+    updateFeedback('status', 'Offline — waiting for network');
+    return;
+  }
+  let timer = timers.get(s);
+  if (!timer) timers.set(s, (timer = new ReconnectTimer()));
+  if (timer.schedule(s.retry, () => void connect())) {
+    s.retry++;
+    updateFeedback('status', 'Reconnecting…');
+  }
+}
+
+export function bindReconnectLifecycle(s: EditorState, connect: () => Promise<void>) {
+  const wake = () => {
+    if (s.membershipDenied || s.connected || s.connecting || s.socket || navigator.onLine === false) return;
+    cancelReconnect(s);
+    void connect();
+  };
+  const offline = () => {
+    if (!s.socket && !s.membershipDenied) reconnect(s, connect);
+  };
+  const visible = () => {
+    if (document.visibilityState === 'visible') wake();
+  };
+  window.addEventListener('online', wake);
+  window.addEventListener('offline', offline);
+  document.addEventListener('visibilitychange', visible);
+  return () => {
+    window.removeEventListener('online', wake);
+    window.removeEventListener('offline', offline);
+    document.removeEventListener('visibilitychange', visible);
+    cancelReconnect(s);
+  };
 }

@@ -27,7 +27,7 @@ export function createEntries(world: World, items: Body[]): Entry[] {
         ? new Circle(proxy.radius / PPM)
         : new Box(proxy.width / (2 * PPM), proxy.height / (2 * PPM));
     body.createFixture(shape, { isSensor: sensorFixture(part), ...material });
-    const axle = prepareMechanism({ world, body, model, spec: part, ppm: PPM });
+    const axle = part.releaseLatch ? undefined : prepareMechanism({ world, body, model, spec: part, ppm: PPM });
     if (part.transmission) return { model, body, axle };
     return { model, body };
   });

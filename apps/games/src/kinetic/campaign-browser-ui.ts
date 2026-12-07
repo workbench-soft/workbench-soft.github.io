@@ -10,6 +10,9 @@ import { chooseLevel } from './actions.ts';
 import { roomLink } from './room-address.ts';
 import { campaignRefreshQueue } from './campaign-refresh-queue.ts';
 import { el } from './dom.ts';
+import { roomCampaignHistory, type RoomCampaignHistory } from './room-campaign-history.ts';
+import { refreshRoomCredits } from './campaign-ui.ts';
+import { runBlocked } from './run-control-state.ts';
 
 function mount(s: EditorState) {
   let completed: number[] = [];
@@ -18,23 +21,36 @@ function mount(s: EditorState) {
   let status = 'Loading progress on this device…';
   let version = 0;
   let last = '';
+  let lastHistory: RoomCampaignHistory | undefined;
   const show = () => {
-    const key = JSON.stringify([s.level, s.connected, s.member?.role, version]);
-    if (last === key) return;
+    const history = roomCampaignHistory(s);
+    const key = JSON.stringify([s.level, s.connected, s.member?.role, s.membershipDenied, version, runBlocked(s)]);
+    if (last === key && lastHistory === history) return;
     last = key;
+    lastHistory = history;
     render(
       h(CampaignBrowser, {
         current: s.level,
         room: s.room,
-        connected: s.connected && s.member?.role !== 'viewer',
+        connected: s.connected && s.member?.role !== 'viewer' && !runBlocked(s),
         completed,
+        roomHistory: history,
+        roomConnected: s.connected,
+        profileEligible: s.connected && !!s.member && s.member.role !== 'viewer' && !s.membershipDenied,
         records,
         projects,
         status,
         onChoose: (id) => chooseLevel(s, id),
-        onRefresh: () => void refresh(),
+        onRefresh: () => {
+          void refresh();
+          refreshRoomCredits(s);
+        },
         onOpen: (room) => location.assign(roomLink(new URL(location.href), room)),
         onBackups: openCampaignCheckpoints,
+        onSnapshot: () =>
+          s.connected && s.member?.role !== 'viewer' && s.level === -1 && s.phase === 'edit'
+            ? structuredClone(s.design)
+            : undefined,
       }),
       el('campaign-browser-panel'),
     );
@@ -68,10 +84,12 @@ function mount(s: EditorState) {
     show();
   });
   window.addEventListener('kinetic-campaign-updated', () => void refresh());
+  window.addEventListener('kinetic-room-campaign-updated', show);
   void refresh();
   return show;
 }
 const panels = new WeakMap<EditorState, () => void>();
+export const refreshMountedCampaignBrowser = (s: EditorState) => panels.get(s)?.();
 export function updateCampaignBrowser(s: EditorState) {
   let show = panels.get(s);
   if (!show) {

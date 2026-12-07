@@ -2,6 +2,21 @@
 
 ## Unreleased
 
+- **Kinetic rendered accessibility tests:** group real Preact interaction audits under the component frontend root; preserve mounted library collection behavior and add a tutorial guide audit.
+
+- **Kinetic accessibility tooling:** upgrade the verified shared matcher/codemod to 0.2.0 with an immutable archive and lockfile. Interaction-level migration remains open; existing rendered audits and browser acceptance are retained.
+
+- **Kinetic DOM accessibility:** add the verified shared accessibility matcher and real Preact audits for library, placement and filter controls; preserve incomplete codemod coverage for follow-up.
+
+- **Kinetic accessibility:** audit a populated editor at normal light colours in the native Chromium accessibility matrix.
+
+- **Kinetic campaign map:** choose a chapter directly and see verified
+  completion counts per chapter and across the curated campaign.
+
+- **Kinetic simulation:** adds one-tick Step and 0.25×/0.5×/1×/2× speed with
+  fixed physics timing, visible run time and durable recovery in rooms and local
+  projects. Paused blueprints require Reset before editing. Pending actions retain
+  keyboard focus, and failed saves restore the last committed run.
 - **Kinetic audio recovery:** adds a preview, explicit Retry and accessible
   playback and storage feedback. Audio loads on the first eligible gesture;
   unchanged frames no longer reschedule parameters or quiet-state timers.

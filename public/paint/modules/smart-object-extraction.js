@@ -1,3 +1,4 @@
+// Generated from src/paint/engine/smart-object-extraction.ts. Do not edit directly.
 import { edgeBounds, edgeSupport } from './smart-edge-support.js';
 import { separateSmartEdges } from './smart-edge-matte.js';
 import { repairRegion, separateObjectPixels } from './selection-move.js';

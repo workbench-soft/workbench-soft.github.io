@@ -1,4 +1,4 @@
-import { hashMemberToken, newMemberToken, validToken, MEMBER_LIMIT } from './machine-member-capability.ts';
+import { hashMemberToken, newMemberToken, validToken, PARTICIPANT_LIMIT } from './machine-member-capability.ts';
 import type { RoomStorage } from './machine-room-storage.ts';
 import type { RoomMembers } from './machine-room-members.ts';
 
@@ -46,13 +46,17 @@ export class PrivateInvites {
     return { token, role, expiresAt: invite.expiresAt };
   }
 
+  async revokeAll(): Promise<void> {
+    await this.storage.put({ [INVITES_KEY]: [] });
+  }
+
   async redeem(token: unknown, now = Date.now()) {
     if (!validToken(token)) return;
     const entries = await this.active(now);
     const hash = await hashMemberToken(token);
     const invite = entries.find((entry) => entry.hash === hash);
-    if (!invite || (await this.members.roster()).length >= MEMBER_LIMIT) return;
+    if (!invite || (await this.members.roster()).length >= PARTICIPANT_LIMIT) return;
     const remaining = entries.filter((entry) => entry.hash !== hash);
-    return this.members.issue(invite.role, { [INVITES_KEY]: remaining });
+    return this.members.issue(invite.role, { [INVITES_KEY]: remaining }, PARTICIPANT_LIMIT);
   }
 }

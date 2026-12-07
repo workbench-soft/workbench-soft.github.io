@@ -1,3 +1,13 @@
+## Kinetic first-run choices
+
+- **Behavior:** New visitors choose guided practice, campaign, an empty workshop or an editable sample.
+- **Examples:** Gravity ramp, chain reaction and switch-driven motor each open an independent private blueprint.
+- **Safety:** Explicit project and invitation links open directly. The previous design remains unchanged when opening a new workshop fails.
+- **Access:** Help reopens the chooser. Keyboard, touch, small screens and reduced-motion settings work with the choice cards.
+
+Guide: [guided practice](kinetic-tutorial.md).
+Spec: [first-run experience](../../../specs/kinetic-studio/first-run-experience.md).
+
 # Features
 
 ## Kinetic sound mixer

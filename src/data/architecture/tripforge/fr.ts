@@ -91,6 +91,8 @@ const arch: Arch = {
       'Au build, Expo écrit une page HTML par route et par langue. Un script règle ensuite la langue de la page, écrit la page 404 et construit le sitemap.',
     'Dark mode':
       'Chaque couleur est un jeton avec une valeur claire et une sombre. Le téléphone choisit le jeu selon le thème du système, le site utilise des variables CSS avec prefers-color-scheme.',
+    'Search and saved-trip recovery':
+      'Une recherche ouverte réserve le quota jusqu’à un résultat valide. Réessayer réutilise la réservation, quitter la libère ; supprimer un voyage attend la confirmation et le succès du stockage.',
   },
 };
 

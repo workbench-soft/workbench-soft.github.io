@@ -27,12 +27,21 @@
     background: CanvasText !important;
     border-color: CanvasText !important;
   }
+  .part[aria-pressed='true']:not(:disabled) > :is(span, small) {
+    /* Preserve the user's system pair without Chromium's Canvas-colour text backplates. */
+    forced-color-adjust: none;
+    color: HighlightText !important;
+    background: Highlight !important;
+  }
   :is(button, input, select, textarea):disabled,
   button[aria-disabled='true'] {
     color: GrayText !important;
     background: Canvas !important;
     border-color: GrayText !important;
     opacity: 1 !important;
+  }
+  button:is(:disabled, [aria-disabled='true']) {
+    background: ButtonFace !important;
   }
   :focus-visible {
     outline-color: Highlight !important;

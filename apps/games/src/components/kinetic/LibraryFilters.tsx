@@ -1,16 +1,19 @@
-import type { LibraryFilter } from '../../kinetic/library-model.ts';
+import { useState } from 'preact/hooks';
 import type { LibraryScope } from '../../kinetic/library-preferences.ts';
-import { LibraryAvailability } from './LibraryAvailability.tsx';
+import { libraryOptionsCopy } from '../../kinetic/library-options-copy.ts';
+import { LibraryOptions, type LibraryOptionsProps } from './LibraryOptions.tsx';
 
-type Props = {
-  filter: LibraryFilter;
-  scope: LibraryScope;
-  hasUnavailable: boolean;
-  onFilter: (next: LibraryFilter) => void;
-  onScope: (next: LibraryScope) => void;
-};
+export function LibraryFilters(props: LibraryOptionsProps) {
+  const [expanded, setExpanded] = useState(false);
+  return <LibraryFiltersView {...props} expanded={expanded} setExpanded={setExpanded} />;
+}
 
-export function LibraryFilters({ filter, scope, hasUnavailable, onFilter, onScope }: Props) {
+type ViewProps = LibraryOptionsProps & { expanded: boolean; setExpanded: (value: boolean) => void };
+
+export function LibraryFiltersView(props: ViewProps) {
+  const { filter, scope, onFilter, onScope, expanded, setExpanded } = props;
+  const copy = libraryOptionsCopy();
+  const basic = scope === 'basics';
   return (
     <div class="library-filter">
       <label htmlFor="parts-search">Find parts</label>
@@ -23,26 +26,25 @@ export function LibraryFilters({ filter, scope, hasUnavailable, onFilter, onScop
         onInput={(event) => onFilter({ ...filter, query: event.currentTarget.value })}
       />
       <p id="parts-search-help">Try “wood”, “cog” or “lift”. Size is shown in scene pixels.</p>
-      <select
-        aria-label="Part category"
-        value={filter.category}
-        onChange={(event) => onFilter({ ...filter, category: event.currentTarget.value })}
+      <details
+        id="library-options"
+        class="library-options"
+        open={!basic || expanded}
+        onToggle={(event) => {
+          if (basic) setExpanded(event.currentTarget.open);
+        }}
       >
-        <option value="all">All categories</option>
-        <option value="Payload">Payload</option>
-        <option value="Structure">Structure</option>
-        <option value="Power">Power</option>
-      </select>
-      <select
-        aria-label="Part collection"
-        value={scope}
-        onChange={(event) => onScope(event.currentTarget.value as LibraryScope)}
-      >
-        <option value="all">All parts</option>
-        <option value="favorites">Favorites</option>
-        <option value="recent">Recent</option>
-      </select>
-      <LibraryAvailability filter={filter} hasUnavailable={hasUnavailable} onFilter={onFilter} />
+        <summary hidden={!basic} lang={copy.lang}>
+          {copy.options}
+        </summary>
+        <LibraryOptions
+          {...props}
+          onScope={(next: LibraryScope) => {
+            if (next === 'basics') setExpanded(true);
+            onScope(next);
+          }}
+        />
+      </details>
     </div>
   );
 }

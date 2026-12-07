@@ -16,6 +16,7 @@ export async function inverterSmoke(a: Page, b: Page) {
   await a.locator('[data-kind="notGate"]').click();
   await a.locator('#place-center').click();
   await a.waitForFunction(() => document.getElementById('count')?.textContent === '1 / 1');
+  await a.locator('#save-status[data-status="saved"]').waitFor({ state: 'attached' });
   const inverter = await a.locator('#part-picker').inputValue();
   await selectPart(a, 'challenge-sensor');
   await a.locator('#connect-selected').click();

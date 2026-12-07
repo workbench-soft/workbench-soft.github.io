@@ -21,13 +21,26 @@ export const audioSnapshot = (page: Page) =>
   });
 
 export async function audioVoices(page: Page, minimum: number, maximum = minimum) {
-  await page.waitForFunction(
-    (bounds) => {
-      const count = window.kineticAudioProbe.sources.filter((source) => source.active).length;
-      return count >= bounds.minimum && count <= bounds.maximum;
-    },
-    { minimum, maximum },
-  );
+  try {
+    await page.waitForFunction(
+      (bounds) => {
+        const count = window.kineticAudioProbe.sources.filter((source) => source.active).length;
+        return count >= bounds.minimum && count <= bounds.maximum;
+      },
+      { minimum, maximum },
+    );
+  } catch (error) {
+    console.error(
+      'Audio voice diagnostic',
+      await audioSnapshot(page),
+      await page.evaluate(() => ({
+        visibility: document.visibilityState,
+        phase: document.getElementById('mode')?.textContent,
+        status: document.getElementById('sound-status')?.textContent,
+      })),
+    );
+    throw error;
+  }
 }
 
 export async function soundLevel(page: Page, id: string, level: number) {

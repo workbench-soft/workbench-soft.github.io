@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import { drag } from './paint-browser-move.mjs';
 
 export async function saveAdmissionProject(page) {
   const downloading = page.waitForEvent('download');
@@ -47,4 +48,19 @@ export async function assertAdmissionRejected(page, before, attempt, recent = fa
     'invalid project images never reach the browser decoder',
   );
   assert.deepEqual(await admissionSnapshot(page), before, 'rejected input preserves pixels, metadata and history');
+}
+
+export async function prepareCancellationHistory(page) {
+  await page.locator('[data-tool="brush"]').click();
+  await page.locator('#size').fill('4');
+  await page.locator('#brushFeather').fill('0');
+  await drag(page, { x: 5, y: 16 }, { x: 32, y: 16 });
+  const before = await readAdmissionPixels(page);
+  await drag(page, { x: 5, y: 24 }, { x: 32, y: 24 });
+  const later = await readAdmissionPixels(page);
+  assert.notDeepEqual(later, before);
+  await page.locator('#undo').click();
+  assert.deepEqual(await readAdmissionPixels(page), before);
+  assert.equal(await page.locator('#redo').isEnabled(), true);
+  return { before, later };
 }

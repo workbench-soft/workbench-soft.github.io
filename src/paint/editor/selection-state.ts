@@ -59,6 +59,7 @@ export function maskMode(e: Partial<Pick<ModifierInput, 'shiftKey' | 'altKey'>>)
 
 // Selection bounds use image pixels; zoom is applied only to the DOM handles.
 export function updateSelectionBounds() {
+  input.selectionVersion++;
   input.selectionBounds = input.selected ? pixelBounds(surfaces.mask) : null;
   input.selected = Boolean(input.selectionBounds);
   shared.sharedPresence?.setSelection(input.selectionBounds);

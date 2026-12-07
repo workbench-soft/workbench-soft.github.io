@@ -36,6 +36,7 @@ export function startRecent(name: string | null | undefined) {
 export async function initRecovery() {
   return initializeRecovery({
     preference: () => localStorage.getItem('paint-local-recovery'),
+    generation: () => model.documentRevisions.generation,
     setEnabled: (enabled) => recovery.recoveryView.update({ enabled }),
     // The vendored idb wrapper implements this schema; its legacy JS entry has no declarations.
     openDatabase: (unavailable) => openRecoveryDatabase(unavailable) as Promise<RecoveryDatabase>,

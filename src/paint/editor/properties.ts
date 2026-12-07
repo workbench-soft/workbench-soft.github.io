@@ -14,6 +14,7 @@ import type { PropertyPresentationState } from '../ui/property-panel-types';
 import type { PropertyButtonState } from '../ui/property-actions-types';
 import type { AdvancedSettingKey, AdvancedPatch } from './setting-types';
 import type { PropertyActionId } from './ui-contracts';
+import { prioritizeSidebar } from './prioritize-sidebar.js';
 export { advancedValue } from './advanced-values.js';
 
 export function setAdvancedField<K extends AdvancedSettingKey>(id: K, patch: AdvancedPatch<K>) {
@@ -25,6 +26,7 @@ export function setPropertyButton(id: PropertyActionId, patch: Partial<PropertyB
 }
 
 export function initializeProperties() {
+  prioritizeSidebar(document);
   ui.editorStatus = createEditorStatus((id: EditorStatusId, message: string) => {
     requiredElement(id, HTMLElement).textContent = message;
   });

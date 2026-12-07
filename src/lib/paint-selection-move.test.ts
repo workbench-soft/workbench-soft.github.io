@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { separateObjectPixels } from '../../public/paint/modules/selection-move.js';
+import { separateObjectPixels } from '../paint/engine/selection-move';
 import { temporaryTool as setup } from './paint-temporary-tool-fixture';
 
 describe('Selection move with background repair', () => {

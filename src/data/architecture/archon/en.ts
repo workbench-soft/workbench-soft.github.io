@@ -105,6 +105,8 @@ const arch: Arch = {
       'A PowerShell script runs from a temporary copy and moves the folder. It then fixes each place that names the old path, from worktree links to scheduled tasks.',
     'Sync the repos':
       'A Node script clones each repo from the JSON list that the folder lacks. It pulls the rest with git, 8 at a time.',
+    'Agent context':
+      'The task checks context for selected repositories and reports missing rules or skills without changing settings.',
   },
 };
 

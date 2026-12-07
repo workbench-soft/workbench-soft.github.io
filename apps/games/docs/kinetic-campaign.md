@@ -53,6 +53,135 @@ publishing custom mission definitions remains the separate W12 authoring flow.
 Changing a shared room's mission continues to warn that it replaces the
 blueprint for everyone.
 
+## Shared workshop progress and personal credit
+
+Shared completion counts and personal verified completions are distinct.
+In the Campaign map, choose **Progress view → In this workshop** to see
+shared chapter progress, completed mission filters and recommendations.
+Switch back to **On this device** for personal progress and observed attempts.
+The workshop view is read-only history, not a grant of personal credit.
+It shows the last synchronized history during a network outage; older servers
+without shared history leave this view unavailable.
+Authenticated owners and editors earn room credit through accepted contributions
+to the current mission, including successful edits using older clients.
+Participation is stored with the design change, so disconnecting before victory
+does not remove an earned entitlement. Rejected edits and viewers do not
+earn credit. The server uses the authenticated participant, not an ID supplied
+in an edit message.
+
+The progress panel synchronizes the participant's saved room credits to this
+device. If the request or local save fails, synchronization retries after
+1, 2, 4 and 8 seconds, provided the room connection is available. After those
+attempts, use **Refresh personal progress** or reconnect to try again.
+A delayed sync does not undo a room victory or erase previously saved progress.
+The last confirmed counts remain visible while sync is delayed.
+
+During a shared simulation, the server requests a durable checkpoint after
+four active seconds or 240 simulation ticks, whichever comes first. At 2×
+speed the tick threshold requests a save sooner. Pausing and resuming also
+preserve the saved time budget. A restarted room restores the last compatible
+checkpoint in a paused state; movement after that checkpoint may be lost.
+The five-second rollback goal is a target, not a guarantee during storage
+failure or sustained overload.
+If a checkpoint write fails, the simulation pauses and makes one bounded save
+retry. A successful retry keeps the paused position; otherwise the room reports
+that recent movement is not saved. Resume or pause again to retry. Previously
+committed blueprints and completions are retained.
+Closing one player's connection leaves other active editors running. The last
+active player's departure pauses and saves the simulation, even if viewers
+remain. Rejoining does not spend the paused time budget; an owner or editor
+can explicitly resume. Duplicate socket close/error events do not save twice.
+
+The release transport smoke exercises real WebSocket fanout and reconnects
+at 2, 4 and 12 connections, and compares the paused snapshot across peers.
+The private browser smoke additionally checks that the last editor leaving
+pauses a workshop while a viewer remains, and that the same authenticated
+owner returns to the same paused tick and remaining budget. These checks
+must run against the relevant release; merged test code alone is not evidence
+of production acceptance.
+
+For connection recovery, the editor retries with bounded backoff and resumes
+when connectivity returns. Compatible servers support heartbeat checks while
+the editor is visible. An unresponsive connection is closed and re-established
+through the normal room recovery flow.
+
+The server now also supports versioned Reset and mission replacement commands
+with actor-scoped receipts and design/run-control revision checks. Repeating
+an already committed command returns its original receipt rather than resetting
+a newer run. Compatible browsers save Reset and mission changes in the same local durable
+outbox as Step and Speed before sending them. The controls wait for a matching
+receipt and authoritative replacement snapshot. Reconnect or reload to recover
+an interrupted request; stale operations are rejected rather than rebased.
+Older servers retain legacy transport for new actions, never as a fallback for
+an already pending durable operation. Local projects retain their local storage
+flow. Compatible shared rooms also save Play, Resume and Pause commands.
+A repeated Play receipt never starts a recovered paused run automatically;
+Run again after victory commits the new run identity and its first checkpoint
+atomically, without awarding duplicate campaign progress.
+The browser acceptance suite covers lost acknowledgements, reload while
+transport capabilities are withheld, exact command replay after capabilities
+return, and conflicting Reset gestures from independent authenticated browsers.
+These checks are required on the relevant build before release acceptance.
+A reconstructed Worker keeps sockets already observing the exact saved idle
+state, but closes stale running or unknown sockets with a restart code. The
+browser reconnects using its existing membership and durable outbox, accepts
+the restored paused position, and never resumes automatically. A visible
+running client also reconnects if accepted physics frames stop for 10 seconds,
+even if transport heartbeat replies continue. Hidden and idle clients do not
+run this stream watchdog.
+
+These changes are merged in #1035, #1037, #1043 and #1047; final cumulative
+production acceptance remains pending. Account-backed cross-device progress
+and the complete multiplayer recovery acceptance matrix are separate work.
+
+## Versioned verified credits (profile foundation)
+
+Room credits preserve the first known mission identity for old clients and
+additional verified versions without duplicating the completion count.
+Compatible browsers merge all earned versions into IndexedDB. Imported guest
+data remains unverified. Limits are 2,000 missions, 4,000 total version
+identities and 100 versions per mission; older credits are not evicted.
+A room victory is not rolled back at credit capacity; profile merges reject
+overflow explicitly rather than acknowledging lost credits.
+
+The internal profile storage adapter unions trusted room ledgers atomically,
+retains independent completions and handles idempotent retries. It is not a
+public credit-writing endpoint. The guest-profile API uses a separate
+SQLite Durable Object per profile, a random session secret in an HttpOnly,
+Secure, SameSite=Strict cookie scoped to /games/, and hashed credentials.
+An existing authorized device can issue one single-use transfer code, valid
+for ten minutes. Transfer redemption adds a device atomically; at most eight
+active devices are allowed. Creating or redeeming a profile requires an
+explicit sign-out of any existing profile. Revoking other devices invalidates
+outstanding transfer codes. Sessions expire after one year; signing out of the
+last device without another authorized device leaves the guest profile
+unrecoverable. Codes belong in request bodies, not links or backups.
+
+These are backend guest-profile identity endpoints, not signed-in accounts.
+The public route is disabled by default (`PROFILE_API_ENABLED=0`) until
+abuse controls and recovery acceptance are ready.
+An explicit room-to-profile link requires both same-origin authenticated
+sessions. A room participant can link to only one profile; a conflicting
+link is refused. The room commits the earned-credit ledger and its delivery
+generation together. Durable alarms deliver snapshots in batches of four,
+with a ten-second request timeout, a one-minute interruption watchdog and
+exponential retry delays capped at 15 minutes. Remote writes merge
+idempotently, including delivery for disconnected players. Acknowledging an
+older snapshot cannot discard credit earned during the request. The room
+does not wait for remote delivery before committing a victory.
+
+The campaign map includes a guest profile panel and a separate verified-profile
+progress filter. Create or transfer a guest profile, explicitly link the current
+workshop, refresh delivered achievements, revoke other devices, and confirm
+sign-out. Codes stay in memory and request bodies, never in local backups.
+Profile results are not copied into the device ledger or shared workshop history.
+An unavailable profile clears its displayed results until refreshed.
+
+Account-provider integration, abuse limits,
+unlink/deletion controls and cross-device acceptance remain open. Offline data
+and arbitrary browser credit writes are never trusted as
+verified results. The storage tests do not establish signed-in synchronization.
+
 ## Content and compatibility contract
 
 The authored registry contains 193 entries. The curated selection excludes

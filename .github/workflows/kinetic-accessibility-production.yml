@@ -1,0 +1,63 @@
+name: Kinetic native accessibility production
+
+on:
+  workflow_run:
+    workflows: ['Games']
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      deployment_run_id:
+        description: 'Successful Games deployment run ID on main'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: kinetic-native-accessibility-production
+  cancel-in-progress: false
+
+jobs:
+  deployment:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_branch == 'main' &&
+      github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      sha: ${{ steps.deployment.outputs.sha }}
+    steps:
+      - name: Verify successful deployment and select its exact source
+        id: deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEPLOYMENT_RUN_ID: ${{ github.event.workflow_run.id || inputs.deployment_run_id }}
+        run: |
+          [[ "$DEPLOYMENT_RUN_ID" =~ ^[0-9]+$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$DEPLOYMENT_RUN_ID" > "$RUNNER_TEMP/kinetic-deployment.json"
+          jq -e '.path == ".github/workflows/games.yml" and .head_branch == "main" and .conclusion == "success" and (.event == "push" or .event == "workflow_dispatch")' "$RUNNER_TEMP/kinetic-deployment.json" > /dev/null
+          gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/$DEPLOYMENT_RUN_ID/jobs?filter=latest&per_page=100" > "$RUNNER_TEMP/kinetic-deploy-jobs.json"
+          if ! jq -e -s 'any(.[]; any(.jobs[]; .name == "deploy" and .conclusion == "success"))' "$RUNNER_TEMP/kinetic-deploy-jobs.json" > /dev/null; then
+            if [[ "$GITHUB_EVENT_NAME" == 'workflow_run' ]] && jq -e -s 'any(.[]; any(.jobs[]; .name == "deploy" and .conclusion == "skipped"))' "$RUNNER_TEMP/kinetic-deploy-jobs.json" > /dev/null; then
+              echo 'Native accessibility checks skipped: Games did not deploy this run.' >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            echo 'The selected Games run has no successful deployment.' >&2
+            exit 1
+          fi
+          deployed_sha=$(jq -r '.head_sha' "$RUNNER_TEMP/kinetic-deployment.json")
+          [[ "$deployed_sha" =~ ^[a-f0-9]{40}$ ]]
+          echo "sha=$deployed_sha" >> "$GITHUB_OUTPUT"
+          printf 'Deployment run: https://github.com/%s/actions/runs/%s\n\nSource SHA: %s\n' "$GITHUB_REPOSITORY" "$DEPLOYMENT_RUN_ID" "$deployed_sha" >> "$GITHUB_STEP_SUMMARY"
+  native-accessibility:
+    needs: deployment
+    if: needs.deployment.outputs.sha != ''
+    uses: ./.github/workflows/kinetic-accessibility.yml
+    with:
+      release_sha: ${{ needs.deployment.outputs.sha }}

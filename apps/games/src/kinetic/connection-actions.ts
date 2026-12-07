@@ -3,27 +3,37 @@ import { PARTS, type Link } from '../shared/machine.ts';
 import { updateFeedback } from './feedback-ui.ts';
 import { updateConnectionControls } from './connection-ui.ts';
 import { isHoistType } from '../shared/machine-hoist-rules.ts';
-import { canConnect, makeConnection } from '../shared/machine-wires.ts';
-import { selectionCount } from './selection-state.ts';
+import { canConnect } from '../shared/machine-wires.ts';
+import { readSaveStatus } from './save-status-state.ts';
+import { portUnavailable } from './port-authoring-availability.ts';
+import { beginPortConnection, clearPortConnection, selectedPort, sourcePort } from './port-authoring-state.ts';
+import { portCandidate } from './port-authoring-candidate.ts';
+import { portProblem } from './port-authoring-problem.ts';
+import { connectionTargetNotice } from './connection-target-guidance.ts';
 
 export function connectPart(s: EditorState, id: string, targetPort?: Link['targetPort']) {
-  if (!id || selectionCount(s) > 1 || s.running || !s.connected || s.member?.role === 'viewer') return;
-  if (s.firstLink !== id && !canConnect(s.design.links, s.level)) return;
+  if (!id) return;
+  const unavailable = portUnavailable(s, readSaveStatus(s));
+  if (unavailable) return updateFeedback('notice', unavailable);
+  if (s.firstLink !== id && !canConnect(s.design.links, s.level))
+    return updateFeedback('notice', 'All connector allowances are used. Remove a connection before adding another.');
   if (s.firstLink === id) {
-    s.firstLink = '';
+    clearPortConnection(s);
     updateFeedback('notice', 'Connection cancelled.');
   } else if (s.firstLink) {
-    const a = s.design.parts.find((p) => p.id === s.firstLink);
-    const b = s.design.parts.find((p) => p.id === id);
-    const link = a && b && makeConnection(a, b, s.design.links, s.level, 'preview', s.design.parts, targetPort);
-    if (!link)
-      updateFeedback(
-        'notice',
-        'These parts cannot connect. Check the input, output, rotor spacing and available connectors.',
-      );
+    const link = portCandidate(
+      s.design,
+      s.level,
+      s.firstLink,
+      id,
+      sourcePort(s),
+      targetPort ?? selectedPort(s, id),
+      targetPort,
+    )?.link;
+    if (!link) updateFeedback('notice', portProblem(s, id, targetPort));
     else {
-      if (!s.send({ t: 'link', from: s.firstLink, to: id, targetPort: link.targetPort })) return;
-      s.firstLink = '';
+      if (!s.send({ t: 'link', from: link.from, to: link.to, targetPort: link.targetPort })) return;
+      clearPortConnection(s);
       updateFeedback(
         'notice',
         link.type === 'wire'
@@ -46,11 +56,12 @@ export function connectPart(s: EditorState, id: string, targetPort?: Link['targe
       );
     }
   } else {
-    s.firstLink = id;
+    beginPortConnection(s, id);
     const first = s.design.parts.find((p) => p.id === id);
     updateFeedback(
       'notice',
-      first ? PARTS[first.kind].name + ' selected. Choose the second part.' : 'Choose the second part.',
+      (first ? PARTS[first.kind].name + ' selected. Choose the second part.' : 'Choose the second part.') +
+        connectionTargetNotice(s),
     );
   }
   updateConnectionControls(s);

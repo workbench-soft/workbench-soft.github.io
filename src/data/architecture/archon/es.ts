@@ -112,6 +112,8 @@ const arch: Arch = {
       'Un script de PowerShell corre desde una copia temporal y mueve la carpeta. Luego arregla cada sitio que nombra la ruta vieja, de los enlaces de worktree a las tareas programadas.',
     'Sync the repos':
       'Un script de Node clona cada repo de la lista JSON que falta en la carpeta. Actualiza el resto con git, 8 a la vez.',
+    'Agent context':
+      'La tarea revisa el contexto de los repos elegidos. Informa de reglas y skills que faltan sin cambiar la configuración.',
   },
 };
 

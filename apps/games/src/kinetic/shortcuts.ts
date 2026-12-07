@@ -15,6 +15,7 @@ import { historyShortcut } from './history-shortcuts.ts';
 import { performHistoryAction } from './history-ui.ts';
 import { selectionShortcut } from './selection-shortcuts.ts';
 import { performSelectionAction } from './selection-actions.ts';
+import { rotatePlacement } from './placement-ui.ts';
 
 export function bindShortcuts(s: EditorState) {
   const mount = el('shortcut-settings');
@@ -76,12 +77,15 @@ export function bindShortcuts(s: EditorState) {
       );
     } else if (e.key === 'Enter' && s.placement) {
       e.preventDefault();
-      performPartAction(s, 'place');
+      if (!e.repeat) performPartAction(s, 'place');
     } else if (e.key === ' ') {
       e.preventDefault();
       if (!e.repeat) simulationAction(s, s.running ? 'pause' : 'play');
     } else if (e.key.toLowerCase() === 'v' || e.key === 'Escape') setTool(s, 'select');
     else if (e.key.toLowerCase() === 'h') setTool(s, 'pan');
-    else if (e.key.toLowerCase() === 'r' && !e.repeat) rotate(s, 1);
+    else if (e.key.toLowerCase() === 'r' && !e.repeat) {
+      if (s.placement) rotatePlacement(s, e.shiftKey ? -1 : 1);
+      else rotate(s, e.shiftKey ? -1 : 1);
+    }
   });
 }

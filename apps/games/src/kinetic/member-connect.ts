@@ -32,7 +32,10 @@ export async function enrollMember(room: string, url: URL, request: typeof fetch
     ...(invite ? { body: JSON.stringify({ invite }) } : {}),
   });
   if (response.status === 403) throw new MembershipError('Room membership is not authorized.');
-  if (response.status === 429) throw new MembershipError('Room membership limit reached.');
+  if (response.status === 429) {
+    const reason = (await response.text().catch(() => '')).trim().slice(0, 160);
+    throw new MembershipError(reason || 'Room membership limit reached.');
+  }
   if (!response.ok) throw new MembershipError('Room membership unavailable.', response.status >= 500);
   const member: unknown = await response.json().catch(() => undefined);
   if (!isParticipant(member)) throw new MembershipError('Invalid room membership response.');

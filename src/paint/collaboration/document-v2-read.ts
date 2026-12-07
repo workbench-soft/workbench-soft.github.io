@@ -7,8 +7,7 @@ import { documentV2Limits, documentV2Roots, type DocumentV2Layer } from './docum
 
 // These roots are a separate document generation. A v1 document is never upgraded
 // by mixing roots or interpreting old patches against new dimensions.
-export function readDocumentV2(doc: Y.Doc) {
-  const roots: readonly string[] = Object.values(documentV2Roots);
+function readRasterDocument(doc: Y.Doc, roots: readonly string[]) {
   if ([...doc.share.keys()].some((key) => !roots.includes(key)) || doc.store.pendingStructs || doc.store.pendingDs)
     throw new TypeError('Shared document has unsupported or incomplete structures.');
   const metadata = doc.getMap(documentV2Roots.metadata);
@@ -77,5 +76,13 @@ export function readDocumentV2(doc: Y.Doc) {
     operations,
     ...documentV2Assets(header, layers, operations),
   };
+}
+export function readDocumentV2(doc: Y.Doc) {
+  return readRasterDocument(doc, Object.values(documentV2Roots));
+}
+
+// Only the explicitly versioned reader may admit the additional correction root.
+export function readDocumentV3Raster(doc: Y.Doc) {
+  return readRasterDocument(doc, [...Object.values(documentV2Roots), 'paint:corrections:v3']);
 }
 export type DocumentV2Snapshot = ReturnType<typeof readDocumentV2>;

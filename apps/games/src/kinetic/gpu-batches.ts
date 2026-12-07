@@ -2,6 +2,7 @@ import { Color, MeshStandardMaterial, Object3D, type Scene } from 'three';
 import { PARTS, type Kind, type Part } from '../shared/machine.ts';
 import { Hamsters } from './gpu-hamster-batch.ts';
 import { CAPACITY, createBatch, type Batch } from './gpu-batch-factory.ts';
+import type { RenderTier } from './scene-quality.ts';
 
 export class PartBatches {
   private hamsters?: Hamsters;
@@ -9,7 +10,10 @@ export class PartBatches {
   private readonly transform = new Object3D();
   private readonly tint = new Color();
   private readonly metal = new MeshStandardMaterial({ color: '#243b50', metalness: 0.3, roughness: 0.4 });
-  constructor(private readonly scene: Scene) {}
+  constructor(
+    private readonly scene: Scene,
+    private readonly tier: RenderTier = 'high',
+  ) {}
 
   update(parts: Iterable<Part>) {
     for (const batch of this.batches.values()) batch.count = 0;
@@ -17,7 +21,7 @@ export class PartBatches {
     for (const part of parts) {
       let batch = this.batches.get(part.kind);
       if (!batch) {
-        batch = createBatch(this.scene, part.kind, this.metal);
+        batch = createBatch(this.scene, part.kind, this.metal, this.tier);
         this.batches.set(part.kind, batch);
       }
       if (batch.count >= CAPACITY) continue;
@@ -52,6 +56,8 @@ export class PartBatches {
 
   dispose() {
     for (const { mesh, detail } of this.batches.values()) {
+      mesh.removeFromParent();
+      detail?.removeFromParent();
       mesh.geometry.dispose();
       (mesh.material as MeshStandardMaterial).dispose();
       mesh.dispose();

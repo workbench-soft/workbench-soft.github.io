@@ -77,13 +77,15 @@ const arch: Arch = {
     'Rotate secrets':
       'A PowerShell script reads the secret list in each repo and stores each new value with gh. The person copies the value, so the agent sees none.',
     'Workflow rules':
-      'A Markdown rules file loads on each turn of Claude Code, Codex and Kimi Code. It names the skill each job loads.',
+      'The private installer adds rules to local agents, including OpenCode. The catalog helps them choose skills for each task.',
     'MCP gateway':
       'mcpproxy runs the 5 servers behind one stdio server, and each session gets its own data folder. The agent searches for a tool, then calls it.',
     Releases:
       'A release workflow starts once the check workflow passes on main. Two shell scripts pick the date tag and write the notes.',
     'Feature queue':
       'Each session writes a claim file on a board in the home folder of this PC. A session whose files overlap waits and checks again.',
+    'Continuous improvement':
+      'Each task resumes unfinished delivery, then checks unclaimed pull requests and missing specification requirements before auditing completed features. It rotates repositories, refreshes main, reviews the updated diff and verifies checks and releases. Unverified work remains open.',
   },
 };
 

@@ -54,8 +54,8 @@ export async function buildFragmentChain(page: Page, watches: HistoryWatch[], co
     const inserted = await fragmentInsert(page, watches, { parts: [previous], links: [] }, () =>
       keyboard ? page.keyboard.press('ControlOrMeta+d') : page.locator('#duplicate').tap(),
     );
-    assert.equal(inserted.dx, 24);
-    assert.equal(inserted.dy, 24);
+    assert.equal(inserted.fragment.parts[0].x, previous.x + 24, 'Duplicate applies the exact horizontal offset');
+    assert.equal(inserted.fragment.parts[0].y, previous.y + 24, 'Duplicate applies the exact vertical offset');
     await historyCommit(
       page,
       watches,

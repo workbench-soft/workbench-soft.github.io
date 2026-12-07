@@ -1,6 +1,7 @@
 import { el } from './dom.ts';
 import { EditorState } from './state.ts';
 import { connect } from './connection.ts';
+import { bindReconnectLifecycle } from './connection-retry.ts';
 import { inspector } from './inspector.ts';
 import { bindViewport } from './viewport.ts';
 import { bindPointers } from './pointer-input.ts';
@@ -16,6 +17,7 @@ import { draftId, lastDraft, resumeLocalRoute } from './local-route.ts';
 import { startLocalEditor } from './local-editor.ts';
 import { setupOffline } from './offline-client.ts';
 import { bindTutorial } from './tutorial-bootstrap.ts';
+import { bindStarterHint } from './starter-hint.ts';
 
 export function start() {
   const board = el<HTMLCanvasElement>('board');
@@ -44,6 +46,7 @@ export function start() {
   bindGridSnap(state);
   bindSound(state);
   bindShortcuts(state);
+  bindStarterHint(state);
   inspector(state);
   bindTutorial(state, firstVisit);
   void setupOffline();
@@ -51,6 +54,7 @@ export function start() {
   else {
     updateRecentProjects(state, false);
     updateAutosave(state);
+    bindReconnectLifecycle(state, () => connect(state));
     void connect(state);
   }
   state.invalidate();

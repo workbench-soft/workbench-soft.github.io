@@ -1,0 +1,53 @@
+---
+import Base from '../../../layouts/Base.astro';
+import AppLanguage from '../../../components/apps/AppLanguage.astro';
+import { email } from '../../../data/studio';
+import { appPath, publicApps } from '../../../data/public-apps';
+import { appCopy } from '../../../i18n/apps';
+import { ui } from '../../../i18n';
+import { guideLabels } from '../../../data/guide-links';
+import { defaultLang, langOf, locales, pathOf } from '../../../i18n/locales';
+export function getStaticPaths() {
+  return locales.map(lang => ({ params: { lang: lang === defaultLang ? undefined : lang } }));
+}
+const lang = langOf(Astro.currentLocale);
+const t = appCopy[lang];
+const studio = ui(lang);
+const apps = publicApps(lang);
+---
+<Base title={t.title} description={t.intro} path="/apps/">
+  <main class="wrap directory">
+    <header><a href={pathOf(lang)}>Workbench Soft</a><AppLanguage lang={lang} path="apps/" /></header>
+    <h1>{t.title}</h1>
+    <p class="intro">{t.intro}</p>
+    <ul class="apps">
+      {apps.map(app => <li style={`--app-hue: ${app.hue}`}>
+        <a class="app" href={appPath(app, lang)} aria-labelledby={`title-${app.id}`} aria-describedby={`summary-${app.id}`}>
+          <span class="code" aria-hidden="true">{app.code}</span>
+          <h2 id={`title-${app.id}`}>{app.name}</h2>
+          <p id={`summary-${app.id}`}>{app.tagline}</p>
+          <small>{app.platforms.join(' · ')}</small>
+          <span class="action">{t.get}<span aria-hidden="true"> →</span></span>
+        </a>
+      </li>)}
+    </ul>
+    <footer><a href={`${pathOf(lang)}docs/`}>{guideLabels[lang]}</a> · <a href={`${pathOf(lang)}about/`}>{studio.footer.about}</a> · <a href={`${pathOf(lang)}privacy-policy/`}>{studio.footer.privacy}</a> · <a href={`mailto:${email}`}>{email}</a></footer>
+  </main>
+</Base>
+<style>
+  .directory { max-width: 1100px; padding-top: 24px; padding-bottom: 64px; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  h1 { font-size: clamp(2rem, 5vw, 3.6rem); margin: 48px 0 16px; }
+  .intro { max-width: 60ch; color: var(--soft); font-size: 1.15rem; }
+  .apps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 20px; padding: 0; margin-block: 32px; list-style: none; }
+  .app { display: flex; flex-direction: column; align-items: start; height: 100%; gap: 12px; padding: 24px; border: 1px solid var(--line-2); border-radius: 16px; background: var(--bg-2); color: var(--text); text-decoration: none; }
+  .code { display: grid; place-items: center; min-width: 48px; height: 48px; padding: 8px; background: hsl(var(--app-hue) 70% 50% / .15); border-radius: 12px; font: 600 .8rem var(--mono); }
+  h2 { font-size: 1.35rem; max-width: none; margin: 0; }
+  .app p { color: var(--soft); margin: 0; }
+  small { color: var(--muted); }
+  .action { margin-top: auto; padding-top: 12px; font-weight: 600; color: var(--cyan); }
+  .app:hover { border-color: var(--cyan); }
+  a { color: var(--cyan); }
+  a:focus-visible { outline: 3px solid var(--cyan); outline-offset: 4px; }
+  footer { border-top: 1px solid var(--line); padding-top: 24px; line-height: 2.5; }
+</style>

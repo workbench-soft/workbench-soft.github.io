@@ -1,8 +1,10 @@
 import { decodeProject } from './project-decode.js';
+import { restoreRecoveryRasters } from './recovery-raster-storage.js';
 
 export async function decodeProjectState(project, draftId, pixels, options) {
   const { maxPixels, maxLayers, maxLayerPixels, blendModes, newLayer, resizeHistory, rasterTransforms } = options;
-  const decoded = await decodeProject(project, {
+  const restored = draftId ? await restoreRecoveryRasters(project, pixels) : project;
+  const decoded = await decodeProject(restored, {
     limits: { maxPixels, maxLayers, maxLayerPixels },
     blendModes,
     recovery: Boolean(draftId),

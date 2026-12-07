@@ -1,9 +1,10 @@
+import { canEditScene } from './scene-edit-guard.ts';
 import type { EditorState } from './state.ts';
 import { updateFeedback } from './feedback-ui.ts';
 import { placementSnap } from './placement-snap.ts';
 
 export function movePartDrag(s: EditorState, point: { x: number; y: number }) {
-  if (!s.drag) return;
+  if (!s.drag || !canEditScene(s)) return;
   const part = s.current.get(s.drag.id);
   if (!part) return;
   const target = { x: s.drag.x + point.x - s.drag.startX, y: s.drag.y + point.y - s.drag.startY };
@@ -19,8 +20,7 @@ export function finishPartDrag(s: EditorState, commit: boolean, reason: string) 
   const sent =
     changed &&
     commit &&
-    s.connected &&
-    !s.running &&
+    canEditScene(s) &&
     s.send({ t: 'edit', base: s.drag.base, part: { ...s.drag.base, x: part.x, y: part.y } });
   if (part && base && (!commit || (changed && !sent))) Object.assign(part, base);
   if (!commit) updateFeedback('notice', reason);

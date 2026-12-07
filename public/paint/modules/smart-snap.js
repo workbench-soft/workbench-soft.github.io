@@ -1,8 +1,8 @@
+// Generated from src/paint/engine/smart-snap.ts. Do not edit directly.
 const anchors = (start, size) => [start, start + size / 2, start + size];
 
 import { equalGap } from './equal-gap.js';
 
-/** @param {{ x: number[], y: number[] }} [manual] */
 export function snapTargets(width, height, margin, objects, manual = { x: [], y: [] }) {
   const axis = (size, key, length) => {
     const inset = Math.min(Math.max(0, margin), size / 2);
@@ -31,7 +31,6 @@ function nearest(values, targets, tolerance, previous) {
 
 export function snapBounds(bounds, targets, zoom, handle = -1, previous = {}) {
   const result = { ...bounds };
-  /** @type {{ x?: { index: number, target: number, delta: number, gap?: number }, y?: { index: number, target: number, delta: number, gap?: number } }} */
   const guides = {};
   if (!targets || !(zoom > 0)) return { bounds: result, guides };
   for (const [axis, length, leading] of [

@@ -49,9 +49,15 @@ describe('download', () => {
     expect(file).toMatchObject({ name: 'RedditDesk-1-windows-x64-setup.exe', path: '/repos/o/r/releases/assets/1' });
   });
 
-  it('serves the source zip when no file matches', () => {
+  it('serves a source zip only for apps installed from source', () => {
     const app = apps.find((a) => a.id === 'disk-reorg')!;
-    expect(pick(app, release('v2', [])).name).toBe('disk-reorg-v2.zip');
+    expect(pick(app, release('v2', []))?.name).toBe('disk-reorg-v2.zip');
+  });
+
+  it('never substitutes source code for a missing installer', () => {
+    const app = apps.find((a) => a.id === 'reddit-desk')!;
+    expect(pick(app, release('reddit-desk-v1', ['latest.json']))).toBeNull();
+    expect(pick(app, release('reddit-desk-v1', []))).toBeNull();
   });
 
   it('still asks Access before a download', async () => {

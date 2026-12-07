@@ -10,6 +10,13 @@ export async function precisionSmoke(a: Page, b: Page) {
   assert.ok(inverter);
   await selectPart(a, inverter);
   await selectPart(b, inverter);
+  for (const page of [a, b])
+    assert.equal(await page.locator('#precise-x').isDisabled(), true, 'Completed runs preserve their blueprint');
+  await a.locator('#reset').click();
+  for (const page of [a, b]) {
+    await page.waitForFunction(() => document.getElementById('mode')?.textContent === 'EDIT');
+    await selectPart(page, inverter);
+  }
   await a.locator('#precise-x').fill('999');
   await b.locator('#move-right').click();
   await a.waitForFunction(() => document.getElementById('precise-status')?.textContent?.includes('Unsubmitted'));

@@ -5,6 +5,7 @@ import { isTranslateParts, TRANSLATE_PARTS } from './machine-translate.ts';
 import { isHistoryEdit } from './machine-history-command.ts';
 import { isFragmentEdit } from './machine-fragment-command.ts';
 import { isDuplicateParts } from './machine-group-command.ts';
+import { ARRANGE_PARTS, isArrangeParts } from './machine-arrange-command.ts';
 export { editFingerprint } from './machine-edit-fingerprint.ts';
 
 export const EDIT_PROTOCOL = 1;
@@ -35,6 +36,8 @@ export const isCommandId = (value: unknown): value is string => typeof value ===
 function validEdit(value: unknown): value is Command {
   if (!object(value)) return false;
   switch (value.t) {
+    case ARRANGE_PARTS:
+      return isArrangeParts(value);
     case 'duplicate-parts':
       return isDuplicateParts(value);
     case 'delete-parts':

@@ -13,7 +13,9 @@
     "test": "vitest run",
     "test:kinetic-browser": "node scripts/kinetic-smoke.ts",
     "generate:kinetic-missions": "node scripts/kinetic-public-missions.ts --write && node scripts/kinetic-curated-campaign.ts --write",
-    "report:kinetic-playtest": "node scripts/kinetic-campaign-playtest.ts"
+    "report:kinetic-playtest": "node scripts/kinetic-campaign-playtest.ts",
+    "a11y:coverage": "wbs-a11y check dom src/components/kinetic",
+    "a11y:focused": "vitest run src/components/kinetic"
   },
   "dependencies": {
     "@capacitor-community/admob": "^8.4.2",
@@ -37,8 +39,11 @@
     "@resvg/resvg-js": "^2.6.2",
     "@types/canvas-confetti": "^1.9.0",
     "@types/three": "0.187.0",
+    "@workbench-soft/accessibility-checks": "file:vendor/workbench-soft-accessibility-checks-0.2.0.tgz",
     "astro": "^7.4.13",
+    "axe-core": "4.13.0",
     "fake-indexeddb": "6.2.5",
+    "jsdom": "31.0.1",
     "oxlint": "^1.94.0",
     "playwright": "1.65.1",
     "typescript": "^7.0.2",

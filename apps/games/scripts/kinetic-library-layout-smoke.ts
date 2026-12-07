@@ -3,9 +3,12 @@ import type { Page } from 'playwright';
 import { openPanel, paint, visibleControl } from './kinetic-panel-smoke-support.ts';
 import { librarySelected, libraryShot, libraryTarget } from './kinetic-library-browser-support.ts';
 import { accessibilitySmoke } from './kinetic-smoke-accessibility.ts';
+import { selectedPartPalette } from './kinetic-a11y-selected-palette.ts';
+import { basicCollectionSmoke } from './kinetic-library-basic-smoke.ts';
 
 export async function libraryLayoutSmoke(page: Page) {
   await openPanel(page, 'library');
+  await basicCollectionSmoke(page, false, true);
   const search = page.locator('#parts-search');
   await search.fill('brass');
   const ball = page.locator('[data-kind="ball"]');
@@ -69,11 +72,16 @@ export async function libraryLayoutSmoke(page: Page) {
     );
   }
   await page.keyboard.press('Tab');
+  assert.equal(await page.locator('#repeat-placement').evaluate((node) => node === document.activeElement), true);
+  await page.keyboard.press('Tab');
   assert.equal(await ball.evaluate((node) => node === document.activeElement), true);
   await page.keyboard.press('Tab');
   assert.equal(await about.evaluate((node) => node === document.activeElement), true);
-  await page.emulateMedia({ forcedColors: 'active', reducedMotion: 'reduce' });
-  await libraryShot(page, 'forced-colors');
+  for (const colorScheme of ['light', 'dark'] as const) {
+    await page.emulateMedia({ forcedColors: 'active', reducedMotion: 'reduce', colorScheme });
+    console.log('Selected library palette: ' + JSON.stringify(await selectedPartPalette(page)));
+    await libraryShot(page, colorScheme === 'light' ? 'forced-colors' : 'forced-colors-dark');
+  }
   await page.emulateMedia({ forcedColors: 'none', reducedMotion: 'no-preference' });
   await searchNode?.dispose();
   await partNode?.dispose();

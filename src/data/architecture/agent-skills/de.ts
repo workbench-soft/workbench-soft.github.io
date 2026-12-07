@@ -164,6 +164,8 @@ const arch: Arch = {
       'Jede Sitzung schreibt pro Repo eine Belegungsdatei mit ihren Dateien. Der Skill liest die anderen Belegungen, bevor er main oder einen Worktree wählt.',
     'Workflow and code rules':
       'install.sh verlinkt die Regeldateien in den Home-Ordner, und jeder Agent liest sie in jedem Zug. Skills halten die Regeln je einer Aufgabe.',
+    'Context discovery':
+      'Der Katalog nennt Skills und ihre Aufgaben. Lokale Agenten erhalten Regelverweise; Cloud-Sitzungen lesen freigegebene Quellen bei Bedarf.',
   },
 };
 

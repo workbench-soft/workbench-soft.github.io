@@ -36,6 +36,7 @@ describe('Simulation transport', () => {
   it('disables all commands while disconnected', () => {
     expect(transportModel(false, 'running')).toMatchObject({
       phase: 'disconnected',
+      label: 'OFFLINE',
       play: false,
       pause: false,
       reset: false,

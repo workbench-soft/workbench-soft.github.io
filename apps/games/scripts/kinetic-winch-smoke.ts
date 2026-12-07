@@ -12,6 +12,7 @@ export async function winchSmoke(a: Page, b: Page) {
   await a.locator('[data-kind="reversibleWinch"]').click();
   await a.locator('#place-center').click();
   await a.waitForFunction(() => document.getElementById('count')?.textContent === '1 / 1');
+  await a.locator('#save-status[data-status="saved"]').waitFor({ state: 'attached' });
   const winch = await a.locator('#part-picker').inputValue();
   assert.ok(winch);
   const precise = a.locator('.precise-panel');

@@ -72,11 +72,13 @@ const arch: Arch = {
     'CI and releases for every repo':
       'shell 脚本用一次 GraphQL 调用读取组织各仓库的 workflow。随后 repo-ci 技能按模板补上缺少的 Checks 和 Release。',
     'Rotate secrets': 'PowerShell 脚本读取每个仓库的密钥清单，用 gh 保存每个新值。值由用户复制，所以代理看不到。',
-    'Workflow rules': 'Markdown 规则文件在 Claude Code、Codex 和 Kimi Code 的每一轮载入。它写明每项工作要载入的技能。',
+    'Workflow rules': '私有安装程序向包括 OpenCode 在内的本地代理添加规则。技能目录帮助代理按任务选择技能。',
     'MCP gateway':
       'mcpproxy 把 5 个服务器放在一个 stdio 服务器后面，每个会话有自己的数据文件夹。代理先搜索工具，再调用它。',
     Releases: 'check workflow 在 main 上通过后，发布 workflow 启动。两个 shell 脚本选出日期标签并写出说明。',
     'Feature queue': '每个会话在这台 PC 主文件夹里的看板上写一个占用文件。文件有重叠的会话会等待，然后再查一次。',
+    'Continuous improvement':
+      '每个任务先继续未完成的工作，再检查无人负责的拉取请求和未实现的规格要求，最后审核已完成功能。任务轮换仓库，更新 main，检查最新改动，并验证测试和发布。未经验证的工作保持开放。',
   },
 };
 

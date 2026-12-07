@@ -81,7 +81,7 @@ canvas {
 
 #notice {
   position: absolute;
-  bottom: 80px;
+  bottom: var(--transport-clearance, 80px);
   left: 50%;
   transform: translateX(-50%);
   max-width: 90%;

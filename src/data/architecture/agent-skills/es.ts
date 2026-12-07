@@ -161,6 +161,8 @@ const arch: Arch = {
       'Cada sesión escribe por repo un archivo de reserva con sus archivos. La skill lee las otras reservas antes de elegir main o un worktree.',
     'Workflow and code rules':
       'install.sh enlaza los archivos de reglas en la carpeta personal, y cada agente los lee en cada turno. Cada skill guarda las reglas de un trabajo.',
+    'Context discovery':
+      'El catálogo enumera los skills y cuándo usarlos. Los agentes locales reciben enlaces a las reglas y las sesiones en la nube leen fuentes autorizadas.',
   },
 };
 

@@ -1,5 +1,6 @@
 ---
 import EngineeringStats from "./EngineeringStats.astro";
+import RunnerCallout from "./RunnerCallout.astro";
 import { engineeringIn } from "../data/engineering";
 import { langOf } from "../i18n/locales";
 import { ui } from "../i18n";
@@ -29,6 +30,7 @@ const t = engineeringIn(lang);
         ))
       }
     </div>
+    <RunnerCallout />
     <h3 class="stack-title rv">{t.stack.title}</h3>
     <div class="table rv">
       <table>

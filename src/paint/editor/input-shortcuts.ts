@@ -14,7 +14,7 @@ import { openFile } from './file-import.js';
 export function toggleCloneSampling() {
   input.sampling = !input.sampling;
   updateGuide();
-  say(input.sampling ? 'Click the image to set the clone source.' : 'Sampling cancelled.');
+  say(input.sampling ? 'Click or tap the image to set the clone anchor.' : 'Anchor selection cancelled.');
 }
 
 export function changeSmartMethod(method: string) {
@@ -53,6 +53,7 @@ export function initializeInputShortcuts() {
       ui.exporter.isOpen() ||
       inpaint.aiDialog.open ||
       upscale.upscaleDialog.open ||
+      Boolean(document.querySelector('[data-paint-modal]')) ||
       (e.target instanceof Element && e.target.closest('input,textarea,[contenteditable]'))
     )
       return;

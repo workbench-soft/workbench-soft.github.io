@@ -13,14 +13,27 @@ export const token = () =>
     .trim();
 
 async function query<T>(text: string, variables: Record<string, unknown>): Promise<T> {
-  const res = await fetch('https://api.github.com/graphql', {
-    method: 'POST',
-    headers: { authorization: `bearer ${token()}`, 'content-type': 'application/json' },
-    body: JSON.stringify({ query: text, variables }),
-  });
-  const body = (await res.json()) as { data?: T; errors?: unknown };
-  if (!res.ok || body.errors || !body.data) throw new Error(`GitHub API ${res.status}: ${JSON.stringify(body.errors)}`);
-  return body.data;
+  const authorization = `bearer ${token()}`;
+  for (let attempt = 0; ; attempt++) {
+    const res = await fetch('https://api.github.com/graphql', {
+      method: 'POST',
+      headers: { authorization, 'content-type': 'application/json', accept: 'application/json' },
+      body: JSON.stringify({ query: text, variables }),
+      signal: AbortSignal.timeout(60_000),
+    });
+    if ((res.status === 429 || res.status >= 500) && attempt < 2) {
+      await res.body?.cancel();
+      await new Promise((resolve) => setTimeout(resolve, 1000 * 2 ** attempt));
+      continue;
+    }
+    if (!res.headers.get('content-type')?.includes('application/json')) {
+      throw new Error(`GitHub API ${res.status}: expected a JSON response`);
+    }
+    const body = (await res.json()) as { data?: T; errors?: unknown };
+    if (!res.ok || body.errors || !body.data)
+      throw new Error(`GitHub API ${res.status}: ${JSON.stringify(body.errors)}`);
+    return body.data;
+  }
 }
 
 const reposQuery = `query($org: String!, $after: String, $since: GitTimestamp!) {

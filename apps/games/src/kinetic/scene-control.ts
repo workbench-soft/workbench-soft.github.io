@@ -13,7 +13,7 @@ export async function enableScene(s: EditorState) {
   s.scenePending = true;
   try {
     const { WorkshopScene } = await import('./scene.ts');
-    s.scene = new WorkshopScene(s.board.parentElement!, () => disableScene(s));
+    s.scene = new WorkshopScene(s.board.parentElement!, () => disableScene(s), s.quality);
     s.scene.setVisible(s.orbit);
   } catch {
     disableScene(s);

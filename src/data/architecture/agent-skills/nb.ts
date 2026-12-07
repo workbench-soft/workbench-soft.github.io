@@ -152,6 +152,8 @@ const arch: Arch = {
       'Hver økt skriver en reservasjonsfil per repo med filene den endrer. Ferdigheten leser de andre reservasjonene før den velger main eller en worktree.',
     'Workflow and code rules':
       'install.sh lenker regelfilene inn i hjemmemappen, og hver agent leser dem på hver tur. Hver ferdighet holder reglene for én jobb.',
+    'Context discovery':
+      'Katalogen viser ferdigheter og bruk. Lokale agenter får regellenker, mens nettskyøkter leser godkjente kilder ved behov.',
   },
 };
 

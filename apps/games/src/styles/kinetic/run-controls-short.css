@@ -1,0 +1,45 @@
+@container studio (max-height: 220px) and (width < 600px) {
+  .studio-layout[data-layout='compact'] > .workbench {
+    --transport-clearance: 72px;
+  }
+  .studio-layout[data-layout='compact'] .transport {
+    flex-direction: row;
+    gap: 4px;
+  }
+  .studio-layout[data-layout='compact'] .transport-mode {
+    flex: 0 0 54px;
+    max-width: 54px;
+    padding-inline: 0;
+    white-space: nowrap;
+    overflow-wrap: normal;
+    text-align: center;
+  }
+  .studio-layout[data-layout='compact'] .transport-main button {
+    width: 44px;
+    padding-inline: 2px;
+  }
+  .studio-layout[data-layout='compact'] .transport-main {
+    gap: 2px;
+  }
+  .studio-layout[data-layout='compact'] .run-options > summary {
+    width: 50px;
+    min-width: 50px;
+    padding-inline: 2px;
+    list-style: none;
+  }
+  .studio-layout[data-layout='compact'] .run-options-panel {
+    bottom: calc(100% + 4px);
+    max-height: calc(100cqh - 64px);
+  }
+}
+.workbench-overlays:has(.run-options[open]) {
+  z-index: 7;
+}
+
+@container workbench (max-height: 400px) {
+  .run-options-panel {
+    bottom: calc(100% + 4px);
+    max-height: max(88px, calc(100cqh - 112px));
+    overscroll-behavior: contain;
+  }
+}

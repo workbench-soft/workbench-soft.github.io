@@ -3,9 +3,12 @@ import { CODE_RE } from '../src/shared/protocol.ts';
 import { sameSite } from './origin.ts';
 import { routePrivateRoom } from './machine-private-router.ts';
 import { CAMPAIGN_HINT_PATH, campaignHintResponse } from './machine-campaign-hint.ts';
+import { PROFILE_PATH } from './machine-profile-credential.ts';
+import { routeProfile } from './machine-profile-router.ts';
 
 export { RoomObject } from './room-object.ts';
 export { MachineRoom } from './machine-room.ts';
+export { MachineProfile } from './machine-profile-object.ts';
 
 const ROOM_PATH = new RegExp(`^${BASE}/(ws|r)/([A-Za-z0-9]+)/?$`);
 
@@ -13,6 +16,14 @@ export default {
   async fetch(request, env): Promise<Response> {
     const url = new URL(request.url);
     if (url.pathname === CAMPAIGN_HINT_PATH) return campaignHintResponse(request);
+    const profileEnv = env as Env & { PROFILES: DurableObjectNamespace; PROFILE_API_ENABLED?: string };
+    if (
+      profileEnv.PROFILE_API_ENABLED !== '1' &&
+      (url.pathname.startsWith(PROFILE_PATH + '/') ||
+        (url.pathname.startsWith('/games/ws/machine') && url.pathname.endsWith('/profile-link')))
+    )
+      return new Response('Not found', { status: 404 });
+    if (url.pathname.startsWith(PROFILE_PATH + '/')) return routeProfile(request, profileEnv.PROFILES);
     // The domain has no other site yet, so its root leads to the games.
     if (url.pathname === '/') return Response.redirect(`${url.origin}${BASE}/`, 302);
 
@@ -21,9 +32,9 @@ export default {
       return (await routePrivateRoom(request, binding)) ?? new Response('Not found', { status: 404 });
     }
 
-    const machine = url.pathname.match(/^\/games\/ws\/machine\/([a-f0-9]{24})(\/membership|\/credits|\/)?$/);
+    const machine = url.pathname.match(/^\/games\/ws\/machine\/([a-f0-9]{24})(\/membership|\/credits|\/profile-link|\/)?$/);
     if (machine) {
-      const http = machine[2] === '/membership' || machine[2] === '/credits';
+      const http = ['/membership', '/credits', '/profile-link'].includes(machine[2]);
       if (!http && request.headers.get('Upgrade') !== 'websocket') {
         return new Response('Expected a WebSocket', { status: 426 });
       }

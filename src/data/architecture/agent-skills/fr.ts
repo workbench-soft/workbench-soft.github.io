@@ -161,6 +161,8 @@ const arch: Arch = {
       'Chaque session écrit par dépôt un fichier de réservation avec ses fichiers. Le skill lit les autres réservations avant de choisir main ou un worktree.',
     'Workflow and code rules':
       'install.sh lie les fichiers de règles dans le dossier personnel, et chaque agent les lit à chaque tour. Chaque skill porte les règles d’une tâche.',
+    'Context discovery':
+      'Le catalogue décrit les skills et leurs usages. Les agents locaux reçoivent des liens vers les règles ; les sessions cloud lisent les sources autorisées.',
   },
 };
 

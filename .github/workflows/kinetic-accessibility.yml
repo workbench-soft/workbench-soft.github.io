@@ -1,8 +1,14 @@
 name: Kinetic editor accessibility
 on:
+  workflow_call:
+    inputs:
+      release_sha:
+        type: string
+        required: true
   pull_request:
     paths:
       - 'apps/games/scripts/kinetic-a11y-*'
+      - 'apps/games/scripts/kinetic-trace-*'
       - 'apps/games/scripts/kinetic-smoke-accessibility.ts'
       - 'apps/games/src/components/kinetic/**'
       - 'apps/games/src/styles/kinetic/**'
@@ -11,6 +17,8 @@ on:
       - 'apps/games/src/kinetic/panel-*.ts'
       - 'apps/games/src/kinetic/selection-*.ts'
       - 'apps/games/src/kinetic/toolbar-*.ts'
+      - 'apps/games/src/kinetic/inspection-*.ts'
+      - 'apps/games/src/kinetic/replay-*.ts'
       - '.github/workflows/kinetic-accessibility.yml'
   workflow_dispatch:
     inputs:
@@ -20,8 +28,13 @@ on:
         required: false
 permissions:
   contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.head.repo.full_name || github.repository }}-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
 jobs:
   accessibility:
+    if: (github.event_name != 'pull_request' || vars.CHECKS_ON_BRANCHES == 'true')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     defaults:
@@ -32,7 +45,7 @@ jobs:
         with:
           ref: ${{ inputs.release_sha || github.sha }}
           persist-credentials: false
-      - uses: jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78
         with:
           working_directory: apps/games
       - run: mise x -- pnpm install --frozen-lockfile
@@ -65,3 +78,22 @@ jobs:
           path: ${{ runner.temp }}/kinetic-accessibility
           if-no-files-found: ignore
           retention-days: 14
+
+  rendered-audits:
+    if: (github.event_name != 'pull_request' || vars.CHECKS_ON_BRANCHES == 'true')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: apps/games
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4.2.2
+        with:
+          ref: ${{ inputs.release_sha || github.sha }}
+          persist-credentials: false
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v2
+        with:
+          working_directory: apps/games
+      - run: mise x -- pnpm install --frozen-lockfile
+      - name: Check Kinetic DOM suite inventory and run tests
+        run: mise x -- pnpm a11y:focused

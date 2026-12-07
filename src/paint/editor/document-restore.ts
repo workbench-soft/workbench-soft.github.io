@@ -5,7 +5,7 @@ import { surfaces } from './state-surfaces.js';
 import { clearSelectionState, resizeSurfaces } from './document-reset.js';
 import { bindActive, documentState, refreshDirtyState } from './document-capture.js';
 import { updateGuide } from './tool-palette.js';
-import { renderDocument, settleOpacity } from './document-raster.js';
+import { publishCorrectionDisplay, renderDocument, settleOpacity } from './document-raster.js';
 import { renderLayers } from './layer-presentation.js';
 import { activeLayer } from './document-state.js';
 import { renderOverlay } from './selection-preview.js';
@@ -20,7 +20,7 @@ export function resetCloneState() {
   input.sampling = false;
 }
 
-export function restore(state: DocumentSnapshot) {
+export function restore(state: DocumentSnapshot, prepared?: HTMLCanvasElement) {
   restoreDocument(state, {
     size: () => surfaces.image,
     resize: resizeSurfaces,
@@ -30,6 +30,7 @@ export function restore(state: DocumentSnapshot) {
     },
     restoreRevision: model.documentRevisions.restore,
     replaceLayers(next) {
+      model.compositionCorrection = state.compositionCorrection;
       model.layers = next;
     },
     restoreTextBounds(item) {
@@ -42,7 +43,7 @@ export function restore(state: DocumentSnapshot) {
     },
     resetClone: resetCloneState,
     updateGuide,
-    renderDocument,
+    renderDocument: prepared ? () => publishCorrectionDisplay(prepared) : renderDocument,
     renderLayers,
     refreshTransform() {
       if (input.tool === 'transform') input.transformBounds = surfaces.layerBounds.get(activeLayer().canvas) ?? null;

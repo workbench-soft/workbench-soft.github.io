@@ -112,6 +112,8 @@ const arch: Arch = {
       'Ein PowerShell-Skript läuft aus einer temporären Kopie und verschiebt den Ordner. Danach korrigiert es jede Stelle mit dem alten Pfad, von Worktree-Links bis zu geplanten Aufgaben.',
     'Sync the repos':
       'Ein Node-Skript klont jedes Repo aus der JSON-Liste, das im Ordner fehlt. Die übrigen holt es mit git, 8 auf einmal.',
+    'Agent context':
+      'Die Aufgabe prüft den Kontext ausgewählter Repos. Sie meldet fehlende Regeln und Skills, ohne Einstellungen zu ändern.',
   },
 };
 

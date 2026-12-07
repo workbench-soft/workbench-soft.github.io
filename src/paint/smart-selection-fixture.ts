@@ -6,6 +6,7 @@ function worker() {
   return {
     onmessage: null as SmartWorker['onmessage'],
     onerror: null as SmartWorker['onerror'],
+    onmessageerror: null as SmartWorker['onmessageerror'],
     postMessage: vi.fn(),
     terminate: vi.fn(),
   };

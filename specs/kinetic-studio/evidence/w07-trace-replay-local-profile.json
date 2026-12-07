@@ -1,0 +1,88 @@
+{
+  "runtime": "v24.22.3",
+  "platform": "linux",
+  "architecture": "x64",
+  "boundary": "Warm Node CPU; no storage, transport, browser, GPU or physical-device timing.",
+  "results": [
+    {
+      "count": 100,
+      "kinds": 100,
+      "warmup": 3,
+      "shortTicks": 120,
+      "build": {
+        "samples": 20,
+        "medianMs": 10.7731,
+        "p95Ms": 24.9155,
+        "maximumMs": 29.1067
+      },
+      "inspect64": {
+        "samples": 300,
+        "medianMs": 0.0471,
+        "p95Ms": 0.0629,
+        "maximumMs": 0.1418
+      },
+      "maximumRun": {
+        "ticks": 7200,
+        "frames": 1801,
+        "indexBytes": 4506102,
+        "build": {
+          "samples": 3,
+          "medianMs": 224.7462,
+          "maximumMs": 291.9241
+        },
+        "binarySeek1000": {
+          "samples": 300,
+          "medianMs": 0.079,
+          "p95Ms": 0.1403,
+          "maximumMs": 0.6246
+        },
+        "firstYieldMs": 9.2618,
+        "cancelAfterYieldMs": 0.6126
+      }
+    },
+    {
+      "count": 240,
+      "kinds": 125,
+      "warmup": 3,
+      "shortTicks": 120,
+      "build": {
+        "samples": 20,
+        "medianMs": 21.1768,
+        "p95Ms": 63.6247,
+        "maximumMs": 95.7257
+      },
+      "inspect64": {
+        "samples": 300,
+        "medianMs": 0.0607,
+        "p95Ms": 0.1842,
+        "maximumMs": 2.4556
+      },
+      "maximumRun": {
+        "ticks": 7200,
+        "frames": 1801,
+        "indexBytes": 10809602,
+        "build": {
+          "samples": 3,
+          "medianMs": 678.0856,
+          "maximumMs": 719.1485
+        },
+        "binarySeek1000": {
+          "samples": 300,
+          "medianMs": 0.0861,
+          "p95Ms": 0.1336,
+          "maximumMs": 2.6273
+        },
+        "firstYieldMs": 11.987,
+        "cancelAfterYieldMs": 0.2338
+      }
+    }
+  ],
+  "check": "kinetic-replay-cpu-profile",
+  "status": "local measurement; browser and deployed acceptance pending",
+  "sharedSourceCheckpoint": "8200e0b42e8e268d8ef78c55d2b5d60b94ccb7e7",
+  "reproduce": "node --experimental-transform-types scripts/kinetic-replay-profile.ts",
+  "scriptDigests": {
+    "kinetic-replay-profile.ts": "34175bb007dfb171c898b7da819ef75d0d7768dba519cf96f629d425a839ef36",
+    "kinetic-replay-profile-fixture.ts": "12122b85953f460f48439ca3b70f87b1ba14afdd3b28874272d9a5ca1d5e9828"
+  }
+}

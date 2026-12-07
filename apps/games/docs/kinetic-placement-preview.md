@@ -1,0 +1,116 @@
+# W07 U02 placement preview
+
+Choosing a library part arms one local placement draft. Click, touch release,
+native library drag and drop, the Inspector button and canvas Enter all use
+the same kind, angle, snapping rules and admission checks. The draft is not
+a shared edit. Only a permitted placement creates a part ID and sends one
+ordinary durable `put` command.
+
+## Controls and defaults
+
+The Inspector shows the part name, default width × height in scene pixels,
+and preview angle. The native decimal field accepts a dot or comma, signed
+values and full turns. Angles wrap to the equivalent direction. A part starts
+at its existing catalogue orientation; for example, Ramp retains its exact
+0.3-radian default even though the field displays 17.189 degrees.
+
+The two native 44px buttons rotate by 15 degrees. With canvas shortcuts
+enabled, R turns the armed preview clockwise and Shift+R reverses it. Without
+an armed preview, those keys retain selected-part rotation. Text fields keep
+their native editing behavior; Enter in the angle field never places a part.
+Repeated Enter events do not enqueue additional placements.
+
+An incomplete or invalid angle remains visible and blocks placement. Its
+error is both visible and associated with the input. The preview retains the
+last valid pose while showing an invalid outline, so typing does not make a
+shape jump. Changing kind starts that kind's default draft and reports any
+discarded unfinished angle. Reselecting or dragging the same kind retains
+the chosen angle. Escape on the canvas or Cancel placement disarms the draft.
+The Cancel button returns keyboard focus to the canvas without scrolling.
+Starting the simulation also cancels placement; choose a part again after Reset.
+
+## Position, geometry and availability
+
+The outlined ghost uses the actual catalogue dimensions and the draft angle
+in 2D and 3D. A word/symbol label distinguishes Ready from Cannot place, so
+color alone does not communicate availability. Its 12px caption is drawn in
+CSS pixels and stays readable at minimum zoom. The caption stays within the
+clear scene region; when it cannot fit, the Inspector retains the status.
+Pending touch gestures,
+panning, orbiting and running simulation do not draw a competing ghost.
+
+The native button and canvas Enter place at the centre of the largest clear
+scene region, accounting for open panels, the toolbar, mission objective and
+transport/notice reserve. Pointer and touch placement use their actual scene
+position. Existing grid and mechanical snapping apply to the chosen pose.
+
+The preview uses existing part-schema, inventory and world-position rules.
+It checks raw coordinates before snapping; an out-of-bounds point is not
+silently clamped into the workshop. Existing valid overlaps remain allowed.
+This slice adds no collision prohibition, resized part geometry or new
+physical limits. The room remains the final authority.
+
+Mutation requires Edit phase, an editing participant or local project,
+connection, supported room editing and idle durable storage. Saving, pending,
+offline, viewer, storage-error, running and paused states show a reason.
+The same scene-edit guard also blocks placement while a Step or speed command
+is loading, saving, pending, offline or awaiting recovery. A speed change in
+Edit preserves the current angle draft; placement becomes available again
+after its durable receipt and covering run state have settled.
+Local-saved and local-conflict-saved projects use the existing local edit
+controller; local saving and recovery errors block a new placement.
+
+## Confirmation and stale intent
+
+The part ID is generated once after admission and retained by the durable
+edit envelope. The client selects the new part only after the existing
+settlement observer reports an accepted, saved command and the authoritative
+design contains its exact pose. Local projects wait for the saved draft to
+be applied. Stage refusal and rejected edits never create a speculative
+selection.
+
+Rendered handlers capture the current draft and workshop context. A changed
+kind, angle, membership, socket, room, level, selection or room revision
+invalidates an old handler or deferred touch/drop gesture. A newer selection
+or draft also prevents an earlier placement confirmation from taking focus
+or replacing the current selection. Confirmation still reports whether the
+part was added; it does not silently rewrite the current preview.
+
+## Performance and acceptance
+
+Preact owns the native controls in the existing placement island. Rendering
+is keyed by semantic model/context, not the pointer coordinate. A focused
+integration test moves a valid preview 100 times without another controls
+render; crossing a validity boundary renders the changed reason once.
+The canvas continues to use the existing invalidation-driven renderer.
+
+Focused tests cover decimal parsing, default precision, geometry, readiness,
+single-ID staging, durable/local confirmation, actor/selection/draft changes,
+native shortcut isolation, touch cancellation, drop context and readable
+transformed overlays. All source, test and acceptance modules stay at most
+100 lines.
+
+`kinetic-placement-preview-smoke.ts` runs in both hosted browser quality and
+exact-source deployed W07 acceptance. It uses native public controls and
+observes real command/receipt/state traffic in a fresh disposable room. Its
+2D/3D test compares keyboard placement with a pointer at an independently
+measured clear DOM region. It also exercises native drag/touch, held-request
+confirmation, a newer angle during saving, an actual held speed command with
+placement refusal and recovery, peer-revision touch cancellation,
+running/paused guards, eight viewport sizes, minimum panel width, axe and
+forced colors. Screenshots use `w07-placement-preview-*.png` and require
+actual visual review after the hosted run.
+
+`kinetic-placement-preview-a11y.ts` also runs in the headed native browser
+matrix at 100%, 200% and 400% zoom, both forced-color palettes, increased
+contrast and reduced motion. Native Tab, typing and Enter exercise the angle,
+both rotation buttons and cancellation. The matrix checks full 44px target
+visibility, centre-button access, focus return, axe and an unchanged design
+and edit-command count. Its angle and centre screenshots use the existing
+accessibility artifact and require the same actual visual review.
+
+In a newly chosen blank workshop, confirmed placement returns to selection so
+the user can immediately drag the new object or move it with the arrow keys.
+Keep adding the same type in the free-workshop library enables repeat mode.
+The mode is session-local; a failed edit or a changed preview never clears a
+newer placement intent.

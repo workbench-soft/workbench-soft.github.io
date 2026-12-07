@@ -14,11 +14,11 @@ export class LocalRunPersistence {
       const record = await db.read(run.draft.id);
       this.stamp = record?.stamp;
       this.blocked = false;
-      if (record?.checkpoint && record.revision === run.draft.revision) {
+      if (record && record.revision === run.draft.revision) {
         if (!(await restoreLocalRun(run, record))) {
           return 'The saved run is incompatible. Your blueprint is intact. Start a new run.';
         }
-        return record.won ? undefined : 'Local run restored paused at its last checkpoint.';
+        return record.won || !record.checkpoint ? undefined : 'Local run restored paused at its last checkpoint.';
       }
     } catch {
       this.blocked = true;
@@ -41,11 +41,15 @@ export class LocalRunPersistence {
           throw Error('Another tab saved this project’s run. Reload to recover its latest checkpoint.');
         }
         this.stamp = record.stamp;
+        return record;
       } finally {
         db.close();
       }
     });
-    this.queue = task.catch(() => undefined);
+    this.queue = task.then(
+      () => undefined,
+      () => undefined,
+    );
     return task;
   }
 }

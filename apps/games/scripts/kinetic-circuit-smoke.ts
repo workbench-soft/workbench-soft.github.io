@@ -19,6 +19,7 @@ export async function circuitSmoke(a: Page, b: Page) {
   await a.locator('[data-kind="switchedFan"]').click();
   await a.locator('#place-center').click();
   await a.waitForFunction(() => document.getElementById('count')?.textContent === '1 / 1');
+  await a.locator('#save-status[data-status="saved"]').waitFor({ state: 'attached' });
   const fan = await a.locator('#part-picker').inputValue();
   await selectPart(a, 'challenge-sensor');
   await a.locator('#connect-selected').click();
@@ -37,6 +38,10 @@ export async function circuitSmoke(a: Page, b: Page) {
   await b.waitForFunction(() => document.getElementById('signal-state')?.textContent === 'Signal: powered');
   await b.locator('#pause').click();
   await a.waitForFunction(() => document.getElementById('mode')?.textContent === 'PAUSED');
+  assert.equal(await b.locator('#disconnect-selected').isDisabled(), true, 'Paused runs preserve their blueprint');
+  await b.locator('#reset').click();
+  for (const page of [a, b]) await page.waitForFunction(() => document.getElementById('mode')?.textContent === 'EDIT');
+  await selectPart(b, fan);
   await b.locator('#disconnect-selected').click();
   await a.waitForFunction(() => document.getElementById('wire-count')?.textContent === '0 / 1');
   await selectPart(b, '');

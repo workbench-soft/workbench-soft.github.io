@@ -1,0 +1,67 @@
+.runner-status {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  justify-content: space-between;
+  margin-block: 24px 40px;
+  border: 1px solid var(--line-2);
+  border-radius: 12px;
+  padding: 18px 22px;
+}
+.runner-status p {
+  margin: 4px 0;
+  color: var(--soft);
+  font-size: 14px;
+}
+.runner-status strong {
+  color: var(--text);
+}
+.runner-status button {
+  flex-shrink: 0;
+}
+.runner-notes {
+  max-width: 800px;
+}
+.runner-notes h2 {
+  font-size: 1.5rem;
+  margin: 36px 0 14px;
+}
+.runner-notes p {
+  color: var(--soft);
+  line-height: 1.75;
+}
+.runner-notes details {
+  border-block-start: 1px solid var(--line);
+  padding: 18px 0;
+}
+.runner-notes summary {
+  cursor: pointer;
+  font-weight: 600;
+  min-height: 24px;
+}
+.runner-notes details p {
+  margin-bottom: 0;
+}
+.runner-page footer {
+  border-top: 1px solid var(--line);
+  margin-top: 48px;
+  padding-top: 24px;
+  color: var(--soft);
+  font-size: 14px;
+}
+@media (max-width: 760px) {
+  .runner-commands,
+  .runner-steps {
+    grid-template-columns: 1fr;
+  }
+  .runner-hero {
+    padding-top: 40px;
+  }
+  .runner-command {
+    padding: 22px;
+  }
+  .runner-status {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

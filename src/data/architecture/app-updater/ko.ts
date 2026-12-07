@@ -71,8 +71,8 @@ const arch: Arch = {
   features: {
     'App filter':
       'Android 자동 완성은 불러온 앱 이름과 패키지 ID를 기기에서 검색합니다. Activity는 그룹화 전에 카드를 필터링하고 화면 회전 시 검색어를 유지합니다. 업데이트 대기열은 전체 목록을 사용합니다.',
-    'Update all':
-      '업데이트 실행이 뒤처진 각 앱을 대기열에 넣고 64 KB 조각으로 내려받습니다. Shizuku가 shell 사용자로 하나씩 설치하고 취소는 다음 조각 전에 멈춥니다.',
+    'Update installed apps':
+      'Shizuku 설정 중 검토한 릴리스를 보존하고 실행 전에 설치 목록과 대조합니다. 릴리스가 바뀌거나 앱이 없으면 작업을 중단하고 다시 검토합니다.',
     'Self update':
       '업데이터는 같은 릴리스에 자기 태그로 올라가고 마지막에 자신을 설치합니다. Shizuku를 거친 shell 명령 하나가 설치하고 이전 프로세스가 끝난 뒤 앱을 다시 엽니다.',
     'Update one app':

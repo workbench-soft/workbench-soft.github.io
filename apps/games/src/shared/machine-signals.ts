@@ -1,7 +1,8 @@
 import type { World } from 'planck';
 import { PARTS, type Body, type Link } from './machine.ts';
 import { trackSignalSensors } from './machine-sensor-contacts.ts';
-import type { Entry } from './machine-physics-bodies.ts';
+import { PPM, type Entry } from './machine-physics-bodies.ts';
+import { prepareMechanism } from './machine-mechanism-handlers.ts';
 import { signalState, hasSignal } from './machine-signal-graph.ts';
 import { signalReadRecorder } from './machine-signal-evidence.ts';
 import { statefulEvaluator } from './machine-stateful-signals.ts';
@@ -10,6 +11,7 @@ import { setResetEvaluator } from './machine-set-reset.ts';
 import { tickRegisters } from './machine-register.ts';
 import { activeInputs, orderedSignalNodes } from './machine-signal-order.ts';
 import { samplePulseButton } from './machine-button-pulse.ts';
+import { registerSignalInspection } from './machine-signal-inspection.ts';
 export { activeSignals, signalPath } from './machine-signal-graph.ts';
 
 export function isPowered(items: Body[], model: Body) {
@@ -26,6 +28,7 @@ export function configureSignals(world: World, entries: Entry[], items: Body[], 
   const pending = new Map<string, number>();
   const evaluateStateful = statefulEvaluator();
   let tick = 0;
+  registerSignalInspection(items, () => ({ tick, pending }));
   trackSignalSensors(world, entries, active, history);
   return () => {
     tick++;
@@ -58,6 +61,11 @@ export function configureSignals(world: World, entries: Entry[], items: Body[], 
         active.add(id);
         history.add(id);
       } else active.delete(id);
+      if (on && PARTS[model.kind].releaseLatch && body.isStatic()) {
+        body.setDynamic();
+        prepareMechanism({ world, body, model, spec: PARTS[model.kind], ppm: PPM });
+        body.setAwake(true);
+      }
       if (axle && PARTS[model.kind].drive !== undefined) {
         axle.enableMotor(on);
         body.setAwake(true);

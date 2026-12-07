@@ -9,6 +9,7 @@ import { renderLayers } from './layer-presentation.js';
 import { reconcileSharedTool } from './shared-tool-recovery.js';
 import { registerPaintPort } from '../../../public/paint/modules/paint-port-registry.js';
 import { createShareSource } from '../engine/share-source.js';
+import { hasLayerCorrection } from '../engine/color-correction-layer.js';
 import { sharedSourceSummary, captureSharedSource } from '../engine/shared-source-capture.js';
 
 export function initializeSharedSource() {
@@ -27,8 +28,13 @@ export function initializeSharedSource() {
         height: surfaces.image.height,
         layers: model.layers.length,
         ...sharedSourceSummary(documentState(), surfaces.rasterTransforms),
+        ...(model.compositionCorrection || hasLayerCorrection(model.layers) ? { reason: 'unsupported' as const } : {}),
       }),
-      capture: () => captureSharedSource(documentState(), surfaces.rasterTransforms),
+      capture() {
+        if (model.compositionCorrection || hasLayerCorrection(model.layers))
+          throw new Error('Cannot share color corrections.');
+        return captureSharedSource(documentState(), surfaces.rasterTransforms);
+      },
       captureCurrent() {
         if (
           !shared.sharedEditor.active ||

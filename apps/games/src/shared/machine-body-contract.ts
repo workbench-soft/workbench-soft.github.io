@@ -4,6 +4,7 @@ export const BODY_GEOMETRY_VERSION = 1;
 export type BodyType = 'static' | 'dynamic' | 'kinematic';
 
 export function bodyType(spec: PartSpec): BodyType {
+  if (spec.releaseLatch) return 'static';
   return spec.transmission ? 'dynamic' : spec.motor !== undefined ? 'kinematic' : spec.fixed ? 'static' : 'dynamic';
 }
 

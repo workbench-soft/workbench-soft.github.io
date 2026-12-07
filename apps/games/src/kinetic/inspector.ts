@@ -1,5 +1,5 @@
 import type { EditorState } from './state.ts';
-import type { Kind } from '../shared/machine.ts';
+import { PARTS, type Kind } from '../shared/machine.ts';
 import { updatePartBudget } from './part-budget-ui.ts';
 import { updateFeedback } from './feedback-ui.ts';
 import { type Tool } from './state.ts';
@@ -26,6 +26,10 @@ import { cancelPointers } from './pointer-edit.ts';
 import { selectOnly } from './selection-state.ts';
 import { updateHistory } from './history-ui.ts';
 import { updateSelectionActions } from './selection-actions-ui.ts';
+import { armPlacement } from './placement-draft.ts';
+import { updateArrangement } from './arrange-ui.ts';
+import { updateInspection } from './inspection-ui.ts';
+import { updateReplayControls } from './replay-ui.ts';
 import { updateTutorial } from './tutorial-bridge.ts';
 
 export function inspector(s: EditorState) {
@@ -39,6 +43,7 @@ export function inspector(s: EditorState) {
     () => inspector(s),
   );
   updateSelectionActions(s);
+  updateArrangement(s);
   updatePartActions(s);
   updateConnectionControls(s);
   updatePreciseEdit(s);
@@ -46,6 +51,8 @@ export function inspector(s: EditorState) {
   updateMissionSelector(s);
   updateInventory(s, (kind) => setTool(s, 'select', kind));
   updateSignalStatus(s);
+  updateInspection(s);
+  updateReplayControls(s);
   updatePartSettings(s);
   updatePartBudget(s);
   updateToolbar(s);
@@ -65,21 +72,22 @@ export function inspector(s: EditorState) {
 export function setTool(s: EditorState, next: Tool, kind: Kind | null = null) {
   cancelPointers(s);
   s.tool = next;
-  s.placement = kind;
+  const discarded = armPlacement(s, kind);
   s.firstLink = '';
   if (next === 'link') selectOnly(s, s.selected);
   s.ghost = null;
   updateFeedback(
     'notice',
-    kind
-      ? 'Click the workbench to place a ' + kind + '.'
-      : next === 'link'
-        ? 'Select two parts to connect.'
-        : next === 'pan'
-          ? s.orbit
-            ? 'Drag to orbit. Middle-drag to pan.'
-            : 'Drag to pan.'
-          : 'Drag to move or box-select. Shift-click adds parts. Right-drag changes the view.',
+    (discarded ? 'Unfinished preview angle discarded. ' : '') +
+      (kind
+        ? 'Place ' + PARTS[kind].name + ': click or tap the board, or press Place.'
+        : next === 'link'
+          ? 'Select two parts to connect.'
+          : next === 'pan'
+            ? s.orbit
+              ? 'Drag to orbit. Middle-drag to pan.'
+              : 'Drag to pan.'
+            : 'Drag to move or box-select. Shift-click adds parts. Right-drag changes the view.'),
   );
   inspector(s);
 }

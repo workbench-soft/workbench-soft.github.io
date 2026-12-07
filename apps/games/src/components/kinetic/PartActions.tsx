@@ -12,14 +12,6 @@ export type PartAction =
   | 'delete';
 type Props = { model: PartActionModel; onAction: (action: PartAction) => void };
 
-export function PlacePart({ model, onAction }: Props) {
-  return (
-    <button id="place-center" disabled={!model.canPlace} onClick={() => onAction('place')}>
-      Place selected type at centre
-    </button>
-  );
-}
-
 export function MovePart({ model, onAction }: Props) {
   return (
     <>
