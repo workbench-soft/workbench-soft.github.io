@@ -346,3 +346,18 @@ that guest, and further guests receive a retryable busy response until the
 owner operation finishes. These controls limit per-object queue and stream
 abuse; they do not provide global admission for arbitrary guessed profile IDs.
 All existing release flags stay disabled pending operational acceptance.
+
+### Unlink a workshop from a guest profile
+
+An authorized editor or owner can open **Guest profile and device transfer →
+Unlink this workshop**, confirm, and stop the current participant's future
+credit deliveries to the signed-in profile. The same-origin unlink endpoint
+requires both active room membership and profile credentials plus the expected
+profile ID; it cannot unlink another participant or another profile. Repeated
+unlink requests are harmless when no link exists. Local workshop achievements
+and already delivered profile achievements are retained. A transfer already
+in flight may finish; unlink cannot recall it. Newly established links have a
+unique durable link ID, so even relinking to the same profile cannot let an old
+acknowledgement mark newly earned credit as delivered. Legacy links remain
+readable. The profile API release flag stays off; this is not yet complete
+profile erasure or cross-room deletion.

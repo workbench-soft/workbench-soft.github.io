@@ -8,6 +8,7 @@ const LIMIT = 64;
 export type ProfileDelivery = {
   actor: string;
   profileId: string;
+  linkId?: string;
   generation: number;
   delivered: number;
   attempts: number;
@@ -20,6 +21,7 @@ function valid(value: unknown): value is ProfileDelivery {
     !!v &&
     isCommandId(v.actor) &&
     validProfileId(v.profileId) &&
+    (v.linkId === undefined || isCommandId(v.linkId)) &&
     integer(v.generation) &&
     v.generation > 0 &&
     integer(v.delivered) &&
@@ -79,7 +81,7 @@ export async function linkProfile(storage: RoomStorage, actor: string, profileId
     return 'linked' as const;
   }
   if (entries.length >= LIMIT) return 'full' as const;
-  const entry = { actor, profileId, generation: 1, delivered: 0, attempts: 0, retryAt: 0 };
+  const entry = { actor, profileId, linkId: crypto.randomUUID(), generation: 1, delivered: 0, attempts: 0, retryAt: 0 };
   await scheduleProfileDelivery(storage, Date.now() + 1000);
   await storage.put({ [PROFILE_DELIVERY_KEY]: [...entries, entry] });
   return 'created' as const;

@@ -32,7 +32,7 @@ export default {
     if (
       profileEnv.PROFILE_API_ENABLED !== '1' &&
       (url.pathname.startsWith(PROFILE_PATH + '/') ||
-        (url.pathname.startsWith('/games/ws/machine') && url.pathname.endsWith('/profile-link')))
+        (url.pathname.startsWith('/games/ws/machine') && /\/profile-(?:link|unlink)$/.test(url.pathname)))
     )
       return disabledProfileResponse(request);
     if (url.pathname.startsWith(PROFILE_PATH + '/'))
@@ -46,10 +46,10 @@ export default {
     }
 
     const machine = url.pathname.match(
-      /^\/games\/ws\/machine\/([a-f0-9]{24})(\/membership|\/credits|\/profile-link|\/)?$/,
+      /^\/games\/ws\/machine\/([a-f0-9]{24})(\/membership|\/credits|\/profile-link|\/profile-unlink|\/)?$/,
     );
     if (machine) {
-      const http = ['/membership', '/credits', '/profile-link'].includes(machine[2]);
+      const http = ['/membership', '/credits', '/profile-link', '/profile-unlink'].includes(machine[2]);
       if (!http && request.headers.get('Upgrade') !== 'websocket') {
         return new Response('Expected a WebSocket', { status: 426 });
       }
