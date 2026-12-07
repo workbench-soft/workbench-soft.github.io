@@ -5,7 +5,7 @@ import { copyPart, hasMechanicalSettings } from './machine-part-settings.ts';
 import { customMissionText } from './machine-custom-draft.ts';
 import { isMissionRecord, matchesMissionValue } from './machine-custom-canonical.ts';
 import { REPLAY_ENGINE } from './machine-checkpoint.ts';
-import { CUSTOM_DRAFT_TICK_LIMIT } from './machine-custom-draft-verify.ts';
+import { isCustomTickLimit } from './machine-custom-time.ts';
 import { PRIVATE_MISSION_BYTES } from './machine-custom-draft-import.ts';
 import type { Inventory } from './machine-level-types.ts';
 import type { PlayerChallenge } from './machine-custom-player.ts';
@@ -40,7 +40,7 @@ export function decodePlayerChallenge(value: unknown): PlayerChallenge {
     value.schemaVersion !== 1 ||
     value.kind !== 'kinetic-player-challenge' ||
     value.engine !== REPLAY_ENGINE ||
-    value.maxTicks !== CUSTOM_DRAFT_TICK_LIMIT
+    !isCustomTickLimit(value.maxTicks)
   )
     invalid();
   const sourceRevisionId = value.sourceRevisionId;
@@ -71,7 +71,7 @@ export function decodePlayerChallenge(value: unknown): PlayerChallenge {
     ...(sourceRevisionId ? { sourceRevisionId } : {}),
     kind: 'kinetic-player-challenge',
     engine: REPLAY_ENGINE,
-    maxTicks: CUSTOM_DRAFT_TICK_LIMIT,
+    maxTicks: value.maxTicks,
     level: {
       title: customMissionText(level.title, 80),
       description: customMissionText(level.description, 400),

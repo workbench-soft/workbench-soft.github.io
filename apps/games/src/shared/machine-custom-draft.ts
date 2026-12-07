@@ -3,11 +3,13 @@ import { isCustomRevisionId } from './machine-custom-revision-id.ts';
 import { isBlueprint } from './machine-blueprint-schema.ts';
 import { copyPart, hasMechanicalSettings } from './machine-part-settings.ts';
 import { missionIssue } from './machine-mission-validation.ts';
+import { CUSTOM_DRAFT_TICK_LIMIT, customTickLimit } from './machine-custom-time.ts';
 import type { Inventory } from './machine-level-types.ts';
 import type { Authored } from './machine-puzzle-builder.ts';
 
 export type CustomDraftOptions = {
   sourceRevisionId?: string;
+  maxTicks?: number;
   title: string;
   description: string;
   hint: string;
@@ -16,7 +18,12 @@ export type CustomDraftOptions = {
   x: number;
   y: number;
 };
-export type PrivateMissionDraft = Authored & { schemaVersion: 1; visibility: 'private'; sourceRevisionId?: string };
+export type PrivateMissionDraft = Authored & {
+  schemaVersion: 1;
+  visibility: 'private';
+  sourceRevisionId?: string;
+  maxTicks?: number;
+};
 
 export function customMissionText(value: string, limit: number, required = true) {
   const text = value.trim();
@@ -31,6 +38,7 @@ export function customMissionText(value: string, limit: number, required = true)
 // First draft format supports connection-free delivery puzzles.
 // Never mutate a live room or infer a published mission identity.
 export function createCustomDraft(design: Blueprint, options: CustomDraftOptions): PrivateMissionDraft {
+  const maxTicks = customTickLimit(options.maxTicks);
   if (options.sourceRevisionId !== undefined && !isCustomRevisionId(options.sourceRevisionId))
     throw Error('Invalid source revision attribution.');
   if (!isBlueprint(design) || design.links.length)
@@ -63,6 +71,7 @@ export function createCustomDraft(design: Blueprint, options: CustomDraftOptions
   const draft: PrivateMissionDraft = {
     schemaVersion: 1,
     visibility: 'private',
+    ...(maxTicks !== CUSTOM_DRAFT_TICK_LIMIT ? { maxTicks } : {}),
     ...(options.sourceRevisionId ? { sourceRevisionId: options.sourceRevisionId } : {}),
     level: {
       title: customMissionText(options.title, 80),

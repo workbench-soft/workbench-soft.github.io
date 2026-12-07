@@ -4,6 +4,7 @@ import { decodePlayerChallenge } from './machine-custom-player-import.ts';
 import { playerDesign } from './machine-custom-player-attempt.ts';
 import { isCustomRevisionId } from './machine-custom-revision-id.ts';
 import type { Part } from './machine.ts';
+import { CUSTOM_DRAFT_TICK_LIMIT } from './machine-custom-time.ts';
 
 // The source ID comes from the digest-checked editor link response.
 // The new reference comes exclusively from the recipient's construction.
@@ -20,6 +21,7 @@ export function remixCustomMission(
   const goal = level.goals[0];
   const options = {
     sourceRevisionId,
+    ...(challenge.maxTicks !== CUSTOM_DRAFT_TICK_LIMIT ? { maxTicks: challenge.maxTicks } : {}),
     title: ('Remix: ' + level.title).slice(0, 80),
     description: level.description,
     hint: '',

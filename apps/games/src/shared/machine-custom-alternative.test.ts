@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { createPlayerAttempt } from './machine-custom-attempt-record.ts';
-import { customSearchCandidates, CUSTOM_SEARCH_LIMIT, supportsCustomSearch } from './machine-custom-search-candidates.ts';
+import {
+  customSearchCandidates,
+  CUSTOM_SEARCH_LIMIT,
+  supportsCustomSearch,
+} from './machine-custom-search-candidates.ts';
 import { searchCustomAlternative } from './machine-custom-alternative.ts';
 import { runPlayerAttempt } from './machine-custom-player-attempt.ts';
 import { WORLD } from './machine.ts';

@@ -3,6 +3,7 @@ import { customMissionText } from './machine-custom-draft.ts';
 import { isCustomRevisionId } from './machine-custom-revision-id.ts';
 import { LIMIT, PARTS, type Kind } from './machine.ts';
 import type { PlayerChallenge } from './machine-custom-player.ts';
+import { isCustomTickLimit } from './machine-custom-time.ts';
 
 export type CommunitySummary = {
   listingId: string;
@@ -51,7 +52,7 @@ export function decodeCommunitySummary(value: unknown): CommunitySummary {
     !Number.isInteger(value.budget) ||
     value.budget < 1 ||
     value.budget > LIMIT ||
-    value.maxTicks !== 900 ||
+    !isCustomTickLimit(value.maxTicks) ||
     !Array.isArray(value.kinds) ||
     !value.kinds.length ||
     value.kinds.length > Object.keys(PARTS).length ||

@@ -9,7 +9,10 @@ export type CustomMissionSearchVerdict =
   | { kind: 'no-alternative' }
   | { kind: 'search-trivial' };
 
-export async function searchCustomAlternative(input: unknown, signal?: AbortSignal): Promise<CustomMissionSearchVerdict> {
+export async function searchCustomAlternative(
+  input: unknown,
+  signal?: AbortSignal,
+): Promise<CustomMissionSearchVerdict> {
   signal?.throwIfAborted();
   const { challenge, placed } = decodePlayerAttempt(input);
   const candidates = customSearchCandidates(challenge, placed);
@@ -17,12 +20,13 @@ export async function searchCustomAlternative(input: unknown, signal?: AbortSign
   const initial = playerDesign(challenge, []);
   const initialIssue = mechanicalRunIssue(initial, -1);
   if (initialIssue) throw Error(initialIssue);
-  if ((await solveCustomLevel(challenge.level, initial, signal)) !== undefined) return { kind: 'search-trivial' };
+  if ((await solveCustomLevel(challenge.level, initial, signal, challenge.maxTicks)) !== undefined)
+    return { kind: 'search-trivial' };
   for (const [candidateIndex, candidate] of candidates.entries()) {
     signal?.throwIfAborted();
     const design = playerDesign(challenge, [candidate]);
     if (mechanicalRunIssue(design, -1)) continue;
-    const ticks = await solveCustomLevel(challenge.level, design, signal);
+    const ticks = await solveCustomLevel(challenge.level, design, signal, challenge.maxTicks);
     signal?.throwIfAborted();
     if (ticks !== undefined) return { kind: 'alternative', candidateIndex, ticks };
   }

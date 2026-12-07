@@ -4,6 +4,7 @@ import { isCustomRevisionId } from './machine-custom-revision-id.ts';
 import { isBlueprint } from './machine-blueprint-schema.ts';
 import { copyPart } from './machine-part-settings.ts';
 import { createCustomDraft, type CustomDraftOptions } from './machine-custom-draft.ts';
+import { isCustomTickLimit } from './machine-custom-time.ts';
 
 export const PRIVATE_MISSION_BYTES = 256 * 1024;
 export type PrivateMissionEditor = { design: Blueprint; options: CustomDraftOptions };
@@ -16,6 +17,8 @@ function invalid(): never {
 // the source order from its generated IDs and validate by re-creating the draft.
 export function reopenPrivateMission(value: unknown): PrivateMissionEditor {
   if (!isMissionRecord(value) || value.schemaVersion !== 1 || value.visibility !== 'private') invalid();
+  const maxTicks = value.maxTicks;
+  if (maxTicks !== undefined && !isCustomTickLimit(maxTicks)) invalid();
   const sourceRevisionId = value.sourceRevisionId;
   if (sourceRevisionId !== undefined && !isCustomRevisionId(sourceRevisionId)) invalid();
   const level = value.level;
@@ -42,6 +45,7 @@ export function reopenPrivateMission(value: unknown): PrivateMissionEditor {
   if (parts.some((part, i) => part.id !== 'challenge-' + i && part.id !== 'solution-' + i)) invalid();
   const design: Blueprint = { parts, links: [] };
   const options: CustomDraftOptions = {
+    ...(maxTicks !== undefined ? { maxTicks } : {}),
     ...(sourceRevisionId ? { sourceRevisionId } : {}),
     title: level.title,
     description: level.description,

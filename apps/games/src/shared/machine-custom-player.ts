@@ -1,6 +1,7 @@
 import { createCustomDraft, type PrivateMissionDraft } from './machine-custom-draft.ts';
 import { reopenPrivateMission } from './machine-custom-draft-import.ts';
-import { CUSTOM_DRAFT_TICK_LIMIT, verifyCustomDraft } from './machine-custom-draft-verify.ts';
+import { verifyCustomDraft } from './machine-custom-draft-verify.ts';
+import { customTickLimit } from './machine-custom-time.ts';
 import { copyPart } from './machine-part-settings.ts';
 import { REPLAY_ENGINE } from './machine-checkpoint.ts';
 import type { Inventory, Level } from './machine-level-types.ts';
@@ -10,7 +11,7 @@ export type PlayerChallenge = {
   sourceRevisionId?: string;
   kind: 'kinetic-player-challenge';
   engine: typeof REPLAY_ENGINE;
-  maxTicks: typeof CUSTOM_DRAFT_TICK_LIMIT;
+  maxTicks: number;
   level: Pick<Level, 'title' | 'description' | 'parts' | 'goals' | 'budget'> & { inventory: Inventory };
 };
 
@@ -22,7 +23,7 @@ export function playerChallengeFromDraft(draft: PrivateMissionDraft): PlayerChal
     ...(draft.sourceRevisionId ? { sourceRevisionId: draft.sourceRevisionId } : {}),
     kind: 'kinetic-player-challenge',
     engine: REPLAY_ENGINE,
-    maxTicks: CUSTOM_DRAFT_TICK_LIMIT,
+    maxTicks: customTickLimit(draft.maxTicks),
     level: {
       title,
       description,
