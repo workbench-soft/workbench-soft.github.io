@@ -27,7 +27,8 @@ export async function libraryDiscoverySmoke(source: Page) {
     await connected(b);
     await openPanel(b, 'library');
     assert.equal(await b.locator('#parts-search').isVisible(), false);
-    const firstPart = b.locator('.mission-parts .part:visible').first();
+    assert.equal(await b.locator('#library-results').getAttribute('class'), 'library-results-quiet');
+    const firstPart = b.locator('.mission-parts .part:visible:not(:disabled)').first();
     await visibleControl(b, firstPart);
     assert.equal(await firstPart.locator('svg').isVisible(), true);
     await libraryShot(b, 'mission-parts-first-mobile');

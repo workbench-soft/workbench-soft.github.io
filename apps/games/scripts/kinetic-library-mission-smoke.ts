@@ -14,6 +14,7 @@ export async function libraryMissionSmoke(page: Page) {
   await page.locator('#library-options > summary').click();
   await search.fill('wood');
   await page.getByText('No matching parts. Change the filters.', { exact: true }).waitFor();
+  assert.equal(await page.locator('#library-results').getAttribute('class'), 'library-results');
   const show = page.getByRole('checkbox', { name: 'Show unavailable parts', exact: true });
   if ((await page.locator('#library-options').getAttribute('open')) === null)
     await page.locator('#library-options > summary').click();
