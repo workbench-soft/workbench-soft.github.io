@@ -1,10 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-  isObjectLayer,
-  objectAtPoint,
-  objectMetadata,
-  sourceForObject,
-} from '../paint/engine/smart-object-layers';
+import { isObjectLayer, objectAtPoint, objectMetadata, sourceForObject } from '../paint/engine/smart-object-layers';
 import { layerMetadata } from '../../public/paint/modules/project-format.js';
 
 function canvas(opaque: (x: number, y: number) => boolean) {
