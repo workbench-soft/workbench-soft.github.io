@@ -1,8 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile, rename, writeFile } from 'node:fs/promises';
 import { setTimeout as delay } from 'node:timers/promises';
-import { replayRun } from '../src/shared/machine-replay.ts';
-import type { Body } from '../src/shared/machine.ts';
+import { verifyCheckpointWitness } from './kinetic-profile-acceptance-active-witness.ts';
 import { openCreditPeer, waitForCreditPeer } from './kinetic-profile-acceptance-credit-peer.ts';
 import { createWorkshop, type Workshop } from './kinetic-profile-acceptance-http.ts';
 
@@ -47,23 +46,7 @@ async function prepare(file: string) {
   }
 }
 
-function compareBodies(actual: Body[], expected: Body[]) {
-  assert.equal(actual.length, expected.length);
-  for (const [i, body] of actual.entries()) {
-    const other = expected[i];
-    assert.equal(body.id, other.id);
-    assert.equal(body.kind, other.kind);
-    for (const key of ['x', 'y', 'a', 'vx', 'vy', 'spin'] as const) {
-      const delta = Math.abs(body[key] - other[key]);
-      assert.ok(
-        delta <= 1e-6,
-        `Recovered physics differs: ${body.id}/${key} actual=${body[key]} expected=${other[key]} delta=${delta}`,
-      );
-    }
-  }
-}
-
-async function recover(saved: Saved) {
+async function recover(saved: Saved, witnessFile: string) {
   const peer = openCreditPeer(saved.room);
   try {
     const state = await waitForCreditPeer(peer, (_, count) => count === 1, 'owner rejoined after crash');
@@ -81,7 +64,7 @@ async function recover(saved: Saved) {
     const rollbackTicks = Math.max(0, saved.frame.tick - run.tick);
     assert.ok(rollbackMs <= 5000 && rollbackTicks <= 300, 'Observed checkpoint rollback exceeds target');
     console.info('KINETIC_ACTIVE_CRASH_CHECKPOINT', JSON.stringify({ tick: run.tick, rollbackMs, rollbackTicks }));
-    compareBodies(state.live, replayRun(state.design, state.level, run.tick));
+    await verifyCheckpointWitness(state, witnessFile);
     peer.send({ t: 'play' });
     await waitForFrame(peer, run.runId, (frame) => frame.tick > run.tick && frame.elapsedMs > run.elapsedMs);
     const evidence = { tick: run.tick, rollbackMs, rollbackTicks, resumed: true };
@@ -91,7 +74,10 @@ async function recover(saved: Saved) {
   }
 }
 
-const [phase, file] = process.argv.slice(2);
+const [phase, file, witnessFile] = process.argv.slice(2);
 assert.ok(file && (phase === 'prepare' || phase === 'recover'), 'Expected active restart phase and fixture file');
 if (phase === 'prepare') await prepare(file);
-else await recover(JSON.parse(await readFile(file, 'utf8')) as Saved);
+else {
+  assert.ok(witnessFile, 'Expected independently captured checkpoint log');
+  await recover(JSON.parse(await readFile(file, 'utf8')) as Saved, witnessFile);
+}
