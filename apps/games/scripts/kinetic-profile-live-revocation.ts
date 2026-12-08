@@ -15,7 +15,7 @@ async function transfer(post: Post, id: string, cookie: string) {
   assert.equal(response.status, 200, 'Issue disposable transfer');
   const { code } = await response.json();
   assert.ok(typeof code === 'string' && new RegExp('^' + id + '\\.[a-f0-9]{64}$').test(code), 'Expected transfer');
-  return code as string;
+  return code;
 }
 
 // Only a newly issued synthetic credential can reach the deletion request.
