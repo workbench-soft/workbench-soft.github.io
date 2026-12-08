@@ -221,8 +221,15 @@ normal entrypoint must match that witness within 1e-6. Node replay differences
 are reported separately, not treated as proof of cross-runtime equivalence.
 The test measures rollback against the last sampled live frame (target
 5 seconds / 300 ticks) and requires explicit resume of that same run. These local tests never touch
-production accounts and do not substitute for native, signed-in account or production eviction
-acceptance, or an independent physics equivalence suite.
+production accounts and do not substitute for native, signed-in account or
+production eviction acceptance. Focused continuation regressions reconstruct
+versioned checkpoints at four different ticks in a valid sandbox with a
+switched gear train, soft spring, contact and timed circuit, then advance each
+reconstructed branch alongside the original uninterrupted world. They compare
+physical state, clock budget, constraints, signal and contact episodes and
+objective progress. A second fixture uses authored mission -62 (Two seconds
+delay) and requires the same validated winning tick after reconstruction.
+These tests check same-runtime equivalence, not every mechanism or runtime.
 
 The campaign map includes a guest profile panel and a separate verified-profile
 progress filter. Create or transfer a guest profile, explicitly link the current

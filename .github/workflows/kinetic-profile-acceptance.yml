@@ -10,6 +10,7 @@ on:
       - 'apps/games/worker/machine-campaign-delivery*.ts'
       - 'apps/games/worker/machine-community*.ts'
       - 'apps/games/worker/machine-room*.ts'
+      - 'apps/games/src/shared/machine-checkpoint-continuation*.ts'
       - 'apps/games/worker/index.ts'
       - 'apps/games/src/kinetic/*guest-profile*.ts'
       - 'apps/games/src/components/kinetic/*GuestProfile*.tsx'
@@ -74,7 +75,7 @@ jobs:
       - name: Check Games lint and strict types
         run: mise x -- pnpm lint && mise x -- pnpm typecheck
       - name: Run profile erasure and accessibility regressions
-        run: mise x -- pnpm exec vitest run machine-profile machine-room-profile machine-community-erasure guest-profile GuestProfile kinetic-profile-history kinetic-profile-inventory kinetic-profile-deploy-policy kinetic-profile-live kinetic-profile-activation-gate kinetic-release-http machine-campaign-delivery-recovery
+        run: mise x -- pnpm exec vitest run machine-profile machine-room-profile machine-community-erasure guest-profile GuestProfile kinetic-profile-history kinetic-profile-inventory kinetic-profile-deploy-policy kinetic-profile-live kinetic-profile-activation-gate kinetic-release-http machine-campaign-delivery-recovery machine-checkpoint-continuation
       - run: mise x -- pnpm exec playwright install --with-deps chromium
       - run: mise run build
       - name: Verify earned room and profile credit after local Worker restart
