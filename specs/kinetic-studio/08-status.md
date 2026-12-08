@@ -1827,5 +1827,17 @@ The subsequent [Games run 47979944133](https://github.com/workbench-soft/workben
 passed cumulative checks, deploy and exact-source live transport on
 `87c2b2ba773ad13b530a0ac0af2169a0ed5e12b2`. Profile abuse/admission
 rollout gates remain; this release did not activate the profile service.
+The admission protection and deployment provisioning PRs #1328–#1331 and
+external deletion page and release smoke PRs #1332–#1334 are merged.
+[Isolated acceptance 47981275096](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47981275096)
+passed 73 focused tests, real throttling and two-workshop deletion.
+[Games 47982380470](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47982380470)
+passed cumulative checks, build and exact live release `79d5906a`; the Worker
+confirmed secret provisioning, both rate-limit bindings, external deletion
+HTML/assets and disabled availability. The later isolated acceptance
+[47981586130](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47981586130)
+failed with HTTP 429 during post-cleanup revocation checks. Polling is now
+bounded below the real ingress quota and browser devices use distinct
+synthetic networks; the full scenario must pass again before activation.
 Profile and erasure flags stay disabled. Neither parent issue #390 nor #392 is
 closed by these results. See [the custom missions guide](../../apps/games/docs/kinetic-custom-missions.md).
