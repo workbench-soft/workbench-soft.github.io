@@ -11,11 +11,13 @@ import { prepareRunOutbox, disconnectRunOutbox } from './run-outbox-ui.ts';
 import { receiveRoomMessage } from './connection-message.ts';
 import { disconnectReplay } from './replay-capture.ts';
 import { watchSocket } from './socket-liveness.ts';
+import { noteRoomFailure } from './room-offline-fallback.ts';
 
 export async function connect(s: EditorState) {
   if (s.connecting || s.membershipDenied || s.socket) return;
   cancelReconnect(s);
   if (navigator.onLine === false) {
+    if (noteRoomFailure(s, true)) return;
     reconnect(s, () => connect(s));
     return;
   }
@@ -33,7 +35,7 @@ export async function connect(s: EditorState) {
     openSocket(s);
   } catch (error) {
     if (error instanceof MembershipError && !error.retryable) denyMembership(s, error.message);
-    else reconnect(s, () => connect(s));
+    else if (!noteRoomFailure(s)) reconnect(s, () => connect(s));
   } finally {
     s.connecting = false;
   }
@@ -64,7 +66,7 @@ function openSocket(s: EditorState) {
     s.cursors.clear();
     clearTimeout(s.cursorExpiry);
     inspector(s);
-    if (!s.membershipDenied) reconnect(s, () => connect(s));
+    if (!s.membershipDenied && !noteRoomFailure(s)) reconnect(s, () => connect(s));
   });
   socket.addEventListener('error', () => socket.close());
   let welcomed = false;

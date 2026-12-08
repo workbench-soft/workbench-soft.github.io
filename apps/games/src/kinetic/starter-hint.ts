@@ -15,6 +15,7 @@ import { updatePlacement } from './placement-ui.ts';
 const active = new WeakMap<EditorState, { example: StarterChoice; key: string }>();
 
 export const starterUsesBasics = isBlankWorkshop;
+export const starterHintActive = (s: EditorState) => active.has(s);
 
 export function sampleFromHash(hash: string): StarterChoice | undefined {
   const match = /^#sample-(gravity|chain|circuit|blank)$/.exec(hash);
