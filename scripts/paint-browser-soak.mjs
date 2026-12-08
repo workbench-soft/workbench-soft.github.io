@@ -65,7 +65,7 @@ try {
     console.log(JSON.stringify(report.batches.at(-1)));
     await persist();
   }
-  report.export = await verifySoakReloadAndExport(page);
+  report.export = await verifySoakReloadAndExport(page, () => sampleSoakMemory(session, browserSession));
   report.afterReload = await sampleSoakMemory(session, browserSession);
   assert.deepEqual(report.errors, [], 'no uncaught application errors during the endurance session');
   report.passed = true;
