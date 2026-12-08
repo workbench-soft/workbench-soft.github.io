@@ -1,10 +1,6 @@
 name: Kinetic N05 participant admission production smoke
 
 on:
-  workflow_run:
-    workflows: ['Games']
-    types: [completed]
-    branches: [main]
   workflow_dispatch:
     inputs:
       deployment_run_id:

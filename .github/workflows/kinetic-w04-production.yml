@@ -1,8 +1,5 @@
 name: Kinetic W04 production acceptance
 on:
-  workflow_run:
-    workflows: ['Games']
-    types: [completed]
   workflow_dispatch:
   pull_request:
     paths:

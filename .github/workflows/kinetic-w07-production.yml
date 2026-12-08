@@ -1,10 +1,6 @@
 name: Kinetic W07 editor production smoke
 
 on:
-  workflow_run:
-    workflows: ['Games']
-    types: [completed]
-    branches: [main]
   workflow_dispatch:
     inputs:
       deployment_run_id:

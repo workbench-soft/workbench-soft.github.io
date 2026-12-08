@@ -1,8 +1,10 @@
-type Label = 'name' | 'opening' | 'opened' | 'failed';
+// busy: the room boundary answered 503 with x-kinetic-room-failure: quota (daily write budget, resets 00:00 UTC).
+type Label = 'name' | 'opening' | 'opened' | 'failed' | 'busy';
 type Copy = Record<Label, string>;
 
 const copy: Record<string, Copy> = {
   en: {
+    busy: 'Room service busy, try after 00:00 UTC.',
     name: 'Offline workshop',
     opening: 'Room server not answering. Opening a workshop on this device…',
     opened:
@@ -10,6 +12,7 @@ const copy: Record<string, Copy> = {
     failed: 'The room server is not answering and this browser cannot save a local workshop. Reload to try again.',
   },
   ru: {
+    busy: 'Сервис комнат перегружен, попробуйте после 00:00 UTC.',
     name: 'Офлайн-мастерская',
     opening: 'Сервер комнаты не отвечает. Открываем мастерскую на этом устройстве…',
     opened:
@@ -17,6 +20,7 @@ const copy: Record<string, Copy> = {
     failed: 'Сервер комнаты не отвечает, а браузер не может сохранить локальную мастерскую. Перезагрузите страницу.',
   },
   de: {
+    busy: 'Raumdienst ausgelastet, bitte nach 00:00 UTC erneut versuchen.',
     name: 'Offline-Werkstatt',
     opening: 'Raumserver antwortet nicht. Werkstatt auf diesem Gerät wird geöffnet…',
     opened:
@@ -25,6 +29,7 @@ const copy: Record<string, Copy> = {
       'Der Raumserver antwortet nicht und dieser Browser kann keine lokale Werkstatt speichern. Neu laden, um es erneut zu versuchen.',
   },
   fr: {
+    busy: 'Service de salles saturé, réessayez après 00:00 UTC.',
     name: 'Atelier hors ligne',
     opening: 'Le serveur de salle ne répond pas. Ouverture d’un atelier sur cet appareil…',
     opened:
@@ -33,6 +38,7 @@ const copy: Record<string, Copy> = {
       'Le serveur de salle ne répond pas et ce navigateur ne peut pas enregistrer d’atelier local. Rechargez pour réessayer.',
   },
   es: {
+    busy: 'Servicio de salas ocupado, inténtalo después de las 00:00 UTC.',
     name: 'Taller sin conexión',
     opening: 'El servidor de la sala no responde. Abriendo un taller en este dispositivo…',
     opened:
@@ -41,6 +47,7 @@ const copy: Record<string, Copy> = {
       'El servidor de la sala no responde y este navegador no puede guardar un taller local. Recarga para intentarlo de nuevo.',
   },
   zh: {
+    busy: '房间服务繁忙，请在 UTC 00:00 之后再试。',
     name: '离线工坊',
     opening: '房间服务器无响应。正在此设备上打开工坊…',
     opened:
@@ -48,6 +55,7 @@ const copy: Record<string, Copy> = {
     failed: '房间服务器无响应，且此浏览器无法保存本地工坊。请刷新页面重试。',
   },
   ja: {
+    busy: 'ルームサービスが混み合っています。UTC 00:00 以降に再度お試しください。',
     name: 'オフライン工房',
     opening: 'ルームサーバーが応答しません。この端末で工房を開いています…',
     opened:
@@ -55,6 +63,7 @@ const copy: Record<string, Copy> = {
     failed: 'ルームサーバーが応答せず、このブラウザーではローカル工房を保存できません。再読み込みしてください。',
   },
   ko: {
+    busy: '방 서비스가 혼잡합니다. UTC 00:00 이후에 다시 시도하세요.',
     name: '오프라인 작업실',
     opening: '방 서버가 응답하지 않습니다. 이 기기에서 작업실을 여는 중…',
     opened:
@@ -62,6 +71,7 @@ const copy: Record<string, Copy> = {
     failed: '방 서버가 응답하지 않고 이 브라우저는 로컬 작업실을 저장할 수 없습니다. 새로고침해 다시 시도하세요.',
   },
   nb: {
+    busy: 'Romtjenesten er opptatt, prøv igjen etter 00:00 UTC.',
     name: 'Frakoblet verksted',
     opening: 'Romserveren svarer ikke. Åpner et verksted på denne enheten…',
     opened:

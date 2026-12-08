@@ -22,7 +22,9 @@ describe('offline workshop fallback', () => {
     for (const locale of LANGUAGES) {
       const copy = offlineWorkshopCopy(locale);
       expect(copy.lang).toBe(locale);
-      for (const text of [copy.name, copy.opening, copy.opened, copy.failed]) expect(text.length).toBeGreaterThan(0);
+      for (const text of [copy.name, copy.opening, copy.opened, copy.failed, copy.busy])
+        expect(text.length).toBeGreaterThan(0);
+      expect(copy.busy).toMatch(/00:00/);
       expect(copy.name.length).toBeLessThanOrEqual(80);
     }
     expect(offlineWorkshopCopy('no-NO').lang).toBe('nb');

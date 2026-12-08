@@ -8,6 +8,7 @@ export const ROOM_FAILURES_BEFORE_LOCAL = 3;
 const FROM_ROOM = 'kinetic-offline-from-room-v1';
 const failures = new WeakMap<EditorState, number>();
 const leaving = new WeakSet<EditorState>();
+const busyRooms = new WeakSet<EditorState>();
 
 type Decision = { synced: boolean; owned: boolean; failures: number; offline: boolean };
 
@@ -18,7 +19,11 @@ export function shouldOpenLocalWorkshop(d: Decision) {
 }
 
 /** Returns true when the page is leaving the room for a local workshop, so retries stop. */
-export function noteRoomFailure(s: EditorState, offline = navigator.onLine === false) {
+export function noteRoomFailure(s: EditorState, offline = navigator.onLine === false, busy = false) {
+  if (busy) {
+    busyRooms.add(s);
+    updateFeedback('notice', offlineWorkshopCopy().busy);
+  }
   if (leaving.has(s)) return true;
   const count = (failures.get(s) ?? 0) + (offline ? 0 : 1);
   failures.set(s, count);
@@ -47,11 +52,11 @@ async function openOfflineWorkshop(s: EditorState) {
     } finally {
       db.close();
     }
-    rememberFallback(id);
+    rememberFallback(busyRooms.has(s) ? `busy:${id}` : id);
     openDraft(id);
   } catch {
     updateFeedback('status', 'Offline');
-    updateFeedback('notice', copy.failed);
+    updateFeedback('notice', busyRooms.has(s) ? `${copy.busy} ${copy.failed}` : copy.failed);
   }
 }
 
@@ -66,9 +71,11 @@ function rememberFallback(id: string) {
 /** Shows the offline notice once, in the local project the fallback opened. */
 export function consumeFallbackNotice(id: string): string | undefined {
   try {
-    if (sessionStorage.getItem(FROM_ROOM) !== id) return;
+    const saved = sessionStorage.getItem(FROM_ROOM);
+    if (saved !== id && saved !== `busy:${id}`) return;
     sessionStorage.removeItem(FROM_ROOM);
-    return offlineWorkshopCopy().opened;
+    const copy = offlineWorkshopCopy();
+    return saved === id ? copy.opened : `${copy.busy} ${copy.opened}`;
   } catch {
     return undefined;
   }

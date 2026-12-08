@@ -1,10 +1,6 @@
 name: Kinetic W11 tutorial production smoke
 
 on:
-  workflow_run:
-    workflows: ['Games']
-    types: [completed]
-    branches: [main]
   workflow_dispatch:
     inputs:
       deployment_run_id:

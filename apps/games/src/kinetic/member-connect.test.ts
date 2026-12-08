@@ -41,6 +41,15 @@ describe('browser membership', () => {
     const request = vi.fn<typeof fetch>().mockResolvedValue(new Response(null, { status: 503 }));
     await expect(enrollMember(room, url, request)).rejects.toMatchObject({ retryable: true });
   });
+  it('names the daily write quota as a busy room service', async () => {
+    const headers = { 'x-kinetic-room-failure': 'quota' };
+    const request = vi.fn<typeof fetch>().mockResolvedValue(new Response(null, { status: 503, headers }));
+    await expect(enrollMember(room, url, request)).rejects.toMatchObject({
+      retryable: true,
+      busy: true,
+      message: 'Room service busy, try after 00:00 UTC.',
+    });
+  });
 
   it('requires a matching verified identity when membership is expected', async () => {
     const expected = await enrollMember(room, url, vi.fn<typeof fetch>().mockResolvedValue(Response.json(member)));

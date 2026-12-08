@@ -6,10 +6,6 @@ on:
         description: Full main commit SHA whose Games deployment succeeded
         required: true
         type: string
-  workflow_run:
-    workflows: ['Games']
-    types: [completed]
-    branches: [main]
 
 permissions:
   contents: read

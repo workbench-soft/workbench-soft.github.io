@@ -38,8 +38,8 @@ export function reconnect(s: EditorState, connect: () => Promise<void>) {
 }
 
 // A room that never loaded hands over to a local workshop instead of retrying forever.
-export function reconnectOrLeave(s: EditorState, connect: () => Promise<void>, offline?: boolean) {
-  if (!noteRoomFailure(s, offline)) reconnect(s, connect);
+export function reconnectOrLeave(s: EditorState, connect: () => Promise<void>, offline?: boolean, busy = false) {
+  if (!noteRoomFailure(s, offline, busy)) reconnect(s, connect);
 }
 
 export function bindReconnectLifecycle(s: EditorState, connect: () => Promise<void>) {
