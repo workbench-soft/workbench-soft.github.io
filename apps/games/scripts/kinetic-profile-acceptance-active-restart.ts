@@ -1,60 +1,63 @@
 import assert from 'node:assert/strict';
 import { readFile, rename, writeFile } from 'node:fs/promises';
-import { setTimeout as delay } from 'node:timers/promises';
 import { verifyCheckpointWitness } from './kinetic-profile-acceptance-active-witness.ts';
-import { openCreditPeer, waitForCreditPeer } from './kinetic-profile-acceptance-credit-peer.ts';
-import { createWorkshop, type Workshop } from './kinetic-profile-acceptance-http.ts';
+import { waitForCreditPeer } from './kinetic-profile-acceptance-credit-peer.ts';
+import {
+  assertSameCheckpoint,
+  connectRestartPeers,
+  createRestartMembers,
+  waitForCrash,
+  waitForFrame,
+  type Position,
+  type RestartMember,
+  type Snapshot,
+} from './kinetic-profile-acceptance-active-peers.ts';
 
-type Peer = ReturnType<typeof openCreditPeer>;
-type Snapshot = Awaited<ReturnType<typeof waitForCreditPeer>>;
-type Position = NonNullable<ReturnType<Peer['read']>['position']>;
-type Saved = { room: Workshop; snapshot: Snapshot; frame: Position };
+type Saved = { members: RestartMember[]; snapshot: Snapshot; frame: Position };
 
-async function waitForFrame(peer: Peer, runId: string, ready: (frame: Position) => boolean) {
-  const deadline = Date.now() + 20000;
-  do {
-    const { failure, position } = peer.read();
-    assert.ok(!failure, 'Active restart socket failed before checkpoint');
-    if (position?.runId === runId && ready(position)) return position;
-    await delay(50);
-  } while (Date.now() < deadline);
-  throw Error('Active restart frame deadline exceeded');
-}
-
-async function prepare(file: string) {
-  const room = await createWorkshop();
-  const peer = openCreditPeer(room);
+async function prepare(file: string, count: number) {
+  const members = await createRestartMembers(count);
+  const peers = await connectRestartPeers(members);
+  const owner = peers[0];
   try {
-    const initial = await waitForCreditPeer(peer, (_, count) => count === 1, 'owner admitted');
-    peer.send({ t: 'level', level: -1 });
-    await waitForCreditPeer(peer, (state) => state.level === -1 && state.rev > initial.rev, 'sandbox saved');
-    peer.send({ t: 'play' });
-    const snapshot = await waitForCreditPeer(peer, (state) => state.running, 'live run started');
-    assert.ok(snapshot.runControl.runId);
-    const frame = await waitForFrame(peer, snapshot.runControl.runId, (value) => value.elapsedMs >= 5200);
-    await writeFile(file + '.tmp', JSON.stringify({ room, snapshot, frame }), { mode: 0o600, flag: 'wx' });
+    const initial = await waitForCreditPeer(owner, (_, n) => n === count, 'all members admitted');
+    owner.send({ t: 'level', level: -1 });
+    await Promise.all(
+      peers.map((peer) =>
+        waitForCreditPeer(peer, (state) => state.level === -1 && state.rev > initial.rev, 'sandbox saved'),
+      ),
+    );
+    owner.send({ t: 'play' });
+    const snapshot = await waitForCreditPeer(owner, (state) => state.running, 'live run started');
+    const runId = snapshot.runControl.runId;
+    assert.ok(runId);
+    const samples = await Promise.all(
+      peers.map((peer) => waitForFrame(peer, runId, (frame) => frame.elapsedMs >= 5200)),
+    );
+    const frame = samples.reduce((a, b) => (a.tick >= b.tick ? a : b));
+    assert.ok(peers.every((peer) => peer.read().count === count && !peer.read().failure));
+    await writeFile(file + '.tmp', JSON.stringify({ members, snapshot, frame }), { mode: 0o600, flag: 'wx' });
     await rename(file + '.tmp', file);
-    // Keep the player connected until the parent kills the Worker, not a graceful last-peer pause.
-    const deadline = Date.now() + 20000;
-    do {
-      if (peer.read().failure) return;
-      await delay(50);
-    } while (Date.now() < deadline);
-    throw Error('Expected active socket to be interrupted by Worker crash');
+    await waitForCrash(peers);
   } finally {
-    peer.close();
+    for (const peer of peers) peer.close();
   }
 }
 
 async function recover(saved: Saved, witnessFile: string) {
-  const peer = openCreditPeer(saved.room);
+  const count = saved.members.length;
+  const peers = await connectRestartPeers(saved.members);
   try {
-    const state = await waitForCreditPeer(peer, (_, count) => count === 1, 'owner rejoined after crash');
+    const states = await Promise.all(
+      peers.map((peer) => waitForCreditPeer(peer, (_, n) => n === count, 'all members restored after crash')),
+    );
+    const state = states[0];
+    for (const other of states) assertSameCheckpoint(other, state);
     const run = state.runControl;
     assert.equal(state.rev, saved.snapshot.rev);
     assert.deepEqual(state.design, saved.snapshot.design);
-    assert.equal(state.won, false);
-    assert.equal(state.running, false);
+    assert.equal(state.level, saved.snapshot.level);
+    assert.equal(state.roomCompleted, saved.snapshot.roomCompleted);
     assert.equal(run.phase, 'paused');
     assert.match(state.recoveryNotice ?? '', /restored from the last saved checkpoint/);
     assert.equal(run.runId, saved.frame.runId);
@@ -63,21 +66,24 @@ async function recover(saved: Saved, witnessFile: string) {
     const rollbackMs = Math.max(0, saved.frame.elapsedMs - run.elapsedMs);
     const rollbackTicks = Math.max(0, saved.frame.tick - run.tick);
     assert.ok(rollbackMs <= 5000 && rollbackTicks <= 300, 'Observed checkpoint rollback exceeds target');
-    console.info('KINETIC_ACTIVE_CRASH_CHECKPOINT', JSON.stringify({ tick: run.tick, rollbackMs, rollbackTicks }));
+    console.info('KINETIC_ACTIVE_CRASH_CHECKPOINT', JSON.stringify({ count, tick: run.tick, rollbackMs, rollbackTicks }));
     await verifyCheckpointWitness(state, witnessFile);
-    peer.send({ t: 'play' });
-    await waitForFrame(peer, run.runId, (frame) => frame.tick > run.tick && frame.elapsedMs > run.elapsedMs);
-    const evidence = { tick: run.tick, rollbackMs, rollbackTicks, resumed: true };
+    const runId = run.runId;
+    // An editor, not just the owner, must be able to resume the restored world.
+    peers[1].send({ t: 'play' });
+    await Promise.all(
+      peers.map((peer) =>
+        waitForFrame(peer, runId, (frame) => frame.tick > run.tick && frame.elapsedMs > run.elapsedMs),
+      ),
+    );
+    const evidence = { count, tick: run.tick, rollbackMs, rollbackTicks, resumed: true, stableMembers: count };
     console.info('KINETIC_ACTIVE_CRASH_ACCEPTANCE', JSON.stringify(evidence));
   } finally {
-    peer.close();
+    for (const peer of peers) peer.close();
   }
 }
 
-const [phase, file, witnessFile] = process.argv.slice(2);
-assert.ok(file && (phase === 'prepare' || phase === 'recover'), 'Expected active restart phase and fixture file');
-if (phase === 'prepare') await prepare(file);
-else {
-  assert.ok(witnessFile, 'Expected independently captured checkpoint log');
-  await recover(JSON.parse(await readFile(file, 'utf8')) as Saved, witnessFile);
-}
+const [phase, file, argument] = process.argv.slice(2);
+assert.ok(file && argument && (phase === 'prepare' || phase === 'recover'), 'Expected active restart phase and fixture');
+if (phase === 'prepare') await prepare(file, Number(argument));
+else await recover(JSON.parse(await readFile(file, 'utf8')) as Saved, argument);
