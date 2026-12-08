@@ -4,7 +4,7 @@ import type { Blueprint } from '../src/shared/machine.ts';
 import type { Command } from '../src/shared/machine-commands.ts';
 import type { Workshop } from './kinetic-profile-acceptance-http.ts';
 
-type Snapshot = { level: number; design: Blueprint; won: boolean; roomCompleted: number };
+type Snapshot = { rev: number; level: number; design: Blueprint; won: boolean; roomCompleted: number };
 const origin = 'http://127.0.0.1:8787';
 // Node's native WebSocket supports explicit upgrade headers; DOM typings do not.
 const Connect = WebSocket as unknown as new (url: string, options: { headers: Record<string, string> }) => WebSocket;
@@ -55,7 +55,7 @@ export async function waitForCreditPeer(
   do {
     const { snapshot, count, failure } = peer.read();
     assert.ok(!failure, 'Credit acceptance socket failed: ' + label + ' (' + failure + ')');
-    if (snapshot && check(snapshot, count)) return;
+    if (snapshot && check(snapshot, count)) return snapshot;
     await delay(100);
   } while (Date.now() < deadline);
   throw Error('Credit acceptance timed out: ' + label);
