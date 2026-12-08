@@ -845,6 +845,12 @@ not capability links or profile credentials. Focused CI also exercises the
 publication form and saved-revision library, and tests select the disclosure,
 issue and revoke actions by name rather than position.
 
+Header mission-picker typography and mobile label hiding are scoped to
+`#mission-selector` so they never hide labelled fields in the nested Campaign
+dialog. Mobile acceptance explicitly requires visible upload, saved revision
+and sharing controls; the general campaign smoke also exercises the generated
+mission form on mobile.
+
 The shared-mission page also provides 44px minimum disclosure targets and
 visible focus for its locked-starting-parts summary. The browser acceptance
 checks the real target height and explicit opening before any share request.
