@@ -54,7 +54,11 @@ function compareBodies(actual: Body[], expected: Body[]) {
     assert.equal(body.id, other.id);
     assert.equal(body.kind, other.kind);
     for (const key of ['x', 'y', 'a', 'vx', 'vy', 'spin'] as const) {
-      assert.ok(Math.abs(body[key] - other[key]) <= 1e-6, 'Recovered physics differs: ' + key);
+      const delta = Math.abs(body[key] - other[key]);
+      assert.ok(
+        delta <= 1e-6,
+        `Recovered physics differs: ${body.id}/${key} actual=${body[key]} expected=${other[key]} delta=${delta}`,
+      );
     }
   }
 }
@@ -76,6 +80,7 @@ async function recover(saved: Saved) {
     const rollbackMs = Math.max(0, saved.frame.elapsedMs - run.elapsedMs);
     const rollbackTicks = Math.max(0, saved.frame.tick - run.tick);
     assert.ok(rollbackMs <= 5000 && rollbackTicks <= 300, 'Observed checkpoint rollback exceeds target');
+    console.info('KINETIC_ACTIVE_CRASH_CHECKPOINT', JSON.stringify({ tick: run.tick, rollbackMs, rollbackTicks }));
     compareBodies(state.live, replayRun(state.design, state.level, run.tick));
     peer.send({ t: 'play' });
     await waitForFrame(peer, run.runId, (frame) => frame.tick > run.tick && frame.elapsedMs > run.elapsedMs);
