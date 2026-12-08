@@ -837,10 +837,13 @@ Private publication and saved-revision summaries and both share disclosure
 buttons use a 44px minimum touch target and visible keyboard focus. Sharing
 buttons explicitly announce expanded/collapsed state and preserve the selected
 mode while closed. Opening a disclosure does not generate or revoke a link.
-The isolated browser acceptance checks the four targets, Enter/Space activation,
-and visible Access mode before and after its WCAG 2.2 AA scan. Focused CI
-also exercises the publication form and saved-revision library, and tests
-select the disclosure, issue and revoke actions by name rather than position.
+The isolated mobile browser acceptance checks all four targets, opens sharing
+with a touch tap, then closes and reopens it with focused Space/Enter activation.
+It checks the expanded state and visible Access mode, including after its WCAG
+2.2 AA scan. Failures report only disclosure, focus and visibility metadata,
+not capability links or profile credentials. Focused CI also exercises the
+publication form and saved-revision library, and tests select the disclosure,
+issue and revoke actions by name rather than position.
 
 The shared-mission page also provides 44px minimum disclosure targets and
 visible focus for its locked-starting-parts summary. The browser acceptance
