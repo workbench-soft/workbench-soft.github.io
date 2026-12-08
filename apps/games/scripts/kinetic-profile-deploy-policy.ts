@@ -57,3 +57,10 @@ export function profileDeploymentState(bindings: Binding[]) {
   if (flags[0] !== flags[1]) throw Error('Profile creation and deletion must be activated together');
   return flags[0] === '1' ? 'enabled' : 'disabled';
 }
+
+// The reviewed config keeps each flag on its own line. Fail closed on
+// missing, duplicated or unexpected declarations rather than guessing.
+export function profileConfigState(config: string) {
+  const declarations = [...config.matchAll(/^\s*"(PROFILE_API_ENABLED|PROFILE_ERASURE_ENABLED)":\s*"([01])",?\s*$/gm)];
+  return profileDeploymentState(declarations.map(([, name, text]) => ({ name, type: 'plain_text', text })));
+}
