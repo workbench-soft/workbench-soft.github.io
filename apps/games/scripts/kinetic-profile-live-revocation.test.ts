@@ -6,7 +6,8 @@ const original = 'kinetic_profile_v1=' + id + '.' + 'b'.repeat(64);
 const second = 'kinetic_profile_v1=' + id + '.' + 'c'.repeat(64);
 const code = id + '.' + 'd'.repeat(64);
 const unused = id + '.' + 'e'.repeat(64);
-const issue = (cookie: string) => Response.json({ profileId: id }, { status: 201, headers: { 'Set-Cookie': cookie } });
+const issue = (cookie: string) =>
+  Response.json({ profileId: id }, { status: 201, headers: { 'Set-Cookie': cookie } });
 const deleted = () =>
   Response.json({ status: 'deletion-requested' }, { status: 202, headers: { 'Set-Cookie': 'Max-Age=0' } });
 const denied = () => new Response(null, { status: 403 });
