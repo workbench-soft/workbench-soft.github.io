@@ -18,7 +18,10 @@ status(await owner(author, 'custom-submit', { submission }), 429, 'Durable verif
 const list = await owner(author, 'custom-list');
 status(list, 200, 'Owner library');
 const summaries = decodeCustomRevisionList((await json(list)).revisions);
-assert.deepEqual(summaries.map((item) => item.revisionId), [revisionId]);
+assert.deepEqual(
+  summaries.map((item) => item.revisionId),
+  [revisionId],
+);
 status(await owner(recipient, 'custom-read', { revisionId }), 404, 'Other owner cannot read private revision');
 const otherList = await owner(recipient, 'custom-list');
 status(otherList, 200, 'Recipient library');
