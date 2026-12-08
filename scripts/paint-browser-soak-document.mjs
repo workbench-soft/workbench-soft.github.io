@@ -71,5 +71,16 @@ export async function verifySoakReloadAndExport(page, sampleMemory) {
   assert.deepEqual(await pixel(page, 1500, rows.at(-1)), white);
   await page.locator('#redo').click();
   assert.deepEqual(await pixel(page, 1500, rows.at(-1)), black);
-  return verifySoakExports(page, rows, sampleMemory);
+  const report = await verifySoakExports(page, rows, sampleMemory);
+  for (const y of rows.slice(-3).reverse()) {
+    await page.locator('#undo').click();
+    assert.deepEqual(await pixel(page, 1500, y), white);
+  }
+  assert.equal(await page.locator('#undo').isDisabled(), true);
+  for (const y of rows.slice(-3)) {
+    await page.locator('#redo').click();
+    assert.deepEqual(await pixel(page, 1500, y), black);
+  }
+  assert.equal(await page.locator('#redo').isDisabled(), true);
+  return report;
 }
