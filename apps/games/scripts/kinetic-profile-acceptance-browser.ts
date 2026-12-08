@@ -10,7 +10,8 @@ const deletionPath = '/games/profile/kinetic/delete';
 export async function requestDeletionInBrowser(profile: Profile) {
   const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] });
   try {
-    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+    const viewport = { width: 390, height: 844 };
+    const context = await browser.newContext({ viewport, isMobile: true, hasTouch: true });
     const cookieName = 'kinetic_profile_v1';
     assert.ok(profile.credential.startsWith(cookieName + '='));
     await context.addCookies([
@@ -65,7 +66,8 @@ export async function requestDeletionInBrowser(profile: Profile) {
     assert.equal(deletion.status(), 202, 'Durable revocation accepted through the browser');
     assert.equal((await deletion.json()).status, 'deletion-requested');
     assert.ok((await deletion.headerValue('set-cookie'))?.includes('Max-Age=0'), 'Initiator cookie cleared');
-    await dialog.getByText('Profile deletion requested. All devices revoked; data cleanup continues.').waitFor();
+    const accepted = 'Profile deletion requested. All devices revoked; data cleanup continues.';
+    await dialog.getByText(accepted, { exact: true }).waitFor();
     await trigger.waitFor({ state: 'hidden' });
     assert.equal(await summary.evaluate((node) => node === document.activeElement), true);
     assert.equal((await context.cookies()).some((cookie) => cookie.name === cookieName), false);
