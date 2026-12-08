@@ -36,9 +36,11 @@ export async function verifyExternalProfileDeletion() {
     const response = page.waitForResponse((value) => value.url() === origin + '/games/profile/kinetic/delete');
     await page.getByRole('button', { name: 'Request permanent deletion' }).click();
     assert.equal((await response).status(), 202);
-    await page.getByText('Profile deletion requested. All devices revoked; data cleanup continues.').waitFor();
+    const accepted = 'Profile deletion requested. All devices revoked; data cleanup continues.';
+    await page.getByText(accepted, { exact: true }).waitFor();
     assert.equal(await page.getByRole('button', { name: 'Delete guest profile' }).count(), 0);
-    assert.equal((await context.cookies()).some((cookie) => cookie.name === 'kinetic_profile_v1'), false);
+    const profileCookie = (await context.cookies()).some((cookie) => cookie.name === 'kinetic_profile_v1');
+    assert.equal(profileCookie, false);
     await accessibilitySmoke([page]);
     assert.equal(workshopRequests, 0, 'External deletion never creates or joins a workshop');
     status(await profilePost('read', undefined, profile.credential), 403, 'Original device revoked');
