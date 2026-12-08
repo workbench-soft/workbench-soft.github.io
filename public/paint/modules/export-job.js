@@ -40,7 +40,7 @@ export function createExportJob({ image, makeCanvas, maxPixels, say, saveBlob })
         cancelled.resolve({ status: 'cancelled' });
       }
     },
-    async submit(name: string, options) {
+    async submit(name, options) {
       if (active) return { status: 'cancelled' };
       const { w, h, mime } = options;
       if (!validExportSize(w, h, maxPixels))

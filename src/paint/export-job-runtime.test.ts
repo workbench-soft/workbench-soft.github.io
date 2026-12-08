@@ -29,11 +29,14 @@ describe('Paint canonical export job', () => {
     expect(await job.submit('duplicate', options)).toEqual({ status: 'cancelled' });
     job.cancel();
     const replacement = job.submit('new', options);
+    expect(callbacks).toHaveLength(1);
+    expect(makeCanvas).toHaveBeenCalledTimes(2);
     callbacks[0]!(failure ? null : new Blob(['old'], { type: 'image/png' }));
     expect(await old).toEqual({ status: 'cancelled' });
     expect(job.isBusy()).toBe(true);
     expect(saveBlob).not.toHaveBeenCalled();
     expect(say).not.toHaveBeenCalled();
+    expect(callbacks).toHaveLength(2);
     const blob = new Blob(['new'], { type: 'image/png' });
     callbacks[1]!(blob);
     expect(await replacement).toEqual({ status: 'saved' });
@@ -66,7 +69,7 @@ describe('Paint canonical export job', () => {
     expect(await retry).toEqual({ status: 'saved' });
   });
 
-  it.each(['export-job', 'download-blob'])('keeps %s synchronized with its standalone module', (name) => {
+  it.each(['export-job', 'export-image', 'download-blob'])('keeps %s synchronized with its standalone module', (name) => {
     const source = readFileSync(new URL('./engine/' + name + '.ts', import.meta.url), 'utf8');
     const runtime = readFileSync(new URL('../../public/paint/modules/' + name + '.js', import.meta.url), 'utf8');
     const compilerOptions = { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext, removeComments: true };
