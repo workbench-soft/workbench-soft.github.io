@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile, writeFile } from 'node:fs/promises';
-import { decodeVerifiedCredits } from '../src/shared/machine-verified-credit-ledger.ts';
+import type { VerifiedCredits } from '../src/shared/machine-verified-credit-ledger.ts';
+import { expectedCredit, readCredit } from './kinetic-profile-acceptance-restart-ledger.ts';
 import { currentMissionProgressIdentity } from '../src/shared/machine-mission-progress.ts';
 import { openCreditPeer, waitForCreditPeer } from './kinetic-profile-acceptance-credit-peer.ts';
 import { waitForLink } from './kinetic-profile-acceptance-link.ts';
@@ -9,10 +10,7 @@ import {
   createWorkshop,
   credits,
   issueTransfer,
-  json,
-  profilePost,
   redeemTransfer,
-  status,
   type Profile,
   type Workshop,
 } from './kinetic-profile-acceptance-http.ts';
@@ -25,22 +23,15 @@ type Saved = {
   room: Workshop;
   snapshot: Awaited<ReturnType<typeof waitForCreditPeer>>;
   roomCredit: Awaited<ReturnType<typeof credits>>;
-  profileCredit: ReturnType<typeof decodeVerifiedCredits>;
+  profileCredit: VerifiedCredits;
+  outage: boolean;
 };
 
-async function readCredit(profile: Profile, credential = profile.credential) {
-  const response = await profilePost('read', undefined, credential);
-  status(response, 200, 'Read authenticated profile after commit');
-  const value = await json(response);
-  assert.equal(value.profileId, profile.id);
-  return decodeVerifiedCredits(value.credits);
-}
-
-async function prepare(): Promise<Saved> {
+async function prepare(outage: boolean): Promise<Saved> {
   const profile = await createProfile();
   const device = await redeemTransfer(await issueTransfer(profile));
   const room = await createWorkshop();
-  await waitForLink(room, profile, true, 20000);
+  await waitForLink(room, profile, !outage, 20000);
   const peer = openCreditPeer(room);
   try {
     await waitForCreditPeer(peer, (_, count) => count === 1, 'owner admitted');
@@ -52,14 +43,12 @@ async function prepare(): Promise<Saved> {
     await waitForCreditPeer(peer, (state) => state.design.links.length === 1, 'connection saved');
     peer.send({ t: 'play' });
     const snapshot = await waitForCreditPeer(peer, (state) => state.won && state.roomCompleted === 1, 'saved victory');
-    await waitForLink(room, profile, true, 20000);
     const roomCredit = await credits(room);
-    const profileCredit = await readCredit(profile);
+    const profileCredit = await expectedCredit(room, profile, device, roomCredit, outage);
     assert.deepEqual(roomCredit.completed, [level]);
     assert.deepEqual(profileCredit.completed, [level]);
     assert.deepEqual(profileCredit.identities, [await currentMissionProgressIdentity(level)]);
-    assert.deepEqual(await readCredit(profile, device), profileCredit);
-    return { profile, device, room, snapshot, roomCredit, profileCredit };
+    return { profile, device, room, snapshot, roomCredit, profileCredit, outage };
   } finally {
     peer.close();
   }
@@ -76,20 +65,21 @@ async function recover(saved: Saved) {
     assert.equal(restored.roomCompleted, 1);
     assert.deepEqual(restored.design, snapshot.design);
     assert.deepEqual(await credits(saved.room), roomCredit);
+    await waitForLink(saved.room, saved.profile, true, 20000);
     assert.deepEqual(await readCredit(saved.profile), profileCredit);
     assert.deepEqual(await readCredit(saved.profile, saved.device), profileCredit);
-    await waitForLink(saved.room, saved.profile, true, 20000);
-    console.info('KINETIC_RESTART_CREDIT_ACCEPTANCE', JSON.stringify({ level, devices: 2, revision: restored.rev }));
+    const evidence = { level, devices: 2, revision: restored.rev, outage: saved.outage };
+    console.info('KINETIC_RESTART_CREDIT_ACCEPTANCE', JSON.stringify(evidence));
   } finally {
     peer.close();
   }
 }
 
 // Both phases use disposable localhost credentials and a private runner file.
-const [phase, file] = process.argv.slice(2);
+const [phase, file, mode] = process.argv.slice(2);
 assert.ok(file && (phase === 'prepare' || phase === 'recover'), 'Expected restart phase and fixture file');
 if (phase === 'prepare') {
-  await writeFile(file, JSON.stringify(await prepare()), { mode: 0o600, flag: 'wx' });
+  await writeFile(file, JSON.stringify(await prepare(mode === 'outage')), { mode: 0o600, flag: 'wx' });
 } else {
   await recover(JSON.parse(await readFile(file, 'utf8')) as Saved);
 }
