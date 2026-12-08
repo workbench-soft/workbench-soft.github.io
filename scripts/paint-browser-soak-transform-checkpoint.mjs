@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { keys } from './paint-browser-soak-transform-fixture.mjs';
 
-async function readCheckpoint(page) {
+export async function readCheckpoint(page) {
   return page.evaluate(async () => {
     if (!document.querySelector('#recoveryStatus')?.textContent.startsWith('Saved locally:')) return null;
     const id = sessionStorage.getItem('paint-recent-project');
