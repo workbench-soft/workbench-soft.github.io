@@ -14,8 +14,8 @@
   },
   // Keep experimental authentication private until abuse and delivery gates pass.
   "vars": {
-    "PROFILE_API_ENABLED": "0",
-    "PROFILE_ERASURE_ENABLED": "0",
+    "PROFILE_API_ENABLED": "1",
+    "PROFILE_ERASURE_ENABLED": "1",
     "CUSTOM_PUBLICATION_ENABLED": "0",
     "COMMUNITY_API_ENABLED": "0",
   },
