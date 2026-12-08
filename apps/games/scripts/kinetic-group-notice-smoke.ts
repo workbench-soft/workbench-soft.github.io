@@ -13,14 +13,17 @@ export async function groupNoticeSmoke(page: Page, watches: GroupWatch[], ids: s
   const before = latest(watches[0]);
   const baseline = watches.map((watch) => watch.edits.length);
   const notice = page.locator('#notice');
-  // Exercise the same public instruction at a narrow, supported mobile viewport.
+  // At 320 × 300 the short-height reflow caps notices at 24px.
+  // Use the real responsive layout rather than assuming a tall phone overflows.
   const viewport = page.viewportSize();
   assert.ok(viewport);
-  await page.setViewportSize({ width: 320, height: viewport.height });
+  await page.setViewportSize({ width: 320, height: 300 });
   await page.waitForFunction(() => {
     const node = document.getElementById('notice');
-    return node && node.scrollHeight > node.clientHeight;
+    return node && getComputedStyle(node).maxHeight === '24px';
   });
+  const metrics = await notice.evaluate((node) => ({ height: node.clientHeight, content: node.scrollHeight }));
+  assert.ok(metrics.content > metrics.height, 'Short-height notice must overflow: ' + JSON.stringify(metrics));
   await page.locator('#play').focus();
   let reached = false;
   for (let step = 0; step < 6 && !reached; step++) {
