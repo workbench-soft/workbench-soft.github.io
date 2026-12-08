@@ -1875,3 +1875,41 @@ This verifies the scoped browser rollout, not all of W12 or S02/W14.
 Native identity and applicable store review, community publishing and other
 parent requirements remain separate; neither #390 nor #392 is closed.
 See [the custom missions guide](../../apps/games/docs/kinetic-custom-missions.md).
+
+## 2026-12-08 — W12 private publication and guarded activation
+
+**Status: PARTIAL — isolated private publication and sharing verified; production publication disabled.**
+[#1378](https://github.com/workbench-soft/workbench-soft.github.io/pull/1378),
+[#1380](https://github.com/workbench-soft/workbench-soft.github.io/pull/1380) and
+[#1382](https://github.com/workbench-soft/workbench-soft.github.io/pull/1382)
+restore mobile form visibility and explicit same-document capability opening,
+including invalid fragments and cancellation of stale reads. The
+[isolated acceptance 48002303143](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48002303143)
+on `95bc713d8080f9e182ac16cd303a91333fd2357a` passed 110 focused tests in
+44 files, strict types, lint, build, HTTP verification, real mobile Chromium
+viewer/player/editor roles, local solve, remix, revocation and automated WCAG
+2.2 AA checks. [Games 48002303159](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48002303159)
+verified that exact deployed source, signed-out profile availability and live
+2/4/12-peer recovery. Both publication flags remained disabled.
+
+[#1384](https://github.com/workbench-soft/workbench-soft.github.io/pull/1384),
+[#1387](https://github.com/workbench-soft/workbench-soft.github.io/pull/1387) and
+[#1388](https://github.com/workbench-soft/workbench-soft.github.io/pull/1388)
+add the explicit guarded production configuration, exact-source acceptance
+requirement, shared-page release identity and bounded disposable publication
+lifecycle. The [isolated job 147271062232](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48005636778/job/147271062232)
+on `42c6f7604244fafc909a72ed19b7ac42136b1bf5` passed 121 tests in 48 files,
+lint, strict types, build, real HTTP and browser acceptance and the new
+one-profile lifecycle (three roles, rotation, revocation and deletion).
+[Games check 147271185962](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48005636759/job/147271185962)
+passed 3,799 tests in 742 files, lint, types, retained-heap gates and build.
+The separate acceptance formatter and site-lint failed on a single formatting
+line in the lifecycle test; the exact formatter correction is included in the
+follow-up. The deploy was skipped and must not be reported as successful.
+
+Remaining: confirm the corrected cumulative release while both publication
+flags are disabled; then verify the separately gated private activation and
+live disposable lifecycle. Community moderation, alternative-search acceptance,
+physical-device and manual accessibility checks, native identity and other
+parent W12/W14 requirements are not established by this evidence. Keep #390
+open. See [the custom missions guide](../../apps/games/docs/kinetic-custom-missions.md).
