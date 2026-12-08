@@ -855,7 +855,9 @@ Opening another capability link in the same tab is a same-document fragment
 navigation. The page consumes and removes the new fragment, cancels any stale
 read, returns to the masked access form and requires explicit activation again.
 An earlier viewer, player or editor session does not grant access to the new
-link. Invalid fragments are cleared without a request. Browser acceptance
+link. Navigation is registered before the access form is painted. Invalid
+fragments are cleared without a request, both on initial load and after
+same-document navigation. Browser acceptance
 checks the new code has been captured before activating each role or revoked
 link, including same-tab navigation without an HTTP navigation response.
 
