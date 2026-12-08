@@ -15,14 +15,14 @@ export function deploymentBindings(value: unknown): Binding[] {
   });
 }
 
-function binding(bindings: Binding[], name: string) {
+function findBinding(bindings: Binding[], name: string) {
   const matches = bindings.filter((entry) => entry.name === name);
   if (matches.length > 1) throw Error('Ambiguous Worker binding');
   return matches[0];
 }
 
 function hasSecret(bindings: Binding[]) {
-  const secret = binding(bindings, PROFILE_SECRET);
+  const secret = findBinding(bindings, PROFILE_SECRET);
   if (!secret) return false;
   if (secret.type !== 'secret_text') throw Error('Profile admission binding is not a secret');
   return true;
@@ -31,7 +31,7 @@ function hasSecret(bindings: Binding[]) {
 export function prepareProfileSecret(bindings: Binding[], generate = () => randomBytes(32).toString('hex')) {
   if (hasSecret(bindings)) return;
   for (const name of ['PROFILE_API_ENABLED', 'PROFILE_ERASURE_ENABLED']) {
-    const flag = binding(bindings, name);
+    const flag = findBinding(bindings, name);
     if (flag?.type !== 'plain_text' || flag.text !== '0') throw Error('Profile flags must be disabled to provision');
   }
   const secret = generate();
@@ -42,7 +42,7 @@ export function prepareProfileSecret(bindings: Binding[], generate = () => rando
 export function verifyProfileDeployment(bindings: Binding[]) {
   if (!hasSecret(bindings)) throw Error('Profile admission secret missing after deployment');
   for (const name of ['PROFILE_SOURCE_LIMIT', 'PROFILE_LOCATION_LIMIT']) {
-    const limiter = binding(bindings, name);
+    const limiter = findBinding(bindings, name);
     if (limiter?.type !== 'ratelimit') throw Error('Profile rate-limit binding missing after deployment');
   }
 }
