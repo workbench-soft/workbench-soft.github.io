@@ -26,7 +26,9 @@ export async function openCreditPeer(browser: Browser, workshop: Workshop) {
   ]);
   const page = await context.newPage();
   // A same-origin document without app startup or another workshop allocation.
-  await page.route(harness, (route) => route.fulfill({ contentType: 'text/html', body: '<title>Credit acceptance</title>' }));
+  await page.route(harness, (route) =>
+    route.fulfill({ contentType: 'text/html', body: '<title>Credit acceptance</title>' }),
+  );
   await page.goto(harness);
   const handle = await page.evaluateHandle((path) => {
     const socket = new WebSocket('ws://127.0.0.1:8787' + path);
