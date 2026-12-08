@@ -8,6 +8,13 @@ Use **open**, **partial**, **merged / unverified**, **verified**, or **blocked**
 
 Latest collaboration status: **delivery-sequence step 6 is verified** in [#812](https://github.com/workbench-soft/workbench-soft.github.io/pull/812), including actual deployment and shipped-client recovery. See the [exact release evidence](paint-collaboration-release.md) and the 2026-12-05 checkpoint below. Earlier tables/checkpoints remain historical; later P19–P24 acceptance remains separate.
 
+### Current delivery checkpoint — 2026-12-08
+
+- P01/P02/P04: all 238 existing standalone engine modules have canonical strict TypeScript sources and generator coverage. [#1326](https://github.com/workbench-soft/workbench-soft.github.io/pull/1326) records the verified [Pages deployment](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47969381367) of revision `16e6e8d853af44960943ba54def5528a963bc04d` (2,987 tests, strict checks and build), three-mode browser, service and endurance checks, and [production smoke](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47970063364) in Chromium, Firefox and WebKit. The source migration is complete; the broader typed boundary audit and P19 physical Windows acceptance remain open. Retain the native fallback until P19 passes.
+- P11–P13: the authenticated versioned v2 schema, durable room service, private assets, role enforcement, invitations and recovery are implemented and production verified within [delivery step 6](paint-collaboration-release.md). Earlier open/partial checkpoint entries are historical; production v2 evidence does not establish complete P11–P13 security/operations acceptance or v3 rollout. P14–P18 remain verified for step 6 only.
+- P25: local layer/selection/composition correction, editable recipes, scopes and history are implemented in slices. [#1226](https://github.com/workbench-soft/workbench-soft.github.io/pull/1226) integrates full-resolution scope targets; [#1228](https://github.com/workbench-soft/workbench-soft.github.io/pull/1228) adds durable v3 checkpoint journaling and safe generation handoff. The public checkpoint command and v3 reservation remain gated; finish recovery/retained-generation controls, resize/restore, integrated real-browser service verification and production rollout before claiming shared correction parity. Independent photographic quality, measured full-size performance and physical-device/accessibility checks remain required.
+- Remaining priorities: P19 actual Windows cutover and subsequent P01/P02 cleanup; P08/P09 actual provider and large-model quality/resource tests; P25 v3 completion and independent color quality; P05–P07/P10/P20–P23 device, recovery, performance, accessibility and release verification. P24 cannot close until all mandatory requirements are accepted. Follow the [final acceptance gate](paint-final-acceptance.md); do not infer an overall completion percentage from source-module counts.
+
 ### Engine decomposition — verified production acceptance, 2026-12-07
 
 - P03 (engine decomposition) is verified for deployed revision [`575896378fd9763591421b5136d7bc7c4a0a4388`](https://github.com/workbench-soft/workbench-soft.github.io/commit/575896378fd9763591421b5136d7bc7c4a0a4388). [#812](https://github.com/workbench-soft/workbench-soft.github.io/pull/812) replaced the authored controller with strict TypeScript adapters and domain modules. [#984](https://github.com/workbench-soft/workbench-soft.github.io/pull/984) extends the 100-physical-line gate to the entire canonical engine tree, [#993](https://github.com/workbench-soft/workbench-soft.github.io/pull/993) regenerates its checked-in artifacts, and [#1000](https://github.com/workbench-soft/workbench-soft.github.io/pull/1000) adds runtime dependency-cycle, React/editor boundary and source-evaluation regression gates. [#511](https://github.com/workbench-soft/workbench-soft.github.io/pull/511) reconciles #426.
@@ -293,19 +300,19 @@ Merged [#812](https://github.com/workbench-soft/workbench-soft.github.io/pull/81
 - P10.2: Once an imported or recovered project has been adopted, a failed Recent-list refresh must not report an open failure or keep the Recent panel stuck. Preserve identity, baseline, undo/redo and checkpoint; give retry feedback separately and always release the load lock. This is distinct from a failed decode, which must not replace artwork.
 - P10.3: Distinguish local/shared projects and consent; shared durability belongs to P18. Test reopen after offline startup, unsaved discard confirmations, and restoration across launcher versions.
 
-### P11 — CRDT document schema (P0; partial, reconcile #427)
+### P11 — CRDT document schema (P0; partial, v2 verified for step 6)
 
 - P11.1: Versioned Yjs dimensions, stable layer IDs, per-property metadata, deterministic order, immutable content-addressed base assets, independent operation records and bounded sparse raster patches. Enforce existing 8,000,000-pixel limit unless changed with evidence.
 - P11.2: Deterministic replay and concurrent initialization; validate merged snapshots, operation sizes, schema migration and destructive-operation revision preconditions. Test convergence and malformed input.
 - P11.3: Design safe checkpoint/compaction contracts with P17/P18, including retention, offline peers, replay, storage/memory limits and undo semantics.
 
-### P12 — Room backend and private assets (P0; open)
+### P12 — Room backend and private assets (P0; partial, v2 verified for step 6)
 
 - P12.1: Authenticated Yjs-compatible WebSocket room service; evaluate Cloudflare Durable Objects and existing Farnear infrastructure. No public demo relay. Durable room creation/load/recovery, ordered persistence and bounded updates; private object storage for large immutable assets.
 - P12.2: Validate server-side schema, sizes, canvas/resource quotas, rate limits and asset integrity; enforce atomic room initialization and authorized reads/writes with P13. Reject malformed updates without corrupting canonical state.
 - P12.3: Room lifecycle, backup/restore, monitoring and operational runbook; coordinate deployment with P23 and durable state with P18.
 
-### P13 — Authorization and invitations (P0; open)
+### P13 — Authorization and invitations (P0; partial, v2 verified for step 6)
 
 - P13.1: Owner/editor/viewer permissions; opaque random capabilities, distinct edit/view invite links, expiry/revocation and server-enforced authorization for connection, writes, room management and asset reads/uploads.
 - P13.2: Explicit consent before uploading an existing local project. Room IDs alone are not authorization; prevent URL/referrer/log token leakage, protect secrets, validate origins and reject unauthorized or expired connections.
