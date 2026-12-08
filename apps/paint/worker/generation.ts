@@ -4,7 +4,7 @@ import type { MemberRecord, Receipt } from './record';
 import type { Ack, GenerationReason } from '../src/protocol';
 import { activeMember } from './auth';
 import { fail, RoomError } from './errors';
-import { generationSchema } from './generation-version';
+import { generationSchema, retainedV3Generation } from './generation-version';
 import { verifyV3Generation } from './generation-v3-verify';
 import { assetKey, assetMatches } from './assets';
 import { verifyCheckpoint } from './generation-verify';
@@ -34,6 +34,8 @@ export async function generation(room: PaintRoom, member: MemberRecord, input: u
     const version = record.documentVersion;
     const incoming = generationSchema(candidate, record.assets, record.epoch! + 1, version);
     const current = generationSchema(room.doc, record.assets, record.epoch!, version);
+    const restoreV3 = version === 3 && body.reason === 'restore';
+    const basis = restoreV3 ? await retainedV3Generation(room) : current;
     const schema = incoming.raster,
       before = current.raster;
     if (schema.operations.length || schema.layers.some((layer) => layer.deleted) || update.length > 512 * 1024)
@@ -41,17 +43,17 @@ export async function generation(room: PaintRoom, member: MemberRecord, input: u
     for (const layer of schema.layers)
       if (
         layer.createdBy !== member.id &&
-        !before.layers.some((old) => old.id === layer.id && old.createdBy === layer.createdBy)
+        !basis.raster.layers.some((old) => old.id === layer.id && old.createdBy === layer.createdBy)
       )
         fail(403, 'invalid-layer-author');
     for (const digest of schema.assets)
       if (!assetMatches(await room.env.PAINT_ASSETS.head(assetKey(record.room, digest)), record.assets[digest], digest))
         fail(503, 'asset-integrity');
     const puts =
-      current.corrections && incoming.corrections
-        ? await verifyV3Generation(current.corrections, incoming.corrections)
+      basis.corrections && incoming.corrections
+        ? await verifyV3Generation(basis.corrections, incoming.corrections)
         : {};
-    if (body.reason === 'checkpoint') await verifyCheckpoint(room, before, schema);
+    if (body.reason === 'checkpoint' || restoreV3) await verifyCheckpoint(room, basis.raster, schema);
     if (!activeMember(room.record, member.id)) fail(403, 'access-denied');
     const archive = body.retainPrevious === false ? null : Y.encodeStateAsUpdate(room.doc);
     const next = generationRecord(record, before, schema, archive, key, body.reason as GenerationReason);
