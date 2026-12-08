@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 import { accessibilitySmoke } from './kinetic-smoke-accessibility.ts';
-import { createProfile, issueTransfer, profilePost, status } from './kinetic-profile-acceptance-http.ts';
+import { createProfile, issueTransfer, post, profilePost, status } from './kinetic-profile-acceptance-http.ts';
+
+import { verifyProfileRevocation } from './kinetic-profile-live-revocation.ts';
 
 const origin = 'http://127.0.0.1:8787';
 export async function verifyExternalProfileDeletion() {
@@ -47,4 +49,7 @@ export async function verifyExternalProfileDeletion() {
   } finally {
     await browser.close();
   }
+  await verifyProfileRevocation((action, body, cookie) =>
+    post('/games/profile/kinetic/' + action, body, cookie, origin, '192.0.2.6'),
+  );
 }
