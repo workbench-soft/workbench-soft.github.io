@@ -12,7 +12,13 @@ import {
   verifyProfileDeployment,
 } from './kinetic-profile-deploy-policy.ts';
 import { verifyLiveProfileActivation } from './kinetic-profile-live-activation.ts';
-import { waitForProfileAcceptance } from './kinetic-profile-activation-gate.ts';
+import { waitForCustomAcceptance, waitForProfileAcceptance } from './kinetic-profile-activation-gate.ts';
+import {
+  publicationDeploymentArgs,
+  publicationDeploymentPlan,
+  publicationDeploymentState,
+} from './kinetic-publication-deploy-policy.ts';
+import { verifyPublicationBoundary } from './kinetic-release-publication.ts';
 
 async function settings() {
   const account = process.env.CLOUDFLARE_ACCOUNT_ID;
@@ -31,9 +37,12 @@ async function settings() {
 async function deploy() {
   const previous = await settings();
   const before = profileDeploymentState(previous);
-  if (profileConfigState(readFileSync('wrangler.jsonc', 'utf8')) !== 'disabled')
-    throw Error('Local profile defaults must remain disabled');
-  const target = profileConfigState(readFileSync('kinetic-profile-production.json', 'utf8'));
+  const local = readFileSync('wrangler.jsonc', 'utf8');
+  const reviewed = readFileSync('kinetic-profile-production.json', 'utf8');
+  if (profileConfigState(local) !== 'disabled') throw Error('Local profile defaults must remain disabled');
+  const target = profileConfigState(reviewed);
+  const publication = publicationDeploymentPlan(previous, local, reviewed, target);
+  if (publication.activating) await waitForCustomAcceptance(process.env.GITHUB_SHA, process.env.GITHUB_TOKEN);
   assertProfileDeploymentTransition(before, target);
   if (target === 'enabled') verifyProfileDeployment(previous);
   if (before === 'disabled' && target === 'enabled') {
@@ -44,7 +53,7 @@ async function deploy() {
   const secret = prepareProfileSecret(previous);
   const directory = secret ? mkdtempSync(join(tmpdir(), 'kinetic-profile-')) : undefined;
   try {
-    const args = ['exec', 'wrangler', 'deploy', ...profileDeploymentArgs(target)];
+    const args = ['exec', 'wrangler', 'deploy', ...profileDeploymentArgs(target), ...publicationDeploymentArgs(publication.target)];
     if (directory && secret) {
       const file = join(directory, 'secrets.json');
       writeFileSync(file, JSON.stringify(secret), { mode: 0o600, flag: 'wx' });
@@ -60,6 +69,9 @@ async function deploy() {
   verifyProfileDeployment(deployed);
   const after = profileDeploymentState(deployed);
   if (after !== target) throw Error('Deployed profile flags differ from checked-in configuration');
+  if (publicationDeploymentState(deployed) !== publication.target) throw Error('Deployed publication flags differ');
+  await verifyPublicationBoundary(new URL('https://games.workbench-soft.com'), publication.target);
+  console.info('KINETIC_PUBLICATION_DEPLOYMENT', JSON.stringify({ private: publication.target, community: 'disabled' }));
   console.info(
     'KINETIC_PROFILE_DEPLOYMENT',
     JSON.stringify({

@@ -22,6 +22,12 @@ on:
       - 'apps/games/scripts/kinetic-custom-acceptance*.ts'
       - 'apps/games/scripts/kinetic-profile-acceptance-http.ts'
       - 'apps/games/wrangler.jsonc'
+      - 'apps/games/kinetic-profile-production.json'
+      - 'apps/games/scripts/kinetic-publication-deploy-policy*.ts'
+      - 'apps/games/scripts/kinetic-profile-deploy*.ts'
+      - 'apps/games/scripts/kinetic-profile-activation-gate*.ts'
+      - 'apps/games/scripts/kinetic-release-publication*.ts'
+      - 'apps/games/scripts/finish-build.ts'
       - '.github/workflows/kinetic-custom-acceptance.yml'
   workflow_dispatch:
 

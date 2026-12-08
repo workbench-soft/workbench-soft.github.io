@@ -57,4 +57,5 @@ export async function verifyAssets(origin: URL, release: string | null, path = '
 export async function verifyReleasePages(origin: URL, release: string | null) {
   await verifyAssets(origin, release, '/games/kinetic/', 30000);
   await verifyAssets(origin, release, '/games/kinetic-profile/', 30000);
+  await verifyAssets(origin, release, '/games/kinetic-shared/', 30000);
 }

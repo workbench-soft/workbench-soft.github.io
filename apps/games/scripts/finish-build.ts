@@ -9,7 +9,7 @@ import { markKineticRelease } from './kinetic-release-markup.ts';
 const releaseCommit = process.env.GITHUB_SHA ?? null;
 if (releaseCommit !== null && !/^[a-f0-9]{40}$/.test(releaseCommit)) throw Error('Invalid release commit');
 writeFileSync('dist/games/kinetic/release.json', JSON.stringify({ schemaVersion: 1, commit: releaseCommit }) + '\n');
-for (const page of ['kinetic', 'kinetic-profile']) {
+for (const page of ['kinetic', 'kinetic-profile', 'kinetic-shared']) {
   const path = 'dist/games/' + page + '/index.html';
   writeFileSync(path, markKineticRelease(readFileSync(path, 'utf8'), releaseCommit));
 }
@@ -24,6 +24,10 @@ writeFileSync(
   Cache-Control: no-cache, must-revalidate
 
 /games/kinetic-profile/
+  Cache-Control: no-cache, must-revalidate
+  Referrer-Policy: no-referrer
+
+/games/kinetic-shared/
   Cache-Control: no-cache, must-revalidate
   Referrer-Policy: no-referrer
 
