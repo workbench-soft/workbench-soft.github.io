@@ -92,7 +92,7 @@ jobs:
 
   # The games deploy first, so the edge binds to a Worker that exists.
   deploy:
-    needs: check
+    needs: [check, site-lint]
     permissions:
       contents: read
       actions: read

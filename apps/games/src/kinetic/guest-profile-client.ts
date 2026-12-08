@@ -1,4 +1,5 @@
 import { decodeVerifiedCredits, type VerifiedCredits } from '../shared/machine-verified-credit-ledger.ts';
+import { guestProfilePost } from './guest-profile-transport.ts';
 import { roomEndpoint } from './room-address.ts';
 import { assertWorkshopLinkResponse } from './guest-profile-link-errors.ts';
 
@@ -14,14 +15,7 @@ export type GuestProfileStatus =
 export type TransferCode = { code: string; expiresAt: number };
 
 export function guestProfileClient(request = fetch) {
-  const post = (path: string, body?: object) =>
-    request(path, {
-      method: 'POST',
-      credentials: 'same-origin',
-      cache: 'no-store',
-      signal: AbortSignal.timeout(10000),
-      ...(body ? { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {}),
-    });
+  const post = guestProfilePost(request);
   const action = async (name: string, body?: object) => {
     const response = await post(ROOT + name, body);
     if (!response.ok) throw Error('Profile request failed (' + response.status + ').');

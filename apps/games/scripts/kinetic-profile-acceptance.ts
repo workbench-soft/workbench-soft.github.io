@@ -2,11 +2,13 @@ import assert from 'node:assert/strict';
 import { setTimeout as delay } from 'node:timers/promises';
 import { requestDeletionInBrowser } from './kinetic-profile-acceptance-browser.ts';
 import { verifyProfileIngressLimit } from './kinetic-profile-acceptance-ingress.ts';
+import { verifyNativeProfileUnavailable } from './kinetic-profile-acceptance-native.ts';
 import { verifyExternalProfileDeletion } from './kinetic-profile-acceptance-external.ts';
 import {
   createProfile,
   createWorkshop,
   credits,
+  expectRevoked,
   issueTransfer,
   json,
   link,
@@ -34,12 +36,6 @@ async function waitForLink(workshop: Workshop, profile: Profile, settle: boolean
     await delay(4000);
   } while (Date.now() < deadline);
   throw Error('Workshop link or cleanup did not settle before deadline');
-}
-
-async function expectRevoked(profile: Profile, secondDevice: string, transfer: string) {
-  status(await profilePost('read', undefined, profile.credential), 403, 'Original device revoked');
-  status(await profilePost('read', undefined, secondDevice), 403, 'Second device revoked');
-  status(await profilePost('redeem', { code: transfer }), 403, 'Outstanding transfer revoked');
 }
 
 const original = await createProfile();
@@ -84,6 +80,7 @@ assert.deepEqual(after, before, 'Workshop membership and earned local/shared cre
 await expectRevoked(original, secondDevice, transfer);
 status(await profilePost('read', undefined, replacement.credential), 200, 'Other profile preserved');
 await verifyExternalProfileDeletion();
+await verifyNativeProfileUnavailable();
 await verifyProfileIngressLimit();
 console.info(
   'KINETIC_PROFILE_ACCEPTANCE',
@@ -96,5 +93,6 @@ console.info(
     localCreditsRetained: true,
     ingressThrottled: true,
     externalDeletion: true,
+    nativeProfileDisabled: true,
   }),
 );

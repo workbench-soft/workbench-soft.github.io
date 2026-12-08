@@ -86,3 +86,9 @@ export async function redeemTransfer(code: string) {
   status(response, 201, 'Redeem second device');
   return cookie(response, 'kinetic_profile_v1');
 }
+
+export async function expectRevoked(profile: Profile, secondDevice: string, transfer: string) {
+  status(await profilePost('read', undefined, profile.credential), 403, 'Original device revoked');
+  status(await profilePost('read', undefined, secondDevice), 403, 'Second device revoked');
+  status(await profilePost('redeem', { code: transfer }), 403, 'Outstanding transfer revoked');
+}
