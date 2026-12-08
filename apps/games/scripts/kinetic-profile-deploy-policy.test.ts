@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import {
   deploymentBindings,
   prepareProfileSecret,
+  profileConfigState,
   profileDeploymentState,
   PROFILE_SECRET,
   verifyProfileDeployment,
@@ -43,6 +44,14 @@ describe('Profile admission deployment policy', () => {
     expect(() => profileDeploymentState([{ ...disabled[0], text: '1' }, disabled[1]])).toThrow(
       'must be activated together',
     );
+  });
+
+  it('requires explicit paired declarations in the reviewed config before upload', () => {
+    const config = '"PROFILE_API_ENABLED": "0",\n"PROFILE_ERASURE_ENABLED": "0",';
+    expect(profileConfigState(config)).toBe('disabled');
+    expect(profileConfigState(config.replaceAll('"0"', '"1"'))).toBe('enabled');
+    expect(() => profileConfigState(config + '\n"PROFILE_API_ENABLED": "1",')).toThrow('Ambiguous');
+    expect(() => profileConfigState(config.replace('"0"', '"1"'))).toThrow('must be activated together');
   });
 
   it('fails closed on ambiguous, plaintext or missing bindings', () => {
