@@ -14,7 +14,16 @@ export function aiSelectionBounds(data: Uint8ClampedArray, w: number, h: number)
   return right < 0 ? null : { left, top, width: right - left + 1, height: bottom - top + 1 };
 }
 export function samePixels(a: Uint8ClampedArray, b: Uint8ClampedArray) {
-  return a.length === b.length && a.every((value, i) => value === b[i]);
+  // Zero-copy word views compare all four RGBA bytes, including alpha.
+  if (a.length !== b.length) return false;
+  if (((a.byteOffset | b.byteOffset | a.byteLength) & 3) === 0) {
+    const left = new Uint32Array(a.buffer, a.byteOffset, a.length / 4);
+    const right = new Uint32Array(b.buffer, b.byteOffset, b.length / 4);
+    for (let i = 0; i < left.length; i++) if (left[i] !== right[i]) return false;
+    return true;
+  }
+  for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return false;
+  return true;
 }
 export function blendMaskedPixel(
   target: Uint8ClampedArray,

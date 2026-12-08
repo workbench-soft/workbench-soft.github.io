@@ -45,6 +45,7 @@ export async function verifyRepairEndurance(browser, url, report, persist) {
     const { dialog, start } = await startRepair(page, 'pass');
     const preview = dialog.locator('#aiPreview');
     await preview.waitFor();
+    const previewReadyMs = performance.now() - start;
     const worker = await readReleasedWorker(page, 6, 'pass');
     await checkUnchangedRepair(page, layers);
     const previewSizes = await preview.locator('img').evaluateAll((images) =>
@@ -60,9 +61,17 @@ export async function verifyRepairEndurance(browser, url, report, persist) {
     report.repair.previewMemory = await memory();
     await checkAllRepairPixels(page, false);
     await page.waitForFunction(() => document.activeElement?.id === 'aiGenerate');
+    const applyStart = performance.now();
     await page.keyboard.press('Enter');
     await dialog.waitFor({ state: 'hidden' });
-    report.repair.applied = { worker, previewSizes, durationMs: performance.now() - start, memory: await memory() };
+    report.repair.applied = {
+      worker,
+      previewSizes,
+      previewReadyMs,
+      applyMs: performance.now() - applyStart,
+      durationMs: performance.now() - start,
+      memory: await memory(),
+    };
     await checkAllRepairPixels(page, true);
     await page.locator('#undo').click();
     await checkAllRepairPixels(page, false);
