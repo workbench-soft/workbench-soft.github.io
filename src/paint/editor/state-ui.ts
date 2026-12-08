@@ -20,30 +20,30 @@ import type {
 
 // Initialized in dependency order by the editor entry point.
 class UiState {
-  editorStatus!: EditorStatus;
-  propertyPresentation!: EditorPropertyPresentation;
-  fileCommandPort!: FilePublication;
-  viewportCommandPort!: ViewportPublication;
-  layerControlsPort!: LayerControlsPublication;
-  toolPalettePort!: ToolPalettePublication;
-  propertyActionsPort!: EditorPropertyActions;
-  advancedSettingsPort!: EditorAdvancedSettings;
-  toolSettingsPort!: EditorToolSettings;
-  toolDefaults!: ToolSettingsState;
-  layerActions!: LayerActions;
-  renderLayerList!: ((layers: Layer[], activeId: number, refreshActive?: boolean) => void) | null;
-  layerPort!: LayerPublication;
-  layerControlCommands!: LayerControlsPort['commands']['actions'];
-  layerControls!: LayerControlsPort['commands'];
-  releaseNativeLayerControls!: () => void;
-  altKey!: string;
-  cloneButton!: HTMLElement | null;
-  commandKey!: string;
-  exporter!: EditorExport;
-  download!: () => void;
-  nativePaletteStops!: Array<() => void>;
-  releaseNativeFileCommands!: () => void;
-  nativeViewportStops!: Array<() => void>;
+  declare editorStatus: EditorStatus;
+  declare propertyPresentation: EditorPropertyPresentation;
+  declare fileCommandPort: FilePublication;
+  declare viewportCommandPort: ViewportPublication;
+  declare layerControlsPort: LayerControlsPublication;
+  declare toolPalettePort: ToolPalettePublication;
+  declare propertyActionsPort: EditorPropertyActions;
+  declare advancedSettingsPort: EditorAdvancedSettings;
+  declare toolSettingsPort: EditorToolSettings;
+  declare toolDefaults: ToolSettingsState;
+  declare layerActions: LayerActions;
+  declare renderLayerList: ((layers: Layer[], activeId: number, refreshActive?: boolean) => void) | null;
+  declare layerPort: LayerPublication;
+  declare layerControlCommands: LayerControlsPort['commands']['actions'];
+  declare layerControls: LayerControlsPort['commands'];
+  declare releaseNativeLayerControls: () => void;
+  declare altKey: string;
+  declare cloneButton: HTMLElement | null;
+  declare commandKey: string;
+  declare exporter: EditorExport;
+  declare download: () => void;
+  declare nativePaletteStops: Array<() => void>;
+  declare releaseNativeFileCommands: () => void;
+  declare nativeViewportStops: Array<() => void>;
 }
 
 export const ui = new UiState();

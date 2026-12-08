@@ -6,27 +6,27 @@ import type { createManualGuides } from '../../../public/paint/modules/manual-gu
 
 // Initialized in dependency order by the editor entry point.
 class SurfacesState {
-  image!: HTMLCanvasElement;
-  displayCtx!: CanvasRenderingContext2D;
-  overlay!: HTMLCanvasElement;
-  oc!: CanvasRenderingContext2D;
-  stage!: HTMLElement;
-  viewport!: HTMLElement;
-  cloneCursor!: HTMLDivElement;
-  cloneAnchor!: HTMLDivElement;
-  axisCursor!: HTMLDivElement;
-  alignment!: ReturnType<typeof createAlignmentOverlay>;
-  rasterTransforms!: ReturnType<typeof createRasterTransformCache<HTMLCanvasElement>>;
-  textBounds!: ReturnType<typeof createTextBoundsCache>;
-  layerBounds!: ReturnType<typeof createLayerBoundsCache>;
-  manualGuides!: ReturnType<typeof createManualGuides>;
-  layer!: HTMLCanvasElement;
-  lc!: CanvasRenderingContext2D;
-  mask!: HTMLCanvasElement;
-  mc!: CanvasRenderingContext2D;
-  snapshot!: HTMLCanvasElement;
-  sc!: CanvasRenderingContext2D;
-  dab!: HTMLCanvasElement;
+  declare image: HTMLCanvasElement;
+  declare displayCtx: CanvasRenderingContext2D;
+  declare overlay: HTMLCanvasElement;
+  declare oc: CanvasRenderingContext2D;
+  declare stage: HTMLElement;
+  declare viewport: HTMLElement;
+  declare cloneCursor: HTMLDivElement;
+  declare cloneAnchor: HTMLDivElement;
+  declare axisCursor: HTMLDivElement;
+  declare alignment: ReturnType<typeof createAlignmentOverlay>;
+  declare rasterTransforms: ReturnType<typeof createRasterTransformCache<HTMLCanvasElement>>;
+  declare textBounds: ReturnType<typeof createTextBoundsCache>;
+  declare layerBounds: ReturnType<typeof createLayerBoundsCache>;
+  declare manualGuides: ReturnType<typeof createManualGuides>;
+  declare layer: HTMLCanvasElement;
+  declare lc: CanvasRenderingContext2D;
+  declare mask: HTMLCanvasElement;
+  declare mc: CanvasRenderingContext2D;
+  declare snapshot: HTMLCanvasElement;
+  declare sc: CanvasRenderingContext2D;
+  declare dab: HTMLCanvasElement;
 }
 
 export const surfaces = new SurfacesState();

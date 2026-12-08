@@ -6,11 +6,11 @@ import type { SharedRoomReplacementPort, SharedReplacementCheckpoint } from '../
 
 // Initialized in dependency order by the editor entry point.
 class SharedState {
-  sharedEditor!: ReturnType<typeof createSharedEditorBinding<LocalSnapshot, DocumentSnapshot>>;
-  sharedPresence!: ReturnType<typeof createSharedPresenceSurface>;
-  sharedHold!: boolean;
-  sharedDocumentEdits!: ReturnType<typeof createSharedDocumentEdits<DocumentSnapshot>>;
-  sharedUpscale!: { port: SharedRoomReplacementPort; checkpoint: SharedReplacementCheckpoint } | null;
+  declare sharedEditor: ReturnType<typeof createSharedEditorBinding<LocalSnapshot, DocumentSnapshot>>;
+  declare sharedPresence: ReturnType<typeof createSharedPresenceSurface>;
+  declare sharedHold: boolean;
+  declare sharedDocumentEdits: ReturnType<typeof createSharedDocumentEdits<DocumentSnapshot>>;
+  declare sharedUpscale: { port: SharedRoomReplacementPort; checkpoint: SharedReplacementCheckpoint } | null;
 }
 
 export const shared = new SharedState();

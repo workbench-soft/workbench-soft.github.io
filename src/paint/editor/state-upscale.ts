@@ -7,17 +7,17 @@ import type { createUpscaleJobs } from '../engine/upscale-job.js';
 
 // Initialized in dependency order by the editor entry point.
 class UpscaleState {
-  nativeUpscaleDialog!: HTMLDialogElement | null;
-  nativeUpscaleEvents!: AbortController;
-  upscaleDialog!: EditorUpscaleDialog;
-  upscaleFeedback!: EditorUpscaleFeedback;
-  upscaleSettings!: EditorUpscaleSettings;
-  seedAvailability!: ReturnType<typeof createSeedAvailability>;
-  upscaleResultView!: ReturnType<typeof createUpscaleResultView<HTMLCanvasElement>>;
-  upscaleResultExport!: ReturnType<typeof createUpscaleResultExport>;
-  upscaleJobs!: ReturnType<typeof createUpscaleJobs>;
-  upscaleActions!: UpscaleActions;
-  releaseNativeUpscaleActions!: () => void;
+  declare nativeUpscaleDialog: HTMLDialogElement | null;
+  declare nativeUpscaleEvents: AbortController;
+  declare upscaleDialog: EditorUpscaleDialog;
+  declare upscaleFeedback: EditorUpscaleFeedback;
+  declare upscaleSettings: EditorUpscaleSettings;
+  declare seedAvailability: ReturnType<typeof createSeedAvailability>;
+  declare upscaleResultView: ReturnType<typeof createUpscaleResultView<HTMLCanvasElement>>;
+  declare upscaleResultExport: ReturnType<typeof createUpscaleResultExport>;
+  declare upscaleJobs: ReturnType<typeof createUpscaleJobs>;
+  declare upscaleActions: UpscaleActions;
+  declare releaseNativeUpscaleActions: () => void;
 }
 
 export const upscale = new UpscaleState();

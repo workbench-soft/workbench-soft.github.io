@@ -8,18 +8,18 @@ import type { createModelOperations } from '../engine/model-operation.js';
 
 // Initialized in dependency order by the editor entry point.
 class ModelsState {
-  modelKey!: ReturnType<typeof createModelStore>['modelKey'];
-  openModelCache!: ReturnType<typeof createModelStore>['openModelCache'];
-  detectModelStorage!: ReturnType<typeof createModelStore>['detectModelStorage'];
-  getModelBytes!: ReturnType<typeof createModelStore>['getModelBytes'];
-  getRuntimeFiles!: ReturnType<typeof createModelStore>['getRuntimeFiles'];
-  localModelStorage!: ModelStorage | null;
-  modelDownload!: AbortController | null;
-  modelView!: EditorModelView;
-  modelCatalogue!: ModelCatalogue;
-  modelInventory!: ReturnType<typeof createModelInventory>;
-  modelOperations!: ReturnType<typeof createModelOperations>;
-  modelStoragePorts!: Parameters<typeof downloadModels>[3] & Parameters<typeof removeModel>[3];
+  declare modelKey: ReturnType<typeof createModelStore>['modelKey'];
+  declare openModelCache: ReturnType<typeof createModelStore>['openModelCache'];
+  declare detectModelStorage: ReturnType<typeof createModelStore>['detectModelStorage'];
+  declare getModelBytes: ReturnType<typeof createModelStore>['getModelBytes'];
+  declare getRuntimeFiles: ReturnType<typeof createModelStore>['getRuntimeFiles'];
+  declare localModelStorage: ModelStorage | null;
+  declare modelDownload: AbortController | null;
+  declare modelView: EditorModelView;
+  declare modelCatalogue: ModelCatalogue;
+  declare modelInventory: ReturnType<typeof createModelInventory>;
+  declare modelOperations: ReturnType<typeof createModelOperations>;
+  declare modelStoragePorts: Parameters<typeof downloadModels>[3] & Parameters<typeof removeModel>[3];
 }
 
 export const models = new ModelsState();
