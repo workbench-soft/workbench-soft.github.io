@@ -16,10 +16,10 @@ export function profileAcceptanceState(value: unknown, expected: string) {
   return run.conclusion === 'success' ? 'success' : 'failure';
 }
 
-export async function waitForProfileAcceptance(expected: string | undefined, token: string | undefined) {
+async function waitForAcceptance(expected: string | undefined, token: string | undefined, scope: 'profile' | 'custom') {
   if (!expected || !/^[a-f0-9]{40}$/.test(expected) || !token) throw Error('Activation acceptance credentials missing');
   const url = new URL(
-    'https://api.github.com/repos/workbench-soft/workbench-soft.github.io/actions/workflows/kinetic-profile-acceptance.yml/runs',
+    'https://api.github.com/repos/workbench-soft/workbench-soft.github.io/actions/workflows/kinetic-' + scope + '-acceptance.yml/runs',
   );
   url.searchParams.set('head_sha', expected);
   url.searchParams.set('event', 'push');
@@ -33,12 +33,18 @@ export async function waitForProfileAcceptance(expected: string | undefined, tok
     });
     if (!response.ok) throw Error('Activation acceptance metadata unavailable');
     const state = profileAcceptanceState(await response.json(), expected);
-    if (state === 'failure') throw Error('Exact profile acceptance failed');
+    if (state === 'failure') throw Error('Exact ' + scope + ' acceptance failed');
     if (state === 'success') {
-      console.info('KINETIC_PROFILE_ACTIVATION_GATE', JSON.stringify({ release: expected, isolatedAcceptance: true }));
+      const marker = scope === 'profile' ? 'KINETIC_PROFILE_ACTIVATION_GATE' : 'KINETIC_CUSTOM_ACTIVATION_GATE';
+      console.info(marker, JSON.stringify({ release: expected, isolatedAcceptance: true }));
       return;
     }
     await delay(10000);
   } while (Date.now() < deadline);
-  throw Error('Exact profile acceptance timed out');
+  throw Error('Exact ' + scope + ' acceptance timed out');
 }
+
+export const waitForProfileAcceptance = (expected: string | undefined, token: string | undefined) =>
+  waitForAcceptance(expected, token, 'profile');
+export const waitForCustomAcceptance = (expected: string | undefined, token: string | undefined) =>
+  waitForAcceptance(expected, token, 'custom');

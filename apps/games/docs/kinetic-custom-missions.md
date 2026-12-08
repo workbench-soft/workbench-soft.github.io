@@ -864,3 +864,25 @@ link, including same-tab navigation without an HTTP navigation response.
 The shared-mission page also provides 44px minimum disclosure targets and
 visible focus for its locked-starting-parts summary. The browser acceptance
 checks the real target height and explicit opening before any share request.
+
+### Guarded private publication deployment
+
+The isolated acceptance on `95bc713d8080f9e182ac16cd303a91333fd2357a`
+([48002303143](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48002303143))
+passed 110 focused tests across 44 files, formatting, lint, strict types,
+build, HTTP and mobile Chromium acceptance. The
+[Games release](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48002303159)
+verified the exact deployed source and 2/4/12-peer transport. Both publication
+flags were disabled in that release.
+
+The reviewed production configuration explicitly controls private publication
+while leaving community disabled. Local defaults remain disabled. A first
+private activation requires already enabled profile creation and deletion,
+existing admission bindings and successful private mission acceptance on the
+exact main push. Routine deployments cannot silently disable existing private
+missions or enable the community catalog. After deployment the runner verifies
+both flags and read-only anonymous owner, malformed share and disabled catalog
+responses without sending credentials or creating data. The shared mission page
+is stamped and checked against the same release as the main and deletion pages.
+This prepares the release guard; the flags stay disabled until a separate
+bounded live publication/revocation acceptance and rollout review are ready.
