@@ -1,10 +1,22 @@
 import assert from 'node:assert/strict';
 import { setTimeout as delay } from 'node:timers/promises';
-import type { Blueprint } from '../src/shared/machine.ts';
+import type { Blueprint, Body } from '../src/shared/machine.ts';
+import type { RunControlView } from '../src/shared/machine-run-control-command.ts';
 import type { Command } from '../src/shared/machine-commands.ts';
 import type { Workshop } from './kinetic-profile-acceptance-http.ts';
 
-type Snapshot = { rev: number; level: number; design: Blueprint; won: boolean; roomCompleted: number };
+type Snapshot = {
+  rev: number;
+  level: number;
+  design: Blueprint;
+  live: Body[];
+  won: boolean;
+  roomCompleted: number;
+  running: boolean;
+  runControl: RunControlView;
+  recoveryNotice?: string;
+};
+type FramePosition = Pick<RunControlView, 'runId' | 'tick' | 'elapsedMs' | 'controlRev'>;
 const origin = 'http://127.0.0.1:8787';
 // Node's native WebSocket supports explicit upgrade headers; DOM typings do not.
 const Connect = WebSocket as unknown as new (url: string, options: { headers: Record<string, string> }) => WebSocket;
@@ -17,6 +29,7 @@ export function openCreditPeer(workshop: Workshop) {
   });
   let snapshot: Snapshot | null = null;
   let count = 0;
+  let position: FramePosition | undefined;
   let frames = 0;
   let failure = '';
   function send(command: Command) {
@@ -28,8 +41,10 @@ export function openCreditPeer(workshop: Workshop) {
       const message = JSON.parse(String(event.data)) as Snapshot & { t: string; count?: number };
       if (message.t === 'state') snapshot = message;
       if (message.t === 'state' || message.t === 'peers') count = message.count ?? count;
-      if (message.t === 'frame' && ++frames % 4 === 0) {
-        socket.send(JSON.stringify({ t: 'frame-ack', count: frames }));
+      if (message.t === 'frame') {
+        const frame = message as unknown as FramePosition;
+        position = { runId: frame.runId, tick: frame.tick, elapsedMs: frame.elapsedMs, controlRev: frame.controlRev };
+        if (++frames % 4 === 0) socket.send(JSON.stringify({ t: 'frame-ack', count: frames }));
       }
     } catch {
       failure = 'invalid message';
@@ -39,7 +54,7 @@ export function openCreditPeer(workshop: Workshop) {
   socket.addEventListener('error', () => (failure = 'upgrade or transport error'));
   socket.addEventListener('close', (event) => (failure ||= 'closed (' + event.code + ')'));
   return {
-    read: () => ({ snapshot, count, failure }),
+    read: () => ({ snapshot, count, failure, position }),
     send,
     close: () => socket.close(),
   };
