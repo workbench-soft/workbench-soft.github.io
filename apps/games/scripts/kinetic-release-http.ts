@@ -34,10 +34,9 @@ async function releaseHtml(origin: URL, release: string | null, path: string, wa
     const html = await page.text();
     if (html.includes(expected)) return html;
     const observed = /<meta name="kinetic-release" content="([a-f0-9]{40}|local)">/.exec(html)?.[1];
-    assert.ok(
-      observed && release && Date.now() < deadline,
-      'Kinetic HTML does not match the release marker: ' + path + ' (expected ' + release + ', observed ' + (observed ?? 'missing') + ')',
-    );
+    const mismatch = 'Kinetic HTML does not match the release marker: ' + path;
+    const stamps = 'expected ' + release + ', observed ' + (observed ?? 'missing');
+    assert.ok(observed && release && Date.now() < deadline, mismatch + ' (' + stamps + ')');
     await delay(1000);
   }
 }
