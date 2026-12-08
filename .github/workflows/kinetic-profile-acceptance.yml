@@ -30,6 +30,23 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  format:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78
+      - run: mise x -- pnpm install --frozen-lockfile
+      - name: Check profile acceptance formatting and report exact repair
+        run: |
+          if ! mise x -- pnpm exec oxfmt --check apps/games/scripts/kinetic-profile-acceptance*.ts; then
+            mise x -- pnpm exec oxfmt apps/games/scripts/kinetic-profile-acceptance*.ts
+            git diff -- apps/games/scripts/kinetic-profile-acceptance*.ts
+            exit 1
+          fi
   isolated:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
