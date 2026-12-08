@@ -6,7 +6,7 @@ type Props = { profileId: string; client: CustomPublicationClient };
 export function CustomPublicationForm({ profileId, client }: Props) {
   const { ready, busy, message, revision, select, submit, cancel } = useCustomPublication(profileId, client);
   return (
-    <details>
+    <details class="custom-publication-disclosure">
       <summary>Verify and save a private mission revision</summary>
       <p>
         Export your private mission draft, solve its player challenge, then export your attempt. Submit both files to
