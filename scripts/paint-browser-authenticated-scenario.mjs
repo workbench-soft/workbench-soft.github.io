@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { digest, draw } from './paint-browser-collaboration-utils.mjs';
 import { joinRoom, roomInvite, shareRoom, waitRoomPixels, waitRoomSaved } from './paint-browser-authenticated-ui.mjs';
 import { verifyAuthorizedOffline } from './paint-browser-authenticated-offline.mjs';
+import { verifyConcurrentOfflineStrokes } from './paint-browser-authenticated-peer-offline.mjs';
 import { verifyAuthorizedRevocation, verifyAuthorizedViewer } from './paint-browser-authenticated-access.mjs';
 import { verifyAuthorizedPresence } from './paint-browser-authenticated-presence.mjs';
 import { drag } from './paint-browser-move.mjs';
@@ -26,6 +27,8 @@ export async function runAuthenticatedScenario(harness, setPhase) {
   await draw(editor, '#2457c0', { x: 470, y: 240 }, { x: 630, y: 260 });
   await waitRoomSaved(editor);
   await waitRoomPixels(owner, await digest(editor));
+  setPhase('concurrent offline strokes');
+  await verifyConcurrentOfflineStrokes(owner, editor);
   setPhase('default-canvas fill');
   await owner.locator('[data-tool="fill"]').click();
   await owner.locator('#color').fill('#e8edf4');

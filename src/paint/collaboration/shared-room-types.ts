@@ -1,5 +1,6 @@
 import type { PresenceIdentity } from './presence-types';
 import type { SharedGenerations } from './shared-generation-types';
+import type { V3RestoreInput } from './room-v3-session-types';
 
 export type SharedRoomRole = 'owner' | 'editor' | 'viewer';
 export type SharedInviteRole = Exclude<SharedRoomRole, 'owner'>;
@@ -22,7 +23,7 @@ export type SharedRoomState = Readonly<{
   projectName?: string;
   error?: SharedRoomError | null;
   canReconnect?: boolean;
-  documentVersion?: 1 | 2;
+  documentVersion?: 1 | 2 | 3;
   epoch?: number;
   canCheckpoint?: boolean;
   canReplaceGeneration?: boolean;
@@ -37,6 +38,9 @@ export type SharePreview = Readonly<{
   bytes: number;
   originals?: number;
   textLayers?: number;
+  adjustments?: number;
+  correctionMasks?: number;
+  correctionMaskBytes?: number;
   reason?: 'busy' | 'unsupported' | 'limit';
 }>;
 export type SharedRoomMember = Readonly<{ id: string; role: SharedRoomRole; expiresAt: number }>;
@@ -46,6 +50,8 @@ export type SharedRecovery = Readonly<{
   id: string;
   projectName: string;
   pendingOperations: number;
+  documentVersion?: 3;
+  canRecover?: boolean;
   reason?: 'access' | 'network' | 'storage' | 'commit' | 'generation';
   epoch?: number;
   latestEpoch?: number;
@@ -84,6 +90,6 @@ export type SharedRoomControlsPort = {
   checkpoint?: () => Promise<void>;
   generations?: () => Promise<SharedGenerations>;
   recoverGeneration?: (epoch: number) => Promise<void>;
-  restoreGeneration?: (epoch: number) => Promise<void>;
-  retireGeneration?: (epoch: number) => Promise<void>;
+  restoreGeneration?: (epoch: number, selection?: V3RestoreInput) => Promise<void>;
+  retireGeneration?: (epoch: number, selection?: V3RestoreInput) => Promise<void>;
 };

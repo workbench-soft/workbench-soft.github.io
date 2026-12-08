@@ -11,7 +11,7 @@ function fixture(): AutoWork {
     pixels.set([shade, shade, shade, 255], i * 4);
   }
   const settings = defaultAdvancedCorrection();
-  settings.values.shadows = 10;
+  settings.values.shadows = 40;
   settings.advanced.balance = 20;
   return { source: { pixels, width: 256, height: 1 }, settings, locked: ['shadows'] };
 }
@@ -42,11 +42,20 @@ describe('Paint P25 Auto worker reply admission', () => {
     expect(admitAutoReply(work, null)).toBeNull();
     expect(admitAutoReply(work, { ...result, reasons: ['unknown'] })).toBeNull();
     expect(admitAutoReply(work, { ...result, reasons: ['exposure', 'exposure'] })).toBeNull();
+    expect(admitAutoReply(work, { ...result, reasons: [...result.reasons, 'shadow-detail'] })).toBeNull();
+    expect(admitAutoReply(work, { ...result, reasons: [...result.reasons, 'subtle-vibrance'] })).toBeNull();
+    expect(admitAutoReply(work, { ...result, reasons: ['already-balanced'] })).toBeNull();
     for (const modify of [
       (next: typeof result) => (next.proposed.values.shadows = 0),
       (next: typeof result) => (next.proposed.strength = 50),
       (next: typeof result) => (next.proposed.advanced.balance = 0),
       (next: typeof result) => (next.proposed.values.exposure = Number.NaN),
+      (next: typeof result) => (next.proposed.values.exposure = 5),
+      (next: typeof result) => (next.proposed.values.exposure = 0.15),
+      (next: typeof result) => (next.proposed.values.contrast = 1),
+      (next: typeof result) => (next.proposed.values.temperature = 15),
+      (next: typeof result) => (next.proposed.values.highlights = 1),
+      (next: typeof result) => (next.proposed.values.vibrance = 3),
     ]) {
       const next = structuredClone(result);
       modify(next);
@@ -62,7 +71,9 @@ describe('Paint P25 Auto worker reply admission', () => {
     const deliver = vi.fn();
     startAutoCorrection(work, deliver, () => worker);
     const receive = worker.onmessage!;
-    receive.call(worker, { data: { proposed: null } } as MessageEvent);
+    const invalid = structuredClone(expected);
+    invalid.proposed.values.exposure = 5;
+    receive.call(worker, { data: invalid } as MessageEvent);
     expect(worker.terminate).toHaveBeenCalledOnce();
     receive.call(worker, { data: expected } as MessageEvent);
     expect(deliver).not.toHaveBeenCalled();

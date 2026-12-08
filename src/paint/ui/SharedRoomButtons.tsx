@@ -18,8 +18,8 @@ export function SharedRoomButtons({ state, port, busy, dialog, open, reconnect }
   } else if (state.role === 'owner') choices.push(['manage', 'Manage sharing']);
   if (
     state.mode === 'shared' &&
-    state.documentVersion === 2 &&
-    state.canReadGenerations !== false &&
+    ((state.documentVersion === 2 && state.canReadGenerations !== false) ||
+      (state.documentVersion === 3 && state.canReadGenerations === true)) &&
     (port.generations || port.checkpoint)
   )
     choices.push(['versions', 'Project versions']);

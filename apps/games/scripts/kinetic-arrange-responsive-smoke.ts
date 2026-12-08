@@ -50,7 +50,13 @@ export async function arrangeResponsiveSmoke(page: Page, watches: HistoryWatch[]
     await arrangeShot(page, `controls-${width}x${height}`);
   }
   await page.setViewportSize({ width: 390, height: 844 });
+  // Wide-to-compact transitions close the mobile sheet. Wait for the new
+  // layout before reading aria-expanded or clicking the native panel toggle.
+  await page.locator('.studio-layout[data-layout="compact"][data-open-panel="none"]').waitFor();
+  await paint(page);
   await openArrange(page);
+  assert.equal(await node.evaluate((element) => element.isConnected), true);
+  assert.equal(await input.inputValue(), '12,5', 'Returning to mobile retains the numeric draft');
   await input.focus();
   await input.press('Tab');
   const apply = page.locator('#apply-arrange-angle');

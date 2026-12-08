@@ -1,0 +1,82 @@
+import assert from 'node:assert/strict';
+import { waitForLink } from './kinetic-profile-acceptance-link.ts';
+import { verifyParticipantCredit } from './kinetic-profile-acceptance-credit.ts';
+import { requestDeletionInBrowser } from './kinetic-profile-acceptance-browser.ts';
+import { verifyProfileIngressLimit } from './kinetic-profile-acceptance-ingress.ts';
+import { verifyNativeProfileUnavailable } from './kinetic-profile-acceptance-native.ts';
+import { verifyExternalProfileDeletion } from './kinetic-profile-acceptance-external.ts';
+import {
+  createProfile,
+  createWorkshop,
+  credits,
+  expectRevoked,
+  issueTransfer,
+  json,
+  link,
+  post,
+  profilePost,
+  redeemTransfer,
+  status,
+} from './kinetic-profile-acceptance-http.ts';
+
+const original = await createProfile();
+const replacement = await createProfile();
+const read = await profilePost('read', undefined, original.credential);
+status(read, 200, 'Read active profile');
+assert.equal((await json(read)).deletionEnabled, true, 'Local-only deletion gate enabled');
+const secondDevice = await redeemTransfer(await issueTransfer(original));
+const transfer = await issueTransfer(original);
+const rooms = [await createWorkshop(), await createWorkshop()];
+
+for (const room of rooms) {
+  await waitForLink(room, original, true, 20000);
+  status(await link(room, replacement), 409, 'Settled old link prevents replacement');
+}
+await verifyParticipantCredit(rooms[0], original, secondDevice, replacement);
+await waitForLink(rooms[0], original, true, 20000);
+const before = await Promise.all(rooms.map(credits));
+const confirmation = { expectedProfileId: original.id, confirm: true };
+status(await profilePost('delete', confirmation), 403, 'Anonymous deletion denied');
+status(
+  await post('/games/profile/kinetic/delete', confirmation, original.credential, 'https://other.test'),
+  403,
+  'Cross-origin deletion denied',
+);
+status(
+  await profilePost('delete', { ...confirmation, confirm: false }, original.credential),
+  400,
+  'Missing consent denied',
+);
+status(
+  await profilePost('delete', { ...confirmation, expectedProfileId: replacement.id }, original.credential),
+  409,
+  'Wrong profile denied',
+);
+await requestDeletionInBrowser(original);
+await expectRevoked(original, secondDevice, transfer);
+
+// Both old links had fully delivered credit before deletion. A successful
+// replacement proves the nonpending entries were actually removed by alarm.
+await Promise.all(rooms.map((room) => waitForLink(room, replacement, false, 120000)));
+const after = await Promise.all(rooms.map(credits));
+assert.deepEqual(after, before, 'Workshop membership and earned local/shared credits retained');
+await expectRevoked(original, secondDevice, transfer);
+status(await profilePost('read', undefined, replacement.credential), 200, 'Other profile preserved');
+await verifyExternalProfileDeletion();
+await verifyNativeProfileUnavailable();
+await verifyProfileIngressLimit();
+console.info(
+  'KINETIC_PROFILE_ACCEPTANCE',
+  JSON.stringify({
+    workshops: 2,
+    devicesRevoked: 2,
+    transferRevoked: true,
+    settledLinksRemoved: true,
+    browserConfirmation: true,
+    localCreditsRetained: true,
+    crossDeviceCredit: true,
+    ingressThrottled: true,
+    externalDeletion: true,
+    nativeProfileDisabled: true,
+  }),
+);

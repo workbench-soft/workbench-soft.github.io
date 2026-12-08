@@ -1,0 +1,59 @@
+import type { IDBPDatabase } from 'idb';
+import { SharedRoomFailure } from './room-api';
+import type { RoomV3DraftIdentity } from './room-v3-draft';
+import { admitRoomV3Command, type RoomV3CommandDraft } from './room-v3-command-draft';
+import type { CorrectionJournalSchema, JournalEntry } from './room-v3-journal-types';
+import type { CorrectionHistoryMode } from './room-v3-history-types';
+import type { RasterHistoryPatch } from './room-v3-raster-history-types';
+import { advanceCombinedHistory } from './room-v3-combined-history-advance';
+import { createJournalCompletion } from './room-v3-journal-complete';
+
+export function createCorrectionJournalActions(
+  database: IDBPDatabase<CorrectionJournalSchema>,
+  key: string,
+  identity: RoomV3DraftIdentity,
+) {
+  const complete = createJournalCompletion(database, key, identity);
+  return {
+    history: () => database.get('history', key),
+    async histories() {
+      const tx = database.transaction(['history', 'rasterHistory'], 'readonly');
+      const correction = await tx.objectStore('history').get(key);
+      const raster = await tx.objectStore('rasterHistory').get(key);
+      await tx.done;
+      return { correction, raster };
+    },
+    async enqueue(raw: RoomV3CommandDraft, mode?: CorrectionHistoryMode, rasterBefore?: RasterHistoryPatch) {
+      const admission = admitRoomV3Command(raw, identity);
+      const tx = database.transaction(['pending', 'history', 'rasterHistory', 'generation', 'checkpoint'], 'readwrite');
+      const pending = tx.objectStore('pending');
+      try {
+        const checkpoint = await tx.objectStore('checkpoint').get(key);
+        if (
+          (await pending.get(key)) ||
+          (await tx.objectStore('generation').get(key)) ||
+          (checkpoint && checkpoint.epoch !== admission.value.draft.commit.epoch)
+        )
+          throw new SharedRoomFailure('conflict');
+        const history = {
+          correction: await tx.objectStore('history').get(key),
+          raster: await tx.objectStore('rasterHistory').get(key),
+        };
+        advanceCombinedHistory(history, admission, mode, rasterBefore);
+        const entry: JournalEntry = { key, draft: admission.value.draft };
+        if (mode !== undefined) entry.mode = mode;
+        if (rasterBefore !== undefined) entry.rasterBefore = structuredClone(rasterBefore);
+        await pending.add(entry);
+        await tx.done;
+      } catch (error) {
+        try {
+          tx.abort();
+        } catch {}
+        await tx.done.catch(() => {});
+        throw error;
+      }
+    },
+    complete: (id: string, confirmed: { epoch: number; revision: number }) => complete(id, confirmed),
+    completeSaved: (id: string) => complete(id),
+  };
+}

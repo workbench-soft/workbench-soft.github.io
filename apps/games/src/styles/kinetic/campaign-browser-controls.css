@@ -37,3 +37,54 @@
   padding: 12px 0;
   border-bottom: 1px solid #435c6d;
 }
+
+.guest-profile-delete {
+  min-width: 0;
+  margin: 12px 0;
+  padding: 12px;
+  display: grid;
+  gap: 10px;
+  border: 1px solid #788c9e;
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+.guest-profile-delete legend {
+  max-width: 100%;
+  padding-inline: 6px;
+  font-weight: 700;
+}
+.guest-profile-delete p {
+  margin: 0;
+}
+.guest-profile-delete label {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.guest-profile-delete input[type='checkbox'] {
+  width: 24px;
+  height: 24px;
+  min-height: 24px;
+  margin: 0;
+  padding: 0;
+  accent-color: #a9f3ba;
+}
+
+.guest-profile-panel summary,
+.custom-publication-disclosure > summary,
+.shared-mission-card summary {
+  min-height: 44px;
+  padding-block: 12px;
+  line-height: 1.4;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.guest-profile-panel summary:focus-visible,
+.custom-publication-disclosure > summary:focus-visible,
+.shared-mission-card summary:focus-visible {
+  outline: 2px solid #a9f3ba;
+  outline-offset: -2px;
+}

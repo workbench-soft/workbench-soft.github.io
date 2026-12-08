@@ -7,8 +7,8 @@ enable Available only to hide exhausted parts. Mission-restricted parts
 remain hidden until Show unavailable parts is enabled; revealing them does
 not permit placement or grant stock. Available kinds come first.
 
-To build without mission-specific stock limits, use Free workshop at the top of
-the restricted library. Switching still requires confirmation because it
+To build without mission-specific stock limits, use Free workshop below
+the restricted task parts. Switching still requires confirmation because it
 replaces the shared blueprint. Choose a part, then click/tap the scene or drag
 it there; the Place button in the panel rail also places it at the visible
 centre without opening Inspector. The library explains temporary edit
@@ -45,10 +45,20 @@ to validate all placement requests. The library keeps its keyed controls
 and local filter state when another player changes the inventory.
 
 The inspector puts placement, selection, movement, rotation and basic edit
-controls first. Connections, precision, simulation inspection, project recovery
-and keyboard shortcuts have native expandable groups. New blank workshops
-start with these groups closed; other rooms retain the full open inspector.
-Save status remains visible, and opening groups never changes the blueprint.
+controls in the first expandable group. All sessions start with only that
+group open. Connections, precision, simulation inspection, project recovery
+and keyboard shortcuts are independently expandable, with visually separated
+headers. Save status remains visible. On normal desktop heights the open
+group scrolls within the inspector so the other section headings stay in view;
+short screens and three or more open groups use natural scrolling.
+Opening groups never changes the blueprint.
+Mission libraries show remaining task stock, illustrated part buttons and
+a placement hint and a single Find or filter parts disclosure, closed by
+default, so the illustrated stock appears without a search form taking up the
+sheet. Search, category, collection and availability remain inside that
+disclosure. About retains descriptions
+and favorites; advanced filters and Free workshop remain available. Show all
+task parts resets active filters or collections without editing the mechanism.
 When the scene contains at least two parts, Connect is available next to Parts
 and Inspector unless placement is armed. Click or tap the two compatible parts;
 Cancel returns to selection, including when editing is blocked. Keyboard
@@ -57,6 +67,12 @@ same connection can be created using native selections without the canvas.
 After choosing a source, a check in a circle marks a part that can connect
 directly; a diamond marks a destination requiring a precise port choice.
 The notice explains these symbols and counts the distinct compatible parts.
+The Fit all control closes an overlapping compact sheet and frames the scene
+after the canvas settles. Entering canvas connection mode also reframes an
+offscreen mechanism, including mission goal markers and labels, or a scene
+previously covered by a compact sheet. When everything is already visible,
+Connect preserves the existing camera. Fit selection only frames selected
+parts; it does not include unrelated targets.
 The clicked source also becomes the inspector selection. Connection validation
 and existing library and inspector controls are unchanged.
 Header invitations, saved-blueprint shortcuts and tutorial Show automatically
@@ -83,3 +99,21 @@ See [W07 U02 library discovery](kinetic-library-discovery.md) for metadata
 provenance, defaults, performance methodology and acceptance requirements.
 See [placement preview](kinetic-placement-preview.md) for placement input,
 confirmation, cancellation and angle behavior.
+
+## Task stock first
+
+The task inventory summary and illustrated part tiles take priority over
+catalogue metadata. The redundant unfiltered result count is announced
+without taking visible space; filtered results and empty-state messages
+remain visible. On narrow panels the preview height is reduced without
+removing the part name, stock count or dimensions.
+
+On portrait phones the task sheet uses more of the available height and
+compact horizontal part cards put the picture beside the name and stock.
+The existing notice and simulation clearance is retained. Closing the sheet
+returns to the mechanism. The focused browser acceptance checks the first
+enabled illustrated tile at both 320 × 640 and 390 × 844 without scrolling.
+
+Single-part missions use a full-width illustrated row. The stock summary
+supplies the placement instruction; secondary catalogue counts appear only
+when filtering. The free-workshop action and editing guard remain available.

@@ -7,6 +7,7 @@ import type { MemberRecord, OperationRecord } from './record';
 import type { V3Schema } from './schema-v3';
 import { transitionV2 } from './transition-v2';
 import { requireUnchangedRaster } from './correction-raster-identity';
+import { requireV3RasterAppend } from './raster-append-v3';
 import { verifyV3CorrectionAssets } from './correction-assets-v3';
 import { limits } from '../src/protocol';
 import { hash } from './bytes';
@@ -55,6 +56,8 @@ export async function transitionV3(
     if (edit) {
       requireUnchangedRaster(room.doc, candidate);
       await remember(edit.key, edit.entry);
+    } else if (body.type === 'commit') {
+      requireV3RasterAppend(room.doc, candidate, before, next, member, record.revision, body);
     }
   }
   if ((record.operationCount ?? 0) + Object.keys(puts).length > limits.receipts)

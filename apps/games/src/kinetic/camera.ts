@@ -1,3 +1,7 @@
+// Keep the editing plane invertible across all camera input and restore paths.
+export const clampYaw = (yaw: number) => Math.max(-1.15, Math.min(1.15, yaw));
+export const clampPitch = (pitch: number) => Math.max(-1.05, Math.min(1.05, pitch));
+
 // Orthographic orbit around the XY simulation plane. The inverse maps pointer input back to that plane.
 export function projection(yaw: number, pitch: number) {
   const a = Math.cos(yaw);

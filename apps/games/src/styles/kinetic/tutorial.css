@@ -65,3 +65,14 @@ body:has(#tutorial-guide) {
 .tutorial-highlight:focus-visible {
   outline-color: #a9f3ba;
 }
+
+.tutorial-reset {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block: 12px;
+}
+.tutorial-reset output {
+  font-size: 14px;
+}

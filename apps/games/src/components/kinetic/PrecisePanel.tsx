@@ -1,56 +1,71 @@
 import { useLayoutEffect, useState } from 'preact/hooks';
-import type { PoseSnapshot, PoseValues, PoseChanges } from '../../kinetic/precise-model.ts';
+import { preciseCopy } from '../../kinetic/precise-copy.ts';
+import { poseFieldError, type PoseSnapshot, type PoseValues, type PoseChanges } from '../../kinetic/precise-model.ts';
 
 type Props = {
   pose: PoseSnapshot;
   enabled: boolean;
+  locale?: string;
+  saveBlocked?: string;
   onApply: (key: string, values: PoseValues, changes: PoseChanges) => string;
 };
 
-const fields = [
-  { id: 'precise-x', label: 'X (px)', min: -8192, max: 8192 },
-  { id: 'precise-y', label: 'Y (px)', min: -8192, max: 8192 },
-  { id: 'precise-angle', label: 'Rotation (degrees)' },
-];
+const fields = ['precise-x', 'precise-y', 'precise-angle'];
 
-export function PrecisePanel({ pose, enabled, onApply }: Props) {
+export function PrecisePanel({ pose, enabled, onApply, locale, saveBlocked = '' }: Props) {
+  const copy = preciseCopy(locale);
   const [draft, setDraft] = useState(pose);
   const [dirty, setDirty] = useState(false);
   const [changes, setChanges] = useState<PoseChanges>([false, false, false]);
   const [status, setStatus] = useState('');
+  const [invalid, setInvalid] = useState(-1);
   const changed = draft.key !== pose.key;
   const values = changed ? pose.values : draft.values;
 
   useLayoutEffect(() => {
     if (!changed) return;
     setDraft(pose);
-    setStatus(dirty ? 'Position changed. Unsubmitted values were refreshed.' : '');
+    setStatus(dirty ? copy.refreshed : '');
     setDirty(false);
+    setInvalid(-1);
     setChanges([false, false, false]);
-  }, [changed, dirty, pose]);
+  }, [changed, dirty, pose, copy.refreshed]);
 
   return (
-    <details class="precise-panel">
-      <summary>Precise position and rotation</summary>
+    <details class="precise-panel" lang={copy.lang}>
+      <summary>{copy.title}</summary>
       <form
         id="precise-edit"
+        noValidate
         onSubmit={(event) => {
           event.preventDefault();
-          if (!enabled || changed) return;
+          if (!enabled || changed || saveBlocked) return;
+          const index = values.findIndex((value, i) => changes[i] && poseFieldError(value, i, copy.lang));
+          setInvalid(index);
+          if (index !== -1) {
+            setStatus(copy.fields[index] + ': ' + poseFieldError(values[index], index, copy.lang));
+            event.currentTarget.querySelector<HTMLInputElement>('#' + fields[index])?.focus();
+            return;
+          }
           const message = onApply(pose.key, values, changes);
           setStatus(message);
-          if (message === 'Position change sent.') setDirty(false);
+          if (message === copy.sent || message === copy.unchanged) setDirty(false);
+          if (message === copy.unchanged) {
+            setDraft(pose);
+            setChanges([false, false, false]);
+          }
         }}
       >
-        {fields.map(({ id, label, min, max }, index) => (
+        <p id="precise-number-help">{copy.help}</p>
+        {fields.map((id, index) => (
           <div class="precise-field" key={id}>
-            <label htmlFor={id}>{label}</label>
+            <label htmlFor={id}>{copy.fields[index]}</label>
             <input
               id={id}
-              type="number"
-              min={min}
-              max={max}
-              step="any"
+              type="text"
+              inputMode="decimal"
+              aria-invalid={invalid === index}
+              aria-describedby={invalid === index ? 'precise-number-help precise-status' : 'precise-number-help'}
               required
               disabled={!enabled}
               value={values[index]}
@@ -62,15 +77,22 @@ export function PrecisePanel({ pose, enabled, onApply }: Props) {
                 setChanges(edited);
                 setDraft({ key: pose.key, values: next });
                 setDirty(true);
+                setInvalid(-1);
                 setStatus('');
               }}
             />
           </div>
         ))}
-        <button id="apply-pose" type="submit" disabled={!enabled}>
-          Apply position
+        <button
+          id="apply-pose"
+          type="submit"
+          disabled={!enabled || !!saveBlocked}
+          aria-describedby={saveBlocked ? 'precise-save-status' : undefined}
+        >
+          {copy.apply}
         </button>
         <output id="precise-status">{status}</output>
+        <output id="precise-save-status">{saveBlocked}</output>
       </form>
     </details>
   );

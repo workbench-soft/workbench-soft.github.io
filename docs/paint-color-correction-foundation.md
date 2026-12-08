@@ -48,11 +48,42 @@ percentile of the brightest RGB channel, not luminance alone. The gain is
 rounded down to the displayed 0.1 EV step with a 3% linear-light headroom
 reserve. This protects bright colored detail from unnecessary exposure lift;
 it is a sampled heuristic, not a guarantee against all clipping or subsequent
-manual adjustments. Explicitly locked exposure is preserved.
+manual adjustments. Explicitly locked exposure is preserved. In addition, the
+brightest sampled channel below 255 limits positive exposure using the same
+reserve and EV step. This protects rare highlights and remaining color detail
+in partly clipped pixels, even when the weighted percentile misses them. A
+single sampled bright channel can therefore suppress an otherwise useful lift;
+manual exposure remains available. Samples excluded by alpha or the selection
+mask do not constrain this guard. It does not promise clipping-free output from
+all combined controls or unsampled pixels.
+
+Global white balance now requires agreement among near-neutral samples on each
+axis separately: a linear-light cast outside the ±0.008 deadband must have
+at least 75% of the neutral coverage weight in the mean cast's direction.
+Opposing and neutral samples reduce confidence, so mixed lighting and isolated
+casts do not automatically tint the whole target. This uses the existing
+deterministic alpha/mask-weighted sample pass; locked temperature and tint do
+not generate a white-balance rationale. This is a conservative heuristic,
+not a skin-tone classifier or independently validated photographic correction.
+
+The Auto producer and asynchronous reply admission share one explicit basic
+control limit table: exposure ±0.8 EV in tenths, shadows 0–12, highlights
+−18–0, temperature ±14, tint ±12, and vibrance either 0 or 5. The remaining
+unlocked basic values must be neutral. Locked manual controls retain their
+valid original values, even outside these narrower Auto ranges. Locks are
+checked before generating shadow, highlight and vibrance rationale.
+
 The returned proposal contains only ordinary, editable basic parameters and
 machine-readable rationale codes. Recompute from the underlying original, while
 preserving explicitly locked parameters and prior strength. The same renderer
 produces the exact same output from auto-generated or manually entered values.
+
+Auto does not add vibrance when white-balance correction is proposed or at
+least half of the admitted coverage is near-neutral. This conservative
+heuristic avoids amplifying a cast or a neutral-dominated palette. Manual
+vibrance and locked values are unaffected. See the
+[rendered reference regressions](paint-color-correction-reference.md) for
+before/after metrics through the actual renderer.
 
 These heuristics are a foundation, not a validated professional aesthetic result:
 portrait/skin-tone, mixed-light, highlight detail, wide-gamut and GPU quality

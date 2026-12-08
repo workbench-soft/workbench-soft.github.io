@@ -1,11 +1,18 @@
 import { PARTS, WORLD, type Blueprint } from './machine.ts';
+import { isCustomRevisionId } from './machine-custom-revision-id.ts';
 import { isBlueprint } from './machine-blueprint-schema.ts';
 import { copyPart, hasMechanicalSettings } from './machine-part-settings.ts';
 import { missionIssue } from './machine-mission-validation.ts';
-import type { Inventory } from './machine-level-types.ts';
+import { CUSTOM_DRAFT_TICK_LIMIT, customTickLimit } from './machine-custom-time.ts';
+import { customBuildArea, requireCustomBuildPositions, type CustomBuildArea } from './machine-custom-build-area.ts';
+import { customDraftStock, type CustomStock } from './machine-custom-stock.ts';
 import type { Authored } from './machine-puzzle-builder.ts';
 
 export type CustomDraftOptions = {
+  buildArea?: CustomBuildArea;
+  stock?: CustomStock;
+  sourceRevisionId?: string;
+  maxTicks?: number;
   title: string;
   description: string;
   hint: string;
@@ -14,9 +21,15 @@ export type CustomDraftOptions = {
   x: number;
   y: number;
 };
-export type PrivateMissionDraft = Authored & { schemaVersion: 1; visibility: 'private' };
+export type PrivateMissionDraft = Authored & {
+  schemaVersion: 1;
+  visibility: 'private';
+  buildArea?: CustomBuildArea;
+  sourceRevisionId?: string;
+  maxTicks?: number;
+};
 
-function textField(value: string, limit: number, required = true) {
+export function customMissionText(value: string, limit: number, required = true) {
   const text = value.trim();
   const hasControl = Array.from(text).some((character) => {
     const code = character.charCodeAt(0);
@@ -29,6 +42,10 @@ function textField(value: string, limit: number, required = true) {
 // First draft format supports connection-free delivery puzzles.
 // Never mutate a live room or infer a published mission identity.
 export function createCustomDraft(design: Blueprint, options: CustomDraftOptions): PrivateMissionDraft {
+  const maxTicks = customTickLimit(options.maxTicks);
+  const buildArea = customBuildArea(options.buildArea);
+  if (options.sourceRevisionId !== undefined && !isCustomRevisionId(options.sourceRevisionId))
+    throw Error('Invalid source revision attribution.');
   if (!isBlueprint(design) || design.links.length)
     throw Error('Use a valid workshop without connections for this draft format.');
   if (design.parts.some(hasMechanicalSettings)) throw Error('Use default mechanical settings for this mission.');
@@ -42,7 +59,6 @@ export function createCustomDraft(design: Blueprint, options: CustomDraftOptions
     throw Error('Enter a destination within the workshop bounds.');
   const initial = [];
   const solution = [];
-  const inventory: Inventory = {};
   let targetId = '';
   for (const [index, part] of design.parts.entries()) {
     const fixed = locked.has(part.id);
@@ -50,23 +66,25 @@ export function createCustomDraft(design: Blueprint, options: CustomDraftOptions
     const next = { ...copyPart(part), id };
     if (part.id === target.id) targetId = id;
     if (fixed) initial.push(next);
-    else {
-      solution.push(next);
-      inventory[part.kind] = (inventory[part.kind] ?? 0) + 1;
-    }
+    else solution.push(next);
   }
   if (!solution.length) throw Error('Leave at least one part for the player to place.');
+  requireCustomBuildPositions(buildArea, solution);
+  const stock = customDraftStock(solution, initial.length, options.stock);
   const draft: PrivateMissionDraft = {
     schemaVersion: 1,
     visibility: 'private',
+    ...(buildArea ? { buildArea } : {}),
+    ...(maxTicks !== CUSTOM_DRAFT_TICK_LIMIT ? { maxTicks } : {}),
+    ...(options.sourceRevisionId ? { sourceRevisionId: options.sourceRevisionId } : {}),
     level: {
-      title: textField(options.title, 80),
-      description: textField(options.description, 400),
-      hint: textField(options.hint, 200, false),
+      title: customMissionText(options.title, 80),
+      description: customMissionText(options.description, 400),
+      hint: customMissionText(options.hint, 200, false),
       parts: initial,
       goals: [{ id: targetId, kind: 'deliver', x: options.x, y: options.y, maxSpeed: 35 }],
-      inventory,
-      budget: solution.length,
+      inventory: stock.inventory,
+      budget: stock.budget,
     },
     solution,
   };

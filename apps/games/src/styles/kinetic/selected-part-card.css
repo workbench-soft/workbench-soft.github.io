@@ -1,0 +1,57 @@
+.selected-part-card {
+  display: grid;
+  gap: 6px;
+  padding: 8px;
+  margin: 8px 0;
+  border: 1px solid #709b83;
+  background: #20352f;
+  border-radius: 8px;
+}
+.selected-part-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 56px) minmax(0, 1fr);
+  gap: 8px;
+  align-items: center;
+}
+.selected-part-heading svg {
+  display: block;
+  width: 100%;
+  background: #17222f;
+  border-radius: 6px;
+}
+.selected-part-heading p {
+  margin: 0;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.selected-part-heading #selection {
+  color: #e3f7e8;
+  font-size: 14px;
+  min-height: 0;
+}
+.selected-part-card button {
+  min-height: 44px;
+  width: 100%;
+  padding: 6px 8px;
+  white-space: normal;
+}
+.selected-part-card #context-fit {
+  border-color: #83b5a0;
+  color: #c6fbd1;
+  font-weight: 700;
+}
+#part-settings-panel:focus-visible,
+.selected-part-card button:focus-visible {
+  outline: 2px solid #a9f3ba;
+  outline-offset: -2px;
+}
+@media (forced-colors: active) {
+  .selected-part-card,
+  .selected-part-card #context-fit {
+    border-color: ButtonText;
+  }
+  #part-settings-panel:focus-visible,
+  .selected-part-card button:focus-visible {
+    outline-color: Highlight;
+  }
+}

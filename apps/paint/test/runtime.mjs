@@ -5,7 +5,12 @@ import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
 import { Miniflare, convertV4MiniflareOptions, Log, LogLevel } from 'miniflare';
 import { origin, base } from './fixture-bytes.mjs';
-export async function startService({ origin: allowedOrigin = origin, port = 0, enableV3 = false } = {}) {
+export async function startService({
+  origin: allowedOrigin = origin,
+  port = 0,
+  enableV3 = false,
+  enableV3Generations = false,
+} = {}) {
   const directory = await mkdtemp(join(tmpdir(), 'paint-service-'));
   const compiled = await build({
     entryPoints: [fileURLToPath(new URL('../worker/index.ts', import.meta.url))],
@@ -36,6 +41,7 @@ export async function startService({ origin: allowedOrigin = origin, port = 0, e
           PAINT_LOCAL_ORIGINS: allowedOrigin,
           PAINT_RELEASE: 'integration-test',
           ...(enableV3 ? { PAINT_ENABLE_V3: 'true' } : {}),
+          ...(enableV3Generations ? { PAINT_ENABLE_V3_GENERATIONS: 'true' } : {}),
         },
         log: new Log(LogLevel.ERROR),
         logRequests: false,

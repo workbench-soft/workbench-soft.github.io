@@ -10,7 +10,7 @@ import type { VerifiedCredits } from '../src/shared/machine-verified-credit-ledg
 import type { RoomStorage } from './machine-room-storage.ts';
 import type { RoomQueue } from './machine-room-queue.ts';
 
-export type CreditTarget = (profileId: string, credits: VerifiedCredits) => Promise<boolean>;
+export type CreditTarget = (profileId: string, credits: VerifiedCredits) => Promise<boolean | 'erased'>;
 const BATCH = 4;
 const WATCHDOG_MS = 60000;
 const MAX_RETRY_MS = 900000;
@@ -22,7 +22,8 @@ async function scheduleNext(storage: RoomStorage, entries: ProfileDelivery[], no
 }
 
 function settle(entry: ProfileDelivery, sent: ProfileDelivery, ok: boolean, now: number) {
-  if (entry.profileId !== sent.profileId || entry.delivered >= sent.generation) return entry;
+  if (entry.profileId !== sent.profileId || entry.linkId !== sent.linkId || entry.delivered >= sent.generation)
+    return entry;
   if (ok) return { ...entry, delivered: sent.generation, attempts: 0, retryAt: 0 };
   if (entry.generation !== sent.generation) return entry;
   const attempts = Math.min(entry.attempts + 1, 10);
@@ -66,11 +67,14 @@ export async function deliverProfileCredits(
     const entries = await readProfileDeliveries(storage);
     const byActor = new Map(results.map((result) => [result.entry.actor, result]));
     const now = clock();
-    const next = entries.map((entry) => {
+    const next = entries.flatMap((entry) => {
       const result = byActor.get(entry.actor);
-      return result ? settle(entry, result.entry, result.ok, now) : entry;
+      if (!result || entry.profileId !== result.entry.profileId || entry.linkId !== result.entry.linkId) return [entry];
+      if (result.ok === 'erased') return [];
+      return [settle(entry, result.entry, result.ok, now)];
     });
     await scheduleNext(storage, next, now);
-    if (next.some((entry, index) => entry !== entries[index])) await storage.put({ [PROFILE_DELIVERY_KEY]: next });
+    if (next.length !== entries.length || next.some((entry, index) => entry !== entries[index]))
+      await storage.put({ [PROFILE_DELIVERY_KEY]: next });
   });
 }

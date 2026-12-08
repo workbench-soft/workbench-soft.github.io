@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
+import { openPanel } from './kinetic-panel-smoke-support.ts';
+import { until } from './kinetic-smoke-helpers.ts';
 import type { EditEnvelope } from '../src/shared/machine-edit-envelope.ts';
 
 export async function conflictSmoke(page: Page) {
@@ -40,19 +42,23 @@ export async function conflictSmoke(page: Page) {
     await guest.waitForFunction(() => document.getElementById('status')?.textContent === 'Connected');
     await peer.goto(guest.url());
     await peer.waitForFunction(() => document.getElementById('status')?.textContent === 'Connected');
+    await openPanel(guest, 'library');
     await guest.locator('[data-kind="hamster"]').click();
+    await openPanel(guest, 'inspector');
     await guest.locator('#place-center').click();
     await guest.locator('#save-status[data-status="saving"]').waitFor();
-    await guest.waitForTimeout(100);
+    await until(() => !!original && !!release, 'The first edit envelope was intercepted');
     assert.ok(original && release);
     await peer.locator('#reset').click();
-    for (let i = 0; i < 50 && revision <= original.expectedRev; i++) await guest.waitForTimeout(50);
+    const expectedRev = original.expectedRev;
+    await until(() => revision > expectedRev, 'The competing reset was published');
     assert.ok(revision > original.expectedRev);
     release();
     await guest.locator('#save-status[data-status="conflict"]').waitFor();
     await guest.reload();
     await guest.waitForFunction(() => document.getElementById('status')?.textContent === 'Connected');
-    await guest.getByText('Saved rejected edits', { exact: true }).click();
+    await openPanel(guest, 'inspector');
+    await guest.locator('#rejected-edits-panel').getByText('Saved rejected edits', { exact: true }).click();
     await guest.getByRole('button', { name: 'Load saved edits' }).click();
     await guest.getByLabel('Choose saved edit').selectOption(original.commandId);
     guest.once('dialog', (dialog) => void dialog.accept());

@@ -10,8 +10,10 @@ function available(node: HTMLElement | null): node is HTMLElement {
   );
 }
 
-export function restoreReplayFocus(previous: HTMLElement | null, fallback: () => void) {
-  const target = [previous, document.getElementById('replay-open')].find(available);
+export function restoreReplayFocus(previous: HTMLElement | null, fallback: () => void, launcherId?: string) {
+  // Touch activation and asynchronous launcher updates need not preserve document.activeElement.
+  const launcher = launcherId ? document.getElementById(launcherId) : previous;
+  const target = [launcher, document.getElementById('replay-open')].find(available);
   if (!target) return fallback();
   // Native dialog restoration can already have focused the launcher without scrolling its panel.
   target.focus({ preventScroll: true });

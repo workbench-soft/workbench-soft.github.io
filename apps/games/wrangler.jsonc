@@ -12,8 +12,19 @@
     // Room links, sockets and requested final hints run the Worker before static assets.
     "run_worker_first": ["/", "/games/ws/*", "/games/r/*", "/api/kinetic/campaign-hint", "/games/profile/kinetic/*"],
   },
-  // Keep experimental authentication private until abuse and delivery gates pass.
-  "vars": { "PROFILE_API_ENABLED": "0" },
+  // Local development and general browser tests do not have the production admission secret.
+  // The guarded deploy script applies the reviewed production profile flags.
+  "vars": {
+    "PROFILE_API_ENABLED": "0",
+    "PROFILE_ERASURE_ENABLED": "0",
+    "CUSTOM_PUBLICATION_ENABLED": "0",
+    "COMMUNITY_API_ENABLED": "0",
+  },
+  // Approximate ingress limits per Cloudflare location; the durable creation cap is separate.
+  "ratelimits": [
+    { "name": "PROFILE_SOURCE_LIMIT", "namespace_id": "816207431", "simple": { "limit": 120, "period": 60 } },
+    { "name": "PROFILE_LOCATION_LIMIT", "namespace_id": "816207432", "simple": { "limit": 600, "period": 60 } },
+  ],
   "durable_objects": {
     "bindings": [
       { "name": "ROOMS", "class_name": "RoomObject" },

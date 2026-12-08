@@ -1,20 +1,10 @@
 import { describe, expect, it, vi } from 'vitest';
-import { bindNativeUpscaleActions, dispatchUpscaleAction } from '../../../public/paint/modules/upscale-actions.js';
+import { bindNativeUpscaleActions, dispatchUpscaleAction } from '../engine/upscale-actions.js';
+import { mockUpscaleActions } from './upscale-action-test-fixture';
 
 describe('Paint upscale action routing', () => {
   it('routes every fixed action exactly once and ignores unrelated or duplicate events', () => {
-    const actions = {
-      setOption: vi.fn(),
-      downloadAll: vi.fn(),
-      cancelDownload: vi.fn(),
-      persist: vi.fn(),
-      deleteRuntime: vi.fn(),
-      close: vi.fn(),
-      compare: vi.fn(),
-      save: vi.fn(),
-      use: vi.fn(),
-      start: vi.fn(),
-    };
+    const actions = mockUpscaleActions();
     for (const [id, key] of [
       ['modelDownloadAll', 'downloadAll'],
       ['modelDownloadCancel', 'cancelDownload'],
@@ -52,7 +42,7 @@ describe('Paint upscale action routing', () => {
   it('prevents native submission and delegates to the shared start action', () => {
     const form = new EventTarget();
     const start = vi.fn();
-    const release = bindNativeUpscaleActions(form, { start });
+    const release = bindNativeUpscaleActions(form, { ...mockUpscaleActions(), start });
     const event = new Event('submit', { cancelable: true });
     form.dispatchEvent(event);
     expect(event.defaultPrevented).toBe(true);

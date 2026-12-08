@@ -3,6 +3,15 @@ import type { Page } from 'playwright';
 
 export async function nativeTabTo(page: Page, selector: string, backwards = false) {
   const target = page.locator(selector);
+  await target.waitFor({ state: 'attached' });
+  const group = await target.evaluate((node) => {
+    const owner = node.closest<HTMLDetailsElement>('.inspector-group');
+    return owner && !owner.open && node !== owner.querySelector(':scope > summary') ? owner.id : '';
+  });
+  if (group) {
+    await nativeTabTo(page, '#' + group + ' > summary', backwards);
+    await page.keyboard.press('Enter');
+  }
   await target.waitFor({ state: 'visible' });
   assert.equal(await target.isDisabled(), false, 'Keyboard target is enabled: ' + selector);
   for (let step = 0; step < 240; step++) {

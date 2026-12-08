@@ -16,8 +16,8 @@ export class RoomProgress extends RoomCampaign {
     this.participation = participation.readParticipation(saved, record);
   }
 
-  async prepare(storage: RoomStorage, before: RoomRecord, next: RoomRecord, actor?: string) {
-    const roster = participation.nextParticipation(this.participation, before, next, actor);
+  async prepare(storage: RoomStorage, before: RoomRecord, next: RoomRecord, actor?: string, replaceMission = false) {
+    const roster = participation.nextParticipation(this.participation, before, next, actor, replaceMission);
     const campaign = next.won ? await this.next(next.level) : undefined;
     const credits = next.won ? await creditWrites(storage, next.level, roster.actors) : {};
     const deliveries = await profileCreditWrites(storage, credits);

@@ -1,19 +1,9 @@
-/** @param {number} zoom */
+// Generated from src/paint/engine/ruler-renderer.ts. Do not edit directly.
 function stepFor(zoom) {
   const raw = 70 / zoom;
   const base = 10 ** Math.floor(Math.log10(raw));
   return Math.max(1, base * ([1, 2, 5, 10].find((n) => n * base >= raw) || 10));
 }
-
-/**
- * @param {HTMLCanvasElement} canvas
- * @param {number} length
- * @param {number} origin
- * @param {number} zoom
- * @param {number} size
- * @param {boolean} vertical
- * @param {number} dpr
- */
 function drawRuler(canvas, length, origin, zoom, size, vertical, dpr) {
   const width = vertical ? 24 : length;
   const height = vertical ? length : 24;
@@ -58,18 +48,11 @@ function drawRuler(canvas, length, origin, zoom, size, vertical, dpr) {
   }
   return true;
 }
-
-/**
- * @param {HTMLCanvasElement} canvas
- * @param {boolean} vertical
- */
 export function createRulerRenderer(canvas, vertical) {
-  /** @type {number[]} */
   let previous = [];
   canvas.addEventListener?.('contextrestored', () => {
     previous = [];
   });
-  /** @type {(length: number, origin: number, zoom: number, size: number, dpr: number) => void} */
   const render = (length, origin, zoom, size, dpr) => {
     const next = [length, origin, zoom, size, dpr];
     if (!next.every(Number.isFinite) || length < 0 || zoom <= 0 || size < 0 || dpr <= 0) return;

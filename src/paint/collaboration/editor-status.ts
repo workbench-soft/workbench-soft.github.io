@@ -44,6 +44,10 @@ function statusRecord(target: EventTarget): Record {
     },
     leave: () => commands?.leave(),
     exportProject: () => commands?.exportProject(),
+    async discardRejected() {
+      if (!commands?.discardRejected) throw new Error('No rejected recovery copy is open.');
+      await commands.discardRejected();
+    },
   };
   const record: Record = {
     port,

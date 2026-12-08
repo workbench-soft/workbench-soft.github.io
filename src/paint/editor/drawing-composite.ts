@@ -39,8 +39,8 @@ export function freehandStroke(a: Point, b: Point, g: DrawingGesture, pressure =
 
 export function initializeDrawingComposite() {
   drawing.compositeStroke = createStrokeCompositor(makeCanvas, surfaces.layer, surfaces.mask);
-  drawing.publishRasterCommit = publishRasterCommits(document, (error: Error) =>
-    say('Raster commit could not be delivered: ' + error.message),
+  drawing.publishRasterCommit = publishRasterCommits(document, (error) =>
+    say('Raster commit could not be delivered: ' + (error as Error).message),
   );
   ({ cloneDab: drawing.cloneDab, cloneLine: drawing.cloneLine } = createCloneStamp(
     surfaces.dab,

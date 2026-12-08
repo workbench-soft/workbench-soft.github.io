@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { applyRasterPatch } from '../../public/paint/modules/collaboration-raster.js';
-import { createRegionPatch } from '../../public/paint/modules/collaboration-region.js';
+import { applyRasterPatch } from './engine/collaboration-raster';
+import { createRegionPatch } from './engine/collaboration-region';
 
 describe('Paint collaborative dirty regions', () => {
   it('maps cropped pixels to the correct full-layer positions without touching the gaps', () => {

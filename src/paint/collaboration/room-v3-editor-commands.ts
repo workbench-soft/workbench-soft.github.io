@@ -1,0 +1,67 @@
+import type { SharedEditorCommands, SharedRole } from './editor-port';
+import type { RoomV3Session } from './room-v3-session';
+import { sharedRasterTools } from './tool-access';
+import { createV3RasterEditorCommands } from './room-v3-editor-raster';
+
+const localTools = new Set(['hand', 'eyedropper', 'rectSelect', 'ellipseSelect', 'lasso', 'wand']);
+
+export function createV3EditorCommands(options: {
+  session: () => RoomV3Session;
+  role: () => SharedRole;
+  epoch: number;
+  busy: () => boolean;
+  failed: (error: unknown) => void;
+  rasterTarget?: (layerId: string, revision: number) => boolean;
+}): SharedEditorCommands {
+  function capture() {
+    const status = options.session().status();
+    if (
+      options.role() === 'viewer' ||
+      status.phase !== 'ready' ||
+      status.busy ||
+      status.pending ||
+      status.revision === null ||
+      options.busy()
+    )
+      return null;
+    return { epoch: options.epoch, revision: status.revision };
+  }
+  const raster = options.rasterTarget ? createV3RasterEditorCommands(options, options.rasterTarget) : undefined;
+  const move = (direction: 'undo' | 'redo') => {
+    if (!capture()) return;
+    const session = options.session();
+    if (direction === 'undo' ? !session.status().canUndo : !session.status().canRedo) return;
+    void session[direction]().catch(options.failed);
+  };
+  return {
+    access(tool) {
+      if (tool === 'hand' || tool === 'eyedropper') return { allowed: true, reason: null };
+      const status = options.session().status();
+      if (status.rejected && sharedRasterTools.has(tool))
+        return { allowed: false, reason: 'Export or discard the rejected change from Saved shared projects first.' };
+      if (raster && sharedRasterTools.has(tool) && options.role() !== 'viewer' && status.phase === 'ready')
+        return { allowed: true, reason: null };
+      if (localTools.has(tool) && options.role() !== 'viewer' && status.phase === 'ready' && !status.busy)
+        return { allowed: true, reason: null };
+      return {
+        allowed: false,
+        reason: 'This tool is unavailable in the current shared room or connection state.',
+      };
+    },
+    canUndo: () => !!capture() && options.session().status().canUndo,
+    canRedo: () => !!capture() && options.session().status().canRedo,
+    undo: () => move('undo'),
+    redo: () => move('redo'),
+    flush: () => {},
+    ...(raster ? { raster } : {}),
+    correction: {
+      capture,
+      edit(input) {
+        const current = capture();
+        if (!current || current.epoch !== input.epoch || current.revision !== input.revision)
+          return Promise.reject(new Error('Shared correction target changed.'));
+        return options.session().edit(input);
+      },
+    },
+  };
+}

@@ -17,6 +17,7 @@ import { draftId, lastDraft, resumeLocalRoute } from './local-route.ts';
 import { startLocalEditor } from './local-editor.ts';
 import { setupOffline } from './offline-client.ts';
 import { bindTutorial } from './tutorial-bootstrap.ts';
+import { consumeTutorialWelcome } from './tutorial-replay.ts';
 import { bindStarterHint } from './starter-hint.ts';
 
 export function start() {
@@ -25,8 +26,7 @@ export function start() {
   if (!context) return;
   const firstVisit =
     !['room', 'draft', 'new'].some((key) => new URL(location.href).searchParams.has(key)) &&
-    !readLastRoom() &&
-    !lastDraft();
+    (consumeTutorialWelcome() || (!readLastRoom() && !lastDraft()));
   const url = resumeLocalRoute(new URL(location.href));
   const local = url.searchParams.has('draft');
   const id = draftId(url);

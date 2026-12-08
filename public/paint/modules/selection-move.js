@@ -3,9 +3,7 @@ import { solveInpaint } from './inpaint-solve.js';
 import { fillHarmonic } from './inpaint-harmonic.js';
 import { uniformRepair } from './inpaint-uniform.js';
 import { blendMaskedPixel } from './pixel-blending.js';
-
 const smooth = { uniformRepair, fillHarmonic };
-
 export function repairRegion(source, mask, bounds, makeCanvas, origin = { x: 0, y: 0 }) {
   const pad = 16;
   const x = Math.max(0, bounds.x - pad);
@@ -40,7 +38,6 @@ export function repairRegion(source, mask, bounds, makeCanvas, origin = { x: 0, 
   pc.drawImage(scratch, x - bounds.x, y - bounds.y, w, h);
   return pc.getImageData(0, 0, bounds.w, bounds.h);
 }
-
 export function separateObjectPixels(original, coverage, repaired, refine = false) {
   const object = new Uint8ClampedArray(original.length);
   const background = new Uint8ClampedArray(original);
@@ -70,7 +67,6 @@ export function separateObjectPixels(original, coverage, repaired, refine = fals
   }
   return { object, background, count };
 }
-
 export function extractManualObject(source, mask, bounds, makeCanvas, cut) {
   const { x, y, w, h } = bounds;
   const pixels = source.getContext('2d').getImageData(x, y, w, h);

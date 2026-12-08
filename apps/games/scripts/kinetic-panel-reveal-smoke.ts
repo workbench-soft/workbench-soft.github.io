@@ -6,7 +6,7 @@ import { closePanels, openPanel, panelExpanded } from './kinetic-panel-smoke-sup
 export async function panelRevealSmoke(page: Page) {
   console.log('Panels: campaign saved-blueprints and private-room share reveal the inspector');
   await page.setViewportSize({ width: 390, height: 844 });
-  await openPanel(page, 'inspector');
+  await openPanel(page, 'inspector', false);
   const project = page.locator('#inspector-project');
   if ((await project.getAttribute('open')) !== null) await project.locator('> summary').click();
   assert.equal(await project.getAttribute('open'), null);
@@ -22,13 +22,14 @@ export async function panelRevealSmoke(page: Page) {
   assert.equal(await backups.getAttribute('open'), '');
   assert.equal(await backups.locator('summary').evaluate((node) => node === document.activeElement), true);
   await closePanels(page);
-  await openPanel(page, 'inspector');
+  await openPanel(page, 'inspector', false);
+  if ((await project.getAttribute('open')) === null) await project.locator('> summary').click();
   await page.getByRole('button', { name: 'New private workshop' }).click();
   await page.waitForURL((url) => url.searchParams.get('room')?.startsWith('p-') === true);
   await connected(page);
   await panelExpanded(page, 'inspector', false);
-  await openPanel(page, 'inspector');
-  await project.locator('> summary').click();
+  await openPanel(page, 'inspector', false);
+  if ((await project.getAttribute('open')) !== null) await project.locator('> summary').click();
   assert.equal(await project.getAttribute('open'), null);
   await closePanels(page);
   await page.getByRole('button', { name: 'Manage invitations' }).click();

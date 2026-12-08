@@ -20,6 +20,7 @@ export async function joinSharedRoom({
   onRecord?: (record: StoredRoom) => Promise<void>;
 }) {
   const parsed = parseRoomInvitation(invitation);
+  if (parsed.documentVersion === 3) throw new SharedRoomFailure('invitation');
   if (!sharedRoomIdentity(identity)) throw new SharedRoomFailure('operation');
   let records: StoredRoom[];
   try {

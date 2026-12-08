@@ -1,3 +1,4 @@
+// Generated from src/paint/engine/recovery-view.ts. Do not edit directly.
 export function createRecoveryView(checkbox, button, onEnabled, onReset) {
   let state = { enabled: true, canReset: false };
   const listeners = new Set();

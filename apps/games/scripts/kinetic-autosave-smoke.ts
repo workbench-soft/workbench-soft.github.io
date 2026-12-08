@@ -1,3 +1,4 @@
+import { openPanel } from './kinetic-panel-smoke-support.ts';
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
 
@@ -11,15 +12,19 @@ export async function autosaveSmoke(page: Page) {
     await workshop.goto(url.href);
     await workshop.waitForFunction(() => document.getElementById('status')?.textContent === 'Connected');
     const panel = workshop.locator('#autosave-recovery-panel');
+    await openPanel(workshop, 'inspector');
     await panel.locator('summary').click();
     await panel.getByText('Local recovery copy saved.').waitFor();
+    await openPanel(workshop, 'library');
     await workshop.locator('[data-kind="hamster"]').click();
+    await openPanel(workshop, 'inspector');
     await workshop.locator('#place-center').click();
     await workshop.waitForFunction(() => document.getElementById('count')?.textContent === '1 / 1');
     await panel.getByText(/Revision \d+ · \d+ parts/).waitFor();
     const room = workshop.url();
     await workshop.reload();
     await workshop.waitForFunction(() => document.getElementById('status')?.textContent === 'Connected');
+    await openPanel(workshop, 'inspector');
     await panel.locator('summary').click();
     await panel.getByText('Local recovery copy saved.').waitFor();
     await panel.getByRole('button', { name: 'Keep as named backup' }).click();

@@ -1,4 +1,4 @@
-import type { Key } from '../i18n.ts';
+import type { OwnKey } from './levels.ts';
 
 export default {
   appName: 'Workbench Games',
@@ -149,4 +149,4 @@ export default {
   sys_host: '{name} ist jetzt Gastgeber',
   sys_skipped: '{name} setzt aus',
   sys_needMore: 'Dieses Spiel braucht {word} Spieler oder mehr',
-} satisfies Record<Key, string>;
+} satisfies Record<OwnKey, string>;

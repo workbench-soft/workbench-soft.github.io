@@ -3,6 +3,14 @@ import { decodeProfileAccess, PROFILE_ACCESS_KEY } from './machine-profile-acces
 import type { ProfileSessions } from './machine-profile-sessions.ts';
 import type { ProfileProgress } from './machine-profile-progress.ts';
 import type { RoomStorage } from './machine-room-storage.ts';
+import { PROFILE_ERASURE_KEY } from './machine-profile-erasure-marker.ts';
+
+import { readPrivateBody } from './machine-private-body.ts';
+import {
+  PROFILE_REGISTER_ROOM_PATH,
+  registerProfileRoom,
+  validProfileRoomName,
+} from './machine-profile-room-registry.ts';
 
 export const PROFILE_INTERNAL_ORIGIN = 'https://kinetic-profile.internal';
 
@@ -19,8 +27,23 @@ export async function internalProfileResponse(
     const token = request.headers.get('Authorization')?.replace(/^Bearer /, '');
     return new Response(null, { status: (await sessions.authenticate(token)) ? 204 : 403 });
   }
+  if (url.pathname === PROFILE_REGISTER_ROOM_PATH) {
+    const token = request.headers.get('Authorization')?.replace(/^Bearer /, '');
+    if (!(await sessions.authenticate(token))) return new Response(null, { status: 403 });
+    const body = await readPrivateBody(request);
+    if (!validProfileRoomName(body.roomName) || Object.keys(body).length !== 1)
+      return new Response(null, { status: 400 });
+    try {
+      const result = await registerProfileRoom(storage, body.roomName);
+      return new Response(null, { status: result === 'full' ? 429 : 204 });
+    } catch {
+      return new Response(null, { status: 503 });
+    }
+  }
   if (url.pathname !== '/credit') return new Response(null, { status: 404 });
-  const access = decodeProfileAccess((await storage.get([PROFILE_ACCESS_KEY])).get(PROFILE_ACCESS_KEY));
+  const entries = await storage.get([PROFILE_ACCESS_KEY, PROFILE_ERASURE_KEY]);
+  if (entries.has(PROFILE_ERASURE_KEY)) return new Response(null, { status: 410 });
+  const access = decodeProfileAccess(entries.get(PROFILE_ACCESS_KEY));
   if (!access) return new Response(null, { status: 404 });
   // A durable explicit room link may receive already earned credit even when
   // every device is offline. Only authenticated internal room code can call it.

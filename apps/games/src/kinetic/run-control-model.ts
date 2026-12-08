@@ -4,9 +4,10 @@ import type { RunClientState } from './run-control-state.ts';
 
 type State = Pick<EditorState, 'connected' | 'member' | 'localSend' | 'phase'>;
 export function runControlModel(s: State, run: RunClientState, saved?: SaveStatus, issue?: string) {
+  const readOnly = !s.localSend && (!s.member || s.member.role === 'viewer');
   const reason = !s.connected
     ? 'Reconnect before controlling the simulation.'
-    : !s.localSend && (!s.member || s.member.role === 'viewer')
+    : readOnly
       ? 'An editor role is required to control the simulation.'
       : run.status === 'error'
         ? (run.message ?? 'Reload to recover simulation storage.')
@@ -38,7 +39,7 @@ export function runControlModel(s: State, run: RunClientState, saved?: SaveStatu
     value: run.view?.speed ?? 1,
     tick: run.view?.tick ?? 0,
     elapsedMs: run.view?.elapsedMs ?? 0,
-    pending: ['loading', 'saving', 'pending'].includes(run.status),
+    pending: s.connected && !readOnly && ['loading', 'saving', 'pending'].includes(run.status),
     message: run.message,
   };
 }

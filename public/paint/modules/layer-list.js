@@ -1,13 +1,12 @@
+// Generated from src/paint/engine/layer-list.ts. Do not edit directly.
 function button(label, action) {
   return Object.assign(document.createElement('button'), { type: 'button', textContent: label, onclick: action });
 }
-
 function describe(node, label, pressed) {
   node.title = label;
   node.setAttribute('aria-label', label);
   node.setAttribute('aria-pressed', String(pressed));
 }
-
 export function createLayerList(list, actions) {
   const rows = new Map();
   let dragged = null;

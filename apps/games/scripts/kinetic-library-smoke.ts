@@ -1,7 +1,15 @@
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
+import { openPanel } from './kinetic-panel-smoke-support.ts';
+
+async function showFilters(page: Page) {
+  await openPanel(page, 'library');
+  if ((await page.locator('#library-options').getAttribute('open')) === null)
+    await page.locator('#library-options > summary').click();
+}
 
 export async function librarySmoke(page: Page) {
+  await showFilters(page);
   const search = page.getByRole('searchbox', { name: 'Find parts' });
   const hamster = page.locator('[data-kind="hamster"]');
   await search.fill('no-such-part');
@@ -19,6 +27,8 @@ export async function librarySmoke(page: Page) {
   await search.fill('');
   const favorite = page.getByRole('button', { name: 'Favorite Hamster wheel' });
   const collection = page.getByRole('combobox', { name: 'Part collection' });
+  const about = page.getByLabel('About Hamster wheel', { exact: true });
+  await about.click();
   await favorite.click();
   assert.equal(await favorite.getAttribute('aria-pressed'), 'true');
   await collection.selectOption('favorites');
@@ -29,9 +39,12 @@ export async function librarySmoke(page: Page) {
   await page.locator('#grid-snap').selectOption('24');
   await page.reload();
   await page.waitForFunction(() => document.getElementById('status')?.textContent === 'Connected');
+  await openPanel(page, 'inspector');
+  await showFilters(page);
   assert.equal(await page.locator('#grid-snap').inputValue(), '24');
   await collection.selectOption('favorites');
   await hamster.waitFor({ state: 'visible' });
+  await about.click();
   assert.equal(await favorite.getAttribute('aria-pressed'), 'true');
   await favorite.click();
   await hamster.waitFor({ state: 'hidden' });

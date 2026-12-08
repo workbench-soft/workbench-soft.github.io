@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
 import { connected } from './kinetic-smoke-helpers.ts';
-import { openPanel } from './kinetic-panel-smoke-support.ts';
+import { openPanel, visibleControl } from './kinetic-panel-smoke-support.ts';
 import { libraryMissionSmoke, libraryUnavailableTouch } from './kinetic-library-mission-smoke.ts';
 import { libraryStateSmoke } from './kinetic-library-state-smoke.ts';
 import { libraryLayoutSmoke } from './kinetic-library-layout-smoke.ts';
@@ -25,6 +25,14 @@ export async function libraryDiscoverySmoke(source: Page) {
     await a.locator('#save-status[data-status="saved"]').waitFor({ state: 'attached' });
     await b.goto(a.url());
     await connected(b);
+    await openPanel(b, 'library');
+    assert.equal(await b.locator('#parts-search').isVisible(), false);
+    assert.equal(await b.locator('#library-results').getAttribute('class'), 'library-results-quiet');
+    const firstPart = b.locator('.mission-parts .part:visible:not(:disabled)').first();
+    await visibleControl(b, firstPart);
+    assert.equal(await firstPart.locator('svg').isVisible(), true);
+    await libraryShot(b, 'mission-parts-first-mobile');
+    await b.locator('#close-library').click();
     await libraryMissionSmoke(a);
     const inventory = await libraryInventoryProfile(a, 'hamster');
     await b.waitForFunction(
@@ -33,6 +41,8 @@ export async function libraryDiscoverySmoke(source: Page) {
     for (const page of [a, b]) {
       await openPanel(page, 'library');
       assert.equal(await page.locator('[data-kind="hamster"]').isDisabled(), true);
+      if ((await page.locator('#library-options').getAttribute('open')) === null)
+        await page.locator('#library-options > summary').click();
       await page.getByRole('checkbox', { name: 'Available only', exact: true }).check();
       await page.locator('[data-kind="hamster"]').waitFor({ state: 'hidden' });
       await page.getByRole('checkbox', { name: 'Available only', exact: true }).uncheck();

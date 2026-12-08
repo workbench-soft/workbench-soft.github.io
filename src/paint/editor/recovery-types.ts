@@ -10,7 +10,7 @@ export type RecoveryRecord = {
   undo?: unknown[];
   redo?: unknown[];
 };
-interface RecoverySchema extends DBSchema {
+export interface RecoverySchema extends DBSchema {
   drafts: { key: string; value: RecoveryRecord; indexes: { updated: number } };
 }
 export type RecoveryDatabase = IDBPDatabase<RecoverySchema>;

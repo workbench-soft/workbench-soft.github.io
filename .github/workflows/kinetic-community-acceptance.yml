@@ -1,0 +1,78 @@
+name: Kinetic community acceptance
+
+# Community remains disabled in production. This workflow uses only disposable loopback storage.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'apps/games/worker/machine-community*.ts'
+      - 'apps/games/worker/machine-profile*.ts'
+      - 'apps/games/worker/machine-custom*.ts'
+      - 'apps/games/worker/index.ts'
+      - 'apps/games/src/shared/machine-community*.ts'
+      - 'apps/games/src/shared/machine-custom*.ts'
+      - 'apps/games/src/components/kinetic/Community*.tsx'
+      - 'apps/games/src/components/kinetic/use-community-*.ts'
+      - 'apps/games/src/kinetic/community*.ts'
+      - 'apps/games/scripts/kinetic-community-acceptance*'
+      - 'apps/games/scripts/kinetic-custom-acceptance*.ts'
+      - 'apps/games/scripts/kinetic-smoke-accessibility.ts'
+      - 'apps/games/scripts/kinetic-tutorial-dismiss.ts'
+      - 'apps/games/src/styles/kinetic/**'
+      - 'apps/games/scripts/kinetic-profile-acceptance-http.ts'
+      - 'apps/games/wrangler.jsonc'
+      - '.github/workflows/kinetic-community-acceptance.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kinetic-community-acceptance
+  cancel-in-progress: false
+
+jobs:
+  format:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78
+      - run: mise x -- pnpm install --frozen-lockfile
+      - name: Check acceptance formatting
+        run: |
+          files=(apps/games/scripts/kinetic-community-acceptance*.ts)
+          if ! mise x -- pnpm exec oxfmt --check "${files[@]}"; then
+            mise x -- pnpm exec oxfmt "${files[@]}"
+            git diff -- "${files[@]}"
+            exit 1
+          fi
+          mise x -- shellcheck apps/games/scripts/kinetic-community-acceptance.sh
+  isolated:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: apps/games
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78
+        with:
+          working-directory: apps/games
+      - run: mise x -- pnpm install --frozen-lockfile
+      - name: Check Games lint and strict types
+        run: mise x -- pnpm lint && mise x -- pnpm typecheck
+      - name: Run community and erasure regressions
+        run: mise x -- pnpm exec vitest run machine-community machine-profile-community-erasure community-client community-filters community-owner-client community-moderation-client CommunityMissionBrowser CommunityModerationPanel CommunityPublicationControls
+      - run: mise run build
+      - name: Exercise real community moderation and alarm-driven owner erasure
+        run: bash scripts/kinetic-community-acceptance.sh
+      - run: mise x -- pnpm exec playwright install --with-deps chromium
+      - name: Verify mobile community consent, moderation, play and reporting
+        run: bash scripts/kinetic-community-acceptance.sh browser

@@ -4,7 +4,10 @@ import { isRunSpeed, type RunSpeed } from './machine-run-control-command.ts';
 export const TICK_DEMAND = 4_000_000;
 export const MAX_STEPS_PER_FRAME = 8;
 export const OVERLOAD_PENDING_TICKS = 60;
-export const OVERLOAD_CALLBACKS = 15;
+// Whole milliseconds keep server, browser and fake-clock scheduling identical.
+export const RUN_CALLBACK_MS = 33;
+export const RUN_FRAME_CALLBACKS = 2;
+export const OVERLOAD_CALLBACKS = 30;
 export type RunTiming = { speed: RunSpeed; elapsedUs: number; demandUnits: number };
 
 export function validRunTiming(value: unknown, tick: number): value is RunTiming {

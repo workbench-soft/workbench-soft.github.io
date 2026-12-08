@@ -18,7 +18,7 @@
   display: grid;
   gap: 5px;
 }
-.library-options[open] > summary:not([hidden]) + .library-options-body {
+.library-options[open] > summary:not([hidden]) ~ .library-options-body {
   padding-top: 8px;
 }
 .library-options .repeat-placement {

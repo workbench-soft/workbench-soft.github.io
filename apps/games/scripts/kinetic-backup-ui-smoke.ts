@@ -1,3 +1,4 @@
+import { openPanel } from './kinetic-panel-smoke-support.ts';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import type { Page } from 'playwright';
@@ -18,6 +19,7 @@ export async function backupUiSmoke(page: Page) {
     const original = workshop.url();
     const count = await workshop.locator('#count').textContent();
     const panel = workshop.locator('#blueprint-backups-panel');
+    await openPanel(workshop, 'inspector');
     await panel.locator('summary').click();
     await panel.getByLabel('Backup name').fill('Recovery fixture');
     await panel.getByRole('button', { name: 'Save blueprint' }).click();

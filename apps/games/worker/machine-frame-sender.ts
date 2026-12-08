@@ -6,7 +6,7 @@ import type { MachineSoundFrame } from '../src/shared/machine-sound-types.ts';
 import { deltaFramePoses } from './machine-frame.ts';
 
 export const FRAME_PAYLOAD_BUDGET = 60 * 1024;
-// setInterval rounds the 15 Hz simulation interval down to whole milliseconds.
+// Budget audio against the baseline 15 Hz publication cadence, not physics callbacks.
 type Outcome = { won: boolean; progress: number[]; signals: string[]; impact?: number; audio?: MachineSoundFrame };
 export type FrameIdentity = { runId?: string; tick: number; controlRev: number; elapsedMs: number };
 

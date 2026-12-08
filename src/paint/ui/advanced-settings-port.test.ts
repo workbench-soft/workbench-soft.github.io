@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { advancedSettingIds, bindAdvancedSettings } from '../../../public/paint/modules/advanced-settings-port.js';
+import { advancedSettingIds, bindAdvancedSettings } from '../engine/advanced-settings-port.js';
 
 describe('Paint advanced settings bridge', () => {
   it('preserves native change effects and notifies only changed values', () => {

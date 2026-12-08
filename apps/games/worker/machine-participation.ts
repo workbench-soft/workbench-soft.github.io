@@ -34,7 +34,14 @@ export function joined(p: Participation, actor?: string): Participation {
   return { ...p, actors: [...p.actors, actor] };
 }
 
-export function nextParticipation(p: Participation, before: RoomRecord, next: RoomRecord, actor?: string) {
-  const base = before.level !== next.level || before.won ? emptyParticipation(next) : { ...p, rev: next.rev };
+export function nextParticipation(
+  p: Participation,
+  before: RoomRecord,
+  next: RoomRecord,
+  actor?: string,
+  replaceMission = false,
+) {
+  const base =
+    replaceMission || before.level !== next.level || before.won ? emptyParticipation(next) : { ...p, rev: next.rev };
   return joined(base, actor);
 }

@@ -6,6 +6,49 @@
 evidence и незакрытыми критериями. Статусы PARTIAL, OPEN, VERIFIED;
 VERIFIED относится только к указанному vertical slice.
 
+## W01 / E04, W07 / U04 — timing и recovery (2026-12-07 UTC)
+
+- [#1164](https://github.com/workbench-soft/workbench-soft.github.io/pull/1164):
+  first paused snapshot у viewer больше не скрывается индикатором SAVING.
+  Права viewer на Run/Pause/Reset/Step/speed не расширены.
+- [#1170](https://github.com/workbench-soft/workbench-soft.github.io/pull/1170),
+  [#1177](https://github.com/workbench-soft/workbench-soft.github.io/pull/1177):
+  общий physics callback 33 ms, максимум 8 fixed ticks за callback, публикация
+  примерно 15 Hz, sustained overload 30 callbacks. Локальный и серверный
+  режимы используют одинаковый fixed timestep; cap parity и восстановление
+  сохраняют точные tick, timing, live state и checkpoint.
+
+Evidence для main SHA `488b46026fbf10752606e1c0533844f050a6f3b5`:
+
+- [Games 47825103235, check (games) 146649491645](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47825103235/job/146649491645):
+  670 test files, 3583 tests passed, lint 0 errors. Edge check и deploy прошли.
+  Весь workflow не green: отдельный site-lint завершился ошибкой форматирования.
+- [W04 browser engines 47825103210](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47825103210):
+  Firefox и WebKit success.
+- [Browser quality 47825103120, job 146649325116](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47825103120/job/146649325116):
+  `kinetic-run-controls` passed. Измерения (speed, elapsedMs, ticks):
+  (0.25, 963, 14), (0.5, 960, 28), (1, 964, 57), (2, 958, 115),
+  (0.5, 960, 28). При 2× ожидается 114.96 ticks; исходный допуск сохранён.
+  Recovery suite passed: lost ACK, immutable reload replay, stale control/run,
+  winning replay, local IndexedDB failure. Transport recovery passed.
+  Полный browser workflow failed позже на скрытом idle placement status;
+  [#1184](https://github.com/workbench-soft/workbench-soft.github.io/pull/1184)
+  обновляет browser acceptance компактного инспектора, повторный полный
+  результат ещё не подтверждён.
+- [Games deploy 146650610104](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47825103235/job/146650610104):
+  Cloudflare version `6b5fb4be-c564-4194-9dd1-d25daae4f4ec`.
+  Live release smoke на games.workbench-soft.com подтвердил точный SHA,
+  HTTP, assets, два WebSocket, resume, recovery с 2/4/12 подключениями.
+  Это production smoke, не независимый стресс-тест реальных устройств.
+- [Pages 47825103134](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47825103134):
+  build success, checks failed, deploy skipped. Не считать Pages релизом.
+
+W01, W04, W07 остаются PARTIAL. Не закрыты sustained capacity/CPU budget
+в production, весь browser quality, independent real-device acceptance
+и остальные критерии соответствующих пакетов. Дальнейший release gate
+repair: #1183, #1184, #1191 (merged; результаты их CI не заменять
+доказательствами от #1177).
+
 ## Подтверждённые изменения
 
 | PR   | Задачи  | Проверенный результат                                                           |
@@ -1746,3 +1789,176 @@ User behavior: [campaign guide](../../apps/games/docs/kinetic-campaign.md).
 The parent W09/W10/W14 and PRG-S03/S04/S07 requirements remain open, including
 account/profile credit delivery, secure cross-device identity, fault injection
 and full 2/4/12-client recovery acceptance.
+
+## 2026-12-08 — W12 / S02 guest profile erasure
+
+**Status: VERIFIED — browser guest profile erasure and guarded web rollout.**
+[#1254](https://github.com/workbench-soft/workbench-soft.github.io/pull/1254),
+[#1261](https://github.com/workbench-soft/workbench-soft.github.io/pull/1261),
+[#1264](https://github.com/workbench-soft/workbench-soft.github.io/pull/1264),
+[#1266](https://github.com/workbench-soft/workbench-soft.github.io/pull/1266) and
+[#1268](https://github.com/workbench-soft/workbench-soft.github.io/pull/1268)
+implement revocation, cross-room discovery and resumable erasure, authenticated
+deletion and explicit accessible confirmation. The historical inventory audit
+[47935174846](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47935174846)
+verified zero profile objects and stored objects, and 47 Worker versions and
+47 deployments through the pre-profile baseline. No existing data requiring
+migration was found. The initial isolated Worker acceptance
+[47935073216](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47935073216)
+passed its HTTP and alarm cleanup checks.
+
+[#1319](https://github.com/workbench-soft/workbench-soft.github.io/pull/1319)
+and the follow-up repairs through
+[#1325](https://github.com/workbench-soft/workbench-soft.github.io/pull/1325)
+add real mobile Chromium confirmation, keyboard cancellation, accessible
+targets, reflow and focus restoration. The rerun of
+[47979217799](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47979217799)
+on `c5bd030a685b2a934c2c017da15b23d9d2cdb58e` passed formatting,
+lint, strict types, 67 focused tests across 30 files, build, automated WCAG
+2.2 AA checks and real deletion with two settled workshop links removed,
+two devices revoked, unused transfer denied and workshop credit responses
+retained. The test uses only disposable local storage.
+
+Production transport recovered on the earlier release
+`b7420acd051950b91d3fecb1c85b5261b1c52034`:
+[Games 47970747299](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47970747299)
+verified exact HTTP/compiled assets, socket resume and 2/4/12-peer recovery.
+The subsequent [Games run 47979944133](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47979944133)
+passed cumulative checks, deploy and exact-source live transport on
+`87c2b2ba773ad13b530a0ac0af2169a0ed5e12b2`. Profile abuse/admission
+rollout gates remain; this release did not activate the profile service.
+The admission protection and deployment provisioning PRs #1328–#1331 and
+external deletion page and release smoke PRs #1332–#1334 are merged.
+[Isolated acceptance 47981275096](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47981275096)
+passed 73 focused tests, real throttling and two-workshop deletion.
+[Games 47982380470](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47982380470)
+passed cumulative checks, build and exact live release `79d5906a`; the Worker
+confirmed secret provisioning, both rate-limit bindings, external deletion
+HTML/assets and disabled availability. The later isolated acceptance
+[47981586130](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47981586130)
+failed with HTTP 429 during post-cleanup revocation checks. Polling is now
+bounded below the real ingress quota and browser devices use distinct
+synthetic networks. [Acceptance 47985724510](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47985724510)
+on `5fbb900c` passed 73 focused tests, build, both mobile browser deletion
+flows, real throttling, two-device/transfer revocation and alarm-driven
+cleanup. #1336 adds a bounded live revocation smoke on first activation
+and a fresh historical inventory check; exact candidate acceptance must
+pass before upload. [Acceptance 47986475865](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47986475865)
+passed 80 focused tests, formatting, strict types, build and both deletion
+flows on `c929a670`. Games 47986475872 deployed disabled bindings but failed
+exact HTML verification; #1339 adds bounded propagation checks. Web rollout
+keeps native profile requests explicitly disabled pending native identity
+and store review.
+The reviewed production activation candidate enables browser profiles and
+deletion together via `kinetic-profile-production.json`; local Wrangler
+configuration, native, community and publication remain disabled. The
+serialized Games deployment must pass exact candidate acceptance, cumulative
+checks, site lint and a fresh historical inventory before upload, then
+verify live revocation and transport.
+
+**Production evidence:** [acceptance 47989652572](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47989652572)
+and [Games 47989652625](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47989652625)
+both passed on `36821dcfc42095e75bcbe0bf7976b8ebe54388c2`. The isolated
+Worker passed 90 focused tests in 36 files, formatting, lint, strict types,
+build, mobile browser deletion, ingress limits, two-workshop cleanup,
+two-device and transfer revocation, retained credits and native isolation.
+Games passed site lint, Edge checks, all 3,778 tests in 736 files and build.
+The serialized deployment confirmed exact-source acceptance, zero historical
+profile objects and stored objects, and 56 versions and 56 deployments.
+After upload it confirmed the secret and both rate-limit bindings, enabled
+profile/erasure flags, canonical HTML and assets, signed-out availability,
+revocation of both devices and an unused transfer for one disposable
+profile, and live room recovery with 2/4/12 peers. Live revocation does not
+substitute for isolated alarm-driven cleanup acceptance.
+
+This verifies the scoped browser rollout, not all of W12 or S02/W14.
+Native identity and applicable store review, community publishing and other
+parent requirements remain separate; neither #390 nor #392 is closed.
+See [the custom missions guide](../../apps/games/docs/kinetic-custom-missions.md).
+
+## 2026-12-08 — W12 private publication and guarded activation
+
+**Status: PARTIAL — private browser publication and sharing verified on production; community disabled.**
+[#1378](https://github.com/workbench-soft/workbench-soft.github.io/pull/1378),
+[#1380](https://github.com/workbench-soft/workbench-soft.github.io/pull/1380) and
+[#1382](https://github.com/workbench-soft/workbench-soft.github.io/pull/1382)
+restore mobile form visibility and explicit same-document capability opening,
+including invalid fragments and cancellation of stale reads. The
+[isolated acceptance 48002303143](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48002303143)
+on `95bc713d8080f9e182ac16cd303a91333fd2357a` passed 110 focused tests in
+44 files, strict types, lint, build, HTTP verification, real mobile Chromium
+viewer/player/editor roles, local solve, remix, revocation and automated WCAG
+2.2 AA checks. [Games 48002303159](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48002303159)
+verified that exact deployed source, signed-out profile availability and live
+2/4/12-peer recovery. Both publication flags remained disabled.
+
+[#1384](https://github.com/workbench-soft/workbench-soft.github.io/pull/1384),
+[#1387](https://github.com/workbench-soft/workbench-soft.github.io/pull/1387) and
+[#1388](https://github.com/workbench-soft/workbench-soft.github.io/pull/1388)
+add the explicit guarded production configuration, exact-source acceptance
+requirement, shared-page release identity and bounded disposable publication
+lifecycle. The [isolated job 147271062232](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48005636778/job/147271062232)
+on `42c6f7604244fafc909a72ed19b7ac42136b1bf5` passed 121 tests in 48 files,
+lint, strict types, build, real HTTP and browser acceptance and the new
+one-profile lifecycle (three roles, rotation, revocation and deletion).
+[Games check 147271185962](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48005636759/job/147271185962)
+passed 3,799 tests in 742 files, lint, types, retained-heap gates and build.
+The separate acceptance formatter and site-lint failed on a single formatting
+line in the lifecycle test; the exact formatter correction is included in the
+follow-up. The deploy was skipped and must not be reported as successful.
+
+The formatter correction #1389 passed isolated acceptance 48009424042.
+The [guarded disabled release 48009743723](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48009743723)
+on `9a4edd7740f6ee8249c3ce3c4fc7d1252175dd4e` passed deployment, binding
+verification and exact-source live transport; both publication flags were off.
+
+[#1392](https://github.com/workbench-soft/workbench-soft.github.io/pull/1392)
+then enabled private publication only, requiring exact-source isolated
+acceptance and a bounded live disposable lifecycle while activation was pending.
+[Acceptance 48010681408](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48010681408)
+and [Games 48010681491](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48010681491)
+both passed on `d332ab5d42b780a56de9818e4ff40a7669207803`. Acceptance passed
+122 tests in 48 files, formatting, lint, strict types, build, real HTTP and
+mobile Chromium roles, solving, remix and revocation. Games passed 3,800
+tests in 742 files, site lint, Edge, build and deployment. The live Worker
+version `6ef814af-7699-4d5f-bedc-fafacf69b992` confirmed exact-source
+acceptance, active profile and admission bindings, private enabled and
+community disabled, then successfully published a synthetic verified mission
+with one disposable profile, checked all three share roles, rotation,
+revocation and deletion, and denied the erased owner's credentials and links.
+Live exact release/pages/assets and 2/4/12-peer recovery passed. Profile
+erasure acceptance and W04 engine checks passed on the same commit; the
+separate browser quality workflow was cancelled, not reported as passed.
+The reviewed pending marker can now be cleared without disabling publication.
+
+Remaining: community moderation and operational rollout, alternative-search
+acceptance, physical-device and manual accessibility checks, native identity
+and other parent W12/W14 requirements are not established by this evidence.
+Keep #390 open. See [the custom missions guide](../../apps/games/docs/kinetic-custom-missions.md).
+
+## 2026-12-08 — W12 isolated community moderation and live room incident
+
+[#1394](https://github.com/workbench-soft/workbench-soft.github.io/pull/1394)
+and [acceptance 48017696942](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48017696942)
+on `45b8eaaef96ecdbe4374a30bcbfd39a6dc330aec` passed formatting, strict types,
+lint, 34 focused tests in 18 files, build and real Worker HTTP moderation.
+Four disposable profiles proved pending privacy, moderator/owner boundaries,
+conditional decisions, quarantine and duplicate reports, erased-reporter
+denial, alarm-driven owner erasure, another author's preserved revision and
+withdrawal. Production community remains disabled. Browser moderation and
+operational moderator provisioning are still required.
+
+The routine post-activation deployment #1393 and its retry both uploaded
+successfully and verified private enabled/community disabled. Their separate
+room smoke failed with HTTP 500 / Cloudflare 1101 on both WebSocket upgrade
+and anonymous membership admission. [Games 48017696945](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48017696945)
+reproduced the same failure on #1394 (job 147312198595, Ray IDs
+`a66a560758a08ef9-DFW` and `a66a56075deec0cd-DFW`). The runtime room source
+is unchanged from the previously successful #1392 deployment. Do not infer
+that the cause is a platform outage, or mark the current live transport as
+verified. The independent live diagnostics workflow probes a fresh anonymous
+room, queries only its synthetic Ray ID and Worker service with a bounded
+read-only telemetry query, and prints only sanitized matching error evidence.
+If admission recovers, it runs the full exact-release production transport
+smoke; failure stays visible. No additional permissions, production flags,
+room data or deployment behavior are changed by this diagnostic workflow.

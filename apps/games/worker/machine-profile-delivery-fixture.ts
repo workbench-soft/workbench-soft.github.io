@@ -9,6 +9,9 @@ export const PROFILE = 'b'.repeat(32);
 
 export class DeliveryStorage extends TranslationStorage {
   alarmAt: number | null = null;
+  async list(options: { prefix: string; limit: number }) {
+    return new Map([...this.values].filter(([key]) => key.startsWith(options.prefix)).slice(0, options.limit));
+  }
   async getAlarm() {
     return this.alarmAt;
   }

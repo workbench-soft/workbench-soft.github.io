@@ -1,4 +1,4 @@
-import { selectPart } from './kinetic-panel-smoke-support.ts';
+import { openPanel, selectPart } from './kinetic-panel-smoke-support.ts';
 import assert from 'node:assert/strict';
 import type { Page, WebSocket } from 'playwright';
 import { clearWorkshop, connected, link, place } from './kinetic-pneumatic-smoke.ts';
@@ -35,6 +35,7 @@ export async function pulseButtonSmoke(a: Page, b: Page) {
   }
   b.on('websocket', observe);
   try {
+    await openPanel(a, 'inspector');
     await a.getByRole('button', { name: 'New private workshop' }).click();
     await a.waitForURL((url) => url.searchParams.get('room')?.startsWith('p-') === true);
     await connected(a);

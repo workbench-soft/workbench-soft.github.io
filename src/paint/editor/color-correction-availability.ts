@@ -8,7 +8,11 @@ import { ui } from './state-ui.js';
 import { activeLayer } from './document-state.js';
 
 export function correctionUnavailable(target: 'layer' | 'composition' = 'layer'): CorrectionOpenReason | undefined {
-  if (shared.sharedEditor?.active) return 'sharedUnsupported';
+  if (shared.sharedEditor?.active) {
+    const commands = shared.sharedEditor.commands?.correction;
+    if (!commands) return 'sharedUnsupported';
+    if (!commands.capture()) return 'busy';
+  }
   if (
     !model.layers.length ||
     input.gesture ||

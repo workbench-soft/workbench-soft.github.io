@@ -8,24 +8,27 @@ import { newCorrectionAssets } from './room-v3-asset-manifest';
 import { roomKeys, roomObject, roomUuid } from './room-load-values';
 
 export type RoomV3DraftIdentity = { origin: string; room: string; memberId: string };
-export type RoomV3CorrectionDraft = RoomV3DraftIdentity & {
-  version: 1;
+export type RoomV3DraftEnvelope<Version extends 1 | 2> = RoomV3DraftIdentity & {
+  version: Version;
   base: string;
   commit: { v: 1; type: 'commit'; id: string; epoch: number; expectedRevision: number; update: string };
 };
+export type RoomV3CorrectionDraft = RoomV3DraftEnvelope<1>;
 
 export function roomV3DraftKey(identity: RoomV3DraftIdentity) {
   if (!/^[a-f0-9]{32}$/.test(identity.room) || !roomUuid.test(identity.memberId)) throw new SharedRoomFailure('access');
   return JSON.stringify([identity.origin, identity.room, identity.memberId]);
 }
 
-// Re-admit the persisted delta against its exact original base, never against
-// a newer peer revision. No tokens or unbounded asset buffers enter the journal.
-export function admitRoomV3Draft(raw: unknown, identity: RoomV3DraftIdentity) {
+export function readRoomV3DraftEnvelope<Version extends 1 | 2>(
+  raw: unknown,
+  identity: RoomV3DraftIdentity,
+  version: Version,
+) {
   const value = roomObject(raw);
   roomKeys(value, ['version', 'origin', 'room', 'memberId', 'base', 'commit']);
   if (
-    value.version !== 1 ||
+    value.version !== version ||
     value.origin !== identity.origin ||
     value.room !== identity.room ||
     value.memberId !== identity.memberId
@@ -45,7 +48,13 @@ export function admitRoomV3Draft(raw: unknown, identity: RoomV3DraftIdentity) {
     (commit.expectedRevision as number) < 1
   )
     throw new SharedRoomFailure('operation');
-  const draft = structuredClone(value) as RoomV3CorrectionDraft;
+  return structuredClone(value) as RoomV3DraftEnvelope<Version>;
+}
+
+// Re-admit the persisted delta against its exact original base, never against
+// a newer peer revision. No tokens or unbounded asset buffers enter the journal.
+export function admitRoomV3Draft(raw: unknown, identity: RoomV3DraftIdentity) {
+  const draft = readRoomV3DraftEnvelope(raw, identity, 1);
   const before = new Y.Doc(),
     after = new Y.Doc();
   try {
@@ -67,7 +76,7 @@ export function admitRoomV3Draft(raw: unknown, identity: RoomV3DraftIdentity) {
     );
     if (previous.raster.epoch !== draft.commit.epoch || !edit || edit.entry.id !== draft.commit.id)
       throw new SharedRoomFailure('operation');
-    return { draft, assets: newCorrectionAssets(next.assets, previous.assets), edit };
+    return { draft, assets: newCorrectionAssets(next.assets, previous.assets), edit, basis: previous };
   } finally {
     before.destroy();
     after.destroy();

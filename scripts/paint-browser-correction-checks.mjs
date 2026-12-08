@@ -1,4 +1,7 @@
 import { verifyCorrectionScopes, verifyCorrectionScopeFallback } from './paint-browser-correction-scopes.mjs';
+import { verifyFullScopeTargets } from './paint-browser-full-scopes.mjs';
+import { verifyFullScopeUI } from './paint-browser-full-scope-ui.mjs';
+import { verifyRealFullScopeUI } from './paint-browser-full-scope-real-ui.mjs';
 import { verifyCorrectionPicker } from './paint-browser-correction-picker.mjs';
 import { verifyLazyCorrectionRenderer } from './paint-browser-correction-lazy.mjs';
 import { verifyColorCorrection } from './paint-browser-color-correction.mjs';
@@ -15,11 +18,17 @@ import { verifyCompositionEditing } from './paint-browser-composition-edit.mjs';
 import { verifyCompositionRecords } from './paint-browser-composition-records.mjs';
 import { verifyCompositionProject } from './paint-browser-composition-project.mjs';
 
+import { verifyV3Share } from './paint-browser-v3-share.mjs';
+import { verifyV3Editor } from './paint-browser-v3-editor.mjs';
+
 export async function verifyCorrectionChecks(browser, url, axe) {
   await verifyLazyCorrectionRenderer(browser, url, axe);
   await verifyColorCorrection(browser, url, axe);
   await verifyCorrectionScopes(browser, url, axe);
   await verifyCorrectionScopeFallback(browser, url, axe);
+  await verifyFullScopeTargets(browser);
+  await verifyFullScopeUI(browser, url, axe);
+  await verifyRealFullScopeUI(browser, url, axe);
   await verifyCorrectionPicker(browser, url, axe);
   await verifyCorrectionPreview(browser, url, axe);
   await verifySelectionColorCorrection(browser, url, axe);
@@ -34,4 +43,6 @@ export async function verifyCorrectionChecks(browser, url, axe) {
   await verifyLayerCorrectionBake(browser, url, axe);
   await verifyCompositionBake(browser, url, axe);
   await verifyBakeRecovery(browser, url, axe);
+  await verifyV3Editor(browser, url, axe);
+  await verifyV3Share(browser, url, axe);
 }

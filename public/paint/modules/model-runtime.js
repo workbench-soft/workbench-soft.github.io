@@ -1,11 +1,8 @@
+// Generated from src/paint/engine/model-runtime.ts. Do not edit directly.
 import { runtimeBase, runtimeIntegrity } from './model-config.js';
 import { readCachedModel } from './model-cache-entry.js';
-/** @import { ModelIO, ModelPlatform, ModelProgress, RuntimeLoadOptions, RuntimeManifest } from '../../../src/paint/engine/model-cache-types.js' */
-
-/** @param {ModelPlatform} platform @param {ModelIO} io @param {RuntimeManifest} [manifest] */
 export function createRuntimeStore(platform, io, manifest = runtimeIntegrity) {
   const { openModelCache, verifyModel, downloadBytes } = io;
-  /** @param {AbortSignal} [signal] @param {ModelProgress} [progress] @param {RuntimeLoadOptions} [options] */
   async function getRuntimeFiles(signal, progress = () => {}, options = {}) {
     signal?.throwIfAborted();
     const cache = await openModelCache();
@@ -13,7 +10,6 @@ export function createRuntimeStore(platform, io, manifest = runtimeIntegrity) {
     if (options.requireCache && !cache) {
       throw new Error('Browser storage is unavailable. Allow site storage to save the neural runtime.');
     }
-    /** @type {Record<string, ArrayBuffer>} */
     const assets = {};
     for (const [file, integrity] of Object.entries(manifest)) {
       const key = platform.location.origin + '/paint/runtime-cache/1.22.0/' + file;

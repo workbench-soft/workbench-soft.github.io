@@ -34,10 +34,13 @@ import { audioSmoke } from './kinetic-audio-smoke.ts';
 import { tutorialSmoke } from './kinetic-tutorial-smoke.ts';
 import { starterSmoke } from './kinetic-starter-smoke.ts';
 import { dismissFirstVisitTutorial } from './kinetic-tutorial-dismiss.ts';
+import { expandInspectorTools } from './kinetic-panel-smoke-support.ts';
+import { inspectorExperienceSmoke } from './kinetic-inspector-experience-smoke.ts';
 
 const origin = process.env.KINETIC_TEST_ORIGIN ?? 'http://127.0.0.1:8787';
 const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] });
 try {
+  await inspectorExperienceSmoke(browser, origin);
   await starterSmoke(browser, origin);
   await tutorialSmoke(browser, origin);
   const desktop = await browser.newContext({ viewport: { width: 1280, height: 800 } });
@@ -53,11 +56,13 @@ try {
   await a.goto(origin + '/games/kinetic/');
   await a.waitForFunction(() => document.getElementById('status')?.textContent === 'Connected');
   await dismissFirstVisitTutorial(a);
+  await expandInspectorTools(a);
   await heavySoak(a);
   await keyboardSmoke(a);
   await b.goto(a.url());
   await b.waitForFunction(() => document.getElementById('status')?.textContent === 'Connected');
   await a.waitForFunction(() => document.getElementById('people')?.textContent === '2 online');
+  await expandInspectorTools(b);
   await traceReplaySmoke(a);
   await runControlSmoke(a);
   await transportRecoverySmoke(browser, origin);

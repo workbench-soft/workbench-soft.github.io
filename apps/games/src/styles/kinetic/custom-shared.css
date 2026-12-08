@@ -1,0 +1,47 @@
+.kinetic-shared-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  height: auto;
+  overflow: auto;
+}
+.kinetic-shared-page > header,
+.kinetic-shared-page > footer {
+  min-height: 56px;
+}
+.kinetic-shared-page > footer {
+  margin-top: auto;
+}
+.shared-mission-card {
+  width: min(760px, calc(100% - 24px));
+  max-height: none;
+  margin: 24px auto;
+  overflow: visible;
+  overflow-wrap: anywhere;
+}
+.shared-mission-card h1 {
+  margin-top: 0;
+}
+.shared-mission-card fieldset,
+.shared-mission-card form {
+  min-width: 0;
+}
+.shared-mission-card label {
+  display: grid;
+  gap: 6px;
+  margin-block: 10px;
+}
+.shared-mission-card input,
+.shared-mission-card select {
+  min-width: 0;
+}
+.shared-mission-card output {
+  display: block;
+  margin-block: 12px;
+}
+.shared-mission-card a:focus-visible,
+.shared-mission-card button:focus-visible,
+.kinetic-shared-page a:focus-visible {
+  outline: 2px solid #a9f3ba;
+  outline-offset: 2px;
+}

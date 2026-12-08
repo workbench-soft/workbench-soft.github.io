@@ -1,5 +1,6 @@
 import { useState } from 'preact/hooks';
 import type { InstanceParameter } from '../../shared/machine-instance-parameters.ts';
+import { settingError, settingRange, settingValue, UNCHANGED_SETTING } from '../../kinetic/part-setting-value.ts';
 
 type Props = {
   parameter: InstanceParameter;
@@ -13,18 +14,30 @@ type Props = {
 export function PartSettingsPanel({ parameter, fieldId = 'part-setting', initial, enabled, live, onApply }: Props) {
   const [value, setValue] = useState(String(initial));
   const [status, setStatus] = useState('');
-  const manual = parameter.kind === 'boolean';
+  const [attempted, setAttempted] = useState(false);
+  const parsed = settingValue(parameter, value);
+  const error = settingError(parameter, parsed);
   return (
     <form
       class="precise-panel"
+      noValidate
       onSubmit={(event) => {
         event.preventDefault();
-        if (enabled && value.trim()) setStatus(onApply(Number(value)));
+        if (!enabled) return;
+        setAttempted(true);
+        if (error) {
+          setStatus(error);
+          event.currentTarget.querySelector<HTMLElement>('#' + fieldId)?.focus();
+          return;
+        }
+        const message = onApply(parsed);
+        setStatus(message);
+        if (message === UNCHANGED_SETTING) setValue(String(initial));
       }}
     >
       <div class="precise-field">
         <label htmlFor={fieldId}>{live ? 'Live switch state' : parameter.label}</label>
-        {manual ? (
+        {parameter.kind === 'boolean' ? (
           <select
             id={fieldId}
             value={value}
@@ -35,26 +48,30 @@ export function PartSettingsPanel({ parameter, fieldId = 'part-setting', initial
             <option value="1">ON</option>
           </select>
         ) : (
-          <input
-            id={fieldId}
-            type="number"
-            min={parameter.min}
-            max={parameter.max}
-            step={parameter.kind === 'integer' ? 1 : 'any'}
-            required
-            value={value}
-            disabled={!enabled}
-            onInput={(event) => setValue(event.currentTarget.value)}
-          />
+          <>
+            <input
+              id={fieldId}
+              type="text"
+              inputMode={parameter.kind === 'integer' ? 'numeric' : 'decimal'}
+              required
+              aria-invalid={attempted && !!error}
+              aria-describedby={fieldId + '-help ' + fieldId + '-status'}
+              value={value}
+              disabled={!enabled}
+              onInput={(event) => {
+                setValue(event.currentTarget.value);
+                setStatus('');
+              }}
+            />
+            <p id={fieldId + '-help'}>{settingRange(parameter)}</p>
+          </>
         )}
       </div>
-      {parameter.key === 'delayTicks' && value.trim() && Number.isFinite(Number(value)) ? (
-        <output>{Math.round((Number(value) / 60) * 1000) / 1000} s</output>
-      ) : null}
+      {parameter.key === 'delayTicks' && !error ? <output>{Math.round((parsed / 60) * 1000) / 1000} s</output> : null}
       <button type="submit" disabled={!enabled || value === String(initial)}>
         {live ? 'Set switch' : 'Apply setting'}
       </button>
-      <output>{status}</output>
+      <output id={fieldId + '-status'}>{status}</output>
     </form>
   );
 }

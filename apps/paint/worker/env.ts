@@ -5,4 +5,5 @@ export type Env = {
   PAINT_LOCAL_ORIGINS?: string;
   PAINT_RELEASE?: string;
   PAINT_ENABLE_V3?: string;
+  PAINT_ENABLE_V3_GENERATIONS?: string;
 };

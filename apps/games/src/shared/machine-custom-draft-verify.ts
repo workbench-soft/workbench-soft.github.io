@@ -2,16 +2,26 @@ import { bodies, type Blueprint } from './machine.ts';
 import { step } from './machine-physics.ts';
 import { evaluateLevelGoals } from './machine-objectives.ts';
 import { mechanicalRunIssue } from './machine-run-validation.ts';
+import type { Level } from './machine-level-types.ts';
 import type { PrivateMissionDraft } from './machine-custom-draft.ts';
 
-const tickLimit = 900;
+import { customDraftStock } from './machine-custom-stock.ts';
+import { customBuildArea, requireCustomBuildPositions } from './machine-custom-build-area.ts';
+import { CUSTOM_DRAFT_TICK_LIMIT, customTickLimit } from './machine-custom-time.ts';
+export { CUSTOM_DRAFT_TICK_LIMIT };
 
-async function solve(draft: PrivateMissionDraft, design: Blueprint, signal?: AbortSignal) {
+export async function solveCustomLevel(
+  level: Level,
+  design: Blueprint,
+  signal?: AbortSignal,
+  maxTicks = CUSTOM_DRAFT_TICK_LIMIT,
+) {
+  const limit = customTickLimit(maxTicks);
   const live = bodies(design);
-  for (let tick = 0; tick <= tickLimit; tick++) {
+  for (let tick = 0; tick <= limit; tick++) {
     signal?.throwIfAborted();
-    if (evaluateLevelGoals(draft.level, live)) return tick;
-    if (tick === tickLimit) break;
+    if (evaluateLevelGoals(level, live)) return tick;
+    if (tick === limit) break;
     step(live, design.links);
     if ((tick + 1) % 60 === 0) await new Promise<void>((resolve) => setTimeout(resolve, 0));
   }
@@ -21,11 +31,17 @@ async function solve(draft: PrivateMissionDraft, design: Blueprint, signal?: Abo
 // A local check is not a publication receipt.
 export async function verifyCustomDraft(input: PrivateMissionDraft, signal?: AbortSignal) {
   const draft = structuredClone(input);
+  const limit = customTickLimit(draft.maxTicks);
+  requireCustomBuildPositions(customBuildArea(draft.buildArea), draft.solution);
+  customDraftStock(draft.solution, draft.level.parts.length, {
+    budget: draft.level.budget,
+    inventory: draft.level.inventory,
+  });
   const initial = { parts: draft.level.parts, links: [] };
   const reference = { parts: [...draft.level.parts, ...draft.solution], links: [] };
   const issue = mechanicalRunIssue(reference, -1);
   if (issue) throw Error(issue);
-  if ((await solve(draft, initial, signal)) !== undefined) return { kind: 'trivial' } as const;
-  const ticks = await solve(draft, reference, signal);
+  if ((await solveCustomLevel(draft.level, initial, signal, limit)) !== undefined) return { kind: 'trivial' } as const;
+  const ticks = await solveCustomLevel(draft.level, reference, signal, limit);
   return ticks === undefined ? ({ kind: 'unsolved' } as const) : ({ kind: 'solved', ticks } as const);
 }

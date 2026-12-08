@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { awaitPaintPort } from '../../../public/paint/modules/paint-port-registry.js';
-import { createEditorStatus } from '../../../public/paint/modules/editor-status.js';
+import type { EditorStatusPort } from './editor-status-types';
+import { createEditorStatus } from '../engine/editor-status.js';
 
 describe('Paint editor status', () => {
   it('preserves startup values and only notifies the changed indicator', () => {
@@ -10,7 +11,7 @@ describe('Paint editor status', () => {
     expect(native).toHaveBeenCalledExactlyOnceWith('dimensions', '960 × 600 px');
     const target = new EventTarget();
     view.publish(target);
-    const receive = vi.fn();
+    const receive = vi.fn<(port: EditorStatusPort) => void>();
     awaitPaintPort(target, 'editor-status', receive);
     const port = receive.mock.calls[0][0];
     expect(port.getValue('dimensions')).toBe('960 × 600 px');

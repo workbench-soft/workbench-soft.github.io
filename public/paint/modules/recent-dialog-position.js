@@ -1,3 +1,4 @@
+// Generated from src/paint/engine/recent-dialog-position.ts. Do not edit directly.
 export function positionRecentDialog(dialog, trigger) {
   const rect = trigger.getBoundingClientRect();
   const left = Math.max(8, Math.min(rect.left, innerWidth - dialog.offsetWidth - 8));

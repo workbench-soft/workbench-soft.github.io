@@ -7,7 +7,7 @@ import { restoreReplayFocus } from './replay-return-focus.ts';
 import { closeCompactPanels } from './panel-ui.ts';
 
 const open = new WeakMap<EditorState, HTMLElement>();
-export function openReplayStudio(state: EditorState, capture = false) {
+export function openReplayStudio(state: EditorState, capture = false, launcherId?: string) {
   if (open.has(state)) {
     document.getElementById('replay-title')?.focus();
     return;
@@ -31,10 +31,14 @@ export function openReplayStudio(state: EditorState, capture = false) {
     state.invalidate();
     document.removeEventListener('visibilitychange', quiet);
     state.sound.setForeground(document.visibilityState !== 'hidden');
-    restoreReplayFocus(previous, () => {
-      closeCompactPanels(true);
-      state.board.focus({ preventScroll: true });
-    });
+    restoreReplayFocus(
+      previous,
+      () => {
+        closeCompactPanels(true);
+        state.board.focus({ preventScroll: true });
+      },
+      launcherId,
+    );
   };
   render(h(ReplayStudio, { state, capture, onClose: close }), root);
 }

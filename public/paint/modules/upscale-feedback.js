@@ -1,3 +1,4 @@
+// Generated from src/paint/engine/upscale-feedback.ts. Do not edit directly.
 export function createUpscaleFeedback(renderNative) {
   let state = { dimensions: '', status: '', running: false, progress: null };
   const listeners = new Set();
@@ -22,7 +23,6 @@ export function createUpscaleFeedback(renderNative) {
     },
   };
 }
-
 export function renderNativeUpscaleFeedback($, state) {
   $('upscaleDimensions').textContent = state.dimensions;
   $('upscaleStatus').textContent = state.status;

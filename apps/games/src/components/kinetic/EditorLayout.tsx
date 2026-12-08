@@ -41,7 +41,7 @@ export function EditorLayout({ model = initial, actions, simpleInspector, locale
         aria-labelledby="library-title"
         hidden={!model.visible.library}
       >
-        <PanelHeader id="library" actions={actions} />
+        <PanelHeader id="library" actions={actions} compact={model.compact} />
         <PartsLibrary />
       </aside>
       <PanelSeparator id="library" model={model} actions={actions} />
@@ -54,7 +54,7 @@ export function EditorLayout({ model = initial, actions, simpleInspector, locale
         aria-labelledby="inspector-title"
         hidden={!model.visible.inspector}
       >
-        <PanelHeader id="inspector" actions={actions} />
+        <PanelHeader id="inspector" actions={actions} compact={model.compact} />
         <Inspector simple={simpleInspector} locale={locale} />
       </aside>
       <PanelControls model={model} actions={actions} />

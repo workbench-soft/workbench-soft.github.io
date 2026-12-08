@@ -1,12 +1,10 @@
 import { Drawing, isColor, type Action } from '../shared/canvas.ts';
 import {
   DEFAULT_SETTINGS,
-  DRAW_TIME_OPTIONS,
-  isLang,
   MAX_CHAT,
   MAX_NAME,
   MAX_PLAYERS,
-  ROUND_OPTIONS,
+  mergeSettings,
   type ChatMsg,
   type ClientMsg,
   type ErrorKey,
@@ -393,18 +391,7 @@ export class Room {
   }
 
   private updateSettings(next: Partial<Settings> | undefined): void {
-    if (!next || typeof next !== 'object') return;
-    const s = this.settings;
-    if (next.mode === 'guess' || next.mode === 'telephone' || next.mode === 'duel') s.mode = next.mode;
-    if (typeof next.rounds === 'number' && ROUND_OPTIONS.includes(next.rounds)) s.rounds = next.rounds;
-    if (typeof next.drawTime === 'number' && DRAW_TIME_OPTIONS.includes(next.drawTime)) s.drawTime = next.drawTime;
-    if (isLang(next.wordLang)) s.wordLang = next.wordLang;
-    if (typeof next.hints === 'boolean') s.hints = next.hints;
-    if (typeof next.kids === 'boolean') s.kids = next.kids;
-    if (typeof next.customOnly === 'boolean') s.customOnly = next.customOnly;
-    if (typeof next.customWords === 'string') s.customWords = next.customWords.slice(0, 5000);
-    if (next.speed === 'fast' || next.speed === 'normal' || next.speed === 'slow') s.speed = next.speed;
-    this.changed();
+    if (mergeSettings(this.settings, next)) this.changed();
   }
 
   private start(now: number): void {

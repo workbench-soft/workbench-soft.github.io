@@ -1,6 +1,7 @@
 import 'fake-indexeddb/auto';
 import { IDBFactory } from 'fake-indexeddb';
-import { openDB, type IDBPObjectStore } from 'idb';
+import { openDB } from 'idb';
+import type { RecoveryRecord, RecoveryStore } from './editor/recovery-types.js';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   deleteRecoveryProject,
@@ -10,8 +11,9 @@ import {
   writeRecoveryProject,
 } from '../../public/paint/modules/recovery-store.js';
 
-type ReadStore = IDBPObjectStore<unknown, ['drafts'], 'drafts', 'readonly'>;
-type WriteStore = IDBPObjectStore<unknown, ['drafts'], 'drafts', 'readwrite'>;
+type ReadStore = RecoveryStore<'readonly'>;
+type WriteStore = RecoveryStore<'readwrite'>;
+type Draft = RecoveryRecord & { name: string };
 
 beforeEach(() => vi.stubGlobal('indexedDB', new IDBFactory()));
 afterEach(() => vi.unstubAllGlobals());
@@ -43,7 +45,7 @@ describe('Paint recovery database integration', () => {
     try {
       const save = (id: string, updated: number, name: string) =>
         runRecoveryTransaction(db, 'readwrite', (store: WriteStore) =>
-          writeRecoveryProject(store, { id, updated, name, project: { version: 1 } }),
+          writeRecoveryProject<Draft>(store, { id, updated, name, project: { version: 1 } }),
         );
       await save('old', 1, 'Old');
       await save('new', 2, 'New');
@@ -65,11 +67,11 @@ describe('Paint recovery database integration', () => {
     const db = await openRecoveryDatabase();
     try {
       await runRecoveryTransaction(db, 'readwrite', (store: WriteStore) =>
-        writeRecoveryProject(store, { id: 'keep', updated: 1, name: 'Original' }),
+        writeRecoveryProject<Draft>(store, { id: 'keep', updated: 1, name: 'Original' }),
       );
       await expect(
         runRecoveryTransaction(db, 'readwrite', async (store: WriteStore) => {
-          await writeRecoveryProject(store, { id: 'keep', updated: 2, name: 'Partial' });
+          await writeRecoveryProject<Draft>(store, { id: 'keep', updated: 2, name: 'Partial' });
           throw Error('Interrupted checkpoint');
         }),
       ).rejects.toThrow('Interrupted checkpoint');

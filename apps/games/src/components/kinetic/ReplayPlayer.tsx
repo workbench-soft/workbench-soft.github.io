@@ -1,40 +1,58 @@
-import { useState } from 'preact/hooks';
+import { useMemo, useState } from 'preact/hooks';
 import type { ReplayDocument } from '../../shared/machine-replay-document.ts';
 import type { ReplayIndex } from '../../shared/machine-replay-index.ts';
 import { useReplayPlayer } from '../../kinetic/replay-player-hook.ts';
 import { replayCanvasKey } from '../../kinetic/replay-canvas-input.ts';
 import { ReplayControls } from './ReplayControls.tsx';
 import { ReplayPartReadout } from './ReplayPartReadout.tsx';
+import { replayPlaybackCopy } from '../../kinetic/replay-playback-copy.ts';
 
-export function ReplayPlayer({ document: replay, index }: { document: ReplayDocument; index: ReplayIndex }) {
+export function ReplayPlayer({
+  document: replay,
+  index,
+  locale,
+}: {
+  document: ReplayDocument;
+  index: ReplayIndex;
+  locale?: string;
+}) {
+  const copy = useMemo(() => replayPlaybackCopy(locale), [locale]);
   const { canvas, player, view, error } = useReplayPlayer(replay, index);
   const [selected, setSelected] = useState(0);
   return (
-    <section class="replay-player" aria-label="Read-only replay preview">
-      {error && <p role="alert">{error}</p>}
+    <section lang={copy.lang} class="replay-player" aria-label={copy.preview}>
+      {error && (
+        <p role="alert" lang="en">
+          {error}
+        </p>
+      )}
       <canvas
         id="replay-canvas"
         ref={canvas}
         tabIndex={0}
-        aria-label="Replay machine preview"
+        aria-label={copy.canvas}
         aria-describedby="replay-canvas-help"
         onKeyDown={(e) => replayCanvasKey(e, player?.renderer)}
       />
       <div class="replay-buttons">
         <button type="button" onClick={() => player?.renderer.fit()}>
-          Fit current frame
+          {copy.fit}
         </button>
-        <button type="button" aria-label="Zoom replay in" onClick={() => player?.renderer.zoom(1.25)}>
-          Zoom in
+        <button type="button" aria-label={copy.zoomInLabel} onClick={() => player?.renderer.zoom(1.25)}>
+          {copy.zoomIn}
         </button>
-        <button type="button" aria-label="Zoom replay out" onClick={() => player?.renderer.zoom(0.8)}>
-          Zoom out
+        <button type="button" aria-label={copy.zoomOutLabel} onClick={() => player?.renderer.zoom(0.8)}>
+          {copy.zoomOut}
         </button>
       </div>
-      <p id="replay-canvas-help">
-        Drag to pan. Focus preview: arrows pan, +/− zoom, F fits. The timeline supports arrow keys, Home and End.
-      </p>
-      <ReplayControls player={player} tick={view.tick} playing={view.playing} end={replay.checkpoint.tick} />
+      <p id="replay-canvas-help">{copy.help}</p>
+      <ReplayControls
+        player={player}
+        tick={view.tick}
+        playing={view.playing}
+        end={replay.checkpoint.tick}
+        locale={copy.lang}
+      />
       <ReplayPartReadout
         document={replay}
         index={index}
@@ -48,10 +66,7 @@ export function ReplayPlayer({ document: replay, index }: { document: ReplayDocu
           }
         }}
       />
-      <p>
-        Physics is reproduced at 60 fixed ticks per second. Motion interpolates 15 samples per second; signals retain
-        their last sampled state.
-      </p>
+      <p>{copy.physics}</p>
     </section>
   );
 }

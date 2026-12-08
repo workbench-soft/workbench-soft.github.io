@@ -10,6 +10,30 @@ Spec: [first-run experience](../../../specs/kinetic-studio/first-run-experience.
 
 # Features
 
+## Kinetic 3D camera without dragging
+
+- **Where:** enable 3D, then open More view controls (⋯).
+- **Behavior:** rotate left/right or tilt up/down in bounded steps using the native menu with keyboard, touch or mouse.
+- **Safety:** camera actions are local, preserve zoom and do not edit or broadcast the shared blueprint.
+- **Access:** English and Russian labels; no extra toolbar buttons or canvas shortcut requirement.
+
+Guide: [camera controls](kinetic-inspector.md).
+Spec: [U03](../../../specs/kinetic-studio/04-experience.md).
+
+## Kinetic private mission drafts
+
+- **Private verification:** a gated profile-only panel submits matching draft and player attempt files for server replay. Public sharing remains unavailable.
+
+- **Portability:** export a player attempt and reopen it on another device without restoring victory.
+
+- **Where:** Campaign → Custom. Capture a workshop or reopen an exported draft.
+- **Behavior:** author or import a private draft, export a solution-free challenge, play locally and use automatic recovery or independent checkpoints.
+- **Safety:** reopening validates the versioned document without changing the workshop or publishing a solution.
+- **Limits:** connection-free delivery missions and a local coordinate-based player preview; server publication and canvas integration are not yet available.
+
+Guide: [private mission drafts](kinetic-custom-missions.md).
+Spec: [P04](../../../specs/kinetic-studio/01-product.md).
+
 ## Kinetic sound mixer
 
 - **Behavior:** local master/effects/music levels control material impacts,
@@ -67,7 +91,9 @@ Spec: [party-games](../../../specs/party-games.md).
 
 - **For the person** draw a word, guess the others' drawings, race for points. A guess earns 50 to 300 by speed, a little more for a longer word. The artist earns the guessers' points split over all guessers, so a fast guess by everyone pays most.
 - **Where** the first game in the lobby.
-- **Limits** word lists in English, Russian, German, French, Spanish, Chinese, Japanese, Korean and Norwegian. The host can add words, and with 12 or more use only those.
+- **Word level** the host picks Easy, Medium or Hard. Easy takes the hand made lists of things to draw. Medium aims at B2 and Hard at real C2 words, with about 1 in 5 a simpler C1 or B2 word. Medium and Hard come from the word pool Memoire teaches from.
+- **Letter hints** the letters open evenly over the turn, up to half the word by the end.
+- **Limits** word lists in English, Russian, German, French, Spanish, Chinese, Japanese, Korean and Norwegian. Medium and Hard exist in English and Russian, and the other languages keep the hand made list. The host can add words, and with 12 or more use only those.
 
 Spec: [party-games](../../../specs/party-games.md).
 
@@ -89,7 +115,7 @@ Spec: [party-games](../../../specs/party-games.md).
 
 ## Drawing tools
 
-- **For the person** pen, eraser, fill, line, rectangle and circle, 20 colors and 4 sizes, or 12 big colors and 3 sizes in kids mode, undo with Ctrl+Z, clear on a second tap.
+- **For the person** pen, eraser, fill, line, arrow, rectangle and circle from the drawing tools Paint shares, Shift for a 45° line, a square or a round circle, Alt to draw from the centre, 20 colors and 4 sizes, or 12 big colors and 3 sizes in kids mode, undo with Ctrl+Z, clear on a second tap.
 - **Where** under the canvas when it is your turn to draw.
 - **Limits** a drawing holds up to 40,000 points.
 

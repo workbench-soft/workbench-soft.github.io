@@ -1,4 +1,4 @@
-// Canonical blend options are shared by the engine, project decoder and React fields.
+// Generated from src/paint/engine/layer-commands.ts. Do not edit directly.
 export const layerBlends = [
   { value: 'source-over', label: 'Normal' },
   { value: 'multiply', label: 'Multiply' },
@@ -17,7 +17,6 @@ export const layerBlends = [
   { value: 'color', label: 'Color' },
   { value: 'luminosity', label: 'Luminosity' },
 ];
-
 export function bindNativeLayerControls($, commands) {
   const stops = [];
   function bind(node, event, run) {

@@ -16,13 +16,13 @@ export function ReplayPartReadout({
   selected: number;
   onSelect: (value: number) => void;
 }) {
-  if (!index.parts) return <p>This replay contains no parts.</p>;
+  if (!index.parts) return <p lang="en">This replay contains no parts.</p>;
   selected = Math.max(0, Math.min(index.parts - 1, selected));
   const pair = replayFramePair(index, tick),
     pose = replayPose(index, selected, pair);
   const part = document.blueprint.design.parts[selected];
   return (
-    <div class="replay-part-readout">
+    <div lang="en" class="replay-part-readout">
       <label htmlFor="replay-part">Inspect preview part</label>
       <select id="replay-part" value={selected} onChange={(e) => onSelect(Number(e.currentTarget.value))}>
         {document.blueprint.design.parts.map((p, i) => (

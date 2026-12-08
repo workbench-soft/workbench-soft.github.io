@@ -23,21 +23,21 @@ export function CampaignMap({ selected, completed, onSelect }: Props) {
         <button type="button" aria-pressed={!selected} onClick={() => onSelect('')}>
           All chapters
         </button>
-        {chapters.map((chapter) => (
-          <button
-            type="button"
-            key={chapter.id}
-            aria-pressed={selected === String(chapter.id)}
-            aria-label={`${chapter.title}: ${chapter.done} of ${chapter.total} completed`}
-            onClick={() => onSelect(String(chapter.id))}
-          >
-            <span class="campaign-map-number">{String(chapter.id).padStart(2, '0')}</span>
-            <span>{chapter.title}</span>
-            <small>
-              {chapter.done}/{chapter.total}
-            </small>
-          </button>
-        ))}
+        {chapters.map((chapter) => {
+          const number = String(chapter.id).padStart(2, '0');
+          const progress = `${chapter.done}/${chapter.total}`;
+          return (
+            <button
+              type="button"
+              key={chapter.id}
+              aria-pressed={selected === String(chapter.id)}
+              aria-label={`${number} ${chapter.title} ${progress} completed`}
+              onClick={() => onSelect(String(chapter.id))}
+            >
+              <span class="campaign-map-number">{number}</span> <span>{chapter.title}</span> <small>{progress}</small>
+            </button>
+          );
+        })}
       </div>
     </nav>
   );

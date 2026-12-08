@@ -1,0 +1,28 @@
+---
+import { SharedMissionPage } from '../components/kinetic/SharedMissionPage.tsx';
+import '../styles/kinetic/base.css';
+import '../styles/kinetic/controls.css';
+import '../styles/kinetic/campaign-browser.css';
+import '../styles/kinetic/campaign-browser-controls.css';
+import '../styles/kinetic/custom-shared.css';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#111923" />
+    <title>Shared mission — Kinetic Studio</title>
+  </head>
+  <body class="kinetic-shared-page">
+    <header><a class="brand" href="/games/kinetic/">KINETIC STUDIO</a></header>
+    <main class="campaign-dialog shared-mission-card">
+      <h1>Shared mission</h1>
+      <SharedMissionPage client:only="preact" />
+      <noscript>Enable JavaScript to open the shared mission.</noscript>
+    </main>
+    <footer><a href="/games/kinetic/">Open full workshop</a></footer>
+  </body>
+</html>

@@ -1,8 +1,9 @@
-import { selectPart } from './kinetic-panel-smoke-support.ts';
+import { openPanel, selectPart } from './kinetic-panel-smoke-support.ts';
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
 
 export async function inverterSmoke(a: Page, b: Page) {
+  await openPanel(a, 'inspector');
   const volume = a.locator('#sound-volume');
   await volume.fill('35');
   assert.equal(await volume.inputValue(), '35');
@@ -32,6 +33,9 @@ export async function inverterSmoke(a: Page, b: Page) {
   await a.locator('#victory').waitFor({ state: 'visible' });
   await a.reload();
   await a.waitForFunction(() => document.getElementById('status')?.textContent === 'Connected');
+  // Reload restores preferences, not the expanded inspector tool bodies.
+  await openPanel(a, 'inspector');
+  await a.locator('#sound').waitFor({ state: 'visible' });
   assert.equal(await volume.inputValue(), '35');
   assert.equal(await a.locator('#sound').getAttribute('aria-pressed'), 'true');
   await a.locator('#sound').click();

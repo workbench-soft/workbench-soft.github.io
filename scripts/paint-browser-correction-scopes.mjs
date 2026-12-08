@@ -8,6 +8,7 @@ export async function verifyCorrectionScopes(browser, url, axe) {
       .locator('summary')
       .filter({ hasText: /^Scopes$/ })
       .click();
+    assert.equal(await dialog.getByRole('button', { name: 'Measure full resolution', exact: true }).count(), 1);
     const red = dialog.getByRole('figure', { name: 'Red · Histogram', exact: true });
     const initial = 'P05 / P50 / P95: 140 / 140 / 255';
     await red.getByText(initial, { exact: true }).waitFor();
@@ -52,7 +53,18 @@ export async function verifyCorrectionScopes(browser, url, axe) {
 }
 
 export async function verifyCorrectionScopeFallback(browser, url, axe) {
-  const { page, dialog, audit } = await openCorrectionAnalysisFixture(browser, url, axe, true);
+  const { page, dialog, audit } = await openCorrectionAnalysisFixture(browser, url, axe, true, undefined, (page) =>
+    page.evaluate(async () => {
+      const { getPaintPort } = await import('/paint/modules/paint-port-registry.js');
+      const port = getPaintPort(document, 'color-correction');
+      const open = port.open.bind(port);
+      port.open = async (...args) => {
+        const result = await open(...args);
+        if (result.ok) delete result.session.fullScope;
+        return result;
+      };
+    }),
+  );
   try {
     await dialog
       .locator('summary')
@@ -63,6 +75,7 @@ export async function verifyCorrectionScopeFallback(browser, url, axe) {
       .getByText('P05 / P50 / P95: 140 / 140 / 255', { exact: true })
       .waitFor();
     assert.notEqual(await page.locator('html').getAttribute('data-scope-worker-reply'), 'true');
+    assert.equal(await dialog.getByRole('button', { name: 'Measure full resolution', exact: true }).count(), 0);
     await audit('Scope worker fallback');
     console.log('Scope worker unavailable: bounded CPU fallback and accessibility passed');
   } finally {

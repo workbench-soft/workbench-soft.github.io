@@ -80,6 +80,7 @@ root.render(createElement(SharedRoomControls, { target: document }));
 const dispose = registerSharedRoomControls(document, port);
 window.paintGenerations = {
   calls: () => [...calls],
+  resetRetained: port.resetRetained,
   showDraft: (retryable) => {
     candidate = {
       id: 'replacement-draft',

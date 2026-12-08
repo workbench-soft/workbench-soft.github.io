@@ -1,8 +1,8 @@
+// Generated from src/paint/engine/manual-guides.ts. Do not edit directly.
 export function createManualGuides(stage, overlay, view) {
   const guides = { x: new Map(), y: new Map() };
   let preview = null;
   let rendered = null;
-
   function line(axis) {
     const node = document.createElement('div');
     node.className = 'alignment-line manual-guide alignment-' + axis;
@@ -10,12 +10,10 @@ export function createManualGuides(stage, overlay, view) {
     stage.append(node);
     return node;
   }
-
   function position(axis, coordinate, node, { zoom, width, height, visible } = view()) {
     node.hidden = !visible || coordinate < 0 || coordinate > (axis === 'x' ? width : height);
     node.style[axis === 'x' ? 'left' : 'top'] = coordinate * zoom + 'px';
   }
-
   function add(axis, coordinate) {
     const { width, height, busy } = view();
     if (busy || !guides[axis] || !Number.isFinite(coordinate)) return false;
@@ -25,7 +23,6 @@ export function createManualGuides(stage, overlay, view) {
     position(axis, value, guides[axis].get(value));
     return true;
   }
-
   for (const axis of ['x', 'y']) {
     const ruler = overlay.rulerElements[axis];
     const coordinate = (event) => {
@@ -56,7 +53,6 @@ export function createManualGuides(stage, overlay, view) {
     };
     for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) ruler.addEventListener(type, finish);
   }
-
   return {
     add,
     clear() {

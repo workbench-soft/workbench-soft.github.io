@@ -1,0 +1,57 @@
+/* Keep the first illustrated task part reachable on a short portrait phone. */
+@container studio (max-width: 420px) and (min-height: 321px) {
+  .studio-layout[data-layout='compact'] > #library-panel:has(.mission-parts) {
+    height: min(72%, 460px);
+  }
+  #library-panel:has(.mission-parts) .panel-body {
+    padding: 8px;
+  }
+  .mission-parts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mission-parts .part {
+    display: grid;
+    grid-template-columns: 52px minmax(0, 1fr);
+    align-items: center;
+    column-gap: 8px;
+    row-gap: 2px;
+    padding: 6px;
+  }
+  .mission-parts .part[hidden] {
+    display: none;
+  }
+  .mission-parts .part svg {
+    grid-row: 1 / span 3;
+    width: 52px;
+    height: 52px;
+  }
+  .mission-parts-summary {
+    padding: 6px;
+  }
+  .mission-parts-summary p {
+    font-size: 11px;
+  }
+}
+
+.mission-parts-single {
+  grid-template-columns: minmax(0, 1fr);
+}
+.mission-parts-single .part {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 8px;
+  row-gap: 2px;
+  padding: 6px;
+}
+.mission-parts-single .part[hidden] {
+  display: none;
+}
+.mission-parts-single .part svg {
+  grid-row: 1 / span 3;
+  width: 52px;
+  height: 52px;
+}
+.mission-parts-reason:not([hidden]) {
+  display: block;
+}

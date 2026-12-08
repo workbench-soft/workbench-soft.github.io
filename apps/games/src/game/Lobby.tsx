@@ -12,6 +12,7 @@ import {
 import { Chat } from './Chat.tsx';
 import { GAME_EMOJI } from '../site/routes.ts';
 import { AdSlot, Avatar, DevAdsSwitch, PlayerList, RemoveAdsChip, useCopyLink } from './common.tsx';
+import { Field, LevelField } from './fields.tsx';
 import { HowTo } from './kids.tsx';
 import { t } from './i18n.ts';
 import { room, send } from './store.ts';
@@ -47,15 +48,6 @@ function Invite({ code }: { code: string }) {
         )}
       </div>
     </section>
-  );
-}
-
-function Field({ label, children }: { label: string; children: preact.ComponentChildren }) {
-  return (
-    <label class="field">
-      <span>{label}</span>
-      {children}
-    </label>
   );
 }
 
@@ -103,6 +95,7 @@ function SettingsForm({ s, host }: { s: Settings; host: boolean }) {
             ))}
           </select>
         </Field>
+        {s.mode === 'guess' && !s.kids && <LevelField s={s} set={set} />}
         {s.mode === 'guess' && !s.kids && (
           <label class="check">
             <input type="checkbox" checked={s.hints} onChange={(e) => set({ hints: e.currentTarget.checked })} />

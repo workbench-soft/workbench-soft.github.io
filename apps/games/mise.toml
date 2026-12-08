@@ -20,7 +20,7 @@ run = "pnpm build && pnpm exec wrangler dev --port 8787"
 
 [tasks.deploy]
 description = "Build and deploy to Cloudflare"
-run = "pnpm build && pnpm exec wrangler deploy"
+run = "pnpm build && node scripts/kinetic-profile-deploy.ts"
 
 [tasks."app:android"]
 description = "Build the pages, copy them into the Android app and open Android Studio"

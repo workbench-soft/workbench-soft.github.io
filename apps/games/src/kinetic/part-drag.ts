@@ -2,9 +2,30 @@ import { canEditScene } from './scene-edit-guard.ts';
 import type { EditorState } from './state.ts';
 import { updateFeedback } from './feedback-ui.ts';
 import { placementSnap } from './placement-snap.ts';
+import { isPart, type Part } from '../shared/machine.ts';
+import { locked } from '../shared/machine-levels.ts';
+import { samePose } from '../shared/machine-edit-base.ts';
+import { selectionCount } from './selection-state.ts';
+
+function currentBase(s: EditorState) {
+  const drag = s.drag;
+  return drag && s.design.parts.find((part) => part.id === drag.id);
+}
+
+function canContinue(s: EditorState, base: Part | null | undefined) {
+  return (
+    !!s.drag &&
+    !!base &&
+    s.selected === base.id &&
+    selectionCount(s) === 1 &&
+    !locked(base.id) &&
+    canEditScene(s) &&
+    samePose(s.drag.base, base)
+  );
+}
 
 export function movePartDrag(s: EditorState, point: { x: number; y: number }) {
-  if (!s.drag || !canEditScene(s)) return;
+  if (!s.drag || !canEditScene(s) || !Number.isFinite(point.x) || !Number.isFinite(point.y)) return;
   const part = s.current.get(s.drag.id);
   if (!part) return;
   const target = { x: s.drag.x + point.x - s.drag.startX, y: s.drag.y + point.y - s.drag.startY };
@@ -12,18 +33,44 @@ export function movePartDrag(s: EditorState, point: { x: number; y: number }) {
   Object.assign(part, { x: snap.x, y: snap.y });
 }
 
+function restoreBase(s: EditorState, id: string, base: Part | null | undefined) {
+  if (base) s.current.set(id, { ...base });
+  else s.current.delete(id);
+}
+
 export function finishPartDrag(s: EditorState, commit: boolean, reason: string) {
-  if (!s.drag) return;
-  const part = s.current.get(s.drag.id);
-  const base = s.design.parts.find((p) => p.id === s.drag?.id);
-  const changed = part && (part.x !== s.drag.x || part.y !== s.drag.y);
-  const sent =
-    changed &&
-    commit &&
-    canEditScene(s) &&
-    s.send({ t: 'edit', base: s.drag.base, part: { ...s.drag.base, x: part.x, y: part.y } });
-  if (part && base && (!commit || (changed && !sent))) Object.assign(part, base);
-  if (!commit) updateFeedback('notice', reason);
-  else if (sent && part && placementSnap(s, part).target)
+  const drag = s.drag;
+  if (!drag) return;
+  const part = s.current.get(drag.id);
+  const base = currentBase(s);
+  const changed = part && (part.x !== drag.x || part.y !== drag.y);
+  if (!commit || !canContinue(s, base)) {
+    restoreBase(s, drag.id, base);
+    updateFeedback('notice', commit ? 'Move cancelled because the selection or workshop changed.' : reason);
+    return;
+  }
+  if (!changed || !part) return;
+  const next = { ...drag.base, x: part.x, y: part.y };
+  if (!isPart(next)) {
+    restoreBase(s, drag.id, base);
+    updateFeedback('notice', 'Move cancelled. Place the part inside the workshop bounds.');
+    return;
+  }
+  if (samePose(drag.base, next) || !s.send({ t: 'edit', base: drag.base, part: next })) {
+    restoreBase(s, drag.id, base);
+    return;
+  }
+  if (placementSnap(s, part).target)
     updateFeedback('notice', 'Mechanical spacing aligned. Connect the parts to engage them.');
+}
+
+// Full snapshots already replaced the preview; cancellation must not restore stale poses.
+export function restorePartDrag(s: EditorState, previous: Part | undefined | null, replaced: boolean) {
+  if (!s.drag) return;
+  if (!replaced && previous?.id === s.drag.id && isPart(previous) && canContinue(s, currentBase(s))) {
+    s.current.set(previous.id, previous);
+    return;
+  }
+  s.drag = null;
+  updateFeedback('notice', 'Move cancelled because the shared part or simulation changed.');
 }

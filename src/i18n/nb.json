@@ -909,7 +909,11 @@
             ["Systemstatusfeltmeny", "Et høyreklikk på ikonet åpner menyen."],
             ["Beslutningslogg", "En loggfil viser hva Langflip bestemte for hvert ord, og hvorfor."],
             ["Oppdatering fra GitHub", "Ser etter en ny versjon én gang om dagen og oppdaterer seg med ett klikk."],
-            ["Velkomst ved første start", "En dialog nevner tastene og viser hvor ikonet sitter."]
+            ["Velkomst ved første start", "En dialog nevner tastene og viser hvor ikonet sitter."],
+            [
+              "Unntaksvindu",
+              "Rediger ord som skal stå som skrevet, og ord som alltid skal rettes. Lim inn flere ord, lagre begge listene eller avbryt uten å endre innstillingene."
+            ]
           ]
         }
       ]
@@ -1033,6 +1037,10 @@
             [
               "Finn riktig kontekst",
               "Kildekartet og ferdighetskatalogen hjelper agenter å laste bare reglene for riktig repo. Skychatter trenger tilgang til kildene."
+            ],
+            [
+              "Generering av tilgjengelighetstester",
+              "Forhåndsvis og bruk tilgjengelighetskodemoden, fullfør reelle rendringstester og kontroller at alle skrevne testsuiter oppdages. Kjør uavhengige revisjoner og sjekk at ny kjøring ikke endrer noe."
             ]
           ]
         }
@@ -1105,6 +1113,14 @@
             [
               "Søk",
               "Hver side har tittel, beskrivelse og bildekort for søk og lenkeforhåndsvisning. En egen side dekker Sutherland Shire."
+            ],
+            [
+              "Tilgjengelighetskontroller",
+              "Tastaturstyrte bildevisere, lesbare bildetekster, navngitte kontroller og redusert bevegelse. Produksjonssider, skjemaer og studiovisninger testes i skrivebords- og mobilbredder."
+            ],
+            [
+              "Pålitelig gjenoppretting",
+              "Prøv midlertidig mislykket galleri eller tilgjengelighet på nytt uten å miste valg. Avbrutte bestillinger beholder opplysningene, og bekreftede bestillinger forblir bekreftet selv ved visningsfeil."
             ]
           ]
         }
@@ -1131,6 +1147,10 @@
             [
               "Søk",
               "Yandex og Google leser tittel, beskrivelse, delingsbilde og strukturerte data på hver side. Nettstedskartet viser sidene."
+            ],
+            [
+              "Gjenopprettbare generatorforespørsler",
+              "Fortsett å vente på en eksisterende bildegenerering etter tilkoblingsfeil eller ny lasting uten en duplikatforespørsel. Vedleggs- og utkastfeil beholder arbeidet og tilbyr nytt forsøk eller erstatning."
             ]
           ]
         }
@@ -1174,6 +1194,14 @@
             [
               "Språk og oppdateringer",
               "Appen følger språket på telefonen, og Innstillinger har 9 å velge mellom. Ved hver start ser den etter en nyere APK og tilbyr å installere den."
+            ],
+            [
+              "Gjenoppretting av søk",
+              "Ved leverandørfeil beholdes vellykkede tilbud, søk og produsent; bare mislykkede kilder prøves på nytt. Ugyldig antall beholder siste gyldige totalsum."
+            ],
+            [
+              "Produsentsøk",
+              "Velg produsent fra katalogen, søk med eller uten produktnavn eller filtrer direkte fra et tilbuds- eller kartkort. Produsent og selger vises separat."
             ]
           ]
         }
@@ -1994,6 +2022,14 @@
             [
               "Appikon og butikkoppføring",
               "En myk, smilende hjerne på en ferskenfarget flis. Android-appen kommer på Google Play når gjennomgangen er godkjent, og iPhone-appen følger etter."
+            ],
+            [
+              "Gjenoppretting av utkast",
+              "Redigeringen beholder et lokalt utkast og tilbyr gjenoppretting eller bekreftet forkasting. Prøv lagring på nytt eller eksporter sikkerhetskopi; nyere endringer overlever treg lagring."
+            ],
+            [
+              "Gratis spill og gjenoppretting av priser",
+              "Se gratis spill, inkludert ukens gratisspill, med et filter som kan deles. Prøv utilgjengelige butikkpriser på nytt uten å logge ut."
             ]
           ]
         }
@@ -2121,6 +2157,10 @@
             [
               "ComfyStack-video og bilder fra roboten",
               "Klippflisen animerer omslaget med LTX 2.3 i en lokal ComfyUI, synker leppene til hver sang, lukker loopen med Wan 2.2 og skalerer til 1080p med SeedVR2. Uten omslag tegner en robot ett i Gemini, Google Flow, Krea eller SeaArt."
+            ],
+            [
+              "Kataloggjenoppretting",
+              "Behold en ulagret biblioteksmappe ved feil, gjenåpning av innstillinger eller språkbytte. Prøv lasting og lagring på nytt; bekreftelser starter på Avbryt og gjenoppretter fokus."
             ]
           ]
         }

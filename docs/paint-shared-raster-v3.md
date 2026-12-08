@@ -1,0 +1,27 @@
+# Paint P25: guarded V3 raster appends
+
+The first synchronized raster contract accepts one nonempty sparse
+patch for an ordinary visible, unlocked, nondeleted raster layer.
+The client prepares an exact Yjs delta from the admitted canonical
+snapshot and binds it to the current epoch, revision, author and
+request ID. Existing corrections and original pixels outside the
+patch are retained. The preparation does not touch the live editor,
+send network requests or publish speculative pixels.
+
+The isolated Worker applies the same value-level admission and
+additionally verifies existing Yjs layer, metadata and operation
+identities. An ordinary V3 commit must either be a guarded correction
+or append exactly one new raster patch without rewriting old
+operations or layer structure. Viewers and protected targets cannot
+write; repeated exact requests return their durable receipt. Other
+structural, result and history transactions remain intentionally
+gated pending their explicit V3 admission contracts. V1/V2 remain
+unchanged.
+
+Tests exercise real Yjs patch preparation and correction preservation,
+stale and viewer rejection, protected layers, and actual Worker
+commit admission, exact retries and rejection of structural changes.
+The [durable raster outbox](paint-shared-raster-outbox.md) shares the
+existing receipt and checkpoint pipeline. [Combined history](paint-shared-combined-history.md) is now wired
+into the session. [Canvas gesture integration](paint-shared-raster-gestures.md)
+uses this guarded contract. Generation transitions remain required. The production V3 flags remain disabled.

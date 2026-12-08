@@ -66,8 +66,12 @@ Authenticated owners and editors earn room credit through accepted contributions
 to the current mission, including successful edits using older clients.
 Participation is stored with the design change, so disconnecting before victory
 does not remove an earned entitlement. Rejected edits and viewers do not
-earn credit. The server uses the authenticated participant, not an ID supplied
-in an edit message.
+earn credit. Selecting a mission replaces the blueprint and clears the
+abandoned round's participation, even when selecting the same mission again.
+Reset retains the current design and its existing contributors; it does not
+turn the Reset gesture itself into an earned contribution. Previously committed
+completions remain unchanged. The server uses the authenticated participant,
+not an ID supplied in an edit message.
 
 The progress panel synchronizes the participant's saved room credits to this
 device. If the request or local save fails, synchronization retries after
@@ -94,6 +98,11 @@ can explicitly resume. Duplicate socket close/error events do not save twice.
 
 The release transport smoke exercises real WebSocket fanout and reconnects
 at 2, 4 and 12 connections, and compares the paused snapshot across peers.
+It also closes every socket after the 12-peer pause, observing each departure
+through the final peer's server-reported count. After closing the final socket,
+a new connection must observe a single peer and the identical run identity,
+bodies, tick, elapsed time and control revision before resetting. This is empty-room reconnect coverage, not a forced
+Worker restart or proof of hibernation.
 The private browser smoke additionally checks that the last editor leaving
 pauses a workshop while a viewer remains, and that the same authenticated
 owner returns to the same paused tick and remaining budget. These checks
@@ -130,9 +139,11 @@ running client also reconnects if accepted physics frames stop for 10 seconds,
 even if transport heartbeat replies continue. Hidden and idle clients do not
 run this stream watchdog.
 
-These changes are merged in #1035, #1037, #1043 and #1047; final cumulative
-production acceptance remains pending. Account-backed cross-device progress
-and the complete multiplayer recovery acceptance matrix are separate work.
+The cumulative production release `36821dcf` verified HTTP and compiled assets,
+shared WebSocket transport, resumed paused state and room recovery with 2, 4
+and 12 peers. This is scoped recovery evidence, not the complete multiplayer
+fault-injection or account-backed synchronization acceptance matrix. See the
+[Games release run](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47989652625).
 
 ## Versioned verified credits (profile foundation)
 
@@ -157,9 +168,13 @@ outstanding transfer codes. Sessions expire after one year; signing out of the
 last device without another authorized device leaves the guest profile
 unrecoverable. Codes belong in request bodies, not links or backups.
 
-These are backend guest-profile identity endpoints, not signed-in accounts.
-The public route is disabled by default (`PROFILE_API_ENABLED=0`) until
-abuse controls and recovery acceptance are ready.
+These are guest-profile identity endpoints, not account-provider sign-in.
+The local/default Worker configuration keeps profiles disabled. Production
+browser profiles and erasure were activated together on release `36821dcf`
+after the isolated acceptance, ingress limits and deployment inventory checks
+passed. Native profile access, custom publication and community remain gated.
+When profiles are disabled, same-origin availability reads report that state
+without accessing profile storage; writes and workshop links stay blocked.
 An explicit room-to-profile link requires both same-origin authenticated
 sessions. A room participant can link to only one profile; a conflicting
 link is refused. The room commits the earned-credit ledger and its delivery
@@ -169,6 +184,52 @@ exponential retry delays capped at 15 minutes. Remote writes merge
 idempotently, including delivery for disconnected players. Acknowledging an
 older snapshot cannot discard credit earned during the request. The room
 does not wait for remote delivery before committing a victory.
+The recovery tests include a remote commit followed by a failed local delivery
+acknowledgement write: the pre-scheduled watchdog permits a retry without
+adding another completion or losing previous profile achievements.
+The isolated profile acceptance additionally builds a real campaign mechanism
+through authenticated WebSocket clients with explicit loopback upgrade headers,
+disconnects its contributor before
+victory, checks the same versioned credit on two guest-device credentials and
+rejects credit for an idle editor and a viewer. The reconnect/replay case
+compares the saved mechanism, revision and all participant/profile ledgers
+after everyone leaves and the owner wins the same mission again. Rejoining
+is not equivalent to forcing Durable Object eviction or a Worker restart.
+A separate CI harness saves a real victory and settled profile credit, kills
+its isolated local Worker process group, starts a new process against the
+same SQLite storage and checks the exact saved design, revision, victory,
+room credit, profile link and both guest credentials. A second case uses a
+temporary local-only Worker entrypoint that returns 503 for internal profile
+credit deliveries while preserving real room storage and profile reads. It
+requires an observed failed earned-credit delivery, a pending link and an
+unchanged profile before killing the Worker. With the normal entrypoint
+restored, the same storage must deliver the exact earned credit to both
+credentials. A third case commits earned credit in the real profile object
+but loses its acknowledgement: both devices must already see the credit while
+the room still has pending delivery. After a hard restart, the normal Worker
+must settle that delivery without adding or changing any completion.
+Temporary configuration, credentials and storage are removed.
+A fourth case runs separate sandbox rooms with 2, 4 and 12 distinct
+private-workshop members connected until an active checkpoint is due, then
+kills the Worker before any deliberate client disconnect. All members must
+rejoin with their original identities and roles and agree on the restored
+paused run, revision, design, checkpoint and completion history. An editor
+must resume the same world and all clients must receive advancing frames. An isolated
+Worker subclass records the actual live positions, velocities, goals and
+signals at the committed checkpoint tick before the crash; recovery with the
+normal entrypoint must match that witness within 1e-6. Node replay differences
+are reported separately, not treated as proof of cross-runtime equivalence.
+The test measures rollback against the last sampled live frame (target
+5 seconds / 300 ticks) and requires explicit resume of that same run. These local tests never touch
+production accounts and do not substitute for native, signed-in account or
+production eviction acceptance. Focused continuation regressions reconstruct
+versioned checkpoints at four different ticks in a valid sandbox with a
+switched gear train, soft spring, contact and timed circuit, then advance each
+reconstructed branch alongside the original uninterrupted world. They compare
+physical state, clock budget, constraints, signal and contact episodes and
+objective progress. A second fixture uses authored mission -62 (Two seconds
+delay) and requires the same validated winning tick after reconstruction.
+These tests check same-runtime equivalence, not every mechanism or runtime.
 
 The campaign map includes a guest profile panel and a separate verified-profile
 progress filter. Create or transfer a guest profile, explicitly link the current
@@ -177,10 +238,18 @@ sign-out. Codes stay in memory and request bodies, never in local backups.
 Profile results are not copied into the device ledger or shared workshop history.
 An unavailable profile clears its displayed results until refreshed.
 
-Account-provider integration, abuse limits,
-unlink/deletion controls and cross-device acceptance remain open. Offline data
-and arbitrary browser credit writes are never trusted as
-verified results. The storage tests do not establish signed-in synchronization.
+To permanently delete a guest profile, use the explicit confirmation in the
+profile panel or the [profile deletion page](https://games.workbench-soft.com/games/kinetic-profile/).
+Deletion revokes the devices and unused transfer codes and schedules bounded
+cleanup of linked workshops; it does not erase the shared workshop's earned
+credit ledger. Isolated acceptance verified two-workshop cleanup, ingress limits
+and device/transfer revocation; the production activation smoke independently
+verified revocation for a disposable profile. See the
+[custom missions and privacy guide](kinetic-custom-missions.md) and
+[release evidence](../../../specs/kinetic-studio/08-status.md).
+Account-provider integration, native identity and complete cross-device progress
+acceptance remain open. Offline data and arbitrary browser credit writes are
+never trusted as verified results.
 
 ## Content and compatibility contract
 
@@ -243,3 +312,19 @@ independent human acceptance and its machine-readable evidence report.
   mappings, with regression tests for the compatibility boundary.
 - Added explicit incomplete human-playtest reporting; no playtest results or
   confirmed difficulty claims are supplied by automated tests.
+
+### Live room admission failure boundary
+
+After the successful private publication activation, repeated room upgrade
+and anonymous membership probes returned Cloudflare 1101 while the room
+runtime source remained unchanged. The independent diagnostic on
+[48026029739](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48026029739)
+reproduced HTTP 500; its scoped Observability query returned no matching
+error evidence. This did not establish a root cause. Public Kinetic room
+forwarding now catches exceptions from the Durable Object binding and returns
+an explicit non-cacheable 503 with a fixed failure category. The live smoke
+records only that category; unknown exceptions remain failures. Successful
+responses (including WebSocket upgrades), normal denials and returned error
+responses are preserved, and no operation is retried at this boundary.
+The category is diagnostic, not proof of service recovery. Production smoke
+must still verify the actual room transport before the incident is closed.

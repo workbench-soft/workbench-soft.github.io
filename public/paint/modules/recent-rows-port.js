@@ -1,9 +1,5 @@
-/**
- * @typedef {{id: string, name?: string, updated: number}} RecentEntry
- * @typedef {{entries: RecentEntry[], busy: boolean, hasMore: boolean, message: string}} RecentRowsState
- */
+// Generated from src/paint/engine/recent-rows-port.ts. Do not edit directly.
 export function createRecentRows(runAction, expand, recovery) {
-  /** @type {RecentRowsState} */
   let state = { entries: [], busy: false, hasMore: false, message: 'Loading recent projects…' };
   const listeners = new Set();
   const port = {

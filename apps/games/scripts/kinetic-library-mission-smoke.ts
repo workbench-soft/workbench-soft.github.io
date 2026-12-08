@@ -10,9 +10,14 @@ export async function libraryMissionSmoke(page: Page) {
   const original = await hamster.elementHandle();
   await hamster.press('Enter');
   await librarySelected(page, 'hamster');
+  assert.equal(await search.isVisible(), false, 'Task stock is shown before catalogue filters');
+  await page.locator('#library-options > summary').click();
   await search.fill('wood');
   await page.getByText('No matching parts. Change the filters.', { exact: true }).waitFor();
+  assert.equal(await page.locator('#library-results').getAttribute('class'), 'library-results');
   const show = page.getByRole('checkbox', { name: 'Show unavailable parts', exact: true });
+  if ((await page.locator('#library-options').getAttribute('open')) === null)
+    await page.locator('#library-options > summary').click();
   await show.press('Space');
   await page.locator('[data-kind="crate"]').waitFor({ state: 'visible' });
   assert.equal(await page.locator('[data-kind="crate"]').isDisabled(), true);
@@ -67,6 +72,8 @@ export async function libraryMissionSmoke(page: Page) {
 export async function libraryUnavailableTouch(page: Page) {
   await openPanel(page, 'library');
   const reveal = page.getByRole('checkbox', { name: 'Show unavailable parts', exact: true });
+  if ((await page.locator('#library-options').getAttribute('open')) === null)
+    await page.locator('#library-options > summary').tap();
   await libraryTarget(page, reveal.locator('..'));
   await reveal.locator('..').tap();
   assert.equal(await reveal.isChecked(), true);

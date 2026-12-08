@@ -1,0 +1,41 @@
+name: Kinetic live room diagnostics
+
+# Observe the current deployment independently of a new upload.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/kinetic-room-observability*.ts'
+      - '.github/workflows/kinetic-live-room-diagnostics.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kinetic-live-room-diagnostics
+  cancel-in-progress: false
+
+jobs:
+  diagnose:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78
+      - name: Test scoped telemetry projection
+        run: mise x -- node --test scripts/kinetic-room-observability.test.ts
+      - name: Diagnose a disposable anonymous room admission
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: mise x -- node scripts/kinetic-room-observability-run.ts
+      - name: Verify the current live release and transport if admission recovered
+        env:
+          KINETIC_TEST_ORIGIN: https://games.workbench-soft.com
+        run: |
+          expected="$(mise x -- node --input-type=module -e 'const r = await fetch("https://games.workbench-soft.com/games/kinetic/release.json", {redirect:"error",cache:"no-store",signal:AbortSignal.timeout(10000)}); if(!r.ok) throw Error("Release unavailable"); const {commit}=await r.json(); if(!/^[a-f0-9]{40}$/.test(commit)) throw Error("Invalid release"); console.log(commit)')"
+          KINETIC_EXPECTED_COMMIT="$expected" mise x -- node apps/games/scripts/kinetic-production-smoke.ts

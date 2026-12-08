@@ -1,4 +1,5 @@
 import { linkRoomProfile } from './machine-room-profile-runtime.ts';
+import { eraseRoomProfile } from './machine-room-profile-erasure.ts';
 import { bootstrapFork } from './machine-private-fork.ts';
 import type { MachineRoomSession } from './machine-room-session.ts';
 import { personalCreditResponse } from './machine-credit-http.ts';
@@ -22,8 +23,10 @@ export async function fetchMachineRoom(
   session: MachineRoomSession,
   env?: Env,
 ): Promise<Response> {
-  const path = new URL(request.url).pathname;
-  if (path.endsWith('/profile-link'))
+  const url = new URL(request.url);
+  if (url.origin === 'https://kinetic-room.internal') return eraseRoomProfile(request, storage, env);
+  const path = url.pathname;
+  if (path.endsWith('/profile-link') || path.endsWith('/profile-unlink'))
     return env ? linkRoomProfile(request, members, storage, env) : new Response('Not found', { status: 404 });
   if (path.endsWith('/credits')) return personalCreditResponse(request, members, storage);
   if (path.startsWith('/games/ws/machine-private/')) {

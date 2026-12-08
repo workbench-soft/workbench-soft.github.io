@@ -1,12 +1,7 @@
 import { signal } from '@preact/signals';
 import { isLang, type ChatMsg, type Lang } from '../shared/protocol.ts';
-import de from './locales/de.ts';
-import es from './locales/es.ts';
-import fr from './locales/fr.ts';
-import ja from './locales/ja.ts';
-import ko from './locales/ko.ts';
-import nb from './locales/nb.ts';
-import zh from './locales/zh.ts';
+import { allDicts } from './locales/index.ts';
+import type { LevelKey, OwnKey } from './locales/levels.ts';
 import { load, save } from './storage.ts';
 
 const en = {
@@ -160,9 +155,9 @@ const en = {
   sys_needMore: 'This game needs {word} players or more',
 };
 
-export type Key = keyof typeof en;
+export type Key = keyof typeof en | LevelKey;
 
-const ru: Record<Key, string> = {
+const ru: Record<OwnKey, string> = {
   appName: 'Workbench Games',
   pickAnimal: 'Нажми на своего зверька',
   nameOptional: 'Твоё имя (можно не писать)',
@@ -313,7 +308,7 @@ const ru: Record<Key, string> = {
   sys_needMore: 'Для этой игры нужно от {word} игроков',
 };
 
-export const dicts: Record<Lang, Record<Key, string>> = { en, ru, de, fr, es, zh, ja, ko, nb };
+export const dicts = allDicts(en, ru);
 
 function startLang(): Lang {
   const saved = load('lang');

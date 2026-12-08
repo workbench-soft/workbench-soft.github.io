@@ -1,3 +1,4 @@
+import { currentV3Editor } from './shared-v3-editor-loader.js';
 import { bakeCorrection } from './color-correction-bake.js';
 import { captureCompositionTarget } from './color-correction-composition-capture.js';
 import { currentCorrectionRenderer } from './color-correction-renderer.js';
@@ -13,6 +14,12 @@ export async function openCompositionSession(
 ): Promise<ColorCorrectionPanelSession> {
   const target = await captureCompositionTarget(options);
   const renderer = currentCorrectionRenderer();
+  if (target.sharedCorrection)
+    return renderer.attachCompositionFullScopeSession(
+      currentV3Editor().createSharedCompositionSession(target, locale, renderer),
+      target,
+      makeCanvas,
+    );
   const before = target.before;
   const session = renderer.createCompositionCorrectionSession(before, {
     assertCurrent: target.assertCurrent,
@@ -30,7 +37,7 @@ export async function openCompositionSession(
       remember(previous);
     },
   });
-  return {
+  const panel: ColorCorrectionPanelSession = {
     target: '',
     targetKind: target.targetKind,
     index: target.index,
@@ -57,4 +64,5 @@ export async function openCompositionSession(
       : {}),
     cancel: session.cancel,
   };
+  return renderer.attachCompositionFullScopeSession(panel, target, makeCanvas);
 }

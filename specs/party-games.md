@@ -467,3 +467,36 @@ score, since the browser keeps a secret token.
   `zh-CN`, `ja-JP`, `ko-KR` and `no-NO`, with the game names of the app
   catalogs. The Play Developer API sets them in one edit.
 - **Left** a launch check of the bundle on an emulator before the upload.
+
+### 2026-12-07 Word levels from the shared pool, slow letter hints, shared drawing tools
+
+- **Why** the owner asked for guess the drawing to offer 3 words at a chosen
+  level, with hard words from real C2 English and now and then a simpler one,
+  from the same pool as Memoire. The word should open up bit by bit while the
+  artist draws, up to half its letters. Both drawing games should use the
+  drawing tools of the shared package.
+- **How**
+  - **Level** the host picks Easy, Medium or Hard in the lobby. Easy keeps the
+    hand made lists of things to draw, in each of the 9 languages. Medium and
+    Hard take nouns from `@workbench-soft/word-pool` in English and Russian:
+    Medium aims at B2 with some B1 and C1, Hard at C2 with about 1 word in 5
+    from C1 or B2. Another word language keeps the hand made list.
+  - **Three words** the artist still picks 1 of 3, none used before in the
+    game.
+  - **Hints** the letters open evenly over the whole turn, up to half the
+    letters of the word, so a 10 letter word shows 5 by the end.
+  - **Drawing tools** `@workbench-soft/drawing-core` gives the line, arrow,
+    rectangle and circle in both drawing games. Shift snaps a line to 45° and
+    makes a square or a round circle. Alt draws from the centre.
+- **Changes**
+  - `apps/games/package.json`, `vendor/` the two shared packages.
+  - `apps/games/src/shared/protocol.ts` the `difficulty` setting, `medium` by
+    default. An old app sends none, and the room keeps the default.
+  - `apps/games/src/server/word-source.ts`, `word-levels.ts` the pool, the
+    level plan and the 3 choices. `guess.ts` the hint timing.
+  - `apps/games/src/game/Lobby.tsx` the level picker, `i18n.ts` and
+    `locales/` its labels and the arrow in 9 languages.
+  - `apps/games/src/drawing/Board.tsx`, `shapes.ts` the shared geometry.
+- **Steps** this entry, then the code with tests, then the docs.
+- **Docs** `apps/games/docs/features.md`, `apps/games/docs/user-flows.md`,
+  `apps/games/CHANGELOG.md`.

@@ -1,5 +1,5 @@
+// Generated from src/paint/engine/viewport-command-port.ts. Do not edit directly.
 import { registerPaintPort } from './paint-port-registry.js';
-
 export function viewportPresentation(zoom, wheelMode) {
   return {
     percent: Math.round(zoom * 100),
@@ -8,8 +8,6 @@ export function viewportPresentation(zoom, wheelMode) {
     wheelMode,
   };
 }
-
-// Only UI-visible changes are published, never the pointer or canvas pixels.
 export function publishViewportPort(target, commands, zoom, wheelMode, releaseNative = () => {}) {
   let state = viewportPresentation(zoom, wheelMode);
   const listeners = new Set();

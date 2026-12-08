@@ -1,14 +1,11 @@
+// Generated from src/paint/engine/recovery-store.ts. Do not edit directly.
 import { openDB } from '../vendor/idb/index.js';
 import { readRecoveryDrafts } from './recovery-drafts.js';
 import { runRecoveryTransaction } from './recovery-transaction.js';
-
 export { runRecoveryTransaction } from './recovery-transaction.js';
 export { writeRecoveryProject, deleteRecoveryProject } from './recovery-drafts.js';
-
 const DATABASE = 'workbench-paint-recovery';
 const STORE = 'drafts';
-
-// Preserve the existing native IndexedDB schema.
 export function openRecoveryDatabase(onUnavailable = () => {}) {
   return new Promise((resolve, reject) => {
     let blocked = false;
@@ -34,7 +31,6 @@ export function openRecoveryDatabase(onUnavailable = () => {}) {
     }, reject);
   });
 }
-
 export function listRecoveryDrafts(db, ownId) {
   return runRecoveryTransaction(db, 'readonly', (store) => readRecoveryDrafts(store, ownId));
 }

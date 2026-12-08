@@ -18,11 +18,16 @@ export function SharedGenerationPanel({
   close: () => void;
 }) {
   const [versions, setVersions] = useState<SharedGenerations | null>(null);
+  const [refreshKey, setRefreshKey] = useState(0);
   const action = useSharedRoomAction();
   const refresh = useCallback(async () => {
     if (!port.generations) return;
+    setVersions(null);
     const result = await action.run(port.generations);
-    if (result) setVersions(result.value);
+    if (result) {
+      setVersions(result.value);
+      setRefreshKey((key) => key + 1);
+    }
   }, [port, action.run]);
   useEffect(() => {
     void refresh();
@@ -59,7 +64,15 @@ export function SharedGenerationPanel({
       {port.generations && !versions && !action.error && <p role="status">Loading previous version…</p>}
       {versions?.retained.length === 0 && <p>No previous server version is available.</p>}
       {versions && (
-        <SharedGenerationRows items={versions.retained} port={port} state={state} busy={pending} act={act} />
+        <SharedGenerationRows
+          key={refreshKey}
+          items={versions.retained}
+          version={{ epoch: versions.epoch, revision: versions.revision }}
+          port={port}
+          state={state}
+          busy={pending}
+          act={act}
+        />
       )}
       <SharedRoomActionError error={action.error} />
       <div className="dialog-actions">

@@ -3,7 +3,8 @@ import { render, type ComponentProps, type VNode } from 'preact';
 import { updateSelection } from './selection-ui.ts';
 import { cancelPointers } from './pointer-edit.ts';
 import { selectOnly, selectionIds } from './selection-state.ts';
-import type { SelectionPanel } from '../components/kinetic/SelectionPanel.tsx';
+import { SelectionPanel } from '../components/kinetic/SelectionPanel.tsx';
+import { SelectionDetailsPanel } from '../components/kinetic/SelectionDetailsPanel.tsx';
 import { part } from '../shared/machine-puzzle-builder.ts';
 import type { EditorState } from './state.ts';
 
@@ -25,14 +26,22 @@ describe('Inspector single and group selection callbacks', () => {
     const onSelect = vi.fn<(id: string) => void>((id) => selectOnly(s, id));
     const onGroupChange = vi.fn<() => void>();
     updateSelection(s, onSelect, onGroupChange);
-    const props = (vi.mocked(render).mock.calls.at(-1)![0] as VNode<ComponentProps<typeof SelectionPanel>>).props;
+    const trees = vi.mocked(render).mock.calls.map(([tree]) => tree as VNode);
+    const props = (
+      trees.findLast((tree) => tree.type === SelectionPanel) as VNode<ComponentProps<typeof SelectionPanel>>
+    ).props;
+    const group = (
+      trees.findLast((tree) => tree.type === SelectionDetailsPanel) as VNode<
+        ComponentProps<typeof SelectionDetailsPanel>
+      >
+    ).props;
     props.onSelect('b');
     expect(cancelPointers).toHaveBeenCalledWith(s);
     expect(s.firstLink).toBe('a');
     expect(selectionIds(s)).toEqual(['b']);
     expect(onSelect).toHaveBeenCalledExactlyOnceWith('b');
     expect(onGroupChange).not.toHaveBeenCalled();
-    props.onToggle('a');
+    group.onToggle('a');
     expect(selectionIds(s)).toEqual(['b', 'a']);
     expect(s.firstLink).toBe('');
     expect(onGroupChange).toHaveBeenCalledOnce();

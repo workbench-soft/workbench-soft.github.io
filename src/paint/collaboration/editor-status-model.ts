@@ -7,6 +7,10 @@ export const editorStatusErrors: Record<EditorStatusError, string> = {
   conflict: 'The shared document changed in a way this editor cannot apply. Editing is paused. Export a copy.',
   projection: 'Shared changes could not be displayed. Editing is paused. Export a copy before leaving.',
   commit: 'An edit could not be shared. Editing is paused. Export a project copy before leaving.',
+  'rejected-draft':
+    'The server rejected a change after another edit. Your original draft is saved locally. Leave, then open its cached copy from Saved shared projects to export or discard it. This view shows the current server artwork.',
+  'rejected-copy':
+    'This read-only recovery copy contains the rejected change. Export it before discarding. The server artwork is unaffected.',
 };
 
 export function normalizeEditorStatus(value: Partial<EditorStatusSnapshot>): EditorStatusSnapshot {
@@ -51,6 +55,7 @@ export function editorConnectionLabel(state: EditorStatusSnapshot) {
 
 export function editorSaveMessage(state: EditorStatusSnapshot) {
   if (state.durable && !state.pendingOperations && !state.error) return 'Server save confirmed.';
+  if (state.error === 'rejected-draft' || state.error === 'rejected-copy') return 'Rejected change retained locally.';
   if (state.pendingOperations)
     return `${state.pendingOperations} local change${state.pendingOperations === 1 ? '' : 's'} awaiting server confirmation.`;
   return state.providerSynced

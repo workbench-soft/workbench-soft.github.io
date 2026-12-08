@@ -1,3 +1,4 @@
+// Generated from src/paint/engine/model-config.ts. Do not edit directly.
 export const upscaleModels = {
   photo: {
     repo: 'realesrgan-x4plus',
@@ -22,7 +23,6 @@ export const upscaleModels = {
   },
 };
 export const modelCacheName = 'workbench-paint-models-v1';
-// SHA-256 and byte lengths match the integrity-verified onnxruntime-web@1.22.0 npm package.
 export const runtimeIntegrity = {
   'ort.webgpu.min.mjs': {
     hash: 'e131e81c9324807e1e6f9103e8f8e936112827dcc9993cde9407a333b1f07ae0',

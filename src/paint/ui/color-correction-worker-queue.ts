@@ -30,6 +30,15 @@ export function createLatestColorQueue<V, R>(
       pump();
     },
     current: () => active,
+    // The queued CPU callback has not started yet; replace obsolete work without dispatching again.
+    takeLatest(id: number) {
+      if (closed || active?.id !== id) return undefined;
+      if (waiting) {
+        active = waiting;
+        waiting = undefined;
+      }
+      return active;
+    },
     dispose() {
       closed = true;
       active = waiting = undefined;

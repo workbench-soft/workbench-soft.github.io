@@ -36,4 +36,20 @@ describe('shared project presentation', () => {
     expect(output).toContain('1 local change awaiting server confirmation.');
     expect(output).not.toContain('Server save confirmed');
   });
+  it('distinguishes the current shared version from the rejected recovery copy and gates deletion', () => {
+    const port = getEditorStatus(new EventTarget());
+    const current = normalizeEditorStatus({ role: 'editor', error: 'rejected-draft', pendingOperations: 1 });
+    const cached = normalizeEditorStatus({ role: 'viewer', error: 'rejected-copy', pendingOperations: 1 });
+    const online = renderToStaticMarkup(<SharedProjectPanel state={current} port={port} />);
+    expect(online).toContain('Rejected change retained locally.');
+    expect(online).toContain('Saved shared projects');
+    expect(online).toContain('Export current server version');
+    expect(online).not.toContain('Discard rejected change');
+    const recovery = renderToStaticMarkup(<SharedProjectPanel state={cached} port={port} />);
+    expect(recovery).toContain('This read-only recovery copy contains the rejected change.');
+    expect(recovery).toContain('Export project copy');
+    expect(recovery).toContain('Discard rejected change');
+    expect(recovery).not.toContain('Delete rejected change only');
+    expect(recovery).not.toContain('Server save confirmed.');
+  });
 });

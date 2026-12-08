@@ -1001,7 +1001,11 @@
               "Mise à jour depuis GitHub",
               "Cherche une nouvelle version une fois par jour et se met à jour en un clic."
             ],
-            ["Accueil au premier lancement", "Une fenêtre donne les touches et montre où se trouve l’icône."]
+            ["Accueil au premier lancement", "Une fenêtre donne les touches et montre où se trouve l’icône."],
+            [
+              "Fenêtre des exceptions",
+              "Modifiez les mots à laisser tels quels ou à corriger systématiquement. Collez plusieurs mots, enregistrez les deux listes ou annulez sans modifier les réglages."
+            ]
           ]
         }
       ]
@@ -1131,6 +1135,10 @@
             [
               "Découverte du contexte",
               "Une carte des sources et un catalogue de skills aident les agents à charger les règles du bon dépôt. Les chats cloud ont besoin d’un accès aux sources."
+            ],
+            [
+              "Génération de tests d’accessibilité",
+              "Prévisualisez et appliquez le codemod d’accessibilité, complétez les tests avec de vrais rendus et vérifiez la découverte de toutes les suites. Lancez des audits indépendants et vérifiez qu’une seconde application ne change rien."
             ]
           ]
         }
@@ -1209,6 +1217,14 @@
             [
               "Recherche",
               "Chaque page a un titre, une description et une photo pour la recherche et les aperçus de lien. Une page locale couvre le Sutherland Shire."
+            ],
+            [
+              "Contrôles d’accessibilité",
+              "Visionneuses au clavier, légendes lisibles, commandes nommées et réduction des animations. Les pages de production, formulaires et vues du studio sont testés sur ordinateur et téléphone."
+            ],
+            [
+              "Récupération fiable",
+              "Relancez une galerie ou une demande de disponibilité temporairement en échec sans perdre la sélection. Une réservation interrompue conserve les données ; une réservation confirmée reste confirmée même si l’affichage échoue."
             ]
           ]
         }
@@ -1241,6 +1257,10 @@
             [
               "Recherche",
               "Yandex et Google lisent le titre, la description, la photo de partage et les données structurées de chaque page. Le plan du site liste les pages."
+            ],
+            [
+              "Reprise des requêtes du générateur",
+              "Reprenez l’attente d’une génération existante après une perte de connexion ou un rechargement, sans créer de doublon. Les erreurs de pièces jointes ou de brouillon préservent le travail et permettent de réessayer ou de remplacer."
             ]
           ]
         }
@@ -1284,6 +1304,14 @@
             [
               "Langues et mises à jour",
               "L’app suit la langue du téléphone, et les Réglages en proposent 9. À chaque démarrage, elle cherche un APK plus récent et propose de l’installer."
+            ],
+            [
+              "Récupération de la recherche",
+              "En cas d’échec d’un fournisseur, conservez les offres obtenues, la recherche et le fabricant, et relancez seulement les sources en échec. Une quantité invalide garde le dernier total valide."
+            ],
+            [
+              "Recherche par fabricant",
+              "Sélectionnez un fabricant dans le catalogue, avec ou sans nom de produit, ou filtrez depuis une offre ou sa carte. Le fabricant et le vendeur sont affichés séparément."
             ]
           ]
         }
@@ -2173,6 +2201,14 @@
             [
               "Icône et fiche du store",
               "Un cerveau doux et souriant sur une tuile pêche. L’appli Android arrive sur Google Play après sa validation, l’appli iPhone suivra."
+            ],
+            [
+              "Récupération des brouillons",
+              "L’éditeur conserve un brouillon local et propose de le restaurer ou de confirmer son abandon. Relancez un stockage échoué ou exportez une sauvegarde ; les modifications récentes survivent à un enregistrement lent."
+            ],
+            [
+              "Jeux gratuits et récupération des prix",
+              "Parcourez les jeux gratuits, dont le jeu de la semaine, avec un filtre partageable. Relancez le chargement des prix indisponibles sans vous déconnecter."
             ]
           ]
         }
@@ -2315,6 +2351,10 @@
             [
               "Vidéo ComfyStack et images du robot",
               "La tuile des clips anime la couverture avec LTX 2.3 dans un ComfyUI local, cale les lèvres sur chaque chanson, ferme la boucle avec Wan 2.2 et passe en 1080p avec SeedVR2. Sans couverture, un robot en dessine une sur Gemini, Google Flow, Krea ou SeaArt."
+            ],
+            [
+              "Récupération du catalogue",
+              "Le dossier non enregistré reste disponible après un échec, la réouverture des réglages ou un changement de langue. Relancez le chargement ou l’enregistrement ; les confirmations ciblent Annuler et rendent le focus."
             ]
           ]
         }

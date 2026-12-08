@@ -1,5 +1,5 @@
+// Generated from src/paint/engine/upscale-result-view.ts. Do not edit directly.
 export { createUpscaleResultView } from './upscale-result-state.js';
-
 export function drawUpscalePreview(canvas, source) {
   if (!source) {
     canvas.width = canvas.height = 1;
@@ -12,7 +12,6 @@ export function drawUpscalePreview(canvas, source) {
   context.imageSmoothingQuality = 'high';
   context.drawImage(source, 0, 0, canvas.width, canvas.height);
 }
-
 export function renderNativeUpscaleResult($, state) {
   const canvas = $('upscalePreview');
   drawUpscalePreview(canvas, state.showingOriginal ? state.original : state.result);

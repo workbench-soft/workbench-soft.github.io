@@ -1,7 +1,6 @@
+// Generated from src/paint/engine/raster-commit-port.ts. Do not edit directly.
 import { createRegionPatch } from './collaboration-region.js';
 import { registerPaintPort } from './paint-port-registry.js';
-
-// Only completed local raster edits are published. No subscriber means no pixel reads.
 export function publishRasterCommits(target, reportError) {
   const listeners = new Set();
   registerPaintPort(target, 'raster-commits', {
@@ -10,7 +9,6 @@ export function publishRasterCommits(target, reportError) {
       return () => listeners.delete(listener);
     },
   });
-
   return function commit(kind, before, after, region) {
     if (!listeners.size || !region?.w || !region.h || !before || !after) return;
     try {

@@ -4,7 +4,7 @@ import { loadTutorial, saveTutorial, TUTORIAL_STORAGE_KEY } from './tutorial-sto
 import type { TutorialRecord } from './tutorial-types.ts';
 
 const STALE_TAB_KEY = 'kinetic-tutorial-stale-tab-v1';
-function tabStorage(): Storage | undefined {
+export function tabStorage(): Storage | undefined {
   try {
     return window.sessionStorage;
   } catch {
@@ -57,4 +57,18 @@ export function saveTutorialProgress(record: TutorialRecord) {
   const selected = readTutorialProgress();
   const matches = JSON.stringify(selected) === JSON.stringify(decodeTutorial(record));
   return { persistent, available: (persistent || tab) && matches };
+}
+
+export function clearTutorialProgress() {
+  const stores = [browserStorage(), tabStorage()].filter((store): store is Storage => !!store);
+  let cleared = stores.length > 0;
+  for (const store of stores) {
+    try {
+      if (store.getItem(TUTORIAL_STORAGE_KEY) !== null) store.removeItem(TUTORIAL_STORAGE_KEY);
+      if (store.getItem(TUTORIAL_STORAGE_KEY) !== null) cleared = false;
+    } catch {
+      cleared = false;
+    }
+  }
+  return cleared;
 }

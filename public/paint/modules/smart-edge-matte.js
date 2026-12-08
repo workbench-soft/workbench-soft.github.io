@@ -6,7 +6,6 @@ function contrast(pixels, background, i) {
     Math.abs(pixels[i + 2] - background[i + 2]),
   );
 }
-
 function strongestCore(pixels, background, nearest, seed, w, h) {
   let best = seed;
   let strength = contrast(pixels, background, seed * 4);
@@ -28,7 +27,6 @@ function strongestCore(pixels, background, nearest, seed, w, h) {
   }
   return best * 4;
 }
-
 function fringeAlpha(pixels, background, i, reference) {
   let dot = 0;
   let norm = 0;
@@ -46,7 +44,6 @@ function fringeAlpha(pixels, background, i, reference) {
   }
   return a >= 0.025 && error <= Math.max(10, Math.sqrt(norm) * 0.12) ? a : 0;
 }
-
 export function separateSmartEdges(pixels, repaired, nearest, w, h) {
   const object = new Uint8ClampedArray(pixels.length);
   const background = new Uint8ClampedArray(pixels);

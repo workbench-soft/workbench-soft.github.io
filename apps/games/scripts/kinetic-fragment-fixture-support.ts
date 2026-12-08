@@ -8,6 +8,7 @@ import { historyCommit, historySaved } from './kinetic-history-support.ts';
 import { fragmentDelete } from './kinetic-fragment-support.ts';
 
 export async function emptyFragmentWorkshop(page: Page, watches: HistoryWatch[]) {
+  await openPanel(page, 'inspector');
   if (historyState(watches[0]).level !== -1) {
     page.once('dialog', (dialog) => void dialog.accept());
     await page.locator('#level').selectOption('-1');

@@ -8,13 +8,16 @@ import {
 } from './machine-profile-access.ts';
 import type { RoomStorage } from './machine-room-storage.ts';
 import { RoomQueue } from './machine-room-queue.ts';
+import { PROFILE_ERASURE_KEY } from './machine-profile-erasure-marker.ts';
 
 export class ProfileSessions {
   private readonly queue = new RoomQueue();
   constructor(private readonly storage: RoomStorage) {}
 
   private async load(now: number) {
-    const saved = decodeProfileAccess((await this.storage.get([PROFILE_ACCESS_KEY])).get(PROFILE_ACCESS_KEY));
+    const entries = await this.storage.get([PROFILE_ACCESS_KEY, PROFILE_ERASURE_KEY]);
+    if (entries.has(PROFILE_ERASURE_KEY)) return;
+    const saved = decodeProfileAccess(entries.get(PROFILE_ACCESS_KEY));
     return saved && activeProfileAccess(saved, now);
   }
   private async save(record: ProfileAccess) {
@@ -34,7 +37,7 @@ export class ProfileSessions {
   }
   create(now = Date.now()) {
     return this.queue.run(async () => {
-      if (await this.load(now)) return;
+      if ((await this.storage.get([PROFILE_ERASURE_KEY])).has(PROFILE_ERASURE_KEY) || (await this.load(now))) return;
       return this.add({ schemaVersion: 1, sessions: [] }, now);
     });
   }

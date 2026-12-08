@@ -1,10 +1,10 @@
+// Generated from src/paint/engine/upscale-settings.ts. Do not edit directly.
 function derive(state) {
   return {
     ...state,
     startDisabled: state.busy || !state.valid || (state.model === 'seedvr2' && !state.seedAvailable),
   };
 }
-
 export function createUpscaleSettings(renderNative) {
   let state = derive({
     model: 'photo',
@@ -52,7 +52,6 @@ export function createUpscaleSettings(renderNative) {
     },
   };
 }
-
 export function renderNativeUpscaleSettings($, state) {
   $('upscaleModel').value = state.model;
   $('upscaleFactor').value = state.factor;

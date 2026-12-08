@@ -1,7 +1,7 @@
+// Generated from src/paint/engine/export-controller.ts. Do not edit directly.
 import { registerPaintPort } from './paint-port-registry.js';
 import { createNativeExportView } from './native-export-view.js';
 import { createExportJob } from './export-job.js';
-
 export function createExportController({
   $,
   image,
@@ -11,7 +11,7 @@ export function createExportController({
   beforeOpen,
   say,
   saveBlob,
-  eventTarget = /** @type {EventTarget | null} */ (null),
+  eventTarget = null,
 }) {
   const job = createExportJob({ image, makeCanvas, maxPixels, say, saveBlob });
   let native = $('exportDialog') ? createNativeExportView($, image, job, maxPixels) : null;
@@ -20,7 +20,6 @@ export function createExportController({
   let view = null;
   let request = null;
   const isOpen = () => Boolean(request) || Boolean(native?.isOpen());
-
   function open() {
     if (busy() || job.isBusy() || isOpen()) return;
     if (!view && !native) {
@@ -46,7 +45,6 @@ export function createExportController({
     }
     native.open();
   }
-
   if (eventTarget) {
     registerPaintPort(eventTarget, 'export-view', (show) => {
       native?.dispose();

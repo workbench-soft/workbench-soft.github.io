@@ -1,0 +1,87 @@
+import { useEffect, useRef, useState } from 'preact/hooks';
+import type { PlayerChallenge } from '../../shared/machine-custom-player.ts';
+import type { Part } from '../../shared/machine.ts';
+import type { SavedCustomAttempt } from '../../kinetic/custom-attempt-record.ts';
+import { CustomPlayerSavedList } from './CustomPlayerSavedList.tsx';
+import { CustomPlayerPanel } from './CustomPlayerPanel.tsx';
+
+export function CustomPlayerEntry() {
+  const [session, setSession] = useState<{ challenge: PlayerChallenge; initial?: Part[] }>();
+  const [message, setMessage] = useState('');
+  const [busy, setBusy] = useState(false);
+  const pending = useRef<object | undefined>(undefined);
+  const input = useRef<HTMLInputElement>(null);
+  const restore = useRef(false);
+  useEffect(
+    () => () => {
+      pending.current = undefined;
+    },
+    [],
+  );
+  useEffect(() => {
+    if (!session && restore.current) {
+      restore.current = false;
+      input.current?.focus();
+    }
+  }, [session]);
+
+  async function open(file: File) {
+    if (pending.current) return;
+    const request = {};
+    pending.current = request;
+    setBusy(true);
+    setMessage('Reading player challenge…');
+    try {
+      const { readPlayerSession } = await import('../../kinetic/custom-player-file.ts');
+      const value = await readPlayerSession(file);
+      if (pending.current !== request) return;
+      setSession({ challenge: value.challenge, initial: value.placed });
+      setMessage('');
+      restore.current = true;
+    } catch (error) {
+      if (pending.current === request)
+        setMessage(error instanceof Error ? error.message : 'Unable to open player challenge.');
+    } finally {
+      if (pending.current === request) {
+        pending.current = undefined;
+        setBusy(false);
+      }
+    }
+  }
+
+  function resume(attempt: SavedCustomAttempt) {
+    if (pending.current) return;
+    restore.current = true;
+    setMessage('');
+    setSession({ challenge: attempt.challenge, initial: attempt.placed });
+  }
+
+  return (
+    <section aria-label="Play a custom mission">
+      {!session && (
+        <label>
+          Open player challenge or saved attempt
+          <input
+            ref={input}
+            type="file"
+            accept=".json,application/json"
+            disabled={busy}
+            onChange={(event) => {
+              const file = event.currentTarget.files?.[0];
+              event.currentTarget.value = '';
+              if (file) void open(file);
+            }}
+          />
+        </label>
+      )}
+      {message && <output aria-live="polite">{message}</output>}
+      {!session && (
+        <>
+          <CustomPlayerSavedList disabled={busy} onOpen={resume} />
+          <CustomPlayerSavedList kind="recovery" disabled={busy} onOpen={resume} />
+        </>
+      )}
+      {session && <CustomPlayerPanel {...session} onClose={() => setSession(undefined)} />}
+    </section>
+  );
+}

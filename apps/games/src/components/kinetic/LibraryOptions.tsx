@@ -10,6 +10,7 @@ export type LibraryOptionsProps = {
   hasUnavailable: boolean;
   hasLesson?: boolean;
   hasBasics?: boolean;
+  compactOptions?: boolean;
   onFilter: (next: LibraryFilter) => void;
   onScope: (next: LibraryScope) => void;
   repeat?: boolean;

@@ -1,13 +1,11 @@
 // Generated from src/paint/engine/raster-transform-storage.ts. Do not edit directly.
 import { reserveRecoveryPixels } from './recovery-pixel-budget.js';
 import { projectRasterAdmission } from './project-raster-cache.js';
-
 export function encodeRasterSource(canvas, cache) {
   const source = cache?.record(canvas);
   if (!source) return undefined;
   return { ...sourceMetadata(source, canvas), png: source.canvas.toDataURL('image/png') };
 }
-
 export async function encodeRecoverySource(canvas, cache, pixels, encode) {
   const source = cache?.record(canvas);
   if (!source) return undefined;
@@ -15,7 +13,6 @@ export async function encodeRecoverySource(canvas, cache, pixels, encode) {
   const { png } = await encode({ canvas: source.canvas });
   return { ...sourceMetadata(source, canvas), png, pixelId: pixels.get(source.canvas) };
 }
-
 function sourceMetadata(source, canvas) {
   const { width, height } = source.canvas;
   return {
@@ -24,7 +21,6 @@ function sourceMetadata(source, canvas) {
     ...(width !== canvas.width || height !== canvas.height ? { width, height } : {}),
   };
 }
-
 export function validateRasterSource(source, width, height, recovery) {
   if (source === undefined) return;
   const b = source?.bounds;
@@ -58,7 +54,6 @@ export function validateRasterSource(source, width, height, recovery) {
   )
     throw Error('Invalid original raster transform.');
 }
-
 export async function restoreRasterSource(item, source, width, height, options) {
   const { cache, pixels, recovery, newLayer } = options;
   if (!source || !cache) return;

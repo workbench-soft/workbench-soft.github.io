@@ -2,6 +2,36 @@
 
 ## Unreleased
 
+- Kinetic: use identical bounded physics scheduling in shared and local
+  practice, preserving the 15 Hz editor refresh and exact timeout parity.
+
+- Kinetic: add server scheduling headroom for 2× simulation speed while keeping
+  the fixed physics step, bounded catch-up and 15 Hz publication cadence.
+
+- Kinetic: keep restored 3D camera angles within the interactive orbit limits
+  so older preferences cannot break pointer hit testing.
+
+- Kinetic: show the restored simulation phase for read-only observers instead
+  of a stale saving indicator, without granting any run controls.
+
+- Kinetic: accept decimal commas in precise coordinates and rotation, explain
+  invalid values and focus the first invalid field before sending any edit.
+
+- Kinetic: include mission targets in automatic mechanism framing when entering
+  connection mode, while preserving the camera if everything is already visible.
+
+- Kinetic: rotate or tilt the 3D view in bounded steps from the existing
+  camera menu without dragging or editing the shared mechanism.
+
+- Kinetic: pan the camera using arrow keys in Pan mode without moving selected
+  parts, including fine and repeated keyboard movement.
+
+- Kinetic: localize the camera toolbar, mechanism overview and graphics quality
+  controls in Russian while preserving keyboard navigation and camera actions.
+
+- Kinetic: reset tutorial progress directly from Help, replay the first-visit
+  welcome, and start fresh without deleting workshops or campaign progress.
+
 - Kinetic: keep all first-build rail buttons visible and touchable at 320 px,
   including translated placement labels and narrow resized desktop canvases.
 
@@ -24,6 +54,45 @@
   two-part guidance and cancellation on desktop and touch.
 
 - **Paint:** ignore stale project loads and automatic recovery after a document replacement; release failed Smart Selection workers immediately when a response cannot be read.
+
+- **Paint color correction:** connect full-size scope readers to the canonical
+  local/shared layer and composition sessions, with transaction retirement
+  and real target tests. Pinned generated bundle delivery remains required.
+
+- **Paint color correction:** prepare the localized, explicit full-resolution
+  scope request UI with cancellation and validated results. The generated
+  editor port still needs integration; existing sessions retain preview scopes.
+
+- **Paint color correction:** add full-size scope target readers for original
+  layers, feathered selections and visible compositions, with exact Canvas
+  reference tests; panel integration remains open.
+
+- **Paint color correction:** add a bounded, cancellation-aware engine for
+  full-resolution scope accumulation; the panel still uses preview scopes.
+
+- **Paint color correction:** avoid automatic vibrance amplifying neutral
+  color casts; add rendered synthetic reference regressions.
+
+- **Paint color correction:** reject invalid white-balance picker centers
+  even beside neutral pixels, and exclude colorful or clipped neighbors.
+
+- **Paint color correction:** enforce Auto-specific ranges and quantization
+  in Worker replies and report only corrections consistent with unlocked controls.
+
+- **Paint color correction:** protect rare bright channel detail during automatic
+  exposure, including partially clipped highlights.
+
+- **Paint color correction:** avoid global Auto white-balance shifts when
+  neutral samples disagree, including mixed lighting and local color casts.
+
+- **Paint color correction:** reject inconsistent scope totals and clipping
+  percentages when measuring transparent or masked pixels.
+
+- **Paint color correction:** skip obsolete preview and scope calculations before
+  starting a queued CPU fallback.
+
+- **Paint color correction:** malformed preview or scope worker replies fall
+  back to the bounded CPU calculation without displaying invalid or stale data.
 
 - **Paint recovery:** confirm an opened project even if refreshing Recent fails; keep the recovered identity and edit history and show how to retry the list.
 

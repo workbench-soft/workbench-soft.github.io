@@ -1,10 +1,19 @@
 import { BASE } from '../src/shared/paths.ts';
 import { CODE_RE } from '../src/shared/protocol.ts';
 import { sameSite } from './origin.ts';
+import { fetchRoomBoundary } from './machine-room-unavailable.ts';
 import { routePrivateRoom } from './machine-private-router.ts';
 import { CAMPAIGN_HINT_PATH, campaignHintResponse } from './machine-campaign-hint.ts';
 import { PROFILE_PATH } from './machine-profile-credential.ts';
-import { routeProfile } from './machine-profile-router.ts';
+import { profileErasureEnabled } from './machine-profile-erasure-http.ts';
+import { disabledProfileResponse, routeProfile } from './machine-profile-router.ts';
+import { customOwnerAction, customOwnerEnabled } from './machine-custom-owner-path.ts';
+import { routeCustomOwner } from './machine-custom-owner-router.ts';
+import { CUSTOM_SHARE_PATH } from './machine-custom-share-code.ts';
+import { routeCustomShare } from './machine-custom-share-http.ts';
+import { communityAction } from './machine-community-path.ts';
+import { routeCommunity } from './machine-community-router.ts';
+import { admitProfileIngress, type ProfileIngressEnv } from './machine-profile-ingress.ts';
 
 export { RoomObject } from './room-object.ts';
 export { MachineRoom } from './machine-room.ts';
@@ -16,14 +25,27 @@ export default {
   async fetch(request, env): Promise<Response> {
     const url = new URL(request.url);
     if (url.pathname === CAMPAIGN_HINT_PATH) return campaignHintResponse(request);
-    const profileEnv = env as Env & { PROFILES: DurableObjectNamespace; PROFILE_API_ENABLED?: string };
+    const profileEnv = env as Env & ProfileIngressEnv & { PROFILES: DurableObjectNamespace };
+    const denied = await admitProfileIngress(request, profileEnv);
+    if (denied) return denied;
+    if (communityAction(url.pathname)) return routeCommunity(request, profileEnv.PROFILES, profileEnv);
+    if (url.pathname === CUSTOM_SHARE_PATH)
+      return routeCustomShare(request, profileEnv.PROFILES, customOwnerEnabled(profileEnv));
+    if (customOwnerAction(url.pathname))
+      return routeCustomOwner(request, profileEnv.PROFILES, customOwnerEnabled(profileEnv));
     if (
       profileEnv.PROFILE_API_ENABLED !== '1' &&
       (url.pathname.startsWith(PROFILE_PATH + '/') ||
-        (url.pathname.startsWith('/games/ws/machine') && url.pathname.endsWith('/profile-link')))
+        (url.pathname.startsWith('/games/ws/machine') && /\/profile-(?:link|unlink)$/.test(url.pathname)))
     )
-      return new Response('Not found', { status: 404 });
-    if (url.pathname.startsWith(PROFILE_PATH + '/')) return routeProfile(request, profileEnv.PROFILES);
+      return disabledProfileResponse(request);
+    if (url.pathname.startsWith(PROFILE_PATH + '/'))
+      return routeProfile(
+        request,
+        profileEnv.PROFILES,
+        profileEnv.PROFILE_CREATION_ADMISSION_SECRET,
+        profileErasureEnabled(profileEnv),
+      );
     // The domain has no other site yet, so its root leads to the games.
     if (url.pathname === '/') return Response.redirect(`${url.origin}${BASE}/`, 302);
 
@@ -32,15 +54,17 @@ export default {
       return (await routePrivateRoom(request, binding)) ?? new Response('Not found', { status: 404 });
     }
 
-    const machine = url.pathname.match(/^\/games\/ws\/machine\/([a-f0-9]{24})(\/membership|\/credits|\/profile-link|\/)?$/);
+    const machine = url.pathname.match(
+      /^\/games\/ws\/machine\/([a-f0-9]{24})(\/membership|\/credits|\/profile-link|\/profile-unlink|\/)?$/,
+    );
     if (machine) {
-      const http = ['/membership', '/credits', '/profile-link'].includes(machine[2]);
+      const http = ['/membership', '/credits', '/profile-link', '/profile-unlink'].includes(machine[2]);
       if (!http && request.headers.get('Upgrade') !== 'websocket') {
         return new Response('Expected a WebSocket', { status: 426 });
       }
       if (!sameSite(request, url)) return new Response('Forbidden', { status: 403 });
       const binding = (env as Env & { MACHINES: DurableObjectNamespace }).MACHINES;
-      return binding.get(binding.idFromName(machine[1])).fetch(request);
+      return fetchRoomBoundary(() => binding.get(binding.idFromName(machine[1])).fetch(request));
     }
 
     const [, kind, raw] = url.pathname.match(ROOM_PATH) ?? [];

@@ -1,11 +1,9 @@
 // Generated from src/paint/engine/paint-fill.ts. Do not edit directly.
 import { flood } from './flood-fill.js';
-
 export function sampledColor(pixel) {
   if (!pixel[3]) return null;
   return '#' + Array.from(pixel.slice(0, 3), (value) => value.toString(16).padStart(2, '0')).join('');
 }
-
 export function fillPatch(data, w, h, x, y, tolerance, contiguous, color, selection = null, coverage = null) {
   const limit = selection ?? { x: 0, y: 0, w, h };
   const allowed = selection

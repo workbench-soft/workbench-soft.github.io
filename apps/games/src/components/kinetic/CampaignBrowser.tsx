@@ -75,6 +75,7 @@ export function CampaignBrowser(props: CampaignBrowserProps) {
             {opened && panel === 'custom' && tab === panel && (
               <CustomCampaign
                 room={props.room}
+                profileId={profile?.profileId}
                 projects={props.projects}
                 connected={props.connected}
                 onChoose={choose}

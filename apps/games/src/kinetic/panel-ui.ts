@@ -20,11 +20,12 @@ export function revealPanel(id: PanelId) {
 }
 
 export function closeCompactPanels(focusCanvas = false) {
-  if (!current?.model.compact || !current.mobilePanel) return;
+  if (!current?.model.compact || !current.mobilePanel) return false;
   cancelGesture();
   const id = current.mobilePanel;
   current.close(id);
   focus(focusCanvas ? 'board' : 'toggle-' + id);
+  return true;
 }
 
 export function mountPanels() {

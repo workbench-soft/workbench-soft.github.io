@@ -1,10 +1,7 @@
-/** @typedef {{label: string, title?: string, disabled: boolean, hidden: boolean, pressed?: boolean}} PropertyButtonState */
-
-/** @returns {PropertyButtonState} */
+// Generated from src/paint/engine/property-button-schema.ts. Do not edit directly.
 function button(label, options = {}) {
   return { label, disabled: false, hidden: false, ...options };
 }
-
 export function initialPropertyButtons() {
   return {
     addGuide: button('Add guide'),

@@ -19,6 +19,11 @@ it('ships the optional correction renderer as one bounded local module, outside 
   expect(editor.inputs).not.toContain('src/paint/engine/color-correction-stack-ops.ts');
   expect(renderer.inputs).toContain('src/paint/engine/color-correction-display-prep.ts');
   expect(renderer.inputs).toContain('src/paint/engine/color-correction-composition-preview.ts');
+  for (const name of ['layer-scopes', 'composition-scopes', 'scope-sessions', 'full-scope-session', 'scope-rows']) {
+    const path = 'src/paint/engine/color-correction-' + name + '.ts';
+    expect(renderer.inputs).toContain(path);
+    expect(editor.inputs).not.toContain(path);
+  }
   expect(editor.inputs).not.toContain('src/paint/engine/color-correction-composition-preview.ts');
   expect(editor.inputs).not.toContain('src/paint/engine/color-correction-display-prep.ts');
   expect(editor.inputs).not.toContain('src/paint/engine/color-correction-mask-preview.ts');

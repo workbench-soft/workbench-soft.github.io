@@ -1,70 +1,79 @@
 // @vitest-environment jsdom
 import { render } from 'preact';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { GuestProfilePanel } from './GuestProfilePanel.tsx';
-import type { GuestProfile, GuestProfileClient } from '../../kinetic/guest-profile-client.ts';
+import { guestProfileFixture, profile, profileId, room } from './guest-profile-test-fixture.ts';
 
-const id = 'a'.repeat(32);
-const profile: GuestProfile = { profileId: id, credits: { schemaVersion: 1, catalogVersion: 1, completed: [3] } };
-const button = (name: string) =>
-  [...document.querySelectorAll('button')].find((element) => element.textContent?.trim() === name)!;
+const { api, onProfile, state } = guestProfileFixture();
 afterEach(() => render(null, document.body));
 
-function fixture(eligible = true) {
-  const api = {
-    read: vi.fn<GuestProfileClient['read']>().mockResolvedValue({ kind: 'active', profile }),
-    create: vi.fn<GuestProfileClient['create']>(),
-    redeem: vi.fn<GuestProfileClient['redeem']>(),
-    signOut: vi.fn<GuestProfileClient['signOut']>(),
-    revokeOthers: vi.fn<GuestProfileClient['revokeOthers']>(),
-    transfer: vi.fn<GuestProfileClient['transfer']>(),
-    link: vi.fn<GuestProfileClient['link']>().mockResolvedValue({ profileId: id, pending: true }),
-  };
-  const onProfile = vi.fn<(value?: GuestProfile) => void>();
-  render(
-    <GuestProfilePanel room={'b'.repeat(24)} eligible={eligible} client={api} onProfile={onProfile} />,
-    document.body,
-  );
-  return { api, onProfile };
-}
-
-describe('Guest profile panel', () => {
-  it('requires explicit linking and announces pending rather than delivered credit', async () => {
-    const { api, onProfile } = fixture();
-    await vi.waitFor(() => expect(button('Link or check this workshop')).toBeDefined());
+describe('Guest workshop link confirmation', () => {
+  beforeEach(async () => {
+    vi.clearAllMocks();
+    state.current = { kind: 'active', profile };
+    render(<GuestProfilePanel room={room} eligible={true} client={api} onProfile={onProfile} />, document.body);
     document.querySelector('details')!.open = true;
+    await vi.waitFor(() => {
+      if (document.querySelector('details > button:first-of-type')?.textContent !== 'Link or check this workshop') {
+        throw new Error('Profile controls have not loaded');
+      }
+    });
+    document.querySelector<HTMLButtonElement>('details > button:first-of-type')!.click();
+    await vi.waitFor(() => {
+      if (!document.querySelector('[aria-label="Confirm workshop link"]')) {
+        throw new Error('Missing link confirmation');
+      }
+    });
+  });
+
+  it('requires explicit linking after the profile has loaded', () => {
     expect(onProfile).toHaveBeenCalledWith(profile);
-    button('Link or check this workshop').click();
-    await vi.waitFor(() => expect(button('Confirm link workshop')).toBeDefined());
+    expect(document.querySelector('[aria-label="Confirm workshop link"] button')?.textContent).toBe(
+      'Confirm link workshop',
+    );
     expect(api.link).not.toHaveBeenCalled();
-    button('Confirm link workshop').click();
-    await vi.waitFor(() => expect(document.body.textContent).toContain('Credit delivery pending'));
-    expect(api.link).toHaveBeenCalledExactlyOnceWith('b'.repeat(24), id);
-    await expect(document.body).toBeAccessible();
   });
 
-  it('prevents viewers and requires confirmation before signing out', async () => {
-    const { api } = fixture(false);
-    await vi.waitFor(() => expect(button('Link or check this workshop')?.disabled).toBe(true));
+  it('is accessible', async () => {
+    await expect(document.body).toBeAccessible();
+  });
+});
+
+describe('Guest workshop link pending delivery', () => {
+  beforeEach(async () => {
+    vi.clearAllMocks();
+    state.current = { kind: 'active', profile };
+    render(<GuestProfilePanel room={room} eligible={true} client={api} onProfile={onProfile} />, document.body);
     document.querySelector('details')!.open = true;
-    button('Sign out of guest profile').click();
-    await vi.waitFor(() => expect(button('Confirm sign out')).toBeDefined());
-    expect(document.body.textContent).toContain('last authorized device');
-    expect(api.signOut).not.toHaveBeenCalled();
-    button('Cancel access change').click();
-    await vi.waitFor(() => expect(button('Confirm sign out')).toBeUndefined());
-    expect(api.link).not.toHaveBeenCalled();
-    await expect(document.body).toBeAccessible();
+    await vi.waitFor(() => {
+      if (document.querySelector('details > button:first-of-type')?.textContent !== 'Link or check this workshop') {
+        throw new Error('Profile controls have not loaded');
+      }
+    });
+    document.querySelector<HTMLButtonElement>('details > button:first-of-type')!.click();
+    await vi.waitFor(() => {
+      if (!document.querySelector('[aria-label="Confirm workshop link"] button')) {
+        throw new Error('Missing link confirmation');
+      }
+    });
+    document.querySelector<HTMLButtonElement>('[aria-label="Confirm workshop link"] button')!.click();
+    await vi.waitFor(() => {
+      if (
+        document.querySelector('details > output:first-of-type')?.textContent !==
+        'Workshop linked. Credit delivery pending; check again to confirm.'
+      ) {
+        throw new Error('Missing pending status');
+      }
+    });
   });
 
-  it('removes profile achievements and controls when access expires on refresh', async () => {
-    const { api, onProfile } = fixture();
-    await vi.waitFor(() => expect(onProfile).toHaveBeenCalledWith(profile));
-    api.read.mockResolvedValue({ kind: 'expired' });
-    button('Refresh profile progress').click();
-    await vi.waitFor(() => expect(button('Clear expired profile session')).toBeDefined());
-    expect(onProfile).toHaveBeenLastCalledWith(undefined);
-    expect(button('Link or check this workshop')).toBeUndefined();
-    expect(document.body.textContent).not.toContain('verified profile completions');
+  it('announces pending rather than delivered credit', () => {
+    expect(api.link).toHaveBeenCalledExactlyOnceWith(room, profileId);
+    expect(document.body.textContent).toContain('Credit delivery pending');
+    expect(document.body.textContent).not.toContain('Workshop credits delivered.');
+  });
+
+  it('is accessible', async () => {
+    await expect(document.body).toBeAccessible();
   });
 });

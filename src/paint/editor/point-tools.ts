@@ -1,7 +1,6 @@
 import type { Point } from './types.js';
 import type { Layer, DocumentSnapshot } from './types.js';
 import { context2D } from './dom.js';
-import { drawing } from './state-drawing.js';
 import { input } from './state-input.js';
 import { model } from './state-model.js';
 import { shared } from './state-shared.js';
@@ -18,10 +17,13 @@ import { renderLayers } from './layer-presentation.js';
 import { runPointTool } from '../engine/point-tool.js';
 import { sampledColor, fillPatch } from '../engine/paint-fill.js';
 import { clearEditableText } from '../engine/text-lifecycle.js';
+import { prepareRasterGesture, publishRasterGesture } from './shared-raster-gesture.js';
 
 export function applyPointTool(p: Point) {
   if (shared.sharedDocumentEdits.pending || !allowSharedTool(input.tool)) return;
   if (input.tool === 'fill' && objectRasterEdit() && !beginSharedEdit()) return;
+  const prepare = input.tool === 'fill' ? prepareRasterGesture() : prepareEdit;
+  if (!prepare) return;
   runPointTool<Layer, DocumentSnapshot>(
     { tool: input.tool, x: p.x, y: p.y, width: surfaces.image.width, height: surfaces.image.height },
     {
@@ -41,7 +43,7 @@ export function applyPointTool(p: Point) {
       selection: (b) => surfaces.mc.getImageData(b.x, b.y, b.w, b.h).data,
       fill: fillPatch,
       activeLayer,
-      prepare: prepareEdit,
+      prepare,
       clearText: () => clearEditableText(activeLayer(), replaceActive),
       clearStroke: clearLayer,
       draw({ bounds, pixels }) {
@@ -56,12 +58,7 @@ export function applyPointTool(p: Point) {
       renderLayers,
       publish(before, bounds) {
         if (shared.sharedDocumentEdits.published(before)) return;
-        drawing.publishRasterCommit(
-          'fill',
-          before.layers.find((item) => item.id === model.activeId),
-          activeLayer(),
-          bounds,
-        );
+        publishRasterGesture('fill', before, bounds);
       },
     },
   );

@@ -992,7 +992,11 @@
               "Update von GitHub",
               "Sucht einmal am Tag nach einer neuen Version und aktualisiert sich nach einem Klick."
             ],
-            ["Willkommen beim ersten Start", "Ein Dialog nennt die Tasten und zeigt, wo das Symbol sitzt."]
+            ["Willkommen beim ersten Start", "Ein Dialog nennt die Tasten und zeigt, wo das Symbol sitzt."],
+            [
+              "Ausnahmenfenster",
+              "Bearbeiten Sie Wörter, die unverändert bleiben oder immer korrigiert werden sollen. Fügen Sie mehrere Wörter ein, speichern Sie beide Listen oder brechen Sie ohne Änderungen ab."
+            ]
           ]
         }
       ]
@@ -1119,6 +1123,10 @@
             [
               "Kontextsuche",
               "Quellenkarte und Skill-Katalog helfen Agenten, nur die Regeln ihres Repos zu laden. Cloud-Chats brauchen Zugriff auf die Quellen."
+            ],
+            [
+              "Barrierefreiheitstests erzeugen",
+              "Prüfen und nutzen Sie den Accessibility-Codemod, ergänzen Sie echte gerenderte Testfälle und prüfen Sie die Erkennung aller Testsuiten. Führen Sie unabhängige Audits aus und prüfen Sie, dass eine Wiederholung nichts ändert."
             ]
           ]
         }
@@ -1197,6 +1205,14 @@
             [
               "Suche",
               "Jede Seite hat Titel, Beschreibung und Fotokarte für Suche und Linkvorschau. Eine eigene Seite gilt dem Sutherland Shire."
+            ],
+            [
+              "Barrierefreiheitsprüfungen",
+              "Tastaturbedienbare Fotobetrachter, lesbare Bildunterschriften, benannte Steuerelemente und reduzierte Bewegung. Produktionsseiten, Formulare und Studioansichten werden auf Desktop- und Mobilbreiten geprüft."
+            ],
+            [
+              "Zuverlässige Wiederherstellung",
+              "Wiederholen Sie vorübergehend fehlgeschlagene Galerie- oder Verfügbarkeitsanfragen ohne Auswahlverlust. Unterbrochene Buchungen behalten Eingaben; bestätigte Buchungen bleiben auch bei einem Anzeigefehler bestätigt."
             ]
           ]
         }
@@ -1226,6 +1242,10 @@
             [
               "Suche",
               "Yandex und Google lesen Titel, Beschreibung, Teilen-Foto und strukturierte Daten jeder Seite. Die Sitemap listet die Seiten."
+            ],
+            [
+              "Wiederherstellbare Generatoranfragen",
+              "Warten Sie nach Verbindungsfehler oder Neuladen auf die bestehende Bildgenerierung weiter, ohne einen doppelten Auftrag zu starten. Anhangs- und Entwurfsfehler behalten die Arbeit mit Wiederholungs- und Ersatzoptionen."
             ]
           ]
         }
@@ -1269,6 +1289,14 @@
             [
               "Sprachen und Updates",
               "Die App folgt der Sprache des Telefons, und in den Einstellungen stehen 9 zur Wahl. Bei jedem Start sucht sie eine neuere APK und bietet die Installation an."
+            ],
+            [
+              "Wiederherstellung der Suche",
+              "Bei einem Anbieterfehler bleiben erfolgreiche Angebote, Suche und Hersteller erhalten. Nur fehlgeschlagene Quellen werden erneut abgefragt; ungültige Mengen behalten die letzte gültige Summe."
+            ],
+            [
+              "Herstellersuche",
+              "Wählen Sie einen Hersteller aus dem Katalog, suchen Sie mit oder ohne Produktname oder filtern Sie direkt aus einer Angebots- oder Kartenansicht. Hersteller und Verkäufer werden getrennt angezeigt."
             ]
           ]
         }
@@ -2134,6 +2162,14 @@
             [
               "App-Symbol und Store-Eintrag",
               "Ein weiches, lächelndes Gehirn auf pfirsichfarbener Kachel. Die Android-App kommt nach der Prüfung zu Google Play, die iPhone-App folgt."
+            ],
+            [
+              "Wiederherstellbare Entwürfe",
+              "Der Editor behält einen lokalen Entwurf und bietet Wiederherstellen oder bestätigtes Verwerfen. Wiederholen Sie fehlgeschlagene Speicherung oder exportieren Sie eine Sicherung; neuere Änderungen überstehen langsames Speichern."
+            ],
+            [
+              "Kostenlose Spiele und Preiswiederherstellung",
+              "Entdecken Sie kostenlose Spiele einschließlich des Spiels der Woche mit einem teilbaren Filter. Nicht verfügbare Storepreise lassen sich ohne Abmeldung erneut laden."
             ]
           ]
         }
@@ -2276,6 +2312,10 @@
             [
               "Video mit ComfyStack und Bilder vom Roboter",
               "Die Clip-Kachel animiert das Cover mit LTX 2.3 in einem lokalen ComfyUI, macht es lippensynchron zu jedem Song, schließt die Schleife mit Wan 2.2 und skaliert es mit SeedVR2 auf 1080p. Ohne Cover malt ein Roboter eines in Gemini, Google Flow, Krea oder SeaArt."
+            ],
+            [
+              "Katalogwiederherstellung",
+              "Ein ungespeicherter Bibliotheksordner bleibt bei Fehlern, erneutem Öffnen der Einstellungen und Sprachwechsel erhalten. Laden und Speichern lassen sich wiederholen; Bestätigungen beginnen mit Abbrechen und geben den Fokus zurück."
             ]
           ]
         }

@@ -3,6 +3,13 @@ import type { ScopeCopy } from './color-correction-scope-copy-en';
 export const nb = {
   scopes: 'Scopes',
   scopeSource: 'Målinger av sRGB-forhåndsvisningen, ikke bildet i full oppløsning. Logaritmisk tetthet.',
+  fullMeasure: 'Mål i full oppløsning',
+  fullBack: 'Tilbake til direkte forhåndsvisning',
+  fullSource: 'sRGB-målinger i full oppløsning. Tettheten vises logaritmisk.',
+  fullGuide: 'Mål ved behov. Redigering eller retur til direkte forhåndsvisning avbryter målingen.',
+  fullMeasuring: 'Måler i full oppløsning…',
+  fullUnavailable: 'Måling i full oppløsning er utilgjengelig. Gå tilbake til forhåndsvisningen og prøv igjen.',
+  fullClippingDetected: 'Klipping oppdaget i bildet i full oppløsning.',
   scopeView: 'Scope-sammenligning',
   histogram: 'Histogram',
   waveform: 'Bølgeform',

@@ -36,6 +36,9 @@ export function bindViewStorage(s: EditorState) {
   };
   for (const event of ['pointerup', 'pointercancel', 'keyup', 'wheel', 'click'])
     window.addEventListener(event, schedule, { passive: true });
+  window.addEventListener('change', (event) => {
+    if (event.target === document.getElementById('view-options')) schedule();
+  });
   window.addEventListener('pagehide', save);
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'hidden') save();

@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { setTimeout as delay } from 'node:timers/promises';
+import { kineticReleaseMeta } from './kinetic-release-markup.ts';
 
 function request(origin: URL, path: string) {
   return fetch(new URL(path, origin), {
@@ -23,15 +24,38 @@ export async function verifyRelease(origin: URL, expected?: string) {
   }
 }
 
-export async function verifyAssets(origin: URL) {
-  const page = await request(origin, '/games/kinetic/');
-  assert.ok(page.ok, 'Kinetic page HTTP ' + page.status);
-  assert.match(page.headers.get('content-type') ?? '', /text\/html/i);
-  const html = await page.text();
-  const asset = html.match(/\/games\/_astro\/[\w.-]+\.js(?=["'\s])/i)?.[0];
-  assert.ok(asset, 'Page references a compiled JavaScript asset');
-  const script = await request(origin, asset);
-  assert.ok(script.ok, 'Compiled JavaScript HTTP ' + script.status);
-  assert.match(script.headers.get('content-type') ?? '', /(?:java|ecma)script/i);
-  assert.ok((await script.arrayBuffer()).byteLength > 0, 'Compiled JavaScript is nonempty');
+async function releaseHtml(origin: URL, release: string | null, path: string, waitMs: number) {
+  const expected = kineticReleaseMeta(release);
+  const deadline = Date.now() + waitMs;
+  for (;;) {
+    const page = await request(origin, path);
+    assert.ok(page.ok, 'Kinetic page HTTP ' + page.status + ': ' + path);
+    assert.match(page.headers.get('content-type') ?? '', /text\/html/i);
+    const html = await page.text();
+    if (html.includes(expected)) return html;
+    const observed = /<meta name="kinetic-release" content="([a-f0-9]{40}|local)">/.exec(html)?.[1];
+    const mismatch = 'Kinetic HTML does not match the release marker: ' + path;
+    const stamps = 'expected ' + release + ', observed ' + (observed ?? 'missing');
+    assert.ok(observed && release && Date.now() < deadline, mismatch + ' (' + stamps + ')');
+    await delay(1000);
+  }
+}
+
+export async function verifyAssets(origin: URL, release: string | null, path = '/games/kinetic/', waitMs = 0) {
+  const html = await releaseHtml(origin, release, path, waitMs);
+  const assets = [...new Set(html.match(/\/games\/_astro\/[\w.-]+\.js(?=["'\s])/gi) ?? [])];
+  assert.ok(assets.length, 'Page references a compiled JavaScript asset');
+  for (const asset of assets) {
+    const script = await request(origin, asset);
+    assert.ok(script.ok, 'Compiled JavaScript HTTP ' + script.status + ': ' + asset);
+    assert.match(script.headers.get('content-type') ?? '', /(?:java|ecma)script/i);
+    assert.ok((await script.arrayBuffer()).byteLength > 0, 'Compiled JavaScript is nonempty');
+  }
+}
+
+// The release marker and independently cached canonical HTML may converge at different times.
+export async function verifyReleasePages(origin: URL, release: string | null) {
+  await verifyAssets(origin, release, '/games/kinetic/', 30000);
+  await verifyAssets(origin, release, '/games/kinetic-profile/', 30000);
+  await verifyAssets(origin, release, '/games/kinetic-shared/', 30000);
 }

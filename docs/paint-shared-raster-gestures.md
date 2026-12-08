@@ -1,0 +1,36 @@
+# Paint P25: shared V3 Canvas gestures
+
+The optional V3 editor capability now enables brush, pencil, eraser,
+rectangle, ellipse, line, arrow and fill on ordinary visible unlocked
+raster layers for authenticated writers. Local selection and navigation
+remain available. Text, retained raster objects, clone, transforms and
+structural changes still require separate versioned operation contracts.
+
+At gesture start the editor captures the layer, epoch and revision.
+The existing copy-on-write drawing path renders the interactive
+preview. At completion, only changed raw pixel runs in the dirty
+region are captured, and the original canonical document is restored
+before the session publishes any durable change. A failed capture,
+stale target or cancelled gesture cannot leave speculative pixels
+installed. During an outstanding write the selected brush stays
+selected, while another gesture is refused until the journal is clear.
+
+A completed stroke is written to the authenticated member's IndexedDB
+journal before any network refresh or POST. An unavailable network
+therefore leaves an exact recoverable draft, including sparse inverse
+pixels. Reconnection retries it unchanged; only a verified canonical
+receipt installs the authoritative result. Mixed raster and correction
+Undo/Redo uses the combined history pipeline. V1/V2 and local raster
+commit subscriptions are unchanged. The V3 stroke handler is loaded
+with the optional editor, outside local startup.
+
+Automated regressions cover a network outage before delivery, stale
+revision, viewer and pending command gating, and a real Chromium
+pointer gesture with a held server response, a second blocked stroke,
+correction preservation and Undo/Redo. The browser uses a controlled
+service fixture rather than production credentials.
+
+The conservative same-layer peer conflict rule remains. Real device
+verification, [conflict recovery](paint-shared-conflict-recovery.md) acceptance, stroke presence, generation
+transitions and the full P25 acceptance matrix remain required.
+Production V3 reservations stay disabled.

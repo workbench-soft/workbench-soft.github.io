@@ -1,5 +1,5 @@
 import { afterEach, expect, it, vi } from 'vitest';
-import { decodeProject } from '../../public/paint/modules/project-decode.js';
+import { decodeProject } from './engine/project-decode';
 import { projectRasterFixture } from './project-raster-decoding-fixture';
 
 afterEach(() => {
@@ -24,7 +24,7 @@ it('reads two shared recovery PNG headers once across 52 snapshots and retained-
   let id = 0;
   const newLayer = (_name: string, width: number, height: number) => ({
     id: ++id,
-    canvas: { width, height, getContext: () => ({ drawImage() {} }) },
+    canvas: { width, height, getContext: () => ({ drawImage() {} }) } as unknown as HTMLCanvasElement,
   });
   const candidate = {
     ...project,

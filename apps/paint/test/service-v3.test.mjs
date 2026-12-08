@@ -1,9 +1,11 @@
 import { test } from 'node:test';
 import { assert, startService } from './helpers.mjs';
 import { negotiated, reservation } from './v3-fixture.mjs';
+import { run as initialization } from './cases-v3/initialization.mjs';
 import { run as negotiation } from './cases-v3/negotiation.mjs';
 import { run as commit } from './cases-v3/commit.mjs';
 import { run as restart } from './cases-v3/restart.mjs';
+import { run as raster } from './cases-v3/raster.mjs';
 
 test('v3 reservation is disabled by default', async (t) => {
   const service = await startService();
@@ -17,8 +19,10 @@ test('real Workers v3: negotiated correction commits and durable recovery', { ti
   const raw = await startService({ enableV3: true });
   t.after(() => raw.close());
   const context = { raw, service: negotiated(raw) };
+  await initialization(t, context);
   await negotiation(t, context);
   await commit(t, context);
   await restart(t, context);
+  await raster(t, context);
   context.f.doc.destroy();
 });

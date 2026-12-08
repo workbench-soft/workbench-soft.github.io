@@ -14,6 +14,7 @@ import { portLocalSmoke } from './kinetic-port-local-smoke.ts';
 import { portShot } from './kinetic-port-support.ts';
 import { portTimings } from './kinetic-port-commit.ts';
 import { quickConnectionSmoke } from './kinetic-quick-connection-smoke.ts';
+import { canvasConnectionSmoke } from './kinetic-port-canvas-smoke.ts';
 
 export async function portSmoke(source: Page) {
   const browser = source.context().browser();
@@ -42,6 +43,8 @@ export async function portSmoke(source: Page) {
     assert.equal((await b.goto(a.url()))?.status(), 200);
     await historyReady(b, watches[1]);
     const ids = await portFixture(a, watches);
+    await canvasConnectionSmoke(a, watches, ids);
+    await canvasConnectionSmoke(b, [watches[1], watches[0]], ids, true);
     await quickConnectionSmoke(a, watches, ids);
     await quickConnectionSmoke(b, [watches[1], watches[0]], ids, true);
     await portLinksSmoke(a, b, watches, ids);

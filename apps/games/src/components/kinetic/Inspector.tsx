@@ -14,21 +14,19 @@ export class Inspector extends Component<Props> {
 
   render({ simple = false, locale }: Props) {
     const copy = inspectorCopy(locale);
-    const group = { open: !simple, lang: copy.lang };
+    const group = { open: false, lang: copy.lang };
     return (
       <div class={'panel-body inspector-body' + (simple ? ' inspector-simple' : '')}>
-        <section class="inspector-build" aria-labelledby="inspector-build-title">
-          <h3 id="inspector-build-title" lang={copy.lang}>
-            {copy.build}
-          </h3>
-          <div id="save-status-panel"></div>
+        <div id="save-status-panel"></div>
+        <InspectorGroup id="inspector-build" title={copy.build} lang={copy.lang} open={true}>
           <div id="place-panel"></div>
           <div id="selection-panel"></div>
           <div id="move-panel"></div>
           <div id="edit-panel"></div>
+          <div id="selection-details-panel"></div>
           <div id="selection-actions-panel"></div>
           <div id="history-panel"></div>
-        </section>
+        </InspectorGroup>
         <InspectorGroup id="inspector-connections" title={copy.connections} {...group}>
           <div id="connect-action"></div>
           <div id="connection-panel"></div>
@@ -37,7 +35,7 @@ export class Inspector extends Component<Props> {
         </InspectorGroup>
         <InspectorGroup id="inspector-precision" title={copy.precision} {...group}>
           <div id="arrange-panel"></div>
-          <div id="part-settings-panel"></div>
+          <div id="part-settings-panel" tabIndex={-1}></div>
           <div id="precise-panel"></div>
           <div id="grid-snap-panel"></div>
         </InspectorGroup>
