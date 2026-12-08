@@ -60,6 +60,7 @@ async function checkCampaign(a: Page, b: Page, hintRequests: string[]) {
   assert.ok((await mobile.locator('[data-campaign-card]').count()) > 0);
   await mobile.getByRole('tab', { name: 'Curated', exact: true }).press('ArrowRight');
   assert.equal(await mobile.getByRole('tab', { name: 'Generated', exact: true }).getAttribute('aria-selected'), 'true');
+  await generatedCampaignSmoke(mobile);
   await mobile.getByRole('tab', { name: 'Generated', exact: true }).press('ArrowLeft');
   for (const page of [a, b]) {
     if (page === a) {
