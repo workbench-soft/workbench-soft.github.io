@@ -84,8 +84,9 @@ describe('Paint layer operations', () => {
   });
 
   it('gives duplicated layers independent thumbnail DOM nodes', () => {
-    const source = { width: 36, height: 30 };
-    const makeCanvas = () => ({ width: 0, height: 0, setAttribute() {}, getContext: () => ({ drawImage() {} }) });
+    const source = { width: 36, height: 30 } as HTMLCanvasElement;
+    const makeCanvas = () =>
+      ({ width: 0, height: 0, setAttribute() {}, getContext: () => ({ drawImage() {} }) }) as unknown as HTMLCanvasElement;
     const first = copyThumbnail(source, makeCanvas);
     const second = copyThumbnail(source, makeCanvas);
     expect(first).not.toBe(second);
