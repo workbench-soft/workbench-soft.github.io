@@ -75,7 +75,10 @@ export async function requestDeletionInBrowser(profile: Profile) {
     await dialog.getByText(accepted, { exact: true }).waitFor();
     await trigger.waitFor({ state: 'hidden' });
     assert.equal(await summary.evaluate((node) => node === document.activeElement), true);
-    assert.equal((await context.cookies()).some((cookie) => cookie.name === cookieName), false);
+    assert.equal(
+      (await context.cookies()).some((cookie) => cookie.name === cookieName),
+      false,
+    );
     assert.equal(requests, 1, 'Exactly one confirmed deletion request');
     await accessibilitySmoke([page]);
     assert.deepEqual(errors, []);
