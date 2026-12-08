@@ -886,3 +886,17 @@ responses without sending credentials or creating data. The shared mission page
 is stamped and checked against the same release as the main and deletion pages.
 This prepares the release guard; the flags stay disabled until a separate
 bounded live publication/revocation acceptance and rollout review are ready.
+
+### First private publication activation smoke
+
+The deployment runner verifies the exact release marker and canonical pages
+before checking private publication boundaries. On the first activation only,
+it exercises one newly created disposable guest profile using a fixed synthetic
+mission, verifies canonical owner and guest payloads, issues viewer, player
+and editor links, rotates the player link, revokes the viewer link and confirms
+all links fail after profile deletion. The profile is deleted in a finally
+block even if an intermediate assertion fails. No existing profile credentials
+are accepted or printed, and no creation retry is attempted. The same lifecycle
+runs against the disposable loopback Worker in CI; failure-path tests verify
+cleanup and bounded profile creation. Community remains disabled. This change
+prepares activation but does not enable the production publication flag.

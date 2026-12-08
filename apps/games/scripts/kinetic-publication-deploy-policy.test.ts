@@ -34,10 +34,11 @@ describe('Private publication deployment policy', () => {
       activating: true,
     });
     expect(() => publicationDeploymentPlan(active, config('1'), config(), 'enabled')).toThrow('Local publication');
-    expect(() => publicationDeploymentPlan(active, config(), config('1'), 'disabled')).toThrow('requires previously');
-    expect(() =>
-      publicationDeploymentPlan([...profiles('0'), ...flags()], config(), config('1'), 'enabled'),
-    ).toThrow('requires previously');
+    const disabledProfiles = [...profiles('0'), ...flags()];
+    const enable = config('1');
+    expect(() => publicationDeploymentPlan(active, config(), enable, 'disabled')).toThrow('requires previously');
+    const activate = () => publicationDeploymentPlan(disabledProfiles, config(), enable, 'enabled');
+    expect(activate).toThrow('requires previously');
   });
 
   it('preserves live missions on routine deploys', () => {
