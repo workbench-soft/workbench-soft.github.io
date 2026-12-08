@@ -35,6 +35,23 @@ recovery with 2, 4 and 12 clients. The N05 recovery smoke confirmed
 rejoin during Run and durable Pause. The profile deletion page was
 available, but profile availability was disabled on that release.
 
+## Follow-up recovery and arrangement regression
+
+[Games 47991346658](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47991346658)
+passed deployment and exact-source production smoke on `b0366bf0358341c073ed08bc52121dfb50b4db1a`.
+The N05 smoke confirmed `emptyRoomReopened: true` after closing all 12
+sockets, comparing the paused run identity, bodies and run control on rejoin.
+The earlier isolated run [47990961427](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47990961427)
+timed out waiting for every socket close; it remains a failed historical run.
+
+The [Chromium run 47989652601](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47989652601)
+passed on `36821dcfc42095e75bcbe0bf7976b8ebe54388c2`. A later
+[run 47991346279](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47991346279)
+failed at the arrangement scenario's wide-to-compact transition. The scenario
+now waits for the actual compact layout and closed mobile sheet before opening
+the inspector, then checks that the original input and draft survived. The
+new regression must pass on main before claiming this follow-up verified.
+
 ## Remaining acceptance
 
 Do not infer production acceptance for the Chromium source from the
