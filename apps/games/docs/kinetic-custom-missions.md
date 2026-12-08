@@ -688,3 +688,16 @@ networks can share a limit; monitor denials before adjusting ceilings.
 See [Cloudflare rate limiting](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/).
 The production secret, operational privacy review and release activation
 remain gated; this change does not enable any profile or community flag.
+
+### Provisioning the admission secret
+
+The serialized Games deployment checks production binding metadata before
+upload. If the admission secret is missing, both live profile flags must
+be explicitly disabled. The runner generates a 32-byte random key in a
+private temporary file and passes it to Wrangler's single code-and-secret
+deployment. Existing secret bindings are preserved, never rotated by CI.
+The file is removed even on failure; no value is printed or committed.
+A post-deploy metadata check requires the secret and both rate-limit
+bindings before the normal exact-source live transport smoke runs.
+This checks presence and type, not the value of an existing secret.
+Production activation is a separate reviewed flag change.

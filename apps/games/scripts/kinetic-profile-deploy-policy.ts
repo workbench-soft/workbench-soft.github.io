@@ -1,0 +1,47 @@
+import { randomBytes } from 'node:crypto';
+
+export const PROFILE_SECRET = 'PROFILE_CREATION_ADMISSION_SECRET';
+type Binding = Record<string, unknown>;
+
+export function deploymentBindings(value: unknown): Binding[] {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) throw Error('Invalid Worker settings');
+  const response = value as Binding;
+  const result = response.result as Binding | undefined;
+  if (response.success !== true || !result || !Array.isArray(result.bindings))
+    throw Error('Worker settings unavailable');
+  return result.bindings.map((binding: unknown) => {
+    if (!binding || typeof binding !== 'object' || Array.isArray(binding)) throw Error('Invalid Worker binding');
+    return binding as Binding;
+  });
+}
+
+function binding(bindings: Binding[], name: string) {
+  const matches = bindings.filter((entry) => entry.name === name);
+  if (matches.length > 1) throw Error('Ambiguous Worker binding');
+  return matches[0];
+}
+
+function hasSecret(bindings: Binding[]) {
+  const secret = binding(bindings, PROFILE_SECRET);
+  if (!secret) return false;
+  if (secret.type !== 'secret_text') throw Error('Profile admission binding is not a secret');
+  return true;
+}
+
+export function prepareProfileSecret(bindings: Binding[], generate = () => randomBytes(32).toString('hex')) {
+  if (hasSecret(bindings)) return;
+  for (const name of ['PROFILE_API_ENABLED', 'PROFILE_ERASURE_ENABLED']) {
+    const flag = binding(bindings, name);
+    if (flag?.type !== 'plain_text' || flag.text !== '0') throw Error('Profile flags must be disabled to provision');
+  }
+  const secret = generate();
+  if (!/^[a-f0-9]{64}$/.test(secret)) throw Error('Invalid generated admission key');
+  return { [PROFILE_SECRET]: secret };
+}
+
+export function verifyProfileDeployment(bindings: Binding[]) {
+  if (!hasSecret(bindings)) throw Error('Profile admission secret missing after deployment');
+  for (const name of ['PROFILE_SOURCE_LIMIT', 'PROFILE_LOCATION_LIMIT']) {
+    if (binding(bindings, name)?.type !== 'ratelimit') throw Error('Profile rate-limit binding missing after deployment');
+  }
+}
