@@ -57,6 +57,8 @@ export async function verifyRepairEndurance(browser, url, report, persist) {
     );
     assert.equal(previewSizes.length, 2);
     for (const size of previewSizes) assert.equal(Math.max(...size), 384);
+    report.repair.previewMemory = await memory();
+    await checkAllRepairPixels(page, false);
     await page.waitForFunction(() => document.activeElement?.id === 'aiGenerate');
     await page.keyboard.press('Enter');
     await dialog.waitFor({ state: 'hidden' });
@@ -66,7 +68,7 @@ export async function verifyRepairEndurance(browser, url, report, persist) {
     await checkAllRepairPixels(page, false);
     await page.locator('#redo').click();
     await checkAllRepairPixels(page, true);
-    report.repair.verifiedPixels = 5 * 8000000;
+    report.repair.verifiedPixels = 6 * 8000000;
     console.log(JSON.stringify({ repairApplied: report.repair.applied, verifiedPixels: report.repair.verifiedPixels }));
     await persist();
   } finally {
