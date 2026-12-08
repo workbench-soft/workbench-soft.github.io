@@ -6,7 +6,7 @@ import { createV3SessionRuntime } from './room-v3-session-runtime';
 import { createV3SessionTransport } from './room-v3-session-transport';
 import { createV3SessionConnect } from './room-v3-session-connect';
 import { createV3CheckpointCommands } from './room-v3-session-checkpoint';
-import type { V3SessionOptions, V3CorrectionInput } from './room-v3-session-types';
+import type { V3SessionOptions, V3CorrectionInput, V3RestoreInput } from './room-v3-session-types';
 import type { V3RasterInput } from './room-v3-prepare-raster';
 
 export async function openRoomV3Session(options: V3SessionOptions) {
@@ -25,6 +25,7 @@ export async function openRoomV3Session(options: V3SessionOptions) {
     signal: owner.signal,
     uuid,
     enabled: options.enableCheckpoints,
+    enableRestores: options.enableRestores,
   });
   const runtime = createV3SessionRuntime(options, ports, state, owner, () => transport.disconnect());
   const transport = createV3SessionTransport(
@@ -69,6 +70,15 @@ export async function openRoomV3Session(options: V3SessionOptions) {
         runtime.fail(new SharedRoomFailure('generation'));
         return receipt;
       }),
+    listGenerations: () => runtime.action(generation.list),
+    restoreGeneration(input: V3RestoreInput) {
+      const captured = structuredClone(input);
+      return runtime.action(async () => {
+        const receipt = await generation.restore(captured);
+        runtime.fail(new SharedRoomFailure('generation'));
+        return receipt;
+      });
+    },
     undo: () => runtime.action(() => commands.inverse('undo')),
     redo: () => runtime.action(() => commands.inverse('redo')),
     retry: () =>
