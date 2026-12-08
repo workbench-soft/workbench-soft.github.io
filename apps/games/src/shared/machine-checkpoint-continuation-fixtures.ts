@@ -1,4 +1,3 @@
-import assert from 'node:assert/strict';
 import type { Blueprint } from './machine.ts';
 import { applyEdit } from './machine-commands.ts';
 import { part } from './machine-puzzle-builder.ts';
@@ -6,8 +5,13 @@ import { levelBlueprint } from './machine-levels.ts';
 import { mechanicalRunIssue } from './machine-run-validation.ts';
 import type { RunSwitchEvent } from './machine-run-switch-events.ts';
 
+// Browser-typed code has no node:assert; a fixture that breaks must still fail loudly.
+function ensure(ok: unknown, message: string): asserts ok {
+  if (!ok) throw new Error(message);
+}
+
 function connect(design: Blueprint, level: number, from: string, to: string) {
-  assert.ok(
+  ensure(
     applyEdit(design, level, { t: 'link', from, to }, () => from + '-' + to),
     'Fixture connection must be accepted: ' + from + ' to ' + to,
   );
@@ -38,7 +42,7 @@ export function mechanismFixture(): Blueprint {
   connect(design, -1, 'timer', 'driver');
   connect(design, -1, 'driver', 'load');
   connect(design, -1, 'anchor', 'weight');
-  assert.equal(mechanicalRunIssue(design, -1), undefined, 'Valid sandbox mechanism fixture');
+  ensure(mechanicalRunIssue(design, -1) === undefined, 'Valid sandbox mechanism fixture');
   return design;
 }
 
@@ -46,9 +50,9 @@ export function timedMissionFixture(): Blueprint {
   const level = -62; // Authored mission: Two seconds delay.
   const design = levelBlueprint(level);
   const timer = part('stage', 'timerLong', 300, 100);
-  assert.ok(applyEdit(design, level, { t: 'put', part: timer }), 'Mission inventory accepts its timer');
+  ensure(applyEdit(design, level, { t: 'put', part: timer }), 'Mission inventory accepts its timer');
   connect(design, level, 'challenge-source', timer.id);
   connect(design, level, timer.id, 'challenge-wheel');
-  assert.equal(mechanicalRunIssue(design, level), undefined, 'Valid timed mission fixture');
+  ensure(mechanicalRunIssue(design, level) === undefined, 'Valid timed mission fixture');
   return design;
 }
