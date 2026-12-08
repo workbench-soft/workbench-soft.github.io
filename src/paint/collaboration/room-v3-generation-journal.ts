@@ -31,7 +31,8 @@ export function createGenerationJournal(
           epoch: draft.request.expectedEpoch,
           revision: draft.request.expectedRevision,
         });
-        if (saved.member.role !== 'owner') throw new SharedRoomFailure('access');
+        if (saved.member.role === 'viewer' || (draft.request.reason === 'checkpoint' && saved.member.role !== 'owner'))
+          throw new SharedRoomFailure('access');
         if (saved.revision !== draft.request.expectedRevision || saved.update !== draft.base)
           throw new SharedRoomFailure('conflict');
         await generation.add({ draft }, key);
