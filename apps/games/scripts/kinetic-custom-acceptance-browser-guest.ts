@@ -5,16 +5,28 @@ import { accessibilitySmoke } from './kinetic-smoke-accessibility.ts';
 import { origin } from './kinetic-custom-acceptance-browser-owner.ts';
 
 export async function openSharedInBrowser(page: Page, link: string, expected = 200) {
-  assert.ok(customShareCode(link, origin), 'Only an isolated capability link is allowed');
+  const code = customShareCode(link, origin);
+  assert.ok(code, 'Only an isolated capability link is allowed');
   const endpoint = origin + '/games/profile/kinetic/custom-shared-read';
   let requests = 0;
   const onRequest = (request: Request) => {
     if (request.url() === endpoint) requests++;
   };
   page.on('request', onRequest);
-  assert.equal((await page.goto(link))?.status(), 200);
+  const previous = new URL(page.url());
+  const target = new URL(link);
+  const navigation = await page.goto(link);
+  if (navigation) assert.equal(navigation.status(), 200);
+  else {
+    previous.hash = '';
+    target.hash = '';
+    assert.ok(previous.href === target.href, 'Only same-document fragment navigation may omit a response');
+  }
   await page.getByLabel('Mission access link or code').waitFor();
-  await page.waitForFunction(() => !location.hash);
+  await page.waitForFunction(
+    (value) => !location.hash && document.querySelector<HTMLInputElement>('input[type="password"]')?.value === value,
+    code,
+  );
   const open = page.getByRole('button', { name: 'Open shared mission' });
   await open.and(page.locator(':enabled')).waitFor();
   await accessibilitySmoke([page]);

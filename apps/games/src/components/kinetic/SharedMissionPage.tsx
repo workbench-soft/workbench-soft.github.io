@@ -1,51 +1,11 @@
-import { useEffect, useRef, useState } from 'preact/hooks';
-import { customShareCode } from '../../kinetic/custom-share-address.ts';
-import { customShareClient, type CustomShareClient } from '../../kinetic/custom-share-client.ts';
+import type { CustomShareClient } from '../../kinetic/custom-share-client.ts';
+import { useSharedMission } from '../../kinetic/use-shared-mission.ts';
 import { CustomMissionViewer } from './CustomMissionViewer.tsx';
 import { CustomPlayerPanel } from './CustomPlayerPanel.tsx';
 import { CustomSharedEditor } from './CustomSharedEditor.tsx';
 
 export function SharedMissionPage({ client }: { client?: CustomShareClient }) {
-  const api = useRef(client ?? customShareClient()).current;
-  const [input, setInput] = useState(() => customShareCode(location.href, location.origin) ?? '');
-  const [session, setSession] = useState<Awaited<ReturnType<CustomShareClient['read']>>>();
-  const [message, setMessage] = useState('');
-  const [busy, setBusy] = useState(false);
-  const pending = useRef<AbortController | undefined>(undefined);
-  const field = useRef<HTMLInputElement>(null);
-  useEffect(() => {
-    if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
-    return () => {
-      pending.current?.abort();
-      pending.current = undefined;
-    };
-  }, []);
-  async function open() {
-    if (pending.current) return;
-    const code = customShareCode(input, location.origin);
-    if (!code) {
-      setMessage('Enter a valid mission link or access code.');
-      return;
-    }
-    const controller = new AbortController();
-    pending.current = controller;
-    setBusy(true);
-    setMessage('Opening verified mission…');
-    try {
-      const result = await api.read(code, controller.signal);
-      if (controller.signal.aborted) return;
-      setSession(result);
-      setMessage('');
-    } catch (error) {
-      if (!controller.signal.aborted)
-        setMessage(error instanceof Error ? error.message : 'Unable to open shared mission.');
-    } finally {
-      if (pending.current === controller) {
-        pending.current = undefined;
-        setBusy(false);
-      }
-    }
-  }
+  const { input, setInput, session, setSession, message, busy, open } = useSharedMission(client);
   if (session?.mode === 'editor')
     return (
       <CustomSharedEditor
@@ -72,7 +32,6 @@ export function SharedMissionPage({ client }: { client?: CustomShareClient }) {
         <label>
           Mission access link or code
           <input
-            ref={field}
             type="password"
             autoComplete="off"
             value={input}
