@@ -187,7 +187,10 @@ The isolated profile acceptance additionally builds a real campaign mechanism
 through authenticated WebSocket clients with explicit loopback upgrade headers,
 disconnects its contributor before
 victory, checks the same versioned credit on two guest-device credentials and
-rejects credit for an idle editor and a viewer. The test uses disposable
+rejects credit for an idle editor and a viewer. The reconnect/replay case
+compares the saved mechanism, revision and all participant/profile ledgers
+after everyone leaves and the owner wins the same mission again. Rejoining
+is not equivalent to forcing Durable Object eviction or a Worker restart. The test uses disposable
 loopback storage, not production accounts; it does not substitute for native
 or signed-in account acceptance.
 
