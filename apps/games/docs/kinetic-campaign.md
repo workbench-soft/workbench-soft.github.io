@@ -201,8 +201,14 @@ requires an observed failed earned-credit delivery, a pending link and an
 unchanged profile before killing the Worker. With the normal entrypoint
 restored, the same storage must deliver the exact earned credit to both
 credentials. Temporary configuration, credentials and storage are removed.
-Neither test touches production accounts or substitutes for native,
-signed-in account or production eviction acceptance.
+A third case keeps a real socket connected during a sandbox simulation until
+an active checkpoint is due, kills the Worker before the client disconnects,
+and checks the reconstructed paused run, revision, identity, positions and
+velocities against deterministic replay. It measures rollback against the
+last sampled live frame (target 5 seconds / 300 ticks) and requires explicit
+resume of that same run. These local tests never touch production accounts
+and do not substitute for native, signed-in account or production eviction
+acceptance, or an independent physics equivalence suite.
 
 The campaign map includes a guest profile panel and a separate verified-profile
 progress filter. Create or transfer a guest profile, explicitly link the current
