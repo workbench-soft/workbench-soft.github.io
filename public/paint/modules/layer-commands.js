@@ -1,4 +1,4 @@
-// Canonical blend options are shared by the engine, project decoder and React fields.
+// Generated from src/paint/engine/layer-commands.ts. Do not edit directly.
 export const layerBlends = [
   { value: 'source-over', label: 'Normal' },
   { value: 'multiply', label: 'Multiply' },

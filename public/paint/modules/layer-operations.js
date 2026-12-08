@@ -1,6 +1,6 @@
+// Generated from src/paint/engine/layer-operations.ts. Do not edit directly.
 export { canMergeDown, mergeDown, fillSelectionPixels } from './layer-raster-operations.js';
 
-// A cached thumbnail canvas cannot be attached to two layer rows at once.
 export function copyThumbnail(source, makeCanvas) {
   const copy = makeCanvas();
   copy.width = source.width;

@@ -1,5 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
-import { bindNativeLayerControls, layerBlends } from '../../../public/paint/modules/layer-commands.js';
+import { bindNativeLayerControls, layerBlends } from '../engine/layer-commands.js';
+
+import type { EditorElementLookup } from '../editor/dom-elements.js';
+import { blendModes } from '../collaboration/layer-metadata';
 
 describe('Paint native layer command adapter', () => {
   it('uses the same explicit actions and values as React', () => {
@@ -16,7 +19,7 @@ describe('Paint native layer command adapter', () => {
       layerBlend: { value: 'multiply', onchange: () => {} },
       layerOpacity: { value: '25', oninput: () => {}, onchange: () => {}, onblur: () => {} },
     };
-    const release = bindNativeLayerControls((id: keyof typeof fields) => fields[id], {
+    const release = bindNativeLayerControls(((id: keyof typeof fields) => fields[id]) as unknown as EditorElementLookup, {
       actions: { layerAdd: add },
       setBlend,
       setOpacity,
@@ -35,16 +38,18 @@ describe('Paint native layer command adapter', () => {
     expect(openProjectFile).toHaveBeenCalledExactlyOnceWith(fields.projectFile.files[0]);
     expect(fields.layerFile.value).toBe('');
     expect(fields.projectFile.value).toBe('');
+    const replacement = vi.fn();
+    fields.layerOpacity.onblur = replacement;
     release();
     release();
     expect(fields.layerAdd.onclick).toBeNull();
-    expect(fields.layerOpacity.onblur).toBeNull();
+    expect(fields.layerOpacity.onblur).toBe(replacement);
     expect(fields.projectFile.onchange).toBeNull();
     expect(add).toHaveBeenCalledOnce();
     expect(setBlend).toHaveBeenCalledExactlyOnceWith('multiply');
     expect(setOpacity).toHaveBeenCalledExactlyOnceWith(25);
     expect(commitOpacity).toHaveBeenCalledTimes(2);
-    expect(new Set(layerBlends.map((item) => item.value)).size).toBe(16);
+    expect(layerBlends.map((item) => item.value)).toEqual(blendModes);
     expect(layerBlends[0]).toEqual({ value: 'source-over', label: 'Normal' });
   });
 });
