@@ -3,6 +3,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import {
+  assertProfileDeploymentTransition,
   deploymentBindings,
   prepareProfileSecret,
   profileConfigState,
@@ -33,8 +34,9 @@ async function deploy() {
   if (profileConfigState(readFileSync('wrangler.jsonc', 'utf8')) !== 'disabled')
     throw Error('Local profile defaults must remain disabled');
   const target = profileConfigState(readFileSync('kinetic-profile-production.json', 'utf8'));
+  assertProfileDeploymentTransition(before, target);
+  if (target === 'enabled') verifyProfileDeployment(previous);
   if (before === 'disabled' && target === 'enabled') {
-    verifyProfileDeployment(previous);
     await waitForProfileAcceptance(process.env.GITHUB_SHA, process.env.GITHUB_TOKEN);
     const audit = spawnSync('node', ['scripts/kinetic-profile-inventory-run.ts'], { stdio: 'inherit' });
     if (audit.status !== 0) throw Error('Pre-activation historical inventory failed');

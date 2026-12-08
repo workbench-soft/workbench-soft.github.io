@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import {
+  assertProfileDeploymentTransition,
   deploymentBindings,
   prepareProfileSecret,
   profileConfigState,
@@ -55,6 +56,15 @@ describe('Profile admission deployment policy', () => {
     expect(() => profileConfigState(config.replace('"0"', '"1"'))).toThrow('must be activated together');
     expect(() => profileConfigState(config + '\n"PROFILE_API_ENABLED": "2",')).toThrow('Ambiguous');
     expect(() => profileConfigState(config.replace('"0"', '"2"'))).toThrow('Invalid profile deployment flag');
+  });
+
+  it('prevents routine rollback from disabling deletion after activation', () => {
+    expect(() => assertProfileDeploymentTransition('enabled', 'disabled')).toThrow(
+      'Cannot disable live profile deletion',
+    );
+    expect(() => assertProfileDeploymentTransition('disabled', 'disabled')).not.toThrow();
+    expect(() => assertProfileDeploymentTransition('disabled', 'enabled')).not.toThrow();
+    expect(() => assertProfileDeploymentTransition('enabled', 'enabled')).not.toThrow();
   });
 
   it('overrides both local flags only in the guarded production deployment', () => {

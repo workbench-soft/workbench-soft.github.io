@@ -75,3 +75,11 @@ export function profileDeploymentArgs(state: ReturnType<typeof profileDeployment
   const value = state === 'enabled' ? '1' : '0';
   return ['--var', 'PROFILE_API_ENABLED:' + value, '--var', 'PROFILE_ERASURE_ENABLED:' + value];
 }
+
+// Once profiles exist, a routine deploy must preserve their deletion path.
+export function assertProfileDeploymentTransition(
+  before: ReturnType<typeof profileDeploymentState>,
+  target: ReturnType<typeof profileDeploymentState>,
+) {
+  if (before === 'enabled' && target === 'disabled') throw Error('Cannot disable live profile deletion');
+}

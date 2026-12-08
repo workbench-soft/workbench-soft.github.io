@@ -784,6 +784,12 @@ admission secret. The guarded deployment validates both files and applies
 only the two reviewed profile flag overrides to Wrangler. `mise run deploy`
 uses the same guarded script; first activation requires the main CI context.
 Do not deploy directly with Wrangler, which would restore local defaults.
+After activation, ordinary guarded deploys reject an enabled-to-disabled
+profile transition before upload and verify the existing admission bindings
+before every enabled deployment. Roll forward with a deletion-compatible
+release; do not restore an old Worker version or local flags to recover from
+an incident. Any emergency shutdown that would remove deletion access requires
+a separately reviewed recovery and deletion-access procedure.
 The configuration alone is not evidence of activation: Games must pass the
 cumulative checks and site lint, exact-source isolated acceptance and the
 fresh historical inventory before upload. The live smoke must then verify
