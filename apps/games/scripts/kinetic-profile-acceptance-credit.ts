@@ -90,10 +90,11 @@ export async function verifyParticipantCredit(room: Workshop, original: Profile,
     const before = await Promise.all(workshops.map(credits));
     await verifyRepeatedVictory(room, active, peers);
     assert.deepEqual(await Promise.all(workshops.map(credits)), before, 'Room credit is exactly once after replay');
-    assert.deepEqual(await profileCredits(original, secondDevice), ledger, 'Profile credit is exactly once after replay');
+    assert.deepEqual(await profileCredits(original, secondDevice), ledger, 'Profile credit unchanged after replay');
     assert.deepEqual(await profileCredits(other), independent);
   } finally {
     for (const peer of peers) peer.close();
   }
-  console.info('KINETIC_PARTICIPANT_CREDIT_ACCEPTANCE', JSON.stringify({ level, disconnected: true, devices: 2, rejoined: true, replayed: true }));
+  const evidence = { level, disconnected: true, devices: 2, rejoined: true, replayed: true };
+  console.info('KINETIC_PARTICIPANT_CREDIT_ACCEPTANCE', JSON.stringify(evidence));
 }
