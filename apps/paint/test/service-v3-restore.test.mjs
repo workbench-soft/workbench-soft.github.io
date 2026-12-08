@@ -73,7 +73,8 @@ test('V3 restore verifies retained artwork and preserves the replaced generation
   await raw.restart();
   assert.deepEqual(await successful(await submit(body, editor.token)), ack);
   assert.deepEqual(value(await state(service, f), key), adjustment);
-  assert.equal((await service.request(f.path + '/assets/' + mask, { method: 'DELETE', token: f.ownerToken })).status, 409);
+  const deletion = { method: 'DELETE', token: f.ownerToken };
+  assert.equal((await service.request(f.path + '/assets/' + mask, deletion)).status, 409);
   const retire = { method: 'DELETE', token: f.ownerToken, json: { expectedRevision: ack.revision } };
   assert.equal((await service.request(f.path + '/generations/2', retire)).status, 204);
   assert.equal((await submit(request(asset, adjustment, 4, ack.revision))).status, 409);
