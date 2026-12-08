@@ -25,16 +25,15 @@ type ExportOptions = {
   quality: number;
 };
 
-export async function encodeExport(
-  image: CanvasImageSource,
-  options: ExportOptions,
-  makeCanvas: () => HTMLCanvasElement,
-) {
+export function prepareExport(image: CanvasImageSource, options: ExportOptions, makeCanvas: () => HTMLCanvasElement) {
   const { w, h, mime, transparent, background, quality } = options;
   const canvas = makeCanvas();
-  canvas.width = w;
-  canvas.height = h;
+  const dispose = () => {
+    canvas.width = canvas.height = 0;
+  };
   try {
+    canvas.width = w;
+    canvas.height = h;
     const context = canvas.getContext('2d')!;
     if (mime === 'image/jpeg' || !transparent) {
       context.fillStyle = background;
@@ -43,10 +42,28 @@ export async function encodeExport(
     context.imageSmoothingEnabled = true;
     context.imageSmoothingQuality = 'high';
     context.drawImage(image, 0, 0, w, h);
-    const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, mime, quality));
-    if (!blob || blob.type !== mime) throw Error('This browser cannot export the selected format.');
-    return blob;
-  } finally {
-    canvas.width = canvas.height = 0;
+    return {
+      dispose,
+      async encode() {
+        try {
+          const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, mime, quality));
+          if (!blob || blob.type !== mime) throw Error('This browser cannot export the selected format.');
+          return blob;
+        } finally {
+          dispose();
+        }
+      },
+    };
+  } catch (error) {
+    dispose();
+    throw error;
   }
+}
+
+export async function encodeExport(
+  image: CanvasImageSource,
+  options: ExportOptions,
+  makeCanvas: () => HTMLCanvasElement,
+) {
+  return prepareExport(image, options, makeCanvas).encode();
 }

@@ -12,6 +12,7 @@ import {
   verifySoakReloadAndExport,
 } from './paint-browser-soak-document.mjs';
 import { waitForSoakCheckpoint } from './paint-browser-soak-checkpoint.mjs';
+import { verifyCancelledExports } from './paint-browser-soak-cancelled-export.mjs';
 import { sampleSoakMemory } from './paint-browser-soak-memory.mjs';
 
 assert.equal(process.env.PAINT_BROWSER_DIST, '1', 'run against the actual compiled editor');
@@ -67,6 +68,8 @@ try {
   }
   report.export = await verifySoakReloadAndExport(page, () => sampleSoakMemory(session, browserSession));
   report.afterReload = await sampleSoakMemory(session, browserSession);
+  report.cancelledExports = await verifyCancelledExports(page);
+  console.log(JSON.stringify({ cancelledExports: report.cancelledExports }));
   assert.deepEqual(report.errors, [], 'no uncaught application errors during the endurance session');
   report.passed = true;
   await session.detach();
