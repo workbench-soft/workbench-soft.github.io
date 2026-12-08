@@ -23,6 +23,7 @@ on:
       - 'apps/games/scripts/kinetic-profile-deploy*.ts'
       - 'apps/games/scripts/kinetic-profile-live*.ts'
       - 'apps/games/scripts/kinetic-profile-activation-gate*.ts'
+      - 'apps/games/scripts/kinetic-release-http*.ts'
       - 'apps/games/wrangler.jsonc'
       - '.github/workflows/kinetic-profile-acceptance.yml'
   workflow_dispatch:
@@ -47,9 +48,9 @@ jobs:
       - run: mise x -- pnpm install --frozen-lockfile
       - name: Check profile acceptance formatting and report exact repair
         run: |
-          if ! mise x -- pnpm exec oxfmt --check apps/games/scripts/kinetic-profile-acceptance*.ts apps/games/worker/machine-profile-ingress*.ts apps/games/worker/index.ts apps/games/scripts/kinetic-profile-deploy*.ts apps/games/scripts/kinetic-profile-live*.ts apps/games/scripts/kinetic-profile-activation-gate*.ts apps/games/src/components/kinetic/GuestProfile*.tsx; then
-            mise x -- pnpm exec oxfmt apps/games/scripts/kinetic-profile-acceptance*.ts apps/games/worker/machine-profile-ingress*.ts apps/games/worker/index.ts apps/games/scripts/kinetic-profile-deploy*.ts apps/games/scripts/kinetic-profile-live*.ts apps/games/scripts/kinetic-profile-activation-gate*.ts apps/games/src/components/kinetic/GuestProfile*.tsx
-            git diff -- apps/games/scripts/kinetic-profile-acceptance*.ts apps/games/worker/machine-profile-ingress*.ts apps/games/worker/index.ts apps/games/scripts/kinetic-profile-deploy*.ts apps/games/scripts/kinetic-profile-live*.ts apps/games/scripts/kinetic-profile-activation-gate*.ts apps/games/src/components/kinetic/GuestProfile*.tsx
+          if ! mise x -- pnpm exec oxfmt --check apps/games/scripts/kinetic-profile-acceptance*.ts apps/games/worker/machine-profile-ingress*.ts apps/games/worker/index.ts apps/games/scripts/kinetic-profile-deploy*.ts apps/games/scripts/kinetic-profile-live*.ts apps/games/scripts/kinetic-profile-activation-gate*.ts apps/games/scripts/kinetic-release-http*.ts apps/games/src/components/kinetic/GuestProfile*.tsx; then
+            mise x -- pnpm exec oxfmt apps/games/scripts/kinetic-profile-acceptance*.ts apps/games/worker/machine-profile-ingress*.ts apps/games/worker/index.ts apps/games/scripts/kinetic-profile-deploy*.ts apps/games/scripts/kinetic-profile-live*.ts apps/games/scripts/kinetic-profile-activation-gate*.ts apps/games/scripts/kinetic-release-http*.ts apps/games/src/components/kinetic/GuestProfile*.tsx
+            git diff -- apps/games/scripts/kinetic-profile-acceptance*.ts apps/games/worker/machine-profile-ingress*.ts apps/games/worker/index.ts apps/games/scripts/kinetic-profile-deploy*.ts apps/games/scripts/kinetic-profile-live*.ts apps/games/scripts/kinetic-profile-activation-gate*.ts apps/games/scripts/kinetic-release-http*.ts apps/games/src/components/kinetic/GuestProfile*.tsx
             exit 1
           fi
   isolated:
@@ -70,7 +71,7 @@ jobs:
       - name: Check Games lint and strict types
         run: mise x -- pnpm lint && mise x -- pnpm typecheck
       - name: Run profile erasure and accessibility regressions
-        run: mise x -- pnpm exec vitest run machine-profile machine-room-profile machine-community-erasure guest-profile GuestProfile kinetic-profile-history kinetic-profile-inventory kinetic-profile-deploy-policy kinetic-profile-live kinetic-profile-activation-gate
+        run: mise x -- pnpm exec vitest run machine-profile machine-room-profile machine-community-erasure guest-profile GuestProfile kinetic-profile-history kinetic-profile-inventory kinetic-profile-deploy-policy kinetic-profile-live kinetic-profile-activation-gate kinetic-release-http
       - run: mise x -- pnpm exec playwright install --with-deps chromium
       - run: mise run build
       - name: Exercise deletion and alarm-driven unlink on disposable storage
