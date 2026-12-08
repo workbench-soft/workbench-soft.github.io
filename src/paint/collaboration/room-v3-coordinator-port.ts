@@ -1,6 +1,7 @@
 import { SharedRoomFailure } from './room-api';
 import { createOwnerActions } from './room-owner-actions';
 import { roomEngine } from './room-engine';
+import { createV3GenerationControls } from './room-v3-coordinator-generations';
 import { createV3Membership, joinV3Membership } from './room-v3-membership';
 import { resumeV3Membership } from './room-v3-membership-resume';
 import { forgetV3Membership, listV3Recoveries } from './room-v3-recovery-list';
@@ -10,7 +11,6 @@ import type { createV3CoordinatorActive } from './room-v3-coordinator-active';
 import type { createRoomControlsState } from './room-controls-state';
 import type { SharedRoomControlsPort } from './shared-room-types';
 import type { V3CoordinatorSettings } from './room-v3-coordinator-types';
-
 export function createV3CoordinatorPort(
   context: V3MembershipContext & {
     target: Document;
@@ -23,18 +23,15 @@ export function createV3CoordinatorPort(
 ): SharedRoomControlsPort {
   const { active, mutate, state, settings } = context;
   const owner = createOwnerActions(context.api, active.get);
-  async function engine() {
+  async function engine(prepare = false) {
     active.local();
     const ports = await roomEngine(context.target, context.signal);
     if (!ports.editor.attachV3) throw new SharedRoomFailure('operation');
-    return ports;
-  }
-  async function prepare() {
-    const ports = await engine();
-    await ports.editor.prepare?.();
+    if (prepare) await ports.editor.prepare?.();
     active.local();
     return ports;
   }
+  const prepare = () => engine(true);
   async function resume(id: string) {
     await prepare();
     try {
@@ -46,6 +43,7 @@ export function createV3CoordinatorPort(
     }
   }
   return {
+    ...createV3GenerationControls({ ...context, enabled: settings.enableGenerations, resume }),
     getSnapshot: state.getSnapshot,
     subscribe: state.subscribe,
     preview: async () => (await engine()).source.preview(3),
