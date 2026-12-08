@@ -17,10 +17,8 @@ assert.deepEqual(revision.challenge, playerChallengeFromDraft(submission.draft))
 status(await owner(author, 'custom-submit', { submission }), 429, 'Durable verification cooldown');
 const list = await owner(author, 'custom-list');
 status(list, 200, 'Owner library');
-assert.deepEqual(
-  decodeCustomRevisionList((await json(list)).revisions).map((item) => item.revisionId),
-  [revisionId],
-);
+const summaries = decodeCustomRevisionList((await json(list)).revisions);
+assert.deepEqual(summaries.map((item) => item.revisionId), [revisionId]);
 status(await owner(recipient, 'custom-read', { revisionId }), 404, 'Other owner cannot read private revision');
 const otherList = await owner(recipient, 'custom-list');
 status(otherList, 200, 'Recipient library');
@@ -36,7 +34,12 @@ assert.deepEqual(await readShare(viewer, revisionId, 'viewer'), revision);
 assert.deepEqual(await readShare(player, revisionId, 'player'), revision);
 const shared = await readShare(editor, revisionId, 'editor');
 assert.deepEqual(shared, revision);
-const crossOrigin = await post('/games/profile/kinetic/custom-shared-read', { code: editor }, undefined, 'https://other.test');
+const crossOrigin = await post(
+  '/games/profile/kinetic/custom-shared-read',
+  { code: editor },
+  undefined,
+  'https://other.test',
+);
 status(crossOrigin, 403, 'Cross-origin capability read denied');
 
 const placed = submission.attempt.placed.map((part) => ({ ...part, id: 'recipient-beam' }));
@@ -65,14 +68,17 @@ status(await owner(author, 'custom-read', { revisionId }), 403, 'Erased owner de
 status(await profilePost('custom-shared-read', { code: editor }), 404, 'Erased editor capability denied');
 status(await profilePost('custom-shared-read', { code: rotated }), 404, 'Erased player capability denied');
 assert.deepEqual(await readRevision(recipient, fork.revisionId), fork);
-console.info('KINETIC_CUSTOM_ACCEPTANCE', JSON.stringify({
-  owners: 2,
-  privateRevision: true,
-  shareRoles: 3,
-  immutableRemix: true,
-  crossOwnerDenied: true,
-  rotationAndRevocation: true,
-  erasedAuthorDenied: true,
-  recipientPreserved: true,
-  communityDisabled: true,
-}));
+console.info(
+  'KINETIC_CUSTOM_ACCEPTANCE',
+  JSON.stringify({
+    owners: 2,
+    privateRevision: true,
+    shareRoles: 3,
+    immutableRemix: true,
+    crossOwnerDenied: true,
+    rotationAndRevocation: true,
+    erasedAuthorDenied: true,
+    recipientPreserved: true,
+    communityDisabled: true,
+  }),
+);
