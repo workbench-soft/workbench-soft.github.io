@@ -26,7 +26,7 @@ function sourceNetwork(raw: string) {
   );
 }
 
-export async function creationSource(request: Request, secret: unknown) {
+async function profileSource(request: Request, secret: unknown, scope: 'creation' | 'ingress') {
   if (!validToken(secret)) throw Error('Profile creation admission not configured.');
   const raw = request.headers.get('CF-Connecting-IP');
   if (!raw) throw Error('Profile creation source unavailable.');
@@ -37,7 +37,10 @@ export async function creationSource(request: Request, secret: unknown) {
   const signature = await crypto.subtle.sign(
     'HMAC',
     key,
-    encoder.encode('kinetic-profile-creation-v1:' + sourceNetwork(raw)),
+    encoder.encode('kinetic-profile-' + scope + '-v1:' + sourceNetwork(raw)),
   );
   return Array.from(new Uint8Array(signature), (byte) => byte.toString(16).padStart(2, '0')).join('');
 }
+
+export const creationSource = (request: Request, secret: unknown) => profileSource(request, secret, 'creation');
+export const ingressSource = (request: Request, secret: unknown) => profileSource(request, secret, 'ingress');

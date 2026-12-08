@@ -12,7 +12,12 @@ export async function requestDeletionInBrowser(profile: Profile) {
   const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] });
   try {
     const viewport = { width: 390, height: 844 };
-    const context = await browser.newContext({ viewport, isMobile: true, hasTouch: true });
+    const context = await browser.newContext({
+      viewport,
+      isMobile: true,
+      hasTouch: true,
+      extraHTTPHeaders: { 'CF-Connecting-IP': '192.0.2.1' },
+    });
     const cookieName = 'kinetic_profile_v1';
     assert.ok(profile.credential.startsWith(cookieName + '='));
     await context.addCookies([

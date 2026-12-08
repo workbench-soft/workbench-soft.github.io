@@ -667,3 +667,24 @@ available in Help and before guest-profile creation; it opens a separate
 tab without sending the workshop URL as a referrer. Feature-dependent
 behavior is described conditionally. This documents implemented behavior,
 not a legal or store-compliance certification.
+
+### Profile ingress rate protection (S02)
+
+Enabled profile, workshop link/unlink, private publication and community
+requests must pass two Worker rate-limit bindings before resolving any
+caller-selected Durable Object. The initial limits are 120 requests per
+source network and 600 across the service per Cloudflare location per minute.
+The source key is a domain-separated HMAC of the trusted ingress network
+(IPv6 /64), using the existing creation-admission secret. Raw addresses,
+profile IDs and credentials are not rate-limit keys. Source denial does not
+spend the shared location allowance. Missing configuration or binding
+failure returns 503; throttling returns 429 with Retry-After. Disabled
+availability probes and unrelated workshop traffic remain unaffected.
+
+These are approximate, location-local limits, not a strict global quota or
+protection against all distributed abuse. The durable four-per-source and
+32-global creations per hour remain independent and authoritative. Shared
+networks can share a limit; monitor denials before adjusting ceilings.
+See [Cloudflare rate limiting](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/).
+The production secret, operational privacy review and release activation
+remain gated; this change does not enable any profile or community flag.
