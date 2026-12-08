@@ -6,7 +6,6 @@ const guides = {
   gemini:
     'Private Workbench Gemini: the selected region and surrounding context are uploaded for prompt-based editing.',
 };
-
 function derive(state) {
   return {
     ...state,
@@ -14,7 +13,6 @@ function derive(state) {
     generateDisabled: !state.preview && (state.busy || (state.mode === 'gemini' && !state.geminiAvailable)),
   };
 }
-
 export function createInpaintFormState(renderNative) {
   let state = derive({
     mode: 'local',
@@ -54,7 +52,6 @@ export function createInpaintFormState(renderNative) {
     },
   };
 }
-
 export function renderNativeInpaintForm($, state) {
   $('aiMode').value = state.mode;
   $('aiBlend').value = state.blend;

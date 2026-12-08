@@ -46,7 +46,6 @@ export function edgeSupport(coverage, w, h, radius) {
   }
   return nearest;
 }
-
 function enqueueBoundary(nearest, queue, w, h) {
   let end = 0;
   for (let y = 0; y < h; y++) {
@@ -72,7 +71,6 @@ function enqueueBoundary(nearest, queue, w, h) {
   }
   return end;
 }
-
 export function edgeBounds(bounds, width, height) {
   const radius = Math.min(12, Math.max(3, Math.ceil((2 * Math.max(width, height)) / 1024)));
   const x = Math.max(0, bounds.x - radius);

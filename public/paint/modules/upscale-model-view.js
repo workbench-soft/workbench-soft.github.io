@@ -31,7 +31,6 @@ export function createUpscaleModelView(renderNative) {
     },
   };
 }
-
 export function modelDownloadFeedback(label, bytes, total) {
   const size = (value) => (value / 1000000).toFixed(1) + ' MB';
   return {
@@ -39,7 +38,6 @@ export function modelDownloadFeedback(label, bytes, total) {
     downloadProgress: total ? Math.max(0, Math.min(1, bytes / total)) : null,
   };
 }
-
 export function renderNativeUpscaleModels($, state, activate, previous) {
   if (!previous || state.rows !== previous.rows || state.busy !== previous.busy) renderRows($, state, activate);
   $('modelStorageInfo').textContent = state.info;
@@ -53,7 +51,6 @@ export function renderNativeUpscaleModels($, state, activate, previous) {
   else progress.value = state.downloadProgress;
   $('modelDownloadStatus').textContent = state.downloadStatus;
 }
-
 function renderRows($, state, activate) {
   const list = $('modelCacheList');
   const rows = state.rows.map((model) => {
