@@ -64,6 +64,8 @@ export async function verifyLayeredTransforms(browser, url, report, persist) {
       await persist();
       assert.ok(draws.source >= batch * 8 && draws.sourceMax <= 28 * 28, 'bounded source draws');
       assert.ok(draws.display >= batch * 16 && draws.displayMax <= 38 * 28, 'bounded compositor draws');
+      assert.equal(draws.fullCopies, 0, 'trusted transform rebuild avoids old-layer pixel copies');
+      assert.equal(draws.fullDisplay, 0, 'translation never repaints the full composite');
     }
     const start = performance.now();
     await verifyRestoredHistory(page, 24);
