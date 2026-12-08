@@ -38,7 +38,7 @@ describe('PRG-S07 profile credit acknowledgement recovery', () => {
 
     // Recreate the room queue and profile adapter after the failed settlement.
     const writes = remote.writes;
-    const retry = vi.fn(async (_id: string, credits: ReturnType<typeof earned>) => {
+    const retry = vi.fn<(id: string, credits: ReturnType<typeof earned>) => Promise<boolean>>(async (_id, credits) => {
       await new ProfileProgress(remote).mergeEarned(credits);
       return true;
     });
