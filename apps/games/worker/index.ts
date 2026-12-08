@@ -1,6 +1,7 @@
 import { BASE } from '../src/shared/paths.ts';
 import { CODE_RE } from '../src/shared/protocol.ts';
 import { sameSite } from './origin.ts';
+import { fetchRoomBoundary } from './machine-room-unavailable.ts';
 import { routePrivateRoom } from './machine-private-router.ts';
 import { CAMPAIGN_HINT_PATH, campaignHintResponse } from './machine-campaign-hint.ts';
 import { PROFILE_PATH } from './machine-profile-credential.ts';
@@ -63,7 +64,7 @@ export default {
       }
       if (!sameSite(request, url)) return new Response('Forbidden', { status: 403 });
       const binding = (env as Env & { MACHINES: DurableObjectNamespace }).MACHINES;
-      return binding.get(binding.idFromName(machine[1])).fetch(request);
+      return fetchRoomBoundary(() => binding.get(binding.idFromName(machine[1])).fetch(request));
     }
 
     const [, kind, raw] = url.pathname.match(ROOM_PATH) ?? [];

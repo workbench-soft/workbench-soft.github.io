@@ -39,12 +39,15 @@ export function roomTelemetryQuery(ray: string, from: number, to: number) {
 
 function safeError(value: unknown) {
   if (typeof value !== 'string') return undefined;
-  return value
+  const clean = Array.from(value, (char) => {
+    const code = char.charCodeAt(0);
+    return code < 32 || code === 127 ? ' ' : char;
+  }).join('');
+  return clean
     .replace(/https?:\/\/\S+/gi, '[url]')
     .replace(/\b\S+@\S+\.\S+\b/g, '[address]')
     .replace(/\b(?:\d{1,3}\.){3}\d{1,3}\b/g, '[ip]')
     .replace(/\b[a-z0-9_-]{16,}\b/gi, '[identifier]')
-    .replace(/[\u0000-\u001f\u007f]/g, ' ')
     .slice(0, 240);
 }
 

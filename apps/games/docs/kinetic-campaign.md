@@ -305,3 +305,19 @@ independent human acceptance and its machine-readable evidence report.
   mappings, with regression tests for the compatibility boundary.
 - Added explicit incomplete human-playtest reporting; no playtest results or
   confirmed difficulty claims are supplied by automated tests.
+
+### Live room admission failure boundary
+
+After the successful private publication activation, repeated room upgrade
+and anonymous membership probes returned Cloudflare 1101 while the room
+runtime source remained unchanged. The independent diagnostic on
+[48026029739](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48026029739)
+reproduced HTTP 500; its scoped Observability query returned no matching
+error evidence. This did not establish a root cause. Public Kinetic room
+forwarding now catches exceptions from the Durable Object binding and returns
+an explicit non-cacheable 503 with a fixed failure category. The live smoke
+records only that category; unknown exceptions remain failures. Successful
+responses (including WebSocket upgrades), normal denials and returned error
+responses are preserved, and no operation is retried at this boundary.
+The category is diagnostic, not proof of service recovery. Production smoke
+must still verify the actual room transport before the incident is closed.
