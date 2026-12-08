@@ -1838,6 +1838,11 @@ HTML/assets and disabled availability. The later isolated acceptance
 [47981586130](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47981586130)
 failed with HTTP 429 during post-cleanup revocation checks. Polling is now
 bounded below the real ingress quota and browser devices use distinct
-synthetic networks; the full scenario must pass again before activation.
+synthetic networks. [Acceptance 47985724510](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47985724510)
+on `5fbb900c` passed 73 focused tests, build, both mobile browser deletion
+flows, real throttling, two-device/transfer revocation and alarm-driven
+cleanup. #1336 adds a bounded live revocation smoke on first activation
+and a fresh historical inventory check; exact candidate acceptance must
+pass before upload. Live profile revocation is not yet verified.
 Profile and erasure flags stay disabled. Neither parent issue #390 nor #392 is
 closed by these results. See [the custom missions guide](../../apps/games/docs/kinetic-custom-missions.md).

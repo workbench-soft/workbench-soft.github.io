@@ -52,6 +52,8 @@ describe('Profile admission deployment policy', () => {
     expect(profileConfigState(config.replaceAll('"0"', '"1"'))).toBe('enabled');
     expect(() => profileConfigState(config + '\n"PROFILE_API_ENABLED": "1",')).toThrow('Ambiguous');
     expect(() => profileConfigState(config.replace('"0"', '"1"'))).toThrow('must be activated together');
+    expect(() => profileConfigState(config + '\n"PROFILE_API_ENABLED": "2",')).toThrow('Ambiguous');
+    expect(() => profileConfigState(config.replace('"0"', '"2"'))).toThrow('Invalid profile deployment flag');
   });
 
   it('fails closed on ambiguous, plaintext or missing bindings', () => {

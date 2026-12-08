@@ -734,7 +734,11 @@ solely on the basis of this web page.
 The serialized deployment checks paired declarations in the reviewed config
 and compares explicit live profile and erasure flags before and after upload.
 Before first activation it requires the existing secret and rate bindings,
-and reruns the read-only historical inventory under the deployment lock. On the first transition
+waits for successful isolated acceptance on the exact main push commit
+(up to five minutes), and reruns the read-only historical inventory under
+the deployment lock. A failed, cancelled or unavailable acceptance blocks
+upload. If the gate times out, rerun the failed Games job after acceptance
+passes. The GitHub token is scoped to read Actions metadata. On the first transition
 from disabled to enabled, it verifies the exact deployed release and signed-out
 availability, creates one disposable guest profile, issues a second device and
 an unused transfer, requests deletion and checks both devices and the transfer

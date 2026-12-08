@@ -93,6 +93,9 @@ jobs:
   # The games deploy first, so the edge binds to a Worker that exists.
   deploy:
     needs: check
+    permissions:
+      contents: read
+      actions: read
     if: (github.event_name != 'pull_request' || vars.CHECKS_ON_BRANCHES == 'true') && (github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.CLOUDFLARE_ACCOUNT_ID != '')
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -120,6 +123,7 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           KINETIC_VERIFY_PROFILE_ACTIVATION: ${{ inputs.verify_profile_activation }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: mise x -- node scripts/kinetic-profile-deploy.ts
       - name: Verify deployed Kinetic HTTP and room transport
         working-directory: apps/games

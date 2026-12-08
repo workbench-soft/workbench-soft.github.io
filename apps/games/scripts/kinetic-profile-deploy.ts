@@ -10,6 +10,7 @@ import {
   verifyProfileDeployment,
 } from './kinetic-profile-deploy-policy.ts';
 import { verifyLiveProfileActivation } from './kinetic-profile-live-activation.ts';
+import { waitForProfileAcceptance } from './kinetic-profile-activation-gate.ts';
 
 async function settings() {
   const account = process.env.CLOUDFLARE_ACCOUNT_ID;
@@ -31,6 +32,7 @@ async function deploy() {
   const target = profileConfigState(readFileSync('wrangler.jsonc', 'utf8'));
   if (before === 'disabled' && target === 'enabled') {
     verifyProfileDeployment(previous);
+    await waitForProfileAcceptance(process.env.GITHUB_SHA, process.env.GITHUB_TOKEN);
     const audit = spawnSync('node', ['scripts/kinetic-profile-inventory-run.ts'], { stdio: 'inherit' });
     if (audit.status !== 0) throw Error('Pre-activation historical inventory failed');
   }
