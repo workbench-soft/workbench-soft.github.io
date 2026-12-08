@@ -1792,7 +1792,7 @@ and full 2/4/12-client recovery acceptance.
 
 ## 2026-12-08 — W12 / S02 guest profile erasure
 
-**Status: PARTIAL — isolated end-to-end acceptance verified; rollout pending.**
+**Status: VERIFIED — browser guest profile erasure and guarded web rollout.**
 [#1254](https://github.com/workbench-soft/workbench-soft.github.io/pull/1254),
 [#1261](https://github.com/workbench-soft/workbench-soft.github.io/pull/1261),
 [#1264](https://github.com/workbench-soft/workbench-soft.github.io/pull/1264),
@@ -1846,14 +1846,32 @@ and a fresh historical inventory check; exact candidate acceptance must
 pass before upload. [Acceptance 47986475865](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47986475865)
 passed 80 focused tests, formatting, strict types, build and both deletion
 flows on `c929a670`. Games 47986475872 deployed disabled bindings but failed
-exact HTML verification; #1338 adds bounded propagation checks. Web rollout
+exact HTML verification; #1339 adds bounded propagation checks. Web rollout
 keeps native profile requests explicitly disabled pending native identity
-and store review. Live profile revocation is not yet verified.
+and store review.
 The reviewed production activation candidate enables browser profiles and
 deletion together via `kinetic-profile-production.json`; local Wrangler
 configuration, native, community and publication remain disabled. The
 serialized Games deployment must pass exact candidate acceptance, cumulative
 checks, site lint and a fresh historical inventory before upload, then
-verify live revocation and transport. Until those results are recorded,
-production activation remains unverified. Neither parent issue #390 nor #392
-is closed by these results. See [the custom missions guide](../../apps/games/docs/kinetic-custom-missions.md).
+verify live revocation and transport.
+
+**Production evidence:** [acceptance 47989652572](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47989652572)
+and [Games 47989652625](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47989652625)
+both passed on `36821dcfc42095e75bcbe0bf7976b8ebe54388c2`. The isolated
+Worker passed 90 focused tests in 36 files, formatting, lint, strict types,
+build, mobile browser deletion, ingress limits, two-workshop cleanup,
+two-device and transfer revocation, retained credits and native isolation.
+Games passed site lint, Edge checks, all 3,778 tests in 736 files and build.
+The serialized deployment confirmed exact-source acceptance, zero historical
+profile objects and stored objects, and 56 versions and 56 deployments.
+After upload it confirmed the secret and both rate-limit bindings, enabled
+profile/erasure flags, canonical HTML and assets, signed-out availability,
+revocation of both devices and an unused transfer for one disposable
+profile, and live room recovery with 2/4/12 peers. Live revocation does not
+substitute for isolated alarm-driven cleanup acceptance.
+
+This verifies the scoped browser rollout, not all of W12 or S02/W14.
+Native identity and applicable store review, community publishing and other
+parent requirements remain separate; neither #390 nor #392 is closed.
+See [the custom missions guide](../../apps/games/docs/kinetic-custom-missions.md).
