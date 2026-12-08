@@ -57,6 +57,7 @@ describe('Paint recent project state', () => {
     const port = getPaintPort<RecentDialogPort>(owner, 'recent-dialog')!;
     const show = vi.fn();
     expect(port.register(show)).toBe(true);
+    expect(port.getTrigger()).toBe(trigger);
     panel.toggle();
     const newest = panel.refresh();
     requests[1]([{ id: 'new', updated: 2 }]);
