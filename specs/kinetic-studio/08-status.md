@@ -1935,3 +1935,30 @@ Remaining: community moderation and operational rollout, alternative-search
 acceptance, physical-device and manual accessibility checks, native identity
 and other parent W12/W14 requirements are not established by this evidence.
 Keep #390 open. See [the custom missions guide](../../apps/games/docs/kinetic-custom-missions.md).
+
+## 2026-12-08 — W12 isolated community moderation and live room incident
+
+[#1394](https://github.com/workbench-soft/workbench-soft.github.io/pull/1394)
+and [acceptance 48017696942](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48017696942)
+on `45b8eaaef96ecdbe4374a30bcbfd39a6dc330aec` passed formatting, strict types,
+lint, 34 focused tests in 18 files, build and real Worker HTTP moderation.
+Four disposable profiles proved pending privacy, moderator/owner boundaries,
+conditional decisions, quarantine and duplicate reports, erased-reporter
+denial, alarm-driven owner erasure, another author's preserved revision and
+withdrawal. Production community remains disabled. Browser moderation and
+operational moderator provisioning are still required.
+
+The routine post-activation deployment #1393 and its retry both uploaded
+successfully and verified private enabled/community disabled. Their separate
+room smoke failed with HTTP 500 / Cloudflare 1101 on both WebSocket upgrade
+and anonymous membership admission. [Games 48017696945](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48017696945)
+reproduced the same failure on #1394 (job 147312198595, Ray IDs
+`a66a560758a08ef9-DFW` and `a66a56075deec0cd-DFW`). The runtime room source
+is unchanged from the previously successful #1392 deployment. Do not infer
+that the cause is a platform outage, or mark the current live transport as
+verified. The independent live diagnostics workflow probes a fresh anonymous
+room, queries only its synthetic Ray ID and Worker service with a bounded
+read-only telemetry query, and prints only sanitized matching error evidence.
+If admission recovers, it runs the full exact-release production transport
+smoke; failure stays visible. No additional permissions, production flags,
+room data or deployment behavior are changed by this diagnostic workflow.
