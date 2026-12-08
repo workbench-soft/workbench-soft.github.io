@@ -44,3 +44,11 @@ test('ignores other services and rays and never projects raw telemetry', () => {
   ]);
   assert.deepEqual(roomTelemetryEvidence({ result: { events: {} } }, ray), []);
 });
+
+test('replaces every ASCII control without changing ordinary Unicode text', () => {
+  const controls = String.fromCharCode(...Array.from({ length: 32 }, (_, index) => index), 127);
+  const events = [{ $metadata: { service: 'workbench-games', rayId: ray, error: 'Start' + controls + 'End' } }];
+  assert.deepEqual(roomTelemetryEvidence({ result: { events: { events } } }, ray), [
+    { error: 'Start' + ' '.repeat(33) + 'End' },
+  ]);
+});
