@@ -66,8 +66,12 @@ Authenticated owners and editors earn room credit through accepted contributions
 to the current mission, including successful edits using older clients.
 Participation is stored with the design change, so disconnecting before victory
 does not remove an earned entitlement. Rejected edits and viewers do not
-earn credit. The server uses the authenticated participant, not an ID supplied
-in an edit message.
+earn credit. Selecting a mission replaces the blueprint and clears the
+abandoned round's participation, even when selecting the same mission again.
+Reset retains the current design and its existing contributors; it does not
+turn the Reset gesture itself into an earned contribution. Previously committed
+completions remain unchanged. The server uses the authenticated participant,
+not an ID supplied in an edit message.
 
 The progress panel synchronizes the participant's saved room credits to this
 device. If the request or local save fails, synchronization retries after

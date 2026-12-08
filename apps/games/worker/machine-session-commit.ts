@@ -21,7 +21,13 @@ export async function commitSession(
   actor?: string,
 ) {
   const receipts = receipt ? appendReceipt(entries, receipt) : undefined;
-  const progress = await session.campaign.prepare(storage, session.record, next, actor ?? receipt?.actorId);
+  const progress = await session.campaign.prepare(
+    storage,
+    session.record,
+    next,
+    actor ?? receipt?.actorId,
+    command?.t === 'level',
+  );
   const history = await session.history.prepare(session.record, next, receipt, command);
   const controls = session.controls.next(
     next,
