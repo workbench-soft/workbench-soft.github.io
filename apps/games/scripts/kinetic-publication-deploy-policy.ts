@@ -22,11 +22,10 @@ export function publicationDeploymentState(bindings: Binding[]): PublicationStat
 
 function configuredFlags(config: string) {
   const declarations = [...config.matchAll(/"([A-Z_]+)"\s*:\s*([^,\r\n}]+)/g)];
-  return declarations.map(([, name, value]) => ({
-    name,
-    type: 'plain_text',
-    text: /^"([01])"$/.exec(value.trim())?.[1],
-  }));
+  return declarations.map(([, name, value]) => {
+    const text = /^"([01])"$/.exec(value.trim())?.[1];
+    return { name, type: 'plain_text', text };
+  });
 }
 
 export function publicationConfigState(config: string) {
