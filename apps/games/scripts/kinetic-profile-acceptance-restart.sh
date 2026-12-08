@@ -5,6 +5,7 @@ set -euo pipefail
 state="$(mktemp -d "${RUNNER_TEMP:?}/kinetic-restart.XXXXXX")"
 fixture="$(printf '%064d' 0)"
 worker=""
+outage_config=""
 stop_worker() {
   if [ -n "$worker" ]; then
     kill -KILL -- "-$worker" 2>/dev/null || true
@@ -12,7 +13,12 @@ stop_worker() {
     worker=""
   fi
 }
-trap 'stop_worker; rm -rf "$state"' EXIT
+cleanup() {
+  stop_worker
+  rm -rf "$state"
+  if [ -n "$outage_config" ]; then rm -f "$outage_config"; fi
+}
+trap cleanup EXIT
 assert_stopped() {
   if curl --silent --max-time 2 http://127.0.0.1:8787/games/kinetic/ > /dev/null; then
     echo "Expected isolated port 8787 to be stopped"
@@ -20,19 +26,43 @@ assert_stopped() {
   fi
 }
 start_worker() {
+  local config="$1" directory="$2"
   assert_stopped
-  setsid mise x -- pnpm exec wrangler dev --local --ip 127.0.0.1 --port 8787 --persist-to "$state/storage" \
+  setsid mise x -- pnpm exec wrangler dev --local --config "$config" --ip 127.0.0.1 --port 8787 --persist-to "$directory/storage" \
     --var PROFILE_API_ENABLED:1 --var PROFILE_ERASURE_ENABLED:1 \
-    --var "PROFILE_CREATION_ADMISSION_SECRET:$fixture" > "$state/worker.log" 2>&1 &
+    --var "PROFILE_CREATION_ADMISSION_SECRET:$fixture" > "$directory/worker.log" 2>&1 &
   worker=$!
   curl --fail --max-time 5 --retry 30 --retry-connrefused --retry-delay 1 http://127.0.0.1:8787/games/kinetic/ > /dev/null
   kill -0 "$worker"
 }
+wait_for_outage() {
+  local log="$1"
+  for attempt in $(seq 1 20); do
+    if grep -Fq KINETIC_TEST_EARNED_CREDIT_OUTAGE "$log"; then return 0; fi
+    sleep 1
+  done
+  echo "Expected an actual failed delivery of earned credit before restart"
+  return 1
+}
 
-start_worker
-mise x -- node scripts/kinetic-profile-acceptance-restart.ts prepare "$state/fixture.json"
-stop_worker
-start_worker
-mise x -- node scripts/kinetic-profile-acceptance-restart.ts recover "$state/fixture.json"
-stop_worker
-assert_stopped
+# Change only the entrypoint in a temporary local config. The production
+# config and deploy workflow never reference the fault-injection Worker.
+outage_config="$(mktemp .kinetic-outage.XXXXXX.jsonc)"
+sed 's|"main": "worker/index.ts"|"main": "worker/machine-profile-acceptance-outage-worker.ts"|' wrangler.jsonc > "$outage_config"
+grep -Fq '"main": "worker/machine-profile-acceptance-outage-worker.ts"' "$outage_config"
+
+run_case() {
+  local mode="$1" config="$2" directory="$state/$1"
+  mkdir "$directory"
+  start_worker "$config" "$directory"
+  mise x -- node scripts/kinetic-profile-acceptance-restart.ts prepare "$directory/fixture.json" "$mode"
+  if [ "$mode" = outage ]; then wait_for_outage "$directory/worker.log"; fi
+  stop_worker
+  start_worker wrangler.jsonc "$directory"
+  mise x -- node scripts/kinetic-profile-acceptance-restart.ts recover "$directory/fixture.json"
+  stop_worker
+  assert_stopped
+}
+
+run_case settled wrangler.jsonc
+run_case outage "$outage_config"
