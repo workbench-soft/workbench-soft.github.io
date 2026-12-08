@@ -24,12 +24,26 @@ export async function verifyRelease(origin: URL, expected?: string) {
   }
 }
 
-export async function verifyAssets(origin: URL, release: string | null, path = '/games/kinetic/') {
-  const page = await request(origin, path);
-  assert.ok(page.ok, 'Kinetic page HTTP ' + page.status + ': ' + path);
-  assert.match(page.headers.get('content-type') ?? '', /text\/html/i);
-  const html = await page.text();
-  assert.ok(html.includes(kineticReleaseMeta(release)), 'Kinetic HTML does not match the release marker');
+async function releaseHtml(origin: URL, release: string | null, path: string, waitMs: number) {
+  const expected = kineticReleaseMeta(release);
+  const deadline = Date.now() + waitMs;
+  for (;;) {
+    const page = await request(origin, path);
+    assert.ok(page.ok, 'Kinetic page HTTP ' + page.status + ': ' + path);
+    assert.match(page.headers.get('content-type') ?? '', /text\/html/i);
+    const html = await page.text();
+    if (html.includes(expected)) return html;
+    const observed = /<meta name="kinetic-release" content="([a-f0-9]{40}|local)">/.exec(html)?.[1];
+    assert.ok(
+      observed && release && Date.now() < deadline,
+      'Kinetic HTML does not match the release marker: ' + path + ' (expected ' + release + ', observed ' + (observed ?? 'missing') + ')',
+    );
+    await delay(1000);
+  }
+}
+
+export async function verifyAssets(origin: URL, release: string | null, path = '/games/kinetic/', waitMs = 0) {
+  const html = await releaseHtml(origin, release, path, waitMs);
   const assets = [...new Set(html.match(/\/games\/_astro\/[\w.-]+\.js(?=["'\s])/gi) ?? [])];
   assert.ok(assets.length, 'Page references a compiled JavaScript asset');
   for (const asset of assets) {
@@ -38,4 +52,10 @@ export async function verifyAssets(origin: URL, release: string | null, path = '
     assert.match(script.headers.get('content-type') ?? '', /(?:java|ecma)script/i);
     assert.ok((await script.arrayBuffer()).byteLength > 0, 'Compiled JavaScript is nonempty');
   }
+}
+
+// The release marker and independently cached canonical HTML may converge at different times.
+export async function verifyReleasePages(origin: URL, release: string | null) {
+  await verifyAssets(origin, release, '/games/kinetic/', 30000);
+  await verifyAssets(origin, release, '/games/kinetic-profile/', 30000);
 }
