@@ -26,6 +26,7 @@ on:
       - 'apps/games/scripts/kinetic-profile-activation-gate*.ts'
       - 'apps/games/scripts/kinetic-release-http*.ts'
       - 'apps/games/wrangler.jsonc'
+      - 'apps/games/kinetic-profile-production.json'
       - '.github/workflows/kinetic-profile-acceptance.yml'
   workflow_dispatch:
 

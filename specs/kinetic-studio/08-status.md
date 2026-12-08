@@ -1849,8 +1849,9 @@ flows on `c929a670`. Games 47986475872 deployed disabled bindings but failed
 exact HTML verification; #1338 adds bounded propagation checks. Web rollout
 keeps native profile requests explicitly disabled pending native identity
 and store review. Live profile revocation is not yet verified.
-The reviewed activation candidate enables browser profiles and deletion
-together, with native, community and publication still disabled. The
+The reviewed production activation candidate enables browser profiles and
+deletion together via `kinetic-profile-production.json`; local Wrangler
+configuration, native, community and publication remain disabled. The
 serialized Games deployment must pass exact candidate acceptance, cumulative
 checks, site lint and a fresh historical inventory before upload, then
 verify live revocation and transport. Until those results are recorded,
