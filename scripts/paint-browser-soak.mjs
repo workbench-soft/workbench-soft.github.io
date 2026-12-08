@@ -14,6 +14,7 @@ import {
 import { waitForSoakCheckpoint } from './paint-browser-soak-checkpoint.mjs';
 import { verifyCancelledExports } from './paint-browser-soak-cancelled-export.mjs';
 import { verifyLayeredTransforms } from './paint-browser-soak-transforms.mjs';
+import { verifyAffineEndurance } from './paint-browser-soak-affine.mjs';
 import { sampleSoakMemory } from './paint-browser-soak-memory.mjs';
 
 assert.equal(process.env.PAINT_BROWSER_DIST, '1', 'run against the actual compiled editor');
@@ -75,6 +76,7 @@ try {
   await browserSession.detach();
   await context.close();
   await verifyLayeredTransforms(browser, url, report, persist);
+  await verifyAffineEndurance(browser, url, report, persist);
   assert.deepEqual(report.errors, [], 'no uncaught application errors during the endurance session');
   report.passed = true;
 } finally {
