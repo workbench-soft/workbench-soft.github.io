@@ -9,7 +9,7 @@ import { saveRealUpscalePng } from './paint-browser-upscale-real-export.mjs';
 
 export async function runRealUpscaleCase(
   page,
-  { model, scale, photo, name, directory, width = 64, height = 48, tiled = false, apply = false },
+  { model, scale, photo, name, directory, width = 64, height = 48, tiled = false, apply = false, exportOnly = false },
 ) {
   const reference = await realUpscaleFixture(page, photo, name, { width, height });
   const before = await resourceArtwork(page);
@@ -28,7 +28,7 @@ export async function runRealUpscaleCase(
   const start = performance.now();
   try {
     await page.locator('#upscaleStart').click();
-    await page.locator('#upscalePreview').waitFor({ state: 'visible', timeout: 240_000 });
+    await page.locator('#upscalePreview').waitFor({ state: 'visible', timeout: exportOnly ? 480_000 : 240_000 });
     await page.waitForFunction(() => document.querySelector('#upscaleStatus').textContent.startsWith('Ready:'));
     const durationMs = performance.now() - start;
     const statuses = await page.evaluate(() => window.paintRealUpscaleStatuses);
@@ -41,6 +41,7 @@ export async function runRealUpscaleCase(
       width: Math.round(width * scale * previewScale),
       height: Math.round(height * scale * previewScale),
     });
+    if (exportOnly) assert.equal(await page.locator('#upscaleUse').isVisible(), false, 'Export-only result cannot replace the canvas');
     const { exported, saveMs } = await saveRealUpscalePng(page, width * scale, height * scale, directory, name);
     const metricsStart = performance.now();
     const { images, ...metrics } = await measureRealUpscale(page, reference, scale, exported);
@@ -83,6 +84,7 @@ export async function runRealUpscaleCase(
     }
     await page.locator('#upscaleClose').click();
     await page.locator('#upscaleDialog').waitFor({ state: 'hidden' });
+    if (exportOnly) assert.deepEqual(await resourceArtwork(page), before, 'Closing export-only result preserves artwork');
     return result;
   } catch (error) {
     const statuses = await page.evaluate(() => window.paintRealUpscaleStatuses);
