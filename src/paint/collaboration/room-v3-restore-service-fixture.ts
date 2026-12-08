@@ -1,11 +1,9 @@
 import 'fake-indexeddb/auto';
 import * as Y from 'yjs';
 import { vi } from 'vitest';
-import { limits, serviceOrigin, type GenerationList, type Role } from '../../../apps/paint/src/protocol';
-import { roomV3Fixture, member, credential } from './room-v3-fixture';
-import { v2Id, v2Layer, v2LayerValue, v2Operations } from './document-v2-fixture';
-import { initialRoomDocumentV2 } from './room-project-document-v2';
-import { initializeDocumentV3Corrections } from './document-v3-correction-command';
+import { limits, serviceOrigin, type Role } from '../../../apps/paint/src/protocol';
+import { credential } from './room-v3-fixture';
+import { restoreArtwork } from './room-v3-restore-artwork-fixture';
 import { encodeRoomBytes, decodeRoomBytes } from './room-bytes';
 import { readDocumentV3 } from './document-v3-read';
 import { membershipAssetResponse } from './room-v3-membership-asset-fixture';
@@ -14,30 +12,28 @@ import type { V3SessionOptions } from './room-v3-session-types';
 import type { V3CheckpointReceipt } from './room-v3-checkpoint-draft';
 
 export async function v3RestoreServiceFixture(role: Role = 'editor') {
-  const f = await roomV3Fixture();
-  f.edit(1);
-  v2Operations(f.doc).push([
-    { id: v2Id(91), author: member.id, epoch: 1, layerId: v2Layer, kind: 'patch',
-      patch: { pixelCount: 8, runs: [{ start: 0, rgba: Uint8Array.of(20, 21, 22, 255) }] } },
-  ]);
-  const actor = { ...member, role };
-  const retained = { ...f.state(3), member: actor };
-  const current = new Y.Doc();
-  Y.applyUpdate(current, initialRoomDocumentV2({ version: 1, width: 4, height: 2 }, [v2LayerValue()], 2));
-  initializeDocumentV3Corrections(current);
-  let doc = current, epoch = 2, revision = 4, lost = false;
+  const { f, actor, retained, current, listing } = await restoreArtwork(role);
+  let doc = current,
+    epoch = 2,
+    revision = 4;
+  let lose = false;
   let receipt: V3CheckpointReceipt | undefined;
-  const requests: string[] = [], uploads: string[] = [];
-  const listing: GenerationList = {
-    v: 1, epoch: 2, revision: 4,
-    retained: [{ epoch: 1, revision: 3, expiresAt: Date.now() + 60_000, reason: 'checkpoint', width: 4, height: 2, layers: 1 }],
-  };
-  const state = () => ({ ...f.state(revision), member: actor, epoch, update: encodeRoomBytes(Y.encodeStateAsUpdate(doc)) });
+  const requests: string[] = [],
+    uploads: string[] = [];
+  const state = () => ({
+    ...f.state(revision),
+    member: actor,
+    epoch,
+    update: encodeRoomBytes(Y.encodeStateAsUpdate(doc)),
+  });
   const fetch: typeof globalThis.fetch = async (input, init) => {
     const path = new URL(String(input)).pathname;
     const headers = new Headers(init?.headers);
-    if (headers.get('X-Paint-Document-Version') !== '3' ||
-        headers.get('Authorization') !== 'Bearer ' + credential.token) return new Response(null, { status: 403 });
+    if (
+      headers.get('X-Paint-Document-Version') !== '3' ||
+      headers.get('Authorization') !== 'Bearer ' + credential.token
+    )
+      return new Response(null, { status: 403 });
     const body = typeof init?.body === 'string' ? JSON.parse(init.body) : init?.body;
     if (path.endsWith('/tickets'))
       return Response.json({ v: 1, ticket: 'c'.repeat(64), expiresAt: Date.now() + 30_000 });
@@ -58,27 +54,44 @@ export async function v3RestoreServiceFixture(role: Role = 'editor') {
     if (receipt) {
       if (requests[0] !== requests.at(-1)) return new Response(null, { status: 409 });
     } else {
-      if (role === 'viewer' || body.reason !== 'restore' || body.expectedEpoch !== epoch || body.expectedRevision !== revision)
+      if (body.reason !== 'restore' || body.expectedEpoch !== epoch || body.expectedRevision !== revision)
         return new Response(null, { status: 409 });
+      if (role === 'viewer') return new Response(null, { status: 403 });
       doc = new Y.Doc();
       Y.applyUpdate(doc, decodeRoomBytes(body.update, limits.documentBytes));
       receipt = { id: body.id, epoch: ++epoch, revision: ++revision };
     }
-    if (lost) {
-      lost = false;
+    if (lose) {
+      lose = false;
       throw new Error('Restore response lost');
     }
     return Response.json({ v: 1, type: 'ack', ...receipt, durable: true });
   };
   const key = 'paint:v3:restore:test:' + crypto.randomUUID();
   const options: V3SessionOptions = {
-    origin: serviceOrigin, fetch, credential, memberId: actor.id, epoch: 2, consent: true,
-    assertActive: () => {}, publish: vi.fn<V3SessionOptions['publish']>(), journalName: key,
-    assetDatabase: key + ':assets', enableRestores: true, websocket: () => checkpointSocket(state),
+    origin: serviceOrigin,
+    fetch,
+    credential,
+    memberId: actor.id,
+    epoch: 2,
+    consent: true,
+    assertActive: () => {},
+    publish: vi.fn<V3SessionOptions['publish']>(),
+    journalName: key,
+    assetDatabase: key + ':assets',
+    enableRestores: true,
+    websocket: () => checkpointSocket(state),
   };
   return {
-    ...f, options, state, retained, listing, requests, uploads,
-    loseResponse: () => { lost = true; },
+    local: f.local,
+    options,
+    retained,
+    listing,
+    requests,
+    uploads,
+    loseResponse: () => {
+      lose = true;
+    },
     close: () => new Set([current, doc, f.doc]).forEach((value) => value.destroy()),
   };
 }
