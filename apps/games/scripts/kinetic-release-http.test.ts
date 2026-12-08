@@ -28,6 +28,30 @@ describe('Kinetic release HTML consistency', () => {
     expect(fetcher).toHaveBeenCalledTimes(1);
   });
 
+  it('allows a bounded wait for a stamped older page, then verifies the matching assets', async () => {
+    const fetcher = vi
+      .fn<typeof fetch>()
+      .mockResolvedValueOnce(page(html('b'.repeat(40))))
+      .mockResolvedValueOnce(page(html(commit)))
+      .mockResolvedValueOnce(asset());
+    vi.stubGlobal('fetch', fetcher);
+    await expect(verifyAssets(origin, commit, '/games/kinetic-profile/', 5000)).resolves.toBeUndefined();
+    expect(fetcher.mock.calls.map(([url]) => String(url))).toEqual([
+      origin.origin + '/games/kinetic-profile/',
+      origin.origin + '/games/kinetic-profile/',
+      origin.origin + entry,
+    ]);
+  });
+
+  it('does not retry malformed unstamped pages even when propagation waiting is enabled', async () => {
+    const fetcher = vi.fn<typeof fetch>().mockResolvedValueOnce(page('<head></head>'));
+    vi.stubGlobal('fetch', fetcher);
+    await expect(verifyAssets(origin, commit, '/games/kinetic-profile/', 5000)).rejects.toThrow(
+      'observed missing',
+    );
+    expect(fetcher).toHaveBeenCalledTimes(1);
+  });
+
   it('requires every referenced compiled script from the canonical page', async () => {
     const fetcher = vi
       .fn<typeof fetch>()
