@@ -2,7 +2,7 @@
 
 ## One-pager
 
-First-time players choose guided practice, campaign, a blank workshop, or a working example before editing. Each path names a clear next action. Example workshops are independent private rooms containing editable parts and real links. Existing invited rooms and saved projects keep opening directly.
+First-time players choose guided practice, campaign, a blank workshop, or a working example before editing. Each path names a clear next action. Example workshops are independent private rooms containing editable parts and real links. Existing invited rooms and saved projects keep opening directly. When the room server cannot be reached, the page switches to a local workshop on the device, so a player can still place, move and run parts, and publishes it online later. An empty workbench points at Parts.
 
 ## What it does for the person
 
@@ -15,6 +15,8 @@ A new player knows what Kinetic is, how to begin and what counts as success. Gui
 3. Choosing a sample forks a validated blueprint into a private workshop, then navigates only after a successful response.
 4. A blank workshop starts independently. A campaign choice opens the current campaign browser.
 5. Explicit room, draft and invitation links bypass first-run prompts.
+6. A room that fails to admit the player twice, or a device that is offline, opens a local workshop with a notice. Publish private copy sends it online once the server answers.
+7. An empty workbench in edit mode shows a hint with a button that opens Parts.
 
 ## How it works: modules, files, data
 
@@ -131,3 +133,10 @@ Examples use existing supported parts and blueprint schema. They do not grant ca
 - Hosted Chromium verified the desktop first build in 824 ms but found a 60 px tall Ramp shortcut clipped by the 52 px rail at a 320 px viewport.
 - Use the measured canvas width (including desktop panel resizing) to distribute the narrow rail between two 44 px history controls, the two panel buttons and the active placement/connection shortcut. Give labels a compact two-line budget and retain full accessible names, native controls and visible focus. No horizontal scrolling or hidden actions.
 - Verify all rail targets throughout actual first builds at 320 CSS px in English and German, including the longer translated placement label, and retain the durable pose and motion assertions. Record the measured duration separately from human novice usability.
+
+### 2026-12-08 Build when the room server is down, and point an empty workbench at Parts
+
+- **Why** On 2026-12-08 every room admission returned Cloudflare 1101, because the account hit the Durable Objects free-tier daily write limit. The page stayed on "Reconnecting…", the inspector on "Opening local edit storage…", and Parts said "Reconnect before placing a part". A player could not place a ball. The player also could not find where parts are.
+- **Changes** `room-offline-fallback.ts` decides when to leave a room: the room never synchronized in this page load, and either membership failed twice with a retryable error, or the browser reports offline. It then creates a local sandbox through the existing local-project storage, remembers which room it came from, and opens it. The local project shows a translated notice that work stays on this device, with Publish private copy as the way online (spec N03: explicit upload or fork when online). Private rooms and invitations keep retrying instead, since their owner expects that room. `empty-board-hint` shows a translated hint over an empty workbench in edit mode with a button that opens Parts; it hides once a part exists, during a run, and while another starter hint shows.
+- **Limits** The local copy does not merge back into the original room. Publishing makes a new private room, as for any local project. The fallback needs IndexedDB; without it the existing "Local project unavailable" message shows.
+- **Checks** Unit tests for the fallback decision and the hint visibility, a key-parity test for both copy tables across nine languages, then the live site: place a ball and a ramp, run the machine.
