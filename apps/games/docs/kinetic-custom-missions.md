@@ -837,3 +837,7 @@ Private publication, saved-revision and share disclosure summaries use a
 44px minimum touch target and visible keyboard focus. The isolated browser
 acceptance checks all four rendered summaries and retains its WCAG 2.2 AA
 scan before exercising guest sharing.
+
+The shared-mission page also provides 44px minimum disclosure targets and
+visible focus for its locked-starting-parts summary. The browser acceptance
+checks the real target height and explicit opening before any share request.
