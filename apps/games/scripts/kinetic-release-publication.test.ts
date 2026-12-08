@@ -41,6 +41,6 @@ describe('Read-only publication release boundary', () => {
         .mockResolvedValueOnce(response(404))
         .mockResolvedValueOnce(Response.json({ listings: [] }, { headers })),
     );
-    await expect(verifyPublicationBoundary(origin, 'disabled')).rejects.toThrow();
+    await expect(verifyPublicationBoundary(origin, 'disabled')).rejects.toThrow('Expected values to be strictly deep-equal');
   });
 });
