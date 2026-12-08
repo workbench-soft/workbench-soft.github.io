@@ -37,11 +37,10 @@ function command(session: MachineRoomSession, op: Replacement): TransportCommand
 }
 
 async function replace(session: MachineRoomSession, op: Replacement, versioned: boolean) {
-  if (versioned) {
-    expect((await replaceRoom(session, command(session, op), RUN_PEER, async () => undefined)).t).toBe('run-ack');
-  } else {
-    expect(await session.transport(op, runHooks, RUN_PEER)).toBe(true);
-  }
+  const accepted = versioned
+    ? (await replaceRoom(session, command(session, op), RUN_PEER, async () => undefined)).t === 'run-ack'
+    : await session.transport(op, runHooks, RUN_PEER);
+  expect(accepted).toBe(true);
 }
 
 async function restore(storage: DeliveryStorage) {
