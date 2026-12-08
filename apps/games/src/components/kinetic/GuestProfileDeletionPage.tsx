@@ -4,12 +4,14 @@ import { GuestProfileDelete } from './GuestProfileDelete.tsx';
 import { GuestProfileSignIn } from './GuestProfileSignIn.tsx';
 
 export function GuestProfileDeletionPage() {
-  const state = useGuestProfile(() => {});
+  const state = useGuestProfile(() => undefined);
   const { api, status, profile, busy, message, run, refresh } = state;
   const feedback = useRef<HTMLOutputElement>(null);
   return (
     <section aria-label="Manage existing guest profile">
-      <output ref={feedback} tabIndex={-1}>{message}</output>
+      <output ref={feedback} tabIndex={-1}>
+        {message}
+      </output>
       {status?.kind === 'disabled' && <p>Guest profiles are currently unavailable.</p>}
       {status?.kind === 'signed-out' && (
         <GuestProfileSignIn busy={busy} onRedeem={(code) => void run(() => api.redeem(code))} />
