@@ -22,6 +22,7 @@ export async function verifyV3GenerationManagement(page) {
   assert.equal(await trigger.count(), 0);
   await page.evaluate(() => window.paintGenerations.change({ canReadGenerations: true }));
   await page.setViewportSize({ width: 320, height: 667 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await trigger.click();
   const dialog = page.getByRole('dialog', { name: 'Shared project versions' });
   await dialog.getByRole('heading', { name: 'Version 3: Before resize' }).waitFor();
@@ -83,5 +84,6 @@ export async function verifyV3GenerationManagement(page) {
   await expectRoomFocus(page, dialog.getByRole('button', { name: 'Refresh previous version' }));
   await dialog.getByRole('button', { name: 'Close', exact: true }).click();
   await dialog.waitFor({ state: 'hidden' });
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.setViewportSize({ width: 1280, height: 900 });
 }
