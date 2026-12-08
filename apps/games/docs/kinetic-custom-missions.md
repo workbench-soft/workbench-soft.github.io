@@ -833,12 +833,12 @@ revoked links. The test checks the fragment is removed, guest access sends
 no profile credentials, the private hint is absent, and automated WCAG 2.2
 AA and reflow checks pass. All publication flags remain unchanged in production.
 
-Private publication, saved-revision and share disclosure summaries use a
-44px minimum touch target and visible keyboard focus. The isolated browser
-acceptance checks all four rendered summaries and retains its WCAG 2.2 AA
-scan before exercising guest sharing. The owner-side acceptance opens the
-saved revision's initially collapsed sharing controls with Enter and verifies
-that Access mode is visible before and after the accessibility scan.
+Private publication and saved-revision summaries and both share disclosure
+buttons use a 44px minimum touch target and visible keyboard focus. Sharing
+buttons explicitly announce expanded/collapsed state and preserve the selected
+mode while closed. Opening a disclosure does not generate or revoke a link.
+The isolated browser acceptance checks the four targets, Enter/Space activation,
+and visible Access mode before and after its WCAG 2.2 AA scan.
 
 The shared-mission page also provides 44px minimum disclosure targets and
 visible focus for its locked-starting-parts summary. The browser acceptance

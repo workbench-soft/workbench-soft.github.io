@@ -39,8 +39,27 @@ describe('Verified private mission library UI', () => {
     select.value = second.revisionId;
     select.dispatchEvent(new Event('change', { bubbles: true }));
     await vi.waitFor(() => expect(document.querySelector('h4')?.textContent).toBe('Launch'));
-    document.querySelectorAll('summary')[1]?.click();
+    const disclosure = button('Manage mission sharing')!;
+    const controls = document.getElementById(disclosure.getAttribute('aria-controls')!)!;
+    expect(disclosure.getAttribute('aria-expanded')).toBe('false');
+    expect(controls.hidden).toBe(true);
+    disclosure.click();
+    await vi.waitFor(() => expect(disclosure.getAttribute('aria-expanded')).toBe('true'));
+    expect(controls.hidden).toBe(false);
     await expect(document.body).toBeAccessible();
+    const mode = controls.querySelector('select')!;
+    mode.value = 'viewer';
+    mode.dispatchEvent(new Event('change', { bubbles: true }));
+    await vi.waitFor(() => expect(button('Generate or replace viewer link')).toBeDefined());
+    disclosure.click();
+    await vi.waitFor(() => expect(controls.hidden).toBe(true));
+    disclosure.click();
+    await vi.waitFor(() => expect(controls.hidden).toBe(false));
+    expect(mode.value).toBe('viewer');
+    expect(shareClient.issue).not.toHaveBeenCalled();
+    mode.value = 'player';
+    mode.dispatchEvent(new Event('change', { bubbles: true }));
+    await vi.waitFor(() => expect(button('Generate or replace player link')).toBeDefined());
     button('Generate or replace player link')?.click();
     await vi.waitFor(() =>
       expect(shareClient.issue).toHaveBeenCalledWith(profileId, second.revisionId, expect.any(AbortSignal)),
