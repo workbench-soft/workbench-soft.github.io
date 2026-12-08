@@ -41,7 +41,7 @@ export async function runRealUpscaleCase(
       width: Math.round(width * scale * previewScale),
       height: Math.round(height * scale * previewScale),
     });
-    if (exportOnly) assert.equal(await page.locator('#upscaleUse').isVisible(), false, 'Export-only result cannot apply');
+    if (exportOnly) assert.equal(await page.locator('#upscaleUse').isVisible(), false, 'Export-only apply hidden');
     const { exported, saveMs } = await saveRealUpscalePng(page, width * scale, height * scale, directory, name);
     const metricsStart = performance.now();
     const { images, ...metrics } = await measureRealUpscale(page, reference, scale, exported);
