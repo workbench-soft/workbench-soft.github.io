@@ -1,4 +1,5 @@
 import { decodeVerifiedCredits, type VerifiedCredits } from '../shared/machine-verified-credit-ledger.ts';
+import { isNative } from '../game/platform.ts';
 import { roomEndpoint } from './room-address.ts';
 import { assertWorkshopLinkResponse } from './guest-profile-link-errors.ts';
 
@@ -14,14 +15,17 @@ export type GuestProfileStatus =
 export type TransferCode = { code: string; expiresAt: number };
 
 export function guestProfileClient(request = fetch) {
-  const post = (path: string, body?: object) =>
-    request(path, {
+  const post = async (path: string, body?: object) => {
+    // Native bundles use a local origin; secure native profile identity is not implemented.
+    if (isNative()) return new Response(null, { status: 404 });
+    return request(path, {
       method: 'POST',
       credentials: 'same-origin',
       cache: 'no-store',
       signal: AbortSignal.timeout(10000),
       ...(body ? { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {}),
     });
+  };
   const action = async (name: string, body?: object) => {
     const response = await post(ROOT + name, body);
     if (!response.ok) throw Error('Profile request failed (' + response.status + ').');
