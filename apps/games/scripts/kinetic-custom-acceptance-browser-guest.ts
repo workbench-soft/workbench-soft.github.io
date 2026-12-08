@@ -9,7 +9,9 @@ export async function openSharedInBrowser(page: Page, link: string, expected = 2
   assert.equal((await page.goto(link))?.status(), 200);
   await page.getByLabel('Mission access link or code').waitFor();
   await page.waitForFunction(() => !location.hash);
-  const response = page.waitForResponse((value) => value.url() === origin + '/games/profile/kinetic/custom-shared-read');
+  const response = page.waitForResponse(
+    (value) => value.url() === origin + '/games/profile/kinetic/custom-shared-read',
+  );
   await page.getByRole('button', { name: 'Open shared mission' }).press('Enter');
   const read = await response;
   assert.equal(read.status(), expected, 'Shared browser access status');

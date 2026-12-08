@@ -1,7 +1,12 @@
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 import { publishInBrowser, revokeInBrowser, shareInBrowser } from './kinetic-custom-acceptance-browser-owner.ts';
-import { openSharedInBrowser, verifyEditor, verifyPlayer, verifyViewer } from './kinetic-custom-acceptance-browser-guest.ts';
+import {
+  openSharedInBrowser,
+  verifyEditor,
+  verifyPlayer,
+  verifyViewer,
+} from './kinetic-custom-acceptance-browser-guest.ts';
 
 const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] });
 try {
