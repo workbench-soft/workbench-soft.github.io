@@ -13,8 +13,14 @@ export async function groupNoticeSmoke(page: Page, watches: GroupWatch[], ids: s
   const before = latest(watches[0]);
   const baseline = watches.map((watch) => watch.edits.length);
   const notice = page.locator('#notice');
-  const metrics = await notice.evaluate((node) => ({ height: node.clientHeight, content: node.scrollHeight }));
-  assert.ok(metrics.content > metrics.height, 'The public mobile instruction actually needs scrolling');
+  // Exercise the same public instruction at a narrow, supported mobile viewport.
+  const viewport = page.viewportSize();
+  assert.ok(viewport);
+  await page.setViewportSize({ width: 320, height: viewport.height });
+  await page.waitForFunction(() => {
+    const node = document.getElementById('notice');
+    return node && node.scrollHeight > node.clientHeight;
+  });
   await page.locator('#play').focus();
   let reached = false;
   for (let step = 0; step < 6 && !reached; step++) {
@@ -49,4 +55,5 @@ export async function groupNoticeSmoke(page: Page, watches: GroupWatch[], ids: s
     assert.deepEqual(latest(watch).design, before.design);
   }
   await groupShot(page, 'notice-keyboard-scroll');
+  await page.setViewportSize(viewport);
 }
