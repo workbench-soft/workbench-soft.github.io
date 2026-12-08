@@ -50,6 +50,12 @@ export async function openRoomV3Session(options: V3SessionOptions) {
     beforeConnect: () => generation.reconcile(options.epoch),
     reconcile: commands.reconcile,
   });
+  const replaceGeneration = (task: typeof generation.checkpoint) =>
+    runtime.action(async () => {
+      const receipt = await task();
+      runtime.fail(new SharedRoomFailure('generation'));
+      return receipt;
+    });
   let closing: Promise<void> | undefined;
   return {
     connect: connection.connect,
@@ -64,20 +70,11 @@ export async function openRoomV3Session(options: V3SessionOptions) {
       const captured = structuredClone(input);
       return runtime.action(() => commands.raster(captured));
     },
-    checkpoint: () =>
-      runtime.action(async () => {
-        const receipt = await generation.checkpoint();
-        runtime.fail(new SharedRoomFailure('generation'));
-        return receipt;
-      }),
+    checkpoint: () => replaceGeneration(generation.checkpoint),
     listGenerations: () => runtime.action(generation.list),
     restoreGeneration(input: V3RestoreInput) {
       const captured = structuredClone(input);
-      return runtime.action(async () => {
-        const receipt = await generation.restore(captured);
-        runtime.fail(new SharedRoomFailure('generation'));
-        return receipt;
-      });
+      return replaceGeneration(() => generation.restore(captured));
     },
     undo: () => runtime.action(() => commands.inverse('undo')),
     redo: () => runtime.action(() => commands.inverse('redo')),
