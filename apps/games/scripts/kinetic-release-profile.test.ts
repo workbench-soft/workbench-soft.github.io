@@ -29,6 +29,6 @@ describe('Read-only release profile availability', () => {
     vi.stubGlobal('fetch', fetcher);
     await expect(verifyProfileAvailability(origin)).rejects.toThrow('Profile availability HTTP');
     await expect(verifyProfileAvailability(origin)).rejects.toThrow('does not issue credentials');
-    await expect(verifyProfileAvailability(origin)).rejects.toThrow();
+    await expect(verifyProfileAvailability(origin)).rejects.toThrow(/Expected values to be strictly deep-equal/);
   });
 });
