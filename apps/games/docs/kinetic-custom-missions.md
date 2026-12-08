@@ -823,3 +823,14 @@ cross-owner and cross-origin rejection, and disabled community availability.
 It never reads production credentials or changes production flags. This HTTP
 acceptance complements focused UI tests; it does not replace end-to-end
 browser interaction or authorize a production publication rollout.
+
+The initial HTTP-only acceptance passed on `b0366bf0358341c073ed08bc52121dfb50b4db1a`
+([run 47991346290](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47991346290)),
+including 94 tests in 38 files, strict types, build and both independent owners.
+The follow-up browser scenario opens actual viewer, player and editor links
+in Chromium, requires explicit keyboard activation after fragment removal,
+checks cookie-free share reads even with a signed-in recipient, solves the
+player construction, verifies recovery and automated WCAG 2.2 AA/reflow
+checks, and exports the recipient's private draft and attempt through the UI
+for independent server replay. Browser results must pass before claiming
+browser acceptance. Production publication/community flags remain unchanged.

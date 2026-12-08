@@ -1,12 +1,9 @@
 import assert from 'node:assert/strict';
 import { createProfile, json, post, profilePost, status } from './kinetic-profile-acceptance-http.ts';
 import { issueShare, owner, publish, readRevision, readShare } from './kinetic-custom-acceptance-http.ts';
+import { browserRemix } from './kinetic-custom-acceptance-browser.ts';
 import { publicationFixture } from '../worker/machine-custom-publication-fixture.ts';
-import { createCustomDraft } from '../src/shared/machine-custom-draft.ts';
 import { playerChallengeFromDraft } from '../src/shared/machine-custom-player.ts';
-import { createPlayerAttempt } from '../src/shared/machine-custom-attempt-record.ts';
-import { part } from '../src/shared/machine-puzzle-builder.ts';
-import { remixCustomMission } from '../src/shared/machine-custom-remix.ts';
 import { decodeCustomRevisionList } from '../src/shared/machine-custom-revision-summary.ts';
 
 const author = await createProfile();
@@ -46,12 +43,9 @@ const crossOrigin = await post(
 );
 status(crossOrigin, 403, 'Cross-origin capability read denied');
 
-// The recipient constructs a valid part from the public challenge, not the author's private attempt.
-const placed = [part('player-1', 'beam', 480, 300)];
-const remix = remixCustomMission(shared.challenge, shared.revisionId, placed);
-const draft = createCustomDraft(remix.design, remix.options);
-const attempt = createPlayerAttempt(playerChallengeFromDraft(draft), placed);
-const fork = await publish(recipient, { schemaVersion: 1, draft, attempt });
+const remix = await browserRemix({ viewer, player, editor }, recipient);
+assert.equal(remix.draft.sourceRevisionId, revisionId);
+const fork = await publish(recipient, remix);
 assert.equal(fork.challenge.sourceRevisionId, revisionId);
 assert.ok(fork.revisionId !== revisionId, 'Remix is a separate immutable revision');
 assert.deepEqual(await readRevision(author, revisionId), revision);
@@ -79,6 +73,8 @@ console.info(
     owners: 2,
     privateRevision: true,
     shareRoles: 3,
+    browserShareRoles: 3,
+    browserRemixExport: true,
     immutableRemix: true,
     crossOwnerDenied: true,
     rotationAndRevocation: true,

@@ -11,6 +11,11 @@ on:
       - 'apps/games/src/shared/machine-custom*.ts'
       - 'apps/games/src/kinetic/custom-*.ts'
       - 'apps/games/src/components/kinetic/Custom*.tsx'
+      - 'apps/games/src/components/kinetic/SharedMissionPage.tsx'
+      - 'apps/games/src/components/kinetic/use-custom-*.ts'
+      - 'apps/games/src/pages/kinetic-shared.astro'
+      - 'apps/games/src/styles/kinetic/**'
+      - 'apps/games/scripts/kinetic-smoke-accessibility.ts'
       - 'apps/games/scripts/kinetic-custom-acceptance*.ts'
       - 'apps/games/scripts/kinetic-profile-acceptance-http.ts'
       - 'apps/games/wrangler.jsonc'
@@ -60,7 +65,8 @@ jobs:
       - name: Check Games lint and types
         run: mise x -- pnpm lint && mise x -- pnpm typecheck
       - name: Run focused custom mission regressions
-        run: mise x -- pnpm exec vitest run machine-custom CustomMission CustomPlayer custom-mission custom-player
+        run: mise x -- pnpm exec vitest run machine-custom CustomMission CustomPlayer CustomShared SharedMission custom-mission custom-player custom-share
+      - run: mise x -- pnpm exec playwright install --with-deps chromium
       - run: mise run build
       - name: Exercise private publication and sharing on disposable storage
         run: |
