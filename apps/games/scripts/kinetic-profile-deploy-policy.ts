@@ -61,6 +61,12 @@ export function profileDeploymentState(bindings: Binding[]) {
 // The reviewed config keeps each flag on its own line. Fail closed on
 // missing, duplicated or unexpected declarations rather than guessing.
 export function profileConfigState(config: string) {
-  const declarations = [...config.matchAll(/^\s*"(PROFILE_API_ENABLED|PROFILE_ERASURE_ENABLED)":\s*"([01])",?\s*$/gm)];
-  return profileDeploymentState(declarations.map(([, name, text]) => ({ name, type: 'plain_text', text })));
+  const declarations = [...config.matchAll(/"(PROFILE_API_ENABLED|PROFILE_ERASURE_ENABLED)"\s*:\s*([^,\r\n}]+)/g)];
+  return profileDeploymentState(
+    declarations.map(([, name, value]) => ({
+      name,
+      type: 'plain_text',
+      text: /^"([01])"$/.exec(value.trim())?.[1],
+    })),
+  );
 }
