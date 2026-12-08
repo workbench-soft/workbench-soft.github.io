@@ -14,7 +14,7 @@ export async function publish(profile: Profile, submission: object) {
   status(response, 201, 'Server-replayed private publication');
   const value = await json(response);
   assert.equal(value.kind, 'stored');
-  assert.deepEqual(Object.keys(value).sort(), ['kind', 'revision']);
+  assert.deepEqual(Object.keys(value).toSorted(), ['kind', 'revision']);
   const revision = value.revision;
   assert.ok(revision && typeof revision === 'object' && 'revisionId' in revision);
   assert.ok(isRevisionId(revision.revisionId));
@@ -46,6 +46,6 @@ export async function readShare(code: string, revisionId: string, mode: CustomSh
   assert.equal(response.headers.get('Set-Cookie'), null);
   const value = await json(response);
   assert.equal(value.mode, mode);
-  assert.deepEqual(Object.keys(value).sort(), ['mode', 'revision']);
+  assert.deepEqual(Object.keys(value).toSorted(), ['mode', 'revision']);
   return decodeCustomRevision(value.revision, revisionId);
 }
