@@ -44,7 +44,10 @@ function safeError(value: unknown) {
     .replace(/\b\S+@\S+\.\S+\b/g, '[address]')
     .replace(/\b(?:\d{1,3}\.){3}\d{1,3}\b/g, '[ip]')
     .replace(/\b[a-z0-9_-]{16,}\b/gi, '[identifier]')
-    .replace(/[\u0000-\u001f\u007f]/g, ' ')
+    .replace(/./gs, (character) => {
+      const code = character.charCodeAt(0);
+      return code < 32 || code === 127 ? ' ' : character;
+    })
     .slice(0, 240);
 }
 
