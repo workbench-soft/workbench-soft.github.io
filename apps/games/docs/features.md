@@ -3,6 +3,8 @@
 - **Behavior:** New visitors choose guided practice, campaign, an empty workshop or an editable sample.
 - **Examples:** Gravity ramp, chain reaction and switch-driven motor each open an independent private blueprint.
 - **Safety:** Explicit project and invitation links open directly. The previous design remains unchanged when opening a new workshop fails.
+- **Empty workbench:** A hint over an empty workbench names a first part and opens Parts, in nine languages.
+- **Room server down:** A new or public room that never loaded opens an empty local workshop after three failed attempts, or at once offline, so parts still place and run.
 - **Access:** Help reopens the chooser. Keyboard, touch, small screens and reduced-motion settings work with the choice cards.
 
 Guide: [guided practice](kinetic-tutorial.md).

@@ -12,6 +12,7 @@ import { rememberDraft } from './local-route.ts';
 import { emitEditSettlement } from './edit-settlement.ts';
 import { settleLocalGroupCopies } from './local-group-result.ts';
 import { localEditorSender } from './local-editor-send.ts';
+import { consumeFallbackNotice } from './room-offline-fallback.ts';
 
 export async function startLocalEditor(s: EditorState, id?: string) {
   updateFeedback('status', 'Opening local project…');
@@ -28,6 +29,8 @@ export async function startLocalEditor(s: EditorState, id?: string) {
     if (!draft) throw new Error('Local project not found.');
     await attachLocalEditor(s, draft);
     rememberDraft(draft.id);
+    const offline = consumeFallbackNotice(draft.id);
+    if (offline) updateFeedback('notice', offline);
   } catch {
     s.connected = false;
     s.sound.sync(false, false);

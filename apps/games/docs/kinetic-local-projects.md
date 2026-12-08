@@ -27,6 +27,15 @@ Use **Blueprint backups** to import a design file. Review the validated preview
 before saving it. Then choose that backup under **Local projects**, preview its
 design and select **Edit backup locally**. Importing creates a separate copy.
 
+## When the room server does not answer
+
+A new or public room that never loaded opens a local workshop by itself after
+three failed connection attempts, or at once when the device is offline. The
+workshop starts empty, saves on this device and runs the same physics. A notice
+says so. When the server answers again, choose **Publish private copy** under
+**Local projects** to put the design online. Private rooms and invitation links
+keep retrying instead, so the owner's room stays the target.
+
 ## Saved edits and recovery
 
 The local saved status means an IndexedDB transaction completed. A pending edit
