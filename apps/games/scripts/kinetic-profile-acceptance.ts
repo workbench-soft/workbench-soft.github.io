@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { setTimeout as delay } from 'node:timers/promises';
 import { requestDeletionInBrowser } from './kinetic-profile-acceptance-browser.ts';
+import { verifyProfileIngressLimit } from './kinetic-profile-acceptance-ingress.ts';
 import {
   createProfile,
   createWorkshop,
@@ -80,6 +81,7 @@ const after = await Promise.all(rooms.map(credits));
 assert.deepEqual(after, before, 'Workshop membership and earned local/shared credits retained');
 await expectRevoked(original, secondDevice, transfer);
 status(await profilePost('read', undefined, replacement.credential), 200, 'Other profile preserved');
+await verifyProfileIngressLimit();
 console.info(
   'KINETIC_PROFILE_ACCEPTANCE',
   JSON.stringify({
@@ -89,5 +91,6 @@ console.info(
     settledLinksRemoved: true,
     browserConfirmation: true,
     localCreditsRetained: true,
+    ingressThrottled: true,
   }),
 );

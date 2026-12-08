@@ -14,8 +14,9 @@ function request(path = PROFILE_PATH + '/read', ip = '192.0.2.1', site = origin,
   });
 }
 function fixture() {
-  const source = vi.fn(async (_input: { key: string }) => ({ success: true }));
-  const location = vi.fn(async (_input: { key: string }) => ({ success: true }));
+  type Limit = (input: { key: string }) => Promise<{ success: boolean }>;
+  const source = vi.fn<Limit>(async () => ({ success: true }));
+  const location = vi.fn<Limit>(async () => ({ success: true }));
   const env: ProfileIngressEnv = {
     ...enabled,
     PROFILE_CREATION_ADMISSION_SECRET: secret,

@@ -42,9 +42,9 @@ jobs:
       - run: mise x -- pnpm install --frozen-lockfile
       - name: Check profile acceptance formatting and report exact repair
         run: |
-          if ! mise x -- pnpm exec oxfmt --check apps/games/scripts/kinetic-profile-acceptance*.ts; then
-            mise x -- pnpm exec oxfmt apps/games/scripts/kinetic-profile-acceptance*.ts
-            git diff -- apps/games/scripts/kinetic-profile-acceptance*.ts
+          if ! mise x -- pnpm exec oxfmt --check apps/games/scripts/kinetic-profile-acceptance*.ts apps/games/worker/machine-profile-ingress*.ts; then
+            mise x -- pnpm exec oxfmt apps/games/scripts/kinetic-profile-acceptance*.ts apps/games/worker/machine-profile-ingress*.ts
+            git diff -- apps/games/scripts/kinetic-profile-acceptance*.ts apps/games/worker/machine-profile-ingress*.ts
             exit 1
           fi
   isolated:
