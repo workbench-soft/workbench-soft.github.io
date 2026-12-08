@@ -838,7 +838,9 @@ buttons use a 44px minimum touch target and visible keyboard focus. Sharing
 buttons explicitly announce expanded/collapsed state and preserve the selected
 mode while closed. Opening a disclosure does not generate or revoke a link.
 The isolated browser acceptance checks the four targets, Enter/Space activation,
-and visible Access mode before and after its WCAG 2.2 AA scan.
+and visible Access mode before and after its WCAG 2.2 AA scan. Focused CI
+also exercises the publication form and saved-revision library, and tests
+select the disclosure, issue and revoke actions by name rather than position.
 
 The shared-mission page also provides 44px minimum disclosure targets and
 visible focus for its locked-starting-parts summary. The browser acceptance
