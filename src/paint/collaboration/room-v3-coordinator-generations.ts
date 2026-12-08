@@ -21,8 +21,7 @@ export function createV3GenerationControls(
     const session = room?.transport;
     if (!context.enabled || !room || !session || !room.session) throw new SharedRoomFailure('operation');
     const status = session.status();
-    if (status.phase !== 'ready' || status.busy || (write && status.pending))
-      throw new SharedRoomFailure('conflict');
+    if (status.phase !== 'ready' || status.busy || (write && status.pending)) throw new SharedRoomFailure('conflict');
     const role = room.session.role();
     if ((write && role === 'viewer') || (owner && role !== 'owner')) throw new SharedRoomFailure('access');
     if (write) {
@@ -61,7 +60,8 @@ export function createV3GenerationControls(
           !versions.retained.some((item) => item.epoch === selected.epoch && item.revision === selected.revision)
         )
           throw new SharedRoomFailure('changed');
-        if (current(true, true).room !== room) throw new SharedRoomFailure('changed');
+        if (current(true, true).room !== room || session.status().revision !== versions.revision)
+          throw new SharedRoomFailure('changed');
         await api.room(room.record, '/generations/' + epoch, 'DELETE', { expectedRevision: versions.revision });
       }),
   };
