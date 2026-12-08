@@ -16,7 +16,7 @@ import { reconcileRecoveredPeers } from './machine-room-rehydrate.ts';
 import { deliverRoomProfiles } from './machine-room-profile-runtime.ts';
 
 export class MachineRoom extends DurableObject<Env> {
-  private readonly session: MachineRoomSession;
+  protected readonly session: MachineRoomSession;
   private readonly peers: MachinePeers;
   private readonly queue = new RoomQueue();
   private readonly members: RoomMembers;

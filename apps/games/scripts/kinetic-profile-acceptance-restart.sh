@@ -7,6 +7,7 @@ fixture="$(printf '%064d' 0)"
 worker=""
 client=""
 outage_config=""
+checkpoint_config=""
 stop_worker() {
   if [ -n "$worker" ]; then
     kill -KILL -- "-$worker" 2>/dev/null || true
@@ -21,7 +22,7 @@ cleanup() {
     wait "$client" 2>/dev/null || true
   fi
   rm -rf "$state"
-  if [ -n "$outage_config" ]; then rm -f "$outage_config"; fi
+  rm -f "$outage_config" "$checkpoint_config"
 }
 trap cleanup EXIT
 assert_stopped() {
@@ -71,12 +72,14 @@ run_case() {
 
 run_case settled wrangler.jsonc
 run_case outage "$outage_config"
+checkpoint_config="$(mktemp .kinetic-checkpoint.XXXXXX.jsonc)"
+sed 's|"main": "worker/index.ts"|"main": "worker/machine-profile-acceptance-checkpoint-worker.ts"|' wrangler.jsonc > "$checkpoint_config"
 
 # Keep the client connected until SIGKILL interrupts the actual running world.
 run_active_case() {
   local directory="$state/active"
   mkdir "$directory"
-  start_worker wrangler.jsonc "$directory"
+  start_worker "$checkpoint_config" "$directory"
   timeout 50s mise x -- node scripts/kinetic-profile-acceptance-active-restart.ts prepare "$directory/fixture.json" &
   client=$!
   for attempt in $(seq 1 30); do
@@ -88,8 +91,9 @@ run_active_case() {
   stop_worker
   wait "$client"
   client=""
+  mv "$directory/worker.log" "$directory/checkpoint.log"
   start_worker wrangler.jsonc "$directory"
-  mise x -- node scripts/kinetic-profile-acceptance-active-restart.ts recover "$directory/fixture.json"
+  mise x -- node scripts/kinetic-profile-acceptance-active-restart.ts recover "$directory/fixture.json" "$directory/checkpoint.log"
   stop_worker
   assert_stopped
 }
