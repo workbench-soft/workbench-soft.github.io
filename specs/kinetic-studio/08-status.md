@@ -1823,8 +1823,9 @@ Production transport recovered on the earlier release
 `b7420acd051950b91d3fecb1c85b5261b1c52034`:
 [Games 47970747299](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47970747299)
 verified exact HTTP/compiled assets, socket resume and 2/4/12-peer recovery.
-That is not release evidence for the current candidate. Its Games run was
-cancelled after a documentation-only push. Cumulative checks, exact-source
-production acceptance and the profile abuse/admission rollout gates remain.
+The subsequent [Games run 47979944133](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47979944133)
+passed cumulative checks, deploy and exact-source live transport on
+`87c2b2ba773ad13b530a0ac0af2169a0ed5e12b2`. Profile abuse/admission
+rollout gates remain; this release did not activate the profile service.
 Profile and erasure flags stay disabled. Neither parent issue #390 nor #392 is
 closed by these results. See [the custom missions guide](../../apps/games/docs/kinetic-custom-missions.md).
