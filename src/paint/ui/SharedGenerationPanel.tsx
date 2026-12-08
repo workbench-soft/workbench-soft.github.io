@@ -18,12 +18,16 @@ export function SharedGenerationPanel({
   close: () => void;
 }) {
   const [versions, setVersions] = useState<SharedGenerations | null>(null);
+  const [refreshKey, setRefreshKey] = useState(0);
   const action = useSharedRoomAction();
   const refresh = useCallback(async () => {
     if (!port.generations) return;
     setVersions(null);
     const result = await action.run(port.generations);
-    if (result) setVersions(result.value);
+    if (result) {
+      setVersions(result.value);
+      setRefreshKey((key) => key + 1);
+    }
   }, [port, action.run]);
   useEffect(() => {
     void refresh();
@@ -61,6 +65,7 @@ export function SharedGenerationPanel({
       {versions?.retained.length === 0 && <p>No previous server version is available.</p>}
       {versions && (
         <SharedGenerationRows
+          key={refreshKey}
           items={versions.retained}
           version={{ epoch: versions.epoch, revision: versions.revision }}
           port={port}
