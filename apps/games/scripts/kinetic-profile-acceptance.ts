@@ -30,7 +30,9 @@ async function waitForLink(workshop: Workshop, profile: Profile, settle: boolean
     } else {
       status(response, 409, 'Only an outstanding conflicting link can delay relinking');
     }
-    await delay(1000);
+    // Two concurrent room polls must remain below the real 120/minute source limit,
+    // even if the local limiter retains counters for the entire cleanup window.
+    await delay(4000);
   } while (Date.now() < deadline);
   throw Error('Workshop link or cleanup did not settle before deadline');
 }

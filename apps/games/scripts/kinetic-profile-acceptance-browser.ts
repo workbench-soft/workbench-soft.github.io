@@ -16,7 +16,7 @@ export async function requestDeletionInBrowser(profile: Profile) {
       viewport,
       isMobile: true,
       hasTouch: true,
-      extraHTTPHeaders: { 'CF-Connecting-IP': '192.0.2.1' },
+      extraHTTPHeaders: { 'CF-Connecting-IP': '192.0.2.4' },
     });
     const cookieName = 'kinetic_profile_v1';
     assert.ok(profile.credential.startsWith(cookieName + '='));

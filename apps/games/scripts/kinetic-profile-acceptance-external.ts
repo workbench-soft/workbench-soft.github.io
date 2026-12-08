@@ -13,7 +13,7 @@ export async function verifyExternalProfileDeletion() {
       viewport: { width: 320, height: 720 },
       isMobile: true,
       hasTouch: true,
-      extraHTTPHeaders: { 'CF-Connecting-IP': '192.0.2.1' },
+      extraHTTPHeaders: { 'CF-Connecting-IP': '192.0.2.5' },
     });
     const page = await context.newPage();
     let workshopRequests = 0;
