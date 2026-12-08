@@ -35,6 +35,7 @@ export async function verifyDeployedPublication(
   );
   await verifyPublicationBoundary(origin, 'enabled');
   await verifyRelease(origin, expected);
-  const evidence = { release: expected, disposableProfiles: 1, shareRoles: 3, rotated: true, revoked: true, erased: true };
+  const release = expected;
+  const evidence = { release, disposableProfiles: 1, shareRoles: 3, rotated: true, revoked: true, erased: true };
   console.info('KINETIC_PUBLICATION_ACTIVATION', JSON.stringify(evidence));
 }
