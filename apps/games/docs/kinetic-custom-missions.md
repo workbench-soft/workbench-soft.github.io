@@ -760,3 +760,17 @@ be retried for up to 30 seconds per page while static deployment propagates;
 missing stamps, wrong content types, HTTP errors or missing scripts still fail
 immediately. Persistent mismatches fail with the page path and observed build
 identity. No cache-busting alternate page or weakened source check is used.
+
+### Web-only activation boundary
+
+The Android and iOS Capacitor bundles use a local origin and do not yet have
+secure native profile credentials. The profile client explicitly returns
+disabled availability and rejects every profile mutation without making a
+network request when the native platform is detected. The isolated acceptance
+runs the compiled external deletion page with a simulated native bridge and
+verifies that no profile request or sign-in control appears. This is not
+physical-device or store acceptance. Web activation does not enable native
+account creation; native secure identity and store Data safety/deletion URL
+review remain separate work. The public browser deletion page is available
+independently of the installed app. Community and publication flags stay off.
+The Games deploy also requires site lint as well as the Games/Edge checks.

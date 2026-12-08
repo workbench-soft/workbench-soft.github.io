@@ -1843,6 +1843,11 @@ on `5fbb900c` passed 73 focused tests, build, both mobile browser deletion
 flows, real throttling, two-device/transfer revocation and alarm-driven
 cleanup. #1336 adds a bounded live revocation smoke on first activation
 and a fresh historical inventory check; exact candidate acceptance must
-pass before upload. Live profile revocation is not yet verified.
+pass before upload. [Acceptance 47986475865](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47986475865)
+passed 80 focused tests, formatting, strict types, build and both deletion
+flows on `c929a670`. Games 47986475872 deployed disabled bindings but failed
+exact HTML verification; #1338 adds bounded propagation checks. Web rollout
+keeps native profile requests explicitly disabled pending native identity
+and store review. Live profile revocation is not yet verified.
 Profile and erasure flags stay disabled. Neither parent issue #390 nor #392 is
 closed by these results. See [the custom missions guide](../../apps/games/docs/kinetic-custom-missions.md).
