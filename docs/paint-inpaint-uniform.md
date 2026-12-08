@@ -37,3 +37,7 @@ Undo/Redo. The edge-blending Off option isolates exact translated donor
 matching. The three browser build modes retain their existing checks. This
 synthetic proof does not establish arbitrary photographic or Gemini quality;
 results and timing must come from the actual main browser run.
+
+## Large repair-worker cancellation and restart
+
+The offline endurance suite adds a fresh 8 MP uniform-background document with a 400×300 magenta defect and a selection spanning the defect and clean context. The actual local worker receives a crop with a 1024-pixel maximum side. The harness observes native transfers and terminations and cancels three requests immediately after posting, then three after native replies are received but held by test-only event interception. It does not supply a simulated result or execute provider requests. Each cancellation must release its worker, leave the preview closed and preserve the active layer, history and sampled source pixels. After six cancellations, compare the full image to its original exact reference. A seventh actual request presents bounded before/after images and applies only on keyboard approval. Check the entire repaired document and exact Undo/Redo against the synthetic reference. The artifact records driver duration, worker buffer sizes, detached inputs and post-GC process/heap/DOM observations before full-image scans. Results remain pending main CI; this is not representative photographic quality, physical-device or GPU acceptance.
