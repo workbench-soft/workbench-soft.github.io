@@ -21,6 +21,7 @@ on:
       - 'apps/games/scripts/kinetic-smoke-accessibility.ts'
       - 'apps/games/scripts/kinetic-tutorial-dismiss.ts'
       - 'apps/games/scripts/kinetic-profile-acceptance*.ts'
+      - 'apps/games/scripts/kinetic-profile-acceptance-restart.sh'
       - 'apps/games/scripts/kinetic-profile-deploy*.ts'
       - 'apps/games/scripts/kinetic-profile-live*.ts'
       - 'apps/games/scripts/kinetic-profile-activation-gate*.ts'
@@ -76,6 +77,8 @@ jobs:
         run: mise x -- pnpm exec vitest run machine-profile machine-room-profile machine-community-erasure guest-profile GuestProfile kinetic-profile-history kinetic-profile-inventory kinetic-profile-deploy-policy kinetic-profile-live kinetic-profile-activation-gate kinetic-release-http machine-campaign-delivery-recovery
       - run: mise x -- pnpm exec playwright install --with-deps chromium
       - run: mise run build
+      - name: Verify earned room and profile credit after local Worker restart
+        run: bash scripts/kinetic-profile-acceptance-restart.sh
       - name: Exercise deletion and alarm-driven unlink on disposable storage
         run: |
           state="$(mktemp -d "$RUNNER_TEMP/kinetic-profile.XXXXXX")"
