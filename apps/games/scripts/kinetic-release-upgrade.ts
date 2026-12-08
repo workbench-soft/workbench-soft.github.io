@@ -1,12 +1,14 @@
 import { randomBytes } from 'node:crypto';
 import { request as httpRequest } from 'node:http';
 import { request as httpsRequest } from 'node:https';
+import { isRoomFailure, ROOM_FAILURE_HEADER, type RoomFailure } from '../worker/machine-room-unavailable.ts';
 
 type UpgradeResult = {
   status?: number;
   ray?: string;
   error?: string;
   cloudflareCode?: string;
+  roomFailure?: RoomFailure;
 };
 
 // Only use this on a disposable anonymous smoke room. Never log request
@@ -57,13 +59,15 @@ function probeRoom(endpoint: URL, upgrade: boolean): Promise<UpgradeResult> {
       response.on('data', (chunk: string) => {
         body = (body + chunk).slice(0, 4096);
       });
-      response.on('end', () =>
+      response.on('end', () => {
+        const failure = response.headers[ROOM_FAILURE_HEADER];
         finish({
           status: response.statusCode,
           ray: String(response.headers['cf-ray'] ?? ''),
           cloudflareCode: body.match(/error code:\s*(\d{4})\b/i)?.[1],
-        }),
-      );
+          roomFailure: isRoomFailure(failure) ? failure : undefined,
+        });
+      });
       response.on('error', () => finish({ status: response.statusCode, error: 'response interrupted' }));
     });
     req.on('error', (error: NodeJS.ErrnoException) => finish({ error: error.code ?? 'room request failed' }));
