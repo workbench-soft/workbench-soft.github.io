@@ -20,7 +20,7 @@ export function GuestProfilePanel({ room, eligible, onProfile, client }: Props) 
   const [confirmLink, setConfirmLink] = useState<string>();
   if (status?.kind === 'disabled') return null;
   return (
-    <details>
+    <details class="guest-profile-panel">
       <summary>Guest profile and device transfer</summary>
       <p>Verified profile achievements stay separate from this device and shared workshop history.</p>
       <output>{message}</output>

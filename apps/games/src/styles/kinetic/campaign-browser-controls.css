@@ -72,3 +72,15 @@
   padding: 0;
   accent-color: #a9f3ba;
 }
+
+.guest-profile-panel summary {
+  min-height: 44px;
+  padding-block: 12px;
+  line-height: 1.4;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.guest-profile-panel summary:focus-visible {
+  outline: 2px solid #a9f3ba;
+  outline-offset: -2px;
+}
