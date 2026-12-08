@@ -26,12 +26,15 @@ export function generationHistoryFixture({ calls, shared, state }) {
       calls.push(['recoverGeneration', epoch]);
       shared('viewer', epoch);
     },
-    restoreGeneration: async (epoch) => {
-      calls.push(['restoreGeneration', epoch]);
+    restoreGeneration: async (epoch, selection) => {
+      calls.push(selection ? ['restoreGeneration', epoch, selection] : ['restoreGeneration', epoch]);
       shared('editor', state().epoch + 1);
     },
-    retireGeneration: async (epoch) => {
-      calls.push(['retireGeneration', epoch]);
+    resetRetained: () => {
+      retained = true;
+    },
+    retireGeneration: async (epoch, selection) => {
+      calls.push(selection ? ['retireGeneration', epoch, selection] : ['retireGeneration', epoch]);
       retained = false;
     },
   };

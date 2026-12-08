@@ -35,7 +35,9 @@ export function forwardRoomControls(
     checkpoint: () => invoke('checkpoint'),
     generations: () => invoke('generations'),
     recoverGeneration: (epoch) => invoke('recoverGeneration', epoch),
-    restoreGeneration: (epoch) => invoke('restoreGeneration', epoch),
-    retireGeneration: (epoch) => invoke('retireGeneration', epoch),
+    restoreGeneration: (epoch, selection) =>
+      selection ? invoke('restoreGeneration', epoch, selection) : invoke('restoreGeneration', epoch),
+    retireGeneration: (epoch, selection) =>
+      selection ? invoke('retireGeneration', epoch, selection) : invoke('retireGeneration', epoch),
   };
 }

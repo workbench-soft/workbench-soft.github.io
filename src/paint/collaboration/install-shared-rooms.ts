@@ -31,7 +31,16 @@ export function installSharedRooms(
       import('./room-coordinator').then((module) =>
         module.createSharedRoomCoordinator({
           target,
-          ...(import.meta.env.PUBLIC_PAINT_ENABLE_V3 === 'true' ? { v3: { createRooms: true } } : {}),
+          ...(import.meta.env.PUBLIC_PAINT_ENABLE_V3 === 'true'
+            ? {
+                v3: {
+                  createRooms: true,
+                  ...(import.meta.env.PUBLIC_PAINT_ENABLE_V3_GENERATIONS === 'true'
+                    ? { enableGenerations: true as const }
+                    : {}),
+                },
+              }
+            : {}),
         }),
       )
     )

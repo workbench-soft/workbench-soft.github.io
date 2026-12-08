@@ -7,5 +7,7 @@ export type V3CoordinatorSettings = Pick<
 > & {
   // Explicit client-side rollout gate; the Worker has its own independent reservation gate.
   createRooms?: boolean;
+  // Separate opt-in for the experimental version-management commands.
+  enableGenerations?: true;
   storage?: V3MembershipStorage;
 };

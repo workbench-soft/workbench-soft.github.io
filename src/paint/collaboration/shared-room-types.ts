@@ -1,5 +1,6 @@
 import type { PresenceIdentity } from './presence-types';
 import type { SharedGenerations } from './shared-generation-types';
+import type { V3RestoreInput } from './room-v3-session-types';
 
 export type SharedRoomRole = 'owner' | 'editor' | 'viewer';
 export type SharedInviteRole = Exclude<SharedRoomRole, 'owner'>;
@@ -89,6 +90,6 @@ export type SharedRoomControlsPort = {
   checkpoint?: () => Promise<void>;
   generations?: () => Promise<SharedGenerations>;
   recoverGeneration?: (epoch: number) => Promise<void>;
-  restoreGeneration?: (epoch: number) => Promise<void>;
-  retireGeneration?: (epoch: number) => Promise<void>;
+  restoreGeneration?: (epoch: number, selection?: V3RestoreInput) => Promise<void>;
+  retireGeneration?: (epoch: number, selection?: V3RestoreInput) => Promise<void>;
 };

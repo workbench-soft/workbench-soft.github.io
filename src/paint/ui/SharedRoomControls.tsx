@@ -12,16 +12,19 @@ function SharedRoomToolbar({ port }: { port: SharedRoomControlsPort }) {
   const trigger = useRef<HTMLElement | null>(null);
   const toolbar = useRef<HTMLDivElement | null>(null);
   const action = useSharedRoomAction();
+  const unavailable =
+    (dialog === 'manage' && state?.role !== 'owner') ||
+    (dialog === 'versions' && (state?.mode !== 'shared' || state.canReadGenerations === false));
   useEffect(() => {
-    if (!state || (dialog === 'manage' && state.role !== 'owner')) setDialog(null);
-  }, [state, dialog]);
+    if (!state || unavailable) setDialog(null);
+  }, [state, unavailable]);
   if (!state) return null;
   const busy = state.busy || action.busy;
   function open(kind: SharedRoomDialogKind, button: HTMLElement) {
     trigger.current = button;
     setDialog(kind);
   }
-  const current = dialog === 'manage' && state.role !== 'owner' ? null : dialog;
+  const current = unavailable ? null : dialog;
   return (
     <div className="shared-room-controls" ref={toolbar}>
       <SharedRoomButtons

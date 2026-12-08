@@ -30,6 +30,8 @@ export async function openV3CoordinatorRoom(
   if (!record.initialized || !record.member) throw new SharedRoomFailure('access');
   const connection = await connectRoomV3Editor({
     ...context.settings,
+    enableCheckpoints: context.settings.enableGenerations,
+    enableRestores: context.settings.enableGenerations,
     target: context.target,
     identity: record.identity,
     credential: { room: record.room, token: record.token },
