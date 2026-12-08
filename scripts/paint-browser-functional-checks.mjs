@@ -64,7 +64,7 @@ export async function verifyPaintFunctionalChecks({ browser, url, page, axe, aud
   await verifyRecovery(page);
   await verifyProjectionSurface(page);
   await verifyInpaintWorker(page);
-  await verifyInpaintBrush(browser, url);
+  await verifyInpaintBrush(browser, url, axe);
   await verifyTextureRepair(browser, url, axe);
   await verifyRasterCompositing(page);
   await verifyTextModifiers(page);

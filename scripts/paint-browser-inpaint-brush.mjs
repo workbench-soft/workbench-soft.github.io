@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
+import { clearFloatingReview, verifyFloatingReviewRefinement } from './paint-browser-inpaint-refine.mjs';
 
-export async function verifyInpaintBrush(browser, url) {
+export async function verifyInpaintBrush(browser, url, axe) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
@@ -44,14 +45,7 @@ export async function verifyInpaintBrush(browser, url) {
     await page.locator('#aiMode').selectOption('local');
     assert.ok((await alpha(200, 150)) > 0, 'mask is visible');
     assert.equal(await canvas.evaluate((el) => el.toDataURL()), original, 'brush changes mask, not image');
-    await page.locator('#inpaintMaskMode').selectOption('move');
-    await drag(at(200, 150), at(200, 260));
-    assert.equal(await alpha(200, 150), 0, 'original mask moved');
-    assert.ok((await alpha(200, 260)) > 0, 'translated mask visible');
-    await page.locator('#inpaintMaskMode').selectOption('subtract');
-    await drag(at(200, 260), at(200, 260));
-    assert.equal(await alpha(200, 260), 0, 'eraser subtracts from mask');
-    assert.ok((await alpha(150, 260)) > 0, 'other mask pixels remain');
+    await verifyFloatingReviewRefinement(page, { drag, at, alpha }, axe);
     assert.equal(await canvas.evaluate((el) => el.toDataURL()), original, 'mask edits are nondestructive');
     const title = await page.locator('#aiTitle').boundingBox();
     const dialog = await page.locator('#aiDialog').boundingBox();
@@ -70,8 +64,7 @@ export async function verifyInpaintBrush(browser, url) {
     assert.equal(coverage[0], 0, 'pixels outside hard mask stay unchanged');
     assert.ok(coverage[1] > 0 && coverage[1] < coverage[2], 'edge fades into original');
     assert.equal(coverage[2], 255, 'interior fully covered');
-    await page.locator('#aiCancel').click();
-    await page.locator('#inpaintClear').click();
+    await clearFloatingReview(page);
     assert.equal(await alpha(150, 260), 0, 'clear mask');
     await page.locator('[data-tool="rectSelect"]').click();
     await drag(at(100, 100), at(200, 200));
