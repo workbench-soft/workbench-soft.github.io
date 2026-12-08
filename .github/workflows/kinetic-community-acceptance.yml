@@ -15,7 +15,10 @@ on:
       - 'apps/games/src/components/kinetic/use-community-*.ts'
       - 'apps/games/src/kinetic/community*.ts'
       - 'apps/games/scripts/kinetic-community-acceptance*'
-      - 'apps/games/scripts/kinetic-custom-acceptance-http.ts'
+      - 'apps/games/scripts/kinetic-custom-acceptance*.ts'
+      - 'apps/games/scripts/kinetic-smoke-accessibility.ts'
+      - 'apps/games/scripts/kinetic-tutorial-dismiss.ts'
+      - 'apps/games/src/styles/kinetic/**'
       - 'apps/games/scripts/kinetic-profile-acceptance-http.ts'
       - 'apps/games/wrangler.jsonc'
       - '.github/workflows/kinetic-community-acceptance.yml'
@@ -70,3 +73,6 @@ jobs:
       - run: mise run build
       - name: Exercise real community moderation and alarm-driven owner erasure
         run: bash scripts/kinetic-community-acceptance.sh
+      - run: mise x -- pnpm exec playwright install --with-deps chromium
+      - name: Verify mobile community consent, moderation, play and reporting
+        run: bash scripts/kinetic-community-acceptance.sh browser

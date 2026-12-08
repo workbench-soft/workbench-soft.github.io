@@ -80,6 +80,10 @@ async function run(moderator: Profile) {
 }
 
 const [mode, file] = process.argv.slice(2);
-assert.ok(file && (mode === 'prepare' || mode === 'run'), 'Expected prepare/run and a disposable fixture path');
+assert.ok(file && (mode === 'prepare' || mode === 'run' || mode === 'browser'), 'Expected disposable fixture and mode');
 if (mode === 'prepare') await prepare(file);
-else await run(readModerator(file));
+else if (mode === 'run') await run(readModerator(file));
+else {
+  const { verifyCommunityBrowser } = await import('./kinetic-community-acceptance-browser.ts');
+  await verifyCommunityBrowser(readModerator(file));
+}
