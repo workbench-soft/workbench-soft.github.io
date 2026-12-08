@@ -2,7 +2,6 @@ import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 import { accessibilitySmoke } from './kinetic-smoke-accessibility.ts';
 import { createProfile, issueTransfer, post, profilePost, status } from './kinetic-profile-acceptance-http.ts';
-
 import { verifyProfileRevocation } from './kinetic-profile-live-revocation.ts';
 
 const origin = 'http://127.0.0.1:8787';
