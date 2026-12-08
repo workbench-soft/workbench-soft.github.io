@@ -753,3 +753,10 @@ The isolated external deletion scenario also exercises the same revocation
 routine with a separate synthetic source. Isolated acceptance remains
 authoritative for alarm-driven cleanup. Do not
 activate flags until isolated acceptance and applicable release gates pass.
+
+Release verification requires both canonical pages to match the exact build
+commit before creating the disposable profile. A previously stamped page may
+be retried for up to 30 seconds per page while static deployment propagates;
+missing stamps, wrong content types, HTTP errors or missing scripts still fail
+immediately. Persistent mismatches fail with the page path and observed build
+identity. No cache-busting alternate page or weakened source check is used.
