@@ -143,9 +143,35 @@ generated editor does not yet advertise this optional capability: connecting
 the real target adapters and rebuilding the generated renderer/engine is
 still required before the feature is available in production.
 
-Full-resolution editor port integration, physical-device latency, all target modes,
-professional reference-photo review and shared editing remain separate
-acceptance gates. See actual CI evidence for UI/browser verification.
+### Real correction session integration
+
+The canonical layer-session factory and both local/shared composition
+session paths now attach the full-size capability using the original target
+captured by the editor. The selected layer's preceding records and exact
+selection mask, or the captured composition layers and preceding document
+records, remain editor-owned. A measurement epoch and the captured revision
+guard reject obsolete work during reads and before publication. Starting any
+new measurement or a commit attempt retires the previous epoch; an unsuccessful
+commit does not resurrect old work. Apply, remove, reorder, bake and cancel
+retain their existing history/transaction implementation. Unsupported geometry
+keeps the preview-only session. The full-size renderer stays lazy.
+
+Strict TypeScript 5.8.3 compiled the new adapter and its actual engine/type
+dependency graph. Eight Node lifecycle tests and eight actual Canvas session
+scenarios in Chromium 144 passed in an isolated harness. The new permanent
+browser checks additionally exercise a 1024 × 130 striped project: the
+full-resolution layer and composition histograms must retain 40/40/220
+percentiles that the resampled preview loses, and the original source pixels
+must remain unchanged. The pinned generated bundle parity and browser tests
+must run before this draft can ship. No generated assets have been edited by
+hand; the pinned esbuild 0.28.2 and repository checkout are unavailable in
+the cloud execution environment. Run the repository's pinned
+`mise x -- pnpm paint:engine` on the integration branch, commit the generated
+assets, and verify the existing renderer gzip budget and startup import gates.
+
+Physical-device latency, real photographic reference review, authenticated
+shared-session behavior and final independent acceptance remain separate
+gates. See actual CI evidence for UI/browser verification.
 
 Scope replies are checked before publication for exact typed-array geometry,
 finite nonnegative densities and bounded coverage/clipping counts. Every

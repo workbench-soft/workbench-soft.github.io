@@ -1,6 +1,5 @@
 // Generated from src/paint/engine/inpaint-preview.ts. Do not edit directly.
 import { inpaintPreviewLabels } from './inpaint-preview-labels.js';
-
 export function sampleInpaintPreview(source, bounds) {
   const scale = Math.min(1, 384 / Math.max(bounds.width, bounds.height));
   const width = Math.max(1, Math.round(bounds.width * scale));
@@ -17,7 +16,6 @@ export function sampleInpaintPreview(source, bounds) {
   }
   return { data, width, height };
 }
-
 function encode(canvas, pixels, bounds) {
   const sample = sampleInpaintPreview(pixels, bounds);
   canvas.width = sample.width;
@@ -27,7 +25,6 @@ function encode(canvas, pixels, bounds) {
   ctx.putImageData(new ImageData(sample.data, sample.width, sample.height), 0, 0);
   return canvas.toDataURL();
 }
-
 function renderNativePreview(preview) {
   const dialog = document.getElementById('aiDialog');
   if (!(dialog instanceof HTMLDialogElement)) return;
@@ -52,7 +49,6 @@ function renderNativePreview(preview) {
   if (preview && (document.activeElement === document.body || dialog.contains(document.activeElement)))
     dialog.querySelector('#aiGenerate')?.focus({ preventScroll: true });
 }
-
 export function reviewInpaint(input, locale, update) {
   if (input.signal.aborted) return Promise.resolve(false);
   const canvas = document.createElement('canvas');

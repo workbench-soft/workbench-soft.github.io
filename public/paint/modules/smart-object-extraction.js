@@ -2,7 +2,6 @@
 import { edgeBounds, edgeSupport } from './smart-edge-support.js';
 import { separateSmartEdges } from './smart-edge-matte.js';
 import { repairRegion, separateObjectPixels } from './selection-move.js';
-
 export function extractSmartObject(source, mask, selection, makeCanvas) {
   const { radius, bounds } = edgeBounds(selection, source.width, source.height);
   const { x, y, w, h } = bounds;

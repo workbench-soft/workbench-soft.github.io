@@ -17,7 +17,6 @@ export const layerBlends = [
   { value: 'color', label: 'Color' },
   { value: 'luminosity', label: 'Luminosity' },
 ];
-
 export function bindNativeLayerControls($, commands) {
   const stops = [];
   function bind(node, event, run) {

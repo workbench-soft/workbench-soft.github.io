@@ -4,7 +4,6 @@ function stepFor(zoom) {
   const base = 10 ** Math.floor(Math.log10(raw));
   return Math.max(1, base * ([1, 2, 5, 10].find((n) => n * base >= raw) || 10));
 }
-
 function drawRuler(canvas, length, origin, zoom, size, vertical, dpr) {
   const width = vertical ? 24 : length;
   const height = vertical ? length : 24;
@@ -49,7 +48,6 @@ function drawRuler(canvas, length, origin, zoom, size, vertical, dpr) {
   }
   return true;
 }
-
 export function createRulerRenderer(canvas, vertical) {
   let previous = [];
   canvas.addEventListener?.('contextrestored', () => {

@@ -1,6 +1,5 @@
 // Generated from src/paint/engine/alignment-overlay.ts. Do not edit directly.
 import { createRulerRenderer } from './ruler-renderer.js';
-
 export function createAlignmentOverlay(viewport, stage) {
   const horizontal = document.createElement('canvas');
   const vertical = document.createElement('canvas');

@@ -6,3 +6,4 @@ export { captureCompositionCorrectionTarget } from './color-correction-compositi
 export { canBakeCorrection, prepareCorrectionBake } from './color-correction-bake.js';
 export { captureLayerCorrectionPreview } from './color-correction-layer-preview.js';
 export { createLayerCorrectionPanelSession } from './color-correction-layer-panel-session.js';
+export { attachCompositionFullScopeSession } from './color-correction-scope-sessions.js';

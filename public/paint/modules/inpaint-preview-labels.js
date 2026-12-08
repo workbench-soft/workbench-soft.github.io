@@ -10,7 +10,6 @@ const labels = {
   ko: ['이전', '이후', '적용', '결과를 확인하고 적용하거나 취소하세요.'],
   nb: ['Før', 'Etter', 'Bruk', 'Se over resultatet. Bruk eller avbryt.'],
 };
-
 export function inpaintPreviewLabels(locale) {
   const language = locale.toLowerCase().split('-')[0];
   const key = Object.hasOwn(labels, language) ? language : 'en';
