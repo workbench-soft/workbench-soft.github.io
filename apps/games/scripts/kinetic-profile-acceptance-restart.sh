@@ -1,13 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
-
 # Deliberately stop only the isolated local process group, never a live Worker.
 state="$(mktemp -d "${RUNNER_TEMP:?}/kinetic-restart.XXXXXX")"
 fixture="$(printf '%064d' 0)"
 worker=""
 client=""
-outage_config=""
-checkpoint_config=""
+configs=()
 stop_worker() {
   if [ -n "$worker" ]; then
     kill -KILL -- "-$worker" 2>/dev/null || true
@@ -22,7 +20,7 @@ cleanup() {
     wait "$client" 2>/dev/null || true
   fi
   rm -rf "$state"
-  rm -f "$outage_config" "$checkpoint_config"
+  rm -f "${configs[@]}"
 }
 trap cleanup EXIT
 assert_stopped() {
@@ -41,45 +39,47 @@ start_worker() {
   curl --fail --max-time 5 --retry 30 --retry-connrefused --retry-delay 1 http://127.0.0.1:8787/games/kinetic/ > /dev/null
   kill -0 "$worker"
 }
-wait_for_outage() {
-  local log="$1"
+wait_for_fault() {
+  local log="$1" marker="$2"
   for attempt in $(seq 1 20); do
-    if grep -Fq KINETIC_TEST_EARNED_CREDIT_OUTAGE "$log"; then return 0; fi
+    if grep -Fq "$marker" "$log"; then return 0; fi
     sleep 1
   done
-  echo "Expected an actual failed delivery of earned credit before restart"
+  echo "Expected an actual failed delivery of earned credit before restart: $marker"
   return 1
 }
-
 # Change only the entrypoint in a temporary local config. The production
 # config and deploy workflow never reference the fault-injection Worker.
-outage_config="$(mktemp .kinetic-outage.XXXXXX.jsonc)"
-sed 's|"main": "worker/index.ts"|"main": "worker/machine-profile-acceptance-outage-worker.ts"|' wrangler.jsonc > "$outage_config"
-grep -Fq '"main": "worker/machine-profile-acceptance-outage-worker.ts"' "$outage_config"
-
+make_config() {
+  local entry="$1"
+  config="$(mktemp .kinetic-local.XXXXXX.jsonc)"
+  configs+=("$config")
+  sed "s|worker/index.ts|worker/$entry.ts|" wrangler.jsonc > "$config"
+  grep -Fq "\"main\": \"worker/$entry.ts\"" "$config"
+}
 run_case() {
-  local mode="$1" config="$2" directory="$state/$1"
+  local mode="$1" config="$2" marker="${3:-}" directory="$state/$1"
   mkdir "$directory"
   start_worker "$config" "$directory"
   mise x -- node scripts/kinetic-profile-acceptance-restart.ts prepare "$directory/fixture.json" "$mode"
-  if [ "$mode" = outage ]; then wait_for_outage "$directory/worker.log"; fi
+  if [ -n "$marker" ]; then wait_for_fault "$directory/worker.log" "$marker"; fi
   stop_worker
   start_worker wrangler.jsonc "$directory"
   mise x -- node scripts/kinetic-profile-acceptance-restart.ts recover "$directory/fixture.json"
   stop_worker
   assert_stopped
 }
-
 run_case settled wrangler.jsonc
-run_case outage "$outage_config"
-checkpoint_config="$(mktemp .kinetic-checkpoint.XXXXXX.jsonc)"
-sed 's|"main": "worker/index.ts"|"main": "worker/machine-profile-acceptance-checkpoint-worker.ts"|' wrangler.jsonc > "$checkpoint_config"
-
+make_config machine-profile-acceptance-outage-worker
+run_case outage "$config" KINETIC_TEST_EARNED_CREDIT_OUTAGE
+make_config machine-profile-acceptance-lost-ack-worker
+run_case lost-ack "$config" KINETIC_TEST_EARNED_CREDIT_ACK_LOST
+make_config machine-profile-acceptance-checkpoint-worker
 # Keep the client connected until SIGKILL interrupts the actual running world.
 run_active_case() {
   local directory="$state/active"
   mkdir "$directory"
-  start_worker "$checkpoint_config" "$directory"
+  start_worker "$config" "$directory"
   timeout 50s mise x -- node scripts/kinetic-profile-acceptance-active-restart.ts prepare "$directory/fixture.json" &
   client=$!
   for attempt in $(seq 1 30); do

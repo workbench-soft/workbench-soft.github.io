@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile, writeFile } from 'node:fs/promises';
 import type { VerifiedCredits } from '../src/shared/machine-verified-credit-ledger.ts';
-import { expectedCredit, readCredit } from './kinetic-profile-acceptance-restart-ledger.ts';
+import { expectedCredit, readCredit, type RestartMode } from './kinetic-profile-acceptance-restart-ledger.ts';
 import { currentMissionProgressIdentity } from '../src/shared/machine-mission-progress.ts';
 import { openCreditPeer, waitForCreditPeer } from './kinetic-profile-acceptance-credit-peer.ts';
 import { waitForLink } from './kinetic-profile-acceptance-link.ts';
@@ -24,14 +24,14 @@ type Saved = {
   snapshot: Awaited<ReturnType<typeof waitForCreditPeer>>;
   roomCredit: Awaited<ReturnType<typeof credits>>;
   profileCredit: VerifiedCredits;
-  outage: boolean;
+  mode: RestartMode;
 };
 
-async function prepare(outage: boolean): Promise<Saved> {
+async function prepare(mode: RestartMode): Promise<Saved> {
   const profile = await createProfile();
   const device = await redeemTransfer(await issueTransfer(profile));
   const room = await createWorkshop();
-  await waitForLink(room, profile, !outage, 20000);
+  await waitForLink(room, profile, mode !== 'outage', 20000);
   const peer = openCreditPeer(room);
   try {
     await waitForCreditPeer(peer, (_, count) => count === 1, 'owner admitted');
@@ -44,11 +44,11 @@ async function prepare(outage: boolean): Promise<Saved> {
     peer.send({ t: 'play' });
     const snapshot = await waitForCreditPeer(peer, (state) => state.won && state.roomCompleted === 1, 'saved victory');
     const roomCredit = await credits(room);
-    const profileCredit = await expectedCredit(room, profile, device, roomCredit, outage);
+    const profileCredit = await expectedCredit(room, profile, device, roomCredit, mode);
     assert.deepEqual(roomCredit.completed, [level]);
     assert.deepEqual(profileCredit.completed, [level]);
     assert.deepEqual(profileCredit.identities, [await currentMissionProgressIdentity(level)]);
-    return { profile, device, room, snapshot, roomCredit, profileCredit, outage };
+    return { profile, device, room, snapshot, roomCredit, profileCredit, mode };
   } finally {
     peer.close();
   }
@@ -68,7 +68,7 @@ async function recover(saved: Saved) {
     await waitForLink(saved.room, saved.profile, true, 20000);
     assert.deepEqual(await readCredit(saved.profile), profileCredit);
     assert.deepEqual(await readCredit(saved.profile, saved.device), profileCredit);
-    const evidence = { level, devices: 2, revision: restored.rev, outage: saved.outage };
+    const evidence = { level, devices: 2, revision: restored.rev, mode: saved.mode };
     console.info('KINETIC_RESTART_CREDIT_ACCEPTANCE', JSON.stringify(evidence));
   } finally {
     peer.close();
@@ -79,7 +79,8 @@ async function recover(saved: Saved) {
 const [phase, file, mode] = process.argv.slice(2);
 assert.ok(file && (phase === 'prepare' || phase === 'recover'), 'Expected restart phase and fixture file');
 if (phase === 'prepare') {
-  await writeFile(file, JSON.stringify(await prepare(mode === 'outage')), { mode: 0o600, flag: 'wx' });
+  assert.ok(mode === 'settled' || mode === 'outage' || mode === 'lost-ack', 'Expected restart mode');
+  await writeFile(file, JSON.stringify(await prepare(mode)), { mode: 0o600, flag: 'wx' });
 } else {
   await recover(JSON.parse(await readFile(file, 'utf8')) as Saved);
 }

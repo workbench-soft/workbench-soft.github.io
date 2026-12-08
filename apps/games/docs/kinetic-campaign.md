@@ -204,8 +204,12 @@ credit deliveries while preserving real room storage and profile reads. It
 requires an observed failed earned-credit delivery, a pending link and an
 unchanged profile before killing the Worker. With the normal entrypoint
 restored, the same storage must deliver the exact earned credit to both
-credentials. Temporary configuration, credentials and storage are removed.
-A third case keeps a real socket connected during a sandbox simulation until
+credentials. A third case commits earned credit in the real profile object
+but loses its acknowledgement: both devices must already see the credit while
+the room still has pending delivery. After a hard restart, the normal Worker
+must settle that delivery without adding or changing any completion.
+Temporary configuration, credentials and storage are removed.
+A fourth case keeps a real socket connected during a sandbox simulation until
 an active checkpoint is due, kills the Worker before the client disconnects,
 and checks the reconstructed paused run, revision and identity. An isolated
 Worker subclass records the actual live positions, velocities, goals and
@@ -213,8 +217,8 @@ signals at the committed checkpoint tick before the crash; recovery with the
 normal entrypoint must match that witness within 1e-6. Node replay differences
 are reported separately, not treated as proof of cross-runtime equivalence.
 The test measures rollback against the last sampled live frame (target
-5 seconds / 300 ticks) and requires explicit resume of that same run. These local tests never touch production accounts
-and do not substitute for native, signed-in account or production eviction
+5 seconds / 300 ticks) and requires explicit resume of that same run. These local tests never touch
+production accounts and do not substitute for native, signed-in account or production eviction
 acceptance, or an independent physics equivalence suite.
 
 The campaign map includes a guest profile panel and a separate verified-profile
