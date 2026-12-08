@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { verifyRelease } from './kinetic-release-http.ts';
+import { verifyRelease, verifyReleasePages } from './kinetic-release-http.ts';
 import { verifyProfileAvailability } from './kinetic-release-profile.ts';
 import { verifyProfileRevocation } from './kinetic-profile-live-revocation.ts';
 
@@ -8,6 +8,7 @@ const origin = new URL('https://games.workbench-soft.com');
 export async function verifyLiveProfileActivation(expected: string | undefined) {
   assert.ok(expected && /^[a-f0-9]{40}$/.test(expected), 'Exact release required for activation smoke');
   await verifyRelease(origin, expected);
+  await verifyReleasePages(origin, expected);
   assert.equal(await verifyProfileAvailability(origin), 'signed-out', 'Profile ingress enabled');
   await verifyProfileRevocation((action, body, cookie) =>
     fetch(new URL('/games/profile/kinetic/' + action, origin), {
