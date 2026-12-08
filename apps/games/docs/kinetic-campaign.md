@@ -94,9 +94,10 @@ can explicitly resume. Duplicate socket close/error events do not save twice.
 
 The release transport smoke exercises real WebSocket fanout and reconnects
 at 2, 4 and 12 connections, and compares the paused snapshot across peers.
-It also closes every socket after the 12-peer pause and opens a new connection,
-checking the identical run identity, bodies, tick, elapsed time and control
-revision before resetting. This is empty-room reconnect coverage, not a forced
+It also closes every socket after the 12-peer pause, observing each departure
+through the final peer's server-reported count. After closing the final socket,
+a new connection must observe a single peer and the identical run identity,
+bodies, tick, elapsed time and control revision before resetting. This is empty-room reconnect coverage, not a forced
 Worker restart or proof of hibernation.
 The private browser smoke additionally checks that the last editor leaving
 pauses a workshop while a viewer remains, and that the same authenticated
