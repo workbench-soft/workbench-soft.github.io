@@ -1,0 +1,24 @@
+.profile-deletion-page {
+  max-width: 640px;
+  line-height: 1.5;
+}
+.profile-deletion-page section {
+  display: grid;
+  gap: 12px;
+}
+.profile-deletion-page section > :is(p, output, label) {
+  margin: 0;
+}
+.profile-deletion-page a {
+  text-decoration: underline;
+}
+.profile-deletion-page :is(a, button, input, output):focus-visible {
+  outline: 2px solid #a9f3ba;
+  outline-offset: 2px;
+}
+.profile-deletion-page button {
+  min-height: 44px;
+}
+.profile-deletion-page h2 {
+  margin-top: 24px;
+}
