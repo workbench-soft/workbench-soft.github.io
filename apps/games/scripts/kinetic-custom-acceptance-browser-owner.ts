@@ -41,14 +41,24 @@ export async function publishInBrowser(page: Page) {
   await selected.getByRole('heading', { name: 'Browser Catch' }).waitFor();
   const access = selected.getByLabel('Access mode');
   assert.equal(await access.isVisible(), false, 'Sharing starts collapsed');
-  await selected.getByText('Manage mission sharing', { exact: true }).press('Enter');
+  const sharing = selected.getByRole('button', { name: 'Manage mission sharing' });
+  assert.equal(await sharing.getAttribute('aria-expanded'), 'false');
+  await sharing.press('Enter');
   await access.waitFor({ state: 'visible' });
+  assert.equal(await sharing.getAttribute('aria-expanded'), 'true');
   const summaries = panel.locator('.custom-publication-disclosure > summary');
-  assert.equal(await summaries.count(), 4, 'Both private share controls and their containing disclosures');
-  for (const summary of await summaries.all()) {
-    const box = await summary.boundingBox();
+  const toggles = panel.getByRole('button', { name: 'Manage mission sharing' });
+  assert.equal(await summaries.count(), 2);
+  assert.equal(await toggles.count(), 2);
+  for (const disclosure of [...(await summaries.all()), ...(await toggles.all())]) {
+    const box = await disclosure.boundingBox();
     assert.ok(box && box.height >= 44, 'Private mission disclosure provides a 44px touch target');
   }
+  await sharing.press('Space');
+  await access.waitFor({ state: 'hidden' });
+  assert.equal(await sharing.getAttribute('aria-expanded'), 'false');
+  await sharing.press('Enter');
+  await access.waitFor({ state: 'visible' });
   await accessibilitySmoke([page]);
   await access.waitFor({ state: 'visible' });
   return { selected, revisionId };
