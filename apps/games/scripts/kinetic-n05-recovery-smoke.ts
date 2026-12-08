@@ -59,9 +59,22 @@ export async function multiPeerRecovery(origin: URL) {
       assert.deepEqual(peer.state?.live, paused.live);
       assert.deepEqual(peer.state?.runControl, paused.runControl);
     }
-    owner.send('reset');
-    await until(active, () => active.every((peer) => peer.state?.phase === 'edit'), 'reset fanout');
-    console.info('KINETIC_N05_RECOVERY_SMOKE', JSON.stringify({ counts, rejoinDuringRun: true, durablePause: true }));
+    // Leave no live socket in the room, then verify the paused state on a fresh connection.
+    const departed = active.splice(0);
+    for (const peer of departed) peer.socket.close(1000, 'Recovery smoke room empty');
+    await until([], () => departed.every((peer) => peer.socket.readyState === WebSocket.CLOSED), 'all peers closed');
+    const reopened = await join();
+    await until(active, () => reopened.count === 1, 'empty room reopened');
+    assert.equal(reopened.state?.phase, 'paused');
+    assert.equal(reopened.state?.runId, runId);
+    assert.deepEqual(reopened.state?.live, paused.live);
+    assert.deepEqual(reopened.state?.runControl, paused.runControl);
+    reopened.send('reset');
+    await until(active, () => reopened.state?.phase === 'edit', 'reset reopened room');
+    console.info(
+      'KINETIC_N05_RECOVERY_SMOKE',
+      JSON.stringify({ counts, rejoinDuringRun: true, durablePause: true, emptyRoomReopened: true }),
+    );
     return counts;
   } finally {
     for (const peer of all) peer.socket.close();
