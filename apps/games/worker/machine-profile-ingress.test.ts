@@ -41,7 +41,8 @@ describe('Profile ingress admission', () => {
     expect(protectedProfileRoute(PROFILE_PATH + '/custom-submit', enabled)).toBe(false);
     expect(protectedProfileRoute(PROFILE_PATH + '/custom-shared-read', custom)).toBe(true);
     expect(protectedProfileRoute(PROFILE_PATH + '/community-list', custom)).toBe(false);
-    expect(protectedProfileRoute(PROFILE_PATH + '/community-list', { ...custom, COMMUNITY_API_ENABLED: '1' })).toBe(true);
+    const community = { ...custom, COMMUNITY_API_ENABLED: '1' };
+    expect(protectedProfileRoute(PROFILE_PATH + '/community-list', community)).toBe(true);
   });
 
   it('uses a normalized, domain-separated source key and a shared location key across actions', async () => {
@@ -65,7 +66,8 @@ describe('Profile ingress admission', () => {
     expect((await admitProfileIngress(request(undefined, undefined, 'https://other.test'), env))?.status).toBe(403);
     expect((await admitProfileIngress(request(undefined, undefined, origin, 'GET'), env))?.status).toBe(403);
     expect((await admitProfileIngress(request(), { ...env, PROFILE_SOURCE_LIMIT: undefined }))?.status).toBe(503);
-    expect((await admitProfileIngress(request(), { ...env, PROFILE_CREATION_ADMISSION_SECRET: undefined }))?.status).toBe(503);
+    const missingSecret = { ...env, PROFILE_CREATION_ADMISSION_SECRET: undefined };
+    expect((await admitProfileIngress(request(), missingSecret))?.status).toBe(503);
     expect(source).not.toHaveBeenCalled();
     source.mockResolvedValueOnce({ success: false });
     const limited = await admitProfileIngress(request(), env);
