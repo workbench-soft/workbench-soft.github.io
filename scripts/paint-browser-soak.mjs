@@ -16,6 +16,7 @@ import { verifyCancelledExports } from './paint-browser-soak-cancelled-export.mj
 import { verifyLayeredTransforms } from './paint-browser-soak-transforms.mjs';
 import { verifyAffineEndurance } from './paint-browser-soak-affine.mjs';
 import { verifyRepairEndurance } from './paint-browser-soak-repair.mjs';
+import { verifyRepairCorpus } from './paint-browser-soak-repair-corpus.mjs';
 import { sampleSoakMemory } from './paint-browser-soak-memory.mjs';
 
 assert.equal(process.env.PAINT_BROWSER_DIST, '1', 'run against the actual compiled editor');
@@ -79,6 +80,7 @@ try {
   await verifyLayeredTransforms(browser, url, report, persist);
   await verifyAffineEndurance(browser, url, report, persist);
   await verifyRepairEndurance(browser, url, report, persist);
+  await verifyRepairCorpus(browser, url, report, persist);
   assert.deepEqual(report.errors, [], 'no uncaught application errors during the endurance session');
   report.passed = true;
 } finally {
