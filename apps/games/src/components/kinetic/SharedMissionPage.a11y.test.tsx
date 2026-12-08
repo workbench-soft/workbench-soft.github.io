@@ -18,6 +18,11 @@ function fixture(mode: 'player' | 'viewer' = 'player'): CustomShareClient {
     read: vi.fn<CustomShareClient['read']>().mockResolvedValue({ challenge, revisionId, mode }),
   };
 }
+
+function button(label: string) {
+  return Array.from(document.querySelectorAll('button')).find((item) => item.textContent?.trim() === label)!;
+}
+
 afterEach(() => {
   render(null, document.body);
   history.replaceState(null, '', '/');
@@ -27,13 +32,20 @@ describe('Shared mission UI', () => {
   it('creates an explicit player link and clears it on revocation', async () => {
     const client = fixture();
     render(<CustomShareControls profileId={profileId} initialRevision={revisionId} client={client} />, document.body);
-    document.querySelector('summary')?.click();
-    const buttons = document.querySelectorAll('button');
-    buttons[0].click();
+    const disclosure = button('Manage mission sharing');
+    const controls = document.getElementById(disclosure.getAttribute('aria-controls')!)!;
+    expect(controls.hidden).toBe(true);
+    expect(client.issue).not.toHaveBeenCalled();
+    disclosure.click();
+    await vi.waitFor(() => expect(controls.hidden).toBe(false));
+    expect(client.issue).not.toHaveBeenCalled();
+    button('Generate or replace player link').click();
     await vi.waitFor(() => expect(document.querySelector<HTMLInputElement>('input[readonly]')?.value).toContain(code));
     await expect(document.body).toBeAccessible();
-    buttons[1].click();
+    expect(client.issue).toHaveBeenCalledWith(profileId, revisionId, expect.any(AbortSignal));
+    button('Revoke player link').click();
     await vi.waitFor(() => expect(document.querySelector('output')?.textContent).toContain('revoked'));
+    expect(client.revoke).toHaveBeenCalledWith(profileId, revisionId, expect.any(AbortSignal));
     expect(document.querySelector('input[readonly]')).toBeNull();
     await expect(document.body).toBeAccessible();
   });
