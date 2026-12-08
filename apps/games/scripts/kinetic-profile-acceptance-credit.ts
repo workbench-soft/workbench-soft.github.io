@@ -1,6 +1,5 @@
 import assert from 'node:assert/strict';
 import { setTimeout as delay } from 'node:timers/promises';
-import { chromium } from 'playwright';
 import { decodeVerifiedCredits } from '../src/shared/machine-verified-credit-ledger.ts';
 import { currentMissionProgressIdentity } from '../src/shared/machine-mission-progress.ts';
 import { openCreditPeer, waitForCreditPeer } from './kinetic-profile-acceptance-credit-peer.ts';
@@ -50,22 +49,27 @@ export async function verifyParticipantCredit(room: Workshop, original: Profile,
   status(await link(viewer, other), 403, 'Viewer cannot link a profile');
   assert.deepEqual((await profileCredits(original)).completed, []);
   assert.deepEqual((await profileCredits(other)).completed, []);
-  const browser = await chromium.launch();
+  const peers: ReturnType<typeof openCreditPeer>[] = [];
+  function connect(workshop: Workshop) {
+    const peer = openCreditPeer(workshop);
+    peers.push(peer);
+    return peer;
+  }
   try {
-    const owner = await openCreditPeer(browser, room);
-    const active = await openCreditPeer(browser, editor);
-    const spectator = await openCreditPeer(browser, viewer);
-    const idle = await openCreditPeer(browser, passive);
+    const owner = connect(room);
+    const active = connect(editor);
+    const spectator = connect(viewer);
+    const idle = connect(passive);
     await waitForCreditPeer(owner, (_, count) => count === 4, 'four authenticated peers');
-    await owner.send({ t: 'level', level });
+    owner.send({ t: 'level', level });
     await waitForCreditPeer(owner, (state) => state.level === level, 'mission selected');
-    await owner.send({ t: 'put', part: { id: driver, kind: 'gearDrive', x: 480, y: 300, a: 0 } });
+    owner.send({ t: 'put', part: { id: driver, kind: 'gearDrive', x: 480, y: 300, a: 0 } });
     await waitForCreditPeer(owner, (state) => state.design.parts.some((part) => part.id === driver), 'driver saved');
-    await owner.send({ t: 'link', from: driver, to: 'challenge-receiver' });
+    owner.send({ t: 'link', from: driver, to: 'challenge-receiver' });
     await waitForCreditPeer(active, (state) => state.design.links.length === 1, 'durable construction');
-    await owner.close();
+    owner.close();
     await waitForCreditPeer(active, (_, count) => count === 3, 'contributor disconnected');
-    await active.send({ t: 'play' });
+    active.send({ t: 'play' });
     for (const peer of [active, spectator, idle]) {
       await waitForCreditPeer(peer, (state) => state.won && state.roomCompleted === 1, 'authoritative victory');
     }
@@ -81,7 +85,7 @@ export async function verifyParticipantCredit(room: Workshop, original: Profile,
     assert.deepEqual(await profileCredits(original, secondDevice), ledger, 'Second device sees the same earned credit');
     assert.deepEqual((await profileCredits(other)).completed, [], 'Independent noncontributor profile is unchanged');
   } finally {
-    await browser.close();
+    for (const peer of peers) peer.close();
   }
   console.info('KINETIC_PARTICIPANT_CREDIT_ACCEPTANCE', JSON.stringify({ level, disconnected: true, devices: 2 }));
 }

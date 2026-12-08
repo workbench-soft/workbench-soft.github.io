@@ -1,55 +1,51 @@
 import assert from 'node:assert/strict';
 import { setTimeout as delay } from 'node:timers/promises';
-import type { Browser } from 'playwright';
 import type { Blueprint } from '../src/shared/machine.ts';
 import type { Command } from '../src/shared/machine-commands.ts';
 import type { Workshop } from './kinetic-profile-acceptance-http.ts';
 
 type Snapshot = { level: number; design: Blueprint; won: boolean; roomCompleted: number };
 const origin = 'http://127.0.0.1:8787';
-const harness = origin + '/kinetic-credit-harness';
+// Node's native WebSocket supports explicit upgrade headers; DOM typings do not.
+const Connect = WebSocket as unknown as new (url: string, options: { headers: Record<string, string> }) => WebSocket;
 
-export async function openCreditPeer(browser: Browser, workshop: Workshop) {
-  const context = await browser.newContext();
-  const name = 'kinetic_member_v1';
-  assert.ok(workshop.credential.startsWith(name + '='));
-  await context.addCookies([
-    {
-      name,
-      value: workshop.credential.slice(name.length + 1),
-      domain: '127.0.0.1',
-      path: workshop.path,
-      httpOnly: true,
-      secure: true,
-      sameSite: 'Strict',
-    },
-  ]);
-  const page = await context.newPage();
-  // A same-origin document without app startup or another workshop allocation.
-  await page.route(harness, (route) =>
-    route.fulfill({ contentType: 'text/html', body: '<title>Credit acceptance</title>' }),
-  );
-  await page.goto(harness);
-  const handle = await page.evaluateHandle((path) => {
-    const socket = new WebSocket('ws://127.0.0.1:8787' + path);
-    const peer = { socket, snapshot: null as Snapshot | null, count: 0, failed: false };
-    socket.addEventListener('message', (event) => {
+export function openCreditPeer(workshop: Workshop) {
+  assert.match(workshop.path, /^\/games\/ws\/machine-private\/[a-f0-9]{24}$/);
+  assert.ok(/^kinetic_member_v1=[a-f0-9]{64}$/.test(workshop.credential), 'Expected disposable membership');
+  const socket = new Connect('ws://127.0.0.1:8787' + workshop.path + '?frameAck=1', {
+    headers: { Origin: origin, Cookie: workshop.credential },
+  });
+  let snapshot: Snapshot | null = null;
+  let count = 0;
+  let frames = 0;
+  let failure = '';
+  function send(command: Command) {
+    assert.equal(socket.readyState, WebSocket.OPEN, 'Credit acceptance socket open');
+    socket.send(JSON.stringify(command));
+  }
+  socket.addEventListener('message', (event) => {
+    try {
       const message = JSON.parse(String(event.data)) as Snapshot & { t: string; count?: number };
-      if (message.t === 'state') peer.snapshot = message;
-      if (message.t === 'state' || message.t === 'peers') peer.count = message.count ?? peer.count;
-    });
-    socket.addEventListener('error', () => (peer.failed = true));
-    socket.addEventListener('close', () => (peer.failed = true));
-    return peer;
-  }, workshop.path);
+      if (message.t === 'state') snapshot = message;
+      if (message.t === 'state' || message.t === 'peers') count = message.count ?? count;
+      if (message.t === 'frame' && ++frames % 4 === 0) {
+        socket.send(JSON.stringify({ t: 'frame-ack', count: frames }));
+      }
+    } catch {
+      failure = 'invalid message';
+      socket.close();
+    }
+  });
+  socket.addEventListener('error', () => (failure = 'upgrade or transport error'));
+  socket.addEventListener('close', (event) => (failure ||= 'closed (' + event.code + ')'));
   return {
-    read: () => handle.evaluate(({ snapshot, count, failed }) => ({ snapshot, count, failed })),
-    send: (command: Command) => handle.evaluate((peer, value) => peer.socket.send(JSON.stringify(value)), command),
-    close: () => context.close(),
+    read: () => ({ snapshot, count, failure }),
+    send,
+    close: () => socket.close(),
   };
 }
 
-type Peer = Awaited<ReturnType<typeof openCreditPeer>>;
+type Peer = ReturnType<typeof openCreditPeer>;
 export async function waitForCreditPeer(
   peer: Peer,
   check: (snapshot: Snapshot, count: number) => boolean,
@@ -57,8 +53,8 @@ export async function waitForCreditPeer(
 ) {
   const deadline = Date.now() + 20000;
   do {
-    const { snapshot, count, failed } = await peer.read();
-    assert.ok(!failed, 'Credit acceptance socket failed: ' + label);
+    const { snapshot, count, failure } = peer.read();
+    assert.ok(!failure, 'Credit acceptance socket failed: ' + label + ' (' + failure + ')');
     if (snapshot && check(snapshot, count)) return;
     await delay(100);
   } while (Date.now() < deadline);

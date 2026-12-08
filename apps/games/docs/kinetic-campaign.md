@@ -184,7 +184,8 @@ The recovery tests include a remote commit followed by a failed local delivery
 acknowledgement write: the pre-scheduled watchdog permits a retry without
 adding another completion or losing previous profile achievements.
 The isolated profile acceptance additionally builds a real campaign mechanism
-through authenticated browser WebSockets, disconnects its contributor before
+through authenticated WebSocket clients with explicit loopback upgrade headers,
+disconnects its contributor before
 victory, checks the same versioned credit on two guest-device credentials and
 rejects credit for an idle editor and a viewer. The test uses disposable
 loopback storage, not production accounts; it does not substitute for native
