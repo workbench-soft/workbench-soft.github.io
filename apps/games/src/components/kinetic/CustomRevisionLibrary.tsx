@@ -12,7 +12,7 @@ export function CustomRevisionLibrary({ profileId, client, shareClient }: Props)
   );
   const current = revisions?.find((item) => item.revisionId === selected);
   return (
-    <details>
+    <details class="custom-publication-disclosure">
       <summary>Your verified private missions</summary>
       <p>Find previously verified revisions by name. Nothing is shared until you generate a player link.</p>
       <button type="button" disabled={busy} onClick={refresh}>

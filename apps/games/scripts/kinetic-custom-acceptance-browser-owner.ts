@@ -40,10 +40,12 @@ export async function publishInBrowser(page: Page) {
   const selected = panel.getByRole('region', { name: 'Selected private revision' });
   await selected.getByRole('heading', { name: 'Browser Catch' }).waitFor();
   await selected.getByText('Manage mission sharing', { exact: true }).click();
-  const heights = await panel.locator('summary:visible').evaluateAll((nodes) =>
-    nodes.map((node) => node.getBoundingClientRect().height),
-  );
-  assert.ok(heights.length >= 3 && heights.every((height) => height >= 44), 'Private disclosure targets');
+  const summaries = panel.locator('.custom-publication-disclosure > summary');
+  assert.equal(await summaries.count(), 4, 'Both private share controls and their containing disclosures');
+  for (const summary of await summaries.all()) {
+    const box = await summary.boundingBox();
+    assert.ok(box && box.height >= 44, 'Private mission disclosure provides a 44px touch target');
+  }
   await accessibilitySmoke([page]);
   return { selected, revisionId };
 }

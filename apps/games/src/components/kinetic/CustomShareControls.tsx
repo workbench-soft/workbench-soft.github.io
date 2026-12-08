@@ -16,7 +16,7 @@ export function CustomShareControls({ profileId, initialRevision, fixedRevision,
     client,
   );
   return (
-    <details>
+    <details class="custom-publication-disclosure">
       <summary>Manage mission sharing</summary>
       <p>Links grant access to this exact revision for seven days. The reference solution stays private.</p>
       <fieldset disabled={disabled || busy}>

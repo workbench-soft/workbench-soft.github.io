@@ -833,9 +833,11 @@ revoked links. The test checks the fragment is removed, guest access sends
 no profile credentials, the private hint is absent, and automated WCAG 2.2
 AA and reflow checks pass. All publication flags remain unchanged in production.
 
-Private mission disclosures use the same 44 CSS-pixel minimum target height,
-wrapping text and keyboard focus indicator as the guest profile disclosure.
-This applies to nested author, revision-library, share, and shared mission
-controls without replacing native details/summary semantics. The browser
-acceptance checks actual visible target geometry and retains the WCAG 2.2 AA
-audit; changes to the shared control styles trigger that workflow.
+Private publication, saved-revision and share disclosure summaries use a
+44px minimum touch target and visible keyboard focus. The isolated browser
+acceptance checks all four rendered summaries and retains its WCAG 2.2 AA
+scan before exercising guest sharing.
+
+The shared-mission page also provides 44px minimum disclosure targets and
+visible focus for its locked-starting-parts summary. The browser acceptance
+checks the real target height and explicit opening before any share request.
