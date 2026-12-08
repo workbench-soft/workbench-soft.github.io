@@ -8,7 +8,7 @@ import { say } from './tool-settings.js';
 import { allowSharedTool, beginSharedEdit } from './shared-access.js';
 import { advancedValue } from './properties.js';
 import { smartReturnSource } from '../engine/smart-object-selection.js';
-import { sourceForObject } from '../../../public/paint/modules/smart-object-layers.js';
+import { sourceForObject } from '../engine/smart-object-layers.js';
 import { beginPointerTransform } from '../engine/transform-pointer-start.js';
 
 export function smartMoveSource() {
