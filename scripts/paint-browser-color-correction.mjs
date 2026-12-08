@@ -49,7 +49,6 @@ export async function verifyColorCorrection(browser, url, axe) {
     const dialog = page.getByRole('dialog', { name: 'Color correction' });
     const exposure = dialog.getByRole('spinbutton', { name: 'Exposure (EV) — Value', exact: true });
     await verifyAutoProposal(page, dialog, exposure);
-    await dialog.locator('summary').filter({ hasText: 'Last Auto changes' }).click();
     assert.ok(
       await dialog
         .getByText(/Before: 0 · After:.*\(\+/)

@@ -14,7 +14,6 @@ export function useColorCorrectionPanel(session: ColorCorrectionPanelSession) {
   const [source] = useState(() => snapshotCorrectionPreview(session.preview));
   const [settings, setSettings] = useState(baseline);
   const initialEnabled = session.enabled ?? true;
-  const [enabled, setEnabledState] = useState(initialEnabled);
   const [comparison, setComparison] = useState({ settings: baseline, enabled: initialEnabled });
   const [locked, setLocked] = useState<ReadonlySet<CorrectionKey>>(() => new Set());
   const [auto, setAuto] = useState<{ changes: DetailedCorrectionChange[]; reasons: AutoReason[] } | null>(null);
@@ -27,23 +26,20 @@ export function useColorCorrectionPanel(session: ColorCorrectionPanelSession) {
   }
   function runAuto() {
     if (job.cancel()) return;
-    job.run({ source, settings, locked: [...locked] }, (result) => {
-      setComparison({ settings, enabled });
+    const activeSettings = settings.strength === 0 ? { ...settings, strength: 100 } : settings;
+    job.run({ source, settings: activeSettings, locked: [...locked] }, (result) => {
+      setComparison({ settings, enabled: true });
       setSettings(result.proposed);
-      setEnabledState(true);
-      setAuto({ changes: result.changes, reasons: result.reasons });
+      setAuto({ changes: detailedCorrectionChanges(settings, result.proposed), reasons: result.reasons });
     });
   }
   return {
     source,
     settings,
-    enabled,
-    setEnabled(value: boolean) {
-      job.cancel();
-      setEnabledState(value);
-    },
+    enabled: true,
     comparison,
-    dirty: changes.length > 0 || enabled !== initialEnabled || session.forceDirty,
+    dirty: changes.length > 0 || session.forceDirty,
+    canApply: changes.length > 0 || session.forceDirty || !initialEnabled,
     changes,
     locked,
     auto,
@@ -55,9 +51,8 @@ export function useColorCorrectionPanel(session: ColorCorrectionPanelSession) {
     runAuto,
     reset() {
       job.clear();
-      setComparison({ settings, enabled });
+      setComparison({ settings, enabled: true });
       setSettings(defaultAdvancedCorrection());
-      setEnabledState(true);
       setAuto(null);
     },
     setLock(key: CorrectionKey, value: boolean) {

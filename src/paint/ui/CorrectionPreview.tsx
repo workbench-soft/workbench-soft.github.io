@@ -18,7 +18,9 @@ export function CorrectionPreview({
   comparison: { settings: AdvancedCorrectionSettings; enabled: boolean };
   copy: CorrectionCopy;
 }) {
-  const [split, setSplit] = useState(0);
+  const [splitState, setSplitState] = useState({ comparison, value: 0 });
+  const split = splitState.comparison === comparison ? splitState.value : 0;
+  const setSplit = (value: number) => setSplitState({ comparison, value });
   const [error, setError] = useState(false);
   const canvas = useRef<HTMLCanvasElement>(null);
   const frames = useCorrectionPreview(source, comparison, { settings, enabled });

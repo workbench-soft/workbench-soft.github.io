@@ -14,7 +14,12 @@ and a graph; levels, eight HSL bands and four grading zones expose numeric
 equivalents. Auto uses the actual captured original preview, changes ordinary
 settings, preserves locked basic values and advanced manual adjustments, and
 shows exact signed before/after differences independently of later manual
-changes. Auto analysis runs in a disposable worker, with explicit cancel and
+changes. Auto is above the preview and manual tools, opens its result summary,
+and returns the comparison to After on completion. Explicit Auto at strength
+zero restores 100% strength and reports that change; nonzero strength is preserved.
+The draft is always active without an Enable correction checkbox. Previously
+disabled records are previewed enabled but remain unchanged until Apply;
+Before, strength zero, Remove and Cancel remain available. Auto analysis runs in a disposable worker, with explicit cancel and
 progress feedback; manual edits, locks, reset and close invalidate pending
 results. The same bounded CPU analysis runs only as a queued fallback when
 worker loading, execution or the five-second watchdog fails. The fallback
