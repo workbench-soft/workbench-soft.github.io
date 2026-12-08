@@ -70,19 +70,25 @@ export function createV3CoordinatorActive(context: ActiveV3Context) {
           documentVersion: undefined,
           epoch: undefined,
           canReconnect: false,
+          canCheckpoint: false,
+          canReplaceGeneration: false,
+          canReadGenerations: false,
         };
       const status = active.transport?.status();
+      const role = active.session?.role() ?? 'viewer';
+      const readable = context.settings.enableGenerations === true && status?.phase === 'ready';
+      const writable = !!status && readable && !status.busy && !status.pending && role !== 'viewer';
       return {
         mode: 'shared',
-        role: active.session?.role() ?? 'viewer',
+        role,
         projectName: active.record.name,
         documentVersion: 3,
         epoch: active.record.epoch,
         error: status?.error ?? null,
         canReconnect: status?.phase === 'offline',
-        canCheckpoint: false,
-        canReplaceGeneration: false,
-        canReadGenerations: false,
+        canCheckpoint: writable && role === 'owner',
+        canReplaceGeneration: writable,
+        canReadGenerations: readable,
       };
     },
     dispose: () => active?.leave(),
