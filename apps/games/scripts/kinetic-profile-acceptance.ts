@@ -8,6 +8,7 @@ import {
   createProfile,
   createWorkshop,
   credits,
+  expectRevoked,
   issueTransfer,
   json,
   link,
@@ -35,12 +36,6 @@ async function waitForLink(workshop: Workshop, profile: Profile, settle: boolean
     await delay(4000);
   } while (Date.now() < deadline);
   throw Error('Workshop link or cleanup did not settle before deadline');
-}
-
-async function expectRevoked(profile: Profile, secondDevice: string, transfer: string) {
-  status(await profilePost('read', undefined, profile.credential), 403, 'Original device revoked');
-  status(await profilePost('read', undefined, secondDevice), 403, 'Second device revoked');
-  status(await profilePost('redeem', { code: transfer }), 403, 'Outstanding transfer revoked');
 }
 
 const original = await createProfile();
