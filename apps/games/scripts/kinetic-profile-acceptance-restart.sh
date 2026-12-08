@@ -5,6 +5,7 @@ set -euo pipefail
 state="$(mktemp -d "${RUNNER_TEMP:?}/kinetic-restart.XXXXXX")"
 fixture="$(printf '%064d' 0)"
 worker=""
+client=""
 outage_config=""
 stop_worker() {
   if [ -n "$worker" ]; then
@@ -15,6 +16,10 @@ stop_worker() {
 }
 cleanup() {
   stop_worker
+  if [ -n "$client" ]; then
+    kill "$client" 2>/dev/null || true
+    wait "$client" 2>/dev/null || true
+  fi
   rm -rf "$state"
   if [ -n "$outage_config" ]; then rm -f "$outage_config"; fi
 }
@@ -66,3 +71,26 @@ run_case() {
 
 run_case settled wrangler.jsonc
 run_case outage "$outage_config"
+
+# Keep the client connected until SIGKILL interrupts the actual running world.
+run_active_case() {
+  local directory="$state/active"
+  mkdir "$directory"
+  start_worker wrangler.jsonc "$directory"
+  timeout 50s mise x -- node scripts/kinetic-profile-acceptance-active-restart.ts prepare "$directory/fixture.json" &
+  client=$!
+  for attempt in $(seq 1 30); do
+    if [ -f "$directory/fixture.json" ]; then break; fi
+    kill -0 "$client"
+    sleep 1
+  done
+  test -f "$directory/fixture.json"
+  stop_worker
+  wait "$client"
+  client=""
+  start_worker wrangler.jsonc "$directory"
+  mise x -- node scripts/kinetic-profile-acceptance-active-restart.ts recover "$directory/fixture.json"
+  stop_worker
+  assert_stopped
+}
+run_active_case
