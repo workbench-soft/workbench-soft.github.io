@@ -39,8 +39,19 @@ describe('Verified private mission library UI', () => {
     select.value = second.revisionId;
     select.dispatchEvent(new Event('change', { bubbles: true }));
     await vi.waitFor(() => expect(document.querySelector('h4')?.textContent).toBe('Launch'));
-    document.querySelectorAll('summary')[1]?.click();
+    const disclosure = button('Manage mission sharing')!;
+    const controls = document.getElementById(disclosure.getAttribute('aria-controls')!)!;
+    expect(disclosure.getAttribute('aria-expanded')).toBe('false');
+    expect(controls.hidden).toBe(true);
+    disclosure.click();
+    await vi.waitFor(() => expect(disclosure.getAttribute('aria-expanded')).toBe('true'));
+    expect(controls.hidden).toBe(false);
     await expect(document.body).toBeAccessible();
+    disclosure.click();
+    await vi.waitFor(() => expect(controls.hidden).toBe(true));
+    disclosure.click();
+    await vi.waitFor(() => expect(controls.hidden).toBe(false));
+    expect(shareClient.issue).not.toHaveBeenCalled();
     button('Generate or replace player link')?.click();
     await vi.waitFor(() =>
       expect(shareClient.issue).toHaveBeenCalledWith(profileId, second.revisionId, expect.any(AbortSignal)),
