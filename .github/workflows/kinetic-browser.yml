@@ -13,6 +13,7 @@ on:
       - 'apps/games/package.json'
       - 'apps/games/pnpm-lock.yaml'
       - '.github/workflows/kinetic-browser.yml'
+      - '.github/actions/kinetic-browser-evidence/**'
   push:
     branches: [main]
     paths:
@@ -27,6 +28,7 @@ on:
       - 'apps/games/package.json'
       - 'apps/games/pnpm-lock.yaml'
       - '.github/workflows/kinetic-browser.yml'
+      - '.github/actions/kinetic-browser-evidence/**'
   workflow_dispatch:
 permissions: { contents: read }
 concurrency:
@@ -64,63 +66,6 @@ jobs:
           curl --fail --retry 30 --retry-connrefused --retry-delay 1 http://127.0.0.1:8787/games/kinetic/ > /dev/null
           mise x -- node scripts/kinetic-production-smoke.ts
           mise x -- pnpm test:kinetic-browser
-      - name: Upload campaign screenshots
+      - name: Preserve browser acceptance evidence
         if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: kinetic-campaign-screenshots
-          path: ${{ runner.temp }}/kinetic-browser-screenshots/kinetic-campaign-*.png
-          if-no-files-found: ignore
-          retention-days: 14
-      - name: Preserve Generator V2 browser view
-        if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
-        with:
-          name: kinetic-v2-browser
-          path: ${{ runner.temp }}/kinetic-browser-screenshots/kinetic-v2.png
-          if-no-files-found: ignore
-          retention-days: 14
-      - name: Preserve W04 visual acceptance evidence
-        if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        with:
-          name: kinetic-w04-browser
-          path: ${{ runner.temp }}/kinetic-browser-screenshots/w04-*.png
-          if-no-files-found: ignore
-          retention-days: 7
-      - name: Preserve W07 editor acceptance evidence
-        if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        with:
-          name: kinetic-w07-browser
-          path: |
-            ${{ runner.temp }}/kinetic-browser-screenshots/w07-*.png
-            ${{ runner.temp }}/kinetic-browser-screenshots/w07-fragment-*.kinetic.json
-            ${{ runner.temp }}/kinetic-browser-screenshots/w07-port-profile.json
-            ${{ runner.temp }}/kinetic-browser-screenshots/w07-trace-*.json
-          if-no-files-found: ignore
-          retention-days: 14
-      - name: Preserve W03 clutch acceptance evidence
-        if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        with:
-          name: kinetic-w03-browser
-          path: ${{ runner.temp }}/kinetic-browser-screenshots/w03-*.png
-          if-no-files-found: ignore
-          retention-days: 14
-      - name: Preserve W08 audio acceptance evidence
-        if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        with:
-          name: kinetic-w08-audio
-          path: ${{ runner.temp }}/kinetic-browser-screenshots/kinetic-audio-*.png
-          if-no-files-found: error
-          retention-days: 14
-      - name: Preserve W11 tutorial acceptance evidence
-        if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        with:
-          name: kinetic-w11-tutorial
-          path: ${{ runner.temp }}/kinetic-browser-screenshots/w11-tutorial-*.png
-          if-no-files-found: error
-          retention-days: 14
+        uses: ./.github/actions/kinetic-browser-evidence
