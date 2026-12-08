@@ -1878,7 +1878,7 @@ See [the custom missions guide](../../apps/games/docs/kinetic-custom-missions.md
 
 ## 2026-12-08 — W12 private publication and guarded activation
 
-**Status: PARTIAL — isolated private publication and sharing verified; production publication disabled.**
+**Status: PARTIAL — private browser publication and sharing verified on production; community disabled.**
 [#1378](https://github.com/workbench-soft/workbench-soft.github.io/pull/1378),
 [#1380](https://github.com/workbench-soft/workbench-soft.github.io/pull/1380) and
 [#1382](https://github.com/workbench-soft/workbench-soft.github.io/pull/1382)
@@ -1907,9 +1907,31 @@ The separate acceptance formatter and site-lint failed on a single formatting
 line in the lifecycle test; the exact formatter correction is included in the
 follow-up. The deploy was skipped and must not be reported as successful.
 
-Remaining: confirm the corrected cumulative release while both publication
-flags are disabled; then verify the separately gated private activation and
-live disposable lifecycle. Community moderation, alternative-search acceptance,
-physical-device and manual accessibility checks, native identity and other
-parent W12/W14 requirements are not established by this evidence. Keep #390
-open. See [the custom missions guide](../../apps/games/docs/kinetic-custom-missions.md).
+The formatter correction #1389 passed isolated acceptance 48009424042.
+The [guarded disabled release 48009743723](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48009743723)
+on `9a4edd7740f6ee8249c3ce3c4fc7d1252175dd4e` passed deployment, binding
+verification and exact-source live transport; both publication flags were off.
+
+[#1392](https://github.com/workbench-soft/workbench-soft.github.io/pull/1392)
+then enabled private publication only, requiring exact-source isolated
+acceptance and a bounded live disposable lifecycle while activation was pending.
+[Acceptance 48010681408](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48010681408)
+and [Games 48010681491](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48010681491)
+both passed on `d332ab5d42b780a56de9818e4ff40a7669207803`. Acceptance passed
+122 tests in 48 files, formatting, lint, strict types, build, real HTTP and
+mobile Chromium roles, solving, remix and revocation. Games passed 3,800
+tests in 742 files, site lint, Edge, build and deployment. The live Worker
+version `6ef814af-7699-4d5f-bedc-fafacf69b992` confirmed exact-source
+acceptance, active profile and admission bindings, private enabled and
+community disabled, then successfully published a synthetic verified mission
+with one disposable profile, checked all three share roles, rotation,
+revocation and deletion, and denied the erased owner's credentials and links.
+Live exact release/pages/assets and 2/4/12-peer recovery passed. Profile
+erasure acceptance and W04 engine checks passed on the same commit; the
+separate browser quality workflow was cancelled, not reported as passed.
+The reviewed pending marker can now be cleared without disabling publication.
+
+Remaining: community moderation and operational rollout, alternative-search
+acceptance, physical-device and manual accessibility checks, native identity
+and other parent W12/W14 requirements are not established by this evidence.
+Keep #390 open. See [the custom missions guide](../../apps/games/docs/kinetic-custom-missions.md).

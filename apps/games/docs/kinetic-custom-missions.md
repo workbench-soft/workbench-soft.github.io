@@ -916,3 +916,22 @@ previous deploy already enabled the flag. The acceptance workflow covers Games
 changes so a superseding commit can satisfy the same exact-source gate. Clear
 the marker only after recorded successful live activation evidence; routine
 verified deployments do not create synthetic profiles. Community remains off.
+
+### Verified private publication rollout
+
+On `d332ab5d42b780a56de9818e4ff40a7669207803`,
+[private acceptance 48010681408](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48010681408)
+passed formatting, lint, strict types, 122 focused tests in 48 files, build,
+HTTP and mobile browser acceptance, and the disposable profile lifecycle.
+[Games 48010681491](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48010681491)
+passed all 3,800 tests in 742 files, site lint, Edge checks, build and deploy.
+Its serialized deployment confirmed the exact-source acceptance gate and
+Worker version `6ef814af-7699-4d5f-bedc-fafacf69b992` with private publication
+and profiles enabled and community disabled. One newly issued disposable
+profile published a verified private revision, read all three share roles,
+rotated and revoked links, then erased the profile; all issued links were
+subsequently denied. Exact canonical pages, assets and live 2/4/12-peer
+transport also passed. The pending marker is now cleared; routine deployments
+retain the enabled private service without creating a synthetic profile.
+Community remains disabled. This is scoped web publication evidence, not
+verification of all W12 requirements or native publication support.
