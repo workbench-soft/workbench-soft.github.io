@@ -34,8 +34,9 @@ it('restores verified historical pixels and recipes through a lost receipt and a
       expectedRevision: 4,
       retainPrevious: true,
     });
-    expect(() => admitV3Checkpoint({ ...pending.draft, retained: { ...pending.draft.retained, epoch: 2 } }, identity))
-      .toThrow();
+    expect(() =>
+      admitV3Checkpoint({ ...pending.draft, retained: { ...pending.draft.retained, epoch: 2 } }, identity),
+    ).toThrow();
     expect(await journal.latestCheckpoint()).toEqual(before);
     expect(session.status()).toMatchObject({ phase: 'offline', pending: true, canUndo: false });
     const uploaded = [...f.uploads];
