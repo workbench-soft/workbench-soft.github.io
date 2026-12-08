@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { verifyAssets, verifyRelease } from './kinetic-release-http.ts';
+import { verifyRelease, verifyReleasePages } from './kinetic-release-http.ts';
 import { verifyProfileAvailability } from './kinetic-release-profile.ts';
 import { openPeer, until, type SmokePeer } from './kinetic-release-peer.ts';
 import { multiPeerRecovery } from './kinetic-n05-recovery-smoke.ts';
@@ -14,8 +14,7 @@ assert.ok(
 assert.equal(origin.href, origin.origin + '/');
 const expected = process.env.KINETIC_EXPECTED_COMMIT;
 const release = await verifyRelease(origin, expected);
-await verifyAssets(origin, release);
-await verifyAssets(origin, release, '/games/kinetic-profile/');
+await verifyReleasePages(origin, release);
 const profileAvailability = await verifyProfileAvailability(origin);
 
 const endpoint = new URL('/games/ws/machine/' + crypto.randomUUID().replaceAll('-', '').slice(0, 24), origin);
