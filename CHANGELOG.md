@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Paint: remove the redundant correction enable checkbox, make Auto results
+  visible and return to the corrected preview after analysis, including when
+  Auto starts at zero strength or from Before.
+
 - Kinetic: use identical bounded physics scheduling in shared and local
   practice, preserving the 15 Hz editor refresh and exact timeout parity.
 

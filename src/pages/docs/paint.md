@@ -31,9 +31,12 @@ correction works on the blended visible artwork, including locked visible
 layers, without modifying any source layer. Use Professional auto color correction for an editable
 proposal or adjust exposure, light, color, curves, levels, HSL and grading
 manually. While Auto analyzes, the same button becomes Cancel Auto analysis;
-manual edits also cancel pending automatic changes. Review the changed values and compare Before and After. Apply saves
-an editable recipe; Cancel leaves your artwork unchanged. Add, duplicate,
-reorder, disable or remove adjustments using the adjustment controls. Undo
+manual edits also cancel pending automatic changes. Auto shows its changed values
+and switches the preview to After; if strength was zero, Auto restores 100%.
+The draft is active as soon as you open the panel. Compare Before and After or
+set strength to zero to view the original. Apply saves an editable recipe;
+Cancel leaves your artwork unchanged. Add, duplicate, reorder or remove
+adjustments using the adjustment controls. Undo
 and Redo restore both the artwork and its settings. Save a layered project
 to retain the settings and original pixels. Image export includes the visible
 corrections.

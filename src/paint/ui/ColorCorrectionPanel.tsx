@@ -5,7 +5,7 @@ import { correctionCopy } from './color-correction-copy';
 import type { CorrectionOpenOptions, ColorCorrectionPanelSession } from './color-correction-panel-types';
 import { useColorCorrectionPanel } from './use-color-correction-panel';
 import { useCorrectionSessionActions } from './use-correction-session-actions';
-import { CorrectionPanelControls } from './CorrectionPanelControls';
+import { CorrectionAutoControls, CorrectionPanelControls } from './CorrectionPanelControls';
 import { CorrectionAnalysisColumn } from './CorrectionAnalysisColumn';
 import { CorrectionStackActions } from './CorrectionStackActions';
 import { CorrectionPanelFooter } from './CorrectionPanelFooter';
@@ -70,6 +70,7 @@ export function ColorCorrectionPanel({
             onReorder={(direction) => void actions.reorder(direction)}
           />
           <fieldset disabled={switching || actions.busy} style={{ border: 0, minWidth: 0, padding: 0, margin: 0 }}>
+            <CorrectionAutoControls model={model} copy={copy} />
             <div
               style={{
                 display: 'grid',
@@ -87,7 +88,7 @@ export function ColorCorrectionPanel({
             copy={copy}
             busy={switching || actions.busy}
             autoBusy={model.autoBusy}
-            dirty={model.dirty}
+            dirty={model.canApply}
             reset={model.reset}
             cancel={actions.cancel}
             apply={() => void actions.apply()}

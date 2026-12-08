@@ -6,13 +6,7 @@ const startName = 'Professional auto color correction';
 const cancelName = 'Cancel Auto analysis';
 const cancelled = 'Auto analysis canceled. No automatic changes were applied.';
 
-export async function verifyAutoProposal(page, dialog, exposure) {
-  await observeAutoWorker(page);
-  await dialog.getByRole('button', { name: startName, exact: true }).click();
-  await dialog.locator('summary').filter({ hasText: 'Last Auto changes' }).waitFor();
-  assert.ok(Number(await exposure.inputValue()) > 0);
-  assert.deepEqual(await autoProbe(page), { created: 1, terminated: 1, replies: 1 });
-}
+export { verifyAutoProposal } from './paint-browser-correction-auto-proposal.mjs';
 
 async function verifyCancellation(browser, url, axe) {
   const { page, dialog, audit } = await openCorrectionAnalysisFixture(browser, url, axe);

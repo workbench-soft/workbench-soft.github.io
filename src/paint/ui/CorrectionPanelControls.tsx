@@ -4,23 +4,11 @@ import { CorrectionBasicControls } from './CorrectionBasicControls';
 import { CorrectionAdvancedControls } from './CorrectionAdvancedControls';
 import { CorrectionChanges } from './CorrectionChanges';
 
-export function CorrectionPanelControls({
-  model,
-  copy,
-}: {
-  model: ReturnType<typeof useColorCorrectionPanel>;
-  copy: CorrectionCopy;
-}) {
+type Props = { model: ReturnType<typeof useColorCorrectionPanel>; copy: CorrectionCopy };
+
+export function CorrectionAutoControls({ model, copy }: Props) {
   return (
-    <div style={{ display: 'grid', gap: 10, minWidth: 0, alignContent: 'start' }}>
-      <label style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-        <input
-          type="checkbox"
-          checked={model.enabled}
-          onChange={(event) => model.setEnabled(event.currentTarget.checked)}
-        />
-        {copy.enabled}
-      </label>
+    <div style={{ display: 'grid', gap: 8, marginBlockEnd: 12 }}>
       <button type="button" onClick={model.runAuto} style={{ fontWeight: 600, minHeight: 44 }}>
         {model.autoBusy ? copy.cancelAuto : copy.auto}
       </button>
@@ -32,9 +20,16 @@ export function CorrectionPanelControls({
           <p className="guide">
             {model.auto.reasons.map((reason) => copy[reason === 'exposure' ? 'evReason' : reason]).join(' · ')}
           </p>
-          <CorrectionChanges title={copy.autoChanges} changes={model.auto.changes} copy={copy} />
+          <CorrectionChanges title={copy.autoChanges} changes={model.auto.changes} copy={copy} expanded />
         </div>
       )}
+    </div>
+  );
+}
+
+export function CorrectionPanelControls({ model, copy }: Props) {
+  return (
+    <div style={{ display: 'grid', gap: 10, minWidth: 0, alignContent: 'start' }}>
       <CorrectionChanges title={copy.allChanges} changes={model.changes} copy={copy} />
       <CorrectionBasicControls
         settings={model.settings}

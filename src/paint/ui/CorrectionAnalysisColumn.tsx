@@ -34,7 +34,6 @@ export function CorrectionAnalysisColumn({
         labels={labels}
         apply={(temperature, tint) => {
           model.edit({ ...model.settings, values: { ...model.settings.values, temperature, tint } });
-          model.setEnabled(true);
         }}
       />
       <CorrectionScopes

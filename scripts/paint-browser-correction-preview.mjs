@@ -39,10 +39,11 @@ async function verifyPreviewWorker(browser, url, axe) {
     await waitPixel(page, corrected(1), 80);
     assert.equal((await previewProbe(page)).requests, requests, 'split must not render new pixels');
     await audit('Keyboard split cached preview');
-    await dialog.getByRole('checkbox', { name: 'Enable correction', exact: true }).uncheck();
+    assert.equal(await dialog.getByRole('checkbox', { name: 'Enable correction', exact: true }).count(), 0);
+    await dialog.getByRole('button', { name: 'Before', exact: true }).click();
     await waitPixel(page, original, 80);
     assert.equal((await previewProbe(page)).requests, requests);
-    await audit('Disabled preview');
+    await audit('Original comparison without disabling correction');
     await page.keyboard.press('Escape');
     await dialog.waitFor({ state: 'hidden' });
     assert.equal((await previewProbe(page)).terminated, 1);

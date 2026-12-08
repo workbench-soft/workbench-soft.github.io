@@ -16,13 +16,15 @@ export function CorrectionChanges({
   title,
   changes,
   copy,
+  expanded,
 }: {
   title: string;
   changes: readonly DetailedCorrectionChange[];
   copy: CorrectionCopy;
+  expanded?: boolean;
 }) {
   return (
-    <details>
+    <details open={expanded}>
       <summary>
         {title} ({changes.length})
       </summary>
