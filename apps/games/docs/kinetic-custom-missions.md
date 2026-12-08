@@ -935,3 +935,20 @@ transport also passed. The pending marker is now cleared; routine deployments
 retain the enabled private service without creating a synthetic profile.
 Community remains disabled. This is scoped web publication evidence, not
 verification of all W12 requirements or native publication support.
+
+### Isolated community moderation acceptance
+
+The community acceptance workflow uses fresh local Wrangler storage and four
+synthetic guest profiles. A first local Worker creates the moderator without
+moderation access. It then restarts on the same disposable storage with that
+profile's opaque ID configured as moderator; the credential stays in a
+private temporary fixture. Two distinct authors publish immutable revisions
+and explicitly opt in. The real HTTP route verifies anonymous and cross-owner
+denials, pending privacy, conditional review, approval, public canonical
+payloads, report quarantine, duplicate reports, stale decisions, erased
+reporter denial and preserved categorical review evidence. It also waits for
+alarm-driven removal of an erased author's approved listing, confirms the
+other author's revision remains available and tests owner withdrawal.
+No live community service is enabled or contacted. Retention internals remain
+covered by focused unit tests; browser interaction and operational moderation
+acceptance remain separate before community activation.
