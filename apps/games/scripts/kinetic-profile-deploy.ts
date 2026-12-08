@@ -18,7 +18,7 @@ import {
   publicationDeploymentPlan,
   publicationDeploymentState,
 } from './kinetic-publication-deploy-policy.ts';
-import { verifyPublicationBoundary } from './kinetic-release-publication.ts';
+import { verifyDeployedPublication } from './kinetic-release-publication-activation.ts';
 
 async function settings() {
   const account = process.env.CLOUDFLARE_ACCOUNT_ID;
@@ -71,11 +71,7 @@ async function deploy() {
   const after = profileDeploymentState(deployed);
   if (after !== target) throw Error('Deployed profile flags differ from checked-in configuration');
   if (publicationDeploymentState(deployed) !== publication.target) throw Error('Deployed publication flags differ');
-  await verifyPublicationBoundary(new URL('https://games.workbench-soft.com'), publication.target);
-  console.info(
-    'KINETIC_PUBLICATION_DEPLOYMENT',
-    JSON.stringify({ private: publication.target, community: 'disabled' }),
-  );
+  await verifyDeployedPublication(publication, process.env.GITHUB_SHA);
   console.info(
     'KINETIC_PROFILE_DEPLOYMENT',
     JSON.stringify({

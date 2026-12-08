@@ -33,14 +33,13 @@ describe('Read-only publication release boundary', () => {
   });
 
   it('rejects an enabled community catalog', async () => {
-    vi.stubGlobal(
-      'fetch',
-      vi
-        .fn<typeof fetch>()
-        .mockResolvedValueOnce(response(404))
-        .mockResolvedValueOnce(response(404))
-        .mockResolvedValueOnce(Response.json({ listings: [] }, { headers })),
-    );
-    await expect(verifyPublicationBoundary(origin, 'disabled')).rejects.toThrow('Expected values to be strictly deep-equal');
+    const fetcher = vi
+      .fn<typeof fetch>()
+      .mockResolvedValueOnce(response(404))
+      .mockResolvedValueOnce(response(404))
+      .mockResolvedValueOnce(Response.json({ listings: [] }, { headers }));
+    vi.stubGlobal('fetch', fetcher);
+    const result = verifyPublicationBoundary(origin, 'disabled');
+    await expect(result).rejects.toThrow('Expected values to be strictly deep-equal');
   });
 });
