@@ -69,7 +69,11 @@ export function SharedGenerationRows({ items, version, port, state, busy, act }:
                 <SharedRevokeButton
                   label="Delete server recovery copy"
                   confirm="Permanently delete this server copy"
-                  warning="This permanently deletes this previous version from the service. Export it first. Current artwork and local recovery copies remain available."
+                  warning={
+                    v3
+                      ? 'This permanently deletes the previous server version. Keep it if you may need its artwork. Current artwork and local recovery copies remain available.'
+                      : 'This permanently deletes this previous version from the service. Export it first. Current artwork and local recovery copies remain available.'
+                  }
                   disabled={busy || (v3 && disabled)}
                   run={() =>
                     act(
