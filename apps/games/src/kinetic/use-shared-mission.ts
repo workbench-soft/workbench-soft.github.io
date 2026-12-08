@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'preact/hooks';
+import { useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { customShareCode } from './custom-share-address.ts';
 import { customShareClient, type CustomShareClient } from './custom-share-client.ts';
 
@@ -9,7 +9,8 @@ export function useSharedMission(client?: CustomShareClient) {
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
   const pending = useRef<AbortController | undefined>(undefined);
-  useEffect(() => {
+  // Bind navigation and scrub the initial fragment before the access form is painted.
+  useLayoutEffect(() => {
     const consume = () => {
       if (!location.hash) return;
       const code = customShareCode(location.href, location.origin);

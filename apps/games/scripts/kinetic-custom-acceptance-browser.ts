@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
+import { verifyInvalidLink } from './kinetic-custom-acceptance-invalid-link.ts';
 import { publishInBrowser, revokeInBrowser, shareInBrowser } from './kinetic-custom-acceptance-browser-owner.ts';
 import {
   openSharedInBrowser,
@@ -43,6 +44,7 @@ try {
   await openSharedInBrowser(guestPage, replacement);
   await revokeInBrowser(selected, 'viewer');
   await openSharedInBrowser(guestPage, viewer, 404);
+  await verifyInvalidLink(guestPage);
   assert.ok((await recipient.cookies()).every((cookie) => cookie.name !== 'kinetic_profile_v1'));
   assert.deepEqual(errors, []);
   console.info(
