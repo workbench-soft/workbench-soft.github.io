@@ -16,6 +16,7 @@ const modules = [
   'editor-status',
   'editor-forms',
   'recovery-view',
+  'recovery-store',
   'tool-presentation',
   'modifier-hints',
   'property-presentation',

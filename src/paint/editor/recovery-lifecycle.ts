@@ -15,7 +15,6 @@ import { startRecentProject, revertToOriginal } from '../engine/project-commands
 import { initializeRecovery } from '../engine/recovery-startup.js';
 import { openRecoveryDatabase } from '../../../public/paint/modules/recovery-store.js';
 import { changeRecoveryPreference } from '../engine/recovery-preference.js';
-import type { RecoveryDatabase } from './recovery-types.js';
 export { decodeRecoveryState } from './recovery-decoding.js';
 
 export function startRecent(name: string | null | undefined) {
@@ -38,8 +37,7 @@ export async function initRecovery() {
     preference: () => localStorage.getItem('paint-local-recovery'),
     generation: () => model.documentRevisions.generation,
     setEnabled: (enabled) => recovery.recoveryView.update({ enabled }),
-    // The vendored idb wrapper implements this schema; its legacy JS entry has no declarations.
-    openDatabase: (unavailable) => openRecoveryDatabase(unavailable) as Promise<RecoveryDatabase>,
+    openDatabase: (unavailable) => openRecoveryDatabase(unavailable),
     setDatabase(database) {
       recovery.recoveryDb = database;
     },

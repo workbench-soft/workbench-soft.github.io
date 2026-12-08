@@ -20,6 +20,7 @@ export const documentModules = [
   'recovery-encoder',
   'recovery-pixel-budget',
   'recovery-drafts',
+  'recovery-store',
   'recovery-raster-storage',
   'project-validation',
   'recovery-transaction',
