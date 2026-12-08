@@ -3,6 +3,7 @@ import { updateFeedback } from './feedback-ui.ts';
 import { inspector } from './inspector.ts';
 import { disconnectOutbox } from './outbox-ui.ts';
 import { ReconnectTimer } from './reconnect-timer.ts';
+import { noteRoomFailure } from './room-offline-fallback.ts';
 
 const timers = new WeakMap<EditorState, ReconnectTimer>();
 
@@ -34,6 +35,11 @@ export function reconnect(s: EditorState, connect: () => Promise<void>) {
     s.retry++;
     updateFeedback('status', 'Reconnecting…');
   }
+}
+
+// A room that never loaded hands over to a local workshop instead of retrying forever.
+export function reconnectOrLeave(s: EditorState, connect: () => Promise<void>, offline?: boolean) {
+  if (!noteRoomFailure(s, offline)) reconnect(s, connect);
 }
 
 export function bindReconnectLifecycle(s: EditorState, connect: () => Promise<void>) {
