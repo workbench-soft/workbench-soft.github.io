@@ -35,10 +35,12 @@ import { tutorialSmoke } from './kinetic-tutorial-smoke.ts';
 import { starterSmoke } from './kinetic-starter-smoke.ts';
 import { dismissFirstVisitTutorial } from './kinetic-tutorial-dismiss.ts';
 import { expandInspectorTools } from './kinetic-panel-smoke-support.ts';
+import { inspectorExperienceSmoke } from './kinetic-inspector-experience-smoke.ts';
 
 const origin = process.env.KINETIC_TEST_ORIGIN ?? 'http://127.0.0.1:8787';
 const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] });
 try {
+  await inspectorExperienceSmoke(browser, origin);
   await starterSmoke(browser, origin);
   await tutorialSmoke(browser, origin);
   const desktop = await browser.newContext({ viewport: { width: 1280, height: 800 } });

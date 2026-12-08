@@ -99,3 +99,21 @@ See [W07 U02 library discovery](kinetic-library-discovery.md) for metadata
 provenance, defaults, performance methodology and acceptance requirements.
 See [placement preview](kinetic-placement-preview.md) for placement input,
 confirmation, cancellation and angle behavior.
+
+## Task stock first
+
+The task inventory summary and illustrated part tiles take priority over
+catalogue metadata. The redundant unfiltered result count is announced
+without taking visible space; filtered results and empty-state messages
+remain visible. On narrow panels the preview height is reduced without
+removing the part name, stock count or dimensions.
+
+On portrait phones the task sheet uses more of the available height and
+compact horizontal part cards put the picture beside the name and stock.
+The existing notice and simulation clearance is retained. Closing the sheet
+returns to the mechanism. The focused browser acceptance checks the first
+enabled illustrated tile at both 320 × 640 and 390 × 844 without scrolling.
+
+Single-part missions use a full-width illustrated row. The stock summary
+supplies the placement instruction; secondary catalogue counts appear only
+when filtering. The free-workshop action and editing guard remain available.

@@ -17,6 +17,7 @@ export function guestProfileFixture() {
       create: vi.fn<GuestProfileClient['create']>(),
       redeem: vi.fn<GuestProfileClient['redeem']>(),
       signOut: vi.fn<GuestProfileClient['signOut']>(),
+      erase: vi.fn<GuestProfileClient['erase']>(),
       revokeOthers: vi.fn<GuestProfileClient['revokeOthers']>(),
       transfer: vi.fn<GuestProfileClient['transfer']>(),
       unlink: vi.fn<GuestProfileClient['unlink']>(),

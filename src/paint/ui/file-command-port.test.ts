@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { awaitPaintPort } from '../../../public/paint/modules/paint-port-registry.js';
-import { publishFileCommandPort } from '../../../public/paint/modules/file-command-port.js';
+import { publishFileCommandPort } from '../engine/file-command-port.js';
 
 describe('Paint UI command port', () => {
   it('supports late attachment and publishes only changes in history availability', () => {

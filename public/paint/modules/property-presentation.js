@@ -1,7 +1,7 @@
+// Generated from src/paint/engine/property-presentation.ts. Do not edit directly.
 import { registerPaintPort } from './paint-port-registry.js';
 import { toolNames, toolGuide } from './tool-presentation.js';
 import { modifierHints } from './modifier-hints.js';
-
 export function toolOptionVisibility(tool, selection) {
   const drawing = !selection && !['wand', 'hand', 'smart', 'transform', 'eyedropper'].includes(tool);
   return {
@@ -21,7 +21,6 @@ export function toolOptionVisibility(tool, selection) {
     filledOption: !['rect', 'ellipse'].includes(tool),
   };
 }
-
 export function createPropertyPresentation(render) {
   const listeners = new Set();
   let state = {

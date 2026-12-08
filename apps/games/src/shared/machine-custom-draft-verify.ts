@@ -5,6 +5,7 @@ import { mechanicalRunIssue } from './machine-run-validation.ts';
 import type { Level } from './machine-level-types.ts';
 import type { PrivateMissionDraft } from './machine-custom-draft.ts';
 
+import { customDraftStock } from './machine-custom-stock.ts';
 import { customBuildArea, requireCustomBuildPositions } from './machine-custom-build-area.ts';
 import { CUSTOM_DRAFT_TICK_LIMIT, customTickLimit } from './machine-custom-time.ts';
 export { CUSTOM_DRAFT_TICK_LIMIT };
@@ -32,6 +33,10 @@ export async function verifyCustomDraft(input: PrivateMissionDraft, signal?: Abo
   const draft = structuredClone(input);
   const limit = customTickLimit(draft.maxTicks);
   requireCustomBuildPositions(customBuildArea(draft.buildArea), draft.solution);
+  customDraftStock(draft.solution, draft.level.parts.length, {
+    budget: draft.level.budget,
+    inventory: draft.level.inventory,
+  });
   const initial = { parts: draft.level.parts, links: [] };
   const reference = { parts: [...draft.level.parts, ...draft.solution], links: [] };
   const issue = mechanicalRunIssue(reference, -1);

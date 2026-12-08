@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { verifyAssets, verifyRelease } from './kinetic-release-http.ts';
 import { openPeer, until, type SmokePeer } from './kinetic-release-peer.ts';
 import { multiPeerRecovery } from './kinetic-n05-recovery-smoke.ts';
+import { probeRoomAdmission, probeRoomUpgrade } from './kinetic-release-upgrade.ts';
 
 const origin = new URL(process.env.KINETIC_TEST_ORIGIN ?? 'http://127.0.0.1:8787');
 assert.ok(
@@ -12,7 +13,7 @@ assert.ok(
 assert.equal(origin.href, origin.origin + '/');
 const expected = process.env.KINETIC_EXPECTED_COMMIT;
 const release = await verifyRelease(origin, expected);
-await verifyAssets(origin);
+await verifyAssets(origin, release);
 
 const endpoint = new URL('/games/ws/machine/' + crypto.randomUUID().replaceAll('-', '').slice(0, 24), origin);
 endpoint.protocol = origin.protocol === 'https:' ? 'wss:' : 'ws:';
@@ -22,7 +23,14 @@ const all: SmokePeer[] = [];
 async function join() {
   const peer = openPeer(endpoint);
   all.push(peer);
-  await until([peer], () => !!peer.state, 'initial authoritative snapshot');
+  try {
+    await until([peer], () => !!peer.state, 'initial authoritative snapshot');
+  } catch (error) {
+    peer.socket.close();
+    const [upgrade, admission] = await Promise.all([probeRoomUpgrade(endpoint), probeRoomAdmission(endpoint)]);
+    console.error('KINETIC_UPGRADE_DIAGNOSTIC', JSON.stringify({ upgrade, admission }));
+    throw error;
+  }
   return peer;
 }
 

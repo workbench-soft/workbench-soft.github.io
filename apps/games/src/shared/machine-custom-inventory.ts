@@ -1,4 +1,4 @@
-import { PARTS, type Kind } from './machine.ts';
+import { LIMIT, PARTS, type Kind } from './machine.ts';
 import { isMissionRecord } from './machine-custom-canonical.ts';
 import type { Inventory } from './machine-level-types.ts';
 
@@ -22,6 +22,6 @@ export function decodeCustomInventory(value: unknown, budget: number): Inventory
     inventory[kind as Kind] = count;
     total += count;
   }
-  if (total !== budget) invalid();
+  if (total < budget || total > LIMIT) invalid();
   return inventory;
 }

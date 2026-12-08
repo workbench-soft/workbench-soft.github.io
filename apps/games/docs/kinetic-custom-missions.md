@@ -463,3 +463,192 @@ The unrestricted default is omitted from both draft and player files, so
 legacy revision IDs are unchanged. Restricted areas are included in the
 immutable revision and preserved through private import, recovery and remix.
 Connection budgets and additional objectives remain separate work.
+
+### Independent part stock and placement budget (P04/C04)
+
+The private draft editor can now offer alternative part types and set a
+total number of added parts independently of the available inventory.
+By default the stock and budget still match the captured reference.
+Each available type has a positive whole count, no greater than the
+total placement budget; aggregate stock can exceed the budget but cannot
+exceed the 240-part resource ceiling. Locked parts do not consume the
+placement budget, and locked parts plus that budget cannot exceed the
+workshop limit. Both limits apply to the author reference, player edits,
+file imports and server replay. The add control is unavailable once
+the overall budget is exhausted, even if other types remain. Imported
+drafts and private remixes preserve the selected rules; unchanged default
+rules retain their original canonical shape and revision digest. Connection
+stock and additional objectives remain separate work.
+
+When community gates are disabled, the same-origin catalog availability probe
+returns only a non-cacheable disabled marker, without contacting the catalog.
+The browser hides community controls; all other disabled actions remain closed.
+
+### Workshop profile erasure boundary (internal)
+
+An internal room-only POST can remove every pending or already delivered
+link for a revoked profile, without touching local earned credits, other
+members' links, or workshop history. The room mutation queue serializes
+cleanup with link changes and delayed delivery acknowledgements. A read-only
+profile status check must confirm a durable erasure marker before cleanup;
+missing or active profiles are denied, and transient failures are retryable.
+Repeated successful cleanup makes no further writes. The public Worker does
+not expose this route. Distributed room discovery, migration of historical
+links, and resumable profile-driven orchestration are still required before
+exposing deletion; orchestration must not hold the profile mutation queue
+while waiting for a room. Existing release flags remain disabled.
+
+### Durable workshop discovery for profile erasure
+
+Before a new workshop link is committed, the room's authenticated link
+request records its canonical Durable Object name in the profile's
+serialized mutation queue. The profile stores one durable key per room;
+repeat registrations are idempotent, and public/private room names cannot
+collide. A failed registration denies the link rather than creating an
+untracked association. Registration is conservative: failed links and
+subsequent unlinks can leave a discovery key until profile erasure.
+Revoked profiles cannot register new rooms. This is a forward-only
+discovery boundary, not the deletion feature: historical inactive links
+still need migration and the profile cleanup must consume the registry
+outside the profile mutation queue before exposing public deletion.
+
+### Resumable profile-driven workshop cleanup (internal)
+
+Revocation atomically records the pending workshop cleanup identity.
+The cleanup alarm runs outside the authoritative profile mutation queue,
+so in-flight room authorization cannot deadlock with a profile waiting
+for room cleanup. At most eight registered rooms are processed per batch;
+a discovery key is removed only after that room confirms durable cleanup.
+Unconfirmed rooms are retried, including after object restart. Physical
+profile deletion waits until every registered room has confirmed cleanup.
+The revocation marker remains after all private data is removed.
+This orchestration covers recorded rooms only; legacy inactive links
+still require an inventory/migration before public deletion is enabled.
+
+### Authenticated profile deletion request (gated)
+
+The same-origin POST deletion action requires the active profile cookie,
+an exact expected profile identity and explicit confirmation. It returns
+202 only after durable revocation and retry scheduling succeed, and clears
+the initiating browser's profile cookie. Every device and pending transfer
+is revoked immediately; distributed data cleanup continues by alarm.
+An accepted request is not a claim that physical deletion is complete.
+The active profile response advertises deletion capability only when both
+the profile API and independent PROFILE_ERASURE_ENABLED flags are enabled.
+The new gate defaults to 0 until historical link migration or absence has
+been verified, the user confirmation UI is ready, and release acceptance
+passes. No existing release gate is enabled by this implementation.
+
+The guest profile panel displays a deletion control only when the server
+advertises the capability. It explains irreversible profile removal and
+preservation of shared workshop history, requires a checked confirmation,
+supports cancellation, and announces acceptance without claiming cleanup
+has completed. Keyboard focus enters the confirmation and returns on
+cancellation; after acceptance the profile section remains reachable.
+
+### Production profile inventory (rollout evidence)
+
+The Kinetic profile inventory workflow performs read-only Cloudflare API
+queries on main, using the existing deployment credential only during
+the inventory step. It checks the profile API configuration is disabled,
+identifies the production MachineProfile namespace and walks its object
+inventory. Only aggregate counts appear in logs; no identifiers, binding
+values or credentials are printed. Nonzero stored objects, incomplete
+pagination, ambiguity or API errors fail the audit. The audit makes no
+changes to live storage and does not enable any flag.
+
+A zero count is evidence about existing profile storage, not a standalone
+proof of historical room-link absence. Cross-check the complete version
+and deployment history for the period before room registration, including
+any out-of-band deployments or storage resets. If this cannot be verified,
+migrate existing room associations before enabling deletion. Keep the
+profile and deletion flags disabled until the release gates pass.
+
+### Historical production gate audit
+
+The same inventory workflow now inspects Cloudflare Worker versions and
+deployments back through a baseline before 2026-12-07 00:00 UTC, earlier
+than the first profile API commit. It checks contiguous version numbers,
+each deployed version (including rollbacks and traffic splits), and the
+profile binding configuration. Versions without the profile binding and
+flag predate the feature; versions with either must explicitly disable
+the profile API. A changed latest version or deployment, missing baseline,
+unexpected binding, incomplete history or failed request prevents a pass.
+Storage counts are rechecked after the history audit.
+
+The workflow uses only the documented read-only Worker versions and
+deployments APIs and logs aggregate counts, not version IDs, authors,
+binding values or credentials. Cloudflare version retention and any
+untracked external storage resets limit this evidence; no feature flag
+is changed automatically. Release and acceptance checks still apply.
+
+### Isolated Worker deletion acceptance
+
+The dedicated Kinetic profile erasure acceptance workflow builds and
+starts a local Worker with temporary Durable Object storage and a
+synthetic creation-admission fixture. Only this loopback process has
+profile and deletion flags enabled. The test creates two profiles,
+a second device, a pending transfer and two private workshops.
+Both old workshop links must have acknowledged credit before deletion.
+The test checks consent and origin failures, durable acceptance,
+revocation of both devices and transfer, and then waits for the real
+cleanup alarm. Both workshops must accept a replacement profile without
+an explicit unlink, and the local/shared credit responses must remain
+unchanged. The unrelated profile stays active. Temporary storage is
+discarded; no production user or credential is used.
+
+### Verified profile erasure rollout evidence
+
+The historical audit [47935174846](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47935174846)
+on 2026-12-07 UTC found zero profile objects, including zero stored
+objects, before and after auditing 47 Worker versions and 47 deployments.
+All inspected versions with profile bindings explicitly disabled the API.
+The isolated real-Worker acceptance
+[47935073216](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47935073216)
+on source `f2d3bfa2` passed its build, two settled workshop link removals,
+two device revocations, outstanding transfer rejection and unchanged
+workshop credit responses. This is local acceptance, not live release
+evidence. The dedicated workflow also runs strict Games types, lint and
+focused profile regression tests without cancelling for unrelated pushes.
+Production activation remains gated on cumulative checks and exact-source
+release acceptance; the separate live transport incident is still open.
+
+### Bounded workshop associations (S02)
+
+An ordinary profile can record up to 256 distinct workshop identities.
+The registry checks the existing key first, then performs a bounded prefix
+scan before admitting a new identity. Existing registrations continue
+to work at capacity; a new registration returns HTTP 429 and cannot create
+an untracked room link. No previous association is evicted. Public and
+private room namespaces count separately.
+
+The cap includes conservative reservations made before a failed room write
+and identities that were later unlinked. Keeping those identities until
+erasure avoids losing the ability to clean up after an interrupted link.
+This is a lifetime discovery bound, not a limit of 256 simultaneous rooms.
+The client explains capacity failures without claiming an existing link
+was removed. Cleanup still confirms each stored room, including any older
+registry exceeding the new cap, before physical profile deletion.
+
+### Bounded final profile purge (S02)
+
+Once community and workshop cleanup are confirmed, each erasure alarm
+reads at most 129 profile storage entries and deletes at most 128.
+One extra entry allows for the permanent revocation marker, which is
+never deleted. A durable retry alarm is scheduled before each physical
+deletion. Old unindexed data is removed in successive batches, including
+after interrupted writes or object restarts. All sessions and transfer
+credentials remain revoked throughout; the deletion acknowledgement does
+not promise an immediate physical purge.
+
+### Privacy notice (S02)
+
+The Games privacy policy now distinguishes persistent Kinetic workshops
+from the short-lived party-game rooms. English and Russian sections
+explain local projects, server workshop records, optional guest profiles,
+device transfer, deletion scope, retained shared history, community
+visibility and anonymous safety evidence. The native privacy link is
+available in Help and before guest-profile creation; it opens a separate
+tab without sending the workshop URL as a referrer. Feature-dependent
+behavior is described conditionally. This documents implemented behavior,
+not a legal or store-compliance certification.

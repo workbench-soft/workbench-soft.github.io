@@ -1,8 +1,7 @@
+// Generated from src/paint/engine/advanced-settings-port.ts. Do not edit directly.
 import { registerPaintPort } from './paint-port-registry.js';
 import { advancedFields, initialAdvancedState } from './advanced-field-schema.js';
-
 export const advancedSettingIds = advancedFields.map(({ id }) => id);
-
 export function applyAdvancedField(input, patch) {
   if ('value' in patch) {
     if (input.type === 'checkbox') input.checked = Boolean(patch.value);
@@ -11,13 +10,11 @@ export function applyAdvancedField(input, patch) {
   if ('disabled' in patch) input.disabled = patch.disabled;
   if ('max' in patch && patch.max !== undefined) input.max = patch.max;
 }
-
 export function bindAdvancedSettings(target, commands = {}) {
   const state = initialAdvancedState();
   const listeners = new Set();
   const nativeStops = [];
   let reactOwned = false;
-
   function update(id, patch, fromInput = false) {
     const current = state[id];
     if (!current || Object.keys(patch).every((key) => current[key] === patch[key])) return;
@@ -27,12 +24,10 @@ export function bindAdvancedSettings(target, commands = {}) {
     for (const listener of listeners) listener(id, state[id]);
     if (fromInput) commands[id]?.(state[id].value);
   }
-
   function apply(id, value) {
     if (!Object.hasOwn(state, id) || typeof value !== typeof state[id].value) return;
     update(id, { value }, true);
   }
-
   for (const { id, kind } of advancedFields) {
     const input = target.getElementById(id);
     applyAdvancedField(input, state[id]);
@@ -41,7 +36,6 @@ export function bindAdvancedSettings(target, commands = {}) {
     input.addEventListener(event, onInput);
     nativeStops.push(() => input.removeEventListener(event, onInput));
   }
-
   const port = {
     claimReact() {
       reactOwned = true;

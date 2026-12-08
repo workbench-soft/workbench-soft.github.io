@@ -3,14 +3,24 @@ import { profileCookie, validProfileId } from './machine-profile-credential.ts';
 import { readCustomOwnerBody } from './machine-custom-owner-body.ts';
 import { communityAction, communityEnabled, type CommunityEnv } from './machine-community-path.ts';
 import { authenticateCommunityProfile, forwardCommunity, ownerRevision } from './machine-community-forward.ts';
-import { ownerError } from './machine-custom-owner-path.ts';
+import { CUSTOM_OWNER_HEADERS, ownerError } from './machine-custom-owner-path.ts';
 import { isMissionRecord } from '../src/shared/machine-custom-canonical.ts';
 import { isCustomRevisionId } from '../src/shared/machine-custom-revision-id.ts';
 import { COMMUNITY_REPORT_LIMIT, isReportReason, isReviewState } from '../src/shared/machine-community-rules.ts';
 
 export async function routeCommunity(request: Request, binding: DurableObjectNamespace, env: CommunityEnv) {
   const action = communityAction(new URL(request.url).pathname);
-  if (!communityEnabled(env) || !action) return ownerError(404, 'Not found');
+  if (!action) return ownerError(404, 'Not found');
+  if (!communityEnabled(env)) {
+    if (
+      action === 'list' &&
+      request.method === 'POST' &&
+      membershipOrigin(request) &&
+      request.headers.get('Content-Type')?.split(';')[0].trim().toLowerCase() === 'application/json'
+    )
+      return Response.json({ disabled: true }, { headers: CUSTOM_OWNER_HEADERS });
+    return ownerError(404, 'Not found');
+  }
   if (request.method !== 'POST' || !membershipOrigin(request)) return ownerError(403, 'Forbidden');
   if (request.headers.get('Content-Type')?.split(';')[0].trim().toLowerCase() !== 'application/json')
     return ownerError(415, 'Expected JSON');

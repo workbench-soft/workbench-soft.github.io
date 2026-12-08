@@ -35,6 +35,16 @@ export function createV3CoordinatorPort(
     active.local();
     return ports;
   }
+  async function resume(id: string) {
+    await prepare();
+    try {
+      await active.open(await resumeV3Membership(context, id));
+    } catch (error) {
+      if (!(error instanceof SharedRoomFailure && error.code === 'generation')) throw error;
+      await prepare();
+      await active.open(await resumeV3Membership(context, id));
+    }
+  }
   return {
     getSnapshot: state.getSnapshot,
     subscribe: state.subscribe,
@@ -50,11 +60,7 @@ export function createV3CoordinatorPort(
         await prepare();
         await active.open(await joinV3Membership(context, { invitation, identity, consent: true }));
       }, 'joining'),
-    resume: (id) =>
-      mutate(async () => {
-        await prepare();
-        await active.open(await resumeV3Membership(context, id));
-      }, 'joining'),
+    resume: (id) => mutate(() => resume(id), 'joining'),
     recover: (id) =>
       mutate(async () => {
         await prepare();
@@ -77,9 +83,18 @@ export function createV3CoordinatorPort(
     revokeInvite: (id) => mutate(() => owner.revokeInvite(id)),
     reconnect: () =>
       mutate(async () => {
-        const current = active.get()?.transport;
-        if (!current) throw new SharedRoomFailure('access');
-        await current.connect();
+        const room = active.get();
+        if (!room?.transport) throw new SharedRoomFailure('access');
+        try {
+          if (room.transport.status().error !== 'generation') {
+            await room.transport.connect();
+            return;
+          }
+        } catch (error) {
+          if (!(error instanceof SharedRoomFailure && error.code === 'generation')) throw error;
+        }
+        await room.leave();
+        await resume(room.record.id);
       }),
   };
 }

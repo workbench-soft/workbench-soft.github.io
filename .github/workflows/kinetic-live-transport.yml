@@ -1,0 +1,70 @@
+name: Kinetic live transport diagnostic
+
+# Independent of the deployment and browser workflow cancellation groups.
+# Only this diagnostic's own changes or a deliberate manual run trigger it.
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/kinetic-live-transport.yml'
+      - 'apps/games/scripts/kinetic-live-transport.ts'
+      - 'apps/games/scripts/kinetic-incident-*.ts'
+  workflow_dispatch:
+    inputs:
+      probe_live:
+        description: Create a disposable room only after service quota is available
+        type: boolean
+        default: false
+      incident_at:
+        description: UTC timestamp of a synthetic incident
+        default: '2026-12-07T22:17:08Z'
+      incident_rays:
+        description: One or two comma-separated synthetic probe Ray IDs
+        default: 'a666e60f2c1c4508-ATL,a666e60f1cf1c5a9-EWR'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kinetic-live-transport
+  cancel-in-progress: false
+
+jobs:
+  live:
+    if: github.event_name == 'workflow_dispatch' && inputs.probe_live == true && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    defaults:
+      run:
+        working-directory: apps/games
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
+        with:
+          working_directory: apps/games
+      - name: Observe live release and initial room snapshot
+        run: mise x -- node scripts/kinetic-live-transport.ts
+
+  incident:
+    if: github.ref == 'refs/heads/main' && vars.CLOUDFLARE_ACCOUNT_ID != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    defaults:
+      run:
+        working-directory: apps/games
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
+        with:
+          working-directory: apps/games
+      - name: Classify exceptions from synthetic incident only
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          KINETIC_INCIDENT_AT: ${{ inputs.incident_at || '2026-12-07T22:17:08Z' }}
+          KINETIC_INCIDENT_RAYS: ${{ inputs.incident_rays || 'a666e60f2c1c4508-ATL,a666e60f1cf1c5a9-EWR' }}
+        run: mise x -- node scripts/kinetic-incident-observe.ts

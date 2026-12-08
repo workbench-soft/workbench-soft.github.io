@@ -23,6 +23,9 @@ edit starts expanded; advanced groups start closed. The save state is outside
 the accordions. Multiple sections can be opened at once, and the native
 summary controls work with pointer, touch and keyboard. Tall desktop panels
 keep group headings visible while one or two open groups scroll internally.
+Keyboard focus is kept within the visible portion of both the inspector and
+its internally scrolling sections, including when connection status changes.
+The sticky section heading does not cover the focused control.
 On compact screens both sheets have a Back to mechanism action in their
 header. It returns to the existing canvas without changing the camera or the
 shared design. Use Fit all above the workbench to return to the mechanism, even after opening
@@ -56,6 +59,21 @@ mode the existing 10-unit movement and Shift 1-unit precision remain unchanged.
 Press **V** to return to Select. Canvas shortcuts can be disabled in the
 Shortcuts section.
 
+Single-part nudges stop at the workspace coordinate limits; a further
+outward nudge reports the limit without creating a shared edit or Undo
+entry. Rotation steps outside the supported angle range are refused with
+an explanation. Moving or rotating back into the allowed range still
+works. Nonfinite or zero increments never send a command.
+
+## Dragging a single part
+
+A drag keeps the original authoritative part as its edit precondition.
+Unrelated room snapshots retain the preview. A different selection, changed
+part, replaced mission or non-editable room cancels the drag instead of
+sending an outdated command. Cancellation restores only the latest shared
+position; a deleted part is never recreated. Invalid pointer coordinates
+are ignored, and the final pose is validated before sending.
+
 ## Precise coordinates
 
 In Precision, enter X, Y and rotation with a decimal point or comma (for
@@ -75,6 +93,17 @@ The precise editor uses English or Russian according to the browser language;
 Russian labels, validation, remote-change notices and send outcomes all carry
 `lang="ru"`. The same decimal syntax and authoritative edit checks apply in
 both languages; other locales use English.
+
+## Physical parameter values
+
+Numeric settings in Precision (including motor speed, spring damping and
+adjustable timer ticks) accept a decimal point or comma. The displayed
+range comes from the existing parameter registry. Invalid, nonfinite or
+out-of-range values and fractional integer-only settings are announced
+without sending an edit; focus returns to the field. Equivalent decimal
+representations of the current value do not create a new revision or Undo
+entry, including parameters that still use their catalogue defaults.
+Live switch controls retain their separate run-command checks.
 
 ## Selected-part tools
 
@@ -100,7 +129,64 @@ visible. If a first endpoint was already armed, **Choose destination on
 mechanism** preserves the original source and port. Ready destinations have
 a green check mark. A diamond means an exact port must be selected through
 the compatible destination picker. The native picker remains available for
-keyboard and precise connections. The connection rail's Cancel action
+keyboard and precise connections. After reloading a workshop, Connections
+starts collapsed. Tab to its heading and press Enter (or tap the heading)
+to reveal the controls; the browser acceptance exercises this native
+sequence without setting accordion state or focus programmatically. The connection rail's Cancel action
 returns to ordinary selection. Switching to the mechanism does not submit
 an edit; only choosing a valid destination does, using the existing
 authoritative connection checks.
+
+The quick Connect button also brings offscreen mechanisms into view. It
+preserves the existing camera if all parts and goals are already visible.
+The desktop and touch browser scenarios start with a wide mechanism that
+extends beyond the reset view, then use the expected fitted camera to
+click its source and destination and inspect the green marker pixels.
+
+### Primary editing layout
+
+The selected-part card uses a compact action grid. Move and Rotate come
+before multiselection and physical properties, so frequently used edits
+are not buried under reference information. Position and rotation readouts
+share one compact row where space permits. Copy, Paste, Duplicate and
+Delete remain directly available; their longer explanations are in Action
+details, with current blocking reasons shown without opening it.
+
+### Focused inspector acceptance
+
+The contextual Connections button focuses Connect on mechanism when
+available, leaving the exact port selector immediately below. The panel
+focus helper accounts for sticky group headings rather than scrolling the
+whole document. A short acceptance scenario checks all six desktop group
+headings, independent expansion, first-screen mobile task stock, and a
+real belt connection from the mobile inspector. It runs before the broader
+browser suite and again against the exact W07 production release.
+
+For focused verification, the Kinetic inspector acceptance workflow runs
+on the relevant main changes or manual dispatch, with per-commit
+concurrency. It does not replace the full Games, browser or production
+gates. Its screenshot artifact records the exact checked source.
+
+### Replay launcher language
+
+The Run replays section follows the browser language: English or Russian,
+with English fallback for other languages. The capture and library buttons,
+opening state, and all five capture restrictions use the same language and
+carry language metadata for assistive technology. Capture stays disabled
+when unavailable, while the library remains accessible. The read-only replay
+studio itself and server error messages still need a separate localization pass.
+
+The visual acceptance also checks that the complete short connection
+instruction fits above the transport controls and that Cancel stays on
+one readable line with a native touch target.
+
+The Replay Studio title, capture/import controls, preparation progress and
+known opening errors follow the same English/Russian locale. Unknown server
+errors retain their original text. Playback and saved-replay controls remain
+separate localization slices.
+
+Replay playback now uses the browser language for the timeline, transport,
+speed labels, camera controls and preview instructions. Russian numeric
+readouts use a decimal comma without changing range values, speed values,
+fixed ticks or camera behavior. The part inspector and saved-replay library
+still retain their English labels until their separate localization pass.

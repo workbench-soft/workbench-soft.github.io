@@ -1,6 +1,7 @@
 import { partCount, type SelectionAction, type SelectionActionModel } from '../../kinetic/selection-action-model.ts';
 import type { ClipboardState } from '../../kinetic/clipboard-state.ts';
 import { ClipboardText } from './ClipboardText.tsx';
+import { SelectionActionNotes } from './SelectionActionNotes.tsx';
 
 type Props = {
   model: SelectionActionModel;
@@ -53,18 +54,7 @@ export function SelectionActions({ model, clipboard, onAction, onOpen, onText, o
           Delete
         </button>
       </div>
-      <p id="selection-copy-note">{model.copyNote}</p>
-      <p id="selection-edit-note">
-        {model.editReason || 'Paste adds the copied selection at the visible scene centre.'}
-      </p>
-      <p id="selection-duplicate-note">
-        <span id="group-duplicate-note">
-          {model.duplicateReason || 'Duplicate adds a copy up to 24 px right and down.'}
-        </span>
-      </p>
-      <p id="group-delete-note">
-        {model.deleteReason || 'Delete removes the selected parts and all their connections.'}
-      </p>
+      <SelectionActionNotes model={model} />
       <output id="clipboard-status" aria-live="polite" aria-atomic="true">
         {clipboard.message}
       </output>

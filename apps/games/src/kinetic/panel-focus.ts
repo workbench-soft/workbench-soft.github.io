@@ -3,6 +3,19 @@ import { panelFocusScroll } from './panel-focus-scroll.ts';
 export function revealPanelFocus(target: HTMLElement) {
   const panel = target.closest<HTMLElement>('.panel-body');
   if (!panel || panel === target) return;
+  const group = target.closest<HTMLElement>('.inspector-group');
+  if (group && group !== target && getComputedStyle(group).overflowY === 'auto') {
+    const bounds = group.getBoundingClientRect();
+    const heading = group.querySelector(':scope > summary');
+    const top =
+      heading && !heading.contains(target) ? Math.max(bounds.top, heading.getBoundingClientRect().bottom) : bounds.top;
+    group.scrollTop = panelFocusScroll(
+      target.getBoundingClientRect(),
+      { top, bottom: bounds.bottom },
+      group.scrollTop,
+      group.scrollHeight - group.clientHeight,
+    );
+  }
   const current = panel.scrollTop;
   const next = panelFocusScroll(
     target.getBoundingClientRect(),
@@ -35,6 +48,8 @@ export function bindPanelFocus(root: HTMLElement) {
     target = candidate;
     observer.observe(panel);
     observer.observe(target);
+    const body = candidate.closest('.inspector-group-body');
+    if (body) observer.observe(body);
     for (const section of panel.children) observer.observe(section);
     // Native focus scrolling must finish before we correct the panel clip.
     frame = requestAnimationFrame(() => {

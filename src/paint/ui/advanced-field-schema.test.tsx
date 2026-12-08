@@ -1,6 +1,6 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
-import { advancedFields, initialAdvancedState } from '../../../public/paint/modules/advanced-field-schema.js';
+import { advancedFields, initialAdvancedState } from '../engine/advanced-field-schema.js';
 import { PaintProperties } from './PaintProperties';
 
 describe('Paint advanced field schema', () => {

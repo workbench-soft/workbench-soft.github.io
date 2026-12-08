@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
-import { openPanel, selectPart } from './kinetic-panel-smoke-support.ts';
+import { openPanel, paint, selectPart } from './kinetic-panel-smoke-support.ts';
 import { selectGroup } from './kinetic-group-support.ts';
 import { historyState, historyView, type HistoryWatch } from './kinetic-history-observer.ts';
 import { historyCommit, historyReverse, historyShot, movedDesign } from './kinetic-history-support.ts';
@@ -30,18 +30,27 @@ export async function historyBasicSmoke(a: Page, watches: HistoryWatch[], ids: s
 
   console.log('History: settings undo removes an introduced setting and redo restores its exact value');
   await selectPart(a, ids[0]);
-  await a.locator('#part-setting').fill('2');
+  const field = a.locator('#part-setting');
+  const apply = a.locator('#part-settings-panel form').first().getByRole('button', { name: 'Apply setting' });
+  const commandCount = watches[0].commands.length;
+  const revision = historyState(watches[0]).rev;
+  await field.fill('1,2.3');
+  await apply.click();
+  assert.equal(await field.getAttribute('aria-invalid'), 'true');
+  assert.equal(await field.evaluate((node) => node === document.activeElement), true);
+  await field.fill('3,0');
+  await apply.click();
+  assert.equal(await a.locator('#part-setting-status').textContent(), 'Setting has not changed.');
+  await paint(a);
+  assert.equal(await field.inputValue(), '3');
+  assert.equal(watches[0].commands.length, commandCount, 'Invalid and unchanged settings never send edits');
+  assert.ok(watches.every((watch) => historyState(watch).rev === revision));
+  await field.fill('2,25');
   const setting = {
     ...moved,
-    parts: moved.parts.map((part) => (part.id === ids[0] ? { ...part, driveSpeed: 2 } : part)),
+    parts: moved.parts.map((part) => (part.id === ids[0] ? { ...part, driveSpeed: 2.25 } : part)),
   };
-  await historyCommit(
-    a,
-    watches,
-    () => a.locator('#part-settings-panel form').first().getByRole('button', { name: 'Apply setting' }).click(),
-    setting,
-    'edit',
-  );
+  await historyCommit(a, watches, () => apply.click(), setting, 'edit');
   await historyReverse(a, watches, 'undo', moved);
   await historyReverse(a, watches, 'redo', setting);
   await historyReverse(a, watches, 'undo', moved);

@@ -4,6 +4,7 @@ import { sameSite } from './origin.ts';
 import { routePrivateRoom } from './machine-private-router.ts';
 import { CAMPAIGN_HINT_PATH, campaignHintResponse } from './machine-campaign-hint.ts';
 import { PROFILE_PATH } from './machine-profile-credential.ts';
+import { profileErasureEnabled } from './machine-profile-erasure-http.ts';
 import { disabledProfileResponse, routeProfile } from './machine-profile-router.ts';
 import { customOwnerAction, customOwnerEnabled } from './machine-custom-owner-path.ts';
 import { routeCustomOwner } from './machine-custom-owner-router.ts';
@@ -36,7 +37,12 @@ export default {
     )
       return disabledProfileResponse(request);
     if (url.pathname.startsWith(PROFILE_PATH + '/'))
-      return routeProfile(request, profileEnv.PROFILES, profileEnv.PROFILE_CREATION_ADMISSION_SECRET);
+      return routeProfile(
+        request,
+        profileEnv.PROFILES,
+        profileEnv.PROFILE_CREATION_ADMISSION_SECRET,
+        profileErasureEnabled(profileEnv),
+      );
     // The domain has no other site yet, so its root leads to the games.
     if (url.pathname === '/') return Response.redirect(`${url.origin}${BASE}/`, 302);
 

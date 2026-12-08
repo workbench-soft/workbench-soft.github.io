@@ -1,6 +1,6 @@
 import { registerPaintPort } from '../../../public/paint/modules/paint-port-registry.js';
 import { describe, expect, it, vi } from 'vitest';
-import { normalizeLayerName, requestLayerName } from '../../../public/paint/modules/layer-rename.js';
+import { normalizeLayerName, requestLayerName } from '../engine/layer-rename.js';
 
 describe('Paint layer rename dialog boundary', () => {
   it('normalizes valid names without accepting blank input', () => {
@@ -8,6 +8,12 @@ describe('Paint layer rename dialog boundary', () => {
     expect(normalizeLayerName(null)).toBe('');
     expect(normalizeLayerName('   ')).toBe('');
     expect(normalizeLayerName('a'.repeat(200))).toHaveLength(120);
+  });
+
+  it('preserves native cancellation', () => {
+    const complete = vi.fn();
+    requestLayerName(new EventTarget(), 'Old', complete, () => null);
+    expect(complete).toHaveBeenCalledExactlyOnceWith(null);
   });
 
   it('uses the native fallback only when the React dialog does not claim the request', () => {

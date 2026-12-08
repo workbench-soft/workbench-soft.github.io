@@ -19,7 +19,7 @@ export function ReplaySave({
   }, [document]);
   const named = () => namedReplay(document, name);
   return (
-    <div class="replay-save">
+    <div lang="en" class="replay-save">
       <label htmlFor="replay-name">Replay name</label>
       <input
         id="replay-name"

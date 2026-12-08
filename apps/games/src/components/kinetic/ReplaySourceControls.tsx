@@ -1,14 +1,19 @@
+import { replayStudioCopy } from '../../kinetic/replay-studio-copy.ts';
+
 type Props = {
   reason: string;
   busy: boolean;
+  locale?: string;
   onCapture: () => void;
   onRead: (file: File) => void;
   onCancel: () => void;
 };
 export function ReplaySourceControls(p: Props) {
+  const copy = replayStudioCopy(p.locale);
+  const feedback = p.reason ? copy.reason(p.reason) : { text: copy.captureHelp, lang: copy.lang };
   return (
     <>
-      <div class="replay-buttons">
+      <div class="replay-buttons" lang={copy.lang}>
         <button
           id="replay-capture-current"
           type="button"
@@ -16,10 +21,10 @@ export function ReplaySourceControls(p: Props) {
           aria-describedby="replay-capture-help"
           onClick={p.onCapture}
         >
-          Capture current run
+          {copy.capture}
         </button>
         <label class="replay-import">
-          Import replay
+          {copy.import}
           <input
             id="replay-import"
             type="file"
@@ -34,11 +39,13 @@ export function ReplaySourceControls(p: Props) {
         </label>
         {p.busy && (
           <button id="replay-cancel" type="button" onClick={p.onCancel}>
-            Cancel preparation
+            {copy.cancel}
           </button>
         )}
       </div>
-      <p id="replay-capture-help">{p.reason || 'Capture includes the blueprint and recorded control inputs.'}</p>
+      <p id="replay-capture-help" lang={feedback.lang}>
+        {feedback.text}
+      </p>
     </>
   );
 }

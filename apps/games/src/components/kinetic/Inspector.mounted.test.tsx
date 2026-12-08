@@ -12,6 +12,16 @@ describe('Compact inspector groups', () => {
     expect(groups).toHaveLength(6);
     expect(groups.map((group) => group.open)).toEqual([true, false, false, false, false, false]);
     expect(document.querySelector('#save-status-panel')?.closest('details')).toBeNull();
+    const primaryOrder = [...groups[0].querySelector('.inspector-group-body')!.children].map((node) => node.id);
+    expect(primaryOrder).toEqual([
+      'place-panel',
+      'selection-panel',
+      'move-panel',
+      'edit-panel',
+      'selection-details-panel',
+      'selection-actions-panel',
+      'history-panel',
+    ]);
     const mount = document.querySelector('#connection-panel');
     groups[1].open = true;
     groups[2].open = true;

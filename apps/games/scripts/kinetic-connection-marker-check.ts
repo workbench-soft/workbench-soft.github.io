@@ -1,4 +1,5 @@
 import type { Page } from 'playwright';
+import type { Part } from '../src/shared/machine.ts';
 import { groupPoint } from './kinetic-group-support.ts';
 
 type Point = { x: number; y: number };
@@ -19,7 +20,7 @@ function countMarkerPixels(node: Element, position: Point) {
 }
 
 // Read the public canvas pixels; the test never writes editor or canvas state.
-export async function markerPixels(page: Page, part: Point) {
-  const point = await groupPoint(page, part);
+export async function markerPixels(page: Page, part: Point, fitted?: Part[]) {
+  const point = await groupPoint(page, part, false, fitted);
   return page.locator('#board').evaluate(countMarkerPixels, point);
 }

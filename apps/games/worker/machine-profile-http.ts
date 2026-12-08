@@ -15,6 +15,7 @@ export async function profileResponse(
   action: string,
   sessions: ProfileSessions,
   progress: ProfileProgress,
+  erasureEnabled = false,
 ) {
   if (!validProfileId(profileId) || request.method !== 'POST' || !membershipOrigin(request)) return denied();
   const credential = profileCookie(request);
@@ -34,7 +35,11 @@ export async function profileResponse(
     return signedOut();
   }
   if (credential?.profileId !== profileId || !(await sessions.authenticate(credential.token))) return denied();
-  if (action === 'read') return Response.json({ profileId, credits: await progress.read() }, { headers });
+  if (action === 'read')
+    return Response.json(
+      { profileId, credits: await progress.read(), ...(erasureEnabled ? { deletionEnabled: true } : {}) },
+      { headers },
+    );
   if (action === 'transfer') {
     const transfer = await sessions.transfer(credential.token);
     return transfer

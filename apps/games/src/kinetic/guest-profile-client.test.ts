@@ -22,6 +22,27 @@ describe('Guest profile client', () => {
     await expect(api.read()).rejects.toThrow('Invalid room campaign ledger');
   });
 
+  it('requires a deletion acknowledgement and sends exact profile confirmation', async () => {
+    const request = vi.fn<typeof fetch>();
+    const api = guestProfileClient(request);
+    request.mockResolvedValueOnce(Response.json({ profileId: id, credits, deletionEnabled: true }));
+    expect(await api.read()).toMatchObject({ kind: 'active', profile: { deletionEnabled: true } });
+    await expect(api.erase('invalid')).rejects.toThrow('Invalid profile identity');
+    request.mockResolvedValueOnce(Response.json({ status: 'deletion-requested' }, { status: 202 }));
+    await api.erase(id);
+    expect(request.mock.calls.at(-1)?.[0]).toBe('/games/profile/kinetic/delete');
+    expect(request.mock.calls.at(-1)?.[1]?.body).toBe(JSON.stringify({ expectedProfileId: id, confirm: true }));
+    request.mockResolvedValueOnce(Response.json({ status: 'deleted' }, { status: 200 }));
+    await expect(api.erase(id)).rejects.toThrow('Invalid profile deletion acknowledgement');
+  });
+
+  it('explains exhausted workshop or profile link capacity', async () => {
+    const request = vi.fn<typeof fetch>().mockResolvedValueOnce(new Response(null, { status: 429 }));
+    await expect(guestProfileClient(request).link('b'.repeat(24), id)).rejects.toThrow(
+      'Workshop or profile link limit reached. Existing links remain available.',
+    );
+  });
+
   it('sends transfer secrets only in same-origin POST bodies and rejects mismatched identities', async () => {
     const request = vi.fn<typeof fetch>().mockResolvedValue(Response.json({ profileId: id }));
     const api = guestProfileClient(request);

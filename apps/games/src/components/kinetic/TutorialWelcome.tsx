@@ -6,6 +6,7 @@ import { TutorialPreferences } from './TutorialPreferences.tsx';
 import { TutorialReset } from './TutorialReset.tsx';
 import { TutorialPreview } from './TutorialPreview.tsx';
 import { StarterModes } from './StarterModes.tsx';
+import { KineticPrivacyLink } from './KineticPrivacyLink.tsx';
 import { tutorialGuidanceCopy } from '../../kinetic/tutorial-guidance-copy.ts';
 
 type Props = {
@@ -82,6 +83,7 @@ export function TutorialWelcome({ session, copy, request, onStart, onResume, onW
         </div>
       </details>
       {!session.canLeave && <p>{session.editor.running ? guidance.pauseBeforeLeaving : copy.pending}</p>}
+      <KineticPrivacyLink locale={session.language} />
       <output aria-live="polite">{error || (busy ? copy.starting : '')}</output>
     </dialog>
   );

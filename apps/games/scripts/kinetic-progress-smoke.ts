@@ -1,3 +1,4 @@
+import { openPanel } from './kinetic-panel-smoke-support.ts';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import type { Page } from 'playwright';
@@ -21,6 +22,7 @@ export async function progressBackupSmoke(page: Page) {
     const original = workshop.url();
     const count = await workshop.locator('#count').textContent();
     const panel = workshop.locator('#progress-backups-panel');
+    await openPanel(workshop, 'inspector');
     await panel.locator('summary').click();
     const identity = (await currentMissionProgressIdentity(-2))!;
     const backup = {
@@ -51,6 +53,7 @@ export async function progressBackupSmoke(page: Page) {
     assert.match(await workshop.locator('#campaign-progress').innerText(), /^1 missions/);
     await workshop.reload();
     await ready();
+    await openPanel(workshop, 'inspector');
     await panel.locator('summary').click();
     await upload(JSON.stringify(backup));
     await panel.getByRole('button', { name: 'Confirm progress import', exact: true }).click();

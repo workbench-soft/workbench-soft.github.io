@@ -8,6 +8,10 @@ export async function campaignMapSmoke(dialog: Locator) {
   assert.equal(await progress.getAttribute('max'), '115');
   const all = map.getByRole('button', { name: 'All chapters', exact: true });
   const first = map.getByRole('button', { name: /^01 Gravity School \d+\/\d+ completed$/ });
+  for (const button of await map.locator('.campaign-map-nodes > button[aria-label]').all()) {
+    const visible = (await button.textContent())!.replace(/\s+/g, ' ').trim();
+    assert.equal(await button.getAttribute('aria-label'), `${visible} completed`);
+  }
   await first.focus();
   await first.press('Space');
   assert.equal(await first.getAttribute('aria-pressed'), 'true');

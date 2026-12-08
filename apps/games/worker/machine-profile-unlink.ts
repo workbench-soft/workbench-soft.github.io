@@ -32,7 +32,7 @@ export async function profileUnlinkResponse(
   if (request.method !== 'POST') return denied();
   const member = await privateMember(request, members);
   const credential = profileCookie(request);
-  if (!member || member.role === 'viewer' || !credential || !(await authorize(credential))) return denied();
+  if (!member || member.role === 'viewer' || !credential || (await authorize(credential)) !== true) return denied();
   try {
     const body = await readCustomOwnerBody(request, 1024);
     if (Object.keys(body).length !== 1 || !validProfileId(body.expectedProfileId))

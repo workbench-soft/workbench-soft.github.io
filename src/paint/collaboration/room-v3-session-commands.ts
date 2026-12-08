@@ -47,7 +47,7 @@ export function createV3SessionCommands(
     return true;
   }
   async function writable() {
-    if (await journal.read()) throw new SharedRoomFailure('conflict');
+    if ((await journal.read()) || (await journal.readGeneration())) throw new SharedRoomFailure('conflict');
     const current = (await state.refresh()).state;
     guard(current.epoch, current.revision);
     return current;

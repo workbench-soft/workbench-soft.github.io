@@ -1,55 +1,8 @@
 import { awaitPaintPort } from '../../public/paint/modules/paint-port-registry.js';
 import type { RegisterExportView } from './ui/export-types';
 import { describe, expect, it, vi } from 'vitest';
-import { encodeExport, exportFilename, validExportSize } from '../../public/paint/modules/export-image.js';
-import { createExportController } from '../../public/paint/modules/export-controller.js';
-
-function setup(eventTarget: EventTarget | null = null, native = true) {
-  const fields = new Map();
-  const field = (id: string) => {
-    if (!fields.has(id)) fields.set(id, { value: '', checked: false, focus: vi.fn() });
-    return fields.get(id);
-  };
-  const dialog = Object.assign(field('exportDialog'), {
-    open: false,
-    showModal() {
-      this.open = true;
-    },
-    close() {
-      this.open = false;
-    },
-    setAttribute: vi.fn(),
-    removeAttribute: vi.fn(),
-    querySelectorAll: () => [],
-    addEventListener: vi.fn(),
-  });
-  const callbacks: Array<(blob: Blob | null) => void> = [];
-  const ctx = { drawImage: vi.fn(), fillRect: vi.fn() };
-  const canvas = {
-    width: 0,
-    height: 0,
-    getContext: () => ctx,
-    toBlob: (cb: (blob: Blob | null) => void) => callbacks.push(cb),
-  };
-  const saveBlob = vi.fn();
-  const say = vi.fn();
-  Object.assign(field('exportFormat'), { value: 'image/png' });
-  Object.assign(field('exportName'), { value: 'Artwork.png' });
-  Object.assign(field('exportQuality'), { value: '92' });
-  const api = createExportController({
-    $: (id: string) => (native ? field(id) : null),
-    image: { width: 100, height: 50 },
-    makeCanvas: () => ({ ...canvas }),
-    maxPixels: 8000000,
-    busy: () => false,
-    beforeOpen: () => {},
-    say,
-    saveBlob,
-    eventTarget,
-  });
-  const submit = () => field('exportForm').onsubmit({ preventDefault() {} });
-  return { api, field, callbacks, saveBlob, say, dialog, submit };
-}
+import { encodeExport, exportFilename, validExportSize } from './engine/export-image.js';
+import { setup } from './export-controller-fixture';
 
 describe('Paint image export', () => {
   it('validates dimensions and sanitizes the filename', () => {
@@ -64,7 +17,7 @@ describe('Paint image export', () => {
     const { api, field, callbacks, saveBlob, dialog, submit } = setup();
     api.open();
     const old = submit();
-    field('exportCancel').onclick();
+    field('exportCancel').onclick!();
     expect(api.isBusy()).toBe(false);
     api.open();
     const next = submit();
@@ -93,7 +46,7 @@ describe('Paint image export', () => {
     expect(field('exportCancel').onclick).toBeNull();
     expect(field('exportFormat').onchange).toBeNull();
     expect(field('exportWidth').oninput).toBeNull();
-    expect(dialog.addEventListener.mock.calls[0][2].signal.aborted).toBe(true);
+    expect(dialog.addEventListener.mock.calls[0][2].signal?.aborted).toBe(true);
     api.open();
     expect(show).toHaveBeenCalledOnce();
     expect(dialog.open).toBe(false);
@@ -131,9 +84,9 @@ describe('Paint image export', () => {
     };
     await expect(
       encodeExport(
-        {},
+        {} as HTMLCanvasElement,
         { w: 10, h: 10, mime: 'image/webp', transparent: true, background: '#fff', quality: 1 },
-        () => canvas,
+        () => canvas as unknown as HTMLCanvasElement,
       ),
     ).rejects.toThrow('cannot export');
     expect(canvas.width).toBe(0);

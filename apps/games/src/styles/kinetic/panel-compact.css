@@ -53,6 +53,8 @@
 }
 .studio-layout[data-layout='compact'] #notice {
   bottom: var(--transport-clearance, 72px);
+  width: max-content;
+  max-width: calc(100% - 24px);
   max-height: calc(var(--panel-notice-band) - 8px);
   overscroll-behavior: contain;
   z-index: 6;

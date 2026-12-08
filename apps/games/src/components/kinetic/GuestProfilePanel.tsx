@@ -1,5 +1,6 @@
 import { useState } from 'preact/hooks';
 import { GuestProfileLinkConfirmation } from './GuestProfileLinkConfirmation.tsx';
+import { GuestProfileDelete } from './GuestProfileDelete.tsx';
 import { GuestProfileUnlink } from './GuestProfileUnlink.tsx';
 import { GuestProfileDevices } from './GuestProfileDevices.tsx';
 import { GuestProfileSignIn } from './GuestProfileSignIn.tsx';
@@ -53,6 +54,9 @@ export function GuestProfilePanel({ room, eligible, onProfile, client }: Props) 
               profileId={profile.profileId}
               state={state}
             />
+          )}
+          {profile.deletionEnabled && (
+            <GuestProfileDelete key={profile.profileId} profileId={profile.profileId} state={state} />
           )}
           <GuestProfileDevices
             key={profile.profileId}

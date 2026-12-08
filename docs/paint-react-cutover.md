@@ -20,6 +20,46 @@ Checkpoint: 2026-12-04. Compiled public and local editor migration changes are m
 
 These are PR checks, not a claim that every subsequent main deployment passed. Verify the latest deployed revision separately. Browser quality exercises standalone, compiled public, and compiled local with a denying external-network proxy. It is not physical Windows or live AI inference acceptance.
 
+## Typed React boundary checkpoint (2026-12-08)
+
+The port registry, editor status, editor forms and recovery view now use canonical strict TypeScript with generated JavaScript at the existing standalone paths. React subscriptions, request results, native event ownership and the shared symbol registry retain their behavior. Source/runtime parity and direct cross-bundle tests guard this slice; full hosted and physical-device acceptance remain required. Do not remove the native fallback before P19 passes.
+
+## Typed tool presentation checkpoint (2026-12-08)
+
+Tool guidance, keyboard hints and property-panel snapshots now have canonical strict TypeScript implementations. The React types re-export the engine presentation contract; the generated standalone modules preserve behavior. Isolated strict compilation, exact transpilation parity and 2,000 seeded state transitions passed. The permanent direct-import and runtime parity tests cover this slice. Do not remove native compatibility until P19 is verified.
+
+## Typed controls checkpoint (2026-12-08)
+
+Tool settings and their commands, recent-project rows, and upscale feedback use canonical TypeScript. The React and standalone entrypoints share the same runtime behavior, with declaration bridges and permanent parity coverage. Native fallback remains until P19 is verified.
+
+## Typed AI presentation checkpoint (2026-12-08)
+
+Inpaint form state, upscale settings, model inventory snapshots and bounded result previews now have canonical strict TypeScript implementations and generated standalone modules. The existing DOM element map also exposes a typed lookup contract for native adapters. React and native consumers continue to share state, validation and rendering semantics. Direct behavior and runtime parity regressions cover this slice. The native fallback remains until P19 is verified.
+
+## Typed command publication checkpoint (2026-12-08)
+
+File/history commands and native bindings, layer rows and controls, tool palette and viewport publication now use strict canonical TypeScript and shared React-facing contracts. Generated standalone paths preserve native event ownership, subscription lifecycles, and stable row/thumbnail identities. Direct-import regressions and runtime parity cover the six modules. Native fallback remains until P19 is verified.
+
+## Typed advanced properties checkpoint (2026-12-08)
+
+Advanced field schemas and settings, property buttons and command publication, and native property presentation now use strict canonical TypeScript with shared contracts and generated standalone paths. Existing schema defaults, subscriptions, native-to-React event retirement and modifier hint identity are preserved. Direct regressions and runtime parity cover the five modules. Native fallback remains until P19 is verified.
+
+## Typed AI dialog checkpoint (2026-12-08)
+
+The Inpaint and Upscale dialog ports, floating drag and native Upscale action dispatcher now use strict canonical TypeScript with the existing React contracts. Pending open replay, cancellation, native-to-React ownership and event cleanup are retained, with direct regressions and runtime parity coverage. Native fallback remains until P19 is verified.
+
+## Typed export checkpoint (2026-12-08)
+
+The export controller, native field binding and native export presentation now use canonical TypeScript and shared editor/React export contracts. Native input values are strings, matching HTML input semantics. Typed direct regressions cover size/format fields, pending open replay, cancellation, stale request exclusion and handoff cleanup. Generated runtime parity uses canonical formatting; native fallback remains until P19 is verified.
+
+## Typed native layers checkpoint (2026-12-08)
+
+Layer commands, keyed native rows, thumbnail copying and rename requests now use canonical TypeScript and the existing React-facing layer contracts. Generated standalone paths retain behavior and regression coverage for event ownership, row identity and focus. Native fallback remains until P19 is verified.
+
+## Typed shared raster checkpoint (2026-12-08)
+
+Raster commit publication and copy-on-write raster projection now use canonical strict TypeScript. Sparse region reads, isolated subscriber byte arrays, retained layer metadata, dirty bounds and rejection before publishing remain unchanged. Existing native fallback remains until P19 is verified.
+
 ## Physical Windows acceptance
 
 Use a disposable test image/project; do not clear the browser profile, IndexedDB or existing model cache. On the actual Windows device, start PowerShell in the workspace root. With internet connected, launch the normal Paint shortcut or run:

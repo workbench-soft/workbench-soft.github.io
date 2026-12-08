@@ -1,0 +1,73 @@
+name: Paint full-scope bundle candidate
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'src/paint/**'
+      - 'scripts/paint-*.mjs'
+      - '.github/workflows/paint-full-scope-candidate.yml'
+permissions:
+  contents: read
+concurrency:
+  group: paint-full-scope-candidate-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  regenerate:
+    if: github.event.pull_request.number == 1226 && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'feat/paint-full-scope-session-integration'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78
+      - run: mise x -- pnpm install --frozen-lockfile
+      - name: Regenerate pinned Paint bundles and capture exact public output
+        run: |
+          mise x -- pnpm paint:engine
+          git diff --exit-code -- . ':!public/paint/**'
+          git diff --check
+          test -z "$(git ls-files --others --exclude-standard -- public/paint)"
+          mkdir -p "$RUNNER_TEMP/paint-full-scope"
+          git rev-parse HEAD > "$RUNNER_TEMP/paint-full-scope/source-sha.txt"
+          node --input-type=module <<'JS'
+          import { execFileSync } from 'node:child_process';
+          import { createHash } from 'node:crypto';
+          import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+          import { dirname, join } from 'node:path';
+          const paths = execFileSync('git', ['diff', '--name-only', '-z', '--', 'public/paint/'], { encoding: 'utf8' }).split('\0').filter(Boolean);
+          if (!paths.length || paths.length > 10) throw Error('Unexpected generated file count');
+          const out = join(process.env.RUNNER_TEMP, 'paint-full-scope');
+          const manifest = [];
+          for (const path of paths) {
+            if (!/^public\/paint\/[a-z0-9/-]+\.js$/.test(path)) throw Error(`Unexpected generated path: ${path}`);
+            const bytes = readFileSync(path);
+            const sha256 = createHash('sha256').update(bytes).digest('hex');
+            const blob = execFileSync('git', ['hash-object', path], { encoding: 'utf8' }).trim();
+            manifest.push({ path, bytes: bytes.length, sha256, blob });
+            const target = join(out, path);
+            mkdirSync(dirname(target), { recursive: true });
+            writeFileSync(target, bytes);
+          }
+          writeFileSync(join(out, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
+          if (manifest.reduce((sum, file) => sum + file.bytes, 0) > 2000000) throw Error('Unexpected bundle size');
+          console.log(`PAINT_BUNDLE_MANIFEST ${JSON.stringify(manifest)}`);
+          // The exact generated assets are already public repository files. Emit bounded chunks
+          // for the authorized connector to commit them, with no write token on the build.
+          for (const file of manifest) {
+            const base64 = readFileSync(file.path).toString('base64');
+            const chunks = base64.match(/.{1,4000}/g) ?? [];
+            for (const [index, chunk] of chunks.entries()) console.log(`PAINT_BUNDLE_CHUNK ${file.path} ${index} ${chunks.length} ${chunk}`);
+          }
+          JS
+      - name: Verify bundle parity, dependency boundaries and session lifecycle
+        run: mise x -- pnpm exec vitest run src/paint/engine-bundle.test.ts src/paint/color-correction-renderer-bundle.test.ts src/paint/color-correction-full-scope-session.test.ts
+      - name: Retain generated assets and their provenance
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: paint-full-scope-bundles
+          path: ${{ runner.temp }}/paint-full-scope/
+          if-no-files-found: error
+          retention-days: 7

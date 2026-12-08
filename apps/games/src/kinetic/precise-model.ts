@@ -1,5 +1,6 @@
 import { isPart, MAX_PART_ANGLE, WORLD, type Part } from '../shared/machine.ts';
 import { preciseCopy } from './precise-copy.ts';
+import { decimalNumber } from './decimal-number.ts';
 
 export type PoseValues = [string, string, string];
 export type PoseChanges = [boolean, boolean, boolean];
@@ -13,12 +14,6 @@ export function poseSnapshot(part?: Part): PoseSnapshot {
     key: JSON.stringify([part.id, part.x, part.y, part.a]),
     values: [round(part.x), round(part.y), round((part.a * 180) / Math.PI)],
   };
-}
-
-function decimalNumber(value: string) {
-  const text = value.trim();
-  if (!/^[+-]?(?:\d+(?:[.,]\d*)?|[.,]\d+)(?:e[+-]?\d+)?$/i.test(text)) return NaN;
-  return Number(text.replace(',', '.'));
 }
 
 export function poseFieldError(value: string, index: number, locale = 'en') {

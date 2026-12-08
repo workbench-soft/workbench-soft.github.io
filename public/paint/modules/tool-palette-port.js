@@ -1,11 +1,5 @@
+// Generated from src/paint/engine/tool-palette-port.ts. Do not edit directly.
 import { registerPaintPort } from './paint-port-registry.js';
-
-/**
- * @param {EventTarget} target
- * @param {{activate: (id: string, focusCanvas: boolean) => void, upscale: () => void}} commands
- * @param {string} active
- * @param {() => void} [releaseNative]
- */
 export function publishToolPalette(target, commands, active, releaseNative = () => {}) {
   let state = { active, sampling: false };
   const listeners = new Set();

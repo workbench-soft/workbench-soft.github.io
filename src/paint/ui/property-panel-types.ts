@@ -1,20 +1,6 @@
 import type { ReactNode } from 'react';
 
-export type PropertyPresentationState = {
-  tool: string;
-  name: string;
-  guide: string;
-  hidden: Record<string, boolean>;
-  cloneMessage: string;
-  hints: [string, string, string][];
-  modifiers: Record<string, boolean>;
-  smartProgress: string;
-};
-
-export type PropertyPresentationPort = {
-  getSnapshot: () => PropertyPresentationState;
-  subscribe: (listener: () => void) => () => void;
-};
+export type { PropertyPresentationPort, PropertyPresentationState } from '../engine/property-presentation-types';
 
 export type PropertyPanelControls = {
   hidden: Record<string, boolean>;

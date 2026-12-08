@@ -14,9 +14,11 @@ describe('Community catalog client', () => {
     const summary = communitySummary('a'.repeat(64), revisionId, challenge);
     request.mockResolvedValueOnce(new Response(null, { status: 404 }));
     expect(await client.list(signal)).toBeUndefined();
+    request.mockResolvedValueOnce(Response.json({ disabled: true }));
+    expect(await client.list(signal)).toBeUndefined();
     request.mockResolvedValueOnce(Response.json({ listings: [summary] }));
     expect(await client.list(signal)).toEqual([summary]);
-    expect(request.mock.calls[1][1]).toMatchObject({ credentials: 'omit', cache: 'no-store' });
+    expect(request.mock.calls[2][1]).toMatchObject({ credentials: 'omit', cache: 'no-store' });
     request.mockResolvedValueOnce(Response.json({ listings: [summary, summary] }));
     await expect(client.list(signal)).rejects.toThrow('Invalid community catalog.');
     const revision = { schemaVersion: 1, revisionId, challenge };

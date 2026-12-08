@@ -1,5 +1,5 @@
+// Generated from src/paint/engine/editor-forms.ts. Do not edit directly.
 import { requestPaintView } from './paint-port-registry.js';
-
 export function canvasForm(maxPixels) {
   return {
     title: 'New image',
@@ -24,7 +24,6 @@ export function canvasForm(maxPixels) {
     },
   };
 }
-
 export function textForm(previous) {
   return {
     title: 'Edit text layer',
@@ -56,8 +55,6 @@ export function textForm(previous) {
     },
   };
 }
-
-// Local static launcher still uses the native prompts; the published UI claims this request.
 export function requestEditorForm(target, form, fallback = (label, value) => prompt(label, value)) {
   return new Promise((complete) => {
     if (requestPaintView(target, 'editor-form', { form, complete })) return;

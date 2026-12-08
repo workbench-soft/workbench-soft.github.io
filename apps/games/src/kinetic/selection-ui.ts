@@ -1,5 +1,6 @@
 import { h, render } from 'preact';
 import { SelectionPanel } from '../components/kinetic/SelectionPanel.tsx';
+import { SelectionDetailsPanel } from '../components/kinetic/SelectionDetailsPanel.tsx';
 import { selectionDetails, selectionOptions } from './selection-model.ts';
 import type { EditorState } from './state.ts';
 import { el } from './dom.ts';
@@ -24,18 +25,20 @@ export function updateSelection(s: EditorState, onSelect: (id: string) => void, 
       options,
       selected,
       details,
-      group,
       context,
       onContextAction: (action) => {
         if (context) navigateSelectionContext(s, context, action);
       },
-      ...groupSelectionActions(s, onGroupChange),
       onSelect: (id) => {
         prepareSelectionChange(s, false);
         onSelect(id);
       },
     }),
     el('selection-panel'),
+  );
+  render(
+    h(SelectionDetailsPanel, { details, group, ...groupSelectionActions(s, onGroupChange) }),
+    el('selection-details-panel'),
   );
   rendered.set(s, key);
 }

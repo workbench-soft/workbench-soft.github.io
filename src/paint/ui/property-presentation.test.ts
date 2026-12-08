@@ -1,11 +1,22 @@
 import { awaitPaintPort } from '../../../public/paint/modules/paint-port-registry.js';
 import { describe, expect, it, vi } from 'vitest';
-import {
-  createPropertyPresentation,
-  toolOptionVisibility,
-} from '../../../public/paint/modules/property-presentation.js';
+import { createPropertyPresentation, toolOptionVisibility } from '../engine/property-presentation.js';
+import { modifierHints } from '../engine/modifier-hints.js';
+import { toolNames, toolGuide, toolStatus, canvasLabel } from '../engine/tool-presentation.js';
+import type { PropertyPresentationPort } from '../engine/property-presentation-types.js';
 
 describe('Paint property presentation', () => {
+  it('keeps tool guidance, labels and platform-specific modifier hints consistent', () => {
+    for (const tool of Object.keys(toolNames)) {
+      expect(toolGuide(tool, false, false)).not.toBe('');
+      expect(toolStatus(tool, false, false)).not.toBe('');
+      expect(canvasLabel(tool)).toContain('Image editing area.');
+    }
+    expect(modifierHints('clone', 'Option', '⌘ / Ctrl', false)).toContainEqual(['alt', 'Option + click', 'Set anchor']);
+    expect(modifierHints('rectSelect', 'Alt', 'Ctrl', true)).toContainEqual(['command', 'Ctrl', 'Draw from center']);
+    expect(modifierHints('inpaint', 'Alt', 'Ctrl', false).some(([key]) => key === 'alt')).toBe(false);
+  });
+
   it('preserves tool visibility rules and separates selection from drawing', () => {
     expect(toolOptionVisibility('brush', false)).toMatchObject({
       colorOption: false,
@@ -43,7 +54,7 @@ describe('Paint property presentation', () => {
     expect(view.getSnapshot()).toBe(initial);
     const target = new EventTarget();
     view.publish(target);
-    const receive = vi.fn();
+    const receive = vi.fn<(port: PropertyPresentationPort) => void>();
     awaitPaintPort(target, 'property-presentation', receive);
     const port = receive.mock.calls[0][0];
     const listener = vi.fn();

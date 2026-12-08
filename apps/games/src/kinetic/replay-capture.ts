@@ -3,16 +3,17 @@ import { runClient } from './run-control-state.ts';
 import { inspectionState } from './inspection-state.ts';
 import { captureLocalReplay, hasLocalInspection } from './inspection-local.ts';
 import { inspectionError } from './inspection-parse.ts';
+import { replayCaptureText } from './replay-launcher-copy.ts';
 
 type Pending = { requestId: string; socket: WebSocket; finish: (value?: unknown, error?: Error) => void };
 const pending = new WeakMap<EditorState, Pending>();
 export function replayCaptureReason(s: EditorState) {
   const run = runClient(s);
-  if (!s.connected) return 'Reconnect before capturing a replay.';
-  if (!inspectionState(s).supported) return 'Replay capture is unavailable in this room.';
-  if (s.phase === 'running') return 'Pause the simulation to capture its current run.';
-  if (!run.view?.tick) return 'Run or Step the machine before capturing a replay.';
-  if (!['idle', 'unsupported'].includes(run.status)) return 'Wait for the simulation to finish saving.';
+  if (!s.connected) return replayCaptureText.reconnect;
+  if (!inspectionState(s).supported) return replayCaptureText.unavailable;
+  if (s.phase === 'running') return replayCaptureText.pause;
+  if (!run.view?.tick) return replayCaptureText.run;
+  if (!['idle', 'unsupported'].includes(run.status)) return replayCaptureText.saving;
   return '';
 }
 export function captureReplay(s: EditorState, signal: AbortSignal): Promise<unknown> {
@@ -23,7 +24,7 @@ export function captureReplay(s: EditorState, signal: AbortSignal): Promise<unkn
   const socket = s.socket,
     view = runClient(s).view;
   if (!socket || socket.readyState !== WebSocket.OPEN || !view || !s.revision)
-    return Promise.reject(Error('Reconnect before capturing a replay.'));
+    return Promise.reject(Error(replayCaptureText.reconnect));
   disconnectReplay(s);
   const requestId = crypto.randomUUID();
   return new Promise((resolve, reject) => {

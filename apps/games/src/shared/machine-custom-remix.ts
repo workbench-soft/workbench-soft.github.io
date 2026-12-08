@@ -4,6 +4,7 @@ import { decodePlayerChallenge } from './machine-custom-player-import.ts';
 import { playerDesign } from './machine-custom-player-attempt.ts';
 import { isCustomRevisionId } from './machine-custom-revision-id.ts';
 import type { Part } from './machine.ts';
+import { customStockOverride } from './machine-custom-stock.ts';
 import { CUSTOM_DRAFT_TICK_LIMIT } from './machine-custom-time.ts';
 
 // The source ID comes from the digest-checked editor link response.
@@ -19,8 +20,10 @@ export function remixCustomMission(
   const design = playerDesign(challenge, placed);
   const { level } = challenge;
   const goal = level.goals[0];
+  const stock = customStockOverride(placed, { budget: level.budget, inventory: level.inventory });
   const options = {
     sourceRevisionId,
+    ...(stock ? { stock } : {}),
     ...(challenge.buildArea ? { buildArea: challenge.buildArea } : {}),
     ...(challenge.maxTicks !== CUSTOM_DRAFT_TICK_LIMIT ? { maxTicks: challenge.maxTicks } : {}),
     title: ('Remix: ' + level.title).slice(0, 80),

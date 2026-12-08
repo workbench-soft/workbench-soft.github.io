@@ -32,6 +32,8 @@ export type V3SessionOptions = Omit<RoomHttpOptions, 'signal' | 'documentVersion
   journalName?: string;
   assetDatabase?: string;
   uuid?: () => string;
+  // The experimental checkpoint command is not exposed by the public editor yet.
+  enableCheckpoints?: true;
 };
 export type V3CorrectionInput = {
   epoch: number;

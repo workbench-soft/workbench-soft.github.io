@@ -5,6 +5,7 @@ import { isBlueprint } from './machine-blueprint-schema.ts';
 import { copyPart } from './machine-part-settings.ts';
 import { createCustomDraft, type CustomDraftOptions } from './machine-custom-draft.ts';
 import { isCustomBuildArea } from './machine-custom-build-area.ts';
+import { customDraftStock, customStockOverride } from './machine-custom-stock.ts';
 import { isCustomTickLimit } from './machine-custom-time.ts';
 
 export const PRIVATE_MISSION_BYTES = 256 * 1024;
@@ -47,7 +48,21 @@ export function reopenPrivateMission(value: unknown): PrivateMissionEditor {
     .toSorted((a, b) => Number(a.id.split('-')[1]) - Number(b.id.split('-')[1]));
   if (parts.some((part, i) => part.id !== 'challenge-' + i && part.id !== 'solution-' + i)) invalid();
   const design: Blueprint = { parts, links: [] };
+  const reference = parts.filter((part) => part.id.startsWith('solution-'));
+  let stock;
+  try {
+    stock = customStockOverride(
+      reference,
+      customDraftStock(reference, parts.length - reference.length, {
+        budget: level.budget,
+        inventory: level.inventory,
+      }),
+    );
+  } catch {
+    invalid();
+  }
   const options: CustomDraftOptions = {
+    ...(stock ? { stock } : {}),
     ...(buildArea ? { buildArea } : {}),
     ...(maxTicks !== undefined ? { maxTicks } : {}),
     ...(sourceRevisionId ? { sourceRevisionId } : {}),

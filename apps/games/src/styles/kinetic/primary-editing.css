@@ -1,0 +1,59 @@
+#selection-details-panel {
+  display: contents;
+}
+.selected-part-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+.selected-part-actions button:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+.pose-readout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 62px), 1fr));
+  gap: 4px;
+  margin: 6px 0;
+}
+.pose-readout div {
+  padding: 5px;
+  border: 1px solid #61768a;
+  border-radius: 6px;
+  background: #202e3d;
+  min-width: 0;
+}
+.pose-readout dt {
+  font-size: 11px;
+  color: #b8c9d9;
+}
+.pose-readout dd {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+.selection-action-help summary {
+  min-height: 44px;
+  padding: 12px 0;
+  color: #dbe7f1;
+  cursor: pointer;
+}
+.selection-action-help summary:focus-visible {
+  outline: 2px solid #a9f3ba;
+  outline-offset: -2px;
+}
+.selection-actions .selection-action-reason {
+  color: #ffdc9b;
+}
+@container panel (max-width: 190px) {
+  .selected-part-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (forced-colors: active) {
+  .pose-readout div {
+    border-color: ButtonText;
+  }
+  .selection-action-help summary:focus-visible {
+    outline-color: Highlight;
+  }
+}
