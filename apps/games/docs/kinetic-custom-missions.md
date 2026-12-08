@@ -952,3 +952,16 @@ other author's revision remains available and tests owner withdrawal.
 No live community service is enabled or contacted. Retention internals remain
 covered by focused unit tests; browser interaction and operational moderation
 acceptance remain separate before community activation.
+
+### Mobile browser community acceptance
+
+A second fresh local Worker store runs four isolated 390-by-844 touch
+Chromium contexts: author, moderator, signed-out player and reporter. It
+uses the actual campaign dialog and verified revision form, checks consent
+before public submission, inspects the pending immutable revision, approves
+it, filters the catalog, solves the public challenge locally without a
+profile credential, reports it using a signed-in guest, confirms quarantine,
+reviews the categorical concern and withdraws the approved listing with
+explicit confirmation. Automated WCAG 2.2 AA and overflow checks exercise
+these interactive states; physical-device testing and production operational
+moderator configuration remain separate. No production community flag changes.

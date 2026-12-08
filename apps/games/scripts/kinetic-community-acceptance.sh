@@ -35,4 +35,6 @@ moderator="$(mise x -- node scripts/kinetic-community-acceptance.ts prepare "$st
 stop_worker
 # Restart the real Worker on the same disposable storage with its configured moderator.
 start_worker --var "COMMUNITY_MODERATOR_PROFILE_ID:$moderator"
-mise x -- node scripts/kinetic-community-acceptance.ts run "$state/moderator.json"
+mode="${1:-run}"
+[[ "$mode" == run || "$mode" == browser ]]
+mise x -- node scripts/kinetic-community-acceptance.ts "$mode" "$state/moderator.json"
