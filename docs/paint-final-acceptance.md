@@ -36,7 +36,7 @@ See the [Windows cutover procedure](paint-react-cutover.md) and the
 [collaboration release evidence](paint-collaboration-release.md) for existing evidence and its limits.
 Use the [upscale resource evidence](paint-upscale-resources.md) as a deterministic allocation baseline,
 not as neural quality or physical GPU evidence. The [real neural inference results](paint-upscale-real.md)
-cover six small CPU cases but not physical GPU or general quality. P25 also requires the integrated
+cover six small CPU cases plus actual General v3 8 MP editable and 24 MP export-only inference, but not physical GPU or general quality. P25 also requires the integrated
 color correction workflow, real-image quality, accessibility, collaboration and recovery acceptance.
 
 ## Release, recovery and rollback
