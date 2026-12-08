@@ -71,6 +71,9 @@ export async function checkAffinePixels(page, count) {
     'exact interior/background at affine command ' + count + ': ' + JSON.stringify(result.mismatch),
   );
   assert.ok(result.checked.red > 0 && result.checked.blue > 0 && result.checked.white > 0);
-  assert.deepEqual(result.far, Array.from({ length: 3 }, () => [255, 255, 255, 255]));
+  assert.deepEqual(
+    result.far,
+    Array.from({ length: 3 }, () => [255, 255, 255, 255]),
+  );
   return { digest: result.digest, checked: result.checked };
 }
