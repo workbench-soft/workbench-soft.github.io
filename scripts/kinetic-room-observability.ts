@@ -72,7 +72,8 @@ export function roomTelemetryEvidence(value: unknown, ray: string) {
 
 export async function queryRoomTelemetry(account: string, token: string, ray: string, from: number, to: number) {
   if (!/^[a-f0-9]{32}$/i.test(account) || !token) throw Error('Diagnostic credentials unavailable');
-  const endpoint = 'https://api.cloudflare.com/client/v4/accounts/' + account + '/workers/observability/telemetry/query';
+  const base = 'https://api.cloudflare.com/client/v4/accounts/';
+  const endpoint = base + account + '/workers/observability/telemetry/query';
   const response = await fetch(endpoint, {
     method: 'POST',
     headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
