@@ -686,6 +686,9 @@ protection against all distributed abuse. The durable four-per-source and
 32-global creations per hour remain independent and authoritative. Shared
 networks can share a limit; monitor denials before adjusting ceilings.
 See [Cloudflare rate limiting](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/).
+The isolated acceptance [47980861412](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47980861412)
+on `ef0de551` passed 70 focused tests, strict types, lint, build and real
+local Worker throttling alongside browser deletion and alarm cleanup.
 The production secret, operational privacy review and release activation
 remain gated; this change does not enable any profile or community flag.
 
@@ -701,3 +704,8 @@ A post-deploy metadata check requires the secret and both rate-limit
 bindings before the normal exact-source live transport smoke runs.
 This checks presence and type, not the value of an existing secret.
 Production activation is a separate reviewed flag change.
+
+The English and Russian privacy notices also explain the retained revocation
+marker, loss of access, keyed network pseudonyms, one-hour creation
+reservations and one-minute request-rate windows. This does not assert a
+Cloudflare log-retention duration or certify platform/legal compliance.
