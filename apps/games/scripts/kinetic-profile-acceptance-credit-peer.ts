@@ -10,6 +10,8 @@ type Snapshot = {
   level: number;
   design: Blueprint;
   live: Body[];
+  progress: number[];
+  signals: string[];
   won: boolean;
   roomCompleted: number;
   running: boolean;
