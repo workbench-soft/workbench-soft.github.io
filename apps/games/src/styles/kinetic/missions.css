@@ -4,13 +4,13 @@
   align-items: center;
   gap: 8px;
 }
-.mission label {
+#mission-selector > label {
   color: #a9f3ba;
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 0.14em;
 }
-.mission select {
+#mission-selector > select {
   min-width: 0;
   font: inherit;
   color: #edf1f7;
