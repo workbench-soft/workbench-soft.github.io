@@ -10,9 +10,9 @@ export async function verifyAutoProposal(page, dialog, exposure) {
   await dialog.getByRole('button', { name: 'Before', exact: true }).click();
   const selector = 'canvas[aria-label="Layer preview: Before / After"]';
   await page.waitForFunction((s) => document.querySelector(s)?.getAttribute('aria-busy') === 'false', selector);
-  const original = await page.locator(selector).evaluate((canvas) =>
-    Array.from(canvas.getContext('2d').getImageData(100, 20, 1, 1).data),
-  );
+  const original = await page
+    .locator(selector)
+    .evaluate((canvas) => Array.from(canvas.getContext('2d').getImageData(100, 20, 1, 1).data));
   await dialog.getByRole('button', { name: 'Professional auto color correction', exact: true }).click();
   await dialog.locator('summary').filter({ hasText: 'Last Auto changes' }).waitFor();
   assert.ok(Number(await exposure.inputValue()) > 0);
