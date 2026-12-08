@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
-import { setTimeout as delay } from 'node:timers/promises';
+import { waitForLink } from './kinetic-profile-acceptance-link.ts';
+import { verifyParticipantCredit } from './kinetic-profile-acceptance-credit.ts';
 import { requestDeletionInBrowser } from './kinetic-profile-acceptance-browser.ts';
 import { verifyProfileIngressLimit } from './kinetic-profile-acceptance-ingress.ts';
 import { verifyNativeProfileUnavailable } from './kinetic-profile-acceptance-native.ts';
@@ -16,27 +17,7 @@ import {
   profilePost,
   redeemTransfer,
   status,
-  type Profile,
-  type Workshop,
 } from './kinetic-profile-acceptance-http.ts';
-
-async function waitForLink(workshop: Workshop, profile: Profile, settle: boolean, timeout: number) {
-  const deadline = Date.now() + timeout;
-  do {
-    const response = await link(workshop, profile);
-    if (response.status === 200) {
-      const value = await json(response);
-      assert.equal(value.status, 'linked', 'Workshop link acknowledged');
-      assert.ok(value.profileId === profile.id, 'Linked to the expected profile');
-      if (!settle || value.pending === false) return;
-    } else {
-      status(response, 409, 'Only an outstanding conflicting link can delay relinking');
-    }
-    // Bound concurrent cleanup polling below the real ingress quota.
-    await delay(4000);
-  } while (Date.now() < deadline);
-  throw Error('Workshop link or cleanup did not settle before deadline');
-}
 
 const original = await createProfile();
 const replacement = await createProfile();
@@ -46,12 +27,14 @@ assert.equal((await json(read)).deletionEnabled, true, 'Local-only deletion gate
 const secondDevice = await redeemTransfer(await issueTransfer(original));
 const transfer = await issueTransfer(original);
 const rooms = [await createWorkshop(), await createWorkshop()];
-const before = await Promise.all(rooms.map(credits));
 
 for (const room of rooms) {
   await waitForLink(room, original, true, 20000);
   status(await link(room, replacement), 409, 'Settled old link prevents replacement');
 }
+await verifyParticipantCredit(rooms[0], original, secondDevice, replacement);
+await waitForLink(rooms[0], original, true, 20000);
+const before = await Promise.all(rooms.map(credits));
 const confirmation = { expectedProfileId: original.id, confirm: true };
 status(await profilePost('delete', confirmation), 403, 'Anonymous deletion denied');
 status(
@@ -91,6 +74,7 @@ console.info(
     settledLinksRemoved: true,
     browserConfirmation: true,
     localCreditsRetained: true,
+    crossDeviceCredit: true,
     ingressThrottled: true,
     externalDeletion: true,
     nativeProfileDisabled: true,
