@@ -55,6 +55,10 @@
 
 - **Paint:** ignore stale project loads and automatic recovery after a document replacement; release failed Smart Selection workers immediately when a response cannot be read.
 
+- **Paint color correction:** connect full-size scope readers to the canonical
+  local/shared layer and composition sessions, with transaction retirement
+  and real target tests. Pinned generated bundle delivery remains required.
+
 - **Paint color correction:** prepare the localized, explicit full-resolution
   scope request UI with cancellation and validated results. The generated
   editor port still needs integration; existing sessions retain preview scopes.

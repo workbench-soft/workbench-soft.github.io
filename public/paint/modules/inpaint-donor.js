@@ -1,7 +1,6 @@
 // Generated from src/paint/engine/inpaint-donor.ts. Do not edit directly.
 import { findDonor } from './inpaint-donor-search.js';
 import { seamRadius, matchInpaintSeam } from './inpaint-seam.js';
-
 export function textureRepair(w, h, rgba, coverage, known, values, blend) {
   const bounds = { left: w, top: h, right: -1, bottom: -1 };
   const stride = w + 1;

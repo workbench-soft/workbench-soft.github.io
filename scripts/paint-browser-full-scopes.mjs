@@ -16,8 +16,10 @@ export async function verifyFullScopeTargets(browser) {
     const cases = await page.evaluate(async () => ({
       layer: await window.paintFullScopes.verifyLayerScopeTarget(),
       composition: await window.paintFullScopes.verifyCompositionScopeTarget(),
+      sessions: await window.paintFullScopes.verifyFullScopeSessions(),
     }));
     assert.equal(cases.layer, 5);
+    assert.equal(cases.sessions, 8);
     assert.equal(cases.composition.cases, 9);
     assert.equal(cases.composition.scratchCanvases, 18);
     assert.ok(cases.composition.maxPixels <= 65_536);

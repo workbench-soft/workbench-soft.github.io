@@ -13,9 +13,13 @@ export async function openCompositionSession(
   options?: CorrectionOpenOptions,
 ): Promise<ColorCorrectionPanelSession> {
   const target = await captureCompositionTarget(options);
-  if (target.sharedCorrection)
-    return currentV3Editor().createSharedCompositionSession(target, locale, currentCorrectionRenderer());
   const renderer = currentCorrectionRenderer();
+  if (target.sharedCorrection)
+    return renderer.attachCompositionFullScopeSession(
+      currentV3Editor().createSharedCompositionSession(target, locale, renderer),
+      target,
+      makeCanvas,
+    );
   const before = target.before;
   const session = renderer.createCompositionCorrectionSession(before, {
     assertCurrent: target.assertCurrent,
@@ -33,7 +37,7 @@ export async function openCompositionSession(
       remember(previous);
     },
   });
-  return {
+  const panel: ColorCorrectionPanelSession = {
     target: '',
     targetKind: target.targetKind,
     index: target.index,
@@ -60,4 +64,5 @@ export async function openCompositionSession(
       : {}),
     cancel: session.cancel,
   };
+  return renderer.attachCompositionFullScopeSession(panel, target, makeCanvas);
 }
