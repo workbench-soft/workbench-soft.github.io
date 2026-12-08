@@ -20,7 +20,12 @@ export function SharedGenerationRows({ items, version, port, state, busy, act }:
       {items.map((item) => {
         const selection =
           v3 && version
-            ? { epoch: item.epoch, revision: item.revision, currentEpoch: version.epoch, currentRevision: version.revision }
+            ? {
+                epoch: item.epoch,
+                revision: item.revision,
+                currentEpoch: version.epoch,
+                currentRevision: version.revision,
+              }
             : undefined;
         const disabled = busy || !state.canReplaceGeneration || (v3 && !selection);
         const key = v3 ? [item.epoch, item.revision, version?.epoch, version?.revision].join(':') : item.epoch;
