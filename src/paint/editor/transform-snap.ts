@@ -4,6 +4,7 @@ import type { TransformGesture } from './gesture-types.js';
 import type { Point, Bounds, EditorGesture, DocumentSnapshot } from './types.js';
 import { model } from './state-model.js';
 import { surfaces } from './state-surfaces.js';
+import { shared } from './state-shared.js';
 import { view } from './state-view.js';
 import { advancedValue } from './properties.js';
 import { activeLayer } from './document-state.js';
@@ -15,6 +16,20 @@ import { say } from './tool-settings.js';
 import { snapTargets, snapBounds } from '../../../public/paint/modules/smart-snap.js';
 import { resolveTransformSnap } from '../engine/transform-snap.js';
 import { updateLayerTransform } from '../engine/transform-update.js';
+import { createTransformEditPreparation } from '../engine/transform-edit-preparation.js';
+import { createRasterSurface } from '../engine/raster-surface.js';
+import { documentState } from './document-capture.js';
+import { makeCanvas } from './surfaces.js';
+
+const prepareTransformEdit = createTransformEditPreparation({
+  active: activeLayer,
+  bounds: (canvas) => (surfaces.textBounds.get(canvas) ? null : surfaces.layerBounds.get(canvas)),
+  hasRetainedSource: (canvas) => Boolean(surfaces.rasterTransforms.record(canvas)),
+  snapshot: documentState,
+  copy: prepareEdit,
+  blank: () => createRasterSurface(makeCanvas, surfaces.image.width, surfaces.image.height, true).canvas,
+  replace: (canvas) => replaceActive({ canvas }),
+});
 
 export function getSnapTargets(): SnapTargets {
   const objects: Bounds[] = [];
@@ -58,7 +73,7 @@ export function moveTransform(g: EditorGesture, p: Point, preserve: boolean, byp
     snap: (bounds, bypass) => applyTransformSnap(g, bounds, bypass),
     guides: () => surfaces.alignment.guides(advancedValue('guidesEnabled') ? g.snapGuides : null, view.zoom),
     extract: () => extractSelection(true),
-    prepareEdit,
+    prepareEdit: () => (shared.sharedEditor?.active ? prepareEdit() : prepareTransformEdit(g)),
     rasterTransforms: surfaces.rasterTransforms,
     replaceText: (text) => replaceActive({ canvas: textCanvas(text), text }),
     renderDocument,
