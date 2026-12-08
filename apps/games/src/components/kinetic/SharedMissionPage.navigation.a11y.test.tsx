@@ -73,6 +73,15 @@ describe('Shared mission same-document navigation', () => {
     expect(read).toHaveBeenLastCalledWith(second, expect.any(AbortSignal));
   });
 
+  it('clears an invalid initial link without requesting a mission', async () => {
+    history.replaceState(null, '', '/games/kinetic-shared/#mission=invalid');
+    const read = vi.fn<CustomShareClient['read']>();
+    render(<SharedMissionPage client={fixture(read)} />, document.body);
+    await vi.waitFor(() => expect(document.body.textContent).toContain('Enter a valid mission link or access code.'));
+    expect(location.hash).toBe('');
+    expect(read).not.toHaveBeenCalled();
+  });
+
   it('clears malformed fragments without requesting a mission', async () => {
     history.replaceState(null, '', '/games/kinetic-shared/');
     const read = vi.fn<CustomShareClient['read']>();
