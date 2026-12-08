@@ -7,10 +7,14 @@ import { RoomGenerationChanged } from './room-load-identity';
 import type { StoredRoom } from './room-storage-types';
 
 export function validateRoomGenerations(value: unknown, record: StoredRoom): GenerationList {
+  if (record.documentVersion !== 2) throw new SharedRoomFailure('operation');
+  return validateGenerationList(value, record);
+}
+
+export function validateGenerationList(value: unknown, record: Pick<StoredRoom, 'epoch' | 'revision'>): GenerationList {
   const input = roomObject(value);
   roomKeys(input, ['v', 'epoch', 'revision', 'retained']);
   if (
-    record.documentVersion !== 2 ||
     input.v !== 1 ||
     !Number.isSafeInteger(input.epoch) ||
     (input.epoch as number) < (record.epoch ?? 1) ||
