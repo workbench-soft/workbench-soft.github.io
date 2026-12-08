@@ -53,5 +53,5 @@ export async function groupNoticeSmoke(page: Page, watches: GroupWatch[], ids: s
     assert.deepEqual(latest(watch).design, before.design);
   }
   await groupShot(page, 'notice-keyboard-scroll');
-  await enlargedText.evaluate((node) => node.remove());
+  await enlargedText.evaluate((node) => node.parentNode?.removeChild(node));
 }
