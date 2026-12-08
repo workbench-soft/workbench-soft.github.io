@@ -31,7 +31,8 @@ export async function submitV3Checkpoint(options: {
     info.documentVersion !== 3 ||
     info.room !== identity.room ||
     member.id !== identity.memberId ||
-    member.role !== 'owner'
+    member.role === 'viewer' ||
+    (draft.request.reason === 'checkpoint' && member.role !== 'owner')
   )
     throw new SharedRoomFailure('access');
   if (

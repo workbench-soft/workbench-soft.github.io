@@ -34,10 +34,18 @@ export type V3SessionOptions = Omit<RoomHttpOptions, 'signal' | 'documentVersion
   uuid?: () => string;
   // The experimental checkpoint command is not exposed by the public editor yet.
   enableCheckpoints?: true;
+  enableRestores?: true;
 };
 export type V3CorrectionInput = {
   epoch: number;
   revision: number;
   target: CorrectionTarget;
   correction: LayerColorCorrection | null;
+};
+
+export type V3RestoreInput = {
+  epoch: number;
+  revision: number;
+  currentEpoch: number;
+  currentRevision: number;
 };
