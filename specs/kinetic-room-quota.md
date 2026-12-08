@@ -1,0 +1,72 @@
+# Kinetic room write quota
+
+Keep Kinetic rooms inside the Cloudflare Workers Free plan. A paid plan needs
+the owner's yes.
+
+## 2026-12-08: CI spent the daily Durable Objects write limit
+
+### Problem
+
+- **Symptom** on 2026-12-08 every `POST /games/ws/machine/<id>/membership`
+  and `/credits` returned HTTP 500 (Cloudflare 1101). Telemetry said
+  "Exceeded allowed rows written in Durable Objects free tier."
+- **Limit** the Workers Free plan allows 100,000 SQLite rows written per day
+  for the whole account. It resets at 00:00 UTC.
+
+### Measurement
+
+Rows come from the GraphQL dataset `durableObjectsPeriodicGroups`
+(`sum.rowsWritten` by `namespaceId`, `objectId` and `name`). Owners come from
+Workers telemetry: each room id in `$workers.event.request.url`, grouped by
+`$workers.event.request.cf.asOrganization` and the user agent.
+
+| Day (UTC)  | MachineRoom rows | Other namespaces |
+| ---------- | ---------------- | ---------------- |
+| 2026-12-03 | 61               | ~150             |
+| 2026-12-04 | 105,752          | ~900             |
+| 2026-12-05 | 113,900          | ~110             |
+| 2026-12-06 | 84,290           | ~100             |
+| 2026-12-07 | 100,427          | ~130             |
+| 2026-12-08 | 101,814          | ~100             |
+
+2026-12-07 by source, 794 rooms, each alive under one hour:
+
+| Source                                                                                              | Rooms | Rows   | Share |
+| --------------------------------------------------------------------------------------------------- | ----- | ------ | ----- |
+| GitHub Actions (Microsoft networks, HeadlessChrome)                                                 | 553   | 60,963 | 61%   |
+| Private rooms from `machine-private/create` and `fork`, 99% of those calls from the two CI networks | 161   | 21,990 | 22%   |
+| AWS Ireland, HeadlessChrome 159 (same as CI Playwright)                                             | 72    | 17,335 | 17%   |
+| Real browsers (home and mobile networks)                                                            | 8     | ~140   | 0.1%  |
+
+- **Cause** the 10 `kinetic-*-production.yml` suites ran on every successful
+  Games deployment through `workflow_run`. Main got 215 commits touching
+  `apps/` that day, so each deploy that landed opened dozens of live rooms.
+- **Cost per room** a test room writes 8 rows to join and 80 to 2,217 rows
+  while a run checkpoints every 4 seconds or 240 ticks.
+
+### Change
+
+- **Daily sweep** the 10 production suites lose their `workflow_run`
+  trigger. `kinetic-production-sweep.yml` dispatches them once a day at 21:30
+  UTC against the latest successful Games deployment on main. A late sweep
+  can only spend the last 2.5 hours before the reset.
+- **Per deploy** the deploy job keeps `kinetic-production-smoke.ts`, one
+  room per deploy, as release verification.
+- **Quota class** the room boundary already answers 503 with
+  `x-kinetic-room-failure: quota`. The client now reads it and shows "Room
+  service busy, try after 00:00 UTC." in all 9 languages, in the room and in
+  the local workshop it falls back to.
+
+### Expected effect
+
+- **CI rows** from ~61,000 a day (one suite set per deploy) to one suite set
+  a day.
+- **Check** after the 2026-12-09 00:00 UTC reset, a live room MUST admit a
+  member (`POST /membership` returns 200), and the daily total MUST stay well
+  under 100,000.
+
+### Open
+
+- **AWS Ireland** 17% came from headless Chrome on AWS, not from GitHub's
+  networks. Its runner (a cloud agent session or another runner) is not
+  identified yet.
