@@ -775,7 +775,7 @@ review remain separate work. The public browser deletion page is available
 independently of the installed app. Community and publication flags stay off.
 The Games deploy also requires site lint as well as the Games/Edge checks.
 
-### Browser activation candidate
+### Verified browser activation
 
 The checked-in `kinetic-profile-production.json` requests browser guest
 profiles and erasure together. `wrangler.jsonc` retains disabled local defaults
@@ -783,7 +783,8 @@ so general browser tests and local development never need the production
 admission secret. The guarded deployment validates both files and applies
 only the two reviewed profile flag overrides to Wrangler. `mise run deploy`
 uses the same guarded script; first activation requires the main CI context.
-Do not deploy directly with Wrangler, which would restore local defaults. This is not evidence of activation: Games must pass the
+Do not deploy directly with Wrangler, which would restore local defaults.
+The configuration alone is not evidence of activation: Games must pass the
 cumulative checks and site lint, exact-source isolated acceptance and the
 fresh historical inventory before upload. The live smoke must then verify
 both canonical pages, signed-out availability and revocation of one disposable
@@ -792,3 +793,14 @@ If acceptance or inventory fails, do not bypass the gate. If upload succeeds
 but verification fails, investigate the actual deployed state and preserve
 access to deletion for any profiles already created; do not assume rollback
 or claim a successful release. Record exact run evidence after verification.
+
+On 2026-12-08, [Games deployment 47989652625](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47989652625)
+verified the first enabled web release (`36821dcfc42095e75bcbe0bf7976b8ebe54388c2`),
+following [exact-source acceptance 47989652572](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47989652572).
+Guest profile creation and authenticated deletion are available in the web
+version. The historical inventory found no stored profiles before activation;
+production revocation of two devices and an unused transfer passed. The
+isolated test verified removal of two workshop associations, retained credits,
+real throttling and native isolation. The live deletion resource, canonical
+release and 2/4/12-peer room recovery passed. This is browser rollout evidence,
+not a native app or store compliance claim.
