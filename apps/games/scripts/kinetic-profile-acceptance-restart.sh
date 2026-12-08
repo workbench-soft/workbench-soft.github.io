@@ -77,10 +77,10 @@ run_case lost-ack "$config" KINETIC_TEST_EARNED_CREDIT_ACK_LOST
 make_config machine-profile-acceptance-checkpoint-worker
 # Keep the client connected until SIGKILL interrupts the actual running world.
 run_active_case() {
-  local directory="$state/active"
+  local count="$1" directory="$state/active-$1"
   mkdir "$directory"
   start_worker "$config" "$directory"
-  timeout 50s mise x -- node scripts/kinetic-profile-acceptance-active-restart.ts prepare "$directory/fixture.json" &
+  timeout 50s mise x -- node scripts/kinetic-profile-acceptance-active-restart.ts prepare "$directory/fixture.json" "$count" &
   client=$!
   for attempt in $(seq 1 30); do
     if [ -f "$directory/fixture.json" ]; then break; fi
@@ -97,4 +97,4 @@ run_active_case() {
   stop_worker
   assert_stopped
 }
-run_active_case
+for count in 2 4 12; do run_active_case "$count"; done
