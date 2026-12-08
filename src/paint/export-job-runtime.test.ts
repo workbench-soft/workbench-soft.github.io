@@ -69,11 +69,14 @@ describe('Paint canonical export job', () => {
     expect(await retry).toEqual({ status: 'saved' });
   });
 
-  it.each(['export-job', 'export-image', 'download-blob'])('keeps %s synchronized with its standalone module', (name) => {
-    const source = readFileSync(new URL('./engine/' + name + '.ts', import.meta.url), 'utf8');
-    const runtime = readFileSync(new URL('../../public/paint/modules/' + name + '.js', import.meta.url), 'utf8');
-    const compilerOptions = { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext, removeComments: true };
-    const compile = (input: string) => ts.transpileModule(input, { compilerOptions }).outputText;
-    expect(compile(runtime)).toBe(compile(source));
-  });
+  it.each(['export-job', 'export-image', 'download-blob'])(
+    'keeps %s synchronized with its standalone module',
+    (name) => {
+      const source = readFileSync(new URL('./engine/' + name + '.ts', import.meta.url), 'utf8');
+      const runtime = readFileSync(new URL('../../public/paint/modules/' + name + '.js', import.meta.url), 'utf8');
+      const compilerOptions = { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext, removeComments: true };
+      const compile = (input: string) => ts.transpileModule(input, { compilerOptions }).outputText;
+      expect(compile(runtime)).toBe(compile(source));
+    },
+  );
 });

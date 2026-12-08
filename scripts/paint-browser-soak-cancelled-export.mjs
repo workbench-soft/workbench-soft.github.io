@@ -1,5 +1,4 @@
 import assert from 'node:assert/strict';
-
 export async function verifyCancelledExports(page) {
   const result = await page.evaluate(async () => {
     const { createExportJob } = await import('/paint/modules/export-job.js');
@@ -27,12 +26,15 @@ export async function verifyCancelledExports(page) {
       canvas.toBlob = (callback, ...args) => {
         nativeCalls++;
         peakPending = Math.max(peakPending, ++pending);
-        native((blob) => {
-          void gate.then(() => {
-            pending--;
-            callback(blob);
-          });
-        }, ...args);
+        native(
+          (blob) => {
+            void gate.then(() => {
+              pending--;
+              callback(blob);
+            });
+          },
+          ...args,
+        );
       };
       canvases.push(canvas);
       return canvas;
