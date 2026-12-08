@@ -1,3 +1,4 @@
+// Generated from src/paint/engine/native-recent-panel.ts. Do not edit directly.
 export function bindNativeRecentPanel({ list, more, close, message, runAction, expand, canDismiss }) {
   const events = new AbortController();
   more.onclick = () => {

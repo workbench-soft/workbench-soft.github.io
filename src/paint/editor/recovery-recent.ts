@@ -8,7 +8,7 @@ import { readRecoveryDrafts, deleteRecoveryProject } from '../engine/recovery-dr
 export function initializeRecoveryRecent() {
   recovery.recentPanel = createRecentPanel({
     dialog: $('recoveryPanel'),
-    trigger: $('recentFiles'),
+    trigger: $('recentFiles')!,
     close: $('recentClose'),
     list: $('recentList'),
     more: $('recentMore'),
