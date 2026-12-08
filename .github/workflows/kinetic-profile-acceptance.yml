@@ -10,6 +10,13 @@ on:
       - 'apps/games/worker/machine-community*.ts'
       - 'apps/games/worker/machine-room*.ts'
       - 'apps/games/worker/index.ts'
+      - 'apps/games/src/kinetic/*guest-profile*.ts'
+      - 'apps/games/src/components/kinetic/*GuestProfile*.tsx'
+      - 'apps/games/src/components/kinetic/CampaignBrowser.tsx'
+      - 'apps/games/src/components/kinetic/guest-profile-test-fixture.ts'
+      - 'apps/games/src/styles/kinetic/**'
+      - 'apps/games/scripts/kinetic-smoke-accessibility.ts'
+      - 'apps/games/scripts/kinetic-tutorial-dismiss.ts'
       - 'apps/games/scripts/kinetic-profile-acceptance*.ts'
       - 'apps/games/wrangler.jsonc'
       - '.github/workflows/kinetic-profile-acceptance.yml'
@@ -42,6 +49,7 @@ jobs:
         run: mise x -- pnpm lint && mise x -- pnpm typecheck
       - name: Run profile erasure and accessibility regressions
         run: mise x -- pnpm exec vitest run machine-profile machine-room-profile machine-community-erasure guest-profile GuestProfile kinetic-profile-history kinetic-profile-inventory
+      - run: mise x -- pnpm exec playwright install --with-deps chromium
       - run: mise run build
       - name: Exercise deletion and alarm-driven unlink on disposable storage
         run: |

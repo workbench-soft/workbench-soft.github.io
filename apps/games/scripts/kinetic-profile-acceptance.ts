@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { setTimeout as delay } from 'node:timers/promises';
+import { requestDeletionInBrowser } from './kinetic-profile-acceptance-browser.ts';
 import {
   createProfile,
   createWorkshop,
@@ -69,10 +70,7 @@ status(
   409,
   'Wrong profile denied',
 );
-const deletion = await profilePost('delete', confirmation, original.credential);
-status(deletion, 202, 'Durable revocation accepted');
-assert.equal((await json(deletion)).status, 'deletion-requested');
-assert.ok(deletion.headers.get('Set-Cookie')?.includes('Max-Age=0'), 'Initiator cookie cleared');
+await requestDeletionInBrowser(original);
 await expectRevoked(original, secondDevice, transfer);
 
 // Both old links had fully delivered credit before deletion. A successful
@@ -89,6 +87,7 @@ console.info(
     devicesRevoked: 2,
     transferRevoked: true,
     settledLinksRemoved: true,
+    browserConfirmation: true,
     localCreditsRetained: true,
   }),
 );

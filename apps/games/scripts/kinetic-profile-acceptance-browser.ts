@@ -1,0 +1,78 @@
+import assert from 'node:assert/strict';
+import { chromium } from 'playwright';
+import { accessibilitySmoke } from './kinetic-smoke-accessibility.ts';
+import { dismissFirstVisitTutorial } from './kinetic-tutorial-dismiss.ts';
+import type { Profile } from './kinetic-profile-acceptance-http.ts';
+
+const origin = 'http://127.0.0.1:8787';
+const deletionPath = '/games/profile/kinetic/delete';
+
+export async function requestDeletionInBrowser(profile: Profile) {
+  const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] });
+  try {
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+    const cookieName = 'kinetic_profile_v1';
+    assert.ok(profile.credential.startsWith(cookieName + '='));
+    await context.addCookies([
+      {
+        name: cookieName,
+        value: profile.credential.slice(cookieName.length + 1),
+        domain: '127.0.0.1',
+        path: '/games/',
+        httpOnly: true,
+        secure: true,
+        sameSite: 'Strict',
+      },
+    ]);
+    const page = await context.newPage();
+    const errors: string[] = [];
+    page.on('pageerror', (error) => errors.push(error.message));
+    let requests = 0;
+    page.on('request', (request) => {
+      if (request.url() === origin + deletionPath) requests++;
+    });
+    assert.equal((await page.goto(origin + '/games/kinetic/'))?.status(), 200);
+    await page.waitForFunction(() => document.getElementById('status')?.textContent === 'Connected');
+    await dismissFirstVisitTutorial(page);
+    await page.getByRole('button', { name: 'Campaign map' }).click();
+    const dialog = page.getByRole('dialog');
+    const summary = dialog.getByText('Guest profile and device transfer', { exact: true });
+    await summary.press('Enter');
+    const trigger = dialog.getByRole('button', { name: 'Delete guest profile', exact: true });
+    await trigger.waitFor();
+    await trigger.press('Enter');
+    const group = dialog.getByRole('group', { name: 'Confirm permanent profile deletion' });
+    const checkbox = group.getByRole('checkbox');
+    const submit = group.getByRole('button', { name: 'Request permanent deletion' });
+    await checkbox.waitFor();
+    await page.waitForFunction(() => document.activeElement?.matches('fieldset input[type="checkbox"]'));
+    assert.equal(await submit.isDisabled(), true);
+    await accessibilitySmoke([page]);
+    await checkbox.press('Space');
+    assert.equal(await submit.isEnabled(), true);
+    await group.getByRole('button', { name: 'Cancel deletion' }).press('Enter');
+    await group.waitFor({ state: 'hidden' });
+    assert.equal(await trigger.evaluate((node) => node === document.activeElement), true);
+    assert.equal(requests, 0, 'Cancelling does not send a deletion request');
+    await trigger.press('Enter');
+    await checkbox.waitFor();
+    assert.equal(await checkbox.isChecked(), false, 'Confirmation is reset after cancellation');
+    assert.equal(await submit.isDisabled(), true);
+    await checkbox.press('Space');
+    const response = page.waitForResponse((value) => value.url() === origin + deletionPath);
+    await submit.press('Enter');
+    const deletion = await response;
+    assert.equal(deletion.status(), 202, 'Durable revocation accepted through the browser');
+    assert.equal((await deletion.json()).status, 'deletion-requested');
+    assert.ok((await deletion.headerValue('set-cookie'))?.includes('Max-Age=0'), 'Initiator cookie cleared');
+    await dialog.getByText('Profile deletion requested. All devices revoked; data cleanup continues.').waitFor();
+    await trigger.waitFor({ state: 'hidden' });
+    assert.equal(await summary.evaluate((node) => node === document.activeElement), true);
+    assert.equal((await context.cookies()).some((cookie) => cookie.name === cookieName), false);
+    assert.equal(requests, 1, 'Exactly one confirmed deletion request');
+    await accessibilitySmoke([page]);
+    assert.deepEqual(errors, []);
+  } finally {
+    await browser.close();
+  }
+}

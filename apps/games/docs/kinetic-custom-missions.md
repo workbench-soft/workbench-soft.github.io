@@ -590,12 +590,16 @@ synthetic creation-admission fixture. Only this loopback process has
 profile and deletion flags enabled. The test creates two profiles,
 a second device, a pending transfer and two private workshops.
 Both old workshop links must have acknowledged credit before deletion.
-The test checks consent and origin failures, durable acceptance,
-revocation of both devices and transfer, and then waits for the real
+The test checks consent and origin failures over HTTP, then uses a mobile
+Chromium browser with the original disposable session to exercise keyboard
+confirmation, cancellation, reset consent, one real deletion request, cookie
+clearing, focus restoration and the supported automated WCAG 2.2 AA checks.
+It verifies both devices and the transfer are revoked, then waits for the real
 cleanup alarm. Both workshops must accept a replacement profile without
 an explicit unlink, and the local/shared credit responses must remain
 unchanged. The unrelated profile stays active. Temporary storage is
-discarded; no production user or credential is used.
+discarded; no production user or credential is used. The destructive browser
+scenario is restricted to the same fixed loopback origin as the HTTP checks.
 
 ### Verified profile erasure rollout evidence
 
