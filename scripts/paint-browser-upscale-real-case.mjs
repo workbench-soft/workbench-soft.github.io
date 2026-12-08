@@ -41,7 +41,7 @@ export async function runRealUpscaleCase(
       width: Math.round(width * scale * previewScale),
       height: Math.round(height * scale * previewScale),
     });
-    if (exportOnly) assert.equal(await page.locator('#upscaleUse').isVisible(), false, 'Export-only result cannot replace the canvas');
+    if (exportOnly) assert.equal(await page.locator('#upscaleUse').isVisible(), false, 'Export-only result cannot apply');
     const { exported, saveMs } = await saveRealUpscalePng(page, width * scale, height * scale, directory, name);
     const metricsStart = performance.now();
     const { images, ...metrics } = await measureRealUpscale(page, reference, scale, exported);
@@ -84,7 +84,7 @@ export async function runRealUpscaleCase(
     }
     await page.locator('#upscaleClose').click();
     await page.locator('#upscaleDialog').waitFor({ state: 'hidden' });
-    if (exportOnly) assert.deepEqual(await resourceArtwork(page), before, 'Closing export-only result preserves artwork');
+    if (exportOnly) assert.deepEqual(await resourceArtwork(page), before, 'Export-only close preserves artwork');
     return result;
   } catch (error) {
     const statuses = await page.evaluate(() => window.paintRealUpscaleStatuses);
