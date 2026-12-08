@@ -19,14 +19,17 @@ describe('Paint native layer command adapter', () => {
       layerBlend: { value: 'multiply', onchange: () => {} },
       layerOpacity: { value: '25', oninput: () => {}, onchange: () => {}, onblur: () => {} },
     };
-    const release = bindNativeLayerControls(((id: keyof typeof fields) => fields[id]) as unknown as EditorElementLookup, {
-      actions: { layerAdd: add },
-      setBlend,
-      setOpacity,
-      commitOpacity,
-      openLayerFile,
-      openProjectFile,
-    });
+    const release = bindNativeLayerControls(
+      ((id: keyof typeof fields) => fields[id]) as unknown as EditorElementLookup,
+      {
+        actions: { layerAdd: add },
+        setBlend,
+        setOpacity,
+        commitOpacity,
+        openLayerFile,
+        openProjectFile,
+      },
+    );
     fields.layerAdd.onclick();
     fields.layerBlend.onchange();
     fields.layerOpacity.oninput();

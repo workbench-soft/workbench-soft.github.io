@@ -49,6 +49,8 @@ const modules = [
   'export-controller',
   'export-fields',
   'native-export-view',
+  'raster-commit-port',
+  'raster-projection-surface',
 ];
 
 it.each(modules)('ships the canonical %s port at its standalone path', async (name) => {
