@@ -1,7 +1,7 @@
+// Generated from src/paint/engine/recent-panel.ts. Do not edit directly.
 import { createRecentList } from './recent-list.js';
 import { attachRecentDialog } from './recent-dialog.js';
 import { bindNativeRecentPanel } from './native-recent-panel.js';
-// Keep storage refresh and action state separate from native dialog positioning.
 export function createRecentPanel({
   dialog,
   trigger,

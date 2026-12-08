@@ -60,6 +60,10 @@ Layer commands, keyed native rows, thumbnail copying and rename requests now use
 
 Raster commit publication and copy-on-write raster projection now use canonical strict TypeScript. Sparse region reads, isolated subscriber byte arrays, retained layer metadata, dirty bounds and rejection before publishing remain unchanged. Existing native fallback remains until P19 is verified.
 
+## Typed recent projects checkpoint (2026-12-08)
+
+Recent dialog ownership and positioning, list pagination, native rows and controls, and asynchronous project actions now use canonical TypeScript. The shared React port contract, action cancellation, focus and row identity remain intact. Native fallback remains until P19 is verified.
+
 ## Physical Windows acceptance
 
 Use a disposable test image/project; do not clear the browser profile, IndexedDB or existing model cache. On the actual Windows device, start PowerShell in the workspace root. With internet connected, launch the normal Paint shortcut or run:

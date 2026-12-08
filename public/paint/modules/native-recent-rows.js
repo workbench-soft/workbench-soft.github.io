@@ -1,3 +1,4 @@
+// Generated from src/paint/engine/native-recent-rows.ts. Do not edit directly.
 function action(id, type, name, label) {
   const button = document.createElement('button');
   button.type = 'button';
@@ -6,7 +7,6 @@ function action(id, type, name, label) {
   button.setAttribute('aria-label', label + ' ' + name);
   return button;
 }
-
 function rowFor({ id, name = 'Recovered artwork', updated }) {
   const row = document.createElement('li');
   const open = action(id, 'open', name, 'Open');
@@ -21,7 +21,6 @@ function rowFor({ id, name = 'Recovered artwork', updated }) {
   row.append(open, remove);
   return row;
 }
-
 export function renderNativeRows(list, visible, rendered) {
   const same = (a, b) => a.id === b.id && a.name === b.name && a.updated === b.updated;
   const oldRows = new Map(rendered.map((entry, index) => [entry.id, { entry, row: list.children[index] }]));
