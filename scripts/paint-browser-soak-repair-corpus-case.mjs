@@ -19,8 +19,7 @@ export async function runRepairCorpusCase({ id, width, height }) {
           ? x >= 212 && x < 812 && y >= 262 && y < 762
           : id === 'edge-gradient'
             ? ((x - 25) / 125) ** 2 + ((y - 240) / 110) ** 2 <= 1
-            : ((x - 145) / 65) ** 2 + ((y - 100) / 45) ** 2 <= 1 ||
-              ((x - 375) / 60) ** 2 + ((y - 160) / 40) ** 2 <= 1;
+            : ((x - 145) / 65) ** 2 + ((y - 100) / 45) ** 2 <= 1 || ((x - 375) / 60) ** 2 + ((y - 160) / 40) ** 2 <= 1;
       if (hole) {
         coverage[i + 3] = 255;
         mask[i / 4] = 1;
@@ -45,10 +44,10 @@ export async function runRepairCorpusCase({ id, width, height }) {
       };
       worker.onerror = (event) => reject(new Error(event.message || 'Repair corpus worker failed'));
       worker.onmessageerror = () => reject(new Error('Invalid repair corpus worker message'));
-      worker.postMessage(
-        { w: width, h: height, pixels, coverage, texture: false, blend: 'auto' },
-        [pixels.buffer, coverage.buffer],
-      );
+      worker.postMessage({ w: width, h: height, pixels, coverage, texture: false, blend: 'auto' }, [
+        pixels.buffer,
+        coverage.buffer,
+      ]);
       detached = [pixels.byteLength, coverage.byteLength];
     });
   } finally {
