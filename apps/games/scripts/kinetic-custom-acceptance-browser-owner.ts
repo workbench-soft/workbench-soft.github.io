@@ -39,7 +39,10 @@ export async function publishInBrowser(page: Page) {
   assert.equal(await panel.getByLabel('Select a saved revision').inputValue(), revisionId);
   const selected = panel.getByRole('region', { name: 'Selected private revision' });
   await selected.getByRole('heading', { name: 'Browser Catch' }).waitFor();
-  await selected.getByText('Manage mission sharing', { exact: true }).click();
+  const access = selected.getByLabel('Access mode');
+  assert.equal(await access.isVisible(), false, 'Sharing starts collapsed');
+  await selected.getByText('Manage mission sharing', { exact: true }).press('Enter');
+  await access.waitFor({ state: 'visible' });
   const summaries = panel.locator('.custom-publication-disclosure > summary');
   assert.equal(await summaries.count(), 4, 'Both private share controls and their containing disclosures');
   for (const summary of await summaries.all()) {
@@ -47,6 +50,7 @@ export async function publishInBrowser(page: Page) {
     assert.ok(box && box.height >= 44, 'Private mission disclosure provides a 44px touch target');
   }
   await accessibilitySmoke([page]);
+  await access.waitFor({ state: 'visible' });
   return { selected, revisionId };
 }
 
