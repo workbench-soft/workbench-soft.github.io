@@ -61,6 +61,7 @@ try {
     for (const fixture of [
       { name: 'photo-tiled-offline-4x', width: 320, height: 240 },
       { name: 'photo-editable-limit-offline-4x', width: 1000, height: 500, apply: true },
+      { name: 'photo-export-limit-offline-4x', width: 1500, height: 1000, exportOnly: true },
     ]) {
       evidence.cases.push(
         await measureRealUpscaleMemory(browser, context, page, directory, fixture.name, () =>
@@ -69,7 +70,7 @@ try {
       );
     }
   }
-  assert.ok(workers.length >= (model === 'general' ? 4 : 2), 'Every actual shipped worker started');
+  assert.ok(workers.length >= (model === 'general' ? 5 : 2), 'Every actual shipped worker started');
   assert.equal(
     denied.some((url) => /huggingface|cdn\.jsdelivr\.net.*onnxruntime/i.test(url)),
     false,
