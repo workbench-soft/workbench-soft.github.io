@@ -194,9 +194,15 @@ is not equivalent to forcing Durable Object eviction or a Worker restart.
 A separate CI harness saves a real victory and settled profile credit, kills
 its isolated local Worker process group, starts a new process against the
 same SQLite storage and checks the exact saved design, revision, victory,
-room credit, profile link and both guest credentials. The temporary fixture
-and storage are removed afterward. Neither test touches production accounts
-or substitutes for native, signed-in account or production eviction acceptance.
+room credit, profile link and both guest credentials. A second case uses a
+temporary local-only Worker entrypoint that returns 503 for internal profile
+credit deliveries while preserving real room storage and profile reads. It
+requires an observed failed earned-credit delivery, a pending link and an
+unchanged profile before killing the Worker. With the normal entrypoint
+restored, the same storage must deliver the exact earned credit to both
+credentials. Temporary configuration, credentials and storage are removed.
+Neither test touches production accounts or substitutes for native,
+signed-in account or production eviction acceptance.
 
 The campaign map includes a guest profile panel and a separate verified-profile
 progress filter. Create or transfer a guest profile, explicitly link the current
