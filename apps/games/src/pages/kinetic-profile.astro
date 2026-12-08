@@ -1,0 +1,34 @@
+---
+import { GuestProfileDeletionPage } from '../components/kinetic/GuestProfileDeletionPage.tsx';
+import { CONTACT } from '../site/info.ts';
+import '../styles/kinetic/base.css';
+import '../styles/kinetic/controls.css';
+import '../styles/kinetic/campaign-browser.css';
+import '../styles/kinetic/campaign-browser-controls.css';
+import '../styles/kinetic/custom-shared.css';
+import '../styles/kinetic/profile-deletion-page.css';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#111923" />
+    <title>Delete guest profile — Kinetic Studio | Workbench Games</title>
+  </head>
+  <body class="kinetic-shared-page">
+    <header><a class="brand" href="/games/">WORKBENCH GAMES</a></header>
+    <main class="campaign-dialog shared-mission-card profile-deletion-page">
+      <h1>Delete your Kinetic guest profile</h1>
+      <p>Request permanent deletion of your profile and its associated data without opening a workshop or installing the app.</p>
+      <p>Use a device already connected to your profile, or enter a one-time transfer code from an authorized device.</p>
+      <GuestProfileDeletionPage client:only="preact" />
+      <noscript>Enable JavaScript to request deletion, or use the contact option below.</noscript>
+      <h2>Lost access to all devices?</h2>
+      <p>Contact <a href={`mailto:${CONTACT}`}>{CONTACT}</a> for help requesting removal. Never send a session cookie or transfer code by email.</p>
+      <a class="kinetic-privacy-link" href="/games/privacy/">Workbench Games privacy policy</a>
+    </main>
+    <footer><a href="/games/kinetic/">Open Kinetic Studio</a></footer>
+  </body>
+</html>

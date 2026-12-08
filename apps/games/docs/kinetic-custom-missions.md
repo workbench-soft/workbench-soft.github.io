@@ -709,3 +709,22 @@ The English and Russian privacy notices also explain the retained revocation
 marker, loss of access, keyed network pseudonyms, one-hour creation
 reservations and one-minute request-rate windows. This does not assert a
 Cloudflare log-retention duration or certify platform/legal compliance.
+
+### External guest profile deletion resource
+
+The public [Kinetic guest profile deletion page](https://games.workbench-soft.com/games/kinetic-profile/)
+provides a direct route to the existing authenticated deletion control without
+joining a workshop, creating a new profile or reinstalling an app. A user
+can use an existing browser session or a one-time code from an authorized
+device. Lost-access requests have a contact path; never send credentials by
+email. Both privacy notices link to this page. Isolated acceptance exercises
+transfer, confirmation, revocation and mobile accessibility without any
+workshop requests. The profile flags still control availability.
+
+Platform review (2026-12-08): [Google Play account deletion requirements](https://support.google.com/googleplay/android-developer/answer/13327111)
+require an in-app path and external deletion resource when account creation
+is offered; [Apple guideline 5.1.1(v)](https://developer.apple.com/go/?id=ar-ad-support)
+also applies to guest accounts. The native in-app flow, Play Console Data
+safety/deletion URL and any applicable store review remain separate release
+evidence. Do not claim store compliance or enable a native account flow
+solely on the basis of this web page.

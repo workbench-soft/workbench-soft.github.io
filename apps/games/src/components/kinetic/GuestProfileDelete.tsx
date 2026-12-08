@@ -3,10 +3,11 @@ import type { useGuestProfile } from '../../kinetic/use-guest-profile.ts';
 
 type Props = {
   profileId: string;
+  onAccepted?: () => void;
   state: Pick<ReturnType<typeof useGuestProfile>, 'api' | 'run' | 'busy'>;
 };
 
-export function GuestProfileDelete({ profileId, state }: Props) {
+export function GuestProfileDelete({ profileId, state, onAccepted }: Props) {
   const { api, run, busy } = state;
   const [confirming, setConfirming] = useState(false);
   const [confirmed, setConfirmed] = useState(false);
@@ -53,7 +54,8 @@ export function GuestProfileDelete({ profileId, state }: Props) {
             onClick={() =>
               void run(async () => {
                 await api.erase(profileId);
-                trigger.current?.closest('details')?.querySelector('summary')?.focus();
+                if (onAccepted) onAccepted();
+                else trigger.current?.closest('details')?.querySelector('summary')?.focus();
                 return 'Profile deletion requested. All devices revoked; data cleanup continues.';
               })
             }
