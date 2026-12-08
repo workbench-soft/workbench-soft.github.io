@@ -774,3 +774,16 @@ account creation; native secure identity and store Data safety/deletion URL
 review remain separate work. The public browser deletion page is available
 independently of the installed app. Community and publication flags stay off.
 The Games deploy also requires site lint as well as the Games/Edge checks.
+
+### Browser activation candidate
+
+The checked-in Worker configuration requests browser guest profiles and
+erasure together. This is not evidence of activation: Games must pass the
+cumulative checks and site lint, exact-source isolated acceptance and the
+fresh historical inventory before upload. The live smoke must then verify
+both canonical pages, signed-out availability and revocation of one disposable
+profile. Community publishing and native profile identity remain disabled.
+If acceptance or inventory fails, do not bypass the gate. If upload succeeds
+but verification fails, investigate the actual deployed state and preserve
+access to deletion for any profiles already created; do not assume rollback
+or claim a successful release. Record exact run evidence after verification.
