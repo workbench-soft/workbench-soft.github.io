@@ -40,6 +40,8 @@
     "src/paint/engine/download-blob.ts",
     "src/paint/engine/collaboration-raster.ts",
     "src/paint/engine/collaboration-region.ts",
+    "src/paint/engine/raster-commit-port.ts",
+    "src/paint/engine/raster-projection-surface.ts",
     "src/paint/engine/paint-port-registry.ts",
     "src/paint/engine/editor-status.ts",
     "src/paint/engine/editor-forms.ts",

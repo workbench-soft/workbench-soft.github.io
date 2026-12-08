@@ -56,6 +56,10 @@ The export controller, native field binding and native export presentation now u
 
 Layer commands, keyed native rows, thumbnail copying and rename requests now use canonical TypeScript and the existing React-facing layer contracts. Generated standalone paths retain behavior and regression coverage for event ownership, row identity and focus. Native fallback remains until P19 is verified.
 
+## Typed shared raster checkpoint (2026-12-08)
+
+Raster commit publication and copy-on-write raster projection now use canonical strict TypeScript. Sparse region reads, isolated subscriber byte arrays, retained layer metadata, dirty bounds and rejection before publishing remain unchanged. Existing native fallback remains until P19 is verified.
+
 ## Physical Windows acceptance
 
 Use a disposable test image/project; do not clear the browser profile, IndexedDB or existing model cache. On the actual Windows device, start PowerShell in the workspace root. With internet connected, launch the normal Paint shortcut or run:
