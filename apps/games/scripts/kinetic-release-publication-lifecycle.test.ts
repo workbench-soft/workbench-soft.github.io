@@ -5,8 +5,7 @@ import type { PublicationPost } from './kinetic-release-publication-share.ts';
 const id = 'a'.repeat(32);
 const cookie = 'kinetic_profile_v1=' + id + '.' + 'b'.repeat(64);
 const created = () => Response.json({ profileId: id }, { status: 201, headers: { 'Set-Cookie': cookie } });
-const deleted = () =>
-  new Response(null, { status: 202, headers: { 'Set-Cookie': 'kinetic_profile_v1=; Max-Age=0' } });
+const deleted = () => new Response(null, { status: 202, headers: { 'Set-Cookie': 'kinetic_profile_v1=; Max-Age=0' } });
 
 describe('Disposable publication activation lifecycle', () => {
   it('cleans up the newly issued profile after a failed read', async () => {
