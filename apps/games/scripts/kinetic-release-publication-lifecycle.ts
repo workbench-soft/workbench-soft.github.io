@@ -4,8 +4,11 @@ import type { CustomRevision } from '../worker/machine-custom-publication-verify
 import { playerChallengeFromDraft } from '../src/shared/machine-custom-player.ts';
 import { digest } from '../src/shared/machine-mission-rule-digest.ts';
 import { matchesMissionValue, isMissionRecord } from '../src/shared/machine-custom-canonical.ts';
-import { issueDisposableShare, readDisposableShare } from './kinetic-release-publication-share.ts';
-import type { PublicationPost } from './kinetic-release-publication-share.ts';
+import {
+  issueDisposableShare,
+  readDisposableShare,
+  type PublicationPost,
+} from './kinetic-release-publication-share.ts';
 
 const cookiePattern = /^kinetic_profile_v1=([a-f0-9]{32})\.[a-f0-9]{64}$/;
 
