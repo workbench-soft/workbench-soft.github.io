@@ -55,7 +55,7 @@ describe('Private publication deployment policy', () => {
     expect(activate).toThrow('First publication activation requires pending verification');
     const invalid = () => publicationDeploymentPlan(disabled, config(), config('0', '0', '1'), 'enabled');
     expect(invalid).toThrow('Activation verification requires enabled publication');
-    const missing = pending.replace(/,"PRIVATE_PUBLICATION_ACTIVATION_PENDING":"1"/, '');
+    const missing = pending.replace(',"PRIVATE_PUBLICATION_ACTIVATION_PENDING":"1"', '');
     expect(() => publicationDeploymentPlan(enabled, config(), missing, 'enabled')).toThrow('Missing or ambiguous');
   });
 
