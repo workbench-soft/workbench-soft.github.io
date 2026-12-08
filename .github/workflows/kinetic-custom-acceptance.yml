@@ -61,6 +61,7 @@ jobs:
         run: mise x -- pnpm lint && mise x -- pnpm typecheck
       - name: Run focused custom mission regressions
         run: mise x -- pnpm exec vitest run machine-custom CustomMission CustomPlayer custom-mission custom-player
+      - run: mise x -- pnpm exec playwright install --with-deps chromium
       - run: mise run build
       - name: Exercise private publication and sharing on disposable storage
         run: |
@@ -73,3 +74,4 @@ jobs:
           trap 'kill "$worker" 2>/dev/null || true; rm -rf "$state"' EXIT
           curl --fail --retry 30 --retry-connrefused --retry-delay 1 http://127.0.0.1:8787/games/kinetic/ > /dev/null
           mise x -- node scripts/kinetic-custom-acceptance.ts
+          mise x -- node scripts/kinetic-custom-acceptance-browser.ts

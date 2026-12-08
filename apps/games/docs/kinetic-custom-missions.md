@@ -823,3 +823,12 @@ cross-owner and cross-origin rejection, and disabled community availability.
 It never reads production credentials or changes production flags. This HTTP
 acceptance complements focused UI tests; it does not replace end-to-end
 browser interaction or authorize a production publication rollout.
+
+The same disposable workflow also drives the compiled mobile browser UI in
+separate author and recipient contexts: create a guest profile, upload a
+matching draft and attempt, verify the canonical revision and load the owner
+library, generate viewer/player/editor links, solve locally as a player,
+create an attributed private remix as an editor, and reject rotated and
+revoked links. The test checks the fragment is removed, guest access sends
+no profile credentials, the private hint is absent, and automated WCAG 2.2
+AA and reflow checks pass. All publication flags remain unchanged in production.
