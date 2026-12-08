@@ -1,8 +1,9 @@
 # Paint P17/P18/P25: durable V3 client generations
 
 The experimental V3 session checkpoint command requires an explicit
-`enableCheckpoints: true` option. The public coordinator does not enable
-it yet, and the separate Worker generation binding remains default-off.
+`enableCheckpoints: true` option. The separately gated coordinator enables
+it only for version-management opt-in. The Worker generation binding
+remains default-off.
 
 The producer uses the receiver's verified **raw** projection and effective
 layer metadata. It stages only bases with raster operations (unchanged
@@ -45,8 +46,27 @@ recovery basis. The journal stores both bases and the exact request with
 `retainPrevious: true`; recovery re-admits both snapshots and retries the
 same request ID and bytes. The Worker independently verifies the retained
 artwork and retains the superseded current state. Viewer listing is
-read-only. No public coordinator setting or production flag is enabled.
+read-only.
 
-The public checkpoint button, confirmed generation-rejection UX,
-retained-generation copy/restore UI, resize admission, real multi-device
-acceptance and production enablement remain gated.
+The existing Project versions dialog supports V3 when the coordinator is
+explicitly configured with `enableGenerations: true`. The browser build
+requires both `PUBLIC_PAINT_ENABLE_V3=true` and
+`PUBLIC_PAINT_ENABLE_V3_GENERATIONS=true`; the Worker separately requires
+its own V3 reservation and generation gates. No production flag value is
+changed. Viewers can list the retained metadata; owners can checkpoint
+and delete the previous copy; owners and editors can restore it. All
+replacement commands require a ready session, no pending draft or active
+editor gesture, and explicit confirmation. Restore and retirement forward
+the exact current and retained revisions displayed by the dialog; a
+changed selection requires refresh and confirmation again. Retirement
+does not replace the current document. After a durable replacement
+receipt, the initiating coordinator reopens the new epoch via the same
+verified journal handoff. Failure to reopen preserves the membership
+and journal for explicit recovery. Other participants must reopen.
+
+The retained-copy read-only export attachment, confirmed
+generation-rejection UX, resize admission, real multi-device acceptance
+and production enablement remain gated. Browser tests exercise the
+actual version dialog with a presentation fixture (including mobile,
+keyboard, focus and axe); coordinator tests use controlled service
+fixtures, not a live V3 release.
