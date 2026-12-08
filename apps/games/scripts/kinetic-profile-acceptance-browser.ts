@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 import { accessibilitySmoke } from './kinetic-smoke-accessibility.ts';
 import { dismissFirstVisitTutorial } from './kinetic-tutorial-dismiss.ts';
+import { waitForProfileConfirmation } from './kinetic-profile-acceptance-confirmation.ts';
 import type { Profile } from './kinetic-profile-acceptance-http.ts';
 
 const origin = 'http://127.0.0.1:8787';
@@ -45,10 +46,10 @@ export async function requestDeletionInBrowser(profile: Profile) {
     await ready.waitFor();
     await ready.press('Enter');
     await expanded.waitFor();
-    const group = dialog.locator('fieldset').filter({ hasText: 'Confirm permanent profile deletion' });
-    const checkbox = group.getByRole('checkbox');
+    const group = dialog.locator('.guest-profile-delete');
+    const checkbox = group.locator('input[type=checkbox]');
     const submit = group.getByRole('button', { name: 'Request permanent deletion' });
-    await checkbox.waitFor();
+    await waitForProfileConfirmation(page, group, checkbox);
     await page.waitForFunction(() => document.activeElement?.matches('fieldset input[type=checkbox]'));
     assert.equal(await submit.isDisabled(), true);
     await accessibilitySmoke([page]);
@@ -61,7 +62,7 @@ export async function requestDeletionInBrowser(profile: Profile) {
     await ready.waitFor();
     await ready.press('Enter');
     await expanded.waitFor();
-    await checkbox.waitFor();
+    await waitForProfileConfirmation(page, group, checkbox);
     assert.equal(await checkbox.isChecked(), false, 'Confirmation is reset after cancellation');
     assert.equal(await submit.isDisabled(), true);
     await checkbox.press('Space');
