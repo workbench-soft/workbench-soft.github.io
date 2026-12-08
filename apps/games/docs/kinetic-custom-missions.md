@@ -832,3 +832,8 @@ create an attributed private remix as an editor, and reject rotated and
 revoked links. The test checks the fragment is removed, guest access sends
 no profile credentials, the private hint is absent, and automated WCAG 2.2
 AA and reflow checks pass. All publication flags remain unchanged in production.
+
+Private publication, saved-revision and share disclosure summaries use a
+44px minimum touch target and visible keyboard focus. The isolated browser
+acceptance checks all four rendered summaries and retains its WCAG 2.2 AA
+scan before exercising guest sharing.
