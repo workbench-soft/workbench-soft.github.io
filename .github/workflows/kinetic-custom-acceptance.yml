@@ -1,0 +1,75 @@
+name: Kinetic private mission acceptance
+
+# All mutations target a disposable loopback Worker, never production.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'apps/games/worker/machine-custom*.ts'
+      - 'apps/games/worker/machine-profile*.ts'
+      - 'apps/games/worker/index.ts'
+      - 'apps/games/src/shared/machine-custom*.ts'
+      - 'apps/games/src/kinetic/custom-*.ts'
+      - 'apps/games/src/components/kinetic/Custom*.tsx'
+      - 'apps/games/scripts/kinetic-custom-acceptance*.ts'
+      - 'apps/games/scripts/kinetic-profile-acceptance-http.ts'
+      - 'apps/games/wrangler.jsonc'
+      - '.github/workflows/kinetic-custom-acceptance.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kinetic-custom-acceptance
+  cancel-in-progress: false
+
+jobs:
+  format:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78
+      - run: mise x -- pnpm install --frozen-lockfile
+      - name: Check acceptance formatting
+        run: |
+          if ! mise x -- pnpm exec oxfmt --check apps/games/scripts/kinetic-custom-acceptance*.ts; then
+            mise x -- pnpm exec oxfmt apps/games/scripts/kinetic-custom-acceptance*.ts
+            git diff -- apps/games/scripts/kinetic-custom-acceptance*.ts
+            exit 1
+          fi
+  isolated:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: apps/games
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78
+        with:
+          working_directory: apps/games
+      - run: mise x -- pnpm install --frozen-lockfile
+      - name: Check Games lint and types
+        run: mise x -- pnpm lint && mise x -- pnpm typecheck
+      - name: Run focused custom mission regressions
+        run: mise x -- pnpm exec vitest run machine-custom CustomMission CustomPlayer custom-mission custom-player
+      - run: mise run build
+      - name: Exercise private publication and sharing on disposable storage
+        run: |
+          state="$(mktemp -d "$RUNNER_TEMP/kinetic-custom.XXXXXX")"
+          fixture="$(printf '%064d' 0)"
+          mise x -- pnpm exec wrangler dev --local --ip 127.0.0.1 --port 8787 --persist-to "$state/storage" \
+            --var PROFILE_API_ENABLED:1 --var PROFILE_ERASURE_ENABLED:1 --var CUSTOM_PUBLICATION_ENABLED:1 \
+            --var COMMUNITY_API_ENABLED:0 --var "PROFILE_CREATION_ADMISSION_SECRET:$fixture" > "$state/worker.log" 2>&1 &
+          worker=$!
+          trap 'kill "$worker" 2>/dev/null || true; rm -rf "$state"' EXIT
+          curl --fail --retry 30 --retry-connrefused --retry-delay 1 http://127.0.0.1:8787/games/kinetic/ > /dev/null
+          mise x -- node scripts/kinetic-custom-acceptance.ts

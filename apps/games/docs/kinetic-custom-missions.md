@@ -804,3 +804,16 @@ isolated test verified removal of two workshop associations, retained credits,
 real throttling and native isolation. The live deletion resource, canonical
 release and 2/4/12-peer room recovery passed. This is browser rollout evidence,
 not a native app or store compliance claim.
+
+### Isolated private publication acceptance
+
+The Kinetic private mission acceptance workflow starts a fresh local Worker
+with private publication and profile erasure enabled but community disabled.
+Two disposable owner identities exercise server replay, the owner-only library,
+all three guest share modes, an independently verified attributed remix,
+capability rotation and revocation, and author erasure without removing the
+recipient's private revision. The test checks canonical solution-free replies,
+cross-owner and cross-origin rejection, and disabled community availability.
+It never reads production credentials or changes production flags. This HTTP
+acceptance complements focused UI tests; it does not replace end-to-end
+browser interaction or authorize a production publication rollout.
