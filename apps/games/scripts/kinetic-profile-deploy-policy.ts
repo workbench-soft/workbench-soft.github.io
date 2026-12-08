@@ -70,3 +70,8 @@ export function profileConfigState(config: string) {
     })),
   );
 }
+
+export function profileDeploymentArgs(state: ReturnType<typeof profileDeploymentState>) {
+  const value = state === 'enabled' ? '1' : '0';
+  return ['--var', 'PROFILE_API_ENABLED:' + value, '--var', 'PROFILE_ERASURE_ENABLED:' + value];
+}

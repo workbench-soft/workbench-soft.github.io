@@ -12,11 +12,11 @@
     // Room links, sockets and requested final hints run the Worker before static assets.
     "run_worker_first": ["/", "/games/ws/*", "/games/r/*", "/api/kinetic/campaign-hint", "/games/profile/kinetic/*"],
   },
-  // Browser profiles and deletion activate together after exact acceptance and inventory gates.
-  // Native identity, community and publication remain disabled.
+  // Local development and general browser tests do not have the production admission secret.
+  // The guarded deploy script applies the reviewed production profile flags.
   "vars": {
-    "PROFILE_API_ENABLED": "1",
-    "PROFILE_ERASURE_ENABLED": "1",
+    "PROFILE_API_ENABLED": "0",
+    "PROFILE_ERASURE_ENABLED": "0",
     "CUSTOM_PUBLICATION_ENABLED": "0",
     "COMMUNITY_API_ENABLED": "0",
   },

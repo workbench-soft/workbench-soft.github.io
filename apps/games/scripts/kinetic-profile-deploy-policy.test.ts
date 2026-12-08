@@ -4,6 +4,7 @@ import {
   prepareProfileSecret,
   profileConfigState,
   profileDeploymentState,
+  profileDeploymentArgs,
   PROFILE_SECRET,
   verifyProfileDeployment,
 } from './kinetic-profile-deploy-policy.ts';
@@ -54,6 +55,21 @@ describe('Profile admission deployment policy', () => {
     expect(() => profileConfigState(config.replace('"0"', '"1"'))).toThrow('must be activated together');
     expect(() => profileConfigState(config + '\n"PROFILE_API_ENABLED": "2",')).toThrow('Ambiguous');
     expect(() => profileConfigState(config.replace('"0"', '"2"'))).toThrow('Invalid profile deployment flag');
+  });
+
+  it('overrides both local flags only in the guarded production deployment', () => {
+    expect(profileDeploymentArgs('enabled')).toEqual([
+      '--var',
+      'PROFILE_API_ENABLED:1',
+      '--var',
+      'PROFILE_ERASURE_ENABLED:1',
+    ]);
+    expect(profileDeploymentArgs('disabled')).toEqual([
+      '--var',
+      'PROFILE_API_ENABLED:0',
+      '--var',
+      'PROFILE_ERASURE_ENABLED:0',
+    ]);
   });
 
   it('fails closed on ambiguous, plaintext or missing bindings', () => {

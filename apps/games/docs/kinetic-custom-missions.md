@@ -777,8 +777,13 @@ The Games deploy also requires site lint as well as the Games/Edge checks.
 
 ### Browser activation candidate
 
-The checked-in Worker configuration requests browser guest profiles and
-erasure together. This is not evidence of activation: Games must pass the
+The checked-in `kinetic-profile-production.json` requests browser guest
+profiles and erasure together. `wrangler.jsonc` retains disabled local defaults
+so general browser tests and local development never need the production
+admission secret. The guarded deployment validates both files and applies
+only the two reviewed profile flag overrides to Wrangler. `mise run deploy`
+uses the same guarded script; first activation requires the main CI context.
+Do not deploy directly with Wrangler, which would restore local defaults. This is not evidence of activation: Games must pass the
 cumulative checks and site lint, exact-source isolated acceptance and the
 fresh historical inventory before upload. The live smoke must then verify
 both canonical pages, signed-out availability and revocation of one disposable

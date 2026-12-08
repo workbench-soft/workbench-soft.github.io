@@ -7,6 +7,7 @@ import {
   prepareProfileSecret,
   profileConfigState,
   profileDeploymentState,
+  profileDeploymentArgs,
   verifyProfileDeployment,
 } from './kinetic-profile-deploy-policy.ts';
 import { verifyLiveProfileActivation } from './kinetic-profile-live-activation.ts';
@@ -29,7 +30,9 @@ async function settings() {
 async function deploy() {
   const previous = await settings();
   const before = profileDeploymentState(previous);
-  const target = profileConfigState(readFileSync('wrangler.jsonc', 'utf8'));
+  if (profileConfigState(readFileSync('wrangler.jsonc', 'utf8')) !== 'disabled')
+    throw Error('Local profile defaults must remain disabled');
+  const target = profileConfigState(readFileSync('kinetic-profile-production.json', 'utf8'));
   if (before === 'disabled' && target === 'enabled') {
     verifyProfileDeployment(previous);
     await waitForProfileAcceptance(process.env.GITHUB_SHA, process.env.GITHUB_TOKEN);
@@ -39,7 +42,7 @@ async function deploy() {
   const secret = prepareProfileSecret(previous);
   const directory = secret ? mkdtempSync(join(tmpdir(), 'kinetic-profile-')) : undefined;
   try {
-    const args = ['exec', 'wrangler', 'deploy'];
+    const args = ['exec', 'wrangler', 'deploy', ...profileDeploymentArgs(target)];
     if (directory && secret) {
       const file = join(directory, 'secrets.json');
       writeFileSync(file, JSON.stringify(secret), { mode: 0o600, flag: 'wx' });
