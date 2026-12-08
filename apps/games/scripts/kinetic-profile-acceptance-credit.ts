@@ -4,24 +4,12 @@ import { decodeVerifiedCredits } from '../src/shared/machine-verified-credit-led
 import { currentMissionProgressIdentity } from '../src/shared/machine-mission-progress.ts';
 import { openCreditPeer, waitForCreditPeer } from './kinetic-profile-acceptance-credit-peer.ts';
 import { verifyRepeatedVictory } from './kinetic-profile-acceptance-credit-replay.ts';
-import { credits, json, link, post, profilePost, status } from './kinetic-profile-acceptance-http.ts';
+import { credits, json, link, profilePost, status } from './kinetic-profile-acceptance-http.ts';
 import type { Profile, Workshop } from './kinetic-profile-acceptance-http.ts';
+import { invite } from './kinetic-profile-acceptance-invite.ts';
 
 const level = -19;
 const driver = 'credit-driver';
-
-async function invite(workshop: Workshop, role: 'editor' | 'viewer'): Promise<Workshop> {
-  const issued = await post(workshop.path + '/invite', { role }, workshop.credential);
-  status(issued, 201, 'Issue disposable room invitation');
-  const { token } = await json(issued);
-  assert.ok(typeof token === 'string');
-  const joined = await post(workshop.path + '/membership', { invite: token });
-  status(joined, 201, 'Redeem disposable room invitation');
-  const credential = joined.headers.get('Set-Cookie')?.split(';')[0];
-  assert.ok(credential?.startsWith('kinetic_member_v1='));
-  assert.equal((await json(joined)).role, role);
-  return { path: workshop.path, credential: credential! };
-}
 
 async function profileCredits(profile: Profile, credential = profile.credential) {
   const response = await profilePost('read', undefined, credential);
