@@ -13,7 +13,8 @@ type Ports<S> = {
 };
 
 function matches(bounds: DirtyRegion | null | undefined, original: DirtyRegion) {
-  return bounds && bounds.x === original.x && bounds.y === original.y && bounds.w === original.w && bounds.h === original.h;
+  if (!bounds) return false;
+  return bounds.x === original.x && bounds.y === original.y && bounds.w === original.w && bounds.h === original.h;
 }
 
 // The transform renderer reconstructs the whole visible raster from its immutable

@@ -4,6 +4,7 @@ import type { TransformGesture } from './gesture-types.js';
 import type { Point, Bounds, EditorGesture, DocumentSnapshot } from './types.js';
 import { model } from './state-model.js';
 import { surfaces } from './state-surfaces.js';
+import { shared } from './state-shared.js';
 import { view } from './state-view.js';
 import { advancedValue } from './properties.js';
 import { activeLayer } from './document-state.js';
@@ -72,7 +73,7 @@ export function moveTransform(g: EditorGesture, p: Point, preserve: boolean, byp
     snap: (bounds, bypass) => applyTransformSnap(g, bounds, bypass),
     guides: () => surfaces.alignment.guides(advancedValue('guidesEnabled') ? g.snapGuides : null, view.zoom),
     extract: () => extractSelection(true),
-    prepareEdit: () => prepareTransformEdit(g),
+    prepareEdit: () => (shared.sharedEditor?.active ? prepareEdit() : prepareTransformEdit(g)),
     rasterTransforms: surfaces.rasterTransforms,
     replaceText: (text) => replaceActive({ canvas: textCanvas(text), text }),
     renderDocument,
