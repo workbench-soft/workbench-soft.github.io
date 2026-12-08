@@ -12,7 +12,14 @@ afterEach(() => vi.unstubAllGlobals());
 describe('Paint recent project state', () => {
   it('uses 40-row pages and guards expansion during an action', () => {
     const { owner, recovery } = recentPanelFixture();
-    const view = createRecentList(null, null, null, vi.fn(async () => {}), recovery, owner as unknown as Document);
+    const view = createRecentList(
+      null,
+      null,
+      null,
+      vi.fn(async () => {}),
+      recovery,
+      owner as unknown as Document,
+    );
     const entries = Array.from({ length: 101 }, (_, i) => ({ id: String(i), updated: i }));
     view.update(entries);
     expect(view.rows.getState().entries).toHaveLength(40);

@@ -64,6 +64,10 @@ Raster commit publication and copy-on-write raster projection now use canonical 
 
 Recent dialog ownership and positioning, list pagination, native rows and controls, and asynchronous project actions now use canonical TypeScript. The shared React port contract, action cancellation, focus and row identity remain intact. Native fallback remains until P19 is verified.
 
+## Canonical TypeScript source cutover (2026-12-08)
+
+All 238 existing standalone engine modules have canonical TypeScript sources and generation registry entries. Recovery retains the version-one IndexedDB schema and the same locally served idb bytes; typed transaction modes and direct integration tests protect that boundary. A coverage gate prevents new unmanaged runtime modules. Source migration completion is not P19 physical Windows acceptance: native fallback remains until that separate verification passes.
+
 ## Physical Windows acceptance
 
 Use a disposable test image/project; do not clear the browser profile, IndexedDB or existing model cache. On the actual Windows device, start PowerShell in the workspace root. With internet connected, launch the normal Paint shortcut or run:
