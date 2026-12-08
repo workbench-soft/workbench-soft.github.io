@@ -34,7 +34,9 @@ function fixture() {
   };
 }
 
-beforeEach(() => open.mockReset());
+beforeEach(() => {
+  open.mockReset();
+});
 
 describe('Paint canonical recovery database lifecycle', () => {
   it('keeps the existing database name, version, store and index', async () => {

@@ -2,7 +2,10 @@ import { vi } from 'vitest';
 import type { RecoveryView } from './recent-projects-types';
 
 export function recentPanelFixture() {
-  const owner = Object.assign(new EventTarget(), { getElementById: () => null, activeElement: null });
+  const owner = Object.assign(new EventTarget(), {
+    getElementById: (id: string): HTMLElement | null => (id === 'recentFiles' ? trigger : null),
+    activeElement: null,
+  });
   const trigger = {
     ownerDocument: owner,
     onclick: null,
