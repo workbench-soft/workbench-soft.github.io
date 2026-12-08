@@ -33,14 +33,14 @@ describe('Room Durable Object failure boundary', () => {
 
   it.each([200, 403, 500])('preserves the original response with status %i', async (status) => {
     const response = new Response(null, { status });
-    const call = vi.fn(async () => response);
+    const call = vi.fn<() => Promise<Response>>(async () => response);
     expect(await fetchRoomBoundary(call)).toBe(response);
     expect(call).toHaveBeenCalledTimes(1);
   });
 
   it('returns a non-cacheable unavailable response without leaking or replaying a failed call', async () => {
     const log = vi.spyOn(console, 'error').mockImplementation(() => {});
-    const call = vi.fn(async () => {
+    const call = vi.fn<() => Promise<Response>>(async () => {
       throw new Error('SQLITE_FULL: private database name');
     });
     const response = await fetchRoomBoundary(call);
