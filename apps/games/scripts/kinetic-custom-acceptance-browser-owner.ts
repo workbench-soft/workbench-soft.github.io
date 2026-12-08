@@ -7,6 +7,7 @@ import { customShareCode } from '../src/kinetic/custom-share-address.ts';
 import type { CustomShareMode } from '../src/shared/machine-custom-share-mode.ts';
 import { dismissFirstVisitTutorial } from './kinetic-tutorial-dismiss.ts';
 import { accessibilitySmoke } from './kinetic-smoke-accessibility.ts';
+import { activateSharing } from './kinetic-custom-acceptance-disclosure.ts';
 
 export const origin = 'http://127.0.0.1:8787';
 
@@ -15,6 +16,7 @@ function jsonFile(name: string, value: unknown) {
 }
 
 export async function publishInBrowser(page: Page) {
+  await page.bringToFront();
   assert.equal((await page.goto(origin + '/games/kinetic/'))?.status(), 200);
   await page.waitForFunction(() => document.getElementById('status')?.textContent === 'Connected');
   await dismissFirstVisitTutorial(page);
@@ -43,9 +45,7 @@ export async function publishInBrowser(page: Page) {
   assert.equal(await access.isVisible(), false, 'Sharing starts collapsed');
   const sharing = selected.getByRole('button', { name: 'Manage mission sharing' });
   assert.equal(await sharing.getAttribute('aria-expanded'), 'false');
-  await sharing.press('Enter');
-  await access.waitFor({ state: 'visible' });
-  assert.equal(await sharing.getAttribute('aria-expanded'), 'true');
+  await activateSharing(sharing, access, true);
   const summaries = panel.locator('.custom-publication-disclosure > summary');
   const toggles = panel.getByRole('button', { name: 'Manage mission sharing' });
   assert.equal(await summaries.count(), 2);
@@ -54,11 +54,8 @@ export async function publishInBrowser(page: Page) {
     const box = await disclosure.boundingBox();
     assert.ok(box && box.height >= 44, 'Private mission disclosure provides a 44px touch target');
   }
-  await sharing.press('Space');
-  await access.waitFor({ state: 'hidden' });
-  assert.equal(await sharing.getAttribute('aria-expanded'), 'false');
-  await sharing.press('Enter');
-  await access.waitFor({ state: 'visible' });
+  await activateSharing(sharing, access, false, 'Space');
+  await activateSharing(sharing, access, true, 'Enter');
   await accessibilitySmoke([page]);
   await access.waitFor({ state: 'visible' });
   return { selected, revisionId };
