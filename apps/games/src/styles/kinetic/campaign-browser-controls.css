@@ -73,14 +73,18 @@
   accent-color: #a9f3ba;
 }
 
-.guest-profile-panel summary {
+.guest-profile-panel summary,
+#campaign-panel-custom summary,
+.shared-mission-card summary {
   min-height: 44px;
   padding-block: 12px;
   line-height: 1.4;
   cursor: pointer;
   overflow-wrap: anywhere;
 }
-.guest-profile-panel summary:focus-visible {
+.guest-profile-panel summary:focus-visible,
+#campaign-panel-custom summary:focus-visible,
+.shared-mission-card summary:focus-visible {
   outline: 2px solid #a9f3ba;
   outline-offset: -2px;
 }

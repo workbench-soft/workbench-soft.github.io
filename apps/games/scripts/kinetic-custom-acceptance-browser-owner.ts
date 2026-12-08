@@ -40,6 +40,10 @@ export async function publishInBrowser(page: Page) {
   const selected = panel.getByRole('region', { name: 'Selected private revision' });
   await selected.getByRole('heading', { name: 'Browser Catch' }).waitFor();
   await selected.getByText('Manage mission sharing', { exact: true }).click();
+  const heights = await panel.locator('summary:visible').evaluateAll((nodes) =>
+    nodes.map((node) => node.getBoundingClientRect().height),
+  );
+  assert.ok(heights.length >= 3 && heights.every((height) => height >= 44), 'Private disclosure targets');
   await accessibilitySmoke([page]);
   return { selected, revisionId };
 }

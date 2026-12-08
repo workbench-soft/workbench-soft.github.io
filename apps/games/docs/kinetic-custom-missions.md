@@ -832,3 +832,10 @@ create an attributed private remix as an editor, and reject rotated and
 revoked links. The test checks the fragment is removed, guest access sends
 no profile credentials, the private hint is absent, and automated WCAG 2.2
 AA and reflow checks pass. All publication flags remain unchanged in production.
+
+Private mission disclosures use the same 44 CSS-pixel minimum target height,
+wrapping text and keyboard focus indicator as the guest profile disclosure.
+This applies to nested author, revision-library, share, and shared mission
+controls without replacing native details/summary semantics. The browser
+acceptance checks actual visible target geometry and retains the WCAG 2.2 AA
+audit; changes to the shared control styles trigger that workflow.

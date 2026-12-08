@@ -31,6 +31,9 @@ export async function verifyViewer(page: Page) {
   assert.equal(await page.getByRole('button', { name: 'Add part' }).count(), 0);
   assert.equal(await page.getByRole('button', { name: 'Test construction' }).count(), 0);
   assert.equal(await page.getByRole('button', { name: 'Create private remix draft' }).count(), 0);
+  const locked = page.getByText('Locked starting parts', { exact: true });
+  const box = await locked.boundingBox();
+  assert.ok(box && box.height >= 44, 'Shared mission disclosure target');
   await accessibilitySmoke([page]);
 }
 
