@@ -731,8 +731,10 @@ solely on the basis of this web page.
 
 ### First live profile activation smoke
 
-The serialized deployment compares the explicit live profile and erasure
-flags before and after upload; they must be paired. On the first transition
+The serialized deployment checks paired declarations in the reviewed config
+and compares explicit live profile and erasure flags before and after upload.
+Before first activation it requires the existing secret and rate bindings,
+and reruns the read-only historical inventory under the deployment lock. On the first transition
 from disabled to enabled, it verifies the exact deployed release and signed-out
 availability, creates one disposable guest profile, issues a second device and
 an unused transfer, requests deletion and checks both devices and the transfer
@@ -743,5 +745,7 @@ Normal deployments do not create profiles. An explicit main Games workflow
 dispatch with verify_profile_activation can repeat this bounded check if needed.
 A failed smoke fails the release; it is not proof of physical cleanup, and a
 network failure before receipt of a credential can leave a disposable profile.
-Isolated acceptance remains authoritative for alarm-driven cleanup. Do not
+The isolated external deletion scenario also exercises the same revocation
+routine with a separate synthetic source. Isolated acceptance remains
+authoritative for alarm-driven cleanup. Do not
 activate flags until isolated acceptance and applicable release gates pass.
