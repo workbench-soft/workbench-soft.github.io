@@ -8,6 +8,7 @@ import { view } from './state-view.js';
 import { canEdit } from './document-state.js';
 import { advancedValue, setAdvancedField, setPropertyButton } from './properties.js';
 import { finishSmart } from './smart-selection.js';
+import { discardFloatingReview } from './inpaint-dialog-lifecycle.js';
 import { clearSelectionState } from './document-reset.js';
 import { renderOverlay } from './selection-preview.js';
 import { makeCanvas } from './surfaces.js';
@@ -30,6 +31,7 @@ export function refreshSelectionActions() {
 
 export function clearMask() {
   if (input.gesture || model.loadingProject) return;
+  discardFloatingReview();
   input.smartRequest++;
   if (input.smartPending) finishSmart('Recognition cancelled.');
   surfaces.mc.clearRect(0, 0, surfaces.mask.width, surfaces.mask.height);

@@ -1,4 +1,4 @@
-import { startMaskInput } from './mask-input.js';
+import { refineFloatingReview, startMaskInput } from './mask-input.js';
 import type { Axis } from './types.js';
 import { input } from './state-input.js';
 import { model } from './state-model.js';
@@ -26,8 +26,9 @@ import { startDrawing } from './drawing-start.js';
 import { beginEditorGesture } from '../engine/gesture-input-start.js';
 
 export function start(e: PointerEvent) {
-  if (shared.sharedHold || shared.sharedDocumentEdits.pending) return;
   const originalTarget = e.target instanceof Element ? e.target : surfaces.viewport;
+  refineFloatingReview(e, originalTarget);
+  if (shared.sharedHold || shared.sharedDocumentEdits.pending) return;
   if (!input.space && e.button !== 1 && surfaces.stage.contains(originalTarget) && !allowSharedTool(input.tool)) return;
   beginEditorGesture<PointerEvent, Element, Axis>(e, {
     read: () => ({
