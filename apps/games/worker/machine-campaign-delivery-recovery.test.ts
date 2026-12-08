@@ -39,7 +39,12 @@ describe('PRG-S07 room victory to durable profile delivery', () => {
 
     const now = Date.now();
     storage.alarmAt = null;
-    await deliverProfileCredits(storage, new RoomQueue(), async () => false, () => now);
+    await deliverProfileCredits(
+      storage,
+      new RoomQueue(),
+      async () => false,
+      () => now,
+    );
     const pending = (await readProfileDeliveries(storage))[0];
     expect(pending).toMatchObject({ generation: 2, delivered: 0, attempts: 1, retryAt: now + 2000 });
 
