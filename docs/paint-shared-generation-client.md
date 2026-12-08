@@ -1,4 +1,4 @@
-# Paint P17/P18/P25: durable V3 client checkpoint
+# Paint P17/P18/P25: durable V3 client generations
 
 The experimental V3 session checkpoint command requires an explicit
 `enableCheckpoints: true` option. The public coordinator does not enable
@@ -32,6 +32,20 @@ refreshes membership, negotiates the new epoch and opens a fresh receiver.
 Tests cover ownership, cross-tab exclusion, exact receipt matching, old
 epoch rejection, raw-pixel and correction parity, lost-response replay,
 crash-window recovery and continued editing/Undo in the new epoch.
+
+The separately gated `enableRestores: true` session capability lists the
+retained generation for authenticated members. A restore is explicit:
+the selection binds the retained epoch and revision and the current epoch
+and revision. Before staging, the client rechecks that exact listing,
+admits the authenticated historical snapshot, and verifies its dimensions,
+layer count and asset bytes (including correction masks). Only writers can
+restore. The retained projection supplies the raw pixels and editable
+corrections; the current canonical state is the request precondition and
+recovery basis. The journal stores both bases and the exact request with
+`retainPrevious: true`; recovery re-admits both snapshots and retries the
+same request ID and bytes. The Worker independently verifies the retained
+artwork and retains the superseded current state. Viewer listing is
+read-only. No public coordinator setting or production flag is enabled.
 
 The public checkpoint button, confirmed generation-rejection UX,
 retained-generation copy/restore UI, resize admission, real multi-device

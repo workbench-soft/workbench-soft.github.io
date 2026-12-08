@@ -11,11 +11,16 @@ export function liveCheckpointEntries(snapshot: DocumentV3Snapshot) {
   });
 }
 
-export function requireCheckpointShape(before: DocumentV3Snapshot, after: DocumentV3Snapshot) {
+export function requireCheckpointShape(
+  before: DocumentV3Snapshot,
+  after: DocumentV3Snapshot,
+  nextEpoch = before.raster.epoch + 1,
+) {
   const a = before.raster,
     b = after.raster;
   if (
-    b.epoch !== a.epoch + 1 ||
+    b.epoch !== nextEpoch ||
+    b.epoch <= a.epoch ||
     b.operations.length ||
     b.layers.some((layer) => layer.deleted) ||
     JSON.stringify(a.header) !== JSON.stringify(b.header)
