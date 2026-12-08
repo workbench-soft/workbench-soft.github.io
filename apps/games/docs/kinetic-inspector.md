@@ -169,6 +169,8 @@ gates. Its screenshot artifact records the exact checked source.
 The full Chromium quality workflow also retains independent main-commit runs
 (including manual retries), while superseded pull-request runs are cancelled.
 These checks run against a local Worker and never deploy an older commit.
+See the [December 8 browser acceptance record](kinetic-browser-acceptance.md)
+for exact-source regression and separate production transport evidence.
 
 ### Replay launcher language
 
