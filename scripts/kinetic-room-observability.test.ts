@@ -23,27 +23,7 @@ test('queries exactly the synthetic ray and service, without saving a query', ()
   assert.equal(query.limit, 20);
   assert.deepEqual(
     query.parameters.filters.map((filter) => filter.value),
-    ['workbench-games', '^a66a560758a08ef9(-[A-Z]{3})?
-  assert.throws(() => roomTelemetryQuery('.*', 100, 200), /Invalid diagnostic scope/);
-  assert.throws(() => roomTelemetryQuery(ray, 200, 100), /Invalid diagnostic scope/);
-});
-
-test('ignores other services and rays and never projects raw telemetry', () => {
-  const event = (service: string, rayId: string, error: string) => ({
-    $metadata: { service, rayId, error },
-    source: { headers: { Cookie: 'private-cookie' }, url: 'private-url' },
-  });
-  const events = [
-    event('other', ray, 'Unrelated private error'),
-    event('workbench-games', 'a66a560758a08ef8-DFW', 'Unrelated private error'),
-    event('workbench-games', ray, 'Storage failure at https://private.example/secret 192.0.2.1'),
-  ];
-  assert.deepEqual(roomTelemetryEvidence({ result: { events: { events } } }, ray), [
-    { error: 'Storage failure at [url] [ip]' },
-  ]);
-  assert.deepEqual(roomTelemetryEvidence({ result: { events: {} } }, ray), []);
-});
-],
+    ['workbench-games', '^a66a560758a08ef9(-[A-Z]{3})?$'],
   );
   assert.throws(() => roomTelemetryQuery('.*', 100, 200), /Invalid diagnostic scope/);
   assert.throws(() => roomTelemetryQuery(ray, 200, 100), /Invalid diagnostic scope/);
