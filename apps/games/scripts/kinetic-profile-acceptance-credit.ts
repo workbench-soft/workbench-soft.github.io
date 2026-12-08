@@ -3,6 +3,7 @@ import { setTimeout as delay } from 'node:timers/promises';
 import { decodeVerifiedCredits } from '../src/shared/machine-verified-credit-ledger.ts';
 import { currentMissionProgressIdentity } from '../src/shared/machine-mission-progress.ts';
 import { openCreditPeer, waitForCreditPeer } from './kinetic-profile-acceptance-credit-peer.ts';
+import { verifyRepeatedVictory } from './kinetic-profile-acceptance-credit-replay.ts';
 import { credits, json, link, post, profilePost, status } from './kinetic-profile-acceptance-http.ts';
 import type { Profile, Workshop } from './kinetic-profile-acceptance-http.ts';
 
@@ -83,9 +84,16 @@ export async function verifyParticipantCredit(room: Workshop, original: Profile,
     assert.deepEqual(ledger.completed, [level]);
     assert.deepEqual(ledger.identities, [identity]);
     assert.deepEqual(await profileCredits(original, secondDevice), ledger, 'Second device sees the same earned credit');
-    assert.deepEqual((await profileCredits(other)).completed, [], 'Independent noncontributor profile is unchanged');
+    const independent = await profileCredits(other);
+    assert.deepEqual(independent.completed, [], 'Independent noncontributor profile is unchanged');
+    const workshops = [room, editor, passive, viewer];
+    const before = await Promise.all(workshops.map(credits));
+    await verifyRepeatedVictory(room, active, peers);
+    assert.deepEqual(await Promise.all(workshops.map(credits)), before, 'Room credit is exactly once after replay');
+    assert.deepEqual(await profileCredits(original, secondDevice), ledger, 'Profile credit is exactly once after replay');
+    assert.deepEqual(await profileCredits(other), independent);
   } finally {
     for (const peer of peers) peer.close();
   }
-  console.info('KINETIC_PARTICIPANT_CREDIT_ACCEPTANCE', JSON.stringify({ level, disconnected: true, devices: 2 }));
+  console.info('KINETIC_PARTICIPANT_CREDIT_ACCEPTANCE', JSON.stringify({ level, disconnected: true, devices: 2, rejoined: true, replayed: true }));
 }
