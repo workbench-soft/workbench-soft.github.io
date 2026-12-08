@@ -8,7 +8,16 @@ import { prepareCompositionCorrection } from '../src/paint/engine/color-correcti
 import type { ColorCorrectionPanelSession } from '../src/paint/ui/color-correction-panel-types.js';
 import type { CorrectionStack } from '../src/paint/engine/color-correction-stack.js';
 import {
-  equalScopes, makeCanvas, noop, read, recipe, record, rejects, selection, size, source,
+  equalScopes,
+  makeCanvas,
+  noop,
+  read,
+  recipe,
+  record,
+  rejects,
+  selection,
+  size,
+  source,
 } from './paint-browser-full-scopes-fixture.js';
 
 function panel(): ColorCorrectionPanelSession {
@@ -36,7 +45,8 @@ export async function verifyFullScopeSessions() {
   const view = { settings: recipe(0.15), enabled: true };
   const layerSession = attachLayerFullScopeSession(panel(), { layer, mask, index: 1, assertCurrent: noop });
   const capability = layerSession.fullScope!;
-  if (capability.width !== size.width || capability.height !== size.height) throw new Error('Incorrect full scope size.');
+  if (capability.width !== size.width || capability.height !== size.height)
+    throw new Error('Incorrect full scope size.');
   const preceding = renderColorCorrection(read(canvas), records[0].recipe);
   const expected = calculateColorScopes({
     ...size,
