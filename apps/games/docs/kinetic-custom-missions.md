@@ -593,7 +593,8 @@ Both old workshop links must have acknowledged credit before deletion.
 The test checks consent and origin failures over HTTP, then uses a mobile
 Chromium browser with the original disposable session to exercise keyboard
 confirmation, cancellation, reset consent, one real deletion request, cookie
-clearing, focus restoration and the supported automated WCAG 2.2 AA checks.
+clearing, focus restoration, a native 24px checkbox with a 44px label target,
+confirmation panel reflow and the supported automated WCAG 2.2 AA checks.
 It verifies both devices and the transfer are revoked, then waits for the real
 cleanup alarm. Both workshops must accept a replacement profile without
 an explicit unlink, and the local/shared credit responses must remain

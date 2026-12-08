@@ -32,7 +32,7 @@ export function GuestProfileDelete({ profileId, state }: Props) {
         Delete guest profile
       </button>
       {confirming && (
-        <fieldset disabled={busy}>
+        <fieldset class="guest-profile-delete" disabled={busy}>
           <legend>Confirm permanent profile deletion</legend>
           <p>
             This removes profile achievements, owned published missions and profile links, and revokes every device and
