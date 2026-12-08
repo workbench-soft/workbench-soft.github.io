@@ -24,6 +24,7 @@
 .options input[type='range'] {
   order: 3;
   width: 100%;
+  min-height: 24px;
 }
 input[type='range'],
 input[type='checkbox'] {
