@@ -31,9 +31,7 @@ async function prepare(file: string, count: number) {
     const snapshot = await waitForCreditPeer(owner, (state) => state.running, 'live run started');
     const runId = snapshot.runControl.runId;
     assert.ok(runId);
-    const samples = await Promise.all(
-      peers.map((peer) => waitForFrame(peer, runId, (frame) => frame.elapsedMs >= 5200)),
-    );
+    const samples = await Promise.all(peers.map((peer) => waitForFrame(peer, runId, (f) => f.elapsedMs >= 5200)));
     const frame = samples.reduce((a, b) => (a.tick >= b.tick ? a : b));
     assert.ok(peers.every((peer) => peer.read().count === count && !peer.read().failure));
     await writeFile(file + '.tmp', JSON.stringify({ members, snapshot, frame }), { mode: 0o600, flag: 'wx' });
@@ -66,16 +64,16 @@ async function recover(saved: Saved, witnessFile: string) {
     const rollbackMs = Math.max(0, saved.frame.elapsedMs - run.elapsedMs);
     const rollbackTicks = Math.max(0, saved.frame.tick - run.tick);
     assert.ok(rollbackMs <= 5000 && rollbackTicks <= 300, 'Observed checkpoint rollback exceeds target');
-    console.info('KINETIC_ACTIVE_CRASH_CHECKPOINT', JSON.stringify({ count, tick: run.tick, rollbackMs, rollbackTicks }));
+    console.info(
+      'KINETIC_ACTIVE_CRASH_CHECKPOINT',
+      JSON.stringify({ count, tick: run.tick, rollbackMs, rollbackTicks }),
+    );
     await verifyCheckpointWitness(state, witnessFile);
     const runId = run.runId;
     // An editor, not just the owner, must be able to resume the restored world.
     peers[1].send({ t: 'play' });
-    await Promise.all(
-      peers.map((peer) =>
-        waitForFrame(peer, runId, (frame) => frame.tick > run.tick && frame.elapsedMs > run.elapsedMs),
-      ),
-    );
+    const advanced = (frame: Position) => frame.tick > run.tick && frame.elapsedMs > run.elapsedMs;
+    await Promise.all(peers.map((peer) => waitForFrame(peer, runId, advanced)));
     const evidence = { count, tick: run.tick, rollbackMs, rollbackTicks, resumed: true, stableMembers: count };
     console.info('KINETIC_ACTIVE_CRASH_ACCEPTANCE', JSON.stringify(evidence));
   } finally {
@@ -84,6 +82,9 @@ async function recover(saved: Saved, witnessFile: string) {
 }
 
 const [phase, file, argument] = process.argv.slice(2);
-assert.ok(file && argument && (phase === 'prepare' || phase === 'recover'), 'Expected active restart phase and fixture');
+assert.ok(
+  file && argument && (phase === 'prepare' || phase === 'recover'),
+  'Expected active restart phase and fixture',
+);
 if (phase === 'prepare') await prepare(file, Number(argument));
 else await recover(JSON.parse(await readFile(file, 'utf8')) as Saved, argument);
