@@ -29,6 +29,8 @@ export async function publishInBrowser(page: Page) {
   const panel = dialog.getByRole('tabpanel', { name: 'Custom' });
   await panel.getByText('Verify and save a private mission revision', { exact: true }).click();
   const { draft, attempt } = publicationFixture('Browser Catch');
+  await panel.getByLabel('Private mission draft file').waitFor({ state: 'visible' });
+  await panel.getByLabel('Exported player attempt file').waitFor({ state: 'visible' });
   await panel.getByLabel('Private mission draft file').setInputFiles(jsonFile('draft.json', draft));
   await panel.getByLabel('Exported player attempt file').setInputFiles(jsonFile('attempt.json', attempt));
   await panel.getByRole('button', { name: 'Verify and save to my profile' }).press('Enter');
@@ -38,6 +40,7 @@ export async function publishInBrowser(page: Page) {
   await panel.getByText('Your verified private missions', { exact: true }).click();
   await panel.getByRole('button', { name: 'Load saved revisions' }).press('Enter');
   await panel.getByText('1 verified revisions loaded.', { exact: true }).waitFor();
+  await panel.getByLabel('Select a saved revision').waitFor({ state: 'visible' });
   assert.equal(await panel.getByLabel('Select a saved revision').inputValue(), revisionId);
   const selected = panel.getByRole('region', { name: 'Selected private revision' });
   await selected.getByRole('heading', { name: 'Browser Catch' }).waitFor();
@@ -46,6 +49,7 @@ export async function publishInBrowser(page: Page) {
   const sharing = selected.getByRole('button', { name: 'Manage mission sharing' });
   assert.equal(await sharing.getAttribute('aria-expanded'), 'false');
   await activateSharing(sharing, access, true);
+  await selected.getByLabel('Revision to share').waitFor({ state: 'visible' });
   const summaries = panel.locator('.custom-publication-disclosure > summary');
   const toggles = panel.getByRole('button', { name: 'Manage mission sharing' });
   assert.equal(await summaries.count(), 2);
