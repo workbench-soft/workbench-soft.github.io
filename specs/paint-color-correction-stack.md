@@ -14,9 +14,13 @@ Status: implementation and acceptance in progress. This feature extends the mand
 - The renderer MUST execute enabled records in stable order, clipping each record
   to its own mask and preserving source alpha and fully transparent pixels.
   Disabled records MUST remain editable but have no visible effect.
-- The editor MUST support adding/duplicating, selecting, reordering, toggling,
+- The editor MUST support adding/duplicating, selecting, reordering,
   re-editing and removing records with a complete undo/redo transaction per Apply,
   and retain them in project saves, local recovery and export.
+  The correction dialog MUST preview the active draft without an Enable correction
+  checkbox. Existing disabled records MUST retain their saved state until Apply;
+  Before, strength zero, Remove and Cancel MUST remain available for comparison
+  or returning to the original. Apply MUST enable the edited record.
 - New record previews MUST include every preceding enabled record, while Before/After
   MUST compare the currently edited record alone without hiding existing corrections.
 - A new selection MUST NOT silently overwrite an existing correction. Shared room
@@ -48,3 +52,17 @@ non-neutral recipes MUST remain removable without raster baking. The active
 selection MUST stay blocked for already corrected layers until explicit
 mask-target behavior is specified. Browser evidence MUST include disabled,
 masked, undo/redo and save/reopen cases before marking this work verified.
+
+## 2026-12-08 — Direct correction and visible Auto feedback
+
+- The dialog MUST always preview an active correction; opening or canceling MUST
+  NOT change a saved record. Previously disabled records can be enabled by Apply
+  or removed or switched without first applying an unchanged draft.
+- Auto MUST be prominent, show its reasons and exact changed values (including
+  zero changes), and return the preview to After after a completed analysis.
+  Explicit Auto at strength zero MUST restore strength to 100 and report that
+  change; nonzero strengths and locked controls MUST remain unchanged. A
+  confidence-aware no-op for balanced or insufficient images MUST stay valid.
+- Browser regressions MUST check Auto from Before, visible change feedback,
+  absence of the redundant checkbox, and exact Before/After pixels; preserve
+  the engine's disabled-record compatibility and worker cancellation coverage.
