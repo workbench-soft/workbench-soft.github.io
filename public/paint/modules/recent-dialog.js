@@ -1,9 +1,7 @@
+// Generated from src/paint/engine/recent-dialog.ts. Do not edit directly.
 import { registerPaintPort } from './paint-port-registry.js';
-
 import { positionRecentDialog } from './recent-dialog-position.js';
 export { positionRecentDialog } from './recent-dialog-position.js';
-
-// Native fallback and React/Radix share the same busy guard and actions.
 export function attachRecentDialog({ dialog, trigger, close, canDismiss, onShow, subscribe = () => () => {} }) {
   const owner = dialog?.ownerDocument || trigger.ownerDocument;
   const nativeEvents = new AbortController();
@@ -74,7 +72,6 @@ export function attachRecentDialog({ dialog, trigger, close, canDismiss, onShow,
     if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) requestClose();
   });
   if (dialog) window.addEventListener('resize', position);
-
   function publish(target, rows, claim) {
     const register = (show) => {
       if (view || dialog?.open) return false;

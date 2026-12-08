@@ -1,7 +1,7 @@
+// Generated from src/paint/engine/recent-list.ts. Do not edit directly.
 import { createRecentRows } from './recent-rows-port.js';
 import { renderNativeRows } from './native-recent-rows.js';
 const pageSize = 40;
-
 export function createRecentList(list, more, close, runAction, recovery, owner = list?.ownerDocument) {
   let entries = [];
   let limit = pageSize;

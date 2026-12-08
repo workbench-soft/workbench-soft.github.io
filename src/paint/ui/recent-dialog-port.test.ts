@@ -1,10 +1,11 @@
 import { awaitPaintPort } from '../../../public/paint/modules/paint-port-registry.js';
 import { describe, expect, it, vi } from 'vitest';
-import { attachRecentDialog } from '../../../public/paint/modules/recent-dialog.js';
+import { attachRecentDialog } from '../engine/recent-dialog.js';
+import type { RecentRowsPort } from './recent-projects-types';
 
 describe('Paint recent modal bridge', () => {
   it('can register without native markup and replay an early open command', async () => {
-    const trigger = { onclick: () => {}, setAttribute: vi.fn(), removeAttribute: vi.fn() };
+    const trigger = { onclick: () => {}, setAttribute: vi.fn(), removeAttribute: vi.fn() } as unknown as HTMLElement;
     const target = new EventTarget();
     const onShow = vi.fn();
     vi.stubGlobal('window', new EventTarget());
@@ -12,7 +13,7 @@ describe('Paint recent modal bridge', () => {
       const popup = attachRecentDialog({ dialog: null, trigger, close: null, canDismiss: () => true, onShow });
       popup.toggle();
       expect(popup.isOpen()).toBe(false);
-      popup.publish(target, {}, vi.fn());
+      popup.publish(target, {} as RecentRowsPort, vi.fn());
       const receive = vi.fn();
       awaitPaintPort(target, 'recent-dialog', receive);
       const show = vi.fn();
@@ -46,16 +47,16 @@ describe('Paint recent modal bridge', () => {
       const unsubscribe = vi.fn();
       const subscribe = vi.fn(() => unsubscribe);
       const popup = attachRecentDialog({
-        dialog: native,
-        trigger,
-        close,
+        dialog: native as unknown as HTMLDialogElement,
+        trigger: trigger as unknown as HTMLElement,
+        close: close as unknown as HTMLElement,
         canDismiss: () => !pending,
         onShow,
         subscribe,
       });
       const rows = { getState: vi.fn() };
       const claim = vi.fn();
-      popup.publish(target, rows, claim);
+      popup.publish(target, rows as unknown as RecentRowsPort, claim);
       const receive = vi.fn();
       awaitPaintPort(target, 'recent-dialog', receive);
       const port = receive.mock.calls[0][0];
