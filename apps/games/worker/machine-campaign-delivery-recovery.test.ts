@@ -18,13 +18,8 @@ describe('PRG-S07 room victory to durable profile delivery', () => {
     await session.load();
     await linkProfile(storage, ACTOR, PROFILE);
     await linkProfile(storage, RUN_PEER, 'c'.repeat(32));
-    expect(
-      await session.edit(
-        { t: 'put', part: { id: 'recovery-ramp', kind: 'ramp', x: 300, y: 300, a: 0 } },
-        undefined,
-        ACTOR,
-      ),
-    ).toBe(true);
+    const part = { id: 'recovery-ramp', kind: 'ramp' as const, x: 300, y: 300, a: 0 };
+    expect(await session.edit({ t: 'put', part }, undefined, ACTOR)).toBe(true);
 
     // Reconstruct without sockets: contribution must survive independently of presence.
     const restored = new MachineRoomSession(storage);
