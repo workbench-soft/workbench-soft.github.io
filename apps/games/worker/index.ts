@@ -10,7 +10,7 @@ import { customOwnerAction, customOwnerEnabled } from './machine-custom-owner-pa
 import { routeCustomOwner } from './machine-custom-owner-router.ts';
 import { CUSTOM_SHARE_PATH } from './machine-custom-share-code.ts';
 import { routeCustomShare } from './machine-custom-share-http.ts';
-import { communityAction, type CommunityEnv } from './machine-community-path.ts';
+import { communityAction } from './machine-community-path.ts';
 import { routeCommunity } from './machine-community-router.ts';
 import { admitProfileIngress, type ProfileIngressEnv } from './machine-profile-ingress.ts';
 
@@ -24,8 +24,7 @@ export default {
   async fetch(request, env): Promise<Response> {
     const url = new URL(request.url);
     if (url.pathname === CAMPAIGN_HINT_PATH) return campaignHintResponse(request);
-    const profileEnv = env as Env &
-      CommunityEnv & ProfileIngressEnv & { PROFILES: DurableObjectNamespace };
+    const profileEnv = env as Env & ProfileIngressEnv & { PROFILES: DurableObjectNamespace };
     const denied = await admitProfileIngress(request, profileEnv);
     if (denied) return denied;
     if (communityAction(url.pathname)) return routeCommunity(request, profileEnv.PROFILES, profileEnv);
