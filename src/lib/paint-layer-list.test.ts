@@ -54,14 +54,14 @@ describe('Paint layer panel', () => {
     });
     try {
       const list = new ElementMock();
-      const render = createLayerList(list, {
+      const render = createLayerList(list as unknown as HTMLElement, {
         busy: () => false,
         toggle: vi.fn(),
         select: vi.fn(),
         rename: vi.fn(),
         move: vi.fn(),
       });
-      const canvas = { width: 10, height: 10 };
+      const canvas = { width: 10, height: 10 } as HTMLCanvasElement;
       const layers = [
         { id: 1, name: 'One', visible: true, locked: false, canvas },
         { id: 2, name: 'Two', visible: true, locked: false, canvas },
