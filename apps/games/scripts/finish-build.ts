@@ -9,8 +9,10 @@ import { markKineticRelease } from './kinetic-release-markup.ts';
 const releaseCommit = process.env.GITHUB_SHA ?? null;
 if (releaseCommit !== null && !/^[a-f0-9]{40}$/.test(releaseCommit)) throw Error('Invalid release commit');
 writeFileSync('dist/games/kinetic/release.json', JSON.stringify({ schemaVersion: 1, commit: releaseCommit }) + '\n');
-const kineticPage = 'dist/games/kinetic/index.html';
-writeFileSync(kineticPage, markKineticRelease(readFileSync(kineticPage, 'utf8'), releaseCommit));
+for (const page of ['kinetic', 'kinetic-profile']) {
+  const path = 'dist/games/' + page + '/index.html';
+  writeFileSync(path, markKineticRelease(readFileSync(path, 'utf8'), releaseCommit));
+}
 
 // Cache rules for the Worker's static files. Built assets carry a hash in the name, so they never go stale.
 writeFileSync(
@@ -20,6 +22,10 @@ writeFileSync(
 
 /games/kinetic/
   Cache-Control: no-cache, must-revalidate
+
+/games/kinetic-profile/
+  Cache-Control: no-cache, must-revalidate
+  Referrer-Policy: no-referrer
 
 /games/kinetic/release.json
   Cache-Control: no-store

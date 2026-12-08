@@ -43,6 +43,16 @@ describe('Kinetic release HTML consistency', () => {
     ]);
   });
 
+  it('checks the standalone deletion page against the same release', async () => {
+    const fetcher = vi.fn<typeof fetch>().mockResolvedValueOnce(page(html(commit))).mockResolvedValueOnce(asset());
+    vi.stubGlobal('fetch', fetcher);
+    await expect(verifyAssets(origin, commit, '/games/kinetic-profile/')).resolves.toBeUndefined();
+    expect(fetcher.mock.calls.map(([url]) => String(url))).toEqual([
+      origin.origin + '/games/kinetic-profile/',
+      origin.origin + entry,
+    ]);
+  });
+
   it('accepts matching local HTML with available assets', async () => {
     const fetcher = vi
       .fn<typeof fetch>()

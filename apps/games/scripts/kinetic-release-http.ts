@@ -24,9 +24,9 @@ export async function verifyRelease(origin: URL, expected?: string) {
   }
 }
 
-export async function verifyAssets(origin: URL, release: string | null) {
-  const page = await request(origin, '/games/kinetic/');
-  assert.ok(page.ok, 'Kinetic page HTTP ' + page.status);
+export async function verifyAssets(origin: URL, release: string | null, path = '/games/kinetic/') {
+  const page = await request(origin, path);
+  assert.ok(page.ok, 'Kinetic page HTTP ' + page.status + ': ' + path);
   assert.match(page.headers.get('content-type') ?? '', /text\/html/i);
   const html = await page.text();
   assert.ok(html.includes(kineticReleaseMeta(release)), 'Kinetic HTML does not match the release marker');
