@@ -5,6 +5,7 @@ import { publicationFixture } from '../worker/machine-custom-publication-fixture
 import { createCustomDraft } from '../src/shared/machine-custom-draft.ts';
 import { playerChallengeFromDraft } from '../src/shared/machine-custom-player.ts';
 import { createPlayerAttempt } from '../src/shared/machine-custom-attempt-record.ts';
+import { part } from '../src/shared/machine-puzzle-builder.ts';
 import { remixCustomMission } from '../src/shared/machine-custom-remix.ts';
 import { decodeCustomRevisionList } from '../src/shared/machine-custom-revision-summary.ts';
 
@@ -45,7 +46,8 @@ const crossOrigin = await post(
 );
 status(crossOrigin, 403, 'Cross-origin capability read denied');
 
-const placed = submission.attempt.placed.map((part) => ({ ...part, id: 'recipient-beam' }));
+// The recipient constructs a valid part from the public challenge, not the author's private attempt.
+const placed = [part('player-1', 'beam', 480, 300)];
 const remix = remixCustomMission(shared.challenge, shared.revisionId, placed);
 const draft = createCustomDraft(remix.design, remix.options);
 const attempt = createPlayerAttempt(playerChallengeFromDraft(draft), placed);
