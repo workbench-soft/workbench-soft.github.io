@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Kinetic offline workshop:** when the room server does not answer, a new or public room opens an empty local workshop that places, moves and runs parts on the device, then publishes online later. An empty workbench shows a hint that opens Parts, in nine languages.
+
 - **Word level in guess the drawing:** the host picks Easy, Medium or Hard. Hard deals real C2 words in English and Russian, now and then a simpler one, from the word pool Memoire uses. The artist still picks 1 of 3.
 - **Slower letter hints:** the letters of the word open evenly over the whole turn, up to half of them.
 - **Arrow and snapping:** both drawing games get an arrow, Shift for a 45° line, a square or a round circle, and Alt to draw from the centre, from the drawing tools Paint shares.
