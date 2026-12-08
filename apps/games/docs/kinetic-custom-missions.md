@@ -615,9 +615,18 @@ on source `f2d3bfa2` passed its build, two settled workshop link removals,
 two device revocations, outstanding transfer rejection and unchanged
 workshop credit responses. This is local acceptance, not live release
 evidence. The dedicated workflow also runs strict Games types, lint and
-focused profile regression tests without cancelling for unrelated pushes.
-Production activation remains gated on cumulative checks and exact-source
-release acceptance; the separate live transport incident is still open.
+focused profile regression tests. Its concurrency is configured not to cancel
+an in-progress acceptance; a cancelled run can be retried for the same source.
+
+The rerun of [47979217799](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47979217799)
+on source `c5bd030a` passed formatting, lint, strict types, 67 focused tests,
+build and real mobile browser confirmation, including automated WCAG 2.2 AA
+checks, cancellation, focus restoration and cookie clearing. It also passed
+the original alarm-driven unlink and revocation assertions. The earlier
+production transport run [47970747299](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47970747299)
+passed on `b7420acd`, not the current candidate. Production activation remains
+gated on cumulative checks, exact-source release acceptance and profile
+abuse/admission rollout requirements.
 
 ### Bounded workshop associations (S02)
 

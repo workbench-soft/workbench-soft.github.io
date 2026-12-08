@@ -1792,7 +1792,7 @@ and full 2/4/12-client recovery acceptance.
 
 ## 2026-12-08 — W12 / S02 guest profile erasure
 
-**Status: PARTIAL — implemented and isolated acceptance verified; rollout blocked.**
+**Status: PARTIAL — isolated end-to-end acceptance verified; rollout pending.**
 [#1254](https://github.com/workbench-soft/workbench-soft.github.io/pull/1254),
 [#1261](https://github.com/workbench-soft/workbench-soft.github.io/pull/1261),
 [#1264](https://github.com/workbench-soft/workbench-soft.github.io/pull/1264),
@@ -1803,11 +1803,28 @@ deletion and explicit accessible confirmation. The historical inventory audit
 [47935174846](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47935174846)
 verified zero profile objects and stored objects, and 47 Worker versions and
 47 deployments through the pre-profile baseline. No existing data requiring
-migration was detected. The isolated Worker acceptance
+migration was found. The initial isolated Worker acceptance
 [47935073216](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47935073216)
-passed for source `f2d3bfa2`: build, two settled workshop links removed,
-two devices revoked, unused transfer denied and workshop credit responses retained.
-The independent test workflow now also runs focused regression, lint and type checks.
-The production transport incident and cumulative CI/release checks remain open.
+passed its HTTP and alarm cleanup checks.
+
+[#1319](https://github.com/workbench-soft/workbench-soft.github.io/pull/1319)
+and the follow-up repairs through
+[#1325](https://github.com/workbench-soft/workbench-soft.github.io/pull/1325)
+add real mobile Chromium confirmation, keyboard cancellation, accessible
+targets, reflow and focus restoration. The rerun of
+[47979217799](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47979217799)
+on `c5bd030a685b2a934c2c017da15b23d9d2cdb58e` passed formatting,
+lint, strict types, 67 focused tests across 30 files, build, automated WCAG
+2.2 AA checks and real deletion with two settled workshop links removed,
+two devices revoked, unused transfer denied and workshop credit responses
+retained. The test uses only disposable local storage.
+
+Production transport recovered on the earlier release
+`b7420acd051950b91d3fecb1c85b5261b1c52034`:
+[Games 47970747299](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47970747299)
+verified exact HTTP/compiled assets, socket resume and 2/4/12-peer recovery.
+That is not release evidence for the current candidate. Its Games run was
+cancelled after a documentation-only push. Cumulative checks, exact-source
+production acceptance and the profile abuse/admission rollout gates remain.
 Profile and erasure flags stay disabled. Neither parent issue #390 nor #392 is
 closed by these results. See [the custom missions guide](../../apps/games/docs/kinetic-custom-missions.md).
