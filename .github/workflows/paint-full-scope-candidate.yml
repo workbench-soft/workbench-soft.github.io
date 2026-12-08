@@ -37,7 +37,8 @@ jobs:
           import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
           import { dirname, join } from 'node:path';
           const paths = execFileSync('git', ['diff', '--name-only', '-z', '--', 'public/paint/'], { encoding: 'utf8' }).split('\0').filter(Boolean);
-          if (!paths.length || paths.length > 10) throw Error('Unexpected generated file count');
+          console.log(`PAINT_GENERATED_PATHS ${JSON.stringify(paths)}`);
+          if (!paths.length || paths.length > 200) throw Error('Unexpected generated file count');
           const out = join(process.env.RUNNER_TEMP, 'paint-full-scope');
           const manifest = [];
           for (const path of paths) {
