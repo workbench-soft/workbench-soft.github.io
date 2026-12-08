@@ -180,6 +180,9 @@ exponential retry delays capped at 15 minutes. Remote writes merge
 idempotently, including delivery for disconnected players. Acknowledging an
 older snapshot cannot discard credit earned during the request. The room
 does not wait for remote delivery before committing a victory.
+The recovery tests include a remote commit followed by a failed local delivery
+acknowledgement write: the pre-scheduled watchdog permits a retry without
+adding another completion or losing previous profile achievements.
 
 The campaign map includes a guest profile panel and a separate verified-profile
 progress filter. Create or transfer a guest profile, explicitly link the current
