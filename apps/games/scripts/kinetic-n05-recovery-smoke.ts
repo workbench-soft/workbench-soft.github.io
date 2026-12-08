@@ -59,10 +59,17 @@ export async function multiPeerRecovery(origin: URL) {
       assert.deepEqual(peer.state?.live, paused.live);
       assert.deepEqual(peer.state?.runControl, paused.runControl);
     }
-    // Leave no live socket in the room, then verify the paused state on a fresh connection.
-    const departed = active.splice(0);
-    for (const peer of departed) peer.socket.close(1000, 'Recovery smoke room empty');
-    await until([], () => departed.every((peer) => peer.socket.readyState === WebSocket.CLOSED), 'all peers closed');
+    // Observe server-side departure counts before closing the final socket.
+    // Local close handshakes may complete later than the authoritative removal.
+    while (active.length > 1) {
+      const leaving = active.pop()!;
+      leaving.socket.close(1000, 'Recovery smoke departure');
+      await until([owner], () => owner.count === active.length, 'paused peer departure');
+      assert.equal(owner.state?.phase, 'paused');
+    }
+    active.pop();
+    owner.socket.close(1000, 'Recovery smoke room empty');
+    await until([], () => owner.socket.readyState === WebSocket.CLOSED, 'final peer closed');
     const reopened = await join();
     await until(active, () => reopened.count === 1, 'empty room reopened');
     assert.equal(reopened.state?.phase, 'paused');
