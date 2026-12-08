@@ -900,3 +900,19 @@ are accepted or printed, and no creation retry is attempted. The same lifecycle
 runs against the disposable loopback Worker in CI; failure-path tests verify
 cleanup and bounded profile creation. Community remains disabled. This change
 prepares activation but does not enable the production publication flag.
+
+### Reviewed private publication activation
+
+The disabled guarded release `9a4edd7740f6ee8249c3ce3c4fc7d1252175dd4e`
+passed [private acceptance 48009743766](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48009743766)
+and [Games deployment 48009743723](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48009743723).
+The Worker confirmed both publication flags disabled, active profiles and
+admission bindings, the exact release, canonical pages and live 2/4/12-peer
+recovery. The separately reviewed activation enables only private publication.
+The reviewed config's `PRIVATE_PUBLICATION_ACTIVATION_PENDING` marker is not a
+Worker binding. While pending, each candidate requires exact-source isolated
+acceptance and one disposable live lifecycle, including when an interrupted
+previous deploy already enabled the flag. The acceptance workflow covers Games
+changes so a superseding commit can satisfy the same exact-source gate. Clear
+the marker only after recorded successful live activation evidence; routine
+verified deployments do not create synthetic profiles. Community remains off.
