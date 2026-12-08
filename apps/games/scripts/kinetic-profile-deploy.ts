@@ -53,13 +53,8 @@ async function deploy() {
   const secret = prepareProfileSecret(previous);
   const directory = secret ? mkdtempSync(join(tmpdir(), 'kinetic-profile-')) : undefined;
   try {
-    const args = [
-      'exec',
-      'wrangler',
-      'deploy',
-      ...profileDeploymentArgs(target),
-      ...publicationDeploymentArgs(publication.target),
-    ];
+    const args = ['exec', 'wrangler', 'deploy', ...profileDeploymentArgs(target)];
+    args.push(...publicationDeploymentArgs(publication.target));
     if (directory && secret) {
       const file = join(directory, 'secrets.json');
       writeFileSync(file, JSON.stringify(secret), { mode: 0o600, flag: 'wx' });
