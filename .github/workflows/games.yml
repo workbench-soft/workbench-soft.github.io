@@ -9,6 +9,11 @@ on:
     branches: [main]
     paths: ['apps/**', 'registry.json', '.github/workflows/games.yml']
   workflow_dispatch:
+    inputs:
+      verify_profile_activation:
+        description: Verify enabled guest profile revocation using one disposable profile
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -114,6 +119,7 @@ jobs:
         working-directory: apps/games
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          KINETIC_VERIFY_PROFILE_ACTIVATION: ${{ inputs.verify_profile_activation }}
         run: mise x -- node scripts/kinetic-profile-deploy.ts
       - name: Verify deployed Kinetic HTTP and room transport
         working-directory: apps/games

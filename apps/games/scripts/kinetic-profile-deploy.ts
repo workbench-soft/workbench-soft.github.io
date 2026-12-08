@@ -1,8 +1,15 @@
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { deploymentBindings, prepareProfileSecret, verifyProfileDeployment } from './kinetic-profile-deploy-policy.ts';
+import {
+  deploymentBindings,
+  prepareProfileSecret,
+  profileConfigState,
+  profileDeploymentState,
+  verifyProfileDeployment,
+} from './kinetic-profile-deploy-policy.ts';
+import { verifyLiveProfileActivation } from './kinetic-profile-live-activation.ts';
 
 async function settings() {
   const account = process.env.CLOUDFLARE_ACCOUNT_ID;
@@ -19,7 +26,15 @@ async function settings() {
 }
 
 async function deploy() {
-  const secret = prepareProfileSecret(await settings());
+  const previous = await settings();
+  const before = profileDeploymentState(previous);
+  const target = profileConfigState(readFileSync('wrangler.jsonc', 'utf8'));
+  if (before === 'disabled' && target === 'enabled') {
+    verifyProfileDeployment(previous);
+    const audit = spawnSync('node', ['scripts/kinetic-profile-inventory-run.ts'], { stdio: 'inherit' });
+    if (audit.status !== 0) throw Error('Pre-activation historical inventory failed');
+  }
+  const secret = prepareProfileSecret(previous);
   const directory = secret ? mkdtempSync(join(tmpdir(), 'kinetic-profile-')) : undefined;
   try {
     const args = ['exec', 'wrangler', 'deploy'];
@@ -34,11 +49,23 @@ async function deploy() {
   } finally {
     if (directory) rmSync(directory, { recursive: true, force: true });
   }
-  verifyProfileDeployment(await settings());
+  const deployed = await settings();
+  verifyProfileDeployment(deployed);
+  const after = profileDeploymentState(deployed);
+  if (after !== target) throw Error('Deployed profile flags differ from checked-in configuration');
   console.info(
     'KINETIC_PROFILE_DEPLOYMENT',
-    JSON.stringify({ secretPresent: true, rateBindingsPresent: true, secretProvisioned: !!secret }),
+    JSON.stringify({
+      secretPresent: true,
+      rateBindingsPresent: true,
+      secretProvisioned: !!secret,
+      profileState: after,
+    }),
   );
+  if ((before === 'disabled' && after === 'enabled') || process.env.KINETIC_VERIFY_PROFILE_ACTIVATION === 'true') {
+    if (after !== 'enabled') throw Error('Profile activation smoke requires enabled deletion');
+    await verifyLiveProfileActivation(process.env.GITHUB_SHA);
+  }
 }
 
 try {
