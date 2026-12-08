@@ -13,6 +13,8 @@ on:
       - 'apps/games/src/kinetic/*guest-profile*.ts'
       - 'apps/games/src/components/kinetic/*GuestProfile*.tsx'
       - 'apps/games/src/components/kinetic/CampaignBrowser.tsx'
+      - 'apps/games/src/pages/kinetic-profile.astro'
+      - 'apps/games/src/site/kinetic-privacy.ts'
       - 'apps/games/src/components/kinetic/guest-profile-test-fixture.ts'
       - 'apps/games/src/styles/kinetic/**'
       - 'apps/games/scripts/kinetic-smoke-accessibility.ts'
@@ -43,9 +45,9 @@ jobs:
       - run: mise x -- pnpm install --frozen-lockfile
       - name: Check profile acceptance formatting and report exact repair
         run: |
-          if ! mise x -- pnpm exec oxfmt --check apps/games/scripts/kinetic-profile-acceptance*.ts apps/games/worker/machine-profile-ingress*.ts apps/games/worker/index.ts apps/games/scripts/kinetic-profile-deploy*.ts; then
-            mise x -- pnpm exec oxfmt apps/games/scripts/kinetic-profile-acceptance*.ts apps/games/worker/machine-profile-ingress*.ts apps/games/worker/index.ts apps/games/scripts/kinetic-profile-deploy*.ts
-            git diff -- apps/games/scripts/kinetic-profile-acceptance*.ts apps/games/worker/machine-profile-ingress*.ts apps/games/worker/index.ts apps/games/scripts/kinetic-profile-deploy*.ts
+          if ! mise x -- pnpm exec oxfmt --check apps/games/scripts/kinetic-profile-acceptance*.ts apps/games/worker/machine-profile-ingress*.ts apps/games/worker/index.ts apps/games/scripts/kinetic-profile-deploy*.ts apps/games/src/components/kinetic/GuestProfile*.tsx; then
+            mise x -- pnpm exec oxfmt apps/games/scripts/kinetic-profile-acceptance*.ts apps/games/worker/machine-profile-ingress*.ts apps/games/worker/index.ts apps/games/scripts/kinetic-profile-deploy*.ts apps/games/src/components/kinetic/GuestProfile*.tsx
+            git diff -- apps/games/scripts/kinetic-profile-acceptance*.ts apps/games/worker/machine-profile-ingress*.ts apps/games/worker/index.ts apps/games/scripts/kinetic-profile-deploy*.ts apps/games/src/components/kinetic/GuestProfile*.tsx
             exit 1
           fi
   isolated:
