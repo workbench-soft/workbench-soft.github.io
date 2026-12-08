@@ -6,7 +6,6 @@ import { parsePlayerSession, createPlayerAttempt } from '../src/shared/machine-c
 import { playerChallengeFromDraft } from '../src/shared/machine-custom-player.ts';
 import { accessibilitySmoke } from './kinetic-smoke-accessibility.ts';
 import type { Profile } from './kinetic-profile-acceptance-http.ts';
-
 import { openShared, buildAndSolve, exportedFile } from './kinetic-custom-acceptance-browser-page.ts';
 
 export async function browserRemix(codes: { viewer: string; player: string; editor: string }, recipient: Profile) {
@@ -17,7 +16,9 @@ export async function browserRemix(codes: { viewer: string; player: string; edit
     const viewer = await context.newPage();
     await openShared(viewer, codes.viewer);
     await viewer.getByText('Viewer access · Read-only mission', { exact: true }).waitFor();
-    const forbidden = viewer.getByRole('button', { name: /Test construction|Save attempt checkpoint|Create private remix draft/ });
+    const forbidden = viewer.getByRole('button', {
+      name: /Test construction|Save attempt checkpoint|Create private remix draft/,
+    });
     assert.equal(await forbidden.count(), 0);
     await viewer.close();
 
