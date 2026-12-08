@@ -15,7 +15,7 @@ async function write(page: Page, button: Locator, action: string, status: number
 export async function submitInBrowser(page: Page, selected: Locator) {
   const summary = selected.getByText('Publish to community', { exact: true });
   await summary.press('Enter');
-  const panel = selected.locator('details').filter({ has: summary });
+  const panel = summary.locator('..');
   await panel.getByRole('button', { name: 'Check community status' }).click();
   await panel.getByText('Community status: Private — not submitted', { exact: true }).waitFor();
   const submit = panel.getByRole('button', { name: 'Submit for community review' });
@@ -29,8 +29,9 @@ export async function submitInBrowser(page: Page, selected: Locator) {
 }
 
 export async function moderateInBrowser(page: Page, panel: Locator, reported = false) {
+  await page.bringToFront();
   const summary = panel.getByText('Community moderation', { exact: true });
-  const section = panel.locator('details').filter({ has: summary });
+  const section = summary.locator('..');
   if (!(await summary.evaluate((node) => node.parentElement?.hasAttribute('open')))) await summary.press('Enter');
   await section.getByRole('button', { name: 'Refresh review queue' }).click();
   await section.getByRole('button', { name: 'Inspect Browser Catch' }).click();

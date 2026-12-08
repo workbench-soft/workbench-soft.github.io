@@ -23,7 +23,7 @@ export async function openCustomCampaign(page: Page, signedIn = false) {
 export async function openCatalog(panel: Locator) {
   const summary = panel.getByText('Community missions', { exact: true });
   await summary.press('Enter');
-  return panel.locator('details.community-browser').filter({ has: summary });
+  return summary.locator('..');
 }
 
 export async function refreshCatalog(page: Page, catalog: Locator) {
