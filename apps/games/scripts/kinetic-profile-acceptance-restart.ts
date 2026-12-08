@@ -51,7 +51,7 @@ async function prepare(): Promise<Saved> {
     peer.send({ t: 'link', from: driver, to: 'challenge-receiver' });
     await waitForCreditPeer(peer, (state) => state.design.links.length === 1, 'connection saved');
     peer.send({ t: 'play' });
-    const snapshot = await waitForCreditPeer(peer, (state) => state.won && state.roomCompleted === 1, 'victory committed');
+    const snapshot = await waitForCreditPeer(peer, (state) => state.won && state.roomCompleted === 1, 'saved victory');
     await waitForLink(room, profile, true, 20000);
     const roomCredit = await credits(room);
     const profileCredit = await readCredit(profile);
