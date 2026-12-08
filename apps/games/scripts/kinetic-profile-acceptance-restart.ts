@@ -5,8 +5,16 @@ import { currentMissionProgressIdentity } from '../src/shared/machine-mission-pr
 import { openCreditPeer, waitForCreditPeer } from './kinetic-profile-acceptance-credit-peer.ts';
 import { waitForLink } from './kinetic-profile-acceptance-link.ts';
 import {
-  createProfile, createWorkshop, credits, issueTransfer, json, profilePost, redeemTransfer, status,
-  type Profile, type Workshop,
+  createProfile,
+  createWorkshop,
+  credits,
+  issueTransfer,
+  json,
+  profilePost,
+  redeemTransfer,
+  status,
+  type Profile,
+  type Workshop,
 } from './kinetic-profile-acceptance-http.ts';
 
 const level = -19;
