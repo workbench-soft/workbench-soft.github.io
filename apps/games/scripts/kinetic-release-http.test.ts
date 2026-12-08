@@ -46,9 +46,7 @@ describe('Kinetic release HTML consistency', () => {
   it('does not retry malformed unstamped pages even when propagation waiting is enabled', async () => {
     const fetcher = vi.fn<typeof fetch>().mockResolvedValueOnce(page('<head></head>'));
     vi.stubGlobal('fetch', fetcher);
-    await expect(verifyAssets(origin, commit, '/games/kinetic-profile/', 5000)).rejects.toThrow(
-      'observed missing',
-    );
+    await expect(verifyAssets(origin, commit, '/games/kinetic-profile/', 5000)).rejects.toThrow('observed missing');
     expect(fetcher).toHaveBeenCalledTimes(1);
   });
 
