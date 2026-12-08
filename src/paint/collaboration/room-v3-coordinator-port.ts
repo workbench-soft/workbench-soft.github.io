@@ -11,6 +11,7 @@ import type { createV3CoordinatorActive } from './room-v3-coordinator-active';
 import type { createRoomControlsState } from './room-controls-state';
 import type { SharedRoomControlsPort } from './shared-room-types';
 import type { V3CoordinatorSettings } from './room-v3-coordinator-types';
+
 export function createV3CoordinatorPort(
   context: V3MembershipContext & {
     target: Document;
