@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { setTimeout as delay } from 'node:timers/promises';
 import type { Blueprint, Body } from '../src/shared/machine.ts';
 import type { RunControlView } from '../src/shared/machine-run-control-command.ts';
+import { isParticipant, type Participant } from '../src/shared/machine-participant.ts';
 import type { Command } from '../src/shared/machine-commands.ts';
 import type { Workshop } from './kinetic-profile-acceptance-http.ts';
 
@@ -31,6 +32,7 @@ export function openCreditPeer(workshop: Workshop) {
   });
   let snapshot: Snapshot | null = null;
   let count = 0;
+  let member: Participant | undefined;
   let position: FramePosition | undefined;
   let frames = 0;
   let failure = '';
@@ -41,6 +43,7 @@ export function openCreditPeer(workshop: Workshop) {
   socket.addEventListener('message', (event) => {
     try {
       const message = JSON.parse(String(event.data)) as Snapshot & { t: string; count?: number };
+      if (message.t === 'welcome' && 'member' in message && isParticipant(message.member)) member = message.member;
       if (message.t === 'state') snapshot = message;
       if (message.t === 'state' || message.t === 'peers') count = message.count ?? count;
       if (message.t === 'frame') {
@@ -56,7 +59,7 @@ export function openCreditPeer(workshop: Workshop) {
   socket.addEventListener('error', () => (failure = 'upgrade or transport error'));
   socket.addEventListener('close', (event) => (failure ||= 'closed (' + event.code + ')'));
   return {
-    read: () => ({ snapshot, count, failure, position }),
+    read: () => ({ snapshot, count, failure, position, member }),
     send,
     close: () => socket.close(),
   };

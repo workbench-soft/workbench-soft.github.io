@@ -209,9 +209,12 @@ but loses its acknowledgement: both devices must already see the credit while
 the room still has pending delivery. After a hard restart, the normal Worker
 must settle that delivery without adding or changing any completion.
 Temporary configuration, credentials and storage are removed.
-A fourth case keeps a real socket connected during a sandbox simulation until
-an active checkpoint is due, kills the Worker before the client disconnects,
-and checks the reconstructed paused run, revision and identity. An isolated
+A fourth case runs separate sandbox rooms with 2, 4 and 12 distinct
+private-workshop members connected until an active checkpoint is due, then
+kills the Worker before any deliberate client disconnect. All members must
+rejoin with their original identities and roles and agree on the restored
+paused run, revision, design, checkpoint and completion history. An editor
+must resume the same world and all clients must receive advancing frames. An isolated
 Worker subclass records the actual live positions, velocities, goals and
 signals at the committed checkpoint tick before the crash; recovery with the
 normal entrypoint must match that witness within 1e-6. Node replay differences
