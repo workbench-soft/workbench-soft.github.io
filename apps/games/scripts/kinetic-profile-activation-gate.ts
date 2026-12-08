@@ -19,7 +19,9 @@ export function profileAcceptanceState(value: unknown, expected: string) {
 async function waitForAcceptance(expected: string | undefined, token: string | undefined, scope: 'profile' | 'custom') {
   if (!expected || !/^[a-f0-9]{40}$/.test(expected) || !token) throw Error('Activation acceptance credentials missing');
   const url = new URL(
-    'https://api.github.com/repos/workbench-soft/workbench-soft.github.io/actions/workflows/kinetic-' + scope + '-acceptance.yml/runs',
+    'https://api.github.com/repos/workbench-soft/workbench-soft.github.io/actions/workflows/kinetic-' +
+      scope +
+      '-acceptance.yml/runs',
   );
   url.searchParams.set('head_sha', expected);
   url.searchParams.set('event', 'push');

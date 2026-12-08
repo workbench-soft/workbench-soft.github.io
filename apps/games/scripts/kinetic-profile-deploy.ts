@@ -53,7 +53,8 @@ async function deploy() {
   const secret = prepareProfileSecret(previous);
   const directory = secret ? mkdtempSync(join(tmpdir(), 'kinetic-profile-')) : undefined;
   try {
-    const args = ['exec', 'wrangler', 'deploy', ...profileDeploymentArgs(target), ...publicationDeploymentArgs(publication.target)];
+    const args = ['exec', 'wrangler', 'deploy', ...profileDeploymentArgs(target)];
+    args.push(...publicationDeploymentArgs(publication.target));
     if (directory && secret) {
       const file = join(directory, 'secrets.json');
       writeFileSync(file, JSON.stringify(secret), { mode: 0o600, flag: 'wx' });
@@ -71,7 +72,10 @@ async function deploy() {
   if (after !== target) throw Error('Deployed profile flags differ from checked-in configuration');
   if (publicationDeploymentState(deployed) !== publication.target) throw Error('Deployed publication flags differ');
   await verifyPublicationBoundary(new URL('https://games.workbench-soft.com'), publication.target);
-  console.info('KINETIC_PUBLICATION_DEPLOYMENT', JSON.stringify({ private: publication.target, community: 'disabled' }));
+  console.info(
+    'KINETIC_PUBLICATION_DEPLOYMENT',
+    JSON.stringify({ private: publication.target, community: 'disabled' }),
+  );
   console.info(
     'KINETIC_PROFILE_DEPLOYMENT',
     JSON.stringify({
