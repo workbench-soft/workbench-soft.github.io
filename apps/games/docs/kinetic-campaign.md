@@ -130,9 +130,11 @@ running client also reconnects if accepted physics frames stop for 10 seconds,
 even if transport heartbeat replies continue. Hidden and idle clients do not
 run this stream watchdog.
 
-These changes are merged in #1035, #1037, #1043 and #1047; final cumulative
-production acceptance remains pending. Account-backed cross-device progress
-and the complete multiplayer recovery acceptance matrix are separate work.
+The cumulative production release `36821dcf` verified HTTP and compiled assets,
+shared WebSocket transport, resumed paused state and room recovery with 2, 4
+and 12 peers. This is scoped recovery evidence, not the complete multiplayer
+fault-injection or account-backed synchronization acceptance matrix. See the
+[Games release run](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47989652625).
 
 ## Versioned verified credits (profile foundation)
 
@@ -157,11 +159,13 @@ outstanding transfer codes. Sessions expire after one year; signing out of the
 last device without another authorized device leaves the guest profile
 unrecoverable. Codes belong in request bodies, not links or backups.
 
-These are backend guest-profile identity endpoints, not signed-in accounts.
-The public route is disabled by default (`PROFILE_API_ENABLED=0`) until
-abuse controls and recovery acceptance are ready. Same-origin availability reads
-return an explicit disabled state without accessing profile storage; writes and
-workshop links stay blocked while disabled.
+These are guest-profile identity endpoints, not account-provider sign-in.
+The local/default Worker configuration keeps profiles disabled. Production
+browser profiles and erasure were activated together on release `36821dcf`
+after the isolated acceptance, ingress limits and deployment inventory checks
+passed. Native profile access, custom publication and community remain gated.
+When profiles are disabled, same-origin availability reads report that state
+without accessing profile storage; writes and workshop links stay blocked.
 An explicit room-to-profile link requires both same-origin authenticated
 sessions. A room participant can link to only one profile; a conflicting
 link is refused. The room commits the earned-credit ledger and its delivery
@@ -179,10 +183,18 @@ sign-out. Codes stay in memory and request bodies, never in local backups.
 Profile results are not copied into the device ledger or shared workshop history.
 An unavailable profile clears its displayed results until refreshed.
 
-Account-provider integration, abuse limits,
-unlink/deletion controls and cross-device acceptance remain open. Offline data
-and arbitrary browser credit writes are never trusted as
-verified results. The storage tests do not establish signed-in synchronization.
+To permanently delete a guest profile, use the explicit confirmation in the
+profile panel or the [profile deletion page](https://games.workbench-soft.com/games/kinetic-profile/).
+Deletion revokes the devices and unused transfer codes and schedules bounded
+cleanup of linked workshops; it does not erase the shared workshop's earned
+credit ledger. Isolated acceptance verified two-workshop cleanup, ingress limits
+and device/transfer revocation; the production activation smoke independently
+verified revocation for a disposable profile. See the
+[custom missions and privacy guide](kinetic-custom-missions.md) and
+[release evidence](../../../specs/kinetic-studio/08-status.md).
+Account-provider integration, native identity and complete cross-device progress
+acceptance remain open. Offline data and arbitrary browser credit writes are
+never trusted as verified results.
 
 ## Content and compatibility contract
 
