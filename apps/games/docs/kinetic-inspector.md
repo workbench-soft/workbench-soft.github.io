@@ -166,6 +166,9 @@ For focused verification, the Kinetic inspector acceptance workflow runs
 on the relevant main changes or manual dispatch, with per-commit
 concurrency. It does not replace the full Games, browser or production
 gates. Its screenshot artifact records the exact checked source.
+The full Chromium quality workflow also retains independent main-commit runs
+(including manual retries), while superseded pull-request runs are cancelled.
+These checks run against a local Worker and never deploy an older commit.
 
 ### Replay launcher language
 
