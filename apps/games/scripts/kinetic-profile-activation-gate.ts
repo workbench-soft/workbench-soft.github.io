@@ -9,9 +9,9 @@ function record(value: unknown): RecordValue {
 export function profileAcceptanceState(value: unknown, expected: string) {
   const runs = record(value).workflow_runs;
   if (!Array.isArray(runs)) throw Error('Invalid acceptance metadata');
-  const run = runs.map(record).find((item) =>
-    item.head_sha === expected && item.head_branch === 'main' && item.event === 'push',
-  );
+  const matches = (item: RecordValue) =>
+    item.head_sha === expected && item.head_branch === 'main' && item.event === 'push';
+  const run = runs.map(record).find(matches);
   if (!run || run.status !== 'completed') return 'pending';
   return run.conclusion === 'success' ? 'success' : 'failure';
 }
