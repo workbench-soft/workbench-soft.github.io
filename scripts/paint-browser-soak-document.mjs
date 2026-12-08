@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
 import { drag, pixel } from './paint-browser-move.mjs';
+import { verifySoakExports } from './paint-browser-soak-export.mjs';
 
 export const width = 4000;
 export const height = 2000;
@@ -63,7 +63,7 @@ export async function exerciseSoakBatch(page, batchRows) {
   return durations;
 }
 
-export async function verifySoakReloadAndExport(page) {
+export async function verifySoakReloadAndExport(page, sampleMemory) {
   await page.reload();
   await page.waitForFunction(() => document.querySelector('#image').width === 4000);
   for (const y of rows) assert.deepEqual(await pixel(page, 1500, y), black, 'recovered stroke at ' + y);
@@ -71,16 +71,5 @@ export async function verifySoakReloadAndExport(page) {
   assert.deepEqual(await pixel(page, 1500, rows.at(-1)), white);
   await page.locator('#redo').click();
   assert.deepEqual(await pixel(page, 1500, rows.at(-1)), black);
-  await page.locator('#save[data-paint-react]').click();
-  await page.locator('#exportDialog[data-paint-modal]').waitFor();
-  await page.locator('#exportFormat').selectOption('image/png');
-  await page.locator('#exportWidth').fill(String(width));
-  await page.locator('#exportHeight').fill(String(height));
-  const download = page.waitForEvent('download');
-  await page.locator('#exportConfirm').click();
-  const png = await readFile(await (await download).path());
-  assert.equal(png.subarray(0, 8).toString('hex'), '89504e470d0a1a0a');
-  assert.equal(png.readUInt32BE(16), width);
-  assert.equal(png.readUInt32BE(20), height);
-  return { bytes: png.length, width, height };
+  return verifySoakExports(page, rows, sampleMemory);
 }
