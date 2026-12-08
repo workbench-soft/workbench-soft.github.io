@@ -46,3 +46,14 @@ export function verifyProfileDeployment(bindings: Binding[]) {
     if (limiter?.type !== 'ratelimit') throw Error('Profile rate-limit binding missing after deployment');
   }
 }
+
+export function profileDeploymentState(bindings: Binding[]) {
+  const flags = ['PROFILE_API_ENABLED', 'PROFILE_ERASURE_ENABLED'].map((name) => {
+    const flag = findBinding(bindings, name);
+    if (flag?.type !== 'plain_text' || (flag.text !== '0' && flag.text !== '1'))
+      throw Error('Invalid profile deployment flag');
+    return flag.text;
+  });
+  if (flags[0] !== flags[1]) throw Error('Profile creation and deletion must be activated together');
+  return flags[0] === '1' ? 'enabled' : 'disabled';
+}

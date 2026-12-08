@@ -728,3 +728,20 @@ also applies to guest accounts. The native in-app flow, Play Console Data
 safety/deletion URL and any applicable store review remain separate release
 evidence. Do not claim store compliance or enable a native account flow
 solely on the basis of this web page.
+
+### First live profile activation smoke
+
+The serialized deployment compares the explicit live profile and erasure
+flags before and after upload; they must be paired. On the first transition
+from disabled to enabled, it verifies the exact deployed release and signed-out
+availability, creates one disposable guest profile, issues a second device and
+an unused transfer, requests deletion and checks both devices and the transfer
+are revoked. It never accepts a caller-supplied profile identity or credential,
+creates no workshops, prints no credentials and attempts cleanup on failure
+before acknowledgement. The revocation marker remains as for any deletion.
+Normal deployments do not create profiles. An explicit main Games workflow
+dispatch with verify_profile_activation can repeat this bounded check if needed.
+A failed smoke fails the release; it is not proof of physical cleanup, and a
+network failure before receipt of a credential can leave a disposable profile.
+Isolated acceptance remains authoritative for alarm-driven cleanup. Do not
+activate flags until isolated acceptance and applicable release gates pass.

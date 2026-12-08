@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import {
   deploymentBindings,
   prepareProfileSecret,
+  profileDeploymentState,
   PROFILE_SECRET,
   verifyProfileDeployment,
 } from './kinetic-profile-deploy-policy.ts';
@@ -33,6 +34,15 @@ describe('Profile admission deployment policy', () => {
       'flags must be disabled',
     );
     expect(() => prepareProfileSecret(disabled, () => 'invalid')).toThrow('Invalid generated admission key');
+  });
+
+  it('requires paired, explicit live profile flags', () => {
+    expect(profileDeploymentState(disabled)).toBe('disabled');
+    expect(profileDeploymentState(disabled.map((flag) => ({ ...flag, text: '1' })))).toBe('enabled');
+    expect(() => profileDeploymentState(disabled.slice(0, 1))).toThrow('Invalid profile deployment flag');
+    expect(() => profileDeploymentState([{ ...disabled[0], text: '1' }, disabled[1]])).toThrow(
+      'must be activated together',
+    );
   });
 
   it('fails closed on ambiguous, plaintext or missing bindings', () => {
