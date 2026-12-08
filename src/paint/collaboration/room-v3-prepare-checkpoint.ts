@@ -17,24 +17,30 @@ export async function prepareV3Checkpoint(options: {
   identity: RoomV3DraftIdentity;
   state: RoomV3State;
   projection: CorrectionProjection;
+  retained?: { state: RoomV3State; projection: CorrectionProjection };
   id: string;
   stage: (input: RoomAssetInput) => Promise<string>;
   assertCurrent: () => void;
 }): Promise<V3CheckpointDraft> {
-  const { identity, projection, assertCurrent } = options;
+  const { identity, assertCurrent, retained } = options;
+  const projection = retained?.projection ?? options.projection;
   assertCurrent();
   const state = readRoomV3State(options.state, {
     ...identity,
     epoch: options.state.epoch,
     revision: options.state.revision,
   });
-  if (state.member.role !== 'owner') throw new SharedRoomFailure('access');
+  if (state.member.role === 'viewer' || (!retained && state.member.role !== 'owner'))
+    throw new SharedRoomFailure('access');
+  const source = retained?.state ?? state;
+  if (retained && (source.epoch >= state.epoch || source.revision >= state.revision))
+    throw new SharedRoomFailure('generation');
   const snapshot = projection.snapshot,
     raster = snapshot.raster;
   const { width, height } = raster.header;
   if (
-    raster.epoch !== state.epoch ||
-    projection.raster.epoch !== state.epoch ||
+    raster.epoch !== source.epoch ||
+    projection.raster.epoch !== source.epoch ||
     projection.raster.width !== width ||
     projection.raster.height !== height
   )
@@ -63,12 +69,13 @@ export async function prepareV3Checkpoint(options: {
       ...identity,
       version: 1,
       base: state.update,
+      ...(retained ? { retained: { epoch: source.epoch, revision: source.revision, update: source.update } } : {}),
       request: {
         v: 1,
         id: options.id,
         expectedEpoch: state.epoch,
         expectedRevision: state.revision,
-        reason: 'checkpoint',
+        reason: retained ? 'restore' : 'checkpoint',
         retainPrevious: true,
         update: encodeRoomBytes(bytes),
       },
