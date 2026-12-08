@@ -29,8 +29,7 @@ export async function installRepairProbe(page) {
         super.postMessage(request, transfer);
         record.detached = [request.pixels.byteLength, request.coverage.byteLength];
         record.posts++;
-        if (record.mode === 'post')
-          queueMicrotask(() => document.getElementById('aiCancel').click());
+        if (record.mode === 'post') queueMicrotask(() => document.getElementById('aiCancel').click());
       }
 
       terminate() {
