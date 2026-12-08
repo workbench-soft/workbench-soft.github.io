@@ -1,10 +1,16 @@
 import { isParticipant, type Participant } from '../shared/machine-participant.ts';
 import { inviteFrom, privateRoom, roomEndpoint } from './room-address.ts';
+import { offlineWorkshopCopy } from './offline-workshop-copy.ts';
+
+// Mirrors ROOM_FAILURE_HEADER in worker/machine-room-unavailable.ts.
+const ROOM_FAILURE_HEADER = 'x-kinetic-room-failure';
 
 export class MembershipError extends Error {
   constructor(
     message: string,
     readonly retryable = false,
+    /** The daily Durable Objects write budget ran out; it resets at 00:00 UTC. */
+    readonly busy = false,
   ) {
     super(message);
   }
@@ -36,6 +42,8 @@ export async function enrollMember(room: string, url: URL, request: typeof fetch
     const reason = (await response.text().catch(() => '')).trim().slice(0, 160);
     throw new MembershipError(reason || 'Room membership limit reached.');
   }
+  if (response.status === 503 && response.headers.get(ROOM_FAILURE_HEADER) === 'quota')
+    throw new MembershipError(offlineWorkshopCopy().busy, true, true);
   if (!response.ok) throw new MembershipError('Room membership unavailable.', response.status >= 500);
   const member: unknown = await response.json().catch(() => undefined);
   if (!isParticipant(member)) throw new MembershipError('Invalid room membership response.');

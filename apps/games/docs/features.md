@@ -5,6 +5,7 @@
 - **Safety:** Explicit project and invitation links open directly. The previous design remains unchanged when opening a new workshop fails.
 - **Empty workbench:** A hint over an empty workbench names a first part and opens Parts, in nine languages.
 - **Room server down:** A new or public room that never loaded opens an empty local workshop after three failed attempts, or at once offline, so parts still place and run.
+- **Room service busy:** When the daily room write quota runs out, the room and the local workshop say "Room service busy, try after 00:00 UTC." in nine languages.
 - **Access:** Help reopens the chooser. Keyboard, touch, small screens and reduced-motion settings work with the choice cards.
 
 Guide: [guided practice](kinetic-tutorial.md).

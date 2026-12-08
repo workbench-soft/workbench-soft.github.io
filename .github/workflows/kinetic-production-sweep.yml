@@ -1,0 +1,56 @@
+name: Kinetic production sweep
+
+# The Workers Free plan allows 100,000 Durable Object rows written a day for the
+# whole account, and each live suite opens real rooms. Running the suites once a
+# day, late before the 00:00 UTC reset, keeps that budget for players.
+# specs/kinetic-room-quota.md holds the measurement.
+on:
+  schedule:
+    - cron: '30 21 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: kinetic-production-sweep
+  cancel-in-progress: false
+
+jobs:
+  dispatch:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Select the latest successful Games deployment on main
+        id: deployment
+        run: |
+          for run in $(gh api "repos/$GH_REPO/actions/workflows/games.yml/runs?branch=main&status=success&per_page=30" \
+            --jq '.workflow_runs[] | select(.event == "push" or .event == "workflow_dispatch") | .id'); do
+            deployed=$(gh api "repos/$GH_REPO/actions/runs/$run/jobs?filter=latest&per_page=100" \
+              --jq '[.jobs[] | select(.name == "deploy" and .conclusion == "success")] | length')
+            if [[ "$deployed" != 0 ]]; then
+              sha=$(gh api "repos/$GH_REPO/actions/runs/$run" --jq .head_sha)
+              echo "run=$run" >> "$GITHUB_OUTPUT"
+              echo "sha=$sha" >> "$GITHUB_OUTPUT"
+              printf 'Deployment run: https://github.com/%s/actions/runs/%s\n\nSource SHA: %s\n' "$GH_REPO" "$run" "$sha" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+          done
+          echo 'No successful Games deployment among the latest 30 runs on main.' >&2
+          exit 1
+      - name: Dispatch each live suite once
+        env:
+          RUN_ID: ${{ steps.deployment.outputs.run }}
+          SHA: ${{ steps.deployment.outputs.sha }}
+        run: |
+          for suite in accessibility audio n05 v2 w03 w07 w10 w11; do
+            gh workflow run "kinetic-$suite-production.yml" --ref main -f deployment_run_id="$RUN_ID"
+          done
+          gh workflow run kinetic-campaign-production.yml --ref main -f expected_sha="$SHA"
+          gh workflow run kinetic-w04-production.yml --ref main
+          echo 'Dispatched 10 live suites.' >> "$GITHUB_STEP_SUMMARY"

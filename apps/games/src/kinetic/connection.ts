@@ -33,7 +33,7 @@ export async function connect(s: EditorState) {
     openSocket(s);
   } catch (error) {
     if (error instanceof MembershipError && !error.retryable) denyMembership(s, error.message);
-    else reconnectOrLeave(s, () => connect(s));
+    else reconnectOrLeave(s, () => connect(s), undefined, error instanceof MembershipError && error.busy);
   } finally {
     s.connecting = false;
   }

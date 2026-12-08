@@ -125,8 +125,10 @@ Deployment and final package acceptance are recorded in
 
 ## Production verification
 
-The **Kinetic Generator V2 production smoke** workflow runs after a successful
-Games push on `main`. It confirms that the deployment job succeeded and checks
+The **Kinetic Generator V2 production smoke** workflow runs once a day from
+**Kinetic production sweep**, against the latest successful Games push on
+`main`, so live rooms stay inside the daily Durable Objects write quota
+([room quota](../../../specs/kinetic-room-quota.md)). It confirms that the deployment job succeeded and checks
 out that run's exact commit. Its fresh desktop and mobile browser contexts
 exercise V2 placement, wiring, shared victory, credit, reload, reset and seed
 bounds against the production Worker, then check page and console errors,

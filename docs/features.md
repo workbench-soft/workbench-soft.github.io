@@ -20,6 +20,7 @@ Revision history restores an earlier design as a new saved revision.
 
 Offline preparation caches the application files for the displayed build.
 A room that cannot connect opens an empty local workshop, publishable online later.
+A room over its daily write quota says the service is busy until 00:00 UTC.
 Local play uses the shared physics engine and restores compatible saved runs paused.
 Progress files preserve mission versions and merge personal results after a preview.
 Imported results remain unverified; room credentials and permissions stay out of exports.

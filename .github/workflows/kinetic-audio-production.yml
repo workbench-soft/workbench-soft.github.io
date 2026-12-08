@@ -1,9 +1,5 @@
 name: Kinetic audio production
 on:
-  workflow_run:
-    workflows: ['Games']
-    types: [completed]
-    branches: [main]
   workflow_dispatch:
     inputs:
       deployment_run_id:
