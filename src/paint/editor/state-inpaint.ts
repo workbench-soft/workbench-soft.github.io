@@ -3,15 +3,15 @@ import type { EditorInpaintDialog, EditorInpaintForm } from './inpaint-types';
 
 // Initialized in dependency order by the editor entry point.
 class InpaintState {
-  nativeAiDialog!: HTMLDialogElement | null;
-  nativeAiEvents!: AbortController;
-  aiDialog!: EditorInpaintDialog;
-  aiRequest!: AbortController | null;
+  declare nativeAiDialog: HTMLDialogElement | null;
+  declare nativeAiEvents: AbortController;
+  declare aiDialog: EditorInpaintDialog;
+  declare aiRequest: AbortController | null;
   aiRelease: (() => void) | null = null;
-  aiFloating!: boolean;
-  aiStatusRequest!: AbortController | null;
-  aiFormState!: EditorInpaintForm;
-  inpaintActions!: InpaintActions;
+  declare aiFloating: boolean;
+  declare aiStatusRequest: AbortController | null;
+  declare aiFormState: EditorInpaintForm;
+  declare inpaintActions: InpaintActions;
 }
 
 export const inpaint = new InpaintState();

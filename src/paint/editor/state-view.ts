@@ -7,20 +7,20 @@ import type { ViewportState } from '../ui/viewport-types.js';
 
 // Initialized in dependency order by the editor entry point.
 class ViewState {
-  zoom!: number;
-  viewX!: number;
-  viewY!: number;
-  fitMode!: boolean;
-  reducedMotion!: MediaQueryList;
-  viewportMotion!: ReturnType<typeof createViewportMotion>;
-  navigation!: ReturnType<typeof createTouchNavigation<PointerEvent>>;
-  viewportWidth!: number;
-  viewportHeight!: number;
-  viewChanges!: ReturnType<typeof createViewChanges>;
-  viewScheduler!: ReturnType<typeof createViewScheduler>;
-  wheelMode!: ViewportState['wheelMode'];
-  wheelAxis!: Parameters<typeof planWheelNavigation>[2]['axis'] | null;
-  lastWheelAt!: number;
+  declare zoom: number;
+  declare viewX: number;
+  declare viewY: number;
+  declare fitMode: boolean;
+  declare reducedMotion: MediaQueryList;
+  declare viewportMotion: ReturnType<typeof createViewportMotion>;
+  declare navigation: ReturnType<typeof createTouchNavigation<PointerEvent>>;
+  declare viewportWidth: number;
+  declare viewportHeight: number;
+  declare viewChanges: ReturnType<typeof createViewChanges>;
+  declare viewScheduler: ReturnType<typeof createViewScheduler>;
+  declare wheelMode: ViewportState['wheelMode'];
+  declare wheelAxis: Parameters<typeof planWheelNavigation>[2]['axis'] | null;
+  declare lastWheelAt: number;
 }
 
 export const view = new ViewState();

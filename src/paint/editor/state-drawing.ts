@@ -8,13 +8,13 @@ import type { MoveInput } from './input-types.js';
 
 // Initialized in dependency order by the editor entry point.
 class DrawingState {
-  compositeStroke!: ReturnType<typeof createStrokeCompositor>;
-  publishRasterCommit!: ReturnType<typeof publishRasterCommits>;
-  cloneDab!: ReturnType<typeof createCloneStamp>['cloneDab'];
-  cloneLine!: ReturnType<typeof createCloneStamp>['cloneLine'];
-  gestureQueue!: ReturnType<typeof createGestureQueue<MoveInput>>;
-  pointerSessionPorts!: PointerSessionPorts<PointerEvent>;
-  keyboardPorts!: KeyboardPorts<KeyboardEvent>;
+  declare compositeStroke: ReturnType<typeof createStrokeCompositor>;
+  declare publishRasterCommit: ReturnType<typeof publishRasterCommits>;
+  declare cloneDab: ReturnType<typeof createCloneStamp>['cloneDab'];
+  declare cloneLine: ReturnType<typeof createCloneStamp>['cloneLine'];
+  declare gestureQueue: ReturnType<typeof createGestureQueue<MoveInput>>;
+  declare pointerSessionPorts: PointerSessionPorts<PointerEvent>;
+  declare keyboardPorts: KeyboardPorts<KeyboardEvent>;
 }
 
 export const drawing = new DrawingState();

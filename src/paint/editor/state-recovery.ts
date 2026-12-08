@@ -5,23 +5,23 @@ import type { RecoveryDatabase, RecoveryView, RecentPanel } from './recovery-typ
 
 // Initialized in dependency order by the editor entry point.
 class RecoveryState {
-  recoveryId!: string;
-  projectName!: string;
-  originalState!: DocumentSnapshot | null;
-  recoveryDb!: RecoveryDatabase | undefined;
-  recoveryReady!: boolean;
-  recoveryView!: RecoveryView;
-  blendModes!: Set<string>;
-  unsavedProject!: ReturnType<typeof createUnsavedProjectGuard>;
-  hasUnsavedChanges!: () => boolean;
-  confirmDiscard!: (message: string) => Promise<boolean>;
-  recentPanel!: RecentPanel;
-  refreshRecoveryDrafts!: () => Promise<number>;
-  autosave!: ReturnType<typeof createAutosaveController<DocumentSnapshot, unknown>>;
-  recoveryIsCurrent!: () => boolean;
-  scheduleRecovery!: () => void;
-  flushRecovery!: (force?: boolean) => Promise<boolean>;
-  recoveryStartup!: Promise<void>;
+  declare recoveryId: string;
+  declare projectName: string;
+  declare originalState: DocumentSnapshot | null;
+  declare recoveryDb: RecoveryDatabase | undefined;
+  declare recoveryReady: boolean;
+  declare recoveryView: RecoveryView;
+  declare blendModes: Set<string>;
+  declare unsavedProject: ReturnType<typeof createUnsavedProjectGuard>;
+  declare hasUnsavedChanges: () => boolean;
+  declare confirmDiscard: (message: string) => Promise<boolean>;
+  declare recentPanel: RecentPanel;
+  declare refreshRecoveryDrafts: () => Promise<number>;
+  declare autosave: ReturnType<typeof createAutosaveController<DocumentSnapshot, unknown>>;
+  declare recoveryIsCurrent: () => boolean;
+  declare scheduleRecovery: () => void;
+  declare flushRecovery: (force?: boolean) => Promise<boolean>;
+  declare recoveryStartup: Promise<void>;
 }
 
 export const recovery = new RecoveryState();

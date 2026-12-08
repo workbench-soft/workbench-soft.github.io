@@ -7,19 +7,19 @@ import type { DocumentSnapshot, Layer } from './types.js';
 
 // Initialized in dependency order by the editor entry point.
 class ModelState {
-  history!: ReturnType<typeof createHistory<DocumentSnapshot>>;
-  resizeHistory!: WeakSet<DocumentSnapshot>;
-  maxPixels!: number;
-  maxLayerPixels!: number;
-  maxLayers!: number;
-  layers!: Layer[];
-  activeId!: number;
+  declare history: ReturnType<typeof createHistory<DocumentSnapshot>>;
+  declare resizeHistory: WeakSet<DocumentSnapshot>;
+  declare maxPixels: number;
+  declare maxLayerPixels: number;
+  declare maxLayers: number;
+  declare layers: Layer[];
+  declare activeId: number;
   compositionCorrection?: CorrectionStack;
-  ctx!: CanvasRenderingContext2D;
-  loadingProject!: boolean;
-  opacityTransaction!: ReturnType<typeof createOpacityTransaction<DocumentSnapshot>>;
-  documentRevisions!: ReturnType<typeof createDocumentRevisions>;
-  layerFactory!: ReturnType<typeof createLayerFactory<HTMLCanvasElement>>;
+  declare ctx: CanvasRenderingContext2D;
+  declare loadingProject: boolean;
+  declare opacityTransaction: ReturnType<typeof createOpacityTransaction<DocumentSnapshot>>;
+  declare documentRevisions: ReturnType<typeof createDocumentRevisions>;
+  declare layerFactory: ReturnType<typeof createLayerFactory<HTMLCanvasElement>>;
 }
 
 export const model = new ModelState();
