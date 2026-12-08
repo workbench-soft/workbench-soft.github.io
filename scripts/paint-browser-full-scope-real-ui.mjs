@@ -47,16 +47,14 @@ async function installStripedProject(page, target) {
 
 export async function verifyRealFullScopeUI(browser, url, axe) {
   for (const target of ['layer', 'composition']) {
-    const { page, dialog, audit } = await openCorrectionAnalysisFixture(
-      browser,
-      url,
-      axe,
-      false,
-      undefined,
-      (page) => installStripedProject(page, target),
+    const { page, dialog, audit } = await openCorrectionAnalysisFixture(browser, url, axe, false, undefined, (page) =>
+      installStripedProject(page, target),
     );
     try {
-      await dialog.locator('summary').filter({ hasText: /^Scopes$/ }).click();
+      await dialog
+        .locator('summary')
+        .filter({ hasText: /^Scopes$/ })
+        .click();
       const red = dialog.getByRole('figure', { name: 'Red · Histogram', exact: true });
       const reference = 'P05 / P50 / P95: 40 / 40 / 220';
       await red.getByText(/^P05 \/ P50 \/ P95:/).waitFor();
@@ -73,13 +71,15 @@ export async function verifyRealFullScopeUI(browser, url, axe) {
       assert.notEqual(await red.getByText(reference, { exact: true }).count(), 1);
       await page.keyboard.press('Escape');
       await dialog.waitFor({ state: 'hidden' });
-      const original = await page.locator('#image').evaluate((canvas) =>
-        Array.from(canvas.getContext('2d').getImageData(0, 0, 2, 1).data),
-      );
+      const original = await page
+        .locator('#image')
+        .evaluate((canvas) => Array.from(canvas.getContext('2d').getImageData(0, 0, 2, 1).data));
       assert.deepEqual(original, [40, 40, 40, 255, 220, 220, 220, 255]);
     } finally {
       await page.close();
     }
   }
-  console.log('Real full-size scopes: editor layer and composition preserve original pixels and exact stripe histograms');
+  console.log(
+    'Real full-size scopes: editor layer and composition preserve original pixels and exact stripe histograms',
+  );
 }
