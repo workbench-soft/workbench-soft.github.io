@@ -25,7 +25,12 @@ export async function buildPaintEngine({ plugins = [] } = {}) {
   });
   const code = '// Generated from src/paint/editor/index.ts. Run pnpm paint:engine.\n' + result.outputFiles[0].text;
   const imports = Object.values(result.metafile.outputs).flatMap((output) => output.imports);
-  return { code, inputs: Object.keys(result.metafile.inputs), imports };
+  const contributingInputs = Object.values(result.metafile.outputs).flatMap((output) =>
+    Object.entries(output.inputs)
+      .filter(([, contribution]) => contribution.bytesInOutput > 0)
+      .map(([path]) => path),
+  );
+  return { code, inputs: Object.keys(result.metafile.inputs), contributingInputs, imports };
 }
 
 if (import.meta.main) {

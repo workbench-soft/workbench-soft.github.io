@@ -17,7 +17,7 @@ import { capture } from './project-open.js';
 import { say, value, toolValue } from './tool-settings.js';
 import { makeCanvas } from './surfaces.js';
 import { transformFramePresentation } from '../engine/transform-frame.js';
-import { flood } from '../../../public/paint/modules/flood-fill.js';
+import { flood } from '../engine/flood-fill.js';
 
 export function refreshTransformFrame() {
   const frame = requiredElement('transformFrame', HTMLDivElement);

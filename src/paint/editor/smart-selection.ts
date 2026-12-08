@@ -13,7 +13,7 @@ import { refreshTransformFrame } from './selection-preview.js';
 import { allowSharedTool } from './shared-access.js';
 import { smartMaskSurface } from '../engine/smart-selection-raster.js';
 import { selectSmartObject } from '../engine/smart-object-selection.js';
-import { objectAtPoint, sourceForObject } from '../../../public/paint/modules/smart-object-layers.js';
+import { objectAtPoint, sourceForObject } from '../engine/smart-object-layers.js';
 import { selectSmartPoint } from '../engine/smart-selection.js';
 import { setSmartTarget } from './smart-target.js';
 export { refreshSmartCursor, setSmartTarget, smartKeyboard } from './smart-target.js';

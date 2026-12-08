@@ -12,7 +12,7 @@ import { activeLayer } from './document-state.js';
 import { restore } from './document-restore.js';
 import { scheduleView } from './viewport-render.js';
 import { updateGuide } from './tool-palette.js';
-import { projectRasterLayers } from '../../../public/paint/modules/raster-projection-surface.js';
+import { projectRasterLayers } from '../engine/raster-projection-surface.js';
 import { projectSharedLayerMetadata } from '../engine/shared-layer-projection.js';
 
 export function createSharedProjectionPorts(): Pick<EditorSharedPorts, 'apply' | 'replaceDocument' | 'updateLayers'> {
