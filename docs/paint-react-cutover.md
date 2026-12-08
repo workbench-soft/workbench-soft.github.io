@@ -52,6 +52,10 @@ The Inpaint and Upscale dialog ports, floating drag and native Upscale action di
 
 The export controller, native field binding and native export presentation now use canonical TypeScript and shared editor/React export contracts. Native input values are strings, matching HTML input semantics. Typed direct regressions cover size/format fields, pending open replay, cancellation, stale request exclusion and handoff cleanup. Generated runtime parity uses canonical formatting; native fallback remains until P19 is verified.
 
+## Typed native layers checkpoint (2026-12-08)
+
+Layer commands, keyed native rows, thumbnail copying and rename requests now use canonical TypeScript and the existing React-facing layer contracts. Generated standalone paths retain behavior and regression coverage for event ownership, row identity and focus. Native fallback remains until P19 is verified.
+
 ## Physical Windows acceptance
 
 Use a disposable test image/project; do not clear the browser profile, IndexedDB or existing model cache. On the actual Windows device, start PowerShell in the workspace root. With internet connected, launch the normal Paint shortcut or run:
