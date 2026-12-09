@@ -262,6 +262,14 @@ checkpoint to the same winning tick. Two profile credentials receive exactly
 one achievement, idle editors and viewers receive none, and repeating victory
 does not change either ledger.
 
+Shared room campaign storage uses the same bounded versioned credit format
+as personal ledgers. The numeric completion count remains a distinct-mission
+count; a new validated rules/solver version is appended without discarding
+previous identities. Legacy numeric victories remain unversioned until a
+new validated victory. Duplicate versions do not rewrite the shared ledger;
+capacity limits preserve earlier credit without rejecting a new room result.
+Older readers still see the numeric completion list and first identities.
+
 The campaign map includes a guest profile panel and a separate verified-profile
 progress filter. Create or transfer a guest profile, explicitly link the current
 workshop, refresh delivered achievements, revoke other devices, and confirm

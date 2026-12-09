@@ -1,7 +1,7 @@
 import { isRoomRecord, migrateRoomRecord, type RoomRecord } from '../src/shared/machine-room-record.ts';
 
 import { receiptWrites, type EditReceipt } from './machine-edit-receipts.ts';
-import type { CampaignLedger } from '../src/shared/machine-campaign-ledger.ts';
+import type { VerifiedCredits } from '../src/shared/machine-verified-credit-ledger.ts';
 import { CAMPAIGN_KEY } from './machine-room-campaign.ts';
 import { CHECKPOINT_KEY } from './machine-checkpoint-storage.ts';
 
@@ -25,7 +25,7 @@ export async function saveRoom(
   storage: RoomStorage,
   record: RoomRecord,
   receipts?: EditReceipt[],
-  campaign?: CampaignLedger,
+  campaign?: VerifiedCredits,
   progressWrites: Record<string, unknown> = {},
 ): Promise<void> {
   await storage.put({
