@@ -1,6 +1,6 @@
 export type MachineSoundImpact = {
   id: string;
-  material: 'wood' | 'metal' | 'rubber' | 'glass' | 'soft';
+  material: 'wood' | 'metal' | 'rubber' | 'glass' | 'soft' | 'bell' | 'gong' | 'squeak';
   level: number;
 };
 

@@ -82,7 +82,9 @@ blower, a narrow jet, and a repeller for both selected metals. The
 14 linear kinds include a cam and follower, two cycling actuators that
 reverse at their travel stops, and a compact conveyor. The rope and spring
 row includes 2:1 and 3:1 pulley blocks, slack rope anchors, and preloaded
-tension and compression springs.
+tension and compression springs. The 13 finish and special kinds include
+containers, two sizing slots, weighing platforms, a finish beam, a
+two-pulse counter, a flag, and three impact sounds.
 
 ## M04 — Механические связи (P0/P1)
 

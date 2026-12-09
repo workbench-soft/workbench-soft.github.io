@@ -17,7 +17,7 @@ export function mechanismDetail(g: CanvasRenderingContext2D, p: Part, selected: 
   g.strokeStyle = '#203b4e';
   g.fillStyle = '#203b4e';
   g.lineWidth = 2;
-  const label = circuitLabel(d.signal);
+  const label = circuitLabel(d.signal, d.countTarget);
   if (d.pneumatic) {
     paintPneumatic(g, d.pneumatic);
   } else if (d.buoyancy) {
@@ -37,7 +37,7 @@ export function mechanismDetail(g: CanvasRenderingContext2D, p: Part, selected: 
     if (d.sensorMode === 'pressure' || d.sensorMode === 'limit') {
       g.font = 'bold 10px system-ui';
       g.textAlign = 'center';
-      g.fillText(d.sensorMode === 'pressure' ? '2 kg' : 'LIMIT', 0, -3);
+      g.fillText(d.sensorMode === 'pressure' ? d.sensorMass + ' kg' : 'LIMIT', 0, -3);
     }
   } else if (d.signal === 'timer') {
     g.beginPath();

@@ -13,7 +13,9 @@ export function signalStatus(s: Pick<EditorState, 'design' | 'selected' | 'signa
   if (signal === 'button') return active ? 'Button: pulse HIGH' : 'Button: LOW · press during Run or Pause';
   if (signal === 'manual') return 'Switch: ' + (part.switchOn ? 'ON' : 'OFF') + ' · initial state';
   if (PARTS[part.kind].sensorMode === 'momentary') return active ? 'Signal: contact active' : 'Signal: no contact';
-  if (PARTS[part.kind].sensorMode === 'pressure') return active ? 'Signal: load ≥ 2 kg' : 'Signal: load below 2 kg';
+  const spec = PARTS[part.kind];
+  if (spec.sensorMode === 'pressure') return 'Signal: load ' + (active ? '≥ ' : 'below ') + spec.sensorMass + ' kg';
+  if (spec.rockAngle !== undefined) return active ? 'Signal: rocker tipped' : 'Signal: rocker at rest';
   if (PARTS[part.kind].sensorMode === 'limit') return active ? 'Signal: limit pressed' : 'Signal: limit released';
   const inputs = s.design.links.filter((link) => link.type === 'wire' && link.to === part.id);
   const count = inputs.filter((link) => s.signals.has(link.from)).length;

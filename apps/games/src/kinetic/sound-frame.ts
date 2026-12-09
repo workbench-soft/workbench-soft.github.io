@@ -1,6 +1,6 @@
 import type { MachineSoundFrame, MachineSoundImpact, MachineSoundLoop } from '../shared/machine-sound-types.ts';
 
-const materials = new Set(['wood', 'metal', 'rubber', 'glass', 'soft']);
+const materials = new Set(['wood', 'metal', 'rubber', 'glass', 'soft', 'bell', 'gong', 'squeak']);
 const loops = new Set(['motor', 'fan', 'hamster', 'belt', 'wheel']);
 const identity = (id: unknown): id is string => typeof id === 'string' && /^[a-zA-Z0-9-]{1,48}$/.test(id);
 const unit = (value: unknown): value is number =>

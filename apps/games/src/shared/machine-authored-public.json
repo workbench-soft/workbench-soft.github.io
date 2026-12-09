@@ -13110,5 +13110,402 @@
     },
     "budget": 1,
     "springs": 1
+  },
+  {
+    "title": "Marble basket workshop",
+    "description": "Place the basket under the falling cargo and settle it inside.",
+    "hint": "Align the open centre with the load.",
+    "parts": [
+      {
+        "id": "challenge-cargo",
+        "kind": "marble",
+        "x": 480,
+        "y": 115,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-cargo",
+        "x": 480,
+        "y": 296.5,
+        "kind": "deliver",
+        "via": "marbleBasket",
+        "maxSpeed": 30
+      }
+    ],
+    "inventory": {
+      "marbleBasket": 1
+    },
+    "budget": 1
+  },
+  {
+    "title": "Padded cargo basket workshop",
+    "description": "Place the basket under the falling cargo and settle it inside.",
+    "hint": "Align the open centre with the load.",
+    "parts": [
+      {
+        "id": "challenge-cargo",
+        "kind": "ball",
+        "x": 480,
+        "y": 115,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-cargo",
+        "x": 480,
+        "y": 296,
+        "kind": "deliver",
+        "via": "paddedBasket",
+        "maxSpeed": 30
+      }
+    ],
+    "inventory": {
+      "paddedBasket": 1
+    },
+    "budget": 1
+  },
+  {
+    "title": "Wide cargo container workshop",
+    "description": "Place the basket under the falling cargo and settle it inside.",
+    "hint": "Align the open centre with the load.",
+    "parts": [
+      {
+        "id": "challenge-cargo",
+        "kind": "crate",
+        "x": 480,
+        "y": 115,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-cargo",
+        "x": 480,
+        "y": 305,
+        "kind": "deliver",
+        "via": "wideBasket",
+        "maxSpeed": 30
+      }
+    ],
+    "inventory": {
+      "wideBasket": 1
+    },
+    "budget": 1
+  },
+  {
+    "title": "Marble sizing slot workshop",
+    "description": "Guide the falling cargo into the receiver below the sizing slot.",
+    "hint": "Place the opening just to the side of the incoming cargo.",
+    "parts": [
+      {
+        "id": "challenge-cargo",
+        "kind": "marble",
+        "x": 511,
+        "y": 115,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-cargo",
+        "x": 480,
+        "y": 378,
+        "kind": "deliver",
+        "via": "marbleSizer"
+      }
+    ],
+    "inventory": {
+      "marbleSizer": 1
+    },
+    "budget": 1
+  },
+  {
+    "title": "Crate sizing slot workshop",
+    "description": "Guide the falling cargo into the receiver below the sizing slot.",
+    "hint": "Place the opening just to the side of the incoming cargo.",
+    "parts": [
+      {
+        "id": "challenge-cargo",
+        "kind": "ball",
+        "x": 522,
+        "y": 115,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-cargo",
+        "x": 480,
+        "y": 378,
+        "kind": "deliver",
+        "via": "squareSizer"
+      }
+    ],
+    "inventory": {
+      "squareSizer": 1
+    },
+    "budget": 1
+  },
+  {
+    "title": "Finish bell workshop",
+    "description": "Strike the sounding part with the ball and send it back above the target.",
+    "hint": "Place the part directly under the ball. Enable Effects in Sound to hear the strike.",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 480,
+        "y": 95,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "x": 480,
+        "y": 248,
+        "kind": "deliver",
+        "via": "finishBell",
+        "motion": "up"
+      }
+    ],
+    "inventory": {
+      "finishBell": 1
+    },
+    "budget": 1
+  },
+  {
+    "title": "Finish gong workshop",
+    "description": "Strike the sounding part with the ball and send it back above the target.",
+    "hint": "Place the part directly under the ball. Enable Effects in Sound to hear the strike.",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 480,
+        "y": 95,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "x": 480,
+        "y": 226,
+        "kind": "deliver",
+        "via": "finishGong",
+        "motion": "up"
+      }
+    ],
+    "inventory": {
+      "finishGong": 1
+    },
+    "budget": 1
+  },
+  {
+    "title": "Squeak pad workshop",
+    "description": "Strike the sounding part with the ball and send it back above the target.",
+    "hint": "Place the part directly under the ball. Enable Effects in Sound to hear the strike.",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 480,
+        "y": 95,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "x": 480,
+        "y": 260,
+        "kind": "deliver",
+        "via": "squeakPad",
+        "motion": "up"
+      }
+    ],
+    "inventory": {
+      "squeakPad": 1
+    },
+    "budget": 1
+  },
+  {
+    "title": "Light cargo scale workshop",
+    "description": "Use cargo to turn the finish signal on.",
+    "hint": "Connect the selected source to the indicator pulley.",
+    "parts": [
+      {
+        "id": "challenge-input",
+        "kind": "ball",
+        "x": 400,
+        "y": 115,
+        "a": 0
+      },
+      {
+        "id": "challenge-indicator",
+        "kind": "switchedPulley",
+        "x": 630,
+        "y": 280,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-indicator",
+        "kind": "spin",
+        "x": 630,
+        "y": 280,
+        "spin": -1.5
+      }
+    ],
+    "inventory": {
+      "lightScale": 1
+    },
+    "budget": 1,
+    "wires": 1
+  },
+  {
+    "title": "Heavy cargo scale workshop",
+    "description": "Use cargo to turn the finish signal on.",
+    "hint": "Connect the selected source to the indicator pulley.",
+    "parts": [
+      {
+        "id": "challenge-input",
+        "kind": "weight",
+        "x": 400,
+        "y": 115,
+        "a": 0
+      },
+      {
+        "id": "challenge-indicator",
+        "kind": "switchedPulley",
+        "x": 630,
+        "y": 280,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-indicator",
+        "kind": "spin",
+        "x": 630,
+        "y": 280,
+        "spin": -1.5
+      }
+    ],
+    "inventory": {
+      "heavyScale": 1
+    },
+    "budget": 1,
+    "wires": 1
+  },
+  {
+    "title": "Finish beam workshop",
+    "description": "Use cargo to turn the finish signal on.",
+    "hint": "Connect the selected source to the indicator pulley.",
+    "parts": [
+      {
+        "id": "challenge-input",
+        "kind": "ball",
+        "x": 400,
+        "y": 115,
+        "a": 0
+      },
+      {
+        "id": "challenge-indicator",
+        "kind": "switchedPulley",
+        "x": 630,
+        "y": 280,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-indicator",
+        "kind": "spin",
+        "x": 630,
+        "y": 280,
+        "spin": -1.5
+      }
+    ],
+    "inventory": {
+      "finishSensor": 1
+    },
+    "budget": 1,
+    "wires": 1
+  },
+  {
+    "title": "Finish counter · 2 workshop",
+    "description": "Count two clock pulses, then raise the finish signal.",
+    "hint": "Connect the selected source to the indicator pulley.",
+    "parts": [
+      {
+        "id": "challenge-input",
+        "kind": "clock",
+        "x": 150,
+        "y": 180,
+        "a": 0
+      },
+      {
+        "id": "challenge-indicator",
+        "kind": "switchedPulley",
+        "x": 630,
+        "y": 280,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-indicator",
+        "kind": "spin",
+        "x": 630,
+        "y": 280,
+        "spin": -1.5
+      }
+    ],
+    "inventory": {
+      "finishCounter": 1
+    },
+    "budget": 1,
+    "wires": 2
+  },
+  {
+    "title": "Finish flag workshop",
+    "description": "Connect an optical beam to the flag and use falling cargo to drop the flag.",
+    "hint": "Put the beam underneath the ball, then wire it to the flag.",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 300,
+        "y": 100,
+        "a": 0
+      },
+      {
+        "id": "challenge-flag",
+        "kind": "finishFlag",
+        "x": 620,
+        "y": 285,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-flag",
+        "kind": "spin",
+        "x": 620,
+        "y": 285,
+        "spin": 0.55
+      }
+    ],
+    "inventory": {
+      "sensor": 1
+    },
+    "budget": 1,
+    "wires": 1
   }
 ]

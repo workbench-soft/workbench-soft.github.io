@@ -49,7 +49,7 @@ export function configureSignals(world: World, entries: Entry[], items: Body[], 
             : node.kind === 'setReset'
               ? evaluateLatch(node, active)
               : isStatefulSignal(node.kind)
-                ? evaluateStateful(node.kind, id, node.inputs, active, tick)
+                ? evaluateStateful(node.kind, id, node.inputs, active, tick, PARTS[model.kind].countTarget)
                 : activeInputs(node, active);
       let on = !!sources;
       if (node.kind === 'timer') {
