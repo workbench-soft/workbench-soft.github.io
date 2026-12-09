@@ -16,7 +16,7 @@ type Props = {
   busy: boolean;
   open: (id: string, cached: boolean | 'current' | 'candidate' | 'retry') => Promise<void>;
   forget: (id: string) => Promise<void>;
-  discard?: (id: string) => Promise<void>;
+  discard?: (id: string, requestId?: string) => Promise<void>;
 };
 
 export function SharedRecoveryRows({ items, port, busy, open, forget, discard }: Props) {
