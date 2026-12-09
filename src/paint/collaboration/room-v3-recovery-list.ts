@@ -24,8 +24,10 @@ export async function listV3Recoveries(context: V3MembershipContext, options: V3
           if (generation)
             generationDraft = {
               reason: generation.draft.request.reason,
-              retryable: record.member.expiresAt > Date.now(),
-              discardable: false,
+              requestId: generation.draft.request.id,
+              retryable: !generation.rejected && record.member.expiresAt > Date.now(),
+              discardable: !!generation.rejected,
+              rejected: !!generation.rejected,
               acknowledged: !!generation.receipt,
             };
         } finally {
