@@ -6,6 +6,9 @@ import { join } from 'node:path';
 import { chromium } from 'playwright';
 import { verifyProductionRelease } from './kinetic-production-release.ts';
 import { tutorialSmoke } from './kinetic-tutorial-smoke.ts';
+import { requireLiveRunner } from './kinetic-live-guard.ts';
+
+requireLiveRunner();
 
 // Shared acceptance opens fresh contexts and disposable workshops only.
 const origin = 'https://games.workbench-soft.com';

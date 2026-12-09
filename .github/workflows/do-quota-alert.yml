@@ -1,0 +1,48 @@
+name: Durable Object writes alert
+
+# Cloudflare emails only after the Workers Free plan's 100,000 Durable Object
+# rows a day are used up. This opens one issue a day once 70,000 are written,
+# while there is still time to stop tests. specs/kinetic-room-quota.md
+on:
+  schedule:
+    - cron: '7 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: do-quota-alert
+  cancel-in-progress: true
+
+jobs:
+  alert:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
+      - name: Read today's Durable Object writes
+        id: quota
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          LIVE_QUOTA_MAX: '70000'
+        run: mise x -- node scripts/live-quota-guard.ts
+      - name: Open today's issue once
+        if: steps.quota.outputs.run == 'false' && steps.quota.outputs.rows != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          ROWS: ${{ steps.quota.outputs.rows }}
+        run: |
+          title="Durable Object writes reached 70,000 on $(date -u +%F)"
+          found=$(gh issue list --state all --search "\"$title\" in:title" --json number --jq length)
+          [ "$found" != 0 ] && exit 0
+          gh issue create --title "$title" --body "Today's account-wide Durable Object writes: $ROWS of the 100,000 a day the Workers Free plan allows. Rooms fail once the limit is reached, until 00:00 UTC.
+
+          Stop live tests and agent runs against games.workbench-soft.com for the rest of the day. specs/kinetic-room-quota.md lists what writes rows."

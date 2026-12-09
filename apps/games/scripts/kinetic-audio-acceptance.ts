@@ -10,8 +10,10 @@ import { audioFailures } from './kinetic-audio-failures.ts';
 import { audioLoading } from './kinetic-audio-loading.ts';
 import { audioMeasurements } from './kinetic-audio-measure.ts';
 import { verifyProductionRelease } from './kinetic-production-release.ts';
+import { requireLiveRunner } from './kinetic-live-guard.ts';
 
 const origin = (process.env.KINETIC_TEST_ORIGIN ?? 'http://127.0.0.1:8787').replace(/\/$/, '');
+requireLiveRunner(origin);
 const source = process.env.KINETIC_RELEASE_SHA;
 const name = process.env.KINETIC_AUDIO_BROWSER ?? 'chromium';
 const checks: Record<string, unknown> = {};

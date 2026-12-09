@@ -3,6 +3,9 @@ import { chromium } from 'playwright';
 import { openConnected } from './kinetic-connection-evidence.ts';
 import { manualSwitchSmoke } from './kinetic-manual-switch-smoke.ts';
 import { dismissFirstVisitTutorial } from './kinetic-tutorial-dismiss.ts';
+import { requireLiveRunner } from './kinetic-live-guard.ts';
+
+requireLiveRunner();
 
 // Dedicated disposable room. Never accept a user room URL or existing browser profile.
 const origin = 'https://games.workbench-soft.com';

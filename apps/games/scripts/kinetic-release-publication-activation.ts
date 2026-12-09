@@ -3,6 +3,9 @@ import { verifyRelease, verifyReleasePages } from './kinetic-release-http.ts';
 import { verifyPublicationBoundary } from './kinetic-release-publication.ts';
 import { verifyPublicationLifecycle } from './kinetic-release-publication-lifecycle.ts';
 import type { PublicationState } from './kinetic-publication-deploy-policy.ts';
+import { requireLiveRunner } from './kinetic-live-guard.ts';
+
+requireLiveRunner();
 
 const origin = new URL('https://games.workbench-soft.com');
 

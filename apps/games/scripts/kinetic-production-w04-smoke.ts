@@ -5,6 +5,9 @@ import { manualSwitchSmoke } from './kinetic-manual-switch-smoke.ts';
 import { pneumaticSmoke } from './kinetic-pneumatic-smoke.ts';
 import { pulseButtonSmoke } from './kinetic-button-smoke.ts';
 import { dismissFirstVisitTutorial } from './kinetic-tutorial-dismiss.ts';
+import { requireLiveRunner } from './kinetic-live-guard.ts';
+
+requireLiveRunner();
 
 const release = await verifyRelease(new URL('https://games.workbench-soft.com'), process.env.KINETIC_EXPECTED_COMMIT);
 console.log('W04 production release marker:', release);

@@ -8,6 +8,9 @@ import { campaignSmoke } from './kinetic-campaign-smoke.ts';
 import { productionCampaignCatalogue, productionCampaignHints } from './kinetic-production-campaign-checks.ts';
 import { verifyProductionRelease } from './kinetic-production-release.ts';
 import { dismissFirstVisitTutorial } from './kinetic-tutorial-dismiss.ts';
+import { requireLiveRunner } from './kinetic-live-guard.ts';
+
+requireLiveRunner();
 
 // Never accept an existing room URL, browser profile, or alternate production origin.
 const origin = 'https://games.workbench-soft.com';

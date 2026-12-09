@@ -2,6 +2,9 @@ import assert from 'node:assert/strict';
 import { verifyRelease } from './kinetic-release-http.ts';
 import { openPeer, until } from './kinetic-release-peer.ts';
 import { probeRoomAdmission, probeRoomUpgrade } from './kinetic-release-upgrade.ts';
+import { requireLiveRunner } from './kinetic-live-guard.ts';
+
+requireLiveRunner();
 
 // One disposable public room, one peer, no edits or credentials. This diagnoses
 // the currently served release without deploying or claiming full acceptance.

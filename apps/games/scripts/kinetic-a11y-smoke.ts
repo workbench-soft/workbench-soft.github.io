@@ -9,9 +9,11 @@ import { accessibilityObservations, accessibilityShot, saveAccessibilityEvidence
 import { axeInventory } from './kinetic-a11y-axe.ts';
 import { watchHistory } from './kinetic-history-observer.ts';
 import { verifyProductionRelease } from './kinetic-production-release.ts';
+import { requireLiveRunner } from './kinetic-live-guard.ts';
 
 const origin = process.env.KINETIC_TEST_ORIGIN ?? 'http://127.0.0.1:8787';
 assert.ok(['http://127.0.0.1:8787', 'https://games.workbench-soft.com'].includes(origin));
+requireLiveRunner(origin);
 const sourceSha = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
 assert.match(sourceSha, /^[a-f0-9]{40}$/);
 const production = origin.startsWith('https:');

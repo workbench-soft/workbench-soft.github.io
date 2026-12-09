@@ -4,6 +4,7 @@ import { verifyProfileAvailability } from './kinetic-release-profile.ts';
 import { openPeer, until, type SmokePeer } from './kinetic-release-peer.ts';
 import { multiPeerRecovery } from './kinetic-n05-recovery-smoke.ts';
 import { probeRoomAdmission, probeRoomUpgrade } from './kinetic-release-upgrade.ts';
+import { requireLiveRunner } from './kinetic-live-guard.ts';
 
 const origin = new URL(process.env.KINETIC_TEST_ORIGIN ?? 'http://127.0.0.1:8787');
 assert.ok(
@@ -24,6 +25,7 @@ if (process.env.KINETIC_SMOKE_ROOMS === '0') {
   );
   process.exit(0);
 }
+requireLiveRunner(origin.origin);
 
 const endpoint = new URL('/games/ws/machine/' + crypto.randomUUID().replaceAll('-', '').slice(0, 24), origin);
 endpoint.protocol = origin.protocol === 'https:' ? 'wss:' : 'ws:';
