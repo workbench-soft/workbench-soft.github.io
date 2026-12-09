@@ -1,5 +1,5 @@
 // Generated from src/paint/engine/autosave-controller.ts. Do not edit directly.
-import { createAutosaveCheckpoint } from './autosave-checkpoint.js';
+import { createAutosaveCheckpoint, sameAutosaveCheckpoint } from './autosave-checkpoint.js';
 import { encodeAutosaveRecord } from './autosave-record.js';
 export function createAutosaveController(options) {
   const { read, snapshot, encode, write, onStatus, onError, onCheckpoint, onCommit } = options;
@@ -71,7 +71,8 @@ export function createAutosaveController(options) {
       committed = await pending;
     } finally {
       pending = null;
-      if (committed || context.generation !== read().generation) schedule();
+      const attempted = { ...context, revision: state.revision, activeId: state.activeId, past, next };
+      if (committed || !sameAutosaveCheckpoint(attempted, read())) schedule();
     }
     return force && committed && !current() ? flush(true) : Boolean(committed);
   }
