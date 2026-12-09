@@ -70,6 +70,31 @@ All 238 existing standalone engine modules have canonical TypeScript sources and
 
 The final [#1311](https://github.com/workbench-soft/workbench-soft.github.io/pull/1311) migration and [#1314](https://github.com/workbench-soft/workbench-soft.github.io/pull/1314) fixture repair are merged. [Main Pages](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47969381367) passed 2,987 tests in 494 files, strict checks, build and actual deployment at `16e6e8d853af44960943ba54def5528a963bc04d`. [Three-mode browser quality](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47969381349), [service](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47969381373) and [endurance](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47969381416) passed. [Production smoke](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47970063364) verified this exact published revision in Chromium 134, Firefox 135 and WebKit 18.4 with matching engine SHA-256 `b91be1c5c523009dcd4b3958d00bc21f637b6cd8c6756ffd4967dc27b6ce5e31`. Physical Windows remains unverified; do not retire the native fallback or close P01/P02/P19 on this evidence alone.
 
+## Cached launcher verification (2026-12-09 UTC)
+
+Explicit `--offline` starts or reuses a server marked `:react:offline` and leaves private Gemini
+unavailable even when a runner is configured. Switching modes replaces a server for the same
+revisions once it can safely stop. Both modes use the same loopback origin for local project recovery.
+[Workspace launcher fix](https://github.com/workbench-soft/workspace/pull/547).
+
+The merged launcher sources at `60335303b628115c8cd49ff7740ad94e761bcc0d` passed 16 focused
+launcher, cache and HTTP tests on Linux with Node 24.22.3. With the compiled site from
+`ffb9c027580b414ec60b73d6f895f8b6aba78735`, the actual launcher served the cached build from a
+disposable workspace with an unavailable Git remote. Its private AI status was unavailable despite
+a synthetic runner credential, and the local model-cache status route responded.
+[Workspace main Checks](https://github.com/workbench-soft/workspace/actions/runs/48242673273).
+
+Chromium 134.0.6998.35 reached the React editor through the loopback server while a verified browser
+proxy denied external requests. The React shell, Recent project identity, recovered Undo/Redo,
+project download, floating Inpaint and local repair preview passed. The floating review accessibility
+scan reported zero violations. The observed engine SHA-256 was
+`bf7ab4b56375cac05e90c3c7f421865a45560b575175643eb8ccbe978aece62b`.
+
+A second Linux check closed Chromium and the launcher, then started both again from the cached
+build with Git restricted to local reads and the build command disabled. Recent recovered the exact
+brush pixels and the Undo/Redo states in the same persistent browser profile.
+Physical Windows shortcut, disconnect and cold restart checks and cached model inference remain open.
+
 ## Physical Windows acceptance
 
 Use a disposable test image/project; do not clear the browser profile, IndexedDB or existing model cache. On the actual Windows device, start PowerShell in the workspace root. With internet connected, launch the normal Paint shortcut or run:
@@ -86,12 +111,12 @@ Disconnect external internet (keep loopback functional), then run from the same 
 mise x -- node scripts/paint-local.ts --offline
 ```
 
-- [ ] Cold restart succeeds without a fetch, install or build; the server identifies the cached React revision at `/__paint_local`.
+- [ ] Cold restart succeeds without a fetch, install or build. The server identifies the cached React revision at `/__paint_local` with the `:react:offline` suffix.
 - [ ] Restore the test project from Recent and verify existing recovery projects remain present.
 - [ ] Brush, eraser, selection, move, layers, opacity, undo/redo, keyboard and file pickers work.
 - [ ] Local repair, floating Inpaint, Upscale dialog and model-cache state work; cached inference is tested if available.
 - [ ] Export PNG/JPEG and reopen the exported file; project export/import preserves layers and metadata.
-- [ ] Missing online AI availability is reported clearly and does not prevent local editing.
+- [ ] Private Gemini stays unavailable in offline mode, including with a configured runner. Local editing and local repair work.
 - [ ] Close and repeat offline startup, including project recovery.
 - [ ] Reconnect, launch normally and verify the latest production public build with its corresponding revision.
 
