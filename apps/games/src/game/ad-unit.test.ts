@@ -12,8 +12,9 @@ describe('AdMob banner unit', () => {
     expect(bannerUnit('android', true)).toBe(TEST_BANNER.android);
   });
 
-  it('keeps iOS on the test banner until it has an AdMob app', () => {
-    expect(bannerUnit('ios', false)).toBe(TEST_BANNER.ios);
+  it('gives a release iOS build the real banner and a test build the test one', () => {
+    expect(bannerUnit('ios', false)).toBe('ca-app-pub-8598703460892343/2014715703');
+    expect(bannerUnit('ios', true)).toBe(TEST_BANNER.ios);
   });
 
   it('reads a debug build from Capacitor', () => {

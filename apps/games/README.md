@@ -43,12 +43,12 @@ mise run deploy
 
 The `Games` workflow deploys on each push to main once the repo has `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. The build reads these variables:
 
-| Variable                                                 | What it sets                                                                          |
-| -------------------------------------------------------- | ------------------------------------------------------------------------------------- |
-| `PUBLIC_SITE_URL`                                        | The site the pages and the apps point at. Default `https://games.workbench-soft.com`  |
-| `PUBLIC_ADSENSE_CLIENT`                                  | `ca-pub-…` for the site banners                                                       |
-| `PUBLIC_ADSENSE_SLOT_PAGE`, `PUBLIC_ADSENSE_SLOT_ROOM`   | The banner units on the pages and in the room                                         |
-| `PUBLIC_ADMOB_BANNER_ANDROID`, `PUBLIC_ADMOB_BANNER_IOS` | Override the AdMob banner units. Android defaults to the real unit, iOS to a test one |
+| Variable                                                 | What it sets                                                                         |
+| -------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| `PUBLIC_SITE_URL`                                        | The site the pages and the apps point at. Default `https://games.workbench-soft.com` |
+| `PUBLIC_ADSENSE_CLIENT`                                  | `ca-pub-…` for the site banners                                                      |
+| `PUBLIC_ADSENSE_SLOT_PAGE`, `PUBLIC_ADSENSE_SLOT_ROOM`   | The banner units on the pages and in the room                                        |
+| `PUBLIC_ADMOB_BANNER_ANDROID`, `PUBLIC_ADMOB_BANNER_IOS` | Override the AdMob banner units. Both default to the real unit                       |
 
 ## Android and iOS
 
@@ -57,7 +57,8 @@ mise run app:android
 ```
 
 - **Android** builds the web files, copies them into `android/`, then opens Android Studio.
-- **iOS** `mise run app:ios` does the same for `ios/`. Building it needs Xcode on a Mac or a cloud Mac.
+- **iOS** `mise run app:ios` does the same for `ios/`. The `Games iOS` workflow builds it on GitHub's macOS runner and, with upload on, sends it to App Store Connect.
+- **Icons** `pnpm icons` draws the web icons and the iOS icon and launch screen from the logo.
 - **Icons** `pnpm icons` draws the PNG icons and the share image from SVG.
 - **Ads** a release build of the Android app uses the AdMob app `ca-app-pub-8598703460892343~1509665312` and the banner `ca-app-pub-8598703460892343/4481644716`. Debug builds, iOS and the developer's phone use Google's test IDs.
 - **Google Play** the app is `com.workbenchsoft.games` on production. The `Games Play bundle` workflow builds the signed bundle at 19:00 Sydney when `apps/games` changed, and sends it to the `PLAY_TRACK` variable's track with What's New in 9 languages. Its version code is `2 + run number`. A run by hand from the Actions tab does the same at once.

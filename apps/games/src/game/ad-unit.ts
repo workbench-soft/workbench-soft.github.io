@@ -6,10 +6,10 @@ export const TEST_BANNER: Record<AdPlatform, string> = {
   ios: 'ca-app-pub-3940256099942544/2934735716',
 };
 
-// The banner of the AdMob app "Workbench Games". iOS has no AdMob app yet, so it keeps the test unit.
+// The banners of the AdMob apps "Workbench Games" and "Workbench Games iOS".
 const REAL_BANNER: Record<AdPlatform, string | undefined> = {
   android: import.meta.env.PUBLIC_ADMOB_BANNER_ANDROID || 'ca-app-pub-8598703460892343/4481644716',
-  ios: import.meta.env.PUBLIC_ADMOB_BANNER_IOS || undefined,
+  ios: import.meta.env.PUBLIC_ADMOB_BANNER_IOS || 'ca-app-pub-8598703460892343/2014715703',
 };
 
 /** Capacitor sets window.Capacitor.DEBUG in a debuggable build. */

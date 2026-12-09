@@ -11,7 +11,8 @@ import {
 } from '../shared/protocol.ts';
 import { Chat } from './Chat.tsx';
 import { GAME_EMOJI } from '../site/routes.ts';
-import { AdSlot, Avatar, DevAdsSwitch, PlayerList, RemoveAdsChip, useCopyLink } from './common.tsx';
+import { AdSlot, Avatar, DevAdsSwitch, PlayerList, useCopyLink } from './common.tsx';
+import { RemoveAdsChip } from './RemoveAds.tsx';
 import { Field, LevelField } from './fields.tsx';
 import { HowTo } from './kids.tsx';
 import { t } from './i18n.ts';

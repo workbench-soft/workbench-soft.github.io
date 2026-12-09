@@ -1,0 +1,45 @@
+name: Games iOS
+
+# Builds the games app for the iPhone simulator and launches it. With upload on, a build that launched goes
+# to App Store Connect. It runs by hand, since an upload makes a new App Store build each time.
+# The repo is public, so both jobs run on GitHub's own runners: the PC runner group serves private repos only.
+# A public repo pays no macOS minutes.
+on:
+  workflow_dispatch:
+    inputs:
+      upload:
+        description: Upload a signed build to App Store Connect once the app launches
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ios:
+    uses: workbench-soft/ci/.github/workflows/ios-simulator.yml@main
+    with:
+      kind: capacitor
+      app_dir: apps/games
+      # The Capacitor template names its project and scheme App.
+      workspace: ios/App/App.xcodeproj
+      scheme: App
+      upload: ${{ inputs.upload }}
+      runner: '["ubuntu-latest"]'
+      ios_runner: '["macos-latest"]'
+      # The first App Store version record carries 1.0.
+      marketing_version: '1.0'
+      # The shared setup installs the site at the repo root. The games app pins its own pnpm and lockfile,
+      # so the build installs those first.
+      web_build: mise install && mise x -- pnpm install --frozen-lockfile && mise x -- pnpm run build
+    secrets:
+      # The App Store Connect key and the team's distribution certificate, from the vault.
+      ASC_API_KEY_P8: ${{ secrets.ASC_API_KEY_P8 }}
+      ASC_API_KEY_ID: ${{ secrets.ASC_API_KEY_ID }}
+      ASC_API_ISSUER_ID: ${{ secrets.ASC_API_ISSUER_ID }}
+      APPLE_DIST_CERT_P12_BASE64: ${{ secrets.APPLE_DIST_CERT_P12_BASE64 }}
+      APPLE_DIST_CERT_PASSWORD: ${{ secrets.APPLE_DIST_CERT_PASSWORD }}

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- The iPhone and iPad app gets its own icon, launch screen, AdMob banner and a Restore purchase button, ready for the App Store.
+
 - Kinetic Studio adds 11 toy parts, including carts, wind-up toys, bait-driven mice and spring jumpers.
 
 - Kinetic Studio adds cargo containers, sizing slots, scales, finish signals, a flag and three impact sounds.

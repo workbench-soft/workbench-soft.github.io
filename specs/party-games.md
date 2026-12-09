@@ -23,8 +23,9 @@
   pages, in the lobby and on the results screen. The game screens stay clear
   while someone plays.
 - **Languages** English and Russian pages. The room, word lists and voice in 9 languages.
-- **Apps** one Android app and one iOS app hold all three games, with an
-  AdMob banner in the lobby and on the results.
+- **Apps** one Android app and one iOS app hold all three games and Kinetic
+  Studio, with an AdMob banner in the lobby and on the results. Remove ads
+  and Restore purchase sit under the lobby.
 
 The games take the party game genres, with their own names, rules and look.
 They copy no existing product.
@@ -82,8 +83,8 @@ score, since the browser keeps a secret token.
   second, about 40 hours of drawing a day before the limit.
 - **Ads** AdSense needs the domain on Google's approval list. Until then the
   slots stay empty and take no space. AdSense stays off inside the apps.
-- **iOS** a build needs a Mac or a cloud Mac and the paid Apple developer
-  account.
+- **iOS** a build needs a Mac, here GitHub's macOS runner, and the paid
+  Apple developer account.
 
 ## Launch plan
 
@@ -95,7 +96,8 @@ score, since the browser keeps a secret token.
   The `ads-setup` skill does the dashboards and the consent message.
 - **Google Play** package `com.workbenchsoft.games`, through the
   `play-release` skill.
-- **App Store** the same bundle id, built on a cloud Mac.
+- **App Store** the same bundle id, built and uploaded by `games-ios.yml`
+  on GitHub's macOS runner.
 - **Marketing** groups of friends, streamers and teachers who play party games
   online. First channels: Reddit game threads, VK and Telegram groups, a
   Product Hunt launch, through the `marketing` skill.
@@ -499,4 +501,50 @@ score, since the browser keeps a secret token.
   - `apps/games/src/drawing/Board.tsx`, `shapes.ts` the shared geometry.
 - **Steps** this entry, then the code with tests, then the docs.
 - **Docs** `apps/games/docs/features.md`, `apps/games/docs/user-flows.md`,
+  `apps/games/CHANGELOG.md`.
+
+### 2026-12-09 iOS app on the App Store
+
+- **Why** the owner wants each studio app live on Google Play and the App
+  Store. Workbench Games ran on Play production only. App Store Connect had no
+  app for `com.workbenchsoft.games`.
+- **Bundle and record** the bundle id `com.workbenchsoft.games` (Apple id
+  `VM8K4DRZ4S`) and an App Store Connect app with SKU `games`, primary
+  language `en-US`, the listing in the 9 app languages.
+- **Ads** a new AdMob iOS app `ca-app-pub-8598703460892343~7030083713` with
+  the banner `ca-app-pub-8598703460892343/2014715703`. `Info.plist` takes the
+  real app id. `ad-unit.ts` takes the real banner, so a release build shows
+  real ads and a debug build keeps the test banner. The app asks for no
+  tracking permission, so the App Store privacy answers say the data is not
+  used to track.
+- **Restore** App Review wants a way to restore a bought `remove_ads`. A
+  "Restore purchase" button sits beside "Remove ads" in both apps. It says
+  what it does while it runs and what it found, in 9 languages.
+- **Languages** `InfoPlist.strings` in the 9 app languages gives the tracking
+  prompt text, and lets the App Store list the 9 languages.
+- **Privacy manifest** `ios/App/App/PrivacyInfo.xcprivacy` lists the device
+  id and the ad data the AdMob banner uses, not linked and not tracking.
+- **Build** `.github/workflows/games-ios.yml` calls the shared
+  `ios-simulator.yml` of `workbench-soft/ci`. It builds for the simulator,
+  launches the app, and with `upload` on signs and sends the build to App
+  Store Connect. The repo is public, so it passes the new `runner` and
+  `ios_runner` inputs of the shared workflow (workbench-soft/ci#107) for
+  `ubuntu-latest` and `macos-latest`. The secrets come from Bitwarden through
+  `rotate-secrets.ps1`.
+- **4.2 risk** App Review can turn down a wrapped site. The app holds the
+  pages in its bundle, so the home screen and Kinetic Studio open and run with
+  no network. The party games need the room server. The review notes explain
+  both.
+- **Changes**
+  - `apps/games/ios/App/App/Info.plist`, `project.pbxproj`, the `*.lproj`
+    folders and `PrivacyInfo.xcprivacy`.
+  - `apps/games/src/game/ad-unit.ts` the iOS banner.
+  - `apps/games/src/game/purchase.ts`, `RemoveAds.tsx`, `purchase-text.ts`
+    the restore button and its texts. `common.tsx` loses the chip.
+  - `.github/workflows/games-ios.yml`, `.github/secret-rotation.json`.
+  - `apps/games/scripts/render-ios-images.ts` the iOS icon and launch screen
+    from the games logo, in place of the Capacitor placeholders.
+- **Steps** this entry, then the code and the workflow, then the store
+  listing, the build upload and the review.
+- **Docs** `apps/games/docs/features.md`, `apps/games/README.md`,
   `apps/games/CHANGELOG.md`.

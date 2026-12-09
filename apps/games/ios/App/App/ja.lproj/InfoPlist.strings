@@ -1,0 +1,2 @@
+/* The tracking prompt the AdMob consent flow can show. */
+NSUserTrackingUsageDescription = "無料ゲームがあなたに合った広告を表示できるようにします。許可しなくても広告は表示されますが、データは使いません。";
