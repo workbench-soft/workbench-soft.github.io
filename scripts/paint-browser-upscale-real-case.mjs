@@ -6,25 +6,24 @@ import { measureRealUpscale } from './paint-browser-upscale-real-metrics.mjs';
 import { resourceArtwork } from './paint-browser-upscale-resources-support.mjs';
 import { verifyRealUpscaleApplication } from './paint-browser-upscale-real-apply.mjs';
 import { saveRealUpscalePng } from './paint-browser-upscale-real-export.mjs';
+import { prepareRealUpscale } from './paint-browser-upscale-real-setup.mjs';
 
-export async function runRealUpscaleCase(
-  page,
-  { model, scale, photo, name, directory, width = 64, height = 48, tiled = false, apply = false, exportOnly = false },
-) {
+export async function runRealUpscaleCase(page, options) {
+  const {
+    model,
+    scale,
+    photo,
+    name,
+    directory,
+    width = 64,
+    height = 48,
+    tiled = false,
+    apply = false,
+    exportOnly = false,
+  } = options;
   const reference = await realUpscaleFixture(page, photo, name, { width, height });
   const before = await resourceArtwork(page);
-  await page.locator('#upscale').click();
-  await page.locator('#upscaleModel').selectOption(model);
-  await page.locator('#upscaleFactor').selectOption(String(scale));
-  await page.locator('#upscaleStatus').evaluate((node) => {
-    window.paintRealUpscaleStatuses = [node.textContent];
-    const observer = new MutationObserver(() => {
-      const history = window.paintRealUpscaleStatuses;
-      if (history.at(-1) !== node.textContent) history.push(node.textContent);
-    });
-    observer.observe(node, { childList: true, characterData: true, subtree: true });
-    window.paintRealUpscaleObserver = observer;
-  });
+  const cancellation = await prepareRealUpscale(page, options, before);
   const start = performance.now();
   try {
     await page.locator('#upscaleStart').click();
@@ -63,6 +62,7 @@ export async function runRealUpscaleCase(
       saveMs,
       metricsMs,
       statuses,
+      ...(cancellation ? { cancellation } : {}),
       tileCount,
       provider,
       preview,

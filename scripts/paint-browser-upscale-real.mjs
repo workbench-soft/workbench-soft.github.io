@@ -59,7 +59,7 @@ try {
   evidence.cases.push(await runRealUpscaleCase(page, { model, scale: 4, name: 'transparent-offline-4x', directory }));
   if (model === 'general') {
     for (const fixture of [
-      { name: 'photo-tiled-offline-4x', width: 320, height: 240 },
+      { name: 'photo-tiled-offline-4x', width: 320, height: 240, cancel: true },
       { name: 'photo-editable-limit-offline-4x', width: 1000, height: 500, apply: true },
       { name: 'photo-export-limit-offline-4x', width: 1500, height: 1000, exportOnly: true },
     ]) {
@@ -70,7 +70,7 @@ try {
       );
     }
   }
-  assert.ok(workers.length >= (model === 'general' ? 5 : 2), 'Every actual shipped worker started');
+  assert.ok(workers.length >= (model === 'general' ? 6 : 2), 'Every actual shipped worker started');
   assert.equal(
     denied.some((url) => /huggingface|cdn\.jsdelivr\.net.*onnxruntime/i.test(url)),
     false,
