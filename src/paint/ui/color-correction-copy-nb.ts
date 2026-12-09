@@ -92,6 +92,7 @@ export const nb = {
   autoError: 'Automatisk analyse mislyktes. Du kan fortsatt justere manuelt.',
   enabled: 'Aktiver korrigering',
   busy: 'Fullfør den gjeldende operasjonen først.',
+  sharedReadOnly: 'Du kan bare se prosjektet. Be prosjekteieren om redigeringstilgang for å endre fargene.',
   sharedUnsupported: 'Fargekorrigering er ennå ikke tilgjengelig i delte rom.',
   selectionUnsupported: 'Fjern markeringen for å korrigere hele laget.',
   lockedHidden: 'Velg et synlig, ulåst rasterlag.',

@@ -3,7 +3,7 @@ import { startService } from '../apps/paint/test/helpers.mjs';
 import { authorizedPage } from './paint-browser-authenticated-ui.mjs';
 import { installVersionedWorkers } from './paint-browser-versioned-workers.mjs';
 
-export async function versionedHarness(browser, url) {
+export async function versionedHarness(browser, url, enableV3 = false) {
   const require = createRequire(import.meta.url),
     astro = createRequire(require.resolve('astro/package.json'));
   const vite = createRequire(astro.resolve('vite/package.json')),
@@ -17,8 +17,12 @@ export async function versionedHarness(browser, url) {
     write: false,
   });
   const content = compiled.outputFiles[0].text;
-  const service = await startService({ origin: new URL(url).origin }),
-    serviceOrigin = (await service.runtime.ready).origin;
+  const service = await startService({
+    origin: new URL(url).origin,
+    enableV3,
+    enableV3Generations: enableV3,
+  });
+  const serviceOrigin = (await service.runtime.ready).origin;
   const contexts = [],
     errors = [];
   const client = async () => {
@@ -28,9 +32,9 @@ export async function versionedHarness(browser, url) {
       serviceWorkers: 'block',
     });
     contexts.push(context);
-    await installVersionedWorkers(context, url);
+    if (!enableV3) await installVersionedWorkers(context, url);
     await context.route('https://paint-sync.workbench-soft.com/**', (route) => route.abort());
-    return authorizedPage(context, url, content, serviceOrigin, errors);
+    return authorizedPage(context, url, content, serviceOrigin, errors, enableV3);
   };
   return {
     service,

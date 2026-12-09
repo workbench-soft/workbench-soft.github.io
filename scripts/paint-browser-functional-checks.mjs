@@ -25,6 +25,7 @@ import { verifyOffCanvasMove } from './paint-browser-offcanvas.mjs';
 import { verifyImportOriginal } from './paint-browser-import-original.mjs';
 import { verifyCombinedHistory } from './paint-browser-combined-history.mjs';
 import { verifyRecoveryIdentity } from './paint-browser-recovery-identity.mjs';
+import { verifyRecoveryWriteFailure } from './paint-browser-recovery-write-failure.mjs';
 import { verifyProjectRasterAdmission } from './paint-browser-project-admission.mjs';
 import { verifyLargeHistory } from './paint-browser-large-history.mjs';
 import { verifyInputLatency } from './paint-browser-input-latency.mjs';
@@ -81,6 +82,7 @@ export async function verifyPaintFunctionalChecks({ browser, url, page, axe, aud
   await verifyUpscaleResults(browser, url);
   await verifyUpscaleResources(browser, url);
   await verifyRecoveryIdentity(browser, url);
+  await verifyRecoveryWriteFailure(browser, url);
   await verifyProjectRasterAdmission(browser, url);
   await verifyBrushFeather(browser, url);
   await verifyInputLatency(browser, url);

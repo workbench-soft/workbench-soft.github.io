@@ -9,19 +9,25 @@ export type CheckpointContext<S extends RevisionState> = RevisionState & {
 const same = <T>(left: readonly T[], right: readonly T[]) =>
   left.length === right.length && left.every((item, i) => item === right[i]);
 
+export function sameAutosaveCheckpoint<S extends RevisionState>(
+  left: CheckpointContext<S>,
+  right: CheckpointContext<S>,
+) {
+  return (
+    left.id === right.id &&
+    left.generation === right.generation &&
+    left.revision === right.revision &&
+    left.activeId === right.activeId &&
+    same(left.past, right.past) &&
+    same(left.next, right.next)
+  );
+}
+
 export function createAutosaveCheckpoint<S extends RevisionState>() {
   let saved: CheckpointContext<S> | null = null;
   return {
     current(context: CheckpointContext<S>) {
-      return Boolean(
-        saved &&
-        saved.id === context.id &&
-        saved.generation === context.generation &&
-        saved.revision === context.revision &&
-        saved.activeId === context.activeId &&
-        same(saved.past, context.past) &&
-        same(saved.next, context.next),
-      );
+      return saved !== null && sameAutosaveCheckpoint(saved, context);
     },
     mark(context: CheckpointContext<S>, state: S, past: readonly S[], next: readonly S[]) {
       saved = {

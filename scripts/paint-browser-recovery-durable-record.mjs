@@ -1,0 +1,39 @@
+export async function durableRecord(page) {
+  return page.evaluate(async () => {
+    const { openRecoveryDatabase, runRecoveryTransaction } = await import('/paint/modules/recovery-store.js');
+    const db = await openRecoveryDatabase();
+    const id = sessionStorage.getItem('paint-recent-project');
+    const encode = async (value) => {
+      if (value instanceof Blob) return ['Blob', value.type, [...new Uint8Array(await value.arrayBuffer())]];
+      if (value instanceof ArrayBuffer) return ['ArrayBuffer', [...new Uint8Array(value)]];
+      if (Array.isArray(value)) return Promise.all(value.map(encode));
+      if (value && typeof value === 'object')
+        return Object.fromEntries(
+          await Promise.all(Object.entries(value).map(async ([key, data]) => [key, await encode(data)])),
+        );
+      return value;
+    };
+    try {
+      const records = await runRecoveryTransaction(db, 'readonly', (store) =>
+        Promise.all([store.get(id), store.get('recent-meta:' + id)]),
+      );
+      return await encode(records);
+    } finally {
+      db.close();
+    }
+  });
+}
+
+export async function abortNextRecoveryWrite(page) {
+  await page.evaluate(() => {
+    const put = IDBObjectStore.prototype.put;
+    IDBObjectStore.prototype.put = function (value, ...args) {
+      const request = put.call(this, value, ...args);
+      if (this.transaction.db.name === 'workbench-paint-recovery' && this.name === 'drafts' && value.project) {
+        IDBObjectStore.prototype.put = put;
+        request.addEventListener('success', () => this.transaction.abort(), { once: true });
+      }
+      return request;
+    };
+  });
+}

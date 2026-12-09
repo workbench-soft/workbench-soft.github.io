@@ -33,6 +33,7 @@ export type CorrectionEdit = (settings: AdvancedCorrectionSettings) => void;
 export type CorrectionOpenReason =
   | 'busy'
   | 'sharedUnsupported'
+  | 'sharedReadOnly'
   | 'selectionUnsupported'
   | 'lockedHidden'
   | 'previewError';

@@ -92,6 +92,7 @@ export const de = {
   autoError: 'Automatik konnte die Vorschau nicht analysieren. Manuelle Korrektur bleibt verfügbar.',
   enabled: 'Korrektur aktivieren',
   busy: 'Beenden Sie zuerst den aktuellen Vorgang.',
+  sharedReadOnly: 'Nur Ansicht. Bitten Sie den Eigentümer um Bearbeitungszugriff.',
   sharedUnsupported: 'Farbkorrektur ist in gemeinsamen Räumen noch nicht verfügbar.',
   selectionUnsupported: 'Heben Sie die Auswahl auf, um die ganze Ebene zu korrigieren.',
   lockedHidden: 'Wählen Sie eine sichtbare, entsperrte Rasterebene.',

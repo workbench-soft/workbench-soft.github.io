@@ -9,13 +9,19 @@ import { authorizedRecords } from './paint-browser-authenticated-records.mjs';
 import { authorizedDocument, authorizedServerDocument } from './paint-browser-authenticated-document.mjs';
 import { authorizedSource, invokeAuthorizedPort } from './paint-browser-authenticated-source.mjs';
 import { installAuthorizedSockets } from './paint-browser-authenticated-sockets.mjs';
+import { authorizedV3ServerDocument } from './paint-browser-authenticated-v3-document.mjs';
 
 const sendPresence = installAuthorizedSockets();
 window.paintAuthorized = {
-  async install(origin) {
+  async install(origin, enableV3 = false) {
     await uninstallSharedRooms(document);
     installSharedRooms(document, {
-      create: () => createSharedRoomCoordinator({ target: document, api: createRoomApi({ origin }) }),
+      create: () =>
+        createSharedRoomCoordinator({
+          target: document,
+          api: createRoomApi({ origin }),
+          ...(enableV3 ? { v3: { origin, createRooms: true, enableGenerations: true } } : {}),
+        }),
       automatic: false,
     });
   },
@@ -25,6 +31,7 @@ window.paintAuthorized = {
   source: authorizedSource,
   document: authorizedDocument,
   serverDocument: authorizedServerDocument,
+  v3ServerDocument: authorizedV3ServerDocument,
   sendPresence,
   invoke: invokeAuthorizedPort,
   records: authorizedRecords,
