@@ -17,10 +17,7 @@ export async function verifyDeployedPublication(
   await verifyRelease(origin, expected);
   await verifyReleasePages(origin, expected);
   await verifyPublicationBoundary(origin, publication.target);
-  console.info(
-    'KINETIC_PUBLICATION_DEPLOYMENT',
-    JSON.stringify({ private: publication.target, community: 'disabled' }),
-  );
+  console.info('KINETIC_PUBLICATION_DEPLOYMENT', JSON.stringify({ private: publication.target }));
   if (!publication.activating) return;
   await verifyPublicationLifecycle((action, body, cookie) =>
     fetch(new URL('/games/profile/kinetic/' + action, origin), {

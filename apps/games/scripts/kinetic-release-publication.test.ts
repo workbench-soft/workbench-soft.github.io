@@ -7,20 +7,16 @@ const response = (status: number, value = { error: 'Not found' }) => Response.js
 afterEach(() => vi.unstubAllGlobals());
 
 describe('Read-only publication release boundary', () => {
-  it.each(['enabled', 'disabled'] as const)('verifies %s owner access and disabled community', async (state) => {
+  it.each(['enabled', 'disabled'] as const)('verifies %s anonymous owner access', async (state) => {
     const fetcher = vi
       .fn<typeof fetch>()
       .mockResolvedValueOnce(response(state === 'enabled' ? 403 : 404))
-      .mockResolvedValueOnce(response(404))
-      .mockResolvedValueOnce(Response.json({ disabled: true }, { headers }))
       .mockResolvedValueOnce(response(404));
     vi.stubGlobal('fetch', fetcher);
     await verifyPublicationBoundary(origin, state);
     expect(fetcher.mock.calls.map(([url]) => new URL(String(url)).pathname)).toEqual([
       '/games/profile/kinetic/custom-availability',
       '/games/profile/kinetic/custom-shared-read',
-      '/games/profile/kinetic/community-list',
-      '/games/profile/kinetic/community-moderator-ready',
     ]);
     for (const [, init] of fetcher.mock.calls) {
       expect(init?.credentials).toBe('omit');
@@ -32,16 +28,5 @@ describe('Read-only publication release boundary', () => {
   it('rejects an unexpectedly available anonymous owner action', async () => {
     vi.stubGlobal('fetch', vi.fn<typeof fetch>().mockResolvedValueOnce(response(200)));
     await expect(verifyPublicationBoundary(origin, 'enabled')).rejects.toThrow('Publication boundary');
-  });
-
-  it('rejects an enabled community catalog', async () => {
-    const fetcher = vi
-      .fn<typeof fetch>()
-      .mockResolvedValueOnce(response(404))
-      .mockResolvedValueOnce(response(404))
-      .mockResolvedValueOnce(Response.json({ listings: [] }, { headers }));
-    vi.stubGlobal('fetch', fetcher);
-    const result = verifyPublicationBoundary(origin, 'disabled');
-    await expect(result).rejects.toThrow('Expected values to be strictly deep-equal');
   });
 });

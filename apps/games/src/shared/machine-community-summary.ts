@@ -4,6 +4,7 @@ import { isCustomRevisionId } from './machine-custom-revision-id.ts';
 import { LIMIT, PARTS, type Kind } from './machine.ts';
 import type { PlayerChallenge } from './machine-custom-player.ts';
 import { isCustomTickLimit } from './machine-custom-time.ts';
+import { COMMUNITY_LIMIT } from './machine-community-rules.ts';
 
 export type CommunitySummary = {
   listingId: string;
@@ -70,4 +71,17 @@ export function decodeCommunitySummary(value: unknown): CommunitySummary {
   };
   if (!matchesMissionValue(value, result)) throw Error('Invalid community mission summary.');
   return result;
+}
+
+// The public catalog holds only approved summaries: bounded, unique and with no extra fields.
+export function decodeCommunityCatalog(value: unknown): CommunitySummary[] {
+  if (!isMissionRecord(value) || !Array.isArray(value.listings) || value.listings.length > COMMUNITY_LIMIT)
+    throw Error('Invalid community catalog.');
+  const listings = value.listings.map(decodeCommunitySummary);
+  if (
+    new Set(listings.map((item) => item.listingId)).size !== listings.length ||
+    !matchesMissionValue(value, { listings })
+  )
+    throw Error('Invalid community catalog.');
+  return listings;
 }

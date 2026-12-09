@@ -988,10 +988,12 @@ existing profile without their consent. Obtain only the opaque 32-character
 profile ID from the authenticated profile read; do not export cookies, bearer
 tokens or transfer codes to configuration, issue comments or CI logs. The
 moderator binding authorizes that identity only and must never be supplied by
-public clients. A subsequent reviewed activation must verify moderator access
-and anonymous denial before exposing the catalog. The current deployment policy
-still rejects community activation; these instructions do not authorize a flag
-change or production grant.
+public clients. A subsequent activation must follow "Reviewed community
+activation" below: the owner confirms moderator readiness while community is
+still off, and the deploy checks anonymous denial against the live catalog.
+The deployment policy accepts community activation only through that reviewed
+marker; these instructions alone do not authorize a flag change or production
+grant.
 
 For replacement or suspected compromise, remove the prior moderator binding
 before assigning the replacement and keep review decisions unavailable while
@@ -1057,3 +1059,43 @@ disabled. It closes when community is enabled. The isolated readiness
 scenario verifies the catalog and review actions stay disabled. Actual
 operator selection, readiness confirmation and reviewed activation remain
 separate. The current production config selects no moderator.
+
+### Reviewed community activation
+
+The checked-in `kinetic-profile-production.json` keeps
+`COMMUNITY_API_ENABLED` and `COMMUNITY_ACTIVATION_PENDING` at `"0"`, and local
+`wrangler.jsonc` defaults stay disabled. The deploy script plans the community
+flag in `scripts/kinetic-community-deploy-policy.ts` and passes that planned
+value to Wrangler. Like the private publication marker,
+`COMMUNITY_ACTIVATION_PENDING` is a reviewed config field, not a Worker binding.
+
+To switch community on:
+
+1. **Moderator** the owner sets the GitHub Actions secret
+   `KINETIC_COMMUNITY_MODERATOR_PROFILE_ID`, deploys with community still off
+   and confirms `{"ready":true}` from "Disabled-state moderator readiness".
+2. **One reviewed PR** sets both `"COMMUNITY_API_ENABLED": "1"` and
+   `"COMMUNITY_ACTIVATION_PENDING": "1"` in `kinetic-profile-production.json`.
+   That change triggers `kinetic-community-acceptance.yml` on the merge commit.
+3. **Deploy checks** before Wrangler runs, the deploy refuses the change unless
+   live profiles, deletion and private publication are already enabled in both
+   the config and the deployed bindings, the moderator secret holds a valid
+   profile ID and the marker is set. It then waits for a successful
+   `kinetic-community-acceptance.yml` push run on the exact `GITHUB_SHA`.
+4. **After deploy** the runner checks that the deployed community flag and
+   moderator binding match the plan. Without cookies and without writes, it
+   reads the anonymous `community-list` catalog (bounded, unique summaries
+   with no private fields), expects 403 `Profile access denied` from anonymous
+   `community-review`, `community-decide` and `community-submit`, and expects
+   404 from `community-moderator-ready`, which closes once community is on. It
+   logs one `KINETIC_COMMUNITY_DEPLOYMENT` line with the release, the states,
+   the listing count and no identities.
+5. **Follow-up PR** clears the marker to `"0"` once that deploy has passed.
+   While the marker stays `"1"`, each deploy repeats the exact-source gate.
+
+The kill switch is a PR that sets `"COMMUNITY_API_ENABLED": "0"` with the
+marker at `"0"`. The community policy accepts it at any time, even when its own prerequisites have
+since failed, and then checks the disabled `{"disabled":true}` marker and the
+moderator readiness route as before. A deploy that removes the moderator
+secret while community stays on is refused. Disabling community does not
+purge the catalog, submissions or erasure paths.

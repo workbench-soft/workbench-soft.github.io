@@ -1,31 +1,14 @@
 import { isMissionRecord, matchesMissionValue } from '../shared/machine-custom-canonical.ts';
 import {
   communitySummary,
-  decodeCommunitySummary,
+  decodeCommunityCatalog,
   type CommunitySummary,
 } from '../shared/machine-community-summary.ts';
-import {
-  COMMUNITY_LIMIT,
-  isReportReason,
-  isReportResult,
-  type ReportReason,
-} from '../shared/machine-community-rules.ts';
+import { isReportReason, isReportResult, type ReportReason } from '../shared/machine-community-rules.ts';
 import { decodePlayerChallenge } from '../shared/machine-custom-player-import.ts';
 import { digest } from '../shared/machine-mission-rule-digest.ts';
 
 const ROOT = '/games/profile/kinetic/community-';
-
-function decodeCatalog(value: unknown): CommunitySummary[] {
-  if (!isMissionRecord(value) || !Array.isArray(value.listings) || value.listings.length > COMMUNITY_LIMIT)
-    throw Error('Invalid community catalog.');
-  const listings = value.listings.map(decodeCommunitySummary);
-  if (
-    new Set(listings.map((item) => item.listingId)).size !== listings.length ||
-    !matchesMissionValue(value, { listings })
-  )
-    throw Error('Invalid community catalog.');
-  return listings;
-}
 
 export function communityClient(request = fetch) {
   async function post(action: string, body: object, signal: AbortSignal, signedIn = false) {
@@ -52,7 +35,7 @@ export function communityClient(request = fetch) {
       if (!response) return;
       const value: unknown = await response.json();
       if (matchesMissionValue(value, { disabled: true })) return;
-      return decodeCatalog(value);
+      return decodeCommunityCatalog(value);
     },
     async read(summary: CommunitySummary, signal: AbortSignal) {
       const response = await post('read', { listingId: summary.listingId }, signal);
