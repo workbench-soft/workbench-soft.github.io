@@ -4,6 +4,7 @@ import { createRoot } from 'react-dom/client';
 import { SharedRoomControls } from '../src/paint/ui/SharedRoomControls.tsx';
 import { registerSharedRoomControls } from '../src/paint/collaboration/shared-room-port.ts';
 import { generationHistoryFixture } from './paint-browser-generation-history-fixture.mjs';
+import { replacementDraftFixture } from './paint-browser-generation-draft-fixture.mjs';
 
 let state = Object.freeze({ mode: 'local', busy: false });
 let candidate = null;
@@ -82,12 +83,7 @@ window.paintGenerations = {
   calls: () => [...calls],
   resetRetained: port.resetRetained,
   showDraft: (retryable, discardable, rejected) => {
-    candidate = {
-      id: 'replacement-draft',
-      projectName: 'Saved replacement',
-      pendingOperations: 0,
-      generationDraft: { reason: 'resize', retryable, discardable, ...(rejected ? { rejected, requestId: 'rejected-request' } : {}) },
-    };
+    candidate = replacementDraftFixture(retryable, discardable, rejected);
     update({ mode: 'local', busy: false });
   },
   change: (patch) => update({ ...state, ...patch }),
