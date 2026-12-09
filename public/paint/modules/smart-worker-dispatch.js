@@ -4,6 +4,7 @@ const phases = {
   encoding: 'Analyzing image…',
   decoding: 'Finding object outline…',
 };
+export const unreadableSmartReply = 'Could not read the recognition result.';
 export function smartPromptGeometry(point, w, h) {
   const scale = Math.min(1, 1024 / Math.max(w, h));
   const pw = Math.max(1, Math.round(w * scale));
@@ -13,19 +14,25 @@ export function smartPromptGeometry(point, w, h) {
   return { pw, ph, x, y };
 }
 export function dispatchSmartReply(data, id, valid, pw, ph, events) {
-  if (data.id !== id || !valid) return;
-  if (data.phase) {
-    const message = phases[data.phase];
-    if (message) events.progress(message);
+  if (!valid || !data || typeof data !== 'object' || !('id' in data) || data.id !== id) return;
+  const { phase, error, w, h, mask, fallback } = data;
+  if (phase !== undefined) {
+    if (typeof phase !== 'string') events.invalid(unreadableSmartReply);
+    else if (Object.hasOwn(phases, phase)) events.progress(phases[phase]);
     return;
   }
-  if (data.error) {
-    events.error(data.error);
+  if (error !== undefined) {
+    if (typeof error === 'string' && error.length > 0) events.error(error);
+    else events.invalid(unreadableSmartReply);
     return;
   }
-  if (data.w !== pw || data.h !== ph || data.mask?.length !== pw * ph) {
-    events.invalidMask();
+  if (fallback !== undefined && typeof fallback !== 'boolean') {
+    events.invalid(unreadableSmartReply);
     return;
   }
-  events.result(data.mask, data.fallback);
+  if (w !== pw || h !== ph || !(mask instanceof Uint8Array) || mask.length !== pw * ph) {
+    events.invalid('Unexpected mask size.');
+    return;
+  }
+  events.result(mask, fallback);
 }

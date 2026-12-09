@@ -1,5 +1,5 @@
 // Generated from src/paint/engine/smart-selection-session.ts. Do not edit directly.
-import { dispatchSmartReply, smartPromptGeometry } from './smart-worker-dispatch.js';
+import { dispatchSmartReply, smartPromptGeometry, unreadableSmartReply } from './smart-worker-dispatch.js';
 import { createSmartWorkerSession } from './smart-worker-session.js';
 export function createSmartSelectionSession(ports) {
   const workers = createSmartWorkerSession(ports.worker);
@@ -53,7 +53,7 @@ export function createSmartSelectionSession(ports) {
         event.preventDefault();
         failed(event.message || 'Could not load the local AI model.');
       };
-      worker.onmessageerror = () => failed('Could not read the recognition result.');
+      worker.onmessageerror = () => failed(unreadableSmartReply);
       worker.onmessage = ({ data }) =>
         dispatchSmartReply(data, id, valid(), pw, ph, {
           progress(message) {
@@ -65,7 +65,7 @@ export function createSmartSelectionSession(ports) {
             finish('Recognition failed. Try again.');
             ports.say('Smart selection: ' + message + ' Try again or use Magic Wand.');
           },
-          invalidMask: () => failed('Unexpected mask size.'),
+          invalid: failed,
           result(coverage, fallback) {
             finish('Object selected.');
             result(coverage, pw, ph, fallback);
