@@ -24,3 +24,4 @@ run_command_crashes() {
 }
 run_command_crashes edit
 run_command_crashes step
+run_command_crashes victory
