@@ -14,3 +14,13 @@ Quality changes affect only WebGL presentation. They do not change physics, hit-
 Low and Medium spend fewer vertices on basic spheres and round bodies and reduce grid density, but retain detailed mechanisms where needed for comprehension. Instanced meshes are allocated for types actually in use; switching quality disposes and detaches previous GPU nodes. The renderer uses no additional application packages or downloaded textures.
 
 **Performance interpretation:** pixel/vertex budgets are deterministic upper bounds, not a claim of measured device FPS. Device GPU/CPU profiles, overheating, browser drivers and physical hardware remain relevant. For a slower phone, start with Low; High may consume more battery.
+
+## Models, detail and motion
+
+- **Models from the registry** each part kind gets a 3D model family from its registry fields: gear, pulley, wheel, lever, conveyor, circuit, crate, track and more. A new kind with no special fields gets a bevelled block, track or wall by its shape. See the [art bible](kinetic-art-bible.md).
+- **Shared materials** parts share one finish per material class, such as wood, metal or glass. The part's own colour tints the finish.
+- **Zoom detail** a part narrower than 28 screen pixels draws a plain silhouette. Mechanism details such as teeth, slats and axles stay at every zoom and tier.
+- **Shadows** High adds one soft shadow on the bench behind the parts. Low and Medium skip it.
+- **Motion** conveyor slats and the running hamster move only while the run plays, and freeze on pause. Placing or connecting a part shows one short ring, which reduced motion turns off.
+
+**Frame-time bench:** `node scripts/kinetic-render-bench.ts --baseline <other checkout>` renders 200 catalogue parts per tier at a 390×844 phone viewport with 4× CPU throttling and prints median and p95 frame times. Headless Chromium draws with SwiftShader on the CPU, so compare tiers and revisions with it; real phone GPUs stay a manual check.

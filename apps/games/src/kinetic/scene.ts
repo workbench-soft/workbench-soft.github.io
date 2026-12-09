@@ -1,4 +1,4 @@
-import { OrthographicCamera, PCFSoftShadowMap, Scene, WebGLRenderer, type GridHelper } from 'three';
+import { OrthographicCamera, PCFShadowMap, Scene, WebGLRenderer, type GridHelper } from 'three';
 import type { Part } from '../shared/machine.ts';
 import { configureCamera, type View } from './gpu-camera.ts';
 import { PartBatches } from './gpu-batches.ts';
@@ -32,7 +32,7 @@ export class WorkshopScene {
     };
     this.mode = mode;
     this.renderer = new WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'low-power' });
-    this.renderer.shadowMap.type = PCFSoftShadowMap;
+    this.renderer.shadowMap.type = PCFShadowMap;
     this.canvas = this.renderer.domElement;
     this.canvas.className = 'kinetic-3d';
     this.canvas.setAttribute('aria-hidden', 'true');

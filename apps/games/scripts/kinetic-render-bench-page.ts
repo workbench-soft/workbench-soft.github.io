@@ -58,6 +58,8 @@ async function measure(module: SceneModule, tier: RenderQuality, zoom: 'fit' | '
 
 async function run(root: string, count: number) {
   const module = (await import(/* @vite-ignore */ `${root}/src/kinetic/scene.ts`)) as SceneModule;
+  // A discarded pass warms the JIT and shader cache so the first measured tier is not penalised.
+  await measure(module, 'low', 'fit', count);
   const results: Stats[] = [];
   for (const zoom of ['fit', 'close'] as const)
     for (const tier of ['low', 'medium', 'high'] as const) results.push(await measure(module, tier, zoom, count));

@@ -28,7 +28,7 @@ export type Batch = {
   depth: number;
 };
 
-function meshBatch(scene: Scene, geometry: BufferGeometry, material: Material, shadows: boolean) {
+function meshBatch(scene: Scene, geometry: BufferGeometry, material: Material, shadows = false) {
   const mesh = new InstancedMesh(geometry, material, CAPACITY);
   mesh.instanceMatrix.setUsage(DynamicDrawUsage);
   mesh.frustumCulled = false;
@@ -63,8 +63,9 @@ export function createBatch(
   const levels = { near, far: hasFarLevel(kind) ? bodyGeometry(kind, tier, 'far') : near };
   const mesh = meshBatch(scene, near, materials.get(materialOf(kind)), shadows);
   const detailShape = detailGeometry(kind);
-  const detail = detailShape ? meshBatch(scene, detailShape, materials.mechanism, shadows) : undefined;
-  const mount = family === 'lever' ? meshBatch(scene, mountGeometry(), materials.mechanism, shadows) : undefined;
+  // Only bodies cast shadows: small mechanism details add a second pass for little depth cue.
+  const detail = detailShape ? meshBatch(scene, detailShape, materials.mechanism) : undefined;
+  const mount = family === 'lever' ? meshBatch(scene, mountGeometry(), materials.mechanism) : undefined;
   const depth = PARTS[kind].sphere ? bodyDepth(kind) : BODY_DEPTH;
   return { mesh, detail, mount, levels, family, count: 0, depth };
 }

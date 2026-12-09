@@ -25,14 +25,13 @@ export function lightWorkshop(scene: Scene) {
   camera.right = camera.top = 900;
   camera.near = 10;
   camera.far = 3000;
-  key.shadow.mapSize.set(1024, 1024);
-  key.shadow.radius = 4;
+  key.shadow.mapSize.set(512, 512);
   key.shadow.bias = -0.0005;
   scene.add(key, key.target);
   const rim = new DirectionalLight('#78bbff', 1.6);
   rim.position.set(500, -300, 200);
   scene.add(rim);
-  const catcher = new Mesh(new PlaneGeometry(6000, 4000), new ShadowMaterial({ color: '#04090f', opacity: 0.32 }));
+  const catcher = new Mesh(new PlaneGeometry(2400, 1600), new ShadowMaterial({ color: '#04090f', opacity: 0.32 }));
   catcher.position.set(CENTRE.x, CENTRE.y, SHADOW_PLANE_Z);
   catcher.receiveShadow = true;
   scene.add(catcher);

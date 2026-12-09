@@ -4,7 +4,9 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 /** Procedural toy-workshop shapes. Every body stays inside its part footprint and depth. */
 export function merge(pieces: BufferGeometry[]) {
-  const geometry = mergeGeometries(pieces.map((piece) => (piece.index ? piece.toNonIndexed() : piece)));
+  // Keep shared vertices when every piece is indexed; mixed inputs must all drop their index.
+  const indexed = pieces.every((piece) => piece.index);
+  const geometry = mergeGeometries(indexed ? pieces : pieces.map((piece) => (piece.index ? piece.toNonIndexed() : piece)));
   for (const piece of pieces) piece.dispose();
   return geometry;
 }
