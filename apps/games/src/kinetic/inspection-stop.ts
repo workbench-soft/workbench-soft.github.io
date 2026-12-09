@@ -10,4 +10,3 @@ export function markStop(nodes: InspectionNode[]): InspectionNode[] {
   for (const node of nodes) if (!node.on && !lowInputs.has(node.id) && (!stop || node.depth > stop.depth)) stop = node;
   return nodes.map((node) => (node === stop ? { ...node, stop: true } : node));
 }
-
