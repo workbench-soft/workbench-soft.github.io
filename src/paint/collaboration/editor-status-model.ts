@@ -15,6 +15,7 @@ export const editorStatusErrors: Record<EditorStatusError, string> = {
 
 export function normalizeEditorStatus(value: Partial<EditorStatusSnapshot>): EditorStatusSnapshot {
   const projectName = value.projectName ?? 'Shared project';
+  const historicalEpoch = value.historicalEpoch;
   const role = value.role ?? 'viewer';
   const connection = value.connection ?? 'offline';
   const pendingOperations = value.pendingOperations ?? 0;
@@ -23,6 +24,8 @@ export function normalizeEditorStatus(value: Partial<EditorStatusSnapshot>): Edi
   const localReady = value.localReady ?? false;
   const durable = value.durable ?? false;
   if (
+    (historicalEpoch !== undefined &&
+      (!Number.isSafeInteger(historicalEpoch) || historicalEpoch < 1 || role !== 'viewer' || pendingOperations !== 0)) ||
     typeof projectName !== 'string' ||
     !projectName.trim() ||
     projectName.length > 120 ||
@@ -36,17 +39,19 @@ export function normalizeEditorStatus(value: Partial<EditorStatusSnapshot>): Edi
     throw new TypeError('Invalid shared project status.');
   return Object.freeze({
     projectName: projectName.trim(),
+    ...(historicalEpoch === undefined ? {} : { historicalEpoch }),
     role,
     connection,
     providerSynced,
     localReady,
     pendingOperations,
-    durable: durable && pendingOperations === 0 && error === null,
+    durable: historicalEpoch === undefined && durable && pendingOperations === 0 && error === null,
     error,
   });
 }
 
 export function editorConnectionLabel(state: EditorStatusSnapshot) {
+  if (state.historicalEpoch !== undefined) return 'Previous version';
   if (state.error) return 'Needs attention';
   if (state.connection === 'offline') return 'Offline';
   if (state.connection === 'connecting') return 'Connecting';
@@ -54,6 +59,7 @@ export function editorConnectionLabel(state: EditorStatusSnapshot) {
 }
 
 export function editorSaveMessage(state: EditorStatusSnapshot) {
+  if (state.historicalEpoch !== undefined) return 'Verified previous server version. Current shared artwork is unchanged.';
   if (state.durable && !state.pendingOperations && !state.error) return 'Server save confirmed.';
   if (state.error === 'rejected-draft' || state.error === 'rejected-copy') return 'Rejected change retained locally.';
   if (state.pendingOperations)
@@ -64,5 +70,5 @@ export function editorSaveMessage(state: EditorStatusSnapshot) {
 }
 
 export function needsLeaveConfirmation(state: EditorStatusSnapshot) {
-  return !state.durable || state.pendingOperations > 0 || state.error !== null;
+  return state.historicalEpoch === undefined && (!state.durable || state.pendingOperations > 0 || state.error !== null);
 }
