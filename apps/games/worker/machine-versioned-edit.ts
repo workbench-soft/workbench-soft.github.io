@@ -4,7 +4,7 @@ import { isHistoryType } from '../src/shared/machine-history-command.ts';
 import { isFragmentType } from '../src/shared/machine-fragment-command.ts';
 import { isGroupActionType } from '../src/shared/machine-group-actions.ts';
 import { ARRANGE_PARTS } from '../src/shared/machine-arrange-command.ts';
-import { matchReceipt, type EditReceipt } from './machine-edit-receipts.ts';
+import { coversEditRevisions, matchReceipt, type EditReceipt } from './machine-edit-receipts.ts';
 import type { MachineRoomSession } from './machine-room-session.ts';
 
 export async function versionedRoomEdit(
@@ -33,9 +33,19 @@ export async function versionedRoomEdit(
   if (previous === 'id-reused') return reject('id-reused');
   if (previous) return { t: 'edit-ack', commandId, rev: previous.rev };
   if (session.history.has(actorId, commandId)) return reject('id-reused');
-  if (expectedRev !== session.record.rev) return reject('conflict');
+  const currentRev = session.record.rev;
+  const concurrent = expectedRev !== currentRev;
+  if (
+    concurrent &&
+    !(
+      envelope.allowConcurrentPlacement &&
+      envelope.edit.t === 'put' &&
+      coversEditRevisions(receipts, expectedRev, currentRev)
+    )
+  )
+    return reject('conflict');
   if (wasRunning || session.sim.running) return reject('invalid');
-  const receipt = { commandId, fingerprint, rev: expectedRev + 1, ...(actorId ? { actorId } : {}) };
-  if (!(await session.edit(envelope.edit, receipt))) return reject('invalid');
+  const receipt = { commandId, fingerprint, rev: currentRev + 1, ...(actorId ? { actorId } : {}) };
+  if (!(await session.edit(envelope.edit, receipt))) return reject(concurrent ? 'conflict' : 'invalid');
   return { t: 'edit-ack', commandId, rev: receipt.rev };
 }

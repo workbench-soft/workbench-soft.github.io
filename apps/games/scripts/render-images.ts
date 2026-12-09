@@ -1,6 +1,7 @@
 // Draws the PNG icons and the share image from SVG. Run it after a change to the logo: pnpm icons
 import { writeFileSync } from 'node:fs';
 import { Resvg } from '@resvg/resvg-js';
+import { kineticShare } from './kinetic-share-image.ts';
 
 const logo = (size: number) => `
 <svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 64 64">
@@ -27,3 +28,4 @@ render(logo(192), 'public/icon-192.png');
 render(logo(512), 'public/icon-512.png');
 render(logo(1024), 'resources/icon.png');
 render(share, 'public/og.png');
+render(kineticShare, 'public/kinetic-share.png');

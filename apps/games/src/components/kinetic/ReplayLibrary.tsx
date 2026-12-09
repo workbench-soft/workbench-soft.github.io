@@ -1,8 +1,10 @@
 import type { SavedReplay } from '../../kinetic/replay-storage.ts';
 import { downloadReplay } from '../../kinetic/replay-file.ts';
+import { replayStorageCopy } from '../../kinetic/replay-storage-copy.ts';
 
 type Props = {
   entries: SavedReplay[];
+  locale?: string;
   busy: boolean;
   message: string;
   onOpen: (entry: SavedReplay) => void;
@@ -10,48 +12,53 @@ type Props = {
   onRefresh: () => Promise<void>;
 };
 export function ReplayLibrary(p: Props) {
+  const copy = replayStorageCopy(p.locale);
+  const message = copy.message(p.message);
   return (
-    <details lang="en" class="replay-library" open>
-      <summary>Saved replays · {p.entries.length}/5</summary>
-      <p>Up to five replays and 1 MiB on this device. Export a file to keep a separate copy.</p>
+    <details lang={copy.lang} class="replay-library" open>
+      <summary>
+        {copy.summary} · {p.entries.length}/5
+      </summary>
+      <p>{copy.limit}</p>
       <button type="button" disabled={p.busy} onClick={() => void p.onRefresh()}>
-        Refresh saved replays
+        {copy.refresh}
       </button>
-      {!p.entries.length && !p.busy && (
-        <p id="replay-empty">No saved replays yet. Preview a run, then choose Save replay.</p>
-      )}
+      {!p.entries.length && !p.busy && <p id="replay-empty">{copy.empty}</p>}
       <ul>
         {p.entries.map((entry) => (
           <li key={entry.id}>
             <strong>{entry.name}</strong>
-            <time dateTime={new Date(entry.savedAt).toISOString()}>{new Date(entry.savedAt).toLocaleString()}</time>
+            <time dateTime={new Date(entry.savedAt).toISOString()}>
+              {new Date(entry.savedAt).toLocaleString(copy.lang)}
+            </time>
             <div class="replay-buttons">
-              <button type="button" onClick={() => p.onOpen(entry)} aria-label={'Preview ' + entry.name}>
-                Preview
+              <button type="button" onClick={() => p.onOpen(entry)} aria-label={copy.preview + ' ' + entry.name}>
+                {copy.preview}
               </button>
               <button
                 type="button"
                 onClick={() => downloadReplay(entry.raw, entry.name)}
-                aria-label={'Export ' + entry.name}
+                aria-label={copy.export + ' ' + entry.name}
               >
-                Export
+                {copy.export}
               </button>
               <button
                 type="button"
                 disabled={p.busy}
-                aria-label={'Remove ' + entry.name}
+                aria-label={copy.remove + ' ' + entry.name}
                 onClick={() => {
-                  if (confirm('Remove the saved replay “' + entry.name + '” from this device?'))
-                    void p.onRemove(entry.id);
+                  if (confirm(copy.confirm(entry.name))) void p.onRemove(entry.id);
                 }}
               >
-                Remove
+                {copy.remove}
               </button>
             </div>
           </li>
         ))}
       </ul>
-      <output id="replay-storage-status">{p.message}</output>
+      <output id="replay-storage-status" lang={message.lang}>
+        {message.text}
+      </output>
     </details>
   );
 }

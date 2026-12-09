@@ -5,7 +5,7 @@ import { isDuplicateParts, groupActionSignature } from './machine-group-command.
 import type { EditEnvelope } from './machine-edit-envelope.ts';
 import { isArrangeParts, arrangeSignature } from './machine-arrange-command.ts';
 
-export async function editFingerprint({ edit, expectedRev }: EditEnvelope): Promise<string> {
+export async function editFingerprint({ edit, expectedRev, allowConcurrentPlacement }: EditEnvelope): Promise<string> {
   const payload = isArrangeParts(edit)
     ? arrangeSignature(edit)
     : isDuplicateParts(edit)
@@ -23,7 +23,8 @@ export async function editFingerprint({ edit, expectedRev }: EditEnvelope): Prom
                   ? [edit.from, edit.to]
                   : [edit.from, edit.to, edit.targetPort]
                 : [edit.id];
-  const bytes = new TextEncoder().encode(JSON.stringify([expectedRev, edit.t, payload]));
+  const signature = [expectedRev, edit.t, payload, ...(allowConcurrentPlacement ? [true] : [])];
+  const bytes = new TextEncoder().encode(JSON.stringify(signature));
   const digest = await crypto.subtle.digest('SHA-256', bytes);
   return Array.from(new Uint8Array(digest), (n) => n.toString(16).padStart(2, '0')).join('');
 }

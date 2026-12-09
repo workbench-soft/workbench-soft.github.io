@@ -114,6 +114,13 @@ when connectivity returns. Compatible servers support heartbeat checks while
 the editor is visible. An unresponsive connection is closed and re-established
 through the normal room recovery flow.
 
+In a shared room, editors can place different parts from the same saved
+revision. The room admits each placement against the current inventory and
+blueprint. When two placements compete for the final slot, the first saved
+placement gets it. After a reset or a mission change, retry any rejected
+placement from the current scene. Following a reconnect, the room returns
+the original receipt for a placement it already saved.
+
 The server now also supports versioned Reset and mission replacement commands
 with actor-scoped receipts and design/run-control revision checks. Repeating
 an already committed command returns its original receipt rather than resetting

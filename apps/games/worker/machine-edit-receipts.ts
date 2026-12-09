@@ -62,3 +62,12 @@ export function matchReceipt(entries: EditReceipt[], envelope: EditEnvelope, fin
   if (!previous) return undefined;
   return previous.fingerprint === fingerprint ? previous : 'id-reused';
 }
+
+export function coversEditRevisions(entries: EditReceipt[], expectedRev: number, currentRev: number): boolean {
+  // A missing receipt can be a mission change, reset, victory, legacy edit, or journal eviction.
+  if (expectedRev >= currentRev || currentRev - expectedRev > entries.length) return false;
+  return (
+    new Set(entries.filter(({ rev }) => rev > expectedRev && rev <= currentRev).map(({ rev }) => rev)).size ===
+    currentRev - expectedRev
+  );
+}
