@@ -60,7 +60,9 @@ export function snapBounds(
     const gap = handle < 0 ? equalGap(bounds, targets.objects, axis, 6 / zoom) : null;
     if (gap && (!hit || Math.abs(gap.delta) < Math.abs(hit.delta))) hit = gap;
     if (!hit) continue;
-    if (handle < 0) result[axis] += hit.delta;
+    // A centre guide puts an odd-sized object on a half pixel and resamples its
+    // edges; moves keep whole pixels and settle the tie toward the pointer.
+    if (handle < 0) result[axis] += Math.trunc(hit.delta);
     else {
       const size = bounds[length] + (leading ? -hit.delta : hit.delta);
       if (size < 1) continue;

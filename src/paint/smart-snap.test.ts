@@ -9,6 +9,11 @@ describe('Paint smart snapping', () => {
     expect(result.bounds).toEqual({ x: 90, y: 40, w: 20, h: 20 });
   });
 
+  it('keeps an odd-sized object on whole pixels when it centres', () => {
+    expect(snapBounds({ x: 94, y: 80, w: 11, h: 2 }, targets, 1).bounds.x).toBe(94);
+    expect(snapBounds({ x: 93, y: 80, w: 11, h: 2 }, targets, 1).bounds.x).toBe(94);
+  });
+
   it('aligns to margins and other layers', () => {
     const result = snapBounds({ x: 14, y: 41, w: 10, h: 10 }, targets, 1);
     expect(result.bounds).toEqual({ x: 16, y: 40, w: 10, h: 10 });

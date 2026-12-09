@@ -16,6 +16,7 @@
 
 - Kinetic Studio adds 31 mechanical parts and matching practice missions, including hollow rings, shaped guides, a one-way shelf and spring bumpers.
 
+- Paint: snapped moves stay on whole pixels, so an odd-sized object centred on a guide keeps crisp edges.
 - Paint: skip automatic vibrance when it would clip sampled highlight detail.
 - Paint browser tests fail with the affected editor state when a shared
   accessibility scan takes longer than 15 seconds.
