@@ -1,6 +1,7 @@
 // Browser-test transport only. Nothing here is imported by the published editor.
 import * as Y from 'yjs';
 import { connectSharedEditor } from '../src/paint/collaboration/editor-connection.ts';
+import { decodeRoomBytes, encodeRoomBytes } from '../src/paint/collaboration/room-bytes.ts';
 import { createSharedMetadata } from '../src/paint/collaboration/shared-metadata.ts';
 import { getEditorStatus } from '../src/paint/collaboration/editor-status.ts';
 import { awaitPaintPort } from '../public/paint/modules/paint-port-registry.js';
@@ -8,6 +9,7 @@ import { createBrowserPresence } from './paint-browser-collaboration-presence-fi
 import { createPresenceDocument } from './paint-browser-collaboration-presence-document.mjs';
 
 const layerId = 'a'.repeat(32);
+const decodeFixtureState = (state) => decodeRoomBytes(state, state.length);
 let doc;
 let connection;
 let documentV2;
@@ -33,7 +35,7 @@ window.paintCollaboration = {
     doc = new Y.Doc();
     documentV2 = undefined;
     role = initialRole;
-    if (encoded) Y.applyUpdate(doc, new Uint8Array(encoded), 'test-authority');
+    if (encoded) Y.applyUpdate(doc, decodeFixtureState(encoded), 'test-authority');
     else {
       const metadata = createSharedMetadata(doc);
       metadata.initialize({ version: 1, width: 960, height: 600 });
@@ -53,13 +55,14 @@ window.paintCollaboration = {
     return attach();
   },
   initializePresence(encoded) {
-    ({ doc, documentV2 } = createPresenceDocument(encoded));
+    ({ doc, documentV2 } = createPresenceDocument(encoded ? decodeFixtureState(encoded) : undefined));
     role = 'editor';
     return attach();
   },
   attach,
-  exportEncoded: () => Array.from(Y.encodeStateAsUpdate(doc)),
-  applyEncoded: (bytes) => Y.applyUpdate(doc, new Uint8Array(bytes), 'test-authority'),
+  // A compact string avoids serializing each byte as an individual Playwright value.
+  exportEncoded: () => encodeRoomBytes(Y.encodeStateAsUpdate(doc)),
+  applyEncoded: (encoded) => Y.applyUpdate(doc, decodeFixtureState(encoded), 'test-authority'),
   setRole(next) {
     role = next;
     connection.refresh();

@@ -63,15 +63,15 @@ export async function verifyV3ServiceBrowser(browser, url) {
     assert.deepEqual(restored.layers, before.layers);
     await waitRoomPixels(peer, corrected);
 
-    phase = 'fresh viewer after full service restart';
+    phase = 'fresh touch viewer after full service restart';
     await Promise.all(contexts.splice(0).map((context) => context.close()));
     await service.restart();
-    const viewer = await client();
+    const viewer = await client({ viewport: { width: 390, height: 844 }, hasTouch: true });
     await joinRoom(viewer, viewerInvitation, 'Fresh V3 viewer');
     const fresh = await waitV3Generation(viewer, 3);
     assert.deepEqual(fresh.entries, before.entries);
     await waitRoomPixels(viewer, corrected);
-    await viewer.locator('#colorCorrection').click();
+    await viewer.locator('#colorCorrection').tap();
     await viewer.getByText('View only. Ask the project owner for editing access.').waitFor();
     assert.equal(await viewer.getByRole('dialog', { name: 'Color correction' }).count(), 0);
     assert.equal((await waitV3Generation(viewer, 3)).revision, fresh.revision);

@@ -7,6 +7,8 @@
   accessibility scan takes longer than 15 seconds.
 - Paint: verify exact local project recovery and Undo/Redo after a disconnected
   cold restart of the compiled editor.
+- Paint browser tests relay complete Yjs snapshots as base64 strings to
+  avoid serializing each update byte individually.
 
 - **CI on a stock Windows runner** the shared setup action now run their
   PowerShell scripts with `-ExecutionPolicy RemoteSigned`, so jobs pass on a
@@ -21,8 +23,8 @@
   visible and return to the corrected preview after analysis, including when
   Auto starts at zero strength or from Before.
 
-- Paint: bound private Gemini inpaint replies, discard superseded downloads and
-  let users retry malformed results without losing their mask or artwork.
+- Paint: restore private Gemini request submission in Chromium, bound replies,
+  discard superseded downloads and retain the mask and artwork on retry.
 
 - Kinetic: use identical bounded physics scheduling in shared and local
   practice, preserving the 15 Hz editor refresh and exact timeout parity.
