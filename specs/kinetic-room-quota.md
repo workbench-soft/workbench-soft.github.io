@@ -70,3 +70,14 @@ Workers telemetry: each room id in `$workers.event.request.url`, grouped by
 - **AWS Ireland** 17% came from headless Chrome on AWS, not from GitHub's
   networks. Its runner (a cloud agent session or another runner) is not
   identified yet.
+
+### 2026-12-09: post-reset diagnostic
+
+At 00:14 UTC, [diagnostics run 48026029739, attempt 2](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48026029739/attempts/2)
+still returned HTTP 503 for a fresh anonymous membership GET. The three
+scoped telemetry queries returned no matching errors. That run did not
+capture the room failure header, so it does not establish renewed quota
+exhaustion or successful recovery. The diagnostic now reports the same
+allowlisted failure classification as the release smoke on HTTP 503, without
+logging arbitrary header values or probing any existing room. Keep the
+release gate failing until a fresh admission and transport smoke pass.
