@@ -1,12 +1,6 @@
-import { CAMPAIGN_LIMIT, isCampaignMission } from '../src/shared/machine-campaign-ledger.ts';
-import {
-  creditVersions,
-  creditVersionKey,
-  decodeVerifiedCredits,
-  CREDIT_VERSION_LIMIT,
-  CREDIT_VERSIONS_PER_MISSION,
-} from '../src/shared/machine-verified-credit-ledger.ts';
-import { grantVerifiedCredit } from '../src/shared/machine-verified-credit-merge.ts';
+import { isCampaignMission } from '../src/shared/machine-campaign-ledger.ts';
+import { decodeVerifiedCredits } from '../src/shared/machine-verified-credit-ledger.ts';
+import { boundedVerifiedGrant } from './machine-credit-grant.ts';
 import {
   currentMissionProgressIdentity,
   type MissionProgressIdentity,
@@ -41,19 +35,7 @@ export async function creditWrites(storage: RoomStorage, level: number, actors: 
   for (const key of keys) {
     const previous = decodeCredit(stored.get(key));
     const campaign = { ...previous, catalogVersion: 1 as const };
-    // Credit capacity must never roll back a valid room victory.
-    const versions = creditVersions(campaign);
-    if (!campaign.completed.includes(level) && campaign.completed.length >= CAMPAIGN_LIMIT) continue;
-    if (
-      identity &&
-      !versions.some((entry) => creditVersionKey(entry) === creditVersionKey(identity)) &&
-      (versions.length >= CREDIT_VERSION_LIMIT ||
-        versions.filter((entry) => entry.missionId === level).length >= CREDIT_VERSIONS_PER_MISSION)
-    ) {
-      console.warn('KINETIC_CREDIT_VERSION_CAPACITY', { level });
-      continue;
-    }
-    const next = grantVerifiedCredit(campaign, level, identity);
+    const next = boundedVerifiedGrant(campaign, level, identity);
     if (next === campaign) continue;
     const { catalogVersion: _catalogVersion, ...ledger } = next;
     writes[key] = ledger;
