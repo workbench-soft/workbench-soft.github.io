@@ -67,3 +67,7 @@
     outline-color: Highlight;
   }
 }
+.library-accordion .part-tile > .part {
+  box-sizing: border-box;
+  min-block-size: var(--part-block-size, auto);
+}
