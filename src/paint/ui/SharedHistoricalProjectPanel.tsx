@@ -22,7 +22,9 @@ export function SharedHistoricalProjectPanel({ state, port }: { state: EditorSta
     <section className="shared-project-panel" aria-label="Shared project" aria-busy={action.busy}>
       <strong>{state.projectName}</strong>
       <p>
-        {state.replacementDraft ? 'Saved replacement draft · View only' : `Version ${state.historicalEpoch} · View only`}
+        {state.replacementDraft
+          ? 'Saved replacement draft · View only'
+          : `Version ${state.historicalEpoch} · View only`}
       </p>
       <p role="status" aria-live="polite" aria-atomic="true">
         {editorSaveMessage(state)}
