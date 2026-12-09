@@ -48,7 +48,6 @@ export function prepareExport(image, options, makeCanvas) {
     throw error;
   }
 }
-
 export async function encodeExport(image, options, makeCanvas) {
   return prepareExport(image, options, makeCanvas).encode();
 }
