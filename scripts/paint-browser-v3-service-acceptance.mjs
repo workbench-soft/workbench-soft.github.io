@@ -3,13 +3,18 @@ import { digest, draw } from './paint-browser-collaboration-utils.mjs';
 import { joinRoom, roomInvite, shareRoom, waitRoomPixels, waitRoomSaved } from './paint-browser-authenticated-ui.mjs';
 import { browserDiagnostics } from './paint-browser-diagnostics.mjs';
 import { versionedHarness } from './paint-browser-versioned-harness.mjs';
+import { verifyLostV3Correction } from './paint-browser-v3-lost-correction.mjs';
 import { editExposure, replaceV3Generation, waitV3Generation } from './paint-browser-v3-service-actions.mjs';
 
 export async function verifyV3ServiceBrowser(browser, url) {
-  const { client, contexts, errors, service, dispose } = await versionedHarness(browser, url, true);
+  const { client, contexts, errors, service, serviceOrigin, content, dispose } = await versionedHarness(
+    browser,
+    url,
+    true,
+  );
   let phase = 'startup';
   try {
-    const owner = await client();
+    let owner = await client();
     phase = 'share and join with correction protocol';
     await shareRoom(owner);
     const editorInvitation = await roomInvite(owner, 'editor');
@@ -23,7 +28,8 @@ export async function verifyV3ServiceBrowser(browser, url) {
     await waitRoomSaved(owner);
     const raw = await digest(owner);
     await waitRoomPixels(peer, raw);
-    await editExposure(owner, 0.5);
+    phase = 'correction reply loss and saved project recovery';
+    owner = await verifyLostV3Correction({ owner, peer, url, content, serviceOrigin, errors });
     const corrected = await digest(owner);
     assert.notEqual(corrected, raw);
     await waitRoomPixels(peer, corrected);
@@ -71,7 +77,7 @@ export async function verifyV3ServiceBrowser(browser, url) {
     assert.equal((await waitV3Generation(viewer, 3)).revision, fresh.revision);
     assert.deepEqual(errors, [], 'V3 collaboration has no uncaught browser errors');
     console.log(
-      'V3 Paint: live correction convergence, checkpoint, restore, and fresh viewer after service restart passed',
+      'V3 Paint: correction receipt replay and Undo/Redo, checkpoint, restore, and fresh viewer after service restart passed',
     );
   } catch (error) {
     const diagnostics = await browserDiagnostics(contexts);

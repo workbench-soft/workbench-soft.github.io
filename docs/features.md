@@ -123,6 +123,8 @@ Development: the [professional color correction foundation](paint-color-correcti
 
 The Tools menu opens Workbench Paint and the online tools directory. Paint supports brush, pencil, eraser, clone stamp, shapes, text, selections, a raster layer stack and image export. A complete [Paint Studio guide](../src/pages/docs/paint.md) explains editing, viewport controls, project files, free local inpainting, browser-based AI upscaling and private Gemini generative fill. Object lift uses bounded smooth repair without loading textured donor search. Cancel releases the current Inpaint reservation immediately, even during module loading, without canceling newer shared edits. Private Gemini discards superseded replies and lets the user retry invalid responses with the original mask and artwork. Inpaint loads generation only after capturing the selected crop and loads private seam processing before sending a Gemini request. Inpaint generates a bounded before/after comparison before applying a result; cancel or Escape leaves artwork and history unchanged. Local repair uses an exact, low-allocation path for uniform backgrounds before falling back to the existing texture and smooth reconstruction. Public guide: <https://workbench-soft.com/docs/paint/>.
 
+The [offline cutover check](paint-react-cutover.md) verifies that a locally saved project retains its pixels and Undo and Redo after a cold browser and loopback server restart.
+
 Spec: [workbench-soft-site](../specs/workbench-soft-site.md).
 
 ## Sites menu

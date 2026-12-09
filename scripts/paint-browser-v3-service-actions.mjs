@@ -9,12 +9,17 @@ export async function waitV3Generation(page, epoch) {
   return page.evaluate(() => window.paintAuthorized.v3ServerDocument());
 }
 
-export async function editExposure(page, value) {
+export async function prepareExposure(page, value) {
   await page.locator('#colorCorrection').click();
   const dialog = page.getByRole('dialog', { name: 'Color correction' });
   const input = dialog.getByRole('spinbutton', { name: 'Exposure (EV) — Value', exact: true });
   await input.fill(String(value));
   await input.blur();
+  return dialog;
+}
+
+export async function editExposure(page, value) {
+  const dialog = await prepareExposure(page, value);
   await dialog.getByRole('button', { name: 'Apply', exact: true }).click();
   await dialog.waitFor({ state: 'hidden' });
   await waitRoomSaved(page);

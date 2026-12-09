@@ -95,7 +95,7 @@ masked, undo/redo and save/reopen cases before marking this work verified.
   no new clipping. Add rare-highlight and mask regressions; retain mixed-light,
   neutral, skin-like patch, lock, repeatability and worker-admission tests.
 
-### 2026-12-09 Preserve bright color detail during Auto
+## 2026-12-09 — Preserve bright color detail during Auto
 
 P25.4, P25.7 and P25.10 require the Auto vibrance proposal to preserve sampled
 unclipped highlight channels. Check the same alpha- and selection-weighted
@@ -103,3 +103,12 @@ sample used by Auto analysis against the manual renderer, including any locked
 settings. Suppress the automatic vibrance increment if it would newly clip an
 admitted channel. Explicit manual vibrance and the existing Auto range remain
 available. Keep the check bounded by the existing sample count.
+
+## 2026-12-09 — Recover an acknowledged shared correction after response loss
+
+- An authenticated browser regression MUST drop the reply after the V3 Worker
+  accepts a correction, close the initiating page, and reopen its saved project.
+  The author MUST retry the same command and retain author-local Undo and Redo.
+  The service MUST retain a single revision for the correction. Both contexts
+  MUST converge on the editable adjustment and rendered pixels after recovery,
+  Undo and Redo.
