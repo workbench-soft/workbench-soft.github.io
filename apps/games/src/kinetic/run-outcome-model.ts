@@ -1,7 +1,6 @@
 import type { MachinePhase } from '../shared/machine-phase.ts';
-import { libraryEntryCopy } from './library-entry-copy.ts';
-import { runOutcomeEn, runOutcomeWest } from './run-outcome-copy-west.ts';
-import { runOutcomeEast } from './run-outcome-copy-east.ts';
+
+export { runOutcomeCopy } from './run-outcome-copy.ts';
 
 export type RetryState = 'idle' | 'retrying' | 'failed' | 'fixed';
 type Input = {
@@ -13,13 +12,6 @@ type Input = {
   hasHint: boolean;
   retry: RetryState;
 };
-
-export function runOutcomeCopy(locale?: string) {
-  const { lang } = libraryEntryCopy(locale);
-  const copy =
-    lang === 'en' ? runOutcomeEn : lang in runOutcomeWest ? runOutcomeWest[lang as 'ru'] : runOutcomeEast[lang as 'zh'];
-  return { lang, ...copy };
-}
 
 // Explains the stopped state and offers Fix / Retry / Hint without guessing at physics.
 export function runOutcomeModel(input: Input) {

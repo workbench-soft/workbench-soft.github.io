@@ -1,5 +1,6 @@
-import type { RunOutcomeCopy } from './run-outcome-copy-west.ts';
+import type { RunOutcomeCopy } from '../run-outcome-copy.ts';
 
+/** Chinese, Japanese, Korean and Norwegian text for `run-outcome-copy.ts`. */
 export const runOutcomeEast: Record<'zh' | 'ja' | 'ko' | 'nb', RunOutcomeCopy> = {
   zh: {
     title: '时间到',

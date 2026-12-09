@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { runOutcomeCopy, runOutcomeModel } from './run-outcome-model.ts';
-import { runOutcomeEn } from './run-outcome-copy-west.ts';
+import { runOutcomeEn } from './run-outcome-copy.ts';
 
 const base = {
   connected: true,

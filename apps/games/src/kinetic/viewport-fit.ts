@@ -42,7 +42,8 @@ export function sceneBounds(parts: readonly Part[], goals: readonly Point[] = []
     const spec = PARTS[part.kind];
     // Conservative GPU envelopes, checked against every rendered catalogue mesh.
     // Keep Three.js lazy: fitting uses dimensions, never loads renderer geometry.
-    const margin = orbit ? (spec.pneumatic ? 6 : spec.transmission ? 1 : 0) : 0;
+    // A catapult coil and throwing lip reach 10 px past its arm.
+    const margin = orbit ? (spec.catapult ? 10 : spec.pneumatic ? 6 : spec.transmission ? 1 : 0) : 0;
     const tail = orbit && spec.buoyancy ? 30 : 0;
     const hamster = part.kind === 'hamster' || part.kind === 'switchedHamster';
     // The compatible Canvas orbit view also extrudes 13 px toward the viewer.
