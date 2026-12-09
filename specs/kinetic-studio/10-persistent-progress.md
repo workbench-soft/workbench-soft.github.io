@@ -252,3 +252,51 @@ cross-device profile service is absent. These findings keep W10 open.
 The existing room commit, receipt and checkpoint adapters remain authoritative
 for rooms. Account profile authentication and credit delivery remain mandatory
 acceptance requirements; local exports do not claim account synchronization.
+
+### 2026-12-10 Account progress sync, owner recovery, invitation control and app lifecycle (W10 / #388, PRG-S03 #401, PRG-S06 #404, PRG-S08 #406)
+
+Gap analysis on `31a1ecc3`: the guest profile service already authenticates
+devices through single-use transfer codes and stores server-verified room
+credits. Membership preflight and WebSocket upgrade already enforce twelve
+participants, twelve sockets and two sockets per participant; anonymous and
+native sockets count individually. Remaining coding gaps:
+
+1. **Personal progress sync (S06).** Personal completions, mission versions and
+   best practice results live only in the device's IndexedDB. A signed-in
+   second device cannot see them. Add an authenticated profile slot that
+   stores one validated personal-progress document per profile. A sync sends
+   the device document; the profile merges by stable completion identity and
+   mission scoring rules, writes only when the merge changes it, and returns
+   the merged document. The device merges it through the existing interrupted-
+   import journal. Synced results stay personal and unverified and never enter
+   the verified credit ledger. Bounds: 1 MiB request, 1,000 completions and
+   1,000 results per profile. Sync runs when the profile opens and after a new
+   local completion, at most once per 30 seconds, so the daily Durable Object
+   write budget stays safe. Profile erasure removes the slot with every other
+   profile key.
+2. **Owner recovery (S03).** An owner who lost the room cookie (cleared
+   storage, new device) can recover ownership with the guest profile linked to
+   that owner participant. The room authorizes the profile session through the
+   profile service, checks the profile link of the owner participant, rotates
+   the owner token in one write and sets the new member cookie. The old owner
+   cookie stops working. Any other profile, a missing link or an existing
+   member cookie is refused. The action is explicit and confirmed in the UI.
+3. **Invitation control (S03).** Owners can list unused invitations (public
+   ID, role, expiry, no token) and cancel one invitation without revoking the
+   others. The public ID is a prefix of the stored token hash and cannot open
+   the room.
+4. **App lifecycle (S08).** One lifecycle module maps `visibilitychange`,
+   `pagehide`, `freeze` and the native app pause/resume events to background
+   and foreground signals. Background pauses and checkpoints a local run and
+   flushes pending room state; foreground refreshes local projects and wakes
+   the room connection. Native pause/resume comes from `@capacitor/app`.
+5. **Native secure credentials (S03).** Native apps keep the guest profile
+   credential in platform secure storage (Android Keystore, iOS Keychain)
+   and send it as a bearer credential over native HTTP. Cookies stay the only
+   browser path. If secure storage is unavailable, the native profile stays
+   disabled.
+
+Every new person-visible string ships in all nine languages through feature
+copy modules. Live production room suites stay in the daily CI run. Physical
+devices, real native suspend, screen readers and human acceptance remain
+unverified unless recorded in [08-status](08-status.md).
