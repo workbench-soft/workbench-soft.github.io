@@ -72,17 +72,17 @@ export async function openRoomV3Session(options: V3SessionOptions) {
     },
     checkpoint: () => replaceGeneration(generation.checkpoint),
     listGenerations: () => runtime.action(generation.list),
+    readGeneration(input: V3RestoreInput) {
+      const captured = structuredClone(input);
+      return runtime.action(() => generation.read(captured));
+    },
     restoreGeneration(input: V3RestoreInput) {
       const captured = structuredClone(input);
       return replaceGeneration(() => generation.restore(captured));
     },
     undo: () => runtime.action(() => commands.inverse('undo')),
     redo: () => runtime.action(() => commands.inverse('redo')),
-    retry: () =>
-      runtime.action(async () => {
-        await state.refresh();
-        return commands.retry();
-      }),
+    retry: () => runtime.action(() => state.refresh().then(() => commands.retry())),
     close() {
       if (closing) return closing;
       owner.abort();
