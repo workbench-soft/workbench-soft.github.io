@@ -4,6 +4,8 @@ import type { RoomV3DraftIdentity } from './room-v3-draft';
 import { SharedRoomFailure } from './room-api';
 import { admitV3Checkpoint, requireCheckpointReceipt, type V3CheckpointReceipt } from './room-v3-checkpoint-draft';
 import { readRoomV3State } from './room-v3-state';
+import { requireV3GenerationRejection } from './room-v3-generation-rejection';
+import { createGenerationRejectionActions } from './room-v3-generation-rejection-journal';
 
 export function createGenerationJournal(
   database: IDBPDatabase<CorrectionJournalSchema>,
@@ -11,11 +13,16 @@ export function createGenerationJournal(
   identity: RoomV3DraftIdentity,
 ) {
   return {
+    ...createGenerationRejectionActions(database, key, identity),
     async readGeneration() {
       const entry = await database.get('generation', key);
       if (entry) {
         admitV3Checkpoint(entry.draft, identity);
         if (entry.receipt) requireCheckpointReceipt(entry.draft, entry.receipt);
+        if (entry.rejected) {
+          if (entry.receipt) throw new SharedRoomFailure('conflict');
+          requireV3GenerationRejection(entry.draft, entry.rejected);
+        }
       }
       return entry;
     },
@@ -48,7 +55,7 @@ export function createGenerationJournal(
     async acknowledgeGeneration(receipt: V3CheckpointReceipt) {
       const tx = database.transaction('generation', 'readwrite');
       const entry = await tx.store.get(key);
-      if (!entry) throw new SharedRoomFailure('storage');
+      if (!entry || entry.rejected) throw new SharedRoomFailure('conflict');
       requireCheckpointReceipt(entry.draft, receipt);
       await tx.store.put({ ...entry, receipt: structuredClone(receipt) }, key);
       await tx.done;
