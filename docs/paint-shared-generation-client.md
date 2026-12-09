@@ -64,9 +64,19 @@ receipt, the initiating coordinator reopens the new epoch via the same
 verified journal handoff. Failure to reopen preserves the membership
 and journal for explicit recovery. Other participants must reopen.
 
-The retained-copy read-only export attachment, confirmed
-generation-rejection UX, resize admission, real multi-device acceptance
-and production enablement remain gated. Browser tests exercise the
+The retained-copy export is available to any authenticated ready member
+with no pending local changes. It verifies the exact selected revision,
+private assets, and retained listing before detaching the live editor.
+The previous version is attached read-only without a provider, using the
+existing project export command. It cannot edit, restore, retire, or
+write a canonical checkpoint. The original membership, current recovery
+checkpoint and histories remain unchanged. Leaving the historical view
+returns to the local project; explicitly resume the saved membership to
+open the current version. A failed historical attachment leaves that
+membership recoverable. Historical assets may be cached in the existing
+member-scoped verified cache; the historical view is not persisted as a
+separate project. Confirmed generation-rejection UX, resize admission,
+real multi-device acceptance and production enablement remain gated. Browser tests exercise the
 actual version dialog with a presentation fixture (including mobile,
 keyboard, focus and axe); coordinator tests use controlled service
 fixtures, not a live V3 release.
