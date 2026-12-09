@@ -1,11 +1,25 @@
 import { payload, type PartSpec } from './machine-materials.ts';
+import { fill } from '../kinetic/i18n/define.ts';
+import { catapultCopy } from '../kinetic/catapult-copy.ts';
+
+const en = catapultCopy('en');
+
+/** Stop angle in whole degrees above level, for text. */
+export const catapultAngle = (spec: PartSpec) => Math.round((-(spec.pivotTravel?.min ?? 0) * 180) / Math.PI);
 
 // Spring catapults: a pivoted arm held level until a HIGH release signal.
 // A wound torsion spring then drives the free end upward, torque and speed
 // capped, until the arm strikes its stop and throws whatever rests on it.
-function catapult(name: string, w: number, color: string, torque: number, speed: number, min: number): PartSpec {
-  return {
-    ...payload(name, w, 14, color),
+function catapult(
+  kind: 'springCatapult' | 'longCatapult',
+  w: number,
+  color: string,
+  torque: number,
+  speed: number,
+  min: number,
+): PartSpec {
+  const spec: PartSpec = {
+    ...payload(en[kind], w, 14, color),
     category: 'Structure',
     pivot: true,
     pivotOffset: -(w / 2 - 10),
@@ -13,11 +27,11 @@ function catapult(name: string, w: number, color: string, torque: number, speed:
     releaseLatch: true,
     catapult: { torque, speed },
     signal: 'actuator',
-    detail: `Held level until a HIGH release signal. The spring then swings the free end up with up to ${torque} N m at up to ${speed} rad/s, until the stop at ${Math.round((-min * 180) / Math.PI)}°. Rearms on Reset.`,
   };
+  return { ...spec, detail: fill(en.detail, { torque, speed, angle: catapultAngle(spec) }) };
 }
 
 export const CATAPULTS = {
-  springCatapult: catapult('Spring catapult', 120, '#d7a86e', 60, 9, -1.1),
-  longCatapult: catapult('Long-arm spring catapult', 180, '#c49a74', 160, 6, -0.8),
+  springCatapult: catapult('springCatapult', 120, '#d7a86e', 60, 9, -1.1),
+  longCatapult: catapult('longCatapult', 180, '#c49a74', 160, 6, -0.8),
 } as const satisfies Record<string, PartSpec>;

@@ -1,10 +1,10 @@
+import { partName as localPartName } from './part-name.ts';
 import { h, render } from 'preact';
 import { InspectionPanel } from '../components/kinetic/InspectionPanel.tsx';
 import type { EditorState } from './state.ts';
 import { inspectionState, currentInspection } from './inspection-state.ts';
 import { syncInspection } from './inspection-subscription.ts';
 import { inspectionChain } from './inspection-chain.ts';
-import { PARTS } from '../shared/machine.ts';
 
 const rendered = new WeakMap<EditorState, string>();
 export function updateInspection(s: EditorState) {
@@ -63,5 +63,5 @@ export function updateInspection(s: EditorState) {
 }
 function partName(s: EditorState, id: string) {
   const index = s.design.parts.findIndex((part) => part.id === id);
-  return index < 0 ? 'Removed part' : PARTS[s.design.parts[index].kind].name + ' · ' + (index + 1);
+  return index < 0 ? 'Removed part' : localPartName(s.design.parts[index].kind) + ' · ' + (index + 1);
 }

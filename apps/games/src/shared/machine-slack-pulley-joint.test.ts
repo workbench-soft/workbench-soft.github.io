@@ -77,10 +77,10 @@ describe('SlackPulleyJoint', () => {
 
   it('rejects invalid slack and ratio values', () => {
     const { a, b } = rig(0.2);
-    expect(() => new SlackPulleyJoint(a, b, Vec2(0, 0), Vec2(1, 0), 1, -1)).toThrow('Invalid pulley slack or ratio.');
-    expect(() => new SlackPulleyJoint(a, b, Vec2(0, 0), Vec2(1, 0), 0, 1)).toThrow('Invalid pulley slack or ratio.');
+    expect(() => new SlackPulleyJoint(a, b, Vec2(0, 0), Vec2(1, 0), 1, -1)).toThrow('invalid pulley slack or ratio');
+    expect(() => new SlackPulleyJoint(a, b, Vec2(0, 0), Vec2(1, 0), 0, 1)).toThrow('invalid pulley slack or ratio');
     expect(() => new SlackPulleyJoint(a, b, Vec2(0, 0), Vec2(1, 0), 1, Number.NaN)).toThrow(
-      'Invalid pulley slack or ratio.',
+      'invalid pulley slack or ratio',
     );
   });
 });

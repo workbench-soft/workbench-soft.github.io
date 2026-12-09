@@ -1,4 +1,5 @@
 import { pivotDescription } from './pivot-description.ts';
+import { catapultSummary } from './part-name.ts';
 import { PARTS, type Link, type Part } from '../shared/machine.ts';
 import type { PartSpec } from '../shared/machine-materials.ts';
 import { winchMovement } from './winch-inspector.ts';
@@ -58,8 +59,8 @@ function movement(part: Part, links: readonly Link[]): string {
     const motion = p.reciprocating ? 'Cycling slide' : p.slide.speed ? 'Powered slide' : 'Free slide';
     return motion + ` (${travel} px travel)`;
   }
-  if (p.catapult) return `Spring catapult · ${p.catapult.torque} N m · held until HIGH release · rearm on Reset`;
-  if (p.releaseLatch) return 'Gravity latch · held until HIGH release · rearm on Reset';
+  if (p.releaseLatch)
+    return p.catapult ? catapultSummary(part.kind) : 'Gravity latch · held until HIGH release · rearm on Reset';
   const pivot = pivotDescription(p);
   if (pivot) return pivot;
   if (p.clutchTorque !== undefined)
