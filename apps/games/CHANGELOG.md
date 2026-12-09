@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Kinetic Studio rooms log anonymous lifecycle events: joins, rejects, runs, timeouts and failed saves, with no room ids or designs.
+
 - The iPhone and iPad app gets its own icon, launch screen, AdMob banner and a Restore purchase button, ready for the App Store.
 
 - Kinetic Studio adds 11 toy parts, including carts, wind-up toys, bait-driven mice and spring jumpers.
