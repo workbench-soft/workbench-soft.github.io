@@ -1,6 +1,14 @@
 # W08 / V01: adaptive 3D rendering quality
 
-Status: implementation committed in PR #1001; full CI/build/browser/production gates BLOCKED by repository branch-check policy. Parent issue #386 remains open.
+Status: adaptive quality shipped in PR #1001; the V01/V02 art bible, model registry, LOD, shared materials and motion slice is planned in the 2026-12-10 entry below. Parent issue #386 remains open for manual art and device acceptance.
+
+## One-pager
+
+- **Goal** every Kinetic part reads as a recognisable toy-workshop object in 3D and 2D, at a frame cost a phone can carry.
+- **How** the part registry picks a model family and a material class for each kind, so new kinds get a sensible model without code changes.
+- **Budget** shared materials, near/far geometry by zoom, shadows on High only, frames only while something moves.
+- **Motion** 120–220 ms transitions, one short pulse per placement or connection, none under reduced motion.
+- **Open** manual art comparison, real-GPU phone frame times.
 
 ## Baseline (2026-12-07)
 
@@ -36,3 +44,19 @@ A scoped branch and draft PR claim W08/V01 quality; W03/W04 part geometry contra
 - GitHub Actions Games, Pages, Kinetic browser, native editor accessibility and audio workflows all reported **skipped** on this PR because their job conditions require `vars.CHECKS_ON_BRANCHES == 'true'` for pull requests. A manually rerun skipped Games check still skipped. Treat all these as unverified, not green.
 - The connector has no Actions workflow-dispatch or repository-variable-write operation. Keep PR #1001 labelled `untested`, unmerged and undeployed until the branch checks are enabled or equivalent manual workflows are run against the exact head.
 - After checks run, resolve any failures, run the integrated production build and browser quality smoke, merge only if green, deploy and verify the source/version. Then update the package register and W08 status without closing the wider V01/V02 workstream.
+
+## Changes
+
+### 2026-12-10 W08/V01–V02: art bible, registry-driven 3D models, LOD and motion (#386)
+
+- **Why** issue #386 stays open for V01/V02 after audio V03 and the adaptive quality slice (#1001). The 3D view draws most payloads and structures as plain boxes and cylinders tinted per kind, each batch owns its own material, there is no level of detail by zoom, conveyors do not show belt motion, the hamster only bobs, the 3D view drops the 2D circuit labels, and the victory card animates for 350 ms. New part families from W03/W04 arrive while the work runs, so the model choice must follow the part registry instead of a list of kind names.
+- **Art bible** `apps/games/docs/kinetic-art-bible.md` sets the palette, materials, lighting, shape language, typography, UI components, motion timing and ten reference parts that later manual comparison uses.
+- **Model registry** `gpu-model-family.ts` maps every `PartSpec` to a model family (sphere, crate, slab, track, wall, wheel, gear, pulley, lever, conveyor, circuit, sensor, field, pneumatic, balloon, toy, hamster, compound, fallback) and a material class (wood, metal, rubber, glass, plastic, foam, stone, ice, paper). It reads spec fields first and the part name second; an unknown future kind falls back by category, so it always gets a bevelled model. A test runs every kind on `main`.
+- **Geometry** `gpu-model-geometry.ts` builds bevelled bodies with fasteners, toothed gear rims, grooved pulleys, hubbed wheels and track bolts from procedural three.js geometry. No downloaded models or textures; no new packages.
+- **Materials** `gpu-materials.ts` shares one material per material class across all batches (instance colour tints it), so a scene of 200 kinds compiles at most nine body materials plus the shared metal.
+- **LOD** each batch keeps a near and a far body geometry. When a part spans fewer than 28 device-independent pixels at the current zoom the batch swaps to the far geometry; detail meshes for mechanisms stay, so Low and far views keep the information.
+- **Lighting** High adds one soft 1024 px shadow map cast onto a shadow-only back plane; Low and Medium skip shadows. No bloom or blur.
+- **Motion** conveyor detail bars scroll with belt direction only while the run plays and freeze on pause; the hamster runs with alternating legs driven by the wheel angle, so it freezes on pause and speeds up with the motor. A placed or connected part gets one 180 ms ring pulse drawn on the 2D overlay, with no pulse under reduced motion, a cap of eight live pulses, and frames requested only while a pulse lives. The victory card shortens to 220 ms.
+- **2D/3D parity** the accelerated view paints the same circuit labels as the 2D view; a test checks that the 3D camera projects a part centre to the same screen point as the 2D projection.
+- **Frame time** `scripts/kinetic-render-bench.ts` renders a 200-part scene in headless Chromium for each tier at a phone viewport with 4× CPU throttle and records median and 95th percentile render time.
+- **Limits** manual comparison of the ten reference parts against the art bible, real-GPU phone frame times and physical listening stay human checks.
