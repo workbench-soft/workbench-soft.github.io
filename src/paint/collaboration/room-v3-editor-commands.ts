@@ -11,6 +11,7 @@ export function createV3EditorCommands(options: {
   epoch: number;
   busy: () => boolean;
   failed: (error: unknown) => void;
+  resize?: true;
   rasterTarget?: (layerId: string, revision: number) => boolean;
 }): SharedEditorCommands {
   function capture() {
@@ -36,6 +37,7 @@ export function createV3EditorCommands(options: {
   return {
     access(tool) {
       if (tool === 'hand' || tool === 'eyedropper') return { allowed: true, reason: null };
+      if (tool === 'upscale' && options.resize && capture()) return { allowed: true, reason: null };
       const status = options.session().status();
       if (status.rejected && sharedRasterTools.has(tool))
         return { allowed: false, reason: 'Export or discard the rejected change from Saved shared projects first.' };

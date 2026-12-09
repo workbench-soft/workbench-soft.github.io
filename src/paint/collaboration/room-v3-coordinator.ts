@@ -53,9 +53,9 @@ export async function createV3RoomCoordinator(target: Document, settings: V3Coor
     work = current;
     return current;
   }
-  const port = createV3CoordinatorPort({ ...context, state, active, mutate });
+  const controls = createV3CoordinatorPort({ ...context, state, active, mutate });
   return {
-    port,
+    ...controls,
     has: (id: string) => membershipStorage(async () => (await storage.get(id))?.origin === api.origin),
     async dispose() {
       if (disposed) return;

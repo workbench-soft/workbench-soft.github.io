@@ -78,6 +78,7 @@ export async function createLegacyRoomCoordinator(options: SharedRoomCoordinator
   });
   return {
     port,
+    replacement: replacements.port,
     async dispose() {
       if (disposed) return;
       disposed = true;

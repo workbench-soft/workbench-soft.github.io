@@ -2,8 +2,10 @@ import { getPaintPort } from '../../../public/paint/modules/paint-port-registry.
 import { SharedRoomFailure } from './room-api';
 import type { SharedEditorPort } from './editor-port';
 import type { createV3CoordinatorActive } from './room-v3-coordinator-active';
+import type { ActiveV3Room } from './room-v3-coordinator-open';
 import type { V3MembershipContext } from './room-v3-membership-context';
 import type { V3RestoreInput } from './room-v3-session-types';
+import { createV3ReplacementControls } from './room-v3-replacement-controls';
 
 export function createV3GenerationControls(
   context: Pick<V3MembershipContext, 'api' | 'assertActive'> & {
@@ -35,10 +37,7 @@ export function createV3GenerationControls(
     if (!input || input.epoch !== epoch) throw new SharedRoomFailure('changed');
     return structuredClone(input);
   }
-  async function replace(input?: V3RestoreInput) {
-    const { room, session } = current(true, !input);
-    if (input) await session.restoreGeneration(input);
-    else await session.checkpoint();
+  async function handoff(room: ActiveV3Room) {
     context.assertActive();
     if (active.get() !== room) throw new SharedRoomFailure('changed');
     // Only an acknowledged generation may replace the live attachment.
@@ -46,7 +45,14 @@ export function createV3GenerationControls(
     await room.leave();
     await context.resume(room.record.id);
   }
+  async function replace(input?: V3RestoreInput) {
+    const { room, session } = current(true, !input);
+    if (input) await session.restoreGeneration(input);
+    else await session.checkpoint();
+    await handoff(room);
+  }
   return {
+    replacement: createV3ReplacementControls({ current: () => current(true), handoff, mutate }),
     generations: () => mutate(() => current().session.listGenerations()),
     checkpoint: () => mutate(() => replace()),
     recoverGeneration: (epoch: number, input?: V3RestoreInput) =>

@@ -20,7 +20,7 @@ export function createV3CoordinatorPort(
     active: ReturnType<typeof createV3CoordinatorActive>;
     mutate: <T>(action: () => Promise<T>, mode?: 'creating' | 'joining') => Promise<T>;
   },
-): SharedRoomControlsPort {
+) {
   const { active, mutate, state, settings } = context;
   const owner = createOwnerActions(context.api, active.get);
   async function engine(prepare = false) {
@@ -42,8 +42,13 @@ export function createV3CoordinatorPort(
       await active.open(await resumeV3Membership(context, id));
     }
   }
-  return {
-    ...createV3GenerationControls({ ...context, enabled: settings.enableGenerations, resume }),
+  const { replacement, ...generations } = createV3GenerationControls({
+    ...context,
+    enabled: settings.enableGenerations,
+    resume,
+  });
+  const port: SharedRoomControlsPort = {
+    ...generations,
     getSnapshot: state.getSnapshot,
     subscribe: state.subscribe,
     preview: async () => (await engine()).source.preview(3),
@@ -82,4 +87,5 @@ export function createV3CoordinatorPort(
         await resume(room.record.id);
       }),
   };
+  return { port, replacement };
 }
