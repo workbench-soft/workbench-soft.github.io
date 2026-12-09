@@ -4,6 +4,7 @@ import { connected } from './kinetic-smoke-helpers.ts';
 import { installAudioProbe } from './kinetic-audio-probe.ts';
 import { audioSnapshot } from './kinetic-audio-support.ts';
 import { audioStatus } from './kinetic-audio-accessibility-support.ts';
+import { expandInspectorTools } from './kinetic-panel-smoke-support.ts';
 
 export async function audioQuietToggle(browser: Browser, origin: string) {
   for (const input of ['pointer', 'keyboard']) {
@@ -15,6 +16,8 @@ export async function audioQuietToggle(browser: Browser, origin: string) {
       assert.equal((await page.goto(origin + '/games/kinetic/?new=1'))?.status(), 200);
       await connected(page);
       await audioStatus(page, 'waiting');
+      // Sound lives in the collapsed Project group; opening it from script is no gesture.
+      await expandInspectorTools(page);
       const toggle = page.locator('#sound');
       await toggle.scrollIntoViewIfNeeded();
       if (input === 'pointer') {
