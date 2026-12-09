@@ -123,3 +123,10 @@ matrix. This includes the 30-part keyboard/touch construction and 100-part
 save/export/restore/group/undo scenarios. Group/history operations need
 compatible W02/W09/PRG-S02 contracts; local project UI remains coordinated with
 W10/PRG-S08. Browser emulation does not replace W13/W15 device acceptance.
+
+## Shared orientation
+
+The compass button toggles 3D. Its globe follows the camera, including drag,
+inertial glide, and two-finger twist. The View menu offers four rotation
+directions without dragging. Two-finger gestures still pan and zoom, and 3D
+rotation keeps the editing plane usable at every supported angle.

@@ -10,7 +10,6 @@ import type { SnapshotRevision } from './revision-sync.ts';
 import { sendDurable } from './outbox-ui.ts';
 import { TouchGesture } from './pinch-gesture.ts';
 import type { Participant } from '../shared/machine-participant.ts';
-
 export type Tool = 'select' | 'pan' | 'link';
 export type Cursor = { x: number; y: number; at: number };
 export class EditorState {
@@ -32,11 +31,12 @@ export class EditorState {
   quality: RenderQuality = 'auto';
   yaw = 0.32;
   pitch = 0.38;
+  roll?: number;
   samples: Sample[] = [];
   velocity: Velocity = { x: 0, y: 0 };
   inertia: 'pan' | 'orbit' = 'orbit';
   previousFrame = 0;
-  turning: { x: number; y: number; yaw: number; pitch: number } | null = null;
+  turning: { x: number; y: number } | null = null;
   design: Blueprint = { parts: [], links: [] };
   selected = '';
   readonly selectedIds = new Set<string>();

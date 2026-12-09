@@ -19,6 +19,7 @@ export function fit(s: EditorState, selection = false) {
 export function resetView(s: EditorState) {
   s.yaw = 0.32;
   s.pitch = 0.38;
+  s.roll = 0;
   const view = fitCamera(sceneBounds([], [], s.orbit ? s : undefined), s.width, s.height, 1);
   Object.assign(s, { scale: view.scale, ox: view.ox, oy: view.oy, velocity: { x: 0, y: 0 } });
   s.invalidate();
@@ -36,7 +37,7 @@ export function world(s: EditorState, e: { clientX: number; clientY: number }) {
   const x = (e.clientX - r.left - s.ox) / s.scale;
   const y = (e.clientY - r.top - s.oy) / s.scale;
   if (!s.orbit) return { x, y };
-  const p = unproject(x - 480, y - 310, s.yaw, s.pitch);
+  const p = unproject(x - 480, y - 310, s.yaw, s.pitch, s.roll);
   return { x: p.x + 480, y: p.y + 310 };
 }
 export function hit(s: EditorState, x: number, y: number) {

@@ -1,5 +1,6 @@
 @container studio (max-height: 220px) and (width < 600px) {
-  .studio-layout[data-layout='compact'] .tools > button {
+  .studio-layout[data-layout='compact'] .tools > button,
+  .studio-layout[data-layout='compact'] .tools > #orbit {
     display: none;
   }
   .studio-layout[data-layout='compact'] > .editor-panel {

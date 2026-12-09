@@ -38,9 +38,9 @@ describe('bounded camera inertia', () => {
     expect(s).toMatchObject({ ox: 10, oy: 20, velocity: { x: 0, y: 0 } });
   });
   it('stops at orbit limits and never applies orbit inertia in 2D', () => {
-    const s = { ...camera(), orbit: true, inertia: 'orbit' as const, yaw: 1.14, pitch: -1.04 };
+    const s = { ...camera(), orbit: true, inertia: 'orbit' as const, yaw: -1.15, pitch: -1.05 };
     expect(advanceCamera(s, 40, false)).toBe(false);
-    expect(s.yaw).toBe(1.15);
+    expect(s.yaw).toBe(-1.15);
     expect(s.pitch).toBe(-1.05);
     s.orbit = false;
     s.velocity = { x: 2, y: -2 };

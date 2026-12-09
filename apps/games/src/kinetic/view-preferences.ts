@@ -8,6 +8,7 @@ export type SavedView = {
   scale: number;
   yaw: number;
   pitch: number;
+  roll?: number;
   orbit: boolean;
 };
 export const VIEW_KEY = 'kinetic-view-v1';
@@ -19,6 +20,7 @@ type View = {
   scale: number;
   yaw: number;
   pitch: number;
+  roll?: number;
   orbit: boolean;
 };
 
@@ -35,7 +37,8 @@ export function decodeView(raw: string | null): SavedView | undefined {
       value.scale < MIN_VIEW_SCALE ||
       value.scale > MAX_VIEW_SCALE ||
       Math.abs(value.yaw) > Math.PI * 2 ||
-      Math.abs(value.pitch) > Math.PI / 2
+      Math.abs(value.pitch) > Math.PI / 2 ||
+      (value.roll !== undefined && (!Number.isFinite(value.roll) || Math.abs(value.roll) > Math.PI))
     )
       return;
     // Earlier clients accepted angles that could make pointer unprojection singular.
@@ -53,6 +56,7 @@ export function captureView(view: View): SavedView {
     scale: view.scale,
     yaw: clampYaw(view.yaw),
     pitch: clampPitch(view.pitch),
+    ...(view.roll ? { roll: view.roll } : {}),
     orbit: view.orbit,
   };
 }
@@ -64,6 +68,7 @@ export function applyView(view: View, saved: SavedView) {
     scale: saved.scale,
     yaw: clampYaw(saved.yaw),
     pitch: clampPitch(saved.pitch),
+    roll: saved.roll ?? 0,
     orbit: saved.orbit,
   });
 }

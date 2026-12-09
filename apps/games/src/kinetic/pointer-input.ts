@@ -43,7 +43,7 @@ export function bindPointers(s: EditorState) {
     s.board.setPointerCapture(e.pointerId);
     s.samples = [{ x: e.clientX, y: e.clientY, t: performance.now() }];
     if (s.orbit && (s.tool === 'pan' || e.button === 2) && e.button !== 1) {
-      s.turning = { x: e.clientX, y: e.clientY, yaw: s.yaw, pitch: s.pitch };
+      s.turning = { x: e.clientX, y: e.clientY };
     } else if (s.tool === 'pan' || e.button === 1 || e.button === 2) {
       s.pan = { x: e.clientX - s.ox, y: e.clientY - s.oy };
     } else if (!deferTouchTap(s, e)) {

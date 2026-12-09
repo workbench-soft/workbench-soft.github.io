@@ -35,7 +35,7 @@ export function selectionActionContext(s: EditorState, camera = false) {
   return JSON.stringify([
     context.version,
     key,
-    ...(camera ? [s.width, s.height, s.scale, s.ox, s.oy, s.orbit, s.yaw, s.pitch] : []),
+    ...(camera ? [s.width, s.height, s.scale, s.ox, s.oy, s.orbit, s.yaw, s.pitch, s.roll] : []),
   ]);
 }
 

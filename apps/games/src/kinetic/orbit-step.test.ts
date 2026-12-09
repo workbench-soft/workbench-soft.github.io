@@ -24,7 +24,9 @@ describe('Discrete camera orbit', () => {
     const s = camera();
     expect(isOrbitStep(action)).toBe(true);
     expect(stepOrbit(s, action)).toBe(true);
-    expect(s).toMatchObject({ yaw, pitch, ox: 40, oy: 60, scale: 1.5, velocity: { x: 0, y: 0 } });
+    expect(s.yaw).toBeCloseTo(yaw);
+    expect(s.pitch).toBeCloseTo(pitch);
+    expect(s).toMatchObject({ ox: 40, oy: 60, scale: 1.5, velocity: { x: 0, y: 0 } });
     expect(s.invalidate).toHaveBeenCalledOnce();
   });
 

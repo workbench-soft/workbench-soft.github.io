@@ -5,7 +5,7 @@ import { sceneBounds, type Bounds } from './viewport-fit.ts';
 
 type Scene = Pick<
   EditorState,
-  'current' | 'design' | 'phase' | 'selected' | 'selectedIds' | 'level' | 'orbit' | 'yaw' | 'pitch'
+  'current' | 'design' | 'phase' | 'selected' | 'selectedIds' | 'level' | 'orbit' | 'yaw' | 'pitch' | 'roll'
 >;
 type View = Pick<EditorState, 'width' | 'height' | 'scale' | 'ox' | 'oy'>;
 
