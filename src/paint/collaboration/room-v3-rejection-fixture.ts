@@ -3,8 +3,7 @@ import { credential } from './room-v3-fixture';
 export function authorizedRestoreFixture(init?: RequestInit) {
   const headers = new Headers(init?.headers);
   return (
-    headers.get('X-Paint-Document-Version') === '3' &&
-    headers.get('Authorization') === 'Bearer ' + credential.token
+    headers.get('X-Paint-Document-Version') === '3' && headers.get('Authorization') === 'Bearer ' + credential.token
   );
 }
 
