@@ -81,12 +81,12 @@ const dispose = registerSharedRoomControls(document, port);
 window.paintGenerations = {
   calls: () => [...calls],
   resetRetained: port.resetRetained,
-  showDraft: (retryable) => {
+  showDraft: (retryable, discardable) => {
     candidate = {
       id: 'replacement-draft',
       projectName: 'Saved replacement',
       pendingOperations: 0,
-      generationDraft: { reason: 'resize', retryable },
+      generationDraft: { reason: 'resize', retryable, discardable },
     };
     update({ mode: 'local', busy: false });
   },

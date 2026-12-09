@@ -6,13 +6,17 @@ import type { SharedEditorCommands } from './editor-port';
 import type { RoomV3State } from './room-v3-state';
 import type { ActiveV3Context, ActiveV3Lifetime } from './room-v3-coordinator-open';
 
-export type RetainedV3Artwork = { state: RoomV3State; projection: CorrectionProjection };
+export type RetainedV3Artwork = {
+  state: Pick<RoomV3State, 'name' | 'epoch'>;
+  projection: CorrectionProjection;
+  replacementDraft?: true;
+};
 
 const commands: SharedEditorCommands = {
   access: (tool) =>
     ['hand', 'eyedropper'].includes(tool)
       ? { allowed: true, reason: null }
-      : { allowed: false, reason: 'Historical shared artwork is read only.' },
+      : { allowed: false, reason: 'This shared recovery copy is read only.' },
   canUndo: () => false,
   canRedo: () => false,
   undo: () => {},
@@ -52,7 +56,12 @@ export async function attachV3RetainedEditor(
     guard();
     status = publishEditorStatus(
       context.target,
-      { projectName: state.name, historicalEpoch: state.epoch, role: 'viewer', error: null },
+      {
+        projectName: state.name,
+        ...(artwork.replacementDraft ? { replacementDraft: true as const, localReady: true } : { historicalEpoch: state.epoch }),
+        role: 'viewer',
+        error: null,
+      },
       {
         leave,
         exportProject() {

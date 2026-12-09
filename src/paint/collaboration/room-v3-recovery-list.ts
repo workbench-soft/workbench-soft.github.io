@@ -15,10 +15,19 @@ export async function listV3Recoveries(context: V3MembershipContext, options: V3
       let pending = 0,
         checkpoint = false,
         rejected = false;
+      let generationDraft: SharedRecovery['generationDraft'];
       if (record.member) {
         const journal = await openRoomV3Journal(v3MembershipIdentity(record), options.journalName);
         try {
           ({ pending, checkpoint, rejected } = await journal.recoverySummary());
+          const generation = await journal.readGeneration();
+          if (generation)
+            generationDraft = {
+              reason: generation.draft.request.reason,
+              retryable: record.member.expiresAt > Date.now(),
+              discardable: false,
+              acknowledged: !!generation.receipt,
+            };
         } finally {
           journal.close();
         }
@@ -30,6 +39,7 @@ export async function listV3Recoveries(context: V3MembershipContext, options: V3
         epoch: record.epoch,
         pendingOperations: pending + Number(!record.initialized && !!record.initialization),
         canRecover: checkpoint || pending > 0 || !!record.initialization,
+        ...(generationDraft ? { generationDraft } : {}),
         ...(record.member && record.member.expiresAt <= Date.now()
           ? { reason: 'access' as const }
           : rejected

@@ -32,7 +32,8 @@ export function SharedProjectPanel({
     if (needsLeaveConfirmation(state)) change(true);
     else void run(port.leave);
   }
-  if (state.historicalEpoch !== undefined) return <SharedHistoricalProjectPanel state={state} port={port} />;
+  if (state.historicalEpoch !== undefined || state.replacementDraft)
+    return <SharedHistoricalProjectPanel state={state} port={port} />;
   return (
     <section className="shared-project-panel" aria-label="Shared project">
       <strong>{state.projectName}</strong>

@@ -21,12 +21,22 @@ export function SharedHistoricalProjectPanel({ state, port }: { state: EditorSta
   return (
     <section className="shared-project-panel" aria-label="Shared project" aria-busy={action.busy}>
       <strong>{state.projectName}</strong>
-      <p>Version {state.historicalEpoch} · View only</p>
+      <p>
+        {state.replacementDraft ? 'Saved replacement draft · View only' : `Version ${state.historicalEpoch} · View only`}
+      </p>
       <p role="status" aria-live="polite" aria-atomic="true">
         {editorSaveMessage(state)}
       </p>
-      <p>This historical copy is available for this viewing session only. Drawing and changes are disabled.</p>
-      <p>Export this copy to keep it. After leaving, reopen the current artwork from Saved shared projects.</p>
+      <p>
+        {state.replacementDraft
+          ? 'This is the saved local replacement candidate, not the current server artwork. Drawing and changes are disabled.'
+          : 'This historical copy is available for this viewing session only. Drawing and changes are disabled.'}
+      </p>
+      <p>
+        {state.replacementDraft
+          ? 'Export this copy to keep it. After leaving, use Saved shared projects to reconcile the exact saved request.'
+          : 'Export this copy to keep it. After leaving, reopen the current artwork from Saved shared projects.'}
+      </p>
       <SharedRoomActionError error={action.error} />
       <div className="shared-project-actions">
         <button type="button" disabled={action.busy} onClick={() => void action.run(async () => port.exportProject())}>

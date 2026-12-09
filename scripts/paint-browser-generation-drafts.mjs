@@ -49,5 +49,15 @@ export async function verifyGenerationDrafts(page) {
   await roomDialogAccessibility(page);
   await page.keyboard.press('Escape');
   await dialog.waitFor({ state: 'hidden' });
+  await page.evaluate(() => window.paintGenerations.showDraft(true, false));
+  await page.getByRole('button', { name: 'Saved shared projects' }).click();
+  await row.waitFor();
+  await row.getByText('The service outcome is unconfirmed.', { exact: false }).waitFor();
+  assert.equal(await row.getByRole('button', { name: 'Discard replacement draft' }).count(), 0);
+  await row.getByRole('button', { name: 'Open replacement draft for export' }).waitFor();
+  await row.getByRole('button', { name: 'Retry saved replacement' }).waitFor();
+  await roomDialogAccessibility(page);
+  await page.keyboard.press('Escape');
+  await dialog.waitFor({ state: 'hidden' });
   await page.setViewportSize({ width: 1280, height: 900 });
 }

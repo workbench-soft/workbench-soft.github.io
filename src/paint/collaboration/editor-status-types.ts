@@ -12,6 +12,7 @@ export type EditorStatusError =
 export type EditorStatusSnapshot = Readonly<{
   projectName: string;
   historicalEpoch?: number;
+  replacementDraft?: true;
   role: SharedRole;
   connection: 'connecting' | 'connected' | 'offline';
   providerSynced: boolean;

@@ -4,9 +4,8 @@ import { roomEngine } from './room-engine';
 import { createV3GenerationControls } from './room-v3-coordinator-generations';
 import { createV3Membership, joinV3Membership } from './room-v3-membership';
 import { resumeV3Membership } from './room-v3-membership-resume';
-import { forgetV3Membership, listV3Recoveries } from './room-v3-recovery-list';
-import { requireV3Membership } from './room-v3-membership-info';
-import { membershipStorage, type V3MembershipContext } from './room-v3-membership-context';
+import { createV3RecoveryControls } from './room-v3-coordinator-recovery';
+import type { V3MembershipContext } from './room-v3-membership-context';
 import type { createV3CoordinatorActive } from './room-v3-coordinator-active';
 import type { createRoomControlsState } from './room-controls-state';
 import type { SharedRoomControlsPort } from './shared-room-types';
@@ -60,20 +59,7 @@ export function createV3CoordinatorPort(
         await active.open(await joinV3Membership(context, { invitation, identity, consent: true }));
       }, 'joining'),
     resume: (id) => mutate(() => resume(id), 'joining'),
-    recover: (id) =>
-      mutate(async () => {
-        await prepare();
-        await context.claim(id);
-        const raw = await membershipStorage(() => context.storage.get(id));
-        if (!raw) throw new SharedRoomFailure('access');
-        await active.recover(requireV3Membership(raw, context.api.origin));
-      }, 'joining'),
-    forget: (id) =>
-      mutate(async () => {
-        active.local();
-        await forgetV3Membership(context, id, settings);
-      }),
-    recoveries: () => listV3Recoveries(context, settings),
+    ...createV3RecoveryControls(context, prepare, resume),
     members: owner.members,
     invites: owner.invites,
     invite: (role, expiry) => mutate(() => owner.invite(role, expiry)),

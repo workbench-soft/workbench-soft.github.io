@@ -75,8 +75,24 @@ returns to the local project; explicitly resume the saved membership to
 open the current version. A failed historical attachment leaves that
 membership recoverable. Historical assets may be cached in the existing
 member-scoped verified cache; the historical view is not persisted as a
-separate project. Confirmed generation-rejection UX, resize admission,
-real multi-device acceptance and production enablement remain gated. Browser tests exercise the
-actual version dialog with a presentation fixture (including mobile,
-keyboard, focus and axe); coordinator tests use controlled service
-fixtures, not a live V3 release.
+separate project.
+
+Saved shared projects exposes a pending generation as a separate
+replacement draft. The original-copy action reconstructs the exact
+journal basis, and the candidate-copy action independently reconstructs
+the exact proposed update from verified local assets, even if the
+service is unreachable. Both are read-only and never contact the
+service or overwrite the canonical checkpoint. The candidate view
+explicitly distinguishes local artwork from a confirmed server version.
+The retry action resumes the saved membership using the existing exact
+ID/bytes and receipt reconciliation; no replacement is rebuilt or
+rebased. The dedicated discard action is intentionally unavailable for
+an uncertain outcome. An already acknowledged request is handed off
+through the existing canonical checkpoint transaction.
+
+Confirmed generation-rejection classification, safe candidate-only
+discard/current-version handoff after rejection, resize admission,
+real multi-device acceptance and production enablement remain gated.
+Browser tests exercise the actual dialogs with a presentation fixture
+(including mobile, keyboard, focus and axe); coordinator tests use
+controlled service fixtures, not a live V3 release.
