@@ -23,7 +23,7 @@ describe('browser membership', () => {
     expect(request).not.toHaveBeenCalled();
   });
 
-  it('does not fall back to anonymous access on denied or malformed enrollment', async () => {
+  it('does not fall back to anonymous access on denied enrollment', async () => {
     const request = vi.fn<typeof fetch>();
     request.mockResolvedValueOnce(new Response(null, { status: 403 }));
     await expect(enrollMember(room, url, request)).rejects.toThrow('Room membership is not authorized.');
@@ -33,8 +33,16 @@ describe('browser membership', () => {
     await expect(enrollMember(room, url, request)).rejects.toThrow(
       'This participant already has two active room connections.',
     );
-    request.mockResolvedValueOnce(Response.json({ role: 'owner' }));
-    await expect(enrollMember(room, url, request)).rejects.toThrow('Invalid room membership response.');
+  });
+
+  it('retries a malformed enrollment instead of joining anonymously', async () => {
+    const request = vi.fn<typeof fetch>().mockResolvedValueOnce(Response.json({ role: 'owner' }));
+    await expect(enrollMember(room, url, request)).rejects.toMatchObject({
+      message: 'Invalid room membership response.',
+      retryable: true,
+    });
+    request.mockResolvedValueOnce(new Response('<html>deploying</html>', { status: 200 }));
+    await expect(enrollMember(room, url, request)).rejects.toMatchObject({ retryable: true });
   });
 
   it('marks temporary server errors as retryable', async () => {
