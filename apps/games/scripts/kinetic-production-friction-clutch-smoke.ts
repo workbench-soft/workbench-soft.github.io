@@ -4,6 +4,9 @@ import { chromium } from 'playwright';
 import { frictionClutchSmoke } from './kinetic-friction-clutch-smoke.ts';
 import { verifyProductionRelease } from './kinetic-production-release.ts';
 import { connected } from './kinetic-smoke-helpers.ts';
+import { requireLiveRunner } from './kinetic-live-guard.ts';
+
+requireLiveRunner();
 
 const origin = 'https://games.workbench-soft.com';
 const sourceSha = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();

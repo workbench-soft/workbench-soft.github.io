@@ -9,6 +9,9 @@ import { arrangeSmoke } from './kinetic-arrange-smoke.ts';
 import { verifyProductionRelease } from './kinetic-production-release.ts';
 import { connected } from './kinetic-smoke-helpers.ts';
 import { inspectorExperienceSmoke } from './kinetic-inspector-experience-smoke.ts';
+import { requireLiveRunner } from './kinetic-live-guard.ts';
+
+requireLiveRunner();
 
 // Only fresh browser contexts and disposable rooms, never a user's workshop.
 const origin = 'https://games.workbench-soft.com';

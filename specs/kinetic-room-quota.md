@@ -151,3 +151,39 @@ usage telemetry is not a billing counter and cannot substitute for live recovery
 
 - **Skip** a Kinetic suite dispatched while today holds 50,000 rows or more
   MUST end with its live job skipped and the guard's warning.
+
+## 2026-12-09: the AWS writer, live runs in CI only, and an early warning
+
+### Problem
+
+- **AWS writer** Workers Observability shows the 17% from "AWS Ireland"
+  as headless Chrome 159, the build Playwright installs here. It came from
+  AWS machines in Oregon and Virginia, an AS name Cloudflare reports as
+  Amazon Data Services Ireland. It ran on Dec 6 to 8 in the hours when
+  agents opened dozens of Kinetic PRs, hit `/games/ws/machine/*` and
+  `machine-private/*`, and stopped at 07:00 UTC on Dec 8, when the limit ran
+  out. Agent sessions ran the production smoke scripts from their own cloud
+  machines.
+- **Late notice** Cloudflare emails only after the limit is used up.
+- **Missed workflow** `kinetic-live-transport.yml` opens a room when
+  dispatched with `probe_live`, without the write check.
+
+### Change
+
+- **CI only** `apps/games/scripts/kinetic-live-guard.ts` stops each live
+  script with exit code 2 unless `GITHUB_ACTIONS` is `true`. Scripts that
+  always target production call `requireLiveRunner()` right after their
+  imports. The a11y,
+  audio and release smoke scripts check the origin they were given, so the
+  local Worker at `http://127.0.0.1:8787` still runs anywhere. The release
+  smoke checks it only before opening rooms, after its HTTP-only exit.
+- **Live transport** its `live` job needs `live-quota-guard.yml`.
+- **Early warning** `do-quota-alert.yml` runs hourly. It calls
+  `scripts/live-quota-guard.ts` with `LIVE_QUOTA_MAX=70000`, and opens one
+  issue a day once today's writes reach that.
+
+### Check
+
+- **Agents** a live script run outside CI MUST print the guard's message
+  and send no request.
+- **Warning** a day over 70,000 rows MUST get exactly one issue.

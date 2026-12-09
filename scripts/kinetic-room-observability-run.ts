@@ -1,6 +1,9 @@
 import { setTimeout as delay } from 'node:timers/promises';
 import { probeRoomAdmission, queryRoomTelemetry } from './kinetic-room-observability.ts';
 import { queryRoomQuotaUsage } from './kinetic-room-observability-quota.ts';
+import { requireLiveRunner } from '../apps/games/scripts/kinetic-live-guard.ts';
+
+requireLiveRunner();
 
 async function main() {
   const from = Date.now() - 30000;

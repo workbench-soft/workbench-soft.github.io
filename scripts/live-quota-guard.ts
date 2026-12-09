@@ -15,6 +15,7 @@ export function liveTestsAllowed(days: Day[] | null, now: number, max = maxRowsB
 
 async function main() {
   const { CLOUDFLARE_ACCOUNT_ID: account = '', CLOUDFLARE_API_TOKEN: token = '', GITHUB_OUTPUT } = process.env;
+  const max = Number(process.env.LIVE_QUOTA_MAX) || maxRowsBeforeLiveTests;
   const now = Date.now();
   let days: Day[] | null = null;
   try {
@@ -22,11 +23,11 @@ async function main() {
   } catch {
     // Exceptions from API clients may contain credential-bearing request data.
   }
-  const result = liveTestsAllowed(days, now);
-  console.info('LIVE_QUOTA_GUARD', JSON.stringify({ ...result, max: maxRowsBeforeLiveTests }));
+  const result = liveTestsAllowed(days, now, max);
+  console.info('LIVE_QUOTA_GUARD', JSON.stringify({ ...result, max }));
   if (!result.run)
     console.info('::warning::Live tests skipped: today has', result.rows ?? 'unknown', 'Durable Object rows written.');
-  if (GITHUB_OUTPUT) appendFileSync(GITHUB_OUTPUT, `run=${result.run}\n`);
+  if (GITHUB_OUTPUT) appendFileSync(GITHUB_OUTPUT, `run=${result.run}\nrows=${result.rows ?? ''}\n`);
 }
 
 if (import.meta.main) await main();

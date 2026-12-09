@@ -6,6 +6,9 @@ import { v2Smoke } from './kinetic-v2-smoke.ts';
 import { verifyProductionRelease } from './kinetic-production-release.ts';
 import { v2FailureEvidence, v2Step } from './kinetic-v2-smoke-evidence.ts';
 import { dismissFirstVisitTutorial } from './kinetic-tutorial-dismiss.ts';
+import { requireLiveRunner } from './kinetic-live-guard.ts';
+
+requireLiveRunner();
 
 // Fixed production origin and fresh contexts: never consume an existing user room/profile.
 const origin = 'https://games.workbench-soft.com';

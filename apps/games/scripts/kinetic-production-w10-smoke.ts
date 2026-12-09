@@ -5,6 +5,9 @@ import { offlineProjectSmoke } from './kinetic-offline-project-smoke.ts';
 import { localDraftSmoke } from './kinetic-local-draft-smoke.ts';
 import { progressBackupSmoke } from './kinetic-progress-smoke.ts';
 import { verifyProductionRelease } from './kinetic-production-release.ts';
+import { requireLiveRunner } from './kinetic-live-guard.ts';
+
+requireLiveRunner();
 
 const origin = 'https://games.workbench-soft.com';
 const sourceSha = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();

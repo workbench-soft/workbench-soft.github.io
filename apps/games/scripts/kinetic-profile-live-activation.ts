@@ -2,6 +2,9 @@ import assert from 'node:assert/strict';
 import { verifyRelease, verifyReleasePages } from './kinetic-release-http.ts';
 import { verifyProfileAvailability } from './kinetic-release-profile.ts';
 import { verifyProfileRevocation } from './kinetic-profile-live-revocation.ts';
+import { requireLiveRunner } from './kinetic-live-guard.ts';
+
+requireLiveRunner();
 
 const origin = new URL('https://games.workbench-soft.com');
 
