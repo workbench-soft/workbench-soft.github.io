@@ -20,9 +20,25 @@ export function assertProfileAlpha(pixels) {
   );
 }
 
+export function assertRetainedProfile(layer) {
+  assert.equal(layer.retainedSourcePng, true);
+  assert.equal(layer.png, 'data:image/png;base64,' + tagged);
+  assert.equal(layer.colorCorrection.recipe.values.exposure, 0.5);
+}
+
 export async function openPaint(page, url) {
   await page.goto(url);
   await page.waitForFunction(() => document.querySelector('#layerList .layer-row'));
+}
+
+export async function reloadRecoveredProfile(page) {
+  await page.waitForFunction(() =>
+    document.querySelector('#recoveryStatus')?.textContent.startsWith('Saved locally: icc-rgb.png.'),
+  );
+  await page.reload();
+  await page.waitForFunction(
+    () => document.querySelector('#status').textContent === 'Recent project opened with its edit history.',
+  );
 }
 
 export async function openProfileFixture(page, taggedProfile, pixels) {

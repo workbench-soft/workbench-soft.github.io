@@ -2,6 +2,8 @@
 export function createRecoveryEncoder() {
   const pngs = new WeakMap();
   return async function encodeRecoveryLayer({ canvas, id: _id, ...metadata }) {
+    const retained = retainedRecoveryPng(canvas);
+    if (retained) return { ...metadata, png: await retained, retainedSourcePng: true };
     let png = pngs.get(canvas);
     if (!png) {
       png = new Promise((resolve, reject) => {
@@ -20,3 +22,4 @@ export function createRecoveryEncoder() {
     }
   };
 }
+import { retainedRecoveryPng } from './project-retained-png.js';

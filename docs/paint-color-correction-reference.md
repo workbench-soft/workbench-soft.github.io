@@ -83,6 +83,12 @@ Chromium 134.0.6998.35 reproduced all 32 RGBA bytes from the manual +0.5 EV
 preview after Apply, Redo, project reopen and exported PNG decode. Undo
 restored the source, and the saved layer raster stayed byte-identical.
 Firefox 135 with tagged-image color management enabled matched the ICC
-reference. Reopening a Firefox-encoded project shifted four translucent
-RGB bytes by 2. Alpha and opaque channels stayed exact. This leaves
-Firefox's translucent PNG roundtrip and input-profile retention open.
+reference. With browser-native persistence and export, four translucent RGB
+bytes shifted by 2. Alpha and opaque channels stayed exact.
+
+The retained-source and straight-RGBA encoder follow-up preserves the fixture
+bit for bit in portable project saves and local recovery. Chromium 134 and
+Firefox 135 then matched every preview byte in the applied canvas, the
+recovered and reopened projects, and the downloaded sRGB PNG. This covers
+direct PNG imports and sRGB output. It leaves source-profile retention for
+layer imports and other image formats outside the tested path.

@@ -35,6 +35,12 @@ export function prepareExport(image, options, makeCanvas) {
       dispose,
       async encode() {
         try {
+          if (mime === 'image/png' && transparent && typeof window !== 'undefined') {
+            const path = '/paint/modules/export-rgba-png.js';
+            const encoder = await import(path).catch(() => null);
+            const png = await encoder?.encodeRgbaPng(context, w, h);
+            if (png) return png;
+          }
           const blob = await new Promise((resolve) => canvas.toBlob(resolve, mime, quality));
           if (!blob || blob.type !== mime) throw Error('This browser cannot export the selected format.');
           return blob;

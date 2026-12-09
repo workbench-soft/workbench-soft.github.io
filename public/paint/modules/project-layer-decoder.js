@@ -17,7 +17,7 @@ export async function decodeProjectLayers(p, pixels, ports) {
       if (shared.width !== width || shared.height !== height) throw Error('Incorrect layer size.');
       item.canvas = shared;
     } else {
-      await ports.decodeRaster(m.png, item.canvas, width, height);
+      await ports.decodeRaster(m.png, item.canvas, width, height, m.retainedSourcePng === true);
       if (key !== null) pixels.set(key, item.canvas);
     }
     await ports.restoreSource(item, m.originalRaster, width, height);

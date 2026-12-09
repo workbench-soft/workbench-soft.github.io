@@ -102,9 +102,15 @@ The browser converts supported embedded profiles during decoding and drawing.
 The correction renderer processes those sRGB pixels in linear light and
 clamps each channel when converting back to 8-bit sRGB. Untagged RGB uses the
 sRGB fallback. Layered saves retain the unadjusted working raster and the
-editable recipe. The original embedded profile and colors outside the sRGB
-gamut are lost at import. Exports use the browser's sRGB encoder.
+editable recipe. Opening an ICC-tagged PNG directly preserves the original
+file in layered saves and local recovery until a destructive edit replaces
+the raster. The preserved file includes its embedded metadata. Imported
+layers, other image formats and edited rasters use the sRGB working raster.
+
+Transparent PNG exports write straight RGBA values from the prepared sRGB
+canvas and label the file sRGB. Browsers without the streaming PNG encoder
+fall back to native encoding. JPEG and WebP keep their native encoders.
 
 The [profile regression](paint-color-correction-reference.md#manual-tagged-profile-roundtrip)
 exercises that workflow from image import through exported PNG. It records
-exact Chromium results and a Firefox alpha-rounding gap.
+exact Chromium and Firefox results for the source retention and export paths.

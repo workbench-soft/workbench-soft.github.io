@@ -1,5 +1,11 @@
 type Layer = { id: number; canvas: HTMLCanvasElement };
-type SerializedLayer = { name: string; png: string | Blob; pixelId?: number; originalRaster?: unknown };
+type SerializedLayer = {
+  name: string;
+  png: string | Blob;
+  pixelId?: number;
+  originalRaster?: unknown;
+  retainedSourcePng?: unknown;
+};
 type Project<M extends SerializedLayer> = { width: number; height: number; layers: readonly M[]; active?: number };
 type Pixels = Map<number, HTMLCanvasElement>;
 type Ports<M extends SerializedLayer, L extends Layer, H extends object> = {
@@ -10,7 +16,13 @@ type Ports<M extends SerializedLayer, L extends Layer, H extends object> = {
   validateImages: (layer: M, width: number, height: number) => Promise<void>;
   reserve: (pixels: Pixels, width: number, height: number) => void;
   newLayer: (name: string, width: number, height: number) => L;
-  decodeRaster: (png: string | Blob, canvas: HTMLCanvasElement, width: number, height: number) => Promise<void>;
+  decodeRaster: (
+    png: string | Blob,
+    canvas: HTMLCanvasElement,
+    width: number,
+    height: number,
+    retained?: boolean,
+  ) => Promise<void>;
   restoreSource: (layer: L, source: unknown, width: number, height: number) => Promise<void>;
   metadata: (layer: M) => H;
 };
@@ -37,7 +49,7 @@ export async function decodeProjectLayers<M extends SerializedLayer, L extends L
       if (shared.width !== width || shared.height !== height) throw Error('Incorrect layer size.');
       item.canvas = shared;
     } else {
-      await ports.decodeRaster(m.png, item.canvas, width, height);
+      await ports.decodeRaster(m.png, item.canvas, width, height, m.retainedSourcePng === true);
       if (key !== null) pixels.set(key, item.canvas);
     }
     await ports.restoreSource(item, m.originalRaster, width, height);
