@@ -4,6 +4,7 @@ import { PNEUMATIC_PARTS } from './machine-pneumatic-catalog.ts';
 import { BUTTON_PARTS } from './machine-button-catalog.ts';
 import { SPRING_PARTS } from './machine-spring-catalog.ts';
 import { HOIST_PARTS } from './machine-hoist-catalog.ts';
+import { LINEAR_VARIANTS } from './machine-linear-variants.ts';
 import { LINEAR_PARTS } from './machine-linear-catalog.ts';
 import { IMPACT_TRIGGERS } from './machine-impact-trigger-catalog.ts';
 import { PIVOT_VARIANTS } from './machine-pivot-variants.ts';
@@ -83,4 +84,5 @@ export const PARTS = {
   ...CONTACT_SURFACES,
   ...PIVOT_VARIANTS,
   ...IMPACT_TRIGGERS,
+  ...LINEAR_VARIANTS,
 } as const;

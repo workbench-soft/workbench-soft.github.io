@@ -67,6 +67,7 @@ export function geometryError(spec: PartSpec) {
       spec.rockAngle >= spec.pivotTravel.max)
   )
     return 'rocker threshold';
+  if (spec.reciprocating && (!spec.slide?.speed || spec.slide.speed < 0 || spec.fixed)) return 'cycling slide';
   if (!fixtures) return undefined;
   if (fixtures.length < 2 || fixtures.length > 12 || spec.round) return 'compound fixture count or shape';
   for (const box of fixtures) {

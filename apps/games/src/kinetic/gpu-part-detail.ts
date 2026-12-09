@@ -35,7 +35,7 @@ export function detailGeometry(kind: Kind): BufferGeometry | undefined {
     return new BoxGeometry(25, 12, 5);
   if (spec.belt !== undefined) {
     const bars = Array.from({ length: 9 }, (_, i) =>
-      new BoxGeometry(5, spec.h * 0.68, 4).translate((i - 4) * 19, 0, 0),
+      new BoxGeometry(5, spec.h * 0.68, 4).translate(((i - 4) * spec.w) / 10, 0, 0),
     );
     const detail = mergeGeometries(bars);
     for (const bar of bars) bar.dispose();

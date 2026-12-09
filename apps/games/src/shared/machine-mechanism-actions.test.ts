@@ -7,7 +7,8 @@ import { instanceParameters } from './machine-instance-parameters.ts';
 describe('W02 mechanism orientation and action capabilities', () => {
   it('preserves existing placement orientation and 15 degree rotation increments', () => {
     for (const kind of Object.keys(PARTS) as Kind[]) {
-      expect(defaultOrientation(kind)).toBe(kind === 'ramp' ? 0.3 : 0);
+      const expected = { ramp: 0.3, cyclingLift: -Math.PI / 2, camFollower: -Math.PI / 2 };
+      expect(defaultOrientation(kind)).toBe(expected[kind as keyof typeof expected] ?? 0);
       expect(mechanismContract(kind).orientation).toEqual({
         default: defaultOrientation(kind),
         step: ROTATION_STEP,

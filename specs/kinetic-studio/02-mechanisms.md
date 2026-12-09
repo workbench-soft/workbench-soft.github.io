@@ -78,7 +78,9 @@ closed pose, weighted levers and pendulums use a fixed axle, the flywheel
 stores angular momentum, and the ratchet holds the last reached tooth.
 The impact row contains 12 kinds, including ballasted rocker switches that
 report actual deflection. The 14 air and magnet kinds include a short broad
-blower, a narrow jet, and a repeller for both selected metals.
+blower, a narrow jet, and a repeller for both selected metals. The
+14 linear kinds include a cam and follower, two cycling actuators that
+reverse at their travel stops, and a compact conveyor.
 
 ## M04 — Механические связи (P0/P1)
 
