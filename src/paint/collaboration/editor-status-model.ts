@@ -32,7 +32,10 @@ export function normalizeEditorStatus(value: Partial<EditorStatusSnapshot>): Edi
         role !== 'viewer' ||
         pendingOperations !== 0)) ||
     (replacementDraft !== undefined &&
-      (replacementDraft !== true || historicalEpoch !== undefined || role !== 'viewer' || pendingOperations !== 0)) ||
+      (replacementDraft !== true ||
+        historicalEpoch !== undefined ||
+        role !== 'viewer' ||
+        pendingOperations !== 0)) ||
     typeof projectName !== 'string' ||
     !projectName.trim() ||
     projectName.length > 120 ||
