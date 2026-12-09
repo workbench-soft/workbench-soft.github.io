@@ -16,6 +16,8 @@ export const editorStatusErrors: Record<EditorStatusError, string> = {
 export function normalizeEditorStatus(value: Partial<EditorStatusSnapshot>): EditorStatusSnapshot {
   const projectName = value.projectName ?? 'Shared project';
   const historicalEpoch = value.historicalEpoch;
+  const replacementDraft = value.replacementDraft;
+  const copy = historicalEpoch !== undefined || replacementDraft === true;
   const role = value.role ?? 'viewer';
   const connection = value.connection ?? 'offline';
   const pendingOperations = value.pendingOperations ?? 0;
@@ -29,6 +31,8 @@ export function normalizeEditorStatus(value: Partial<EditorStatusSnapshot>): Edi
         historicalEpoch < 1 ||
         role !== 'viewer' ||
         pendingOperations !== 0)) ||
+    (replacementDraft !== undefined &&
+      (replacementDraft !== true || historicalEpoch !== undefined || role !== 'viewer' || pendingOperations !== 0)) ||
     typeof projectName !== 'string' ||
     !projectName.trim() ||
     projectName.length > 120 ||
@@ -43,17 +47,19 @@ export function normalizeEditorStatus(value: Partial<EditorStatusSnapshot>): Edi
   return Object.freeze({
     projectName: projectName.trim(),
     ...(historicalEpoch === undefined ? {} : { historicalEpoch }),
+    ...(replacementDraft === true ? { replacementDraft } : {}),
     role,
     connection,
     providerSynced,
     localReady,
     pendingOperations,
-    durable: historicalEpoch === undefined && durable && pendingOperations === 0 && error === null,
+    durable: !copy && durable && pendingOperations === 0 && error === null,
     error,
   });
 }
 
 export function editorConnectionLabel(state: EditorStatusSnapshot) {
+  if (state.replacementDraft) return 'Saved replacement';
   if (state.historicalEpoch !== undefined) return 'Previous version';
   if (state.error) return 'Needs attention';
   if (state.connection === 'offline') return 'Offline';
@@ -62,6 +68,7 @@ export function editorConnectionLabel(state: EditorStatusSnapshot) {
 }
 
 export function editorSaveMessage(state: EditorStatusSnapshot) {
+  if (state.replacementDraft) return 'Saved replacement draft. Its server outcome must still be reconciled.';
   if (state.historicalEpoch !== undefined)
     return 'Verified previous server version. Current shared artwork is unchanged.';
   if (state.durable && !state.pendingOperations && !state.error) return 'Server save confirmed.';
@@ -74,5 +81,9 @@ export function editorSaveMessage(state: EditorStatusSnapshot) {
 }
 
 export function needsLeaveConfirmation(state: EditorStatusSnapshot) {
-  return state.historicalEpoch === undefined && (!state.durable || state.pendingOperations > 0 || state.error !== null);
+  return (
+    !state.replacementDraft &&
+    state.historicalEpoch === undefined &&
+    (!state.durable || state.pendingOperations > 0 || state.error !== null)
+  );
 }
