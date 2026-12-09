@@ -1,4 +1,4 @@
-import { createAutosaveCheckpoint, type RevisionState } from './autosave-checkpoint.js';
+import { createAutosaveCheckpoint, sameAutosaveCheckpoint, type RevisionState } from './autosave-checkpoint.js';
 import { encodeAutosaveRecord } from './autosave-record.js';
 import type { AutosaveContext, AutosaveOptions } from './autosave-controller-types.js';
 
@@ -73,7 +73,9 @@ export function createAutosaveController<S extends RevisionState, E>(options: Au
       committed = await pending;
     } finally {
       pending = null;
-      if (committed || context.generation !== read().generation) schedule();
+      // A distinct edit may have arrived during the failed write. Retry only that newer state.
+      const attempted = { ...context, revision: state.revision, activeId: state.activeId, past, next };
+      if (committed || !sameAutosaveCheckpoint(attempted, read())) schedule();
     }
     return force && committed && !current() ? flush(true) : Boolean(committed);
   }

@@ -79,3 +79,17 @@ remain intact. The 375-pixel error layout was visually inspected and has no
 horizontal overflow. No additional motion is introduced.
 See [the reproducible performance measurements](paint-project-raster-performance.md)
 for the measured tradeoffs and final release evidence in the delivery register.
+
+### Failed recovery writes
+
+A recovery write is durable only after its IndexedDB transaction completes. If a
+write fails while another edit arrives, autosave makes a new debounced attempt
+for the latest revision, active layer and Undo/Redo history. An unchanged failed
+checkpoint keeps its error feedback and does not retry automatically. A manual
+editable project export remains available.
+
+The browser regression aborts a native write after its project put succeeds. It
+compares the last durable draft and Recent metadata byte for byte, checks the
+unsaved indicator and fallback export, and verifies exact pixels and Undo/Redo
+after a subsequent checkpoint and reload. Deterministic controller tests model
+quota rejection both with and without an intervening edit.
