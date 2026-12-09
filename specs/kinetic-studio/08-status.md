@@ -2092,3 +2092,32 @@ browser and manual acceptance of the six new parts, and production smoke.
 The jam limit of rope blocks (about 75 px stretch when cargo wedges under a
 sheave) is shared with the legacy blocks. W03 and #381 stay PARTIAL until
 that acceptance is recorded.
+
+## 2026-12-10 — W02 / PRG-S01 durable room round record
+
+**Status: PARTIAL — contract and room integration implemented; production verification pending.**
+Branch `kinetic-w02-contracts`. Contract: [room round record](room-round-contract.md).
+
+- **PRG01 metadata** `room-round-v1` is written in the same atomic `put` as
+  `room-v1`: stable room ID, mode, round ID, round number and status, level
+  ID with V2 seed and versioned mission identity, immutable starting
+  blueprint, attempts, first validated result, milestones and timer policy.
+- **Mode state** specialized, turn and competition rounds carry validated
+  specializations, turn order/turnId/deadline and per-competitor summaries,
+  each bounded to 12 participants. Free cooperation carries none.
+- **Migration** existing rooms derive a free cooperative round once; an
+  invalid record goes to `room-round-invalid-backup`; a rollback level
+  change starts the next round with the same room ID. Unknown attempts
+  and legacy victory runs are left empty, not invented.
+- **Integration** `commitSession` and `commitRunControl` advance the round
+  on level change, each new run ID and the first victory, writing the key
+  only when the round changed. State frames carry `round`.
+- **C04 progress** `roundCompatibility` classifies a round result as
+  current or historical by mission and solver revision; only current
+  results count as verification of today's mission.
+- **Manifest** `worker/machine-room-durable-manifest.ts` maps 35 PRG01
+  fields to durable keys; `competitorWorlds` is still owed by W09 N08.
+
+Remaining: W09 host commands for `startRound`/`endRound`, N06–N08 runtime
+behaviour, per-competitor worlds, production room verification (live room
+suites run only in the daily CI sweep under the quota policy).
