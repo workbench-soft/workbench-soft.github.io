@@ -1,16 +1,20 @@
 import { serviceOrigin } from '../../../apps/paint/src/protocol';
 import { readRoomResponse } from './room-bytes';
 import { SharedRoomFailure } from './room-failure';
+import { configuredRoomStage } from './room-staging-origin';
 
 export type RoomCredential = { room: string; token: string };
 export type RoomHttpOptions = { origin?: string; fetch?: typeof fetch; signal?: AbortSignal; documentVersion?: 3 };
 export function createRoomHttp(options: RoomHttpOptions = {}) {
-  const origin = options.origin ?? serviceOrigin;
+  const stage = configuredRoomStage();
+  const origin = options.origin ?? stage?.service ?? serviceOrigin;
   const endpoint = new URL(origin);
   if (
     origin !== endpoint.origin ||
-    (origin !== serviceOrigin &&
-      !(endpoint.protocol === 'http:' && ['localhost', '127.0.0.1', '[::1]'].includes(endpoint.hostname)))
+    (stage
+      ? origin !== stage.service
+      : origin !== serviceOrigin &&
+        !(endpoint.protocol === 'http:' && ['localhost', '127.0.0.1', '[::1]'].includes(endpoint.hostname)))
   )
     throw new SharedRoomFailure('access');
   const request = options.fetch ?? globalThis.fetch.bind(globalThis);

@@ -93,6 +93,8 @@ The authenticated local browser harness configures its own isolated Worker
 with both bindings. It can join from a V3-compatible editor with V2 creation
 and from a test creator with V3 creation enabled. These settings do not belong
 in the production build until the acceptance and physical-device gates pass.
+Use the [physical-device staging guide](../../docs/paint-v3-physical-staging.md)
+to run a compiled candidate and its isolated Worker over trusted HTTPS.
 
 ## Deployment and operations
 
