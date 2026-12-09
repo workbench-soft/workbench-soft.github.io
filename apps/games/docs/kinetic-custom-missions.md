@@ -965,3 +965,34 @@ reviews the categorical concern and withdraws the approved listing with
 explicit confirmation. Automated WCAG 2.2 AA and overflow checks exercise
 these interactive states; physical-device testing and production operational
 moderator configuration remain separate. No production community flag changes.
+
+### Moderator operational readiness (community remains disabled)
+
+Before granting production moderation authority, the service owner must select
+an accountable reviewer with a dedicated, active guest profile on a trusted
+device. Do not use a disposable acceptance profile, shared account or anyone's
+existing profile without their consent. Obtain only the opaque 32-character
+profile ID from the authenticated profile read; do not export cookies, bearer
+tokens or transfer codes to configuration, issue comments or CI logs. The
+moderator binding authorizes that identity only and must never be supplied by
+public clients. A subsequent reviewed activation must verify moderator access
+and anonymous denial before exposing the catalog. The current deployment policy
+still rejects community activation; these instructions do not authorize a flag
+change or production grant.
+
+For replacement or suspected compromise, remove the prior moderator binding
+before assigning the replacement and keep review decisions unavailable while
+unconfigured. Verify that the previous moderator's still-valid ordinary
+profile cannot read or decide reviews, the replacement sees the existing
+pending or flagged immutable revision and the public catalog remains unchanged.
+Revoke other devices and unused transfers from the selected profile. If the
+moderator profile is erased, its review authority must fail closed even with a
+stale configured ID. Reassign only after independent owner approval. Preserve
+existing submissions, erasure and withdrawal paths; do not purge the catalog or
+create a new catalog to perform rotation.
+
+The isolated rotation acceptance restarts the same disposable Worker with no
+moderator and then a replacement identity, verifies the preserved quarantined
+revision, denies old and revoked sessions and outstanding transfers, and
+confirms erasing the replacement does not erase an unrelated author's approved
+mission. No live moderator is created or configured by the test.
