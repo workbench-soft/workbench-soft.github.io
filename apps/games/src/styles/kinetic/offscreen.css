@@ -1,0 +1,20 @@
+.offscreen-badge {
+  display: inline-block;
+  min-width: 1.4em;
+  margin-inline-start: 6px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #ffdc9b;
+  color: #1b2533;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+}
+@media (forced-colors: active) {
+  .offscreen-badge {
+    border: 1px solid ButtonText;
+    background: ButtonFace;
+    color: ButtonText;
+  }
+}

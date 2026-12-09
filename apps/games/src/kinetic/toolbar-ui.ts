@@ -14,6 +14,7 @@ import { cancelPointers } from './pointer-edit.ts';
 import { fitWorkbench } from './fit-workbench.ts';
 import { compassMount } from './orbit-indicator.ts';
 import { isOrbitStep, stepOrbit } from './orbit-step.ts';
+import { outsideCount } from './offscreen-state.ts';
 
 const rendered = new WeakMap<EditorState, string>();
 
@@ -45,7 +46,7 @@ function viewAction(s: EditorState, action: ViewAction) {
 }
 
 export function updateToolbar(s: EditorState) {
-  const model = toolbarModel(s);
+  const model = toolbarModel(s, outsideCount(s));
   const key = JSON.stringify(model);
   if (rendered.get(s) === key) return;
   render(

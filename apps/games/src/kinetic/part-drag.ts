@@ -2,6 +2,7 @@ import { canEditScene } from './scene-edit-guard.ts';
 import type { EditorState } from './state.ts';
 import { updateFeedback } from './feedback-ui.ts';
 import { placementSnap } from './placement-snap.ts';
+import { endpointSnapCopy } from './endpoint-snap-copy.ts';
 import { isPart, type Part } from '../shared/machine.ts';
 import { locked } from '../shared/machine-levels.ts';
 import { samePose } from '../shared/machine-edit-base.ts';
@@ -60,8 +61,9 @@ export function finishPartDrag(s: EditorState, commit: boolean, reason: string) 
     restoreBase(s, drag.id, base);
     return;
   }
-  if (placementSnap(s, part).target)
-    updateFeedback('notice', 'Mechanical spacing aligned. Connect the parts to engage them.');
+  const snapped = placementSnap(s, part);
+  if (snapped.type === 'endpoint') updateFeedback('notice', endpointSnapCopy().joined);
+  else if (snapped.target) updateFeedback('notice', 'Mechanical spacing aligned. Connect the parts to engage them.');
 }
 
 // Full snapshots already replaced the preview; cancellation must not restore stale poses.

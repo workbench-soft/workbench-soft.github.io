@@ -10,6 +10,7 @@ const model: ToolbarModel = {
   link: false,
   orbit: false,
   quality: 'auto',
+  outside: 0,
   canFitSelection: false,
   canLink: false,
 };

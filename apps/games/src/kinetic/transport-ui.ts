@@ -13,6 +13,7 @@ import { submitRunControl } from './run-outbox-ui.ts';
 import { updateRunClock } from './run-clock-ui.ts';
 import { updateStarterHint } from './starter-hint.ts';
 import { updateEmptyBoardHint } from './empty-board-hint.ts';
+import { updateRunOutcome } from './run-outcome-ui.ts';
 
 const rendered = new WeakMap<EditorState, string>();
 
@@ -37,6 +38,8 @@ export function updateTransport(s: EditorState) {
   const run = runControlModel(s, runClient(s), readSaveStatus(s), mechanicalRunIssue(s.design, s.level));
   updateStarterHint(s, model, () => simulationAction(s, 'play'));
   updateEmptyBoardHint(s);
+  const control = (action: TransportAction) => () => simulationAction(s, action);
+  updateRunOutcome(s, { canControl: model.reset, reset: control('reset'), play: control('play') });
   const { tick: _, elapsedMs: __, ...stable } = run;
   const key = JSON.stringify([model, stable]);
   if (rendered.get(s) === key) {
