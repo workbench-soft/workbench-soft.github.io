@@ -380,3 +380,14 @@ field, then switch contact, then signal (and delay), then wheel spin.
 covered; bypass tests prove a powered wheel without the field or delay fails.
 Mission text ships in all 9 languages through typed `machine-w04-mission-copy-*.ts`
 modules. The catalogue target is already met: 223 kinds, 95 families.
+
+### 2026-12-10 W03 part text in 9 languages (W03, #381; W13 #391)
+
+The W13 literal ratchet rejects English text outside a catalogue. The
+slack block and catapult names, inspector details, catapult summary and
+lesson text now live in `slack-hoist-copy.ts` and `catapult-copy.ts`,
+built with `defineCopy` for all 9 Games languages. The shared catalogue
+and lessons read their English values from there. `kinetic/part-name.ts`
+returns the localized name for these four kinds and the English
+catalogue name for kinds W13 hasn't moved yet. The library tile, library
+info and inspector heading use it.

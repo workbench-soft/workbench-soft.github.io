@@ -1,20 +1,21 @@
 import { structure, type PartSpec } from './machine-materials.ts';
+import { fill } from '../kinetic/i18n/define.ts';
+import { slackHoistCopy } from '../kinetic/slack-hoist-copy.ts';
+
+const en = slackHoistCopy('en');
 
 // Pull-only pulley blocks. Each strand may go slack; the rope tightens once
 // the combined strand length reaches its total, then lifts at the block ratio.
+function block(kind: 'slackLiftingBlock' | 'slackRatioLift', h: number, color: string, ratio: number, slack: number) {
+  return {
+    ...structure(en[kind], 124, h, color),
+    hoistRatio: ratio,
+    hoistSlack: slack,
+    detail: fill(en.detail, { ratio, slack }),
+  } satisfies PartSpec;
+}
+
 export const SLACK_HOISTS = {
-  slackLiftingBlock: {
-    ...structure('Slack lifting block', 124, 22, '#c9b48c'),
-    hoistRatio: 1,
-    hoistSlack: 48,
-    detail:
-      'A 1:1 block with 48 px of loose rope. The falling load drops freely until the rope tightens, then lifts the other load. The rope never pushes.',
-  },
-  slackRatioLift: {
-    ...structure('Slack two-strand block', 124, 26, '#bfa98f'),
-    hoistRatio: 2,
-    hoistSlack: 72,
-    detail:
-      'A 2:1 block with 72 px of loose rope. The right load waits until the rope is taut, then travels half as far as the left. The rope never pushes.',
-  },
+  slackLiftingBlock: block('slackLiftingBlock', 22, '#c9b48c', 1, 48),
+  slackRatioLift: block('slackRatioLift', 26, '#bfa98f', 2, 72),
 } as const satisfies Record<string, PartSpec>;
