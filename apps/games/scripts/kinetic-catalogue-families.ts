@@ -59,14 +59,35 @@ export const CATALOGUE_CATEGORIES: readonly CatalogueCategory[] = [
       ['counterweight-pulley', ['liftingBlock']],
     ],
   },
-  { id: 'dominoes-and-triggers', target: 12, families: [['domino-chain', ['domino', 'dominoTall', 'dominoHeavy']]] },
+  {
+    id: 'dominoes-and-triggers',
+    target: 12,
+    families: [
+      [
+        'domino-chain',
+        [
+          'domino',
+          'dominoTall',
+          'dominoHeavy',
+          'miniDomino',
+          'narrowDomino',
+          'broadDomino',
+          'lowDomino',
+          'gripDomino',
+          'leadDomino',
+        ],
+      ],
+      ['pivot-trigger', ['impactPanel', 'rockerSwitch']],
+      ['release-latch', ['releaseLatch']],
+    ],
+  },
   {
     id: 'air-and-magnets',
     target: 14,
     families: [
       ['magnetic-attraction', ['magnet', 'steelMagnet', 'ironMagnet']],
-      ['magnetic-repulsion', ['steelRepeller', 'ironRepeller']],
-      ['directed-flow', ['fan', 'narrowFan', 'wideFan']],
+      ['magnetic-repulsion', ['steelRepeller', 'ironRepeller', 'mixedMetalRepeller']],
+      ['directed-flow', ['fan', 'narrowFan', 'wideFan', 'precisionJet', 'gentleFan']],
       ['buoyancy', ['balloon']],
       ['pressure-supply', ['airCompressor', 'strongCompressor']],
     ],

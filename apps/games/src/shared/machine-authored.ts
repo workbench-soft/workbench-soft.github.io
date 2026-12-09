@@ -1,3 +1,5 @@
+import { FIELD_VARIANT_MISSIONS } from './machine-field-variant-missions.ts';
+import { IMPACT_TRIGGER_MISSIONS } from './machine-impact-trigger-missions.ts';
 import { PIVOT_ROTOR_MISSIONS } from './machine-pivot-rotor-missions.ts';
 import type { Authored } from './machine-puzzle-builder.ts';
 import { STARTER_MISSIONS } from './machine-authored-starter.ts';
@@ -76,6 +78,8 @@ export const AUTHORED = [
     support(kind as keyof typeof CONTACT_SURFACES, spec.name + ' landing', spec.detail!),
   ),
   ...PIVOT_ROTOR_MISSIONS,
+  ...IMPACT_TRIGGER_MISSIONS,
+  ...FIELD_VARIANT_MISSIONS,
 ] as const;
 
 export const authoredId = (index: number) => -2 - index;

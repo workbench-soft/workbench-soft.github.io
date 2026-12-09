@@ -43,7 +43,6 @@ export const SIGNAL_CATEGORIES = {
       ['slipping-clutch', ['lightFrictionClutch', 'heavyFrictionClutch']],
       ['reversible-winch', ['reversibleWinch']],
       ['venting-valve', ['airValve']],
-      ['release-latch', ['releaseLatch']],
     ],
   },
 } as const;

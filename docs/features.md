@@ -9,6 +9,7 @@ where a wide build needs an overview below 15% zoom.
 
 Guide: [Workbench camera](../apps/games/docs/kinetic-editor-camera.md).
 Spec: [Kinetic editor experience](../specs/kinetic-studio/04-experience.md).
+
 ## Kinetic saved part groups
 
 Right-click selected parts to group or ungroup them. Use **Saved groups** to
@@ -225,6 +226,8 @@ weights, curved chutes, funnels, tunnels, corners and the one-way shelf.
 Braking surfaces and spring bumpers change how cargo slows or rebounds.
 Add swing doors, pendulums and counterweighted levers to redirect loads.
 Use a flywheel to carry motion or a ratchet pulley to prevent backdrive.
+Domino tiles transfer impacts, rocker switches send signals as they tip,
+and directional air jets or metal repellers steer loose cargo.
 The mission selector includes a workshop exercise for each new part.
 
 Spec: [Kinetic mechanisms](../specs/kinetic-studio/02-mechanisms.md).

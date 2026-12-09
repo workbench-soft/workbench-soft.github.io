@@ -57,6 +57,16 @@ export function geometryError(spec: PartSpec) {
       spec.ratchet > Math.PI / 2)
   )
     return 'ratchet pitch';
+  if (
+    spec.rockAngle !== undefined &&
+    (spec.signal !== 'sensor' ||
+      !spec.pivotTravel ||
+      spec.sensorMode !== 'limit' ||
+      !Number.isFinite(spec.rockAngle) ||
+      spec.rockAngle <= 0 ||
+      spec.rockAngle >= spec.pivotTravel.max)
+  )
+    return 'rocker threshold';
   if (!fixtures) return undefined;
   if (fixtures.length < 2 || fixtures.length > 12 || spec.round) return 'compound fixture count or shape';
   for (const box of fixtures) {

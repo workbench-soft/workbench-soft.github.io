@@ -27,7 +27,7 @@ export function mechanismDetail(g: CanvasRenderingContext2D, p: Part, selected: 
     g.textAlign = 'center';
     g.textBaseline = 'middle';
     g.fillText(label, 0, 0);
-  } else if (d.signal === 'sensor') {
+  } else if (d.signal === 'sensor' && d.rockAngle === undefined) {
     g.setLineDash(d.sensorMode ? [] : [4, 3]);
     g.beginPath();
     g.moveTo(-d.w / 2 + 5, 0);

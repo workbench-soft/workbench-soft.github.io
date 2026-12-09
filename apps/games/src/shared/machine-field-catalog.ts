@@ -15,6 +15,19 @@ export const FIELD_PARTS = {
   ironMagnet: field('Iron magnet', 'magnet', '#d29da9', 'Attracts iron weights only, up to 280 px and 150 N.'),
   narrowFan: field('Narrow blower', 'fan', '#8ddbd3', 'Focused airflow: 280 px, 60° cone, up to 90 N.'),
   wideFan: field('Wide blower', 'fan', '#a4d8b7', 'Broad airflow: 160 px, 120° cone, up to 65 N.'),
+  precisionJet: field(
+    'Precision air jet',
+    'fan',
+    '#8dc0c4',
+    'A long 40° airflow cone reaches up to 320 px and peaks at 95 N.',
+  ),
+  gentleFan: field('Gentle blower', 'fan', '#a4d7cb', 'Short, broad airflow reaches 120 px at up to 28 N.'),
+  mixedMetalRepeller: field(
+    'Mixed-metal repeller',
+    'magnet',
+    '#bba1d6',
+    'Pushes both steel bearings and iron weights out to 190 px, up to 110 N.',
+  ),
   switchedSteelMagnet: field(
     'Switched steel magnet',
     'magnet',
