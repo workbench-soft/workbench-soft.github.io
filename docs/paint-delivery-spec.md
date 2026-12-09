@@ -378,6 +378,7 @@ See [React cutover verification and Windows acceptance](paint-react-cutover.md) 
 
 - P19.1 (partial): Keep one compiled Astro/React UI and engine via paint:build and workspace launcher; workspace #430 merged, adding explicit offline launch of commit-matched compiled output (Windows Checks 47074406986). Actual Windows startup and disconnected device acceptance remain unverified. Preserve local launch workflow and existing formats.
 - P19.2 (partial): Test tool, AI mode/fallback, recovery, export/import, keyboard and worker parity; distinguish deliberate environment limitations from regressions. The local compiled browser suite now has an external-network denial mode under review: browser-wide denying proxy, explicit loopback bypass and a probe proving external HTTP requests reach the proxy. This is automated browser evidence only, not physical Windows acceptance or a test of uncached AI model downloads.
+- P19.2a (2026-12-09): The compiled local browser suite must prove cold restart recovery while external network access is denied. Close the browser and local test server, reopen the same saved browser profile and loopback origin, and use Recent to verify exact pixels and both history directions. Physical Windows launcher and cached model inference remain separate acceptance checks.
 - P19.3: Remove native fallback only after verified shared build parity; ensure dependency/model preparation is reliable and documented.
 
 ### P20 — Performance and memory (P1; partial, audit and repair; reconcile #351)
@@ -400,6 +401,8 @@ See [React cutover verification and Windows acceptance](paint-react-cutover.md) 
 
 - P20.1/P04 (2026-12-08): keep the standalone engine below the existing 90,000-byte gzip gate without relaxing exact generated parity. Editor state slots populated explicitly by bootstrap must be type-only declarations rather than emitted undefined class fields; keep real initialized defaults and optional own fields unchanged. Preserve the strict interfaces, initializer order and object identity. Verify the emitted reduction, real startup/command/recovery/browser checks and the existing 8 MP transform gates; no new network imports.
 - P20.2: Dirty regions, reusable buffers, copy-on-write, coalescing, worker transfer/cancellation and lazy AI loading. No per-pointer React rendering; consider virtualization or Comlink only with demonstrated benefit, avoid unnecessary framework rewrites.
+- P06/P20.2: Bound the contiguous bucket, magic wand and local smart-selection queue to live horizontal runs. The [8 MP flood measurements](paint-editor-performance.md#contiguous-fill-and-selection-at-8-mp) and browser regression cover exact selected pixels, selection barriers, and fill undo/redo.
+
 - P20.3: Bound shared traffic, awareness rate, replay, memory, resource quotas and server load; test leaks and record reproducible regression budgets based on measured baselines.
 
 ### P21 — UX and accessibility (P1; partial, audit and repair)

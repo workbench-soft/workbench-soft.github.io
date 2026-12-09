@@ -95,6 +95,11 @@ build with Git restricted to local reads and the build command disabled. Recent 
 brush pixels and the Undo/Redo states in the same persistent browser profile.
 Physical Windows shortcut, disconnect and cold restart checks and cached model inference remain open.
 
+The compiled offline browser suite repeats a cold-start recovery with a disposable browser profile.
+It closes Chromium and the loopback server, starts both again at the same origin and opens the
+saved project from Recent in a fresh tab. A denying proxy is verified on both launches. The test
+compares the complete raster before restart, after reopening, and through Undo and Redo.
+
 ## Physical Windows acceptance
 
 Use a disposable test image/project; do not clear the browser profile, IndexedDB or existing model cache. On the actual Windows device, start PowerShell in the workspace root. With internet connected, launch the normal Paint shortcut or run:

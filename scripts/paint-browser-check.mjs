@@ -9,6 +9,7 @@ import { createPaintAudit } from './paint-browser-quality-audit.mjs';
 import { verifyPaintFunctionalChecks } from './paint-browser-functional-checks.mjs';
 import { verifyPaintInteractionChecks } from './paint-browser-interaction-checks.mjs';
 import { verifyViewportMotion } from './paint-browser-viewport.mjs';
+import { verifyOfflineColdRestart } from './paint-browser-offline-cold-restart.mjs';
 
 const require = createRequire(join(process.env.PAINT_BROWSER_TOOLS, 'package.json'));
 const { chromium } = require('playwright');
@@ -27,9 +28,10 @@ try {
   await verifyPaintInteractionChecks(page, audit);
   await verifyViewportMotion(browser, url);
   assert.deepEqual(errors, [], 'No uncaught browser errors');
-  console.log('Paint browser checks passed');
 } finally {
   await browser?.close();
   offline?.close();
   server.close();
 }
+if (offline) await verifyOfflineColdRestart(chromium);
+console.log('Paint browser checks passed');

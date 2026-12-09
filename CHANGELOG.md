@@ -5,6 +5,8 @@
 - Paint: skip automatic vibrance when it would clip sampled highlight detail.
 - Paint browser tests fail with the affected editor state when a shared
   accessibility scan takes longer than 15 seconds.
+- Paint: verify exact local project recovery and Undo/Redo after a disconnected
+  cold restart of the compiled editor.
 
 - **CI on a stock Windows runner** the shared setup action now run their
   PowerShell scripts with `-ExecutionPolicy RemoteSigned`, so jobs pass on a

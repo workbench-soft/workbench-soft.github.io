@@ -1,7 +1,7 @@
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 
-export async function startPaintServer({ instrumentWorker } = {}) {
+export async function startPaintServer({ instrumentWorker, port = 0 } = {}) {
   const built = process.env.PAINT_BROWSER_DIST === '1';
   const root = built ? process.env.PAINT_BROWSER_ROOT || 'dist' : 'public';
   const routes = {
@@ -34,7 +34,13 @@ export async function startPaintServer({ instrumentWorker } = {}) {
       res.writeHead(500).end();
     }
   });
-  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  await new Promise((resolve, reject) => {
+    server.once('error', reject);
+    server.listen(port, '127.0.0.1', () => {
+      server.removeListener('error', reject);
+      resolve();
+    });
+  });
   const url = 'http://127.0.0.1:' + server.address().port + '/paint/';
   return { server, url };
 }

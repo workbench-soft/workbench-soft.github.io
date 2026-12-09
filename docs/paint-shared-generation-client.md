@@ -112,8 +112,12 @@ The authenticated browser suite also exercises V3 against the actual
 Worker with a persistent SQLite Durable Object and private R2 emulation.
 Independent browser contexts share and join through the editor, converge
 exact rendered pixels after a raster stroke and a layer correction, and
-verify the stored correction identity, author and recipe. The owner
-compacts the raster into a checkpoint, the editor reconnects and restores
+verify the stored correction identity, author and recipe. The browser
+fixture deliberately drops the first correction response after the Worker
+commits it. Reopening the author’s saved membership retries the exact
+request bytes, receives the original acknowledgement at the same server
+revision, and restores Undo and Redo with exact rendered pixels in both
+contexts. The owner then compacts the raster into a checkpoint, the editor reconnects and restores
 the retained version after a new correction, and a fresh viewer sees the
 restored pixels and recipe after all clients close and the Worker restarts.
 The viewer receives an explicit view-only message when opening color

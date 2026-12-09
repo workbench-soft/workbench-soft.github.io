@@ -94,3 +94,33 @@ PY
 ```
 
 The measured generated engine's SHA-256 is `8ae9fd2cb071b0d48ba1efaae1f146106c0f6067182b44fa28de4b5749fa6dd9`. The JSON also records every loaded JavaScript file's path and SHA-256. `PAINT_STARTUP_SNAPSHOT` can rerun an existing frozen snapshot; omit it when measuring a new build. The raw runner output includes all per-sample resource records, while the checked-in evidence removes only duplicate inventories and ephemeral paths/URLs.
+
+## Contiguous fill and selection at 8 MP
+
+The bucket, magic wand and local smart-selection fallback use the same flood
+fill. Its queue now tracks the ends of connected horizontal runs. A run is
+marked before it enters the queue, so later visits skip it while preserving
+four-way connectivity, alpha tolerance and any selection restriction.
+
+| Connected fixture on 4,000 × 2,000 canvas | Baseline median / p95 | Updated median / p95 |        Queue bytes |
+| ----------------------------------------- | --------------------: | -------------------: | -----------------: |
+| One pixel                                 |       0.35 / 15.30 ms |      0.25 / 16.50 ms | 32,000,000 → 4,096 |
+| 512 × 384 rectangle                       |      16.10 / 26.60 ms |      8.10 / 17.50 ms | 32,000,000 → 4,096 |
+| Whole canvas                              |    553.10 / 795.00 ms |   185.25 / 293.40 ms | 32,000,000 → 4,096 |
+
+The paired Linux measurements used headless Chromium 134.0.6998.35 and
+baseline revision `8a2241dfa63a725360b8c6b18139c12d68c2eb47`. Each fixture
+was painted onto a real canvas and read once into RGBA. After three warmups
+per variant, 20 samples per variant alternated order and timed only the flood
+function. The p95 uses nearest rank. Separate passes checked every returned
+mask byte and counted bytes requested by `Int32Array` allocations. Both
+versions also allocate an 8,000,000-byte output mask. The shared host
+introduces timing variation, especially in the one-pixel case. These figures
+cover the flood pass and queue storage. End-to-end latency and process or GPU
+memory require their own measurements.
+
+The [browser fill regression](../scripts/paint-browser-fill.mjs) opens a full
+8 MP project, draws a 500 × 400 rectangle, and runs the real bucket. It
+asserts a 16 KiB queue ceiling, exact edited and unaffected pixels, and
+undo/redo recovery. The compiled React editor passed with external browser
+network access blocked and allocated one 4,096-byte queue for that fill.
