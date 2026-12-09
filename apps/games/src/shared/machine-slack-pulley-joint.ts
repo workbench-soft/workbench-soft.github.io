@@ -45,7 +45,7 @@ export class SlackPulleyJoint extends PulleyJoint {
   constructor(a: Body, b: Body, groundA: Vec2, groundB: Vec2, ratio: number, slack: number) {
     super({ collideConnected: true }, a, b, groundA, groundB, a.getWorldCenter(), b.getWorldCenter(), ratio);
     if (!Number.isFinite(slack) || slack < 0 || !Number.isFinite(ratio) || ratio <= 0) {
-      throw new Error('Invalid pulley slack or ratio.');
+      throw new Error('invalid pulley slack or ratio');
     }
     this.total = this.getLengthA() + ratio * this.getLengthB() + slack;
     const j = internals(this);

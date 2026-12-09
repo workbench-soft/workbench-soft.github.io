@@ -9,12 +9,14 @@ import { verifySelectionMask } from './paint-browser-selection-mask.mjs';
 import { verifyFillAndEyedropper } from './paint-browser-fill.mjs';
 import { verifyMoveTool } from './paint-browser-move.mjs';
 import { verifyRecoveryIdentity } from './paint-browser-recovery-identity.mjs';
+import { verifyPaintServiceRelease } from './paint-release-service.mjs';
 
 const require = createRequire(join(process.env.PAINT_BROWSER_TOOLS, 'package.json'));
 const engines = require('playwright');
 const engine = process.env.PAINT_BROWSER_ENGINE || 'chromium';
 assert.ok(['chromium', 'firefox', 'webkit'].includes(engine), 'supported browser engine');
 const release = process.env.PAINT_EXPECTED_RELEASE;
+const service = process.env.PAINT_EXPECTED_SERVICE_RELEASE;
 assert.match(release ?? '', /^[a-f0-9]{40}$/, 'the expected Pages source SHA is required');
 const enginePath = process.env.PAINT_RELEASE_ENGINE || new URL('../public/paint/editor-engine.js', import.meta.url);
 const hash = (bytes) => createHash('sha256').update(bytes).digest('hex');
@@ -54,6 +56,7 @@ async function verifyPublishedEngine() {
 }
 
 try {
+  await verifyPaintServiceRelease(service);
   const before = await verifyPublishedEngine();
   const failures = [];
   for (const check of [
@@ -73,8 +76,9 @@ try {
   assert.deepEqual(failures, [], 'All independent production scenarios must pass');
   const after = await verifyPublishedEngine();
   assert.equal(after, before, 'published engine changed during the smoke run');
+  const serviceRelease = await verifyPaintServiceRelease(service);
   assert.deepEqual(errors, [], 'no uncaught errors across any smoke context');
-  console.log(JSON.stringify({ engine, version: browser.version(), release, engineSha256: after }));
+  console.log(JSON.stringify({ engine, version: browser.version(), release, engineSha256: after, serviceRelease }));
   console.log('Production React, raster/history, masks, fill, project roundtrip and reload recovery passed');
 } finally {
   await browser.close();

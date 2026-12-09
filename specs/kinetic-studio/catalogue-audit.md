@@ -231,3 +231,14 @@ and quiet, local impact voices for the bell, gong and squeak pad.
 Animal and toy parts add powered carts, finite-charge clockwork drives,
 bait-driven mice, loose bait, and spring jumpers triggered by support.
 Each wheeled toy reserves two native wheels and their axle constraints.
+
+## W04 family missions (2026-12-10)
+
+The audit on `main` reports 223 kinds and 95 families, so W04 adds no
+kinds. M06 also asks for one training and one combined mission per
+family. `node apps/games/scripts/kinetic-w04-mission-coverage.ts` lists
+them for each electrical, air/magnet, pneumatic and controlled family.
+Training means the player places the family with at most one other
+mechanism family; combined means the scene joins three or more.
+Six appended missions closed the eight gaps, and the coverage test now
+fails when a W04 family loses either mission.

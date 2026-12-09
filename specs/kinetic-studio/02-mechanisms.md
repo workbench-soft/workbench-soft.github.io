@@ -345,3 +345,49 @@ rather than a rope. This slice adds two pull-only blocks.
 - **Known limit:** when a lifted load jams against the block, both the
   legacy and slack blocks stretch by about 75 px with a heavy 2:1 weight.
   This is Planck's contact versus joint mass-ratio limit, not new behaviour.
+
+### 2026-12-10 Releasable spring catapults (W03 / M03, #381)
+
+The ropes and springs row names a spring catapult. The existing
+`releaseLatch` swings free under gravity only; `launchSpring` pushes at
+the start of every run. Neither stores energy until a chosen moment.
+
+- **Kinds:** `springCatapult` (120 px arm, 60 N m, 9 rad/s, 63° stop) and
+  `longCatapult` (180 px arm, 160 N m, 6 rad/s, 46° stop) in
+  `machine-catapult-catalog.ts`.
+- **Physics:** each arm is a release latch, static and level until its one
+  signal input goes HIGH. Release makes it dynamic and adds the pivot's
+  native `RevoluteJoint` with a motor: the wound spring drives the free end
+  up, torque and speed capped, until the joint limit stops the arm and the
+  ball leaves it. Reset rebuilds a static, level arm.
+- **Render:** 2D and 3D show a torsion coil on the pin and a lip at the
+  throwing end; the icon shows the spring mark. The inspector summary
+  names the torque and the release rule.
+- **Missions:** two appended lessons release the arm from a pressure plate
+  under a falling weight; the long arm's receiver sits about 100 px higher.
+- **Validation:** a catapult needs a release latch, a pivot, travel from
+  −1.6 to −0.3 rad up to 0, torque 5–400 N m and speed 1–20 rad/s.
+
+### 2026-12-10 W04 family mission coverage (M06, #382)
+
+An audit of `main` at `31a1ecc3` against M06 found W04 families without a
+training or combined authored mission: clock, switched wheel and pressure
+supply lacked training; magnetic attraction, repulsion, directed flow,
+pressure switch and limit switch lacked combined missions. Six appended
+missions close these gaps. Combined missions require ordered evidence:
+field, then switch contact, then signal (and delay), then wheel spin.
+`scripts/kinetic-w04-mission-coverage.test.ts` keeps every W04 family
+covered; bypass tests prove a powered wheel without the field or delay fails.
+Mission text ships in all 9 languages through typed `machine-w04-mission-copy-*.ts`
+modules. The catalogue target is already met: 223 kinds, 95 families.
+
+### 2026-12-10 W03 part text in 9 languages (W03, #381; W13 #391)
+
+The W13 literal ratchet rejects English text outside a catalogue. The
+slack block and catapult names, inspector details, catapult summary and
+lesson text now live in `slack-hoist-copy.ts` and `catapult-copy.ts`,
+built with `defineCopy` for all 9 Games languages. The shared catalogue
+and lessons read their English values from there. `kinetic/part-name.ts`
+returns the localized name for these four kinds and the English
+catalogue name for kinds W13 hasn't moved yet. The library tile, library
+info and inspector heading use it.

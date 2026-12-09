@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { pixel } from './paint-browser-move.mjs';
 
-export async function openStackFixture(browser, url, axe) {
+export async function openStackFixture(browser, url, axe, size = { width: 256, height: 64 }) {
   const page = await browser.newPage({
     viewport: { width: 1280, height: 900 },
     acceptDownloads: true,
@@ -10,20 +10,20 @@ export async function openStackFixture(browser, url, axe) {
   });
   await page.goto(url);
   await page.waitForFunction(() => document.querySelector('#layerList .layer-row'));
-  const project = await page.evaluate(() => {
+  const project = await page.evaluate(({ width, height }) => {
     const canvas = document.createElement('canvas');
-    canvas.width = 256;
-    canvas.height = 64;
+    canvas.width = width;
+    canvas.height = height;
     const context = canvas.getContext('2d');
-    for (let x = 0; x < 256; x++) {
-      context.fillStyle = 'rgb(' + Math.round(35 + (150 * x) / 255) + ',65,85)';
-      context.fillRect(x, 0, 1, 64);
+    for (let x = 0; x < width; x++) {
+      context.fillStyle = 'rgb(' + Math.round(35 + (150 * x) / (width - 1)) + ',65,85)';
+      context.fillRect(x, 0, 1, height);
     }
     return {
       format: 'workbench-paint',
       version: 1,
-      width: 256,
-      height: 64,
+      width,
+      height,
       active: 0,
       layers: [
         {
@@ -36,7 +36,7 @@ export async function openStackFixture(browser, url, axe) {
         },
       ],
     };
-  });
+  }, size);
   async function load(value) {
     await page.locator('#projectFile').setInputFiles({
       name: 'correction-stack.paint.json',
@@ -46,7 +46,7 @@ export async function openStackFixture(browser, url, axe) {
     await page.waitForFunction(() => document.querySelector('#status').textContent === 'Layered project opened.');
   }
   await load(project);
-  await page.addScriptTag({ path: axe });
+  if (axe) await page.addScriptTag({ path: axe });
   const dialog = () => page.getByRole('dialog', { name: 'Color correction' });
   async function open() {
     await page.locator('#colorCorrection').click();

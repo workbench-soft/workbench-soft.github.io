@@ -14,10 +14,11 @@ function readRaster(canvas) {
   ]);
 }
 
-async function exportPng(page) {
+export async function exportPng(page, inspect) {
   await page.locator('#save').click();
   const result = await download(page, page.locator('#exportConfirm'));
   assert.equal(result.toString('ascii', 37, 41), 'sRGB', 'transparent output carries its sRGB tag');
+  inspect?.(result);
   return page.evaluate(
     async (url) => {
       const image = new Image();
@@ -56,8 +57,7 @@ export async function verifyTaggedProfileCorrection(browser, url) {
   try {
     await fixture.openPaint(page, url);
     await fixture.openProfileFixture(page, false, pixels);
-    await page.reload();
-    await page.waitForFunction(() => document.querySelector('#layerList .layer-row'));
+    await fixture.openPaint(page, url);
     const original = await fixture.openProfileFixture(page, true, pixels);
     await page.locator('#colorCorrection').click();
     const dialog = page.getByRole('dialog', { name: 'Color correction', exact: true });

@@ -38,3 +38,18 @@ All new strings ship in en, ru, de, fr, es, zh, ja, ko and nb.
 
 Physical touch devices, spoken screen-reader output and native browser zoom
 need the W07/W13 manual acceptance.
+
+## Editor cues (U01, U03, U04, P03)
+
+- **Locked fixtures** mission parts that can't move or be deleted carry a
+  dashed gold outline and a padlock badge on the canvas, in 2D and 3D. They
+  stay selectable, inspectable and linkable.
+- **Signal stop** Live inspection marks the farthest LOW part whose own
+  inputs are not LOW with "The signal stops here".
+- **Precise entry** selecting another part with unapplied X/Y/angle values
+  says which part's values were discarded. A change to the same part still
+  refreshes the values. Out-of-range coordinates keep their explicit
+  "−8192 to 8192 px" error rather than a silent clamp.
+- **Link limit** the Project panel shows "Links n / 240" beside Parts.
+- **Reconnecting** the transport badge reads RECONNECTING… while the room
+  retries by itself, and OFFLINE when the network is gone.

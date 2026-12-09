@@ -1,4 +1,5 @@
-import { PARTS, type Kind } from '../../shared/machine.ts';
+import type { Kind } from '../../shared/machine.ts';
+import { partName } from '../../kinetic/part-name.ts';
 import type { LibraryRow } from '../../kinetic/library-model.ts';
 import { PartIcon } from './PartIcon.tsx';
 import { beginPartDrag } from '../../kinetic/library-drop.ts';
@@ -19,7 +20,7 @@ type Props = {
 
 export function PartTile({ row, selected, favorite, visible, canEdit, onSelect, onFavorite, compact }: Props) {
   const { kind, available, allowed, label } = row;
-  const name = PARTS[kind].name;
+  const name = partName(kind);
   const { purpose, dimensions } = libraryMetadata(kind);
   return (
     <div class="part-tile" hidden={!visible}>
