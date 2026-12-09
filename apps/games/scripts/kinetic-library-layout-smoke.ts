@@ -73,8 +73,15 @@ export async function libraryLayoutSmoke(page: Page) {
   }
   await page.keyboard.press('Tab');
   assert.equal(await page.locator('#repeat-placement').evaluate((node) => node === document.activeElement), true);
-  await page.keyboard.press('Tab');
-  assert.equal(await ball.evaluate((node) => node === document.activeElement), true);
+  for (const control of [
+    page.getByRole('button', { name: 'Expand all', exact: true }),
+    page.getByRole('button', { name: 'Collapse all', exact: true }),
+    page.locator('.library-category[data-family="Balls"] > summary'),
+    ball,
+  ]) {
+    await page.keyboard.press('Tab');
+    assert.equal(await control.evaluate((node) => node === document.activeElement), true);
+  }
   await page.keyboard.press('Tab');
   assert.equal(await about.evaluate((node) => node === document.activeElement), true);
   for (const colorScheme of ['light', 'dark'] as const) {

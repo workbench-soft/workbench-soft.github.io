@@ -1,11 +1,15 @@
+import { useLayoutEffect, useRef } from 'preact/hooks';
 import type { Kind } from '../../shared/machine.ts';
 import type { LibraryRow } from '../../kinetic/library-model.ts';
+import { groupLibraryRows } from '../../kinetic/library-groups.ts';
 import { PartTile } from './PartTile.tsx';
 
 type Props = {
   rows: LibraryRow[];
   visibleKinds: ReadonlySet<Kind>;
   compact: boolean;
+  grouped?: boolean;
+  revealKey?: string;
   selected: Kind | null;
   favorites: readonly Kind[];
   canEdit: boolean;
@@ -13,16 +17,7 @@ type Props = {
   onFavorite: (kind: Kind) => void;
 };
 
-export function LibraryTiles({
-  rows,
-  visibleKinds,
-  compact,
-  selected,
-  favorites,
-  canEdit,
-  onSelect,
-  onFavorite,
-}: Props) {
+function TileGrid({ rows, visibleKinds, compact, selected, favorites, canEdit, onSelect, onFavorite }: Props) {
   return (
     <div class={compact ? 'parts mission-parts' + (visibleKinds.size === 1 ? ' mission-parts-single' : '') : 'parts'}>
       {rows.map((row) => (
@@ -38,6 +33,45 @@ export function LibraryTiles({
           onFavorite={onFavorite}
         />
       ))}
+    </div>
+  );
+}
+
+function setGroups(root: HTMLDivElement | null, open: boolean) {
+  for (const group of root?.querySelectorAll<HTMLDetailsElement>('details.library-category:not([hidden])') ?? [])
+    group.open = open;
+}
+
+export function LibraryTiles(props: Props) {
+  const root = useRef<HTMLDivElement>(null);
+  const { grouped, revealKey, rows, visibleKinds } = props;
+  useLayoutEffect(() => {
+    if (grouped && revealKey) setGroups(root.current, true);
+  }, [grouped, revealKey]);
+  if (!grouped) return <TileGrid {...props} />;
+  return (
+    <div class="library-accordion" ref={root}>
+      <div class="library-accordion-actions" hidden={visibleKinds.size === 0}>
+        <button type="button" onClick={() => setGroups(root.current, true)}>
+          Expand all
+        </button>
+        <button type="button" onClick={() => setGroups(root.current, false)}>
+          Collapse all
+        </button>
+      </div>
+      {groupLibraryRows(rows).map((group) => {
+        const count = group.rows.filter((row) => visibleKinds.has(row.kind)).length;
+        return (
+          <details key={group.family} class="library-category" data-family={group.family} open hidden={count === 0}>
+            <summary>
+              {group.family} <span class="library-category-count">{count}</span>
+            </summary>
+            <div class="library-category-body">
+              <TileGrid {...props} rows={group.rows} />
+            </div>
+          </details>
+        );
+      })}
     </div>
   );
 }

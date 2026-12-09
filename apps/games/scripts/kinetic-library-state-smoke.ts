@@ -9,6 +9,14 @@ export async function libraryStateSmoke(page: Page) {
   const search = page.locator('#parts-search');
   const collection = page.getByRole('combobox', { name: 'Part collection' });
   const ball = page.locator('[data-kind="ball"]');
+  const balls = page.locator('.library-category[data-family="Balls"]');
+  await page.getByRole('button', { name: 'Collapse all', exact: true }).click();
+  await ball.waitFor({ state: 'hidden' });
+  assert.equal(await balls.getAttribute('open'), null);
+  await balls.locator('summary').press('Enter');
+  await ball.waitFor({ state: 'visible' });
+  await balls.locator('summary').press('Space');
+  await ball.waitFor({ state: 'hidden' });
   await search.fill('brass');
   await ball.press('Space');
   await librarySelected(page, 'ball');
@@ -25,6 +33,7 @@ export async function libraryStateSmoke(page: Page) {
   await search.fill('brass');
   await page.locator('#part-purpose-ball').waitFor({ state: 'visible' });
   await search.fill('');
+  await page.getByRole('button', { name: 'Expand all', exact: true }).click();
   const last = page.getByRole('button', { name: 'Favorite Switched motor pulley', exact: true });
   await last.focus();
   await last.scrollIntoViewIfNeeded();

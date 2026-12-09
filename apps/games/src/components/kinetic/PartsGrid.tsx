@@ -47,6 +47,7 @@ export function PartsGrid(props: Props) {
   const visibleKinds = new Set(visible.map((row) => row.kind));
   const mission = !sandbox;
   const filtered = taskPartsFiltered(filter, scope);
+  const grouped = sandbox && scope === 'all';
   const resultClass = mission && visible.length && !filtered ? 'library-results-quiet' : 'library-results';
   const reset = () => {
     setScope('all');
@@ -76,7 +77,7 @@ export function PartsGrid(props: Props) {
       <LessonPartsNotice active={scope === 'lesson'} total={rows.length} showAll={reset} />
       <output id="library-results" class={resultClass} aria-live="polite">
         {visible.length
-          ? `${visible.length} matching ${visible.length === 1 ? 'part' : 'parts'}. Available parts first.`
+          ? `${visible.length} matching ${visible.length === 1 ? 'part' : 'parts'}. ${grouped ? 'Available parts first in each group.' : 'Available parts first.'}`
           : collectionEmpty(scope, preferences)}
       </output>
       {mission && <MissionEditReason reason={reason} />}
@@ -84,6 +85,8 @@ export function PartsGrid(props: Props) {
         rows={ordered}
         visibleKinds={visibleKinds}
         compact={mission}
+        grouped={grouped}
+        revealKey={filtered ? JSON.stringify(filter) : ''}
         selected={selected}
         favorites={preferences.favorites}
         canEdit={canEdit}
