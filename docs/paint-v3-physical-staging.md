@@ -60,6 +60,11 @@ separate SQLite and R2 data. Keep the production repository bindings and
 deployment variables out of this setup. To check compatibility-only room
 creation separately, build with the V3 creation flag unset.
 
+The [Worker regression](../apps/paint/test/service-v3-staging-origin.test.mjs)
+uses this isolated allowlist and checks authenticated V3 state and socket
+access. Production, loopback, the Worker port and a missing Origin header
+all fail admission.
+
 ## Verify on both devices
 
 1. Open the staging editor in both browsers. Check the document's

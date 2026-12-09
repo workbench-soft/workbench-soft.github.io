@@ -7,6 +7,8 @@ import { Miniflare, convertV4MiniflareOptions, Log, LogLevel } from 'miniflare';
 import { origin, base } from './fixture-bytes.mjs';
 export async function startService({
   origin: allowedOrigin = origin,
+  httpsOrigins = 'https://workbench-soft.com',
+  loopbackOrigins = allowedOrigin,
   port = 0,
   enableV3 = false,
   enableV3Generations = false,
@@ -37,8 +39,8 @@ export async function startService({
         durableObjects: { PAINT_ROOMS: { className: 'PaintRoom', useSQLite: true } },
         r2Buckets: { PAINT_ASSETS: 'paint-private-test' },
         bindings: {
-          PAINT_ALLOWED_ORIGINS: 'https://workbench-soft.com',
-          PAINT_LOCAL_ORIGINS: allowedOrigin,
+          PAINT_ALLOWED_ORIGINS: httpsOrigins,
+          PAINT_LOCAL_ORIGINS: loopbackOrigins,
           PAINT_RELEASE: 'integration-test',
           ...(enableV3 ? { PAINT_ENABLE_V3: 'true' } : {}),
           ...(enableV3Generations ? { PAINT_ENABLE_V3_GENERATIONS: 'true' } : {}),
