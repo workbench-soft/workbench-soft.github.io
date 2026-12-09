@@ -4,6 +4,7 @@ import { verifyRecovery } from './paint-browser-storage.mjs';
 import { verifyProjectionSurface } from './paint-browser-projection-surface.mjs';
 import { verifyRecentDialog } from './paint-browser-recent.mjs';
 import { verifyInpaintBrush } from './paint-browser-inpaint-brush.mjs';
+import { verifyPrivateInpaintRetry } from './paint-browser-inpaint-provider.mjs';
 import { verifyTextureRepair } from './paint-browser-inpaint-texture.mjs';
 import { verifyInpaintWorker } from './paint-browser-workers.mjs';
 import { verifyMoveTool } from './paint-browser-move.mjs';
@@ -66,6 +67,7 @@ export async function verifyPaintFunctionalChecks({ browser, url, page, axe, aud
   await verifyProjectionSurface(page);
   await verifyInpaintWorker(page);
   await verifyInpaintBrush(browser, url, axe);
+  await verifyPrivateInpaintRetry(browser, url, axe);
   await verifyTextureRepair(browser, url, axe);
   await verifyRasterCompositing(page);
   await verifyTextModifiers(page);
