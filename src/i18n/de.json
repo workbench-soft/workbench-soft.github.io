@@ -943,6 +943,10 @@
             [
               "Kinetic: Mechanische Bauteile",
               "Baue mit hohlen Ringen, geformten Führungen, Einwegplattformen und Federpuffern. Für jedes neue Teil gibt es eine Übungsmission."
+            ],
+            [
+              "Gespeicherte Gruppen in Kinetic",
+              "Gruppiere ausgewählte Bauteile per Rechtsklick oder löse ihre Gruppierung auf. Verschiebe die Gruppe gemeinsam oder bearbeite ein Bauteil einzeln. Gruppen bleiben beim Speichern erhalten."
             ]
           ]
         }

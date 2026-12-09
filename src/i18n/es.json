@@ -931,6 +931,10 @@
             [
               "Piezas mecánicas de Kinetic",
               "Construye con anillos huecos, guías de distintas formas, plataformas de un solo sentido y topes con muelle. Cada pieza nueva tiene una misión de práctica."
+            ],
+            [
+              "Grupos guardados en Kinetic",
+              "Haz clic derecho sobre las piezas seleccionadas para agruparlas o desagruparlas. Mueve el grupo entero o edita una pieza por separado. Los grupos se guardan con el taller."
             ]
           ]
         }

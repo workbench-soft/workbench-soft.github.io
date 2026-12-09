@@ -872,6 +872,10 @@
             [
               "Mekaniske deler i Kinetic",
               "Bygg med hule ringer, formede skinner, enveisplattformer og fjærbuffere. Hver ny del har et øvingsoppdrag."
+            ],
+            [
+              "Lagrede delegrupper i Kinetic",
+              "Høyreklikk på valgte deler for å gruppere dem eller løse opp gruppen. Flytt gruppen samlet eller rediger én del om gangen. Gruppene lagres med verkstedet."
             ]
           ]
         }

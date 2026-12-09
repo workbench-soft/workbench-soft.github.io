@@ -40,13 +40,18 @@ export async function savedGroupsSmoke(browser: Browser, origin: string) {
     await resetGroupView(page);
     await page.mouse.click(point.x, point.y);
     await expectGroup(page, [motor, gear]);
+    await page.mouse.click(point.x, point.y, { button: 'right' });
+    const ungroup = menu.getByRole('menuitem', { name: 'Ungroup' });
+    await ungroup.waitFor({ state: 'visible' });
+    await ungroup.press('Escape');
+    await menu.waitFor({ state: 'hidden' });
     await page.locator('#board').press('ArrowRight');
     await localSaved(page);
     const moved = await localGroupSnapshot(page);
     assert.equal(moved.rev, created.rev + 1);
     assert.deepEqual(
-      moved.design.parts.map(({ x }) => x),
-      [410, 466],
+      moved.design.parts,
+      created.design.parts.map((part) => (group.members.includes(part.id) ? { ...part, x: part.x + 10 } : part)),
     );
 
     await page.reload();
@@ -58,13 +63,15 @@ export async function savedGroupsSmoke(browser: Browser, origin: string) {
     await expectGroup(page, [motor, gear]);
     await page.locator('#saved-group-member').selectOption(gear);
     await expectGroup(page, [gear]);
+    const precision = page.locator('#precise-panel details');
+    if ((await precision.getAttribute('open')) === null) await precision.locator('summary').click();
     await page.locator('#precise-x').fill('480');
     await page.locator('#apply-pose').tap();
     await localSaved(page);
     const individual = await localGroupSnapshot(page);
     assert.deepEqual(
-      individual.design.parts.map(({ x }) => x),
-      [410, 480],
+      individual.design.parts,
+      moved.design.parts.map((part) => (part.id === gear ? { ...part, x: 480 } : part)),
     );
     assert.deepEqual(individual.design.groups, [group]);
 

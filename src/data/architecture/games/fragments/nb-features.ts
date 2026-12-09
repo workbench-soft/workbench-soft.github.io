@@ -28,6 +28,8 @@ const features: Arch['features'] = {
     'Fysikkmotoren begrenser overført dreiemoment per rem ved koblingsakselen. Overbelastning tillater sluring, og frakobling fjerner koblingen.',
   'Kinetic mechanical parts':
     'Kollisjonsformene i Planck definerer åpningene, og leddene begrenser bevegelsen til fjærbufferne.',
+  'Kinetic saved part groups':
+    'Tegningen lagrer gruppene sammen med deler og koblinger. Gruppeendringer inngår i historikken i det delte rommet.',
 };
 
 export default features;

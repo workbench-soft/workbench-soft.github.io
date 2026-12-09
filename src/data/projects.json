@@ -1958,6 +1958,10 @@
           {
             "name": "Kinetic mechanical parts",
             "text": "Build with hollow rings, shaped guides, one-way shelves and spring bumpers. Each new part has a practice mission."
+          },
+          {
+            "name": "Kinetic saved part groups",
+            "text": "Right-click selected parts to group or ungroup them. Move the group together or edit one member at a time. Groups stay with the saved workshop."
           }
         ]
       }
