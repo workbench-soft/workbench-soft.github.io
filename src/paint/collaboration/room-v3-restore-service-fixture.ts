@@ -10,6 +10,7 @@ import { membershipAssetResponse } from './room-v3-membership-asset-fixture';
 import { checkpointSocket } from './room-v3-checkpoint-socket-fixture';
 import type { V3SessionOptions } from './room-v3-session-types';
 import type { V3CheckpointReceipt } from './room-v3-checkpoint-draft';
+import { authorizedRestoreFixture, generationRejectionFixture } from './room-v3-rejection-fixture';
 
 export async function v3RestoreServiceFixture(role: Role = 'editor') {
   const { f, actor, retained, current, listing } = await restoreArtwork(role);
@@ -17,6 +18,7 @@ export async function v3RestoreServiceFixture(role: Role = 'editor') {
     epoch = 2,
     revision = 4;
   let lose = false;
+  const rejection = generationRejectionFixture();
   let receipt: V3CheckpointReceipt | undefined;
   const requests: string[] = [],
     uploads: string[] = [];
@@ -28,12 +30,7 @@ export async function v3RestoreServiceFixture(role: Role = 'editor') {
   });
   const fetch: typeof globalThis.fetch = async (input, init) => {
     const path = new URL(String(input)).pathname;
-    const headers = new Headers(init?.headers);
-    if (
-      headers.get('X-Paint-Document-Version') !== '3' ||
-      headers.get('Authorization') !== 'Bearer ' + credential.token
-    )
-      return new Response(null, { status: 403 });
+    if (!authorizedRestoreFixture(init)) return new Response(null, { status: 403 });
     const body = typeof init?.body === 'string' ? JSON.parse(init.body) : init?.body;
     if (path.endsWith('/tickets'))
       return Response.json({ v: 1, ticket: 'c'.repeat(64), expiresAt: Date.now() + 30_000 });
@@ -48,9 +45,12 @@ export async function v3RestoreServiceFixture(role: Role = 'editor') {
       return membershipAssetResponse(source, f.assets, path, init, body, Response.json);
     }
     if (path.endsWith('/generations/1')) return Response.json(retained);
+    if (path.endsWith('/generations/outcome')) return rejection.outcome(body, epoch, revision);
     if (!path.endsWith('/generations')) return new Response(null, { status: 404 });
     if (init?.method === 'GET') return Response.json(listing);
     requests.push(String(init?.body));
+    const rejected = rejection.reject(() => ++revision);
+    if (rejected) return rejected;
     if (receipt) {
       if (requests[0] !== requests.at(-1)) return new Response(null, { status: 409 });
     } else {
@@ -89,6 +89,7 @@ export async function v3RestoreServiceFixture(role: Role = 'editor') {
     listing,
     requests,
     uploads,
+    rejectReplacement: rejection.set,
     loseResponse: () => {
       lose = true;
     },
