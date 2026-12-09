@@ -26,10 +26,9 @@ export async function verifyVersionedSelection(owner, editor) {
   await owner.locator('#smartSelectPoint').click();
   await owner.waitForFunction(() => document.querySelector('#status').textContent.includes('Object selected.'));
   await owner.locator('#stage').focus();
-  await owner.keyboard.down('Alt');
+  assert.equal(await owner.locator('[data-tool="transform"]').getAttribute('aria-pressed'), 'true');
   await drag(owner, { x: 15, y: 25 }, { x: 35, y: 40 });
-  await owner.keyboard.up('Alt');
-  await settled(owner, editor);
+    await settled(owner, editor);
   const moved = await source(owner);
   assert.equal(moved.layers.length, count + 1, 'Smart move creates one independently editable object');
   assert.notDeepEqual(moved, before);

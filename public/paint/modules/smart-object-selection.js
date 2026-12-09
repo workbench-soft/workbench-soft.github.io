@@ -11,9 +11,12 @@ export function selectSmartObject(point, ports) {
   ports.picked(hit.id);
   ports.target({ x: Math.floor(point.x), y: Math.floor(point.y) });
   ports.refreshFrame();
+  const moved = ports.move();
   const message = hit.locked
     ? 'Object layer selected. Unlock it to move.'
-    : 'Existing object selected. Press V or hold Alt and drag.';
+    : moved
+      ? 'Existing object selected. Move active; drag to move it.'
+      : 'Existing object selected. Press V or hold Alt and drag.';
   ports.progress(message);
   ports.say(message);
   return true;

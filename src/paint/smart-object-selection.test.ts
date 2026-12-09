@@ -10,6 +10,7 @@ function fixture() {
     picked: vi.fn(),
     target: vi.fn(),
     refreshFrame: vi.fn(),
+    move: vi.fn(() => true),
     progress: vi.fn(),
     say: vi.fn(),
   };
@@ -25,6 +26,15 @@ describe('Paint smart object selection policy', () => {
     expect(ports.target).toHaveBeenCalledWith({ x: 4, y: 2 });
     expect(ports.say).toHaveBeenCalledWith('Object layer selected. Unlock it to move.');
     expect(ports.source).not.toHaveBeenCalled();
+    expect(ports.move).toHaveBeenCalledOnce();
+  });
+
+  it('activates Move for an unlocked object and announces readiness', () => {
+    const ports = fixture();
+    ports.hit.mockReturnValue({ id: 4, locked: false });
+    expect(selectSmartObject({ x: 4, y: 2 }, ports)).toBe(true);
+    expect(ports.move).toHaveBeenCalledOnce();
+    expect(ports.say).toHaveBeenCalledWith('Existing object selected. Move active; drag to move it.');
   });
 
   it('returns to the base layer when recognition is requested outside an existing object', () => {
@@ -34,6 +44,7 @@ describe('Paint smart object selection policy', () => {
     expect(ports.select).toHaveBeenCalledWith(1);
     expect(ports.clearMask).not.toHaveBeenCalled();
     expect(ports.picked).not.toHaveBeenCalled();
+    expect(ports.move).not.toHaveBeenCalled();
   });
 
   it('retains a selected recognition source and resolves an extracted-object source lazily', () => {
