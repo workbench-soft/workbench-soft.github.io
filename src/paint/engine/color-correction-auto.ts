@@ -1,7 +1,7 @@
 import { correctionKeys, defaultCorrection, validateCorrection } from './color-correction-schema.js';
 import type { CorrectionKey, CorrectionSettings } from './color-correction-schema.js';
 import { measureColorCorrection } from './color-correction-measure.js';
-import { agreedCast } from './color-correction-cast.js';
+import { autoWhiteBalance } from './color-correction-auto-balance.js';
 import { autoLimits } from './color-correction-auto-limits.js';
 import { clamp } from './color-correction-space.js';
 
@@ -55,20 +55,9 @@ export function proposeAutoCorrection(
       }
     }
     if (metrics.neutralCount > Math.max(24, metrics.count * 0.12)) {
-      const difference = metrics.neutralRed - metrics.neutralBlue;
-      const tint = metrics.neutralGreen - (metrics.neutralRed + metrics.neutralBlue) / 2;
-      const { warm, cool, green, magenta } = metrics.castEvidence;
-      if (!locked.has('temperature')) {
-        const agreed = agreedCast(difference, warm, cool, metrics.neutralCount);
-        proposed.values.temperature = Math.round(clamp(-agreed * 130, ...autoLimits.temperature)) || 0;
-      }
-      if (!locked.has('tint')) {
-        const agreed = agreedCast(tint, green, magenta, metrics.neutralCount);
-        proposed.values.tint = Math.round(clamp(-agreed * 110, ...autoLimits.tint)) || 0;
-      }
-      if (Math.abs(proposed.values.temperature) >= 2 || Math.abs(proposed.values.tint) >= 2)
-        reasons.push('white-balance');
-      else proposed.values.temperature = proposed.values.tint = 0;
+      const balance = autoWhiteBalance(metrics, proposed.values, locked);
+      Object.assign(proposed.values, balance);
+      if (balance.temperature || balance.tint) reasons.push('white-balance');
     }
     if (
       !locked.has('vibrance') &&

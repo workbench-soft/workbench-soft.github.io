@@ -53,7 +53,8 @@ describe('Paint P25 Auto worker reply admission', () => {
       (next: typeof result) => (next.proposed.values.exposure = 5),
       (next: typeof result) => (next.proposed.values.exposure = 0.15),
       (next: typeof result) => (next.proposed.values.contrast = 1),
-      (next: typeof result) => (next.proposed.values.temperature = 15),
+      (next: typeof result) => (next.proposed.values.temperature = 46),
+      (next: typeof result) => (next.proposed.values.tint = -41),
       (next: typeof result) => (next.proposed.values.highlights = 1),
       (next: typeof result) => (next.proposed.values.vibrance = 3),
     ]) {

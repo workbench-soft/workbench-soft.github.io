@@ -40,6 +40,17 @@ test functions with Node assertions in place of Vitest, after strict
 TypeScript 5.8.3 compilation. Hosted pinned Vitest/browser checks remain
 separate. A local checkout was unavailable (DNS).
 
+## Calibrated Auto balance (2026-12-09)
+
+The earlier absolute-difference formula could leave the green reference
+unchanged. Relative channel-gain calibration now uses the existing renderer's
+temperature and tint units. The permanent reference test requires at least
+20% reduction in relative chroma for each of the four cast ramps, no newly
+clipped RGB channels and identical alpha. Separate tests cover rare bright
+channels that receive positive gain, bright channels that lose gain, and
+excluded or transparent highlights. The prior measurements above remain
+historical; record current hosted results before claiming verification.
+
 ## Remaining reference acceptance
 
 Extend the corpus with licensed real portraits and landscapes, indoor and

@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Paint: calibrate automatic white balance to relative color gains and protect
+  sampled per-channel highlights instead of relying on weak absolute differences.
+
 - Paint: recover dark foreground shadows when backlighting blocks global Auto
   exposure; verify the actual automatic recipe through Apply and Undo/Redo.
 

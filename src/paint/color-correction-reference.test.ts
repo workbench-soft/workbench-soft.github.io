@@ -19,7 +19,7 @@ describe('Paint P25 synthetic rendered reference scenes', () => {
     }
   });
 
-  it('does not amplify the relative chroma of cast-dominated neutral ramps', () => {
+  it('reduces coherent warm, cool, green and magenta casts by at least 20% without clipping', () => {
     for (const cast of [
       [7, 0, -7],
       [-7, 0, 7],
@@ -29,7 +29,14 @@ describe('Paint P25 synthetic rendered reference scenes', () => {
       const source = ramp(78, 158, cast);
       const { proposed, pixels } = renderAuto(source);
       expect(proposed.values.vibrance).toBe(0);
-      expect(relativeChroma(pixels)).toBeLessThanOrEqual(relativeChroma(source));
+      expect(relativeChroma(pixels)).toBeLessThan(relativeChroma(source) * 0.8);
+      for (let i = 0; i < pixels.length; i += 4) {
+        for (let c = 0; c < 3; c++) {
+          expect(pixels[i + c]).toBeGreaterThan(0);
+          expect(pixels[i + c]).toBeLessThan(255);
+        }
+        expect(pixels[i + 3]).toBe(source[i + 3]);
+      }
     }
   });
 

@@ -8,8 +8,8 @@ export const autoLimits = {
   shadows: [0, 12],
   whites: [0, 0],
   blacks: [0, 0],
-  temperature: [-14, 14],
-  tint: [-12, 12],
+  temperature: [-45, 45],
+  tint: [-40, 40],
   saturation: [0, 0],
   vibrance: [0, 5],
 } as const satisfies Record<CorrectionKey, readonly [number, number]>;
