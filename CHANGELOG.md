@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Paint: recover dark foreground shadows when backlighting blocks global Auto
+  exposure; verify the actual automatic recipe through Apply and Undo/Redo.
+
 - Paint: remove the redundant correction enable checkbox, make Auto results
   visible and return to the corrected preview after analysis, including when
   Auto starts at zero strength or from Before.

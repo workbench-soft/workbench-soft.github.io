@@ -17,6 +17,9 @@ shows exact signed before/after differences independently of later manual
 changes. Auto is above the preview and manual tools, opens its result summary,
 and returns the comparison to After on completion. Explicit Auto at strength
 zero restores 100% strength and reports that change; nonzero strength is preserved.
+Auto can recover dark foreground shadows when a bright background prevents
+positive global exposure; it uses the existing bounded shadow control and
+preserves highlight detail and deliberate low-key scenes.
 The draft is always active without an Enable correction checkbox. Previously
 disabled records are previewed enabled but remain unchanged until Apply;
 Before, strength zero, Remove and Cancel remain available. Auto analysis runs in a disposable worker, with explicit cancel and

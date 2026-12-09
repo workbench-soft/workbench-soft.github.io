@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { verifyAutoProposal, verifyAutoInteractions } from './paint-browser-correction-auto.mjs';
+import { verifyBacklitAuto } from './paint-browser-correction-auto-proposal.mjs';
 
 export async function verifyColorCorrection(browser, url, axe) {
   await verifyAutoInteractions(browser, url, axe);
@@ -90,6 +91,7 @@ export async function verifyColorCorrection(browser, url, axe) {
     await page.keyboard.press('Escape');
     await dialog.waitFor({ state: 'hidden' });
     assert.deepEqual(await pixel(), corrected);
+    await verifyBacklitAuto(page, dialog, open);
     console.log('Local color correction: Auto, manual, accessibility, history and project roundtrip passed');
   } finally {
     await page.close();
