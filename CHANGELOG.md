@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **CI on a stock Windows runner** the shared setup action now run their
+  PowerShell scripts with `-ExecutionPolicy RemoteSigned`, so jobs pass on a
+  runner PC that keeps the Windows default policy.
 - Paint: calibrate automatic white balance to relative color gains and protect
   sampled per-channel highlights instead of relying on weak absolute differences.
 
