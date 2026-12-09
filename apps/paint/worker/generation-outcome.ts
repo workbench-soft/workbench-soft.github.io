@@ -30,7 +30,6 @@ export async function generationOutcome(room: PaintRoom, member: MemberRecord, i
   }
   const epoch = record.epoch!;
   const revision = record.revision;
-  if (!provesStaleGeneration(record, expectedEpoch, expectedRevision, key))
-    fail(409, 'generation-outcome-unknown');
+  if (!provesStaleGeneration(record, expectedEpoch, expectedRevision, key)) fail(409, 'generation-outcome-unknown');
   return { v: 1, type: 'generation-rejected', id, expectedEpoch, expectedRevision, epoch, revision };
 }
