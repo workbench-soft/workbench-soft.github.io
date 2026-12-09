@@ -50,6 +50,6 @@ export function visibleSceneRegion(s: EditorState): Rectangle {
 export function visibleSceneCentre(s: EditorState, area = visibleSceneRegion(s)) {
   const x = ((area.left + area.right) / 2 - s.ox) / s.scale - 480;
   const y = ((area.top + area.bottom) / 2 - s.oy) / s.scale - 310;
-  const point = s.orbit ? unproject(x, y, s.yaw, s.pitch) : { x, y };
+  const point = s.orbit ? unproject(x, y, s.yaw, s.pitch, s.roll) : { x, y };
   return { x: point.x + 480, y: point.y + 310 };
 }

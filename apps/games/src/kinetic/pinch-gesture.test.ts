@@ -3,9 +3,9 @@ import { pinchView, TouchGesture } from './pinch-gesture.ts';
 
 describe('two-finger camera gestures', () => {
   const view = { scale: 0.5, ox: 20, oy: -10 };
-  const pair = { centre: { x: 100, y: 80 }, distance: 100 };
+  const pair = { centre: { x: 100, y: 80 }, distance: 100, angle: 0 };
   it('keeps the original world point under the moving midpoint', () => {
-    const next = pinchView(pair, { centre: { x: 140, y: 120 }, distance: 200 }, view);
+    const next = pinchView(pair, { centre: { x: 140, y: 120 }, distance: 200, angle: 0 }, view);
     expect(next.scale).toBe(1);
     expect((140 - next.ox) / next.scale).toBe((100 - view.ox) / view.scale);
     expect((120 - next.oy) / next.scale).toBe((80 - view.oy) / view.scale);
@@ -13,7 +13,7 @@ describe('two-finger camera gestures', () => {
   it('clamps zoom and handles initially coincident fingers without a jump', () => {
     expect(pinchView(pair, { ...pair, distance: 100000 }, view).scale).toBe(3);
     expect(pinchView(pair, { ...pair, distance: 0 }, view).scale).toBe(0.15);
-    expect(pinchView({ ...pair, distance: 0 }, { ...pair, distance: 100 }, view)).toEqual(view);
+    expect(pinchView({ ...pair, distance: 0 }, { ...pair, distance: 100, angle: 0 }, view)).toEqual(view);
   });
   it('pinches smoothly from a fitted overview below the manual zoom floor', () => {
     const overview = { ...view, scale: 0.05 };

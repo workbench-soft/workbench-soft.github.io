@@ -12,6 +12,7 @@ import type { RenderQuality } from './scene-quality.ts';
 import { fit, resetView, zoom } from './viewport.ts';
 import { cancelPointers } from './pointer-edit.ts';
 import { fitWorkbench } from './fit-workbench.ts';
+import { compassMount } from './orbit-indicator.ts';
 import { isOrbitStep, stepOrbit } from './orbit-step.ts';
 
 const rendered = new WeakMap<EditorState, string>();
@@ -47,7 +48,10 @@ export function updateToolbar(s: EditorState) {
   const model = toolbarModel(s);
   const key = JSON.stringify(model);
   if (rendered.get(s) === key) return;
-  render(h(WorkbenchTools, { model, onAction: (action) => viewAction(s, action) }), el('view-tools'));
+  render(
+    h(WorkbenchTools, { model, onAction: (action) => viewAction(s, action), onCompass: compassMount(s) }),
+    el('view-tools'),
+  );
   render(
     h(LinkTool, {
       active: model.link,

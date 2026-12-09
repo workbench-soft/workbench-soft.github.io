@@ -3,7 +3,7 @@ import { projectPoint } from './viewport-fit.ts';
 import { unproject } from './camera.ts';
 
 export const ROTATION_TARGET_RADIUS = 22;
-type View = Pick<EditorState, 'width' | 'height' | 'scale' | 'ox' | 'oy' | 'orbit' | 'yaw' | 'pitch'>;
+type View = Pick<EditorState, 'width' | 'height' | 'scale' | 'ox' | 'oy' | 'orbit' | 'yaw' | 'pitch' | 'roll'>;
 
 // Keep the complete 44px idle target inside the canvas, then recover its true world-space vector.
 export function rotationAnchor(view: View, centre: { x: number; y: number }, radius: number) {
@@ -16,7 +16,7 @@ export function rotationAnchor(view: View, centre: { x: number; y: number }, rad
     y = pivot.y * view.scale + view.oy < view.height / 2 ? view.height - inset : inset;
   let point = { x: (x - view.ox) / view.scale, y: (y - view.oy) / view.scale };
   if (view.orbit) {
-    const flat = unproject(point.x - 480, point.y - 310, view.yaw, view.pitch);
+    const flat = unproject(point.x - 480, point.y - 310, view.yaw, view.pitch, view.roll);
     point = { x: flat.x + 480, y: flat.y + 310 };
   }
   return {

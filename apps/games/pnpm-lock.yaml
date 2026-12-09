@@ -35,6 +35,12 @@ importers:
       '@workbench-soft/drawing-core':
         specifier: file:vendor/workbench-soft-drawing-core-0.2.0.tgz
         version: file:vendor/workbench-soft-drawing-core-0.2.0.tgz
+      '@workbench-soft/orientation-control':
+        specifier: file:vendor/workbench-soft-orientation-control-0.1.0.tgz
+        version: file:vendor/workbench-soft-orientation-control-0.1.0.tgz
+      '@workbench-soft/view-rotation':
+        specifier: file:vendor/workbench-soft-view-rotation-0.1.0.tgz
+        version: file:vendor/workbench-soft-view-rotation-0.1.0.tgz
       '@workbench-soft/word-pool':
         specifier: file:vendor/workbench-soft-word-pool-0.1.1.tgz
         version: file:vendor/workbench-soft-word-pool-0.1.1.tgz
@@ -1767,6 +1773,25 @@ packages:
   '@workbench-soft/drawing-core@file:vendor/workbench-soft-drawing-core-0.2.0.tgz':
     resolution: {integrity: sha512-cf+sn55T8kIXqUnWtGhDKP+Am8atU56VI0eWoqNyeBtwn+CyLfIOnDCu5ekv7KhZTCUSBq3sQY5BiN+8z2ZVMQ==, tarball: file:vendor/workbench-soft-drawing-core-0.2.0.tgz}
     version: 0.2.0
+
+  '@workbench-soft/orientation-control@file:vendor/workbench-soft-orientation-control-0.1.0.tgz':
+    resolution: {integrity: sha512-kVogv+uNqNqann34d+Uao3mdZVM3GWlkQuHyhZ3C0ae/Er0TG2IwUFQVVodNG9RsNTEyvBw28jX/IZsGssezbQ==, tarball: file:vendor/workbench-soft-orientation-control-0.1.0.tgz}
+    version: 0.1.0
+    peerDependencies:
+      react: '>=19'
+      react-native: '>=0.80'
+      react-native-reanimated: '>=4'
+    peerDependenciesMeta:
+      react:
+        optional: true
+      react-native:
+        optional: true
+      react-native-reanimated:
+        optional: true
+
+  '@workbench-soft/view-rotation@file:vendor/workbench-soft-view-rotation-0.1.0.tgz':
+    resolution: {integrity: sha512-rkl6mRO2PfPsm9tS0WBHB+xFQZ0msitp3NkaPO2gxW1EreQjbAwjD3D4FT+5asLeyZpallnTLzTfyUAIWaW4FQ==, tarball: file:vendor/workbench-soft-view-rotation-0.1.0.tgz}
+    version: 0.1.0
 
   '@workbench-soft/word-pool@file:vendor/workbench-soft-word-pool-0.1.1.tgz':
     resolution: {integrity: sha512-lV3t9ZNikAbXiGljjtL3s39SAZewQtkYk6gwvsbcLqIAFSliJE+Y+HShj5mnOaYXONNkFi2AKhn+QjNNFzkc0Q==, tarball: file:vendor/workbench-soft-word-pool-0.1.1.tgz}
@@ -4955,6 +4980,10 @@ snapshots:
       - supports-color
 
   '@workbench-soft/drawing-core@file:vendor/workbench-soft-drawing-core-0.2.0.tgz': {}
+
+  '@workbench-soft/orientation-control@file:vendor/workbench-soft-orientation-control-0.1.0.tgz': {}
+
+  '@workbench-soft/view-rotation@file:vendor/workbench-soft-view-rotation-0.1.0.tgz': {}
 
   '@workbench-soft/word-pool@file:vendor/workbench-soft-word-pool-0.1.1.tgz': {}
 

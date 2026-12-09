@@ -2,7 +2,7 @@ import type { EditorState } from './state.ts';
 
 export type PartRenderContext = Pick<
   EditorState,
-  'g' | 'orbit' | 'yaw' | 'pitch' | 'scale' | 'selected' | 'selectedIds' | 'firstLink'
+  'g' | 'orbit' | 'yaw' | 'pitch' | 'roll' | 'scale' | 'selected' | 'selectedIds' | 'firstLink'
 >;
 export type ConnectionRenderContext = Pick<
   EditorState,

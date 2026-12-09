@@ -2,7 +2,8 @@ import { PARTS, WORLD, type Part } from '../shared/machine.ts';
 import { projection } from './camera.ts';
 
 export type Bounds = { left: number; top: number; right: number; bottom: number };
-export type Orbit = { yaw: number; pitch: number };
+import type { Orbit } from './orientation.ts';
+export type { Orbit } from './orientation.ts';
 type Point = { x: number; y: number };
 type Camera = { width: number; height: number; scale: number; ox: number; oy: number };
 // Allow a positive scale even when the full world has only a pixel of room.
@@ -16,10 +17,10 @@ export function manualZoomScale(current: number, factor: number) {
 
 export function projectPoint(point: Point, orbit?: Orbit, depth = 0): Point {
   if (!orbit) return point;
-  const m = projection(orbit.yaw, orbit.pitch);
+  const m = projection(orbit.yaw, orbit.pitch, orbit.roll);
   const x = point.x - 480;
   const y = point.y - 310;
-  return { x: 480 + m.a * x + m.zx * depth, y: 310 + m.b * x + m.d * y + m.zy * depth };
+  return { x: 480 + m.a * x + m.c * y + m.zx * depth, y: 310 + m.b * x + m.d * y + m.zy * depth };
 }
 
 export function sceneBounds(parts: readonly Part[], goals: readonly Point[] = [], orbit?: Orbit): Bounds {

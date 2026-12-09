@@ -1,5 +1,7 @@
 ## Kinetic saved part groups
 
+Kinetic’s 3D compass toggles orbit and shows the current orientation. Drag to rotate, twist two fingers to roll, or choose a rotation direction in the View menu.
+
 Right-click selected parts to group or ungroup them. Use **Saved groups** to
 select an assembly, and **Edit one member** to transform a part within it.
 Group membership survives reopening local projects and shared rooms.

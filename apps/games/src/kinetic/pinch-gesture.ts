@@ -1,23 +1,38 @@
 import { manualZoomScale } from './viewport-fit.ts';
 
 export type PointerPoint = { x: number; y: number };
-export type CameraView = { scale: number; ox: number; oy: number };
-type Pair = { centre: PointerPoint; distance: number };
+export type CameraView = { scale: number; ox: number; oy: number; orbit?: boolean; roll?: number };
+type Pair = { centre: PointerPoint; distance: number; angle: number };
 
 export function pointerPair(points: Iterable<PointerPoint>): Pair | undefined {
   const [a, b] = points;
   if (!a || !b) return;
-  return { centre: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, distance: Math.hypot(a.x - b.x, a.y - b.y) };
+  const x = b.x - a.x;
+  const y = b.y - a.y;
+  return { centre: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, distance: Math.hypot(x, y), angle: Math.atan2(y, x) };
 }
 
 export function pinchView(start: Pair, next: Pair, view: CameraView): CameraView {
   const ratio = start.distance >= 8 ? next.distance / start.distance : 1;
   const scale = manualZoomScale(view.scale, ratio);
+  const delta = view.orbit && start.distance >= 8 && next.distance >= 8 ? next.angle - start.angle : 0;
+  const roll = (view.roll ?? 0) - delta;
+  const pivotX = delta ? 480 : 0;
+  const pivotY = delta ? 310 : 0;
+  const x = ((start.centre.x - view.ox) / view.scale - pivotX) * scale;
+  const y = ((start.centre.y - view.oy) / view.scale - pivotY) * scale;
+  const dx = Math.cos(delta) * x - Math.sin(delta) * y;
+  const dy = Math.sin(delta) * x + Math.cos(delta) * y;
   return {
     scale,
-    ox: next.centre.x - ((start.centre.x - view.ox) / view.scale) * scale,
-    oy: next.centre.y - ((start.centre.y - view.oy) / view.scale) * scale,
+    ox: next.centre.x - dx - pivotX * scale,
+    oy: next.centre.y - dy - pivotY * scale,
+    ...(view.orbit ? { roll: Math.atan2(Math.sin(roll), Math.cos(roll)) } : {}),
   };
+}
+
+function cameraSnapshot({ scale, ox, oy, orbit, roll }: CameraView): CameraView {
+  return { scale, ox, oy, orbit, roll };
 }
 
 // A consumed gesture stays consumed until every finger is lifted. The last
@@ -35,7 +50,7 @@ export class TouchGesture {
     if (pair) {
       this.consumed = true;
       this.tap = undefined;
-      this.anchor = { pair, view: { scale: view.scale, ox: view.ox, oy: view.oy } };
+      this.anchor = { pair, view: cameraSnapshot(view) };
     }
     return true;
   }
@@ -51,7 +66,7 @@ export class TouchGesture {
   end(id: number, view?: CameraView) {
     this.points.delete(id);
     const pair = pointerPair(this.points.values());
-    this.anchor = pair && view ? { pair, view: { scale: view.scale, ox: view.ox, oy: view.oy } } : undefined;
+    this.anchor = pair && view ? { pair, view: cameraSnapshot(view) } : undefined;
     if (!this.points.size) this.clear();
   }
 
