@@ -63,7 +63,7 @@ export async function openCorrectionAnalysisFixture(browser, url, axe, fallback 
     await page.locator('#colorCorrection').click();
     const dialog = page.getByRole('dialog', { name: 'Color correction' });
     await dialog.waitFor();
-    await page.addScriptTag({ path: axe });
+    if (axe) await page.addScriptTag({ path: axe });
     return {
       page,
       dialog,
