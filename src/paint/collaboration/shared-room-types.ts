@@ -56,7 +56,7 @@ export type SharedRecovery = Readonly<{
   reason?: 'access' | 'network' | 'storage' | 'commit' | 'generation';
   epoch?: number;
   latestEpoch?: number;
-  generationDraft?: Readonly<{ reason: 'resize' | 'checkpoint' | 'restore'; retryable: boolean }>;
+  generationDraft?: Readonly<{ reason: 'resize' | 'checkpoint' | 'restore'; retryable: boolean; discardable?: boolean }>;
 }>;
 export type ShareCreationInput = Readonly<{
   previewId: string;
