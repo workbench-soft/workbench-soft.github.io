@@ -68,3 +68,21 @@ independently authored professional edits; record visual review, hue and
 skin-tone fidelity, clipping and supported color management. These synthetic
 ramps and patches are not evidence of portrait-quality correction, physical
 device latency or a completed P25.
+
+## Manual tagged profile roundtrip
+
+The browser suite opens a procedural 4×2 RGBA PNG with a Little CMS 2.19
+ICC profile. The profile uses D65 white, Display P3 primaries and a 2.2
+gamma. A control PNG uses the same bytes without a profile. The opaque
+reference row comes from Little CMS relative-colorimetric conversion to
+sRGB. The browser must agree within one RGB byte per channel, including
+an out-of-gamut red patch that clips. Alpha must match exactly for every
+pixel, including two half-transparent pixels and one transparent pixel.
+
+Chromium 134.0.6998.35 reproduced all 32 RGBA bytes from the manual +0.5 EV
+preview after Apply, Redo, project reopen and exported PNG decode. Undo
+restored the source, and the saved layer raster stayed byte-identical.
+Firefox 135 with tagged-image color management enabled matched the ICC
+reference. Reopening a Firefox-encoded project shifted four translucent
+RGB bytes by 2. Alpha and opaque channels stayed exact. This leaves
+Firefox's translucent PNG roundtrip and input-profile retention open.
