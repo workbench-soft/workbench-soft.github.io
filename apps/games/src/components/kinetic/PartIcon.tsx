@@ -11,7 +11,8 @@ export function PartIcon({ kind }: { kind: Kind }) {
   if (isBasicIcon(kind)) return <BasicPartIcon kind={kind} />;
   const p = PARTS[kind];
   const label = circuitLabel(p.signal, p.countTarget),
-    hoist = kind === 'liftingBlock' || p.hoistRatio;
+    hoist = kind === 'liftingBlock' || p.hoistRatio,
+    coil = p.spring || p.compliant || p.catapult;
   const width = Math.min(76, p.w / 2);
   const height = Math.min(48, p.h / 2);
   return (
@@ -37,9 +38,7 @@ export function PartIcon({ kind }: { kind: Kind }) {
           fill="none"
         />
       ) : null}
-      {p.spring || p.compliant || p.catapult ? (
-        <path d="M30 32l7-8 7 16 7-16 7 16 7-8h5" stroke="#182b40" fill="none" />
-      ) : null}
+      {coil ? <path d="M30 32l7-8 7 16 7-16 7 16 7-8h5" stroke="#182b40" fill="none" /> : null}
       {p.winch ? <circle cx="50" cy="32" r="10" stroke="#182b40" strokeWidth="3" fill="none" /> : null}
       {p.winch?.payout ? <circle cx="50" cy="32" r="4" stroke="#182b40" strokeWidth="2" fill="none" /> : null}
       {hoist ? <path d="M26 32h48M26 32v20M74 32v20" stroke="#182b40" fill="none" /> : null}
