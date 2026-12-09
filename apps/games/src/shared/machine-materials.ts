@@ -3,8 +3,9 @@ import type { FixtureBox } from './machine-compound-geometry.ts';
 import type { StatefulSignal } from './machine-stateful-kinds.ts';
 import type { BuoyancyProfile } from './machine-balloon-profile.ts';
 import type { PneumaticProfile } from './machine-pneumatic-profile.ts';
+import type { W03Fields } from './machine-w03-fields.ts';
 
-export type PartSpec = {
+export type PartSpec = W03Fields & {
   toy?: ToyProfile;
   w: number;
   h: number;
@@ -28,7 +29,6 @@ export type PartSpec = {
   pneumatic?: PneumaticProfile;
   pivot?: boolean;
   releaseLatch?: boolean;
-  catapult?: { torque: number; speed: number };
   pivotOffset?: number;
   pivotLimit?: number;
   pivotTravel?: { min: number; max: number };
@@ -37,7 +37,6 @@ export type PartSpec = {
   slide?: { travel: number; speed?: number; force?: number };
   winch?: { speed: number; force: number; minimum: number; payout?: number };
   hoistRatio?: number;
-  hoistSlack?: number;
   ropeSlack?: number;
   springPreload?: number;
   spring?: { frequency: number; damping: number };

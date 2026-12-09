@@ -25,6 +25,7 @@ const groups: [Kind[], string][] = [
   [['limitSwitch'], 'end stop touch collision limit trigger'],
   [['setResetLatch'], 'sr latch memory set reset hold'],
   [['oneWayShelf'], 'one-way platform shelf directional pass through drop-through'],
+  [['chainBead', 'heavyChainLink'], 'chain bead link hang swing drape pendulum rope'],
   [['springCatapult', 'longCatapult'], 'catapult launcher spring throw fling release trigger arm'],
   [['releaseLatch'], 'mechanical latch release gate hinge trapdoor lock trigger gravity'],
   [['tickRegister'], 'memory delay feedback previous sample'],

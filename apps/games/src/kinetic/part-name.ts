@@ -3,6 +3,7 @@ import { fill } from './i18n/define.ts';
 import { catapultCopy } from './catapult-copy.ts';
 import { slackHoistCopy } from './slack-hoist-copy.ts';
 import { latchCopy } from './latch-copy.ts';
+import { chainCopy } from './chain-copy.ts';
 
 type NameCopy = (locale?: string) => Partial<Record<Kind, string>>;
 
@@ -13,6 +14,8 @@ const LOCALIZED: Partial<Record<Kind, NameCopy>> = {
   slackRatioLift: slackHoistCopy,
   springCatapult: catapultCopy,
   longCatapult: catapultCopy,
+  chainBead: chainCopy,
+  heavyChainLink: chainCopy,
 };
 
 export function partName(kind: Kind, locale?: string): string {

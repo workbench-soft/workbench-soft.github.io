@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Kinetic Studio adds six electrical, air and magnet missions so each W04 mechanism family has a lesson and a combined challenge.
+- Kinetic Studio adds chain beads: link them into an articulated chain that swings, drapes and strikes, bead by bead.
 - Kinetic Studio adds two spring catapults that hold level until a release signal, then throw cargo back over the pivot.
 
 - Kinetic Studio rooms log anonymous lifecycle events: joins, rejects, runs, timeouts and failed saves, with no room ids or designs.
