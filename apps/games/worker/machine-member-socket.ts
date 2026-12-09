@@ -4,8 +4,12 @@ import type { RoomMembers } from './machine-room-members.ts';
 import { privateRoomRoute } from './machine-private-path.ts';
 import type { MachinePeers } from './machine-peers.ts';
 import { peerAdmission, peerAdmissionResponse } from './machine-peer-admission.ts';
+import { roomEvent } from './kinetic-room-telemetry.ts';
 
-const denied = () => new Response('Membership not authorized', { status: 403 });
+function rejected(peers: MachinePeers, reason: string, response: Response) {
+  roomEvent(peers, 'socket_reject', { reason, status: response.status, sockets: peers.sockets().length });
+  return response;
+}
 
 export async function admitRoomSocket(
   request: Request,
@@ -14,6 +18,7 @@ export async function admitRoomSocket(
   sendState: (ws: WebSocket) => void,
 ): Promise<Response> {
   let member: Participant | undefined;
+  const denied = () => rejected(peers, 'membership', new Response('Membership not authorized', { status: 403 }));
   const token = memberCookie(request);
   if (token !== undefined) {
     if (!membershipOrigin(request)) return denied();
@@ -21,10 +26,13 @@ export async function admitRoomSocket(
     if (!member) return denied();
   }
   if (privateRoomRoute(new URL(request.url).pathname) && !member) return denied();
-  const full = peerAdmissionResponse(peerAdmission(peers.sockets(), member));
-  if (full) return full;
+  const limit = peerAdmission(peers.sockets(), member);
+  const full = peerAdmissionResponse(limit);
+  if (full) return rejected(peers, limit ?? 'full', full);
   const [client, server] = Object.values(new WebSocketPair());
-  peers.accept(server, member, new URL(request.url).searchParams.get('frameAck') === '1');
+  const frameAck = new URL(request.url).searchParams.get('frameAck') === '1';
+  peers.accept(server, member, frameAck);
+  roomEvent(peers, 'socket_join', { member: !!member, frameAck, sockets: peers.sockets().length });
   sendState(server);
   peers.announce();
   return new Response(null, { status: 101, webSocket: client });
