@@ -2001,3 +2001,33 @@ the register line was stale. Remaining coding gaps, each in its own slice:
   out-of-range values clamp with a notice.
 - U04: the signal chain marks the first part that stops the signal.
 - P03/U01: link limit visible; reconnecting distinct from offline.
+
+## 2026-12-10 — W12 additional objectives and community rollout gate
+
+**Status: PARTIAL — code merged; production community disabled.**
+
+- **Objectives (P04/C04)** [#1532](https://github.com/workbench-soft/workbench-soft.github.io/pull/1532)
+  lets an author add up to three deliver or topple objectives on locked
+  starting parts. `machine-custom-goals.ts` drives draft creation, private
+  import, player decoding, remix and server replay. Drafts without extra
+  objectives keep their canonical shape and revision IDs. Forged reordered,
+  moved, duplicated or unsupported objectives are rejected. New labels ship in
+  all nine languages. Local evidence: 72 focused tests in 25 files, oxlint
+  clean. `CustomMissionStock.a11y.test.tsx` failed once in a combined local
+  run and passed on rerun.
+- **Rollout gate (P04/S02)** [#1535](https://github.com/workbench-soft/workbench-soft.github.io/pull/1535)
+  replaces the hard community refusal with a reviewed path: the
+  `COMMUNITY_ACTIVATION_PENDING` marker, a valid moderator secret, live
+  profiles, deletion and private publication, and a passing exact-SHA
+  `kinetic-community-acceptance.yml` run. Disabling is an emergency kill switch.
+  After deploy a read-only anonymous probe checks the live catalog, moderation
+  denial and closed moderator readiness. Local evidence: 38 tests in 12 files.
+  No live production call ran locally.
+- **Owner switch** see "Reviewed community activation" in
+  [the custom missions guide](../../apps/games/docs/kinetic-custom-missions.md).
+
+Remaining W12 work: connection budgets for custom missions, author-shared
+hint or full solution, version lineage between own revisions, remix from a
+community listing, translation of the older English-only custom-mission UI,
+physical-device and manual accessibility checks, and the live community
+activation with its post-deploy evidence. Keep #390 open.
