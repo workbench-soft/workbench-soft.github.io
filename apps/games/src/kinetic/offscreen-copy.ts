@@ -1,45 +1,54 @@
-import { libraryEntryCopy } from './library-entry-copy.ts';
+import { defineCopy, pluralOf } from './i18n/define.ts';
 
-type Forms = Partial<Record<Intl.LDMLPluralRule, string>> & { other: string };
+const outside = (one: string, other: string, few = other, many = other) => ({ one, few, many, other });
 
-const outside: Record<ReturnType<typeof libraryEntryCopy>['lang'], Forms> = {
-  en: { one: '{n} item outside the view', other: '{n} items outside the view' },
-  ru: {
-    one: '{n} объект за пределами вида',
-    few: '{n} объекта за пределами вида',
-    many: '{n} объектов за пределами вида',
-    other: '{n} объекта за пределами вида',
+const catalogue = defineCopy(
+  'offscreen',
+  { limit: 'Build area edge', outside: outside('{n} item outside the view', '{n} items outside the view') },
+  {
+    ru: {
+      limit: 'Граница рабочей области',
+      outside: outside(
+        '{n} объект за пределами вида',
+        '{n} объекта за пределами вида',
+        '{n} объекта за пределами вида',
+        '{n} объектов за пределами вида',
+      ),
+    },
+    de: {
+      limit: 'Rand des Baubereichs',
+      outside: outside('{n} Objekt außerhalb der Ansicht', '{n} Objekte außerhalb der Ansicht'),
+    },
+    fr: {
+      limit: 'Limite de la zone de construction',
+      outside: outside('{n} élément hors de la vue', '{n} éléments hors de la vue'),
+    },
+    es: {
+      limit: 'Límite del área de construcción',
+      outside: outside('{n} elemento fuera de la vista', '{n} elementos fuera de la vista'),
+    },
+    zh: { limit: '搭建区域边界', outside: outside('视图外有 {n} 个对象', '视图外有 {n} 个对象') },
+    ja: {
+      limit: '組み立てエリアの端',
+      outside: outside('表示範囲の外に {n} 個あります', '表示範囲の外に {n} 個あります'),
+    },
+    ko: { limit: '조립 영역 경계', outside: outside('보기 밖에 항목 {n}개', '보기 밖에 항목 {n}개') },
+    nb: {
+      limit: 'Kant av byggeområdet',
+      outside: outside('{n} element utenfor visningen', '{n} elementer utenfor visningen'),
+    },
   },
-  de: { one: '{n} Objekt außerhalb der Ansicht', other: '{n} Objekte außerhalb der Ansicht' },
-  fr: { one: '{n} élément hors de la vue', other: '{n} éléments hors de la vue' },
-  es: { one: '{n} elemento fuera de la vista', other: '{n} elementos fuera de la vista' },
-  zh: { other: '视图外有 {n} 个对象' },
-  ja: { other: '表示範囲の外に {n} 個あります' },
-  ko: { other: '보기 밖에 항목 {n}개' },
-  nb: { one: '{n} element utenfor visningen', other: '{n} elementer utenfor visningen' },
-};
-
-const limit = {
-  en: 'Build area edge',
-  ru: 'Граница рабочей области',
-  de: 'Rand des Baubereichs',
-  fr: 'Limite de la zone de construction',
-  es: 'Límite del área de construcción',
-  zh: '搭建区域边界',
-  ja: '組み立てエリアの端',
-  ko: '조립 영역 경계',
-  nb: 'Kant av byggeområdet',
-} as const;
+);
 
 export function offscreenCopy(locale?: string) {
-  const { lang } = libraryEntryCopy(locale);
-  const plural = new Intl.PluralRules(lang);
+  const copy = catalogue(locale);
   return {
-    lang,
-    limit: limit[lang],
+    lang: copy.lang,
+    limit: copy.limit,
     outside: (n: number) => {
-      const forms = outside[lang];
-      return (forms[plural.select(n)] ?? forms.other).replace('{n}', String(n));
+      const rule = pluralOf(copy.lang, n);
+      const form = rule === 'one' || rule === 'few' || rule === 'many' ? copy.outside[rule] : copy.outside.other;
+      return form.replace('{n}', String(n));
     },
   };
 }
