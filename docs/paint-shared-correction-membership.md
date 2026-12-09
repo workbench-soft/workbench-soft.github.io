@@ -3,8 +3,12 @@
 The room coordinator can route explicitly versioned invitations and saved
 memberships to the [v3 editor](paint-shared-correction-editor.md), while
 retaining the legacy room coordinator. The browser rollout requires
-`PUBLIC_PAINT_ENABLE_V3=true` at build time. The independent Worker
-`PAINT_ENABLE_V3` reservation gate remains off by default.
+`PUBLIC_PAINT_ENABLE_V3=true` at build time to join or reopen V3 rooms.
+New shares still create V2 rooms. Only a build that also sets
+`PUBLIC_PAINT_CREATE_V3_ROOMS=true` opts into V3 creation. Version management
+requires `PUBLIC_PAINT_ENABLE_V3_GENERATIONS=true` separately. See the
+[staging configuration](../apps/paint/README.md#v3-staging). The independent
+Worker `PAINT_ENABLE_V3` reservation gate remains off by default.
 
 Creation stages the artwork, private assets, room credential and initial
 request in IndexedDB before reserving a room. The reserved owner becomes

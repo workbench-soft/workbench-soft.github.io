@@ -1,4 +1,5 @@
 import type { EditorState } from './state.ts';
+import { updateOrbitIndicator } from './orbit-indicator.ts';
 import { projection } from './camera.ts';
 import { advanceCamera } from './camera-motion.ts';
 import { paintBackground } from './background.ts';
@@ -30,6 +31,7 @@ export function draw(s: EditorState, now: number) {
   }
   if (!s.dirty && !s.running) return;
   s.dirty = false;
+  updateOrbitIndicator(s);
   s.g.setTransform(s.board.width / s.width, 0, 0, s.board.height / s.height, 0, 0);
   const accelerated = s.orbit && s.scene !== null;
   if (accelerated) s.g.clearRect(0, 0, s.width, s.height);
@@ -38,7 +40,7 @@ export function draw(s: EditorState, now: number) {
   s.g.translate(s.ox, s.oy);
   s.g.scale(s.scale, s.scale);
   if (s.orbit) {
-    const m = projection(s.yaw, s.pitch);
+    const m = projection(s.yaw, s.pitch, s.roll);
     s.g.translate(480, 310);
     s.g.transform(m.a, m.b, m.c, m.d, 0, 0);
     s.g.translate(-480, -310);
@@ -67,6 +69,7 @@ export function draw(s: EditorState, now: number) {
         oy: s.oy,
         yaw: s.yaw,
         pitch: s.pitch,
+        roll: s.roll,
       });
     } catch {
       s.g.restore();

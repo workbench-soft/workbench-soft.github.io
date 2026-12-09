@@ -3,17 +3,21 @@ export const clampYaw = (yaw: number) => Math.max(-1.15, Math.min(1.15, yaw));
 export const clampPitch = (pitch: number) => Math.max(-1.05, Math.min(1.05, pitch));
 
 // Orthographic orbit around the XY simulation plane. The inverse maps pointer input back to that plane.
-export function projection(yaw: number, pitch: number) {
+export function projection(yaw: number, pitch: number, roll = 0) {
   const a = Math.cos(yaw);
   const b = Math.sin(yaw) * Math.sin(pitch);
   const d = Math.cos(pitch);
-  return { a, b, c: 0, d, zx: Math.sin(yaw), zy: -Math.cos(yaw) * Math.sin(pitch) };
+  const zx = Math.sin(yaw);
+  const zy = -Math.cos(yaw) * Math.sin(pitch);
+  const c = Math.cos(roll);
+  const s = -Math.sin(roll);
+  return { a: a * c - b * s, b: a * s + b * c, c: -d * s, d: d * c, zx: zx * c - zy * s, zy: zx * s + zy * c };
 }
 
-export function unproject(x: number, y: number, yaw: number, pitch: number) {
-  const m = projection(yaw, pitch);
-  const wx = x / m.a;
-  return { x: wx, y: (y - m.b * wx) / m.d };
+export function unproject(x: number, y: number, yaw: number, pitch: number, roll = 0) {
+  const { a, b, c, d } = projection(yaw, pitch, roll);
+  const det = a * d - b * c;
+  return { x: (d * x - c * y) / det, y: (a * y - b * x) / det };
 }
 
 // A short flick glides to rest using the same exponential half-life approach as SkyAltar.

@@ -1,6 +1,7 @@
 import { canEditScene } from './scene-edit-guard.ts';
 import type { EditorState } from './state.ts';
 import { locked } from '../shared/machine-levels.ts';
+import { releaseSpeed } from '@workbench-soft/view-rotation';
 import { releaseVelocity } from './camera.ts';
 import { world, hit } from './viewport.ts';
 import { place } from './actions.ts';
@@ -21,7 +22,12 @@ export function finish(s: EditorState, commit: boolean, reason = 'Move cancelled
   s.velocity = { x: 0, y: 0 };
   if ((s.turning || s.pan) && commit && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     s.inertia = s.pan ? 'pan' : 'orbit';
-    s.velocity = releaseVelocity(s.samples, performance.now());
+    const now = performance.now();
+    if (s.pan) s.velocity = releaseVelocity(s.samples, now);
+    else {
+      const { vx, vy } = releaseSpeed(s.samples, now);
+      s.velocity = { x: vx, y: vy };
+    }
   }
   s.drag = null;
   s.pan = null;

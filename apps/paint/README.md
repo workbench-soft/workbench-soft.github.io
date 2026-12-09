@@ -81,6 +81,19 @@ JSON bodies are bounded and read before entering the room mutation queue, with a
 
 Uninitialized reservations and unreferenced uploads expire after 24 hours. Cleanup removes authorization/index references before deleting objects, and collects orphaned uploads whose R2 write succeeded before a room-record failure. Pinned assets remain for history; automatic cleanup never guesses that an offline undo can no longer reference them. Initialized artwork is not silently expired or compacted into a different project.
 
+## V3 staging
+
+| Purpose                                                 | Client build flags                                 | Isolated Worker bindings                      |
+| ------------------------------------------------------- | -------------------------------------------------- | --------------------------------------------- |
+| Join and reopen invited V3 rooms, retaining V2 creation | `PUBLIC_PAINT_ENABLE_V3=true`                      | Existing V3 room and authenticated membership |
+| Create V3 rooms in a test build                         | Also set `PUBLIC_PAINT_CREATE_V3_ROOMS=true`       | `PAINT_ENABLE_V3=true`                        |
+| Exercise V3 checkpoints, resize and restore             | Also set `PUBLIC_PAINT_ENABLE_V3_GENERATIONS=true` | `PAINT_ENABLE_V3_GENERATIONS=true`            |
+
+The authenticated local browser harness configures its own isolated Worker
+with both bindings. It can join from a V3-compatible editor with V2 creation
+and from a test creator with V3 creation enabled. These settings do not belong
+in the production build until the acceptance and physical-device gates pass.
+
 ## Deployment and operations
 
 `.github/workflows/paint-service.yml` tests, builds and validates the bundle before main deployment. Deployment also requires the separate authenticated-browser job, which builds the real editor and runs independent browser contexts against the persistent local Workers service. Workflow inputs include the consumed client, public Paint, browser helpers and build/toolchain files, so changes to either side exercise this journey. It uses the repository's existing `CLOUDFLARE_ACCOUNT_ID` variable and `CLOUDFLARE_API_TOKEN` secret only in the provisioning/deployment step. Dependency installation receives neither credential. Provisioning is idempotent and verifies that the named R2 bucket has neither public r2.dev access nor an enabled custom domain. A missing permission or disabled R2 fails explicitly; it does not produce a misleading green deployment.

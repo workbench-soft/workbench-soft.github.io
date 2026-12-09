@@ -16,7 +16,7 @@ export function beginTouch(s: EditorState, e: PointerEvent) {
   if (!s.touch.add(e.pointerId, point(s, e), s)) return true;
   s.board.setPointerCapture(e.pointerId);
   if (!s.touch.consumed) return false;
-  finish(s, false, 'Move cancelled for two-finger pan and zoom.');
+  finish(s, false, 'Move cancelled for a two-finger view gesture.');
   s.activePointer = null;
   s.ghost = null;
   return true;

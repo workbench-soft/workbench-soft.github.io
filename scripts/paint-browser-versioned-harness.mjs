@@ -1,6 +1,7 @@
+import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { startService } from '../apps/paint/test/helpers.mjs';
-import { authorizedPage } from './paint-browser-authenticated-ui.mjs';
+import { authorizedPage, shareRoom } from './paint-browser-authenticated-ui.mjs';
 import { installVersionedWorkers } from './paint-browser-versioned-workers.mjs';
 
 export async function versionedHarness(browser, url, enableV3 = false) {
@@ -25,7 +26,12 @@ export async function versionedHarness(browser, url, enableV3 = false) {
   const serviceOrigin = (await service.runtime.ready).origin;
   const contexts = [],
     errors = [];
-  const client = async ({ viewport = { width: 1280, height: 900 }, hasTouch = false, testUpscale = false } = {}) => {
+  const client = async ({
+    viewport = { width: 1280, height: 900 },
+    hasTouch = false,
+    testUpscale = false,
+    joinOnly = false,
+  } = {}) => {
     const context = await browser.newContext({
       viewport,
       hasTouch,
@@ -35,7 +41,7 @@ export async function versionedHarness(browser, url, enableV3 = false) {
     contexts.push(context);
     if (!enableV3 || testUpscale) await installVersionedWorkers(context, url);
     await context.route('https://paint-sync.workbench-soft.com/**', (route) => route.abort());
-    return authorizedPage(context, url, content, serviceOrigin, errors, enableV3);
+    return authorizedPage(context, url, content, serviceOrigin, errors, joinOnly ? 'join-only' : enableV3);
   };
   return {
     service,
@@ -49,4 +55,14 @@ export async function versionedHarness(browser, url, enableV3 = false) {
       await service.close();
     },
   };
+}
+
+export async function verifyV2DefaultInV3Harness(client) {
+  const page = await client({ joinOnly: true });
+  try {
+    await shareRoom(page);
+    assert.equal(await page.evaluate(() => window.paintAuthorized.controls().documentVersion), 2);
+  } finally {
+    await page.context().close();
+  }
 }

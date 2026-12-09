@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { assertProfileAlpha, openPaint, openProfileFixture } from './paint-browser-correction-profile-fixture.mjs';
+import * as fixture from './paint-browser-correction-profile-fixture.mjs';
 
 async function download(page, button) {
   const pending = page.waitForEvent('download');
@@ -17,6 +17,7 @@ function readRaster(canvas) {
 async function exportPng(page) {
   await page.locator('#save').click();
   const result = await download(page, page.locator('#exportConfirm'));
+  assert.equal(result.toString('ascii', 37, 41), 'sRGB', 'transparent output carries its sRGB tag');
   return page.evaluate(
     async (url) => {
       const image = new Image();
@@ -50,23 +51,21 @@ async function waitForPreview(page, original) {
 export async function verifyTaggedProfileCorrection(browser, url) {
   const options = { viewport: { width: 1280, height: 900 }, acceptDownloads: true, locale: 'en-US' };
   const page = await browser.newPage(options);
-  const image = page.locator('#image');
-  const pixels = () => readRaster(image);
+  const pixels = () => readRaster(page.locator('#image'));
   const save = () => download(page, page.locator('#projectSave'));
   try {
-    await openPaint(page, url);
-    await openProfileFixture(page, false, pixels);
+    await fixture.openPaint(page, url);
+    await fixture.openProfileFixture(page, false, pixels);
     await page.reload();
     await page.waitForFunction(() => document.querySelector('#layerList .layer-row'));
-    const original = await openProfileFixture(page, true, pixels);
-    const before = JSON.parse(await save());
+    const original = await fixture.openProfileFixture(page, true, pixels);
     await page.locator('#colorCorrection').click();
     const dialog = page.getByRole('dialog', { name: 'Color correction', exact: true });
     const exposure = dialog.getByRole('spinbutton', { name: 'Exposure (EV) — Value', exact: true });
     await exposure.fill('0.5');
     await exposure.blur();
     const preview = await waitForPreview(page, original);
-    assertProfileAlpha(preview);
+    fixture.assertProfileAlpha(preview);
     await dialog.getByRole('button', { name: 'Apply', exact: true }).click();
     await dialog.waitFor({ state: 'hidden' });
     assert.deepEqual(await pixels(), preview, 'all preview pixels match the applied composite');
@@ -75,12 +74,13 @@ export async function verifyTaggedProfileCorrection(browser, url) {
     await page.locator('#redo').click();
     assert.deepEqual(await pixels(), preview);
     const project = await save();
-    const [layer] = JSON.parse(project).layers;
-    assert.equal(layer.png, before.layers[0].png, 'Apply preserved the working source');
-    assert.equal(layer.colorCorrection.recipe.values.exposure, 0.5);
+    fixture.assertRetainedProfile(JSON.parse(project).layers[0]);
+    await fixture.reloadRecoveredProfile(page);
+    assert.deepEqual(await pixels(), preview, 'local autosave recovered the exact corrected pixels');
+    fixture.assertRetainedProfile(JSON.parse(await save()).layers[0]);
     const reopened = await browser.newPage(options);
     try {
-      await openPaint(reopened, url);
+      await fixture.openPaint(reopened, url);
       await reopened.locator('#projectFile').setInputFiles({
         name: 'icc-correction.paint.json',
         mimeType: 'application/json',
@@ -88,6 +88,7 @@ export async function verifyTaggedProfileCorrection(browser, url) {
       });
       await reopened.waitForFunction(() => document.querySelector('#status').textContent === 'Layered project opened.');
       assert.deepEqual(await readRaster(reopened.locator('#image')), preview);
+      fixture.assertRetainedProfile(JSON.parse(await download(reopened, reopened.locator('#projectSave'))).layers[0]);
       assert.deepEqual(await exportPng(reopened), preview, 'all exported PNG pixels match the preview');
     } finally {
       await reopened.close();

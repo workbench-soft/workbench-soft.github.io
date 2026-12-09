@@ -1,0 +1,32 @@
+.tools > #orbit {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-inline-size: 44px;
+  padding: 0;
+  --compass-north: #a9f3ba;
+}
+
+.orbit-dial,
+.orbit-globe {
+  display: block;
+  inline-size: 38px;
+  block-size: 38px;
+  pointer-events: none;
+}
+
+.orbit-globe {
+  position: absolute;
+  z-index: 1;
+  top: calc(100% + 8px);
+}
+
+.orbit-globe[hidden] {
+  display: none;
+}
+
+.orbit-dial svg,
+.orbit-globe svg {
+  display: block;
+  inline-size: 100%;
+}

@@ -1,10 +1,16 @@
 import type { ToolbarModel, ViewAction } from '../../kinetic/toolbar-model.ts';
 import { viewControlsCopy } from '../../kinetic/view-controls-copy.ts';
+import { OrbitControl, type Compass } from './OrbitControl.tsx';
 import { ViewOptions } from './ViewOptions.tsx';
 
-type Props = { model: ToolbarModel; onAction: (action: ViewAction) => void; locale?: string };
+type Props = {
+  model: ToolbarModel;
+  onAction: (action: ViewAction) => void;
+  locale?: string;
+  onCompass?: (value: Compass | undefined) => void;
+};
 
-export function WorkbenchTools({ model, onAction, locale }: Props) {
+export function WorkbenchTools({ model, onAction, locale, onCompass }: Props) {
   const copy = viewControlsCopy(locale);
   return (
     <>
@@ -28,16 +34,7 @@ export function WorkbenchTools({ model, onAction, locale }: Props) {
       >
         ✥
       </button>
-      <button
-        id="orbit"
-        lang={copy.lang}
-        aria-pressed={model.orbit}
-        aria-label={copy.orbit}
-        title={copy.orbitTitle}
-        onClick={() => onAction('orbit')}
-      >
-        3D
-      </button>
+      <OrbitControl active={model.orbit} copy={copy} onToggle={() => onAction('orbit')} onCompass={onCompass} />
       <button id="zoom-out" lang={copy.lang} aria-label={copy.zoomOut} onClick={() => onAction('zoom-out')}>
         −
       </button>

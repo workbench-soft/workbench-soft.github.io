@@ -2,7 +2,7 @@ import type { PartRenderContext } from './render-context.ts';
 import { PARTS, type Part } from '../shared/machine.ts';
 import { partOutline, partSurfaceMarks } from './part-outline.ts';
 import { paintToy } from './toy-detail.ts';
-import { projection } from './camera.ts';
+import { projection, unproject } from './camera.ts';
 import { mechanismDetail } from './mechanism-detail.ts';
 import { isSelected } from './selection-state.ts';
 
@@ -14,9 +14,8 @@ export function shape(s: PartRenderContext, p: Part, alpha = 1) {
   s.g.globalAlpha = alpha;
   if (s.orbit) {
     // Extruded sides follow the camera's projected depth axis.
-    const m = projection(s.yaw, s.pitch);
-    const dx = (m.zx / m.a) * 13;
-    const dy = ((m.zy - (m.b * m.zx) / m.a) / m.d) * 13;
+    const m = projection(s.yaw, s.pitch, s.roll);
+    const { x: dx, y: dy } = unproject(m.zx * 13, m.zy * 13, s.yaw, s.pitch, s.roll);
     const c = Math.cos(p.a);
     const sine = Math.sin(p.a);
     for (let i = 4; i > 0; i--) {
