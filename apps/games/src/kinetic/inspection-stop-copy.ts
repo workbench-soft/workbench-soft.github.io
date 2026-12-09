@@ -1,6 +1,5 @@
 import { defineCopy } from './i18n/define.ts';
 
-/** The label on the part where an inspected signal stops. */
 export const stopCopy = defineCopy(
   'inspection-stop',
   { label: 'The signal stops here' },

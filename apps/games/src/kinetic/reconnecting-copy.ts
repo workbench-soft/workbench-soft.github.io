@@ -1,6 +1,6 @@
 import { defineCopy } from './i18n/define.ts';
 
-const reconnectingCopy = defineCopy(
+const copy = defineCopy(
   'reconnecting',
   { label: 'RECONNECTING…' },
   {
@@ -16,9 +16,7 @@ const reconnectingCopy = defineCopy(
 );
 
 // Reconnecting differs from offline: the room retries by itself and no action is needed.
-export function reconnectingLabel(locale?: string) {
-  return reconnectingCopy(locale).label;
-}
+export const reconnectingLabel = (locale?: string) => copy(locale).label;
 
 export function isReconnecting(s: { connected: boolean; membershipDenied?: boolean; retry: number }) {
   return !s.connected && !s.membershipDenied && s.retry > 0 && globalThis.navigator?.onLine !== false;

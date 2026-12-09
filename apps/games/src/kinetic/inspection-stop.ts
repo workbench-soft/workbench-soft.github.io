@@ -1,7 +1,5 @@
 import type { InspectionNode } from './inspection-chain.ts';
 
-export { stopCopy } from './inspection-stop-copy.ts';
-
 // The signal stops at the farthest LOW part whose own inputs in the chain are not LOW.
 export function markStop(nodes: InspectionNode[]): InspectionNode[] {
   if (!nodes.length || nodes[0].on) return nodes;
@@ -10,3 +8,5 @@ export function markStop(nodes: InspectionNode[]): InspectionNode[] {
   for (const node of nodes) if (!node.on && !lowInputs.has(node.id) && (!stop || node.depth > stop.depth)) stop = node;
   return nodes.map((node) => (node === stop ? { ...node, stop: true } : node));
 }
+
+export { stopCopy } from './inspection-stop-copy.ts';
