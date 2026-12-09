@@ -13,6 +13,13 @@ export function paintSnap(s: EditorState, snap: MechanicalSnap) {
   s.g.moveTo(snap.x, snap.y);
   s.g.lineTo(target.x, target.y);
   s.g.stroke();
+  if (snap.point) {
+    // Endpoint joins mark the exact meeting point, not only the anchor part.
+    s.g.setLineDash([]);
+    s.g.beginPath();
+    s.g.arc(snap.point.x, snap.point.y, 6 / s.scale, 0, Math.PI * 2);
+    s.g.stroke();
+  }
   s.g.translate(target.x, target.y);
   s.g.rotate(target.a);
   const spec = PARTS[target.kind];

@@ -1,0 +1,546 @@
+{
+  "references": {
+    "studioPortfolio": "https://photofixall.com/portfolio/",
+    "studioCredits": "https://photofixall.com/image-credits/",
+    "imageAttribution": {
+      "01-portrait": {
+        "original": "https://commons.wikimedia.org/wiki/File:Woman_(Imagicity_820).jpg",
+        "photographer": "Graham Crumb / Imagicity.com",
+        "referenceEditor": "PhotoFixAll",
+        "license": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "02-estate": {
+        "original": "https://commons.wikimedia.org/wiki/File:Henry_G._Haussauer_House,_Amherst,_New_York_%E2%80%93_20200703.jpg",
+        "photographer": "Andre Carrotflower",
+        "referenceEditor": "PhotoFixAll",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "03-wedding": {
+        "original": "https://commons.wikimedia.org/wiki/File:Wedding_couple_in_sunset.jpg",
+        "photographer": "Beercha",
+        "referenceEditor": "PhotoFixAll",
+        "license": "https://creativecommons.org/licenses/by/2.0/"
+      },
+      "04-holdout-camera": {
+        "original": "https://scikit-image.org/docs/stable/api/skimage.data.html#skimage.data.camera",
+        "photographer": "Lav Varshney",
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "inputTransform": "0.57 linear-light RGB gain"
+      }
+    },
+    "sourceSha256": {
+      "camera.png": "b0793d2adda0fa6ae899c03989482bff9a42d3d5690fc7e3648f2795d730c23a",
+      "photo-retouching-after.webp": "77b479e00951ca4220f7b49e6c63e2c2b0c10cd6d323c5a628608654a77f0fd8",
+      "photo-retouching-before.webp": "a334462a08d41e99f91066d5fea42b27387695c994b70cb5bba400d52794f247",
+      "real-estate-photo-editing-after.webp": "74a2cfd89f5d6c84ae5cf39874401fd20ba47e662d2dbd8d2909199a2f622b04",
+      "real-estate-photo-editing-before.webp": "5c0c9ea5c59f772c8c730b472237f36ee305539b246be601c6d75191206ae9e0",
+      "wedding-photo-editing-after.webp": "f9eddd29cdf6cae9d8967b038b133616b7be505e48297ed42ca98296cfcc632a",
+      "wedding-photo-editing-before.webp": "05083a2138cf556bb58084cc185b88d2316fece1f5c0e4a21a87b45649ef02a2"
+    }
+  },
+  "previousProfessionalBrowserRun": {
+    "revision": "059d28df5ee6e533726eb92d172be468a7d7b420",
+    "browser": "158.0.8127.0",
+    "results": [
+      {
+        "name": "01-portrait",
+        "width": 480,
+        "height": 319,
+        "changed": false,
+        "changes": [],
+        "beforeSha256": "a30b8184116c25e968cda4e7573b7a3e01c735495bc527a81d83dfdc61c00a37",
+        "afterSha256": "a30b8184116c25e968cda4e7573b7a3e01c735495bc527a81d83dfdc61c00a37",
+        "before": {
+          "luma10_50_90": [0.00091, 0.05448, 0.2705],
+          "meanLinearChroma": 0.00002
+        },
+        "after": {
+          "luma10_50_90": [0.00091, 0.05448, 0.2705],
+          "meanLinearChroma": 0.00002
+        },
+        "reference": {
+          "luma10_50_90": [0.00243, 0.07619, 0.38278],
+          "meanLinearChroma": 0.00004
+        },
+        "meanErrorToReference": [16.44154, 16.44154],
+        "neutralReferencePixels": 110054,
+        "relativeChromaErrorAtReferenceNeutrals": [0.0002, 0.0002],
+        "newlyClippedHighChannels": 0,
+        "newlyClippedLowChannels": 0,
+        "sourceBeforeSha256": "a334462a08d41e99f91066d5fea42b27387695c994b70cb5bba400d52794f247",
+        "sourceReferenceSha256": "77b479e00951ca4220f7b49e6c63e2c2b0c10cd6d323c5a628608654a77f0fd8"
+      },
+      {
+        "name": "02-estate",
+        "width": 480,
+        "height": 360,
+        "changed": true,
+        "changes": [["Shadows — Value", "9"]],
+        "beforeSha256": "6c14b3d4d572d6007f74462d5ff8f7d227ec2e97b986310fe832acaa033bac84",
+        "afterSha256": "a97a9104f385ac16a5296c2862f3be2c9a40165ee631a7ab37deebac503758b4",
+        "before": {
+          "luma10_50_90": [0.01261, 0.11102, 0.48226],
+          "meanLinearChroma": 0.1137
+        },
+        "after": {
+          "luma10_50_90": [0.02615, 0.12406, 0.48226],
+          "meanLinearChroma": 0.11367
+        },
+        "reference": {
+          "luma10_50_90": [0.02945, 0.23307, 0.73751],
+          "meanLinearChroma": 0.17338
+        },
+        "meanErrorToReference": [30.70876, 26.95549],
+        "neutralReferencePixels": 3228,
+        "relativeChromaErrorAtReferenceNeutrals": [0.03012, 0.02661],
+        "newlyClippedHighChannels": 0,
+        "newlyClippedLowChannels": 0,
+        "sourceBeforeSha256": "5c0c9ea5c59f772c8c730b472237f36ee305539b246be601c6d75191206ae9e0",
+        "sourceReferenceSha256": "74a2cfd89f5d6c84ae5cf39874401fd20ba47e662d2dbd8d2909199a2f622b04"
+      },
+      {
+        "name": "03-wedding",
+        "width": 480,
+        "height": 320,
+        "changed": true,
+        "changes": [["Exposure (EV) — Value", "-0.2"]],
+        "beforeSha256": "9ce2b1acb9e4109e4df77baef5c147d50f059d7517d71ee882a0ca152d1cc4f8",
+        "afterSha256": "7781bace20e5278b86ac212e6070e86d63cc04757c637f914f21eafd10fa9443",
+        "before": {
+          "luma10_50_90": [0.01052, 0.33972, 0.65184],
+          "meanLinearChroma": 0.20503
+        },
+        "after": {
+          "luma10_50_90": [0.00924, 0.29511, 0.56898],
+          "meanLinearChroma": 0.17855
+        },
+        "reference": {
+          "luma10_50_90": [0.02318, 0.20819, 0.60159],
+          "meanLinearChroma": 0.19924
+        },
+        "meanErrorToReference": [21.02409, 18.10676],
+        "neutralReferencePixels": 5546,
+        "relativeChromaErrorAtReferenceNeutrals": [0.16811, 0.16836],
+        "newlyClippedHighChannels": 0,
+        "newlyClippedLowChannels": 0,
+        "sourceBeforeSha256": "05083a2138cf556bb58084cc185b88d2316fece1f5c0e4a21a87b45649ef02a2",
+        "sourceReferenceSha256": "f9eddd29cdf6cae9d8967b038b133616b7be505e48297ed42ca98296cfcc632a"
+      }
+    ]
+  },
+  "candidateProfessionalBrowserRun": {
+    "sourceRevision": "ca652dbbfea1ef7dd375ac59de2b3dbf973d384f",
+    "browser": "158.0.8127.0",
+    "target": "local compiled React editor",
+    "release": null,
+    "results": [
+      {
+        "name": "01-portrait",
+        "width": 480,
+        "height": 319,
+        "changed": true,
+        "changes": [["Exposure (EV) — Value", "0.3"]],
+        "beforeSha256": "a30b8184116c25e968cda4e7573b7a3e01c735495bc527a81d83dfdc61c00a37",
+        "afterSha256": "0ff215fda91ad095350292d64f3027dbc8e596cd49c484d171fd081b570edc8d",
+        "before": {
+          "luma10_50_90": [0.00091, 0.05448, 0.2705],
+          "meanLinearChroma": 0.00002
+        },
+        "after": {
+          "luma10_50_90": [0.00121, 0.06663, 0.33245],
+          "meanLinearChroma": 0.00003
+        },
+        "reference": {
+          "luma10_50_90": [0.00243, 0.07619, 0.38278],
+          "meanLinearChroma": 0.00004
+        },
+        "meanErrorToReference": [16.44154, 13.0301],
+        "neutralReferencePixels": 110054,
+        "relativeChromaErrorAtReferenceNeutrals": [0.0002, 0.00019],
+        "newlyClippedHighChannels": 0,
+        "newlyClippedLowChannels": 0
+      },
+      {
+        "name": "02-estate",
+        "width": 480,
+        "height": 360,
+        "changed": true,
+        "changes": [["Shadows — Value", "9"]],
+        "beforeSha256": "6c14b3d4d572d6007f74462d5ff8f7d227ec2e97b986310fe832acaa033bac84",
+        "afterSha256": "a97a9104f385ac16a5296c2862f3be2c9a40165ee631a7ab37deebac503758b4",
+        "before": {
+          "luma10_50_90": [0.01261, 0.11102, 0.48226],
+          "meanLinearChroma": 0.1137
+        },
+        "after": {
+          "luma10_50_90": [0.02615, 0.12406, 0.48226],
+          "meanLinearChroma": 0.11367
+        },
+        "reference": {
+          "luma10_50_90": [0.02945, 0.23307, 0.73751],
+          "meanLinearChroma": 0.17338
+        },
+        "meanErrorToReference": [30.70876, 26.95549],
+        "neutralReferencePixels": 3228,
+        "relativeChromaErrorAtReferenceNeutrals": [0.03012, 0.02661],
+        "newlyClippedHighChannels": 0,
+        "newlyClippedLowChannels": 0
+      },
+      {
+        "name": "03-wedding",
+        "width": 480,
+        "height": 320,
+        "changed": true,
+        "changes": [["Exposure (EV) — Value", "-0.2"]],
+        "beforeSha256": "9ce2b1acb9e4109e4df77baef5c147d50f059d7517d71ee882a0ca152d1cc4f8",
+        "afterSha256": "7781bace20e5278b86ac212e6070e86d63cc04757c637f914f21eafd10fa9443",
+        "before": {
+          "luma10_50_90": [0.01052, 0.33972, 0.65184],
+          "meanLinearChroma": 0.20503
+        },
+        "after": {
+          "luma10_50_90": [0.00924, 0.29511, 0.56898],
+          "meanLinearChroma": 0.17855
+        },
+        "reference": {
+          "luma10_50_90": [0.02318, 0.20819, 0.60159],
+          "meanLinearChroma": 0.19924
+        },
+        "meanErrorToReference": [21.02409, 18.10676],
+        "neutralReferencePixels": 5546,
+        "relativeChromaErrorAtReferenceNeutrals": [0.16811, 0.16836],
+        "newlyClippedHighChannels": 0,
+        "newlyClippedLowChannels": 0
+      },
+      {
+        "name": "04-holdout-camera",
+        "width": 480,
+        "height": 480,
+        "changed": true,
+        "changes": [
+          ["Exposure (EV) — Value", "0.1"],
+          ["Shadows — Value", "11"]
+        ],
+        "beforeSha256": "5710f24d4508176e200ef567bbc5618866744b58de89b671f619049e3ce5ce55",
+        "afterSha256": "2b1d8d1e095f8116f9249596f131faa328c269390ae819554f3c7c04a19cccfd",
+        "before": {
+          "luma10_50_90": [0.00478, 0.17789, 0.36131],
+          "meanLinearChroma": 0
+        },
+        "after": {
+          "luma10_50_90": [0.02122, 0.20156, 0.39157],
+          "meanLinearChroma": 0
+        },
+        "reference": {
+          "luma10_50_90": [0.00857, 0.31399, 0.6376],
+          "meanLinearChroma": 0
+        },
+        "meanErrorToReference": [29.79523, 27.44976],
+        "neutralReferencePixels": 174294,
+        "relativeChromaErrorAtReferenceNeutrals": [0, 0],
+        "newlyClippedHighChannels": 0,
+        "newlyClippedLowChannels": 0
+      }
+    ],
+    "engineSourceSha256": "946f3fb470e5596f405194c672bb71d50696cc48e9f2b6c2fca8f7a9e8be0e1f"
+  },
+  "originalCorpusProduction": {
+    "release": "31a1ecc34e20920d682795c5755d059bdde4dcf5",
+    "browser": "158.0.8127.0",
+    "sameRgbaAsCalibratedLocal": true,
+    "source": "https://workbench-soft.com/paint/",
+    "results": [
+      {
+        "name": "01-portrait-daylight",
+        "width": 480,
+        "height": 480,
+        "changed": false,
+        "changes": [],
+        "beforeSha256": "255450514a419e01c594f7ace0d7d0314428c633091206e64405a693971d87b4",
+        "afterSha256": "255450514a419e01c594f7ace0d7d0314428c633091206e64405a693971d87b4",
+        "before": {
+          "luma10_50_90": [0, 0.23113, 0.61392],
+          "meanLinearChroma": 0.18163
+        },
+        "after": {
+          "luma10_50_90": [0, 0.23113, 0.61392],
+          "meanLinearChroma": 0.18163
+        },
+        "reference": {
+          "luma10_50_90": [0, 0.23113, 0.61392],
+          "meanLinearChroma": 0.18163
+        },
+        "meanErrorToReference": [0, 0],
+        "neutralReferencePixels": 22422,
+        "relativeChromaErrorAtReferenceNeutrals": [0, 0],
+        "newlyClippedHighChannels": 0,
+        "newlyClippedLowChannels": 0
+      },
+      {
+        "name": "02-portrait-dim",
+        "width": 384,
+        "height": 480,
+        "changed": true,
+        "changes": [
+          ["Exposure (EV) — Value", "0.3"],
+          ["Temperature — Value", "45"]
+        ],
+        "beforeSha256": "097f08337d44ace835fa3fc17a4f693ca21ac1298f9f0b41394a40de15c66ea4",
+        "afterSha256": "5a0f06e73591b1308e7cae75a39645b55b89979e51fc87f93ede4231a12f6397",
+        "before": {
+          "luma10_50_90": [0.00308, 0.0619, 0.25791],
+          "meanLinearChroma": 0.1559
+        },
+        "after": {
+          "luma10_50_90": [0.00381, 0.0772, 0.32877],
+          "meanLinearChroma": 0.20191
+        },
+        "reference": {
+          "luma10_50_90": [0.00436, 0.08645, 0.35673],
+          "meanLinearChroma": 0.2162
+        },
+        "meanErrorToReference": [12.63834, 4.59308],
+        "neutralReferencePixels": 2682,
+        "relativeChromaErrorAtReferenceNeutrals": [0.00247, 0.02846],
+        "newlyClippedHighChannels": 0,
+        "newlyClippedLowChannels": 0
+      },
+      {
+        "name": "03-landscape-underexposed",
+        "width": 480,
+        "height": 321,
+        "changed": true,
+        "changes": [
+          ["Exposure (EV) — Value", "0.3"],
+          ["Vibrance — Value", "5"]
+        ],
+        "beforeSha256": "292ab0eecd6ff4c594609c749b89e1b68513e72fb22db9df4f819e4425b25617",
+        "afterSha256": "b0eb6c19e50472c1f2f894a1c77eb3a87229de9ec4bb223f5f48ab716ceb55d9",
+        "before": {
+          "luma10_50_90": [0.0003, 0.04213, 0.26701],
+          "meanLinearChroma": 0.05287
+        },
+        "after": {
+          "luma10_50_90": [0.0003, 0.05216, 0.32887],
+          "meanLinearChroma": 0.06671
+        },
+        "reference": {
+          "luma10_50_90": [0.0003, 0.0739, 0.46939],
+          "meanLinearChroma": 0.09278
+        },
+        "meanErrorToReference": [20.42606, 13.53033],
+        "neutralReferencePixels": 8491,
+        "relativeChromaErrorAtReferenceNeutrals": [0.00185, 0.003],
+        "newlyClippedHighChannels": 0,
+        "newlyClippedLowChannels": 0
+      },
+      {
+        "name": "04-warm-interior",
+        "width": 480,
+        "height": 320,
+        "changed": false,
+        "changes": [],
+        "beforeSha256": "64c00e5c2905019cd434b458f51501841eebd27c91dfe6d187f6030696eea8f8",
+        "afterSha256": "64c00e5c2905019cd434b458f51501841eebd27c91dfe6d187f6030696eea8f8",
+        "before": {
+          "luma10_50_90": [0.00819, 0.14723, 0.44966],
+          "meanLinearChroma": 0.34192
+        },
+        "after": {
+          "luma10_50_90": [0.00819, 0.14723, 0.44966],
+          "meanLinearChroma": 0.34192
+        },
+        "reference": {
+          "luma10_50_90": [0.00819, 0.14723, 0.44966],
+          "meanLinearChroma": 0.34192
+        },
+        "meanErrorToReference": [0, 0],
+        "neutralReferencePixels": 7,
+        "relativeChromaErrorAtReferenceNeutrals": [0, 0],
+        "newlyClippedHighChannels": 0,
+        "newlyClippedLowChannels": 0
+      },
+      {
+        "name": "05-mixed-illumination",
+        "width": 480,
+        "height": 480,
+        "changed": false,
+        "changes": [],
+        "beforeSha256": "9f8837f5b1888e69dafecfad91a764efd25fe3401936f20a69a2b265598ff5b9",
+        "afterSha256": "9f8837f5b1888e69dafecfad91a764efd25fe3401936f20a69a2b265598ff5b9",
+        "before": {
+          "luma10_50_90": [0, 0.23533, 0.61112],
+          "meanLinearChroma": 0.19945
+        },
+        "after": {
+          "luma10_50_90": [0, 0.23533, 0.61112],
+          "meanLinearChroma": 0.19945
+        },
+        "reference": {
+          "luma10_50_90": [0, 0.23113, 0.61392],
+          "meanLinearChroma": 0.18163
+        },
+        "meanErrorToReference": [2.85123, 2.85123],
+        "neutralReferencePixels": 22422,
+        "relativeChromaErrorAtReferenceNeutrals": [0.04129, 0.04129],
+        "newlyClippedHighChannels": 0,
+        "newlyClippedLowChannels": 0
+      },
+      {
+        "name": "06-night-low-key",
+        "width": 480,
+        "height": 320,
+        "changed": false,
+        "changes": [],
+        "beforeSha256": "9faf41be83f7aa39175d69058c37a43015dc985becfaf101246e6275fc49d3e2",
+        "afterSha256": "9faf41be83f7aa39175d69058c37a43015dc985becfaf101246e6275fc49d3e2",
+        "before": {
+          "luma10_50_90": [0.0107, 0.03491, 0.11394],
+          "meanLinearChroma": 0.09095
+        },
+        "after": {
+          "luma10_50_90": [0.0107, 0.03491, 0.11394],
+          "meanLinearChroma": 0.09095
+        },
+        "reference": {
+          "luma10_50_90": [0.0107, 0.03491, 0.11394],
+          "meanLinearChroma": 0.09095
+        },
+        "meanErrorToReference": [0, 0],
+        "neutralReferencePixels": 397,
+        "relativeChromaErrorAtReferenceNeutrals": [0, 0],
+        "newlyClippedHighChannels": 0,
+        "newlyClippedLowChannels": 0
+      },
+      {
+        "name": "07-intentional-high-key",
+        "width": 480,
+        "height": 321,
+        "changed": false,
+        "changes": [],
+        "beforeSha256": "43679d51c9428f02470ed95eca3effad72fae87c66c4890b19e6ea478e014363",
+        "afterSha256": "43679d51c9428f02470ed95eca3effad72fae87c66c4890b19e6ea478e014363",
+        "before": {
+          "luma10_50_90": [0.41789, 0.46147, 0.683],
+          "meanLinearChroma": 0.05207
+        },
+        "after": {
+          "luma10_50_90": [0.41789, 0.46147, 0.683],
+          "meanLinearChroma": 0.05207
+        },
+        "reference": {
+          "luma10_50_90": [0.41789, 0.46147, 0.683],
+          "meanLinearChroma": 0.05207
+        },
+        "meanErrorToReference": [0, 0],
+        "neutralReferencePixels": 103726,
+        "relativeChromaErrorAtReferenceNeutrals": [0, 0],
+        "newlyClippedHighChannels": 0,
+        "newlyClippedLowChannels": 0
+      },
+      {
+        "name": "08-neutral-grayscale",
+        "width": 480,
+        "height": 321,
+        "changed": false,
+        "changes": [],
+        "beforeSha256": "530aaf378dd09f42a6497f25de72a088a82cb4da62cc3a4047b91c488a3a9bed",
+        "afterSha256": "530aaf378dd09f42a6497f25de72a088a82cb4da62cc3a4047b91c488a3a9bed",
+        "before": {
+          "luma10_50_90": [0.0003, 0.07421, 0.46778],
+          "meanLinearChroma": 0
+        },
+        "after": {
+          "luma10_50_90": [0.0003, 0.07421, 0.46778],
+          "meanLinearChroma": 0
+        },
+        "reference": {
+          "luma10_50_90": [0.0003, 0.07421, 0.46778],
+          "meanLinearChroma": 0
+        },
+        "meanErrorToReference": [0, 0],
+        "neutralReferencePixels": 111277,
+        "relativeChromaErrorAtReferenceNeutrals": [0, 0],
+        "newlyClippedHighChannels": 0,
+        "newlyClippedLowChannels": 0
+      },
+      {
+        "name": "09-saturated-artwork",
+        "width": 480,
+        "height": 320,
+        "changed": false,
+        "changes": [],
+        "beforeSha256": "ff1818d8a8b845407915666f641182bd4fe86307020f7c4becc626d54c06fb06",
+        "afterSha256": "ff1818d8a8b845407915666f641182bd4fe86307020f7c4becc626d54c06fb06",
+        "before": {
+          "luma10_50_90": [0.06288, 0.23435, 0.69415],
+          "meanLinearChroma": 0.68617
+        },
+        "after": {
+          "luma10_50_90": [0.06288, 0.23435, 0.69415],
+          "meanLinearChroma": 0.68617
+        },
+        "reference": {
+          "luma10_50_90": [0.06288, 0.23435, 0.69415],
+          "meanLinearChroma": 0.68617
+        },
+        "meanErrorToReference": [0, 0],
+        "neutralReferencePixels": 0,
+        "relativeChromaErrorAtReferenceNeutrals": null,
+        "newlyClippedHighChannels": 0,
+        "newlyClippedLowChannels": 0
+      },
+      {
+        "name": "10-dim-pet",
+        "width": 451,
+        "height": 300,
+        "changed": true,
+        "changes": [
+          ["Exposure (EV) — Value", "0.2"],
+          ["Shadows — Value", "1"],
+          ["Temperature — Value", "-45"],
+          ["Tint — Value", "40"]
+        ],
+        "beforeSha256": "b27cff2450d7d54ec326f6f4668ac84a7a3aacd4ee1e1efc29c88d65c6628ad4",
+        "afterSha256": "1a85c8148e7cc7e859facff4e95fa993c44d2df3ce6df26874b4d8b4a3b3733c",
+        "before": {
+          "luma10_50_90": [0.05122, 0.12543, 0.22413],
+          "meanLinearChroma": 0.12808
+        },
+        "after": {
+          "luma10_50_90": [0.06016, 0.14565, 0.26011],
+          "meanLinearChroma": 0.12328
+        },
+        "reference": {
+          "luma10_50_90": [0.07873, 0.193, 0.34476],
+          "meanLinearChroma": 0.19706
+        },
+        "meanErrorToReference": [21.24006, 14.49592],
+        "neutralReferencePixels": 14,
+        "relativeChromaErrorAtReferenceNeutrals": [0.00551, 0.03417],
+        "newlyClippedHighChannels": 0,
+        "newlyClippedLowChannels": 0
+      }
+    ]
+  },
+  "blindReview": {
+    "reviewer": "Separate Codex session, with labels randomized and recipes and metrics withheld",
+    "judgments": [
+      [
+        "01-portrait",
+        "revised Auto",
+        "Improved cheek and lip separation. Blacks stay anchored and image stays neutral. The professional reference has additional local edge contrast."
+      ],
+      [
+        "02-estate",
+        "Auto marginally",
+        "The porch is easier to read in Auto. The professional reference applies synthetic bracket fusion and stronger local contrast."
+      ],
+      [
+        "03-wedding",
+        "tie",
+        "The versions retain golden backlight and plausible skin. The professional reference adds a stronger warm grade, glow and vignette."
+      ]
+    ]
+  }
+}

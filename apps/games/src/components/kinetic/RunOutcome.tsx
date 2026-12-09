@@ -1,0 +1,62 @@
+import type { RunOutcome as Model, runOutcomeCopy } from '../../kinetic/run-outcome-model.ts';
+
+type Props = {
+  model: Model | undefined;
+  copy: ReturnType<typeof runOutcomeCopy>;
+  onFix: () => void;
+  onRetry: () => void;
+  onHint: () => void;
+};
+
+const statusText = (copy: Props['copy'], status: string) =>
+  status === 'retrying'
+    ? copy.retrying
+    : status === 'retryFailed'
+      ? copy.retryFailed
+      : status === 'fixed'
+        ? copy.fixed
+        : '';
+
+export function RunOutcome({ model, copy, onFix, onRetry, onHint }: Props) {
+  const status = model ? statusText(copy, model.status) : '';
+  return (
+    <div class="run-outcome-wrap">
+      {model?.kind === 'timeout' && (
+        <section class="run-outcome" lang={copy.lang} aria-labelledby="run-outcome-title">
+          <h2 id="run-outcome-title">{copy.title}</h2>
+          <p>{copy.body}</p>
+          {model.total > 0 && (
+            <p class="run-outcome-progress">
+              {copy.progress.replace('{done}', String(model.done)).replace('{total}', String(model.total))}
+            </p>
+          )}
+          {model.viewer ? (
+            <p>{copy.viewer}</p>
+          ) : (
+            <div class="run-outcome-actions">
+              <button type="button" class="primary" disabled={!model.actions} onClick={onFix}>
+                {copy.fix}
+              </button>
+              <button type="button" disabled={!model.actions} onClick={onRetry}>
+                {copy.retry}
+              </button>
+              {model.hint && (
+                <button type="button" onClick={onHint}>
+                  {copy.hint}
+                </button>
+              )}
+            </div>
+          )}
+        </section>
+      )}
+      {model?.kind === 'paused' && (
+        <p class="run-outcome-paused" lang={copy.lang}>
+          {copy.paused}
+        </p>
+      )}
+      <output class="run-outcome-status" lang={copy.lang} aria-live="polite" hidden={!status}>
+        {status}
+      </output>
+    </div>
+  );
+}

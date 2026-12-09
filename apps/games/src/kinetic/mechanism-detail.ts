@@ -6,6 +6,7 @@ import { paintMagnet } from './magnetic-detail.ts';
 import { paintRotor } from './transmission-detail.ts';
 import { paintBalloon } from './balloon-detail.ts';
 import { paintPneumatic } from './pneumatic-detail.ts';
+import { paintPivot } from './pivot-detail.ts';
 
 export function mechanismDetail(g: CanvasRenderingContext2D, p: Part, selected: boolean) {
   if (p.kind === 'hamster' || p.kind === 'switchedHamster') {
@@ -77,9 +78,7 @@ export function mechanismDetail(g: CanvasRenderingContext2D, p: Part, selected: 
     g.lineTo(d.w / 2 - 4, 0);
     g.stroke();
   } else if (d.pivot) {
-    g.beginPath();
-    g.arc(d.pivotOffset ?? 0, 0, 7, 0, Math.PI * 2);
-    g.fill();
+    paintPivot(g, d);
   } else if (d.field === 'magnet') {
     paintMagnet(g, p.kind);
   } else if (d.field === 'fan') {

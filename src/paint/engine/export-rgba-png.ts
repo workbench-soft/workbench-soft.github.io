@@ -1,19 +1,15 @@
+import { updatePngCrc } from './png-crc.js';
+
 const signature = Uint8Array.of(137, 80, 78, 71, 13, 10, 26, 10);
-const crcTable = Uint32Array.from({ length: 256 }, (_, value) => {
-  for (let bit = 0; bit < 8; bit++) value = (value >>> 1) ^ (value & 1 ? 0xedb88320 : 0);
-  return value;
-});
 
 function chunk(type: number, data = new Uint8Array(0)) {
-  const bytes = new Uint8Array(data.length + 12);
-  const view = new DataView(bytes.buffer);
+  const header = new Uint8Array(8);
+  const view = new DataView(header.buffer);
   view.setUint32(0, data.length);
   view.setUint32(4, type);
-  bytes.set(data, 8);
-  let crc = -1;
-  for (let i = 4; i < bytes.length - 4; i++) crc = (crc >>> 8) ^ crcTable[(crc ^ bytes[i]) & 255];
-  view.setUint32(bytes.length - 4, crc ^ -1);
-  return bytes;
+  const checksum = new DataView(new ArrayBuffer(4));
+  checksum.setUint32(0, ~updatePngCrc(data, updatePngCrc(header.subarray(4))));
+  return [header, data, checksum.buffer];
 }
 
 function scanlines(context: CanvasRenderingContext2D, width: number, height: number) {
@@ -42,7 +38,12 @@ function scanlines(context: CanvasRenderingContext2D, width: number, height: num
 
 // Browser-native PNG encoders can round translucent color bytes differently
 // from getImageData. Write the exact straight-alpha sRGB values instead.
-export async function encodeRgbaPng(context: CanvasRenderingContext2D, width: number, height: number) {
+export async function encodeRgbaPng(
+  context: CanvasRenderingContext2D,
+  width: number,
+  height: number,
+  source?: Uint8Array<ArrayBuffer>,
+) {
   if (typeof CompressionStream !== 'function') return;
   const ihdr = new Uint8Array(13);
   const size = new DataView(ihdr.buffer);
@@ -54,10 +55,12 @@ export async function encodeRgbaPng(context: CanvasRenderingContext2D, width: nu
   return new Blob(
     [
       signature,
-      chunk(0x49484452, ihdr),
-      chunk(0x73524742, Uint8Array.of(1)),
-      chunk(0x49444154, new Uint8Array(await new Response(compressed).arrayBuffer())),
-      chunk(0x49454e44),
+      ...chunk(0x49484452, ihdr),
+      ...chunk(0x73524742, Uint8Array.of(1)),
+      // pwBS is a private ancillary chunk. PNG readers ignore the source bytes.
+      ...(source ? chunk(0x70774253, source) : []),
+      ...chunk(0x49444154, new Uint8Array(await new Response(compressed).arrayBuffer())),
+      ...chunk(0x49454e44),
     ],
     { type: 'image/png' },
   );

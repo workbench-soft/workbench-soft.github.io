@@ -102,16 +102,29 @@ The browser converts supported embedded profiles during decoding and drawing.
 The correction renderer processes those sRGB pixels in linear light and
 clamps each channel when converting back to 8-bit sRGB. Untagged RGB uses the
 sRGB fallback. Layered saves retain the unadjusted working raster and the
-editable recipe. Opening or adding an ICC-tagged PNG as a layer preserves
-the original file and its embedded metadata in layered saves and local
-recovery. The original stays separate from padded or downscaled layer
-projections when the layer memory budget allows it. Other image formats
-such as JPEG and WebP retain their sRGB working raster in layered projects.
-An explicit Bake writes a new raster and keeps the previous source in Undo.
+editable recipe. Opening or adding an ICC-tagged PNG, still JPEG or still WebP
+preserves the original file and its embedded metadata in layered saves and
+local recovery. JPEG and WebP originals live in a private ancillary chunk in
+the project's sRGB PNG. Standard PNG readers display the pixels and ignore
+that chunk. Paint restores authored carriers from checked PNG scanlines to
+avoid another browser alpha conversion on project open. The original stays
+separate from padded or downscaled layer projections when the layer memory
+budget allows it. AVIF and animated formats
+keep their decoded working raster. An explicit Bake writes a new raster and
+keeps the previous source in Undo.
+
+ICC conversion depends on the browser's input decoder. Chromium 134 and
+Firefox 135 with color management enabled converted the tested PNG, JPEG and
+WebP profiles to sRGB. WebKitGTK 27.2 converted the PNG and JPEG profiles.
+Its WebP decoder returned the same pixels with the ICC tag present and
+removed. Paint uses those decoded pixels as sRGB and keeps the tagged WebP
+original in the project. This fallback does not cover physical Safari testing.
 
 Transparent PNG exports write straight RGBA values from the prepared sRGB
-canvas and label the file sRGB. Browsers without the streaming PNG encoder
-fall back to native encoding. JPEG and WebP keep their native encoders.
+canvas and label the file sRGB. Flat exports omit retained source files.
+Browsers without the streaming PNG encoder use the native PNG encoder and
+keep the working raster for JPEG and WebP project sources. Each retained PNG
+including its encoded source must fit the existing 64 MiB project raster limit.
 
 The [profile regression](paint-color-correction-reference.md#manual-tagged-profile-roundtrip)
 exercises that workflow from image import through exported PNG. It records

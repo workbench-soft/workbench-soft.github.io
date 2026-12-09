@@ -95,6 +95,23 @@ The layer fixture imports the same source into 4×2, 8×4 and 2×1 documents.
 It checks exact source bytes in each saved project, reopen and local recovery.
 Padded and downscaled sources retain their separate affine projection.
 Apply keeps the archived source, while explicit Bake replaces the raster.
-Undo restores its exact source bytes. This covers ICC PNG input and sRGB
-output. The browser converts other image formats into the working space
-and Paint saves their working pixels.
+Undo restores its exact source bytes.
+
+The still JPEG and WebP fixtures use the same custom ICC profile. The JPEG
+oracle comes from independently decoding its compressed source with Pillow
+before applying the Little CMS transform. Chromium 134 and managed-color
+Firefox 135 matched both opaque rows within two RGB bytes per channel and
+retained exact alpha. Both browsers preserved the source bytes and the corrected
+32-byte working raster through save, reopen and local recovery. Downloaded
+sRGB PNGs matched the corrected pixels and omitted the original-file chunk.
+Replacing the original-file payload with invalid source bytes left ordinary
+PNG decoding unchanged.
+
+WebKitGTK 27.2 matched the PNG and JPEG ICC references. Its WebP fixture
+matched the untagged control, so that engine uses Paint's sRGB working fallback
+for this profile. The original tagged WebP survives intact. Before the bounded
+archive decoder, WebKit's PNG decode-to-Canvas path shifted two half-transparent
+RGB bytes by 2 on project reopen. Restoring the checked raw carrier scanlines
+preserves all working bytes. The browser tests validate output PNG chunk
+checksums and compare raw decompressed straight RGBA with the preview. WebKit's
+ordinary re-import of a flattened PNG can still round translucent display bytes.

@@ -1,9 +1,10 @@
 import { pivotDescription } from './pivot-description.ts';
+import { latchSummary } from './part-name.ts';
 import { PARTS, type Link, type Part } from '../shared/machine.ts';
 import type { PartSpec } from '../shared/machine-materials.ts';
 import { winchMovement } from './winch-inspector.ts';
 import { mechanismContract } from '../shared/machine-catalog-contract.ts';
-import { fieldProfile } from '../shared/machine-field-force.ts';
+import { fieldDescription } from './field-description.ts';
 import { locked } from '../shared/machine-levels.ts';
 import { pneumaticDescription } from './pneumatic-inspector.ts';
 
@@ -29,17 +30,8 @@ function movement(part: Part, links: readonly Link[]): string {
   const p: PartSpec = PARTS[kind];
   const pneumatic = pneumaticDescription(part);
   if (pneumatic) return pneumatic;
-  const field = fieldProfile(kind);
-  if (field) {
-    const range = field.range * 40 + ' px range';
-    const strength = field.strength + (field.legacy ? ' m/s² max acceleration' : ' N max force');
-    const mode =
-      field.kind === 'magnet'
-        ? (field.polarity === 'repel' ? 'Repelling magnet · ' : 'Magnet · ') +
-          field.materials?.map((material) => PARTS[material].name).join(', ')
-        : 'Blower · ' + Math.round((Math.acos(field.cone) * 360) / Math.PI) + '° cone';
-    return [mode, range, strength].join(' · ');
-  }
+  const field = fieldDescription(kind);
+  if (field) return field;
   if (p.buoyancy) {
     return `Buoyant · ${p.buoyancy.lift} N lift · ${p.buoyancy.drag} N/(m/s) drag · ${p.buoyancy.maxForce} N force limit`;
   }
@@ -58,7 +50,7 @@ function movement(part: Part, links: readonly Link[]): string {
     const motion = p.reciprocating ? 'Cycling slide' : p.slide.speed ? 'Powered slide' : 'Free slide';
     return motion + ` (${travel} px travel)`;
   }
-  if (p.releaseLatch) return 'Gravity latch · held until HIGH release · rearm on Reset';
+  if (p.releaseLatch) return latchSummary(part.kind);
   const pivot = pivotDescription(p);
   if (pivot) return pivot;
   if (p.clutchTorque !== undefined)

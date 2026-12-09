@@ -23,6 +23,7 @@ export const rasterModules = [
   'import-geometry',
   'export-image',
   'export-rgba-png',
+  'png-crc',
   'export-job',
   'export-controller',
   'export-fields',

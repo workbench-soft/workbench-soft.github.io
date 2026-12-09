@@ -1,10 +1,12 @@
 import type { InspectionFrame } from '../../shared/machine-inspection-protocol.ts';
 import type { InspectionNode } from '../../kinetic/inspection-chain.ts';
 import { InspectionMotion, inspectionNumber as number } from './InspectionMotion.tsx';
+import { stopCopy } from '../../kinetic/inspection-stop.ts';
 type Props = { frame?: InspectionFrame; chain: InspectionNode[]; names: Record<string, string> };
 export function InspectionReadout({ frame, chain, names }: Props) {
   const value = frame?.observation;
   if (!frame || !value) return null;
+  const stop = stopCopy();
   return (
     <div class="inspection-readout" aria-live="off">
       <p class="inspection-sample">
@@ -61,6 +63,12 @@ export function InspectionReadout({ frame, chain, names }: Props) {
                 </span>
                 <strong>{node.label}</strong>
                 {node.feeds && <span> → {node.feeds}</span>}
+                {node.stop && (
+                  <span class="inspection-stop" lang={stop.lang}>
+                    {' '}
+                    ⚠ {stop.label}
+                  </span>
+                )}
                 <p>{node.reason}</p>
               </li>
             ))}

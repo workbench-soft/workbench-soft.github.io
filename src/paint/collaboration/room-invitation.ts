@@ -1,11 +1,13 @@
 import { SharedRoomFailure } from './room-api';
+import { configuredRoomStage, publishedRoomEditorOrigin } from './room-staging-origin';
 
-const publicPage = 'https://workbench-soft.com/paint/';
+const invitationPage = () => (configuredRoomStage()?.editor ?? publishedRoomEditorOrigin) + '/paint/';
 export function parseRoomInvitation(value: string) {
   if (typeof value !== 'string' || value.length > 512) throw new SharedRoomFailure('invitation');
+  const page = invitationPage();
   let url: URL;
   try {
-    url = new URL(value.trim(), publicPage);
+    url = new URL(value.trim(), page);
   } catch {
     throw new SharedRoomFailure('invitation');
   }
@@ -14,7 +16,7 @@ export function parseRoomInvitation(value: string) {
   const invite = params.get('invite');
   const v3 = params.get('version') === '3';
   if (
-    url.origin + url.pathname !== publicPage ||
+    url.origin + url.pathname !== page ||
     url.search ||
     url.username ||
     url.password ||
@@ -28,7 +30,7 @@ export function parseRoomInvitation(value: string) {
   return { room, invite, ...(v3 ? { documentVersion: 3 as const } : {}) };
 }
 export function roomInvitationUrl(room: string, invite: string, documentVersion?: 3) {
-  const url = publicPage + '#room=' + room + '&invite=' + invite + (documentVersion === 3 ? '&version=3' : '');
+  const url = invitationPage() + '#room=' + room + '&invite=' + invite + (documentVersion === 3 ? '&version=3' : '');
   parseRoomInvitation(url);
   return url;
 }
@@ -39,7 +41,7 @@ export function captureRoomInvitation(
   const fragment = new URLSearchParams(location.hash.slice(1));
   const query = new URLSearchParams(location.search);
   if (![fragment, query].some((params) => params.has('room') || params.has('invite'))) return null;
-  const value = publicPage + location.search + location.hash;
+  const value = invitationPage() + location.search + location.hash;
   history.replaceState(history.state, '', location.pathname);
   parseRoomInvitation(value);
   return value;

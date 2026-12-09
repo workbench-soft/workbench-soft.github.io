@@ -16,7 +16,11 @@ export function profileAcceptanceState(value: unknown, expected: string) {
   return run.conclusion === 'success' ? 'success' : 'failure';
 }
 
-async function waitForAcceptance(expected: string | undefined, token: string | undefined, scope: 'profile' | 'custom') {
+async function waitForAcceptance(
+  expected: string | undefined,
+  token: string | undefined,
+  scope: 'profile' | 'custom' | 'community',
+) {
   if (!expected || !/^[a-f0-9]{40}$/.test(expected) || !token) throw Error('Activation acceptance credentials missing');
   const url = new URL(
     'https://api.github.com/repos/workbench-soft/workbench-soft.github.io/actions/workflows/kinetic-' +
@@ -37,8 +41,10 @@ async function waitForAcceptance(expected: string | undefined, token: string | u
     const state = profileAcceptanceState(await response.json(), expected);
     if (state === 'failure') throw Error('Exact ' + scope + ' acceptance failed');
     if (state === 'success') {
-      const marker = scope === 'profile' ? 'KINETIC_PROFILE_ACTIVATION_GATE' : 'KINETIC_CUSTOM_ACTIVATION_GATE';
-      console.info(marker, JSON.stringify({ release: expected, isolatedAcceptance: true }));
+      console.info(
+        'KINETIC_' + scope.toUpperCase() + '_ACTIVATION_GATE',
+        JSON.stringify({ release: expected, isolatedAcceptance: true }),
+      );
       return;
     }
     await delay(10000);
@@ -50,3 +56,5 @@ export const waitForProfileAcceptance = (expected: string | undefined, token: st
   waitForAcceptance(expected, token, 'profile');
 export const waitForCustomAcceptance = (expected: string | undefined, token: string | undefined) =>
   waitForAcceptance(expected, token, 'custom');
+export const waitForCommunityAcceptance = (expected: string | undefined, token: string | undefined) =>
+  waitForAcceptance(expected, token, 'community');

@@ -1,10 +1,10 @@
-import { isPart, MAX_PART_ANGLE, WORLD, type Part } from '../shared/machine.ts';
+import { isPart, MAX_PART_ANGLE, PARTS, WORLD, type Part } from '../shared/machine.ts';
 import { preciseCopy } from './precise-copy.ts';
 import { decimalNumber } from './decimal-number.ts';
 
 export type PoseValues = [string, string, string];
 export type PoseChanges = [boolean, boolean, boolean];
-export type PoseSnapshot = { key: string; values: PoseValues };
+export type PoseSnapshot = { key: string; values: PoseValues; name?: string };
 
 const round = (n: number) => String(Math.round(n * 1000) / 1000);
 
@@ -13,6 +13,7 @@ export function poseSnapshot(part?: Part): PoseSnapshot {
   return {
     key: JSON.stringify([part.id, part.x, part.y, part.a]),
     values: [round(part.x), round(part.y), round((part.a * 180) / Math.PI)],
+    name: PARTS[part.kind]?.name,
   };
 }
 

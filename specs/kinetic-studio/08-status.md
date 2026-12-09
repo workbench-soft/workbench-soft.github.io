@@ -1979,3 +1979,116 @@ with classified 503 quota. Post-reset [diagnostics 48194465190](https://github.c
 confirmed the same classification. See [quota investigation](../kinetic-room-quota.md).
 Community production moderator configuration, reviewed rollout and actual
 live release verification remain separate. Keep #390 and #392 open.
+
+## W07 / U01–U04, P03 — completion slices (2026-12-10 AEDT)
+
+**Status: PARTIAL — all W07 coding criteria merged; manual device and accessibility acceptance open.**
+
+Gap analysis against main `31a1ecc3`: placement preview, align/distribute/
+rigid rotation, typed port authoring, Step/speed, live inspection/replay and
+the forced-colour selected card shipped together in
+[#858](https://github.com/workbench-soft/workbench-soft.github.io/pull/858)
+and [#863](https://github.com/workbench-soft/workbench-soft.github.io/pull/863).
+Issue #385 records their exact-source production acceptance on 2026-12-05;
+the register line was stale. The remaining coding gaps shipped in two slices:
+
+- [#1534](https://github.com/workbench-soft/workbench-soft.github.io/pull/1534)
+  (merge `c833017b`): P03 edge markers and a Fit all count for parts and
+  goals outside the view, plus a world-limit frame; U04 timeout panel with
+  Fix / Retry / Hint and a paused explanation; U03 endpoint snap for long parts.
+- W07 editor cues (second PR of this entry): U03 padlock outline on locked
+  fixtures and a precise-entry message naming the part whose values were
+  dropped; U04 "The signal stops here" in the inspection chain; P03 visible
+  link limit; U01 RECONNECTING… distinct from OFFLINE.
+
+Local evidence: typecheck, oxlint and oxfmt pass, and the targeted Vitest
+suites pass. Every new string ships in 9 languages and every new module stays
+under 100 lines. Precise X/Y keep explicit range validation with the stated
+range instead of a silent clamp; Arrange rotation already clamps with a notice.
+
+Not verified: physical iOS, Android and Windows touch, NVDA/VoiceOver/TalkBack
+speech, native 200%/400% zoom of the new panels and novice playtests. They
+need people or devices this session lacks. The Games deploy of `c833017b`
+was cancelled by concurrency; the next main run failed the line ratchet
+from #1538, which #1542 fixed.
+
+## 2026-12-10 — W12 additional objectives and community rollout gate
+
+**Status: PARTIAL — code merged; production community disabled.**
+
+- **Objectives (P04/C04)** [#1532](https://github.com/workbench-soft/workbench-soft.github.io/pull/1532)
+  lets an author add up to three deliver or topple objectives on locked
+  starting parts. `machine-custom-goals.ts` drives draft creation, private
+  import, player decoding, remix and server replay. Drafts without extra
+  objectives keep their canonical shape and revision IDs. Forged reordered,
+  moved, duplicated or unsupported objectives are rejected. New labels ship in
+  all nine languages. Local evidence: 72 focused tests in 25 files, oxlint
+  clean. `CustomMissionStock.a11y.test.tsx` failed once in a combined local
+  run and passed on rerun.
+- **Rollout gate (P04/S02)** [#1535](https://github.com/workbench-soft/workbench-soft.github.io/pull/1535)
+  replaces the hard community refusal with a reviewed path: the
+  `COMMUNITY_ACTIVATION_PENDING` marker, a valid moderator secret, live
+  profiles, deletion and private publication, and a passing exact-SHA
+  `kinetic-community-acceptance.yml` run. Disabling is an emergency kill switch.
+  After deploy a read-only anonymous probe checks the live catalog, moderation
+  denial and closed moderator readiness. Local evidence: 38 tests in 12 files.
+  No live production call ran locally.
+- **Owner switch** see "Reviewed community activation" in
+  [the custom missions guide](../../apps/games/docs/kinetic-custom-missions.md).
+
+**Delivery evidence:** [Games 48425541225](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48425541225)
+on `d1b069201ca3c84f684f7c8f8bb5c72584e7e997`, which contains #1532, #1535 and
+the ratchet repair #1553, passed site lint, Edge checks, all 4,460 Games
+tests and deployment. The new rollout step logged
+`KINETIC_COMMUNITY_DEPLOYMENT` with community disabled, no activation and the
+anonymous disabled-state boundary verified; private publication and
+profiles stayed enabled.
+
+Remaining W12 work: connection budgets for custom missions, author-shared
+hint or full solution, version lineage between own revisions, remix from a
+community listing, translation of the older English-only custom-mission UI,
+physical-device and manual accessibility checks, and the live community
+activation with its post-deploy evidence. Keep #390 open.
+
+### W04 / M06 family missions (2026-12-10 AEDT)
+
+Audit of every M05–M06 criterion against `main` `7a6c389b`: sensors,
+logic, timers, stateful parts, live switches, fields, pneumatics, balloon,
+pulse button, diagnostics and causal goals are implemented, as the W04
+entries above record. The one coding gap was M06's mission rule. Eight
+W04 families lacked a training or combined mission: clock, switched
+wheel and pressure supply (training); magnetic attraction, repulsion,
+directed flow, pressure switch and limit switch (combined).
+
+The W04 family-missions PR appends six missions with ordered evidence and
+9-language text in `machine-w04-mission-copy-*.ts`. Local checks: the
+coverage gate, bypass tests (the wheel turns, the goal fails) and the
+authored solver test for the six missions pass, as do the literal ratchet
+and catalogue audit. Main checks and the Games deploy are recorded in the
+PR. Physical devices, screen readers and manual acceptance stay
+**unverified**; W04 and #382 remain PARTIAL until they are recorded.
+
+### W03 / M03–M04 mechanical catalogue (2026-12-10 AEDT)
+
+The catalogue audit on `main` `c4044ebf` reports 229 kinds and 98 behaviour
+families, above the 200-variant, 212-matrix and 60-family targets. This
+session closed the three cable gaps of [the catalogue audit](catalogue-audit.md):
+
+- **Slack pulley blocks** ([#1533](https://github.com/workbench-soft/workbench-soft.github.io/pull/1533)):
+  `SlackPulleyJoint` pulls but never pushes; two blocks and two lessons.
+- **Spring catapults** ([#1538](https://github.com/workbench-soft/workbench-soft.github.io/pull/1538)):
+  a motorised pivot held by the release latch until HIGH; two arms and two lessons.
+- **Articulated chains** ([#1555](https://github.com/workbench-soft/workbench-soft.github.io/pull/1555)):
+  colliding beads joined by max-length rope joints; two beads and two lessons.
+- **Follow-up fixes:** 9-language text for the new parts ([#1548](https://github.com/workbench-soft/workbench-soft.github.io/pull/1548)),
+  the 100-line guard ([#1552](https://github.com/workbench-soft/workbench-soft.github.io/pull/1552))
+  and the Worker typecheck that #1548 broke ([#1558](https://github.com/workbench-soft/workbench-soft.github.io/pull/1558)).
+
+Local evidence: the new joint, catapult, chain and i18n tests, the rope,
+hoist, history, authored and public-mission suites, oxlint, oxfmt and tsc.
+Main checks and the Games deploy for `c4044ebf` are recorded in this
+entry's PR. Still **unverified**: physical devices, screen readers,
+browser and manual acceptance of the six new parts, and production smoke.
+The jam limit of rope blocks (about 75 px stretch when cargo wedges under a
+sheave) is shared with the legacy blocks. W03 and #381 stay PARTIAL until
+that acceptance is recorded.

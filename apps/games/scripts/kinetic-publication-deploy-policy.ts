@@ -6,7 +6,7 @@ const publication = 'CUSTOM_PUBLICATION_ENABLED';
 const community = 'COMMUNITY_API_ENABLED';
 const activation = 'PRIVATE_PUBLICATION_ACTIVATION_PENDING';
 
-function flag(bindings: Binding[], name: string) {
+export function flag(bindings: Binding[], name: string) {
   const matches = bindings.filter((binding) => binding.name === name);
   if (matches.length !== 1) throw Error('Missing or ambiguous publication flag');
   const binding = matches[0];
@@ -16,11 +16,11 @@ function flag(bindings: Binding[], name: string) {
 }
 
 export function publicationDeploymentState(bindings: Binding[]): PublicationState {
-  if (flag(bindings, community) !== '0') throw Error('Community activation requires separate review');
+  flag(bindings, community);
   return flag(bindings, publication) === '1' ? 'enabled' : 'disabled';
 }
 
-function configuredFlags(config: string) {
+export function configuredFlags(config: string) {
   const declarations = [...config.matchAll(/"([A-Z_]+)"\s*:\s*([^,\r\n}]+)/g)];
   return declarations.map(([, name, value]) => {
     const text = /^"([01])"$/.exec(value.trim())?.[1];
@@ -51,6 +51,9 @@ export function publicationDeploymentPlan(
   return { target, activating: pending };
 }
 
-export function publicationDeploymentArgs(state: PublicationState) {
-  return ['--var', publication + ':' + (state === 'enabled' ? '1' : '0'), '--var', community + ':0'];
+const bit = (state: PublicationState) => (state === 'enabled' ? '1' : '0');
+
+// Community uses the same enabled/disabled shape; its own policy plans the value.
+export function publicationDeploymentArgs(state: PublicationState, communityState: PublicationState = 'disabled') {
+  return ['--var', publication + ':' + bit(state), '--var', community + ':' + bit(communityState)];
 }

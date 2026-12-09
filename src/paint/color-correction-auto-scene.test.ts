@@ -18,15 +18,19 @@ describe('Paint Auto preserves established photographic tones', () => {
   it('makes a small exposure recovery when a low-key image has tonal structure and headroom', () => {
     const source = new Uint8ClampedArray(256 * 4);
     for (let pixel = 0; pixel < 256; pixel++) {
-      const shade = pixel < 205 ? 25 + (pixel % 45) : 100 + Math.round(((pixel - 205) * 90) / 50);
+      const shade = pixel < 205 ? 25 + (pixel % 45) : 109 + Math.round(((pixel - 205) * 61) / 50);
       source.set([shade, shade, shade, 255], pixel * 4);
     }
+    source.set([0, 0, 0, 255]);
     const { metrics, proposed } = proposeAutoCorrection(source);
     expect(metrics.median).toBeLessThan(0.085);
     expect(metrics.high).toBeLessThan(0.3);
+    expect(metrics.nearWhite).toBeLessThan(0.45);
     expect(proposed.values.exposure).toBe(0.3);
+    const pixels = renderColorCorrection(source, proposed);
     const highChannel = source.length - 4;
-    expect(renderColorCorrection(source, proposed)[highChannel]).toBeGreaterThan(source[highChannel]);
+    expect(pixels[highChannel]).toBeGreaterThan(source[highChannel]);
+    expect(pixels.subarray(0, 4)).toEqual(source.subarray(0, 4));
   });
 
   it('retains a black floor in an otherwise balanced image', () => {

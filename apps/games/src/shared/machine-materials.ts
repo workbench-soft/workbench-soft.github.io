@@ -3,8 +3,9 @@ import type { FixtureBox } from './machine-compound-geometry.ts';
 import type { StatefulSignal } from './machine-stateful-kinds.ts';
 import type { BuoyancyProfile } from './machine-balloon-profile.ts';
 import type { PneumaticProfile } from './machine-pneumatic-profile.ts';
+import type { W03Fields } from './machine-w03-fields.ts';
 
-export type PartSpec = {
+export type PartSpec = W03Fields & {
   toy?: ToyProfile;
   w: number;
   h: number;

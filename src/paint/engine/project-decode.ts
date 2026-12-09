@@ -3,7 +3,7 @@ import { reserveRecoveryPixels } from './recovery-pixel-budget.js';
 import { validateRasterSource, restoreRasterSource } from './raster-transform-storage.js';
 import { decodeProjectLayers } from './project-layer-decoder.js';
 import { projectRasterAdmission } from './project-raster-cache.js';
-import { prepareRetainedPng, retainedPngs } from './project-retained-png.js';
+import { drawProjectPng } from './project-retained-png.js';
 import type { Candidate, Restore, Stored } from './raster-transform-storage-types.js';
 
 type Layer = { id: number; canvas: HTMLCanvasElement };
@@ -43,18 +43,8 @@ export async function decodeProject<L extends Layer>(
     },
     reserve: reserveRecoveryPixels,
     newLayer,
-    decodeRaster: async (png, canvas, width, height, retained) => {
-      const bitmap = new Image();
-      const url = recovery ? URL.createObjectURL(png as Blob) : (png as string);
-      try {
-        bitmap.src = url;
-        await bitmap.decode();
-        if (bitmap.naturalWidth !== width || bitmap.naturalHeight !== height) throw Error('Incorrect layer size.');
-        canvas.getContext('2d')!.drawImage(bitmap, 0, 0);
-        if (retained) retainedPngs.set(canvas, await prepareRetainedPng(png));
-      } finally {
-        if (recovery) URL.revokeObjectURL(url);
-      }
+    async decodeRaster(png, canvas, width, height, retained) {
+      await drawProjectPng(png, width, height, () => canvas, retained === true);
     },
     restoreSource: (item, source, width, height) =>
       restoreRasterSource(item, source as Stored | undefined, width, height, { cache, pixels, recovery, newLayer }),

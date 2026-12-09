@@ -317,3 +317,98 @@ Implementation review rejected the initial once-per-tick impulse adapter:
 long under-limit chains lost speed before native motors ran. The final
 design solves the torque-limited constraint inside Planck's iterations.
 Acceptance therefore also covers long loaded chains in both link orders.
+
+### 2026-12-10 Slack multi-sheave pulley blocks (W03 / M04, #381)
+
+M04 P1 asks for a pulley rope system with tension and slack. The existing
+`liftingBlock`, `ratioLift` and `tripleLift` use Planck's `PulleyJoint`, an
+equality constraint: it pulls and also pushes, so it models a rigid rod
+rather than a rope. This slice adds two pull-only blocks.
+
+- **Kinds:** `slackLiftingBlock` (1:1, 48 px loose rope) and
+  `slackRatioLift` (2:1, 72 px loose rope), appended in
+  `machine-slack-hoist-catalog.ts`. They reuse the hoist ports, link rules,
+  rope budget and 2D/3D block geometry through `hoistRatio`.
+- **Physics:** `SlackPulleyJoint` subclasses the native `PulleyJoint`. The
+  rope total is `lengthA + ratio * lengthB + slack`. The velocity solver
+  clamps the accumulated impulse to be non-negative and adds a speculative
+  term while the rope is slack. Position correction runs only when the
+  strands exceed the total. A guarded adapter reads the pinned Planck 1.5.1
+  solver buffers. There is no auxiliary body; the joint count is unchanged.
+- **Render:** each slack strand bows sideways in 2D by a bounded amount
+  derived from the remaining loose length; a taut strand is straight.
+- **Missions:** two appended lessons rest the ball on a ledge, so it stays
+  put until the falling weight takes up the slack, then rises.
+- **Acceptance:** free fall until taut, zero tension while slack,
+  non-negative tension, bounded overstretch under bouncing loads, ratio
+  after the slack is used, and a rigid-vs-slack push comparison.
+- **Known limit:** when a lifted load jams against the block, both the
+  legacy and slack blocks stretch by about 75 px with a heavy 2:1 weight.
+  This is Planck's contact versus joint mass-ratio limit, not new behaviour.
+
+### 2026-12-10 Releasable spring catapults (W03 / M03, #381)
+
+The ropes and springs row names a spring catapult. The existing
+`releaseLatch` swings free under gravity only; `launchSpring` pushes at
+the start of every run. Neither stores energy until a chosen moment.
+
+- **Kinds:** `springCatapult` (120 px arm, 60 N m, 9 rad/s, 63° stop) and
+  `longCatapult` (180 px arm, 160 N m, 6 rad/s, 46° stop) in
+  `machine-catapult-catalog.ts`.
+- **Physics:** each arm is a release latch, static and level until its one
+  signal input goes HIGH. Release makes it dynamic and adds the pivot's
+  native `RevoluteJoint` with a motor: the wound spring drives the free end
+  up, torque and speed capped, until the joint limit stops the arm and the
+  ball leaves it. Reset rebuilds a static, level arm.
+- **Render:** 2D and 3D show a torsion coil on the pin and a lip at the
+  throwing end; the icon shows the spring mark. The inspector summary
+  names the torque and the release rule.
+- **Missions:** two appended lessons release the arm from a pressure plate
+  under a falling weight; the long arm's receiver sits about 100 px higher.
+- **Validation:** a catapult needs a release latch, a pivot, travel from
+  −1.6 to −0.3 rad up to 0, torque 5–400 N m and speed 1–20 rad/s.
+
+### 2026-12-10 W04 family mission coverage (M06, #382)
+
+An audit of `main` at `31a1ecc3` against M06 found W04 families without a
+training or combined authored mission: clock, switched wheel and pressure
+supply lacked training; magnetic attraction, repulsion, directed flow,
+pressure switch and limit switch lacked combined missions. Six appended
+missions close these gaps. Combined missions require ordered evidence:
+field, then switch contact, then signal (and delay), then wheel spin.
+`scripts/kinetic-w04-mission-coverage.test.ts` keeps every W04 family
+covered; bypass tests prove a powered wheel without the field or delay fails.
+Mission text ships in all 9 languages through typed `machine-w04-mission-copy-*.ts`
+modules. The catalogue target is already met: 223 kinds, 95 families.
+
+### 2026-12-10 W03 part text in 9 languages (W03, #381; W13 #391)
+
+The W13 literal ratchet rejects English text outside a catalogue. The
+slack block and catapult names, inspector details, catapult summary and
+lesson text now live in `slack-hoist-copy.ts` and `catapult-copy.ts`,
+built with `defineCopy` for all 9 Games languages. The shared catalogue
+and lessons read their English values from there. `kinetic/part-name.ts`
+returns the localized name for these four kinds and the English
+catalogue name for kinds W13 hasn't moved yet. The library tile, library
+info and inspector heading use it.
+
+### 2026-12-10 Articulated bead chains (W03 M03, #381)
+
+The rope family had only one constraint between two endpoints, so a chain
+couldn't fold or hit anything along its length. Chain beads close that gap.
+
+- **Parts:** `chainBead` (24 px, density 3) and `heavyChainLink` (30 px,
+  density 6) are round payloads with `chainLink: 48`. Each bead has one
+  rope anchor port and one rope load port.
+- **Linking:** a fixed anchor wins over a loose bead; between two beads the
+  first selected anchors. A link longer than 48 px, a reverse duplicate or a
+  second outgoing link is rejected. Rope budgets count each link.
+- **Physics:** each link is the existing max-length `RopeJoint`, so the
+  chain folds and drapes but never pushes. Every bead collides on its own.
+- **Render:** chain links draw as straight, thick steel bars; beads use the
+  round payload renderer in 2D and 3D.
+- **Missions:** two lessons appended after the W04 family missions hang four
+  beads from an anchor so the swinging end topples a domino.
+- **Copy:** `chain-copy.ts` holds names, detail and lesson text in 9 languages.
+- **Tests:** ports, endpoint order, pitch and duplicate rules, bounded link
+  stretch over 240 ticks, and a wall that stops the end bead.

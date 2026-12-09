@@ -1,7 +1,8 @@
-import { PulleyJoint, type World } from 'planck';
+import { PulleyJoint, Vec2, type World } from 'planck';
 import { PARTS, type Link } from './machine.ts';
 import { PPM, type Entry } from './machine-physics-bodies.ts';
 import { hoistPair, hoistPort, isHoist } from './machine-hoist-rules.ts';
+import { SlackPulleyJoint } from './machine-slack-pulley-joint.ts';
 
 export function connectHoists(world: World, entries: Entry[], links: Link[]) {
   const parts = new Map(entries.map(({ model }) => [model.id, model]));
@@ -15,17 +16,23 @@ export function connectHoists(world: World, entries: Entry[], links: Link[]) {
     if (!a?.isDynamic() || !b?.isDynamic() || a === b) continue;
     const left = hoistPort(model, 'hoistLeft');
     const right = hoistPort(model, 'hoistRight');
+    const groundA = Vec2(left.x / PPM, left.y / PPM);
+    const groundB = Vec2(right.x / PPM, right.y / PPM);
+    const spec = PARTS[model.kind];
+    const ratio = spec.hoistRatio ?? 1;
     world.createJoint(
-      new PulleyJoint(
-        { collideConnected: true },
-        a,
-        b,
-        { x: left.x / PPM, y: left.y / PPM },
-        { x: right.x / PPM, y: right.y / PPM },
-        a.getWorldCenter(),
-        b.getWorldCenter(),
-        PARTS[model.kind].hoistRatio ?? 1,
-      ),
+      spec.hoistSlack
+        ? new SlackPulleyJoint(a, b, groundA, groundB, ratio, spec.hoistSlack / PPM)
+        : new PulleyJoint(
+            { collideConnected: true },
+            a,
+            b,
+            groundA,
+            groundB,
+            a.getWorldCenter(),
+            b.getWorldCenter(),
+            ratio,
+          ),
     );
   }
 }

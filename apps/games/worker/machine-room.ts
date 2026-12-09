@@ -11,8 +11,7 @@ import { sendRoomSnapshot } from './machine-room-snapshot.ts';
 import { roomCommand } from './machine-room-command.ts';
 import { MachineInspection } from './machine-inspection-session.ts';
 import { HEARTBEAT_PING, HEARTBEAT_PONG } from '../src/shared/machine-heartbeat.ts';
-import { CHECKPOINT_UNSAVED } from './machine-checkpoint-recovery.ts';
-import { reconcileRecoveredPeers } from './machine-room-rehydrate.ts';
+import { loadMachineRoom, roomSaveFailedNotice } from './machine-room-load.ts';
 import { deliverRoomProfiles } from './machine-room-profile-runtime.ts';
 
 export class MachineRoom extends DurableObject<Env> {
@@ -28,12 +27,7 @@ export class MachineRoom extends DurableObject<Env> {
     this.peers = new MachinePeers(ctx);
     this.members = new RoomMembers(ctx.storage);
     this.session = new MachineRoomSession(ctx.storage);
-    void ctx.blockConcurrencyWhile(async () => {
-      await this.session.load();
-      this.peers.prune(await this.members.roster());
-      reconcileRecoveredPeers(this.session, this.peers);
-      this.inspection.restore(this.peers);
-    });
+    void ctx.blockConcurrencyWhile(() => loadMachineRoom(env, this.parts));
   }
   async fetch(request: Request): Promise<Response> {
     const send = (ws: WebSocket) => this.sendState(ws);
@@ -67,11 +61,7 @@ export class MachineRoom extends DurableObject<Env> {
     );
   }
   private saveFailed() {
-    const message =
-      this.session.sim.recoveryNotice === CHECKPOINT_UNSAVED
-        ? CHECKPOINT_UNSAVED
-        : 'Room save failed. Last saved design retained; try again.';
-    this.peers.broadcast({ t: 'notice', message });
+    roomSaveFailedNotice(this.parts);
     this.sendState();
   }
 
@@ -92,6 +82,9 @@ export class MachineRoom extends DurableObject<Env> {
     return deliverRoomProfiles(this.ctx.storage, this.queue, this.env);
   }
 
+  private get parts() {
+    return { session: this.session, peers: this.peers, members: this.members, inspection: this.inspection };
+  }
   private sendState(ws?: WebSocket) {
     sendRoomSnapshot(this.session, this.peers, ws);
     this.inspection.capture(this.session, this.peers, true, ws);

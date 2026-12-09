@@ -51,6 +51,9 @@ export const CATALOGUE_CATEGORIES: readonly CatalogueCategory[] = [
       ['counterweight-pulley', ['liftingBlock', 'ratioLift', 'tripleLift']],
       ['preloaded-compression', ['launchSpring']],
       ['preloaded-tension', ['retractSpring']],
+      ['slack-pulley', ['slackLiftingBlock', 'slackRatioLift']],
+      ['spring-catapult', ['springCatapult', 'longCatapult']],
+      ['articulated-chain', ['chainBead', 'heavyChainLink']],
     ],
   },
   {

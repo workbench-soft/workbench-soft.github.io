@@ -14,10 +14,12 @@ export function paintRope(
   // Illustrative sag only: the physical solver constrains the endpoints, not a chain of rope segments.
   const winch = PARTS[a.kind].winch || PARTS[b.kind].winch;
   const maximum = winch && phase !== 'edit' ? winchMaximum(length, winch) : length;
-  const sag = winch ? 0 : Math.min(80, Math.sqrt(Math.max(0, length * length - distance * distance)) / 2);
+  // A chain link is a straight, taut bar between two real beads.
+  const chain = PARTS[a.kind].chainLink !== undefined;
+  const sag = winch || chain ? 0 : Math.min(80, Math.sqrt(Math.max(0, length * length - distance * distance)) / 2);
   g.save();
-  g.strokeStyle = distance > maximum + 1 ? '#f08787' : winch ? '#b5d7e6' : '#e5c38e';
-  g.lineWidth = 2 / scale;
+  g.strokeStyle = distance > maximum + 1 ? '#f08787' : winch ? '#b5d7e6' : chain ? '#5d6b7c' : '#e5c38e';
+  g.lineWidth = (chain ? 4 : 2) / scale;
   g.setLineDash(distance > maximum + 1 ? [5 / scale, 4 / scale] : []);
   g.beginPath();
   g.moveTo(a.x, a.y);

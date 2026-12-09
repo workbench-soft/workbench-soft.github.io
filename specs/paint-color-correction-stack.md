@@ -142,3 +142,31 @@ available. Keep the check bounded by the existing sample count.
 - Browser checks MUST compare ICC conversion with an independent reference and
   compare all pixels through preview, Apply, Undo/Redo, recovery, saved-project
   reopen and PNG export. See the [manual reference](../docs/paint-color-correction-reference.md#manual-tagged-profile-roundtrip).
+
+## Retained ICC JPEG and WebP sources
+
+- Paint MUST retain still ICC JPEG and WebP source bytes in the private
+  ancillary chunk of the existing project PNG. The PNG's regular image data
+  MUST carry sRGB working pixels and remain readable by prior Paint versions.
+- The carrier including its source chunk MUST obey the 64 MiB raster cap.
+  Paint MUST keep the decoded working raster if it cannot create a carrier.
+  Flat export MUST omit the private source chunk.
+- Browser coverage MUST compare tagged source conversion and alpha with an
+  independent reference, enforce exact source bytes and corrected pixels
+  across save and recovery, and exercise ordinary PNG reading with an invalid
+  private source payload.
+- Restore an authored PNG carrier through bounded sRGB scanlines with IDAT
+  checksum and decoded row validation to avoid a second alpha conversion.
+  A missing archive decoder or unfamiliar PNG layout MUST use the native
+  decode path. An unsupported input profile MUST use the decoded sRGB
+  fallback and preserve the original source where supported.
+
+## 2026-12-10: Verify Auto against professional reference edits (W07)
+
+- The low-key recovery path MUST measure separation between the upper
+  luminance percentiles. An image whose usable diffuse highlights are all
+  below an absolute white threshold MUST still qualify when it meets the
+  existing midtone spread and sampled channel headroom guards.
+- The +0.3 EV cap and the original black point MUST remain intact. Professionally
+  edited reference cases MUST compare global tone and color independently of
+  local sharpening, retouching, simulated bracket blends, and creative glow.

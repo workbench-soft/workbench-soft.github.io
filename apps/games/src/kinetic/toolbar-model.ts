@@ -8,6 +8,7 @@ export function toolbarModel(
     EditorState,
     'tool' | 'placement' | 'orbit' | 'connected' | 'running' | 'member' | 'design' | 'level' | 'selected'
   > & { quality?: RenderQuality },
+  outside = 0,
 ) {
   return {
     select: s.tool === 'select' && !s.placement,
@@ -15,6 +16,7 @@ export function toolbarModel(
     link: s.tool === 'link' && !s.placement,
     orbit: s.orbit,
     quality: s.quality ?? 'auto',
+    outside,
     canFitSelection: s.design.parts.some((part) => part.id === s.selected),
     canLink: s.connected && !s.running && s.member?.role !== 'viewer' && canConnect(s.design.links, s.level),
   };

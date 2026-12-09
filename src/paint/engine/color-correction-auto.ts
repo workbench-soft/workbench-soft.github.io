@@ -33,7 +33,7 @@ export function proposeAutoCorrection(
     const recoverableLowKey =
       lowKey &&
       metrics.high - metrics.median >= 0.18 &&
-      metrics.nearWhite >= 0.45 &&
+      metrics.nearWhite - metrics.high >= 0.1 &&
       Math.max(metrics.peak99, metrics.peakUnclipped) <= 0.8;
     if (lowKey && !recoverableLowKey) reasons.push('preserve-low-key');
     else {

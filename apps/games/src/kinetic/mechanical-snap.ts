@@ -3,7 +3,13 @@ import { validSpacing } from '../shared/machine-transmission-rules.ts';
 import { snapPoint, type GridStep } from './grid-snap.ts';
 import { meshPosition } from './mechanical-snap-geometry.ts';
 
-export type MechanicalSnap = { x: number; y: number; target?: string; type?: 'gear' | 'rack' };
+export type MechanicalSnap = {
+  x: number;
+  y: number;
+  target?: string;
+  type?: 'gear' | 'rack' | 'endpoint';
+  point?: { x: number; y: number };
+};
 
 const validPose = (part: Pick<Part, 'x' | 'y' | 'a'>) =>
   Number.isFinite(part.x) &&

@@ -9,6 +9,7 @@ on:
       - 'src/pages/paint/**'
       - 'src/lib/paint-*.ts'
       - 'scripts/paint-production-deployment.sh'
+      - 'scripts/paint-release-service*.mjs'
       - 'scripts/sync-paint-*.mjs'
       - 'astro*.config.mjs'
       - 'mise.toml'
@@ -31,6 +32,9 @@ on:
     inputs:
       deployment_run_id:
         description: Successful Pages deployment run on main (defaults to the latest actual deployment)
+        type: string
+      service_sha:
+        description: Expected published Paint service SHA for an integrated acceptance run
         type: string
 permissions:
   contents: read
@@ -85,6 +89,9 @@ jobs:
         env:
           PUBLIC_PAINT_RELEASE: ${{ github.sha }}
         run: mise x -- pnpm paint:build
+      - name: Test integrated release identity checks
+        if: matrix.engine == 'chromium'
+        run: node --test scripts/paint-release-service.node.mjs
       - name: Install pinned browser
         env:
           ENGINE: ${{ matrix.engine }}
@@ -98,5 +105,6 @@ jobs:
           PAINT_BROWSER_ROOT: dist-paint
           PAINT_BROWSER_ENGINE: ${{ matrix.engine }}
           PAINT_EXPECTED_RELEASE: ${{ needs.publication.outputs.sha || github.sha }}
+          PAINT_EXPECTED_SERVICE_RELEASE: ${{ inputs.service_sha }}
           PAINT_RELEASE_ENGINE: ${{ github.event_name == 'workflow_dispatch' && 'published-source/public/paint/editor-engine.js' || 'public/paint/editor-engine.js' }}
         run: node scripts/paint-browser-production.mjs
