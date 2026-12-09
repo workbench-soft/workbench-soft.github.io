@@ -30,6 +30,7 @@ export function SharedRoomButtons({ state, port, busy, dialog, open, reconnect }
           key={kind}
           type="button"
           disabled={busy}
+          data-shared-recovery-trigger={kind === 'recovery' ? '' : undefined}
           aria-haspopup="dialog"
           aria-expanded={dialog === kind}
           onClick={(event) => open(kind, event.currentTarget)}
