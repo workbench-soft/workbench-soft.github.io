@@ -14,7 +14,9 @@ export async function prepareCachedV3Projection(options: {
   signal: AbortSignal;
 }) {
   const { record, storage, cacheId, snapshot, signal } = options;
-  const cache = cacheId ? await openRoomStorage(options.assetDatabase ?? 'paint:authorized-shared:v3-assets') : undefined;
+  const cache = cacheId
+    ? await openRoomStorage(options.assetDatabase ?? 'paint:authorized-shared:v3-assets')
+    : undefined;
   try {
     return await prepareDocumentV3Projection(
       snapshot,
