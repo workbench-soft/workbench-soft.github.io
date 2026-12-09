@@ -1,3 +1,4 @@
+import { applyPartGroupEdit, isPartGroupEditType, removeGroupMembers, type PartGroup } from './machine-part-groups.ts';
 import { isPart, type Blueprint, type Link, type Part } from './machine.ts';
 import { copyPart, hasMechanicalSettings } from './machine-part-settings.ts';
 import { locked } from './machine-levels.ts';
@@ -31,6 +32,7 @@ export type Command = {
   switchRevision?: number;
   on?: boolean;
   operation?: ArrangeOperation;
+  group?: PartGroup;
 };
 
 // Pure game rules apart from the supplied link-id factory; no Worker or WebSocket dependency.
@@ -40,6 +42,7 @@ export function applyEdit(
   msg: Command,
   makeId: () => string = () => crypto.randomUUID(),
 ): boolean {
+  if (isPartGroupEditType(msg.t)) return applyPartGroupEdit(design, msg);
   if (msg.t === ARRANGE_PARTS) return applyArrangement(design, level, msg);
   if (isGroupActionType(msg.t)) return applyGroupAction(design, level, msg, makeId);
   if (msg.t === TRANSLATE_PARTS) return applyTranslateParts(design, level, msg);
@@ -62,6 +65,7 @@ export function applyEdit(
     if (!parts.some((p) => p.id === msg.id)) return false;
     design.parts = parts.filter((p) => p.id !== msg.id);
     design.links = links.filter((l) => l.from !== msg.id && l.to !== msg.id);
+    removeGroupMembers(design, new Set([msg.id]));
     changed = true;
   } else if (msg.t === 'unlink' && typeof msg.id === 'string') {
     design.links = links.filter((l) => l.id !== msg.id);

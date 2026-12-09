@@ -21,6 +21,7 @@ export class Inspector extends Component<Props> {
         <InspectorGroup id="inspector-build" title={copy.build} lang={copy.lang} open={true}>
           <div id="place-panel"></div>
           <div id="selection-panel"></div>
+          <div id="saved-groups-panel"></div>
           <div id="move-panel"></div>
           <div id="edit-panel"></div>
           <div id="selection-details-panel"></div>

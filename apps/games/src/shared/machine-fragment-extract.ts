@@ -1,3 +1,4 @@
+import { groupFields } from './machine-part-groups.ts';
 import { LIMIT, type Blueprint } from './machine.ts';
 import { locked } from './machine-levels.ts';
 import { decodeFragment, type ClipboardFragment } from './machine-fragment-format.ts';
@@ -15,7 +16,11 @@ export function extractFragment(design: Blueprint, ids: readonly string[]): Extr
     format: 'kinetic-fragment',
     schemaVersion: 1,
     catalogVersion: 1,
-    design: { parts, links },
+    design: {
+      parts,
+      links,
+      ...groupFields(design.groups?.filter(({ members }) => members.every((id) => selected.has(id)))),
+    },
   });
   const externalLinks = design.links.filter((link) => selected.has(link.from) !== selected.has(link.to)).length;
   return fragment ? { fragment, externalLinks } : undefined;

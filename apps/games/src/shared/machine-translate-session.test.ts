@@ -30,6 +30,7 @@ describe('Authoritative translation commits', () => {
         'edit-fragments',
         'group-actions',
         'arrange-parts',
+        'part-groups',
         'concurrent-placement',
       ],
     });

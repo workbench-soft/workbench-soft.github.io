@@ -8,9 +8,9 @@ import { moveMarquee } from './selection-marquee.ts';
 import { updatePlacement } from './placement-ui.ts';
 import { moveRotationDrag } from './rotation-drag.ts';
 
-export function bindPointerMove(s: EditorState) {
+export function bindPointerMove(s: EditorState, defer = (_event: PointerEvent) => false) {
   s.board.addEventListener('pointermove', (e) => {
-    if (moveTouch(s, e)) return;
+    if (moveTouch(s, e) || defer(e)) return;
     if (s.activePointer !== null && e.pointerId !== s.activePointer) return;
     const p = world(s, e);
     if (s.turning || s.pan) {

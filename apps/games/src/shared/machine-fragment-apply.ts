@@ -1,3 +1,4 @@
+import { copyPartGroup, removeGroupMembers, setPartGroups, validPartGroups } from './machine-part-groups.ts';
 import { LIMIT, type Blueprint } from './machine.ts';
 import { locked } from './machine-levels.ts';
 import { samePose } from './machine-edit-base.ts';
@@ -17,6 +18,7 @@ export function applyDeleteParts(design: Blueprint, value: unknown): boolean {
   const ids = new Set(value.bases.map((part) => part.id));
   design.parts = design.parts.filter((part) => !ids.has(part.id));
   design.links = design.links.filter((link) => !ids.has(link.from) && !ids.has(link.to));
+  removeGroupMembers(design, ids);
   return true;
 }
 
@@ -41,6 +43,9 @@ export function applyInsertFragment(design: Blueprint, level: number, value: unk
     if (!validStoredConnection(a, b, links, level, link, parts)) return false;
     links.push(copyLink(link));
   }
+  const groups = [...(design.groups ?? []), ...(fragment.groups ?? []).map(copyPartGroup)];
+  if (!validPartGroups(groups, new Set(byId.keys()))) return false;
+  setPartGroups(design, groups);
   design.parts = parts;
   design.links = links;
   return true;

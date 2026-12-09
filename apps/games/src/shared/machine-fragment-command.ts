@@ -1,3 +1,4 @@
+import { groupSignature } from './machine-part-groups.ts';
 import { LIMIT, type Blueprint, type Part } from './machine.ts';
 import { isCanonicalFragmentPart, isFragmentBlueprint, isFragmentId } from './machine-fragment-canonical.ts';
 import { partSignature } from './machine-part-settings.ts';
@@ -32,6 +33,7 @@ export function isDeleteParts(value: unknown): value is DeleteParts {
 
 export function isInsertFragment(value: unknown): value is InsertFragment {
   if (!object(value) || value.t !== INSERT_FRAGMENT || !isFragmentBlueprint(value.fragment)) return false;
+  if (value.fragment.groups?.some(({ id }) => !isFragmentId(id))) return false;
   const ids = new Set<string>();
   for (const entity of [...value.fragment.parts, ...value.fragment.links]) {
     if (!isFragmentId(entity.id) || ids.has(entity.id)) return false;
@@ -46,5 +48,9 @@ export const isFragmentEdit = (value: unknown): value is FragmentEdit =>
 export function fragmentEditSignature(edit: FragmentEdit) {
   return edit.t === DELETE_PARTS
     ? edit.bases.toSorted((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0)).map(partSignature)
-    : [edit.fragment.parts.map(partSignature), edit.fragment.links.map(linkSignature)];
+    : [
+        edit.fragment.parts.map(partSignature),
+        edit.fragment.links.map(linkSignature),
+        ...(edit.fragment.groups?.length ? [edit.fragment.groups.map(groupSignature)] : []),
+      ];
 }

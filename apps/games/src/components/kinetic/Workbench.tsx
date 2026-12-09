@@ -20,6 +20,7 @@ export class Workbench extends Component {
           <fieldset id="transport-panel" class="transport" aria-label="Simulation controls"></fieldset>
         </div>
         <canvas id="board" tabIndex={0} aria-label="Shared physics canvas" aria-describedby="keyboard-help"></canvas>
+        <div id="group-context-menu-panel"></div>
         <div id="notice-panel"></div>
       </section>
     );

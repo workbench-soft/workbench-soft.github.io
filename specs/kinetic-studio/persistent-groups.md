@@ -3,10 +3,11 @@
 ## Workflow
 
 - Shift-click, drag a box, or use the Inspector checklist to select editable parts.
-- Choose **Group selection** in Build & edit. Give the group a name or use the default.
+- Right-click a selected part and choose **Group selection**. With the canvas focused, Shift+F10 opens the same menu. Right-drag still moves the view.
+- In **Build & edit**, enter an optional group name and choose **Group selection**.
 - Click or tap a grouped part to select and move its group. Use the **Saved groups** picker to select a group from the Inspector.
-- Alt-click or use **Select a placed part** to edit one member. Drag the selected member, or use its existing rotation and precise edit controls.
-- Choose **Ungroup** to remove the group and keep its parts, settings, positions and connections.
+- Alt-click or use **Edit one member** to edit one member. Drag the selected member, or use its existing rotation and precise edit controls.
+- Choose **Ungroup** from the context menu or Inspector to remove the group and keep its parts, settings, positions and connections.
 
 ## Saved design
 

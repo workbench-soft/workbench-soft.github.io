@@ -1,3 +1,4 @@
+import { isPartGroupEditType } from '../src/shared/machine-part-groups.ts';
 import { applyEdit, type Command } from '../src/shared/machine-commands.ts';
 import { isCommandId } from '../src/shared/machine-edit-envelope.ts';
 import { TRANSLATE_PARTS } from '../src/shared/machine-translate.ts';
@@ -11,6 +12,7 @@ import type { MachineRoomSession } from './machine-room-session.ts';
 export async function sessionEdit(session: MachineRoomSession, msg: Command, receipt?: EditReceipt, actor?: string) {
   const { sim, record, history } = session;
   const special =
+    isPartGroupEditType(msg.t) ||
     msg.t === ARRANGE_PARTS ||
     msg.t === TRANSLATE_PARTS ||
     isHistoryType(msg.t) ||

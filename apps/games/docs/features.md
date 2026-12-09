@@ -1,3 +1,12 @@
+## Kinetic saved part groups
+
+Right-click selected parts to group or ungroup them. Use **Saved groups** to
+select an assembly, and **Edit one member** to transform a part within it.
+Group membership survives reopening local projects and shared rooms.
+
+Guide: [Selection and groups](kinetic-editor-groups.md).
+Spec: [Persistent part groups](../../../specs/kinetic-studio/persistent-groups.md).
+
 ## Kinetic first-run choices
 
 - **Behavior:** New visitors choose guided practice, campaign, an empty workshop or an editable sample.

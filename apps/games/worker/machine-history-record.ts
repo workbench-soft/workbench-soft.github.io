@@ -21,6 +21,8 @@ export const historyLabels = {
   'insert-fragment': 'Insert selection',
   'duplicate-parts': 'Duplicate selection',
   'arrange-parts': 'Arrange selection',
+  'save-part-group': 'Group selection',
+  'remove-part-group': 'Ungroup parts',
 } as const;
 export type HistoryOperation = keyof typeof historyLabels;
 export type HistoryEntry = {

@@ -1,8 +1,10 @@
+import { copyPartGroup, isPartGroup } from './machine-part-groups.ts';
 import { isBlueprint } from './machine-blueprint-schema.ts';
 import { isPart, LIMIT, type Link } from './machine.ts';
 import { copyPart } from './machine-part-settings.ts';
 import { copyLink } from './machine-wire-roles.ts';
 import {
+  sameHistoryGroup,
   sameHistoryPart,
   sameHistoryLink,
   type EntityPatch,
@@ -59,9 +61,14 @@ export function decodeHistoryPatch(value: unknown): HistoryPatch | undefined {
   if (!object(value)) return;
   const parts = entities(value.parts, (item) => (isPart(item) ? copyPart(item) : undefined), sameHistoryPart);
   const links = entities(value.links, link, sameHistoryLink);
-  if (!parts || !links || !(parts.before.length + parts.after.length + links.before.length + links.after.length))
-    return;
+  const groups = entities(
+    value.groups,
+    (item) => (isPartGroup(item) ? copyPartGroup(item) : undefined),
+    sameHistoryGroup,
+  );
+  if (!parts || !links || (value.groups !== undefined && !groups)) return;
+  if (![parts, links, groups].some((patch) => patch?.before.length || patch?.after.length)) return;
   const before = new Map(parts.before.map(({ value: item }) => [item.id, item.kind]));
   if (parts.after.some(({ value: item }) => before.has(item.id) && before.get(item.id) !== item.kind)) return;
-  return { parts, links };
+  return { parts, links, ...(groups ? { groups } : {}) };
 }

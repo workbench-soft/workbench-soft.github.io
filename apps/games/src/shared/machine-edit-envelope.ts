@@ -1,3 +1,4 @@
+import { isPartGroupEdit, SAVE_PART_GROUP, REMOVE_PART_GROUP } from './machine-part-groups.ts';
 import { validNamedPort } from './machine-wire-roles.ts';
 import { isPart } from './machine.ts';
 import type { Command } from './machine-commands.ts';
@@ -38,6 +39,9 @@ export const isCommandId = (value: unknown): value is string => typeof value ===
 function validEdit(value: unknown): value is Command {
   if (!object(value)) return false;
   switch (value.t) {
+    case SAVE_PART_GROUP:
+    case REMOVE_PART_GROUP:
+      return isPartGroupEdit(value);
     case ARRANGE_PARTS:
       return isArrangeParts(value);
     case 'duplicate-parts':

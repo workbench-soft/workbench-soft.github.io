@@ -1,3 +1,4 @@
+import { isPartGroupEditType } from '../src/shared/machine-part-groups.ts';
 import type { Command } from '../src/shared/machine-commands.ts';
 import { parseEditEnvelope } from '../src/shared/machine-edit-envelope.ts';
 import { TRANSLATE_PARTS } from '../src/shared/machine-translate.ts';
@@ -30,6 +31,7 @@ export function parsePeerMessage(raw: string | ArrayBuffer): Command | RunComman
   if (msg.t === RUN_COMMAND) return raw.length <= ORDINARY_MESSAGE_LIMIT ? parseRunCommand(msg) : undefined;
   // Bulk design edits and history are never legacy, unreceipted operations.
   if (
+    isPartGroupEditType(msg.t) ||
     msg.t === ARRANGE_PARTS ||
     msg.t === TRANSLATE_PARTS ||
     isHistoryType(msg.t) ||
@@ -40,7 +42,8 @@ export function parsePeerMessage(raw: string | ArrayBuffer): Command | RunComman
   if (raw.length > ORDINARY_MESSAGE_LIMIT) {
     const envelope = parseEditEnvelope(msg);
     return envelope &&
-      (envelope.edit.t === ARRANGE_PARTS ||
+      (isPartGroupEditType(envelope.edit.t) ||
+        envelope.edit.t === ARRANGE_PARTS ||
         envelope.edit.t === TRANSLATE_PARTS ||
         isFragmentType(envelope.edit.t) ||
         isGroupActionType(envelope.edit.t))

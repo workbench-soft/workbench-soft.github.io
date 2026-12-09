@@ -1,5 +1,11 @@
+import {
+  isPartGroupEditType,
+  PART_GROUPS_CAPABILITY,
+  REMOVE_PART_GROUP,
+  SAVE_PART_GROUP,
+} from '../shared/machine-part-groups.ts';
 import { HISTORY_CAPABILITY, isHistoryType } from '../shared/machine-history-command.ts';
-import { FRAGMENT_CAPABILITY, isFragmentType } from '../shared/machine-fragment-command.ts';
+import { FRAGMENT_CAPABILITY, isFragmentType, isInsertFragment } from '../shared/machine-fragment-command.ts';
 import { GROUP_ACTIONS_CAPABILITY, isGroupActionType } from '../shared/machine-group-actions.ts';
 import { ARRANGE_PARTS, ARRANGE_CAPABILITY } from '../shared/machine-arrange-command.ts';
 
@@ -9,6 +15,8 @@ const ordinaryEdits = new Set(['put', 'edit', 'delete', 'disconnect', 'unlink', 
 // escape through a legacy transport while a capability is unavailable.
 export function editCapability(edit: object): string | undefined {
   if (!('t' in edit)) return;
+  if (isInsertFragment(edit) && edit.fragment.groups?.length) return PART_GROUPS_CAPABILITY;
+  if (isPartGroupEditType(edit.t)) return PART_GROUPS_CAPABILITY;
   if (edit.t === ARRANGE_PARTS) return ARRANGE_CAPABILITY;
   if (edit.t === 'translate-parts') return 'translate-parts';
   if (isGroupActionType(edit.t)) return GROUP_ACTIONS_CAPABILITY;
@@ -33,6 +41,8 @@ export const durableEditTypes = new Set([
   ...ordinaryEdits,
   'translate-parts',
   ARRANGE_PARTS,
+  SAVE_PART_GROUP,
+  REMOVE_PART_GROUP,
   'delete-parts',
   'duplicate-parts',
   'insert-fragment',

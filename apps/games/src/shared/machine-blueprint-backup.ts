@@ -1,3 +1,4 @@
+import { copyPartGroup, groupFields } from './machine-part-groups.ts';
 import { copyLink } from './machine-wire-roles.ts';
 import { copyPart } from './machine-part-settings.ts';
 import { isRoomBlueprint } from './machine-room-record.ts';
@@ -46,7 +47,7 @@ export function decodeBackup(value: unknown): BlueprintBackup {
     name: b.name.trim(),
     savedAt: b.savedAt,
     level: b.level,
-    design: { parts, links },
+    design: { parts, links, ...groupFields(b.design.groups?.map(copyPartGroup)) },
     ...(b.projectId === undefined ? {} : { projectId: b.projectId }),
     ...(b.mission === undefined ? {} : { mission: decodeMissionProgressIdentity(b.mission)! }),
   };

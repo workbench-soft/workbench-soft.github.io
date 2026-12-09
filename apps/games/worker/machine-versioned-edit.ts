@@ -1,3 +1,4 @@
+import { isPartGroupEditType } from '../src/shared/machine-part-groups.ts';
 import * as protocol from '../src/shared/machine-edit-envelope.ts';
 import { TRANSLATE_PARTS } from '../src/shared/machine-translate.ts';
 import { isHistoryType } from '../src/shared/machine-history-command.ts';
@@ -21,6 +22,7 @@ export async function versionedRoomEdit(
     reason,
   });
   const authenticated =
+    isPartGroupEditType(envelope.edit.t) ||
     envelope.edit.t === ARRANGE_PARTS ||
     envelope.edit.t === TRANSLATE_PARTS ||
     isHistoryType(envelope.edit.t) ||
