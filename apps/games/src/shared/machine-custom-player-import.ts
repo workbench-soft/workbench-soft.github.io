@@ -1,4 +1,5 @@
-import { LIMIT, PARTS, WORLD } from './machine.ts';
+import { LIMIT } from './machine.ts';
+import { decodePlayerGoals } from './machine-custom-goals.ts';
 import { isCustomRevisionId } from './machine-custom-revision-id.ts';
 import { isBlueprint } from './machine-blueprint-schema.ts';
 import { copyPart, hasMechanicalSettings } from './machine-part-settings.ts';
@@ -41,14 +42,12 @@ export function decodePlayerChallenge(value: unknown): PlayerChallenge {
     if (!Number.isInteger(index) || index <= previous || index >= total || part.id !== 'challenge-' + index) invalid();
     previous = index;
   }
-  const goal = Array.isArray(level.goals) && level.goals.length === 1 ? level.goals[0] : undefined;
-  if (!isMissionRecord(goal) || typeof goal.id !== 'string' || goal.kind !== 'deliver' || goal.maxSpeed !== 35)
+  let goals;
+  try {
+    goals = decodePlayerGoals(level.goals, initial.parts);
+  } catch {
     invalid();
-  const { x, y } = goal;
-  if (typeof x !== 'number' || typeof y !== 'number' || !Number.isFinite(x) || !Number.isFinite(y)) invalid();
-  if (Math.abs(x) > WORLD || Math.abs(y) > WORLD) invalid();
-  const target = initial.parts.find((part) => part.id === goal.id);
-  if (!target || PARTS[target.kind].fixed || PARTS[target.kind].category !== 'Payload') invalid();
+  }
   const challenge: PlayerChallenge = {
     schemaVersion: 1,
     ...(sourceRevisionId ? { sourceRevisionId } : {}),
@@ -60,7 +59,7 @@ export function decodePlayerChallenge(value: unknown): PlayerChallenge {
       title: customMissionText(level.title, 80),
       description: customMissionText(level.description, 400),
       parts: initial.parts.map(copyPart),
-      goals: [{ id: goal.id, kind: 'deliver', x, y, maxSpeed: 35 }],
+      goals,
       budget,
       inventory: decodeCustomInventory(level.inventory, budget),
     },
