@@ -58,7 +58,11 @@ export function createV3CheckpointCommands(options: {
     const assertCurrent = () => {
       signal.throwIfAborted();
       const next = state.current().state;
-      if (next.epoch !== current.epoch || next.revision !== current.revision || next.member.role !== current.member.role)
+      if (
+        next.epoch !== current.epoch ||
+        next.revision !== current.revision ||
+        next.member.role !== current.member.role
+      )
         throw new SharedRoomFailure('changed');
     };
     const retained = await loadV3RetainedGeneration(ports, current, input, signal, assertCurrent);
