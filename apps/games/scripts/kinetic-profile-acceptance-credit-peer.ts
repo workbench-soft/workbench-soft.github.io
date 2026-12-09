@@ -35,6 +35,7 @@ export function openCreditPeer(workshop: Workshop) {
   let member: Participant | undefined;
   let position: FramePosition | undefined;
   let frames = 0;
+  let frameBytes = 0;
   let failure = '';
   function send(command: Command) {
     assert.equal(socket.readyState, WebSocket.OPEN, 'Credit acceptance socket open');
@@ -47,6 +48,7 @@ export function openCreditPeer(workshop: Workshop) {
       if (message.t === 'state') snapshot = message;
       if (message.t === 'state' || message.t === 'peers') count = message.count ?? count;
       if (message.t === 'frame') {
+        frameBytes += Buffer.byteLength(String(event.data), 'utf8');
         const frame = message as unknown as FramePosition;
         position = { runId: frame.runId, tick: frame.tick, elapsedMs: frame.elapsedMs, controlRev: frame.controlRev };
         if (++frames % 4 === 0) socket.send(JSON.stringify({ t: 'frame-ack', count: frames }));
@@ -59,7 +61,7 @@ export function openCreditPeer(workshop: Workshop) {
   socket.addEventListener('error', () => (failure = 'upgrade or transport error'));
   socket.addEventListener('close', (event) => (failure ||= 'closed (' + event.code + ')'));
   return {
-    read: () => ({ snapshot, count, failure, position, member }),
+    read: () => ({ snapshot, count, failure, position, member, frames, frameBytes }),
     send,
     close: () => socket.close(),
   };

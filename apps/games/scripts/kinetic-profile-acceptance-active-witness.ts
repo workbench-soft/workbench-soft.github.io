@@ -5,7 +5,8 @@ import { replayRun } from '../src/shared/machine-replay.ts';
 import type { waitForCreditPeer } from './kinetic-profile-acceptance-credit-peer.ts';
 
 type State = Awaited<ReturnType<typeof waitForCreditPeer>>;
-type Witness = { tick: number; live: Body[]; progress: number[]; signals: string[] };
+type Cost = { batches: number; keys: number; jsonBytes: number; putMs: number; durableMs: number };
+type Witness = { tick: number; live: Body[]; progress: number[]; signals: string[]; cost: Cost };
 const fields = ['x', 'y', 'a', 'vx', 'vy', 'spin'] as const;
 const marker = 'KINETIC_TEST_LIVE_CHECKPOINT ';
 
@@ -47,6 +48,12 @@ function differences(actual: Body[], expected: Body[], exact: boolean) {
 export async function verifyCheckpointWitness(state: State, file: string) {
   const tick = state.runControl.tick;
   const witness = await witnessAt(file, tick);
+  const { cost } = witness;
+  assert.equal(cost.batches, 1, 'Periodic checkpoint must use one write batch');
+  assert.equal(cost.keys, 1, 'Idle active sandbox must write only the checkpoint key');
+  assert.ok(Number.isSafeInteger(cost.jsonBytes) && cost.jsonBytes > 0);
+  assert.ok(Number.isFinite(cost.putMs) && cost.putMs >= 0);
+  assert.ok(Number.isFinite(cost.durableMs) && cost.durableMs >= cost.putMs);
   const local = differences(state.live, witness.live, true);
   assert.deepEqual(state.progress, witness.progress);
   assert.deepEqual(state.signals, witness.signals);
@@ -56,4 +63,5 @@ export async function verifyCheckpointWitness(state: State, file: string) {
   // differences visible; they are not the same-runtime recovery oracle.
   const crossRuntime = differences(state.live, replayRun(state.design, state.level, tick), false);
   console.info('KINETIC_ACTIVE_CRASH_CROSS_RUNTIME_DELTA', JSON.stringify({ tick, ...crossRuntime }));
+  return cost;
 }
