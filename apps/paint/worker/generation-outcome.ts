@@ -1,6 +1,6 @@
 import type { PaintRoom } from './room';
 import type { MemberRecord, Receipt } from './record';
-import { documentV2Limits } from '../../../src/paint/collaboration/document-v2-types';
+import { provesStaleGeneration } from './generation-outcome-window';
 import { fail } from './errors';
 import { readGeneration } from './generation-input';
 
@@ -30,17 +30,7 @@ export async function generationOutcome(room: PaintRoom, member: MemberRecord, i
   }
   const epoch = record.epoch!;
   const revision = record.revision;
-  const keys = record.generationReceipts ?? [];
-  const distance = epoch - expectedEpoch;
-  if (
-    revision <= expectedRevision ||
-    distance < 0 ||
-    distance > documentV2Limits.generationReceipts ||
-    (distance > 0 &&
-      (keys.length !== Math.min(epoch - 1, documentV2Limits.generationReceipts) ||
-        new Set(keys).size !== keys.length ||
-        keys.includes(key)))
-  )
+  if (!provesStaleGeneration(record, expectedEpoch, expectedRevision, key))
     fail(409, 'generation-outcome-unknown');
   return { v: 1, type: 'generation-rejected', id, expectedEpoch, expectedRevision, epoch, revision };
 }
