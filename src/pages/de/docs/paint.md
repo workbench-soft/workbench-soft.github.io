@@ -18,6 +18,10 @@ Rechteck, Ellipse, Zauberstab und intelligente Vorder-/Hintergrundauswahl isolie
 
 Aktive Ebene wählen, Reihenfolge, Sichtbarkeit, Sperre, Deckkraft und Mischmodus ändern. Rückgängig/Wiederholen nutzt den Verlauf. Ein Projekt erhält die Ebenen, ein Bildexport fasst die sichtbaren Ebenen zusammen. Mit leerem Arbeitsbereich, Leertaste oder mittlerer Maustaste verschieben. Das Rad zoomt um den Zeiger oder verschiebt je nach Einstellung. Anpassen, tatsächliche Größe, Zwei-Finger-Geste und Pfeiltasten im Handwerkzeug ändern nur die Ansicht.
 
+## Automatische Farbkorrektur
+
+Öffnen Sie die Farbkorrektur und wählen Sie **Professionelle automatische Farbkorrektur**. Auto zeigt die vorgeschlagenen Werte und kann die Belichtung beibehalten, um bewusst helle oder dunkle Bildstimmungen zu erhalten. Vergleichen Sie Vorher und Nachher und ändern Sie die Werte bei Bedarf vor dem Anwenden.
+
 ## Exportieren
 
 Export oder Ctrl/Command+S öffnet PNG-, JPEG- und WebP-Export. Größe oder Vorgabe, Seitenverhältnis, Qualität und Hintergrund einstellen. JPEG unterstützt keine Transparenz. Zum Weiterbearbeiten das Projekt separat speichern.
