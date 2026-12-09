@@ -91,3 +91,37 @@ on classified quota failures, projecting only previous/current UTC-day aggregate
 row reads, row writes, duration and estimated requests. No object-level or user
 traffic is queried. Missing or rejected analytics are not treated as zero;
 usage telemetry is not a billing counter and cannot substitute for live recovery.
+
+## 2026-12-09: live tests at most once a day
+
+### Problem
+
+- **Still per deploy** after the daily sweep landed, each Games deploy still
+  opened live rooms through `kinetic-production-smoke.ts`, each Pages run
+  still started Paint production smoke, and Runner production smoke ran
+  every 6 hours. Main gets about 200 deploys a day.
+- **Owner's rule** live tests against production MUST run at most once a
+  day, all from one sweep.
+
+### Change
+
+- **One sweep** `kinetic-production-sweep.yml` is the only automatic trigger
+  of a live test. At 21:30 UTC it dispatches the 10 Kinetic suites, the
+  Kinetic room smoke (`kinetic-live-room-diagnostics.yml`), Paint production
+  smoke and Runner production smoke.
+- **Write guard** before it dispatches, `scripts/live-quota-guard.ts` reads
+  today's account-wide `rowsWritten` from `durableObjectsPeriodicGroups`.
+  The sweep skips with a warning when today already holds 50,000 rows or
+  more, or when the analytics answer is missing.
+- **Deploy check** the Games deploy runs `kinetic-production-smoke.ts` with
+  `KINETIC_SMOKE_ROOMS=0`: release, pages and profile availability over
+  HTTP, and no room.
+- **Manual runs** each live workflow keeps `workflow_dispatch`. The room
+  diagnostic runs its tests on push and its live probe only on dispatch.
+  Runner smoke loses its 6-hour schedule, Paint smoke its `workflow_run`.
+
+### Check
+
+- **Daily total** the next full UTC day MUST stay well under 100,000 rows.
+- **Sweep** its run MUST log `LIVE_QUOTA_GUARD` with today's rows and the
+  dispatched workflows.
