@@ -1,6 +1,7 @@
 name: Kinetic community acceptance
 
-# Community remains disabled in production. This workflow uses only disposable loopback storage.
+# This workflow uses only disposable loopback storage. A push that switches the reviewed
+# community flag also runs it, so the deploy can wait for this exact-source acceptance.
 on:
   push:
     branches: [main]
@@ -16,6 +17,14 @@ on:
       - 'apps/games/src/kinetic/community*.ts'
       - 'apps/games/scripts/kinetic-community-acceptance*'
       - 'apps/games/scripts/kinetic-community-moderator-deploy*.ts'
+      - 'apps/games/scripts/kinetic-community-deploy-policy*.ts'
+      - 'apps/games/scripts/kinetic-community-live*.ts'
+      - 'apps/games/scripts/kinetic-community-rollout*.ts'
+      - 'apps/games/scripts/kinetic-profile-deploy.ts'
+      - 'apps/games/scripts/kinetic-profile-activation-gate*.ts'
+      - 'apps/games/scripts/kinetic-publication-deploy-policy*.ts'
+      - 'apps/games/scripts/kinetic-release-publication*.ts'
+      - 'apps/games/kinetic-profile-production.json'
       - 'apps/games/scripts/kinetic-custom-acceptance*.ts'
       - 'apps/games/scripts/kinetic-smoke-accessibility.ts'
       - 'apps/games/scripts/kinetic-tutorial-dismiss.ts'
@@ -70,7 +79,7 @@ jobs:
       - name: Check Games lint and strict types
         run: mise x -- pnpm lint && mise x -- pnpm typecheck
       - name: Run community and erasure regressions
-        run: mise x -- pnpm exec vitest run machine-community machine-profile-community-erasure kinetic-community-moderator-deploy kinetic-release-publication community-client community-filters community-owner-client community-moderation-client CommunityMissionBrowser CommunityModerationPanel CommunityPublicationControls
+        run: mise x -- pnpm exec vitest run machine-community machine-profile-community-erasure kinetic-community-moderator-deploy kinetic-community-deploy-policy kinetic-community-live kinetic-profile-activation-gate kinetic-publication-deploy-policy kinetic-release-publication community-client community-filters community-owner-client community-moderation-client CommunityMissionBrowser CommunityModerationPanel CommunityPublicationControls
       - run: mise run build
       - name: Exercise real community moderation and alarm-driven owner erasure
         run: bash scripts/kinetic-community-acceptance.sh

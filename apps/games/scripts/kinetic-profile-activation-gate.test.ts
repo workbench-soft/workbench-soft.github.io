@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest';
-import { profileAcceptanceState } from './kinetic-profile-activation-gate.ts';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { profileAcceptanceState, waitForCommunityAcceptance } from './kinetic-profile-activation-gate.ts';
 
 const expected = 'a'.repeat(40);
 const run = {
@@ -9,6 +9,10 @@ const run = {
   status: 'completed',
   conclusion: 'success',
 };
+afterEach(() => {
+  vi.unstubAllGlobals();
+  vi.restoreAllMocks();
+});
 const state = (...workflow_runs: object[]) => profileAcceptanceState({ workflow_runs }, expected);
 
 describe('Exact profile activation acceptance gate', () => {
@@ -25,5 +29,19 @@ describe('Exact profile activation acceptance gate', () => {
     expect(state({ ...run, conclusion: 'failure' }, run)).toBe('failure');
     expect(state({ ...run, conclusion: 'cancelled' })).toBe('failure');
     expect(() => profileAcceptanceState({}, expected)).toThrow('Invalid acceptance metadata');
+  });
+
+  it('waits for the exact community acceptance workflow run', async () => {
+    const fetcher = vi.fn<typeof fetch>().mockResolvedValueOnce(Response.json({ workflow_runs: [run] }));
+    vi.stubGlobal('fetch', fetcher);
+    const log = vi.spyOn(console, 'info').mockImplementation(() => {});
+    await waitForCommunityAcceptance(expected, 'token');
+    const url = new URL(String(fetcher.mock.calls[0][0]));
+    expect(url.pathname).toBe(
+      '/repos/workbench-soft/workbench-soft.github.io/actions/workflows/kinetic-community-acceptance.yml/runs',
+    );
+    expect(url.searchParams.get('head_sha')).toBe(expected);
+    expect(log.mock.calls[0][0]).toBe('KINETIC_COMMUNITY_ACTIVATION_GATE');
+    await expect(waitForCommunityAcceptance(undefined, 'token')).rejects.toThrow('credentials missing');
   });
 });

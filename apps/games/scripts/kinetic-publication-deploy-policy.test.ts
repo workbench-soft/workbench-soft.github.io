@@ -20,15 +20,15 @@ const config = (value = '0', community = '0', pending = value) =>
   });
 
 describe('Private publication deployment policy', () => {
-  it('requires explicit flags, with community disabled', () => {
+  it('requires explicit flags, including a valid community flag', () => {
     expect(publicationDeploymentState(flags())).toBe('disabled');
     expect(publicationDeploymentState(flags('1'))).toBe('enabled');
     expect(publicationConfigState(config('1'))).toBe('enabled');
     expect(() => publicationDeploymentState(flags().slice(0, 1))).toThrow('Missing or ambiguous');
     expect(() => publicationDeploymentState([...flags(), flags()[0]])).toThrow('Missing or ambiguous');
     expect(() => publicationConfigState(config('2'))).toThrow('Invalid publication flag');
-    expect(() => publicationConfigState(config('0', '1'))).toThrow('separate review');
-    expect(() => publicationDeploymentState(flags('0', '1'))).toThrow('separate review');
+    expect(publicationConfigState(config('0', '1'))).toBe('disabled');
+    expect(() => publicationDeploymentState(flags('0', '2'))).toThrow('Invalid publication flag');
   });
 
   it('requires disabled local defaults and already active profile deletion', () => {
@@ -75,5 +75,6 @@ describe('Private publication deployment policy', () => {
       '--var',
       'COMMUNITY_API_ENABLED:0',
     ]);
+    expect(publicationDeploymentArgs('enabled', 'enabled').slice(2)).toEqual(['--var', 'COMMUNITY_API_ENABLED:1']);
   });
 });
