@@ -15,14 +15,22 @@ test('queries exactly two UTC dates with aggregate account metrics', () => {
 });
 
 test('projects only daily numbers, distinguishing an observed zero from missing data', () => {
-  const value = { data: { viewer: { accounts: [{
-    periodic: [
-      { dimensions: { date: '2026-12-08' }, sum: { rowsWritten: 101_814, rowsRead: 10, duration: 23 } },
-      { dimensions: { date: '2026-12-09' }, sum: { rowsWritten: 0, rowsRead: -1 } },
-    ],
-    invocations: [{ dimensions: { date: '2026-12-09' }, sum: { requests: 24 } }],
-    privateField: 'not projected',
-  }] } } };
+  const value = {
+    data: {
+      viewer: {
+        accounts: [
+          {
+            periodic: [
+              { dimensions: { date: '2026-12-08' }, sum: { rowsWritten: 101_814, rowsRead: 10, duration: 23 } },
+              { dimensions: { date: '2026-12-09' }, sum: { rowsWritten: 0, rowsRead: -1 } },
+            ],
+            invocations: [{ dimensions: { date: '2026-12-09' }, sum: { requests: 24 } }],
+            privateField: 'not projected',
+          },
+        ],
+      },
+    },
+  };
   assert.deepEqual(roomQuotaEvidence(value, now), [
     { date: '2026-12-08', rowsWritten: 101_814, rowsRead: 10, durationGbSeconds: 23, requestsEstimate: null },
     { date: '2026-12-09', rowsWritten: 0, rowsRead: null, durationGbSeconds: null, requestsEstimate: 24 },

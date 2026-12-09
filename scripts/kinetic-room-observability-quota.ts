@@ -35,8 +35,12 @@ function metric(groups: unknown, day: string, key: string): number | null {
 
 export function roomQuotaEvidence(value: unknown, now: number) {
   const response = object(value);
-  if (response.errors !== undefined && response.errors !== null &&
-      (!Array.isArray(response.errors) || response.errors.length)) return null;
+  if (
+    response.errors !== undefined &&
+    response.errors !== null &&
+    (!Array.isArray(response.errors) || response.errors.length)
+  )
+    return null;
   const accounts = object(object(response.data).viewer).accounts;
   if (!Array.isArray(accounts) || accounts.length !== 1) return null;
   const account = object(accounts[0]);
