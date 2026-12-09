@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import type { MachinePhase } from '../shared/machine-phase.ts';
 import type { Part } from '../shared/machine.ts';
 import { getLevel } from '../shared/machine-levels.ts';
 import { fitCamera, sceneBounds } from './viewport-fit.ts';
@@ -10,6 +11,8 @@ const beam: Part = { id: 'beam', kind: 'beam', x: 820, y: 500, a: Math.PI / 2 };
 function view() {
   return {
     current: new Map([[ball.id, ball]]),
+    design: { parts: [ball], links: [] },
+    phase: 'edit' as MachinePhase,
     selected: ball.id,
     selectedIds: new Set([ball.id]),
     level: 0,
