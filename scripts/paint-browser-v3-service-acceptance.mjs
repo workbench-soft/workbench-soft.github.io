@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { digest, draw } from './paint-browser-collaboration-utils.mjs';
 import { joinRoom, roomInvite, shareRoom, waitRoomPixels, waitRoomSaved } from './paint-browser-authenticated-ui.mjs';
 import { browserDiagnostics } from './paint-browser-diagnostics.mjs';
-import { versionedHarness } from './paint-browser-versioned-harness.mjs';
+import { verifyV2DefaultInV3Harness, versionedHarness } from './paint-browser-versioned-harness.mjs';
 import { verifyLostV3Correction } from './paint-browser-v3-lost-correction.mjs';
 import { verifyV3OfflineRaster } from './paint-browser-v3-offline-raster.mjs';
 import { verifyV3Resize } from './paint-browser-v3-resize.mjs';
@@ -16,12 +16,14 @@ export async function verifyV3ServiceBrowser(browser, url) {
   );
   let phase = 'startup';
   try {
+    phase = 'V3-compatible editor creates V2 by default';
+    await verifyV2DefaultInV3Harness(client);
     let owner = await client();
     phase = 'share and join with correction protocol';
     await shareRoom(owner);
     const editorInvitation = await roomInvite(owner, 'editor');
     const viewerInvitation = await roomInvite(owner, 'viewer');
-    let peer = await client({ testUpscale: true });
+    let peer = await client({ joinOnly: true, testUpscale: true });
     await joinRoom(peer, editorInvitation, 'Independent editor');
     await waitV3Generation(peer, 1);
 
@@ -72,7 +74,7 @@ export async function verifyV3ServiceBrowser(browser, url) {
     phase = 'fresh touch viewer after full service restart';
     await Promise.all(contexts.splice(0).map((context) => context.close()));
     await service.restart();
-    const viewer = await client({ viewport: { width: 390, height: 844 }, hasTouch: true });
+    const viewer = await client({ viewport: { width: 390, height: 844 }, hasTouch: true, joinOnly: true });
     await joinRoom(viewer, viewerInvitation, 'Fresh V3 viewer');
     const fresh = await waitV3Generation(viewer, 5);
     assert.deepEqual(fresh.entries, before.entries);

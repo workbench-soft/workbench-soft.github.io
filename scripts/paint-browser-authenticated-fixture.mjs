@@ -10,17 +10,23 @@ import { authorizedDocument, authorizedServerDocument } from './paint-browser-au
 import { authorizedSource, invokeAuthorizedPort } from './paint-browser-authenticated-source.mjs';
 import { installAuthorizedSockets } from './paint-browser-authenticated-sockets.mjs';
 import { authorizedV3ServerDocument } from './paint-browser-authenticated-v3-document.mjs';
+import { roomV3Rollout } from '../src/paint/collaboration/room-v3-rollout.ts';
 
 const sendPresence = installAuthorizedSockets();
 window.paintAuthorized = {
   async install(origin, enableV3 = false) {
     await uninstallSharedRooms(document);
+    const rollout = roomV3Rollout({
+      PUBLIC_PAINT_ENABLE_V3: enableV3 ? 'true' : 'false',
+      PUBLIC_PAINT_CREATE_V3_ROOMS: enableV3 === true ? 'true' : 'false',
+      PUBLIC_PAINT_ENABLE_V3_GENERATIONS: enableV3 ? 'true' : 'false',
+    });
     installSharedRooms(document, {
       create: () =>
         createSharedRoomCoordinator({
           target: document,
           api: createRoomApi({ origin }),
-          ...(enableV3 ? { v3: { origin, createRooms: true, enableGenerations: true } } : {}),
+          ...(rollout ? { v3: { ...rollout, origin } } : {}),
         }),
       automatic: false,
     });

@@ -4,6 +4,7 @@ import { createRoomControlsState } from './room-controls-state';
 import { sharedRoomErrorCode } from './shared-room-errors';
 import { SharedRoomFailure } from './room-api';
 import { forwardRoomControls } from './room-controls-forwarding';
+import { roomV3Rollout } from './room-v3-rollout';
 import type { RoomControlsInvocation } from './room-controls-forwarding';
 import type { SharedRoomCoordinator } from './room-coordinator';
 
@@ -31,16 +32,11 @@ export function installSharedRooms(
       import('./room-coordinator').then((module) =>
         module.createSharedRoomCoordinator({
           target,
-          ...(import.meta.env.PUBLIC_PAINT_ENABLE_V3 === 'true'
-            ? {
-                v3: {
-                  createRooms: true,
-                  ...(import.meta.env.PUBLIC_PAINT_ENABLE_V3_GENERATIONS === 'true'
-                    ? { enableGenerations: true as const }
-                    : {}),
-                },
-              }
-            : {}),
+          v3: roomV3Rollout({
+            PUBLIC_PAINT_ENABLE_V3: import.meta.env?.PUBLIC_PAINT_ENABLE_V3,
+            PUBLIC_PAINT_CREATE_V3_ROOMS: import.meta.env?.PUBLIC_PAINT_CREATE_V3_ROOMS,
+            PUBLIC_PAINT_ENABLE_V3_GENERATIONS: import.meta.env?.PUBLIC_PAINT_ENABLE_V3_GENERATIONS,
+          }),
         }),
       )
     )

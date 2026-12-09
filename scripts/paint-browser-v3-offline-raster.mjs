@@ -29,7 +29,7 @@ export async function verifyV3OfflineRaster({ editor, peer, url, content, servic
     assert.equal(await digest(peer), raw);
 
     await editor.close();
-    const reopened = await authorizedPage(context, url, content, serviceOrigin, errors, true);
+    const reopened = await authorizedPage(context, url, content, serviceOrigin, errors, 'join-only');
     await reopened.getByRole('button', { name: 'Saved shared projects' }).click();
     const saved = reopened.getByRole('dialog', { name: 'Saved shared projects' });
     await saved.getByRole('button', { name: 'Reconnect and retry changes' }).click();
