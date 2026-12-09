@@ -1,6 +1,6 @@
 import { PARTS, type Blueprint } from '../../shared/machine.ts';
 import { CUSTOM_EXTRA_GOAL_LIMIT, type CustomExtraGoal } from '../../shared/machine-custom-goals.ts';
-import { objectiveCopy } from '../../kinetic/custom-objective-copy-more.ts';
+import { objectiveCopy } from '../../kinetic/custom-objective-copy.ts';
 
 type Props = {
   design: Blueprint;
