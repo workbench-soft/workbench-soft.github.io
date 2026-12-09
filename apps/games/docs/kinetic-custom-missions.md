@@ -996,3 +996,43 @@ moderator and then a replacement identity, verifies the preserved quarantined
 revision, denies old and revoked sessions and outstanding transfers, and
 confirms erasing the replacement does not erase an unrelated author's approved
 mission. No live moderator is created or configured by the test.
+
+### Disabled-state moderator readiness
+
+After explicit owner approval, provide the opaque ID of a dedicated, active
+guest profile using the GitHub Actions secret
+`KINETIC_COMMUNITY_MODERATOR_PROFILE_ID`. Never put cookies or transfer
+codes in CI. The guarded deployment accepts a valid ID only with profile
+creation/deletion and private publication enabled, checks the resulting
+binding and logs only whether it is configured. Removing the selection
+and redeploying must remove the binding. Community remains off.
+
+On the Games origin, open the browser console on the dedicated signed-in
+device to obtain the authenticated profile ID (no credential export):
+
+```js
+const profileId = (await (await fetch('/games/profile/kinetic/read', {
+  method: 'POST', credentials: 'same-origin', cache: 'no-store'
+})).json()).profileId;
+console.log(profileId);
+```
+
+After provisioning and a successful guarded deploy, use that same device:
+
+```js
+const readiness = await fetch('/games/profile/kinetic/community-moderator-ready', {
+  method: 'POST', credentials: 'same-origin', cache: 'no-store',
+  headers: {'Content-Type': 'application/json'},
+  body: JSON.stringify({expectedProfileId: profileId})
+});
+console.log(readiness.status, await readiness.json());
+```
+
+Only the selected identity with a live session receives 200 and
+`{"ready":true}`. Anonymous, wrong-profile, revoked and erased sessions
+are denied. The endpoint returns no identity or catalog data, uses existing
+ingress admission and grants no moderation authority while community is
+disabled. It closes when community is enabled. The isolated readiness
+scenario verifies the catalog and review actions stay disabled. Actual
+operator selection, readiness confirmation and reviewed activation remain
+separate. The current production config selects no moderator.
