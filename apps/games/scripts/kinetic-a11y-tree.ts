@@ -25,7 +25,8 @@ export async function computedEditorTree(page: Page, label: string, running = fa
   assert.ok(find('combobox', 'Select a placed part'));
   assert.ok(find('combobox', 'Connections of selected part'));
   assert.ok(find('combobox', 'Port on selected part'));
-  for (const name of ['X (px)', 'Y (px)', 'Rotation (degrees)']) assert.ok(find('spinbutton', name), name);
+  // Precise pose fields are decimal text inputs so a comma decimal works (#1161).
+  for (const name of ['X (px)', 'Y (px)', 'Rotation (degrees)']) assert.ok(find('textbox', name), name);
   for (const name of ['Copy 1 part', 'Duplicate 1 part', 'Delete 1 part', 'Paste']) {
     const node = find('button', name);
     assert.ok(node, 'Computed accessible button: ' + name);

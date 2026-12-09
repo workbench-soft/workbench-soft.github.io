@@ -23,6 +23,10 @@ export async function nativeReflowTools(page: Page, watch: HistoryWatch) {
     'zoom-out',
     'zoom-reset',
     'zoom-in',
+    'quality-auto',
+    'quality-low',
+    'quality-medium',
+    'quality-high',
     'reset-view',
   ]);
   await page.keyboard.press('p');
