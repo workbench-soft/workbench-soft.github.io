@@ -29,6 +29,7 @@ export async function coordinatorGenerationFixture(role: SharedRoomRole, enabled
   await storage.save(record);
   let busy = false;
   const detach = vi.fn<() => void>();
+  const exportProject = vi.fn<() => void>();
   const attachV3 = vi.fn<NonNullable<SharedEditorPort['attachV3']>>(async (_projection, _commands, guard) => {
     guard();
     return { replace: async () => {}, refresh: () => {}, detach };
@@ -37,7 +38,7 @@ export async function coordinatorGenerationFixture(role: SharedRoomRole, enabled
     attachV3,
     busy: () => busy,
     prepare: async () => {},
-    exportProject: () => {},
+    exportProject,
   });
   registerPaintPort(target, 'sharing-source', {});
   const deletions: unknown[] = [];
@@ -65,6 +66,8 @@ export async function coordinatorGenerationFixture(role: SharedRoomRole, enabled
   return {
     ...f,
     coordinator,
+    target,
+    exportProject,
     storage,
     record,
     attachV3,
