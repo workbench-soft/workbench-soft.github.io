@@ -42,7 +42,9 @@ export async function coordinatorGenerationFixture(role: SharedRoomRole, enabled
   });
   registerPaintPort(target, 'sharing-source', {});
   const deletions: unknown[] = [];
+  const networkRequests: string[] = [];
   const fetch: typeof globalThis.fetch = async (input, init) => {
+    networkRequests.push((init?.method ?? 'GET') + ' ' + new URL(String(input)).pathname);
     if (init?.method !== 'DELETE') return f.options.fetch!(input, init);
     deletions.push({ path: new URL(String(input)).pathname, body: JSON.parse(String(init.body)) });
     if (role !== 'owner') return new Response(null, { status: 403 });
@@ -73,6 +75,7 @@ export async function coordinatorGenerationFixture(role: SharedRoomRole, enabled
     attachV3,
     detach,
     deletions,
+    networkRequests,
     legacy,
     busy: (value: boolean) => {
       busy = value;
