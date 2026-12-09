@@ -89,6 +89,10 @@ proxy denied external requests. The React shell, Recent project identity, recove
 project download, floating Inpaint and local repair preview passed. The floating review accessibility
 scan reported zero violations. The observed engine SHA-256 was
 `bf7ab4b56375cac05e90c3c7f421865a45560b575175643eb8ccbe978aece62b`.
+
+A second Linux check closed Chromium and the launcher, then started both again from the cached
+build with Git restricted to local reads and the build command disabled. Recent recovered the exact
+brush pixels and the Undo/Redo states in the same persistent browser profile.
 Physical Windows shortcut, disconnect and cold restart checks and cached model inference remain open.
 
 ## Physical Windows acceptance
