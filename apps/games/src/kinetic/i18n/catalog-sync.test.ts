@@ -1,15 +1,23 @@
+import { readdirSync, readFileSync } from 'node:fs';
+import { join, relative } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { compareCatalogue } from './catalogue-check.ts';
 import { registeredCatalogues } from './define.ts';
 import { KINETIC_LANGS } from './lang.ts';
 
-const sources = import.meta.glob<string>(['../*-copy*.ts', '../../components/kinetic/**/*-copy*.ts', '!**/*.test.ts'], {
-  query: '?raw',
-  import: 'default',
-  eager: true,
-});
-
-const loaders = import.meta.glob(['../*-copy*.ts', '../../components/kinetic/**/*-copy*.ts', '!**/*.test.ts']);
+const here = import.meta.dirname;
+const copyFiles = (dir: string): string[] =>
+  readdirSync(dir, { withFileTypes: true }).flatMap((entry) =>
+    entry.isDirectory()
+      ? copyFiles(join(dir, entry.name))
+      : /-copy[^/]*\.tsx?$/.test(entry.name) && !/\.test\.tsx?$/.test(entry.name)
+        ? [join(dir, entry.name)]
+        : [],
+  );
+const files = [...copyFiles(join(here, '..')), ...copyFiles(join(here, '../../components/kinetic'))];
+const key = (file: string) => relative(here, file).replaceAll('\\', '/');
+const sources = Object.fromEntries(files.map((file) => [key(file), readFileSync(file, 'utf8')]));
+const loaders = Object.fromEntries(files.map((file) => [key(file), () => import(/* @vite-ignore */ file)]));
 
 /** Modules named `*-copy` that copy machine parts, not text. */
 const NOT_TEXT = new Set(['../clipboard-copy.ts', '../group-copy-selection.ts']);
