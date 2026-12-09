@@ -3,11 +3,16 @@ import { isSelected } from './selection-state.ts';
 import type { EditorState } from './state.ts';
 import { sceneBounds, type Bounds } from './viewport-fit.ts';
 
-type Scene = Pick<EditorState, 'current' | 'selected' | 'selectedIds' | 'level' | 'orbit' | 'yaw' | 'pitch'>;
+type Scene = Pick<EditorState, 'current' | 'design' | 'phase' | 'selected' | 'selectedIds' | 'level' | 'orbit' | 'yaw' | 'pitch'>;
 type View = Pick<EditorState, 'width' | 'height' | 'scale' | 'ox' | 'oy'>;
 
 export function workbenchBounds(s: Scene, selection = false, includeEmptyContext = true) {
-  const parts = [...s.current.values()].filter((part) => !selection || isSelected(s, part.id));
+  // Frame the authored mechanism, not physics bodies that have rolled or fallen away.
+  const parts = selection
+    ? [...s.current.values()].filter((part) => isSelected(s, part.id))
+    : s.phase === 'edit'
+      ? [...s.current.values()]
+      : s.design.parts;
   const goals = selection ? [] : (getLevel(s.level)?.goals ?? []);
   if (!parts.length && !goals.length && (selection || !includeEmptyContext)) return;
   return sceneBounds(parts, goals, s.orbit ? s : undefined);

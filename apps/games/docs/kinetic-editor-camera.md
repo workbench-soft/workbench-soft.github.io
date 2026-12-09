@@ -9,9 +9,11 @@ link creation and edit acceptance remain server-authoritative.
 
 ### Camera and touch
 
-- **Fit** frames the current scene and mission targets. **More view controls**
-  offers **Fit selection** and **Reset view**. Selection fitting also works for
-  locked fixtures and viewers. Reset view changes only the camera.
+- **Fit** frames the edited mechanism and mission targets. During and after a
+  simulation it uses the authored starting positions, so fallen or displaced
+  parts do not pull the camera away. **More view controls** offers **Fit
+  selection** (current positions, including locked fixtures and viewers) and
+  **Reset view**. Reset view changes only the camera.
 - Fit includes rotated part bounds and the 3D rendering envelope. It can go
   below 0.15× to fit wide scenes on small canvases. Zooming in from a fitted
   overview starts at the displayed scale and caps at 3×.
