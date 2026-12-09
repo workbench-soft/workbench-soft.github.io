@@ -18,6 +18,10 @@ Usa rectángulo, elipse, varita mágica o selección inteligente de primer plano
 
 Elige capa activa, orden, visibilidad, bloqueo, opacidad y mezcla. Deshacer y rehacer restauran el historial. Guardar proyecto conserva capas, exportar aplana el resultado visible. Desplaza desde el espacio vacío, con Espacio o botón central. La rueda amplía alrededor del puntero o desplaza según el ajuste. Ajustar, tamaño real, gesto de dos dedos y flechas de la herramienta Mano modifican la vista, no la resolución.
 
+## Corrección de color automática
+
+Abre la corrección de color y elige **Corrección de color automática profesional**. Auto muestra los valores propuestos y puede conservar la exposición para mantener una iluminación intencionalmente clara u oscura. Compara el antes y el después y ajusta los valores antes de aplicarlos.
+
 ## Exportación
 
 Export o Ctrl/Command+S abre la exportación PNG, JPEG o WebP. Elige dimensiones o preajuste, proporciones, calidad y fondo. JPEG no conserva transparencia. Guarda aparte el proyecto editable.

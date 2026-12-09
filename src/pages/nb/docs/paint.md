@@ -18,6 +18,10 @@ Bruk rektangel, ellipse, tryllestav eller fargebasert smart forgrunns-/bakgrunns
 
 Velg aktivt lag, rekkefølge, synlighet, lås, opasitet og blandingsmodus. Angre og gjør om bruker redigeringshistorikken. Prosjektlagring bevarer lagene; bildeeksport flater ut det synlige resultatet. Flytt fra tomt område, med mellomromstasten eller midtre museknapp. Hjulet zoomer rundt pekeren eller flytter etter innstillingen. Tilpass, faktisk størrelse, klyp med to fingre og piltaster i håndverktøyet endrer bare visningen.
 
+## Automatisk fargekorrigering
+
+Åpne fargekorrigering og velg **Profesjonell automatisk fargekorrigering**. Auto viser de foreslåtte verdiene og kan beholde eksponeringen i bevisst lyse eller mørke motiver. Sammenlign før og etter og juster verdiene før du bruker dem.
+
 ## Eksport
 
 Export eller Ctrl/Command+S åpner PNG-, JPEG- eller WebP-eksport. Velg størrelse eller forhåndsinnstilling, proporsjoner, kvalitet og bakgrunn. JPEG bevarer ikke gjennomsiktighet. Lagre prosjektet separat for videre redigering.

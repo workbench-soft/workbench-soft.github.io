@@ -118,6 +118,8 @@ available. Keep the check bounded by the existing sample count.
 - Auto MUST retain a deliberate high-key look when the whole tonal range is
   lifted and diffuse highlights have usable headroom. It MUST still recover
   tones in a strongly backlit foreground and protect highlight detail.
+- A dark scene MUST receive at most +0.3 EV from the low-key recovery path.
+  The path MUST require spread in upper tones and clear highlight headroom.
 - Auto MUST avoid lifting the black floor in a scene whose shadow percentile
   is already at zero. With no global exposure headroom it MUST reserve shadow
   recovery for scenes with meaningful separation between subject and highlights.
