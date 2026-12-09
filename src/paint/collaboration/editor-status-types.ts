@@ -11,6 +11,7 @@ export type EditorStatusError =
   | 'rejected-copy';
 export type EditorStatusSnapshot = Readonly<{
   projectName: string;
+  historicalEpoch?: number;
   role: SharedRole;
   connection: 'connecting' | 'connected' | 'offline';
   providerSynced: boolean;
