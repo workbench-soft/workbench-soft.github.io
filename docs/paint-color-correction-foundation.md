@@ -66,6 +66,10 @@ deterministic alpha/mask-weighted sample pass; locked temperature and tint do
 not generate a white-balance rationale. This is a conservative heuristic,
 not a skin-tone classifier or independently validated photographic correction.
 
+When bright detail limits a positive exposure proposal to zero, a scene with
+an illuminated upper tonal range and dark shadows can still receive bounded
+shadow recovery. Intentional low-key scenes and locked shadows remain protected.
+
 The Auto producer and asynchronous reply admission share one explicit basic
 control limit table: exposure ±0.8 EV in tenths, shadows 0–12, highlights
 −18–0, temperature ±14, tint ±12, and vibrance either 0 or 5. The remaining

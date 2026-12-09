@@ -41,7 +41,9 @@ export function proposeAutoCorrection(
         if (exposure > headroom) reasons.push('highlight-headroom');
         if (Math.abs(proposed.values.exposure) >= 0.1) reasons.push('exposure');
       }
-      if (!locked.has('shadows') && metrics.low < 0.055 && metrics.median > 0.1) {
+      // Backlit scenes can need shadow recovery even when bright detail blocks all global gain.
+      const backlit = proposed.values.exposure === 0 && reasons.includes('highlight-headroom') && metrics.high >= 0.3;
+      if (!locked.has('shadows') && metrics.low < 0.055 && (metrics.median > 0.1 || backlit)) {
         proposed.values.shadows = Math.round(clamp((0.055 - metrics.low) * 210, ...autoLimits.shadows));
         if (proposed.values.shadows) reasons.push('shadow-detail');
       }

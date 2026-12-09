@@ -33,6 +33,8 @@ proposal or adjust exposure, light, color, curves, levels, HSL and grading
 manually. While Auto analyzes, the same button becomes Cancel Auto analysis;
 manual edits also cancel pending automatic changes. Auto shows its changed values
 and switches the preview to After; if strength was zero, Auto restores 100%.
+For backlit images, Auto can lift dark foreground shadows without raising the
+bright background through global exposure.
 The draft is active as soon as you open the panel. Compare Before and After or
 set strength to zero to view the original. Apply saves an editable recipe;
 Cancel leaves your artwork unchanged. Add, duplicate, reorder or remove
