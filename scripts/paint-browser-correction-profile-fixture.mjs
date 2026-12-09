@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 
 // Synthetic 4×2 RGBA PNG with a Little CMS 2.19 RGB ICC profile.
 // D65 white, Display P3 primaries, gamma 2.2. No third-party image data.
@@ -20,10 +21,18 @@ export function assertProfileAlpha(pixels) {
   );
 }
 
-export function assertRetainedProfile(layer) {
+export function assertTaggedSource(layer) {
   assert.equal(layer.retainedSourcePng, true);
   assert.equal(layer.png, 'data:image/png;base64,' + tagged);
+}
+
+export function assertRetainedProfile(layer) {
+  assertTaggedSource(layer);
   assert.equal(layer.colorCorrection.recipe.values.exposure, 0.5);
+}
+
+export function taggedLayerFile() {
+  return { name: 'icc-layer.png', mimeType: 'image/png', buffer: Buffer.from(tagged, 'base64') };
 }
 
 export async function openPaint(page, url) {
@@ -31,9 +40,21 @@ export async function openPaint(page, url) {
   await page.waitForFunction(() => document.querySelector('#layerList .layer-row'));
 }
 
-export async function reloadRecoveredProfile(page) {
-  await page.waitForFunction(() =>
-    document.querySelector('#recoveryStatus')?.textContent.startsWith('Saved locally: icc-rgb.png.'),
+export async function openProfileProject(page, name, buffer) {
+  await page.locator('#projectFile').setInputFiles({ name, mimeType: 'application/json', buffer });
+  await page.waitForFunction(() => document.querySelector('#status').textContent === 'Layered project opened.');
+}
+
+export async function saveProfileProject(page) {
+  const download = page.waitForEvent('download');
+  await page.locator('#projectSave').click();
+  return readFile(await (await download).path());
+}
+
+export async function reloadRecoveredProfile(page, name = 'icc-rgb.png') {
+  await page.waitForFunction(
+    (expected) => document.querySelector('#recoveryStatus')?.textContent.startsWith('Saved locally: ' + expected + '.'),
+    name,
   );
   await page.reload();
   await page.waitForFunction(
