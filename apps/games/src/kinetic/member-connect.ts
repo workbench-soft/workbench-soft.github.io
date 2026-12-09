@@ -46,7 +46,8 @@ export async function enrollMember(room: string, url: URL, request: typeof fetch
     throw new MembershipError(offlineWorkshopCopy().busy, true, true);
   if (!response.ok) throw new MembershipError('Room membership unavailable.', response.status >= 500);
   const member: unknown = await response.json().catch(() => undefined);
-  if (!isParticipant(member)) throw new MembershipError('Invalid room membership response.');
+  // A deploy or an edge error page can answer 200 with a body that is not a participant; retry it.
+  if (!isParticipant(member)) throw new MembershipError('Invalid room membership response.', true);
   return { participantId: member.participantId, role: member.role };
 }
 
