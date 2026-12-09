@@ -66,3 +66,14 @@ masked, undo/redo and save/reopen cases before marking this work verified.
 - Browser regressions MUST check Auto from Before, visible change feedback,
   absence of the redundant checkbox, and exact Before/After pixels; preserve
   the engine's disabled-record compatibility and worker cancellation coverage.
+
+## 2026-12-09 — Auto backlit shadow recovery
+
+- Auto MUST recover underexposed shadows in a clearly backlit scene when the
+  positive global exposure proposal is limited to zero by highlight headroom.
+  It MUST use the existing bounded shadow control and preserve the low-key,
+  insufficient-data, highlight-detail and lock safeguards.
+- The browser regression MUST apply the actual Auto proposal without manual
+  changes, compare the preview against the resulting canvas, and verify
+  Undo/Redo. A synthetic backlit regression MUST measure lifted shadows and
+  byte-exact bright detail without changing the source or alpha.
