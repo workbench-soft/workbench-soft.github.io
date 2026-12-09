@@ -38,6 +38,8 @@ Elige AI upscale, un modelo Real-ESRGAN para fotos, animación o vídeo y el fac
 
 Save project conserva el documento editable y marca su revisión como guardada. Exportar no guarda el proyecto. Al abrir, sustituir, crear o salir pueden aparecer avisos de cambios sin guardar.
 
+Para continuar después de cerrar o recargar Paint, abre **Recent files** en la barra de herramientas y selecciona tu proyecto. Si la recuperación local estaba activada, Paint abre la última copia de recuperación guardada en ese perfil del navegador, con el historial de edición que se guardó en ella. Descarga un archivo con **Save project** para guardar una copia aparte o abrir el proyecto en otro navegador.
+
 Genera primero una vista previa del área seleccionada antes y después. Aplica la reparación o cancela con Escape para conservar el original y su historial.
 
 ## Gemini privado (solo lanzador local)

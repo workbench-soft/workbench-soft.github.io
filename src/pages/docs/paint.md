@@ -84,6 +84,8 @@ Compare the result with Show original, save it as PNG, or explicitly choose Open
 
 Save project preserves the editable document and marks its current revision as saved. Image export does not replace the editable project or mark it saved. Opening or replacing an image, creating a new document, or leaving the page can warn about unsaved changes.
 
+To continue after closing or reloading Paint, open **Recent files** in the toolbar and select your project. If local recovery was enabled, Paint opens the last recovery copy saved in that browser profile, including the edit history it captured. Download a project file with **Save project** to keep a separate copy or open the project in another browser.
+
 Generate a before/after preview of the selected region first. Apply to commit the repair, or cancel (Escape) to keep the original and its history.
 
 ## Private Gemini generative fill (local launcher only)
