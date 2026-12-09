@@ -13,11 +13,17 @@ It uses disposable synthetic projects, not private images, sharing or AI request
 
 - A PR checks the locally built candidate in the same three engines. A daily or manual run checks
   the latest successful Pages deployment on main by default. A manual run can supply a Pages
-  deployment run ID to verify a specific release.
+  deployment run ID to verify a specific release. For W13, provide the successful Pages run ID
+  in `deployment_run_id` and the separately recorded deployed service SHA in `service_sha`.
 - Live runs require an actual successful deploy step. The current smoke checks the served React
   document's `paint-release` marker against the deployed source SHA and compares the loaded engine
   bytes with the generated engine checked out at that SHA. Both checks run before and after the
   editing scenarios. The job summary links the deployment run and source SHA.
+- With `service_sha`, each browser job checks the live Paint room-service health contract and
+  exact SHA before and after the editor checks. A changed revision or unavailable endpoint fails
+  the job. The result records `serviceRelease`; a null value means only the editor was checked.
+  This is identity evidence for the release pair. Authenticated two-device editing and recovery
+  require separate acceptance evidence.
 - A missing deployment fails before opening the live site. A missing or stale document marker or
   a mismatched engine fails the smoke. Releases built before the marker was added cannot pass the
   revised identity check. Use a reviewed revert through Pages for rollback so the rebuilt artifact
@@ -31,7 +37,23 @@ Resolve failures and repeat the affected checks rather than widening tolerances 
 
 **Decision: sign-off blocked.** This review follows [W13](https://github.com/workbench-soft/workbench-soft.github.io/issues/1484). Evidence from an earlier release, a local build or a fixture retains its original scope. Both P0 and P1 requirements must pass against a single recorded site and service pair before acceptance.
 
-### Published site and service candidate
+### Published release pair verified by integrated smoke
+
+The [Pages deployment](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48330558063/job/148399194097)
+and [room-service deployment](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48330558114/job/148398669331)
+both published `31a1ecc34e20920d682795c5755d059bdde4dcf5`. The integrated Chromium 134.0.6998.35
+smoke confirmed that both live endpoints still reported this revision before and after the
+editing, project roundtrip and recovery scenarios. Its engine SHA-256
+`d8054189c9c722f4f1a7f2293c96b06f680f02d6bde8ef289789ea139dc737e9` matched source.
+The Linux smoke used a sandbox browser proxy and certificate exception. Direct HTTPS checks
+validated certificates and confirmed both endpoint identities separately. Supplying a different
+service SHA against the live health endpoint failed as expected.
+
+[Browser quality](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48330558147)
+and [large-canvas endurance](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48330558177)
+also passed at this revision.
+
+### Previous published site and service candidate
 
 Both the live editor's release marker and the [room service health response](https://paint-sync.workbench-soft.com/health) reported `f0c4457c44c31dd102d12c94891bb66632f731d4`. The served editor engine matched the generated source file at SHA-256 `7c0f5ce6b107c7f4e3d8049f857551a2347349485df433dd571038cc96d0ff5a`.
 
