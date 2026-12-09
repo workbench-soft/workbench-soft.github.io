@@ -1,4 +1,5 @@
 import { recordCastEvidence, type CastEvidence } from './color-correction-cast.js';
+import { visitCorrectionSample } from './color-correction-sample.js';
 import { luminance, srgbToLinear } from './color-correction-space.js';
 
 export type CorrectionMetrics = {
@@ -36,9 +37,6 @@ export function measureColorCorrection(
   if (mask && mask.length !== source.length / 4) throw new RangeError('Invalid analysis mask.');
   const histogram = new Float64Array(256);
   const peakHistogram = new Float64Array(256);
-  const pixels = source.length / 4;
-  const sampleCount = Math.min(pixels, 16384);
-  let random = 0x9e3779b9;
   let count = 0;
   const peakUnclipped = [0, 0, 0];
   let neutralCount = 0;
@@ -47,20 +45,7 @@ export function measureColorCorrection(
   let neutralGreen = 0;
   let neutralBlue = 0;
   let chroma = 0;
-  for (let sample = 0; sample < sampleCount; sample++) {
-    let pixel = sample;
-    if (pixels > sampleCount) {
-      // Jitter one sample per disjoint stratum to avoid aliasing repeating detail or masks.
-      const start = Math.floor((sample * pixels) / sampleCount);
-      const end = Math.floor(((sample + 1) * pixels) / sampleCount);
-      random ^= random << 13;
-      random ^= random >>> 17;
-      random ^= random << 5;
-      pixel = start + ((random >>> 0) % (end - start));
-    }
-    const i = pixel * 4;
-    const weight = (source[i + 3] / 255) * (mask ? mask[pixel] / 255 : 1);
-    if (weight < 0.01) continue;
+  visitCorrectionSample(source, mask, (i, weight) => {
     const red = srgbToLinear[source[i]],
       green = srgbToLinear[source[i + 1]],
       blue = srgbToLinear[source[i + 2]];
@@ -79,7 +64,7 @@ export function measureColorCorrection(
       neutralCount += weight;
       recordCastEvidence(castEvidence, red, green, blue, weight);
     }
-  }
+  });
   const divisor = neutralCount || 1;
   return {
     count,

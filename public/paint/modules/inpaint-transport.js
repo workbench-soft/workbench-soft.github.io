@@ -1,19 +1,60 @@
 // Generated from src/paint/engine/inpaint-transport.ts. Do not edit directly.
+const maxResponseBytes = 32 * 1024 * 1024;
+const maxImageSide = 4096;
+const invalidImage = 'The AI returned an invalid image.';
+function record(value) {
+  return value && typeof value === 'object' ? value : {};
+}
+async function readReply(response, signal, active) {
+  let remaining = maxResponseBytes;
+  const body = response.body?.pipeThrough(
+    new TransformStream({
+      transform(chunk, controller) {
+        remaining -= chunk.byteLength;
+        if (remaining < 0 || !active()) throw Error(invalidImage);
+        controller.enqueue(chunk);
+      },
+    }),
+    { signal },
+  );
+  try {
+    return record(await new Response(body).json());
+  } catch {
+    return {};
+  }
+}
 export async function requestGeminiInpaint(request, ports) {
-  const response = await ports.fetch('/paint/ai/inpaint', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    signal: request.signal,
-    body: JSON.stringify({ prompt: request.prompt, image: request.image, mask: request.mask }),
-  });
-  const result = await response.json();
-  if (!ports.current() || request.signal.aborted) return null;
-  if (!response.ok) throw new Error(result.error || 'AI generation failed.');
-  if (!result.image?.data || !/^image\/(png|jpeg|webp)$/.test(result.image.mimeType || ''))
-    throw new Error('The AI returned an invalid image.');
-  const generated = await ports.decode('data:' + result.image.mimeType + ';base64,' + result.image.data);
-  if (!ports.current() || request.signal.aborted) return null;
-  if (Math.abs(generated.naturalWidth / generated.naturalHeight - 1) > 0.02)
-    throw new Error('Gemini returned an unexpected image aspect ratio. Generate again.');
-  return generated;
+  const active = () => ports.current() && !request.signal.aborted;
+  if (!active()) return null;
+  try {
+    const response = await ports.fetch('/paint/ai/inpaint', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      signal: request.signal,
+      body: JSON.stringify({ prompt: request.prompt, image: request.image, mask: request.mask }),
+    });
+    if (!active()) {
+      void response.body?.cancel().catch(() => {});
+      return null;
+    }
+    const result = await readReply(response, request.signal, active);
+    if (!active()) return null;
+    if (!response.ok)
+      throw Error(typeof result.error === 'string' && result.error.trim() ? result.error : 'AI generation failed.');
+    const { data, mimeType } = record(result.image);
+    if (typeof data !== 'string' || !data || typeof mimeType !== 'string' || !/^image\/(png|jpeg|webp)$/.test(mimeType))
+      throw Error(invalidImage);
+    const generated = await ports.decode('data:' + mimeType + ';base64,' + data).catch(() => null);
+    if (!active()) return null;
+    if (!generated) throw Error(invalidImage);
+    const { naturalWidth: width, naturalHeight: height } = generated;
+    if (![width, height].every((side) => Number.isInteger(side) && side > 0 && side <= maxImageSide))
+      throw Error(invalidImage);
+    if (Math.abs(width / height - 1) > 0.02)
+      throw Error('Gemini returned an unexpected image aspect ratio. Generate again.');
+    return generated;
+  } catch (error) {
+    if (!active()) return null;
+    throw error;
+  }
 }

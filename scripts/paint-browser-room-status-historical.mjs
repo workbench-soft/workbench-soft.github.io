@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { auditPaintAccessibility } from './paint-browser-quality-audit.mjs';
 import { expectRoomFocus } from './paint-browser-room-focus.mjs';
 
 export async function verifyHistoricalRoomStatus(page) {
@@ -14,13 +15,7 @@ export async function verifyHistoricalRoomStatus(page) {
   await panel.getByText('Version 1 · View only', { exact: true }).waitFor();
   assert.match(await panel.innerText(), /Current shared artwork is unchanged/);
   assert.doesNotMatch(await panel.innerText(), /A durable server save has not been confirmed/);
-  const violations = await panel.evaluate(async (element) => {
-    const result = await window.axe.run(element, {
-      runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] },
-    });
-    return result.violations.map(({ id, nodes }) => ({ id, targets: nodes.map((node) => node.target) }));
-  });
-  assert.deepEqual(violations, []);
+  await auditPaintAccessibility(panel, 'Historical shared-project status');
   const exportButton = panel.getByRole('button', { name: 'Export project copy', exact: true });
   await exportButton.focus();
   await page.keyboard.press('Enter');

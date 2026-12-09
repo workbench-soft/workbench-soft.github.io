@@ -94,3 +94,12 @@ masked, undo/redo and save/reopen cases before marking this work verified.
   reduce relative chroma by at least 20% through the actual renderer, with
   no new clipping. Add rare-highlight and mask regressions; retain mixed-light,
   neutral, skin-like patch, lock, repeatability and worker-admission tests.
+
+### 2026-12-09 Preserve bright color detail during Auto
+
+P25.4, P25.7 and P25.10 require the Auto vibrance proposal to preserve sampled
+unclipped highlight channels. Check the same alpha- and selection-weighted
+sample used by Auto analysis against the manual renderer, including any locked
+settings. Suppress the automatic vibrance increment if it would newly clip an
+admitted channel. Explicit manual vibrance and the existing Auto range remain
+available. Keep the check bounded by the existing sample count.
