@@ -51,9 +51,13 @@ jobs:
           [[ "$deployed_sha" =~ ^[a-f0-9]{40}$ ]]
           echo "sha=$deployed_sha" >> "$GITHUB_OUTPUT"
           printf 'Deployment run: https://github.com/%s/actions/runs/%s\n\nSource SHA: %s\n' "$GITHUB_REPOSITORY" "$DEPLOYMENT_RUN_ID" "$deployed_sha" >> "$GITHUB_STEP_SUMMARY"
+  quota:
+    uses: ./.github/workflows/live-quota-guard.yml
+    secrets:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
   native-accessibility:
-    needs: deployment
-    if: needs.deployment.outputs.sha != ''
+    needs: [deployment, quota]
+    if: needs.deployment.outputs.sha != '' && needs.quota.outputs.run == 'true'
     uses: ./.github/workflows/kinetic-accessibility.yml
     with:
       release_sha: ${{ needs.deployment.outputs.sha }}

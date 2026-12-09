@@ -11,11 +11,16 @@ permissions:
   contents: read
 
 jobs:
+  quota:
+    uses: ./.github/workflows/live-quota-guard.yml
+    secrets:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
   campaign:
+    needs: quota
     if: >-
-      github.event_name == 'workflow_dispatch' ||
+      needs.quota.outputs.run == 'true' && (github.event_name == 'workflow_dispatch' ||
       (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' &&
-      github.event.workflow_run.head_repository.full_name == github.repository)
+      github.event.workflow_run.head_repository.full_name == github.repository))
     runs-on: ubuntu-latest
     timeout-minutes: 8
     outputs:

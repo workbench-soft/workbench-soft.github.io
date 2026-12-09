@@ -43,9 +43,13 @@ jobs:
           deployed_sha=$(jq -r '.head_sha' "$RUNNER_TEMP/kinetic-deployment.json")
           [[ "$deployed_sha" =~ ^[a-f0-9]{40}$ ]]
           echo "sha=$deployed_sha" >> "$GITHUB_OUTPUT"
+  quota:
+    uses: ./.github/workflows/live-quota-guard.yml
+    secrets:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
   production-n05:
-    needs: deployment
-    if: needs.deployment.outputs.sha != ''
+    needs: [deployment, quota]
+    if: needs.deployment.outputs.sha != '' && needs.quota.outputs.run == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

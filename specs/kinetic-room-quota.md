@@ -125,3 +125,29 @@ usage telemetry is not a billing counter and cannot substitute for live recovery
 - **Daily total** the next full UTC day MUST stay well under 100,000 rows.
 - **Sweep** its run MUST log `LIVE_QUOTA_GUARD` with today's rows and the
   dispatched workflows.
+
+## 2026-12-09: write guard on every live Kinetic run
+
+### Problem
+
+- **Manual runs** only the daily sweep checked today's writes. A Kinetic
+  suite started by hand opened rooms at any total, so a few manual runs on
+  a busy day could still reach 100,000 rows.
+
+### Change
+
+- **Shared guard** `.github/workflows/live-quota-guard.yml` runs
+  `scripts/live-quota-guard.ts` as a reusable workflow with a `run` output.
+- **Each live Kinetic workflow** the 10 suites and the room diagnostic call
+  it before any job that opens a room, and skip that job unless `run` is
+  `true`. A dispatch from the sweep checks once more, which costs one
+  analytics query.
+- **Sweep** `kinetic-production-sweep.yml` calls the same workflow in place
+  of its own step.
+- **Out of scope** Paint and Runner production smoke only read pages and
+  `runners.workbench-soft.com/health`, so they stay unguarded.
+
+### Check
+
+- **Skip** a Kinetic suite dispatched while today holds 50,000 rows or more
+  MUST end with its live job skipped and the guard's warning.
