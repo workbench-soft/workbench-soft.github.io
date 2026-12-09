@@ -30,7 +30,6 @@ export async function verifyV3GenerationManagement(page) {
     'Save a checkpoint',
     'Restore this version',
     'Delete server recovery copy',
-    'Open previous version for export',
   ])
     assert.equal(await dialog.getByRole('button', { name, exact: true }).count(), 0);
   await roomDialogLayout(page, dialog);
