@@ -1,4 +1,10 @@
-import { EDIT_PROTOCOL, parseEditEnvelope, type EditAck, type EditReject } from '../shared/machine-edit-envelope.ts';
+import {
+  CONCURRENT_PLACEMENT_CAPABILITY,
+  EDIT_PROTOCOL,
+  parseEditEnvelope,
+  type EditAck,
+  type EditReject,
+} from '../shared/machine-edit-envelope.ts';
 import { pendingEdit, matchesResult, recoveryAction } from './outbox-recovery.ts';
 import type { PendingEdit } from './outbox-record.ts';
 import type { SnapshotRevision } from './revision-sync.ts';
@@ -30,12 +36,15 @@ export class EditFlight {
     if (this.pending || this.revision?.editProtocol !== EDIT_PROTOCOL) return;
     const capability = editCapability(edit);
     if (capability && !this.revision.editCapabilities?.includes(capability)) return;
+    const concurrent =
+      't' in edit && edit.t === 'put' && this.revision.editCapabilities?.includes(CONCURRENT_PLACEMENT_CAPABILITY);
     const command = parseEditEnvelope({
       t: 'edit-command',
       v: EDIT_PROTOCOL,
       commandId,
       expectedRev: this.revision.rev,
       edit,
+      ...(concurrent ? { allowConcurrentPlacement: true } : {}),
     });
     if (command) return pendingEdit(this.room, this.actor, command);
   }

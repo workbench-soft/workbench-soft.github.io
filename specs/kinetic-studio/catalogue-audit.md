@@ -177,3 +177,16 @@ The custom friction constraint runs inside the pinned Planck solver.
 Each engaged belt adds one counted joint and no additional body. LOW
 destroys the coupling. Release evidence belongs in [08-status.md](08-status.md);
 the source count alone is not a deployment claim.
+
+## Repeatable M03 source audit
+
+From the repository root, run `node apps/games/scripts/kinetic-catalogue-audit.ts`.
+The report lists stable kinds, proposed behavior families and the deficit for
+each of the 13 M03 categories. A surplus in one category cannot cover a gap
+in another. The audit test rejects missing, unknown or duplicate assignments.
+
+Sizes, mirrored geometry and parameter presets share a family. Distinct
+mechanical couplings, electrical functions or control requirements can define
+separate families. Review each new assignment against actual solver behavior.
+This audit counts source candidates. The R04–R05 release gate still needs
+per-variant physics, presentation, inspector and mission acceptance evidence.

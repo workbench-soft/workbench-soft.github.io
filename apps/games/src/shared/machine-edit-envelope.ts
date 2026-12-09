@@ -10,6 +10,7 @@ export { editFingerprint } from './machine-edit-fingerprint.ts';
 
 export const EDIT_PROTOCOL = 1;
 export const EDIT_COMMAND = 'edit-command';
+export const CONCURRENT_PLACEMENT_CAPABILITY = 'concurrent-placement';
 const idPattern = /^[a-zA-Z0-9-]{1,48}$/;
 const uuidPattern = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/;
 
@@ -18,6 +19,7 @@ export type EditEnvelope = {
   v: typeof EDIT_PROTOCOL;
   commandId: string;
   expectedRev: number;
+  allowConcurrentPlacement?: true;
   edit: Command;
 };
 export type EditAck = { t: 'edit-ack'; commandId: string; rev: number };
@@ -65,7 +67,7 @@ function validEdit(value: unknown): value is Command {
 
 export function parseEditEnvelope(value: unknown): EditEnvelope | undefined {
   if (!object(value) || value.t !== EDIT_COMMAND || value.v !== EDIT_PROTOCOL) return;
-  const { commandId, expectedRev, edit } = value;
+  const { commandId, expectedRev, edit, allowConcurrentPlacement } = value;
   if (
     !isCommandId(commandId) ||
     typeof expectedRev !== 'number' ||
@@ -75,5 +77,13 @@ export function parseEditEnvelope(value: unknown): EditEnvelope | undefined {
     !validEdit(edit)
   )
     return;
-  return { t: EDIT_COMMAND, v: EDIT_PROTOCOL, commandId, expectedRev, edit };
+  if (allowConcurrentPlacement !== undefined && (allowConcurrentPlacement !== true || edit.t !== 'put')) return;
+  return {
+    t: EDIT_COMMAND,
+    v: EDIT_PROTOCOL,
+    commandId,
+    expectedRev,
+    edit,
+    ...(allowConcurrentPlacement ? { allowConcurrentPlacement } : {}),
+  };
 }

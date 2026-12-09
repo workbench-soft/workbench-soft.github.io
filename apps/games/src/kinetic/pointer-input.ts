@@ -1,22 +1,36 @@
 import type { EditorState } from './state.ts';
-import { zoom } from './viewport.ts';
+import { world, zoom } from './viewport.ts';
 import { bindPointerMove } from './pointer-move.ts';
 import { bindLibraryDrop } from './library-drop-input.ts';
 import { editAtPointer, finish, cancelPointers } from './pointer-edit.ts';
 import { beginTouch, deferTouchTap, endTouch } from './pointer-touch.ts';
 import { updatePlacement } from './placement-ui.ts';
+import { canEditScene } from './scene-edit-guard.ts';
+import { placementContext } from './placement-context.ts';
+import { place } from './placement-action.ts';
 
-function endPointer(s: EditorState, e: PointerEvent, commit: boolean) {
-  const consumed = endTouch(s, e, commit);
-  if (e.pointerId !== s.activePointer) return;
-  s.activePointer = null;
-  finish(s, commit && !consumed);
+function releasePlacement(s: EditorState, e: PointerEvent, context: string) {
+  const bounds = s.board.getBoundingClientRect();
+  if (e.clientX < bounds.left || e.clientX >= bounds.right || e.clientY < bounds.top || e.clientY >= bounds.bottom)
+    return;
+  const { x, y } = world(s, e);
+  place(s, x, y, context);
 }
 
 export function bindPointers(s: EditorState) {
+  let pendingPlacement: string | undefined;
+  const endPointer = (e: PointerEvent, commit: boolean) => {
+    const consumed = endTouch(s, e, commit);
+    if (e.pointerId !== s.activePointer) return;
+    s.activePointer = null;
+    if (commit && pendingPlacement !== undefined) releasePlacement(s, e, pendingPlacement);
+    pendingPlacement = undefined;
+    finish(s, commit && !consumed);
+  };
   s.board.addEventListener('pointerdown', (e) => {
     if (e.pointerType !== 'touch' && s.touch.points.size) return;
     if (beginTouch(s, e) || s.activePointer !== null) return;
+    pendingPlacement = undefined;
     s.activePointer = e.pointerId;
     s.velocity = { x: 0, y: 0 };
     s.board.focus({ preventScroll: true });
@@ -26,11 +40,14 @@ export function bindPointers(s: EditorState) {
       s.turning = { x: e.clientX, y: e.clientY, yaw: s.yaw, pitch: s.pitch };
     } else if (s.tool === 'pan' || e.button === 1 || e.button === 2) {
       s.pan = { x: e.clientX - s.ox, y: e.clientY - s.oy };
-    } else if (!deferTouchTap(s, e)) editAtPointer(s, e);
+    } else if (!deferTouchTap(s, e)) {
+      if (e.button === 0 && s.placement && canEditScene(s)) pendingPlacement = placementContext(s);
+      else if (e.button === 0 || !s.placement) editAtPointer(s, e);
+    }
   });
-  s.board.addEventListener('pointerup', (e) => endPointer(s, e, true));
-  s.board.addEventListener('pointercancel', (e) => endPointer(s, e, false));
-  s.board.addEventListener('lostpointercapture', (e) => endPointer(s, e, false));
+  s.board.addEventListener('pointerup', (e) => endPointer(e, true));
+  s.board.addEventListener('pointercancel', (e) => endPointer(e, false));
+  s.board.addEventListener('lostpointercapture', (e) => endPointer(e, false));
   s.board.addEventListener('contextmenu', (e) => e.preventDefault());
   s.board.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') cancelPointers(s);

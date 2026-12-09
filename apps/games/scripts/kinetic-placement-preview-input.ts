@@ -6,6 +6,23 @@ import { dispatchTouch, withCameraTouch } from './kinetic-camera-support.ts';
 import { visiblePlacementPoint } from './kinetic-placement-preview-centre.ts';
 import { placedAction, previewKind, placementShot } from './kinetic-placement-preview-support.ts';
 
+async function mousePlacement(a: Page, watches: HistoryWatch[]) {
+  await previewKind(a, 'ramp', '30');
+  const point = await visiblePlacementPoint(a);
+  const before = watches[0].commands.length;
+  await a.mouse.move(point.x, point.y);
+  await a.mouse.down();
+  await paint(a);
+  assert.equal(watches[0].commands.length, before, 'Mouse placement waits for release');
+  await a.keyboard.press('Escape');
+  await a.mouse.up();
+  await paint(a);
+  assert.equal(watches[0].commands.length, before, 'Escape cancels a held mouse placement');
+  await previewKind(a, 'ramp', '30');
+  const next = await visiblePlacementPoint(a);
+  await placedAction(a, watches, () => a.mouse.click(next.x, next.y), 'ramp', 30);
+}
+
 export async function placementInputSmoke(a: Page, b: Page, watches: HistoryWatch[]) {
   await previewKind(a, 'ramp', '-30');
   await openPanel(a, 'library');
@@ -24,6 +41,7 @@ export async function placementInputSmoke(a: Page, b: Page, watches: HistoryWatc
     -30,
   );
   await placementShot(a, 'native-drag');
+  await mousePlacement(a, watches);
   await previewKind(b, 'ramp', '45');
   await closePanels(b);
   const touchPoint = await visiblePlacementPoint(b);

@@ -83,11 +83,12 @@ export function ReplayStudio({
         <>
           <ReplayPlayer key={view.generation} document={view.document} index={view.index} locale={copy.lang} />
           <p>{copy.result(view.document.blueprint.design.parts.length, view.document.checkpoint.phase)}</p>
-          <ReplaySave document={view.document} busy={library.busy} onSave={library.save} />
+          <ReplaySave document={view.document} busy={library.busy} onSave={library.save} locale={copy.lang} />
         </>
       )}
       <ReplayLibrary
         {...library}
+        locale={copy.lang}
         onOpen={(entry) => void session.current!.open(async () => parseReplayDocument(entry.raw))}
         onRemove={library.remove}
         onRefresh={library.refresh}

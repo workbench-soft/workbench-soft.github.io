@@ -1,6 +1,12 @@
 ---
 import { EditorLayout } from '../components/kinetic/EditorLayout.tsx';
+import { asset } from '../site/routes.ts';
 import '../styles/kinetic.css';
+
+const title = 'Kinetic Studio — Workbench Games';
+const description = 'Build impossible chain reactions together in a shared physics workshop.';
+const canonical = new URL(asset('/kinetic/'), Astro.site).href;
+const image = new URL(asset('/kinetic-share.png'), Astro.site).href;
 ---
 
 <!doctype html>
@@ -9,8 +15,19 @@ import '../styles/kinetic.css';
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
     <meta name="theme-color" content="#111923" />
-    <meta name="description" content="Build impossible chain reactions together in a shared physics workshop." />
-    <title>Kinetic Studio — Workbench Games</title>
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Workbench Games" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Kinetic Studio. A ball rolls down a ramp toward a chain of dominoes." />
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
     <header>

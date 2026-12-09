@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Kinetic replay accessibility:** localize saved replay controls, download and storage feedback, and timestamps in Russian.
+
 - **Kinetic W07 production smoke:** the job limit rises from 10 to 20 minutes, since the suite now takes about 10 minutes and the daily sweep cancelled it in its last module. It opens the same rooms.
 - **Kinetic offline workshop:** when the room server does not answer, a new or public room opens an empty local workshop that places, moves and runs parts on the device, then publishes online later. An empty workbench shows a hint that opens Parts, in nine languages.
 - **Kinetic room join retry:** a garbled membership answer, such as one sent mid-deploy, now retries and falls back to the offline workshop, in place of leaving the room stuck on "Membership unavailable" until a reload.

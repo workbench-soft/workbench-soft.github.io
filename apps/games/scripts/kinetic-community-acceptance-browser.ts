@@ -69,7 +69,15 @@ export async function verifyCommunityBrowser(moderator: Profile) {
     await withdrawInBrowser(ownerPage, publication);
     await assertCatalog([]);
     assert.deepEqual(errors, []);
-    const evidence = { contexts: 4, consent: true, approved: true, solved: true, reported: true, withdrawn: true };
+    const evidence = {
+      contexts: 4,
+      consent: true,
+      approved: true,
+      solved: true,
+      nearbySolutionReplayed: true,
+      reported: true,
+      withdrawn: true,
+    };
     console.info('KINETIC_COMMUNITY_BROWSER_ACCEPTANCE', JSON.stringify(evidence));
   } finally {
     await browser.close();

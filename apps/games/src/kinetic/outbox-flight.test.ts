@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { EditFlight } from './outbox-flight.ts';
+import { CONCURRENT_PLACEMENT_CAPABILITY } from '../shared/machine-edit-envelope.ts';
+import { decodePending } from './outbox-record.ts';
 
 const room = 'a'.repeat(24);
 const actor = 'bbbbbbbb-bbbb-4bbb-bbbb-bbbbbbbbbbbb';
@@ -14,6 +16,23 @@ function setup() {
 }
 
 describe('Kinetic durable edit flight', () => {
+  it('settles the exact persisted opted-in placement only after the later snapshot arrives', () => {
+    const flight = new EditFlight(room, actor);
+    const revision = { rev: 5, editProtocol: 1, editCapabilities: [CONCURRENT_PLACEMENT_CAPABILITY] };
+    flight.revision = revision;
+    const pending = decodePending(flight.create(edit, id));
+    expect(pending?.command.allowConcurrentPlacement).toBe(true);
+    flight.restore(pending);
+    flight.revision = { rev: 6, editProtocol: 1 };
+    expect(flight.replay).toBeUndefined();
+    flight.revision = { ...revision, rev: 6 };
+    expect(flight.replay).toEqual(pending?.command);
+    expect(flight.accept({ t: 'edit-ack', commandId: id, rev: 7 })).toBe(true);
+    expect(flight.canSettle).toBe(false);
+    flight.revision = { ...revision, rev: 7 };
+    expect(flight.status).toBe('saved');
+  });
+
   it('replays the exact persisted envelope, even after a newer snapshot', () => {
     const flight = setup();
     const original = structuredClone(flight.replay);
