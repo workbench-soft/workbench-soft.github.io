@@ -40,17 +40,17 @@ export async function verifySelectionMove(browser, url) {
       buffer: Buffer.from(JSON.stringify(project)),
     });
     await page.waitForFunction(() => document.getElementById('image').width === 100);
-    await page.locator('[data-tool="smart"]').click();
+    await page.locator('#stage').focus();
+    await page.keyboard.press('q');
+    assert.equal(await page.locator('[data-tool="smart"]').getAttribute('aria-pressed'), 'true');
     await page.locator('#smartX').fill('21');
     await page.locator('#smartY').fill('21');
     await page.locator('#smartSelectPoint').click();
     await page.waitForFunction(() => document.getElementById('status').textContent.includes('Object selected.'));
-    await page.locator('#stage').focus();
-    await page.keyboard.down('Alt');
     assert.equal(await page.locator('[data-tool="transform"]').getAttribute('aria-pressed'), 'true');
-    assert.equal(await page.locator('#layerList .layer-row').count(), 1, 'modifier alone does not change document');
+    assert.equal(await page.locator('#layerList .layer-row').count(), 1, 'selection alone does not change document');
+    assert.equal(await page.locator('#stage').evaluate((el) => document.activeElement === el), true);
     await drag(page, { x: 30, y: 30 }, { x: 70, y: 50 });
-    await page.keyboard.up('Alt');
     assert.equal(await page.locator('[data-tool="smart"]').getAttribute('aria-pressed'), 'true');
     assert.equal(await page.locator('#layerList .layer-row').count(), 2);
     assert.equal(await page.locator('#layerList [data-active="true"] .layer-select span').textContent(), 'Ring');
@@ -71,8 +71,7 @@ export async function verifySelectionMove(browser, url) {
       await page.locator('#layerList [data-active="true"] .layer-select span').textContent(),
       'Ring selection',
     );
-    await page.locator('[data-tool="transform"]').click();
-    await page.locator('#stage').focus();
+    assert.equal(await page.locator('[data-tool="transform"]').getAttribute('aria-pressed'), 'true');
     await page.keyboard.press('Shift+ArrowRight');
     assert.deepEqual(await pixel(page, 61, 41), [0, 255, 0, 255], 'keyboard moves source away');
     assert.deepEqual(await pixel(page, 71, 41), [255, 0, 0, 255], 'keyboard moves by ten pixels');

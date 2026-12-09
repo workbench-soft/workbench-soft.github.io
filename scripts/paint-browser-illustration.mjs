@@ -61,10 +61,8 @@ export async function verifyDisconnectedIllustration(browser, url) {
       await page.waitForFunction(() => document.getElementById('status').textContent.includes('Object selected.'));
     };
     await select(61, 80);
-    await page.locator('#stage').focus();
-    await page.keyboard.down('Alt');
+    assert.equal(await page.locator('[data-tool="transform"]').getAttribute('aria-pressed'), 'true');
     await drag(page, { x: 61, y: 80 }, { x: 91, y: 80 });
-    await page.keyboard.up('Alt');
     assert.equal(await page.locator('#layerList .layer-row').count(), 2, 'one layer for disconnected artwork');
     for (const [x, y] of [
       [61, 80],

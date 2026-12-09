@@ -10,7 +10,7 @@ export function PaintSmartControls({ controls }: { controls?: PropertyPanelContr
         {controls?.advanced('smartMethod') ?? <InitialAdvancedSetting id="smartMethod" />}
       </label>
       <p id="smartHelp" className="guide">
-        Click an object or use arrows then Enter. Fast recognition needs no AI download. Use AI for complex photos.
+        Click an object or use arrows then Enter. Move activates after selection. Use AI for complex photos.
       </p>
       <label htmlFor="smartX">Object X (px)</label>
       {controls?.advanced('smartX') ?? <InitialAdvancedSetting id="smartX" />}

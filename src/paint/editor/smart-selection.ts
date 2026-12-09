@@ -16,8 +16,15 @@ import { selectSmartObject } from '../engine/smart-object-selection.js';
 import { objectAtPoint, sourceForObject } from '../engine/smart-object-layers.js';
 import { selectSmartPoint } from '../engine/smart-selection.js';
 import { setSmartTarget } from './smart-target.js';
+import { choose } from './tool-palette.js';
 export { refreshSmartCursor, setSmartTarget, smartKeyboard } from './smart-target.js';
 export { finishSmart, cancelSmart, initializeSmartSelection } from './smart-session.js';
+
+function moveAfterSmartSelection() {
+  if (input.tool !== 'transform' && !choose('transform', false, false)) return false;
+  surfaces.stage.focus({ preventScroll: true });
+  return true;
+}
 
 export function selectExistingSmartObject(p: Point) {
   return selectSmartObject(p, {
@@ -31,6 +38,7 @@ export function selectExistingSmartObject(p: Point) {
     },
     target: setSmartTarget,
     refreshFrame: refreshTransformFrame,
+    move: moveAfterSmartSelection,
     progress: (message) => ui.propertyPresentation.setSmartProgress(message),
     say,
   });
@@ -51,6 +59,7 @@ export function smartSelect(p: Point, mode: string) {
       applySelection((context) => context.drawImage(preview, 0, 0, w, h), mode, radius);
     },
     selected: () => input.selected,
+    move: moveAfterSmartSelection,
     refinable: (allowed) => {
       input.smartSelectionLayer = allowed ? model.activeId : null;
     },

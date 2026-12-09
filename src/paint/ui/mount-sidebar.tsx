@@ -16,7 +16,8 @@ function mount(ports: Ports) {
   const host = document.querySelector<HTMLElement>('aside[data-paint-shell="properties"]');
   if (!host || host.hasAttribute('data-paint-react')) return;
   const focused = host.contains(document.activeElement) ? document.activeElement?.id : null;
-  const shortcutsOpen = host.querySelector('details')?.open ?? false;
+  const modifierHost = document.getElementById('modifierHints');
+  modifierHost?.replaceChildren();
   const scrollTop = host.scrollTop;
   const stores = {
     tool: createStore(() => ports.tool.getState()),
@@ -34,7 +35,7 @@ function mount(ports: Ports) {
   flushSync(() =>
     root.render(
       <>
-        <PropertyPanel ports={ports} stores={stores} />
+        <PropertyPanel ports={ports} stores={stores} modifierHost={modifierHost} />
         <ColorCorrectionEntry />
         <SidebarLayers
           list={ports.list}
@@ -53,8 +54,6 @@ function mount(ports: Ports) {
   ports.actions.claimReact?.();
   ports.list.claimReact?.();
   ports.controls.claimReact?.();
-  const details = host.querySelector('details');
-  if (details) details.open = shortcutsOpen;
   if (focused) document.getElementById(focused)?.focus({ preventScroll: true });
   host.scrollTop = scrollTop;
   return () => {

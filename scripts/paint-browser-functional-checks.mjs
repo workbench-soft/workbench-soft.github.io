@@ -19,6 +19,7 @@ import { verifyReactLayers } from './paint-browser-react-layers.mjs';
 import { verifyAlignment } from './paint-browser-alignment.mjs';
 import { verifyDisconnectedIllustration } from './paint-browser-illustration.mjs';
 import { verifySelectionMove } from './paint-browser-selection-move.mjs';
+import { verifyShortcutHelp } from './paint-browser-shortcut-help.mjs';
 import { verifySelectionMask } from './paint-browser-selection-mask.mjs';
 import { verifySmartFallback } from './paint-browser-smart-fallback.mjs';
 import { verifyBoundedMove } from './paint-browser-bounded-move.mjs';
@@ -51,7 +52,7 @@ export async function verifyPaintFunctionalChecks({ browser, url, page, axe, aud
     await verifyUpscaleDialog(browser, url);
     await verifyCorrectionChecks(browser, url, axe);
   }
-  await audit('Editor');
+  await verifyShortcutHelp(page, audit);
   await page.locator('#recentFiles').click();
   await audit('Recent files dialog');
   await page.keyboard.press('Escape');

@@ -1,0 +1,92 @@
+body > footer {
+  padding-inline-end: 60px;
+}
+#shortcutHelpButton {
+  position: fixed;
+  right: 12px;
+  bottom: 8px;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  font-size: 19px;
+  font-weight: 650;
+  color: var(--gold);
+  border-color: var(--gold);
+  border-radius: 50%;
+  z-index: 4;
+}
+#shortcutHelpButton[aria-expanded='true'] {
+  color: var(--ink);
+  background: var(--gold);
+}
+#shortcutHelpPanel {
+  position: fixed;
+  inset: auto 12px 52px auto;
+  width: min(420px, calc(100vw - 24px));
+  max-height: min(640px, calc(100dvh - 64px));
+  margin: 0;
+  padding: 16px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  color: #f7f1e6;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  box-shadow: 0 12px 40px #0009;
+}
+.shortcut-help-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+#shortcutHelpPanel h2 {
+  margin: 0;
+  font-size: 17px;
+}
+.shortcut-help-heading button {
+  width: 32px;
+  min-height: 32px;
+  padding: 0;
+  font-size: 20px;
+}
+#shortcutHelpPanel p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+#shortcutHelpPanel h3 {
+  margin: 18px 0 8px;
+  color: var(--gold);
+  font-size: 12px;
+}
+#shortcutHelpPanel dl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 7px 12px;
+  align-items: center;
+  margin: 0;
+  font-size: 12px;
+}
+#shortcutHelpPanel dd {
+  margin: 0;
+  text-align: right;
+}
+#shortcutHelpPanel kbd {
+  display: inline-block;
+  padding: 3px 6px;
+  white-space: normal;
+  color: #f7f1e6;
+  background: var(--raised);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  font: inherit;
+}
+@media (max-width: 420px) {
+  #shortcutHelpPanel {
+    padding: 12px;
+  }
+  #shortcutHelpPanel dl {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}

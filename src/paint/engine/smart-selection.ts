@@ -11,6 +11,7 @@ type Ports = {
   apply(coverage: Uint8Array, pw: number, ph: number, w: number, h: number, mode: string, radius: number): void;
   selected(): boolean;
   refinable(value: boolean): void;
+  move(): boolean;
   say(message: string): void;
 };
 
@@ -38,12 +39,11 @@ export function selectSmartPoint(point: SmartPoint, mode: string, ports: Ports) 
     ports.apply(coverage, pw, ph, width, height, mode, radius);
     const selected = ports.selected();
     ports.refinable(selected && mode === 'replace' && radius === 0);
-    ports.say(
-      selected
-        ? fallback
-          ? 'Object selected using fast recognition. AI unavailable. Press V or hold Alt and drag it.'
-          : 'Object selected. Press V or hold Alt and drag it.'
-        : 'No pixels selected.',
-    );
+    if (!selected) {
+      ports.say('No pixels selected.');
+      return;
+    }
+    const next = ports.move() ? 'Move active; drag to move it.' : 'Press V or hold Alt and drag it.';
+    ports.say((fallback ? 'Object selected using fast recognition. AI unavailable. ' : 'Object selected. ') + next);
   });
 }

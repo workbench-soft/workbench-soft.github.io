@@ -14,6 +14,7 @@ function fixture() {
     apply: vi.fn(),
     selected: vi.fn(() => true),
     refinable: vi.fn(),
+    move: vi.fn(() => true),
     say: vi.fn(),
   };
 }
@@ -29,6 +30,7 @@ describe('Paint smart selection command', () => {
     expect(ports.say).toHaveBeenCalledWith('Choose coordinates inside the image.');
     expect(ports.selectExisting).not.toHaveBeenCalled();
     expect(ports.recognize).not.toHaveBeenCalled();
+    expect(ports.move).not.toHaveBeenCalled();
   });
 
   it('selects existing objects before edit gating and never replaces objects for combined masks', () => {
@@ -49,11 +51,13 @@ describe('Paint smart selection command', () => {
     selectSmartPoint({ x: 1999.5, y: 999.5 }, 'subtract', ports);
     expect(ports.target).toHaveBeenCalledWith({ x: 1999, y: 999 });
     expect(ports.recognize).toHaveBeenCalledWith({ x: 1999.5, y: 999.5 }, 2000, 1000, 'fast', expect.any(Function));
+    expect(ports.move).not.toHaveBeenCalled();
     ports.feather.mockReturnValue(0);
     const coverage = new Uint8Array([255, 0]);
     ports.recognize.mock.calls[0][4](coverage, 2, 1, true);
     expect(ports.apply).toHaveBeenCalledWith(coverage, 2, 1, 2000, 1000, 'subtract', 4);
     expect(ports.refinable).toHaveBeenCalledWith(false);
+    expect(ports.move).toHaveBeenCalledOnce();
     expect(ports.say).toHaveBeenCalledWith(expect.stringContaining('fast recognition. AI unavailable.'));
   });
 
@@ -71,6 +75,7 @@ describe('Paint smart selection command', () => {
       selectSmartPoint({ x: 1, y: 2 }, mode, ports);
       ports.recognize.mock.calls[0][4](new Uint8Array(1), 1, 1);
       expect(ports.refinable).toHaveBeenCalledWith(refinable);
+      expect(ports.move).toHaveBeenCalledTimes(selected ? 1 : 0);
       if (!selected) expect(ports.say).toHaveBeenCalledWith('No pixels selected.');
     },
   );

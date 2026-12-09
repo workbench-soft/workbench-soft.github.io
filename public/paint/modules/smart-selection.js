@@ -23,12 +23,11 @@ export function selectSmartPoint(point, mode, ports) {
     ports.apply(coverage, pw, ph, width, height, mode, radius);
     const selected = ports.selected();
     ports.refinable(selected && mode === 'replace' && radius === 0);
-    ports.say(
-      selected
-        ? fallback
-          ? 'Object selected using fast recognition. AI unavailable. Press V or hold Alt and drag it.'
-          : 'Object selected. Press V or hold Alt and drag it.'
-        : 'No pixels selected.',
-    );
+    if (!selected) {
+      ports.say('No pixels selected.');
+      return;
+    }
+    const next = ports.move() ? 'Move active; drag to move it.' : 'Press V or hold Alt and drag it.';
+    ports.say((fallback ? 'Object selected using fast recognition. AI unavailable. ' : 'Object selected. ') + next);
   });
 }

@@ -9,6 +9,7 @@ type Ports = {
   picked(id: number): void;
   target(point: SmartPoint): void;
   refreshFrame(): void;
+  move(): boolean;
   progress(message: string): void;
   say(message: string): void;
 };
@@ -25,9 +26,12 @@ export function selectSmartObject(point: SmartPoint, ports: Ports) {
   ports.picked(hit.id);
   ports.target({ x: Math.floor(point.x), y: Math.floor(point.y) });
   ports.refreshFrame();
+  const moved = ports.move();
   const message = hit.locked
     ? 'Object layer selected. Unlock it to move.'
-    : 'Existing object selected. Press V or hold Alt and drag.';
+    : moved
+      ? 'Existing object selected. Move active; drag to move it.'
+      : 'Existing object selected. Press V or hold Alt and drag.';
   ports.progress(message);
   ports.say(message);
   return true;
