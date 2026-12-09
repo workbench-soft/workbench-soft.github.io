@@ -22,11 +22,22 @@ export function createEntries(world: World, items: Body[]): Entry[] {
       linearDamping: 0.06,
       angularDamping: 0.12,
     });
-    const shape =
-      proxy.shape === 'circle'
-        ? new Circle(proxy.radius / PPM)
-        : new Box(proxy.width / (2 * PPM), proxy.height / (2 * PPM));
-    body.createFixture(shape, { isSensor: sensorFixture(part), ...material });
+    const fixture = { isSensor: sensorFixture(part), ...material };
+    if (proxy.shape === 'compound') {
+      for (const { x, y, w, h, angle } of proxy.boxes)
+        body.createFixture(new Box(w / (2 * PPM), h / (2 * PPM), { x: x / PPM, y: y / PPM }, angle), fixture);
+    } else {
+      const shape =
+        proxy.shape === 'circle'
+          ? new Circle(proxy.radius / PPM)
+          : new Box(proxy.width / (2 * PPM), proxy.height / (2 * PPM));
+      body.createFixture(shape, fixture);
+    }
+    if (part.massOffsetX !== undefined) {
+      const x = part.massOffsetX / PPM;
+      const mass = body.getMass();
+      body.setMassData({ center: { x, y: 0 }, mass, I: body.getInertia() + mass * x * x });
+    }
     const axle = part.releaseLatch ? undefined : prepareMechanism({ world, body, model, spec: part, ppm: PPM });
     if (part.transmission) return { model, body, axle };
     return { model, body };

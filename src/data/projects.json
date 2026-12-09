@@ -1954,6 +1954,10 @@
           {
             "name": "Kinetic friction clutches",
             "text": "Use light and heavy passive clutches to limit belt torque. Overload causes slip; disengagement lets the receiver coast. Free workshops can tune the torque limit."
+          },
+          {
+            "name": "Kinetic mechanical parts",
+            "text": "Build with hollow rings, shaped guides, one-way shelves and spring bumpers. Each new part has a practice mission."
           }
         ]
       }

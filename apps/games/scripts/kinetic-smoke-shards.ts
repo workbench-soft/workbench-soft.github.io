@@ -6,6 +6,7 @@ import { groupSmoke } from './kinetic-group-smoke.ts';
 import { historySmoke } from './kinetic-history-smoke.ts';
 import { fragmentSmoke } from './kinetic-fragment-smoke.ts';
 import { portSmoke } from './kinetic-port-smoke.ts';
+import { mechanicalCatalogueSmoke } from './kinetic-mechanical-catalogue-smoke.ts';
 import { libraryDiscoverySmoke } from './kinetic-library-discovery-smoke.ts';
 import { runControlSmoke } from './kinetic-run-smoke.ts';
 import { traceReplaySmoke } from './kinetic-trace-smoke.ts';
@@ -38,6 +39,7 @@ export const smokeShards: Record<string, Shard> = {
       await fragmentSmoke(a);
       await libraryDiscoverySmoke(a);
       await arrangeSmoke(a);
+      await mechanicalCatalogueSmoke(a);
     });
   },
 };

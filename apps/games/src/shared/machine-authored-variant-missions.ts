@@ -1,7 +1,7 @@
 import { PARTS, type Kind } from './machine.ts';
 import { mission, part, type Authored } from './machine-puzzle-builder.ts';
 
-function landing(kind: Kind): Authored {
+export function landing(kind: Kind): Authored {
   const name = PARTS[kind].name;
   const puzzle = mission(
     'Soft landing: ' + name,
@@ -25,7 +25,7 @@ function landing(kind: Kind): Authored {
   return puzzle;
 }
 
-function support(kind: Kind, title: string, hint: string, offset = 0): Authored {
+export function support(kind: Kind, title: string, hint: string, offset = 0): Authored {
   const name = PARTS[kind].name;
   const puzzle = mission(
     title,

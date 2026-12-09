@@ -10761,5 +10761,1115 @@
       }
     ],
     "wires": 1
+  },
+  {
+    "title": "Soft landing: Brass cylinder",
+    "description": "Catch the falling brass cylinder on the impact cushion and bring it to rest in the receiver.",
+    "hint": "Place a cushion below the payload.",
+    "parts": [
+      {
+        "id": "challenge-payload",
+        "kind": "brassCylinder",
+        "x": 480,
+        "y": 100,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-payload",
+        "kind": "deliver",
+        "x": 480,
+        "y": 319,
+        "maxSpeed": 35,
+        "viaIds": ["role-cushion"]
+      }
+    ],
+    "inventory": {
+      "cushion": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-cushion",
+        "kind": "cushion"
+      }
+    ]
+  },
+  {
+    "title": "Soft landing: Rubber cylinder",
+    "description": "Catch the falling rubber cylinder on the impact cushion and bring it to rest in the receiver.",
+    "hint": "Place a cushion below the payload.",
+    "parts": [
+      {
+        "id": "challenge-payload",
+        "kind": "rubberCylinder",
+        "x": 480,
+        "y": 100,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-payload",
+        "kind": "deliver",
+        "x": 480,
+        "y": 312,
+        "maxSpeed": 35,
+        "viaIds": ["role-cushion"]
+      }
+    ],
+    "inventory": {
+      "cushion": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-cushion",
+        "kind": "cushion"
+      }
+    ]
+  },
+  {
+    "title": "Soft landing: Steel ring",
+    "description": "Catch the falling steel ring on the impact cushion and bring it to rest in the receiver.",
+    "hint": "Place a cushion below the payload.",
+    "parts": [
+      {
+        "id": "challenge-payload",
+        "kind": "steelRing",
+        "x": 480,
+        "y": 100,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-payload",
+        "kind": "deliver",
+        "x": 480,
+        "y": 305.61865860463865,
+        "maxSpeed": 35,
+        "viaIds": ["role-cushion"]
+      }
+    ],
+    "inventory": {
+      "cushion": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-cushion",
+        "kind": "cushion"
+      }
+    ]
+  },
+  {
+    "title": "Soft landing: Wooden ring",
+    "description": "Catch the falling wooden ring on the impact cushion and bring it to rest in the receiver.",
+    "hint": "Place a cushion below the payload.",
+    "parts": [
+      {
+        "id": "challenge-payload",
+        "kind": "woodRing",
+        "x": 480,
+        "y": 100,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-payload",
+        "kind": "deliver",
+        "x": 480,
+        "y": 296.52332325579835,
+        "maxSpeed": 35,
+        "viaIds": ["role-cushion"]
+      }
+    ],
+    "inventory": {
+      "cushion": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-cushion",
+        "kind": "cushion"
+      }
+    ]
+  },
+  {
+    "title": "Soft landing: Left-heavy block",
+    "description": "Catch the falling left-heavy block on the impact cushion and bring it to rest in the receiver.",
+    "hint": "Place a cushion below the payload.",
+    "parts": [
+      {
+        "id": "challenge-payload",
+        "kind": "offsetWeightLeft",
+        "x": 480,
+        "y": 100,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-payload",
+        "kind": "deliver",
+        "x": 480,
+        "y": 321,
+        "maxSpeed": 35,
+        "viaIds": ["role-cushion"]
+      }
+    ],
+    "inventory": {
+      "cushion": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-cushion",
+        "kind": "cushion"
+      }
+    ]
+  },
+  {
+    "title": "Soft landing: Right-heavy block",
+    "description": "Catch the falling right-heavy block on the impact cushion and bring it to rest in the receiver.",
+    "hint": "Place a cushion below the payload.",
+    "parts": [
+      {
+        "id": "challenge-payload",
+        "kind": "offsetWeightRight",
+        "x": 480,
+        "y": 100,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-payload",
+        "kind": "deliver",
+        "x": 480,
+        "y": 321,
+        "maxSpeed": 35,
+        "viaIds": ["role-cushion"]
+      }
+    ],
+    "inventory": {
+      "cushion": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-cushion",
+        "kind": "cushion"
+      }
+    ]
+  },
+  {
+    "title": "Soft landing: Small brass ball",
+    "description": "Catch the falling small brass ball on the impact cushion and bring it to rest in the receiver.",
+    "hint": "Place a cushion below the payload.",
+    "parts": [
+      {
+        "id": "challenge-payload",
+        "kind": "smallBrassBall",
+        "x": 480,
+        "y": 100,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-payload",
+        "kind": "deliver",
+        "x": 480,
+        "y": 326,
+        "maxSpeed": 35,
+        "viaIds": ["role-cushion"]
+      }
+    ],
+    "inventory": {
+      "cushion": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-cushion",
+        "kind": "cushion"
+      }
+    ]
+  },
+  {
+    "title": "Soft landing: Large wooden ball",
+    "description": "Catch the falling large wooden ball on the impact cushion and bring it to rest in the receiver.",
+    "hint": "Place a cushion below the payload.",
+    "parts": [
+      {
+        "id": "challenge-payload",
+        "kind": "largeWoodBall",
+        "x": 480,
+        "y": 100,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-payload",
+        "kind": "deliver",
+        "x": 480,
+        "y": 306,
+        "maxSpeed": 35,
+        "viaIds": ["role-cushion"]
+      }
+    ],
+    "inventory": {
+      "cushion": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-cushion",
+        "kind": "cushion"
+      }
+    ]
+  },
+  {
+    "title": "Shallow curved chute workshop",
+    "description": "A curved track that guides rolling cargo down to its low centre. Use the guide to bring the load to the receiver.",
+    "hint": "Place the guide under the falling load.",
+    "parts": [
+      {
+        "id": "challenge-load",
+        "kind": "ball",
+        "x": 480,
+        "y": 95,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-load",
+        "kind": "deliver",
+        "x": 480,
+        "y": 293,
+        "tolerance": {
+          "x": 30,
+          "y": 24
+        },
+        "viaIds": ["role-guide"],
+        "maxSpeed": 35
+      }
+    ],
+    "inventory": {
+      "shallowChute": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-guide",
+        "kind": "shallowChute"
+      }
+    ]
+  },
+  {
+    "title": "Deep curved chute workshop",
+    "description": "A curved track that guides rolling cargo down to its low centre. Use the guide to bring the load to the receiver.",
+    "hint": "Place the guide under the falling load.",
+    "parts": [
+      {
+        "id": "challenge-load",
+        "kind": "ball",
+        "x": 480,
+        "y": 95,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-load",
+        "kind": "deliver",
+        "x": 480,
+        "y": 319,
+        "tolerance": {
+          "x": 30,
+          "y": 24
+        },
+        "viaIds": ["role-guide"],
+        "maxSpeed": 35
+      }
+    ],
+    "inventory": {
+      "deepChute": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-guide",
+        "kind": "deepChute"
+      }
+    ]
+  },
+  {
+    "title": "Wide curved chute workshop",
+    "description": "A curved track that guides rolling cargo down to its low centre. Use the guide to bring the load to the receiver.",
+    "hint": "Place the guide under the falling load.",
+    "parts": [
+      {
+        "id": "challenge-load",
+        "kind": "ball",
+        "x": 480,
+        "y": 95,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-load",
+        "kind": "deliver",
+        "x": 480,
+        "y": 308,
+        "tolerance": {
+          "x": 30,
+          "y": 24
+        },
+        "viaIds": ["role-guide"],
+        "maxSpeed": 35
+      }
+    ],
+    "inventory": {
+      "wideChute": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-guide",
+        "kind": "wideChute"
+      }
+    ]
+  },
+  {
+    "title": "Long curved chute workshop",
+    "description": "A curved track that guides rolling cargo down to its low centre. Use the guide to bring the load to the receiver.",
+    "hint": "Place the guide under the falling load.",
+    "parts": [
+      {
+        "id": "challenge-load",
+        "kind": "ball",
+        "x": 480,
+        "y": 95,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-load",
+        "kind": "deliver",
+        "x": 480,
+        "y": 316,
+        "tolerance": {
+          "x": 30,
+          "y": 24
+        },
+        "viaIds": ["role-guide"],
+        "maxSpeed": 35
+      }
+    ],
+    "inventory": {
+      "longChute": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-guide",
+        "kind": "longChute"
+      }
+    ]
+  },
+  {
+    "title": "Marble funnel workshop",
+    "description": "Sloping walls steer falling cargo into the narrower opening below. Use the guide to bring the load to the receiver.",
+    "hint": "Place the guide under the falling load.",
+    "parts": [
+      {
+        "id": "challenge-load",
+        "kind": "marble",
+        "x": 508,
+        "y": 95,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-load",
+        "kind": "deliver",
+        "x": 480,
+        "y": 380,
+        "tolerance": {
+          "x": 30,
+          "y": 24
+        },
+        "viaIds": ["role-guide"]
+      }
+    ],
+    "inventory": {
+      "marbleFunnel": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-guide",
+        "kind": "marbleFunnel"
+      }
+    ]
+  },
+  {
+    "title": "Ball funnel workshop",
+    "description": "Sloping walls steer falling cargo into the narrower opening below. Use the guide to bring the load to the receiver.",
+    "hint": "Place the guide under the falling load.",
+    "parts": [
+      {
+        "id": "challenge-load",
+        "kind": "ball",
+        "x": 518,
+        "y": 95,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-load",
+        "kind": "deliver",
+        "x": 480,
+        "y": 395,
+        "tolerance": {
+          "x": 30,
+          "y": 24
+        },
+        "viaIds": ["role-guide"]
+      }
+    ],
+    "inventory": {
+      "ballFunnel": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-guide",
+        "kind": "ballFunnel"
+      }
+    ]
+  },
+  {
+    "title": "Crate funnel workshop",
+    "description": "Sloping walls steer falling cargo into the narrower opening below. Use the guide to bring the load to the receiver.",
+    "hint": "Place the guide under the falling load.",
+    "parts": [
+      {
+        "id": "challenge-load",
+        "kind": "crate",
+        "x": 529,
+        "y": 95,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-load",
+        "kind": "deliver",
+        "x": 480,
+        "y": 410,
+        "tolerance": {
+          "x": 30,
+          "y": 24
+        },
+        "viaIds": ["role-guide"]
+      }
+    ],
+    "inventory": {
+      "crateFunnel": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-guide",
+        "kind": "crateFunnel"
+      }
+    ]
+  },
+  {
+    "title": "Wide-mouth funnel workshop",
+    "description": "Sloping walls steer falling cargo into the narrower opening below. Use the guide to bring the load to the receiver.",
+    "hint": "Place the guide under the falling load.",
+    "parts": [
+      {
+        "id": "challenge-load",
+        "kind": "ball",
+        "x": 535,
+        "y": 95,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-load",
+        "kind": "deliver",
+        "x": 480,
+        "y": 425,
+        "tolerance": {
+          "x": 30,
+          "y": 24
+        },
+        "viaIds": ["role-guide"]
+      }
+    ],
+    "inventory": {
+      "wideFunnel": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-guide",
+        "kind": "wideFunnel"
+      }
+    ]
+  },
+  {
+    "title": "Marble tunnel workshop",
+    "description": "Two parallel rails leave an open passage. Check the load against the inner clearance. Use the guide to bring the load to the receiver.",
+    "hint": "Turn the passage so the load can fall through it.",
+    "parts": [
+      {
+        "id": "challenge-load",
+        "kind": "marble",
+        "x": 486,
+        "y": 95,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-load",
+        "kind": "deliver",
+        "x": 486,
+        "y": 372,
+        "tolerance": {
+          "x": 30,
+          "y": 24
+        },
+        "viaIds": ["role-guide"]
+      }
+    ],
+    "inventory": {
+      "marbleTunnel": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-guide",
+        "kind": "marbleTunnel"
+      }
+    ]
+  },
+  {
+    "title": "Ball tunnel workshop",
+    "description": "Two parallel rails leave an open passage. Check the load against the inner clearance. Use the guide to bring the load to the receiver.",
+    "hint": "Turn the passage so the load can fall through it.",
+    "parts": [
+      {
+        "id": "challenge-load",
+        "kind": "ball",
+        "x": 487.5,
+        "y": 95,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-load",
+        "kind": "deliver",
+        "x": 487.5,
+        "y": 395,
+        "tolerance": {
+          "x": 30,
+          "y": 24
+        },
+        "viaIds": ["role-guide"]
+      }
+    ],
+    "inventory": {
+      "ballTunnel": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-guide",
+        "kind": "ballTunnel"
+      }
+    ]
+  },
+  {
+    "title": "Crate tunnel workshop",
+    "description": "Two parallel rails leave an open passage. Check the load against the inner clearance. Use the guide to bring the load to the receiver.",
+    "hint": "Turn the passage so the load can fall through it.",
+    "parts": [
+      {
+        "id": "challenge-load",
+        "kind": "ball",
+        "x": 493,
+        "y": 95,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-load",
+        "kind": "deliver",
+        "x": 493,
+        "y": 421,
+        "tolerance": {
+          "x": 30,
+          "y": 24
+        },
+        "viaIds": ["role-guide"]
+      }
+    ],
+    "inventory": {
+      "crateTunnel": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-guide",
+        "kind": "crateTunnel"
+      }
+    ]
+  },
+  {
+    "title": "Long tunnel workshop",
+    "description": "Two parallel rails leave an open passage. Check the load against the inner clearance. Use the guide to bring the load to the receiver.",
+    "hint": "Turn the passage so the load can fall through it.",
+    "parts": [
+      {
+        "id": "challenge-load",
+        "kind": "ball",
+        "x": 487.5,
+        "y": 95,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-load",
+        "kind": "deliver",
+        "x": 487.5,
+        "y": 457,
+        "tolerance": {
+          "x": 30,
+          "y": 24
+        },
+        "viaIds": ["role-guide"]
+      }
+    ],
+    "inventory": {
+      "longTunnel": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-guide",
+        "kind": "longTunnel"
+      }
+    ]
+  },
+  {
+    "title": "Low guide corner workshop",
+    "description": "A floor and a stop wall form a rigid corner that catches or redirects cargo. Use the guide to bring the load to the receiver.",
+    "hint": "Place the guide under the falling load.",
+    "parts": [
+      {
+        "id": "challenge-load",
+        "kind": "ball",
+        "x": 480,
+        "y": 95,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-load",
+        "kind": "deliver",
+        "x": 480,
+        "y": 295,
+        "tolerance": {
+          "x": 30,
+          "y": 24
+        },
+        "viaIds": ["role-guide"],
+        "maxSpeed": 35
+      }
+    ],
+    "inventory": {
+      "lowCorner": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-guide",
+        "kind": "lowCorner"
+      }
+    ]
+  },
+  {
+    "title": "Tall guide corner workshop",
+    "description": "A floor and a stop wall form a rigid corner that catches or redirects cargo. Use the guide to bring the load to the receiver.",
+    "hint": "Place the guide under the falling load.",
+    "parts": [
+      {
+        "id": "challenge-load",
+        "kind": "ball",
+        "x": 480,
+        "y": 95,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-load",
+        "kind": "deliver",
+        "x": 480,
+        "y": 322,
+        "tolerance": {
+          "x": 30,
+          "y": 24
+        },
+        "viaIds": ["role-guide"],
+        "maxSpeed": 35
+      }
+    ],
+    "inventory": {
+      "tallCorner": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-guide",
+        "kind": "tallCorner"
+      }
+    ]
+  },
+  {
+    "title": "Wide guide corner workshop",
+    "description": "A floor and a stop wall form a rigid corner that catches or redirects cargo. Use the guide to bring the load to the receiver.",
+    "hint": "Place the guide under the falling load.",
+    "parts": [
+      {
+        "id": "challenge-load",
+        "kind": "ball",
+        "x": 480,
+        "y": 95,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-load",
+        "kind": "deliver",
+        "x": 480,
+        "y": 304,
+        "tolerance": {
+          "x": 30,
+          "y": 24
+        },
+        "viaIds": ["role-guide"],
+        "maxSpeed": 35
+      }
+    ],
+    "inventory": {
+      "wideCorner": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-guide",
+        "kind": "wideCorner"
+      }
+    ]
+  },
+  {
+    "title": "One-way shelf workshop",
+    "description": "Cargo passes through the unmarked side. Turn the shelf to aim the marked supporting face. Use the guide to bring the load to the receiver.",
+    "hint": "Place the guide under the falling load.",
+    "parts": [
+      {
+        "id": "challenge-load",
+        "kind": "ball",
+        "x": 480,
+        "y": 95,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-load",
+        "kind": "deliver",
+        "x": 480,
+        "y": 272,
+        "tolerance": {
+          "x": 30,
+          "y": 24
+        },
+        "viaIds": ["role-guide"],
+        "maxSpeed": 35
+      }
+    ],
+    "inventory": {
+      "oneWayShelf": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-guide",
+        "kind": "oneWayShelf"
+      }
+    ]
+  },
+  {
+    "title": "Polished metal plate landing",
+    "description": "Catch the falling crate with the polished metal plate and keep it inside the receiver.",
+    "hint": "A smooth rigid plate that preserves more sliding speed than the standard steel rail.",
+    "parts": [
+      {
+        "id": "challenge-crate",
+        "kind": "crate",
+        "x": 480,
+        "y": 100,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-crate",
+        "kind": "deliver",
+        "x": 480,
+        "y": 319,
+        "maxSpeed": 35,
+        "viaIds": ["role-support"]
+      }
+    ],
+    "inventory": {
+      "metalPlate": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-support",
+        "kind": "metalPlate"
+      }
+    ]
+  },
+  {
+    "title": "Cork-coated track landing",
+    "description": "Catch the falling crate with the cork-coated track and keep it inside the receiver.",
+    "hint": "A high-grip cork coating reduces rebound while offering more grip than bare timber.",
+    "parts": [
+      {
+        "id": "challenge-crate",
+        "kind": "crate",
+        "x": 480,
+        "y": 100,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-crate",
+        "kind": "deliver",
+        "x": 480,
+        "y": 316,
+        "maxSpeed": 35,
+        "viaIds": ["role-support"]
+      }
+    ],
+    "inventory": {
+      "coatedTrack": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-support",
+        "kind": "coatedTrack"
+      }
+    ]
+  },
+  {
+    "title": "Foam stop landing",
+    "description": "Catch the falling crate with the foam stop and keep it inside the receiver.",
+    "hint": "A tall, low-rebound stop catches sideways impacts. Turn it to cushion other approach angles.",
+    "parts": [
+      {
+        "id": "challenge-crate",
+        "kind": "crate",
+        "x": 480,
+        "y": 100,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-crate",
+        "kind": "deliver",
+        "x": 480,
+        "y": 276,
+        "maxSpeed": 35,
+        "viaIds": ["role-support"]
+      }
+    ],
+    "inventory": {
+      "softStop": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-support",
+        "kind": "softStop"
+      }
+    ]
+  },
+  {
+    "title": "Steel brake pad landing",
+    "description": "Catch the falling crate with the steel brake pad and keep it inside the receiver.",
+    "hint": "A compact textured metal pad slows sliding cargo with moderate rebound.",
+    "parts": [
+      {
+        "id": "challenge-crate",
+        "kind": "crate",
+        "x": 480,
+        "y": 100,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-crate",
+        "kind": "deliver",
+        "x": 480,
+        "y": 315,
+        "maxSpeed": 35,
+        "viaIds": ["role-support"]
+      }
+    ],
+    "inventory": {
+      "steelBrake": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-support",
+        "kind": "steelBrake"
+      }
+    ]
+  },
+  {
+    "title": "Long braking strip landing",
+    "description": "Catch the falling crate with the long braking strip and keep it inside the receiver.",
+    "hint": "A long, high-friction strip gives heavy cargo more room to slow down.",
+    "parts": [
+      {
+        "id": "challenge-crate",
+        "kind": "crate",
+        "x": 480,
+        "y": 100,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-crate",
+        "kind": "deliver",
+        "x": 480,
+        "y": 318,
+        "maxSpeed": 35,
+        "viaIds": ["role-support"]
+      }
+    ],
+    "inventory": {
+      "longBrake": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-support",
+        "kind": "longBrake"
+      }
+    ]
+  },
+  {
+    "title": "Spring bumper landing",
+    "description": "Catch the falling crate with the spring bumper and keep it inside the receiver.",
+    "hint": "The spring-mounted plate compresses under impact and pushes the load back as it returns.",
+    "parts": [
+      {
+        "id": "challenge-crate",
+        "kind": "crate",
+        "x": 480,
+        "y": 100,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-crate",
+        "kind": "deliver",
+        "x": 480,
+        "y": 317,
+        "maxSpeed": 35,
+        "viaIds": ["role-support"]
+      }
+    ],
+    "inventory": {
+      "springBumper": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-support",
+        "kind": "springBumper"
+      }
+    ]
+  },
+  {
+    "title": "Damped spring bumper landing",
+    "description": "Catch the falling crate with the damped spring bumper and keep it inside the receiver.",
+    "hint": "The plate compresses over a longer stroke and damps its return to settle loads.",
+    "parts": [
+      {
+        "id": "challenge-crate",
+        "kind": "crate",
+        "x": 480,
+        "y": 100,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-crate",
+        "kind": "deliver",
+        "x": 480,
+        "y": 317,
+        "maxSpeed": 35,
+        "viaIds": ["role-support"]
+      }
+    ],
+    "inventory": {
+      "dampedBumper": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-support",
+        "kind": "dampedBumper"
+      }
+    ]
   }
 ]

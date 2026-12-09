@@ -26,6 +26,8 @@ const features: Arch['features'] = {
     'Der lokale Tonzustand trennt Gesamtlautstärke, Effekte und Musik. Pause, Reset, Trennung und Hintergrundwechsel beenden aktive Töne.',
   'Kinetic friction clutches':
     'Die Physik begrenzt das übertragene Drehmoment pro Riemen an der Kupplungswelle. Überlast erlaubt Schlupf, Auskuppeln entfernt die Kopplung.',
+  'Kinetic mechanical parts':
+    'Planck-Kollisionsformen definieren die Öffnungen. Gelenke begrenzen den Federweg der Puffer.',
 };
 
 export default features;

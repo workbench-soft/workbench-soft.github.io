@@ -9,6 +9,7 @@ import {
   type Scene,
 } from 'three';
 import { LIMIT, PARTS, type Kind } from '../shared/machine.ts';
+import { compoundGeometry } from './gpu-compound-geometry.ts';
 import { cageGeometry } from './gpu-hamster.ts';
 import { detailGeometry } from './gpu-part-detail.ts';
 import { qualityProfile, type RenderTier } from './scene-quality.ts';
@@ -34,7 +35,7 @@ export function createBatch(scene: Scene, kind: Kind, metal: MeshStandardMateria
   else if (part.sphere) geometry = new SphereGeometry(part.w / 2, profile.sphereWidth, profile.sphereHeight);
   else if (part.round)
     geometry = new CylinderGeometry(part.w / 2, part.w / 2, depth, profile.radial).rotateX(Math.PI / 2);
-  else geometry = new BoxGeometry(part.w, part.h, depth);
+  else geometry = part.fixtures ? compoundGeometry(part.fixtures, depth) : new BoxGeometry(part.w, part.h, depth);
   const material = new MeshStandardMaterial({
     color: '#ffffff',
     metalness: kind === 'crate' ? 0.05 : 0.32,

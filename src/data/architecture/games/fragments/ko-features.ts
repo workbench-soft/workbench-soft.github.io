@@ -25,6 +25,7 @@ const features: Arch['features'] = {
     '로컬 오디오 상태는 전체 음량, 효과음, 음악 게인을 분리합니다. 일시정지, 초기화, 연결 끊김 및 백그라운드 전환 시 활성 사운드를 해제합니다.',
   'Kinetic friction clutches':
     '물리 엔진은 클러치 축에서 벨트별 전달 토크를 제한합니다. 과부하에서는 미끄러짐을 허용하고 연결 해제 시 결합을 제거합니다.',
+  'Kinetic mechanical parts': 'Planck의 충돌 형상이 통로의 틈을 정의하고, 관절이 완충판의 이동 범위를 제한합니다.',
 };
 
 export default features;

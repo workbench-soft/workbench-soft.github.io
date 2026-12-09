@@ -74,6 +74,10 @@ function movement(part: Part, links: readonly Link[]): string {
   if (p.motor !== undefined) return 'Motor-driven';
   if (p.signal === 'sensor') return 'Sensor';
   if (p.signal === 'button') return 'Pulse button · 6 ticks (0.1 s) · automatic release';
+  if (p.compliant) return 'Spring plate · ' + p.compliant.travel + ' px travel · ' + p.compliant.frequency + ' Hz';
+  if (p.oneWay) return 'One-way support · cargo passes through the unmarked side';
+  if (p.massOffsetX !== undefined)
+    return 'Dynamic · centre of mass ' + Math.abs(p.massOffsetX) + ' px ' + (p.massOffsetX < 0 ? 'left' : 'right');
   return p.fixed ? 'Fixed' : 'Dynamic';
 }
 

@@ -26,6 +26,8 @@ const features: Arch['features'] = {
     'The local audio state separates master, effects and music gain, and releases active sounds on pause, reset, disconnect and background transitions.',
   'Kinetic friction clutches':
     'The physics engine caps the transmitted torque per belt at the clutch shaft; overload permits slip and disengagement removes the coupling.',
+  'Kinetic mechanical parts':
+    'Planck fixtures define the passage openings, and native joints keep spring bumper travel bounded.',
 };
 
 export default features;

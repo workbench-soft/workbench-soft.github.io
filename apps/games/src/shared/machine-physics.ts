@@ -5,6 +5,7 @@ import { trackContacts } from './machine-contacts.ts';
 import { tickPhysics, type PhysicsTickContext } from './machine-physics-stages.ts';
 import { connectWelds } from './machine-weld-physics.ts';
 import { connectSprings } from './machine-spring-physics.ts';
+import { configureOneWayGuides } from './machine-one-way-guide.ts';
 import { createEntries, PPM } from './machine-physics-bodies.ts';
 import { configureBelts, fieldUpdater } from './machine-forces.ts';
 import { connectTransmissions } from './machine-transmission-physics.ts';
@@ -22,6 +23,7 @@ const simulations = new WeakMap<Body[], Simulation>();
 function createSimulation(items: Body[], links: Link[]): Simulation {
   const world = new World({ gravity: { x: 0, y: 560 / PPM } });
   const entries = createEntries(world, items);
+  configureOneWayGuides(world, entries);
   connectWelds(world, entries, links);
   connectSprings(world, entries, links);
   const updateWinches = connectRopes(world, entries, links, items);

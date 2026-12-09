@@ -25,6 +25,7 @@ const features: Arch['features'] = {
     'ローカル音声状態はマスター、効果音、音楽の音量を分離します。一時停止、リセット、切断、バックグラウンド移行で再生中の音を解放します。',
   'Kinetic friction clutches':
     '物理エンジンはクラッチ軸における各ベルトの伝達トルクを制限します。過負荷で滑りを許し、切り離すと結合を解除します。',
+  'Kinetic mechanical parts': '通路の開口部には Planck の衝突形状を使い、ジョイントでバンパーの可動範囲を制限します。',
 };
 
 export default features;

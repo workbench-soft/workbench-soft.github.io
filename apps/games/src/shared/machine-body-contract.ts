@@ -9,9 +9,10 @@ export function bodyType(spec: PartSpec): BodyType {
 }
 
 export function collisionProxy(spec: PartSpec) {
+  if (spec.fixtures) return { shape: 'compound', boxes: spec.fixtures, unit: 'px' } as const;
   return spec.round
     ? ({ shape: 'circle', radius: spec.w / 2, unit: 'px' } as const)
-    : ({ shape: 'box', width: spec.w, height: spec.h, unit: 'px' } as const);
+    : ({ shape: 'box', width: spec.w, height: spec.h, unit: 'px', ...(spec.oneWay ? { oneWay: true } : {}) } as const);
 }
 
 export function sensorFixture(spec: PartSpec): boolean {

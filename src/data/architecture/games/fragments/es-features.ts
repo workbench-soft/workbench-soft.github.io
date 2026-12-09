@@ -26,6 +26,8 @@ const features: Arch['features'] = {
     'El estado de audio local separa el volumen general, los efectos y la música. Pausa, reinicio, desconexión y segundo plano liberan los sonidos activos.',
   'Kinetic friction clutches':
     'El motor físico limita el par transmitido por cada correa en el eje del embrague; la sobrecarga permite el deslizamiento y el desacoplamiento elimina la unión.',
+  'Kinetic mechanical parts':
+    'Las formas de colisión de Planck definen las aberturas y las juntas limitan el recorrido de los topes.',
 };
 
 export default features;

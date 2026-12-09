@@ -15,6 +15,7 @@ const features: Arch['features'] = {
   'Kinetic first-run choices': '启动选择器打开练习、战役或私有可编辑工坊。直接链接绕过选择器，创建失败时保留原有设计。',
   'Kinetic sound mixer': '本地音频状态分别控制主音量、音效和音乐。暂停、重置、断开连接及切换到后台时释放活动音频。',
   'Kinetic friction clutches': '物理引擎限制离合器轴处每条皮带传递的扭矩；超载允许打滑，脱开时移除耦合。',
+  'Kinetic mechanical parts': 'Planck 的碰撞形状确定通道开口，原生关节限制弹簧缓冲器的行程。',
 };
 
 export default features;

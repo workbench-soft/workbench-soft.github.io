@@ -939,6 +939,10 @@
             [
               "Kinetic: Reibkupplungen",
               "Leichte und schwere passive Kupplungen begrenzen das Drehmoment eines Riemens. Bei Überlast rutschen sie; nach dem Auskuppeln läuft die Abtriebsseite aus. In freien Werkstätten ist das Limit einstellbar."
+            ],
+            [
+              "Kinetic: Mechanische Bauteile",
+              "Baue mit hohlen Ringen, geformten Führungen, Einwegplattformen und Federpuffern. Für jedes neue Teil gibt es eine Übungsmission."
             ]
           ]
         }

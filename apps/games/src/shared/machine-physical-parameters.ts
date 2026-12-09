@@ -1,3 +1,4 @@
+import { geometryError } from './machine-geometry-validation.ts';
 import type { PartSpec } from './machine-materials.ts';
 import { fluidSpecError } from './machine-fluid-parameters.ts';
 import { clutchSpecError, CLUTCH_TORQUE_RANGE } from './machine-friction-settings.ts';
@@ -85,7 +86,7 @@ export function physicalSpecError(spec: PartSpec): string | undefined {
     if (!inRange('springDamping', spec.spring.damping)) return 'spring.damping';
     if (!spec.fixed || spec.motor !== undefined || spec.transmission || spec.winch) return 'spring fixed anchor';
   }
-  return undefined;
+  return geometryError(spec);
 }
 
 export function checkedMaterial(kind: string, spec: PartSpec) {

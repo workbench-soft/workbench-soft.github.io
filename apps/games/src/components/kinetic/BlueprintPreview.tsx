@@ -1,3 +1,4 @@
+import { CompoundPartIcon } from './CompoundPartIcon.tsx';
 import { PARTS } from '../../shared/machine.ts';
 import type { BlueprintBackup } from '../../shared/machine-blueprint-backup.ts';
 import { sceneBounds } from '../../kinetic/viewport-fit.ts';
@@ -41,7 +42,9 @@ export function BlueprintPreview({ backup }: Props) {
             key={part.id}
             transform={'translate(' + part.x + ' ' + part.y + ') rotate(' + (part.a * 180) / Math.PI + ')'}
           >
-            {spec.round ? (
+            {spec.fixtures ? (
+              <CompoundPartIcon boxes={spec.fixtures} color={spec.color} />
+            ) : spec.round ? (
               <ellipse rx={spec.w / 2} ry={spec.h / 2} fill={spec.color} />
             ) : (
               <rect x={-spec.w / 2} y={-spec.h / 2} width={spec.w} height={spec.h} rx="2" fill={spec.color} />

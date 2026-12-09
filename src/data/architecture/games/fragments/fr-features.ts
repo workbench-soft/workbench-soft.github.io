@@ -26,6 +26,8 @@ const features: Arch['features'] = {
     'L’état audio local sépare les gains général, effets et musique. Pause, réinitialisation, déconnexion et passage en arrière-plan arrêtent les sons actifs.',
   'Kinetic friction clutches':
     'Le moteur physique limite le couple transmis par chaque courroie à l’arbre d’embrayage. La surcharge permet le glissement ; le désengagement retire le couplage.',
+  'Kinetic mechanical parts':
+    'Les formes de collision de Planck délimitent les passages. Les articulations limitent la course des butoirs.',
 };
 
 export default features;
