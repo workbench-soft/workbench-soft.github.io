@@ -47,6 +47,12 @@ export function SharedGenerationPanel({
         All changes must be confirmed by the server before saving a checkpoint or restoring artwork. Only the previous
         server version is retained; save an export for a lasting backup.
       </p>
+      {state.documentVersion === 3 && (
+        <p className="guide">
+          Opening a previous version leaves the live project and opens a read-only copy for export. Reopen the current
+          artwork from Saved shared projects after leaving the copy.
+        </p>
+      )}
       {state.role === 'owner' && port.checkpoint && (
         <SharedRevokeButton
           label="Save a checkpoint"
