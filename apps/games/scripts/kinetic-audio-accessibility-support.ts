@@ -70,6 +70,21 @@ export async function audioKeyboardEntry(page: Page) {
   await tabToAudio(page, 'toggle-inspector');
   await page.keyboard.press('Enter');
   assert.equal(await page.locator('#toggle-inspector').getAttribute('aria-expanded'), 'true');
+  await openSoundGroup(page);
   await tabToAudio(page, 'sound');
   await audioFocus(page, 'sound');
+}
+
+// Sound sits in the collapsed Project group, so a keyboard user opens it first.
+async function openSoundGroup(page: Page) {
+  const group = page.locator('#inspector-project');
+  const open = () => group.evaluate((node) => (node as HTMLDetailsElement).open);
+  if (await open()) return;
+  const summary = page.locator('#inspector-project > summary');
+  for (let count = 0; count < 320; count++) {
+    if (await summary.evaluate((node) => node === document.activeElement)) break;
+    await page.keyboard.press('Tab');
+  }
+  await page.keyboard.press('Enter');
+  assert.equal(await open(), true, 'Keyboard opens the Project group');
 }
