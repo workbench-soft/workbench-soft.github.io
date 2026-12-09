@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { crc32 } from 'node:zlib';
 import { exportPng } from './paint-browser-correction-profile.mjs';
-import { containers } from './paint-browser-correction-container-fixtures.mjs';
+import { containers, untaggedWebp } from './paint-browser-correction-container-fixtures.mjs';
 import {
   openPaint,
   openProfileProject,
@@ -42,19 +42,22 @@ async function applyExposure(page) {
   await dialog.waitFor({ state: 'hidden' });
 }
 
-async function checkIgnoredAttachment(page, project, png, corrected) {
+async function checkIgnoredAttachment(page, project, png) {
+  const portable = JSON.parse(project);
+  delete portable.layers[0].retainedSourcePng;
+  await openProfileProject(page, 'ordinary-png-reader.paint.json', Buffer.from(JSON.stringify(portable)));
+  const ordinary = await raster(page);
   const { offset, size } = archive(png);
   const end = offset + 8 + size;
   png.fill(0, offset + 8, end);
   png.writeUInt32BE(crc32(png.subarray(offset + 4, end)), end);
-  const portable = JSON.parse(project);
   portable.layers[0].png = 'data:image/png;base64,' + png.toString('base64');
-  delete portable.layers[0].retainedSourcePng;
-  await openProfileProject(page, 'ordinary-png-reader.paint.json', Buffer.from(JSON.stringify(portable)));
-  assert.deepEqual(await raster(page), corrected, 'ordinary PNG decoding ignores opaque attachment content');
+  await saveProfileProject(page);
+  await openProfileProject(page, 'opaque-attachment.paint.json', Buffer.from(JSON.stringify(portable)));
+  assert.deepEqual(await raster(page), ordinary, 'ordinary PNG decoding ignores opaque attachment content');
 }
 
-export async function verifyTaggedProfileContainers(browser, url) {
+export async function verifyTaggedProfileContainers(browser, url, { unmanagedWebp = false } = {}) {
   for (const { type, suffix, bytes, opaque, alpha } of containers) {
     const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, acceptDownloads: true });
     const name = 'profile.' + suffix;
@@ -67,7 +70,13 @@ export async function verifyTaggedProfileContainers(browser, url) {
         original.filter((_, index) => index % 4 === 3),
         alpha,
       );
-      opaque.forEach((value, index) => assert.ok(Math.abs(original[index] - value) <= 2, type + ' ICC byte ' + index));
+      if (unmanagedWebp && suffix === 'webp') {
+        assert.deepEqual(original.slice(0, 16), untaggedWebp);
+      } else {
+        opaque.forEach((value, index) =>
+          assert.ok(Math.abs(original[index] - value) <= 2, type + ' ICC byte ' + index),
+        );
+      }
       await applyExposure(page);
       const corrected = await raster(page);
       assert.notDeepEqual(corrected, original);
@@ -81,7 +90,7 @@ export async function verifyTaggedProfileContainers(browser, url) {
       preservedSource(await saveProfileProject(page), bytes);
       const exported = await exportPng(page, (data) => assert.equal(archive(data), undefined));
       assert.deepEqual(exported, corrected, 'flat export matches pixels without retaining the source attachment');
-      await checkIgnoredAttachment(page, project, png, corrected);
+      await checkIgnoredAttachment(page, project, png);
     } finally {
       await page.close();
     }

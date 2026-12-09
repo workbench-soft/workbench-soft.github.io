@@ -12,6 +12,8 @@ export const documentModules = [
   'project-icc-png',
   'project-icc-containers',
   'project-retained-png',
+  'project-png-archive-chunks',
+  'project-png-archive-read',
   'project-raster-cache',
   'raster-transform-storage',
   'raster-transform-storage-validation',

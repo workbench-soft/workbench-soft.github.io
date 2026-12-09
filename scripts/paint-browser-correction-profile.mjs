@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import * as fixture from './paint-browser-correction-profile-fixture.mjs';
+import { readPngRgba } from './paint-browser-correction-png-oracle.mjs';
 
 async function download(page, button) {
   const pending = page.waitForEvent('download');
@@ -19,20 +20,7 @@ export async function exportPng(page, inspect) {
   const result = await download(page, page.locator('#exportConfirm'));
   assert.equal(result.toString('ascii', 37, 41), 'sRGB', 'transparent output carries its sRGB tag');
   inspect?.(result);
-  return page.evaluate(
-    async (url) => {
-      const image = new Image();
-      image.src = url;
-      await image.decode();
-      const canvas = document.createElement('canvas');
-      canvas.width = image.naturalWidth;
-      canvas.height = image.naturalHeight;
-      const context = canvas.getContext('2d', { colorSpace: 'srgb' });
-      context.drawImage(image, 0, 0);
-      return [...context.getImageData(0, 0, canvas.width, canvas.height).data];
-    },
-    'data:image/png;base64,' + result.toString('base64'),
-  );
+  return readPngRgba(result);
 }
 
 async function waitForPreview(page, original) {

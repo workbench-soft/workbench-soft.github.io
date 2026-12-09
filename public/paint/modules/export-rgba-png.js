@@ -1,19 +1,13 @@
 // Generated from src/paint/engine/export-rgba-png.ts. Do not edit directly.
+import { updatePngCrc } from './png-crc.js';
 const signature = Uint8Array.of(137, 80, 78, 71, 13, 10, 26, 10);
-const crcTable = Uint32Array.from({ length: 256 }, (_, value) => {
-  for (let bit = 0; bit < 8; bit++) value = (value >>> 1) ^ (value & 1 ? 0xedb88320 : 0);
-  return value;
-});
 function chunk(type, data = new Uint8Array(0)) {
   const header = new Uint8Array(8);
   const view = new DataView(header.buffer);
   view.setUint32(0, data.length);
   view.setUint32(4, type);
-  let crc = -1;
-  for (let i = 4; i < 8; i++) crc = (crc >>> 8) ^ crcTable[(crc ^ header[i]) & 255];
-  for (let i = 0; i < data.length; i++) crc = (crc >>> 8) ^ crcTable[(crc ^ data[i]) & 255];
   const checksum = new DataView(new ArrayBuffer(4));
-  checksum.setUint32(0, crc ^ -1);
+  checksum.setUint32(0, ~updatePngCrc(data, updatePngCrc(header.subarray(4))));
   return [header, data, checksum.buffer];
 }
 function scanlines(context, width, height) {

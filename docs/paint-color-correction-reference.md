@@ -106,3 +106,12 @@ retained exact alpha. Both browsers preserved the source bytes and the corrected
 sRGB PNGs matched the corrected pixels and omitted the original-file chunk.
 Replacing the original-file payload with invalid source bytes left ordinary
 PNG decoding unchanged.
+
+WebKitGTK 27.2 matched the PNG and JPEG ICC references. Its WebP fixture
+matched the untagged control, so that engine uses Paint's sRGB working fallback
+for this profile. The original tagged WebP survives intact. Before the bounded
+archive decoder, WebKit's PNG decode-to-Canvas path shifted two half-transparent
+RGB bytes by 2 on project reopen. Restoring the checked raw carrier scanlines
+preserves all working bytes. The browser tests validate output PNG chunk
+checksums and compare raw decompressed straight RGBA with the preview. WebKit's
+ordinary re-import of a flattened PNG can still round translucent display bytes.
