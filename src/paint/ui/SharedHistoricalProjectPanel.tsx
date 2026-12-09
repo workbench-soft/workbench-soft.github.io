@@ -5,6 +5,16 @@ import { SharedRoomActionError } from './SharedRoomFeedback';
 
 export function SharedHistoricalProjectPanel({ state, port }: { state: EditorStatusSnapshot; port: EditorStatusPort }) {
   const action = useSharedRoomAction();
+  async function leave(button: HTMLButtonElement) {
+    const document = button.ownerDocument;
+    const result = await action.run(async () => port.leave());
+    if (!result) return;
+    document.defaultView?.requestAnimationFrame(() => {
+      if (button.isConnected || (document.activeElement && document.activeElement !== document.body)) return;
+      (document.querySelector<HTMLElement>('[data-shared-recovery-trigger]') ??
+        document.querySelector<HTMLElement>('#stage'))?.focus();
+    });
+  }
   return (
     <section className="shared-project-panel" aria-label="Shared project" aria-busy={action.busy}>
       <strong>{state.projectName}</strong>
@@ -19,7 +29,7 @@ export function SharedHistoricalProjectPanel({ state, port }: { state: EditorSta
         <button type="button" disabled={action.busy} onClick={() => void action.run(async () => port.exportProject())}>
           Export project copy
         </button>
-        <button type="button" disabled={action.busy} onClick={() => void action.run(async () => port.leave())}>
+        <button type="button" disabled={action.busy} onClick={(event) => void leave(event.currentTarget)}>
           Leave shared project
         </button>
       </div>
