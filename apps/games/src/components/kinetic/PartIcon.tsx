@@ -9,7 +9,8 @@ import { BasicPartIcon, isBasicIcon } from './BasicPartIcon.tsx';
 export function PartIcon({ kind }: { kind: Kind }) {
   if (isBasicIcon(kind)) return <BasicPartIcon kind={kind} />;
   const p = PARTS[kind];
-  const label = circuitLabel(p.signal);
+  const label = circuitLabel(p.signal),
+    hoist = kind === 'liftingBlock' || p.hoistRatio;
   const width = Math.min(76, p.w / 2);
   const height = Math.min(48, p.h / 2);
   return (
@@ -38,7 +39,7 @@ export function PartIcon({ kind }: { kind: Kind }) {
       {p.spring || p.compliant ? <path d="M30 32l7-8 7 16 7-16 7 16 7-8h5" stroke="#182b40" fill="none" /> : null}
       {p.winch ? <circle cx="50" cy="32" r="10" stroke="#182b40" strokeWidth="3" fill="none" /> : null}
       {p.winch?.payout ? <circle cx="50" cy="32" r="4" stroke="#182b40" strokeWidth="2" fill="none" /> : null}
-      {kind === 'liftingBlock' ? <path d="M26 32h48M26 32v20M74 32v20" stroke="#182b40" fill="none" /> : null}
+      {hoist ? <path d="M26 32h48M26 32v20M74 32v20" stroke="#182b40" fill="none" /> : null}
       {p.weldMount ? <rect x="43" y="27" width="14" height="10" fill="#182b40" /> : null}
       {p.rack ? <path d="M20 32l5-6 5 12 5-12 5 12 5-12 5 12 5-6h20" stroke="#182b40" fill="none" /> : null}
       {p.slide && !p.rack ? <path d="M35 32h30l-6-5m6 5-6 5" stroke="#182b40" strokeWidth="2" fill="none" /> : null}

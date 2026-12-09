@@ -1,5 +1,5 @@
 import { PulleyJoint, type World } from 'planck';
-import type { Link } from './machine.ts';
+import { PARTS, type Link } from './machine.ts';
 import { PPM, type Entry } from './machine-physics-bodies.ts';
 import { hoistPair, hoistPort, isHoist } from './machine-hoist-rules.ts';
 
@@ -24,7 +24,7 @@ export function connectHoists(world: World, entries: Entry[], links: Link[]) {
         { x: right.x / PPM, y: right.y / PPM },
         a.getWorldCenter(),
         b.getWorldCenter(),
-        1,
+        PARTS[model.kind].hoistRatio ?? 1,
       ),
     );
   }

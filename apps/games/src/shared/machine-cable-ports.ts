@@ -12,11 +12,11 @@ export type CablePort = Readonly<{
 export const HOIST_OFFSETS = { hoistLeft: -48, hoistRight: 48 } as const;
 
 export function hasRopeAnchor(kind: Kind): boolean {
-  return kind === 'ropeAnchor' || !!PARTS[kind].winch;
+  return kind === 'ropeAnchor' || !!PARTS[kind].winch || PARTS[kind].ropeSlack !== undefined;
 }
 
 export function hasHoistPorts(kind: Kind): boolean {
-  return kind === 'liftingBlock';
+  return kind === 'liftingBlock' || PARTS[kind].hoistRatio !== undefined;
 }
 
 export function hasRopeLoad(kind: Kind): boolean {

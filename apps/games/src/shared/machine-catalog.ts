@@ -3,6 +3,7 @@ import { BALLOON_PARTS } from './machine-balloon-catalog.ts';
 import { PNEUMATIC_PARTS } from './machine-pneumatic-catalog.ts';
 import { BUTTON_PARTS } from './machine-button-catalog.ts';
 import { SPRING_PARTS } from './machine-spring-catalog.ts';
+import { CABLE_VARIANTS } from './machine-cable-variants.ts';
 import { HOIST_PARTS } from './machine-hoist-catalog.ts';
 import { LINEAR_VARIANTS } from './machine-linear-variants.ts';
 import { LINEAR_PARTS } from './machine-linear-catalog.ts';
@@ -85,4 +86,5 @@ export const PARTS = {
   ...PIVOT_VARIANTS,
   ...IMPACT_TRIGGERS,
   ...LINEAR_VARIANTS,
+  ...CABLE_VARIANTS,
 } as const;

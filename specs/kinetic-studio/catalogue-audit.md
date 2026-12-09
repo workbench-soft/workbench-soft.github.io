@@ -193,11 +193,12 @@ per-variant physics, presentation, inspector and mission acceptance evidence.
 
 ## Payloads, guides and materials
 
-The source inventory has 193 stable kinds and 82 mapped behavior families.
+The source inventory has 199 stable kinds and 84 mapped behavior families.
 Payloads (20), guides (24), materials and elasticity (16), levers and
 joints (18), rotation (24), dominoes and triggers (12), air and magnets
-(14), and linear transmissions (14) meet their numerical targets. The
-audit reports seven kinds below the 200-kind minimum and 29 open matrix slots.
+(14), linear transmissions (14), and ropes and springs (14) meet their
+numerical targets. The audit reports one kind below the 200-kind minimum
+and 23 open matrix slots.
 
 | Category              | Registered | Target | Missing |
 | --------------------- | ---------: | -----: | ------: |
@@ -210,7 +211,7 @@ audit reports seven kinds below the 200-kind minimum and 29 open matrix slots.
 | Animals and toys      |          1 |     12 |      11 |
 | Goals and special     |          0 |     12 |      12 |
 
-The 61 added kinds each have an appended authored mission. Their scene
+The 67 added kinds each have an appended authored mission. Their scene
 geometry, preview and catalogue tiles share the dimensions of native
 fixtures. The one-way shelf filters backside contacts in the solver.
 Spring bumpers use a native slider and distance spring; the run budget
@@ -231,3 +232,8 @@ repeller affects steel and iron without affecting brass.
 The linear row adds a rotating cam and gravity-return follower, reversible
 cycling actuators, and a compact conveyor. Active slides reverse inside
 the native travel bounds and honour their saved sandbox parameters.
+
+The cable row has new 2:1 and 3:1 native pulley joints, two distinct saved
+slack lengths, and springs with opposite preload offsets. The independent
+variable-ratio blocks are taut cable systems. Articulated chains, slack
+across multiple sheaves and dedicated release mechanisms remain open.

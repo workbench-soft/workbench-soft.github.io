@@ -12930,5 +12930,185 @@
       "compactConveyor": 1
     },
     "budget": 1
+  },
+  {
+    "title": "Two-strand lifting block workshop",
+    "description": "Connect the falling iron weight and use the slower side of the block to lift the ball.",
+    "hint": "Put the block over both loads. Connect the weight on the left and the ball on the right.",
+    "parts": [
+      {
+        "id": "challenge-weight",
+        "kind": "weight",
+        "x": 432,
+        "y": 275,
+        "a": 0
+      },
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 528,
+        "y": 275,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "deliver",
+        "x": 528,
+        "y": 215,
+        "motion": "up"
+      }
+    ],
+    "inventory": {
+      "ratioLift": 1
+    },
+    "budget": 1,
+    "ropes": 2
+  },
+  {
+    "title": "Three-strand lifting block workshop",
+    "description": "Connect the falling iron weight and use the slower side of the block to lift the ball.",
+    "hint": "Put the block over both loads. Connect the weight on the left and the ball on the right.",
+    "parts": [
+      {
+        "id": "challenge-weight",
+        "kind": "weight",
+        "x": 432,
+        "y": 275,
+        "a": 0
+      },
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 528,
+        "y": 275,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "deliver",
+        "x": 528,
+        "y": 230,
+        "motion": "up"
+      }
+    ],
+    "inventory": {
+      "tripleLift": 1
+    },
+    "budget": 1,
+    "ropes": 2
+  },
+  {
+    "title": "Slack rope anchor workshop",
+    "description": "Allow the ball to fall before its rope tightens, then swing it into the receiver.",
+    "hint": "Place the anchor left of the ball and connect it before running.",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 650,
+        "y": 100,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "deliver",
+        "x": 480,
+        "y": 312
+      }
+    ],
+    "inventory": {
+      "shortSlackAnchor": 1
+    },
+    "budget": 1,
+    "ropes": 1
+  },
+  {
+    "title": "Deep slack rope anchor workshop",
+    "description": "Allow the ball to fall before its rope tightens, then swing it into the receiver.",
+    "hint": "Place the anchor left of the ball and connect it before running.",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 650,
+        "y": 100,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "deliver",
+        "x": 480,
+        "y": 364
+      }
+    ],
+    "inventory": {
+      "longSlackAnchor": 1
+    },
+    "budget": 1,
+    "ropes": 1
+  },
+  {
+    "title": "Preloaded compression spring workshop",
+    "description": "Connect the ball to the preloaded spring and move it upward into the receiver.",
+    "hint": "Line up the spring with the ball before you make the connection.",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 480,
+        "y": 280,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "deliver",
+        "x": 480,
+        "y": 230,
+        "motion": "up"
+      }
+    ],
+    "inventory": {
+      "launchSpring": 1
+    },
+    "budget": 1,
+    "springs": 1
+  },
+  {
+    "title": "Preloaded tension spring workshop",
+    "description": "Connect the ball to the preloaded spring and move it upward into the receiver.",
+    "hint": "Line up the spring with the ball before you make the connection.",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 480,
+        "y": 280,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "deliver",
+        "x": 480,
+        "y": 230,
+        "motion": "up"
+      }
+    ],
+    "inventory": {
+      "retractSpring": 1
+    },
+    "budget": 1,
+    "springs": 1
   }
 ]

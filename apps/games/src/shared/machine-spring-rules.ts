@@ -13,6 +13,11 @@ export function springProfile(a: Part, b: Part) {
   };
 }
 
+export function springRestLength(a: Part, b: Part, length: number) {
+  const anchor = springAnchor(a, b);
+  return Math.max(12, length + (anchor ? (PARTS[anchor.kind].springPreload ?? 0) : 0));
+}
+
 function springAnchor(a: Part, b: Part) {
   return hasSpringAnchor(a.kind) ? a : hasSpringAnchor(b.kind) ? b : undefined;
 }

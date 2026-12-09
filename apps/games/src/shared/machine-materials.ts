@@ -33,6 +33,9 @@ export type PartSpec = {
   reciprocating?: boolean;
   slide?: { travel: number; speed?: number; force?: number };
   winch?: { speed: number; force: number; minimum: number; payout?: number };
+  hoistRatio?: number;
+  ropeSlack?: number;
+  springPreload?: number;
   spring?: { frequency: number; damping: number };
   transmission?: 'gear' | 'belt';
   drive?: number;
