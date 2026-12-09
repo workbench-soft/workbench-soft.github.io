@@ -6,6 +6,7 @@ import { verifyCorrectionPicker } from './paint-browser-correction-picker.mjs';
 import { verifyLazyCorrectionRenderer } from './paint-browser-correction-lazy.mjs';
 import { verifyColorCorrection } from './paint-browser-color-correction.mjs';
 import { verifyCorrectionPreview } from './paint-browser-correction-preview.mjs';
+import { verifyTaggedProfileCorrection } from './paint-browser-correction-profile.mjs';
 import { verifySelectionColorCorrection } from './paint-browser-correction-selection.mjs';
 import { verifyStackAppend } from './paint-browser-correction-stack-append.mjs';
 import { verifyStackReorder, verifyStackRemoval } from './paint-browser-correction-stack-move.mjs';
@@ -31,6 +32,7 @@ export async function verifyCorrectionChecks(browser, url, axe) {
   await verifyRealFullScopeUI(browser, url, axe);
   await verifyCorrectionPicker(browser, url, axe);
   await verifyCorrectionPreview(browser, url, axe);
+  await verifyTaggedProfileCorrection(browser, url);
   await verifySelectionColorCorrection(browser, url, axe);
   await verifyStackAppend(browser, url, axe);
   await verifyStackReorder(browser, url, axe);
