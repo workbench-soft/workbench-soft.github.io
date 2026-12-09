@@ -68,7 +68,9 @@ export async function verifyGenerationDrafts(page) {
   await row.getByRole('button', { name: 'Delete only this replacement draft' }).click();
   await row.waitFor({ state: 'hidden' });
   assert.deepEqual(await page.evaluate(() => window.paintGenerations.calls().at(-1)), [
-    'discardGenerationDraft', 'replacement-draft', 'rejected-request',
+    'discardGenerationDraft',
+    'replacement-draft',
+    'rejected-request',
   ]);
   await roomDialogAccessibility(page);
   await page.keyboard.press('Escape');
