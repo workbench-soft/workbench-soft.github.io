@@ -1,0 +1,68 @@
+.run-outcome-wrap {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: var(--transport-clearance, 100px);
+  transform: translateX(-50%);
+  display: grid;
+  gap: 6px;
+  width: min(360px, calc(100% - 16px));
+  max-height: max(44px, calc(100% - var(--transport-clearance, 100px) - 72px));
+  overflow: auto;
+  overscroll-behavior: contain;
+  pointer-events: auto;
+}
+.run-outcome,
+.run-outcome-paused,
+.run-outcome-status {
+  margin: 0;
+  border-radius: 14px;
+  background: #192b3d;
+  color: #f5f8fb;
+}
+.run-outcome {
+  padding: 14px 16px;
+  border: 1px solid #ffdc9b;
+  box-shadow: 0 14px 35px #0007;
+}
+.run-outcome h2 {
+  margin: 0 0 6px;
+  font-size: 18px;
+}
+.run-outcome p {
+  margin: 0 0 8px;
+  font-size: 14px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.run-outcome-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.run-outcome-actions button {
+  min-height: 44px;
+  flex: 1 1 auto;
+}
+.run-outcome-paused,
+.run-outcome-status {
+  padding: 6px 12px;
+  font-size: 13px;
+  text-align: center;
+  border: 1px solid #a2c2d7;
+}
+.run-outcome-status[hidden] {
+  display: none;
+}
+@media (forced-colors: active) {
+  .run-outcome,
+  .run-outcome-paused,
+  .run-outcome-status {
+    border-color: CanvasText;
+    background: Canvas;
+    color: CanvasText;
+  }
+}
+.run-outcome-wrap:not(:has(> :not([hidden]))) {
+  display: none;
+}

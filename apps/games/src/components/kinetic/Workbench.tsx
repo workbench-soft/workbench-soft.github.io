@@ -17,6 +17,7 @@ export class Workbench extends Component {
           <div id="victory-panel"></div>
           <div id="starter-hint-panel"></div>
           <div id="empty-board-hint-panel"></div>
+          <div id="run-outcome-panel"></div>
           <fieldset id="transport-panel" class="transport" aria-label="Simulation controls"></fieldset>
         </div>
         <canvas id="board" tabIndex={0} aria-label="Shared physics canvas" aria-describedby="keyboard-help"></canvas>

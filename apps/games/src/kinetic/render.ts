@@ -10,6 +10,7 @@ import { paintMarquee } from './selection-marquee.ts';
 import { paintRotationHandle } from './rotation-handle.ts';
 import { paintInspection } from './inspection-overlay.ts';
 import { replayIsOpen } from './replay-presence.ts';
+import { paintOffscreen } from './offscreen-overlay.ts';
 
 export function draw(s: EditorState, now: number) {
   s.frameRequest = null;
@@ -83,5 +84,6 @@ export function draw(s: EditorState, now: number) {
   s.g.restore();
   paintMarquee(s);
   paintRotationHandle(s);
+  paintOffscreen(s);
   if (s.running || coasting) s.requestFrame?.();
 }

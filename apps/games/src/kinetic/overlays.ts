@@ -11,10 +11,12 @@ import { isSelected } from './selection-state.ts';
 import { paintCursors } from './cursor-overlay.ts';
 import { paintPlacementPreview } from './placement-overlay.ts';
 import { paintPortPreview } from './port-authoring-overlay.ts';
+import { paintWorldLimit } from './offscreen-overlay.ts';
 
 export { paintGoals } from './goal-overlay.ts';
 
 export function paintParts(s: EditorState, accelerated: boolean) {
+  paintWorldLimit(s);
   paintSlideTracks(s);
   paintConnections(s);
   for (const p of s.current.values()) {

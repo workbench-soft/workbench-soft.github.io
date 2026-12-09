@@ -1979,3 +1979,25 @@ with classified 503 quota. Post-reset [diagnostics 48194465190](https://github.c
 confirmed the same classification. See [quota investigation](../kinetic-room-quota.md).
 Community production moderator configuration, reviewed rollout and actual
 live release verification remain separate. Keep #390 and #392 open.
+
+## W07 / U01–U04, P03 — completion slices (2026-12-10 AEDT)
+
+**Status: PARTIAL — in progress.**
+
+Gap analysis against main `31a1ecc3`: placement preview, align/distribute/
+rigid rotation, typed port authoring, Step/speed, live inspection/replay and
+the forced-colour selected card shipped together in
+[#858](https://github.com/workbench-soft/workbench-soft.github.io/pull/858)
+and [#863](https://github.com/workbench-soft/workbench-soft.github.io/pull/863).
+Issue #385 records their exact-source production acceptance on 2026-12-05;
+the register line was stale. Remaining coding gaps, each in its own slice:
+
+- P03: indicator for parts and goals outside the visible frame, with the
+  world limit drawn on the canvas.
+- U04: timeout outcome with Fix / Retry / Hint actions and a paused hint.
+- U03: snapping a dragged part's end to another part's end; locked parts
+  marked on the canvas.
+- U03: precise form names the part whose unsubmitted values were dropped;
+  out-of-range values clamp with a notice.
+- U04: the signal chain marks the first part that stops the signal.
+- P03/U01: link limit visible; reconnecting distinct from offline.
