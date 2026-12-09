@@ -25,7 +25,10 @@ export function normalizeEditorStatus(value: Partial<EditorStatusSnapshot>): Edi
   const durable = value.durable ?? false;
   if (
     (historicalEpoch !== undefined &&
-      (!Number.isSafeInteger(historicalEpoch) || historicalEpoch < 1 || role !== 'viewer' || pendingOperations !== 0)) ||
+      (!Number.isSafeInteger(historicalEpoch) ||
+        historicalEpoch < 1 ||
+        role !== 'viewer' ||
+        pendingOperations !== 0)) ||
     typeof projectName !== 'string' ||
     !projectName.trim() ||
     projectName.length > 120 ||
