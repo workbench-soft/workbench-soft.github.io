@@ -4,6 +4,7 @@
 
 - Kinetic Studio rooms log anonymous lifecycle events: joins, rejects, runs, timeouts and failed saves, with no room ids or designs.
 - Kinetic Studio sets the page language and checks that each text catalogue ships in all 9 Games languages.
+- Kinetic Studio adds two slack pulley blocks whose loose rope lets a weight drop before it lifts, and never pushes.
 
 - The iPhone and iPad app gets its own icon, launch screen, AdMob banner and a Restore purchase button, ready for the App Store.
 

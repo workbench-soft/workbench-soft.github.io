@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Kinetic Studio adds two slack pulley blocks whose loose rope lets a weight drop before it lifts, and never pushes.
+
 - Kinetic Studio adds 11 toy parts, including carts, wind-up toys, bait-driven mice and spring jumpers.
 
 - Kinetic Studio adds cargo containers, sizing slots, scales, finish signals, a flag and three impact sounds.
