@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gupdate xmlns="http://www.google.com/update2/response" protocol="2.0">
   <app appid="fjmncblplnakgckgcfpiapnlncdijfjo">
-    <updatecheck codebase="https://github.com/workbench-soft/workbench-soft.github.io/releases/download/pinater-v2026.12.09.14/pinater.crx" version="2026.12.9.14" prodversionmin="111" />
+    <updatecheck codebase="https://github.com/workbench-soft/workbench-soft.github.io/releases/download/pinater-v2026.12.09.15/pinater.crx" version="2026.12.9.15" prodversionmin="111" />
   </app>
 </gupdate>
