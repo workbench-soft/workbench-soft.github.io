@@ -61,15 +61,15 @@ describe('W12 additional custom objectives', () => {
   it('rejects unsafe objective choices', () => {
     const make = (extraGoals: never[] | object[]) =>
       createCustomDraft(design(), { ...options, extraGoals: extraGoals as never });
-    expect(() => make([{ kind: 'topple', partId: 'ball' }])).toThrow('different loose starting part');
-    expect(() => make([{ kind: 'topple', partId: 'ledge' }])).toThrow('different loose starting part');
-    expect(() => make([{ kind: 'deliver', partId: 'domino', x: 1e9, y: 0 }])).toThrow('destination');
-    expect(() => make([{ kind: 'spin', partId: 'domino' }])).toThrow('supported objective');
+    expect(() => make([{ kind: 'topple', partId: 'ball' }])).toThrow('custom-objective:part');
+    expect(() => make([{ kind: 'topple', partId: 'ledge' }])).toThrow('custom-objective:part');
+    expect(() => make([{ kind: 'deliver', partId: 'domino', x: 1e9, y: 0 }])).toThrow('custom-objective:destination');
+    expect(() => make([{ kind: 'spin', partId: 'domino' }])).toThrow('custom-objective:kind');
     const many = Array.from({ length: 4 }, () => ({ kind: 'topple', partId: 'domino' }));
-    expect(() => make(many)).toThrow('at most three');
+    expect(() => make(many)).toThrow('custom-objective:limit');
     const flat = { ...design(), parts: design().parts.map((p) => (p.id === 'domino' ? { ...p, a: 1.57 } : p)) };
     expect(() => createCustomDraft(flat, { ...options, extraGoals: [{ kind: 'topple', partId: 'domino' }] })).toThrow(
-      'upright',
+      'custom-objective:upright',
     );
   });
 

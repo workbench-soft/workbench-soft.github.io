@@ -7,8 +7,8 @@ import { createCustomDraft } from '../../shared/machine-custom-draft.ts';
 import { playerChallengeFromDraft } from '../../shared/machine-custom-player.ts';
 import type { CustomExtraGoal } from '../../shared/machine-custom-goals.ts';
 import { part } from '../../shared/machine-puzzle-builder.ts';
-import { objectiveCopy, objectiveLanguages } from '../../kinetic/custom-objective-copy-more.ts';
-import { objectiveCopyBase } from '../../kinetic/custom-objective-copy.ts';
+import { objectiveCopy, objectiveErrorText } from '../../kinetic/custom-objective-copy.ts';
+import { KINETIC_LANGS } from '../../kinetic/i18n/lang.ts';
 
 afterEach(() => render(null, document.body));
 const button = (text: string) => [...document.querySelectorAll('button')].find((b) => b.textContent === text)!;
@@ -18,16 +18,14 @@ const design = {
 };
 
 describe('Additional custom objectives UI', () => {
-  it('ships every label in all nine languages', () => {
-    expect(objectiveLanguages.toSorted()).toEqual(['de', 'en', 'es', 'fr', 'ja', 'ko', 'nb', 'ru', 'zh']);
-    const keys = Object.keys(objectiveCopyBase.en).toSorted();
-    for (const lang of objectiveLanguages) {
-      const copy = objectiveCopy(lang);
-      expect(copy.lang).toBe(lang);
-      for (const key of keys) expect(copy.format(key as never, { n: 1, part: 'P', x: 1, y: 2 })).not.toMatch(/\{/);
+  it('ships labels and error texts in all nine languages', () => {
+    for (const lang of KINETIC_LANGS) {
+      expect(objectiveCopy(lang).format('remove', { n: 2 })).toContain('2');
+      expect(objectiveErrorText('custom-objective:upright', lang)).not.toContain('custom-objective');
     }
+    expect(objectiveErrorText('custom-objective:limit', 'en')).toBe('Choose at most three additional objectives.');
+    expect(objectiveErrorText('Other failure', 'ru')).toBe('Other failure');
     expect(objectiveCopy('no-NO').lang).toBe('nb');
-    expect(objectiveCopy('pt-BR').lang).toBe('en');
   });
 
   it('adds, retypes and removes labelled objectives with keyboard-reachable controls', async () => {

@@ -1,6 +1,6 @@
 import { PARTS, type Part } from '../../shared/machine.ts';
 import type { Goal } from '../../shared/machine-level-types.ts';
-import { objectiveCopy } from '../../kinetic/custom-objective-copy-more.ts';
+import { objectiveCopy } from '../../kinetic/custom-objective-copy.ts';
 
 type Props = { parts: readonly Part[]; goals: readonly Goal[] };
 

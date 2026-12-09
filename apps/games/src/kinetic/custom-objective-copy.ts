@@ -1,21 +1,10 @@
-type Label =
-  | 'legend'
-  | 'help'
-  | 'add'
-  | 'remove'
-  | 'kind'
-  | 'deliver'
-  | 'topple'
-  | 'part'
-  | 'choose'
-  | 'destX'
-  | 'destY'
-  | 'also'
-  | 'deliverLine'
-  | 'toppleLine';
-type Copy = Record<Label, string>;
+import { defineCopy, fill } from './i18n/define.ts';
+import { objectiveRuDe } from './i18n/custom-objective-ru-de.ts';
+import { objectiveFrEs } from './i18n/custom-objective-fr-es.ts';
+import { objectiveZhJa } from './i18n/custom-objective-zh-ja.ts';
+import { objectiveKoNb } from './i18n/custom-objective-ko-nb.ts';
 
-const en: Copy = {
+const en = {
   legend: 'Additional objectives',
   help: 'Up to three. Each objective part becomes a locked starting part. All objectives must be met at the same moment.',
   add: 'Add objective',
@@ -30,58 +19,39 @@ const en: Copy = {
   also: 'Also required at the same moment:',
   deliverLine: 'Deliver {part} to ({x}, {y})',
   toppleLine: 'Knock over {part} at ({x}, {y})',
-};
-
-const copy: Record<string, Copy> = {
-  en,
-  ru: {
-    legend: 'Дополнительные цели',
-    help: 'До трёх. Деталь каждой цели становится закреплённой стартовой деталью. Все цели должны выполниться одновременно.',
-    add: 'Добавить цель',
-    remove: 'Удалить цель {n}',
-    kind: 'Тип цели {n}',
-    deliver: 'Доставить груз',
-    topple: 'Опрокинуть деталь',
-    part: 'Стартовая деталь цели {n}',
-    choose: 'Выберите деталь',
-    destX: 'Цель {n}: место X',
-    destY: 'Цель {n}: место Y',
-    also: 'Одновременно нужно также:',
-    deliverLine: 'Доставить {part} в ({x}, {y})',
-    toppleLine: 'Опрокинуть {part} в ({x}, {y})',
-  },
-  de: {
-    legend: 'Weitere Ziele',
-    help: 'Bis zu drei. Das Teil jedes Ziels wird ein fixiertes Startteil. Alle Ziele müssen gleichzeitig erfüllt sein.',
-    add: 'Ziel hinzufügen',
-    remove: 'Ziel {n} entfernen',
-    kind: 'Art von Ziel {n}',
-    deliver: 'Fracht liefern',
-    topple: 'Teil umwerfen',
-    part: 'Startteil von Ziel {n}',
-    choose: 'Teil wählen',
-    destX: 'Ziel {n}: Zielpunkt X',
-    destY: 'Ziel {n}: Zielpunkt Y',
-    also: 'Gleichzeitig außerdem nötig:',
-    deliverLine: '{part} nach ({x}, {y}) liefern',
-    toppleLine: '{part} bei ({x}, {y}) umwerfen',
-  },
-  fr: {
-    legend: 'Objectifs supplémentaires',
-    help: 'Jusqu’à trois. La pièce de chaque objectif devient une pièce de départ fixe. Tous les objectifs doivent être atteints en même temps.',
-    add: 'Ajouter un objectif',
-    remove: 'Retirer l’objectif {n}',
-    kind: 'Type de l’objectif {n}',
-    deliver: 'Livrer une charge',
-    topple: 'Renverser une pièce',
-    part: 'Pièce de départ de l’objectif {n}',
-    choose: 'Choisir une pièce',
-    destX: 'Objectif {n} : destination X',
-    destY: 'Objectif {n} : destination Y',
-    also: 'À réussir aussi au même moment :',
-    deliverLine: 'Livrer {part} en ({x}, {y})',
-    toppleLine: 'Renverser {part} en ({x}, {y})',
+  errors: {
+    part: 'Choose a different loose starting part for each objective.',
+    payload: 'Choose a loose payload for each delivery objective.',
+    destination: 'Enter a destination within the workshop bounds.',
+    kind: 'Choose a supported objective.',
+    upright: 'Choose an upright part to topple.',
+    limit: 'Choose at most three additional objectives.',
+    missing: 'A starting part is missing from the captured workshop.',
+    invalid: 'The mission objectives are invalid.',
   },
 };
+export type ObjectiveText = typeof en;
+export type ObjectiveLangText = {
+  [K in keyof ObjectiveText]: ObjectiveText[K] extends string ? string : Record<keyof ObjectiveText['errors'], string>;
+};
+type Label = Exclude<keyof ObjectiveText, 'errors'>;
 
-export { copy as objectiveCopyBase };
+const resolve = defineCopy('custom-objectives', en, {
+  ...objectiveRuDe,
+  ...objectiveFrEs,
+  ...objectiveZhJa,
+  ...objectiveKoNb,
+});
+
+export function objectiveCopy(locale?: string) {
+  const text = resolve(locale);
+  const format = (label: Label, values: Record<string, string | number> = {}) => fill(text[label], values);
+  return { lang: text.lang, format };
+}
+
+// Shared rules throw `custom-objective:<code>`; other messages pass through unchanged.
+export function objectiveErrorText(message: string, locale?: string) {
+  const code = /^custom-objective:(\w+)$/.exec(message)?.[1];
+  const errors = resolve(locale).errors as Record<string, string>;
+  return code && Object.hasOwn(errors, code) ? errors[code]! : message;
+}
