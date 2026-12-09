@@ -14,11 +14,11 @@ function fixture() {
   const ports = { fetch: fetch as unknown as typeof globalThis.fetch, decode, current };
   return { controller, request, image, fetch, decode, current, ports };
 }
-
 describe('Paint private inpaint transport', () => {
   it('sends the crop and mask with the request abort signal and decodes the reply', async () => {
     const f = fixture();
     expect(await requestGeminiInpaint(f.request, f.ports)).toBe(f.image);
+    expect(f.fetch.mock.contexts).toEqual([undefined]);
     expect(f.fetch).toHaveBeenCalledWith('/paint/ai/inpaint', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },

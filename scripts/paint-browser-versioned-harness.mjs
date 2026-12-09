@@ -25,9 +25,10 @@ export async function versionedHarness(browser, url, enableV3 = false) {
   const serviceOrigin = (await service.runtime.ready).origin;
   const contexts = [],
     errors = [];
-  const client = async () => {
+  const client = async ({ viewport = { width: 1280, height: 900 }, hasTouch = false } = {}) => {
     const context = await browser.newContext({
-      viewport: { width: 1280, height: 900 },
+      viewport,
+      hasTouch,
       acceptDownloads: true,
       serviceWorkers: 'block',
     });

@@ -411,6 +411,7 @@ See [React cutover verification and Windows acceptance](paint-react-cutover.md) 
 - P21.2: Desktop/mobile/touch/stylus layout, no horizontal overflow or inaccessible controls, consistent icons/tooltips, smooth viewport movement, clear loading/progress/cancellation, accessible collaboration roles and presence.
 - P21.3: Playwright and axe-core plus manual keyboard, screen-reader and physical-device checks. Document gaps rather than claiming conformance from automated scans alone.
 - P21.3 browser audit (2026-12-09): bound each shared page and room scan to 15 seconds and fail with the name of the state if Chromium does not finish evaluating axe. Preserve the WCAG 2.2 AA rule set and report violation targets. Exercise the stalled, successful and violation paths separately.
+- P21.3/P22.2 browser test performance (2026-12-09): relay complete, byte-identical Yjs snapshots as base64 strings between the isolated Playwright contexts so the pre-audit collaboration tests avoid serializing every byte separately. A local 512 KiB roundtrip took 6,940 ms as a number array and 291 ms as base64. The full relay fixture then passed in 30.34 seconds on Chromium 134.0.6998.35 with its existing raster, history, recovery, access and presence assertions.
 
 ### P22 — Automated verification (P0; partial)
 

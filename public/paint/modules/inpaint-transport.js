@@ -26,8 +26,9 @@ async function readReply(response, signal, active) {
 export async function requestGeminiInpaint(request, ports) {
   const active = () => ports.current() && !request.signal.aborted;
   if (!active()) return null;
+  const { fetch: fetchInpaint } = ports;
   try {
-    const response = await ports.fetch('/paint/ai/inpaint', {
+    const response = await fetchInpaint('/paint/ai/inpaint', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       signal: request.signal,
