@@ -1,4 +1,5 @@
-import assert from 'node:assert/strict';
+import { assertCancelledExportResults } from './paint-browser-soak-cancelled-export-results.mjs';
+
 export async function verifyCancelledExports(page) {
   const result = await page.evaluate(async () => {
     const { createExportJob } = await import('/paint/modules/export-job.js');
@@ -11,31 +12,33 @@ export async function verifyCancelledExports(page) {
     const canvases = [];
     const saved = [];
     const messages = [];
-    let release;
-    const gate = new Promise((resolve) => {
-      release = resolve;
-    });
-    let nativeCalls = 0;
+    const gate = Promise.withResolvers();
+    const started = Promise.withResolvers();
+    let encoderCalls = 0;
     let pending = 0;
     let peakPending = 0;
     let peakBytes = 0;
     const bytes = () => canvases.reduce((sum, canvas) => sum + canvas.width * canvas.height * 4, 0);
+    const NativeCompressionStream = window.CompressionStream;
+    window.CompressionStream = class extends NativeCompressionStream {
+      constructor(format) {
+        super(format);
+        encoderCalls++;
+        peakPending = Math.max(peakPending, ++pending);
+        const output = this.readable.pipeThrough(
+          new TransformStream({
+            async flush() {
+              await gate.promise;
+              pending--;
+            },
+          }),
+        );
+        Object.defineProperty(this, 'readable', { value: output });
+        started.resolve();
+      }
+    };
     const makeCanvas = () => {
       const canvas = document.createElement('canvas');
-      const native = canvas.toBlob.bind(canvas);
-      canvas.toBlob = (callback, ...args) => {
-        nativeCalls++;
-        peakPending = Math.max(peakPending, ++pending);
-        native(
-          (blob) => {
-            void gate.then(() => {
-              pending--;
-              callback(blob);
-            });
-          },
-          ...args,
-        );
-      };
       canvases.push(canvas);
       return canvas;
     };
@@ -47,29 +50,36 @@ export async function verifyCancelledExports(page) {
       saveBlob: (blob, name) => saved.push({ blob, name }),
     });
     const options = { w: 4000, h: 2000, mime: 'image/png', transparent: true, background: '#fff', quality: 1 };
-    paint('#ff0000');
-    const first = job.submit('old', options);
-    job.cancel();
-    const abandoned = [];
-    for (let index = 0; index < 8; index++) {
-      abandoned.push(job.submit('abandoned', options));
-      peakBytes = Math.max(peakBytes, bytes());
-      job.cancel();
-    }
-    paint('#00ff00');
-    const latest = job.submit('latest', options);
-    peakBytes = Math.max(peakBytes, bytes());
-    paint('#0000ff');
-    release();
-    const results = await Promise.all([first, ...abandoned, latest]);
-    const image = await createImageBitmap(saved[0].blob);
     const sample = Object.assign(document.createElement('canvas'), { width: 1, height: 1 });
     const ctx = sample.getContext('2d');
+    let image;
     try {
+      paint('#ff0000');
+      const first = job.submit('old', options);
+      await Promise.race([
+        started.promise,
+        first.then(() => {
+          throw Error('PNG compression did not start before completion.');
+        }),
+      ]);
+      job.cancel();
+      const abandoned = [];
+      for (let index = 0; index < 8; index++) {
+        abandoned.push(job.submit('abandoned', options));
+        peakBytes = Math.max(peakBytes, bytes());
+        job.cancel();
+      }
+      paint('#00ff00');
+      const latest = job.submit('latest', options);
+      peakBytes = Math.max(peakBytes, bytes());
+      paint('#0000ff');
+      gate.resolve();
+      const results = await Promise.all([first, ...abandoned, latest]);
+      image = await createImageBitmap(saved[0].blob);
       ctx.drawImage(image, 0, 0, 1, 1, 0, 0, 1, 1);
       return {
         statuses: results.map((entry) => entry.status),
-        nativeCalls,
+        encoderCalls,
         peakPending,
         peakBytes,
         remainingBytes: bytes(),
@@ -81,20 +91,10 @@ export async function verifyCancelledExports(page) {
         sourcePixel: [...context.getImageData(0, 0, 1, 1).data],
       };
     } finally {
-      image.close();
+      window.CompressionStream = NativeCompressionStream;
+      image?.close();
       sample.width = sample.height = source.width = source.height = 0;
     }
   });
-  assert.deepEqual(result.statuses, [...Array(9).fill('cancelled'), 'saved']);
-  assert.equal(result.nativeCalls, 2);
-  assert.equal(result.peakPending, 1);
-  assert.equal(result.peakBytes, 64_000_000);
-  assert.equal(result.remainingBytes, 0);
-  assert.deepEqual(result.filenames, ['latest.png']);
-  assert.equal(result.messages, 1);
-  assert.equal(result.busy, false);
-  assert.deepEqual(result.dimensions, [4000, 2000]);
-  assert.deepEqual(result.pixel, [0, 255, 0, 255]);
-  assert.deepEqual(result.sourcePixel, [0, 0, 255, 255]);
-  return result;
+  return assertCancelledExportResults(result);
 }
