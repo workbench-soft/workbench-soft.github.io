@@ -253,6 +253,14 @@ after the checkpoint and receipt commit. It compares the restored paused
 world to the actual committed live witness, then retries the exact command
 and rejects stale or modified replays without advancing a second tick or
 changing the run's elapsed budget.
+The victory variant cuts the Worker before or after the real atomic victory
+transaction, while all four authenticated clients remain connected. The test
+reads back the checkpoint, campaign, contributor ledgers and pending profile
+delivery before killing the process; no client may observe a premature win.
+Recovery must preserve the exact validated outcome or resume the prior paused
+checkpoint to the same winning tick. Two profile credentials receive exactly
+one achievement, idle editors and viewers receive none, and repeating victory
+does not change either ledger.
 
 The campaign map includes a guest profile panel and a separate verified-profile
 progress filter. Create or transfer a guest profile, explicitly link the current
