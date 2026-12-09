@@ -92,6 +92,7 @@ export const es = {
   autoError: 'No se pudo analizar la vista previa. Puedes editar manualmente.',
   enabled: 'Activar corrección',
   busy: 'Termina primero la operación actual.',
+  sharedReadOnly: 'Solo lectura. Pide al propietario permiso para editar.',
   sharedUnsupported: 'La corrección de color aún no está disponible en salas compartidas.',
   selectionUnsupported: 'Quita la selección para corregir toda la capa.',
   lockedHidden: 'Selecciona una capa ráster visible y desbloqueada.',

@@ -92,6 +92,7 @@ export const ja = {
   autoError: '自動分析できませんでした。手動調整は可能です。',
   enabled: '補正を有効にする',
   busy: '先に現在の操作を完了してください。',
+  sharedReadOnly: '閲覧専用です。色を変更するには、プロジェクトの所有者に編集権限をリクエストしてください。',
   sharedUnsupported: '共有ルームではカラー補正はまだ利用できません。',
   selectionUnsupported: '選択を解除してレイヤー全体を補正してください。',
   lockedHidden: '表示中でロックされていないラスターレイヤーを選択してください。',
