@@ -73,6 +73,8 @@ jobs:
       - run: mise run build
       - name: Exercise real community moderation and alarm-driven owner erasure
         run: bash scripts/kinetic-community-acceptance.sh
+      - name: Verify moderator rotation, credential revocation and queue persistence
+        run: bash scripts/kinetic-community-acceptance.sh rotation
       - run: mise x -- pnpm exec playwright install --with-deps chromium
       - name: Verify mobile community consent, moderation, play and reporting
         run: bash scripts/kinetic-community-acceptance.sh browser

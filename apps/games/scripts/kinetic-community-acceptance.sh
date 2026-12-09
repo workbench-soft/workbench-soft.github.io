@@ -36,5 +36,18 @@ stop_worker
 # Restart the real Worker on the same disposable storage with its configured moderator.
 start_worker --var "COMMUNITY_MODERATOR_PROFILE_ID:$moderator"
 mode="${1:-run}"
-[[ "$mode" == run || "$mode" == browser ]]
-mise x -- node scripts/kinetic-community-acceptance.ts "$mode" "$state/moderator.json"
+if [[ "$mode" == rotation ]]; then
+  rotation="$state/rotation.json"
+  script="scripts/kinetic-community-acceptance-rotation.ts"
+  replacement="$(mise x -- node "$script" prepare "$state/moderator.json" "$rotation")"
+  [[ "$replacement" =~ ^[a-f0-9]{32}$ && "$replacement" != "$moderator" ]]
+  stop_worker
+  start_worker
+  mise x -- node "$script" unconfigured "$state/moderator.json" "$rotation"
+  stop_worker
+  start_worker --var "COMMUNITY_MODERATOR_PROFILE_ID:$replacement"
+  mise x -- node "$script" verify "$state/moderator.json" "$rotation"
+else
+  [[ "$mode" == run || "$mode" == browser ]]
+  mise x -- node scripts/kinetic-community-acceptance.ts "$mode" "$state/moderator.json"
+fi
