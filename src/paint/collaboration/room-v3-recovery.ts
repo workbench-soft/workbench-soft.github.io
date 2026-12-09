@@ -4,10 +4,8 @@ import { SharedRoomFailure } from './room-api';
 import { openRoomV3Journal } from './room-v3-journal';
 import { roomV3DraftKey } from './room-v3-draft';
 import { decodeRoomBytes } from './room-bytes';
-import { openRoomStorage } from './room-storage';
 import { readDocumentV3 } from './document-v3-read';
-import { prepareDocumentV3Projection } from './document-v3-projection';
-import { verifiedRoomAsset } from './room-assets-verify';
+import { prepareCachedV3Projection } from './room-v3-cached-projection';
 import type { V3Membership, V3MembershipStorage } from './room-v3-membership-types';
 
 export type V3RecoveryOptions = { journalName?: string; assetDatabase?: string };
@@ -22,7 +20,6 @@ export async function recoverV3Projection(
   signal: AbortSignal,
 ) {
   const doc = new Y.Doc();
-  let cache: Awaited<ReturnType<typeof openRoomStorage>> | undefined;
   let cacheId: string | undefined;
   let rejectedId: string | undefined;
   let revision = record.revision,
@@ -45,6 +42,10 @@ export async function recoverV3Projection(
           revision = draft.draft.commit.expectedRevision;
           pending = loaded = true;
           if (draft.rejected && !draft.receipt) rejectedId = draft.draft.commit.id;
+        } else if (generation) {
+          Y.applyUpdate(doc, decodeRoomBytes(generation.draft.base, limits.documentBytes));
+          revision = generation.draft.request.expectedRevision;
+          pending = loaded = true;
         } else if (checkpoint) {
           Y.applyUpdate(doc, decodeRoomBytes(checkpoint.update, limits.documentBytes));
           revision = checkpoint.revision;
@@ -54,7 +55,6 @@ export async function recoverV3Projection(
       } finally {
         journal.close();
       }
-      cache = await openRoomStorage(options.assetDatabase ?? 'paint:authorized-shared:v3-assets');
     }
     if (!loaded && record.initialization) {
       Y.applyUpdate(doc, record.initialization.document);
@@ -65,23 +65,9 @@ export async function recoverV3Projection(
     signal.throwIfAborted();
     const snapshot = readDocumentV3(doc);
     if (snapshot.raster.epoch < record.epoch) throw new SharedRoomFailure('generation');
-    const projection = await prepareDocumentV3Projection(
-      snapshot,
-      async (digest) => {
-        signal.throwIfAborted();
-        const ref = snapshot.assets.get(digest);
-        if (!ref) throw new SharedRoomFailure('storage');
-        const staged = await storage.asset(record.id, digest);
-        if (staged) return (await verifiedRoomAsset(staged, record.id, digest, ref, 2)).bytes;
-        const cached = cacheId && (await cache?.asset(cacheId, digest));
-        if (!cached || !cacheId) throw new SharedRoomFailure('storage');
-        return (await verifiedRoomAsset(cached, cacheId, digest, ref, 2)).bytes;
-      },
-      signal,
-    );
+    const projection = await prepareCachedV3Projection({ ...options, record, storage, snapshot, cacheId, signal });
     return { projection, revision, pending, rejectedId };
   } finally {
-    cache?.close();
     doc.destroy();
   }
 }
