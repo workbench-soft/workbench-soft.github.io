@@ -3,6 +3,7 @@ import type { Kind } from '../../shared/machine.ts';
 import type { LibraryRow } from '../../kinetic/library-model.ts';
 import { groupLibraryRows } from '../../kinetic/library-groups.ts';
 import { PartTile } from './PartTile.tsx';
+import { keepPartHeightsEqual } from '../../kinetic/equal-part-heights.ts';
 
 type Props = {
   rows: LibraryRow[];
@@ -48,6 +49,7 @@ export function LibraryTiles(props: Props) {
   useLayoutEffect(() => {
     if (grouped && revealKey) setGroups(root.current, true);
   }, [grouped, revealKey]);
+  useLayoutEffect(() => (grouped && root.current ? keepPartHeightsEqual(root.current) : undefined), [grouped]);
   if (!grouped) return <TileGrid {...props} />;
   return (
     <div class="library-accordion" ref={root}>

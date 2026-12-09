@@ -12,6 +12,7 @@ expandable families: Balls, Planks & tracks, Blocks & weights, Motors & drives,
 Mechanical linkages, Electricity, Air & magnets, Targets & containers, and Toys.
 Each heading counts its matching parts; groups with no matches are hidden.
 Groups start expanded, and Collapse all or Expand all changes them together.
+Part buttons keep one height across every open family, as in the single grid.
 Search and filter changes reopen matching groups. Stock updates retain the
 current disclosures and keyed tiles; availability ordering applies within each
 family. Basic parts, lesson, mission, favorites and recent collections retain

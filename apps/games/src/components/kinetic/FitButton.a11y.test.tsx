@@ -14,7 +14,8 @@ describe('Fit all off-screen count', () => {
     );
     const fit = document.querySelector<HTMLButtonElement>('#zoom-reset')!;
     expect(fit.querySelector('.offscreen-badge')).toBeNull();
-    expect(fit.getAttribute('aria-label')).toBe('Fit all — show entire mechanism');
+    expect(fit.querySelector('.control-name')?.textContent).toBe('Fit all — show entire mechanism');
+    expect(fit.hasAttribute('aria-label')).toBe(false);
     await expect(document.body).toBeAccessible();
   });
 
@@ -24,7 +25,10 @@ describe('Fit all off-screen count', () => {
     const fit = document.querySelector<HTMLButtonElement>('#zoom-reset')!;
     expect(fit.querySelector('.offscreen-badge')?.textContent).toBe('5');
     expect(fit.querySelector('.offscreen-badge')?.getAttribute('aria-hidden')).toBe('true');
-    expect(fit.getAttribute('aria-label')).toBe('Обзор — показать весь механизм. 5 объектов за пределами вида');
+    expect(fit.querySelector('.control-name')?.textContent).toBe(
+      'Обзор — показать весь механизм. 5 объектов за пределами вида',
+    );
+    expect(fit.querySelector('.control-label')?.getAttribute('aria-hidden')).toBe('true');
     expect(fit.title).toContain('5 объектов');
     fit.click();
     expect(onFit).toHaveBeenCalledTimes(1);

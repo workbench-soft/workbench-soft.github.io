@@ -24,8 +24,8 @@ describe('Localized workbench view controls', () => {
       document.body,
     );
     const fit = document.querySelector<HTMLButtonElement>('#zoom-reset')!;
-    expect(fit.textContent).toBe('Fit all');
-    expect(fit.getAttribute('aria-label')).toBe('Fit all — show entire mechanism');
+    expect(fit.querySelector('.control-label')?.textContent).toBe('Fit all');
+    expect(fit.querySelector('.control-name')?.textContent).toBe('Fit all — show entire mechanism');
     expect(fit.lang).toBe('en');
     await expect(document.body).toBeAccessible();
   });
@@ -35,8 +35,8 @@ describe('Localized workbench view controls', () => {
     render(<WorkbenchTools model={model} onAction={action} locale="ru-RU" />, document.body);
     const fit = document.querySelector<HTMLButtonElement>('#zoom-reset')!;
     const menu = document.querySelector<HTMLSelectElement>('#view-options')!;
-    expect(fit.textContent).toBe('Обзор');
-    expect(fit.getAttribute('aria-label')).toBe('Обзор — показать весь механизм');
+    expect(fit.querySelector('.control-label')?.textContent).toBe('Обзор');
+    expect(fit.querySelector('.control-name')?.textContent).toBe('Обзор — показать весь механизм');
     expect(menu.lang).toBe('ru');
     expect(menu.getAttribute('aria-label')).toContain('Качество 3D-графики');
     expect(menu.querySelector<HTMLOptionElement>('[value="fit-selection"]')?.disabled).toBe(true);
