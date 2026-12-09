@@ -25,7 +25,10 @@ export function boundedVerifiedGrant(
       versions.filter((entry) => entry.missionId === level).length >= CREDIT_VERSIONS_PER_MISSION)
   ) {
     console.warn('KINETIC_CREDIT_VERSION_CAPACITY', { level });
-    return before;
+    // Preserve the earned numeric completion even if its version cannot fit.
+    // Otherwise loading a saved victory would add a completion that was absent
+    // from the atomic commit. Never evict or relabel an existing identity.
+    return grantVerifiedCredit(before, level);
   }
   return grantVerifiedCredit(before, level, identity);
 }
