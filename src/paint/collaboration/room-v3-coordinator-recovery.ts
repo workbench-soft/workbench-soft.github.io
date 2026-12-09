@@ -46,12 +46,25 @@ export function createV3RecoveryControls(
         const saved = await record(id);
         const journal = await openRoomV3Journal(v3MembershipIdentity(saved), settings.journalName);
         try {
-          if (!(await journal.readGeneration())) throw new SharedRoomFailure('operation');
+          const entry = await journal.readGeneration();
+          if (!entry) throw new SharedRoomFailure('operation');
+          if (entry.rejected) throw new SharedRoomFailure('conflict');
         } finally {
           journal.close();
         }
         await resume(id);
       }, 'joining'),
+    discardGenerationDraft: (id: string, requestId?: string) =>
+      mutate(async () => {
+        if (!requestId) throw new SharedRoomFailure('changed');
+        const saved = await record(id);
+        const journal = await openRoomV3Journal(v3MembershipIdentity(saved), settings.journalName);
+        try {
+          await journal.discardRejectedGeneration(requestId);
+        } finally {
+          journal.close();
+        }
+      }),
     forget: (id: string) =>
       mutate(async () => {
         active.local();
