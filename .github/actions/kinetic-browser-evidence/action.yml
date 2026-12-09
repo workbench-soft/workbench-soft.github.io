@@ -1,5 +1,9 @@
 name: Preserve Kinetic browser evidence
 description: Upload browser acceptance artifacts with their original retention and missing-file policies.
+inputs:
+  shard:
+    description: Browser shard of scripts/kinetic-smoke-shards.ts; names each artifact and picks the required evidence.
+    required: true
 runs:
   using: composite
   steps:
@@ -7,7 +11,7 @@ runs:
       if: always()
       uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
       with:
-        name: kinetic-campaign-screenshots
+        name: kinetic-campaign-screenshots-${{ inputs.shard }}
         path: ${{ runner.temp }}/kinetic-browser-screenshots/kinetic-campaign-*.png
         if-no-files-found: ignore
         retention-days: 14
@@ -15,7 +19,7 @@ runs:
       if: always()
       uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
       with:
-        name: kinetic-v2-browser
+        name: kinetic-v2-browser-${{ inputs.shard }}
         path: ${{ runner.temp }}/kinetic-browser-screenshots/kinetic-v2.png
         if-no-files-found: ignore
         retention-days: 14
@@ -23,7 +27,7 @@ runs:
       if: always()
       uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
       with:
-        name: kinetic-w04-browser
+        name: kinetic-w04-browser-${{ inputs.shard }}
         path: ${{ runner.temp }}/kinetic-browser-screenshots/w04-*.png
         if-no-files-found: ignore
         retention-days: 7
@@ -31,7 +35,7 @@ runs:
       if: always()
       uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
       with:
-        name: kinetic-w07-browser
+        name: kinetic-w07-browser-${{ inputs.shard }}
         path: |
           ${{ runner.temp }}/kinetic-browser-screenshots/w07-*.png
           ${{ runner.temp }}/kinetic-browser-screenshots/w07-fragment-*.kinetic.json
@@ -43,23 +47,23 @@ runs:
       if: always()
       uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
       with:
-        name: kinetic-w03-browser
+        name: kinetic-w03-browser-${{ inputs.shard }}
         path: ${{ runner.temp }}/kinetic-browser-screenshots/w03-*.png
         if-no-files-found: ignore
         retention-days: 14
     - name: Preserve W08 audio acceptance evidence
-      if: always()
+      if: always() && inputs.shard == 'collaboration'
       uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
       with:
-        name: kinetic-w08-audio
+        name: kinetic-w08-audio-${{ inputs.shard }}
         path: ${{ runner.temp }}/kinetic-browser-screenshots/kinetic-audio-*.png
         if-no-files-found: error
         retention-days: 14
     - name: Preserve W11 tutorial acceptance evidence
-      if: always()
+      if: always() && inputs.shard == 'collaboration'
       uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
       with:
-        name: kinetic-w11-tutorial
+        name: kinetic-w11-tutorial-${{ inputs.shard }}
         path: ${{ runner.temp }}/kinetic-browser-screenshots/w11-tutorial-*.png
         if-no-files-found: error
         retention-days: 14

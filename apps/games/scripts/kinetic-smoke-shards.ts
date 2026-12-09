@@ -1,0 +1,43 @@
+import type { Browser } from 'playwright';
+import { cameraSmoke } from './kinetic-camera-smoke.ts';
+import { mechanicalSnapSmoke } from './kinetic-mechanical-snap-smoke.ts';
+import { panelSmoke } from './kinetic-panel-smoke.ts';
+import { groupSmoke } from './kinetic-group-smoke.ts';
+import { historySmoke } from './kinetic-history-smoke.ts';
+import { fragmentSmoke } from './kinetic-fragment-smoke.ts';
+import { portSmoke } from './kinetic-port-smoke.ts';
+import { libraryDiscoverySmoke } from './kinetic-library-discovery-smoke.ts';
+import { runControlSmoke } from './kinetic-run-smoke.ts';
+import { traceReplaySmoke } from './kinetic-trace-smoke.ts';
+import { placementPreviewSmoke } from './kinetic-placement-preview-smoke.ts';
+import { arrangeSmoke } from './kinetic-arrange-smoke.ts';
+import { withSmokePages } from './kinetic-smoke-pages.ts';
+import { collaborationShard } from './kinetic-smoke-collaboration.ts';
+
+type Shard = (browser: Browser, origin: string) => Promise<void>;
+
+// CI runs each shard as its own job against its own local Worker. Collaboration
+// keeps the checks that share one room; the other two open disposable rooms.
+export const smokeShards: Record<string, Shard> = {
+  collaboration: collaborationShard,
+  async editor(browser, origin) {
+    await withSmokePages(browser, origin, async (a, b) => {
+      await traceReplaySmoke(a);
+      await runControlSmoke(a);
+      await placementPreviewSmoke(a);
+      await portSmoke(a);
+      await cameraSmoke(a, b);
+      await mechanicalSnapSmoke(a, b);
+      await panelSmoke(a, b);
+      await groupSmoke(a, b);
+    });
+  },
+  async authoring(browser, origin) {
+    await withSmokePages(browser, origin, async (a) => {
+      await historySmoke(a);
+      await fragmentSmoke(a);
+      await libraryDiscoverySmoke(a);
+      await arrangeSmoke(a);
+    });
+  },
+};
