@@ -26,17 +26,8 @@ type Props = {
 };
 
 export function PartsGrid(props: Props) {
-  const {
-    room,
-    sandbox = false,
-    preferBasics = false,
-    rows,
-    selected,
-    canEdit,
-    onSelect,
-    reason = '',
-    onFreeWorkshop,
-  } = props;
+  const { room, sandbox = false, preferBasics = false, rows, selected, canEdit, onSelect } = props;
+  const { reason = '', onFreeWorkshop } = props;
   const { preferences, remember, favorite } = usePartPreferences(onSelect);
   const { filter, setFilter, scope, setScope, guided, switchBasics } = useLessonLibrary(room, sandbox, preferBasics);
   const allowedKinds = collectionKinds(scope, preferences, guided?.kinds);
@@ -48,6 +39,7 @@ export function PartsGrid(props: Props) {
   const mission = !sandbox;
   const filtered = taskPartsFiltered(filter, scope);
   const grouped = sandbox && scope === 'all';
+  const orderHint = grouped ? 'Available parts first in each group.' : 'Available parts first.';
   const resultClass = mission && visible.length && !filtered ? 'library-results-quiet' : 'library-results';
   const reset = () => {
     setScope('all');
@@ -77,7 +69,7 @@ export function PartsGrid(props: Props) {
       <LessonPartsNotice active={scope === 'lesson'} total={rows.length} showAll={reset} />
       <output id="library-results" class={resultClass} aria-live="polite">
         {visible.length
-          ? `${visible.length} matching ${visible.length === 1 ? 'part' : 'parts'}. ${grouped ? 'Available parts first in each group.' : 'Available parts first.'}`
+          ? `${visible.length} matching ${visible.length === 1 ? 'part' : 'parts'}. ${orderHint}`
           : collectionEmpty(scope, preferences)}
       </output>
       {mission && <MissionEditReason reason={reason} />}

@@ -13,9 +13,9 @@ export async function libraryStateSmoke(page: Page) {
   await page.getByRole('button', { name: 'Collapse all', exact: true }).click();
   await ball.waitFor({ state: 'hidden' });
   assert.equal(await balls.getAttribute('open'), null);
-  await balls.locator('summary').press('Enter');
+  await balls.locator(':scope > summary').press('Enter');
   await ball.waitFor({ state: 'visible' });
-  await balls.locator('summary').press('Space');
+  await balls.locator(':scope > summary').press('Space');
   await ball.waitFor({ state: 'hidden' });
   await search.fill('brass');
   await ball.press('Space');
