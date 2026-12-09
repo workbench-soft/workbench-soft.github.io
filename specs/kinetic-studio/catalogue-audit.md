@@ -193,12 +193,12 @@ per-variant physics, presentation, inspector and mission acceptance evidence.
 
 ## Payloads, guides and materials
 
-The source inventory has 199 stable kinds and 84 mapped behavior families.
+The source inventory has 212 stable kinds and 91 mapped behavior families.
 Payloads (20), guides (24), materials and elasticity (16), levers and
 joints (18), rotation (24), dominoes and triggers (12), air and magnets
-(14), linear transmissions (14), and ropes and springs (14) meet their
-numerical targets. The audit reports one kind below the 200-kind minimum
-and 23 open matrix slots.
+(14), linear transmissions (14), ropes and springs (14), and goals and
+special (13) meet their numerical targets. The audit reports 11 open slots
+in the animals and toys row.
 
 | Category              | Registered | Target | Missing |
 | --------------------- | ---------: | -----: | ------: |
@@ -211,7 +211,7 @@ and 23 open matrix slots.
 | Animals and toys      |          1 |     12 |      11 |
 | Goals and special     |          0 |     12 |      12 |
 
-The 67 added kinds each have an appended authored mission. Their scene
+The 80 added kinds each have an appended authored mission. Their scene
 geometry, preview and catalogue tiles share the dimensions of native
 fixtures. The one-way shelf filters backside contacts in the solver.
 Spring bumpers use a native slider and distance spring; the run budget
@@ -237,3 +237,7 @@ The cable row has new 2:1 and 3:1 native pulley joints, two distinct saved
 slack lengths, and springs with opposite preload offsets. The independent
 variable-ratio blocks are taut cable systems. Articulated chains, slack
 across multiple sheaves and dedicated release mechanisms remain open.
+
+Finish parts add real cargo catchers and sizing slots, two weighing
+thresholds, a latching finish beam, a two-pulse counter, a falling flag
+and quiet, local impact voices for the bell, gong and squeak pad.

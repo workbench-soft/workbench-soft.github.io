@@ -1,3 +1,4 @@
+import { GOAL_PARTS } from './machine-goal-catalog.ts';
 import { FIELD_PARTS } from './machine-field-catalog.ts';
 import { BALLOON_PARTS } from './machine-balloon-catalog.ts';
 import { PNEUMATIC_PARTS } from './machine-pneumatic-catalog.ts';
@@ -87,4 +88,5 @@ export const PARTS = {
   ...IMPACT_TRIGGERS,
   ...LINEAR_VARIANTS,
   ...CABLE_VARIANTS,
+  ...GOAL_PARTS,
 } as const;

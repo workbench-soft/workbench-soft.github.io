@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Kinetic Studio adds cargo containers, sizing slots, scales, finish signals, a flag and three impact sounds.
+
 - Kinetic Studio adds two lifting ratios, two slack rope anchors and preloaded tension and compression springs.
 
 - Kinetic Studio adds a cam, follower, cycling pusher and lift, and compact conveyor, with practice missions.

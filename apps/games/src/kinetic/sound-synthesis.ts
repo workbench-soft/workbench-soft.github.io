@@ -17,6 +17,9 @@ const materials = {
   rubber: [140, 55, 0.14, 'sine'],
   glass: [1050, 780, 0.27, 'sine'],
   soft: [95, 45, 0.06, 'sine'],
+  bell: [1175, 1175, 0.22, 'triangle'],
+  gong: [294, 290, 0.27, 'triangle'],
+  squeak: [520, 870, 0.16, 'sine'],
 } as const;
 
 export function impactTone(event: MachineSoundImpact): SoundTone | undefined {

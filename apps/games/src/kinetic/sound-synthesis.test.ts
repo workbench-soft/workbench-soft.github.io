@@ -4,9 +4,18 @@ import type { MachineSoundImpact, MachineSoundLoop } from '../shared/machine-sou
 
 describe('Original workshop timbres', () => {
   it('distinguishes material impulses and clamps excess strength', () => {
-    const materials: MachineSoundImpact['material'][] = ['wood', 'metal', 'rubber', 'glass', 'soft'];
+    const materials: MachineSoundImpact['material'][] = [
+      'wood',
+      'metal',
+      'rubber',
+      'glass',
+      'soft',
+      'bell',
+      'gong',
+      'squeak',
+    ];
     const tones = materials.map((material) => impactTone({ id: 'hit', material, level: 1 })!);
-    expect(new Set(tones.map((tone) => tone.frequency)).size).toBe(5);
+    expect(new Set(tones.map((tone) => tone.frequency)).size).toBe(materials.length);
     expect(tones.every((tone) => tone.gain <= 0.22 && tone.duration! <= 0.27)).toBe(true);
     expect(impactTone({ id: 'hit', material: 'metal', level: 100 })?.gain).toBe(0.22);
     for (const level of [0, -1, NaN, Infinity])

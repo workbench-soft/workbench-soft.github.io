@@ -49,6 +49,7 @@ export type PartSpec = {
   sensorMode?: 'momentary' | 'limit' | 'pressure';
   sensorMass?: number;
   timerTicks?: number;
+  countTarget?: number;
   signal?:
     | 'sensor'
     | 'manual'

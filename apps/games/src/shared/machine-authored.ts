@@ -1,3 +1,4 @@
+import { GOAL_PART_MISSIONS } from './machine-goal-part-missions.ts';
 import { CABLE_VARIANT_MISSIONS } from './machine-cable-variant-missions.ts';
 import { LINEAR_VARIANT_MISSIONS } from './machine-linear-variant-missions.ts';
 import { FIELD_VARIANT_MISSIONS } from './machine-field-variant-missions.ts';
@@ -84,6 +85,7 @@ export const AUTHORED = [
   ...FIELD_VARIANT_MISSIONS,
   ...LINEAR_VARIANT_MISSIONS,
   ...CABLE_VARIANT_MISSIONS,
+  ...GOAL_PART_MISSIONS,
 ] as const;
 
 export const authoredId = (index: number) => -2 - index;

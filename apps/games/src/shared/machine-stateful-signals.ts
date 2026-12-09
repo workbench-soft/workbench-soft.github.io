@@ -14,7 +14,14 @@ const initial = (): Memory => ({ previous: false, streak: 0, until: 0, count: 0,
 // One evaluator per physical world; state is reconstructed by deterministic fixed-step replay.
 export function statefulEvaluator() {
   const states = new Map<string, Memory>();
-  return (kind: StatefulSignal, id: string, inputs: Body[], active: Set<string>, tick: number): Body[] | undefined => {
+  return (
+    kind: StatefulSignal,
+    id: string,
+    inputs: Body[],
+    active: Set<string>,
+    tick: number,
+    countTarget = 3,
+  ): Body[] | undefined => {
     if (kind === 'clock') return inputs.length === 0 && (tick - 1) % 60 < 30 ? [] : undefined;
     if (inputs.length !== 1) {
       states.delete(id);
@@ -38,8 +45,8 @@ export function statefulEvaluator() {
         if (rising) state.on = !state.on;
         break;
       case 'counter':
-        if (rising) state.count = Math.min(3, state.count + 1);
-        state.on = state.count === 3;
+        if (rising) state.count = Math.min(countTarget, state.count + 1);
+        state.on = state.count === countTarget;
         break;
       case 'debounce':
         if (state.streak >= 6) state.on = high;

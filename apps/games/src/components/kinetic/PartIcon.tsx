@@ -9,7 +9,7 @@ import { BasicPartIcon, isBasicIcon } from './BasicPartIcon.tsx';
 export function PartIcon({ kind }: { kind: Kind }) {
   if (isBasicIcon(kind)) return <BasicPartIcon kind={kind} />;
   const p = PARTS[kind];
-  const label = circuitLabel(p.signal),
+  const label = circuitLabel(p.signal, p.countTarget),
     hoist = kind === 'liftingBlock' || p.hoistRatio;
   const width = Math.min(76, p.w / 2);
   const height = Math.min(48, p.h / 2);
@@ -57,7 +57,7 @@ export function PartIcon({ kind }: { kind: Kind }) {
       ) : null}
       {p.sensorMode === 'pressure' || (p.sensorMode === 'limit' && p.rockAngle === undefined) ? (
         <text x="50" y="26" textAnchor="middle" fontSize="9" fontWeight="bold" fill="#182b40">
-          {p.sensorMode === 'pressure' ? '2 kg' : 'LIMIT'}
+          {p.sensorMode === 'pressure' ? p.sensorMass + ' kg' : 'LIMIT'}
         </text>
       ) : null}
       {p.signal === 'timer' ? (
