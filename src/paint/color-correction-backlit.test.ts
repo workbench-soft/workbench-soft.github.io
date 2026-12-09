@@ -49,6 +49,14 @@ describe('Paint P25 Auto backlit shadow recovery', () => {
     mask.fill(255, 0, 320);
     const lowKey = proposeAutoCorrection(source, undefined, new Set(), mask);
     expect(lowKey.proposed.values).toEqual(defaultCorrection().values);
-    expect(lowKey.reasons).toContain('preserve-low-key');
+    expect(lowKey.reasons).toContain('insufficient-data');
+    const dark = new Uint8ClampedArray(400 * 4);
+    for (let i = 0; i < 400; i++) {
+      const shade = i % 91;
+      dark.set([shade, shade, shade, 255], i * 4);
+    }
+    const deliberate = proposeAutoCorrection(dark);
+    expect(deliberate.reasons).toContain('preserve-low-key');
+    expect(deliberate.proposed.values).toEqual(defaultCorrection().values);
   });
 });

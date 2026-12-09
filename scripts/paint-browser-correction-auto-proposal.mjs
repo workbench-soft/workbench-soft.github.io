@@ -59,6 +59,7 @@ export async function verifyBacklitAuto(page, dialog, open) {
       return [100, 399].map((x) => Array.from(ctx.getImageData(x, 20, 1, 1).data));
     });
   await open(fixture);
+  await page.waitForFunction(() => document.querySelector('#image')?.width === 400);
   const before = await read('#image');
   await page.locator('#colorCorrection').click();
   await dialog.getByRole('button', { name: 'Professional auto color correction', exact: true }).click();
