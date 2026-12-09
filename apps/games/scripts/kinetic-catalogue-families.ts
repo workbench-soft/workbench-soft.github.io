@@ -43,10 +43,12 @@ export const CATALOGUE_CATEGORIES: readonly CatalogueCategory[] = [
     id: 'ropes-and-springs',
     target: 14,
     families: [
-      ['slack-rope', ['ropeAnchor']],
+      ['slack-rope', ['ropeAnchor', 'shortSlackAnchor', 'longSlackAnchor']],
       ['spring-suspension', ['peg', 'softSpring', 'stiffSpring', 'dampedSpring']],
       ['reeling-winch', ['lightWinch', 'heavyWinch']],
-      ['counterweight-pulley', ['liftingBlock']],
+      ['counterweight-pulley', ['liftingBlock', 'ratioLift', 'tripleLift']],
+      ['preloaded-compression', ['launchSpring']],
+      ['preloaded-tension', ['retractSpring']],
     ],
   },
   {

@@ -44,7 +44,7 @@ export function detailGeometry(kind: Kind): BufferGeometry | undefined {
   if (spec.compliant) return new BoxGeometry(spec.w * 0.75, 3, 3);
   if (spec.spring) return new TorusGeometry(9, 3, 8, 20);
   if (spec.winch) return winchGeometry(!!spec.winch.payout);
-  if (kind === 'liftingBlock') {
+  if (kind === 'liftingBlock' || spec.hoistRatio) {
     const wheels = [-48, 48].map((x) => new CylinderGeometry(7, 7, 5, 16).rotateX(Math.PI / 2).translate(x, 0, 0));
     const detail = mergeGeometries(wheels);
     for (const wheel of wheels) wheel.dispose();

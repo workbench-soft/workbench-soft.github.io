@@ -1,7 +1,7 @@
 import { DistanceJoint, type World } from 'planck';
 import type { Link } from './machine.ts';
 import { PPM, type Entry } from './machine-physics-bodies.ts';
-import { springProfile, validSpringEndpoints } from './machine-spring-rules.ts';
+import { springProfile, springRestLength, validSpringEndpoints } from './machine-spring-rules.ts';
 
 export function connectSprings(world: World, entries: Entry[], links: Link[]) {
   const byId = new Map(entries.map((entry) => [entry.model.id, entry]));
@@ -19,7 +19,7 @@ export function connectSprings(world: World, entries: Entry[], links: Link[]) {
       a.body.getWorldCenter(),
       b.body.getWorldCenter(),
     );
-    joint.setLength(Math.max(12, link.length) / PPM);
+    joint.setLength(springRestLength(a.model, b.model, link.length) / PPM);
     world.createJoint(joint);
   }
 }

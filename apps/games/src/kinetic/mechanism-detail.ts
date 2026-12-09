@@ -55,7 +55,7 @@ export function mechanismDetail(g: CanvasRenderingContext2D, p: Part, selected: 
       g.lineTo(x - 4 * dir, 6);
       g.stroke();
     }
-  } else if (p.kind === 'liftingBlock' || d.winch || d.spring) {
+  } else if (p.kind === 'liftingBlock' || d.hoistRatio || d.winch || d.spring) {
     for (const x of d.winch || d.spring ? [0] : [-48, 48]) {
       g.beginPath();
       g.arc(x, 0, d.winch ? 14 : 7, 0, Math.PI * 2);

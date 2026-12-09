@@ -1,3 +1,4 @@
+import { CABLE_VARIANT_MISSIONS } from './machine-cable-variant-missions.ts';
 import { LINEAR_VARIANT_MISSIONS } from './machine-linear-variant-missions.ts';
 import { FIELD_VARIANT_MISSIONS } from './machine-field-variant-missions.ts';
 import { IMPACT_TRIGGER_MISSIONS } from './machine-impact-trigger-missions.ts';
@@ -82,6 +83,7 @@ export const AUTHORED = [
   ...IMPACT_TRIGGER_MISSIONS,
   ...FIELD_VARIANT_MISSIONS,
   ...LINEAR_VARIANT_MISSIONS,
+  ...CABLE_VARIANT_MISSIONS,
 ] as const;
 
 export const authoredId = (index: number) => -2 - index;

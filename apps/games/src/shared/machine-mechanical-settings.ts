@@ -60,6 +60,8 @@ const registry: Partial<Record<Kind, readonly InstanceParameter[]>> = {
   softSpring: spring(0.8, 0.25),
   stiffSpring: spring(6, 0.55),
   dampedSpring: spring(0.8, 1),
+  launchSpring: spring(3.6, 0.32),
+  retractSpring: spring(3.2, 0.55),
 };
 
 export function mechanicalParameters(kind: Kind) {

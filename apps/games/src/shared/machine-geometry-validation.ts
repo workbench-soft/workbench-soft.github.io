@@ -68,6 +68,17 @@ export function geometryError(spec: PartSpec) {
   )
     return 'rocker threshold';
   if (spec.reciprocating && (!spec.slide?.speed || spec.slide.speed < 0 || spec.fixed)) return 'cycling slide';
+  if (spec.hoistRatio !== undefined && (!spec.fixed || ![2, 3].includes(spec.hoistRatio))) return 'hoist ratio';
+  if (
+    spec.ropeSlack !== undefined &&
+    (!spec.fixed || !Number.isFinite(spec.ropeSlack) || spec.ropeSlack < 1 || spec.ropeSlack > 120)
+  )
+    return 'rope slack';
+  if (
+    spec.springPreload !== undefined &&
+    (!spec.spring || !Number.isFinite(spec.springPreload) || Math.abs(spec.springPreload) > 100)
+  )
+    return 'spring preload';
   if (!fixtures) return undefined;
   if (fixtures.length < 2 || fixtures.length > 12 || spec.round) return 'compound fixture count or shape';
   for (const box of fixtures) {

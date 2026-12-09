@@ -80,7 +80,9 @@ The impact row contains 12 kinds, including ballasted rocker switches that
 report actual deflection. The 14 air and magnet kinds include a short broad
 blower, a narrow jet, and a repeller for both selected metals. The
 14 linear kinds include a cam and follower, two cycling actuators that
-reverse at their travel stops, and a compact conveyor.
+reverse at their travel stops, and a compact conveyor. The rope and spring
+row includes 2:1 and 3:1 pulley blocks, slack rope anchors, and preloaded
+tension and compression springs.
 
 ## M04 — Механические связи (P0/P1)
 

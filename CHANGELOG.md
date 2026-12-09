@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Kinetic Studio adds two lifting ratios, two slack rope anchors and preloaded tension and compression springs.
+
 - Kinetic Studio adds a cam, follower, cycling pusher and lift, and compact conveyor, with practice missions.
 
 - Kinetic Studio adds six domino tiles, two rocker switches, two air jets and a mixed-metal repeller, with practice missions.
