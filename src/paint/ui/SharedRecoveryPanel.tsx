@@ -43,9 +43,11 @@ export function SharedRecoveryPanel({
     const result = await action.run(() => port.forget!(id));
     if (result) setItems((previous) => previous?.filter((item) => item.id !== id) ?? null);
   }
-  async function discard(id: string) {
+  async function discard(id: string, requestId?: string) {
     if (!port.discardGenerationDraft) return;
-    const result = await action.run(() => port.discardGenerationDraft!(id));
+    const result = await action.run(() =>
+      requestId ? port.discardGenerationDraft!(id, requestId) : port.discardGenerationDraft!(id),
+    );
     if (result) await refresh();
   }
   const pending = busy || action.busy;

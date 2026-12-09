@@ -4,6 +4,7 @@ import { createRoot } from 'react-dom/client';
 import { SharedRoomControls } from '../src/paint/ui/SharedRoomControls.tsx';
 import { registerSharedRoomControls } from '../src/paint/collaboration/shared-room-port.ts';
 import { generationHistoryFixture } from './paint-browser-generation-history-fixture.mjs';
+import { replacementDraftFixture } from './paint-browser-generation-draft-fixture.mjs';
 
 let state = Object.freeze({ mode: 'local', busy: false });
 let candidate = null;
@@ -58,8 +59,8 @@ const port = {
     calls.push(['recoverGenerationDraft', id]);
     shared('viewer', 2);
   },
-  discardGenerationDraft: async (id) => {
-    calls.push(['discardGenerationDraft', id]);
+  discardGenerationDraft: async (id, requestId) => {
+    calls.push(requestId ? ['discardGenerationDraft', id, requestId] : ['discardGenerationDraft', id]);
     candidate = null;
   },
   recover: async (id) => {
@@ -81,13 +82,8 @@ const dispose = registerSharedRoomControls(document, port);
 window.paintGenerations = {
   calls: () => [...calls],
   resetRetained: port.resetRetained,
-  showDraft: (retryable, discardable) => {
-    candidate = {
-      id: 'replacement-draft',
-      projectName: 'Saved replacement',
-      pendingOperations: 0,
-      generationDraft: { reason: 'resize', retryable, discardable },
-    };
+  showDraft: (retryable, discardable, rejected) => {
+    candidate = replacementDraftFixture(retryable, discardable, rejected);
     update({ mode: 'local', busy: false });
   },
   change: (patch) => update({ ...state, ...patch }),

@@ -12,7 +12,7 @@ export function SharedRecoveryDraft({
   port: SharedRoomControlsPort;
   busy: boolean;
   open: (id: string, mode: boolean | 'current' | 'candidate' | 'retry') => Promise<void>;
-  discard: (id: string) => Promise<void>;
+  discard: (id: string, requestId?: string) => Promise<void>;
 }) {
   const draft = item.generationDraft;
   if (!draft) return null;
@@ -22,9 +22,11 @@ export function SharedRecoveryDraft({
         A completed {draft.reason} replacement is saved separately from the original artwork.
         {draft.acknowledged
           ? ' The service acknowledged this replacement. Reconnect to finish opening the new version.'
-          : draft.discardable === false
-            ? ' The service outcome is unconfirmed. Export the draft or reconcile the exact request before removing it.'
-            : !draft.retryable && ' This draft cannot be submitted. Export it before discarding it.'}
+          : draft.rejected
+            ? ' The service confirmed this request was not accepted. Export it before discarding. You can reconnect to the current project after discarding.'
+            : draft.discardable === false
+              ? ' The service outcome is unconfirmed. Export the draft or reconcile the exact request before removing it.'
+              : !draft.retryable && ' This draft cannot be submitted. Export it before discarding it.'}
       </p>
       <div className="shared-project-actions">
         {port.recoverGenerationDraft && (
@@ -45,9 +47,13 @@ export function SharedRecoveryDraft({
           <SharedRevokeButton
             label="Discard replacement draft"
             confirm="Delete only this replacement draft"
-            warning="This deletes the saved replacement draft from this device. Export it first. The original saved artwork and its pending changes are kept."
+            warning={
+              draft.rejected
+                ? 'Delete only the rejected replacement request. Export both copies first if needed. Your cached server artwork stays available; reconnect to open the current artwork.'
+                : 'This deletes the saved replacement draft from this device. Export it first. The original saved artwork and its pending changes are kept.'
+            }
             disabled={busy}
-            run={() => discard(item.id)}
+            run={() => discard(item.id, draft.requestId)}
           />
         )}
       </div>

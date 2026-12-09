@@ -12,4 +12,6 @@ export type SharedGenerationDraft = Readonly<{
   retryable: boolean;
   discardable?: boolean;
   acknowledged?: boolean;
+  rejected?: boolean;
+  requestId?: string;
 }>;

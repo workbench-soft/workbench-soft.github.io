@@ -59,5 +59,21 @@ export async function verifyGenerationDrafts(page) {
   await roomDialogAccessibility(page);
   await page.keyboard.press('Escape');
   await dialog.waitFor({ state: 'hidden' });
+  await page.evaluate(() => window.paintGenerations.showDraft(false, true, true));
+  await page.getByRole('button', { name: 'Saved shared projects' }).click();
+  await row.getByText('The service confirmed this request was not accepted.', { exact: false }).waitFor();
+  assert.equal(await row.getByRole('button', { name: 'Retry saved replacement' }).count(), 0);
+  await roomDialogAccessibility(page);
+  await row.getByRole('button', { name: 'Discard replacement draft' }).click();
+  await row.getByRole('button', { name: 'Delete only this replacement draft' }).click();
+  await row.waitFor({ state: 'hidden' });
+  assert.deepEqual(await page.evaluate(() => window.paintGenerations.calls().at(-1)), [
+    'discardGenerationDraft',
+    'replacement-draft',
+    'rejected-request',
+  ]);
+  await roomDialogAccessibility(page);
+  await page.keyboard.press('Escape');
+  await dialog.waitFor({ state: 'hidden' });
   await page.setViewportSize({ width: 1280, height: 900 });
 }
