@@ -5,14 +5,15 @@ import { SharedRoomActionError } from './SharedRoomFeedback';
 
 export function SharedHistoricalProjectPanel({ state, port }: { state: EditorStatusSnapshot; port: EditorStatusPort }) {
   const action = useSharedRoomAction();
-  async function leave(button: HTMLButtonElement) {
+  function leave(button: HTMLButtonElement) {
     const document = button.ownerDocument;
-    const result = await action.run(async () => port.leave());
-    if (!result) return;
-    document.defaultView?.requestAnimationFrame(() => {
-      if (button.isConnected || (document.activeElement && document.activeElement !== document.body)) return;
-      (document.querySelector<HTMLElement>('[data-shared-recovery-trigger]') ??
-        document.querySelector<HTMLElement>('#stage'))?.focus();
+    return action.run(async () => {
+      await port.leave();
+      document.defaultView?.requestAnimationFrame(() => {
+        if (button.isConnected || (document.activeElement && document.activeElement !== document.body)) return;
+        (document.querySelector<HTMLElement>('[data-shared-recovery-trigger]') ??
+          document.querySelector<HTMLElement>('#stage'))?.focus();
+      });
     });
   }
   return (
