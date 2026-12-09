@@ -57,7 +57,7 @@ it.each([
   [stageEditor, 'https://paint-sync.workbench-soft.com.:9443'],
   [publishedRoomEditorOrigin, stageService],
   [stageEditor, stageService, publishedRoomEditorOrigin],
-])('fails closed for an invalid or wrong-host staging pair', (editor, service, page) => {
+])('fails closed for an invalid or wrong-host staging pair', (editor, service, page = editor) => {
   configure(editor, service, page);
   expect(() => createRoomV3Api()).toThrow();
   expect(() => roomInvitationUrl(room, token, 3)).toThrow();
