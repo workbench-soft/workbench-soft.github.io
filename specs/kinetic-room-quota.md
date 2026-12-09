@@ -187,3 +187,36 @@ usage telemetry is not a billing counter and cannot substitute for live recovery
 - **Agents** a live script run outside CI MUST print the guard's message
   and send no request.
 - **Warning** a day over 70,000 rows MUST get exactly one issue.
+
+## 2026-12-10: per-room write budget and a burn-rate alarm (W14)
+
+### Problem
+
+- **One room** a single room running for hours still writes a checkpoint
+  every 4 seconds: 900 rows an hour. A script that keeps runs going in a few
+  rooms can spend the account's day alone.
+- **Late alarm** the hourly alert fires at 70,000 rows. A burst early in the
+  UTC day reaches the limit before the alert sees it.
+- **Junk traffic** malformed socket messages cost nothing, so a client can
+  keep a room busy with them.
+
+### Change
+
+- **Checkpoint budget** `worker/machine-checkpoint-budget.ts` gives each room
+  450 periodic checkpoints a UTC day at the 4-second cadence, about 30 minutes
+  of running. After that a room saves at most every 30 seconds until 00:00
+  UTC. Transitions (pause, stop, victory, edits) always save. A long run
+  therefore costs at most about 2,800 checkpoint rows a day, and recovery
+  after the budget rolls back up to 30 seconds.
+- **Invalid messages** `worker/machine-peer-junk.ts` closes a socket with
+  1008 after 32 rejected messages in a burst, refilling 4 a second.
+- **Burn rate** `scripts/live-quota-burn.ts` projects today's rows to the end
+  of the UTC day from the rows so far. `do-quota-alert.yml` opens one issue a
+  day when the projection passes 100,000, once at least 2 hours and 10,000
+  rows have passed.
+
+### Check
+
+- **Room** once a room spends its 450 fast checkpoints, its next periodic
+  checkpoints MUST come 30 seconds apart, as the budget test shows.
+- **Alarm** a fast early burn MUST get its issue before 70,000 rows.
