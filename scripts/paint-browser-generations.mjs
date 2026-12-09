@@ -8,6 +8,7 @@ import { verifyGenerationManagement } from './paint-browser-generation-managemen
 import { verifyGenerationDrafts } from './paint-browser-generation-drafts.mjs';
 import { verifyGenerationFeedback } from './paint-browser-generation-feedback.mjs';
 import { verifyV3GenerationManagement } from './paint-browser-generation-v3.mjs';
+import { verifyHistoricalGenerationOpening } from './paint-browser-generation-historical.mjs';
 
 export async function verifyGenerationControls(browser) {
   const require = createRequire(import.meta.url);
@@ -42,6 +43,7 @@ export async function verifyGenerationControls(browser) {
     await verifyGenerationManagement(page);
     await verifyGenerationDrafts(page);
     await verifyV3GenerationManagement(page);
+    await verifyHistoricalGenerationOpening(page);
     assert.deepEqual(errors, []);
     await page.evaluate(() => window.paintGenerations.dispose());
     console.log(
