@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { KINETIC_LANGS } from './i18n/lang.ts';
-import { catapultSummary, partName } from './part-name.ts';
+import { catapultSummary, latchSummary, partName } from './part-name.ts';
 import { PARTS } from '../shared/machine.ts';
 
 const KINDS = ['slackLiftingBlock', 'slackRatioLift', 'springCatapult', 'longCatapult'] as const;
@@ -18,6 +18,12 @@ describe('localized W03 part names', () => {
 
   it('falls back to the English name for kinds without a catalogue yet', () => {
     expect(partName('ball', 'ru')).toBe(PARTS.ball.name);
+  });
+
+  it('summarises the gravity latch and catapults in the chosen language', () => {
+    expect(latchSummary('releaseLatch', 'en')).toBe('Gravity latch · held until HIGH release · rearm on Reset');
+    expect(latchSummary('releaseLatch', 'nb')).toContain('Tyngdekraftlås');
+    expect(latchSummary('springCatapult', 'ru')).toContain('Пружинная катапульта');
   });
 
   it('fills the catapult summary with the localized name and torque', () => {
