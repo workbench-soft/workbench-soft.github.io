@@ -231,6 +231,17 @@ objective progress. A second fixture uses authored mission -62 (Two seconds
 delay) and requires the same validated winning tick after reconstruction.
 These tests check same-runtime equivalence, not every mechanism or runtime.
 
+The isolated crash matrix also measures each periodic checkpoint's logical
+storage put batches, keys and UTF-8 JSON bytes (not billed SQLite rows), the
+observed put latency and time through storage.sync(), the duration to reconnect
+all authenticated clients after Worker startup, and received frame payload bytes
+over the live sample window. Node client RSS is a harness measurement, not
+Worker memory; frame bytes omit WebSocket framing, control and uplink traffic.
+An idle active sandbox must write exactly one key in one batch per periodic
+checkpoint, regardless of whether it has 2, 4 or 12 members. Measurements use
+only disposable local storage; production billing and CPU measurements remain
+separate gates.
+
 The campaign map includes a guest profile panel and a separate verified-profile
 progress filter. Create or transfer a guest profile, explicitly link the current
 workshop, refresh delivered achievements, revoke other devices, and confirm
