@@ -1982,7 +1982,7 @@ live release verification remain separate. Keep #390 and #392 open.
 
 ## W07 / U01–U04, P03 — completion slices (2026-12-10 AEDT)
 
-**Status: PARTIAL — in progress.**
+**Status: PARTIAL — all W07 coding criteria merged; manual device and accessibility acceptance open.**
 
 Gap analysis against main `31a1ecc3`: placement preview, align/distribute/
 rigid rotation, typed port authoring, Step/speed, live inspection/replay and
@@ -1990,17 +1990,27 @@ the forced-colour selected card shipped together in
 [#858](https://github.com/workbench-soft/workbench-soft.github.io/pull/858)
 and [#863](https://github.com/workbench-soft/workbench-soft.github.io/pull/863).
 Issue #385 records their exact-source production acceptance on 2026-12-05;
-the register line was stale. Remaining coding gaps, each in its own slice:
+the register line was stale. The remaining coding gaps shipped in two slices:
 
-- P03: indicator for parts and goals outside the visible frame, with the
-  world limit drawn on the canvas.
-- U04: timeout outcome with Fix / Retry / Hint actions and a paused hint.
-- U03: snapping a dragged part's end to another part's end; locked parts
-  marked on the canvas.
-- U03: precise form names the part whose unsubmitted values were dropped;
-  out-of-range values clamp with a notice.
-- U04: the signal chain marks the first part that stops the signal.
-- P03/U01: link limit visible; reconnecting distinct from offline.
+- [#1534](https://github.com/workbench-soft/workbench-soft.github.io/pull/1534)
+  (merge `c833017b`): P03 edge markers and a Fit all count for parts and
+  goals outside the view, plus a world-limit frame; U04 timeout panel with
+  Fix / Retry / Hint and a paused explanation; U03 endpoint snap for long parts.
+- W07 editor cues (second PR of this entry): U03 padlock outline on locked
+  fixtures and a precise-entry message naming the part whose values were
+  dropped; U04 "The signal stops here" in the inspection chain; P03 visible
+  link limit; U01 RECONNECTING… distinct from OFFLINE.
+
+Local evidence: typecheck, oxlint and oxfmt pass, and the targeted Vitest
+suites pass. Every new string ships in 9 languages and every new module stays
+under 100 lines. Precise X/Y keep explicit range validation with the stated
+range instead of a silent clamp; Arrange rotation already clamps with a notice.
+
+Not verified: physical iOS, Android and Windows touch, NVDA/VoiceOver/TalkBack
+speech, native 200%/400% zoom of the new panels and novice playtests. They
+need people or devices this session lacks. The Games deploy of `c833017b`
+was cancelled by concurrency; the next main run failed the line ratchet
+from #1538, which #1542 fixed.
 
 ## 2026-12-10 — W12 additional objectives and community rollout gate
 
