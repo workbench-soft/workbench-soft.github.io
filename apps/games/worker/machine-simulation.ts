@@ -65,7 +65,7 @@ export class MachineSimulation {
     this.running = true;
     this.recoveryNotice = undefined;
     this.clock.start();
-    this.metrics.start();
+    this.metrics.start(undefined, this.clock.runId);
     this.checkpoints.begin(this.clock);
     this.frameCallbacks = 0;
     this.timer = setInterval(() => this.advance(design, level, hooks), RUN_CALLBACK_MS);

@@ -141,3 +141,25 @@ payload no higher than 64 KiB/s per client. Every context is disposed on failure
 or success. No production heavy traffic, authentication bypass, or loosened
 admission limit is permitted. This is not a WAN, 12-account, 120-second or
 production-capacity benchmark; execution evidence is pending.
+
+### W01/Q03 — structured server events (2026-12-10)
+
+The Worker and each `MachineRoom` log one `KINETIC_EVENT` object per lifecycle
+event: `room_start`, `room_empty`, `socket_join`, `socket_reject` (reason and
+HTTP status), `socket_close`, `run_start`, `run_end` (segment duration, ticks,
+frame bytes), `run_timeout`, `run_overload` and `save_failed`. Each object has
+`schemaVersion`, the Worker version id from the `CF_VERSION_METADATA` binding,
+and the sample rate.
+
+- **Privacy** field names and values are allowlisted scalars. Free text, room
+  ids, invite tokens, cookies, participant ids and blueprints are dropped.
+- **Correlation** `room` is a random 12-hex id per room object lifetime, and
+  `run` is the first 12 hex digits of the random run id. Neither is a join link.
+- **Bounds** one isolate logs at most 120 events of one name per minute; the
+  next accepted event reports `dropped`. Head sampling stays at 1.
+- **Queries** filter Workers Observability on `tag = KINETIC_EVENT` and group
+  by `event`, `reason`, `version` or `room`. `KINETIC_RUN_METRICS` keeps the
+  15 s tick p95 and payload windows.
+- **Limits** active rooms are counted from `room_start` minus `room_empty`;
+  an evicted room object logs no end event. Retention and dashboards depend on
+  the account's Workers Logs plan and are not verified here.
