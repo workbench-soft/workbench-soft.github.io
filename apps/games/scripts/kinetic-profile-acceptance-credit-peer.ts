@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { setTimeout as delay } from 'node:timers/promises';
 import type { Blueprint, Body } from '../src/shared/machine.ts';
-import type { RunControlView } from '../src/shared/machine-run-control-command.ts';
+import type { RunAck, RunCommand, RunControlView, RunReject } from '../src/shared/machine-run-control-command.ts';
 import { isParticipant, type Participant } from '../src/shared/machine-participant.ts';
 import type { EditAck, EditEnvelope, EditReject } from '../src/shared/machine-edit-envelope.ts';
 import type { HistoryView } from '../src/shared/machine-history-command.ts';
@@ -42,7 +42,9 @@ export function openCreditPeer(workshop: Workshop) {
   let failure = '';
   let editResult: EditAck | EditReject | undefined;
   let notice = '';
-  function send(command: Command | EditEnvelope) {
+  let runResult: RunAck | RunReject | undefined;
+  let control: RunControlView | undefined;
+  function send(command: Command | EditEnvelope | RunCommand) {
     assert.equal(socket.readyState, WebSocket.OPEN, 'Credit acceptance socket open');
     socket.send(JSON.stringify(command));
   }
@@ -51,6 +53,8 @@ export function openCreditPeer(workshop: Workshop) {
       const message = JSON.parse(String(event.data)) as Snapshot & { t: string; count?: number };
       if (message.t === 'welcome' && 'member' in message && isParticipant(message.member)) member = message.member;
       if (message.t === 'state') snapshot = message;
+      if (message.t === 'state' || message.t === 'run-state') control = message.runControl;
+      if (message.t === 'run-ack' || message.t === 'run-reject') runResult = message as unknown as RunAck | RunReject;
       if (message.t === 'edit-ack' || message.t === 'edit-reject')
         editResult = message as unknown as EditAck | EditReject;
       if (message.t === 'notice' && 'message' in message && typeof message.message === 'string')
@@ -70,7 +74,10 @@ export function openCreditPeer(workshop: Workshop) {
   socket.addEventListener('error', () => (failure = 'upgrade or transport error'));
   socket.addEventListener('close', (event) => (failure ||= 'closed (' + event.code + ')'));
   return {
-    read: () => ({ snapshot, count, failure, position, member, frames, frameBytes, editResult, notice }),
+    read: () => {
+      const replies = { editResult, notice, runResult, control };
+      return { snapshot, count, failure, position, member, frames, frameBytes, ...replies };
+    },
     send,
     close: () => socket.close(),
   };

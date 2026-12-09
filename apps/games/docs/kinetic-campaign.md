@@ -248,6 +248,11 @@ atomic design, receipt and history but before acknowledgement. Four private
 members reconnect to the same SQLite storage. The original command must
 apply exactly once, replay its receipt, reject a changed payload and stale
 cross-actor replay, retain author-local undo/redo and deny viewer edits.
+The manual-step variant interrupts the real run-control transaction before or
+after the checkpoint and receipt commit. It compares the restored paused
+world to the actual committed live witness, then retries the exact command
+and rejects stale or modified replays without advancing a second tick or
+changing the run's elapsed budget.
 
 The campaign map includes a guest profile panel and a separate verified-profile
 progress filter. Create or transfer a guest profile, explicitly link the current
