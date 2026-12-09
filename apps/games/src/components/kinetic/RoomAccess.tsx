@@ -2,6 +2,8 @@ import { useState } from 'preact/hooks';
 import type { RoomRole } from '../../shared/machine-participant.ts';
 import { privateRoom } from '../../kinetic/room-address.ts';
 import { RoomInvitations } from './RoomInvitations.tsx';
+import { RoomPolicyControls } from './RoomPolicyControls.tsx';
+import type { PolicyPatch, RoomPolicy } from '../../shared/machine-room-policy.ts';
 
 type Props = {
   room: string;
@@ -10,9 +12,11 @@ type Props = {
   role?: RoomRole;
   onCreate: () => Promise<void>;
   onPublic: () => void;
+  policy?: RoomPolicy;
+  onPolicy?: (patch: PolicyPatch) => void;
 };
 
-export function RoomAccess({ room, secure, role, local, onCreate, onPublic }: Props) {
+export function RoomAccess({ room, secure, role, local, onCreate, onPublic, policy, onPolicy }: Props) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const isPrivate = privateRoom(room);
@@ -41,6 +45,9 @@ export function RoomAccess({ room, secure, role, local, onCreate, onPublic }: Pr
       </button>
       {!secure && <p>Private workshops require a secure browser.</p>}
       {isPrivate && role === 'owner' && <RoomInvitations key={room} room={room} />}
+      {isPrivate && policy && onPolicy && role && (
+        <RoomPolicyControls policy={policy} owner={role === 'owner'} onChange={onPolicy} />
+      )}
       <output>{error}</output>
     </section>
   );

@@ -15,6 +15,7 @@ import { updateStarterHint } from './starter-hint.ts';
 import { updateEmptyBoardHint } from './empty-board-hint.ts';
 import { updateRunOutcome } from './run-outcome-ui.ts';
 import { isReconnecting, reconnectingLabel } from './reconnecting-copy.ts';
+import { gatedRun, gatedTransport } from './transport-policy.ts';
 
 const rendered = new WeakMap<EditorState, string>();
 
@@ -23,7 +24,7 @@ function modelFor(s: EditorState) {
   const run = runControlModel(s, runClient(s), readSaveStatus(s), issue);
   const model = transportModel(s.connected, s.phase, s.member?.role !== 'viewer' && !run.reason, issue);
   const label = isReconnecting(s) ? reconnectingLabel() : model.label;
-  return { ...model, label, blockedReason: run.reason || model.blockedReason };
+  return gatedTransport(s, { ...model, label, blockedReason: run.reason || model.blockedReason });
 }
 
 export function simulationAction(s: EditorState, action: TransportAction) {
@@ -37,7 +38,7 @@ export function simulationAction(s: EditorState, action: TransportAction) {
 
 export function updateTransport(s: EditorState) {
   const model = modelFor(s);
-  const run = runControlModel(s, runClient(s), readSaveStatus(s), mechanicalRunIssue(s.design, s.level));
+  const run = gatedRun(s, runControlModel(s, runClient(s), readSaveStatus(s), mechanicalRunIssue(s.design, s.level)));
   updateStarterHint(s, model, () => simulationAction(s, 'play'));
   updateEmptyBoardHint(s);
   const control = (action: TransportAction) => () => simulationAction(s, action);

@@ -10,6 +10,7 @@ import { parseRunCommand } from '../src/shared/machine-run-control-envelope.ts';
 import { isGroupActionType } from '../src/shared/machine-group-actions.ts';
 import { ARRANGE_PARTS } from '../src/shared/machine-arrange-command.ts';
 import { parseInspectionCommand } from '../src/shared/machine-inspection-protocol.ts';
+import { keepRound } from '../src/shared/machine-room-policy.ts';
 
 export const ORDINARY_MESSAGE_LIMIT = 4096;
 export const BULK_EDIT_MESSAGE_LIMIT = 128 * 1024;
@@ -27,8 +28,10 @@ export function parsePeerMessage(raw: string | ArrayBuffer): Command | RunComman
   if (msg.t === 'inspect-subscribe' || msg.t === 'replay-request')
     return raw.length <= ORDINARY_MESSAGE_LIMIT ? parseInspectionCommand(msg) : undefined;
   if (msg.t === 'step' || msg.t === 'speed' || msg.t === 'run-step' || msg.t === 'run-speed') return;
-  if (msg.t === TRANSPORT_COMMAND) return raw.length <= ORDINARY_MESSAGE_LIMIT ? parseTransportCommand(msg) : undefined;
-  if (msg.t === RUN_COMMAND) return raw.length <= ORDINARY_MESSAGE_LIMIT ? parseRunCommand(msg) : undefined;
+  if (msg.t === TRANSPORT_COMMAND)
+    return raw.length <= ORDINARY_MESSAGE_LIMIT ? keepRound(msg, parseTransportCommand(msg)) : undefined;
+  if (msg.t === RUN_COMMAND)
+    return raw.length <= ORDINARY_MESSAGE_LIMIT ? keepRound(msg, parseRunCommand(msg)) : undefined;
   // Bulk design edits and history are never legacy, unreceipted operations.
   if (
     isPartGroupEditType(msg.t) ||
@@ -40,7 +43,7 @@ export function parsePeerMessage(raw: string | ArrayBuffer): Command | RunComman
   )
     return;
   if (raw.length > ORDINARY_MESSAGE_LIMIT) {
-    const envelope = parseEditEnvelope(msg);
+    const envelope = keepRound(msg, parseEditEnvelope(msg));
     return envelope &&
       (isPartGroupEditType(envelope.edit.t) ||
         envelope.edit.t === ARRANGE_PARTS ||
