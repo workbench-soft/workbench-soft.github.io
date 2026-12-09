@@ -9,7 +9,9 @@ export function loosePayload(p: Part) {
 }
 
 export function ropeEndpoints(a: Part, b: Part): [Part, Part] | undefined {
-  const anchor = isRopeAnchor(a) ? a : isRopeAnchor(b) ? b : undefined;
+  // A fixed anchor wins over a loose chain bead; between two beads the first anchors.
+  const fixedSecond = isRopeAnchor(b) && !loosePayload(b) && loosePayload(a);
+  const anchor = !fixedSecond && isRopeAnchor(a) ? a : isRopeAnchor(b) ? b : undefined;
   const payload = anchor === a ? b : a;
   if (!anchor || !loosePayload(payload)) return;
   return [anchor, payload];
@@ -35,7 +37,10 @@ export function makeRope(
   const slack = PARTS[anchor.kind].ropeSlack;
   const length = savedLength ?? (slack === undefined ? distance : Math.min(480, distance + slack));
   if (links.some((l) => (l.type === 'hoistLeft' || l.type === 'hoistRight') && l.to === payload.id)) return;
-  if (links.some((link) => link.type === 'rope' && [link.from, link.to].includes(anchor.id))) return;
+  if (links.some((l) => l.type === 'rope' && (l.from === anchor.id || (l.from === payload.id && l.to === anchor.id))))
+    return;
+  const pitch = PARTS[anchor.kind].chainLink;
+  if (pitch !== undefined && length > pitch) return;
   // History restores the saved maximum length; slack is not a new short rope.
   if (!validRopePose(a, b, length)) return;
   return { id, from: anchor.id, to: payload.id, type: 'rope', length };

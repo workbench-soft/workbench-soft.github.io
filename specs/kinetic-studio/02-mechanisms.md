@@ -391,3 +391,24 @@ and lessons read their English values from there. `kinetic/part-name.ts`
 returns the localized name for these four kinds and the English
 catalogue name for kinds W13 hasn't moved yet. The library tile, library
 info and inspector heading use it.
+
+### 2026-12-10 Articulated bead chains (W03 M03, #381)
+
+The rope family had only one constraint between two endpoints, so a chain
+couldn't fold or hit anything along its length. Chain beads close that gap.
+
+- **Parts:** `chainBead` (24 px, density 3) and `heavyChainLink` (30 px,
+  density 6) are round payloads with `chainLink: 48`. Each bead has one
+  rope anchor port and one rope load port.
+- **Linking:** a fixed anchor wins over a loose bead; between two beads the
+  first selected anchors. A link longer than 48 px, a reverse duplicate or a
+  second outgoing link is rejected. Rope budgets count each link.
+- **Physics:** each link is the existing max-length `RopeJoint`, so the
+  chain folds and drapes but never pushes. Every bead collides on its own.
+- **Render:** chain links draw as straight, thick steel bars; beads use the
+  round payload renderer in 2D and 3D.
+- **Missions:** two lessons appended after the W04 family missions hang four
+  beads from an anchor so the swinging end topples a domino.
+- **Copy:** `chain-copy.ts` holds names, detail and lesson text in 9 languages.
+- **Tests:** ports, endpoint order, pitch and duplicate rules, bounded link
+  stretch over 240 ticks, and a wall that stops the end bead.
