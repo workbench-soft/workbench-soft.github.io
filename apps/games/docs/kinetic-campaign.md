@@ -268,6 +268,11 @@ count; a new validated rules/solver version is appended without discarding
 previous identities. Legacy numeric victories remain unversioned until a
 new validated victory. Duplicate versions do not rewrite the shared ledger;
 capacity limits preserve earlier credit without rejecting a new room result.
+If the aggregate version limit is exhausted but a distinct mission still fits,
+the room and eligible personal ledgers commit the numeric completion in the
+same transaction as victory. Its unavailable version remains unrecorded; no
+current-solver identity is inferred, no earlier version is displaced, and
+restart does not silently add a completion missing from the original commit.
 Older readers still see the numeric completion list and first identities.
 
 The campaign map includes a guest profile panel and a separate verified-profile
