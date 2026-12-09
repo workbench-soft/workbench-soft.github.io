@@ -56,11 +56,20 @@ const pivot: MechanismHandler = {
     const limit = spec.pivotLimit ?? 1.25;
     const { min, max } = spec.pivotTravel ?? { min: -limit, max: limit };
     const joint = world.createJoint(
-      new RevoluteJoint({ enableLimit: true, lowerAngle: min, upperAngle: max }, axle, body, anchor),
+      new RevoluteJoint(
+        { enableLimit: true, lowerAngle: min, upperAngle: max, ...catapultMotor(spec) },
+        axle,
+        body,
+        anchor,
+      ),
     );
     return spec.releaseLatch ? (joint ?? undefined) : undefined;
   },
 };
+
+// A released catapult spring drives the arm toward its lower stop.
+const catapultMotor = ({ catapult }: PartSpec) =>
+  catapult ? { enableMotor: true, motorSpeed: -catapult.speed, maxMotorTorque: catapult.torque } : {};
 
 const secondaryHandlers = [slide, pivot] as const;
 

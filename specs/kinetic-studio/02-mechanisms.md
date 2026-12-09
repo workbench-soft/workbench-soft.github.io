@@ -345,3 +345,25 @@ rather than a rope. This slice adds two pull-only blocks.
 - **Known limit:** when a lifted load jams against the block, both the
   legacy and slack blocks stretch by about 75 px with a heavy 2:1 weight.
   This is Planck's contact versus joint mass-ratio limit, not new behaviour.
+
+### 2026-12-10 Releasable spring catapults (W03 / M03, #381)
+
+The ropes and springs row names a spring catapult. The existing
+`releaseLatch` swings free under gravity only; `launchSpring` pushes at
+the start of every run. Neither stores energy until a chosen moment.
+
+- **Kinds:** `springCatapult` (120 px arm, 60 N m, 9 rad/s, 63° stop) and
+  `longCatapult` (180 px arm, 160 N m, 6 rad/s, 46° stop) in
+  `machine-catapult-catalog.ts`.
+- **Physics:** each arm is a release latch, static and level until its one
+  signal input goes HIGH. Release makes it dynamic and adds the pivot's
+  native `RevoluteJoint` with a motor: the wound spring drives the free end
+  up, torque and speed capped, until the joint limit stops the arm and the
+  ball leaves it. Reset rebuilds a static, level arm.
+- **Render:** 2D and 3D show a torsion coil on the pin and a lip at the
+  throwing end; the icon shows the spring mark. The inspector summary
+  names the torque and the release rule.
+- **Missions:** two appended lessons release the arm from a pressure plate
+  under a falling weight; the long arm's receiver sits about 100 px higher.
+- **Validation:** a catapult needs a release latch, a pivot, travel from
+  −1.6 to −0.3 rad up to 0, torque 5–400 N m and speed 1–20 rad/s.

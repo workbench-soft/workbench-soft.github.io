@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Kinetic Studio adds two spring catapults that hold level until a release signal, then throw cargo back over the pivot.
+
 - Kinetic Studio rooms log anonymous lifecycle events: joins, rejects, runs, timeouts and failed saves, with no room ids or designs.
 - Kinetic Studio sets the page language and checks that each text catalogue ships in all 9 Games languages.
 - Kinetic Studio adds two slack pulley blocks whose loose rope lets a weight drop before it lifts, and never pushes.
