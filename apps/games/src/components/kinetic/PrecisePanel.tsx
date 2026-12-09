@@ -1,5 +1,6 @@
 import { useLayoutEffect, useState } from 'preact/hooks';
 import { preciseCopy } from '../../kinetic/precise-copy.ts';
+import { refreshStatus } from '../../kinetic/precise-refresh.ts';
 import { poseFieldError, type PoseSnapshot, type PoseValues, type PoseChanges } from '../../kinetic/precise-model.ts';
 
 type Props = {
@@ -25,11 +26,11 @@ export function PrecisePanel({ pose, enabled, onApply, locale, saveBlocked = '' 
   useLayoutEffect(() => {
     if (!changed) return;
     setDraft(pose);
-    setStatus(dirty ? copy.refreshed : '');
+    setStatus(refreshStatus(draft, pose, dirty, copy.lang));
     setDirty(false);
     setInvalid(-1);
     setChanges([false, false, false]);
-  }, [changed, dirty, pose, copy.refreshed]);
+  }, [changed, dirty, pose, draft, copy.lang]);
 
   return (
     <details class="precise-panel" lang={copy.lang}>

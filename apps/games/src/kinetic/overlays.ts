@@ -12,6 +12,7 @@ import { paintCursors } from './cursor-overlay.ts';
 import { paintPlacementPreview } from './placement-overlay.ts';
 import { paintPortPreview } from './port-authoring-overlay.ts';
 import { paintWorldLimit } from './offscreen-overlay.ts';
+import { paintLocked } from './locked-overlay.ts';
 
 export { paintGoals } from './goal-overlay.ts';
 
@@ -44,6 +45,7 @@ export function paintParts(s: EditorState, accelerated: boolean) {
       }
     } else shape(s, p);
   }
+  paintLocked(s);
   paintOverlapWarnings(s);
   const dragged = s.drag && s.current.get(s.drag.id);
   if (dragged) paintSnap(s, placementSnap(s, dragged));
