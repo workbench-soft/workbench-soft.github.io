@@ -9,6 +9,7 @@ on:
       - 'scripts/paint-browser-soak*.mjs'
       - 'scripts/paint-browser-full-scope-real-ui.mjs'
       - 'scripts/paint-browser-correction-analysis-fixture.mjs'
+      - 'scripts/paint-browser-correction-stack-fixture.mjs'
       - 'scripts/paint-browser-upscale-resources-support.mjs'
       - 'scripts/paint-browser-move.mjs'
       - 'scripts/paint-browser-server.mjs'
