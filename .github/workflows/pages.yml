@@ -76,7 +76,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - uses: workbench-soft/ci/actions/setup@f1ac7108e19f1ccb1fa73caa538583f640e625b6
+      - uses: workbench-soft/ci/actions/setup@43d915dfe40c9276230750a11c28696911722e05 # v2026.12.09.1
       - run: |
           mise run lint
           mise run test
