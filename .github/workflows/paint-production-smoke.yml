@@ -69,12 +69,21 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: ${{ needs.publication.outputs.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        if: github.event_name == 'workflow_dispatch'
+        with:
+          ref: ${{ needs.publication.outputs.sha }}
+          path: published-source
+          sparse-checkout: public/paint/editor-engine.js
+          sparse-checkout-cone-mode: false
           persist-credentials: false
       - uses: jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a
       - if: github.event_name == 'pull_request'
         run: mise x -- pnpm install --frozen-lockfile
       - if: github.event_name == 'pull_request'
+        env:
+          PUBLIC_PAINT_RELEASE: ${{ github.sha }}
         run: mise x -- pnpm paint:build
       - name: Install pinned browser
         env:
@@ -88,5 +97,6 @@ jobs:
           PAINT_BROWSER_DIST: ${{ github.event_name == 'pull_request' && '1' || '0' }}
           PAINT_BROWSER_ROOT: dist-paint
           PAINT_BROWSER_ENGINE: ${{ matrix.engine }}
-          PAINT_EXPECTED_RELEASE: ${{ needs.publication.outputs.sha }}
+          PAINT_EXPECTED_RELEASE: ${{ needs.publication.outputs.sha || github.sha }}
+          PAINT_RELEASE_ENGINE: ${{ github.event_name == 'workflow_dispatch' && 'published-source/public/paint/editor-engine.js' || 'public/paint/editor-engine.js' }}
         run: node scripts/paint-browser-production.mjs

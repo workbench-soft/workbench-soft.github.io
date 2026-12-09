@@ -14,11 +14,14 @@ It uses disposable synthetic projects, not private images, sharing or AI request
 - A PR checks the locally built candidate in the same three engines. A daily or manual run checks
   the latest successful Pages deployment on main by default. A manual run can supply a Pages
   deployment run ID to verify a specific release.
-- Live runs require an actual successful deploy step, check out its source SHA and compare the
-  loaded engine bytes with the corresponding checked-in generated engine. The job summary links
-  the deployment run and source SHA.
-- A missing deployment fails before opening the live site. A changed or mismatched live engine
-  fails the browser run.
+- Live runs require an actual successful deploy step. The current smoke checks the served React
+  document's `paint-release` marker against the deployed source SHA and compares the loaded engine
+  bytes with the generated engine checked out at that SHA. Both checks run before and after the
+  editing scenarios. The job summary links the deployment run and source SHA.
+- A missing deployment fails before opening the live site. A missing or stale document marker or
+  a mismatched engine fails the smoke. Releases built before the marker was added cannot pass the
+  revised identity check. Use a reviewed revert through Pages for rollback so the rebuilt artifact
+  carries its own source SHA.
 - WebKit on Linux is not physical Safari/iOS, and the matrix is not a screen-reader or GPU test.
 
 Record the exact workflow and job links, revision, version, engine digest, and failed or skipped cases.

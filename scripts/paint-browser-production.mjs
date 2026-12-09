@@ -14,12 +14,13 @@ const require = createRequire(join(process.env.PAINT_BROWSER_TOOLS, 'package.jso
 const engines = require('playwright');
 const engine = process.env.PAINT_BROWSER_ENGINE || 'chromium';
 assert.ok(['chromium', 'firefox', 'webkit'].includes(engine), 'supported browser engine');
+const release = process.env.PAINT_EXPECTED_RELEASE;
+assert.match(release ?? '', /^[a-f0-9]{40}$/, 'the expected Pages source SHA is required');
+const enginePath = process.env.PAINT_RELEASE_ENGINE || new URL('../public/paint/editor-engine.js', import.meta.url);
+const hash = (bytes) => createHash('sha256').update(bytes).digest('hex');
+const expected = hash(await readFile(enginePath));
 const candidate = process.env.PAINT_BROWSER_DIST === '1' ? await startPaintServer() : null;
 const url = candidate?.url || 'https://workbench-soft.com/paint/';
-const release = process.env.PAINT_EXPECTED_RELEASE;
-const hash = (bytes) => createHash('sha256').update(bytes).digest('hex');
-const expected =
-  release || candidate ? hash(await readFile(new URL('../public/paint/editor-engine.js', import.meta.url))) : null;
 const browser = await engines[engine].launch({ headless: true });
 const errors = [];
 const observedBrowser = {
@@ -39,8 +40,10 @@ async function verifyPublishedEngine() {
     ]);
     assert.ok(response?.ok(), 'production editor responds successfully');
     assert.ok(asset.ok(), 'production engine loads successfully');
+    const shellRelease = await page.locator('meta[name="paint-release"]').getAttribute('content', { timeout: 5000 });
+    assert.equal(shellRelease, release, 'published React shell matches the deployed revision');
     const digest = hash(await asset.body());
-    if (expected) assert.equal(digest, expected, 'published engine matches the deployed revision');
+    assert.equal(digest, expected, 'published engine matches the deployed revision');
     await page.locator('#layerList[data-paint-react] .layer-row').first().waitFor();
     await page.locator('#undo[data-paint-react]').waitFor();
     assert.equal(await page.locator('#image').count(), 1);
@@ -71,7 +74,7 @@ try {
   const after = await verifyPublishedEngine();
   assert.equal(after, before, 'published engine changed during the smoke run');
   assert.deepEqual(errors, [], 'no uncaught errors across any smoke context');
-  console.log(JSON.stringify({ engine, version: browser.version(), release: release || null, engineSha256: after }));
+  console.log(JSON.stringify({ engine, version: browser.version(), release, engineSha256: after }));
   console.log('Production React, raster/history, masks, fill, project roundtrip and reload recovery passed');
 } finally {
   await browser.close();
