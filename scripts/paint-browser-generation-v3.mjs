@@ -26,11 +26,7 @@ export async function verifyV3GenerationManagement(page) {
   await trigger.click();
   const dialog = page.getByRole('dialog', { name: 'Shared project versions' });
   await dialog.getByRole('heading', { name: 'Version 3: Before resize' }).waitFor();
-  for (const name of [
-    'Save a checkpoint',
-    'Restore this version',
-    'Delete server recovery copy',
-  ])
+  for (const name of ['Save a checkpoint', 'Restore this version', 'Delete server recovery copy'])
     assert.equal(await dialog.getByRole('button', { name, exact: true }).count(), 0);
   await roomDialogLayout(page, dialog);
   await roomKeyboardTraversal(page, dialog);
