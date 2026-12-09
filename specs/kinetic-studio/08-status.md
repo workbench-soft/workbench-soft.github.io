@@ -1962,3 +1962,20 @@ read-only telemetry query, and prints only sanitized matching error evidence.
 If admission recovers, it runs the full exact-release production transport
 smoke; failure stays visible. No additional permissions, production flags,
 room data or deployment behavior are changed by this diagnostic workflow.
+
+## 2026-12-09 — W12 community browser acceptance and release blocker
+
+**Status: PARTIAL — isolated HTTP and mobile community browser acceptance verified; production community disabled.**
+[Community acceptance 48194361889](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48194361889)
+on `b81073fcce9862fead6a02b76a16422d081e7bb4` passed formatting, lint,
+strict types, 34 focused tests, build, real four-profile HTTP moderation,
+quarantine, stale decision denial, owner erasure and withdrawal, plus four
+mobile Chromium contexts covering consent, approval, solving, reporting
+and withdrawal. [Games 48194361821](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48194361821)
+passed 3,821 tests, site lint, Edge checks and build. It uploaded Worker
+version `d66b8103-f6bc-420c-9a77-d335eda1c8e8` with profiles/private
+publication enabled and community disabled, but failed the live room smoke
+with classified 503 quota. Post-reset [diagnostics 48194465190](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48194465190)
+confirmed the same classification. See [quota investigation](../kinetic-room-quota.md).
+Community production moderator configuration, reviewed rollout and actual
+live release verification remain separate. Keep #390 and #392 open.

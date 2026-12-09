@@ -81,3 +81,13 @@ exhaustion or successful recovery. The diagnostic now reports the same
 allowlisted failure classification as the release smoke on HTTP 503, without
 logging arbitrary header values or probing any existing room. Keep the
 release gate failing until a fresh admission and transport smoke pass.
+
+The classified [diagnostic 48194465190](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48194465190)
+at 00:16 UTC confirmed HTTP 503 with the quota classification after reset.
+[Games 48194361821](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48194361821)
+uploaded the next candidate but reproduced the same classified 503 at 00:19 UTC.
+The diagnostic now queries account-wide periodic and invocation analytics once
+on classified quota failures, projecting only previous/current UTC-day aggregate
+row reads, row writes, duration and estimated requests. No object-level or user
+traffic is queried. Missing or rejected analytics are not treated as zero;
+usage telemetry is not a billing counter and cannot substitute for live recovery.

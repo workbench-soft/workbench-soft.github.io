@@ -1,5 +1,6 @@
 import { setTimeout as delay } from 'node:timers/promises';
 import { probeRoomAdmission, queryRoomTelemetry } from './kinetic-room-observability.ts';
+import { queryRoomQuotaUsage } from './kinetic-room-observability-quota.ts';
 
 async function main() {
   const from = Date.now() - 30000;
@@ -7,6 +8,14 @@ async function main() {
   console.info('KINETIC_LIVE_ROOM_ADMISSION', JSON.stringify(probe));
   if (probe.status === 403) return;
   const { CLOUDFLARE_ACCOUNT_ID: account, CLOUDFLARE_API_TOKEN: token } = process.env;
+  if (probe.roomFailure === 'quota' && account && token) {
+    try {
+      const usage = await queryRoomQuotaUsage(account, token);
+      console.info('KINETIC_LIVE_ROOM_QUOTA_USAGE', JSON.stringify(usage));
+    } catch {
+      console.info('KINETIC_LIVE_ROOM_QUOTA_USAGE_UNAVAILABLE');
+    }
+  }
   if (probe.ray && account && token) {
     // Allow a bounded ingestion delay; do not query other users' traffic.
     for (let attempt = 0; attempt < 3; attempt++) {
