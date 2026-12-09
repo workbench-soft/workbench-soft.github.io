@@ -42,4 +42,19 @@ describe('Paint Smart Selection message failures', () => {
     expect(f.ports.pending).toHaveBeenLastCalledWith(true);
     expect(f.timers.size).toBe(1);
   });
+
+  it('rejects a malformed owned reply while preserving a replacement from an older reply', () => {
+    const f = smartSessionFixture();
+    f.start();
+    f.start();
+    f.reply({ id: 1, error: false });
+    expect(f.workers[0].terminate).not.toHaveBeenCalled();
+    expect(f.timers.size).toBe(1);
+    f.reply({ id: 2, error: false });
+    expect(f.workers[0].terminate).toHaveBeenCalledOnce();
+    expect(f.timers.size).toBe(0);
+    expect(f.ports.pending).toHaveBeenLastCalledWith(false);
+    expect(f.ports.say).toHaveBeenLastCalledWith(expect.stringContaining('Could not read the recognition result.'));
+    expect(f.result).not.toHaveBeenCalled();
+  });
 });

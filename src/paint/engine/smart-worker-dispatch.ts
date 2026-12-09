@@ -1,17 +1,17 @@
 type Point = { x: number; y: number };
 type Reply = {
-  id: number;
-  phase?: string;
-  error?: string;
-  w?: number;
-  h?: number;
-  mask?: Uint8Array;
-  fallback?: boolean;
+  id?: unknown;
+  phase?: unknown;
+  error?: unknown;
+  w?: unknown;
+  h?: unknown;
+  mask?: unknown;
+  fallback?: unknown;
 };
 type Events = {
   progress(message: string): void;
   error(message: string): void;
-  invalidMask(): void;
+  invalid(message: string): void;
   result(mask: Uint8Array, fallback?: boolean): void;
 };
 
@@ -20,6 +20,7 @@ const phases: Record<string, string> = {
   encoding: 'Analyzing image…',
   decoding: 'Finding object outline…',
 };
+export const unreadableSmartReply = 'Could not read the recognition result.';
 
 export function smartPromptGeometry(point: Point, w: number, h: number) {
   const scale = Math.min(1, 1024 / Math.max(w, h));
@@ -30,20 +31,27 @@ export function smartPromptGeometry(point: Point, w: number, h: number) {
   return { pw, ph, x, y };
 }
 
-export function dispatchSmartReply(data: Reply, id: number, valid: boolean, pw: number, ph: number, events: Events) {
-  if (data.id !== id || !valid) return;
-  if (data.phase) {
-    const message = phases[data.phase];
-    if (message) events.progress(message);
+export function dispatchSmartReply(data: unknown, id: number, valid: boolean, pw: number, ph: number, events: Events) {
+  // The same worker can serve successive requests. Ignore replies without a matching ID.
+  if (!valid || !data || typeof data !== 'object' || !('id' in data) || data.id !== id) return;
+  const { phase, error, w, h, mask, fallback }: Reply = data;
+  if (phase !== undefined) {
+    if (typeof phase !== 'string') events.invalid(unreadableSmartReply);
+    else if (Object.hasOwn(phases, phase)) events.progress(phases[phase]);
     return;
   }
-  if (data.error) {
-    events.error(data.error);
+  if (error !== undefined) {
+    if (typeof error === 'string' && error.length > 0) events.error(error);
+    else events.invalid(unreadableSmartReply);
     return;
   }
-  if (data.w !== pw || data.h !== ph || data.mask?.length !== pw * ph) {
-    events.invalidMask();
+  if (fallback !== undefined && typeof fallback !== 'boolean') {
+    events.invalid(unreadableSmartReply);
     return;
   }
-  events.result(data.mask, data.fallback);
+  if (w !== pw || h !== ph || !(mask instanceof Uint8Array) || mask.length !== pw * ph) {
+    events.invalid('Unexpected mask size.');
+    return;
+  }
+  events.result(mask, fallback);
 }

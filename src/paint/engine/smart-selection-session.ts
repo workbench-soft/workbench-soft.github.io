@@ -1,4 +1,4 @@
-import { dispatchSmartReply, smartPromptGeometry } from './smart-worker-dispatch.js';
+import { dispatchSmartReply, smartPromptGeometry, unreadableSmartReply } from './smart-worker-dispatch.js';
 import { createSmartWorkerSession } from './smart-worker-session.js';
 import type { SmartPoint, SmartResult, SmartSessionPorts, SmartWorker } from './smart-selection-session-types.js';
 export function createSmartSelectionSession<Timer>(ports: SmartSessionPorts<Timer>) {
@@ -53,7 +53,7 @@ export function createSmartSelectionSession<Timer>(ports: SmartSessionPorts<Time
         event.preventDefault();
         failed(event.message || 'Could not load the local AI model.');
       };
-      worker.onmessageerror = () => failed('Could not read the recognition result.');
+      worker.onmessageerror = () => failed(unreadableSmartReply);
       worker.onmessage = ({ data }) =>
         dispatchSmartReply(data, id, valid(), pw, ph, {
           progress(message) {
@@ -65,7 +65,7 @@ export function createSmartSelectionSession<Timer>(ports: SmartSessionPorts<Time
             finish('Recognition failed. Try again.');
             ports.say('Smart selection: ' + message + ' Try again or use Magic Wand.');
           },
-          invalidMask: () => failed('Unexpected mask size.'),
+          invalid: failed,
           result(coverage, fallback) {
             finish('Object selected.');
             result(coverage, pw, ph, fallback);

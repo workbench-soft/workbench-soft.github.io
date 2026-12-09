@@ -1,5 +1,3 @@
-import type { dispatchSmartReply } from './smart-worker-dispatch.js';
-
 export type SmartPoint = { x: number; y: number };
 export type SmartPrompt = {
   id: number;
@@ -12,7 +10,7 @@ export type SmartPrompt = {
   rgba?: Uint8ClampedArray<ArrayBuffer>;
 };
 export type SmartWorker = {
-  onmessage: ((event: MessageEvent<Parameters<typeof dispatchSmartReply>[0]>) => void) | null;
+  onmessage: ((event: MessageEvent<unknown>) => void) | null;
   onerror: ((event: Pick<ErrorEvent, 'message' | 'preventDefault'>) => void) | null;
   onmessageerror: (() => void) | null;
   terminate(): void;
