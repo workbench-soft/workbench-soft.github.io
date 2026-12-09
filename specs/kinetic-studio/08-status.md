@@ -2031,3 +2031,21 @@ hint or full solution, version lineage between own revisions, remix from a
 community listing, translation of the older English-only custom-mission UI,
 physical-device and manual accessibility checks, and the live community
 activation with its post-deploy evidence. Keep #390 open.
+
+### W04 / M06 family missions (2026-12-10 AEDT)
+
+Audit of every M05–M06 criterion against `main` `7a6c389b`: sensors,
+logic, timers, stateful parts, live switches, fields, pneumatics, balloon,
+pulse button, diagnostics and causal goals are implemented, as the W04
+entries above record. The one coding gap was M06's mission rule. Eight
+W04 families lacked a training or combined mission: clock, switched
+wheel and pressure supply (training); magnetic attraction, repulsion,
+directed flow, pressure switch and limit switch (combined).
+
+The W04 family-missions PR appends six missions with ordered evidence and
+9-language text in `machine-w04-mission-copy-*.ts`. Local checks: the
+coverage gate, bypass tests (the wheel turns, the goal fails) and the
+authored solver test for the six missions pass, as do the literal ratchet
+and catalogue audit. Main checks and the Games deploy are recorded in the
+PR. Physical devices, screen readers and manual acceptance stay
+**unverified**; W04 and #382 remain PARTIAL until they are recorded.

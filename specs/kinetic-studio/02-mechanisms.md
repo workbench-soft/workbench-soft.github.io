@@ -367,3 +367,16 @@ the start of every run. Neither stores energy until a chosen moment.
   under a falling weight; the long arm's receiver sits about 100 px higher.
 - **Validation:** a catapult needs a release latch, a pivot, travel from
   −1.6 to −0.3 rad up to 0, torque 5–400 N m and speed 1–20 rad/s.
+
+### 2026-12-10 W04 family mission coverage (M06, #382)
+
+An audit of `main` at `31a1ecc3` against M06 found W04 families without a
+training or combined authored mission: clock, switched wheel and pressure
+supply lacked training; magnetic attraction, repulsion, directed flow,
+pressure switch and limit switch lacked combined missions. Six appended
+missions close these gaps. Combined missions require ordered evidence:
+field, then switch contact, then signal (and delay), then wheel spin.
+`scripts/kinetic-w04-mission-coverage.test.ts` keeps every W04 family
+covered; bypass tests prove a powered wheel without the field or delay fails.
+Mission text ships in all 9 languages through typed `machine-w04-mission-copy-*.ts`
+modules. The catalogue target is already met: 223 kinds, 95 families.

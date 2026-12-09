@@ -43,6 +43,7 @@ import { landing, support, VARIANT_MISSIONS } from './machine-authored-variant-m
 import { SHAPED_GUIDE_MISSIONS } from './machine-shaped-guide-missions.ts';
 import { PAYLOAD_VARIANTS } from './machine-payload-variants.ts';
 import { releaseLatchMission } from './machine-authored-release-latch.ts';
+import { W04_FAMILY_MISSIONS } from './machine-authored-w04-training.ts';
 
 // Stable negative IDs distinguish authored puzzles from existing procedural room saves.
 export const AUTHORED = [
@@ -92,6 +93,7 @@ export const AUTHORED = [
   ...TOY_MISSIONS,
   ...SLACK_HOIST_MISSIONS,
   ...CATAPULT_MISSIONS,
+  ...W04_FAMILY_MISSIONS,
 ] as const;
 
 export const authoredId = (index: number) => -2 - index;

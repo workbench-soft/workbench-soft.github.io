@@ -99,3 +99,19 @@ for verification and remaining acceptance gates.
 These additions include ten further authored missions. Published mission
 IDs are unchanged. The W04 replay version changes, so incompatible
 running checkpoints reset while their blueprints remain available.
+
+## Family missions
+
+Six more missions give every W04 mechanism family both a lesson and a
+combined challenge:
+
+- **Lessons** drive a wheel from a clock, launch a ball with a switched
+  wheel, and supply a piston from the 240 kPa compressor.
+- **Combined challenges** pull a steel bearing into a limit switch, repel
+  an iron weight onto a pressure plate, and blow a ball into a limit
+  switch that starts the wheel through a 0.1 s timer.
+
+A combined challenge counts only in order: the field moves the load, the
+load presses the switch, and the switch powers the wheel. A switch placed
+under a falling load, or a wire that skips the timer, still turns the
+wheel but does not complete the mission.
