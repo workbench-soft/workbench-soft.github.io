@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto';
+import { isRoomFailure, ROOM_FAILURE_HEADER } from '../apps/games/worker/machine-room-unavailable.ts';
 
 type Data = Record<string, unknown>;
 const service = 'workbench-games';
@@ -14,7 +15,12 @@ export async function probeRoomAdmission(request = fetch) {
     signal: AbortSignal.timeout(10000),
   });
   const ray = response.headers.get('cf-ray') ?? '';
-  return { status: response.status, ray: rayPattern.test(ray) ? ray : null };
+  const failure = response.headers.get(ROOM_FAILURE_HEADER);
+  return {
+    status: response.status,
+    ray: rayPattern.test(ray) ? ray : null,
+    ...(response.status === 503 && isRoomFailure(failure) ? { roomFailure: failure } : {}),
+  };
 }
 
 export function roomTelemetryQuery(ray: string, from: number, to: number) {

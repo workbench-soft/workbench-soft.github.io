@@ -16,6 +16,15 @@ test('probes only a new anonymous membership GET without credentials', async () 
   assert.deepEqual(await probeRoomAdmission(request), { status: 500, ray });
 });
 
+test('projects only recognized 503 room failure classifications', async () => {
+  const probe = (status: number, failure: string) =>
+    probeRoomAdmission(async () => new Response(null, { status, headers: { 'x-kinetic-room-failure': failure } }));
+  assert.deepEqual(await probe(503, 'quota'), { status: 503, ray: null, roomFailure: 'quota' });
+  assert.deepEqual(await probe(503, 'storage-timeout'), { status: 503, ray: null, roomFailure: 'storage-timeout' });
+  assert.deepEqual(await probe(503, 'private-error-detail'), { status: 503, ray: null });
+  assert.deepEqual(await probe(403, 'quota'), { status: 403, ray: null });
+});
+
 test('queries exactly the synthetic ray and service, without saving a query', () => {
   const query = roomTelemetryQuery(ray, 100, 200);
   assert.equal(query.dry, true);
