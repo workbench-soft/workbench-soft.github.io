@@ -2,7 +2,8 @@ name: Durable Object writes alert
 
 # Cloudflare emails only after the Workers Free plan's 100,000 Durable Object
 # rows a day are used up. This opens one issue a day once 70,000 are written,
-# while there is still time to stop tests. specs/kinetic-room-quota.md
+# while there is still time to stop tests, and one more when today's rate
+# projects past 100,000. specs/kinetic-room-quota.md
 on:
   schedule:
     - cron: '7 * * * *'
@@ -46,3 +47,17 @@ jobs:
           gh issue create --title "$title" --body "Today's account-wide Durable Object writes: $ROWS of the 100,000 a day the Workers Free plan allows. Rooms fail once the limit is reached, until 00:00 UTC.
 
           Stop live tests and agent runs against games.workbench-soft.com for the rest of the day. specs/kinetic-room-quota.md lists what writes rows."
+      - name: Open today's burn-rate issue once
+        if: steps.quota.outputs.run == 'true' && steps.quota.outputs.burning == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          ROWS: ${{ steps.quota.outputs.rows }}
+          PROJECTED: ${{ steps.quota.outputs.projected }}
+        run: |
+          title="Durable Object writes on track to pass 100,000 on $(date -u +%F)"
+          found=$(gh issue list --state all --search "\"$title\" in:title" --json number --jq length)
+          [ "$found" != 0 ] && exit 0
+          gh issue create --title "$title" --body "Today's account-wide Durable Object writes: $ROWS so far, on track for $PROJECTED by 00:00 UTC. The Workers Free plan allows 100,000 a day; rooms fail once it is reached.
+
+          Find the writer before the limit: specs/kinetic-studio/13-security-operations.md has the runbook, specs/kinetic-room-quota.md lists what writes rows."

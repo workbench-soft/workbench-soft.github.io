@@ -1,5 +1,6 @@
 import { appendFileSync } from 'node:fs';
 import { queryRoomQuotaUsage } from './kinetic-room-observability-quota.ts';
+import { projectDailyRows } from './live-quota-burn.ts';
 
 // Live tests share the account's 100,000 Durable Object rows a day with players.
 // The daily sweep runs only while today's writes leave room for them.
@@ -24,10 +25,12 @@ async function main() {
     // Exceptions from API clients may contain credential-bearing request data.
   }
   const result = liveTestsAllowed(days, now, max);
-  console.info('LIVE_QUOTA_GUARD', JSON.stringify({ ...result, max }));
+  const burn = projectDailyRows(result.rows, now);
+  console.info('LIVE_QUOTA_GUARD', JSON.stringify({ ...result, max, ...burn }));
   if (!result.run)
     console.info('::warning::Live tests skipped: today has', result.rows ?? 'unknown', 'Durable Object rows written.');
-  if (GITHUB_OUTPUT) appendFileSync(GITHUB_OUTPUT, `run=${result.run}\nrows=${result.rows ?? ''}\n`);
+  const outputs = `run=${result.run}\nrows=${result.rows ?? ''}\nprojected=${burn.projected ?? ''}\nburning=${burn.burning}\n`;
+  if (GITHUB_OUTPUT) appendFileSync(GITHUB_OUTPUT, outputs);
 }
 
 if (import.meta.main) await main();
