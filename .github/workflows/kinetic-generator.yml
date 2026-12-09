@@ -35,9 +35,10 @@ jobs:
           KINETIC_V2_AUDIT_COMMIT: ${{ github.event.workflow_run.head_sha || github.sha }}
         run: mise x -- node scripts/kinetic-generator-audit.ts
       - name: Preserve seed and replay diagnostics
-        if: always()
+        if: failure()
+        continue-on-error: true
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: kinetic-v2-corpus
           path: apps/games/kinetic-v2-audit.json
-          retention-days: 14
+          retention-days: 3

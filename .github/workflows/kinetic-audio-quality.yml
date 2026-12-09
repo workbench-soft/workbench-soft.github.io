@@ -88,10 +88,11 @@ jobs:
           mise x -- node scripts/kinetic-audio-acceptance.ts
           test -s "$KINETIC_AUDIO_REPORT"
       - name: Preserve audio measurements, screenshots and Worker log
-        if: always()
+        if: failure()
+        continue-on-error: true
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: kinetic-audio-quality-${{ matrix.browser }}
           path: ${{ runner.temp }}/kinetic-audio-${{ matrix.browser }}/
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 3

@@ -53,10 +53,11 @@ jobs:
           KINETIC_SCREENSHOT_DIR: ${{ runner.temp }}/kinetic-campaign-production
         run: mise x -- node scripts/kinetic-production-campaign-smoke.ts
       - name: Upload production screenshots and release evidence
-        if: always()
+        if: failure()
+        continue-on-error: true
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: kinetic-campaign-production-${{ inputs.expected_sha || github.event.workflow_run.head_sha }}
           path: ${{ runner.temp }}/kinetic-campaign-production/kinetic-campaign-*
           if-no-files-found: warn
-          retention-days: 14
+          retention-days: 3

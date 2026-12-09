@@ -74,8 +74,12 @@ jobs:
           curl --fail --retry 30 --retry-connrefused --retry-delay 1 http://127.0.0.1:8787/games/kinetic/ > /dev/null
           if [ "$KINETIC_SMOKE_SHARD" = collaboration ]; then mise x -- node scripts/kinetic-production-smoke.ts; fi
           mise x -- pnpm test:kinetic-browser
+      - name: Require W08 and W11 acceptance evidence
+        if: matrix.shard == 'collaboration'
+        run: ls "$RUNNER_TEMP"/kinetic-browser-screenshots/kinetic-audio-*.png "$RUNNER_TEMP"/kinetic-browser-screenshots/w11-tutorial-*.png > /dev/null
       - name: Preserve browser acceptance evidence
-        if: always()
+        if: failure()
+        continue-on-error: true
         uses: ./.github/actions/kinetic-browser-evidence
         with:
           shard: ${{ matrix.shard }}

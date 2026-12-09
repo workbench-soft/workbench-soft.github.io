@@ -49,11 +49,14 @@ jobs:
           PAINT_BROWSER_ROOT: dist-paint
           PAINT_SOAK_OUTPUT: ${{ runner.temp }}/paint-endurance.json
         run: mise x -- node scripts/paint-browser-soak.mjs
+      - name: Require the evidence files
+        run: test -s "$RUNNER_TEMP/paint-endurance.json"
       - name: Preserve observed measurements
-        if: always()
+        if: failure()
+        continue-on-error: true
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: paint-endurance
           path: ${{ runner.temp }}/paint-endurance.json
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 3
