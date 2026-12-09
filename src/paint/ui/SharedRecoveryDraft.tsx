@@ -20,7 +20,9 @@ export function SharedRecoveryDraft({
     <>
       <p className="guide">
         A completed {draft.reason} replacement is saved separately from the original artwork.
-        {!draft.retryable && ' This draft cannot be submitted. Export it before discarding it.'}
+        {draft.discardable === false
+          ? ' The service outcome is unconfirmed. Export the draft or reconcile the exact request before removing it.'
+          : !draft.retryable && ' This draft cannot be submitted. Export it before discarding it.'}
       </p>
       <div className="shared-project-actions">
         {port.recoverGenerationDraft && (
@@ -37,7 +39,7 @@ export function SharedRecoveryDraft({
             run={() => open(item.id, 'retry')}
           />
         )}
-        {port.discardGenerationDraft && (
+        {port.discardGenerationDraft && draft.discardable !== false && (
           <SharedRevokeButton
             label="Discard replacement draft"
             confirm="Delete only this replacement draft"
