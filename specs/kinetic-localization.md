@@ -1,0 +1,67 @@
+# Kinetic localization
+
+## One-pager
+
+Kinetic Studio shows every string a person reads in the 9 Games languages:
+en, ru, de, fr, es, zh, ja, ko and nb. Each screen module keeps a typed
+catalogue built with `defineCopy`, so a missing key fails `tsc`. A sync test
+compares every catalogue with English, and a ratchet test stops new
+hard-coded English text from landing outside a catalogue. Server and native
+errors reach the person through stable codes mapped to catalogue keys.
+
+## What it does for the person
+
+- **Own language** Kinetic follows the language picked on the Games site, then
+  the browser language, and falls back to English for others.
+- **No mixed screens** a Russian or Japanese screen shows no English control
+  name, error or hint, apart from brand names such as Kinetic Studio.
+- **Page language** the document `lang` matches the shown language, so screen
+  readers pick the right voice.
+
+## User flows
+
+1. A person with a German browser opens Kinetic and sees German controls.
+2. A person who picked Русский on the Games home opens Kinetic in Russian,
+   whatever the browser language.
+3. A room rejects an edit; the server sends a code and the editor shows the
+   reason in the person's language.
+
+## How it works: modules, files, data
+
+- `apps/games/src/kinetic/i18n/lang.ts` resolves the language: the saved
+  `wg-lang` choice, then `navigator.language`, `no` and `nn` map to `nb`.
+- `apps/games/src/kinetic/i18n/define.ts` holds `defineCopy(name, catalog)`.
+  The catalogue type requires all 9 languages with English's shape. Each call
+  registers the catalogue for the sync test and returns a resolver.
+- `apps/games/src/kinetic/i18n/catalog-sync.test.ts` loads every `*-copy*.ts`
+  module under `src/kinetic` and `src/components/kinetic`, then checks that each
+  registered catalogue has the same keys, array lengths, value kinds and
+  `{name}` placeholders as English, with no empty or untranslated English text.
+- `apps/games/src/kinetic/i18n/literal-ratchet.test.ts` counts English UI
+  literals per Kinetic source file and fails when a file holds more than
+  `literal-baseline.json` allows. `node scripts/kinetic-i18n-baseline.ts
+  --write` lowers the baseline once strings move to catalogues.
+
+## Limits
+
+- **Heuristic** the ratchet counts capitalised multi-word literals. It can
+  miss a one-word label and count a developer-only message; the baseline
+  absorbs those.
+- **Brand names** Kinetic Studio, Workbench Games and part brand words MAY stay
+  in Latin script.
+- **Human review** machine-checked catalogues don't prove natural phrasing;
+  native-speaker review of each language remains open.
+
+## Changes
+
+### 2026-12-10 Bring every Kinetic string to 9 languages (W13, #391)
+
+- **Why** A01 asks for EN/RU at least, then the Games languages; the org rule
+  requires all 9 in the same change. Most Kinetic text was English-only.
+- **Changes** add the language resolver, `defineCopy`, the catalogue sync test
+  and the literal ratchet; move the EN/RU-only copy modules, the editor chrome,
+  panels, mission text and server error codes into 9-language catalogues.
+- **Steps** infrastructure and tests first, then one PR per area, lowering the
+  baseline in each.
+- **Docs** `specs/kinetic-studio/08-status.md`, `11-task-register.md` and
+  `apps/games/docs/kinetic-editor-accessibility.md`.
