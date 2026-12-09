@@ -1,0 +1,95 @@
+name: Lumiere Mac accessibility acceptance
+
+on:
+  workflow_call:
+    inputs:
+      sha:
+        type: string
+        required: true
+    secrets:
+      CODE_STATS_TOKEN:
+        required: true
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+    working-directory: webos
+
+env:
+  SOURCE_SHA: ${{ inputs.sha }}
+  MISE_TASK_RUN_AUTO_INSTALL: "false"
+
+jobs:
+  source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: "1"
+    steps:
+      - name: Require the exact private source commit
+        working-directory: .
+        run: '[[ "$SOURCE_SHA" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::sha must be a full commit"; exit 1; }'
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: workbench-soft/lumiere-player
+          ref: ${{ env.SOURCE_SHA }}
+          token: ${{ secrets.CODE_STATS_TOKEN }}
+          persist-credentials: false
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
+        with:
+          working_directory: webos
+          install_args: node pnpm
+      - name: Install both authored source roots
+        run: |
+          mise x -- pnpm install --frozen-lockfile
+          mise x -- pnpm --dir ../desktop install --frozen-lockfile
+      - name: Require complete webOS and desktop source coverage
+        run: |
+          status=0
+          mise x -- pnpm a11y:source || status=1
+          mise x -- pnpm --dir ../desktop a11y:source || status=1
+          exit "$status"
+
+  rendered:
+    runs-on: macos-latest
+    timeout-minutes: 60
+    env:
+      A11Y_SURFACE: electron
+    steps:
+      - name: Require the exact private source commit
+        working-directory: .
+        run: '[[ "$SOURCE_SHA" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::sha must be a full commit"; exit 1; }'
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: workbench-soft/lumiere-player
+          ref: ${{ env.SOURCE_SHA }}
+          token: ${{ secrets.CODE_STATS_TOKEN }}
+          persist-credentials: false
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
+        with:
+          working_directory: webos
+          install_args: node pnpm
+      - name: Install the exact renderer and service dependencies
+        run: |
+          mise x -- pnpm install --frozen-lockfile
+          mise x -- pnpm --dir ../desktop install --frozen-lockfile
+      - name: Discover every production catalog and browser suite
+        run: |
+          mise x -- node a11y/ci-matrix.mjs
+          mise x -- pnpm a11y:coverage
+      - name: Build the production page and actual Electron host
+        run: mise x -- pnpm a11y:build
+      - name: Verify owned service and failure boundaries
+        run: mise x -- pnpm test:a11y-fixtures
+      - name: Audit every production catalog at both desktop widths
+        run: mise x -- pnpm test:a11y
+      - name: Preserve scanner and rendered failure evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: lumiere-mac-accessibility-${{ env.SOURCE_SHA }}
+          path: webos/artifacts/accessibility/
+          if-no-files-found: error
