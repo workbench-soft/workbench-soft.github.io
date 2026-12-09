@@ -26,3 +26,11 @@ artwork, editable corrections and private assets for recovery.
 
 Add direct Worker coverage for permissions, candidate shape, exact retry,
 private mask retention and restore after restart.
+
+## 2026-12-10 Existing editor replacement
+
+The existing shared Upscale action MUST bind its source to the open V3
+room, epoch and revision before starting. Confirming Apply MUST journal
+the candidate, submit it unchanged and open the next epoch only after
+the exact durable receipt. A stale or unacknowledged candidate MUST stay
+recoverable without overwriting the server's artwork.
