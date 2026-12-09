@@ -20,9 +20,11 @@ export function SharedRecoveryDraft({
     <>
       <p className="guide">
         A completed {draft.reason} replacement is saved separately from the original artwork.
-        {draft.discardable === false
-          ? ' The service outcome is unconfirmed. Export the draft or reconcile the exact request before removing it.'
-          : !draft.retryable && ' This draft cannot be submitted. Export it before discarding it.'}
+        {draft.acknowledged
+          ? ' The service acknowledged this replacement. Reconnect to finish opening the new version.'
+          : draft.discardable === false
+            ? ' The service outcome is unconfirmed. Export the draft or reconcile the exact request before removing it.'
+            : !draft.retryable && ' This draft cannot be submitted. Export it before discarding it.'}
       </p>
       <div className="shared-project-actions">
         {port.recoverGenerationDraft && (
