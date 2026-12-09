@@ -1,4 +1,4 @@
-import { PART_GROUPS_CAPABILITY } from './machine-part-groups.ts';
+import { PART_GROUPS_CAPABILITY } from './machine-part-group-types.ts';
 import { isPart, LIMIT, WORLD, type Blueprint, type Part } from './machine.ts';
 import { locked } from './machine-levels.ts';
 import { samePose } from './machine-edit-base.ts';
