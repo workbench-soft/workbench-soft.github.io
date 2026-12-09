@@ -69,7 +69,7 @@ describe('Kinetic room round migration', () => {
       null,
       [],
     ];
-    for (const value of bad) expect(decodeRoomRound(value), JSON.stringify(value)).toBeUndefined();
+    for (const value of bad) expect(decodeRoomRound(value)).toBeUndefined();
   });
 });
 

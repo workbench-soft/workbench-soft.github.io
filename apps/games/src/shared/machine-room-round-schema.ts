@@ -46,7 +46,7 @@ function validProgress(value: Record<string, unknown>): boolean {
     return false;
   if ((status === 'ended') !== (milestones.endedAt !== null)) return false;
   if (status === 'lobby' && (attempts > 0 || result !== null)) return false;
-  return (attempts > 0) === (lastRunId !== null) && (attempts > 0) === (milestones.firstRunAt !== null);
+  return attempts > 0 === (lastRunId !== null) && attempts > 0 === (milestones.firstRunAt !== null);
 }
 
 export function decodeRoomRound(value: unknown): RoomRound | undefined {

@@ -66,17 +66,27 @@ describe('Kinetic room round transitions', () => {
     const prev = room(-2);
     const base = await roundFromRoom(prev, clock);
     const request = { start: prev.design, level: -2 };
-    const roles = await startRound(base, { ...request, mode: 'specialized-coop', specializations: { a: [...all] } }, clock);
+    const roles = await startRound(
+      base,
+      { ...request, mode: 'specialized-coop', specializations: { a: [...all] } },
+      clock,
+    );
     expect(roles.specializations).toEqual({ a: all });
     const partial = { a: ['mechanic' as const], b: ['electrician' as const] };
-    await expect(startRound(base, { ...request, mode: 'specialized-coop', specializations: partial }, clock)).rejects.toThrow();
+    await expect(
+      startRound(base, { ...request, mode: 'specialized-coop', specializations: partial }, clock),
+    ).rejects.toThrow('Invalid Kinetic round settings');
     const entry = { rev: 0, attempts: 0, result: null, finished: false };
     const competitors = { a: entry, b: { ...entry, attempts: 3 } };
     const race = await startRound(base, { ...request, mode: 'competition', competitors }, clock);
     expect(race.status).toBe('lobby');
-    await expect(startRound(base, { ...request, mode: 'competition', competitors: { a: entry } }, clock)).rejects.toThrow();
+    await expect(
+      startRound(base, { ...request, mode: 'competition', competitors: { a: entry } }, clock),
+    ).rejects.toThrow('Invalid Kinetic round settings');
     const many = Object.fromEntries(Array.from({ length: 13 }, (_, i) => [`p${i}`, entry]));
-    await expect(startRound(base, { ...request, mode: 'competition', competitors: many }, clock)).rejects.toThrow();
+    await expect(startRound(base, { ...request, mode: 'competition', competitors: many }, clock)).rejects.toThrow(
+      'Invalid Kinetic round settings',
+    );
     const next = await advanceRound(race, { prev, next: room(0), levelChange: true }, clock);
     expect(next.competitors?.b).toEqual(entry);
     expect(await advanceRound(race, { prev, next: prev, runId: 'r1' }, clock)).toMatchObject({ status: 'active' });
