@@ -1,12 +1,19 @@
 import { runSwitchEvents } from './machine-switch-journal.ts';
 import type { RoomRecord } from '../src/shared/machine-room-record.ts';
+import { roundView, type RoomRound } from '../src/shared/machine-room-round.ts';
 import type { MachineSimulation } from './machine-simulation.ts';
 import { CONCURRENT_PLACEMENT_CAPABILITY, EDIT_PROTOCOL } from '../src/shared/machine-edit-envelope.ts';
 import { EDIT_CAPABILITIES } from '../src/shared/machine-translate.ts';
 
 const roomEditCapabilities = [...EDIT_CAPABILITIES, CONCURRENT_PLACEMENT_CAPABILITY];
 
-export function roomState(record: RoomRecord, sim: MachineSimulation, count: number, roomCompleted = 0) {
+export function roomState(
+  record: RoomRecord,
+  sim: MachineSimulation,
+  count: number,
+  roomCompleted = 0,
+  round?: RoomRound,
+) {
   return {
     t: 'state',
     editProtocol: EDIT_PROTOCOL,
@@ -24,5 +31,6 @@ export function roomState(record: RoomRecord, sim: MachineSimulation, count: num
     phase: sim.won && !record.won ? 'paused' : sim.phase,
     count,
     roomCompleted,
+    ...(round ? { round: roundView(round) } : {}),
   };
 }

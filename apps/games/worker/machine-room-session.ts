@@ -21,6 +21,7 @@ import { versionedRunControl } from './machine-versioned-run-control.ts';
 import type { RunReceipt } from './machine-run-control-record.ts';
 import { rollbackVictory } from './machine-victory-rollback.ts';
 import { pauseAndPersist } from './machine-checkpoint-recovery.ts';
+import { RoomRounds } from './machine-room-rounds.ts';
 
 export class MachineRoomSession {
   private current = migrateRoomRecord(new Map());
@@ -28,6 +29,7 @@ export class MachineRoomSession {
   readonly campaign = new RoomProgress();
   readonly history = new RoomEditHistory();
   readonly controls = new RoomRunControls();
+  readonly rounds = new RoomRounds();
   private receipts: EditReceipt[] = [];
   constructor(private readonly storage: RoomStorage) {}
   get record() {

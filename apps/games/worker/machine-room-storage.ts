@@ -12,7 +12,8 @@ export type RoomStorage = {
   setAlarm?(when: number): Promise<void>;
 };
 
-const KEY = 'room-v1';
+export const ROOM_KEY = 'room-v1';
+const KEY = ROOM_KEY;
 const LEGACY = ['design', 'rev', 'level', 'won'];
 
 export function roomWrites(record: RoomRecord) {
