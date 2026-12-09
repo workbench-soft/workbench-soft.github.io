@@ -4,6 +4,8 @@ import { PaintStatusBar } from '../../paint/ui/PaintStatusBar';
 import { PaintHeader } from '../../paint/ui/PaintHeader';
 import { PaintTools } from '../../paint/ui/ToolPaletteContent';
 import { PaintProperties } from '../../paint/ui/PaintProperties';
+
+const release = import.meta.env.PUBLIC_PAINT_RELEASE;
 ---
 
 <!doctype html>
@@ -11,6 +13,7 @@ import { PaintProperties } from '../../paint/ui/PaintProperties';
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {release && <meta name="paint-release" content={release} />}
     <meta
       name="description"
       content="Free private online paint: draw, retouch, select and clone images directly in your browser."

@@ -116,6 +116,7 @@ jobs:
         env:
           PUBLIC_ADSENSE_CLIENT: ${{ vars.ADSENSE_CLIENT }}
           PUBLIC_ADSENSE_SLOT_ARTICLE: ${{ vars.ADSENSE_SLOT_ARTICLE }}
+          PUBLIC_PAINT_RELEASE: ${{ github.sha }}
         run: mise run build
       - name: Build the Memories site
         uses: actions/jekyll-build-pages@44a6e6beabd48582f863aeeb6cb2151cc1716697 # v1.0.13
