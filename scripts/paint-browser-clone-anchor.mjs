@@ -30,10 +30,11 @@ export async function verifyCloneAnchor(page, original) {
   await page.waitForFunction(() => document.getElementById('sample').getAttribute('aria-pressed') === 'false');
   assert.notEqual(await anchor.evaluate((node) => node.style.left), first, 'Touch replaces the clone anchor');
   await expectTemporaryArtwork(page, original, 'Touch anchor placement does not edit artwork');
-  const shortcuts = page.locator('aside.options details');
-  await shortcuts.locator('summary').click();
-  assert.match(await shortcuts.innerText(), /Alt\/Option.*click sets the anchor/);
-  await shortcuts.locator('summary').click();
+  const help = page.locator('#shortcutHelpPanel');
+  await page.locator('#shortcutHelpButton').click();
+  await help.getByText('Set clone anchor (Clone stamp)', { exact: true }).waitFor();
+  await page.keyboard.press('Escape');
+  await help.waitFor({ state: 'hidden' });
 
   await page.locator('[data-tool="brush"]').click();
   await page.mouse.click(source.x, source.y);

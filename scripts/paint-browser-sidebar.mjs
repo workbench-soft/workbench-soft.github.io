@@ -11,19 +11,21 @@ export async function verifyPaintSidebar(page) {
     const bounds = panel.getBoundingClientRect();
     return {
       colorBeforeLayers: !!(color.compareDocumentPosition(layers) & Node.DOCUMENT_POSITION_FOLLOWING),
-      sizeBeforeHints: !!(size.compareDocumentPosition(hints) & Node.DOCUMENT_POSITION_FOLLOWING),
+      sizeInPanel: panel.contains(size),
+      hintsOutsidePanel: !!hints && !panel.contains(hints),
       colorWithinPanel: rect.top >= bounds.top && rect.bottom <= bounds.bottom,
-      shortcutsOpen: panel.querySelector('details').open,
+      shortcutsInPanel: !!panel.querySelector('details'),
     };
   });
   assert.deepEqual(
     state,
     {
       colorBeforeLayers: true,
-      sizeBeforeHints: true,
+      sizeInPanel: true,
+      hintsOutsidePanel: true,
       colorWithinPanel: true,
-      shortcutsOpen: false,
+      shortcutsInPanel: false,
     },
-    'Essential brush controls precede layers and optional reference in both editor shells',
+    'Essential brush controls precede layers, with the shortcut reference outside the sidebar in both editor shells',
   );
 }
