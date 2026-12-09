@@ -26,6 +26,7 @@ export async function listV3Recoveries(context: V3MembershipContext, options: V3
               reason: generation.draft.request.reason,
               retryable: record.member.expiresAt > Date.now(),
               discardable: false,
+              acknowledged: !!generation.receipt,
             };
         } finally {
           journal.close();
