@@ -1,5 +1,7 @@
 // Procedural 4×2 RGBA oracle from the PNG fixture. Pillow wrote the input
 // containers and Little CMS 2.19 converted their opaque reference row to sRGB.
+export const untaggedWebp = [150, 100, 80, 255, 80, 145, 90, 255, 95, 90, 160, 255, 240, 45, 55, 255];
+
 export const containers = [
   {
     type: 'image/jpeg',

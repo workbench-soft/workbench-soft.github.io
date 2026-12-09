@@ -1,7 +1,7 @@
 // Generated from src/paint/engine/raster-transform-storage.ts. Do not edit directly.
 import { reserveRecoveryPixels } from './recovery-pixel-budget.js';
 import { projectRasterAdmission } from './project-raster-cache.js';
-import { prepareRetainedPng, retainedPngs } from './project-retained-png.js';
+import { drawProjectPng, retainedPngs } from './project-retained-png.js';
 export { validateRasterSource } from './raster-transform-storage-validation.js';
 export function encodeRasterSource(canvas, cache) {
   const source = cache?.record(canvas);
@@ -38,20 +38,14 @@ export async function restoreRasterSource(item, source, width, height, options) 
   if (!canvas) {
     await projectRasterAdmission(pixels)(source.png, width, height);
     reserveRecoveryPixels(pixels, width, height);
-    const bitmap = new Image();
-    const url = recovery ? URL.createObjectURL(source.png) : source.png;
-    try {
-      bitmap.src = url;
-      await bitmap.decode();
-      if (bitmap.naturalWidth !== width || bitmap.naturalHeight !== height)
-        throw Error('Incorrect original raster size.');
-      canvas = newLayer('', width, height).canvas;
-      canvas.getContext('2d').drawImage(bitmap, 0, 0);
-      if (source.retainedSourcePng === true) retainedPngs.set(canvas, await prepareRetainedPng(source.png));
-      if (key !== null) pixels.set(key, canvas);
-    } finally {
-      if (recovery) URL.revokeObjectURL(url);
-    }
+    canvas = await drawProjectPng(
+      source.png,
+      width,
+      height,
+      () => newLayer('', width, height).canvas,
+      source.retainedSourcePng === true,
+    );
+    if (key !== null) pixels.set(key, canvas);
   }
   if (canvas === item.canvas || canvas.width !== width || canvas.height !== height)
     throw Error('Incorrect original raster reference.');
