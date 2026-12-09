@@ -58,7 +58,7 @@ export async function attachV3RetainedEditor(
       context.target,
       {
         projectName: state.name,
-        ...(artwork.replacementDraft ? { replacementDraft: true, localReady: true } : { historicalEpoch: state.epoch }),
+        ...(artwork.replacementDraft ? { replacementDraft: true as const, localReady: true } : { historicalEpoch: state.epoch }),
         role: 'viewer',
         error: null,
       },
