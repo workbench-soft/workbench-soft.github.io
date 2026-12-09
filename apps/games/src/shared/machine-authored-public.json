@@ -13988,5 +13988,370 @@
     },
     "budget": 1,
     "ropes": 2
+  },
+  {
+    "title": "Clock-driven wheel",
+    "description": "Drive the motor wheel with repeating pulses. The clock is high for half of every second.",
+    "hint": "Place the clock at (300, 100) and wire it to the wheel.",
+    "parts": [
+      {
+        "id": "challenge-wheel",
+        "kind": "switchedWheel",
+        "x": 500,
+        "y": 100,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-wheel",
+        "kind": "spin",
+        "x": 500,
+        "y": 100,
+        "spin": -1,
+        "evidence": {
+          "schemaVersion": 1,
+          "sequence": [
+            {
+              "type": "signal-high",
+              "sourceId": "role-clock",
+              "targetId": "challenge-wheel",
+              "sourcePort": "signal-out",
+              "targetPort": "signal-in",
+              "minDuration": 30
+            }
+          ]
+        }
+      }
+    ],
+    "inventory": {
+      "clock": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-clock",
+        "kind": "clock"
+      }
+    ],
+    "wires": 1
+  },
+  {
+    "title": "Switched wheel launch",
+    "description": "Turn on a motor wheel with the manual switch and launch the falling ball to the right.",
+    "hint": "Place the switched motor wheel at (480, 300) under the ball and wire the switch to it.",
+    "parts": [
+      {
+        "id": "challenge-switch",
+        "kind": "manualSwitch",
+        "x": 270,
+        "y": 90,
+        "a": 0,
+        "switchOn": true
+      },
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 520,
+        "y": 110,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "x": 574,
+        "y": 344,
+        "kind": "deliver",
+        "via": ["manualSwitch", "switchedWheel"]
+      }
+    ],
+    "inventory": {
+      "switchedWheel": 1
+    },
+    "budget": 1,
+    "wires": 1
+  },
+  {
+    "title": "High-pressure supply",
+    "description": "Supply the locked piston from a 240 kPa compressor and push the ball along the track.",
+    "hint": "Place the high-pressure compressor at (160, 170) and connect its hose to the piston.",
+    "parts": [
+      {
+        "id": "challenge-cylinder",
+        "kind": "pneumaticPiston",
+        "x": 300,
+        "y": 300,
+        "a": 0
+      },
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 350,
+        "y": 300,
+        "a": 0
+      },
+      {
+        "id": "challenge-track",
+        "kind": "longBeam",
+        "x": 400,
+        "y": 333,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "x": 445,
+        "y": 300,
+        "kind": "deliver",
+        "via": "pneumaticPiston",
+        "evidence": {
+          "schemaVersion": 1,
+          "sequence": [
+            {
+              "type": "pneumatic-pressure",
+              "sourceId": "role-compressor",
+              "targetId": "challenge-cylinder",
+              "sourcePort": "air-out",
+              "targetPort": "air-in",
+              "minDuration": 3
+            },
+            {
+              "type": "contact",
+              "sourceId": "challenge-cylinder",
+              "targetId": "challenge-ball"
+            }
+          ]
+        }
+      }
+    ],
+    "inventory": {
+      "strongCompressor": 1
+    },
+    "budget": 1,
+    "hoses": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-compressor",
+        "kind": "strongCompressor"
+      }
+    ]
+  },
+  {
+    "title": "Magnetic trip switch",
+    "description": "Pull the steel bearing sideways into a limit switch. The switch must start the motor wheel.",
+    "hint": "Place the steel magnet at (510, 170) and the limit switch at (475, 205). Wire the switch to the wheel.",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "steel",
+        "x": 400,
+        "y": 150,
+        "a": 0
+      },
+      {
+        "id": "challenge-wheel",
+        "kind": "switchedWheel",
+        "x": 600,
+        "y": 90,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-wheel",
+        "x": 600,
+        "y": 90,
+        "kind": "spin",
+        "spin": -1,
+        "evidence": {
+          "schemaVersion": 1,
+          "sequence": [
+            {
+              "type": "field",
+              "sourceId": "role-field",
+              "targetId": "challenge-ball"
+            },
+            {
+              "type": "contact",
+              "sourceId": "role-trip",
+              "targetId": "challenge-ball"
+            },
+            {
+              "type": "signal-high",
+              "sourceId": "role-trip",
+              "targetId": "challenge-wheel",
+              "sourcePort": "signal-out",
+              "targetPort": "signal-in"
+            }
+          ]
+        }
+      }
+    ],
+    "inventory": {
+      "steelMagnet": 1,
+      "limitSwitch": 1
+    },
+    "budget": 2,
+    "evidenceRoles": [
+      {
+        "id": "role-field",
+        "kind": "steelMagnet"
+      },
+      {
+        "id": "role-trip",
+        "kind": "limitSwitch"
+      }
+    ],
+    "wires": 1
+  },
+  {
+    "title": "Repelled weight plate",
+    "description": "Repel the iron weight onto a pressure plate. Its 2 kg load must start the motor wheel.",
+    "hint": "Place the iron repeller at (320, 150) and the pressure switch at (470, 240). Wire the plate to the wheel.",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "weight",
+        "x": 420,
+        "y": 150,
+        "a": 0
+      },
+      {
+        "id": "challenge-wheel",
+        "kind": "switchedWheel",
+        "x": 600,
+        "y": 90,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-wheel",
+        "x": 600,
+        "y": 90,
+        "kind": "spin",
+        "spin": -1,
+        "evidence": {
+          "schemaVersion": 1,
+          "sequence": [
+            {
+              "type": "field",
+              "sourceId": "role-field",
+              "targetId": "challenge-ball"
+            },
+            {
+              "type": "contact",
+              "sourceId": "role-trip",
+              "targetId": "challenge-ball"
+            },
+            {
+              "type": "signal-high",
+              "sourceId": "role-trip",
+              "targetId": "challenge-wheel",
+              "sourcePort": "signal-out",
+              "targetPort": "signal-in"
+            }
+          ]
+        }
+      }
+    ],
+    "inventory": {
+      "ironRepeller": 1,
+      "pressureSwitch": 1
+    },
+    "budget": 2,
+    "evidenceRoles": [
+      {
+        "id": "role-field",
+        "kind": "ironRepeller"
+      },
+      {
+        "id": "role-trip",
+        "kind": "pressureSwitch"
+      }
+    ],
+    "wires": 1
+  },
+  {
+    "title": "Blown delay switch",
+    "description": "Blow the ball into a limit switch, then start the motor wheel after a 0.1 s delay.",
+    "hint": "Place the narrow blower at (310, 130), the limit switch at (520, 175) and the fast timer at (420, 60). Wire switch → timer → wheel.",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 410,
+        "y": 130,
+        "a": 0
+      },
+      {
+        "id": "challenge-wheel",
+        "kind": "switchedWheel",
+        "x": 600,
+        "y": 90,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-wheel",
+        "x": 600,
+        "y": 90,
+        "kind": "spin",
+        "spin": -1,
+        "evidence": {
+          "schemaVersion": 1,
+          "sequence": [
+            {
+              "type": "field",
+              "sourceId": "role-field",
+              "targetId": "challenge-ball"
+            },
+            {
+              "type": "contact",
+              "sourceId": "role-trip",
+              "targetId": "challenge-ball"
+            },
+            {
+              "type": "signal-high",
+              "sourceId": "role-trip",
+              "targetId": "role-delay",
+              "sourcePort": "signal-out",
+              "targetPort": "signal-in"
+            },
+            {
+              "type": "signal-high",
+              "sourceId": "role-delay",
+              "targetId": "challenge-wheel",
+              "sourcePort": "signal-out",
+              "targetPort": "signal-in"
+            }
+          ]
+        }
+      }
+    ],
+    "inventory": {
+      "narrowFan": 1,
+      "limitSwitch": 1,
+      "timerFast": 1
+    },
+    "budget": 3,
+    "evidenceRoles": [
+      {
+        "id": "role-field",
+        "kind": "narrowFan"
+      },
+      {
+        "id": "role-trip",
+        "kind": "limitSwitch"
+      },
+      {
+        "id": "role-delay",
+        "kind": "timerFast"
+      }
+    ],
+    "wires": 2
   }
 ]

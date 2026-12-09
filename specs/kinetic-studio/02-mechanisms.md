@@ -345,3 +345,16 @@ rather than a rope. This slice adds two pull-only blocks.
 - **Known limit:** when a lifted load jams against the block, both the
   legacy and slack blocks stretch by about 75 px with a heavy 2:1 weight.
   This is Planck's contact versus joint mass-ratio limit, not new behaviour.
+
+### 2026-12-10 W04 family mission coverage (M06, #382)
+
+An audit of `main` at `31a1ecc3` against M06 found W04 families without a
+training or combined authored mission: clock, switched wheel and pressure
+supply lacked training; magnetic attraction, repulsion, directed flow,
+pressure switch and limit switch lacked combined missions. Six appended
+missions close these gaps. Combined missions require ordered evidence:
+field, then switch contact, then signal (and delay), then wheel spin.
+`scripts/kinetic-w04-mission-coverage.test.ts` keeps every W04 family
+covered; bypass tests prove a powered wheel without the field or delay fails.
+Mission text ships in all 9 languages through typed `machine-w04-mission-copy-*.ts`
+modules. The catalogue target is already met: 223 kinds, 95 families.
