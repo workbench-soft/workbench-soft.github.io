@@ -59,7 +59,8 @@ export function editorConnectionLabel(state: EditorStatusSnapshot) {
 }
 
 export function editorSaveMessage(state: EditorStatusSnapshot) {
-  if (state.historicalEpoch !== undefined) return 'Verified previous server version. Current shared artwork is unchanged.';
+  if (state.historicalEpoch !== undefined)
+    return 'Verified previous server version. Current shared artwork is unchanged.';
   if (state.durable && !state.pendingOperations && !state.error) return 'Server save confirmed.';
   if (state.error === 'rejected-draft' || state.error === 'rejected-copy') return 'Rejected change retained locally.';
   if (state.pendingOperations)
