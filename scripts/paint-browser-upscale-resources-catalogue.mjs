@@ -34,7 +34,7 @@ async function buildFixture() {
       {
         name: 'upscale-resource-fixture-catalogue',
         setup(build) {
-          build.onLoad({ filter: /\/public\/paint\/modules\/model-config\.js$/ }, () => {
+          build.onLoad({ filter: /[\\/]public[\\/]paint[\\/]modules[\\/]model-config\.js$/ }, () => {
             substitutions++;
             return { contents: catalogue, loader: 'js' };
           });
