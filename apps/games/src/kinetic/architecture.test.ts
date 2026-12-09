@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 
 const root = new URL('../../', import.meta.url);
 const sourceFolders = ['src/kinetic', 'src/components/kinetic', 'src/styles/kinetic'];
-const coreScripts = /^kinetic-(?:history|friction|fragment|audio|local-group|library|run|a11y)-.*\.ts$/;
+const coreScripts = /^kinetic-(?:history|friction|fragment|audio|local-group|library|run|a11y|smoke)-.*\.ts$/;
 const featureScripts = /^kinetic-(?:tutorial|placement-preview|arrange|port|editor|trace|replay)-.*\.ts$/;
 const specificFiles = [
   'src/pages/kinetic.astro',

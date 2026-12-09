@@ -38,9 +38,14 @@ concurrency:
 jobs:
   browser:
     if: (github.event_name != 'pull_request' || vars.CHECKS_ON_BRANCHES == 'true') && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+    name: browser (${{ matrix.shard }})
     runs-on: ubuntu-latest
-    # The job took 10 to 11.5 min on 2026-12-09, up from 5.5 min on 2026-12-04.
-    timeout-minutes: 20
+    # One job took 11.5 min on 2026-12-09; each shard of scripts/kinetic-smoke-shards.ts runs on its own Worker.
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [collaboration, editor, authoring]
     defaults:
       run: { working-directory: apps/games }
     steps:
@@ -51,6 +56,7 @@ jobs:
       - run: mise x -- pnpm install --frozen-lockfile
       - run: mise x -- pnpm exec playwright install --with-deps chromium
       - name: Profile port discovery and cached preview geometry
+        if: matrix.shard == 'editor'
         run: |
           mkdir -p "${{ runner.temp }}/kinetic-browser-screenshots"
           mise x -- node scripts/kinetic-port-profile.ts > "${{ runner.temp }}/kinetic-browser-screenshots/w07-port-profile.json"
@@ -59,14 +65,17 @@ jobs:
         env:
           KINETIC_SCREENSHOT_DIR: ${{ runner.temp }}/kinetic-browser-screenshots
           KINETIC_V2_SCREENSHOT: ${{ runner.temp }}/kinetic-browser-screenshots/kinetic-v2.png
+          KINETIC_SMOKE_SHARD: ${{ matrix.shard }}
         run: |
           mkdir -p "$KINETIC_SCREENSHOT_DIR"
           mise x -- pnpm exec wrangler dev --local --port 8787 > /tmp/kinetic-worker.log 2>&1 &
           worker=$!
           trap 'kill "$worker" 2>/dev/null || true; cat /tmp/kinetic-worker.log' EXIT
           curl --fail --retry 30 --retry-connrefused --retry-delay 1 http://127.0.0.1:8787/games/kinetic/ > /dev/null
-          mise x -- node scripts/kinetic-production-smoke.ts
+          if [ "$KINETIC_SMOKE_SHARD" = collaboration ]; then mise x -- node scripts/kinetic-production-smoke.ts; fi
           mise x -- pnpm test:kinetic-browser
       - name: Preserve browser acceptance evidence
         if: always()
         uses: ./.github/actions/kinetic-browser-evidence
+        with:
+          shard: ${{ matrix.shard }}

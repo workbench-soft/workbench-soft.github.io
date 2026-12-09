@@ -337,6 +337,10 @@ pnpm build
 pnpm test:kinetic-browser
 ```
 
+`pnpm test:kinetic-browser` runs every browser shard in turn. CI runs each
+shard of `scripts/kinetic-smoke-shards.ts` as its own job; set
+`KINETIC_SMOKE_SHARD=editor` (or `collaboration`, `authoring`) to run one.
+
 Commit both generated JSON manifests with their source changes. The build
 checks them before packaging. Do not hand-edit generated mission data or
 renumber missions to change the chapter order.
