@@ -176,6 +176,7 @@ Spec: [party-games](../../../specs/party-games.md).
 - **Off-screen parts:** edge markers and a count on Fit all show parts and goals outside the view; a dashed frame marks the build area edge.
 - **Time's up:** a timeout panel offers Fix the design, Retry and Show hint; Pause explains what Resume and Reset do.
 - **Endpoint snap:** with a snap mode on, a dragged beam or track joins another part's end exactly.
+- **Editor cues:** locked mission parts carry a padlock, Live inspection marks where a signal stops, the Project panel shows the link limit, and the run badge tells reconnecting from offline.
 
 Guide: [off-screen view, run outcome and endpoint snap](kinetic-editor-completion.md).
 Spec: [U03, U04, P03](../../../specs/kinetic-studio/04-experience.md).

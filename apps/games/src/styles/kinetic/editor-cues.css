@@ -1,0 +1,12 @@
+.budget-fields {
+  display: contents;
+}
+.inspection-stop {
+  color: #ffdc9b;
+  font-weight: 700;
+}
+@media (forced-colors: active) {
+  .inspection-stop {
+    color: Highlight;
+  }
+}
