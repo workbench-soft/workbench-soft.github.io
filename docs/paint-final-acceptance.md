@@ -11,11 +11,14 @@ It opens the real published React editor in isolated Chromium, Firefox and WebKi
 raster/history, complex selection alpha, fill/eyedropper, project roundtrip and reload recovery.
 It uses disposable synthetic projects, not private images, sharing or AI requests.
 
-- A PR checks the locally built candidate in the same three engines. A manual run checks the live release;
-  the log records the engine hash. Only the Pages-triggered run establishes deployed revision evidence.
-- A Pages-triggered run requires an actual successful deploy step, checks out its source SHA and
-  compares the loaded engine bytes with the corresponding checked-in generated engine.
-- A missing deployment is a skip, not a pass. A changed or mismatched live engine fails the run.
+- A PR checks the locally built candidate in the same three engines. A daily or manual run checks
+  the latest successful Pages deployment on main by default. A manual run can supply a Pages
+  deployment run ID to verify a specific release.
+- Live runs require an actual successful deploy step, check out its source SHA and compare the
+  loaded engine bytes with the corresponding checked-in generated engine. The job summary links
+  the deployment run and source SHA.
+- A missing deployment fails before opening the live site. A changed or mismatched live engine
+  fails the browser run.
 - WebKit on Linux is not physical Safari/iOS, and the matrix is not a screen-reader or GPU test.
 
 Record the exact workflow and job links, revision, version, engine digest, and failed or skipped cases.
