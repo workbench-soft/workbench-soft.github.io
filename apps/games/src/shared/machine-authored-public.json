@@ -14423,5 +14423,89 @@
       }
     ],
     "wires": 2
+  },
+  {
+    "title": "Steel chain bead workshop",
+    "description": "Hang a chain of beads from the anchor so its swinging end knocks over the domino.",
+    "hint": "Line up the beads to the right of the anchor, then link the anchor to the first bead and each bead to the next.",
+    "parts": [
+      {
+        "id": "challenge-anchor",
+        "kind": "ropeAnchor",
+        "x": 400,
+        "y": 100,
+        "a": 0
+      },
+      {
+        "id": "challenge-ledge",
+        "kind": "shortBeam",
+        "x": 400,
+        "y": 320,
+        "a": 0
+      },
+      {
+        "id": "challenge-tile",
+        "kind": "domino",
+        "x": 400,
+        "y": 280,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-tile",
+        "kind": "topple",
+        "x": 400,
+        "y": 280,
+        "via": "chainBead"
+      }
+    ],
+    "inventory": {
+      "chainBead": 4
+    },
+    "budget": 4,
+    "ropes": 4
+  },
+  {
+    "title": "Iron chain bead workshop",
+    "description": "Hang a chain of beads from the anchor so its swinging end knocks over the domino.",
+    "hint": "Line up the beads to the right of the anchor, then link the anchor to the first bead and each bead to the next.",
+    "parts": [
+      {
+        "id": "challenge-anchor",
+        "kind": "ropeAnchor",
+        "x": 400,
+        "y": 100,
+        "a": 0
+      },
+      {
+        "id": "challenge-ledge",
+        "kind": "shortBeam",
+        "x": 400,
+        "y": 320,
+        "a": 0
+      },
+      {
+        "id": "challenge-tile",
+        "kind": "dominoHeavy",
+        "x": 400,
+        "y": 285,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-tile",
+        "kind": "topple",
+        "x": 400,
+        "y": 280,
+        "via": "heavyChainLink"
+      }
+    ],
+    "inventory": {
+      "heavyChainLink": 4
+    },
+    "budget": 4,
+    "ropes": 4
   }
 ]

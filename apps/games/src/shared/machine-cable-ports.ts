@@ -12,7 +12,8 @@ export type CablePort = Readonly<{
 export const HOIST_OFFSETS = { hoistLeft: -48, hoistRight: 48 } as const;
 
 export function hasRopeAnchor(kind: Kind): boolean {
-  return kind === 'ropeAnchor' || !!PARTS[kind].winch || PARTS[kind].ropeSlack !== undefined;
+  const spec = PARTS[kind];
+  return kind === 'ropeAnchor' || !!spec.winch || spec.ropeSlack !== undefined || spec.chainLink !== undefined;
 }
 
 export function hasHoistPorts(kind: Kind): boolean {
@@ -29,6 +30,13 @@ export function cablePorts(kind: Kind): readonly CablePort[] {
     return [
       { id: 'hoistLeft', channel: 'rope', direction: 'anchor', capacity: 1, offsetX: HOIST_OFFSETS.hoistLeft },
       { id: 'hoistRight', channel: 'rope', direction: 'anchor', capacity: 1, offsetX: HOIST_OFFSETS.hoistRight },
+    ];
+  }
+  // A chain bead anchors the next bead and hangs from the previous one.
+  if (PARTS[kind].chainLink !== undefined) {
+    return [
+      { id: 'rope-anchor', channel: 'rope', direction: 'anchor', capacity: 1, offsetX: 0 },
+      { id: 'rope-load', channel: 'rope', direction: 'load', capacity: 1, offsetX: 0 },
     ];
   }
   if (hasRopeAnchor(kind)) {
