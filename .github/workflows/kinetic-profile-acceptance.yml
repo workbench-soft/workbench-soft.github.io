@@ -22,7 +22,7 @@ on:
       - 'apps/games/scripts/kinetic-smoke-accessibility.ts'
       - 'apps/games/scripts/kinetic-tutorial-dismiss.ts'
       - 'apps/games/scripts/kinetic-profile-acceptance*.ts'
-      - 'apps/games/scripts/kinetic-profile-acceptance-restart.sh'
+      - 'apps/games/scripts/kinetic-profile-acceptance*.sh'
       - 'apps/games/scripts/kinetic-profile-deploy*.ts'
       - 'apps/games/scripts/kinetic-profile-live*.ts'
       - 'apps/games/scripts/kinetic-profile-activation-gate*.ts'

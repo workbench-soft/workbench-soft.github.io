@@ -45,7 +45,7 @@ wait_for_fault() {
     if grep -Fq "$marker" "$log"; then return 0; fi
     sleep 1
   done
-  echo "Expected an actual failed delivery of earned credit before restart: $marker"
+  echo "Expected isolated fault marker before restart: $marker"
   return 1
 }
 # Change only the entrypoint in a temporary local config. The production
@@ -75,7 +75,6 @@ run_case outage "$config" KINETIC_TEST_EARNED_CREDIT_OUTAGE
 make_config machine-profile-acceptance-lost-ack-worker
 run_case lost-ack "$config" KINETIC_TEST_EARNED_CREDIT_ACK_LOST
 make_config machine-profile-acceptance-checkpoint-worker
-# Keep the client connected until SIGKILL interrupts the actual running world.
 run_active_case() {
   local count="$1" directory="$state/active-$1"
   mkdir "$directory"
@@ -98,3 +97,4 @@ run_active_case() {
   assert_stopped
 }
 for count in 2 4 12; do run_active_case "$count"; done
+source scripts/kinetic-profile-acceptance-edit-crash.sh
