@@ -548,3 +548,12 @@ score, since the browser keeps a secret token.
   listing, the build upload and the review.
 - **Docs** `apps/games/docs/features.md`, `apps/games/README.md`,
   `apps/games/CHANGELOG.md`.
+
+### 2026-12-09 Lobby module split
+
+- **Why** the shared source line check blocks Pages and Paint service
+  publication when the lobby grows past its previous size.
+- **Changes** keep the lobby screen entry point and move the invite,
+  settings and team selection into their own components.
+- **Verification** check each file against the 100-line limit and run the
+  Games checks. The lobby keeps the same controls and room messages.

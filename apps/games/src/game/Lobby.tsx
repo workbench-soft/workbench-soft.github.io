@@ -1,168 +1,17 @@
-import { useState } from 'preact/hooks';
-import {
-  DRAW_TIME_OPTIONS,
-  LANG_NAMES,
-  LANGS,
-  ROUND_OPTIONS,
-  TEAMS,
-  type Mode,
-  type Settings,
-  type Speed,
-} from '../shared/protocol.ts';
-import { Chat } from './Chat.tsx';
+import { type Mode } from '../shared/protocol.ts';
 import { GAME_EMOJI } from '../site/routes.ts';
-import { AdSlot, Avatar, DevAdsSwitch, PlayerList, useCopyLink } from './common.tsx';
+import { Chat } from './Chat.tsx';
+import { AdSlot, DevAdsSwitch, PlayerList } from './common.tsx';
+import { LobbyInvite } from './LobbyInvite.tsx';
+import { LobbySettings } from './LobbySettings.tsx';
+import { LobbyTeams } from './LobbyTeams.tsx';
 import { RemoveAdsChip } from './RemoveAds.tsx';
-import { Field, LevelField } from './fields.tsx';
 import { HowTo } from './kids.tsx';
 import { t } from './i18n.ts';
 import { room, send } from './store.ts';
 
 const MODES: Mode[] = ['guess', 'telephone', 'duel'];
 const NEED: Record<Mode, number> = { guess: 2, telephone: 2, duel: 4 };
-
-function Invite({ code }: { code: string }) {
-  const { link, copied, copy } = useCopyLink(code);
-  return (
-    <section class="card invite">
-      <h2>{t('invite')}</h2>
-      <p class="muted">{t('inviteHint')}</p>
-      <div class="invite-row">
-        <input
-          class="invite-link"
-          readOnly
-          value={link}
-          aria-label={t('invite')}
-          onFocus={(e) => e.currentTarget.select()}
-        />
-        <button type="button" class="btn" onClick={copy}>
-          {copied ? t('copied') : t('copy')}
-        </button>
-        {'share' in navigator && (
-          <button
-            type="button"
-            class="btn btn-ghost"
-            onClick={() => navigator.share({ title: t('appName'), url: link }).catch(() => {})}
-          >
-            {t('share')}
-          </button>
-        )}
-      </div>
-    </section>
-  );
-}
-
-const set = (settings: Partial<Settings>) => send({ t: 'settings', settings });
-
-function SettingsForm({ s, host }: { s: Settings; host: boolean }) {
-  const [words, setWords] = useState(s.customWords);
-  return (
-    <details class="settings-fold">
-      <summary>⚙️ {t('settings')}</summary>
-      <fieldset class="settings" disabled={!host}>
-        {s.mode !== 'telephone' && (
-          <Field label={t('rounds')}>
-            <select value={s.rounds} onChange={(e) => set({ rounds: Number(e.currentTarget.value) })}>
-              {ROUND_OPTIONS.map((n) => (
-                <option value={n}>{n}</option>
-              ))}
-            </select>
-          </Field>
-        )}
-        {s.mode === 'guess' && !s.kids && (
-          <Field label={t('drawTime')}>
-            <select value={s.drawTime} onChange={(e) => set({ drawTime: Number(e.currentTarget.value) })}>
-              {DRAW_TIME_OPTIONS.map((n) => (
-                <option value={n}>{t('seconds', { n })}</option>
-              ))}
-            </select>
-          </Field>
-        )}
-        {s.mode === 'telephone' && (
-          <Field label={t('speed')}>
-            <select value={s.speed} onChange={(e) => set({ speed: e.currentTarget.value as Speed })}>
-              {(['fast', 'normal', 'slow'] as Speed[]).map((v) => (
-                <option value={v}>{t(v)}</option>
-              ))}
-            </select>
-          </Field>
-        )}
-        <Field label={t('wordLang')}>
-          <select value={s.wordLang} onChange={(e) => set({ wordLang: e.currentTarget.value as Settings['wordLang'] })}>
-            {LANGS.map((code) => (
-              <option key={code} value={code}>
-                {LANG_NAMES[code]}
-              </option>
-            ))}
-          </select>
-        </Field>
-        {s.mode === 'guess' && !s.kids && <LevelField s={s} set={set} />}
-        {s.mode === 'guess' && !s.kids && (
-          <label class="check">
-            <input type="checkbox" checked={s.hints} onChange={(e) => set({ hints: e.currentTarget.checked })} />
-            {t('hints')}
-          </label>
-        )}
-        {s.mode !== 'telephone' && !(s.mode === 'guess' && s.kids) && (
-          <>
-            <Field label={t('customWords')}>
-              <textarea
-                rows={2}
-                value={host ? words : s.customWords}
-                maxLength={5000}
-                placeholder={t('customWordsHint')}
-                onInput={(e) => setWords(e.currentTarget.value)}
-                onBlur={() => set({ customWords: words })}
-              />
-            </Field>
-            <label class="check">
-              <input
-                type="checkbox"
-                checked={s.customOnly}
-                onChange={(e) => set({ customOnly: e.currentTarget.checked })}
-              />
-              {t('customOnly')}
-            </label>
-          </>
-        )}
-      </fieldset>
-    </details>
-  );
-}
-
-function Teams({ host }: { host: boolean }) {
-  const view = room.value!;
-  return (
-    <section class="teams">
-      {TEAMS.map((team) => {
-        const members = view.players.filter((p) => p.team === team && p.online);
-        const mine = view.players.find((p) => p.id === view.you)?.team === team;
-        return (
-          <div class={`team team-${team}`}>
-            <h3>{t(team)}</h3>
-            <ul>
-              {members.map((p) => (
-                <li>
-                  <Avatar player={p} size={24} /> {p.name}
-                </li>
-              ))}
-            </ul>
-            {!mine && (
-              <button type="button" class="btn btn-small" onClick={() => send({ t: 'team', team })}>
-                {t('joinTeam')}
-              </button>
-            )}
-          </div>
-        );
-      })}
-      {host && (
-        <button type="button" class="link-btn" onClick={() => send({ t: 'shuffle' })}>
-          {t('shuffle')}
-        </button>
-      )}
-    </section>
-  );
-}
 
 export function Lobby() {
   const view = room.value!;
@@ -173,7 +22,7 @@ export function Lobby() {
   return (
     <div class="lobby">
       <div class="lobby-main">
-        <Invite code={view.code} />
+        <LobbyInvite code={view.code} />
         <section class="card">
           <h2>{t('game')}</h2>
           <div class="modes">
@@ -201,13 +50,13 @@ export function Lobby() {
               type="checkbox"
               checked={s.kids}
               disabled={!host}
-              onChange={(e) => set({ kids: e.currentTarget.checked })}
+              onChange={(e) => send({ t: 'settings', settings: { kids: e.currentTarget.checked } })}
             />
             <span>
               👶 <b>{t('kids')}</b> <small class="muted">{t('kidsHint')}</small>
             </span>
           </label>
-          {s.mode === 'duel' && <Teams host={host} />}
+          {s.mode === 'duel' && <LobbyTeams host={host} />}
           <div class="start">
             {host ? (
               <button
@@ -223,7 +72,7 @@ export function Lobby() {
             )}
             {!enough && <p class="muted">{t('needPlayers', { n: NEED[s.mode] })}</p>}
           </div>
-          <SettingsForm s={s} host={host} key={s.mode} />
+          <LobbySettings s={s} host={host} key={s.mode} />
         </section>
         <AdSlot />
         <RemoveAdsChip />

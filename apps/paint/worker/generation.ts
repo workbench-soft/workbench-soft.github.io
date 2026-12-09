@@ -6,6 +6,7 @@ import { activeMember } from './auth';
 import { fail, RoomError } from './errors';
 import { generationSchema, retainedV3Generation } from './generation-version';
 import { verifyV3Generation } from './generation-v3-verify';
+import { verifyV3Resize } from './generation-v3-resize';
 import { assetKey, assetMatches } from './assets';
 import { verifyCheckpoint } from './generation-verify';
 import { storeGeneration } from './generation-storage';
@@ -49,8 +50,11 @@ export async function generation(room: PaintRoom, member: MemberRecord, input: u
     for (const digest of schema.assets)
       if (!assetMatches(await room.env.PAINT_ASSETS.head(assetKey(record.room, digest)), record.assets[digest], digest))
         fail(503, 'asset-integrity');
+    const resize = body.reason === 'resize';
+    if (resize && basis.corrections && incoming.corrections)
+      verifyV3Resize(basis.corrections, incoming.corrections, member.id);
     const puts =
-      basis.corrections && incoming.corrections
+      !resize && basis.corrections && incoming.corrections
         ? await verifyV3Generation(basis.corrections, incoming.corrections)
         : {};
     if (body.reason === 'checkpoint' || restoreV3) await verifyCheckpoint(room, basis.raster, schema);
