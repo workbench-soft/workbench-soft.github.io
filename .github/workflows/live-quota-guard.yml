@@ -1,0 +1,35 @@
+name: Live quota guard
+
+# Each workflow that opens Kinetic rooms on production calls this first.
+# run=true only while today's Durable Object writes stay under the limit in
+# scripts/live-quota-guard.ts. specs/kinetic-room-quota.md holds the reason.
+on:
+  workflow_call:
+    outputs:
+      run:
+        description: "'true' when live tests may write Durable Object rows today"
+        value: ${{ jobs.guard.outputs.run }}
+    secrets:
+      CLOUDFLARE_API_TOKEN:
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      run: ${{ steps.quota.outputs.run }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
+      - name: Skip when today's Durable Object writes are already high
+        id: quota
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: mise x -- node scripts/live-quota-guard.ts

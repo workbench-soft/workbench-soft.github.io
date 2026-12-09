@@ -52,9 +52,15 @@ jobs:
             echo 'Skipping W04 smoke: Games deploy did not succeed.'
           fi
 
+  quota:
+    uses: ./.github/workflows/live-quota-guard.yml
+    secrets:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+    if: github.event_name != 'pull_request'
+
   production:
-    needs: deployed
-    if: needs.deployed.outputs.ready == 'true'
+    needs: [deployed, quota]
+    if: needs.deployed.outputs.ready == 'true' && needs.quota.outputs.run == 'true'
     concurrency:
       group: kinetic-w04-production
       cancel-in-progress: true
