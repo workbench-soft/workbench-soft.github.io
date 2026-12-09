@@ -242,6 +242,13 @@ checkpoint, regardless of whether it has 2, 4 or 12 members. Measurements use
 only disposable local storage; production billing and CPU measurements remain
 separate gates.
 
+The same restart harness cuts a validated versioned edit immediately before
+commit, and again after real storage synchronization and readback of the
+atomic design, receipt and history but before acknowledgement. Four private
+members reconnect to the same SQLite storage. The original command must
+apply exactly once, replay its receipt, reject a changed payload and stale
+cross-actor replay, retain author-local undo/redo and deny viewer edits.
+
 The campaign map includes a guest profile panel and a separate verified-profile
 progress filter. Create or transfer a guest profile, explicitly link the current
 workshop, refresh delivered achievements, revoke other devices, and confirm

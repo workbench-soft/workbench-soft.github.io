@@ -3,6 +3,8 @@ import { setTimeout as delay } from 'node:timers/promises';
 import type { Blueprint, Body } from '../src/shared/machine.ts';
 import type { RunControlView } from '../src/shared/machine-run-control-command.ts';
 import { isParticipant, type Participant } from '../src/shared/machine-participant.ts';
+import type { EditAck, EditEnvelope, EditReject } from '../src/shared/machine-edit-envelope.ts';
+import type { HistoryView } from '../src/shared/machine-history-command.ts';
 import type { Command } from '../src/shared/machine-commands.ts';
 import type { Workshop } from './kinetic-profile-acceptance-http.ts';
 
@@ -18,6 +20,7 @@ type Snapshot = {
   running: boolean;
   runControl: RunControlView;
   recoveryNotice?: string;
+  history?: HistoryView;
 };
 type FramePosition = Pick<RunControlView, 'runId' | 'tick' | 'elapsedMs' | 'controlRev'>;
 const origin = 'http://127.0.0.1:8787';
@@ -37,7 +40,9 @@ export function openCreditPeer(workshop: Workshop) {
   let frames = 0;
   let frameBytes = 0;
   let failure = '';
-  function send(command: Command) {
+  let editResult: EditAck | EditReject | undefined;
+  let notice = '';
+  function send(command: Command | EditEnvelope) {
     assert.equal(socket.readyState, WebSocket.OPEN, 'Credit acceptance socket open');
     socket.send(JSON.stringify(command));
   }
@@ -46,6 +51,9 @@ export function openCreditPeer(workshop: Workshop) {
       const message = JSON.parse(String(event.data)) as Snapshot & { t: string; count?: number };
       if (message.t === 'welcome' && 'member' in message && isParticipant(message.member)) member = message.member;
       if (message.t === 'state') snapshot = message;
+      if (message.t === 'edit-ack' || message.t === 'edit-reject')
+        editResult = message as unknown as EditAck | EditReject;
+      if (message.t === 'notice' && 'message' in message && typeof message.message === 'string') notice = message.message;
       if (message.t === 'state' || message.t === 'peers') count = message.count ?? count;
       if (message.t === 'frame') {
         frameBytes += Buffer.byteLength(String(event.data), 'utf8');
@@ -61,7 +69,7 @@ export function openCreditPeer(workshop: Workshop) {
   socket.addEventListener('error', () => (failure = 'upgrade or transport error'));
   socket.addEventListener('close', (event) => (failure ||= 'closed (' + event.code + ')'));
   return {
-    read: () => ({ snapshot, count, failure, position, member, frames, frameBytes }),
+    read: () => ({ snapshot, count, failure, position, member, frames, frameBytes, editResult, notice }),
     send,
     close: () => socket.close(),
   };
