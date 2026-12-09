@@ -41,8 +41,22 @@ histogram and full-resolution label, separately for each target.
 
 Local Chromium 134.0.6998.35 completed the layer and composition measurements
 in 836 and 839 ms with external network access blocked. These are synthetic
-observations for one run. Full-size Apply, physical hardware and photographic
-acceptance remain open.
+observations for one run. Physical hardware and photographic acceptance
+remain open.
+
+## Full-size color correction Apply
+
+On a separate 4000×2000 gradient, the offline browser applies +0.5 EV to
+both the layer and composition targets. An independent sRGB calculation
+checks RGBA at opposite corners. Undo, Redo and project reopen must
+reproduce the appropriate complete canvas PNG, and the saved project
+must retain the exact source PNG and editable exposure value.
+
+The local Chromium 134.0.6998.35 run observed 2.08 s for layer and 2.01 s
+for composition, from setting the value through dialog close. The
+artifact records CDP heap and post-GC browser-process memory before
+and after each Apply. This synthetic fixture uses one opaque layer and
+does not establish peak allocation, long-session or physical GPU limits.
 
 ## Verified baseline and repeated export extension
 
