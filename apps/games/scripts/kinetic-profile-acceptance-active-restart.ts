@@ -6,6 +6,7 @@ import {
   assertSameCheckpoint,
   connectRestartPeers,
   createRestartMembers,
+  measureFrameWindow,
   waitForCrash,
   waitForFrame,
   type Position,
@@ -27,6 +28,7 @@ async function prepare(file: string, count: number) {
         waitForCreditPeer(peer, (state) => state.level === -1 && state.rev > initial.rev, 'sandbox saved'),
       ),
     );
+    const started = performance.now();
     owner.send({ t: 'play' });
     const snapshot = await waitForCreditPeer(owner, (state) => state.running, 'live run started');
     const runId = snapshot.runControl.runId;
@@ -34,6 +36,7 @@ async function prepare(file: string, count: number) {
     const samples = await Promise.all(peers.map((peer) => waitForFrame(peer, runId, (f) => f.elapsedMs >= 5200)));
     const frame = samples.reduce((a, b) => (a.tick >= b.tick ? a : b));
     assert.ok(peers.every((peer) => peer.read().count === count && !peer.read().failure));
+    console.info('KINETIC_ACTIVE_CRASH_FRAME_COST', JSON.stringify({ count, ...measureFrameWindow(peers, started) }));
     await writeFile(file + '.tmp', JSON.stringify({ members, snapshot, frame }), { mode: 0o600, flag: 'wx' });
     await rename(file + '.tmp', file);
     await waitForCrash(peers);
@@ -44,7 +47,9 @@ async function prepare(file: string, count: number) {
 
 async function recover(saved: Saved, witnessFile: string) {
   const count = saved.members.length;
+  const started = performance.now();
   const peers = await connectRestartPeers(saved.members);
+  const reconnectMs = performance.now() - started;
   try {
     const states = await Promise.all(
       peers.map((peer) => waitForCreditPeer(peer, (_, n) => n === count, 'all members restored after crash')),
@@ -68,7 +73,8 @@ async function recover(saved: Saved, witnessFile: string) {
       'KINETIC_ACTIVE_CRASH_CHECKPOINT',
       JSON.stringify({ count, tick: run.tick, rollbackMs, rollbackTicks }),
     );
-    await verifyCheckpointWitness(state, witnessFile);
+    const cost = await verifyCheckpointWitness(state, witnessFile);
+    console.info('KINETIC_ACTIVE_CRASH_CHECKPOINT_COST', JSON.stringify({ count, reconnectMs, ...cost }));
     const runId = run.runId;
     // An editor, not just the owner, must be able to resume the restored world.
     peers[1].send({ t: 'play' });

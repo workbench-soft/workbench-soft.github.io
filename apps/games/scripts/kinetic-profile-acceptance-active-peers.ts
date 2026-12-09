@@ -77,3 +77,13 @@ export function assertSameCheckpoint(actual: Snapshot, expected: Snapshot) {
   assert.equal(actual.won, false);
   assert.equal(actual.roomCompleted, expected.roomCompleted);
 }
+
+export function measureFrameWindow(peers: Peer[], started: number) {
+  const sampleMs = performance.now() - started;
+  const samples = peers.map((peer) => peer.read());
+  const totalFrames = samples.reduce((sum, peer) => sum + peer.frames, 0);
+  const totalFrameBytes = samples.reduce((sum, peer) => sum + peer.frameBytes, 0);
+  assert.ok(sampleMs > 0 && totalFrames > 0 && totalFrameBytes > 0);
+  assert.ok(samples.every((peer) => peer.frames > 0 && peer.frameBytes > 0));
+  return { sampleMs, totalFrames, totalFrameBytes, clientRssBytes: process.memoryUsage().rss };
+}
