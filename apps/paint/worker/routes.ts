@@ -11,6 +11,7 @@ import { limits } from '../src/protocol';
 import { removeRoom } from './maintenance';
 import { generation } from './generation';
 import { generationRecovery } from './generation-recovery';
+import { generationOutcome } from './generation-outcome';
 
 export async function route(room: PaintRoom, request: Request) {
   const path = new URL(request.url).pathname;
@@ -27,6 +28,10 @@ export async function route(room: PaintRoom, request: Request) {
   if (action === '/join' && request.method === 'POST') return join(room, request);
   if (action === '/socket') return admitSocket(room, request);
   const member = await authorize(record, request);
+  if (action === '/generations/outcome' && request.method === 'POST')
+    return Response.json(
+      await generationOutcome(room, member, await jsonBody(request, Math.ceil(limits.documentBytes / 3) * 4 + 1024)),
+    );
   if (action === '/generations' && request.method === 'POST')
     return Response.json(
       await generation(room, member, await jsonBody(request, Math.ceil(limits.documentBytes / 3) * 4 + 1024)),
