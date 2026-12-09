@@ -28,6 +28,22 @@ limits beyond the canvas, GPU memory, long sessions, and manual acceptance
 remain required under P20/P22. No performance or release acceptance is claimed
 until the workflow actually runs and its measurements are reviewed.
 
+## Full-resolution color scopes
+
+The P25 browser check also opens a 4000×2000 striped project in the
+disconnected compiled editor. On both layer and composition targets, native
+keyboard activation must show the exact 40/40/220 red histogram percentiles
+that the live preview loses. Returning to preview must restore the preview
+histogram. The test compares the full rendered canvas, layer list, and
+Undo/Redo availability before and after measurement, and reports any page
+errors. The JSON artifact records driver time from Enter to the displayed
+histogram and full-resolution label, separately for each target.
+
+Local Chromium 134.0.6998.35 completed the layer and composition measurements
+in 836 and 839 ms with external network access blocked. These are synthetic
+observations for one run. Full-size Apply, physical hardware and photographic
+acceptance remain open.
+
 ## Verified baseline and repeated export extension
 
 [Main run 48027326128](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48027326128) at `d13afc4f11099434914a52aa41374a5ff1fd5456` and [main run 48029325759](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48029325759) at `b824d355b18f27b647973873c37d7ae7b0d0a41b` passed all 48 strokes, history bounds, recovery and PNG export on Chromium 134.0.6998.35. Median driver stroke duration was 175.89 and 174.94 ms; nearest-rank p95 was 185.07 and 191.40 ms. These include automation overhead, not pointer-to-composite latency. Post-GC process PSS from first to final batch was 719,677,440 to 720,373,760 bytes and 720,102,400 to 721,145,856 bytes, respectively. Each batch retained 3 undo states and 5 unique rasters. All 12 batch samples had 2 documents, 1,333 DOM nodes and 1,908 event listeners. The short observed window does not establish long-session or GPU memory acceptance.
