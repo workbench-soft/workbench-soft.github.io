@@ -15,16 +15,17 @@ export function createV3GenerationControls(
   },
 ) {
   const { active, api, mutate } = context;
-  function current(write = false, owner = false) {
+  function current(write = false, owner = false, switching = false) {
     context.assertActive();
     const room = active.get();
     const session = room?.transport;
     if (!context.enabled || !room || !session || !room.session) throw new SharedRoomFailure('operation');
     const status = session.status();
-    if (status.phase !== 'ready' || status.busy || (write && status.pending)) throw new SharedRoomFailure('conflict');
+    if (status.phase !== 'ready' || status.busy || ((write || switching) && status.pending))
+      throw new SharedRoomFailure('conflict');
     const role = room.session.role();
     if ((write && role === 'viewer') || (owner && role !== 'owner')) throw new SharedRoomFailure('access');
-    if (write) {
+    if (write || switching) {
       const editor = getPaintPort(context.target, 'collaboration-editor') as SharedEditorPort | undefined;
       if (!editor || editor.busy()) throw new SharedRoomFailure('changed');
     }
@@ -48,6 +49,16 @@ export function createV3GenerationControls(
   return {
     generations: () => mutate(() => current().session.listGenerations()),
     checkpoint: () => mutate(() => replace()),
+    recoverGeneration: (epoch: number, input?: V3RestoreInput) =>
+      mutate(async () => {
+        const selected = selection(epoch, input);
+        const { room, session } = current(false, false, true);
+        const retained = await session.readGeneration(selected);
+        if (current(false, false, true).room !== room || session.status().revision !== selected.currentRevision)
+          throw new SharedRoomFailure('changed');
+        await room.leave();
+        await active.viewRetained(room.record, retained);
+      }),
     restoreGeneration: (epoch: number, input?: V3RestoreInput) => mutate(() => replace(selection(epoch, input))),
     retireGeneration: (epoch: number, input?: V3RestoreInput) =>
       mutate(async () => {

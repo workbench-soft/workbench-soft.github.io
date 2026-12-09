@@ -12,6 +12,7 @@ export const localRoomState = (): Partial<SharedRoomState> => ({
   canCheckpoint: false,
   canReplaceGeneration: false,
   canReadGenerations: false,
+  canOpenGeneration: false,
 });
 export function activeRoomState(active: ActiveRoom): Partial<SharedRoomState> {
   const snapshot = active.session?.statusSource.getSnapshot();

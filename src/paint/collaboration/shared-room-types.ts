@@ -28,6 +28,7 @@ export type SharedRoomState = Readonly<{
   canCheckpoint?: boolean;
   canReplaceGeneration?: boolean;
   canReadGenerations?: boolean;
+  canOpenGeneration?: boolean;
 }>;
 export type SharePreview = Readonly<{
   id: string;
@@ -89,7 +90,7 @@ export type SharedRoomControlsPort = {
   discardGenerationDraft?: (id: string) => Promise<void>;
   checkpoint?: () => Promise<void>;
   generations?: () => Promise<SharedGenerations>;
-  recoverGeneration?: (epoch: number) => Promise<void>;
+  recoverGeneration?: (epoch: number, selection?: V3RestoreInput) => Promise<void>;
   restoreGeneration?: (epoch: number, selection?: V3RestoreInput) => Promise<void>;
   retireGeneration?: (epoch: number, selection?: V3RestoreInput) => Promise<void>;
 };

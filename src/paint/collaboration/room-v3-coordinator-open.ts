@@ -11,6 +11,7 @@ export type ActiveV3Room = {
   documentVersion: 3;
   session: { role: () => SharedRoomRole } | null;
   transport?: RoomV3Session;
+  retainedEpoch?: number;
   leave: () => Promise<void>;
 };
 export type ActiveV3Context = V3MembershipContext & {

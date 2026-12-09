@@ -1,8 +1,14 @@
 import { SharedRoomFailure } from './room-api';
 import { attachV3Recovery } from './room-v3-recovery-editor';
-import { openV3CoordinatorRoom, type ActiveV3Context, type ActiveV3Room } from './room-v3-coordinator-open';
+import { attachV3RetainedEditor, type RetainedV3Artwork } from './room-v3-retained-editor';
+import { activeV3State } from './room-v3-active-state';
+import {
+  openV3CoordinatorRoom,
+  type ActiveV3Context,
+  type ActiveV3Room,
+  type ActiveV3Lifetime,
+} from './room-v3-coordinator-open';
 import type { V3Membership } from './room-v3-membership-types';
-import type { SharedRoomState } from './shared-room-types';
 
 export function createV3CoordinatorActive(context: ActiveV3Context) {
   let active: ActiveV3Room | null = null;
@@ -27,21 +33,28 @@ export function createV3CoordinatorActive(context: ActiveV3Context) {
     };
     return { guard, onLeave };
   }
+  async function attach(open: (life: ActiveV3Lifetime) => Promise<ActiveV3Room>) {
+    const life = lifetime();
+    try {
+      const room = await open(life);
+      try {
+        life.guard();
+        active = room;
+      } catch (error) {
+        await room.leave();
+        throw error;
+      }
+    } catch (error) {
+      await life.onLeave();
+      throw error;
+    }
+  }
   return {
     get: () => active,
     local,
-    async open(record: V3Membership) {
-      const life = lifetime();
-      try {
-        active = await openV3CoordinatorRoom(context, record, life);
-      } catch (error) {
-        await life.onLeave();
-        throw error;
-      }
-    },
-    async recover(record: V3Membership) {
-      const life = lifetime();
-      try {
+    open: (record: V3Membership) => attach((life) => openV3CoordinatorRoom(context, record, life)),
+    recover: (record: V3Membership) =>
+      attach(async (life) => {
         const connection = await attachV3Recovery({
           ...context.settings,
           ...context,
@@ -49,48 +62,20 @@ export function createV3CoordinatorActive(context: ActiveV3Context) {
           assertActive: life.guard,
           onLeave: life.onLeave,
         });
-        try {
-          life.guard();
-          active = { record, documentVersion: 3, session: null, leave: connection.leave };
-        } catch (error) {
-          await connection.leave();
-          throw error;
-        }
-      } catch (error) {
-        await life.onLeave();
-        throw error;
-      }
-    },
-    state(): Partial<SharedRoomState> {
-      if (!active)
+        return { record, documentVersion: 3, session: null, leave: connection.leave };
+      }),
+    viewRetained: (record: V3Membership, artwork: RetainedV3Artwork) =>
+      attach(async (life) => {
+        const connection = await attachV3RetainedEditor(context, artwork, life);
         return {
-          mode: 'local',
-          role: undefined,
-          projectName: undefined,
-          documentVersion: undefined,
-          epoch: undefined,
-          canReconnect: false,
-          canCheckpoint: false,
-          canReplaceGeneration: false,
-          canReadGenerations: false,
+          record,
+          documentVersion: 3,
+          session: null,
+          retainedEpoch: artwork.state.epoch,
+          leave: connection.leave,
         };
-      const status = active.transport?.status();
-      const role = active.session?.role() ?? 'viewer';
-      const readable = context.settings.enableGenerations === true && status?.phase === 'ready';
-      const writable = !!status && readable && !status.busy && !status.pending && role !== 'viewer';
-      return {
-        mode: 'shared',
-        role,
-        projectName: active.record.name,
-        documentVersion: 3,
-        epoch: active.record.epoch,
-        error: status?.error ?? null,
-        canReconnect: status?.phase === 'offline',
-        canCheckpoint: writable && role === 'owner',
-        canReplaceGeneration: writable,
-        canReadGenerations: readable,
-      };
-    },
+      }),
+    state: () => activeV3State(active, context.settings.enableGenerations),
     dispose: () => active?.leave(),
   };
 }

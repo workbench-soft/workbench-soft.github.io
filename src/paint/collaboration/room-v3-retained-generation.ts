@@ -34,8 +34,7 @@ export async function loadV3RetainedGeneration(
   const raw = await ports.api.room(ports.credential, '/generations/' + info.epoch);
   const state = readRoomV3State(raw, { ...ports.identity, epoch: info.epoch, revision: info.revision });
   if (state.revision !== info.revision || state.participants.length) throw new SharedRoomFailure('operation');
-  if (state.member.role === 'viewer' || state.member.role !== current.member.role)
-    throw new SharedRoomFailure('access');
+  if (state.member.role !== current.member.role) throw new SharedRoomFailure('access');
   assertCurrent();
   const doc = new Y.Doc();
   try {

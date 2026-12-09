@@ -39,11 +39,19 @@ export function SharedGenerationRows({ items, version, port, state, busy, act }:
             </p>
             <p className="guide">Server recovery copy expires {sharedExpiry(item.expiresAt)}.</p>
             <div className="shared-project-actions">
-              {!v3 && port.recoverGeneration && (
+              {port.recoverGeneration && (
                 <button
                   type="button"
-                  disabled={busy}
-                  onClick={() => void act(() => port.recoverGeneration!(item.epoch), true)}
+                  disabled={busy || (v3 && (!selection || !state.canOpenGeneration))}
+                  onClick={() =>
+                    void act(
+                      () =>
+                        selection
+                          ? port.recoverGeneration!(item.epoch, selection)
+                          : port.recoverGeneration!(item.epoch),
+                      true,
+                    )
+                  }
                 >
                   Open previous version for export
                 </button>
@@ -69,11 +77,7 @@ export function SharedGenerationRows({ items, version, port, state, busy, act }:
                 <SharedRevokeButton
                   label="Delete server recovery copy"
                   confirm="Permanently delete this server copy"
-                  warning={
-                    v3
-                      ? 'This permanently deletes the previous server version. Keep it if you may need its artwork. Current artwork and local recovery copies remain available.'
-                      : 'This permanently deletes this previous version from the service. Export it first. Current artwork and local recovery copies remain available.'
-                  }
+                  warning="This permanently deletes this previous version from the service. Export it first. Current artwork and local recovery copies remain available."
                   disabled={busy || (v3 && disabled)}
                   run={() =>
                     act(

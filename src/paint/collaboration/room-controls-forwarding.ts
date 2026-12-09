@@ -34,7 +34,8 @@ export function forwardRoomControls(
     discardGenerationDraft: (id) => invoke('discardGenerationDraft', id),
     checkpoint: () => invoke('checkpoint'),
     generations: () => invoke('generations'),
-    recoverGeneration: (epoch) => invoke('recoverGeneration', epoch),
+    recoverGeneration: (epoch, selection) =>
+      selection ? invoke('recoverGeneration', epoch, selection) : invoke('recoverGeneration', epoch),
     restoreGeneration: (epoch, selection) =>
       selection ? invoke('restoreGeneration', epoch, selection) : invoke('restoreGeneration', epoch),
     retireGeneration: (epoch, selection) =>

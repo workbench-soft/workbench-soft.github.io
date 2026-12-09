@@ -22,8 +22,8 @@ export function generationHistoryFixture({ calls, shared, state }) {
           ]
         : [],
     }),
-    recoverGeneration: async (epoch) => {
-      calls.push(['recoverGeneration', epoch]);
+    recoverGeneration: async (epoch, selection) => {
+      calls.push(selection ? ['recoverGeneration', epoch, selection] : ['recoverGeneration', epoch]);
       shared('viewer', epoch);
     },
     restoreGeneration: async (epoch, selection) => {

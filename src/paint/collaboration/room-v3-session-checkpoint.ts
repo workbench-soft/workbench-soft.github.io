@@ -48,7 +48,33 @@ export function createV3CheckpointCommands(options: {
     if (!receipt) throw new SharedRoomFailure('storage');
     return receipt;
   }
+  async function read(input: V3RestoreInput) {
+    if (options.enableRestores !== true) throw new SharedRoomFailure('operation');
+    const requireIdle = async () => {
+      if ((await journal.read()) || (await journal.readGeneration())) throw new SharedRoomFailure('conflict');
+    };
+    await requireIdle();
+    const current = state.current().state;
+    const assertCurrent = () => {
+      signal.throwIfAborted();
+      const next = state.current().state;
+      if (
+        next.epoch !== current.epoch ||
+        next.revision !== current.revision ||
+        next.member.role !== current.member.role
+      )
+        throw new SharedRoomFailure('changed');
+    };
+    const retained = await loadV3RetainedGeneration(ports, current, input, signal, assertCurrent);
+    const versions = await listV3Generations(ports, current, signal);
+    if (!versions.retained.some((item) => item.epoch === input.epoch && item.revision === input.revision))
+      throw new SharedRoomFailure('changed');
+    await requireIdle();
+    assertCurrent();
+    return retained;
+  }
   return {
+    read,
     async reconcile(epoch: number) {
       const receipt = await submit();
       if (receipt && receipt.epoch > epoch) throw new SharedRoomFailure('generation');
