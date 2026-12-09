@@ -1,12 +1,18 @@
-import { PARTS, type Part } from '../shared/machine.ts';
+import { PARTS, WORLD, type Part } from '../shared/machine.ts';
 import { projection } from './camera.ts';
 
 export type Bounds = { left: number; top: number; right: number; bottom: number };
 export type Orbit = { yaw: number; pitch: number };
 type Point = { x: number; y: number };
 type Camera = { width: number; height: number; scale: number; ox: number; oy: number };
-export const MIN_VIEW_SCALE = 0.15;
+// Allow a positive scale even when the full world has only a pixel of room.
+export const MIN_VIEW_SCALE = 1 / (8 * WORLD);
 export const MAX_VIEW_SCALE = 3;
+const MIN_MANUAL_SCALE = 0.15;
+
+export function manualZoomScale(current: number, factor: number) {
+  return Math.max(Math.min(MIN_MANUAL_SCALE, current), Math.min(MAX_VIEW_SCALE, current * factor));
+}
 
 export function projectPoint(point: Point, orbit?: Orbit, depth = 0): Point {
   if (!orbit) return point;

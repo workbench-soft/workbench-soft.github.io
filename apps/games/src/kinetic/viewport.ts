@@ -2,7 +2,7 @@ import type { EditorState } from './state.ts';
 import { PARTS } from '../shared/machine.ts';
 import { unproject } from './camera.ts';
 import { cancelPointers } from './pointer-edit.ts';
-import { fitCamera, sceneBounds, resizeCamera, MIN_VIEW_SCALE, MAX_VIEW_SCALE } from './viewport-fit.ts';
+import { fitCamera, sceneBounds, resizeCamera, manualZoomScale } from './viewport-fit.ts';
 import { workbenchBounds } from './workbench-bounds.ts';
 import { bindViewStorage, restoreView } from './view-storage.ts';
 import { updatePlacement } from './placement-ui.ts';
@@ -25,7 +25,7 @@ export function resetView(s: EditorState) {
 }
 
 export function zoom(s: EditorState, amount: number, x = s.width / 2, y = s.height / 2) {
-  const next = Math.max(MIN_VIEW_SCALE, Math.min(MAX_VIEW_SCALE, s.scale * amount));
+  const next = manualZoomScale(s.scale, amount);
   s.ox = x - ((x - s.ox) / s.scale) * next;
   s.oy = y - ((y - s.oy) / s.scale) * next;
   s.scale = next;

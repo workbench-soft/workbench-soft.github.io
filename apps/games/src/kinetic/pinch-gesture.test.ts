@@ -15,6 +15,11 @@ describe('two-finger camera gestures', () => {
     expect(pinchView(pair, { ...pair, distance: 0 }, view).scale).toBe(0.15);
     expect(pinchView({ ...pair, distance: 0 }, { ...pair, distance: 100 }, view)).toEqual(view);
   });
+  it('pinches smoothly from a fitted overview below the manual zoom floor', () => {
+    const overview = { ...view, scale: 0.05 };
+    expect(pinchView(pair, pair, overview)).toEqual(overview);
+    expect(pinchView(pair, { ...pair, distance: 120 }, overview).scale).toBeCloseTo(0.06);
+  });
   it('consumes placement until all fingers, including a third, leave', () => {
     const touch = new TouchGesture();
     touch.add(1, { x: 10, y: 20 }, view);

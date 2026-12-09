@@ -2,6 +2,14 @@
 
 The features of <https://workbench-soft.com>. The Memories site and the Langflip page have their own folders.
 
+## Kinetic workbench camera
+
+Fit All frames the mechanism and mission targets, including on compact screens
+where a wide build needs an overview below 15% zoom.
+
+Guide: [Workbench camera](../apps/games/docs/kinetic-editor-camera.md).
+Spec: [Kinetic editor experience](../specs/kinetic-studio/04-experience.md).
+
 ## Kinetic campaign map
 
 The curated campaign shows ten chapters with verified completion counts and

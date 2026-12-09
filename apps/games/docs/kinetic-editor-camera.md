@@ -12,9 +12,9 @@ link creation and edit acceptance remain server-authoritative.
 - **Fit** frames the current scene and mission targets. **More view controls**
   offers **Fit selection** and **Reset view**. Selection fitting also works for
   locked fixtures and viewers. Reset view changes only the camera.
-- Fit includes rotated part bounds and the 3D rendering envelope. Zoom stays
-  between 0.15× and 3×. When a large scene exceeds that range, a notice explains
-  that its distant parts require panning.
+- Fit includes rotated part bounds and the 3D rendering envelope. It can go
+  below 0.15× to fit wide scenes on small canvases. Zooming in from a fitted
+  overview starts at the displayed scale and caps at 3×.
 - Two fingers pan and zoom around their midpoint in both 2D and 3D. One finger
   still moves a part; the Pan tool or right drag orbits in 3D. Touch placement
   and connection taps commit on release, so a second finger cannot accidentally
