@@ -1,5 +1,5 @@
 import type { PresenceIdentity } from './presence-types';
-import type { SharedGenerations } from './shared-generation-types';
+import type { SharedGenerations, SharedGenerationDraft } from './shared-generation-types';
 import type { V3RestoreInput } from './room-v3-session-types';
 
 export type SharedRoomRole = 'owner' | 'editor' | 'viewer';
@@ -56,7 +56,7 @@ export type SharedRecovery = Readonly<{
   reason?: 'access' | 'network' | 'storage' | 'commit' | 'generation';
   epoch?: number;
   latestEpoch?: number;
-  generationDraft?: Readonly<{ reason: 'resize' | 'checkpoint' | 'restore'; retryable: boolean; discardable?: boolean }>;
+  generationDraft?: SharedGenerationDraft;
 }>;
 export type ShareCreationInput = Readonly<{
   previewId: string;
