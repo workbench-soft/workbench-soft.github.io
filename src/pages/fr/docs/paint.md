@@ -18,6 +18,10 @@ Utilisez rectangle, ellipse, baguette magique ou sélection intelligente du prem
 
 Choisissez le calque actif, son ordre, sa visibilité, son verrouillage, son opacité et son mode de fusion. Annulation et rétablissement restaurent l’historique. Le projet conserve les calques ; l’export aplatit le rendu visible. Déplacez la toile depuis la zone vide, avec Espace ou le bouton central. La molette zoome autour du pointeur ou déplace selon le réglage. Ajustement, taille réelle, pincement à deux doigts et flèches de l’outil Main modifient la vue, pas la résolution.
 
+## Correction automatique des couleurs
+
+Ouvrez la correction des couleurs et choisissez **Correction colorimétrique automatique professionnelle**. Auto affiche les valeurs proposées et peut conserver l’exposition pour respecter une ambiance volontairement claire ou sombre. Comparez les aperçus avant et après, puis ajustez les valeurs avant de les appliquer.
+
 ## Export
 
 Export ou Ctrl/Command+S ouvre l’export PNG, JPEG ou WebP. Réglez dimensions ou préréglage, proportions, qualité et fond. JPEG ne conserve pas la transparence. Enregistrez le projet séparément pour poursuivre l’édition.

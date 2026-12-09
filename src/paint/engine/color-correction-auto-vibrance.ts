@@ -4,8 +4,10 @@ import type { CorrectionValues } from './color-correction-schema.js';
 import { linearToSrgb8, srgbToLinear } from './color-correction-space.js';
 import { correctLinearRgb } from './color-correction-tone.js';
 
-function clipsHighlight(source: number, linear: number) {
-  return source < 255 && linear > srgbToLinear[254] && linearToSrgb8(linear) === 255;
+function newBoundary(source: number, linear: number) {
+  if (source > 0 && linear < srgbToLinear[1] && linearToSrgb8(linear) === 0) return 0;
+  if (source < 255 && linear > srgbToLinear[254] && linearToSrgb8(linear) === 255) return 255;
+  return undefined;
 }
 
 export function autoVibrance(
@@ -23,17 +25,16 @@ export function autoVibrance(
   const safe = visitCorrectionSample(source, mask, (offset) => {
     read(rgb, offset);
     correctLinearRgb(rgb, candidate);
-    if (
-      !clipsHighlight(source[offset], rgb[0]) &&
-      !clipsHighlight(source[offset + 1], rgb[1]) &&
-      !clipsHighlight(source[offset + 2], rgb[2])
-    )
-      return;
-    read(baseline, offset);
-    correctLinearRgb(baseline, values);
+    let measuredBaseline = false;
     for (let channel = 0; channel < 3; channel++) {
-      if (clipsHighlight(source[offset + channel], rgb[channel]) && linearToSrgb8(baseline[channel]) < 255)
-        return false;
+      const boundary = newBoundary(source[offset + channel], rgb[channel]);
+      if (boundary === undefined) continue;
+      if (!measuredBaseline) {
+        read(baseline, offset);
+        correctLinearRgb(baseline, values);
+        measuredBaseline = true;
+      }
+      if (linearToSrgb8(baseline[channel]) !== boundary) return false;
     }
   });
   return safe ? vibrance : 0;

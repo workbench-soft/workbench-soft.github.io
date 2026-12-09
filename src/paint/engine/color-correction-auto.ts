@@ -29,11 +29,22 @@ export function proposeAutoCorrection(
   const reasons: AutoReason[] = [];
   if (metrics.count < 64 || metrics.high - metrics.low < 0.055) reasons.push('insufficient-data');
   else {
-    const preserveLowKey = metrics.median < 0.085 && metrics.high < 0.3;
-    if (preserveLowKey) reasons.push('preserve-low-key');
+    const lowKey = metrics.median < 0.085 && metrics.high < 0.3;
+    const recoverableLowKey =
+      lowKey &&
+      metrics.high - metrics.median >= 0.18 &&
+      metrics.nearWhite >= 0.45 &&
+      Math.max(metrics.peak99, metrics.peakUnclipped) <= 0.8;
+    if (lowKey && !recoverableLowKey) reasons.push('preserve-low-key');
     else {
-      if (!locked.has('exposure')) {
-        const desired = clamp(0.3 * Math.log2(0.22 / Math.max(0.03, metrics.median)), ...autoLimits.exposure);
+      const preserveHighKey = metrics.low >= 0.3 && metrics.median - metrics.low <= 0.12 && metrics.nearWhite <= 0.975;
+      if (!locked.has('exposure') && !preserveHighKey) {
+        const [min, max] = autoLimits.exposure;
+        const desired = clamp(
+          0.3 * Math.log2(0.22 / Math.max(0.03, metrics.median)),
+          min,
+          recoverableLowKey ? 0.3 : max,
+        );
         const exposure = Math.round(desired * 10) / 10;
         // Round the gain down to the displayed EV step and leave room for other tonal/color controls.
         const peak = Math.max(0.001, metrics.peak99, metrics.peakUnclipped);
@@ -42,9 +53,11 @@ export function proposeAutoCorrection(
         if (exposure > headroom) reasons.push('highlight-headroom');
         if (Math.abs(proposed.values.exposure) >= 0.1) reasons.push('exposure');
       }
-      // Backlit scenes can need shadow recovery even when bright detail blocks all global gain.
-      const backlit = proposed.values.exposure === 0 && reasons.includes('highlight-headroom') && metrics.high >= 0.3;
-      if (!locked.has('shadows') && metrics.low < 0.055 && (metrics.median > 0.1 || backlit)) {
+      const exposureLimited = proposed.values.exposure === 0 && reasons.includes('highlight-headroom');
+      const backlit = exposureLimited && metrics.high - metrics.median >= 0.35;
+      const dimMidtones = !exposureLimited && metrics.median > 0.1 && metrics.median < 0.2;
+      // A zero shadow percentile signals an existing black point worth preserving.
+      if (!locked.has('shadows') && metrics.low > 0 && metrics.low < 0.055 && (dimMidtones || backlit)) {
         proposed.values.shadows = Math.round(clamp((0.055 - metrics.low) * 210, ...autoLimits.shadows));
         if (proposed.values.shadows) reasons.push('shadow-detail');
       }

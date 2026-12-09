@@ -112,3 +112,18 @@ available. Keep the check bounded by the existing sample count.
   The service MUST retain a single revision for the correction. Both contexts
   MUST converge on the editable adjustment and rendered pixels after recovery,
   Undo and Redo.
+
+## 2026-12-09: Preserve photographic tonal intent (W07)
+
+- Auto MUST retain a deliberate high-key look when the whole tonal range is
+  lifted and diffuse highlights have usable headroom. It MUST still recover
+  tones in a strongly backlit foreground and protect highlight detail.
+- A dark scene MUST receive at most +0.3 EV from the low-key recovery path.
+  The path MUST require spread in upper tones and clear highlight headroom.
+- Auto MUST avoid lifting the black floor in a scene whose shadow percentile
+  is already at zero. With no global exposure headroom it MUST reserve shadow
+  recovery for scenes with meaningful separation between subject and highlights.
+- Automatic vibrance MUST avoid introducing either black or white clipping in
+  the admitted sample. Manual controls and locks MUST keep their prior behavior.
+- A real-image review MUST retain source attribution, image pairs, renderer
+  equivalence and pixel metrics. See [W07 review](../docs/paint-auto-photographic-review.md).
