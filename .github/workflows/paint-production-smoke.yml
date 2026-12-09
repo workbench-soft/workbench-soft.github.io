@@ -1,9 +1,7 @@
 name: Paint production smoke
+# Live runs come once a day from kinetic-production-sweep.yml, or by hand.
+# A pull request checks the candidate build locally.
 on:
-  workflow_run:
-    workflows: [Pages]
-    types: [completed]
-    branches: [main]
   pull_request:
     paths:
       - '.github/workflows/paint-production-smoke.yml'

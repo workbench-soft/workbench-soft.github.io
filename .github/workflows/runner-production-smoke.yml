@@ -9,8 +9,7 @@ on:
     paths:
       - 'scripts/runner-production-smoke*.mjs'
       - '.github/workflows/runner-production-smoke.yml'
-  schedule:
-    - cron: '13 */6 * * *'
+  # Live runs come once a day from kinetic-production-sweep.yml, or by hand.
   workflow_dispatch:
 permissions:
   contents: read
@@ -30,7 +29,7 @@ jobs:
           done
   live:
     needs: unit
-    if: github.event_name != 'pull_request'
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

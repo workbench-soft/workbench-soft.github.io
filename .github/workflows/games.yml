@@ -126,11 +126,14 @@ jobs:
           KINETIC_COMMUNITY_MODERATOR_PROFILE_ID: ${{ secrets.KINETIC_COMMUNITY_MODERATOR_PROFILE_ID }}
           GITHUB_TOKEN: ${{ github.token }}
         run: mise x -- node scripts/kinetic-profile-deploy.ts
-      - name: Verify deployed Kinetic HTTP and room transport
+      # HTTP only: rooms write Durable Object rows, so room transport runs once a day
+      # in kinetic-production-sweep.yml.
+      - name: Verify deployed Kinetic HTTP
         working-directory: apps/games
         env:
           KINETIC_TEST_ORIGIN: https://games.workbench-soft.com
           KINETIC_EXPECTED_COMMIT: ${{ github.sha }}
+          KINETIC_SMOKE_ROOMS: '0'
         run: mise x -- node scripts/kinetic-production-smoke.ts
       # Off: the games have their own host, and the apex of workbench-soft.com stays on GitHub Pages.
       - name: Install the edge
