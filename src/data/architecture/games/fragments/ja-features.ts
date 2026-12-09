@@ -26,6 +26,8 @@ const features: Arch['features'] = {
   'Kinetic friction clutches':
     '物理エンジンはクラッチ軸における各ベルトの伝達トルクを制限します。過負荷で滑りを許し、切り離すと結合を解除します。',
   'Kinetic mechanical parts': '通路の開口部には Planck の衝突形状を使い、ジョイントでバンパーの可動範囲を制限します。',
+  'Kinetic saved part groups':
+    '設計図には部品と接続に加えて、グループの構成も保存されます。グループの変更は共有ルームの履歴に残ります。',
 };
 
 export default features;

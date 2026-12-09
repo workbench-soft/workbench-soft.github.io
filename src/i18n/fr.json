@@ -955,6 +955,10 @@
             [
               "Pièces mécaniques de Kinetic",
               "Construisez avec des anneaux creux, des guides profilés, des plateformes à sens unique et des butoirs à ressort. Chaque nouvelle pièce a sa mission d’entraînement."
+            ],
+            [
+              "Groupes enregistrés dans Kinetic",
+              "Faites un clic droit sur les pièces sélectionnées pour les grouper ou les dégrouper. Déplacez le groupe ou modifiez une pièce à la fois. Les groupes sont enregistrés avec l’atelier."
             ]
           ]
         }

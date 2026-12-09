@@ -28,6 +28,8 @@ const features: Arch['features'] = {
     'The physics engine caps the transmitted torque per belt at the clutch shaft; overload permits slip and disengagement removes the coupling.',
   'Kinetic mechanical parts':
     'Planck fixtures define the passage openings, and native joints keep spring bumper travel bounded.',
+  'Kinetic saved part groups':
+    'Blueprints store group membership alongside parts and connections. Group edits use the same saved revisions and Undo and Redo as other shared edits.',
 };
 
 export default features;

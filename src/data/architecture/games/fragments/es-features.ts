@@ -28,6 +28,8 @@ const features: Arch['features'] = {
     'El motor físico limita el par transmitido por cada correa en el eje del embrague; la sobrecarga permite el deslizamiento y el desacoplamiento elimina la unión.',
   'Kinetic mechanical parts':
     'Las formas de colisión de Planck definen las aberturas y las juntas limitan el recorrido de los topes.',
+  'Kinetic saved part groups':
+    'El plano guarda los grupos junto a las piezas y conexiones. Los cambios se registran en el historial de la sala compartida.',
 };
 
 export default features;

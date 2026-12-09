@@ -16,6 +16,7 @@ describe('Compact inspector groups', () => {
     expect(primaryOrder).toEqual([
       'place-panel',
       'selection-panel',
+      'saved-groups-panel',
       'move-panel',
       'edit-panel',
       'selection-details-panel',

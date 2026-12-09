@@ -9,7 +9,6 @@ import {
   type PartGroup,
   type PartGroupEdit,
 } from './machine-part-group-types.ts';
-
 export * from './machine-part-group-types.ts';
 export const isPartGroupEditType = (type: unknown) => type === SAVE_PART_GROUP || type === REMOVE_PART_GROUP;
 

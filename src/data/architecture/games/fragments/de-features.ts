@@ -28,6 +28,8 @@ const features: Arch['features'] = {
     'Die Physik begrenzt das übertragene Drehmoment pro Riemen an der Kupplungswelle. Überlast erlaubt Schlupf, Auskuppeln entfernt die Kopplung.',
   'Kinetic mechanical parts':
     'Planck-Kollisionsformen definieren die Öffnungen. Gelenke begrenzen den Federweg der Puffer.',
+  'Kinetic saved part groups':
+    'Der Bauplan speichert die Gruppenzugehörigkeit zusammen mit Bauteilen und Verbindungen. Gruppenänderungen nutzen den gemeinsamen Versionsverlauf.',
 };
 
 export default features;
