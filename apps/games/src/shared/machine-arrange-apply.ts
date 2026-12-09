@@ -22,7 +22,7 @@ export function planArrangement(
   if (next.every((part, i) => samePose(part, value.bases[i])))
     return { reason: 'The selection already matches this arrangement.' };
   const moved = new Map(next.map((part) => [part.id, copyPart(part)]));
-  return { design: { parts: design.parts.map((part) => moved.get(part.id) ?? part), links: design.links } };
+  return { design: { ...design, parts: design.parts.map((part) => moved.get(part.id) ?? part) } };
 }
 
 export function applyArrangement(design: Blueprint, level: number, value: unknown): boolean {

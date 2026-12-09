@@ -15,6 +15,7 @@ import { updateTransport } from './transport-ui.ts';
 import { updateConnectionControls } from './connection-ui.ts';
 import { updateLinkPicker } from './link-picker.ts';
 import { updateArrangement } from './arrange-ui.ts';
+import { updateSavedGroups } from './saved-groups-ui.ts';
 import { updateTutorial } from './tutorial-bridge.ts';
 
 export function showSaveStatus(s: EditorState, status: Status) {
@@ -25,6 +26,7 @@ export function showSaveStatus(s: EditorState, status: Status) {
   rememberSaveStatus(s, status);
   updateHistory(s);
   updateSelectionActions(s);
+  updateSavedGroups(s);
   updatePartActions(s);
   updatePreciseEdit(s);
   refreshInventory(s);

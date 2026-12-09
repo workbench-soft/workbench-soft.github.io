@@ -6,6 +6,7 @@
 @import './kinetic/inspector.css';
 @import './kinetic/selection.css';
 @import './kinetic/group-selection.css';
+@import './kinetic/saved-groups.css';
 @import './kinetic/tablet.css';
 @import './kinetic/mobile.css';
 @import './kinetic/missions.css';

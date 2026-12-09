@@ -1,3 +1,4 @@
+import { groupSignature } from '../src/shared/machine-part-groups.ts';
 import { isCommandId } from '../src/shared/machine-edit-envelope.ts';
 import { isHistoryEdit, type HistoryEdit } from '../src/shared/machine-history-command.ts';
 import type { Command } from '../src/shared/machine-commands.ts';
@@ -12,7 +13,8 @@ import { decodeHistory, type HistoryRecord, type HistoryOperation } from './mach
 import { boundHistory } from './machine-history-limits.ts';
 
 export async function historyHash(record: RoomRecord): Promise<string> {
-  const design = [record.design.parts.map(partSignature), record.design.links.map(linkSignature)];
+  const design: unknown[] = [record.design.parts.map(partSignature), record.design.links.map(linkSignature)];
+  if (record.design.groups?.length) design.push(record.design.groups.map(groupSignature));
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(JSON.stringify(design)));
   return Array.from(new Uint8Array(digest), (n) => n.toString(16).padStart(2, '0')).join('');
 }

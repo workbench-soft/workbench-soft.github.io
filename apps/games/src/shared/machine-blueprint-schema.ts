@@ -1,3 +1,4 @@
+import { copyPartGroup, groupFields, validPartGroups } from './machine-part-groups.ts';
 import { copyLink, validNamedPort } from './machine-wire-roles.ts';
 import { copyPart } from './machine-part-settings.ts';
 import { isPart, LIMIT, WORLD, type Blueprint, type Link } from './machine.ts';
@@ -54,7 +55,7 @@ export function isBlueprint(value: unknown): value is Blueprint {
     if (!isLink(link, ids) || linkIds.has(link.id)) return false;
     linkIds.add(link.id);
   }
-  return true;
+  return validPartGroups(value.groups, ids);
 }
 
 function snapshot(design: Blueprint): BlueprintRecord {
@@ -63,6 +64,7 @@ function snapshot(design: Blueprint): BlueprintRecord {
     design: {
       parts: design.parts.map(copyPart),
       links: design.links.map(copyLink),
+      ...groupFields(design.groups?.map(copyPartGroup)),
     },
   };
 }

@@ -1,3 +1,4 @@
+import { groupFields, remapWholeGroups } from './machine-part-groups.ts';
 import { WORLD, type Blueprint } from './machine.ts';
 import { decodeFragment, type ClipboardFragment } from './machine-fragment-format.ts';
 import { isFragmentBlueprint, isFragmentId } from './machine-fragment-canonical.ts';
@@ -31,7 +32,7 @@ export function remapFragment(
       from: ids.get(link.from)!,
       to: ids.get(link.to)!,
     }));
-    const design = { parts, links };
+    const design = { parts, links, ...groupFields(remapWholeGroups(fragment.design.groups, ids)) };
     return isFragmentBlueprint(design) ? design : undefined;
   } catch {
     return;

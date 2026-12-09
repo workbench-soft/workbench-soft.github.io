@@ -1,3 +1,4 @@
+import type { PartGroup } from './machine-part-groups.ts';
 import { validPartSettings } from './machine-part-settings.ts';
 import { PARTS } from './machine-catalog.ts';
 import { rememberRolePlacements } from './machine-role-placement.ts';
@@ -34,7 +35,7 @@ export type Link = {
   targetPort?: 'set' | 'reset';
   type?: 'wire' | 'gear' | 'belt' | 'rope' | 'hoistLeft' | 'hoistRight' | 'rack' | 'weld' | 'hose';
 };
-export type Blueprint = { parts: Part[]; links: Link[] };
+export type Blueprint = { parts: Part[]; links: Link[]; groups?: PartGroup[] };
 export const LIMIT = 240;
 export const WORLD = 8192;
 export const MAX_PART_ANGLE = 10000;

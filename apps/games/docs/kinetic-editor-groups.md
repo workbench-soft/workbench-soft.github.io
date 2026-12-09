@@ -34,13 +34,31 @@ The Inspector provides an equivalent native interface:
   an editable group. Its checklist row is disabled and labelled as locked.
 
 Checkboxes keep their DOM identity and focus across peer snapshots. The checklist
-uses the existing Inspector scroll area, including compact bottom sheets. Selection
-is local and transient; it does not change a blueprint, send a design edit, or
-change another player's selection.
+uses the existing Inspector scroll area, including compact bottom sheets. Selection is local and transient. Use **Group selection** to save
+membership with the blueprint.
 
 Long workbench notices remain visible in their reserved band. Tab can focus the
 notice, with an inset focus outline, and the native scrolling keys reveal any
 overflow without changing the selection or submitting an edit.
+
+## Saving a group
+
+Shift-click or box-select editable parts. Right-click one of them and choose
+**Group selection**. From the focused canvas, Shift+F10 opens the same menu.
+In **Build & edit**, you can enter a name before grouping. Right-drag still pans
+or orbits.
+
+Click a grouped part or choose its group in **Saved groups** to move, rotate or
+duplicate the assembly together. Choose **Edit one member** in that panel, use
+the part picker, or Alt-click on the canvas to transform a part on its own.
+Choose **Ungroup** in the context menu or Inspector to keep the parts and remove
+the grouping.
+
+Groups save with shared blueprints and local projects, including backups.
+Undo and Redo in a shared room apply to grouping and ungrouping. Parts can
+belong to one group at a time. Delete a member and the remaining parts keep
+their group as long as two remain. A complete group stays grouped when duplicated
+or pasted.
 
 ## Moving a group
 

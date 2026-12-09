@@ -1,3 +1,4 @@
+import { groupFields } from './machine-part-groups.ts';
 import { isBlueprint } from './machine-blueprint-schema.ts';
 import type { Blueprint } from './machine.ts';
 import { canAddPart } from './machine-inventory.ts';
@@ -5,7 +6,7 @@ import { locked } from './machine-levels.ts';
 import { hasMechanicalSettings } from './machine-part-settings.ts';
 import { restoreHistoryLink } from './machine-history-link.ts';
 import { patchEntities, patchMatches, restoring } from './machine-history-entities.ts';
-import { sameHistoryPart, sameHistoryLink, type HistoryPatch } from './machine-history-patch.ts';
+import { sameHistoryGroup, sameHistoryPart, sameHistoryLink, type HistoryPatch } from './machine-history-patch.ts';
 
 export type HistoryResult = { design: Blueprint; reason?: never } | { design?: never; reason: 'changed' | 'limits' };
 
@@ -45,6 +46,12 @@ export function applyHistoryPatch(design: Blueprint, level: number, patch: Histo
       return { reason: 'limits' };
     links.push(value);
   }
-  const next = { parts, links: patchEntities(design.links, patch.links, undo) };
+  const groups = design.groups ?? [];
+  if (patch.groups && !patchMatches(groups, patch.groups, undo, sameHistoryGroup)) return { reason: 'changed' };
+  const next = {
+    parts,
+    links: patchEntities(design.links, patch.links, undo),
+    ...groupFields(patch.groups ? patchEntities(groups, patch.groups, undo) : groups),
+  };
   return isBlueprint(next) ? { design: structuredClone(next) } : { reason: 'limits' };
 }

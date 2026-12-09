@@ -1,3 +1,4 @@
+import { groupFields, remapWholeGroups } from './machine-part-groups.ts';
 import { isPart, LIMIT, type Blueprint, type Part } from './machine.ts';
 import { copyPart, hasMechanicalSettings } from './machine-part-settings.ts';
 import { copyLink } from './machine-wire-roles.ts';
@@ -44,7 +45,8 @@ export function copyGroup(
     linkIds.add(id);
     copied.links.push(copyLink({ ...link, id, from: mapping.get(link.from)!, to: mapping.get(link.to)! }));
   }
-  const next = { parts, links: [...design.links, ...copied.links] };
+  const groups = [...(design.groups ?? []), ...remapWholeGroups(design.groups, mapping)];
+  const next = { parts, links: [...design.links, ...copied.links], ...groupFields(groups) };
   if (!isBlueprint(next)) return { reason: 'The copied construction contains invalid parts or connections.' };
   const reason = physicsBudgetIssue(next) ?? groupLinkIssue(next, copied, level);
   return reason ? { reason } : { design: next };

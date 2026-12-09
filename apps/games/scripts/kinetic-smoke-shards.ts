@@ -13,6 +13,7 @@ import { traceReplaySmoke } from './kinetic-trace-smoke.ts';
 import { placementPreviewSmoke } from './kinetic-placement-preview-smoke.ts';
 import { arrangeSmoke } from './kinetic-arrange-smoke.ts';
 import { withSmokePages } from './kinetic-smoke-pages.ts';
+import { savedGroupsSmoke } from './kinetic-saved-groups-smoke.ts';
 import { collaborationShard } from './kinetic-smoke-collaboration.ts';
 
 type Shard = (browser: Browser, origin: string) => Promise<void>;
@@ -41,5 +42,6 @@ export const smokeShards: Record<string, Shard> = {
       await arrangeSmoke(a);
       await mechanicalCatalogueSmoke(a);
     });
+    await savedGroupsSmoke(browser, origin);
   },
 };

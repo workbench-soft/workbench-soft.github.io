@@ -35,7 +35,7 @@ export function groupActionUnavailable(s: GroupActionState, status?: SaveStatus)
 }
 
 function previewIds(s: GroupActionState): () => string {
-  const used = new Set([...s.design.parts, ...s.design.links].map(({ id }) => id));
+  const used = new Set([...s.design.parts, ...s.design.links, ...(s.design.groups ?? [])].map(({ id }) => id));
   let index = 0;
   return () => {
     let id: string;

@@ -1,0 +1,40 @@
+.saved-groups:has(button, select) {
+  display: grid;
+  gap: 6px;
+  padding-block: 8px;
+}
+.saved-groups form {
+  display: grid;
+  gap: 6px;
+}
+.saved-groups button {
+  min-block-size: 44px;
+  white-space: normal;
+}
+.saved-groups p {
+  color: #b8c9d9;
+  margin: 0;
+  line-height: 1.5;
+}
+#group-context-menu {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 5px;
+  max-inline-size: calc(100vw - 16px);
+  background: #1a2632;
+  color: #eef5fc;
+  border: 1px solid #70879c;
+  border-radius: 10px;
+  box-shadow: 0 8px 28px #0008;
+}
+#group-context-menu button {
+  min-block-size: 44px;
+  min-inline-size: 8rem;
+  max-inline-size: 100%;
+  white-space: normal;
+}
+#group-context-menu button[aria-disabled='true'] {
+  color: #b8c9d9;
+  cursor: default;
+}

@@ -24,6 +24,8 @@ import { updateProgressBackups } from './progress-backup-ui.ts';
 import { updateRejectedEdits } from './rejected-edits-ui.ts';
 import { cancelPointers } from './pointer-edit.ts';
 import { selectOnly } from './selection-state.ts';
+import { selectGroupMember } from './saved-group-selection.ts';
+import { updateSavedGroups } from './saved-groups-ui.ts';
 import { updateHistory } from './history-ui.ts';
 import { updateSelectionActions } from './selection-actions-ui.ts';
 import { armPlacement } from './placement-draft.ts';
@@ -37,11 +39,12 @@ export function inspector(s: EditorState) {
   updateSelection(
     s,
     (id) => {
-      selectOnly(s, id);
+      selectGroupMember(s, id);
       inspector(s);
     },
     () => inspector(s),
   );
+  updateSavedGroups(s);
   updateSelectionActions(s);
   updateArrangement(s);
   updatePartActions(s);

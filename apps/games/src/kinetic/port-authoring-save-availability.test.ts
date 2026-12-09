@@ -12,7 +12,7 @@ vi.mock('preact', async (original) => ({
   ...(await original<typeof import('preact')>()),
   render: vi.fn<typeof render>(),
 }));
-vi.mock('./dom.ts', () => ({ el: () => ({}) }));
+vi.mock('./dom.ts', () => ({ el: (id: string) => (id === 'saved-groups-panel' ? null : {}) }));
 vi.mock('./transport-ui.ts', () => ({ updateTransport: vi.fn<() => void>() }));
 vi.mock('./selection-actions-ui.ts', () => ({ updateSelectionActions: vi.fn<() => void>() }));
 vi.mock('./part-actions-ui.ts', () => ({ updatePartActions: vi.fn<() => void>() }));

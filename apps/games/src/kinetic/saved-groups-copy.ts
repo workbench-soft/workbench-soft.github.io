@@ -1,0 +1,100 @@
+import { libraryEntryCopy } from './library-entry-copy.ts';
+
+const labels = {
+  en: [
+    'Saved groups',
+    'Choose a group',
+    'Group',
+    'Group name (optional)',
+    'Group selection',
+    'Ungroup',
+    'Edit one member',
+    'Grouping is available when the workshop is ready to edit.',
+  ],
+  ru: [
+    'Сохранённые группы',
+    'Выберите группу',
+    'Группа',
+    'Название группы (необязательно)',
+    'Сгруппировать',
+    'Разгруппировать',
+    'Редактировать деталь группы',
+    'Группы можно менять, когда мастерская готова к редактированию.',
+  ],
+  de: [
+    'Gespeicherte Gruppen',
+    'Gruppe wählen',
+    'Gruppe',
+    'Gruppenname (optional)',
+    'Auswahl gruppieren',
+    'Gruppierung aufheben',
+    'Ein Bauteil bearbeiten',
+    'Gruppen lassen sich ändern, sobald die Werkstatt zum Bearbeiten bereit ist.',
+  ],
+  fr: [
+    'Groupes enregistrés',
+    'Choisir un groupe',
+    'Groupe',
+    'Nom du groupe (facultatif)',
+    'Grouper la sélection',
+    'Dégrouper',
+    'Modifier une pièce du groupe',
+    'Les groupes sont modifiables lorsque l’atelier est prêt.',
+  ],
+  es: [
+    'Grupos guardados',
+    'Elige un grupo',
+    'Grupo',
+    'Nombre del grupo (opcional)',
+    'Agrupar selección',
+    'Desagrupar',
+    'Editar una pieza del grupo',
+    'Puedes cambiar los grupos cuando el taller esté listo para editar.',
+  ],
+  zh: [
+    '已保存的组',
+    '选择一个组',
+    '组',
+    '组名（可选）',
+    '将所选零件编组',
+    '取消编组',
+    '编辑组内零件',
+    '工作区可编辑时即可更改组。',
+  ],
+  ja: [
+    '保存済みグループ',
+    'グループを選択',
+    'グループ',
+    'グループ名（任意）',
+    '選択項目をグループ化',
+    'グループ解除',
+    'グループ内の部品を編集',
+    '作業台が編集可能になると、グループを変更できます。',
+  ],
+  ko: [
+    '저장된 그룹',
+    '그룹 선택',
+    '그룹',
+    '그룹 이름(선택 사항)',
+    '선택 항목 그룹화',
+    '그룹 해제',
+    '그룹의 부품 하나 편집',
+    '작업대를 편집할 수 있을 때 그룹을 변경할 수 있습니다.',
+  ],
+  nb: [
+    'Lagrede grupper',
+    'Velg en gruppe',
+    'Gruppe',
+    'Gruppenavn (valgfritt)',
+    'Grupper utvalget',
+    'Løs opp gruppen',
+    'Rediger én del i gruppen',
+    'Grupper kan endres når verkstedet er klart for redigering.',
+  ],
+} as const;
+
+export function savedGroupsCopy() {
+  const { lang } = libraryEntryCopy();
+  const [label, choose, group, name, create, remove, editMember, unavailable] = labels[lang];
+  return { lang, label, choose, group, name, create, remove, editMember, unavailable };
+}

@@ -1,3 +1,4 @@
+import { PART_GROUPS_CAPABILITY } from './machine-part-groups.ts';
 import { isPart, LIMIT, WORLD, type Blueprint, type Part } from './machine.ts';
 import { locked } from './machine-levels.ts';
 import { samePose } from './machine-edit-base.ts';
@@ -14,6 +15,7 @@ export const EDIT_CAPABILITIES: readonly string[] = Object.freeze([
   FRAGMENT_CAPABILITY,
   GROUP_ACTIONS_CAPABILITY,
   ARRANGE_CAPABILITY,
+  PART_GROUPS_CAPABILITY,
 ]);
 export type TranslateParts = { t: typeof TRANSLATE_PARTS; bases: Part[]; dx: number; dy: number };
 

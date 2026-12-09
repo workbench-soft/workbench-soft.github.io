@@ -1,3 +1,4 @@
+import { removeGroupMembers, setPartGroups } from './machine-part-groups.ts';
 import type { Blueprint } from './machine.ts';
 import { locked } from './machine-levels.ts';
 import { samePose } from './machine-edit-base.ts';
@@ -21,12 +22,13 @@ export function planGroupAction(
   }
   if (value.t !== DELETE_PARTS) return copyGroup(design, level, value, makeId);
   const removed = new Set(value.bases.map((part) => part.id));
-  return {
-    design: {
-      parts: design.parts.filter((part) => !removed.has(part.id)),
-      links: design.links.filter((link) => !removed.has(link.from) && !removed.has(link.to)),
-    },
+  const next = {
+    ...design,
+    parts: design.parts.filter((part) => !removed.has(part.id)),
+    links: design.links.filter((link) => !removed.has(link.from) && !removed.has(link.to)),
   };
+  removeGroupMembers(next, removed);
+  return { design: next };
 }
 
 // Apply only the complete plan; rejected actions leave arrays and values untouched.
@@ -35,5 +37,6 @@ export function applyGroupAction(design: Blueprint, level: number, value: unknow
   if (!plan.design) return false;
   design.parts = plan.design.parts;
   design.links = plan.design.links;
+  setPartGroups(design, plan.design.groups);
   return true;
 }

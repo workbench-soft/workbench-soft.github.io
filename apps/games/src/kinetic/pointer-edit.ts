@@ -12,14 +12,8 @@ import { beginGroupDrag, finishGroupDrag } from './group-drag.ts';
 import { beginMarquee, finishMarquee } from './selection-marquee.ts';
 import { beginRotationDrag } from './rotation-drag.ts';
 import { finishRotationDrag } from './rotation-finish.ts';
-import {
-  isSelected,
-  replaceSelection,
-  selectOnly,
-  selectionCount,
-  selectionIds,
-  toggleSelection,
-} from './selection-state.ts';
+import { selectOnly, selectionCount, toggleSelection } from './selection-state.ts';
+import { selectCanvasPart } from './saved-group-selection.ts';
 
 export function finish(s: EditorState, commit: boolean, reason = 'Move cancelled.') {
   const marquee = finishMarquee(s, commit);
@@ -69,8 +63,7 @@ export function editAtPointer(s: EditorState, e: PointerEvent) {
       inspector(s);
       return;
     }
-    if (!isSelected(s, item.id) || locked(item.id)) selectOnly(s, item.id);
-    else replaceSelection(s, selectionIds(s), item.id);
+    selectCanvasPart(s, item.id, e.altKey);
     if (selectionCount(s) > 1) {
       if (editable && !beginGroupDrag(s, item.id, point))
         updateFeedback('notice', 'Group movement is unavailable. Reset the simulation or reconnect to edit.');

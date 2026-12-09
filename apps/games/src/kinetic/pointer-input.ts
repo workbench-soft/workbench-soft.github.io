@@ -8,6 +8,8 @@ import { updatePlacement } from './placement-ui.ts';
 import { canEditScene } from './scene-edit-guard.ts';
 import { placementContext } from './placement-context.ts';
 import { place } from './placement-action.ts';
+import { openKeyboardGroupMenu, openPointerGroupMenu } from './group-context-menu.ts';
+import { rightClickGesture } from './right-click-gesture.ts';
 
 function releasePlacement(s: EditorState, e: PointerEvent, context: string) {
   const bounds = s.board.getBoundingClientRect();
@@ -18,19 +20,23 @@ function releasePlacement(s: EditorState, e: PointerEvent, context: string) {
 }
 
 export function bindPointers(s: EditorState) {
+  const right = rightClickGesture();
   let pendingPlacement: string | undefined;
   const endPointer = (e: PointerEvent, commit: boolean) => {
+    const rightClick = right.finish(e);
     const consumed = endTouch(s, e, commit);
     if (e.pointerId !== s.activePointer) return;
     s.activePointer = null;
     if (commit && pendingPlacement !== undefined) releasePlacement(s, e, pendingPlacement);
     pendingPlacement = undefined;
     finish(s, commit && !consumed);
+    if (commit && rightClick) openPointerGroupMenu(s, e);
   };
   s.board.addEventListener('pointerdown', (e) => {
     if (e.pointerType !== 'touch' && s.touch.points.size) return;
     if (beginTouch(s, e) || s.activePointer !== null) return;
     pendingPlacement = undefined;
+    right.begin(e);
     s.activePointer = e.pointerId;
     s.velocity = { x: 0, y: 0 };
     s.board.focus({ preventScroll: true });
@@ -51,6 +57,7 @@ export function bindPointers(s: EditorState) {
   s.board.addEventListener('contextmenu', (e) => e.preventDefault());
   s.board.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') cancelPointers(s);
+    else openKeyboardGroupMenu(s, e);
   });
   window.addEventListener('blur', () => cancelPointers(s, 'Move cancelled because the workshop lost focus.'));
   s.board.addEventListener(
@@ -69,6 +76,6 @@ export function bindPointers(s: EditorState) {
     if (s.placement) updatePlacement(s);
     s.invalidate();
   });
-  bindPointerMove(s);
+  bindPointerMove(s, right.track);
   bindLibraryDrop(s);
 }
