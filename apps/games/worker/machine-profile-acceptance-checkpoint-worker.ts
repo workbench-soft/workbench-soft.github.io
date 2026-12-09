@@ -11,7 +11,6 @@ export { default, RoomObject, MachineProfile } from './index.ts';
 function measureStorage(storage: RoomStorage) {
   const metrics = { batches: 0, keys: 0, jsonBytes: 0, putMs: 0 };
   const measured: RoomStorage = {
-    ...storage,
     get: (keys) => storage.get(keys),
     async put(entries) {
       metrics.batches++;

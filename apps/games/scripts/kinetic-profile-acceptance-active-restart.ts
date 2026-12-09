@@ -6,7 +6,7 @@ import {
   assertSameCheckpoint,
   connectRestartPeers,
   createRestartMembers,
-  measureFrameWindow,
+  startFrameWindow,
   waitForCrash,
   waitForFrame,
   type Position,
@@ -28,7 +28,7 @@ async function prepare(file: string, count: number) {
         waitForCreditPeer(peer, (state) => state.level === -1 && state.rev > initial.rev, 'sandbox saved'),
       ),
     );
-    const started = performance.now();
+    const frameCost = startFrameWindow(peers);
     owner.send({ t: 'play' });
     const snapshot = await waitForCreditPeer(owner, (state) => state.running, 'live run started');
     const runId = snapshot.runControl.runId;
@@ -36,7 +36,7 @@ async function prepare(file: string, count: number) {
     const samples = await Promise.all(peers.map((peer) => waitForFrame(peer, runId, (f) => f.elapsedMs >= 5200)));
     const frame = samples.reduce((a, b) => (a.tick >= b.tick ? a : b));
     assert.ok(peers.every((peer) => peer.read().count === count && !peer.read().failure));
-    console.info('KINETIC_ACTIVE_CRASH_FRAME_COST', JSON.stringify({ count, ...measureFrameWindow(peers, started) }));
+    console.info('KINETIC_ACTIVE_CRASH_FRAME_COST', JSON.stringify({ count, ...frameCost() }));
     await writeFile(file + '.tmp', JSON.stringify({ members, snapshot, frame }), { mode: 0o600, flag: 'wx' });
     await rename(file + '.tmp', file);
     await waitForCrash(peers);
