@@ -1,5 +1,6 @@
 import { pivotDescription } from './pivot-description.ts';
 import { PARTS, type Link, type Part } from '../shared/machine.ts';
+import type { PartSpec } from '../shared/machine-materials.ts';
 import { winchMovement } from './winch-inspector.ts';
 import { mechanismContract } from '../shared/machine-catalog-contract.ts';
 import { fieldProfile } from '../shared/machine-field-force.ts';
@@ -25,7 +26,7 @@ export function selectionOptions(parts: Part[]): SelectionOption[] {
 
 function movement(part: Part, links: readonly Link[]): string {
   const { kind } = part;
-  const p = PARTS[kind];
+  const p: PartSpec = PARTS[kind];
   const pneumatic = pneumaticDescription(part);
   if (pneumatic) return pneumatic;
   const field = fieldProfile(kind);
