@@ -3,7 +3,10 @@ import { isSelected } from './selection-state.ts';
 import type { EditorState } from './state.ts';
 import { sceneBounds, type Bounds } from './viewport-fit.ts';
 
-type Scene = Pick<EditorState, 'current' | 'design' | 'phase' | 'selected' | 'selectedIds' | 'level' | 'orbit' | 'yaw' | 'pitch'>;
+type Scene = Pick<
+  EditorState,
+  'current' | 'design' | 'phase' | 'selected' | 'selectedIds' | 'level' | 'orbit' | 'yaw' | 'pitch'
+>;
 type View = Pick<EditorState, 'width' | 'height' | 'scale' | 'ox' | 'oy'>;
 
 export function workbenchBounds(s: Scene, selection = false, includeEmptyContext = true) {
