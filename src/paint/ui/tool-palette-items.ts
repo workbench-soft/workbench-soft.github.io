@@ -25,7 +25,10 @@ import { toolShortcuts } from '../../../public/paint/modules/tool-presentation.j
 const SmartSelect = createLucideIcon('SmartSelect', [
   [
     'path',
-    { d: 'M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3', key: 'frame' },
+    {
+      d: 'M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3',
+      key: 'frame',
+    },
   ],
   ['path', { d: 'm12 7 1.5 3.5L17 12l-3.5 1.5L12 17l-1.5-3.5L7 12l3.5-1.5L12 7Z', key: 'sparkle' }],
 ]);
