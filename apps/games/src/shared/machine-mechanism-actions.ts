@@ -5,7 +5,9 @@ export const MECHANISM_ACTION_VERSION = 1;
 export const ROTATION_STEP = Math.PI / 12;
 
 export function defaultOrientation(kind: Kind): number {
-  return kind === 'ramp' ? 0.3 : 0;
+  if (kind === 'ramp') return 0.3;
+  if (kind === 'cyclingLift' || kind === 'camFollower') return -Math.PI / 2;
+  return 0;
 }
 
 // Capabilities are not permissions. The editor/server still enforce

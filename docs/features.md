@@ -227,7 +227,9 @@ Braking surfaces and spring bumpers change how cargo slows or rebounds.
 Add swing doors, pendulums and counterweighted levers to redirect loads.
 Use a flywheel to carry motion or a ratchet pulley to prevent backdrive.
 Domino tiles transfer impacts, rocker switches send signals as they tip,
-and directional air jets or metal repellers steer loose cargo.
+and directional air jets or metal repellers steer loose cargo. A cam and
+follower turn rotation into lift. Cycling slides reverse at their travel
+stops, and a compact conveyor fits smaller builds.
 The mission selector includes a workshop exercise for each new part.
 
 Spec: [Kinetic mechanisms](../specs/kinetic-studio/02-mechanisms.md).

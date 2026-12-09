@@ -193,11 +193,11 @@ per-variant physics, presentation, inspector and mission acceptance evidence.
 
 ## Payloads, guides and materials
 
-The source inventory has 188 stable kinds and 80 mapped behavior families.
+The source inventory has 193 stable kinds and 82 mapped behavior families.
 Payloads (20), guides (24), materials and elasticity (16), levers and
-joints (18), rotation (24), dominoes and triggers (12), and air and magnets
-(14) meet their numerical targets. The audit reports 12 kinds below the
-200-kind minimum and 34 open matrix slots.
+joints (18), rotation (24), dominoes and triggers (12), air and magnets
+(14), and linear transmissions (14) meet their numerical targets. The
+audit reports seven kinds below the 200-kind minimum and 29 open matrix slots.
 
 | Category              | Registered | Target | Missing |
 | --------------------- | ---------: | -----: | ------: |
@@ -210,7 +210,7 @@ joints (18), rotation (24), dominoes and triggers (12), and air and magnets
 | Animals and toys      |          1 |     12 |      11 |
 | Goals and special     |          0 |     12 |      12 |
 
-The 56 added kinds each have an appended authored mission. Their scene
+The 61 added kinds each have an appended authored mission. Their scene
 geometry, preview and catalogue tiles share the dimensions of native
 fixtures. The one-way shelf filters backside contacts in the solver.
 Spring bumpers use a native slider and distance spring; the run budget
@@ -227,3 +227,7 @@ The impact lessons use different tile footprints and masses. The rocker
 outputs depend on axle deflection and clear when ballast returns the panel.
 Two new blowers have distinct ranges and cones, and the mixed-metal
 repeller affects steel and iron without affecting brass.
+
+The linear row adds a rotating cam and gravity-return follower, reversible
+cycling actuators, and a compact conveyor. Active slides reverse inside
+the native travel bounds and honour their saved sandbox parameters.

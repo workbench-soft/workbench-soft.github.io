@@ -1,3 +1,4 @@
+import { LINEAR_CATEGORY } from './kinetic-catalogue-linear.ts';
 import { PASSIVE_CATEGORIES } from './kinetic-catalogue-passive.ts';
 import { SIGNAL_CATEGORIES } from './kinetic-catalogue-signals.ts';
 import type { Kind } from '../src/shared/machine.ts';
@@ -37,18 +38,7 @@ export const CATALOGUE_CATEGORIES: readonly CatalogueCategory[] = [
       ['ratchet', ['ratchetPulley']],
     ],
   },
-  {
-    id: 'linear-transmissions',
-    target: 14,
-    families: [
-      ['conveyor', ['conveyor', 'reverseBelt']],
-      ['rack-and-pinion', ['rackRail']],
-      ['free-carriage', ['slideCarriage']],
-      ['driven-carriage', ['linearPusher', 'liftingCarriage']],
-      ['rigid-lift', ['rigidLift']],
-      ['pressure-cylinder', ['pneumaticPiston', 'pneumaticLift']],
-    ],
-  },
+  LINEAR_CATEGORY,
   {
     id: 'ropes-and-springs',
     target: 14,

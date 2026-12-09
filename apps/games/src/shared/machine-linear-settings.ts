@@ -46,6 +46,9 @@ const registry: Partial<Record<Kind, readonly InstanceParameter[]>> = {
   linearPusher: motor(150, 100, 120),
   liftingCarriage: motor(120, 60, 240),
   rigidLift: motor(120, 60, 240),
+  cyclingPusher: motor(105, 82, 140),
+  cyclingLift: motor(96, 52, 200),
+  camFollower: freeze([travel(56)]),
 };
 
 export function linearParameters(kind: Kind) {
