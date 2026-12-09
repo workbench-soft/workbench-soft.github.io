@@ -7,6 +7,7 @@ import { createCustomDraft, type CustomDraftOptions } from './machine-custom-dra
 import { isCustomBuildArea } from './machine-custom-build-area.ts';
 import { customDraftStock, customStockOverride } from './machine-custom-stock.ts';
 import { isCustomTickLimit } from './machine-custom-time.ts';
+import { extraGoalsFromLevel } from './machine-custom-goals.ts';
 
 export const PRIVATE_MISSION_BYTES = 256 * 1024;
 export type PrivateMissionEditor = { design: Blueprint; options: CustomDraftOptions };
@@ -15,7 +16,7 @@ function invalid(): never {
   throw Error('Invalid or unsupported private delivery mission.');
 }
 
-// Only the existing connection-free v1 authoring format is supported. Rebuild
+// Only the connection-free v1 authoring format is supported. Rebuild
 // the source order from its generated IDs and validate by re-creating the draft.
 export function reopenPrivateMission(value: unknown): PrivateMissionEditor {
   if (!isMissionRecord(value) || value.schemaVersion !== 1 || value.visibility !== 'private') invalid();
@@ -31,7 +32,7 @@ export function reopenPrivateMission(value: unknown): PrivateMissionEditor {
   if (level.parts.length + solution.length > LIMIT) invalid();
   const captured = { parts: [...level.parts, ...solution], links: [] };
   if (!isBlueprint(captured)) invalid();
-  const goal = Array.isArray(level.goals) && level.goals.length === 1 ? level.goals[0] : undefined;
+  const goal = Array.isArray(level.goals) && level.goals.length >= 1 ? level.goals[0] : undefined;
   if (
     !isMissionRecord(goal) ||
     goal.kind !== 'deliver' ||
@@ -43,6 +44,13 @@ export function reopenPrivateMission(value: unknown): PrivateMissionEditor {
     typeof level.hint !== 'string'
   )
     invalid();
+  let extraGoals;
+  try {
+    extraGoals = extraGoalsFromLevel(level.goals as unknown[]);
+  } catch {
+    invalid();
+  }
+  const goalIds = new Set([goal.id, ...(extraGoals ?? []).map((extra) => extra.partId)]);
   const parts = captured.parts
     .map(copyPart)
     .toSorted((a, b) => Number(a.id.split('-')[1]) - Number(b.id.split('-')[1]));
@@ -63,6 +71,7 @@ export function reopenPrivateMission(value: unknown): PrivateMissionEditor {
   }
   const options: CustomDraftOptions = {
     ...(stock ? { stock } : {}),
+    ...(extraGoals ? { extraGoals } : {}),
     ...(buildArea ? { buildArea } : {}),
     ...(maxTicks !== undefined ? { maxTicks } : {}),
     ...(sourceRevisionId ? { sourceRevisionId } : {}),
@@ -70,7 +79,7 @@ export function reopenPrivateMission(value: unknown): PrivateMissionEditor {
     description: level.description,
     hint: level.hint,
     targetId: goal.id,
-    lockedIds: parts.filter((part) => part.id.startsWith('challenge-') && part.id !== goal.id).map((part) => part.id),
+    lockedIds: parts.filter((part) => part.id.startsWith('challenge-') && !goalIds.has(part.id)).map((part) => part.id),
     x: goal.x,
     y: goal.y,
   };

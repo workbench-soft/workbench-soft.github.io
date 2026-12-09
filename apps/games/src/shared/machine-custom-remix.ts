@@ -6,6 +6,7 @@ import { isCustomRevisionId } from './machine-custom-revision-id.ts';
 import type { Part } from './machine.ts';
 import { customStockOverride } from './machine-custom-stock.ts';
 import { CUSTOM_DRAFT_TICK_LIMIT } from './machine-custom-time.ts';
+import { extraGoalsFromLevel } from './machine-custom-goals.ts';
 
 // The source ID comes from the digest-checked editor link response.
 // The new reference comes exclusively from the recipient's construction.
@@ -20,17 +21,20 @@ export function remixCustomMission(
   const design = playerDesign(challenge, placed);
   const { level } = challenge;
   const goal = level.goals[0];
+  const extraGoals = extraGoalsFromLevel(level.goals);
+  const goalIds = new Set(level.goals.map((entry) => entry.id));
   const stock = customStockOverride(placed, { budget: level.budget, inventory: level.inventory });
   const options = {
     sourceRevisionId,
     ...(stock ? { stock } : {}),
+    ...(extraGoals ? { extraGoals } : {}),
     ...(challenge.buildArea ? { buildArea: challenge.buildArea } : {}),
     ...(challenge.maxTicks !== CUSTOM_DRAFT_TICK_LIMIT ? { maxTicks: challenge.maxTicks } : {}),
     title: ('Remix: ' + level.title).slice(0, 80),
     description: level.description,
     hint: '',
     targetId: goal.id,
-    lockedIds: level.parts.filter((part) => part.id !== goal.id).map((part) => part.id),
+    lockedIds: level.parts.filter((part) => !goalIds.has(part.id)).map((part) => part.id),
     x: goal.x,
     y: goal.y,
   };

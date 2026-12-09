@@ -7,6 +7,7 @@ import { CustomMissionStartingParts } from './CustomMissionStartingParts.tsx';
 import { CustomMissionStock } from './CustomMissionStock.tsx';
 import { CustomMissionBuildArea } from './CustomMissionBuildArea.tsx';
 import { CustomMissionTimeLimit } from './CustomMissionTimeLimit.tsx';
+import { CustomMissionObjectives } from './CustomMissionObjectives.tsx';
 
 type Props = { design: Blueprint; initial?: CustomDraftOptions; onClose: () => void };
 
@@ -31,6 +32,12 @@ export function CustomMissionDraftPanel({ design, initial, onClose }: Props) {
           disabled={busy}
           onTarget={(targetId) => update({ ...options, targetId })}
           onLocked={(lockedIds) => update({ ...options, lockedIds })}
+        />
+        <CustomMissionObjectives
+          design={design}
+          target={options.targetId}
+          goals={options.extraGoals ?? []}
+          onChange={(extraGoals) => update({ ...options, extraGoals })}
         />
         <CustomMissionTimeLimit maxTicks={options.maxTicks} onChange={(maxTicks) => update({ ...options, maxTicks })} />
         <CustomMissionStock design={design} options={options} onChange={(stock) => update({ ...options, stock })} />
