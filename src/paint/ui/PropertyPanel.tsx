@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react';
+import { createPortal } from 'react-dom';
 import type { StoreApi } from 'zustand/vanilla';
 import { AdvancedSetting } from './AdvancedSetting';
 import { PropertyAction } from './PropertyAction';
@@ -22,20 +23,36 @@ export type PropertyPanelStores = {
   actions: StoreApi<PropertyActionsState>;
 };
 
-type Props = { ports: PropertyPanelPorts; stores: PropertyPanelStores };
+type Props = { ports: PropertyPanelPorts; stores: PropertyPanelStores; modifierHost?: HTMLElement | null };
 
-export function PropertyPanel({ ports, stores }: Props) {
+export function PropertyPanel({ ports, stores, modifierHost }: Props) {
   const presentation = useSyncExternalStore(ports.presentation.subscribe, ports.presentation.getSnapshot);
   return (
-    <PaintPropertyContents
-      presentation={presentation}
-      controls={{
-        hidden: presentation.hidden,
-        smartProgress: presentation.smartProgress,
-        tool: (id) => <ToolSetting id={id} port={ports.tool} store={stores.tool} />,
-        advanced: (id) => <AdvancedSetting id={id} port={ports.advanced} store={stores.advanced} />,
-        action: (id) => <PropertyAction id={id} port={ports.actions} store={stores.actions} />,
-      }}
-    />
+    <>
+      <PaintPropertyContents
+        presentation={presentation}
+        controls={{
+          hidden: presentation.hidden,
+          smartProgress: presentation.smartProgress,
+          tool: (id) => <ToolSetting id={id} port={ports.tool} store={stores.tool} />,
+          advanced: (id) => <AdvancedSetting id={id} port={ports.advanced} store={stores.advanced} />,
+          action: (id) => <PropertyAction id={id} port={ports.actions} store={stores.actions} />,
+        }}
+      />
+      {modifierHost &&
+        createPortal(
+          presentation.hints.map(([modifier, key, label]) => (
+            <span
+              key={modifier + key + label}
+              data-modifier={modifier}
+              data-active={String(presentation.modifiers[modifier])}
+            >
+              <kbd>{key}</kbd>
+              {label}
+            </span>
+          )),
+          modifierHost,
+        )}
+    </>
   );
 }

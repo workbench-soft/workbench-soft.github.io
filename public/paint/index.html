@@ -262,8 +262,8 @@
         </button>
         <button data-tool="smart" aria-pressed="false" aria-label="Smart selection · Q" title="Smart selection · Q">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-            <rect x="3" y="3" width="18" height="18" rx="3" stroke-dasharray="3 3" />
-            <path d="m9 12 3-5 3 5-3 5z" /></svg
+            <path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="m12 7 1.5 3.5L17 12l-3.5 1.5L12 17l-1.5-3.5L7 12l3.5-1.5L12 7Z" stroke-linejoin="round" /></svg
           ><span>Smart select</span><kbd>Q</kbd>
         </button>
         <button
@@ -457,21 +457,6 @@
         <div class="eyebrow section-label">Instrument</div>
         <h2 id="toolName">Brush</h2>
         <p id="toolGuide" class="guide"></p>
-        <div id="modifierHints" role="group" aria-label="Keyboard modifiers"></div>
-        <details>
-          <summary>Keyboard shortcuts</summary>
-          <p id="canvasHelp" class="guide">
-            Focus the canvas or tool buttons to use letter shortcuts. Arrow keys pan when the canvas is focused. Space +
-            drag pans; Ctrl/Command + wheel zooms. Escape cancels a gesture or clears selection.
-          </p>
-          <p class="guide">
-            Ctrl/Command + Z: Undo · Ctrl/Command + Shift + Z: Redo · Ctrl/Command + A: Select all · Ctrl/Command + D:
-            Deselect · Ctrl/Command + S: Export · Delete: Delete selection.
-          </p>
-          <p class="guide">
-            Clone stamp: <kbd>C</kbd> selects the tool; <kbd>Alt/Option</kbd> + click sets the anchor.
-          </p>
-        </details>
         <div id="cloneState" hidden role="status"></div>
         <div class="eyebrow section-label">Properties</div>
         <label id="colorOption">Color <input id="color" type="color" value="#20232a" /></label>
@@ -627,6 +612,38 @@
         </button>
       </div>
     </footer>
+    <button
+      id="shortcutHelpButton"
+      type="button"
+      aria-label="Keyboard shortcuts"
+      title="Keyboard shortcuts"
+      aria-controls="shortcutHelpPanel"
+      aria-expanded="false"
+      aria-haspopup="dialog"
+      popovertarget="shortcutHelpPanel"
+    >
+      ?
+    </button>
+    <section id="shortcutHelpPanel" popover="auto" role="dialog" aria-modal="false" aria-labelledby="shortcutHelpTitle">
+      <div class="shortcut-help-heading">
+        <h2 id="shortcutHelpTitle">Keyboard shortcuts</h2>
+        <button
+          type="button"
+          aria-label="Close keyboard shortcuts"
+          popovertarget="shortcutHelpPanel"
+          popovertargetaction="hide"
+          autofocus
+        >
+          ×
+        </button>
+      </div>
+      <p id="canvasHelp" class="guide">
+        Focus the canvas or tool buttons to use letter shortcuts. Escape cancels a gesture or clears selection.
+      </p>
+      <div id="shortcutHelpList"></div>
+      <h3>Current tool modifiers</h3>
+      <div id="modifierHints" role="group" aria-label="Keyboard modifiers"></div>
+    </section>
     <dialog id="recoveryPanel" aria-labelledby="recentTitle">
       <div class="recent-heading">
         <h2 id="recentTitle">Recent files</h2>

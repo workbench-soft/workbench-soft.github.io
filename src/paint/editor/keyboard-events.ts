@@ -9,6 +9,7 @@ import { refreshCloneIndicators } from './pointer-indicators.js';
 import { settleOpacity } from './document-raster.js';
 import { recoveryError } from './project-save.js';
 import { routeKeyDown, routeKeyUp } from '../engine/keyboard-routing.js';
+import { initializeShortcutHelp } from './shortcut-help.js';
 
 export function resetKeyboardInput() {
   input.space = false;
@@ -23,7 +24,10 @@ export function resetKeyboardInput() {
 }
 
 export function initializeKeyboardEvents() {
-  document.addEventListener('keydown', (e) => routeKeyDown(e, drawing.keyboardPorts));
+  const shortcutHelp = initializeShortcutHelp();
+  document.addEventListener('keydown', (e) => {
+    if (!shortcutHelp(e)) routeKeyDown(e, drawing.keyboardPorts);
+  });
   document.addEventListener('keyup', (e) => routeKeyUp(e, drawing.keyboardPorts));
   window.addEventListener('blur', resetKeyboardInput);
   document.addEventListener('visibilitychange', () => {

@@ -61,10 +61,9 @@ export async function verifyDisconnectedIllustration(browser, url) {
       await page.waitForFunction(() => document.getElementById('status').textContent.includes('Object selected.'));
     };
     await select(61, 80);
-    await page.locator('#stage').focus();
-  assert.equal(await page.locator('[data-tool="transform"]').getAttribute('aria-pressed'), 'true');
+    assert.equal(await page.locator('[data-tool="transform"]').getAttribute('aria-pressed'), 'true');
     await drag(page, { x: 61, y: 80 }, { x: 91, y: 80 });
-  assert.equal(await page.locator('#layerList .layer-row').count(), 2, 'one layer for disconnected artwork');
+    assert.equal(await page.locator('#layerList .layer-row').count(), 2, 'one layer for disconnected artwork');
     for (const [x, y] of [
       [61, 80],
       [136, 80],
@@ -88,11 +87,11 @@ export async function verifyDisconnectedIllustration(browser, url) {
     assert.deepEqual(await pixel(page, 130, 75), bg, 'interior remains transparent');
     assert.deepEqual(await pixel(page, 80, 11), ink, 'header untouched');
     assert.deepEqual(await pixel(page, 46, 205), ink, 'caption untouched');
-  const moved = await snapshot();
+    const moved = await snapshot();
     await page.locator('#undo').click();
-  assert.equal(await snapshot(), original, 'undo restores the full illustration exactly');
+    assert.equal(await snapshot(), original, 'undo restores the full illustration exactly');
     await page.locator('#redo').click();
-  assert.equal(await snapshot(), moved, 'redo restores the moved illustration exactly');
+    assert.equal(await snapshot(), moved, 'redo restores the moved illustration exactly');
     assert.deepEqual(errors, []);
     console.log('Disconnected smart illustration moves all strokes and faint details without moving captions');
   } finally {
