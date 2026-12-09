@@ -6,6 +6,7 @@ import { tickPhysics, type PhysicsTickContext } from './machine-physics-stages.t
 import { connectWelds } from './machine-weld-physics.ts';
 import { connectSprings } from './machine-spring-physics.ts';
 import { ratchetUpdater } from './machine-ratchet-physics.ts';
+import { toyUpdater } from './machine-toy-physics.ts';
 import { cyclingSlideUpdater } from './machine-cycling-slide.ts';
 import { configureOneWayGuides } from './machine-one-way-guide.ts';
 import { createEntries, PPM } from './machine-physics-bodies.ts';
@@ -28,6 +29,7 @@ function createSimulation(items: Body[], links: Link[]): Simulation {
   configureOneWayGuides(world, entries);
   const updateRatchets = ratchetUpdater(entries);
   const updateSlides = cyclingSlideUpdater(entries);
+  const updateToys = toyUpdater(world, entries);
   connectWelds(world, entries, links);
   connectSprings(world, entries, links);
   const updateWinches = connectRopes(world, entries, links, items);
@@ -49,6 +51,7 @@ function createSimulation(items: Body[], links: Link[]): Simulation {
       updateClutches();
       updateRatchets();
       updateSlides();
+      updateToys();
       fields();
       balloons();
       pneumatics();

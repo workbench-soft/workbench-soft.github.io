@@ -1,6 +1,7 @@
 import type { PartRenderContext } from './render-context.ts';
 import { PARTS, type Part } from '../shared/machine.ts';
 import { partOutline, partSurfaceMarks } from './part-outline.ts';
+import { paintToy } from './toy-detail.ts';
 import { projection } from './camera.ts';
 import { mechanismDetail } from './mechanism-detail.ts';
 import { isSelected } from './selection-state.ts';
@@ -39,6 +40,7 @@ export function shape(s: PartRenderContext, p: Part, alpha = 1) {
   s.g.fill();
   s.g.stroke();
   partSurfaceMarks(s.g, d);
+  if (d.toy) paintToy(s.g, d.toy);
   if (d.sphere) {
     s.g.fillStyle = '#fff9';
     s.g.beginPath();

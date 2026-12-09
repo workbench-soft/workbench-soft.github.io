@@ -24,6 +24,7 @@ export function mechanismContract(kind: Kind) {
     material: checkedMaterial(kind, spec),
     massOffset: { x: spec.massOffsetX ?? 0, unit: 'px' },
     compliance: spec.compliant,
+    toy: spec.toy,
     physicalBounds: PHYSICAL_PARAMETERS,
     ports: partPorts(kind),
     parameters: instanceParameters(kind),

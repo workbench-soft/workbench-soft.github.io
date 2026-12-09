@@ -43,7 +43,7 @@ export function BlueprintPreview({ backup }: Props) {
             transform={'translate(' + part.x + ' ' + part.y + ') rotate(' + (part.a * 180) / Math.PI + ')'}
           >
             {spec.fixtures ? (
-              <CompoundPartIcon boxes={spec.fixtures} color={spec.color} />
+              <CompoundPartIcon boxes={spec.fixtures} color={spec.color} toy={spec.toy} />
             ) : spec.round ? (
               <ellipse rx={spec.w / 2} ry={spec.h / 2} fill={spec.color} />
             ) : (

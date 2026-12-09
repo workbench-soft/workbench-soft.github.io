@@ -8,6 +8,7 @@ export const MAX_PHYSICS_BODIES = LIMIT * 3;
 export const MAX_PHYSICS_CONSTRAINTS = LIMIT * 3;
 
 export function auxiliaryBodyCount(spec: PartSpec): number {
+  if (spec.toy && spec.toy.mode !== 'jump') return 2;
   if (spec.transmission || spec.compliant) return 1;
   return Number(!!spec.slide) + Number(!!spec.pivot);
 }

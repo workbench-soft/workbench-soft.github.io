@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Kinetic Studio adds 11 toy parts, including carts, wind-up toys, bait-driven mice and spring jumpers.
+
 - Kinetic Studio adds cargo containers, sizing slots, scales, finish signals, a flag and three impact sounds.
 
 - Kinetic Studio adds two lifting ratios, two slack rope anchors and preloaded tension and compression springs.

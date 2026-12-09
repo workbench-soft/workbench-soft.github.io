@@ -232,7 +232,9 @@ follower turn rotation into lift. Cycling slides reverse at their travel
 stops, and a compact conveyor fits smaller builds. Pulley blocks trade
 travel for lifting force, and preloaded springs pull or push at the start
 of a run. Catch or sort cargo with baskets and sizing slots. A finish beam,
-scale, counter, flag, bell or gong can mark an arrival.
+scale, counter, flag, bell or gong can mark an arrival. Toy carts push
+cargo, clockwork runs down, mice follow toy cheese, and spring jumpers
+launch when they have support.
 The mission selector includes a workshop exercise for each new part.
 
 Spec: [Kinetic mechanisms](../specs/kinetic-studio/02-mechanisms.md).

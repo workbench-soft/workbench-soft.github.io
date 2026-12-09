@@ -84,7 +84,9 @@ reverse at their travel stops, and a compact conveyor. The rope and spring
 row includes 2:1 and 3:1 pulley blocks, slack rope anchors, and preloaded
 tension and compression springs. The 13 finish and special kinds include
 containers, two sizing slots, weighing platforms, a finish beam, a
-two-pulse counter, a flag, and three impact sounds.
+two-pulse counter, a flag, and three impact sounds. The animals and toys
+row has 12 kinds, including two-wheeled carts, clockwork drive with finite
+charge, mice that follow bait ahead, and grounded spring jumpers.
 
 ## M04 — Механические связи (P0/P1)
 

@@ -13507,5 +13507,402 @@
     },
     "budget": 1,
     "wires": 1
+  },
+  {
+    "title": "Toy roadster workshop",
+    "description": "Use the moving toy to push the marble along the track.",
+    "hint": "Place the toy behind the marble so its driving direction points toward the target.",
+    "parts": [
+      {
+        "id": "challenge-track",
+        "kind": "longBeam",
+        "x": 480,
+        "y": 335,
+        "a": 0
+      },
+      {
+        "id": "challenge-cargo",
+        "kind": "marble",
+        "x": 480,
+        "y": 307,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-cargo",
+        "x": 524,
+        "y": 312,
+        "kind": "deliver",
+        "via": "toyRoadster"
+      }
+    ],
+    "inventory": {
+      "toyRoadster": 1
+    },
+    "budget": 1
+  },
+  {
+    "title": "Toy hauler workshop",
+    "description": "Use the moving toy to push the marble along the track.",
+    "hint": "Place the toy behind the marble so its driving direction points toward the target.",
+    "parts": [
+      {
+        "id": "challenge-track",
+        "kind": "longBeam",
+        "x": 480,
+        "y": 335,
+        "a": 0
+      },
+      {
+        "id": "challenge-cargo",
+        "kind": "marble",
+        "x": 480,
+        "y": 307,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-cargo",
+        "x": 524,
+        "y": 312,
+        "kind": "deliver",
+        "via": "toyHauler"
+      }
+    ],
+    "inventory": {
+      "toyHauler": 1
+    },
+    "budget": 1
+  },
+  {
+    "title": "Reverse toy cart workshop",
+    "description": "Use the moving toy to push the marble along the track.",
+    "hint": "Place the toy behind the marble so its driving direction points toward the target.",
+    "parts": [
+      {
+        "id": "challenge-track",
+        "kind": "longBeam",
+        "x": 480,
+        "y": 335,
+        "a": 0
+      },
+      {
+        "id": "challenge-cargo",
+        "kind": "marble",
+        "x": 480,
+        "y": 307,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-cargo",
+        "x": 436,
+        "y": 312,
+        "kind": "deliver",
+        "via": "toyReverseCart"
+      }
+    ],
+    "inventory": {
+      "toyReverseCart": 1
+    },
+    "budget": 1
+  },
+  {
+    "title": "Wind-up sprinter workshop",
+    "description": "Use the moving toy to push the marble along the track.",
+    "hint": "Place the toy behind the marble so its driving direction points toward the target.",
+    "parts": [
+      {
+        "id": "challenge-track",
+        "kind": "longBeam",
+        "x": 480,
+        "y": 335,
+        "a": 0
+      },
+      {
+        "id": "challenge-cargo",
+        "kind": "marble",
+        "x": 480,
+        "y": 307,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-cargo",
+        "x": 524,
+        "y": 312,
+        "kind": "deliver",
+        "via": "sprintWindup"
+      }
+    ],
+    "inventory": {
+      "sprintWindup": 1
+    },
+    "budget": 1
+  },
+  {
+    "title": "Wind-up tourer workshop",
+    "description": "Use the moving toy to push the marble along the track.",
+    "hint": "Place the toy behind the marble so its driving direction points toward the target.",
+    "parts": [
+      {
+        "id": "challenge-track",
+        "kind": "longBeam",
+        "x": 480,
+        "y": 335,
+        "a": 0
+      },
+      {
+        "id": "challenge-cargo",
+        "kind": "marble",
+        "x": 480,
+        "y": 307,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-cargo",
+        "x": 524,
+        "y": 312,
+        "kind": "deliver",
+        "via": "touringWindup"
+      }
+    ],
+    "inventory": {
+      "touringWindup": 1
+    },
+    "budget": 1
+  },
+  {
+    "title": "Wind-up hauler workshop",
+    "description": "Use the moving toy to push the marble along the track.",
+    "hint": "Place the toy behind the marble so its driving direction points toward the target.",
+    "parts": [
+      {
+        "id": "challenge-track",
+        "kind": "longBeam",
+        "x": 480,
+        "y": 335,
+        "a": 0
+      },
+      {
+        "id": "challenge-cargo",
+        "kind": "marble",
+        "x": 480,
+        "y": 307,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-cargo",
+        "x": 524,
+        "y": 312,
+        "kind": "deliver",
+        "via": "cargoWindup"
+      }
+    ],
+    "inventory": {
+      "cargoWindup": 1
+    },
+    "budget": 1
+  },
+  {
+    "title": "Toy mouse workshop",
+    "description": "Use the moving toy to push the marble along the track.",
+    "hint": "Place the toy behind the marble so its driving direction points toward the target.",
+    "parts": [
+      {
+        "id": "challenge-track",
+        "kind": "longBeam",
+        "x": 480,
+        "y": 335,
+        "a": 0
+      },
+      {
+        "id": "challenge-cargo",
+        "kind": "marble",
+        "x": 480,
+        "y": 307,
+        "a": 0
+      },
+      {
+        "id": "challenge-bait",
+        "kind": "toyCheese",
+        "x": 555,
+        "y": 306,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-cargo",
+        "x": 524,
+        "y": 312,
+        "kind": "deliver",
+        "via": "baitMouse"
+      }
+    ],
+    "inventory": {
+      "baitMouse": 1
+    },
+    "budget": 1
+  },
+  {
+    "title": "Scout mouse workshop",
+    "description": "Use the moving toy to push the marble along the track.",
+    "hint": "Place the toy behind the marble so its driving direction points toward the target.",
+    "parts": [
+      {
+        "id": "challenge-track",
+        "kind": "longBeam",
+        "x": 480,
+        "y": 335,
+        "a": 0
+      },
+      {
+        "id": "challenge-cargo",
+        "kind": "marble",
+        "x": 480,
+        "y": 307,
+        "a": 0
+      },
+      {
+        "id": "challenge-bait",
+        "kind": "toyCheese",
+        "x": 555,
+        "y": 306,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-cargo",
+        "x": 524,
+        "y": 312,
+        "kind": "deliver",
+        "via": "scoutMouse"
+      }
+    ],
+    "inventory": {
+      "scoutMouse": 1
+    },
+    "budget": 1
+  },
+  {
+    "title": "Spring jumper workshop",
+    "description": "Use the spring toy to push the brass ball upward from the support.",
+    "hint": "Place the jumper below the ball and above the support.",
+    "parts": [
+      {
+        "id": "challenge-track",
+        "kind": "longBeam",
+        "x": 480,
+        "y": 335,
+        "a": 0
+      },
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 480,
+        "y": 254,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "x": 480,
+        "y": 270,
+        "kind": "deliver",
+        "via": "springJumper",
+        "motion": "up"
+      }
+    ],
+    "inventory": {
+      "springJumper": 1
+    },
+    "budget": 1
+  },
+  {
+    "title": "Heavy spring jumper workshop",
+    "description": "Use the spring toy to push the brass ball upward from the support.",
+    "hint": "Place the jumper below the ball and above the support.",
+    "parts": [
+      {
+        "id": "challenge-track",
+        "kind": "longBeam",
+        "x": 480,
+        "y": 335,
+        "a": 0
+      },
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 480,
+        "y": 254,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "x": 480,
+        "y": 226,
+        "kind": "deliver",
+        "via": "cargoJumper",
+        "motion": "up"
+      }
+    ],
+    "inventory": {
+      "cargoJumper": 1
+    },
+    "budget": 1
+  },
+  {
+    "title": "Toy cheese workshop",
+    "description": "Prompt the mouse to push the marble by placing bait ahead of it.",
+    "hint": "Place the cheese beyond the marble and inside the mouse’s reach.",
+    "parts": [
+      {
+        "id": "challenge-track",
+        "kind": "longBeam",
+        "x": 480,
+        "y": 335,
+        "a": 0
+      },
+      {
+        "id": "challenge-mouse",
+        "kind": "baitMouse",
+        "x": 418,
+        "y": 300,
+        "a": 0
+      },
+      {
+        "id": "challenge-cargo",
+        "kind": "marble",
+        "x": 480,
+        "y": 307,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-cargo",
+        "x": 524,
+        "y": 312,
+        "kind": "deliver",
+        "via": "baitMouse"
+      }
+    ],
+    "inventory": {
+      "toyCheese": 1
+    },
+    "budget": 1
   }
 ]

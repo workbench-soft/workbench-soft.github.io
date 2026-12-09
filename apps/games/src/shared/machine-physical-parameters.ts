@@ -1,3 +1,4 @@
+import { toyProfileError } from './machine-toy-profile.ts';
 import { geometryError } from './machine-geometry-validation.ts';
 import type { PartSpec } from './machine-materials.ts';
 import { fluidSpecError } from './machine-fluid-parameters.ts';
@@ -6,8 +7,7 @@ import { clutchSpecError, CLUTCH_TORQUE_RANGE } from './machine-friction-setting
 export const PHYSICAL_PARAMETER_VERSION = 1;
 export const MATERIAL_DEFAULTS = { density: 1, friction: 0.45, restitution: 0.18 } as const;
 
-// Conservative catalog limits, not editable per-instance values. Blueprint
-// poses use pixels/radians; Planck fixture and motor parameters use SI units.
+// Catalog poses use pixels/radians; Planck materials and motors use SI.
 export const PHYSICAL_PARAMETERS = {
   w: { unit: 'px', min: 1, max: 8192 },
   h: { unit: 'px', min: 1, max: 8192 },
@@ -86,7 +86,7 @@ export function physicalSpecError(spec: PartSpec): string | undefined {
     if (!inRange('springDamping', spec.spring.damping)) return 'spring.damping';
     if (!spec.fixed || spec.motor !== undefined || spec.transmission || spec.winch) return 'spring fixed anchor';
   }
-  return geometryError(spec);
+  return (spec.toy && toyProfileError(spec.toy)) ?? geometryError(spec);
 }
 
 export function checkedMaterial(kind: string, spec: PartSpec) {

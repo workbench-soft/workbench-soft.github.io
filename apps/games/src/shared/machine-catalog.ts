@@ -1,3 +1,4 @@
+import { TOY_PARTS } from './machine-toy-catalog.ts';
 import { GOAL_PARTS } from './machine-goal-catalog.ts';
 import { FIELD_PARTS } from './machine-field-catalog.ts';
 import { BALLOON_PARTS } from './machine-balloon-catalog.ts';
@@ -89,4 +90,5 @@ export const PARTS = {
   ...LINEAR_VARIANTS,
   ...CABLE_VARIANTS,
   ...GOAL_PARTS,
+  ...TOY_PARTS,
 } as const;

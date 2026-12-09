@@ -1,9 +1,11 @@
+import type { ToyProfile } from './machine-toy-profile.ts';
 import type { FixtureBox } from './machine-compound-geometry.ts';
 import type { StatefulSignal } from './machine-stateful-kinds.ts';
 import type { BuoyancyProfile } from './machine-balloon-profile.ts';
 import type { PneumaticProfile } from './machine-pneumatic-profile.ts';
 
 export type PartSpec = {
+  toy?: ToyProfile;
   w: number;
   h: number;
   fixed: boolean;
