@@ -10,7 +10,6 @@ export function GroupContextMenu({ remove, editable, onAction, onLeave }: Props)
         type="button"
         role="menuitem"
         aria-disabled={!editable || undefined}
-        aria-description={editable ? undefined : copy.unavailable}
         title={editable ? undefined : copy.unavailable}
         onClick={onAction}
         onBlur={onLeave}

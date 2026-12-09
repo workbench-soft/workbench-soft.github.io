@@ -1,4 +1,4 @@
-import type { PartGroup } from './machine-part-groups.ts';
+import type { PartGroup } from './machine-part-group-types.ts';
 import { validPartSettings } from './machine-part-settings.ts';
 import { PARTS } from './machine-catalog.ts';
 import { rememberRolePlacements } from './machine-role-placement.ts';

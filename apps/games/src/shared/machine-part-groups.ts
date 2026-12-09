@@ -2,14 +2,15 @@ import { LIMIT, type Blueprint } from './machine.ts';
 import { locked } from './machine-levels.ts';
 import { validGroupId } from './machine-group-command.ts';
 
-export const SAVE_PART_GROUP = 'save-part-group';
-export const REMOVE_PART_GROUP = 'remove-part-group';
-export const PART_GROUPS_CAPABILITY = 'part-groups';
-export const GROUP_NAME_LIMIT = 60;
-export type PartGroup = { id: string; members: string[]; name?: string };
-export type PartGroupEdit =
-  | { t: typeof SAVE_PART_GROUP; group: PartGroup }
-  | { t: typeof REMOVE_PART_GROUP; id: string };
+import {
+  GROUP_NAME_LIMIT,
+  REMOVE_PART_GROUP,
+  SAVE_PART_GROUP,
+  type PartGroup,
+  type PartGroupEdit,
+} from './machine-part-group-types.ts';
+
+export * from './machine-part-group-types.ts';
 export const isPartGroupEditType = (type: unknown) => type === SAVE_PART_GROUP || type === REMOVE_PART_GROUP;
 
 export function isPartGroup(value: unknown): value is PartGroup {
