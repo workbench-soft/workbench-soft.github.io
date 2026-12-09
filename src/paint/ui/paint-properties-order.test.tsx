@@ -18,7 +18,8 @@ it('puts the active tool controls before layers without a keyboard reference in 
 it('provides a labelled, non-modal shortcut reference outside the sidebar', () => {
   const html = renderToStaticMarkup(<PaintShortcutHelp />);
   expect(html).toContain('id="shortcutHelpButton"');
-  expect(html).toContain('popovertarget="shortcutHelpPanel"');
+  // HTML attribute names are case-insensitive; React SSR keeps the JSX casing.
+  expect(html).toMatch(/popovertarget="shortcutHelpPanel"/i);
   expect(html).toContain('popover="auto"');
   expect(html).toContain('aria-modal="false"');
   expect(html).toContain('id="modifierHints"');

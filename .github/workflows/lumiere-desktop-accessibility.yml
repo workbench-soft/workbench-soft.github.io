@@ -20,14 +20,14 @@ defaults:
 
 env:
   SOURCE_SHA: ${{ inputs.sha }}
-  MISE_TASK_RUN_AUTO_INSTALL: "false"
+  MISE_TASK_RUN_AUTO_INSTALL: 'false'
 
 jobs:
   source:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     env:
-      ELECTRON_SKIP_BINARY_DOWNLOAD: "1"
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
     steps:
       - name: Require the exact private source commit
         working-directory: .

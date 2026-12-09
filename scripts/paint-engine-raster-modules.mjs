@@ -40,6 +40,7 @@ export const rasterModules = [
   'drawing-movement',
   'point-tool',
   'image-import',
+  'shortcut-reference',
   'text-metadata',
   'text-lifecycle',
   'text-placement',
