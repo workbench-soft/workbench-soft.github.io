@@ -4,6 +4,7 @@ import { pathToFileURL } from 'node:url';
 import { startPaintServer } from './paint-browser-server.mjs';
 import { authenticatedHarness } from './paint-browser-authenticated-harness.mjs';
 import { verifyVersionedPaint } from './paint-browser-versioned.mjs';
+import { verifyV3ServiceBrowser } from './paint-browser-v3-service-acceptance.mjs';
 import { runAuthenticatedScenario } from './paint-browser-authenticated-scenario.mjs';
 
 export async function verifyAuthenticatedPaint(browser, url) {
@@ -31,6 +32,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   try {
     await verifyAuthenticatedPaint(browser, url);
     await verifyVersionedPaint(browser, url);
+    await verifyV3ServiceBrowser(browser, url);
   } finally {
     await browser.close();
     await new Promise((resolve) => server.close(resolve));

@@ -104,6 +104,18 @@ Export both copies before discarding if their historical contents matter.
 
 Resize admission, real multi-device acceptance and production
 enablement remain gated.
-Browser tests exercise the actual dialogs with a presentation fixture
-(including mobile, keyboard, focus and axe); coordinator tests use
-controlled service fixtures, not a live V3 release.
+Focused browser tests exercise the actual dialogs with a presentation
+fixture (including mobile, keyboard, focus and axe). Coordinator tests
+use controlled service fixtures.
+
+The authenticated browser suite also exercises V3 against the actual
+Worker with a persistent SQLite Durable Object and private R2 emulation.
+Independent browser contexts share and join through the editor, converge
+exact rendered pixels after a raster stroke and a layer correction, and
+verify the stored correction identity, author and recipe. The owner
+compacts the raster into a checkpoint, the editor reconnects and restores
+the retained version after a new correction, and a fresh viewer sees the
+restored pixels and recipe after all clients close and the Worker restarts.
+The viewer receives an explicit view-only message when opening color
+correction. Both V3 gates are enabled only in the test fixture. Physical
+multi-device testing, V3 resize and production rollout remain open.

@@ -92,6 +92,7 @@ export const fr = {
   autoError: 'L’analyse automatique a échoué. Les réglages manuels restent disponibles.',
   enabled: 'Activer la correction',
   busy: 'Terminez d’abord l’opération en cours.',
+  sharedReadOnly: 'Lecture seule. Demandez au propriétaire un accès en modification.',
   sharedUnsupported: 'La correction des couleurs n’est pas encore disponible dans les salles partagées.',
   selectionUnsupported: 'Désélectionnez pour corriger tout le calque.',
   lockedHidden: 'Sélectionnez un calque raster visible et déverrouillé.',

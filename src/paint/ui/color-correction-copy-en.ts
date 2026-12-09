@@ -90,6 +90,7 @@ export const en = {
   autoError: 'Auto could not analyze this preview. You can still edit manually.',
   enabled: 'Enable correction',
   busy: 'Finish the current operation first.',
+  sharedReadOnly: 'View only. Ask the project owner for editing access.',
   sharedUnsupported: 'Color correction is not yet available in shared rooms.',
   selectionUnsupported: 'Clear the selection to correct the whole layer.',
   lockedHidden: 'Select a visible, unlocked raster layer.',

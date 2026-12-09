@@ -1,14 +1,14 @@
 import assert from 'node:assert/strict';
 import { waitForBrowser } from './paint-browser-wait.mjs';
 
-export async function authorizedPage(context, url, content, serviceOrigin, errors) {
+export async function authorizedPage(context, url, content, serviceOrigin, errors, enableV3 = false) {
   const page = await context.newPage();
   page.setDefaultTimeout(20000);
   page.on('pageerror', (error) => errors.push(error.message));
   await page.goto(url);
   await page.locator('#layerList .layer-row').waitFor();
   await page.addScriptTag({ content });
-  await page.evaluate((origin) => window.paintAuthorized.install(origin), serviceOrigin);
+  await page.evaluate(([origin, v3]) => window.paintAuthorized.install(origin, v3), [serviceOrigin, enableV3]);
   await page.getByRole('button', { name: 'Share', exact: true }).waitFor();
   return page;
 }

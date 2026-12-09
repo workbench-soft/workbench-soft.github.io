@@ -1,0 +1,84 @@
+import assert from 'node:assert/strict';
+import { digest, draw } from './paint-browser-collaboration-utils.mjs';
+import { joinRoom, roomInvite, shareRoom, waitRoomPixels, waitRoomSaved } from './paint-browser-authenticated-ui.mjs';
+import { browserDiagnostics } from './paint-browser-diagnostics.mjs';
+import { versionedHarness } from './paint-browser-versioned-harness.mjs';
+import { editExposure, replaceV3Generation, waitV3Generation } from './paint-browser-v3-service-actions.mjs';
+
+export async function verifyV3ServiceBrowser(browser, url) {
+  const { client, contexts, errors, service, dispose } = await versionedHarness(browser, url, true);
+  let phase = 'startup';
+  try {
+    const owner = await client();
+    phase = 'share and join with correction protocol';
+    await shareRoom(owner);
+    const editorInvitation = await roomInvite(owner, 'editor');
+    const viewerInvitation = await roomInvite(owner, 'viewer');
+    const peer = await client();
+    await joinRoom(peer, editorInvitation, 'Independent editor');
+    await waitV3Generation(peer, 1);
+
+    phase = 'real raster and editable correction commits';
+    await draw(owner, '#795c80', { x: 110, y: 70 }, { x: 210, y: 90 });
+    await waitRoomSaved(owner);
+    const raw = await digest(owner);
+    await waitRoomPixels(peer, raw);
+    await editExposure(owner, 0.5);
+    const corrected = await digest(owner);
+    assert.notEqual(corrected, raw);
+    await waitRoomPixels(peer, corrected);
+    const before = await waitV3Generation(owner, 1);
+    assert.ok(before.operations > 0, 'A real raster operation awaits compaction');
+    assert.equal(before.entries.length, 1);
+    assert.equal(before.entries[0][1].author, before.memberId);
+    assert.equal(before.entries[0][1].stack.records[0].recipe.values.exposure, 0.5);
+    assert.equal(await peer.locator('#undo').isDisabled(), true, 'Peer cannot undo the owner’s correction');
+
+    phase = 'owner checkpoint and peer reopen';
+    await replaceV3Generation(owner, 'Save a checkpoint', 'Save checkpoint and reset undo history');
+    const checkpoint = await waitV3Generation(owner, 2);
+    assert.equal(checkpoint.operations, 0);
+    assert.deepEqual(checkpoint.layers, before.layers);
+    assert.deepEqual(checkpoint.entries, before.entries, 'Checkpoint preserves correction identities and parameters');
+    await waitRoomPixels(owner, corrected);
+    assert.equal(await owner.locator('#undo').isDisabled(), true);
+    await peer.getByRole('button', { name: 'Reconnect', exact: true }).click();
+    await waitV3Generation(peer, 2);
+    await waitRoomPixels(peer, corrected);
+
+    phase = 'editor restores retained correction';
+    await editExposure(owner, 0.9);
+    const changed = await digest(owner);
+    assert.notEqual(changed, corrected);
+    await waitRoomPixels(peer, changed);
+    await replaceV3Generation(peer, 'Restore this version', 'Replace shared artwork');
+    const restored = await waitV3Generation(peer, 3);
+    assert.deepEqual(restored.entries, before.entries, 'Restore preserves the retained editable correction');
+    assert.deepEqual(restored.layers, before.layers);
+    await waitRoomPixels(peer, corrected);
+
+    phase = 'fresh viewer after full service restart';
+    await Promise.all(contexts.splice(0).map((context) => context.close()));
+    await service.restart();
+    const viewer = await client();
+    await joinRoom(viewer, viewerInvitation, 'Fresh V3 viewer');
+    const fresh = await waitV3Generation(viewer, 3);
+    assert.deepEqual(fresh.entries, before.entries);
+    await waitRoomPixels(viewer, corrected);
+    await viewer.locator('#colorCorrection').click();
+    await viewer.getByText('View only. Ask the project owner for editing access.').waitFor();
+    assert.equal(await viewer.getByRole('dialog', { name: 'Color correction' }).count(), 0);
+    assert.equal((await waitV3Generation(viewer, 3)).revision, fresh.revision);
+    assert.deepEqual(errors, [], 'V3 collaboration has no uncaught browser errors');
+    console.log(
+      'V3 Paint: live correction convergence, checkpoint, restore, and fresh viewer after service restart passed',
+    );
+  } catch (error) {
+    const diagnostics = await browserDiagnostics(contexts);
+    throw new Error(`V3 Paint failed during ${phase}: ${JSON.stringify(diagnostics)}; ${errors.join('; ')}`, {
+      cause: error,
+    });
+  } finally {
+    await dispose();
+  }
+}

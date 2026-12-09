@@ -92,6 +92,7 @@ export const ko = {
   autoError: '자동 분석에 실패했습니다. 수동 조정은 가능합니다.',
   enabled: '보정 활성화',
   busy: '먼저 현재 작업을 완료하세요.',
+  sharedReadOnly: '보기 전용입니다. 색상을 변경하려면 프로젝트 소유자에게 편집 권한을 요청하세요.',
   sharedUnsupported: '공유 공간에서는 아직 색상 보정을 사용할 수 없습니다.',
   selectionUnsupported: '전체 레이어를 보정하려면 선택을 해제하세요.',
   lockedHidden: '표시 중이고 잠금 해제된 래스터 레이어를 선택하세요.',
