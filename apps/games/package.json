@@ -8,7 +8,7 @@
     "lint": "oxlint --deny-warnings",
     "typecheck": "astro sync && tsc --noEmit && tsc --noEmit -p worker",
     "types": "wrangler types worker/worker-configuration.d.ts",
-    "icons": "node scripts/render-images.ts",
+    "icons": "node scripts/render-images.ts && node scripts/render-ios-images.ts",
     "cap:sync": "pnpm build && cap sync",
     "test": "vitest run",
     "test:kinetic-browser": "node scripts/kinetic-smoke.ts",

@@ -1,4 +1,4 @@
-// The one-time Remove ads purchase in the Android app. The key matches tickalot/src/ads/play-purchase.ts.
+// The one-time Remove ads purchase in the Android and iOS apps. The key matches tickalot/src/ads/play-purchase.ts.
 import { signal } from '@preact/signals';
 import { isNative } from './platform.ts';
 import { load, save } from './storage.ts';
@@ -28,11 +28,25 @@ export async function restoreRemoveAds(): Promise<void> {
     const { purchases } = await (await plugin()).getPurchases();
     if (owns(purchases)) keep(true);
   } catch {
-    // Offline or no Play: the saved flag stands.
+    // Offline or no store: the saved flag stands.
   }
 }
 
-/** Opens the Play purchase sheet. A cancel or an error keeps the ads. */
+/** The Restore purchase button: asks the store again, then says what it found. */
+export async function restoreNow(): Promise<'restored' | 'none' | 'failed'> {
+  try {
+    const store = await plugin();
+    await store.restorePurchases();
+    const { purchases } = await store.getPurchases();
+    if (!owns(purchases)) return 'none';
+    keep(true);
+    return 'restored';
+  } catch {
+    return 'failed';
+  }
+}
+
+/** Opens the store purchase sheet. A cancel or an error keeps the ads. */
 export async function buyRemoveAds(): Promise<void> {
   try {
     const { PURCHASE_TYPE } = await import('@capgo/native-purchases');
@@ -44,6 +58,6 @@ export async function buyRemoveAds(): Promise<void> {
     });
     if (owns([bought])) keep(true);
   } catch {
-    // The person closed the sheet, or Play is out of reach.
+    // The person closed the sheet, or the store is out of reach.
   }
 }

@@ -1,0 +1,2 @@
+/* The tracking prompt the AdMob consent flow can show. */
+NSUserTrackingUsageDescription = "Lets the free games show ads that fit you better. Say no and the ads stay, without your data.";

@@ -22,6 +22,15 @@ Spec: [first-run experience](../../../specs/kinetic-studio/first-run-experience.
 
 # Features
 
+## iPhone and iPad app
+
+- **Where:** the App Store, bundle `com.workbenchsoft.games`, with the same pages as the Android app.
+- **Offline:** the home screen and Kinetic Studio open and run with no network. The party games need the room server.
+- **Purchase:** Remove ads and Restore purchase sit under the lobby in both apps. Restore says what it found, in 9 languages.
+- **Ads:** the AdMob banner of the iOS app. Debug builds and kids mode keep the test banner or no banner.
+
+Spec: [Party games](../../../specs/party-games.md).
+
 ## Kinetic 3D camera without dragging
 
 - **Where:** enable 3D, then open More view controls (⋯).

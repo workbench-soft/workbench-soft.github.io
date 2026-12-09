@@ -23,8 +23,9 @@
   pages, in the lobby and on the results screen. The game screens stay clear
   while someone plays.
 - **Languages** English and Russian pages. The room, word lists and voice in 9 languages.
-- **Apps** one Android app and one iOS app hold all three games, with an
-  AdMob banner in the lobby and on the results.
+- **Apps** one Android app and one iOS app hold all three games and Kinetic
+  Studio, with an AdMob banner in the lobby and on the results. Remove ads
+  and Restore purchase sit under the lobby.
 
 The games take the party game genres, with their own names, rules and look.
 They copy no existing product.
@@ -82,8 +83,8 @@ score, since the browser keeps a secret token.
   second, about 40 hours of drawing a day before the limit.
 - **Ads** AdSense needs the domain on Google's approval list. Until then the
   slots stay empty and take no space. AdSense stays off inside the apps.
-- **iOS** a build needs a Mac or a cloud Mac and the paid Apple developer
-  account.
+- **iOS** a build needs a Mac, here GitHub's macOS runner, and the paid
+  Apple developer account.
 
 ## Launch plan
 
@@ -95,7 +96,8 @@ score, since the browser keeps a secret token.
   The `ads-setup` skill does the dashboards and the consent message.
 - **Google Play** package `com.workbenchsoft.games`, through the
   `play-release` skill.
-- **App Store** the same bundle id, built on a cloud Mac.
+- **App Store** the same bundle id, built and uploaded by `games-ios.yml`
+  on GitHub's macOS runner.
 - **Marketing** groups of friends, streamers and teachers who play party games
   online. First channels: Reddit game threads, VK and Telegram groups, a
   Product Hunt launch, through the `marketing` skill.
@@ -525,9 +527,10 @@ score, since the browser keeps a secret token.
 - **Build** `.github/workflows/games-ios.yml` calls the shared
   `ios-simulator.yml` of `workbench-soft/ci`. It builds for the simulator,
   launches the app, and with `upload` on signs and sends the build to App
-  Store Connect. The repo is public, so it runs on GitHub's `macos-latest`
-  and `ubuntu-latest` through the repo variables `CI_IOS_RUNNER` and
-  `CI_RUNNER`. The secrets come from Bitwarden through `rotate-secrets.ps1`.
+  Store Connect. The repo is public, so it passes the new `runner` and
+  `ios_runner` inputs of the shared workflow (workbench-soft/ci#107) for
+  `ubuntu-latest` and `macos-latest`. The secrets come from Bitwarden through
+  `rotate-secrets.ps1`.
 - **4.2 risk** App Review can turn down a wrapped site. The app holds the
   pages in its bundle, so the home screen and Kinetic Studio open and run with
   no network. The party games need the room server. The review notes explain
@@ -538,8 +541,9 @@ score, since the browser keeps a secret token.
   - `apps/games/src/game/ad-unit.ts` the iOS banner.
   - `apps/games/src/game/purchase.ts`, `RemoveAds.tsx`, `purchase-text.ts`
     the restore button and its texts. `common.tsx` loses the chip.
-  - `apps/games/ios-check.json`, `.github/workflows/games-ios.yml`,
-    `.github/secret-rotation.json`.
+  - `.github/workflows/games-ios.yml`, `.github/secret-rotation.json`.
+  - `apps/games/scripts/render-ios-images.ts` the iOS icon and launch screen
+    from the games logo, in place of the Capacitor placeholders.
 - **Steps** this entry, then the code and the workflow, then the store
   listing, the build upload and the review.
 - **Docs** `apps/games/docs/features.md`, `apps/games/README.md`,
