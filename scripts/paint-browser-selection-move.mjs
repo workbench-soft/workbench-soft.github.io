@@ -40,8 +40,8 @@ export async function verifySelectionMove(browser, url) {
       buffer: Buffer.from(JSON.stringify(project)),
     });
     await page.waitForFunction(() => document.getElementById('image').width === 100);
-    await page.locator('#stage').focus();
-    await page.keyboard.press('q');
+    await page.locator('#snapEnabled').uncheck(); // Alt used to bypass snapping; Move now stays active.
+    await page.locator('#stage').press('q');
     assert.equal(await page.locator('[data-tool="smart"]').getAttribute('aria-pressed'), 'true');
     await page.locator('#smartX').fill('21');
     await page.locator('#smartY').fill('21');
