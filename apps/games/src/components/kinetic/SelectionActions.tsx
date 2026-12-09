@@ -21,7 +21,7 @@ export function SelectionActions({ model, clipboard, onAction, onOpen, onText, o
           id="copy-selection"
           aria-label={model.count ? `Copy ${partCount(model.count)}` : 'Copy selected parts'}
           disabled={!model.copy}
-          aria-describedby="selection-copy-note"
+          aria-describedby="selection-copy-description"
           onClick={() => onAction('copy')}
         >
           Copy
@@ -29,7 +29,7 @@ export function SelectionActions({ model, clipboard, onAction, onOpen, onText, o
         <button
           id="paste-selection"
           disabled={!model.paste}
-          aria-describedby="selection-edit-note"
+          aria-describedby="selection-edit-description"
           onClick={() => onAction('paste')}
         >
           Paste
@@ -38,7 +38,7 @@ export function SelectionActions({ model, clipboard, onAction, onOpen, onText, o
           id="duplicate"
           aria-label={model.count ? `Duplicate ${partCount(model.count)}` : 'Duplicate selected parts'}
           disabled={!model.duplicate}
-          aria-describedby="selection-duplicate-note selection-copy-note"
+          aria-describedby="selection-duplicate-description selection-copy-description"
           onClick={() => onAction('duplicate')}
         >
           Duplicate
@@ -48,7 +48,7 @@ export function SelectionActions({ model, clipboard, onAction, onOpen, onText, o
           aria-label={model.count ? `Delete ${partCount(model.count)}` : 'Delete selected parts'}
           class="danger"
           disabled={!model.delete}
-          aria-describedby="group-delete-note"
+          aria-describedby="group-delete-description"
           onClick={() => onAction('delete')}
         >
           Delete
