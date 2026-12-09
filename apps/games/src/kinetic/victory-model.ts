@@ -1,4 +1,5 @@
 import { getLevel } from '../shared/machine-levels.ts';
+import { curatedMission } from '../shared/machine-curated-campaign.ts';
 import { nextMission } from './campaign-navigation.ts';
 import type { EditorState } from './state.ts';
 import { runBlocked } from './run-control-state.ts';
@@ -9,7 +10,9 @@ export function victoryModel(s: VictoryState) {
   if (!s.won) return null;
   const next = nextMission(s.level);
   return {
+    level: s.level,
     title: getLevel(s.level)?.title ?? 'Mission complete',
+    par: curatedMission(s.level)?.par,
     next,
     hasNext: next !== s.level,
     canReplay: s.connected && s.member?.role !== 'viewer' && !runBlocked(s),

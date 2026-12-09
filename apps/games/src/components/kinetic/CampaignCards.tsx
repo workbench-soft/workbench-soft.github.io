@@ -1,16 +1,22 @@
 import { CAMPAIGN_CHAPTERS, CURATED_CAMPAIGN } from '../../shared/machine-curated-campaign.ts';
 import type { CampaignMission } from '../../shared/machine-curated-types.ts';
 import type { CampaignRecord } from '../../kinetic/campaign-notebook.ts';
+import { chapterCopy } from '../../kinetic/chapter-copy.ts';
+import { MissionStarsLine } from './MissionStarsLine.tsx';
+import { difficultyName, mapCopy } from '../../kinetic/map-copy.ts';
+import { fill } from '../../kinetic/i18n/define.ts';
 
 type Props = {
   missions: CampaignMission[];
   completed: ReadonlySet<number>;
   records: CampaignRecord[];
+  skips: readonly number[];
   current: number;
   connected: boolean;
   onChoose: (id: number) => void;
 };
-export function CampaignCards({ missions, completed, records, current, connected, onChoose }: Props) {
+export function CampaignCards({ missions, completed, records, skips, current, connected, onChoose }: Props) {
+  const t = mapCopy();
   return (
     <div class="campaign-chapters">
       {CAMPAIGN_CHAPTERS.map((chapter) => {
@@ -19,9 +25,9 @@ export function CampaignCards({ missions, completed, records, current, connected
         const all = CURATED_CAMPAIGN.filter((mission) => mission.chapter === chapter.id);
         return (
           <section key={chapter.id} aria-labelledby={'campaign-chapter-' + chapter.id}>
-            <h3 id={'campaign-chapter-' + chapter.id}>{chapter.title}</h3>
+            <h3 id={'campaign-chapter-' + chapter.id}>{chapterCopy(chapter.id).title}</h3>
             <p>
-              {chapter.description}{' '}
+              {chapterCopy(chapter.id).description}{' '}
               <span>
                 {all.filter((mission) => completed.has(mission.id)).length} / {all.length} complete
               </span>
@@ -34,9 +40,15 @@ export function CampaignCards({ missions, completed, records, current, connected
                     <h4>{mission.title}</h4>
                     <p>{mission.twist}</p>
                     <p class="campaign-meta">
-                      {mission.difficulty} · About {mission.estimateMinutes} min
+                      {difficultyName(t, mission.difficulty)} · {fill(t.minutes, { minutes: mission.estimateMinutes })}
                     </p>
                     <p class="campaign-concepts">{mission.concepts.join(' · ')}</p>
+                    <MissionStarsLine
+                      solved={completed.has(mission.id)}
+                      skipped={skips.includes(mission.id)}
+                      par={mission.par}
+                      record={record}
+                    />
                     <p>
                       {completed.has(mission.id) ? 'Completed' : 'Unsolved'}
                       {record ? ' · ' + record.attempts + ' attempts' : ''}

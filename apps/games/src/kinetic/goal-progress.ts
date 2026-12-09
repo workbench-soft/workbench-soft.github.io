@@ -5,6 +5,7 @@ import { MissionObjective } from '../components/kinetic/MissionObjective.tsx';
 import { saveCampaignCheckpoint, openCampaignCheckpoints } from './campaign-checkpoint.ts';
 import { simulationAction } from './transport-ui.ts';
 import { el } from './dom.ts';
+import { skipCurrentMission } from './skip-action.ts';
 
 const rendered = new WeakMap<EditorState, string>();
 
@@ -26,6 +27,7 @@ export function updateGoalProgress(s: EditorState, progress: number[] = []) {
       onReplay: () => simulationAction(s, 'play'),
       onCheckpoint: () => saveCampaignCheckpoint(s),
       onOpenCheckpoints: openCampaignCheckpoints,
+      onSkip: () => skipCurrentMission(s),
     }),
     el('objective-panel'),
   );

@@ -66,6 +66,7 @@ export function CampaignBrowser(props: CampaignBrowserProps) {
                 profile={profile}
                 roomConnected={props.roomConnected}
                 records={props.records}
+                projects={props.projects}
                 onChoose={choose}
               />
             )}

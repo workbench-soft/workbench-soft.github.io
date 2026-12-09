@@ -1,16 +1,23 @@
 import assert from 'node:assert/strict';
 import type { Locator } from 'playwright';
 
+const CHAPTER =
+  /^Chapter (\d\d), (.+)\. (Complete|In progress|Recommended next|Open)\. \d+ of \d+ solved, \d+ of \d+ stars\.$/;
+
 export async function campaignMapSmoke(dialog: Locator) {
   const map = dialog.getByRole('navigation', { name: 'Campaign map' });
-  const progress = map.getByRole('progressbar', { name: 'Campaign completion' });
+  const progress = map.getByRole('progressbar', { name: 'Campaign progress' });
   await progress.waitFor();
   assert.equal(await progress.getAttribute('max'), '115');
   const all = map.getByRole('button', { name: 'All chapters', exact: true });
-  const first = map.getByRole('button', { name: /^01 Gravity School \d+\/\d+ completed$/ });
-  for (const button of await map.locator('.campaign-map-nodes > button[aria-label]').all()) {
-    const visible = (await button.textContent())!.replace(/\s+/g, ' ').trim();
-    assert.equal(await button.getAttribute('aria-label'), `${visible} completed`);
+  const first = map.getByRole('button', { name: /^Chapter 01, Gravity School\./ });
+  const nodes = await map.locator('.campaign-chapter-node').all();
+  assert.equal(nodes.length, 10);
+  for (const button of nodes) {
+    const match = CHAPTER.exec((await button.getAttribute('aria-label')) ?? '');
+    assert.ok(match, 'chapter label');
+    assert.ok((await button.textContent())!.includes(match[2]!), 'visible chapter title');
+    assert.equal(await button.locator('svg.chapter-art').count(), 1);
   }
   await first.focus();
   await first.press('Space');

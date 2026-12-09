@@ -1,6 +1,7 @@
 import { ObjectiveRequirements } from './ObjectiveRequirements.tsx';
 import { MissionHints } from './MissionHints.tsx';
 import { CampaignRunSummary } from './CampaignRunSummary.tsx';
+import { MissionSkip } from './MissionSkip.tsx';
 import { curatedMission } from '../../shared/machine-curated-campaign.ts';
 import type { Level } from '../../shared/machine-level-types.ts';
 import { objectiveRows } from '../../kinetic/objective-model.ts';
@@ -14,6 +15,7 @@ type Props = {
   onReplay: () => void;
   onCheckpoint: () => Promise<void>;
   onOpenCheckpoints: () => void;
+  onSkip?: () => boolean;
 };
 
 export function MissionObjective({
@@ -25,6 +27,7 @@ export function MissionObjective({
   onReplay,
   onCheckpoint,
   onOpenCheckpoints,
+  onSkip,
 }: Props) {
   if (!mission) return null;
   const rows = objectiveRows(mission, progress, won);
@@ -58,6 +61,9 @@ export function MissionObjective({
         </details>
       )}
       <MissionHints key={'hint-' + level} level={level} fallback={mission.hint} />
+      {onSkip && curatedMission(level) && !won && (
+        <MissionSkip key={'skip-' + level} enabled={canReplay} onSkip={onSkip} />
+      )}
       {curatedMission(level) && (
         <CampaignRunSummary
           key={'summary-' + level}
