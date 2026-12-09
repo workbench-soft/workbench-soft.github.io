@@ -9,12 +9,7 @@ const neutralization = 0.65;
 const temperatureUnit = 0.0015;
 const tintUnit = 0.0012;
 
-function limitedBalance(
-  metrics: CorrectionMetrics,
-  values: CorrectionValues,
-  temperature: number,
-  tint: number,
-) {
+function limitedBalance(metrics: CorrectionMetrics, values: CorrectionValues, temperature: number, tint: number) {
   const t = temperature * temperatureUnit;
   const k = tint * tintUnit;
   // Bound positive contributions independently so rounding or dropping a tiny
@@ -44,11 +39,9 @@ export function autoWhiteBalance(
   const { warm, cool, green: greenWeight, magenta } = castEvidence;
   const temperatureCast = agreedCast(red - blue, warm, cool, neutralCount);
   const tintCast = agreedCast(green - middle, greenWeight, magenta, neutralCount);
-  const temperature = locked.has('temperature')
-    ? 0
-    : Math.round(clamp((-neutralization * temperatureCast) / Math.max(1e-9, temperatureUnit * (red + blue)), ...autoLimits.temperature));
-  const tint = locked.has('tint')
-    ? 0
-    : Math.round(clamp((-neutralization * tintCast) / Math.max(1e-9, tintUnit * (green + 0.3 * middle)), ...autoLimits.tint));
+  const temperatureGain = (-neutralization * temperatureCast) / Math.max(1e-9, temperatureUnit * (red + blue));
+  const tintGain = (-neutralization * tintCast) / Math.max(1e-9, tintUnit * (green + 0.3 * middle));
+  const temperature = locked.has('temperature') ? 0 : Math.round(clamp(temperatureGain, ...autoLimits.temperature));
+  const tint = locked.has('tint') ? 0 : Math.round(clamp(tintGain, ...autoLimits.tint));
   return limitedBalance(metrics, values, temperature, tint);
 }
