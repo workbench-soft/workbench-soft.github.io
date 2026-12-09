@@ -5,6 +5,7 @@ import { MagneticIcon } from './MagneticIcon.tsx';
 import { BalloonIcon } from './BalloonIcon.tsx';
 import { PneumaticIcon } from './PneumaticIcon.tsx';
 import { BasicPartIcon, isBasicIcon } from './BasicPartIcon.tsx';
+import { PartIconMechanism } from './PartIconMechanism.tsx';
 
 export function PartIcon({ kind }: { kind: Kind }) {
   if (isBasicIcon(kind)) return <BasicPartIcon kind={kind} />;
@@ -62,27 +63,7 @@ export function PartIcon({ kind }: { kind: Kind }) {
           {p.sensorMode === 'pressure' ? p.sensorMass + ' kg' : 'LIMIT'}
         </text>
       ) : null}
-      {p.signal === 'timer' ? (
-        <>
-          <circle cx="50" cy="32" r="10" stroke="#182b40" strokeWidth="2" fill="none" />
-          <path d="M50 25v7l5 3" stroke="#182b40" strokeWidth="2" fill="none" />
-        </>
-      ) : null}
-      {p.transmission ? (
-        <>
-          <circle cx="50" cy="32" r="5" fill="#182b40" />
-          {p.clutch ? <path d="M42 32h16M50 24v16" stroke="#f8f2cd" strokeWidth="2" /> : null}
-          <circle
-            cx="50"
-            cy="32"
-            r={Math.min(19, p.w / 4 - 3)}
-            stroke="#182b40"
-            strokeWidth="2"
-            fill="none"
-            strokeDasharray={p.transmission === 'gear' ? '3 2' : undefined}
-          />
-        </>
-      ) : null}
+      <PartIconMechanism kind={kind} />
       {kind === 'switchedHamster' ? (
         <>
           <ellipse cx="48" cy="35" rx="10" ry="7" fill="#182b40" />
