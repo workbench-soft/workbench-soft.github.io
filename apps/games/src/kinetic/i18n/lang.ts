@@ -3,9 +3,15 @@ import { isLang, LANGS, type Lang } from '../../shared/langs.ts';
 export type KineticLang = Lang;
 export const KINETIC_LANGS = LANGS;
 
+// Shared modules also build for the Worker, which has no DOM types.
+const page = globalThis as {
+  localStorage?: { getItem(key: string): string | null };
+  document?: { documentElement: { lang: string } };
+};
+
 function savedLang(): string | null {
   try {
-    return typeof localStorage === 'undefined' ? null : localStorage.getItem('wg-lang');
+    return page.localStorage?.getItem('wg-lang') ?? null;
   } catch {
     return null;
   }
@@ -30,6 +36,6 @@ export function kineticLang(locale?: string): KineticLang {
 
 /** Keeps the document language in step, so screen readers use the right voice. */
 export function applyDocumentLang(lang: KineticLang = kineticLang()) {
-  if (typeof document !== 'undefined') document.documentElement.lang = lang;
+  if (page.document) page.document.documentElement.lang = lang;
   return lang;
 }
