@@ -33,6 +33,30 @@ export function geometryError(spec: PartSpec) {
     )
       return 'compliant travel';
   }
+  if (spec.pivotTravel) {
+    const { min, max } = spec.pivotTravel;
+    if (
+      !spec.pivot ||
+      spec.pivotLimit !== undefined ||
+      !Number.isFinite(min) ||
+      !Number.isFinite(max) ||
+      min < -Math.PI ||
+      max > Math.PI ||
+      min > 0 ||
+      max < 0 ||
+      min >= max
+    )
+      return 'pivot travel';
+  }
+  if (
+    spec.ratchet !== undefined &&
+    (spec.transmission !== 'belt' ||
+      spec.drive !== undefined ||
+      !Number.isFinite(spec.ratchet) ||
+      spec.ratchet < Math.PI / 180 ||
+      spec.ratchet > Math.PI / 2)
+  )
+    return 'ratchet pitch';
   if (!fixtures) return undefined;
   if (fixtures.length < 2 || fixtures.length > 12 || spec.round) return 'compound fixture count or shape';
   for (const box of fixtures) {

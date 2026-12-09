@@ -5,6 +5,7 @@ import { BUTTON_PARTS } from './machine-button-catalog.ts';
 import { SPRING_PARTS } from './machine-spring-catalog.ts';
 import { HOIST_PARTS } from './machine-hoist-catalog.ts';
 import { LINEAR_PARTS } from './machine-linear-catalog.ts';
+import { PIVOT_VARIANTS } from './machine-pivot-variants.ts';
 import { LEVERS } from './machine-lever-catalog.ts';
 import { TRANSMISSIONS } from './machine-transmission-catalog.ts';
 import { CIRCUIT_PARTS } from './machine-circuit-catalog.ts';
@@ -79,4 +80,5 @@ export const PARTS = {
   ...PAYLOAD_VARIANTS,
   ...SHAPED_GUIDES,
   ...CONTACT_SURFACES,
+  ...PIVOT_VARIANTS,
 } as const;

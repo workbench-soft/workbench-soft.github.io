@@ -1,3 +1,4 @@
+import { pivotDescription } from './pivot-description.ts';
 import { PARTS, type Link, type Part } from '../shared/machine.ts';
 import { winchMovement } from './winch-inspector.ts';
 import { mechanismContract } from '../shared/machine-catalog-contract.ts';
@@ -56,8 +57,8 @@ function movement(part: Part, links: readonly Link[]): string {
     return (p.slide.speed ? 'Powered slide' : 'Free slide') + ` (${travel} px travel)`;
   }
   if (p.releaseLatch) return 'Gravity latch · held until HIGH release · rearm on Reset';
-  if (p.pivotOffset !== undefined)
-    return 'Offset pivot (' + Math.round(((p.pivotLimit ?? 1.25) * 180) / Math.PI) + '° limit)';
+  const pivot = pivotDescription(p);
+  if (pivot) return pivot;
   if (p.clutchTorque !== undefined)
     return (
       'Friction clutch · ' +
