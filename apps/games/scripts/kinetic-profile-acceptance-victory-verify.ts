@@ -39,7 +39,7 @@ async function verifyCredits(saved: SavedVictory, won: boolean) {
   const completed = won ? [-19] : [];
   for (const [index, ledger] of ledgers.entries()) {
     assert.deepEqual(ledger.completed, index < 2 ? completed : []);
-    assert.equal(ledger.sharedCompleted, completed.length);
+    assert.deepEqual(ledger.sharedCompleted, completed);
   }
   await waitForLink(saved.members[0].workshop, saved.profile, true, 20000);
   const profile = await readCredit(saved.profile);
