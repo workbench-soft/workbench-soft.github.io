@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Paint: skip automatic vibrance when it would clip sampled highlight detail.
+- Paint browser tests fail with the affected editor state when a shared
+  accessibility scan takes longer than 15 seconds.
+
 - **CI on a stock Windows runner** the shared setup action now run their
   PowerShell scripts with `-ExecutionPolicy RemoteSigned`, so jobs pass on a
   runner PC that keeps the Windows default policy.
@@ -14,6 +18,9 @@
 - Paint: remove the redundant correction enable checkbox, make Auto results
   visible and return to the corrected preview after analysis, including when
   Auto starts at zero strength or from Before.
+
+- Paint: bound private Gemini inpaint replies, discard superseded downloads and
+  let users retry malformed results without losing their mask or artwork.
 
 - Kinetic: use identical bounded physics scheduling in shared and local
   practice, preserving the 15 Hz editor refresh and exact timeout parity.

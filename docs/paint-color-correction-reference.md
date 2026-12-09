@@ -51,6 +51,14 @@ channels that receive positive gain, bright channels that lose gain, and
 excluded or transparent highlights. The prior measurements above remain
 historical; record current hosted results before claiming verification.
 
+## Highlight detail and Auto vibrance
+
+The same admitted Auto sample checks whether Vibrance +5 would turn a
+previously unclipped channel into 255 in the manual renderer. In the
+rare-highlight fixture, the red channel stays at 254 and the automatic
+vibrance step is skipped. Excluding the pixel with a selection preserves
+the normal vibrance proposal. Explicit manual vibrance remains available.
+
 ## Remaining reference acceptance
 
 Extend the corpus with licensed real portraits and landscapes, indoor and

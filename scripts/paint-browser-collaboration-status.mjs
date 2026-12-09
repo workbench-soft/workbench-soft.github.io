@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
+import { auditPaintAccessibility } from './paint-browser-quality-audit.mjs';
 
 export async function verifySharedStatus(page) {
   const require = createRequire(join(process.env.PAINT_BROWSER_TOOLS, 'package.json'));
@@ -10,13 +11,7 @@ export async function verifySharedStatus(page) {
   assert.match(await status.locator('summary').innerText(), /Shared.*Offline/);
   await status.locator('summary').click();
   assert.match(await status.innerText(), /durable server save has not been confirmed/i);
-  const violations = await page.evaluate(async () => {
-    const result = await window.axe.run(document.querySelector('.shared-project'), {
-      runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa'] },
-    });
-    return result.violations.map(({ id, nodes }) => ({ id, targets: nodes.map((node) => node.target) }));
-  });
-  assert.deepEqual(violations, [], 'Shared status disclosure passes the targeted accessibility scan');
+  await auditPaintAccessibility(status, 'Shared project status');
   await page.setViewportSize({ width: 375, height: 667 });
   assert.ok(
     await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),

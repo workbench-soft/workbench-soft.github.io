@@ -2,6 +2,7 @@ import { correctionKeys, defaultCorrection, validateCorrection } from './color-c
 import type { CorrectionKey, CorrectionSettings } from './color-correction-schema.js';
 import { measureColorCorrection } from './color-correction-measure.js';
 import { autoWhiteBalance } from './color-correction-auto-balance.js';
+import { autoVibrance } from './color-correction-auto-vibrance.js';
 import { autoLimits } from './color-correction-auto-limits.js';
 import { clamp } from './color-correction-space.js';
 
@@ -67,8 +68,10 @@ export function proposeAutoCorrection(
       metrics.meanChroma < 0.13 &&
       metrics.high - metrics.low > 0.15
     ) {
-      proposed.values.vibrance = autoLimits.vibrance[1];
-      reasons.push('subtle-vibrance');
+      const renderValues = { ...proposed.values };
+      for (const key of locked) renderValues[key] = before.values[key];
+      proposed.values.vibrance = autoVibrance(source, mask, renderValues);
+      if (proposed.values.vibrance) reasons.push('subtle-vibrance');
     }
   }
   for (const key of correctionKeys) if (locked.has(key)) proposed.values[key] = before.values[key];

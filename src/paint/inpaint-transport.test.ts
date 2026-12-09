@@ -39,8 +39,34 @@ describe('Paint private inpaint transport', () => {
 
   it('ignores a superseded response without decoding its pixels', async () => {
     const f = fixture();
-    f.current.mockReturnValue(false);
+    const cancel = vi.fn();
+    f.fetch.mockImplementationOnce(async () => {
+      f.current.mockReturnValue(false);
+      return new Response(new ReadableStream({ cancel }));
+    });
     expect(await requestGeminiInpaint(f.request, f.ports)).toBeNull();
+    expect(cancel).toHaveBeenCalledOnce();
+    expect(f.decode).not.toHaveBeenCalled();
+  });
+
+  it.each(['null', '{', '{"image":{"data":1,"mimeType":"image/png"}}'])(
+    'rejects malformed response %s and allows a retry',
+    async (body) => {
+      const f = fixture();
+      f.fetch.mockResolvedValueOnce(new Response(body));
+      await expect(requestGeminiInpaint(f.request, f.ports)).rejects.toThrow('invalid image');
+      expect(f.decode).not.toHaveBeenCalled();
+      await expect(requestGeminiInpaint(f.request, f.ports)).resolves.toBe(f.image);
+    },
+  );
+
+  it('cancels an oversized chunked response before decoding', async () => {
+    const f = fixture();
+    const chunk = new Uint8Array(1024 * 1024).fill(32);
+    const cancel = vi.fn();
+    f.fetch.mockResolvedValueOnce(new Response(new ReadableStream({ pull: (c) => c.enqueue(chunk), cancel })));
+    await expect(requestGeminiInpaint(f.request, f.ports)).rejects.toThrow('invalid image');
+    expect(cancel).toHaveBeenCalledOnce();
     expect(f.decode).not.toHaveBeenCalled();
   });
 
@@ -53,12 +79,17 @@ describe('Paint private inpaint transport', () => {
     expect(await requestGeminiInpaint(f.request, f.ports)).toBeNull();
   });
 
+  it.each([0, NaN, 4097])('rejects an invalid decoded side length of %s', async (side) => {
+    const f = fixture();
+    f.decode.mockResolvedValueOnce({ naturalWidth: side, naturalHeight: side } as HTMLImageElement);
+    await expect(requestGeminiInpaint(f.request, f.ports)).rejects.toThrow('invalid image');
+  });
+
   it('rejects an unexpected generated aspect ratio', async () => {
     const f = fixture();
     f.decode.mockResolvedValueOnce({ naturalWidth: 512, naturalHeight: 256 } as HTMLImageElement);
     await expect(requestGeminiInpaint(f.request, f.ports)).rejects.toThrow('aspect ratio');
   });
-
   it('keeps standalone runtime synchronized with TypeScript', () => {
     const source = readFileSync(new URL('./engine/inpaint-transport.ts', import.meta.url), 'utf8');
     const runtime = readFileSync(new URL('../../public/paint/modules/inpaint-transport.js', import.meta.url), 'utf8');

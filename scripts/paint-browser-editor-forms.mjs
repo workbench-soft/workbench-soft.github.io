@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { drag } from './paint-browser-move.mjs';
+import { createPaintAudit } from './paint-browser-quality-audit.mjs';
 
 export async function verifyEditorForms(browser, url, axe) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, acceptDownloads: true });
@@ -13,14 +14,8 @@ export async function verifyEditorForms(browser, url, axe) {
     assert.equal(await dialog.getByRole('button', { name: 'Create image' }).isDisabled(), true);
     await dialog.getByRole('spinbutton', { name: 'Canvas width (px)' }).fill('320');
     await dialog.getByRole('spinbutton', { name: 'Canvas height (px)' }).fill('240');
-    await page.addScriptTag({ path: axe });
-    const violations = await page.evaluate(async () => {
-      const result = await window.axe.run(document, {
-        runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa'] },
-      });
-      return result.violations.map((item) => item.id);
-    });
-    assert.deepEqual(violations, []);
+    const audit = await createPaintAudit(page, axe);
+    await audit('New image dialog');
     await dialog.getByRole('button', { name: 'Create image' }).click();
     await page.waitForFunction(() => document.getElementById('image').width === 320);
     await page.locator('[data-tool="text"]').click();

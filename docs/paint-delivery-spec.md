@@ -257,6 +257,8 @@ Merged [#812](https://github.com/workbench-soft/workbench-soft.github.io/pull/81
 
 ### P08 — AI Inpainting and Gemini (P1; partial, actual provider unverified)
 
+- P08.2/P08.3 (2026-12-09): bound private Gemini response bodies to 32 MiB before parsing, release superseded response streams, and validate provider payloads before image decoding. Accept PNG, JPEG and WebP and require positive decoded dimensions no larger than 4096 pixels per axis. Preserve the square alignment check and the local launcher's HTTP error messages. Malformed replies must leave the mask, canvas and history intact and allow generation to be retried.
+
 - P08.2/P20.2: keep textured donor search out of the synchronous object-lift path; both worker and object lift use the same typed smooth solver, and the worker alone selects the optional texture callback.
 - P08.2/P20.2: keep provider generation and seam matching outside the startup editor bundle. Load generation only after capturing the selected crop, and Gemini seam matching before any private upload. Cancelled/superseded loads must never start a worker or provider request; preserve the strict 90,000-byte gzip gate and standalone/source parity.
 
@@ -405,6 +407,7 @@ See [React cutover verification and Windows acceptance](paint-react-cutover.md) 
 - P21.1: Apply relevant WCAG 2.2 AA requirements: names/roles/status announcements, keyboard order/shortcuts, focus return/traps, contrast, zoom/reflow, reduced motion and error recovery.
 - P21.2: Desktop/mobile/touch/stylus layout, no horizontal overflow or inaccessible controls, consistent icons/tooltips, smooth viewport movement, clear loading/progress/cancellation, accessible collaboration roles and presence.
 - P21.3: Playwright and axe-core plus manual keyboard, screen-reader and physical-device checks. Document gaps rather than claiming conformance from automated scans alone.
+- P21.3 browser audit (2026-12-09): bound each shared page and room scan to 15 seconds and fail with the name of the state if Chromium does not finish evaluating axe. Preserve the WCAG 2.2 AA rule set and report violation targets. Exercise the stalled, successful and violation paths separately.
 
 ### P22 — Automated verification (P0; partial)
 
