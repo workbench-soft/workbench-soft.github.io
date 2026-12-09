@@ -69,3 +69,12 @@ operations or treat a connection as a durable ACK.
   and the existing timeout.
 - **Limits** this fixes the test's expectation race, not proof that the
   underlying synchronization is correct. The real service run remains required.
+
+### 2026-12-10 Verify a V3 raster stroke interrupted before its first send
+
+- **Why** the V3 browser suite covers lost correction acknowledgements, but
+  does not show that a completed Canvas stroke survives a failed first send.
+- **Changes** interrupt the first raster request before the service sees it.
+  Reopen the saved membership, require the original request bytes to be retried,
+  and verify the durable revision and rendered pixels on both peers.
+- **Limits** the local Worker run MUST preserve the production V3 release gates.

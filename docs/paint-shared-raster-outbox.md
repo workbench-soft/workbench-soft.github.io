@@ -25,3 +25,8 @@ creation remains gated.
 The session tests cover durable raster writes, exact lost-response
 retry across reopen, competing journal reservations, revision
 conflicts, correction preservation and checkpoint contents.
+
+The authenticated browser suite also interrupts the first V3 raster commit
+before it reaches the local Worker. It requires the author's saved membership
+to resend the same request after reopening, obtain one durable acknowledgement
+at the next revision, and render the same updated pixels as the online peer.

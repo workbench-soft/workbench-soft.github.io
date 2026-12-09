@@ -1,0 +1,57 @@
+import assert from 'node:assert/strict';
+import { digest, draw } from './paint-browser-collaboration-utils.mjs';
+import { authorizedPage, waitRoomPixels } from './paint-browser-authenticated-ui.mjs';
+import { waitV3Generation } from './paint-browser-v3-service-actions.mjs';
+
+export async function verifyV3OfflineRaster({ editor, peer, url, content, serviceOrigin, errors }) {
+  const before = await waitV3Generation(peer, 1);
+  const raw = await digest(peer);
+  const requests = [];
+  const acknowledgements = [];
+  const context = editor.context();
+  const commits = serviceOrigin + '/v1/rooms/*/commits';
+  await context.route(commits, async (route) => {
+    if (route.request().method() !== 'POST') return route.continue();
+    if (requests.push(route.request().postData()) === 1) return route.abort('failed');
+    const response = await route.fetch();
+    acknowledgements.push(await response.json());
+    return route.fulfill({ response });
+  });
+
+  try {
+    await draw(editor, '#2b9bd0', { x: 90, y: 265 }, { x: 190, y: 300 });
+    await editor.waitForFunction(() => {
+      const state = window.paintAuthorized.status();
+      return state?.connection === 'offline' && state.pendingOperations === 1 && !state.durable;
+    });
+    assert.equal(requests.length, 1);
+    assert.equal((await waitV3Generation(peer, 1)).revision, before.revision);
+    assert.equal(await digest(peer), raw);
+
+    await editor.close();
+    const reopened = await authorizedPage(context, url, content, serviceOrigin, errors, true);
+    await reopened.getByRole('button', { name: 'Saved shared projects' }).click();
+    const saved = reopened.getByRole('dialog', { name: 'Saved shared projects' });
+    await saved.getByRole('button', { name: 'Reconnect and retry changes' }).click();
+    await saved.waitFor({ state: 'hidden' });
+    const after = await waitV3Generation(reopened, 1);
+    assert.equal(after.revision, before.revision + 1);
+    assert.equal(after.operations, before.operations + 1);
+    assert.deepEqual(requests, [requests[0], requests[0]], 'The saved stroke retries the exact request once');
+    assert.deepEqual(acknowledgements, [
+      {
+        v: 1,
+        type: 'ack',
+        id: JSON.parse(requests[0]).id,
+        revision: after.revision,
+        epoch: 1,
+        durable: true,
+      },
+    ]);
+    const recovered = await waitRoomPixels(peer, raw, { changed: true });
+    await waitRoomPixels(reopened, recovered);
+    return reopened;
+  } finally {
+    await context.unroute(commits);
+  }
+}

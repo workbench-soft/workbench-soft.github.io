@@ -4,6 +4,7 @@ import { joinRoom, roomInvite, shareRoom, waitRoomPixels, waitRoomSaved } from '
 import { browserDiagnostics } from './paint-browser-diagnostics.mjs';
 import { versionedHarness } from './paint-browser-versioned-harness.mjs';
 import { verifyLostV3Correction } from './paint-browser-v3-lost-correction.mjs';
+import { verifyV3OfflineRaster } from './paint-browser-v3-offline-raster.mjs';
 import { editExposure, replaceV3Generation, waitV3Generation } from './paint-browser-v3-service-actions.mjs';
 
 export async function verifyV3ServiceBrowser(browser, url) {
@@ -19,10 +20,12 @@ export async function verifyV3ServiceBrowser(browser, url) {
     await shareRoom(owner);
     const editorInvitation = await roomInvite(owner, 'editor');
     const viewerInvitation = await roomInvite(owner, 'viewer');
-    const peer = await client();
+    let peer = await client();
     await joinRoom(peer, editorInvitation, 'Independent editor');
     await waitV3Generation(peer, 1);
 
+    phase = 'offline raster journal replay after saved project reopen';
+    peer = await verifyV3OfflineRaster({ editor: peer, peer: owner, url, content, serviceOrigin, errors });
     phase = 'real raster and editable correction commits';
     await draw(owner, '#795c80', { x: 110, y: 70 }, { x: 210, y: 90 });
     await waitRoomSaved(owner);
@@ -77,7 +80,7 @@ export async function verifyV3ServiceBrowser(browser, url) {
     assert.equal((await waitV3Generation(viewer, 3)).revision, fresh.revision);
     assert.deepEqual(errors, [], 'V3 collaboration has no uncaught browser errors');
     console.log(
-      'V3 Paint: correction receipt replay and Undo/Redo, checkpoint, restore, and fresh viewer after service restart passed',
+      'V3 Paint: offline raster replay, correction receipt and Undo/Redo, checkpoint, restore, and fresh viewer after service restart passed',
     );
   } catch (error) {
     const diagnostics = await browserDiagnostics(contexts);
