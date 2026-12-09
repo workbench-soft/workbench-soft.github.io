@@ -28,6 +28,7 @@ export type PartSpec = {
   pneumatic?: PneumaticProfile;
   pivot?: boolean;
   releaseLatch?: boolean;
+  catapult?: { torque: number; speed: number };
   pivotOffset?: number;
   pivotLimit?: number;
   pivotTravel?: { min: number; max: number };
