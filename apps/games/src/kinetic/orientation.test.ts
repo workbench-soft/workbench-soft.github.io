@@ -14,6 +14,15 @@ it('keeps a level horizon on a sideways drag and makes the view follow the point
   expect(orbitBasis(view).right[2]).toBeCloseTo(0);
 });
 
+it('keeps the exact pitch and roll across repeated sideways steps', () => {
+  const view = { yaw: 0.5, pitch: 0.38, roll: 0 };
+  for (let step = 0; step < 12; step++) rotateOrbit(view, 20, 0);
+  expect(view.pitch).toBe(0.38);
+  expect(view.roll).toBe(0);
+  rotateOrbit(view, 0, 20);
+  expect(view.pitch).not.toBe(0.38);
+});
+
 it('matches Canvas, Three and editor hit testing with the camera rolled', () => {
   const view = { width: 920, height: 480, scale: 1, ox: 20, oy: 29, yaw: 0.6, pitch: 0.44, roll: 1.9 };
   const camera = new OrthographicCamera(0, 0, 0, 0, 1, 24000);
