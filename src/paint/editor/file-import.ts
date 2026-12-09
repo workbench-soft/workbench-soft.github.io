@@ -16,7 +16,7 @@ import { countRetainedLayerPixels } from '../engine/document-model.js';
 import { pixelBounds } from '../engine/pixel-bounds.js';
 import { createBlankImage } from '../engine/new-image.js';
 import { retainedPngs } from '../../../public/paint/modules/project-retained-png.js';
-import type { prepareImportedProjectPng } from '../engine/project-icc-png.js';
+import type { prepareImportArchive } from '../engine/image-import.js';
 import { requestEditorForm, canvasForm } from '../../../public/paint/modules/editor-forms.js';
 
 export async function openFile(file: File | undefined, asLayer = false) {
@@ -29,7 +29,7 @@ export async function openFile(file: File | undefined, asLayer = false) {
   const importer: typeof import('../engine/image-import.js') | null = await import(path).catch(() => null);
   if (generation !== model.documentRevisions.generation) return;
   if (!importer) return say('Could not open that image.');
-  let retainedPng: Awaited<ReturnType<typeof prepareImportedProjectPng>>;
+  let retainedPng: Awaited<ReturnType<typeof prepareImportArchive>>;
   await importer.importImageFile(file, asLayer, {
     busy: () =>
       Boolean(input.gesture || model.loadingProject || shared.sharedHold || (!asLayer && shared.sharedEditor?.active)),
@@ -40,8 +40,7 @@ export async function openFile(file: File | undefined, asLayer = false) {
       const image = new Image();
       image.src = url;
       await image.decode();
-      if (file.type === 'image/png' && !shared.sharedEditor?.active)
-        retainedPng = await readImportPng(file, image).catch(() => undefined);
+      if (!shared.sharedEditor?.active) retainedPng = await importer.prepareImportArchive(file, image);
       return image;
     },
     maxPixels: model.maxPixels,
@@ -67,12 +66,6 @@ export async function openFile(file: File | undefined, asLayer = false) {
     },
     say,
   });
-}
-
-async function readImportPng(file: Blob, image: HTMLImageElement) {
-  const path = '/paint/modules/project-icc-png.js';
-  const module: typeof import('../engine/project-icc-png.js') = await import(path);
-  return module.prepareImportedProjectPng(file, image.naturalWidth, image.naturalHeight);
 }
 
 export async function newImage() {
