@@ -29,7 +29,7 @@ function request(id?: string, expected = moderator, site = origin) {
 
 function fixture() {
   const authorize = vi.fn<(request: Request) => Promise<Response>>(async () => new Response(null, { status: 204 }));
-  const resolve = vi.fn((id: string) => id);
+  const resolve = vi.fn<(id: string) => string>((id) => id);
   const binding = {
     idFromName: resolve,
     get: () => ({ fetch: authorize }),

@@ -5,8 +5,9 @@ import { CUSTOM_OWNER_HEADERS, ownerError } from './machine-custom-owner-path.ts
 import { MODERATOR_READY_PATH, moderatorReadinessEnabled, type CommunityEnv } from './machine-community-path.ts';
 import { authenticateCommunityProfile } from './machine-community-forward.ts';
 
+const denied = () => ownerError(404, 'Not found');
+
 export async function moderatorReadiness(request: Request, binding: DurableObjectNamespace, env: CommunityEnv) {
-  const denied = () => ownerError(404, 'Not found');
   if (
     new URL(request.url).pathname !== MODERATOR_READY_PATH ||
     !moderatorReadinessEnabled(env) ||
