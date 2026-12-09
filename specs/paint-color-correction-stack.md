@@ -155,6 +155,11 @@ available. Keep the check bounded by the existing sample count.
   independent reference, enforce exact source bytes and corrected pixels
   across save and recovery, and exercise ordinary PNG reading with an invalid
   private source payload.
+- Restore an authored PNG carrier through bounded sRGB scanlines with IDAT
+  checksum and decoded row validation to avoid a second alpha conversion.
+  A missing archive decoder or unfamiliar PNG layout MUST use the native
+  decode path. An unsupported input profile MUST use the decoded sRGB
+  fallback and preserve the original source where supported.
 
 ## 2026-12-10: Verify Auto against professional reference edits (W07)
 
