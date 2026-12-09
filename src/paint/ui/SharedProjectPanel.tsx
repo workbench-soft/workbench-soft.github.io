@@ -3,6 +3,7 @@ import { editorSaveMessage, editorStatusErrors, needsLeaveConfirmation } from '.
 import type { EditorStatusPort, EditorStatusSnapshot } from '../collaboration/editor-status-types';
 import { useSharedConfirmation } from './use-shared-confirmation';
 import { SharedRevokeButton } from './SharedRevokeButton';
+import { SharedHistoricalProjectPanel } from './SharedHistoricalProjectPanel';
 
 export function SharedProjectPanel({
   state,
@@ -31,6 +32,7 @@ export function SharedProjectPanel({
     if (needsLeaveConfirmation(state)) change(true);
     else void run(port.leave);
   }
+  if (state.historicalEpoch !== undefined) return <SharedHistoricalProjectPanel state={state} port={port} />;
   return (
     <section className="shared-project-panel" aria-label="Shared project">
       <strong>{state.projectName}</strong>
