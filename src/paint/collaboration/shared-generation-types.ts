@@ -6,3 +6,10 @@ export type SharedGenerations = Readonly<{
   revision: number;
   retained: readonly SharedGeneration[];
 }>;
+
+export type SharedGenerationDraft = Readonly<{
+  reason: 'resize' | 'checkpoint' | 'restore';
+  retryable: boolean;
+  discardable?: boolean;
+  acknowledged?: boolean;
+}>;
