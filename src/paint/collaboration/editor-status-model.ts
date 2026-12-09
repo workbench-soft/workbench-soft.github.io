@@ -71,7 +71,8 @@ export function editorConnectionLabel(state: EditorStatusSnapshot) {
 }
 
 export function editorSaveMessage(state: EditorStatusSnapshot) {
-  if (state.replacementDraft) return 'Saved replacement draft. Its server outcome must still be reconciled.';
+  if (state.replacementDraft)
+    return 'Saved replacement draft. Reconnect to reconcile it with the current server artwork.';
   if (state.historicalEpoch !== undefined)
     return 'Verified previous server version. Current shared artwork is unchanged.';
   if (state.durable && !state.pendingOperations && !state.error) return 'Server save confirmed.';
