@@ -13,8 +13,14 @@ export const CATALOGUE_CATEGORIES: readonly CatalogueCategory[] = [
     id: 'levers-and-joints',
     target: 18,
     families: [
-      ['pivoted-beam', ['lever', 'seesaw', 'offsetLever', 'reverseOffsetLever', 'limitedHinge']],
+      [
+        'pivoted-beam',
+        ['lever', 'seesaw', 'offsetLever', 'reverseOffsetLever', 'limitedHinge', 'compactSeesaw', 'shallowSeesaw'],
+      ],
       ['rigid-attachment', ['rigidMount']],
+      ['one-direction-hinge', ['compactSwingDoor', 'wideSwingDoor', 'reverseSwingDoor', 'narrowSwingDoor']],
+      ['counterbalanced-pivot', ['lightCounterLever', 'heavyCounterLever', 'reverseCounterLever']],
+      ['pendulum', ['shortPendulum', 'longPendulum', 'heavyPendulum']],
     ],
   },
   {
@@ -27,6 +33,8 @@ export const CATALOGUE_CATEGORIES: readonly CatalogueCategory[] = [
       ['powered-pulley', ['pulleyDrive', 'pulleyTorqueLight', 'pulleyTorqueHeavy']],
       ['free-gear', ['gearSmall', 'gearLarge', 'gearPinion', 'gearGiant']],
       ['free-pulley', ['pulleySmall', 'pulleyLarge', 'pulleyCompact', 'pulleyGiant']],
+      ['inertial-storage', ['flywheel']],
+      ['ratchet', ['ratchetPulley']],
     ],
   },
   {

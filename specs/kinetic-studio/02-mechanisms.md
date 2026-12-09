@@ -73,6 +73,9 @@ kinds. Ring centres and guide openings are represented by compound fixtures.
 The one-way shelf supports cargo on its marked face, including after rotation.
 A compliant plate moves along a bounded axis and uses a damped spring to return
 to rest. Off-centre blocks expose their mass bias in the inspector and scene.
+The hinge and rotation rows contain 18 and 24 kinds. Doors stop at the
+closed pose, weighted levers and pendulums use a fixed axle, the flywheel
+stores angular momentum, and the ratchet holds the last reached tooth.
 
 ## M04 — Механические связи (P0/P1)
 

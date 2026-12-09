@@ -28,6 +28,8 @@ export type PartSpec = {
   releaseLatch?: boolean;
   pivotOffset?: number;
   pivotLimit?: number;
+  pivotTravel?: { min: number; max: number };
+  ratchet?: number;
   slide?: { travel: number; speed?: number; force?: number };
   winch?: { speed: number; force: number; minimum: number; payout?: number };
   spring?: { frequency: number; damping: number };

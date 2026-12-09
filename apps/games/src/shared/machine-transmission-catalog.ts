@@ -1,4 +1,5 @@
 import { structure, type PartSpec } from './machine-materials.ts';
+import { ROTATIONAL_STORAGE } from './machine-rotational-storage-catalog.ts';
 import { TORQUE_DRIVES } from './machine-torque-catalog.ts';
 import { FRICTION_CLUTCHES } from './machine-friction-catalog.ts';
 
@@ -44,4 +45,5 @@ export const TRANSMISSIONS = {
     signal: 'actuator',
     detail: 'Drives a belt only while its electrical input is on.',
   } as PartSpec,
+  ...ROTATIONAL_STORAGE,
 } as const;

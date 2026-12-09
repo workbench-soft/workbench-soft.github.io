@@ -1,3 +1,4 @@
+import { PIVOT_ROTOR_MISSIONS } from './machine-pivot-rotor-missions.ts';
 import type { Authored } from './machine-puzzle-builder.ts';
 import { STARTER_MISSIONS } from './machine-authored-starter.ts';
 import { HYBRID } from './machine-authored-hybrid.ts';
@@ -74,6 +75,7 @@ export const AUTHORED = [
   ...Object.entries(CONTACT_SURFACES).map(([kind, spec]) =>
     support(kind as keyof typeof CONTACT_SURFACES, spec.name + ' landing', spec.detail!),
   ),
+  ...PIVOT_ROTOR_MISSIONS,
 ] as const;
 
 export const authoredId = (index: number) => -2 - index;

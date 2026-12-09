@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Kinetic Studio adds swing doors, counterweighted levers, pendulums, a flywheel and a ratchet pulley, with practice missions.
+
 - Kinetic Studio adds 31 mechanical parts and matching practice missions, including hollow rings, shaped guides, a one-way shelf and spring bumpers.
 
 - Paint: skip automatic vibrance when it would clip sampled highlight detail.

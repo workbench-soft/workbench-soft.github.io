@@ -11871,5 +11871,457 @@
         "kind": "dampedBumper"
       }
     ]
+  },
+  {
+    "title": "Compact seesaw workshop",
+    "description": "Balanced at the central pivot. Deliver a load to one end to tip the opposite end up. Intercept the falling ball near the axle.",
+    "hint": "Align the pivot under the ball before running the workshop.",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 480,
+        "y": 110,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "deliver",
+        "x": 480,
+        "y": 268,
+        "viaIds": ["role-axle"]
+      }
+    ],
+    "inventory": {
+      "compactSeesaw": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-axle",
+        "kind": "compactSeesaw"
+      }
+    ]
+  },
+  {
+    "title": "Shallow-travel seesaw workshop",
+    "description": "Balanced at the central pivot. Deliver a load to one end to tip the opposite end up. Intercept the falling ball near the axle.",
+    "hint": "Align the pivot under the ball before running the workshop.",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 480,
+        "y": 110,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "deliver",
+        "x": 480,
+        "y": 268,
+        "viaIds": ["role-axle"]
+      }
+    ],
+    "inventory": {
+      "shallowSeesaw": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-axle",
+        "kind": "shallowSeesaw"
+      }
+    ]
+  },
+  {
+    "title": "Compact swing door workshop",
+    "description": "An edge-mounted door opens along its permitted arc and stops at the closed position. Intercept the falling ball near the axle.",
+    "hint": "Align the pivot under the ball before running the workshop.",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 480,
+        "y": 110,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "deliver",
+        "x": 480,
+        "y": 268,
+        "viaIds": ["role-axle"]
+      }
+    ],
+    "inventory": {
+      "compactSwingDoor": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-axle",
+        "kind": "compactSwingDoor"
+      }
+    ]
+  },
+  {
+    "title": "Wide swing door workshop",
+    "description": "An edge-mounted door opens along its permitted arc and stops at the closed position. Intercept the falling ball near the axle.",
+    "hint": "Align the pivot under the ball before running the workshop.",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 480,
+        "y": 110,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "deliver",
+        "x": 480,
+        "y": 268,
+        "viaIds": ["role-axle"]
+      }
+    ],
+    "inventory": {
+      "wideSwingDoor": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-axle",
+        "kind": "wideSwingDoor"
+      }
+    ]
+  },
+  {
+    "title": "Reverse swing door workshop",
+    "description": "An edge-mounted door opens along its permitted arc and stops at the closed position. Intercept the falling ball near the axle.",
+    "hint": "Align the pivot under the ball before running the workshop.",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 480,
+        "y": 110,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "deliver",
+        "x": 480,
+        "y": 268,
+        "viaIds": ["role-axle"]
+      }
+    ],
+    "inventory": {
+      "reverseSwingDoor": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-axle",
+        "kind": "reverseSwingDoor"
+      }
+    ]
+  },
+  {
+    "title": "Short-travel swing door workshop",
+    "description": "An edge-mounted door opens along its permitted arc and stops at the closed position. Intercept the falling ball near the axle.",
+    "hint": "Align the pivot under the ball before running the workshop.",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 480,
+        "y": 110,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "deliver",
+        "x": 480,
+        "y": 268,
+        "viaIds": ["role-axle"]
+      }
+    ],
+    "inventory": {
+      "narrowSwingDoor": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-axle",
+        "kind": "narrowSwingDoor"
+      }
+    ]
+  },
+  {
+    "title": "Light counterweighted lever workshop",
+    "description": "Internal ballast offsets the lever’s balance. Apply cargo on the light arm to lift the marked end. Intercept the falling ball near the axle.",
+    "hint": "Align the pivot under the ball before running the workshop.",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 480,
+        "y": 110,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "deliver",
+        "x": 480,
+        "y": 268,
+        "viaIds": ["role-axle"]
+      }
+    ],
+    "inventory": {
+      "lightCounterLever": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-axle",
+        "kind": "lightCounterLever"
+      }
+    ]
+  },
+  {
+    "title": "Heavy counterweighted lever workshop",
+    "description": "Internal ballast offsets the lever’s balance. Apply cargo on the light arm to lift the marked end. Intercept the falling ball near the axle.",
+    "hint": "Align the pivot under the ball before running the workshop.",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 480,
+        "y": 110,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "deliver",
+        "x": 480,
+        "y": 268,
+        "viaIds": ["role-axle"]
+      }
+    ],
+    "inventory": {
+      "heavyCounterLever": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-axle",
+        "kind": "heavyCounterLever"
+      }
+    ]
+  },
+  {
+    "title": "Reverse counterweighted lever workshop",
+    "description": "Internal ballast offsets the lever’s balance. Apply cargo on the light arm to lift the marked end. Intercept the falling ball near the axle.",
+    "hint": "Align the pivot under the ball before running the workshop.",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 480,
+        "y": 110,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "deliver",
+        "x": 480,
+        "y": 268,
+        "viaIds": ["role-axle"]
+      }
+    ],
+    "inventory": {
+      "reverseCounterLever": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-axle",
+        "kind": "reverseCounterLever"
+      }
+    ]
+  },
+  {
+    "title": "Short pendulum workshop",
+    "description": "Hangs from one end and swings under gravity. Length and mass affect how it pushes nearby cargo. Intercept the falling ball near the axle.",
+    "hint": "Align the pivot under the ball before running the workshop.",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 480,
+        "y": 110,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "deliver",
+        "x": 480,
+        "y": 268,
+        "viaIds": ["role-axle"]
+      }
+    ],
+    "inventory": {
+      "shortPendulum": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-axle",
+        "kind": "shortPendulum"
+      }
+    ]
+  },
+  {
+    "title": "Long pendulum workshop",
+    "description": "Hangs from one end and swings under gravity. Length and mass affect how it pushes nearby cargo. Intercept the falling ball near the axle.",
+    "hint": "Align the pivot under the ball before running the workshop.",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 480,
+        "y": 110,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "deliver",
+        "x": 480,
+        "y": 268,
+        "viaIds": ["role-axle"]
+      }
+    ],
+    "inventory": {
+      "longPendulum": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-axle",
+        "kind": "longPendulum"
+      }
+    ]
+  },
+  {
+    "title": "Heavy pendulum workshop",
+    "description": "Hangs from one end and swings under gravity. Length and mass affect how it pushes nearby cargo. Intercept the falling ball near the axle.",
+    "hint": "Align the pivot under the ball before running the workshop.",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 480,
+        "y": 110,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "deliver",
+        "x": 480,
+        "y": 268,
+        "viaIds": ["role-axle"]
+      }
+    ],
+    "inventory": {
+      "heavyPendulum": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-axle",
+        "kind": "heavyPendulum"
+      }
+    ]
+  },
+  {
+    "title": "Flywheel workshop",
+    "description": "A heavy free rotor stores angular momentum. Connect it by belt to carry motion through a pause in drive. Drive the receiver counterclockwise with a belt.",
+    "hint": "Connect a motor pulley to the receiver.",
+    "parts": [
+      {
+        "id": "challenge-rotor",
+        "kind": "flywheel",
+        "x": 650,
+        "y": 300,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-rotor",
+        "kind": "spin",
+        "x": 650,
+        "y": 300,
+        "spin": -1.7
+      }
+    ],
+    "inventory": {
+      "pulleyDrive": 1
+    },
+    "budget": 1,
+    "transmissions": 1
+  },
+  {
+    "title": "Ratchet pulley workshop",
+    "description": "Runs counterclockwise. Reverse loading takes up at most one tooth before the catch holds. Drive the receiver counterclockwise with a belt.",
+    "hint": "Connect a motor pulley to the receiver.",
+    "parts": [
+      {
+        "id": "challenge-rotor",
+        "kind": "ratchetPulley",
+        "x": 650,
+        "y": 300,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-rotor",
+        "kind": "spin",
+        "x": 650,
+        "y": 300,
+        "spin": -2.6
+      }
+    ],
+    "inventory": {
+      "pulleyDrive": 1
+    },
+    "budget": 1,
+    "transmissions": 1
   }
 ]

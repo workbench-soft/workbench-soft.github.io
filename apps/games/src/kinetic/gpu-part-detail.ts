@@ -1,3 +1,4 @@
+import { pivotGeometry } from './gpu-pivot-detail.ts';
 import { BoxGeometry, CylinderGeometry, TorusGeometry, type BufferGeometry } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { rackGeometry } from './gpu-rack-detail.ts';
@@ -50,15 +51,10 @@ export function detailGeometry(kind: Kind): BufferGeometry | undefined {
     return detail;
   }
   if (spec.oneWay) return new BoxGeometry(spec.w - 8, 2, 3).translate(0, spec.h / 2 - 2, 0);
-  if (spec.massOffsetX !== undefined)
-    return new CylinderGeometry(4, 4, 3, 12).rotateX(Math.PI / 2).translate(spec.massOffsetX, 0, 0);
   if (spec.weldMount) return new BoxGeometry(18, 12, 7);
   if (spec.rack) return rackGeometry(spec.w, spec.h);
   if (spec.slide) return new BoxGeometry(spec.w * 0.75, 4, 3);
-  if (spec.pivot) {
-    const axle = new CylinderGeometry(8, 8, 7, 20).rotateX(Math.PI / 2);
-    return axle.translate(spec.pivotOffset ?? 0, 0, 0);
-  }
+  if (spec.pivot || spec.massOffsetX !== undefined) return pivotGeometry(spec);
   if (spec.field === 'fan') {
     const ring = new TorusGeometry(17, 2.5, 8, 24);
     const blades = Array.from({ length: 3 }, (_, i) =>
