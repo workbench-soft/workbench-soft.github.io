@@ -16,24 +16,27 @@ import { importImageFile } from '../engine/image-import.js';
 import { countRetainedLayerPixels } from '../engine/document-model.js';
 import { pixelBounds } from '../engine/pixel-bounds.js';
 import { createBlankImage } from '../engine/new-image.js';
+import { retainedPngs } from '../../../public/paint/modules/project-retained-png.js';
+import type { prepareImportedProjectPng } from '../engine/project-icc-png.js';
 import { requestEditorForm, canvasForm } from '../../../public/paint/modules/editor-forms.js';
 
 export function openFile(file: File | undefined, asLayer = false) {
   if (shared.sharedEditor?.active && !asLayer) return blockSharedChange();
   if (shared.sharedHold || shared.sharedDocumentEdits.pending || !shared.sharedDocumentEdits.access('add').allowed)
     return;
+  let retainedPng: Awaited<ReturnType<typeof prepareImportedProjectPng>>;
   void importImageFile(file, asLayer, {
     busy: () => Boolean(input.gesture || model.loadingProject),
     generation: () => model.documentRevisions.generation,
     createUrl: (file) => URL.createObjectURL(file),
     revokeUrl: (url) => URL.revokeObjectURL(url),
-    load: (url) =>
-      new Promise((resolve, reject) => {
-        const img = new Image();
-        img.onload = () => resolve(img);
-        img.onerror = reject;
-        img.src = url;
-      }),
+    async load(url) {
+      const image = new Image();
+      image.src = url;
+      await image.decode();
+      if (file?.type === 'image/png' && !asLayer) retainedPng = await readImportPng(file, image).catch(() => undefined);
+      return image;
+    },
     maxPixels: model.maxPixels,
     maxLayerPixels: model.maxLayerPixels,
     documentSize: () => ({ width: surfaces.image.width, height: surfaces.image.height }),
@@ -45,6 +48,7 @@ export function openFile(file: File | undefined, asLayer = false) {
     replaceDocument(img, w, h, name) {
       resetCanvas(w, h);
       model.ctx.drawImage(img, 0, 0);
+      if (retainedPng) retainedPngs.set(model.ctx.canvas, retainedPng);
       renderDocument();
       renderLayers(true);
       startRecent(name);
@@ -52,6 +56,12 @@ export function openFile(file: File | undefined, asLayer = false) {
     },
     say,
   });
+}
+
+async function readImportPng(file: Blob, image: HTMLImageElement) {
+  const path = '/paint/modules/project-icc-png.js';
+  const module: typeof import('../engine/project-icc-png.js') = await import(path);
+  return module.prepareImportedProjectPng(file, image.naturalWidth, image.naturalHeight);
 }
 
 export async function newImage() {

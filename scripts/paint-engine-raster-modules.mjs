@@ -22,6 +22,7 @@ export const rasterModules = [
   'pixel-bounds',
   'import-geometry',
   'export-image',
+  'export-rgba-png',
   'export-job',
   'export-controller',
   'export-fields',

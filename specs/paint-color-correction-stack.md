@@ -127,3 +127,16 @@ available. Keep the check bounded by the existing sample count.
   the admitted sample. Manual controls and locks MUST keep their prior behavior.
 - A real-image review MUST retain source attribution, image pairs, renderer
   equivalence and pixel metrics. See [W07 review](../docs/paint-auto-photographic-review.md).
+
+## 2026-12-09: Retain tagged PNGs and export exact sRGB (W08)
+
+- Opening a validated ICC-tagged PNG directly MUST preserve its original file
+  bytes in portable saves and recovery while the source canvas is unchanged.
+  Non-destructive corrections MUST keep the working raster and editable recipe
+  separate. An altered raster MUST use its own pixels when saved.
+- Transparent PNG export MUST write the prepared canvas's straight RGBA bytes
+  in sRGB. PNG encoding MUST read bounded row strips and avoid a startup asset
+  request. Browsers without the streaming encoder MAY use their native encoder.
+- Browser checks MUST compare ICC conversion with an independent reference and
+  compare all pixels through preview, Apply, Undo/Redo, recovery, saved-project
+  reopen and PNG export. See the [manual reference](../docs/paint-color-correction-reference.md#manual-tagged-profile-roundtrip).

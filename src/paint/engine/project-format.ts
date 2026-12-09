@@ -4,6 +4,7 @@ import { encodeRasterSource } from './raster-transform-storage.js';
 import { projectHeader, validLayerKey } from './project-validation.js';
 import type { ObjectIdentity } from './smart-object-layer-types.js';
 import type { Cache, Raster } from './raster-transform-storage-types.js';
+import { retainedPngs } from './project-retained-png.js';
 
 export { projectHeader, validateProject, validateLayer } from './project-validation.js';
 
@@ -28,9 +29,11 @@ export function encodeProject<L extends PortableLayer>(
     ...projectHeader(width, height, layers, activeId),
     layers: layers.map(({ canvas, id: _id, ...metadata }) => {
       const originalRaster = encodeRasterSource(canvas, cache);
+      const retained = retainedPngs.get(canvas)?.url;
       return {
         ...metadata,
-        png: canvas.toDataURL('image/png'),
+        png: retained ?? canvas.toDataURL('image/png'),
+        ...(retained ? { retainedSourcePng: true } : {}),
         ...(originalRaster ? { originalRaster } : {}),
       };
     }),
