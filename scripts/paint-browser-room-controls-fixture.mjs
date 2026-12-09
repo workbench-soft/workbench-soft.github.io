@@ -75,7 +75,7 @@ window.paintRoomControls = {
     dispose?.();
     status.dispose();
   },
-  status: () => status.attach(),
+  status: (historical) => status.attach(historical),
   local: () => update({ mode: 'local', busy: false }),
   stale: () => {
     stale = true;
