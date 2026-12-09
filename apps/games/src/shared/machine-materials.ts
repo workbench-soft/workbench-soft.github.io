@@ -41,6 +41,7 @@ export type PartSpec = {
   rack?: boolean;
   weldMount?: boolean;
   detail?: string;
+  rockAngle?: number;
   sensorMode?: 'momentary' | 'limit' | 'pressure';
   sensorMass?: number;
   timerTicks?: number;

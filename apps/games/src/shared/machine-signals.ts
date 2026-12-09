@@ -1,5 +1,6 @@
 import type { World } from 'planck';
 import { PARTS, type Body, type Link } from './machine.ts';
+import { sampleRockers } from './machine-rocker-signals.ts';
 import { trackSignalSensors } from './machine-sensor-contacts.ts';
 import { PPM, type Entry } from './machine-physics-bodies.ts';
 import { prepareMechanism } from './machine-mechanism-handlers.ts';
@@ -30,8 +31,10 @@ export function configureSignals(world: World, entries: Entry[], items: Body[], 
   let tick = 0;
   registerSignalInspection(items, () => ({ tick, pending }));
   trackSignalSensors(world, entries, active, history);
+  const updateRockers = sampleRockers(entries, active, history);
   return () => {
     tick++;
+    updateRockers();
     for (const node of nodes) {
       const { model, body, axle } = node.entry;
       const id = model.id;

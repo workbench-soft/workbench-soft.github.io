@@ -54,7 +54,7 @@ export function PartIcon({ kind }: { kind: Kind }) {
       {p.signal === 'sensor' ? (
         <path d="M28 32h44" stroke="#182b40" strokeWidth="3" strokeDasharray={p.sensorMode ? undefined : '4 3'} />
       ) : null}
-      {p.sensorMode === 'pressure' || p.sensorMode === 'limit' ? (
+      {p.sensorMode === 'pressure' || (p.sensorMode === 'limit' && p.rockAngle === undefined) ? (
         <text x="50" y="26" textAnchor="middle" fontSize="9" fontWeight="bold" fill="#182b40">
           {p.sensorMode === 'pressure' ? '2 kg' : 'LIMIT'}
         </text>

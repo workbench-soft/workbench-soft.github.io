@@ -12323,5 +12323,453 @@
     },
     "budget": 1,
     "transmissions": 1
+  },
+  {
+    "title": "Mini domino workshop",
+    "description": "Guide the bowling ball into the tile so it tips over.",
+    "hint": "Use a ramp to move the ball sideways. The low domino needs a lower ramp.",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "bowling",
+        "x": 380,
+        "y": 80,
+        "a": 0
+      },
+      {
+        "id": "challenge-tile",
+        "kind": "miniDomino",
+        "x": 550,
+        "y": 280,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor",
+        "kind": "beam",
+        "x": 550,
+        "y": 310,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-tile",
+        "kind": "topple",
+        "x": 550,
+        "y": 270,
+        "via": "bowling"
+      }
+    ],
+    "inventory": {
+      "ramp": 1
+    },
+    "budget": 1
+  },
+  {
+    "title": "Narrow domino workshop",
+    "description": "Guide the bowling ball into the tile so it tips over.",
+    "hint": "Use a ramp to move the ball sideways. The low domino needs a lower ramp.",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "bowling",
+        "x": 380,
+        "y": 80,
+        "a": 0
+      },
+      {
+        "id": "challenge-tile",
+        "kind": "narrowDomino",
+        "x": 550,
+        "y": 268,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor",
+        "kind": "beam",
+        "x": 550,
+        "y": 310,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-tile",
+        "kind": "topple",
+        "x": 550,
+        "y": 270,
+        "via": "bowling"
+      }
+    ],
+    "inventory": {
+      "ramp": 1
+    },
+    "budget": 1
+  },
+  {
+    "title": "Wide-base domino workshop",
+    "description": "Guide the bowling ball into the tile so it tips over.",
+    "hint": "Use a ramp to move the ball sideways. The low domino needs a lower ramp.",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "bowling",
+        "x": 380,
+        "y": 80,
+        "a": 0
+      },
+      {
+        "id": "challenge-tile",
+        "kind": "broadDomino",
+        "x": 550,
+        "y": 269,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor",
+        "kind": "beam",
+        "x": 550,
+        "y": 310,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-tile",
+        "kind": "topple",
+        "x": 550,
+        "y": 270,
+        "via": "bowling"
+      }
+    ],
+    "inventory": {
+      "ramp": 1
+    },
+    "budget": 1
+  },
+  {
+    "title": "Low domino workshop",
+    "description": "Guide the bowling ball into the tile so it tips over.",
+    "hint": "Use a ramp to move the ball sideways. The low domino needs a lower ramp.",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "bowling",
+        "x": 380,
+        "y": 80,
+        "a": 0
+      },
+      {
+        "id": "challenge-tile",
+        "kind": "lowDomino",
+        "x": 550,
+        "y": 282.5,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor",
+        "kind": "beam",
+        "x": 550,
+        "y": 310,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-tile",
+        "kind": "topple",
+        "x": 550,
+        "y": 270,
+        "via": "bowling"
+      }
+    ],
+    "inventory": {
+      "ramp": 1
+    },
+    "budget": 1
+  },
+  {
+    "title": "High-grip domino workshop",
+    "description": "Guide the bowling ball into the tile so it tips over.",
+    "hint": "Use a ramp to move the ball sideways. The low domino needs a lower ramp.",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "bowling",
+        "x": 380,
+        "y": 80,
+        "a": 0
+      },
+      {
+        "id": "challenge-tile",
+        "kind": "gripDomino",
+        "x": 550,
+        "y": 267,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor",
+        "kind": "beam",
+        "x": 550,
+        "y": 310,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-tile",
+        "kind": "topple",
+        "x": 550,
+        "y": 270,
+        "via": "bowling"
+      }
+    ],
+    "inventory": {
+      "ramp": 1
+    },
+    "budget": 1
+  },
+  {
+    "title": "Weighted domino workshop",
+    "description": "Guide the bowling ball into the tile so it tips over.",
+    "hint": "Use a ramp to move the ball sideways. The low domino needs a lower ramp.",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "bowling",
+        "x": 380,
+        "y": 80,
+        "a": 0
+      },
+      {
+        "id": "challenge-tile",
+        "kind": "leadDomino",
+        "x": 550,
+        "y": 262,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor",
+        "kind": "beam",
+        "x": 550,
+        "y": 310,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-tile",
+        "kind": "topple",
+        "x": 550,
+        "y": 270,
+        "via": "bowling"
+      }
+    ],
+    "inventory": {
+      "ramp": 1
+    },
+    "budget": 1
+  },
+  {
+    "title": "Impact panel workshop",
+    "description": "Use the falling weight to tip the panel and turn the receiver pulley.",
+    "hint": "Put the short axle end to the left of the falling weight, then wire the output to the pulley.",
+    "parts": [
+      {
+        "id": "challenge-weight",
+        "kind": "weight",
+        "x": 516,
+        "y": 95,
+        "a": 0
+      },
+      {
+        "id": "challenge-pulley",
+        "kind": "switchedPulley",
+        "x": 715,
+        "y": 300,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-pulley",
+        "kind": "spin",
+        "x": 715,
+        "y": 300,
+        "spin": -1.5,
+        "evidence": {
+          "schemaVersion": 1,
+          "sequence": [
+            {
+              "type": "signal-high",
+              "sourceId": "role-panel",
+              "targetId": "challenge-pulley",
+              "sourcePort": "signal-out",
+              "targetPort": "signal-in"
+            }
+          ]
+        }
+      }
+    ],
+    "inventory": {
+      "impactPanel": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-panel",
+        "kind": "impactPanel"
+      }
+    ],
+    "wires": 1
+  },
+  {
+    "title": "Weighted rocker switch workshop",
+    "description": "Use the falling weight to tip the panel and turn the receiver pulley.",
+    "hint": "Put the short axle end to the left of the falling weight, then wire the output to the pulley.",
+    "parts": [
+      {
+        "id": "challenge-weight",
+        "kind": "weight",
+        "x": 516,
+        "y": 95,
+        "a": 0
+      },
+      {
+        "id": "challenge-pulley",
+        "kind": "switchedPulley",
+        "x": 715,
+        "y": 300,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-pulley",
+        "kind": "spin",
+        "x": 715,
+        "y": 300,
+        "spin": -1.5,
+        "evidence": {
+          "schemaVersion": 1,
+          "sequence": [
+            {
+              "type": "signal-high",
+              "sourceId": "role-panel",
+              "targetId": "challenge-pulley",
+              "sourcePort": "signal-out",
+              "targetPort": "signal-in"
+            }
+          ]
+        }
+      }
+    ],
+    "inventory": {
+      "rockerSwitch": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-panel",
+        "kind": "rockerSwitch"
+      }
+    ],
+    "wires": 1
+  },
+  {
+    "title": "Precision air jet workshop",
+    "description": "Guide the falling brass ball sideways with the narrow jet.",
+    "hint": "Put the jet to the left of the ball. Aim it directly at the ball.",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 410,
+        "y": 130,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "x": 510,
+        "y": 175,
+        "kind": "deliver",
+        "via": "precisionJet"
+      }
+    ],
+    "inventory": {
+      "precisionJet": 1
+    },
+    "budget": 1
+  },
+  {
+    "title": "Gentle blower workshop",
+    "description": "Nudge the light cork ball toward the receiver using the short, broad airflow.",
+    "hint": "Place the blower close to the jumping-off point.",
+    "parts": [
+      {
+        "id": "challenge-cork",
+        "kind": "cork",
+        "x": 410,
+        "y": 130,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-cork",
+        "x": 458,
+        "y": 145,
+        "kind": "deliver",
+        "via": "gentleFan"
+      }
+    ],
+    "inventory": {
+      "gentleFan": 1
+    },
+    "budget": 1
+  },
+  {
+    "title": "Mixed-metal repeller workshop",
+    "description": "Repel the steel bearing and iron weight into separate receivers.",
+    "hint": "Place the repeller between the two falling loads.",
+    "parts": [
+      {
+        "id": "challenge-steel",
+        "kind": "steel",
+        "x": 385,
+        "y": 125,
+        "a": 0
+      },
+      {
+        "id": "challenge-iron",
+        "kind": "weight",
+        "x": 535,
+        "y": 125,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-steel",
+        "x": 316,
+        "y": 175,
+        "kind": "deliver",
+        "via": "mixedMetalRepeller"
+      },
+      {
+        "id": "challenge-iron",
+        "x": 593,
+        "y": 189,
+        "kind": "deliver",
+        "via": "mixedMetalRepeller"
+      }
+    ],
+    "inventory": {
+      "mixedMetalRepeller": 1
+    },
+    "budget": 1,
+    "completion": "accumulate"
   }
 ]

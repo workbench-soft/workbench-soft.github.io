@@ -193,10 +193,11 @@ per-variant physics, presentation, inspector and mission acceptance evidence.
 
 ## Payloads, guides and materials
 
-The source inventory has 177 stable kinds and 79 mapped behavior families.
+The source inventory has 188 stable kinds and 80 mapped behavior families.
 Payloads (20), guides (24), materials and elasticity (16), levers and
-joints (18), and rotation (24) meet their numerical targets. The audit
-reports 23 kinds below the 200-kind minimum and 46 open matrix slots.
+joints (18), rotation (24), dominoes and triggers (12), and air and magnets
+(14) meet their numerical targets. The audit reports 12 kinds below the
+200-kind minimum and 34 open matrix slots.
 
 | Category              | Registered | Target | Missing |
 | --------------------- | ---------: | -----: | ------: |
@@ -209,7 +210,7 @@ reports 23 kinds below the 200-kind minimum and 46 open matrix slots.
 | Animals and toys      |          1 |     12 |      11 |
 | Goals and special     |          0 |     12 |      12 |
 
-The 45 added kinds each have an appended authored mission. Their scene
+The 56 added kinds each have an appended authored mission. Their scene
 geometry, preview and catalogue tiles share the dimensions of native
 fixtures. The one-way shelf filters backside contacts in the solver.
 Spring bumpers use a native slider and distance spring; the run budget
@@ -221,3 +222,8 @@ The hinge examples add limited swing doors, counterweighted beams and
 pendulums. A flywheel of the same diameter as the large pulley has more
 angular inertia. The ratchet uses native angular limits and a 15° tooth
 pitch to retain position under backdrive.
+
+The impact lessons use different tile footprints and masses. The rocker
+outputs depend on axle deflection and clear when ballast returns the panel.
+Two new blowers have distinct ranges and cones, and the mixed-metal
+repeller affects steel and iron without affecting brass.
