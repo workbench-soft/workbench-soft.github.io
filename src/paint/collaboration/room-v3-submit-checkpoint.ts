@@ -1,5 +1,6 @@
 import { SharedRoomFailure, type RoomCredential } from './room-api';
-import { admitV3Checkpoint, requireCheckpointReceipt } from './room-v3-checkpoint-draft';
+import { admitV3Checkpoint } from './room-v3-checkpoint-draft';
+import { submitGenerationOutcome } from './room-v3-generation-outcome';
 import { roomKeys, roomObject, serverMember } from './room-load-values';
 import type { RoomV3DraftIdentity } from './room-v3-draft';
 import type { createRoomV3Api } from './room-v3-api';
@@ -22,6 +23,7 @@ export async function submitV3Checkpoint(options: {
   const pending = await journal.readGeneration();
   if (!pending) return null;
   if (pending.receipt) return pending.receipt;
+  if (pending.rejected) throw new SharedRoomFailure('generation', 409);
   const { draft, assets } = admitV3Checkpoint(pending.draft, identity);
   const info = roomObject(await api.room(credential, '/session'));
   roomKeys(info, ['v', 'room', 'name', 'member', 'initialized', 'revision', 'documentVersion', 'epoch']);
@@ -47,20 +49,5 @@ export async function submitV3Checkpoint(options: {
   if (info.epoch === draft.request.expectedEpoch && info.revision === draft.request.expectedRevision)
     await options.uploadAssets({ assets }, signal);
   signal?.throwIfAborted();
-  const value = roomObject(await api.room(credential, '/generations', 'POST', draft.request));
-  roomKeys(value, ['v', 'type', 'id', 'epoch', 'revision', 'durable']);
-  if (
-    value.v !== 1 ||
-    value.type !== 'ack' ||
-    value.durable !== true ||
-    typeof value.id !== 'string' ||
-    !Number.isSafeInteger(value.epoch) ||
-    !Number.isSafeInteger(value.revision)
-  )
-    throw new SharedRoomFailure('operation');
-  const receipt = { id: value.id, epoch: value.epoch as number, revision: value.revision as number };
-  requireCheckpointReceipt(draft, receipt);
-  await journal.acknowledgeGeneration(receipt);
-  signal?.throwIfAborted();
-  return receipt;
+  return submitGenerationOutcome({ api, credential, draft, journal, signal });
 }
