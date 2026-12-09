@@ -26,14 +26,9 @@ export function OrbitControl({ active, copy, onToggle, onCompass }: Props) {
   }, [copy.lang, onCompass]);
 
   return (
-    <button
-      id="orbit"
-      lang={copy.lang}
-      aria-pressed={active}
-      aria-label={copy.orbit}
-      title={copy.orbitTitle}
-      onClick={onToggle}
-    >
+    <button id="orbit" lang={copy.lang} aria-pressed={active} title={copy.orbitTitle} onClick={onToggle}>
+      {/* The name comes from content: aria-label would not contain the dial's visible N E S W. */}
+      <span class="orbit-name">{copy.orbit}</span>
       <span class="orbit-dial" aria-hidden="true" ref={dial} />
       <span class="orbit-globe" aria-hidden="true" hidden={!active} ref={globe} />
     </button>
