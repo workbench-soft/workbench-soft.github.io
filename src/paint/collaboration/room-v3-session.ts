@@ -6,6 +6,9 @@ import { createV3SessionRuntime } from './room-v3-session-runtime';
 import { createV3SessionTransport } from './room-v3-session-transport';
 import { createV3SessionConnect } from './room-v3-session-connect';
 import { createV3CheckpointCommands } from './room-v3-session-checkpoint';
+import { createV3SessionResize } from './room-v3-session-resize';
+import type { SharedReplacementCheckpoint } from './shared-room-replacement';
+import type { ShareSource } from './share-source-types';
 import type { V3SessionOptions, V3CorrectionInput, V3RestoreInput } from './room-v3-session-types';
 import type { V3RasterInput } from './room-v3-prepare-raster';
 
@@ -19,14 +22,9 @@ export async function openRoomV3Session(options: V3SessionOptions) {
   const state = createV3SessionState(options, ports, assertActive);
   const uuid = options.uuid ?? (() => crypto.randomUUID());
   const commands = createV3SessionCommands(ports, state, owner.signal, uuid);
-  const generation = createV3CheckpointCommands({
-    ports,
-    state,
-    signal: owner.signal,
-    uuid,
-    enabled: options.enableCheckpoints,
-    enableRestores: options.enableRestores,
-  });
+  const generationOptions = { ports, state, signal: owner.signal, uuid, enabled: options.enableCheckpoints };
+  const generation = createV3CheckpointCommands({ ...generationOptions, enableRestores: options.enableRestores });
+  const resize = createV3SessionResize(generationOptions);
   const runtime = createV3SessionRuntime(options, ports, state, owner, () => transport.disconnect());
   const transport = createV3SessionTransport(
     options,
@@ -71,6 +69,7 @@ export async function openRoomV3Session(options: V3SessionOptions) {
       return runtime.action(() => commands.raster(captured));
     },
     checkpoint: () => replaceGeneration(generation.checkpoint),
+    resize: (basis: SharedReplacementCheckpoint, source: ShareSource) => replaceGeneration(() => resize(basis, source)),
     listGenerations: () => runtime.action(generation.list),
     readGeneration(input: V3RestoreInput) {
       const captured = structuredClone(input);

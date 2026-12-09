@@ -56,6 +56,7 @@ export async function connectRoomV3Editor(
     role: (): SharedRole => (state && state.member.expiresAt > Date.now() ? state.member.role : 'viewer'),
     epoch: options.epoch,
     busy: port.busy,
+    resize: options.enableCheckpoints,
     failed: options.onError,
     rasterTarget: port.rasterV3 ? raster.allowed : undefined,
   });

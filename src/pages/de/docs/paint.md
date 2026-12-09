@@ -18,6 +18,10 @@ Rechteck, Ellipse, Zauberstab und intelligente Vorder-/Hintergrundauswahl isolie
 
 Aktive Ebene wählen, Reihenfolge, Sichtbarkeit, Sperre, Deckkraft und Mischmodus ändern. Rückgängig/Wiederholen nutzt den Verlauf. Ein Projekt erhält die Ebenen, ein Bildexport fasst die sichtbaren Ebenen zusammen. Mit leerem Arbeitsbereich, Leertaste oder mittlerer Maustaste verschieben. Das Rad zoomt um den Zeiger oder verschiebt je nach Einstellung. Anpassen, tatsächliche Größe, Zwei-Finger-Geste und Pfeiltasten im Handwerkzeug ändern nur die Ansicht.
 
+## Automatische Farbkorrektur
+
+Öffnen Sie die Farbkorrektur und wählen Sie **Professionelle automatische Farbkorrektur**. Auto zeigt die vorgeschlagenen Werte und kann die Belichtung beibehalten, um bewusst helle oder dunkle Bildstimmungen zu erhalten. Vergleichen Sie Vorher und Nachher und ändern Sie die Werte bei Bedarf vor dem Anwenden.
+
 ## Exportieren
 
 Export oder Ctrl/Command+S öffnet PNG-, JPEG- und WebP-Export. Größe oder Vorgabe, Seitenverhältnis, Qualität und Hintergrund einstellen. JPEG unterstützt keine Transparenz. Zum Weiterbearbeiten das Projekt separat speichern.
@@ -33,6 +37,8 @@ AI upscale wählen, passendes Real-ESRGAN-Modell für Fotos, Animation oder Vide
 ## Speichern
 
 Save project speichert die bearbeitbare aktuelle Revision. Bildexport speichert nicht das Projekt. Beim Öffnen, Ersetzen, Neuerstellen oder Verlassen können Warnungen vor ungespeicherten Änderungen erscheinen.
+
+Öffnen Sie nach dem Schließen oder Neuladen von Paint in der Werkzeugleiste **Recent files** und wählen Sie Ihr Projekt aus. Wenn die lokale Wiederherstellung aktiviert war, öffnet Paint die zuletzt in diesem Browserprofil gespeicherte Wiederherstellungskopie samt dem darin enthaltenen Bearbeitungsverlauf. Laden Sie mit **Save project** eine Projektdatei herunter, wenn Sie eine separate Kopie behalten oder das Projekt in einem anderen Browser öffnen möchten.
 
 Erstellen Sie zuerst eine Vorher-Nachher-Vorschau des ausgewählten Bereichs. Wenden Sie die Reparatur an oder brechen Sie mit Escape ab, um das Original und den Verlauf zu behalten.
 

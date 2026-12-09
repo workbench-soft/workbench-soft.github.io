@@ -7,6 +7,7 @@ import { readDocumentV3 } from './document-v3-read';
 import { roomV3DraftKey, type RoomV3DraftIdentity } from './room-v3-draft';
 import { requireCheckpointShape } from './room-v3-checkpoint-shape';
 import { newCorrectionAssets } from './room-v3-asset-manifest';
+import { isV3Resize } from './document-v3-resize';
 
 export type V3CheckpointDraft = RoomV3DraftIdentity & {
   version: 1;
@@ -17,7 +18,7 @@ export type V3CheckpointDraft = RoomV3DraftIdentity & {
     id: string;
     expectedEpoch: number;
     expectedRevision: number;
-    reason: 'checkpoint' | 'restore';
+    reason: 'checkpoint' | 'restore' | 'resize';
     update: string;
     retainPrevious: true;
   };
@@ -49,7 +50,7 @@ export function admitV3Checkpoint(raw: unknown, identity: RoomV3DraftIdentity) {
     request.v !== 1 ||
     typeof request.id !== 'string' ||
     !roomUuid.test(request.id) ||
-    (request.reason !== 'checkpoint' && !restoring) ||
+    (request.reason !== 'checkpoint' && !restoring && request.reason !== 'resize') ||
     request.retainPrevious !== true ||
     !Number.isSafeInteger(request.expectedEpoch) ||
     (request.expectedEpoch as number) < 1 ||
@@ -77,7 +78,9 @@ export function admitV3Checkpoint(raw: unknown, identity: RoomV3DraftIdentity) {
       throw new SharedRoomFailure('generation');
     basis = snapshot(retained.update, retained.epoch as number);
   }
-  requireCheckpointShape(basis, candidate, epoch + 1);
+  if (request.reason === 'resize') {
+    if (!isV3Resize(basis, candidate, identity.memberId)) throw new SharedRoomFailure('generation');
+  } else requireCheckpointShape(basis, candidate, epoch + 1);
   return {
     draft: structuredClone(value) as V3CheckpointDraft,
     assets: newCorrectionAssets(candidate.assets, previous.assets),

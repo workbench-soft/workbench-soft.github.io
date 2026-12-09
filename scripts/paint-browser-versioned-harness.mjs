@@ -25,7 +25,7 @@ export async function versionedHarness(browser, url, enableV3 = false) {
   const serviceOrigin = (await service.runtime.ready).origin;
   const contexts = [],
     errors = [];
-  const client = async ({ viewport = { width: 1280, height: 900 }, hasTouch = false } = {}) => {
+  const client = async ({ viewport = { width: 1280, height: 900 }, hasTouch = false, testUpscale = false } = {}) => {
     const context = await browser.newContext({
       viewport,
       hasTouch,
@@ -33,7 +33,7 @@ export async function versionedHarness(browser, url, enableV3 = false) {
       serviceWorkers: 'block',
     });
     contexts.push(context);
-    if (!enableV3) await installVersionedWorkers(context, url);
+    if (!enableV3 || testUpscale) await installVersionedWorkers(context, url);
     await context.route('https://paint-sync.workbench-soft.com/**', (route) => route.abort());
     return authorizedPage(context, url, content, serviceOrigin, errors, enableV3);
   };

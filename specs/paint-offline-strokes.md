@@ -70,7 +70,7 @@ operations or treat a connection as a durable ACK.
 - **Limits** this fixes the test's expectation race, not proof that the
   underlying synchronization is correct. The real service run remains required.
 
-### 2026-12-10 Verify a V3 raster stroke interrupted before its first send
+### 2026-12-09 Verify a V3 raster stroke interrupted before its first send
 
 - **Why** the V3 browser suite covers lost correction acknowledgements, but
   does not show that a completed Canvas stroke survives a failed first send.

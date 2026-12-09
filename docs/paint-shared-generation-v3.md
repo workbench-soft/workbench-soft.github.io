@@ -45,8 +45,15 @@ instead of applying newer-epoch updates over the old Yjs document or
 clearing its saved history and drafts. The old local checkpoint remains
 available for recovery. The [durable client checkpoint](paint-shared-generation-client.md) implements
 checkpoint preparation, exact receipt replay and guarded epoch handoff.
-Resize still requires browser wiring and real multi-device acceptance.
-The generation binding stays disabled in production.
+With the existing experimental client flag enabled, the same Upscale
+dialog confirms the raster replacement and reopens the new epoch after
+the durable receipt. Saving still uses the original room, epoch and
+revision captured when Upscale started. Previous-version restore brings
+back the unflattened artwork and editable adjustments.
+
+The browser test exercises the real editor and local Worker with a
+deterministic upscale fixture. Physical multi-device acceptance remains
+open. The generation binding stays disabled in production.
 
 Real Worker tests cover author/recipe/mask/pixel changes, stale revision,
 viewer/editor and legacy rejection, exact retry, socket publication,

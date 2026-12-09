@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
 import { basicPartKinds } from '../src/kinetic/basic-parts.ts';
-import { libraryTarget } from './kinetic-library-browser-support.ts';
+import { libraryTarget, libraryUniformTiles } from './kinetic-library-browser-support.ts';
 
 export async function basicCollectionSmoke(page: Page, startsBasic: boolean, touch = false) {
   const scope = page.getByLabel('Part collection', { exact: true });
@@ -34,6 +34,7 @@ export async function basicCollectionSmoke(page: Page, startsBasic: boolean, tou
   assert.equal(await scope.inputValue(), 'basics');
   const kinds = await tiles.evaluateAll((nodes) => nodes.map((node) => node.getAttribute('data-kind')));
   assert.deepEqual(kinds, basicPartKinds);
+  await libraryUniformTiles(page);
   assert.equal(await options.getAttribute('open'), null);
   assert.equal(await repeat.isVisible(), false);
   const previews = await page.locator('.part:visible svg[data-preview="basic"][aria-hidden="true"]').count();
@@ -50,6 +51,7 @@ export async function basicCollectionSmoke(page: Page, startsBasic: boolean, tou
   await activate();
   assert.equal(await scope.inputValue(), 'all');
   assert.ok((await tiles.count()) > basicPartKinds.length);
+  await libraryUniformTiles(page);
   if (!touch) assert.equal(await toggle.evaluate((node) => node === document.activeElement), true);
   await scope.press('Home');
   assert.equal(await scope.inputValue(), 'basics');

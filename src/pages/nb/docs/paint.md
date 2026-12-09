@@ -18,6 +18,10 @@ Bruk rektangel, ellipse, tryllestav eller fargebasert smart forgrunns-/bakgrunns
 
 Velg aktivt lag, rekkefølge, synlighet, lås, opasitet og blandingsmodus. Angre og gjør om bruker redigeringshistorikken. Prosjektlagring bevarer lagene; bildeeksport flater ut det synlige resultatet. Flytt fra tomt område, med mellomromstasten eller midtre museknapp. Hjulet zoomer rundt pekeren eller flytter etter innstillingen. Tilpass, faktisk størrelse, klyp med to fingre og piltaster i håndverktøyet endrer bare visningen.
 
+## Automatisk fargekorrigering
+
+Åpne fargekorrigering og velg **Profesjonell automatisk fargekorrigering**. Auto viser de foreslåtte verdiene og kan beholde eksponeringen i bevisst lyse eller mørke motiver. Sammenlign før og etter og juster verdiene før du bruker dem.
+
 ## Eksport
 
 Export eller Ctrl/Command+S åpner PNG-, JPEG- eller WebP-eksport. Velg størrelse eller forhåndsinnstilling, proporsjoner, kvalitet og bakgrunn. JPEG bevarer ikke gjennomsiktighet. Lagre prosjektet separat for videre redigering.
@@ -33,6 +37,8 @@ Velg AI upscale, Real-ESRGAN-modell for foto, animasjon eller video og tilgjenge
 ## Lagring
 
 Save project bevarer det redigerbare dokumentet og merker gjeldende revisjon som lagret. Bildeeksport lagrer ikke prosjektet. Ved åpning, erstatning, nytt dokument eller avslutning kan du få varsel om ulagrede endringer.
+
+For å fortsette etter at du har lukket Paint eller lastet inn siden på nytt, åpner du **Recent files** på verktøylinjen og velger prosjektet. Hvis lokal gjenoppretting var aktivert, åpner Paint den siste gjenopprettingskopien som ble lagret i denne nettleserprofilen, med redigeringshistorikken som fulgte med. Last ned en prosjektfil med **Save project** for å beholde en egen kopi eller åpne prosjektet i en annen nettleser.
 
 Lag først en før-og-etter-forhåndsvisning av det valgte området. Bruk reparasjonen, eller avbryt med Escape for å beholde originalen og historikken.
 

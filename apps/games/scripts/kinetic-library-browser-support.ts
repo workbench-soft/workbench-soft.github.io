@@ -21,3 +21,21 @@ export async function libraryShot(page: Page, name: string) {
 export async function librarySelected(page: Page, kind: string) {
   assert.equal(await page.locator('[data-kind="' + kind + '"]').getAttribute('aria-pressed'), 'true');
 }
+
+export async function libraryUniformTiles(page: Page) {
+  const tiles = await page.locator('.parts > .part-tile:visible').evaluateAll((nodes) =>
+    nodes.map((node) => ({
+      tile: node.getBoundingClientRect().height,
+      button: node.querySelector('.part')?.getBoundingClientRect().height ?? 0,
+      expanded: !!node.querySelector('details[open]'),
+    })),
+  );
+  assert.ok(tiles.length > 1, 'Uniform layout requires multiple visible parts');
+  const buttons = tiles.map((tile) => tile.button);
+  assert.ok(Math.min(...buttons) > 0);
+  assert.ok(Math.max(...buttons) - Math.min(...buttons) <= 0.5, 'Part buttons have equal heights across rows');
+  if (!tiles.some((tile) => tile.expanded)) {
+    const heights = tiles.map((tile) => tile.tile);
+    assert.ok(Math.max(...heights) - Math.min(...heights) <= 0.5, 'Collapsed tiles have equal heights');
+  }
+}

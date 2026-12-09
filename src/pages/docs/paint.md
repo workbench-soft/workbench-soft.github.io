@@ -33,6 +33,8 @@ proposal or adjust exposure, light, color, curves, levels, HSL and grading
 manually. While Auto analyzes, the same button becomes Cancel Auto analysis;
 manual edits also cancel pending automatic changes. Auto shows its changed values
 and switches the preview to After; if strength was zero, Auto restores 100%.
+Auto can leave exposure unchanged to preserve deliberately bright or dark scenes.
+Review the comparison and refine any suggested setting before applying it.
 For backlit images, Auto can lift dark foreground shadows without raising the
 bright background through global exposure. Auto can also reduce coherent warm,
 cool, green or magenta casts, using sampled channel headroom to limit its color
@@ -81,6 +83,8 @@ Compare the result with Show original, save it as PNG, or explicitly choose Open
 ## Saving and unsaved changes
 
 Save project preserves the editable document and marks its current revision as saved. Image export does not replace the editable project or mark it saved. Opening or replacing an image, creating a new document, or leaving the page can warn about unsaved changes.
+
+To continue after closing or reloading Paint, open **Recent files** in the toolbar and select your project. If local recovery was enabled, Paint opens the last recovery copy saved in that browser profile, including the edit history it captured. Download a project file with **Save project** to keep a separate copy or open the project in another browser.
 
 Generate a before/after preview of the selected region first. Apply to commit the repair, or cancel (Escape) to keep the original and its history.
 
