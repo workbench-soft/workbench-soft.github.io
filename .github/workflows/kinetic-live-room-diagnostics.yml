@@ -28,12 +28,15 @@ jobs:
       - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78
       - name: Test scoped telemetry projection
         run: mise x -- node --test scripts/kinetic-room-observability*.test.ts
+      # A push runs only the tests above. Live probes run from the daily sweep or by hand.
       - name: Diagnose a disposable anonymous room admission
+        if: github.event_name == 'workflow_dispatch'
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: mise x -- node scripts/kinetic-room-observability-run.ts
       - name: Verify the current live release and transport if admission recovered
+        if: github.event_name == 'workflow_dispatch'
         env:
           KINETIC_TEST_ORIGIN: https://games.workbench-soft.com
         run: |

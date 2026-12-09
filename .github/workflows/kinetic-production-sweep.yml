@@ -1,8 +1,9 @@
 name: Kinetic production sweep
 
 # The Workers Free plan allows 100,000 Durable Object rows written a day for the
-# whole account, and each live suite opens real rooms. Running the suites once a
-# day, late before the 00:00 UTC reset, keeps that budget for players.
+# whole account, and each live suite opens real rooms. This sweep is the only
+# automatic trigger of a live test against production: once a day, late before
+# the 00:00 UTC reset, and only while today's writes leave room for players.
 # specs/kinetic-room-quota.md holds the measurement.
 on:
   schedule:
@@ -26,7 +27,18 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
+      - name: Skip when today's Durable Object writes are already high
+        id: quota
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: mise x -- node scripts/live-quota-guard.ts
       - name: Select the latest successful Games deployment on main
+        if: steps.quota.outputs.run == 'true'
         id: deployment
         run: |
           for run in $(gh api "repos/$GH_REPO/actions/workflows/games.yml/runs?branch=main&status=success&per_page=30" \
@@ -44,6 +56,7 @@ jobs:
           echo 'No successful Games deployment among the latest 30 runs on main.' >&2
           exit 1
       - name: Dispatch each live suite once
+        if: steps.quota.outputs.run == 'true'
         env:
           RUN_ID: ${{ steps.deployment.outputs.run }}
           SHA: ${{ steps.deployment.outputs.sha }}
@@ -53,4 +66,7 @@ jobs:
           done
           gh workflow run kinetic-campaign-production.yml --ref main -f expected_sha="$SHA"
           gh workflow run kinetic-w04-production.yml --ref main
-          echo 'Dispatched 10 live suites.' >> "$GITHUB_STEP_SUMMARY"
+          gh workflow run kinetic-live-room-diagnostics.yml --ref main
+          gh workflow run paint-production-smoke.yml --ref main
+          gh workflow run runner-production-smoke.yml --ref main
+          echo 'Dispatched 13 live suites.' >> "$GITHUB_STEP_SUMMARY"

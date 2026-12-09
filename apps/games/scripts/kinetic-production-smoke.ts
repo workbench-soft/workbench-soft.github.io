@@ -16,6 +16,14 @@ const expected = process.env.KINETIC_EXPECTED_COMMIT;
 const release = await verifyRelease(origin, expected);
 await verifyReleasePages(origin, release);
 const profileAvailability = await verifyProfileAvailability(origin);
+// Each deploy checks HTTP only. Rooms write Durable Object rows, so they run in the daily sweep.
+if (process.env.KINETIC_SMOKE_ROOMS === '0') {
+  console.info(
+    'KINETIC_RELEASE_SMOKE',
+    JSON.stringify({ origin: origin.origin, release, http: true, profileAvailability }),
+  );
+  process.exit(0);
+}
 
 const endpoint = new URL('/games/ws/machine/' + crypto.randomUUID().replaceAll('-', '').slice(0, 24), origin);
 endpoint.protocol = origin.protocol === 'https:' ? 'wss:' : 'ws:';
