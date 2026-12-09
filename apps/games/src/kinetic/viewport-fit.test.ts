@@ -51,9 +51,22 @@ describe('Scene and selection framing', () => {
     }
   });
 
-  it('keeps zoom bounded and reports a scene wider than the minimum zoom can show', () => {
-    const huge = fitCamera({ left: -8192, right: 8192, top: -8192, bottom: 8192 }, 360, 240);
-    expect(huge).toEqual({ scale: 0.15, ox: 180, oy: 120, limited: true });
+  it.each([undefined, { yaw: 0.8, pitch: 0.7 }])('fits parts at opposite world edges with orbit %j', (orbit) => {
+    const parts: Part[] = [
+      { id: 'left', kind: 'ball', x: -8192, y: -8192, a: 0 },
+      { id: 'right', kind: 'ball', x: 8192, y: 8192, a: 0 },
+    ];
+    const bounds = sceneBounds(parts, [], orbit);
+    const view = fitCamera(bounds, 360, 240);
+    expect(view.scale).toBeLessThan(0.15);
+    expect(view.limited).toBe(false);
+    expect(bounds.left * view.scale + view.ox).toBeGreaterThanOrEqual(29.99);
+    expect(bounds.right * view.scale + view.ox).toBeLessThanOrEqual(330.01);
+    expect(bounds.top * view.scale + view.oy).toBeGreaterThanOrEqual(29.99);
+    expect(bounds.bottom * view.scale + view.oy).toBeLessThanOrEqual(210.01);
+  });
+
+  it('caps magnification for small scenes and reset views', () => {
     expect(fitCamera({ left: 0, right: 1, top: 0, bottom: 1 }, 1920, 1080).scale).toBe(3);
     expect(fitCamera(sceneBounds([]), 1920, 1080, 1).scale).toBe(1);
   });

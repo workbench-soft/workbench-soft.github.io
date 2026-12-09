@@ -4,7 +4,7 @@ import { sampleReplayParts } from './replay-render-state.ts';
 import { shape } from './shape.ts';
 import { paintConnections } from './wire-overlay.ts';
 import { paintGoals } from './goal-overlay.ts';
-import { fitCamera, sceneBounds } from './viewport-fit.ts';
+import { fitCamera, manualZoomScale, sceneBounds } from './viewport-fit.ts';
 import { getLevel } from '../shared/machine-levels.ts';
 
 export class ReplayRenderer {
@@ -54,7 +54,7 @@ export class ReplayRenderer {
   }
   zoom(factor: number) {
     const old = this.camera.scale,
-      scale = Math.max(0.15, Math.min(3, old * factor));
+      scale = manualZoomScale(old, factor);
     this.camera = {
       scale,
       ox: this.width / 2 - ((this.width / 2 - this.camera.ox) * scale) / old,

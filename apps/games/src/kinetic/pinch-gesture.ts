@@ -1,3 +1,5 @@
+import { manualZoomScale } from './viewport-fit.ts';
+
 export type PointerPoint = { x: number; y: number };
 export type CameraView = { scale: number; ox: number; oy: number };
 type Pair = { centre: PointerPoint; distance: number };
@@ -10,7 +12,7 @@ export function pointerPair(points: Iterable<PointerPoint>): Pair | undefined {
 
 export function pinchView(start: Pair, next: Pair, view: CameraView): CameraView {
   const ratio = start.distance >= 8 ? next.distance / start.distance : 1;
-  const scale = Math.max(0.15, Math.min(3, view.scale * ratio));
+  const scale = manualZoomScale(view.scale, ratio);
   return {
     scale,
     ox: next.centre.x - ((start.centre.x - view.ox) / view.scale) * scale,

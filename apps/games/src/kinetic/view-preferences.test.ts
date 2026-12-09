@@ -46,3 +46,9 @@ it('keeps ordinary saved angles unchanged and rejects nonfinite or corrupted pre
   expect(decodeView(JSON.stringify({ ...saved, yaw: 7 }))).toBeUndefined();
   expect(decodeView(JSON.stringify({ ...saved, pitch: Infinity }))).toBeUndefined();
 });
+
+it('restores a wide fitted overview', () => {
+  const view = { width: 360, height: 240, ox: 180, oy: 120, scale: 0.01, yaw: 0, pitch: 0, orbit: false };
+  const saved = captureView(view);
+  expect(decodeView(JSON.stringify(saved))).toEqual(saved);
+});
