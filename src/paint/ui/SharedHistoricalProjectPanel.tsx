@@ -11,8 +11,10 @@ export function SharedHistoricalProjectPanel({ state, port }: { state: EditorSta
       await port.leave();
       document.defaultView?.requestAnimationFrame(() => {
         if (button.isConnected || (document.activeElement && document.activeElement !== document.body)) return;
-        (document.querySelector<HTMLElement>('[data-shared-recovery-trigger]') ??
-          document.querySelector<HTMLElement>('#stage'))?.focus();
+        (
+          document.querySelector<HTMLElement>('[data-shared-recovery-trigger]') ??
+          document.querySelector<HTMLElement>('#stage')
+        )?.focus();
       });
     });
   }
