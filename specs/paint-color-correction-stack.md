@@ -142,3 +142,16 @@ available. Keep the check bounded by the existing sample count.
 - Browser checks MUST compare ICC conversion with an independent reference and
   compare all pixels through preview, Apply, Undo/Redo, recovery, saved-project
   reopen and PNG export. See the [manual reference](../docs/paint-color-correction-reference.md#manual-tagged-profile-roundtrip).
+
+## Retained ICC JPEG and WebP sources
+
+- Paint MUST retain still ICC JPEG and WebP source bytes in the private
+  ancillary chunk of the existing project PNG. The PNG's regular image data
+  MUST carry sRGB working pixels and remain readable by prior Paint versions.
+- The carrier including its source chunk MUST obey the 64 MiB raster cap.
+  Paint MUST keep the decoded working raster if it cannot create a carrier.
+  Flat export MUST omit the private source chunk.
+- Browser coverage MUST compare tagged source conversion and alpha with an
+  independent reference, enforce exact source bytes and corrected pixels
+  across save and recovery, and exercise ordinary PNG reading with an invalid
+  private source payload.
