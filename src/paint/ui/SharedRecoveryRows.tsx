@@ -36,7 +36,14 @@ export function SharedRecoveryRows({ items, port, busy, open, forget, discard }:
             </p>
           )}
           {item.generationDraft && discard && (
-            <SharedRecoveryDraft item={item} port={port} busy={busy} open={open} discard={discard} />
+            <SharedRecoveryDraft
+              key={item.generationDraft.requestId}
+              item={item}
+              port={port}
+              busy={busy}
+              open={open}
+              discard={discard}
+            />
           )}
           <div className="shared-project-actions">
             {port.recover && item.canRecover !== false && (
