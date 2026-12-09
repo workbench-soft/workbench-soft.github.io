@@ -89,6 +89,12 @@ bytes shifted by 2. Alpha and opaque channels stayed exact.
 The retained-source and straight-RGBA encoder follow-up preserves the fixture
 bit for bit in portable project saves and local recovery. Chromium 134 and
 Firefox 135 then matched every preview byte in the applied canvas, the
-recovered and reopened projects, and the downloaded sRGB PNG. This covers
-direct PNG imports and sRGB output. It leaves source-profile retention for
-layer imports and other image formats outside the tested path.
+recovered and reopened projects, and the downloaded sRGB PNG.
+
+The layer fixture imports the same source into 4×2, 8×4 and 2×1 documents.
+It checks exact source bytes in each saved project, reopen and local recovery.
+Padded and downscaled sources retain their separate affine projection.
+Apply keeps the archived source, while explicit Bake replaces the raster.
+Undo restores its exact source bytes. This covers ICC PNG input and sRGB
+output. The browser converts other image formats into the working space
+and Paint saves their working pixels.

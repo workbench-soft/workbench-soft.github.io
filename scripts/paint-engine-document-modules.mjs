@@ -13,6 +13,7 @@ export const documentModules = [
   'project-retained-png',
   'project-raster-cache',
   'raster-transform-storage',
+  'raster-transform-storage-validation',
   'project-raster-envelope',
   'project-snapshot',
   'project-format',

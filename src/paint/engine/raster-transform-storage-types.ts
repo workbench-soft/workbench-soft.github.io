@@ -22,6 +22,7 @@ export type Stored = {
   height?: number;
   png: string | Blob;
   pixelId?: number;
+  retainedSourcePng?: unknown;
 };
 export type Restore = {
   cache?: Pick<Cache<HTMLCanvasElement>, 'restore'> | null;

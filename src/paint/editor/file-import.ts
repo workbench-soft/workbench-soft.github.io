@@ -12,7 +12,6 @@ import { renderLayers } from './layer-presentation.js';
 import { startRecent } from './recovery-lifecycle.js';
 import { recoveryError } from './project-save.js';
 import { say } from './tool-settings.js';
-import { importImageFile } from '../engine/image-import.js';
 import { countRetainedLayerPixels } from '../engine/document-model.js';
 import { pixelBounds } from '../engine/pixel-bounds.js';
 import { createBlankImage } from '../engine/new-image.js';
@@ -20,13 +19,20 @@ import { retainedPngs } from '../../../public/paint/modules/project-retained-png
 import type { prepareImportedProjectPng } from '../engine/project-icc-png.js';
 import { requestEditorForm, canvasForm } from '../../../public/paint/modules/editor-forms.js';
 
-export function openFile(file: File | undefined, asLayer = false) {
+export async function openFile(file: File | undefined, asLayer = false) {
   if (shared.sharedEditor?.active && !asLayer) return blockSharedChange();
   if (shared.sharedHold || shared.sharedDocumentEdits.pending || !shared.sharedDocumentEdits.access('add').allowed)
     return;
+  if (!file?.type.startsWith('image/')) return;
+  const generation = model.documentRevisions.generation;
+  const path = '/paint/modules/image-import.js';
+  const importer: typeof import('../engine/image-import.js') | null = await import(path).catch(() => null);
+  if (generation !== model.documentRevisions.generation) return;
+  if (!importer) return say('Could not open that image.');
   let retainedPng: Awaited<ReturnType<typeof prepareImportedProjectPng>>;
-  void importImageFile(file, asLayer, {
-    busy: () => Boolean(input.gesture || model.loadingProject),
+  await importer.importImageFile(file, asLayer, {
+    busy: () =>
+      Boolean(input.gesture || model.loadingProject || shared.sharedHold || (!asLayer && shared.sharedEditor?.active)),
     generation: () => model.documentRevisions.generation,
     createUrl: (file) => URL.createObjectURL(file),
     revokeUrl: (url) => URL.revokeObjectURL(url),
@@ -34,7 +40,8 @@ export function openFile(file: File | undefined, asLayer = false) {
       const image = new Image();
       image.src = url;
       await image.decode();
-      if (file?.type === 'image/png' && !asLayer) retainedPng = await readImportPng(file, image).catch(() => undefined);
+      if (file.type === 'image/png' && !shared.sharedEditor?.active)
+        retainedPng = await readImportPng(file, image).catch(() => undefined);
       return image;
     },
     maxPixels: model.maxPixels,
@@ -42,6 +49,10 @@ export function openFile(file: File | undefined, asLayer = false) {
     documentSize: () => ({ width: surfaces.image.width, height: surfaces.image.height }),
     makeCanvas,
     currentLayerPixels: () => countRetainedLayerPixels(model.layers, surfaces.rasterTransforms.retained),
+    keepSource: () => Boolean(retainedPng),
+    archive(canvas) {
+      if (retainedPng) retainedPngs.set(canvas, retainedPng);
+    },
     pixelBounds,
     addLayer,
     confirmDiscard: recovery.confirmDiscard,

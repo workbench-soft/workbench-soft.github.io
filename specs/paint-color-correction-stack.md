@@ -130,10 +130,12 @@ available. Keep the check bounded by the existing sample count.
 
 ## 2026-12-09: Retain tagged PNGs and export exact sRGB (W08)
 
-- Opening a validated ICC-tagged PNG directly MUST preserve its original file
-  bytes in portable saves and recovery while the source canvas is unchanged.
-  Non-destructive corrections MUST keep the working raster and editable recipe
-  separate. An altered raster MUST use its own pixels when saved.
+- Opening a validated ICC-tagged PNG or adding one as a layer MUST preserve
+  its original file bytes in portable saves and recovery while the source
+  canvas is unchanged. Padded and downscaled layers MUST preserve their
+  project transform and its separate original raster where the existing
+  layer memory budget permits it. Non-destructive corrections MUST preserve
+  the source. Bake MUST write the edited raster and retain the original in Undo.
 - Transparent PNG export MUST write the prepared canvas's straight RGBA bytes
   in sRGB. PNG encoding MUST read bounded row strips and avoid a startup asset
   request. Browsers without the streaming encoder MAY use their native encoder.

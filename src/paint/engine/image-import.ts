@@ -12,6 +12,8 @@ type Ports = {
   maxLayerPixels: number;
   documentSize(): { width: number; height: number };
   makeCanvas(): HTMLCanvasElement;
+  keepSource?(): boolean;
+  archive?(canvas: HTMLCanvasElement): void;
   currentLayerPixels(): number;
   pixelBounds(canvas: HTMLCanvasElement): Bounds | null;
   addLayer(canvas: HTMLCanvasElement, name: string, original: Original | null): void;
@@ -47,19 +49,28 @@ export async function importImageFile(file: File | null | undefined, asLayer: bo
       canvas.height = height;
       const { scale, x, y } = fitImportedLayer(w, h, width, height);
       let original: Original | null = null;
-      if (scale < 1) {
+      const sameSize = w === width && h === height;
+      const keepTaggedSource = !sameSize && ports.keepSource?.();
+      if (scale < 1 || keepTaggedSource) {
         if (!canRetainImportedSource(ports.currentLayerPixels(), w, h, width, height, ports.maxLayerPixels)) {
-          ports.say('Not enough layer memory to preserve the original image.');
-          return;
+          if (scale < 1) {
+            ports.say('Not enough layer memory to preserve the original image.');
+            return;
+          }
+        } else {
+          const sourceCanvas = ports.makeCanvas();
+          sourceCanvas.width = w;
+          sourceCanvas.height = h;
+          sourceCanvas.getContext('2d')!.drawImage(img, 0, 0);
+          const bounds = ports.pixelBounds(sourceCanvas) ?? (keepTaggedSource ? { x: 0, y: 0, w, h } : null);
+          if (bounds) {
+            ports.archive?.(sourceCanvas);
+            original = { canvas: sourceCanvas, bounds, matrix: [scale, 0, 0, scale, x, y] };
+          }
         }
-        const sourceCanvas = ports.makeCanvas();
-        sourceCanvas.width = w;
-        sourceCanvas.height = h;
-        sourceCanvas.getContext('2d')!.drawImage(img, 0, 0);
-        const bounds = ports.pixelBounds(sourceCanvas);
-        if (bounds) original = { canvas: sourceCanvas, bounds, matrix: [scale, 0, 0, scale, x, y] };
       }
       canvas.getContext('2d')!.drawImage(img, x, y, w * scale, h * scale);
+      if (sameSize) ports.archive?.(canvas);
       ports.addLayer(canvas, file.name || 'Imported image', original);
       return;
     }

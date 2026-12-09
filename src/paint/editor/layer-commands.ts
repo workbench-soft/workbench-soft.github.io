@@ -18,6 +18,7 @@ import { insertLayer } from '../engine/layer-stack.js';
 import { createLayerStructureCommands } from './layer-structure-commands.js';
 import { layerBlends, bindNativeLayerControls } from '../../../public/paint/modules/layer-commands.js';
 import { blendModes } from '../collaboration/layer-metadata';
+import { retainedPngs } from '../../../public/paint/modules/project-retained-png.js';
 
 type RetainedSource = NonNullable<ReturnType<typeof surfaces.rasterTransforms.record>>;
 
@@ -25,7 +26,11 @@ export function addLayer(canvas?: CanvasImageSource, name?: string, original: Re
   changeLayers(() => {
     if (!layerRoom()) return false;
     const item = newLayer(name || model.layerFactory.nextName);
-    if (canvas) context2D(item.canvas).drawImage(canvas, 0, 0);
+    if (canvas) {
+      context2D(item.canvas).drawImage(canvas, 0, 0);
+      const retained = retainedPngs.get(canvas);
+      if (retained) retainedPngs.set(item.canvas, retained);
+    }
     if (original) surfaces.rasterTransforms.restore(item.canvas, original);
     model.layers = insertLayer(model.layers, model.activeId, item);
     model.activeId = item.id;
