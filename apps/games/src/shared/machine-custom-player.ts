@@ -4,6 +4,7 @@ import { verifyCustomDraft } from './machine-custom-draft-verify.ts';
 import { customBuildArea, type CustomBuildArea } from './machine-custom-build-area.ts';
 import { customTickLimit } from './machine-custom-time.ts';
 import { copyPart } from './machine-part-settings.ts';
+import { playerGoal } from './machine-custom-goals.ts';
 import { REPLAY_ENGINE } from './machine-checkpoint.ts';
 import type { Inventory, Level } from './machine-level-types.ts';
 
@@ -32,7 +33,7 @@ export function playerChallengeFromDraft(draft: PrivateMissionDraft): PlayerChal
       title,
       description,
       parts: parts.map(copyPart),
-      goals: goals.map(({ id, kind, x, y, maxSpeed }) => ({ id, kind, x, y, maxSpeed })),
+      goals: goals.map(playerGoal),
       budget,
       inventory: { ...inventory },
     },

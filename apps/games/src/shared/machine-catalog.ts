@@ -23,6 +23,7 @@ import { SHAPED_GUIDES } from './machine-shaped-guide-catalog.ts';
 import { GUIDE_VARIANTS } from './machine-guide-variants.ts';
 import { BRAKING_SURFACES } from './machine-braking-catalog.ts';
 import { RELEASE_LATCHES } from './machine-release-latch-catalog.ts';
+import { SLACK_HOISTS } from './machine-slack-hoist-catalog.ts';
 import { motor, payload, structure } from './machine-materials.ts';
 
 export const PARTS = {
@@ -91,4 +92,5 @@ export const PARTS = {
   ...CABLE_VARIANTS,
   ...GOAL_PARTS,
   ...TOY_PARTS,
+  ...SLACK_HOISTS,
 } as const;

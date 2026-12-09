@@ -1,6 +1,7 @@
 import { TOY_MISSIONS } from './machine-toy-missions.ts';
 import { GOAL_PART_MISSIONS } from './machine-goal-part-missions.ts';
 import { CABLE_VARIANT_MISSIONS } from './machine-cable-variant-missions.ts';
+import { SLACK_HOIST_MISSIONS } from './machine-slack-hoist-missions.ts';
 import { LINEAR_VARIANT_MISSIONS } from './machine-linear-variant-missions.ts';
 import { FIELD_VARIANT_MISSIONS } from './machine-field-variant-missions.ts';
 import { IMPACT_TRIGGER_MISSIONS } from './machine-impact-trigger-missions.ts';
@@ -88,6 +89,7 @@ export const AUTHORED = [
   ...CABLE_VARIANT_MISSIONS,
   ...GOAL_PART_MISSIONS,
   ...TOY_MISSIONS,
+  ...SLACK_HOIST_MISSIONS,
 ] as const;
 
 export const authoredId = (index: number) => -2 - index;

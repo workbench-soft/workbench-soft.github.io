@@ -36,6 +36,7 @@ export type PartSpec = {
   slide?: { travel: number; speed?: number; force?: number };
   winch?: { speed: number; force: number; minimum: number; payout?: number };
   hoistRatio?: number;
+  hoistSlack?: number;
   ropeSlack?: number;
   springPreload?: number;
   spring?: { frequency: number; damping: number };

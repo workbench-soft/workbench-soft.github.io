@@ -13904,5 +13904,89 @@
       "toyCheese": 1
     },
     "budget": 1
+  },
+  {
+    "title": "Slack lifting block workshop",
+    "description": "Let the iron weight drop through the loose rope until it tightens, then lift the ball off its ledge.",
+    "hint": "Put the block above both loads. Connect the weight on the left and the ball on the right.",
+    "parts": [
+      {
+        "id": "challenge-weight",
+        "kind": "weight",
+        "x": 432,
+        "y": 275,
+        "a": 0
+      },
+      {
+        "id": "challenge-ledge",
+        "kind": "shortBeam",
+        "x": 528,
+        "y": 305,
+        "a": 0
+      },
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 528,
+        "y": 275,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "deliver",
+        "x": 528,
+        "y": 215,
+        "motion": "up"
+      }
+    ],
+    "inventory": {
+      "slackLiftingBlock": 1
+    },
+    "budget": 1,
+    "ropes": 2
+  },
+  {
+    "title": "Slack two-strand block workshop",
+    "description": "Let the iron weight drop through the loose rope until it tightens, then lift the ball off its ledge.",
+    "hint": "Put the block above both loads. Connect the weight on the left and the ball on the right.",
+    "parts": [
+      {
+        "id": "challenge-weight",
+        "kind": "weight",
+        "x": 432,
+        "y": 275,
+        "a": 0
+      },
+      {
+        "id": "challenge-ledge",
+        "kind": "shortBeam",
+        "x": 528,
+        "y": 305,
+        "a": 0
+      },
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 528,
+        "y": 275,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "deliver",
+        "x": 528,
+        "y": 240,
+        "motion": "up"
+      }
+    ],
+    "inventory": {
+      "slackRatioLift": 1
+    },
+    "budget": 1,
+    "ropes": 2
   }
 ]

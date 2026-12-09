@@ -7,10 +7,12 @@ import { CUSTOM_DRAFT_TICK_LIMIT, customTickLimit } from './machine-custom-time.
 import { customBuildArea, requireCustomBuildPositions, type CustomBuildArea } from './machine-custom-build-area.ts';
 import { customDraftStock, type CustomStock } from './machine-custom-stock.ts';
 import type { Authored } from './machine-puzzle-builder.ts';
+import { customExtraGoalIds, customExtraGoals, deliverGoal, type CustomExtraGoal } from './machine-custom-goals.ts';
 
 export type CustomDraftOptions = {
   buildArea?: CustomBuildArea;
   stock?: CustomStock;
+  extraGoals?: readonly CustomExtraGoal[];
   sourceRevisionId?: string;
   maxTicks?: number;
   title: string;
@@ -39,7 +41,7 @@ export function customMissionText(value: string, limit: number, required = true)
   return text;
 }
 
-// First draft format supports connection-free delivery puzzles.
+// The draft format supports connection-free delivery puzzles with optional extra objectives.
 // Never mutate a live room or infer a published mission identity.
 export function createCustomDraft(design: Blueprint, options: CustomDraftOptions): PrivateMissionDraft {
   const maxTicks = customTickLimit(options.maxTicks);
@@ -52,19 +54,20 @@ export function createCustomDraft(design: Blueprint, options: CustomDraftOptions
   const target = design.parts.find((part) => part.id === options.targetId);
   if (!target || PARTS[target.kind].fixed || PARTS[target.kind].category !== 'Payload')
     throw Error('Choose a loose payload as the delivery target.');
-  const locked = new Set([...options.lockedIds, target.id]);
+  const extraIds = customExtraGoalIds(design, target.id, options.extraGoals);
+  const locked = new Set([...options.lockedIds, target.id, ...extraIds]);
   if ([...locked].some((id) => !design.parts.some((part) => part.id === id)))
     throw Error('A starting part is missing from the captured workshop.');
   if (![options.x, options.y].every((value) => Number.isFinite(value) && Math.abs(value) <= WORLD))
     throw Error('Enter a destination within the workshop bounds.');
   const initial = [];
   const solution = [];
-  let targetId = '';
+  const ids = new Map<string, string>();
   for (const [index, part] of design.parts.entries()) {
     const fixed = locked.has(part.id);
     const id = (fixed ? 'challenge-' : 'solution-') + index;
     const next = { ...copyPart(part), id };
-    if (part.id === target.id) targetId = id;
+    ids.set(part.id, id);
     if (fixed) initial.push(next);
     else solution.push(next);
   }
@@ -82,7 +85,10 @@ export function createCustomDraft(design: Blueprint, options: CustomDraftOptions
       description: customMissionText(options.description, 400),
       hint: customMissionText(options.hint, 200, false),
       parts: initial,
-      goals: [{ id: targetId, kind: 'deliver', x: options.x, y: options.y, maxSpeed: 35 }],
+      goals: [
+        deliverGoal(ids.get(target.id) ?? '', options.x, options.y),
+        ...customExtraGoals(design, ids, options.extraGoals),
+      ],
       inventory: stock.inventory,
       budget: stock.budget,
     },

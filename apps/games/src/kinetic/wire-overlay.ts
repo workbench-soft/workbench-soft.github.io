@@ -4,6 +4,7 @@ import { paintRackConnection } from './rack-overlay.ts';
 import { paintTransmission } from './transmission-overlay.ts';
 import { isTransmission } from '../shared/machine-transmission-rules.ts';
 import { paintHoistLink } from './hoist-overlay.ts';
+import { hoistSag } from './hoist-sag.ts';
 import { isHoistType } from '../shared/machine-hoist-rules.ts';
 import { paintSpring } from './spring-overlay.ts';
 import { paintRope } from './rope-overlay.ts';
@@ -41,7 +42,7 @@ export function paintConnections(s: ConnectionRenderContext) {
       continue;
     }
     if (isHoistType(l.type)) {
-      paintHoistLink(g, a, b, l, s.scale);
+      paintHoistLink(g, a, b, l, s.scale, hoistSag(a, s.design.links, s.current));
       continue;
     }
     if (l.type === 'rope') {

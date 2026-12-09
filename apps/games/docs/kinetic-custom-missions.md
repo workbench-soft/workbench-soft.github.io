@@ -484,6 +484,19 @@ When community gates are disabled, the same-origin catalog availability probe
 returns only a non-cacheable disabled marker, without contacting the catalog.
 The browser hides community controls; all other disabled actions remain closed.
 
+### Additional objectives (P04/C04)
+
+Open **Additional objectives** in the private draft editor to add up to
+three more goals beside the primary delivery. Each one is either **Deliver a
+payload** to a destination or **Knock over a part** that starts upright. Each
+objective uses a different loose starting part, which becomes locked. All
+objectives must hold at the same simulation tick, so the reference, player
+tests, nearby search and server replay use one shared win rule. Player,
+viewer, community and moderator previews list and draw every objective.
+Drafts without extra objectives keep their original canonical shape and
+revision IDs. Forged player files with reordered, moved, duplicated or
+unsupported objectives are rejected. Labels ship in all nine app languages.
+
 ### Workshop profile erasure boundary (internal)
 
 An internal room-only POST can remove every pending or already delivered

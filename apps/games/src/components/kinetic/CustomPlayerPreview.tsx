@@ -3,11 +3,13 @@ import { PARTS, type Part } from '../../shared/machine.ts';
 import type { PlayerChallenge } from '../../shared/machine-custom-player.ts';
 import { sceneBounds } from '../../kinetic/viewport-fit.ts';
 import { deliveryTolerance } from '../../shared/machine-goal-tolerances.ts';
+import { CustomGoalMarkers } from './CustomGoalMarkers.tsx';
+import { CustomObjectiveList } from './CustomObjectiveList.tsx';
 
 export function CustomPlayerPreview({ challenge, placed }: { challenge: PlayerChallenge; placed: readonly Part[] }) {
   const parts = [...challenge.level.parts, ...placed];
   const goal = challenge.level.goals[0];
-  const bounds = sceneBounds(parts, [goal]);
+  const bounds = sceneBounds(parts, challenge.level.goals);
   const area = challenge.buildArea;
   if (area) {
     bounds.left = Math.min(bounds.left, area.minX);
@@ -18,6 +20,7 @@ export function CustomPlayerPreview({ challenge, placed }: { challenge: PlayerCh
   const tolerance = deliveryTolerance(goal);
   return (
     <>
+      <CustomObjectiveList parts={challenge.level.parts} goals={challenge.level.goals} />
       {area && (
         <p>
           Construction area for part centres: X {area.minX} to {area.maxX}, Y {area.minY} to {area.maxY} px.
@@ -25,7 +28,7 @@ export function CustomPlayerPreview({ challenge, placed }: { challenge: PlayerCh
       )}
       <svg
         role="img"
-        aria-label="Construction preview with starting parts, added parts and delivery target"
+        aria-label="Construction preview with starting parts, added parts and objective targets"
         width="100%"
         height="180"
         viewBox={[
@@ -57,6 +60,7 @@ export function CustomPlayerPreview({ challenge, placed }: { challenge: PlayerCh
           strokeDasharray="4 3"
           vectorEffect="non-scaling-stroke"
         />
+        <CustomGoalMarkers goals={challenge.level.goals} />
         {parts.map((part) => {
           const spec = PARTS[part.kind];
           const locked = part.id.startsWith('challenge-');

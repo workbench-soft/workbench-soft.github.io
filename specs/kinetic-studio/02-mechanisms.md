@@ -317,3 +317,31 @@ Implementation review rejected the initial once-per-tick impulse adapter:
 long under-limit chains lost speed before native motors ran. The final
 design solves the torque-limited constraint inside Planck's iterations.
 Acceptance therefore also covers long loaded chains in both link orders.
+
+### 2026-12-10 Slack multi-sheave pulley blocks (W03 / M04, #381)
+
+M04 P1 asks for a pulley rope system with tension and slack. The existing
+`liftingBlock`, `ratioLift` and `tripleLift` use Planck's `PulleyJoint`, an
+equality constraint: it pulls and also pushes, so it models a rigid rod
+rather than a rope. This slice adds two pull-only blocks.
+
+- **Kinds:** `slackLiftingBlock` (1:1, 48 px loose rope) and
+  `slackRatioLift` (2:1, 72 px loose rope), appended in
+  `machine-slack-hoist-catalog.ts`. They reuse the hoist ports, link rules,
+  rope budget and 2D/3D block geometry through `hoistRatio`.
+- **Physics:** `SlackPulleyJoint` subclasses the native `PulleyJoint`. The
+  rope total is `lengthA + ratio * lengthB + slack`. The velocity solver
+  clamps the accumulated impulse to be non-negative and adds a speculative
+  term while the rope is slack. Position correction runs only when the
+  strands exceed the total. A guarded adapter reads the pinned Planck 1.5.1
+  solver buffers. There is no auxiliary body; the joint count is unchanged.
+- **Render:** each slack strand bows sideways in 2D by a bounded amount
+  derived from the remaining loose length; a taut strand is straight.
+- **Missions:** two appended lessons rest the ball on a ledge, so it stays
+  put until the falling weight takes up the slack, then rises.
+- **Acceptance:** free fall until taut, zero tension while slack,
+  non-negative tension, bounded overstretch under bouncing loads, ratio
+  after the slack is used, and a rigid-vs-slack push comparison.
+- **Known limit:** when a lifted load jams against the block, both the
+  legacy and slack blocks stretch by about 75 px with a heavy 2:1 weight.
+  This is Planck's contact versus joint mass-ratio limit, not new behaviour.

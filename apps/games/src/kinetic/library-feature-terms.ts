@@ -16,6 +16,7 @@ const groups: [Kind[], string][] = [
   [['wall', 'peg', 'post'], 'obstacle barrier deflect redirect'],
   [['ropeAnchor'], 'tether tie cable anchor maximum length'],
   [['liftingBlock'], 'hoist pulley counterweight balance lift rope load'],
+  [['slackLiftingBlock', 'slackRatioLift'], 'hoist pulley slack loose rope taut delay lift'],
   [['manualSwitch'], 'toggle on off switch manual control'],
   [['manualButton'], 'push press button momentary pulse trigger'],
   [['sensor'], 'detector beam optical trigger latch'],
