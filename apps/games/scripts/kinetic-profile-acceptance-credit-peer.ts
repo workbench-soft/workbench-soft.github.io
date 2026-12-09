@@ -53,7 +53,8 @@ export function openCreditPeer(workshop: Workshop) {
       if (message.t === 'state') snapshot = message;
       if (message.t === 'edit-ack' || message.t === 'edit-reject')
         editResult = message as unknown as EditAck | EditReject;
-      if (message.t === 'notice' && 'message' in message && typeof message.message === 'string') notice = message.message;
+      if (message.t === 'notice' && 'message' in message && typeof message.message === 'string')
+        notice = message.message;
       if (message.t === 'state' || message.t === 'peers') count = message.count ?? count;
       if (message.t === 'frame') {
         frameBytes += Buffer.byteLength(String(event.data), 'utf8');
