@@ -242,3 +242,19 @@ Training means the player places the family with at most one other
 mechanism family; combined means the scene joins three or more.
 Six appended missions closed the eight gaps, and the coverage test now
 fails when a W04 family loses either mission.
+
+## W03 cable row closed (2026-12-10)
+
+The audit on `main` at `c4044ebf` reports **229 kinds** and **98 families**
+(targets 200 and 60, matrix 212), with no unassigned kind. The three cable
+gaps named above now have parts:
+
+| Family              | Kinds                                 | Behaviour                                                     | PR    |
+| ------------------- | ------------------------------------- | ------------------------------------------------------------- | ----- |
+| `slack-pulley`      | `slackLiftingBlock`, `slackRatioLift` | 1:1 and 2:1 blocks with loose rope; pull-only pulley joint    | #1533 |
+| `spring-catapult`   | `springCatapult`, `longCatapult`      | Latched torsion arm, released by HIGH, rearmed on Reset       | #1538 |
+| `articulated-chain` | `chainBead`, `heavyChainLink`         | Colliding beads linked by max-length rope joints, 48 px pitch | #1555 |
+
+Each family has two authored lessons, 2D and 3D render detail, an inspector
+summary and names in 9 languages (#1548, #1552, #1555). Real-device play,
+screen readers and manual acceptance of these parts stay unverified.
