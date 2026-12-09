@@ -11,7 +11,8 @@ import { customOwnerAction, customOwnerEnabled } from './machine-custom-owner-pa
 import { routeCustomOwner } from './machine-custom-owner-router.ts';
 import { CUSTOM_SHARE_PATH } from './machine-custom-share-code.ts';
 import { routeCustomShare } from './machine-custom-share-http.ts';
-import { communityAction } from './machine-community-path.ts';
+import { communityAction, MODERATOR_READY_PATH } from './machine-community-path.ts';
+import { moderatorReadiness } from './machine-community-moderator-ready.ts';
 import { routeCommunity } from './machine-community-router.ts';
 import { admitProfileIngress, type ProfileIngressEnv } from './machine-profile-ingress.ts';
 
@@ -28,6 +29,7 @@ export default {
     const profileEnv = env as Env & ProfileIngressEnv & { PROFILES: DurableObjectNamespace };
     const denied = await admitProfileIngress(request, profileEnv);
     if (denied) return denied;
+    if (url.pathname === MODERATOR_READY_PATH) return moderatorReadiness(request, profileEnv.PROFILES, profileEnv);
     if (communityAction(url.pathname)) return routeCommunity(request, profileEnv.PROFILES, profileEnv);
     if (url.pathname === CUSTOM_SHARE_PATH)
       return routeCustomShare(request, profileEnv.PROFILES, customOwnerEnabled(profileEnv));

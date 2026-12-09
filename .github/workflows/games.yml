@@ -123,6 +123,7 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           KINETIC_VERIFY_PROFILE_ACTIVATION: ${{ inputs.verify_profile_activation }}
+          KINETIC_COMMUNITY_MODERATOR_PROFILE_ID: ${{ secrets.KINETIC_COMMUNITY_MODERATOR_PROFILE_ID }}
           GITHUB_TOKEN: ${{ github.token }}
         run: mise x -- node scripts/kinetic-profile-deploy.ts
       - name: Verify deployed Kinetic HTTP and room transport

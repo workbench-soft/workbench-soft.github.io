@@ -1,4 +1,10 @@
-import { communityAction, communityEnabled, type CommunityEnv } from './machine-community-path.ts';
+import {
+  communityAction,
+  communityEnabled,
+  MODERATOR_READY_PATH,
+  moderatorReadinessEnabled,
+  type CommunityEnv,
+} from './machine-community-path.ts';
 import { customOwnerAction, customOwnerEnabled } from './machine-custom-owner-path.ts';
 import { CUSTOM_SHARE_PATH } from './machine-custom-share-code.ts';
 import { membershipOrigin } from './machine-member-cookie.ts';
@@ -20,6 +26,7 @@ export function protectedProfileRoute(path: string, env: ProfileIngressEnv) {
   if (env.PROFILE_API_ENABLED !== '1') return false;
   if (roomAction.test(path)) return true;
   if (!path.startsWith(PROFILE_PATH + '/')) return false;
+  if (path === MODERATOR_READY_PATH) return moderatorReadinessEnabled(env);
   if (communityAction(path)) return communityEnabled(env);
   if (customOwnerAction(path) || path === CUSTOM_SHARE_PATH) return customOwnerEnabled(env);
   const action = path.slice(PROFILE_PATH.length + 1);

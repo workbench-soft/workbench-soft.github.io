@@ -12,13 +12,15 @@ describe('Read-only publication release boundary', () => {
       .fn<typeof fetch>()
       .mockResolvedValueOnce(response(state === 'enabled' ? 403 : 404))
       .mockResolvedValueOnce(response(404))
-      .mockResolvedValueOnce(Response.json({ disabled: true }, { headers }));
+      .mockResolvedValueOnce(Response.json({ disabled: true }, { headers }))
+      .mockResolvedValueOnce(response(404));
     vi.stubGlobal('fetch', fetcher);
     await verifyPublicationBoundary(origin, state);
     expect(fetcher.mock.calls.map(([url]) => new URL(String(url)).pathname)).toEqual([
       '/games/profile/kinetic/custom-availability',
       '/games/profile/kinetic/custom-shared-read',
       '/games/profile/kinetic/community-list',
+      '/games/profile/kinetic/community-moderator-ready',
     ]);
     for (const [, init] of fetcher.mock.calls) {
       expect(init?.credentials).toBe('omit');

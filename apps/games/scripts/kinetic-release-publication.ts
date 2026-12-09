@@ -21,4 +21,5 @@ export async function verifyPublicationBoundary(origin: URL, state: PublicationS
   await post('custom-availability', state === 'enabled' ? 403 : 404);
   await post('custom-shared-read', 404);
   assert.deepEqual(await post('community-list', 200), { disabled: true });
+  await post('community-moderator-ready', 404);
 }

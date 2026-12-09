@@ -15,6 +15,7 @@ on:
       - 'apps/games/src/components/kinetic/use-community-*.ts'
       - 'apps/games/src/kinetic/community*.ts'
       - 'apps/games/scripts/kinetic-community-acceptance*'
+      - 'apps/games/scripts/kinetic-community-moderator-deploy*.ts'
       - 'apps/games/scripts/kinetic-custom-acceptance*.ts'
       - 'apps/games/scripts/kinetic-smoke-accessibility.ts'
       - 'apps/games/scripts/kinetic-tutorial-dismiss.ts'
@@ -69,10 +70,12 @@ jobs:
       - name: Check Games lint and strict types
         run: mise x -- pnpm lint && mise x -- pnpm typecheck
       - name: Run community and erasure regressions
-        run: mise x -- pnpm exec vitest run machine-community machine-profile-community-erasure community-client community-filters community-owner-client community-moderation-client CommunityMissionBrowser CommunityModerationPanel CommunityPublicationControls
+        run: mise x -- pnpm exec vitest run machine-community machine-profile-community-erasure kinetic-community-moderator-deploy kinetic-release-publication community-client community-filters community-owner-client community-moderation-client CommunityMissionBrowser CommunityModerationPanel CommunityPublicationControls
       - run: mise run build
       - name: Exercise real community moderation and alarm-driven owner erasure
         run: bash scripts/kinetic-community-acceptance.sh
+      - name: Verify authenticated readiness with community disabled
+        run: bash scripts/kinetic-community-acceptance.sh readiness
       - name: Verify moderator rotation, credential revocation and queue persistence
         run: bash scripts/kinetic-community-acceptance.sh rotation
       - run: mise x -- pnpm exec playwright install --with-deps chromium

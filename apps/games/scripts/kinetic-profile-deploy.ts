@@ -19,6 +19,7 @@ import {
   publicationDeploymentState,
 } from './kinetic-publication-deploy-policy.ts';
 import { verifyDeployedPublication } from './kinetic-release-publication-activation.ts';
+import { moderatorReadinessPlan } from './kinetic-community-moderator-deploy.ts';
 
 async function settings() {
   const account = process.env.CLOUDFLARE_ACCOUNT_ID;
@@ -42,6 +43,7 @@ async function deploy() {
   if (profileConfigState(local) !== 'disabled') throw Error('Local profile defaults must remain disabled');
   const target = profileConfigState(reviewed);
   const publication = publicationDeploymentPlan(previous, local, reviewed, target);
+  const moderator = moderatorReadinessPlan(target, publication.target);
   if (publication.activating) await waitForCustomAcceptance(process.env.GITHUB_SHA, process.env.GITHUB_TOKEN);
   assertProfileDeploymentTransition(before, target);
   if (target === 'enabled') verifyProfileDeployment(previous);
@@ -54,7 +56,7 @@ async function deploy() {
   const directory = secret ? mkdtempSync(join(tmpdir(), 'kinetic-profile-')) : undefined;
   try {
     const args = ['exec', 'wrangler', 'deploy', ...profileDeploymentArgs(target)];
-    args.push(...publicationDeploymentArgs(publication.target));
+    args.push(...publicationDeploymentArgs(publication.target), ...moderator.args);
     if (directory && secret) {
       const file = join(directory, 'secrets.json');
       writeFileSync(file, JSON.stringify(secret), { mode: 0o600, flag: 'wx' });
@@ -71,6 +73,7 @@ async function deploy() {
   const after = profileDeploymentState(deployed);
   if (after !== target) throw Error('Deployed profile flags differ from checked-in configuration');
   if (publicationDeploymentState(deployed) !== publication.target) throw Error('Deployed publication flags differ');
+  moderator.verify(deployed);
   await verifyDeployedPublication(publication, process.env.GITHUB_SHA);
   console.info(
     'KINETIC_PROFILE_DEPLOYMENT',
