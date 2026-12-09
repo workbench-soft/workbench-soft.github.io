@@ -43,9 +43,15 @@ export default {
         const action = url.pathname.slice(('/v1/rooms/' + room).length);
         const readsJson =
           (request.method === 'POST' &&
-            ['/join', '/initialize', '/commits', '/checkpoint', '/invites', '/generations', '/generations/outcome'].includes(
-              action,
-            )) ||
+            [
+              '/join',
+              '/initialize',
+              '/commits',
+              '/checkpoint',
+              '/invites',
+              '/generations',
+              '/generations/outcome',
+            ].includes(action)) ||
           (request.method === 'PATCH' && action.startsWith('/members/')) ||
           (request.method === 'DELETE' && (!action || action.startsWith('/generations/')));
         if (readsJson) {

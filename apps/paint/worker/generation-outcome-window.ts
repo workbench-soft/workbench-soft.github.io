@@ -17,7 +17,6 @@ export function provesStaleGeneration(
     distance <= documentV2Limits.generationReceipts &&
     !keys.includes(key) &&
     (distance === 0 ||
-      (keys.length === Math.min(epoch - 1, documentV2Limits.generationReceipts) &&
-        new Set(keys).size === keys.length))
+      (keys.length === Math.min(epoch - 1, documentV2Limits.generationReceipts) && new Set(keys).size === keys.length))
   );
 }

@@ -1011,9 +1011,15 @@ On the Games origin, open the browser console on the dedicated signed-in
 device to obtain the authenticated profile ID (no credential export):
 
 ```js
-const profileId = (await (await fetch('/games/profile/kinetic/read', {
-  method: 'POST', credentials: 'same-origin', cache: 'no-store'
-})).json()).profileId;
+const profileId = (
+  await (
+    await fetch('/games/profile/kinetic/read', {
+      method: 'POST',
+      credentials: 'same-origin',
+      cache: 'no-store',
+    })
+  ).json()
+).profileId;
 console.log(profileId);
 ```
 
@@ -1021,9 +1027,11 @@ After provisioning and a successful guarded deploy, use that same device:
 
 ```js
 const readiness = await fetch('/games/profile/kinetic/community-moderator-ready', {
-  method: 'POST', credentials: 'same-origin', cache: 'no-store',
-  headers: {'Content-Type': 'application/json'},
-  body: JSON.stringify({expectedProfileId: profileId})
+  method: 'POST',
+  credentials: 'same-origin',
+  cache: 'no-store',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ expectedProfileId: profileId }),
 });
 console.log(readiness.status, await readiness.json());
 ```
