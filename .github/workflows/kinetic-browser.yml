@@ -39,7 +39,8 @@ jobs:
   browser:
     if: (github.event_name != 'pull_request' || vars.CHECKS_ON_BRANCHES == 'true') && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    # The job took 10 to 11.5 min on 2026-12-09, up from 5.5 min on 2026-12-04.
+    timeout-minutes: 20
     defaults:
       run: { working-directory: apps/games }
     steps:
