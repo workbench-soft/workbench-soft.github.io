@@ -100,6 +100,31 @@ It closes Chromium and the loopback server, starts both again at the same origin
 saved project from Recent in a fresh tab. A denying proxy is verified on both launches. The test
 compares the complete raster before restart, after reopening, and through Undo and Redo.
 
+### Firefox alpha precision
+
+The exact raster assertion passes in Chromium 134.0.6998.35. Firefox 135.0 and 144.0.2 recover
+the same project identity and change partially transparent stroke pixels. One test pixel reads
+`[33, 35, 43, 128]` before the save and `[35, 37, 45, 128]` after recovery. An independent PNG
+decoder reads `[34, 36, 44, 128]` in the stored image. The corresponding composite changes by
+one level per RGB channel at that pixel.
+
+The standalone probe reproduces the drift with one canvas pixel and no editor, IndexedDB or
+network access. Set `PAINT_BROWSER_TOOLS` to the browser suite's Playwright installation directory.
+
+```powershell
+mise x -- node scripts/paint-browser-recovery-alpha.mjs firefox
+```
+
+The project writer saves native Canvas PNG bytes, and the reader uses native image decoding.
+The Blob and ArrayBuffer storage paths carry the same compressed PNG. Changing the storage
+container, the canvas readback hint or the bitmap premultiplication option leaves the drift in
+place. Exact Firefox recovery remains open and needs a byte-preserving raster round trip with
+the existing memory limits and project compatibility.
+
+WebKit 26.0 on Linux passes the single-pixel probe. It also reopens the project offline but fails
+the full raster comparison by one level at some stroke edges. The full-project WebKit result and
+physical-device parity remain open.
+
 ## Physical Windows acceptance
 
 Use a disposable test image/project; do not clear the browser profile, IndexedDB or existing model cache. On the actual Windows device, start PowerShell in the workspace root. With internet connected, launch the normal Paint shortcut or run:
