@@ -11,7 +11,7 @@ export async function readGeneration(room: PaintRoom, member: MemberRecord, inpu
     body = object(input);
   exactKeys(body, ['v', 'id', 'expectedEpoch', 'expectedRevision', 'update', 'reason', 'retainPrevious']);
   if (!record.initialized || !generationEnabled(room, record.documentVersion)) fail(409, 'generation-not-supported');
-  if (record.documentVersion === 3 && body.reason !== 'checkpoint' && body.reason !== 'restore')
+  if (record.documentVersion === 3 && body.reason === 'resize' && body.retainPrevious !== true)
     fail(409, 'generation-not-supported');
   if (
     body.v !== 1 ||

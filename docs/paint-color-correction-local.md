@@ -94,3 +94,17 @@ renderer. Reopening a layer with existing corrections resolves its ordered
 records through that same lazy renderer, while the normal document compositor
 uses a small built-in enabled-state check. Document and layer revisions are
 validated after the asynchronous import, before any preview is shown.
+
+## Tagged image color and PNG output
+
+Paint draws imported images into the browser's sRGB Canvas 2D working space.
+The browser converts supported embedded profiles during decoding and drawing.
+The correction renderer processes those sRGB pixels in linear light and
+clamps each channel when converting back to 8-bit sRGB. Untagged RGB uses the
+sRGB fallback. Layered saves retain the unadjusted working raster and the
+editable recipe. The original embedded profile and colors outside the sRGB
+gamut are lost at import. Exports use the browser's sRGB encoder.
+
+The [profile regression](paint-color-correction-reference.md#manual-tagged-profile-roundtrip)
+exercises that workflow from image import through exported PNG. It records
+exact Chromium results and a Firefox alpha-rounding gap.
