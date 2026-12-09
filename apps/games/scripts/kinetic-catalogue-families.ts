@@ -1,3 +1,4 @@
+import { PASSIVE_CATEGORIES } from './kinetic-catalogue-passive.ts';
 import { SIGNAL_CATEGORIES } from './kinetic-catalogue-signals.ts';
 import type { Kind } from '../src/shared/machine.ts';
 
@@ -7,28 +8,7 @@ type CatalogueCategory = Readonly<{ id: string; target: number; families: readon
 // Primary M03 role, independent of the editor's category. Sizes, material
 // profiles, settings and mirrored versions stay in the same behavior family.
 export const CATALOGUE_CATEGORIES: readonly CatalogueCategory[] = [
-  {
-    id: 'payloads',
-    target: 20,
-    families: [
-      ['rolling-cargo', ['ball', 'marble', 'steel', 'rubber', 'bowling', 'cork', 'woodBall']],
-      ['sliding-cargo', ['crate', 'weight', 'brick', 'block', 'hardwoodCube']],
-    ],
-  },
-  {
-    id: 'guides',
-    target: 24,
-    families: [['rigid-guide', ['beam', 'ramp', 'rail', 'shortBeam', 'longBeam', 'wall', 'extendedRail', 'thinGuide']]],
-  },
-  {
-    id: 'materials-and-elasticity',
-    target: 16,
-    families: [
-      ['surface-friction', ['timber', 'grip', 'ice', 'rubberBrake']],
-      ['elastic-rebound', ['bumper', 'post', 'trampoline']],
-      ['inelastic-landing', ['cushion', 'feltBrake']],
-    ],
-  },
+  ...PASSIVE_CATEGORIES,
   {
     id: 'levers-and-joints',
     target: 18,

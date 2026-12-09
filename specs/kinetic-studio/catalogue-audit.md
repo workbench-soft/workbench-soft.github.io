@@ -190,3 +190,29 @@ mechanical couplings, electrical functions or control requirements can define
 separate families. Review each new assignment against actual solver behavior.
 This audit counts source candidates. The R04–R05 release gate still needs
 per-variant physics, presentation, inspector and mission acceptance evidence.
+
+## Payloads, guides and materials
+
+The source inventory has 163 stable kinds and 74 mapped behavior families.
+The payload (20), guide (24), and materials and elasticity (16) rows meet
+their numerical targets. The audit still reports 37 kinds below the
+200-kind minimum and 60 open slots across the category matrix.
+
+| Category              | Registered | Target | Missing |
+| --------------------- | ---------: | -----: | ------: |
+| Levers and joints     |          6 |     18 |      12 |
+| Rotation              |         22 |     24 |       2 |
+| Linear transmissions  |          9 |     14 |       5 |
+| Ropes and springs     |          8 |     14 |       6 |
+| Dominoes and triggers |          3 |     12 |       9 |
+| Air and magnets       |         11 |     14 |       3 |
+| Animals and toys      |          1 |     12 |      11 |
+| Goals and special     |          0 |     12 |      12 |
+
+The 31 added kinds each have an appended authored mission. Their scene
+geometry, preview and catalogue tiles share the dimensions of native
+fixtures. The one-way shelf filters backside contacts in the solver.
+Spring bumpers use a native slider and distance spring; the run budget
+accounts for one auxiliary body and two constraints per bumper. W03
+remains partial pending the listed rows, the remaining rope behaviors,
+and end-to-end release acceptance.

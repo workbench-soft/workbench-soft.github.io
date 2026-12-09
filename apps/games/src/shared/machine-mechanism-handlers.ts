@@ -2,6 +2,7 @@ import { RevoluteJoint, type Body as PhysicsBody, type World } from 'planck';
 import type { Body } from './machine.ts';
 import type { PartSpec } from './machine-materials.ts';
 import { effectiveSlide } from './machine-linear-settings.ts';
+import { attachCompliantPlate } from './machine-compliant-physics.ts';
 import { attachSlide } from './machine-linear-physics.ts';
 
 export const MECHANISM_HANDLER_VERSION = 1;
@@ -67,6 +68,7 @@ const secondaryHandlers = [slide, pivot] as const;
 // signal-controlled drives. Reset rebuilds all joints in a fresh world.
 export function prepareMechanism(context: MechanismContext): RevoluteJoint | undefined {
   if (rotor.supports(context.spec)) return rotor.prepare(context);
+  if (context.spec.compliant) attachCompliantPlate(context);
   for (const handler of secondaryHandlers) {
     if (handler.supports(context.spec)) {
       const joint = handler.prepare(context);

@@ -1,3 +1,4 @@
+import { CompoundPartIcon } from './CompoundPartIcon.tsx';
 import { circuitLabel } from '../../shared/machine-circuit-label.ts';
 import { PARTS, type Kind } from '../../shared/machine.ts';
 import { MagneticIcon } from './MagneticIcon.tsx';
@@ -15,11 +16,17 @@ export function PartIcon({ kind }: { kind: Kind }) {
     <svg viewBox="0 0 100 64" aria-hidden="true">
       {p.buoyancy ? (
         <BalloonIcon color={p.color} />
+      ) : p.fixtures ? (
+        <CompoundPartIcon boxes={p.fixtures} color={p.color} scale={Math.min(76 / p.w, 48 / p.h, 0.5)} />
       ) : p.round ? (
         <circle cx="50" cy="32" r={Math.min(25, p.w / 2)} fill={p.color} />
       ) : (
         <rect x={50 - width / 2} y={32 - height / 2} width={width} height={height} rx="3" fill={p.color} />
       )}
+      {p.oneWay ? <path d="M24 23h52" stroke="#e9f8ff" strokeWidth="3" /> : null}
+      {p.massOffsetX !== undefined ? (
+        <circle cx={50 + (p.massOffsetX * width) / p.w} cy="32" r="3" fill="#182b40" />
+      ) : null}
       {p.belt !== undefined ? (
         <path
           d={p.belt > 0 ? 'M24 32h48l-8-6m8 6-8 6' : 'M76 32H28l8-6m-8 6 8 6'}
@@ -28,7 +35,7 @@ export function PartIcon({ kind }: { kind: Kind }) {
           fill="none"
         />
       ) : null}
-      {p.spring ? <path d="M30 32l7-8 7 16 7-16 7 16 7-8h5" stroke="#182b40" fill="none" /> : null}
+      {p.spring || p.compliant ? <path d="M30 32l7-8 7 16 7-16 7 16 7-8h5" stroke="#182b40" fill="none" /> : null}
       {p.winch ? <circle cx="50" cy="32" r="10" stroke="#182b40" strokeWidth="3" fill="none" /> : null}
       {p.winch?.payout ? <circle cx="50" cy="32" r="4" stroke="#182b40" strokeWidth="2" fill="none" /> : null}
       {kind === 'liftingBlock' ? <path d="M26 32h48M26 32v20M74 32v20" stroke="#182b40" fill="none" /> : null}

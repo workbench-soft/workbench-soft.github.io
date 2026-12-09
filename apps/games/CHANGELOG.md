@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Kinetic Studio adds 31 mechanical parts and matching practice missions, including hollow rings, shaped guides, a one-way shelf and spring bumpers.
+
 - **Kinetic replay accessibility:** localize saved replay controls, download and storage feedback, and timestamps in Russian.
 
 - **Kinetic W07 production smoke:** the job limit rises from 10 to 20 minutes, since the suite now takes about 10 minutes and the daily sweep cancelled it in its last module. It opens the same rooms.

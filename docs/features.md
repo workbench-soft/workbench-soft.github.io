@@ -209,3 +209,12 @@ Spec: [skyaltar-astrology](../specs/skyaltar-astrology.md).
 - **Limits** the page can't tell which apps Google still reviews, so one line covers the "App not available" case for all of them.
 
 Spec: [testers-page](../specs/testers-page.md).
+
+## Kinetic mechanical parts
+
+Open Parts in a free workshop to find cylinders, hollow rings, off-centre
+weights, curved chutes, funnels, tunnels, corners and the one-way shelf.
+Braking surfaces and spring bumpers change how cargo slows or rebounds.
+The mission selector includes a workshop exercise for each new part.
+
+Spec: [Kinetic mechanisms](../specs/kinetic-studio/02-mechanisms.md).

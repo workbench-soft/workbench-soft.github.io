@@ -927,6 +927,10 @@
             [
               "Embragues de fricción de Kinetic",
               "Los embragues pasivos ligeros y pesados limitan el par de cada correa. La sobrecarga provoca deslizamiento y el desacoplamiento deja que el receptor siga por inercia. El límite se ajusta en talleres libres."
+            ],
+            [
+              "Piezas mecánicas de Kinetic",
+              "Construye con anillos huecos, guías de distintas formas, plataformas de un solo sentido y topes con muelle. Cada pieza nueva tiene una misión de práctica."
             ]
           ]
         }

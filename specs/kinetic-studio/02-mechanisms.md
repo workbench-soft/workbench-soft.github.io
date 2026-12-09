@@ -68,6 +68,12 @@ forces, совместимость опубликованных эталонны
 Избегать имитации настоящих опасных процессов: эффекты условные,
 семейные и игровые. Каталог расширяется без изменения старых решений.
 
+The payload, guide and elasticity rows now have 20, 24 and 16 registered
+kinds. Ring centres and guide openings are represented by compound fixtures.
+The one-way shelf supports cargo on its marked face, including after rotation.
+A compliant plate moves along a bounded axis and uses a damped spring to return
+to rest. Off-centre blocks expose their mass bias in the inspector and scene.
+
 ## M04 — Механические связи (P0/P1)
 
 - P0: существующие gear/belt/spring connections, визуальные точки

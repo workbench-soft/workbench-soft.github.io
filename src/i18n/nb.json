@@ -868,6 +868,10 @@
             [
               "Friksjonskoblinger i Kinetic",
               "Lette og tunge passive koblinger begrenser dreiemomentet for hver rem. Ved overbelastning slurer de; ved frakobling fortsetter den drevne delen av treghet. Grensen kan justeres i frie verksteder."
+            ],
+            [
+              "Mekaniske deler i Kinetic",
+              "Bygg med hule ringer, formede skinner, enveisplattformer og fjærbuffere. Hver ny del har et øvingsoppdrag."
             ]
           ]
         }

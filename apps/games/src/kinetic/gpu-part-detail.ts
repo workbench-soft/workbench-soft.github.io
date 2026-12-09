@@ -40,6 +40,7 @@ export function detailGeometry(kind: Kind): BufferGeometry | undefined {
     for (const bar of bars) bar.dispose();
     return detail;
   }
+  if (spec.compliant) return new BoxGeometry(spec.w * 0.75, 3, 3);
   if (spec.spring) return new TorusGeometry(9, 3, 8, 20);
   if (spec.winch) return winchGeometry(!!spec.winch.payout);
   if (kind === 'liftingBlock') {
@@ -48,6 +49,9 @@ export function detailGeometry(kind: Kind): BufferGeometry | undefined {
     for (const wheel of wheels) wheel.dispose();
     return detail;
   }
+  if (spec.oneWay) return new BoxGeometry(spec.w - 8, 2, 3).translate(0, spec.h / 2 - 2, 0);
+  if (spec.massOffsetX !== undefined)
+    return new CylinderGeometry(4, 4, 3, 12).rotateX(Math.PI / 2).translate(spec.massOffsetX, 0, 0);
   if (spec.weldMount) return new BoxGeometry(18, 12, 7);
   if (spec.rack) return rackGeometry(spec.w, spec.h);
   if (spec.slide) return new BoxGeometry(spec.w * 0.75, 4, 3);

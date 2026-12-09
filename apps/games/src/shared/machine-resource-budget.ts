@@ -8,7 +8,7 @@ export const MAX_PHYSICS_BODIES = LIMIT * 3;
 export const MAX_PHYSICS_CONSTRAINTS = LIMIT * 3;
 
 export function auxiliaryBodyCount(spec: PartSpec): number {
-  if (spec.transmission) return 1;
+  if (spec.transmission || spec.compliant) return 1;
   return Number(!!spec.slide) + Number(!!spec.pivot);
 }
 
@@ -16,13 +16,18 @@ export function auxiliaryBodyCount(spec: PartSpec): number {
 // links; electrical wires have no native constraint.
 export function reservePhysicsResources(design: Blueprint) {
   let auxiliary = 0;
-  for (const part of design.parts) auxiliary += auxiliaryBodyCount(PARTS[part.kind]);
+  let springJoints = 0;
+  for (const part of design.parts) {
+    const spec = PARTS[part.kind];
+    auxiliary += auxiliaryBodyCount(spec);
+    springJoints += Number(!!spec.compliant);
+  }
   const connections = design.links.filter((link) => link.type !== 'wire' && link.type !== 'hose').length;
   return {
     schemaVersion: RESOURCE_BUDGET_VERSION,
     parts: design.parts.length,
     bodies: design.parts.length + auxiliary,
-    constraints: auxiliary + connections,
+    constraints: auxiliary + springJoints + connections,
   };
 }
 

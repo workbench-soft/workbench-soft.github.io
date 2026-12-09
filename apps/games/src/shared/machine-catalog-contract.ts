@@ -22,6 +22,8 @@ export function mechanismContract(kind: Kind) {
     bodyType: bodyType(spec),
     sensor: sensorFixture(spec),
     material: checkedMaterial(kind, spec),
+    massOffset: { x: spec.massOffsetX ?? 0, unit: 'px' },
+    compliance: spec.compliant,
     physicalBounds: PHYSICAL_PARAMETERS,
     ports: partPorts(kind),
     parameters: instanceParameters(kind),

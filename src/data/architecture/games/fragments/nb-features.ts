@@ -26,6 +26,8 @@ const features: Arch['features'] = {
     'Den lokale lydtilstanden skiller hovedvolum, effekter og musikk. Pause, tilbakestilling, frakobling og overgang til bakgrunnen frigjør aktive lyder.',
   'Kinetic friction clutches':
     'Fysikkmotoren begrenser overført dreiemoment per rem ved koblingsakselen. Overbelastning tillater sluring, og frakobling fjerner koblingen.',
+  'Kinetic mechanical parts':
+    'Kollisjonsformene i Planck definerer åpningene, og leddene begrenser bevegelsen til fjærbufferne.',
 };
 
 export default features;

@@ -29,7 +29,10 @@ import { CURATED_PHYSICAL_MISSIONS } from './machine-curated-physical.ts';
 import { FRICTION_CLUTCH_MISSIONS } from './machine-authored-friction-clutch.ts';
 import { EXACT_MECHANICAL_EXAMPLES } from './machine-authored-exact-mechanical-examples.ts';
 
-import { VARIANT_MISSIONS } from './machine-authored-variant-missions.ts';
+import { CONTACT_SURFACES } from './machine-contact-surface-catalog.ts';
+import { landing, support, VARIANT_MISSIONS } from './machine-authored-variant-missions.ts';
+import { SHAPED_GUIDE_MISSIONS } from './machine-shaped-guide-missions.ts';
+import { PAYLOAD_VARIANTS } from './machine-payload-variants.ts';
 import { releaseLatchMission } from './machine-authored-release-latch.ts';
 
 // Stable negative IDs distinguish authored puzzles from existing procedural room saves.
@@ -66,6 +69,11 @@ export const AUTHORED = [
   ...EXACT_MECHANICAL_EXAMPLES,
   ...VARIANT_MISSIONS,
   releaseLatchMission(),
+  ...Object.keys(PAYLOAD_VARIANTS).map((kind) => landing(kind as keyof typeof PAYLOAD_VARIANTS)),
+  ...SHAPED_GUIDE_MISSIONS,
+  ...Object.entries(CONTACT_SURFACES).map(([kind, spec]) =>
+    support(kind as keyof typeof CONTACT_SURFACES, spec.name + ' landing', spec.detail!),
+  ),
 ] as const;
 
 export const authoredId = (index: number) => -2 - index;

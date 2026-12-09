@@ -1,5 +1,6 @@
 import type { PartRenderContext } from './render-context.ts';
 import { PARTS, type Part } from '../shared/machine.ts';
+import { partOutline, partSurfaceMarks } from './part-outline.ts';
 import { projection } from './camera.ts';
 import { mechanismDetail } from './mechanism-detail.ts';
 import { isSelected } from './selection-state.ts';
@@ -21,9 +22,7 @@ export function shape(s: PartRenderContext, p: Part, alpha = 1) {
       s.g.save();
       s.g.translate(((dx * c + dy * sine) * i) / 4, ((-dx * sine + dy * c) * i) / 4);
       s.g.fillStyle = '#101722';
-      s.g.beginPath();
-      if (d.round) s.g.arc(0, 0, d.w / 2, 0, Math.PI * 2);
-      else s.g.roundRect(-d.w / 2, -d.h / 2, d.w, d.h, 3);
+      partOutline(s.g, d);
       s.g.fill();
       s.g.restore();
     }
@@ -36,11 +35,10 @@ export function shape(s: PartRenderContext, p: Part, alpha = 1) {
   s.g.fillStyle = material;
   s.g.strokeStyle = '#0c1420';
   s.g.lineWidth = 2;
-  s.g.beginPath();
-  if (d.round) s.g.arc(0, 0, d.w / 2, 0, Math.PI * 2);
-  else s.g.roundRect(-d.w / 2, -d.h / 2, d.w, d.h, 3);
+  partOutline(s.g, d);
   s.g.fill();
   s.g.stroke();
+  partSurfaceMarks(s.g, d);
   if (d.sphere) {
     s.g.fillStyle = '#fff9';
     s.g.beginPath();
