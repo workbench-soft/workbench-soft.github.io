@@ -2059,3 +2059,28 @@ authored solver test for the six missions pass, as do the literal ratchet
 and catalogue audit. Main checks and the Games deploy are recorded in the
 PR. Physical devices, screen readers and manual acceptance stay
 **unverified**; W04 and #382 remain PARTIAL until they are recorded.
+
+### W03 / M03–M04 mechanical catalogue (2026-12-10 AEDT)
+
+The catalogue audit on `main` `c4044ebf` reports 229 kinds and 98 behaviour
+families, above the 200-variant, 212-matrix and 60-family targets. This
+session closed the three cable gaps of [the catalogue audit](catalogue-audit.md):
+
+- **Slack pulley blocks** ([#1533](https://github.com/workbench-soft/workbench-soft.github.io/pull/1533)):
+  `SlackPulleyJoint` pulls but never pushes; two blocks and two lessons.
+- **Spring catapults** ([#1538](https://github.com/workbench-soft/workbench-soft.github.io/pull/1538)):
+  a motorised pivot held by the release latch until HIGH; two arms and two lessons.
+- **Articulated chains** ([#1555](https://github.com/workbench-soft/workbench-soft.github.io/pull/1555)):
+  colliding beads joined by max-length rope joints; two beads and two lessons.
+- **Follow-up fixes:** 9-language text for the new parts ([#1548](https://github.com/workbench-soft/workbench-soft.github.io/pull/1548)),
+  the 100-line guard ([#1552](https://github.com/workbench-soft/workbench-soft.github.io/pull/1552))
+  and the Worker typecheck that #1548 broke ([#1558](https://github.com/workbench-soft/workbench-soft.github.io/pull/1558)).
+
+Local evidence: the new joint, catapult, chain and i18n tests, the rope,
+hoist, history, authored and public-mission suites, oxlint, oxfmt and tsc.
+Main checks and the Games deploy for `c4044ebf` are recorded in this
+entry's PR. Still **unverified**: physical devices, screen readers,
+browser and manual acceptance of the six new parts, and production smoke.
+The jam limit of rope blocks (about 75 px stretch when cargo wedges under a
+sheave) is shared with the legacy blocks. W03 and #381 stay PARTIAL until
+that acceptance is recorded.
