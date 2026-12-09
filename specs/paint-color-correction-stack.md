@@ -77,3 +77,20 @@ masked, undo/redo and save/reopen cases before marking this work verified.
   changes, compare the preview against the resulting canvas, and verify
   Undo/Redo. A synthetic backlit regression MUST measure lifted shadows and
   byte-exact bright detail without changing the source or alpha.
+
+## 2026-12-09 — Effective Auto white balance
+
+- Auto MUST derive temperature and tint from coherent near-neutral channel
+  ratios and the existing renderer's linear-light gain units, not absolute
+  channel differences alone. Keep the 75% cast-agreement gate, alpha/selection
+  weighting, editable recipe, locks, manual pipeline and deterministic sample
+  budget. Limit the automatic proposal to temperature ±45 and tint ±40.
+- Stronger color gains MUST be limited by sampled per-channel unclipped
+  highlights and the proposed automatic tonal changes; a peak in a channel
+  being reduced MUST NOT suppress safe gain in another channel. This is a
+  sampled safeguard, not a clipping guarantee for unsampled or manually
+  adjusted pixels.
+- The four existing warm, cool, green and magenta reference gradients MUST
+  reduce relative chroma by at least 20% through the actual renderer, with
+  no new clipping. Add rare-highlight and mask regressions; retain mixed-light,
+  neutral, skin-like patch, lock, repeatability and worker-admission tests.
