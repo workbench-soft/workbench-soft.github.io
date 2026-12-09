@@ -58,8 +58,8 @@ const port = {
     calls.push(['recoverGenerationDraft', id]);
     shared('viewer', 2);
   },
-  discardGenerationDraft: async (id) => {
-    calls.push(['discardGenerationDraft', id]);
+  discardGenerationDraft: async (id, requestId) => {
+    calls.push(requestId ? ['discardGenerationDraft', id, requestId] : ['discardGenerationDraft', id]);
     candidate = null;
   },
   recover: async (id) => {
@@ -81,12 +81,12 @@ const dispose = registerSharedRoomControls(document, port);
 window.paintGenerations = {
   calls: () => [...calls],
   resetRetained: port.resetRetained,
-  showDraft: (retryable, discardable) => {
+  showDraft: (retryable, discardable, rejected) => {
     candidate = {
       id: 'replacement-draft',
       projectName: 'Saved replacement',
       pendingOperations: 0,
-      generationDraft: { reason: 'resize', retryable, discardable },
+      generationDraft: { reason: 'resize', retryable, discardable, ...(rejected ? { rejected, requestId: 'rejected-request' } : {}) },
     };
     update({ mode: 'local', busy: false });
   },
