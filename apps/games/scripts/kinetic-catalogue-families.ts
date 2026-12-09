@@ -1,3 +1,4 @@
+import { TOY_CATEGORY } from './kinetic-catalogue-toys.ts';
 import { GOAL_CATEGORY } from './kinetic-catalogue-goals.ts';
 import { LINEAR_CATEGORY } from './kinetic-catalogue-linear.ts';
 import { PASSIVE_CATEGORIES } from './kinetic-catalogue-passive.ts';
@@ -86,7 +87,7 @@ export const CATALOGUE_CATEGORIES: readonly CatalogueCategory[] = [
     ],
   },
   SIGNAL_CATEGORIES.electrical,
-  { id: 'animals-and-toys', target: 12, families: [['hamster-drive', ['hamster']]] },
+  TOY_CATEGORY,
   GOAL_CATEGORY,
   SIGNAL_CATEGORIES.combined,
 ];

@@ -13,6 +13,13 @@ describe('Kinetic M03 source catalogue audit', () => {
     expect(report.categories.flatMap(({ kinds }) => kinds).toSorted()).toEqual(Object.keys(PARTS).toSorted());
   });
 
+  it('meets the variant, family and independent category minimums', () => {
+    const report = auditCatalogue();
+    expect(report.variantShortfall).toBe(0);
+    expect(report.familyShortfall).toBe(0);
+    expect(report.matrixShortfall).toBe(0);
+  });
+
   it('counts presets once as behavior, and keeps category shortfalls independent', () => {
     const report = auditCatalogue();
     const electrical = report.categories.find(({ id }) => id === 'electrical');

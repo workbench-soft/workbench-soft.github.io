@@ -193,31 +193,17 @@ per-variant physics, presentation, inspector and mission acceptance evidence.
 
 ## Payloads, guides and materials
 
-The source inventory has 212 stable kinds and 91 mapped behavior families.
-Payloads (20), guides (24), materials and elasticity (16), levers and
-joints (18), rotation (24), dominoes and triggers (12), air and magnets
-(14), linear transmissions (14), ropes and springs (14), and goals and
-special (13) meet their numerical targets. The audit reports 11 open slots
-in the animals and toys row.
+The source inventory has 223 stable kinds and 95 mapped behavior families.
+Each of the 13 categories meets its target. The audit reports zero missing
+entries in the category matrix.
 
-| Category              | Registered | Target | Missing |
-| --------------------- | ---------: | -----: | ------: |
-| Levers and joints     |          6 |     18 |      12 |
-| Rotation              |         22 |     24 |       2 |
-| Linear transmissions  |          9 |     14 |       5 |
-| Ropes and springs     |          8 |     14 |       6 |
-| Dominoes and triggers |          3 |     12 |       9 |
-| Air and magnets       |         11 |     14 |       3 |
-| Animals and toys      |          1 |     12 |      11 |
-| Goals and special     |          0 |     12 |      12 |
-
-The 80 added kinds each have an appended authored mission. Their scene
+The 91 added kinds each have an appended authored mission. Their scene
 geometry, preview and catalogue tiles share the dimensions of native
 fixtures. The one-way shelf filters backside contacts in the solver.
 Spring bumpers use a native slider and distance spring; the run budget
 accounts for one auxiliary body and two constraints per bumper. W03
-remains partial pending the listed rows, the remaining rope behaviors,
-and end-to-end release acceptance.
+remains partial pending the remaining M04 rope behaviors and
+end-to-end release acceptance.
 
 The hinge examples add limited swing doors, counterweighted beams and
 pendulums. A flywheel of the same diameter as the large pulley has more
@@ -241,3 +227,7 @@ across multiple sheaves and dedicated release mechanisms remain open.
 Finish parts add real cargo catchers and sizing slots, two weighing
 thresholds, a latching finish beam, a two-pulse counter, a falling flag
 and quiet, local impact voices for the bell, gong and squeak pad.
+
+Animal and toy parts add powered carts, finite-charge clockwork drives,
+bait-driven mice, loose bait, and spring jumpers triggered by support.
+Each wheeled toy reserves two native wheels and their axle constraints.

@@ -18,7 +18,7 @@ export function PartIcon({ kind }: { kind: Kind }) {
       {p.buoyancy ? (
         <BalloonIcon color={p.color} />
       ) : p.fixtures ? (
-        <CompoundPartIcon boxes={p.fixtures} color={p.color} scale={Math.min(76 / p.w, 48 / p.h, 0.5)} />
+        <CompoundPartIcon boxes={p.fixtures} color={p.color} toy={p.toy} scale={Math.min(76 / p.w, 48 / p.h, 0.5)} />
       ) : p.round ? (
         <circle cx="50" cy="32" r={Math.min(25, p.w / 2)} fill={p.color} />
       ) : (
