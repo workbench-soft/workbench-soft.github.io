@@ -27,7 +27,8 @@ describe('Parts library families', () => {
     expect(groups.flatMap((group) => group.rows.map((row) => row.kind)).toSorted()).toEqual(
       rows.map((row) => row.kind).toSorted(),
     );
-    for (const group of groups) expect(group.rows).toEqual(rows.filter((row) => libraryFamily(row.kind) === group.family));
+    for (const group of groups)
+      expect(group.rows).toEqual(rows.filter((row) => libraryFamily(row.kind) === group.family));
     expect(groups[0]?.rows.at(-1)?.kind).toBe('ball');
   });
 });
