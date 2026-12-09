@@ -34,6 +34,8 @@ Choisissez AI upscale, le modèle Real-ESRGAN adapté aux photos, à l’animati
 
 Save project conserve le document modifiable et marque sa révision enregistrée. Un export ne fait pas de même. Ouvrir, remplacer, créer ou quitter peut afficher un avertissement de modifications non enregistrées.
 
+Pour reprendre après avoir fermé ou rechargé Paint, ouvrez **Recent files** dans la barre d’outils et sélectionnez votre projet. Si la récupération locale était activée, Paint ouvre la dernière copie de récupération enregistrée dans ce profil de navigateur, avec l’historique des modifications qu’elle contient. Téléchargez un fichier avec **Save project** pour conserver une copie séparée ou ouvrir le projet dans un autre navigateur.
+
 Générez d’abord un aperçu avant/après de la zone sélectionnée. Appliquez la retouche ou annulez avec Échap pour conserver l’original et son historique.
 
 ## Gemini privé (lancement local uniquement)

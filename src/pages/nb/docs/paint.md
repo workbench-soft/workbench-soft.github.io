@@ -34,6 +34,8 @@ Velg AI upscale, Real-ESRGAN-modell for foto, animasjon eller video og tilgjenge
 
 Save project bevarer det redigerbare dokumentet og merker gjeldende revisjon som lagret. Bildeeksport lagrer ikke prosjektet. Ved åpning, erstatning, nytt dokument eller avslutning kan du få varsel om ulagrede endringer.
 
+For å fortsette etter at du har lukket Paint eller lastet inn siden på nytt, åpner du **Recent files** på verktøylinjen og velger prosjektet. Hvis lokal gjenoppretting var aktivert, åpner Paint den siste gjenopprettingskopien som ble lagret i denne nettleserprofilen, med redigeringshistorikken som fulgte med. Last ned en prosjektfil med **Save project** for å beholde en egen kopi eller åpne prosjektet i en annen nettleser.
+
 Lag først en før-og-etter-forhåndsvisning av det valgte området. Bruk reparasjonen, eller avbryt med Escape for å beholde originalen og historikken.
 
 ## Privat Gemini (kun lokal oppstart)

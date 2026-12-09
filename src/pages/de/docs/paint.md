@@ -34,6 +34,8 @@ AI upscale wählen, passendes Real-ESRGAN-Modell für Fotos, Animation oder Vide
 
 Save project speichert die bearbeitbare aktuelle Revision. Bildexport speichert nicht das Projekt. Beim Öffnen, Ersetzen, Neuerstellen oder Verlassen können Warnungen vor ungespeicherten Änderungen erscheinen.
 
+Öffnen Sie nach dem Schließen oder Neuladen von Paint in der Werkzeugleiste **Recent files** und wählen Sie Ihr Projekt aus. Wenn die lokale Wiederherstellung aktiviert war, öffnet Paint die zuletzt in diesem Browserprofil gespeicherte Wiederherstellungskopie samt dem darin enthaltenen Bearbeitungsverlauf. Laden Sie mit **Save project** eine Projektdatei herunter, wenn Sie eine separate Kopie behalten oder das Projekt in einem anderen Browser öffnen möchten.
+
 Erstellen Sie zuerst eine Vorher-Nachher-Vorschau des ausgewählten Bereichs. Wenden Sie die Reparatur an oder brechen Sie mit Escape ab, um das Original und den Verlauf zu behalten.
 
 ## Privates Gemini (nur lokaler Start)
