@@ -48,7 +48,7 @@ describe('Kinetic client room policy', () => {
       const strings: string[] = [copy.title, copy.failed, ...Object.values(copy.areas), ...Object.values(copy.scopes)];
       strings.push(denial.denied, denial.round, ...Object.values(denial.deny));
       expect(strings.every((text) => text.trim().length > 1)).toBe(true);
-      if (lang !== 'en') expect(copy.title).not.toBe(roomPolicyCopy('en').title);
     }
+    expect(new Set(LANGS.map((lang) => roomPolicyCopy(lang).title)).size).toBe(LANGS.length);
   });
 });

@@ -74,7 +74,9 @@ describe('Kinetic room policy gate (N04/N05)', () => {
     await session.policy.replace(storage, { ...session.policy.current, rev: 2, mode: 'unknown-mode' });
     await send(editor, transportCommand(session, { t: 'reset' }));
     expect(last(editor)).toMatchObject({ detail: 'forbidden' });
-    await expect(session.policy.replace(storage, { ...session.policy.current })).rejects.toThrow('Stale');
+    await expect(session.policy.replace(storage, { ...session.policy.current })).rejects.toThrow(
+      'kinetic-room-policy-stale',
+    );
   });
 
   it('keeps public anonymous sockets as editors', async () => {

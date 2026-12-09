@@ -30,13 +30,13 @@ export class RoomPolicyStore {
   async load(storage: RoomStorage) {
     const stored = (await storage.get([POLICY_KEY])).get(POLICY_KEY);
     if (stored === undefined) return;
-    if (!isRoomPolicy(stored)) throw new Error('Invalid Kinetic room policy');
+    if (!isRoomPolicy(stored)) throw new Error('kinetic-room-policy-invalid');
     this.value = stored;
   }
 
   /** Writes a whole policy, for mode transitions owned by later round modules. */
   async replace(storage: RoomStorage, next: RoomPolicy) {
-    if (!isRoomPolicy(next) || next.rev <= this.value.rev) throw new Error('Stale Kinetic room policy');
+    if (!isRoomPolicy(next) || next.rev <= this.value.rev) throw new Error('kinetic-room-policy-stale');
     await storage.put({ [POLICY_KEY]: next });
     this.value = next;
   }

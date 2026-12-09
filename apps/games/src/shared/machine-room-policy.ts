@@ -54,7 +54,9 @@ export function isRoomPolicy(value: unknown): value is RoomPolicy {
 }
 
 /** The view sent to clients: the last command identifier stays on the server. */
-export function policyView({ lastCommandId: _, ...view }: RoomPolicy): RoomPolicy {
+export function policyView(policy: RoomPolicy): RoomPolicy {
+  const view = { ...policy };
+  delete view.lastCommandId;
   return view;
 }
 

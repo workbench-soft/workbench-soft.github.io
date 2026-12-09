@@ -38,7 +38,7 @@ export async function policyRoom() {
   const states = { count: 0 };
   const send = (ws: WebSocket, msg: Packet) =>
     roomCommand(session, peers, ws, msg as never, runHooks, () => states.count++);
-  const last = (ws: WebSocket) => sent.filter((item) => item.ws === ws).at(-1)?.packet;
+  const last = (ws: WebSocket) => sent.findLast((item) => item.ws === ws)?.packet;
   sent.length = 0;
   return { session, storage, peers, sent, owner, editor, viewer, socket, send, last, states };
 }

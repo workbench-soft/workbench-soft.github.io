@@ -75,7 +75,6 @@
 - **Changes** the modules above, the snapshot `policy` field, Room access
   policy controls in 9 languages, and tests with the fake room storage.
 - **Steps** 1) policy and mode gate; 2) presence leases; 3) named snapshots and
-  role changes; 4) multi-command outbox and stale frame filtering;
-  5) 2/4/12 acceptance and fault tests; 6) status ledger.
+  role changes; 4) multi-command outbox and stale frame filtering; 5) 2/4/12 acceptance and fault tests; 6) status ledger.
 - **Docs** `08-status.md`, `11-task-register.md`,
   `apps/games/docs/kinetic-collaboration.md`.
