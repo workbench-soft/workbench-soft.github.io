@@ -3,6 +3,7 @@
 ## Unreleased
 
 - **Kinetic offline workshop:** when the room server does not answer, a new or public room opens an empty local workshop that places, moves and runs parts on the device, then publishes online later. An empty workbench shows a hint that opens Parts, in nine languages.
+- **Kinetic room join retry:** a garbled membership answer, such as one sent mid-deploy, now retries and falls back to the offline workshop, in place of leaving the room stuck on "Membership unavailable" until a reload.
 
 - **Word level in guess the drawing:** the host picks Easy, Medium or Hard. Hard deals real C2 words in English and Russian, now and then a simpler one, from the word pool Memoire uses. The artist still picks 1 of 3.
 - **Slower letter hints:** the letters of the word open evenly over the whole turn, up to half of them.
