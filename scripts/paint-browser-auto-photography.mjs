@@ -5,6 +5,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { startPaintServer } from './paint-browser-server.mjs';
 import { photographyFixtures } from './paint-browser-auto-photography-fixtures.mjs';
+import { professionalPhotographyFixtures } from './paint-browser-auto-photography-professional.mjs';
 import { verifyAutoPhotograph } from './paint-browser-auto-photography-case.mjs';
 
 assert.ok(
@@ -15,8 +16,10 @@ const require = createRequire(join(resolve(process.env.PAINT_BROWSER_TOOLS), 'pa
 const sharp = require('sharp');
 const { chromium } = require('playwright');
 const output = resolve(process.env.PAINT_W07_OUTPUT);
+const professional = process.argv.includes('--professional');
+const makeFixtures = professional ? professionalPhotographyFixtures : photographyFixtures;
 await mkdir(output, { recursive: true });
-const fixtures = await photographyFixtures(sharp, output, process.env.PAINT_W07_ASSETS);
+const fixtures = await makeFixtures(sharp, output, process.env.PAINT_W07_ASSETS);
 process.env.PAINT_BROWSER_DIST = '1';
 const { server, url } = await startPaintServer();
 const target = process.env.PAINT_W07_URL || url;
@@ -28,6 +31,14 @@ function verifyCalibration(result) {
   assert.equal(result.newlyClippedHighChannels, 0, result.name + ' newly clipped highlights');
   assert.equal(result.newlyClippedLowChannels, 0, result.name + ' newly clipped shadows');
   const [beforeError, afterError] = result.meanErrorToReference;
+  if (professional) {
+    assert.ok(afterError < beforeError, result.name + ' restores tone toward its reference');
+    if (result.name === '01-portrait') {
+      const exposure = result.changes.find(([label]) => label === 'Exposure (EV) — Value')?.[1];
+      assert.equal(exposure, '0.3', 'bounded exposure in the dark professional portrait');
+    }
+    return;
+  }
   if (['02-portrait-dim', '03-landscape-underexposed', '10-dim-pet'].includes(result.name)) {
     assert.ok(afterError < beforeError * 0.75, result.name + ' restored tone toward its reference');
   } else assert.equal(result.changed, false, result.name + ' preserves the original treatment');

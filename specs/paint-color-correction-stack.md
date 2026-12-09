@@ -155,3 +155,13 @@ available. Keep the check bounded by the existing sample count.
   independent reference, enforce exact source bytes and corrected pixels
   across save and recovery, and exercise ordinary PNG reading with an invalid
   private source payload.
+
+## 2026-12-10: Verify Auto against professional reference edits (W07)
+
+- The low-key recovery path MUST measure separation between the upper
+  luminance percentiles. An image whose usable diffuse highlights are all
+  below an absolute white threshold MUST still qualify when it meets the
+  existing midtone spread and sampled channel headroom guards.
+- The +0.3 EV cap and the original black point MUST remain intact. Professionally
+  edited reference cases MUST compare global tone and color independently of
+  local sharpening, retouching, simulated bracket blends, and creative glow.
