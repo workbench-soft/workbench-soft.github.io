@@ -59,7 +59,9 @@ jobs:
     needs: [deployment, quota]
     if: needs.deployment.outputs.sha != '' && needs.quota.outputs.run == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    # The smoke step took 8 min 55 s on 2026-12-08 and passed 9 min 30 s on
+    # 2026-12-09 before the old 10 min limit cancelled it in its last module.
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
