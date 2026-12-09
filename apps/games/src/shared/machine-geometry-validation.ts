@@ -1,4 +1,5 @@
 import { fixtureBounds } from './machine-compound-geometry.ts';
+import { mechanicalSpecError } from './machine-mechanical-validation.ts';
 import type { PartSpec } from './machine-materials.ts';
 
 export function geometryError(spec: PartSpec) {
@@ -68,10 +69,8 @@ export function geometryError(spec: PartSpec) {
   )
     return 'rocker threshold';
   if (spec.reciprocating && (!spec.slide?.speed || spec.slide.speed < 0 || spec.fixed)) return 'cycling slide';
-  if (spec.hoistRatio !== undefined && (!spec.fixed || ![spec.hoistSlack ? 1 : 2, 2, 3].includes(spec.hoistRatio)))
-    return 'hoist ratio';
-  if (spec.hoistSlack !== undefined && !(spec.hoistRatio && spec.hoistSlack >= 1 && spec.hoistSlack <= 120))
-    return 'hoist slack';
+  const mechanical = mechanicalSpecError(spec);
+  if (mechanical) return mechanical;
   if (
     spec.ropeSlack !== undefined &&
     (!spec.fixed || !Number.isFinite(spec.ropeSlack) || spec.ropeSlack < 1 || spec.ropeSlack > 120)

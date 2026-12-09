@@ -13990,6 +13990,76 @@
     "ropes": 2
   },
   {
+    "title": "Spring catapult workshop",
+    "description": "Release the wound catapult arm at the right moment so it throws the ball up into the receiver.",
+    "hint": "Put the catapult under the ball, place a pressure plate below the weight, and wire the plate to the catapult.",
+    "parts": [
+      {
+        "id": "challenge-weight",
+        "kind": "weight",
+        "x": 180,
+        "y": 100,
+        "a": 0
+      },
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 526,
+        "y": 351,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "deliver",
+        "x": 432,
+        "y": 275
+      }
+    ],
+    "inventory": {
+      "springCatapult": 1,
+      "pressureSwitch": 1
+    },
+    "budget": 2,
+    "wires": 1
+  },
+  {
+    "title": "Long-arm spring catapult workshop",
+    "description": "Release the wound catapult arm at the right moment so it throws the ball up into the receiver.",
+    "hint": "Put the catapult under the ball, place a pressure plate below the weight, and wire the plate to the catapult.",
+    "parts": [
+      {
+        "id": "challenge-weight",
+        "kind": "weight",
+        "x": 180,
+        "y": 100,
+        "a": 0
+      },
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 556,
+        "y": 351,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "deliver",
+        "x": 432,
+        "y": 174
+      }
+    ],
+    "inventory": {
+      "longCatapult": 1,
+      "pressureSwitch": 1
+    },
+    "budget": 2,
+    "wires": 1
+  },
+  {
     "title": "Clock-driven wheel",
     "description": "Drive the motor wheel with repeating pulses. The clock is high for half of every second.",
     "hint": "Place the clock at (300, 100) and wire it to the wheel.",

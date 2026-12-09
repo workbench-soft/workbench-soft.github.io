@@ -58,6 +58,7 @@ function movement(part: Part, links: readonly Link[]): string {
     const motion = p.reciprocating ? 'Cycling slide' : p.slide.speed ? 'Powered slide' : 'Free slide';
     return motion + ` (${travel} px travel)`;
   }
+  if (p.catapult) return `Spring catapult · ${p.catapult.torque} N m · held until HIGH release · rearm on Reset`;
   if (p.releaseLatch) return 'Gravity latch · held until HIGH release · rearm on Reset';
   const pivot = pivotDescription(p);
   if (pivot) return pivot;
