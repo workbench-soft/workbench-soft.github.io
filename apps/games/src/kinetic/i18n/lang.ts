@@ -3,9 +3,16 @@ import { isLang, LANGS, type Lang } from '../../shared/langs.ts';
 export type KineticLang = Lang;
 export const KINETIC_LANGS = LANGS;
 
+// The Worker type-checks this module without DOM types, so read browser globals structurally.
+type BrowserGlobals = {
+  localStorage?: { getItem(key: string): string | null };
+  document?: { documentElement: { lang: string } };
+};
+const browser = globalThis as BrowserGlobals;
+
 function savedLang(): string | null {
   try {
-    return typeof localStorage === 'undefined' ? null : localStorage.getItem('wg-lang');
+    return browser.localStorage?.getItem('wg-lang') ?? null;
   } catch {
     return null;
   }
@@ -24,12 +31,12 @@ export function langOf(locale: string | null | undefined): KineticLang | undefin
  */
 export function kineticLang(locale?: string): KineticLang {
   if (locale !== undefined) return langOf(locale) ?? 'en';
-  const browser = typeof navigator === 'undefined' ? undefined : navigator.language;
-  return langOf(savedLang()) ?? langOf(browser) ?? 'en';
+  const language = typeof navigator === 'undefined' ? undefined : navigator.language;
+  return langOf(savedLang()) ?? langOf(language) ?? 'en';
 }
 
 /** Keeps the document language in step, so screen readers use the right voice. */
 export function applyDocumentLang(lang: KineticLang = kineticLang()) {
-  if (typeof document !== 'undefined') document.documentElement.lang = lang;
+  if (browser.document) browser.document.documentElement.lang = lang;
   return lang;
 }
