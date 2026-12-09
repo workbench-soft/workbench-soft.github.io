@@ -2036,6 +2036,14 @@ from #1538, which #1542 fixed.
 - **Owner switch** see "Reviewed community activation" in
   [the custom missions guide](../../apps/games/docs/kinetic-custom-missions.md).
 
+**Delivery evidence:** [Games 48425541225](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48425541225)
+on `d1b069201ca3c84f684f7c8f8bb5c72584e7e997`, which contains #1532, #1535 and
+the ratchet repair #1553, passed site lint, Edge checks, all 4,460 Games
+tests and deployment. The new rollout step logged
+`KINETIC_COMMUNITY_DEPLOYMENT` with community disabled, no activation and the
+anonymous disabled-state boundary verified; private publication and
+profiles stayed enabled.
+
 Remaining W12 work: connection budgets for custom missions, author-shared
 hint or full solution, version lineage between own revisions, remix from a
 community listing, translation of the older English-only custom-mission UI,
