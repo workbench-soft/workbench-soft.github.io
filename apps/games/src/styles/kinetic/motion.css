@@ -6,7 +6,7 @@
   transform: translateY(-1px);
 }
 .victory:not([hidden]) {
-  animation: victory-in 350ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation: victory-in 220ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 @keyframes victory-in {
   from {

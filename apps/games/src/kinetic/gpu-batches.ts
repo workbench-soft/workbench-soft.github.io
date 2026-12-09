@@ -1,70 +1,86 @@
-import { Color, MeshStandardMaterial, Object3D, type Scene } from 'three';
+import { Color, Object3D, type InstancedMesh, type Scene } from 'three';
 import { PARTS, type Kind, type Part } from '../shared/machine.ts';
 import { Hamsters } from './gpu-hamster-batch.ts';
-import { CAPACITY, createBatch, type Batch } from './gpu-batch-factory.ts';
+import { CAPACITY, createBatch, disposeBatch, type Batch } from './gpu-batch-factory.ts';
+import { MaterialLibrary } from './gpu-materials.ts';
+import { alongPart, beltShift, detailLevel } from './gpu-motion.ts';
 import type { RenderTier } from './scene-quality.ts';
+
+/** Per-frame presentation inputs: zoom for level of detail and played time for belt motion. */
+export type FrameInput = { scale?: number; playedMs?: number };
 
 export class PartBatches {
   private hamsters?: Hamsters;
   private readonly batches = new Map<Kind, Batch>();
   private readonly transform = new Object3D();
   private readonly tint = new Color();
-  private readonly metal = new MeshStandardMaterial({ color: '#243b50', metalness: 0.3, roughness: 0.4 });
+  readonly materials = new MaterialLibrary();
   constructor(
     private readonly scene: Scene,
     private readonly tier: RenderTier = 'high',
   ) {}
 
-  update(parts: Iterable<Part>) {
+  private place(mesh: InstancedMesh, index: number, x: number, y: number, z: number, angle: number) {
+    this.transform.position.set(x, y, z);
+    this.transform.rotation.set(0, 0, angle);
+    this.transform.updateMatrix();
+    mesh.setMatrixAt(index, this.transform.matrix);
+  }
+
+  update(parts: Iterable<Part>, frame: FrameInput = {}) {
+    const scale = frame.scale ?? 1;
     for (const batch of this.batches.values()) batch.count = 0;
     this.hamsters?.reset();
     for (const part of parts) {
       let batch = this.batches.get(part.kind);
       if (!batch) {
-        batch = createBatch(this.scene, part.kind, this.metal, this.tier);
+        batch = createBatch(this.scene, part.kind, this.materials, this.tier);
         this.batches.set(part.kind, batch);
       }
       if (batch.count >= CAPACITY) continue;
-      if (part.kind === 'hamster' || part.kind === 'switchedHamster') {
+      if (batch.family === 'hamster') {
         this.hamsters ??= new Hamsters(this.scene);
         this.hamsters.add(part);
       }
       const index = batch.count++;
-      this.transform.position.set(part.x, -part.y, PARTS[part.kind].sphere ? 0 : -batch.depth / 2);
-      this.transform.rotation.set(0, 0, -part.a);
-      this.transform.updateMatrix();
-      batch.mesh.setMatrixAt(index, this.transform.matrix);
-      this.tint.set(part.id.startsWith('challenge-receiver') ? '#8df0ae' : PARTS[part.kind].color);
+      const spec = PARTS[part.kind];
+      this.place(batch.mesh, index, part.x, -part.y, spec.sphere ? 0 : -batch.depth / 2, -part.a);
+      this.tint.set(part.id.startsWith('challenge-receiver') ? '#8df0ae' : spec.color);
       batch.mesh.setColorAt(index, this.tint);
       if (batch.detail) {
-        this.transform.position.z = 2;
-        this.transform.updateMatrix();
-        batch.detail.setMatrixAt(index, this.transform.matrix);
+        const [x, y] = alongPart(part, batch.family === 'conveyor' ? beltShift(part.kind, frame.playedMs ?? 0) : 0);
+        this.place(batch.detail, index, x, y, 2, -part.a);
+      }
+      if (batch.mount) {
+        const [x, y] = alongPart(part, spec.pivotOffset ?? 0);
+        this.place(batch.mount, index, x, y, -batch.depth - 2.5, 0);
       }
     }
-    for (const batch of this.batches.values()) {
-      batch.mesh.count = batch.count;
-      if (batch.count) batch.mesh.instanceMatrix.needsUpdate = true;
-      if (batch.count && batch.mesh.instanceColor) batch.mesh.instanceColor.needsUpdate = true;
-      if (batch.detail) {
-        batch.detail.count = batch.count;
-        if (batch.count) batch.detail.instanceMatrix.needsUpdate = true;
-      }
-    }
+    for (const [kind, batch] of this.batches) this.flush(batch, detailLevel(kind, scale));
     this.hamsters?.flush();
   }
 
-  dispose() {
-    for (const { mesh, detail } of this.batches.values()) {
-      mesh.removeFromParent();
-      detail?.removeFromParent();
-      mesh.geometry.dispose();
-      (mesh.material as MeshStandardMaterial).dispose();
-      mesh.dispose();
-      detail?.geometry.dispose();
-      detail?.dispose();
+  private flush(batch: Batch, level: 'near' | 'far') {
+    if (batch.count && batch.mesh.geometry !== batch.levels[level]) batch.mesh.geometry = batch.levels[level];
+    for (const mesh of [batch.mesh, batch.detail, batch.mount]) {
+      if (!mesh) continue;
+      mesh.count = batch.count;
+      if (batch.count) mesh.instanceMatrix.needsUpdate = true;
     }
+    if (batch.count && batch.mesh.instanceColor) batch.mesh.instanceColor.needsUpdate = true;
+  }
+
+  /** Number of live instanced nodes, for budget tests and diagnostics. */
+  get nodes() {
+    let total = this.hamsters?.nodes ?? 0;
+    for (const batch of this.batches.values()) total += 1 + Number(!!batch.detail) + Number(!!batch.mount);
+    return total;
+  }
+
+  dispose() {
+    for (const batch of this.batches.values()) disposeBatch(batch);
+    this.batches.clear();
     this.hamsters?.dispose();
-    this.metal.dispose();
+    this.materials.dispose();
   }
 }

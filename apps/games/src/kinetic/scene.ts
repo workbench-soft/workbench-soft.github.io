@@ -1,30 +1,28 @@
-import { OrthographicCamera, Scene, WebGLRenderer } from 'three';
+import { OrthographicCamera, PCFSoftShadowMap, Scene, WebGLRenderer, type GridHelper } from 'three';
 import type { Part } from '../shared/machine.ts';
 import { configureCamera, type View } from './gpu-camera.ts';
 import { PartBatches } from './gpu-batches.ts';
-import {
-  pixelRatioForTier,
-  qualityTier,
-  type DeviceCapacity,
-  type RenderQuality,
-  type RenderTier,
-} from './scene-quality.ts';
+import { pixelRatioForTier, qualityTier, type DeviceCapacity, type RenderQuality } from './scene-quality.ts';
+import type { RenderTier } from './scene-quality.ts';
 import { createQualityGrid } from './gpu-grid.ts';
 import { lightWorkshop } from './gpu-lighting.ts';
-import type { GridHelper } from 'three';
 
 export class WorkshopScene {
   private readonly renderer: WebGLRenderer;
   private readonly scene = new Scene();
   private readonly camera = new OrthographicCamera(-1, 1, 1, -1, 1, 30000);
-  private batches: PartBatches;
+  private readonly lights: ReturnType<typeof lightWorkshop>;
   private readonly capacity: DeviceCapacity;
-  private tier: RenderTier;
+  private batches!: PartBatches;
+  private grid?: GridHelper;
+  private tier!: RenderTier;
   private mode: RenderQuality;
-  private grid: GridHelper;
   private width = 0;
   private height = 0;
   private ratio = 0;
+  /** Simulation time shown so far; it only advances while the run plays, so pause freezes belts. */
+  private playedMs = 0;
+  private lastFrame?: number;
   readonly canvas: HTMLCanvasElement;
 
   constructor(parent: HTMLElement, onLoss: () => void, mode: RenderQuality = 'auto') {
@@ -33,10 +31,8 @@ export class WorkshopScene {
       memory: (navigator as Navigator & { deviceMemory?: number }).deviceMemory,
     };
     this.mode = mode;
-    this.tier = qualityTier(mode, this.capacity);
-    this.batches = new PartBatches(this.scene, this.tier);
-    this.grid = createQualityGrid(this.tier);
     this.renderer = new WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'low-power' });
+    this.renderer.shadowMap.type = PCFSoftShadowMap;
     this.canvas = this.renderer.domElement;
     this.canvas.className = 'kinetic-3d';
     this.canvas.setAttribute('aria-hidden', 'true');
@@ -46,8 +42,21 @@ export class WorkshopScene {
       onLoss();
     });
     parent.prepend(this.canvas);
-    lightWorkshop(this.scene);
+    this.lights = lightWorkshop(this.scene);
+    this.applyTier(qualityTier(mode, this.capacity));
+  }
+
+  /** Builds tier-dependent nodes, disposing the previous tier's batches and grid first. */
+  private applyTier(tier: RenderTier) {
+    this.batches?.dispose();
+    this.grid?.removeFromParent();
+    this.grid?.dispose();
+    this.tier = tier;
+    this.grid = createQualityGrid(tier);
     this.scene.add(this.grid);
+    this.batches = new PartBatches(this.scene, tier);
+    this.renderer.shadowMap.enabled = tier === 'high';
+    this.lights.setShadows(tier === 'high');
   }
 
   setVisible(visible: boolean) {
@@ -59,19 +68,13 @@ export class WorkshopScene {
     if (this.mode === mode) return;
     this.mode = mode;
     const nextTier = qualityTier(mode, this.capacity);
-    if (this.tier !== nextTier) {
-      this.batches.dispose();
-      this.grid.removeFromParent();
-      this.grid.dispose();
-      this.tier = nextTier;
-      this.grid = createQualityGrid(nextTier);
-      this.scene.add(this.grid);
-      this.batches = new PartBatches(this.scene, nextTier);
-    }
+    if (this.tier !== nextTier) this.applyTier(nextTier);
     this.ratio = 0;
   }
 
-  render(parts: Iterable<Part>, view: View) {
+  render(parts: Iterable<Part>, view: View, running = false, now = performance.now()) {
+    if (running && this.lastFrame !== undefined) this.playedMs += Math.min(40, Math.max(0, now - this.lastFrame));
+    this.lastFrame = running ? now : undefined;
     const ratio = pixelRatioForTier(this.tier, view.width, view.height, devicePixelRatio || 1);
     if (view.width !== this.width || view.height !== this.height || ratio !== this.ratio) {
       this.width = view.width;
@@ -81,14 +84,15 @@ export class WorkshopScene {
       this.renderer.setSize(this.width, this.height, false);
     }
     configureCamera(this.camera, view);
-    this.batches.update(parts);
+    this.batches.update(parts, { scale: view.scale, playedMs: this.playedMs });
     this.renderer.render(this.scene, this.camera);
   }
 
   dispose() {
     this.batches.dispose();
-    this.grid.removeFromParent();
-    this.grid.dispose();
+    this.grid?.removeFromParent();
+    this.grid?.dispose();
+    this.lights.dispose();
     this.renderer.dispose();
     this.canvas.remove();
   }

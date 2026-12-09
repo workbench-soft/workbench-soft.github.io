@@ -69,5 +69,15 @@ export function detailGeometry(kind: Kind): BufferGeometry | undefined {
     return detail;
   }
   if (spec.field === 'magnet') return magneticGeometry(kind);
+  if (spec.motor !== undefined && spec.round) {
+    // A hub with three spokes makes the wheel's real rotation readable at a glance.
+    const spokes = [0, 1, 2].map((i) =>
+      new BoxGeometry(5, spec.w * 0.3, 3).translate(0, spec.w * 0.15, 0).rotateZ((i * Math.PI * 2) / 3),
+    );
+    const pieces = [new CylinderGeometry(7, 7, 4, 16).rotateX(Math.PI / 2), ...spokes];
+    const detail = mergeGeometries(pieces);
+    for (const piece of pieces) piece.dispose();
+    return detail;
+  }
   return spec.motor !== undefined ? new BoxGeometry(spec.w * 0.65, 6, 3) : undefined;
 }

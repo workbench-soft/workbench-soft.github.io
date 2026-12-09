@@ -9,7 +9,8 @@ describe('Lazy workshop meshes', () => {
     const batches = new PartBatches(scene);
     expect(scene.children).toHaveLength(0);
     batches.update([part('wheel', 'hamster', 480, 300, 1)]);
-    expect(scene.children).toHaveLength(3);
+    // Cage plus the upright body, face and two running feet pairs.
+    expect(scene.children).toHaveLength(5);
     const [cage, hamster] = scene.children;
     const matrix = new Matrix4();
     if (!(cage instanceof InstancedMesh) || !(hamster instanceof InstancedMesh))
