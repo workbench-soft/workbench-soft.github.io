@@ -90,9 +90,20 @@ rebased. The dedicated discard action is intentionally unavailable for
 an uncertain outcome. An already acknowledged request is handed off
 through the existing canonical checkpoint transaction.
 
-Confirmed generation-rejection classification, safe candidate-only
-discard/current-version handoff after rejection, resize admission,
-real multi-device acceptance and production enablement remain gated.
+The V3 outcome lookup runs under the same serialized room queue as
+commits. It verifies the exact request fingerprint, returns its durable
+receipt if present, and proves non-acceptance only for irrevocably stale
+preconditions within the complete receipt-retention window. Missing or
+evicted receipts, access failures and unclassified conflicts remain
+uncertain; a bare HTTP 409 is never a rejection proof. The local journal
+binds the proof to the exact saved request. Discard requires explicit
+confirmation of that request ID and deletes only the rejected entry;
+its cached server checkpoint and histories remain unchanged. Reconnect
+then admits the latest canonical state through the existing handoff.
+Export both copies before discarding if their historical contents matter.
+
+Resize admission, real multi-device acceptance and production
+enablement remain gated.
 Browser tests exercise the actual dialogs with a presentation fixture
 (including mobile, keyboard, focus and axe); coordinator tests use
 controlled service fixtures, not a live V3 release.
