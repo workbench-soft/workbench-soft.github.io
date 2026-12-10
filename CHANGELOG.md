@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Paint adds an opt-in synthetic live Gemini repair verification with cancel, preview, pixel-quality and history checks.
+
 - Paint production checks verify the editor release inside every smoke scenario and recovery reload.
 
 - Kinetic Studio adds chain beads: link them into an articulated chain that swings, drapes and strikes, bead by bead.
