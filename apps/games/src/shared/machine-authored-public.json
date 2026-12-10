@@ -19120,5 +19120,52 @@
     "transmissions": 1,
     "wires": 0,
     "ropes": 1
+  },
+  {
+    "title": "Pull the cord",
+    "description": "The desk lamp is switched off. Turn it on so its light reaches the light sensor.",
+    "hint": "Wire the socket to the lamp, then hang the steel ball from the lamp on a rope. Its fall jerks the cord.",
+    "parts": [
+      {
+        "id": "challenge-socket",
+        "kind": "wallSocket",
+        "x": 60,
+        "y": 380,
+        "a": 0,
+        "switchOn": true
+      },
+      {
+        "id": "challenge-lamp",
+        "kind": "deskLamp",
+        "x": 420,
+        "y": 300,
+        "a": 0,
+        "switchOn": false,
+        "flip": true
+      },
+      {
+        "id": "challenge-eye",
+        "kind": "lightSensor",
+        "x": 220,
+        "y": 340,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-eye",
+        "kind": "state",
+        "state": "on",
+        "holdTicks": 10,
+        "x": 220,
+        "y": 340
+      }
+    ],
+    "inventory": {
+      "steel": 1
+    },
+    "budget": 1,
+    "wires": 1,
+    "ropes": 1
   }
 ]

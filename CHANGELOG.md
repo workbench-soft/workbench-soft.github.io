@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Kinetic Studio desk lamps have a pull cord: a rope jerked taut switches the lamp on or off. A lit lamp shines a beam that light sensors and solar panels see, and the lamp can be mirrored to face either way. A new mission teaches it.
 - Paint preserves stroke-edge colors through Undo, Redo and offline project recovery in WebKit.
 
 - Paint: prevent native text selection on the editing stage from interfering

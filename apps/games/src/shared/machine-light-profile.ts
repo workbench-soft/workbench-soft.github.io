@@ -9,10 +9,12 @@ export type LightProfile =
   | { mode: 'mirror' }
   | { mode: 'prism'; split: number }
   | { mode: 'lens'; focal: number; burnTicks: number }
-  | { mode: 'sensor' };
+  | { mode: 'sensor' }
+  /** A lit G08 desk lamp: a cone from its shade. `lightOf` derives it from the appliance. */
+  | { mode: 'lamp'; cone: number };
 
-export const isLightSource = (profile: LightProfile | undefined) =>
-  profile?.mode === 'laser' || profile?.mode === 'torch' || profile?.mode === 'sun';
+export const isLightSource = (profile: LightProfile | undefined): profile is LightProfile =>
+  profile?.mode === 'laser' || profile?.mode === 'torch' || profile?.mode === 'sun' || profile?.mode === 'lamp';
 
 const outside = (value: number, min: number, max: number) => !Number.isFinite(value) || value < min || value > max;
 

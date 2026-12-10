@@ -12,7 +12,8 @@ export default {
     wallSocket:
       'Donne du courant tant que son interrupteur est allumé. Un objet en mouvement qui la frappe bascule l’interrupteur.',
     powerStrip: 'Transmet le courant de n’importe quel fil d’entrée à tous les appareils branchés.',
-    deskLamp: 'Éclaire tant qu’elle a du courant. Les capteurs de lumière la voient.',
+    deskLamp:
+      'Éclaire depuis son abat-jour tant qu’elle a du courant et que son interrupteur est allumé. Une corde tirée d’un coup sec sur le cordon bascule l’interrupteur. Les capteurs de lumière voient le faisceau.',
     toaster: 'Après 1 seconde de courant, projette vers le haut ce qui est posé dessus.',
     vacuumCleaner: 'Avec du courant, attire les objets légers et libres vers sa buse.',
     kitchenMixer:
@@ -35,5 +36,10 @@ export default {
     description:
       'Tina fait tourner le générateur. Avec son courant, soufflez la boule de liège de l’étagère dans le coin.',
     hint: 'Placez le moteur électrique, reliez-le au ventilateur par une courroie et à la multiprise par un fil.',
+  },
+  cord: {
+    title: 'Tirez le cordon',
+    description: 'La lampe de bureau est éteinte. Allumez-la pour que sa lumière atteigne le capteur de lumière.',
+    hint: 'Reliez la prise à la lampe, puis suspendez la bille d’acier à la lampe par une corde. Sa chute tire le cordon.',
   },
 } satisfies typeof en;

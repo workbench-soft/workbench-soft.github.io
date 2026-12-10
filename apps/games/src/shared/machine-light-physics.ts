@@ -9,6 +9,7 @@ import { ignite } from './machine-fire-state.ts';
 import type { LightProfile } from './machine-light-profile.ts';
 import { traceLight } from './machine-light-trace.ts';
 import { onPress } from './machine-press.ts';
+import { lampLit } from './machine-appliance-lamp.ts';
 
 type Update = () => void;
 
@@ -17,10 +18,11 @@ const pose = (entry: Entry): Part => {
   return { ...entry.model, x: p.x * PPM, y: p.y * PPM, a: entry.body.getAngle() };
 };
 
-/** Whether a light source shines this tick: a laser on power, a torch once pressed, the sun always. */
+/** Whether a light source shines this tick: a laser on power, a torch once pressed, a lamp on power and cord, the sun always. */
 export function sourceLit(items: Body[], part: Body, profile: LightProfile): boolean {
   if (profile.mode === 'sun') return true;
   if (profile.mode === 'torch') return !!part.switchOn;
+  if (profile.mode === 'lamp') return lampLit(items, part);
   return isPowered(items, part);
 }
 

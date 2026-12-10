@@ -288,7 +288,9 @@ G07 runners and the G01 fire parts: `wallSocket`, `powerStrip`,
 `electricMotor`. They sit in the families `mains-power` (electrical),
 `appliance` and `electric-drive` (combined devices). Authored missions
 −341 to −343 use them as starting or solution parts. Names, library text
-and lessons ship in 9 languages.
+and lessons ship in 9 languages. The desk lamp later gained a pull cord, a
+mirror setting and a G10 beam; mission −383 teaches the cord. It stays in
+the `appliance` family, so the family count does not change.
 
 ## W18 G04 pipes, containers and props
 

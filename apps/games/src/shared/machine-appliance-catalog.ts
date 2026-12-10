@@ -26,7 +26,12 @@ function drive(kind: Name, diameter: number, color: string, speed: number, torqu
 export const APPLIANCE_PARTS = {
   wallSocket: { ...device('wallSocket', 40, 56, '#ece4cf', { mode: 'socket', push: 1 }), signal: 'manual' },
   powerStrip: { ...device('powerStrip', 120, 20, '#e6e9ee', { mode: 'strip' }), signal: 'or' },
-  deskLamp: { ...device('deskLamp', 44, 64, '#f2d27a', { mode: 'lamp', glow: 140 }), signal: 'actuator' },
+  deskLamp: {
+    ...device('deskLamp', 44, 64, '#f2d27a', { mode: 'lamp', glow: 140, cone: 0.22, pull: 1.5 }),
+    signal: 'actuator',
+    ropeSlack: 40,
+    mirror: true,
+  },
   toaster: {
     ...device('toaster', 72, 48, '#c9ced6', { mode: 'toaster', delay: 60, impulse: 9 }),
     signal: 'actuator',
