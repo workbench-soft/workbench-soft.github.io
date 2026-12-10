@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Paint: preserve sampled highlight detail when positive Auto exposure combines
+  with locked manual basic adjustments.
+
 - Paint: protect sampled highlight and shadow detail when Auto white balance
   combines with locked manual basic controls; reduce unsafe color gains.
 

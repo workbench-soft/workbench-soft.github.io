@@ -24,6 +24,8 @@ relative near-neutral gains with sampled per-channel highlight protection,
 while still respecting the confidence gate and explicit locks. Nonzero locked
 basic settings participate in a sampled renderer check before Auto accepts
 additional temperature or tint; unsafe increments are reduced or omitted.
+Positive Auto exposure likewise checks effective locked and automatic tonal
+settings against the same basic recipe without that exposure increment.
 The draft is always active without an Enable correction checkbox. Previously
 disabled records are previewed enabled but remain unchanged until Apply;
 Before, strength zero, Remove and Cancel remain available. Auto analysis runs in a disposable worker, with explicit cancel and
@@ -112,8 +114,11 @@ fallback. It requires a visible nonzero bounded temperature change, no new
 highlight clipping, unchanged exposure/lock, an unchanged source before Apply,
 exact preview and committed canvas pixels, exact Undo/Redo and matching saved
 editable recipes. See `scripts/paint-browser-correction-auto-locked.mjs`.
-The independent paths must match; this is a test contract, not a claim of a
-completed hosted run.
+Both independent paths passed in the compiled React and offline editor at
+revision `0be17e7340752d14e0e39924611c5f1648176713` ([job 149039199557](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48514002455/job/149039199557),
+09:24:45 and 09:26:27 UTC). The full workflow was canceled after the offline
+Auto test, and the standalone and compiled selection-resize tests failed.
+This is scoped Auto evidence, not a successful overall browser gate.
 
 The shared Paint browser workflow collects each mode's test outcome separately,
 so a standalone assertion failure cannot hide compiled React or offline test
