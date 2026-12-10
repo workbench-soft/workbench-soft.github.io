@@ -18700,5 +18700,176 @@
       "bellows": 1
     },
     "budget": 2
+  },
+  {
+    "title": "Cheese run",
+    "description": "Get the mouse to the far end of the floor.",
+    "hint": "A mouse runs to cheese it can see.",
+    "parts": [
+      {
+        "id": "challenge-floor-0",
+        "kind": "longBeam",
+        "x": 115,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-1",
+        "kind": "longBeam",
+        "x": 345,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-2",
+        "kind": "longBeam",
+        "x": 575,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-mouse",
+        "kind": "mouse",
+        "x": 180,
+        "y": 402,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-mouse",
+        "kind": "reach",
+        "x": 515,
+        "y": 402
+      }
+    ],
+    "inventory": {
+      "toyCheese": 1
+    },
+    "budget": 1
+  },
+  {
+    "title": "Dinner time",
+    "description": "Bring the cat over to the food can.",
+    "hint": "Put the can opener next to the can and wire the socket to it.",
+    "parts": [
+      {
+        "id": "challenge-floor-0",
+        "kind": "longBeam",
+        "x": 115,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-1",
+        "kind": "longBeam",
+        "x": 345,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-2",
+        "kind": "longBeam",
+        "x": 575,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-cat",
+        "kind": "cat",
+        "x": 150,
+        "y": 394,
+        "a": 0
+      },
+      {
+        "id": "challenge-can",
+        "kind": "foodCan",
+        "x": 520,
+        "y": 398,
+        "a": 0
+      },
+      {
+        "id": "challenge-socket",
+        "kind": "wallSocket",
+        "x": 640,
+        "y": 300,
+        "a": 0,
+        "switchOn": true
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-cat",
+        "kind": "reach",
+        "x": 474,
+        "y": 394
+      }
+    ],
+    "inventory": {
+      "canOpener": 1
+    },
+    "budget": 1,
+    "wires": 1
+  },
+  {
+    "title": "Mouse hole",
+    "description": "Keep the mouse ahead of the cat all the way to the far end.",
+    "hint": "A low beam leaves a gap the mouse fits through and the cat does not.",
+    "parts": [
+      {
+        "id": "challenge-floor-0",
+        "kind": "longBeam",
+        "x": 115,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-1",
+        "kind": "longBeam",
+        "x": 345,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-2",
+        "kind": "longBeam",
+        "x": 575,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-3",
+        "kind": "longBeam",
+        "x": 805,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-cat",
+        "kind": "cat",
+        "x": 60,
+        "y": 394,
+        "a": 0
+      },
+      {
+        "id": "challenge-mouse",
+        "kind": "mouse",
+        "x": 250,
+        "y": 402,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-mouse",
+        "kind": "reach",
+        "x": 740,
+        "y": 402
+      }
+    ],
+    "inventory": {
+      "shortBeam": 1
+    },
+    "budget": 1
   }
 ]

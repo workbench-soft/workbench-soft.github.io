@@ -301,6 +301,11 @@ generator sends a signal while it turns, and belts slip under overload.
 Household electrics run from a wall socket that a hit or a click
 switches: a power strip feeds a desk lamp, a toaster, a vacuum cleaner,
 a kitchen mixer and an electric motor.
+Animals see along straight lines. A mouse runs to cheese and away from
+a cat, and fits through gaps the cat cannot. A cat catches the mouse
+cartoon style, runs from fast objects and walks to open food. A
+pedestrian walks on and turns at walls.
+
 Air pushes and heats. Bellows puff when something lands on them, a
 flame under a hot-air balloon lifts it, and a whistling kettle jets steam
 from its spout. A flow that stays on a candle blows it

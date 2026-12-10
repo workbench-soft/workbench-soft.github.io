@@ -26,6 +26,8 @@ import { lightCopy, lightDetails } from './light-copy.ts';
 import { LIGHT_PARTS } from '../shared/machine-light-catalog.ts';
 import { airCopy, airDetails } from './air-copy.ts';
 import { AIR_PARTS } from '../shared/machine-air-catalog.ts';
+import { animalCopy } from './animal-copy.ts';
+import { ANIMAL_PARTS } from '../shared/machine-animal-catalog.ts';
 
 type NameCopy = (locale?: string) => Partial<Record<Kind, string>>;
 
@@ -47,6 +49,7 @@ const LOCALIZED: Partial<Record<Kind, NameCopy>> = {
   ...Object.fromEntries(Object.keys(LIGHT_PARTS).map((kind) => [kind, lightCopy])),
   ...Object.fromEntries(Object.keys(SURPRISE_PARTS).map((kind) => [kind, surpriseCopy])),
   ...Object.fromEntries(Object.keys(AIR_PARTS).map((kind) => [kind, airCopy])),
+  ...Object.fromEntries(Object.keys(ANIMAL_PARTS).map((kind) => [kind, animalCopy])),
 };
 
 // Library text of kinds whose description lives in a 9-language catalogue.
@@ -68,6 +71,9 @@ const DETAILS: Partial<Record<Kind, NameCopy>> = {
     Object.keys(SURPRISE_PARTS).map((kind) => [kind, (locale?: string) => surpriseCopy(locale).detail]),
   ),
   ...Object.fromEntries(Object.keys(AIR_PARTS).map((kind) => [kind, (locale?: string) => airDetails(PARTS, locale)])),
+  ...Object.fromEntries(
+    Object.keys(ANIMAL_PARTS).map((kind) => [kind, (locale?: string) => animalCopy(locale).detail]),
+  ),
 };
 
 export function partDetail(kind: Kind, locale?: string): string | undefined {

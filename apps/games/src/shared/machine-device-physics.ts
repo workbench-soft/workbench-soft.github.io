@@ -10,6 +10,7 @@ import { nailUpdater } from './machine-nail-physics.ts';
 import { lightUpdater } from './machine-light-physics.ts';
 import { surpriseUpdater } from './machine-surprise-physics.ts';
 import { airUpdater } from './machine-air-physics.ts';
+import { animalUpdater } from './machine-animal-physics.ts';
 
 // W18 genre families update here, once a tick after the signal pass and
 // before the world step. Append a family's updater at the end: the order
@@ -25,6 +26,7 @@ export function deviceUpdater(world: World, entries: Entry[], items: Body[], lin
     lightUpdater(world, entries, items),
     surpriseUpdater(world, entries, items),
     airUpdater(world, entries, items),
+    animalUpdater(world, entries, items),
   ];
   return () => {
     for (const update of updates) update();

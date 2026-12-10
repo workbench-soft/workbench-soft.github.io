@@ -1441,7 +1441,7 @@ W09/W01/W14/W15. No whole W10 or PRG parent issue closes on this evidence.
 records retention, file limits and recovery paths. Earlier PR #550 is closed as
 superseded by #800.
 
-## W18 / #1637 — семейства жанра G01–G05, G07, G08, G10–G14 (2026-12-11)
+## W18 / #1637 — семейства жанра G01–G14 (2026-12-11)
 
 - **G12** условия мира: [#1650](https://github.com/workbench-soft/workbench-soft.github.io/pull/1650), merge `fdc193a6`. Гравитация и плотность воздуха входят в версию миссии и повтор.
 - **G01** огонь и взрывы: [#1666](https://github.com/workbench-soft/workbench-soft.github.io/pull/1666), merge `bdde50dd`. Свеча, спичка, фитиль, кремень, динамит с подрывной машинкой, бочка, нитро, ракета; стены из кирпича и досок ломаются. Состояния идут в контракт G14.
@@ -1452,6 +1452,8 @@ superseded by #800.
 - **G08** бытовая электрика: [#1679](https://github.com/workbench-soft/workbench-soft.github.io/pull/1679), merge `5109690a`; починки [#1680](https://github.com/workbench-soft/workbench-soft.github.io/pull/1680) (ID стенных миссий) и [#1683](https://github.com/workbench-soft/workbench-soft.github.io/pull/1683) (3D-рельеф лампы и пылесоса).
 - **Проверка G07 и G08** на main `3879ad7a`, который содержит все эти merge: Games, включая выкладку, прошёл 2026-12-11. Kinetic browser quality там красный на проверке простоя повтора; его чинит отдельная сессия.
 - **G10** свет, лазер и лупа: [#1688](https://github.com/workbench-soft/workbench-soft.github.io/pull/1688); восемь деталей, луч `traceLight` общий для физики и обоих видов, четыре миссии.
+- **G09** воздух: [#1692](https://github.com/workbench-soft/workbench-soft.github.io/pull/1692), merge `2e257eaf`. Мехи, воздушный шар над пламенем, пар чайника G11; любой поток задувает свечу. Три миссии −373…−375.
+- **G06** животные: мышь, кошка, пешеход, банка корма и консервный нож; зрение по лучу, мышь проходит в щель, кошка ловит мышь мультяшно и пугается движения. Три миссии −376…−378.
 - **G04** трубы, ёмкости, особые мячи и хрупкие цели: [#1681](https://github.com/workbench-soft/workbench-soft.github.io/pull/1681), merge `9d24494d`. Проверка на main `3879ad7a`, который его содержит: Games, включая выкладку, прошёл 2026-12-11.
 - **G05** гвоздь, доска, свободное колесо и верёвки на концах качелей: [#1686](https://github.com/workbench-soft/workbench-soft.github.io/pull/1686), merge `d08121cd`.
 - **G11** ножницы, иголка, чёртик из коробки, ящик-задержка, заводная игрушка и чайник; шар лопается от иглы, пули, огня, ножниц и шестерни. Шесть миссий −367…−372.
