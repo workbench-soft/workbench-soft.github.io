@@ -335,5 +335,5 @@ parts. Names, library text and lessons ship in 9 languages.
 G06 adds 5 kinds in `ANIMAL_PARTS`, listed in `DEVICE_PARTS` after the G09
 air parts: `mouse`, `cat`, `pedestrian`, `foodCan` and `canOpener`. The
 category `animals` holds 4 families: mouse and cat, walker, cat food and can
-opener. Authored missions −376 to −378 use them as starting or solution parts.
+opener. Authored missions −376 to −379 use them as starting or solution parts.
 Names, library text and lessons ship in 9 languages.

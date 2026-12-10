@@ -19,6 +19,7 @@ export default {
     description: '把猫引到猫粮罐头旁。',
     hint: '把开罐器放在罐头旁边，并从插座接线给它。',
   },
+  wayHome: { title: '回家的路', description: '让行人回到地面的左边。', hint: '行人碰到墙就会掉头。' },
   mouseHole: {
     title: '老鼠洞',
     description: '让老鼠一路领先于猫跑到另一头。',

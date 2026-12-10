@@ -38,6 +38,17 @@ const dinnerTime = linked(
   [['challenge-socket', 'solution-opener']],
 );
 
+// Training 3: a wall turns the pedestrian back toward home.
+const wayHome = mission(
+  en.wayHome.title,
+  en.wayHome.description,
+  en.wayHome.hint,
+  [...floor(3), part('challenge-pedestrian', 'pedestrian', 480, 383)],
+  reach('challenge-pedestrian', 400, 383),
+  { wall: 1 },
+  [part('solution-wall', 'wall', 600, 345)],
+);
+
 // Combined: the cat chases the mouse; a low beam lets the mouse through and stops the cat.
 const mouseHole = mission(
   en.mouseHole.title,
@@ -50,4 +61,4 @@ const mouseHole = mission(
 );
 
 /** G06 missions (#1637), appended after the G09 air missions. */
-export const ANIMAL_MISSIONS: Authored[] = [cheeseRun, dinnerTime, mouseHole];
+export const ANIMAL_MISSIONS: Authored[] = [cheeseRun, dinnerTime, wayHome, mouseHole];

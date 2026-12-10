@@ -25,6 +25,11 @@ export default {
     description: 'Lleva al gato hasta la lata de comida.',
     hint: 'Pon el abrelatas junto a la lata y conéctalo al enchufe.',
   },
+  wayHome: {
+    title: 'Camino a casa',
+    description: 'Lleva al peatón de vuelta a la parte izquierda del suelo.',
+    hint: 'Un peatón da la vuelta en una pared.',
+  },
   mouseHole: {
     title: 'Ratonera',
     description: 'Mantén al ratón por delante del gato hasta el final.',

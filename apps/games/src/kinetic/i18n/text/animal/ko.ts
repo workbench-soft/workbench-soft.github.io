@@ -24,6 +24,11 @@ export default {
     description: '고양이를 사료 캔까지 데려오세요.',
     hint: '캔 옆에 캔 따개를 두고 콘센트에서 전선을 연결하세요.',
   },
+  wayHome: {
+    title: '집으로 가는 길',
+    description: '보행자를 바닥 왼쪽으로 돌려보내세요.',
+    hint: '보행자는 벽에서 돌아섭니다.',
+  },
   mouseHole: {
     title: '쥐구멍',
     description: '생쥐가 끝까지 고양이보다 앞서게 하세요.',

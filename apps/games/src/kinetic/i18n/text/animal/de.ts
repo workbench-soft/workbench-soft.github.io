@@ -24,6 +24,11 @@ export default {
     description: 'Bring die Katze zur Futterdose.',
     hint: 'Stell den Dosenöffner neben die Dose und verbinde die Steckdose mit ihm.',
   },
+  wayHome: {
+    title: 'Heimweg',
+    description: 'Bring den Fußgänger zurück auf die linke Seite des Bodens.',
+    hint: 'An einer Wand kehrt der Fußgänger um.',
+  },
   mouseHole: {
     title: 'Mauseloch',
     description: 'Halte die Maus bis zum fernen Ende vor der Katze.',

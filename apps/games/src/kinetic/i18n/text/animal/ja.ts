@@ -23,6 +23,7 @@ export default {
     description: 'ネコをキャットフード缶まで連れてきましょう。',
     hint: '缶の横に缶切りを置き、コンセントから配線しましょう。',
   },
+  wayHome: { title: '帰り道', description: '歩行者を床の左側へ戻しましょう。', hint: '歩行者は壁で引き返します。' },
   mouseHole: {
     title: 'ネズミの穴',
     description: 'ネズミをネコより先に向こう端まで逃がしましょう。',

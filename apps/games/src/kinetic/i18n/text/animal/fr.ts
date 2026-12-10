@@ -25,6 +25,11 @@ export default {
     description: 'Amène le chat jusqu’à la boîte de pâtée.',
     hint: 'Place l’ouvre-boîte à côté de la boîte et relie-le à la prise.',
   },
+  wayHome: {
+    title: 'Retour à la maison',
+    description: 'Ramène le piéton sur la partie gauche du sol.',
+    hint: 'Un piéton fait demi-tour contre un mur.',
+  },
   mouseHole: {
     title: 'Trou de souris',
     description: 'Garde la souris devant le chat jusqu’au bout.',

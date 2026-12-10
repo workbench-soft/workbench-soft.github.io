@@ -21,6 +21,11 @@ export default {
     description: 'Bring the cat over to the food can.',
     hint: 'Put the can opener next to the can and wire the socket to it.',
   },
+  wayHome: {
+    title: 'Way home',
+    description: 'Get the pedestrian back to the left side of the floor.',
+    hint: 'A pedestrian turns back at a wall.',
+  },
   mouseHole: {
     title: 'Mouse hole',
     description: 'Keep the mouse ahead of the cat all the way to the far end.',

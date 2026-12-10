@@ -24,6 +24,11 @@ export default {
     description: 'Få katten bort til matboksen.',
     hint: 'Sett bokseåpneren ved boksen og koble stikkontakten til den.',
   },
+  wayHome: {
+    title: 'Veien hjem',
+    description: 'Få fotgjengeren tilbake til venstre side av gulvet.',
+    hint: 'En fotgjenger snur ved en vegg.',
+  },
   mouseHole: {
     title: 'Musehullet',
     description: 'Hold musa foran katten helt til den andre enden.',

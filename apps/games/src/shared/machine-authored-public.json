@@ -18812,6 +18812,53 @@
     "wires": 1
   },
   {
+    "title": "Way home",
+    "description": "Get the pedestrian back to the left side of the floor.",
+    "hint": "A pedestrian turns back at a wall.",
+    "parts": [
+      {
+        "id": "challenge-floor-0",
+        "kind": "longBeam",
+        "x": 115,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-1",
+        "kind": "longBeam",
+        "x": 345,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-2",
+        "kind": "longBeam",
+        "x": 575,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-pedestrian",
+        "kind": "pedestrian",
+        "x": 480,
+        "y": 383,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-pedestrian",
+        "kind": "reach",
+        "x": 400,
+        "y": 383
+      }
+    ],
+    "inventory": {
+      "wall": 1
+    },
+    "budget": 1
+  },
+  {
     "title": "Mouse hole",
     "description": "Keep the mouse ahead of the cat all the way to the far end.",
     "hint": "A low beam leaves a gap the mouse fits through and the cat does not.",
