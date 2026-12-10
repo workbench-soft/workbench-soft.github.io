@@ -1,4 +1,5 @@
 import type { MachinePhase } from '../shared/machine-phase.ts';
+import type { FramePose } from '../shared/machine-space-frame.ts';
 import type { Body, Blueprint } from '../shared/machine.ts';
 import type { Participant } from '../shared/machine-participant.ts';
 import type { EditAck, EditReject } from '../shared/machine-edit-envelope.ts';
@@ -9,7 +10,7 @@ import type { InspectionFrame } from '../shared/machine-inspection-protocol.ts';
 import type { PolicyResult, RoomPolicy } from '../shared/machine-room-policy.ts';
 import type { RoundView } from '../shared/machine-room-round.ts';
 import type { PresenceBroadcast } from '../shared/machine-presence.ts';
-type Pose = [string, number, number, number];
+type Pose = FramePose;
 export type Incoming =
   | {
       t: 'state';

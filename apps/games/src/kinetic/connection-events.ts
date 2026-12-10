@@ -11,6 +11,7 @@ import { readSoundFrame } from './sound-frame.ts';
 import { updateTutorial } from './tutorial-bridge.ts';
 import { receivePresenceEvent } from './presence-events.ts';
 import { localRunIssue } from './terrain-reason.ts';
+import { readFramePose } from '../shared/machine-space-frame.ts';
 
 export function applyRoomEvent(s: EditorState, msg: Incoming) {
   if (receivePresenceEvent(s, msg)) return;
@@ -25,9 +26,9 @@ export function applyRoomEvent(s: EditorState, msg: Incoming) {
       updateSignalStatus(s);
       updateTutorial(s);
     }
-    for (const [id, x, y, a] of msg.live) {
-      const p = s.targets.get(id);
-      if (p) Object.assign(p, { x, y, a });
+    for (const pose of msg.live) {
+      const p = s.targets.get(pose[0]);
+      if (p) Object.assign(p, readFramePose(pose));
     }
     syncRunOutbox(s);
     updateRunClock(s);

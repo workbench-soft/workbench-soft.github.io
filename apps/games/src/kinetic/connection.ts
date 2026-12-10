@@ -1,4 +1,5 @@
 import type { EditorState } from './state.ts';
+import './space-engine.ts';
 import { updateFeedback } from './feedback-ui.ts';
 import { inspector } from './inspector.ts';
 import { cancelPointers } from './pointer-edit.ts';
