@@ -47,4 +47,3 @@ export function turn(q: Quat, axis: Axis, degrees: number, free = false): Quat {
   angles[field] = free ? wrap(next) : stepped(next);
   return fromAngles(angles);
 }
-
