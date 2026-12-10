@@ -5,6 +5,7 @@ import { recordInteraction } from './machine-contacts.ts';
 import { recordPhysicsEvent } from './machine-physics-events.ts';
 
 import { isPowered } from './machine-signals.ts';
+import { shapedSpec } from './machine-part-shape.ts';
 import { fieldForce, fieldProfile } from './machine-field-force.ts';
 import { fieldTargets } from './machine-field-targets.ts';
 
@@ -20,7 +21,7 @@ export function configureBelts(world: World, entries: Entry[], items: Body[]) {
     const normal = contact.getWorldManifold(null)?.normal;
     if (!normal) return;
     // Box2D tangent is (normal.y, -normal.x); target relative surface velocity is B minus A.
-    const speed = isPowered(items, belt) ? (PARTS[belt.kind].belt ?? 0) : 0;
+    const speed = isPowered(items, belt) ? (shapedSpec(belt).belt ?? 0) : 0;
     const projection = Math.cos(belt.a) * normal.y - Math.sin(belt.a) * normal.x;
     contact.setTangentSpeed((belt === a ? 1 : -1) * speed * projection);
   });

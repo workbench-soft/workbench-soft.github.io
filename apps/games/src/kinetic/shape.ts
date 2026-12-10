@@ -1,5 +1,6 @@
 import type { PartRenderContext } from './render-context.ts';
-import { PARTS, type Part } from '../shared/machine.ts';
+import type { Part } from '../shared/machine.ts';
+import { shapedSpec } from '../shared/machine-part-shape.ts';
 import { partOutline, partSurfaceMarks } from './part-outline.ts';
 import { paintToy } from './toy-detail.ts';
 import { projection, unproject } from './camera.ts';
@@ -8,7 +9,7 @@ import { sphereGlint, surfaceFill } from './surface-paint.ts';
 import { isSelected } from './selection-state.ts';
 
 export function shape(s: PartRenderContext, p: Part, alpha = 1) {
-  const d = PARTS[p.kind];
+  const d = shapedSpec(p);
   s.g.save();
   s.g.translate(p.x, p.y);
   s.g.rotate(p.a);

@@ -6,6 +6,7 @@ import { circuitRunIssue } from './machine-circuit-validation.ts';
 import { springRunIssue } from './machine-spring-rules.ts';
 import { hoseBudget, ropeBudget, springBudget, transmissionBudget, weldBudget } from './machine-inventory.ts';
 import { pneumaticRunIssue } from './machine-pneumatic-rules.ts';
+import { terrainRunIssue } from './machine-terrain-run.ts';
 import { hasInvalidHoist, isHoistType } from './machine-hoist-rules.ts';
 import { ropeEndpoints, validRopePose } from './machine-rope-rules.ts';
 import {
@@ -19,6 +20,8 @@ import {
 export function mechanicalRunIssue(design: Blueprint, level: number): string | undefined {
   const resourceIssue = physicsBudgetIssue(design);
   if (resourceIssue) return resourceIssue;
+  const terrainIssue = terrainRunIssue(design, level);
+  if (terrainIssue) return terrainIssue;
   const pneumaticIssue = pneumaticRunIssue(design, hoseBudget(level));
   if (pneumaticIssue) return pneumaticIssue;
   if (level !== -1 && design.parts.some((part) => part.driveSpeed !== undefined))

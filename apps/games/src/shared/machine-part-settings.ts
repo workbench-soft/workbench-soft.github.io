@@ -18,7 +18,11 @@ const keys = [
   'winchForce',
   'winchMinimum',
   'clutchTorque',
+  'size',
+  'flip',
 ] as const;
+// Shape keys are form, not mechanics, so missions accept them.
+const mechanical = keys.slice(2, keys.indexOf('size'));
 
 export function validPartSettings(part: Part): boolean {
   const parameters = instanceParameters(part.kind);
@@ -55,5 +59,5 @@ export function partSignature(part: Part) {
 }
 
 export function hasMechanicalSettings(part: Part): boolean {
-  return keys.slice(2).some((key) => part[key] !== undefined);
+  return mechanical.some((key) => part[key] !== undefined);
 }

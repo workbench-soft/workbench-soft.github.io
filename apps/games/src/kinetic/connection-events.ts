@@ -10,6 +10,7 @@ import { updateRunClock } from './run-clock-ui.ts';
 import { readSoundFrame } from './sound-frame.ts';
 import { updateTutorial } from './tutorial-bridge.ts';
 import { receivePresenceEvent } from './presence-events.ts';
+import { localRunIssue } from './terrain-reason.ts';
 
 export function applyRoomEvent(s: EditorState, msg: Incoming) {
   if (receivePresenceEvent(s, msg)) return;
@@ -37,7 +38,7 @@ export function applyRoomEvent(s: EditorState, msg: Incoming) {
   } else if (msg.t === 'leave') {
     s.cursors.delete(msg.id);
   } else if (msg.t === 'notice') {
-    updateFeedback('notice', msg.message);
+    updateFeedback('notice', localRunIssue(msg.message, s.level) ?? '');
   } else if (msg.t === 'peers') {
     updateFeedback('people', msg.count + ' online');
   }

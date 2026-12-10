@@ -11,6 +11,14 @@ the rules on the server and explains disabled controls.
 Guide: [Shared rooms](../apps/games/docs/kinetic-collaboration.md).
 Spec: [Collaboration core](../specs/kinetic-studio/collaboration-core.md).
 
+## Kinetic stretch and mirror parts
+
+Walls, ramps, beams, tracks and conveyors take any length from 40 to 600 px
+through end handles or the inspector, and can be mirrored.
+
+Guide: [Kinetic genre parts](../apps/games/docs/kinetic-genre-parts.md).
+Spec: [Genre parity](../specs/kinetic-studio/16-genre-parity.md).
+
 ## Kinetic workbench camera
 
 Fit All frames the mechanism and mission targets, including on compact screens

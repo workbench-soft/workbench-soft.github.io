@@ -12,6 +12,7 @@ import { portUnavailable, type ConnectionState } from './port-authoring-availabi
 import { portAuthoringModel } from './port-authoring-model.ts';
 import { portCandidate } from './port-authoring-candidate.ts';
 import { selectedPort, sourcePort } from './port-authoring-state.ts';
+import { localRunIssue } from './terrain-reason.ts';
 
 export function connectionModel(s: ConnectionState, status?: SaveStatus) {
   const p = s.design.parts.find((part) => part.id === s.selected);
@@ -63,7 +64,7 @@ export function connectionModel(s: ConnectionState, status?: SaveStatus) {
     welds: s.design.links.filter((l) => l.type === 'weld').length + ' / ' + weldBudget(s.level),
     drives: transmissions.length + ' / ' + transmissionBudget(s.level),
     ropes: s.design.links.filter((l) => l.type === 'rope' || isHoistType(l.type)).length + ' / ' + ropeBudget(s.level),
-    runIssue: mechanicalRunIssue(s.design, s.level),
+    runIssue: localRunIssue(mechanicalRunIssue(s.design, s.level), s.level),
     overlapCount: s.running ? 0 : cachedOverlaps(s.design).length,
     invalidHoist: hasInvalidHoist(s.design.parts, s.design.links),
     invalidRope,
