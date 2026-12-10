@@ -4,7 +4,9 @@ import { resolveBlueprintPorts, type PortRef } from '../shared/machine-link-port
 import { closesCombinationalCycle } from '../shared/machine-circuit-validation.ts';
 import { closesTransmissionCycle, isTransmission } from '../shared/machine-transmission-rules.ts';
 import { isHoistType } from '../shared/machine-hoist-rules.ts';
-import { PORT_NAMES } from './port-authoring-labels.ts';
+import { fill } from './i18n/define.ts';
+import { portName } from './port-authoring-labels.ts';
+import { portReasonsCopy } from './port-reasons-copy.ts';
 import type { PortCandidate } from './port-authoring-candidate.ts';
 
 const usage = new WeakMap<Blueprint, Map<string, number>>();
@@ -36,19 +38,18 @@ function airPath(links: Link[], start: string, target: string) {
 }
 
 export function portOccupancyReason(design: Blueprint, candidate: PortCandidate) {
+  const copy = portReasonsCopy();
   for (const ref of [candidate.ports.from, candidate.ports.to]) {
     const part = design.parts.find((item) => item.id === ref.partId)!;
     const port = partPorts(part.kind).find((item) => item.id === ref.portId)!;
     if ('capacity' in port && portUseCount(design, ref) >= port.capacity)
-      return PORT_NAMES[port.id] + ' is full. Remove one of its existing connections or choose another port.';
+      return fill(copy.full, { port: portName(port.id) });
   }
   const { link } = candidate;
   if (link.type === 'wire' && closesCombinationalCycle(link.from, link.to, design.links, design.parts))
-    return 'This signal path would create a combinational cycle. Break the loop or use a tick register.';
-  if (isTransmission(link) && closesTransmissionCycle(link.from, link.to, design.links))
-    return 'This drive would close a constrained loop. Remove a drive connection before joining these components.';
-  if (link.type === 'hose' && airPath(design.links, link.to, link.from))
-    return 'This air hose would create a pressure cycle. Break the return path or choose another inlet.';
+    return copy.signalCycle;
+  if (isTransmission(link) && closesTransmissionCycle(link.from, link.to, design.links)) return copy.driveCycle;
+  if (link.type === 'hose' && airPath(design.links, link.to, link.from)) return copy.airCycle;
   if (
     (link.type === 'rope' || isHoistType(link.type)) &&
     design.links.some(
@@ -57,6 +58,6 @@ export function portOccupancyReason(design: Blueprint, candidate: PortCandidate)
         [item.from, item.to].includes(link.to),
     )
   )
-    return 'That load already belongs to a rope or hoist. Disconnect its current cable before attaching a hoist.';
+    return copy.cableTaken;
   return undefined;
 }
