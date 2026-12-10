@@ -11,6 +11,7 @@ import { runSnapshotFollows } from './run-control-state.ts';
 import { receiveInspection } from './inspection-events.ts';
 import { receiveReplay } from './replay-capture.ts';
 import { observeRunStream } from './run-stream-ui.ts';
+import { rememberRound, roundFollows } from './run-frame-filter.ts';
 import { noticeDenial } from './room-policy-state.ts';
 
 export function receiveRoomMessage(s: EditorState, msg: Incoming, socket: WebSocket) {
@@ -22,11 +23,12 @@ export function receiveRoomMessage(s: EditorState, msg: Incoming, socket: WebSoc
     return;
   }
   if (msg.t === 'state') {
-    if (!runSnapshotFollows(s, msg)) return;
+    if (!roundFollows(s, msg) || !runSnapshotFollows(s, msg)) return;
     if (!acceptRoomSnapshot(s, msg)) return;
     s.retry = 0;
     if (!s.connected) rememberRoom(s.room);
     applyState(s, msg);
+    rememberRound(s, msg);
     syncOutbox(s, socket);
     syncRunOutbox(s, socket);
   } else if (msg.t === 'edit-ack' || msg.t === 'edit-reject') receiveEditResult(s, msg);

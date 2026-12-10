@@ -50,7 +50,8 @@ export function applyRunSnapshot(
   if (msg.transportProtocol === TRANSPORT_PROTOCOL && Array.isArray(msg.transportCapabilities))
     capabilities.push(...TRANSPORT_CAPABILITIES.filter((op) => msg.transportCapabilities!.includes(op)));
   const state = runClient(s);
-  state.restriction = undefined;
+  // A full snapshot restarts the frame sequence: the next frame continues from it.
+  state.restriction = state.frame = undefined;
   if (msg.runProtocol !== RUN_PROTOCOL) {
     state.view = state.pose = state.frame = undefined;
     state.capabilities = [];

@@ -300,3 +300,22 @@ Every new person-visible string ships in all nine languages through feature
 copy modules. Live production room suites stay in the daily CI run. Physical
 devices, real native suspend, screen readers and human acceptance remain
 unverified unless recorded in [08-status](08-status.md).
+
+### 2026-12-10 Resume receipts and stale frame filtering (PRG-S02 / #400)
+
+1. After `welcome`, a client with commands that lack a durable answer sends
+   `resume` with its last revision and up to 32 command IDs. The room answers
+   `receipts` from the actor-scoped edit receipts and the run and transport
+   receipts in memory, with `horizonRev`, the oldest expected revision the
+   member edit journal still covers. The answer writes no storage. A viewer
+   or anonymous socket gets no receipts. `snapshot: true` also asks for a
+   fresh snapshot on that socket.
+2. Frames carry the round ID of the room round record. The client drops
+   frames from another round, run or control revision, and frames that are
+   not newer. On a frame number gap it applies nothing and asks for a
+   snapshot; a full snapshot restarts the frame sequence. A connected client
+   drops a snapshot from an older round sequence.
+3. A socket's handler drops all messages once a newer socket replaced it.
+4. The client outbox (PRG-S04 / #402) uses the receipts next: committed
+   commands settle, unknown commands at or after the horizon are sent again,
+   and older unknown commands become recoverable drafts.

@@ -32,7 +32,7 @@ export class MachineRoomSession {
   readonly controls = new RoomRunControls();
   readonly policy = new RoomPolicyStore();
   readonly rounds = new RoomRounds();
-  private receipts: EditReceipt[] = [];
+  receipts: EditReceipt[] = [];
   constructor(readonly storage: RoomStorage) {}
   get record() {
     return this.current;

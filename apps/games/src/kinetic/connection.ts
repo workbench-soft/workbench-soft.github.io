@@ -2,13 +2,12 @@ import type { EditorState } from './state.ts';
 import { updateFeedback } from './feedback-ui.ts';
 import { inspector } from './inspector.ts';
 import { cancelPointers } from './pointer-edit.ts';
-import { type Incoming } from './protocol.ts';
 import { enrollMember, MembershipError, sameMember } from './member-connect.ts';
 import { reconnectOrLeave, denyMembership, cancelReconnect } from './connection-retry.ts';
 import { inviteFrom, roomEndpoint, roomLink } from './room-address.ts';
 import { prepareOutbox, disconnectOutbox } from './outbox-ui.ts';
 import { prepareRunOutbox, disconnectRunOutbox } from './run-outbox-ui.ts';
-import { receiveRoomMessage } from './connection-message.ts';
+import { socketMessages } from './socket-messages.ts';
 import { disconnectReplay } from './replay-capture.ts';
 import { watchSocket } from './socket-liveness.ts';
 
@@ -67,34 +66,13 @@ function openSocket(s: EditorState) {
     if (!s.membershipDenied) reconnectOrLeave(s, () => connect(s));
   });
   socket.addEventListener('error', () => socket.close());
-  let welcomed = false;
-  let frameAck = false;
-  let frameCount = 0;
-  socket.addEventListener('message', (event) => {
-    if (s.socket !== socket || s.membershipDenied) return;
-    let msg: Incoming;
-    try {
-      msg = JSON.parse(String(event.data)) as Incoming;
-    } catch {
-      return;
-    }
-    if (!msg || typeof msg !== 'object') return;
-    if (msg.t === 'welcome') {
-      if (!sameMember(s.member, msg.member)) {
-        denyMembership(s, 'Room identity could not be verified. Reload to try again.');
-        socket.close(1000);
-        return;
-      }
-      s.own = msg.id;
-      welcomed = true;
-      frameAck = msg.frameAck === true;
-      liveness.welcome(msg.heartbeat);
-    }
-    if (!welcomed) return;
-    if (msg.t === 'pong') return liveness.pong(msg.v);
-    receiveRoomMessage(s, msg, socket);
-    if (msg.t === 'state' && s.connected) liveness.synchronized();
-    if (frameAck && msg.t === 'frame' && ++frameCount % 4 === 0 && socket.readyState === WebSocket.OPEN)
-      socket.send(JSON.stringify({ t: 'frame-ack', count: frameCount }));
-  });
+  socket.addEventListener(
+    'message',
+    socketMessages(s, socket, liveness, (msg) => {
+      if (sameMember(s.member, msg.member)) return true;
+      denyMembership(s, 'Room identity could not be verified. Reload to try again.');
+      socket.close(1000);
+      return false;
+    }),
+  );
 }
