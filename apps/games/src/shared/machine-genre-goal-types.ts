@@ -36,11 +36,11 @@ export type GenreGoalFields = {
 const ticks = (value: unknown) =>
   value === undefined || (typeof value === 'number' && Number.isInteger(value) && value >= 0 && value <= MAX_RUN_TICKS);
 
-const BASE_KINDS: readonly string[] = ['deliver', 'topple', 'spin', 'stop', 'hole'];
+const BASE_KINDS = new Set(['deliver', 'topple', 'spin', 'stop', 'hole']);
 
 /** A reason the goal kind or its genre fields are invalid, or undefined. */
 export function genreGoalIssue(goal: { kind: string } & GenreGoalFields): string | undefined {
-  if (!BASE_KINDS.includes(goal.kind) && !isGenreGoalKind(goal.kind)) return 'invalid goal kind';
+  if (!BASE_KINDS.has(goal.kind) && !isGenreGoalKind(goal.kind)) return 'invalid goal kind';
   if (
     goal.count !== undefined &&
     (goal.kind !== 'fill' || !Number.isInteger(goal.count) || goal.count < 1 || goal.count > 50)
