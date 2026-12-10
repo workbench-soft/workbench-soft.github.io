@@ -2,6 +2,8 @@
 export type Vec3 = readonly [number, number, number];
 /** Unit quaternion `[x, y, z, w]`, the layout of the S3D01 part field q. */
 export type Quat = readonly [number, number, number, number];
+/** A fresh copy in the mutable shape a saved part keeps. */
+export const partQuat = (q: Quat): [number, number, number, number] => [q[0], q[1], q[2], q[3]];
 export type Axis = 'x' | 'y' | 'z';
 export const AXES: readonly Axis[] = ['x', 'y', 'z'];
 export const IDENTITY: Quat = [0, 0, 0, 1];
