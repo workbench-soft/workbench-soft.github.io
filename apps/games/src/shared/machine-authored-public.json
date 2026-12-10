@@ -17194,6 +17194,172 @@
     "wires": 2
   },
   {
+    "title": "Hang it on a nail",
+    "description": "Tip the ball off the plank into the basket.",
+    "hint": "Put the nail near the left end of the plank. The long side drops onto the peg and the ball rolls off.",
+    "parts": [
+      {
+        "id": "challenge-plank",
+        "kind": "plank",
+        "x": 400,
+        "y": 250,
+        "a": 0
+      },
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 440,
+        "y": 221,
+        "a": 0
+      },
+      {
+        "id": "challenge-stop",
+        "kind": "peg",
+        "x": 450,
+        "y": 310,
+        "a": 0
+      },
+      {
+        "id": "challenge-basket",
+        "kind": "basket",
+        "x": 540,
+        "y": 433,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor",
+        "kind": "longBeam",
+        "x": 380,
+        "y": 470,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-2",
+        "kind": "longBeam",
+        "x": 610,
+        "y": 470,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-basket",
+        "kind": "fill",
+        "via": "ball",
+        "x": 540,
+        "y": 433
+      }
+    ],
+    "inventory": {
+      "nail": 1
+    },
+    "budget": 1
+  },
+  {
+    "title": "Free spin",
+    "description": "Nail the wheel so the falling ball glances off it into the box.",
+    "hint": "Put the nail at the centre of the loose wheel. It spins instead of falling.",
+    "parts": [
+      {
+        "id": "challenge-wheel",
+        "kind": "looseWheel",
+        "x": 400,
+        "y": 260,
+        "a": 0
+      },
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 445,
+        "y": 120,
+        "a": 0
+      },
+      {
+        "id": "challenge-box",
+        "kind": "goalBox",
+        "x": 524,
+        "y": 430,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-box",
+        "kind": "fill",
+        "via": "ball",
+        "x": 524,
+        "y": 430
+      }
+    ],
+    "inventory": {
+      "nail": 1
+    },
+    "budget": 1
+  },
+  {
+    "title": "Hanging bridge",
+    "description": "Hold the plank up so the ball rolls down into the basket.",
+    "hint": "Nail the left end of the plank, then tie the rope anchor to its right end.",
+    "parts": [
+      {
+        "id": "challenge-plank",
+        "kind": "plank",
+        "x": 400,
+        "y": 300,
+        "a": 0
+      },
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 330,
+        "y": 271,
+        "a": 0
+      },
+      {
+        "id": "challenge-anchor",
+        "kind": "ropeAnchor",
+        "x": 500,
+        "y": 220,
+        "a": 0
+      },
+      {
+        "id": "challenge-basket",
+        "kind": "basket",
+        "x": 620,
+        "y": 433,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor",
+        "kind": "longBeam",
+        "x": 380,
+        "y": 470,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-2",
+        "kind": "longBeam",
+        "x": 610,
+        "y": 470,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-basket",
+        "kind": "fill",
+        "via": "ball",
+        "x": 620,
+        "y": 433
+      }
+    ],
+    "inventory": {
+      "nail": 1
+    },
+    "budget": 1,
+    "ropes": 1
+  },
+  {
     "title": "Mirror trick",
     "description": "Light the sensor behind the wall. The socket is already on.",
     "hint": "Place the laser, wire the socket to it, then angle the mirror toward the sensor.",

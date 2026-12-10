@@ -6,6 +6,7 @@ import { applianceUpdater } from './machine-appliance-physics.ts';
 import { propUpdater } from './machine-prop-physics.ts';
 import { launcherUpdater } from './machine-launcher-physics.ts';
 import { strikeUpdater } from './machine-strike-physics.ts';
+import { nailUpdater } from './machine-nail-physics.ts';
 import { lightUpdater } from './machine-light-physics.ts';
 
 // W18 genre families update here, once a tick after the signal pass and
@@ -18,6 +19,7 @@ export function deviceUpdater(world: World, entries: Entry[], items: Body[], lin
     propUpdater(world, entries, items),
     launcherUpdater(world, entries, items, links),
     strikeUpdater(entries, items),
+    nailUpdater(world, entries),
     lightUpdater(world, entries, items),
   ];
   return () => {

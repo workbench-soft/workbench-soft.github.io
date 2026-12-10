@@ -15,6 +15,10 @@ export type DeviceFields = {
   appliance?: ApplianceProfile;
   /** G04 pipes, containers, special balls and fragile targets. */
   prop?: PropProfile;
+  /** G05: pins the loose part that covers its centre. */
+  nail?: true;
+  /** G05: a rope ties to the nearer end, not the centre. */
+  ropeEnds?: true;
   /** G10: a light source, an optic or a light receiver. */
   light?: LightProfile;
   /** A `signal: 'sensor'` part whose level physics sets, not contact. */
