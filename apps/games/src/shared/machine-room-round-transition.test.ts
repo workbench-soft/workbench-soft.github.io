@@ -34,8 +34,8 @@ describe('Kinetic room round transitions', () => {
     const first = await roundFromRoom(prev, clock);
     const next = { ...room(0), rev: 9 };
     const round = await advanceRound(first, { prev, next, levelChange: true }, clock);
-    expect(round).toMatchObject({ roomId: first.roomId, round: 2, attempts: 0, status: 'active', result: null });
-    expect(round.roundId).not.toBe(first.roundId);
+    expect(round).toMatchObject({ roomId: first.roomId, sequence: 2, attempts: 0, status: 'active', result: null });
+    expect(round.roundId).toBe(first.roundId);
     expect(round.start).toEqual(levelBlueprint(0));
     expect(round.migratedFrom).toBeUndefined();
     expect(decodeRoomRound(round)).toEqual(round);
@@ -45,17 +45,17 @@ describe('Kinetic room round transitions', () => {
     const clock = testClock();
     const prev = room(-2);
     const first = await advanceRound(await roundFromRoom(prev, clock), { prev, next: prev, runId: 'r' }, clock);
-    const turns = { mode: 'turn-coop' as const, start: prev.design, level: -2 };
+    const turns = { mode: 'turns' as const, start: prev.design, level: -2 };
     const turn = { order: ['a', 'b'], active: 'a', turnId: 't1', deadline: null, remainingMs: null };
-    await expect(startRound(first, { ...turns, turn }, clock)).rejects.toThrow('round-already-active');
+    await expect(startRound(first, { ...turns, turn }, clock)).rejects.toThrow('End the current Kinetic round');
     const ended = endRound(first, clock);
     expect(decodeRoomRound(ended)).toEqual(ended);
     expect(endRound(ended, clock)).toBe(ended);
     const turnRound = await startRound(ended, { ...turns, turn }, clock);
-    expect(turnRound).toMatchObject({ mode: 'turn-coop', round: 2, status: 'active', turn });
-    await expect(startRound(ended, turns, clock)).rejects.toThrow('round-settings-invalid');
+    expect(turnRound).toMatchObject({ mode: 'turns', sequence: 2, status: 'active', turn });
+    await expect(startRound(ended, turns, clock)).rejects.toThrow('Invalid Kinetic round settings');
     const bad = { ...turn, active: 'c' };
-    await expect(startRound(ended, { ...turns, turn: bad }, clock)).rejects.toThrow('round-settings-invalid');
+    await expect(startRound(ended, { ...turns, turn: bad }, clock)).rejects.toThrow('Invalid');
     const next = await advanceRound(turnRound, { prev, next: room(0), levelChange: true }, clock);
     expect(next.turn).toMatchObject({ order: ['a', 'b'], active: 'a' });
     expect(next.turn?.turnId).not.toBe('t1');
@@ -66,26 +66,22 @@ describe('Kinetic room round transitions', () => {
     const prev = room(-2);
     const base = await roundFromRoom(prev, clock);
     const request = { start: prev.design, level: -2 };
-    const roles = await startRound(
-      base,
-      { ...request, mode: 'specialized-coop', specializations: { a: [...all] } },
-      clock,
-    );
+    const roles = await startRound(base, { ...request, mode: 'specialized', specializations: { a: [...all] } }, clock);
     expect(roles.specializations).toEqual({ a: all });
     const partial = { a: ['mechanic' as const], b: ['electrician' as const] };
     await expect(
-      startRound(base, { ...request, mode: 'specialized-coop', specializations: partial }, clock),
-    ).rejects.toThrow('round-settings-invalid');
+      startRound(base, { ...request, mode: 'specialized', specializations: partial }, clock),
+    ).rejects.toThrow('Invalid Kinetic round settings');
     const entry = { rev: 0, attempts: 0, result: null, finished: false };
     const competitors = { a: entry, b: { ...entry, attempts: 3 } };
     const race = await startRound(base, { ...request, mode: 'competition', competitors }, clock);
     expect(race.status).toBe('lobby');
     await expect(
       startRound(base, { ...request, mode: 'competition', competitors: { a: entry } }, clock),
-    ).rejects.toThrow('round-settings-invalid');
+    ).rejects.toThrow('Invalid Kinetic round settings');
     const many = Object.fromEntries(Array.from({ length: 13 }, (_, i) => [`p${i}`, entry]));
     await expect(startRound(base, { ...request, mode: 'competition', competitors: many }, clock)).rejects.toThrow(
-      'round-settings-invalid',
+      'Invalid Kinetic round settings',
     );
     const next = await advanceRound(race, { prev, next: room(0), levelChange: true }, clock);
     expect(next.competitors?.b).toEqual(entry);

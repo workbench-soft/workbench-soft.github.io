@@ -49,10 +49,25 @@ function validProgress(value: Record<string, unknown>): boolean {
   return attempts > 0 === (lastRunId !== null) && attempts > 0 === (milestones.firstRunAt !== null);
 }
 
-export function decodeRoomRound(value: unknown): RoomRound | undefined {
-  if (!isObject(value) || value.schemaVersion !== ROOM_ROUND_SCHEMA) return;
+// Records saved by #1569 before the W09 policy alignment used other names.
+const LEGACY_MODES: Record<string, string> = {
+  'free-coop': 'free',
+  'specialized-coop': 'specialized',
+  'turn-coop': 'turns',
+};
+
+function upgradeRound(value: Record<string, unknown>): Record<string, unknown> {
+  if (value.sequence !== undefined || value.round === undefined) return value;
+  const { round, ...rest } = value;
+  return { ...rest, sequence: round, mode: LEGACY_MODES[value.mode as string] ?? value.mode };
+}
+
+export function decodeRoomRound(input: unknown): RoomRound | undefined {
+  if (!isObject(input)) return;
+  const value = upgradeRound(input);
+  if (value.schemaVersion !== ROOM_ROUND_SCHEMA) return;
   if (!isRoundId(value.roomId) || !isRoundId(value.roundId)) return;
-  if (!isCount(value.round) || value.round < 1) return;
+  if (!isCount(value.sequence) || value.sequence < 1) return;
   if (!ROOM_MODES.includes(value.mode as never) || !ROUND_STATUSES.includes(value.status as never)) return;
   if (!isRoundLevel(value.level) || !isBlueprint(value.start) || !validMilestones(value.milestones)) return;
   if (!validProgress(value)) return;

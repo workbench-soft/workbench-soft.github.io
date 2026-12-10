@@ -5,6 +5,7 @@ import { PARTICIPATION_KEY } from './machine-participation.ts';
 import { PROFILE_DELIVERY_KEY } from './machine-profile-delivery-record.ts';
 import { CAMPAIGN_KEY } from './machine-room-campaign.ts';
 import { MEMBERS_KEY } from './machine-room-members.ts';
+import { POLICY_KEY } from './machine-room-policy-store.ts';
 import { ROUND_KEY } from './machine-room-rounds.ts';
 import { RUN_CONTROLS_KEY } from './machine-run-control-record.ts';
 
@@ -18,8 +19,8 @@ export const PRG01_FIELDS = {
   schemaVersion: [ROOM_KEY, ROUND_KEY],
   roomId: [ROUND_KEY],
   revision: [ROOM_KEY],
-  mode: [ROUND_KEY],
-  roundId: [ROUND_KEY],
+  mode: [POLICY_KEY, ROUND_KEY],
+  roundId: [POLICY_KEY, ROUND_KEY],
   level: [ROOM_KEY, ROUND_KEY],
   levelVersion: [ROUND_KEY],
   seed: [ROUND_KEY],
@@ -31,7 +32,7 @@ export const PRG01_FIELDS = {
   validatedResult: [ROUND_KEY],
   milestones: [ROUND_KEY],
   roster: [MEMBERS_KEY],
-  accessRoles: [MEMBERS_KEY],
+  accessRoles: [MEMBERS_KEY, POLICY_KEY],
   specializations: [ROUND_KEY],
   activeTurn: [ROUND_KEY],
   timerPolicy: [ROUND_KEY],

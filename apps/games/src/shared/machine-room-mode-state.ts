@@ -82,7 +82,7 @@ export function isCompetitors(value: unknown): value is Record<string, Competito
 export function validModeState(round: Pick<RoomRound, 'mode' | 'specializations' | 'turn' | 'competitors'>) {
   const { mode, specializations, turn, competitors } = round;
   const has = [specializations !== undefined, turn !== undefined, competitors !== undefined];
-  const expected = [mode === 'specialized-coop', mode === 'turn-coop', mode === 'competition'];
+  const expected = [mode === 'specialized', mode === 'turns', mode === 'competition'];
   if (has.some((value, index) => value !== expected[index])) return false;
   if (specializations !== undefined) return isSpecializations(specializations);
   if (turn !== undefined) return isTurnState(turn);

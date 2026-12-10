@@ -15,7 +15,7 @@ export const roundClock: RoundClock = {
 
 export async function roundLevel(id: number): Promise<RoundLevel> {
   const identity = id === -1 ? undefined : await currentMissionProgressIdentity(id);
-  if (id !== -1 && !identity) throw new Error('round-level-unknown');
+  if (id !== -1 && !identity) throw new Error('Unknown Kinetic round level');
   return { id, seed: isV2Level(id) ? v2Seed(id) : null, identity: identity ?? null };
 }
 
@@ -26,8 +26,9 @@ export function levelStart(level: number): Blueprint {
 
 export type FreshRound = {
   roomId: string;
-  round: number;
+  sequence: number;
   mode: RoomMode;
+  roundId?: string;
   level: number;
   start: Blueprint;
 };
@@ -37,8 +38,8 @@ export async function freshRound(input: FreshRound, clock: RoundClock): Promise<
     schemaVersion: ROOM_ROUND_SCHEMA,
     roomId: input.roomId,
     mode: input.mode,
-    roundId: clock.newId(),
-    round: input.round,
+    roundId: input.roundId ?? clock.newId(),
+    sequence: input.sequence,
     status: input.mode === 'competition' ? 'lobby' : 'active',
     level: await roundLevel(input.level),
     start: structuredClone(input.start),
@@ -56,9 +57,10 @@ export async function roundFromRoom(
   record: RoomRecord,
   clock: RoundClock,
   roomId = clock.newId(),
-  round = 1,
+  sequence = 1,
+  roundId?: string,
 ): Promise<RoomRound> {
   const start = levelStart(record.level);
-  const fresh = await freshRound({ roomId, round, mode: 'free-coop', level: record.level, start }, clock);
+  const fresh = await freshRound({ roomId, roundId, sequence, mode: 'free', level: record.level, start }, clock);
   return { ...fresh, status: record.won ? 'won' : 'active', migratedFrom: 'room-v1' };
 }
