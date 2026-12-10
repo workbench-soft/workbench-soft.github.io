@@ -4,6 +4,7 @@ import { AUTHORED, authoredId } from '../src/shared/machine-authored.ts';
 import { rampPose } from '../src/shared/spatial-missions/geometry.ts';
 import { SPATIAL_MISSIONS } from '../src/shared/spatial-missions/missions.ts';
 import { closePanels, openPanel, paint, selectPart } from './kinetic-panel-smoke-support.ts';
+import { turnTo } from './kinetic-depth-turn.ts';
 import { waitForPhase } from './kinetic-smoke-helpers.ts';
 
 const partIds = (page: Page) =>
@@ -78,12 +79,8 @@ export async function depthSmoke(a: Page, b: Page) {
       [name, value] as const,
     );
   }
-  await a.locator('#board').focus();
-  await a.keyboard.press('Shift+T');
-  await a.waitForFunction(
-    (v) => Math.abs(Number((document.getElementById('spatial-yaw') as HTMLInputElement).value) - v) < 0.6,
-    yaw,
-  );
+  await a.locator('#save-status[data-status="saved"]').waitFor();
+  await turnTo(a, 'Shift+T', yaw);
   assert.ok(Math.abs((await field(a, 'z')) - z) < 0.6 && Math.abs((await field(a, 'roll')) - roll) < 0.6);
   await a.locator('#save-status[data-status="saved"]').waitFor();
   await b.locator('#play').tap();
