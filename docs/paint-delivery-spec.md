@@ -429,6 +429,8 @@ See [React cutover verification and Windows acceptance](paint-react-cutover.md) 
 - P22.2: Multi-context tests for overlapping/disjoint edits, eraser, layer/transform/AI conflict, local undo, offline/reconnect, all-client closure, server restart, viewer/auth/revocation/assets and malformed/oversized requests.
 - P22.3: Published/local builds, supported Chrome/Edge/Firefox/Safari and Android/iOS matrix; record actual tested versions, unsupported environments, device gaps, performance and accessibility evidence. Mocks are not actual production/inference proof.
 
+- P22.3/P23.3/P24.3: Verify the candidate document SHA and served engine digest on every production smoke scenario navigation, including reloads. Keep the start and end probes and require the smoke to fail if any scenario uses a different release.
+
 ### P23 — CI/CD and production (P0; partial)
 
 - P23.1: Reconcile #365 and all open Paint PRs; ensure build/manifest/lockfile/config/worker/vendor/browser-helper changes trigger relevant CI; use pinned mise toolchain, frozen lockfile, lint, format:check, check, test, build, paint:css when needed and paint-browser workflow.
