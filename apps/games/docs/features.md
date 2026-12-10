@@ -36,6 +36,7 @@ Spec: [Party games](../../../specs/party-games.md).
 ## Kinetic 3D camera without dragging
 
 - **Where:** enable 3D, then open More view controls (⋯).
+- **Appearance:** wood, metal, rubber, glass and foam use distinct surface finishes; crates show panel seams and bracing. All quality tiers retain these cues. The 2D fallback, part colours, labels and physics are unchanged.
 - **Behavior:** rotate left/right or tilt up/down in bounded steps using the native menu with keyboard, touch or mouse.
 - **Safety:** camera actions are local, preserve zoom and do not edit or broadcast the shared blueprint.
 - **Access:** English and Russian labels; no extra toolbar buttons or canvas shortcut requirement.

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Kinetic Studio gives 3D wood, metal, rubber, glass and foam parts distinct finishes; wooden crates show panel seams and diagonal bracing.
+
 - Kinetic Studio adds a Language picker in the Inspector with all 9 Games languages.
 
 - Kinetic Studio adds six electrical, air and magnet missions so each W04 mechanism family has a lesson and a combined challenge.
