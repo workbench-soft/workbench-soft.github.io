@@ -27,6 +27,9 @@ link creation and edit acceptance remain server-authoritative.
 - Pan can glide after release. Velocity is bounded to 2 screen
   pixels per millisecond, decays, and stops scheduling frames at rest. Reduced
   motion disables inertia, including momentum already in progress.
+- The part suggestion rail overlays the bottom of the canvas and lifts the
+  run controls and notice above it, so showing or hiding it never resizes the
+  board, moves the camera or cancels a move.
 - Resizing preserves the scene point under the viewport centre. View/tool
   changes, resizing, Escape, pointer cancellation, lost capture, focus loss and
   disconnection cancel an active move. Remote changes cancel conflicting moves

@@ -28,4 +28,28 @@ describe('equalizePartHeights', () => {
     equalizePartHeights(root);
     expect(root.style.getPropertyValue('--part-block-size')).toBe('');
   });
+
+  it('keeps the last size while the closed panel has no layout', () => {
+    const root = document.createElement('div');
+    root.style.setProperty('--part-block-size', '121.5px');
+    root.append(tile(0), tile(0));
+    equalizePartHeights(root);
+    expect(root.style.getPropertyValue('--part-block-size')).toBe('121.5px');
+  });
+
+  it('puts back the panel scroll moved while measuring', () => {
+    const panel = document.createElement('div');
+    panel.className = 'panel-body';
+    const root = document.createElement('div');
+    const part = tile(120);
+    part.firstElementChild!.getBoundingClientRect = () => {
+      panel.scrollTop = 40;
+      return { height: 120 } as DOMRect;
+    };
+    root.append(part);
+    panel.append(root);
+    panel.scrollTop = 900;
+    equalizePartHeights(root);
+    expect(panel.scrollTop).toBe(900);
+  });
 });
