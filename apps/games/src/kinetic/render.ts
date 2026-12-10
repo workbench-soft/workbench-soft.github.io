@@ -8,6 +8,7 @@ import { paintGoals, paintParts } from './overlays.ts';
 import { paintRoleZones } from './role-zone-overlay.ts';
 import { paintMarquee } from './selection-marquee.ts';
 import { paintRotationHandle } from './rotation-handle.ts';
+import { paintStretchHandles } from './part-stretch-handle.ts';
 import { paintInspection } from './inspection-overlay.ts';
 import { replayIsOpen } from './replay-presence.ts';
 import { paintOffscreen } from './offscreen-overlay.ts';
@@ -91,6 +92,7 @@ export function draw(s: EditorState, now: number) {
   s.g.restore();
   paintMarquee(s);
   paintRotationHandle(s);
+  paintStretchHandles(s);
   paintOffscreen(s);
   if (pulsing) s.dirty = true;
   if (s.running || coasting || pulsing) s.requestFrame?.();

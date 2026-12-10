@@ -1,5 +1,6 @@
 import { instanceParameterValue, type InstanceParameter } from '../shared/machine-instance-parameters.ts';
 import { validPartSettings } from '../shared/machine-part-settings.ts';
+import { mirrored } from '../shared/machine-part-shape.ts';
 import { locked } from '../shared/machine-levels.ts';
 import type { Part } from '../shared/machine.ts';
 import type { EditorState } from './state.ts';
@@ -33,7 +34,10 @@ export function applyPartSetting(
   const error = settingError(available, value);
   if (error) return error;
   if (initial === value) return UNCHANGED_SETTING;
-  const next = { ...current, [available.key]: available.kind === 'boolean' ? value === 1 : value };
+  const next =
+    available.key === 'flip'
+      ? mirrored(current)
+      : { ...current, [available.key]: available.kind === 'boolean' ? value === 1 : value };
   if (!validPartSettings(next)) return 'Review the current part settings before trying again.';
   return s.send({ t: 'edit', part: next, base: current }) ? 'Setting change sent.' : 'Setting change not sent.';
 }

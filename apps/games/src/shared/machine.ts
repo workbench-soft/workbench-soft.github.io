@@ -30,6 +30,10 @@ export type Part = {
   winchForce?: number;
   winchMinimum?: number;
   clutchTorque?: number;
+  /** G13 length along the stretch axis, in px. */
+  size?: number;
+  /** G13 mirror of the shape in its own frame. */
+  flip?: boolean;
 };
 export type Body = Part & { vx: number; vy: number; spin: number };
 export type Link = {

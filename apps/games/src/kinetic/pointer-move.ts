@@ -7,6 +7,7 @@ import { moveGroupDrag } from './group-drag.ts';
 import { moveMarquee } from './selection-marquee.ts';
 import { updatePlacement } from './placement-ui.ts';
 import { moveRotationDrag } from './rotation-drag.ts';
+import { moveStretchDrag } from './part-stretch-drag.ts';
 
 export function bindPointerMove(s: EditorState, defer = (_event: PointerEvent) => false) {
   s.board.addEventListener('pointermove', (e) => {
@@ -20,7 +21,7 @@ export function bindPointerMove(s: EditorState, defer = (_event: PointerEvent) =
       s.oy = e.clientY - s.pan.y;
     }
     const p = world(s, e);
-    if (!s.pan && !moveRotationDrag(s, p, e.shiftKey) && !moveMarquee(s, e) && !moveGroupDrag(s, p)) movePartDrag(s, p);
+    if (!s.pan && !moveStretchDrag(s, p) && !moveRotationDrag(s, p, e.shiftKey) && !moveMarquee(s, e) && !moveGroupDrag(s, p)) movePartDrag(s, p);
     s.ghost = p;
     if (s.placement) updatePlacement(s);
     const now = performance.now();
