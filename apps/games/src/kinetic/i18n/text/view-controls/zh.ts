@@ -1,0 +1,30 @@
+import type { ViewControlsText } from '../../../view-controls-copy.ts';
+
+const zh: ViewControlsText = {
+  select: '选择并移动',
+  selectTitle: '选择 (V)',
+  pan: '平移画布',
+  panTitle: '平移 (H)',
+  orbit: '切换 3D 环绕视图',
+  orbitTitle: '3D：拖动或使用视图菜单旋转',
+  orbitDirections: '旋转 3D 视图',
+  orbitLeft: '向左旋转',
+  orbitRight: '向右旋转',
+  orbitUp: '向上倾斜',
+  orbitDown: '向下倾斜',
+  zoomOut: '缩小',
+  zoomIn: '放大',
+  fit: '显示全部',
+  fitLabel: '显示全部：显示整个机械',
+  fitTitle: '显示整个机械',
+  fitMenu: '适应视图',
+  fitSelection: '适应所选内容',
+  reset: '重置视图',
+  more: '更多视图控件',
+  editing: '视图与编辑',
+  quality: '3D 图形质量',
+  current: '当前',
+  qualities: { auto: '自动（推荐）', low: '低（省电）', medium: '中（均衡）', high: '高（细节最清晰）' },
+  compass: { n: '北', e: '东', s: '南', w: '西' },
+};
+export default zh;
