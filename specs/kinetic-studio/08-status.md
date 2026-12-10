@@ -2092,3 +2092,46 @@ browser and manual acceptance of the six new parts, and production smoke.
 The jam limit of rope blocks (about 75 px stretch when cargo wedges under a
 sheave) is shared with the legacy blocks. W03 and #381 stay PARTIAL until
 that acceptance is recorded.
+
+## 2026-12-10 — W10 / PRG-S03 / PRG-S06 / PRG-S08 account sync, owner recovery and lifecycle
+
+**Status: IMPLEMENTED — browser code merged; device, native and production acceptance pending.**
+Spec entry: [10-persistent-progress](10-persistent-progress.md) "2026-12-10".
+Gap analysis on `31a1ecc3` found the twelve-participant, twelve-socket and
+two-sockets-per-participant policy already enforced at membership preflight and
+WebSocket upgrade, with anonymous and native sockets counted individually
+(`machine-peer-admission.ts`, `machine-peer-quota.test.ts`,
+`machine-member-admission-quota.test.ts`). This slice adds the missing code:
+
+- **PRG-S06 account sync** an authenticated `personal-sync` profile action keeps
+  one personal progress document per guest profile. It merges completions by
+  mission version and results by the campaign scoring rules, writes only on a
+  content change, and returns the merged copy. Devices merge it through the
+  interrupted-import journal. Synced progress stays personal and unverified and
+  never touches the verified credit ledger. Bounds: 1 MiB, 1,000 completions,
+  1,000 results; at most one sync per 30 seconds per open profile panel.
+  Profile erasure removes the document with the other profile keys.
+- **PRG-S03 owner recovery** `owner-recover` lets the guest profile linked to a
+  private workshop's owner participant restore owner access. The room checks the
+  profile session through the profile service, rotates the owner token in one
+  write and closes sockets that used the old cookie.
+- **PRG-S03 invitation cancellation** owners list unused invitations (hash-prefix
+  ID, role, expiry, no token) and cancel one without revoking the others.
+- **PRG-S08 lifecycle** `app-lifecycle.ts` maps `visibilitychange`, `pagehide`,
+  `freeze`, Capacitor `pause`/`resume` and `@capacitor/app` `appStateChange` to
+  background and foreground signals. Background pauses and checkpoints a local
+  run; foreground refreshes local projects and wakes a dropped room connection.
+- **Languages** every new string ships in en, ru, de, fr, es, zh, ja, ko and nb
+  through feature copy modules; tests reject missing or untranslated labels.
+
+Local evidence on the PR head: games lint, app and Worker typechecks, and the
+full games Vitest suite (see the PR). New tests cover two-device merge,
+idempotent no-write re-sync, forged/oversized/erased sync, owner rotation and
+refusal cases, invitation listing without tokens, lifecycle event mapping and
+accessible confirmation flows.
+
+**Unverified:** native secure credential storage (profile stays disabled in
+native builds; see remaining work), physical-device suspend/termination and
+Android/iOS resume, screen-reader and manual keyboard acceptance, and live
+production profile sync. Live room suites stay in the daily CI run because of
+the Durable Object write quota.
