@@ -1,0 +1,35 @@
+import type { ViewControlsText } from '../../../view-controls-copy.ts';
+
+const ru: ViewControlsText = {
+  select: 'Выбрать и переместить',
+  selectTitle: 'Выбор (V)',
+  pan: 'Переместить рабочее поле',
+  panTitle: 'Панорама (H)',
+  orbit: 'Переключить 3D-вид',
+  orbitTitle: '3D — поворот перетаскиванием или через меню вида',
+  orbitDirections: 'Повернуть 3D-вид',
+  orbitLeft: 'Повернуть влево',
+  orbitRight: 'Повернуть вправо',
+  orbitUp: 'Наклонить вверх',
+  orbitDown: 'Наклонить вниз',
+  zoomOut: 'Уменьшить масштаб',
+  zoomIn: 'Увеличить масштаб',
+  fit: 'Обзор',
+  fitLabel: 'Обзор — показать весь механизм',
+  fitTitle: 'Показать весь механизм',
+  fitMenu: 'Обзор всего механизма',
+  fitSelection: 'Показать выбранные детали',
+  reset: 'Сбросить вид',
+  more: 'Дополнительные настройки вида',
+  editing: 'Вид и редактирование',
+  quality: 'Качество 3D-графики',
+  current: 'Текущее',
+  qualities: {
+    auto: 'Авто (рекомендуется)',
+    low: 'Низкое (экономия заряда)',
+    medium: 'Среднее (баланс)',
+    high: 'Высокое (чёткие детали)',
+  },
+  compass: { n: 'С', e: 'В', s: 'Ю', w: 'З' },
+};
+export default ru;

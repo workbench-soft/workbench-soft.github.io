@@ -10,20 +10,17 @@ type Props = {
   onCompass?: (value: Compass | undefined) => void;
 };
 
-const english = { n: 'N', e: 'E', s: 'S', w: 'W' };
-const russian = { n: 'С', e: 'В', s: 'Ю', w: 'З' };
-
 export function OrbitControl({ active, copy, onToggle, onCompass }: Props) {
   const dial = useRef<HTMLSpanElement>(null);
   const globe = useRef<HTMLSpanElement>(null);
   useLayoutEffect(() => {
     if (!dial.current || !globe.current) return;
-    const widget = createCompass(dial.current.ownerDocument, copy.lang === 'ru' ? russian : english);
+    const widget = createCompass(dial.current.ownerDocument, copy.compass);
     dial.current.replaceChildren(widget.dial);
     globe.current.replaceChildren(widget.globe);
     onCompass?.(widget);
     return () => onCompass?.(undefined);
-  }, [copy.lang, onCompass]);
+  }, [copy.compass, onCompass]);
 
   return (
     <button id="orbit" lang={copy.lang} aria-pressed={active} title={copy.orbitTitle} onClick={onToggle}>

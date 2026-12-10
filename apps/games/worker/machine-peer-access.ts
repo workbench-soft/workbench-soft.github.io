@@ -17,6 +17,7 @@ export type Peer = {
   frameWindow?: FrameWindow;
   publishedRun?: PublishedRoomCursor;
   invalid?: InvalidBucket;
+  seat?: number;
 };
 
 const closedPeers = new WeakSet<WebSocket>();

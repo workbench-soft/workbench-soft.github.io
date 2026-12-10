@@ -12,6 +12,7 @@ import { paintInspection } from './inspection-overlay.ts';
 import { replayIsOpen } from './replay-presence.ts';
 import { paintOffscreen } from './offscreen-overlay.ts';
 import { notePulses, paintPulses } from './motion-pulse.ts';
+import { presenceFrame } from './presence-sync.ts';
 
 export function draw(s: EditorState, now: number) {
   s.frameRequest = null;
@@ -28,6 +29,7 @@ export function draw(s: EditorState, now: number) {
       s.dirty = true;
     }
   }
+  if (presenceFrame(s)) s.dirty = true;
   if (!s.dirty && !s.running) return;
   s.dirty = false;
   updateOrbitIndicator(s);

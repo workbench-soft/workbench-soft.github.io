@@ -55,6 +55,14 @@
   command in `roomCommand`. A denial answers with the existing reject message
   and reason `invalid`, plus `detail: 'forbidden'`, so older
   clients still settle the command.
+- `src/shared/machine-presence.ts`: the `presence` message. A client sends up
+  to 16 selected part ids and an optional dragged id; the room relays it with
+  a seat number, a two-letter code, a colour index and `expiresAt`.
+- `worker/machine-peer-presence.ts`: 150 ms floor per socket, viewers lose the
+  drag claim, claims live in memory and reach late joiners until expiry.
+- `src/kinetic/presence-*.ts`: send on change and every 4 s, keep remote
+  claims per editor state, outline claimed parts with a shaped badge, and name
+  the holder in a notice.
 - Snapshot `state` carries `policy`. Clients keep it in a WeakMap and gate the
   transport, reset and mission controls.
 
@@ -83,3 +91,12 @@
   them in its dispatcher before `roomCommand`. This gate dropped its round
   check; `RoomPolicy.mode` and `roundId` keep their free defaults and no
   authorization reads them.
+
+### 2026-12-10 Presence and soft edit leases (W09 N04, N05)
+
+- **Why** step 2 of the plan above: players could not see who held a part.
+- **Changes** the `presence` protocol, worker relay with rate limit and
+  bounds, client sync, overlay and the "Player N is editing this part" notice
+  in 9 languages. Claims stay in memory, out of the 2 KB socket attachment.
+- **Docs** `apps/games/docs/kinetic-collaboration.md`,
+  `apps/games/docs/features.md`.

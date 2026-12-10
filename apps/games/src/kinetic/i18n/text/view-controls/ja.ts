@@ -1,0 +1,30 @@
+import type { ViewControlsText } from '../../../view-controls-copy.ts';
+
+const ja: ViewControlsText = {
+  select: '選択して移動',
+  selectTitle: '選択 (V)',
+  pan: 'キャンバスを移動',
+  panTitle: 'パン (H)',
+  orbit: '3D 表示を切り替え',
+  orbitTitle: '3D：ドラッグするか表示メニューで回転',
+  orbitDirections: '3D 表示を回転',
+  orbitLeft: '左に回転',
+  orbitRight: '右に回転',
+  orbitUp: '上に傾ける',
+  orbitDown: '下に傾ける',
+  zoomOut: '縮小',
+  zoomIn: '拡大',
+  fit: '全体表示',
+  fitLabel: '全体表示：機械全体を表示',
+  fitTitle: '機械全体を表示',
+  fitMenu: '表示を合わせる',
+  fitSelection: '選択範囲に合わせる',
+  reset: '表示をリセット',
+  more: 'その他の表示設定',
+  editing: '表示と編集',
+  quality: '3D グラフィック品質',
+  current: '現在',
+  qualities: { auto: '自動（推奨）', low: '低（省電力）', medium: '中（バランス）', high: '高（最も鮮明）' },
+  compass: { n: '北', e: '東', s: '南', w: '西' },
+};
+export default ja;

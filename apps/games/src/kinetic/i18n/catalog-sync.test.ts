@@ -27,30 +27,17 @@ const NOT_TEXT = new Set(['../clipboard-copy.ts', '../group-copy-selection.ts'])
  * each one moves to `defineCopy` with all 9 languages.
  */
 const LEGACY = new Set<string>([
-  '../basic-parts-copy.ts',
-  '../empty-board-copy.ts',
-  '../inspector-copy.ts',
-  '../library-entry-copy.ts',
-  '../library-options-copy.ts',
-  '../offline-workshop-copy.ts',
-  '../placement-mode-copy.ts',
-  '../precise-copy.ts',
-  '../quick-connection-copy.ts',
   '../replay-launcher-copy.ts',
   '../replay-playback-copy.ts',
   '../replay-storage-copy.ts',
   '../replay-studio-copy.ts',
-  '../saved-groups-copy.ts',
-  '../starter-build-copy.ts',
   '../starter-copy-asia.ts',
   '../starter-copy-europe.ts',
   '../starter-copy.ts',
-  '../starter-hint-copy.ts',
   '../tutorial-copy-en.ts',
   '../tutorial-copy-ru.ts',
   '../tutorial-copy.ts',
   '../tutorial-guidance-copy.ts',
-  '../view-controls-copy.ts',
 ]);
 
 const textModules = Object.keys(sources).filter((path) => !NOT_TEXT.has(path));
