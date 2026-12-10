@@ -45,18 +45,18 @@ materials and a constructed wooden crate rather than a plain cube. Preserve
 catalogue colours, the existing warm key/cool rim lighting, dark readable
 background, geometry bounds, hit testing, physical state and the 2D fallback.
 
-| Reference part | Visual direction |
-| --- | --- |
-| Brass ball | Warm polished metal, broad readable highlight |
-| Steel bearing | Cool polished metal, sharper highlight |
-| Wooden crate | Matte wood, panel seams and diagonal bracing |
-| Timber track | Matte warm wood, clear contact edge |
-| Rubber ball | Soft satin finish, broad highlight |
-| Rubber post | Satin rubber, recognizable cylindrical silhouette |
-| Glass marble | Smooth opaque glass approximation, crisp highlight |
-| Ice slide | Smooth cool finish, visible solid contact surface |
-| Cork ball | Diffuse, low-metalness finish |
-| Foam block | Matte diffuse finish, clear box silhouette |
+| Reference part | Visual direction                                   |
+| -------------- | -------------------------------------------------- |
+| Brass ball     | Warm polished metal, broad readable highlight      |
+| Steel bearing  | Cool polished metal, sharper highlight             |
+| Wooden crate   | Matte wood, panel seams and diagonal bracing       |
+| Timber track   | Matte warm wood, clear contact edge                |
+| Rubber ball    | Soft satin finish, broad highlight                 |
+| Rubber post    | Satin rubber, recognizable cylindrical silhouette  |
+| Glass marble   | Smooth opaque glass approximation, crisp highlight |
+| Ice slide      | Smooth cool finish, visible solid contact surface  |
+| Cork ball      | Diffuse, low-metalness finish                      |
+| Foam block     | Matte diffuse finish, clear box silhouette         |
 
 Use explicit catalogue-kind material profiles rather than inferring from colour
 or changing physics. Keep the existing finish for unclassified parts. Glass
