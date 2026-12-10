@@ -57,8 +57,11 @@ export async function depthSmoke(a: Page, b: Page) {
   await b.locator('#delete').tap();
   await a.waitForFunction((gone) => !document.querySelector(`#part-picker option[value="${gone}"]`), tried);
   const id = await placeRamp(a, ramp.kind, false);
-  // The select tool leaves placement, so the turn keys reach the placed ramp.
-  await a.locator('#select').click();
+  // Leave placement, so the turn keys reach the placed ramp and not the library choice.
+  await openPanel(a, 'inspector');
+  const cancel = a.locator('#placement-cancel');
+  if (await cancel.isVisible()) await cancel.click();
+  await cancel.waitFor({ state: 'hidden' });
   await selectPart(a, id);
   const typed: [string, number][] = [
     ['y', y],
