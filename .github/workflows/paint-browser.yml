@@ -63,12 +63,16 @@ jobs:
           npm install --prefix "$RUNNER_TEMP/paint-browser" --no-audit --no-fund playwright@1.51.1 axe-core@4.10.3
           "$RUNNER_TEMP/paint-browser/node_modules/.bin/playwright" install chromium
       - name: Browser pixel and accessibility regression tests
+        id: standalone
+        continue-on-error: true
         env:
           PAINT_BROWSER_TOOLS: ${{ runner.temp }}/paint-browser
         run: node scripts/paint-browser-check.mjs
       - name: Build the published React-enhanced editor
         run: mise x -- pnpm build
       - name: Test the published editor and React command controls
+        id: published
+        continue-on-error: true
         env:
           PAINT_BROWSER_TOOLS: ${{ runner.temp }}/paint-browser
           PAINT_BROWSER_DIST: '1'
@@ -76,12 +80,24 @@ jobs:
       - name: Build Paint without the rest of the website
         run: mise x -- pnpm paint:build
       - name: Test the shared local React editor without external network
+        id: offline
+        continue-on-error: true
         env:
           PAINT_BROWSER_TOOLS: ${{ runner.temp }}/paint-browser
           PAINT_BROWSER_DIST: '1'
           PAINT_BROWSER_ROOT: dist-paint
           PAINT_BROWSER_OFFLINE: '1'
         run: node scripts/paint-browser-check.mjs
+      # Collect independent browser evidence, but keep every mode mandatory.
+      - name: Require every browser mode to pass
+        if: ${{ !cancelled() }}
+        env:
+          STANDALONE: ${{ steps.standalone.outcome }}
+          PUBLISHED: ${{ steps.published.outcome }}
+          OFFLINE: ${{ steps.offline.outcome }}
+        run: |
+          printf 'Browser outcomes: standalone=%s published=%s offline=%s\n' "$STANDALONE" "$PUBLISHED" "$OFFLINE"
+          test "$STANDALONE" = success && test "$PUBLISHED" = success && test "$OFFLINE" = success
   firefox-recovery:
     if: (github.event_name != 'pull_request' || vars.CHECKS_ON_BRANCHES == 'true')
     uses: ./.github/workflows/paint-firefox-recovery.yml

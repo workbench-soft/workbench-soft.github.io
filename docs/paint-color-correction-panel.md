@@ -114,3 +114,9 @@ exact preview and committed canvas pixels, exact Undo/Redo and matching saved
 editable recipes. See `scripts/paint-browser-correction-auto-locked.mjs`.
 The independent paths must match; this is a test contract, not a claim of a
 completed hosted run.
+
+The shared Paint browser workflow collects each mode's test outcome separately,
+so a standalone assertion failure cannot hide compiled React or offline test
+results. Its final required step checks that all three original modes passed;
+a failed, skipped or missing mode cannot be reported as a successful job.
+Dependency and build failures remain fatal. Cancellation remains cancellation.
