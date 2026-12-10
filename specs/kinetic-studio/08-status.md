@@ -2128,7 +2128,14 @@ and that same ball reaches the receiver after contacting the conveyor.
 In −317, the glass marble passes through the sizing gate and settles in
 a padded basket while the bowling ball stays in the gate's jaws. Both
 use the existing parts and count as authored examples. Reference tests
-reject wiring round the relay or omitting the gate.
+reject wiring around the relay or omitting the gate. [#1626](https://github.com/workbench-soft/workbench-soft.github.io/pull/1626)
+merged these missions at `f84103fa`. All eight lessons passed together on
+the local Worker and two Chromium clients, with keyboard placement,
+touch Run, victory after reloading, and Reset. The complete local Games
+suite passed 4,726 tests with one skip. The [main benchmark](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48511692889/attempts/2)
+passed on retry. The first Games run was cancelled before deployment.
+The [physical-device guide](../../apps/games/docs/kinetic-w03-device-acceptance.md)
+has the reference layouts and the remaining manual checks.
 
 Keep [W03 / #381](https://github.com/workbench-soft/workbench-soft.github.io/issues/381)
 open for the remaining acceptance.
