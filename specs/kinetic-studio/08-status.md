@@ -2084,14 +2084,35 @@ session closed the three cable gaps of [the catalogue audit](catalogue-audit.md)
   the 100-line guard ([#1552](https://github.com/workbench-soft/workbench-soft.github.io/pull/1552))
   and the Worker typecheck that #1548 broke ([#1558](https://github.com/workbench-soft/workbench-soft.github.io/pull/1558)).
 
-Local evidence: the new joint, catapult, chain and i18n tests, the rope,
-hoist, history, authored and public-mission suites, oxlint, oxfmt and tsc.
-Main checks and the Games deploy for `c4044ebf` are recorded in this
-entry's PR. Still **unverified**: physical devices, screen readers,
-browser and manual acceptance of the six new parts, and production smoke.
-The jam limit of rope blocks (about 75 px stretch when cargo wedges under a
-sheave) is shared with the legacy blocks. W03 and #381 stay PARTIAL until
-that acceptance is recorded.
+At source `1f30d834`, the audit found 229 kinds, 98 behaviour families
+and zero category shortfalls. Games and Edge checks and the Games build
+passed in [run 48506859879](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48506859879).
+The [deployment job](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48506859879/job/149016720500)
+passed its production HTTP check. An independent uncached request to
+`/games/kinetic/release.json` returned that exact commit.
+
+The local Worker and two Chromium clients completed all six teaching
+missions. These are the exact authored IDs.
+
+| Family            | Mission IDs | Saved connections per mission |
+| ----------------- | ----------- | ----------------------------- |
+| Slack pulley      | −304, −305  | Two ropes                     |
+| Catapult          | −306, −307  | One wire                      |
+| Articulated chain | −314, −315  | Four links                    |
+
+The desktop client placed and linked parts by keyboard. The test captured
+2D and accelerated 3D views. The mobile viewport used touch to run the
+machine, reloaded into victory, and retained the connections after Reset.
+A mobile WCAG axe scan reported zero violations. The targeted suites
+passed 341 tests, including the catalogue audit, all authored references,
+the GPU geometry gate and the three cable families.
+
+The same browser test now runs on main and in the quota-guarded W03
+production suite. Exact-release acceptance for these six missions remains
+open until that suite passes. Physical-device play and screen-reader
+checks are also open. The rope block jam limit still allows about 75 px
+of stretch when cargo wedges under a sheave. Keep [W03 / #381](https://github.com/workbench-soft/workbench-soft.github.io/issues/381)
+open for the remaining acceptance.
 
 ## 2026-12-10 W08/V01–V02: models, LOD, materials and motion
 
