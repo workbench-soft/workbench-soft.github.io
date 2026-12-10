@@ -20,6 +20,8 @@ const keys = [
   'clutchTorque',
   'size',
   'flip',
+  'launchSpeed',
+  'launchAngle',
 ] as const;
 // Shape keys are form, not mechanics, so missions accept them.
 const mechanical = keys.slice(2, keys.indexOf('size'));

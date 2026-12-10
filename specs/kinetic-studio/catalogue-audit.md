@@ -302,7 +302,7 @@ starting or solution part.
 
 ## W18 G05 nails, planks and loose wheels
 
-G05 adds 3 kinds in `NAIL_PARTS`, listed in `DEVICE_PARTS` after the G04
-props: `nail`, `plank` and `looseWheel`. They sit in the family
-`nail-pivot`. Authored missions −348 to −350 use each of them as a starting
+G05 adds 3 kinds in `NAIL_PARTS`, listed in `DEVICE_PARTS` after the G02
+launchers: `nail`, `plank` and `looseWheel`. They sit in the family
+`nail-pivot`. Authored missions −354 to −356 use each of them as a starting
 or solution part. `seesaw` and `plank` take a rope at their nearer end.

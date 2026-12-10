@@ -1,4 +1,5 @@
 import { PARTS, type Part } from '../shared/machine.ts';
+import { paintLauncherDetail } from './launcher-detail.ts';
 
 const line = (g: CanvasRenderingContext2D, points: number[]) => {
   g.beginPath();
@@ -12,6 +13,7 @@ const line = (g: CanvasRenderingContext2D, points: number[]) => {
 /** Cartoon markings for G01 parts in the 2D view: wicks, bands, hoops, fins, bricks and planks. */
 export function paintFireDetail(g: CanvasRenderingContext2D, p: Part) {
   const spec = PARTS[p.kind];
+  if (spec.launcher || spec.strike) return paintLauncherDetail(g, p);
   if (!spec.fire && !spec.breakable && p.kind !== 'detonator') return;
   const { w, h } = spec;
   g.save();

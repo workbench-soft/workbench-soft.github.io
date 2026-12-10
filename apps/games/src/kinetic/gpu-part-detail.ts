@@ -22,7 +22,8 @@ export function detailGeometry(kind: Kind): BufferGeometry | undefined {
   if (spec.toy) return toyGeometry(spec.toy);
   if (spec.runner) return runnerGeometry(spec.runner, spec.w);
   if (spec.prop) return propGeometry(spec.prop, spec);
-  if (spec.fire || spec.breakable || kind === 'detonator') return fireGeometry(kind, spec);
+  if (spec.fire || spec.breakable || spec.launcher || spec.strike || kind === 'detonator')
+    return fireGeometry(kind, spec);
   if (spec.appliance) return applianceGeometry(spec.appliance, spec.w, spec.h);
   if (spec.pneumatic) return pneumaticGeometry(spec.pneumatic);
   if (spec.buoyancy) return balloonGeometry(spec.w / 2);

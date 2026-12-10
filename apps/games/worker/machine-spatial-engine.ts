@@ -15,7 +15,7 @@ type Run = { stop(): void; publish(hooks: RunHooks): void };
 export function whenSpaceReady(design: Blueprint, run: Run, hooks: RunHooks, start: () => void) {
   if (spaceOf(design) !== 'spatial' || rapierLoaded()) return start();
   prepareSpace(design).then(start, (error: unknown) => {
-    console.error('Spatial physics failed to load', error);
+    console.error(error);
     run.stop();
     run.publish(hooks);
   });
