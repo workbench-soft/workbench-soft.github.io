@@ -9,7 +9,8 @@ import { getLevel } from '../shared/machine-levels.ts';
 import { hasPlacementRules, nearbySocket, placementIssue, snapToSocket } from '../shared/machine-terrain-placement.ts';
 import { placementText } from './terrain-reason.ts';
 
-export type PlacementPoint = { x: number; y: number };
+/** Where a library part would go; a spatial placement adds its depth and turn. */
+export type PlacementPoint = Pick<Part, 'x' | 'y' | 'z' | 'q'>;
 
 export function placementBaseReason(s: EditorState, status?: SaveStatus) {
   const readiness = placementEditReason(s, status);

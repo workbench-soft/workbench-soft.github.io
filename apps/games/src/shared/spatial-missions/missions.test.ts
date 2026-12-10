@@ -35,7 +35,7 @@ describe('S3D07 chapter 12, Into the Depth', () => {
     const ramps = mission.solution;
     const without = ramps.map((part) => ramps.filter((item) => item !== part));
     const onCup = ramps.map((part) =>
-      ramps.map((item) => (item === part ? { ...part, x: goal.x, y: goal.y - 30 } : item)),
+      ramps.map((item) => (item === part ? { ...part, x: goal.x, y: goal.y - 30, z: goal.z } : item)),
     );
     const nudged = ramps.flatMap((part) =>
       (['x', 'y', 'z'] as const).flatMap((key) =>

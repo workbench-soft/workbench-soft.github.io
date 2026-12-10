@@ -34,7 +34,7 @@ export function explainRefusal(s: EditorState, found: Refusal) {
 
 /** Places the chosen library part at a spatial pose; refused spots explain themselves. */
 export function placeSpatial(s: EditorState, center: Vec3, q: Quat): boolean {
-  const preview = placementPreview(s, { x: center[0], y: center[1] }, readSaveStatus(s));
+  const preview = placementPreview(s, { x: center[0], y: center[1], z: center[2], q: partQuat(q) }, readSaveStatus(s));
   if (!preview.valid || !preview.part) {
     updateFeedback('notice', preview.reason);
     return false;
