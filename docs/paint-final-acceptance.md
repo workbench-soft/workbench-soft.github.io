@@ -14,14 +14,17 @@ It uses disposable synthetic projects, not private images, sharing or AI request
 - A PR checks the locally built candidate in the same three engines. A daily or manual run checks
   the latest successful Pages deployment on main by default. A manual run can supply a Pages
   deployment run ID to verify a specific release. For W13, provide the successful Pages run ID
-  in `deployment_run_id` and the separately recorded deployed service SHA in `service_sha`.
+  in `deployment_run_id` and the successful Paint service run ID in `service_deployment_run_id`.
+  The resolver requires the service run on main to have successfully deployed and verified
+  the Worker. It records the run link and pins its source SHA. If `service_sha` is also
+  supplied, it must match the run source. A SHA-only run still checks live identity.
 - Live runs require an actual successful deploy step. The current smoke checks the served React
   document's `paint-release` marker against the deployed source SHA and compares the loaded engine
   bytes with the generated engine checked out at that SHA. Both checks run before and after the
   editing scenarios, on each scenario’s initial navigation, and on its recovery reloads. This
   catches a release change during a scenario even if the final editor probe sees the original
   release again. The job summary links the deployment run and source SHA.
-- With `service_sha`, each browser job checks the live Paint room-service health contract and
+- With a pinned service SHA, each browser job checks the live Paint room-service health contract and
   exact SHA before and after the editor checks. A changed revision or unavailable endpoint fails
   the job. The result records `serviceRelease`; a null value means only the editor was checked.
   This is identity evidence for the release pair. Authenticated two-device editing and recovery
@@ -38,6 +41,18 @@ Resolve failures and repeat the affected checks rather than widening tolerances 
 ## Integrated acceptance checkpoint
 
 **Decision: sign-off blocked.** This review follows [W13](https://github.com/workbench-soft/workbench-soft.github.io/issues/1484). Evidence from an earlier release, a local build or a fixture retains its original scope. Both P0 and P1 requirements must pass against a single recorded site and service pair before acceptance.
+
+### Deployment provenance for separate site and service revisions
+
+The [Pages deployment](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48526997966/job/149085475612)
+published `b7617e81ae63447bccc6cebad05b72d5e0f96f8b`. The [service deployment](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48525410286/job/149079593971)
+published `77172ff03136bc55bec0e29308eceb0b630f6e9d`. Both resolvers accepted these exact workflow
+runs, and direct requests confirmed the live editor and service identities. The service resolver
+rejected the successful Pages run as a service deployment.
+
+The [published editor browser matrix](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48519523875/attempts/2)
+passed on the site revision above. This checkpoint pairs that editor evidence with a read-only
+service identity check. Production collaboration and two-device recovery remain open.
 
 ### Published release pair verified by integrated smoke
 
