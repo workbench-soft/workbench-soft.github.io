@@ -18,7 +18,9 @@ export function allowSelectionAction(s: EditorState, action: SelectionAction, ex
       ? model.copyNote
       : action === 'duplicate'
         ? model.duplicateReason
-        : model.editReason || model.copyNote;
+        : action === 'delete'
+          ? model.deleteReason
+          : model.editReason;
   selectionFeedback(s, reason);
   return false;
 }

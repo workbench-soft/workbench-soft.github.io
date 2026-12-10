@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import type { Browser } from 'playwright';
+import { deleteSmoke } from './kinetic-delete-smoke.ts';
 import { expectGroup, groupPoint, resetGroupView, selectGroup } from './kinetic-group-support.ts';
 import { localGroupSnapshot, placeLocalGear } from './kinetic-local-group-support.ts';
 import { localReady, localSaved, newLocalProject } from './kinetic-local-project-support.ts';
@@ -86,6 +87,7 @@ export async function savedGroupsSmoke(browser: Browser, origin: string) {
     console.log(
       'Saved groups: right-click group, camera drag, reload, batch transform, member edit and keyboard ungroup',
     );
+    await deleteSmoke(page, motor, gear);
   } finally {
     await context.close();
   }
