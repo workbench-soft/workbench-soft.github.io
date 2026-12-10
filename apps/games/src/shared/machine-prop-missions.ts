@@ -58,27 +58,28 @@ const ballLesson: Authored = mission(
   [part('solution-rush', 'rushPipe', 250, 200)],
 );
 
-// Combined: the switch drops the iron ball through the trapdoor; the cage breaks and frees the beach ball.
-const door: Goal = { id: 'solution-bucket', kind: 'fill', via: 'beachBall', x: 500, y: 430 };
+// Combined: a switch drops the iron ball through the trapdoor; the cage breaks and frees the beach ball.
+const bucket: Goal = { id: 'challenge-bucket', kind: 'fill', via: 'beachBall', x: 500, y: 421 };
 const combined: Authored = {
   ...mission(
     en.combined.title,
     en.combined.description,
     en.combined.hint,
     [
-      { ...part('challenge-switch', 'manualSwitch', 250, 120), switchOn: true },
       part('challenge-iron', 'ironBall', 480, 100),
       part('challenge-door', 'trapdoor', 480, 128),
       part('challenge-cage', 'birdCage', 500, 280),
       part('challenge-bird', 'beachBall', 500, 280),
       part('challenge-pellet', 'pellet', 520, 300),
+      part('challenge-bucket', 'ropeBucket', 500, 421),
       floor(500),
     ],
-    [door],
-    { ropeBucket: 1 },
-    [part('solution-bucket', 'ropeBucket', 500, 428)],
+    [bucket],
+    { manualSwitch: 1 },
+    [{ ...part('solution-switch', 'manualSwitch', 250, 120), switchOn: true }],
   ),
-  solutionWires: [['challenge-switch', 'challenge-door']],
+  solutionWires: [['solution-switch', 'challenge-door']],
 };
+combined.level.wires = 1;
 
 export const PROP_MISSIONS = [pipeLesson, vaseLesson, ballLesson, combined];

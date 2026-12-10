@@ -34,7 +34,7 @@ export async function campaignHintsSmoke(a: Page, b: Page, requests: string[]) {
   const precision = a.locator('#inspector-precision');
   if (!(await precision.evaluate((element) => (element as HTMLDetailsElement).open)))
     await precision.locator(':scope > summary').click();
-  const precise = a.locator('.precise-panel');
+  const precise = a.locator('#precise-panel > details');
   await precise.waitFor({ state: 'visible' });
   if (!(await precise.evaluate((element) => (element as HTMLDetailsElement).open)))
     await precise.locator('summary').click();

@@ -34,7 +34,11 @@ export async function libraryStateSmoke(page: Page) {
   await page.locator('#part-purpose-ball').waitFor({ state: 'visible' });
   await search.fill('');
   await page.getByRole('button', { name: 'Expand all', exact: true }).click();
-  const last = page.getByRole('button', { name: 'Favorite Switched motor pulley', exact: true });
+  // The bottom row of the expanded library, whichever part the catalogue ends with.
+  const last = page
+    .locator('#library-panel')
+    .getByRole('button', { name: /^Favorite / })
+    .last();
   await last.focus();
   await last.scrollIntoViewIfNeeded();
   const body = page.locator('#library-panel .panel-body');

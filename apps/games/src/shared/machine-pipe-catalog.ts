@@ -23,8 +23,8 @@ export const PIPE_PARTS = {
   pipeTee: walled('pipeTee', '#9fb3c4', teePipe(200, 50), pipe()),
   rushPipe: { ...walled('rushPipe', '#7fc6d9', straightPipe(200), pipe(30)), stretch: 'w' },
   ropeBucket: {
-    ...payload(en.ropeBucket, 76, 64, '#b58a5c', false, 0.6, 0.05),
-    fixtures: cup(76, 64, 6),
+    ...payload(en.ropeBucket, 84, 80, '#b58a5c', false, 0.6, 0.05),
+    fixtures: cup(84, 80, 6),
     prop: container,
     detail: en.detail.ropeBucket,
   },

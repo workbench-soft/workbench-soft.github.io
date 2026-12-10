@@ -13,6 +13,7 @@ import { balloonGeometry } from './gpu-balloon-detail.ts';
 import { pneumaticGeometry } from './gpu-pneumatic-detail.ts';
 import { isStatefulSignal } from '../shared/machine-stateful-kinds.ts';
 import { PARTS, type Kind } from '../shared/machine.ts';
+import { fireGeometry } from './gpu-fire-detail.ts';
 
 export function detailGeometry(kind: Kind): BufferGeometry | undefined {
   const spec = PARTS[kind];
@@ -20,6 +21,7 @@ export function detailGeometry(kind: Kind): BufferGeometry | undefined {
   if (spec.toy) return toyGeometry(spec.toy);
   if (spec.runner) return runnerGeometry(spec.runner, spec.w);
   if (spec.prop) return propGeometry(spec.prop, spec);
+  if (spec.fire || spec.breakable || kind === 'detonator') return fireGeometry(kind, spec);
   if (spec.pneumatic) return pneumaticGeometry(spec.pneumatic);
   if (spec.buoyancy) return balloonGeometry(spec.w / 2);
   if (kind === 'hamster' || kind === 'switchedHamster') return undefined;

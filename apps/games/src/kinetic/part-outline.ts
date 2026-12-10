@@ -1,4 +1,5 @@
 import type { PartSpec } from '../shared/machine-materials.ts';
+import { paintProp } from './prop-detail.ts';
 
 export function partOutline(graphics: CanvasRenderingContext2D, spec: PartSpec) {
   graphics.beginPath();
@@ -17,7 +18,8 @@ export function partOutline(graphics: CanvasRenderingContext2D, spec: PartSpec) 
   }
 }
 
-export function partSurfaceMarks(graphics: CanvasRenderingContext2D, spec: PartSpec) {
+export function partSurfaceMarks(graphics: CanvasRenderingContext2D, spec: PartSpec, flip = false) {
+  if (spec.prop) paintProp(graphics, spec.prop, spec, flip);
   if (spec.compliant) {
     graphics.fillStyle = '#305c54';
     graphics.fillRect(-spec.w * 0.37, -2, spec.w * 0.74, 4);

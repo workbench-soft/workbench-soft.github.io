@@ -89,14 +89,10 @@ describe('G04 pipes, containers and props', () => {
   });
 
   it('opens the trapdoor on a HIGH signal', () => {
-    const parts = [
-      at('door', 'trapdoor', 400, 300),
-      at('ball', 'ball', 420, 270),
-      at('switch', 'manualSwitch', 200, 300),
-    ];
+    const parts = [at('door', 'trapdoor', 400, 300), at('ball', 'ball', 420, 270), at('sw', 'manualSwitch', 200, 300)];
     expect(find(run(parts, 90), 'ball').y).toBeLessThan(300);
-    const wire: Link = { id: 'w', from: 'switch', to: 'door', length: 200, type: 'wire' };
-    const on = parts.map((part) => (part.id === 'switch' ? { ...part, switchOn: true } : part));
+    const wire: Link = { id: 'w', from: 'sw', to: 'door', length: 200, type: 'wire' };
+    const on = parts.map((part) => (part.id === 'sw' ? { ...part, switchOn: true } : part));
     expect(find(run(on, 90, [wire]), 'ball').y).toBeGreaterThan(360);
   });
 });

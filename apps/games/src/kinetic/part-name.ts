@@ -11,6 +11,8 @@ import { PIPE_PARTS } from '../shared/machine-pipe-catalog.ts';
 import { PROP_PARTS } from '../shared/machine-prop-catalog.ts';
 
 const PROP_KINDS = [...Object.keys(PIPE_PARTS), ...Object.keys(PROP_PARTS)];
+import { fireCopy, fireDetails } from './fire-copy.ts';
+import { FIRE_PARTS } from '../shared/machine-fire-catalog.ts';
 
 type NameCopy = (locale?: string) => Partial<Record<Kind, string>>;
 
@@ -24,14 +26,18 @@ const LOCALIZED: Partial<Record<Kind, NameCopy>> = {
   chainBead: chainCopy,
   heavyChainLink: chainCopy,
   ...Object.fromEntries(Object.keys(RUNNER_PARTS).map((kind) => [kind, runnerCopy])),
+  ...Object.fromEntries(Object.keys(FIRE_PARTS).map((kind) => [kind, fireCopy])),
   ...Object.fromEntries(PROP_KINDS.map((kind) => [kind, propCopy])),
 };
 
 // Library text of kinds whose description lives in a 9-language catalogue.
-const DETAILS: Partial<Record<Kind, NameCopy>> = Object.fromEntries([
-  ...Object.keys(RUNNER_PARTS).map((kind) => [kind, (locale?: string) => runnerCopy(locale).detail]),
-  ...PROP_KINDS.map((kind) => [kind, (locale?: string) => propCopy(locale).detail]),
-]);
+const DETAILS: Partial<Record<Kind, NameCopy>> = {
+  ...Object.fromEntries(
+    Object.keys(RUNNER_PARTS).map((kind) => [kind, (locale?: string) => runnerCopy(locale).detail]),
+  ),
+  ...Object.fromEntries(Object.keys(FIRE_PARTS).map((kind) => [kind, (locale?: string) => fireDetails(PARTS, locale)])),
+  ...Object.fromEntries(PROP_KINDS.map((kind) => [kind, (locale?: string) => propCopy(locale).detail])),
+};
 
 export function partDetail(kind: Kind, locale?: string): string | undefined {
   return DETAILS[kind]?.(locale)[kind];

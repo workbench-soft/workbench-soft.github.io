@@ -25,13 +25,10 @@ export function createRun(design: Blueprint): Body[] {
 
 // A spatial design needs `prepareSpace` awaited first; planar runs never load Rapier.
 export function advanceRun(live: Body[], design: Blueprint, level: number): boolean {
-  if (spaceOf(design) === 'spatial') {
-    stepSpatial(live);
-  } else {
-    bindLevelTerrain(live, getLevel(level));
-    bindWorldConditions(live, getLevel(level));
-    step(live, design.links);
-  }
+  bindLevelTerrain(live, getLevel(level));
+  bindWorldConditions(live, getLevel(level));
+  if (spaceOf(design) === 'spatial') stepSpatial(live, design.links);
+  else step(live, design.links);
   return reached(level, live, (id, kind) => contacted(live, id, kind));
 }
 

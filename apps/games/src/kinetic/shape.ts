@@ -4,11 +4,11 @@ import { shapedSpec } from '../shared/machine-part-shape.ts';
 import { partOutline, partSurfaceMarks } from './part-outline.ts';
 import { paintToy } from './toy-detail.ts';
 import { paintRunner } from './runner-detail.ts';
-import { paintProp } from './prop-detail.ts';
 import { projection, unproject } from './camera.ts';
 import { mechanismDetail } from './mechanism-detail.ts';
 import { sphereGlint, surfaceFill } from './surface-paint.ts';
 import { isSelected } from './selection-state.ts';
+import { paintFireDetail } from './fire-detail.ts';
 
 export function shape(s: PartRenderContext, p: Part, alpha = 1) {
   const d = shapedSpec(p);
@@ -37,10 +37,9 @@ export function shape(s: PartRenderContext, p: Part, alpha = 1) {
   partOutline(s.g, d);
   s.g.fill();
   s.g.stroke();
-  partSurfaceMarks(s.g, d);
+  partSurfaceMarks(s.g, d, p.flip);
   if (d.toy) paintToy(s.g, d.toy);
   if (d.runner) paintRunner(s.g, d.runner, d.w, p.a);
-  if (d.prop) paintProp(s.g, d.prop, d, p.flip);
   const glint = sphereGlint(p);
   if (glint) {
     s.g.fillStyle = glint.color;
@@ -89,6 +88,7 @@ export function shape(s: PartRenderContext, p: Part, alpha = 1) {
     s.g.fillRect(8, -2, d.w * 0.26, 4);
   }
   mechanismDetail(s.g, p, p.id === s.selected);
+  paintFireDetail(s.g, p);
   if (p.id && (isSelected(s, p.id) || p.id === s.firstLink)) {
     s.g.strokeStyle = '#a9f3ba';
     s.g.lineWidth = 1.5 / s.scale;

@@ -1,89 +1,71 @@
-import type { EventQueue, RigidBody, RigidBodyDesc, World } from '@dimforge/rapier3d-deterministic-compat';
-import { bodyType } from '../machine-body-contract.ts';
-import { PPM } from '../machine-physics-bodies.ts';
-import { quatFromAngle } from '../machine-space.ts';
-import { PARTS, STEP, type Body } from '../machine.ts';
-import { rapier, type RapierApi } from './rapier-load.ts';
-import { spatialColliders } from './spatial-shape.ts';
-import { recordSpatialContacts } from './spatial-contacts.ts';
+import type { EventQueue, RigidBody, World } from '@dimforge/rapier3d-deterministic-compat';
 import { startContactHistory } from '../machine-contacts.ts';
+import { shapedSpec } from '../machine-part-shape.ts';
+import { PPM } from '../machine-physics-bodies.ts';
+import { GRAVITY_PX, worldConditionsOf } from '../machine-world-conditions.ts';
+import { STEP, type Body, type Link } from '../machine.ts';
+import { rapier } from './rapier-load.ts';
+import { bodyDesc, writeBack, type SpatialEntry } from './spatial-body.ts';
+import { recordSpatialContacts } from './spatial-contacts.ts';
+import { spatialFieldUpdater } from './spatial-fields.ts';
+import { connectSpatialMechanism } from './spatial-joints.ts';
+import { connectSpatialLinks } from './spatial-links.ts';
+import { spatialColliders } from './spatial-shape.ts';
+import { createSpatialTerrain } from './spatial-terrain.ts';
 
-/** Same pull as the planar world: 560 px/s² down the screen's y axis. */
-export const SPATIAL_GRAVITY = 560 / PPM;
-export type SpatialEntry = { model: Body; body: RigidBody };
+export { writeBack, type SpatialEntry } from './spatial-body.ts';
+/** Same pull as the planar world at normal gravity: 560 px/s² down the screen's y axis. */
+export const SPATIAL_GRAVITY = GRAVITY_PX / PPM;
 /** `colliders` maps a collider handle to its part; handles survive a snapshot restore. */
 export type SpatialSimulation = {
   world: World;
   entries: SpatialEntry[];
   events: EventQueue;
   colliders: Map<number, Body>;
+  /** Forces applied before each solver step: fans and magnets. */
+  update: () => void;
 };
 
 const simulations = new WeakMap<Body[], SpatialSimulation>();
 const byId = (a: Body, b: Body) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
 
-function bodyDesc(R: RapierApi, model: Body): RigidBodyDesc {
-  const spec = PARTS[model.kind];
-  const type = bodyType(spec);
-  const desc =
-    type === 'static'
-      ? R.RigidBodyDesc.fixed()
-      : type === 'kinematic'
-        ? R.RigidBodyDesc.kinematicVelocityBased()
-        : R.RigidBodyDesc.dynamic();
-  const [x, y, z, w] = model.q ?? quatFromAngle(model.a);
-  return desc
-    .setTranslation(model.x / PPM, model.y / PPM, (model.z ?? 0) / PPM)
-    .setRotation({ x, y, z, w })
-    .setLinvel(model.vx / PPM, model.vy / PPM, 0)
-    .setAngvel({ x: 0, y: 0, z: type === 'kinematic' ? (spec.motor ?? 0) : model.spin })
-    .setLinearDamping(0.06)
-    .setAngularDamping(0.12)
-    .setCcdEnabled(!spec.fixed);
-}
-
-/** Bodies and colliders are created in part ID order, so the array order can't change the result. */
-export function createSpatialWorld(items: Body[]): SpatialSimulation {
+/** Bodies, joints and colliders are created in ID order, so the array order can't change the result. */
+export function createSpatialWorld(items: Body[], links: Link[] = []): SpatialSimulation {
   const R = rapier();
-  const world = new R.World({ x: 0, y: SPATIAL_GRAVITY, z: 0 });
+  const gravity = SPATIAL_GRAVITY * worldConditionsOf(items).gravity;
+  const world = new R.World({ x: 0, y: gravity, z: 0 });
   world.timestep = STEP;
   const colliders = new Map<number, Body>();
+  const bodies = new Map<string, RigidBody>();
   const entries = items.toSorted(byId).map((model) => {
-    const body = world.createRigidBody(bodyDesc(R, model));
-    for (const desc of spatialColliders(R, model.kind)) colliders.set(world.createCollider(desc, body).handle, model);
+    const spec = shapedSpec(model);
+    const body = world.createRigidBody(bodyDesc(R, model, spec));
+    for (const desc of spatialColliders(R, model.kind, spec))
+      colliders.set(world.createCollider(desc, body).handle, model);
+    connectSpatialMechanism(R, world, body, model, spec);
+    bodies.set(model.id, body);
     return { model, body };
   });
+  connectSpatialLinks(R, world, bodies, items, links);
+  createSpatialTerrain(R, world, items);
   startContactHistory(items);
-  return { world, entries, events: new R.EventQueue(true), colliders };
+  const update = spatialFieldUpdater(entries, items);
+  return { world, entries, events: new R.EventQueue(true), colliders, update };
 }
 
-// Writes the solver pose back into the shared model that goals, frames and renderers read.
-export function writeBack({ model, body }: SpatialEntry) {
-  const t = body.translation();
-  const r = body.rotation();
-  const v = body.linvel();
-  model.x = t.x * PPM;
-  model.y = t.y * PPM;
-  model.z = t.z * PPM;
-  model.q = [r.x, r.y, r.z, r.w];
-  model.a = 2 * Math.atan2(r.z, r.w);
-  model.vx = v.x * PPM;
-  model.vy = v.y * PPM;
-  model.spin = body.angvel().z;
-}
-
-export function spatialSimulation(items: Body[]): SpatialSimulation {
+export function spatialSimulation(items: Body[], links: Link[] = []): SpatialSimulation {
   let simulation = simulations.get(items);
   if (!simulation) {
-    simulation = createSpatialWorld(items);
+    simulation = createSpatialWorld(items, links);
     simulations.set(items, simulation);
   }
   return simulation;
 }
 
 /** One fixed 1/60 s tick of the spatial world, the twin of the planar `step`. */
-export function stepSpatial(items: Body[]) {
-  const simulation = spatialSimulation(items);
+export function stepSpatial(items: Body[], links: Link[] = []) {
+  const simulation = spatialSimulation(items, links);
+  simulation.update();
   simulation.world.step(simulation.events);
   for (const entry of simulation.entries) writeBack(entry);
   recordSpatialContacts(items, simulation);

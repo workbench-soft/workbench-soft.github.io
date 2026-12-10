@@ -43,22 +43,22 @@ export default {
   },
   pipeLesson: {
     title: 'Round the bend',
-    description: 'Guide the ball from the shelf into the basket.',
-    hint: 'Put the elbow pipe at the end of the straight pipe so the ball turns down into the basket.',
+    description: 'Guide the cannonball from the ramp into the basket.',
+    hint: 'Put the elbow pipe at the end of the straight pipe. The cannonball turns down through the ring.',
   },
   vaseLesson: {
     title: 'Glass target',
-    description: 'Break the vase on the high shelf.',
-    hint: 'Put the scatter bumper under the falling ball. Its rebound sends the ball into the vase.',
+    description: 'Break the vase on the shelf.',
+    hint: 'Put the scatter bumper under the tee pipe, a little left of the falling ball.',
   },
   ballLesson: {
     title: 'Odd balls',
-    description: 'Get the floating billiard ball into the catch box.',
-    hint: 'Drop the iron ball onto the seesaw. It flips the billiard ball off its rest.',
+    description: 'Break the aquarium with the floating billiard ball.',
+    hint: 'Lay the rush pipe around the billiard ball, arrow toward the bend pipe.',
   },
   combined: {
     title: 'Rush hour',
-    description: 'Free the cage ball and drop it into the bucket.',
-    hint: 'Wire the button to the trapdoor. The cannonball falls through the rush pipe and smashes the cage.',
+    description: 'Free the beach ball from the cage and catch it in a bucket.',
+    hint: 'Place the switch, turn it on and wire it to the trapdoor.',
   },
 };
