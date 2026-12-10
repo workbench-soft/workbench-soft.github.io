@@ -16,7 +16,7 @@ const en = {
   pan: 'Pan canvas',
   panTitle: 'Pan (H)',
   orbit: 'Toggle 3D orbit view',
-  orbitTitle: '3D — drag or use the view menu to rotate',
+  orbitTitle: '3D — hold and drag to rotate, or use the view menu',
   orbitDirections: 'Rotate 3D view',
   orbitLeft: 'Rotate left',
   orbitRight: 'Rotate right',

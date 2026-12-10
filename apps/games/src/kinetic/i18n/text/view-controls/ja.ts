@@ -6,7 +6,7 @@ const ja: ViewControlsText = {
   pan: 'キャンバスを移動',
   panTitle: 'パン (H)',
   orbit: '3D 表示を切り替え',
-  orbitTitle: '3D：ドラッグするか表示メニューで回転',
+  orbitTitle: '3D：押したままドラッグするか表示メニューを使用',
   orbitDirections: '3D 表示を回転',
   orbitLeft: '左に回転',
   orbitRight: '右に回転',

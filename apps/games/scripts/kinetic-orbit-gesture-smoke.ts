@@ -1,0 +1,84 @@
+import assert from 'node:assert/strict';
+import type { Page } from 'playwright';
+import { VIEW_KEY } from '../src/kinetic/view-preferences.ts';
+
+export async function orbitGestureSmoke(page: Page) {
+  const board = page.locator('#board');
+  const compass = page.locator('#orbit');
+  const view = page.locator('#view-options');
+  const bounds = (await board.boundingBox())!;
+  const button = (await compass.boundingBox())!;
+  const x = bounds.x + bounds.width * 0.5;
+  const y = bounds.y + bounds.height * 0.5;
+  const cursor = () => board.evaluate((canvas) => getComputedStyle(canvas).cursor);
+  const saved = () =>
+    page.evaluate((key) => JSON.parse(localStorage.getItem(key) ?? '{}').yaw as number | undefined, VIEW_KEY);
+  const waitForRotation = (previous: number | undefined) =>
+    page.waitForFunction(
+      ({ key, previousYaw }) => {
+        const camera = JSON.parse(localStorage.getItem(key) ?? '{}');
+        return typeof camera.yaw === 'number' && camera.yaw !== previousYaw;
+      },
+      { key: VIEW_KEY, previousYaw: previous },
+    );
+
+  await page.locator('#pan').click();
+  await waitForRotation(undefined);
+  assert.equal(await cursor(), 'grab');
+  const compassX = button.x + button.width / 2;
+  const compassY = button.y + button.height / 2;
+  await page.mouse.move(compassX, compassY);
+  const before = await saved();
+  await page.mouse.down();
+  assert.match(await cursor(), /^url\(/);
+  await page.mouse.move(compassX - 42, compassY + 40, { steps: 8 });
+  await page.mouse.up();
+  await waitForRotation(before);
+  assert.equal(await cursor(), 'grab');
+  assert.equal(await page.locator('#pan').getAttribute('aria-pressed'), 'true');
+  const afterCompass = await saved();
+
+  await page.mouse.move(x - 40, y);
+  await page.mouse.down();
+  assert.equal(await cursor(), 'grabbing');
+  await page.mouse.move(x, y, { steps: 5 });
+  await page.mouse.up();
+  await page.waitForTimeout(800);
+  assert.equal(await saved(), afterCompass, 'Pan after rotation does not rotate the camera');
+
+  await page.keyboard.down('p');
+  assert.equal(await cursor(), 'default');
+  await page.keyboard.up('p');
+  assert.equal(await cursor(), 'grab');
+  await page.locator('#select').click();
+  await board.focus();
+  await page.keyboard.down('p');
+  assert.equal(await cursor(), 'grab');
+  await page.keyboard.up('p');
+  assert.equal(await cursor(), 'default');
+
+  await page.mouse.move(x, y);
+  await page.keyboard.down('o');
+  assert.match(await cursor(), /^url\(/);
+  await page.mouse.down();
+  await page.mouse.move(x + 35, y - 25, { steps: 5 });
+  await page.keyboard.up('o');
+  assert.equal(await cursor(), 'default');
+  await waitForRotation(afterCompass);
+  const afterKeyboard = await saved();
+  await page.mouse.move(x + 65, y - 25, { steps: 5 });
+  await page.mouse.up();
+  await page.waitForTimeout(800);
+  assert.equal(await saved(), afterKeyboard, 'Releasing O ends rotation even while the mouse stays down');
+
+  await page.mouse.move(x, y);
+  await page.mouse.down({ button: 'middle' });
+  assert.match(await cursor(), /^url\(/);
+  await page.mouse.move(x + 30, y + 25, { steps: 5 });
+  await page.mouse.up({ button: 'middle' });
+  await waitForRotation(afterKeyboard);
+  assert.equal(await cursor(), 'default');
+
+  await view.selectOption('orbit');
+  await view.selectOption('reset-view');
+}

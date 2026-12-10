@@ -54,15 +54,15 @@ export async function groupCameraSmoke(page: Page, watch: GroupWatch, ids: strin
   await expectGroup(page, [driver, gear]);
   await groupShot(page, 'projected-selection');
 
-  console.log('Group camera: right drag and Pan tool retain orbit access');
+  console.log('Group camera: middle drag rotates and Pan translates in 3D');
   await page.emulateMedia({ reducedMotion: 'reduce' });
   const start = await groupPoint(page, { x: 600, y: 180 }, true);
   const before = await renderedBoard(page);
   await page.mouse.move(start.x, start.y);
-  await page.mouse.down({ button: 'right' });
+  await page.mouse.down({ button: 'middle' });
   await page.mouse.move(start.x + 65, start.y + 30, { steps: 6 });
-  await page.mouse.up({ button: 'right' });
-  assert.notEqual(await renderedBoard(page), before, 'Right drag still changes the 3D view');
+  await page.mouse.up({ button: 'middle' });
+  assert.notEqual(await renderedBoard(page), before, 'Middle drag changes the 3D view');
   await expectGroup(page, [driver, gear]);
   await resetGroupView(page);
   await page.locator('#board').press('h');

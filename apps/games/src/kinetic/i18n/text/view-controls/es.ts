@@ -6,7 +6,7 @@ const es: ViewControlsText = {
   pan: 'Desplazar lienzo',
   panTitle: 'Desplazar (H)',
   orbit: 'Activar vista 3D',
-  orbitTitle: '3D: arrastra o usa el menú de vista para girar',
+  orbitTitle: '3D: mantén pulsado y arrastra o usa el menú de vista',
   orbitDirections: 'Girar vista 3D',
   orbitLeft: 'Girar a la izquierda',
   orbitRight: 'Girar a la derecha',

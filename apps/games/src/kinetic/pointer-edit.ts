@@ -1,7 +1,7 @@
 import { canEditScene } from './scene-edit-guard.ts';
 import type { EditorState } from './state.ts';
 import { locked } from '../shared/machine-levels.ts';
-import { releaseSpeed } from '@workbench-soft/view-rotation';
+import { updateToolCursor } from './tool-cursor.ts';
 import { releaseVelocity } from './camera.ts';
 import { world, hit } from './viewport.ts';
 import { place } from './actions.ts';
@@ -20,19 +20,13 @@ export function finish(s: EditorState, commit: boolean, reason = 'Move cancelled
   const marquee = finishMarquee(s, commit);
   if (!finishRotationDrag(s, commit, reason) && !finishGroupDrag(s, commit, reason)) finishPartDrag(s, commit, reason);
   s.velocity = { x: 0, y: 0 };
-  if ((s.turning || s.pan) && commit && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    s.inertia = s.pan ? 'pan' : 'orbit';
-    const now = performance.now();
-    if (s.pan) s.velocity = releaseVelocity(s.samples, now);
-    else {
-      const { vx, vy } = releaseSpeed(s.samples, now);
-      s.velocity = { x: vx, y: vy };
-    }
-  }
+  if (s.pan && commit && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+    s.velocity = releaseVelocity(s.samples, performance.now());
   s.drag = null;
   s.pan = null;
   s.turning = null;
   s.samples = [];
+  updateToolCursor(s);
   if (marquee && commit) inspector(s);
   s.invalidate();
 }
