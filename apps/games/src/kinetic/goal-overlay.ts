@@ -1,13 +1,15 @@
 import type { EditorState } from './state.ts';
 import { getLevel } from '../shared/machine-levels.ts';
+import { canvasLabelCopy } from './canvas-label-copy.ts';
 
 export function paintGoals(s: Pick<EditorState, 'g' | 'level' | 'won' | 'goalProgress'>) {
   const mission = getLevel(s.level);
+  const t = canvasLabelCopy();
   if (mission?.inventory) {
     s.g.fillStyle = '#ffdc9b';
     s.g.font = 'bold 12px system-ui';
     for (const source of mission.parts.filter((p) => p.id.startsWith('challenge-ball'))) {
-      s.g.fillText('A / START', source.x - 30, source.y - 35);
+      s.g.fillText(t.start, source.x - 30, source.y - 35);
     }
   }
   for (const [i, goal] of (mission?.goals ?? []).entries()) {
@@ -26,14 +28,14 @@ export function paintGoals(s: Pick<EditorState, 'g' | 'level' | 'won' | 'goalPro
     s.g.fillStyle = '#a9f3ba';
     s.g.fillText(
       complete
-        ? 'COMPLETE'
+        ? t.complete
         : goal.kind === 'topple'
-          ? 'TOPPLE'
+          ? t.topple
           : goal.kind === 'spin'
-            ? 'DRIVE RECEIVER'
+            ? t.drive
             : goal.kind === 'stop'
-              ? 'STOP RECEIVER'
-              : 'B / RECEIVER',
+              ? t.stop
+              : t.receiver,
       goal.x - 30,
       goal.y - 36,
     );

@@ -1,0 +1,16 @@
+export default {
+  requestFailed: 'Profile request failed ({status}).',
+  progressUnavailable: 'Profile progress unavailable.',
+  invalidProfile: 'Invalid profile response.',
+  enterCode: 'Enter the complete transfer code.',
+  invalidIdentity: 'Invalid profile identity.',
+  invalidDeletion: 'Invalid profile deletion acknowledgement.',
+  invalidTransfer: 'Invalid transfer response.',
+  linkChanged: 'Workshop link or profile session changed. Refresh and retry.',
+  unlinkUnavailable: 'Workshop unlink unavailable ({status}).',
+  invalidUnlink: 'Invalid workshop unlink response.',
+  invalidLink: 'Invalid workshop link response.',
+  linkLimit: 'Workshop or profile link limit reached. Existing links remain available.',
+  alreadyLinked: 'Workshop already linked or profile session changed. Refresh and retry.',
+  linkUnavailable: 'Workshop link unavailable ({status}).',
+};
