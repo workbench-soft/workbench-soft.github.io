@@ -3,6 +3,7 @@ import type { EditorState } from './state.ts';
 import { groupDelta, groupMoveAvailable, selectedBases, unchangedBases } from './group-translation.ts';
 import { placementSnap } from './placement-snap.ts';
 import { updateFeedback } from './feedback-ui.ts';
+import { groupActionCopy } from './group-action-copy.ts';
 
 type GroupDrag = { bases: Part[]; dx: number; dy: number };
 const drags = new WeakMap<EditorState, GroupDrag>();
@@ -62,7 +63,7 @@ export function restoreGroupDrag(s: EditorState, replaced: boolean): boolean {
   else {
     drags.delete(s);
     s.drag = null;
-    updateFeedback('notice', 'Group move cancelled because a selected part or the simulation changed.');
+    updateFeedback('notice', groupActionCopy().moveCancelled);
   }
   return true;
 }

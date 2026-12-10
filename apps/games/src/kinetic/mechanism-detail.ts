@@ -7,6 +7,7 @@ import { paintRotor } from './transmission-detail.ts';
 import { paintBalloon } from './balloon-detail.ts';
 import { paintPneumatic } from './pneumatic-detail.ts';
 import { paintPivot } from './pivot-detail.ts';
+import { canvasLabelCopy } from './canvas-label-copy.ts';
 
 export function mechanismDetail(g: CanvasRenderingContext2D, p: Part, selected: boolean) {
   if (p.kind === 'hamster' || p.kind === 'switchedHamster') {
@@ -38,7 +39,7 @@ export function mechanismDetail(g: CanvasRenderingContext2D, p: Part, selected: 
     if (d.sensorMode === 'pressure' || d.sensorMode === 'limit') {
       g.font = 'bold 10px system-ui';
       g.textAlign = 'center';
-      g.fillText(d.sensorMode === 'pressure' ? d.sensorMass + ' kg' : 'LIMIT', 0, -3);
+      g.fillText(d.sensorMode === 'pressure' ? d.sensorMass + ' kg' : canvasLabelCopy().limit, 0, -3);
     }
   } else if (d.signal === 'timer') {
     g.beginPath();

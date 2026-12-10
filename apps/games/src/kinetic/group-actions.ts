@@ -6,6 +6,7 @@ import { setTool } from './inspector.ts';
 import { isDuplicateParts } from '../shared/machine-group-actions.ts';
 import { rememberGroupCopies } from './group-action-result.ts';
 import { rememberLocalGroupCopies } from './local-group-result.ts';
+import { groupActionCopy } from './group-action-copy.ts';
 
 export function performGroupAction(s: EditorState, action: GroupAction): boolean {
   const reason = groupActionUnavailable(s, readSaveStatus(s));
@@ -24,15 +25,16 @@ export function performGroupAction(s: EditorState, action: GroupAction): boolean
     if (s.localSend) rememberLocalGroupCopies(s, plan.command);
     else rememberGroupCopies(s, plan.command);
   }
+  const t = groupActionCopy();
   updateFeedback(
     'notice',
     s.localSend
       ? action === 'duplicate'
-        ? 'Duplicating selection. Copies are selected after the local project is saved.'
-        : 'Deleting selection. Waiting for the local project to save.'
+        ? t.duplicatingLocal
+        : t.deletingLocal
       : action === 'duplicate'
-        ? 'Duplicating selection. Copies are selected after the room confirms the change.'
-        : 'Deleting selection. Waiting for the room to confirm the change.',
+        ? t.duplicatingRoom
+        : t.deletingRoom,
   );
   return true;
 }

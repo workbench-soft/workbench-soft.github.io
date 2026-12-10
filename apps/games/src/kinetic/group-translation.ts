@@ -6,6 +6,7 @@ import { selectionIds, type SelectionState } from './selection-state.ts';
 import { supportsGroupEdits } from './revision-sync.ts';
 import { updateFeedback } from './feedback-ui.ts';
 import { canEditScene } from './scene-edit-guard.ts';
+import { groupActionCopy } from './group-action-copy.ts';
 
 type GroupState = SelectionState &
   Pick<EditorState, 'design' | 'connected' | 'running' | 'member'> &
@@ -41,7 +42,7 @@ export function unchangedBases(s: Pick<EditorState, 'design'>, bases: readonly P
 
 export function translateSelection(s: EditorState, dx: number, dy: number): boolean {
   if (!groupMoveAvailable(s)) {
-    updateFeedback('notice', 'Group movement requires a connected editable room. Reset the simulation to edit.');
+    updateFeedback('notice', groupActionCopy().moveUnavailable);
     return false;
   }
   const bases = selectedBases(s);

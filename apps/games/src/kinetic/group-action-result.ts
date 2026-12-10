@@ -4,6 +4,8 @@ import type { PendingEdit } from './outbox-record.ts';
 import type { Receipt } from './outbox-flight.ts';
 import { applyCopySelection, captureCopySelection, type CopySelection } from './group-copy-selection.ts';
 import { selectionFeedback } from './selection-action-feedback.ts';
+import { groupActionCopy } from './group-action-copy.ts';
+import { countText } from './i18n/count-text.ts';
 
 type Intent = { selection: CopySelection; actor?: string };
 const intents = new WeakMap<EditorState, Intent>();
@@ -29,6 +31,9 @@ export function settleGroupCopies(s: EditorState, pending: PendingEdit, receipt:
   )
     return false;
   const applied = applyCopySelection(s, edit, intent.selection);
-  if (applied) selectionFeedback(s, `Duplicated ${edit.bases.length} parts. The room confirmed the change.`);
+  if (applied) {
+    const t = groupActionCopy();
+    selectionFeedback(s, countText(t.lang, t.duplicated, edit.bases.length));
+  }
   return applied;
 }
