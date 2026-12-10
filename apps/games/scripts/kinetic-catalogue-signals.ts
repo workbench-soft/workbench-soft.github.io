@@ -25,6 +25,7 @@ export const SIGNAL_CATEGORIES = {
       ['xor', ['xorGate']],
       ['nand', ['nandGate']],
       ['nor', ['norGate']],
+      ['mains-power', ['wallSocket', 'powerStrip']],
     ],
   },
   combined: {
@@ -38,6 +39,8 @@ export const SIGNAL_CATEGORIES = {
       ['switched-hamster', ['switchedHamster']],
       ['switched-wheel', ['switchedWheel']],
       ['switched-gear', ['switchedGear']],
+      ['appliance', ['deskLamp', 'toaster', 'vacuumCleaner']],
+      ['electric-drive', ['kitchenMixer', 'electricMotor']],
       ['switched-pulley', ['switchedPulley']],
       ['binary-clutch', ['beltClutch']],
       ['slipping-clutch', ['lightFrictionClutch', 'heavyFrictionClutch']],

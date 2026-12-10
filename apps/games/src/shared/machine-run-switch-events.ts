@@ -30,8 +30,9 @@ export function decodeSwitchEvents(value: unknown, completedTick: number): RunSw
   return events;
 }
 
-/** A part a player flips during a run: the manual switch and the G07 hand crank. */
-export const isToggleSwitch = (kind: Kind) => kind === 'manualSwitch' || PARTS[kind].runner?.mode === 'crank';
+/** A part a player flips during a run: the manual switch, the G07 hand crank and the G08 socket. */
+export const isToggleSwitch = (kind: Kind) =>
+  kind === 'manualSwitch' || PARTS[kind].runner?.mode === 'crank' || PARTS[kind].appliance?.mode === 'socket';
 
 export function validSwitchTarget(part: Part | undefined, on: boolean): boolean {
   return (!!part && isToggleSwitch(part.kind)) || (part?.kind === 'manualButton' && on);

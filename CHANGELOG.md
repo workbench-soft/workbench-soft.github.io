@@ -7,6 +7,7 @@
 - Paint: prevent native text selection on the editing stage from interfering
   with selection resize and other canvas drags.
 
+- Kinetic Studio adds household electrics: a wall socket that a hit or a click switches, a power strip, a desk lamp, a toaster that pops what sits on it, a vacuum cleaner, a kitchen mixer and an electric motor that drive belts.
 - Kinetic Studio adds belt runners: a squirrel wheel, a bump-start mouse motor, a running drum, a windmill, a hand crank, a belt generator and a belt-driven fan. Belts show their motion and slip under overload.
 - Paint: keep color correction preview busy until its current pixels are
   painted, preventing stale ready frames when Auto preserves highlights.

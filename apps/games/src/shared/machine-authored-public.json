@@ -15253,6 +15253,230 @@
     "budget": 1
   },
   {
+    "title": "Toast pop",
+    "description": "Get the brick onto the high shelf. The steel ball will hit the socket on its way down.",
+    "hint": "Set the toaster under the brick and wire the socket to it.",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "steel",
+        "x": 200,
+        "y": 100,
+        "a": 0
+      },
+      {
+        "id": "challenge-socket",
+        "kind": "wallSocket",
+        "x": 200,
+        "y": 300,
+        "a": 0
+      },
+      {
+        "id": "challenge-lamp",
+        "kind": "deskLamp",
+        "x": 300,
+        "y": 300,
+        "a": 0
+      },
+      {
+        "id": "challenge-cargo",
+        "kind": "brick",
+        "x": 410,
+        "y": 341,
+        "a": 0.25
+      },
+      {
+        "id": "challenge-shelf",
+        "kind": "shortBeam",
+        "x": 520,
+        "y": 320,
+        "a": 0
+      },
+      {
+        "id": "challenge-wall",
+        "kind": "wall",
+        "x": 570,
+        "y": 260,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-cargo",
+        "kind": "deliver",
+        "x": 510,
+        "y": 297
+      }
+    ],
+    "inventory": {
+      "toaster": 1
+    },
+    "budget": 1,
+    "wires": 1
+  },
+  {
+    "title": "Clean sweep",
+    "description": "One socket must run both the vacuum cleaner and the mixer fan. Bring the cork ball to the vacuum.",
+    "hint": "Place the power strip, wire the socket to it, then wire it to the vacuum and the mixer.",
+    "parts": [
+      {
+        "id": "challenge-socket",
+        "kind": "wallSocket",
+        "x": 60,
+        "y": 380,
+        "a": 0,
+        "switchOn": true
+      },
+      {
+        "id": "challenge-mixer",
+        "kind": "kitchenMixer",
+        "x": 140,
+        "y": 230,
+        "a": 0
+      },
+      {
+        "id": "challenge-fan",
+        "kind": "beltFan",
+        "x": 210,
+        "y": 303,
+        "a": 0
+      },
+      {
+        "id": "challenge-shelf",
+        "kind": "shortBeam",
+        "x": 300,
+        "y": 330,
+        "a": 0
+      },
+      {
+        "id": "challenge-cargo",
+        "kind": "cork",
+        "x": 300,
+        "y": 303,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor",
+        "kind": "longBeam",
+        "x": 450,
+        "y": 420,
+        "a": -0.06
+      },
+      {
+        "id": "challenge-stop",
+        "kind": "wall",
+        "x": 318,
+        "y": 470,
+        "a": 0
+      },
+      {
+        "id": "challenge-vacuum",
+        "kind": "vacuumCleaner",
+        "x": 520,
+        "y": 200,
+        "a": 1.5707963267948966
+      },
+      {
+        "id": "challenge-wall",
+        "kind": "wall",
+        "x": 620,
+        "y": 330,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-cargo",
+        "kind": "deliver",
+        "x": 520,
+        "y": 258
+      }
+    ],
+    "inventory": {
+      "powerStrip": 1
+    },
+    "budget": 1,
+    "transmissions": 1,
+    "wires": 3
+  },
+  {
+    "title": "Squirrel power plant",
+    "description": "Tina turns the generator. Use its power to blow the cork ball off the shelf into the corner.",
+    "hint": "Place the electric motor, belt it to the fan and wire it to the power strip.",
+    "parts": [
+      {
+        "id": "challenge-wheel",
+        "kind": "runnerWheel",
+        "x": 120,
+        "y": 300,
+        "a": 0
+      },
+      {
+        "id": "challenge-generator",
+        "kind": "beltGenerator",
+        "x": 250,
+        "y": 300,
+        "a": 0
+      },
+      {
+        "id": "challenge-strip",
+        "kind": "powerStrip",
+        "x": 250,
+        "y": 400,
+        "a": 0
+      },
+      {
+        "id": "challenge-fan",
+        "kind": "beltFan",
+        "x": 430,
+        "y": 303,
+        "a": 0
+      },
+      {
+        "id": "challenge-shelf",
+        "kind": "shortBeam",
+        "x": 520,
+        "y": 330,
+        "a": 0
+      },
+      {
+        "id": "challenge-cargo",
+        "kind": "cork",
+        "x": 520,
+        "y": 303,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor",
+        "kind": "longBeam",
+        "x": 640,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-wall",
+        "kind": "wall",
+        "x": 760,
+        "y": 380,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-cargo",
+        "kind": "deliver",
+        "x": 725,
+        "y": 393
+      }
+    ],
+    "inventory": {
+      "electricMotor": 1
+    },
+    "budget": 1,
+    "transmissions": 2,
+    "wires": 2
+  },
+  {
     "title": "Bent pipe",
     "description": "The ball rolls through a bent pipe and drops out of its shaft. Send it into the sink.",
     "hint": "A falling ball keeps falling until a slope turns it sideways.",
