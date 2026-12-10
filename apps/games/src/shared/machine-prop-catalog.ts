@@ -31,10 +31,10 @@ export const PROP_PARTS = {
   vase: fragile('vase', 30, 54, '#cdb4db', 2, {}),
   birdCage: fragile('birdCage', 80, 80, '#d4a373', 14, { fixed: true, fixtures: cup(80, 80, 5, true) }),
   trapdoor: {
-    ...payload(en.trapdoor, 120, 12, '#b08968'),
+    ...payload(en.trapdoor, 120, 18, '#b08968'),
     category: 'Structure',
     pivot: true,
-    pivotOffset: -54,
+    pivotOffset: -50,
     pivotTravel: { min: 0, max: 1.5 },
     releaseLatch: true,
     signal: 'actuator',

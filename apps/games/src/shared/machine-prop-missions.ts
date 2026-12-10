@@ -66,7 +66,7 @@ const combined: Authored = {
     en.combined.description,
     en.combined.hint,
     [
-      part('challenge-iron', 'ironBall', 480, 100),
+      part('challenge-iron', 'ironBall', 480, 96),
       part('challenge-door', 'trapdoor', 480, 128),
       part('challenge-cage', 'birdCage', 500, 280),
       part('challenge-bird', 'beachBall', 500, 280),
