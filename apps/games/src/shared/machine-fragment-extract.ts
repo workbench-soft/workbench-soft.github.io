@@ -1,6 +1,7 @@
 import { groupFields } from './machine-part-groups.ts';
 import { LIMIT, type Blueprint } from './machine.ts';
 import { locked } from './machine-levels.ts';
+import { spaceFields } from './machine-space.ts';
 import { decodeFragment, type ClipboardFragment } from './machine-fragment-format.ts';
 
 export type ExtractedFragment = { fragment: ClipboardFragment; externalLinks: number };
@@ -20,6 +21,7 @@ export function extractFragment(design: Blueprint, ids: readonly string[]): Extr
       parts,
       links,
       ...groupFields(design.groups?.filter(({ members }) => members.every((id) => selected.has(id)))),
+      ...spaceFields(design.space),
     },
   });
   const externalLinks = design.links.filter((link) => selected.has(link.from) !== selected.has(link.to)).length;
