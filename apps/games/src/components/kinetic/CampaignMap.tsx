@@ -1,3 +1,4 @@
+import { srOnly } from './sr-only.ts';
 import { chapterSummaries, lastCampaignMission } from '../../kinetic/campaign-map-model.ts';
 import type { CampaignRecord } from '../../kinetic/campaign-notebook-record.ts';
 import type { RecentProject } from '../../kinetic/recent-project-record.ts';
@@ -67,17 +68,23 @@ export function CampaignMap(props: Props) {
               class="campaign-chapter-node"
               data-chapter-status={row.status}
               aria-pressed={props.selected === String(row.id)}
-              aria-label={fill(t.chapter, values)}
               onClick={() => props.onSelect(String(row.id))}
             >
+              <span class="campaign-chapter-label" style={srOnly}>
+                {fill(t.chapter, values)}
+              </span>
               <ChapterArt id={row.id} />
-              <span class="campaign-map-number">{number}</span>
-              <strong>{title}</strong>
-              <small>
+              <span class="campaign-map-number" aria-hidden="true">
+                {number}
+              </span>
+              <strong aria-hidden="true">{title}</strong>
+              <small aria-hidden="true">
                 {difficultyRange(t, row.easiest, row.hardest)} · {fill(t.minutes, { minutes: row.minutes })}
               </small>
-              <small class="campaign-chapter-status">{status}</small>
-              <small>
+              <small class="campaign-chapter-status" aria-hidden="true">
+                {status}
+              </small>
+              <small aria-hidden="true">
                 {fill(t.solved, values)} · {fill(t.stars, values)}
                 {row.skipped ? ' · ' + fill(t.skipped, { count: row.skipped }) : ''}
               </small>

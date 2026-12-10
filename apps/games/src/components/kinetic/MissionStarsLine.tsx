@@ -1,3 +1,4 @@
+import { srOnly } from './sr-only.ts';
 import type { CampaignRecord } from '../../kinetic/campaign-notebook-record.ts';
 import { missionStars, starText } from '../../kinetic/campaign-stars.ts';
 import { fill } from '../../kinetic/i18n/define.ts';
@@ -19,7 +20,7 @@ export function MissionStarsLine({ solved, skipped, par, record }: Props) {
       <span class="mission-stars-icons" aria-hidden="true">
         {starText(stars.count)}
       </span>
-      <span style={hidden}>{fill(t.stars, { count: stars.count })}</span>
+      <span style={srOnly}>{fill(t.stars, { count: stars.count })}</span>
       {skipped && !solved && <span class="mission-skipped">{t.skipped}</span>}
       <ul class="mission-star-rules">
         {rules.map(([earned, label]) => (
@@ -31,12 +32,3 @@ export function MissionStarsLine({ solved, skipped, par, record }: Props) {
     </div>
   );
 }
-
-/** Read by screen readers in place of the star glyphs. */
-const hidden = {
-  position: 'absolute',
-  width: '1px',
-  height: '1px',
-  overflow: 'hidden',
-  clipPath: 'inset(50%)',
-} as const;

@@ -14,7 +14,7 @@ export async function campaignMapSmoke(dialog: Locator) {
   const nodes = await map.locator('.campaign-chapter-node').all();
   assert.equal(nodes.length, 10);
   for (const button of nodes) {
-    const match = CHAPTER.exec((await button.getAttribute('aria-label')) ?? '');
+    const match = CHAPTER.exec((await button.locator('.campaign-chapter-label').textContent()) ?? '');
     assert.ok(match, 'chapter label');
     assert.ok((await button.textContent())!.includes(match[2]!), 'visible chapter title');
     assert.equal(await button.locator('svg.chapter-art').count(), 1);
