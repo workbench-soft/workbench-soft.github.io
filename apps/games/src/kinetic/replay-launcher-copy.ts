@@ -1,3 +1,6 @@
+import { defineCopy } from './i18n/define.ts';
+import { replayText } from './i18n/text/replay/index.ts';
+
 const en = {
   title: 'Run replays',
   description: 'Capture a paused run, scrub its timeline, and save or export a replay.',
@@ -11,33 +14,20 @@ const en = {
   run: 'Run or Step the machine before capturing a replay.',
   saving: 'Wait for the simulation to finish saving.',
 };
+export type ReplayLauncherText = typeof en;
 
-const ru: typeof en = {
-  title: 'Повторы симуляции',
-  description: 'Запишите симуляцию на паузе, перематывайте её, сохраняйте или экспортируйте повтор.',
-  capture: 'Записать повтор',
-  library: 'Открыть библиотеку повторов',
-  opening: 'Открывается окно повторов…',
-  ready: 'Можно записать текущую симуляцию.',
-  reconnect: 'Подключитесь заново, чтобы записать повтор.',
-  unavailable: 'В этой мастерской запись повтора недоступна.',
-  pause: 'Поставьте симуляцию на паузу, чтобы записать повтор.',
-  run: 'Запустите механизм или выполните шаг, чтобы записать повтор.',
-  saving: 'Дождитесь сохранения симуляции.',
-};
-
+/** English reasons that `replay-capture.ts` returns; the UI maps them back to keys. */
 export const replayCaptureText = en;
 const reasons = ['reconnect', 'unavailable', 'pause', 'run', 'saving'] as const;
+const resolve = defineCopy('replay.launcher', en, replayText('launcher'));
 
-export function replayLauncherCopy(locale = typeof navigator === 'undefined' ? 'en' : navigator.language) {
-  const russian = locale.toLowerCase().split('-')[0] === 'ru';
-  const copy = russian ? ru : en;
+export function replayLauncherCopy(locale?: string) {
+  const copy = resolve(locale);
   return {
     ...copy,
-    lang: russian ? 'ru' : 'en',
     reason: (reason: string) => {
       const key = reasons.find((candidate) => en[candidate] === reason);
-      return { text: key ? copy[key] : reason, lang: key && russian ? 'ru' : 'en' };
+      return key ? { text: copy[key], lang: copy.lang } : { text: reason, lang: 'en' as const };
     },
   };
 }
