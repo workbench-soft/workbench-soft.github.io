@@ -3,6 +3,7 @@ import type { LibraryScope } from '../../kinetic/library-preferences.ts';
 import { libraryOptionsCopy } from '../../kinetic/library-options-copy.ts';
 import { LibraryOptions, type LibraryOptionsProps } from './LibraryOptions.tsx';
 import { LibrarySearch } from './LibrarySearch.tsx';
+import { libraryCopy } from './library-copy.ts';
 
 export function LibraryFilters(props: LibraryOptionsProps) {
   const [expanded, setExpanded] = useState(false);
@@ -14,6 +15,7 @@ type ViewProps = LibraryOptionsProps & { expanded: boolean; setExpanded: (value:
 export function LibraryFiltersView(props: ViewProps) {
   const { filter, scope, onFilter, onScope, expanded, setExpanded } = props;
   const copy = libraryOptionsCopy();
+  const find = libraryCopy();
   const basic = scope === 'basics';
   const collapsible = basic || !!props.compactOptions;
   return (
@@ -27,8 +29,8 @@ export function LibraryFiltersView(props: ViewProps) {
           if (collapsible) setExpanded(event.currentTarget.open);
         }}
       >
-        <summary hidden={!collapsible} lang={props.compactOptions ? 'en' : copy.lang}>
-          {props.compactOptions ? 'Find or filter parts' : copy.options}
+        <summary hidden={!collapsible} lang={props.compactOptions ? find.lang : copy.lang}>
+          {props.compactOptions ? find.findOrFilter : copy.options}
         </summary>
         {props.compactOptions && <LibrarySearch filter={filter} onFilter={onFilter} compact />}
         <LibraryOptions
