@@ -5,7 +5,14 @@ export function installResizeProbe(page) {
   return page.evaluate(() => {
     const trace = { down: null, events: [], checks: [], nativeDrags: 0, nativeSelections: 0 };
     window.__paintResizeTrace = trace;
-    const types = ['pointerdown', 'pointermove', 'pointerup', 'pointercancel', 'gotpointercapture', 'lostpointercapture'];
+    const types = [
+      'pointerdown',
+      'pointermove',
+      'pointerup',
+      'pointercancel',
+      'gotpointercapture',
+      'lostpointercapture',
+    ];
     for (const type of [...types, 'dragstart', 'selectstart']) {
       document.addEventListener(
         type,
