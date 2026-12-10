@@ -3,6 +3,7 @@ import { getLevel } from '../shared/machine-levels.ts';
 import { PLACEMENT_CODES, type PlacementCode } from '../shared/machine-terrain-placement.ts';
 import { resolveTerrain } from '../shared/machine-terrain-resolve.ts';
 import { SOCKET_EMPTY, UNUSED_PREFIX } from '../shared/machine-terrain-run.ts';
+import { GATE_PREFIX, HAZARD_NOTICE } from '../shared/machine-terrain-failure-code.ts';
 import { fill } from './i18n/define.ts';
 import { countText } from './i18n/count-text.ts';
 import { partName } from './part-name.ts';
@@ -41,5 +42,7 @@ export function localRunIssue(issue: string | undefined, levelIndex: number, loc
   if (issue.startsWith(UNUSED_PREFIX))
     return countText(copy.lang, copy.unused, Number(issue.slice(UNUSED_PREFIX.length)));
   if (issue === SOCKET_EMPTY) return copy.socketEmpty;
+  if (issue === HAZARD_NOTICE) return copy.hazard;
+  if (issue.startsWith(GATE_PREFIX)) return fill(copy.gateOrder, { gate: issue.slice(GATE_PREFIX.length) });
   return isPlacementCode(issue) ? placementText(issue, levelIndex, undefined, locale) : issue;
 }

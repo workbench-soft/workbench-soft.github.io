@@ -6,6 +6,7 @@ import { paintBackground } from './background.ts';
 import { disableScene } from './scene-control.ts';
 import { paintGoals, paintParts } from './overlays.ts';
 import { paintRoleZones } from './role-zone-overlay.ts';
+import { paintTerrain } from './terrain-paint.ts';
 import { paintMarquee } from './selection-marquee.ts';
 import { paintRotationHandle } from './rotation-handle.ts';
 import { paintStretchHandles } from './part-stretch-handle.ts';
@@ -14,6 +15,7 @@ import { replayIsOpen } from './replay-presence.ts';
 import { paintOffscreen } from './offscreen-overlay.ts';
 import { notePulses, paintPulses } from './motion-pulse.ts';
 import { presenceFrame } from './presence-sync.ts';
+import { spatialController } from './spatial/mode.ts';
 
 export function draw(s: EditorState, now: number) {
   s.frameRequest = null;
@@ -33,6 +35,8 @@ export function draw(s: EditorState, now: number) {
   if (presenceFrame(s)) s.dirty = true;
   if (!s.dirty && !s.running) return;
   s.dirty = false;
+  const spatial = spatialController(s);
+  if (spatial) return spatial.draw(s, now, reducedMotion);
   updateOrbitIndicator(s);
   s.g.setTransform(s.board.width / s.width, 0, 0, s.board.height / s.height, 0, 0);
   const accelerated = s.orbit && s.scene !== null;
@@ -48,6 +52,7 @@ export function draw(s: EditorState, now: number) {
     s.g.translate(-480, -310);
   }
 
+  paintTerrain(s, accelerated);
   paintRoleZones(s);
   paintGoals(s);
   if (s.running) {
@@ -63,21 +68,8 @@ export function draw(s: EditorState, now: number) {
   }
   if (accelerated) {
     try {
-      s.scene?.render(
-        s.current.values(),
-        {
-          width: s.width,
-          height: s.height,
-          scale: s.scale,
-          ox: s.ox,
-          oy: s.oy,
-          yaw: s.yaw,
-          pitch: s.pitch,
-          roll: s.roll,
-        },
-        s.running,
-        now,
-      );
+      // The editor state carries every field of the board view the scene reads.
+      s.scene?.render(s.current.values(), s, s.running, now);
     } catch {
       s.g.restore();
       disableScene(s);

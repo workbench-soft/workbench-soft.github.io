@@ -271,3 +271,11 @@ the bowling ball and collect the marble in the same run. These examples
 preserve the catalogue count and all earlier authored IDs. At `f84103fa`,
 all 229 registered kinds appear as a starting or solution part in at
 least one authored mission.
+
+## W18 G07 belt runners
+
+G07 adds 7 kinds in `RUNNER_PARTS`, listed in `DEVICE_PARTS` after the
+W03 catapults and chains: `runnerWheel`, `bumpRunner`, `drumTreadmill`,
+`windmill`, `handCrank`, `beltGenerator` and `beltFan`. They sit in the
+rotation families `belt-runner`, `belt-generator` and `wind-rotor`.
+Authored missions −321 to −325 use them as starting or solution parts. Names, library text and lessons ship in 9 languages.

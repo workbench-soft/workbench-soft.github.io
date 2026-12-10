@@ -3,6 +3,7 @@ import type { Part } from '../shared/machine.ts';
 import { shapedSpec } from '../shared/machine-part-shape.ts';
 import { partOutline, partSurfaceMarks } from './part-outline.ts';
 import { paintToy } from './toy-detail.ts';
+import { paintRunner } from './runner-detail.ts';
 import { projection, unproject } from './camera.ts';
 import { mechanismDetail } from './mechanism-detail.ts';
 import { sphereGlint, surfaceFill } from './surface-paint.ts';
@@ -38,6 +39,7 @@ export function shape(s: PartRenderContext, p: Part, alpha = 1) {
   s.g.stroke();
   partSurfaceMarks(s.g, d);
   if (d.toy) paintToy(s.g, d.toy);
+  if (d.runner) paintRunner(s.g, d.runner, d.w, p.a);
   const glint = sphereGlint(p);
   if (glint) {
     s.g.fillStyle = glint.color;

@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import { drag, pixel } from './paint-browser-move.mjs';
+import { installResizeProbe, inspectResize, reportResizeFailure } from './paint-browser-selection-resize-probe.mjs';
+import { openSelectionResizeFixture } from './paint-browser-selection-resize-fixture.mjs';
 
 function artwork(page) {
   return page.locator('#image').evaluate((canvas) => canvas.toDataURL());
@@ -22,7 +24,9 @@ async function resize(page, amount, finish = 'commit') {
   const x = handle.x + handle.width / 2;
   const y = handle.y + handle.height / 2;
   await page.mouse.move(x, y);
+  await inspectResize(page, { x, y }, 'before');
   await page.mouse.down();
+  await inspectResize(page, { x, y }, 'captured');
   await page.mouse.move(x + (amount * stage.width) / 128, y + (amount * stage.height) / 128, { steps: 8 });
   await page.waitForFunction((original) => document.getElementById('image').toDataURL() !== original, before);
   if (finish === 'cancel') await page.keyboard.press('Escape');
@@ -37,28 +41,8 @@ export async function verifySelectionResize(browser, url) {
   try {
     await page.goto(url);
     await page.locator('#layerList .layer-row').first().waitFor();
-    const png = await page.evaluate(() => {
-      const canvas = Object.assign(document.createElement('canvas'), { width: 128, height: 128 });
-      const ctx = canvas.getContext('2d');
-      ctx.fillStyle = '#ff000080';
-      ctx.fillRect(28, 28, 8, 8);
-      ctx.fillStyle = '#00ff00';
-      ctx.fillRect(98, 98, 8, 8);
-      return canvas.toDataURL();
-    });
-    const project = {
-      format: 'workbench-paint',
-      version: 1,
-      width: 128,
-      height: 128,
-      active: 0,
-      layers: [{ name: 'Resize fixture', png, visible: true, locked: false, opacity: 1, blend: 'source-over' }],
-    };
-    await page.locator('#projectFile').setInputFiles({
-      name: 'selection-resize.paint.json',
-      mimeType: 'application/json',
-      buffer: Buffer.from(JSON.stringify(project)),
-    });
+    await installResizeProbe(page);
+    await openSelectionResizeFixture(page);
     await page.waitForFunction(() => document.getElementById('status').textContent === 'Layered project opened.');
     await page.locator('[data-tool="rectSelect"]').click();
     await page.locator('#selectionMode').selectOption('replace');
@@ -67,6 +51,7 @@ export async function verifySelectionResize(browser, url) {
     await page.locator('#selectionHandles [data-corner="se"]').waitFor();
     const original = await selectionState(page);
     assert.equal(original.undo, true, 'Selecting pixels does not add edit history');
+    assert.deepEqual(await pixel(page, 32, 32), [255, 0, 0, 128], 'Fixture contains the translucent selection');
     await resize(page, 24, 'origin');
     assert.deepEqual(await selectionState(page), original, 'Returning to origin restores pixels, mask and history');
     await resize(page, 24, 'cancel');
@@ -91,6 +76,9 @@ export async function verifySelectionResize(browser, url) {
     assert.equal(await artwork(page), second);
     assert.deepEqual(errors, []);
     console.log('Selection resize origin, Escape cancellation, alpha and exact Undo/Redo passed');
+  } catch (error) {
+    await reportResizeFailure(page, errors, error);
+    throw error;
   } finally {
     await page.close();
   }

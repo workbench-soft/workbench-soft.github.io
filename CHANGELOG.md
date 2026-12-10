@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Kinetic Studio adds belt runners: a squirrel wheel, a bump-start mouse motor, a running drum, a windmill, a hand crank, a belt generator and a belt-driven fan. Belts show their motion and slip under overload.
+- Paint: keep color correction preview busy until its current pixels are
+  painted, preventing stale ready frames when Auto preserves highlights.
+
 - Kinetic missions can set gravity from 0 to 2 g and air density from 0 to 2. Three new missions teach light gravity, dense air and both together.
 
 - Paint: preserve sampled highlight detail when positive Auto exposure combines

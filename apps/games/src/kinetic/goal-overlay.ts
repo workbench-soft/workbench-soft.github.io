@@ -1,6 +1,7 @@
 import type { EditorState } from './state.ts';
 import { getLevel } from '../shared/machine-levels.ts';
 import { canvasLabelCopy } from './canvas-label-copy.ts';
+import { terrainCopy } from './terrain-copy.ts';
 
 export function paintGoals(s: Pick<EditorState, 'g' | 'level' | 'won' | 'goalProgress'>) {
   const mission = getLevel(s.level);
@@ -35,7 +36,9 @@ export function paintGoals(s: Pick<EditorState, 'g' | 'level' | 'won' | 'goalPro
             ? t.drive
             : goal.kind === 'stop'
               ? t.stop
-              : t.receiver,
+              : goal.kind === 'hole'
+                ? terrainCopy().sink
+                : t.receiver,
       goal.x - 30,
       goal.y - 36,
     );

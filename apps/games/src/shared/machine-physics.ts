@@ -18,6 +18,7 @@ import { configureSignals } from './machine-signals.ts';
 import { observeTransmissionLoads } from './machine-transmission-observer.ts';
 import { balloonUpdater } from './machine-balloon-physics.ts';
 import { pneumaticUpdater } from './machine-pneumatic-physics.ts';
+import { deviceUpdater } from './machine-device-physics.ts';
 import { createTerrain } from './machine-terrain-physics.ts';
 import { applyAirDensity } from './machine-world-air.ts';
 import { fireUpdater } from './machine-fire-physics.ts';
@@ -49,6 +50,7 @@ function createSimulation(items: Body[], links: Link[]): Simulation {
   const balloons = balloonUpdater(entries, conditions.airDensity);
   const fire = fireUpdater(world, entries, items);
   const pneumatics = pneumaticUpdater(entries, items, links);
+  const devices = deviceUpdater(world, entries, items, links);
   const observeZones = createTerrain(world, items, entries);
   const observeLoads = observeTransmissionLoads(world, entries, links, items);
   return {
@@ -70,6 +72,7 @@ function createSimulation(items: Body[], links: Link[]): Simulation {
       balloons();
       fire();
       pneumatics();
+      devices();
       updateWinches();
     },
   };
