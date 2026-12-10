@@ -287,5 +287,22 @@ G07 runners and the G01 fire parts: `wallSocket`, `powerStrip`,
 `deskLamp`, `toaster`, `vacuumCleaner`, `kitchenMixer` and
 `electricMotor`. They sit in the families `mains-power` (electrical),
 `appliance` and `electric-drive` (combined devices). Authored missions
-−329 to −331 use them as starting or solution parts. Names, library text
+−341 to −343 use them as starting or solution parts. Names, library text
 and lessons ship in 9 languages.
+
+## W18 G04 pipes, containers and props
+
+G04 adds 20 kinds in `PIPE_PARTS` and `PROP_PARTS`, listed in
+`DEVICE_PARTS` after the G08 appliances: 5 pipes, 4 containers, 6 balls,
+`scatterBumper`, 3 fragile targets and `trapdoor`. They sit in the
+families `pipe-guide`, `air-pipe`, `special-ball`, `scatter-rebound`,
+`cargo-container`, `hanging-container`, `pass-ring`, `fragile-target`
+and `release-latch`. Authored missions −344 to −347 use each of them as a
+starting or solution part.
+
+## W18 G05 nails, planks and loose wheels
+
+G05 adds 3 kinds in `NAIL_PARTS`, listed in `DEVICE_PARTS` after the G02
+launchers: `nail`, `plank` and `looseWheel`. They sit in the family
+`nail-pivot`. Authored missions −354 to −356 use each of them as a starting
+or solution part. `seesaw` and `plank` take a rope at their nearer end.

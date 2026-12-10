@@ -1,4 +1,4 @@
-import { FIRE_CATEGORY, TOY_CATEGORY } from './kinetic-catalogue-late.ts';
+import { TOY_CATEGORY, W18_CATEGORIES } from './kinetic-catalogue-late.ts';
 import { GOAL_CATEGORY } from './kinetic-catalogue-goals.ts';
 import { LINEAR_CATEGORY } from './kinetic-catalogue-linear.ts';
 import { PASSIVE_CATEGORIES } from './kinetic-catalogue-passive.ts';
@@ -78,7 +78,7 @@ export const CATALOGUE_CATEGORIES: readonly CatalogueCategory[] = [
         ],
       ],
       ['pivot-trigger', ['impactPanel', 'rockerSwitch']],
-      ['release-latch', ['releaseLatch']],
+      ['release-latch', ['releaseLatch', 'trapdoor']],
     ],
   },
   {
@@ -96,5 +96,5 @@ export const CATALOGUE_CATEGORIES: readonly CatalogueCategory[] = [
   TOY_CATEGORY,
   GOAL_CATEGORY,
   SIGNAL_CATEGORIES.combined,
-  FIRE_CATEGORY,
+  ...W18_CATEGORIES,
 ];

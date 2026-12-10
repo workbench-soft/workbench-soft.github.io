@@ -22,7 +22,7 @@ export function hasHoistPorts(kind: Kind): boolean {
 
 export function hasRopeLoad(kind: Kind): boolean {
   const spec = PARTS[kind];
-  return !spec.fixed && !spec.pivot && !spec.slide && !spec.signal;
+  return (!spec.fixed && !spec.pivot && !spec.slide && !spec.signal) || !!spec.ropeEnds;
 }
 
 export function cablePorts(kind: Kind): readonly CablePort[] {

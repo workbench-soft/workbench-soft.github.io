@@ -8,7 +8,7 @@ import { verifyReference } from '../machine-reference-verification.ts';
 import { resolveTerrain } from '../machine-terrain-resolve.ts';
 import { KICKER_SEAT } from './missions-b.ts';
 import { WALLED_MISSIONS } from './missions.ts';
-import { SPATIAL_MISSIONS } from '../spatial-missions/missions.ts';
+import { W18_LATE_MISSIONS } from '../machine-authored-w18.ts';
 
 const idOf = (mission: CuratedMission) => authoredId(AUTHORED.findIndex(({ level }) => level === mission.level));
 const withSolution = (mission: CuratedMission, solution: Part[]) => ({ ...structuredClone(mission), solution });
@@ -23,11 +23,14 @@ async function outcome(mission: CuratedMission, solution: Part[]) {
 }
 
 describe('W17 CH04 Tunnels & Niches', () => {
-  it('appends twelve chapter 11 missions after every earlier ID, before chapter 12', () => {
+  it('keeps the twelve published chapter 11 IDs, with later W18 families after them', () => {
     const ids = WALLED_MISSIONS.map(idOf);
-    const first = AUTHORED.length - 12 - SPATIAL_MISSIONS.length;
     expect(ids).toHaveLength(12);
-    expect(ids).toEqual(WALLED_MISSIONS.map((_, index) => authoredId(first + index)));
+    // Published as -329 to -340; W18_LATE_MISSIONS append after them.
+    expect(ids).toEqual(WALLED_MISSIONS.map((_, index) => -329 - index));
+    const late = AUTHORED.indexOf(W18_LATE_MISSIONS[0]);
+    expect(AUTHORED.slice(late, late + W18_LATE_MISSIONS.length)).toEqual(W18_LATE_MISSIONS);
+    expect(late).toBe(AUTHORED.indexOf(WALLED_MISSIONS[11]) + 1);
     expect(WALLED_MISSIONS.every((mission) => mission.metadata.chapter === 11)).toBe(true);
   });
 

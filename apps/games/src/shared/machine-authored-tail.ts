@@ -2,7 +2,7 @@ import { W03_MECHANISM_MISSIONS } from './machine-w03-missions.ts';
 import { CHAIN_MISSIONS } from './machine-chain-missions.ts';
 import { COMBINED_DEVICE_MISSIONS } from './machine-combined-device-missions.ts';
 import { W04_FAMILY_MISSIONS } from './machine-authored-w04-training.ts';
-import { W18_MISSIONS } from './machine-authored-w18.ts';
+import { W18_LATE_MISSIONS, W18_MISSIONS } from './machine-authored-w18.ts';
 import { WALLED_MISSIONS } from './walled/missions.ts';
 import { SPATIAL_MISSIONS } from './spatial-missions/missions.ts';
 
@@ -17,5 +17,6 @@ export const TAIL_MISSIONS = [
   ...COMBINED_DEVICE_MISSIONS,
   ...W18_MISSIONS,
   ...WALLED_MISSIONS,
+  ...W18_LATE_MISSIONS,
   ...SPATIAL_MISSIONS,
 ];

@@ -11,6 +11,7 @@ export const BASE_PIVOTS = {
     ...payload('Long seesaw', 230, 20, '#b7cbe5'),
     pivot: true,
     category: 'Structure',
+    ropeEnds: true,
     detail: 'A longer balanced lever with a central pivot.',
   } as PartSpec,
 } as const;

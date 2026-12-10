@@ -36,3 +36,37 @@ What the W18 parts do in the workshop. Spec: [16 Genre parity](../../../specs/ki
 Open **About** on a library card. The **Works with** list names the parts it
 meets in campaign missions, and a short example runs the part in a small scene.
 Reduced motion shows the last frame of the example.
+
+## Pipes, containers, special balls and fragile targets (G04)
+
+- **Pipes** a ball rolls inside the straight pipe, the elbow, the 45° bend
+  and the tee. Rotate a bend to face any of 4 ways. The straight pipe and
+  the rush pipe stretch like G13 parts.
+- **Rush pipe** air inside pushes a ball along the arrow. Mirror it to blow
+  the other way.
+- **Containers** the rope bucket, basket, hoop ring and catch box work with
+  the **fill** goal. The ring counts a ball that passes through.
+- **Special balls** the super ball speeds up on each bounce up to 14 m/s,
+  the billiard ball ignores gravity, the iron ball and the cannonball don't
+  bounce, the beach ball floats in fan air, the pellet fits narrow gaps.
+- **Scatter bumper** each rebound turns by an angle taken from the part. A
+  replay repeats the same angles.
+- **Fragile targets** a hard enough hit breaks the aquarium, the vase or the
+  bird cage. The part drops away, the run marks it `broken`, and the cage
+  frees what sits inside. The **break** goal reads that mark.
+- **Trapdoor** the floor flap holds until a HIGH signal, then swings down.
+- **Missions** Round the bend, Glass target, Odd balls and Rush hour teach
+  these parts. Names, library text and lessons ship in 9 languages.
+
+## Nails, planks and loose wheels (G05)
+
+- **Nail** place a nail over a loose part. When the run starts, the part
+  turns freely around the nail. One nail holds one part.
+- **Stops** pegs and walls stop a nailed plank, so you choose how far it tips.
+- **Plank** a loose board that stretches from 40 to 600 px. On a nail it
+  becomes a seesaw of any length.
+- **Loose wheel** a wheel without a motor. On a nail it spins in place.
+- **Rope ends** a rope ties to the nearer end of a plank or a seesaw, not
+  its centre.
+- **Missions** Hang it on a nail, Free spin and Hanging bridge teach these
+  parts. Names, library text and lessons ship in 9 languages.
