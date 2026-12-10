@@ -2170,5 +2170,6 @@ catalogue sync and the architecture guard. Still **unverified**: the P01
 independent human study (needs recruited players), physical Android and iOS
 devices, screen readers and production smoke. Native online rooms stay
 blocked on W14 identity, since membership uses same-origin cookies. Stars
-stay on this device until W10 profile sync. W11 and #389 stay PARTIAL until
+stay on this device until W10 profile sync. A follow-up names each chapter
+card from its own text, so axe label-in-name passes. W11 and #389 stay PARTIAL until
 that acceptance is recorded.
