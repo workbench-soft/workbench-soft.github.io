@@ -48,7 +48,7 @@ export async function verifyPaintFunctionalChecks({ browser, url, page, axe, aud
     await verifyReactTools(browser, url);
     await verifyAdvancedSettings(browser, url);
     await verifyEditorForms(browser, url, axe);
-    await verifyExportDialog(browser, url);
+    await verifyExportDialog(browser, url, axe);
     await verifyUpscaleDialog(browser, url);
     await verifyCorrectionChecks(browser, url, axe);
   }

@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
+import { verifyExportFormatAccessibility } from './paint-browser-export-a11y.mjs';
 
-export async function verifyExportDialog(browser, url) {
+export async function verifyExportDialog(browser, url, axe) {
+  await verifyExportFormatAccessibility(browser, url, axe);
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, acceptDownloads: true });
   try {
     await page.goto(url);
