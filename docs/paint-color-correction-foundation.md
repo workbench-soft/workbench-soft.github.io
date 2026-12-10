@@ -53,7 +53,11 @@ brightest sampled channel below 255 limits positive exposure using the same
 reserve and EV step. This protects rare highlights and remaining color detail
 in partly clipped pixels, even when the weighted percentile misses them. A
 single sampled bright channel can therefore suppress an otherwise useful lift;
-manual exposure remains available. Samples excluded by alpha or the selection
+manual exposure remains available. With nonzero locked basic adjustments,
+positive automatic exposure also checks the same sampled pixels through the
+basic renderer against the effective tonal recipe without exposure. Unsafe
+gains are reduced to half or quarter at the displayed EV step, or omitted.
+Samples excluded by alpha or the selection
 mask do not constrain this guard. It does not promise clipping-free output from
 all combined controls or unsampled pixels.
 

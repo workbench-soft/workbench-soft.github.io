@@ -7,6 +7,7 @@ import { contactedRouteIds } from './machine-route-identity.ts';
 import { drivenThrough, drivenThroughIds } from './machine-transmission-evidence.ts';
 import { bindGoalEvidence, bindRouteIds, resolveEvidenceRoles } from './machine-evidence-roles.ts';
 import { getLevel } from './machine-levels.ts';
+import { holeReached, terrainGoalReady } from './machine-hole-goal.ts';
 
 type Contacted = (id: string, kind: Kind | readonly Kind[]) => boolean;
 const progress = new WeakMap<Part[], Set<number>>();
@@ -29,6 +30,7 @@ function matches(goal: Goal, parts: Part[], contacted: Contacted, roles?: Readon
   }
   const body = p as Partial<Body>;
   if (goal.motion === 'up' && (body.vy === undefined || body.vy >= -20)) return false;
+  if (goal.kind === 'hole') return true;
   if (goal.maxSpeed !== undefined && Math.hypot(body.vx ?? Infinity, body.vy ?? Infinity) > goal.maxSpeed) return false;
   if (goal.kind === 'stop')
     return (
@@ -68,7 +70,9 @@ export function evaluateLevelGoals(level: Level, parts: Part[], contacted: Conta
       done.delete(i);
       continue;
     }
-    if (matches(goal, parts, contacted, roles)) done.add(i);
+    const settled = goal.kind !== 'hole' || holeReached(goal, i, parts);
+    if (!terrainGoalReady(level, parts, goal)) done.delete(i);
+    else if (settled && matches(goal, parts, contacted, roles)) done.add(i);
   }
   progress.set(parts, done);
   return done.size === level.goals.length;

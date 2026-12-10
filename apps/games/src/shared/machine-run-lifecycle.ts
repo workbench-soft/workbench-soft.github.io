@@ -2,6 +2,8 @@ import { bodies, type Blueprint, type Body } from './machine.ts';
 import { step } from './machine-physics.ts';
 import { reached } from './machine-objectives.ts';
 import { contacted } from './machine-contacts.ts';
+import { getLevel } from './machine-levels.ts';
+import { bindLevelTerrain } from './machine-terrain-physics.ts';
 import {
   blueprintHash,
   MAX_RUN_TICKS,
@@ -19,6 +21,7 @@ export function createRun(design: Blueprint): Body[] {
 }
 
 export function advanceRun(live: Body[], design: Blueprint, level: number): boolean {
+  bindLevelTerrain(live, getLevel(level));
   step(live, design.links);
   return reached(level, live, (id, kind) => contacted(live, id, kind));
 }

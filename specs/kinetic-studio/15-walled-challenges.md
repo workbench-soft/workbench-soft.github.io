@@ -1,6 +1,6 @@
 # 15 Челленджи со стенами, нишами и лунками (W17)
 
-Status: planned, 2026-12-10. Пакет W17, задачи CH01–CH07, приоритет P1.
+Status: in progress, 2026-12-10. Пакет W17, задачи CH01–CH07, приоритет P1. CH01 в работе.
 
 ## One-pager
 
@@ -106,6 +106,9 @@ type TunnelPreset = {
     side: 'left' | 'right' | 'top' | 'bottom';
     depth: number;
     accepts: readonly Kind[];
+    width?: number; // opening along the path, default 56
+    a?: number; // part angle relative to the path
+    required?: boolean;
   }[];
   open?: 'top' | 'none';
 };
@@ -201,3 +204,30 @@ type TunnelPreset = {
 - **Steps** CH01 → CH02 → CH03 → CH04; CH05 после W16 S3D04; CH06, CH07
   позже.
 - **Docs** индекс `kinetic-studio.md`, 07-execution, 11-task-register.
+
+### 2026-12-10 CH01 модель данных стен, зон, ниш и лунки
+
+- **Why** от модели зависят коллайдеры стен S3D03 сессии W16 и все
+  следующие задачи W17, поэтому она идёт первым PR.
+- **Changes**
+  - `machine-terrain-types.ts`: `Pose`, `TerrainPiece`, `Zone`,
+    `Socket`, `TunnelPreset`, `Adjustable`, лимиты и
+    `TERRAIN_VERSION = 1`. Поля `Level` необязательны.
+  - Ниша получает необязательные `width` (по умолчанию 56), `a` и
+    `required`. Стороны `left` и `right` лежат в плоскости рисунка по
+    ходу пути, `top` (к камере) и `bottom` есть только в объёмном мире.
+  - `machine-tunnel.ts` раскладывает пресет: стенки по сегментам с
+    закрытыми углами, карман и сокет на каждую нишу, `noBuild` по
+    внутреннему проходу. Дуга пишется короткими отрезками.
+  - `machine-terrain-resolve.ts` собирает стены, зоны и сокеты уровня,
+    тоннели и стаканы лунок (две стойки и дно, радиус 30, глубина 40).
+  - Цель `hole`: центр шара в стакане и скорость не выше `maxSpeed`
+    (30) `settleTicks` (30) тиков подряд.
+  - События `gate` и `hazard` в потоке физики; касание опасной зоны
+    и ворота не по порядку дают `terrainFailure` с кодом.
+  - Стены становятся статическими телами Planck при первом тике, если
+    прогон привязал уровень через `bindLevelTerrain`.
+  - `terrainIssue` проверяет схему, `missionIssue` его вызывает;
+    `migrateLevelTerrain` ставит версию 1 уровню без версии.
+- **Steps** спека, типы и тоннель, физика и цели, валидатор и тесты.
+- **Docs** этот раздел, строки W17 в 08-status и 11-task-register.

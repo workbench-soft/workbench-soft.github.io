@@ -17,6 +17,8 @@ const names = {
   'signal-low': 'LOW signal',
   contact: 'Physical contact',
   field: 'Field influence',
+  gate: 'Gate',
+  hazard: 'Hazard',
   'pneumatic-pressure': 'Air pressure',
   'transmission-load': 'Transmitted load',
   'transmission-power': 'Transmitted power',

@@ -2152,7 +2152,10 @@ touch Run control completed both puzzles, and both restored victory
 after reload.
 
 The shared browser workflow stopped on a pre-existing pan-label
-assertion. The dedicated quota-guarded production-room test remains open.
+assertion. W03 now has a separate catalogue job in that workflow. It
+runs the one-way shelf and all eight newer W03 lessons against its own
+local Worker, so failures in the other browser jobs cannot block its
+execution. The quota-guarded production-room test remains open.
 The [physical-device guide](../../apps/games/docs/kinetic-w03-device-acceptance.md)
 has the reference layouts and the remaining manual checks.
 
@@ -2286,3 +2289,14 @@ the Durable Object write quota.
 ## 2026-12-10 — W16 / S3D01–S3D03, S3D06 spatial 3D core
 
 - **S3D01 data model** shipped in [#1636](https://github.com/workbench-soft/workbench-soft.github.io/pull/1636). `Blueprint` and `Level` carry `space`; `Part` carries `z` within ±2048 and a normalized quaternion `q`, accepted only in a spatial design. Spatial records write schema 2; planar records keep schema 1, their bytes, `partSignature` and `blueprintHash` (`machine-space.test.ts`). Old clients get close code 4426 and a 9-language update notice in a spatial room.
+
+## 2026-12-10 — W16 / S3D04, S3D05, S3D07: редактор в пространстве (сессия kin-w16-editor)
+
+- **Часть 1, IN PROGRESS** [PR #1632](https://github.com/workbench-soft/workbench-soft.github.io/pull/1632):
+  модули `apps/games/src/kinetic/spatial/` с тестами: виды и камера, луч на
+  поверхность и сетку высоты, привязка по трём осям, кватернион с шагом 15°,
+  клавиши, два пальца, пересечения с причиной, тень, линия до пола, разрез,
+  оси, инспектор и тексты на 9 языках. К редактору пока не подключены.
+- **Ждёт** подключения к редактору (часть 2, S3D01 уже в main); S3D02 и
+  S3D03 для объёмной физики, форм каталога и миссий S3D07.
+- **Ручные проверки** телефон, NVDA, VoiceOver, TalkBack: не проводились.

@@ -190,3 +190,24 @@ available. Keep the check bounded by the existing sample count.
   lock and the exposure, avoid newly clipping the blue channel, preserve
   the canvas until Apply, and produce identical preview/applied pixels and
   saved editable recipes, with exact Undo/Redo.
+
+## 2026-12-10: Positive Auto exposure with locked manual adjustments
+
+- When any nonzero basic setting is locked, a positive unlocked Auto exposure
+  MUST preserve sampled unclipped RGB detail relative to the same effective
+  locked and proposed tonal recipe with exposure zero. Try the original gain,
+  then half and quarter rounded down to the displayed 0.1 EV step; otherwise
+  omit the gain. Report reduced or omitted exposure as headroom-limited; the
+  exposure reason MUST only accompany a nonzero unlocked proposal.
+- Keep all locked values, original unlocked calibration, mask/alpha admission,
+  the bounded sample and editable manual pipeline. The guard does not undo
+  clipping already caused by manual settings or promise all-pixel/advanced
+  protection. Verify a rare highlight at locked contrast +50, safe smaller
+  gain, zero-gain rationale, and excluded/transparent highlight behavior.
+
+- Verify the reduced and zero positive-exposure proposals in the compiled
+  browser editor with locked contrast +50 and grayscale highlight values
+  220 and 224, respectively. Both the actual Worker and unavailable-worker
+  CPU path must retain the lock and exact editable contrast, render channels
+  252 and 249, show the headroom reason with an exposure reason only for
+  a nonzero gain, and agree on applied, history and saved recipe results.
