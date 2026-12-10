@@ -22,10 +22,11 @@ async function outcome(mission: CuratedMission, solution: Part[]) {
 }
 
 describe('W17 CH04 Tunnels & Niches', () => {
-  it('appends twelve chapter 11 missions after every earlier ID', () => {
+  // Published IDs: later W18 families append after the chapter and leave these alone.
+  it('keeps the twelve chapter 11 missions at their published IDs', () => {
     const ids = WALLED_MISSIONS.map(idOf);
     expect(ids).toHaveLength(12);
-    expect(ids).toEqual(WALLED_MISSIONS.map((_, index) => authoredId(AUTHORED.length - 12 + index)));
+    expect(ids).toEqual(WALLED_MISSIONS.map((_, index) => -329 - index));
     expect(WALLED_MISSIONS.every((mission) => mission.metadata.chapter === 11)).toBe(true);
   });
 
