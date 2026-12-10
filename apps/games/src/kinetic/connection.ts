@@ -10,6 +10,8 @@ import { prepareRunOutbox, disconnectRunOutbox } from './run-outbox-ui.ts';
 import { socketMessages } from './socket-messages.ts';
 import { disconnectReplay } from './replay-capture.ts';
 import { watchSocket } from './socket-liveness.ts';
+import { SPACE_PROTOCOL } from '../shared/machine-space.ts';
+import { spaceUpgradeClosed } from './space-upgrade.ts';
 
 export async function connect(s: EditorState) {
   if (s.connecting || s.membershipDenied || s.socket) return;
@@ -41,14 +43,14 @@ function openSocket(s: EditorState) {
   const host =
     location.protocol === 'capacitor:' || location.protocol === 'ionic:' ? 'games.workbench-soft.com' : location.host;
   const endpoint = (location.protocol === 'http:' ? 'ws:' : 'wss:') + '//' + host + roomEndpoint(s.room);
-  const socket = new WebSocket(endpoint + '?frameAck=1');
+  const socket = new WebSocket(endpoint + '?frameAck=1&space=' + SPACE_PROTOCOL);
   s.socket = socket;
   const liveness = watchSocket(socket);
   socket.addEventListener('open', () => {
     updateFeedback('status', 'Synchronizing…');
     inspector(s);
   });
-  socket.addEventListener('close', () => {
+  socket.addEventListener('close', (event) => {
     if (s.socket !== socket) return;
     disconnectReplay(s);
     disconnectOutbox(s);
@@ -63,6 +65,7 @@ function openSocket(s: EditorState) {
     s.cursors.clear();
     clearTimeout(s.cursorExpiry);
     inspector(s);
+    spaceUpgradeClosed(s, event.code);
     if (!s.membershipDenied) reconnectOrLeave(s, () => connect(s));
   });
   socket.addEventListener('error', () => socket.close());

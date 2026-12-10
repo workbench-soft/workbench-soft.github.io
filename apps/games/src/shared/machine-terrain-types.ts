@@ -1,4 +1,5 @@
 import type { Kind } from './machine.ts';
+import type { Quat } from './machine-space.ts';
 
 // W17 terrain model. Planar levels use x, y and a; spatial levels (W16) add z
 // toward the camera and a unit quaternion q = [x, y, z, w] that wins over a.
@@ -9,7 +10,6 @@ export const SOCKET_LIMIT = 16;
 export const TUNNEL_LIMIT = 4;
 export const TUNNEL_PATH_LIMIT = 16;
 
-export type Quat = readonly [number, number, number, number];
 export type Pose = { x: number; y: number; z?: number; a?: number; q?: Quat };
 export type Size = { w: number; h: number; d?: number };
 export type TerrainMaterial = 'stone' | 'wood' | 'metal' | 'rubber';

@@ -1,6 +1,7 @@
 import { MAX_PART_ANGLE, PARTS, WORLD } from './machine.ts';
 import type { Pose, Size, TunnelPreset } from './machine-terrain-types.ts';
 import { TUNNEL_PATH_LIMIT } from './machine-terrain-types.ts';
+import { isQuat, SPATIAL_DEPTH } from './machine-space.ts';
 
 export const ID = /^[a-zA-Z0-9-]{1,48}$/;
 export const finite = (n: unknown): n is number => typeof n === 'number' && Number.isFinite(n);
@@ -14,11 +15,8 @@ export function poseIssue(p: Pose, spatial: boolean): string | undefined {
   if (!finite(p.x) || !finite(p.y) || Math.abs(p.x) > WORLD || Math.abs(p.y) > WORLD) return 'invalid terrain position';
   if (p.a !== undefined && (!finite(p.a) || Math.abs(p.a) > MAX_PART_ANGLE)) return 'invalid terrain angle';
   if (!spatial && (p.z !== undefined || p.q !== undefined)) return 'depth in a planar level';
-  if (p.z !== undefined && (!finite(p.z) || Math.abs(p.z) > WORLD)) return 'invalid terrain depth';
-  if (p.q !== undefined) {
-    const len = Array.isArray(p.q) && p.q.length === 4 && p.q.every(finite) ? Math.hypot(...p.q) : 0;
-    if (Math.abs(len - 1) > 1e-3) return 'invalid terrain rotation';
-  }
+  if (p.z !== undefined && (!finite(p.z) || Math.abs(p.z) > SPATIAL_DEPTH)) return 'invalid terrain depth';
+  if (p.q !== undefined && !isQuat(p.q)) return 'invalid terrain rotation';
   return undefined;
 }
 

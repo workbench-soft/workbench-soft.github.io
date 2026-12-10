@@ -27,16 +27,13 @@ async function runLockedAuto(browser, url, mode) {
     await exposure.blur();
     await lock.check();
     await dialog.getByRole('button', { name: 'After', exact: true }).click();
-    await page.waitForFunction(
-      (selector) => {
-        const canvas = document.querySelector(selector);
-        return (
-          canvas?.getAttribute('aria-busy') === 'false' &&
-          canvas.getContext('2d').getImageData(256, 0, 1, 1).data[2] === 252
-        );
-      },
-      preview,
-    );
+    await page.waitForFunction((selector) => {
+      const canvas = document.querySelector(selector);
+      return (
+        canvas?.getAttribute('aria-busy') === 'false' &&
+        canvas.getContext('2d').getImageData(256, 0, 1, 1).data[2] === 252
+      );
+    }, preview);
     await dialog.getByRole('button', { name: 'Professional auto color correction', exact: true }).click();
     await dialog.locator('summary').filter({ hasText: 'Last Auto changes' }).waitFor();
     assert.equal(await exposure.inputValue(), '0.5');
@@ -45,16 +42,13 @@ async function runLockedAuto(browser, url, mode) {
       await dialog.getByRole('spinbutton', { name: 'Temperature — Value', exact: true }).inputValue(),
     );
     assert.ok(temperature > -45 && temperature < 0, 'Auto retains a bounded nonzero correction');
-    await page.waitForFunction(
-      (selector) => {
-        const canvas = document.querySelector(selector);
-        return (
-          canvas?.getAttribute('aria-busy') === 'false' &&
-          canvas.getContext('2d').getImageData(256, 0, 1, 1).data[2] > 252
-        );
-      },
-      preview,
-    );
+    await page.waitForFunction((selector) => {
+      const canvas = document.querySelector(selector);
+      return (
+        canvas?.getAttribute('aria-busy') === 'false' &&
+        canvas.getContext('2d').getImageData(256, 0, 1, 1).data[2] > 252
+      );
+    }, preview);
     const highlight = await page
       .locator(preview)
       .evaluate((canvas) => [...canvas.getContext('2d').getImageData(256, 0, 1, 1).data]);

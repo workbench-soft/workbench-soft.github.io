@@ -1,6 +1,7 @@
 import type { Goal, Level } from './machine-level-types.ts';
 import type { Socket, TerrainPiece, Zone } from './machine-terrain-types.ts';
 import { compileTunnel } from './machine-tunnel.ts';
+import { spaceOf } from './machine-space.ts';
 
 export const HOLE_RADIUS = 30;
 export const HOLE_DEPTH = 40;
@@ -13,7 +14,7 @@ const EMPTY: ResolvedTerrain = Object.freeze({ terrain: [], zones: [], sockets: 
 const cache = new WeakMap<Level, ResolvedTerrain>();
 
 export function isSpatialLevel(level: Level): boolean {
-  return (level as { space?: string }).space === 'spatial';
+  return spaceOf(level) === 'spatial';
 }
 
 export function holeSize(goal: Goal) {

@@ -5,9 +5,15 @@ import { isPart, LIMIT, WORLD, type Blueprint, type Link } from './machine.ts';
 import { isHoistType } from './machine-hoist-rules.ts';
 import { validRopeLength } from './machine-rope-rules.ts';
 import { MAX_HOSE_LENGTH } from './machine-pneumatic-profile.ts';
+import { isSpace, partsFitSpace, spaceFields, spaceOf } from './machine-space.ts';
 
-export const BLUEPRINT_SCHEMA_VERSION = 1;
-export type BlueprintRecord = { schemaVersion: typeof BLUEPRINT_SCHEMA_VERSION; design: Blueprint };
+/** Spatial designs write version 2. Planar ones keep writing 1, so older installs still read them. */
+export const BLUEPRINT_SCHEMA_VERSION = 2;
+export const PLANAR_SCHEMA_VERSION = 1;
+export type BlueprintRecord = {
+  schemaVersion: typeof PLANAR_SCHEMA_VERSION | typeof BLUEPRINT_SCHEMA_VERSION;
+  design: Blueprint;
+};
 
 function isObject(value: unknown): value is Record<string, unknown> {
   return !!value && typeof value === 'object' && !Array.isArray(value);
@@ -45,6 +51,8 @@ function isLink(value: unknown, ids: Set<string>): value is Link {
 export function isBlueprint(value: unknown): value is Blueprint {
   if (!isObject(value) || !Array.isArray(value.parts) || !Array.isArray(value.links)) return false;
   if (value.parts.length > LIMIT || value.links.length > LIMIT) return false;
+  if (value.space !== undefined && !isSpace(value.space)) return false;
+  if (!partsFitSpace(value.parts as Blueprint['parts'], spaceOf(value as Blueprint))) return false;
   const ids = new Set<string>();
   for (const part of value.parts) {
     if (!isPart(part) || ids.has(part.id)) return false;
@@ -58,19 +66,26 @@ export function isBlueprint(value: unknown): value is Blueprint {
   return validPartGroups(value.groups, ids);
 }
 
+function versionFor(design: Blueprint): BlueprintRecord['schemaVersion'] {
+  return spaceOf(design) === 'spatial' ? BLUEPRINT_SCHEMA_VERSION : PLANAR_SCHEMA_VERSION;
+}
+
 function snapshot(design: Blueprint): BlueprintRecord {
   return {
-    schemaVersion: BLUEPRINT_SCHEMA_VERSION,
+    schemaVersion: versionFor(design),
     design: {
       parts: design.parts.map(copyPart),
       links: design.links.map(copyLink),
       ...groupFields(design.groups?.map(copyPartGroup)),
+      ...spaceFields(design.space),
     },
   };
 }
 
 export function decodeBlueprintRecord(value: unknown): BlueprintRecord | undefined {
-  if (!isObject(value) || value.schemaVersion !== BLUEPRINT_SCHEMA_VERSION || !isBlueprint(value.design)) return;
+  if (!isObject(value) || !isBlueprint(value.design)) return;
+  // Each world reads only its own version: no silent upgrade or downgrade.
+  if (value.schemaVersion !== versionFor(value.design)) return;
   return snapshot(value.design);
 }
 

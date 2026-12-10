@@ -1,4 +1,5 @@
 import { groupFields } from './machine-part-groups.ts';
+import { spaceFields } from './machine-space.ts';
 import { isBlueprint } from './machine-blueprint-schema.ts';
 import type { Blueprint } from './machine.ts';
 import { canAddPart } from './machine-inventory.ts';
@@ -52,6 +53,7 @@ export function applyHistoryPatch(design: Blueprint, level: number, patch: Histo
     parts,
     links: patchEntities(design.links, patch.links, undo),
     ...groupFields(patch.groups ? patchEntities(groups, patch.groups, undo) : groups),
+    ...spaceFields(design.space),
   };
   return isBlueprint(next) ? { design: structuredClone(next) } : { reason: 'limits' };
 }

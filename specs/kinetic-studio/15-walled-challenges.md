@@ -85,7 +85,7 @@ type TerrainPiece = Pose & {
   shape: 'box' | 'ramp' | 'arc' | 'polygon';
   size: { w: number; h: number; d?: number };
   points?: readonly [number, number][]; // polygon, planar outline
-  material: 'stone' | 'wood' | 'metal' | 'rubber';
+  material: 'stone' | 'brick' | 'wood' | 'dirt' | 'metal' | 'rubber';
   door?: { signalFrom: string }; // A11: opens while the source is on
 };
 type Zone = Pose & {
@@ -185,7 +185,9 @@ type TunnelPreset = {
 
 ## Ограничения
 
-- Стены не разрушаются и не двигаются, кроме дверей A11.
+- Стены двигаются только как двери A11. Взрыв G01 раздела
+  [16](16-genre-parity.md) пробивает кирпич и ломает дерево; камень,
+  металл, земля и трубы неразрушимы.
 - Ниша держит одну деталь; составные блоки в нишу не входят.
 - Без копирования уровней, названий и графики чужих игр; архетипы
   описывают механику жанра, раскладки придумываются заново.

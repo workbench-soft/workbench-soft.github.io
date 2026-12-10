@@ -3,6 +3,7 @@ import type { GoalTolerance } from './machine-goal-tolerances.ts';
 import type { GoalEvidence } from './machine-goal-evidence.ts';
 import type { EvidenceRole } from './machine-evidence-roles.ts';
 import type { HoleFields, LevelTerrain } from './machine-terrain-types.ts';
+import type { Space } from './machine-space.ts';
 
 export type Goal = {
   kind: 'deliver' | 'topple' | 'spin' | 'stop' | 'hole';
@@ -19,6 +20,8 @@ export type Goal = {
 } & HoleFields;
 export type Inventory = Partial<Record<Kind, number>>;
 export type Level = {
+  /** Absent means `planar`. */
+  space?: Space;
   title: string;
   description: string;
   budget: number;
