@@ -1,6 +1,7 @@
 import type { EditorState } from './state.ts';
 import { getLevel } from '../shared/machine-levels.ts';
 import { canvasLabelCopy } from './canvas-label-copy.ts';
+import { genreGoalLabel } from './genre-goal-copy.ts';
 
 export function paintGoals(s: Pick<EditorState, 'g' | 'level' | 'won' | 'goalProgress'>) {
   const mission = getLevel(s.level);
@@ -29,13 +30,14 @@ export function paintGoals(s: Pick<EditorState, 'g' | 'level' | 'won' | 'goalPro
     s.g.fillText(
       complete
         ? t.complete
-        : goal.kind === 'topple'
-          ? t.topple
-          : goal.kind === 'spin'
-            ? t.drive
-            : goal.kind === 'stop'
-              ? t.stop
-              : t.receiver,
+        : (genreGoalLabel(goal) ??
+            (goal.kind === 'topple'
+              ? t.topple
+              : goal.kind === 'spin'
+                ? t.drive
+                : goal.kind === 'stop'
+                  ? t.stop
+                  : t.receiver)),
       goal.x - 30,
       goal.y - 36,
     );
