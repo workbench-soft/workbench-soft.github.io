@@ -42,6 +42,7 @@ export default {
     launched: 'launched',
     hit: 'hit',
     gone: 'gone',
+    out: 'out',
   },
   worksWith: 'Works with',
   example: 'Example',

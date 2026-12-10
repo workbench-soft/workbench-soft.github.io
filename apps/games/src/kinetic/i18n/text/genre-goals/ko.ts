@@ -44,6 +44,7 @@ export default {
     launched: '발사됨',
     hit: '맞음',
     gone: '사라짐',
+    out: '꺼짐',
   },
   worksWith: '함께 쓰는 부품',
   example: '예시',

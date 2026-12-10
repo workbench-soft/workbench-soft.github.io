@@ -5,6 +5,7 @@ import { fireSpecError } from './machine-fire-validation.ts';
 import { applianceProfileError } from './machine-appliance-profile.ts';
 import { launcherSpecError } from './machine-launcher-validation.ts';
 import { lightProfileError } from './machine-light-profile.ts';
+import { airProfileError } from './machine-air-profile.ts';
 
 // Profile checks of the toy family and the W18 device families.
 export function deviceProfileError(spec: PartSpec): string | undefined {
@@ -16,5 +17,6 @@ export function deviceProfileError(spec: PartSpec): string | undefined {
   }
   if (spec.appliance) return applianceProfileError(spec.appliance);
   if (spec.light) return lightProfileError(spec.light);
+  if (spec.air) return airProfileError(spec.air);
   return fireSpecError(spec) ?? launcherSpecError(spec);
 }

@@ -8,20 +8,9 @@ import { flammable } from './machine-fire-profile.ts';
 import { ignite } from './machine-fire-state.ts';
 import type { LightProfile } from './machine-light-profile.ts';
 import { traceLight } from './machine-light-trace.ts';
+import { onPress } from './machine-press.ts';
 
 type Update = () => void;
-
-// A loose body that arrives faster than `push` presses the torch button. It stays on.
-function torchButton(world: World, entry: Entry, push: number) {
-  world.on('begin-contact', (contact) => {
-    const a = contact.getFixtureA().getBody();
-    const b = contact.getFixtureB().getBody();
-    if (a !== entry.body && b !== entry.body) return;
-    const other = a === entry.body ? b : a;
-    const v = other.getLinearVelocity();
-    if (other.isDynamic() && Math.hypot(v.x, v.y) >= push) entry.model.switchOn = true;
-  });
-}
 
 const pose = (entry: Entry): Part => {
   const p = entry.body.getPosition();
@@ -41,7 +30,8 @@ export function lightUpdater(world: World, entries: Entry[], items: Body[]): Upd
   if (!light.length) return () => {};
   for (const entry of light) {
     const profile = PARTS[entry.model.kind].light;
-    if (profile?.mode === 'torch') torchButton(world, entry, profile.push);
+    // A press latches the torch on for good.
+    if (profile?.mode === 'torch') onPress(world, entry, profile.push, () => (entry.model.switchOn = true));
   }
   const receivers = light.filter(({ model }) => PARTS[model.kind].light?.mode === 'sensor');
   const lenses = light.flatMap(({ model }) => {

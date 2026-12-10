@@ -44,6 +44,7 @@ export default {
     launched: 'gestartet',
     hit: 'getroffen',
     gone: 'entfernt',
+    out: 'erloschen',
   },
   worksWith: 'Funktioniert mit',
   example: 'Beispiel',

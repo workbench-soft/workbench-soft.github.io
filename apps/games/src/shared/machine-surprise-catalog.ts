@@ -1,5 +1,6 @@
 import { payload, structure, type PartSpec } from './machine-materials.ts';
 import type { SurpriseProfile } from './machine-surprise-profile.ts';
+import { KETTLE_STEAM } from './machine-air-profile.ts';
 import { surpriseCopy } from '../kinetic/surprise-copy.ts';
 
 const en = surpriseCopy('en');
@@ -34,6 +35,6 @@ export const SURPRISE_PARTS = {
     40,
     '#adb5bd',
     { mode: 'kettle', ticks: 120, reach: 90 },
-    { signal: 'sensor', remoteSensor: true },
+    { signal: 'sensor', remoteSensor: true, air: KETTLE_STEAM },
   ),
 } as const satisfies Record<string, PartSpec>;

@@ -44,6 +44,7 @@ export default {
     launched: 'skutt opp',
     hit: 'truffet',
     gone: 'fjernet',
+    out: 'slukket',
   },
   worksWith: 'Virker med',
   example: 'Eksempel',

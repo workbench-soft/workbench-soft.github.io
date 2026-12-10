@@ -44,6 +44,7 @@ export default {
     launched: '发射',
     hit: '被击中',
     gone: '移除',
+    out: '熄灭',
   },
   worksWith: '搭配零件',
   example: '示例',

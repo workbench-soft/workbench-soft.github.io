@@ -17,6 +17,7 @@ import { paintAcceleratedLabel } from './accelerated-labels.ts';
 import { shapedSpec } from '../shared/machine-part-shape.ts';
 import { paintFireOverlay } from './fire-overlay.ts';
 import { paintLightOverlay } from './light-overlay.ts';
+import { paintAirOverlay } from './air-overlay.ts';
 
 export { paintGoals } from './goal-overlay.ts';
 
@@ -52,6 +53,7 @@ export function paintParts(s: EditorState, accelerated: boolean) {
   }
   paintFireOverlay(s);
   paintLightOverlay(s);
+  paintAirOverlay(s);
   paintLocked(s);
   paintOverlapWarnings(s);
   const dragged = s.drag && s.current.get(s.drag.id);

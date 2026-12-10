@@ -16,6 +16,7 @@ export const PART_STATES = [
   'launched',
   'hit',
   'gone',
+  'out',
 ] as const;
 export type PartState = (typeof PART_STATES)[number];
 export const isPartState = (value: unknown): value is PartState => PART_STATES.includes(value as PartState);
