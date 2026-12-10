@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Kinetic multiplayer validation and socket diagnostics use stable codes rather than English-only messages. Preserve room transitions, abuse limits and the nine-language gate.
+
 - Kinetic Studio matches 2D material shading to 3D and shows wooden crate panel seams in the workshop and parts preview.
 
 - Kinetic language links still override a saved preference; the same language resolver also compiles without browser globals in the multiplayer Worker.

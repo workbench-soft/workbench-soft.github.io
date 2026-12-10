@@ -5,7 +5,7 @@ function deadline(settings: TurnSettings, now: number) {
 }
 
 export function startTurns(order: readonly string[], settings: TurnSettings, now: number, hash: string): TurnState {
-  if (!order.length) throw new Error('Turn order needs a player');
+  if (!order.length) throw new Error('turn-order-empty');
   return {
     turnId: 1,
     order: [...order],

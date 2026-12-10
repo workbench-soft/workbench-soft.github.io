@@ -36,7 +36,7 @@ export class RoomRounds {
       await storage.put({ [ROUND_KEY]: next, ...backup });
       this.value = next;
     } catch (error) {
-      console.error('Kinetic round record unavailable', error);
+      console.error('kinetic-round-record-unavailable', error);
       this.value = undefined;
     }
   }
@@ -49,7 +49,7 @@ export class RoomRounds {
       const round = await advanceRound(current, event, this.clock);
       return round === current ? { writes: {} } : { round, writes: { [ROUND_KEY]: round } };
     } catch (error) {
-      console.error('Kinetic round transition unavailable', error);
+      console.error('kinetic-round-transition-unavailable', error);
       return { writes: {} };
     }
   }
