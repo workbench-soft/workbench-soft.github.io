@@ -125,6 +125,15 @@ WebKit 26.0 on Linux passes the single-pixel probe. It also reopens the project 
 the full raster comparison by one level at some stroke edges. The full-project WebKit result and
 physical-device parity remain open.
 
+## Dialog ownership
+
+The compiled public and local shells mount Inpaint, Upscale and Recent directly
+through their typed React dialog ports. The standalone entry point uses the
+native dialog adapters. The browser quality suite checks that compiled pages
+have no native dialog markup and runs the same Recent clipboard test in all
+three modes. Recent blocks an image paste while open. After Escape closes it,
+one paste into the canvas creates one layer.
+
 ## Physical Windows acceptance
 
 Use a disposable test image/project; do not clear the browser profile, IndexedDB or existing model cache. On the actual Windows device, start PowerShell in the workspace root. With internet connected, launch the normal Paint shortcut or run:

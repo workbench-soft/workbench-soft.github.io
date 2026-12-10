@@ -2,7 +2,6 @@ import { inpaint } from './state-inpaint.js';
 import { input } from './state-input.js';
 import { surfaces } from './state-surfaces.js';
 import { ui } from './state-ui.js';
-import { upscale } from './state-upscale.js';
 import { updateGuide } from './tool-palette.js';
 import { say } from './tool-settings.js';
 import { cancelSmart, smartSelect } from './smart-selection.js';
@@ -10,6 +9,7 @@ import { requiredElement } from './dom.js';
 import { advancedValue } from './properties.js';
 import { wheelNavigation } from './viewport-navigation.js';
 import { openFile } from './file-import.js';
+import { editorDialogIsOpen } from './keyboard-target.js';
 
 export function toggleCloneSampling() {
   input.sampling = !input.sampling;
@@ -52,8 +52,7 @@ export function initializeInputShortcuts() {
     if (
       ui.exporter.isOpen() ||
       inpaint.aiDialog.open ||
-      upscale.upscaleDialog.open ||
-      Boolean(document.querySelector('[data-paint-modal]')) ||
+      editorDialogIsOpen() ||
       (e.target instanceof Element && e.target.closest('input,textarea,[contenteditable]'))
     )
       return;

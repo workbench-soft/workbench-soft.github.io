@@ -6,8 +6,6 @@ import { InpaintForm } from './InpaintForm';
 import type { InpaintDialogPort, InpaintMode } from './inpaint-dialog-types';
 
 function mount(port: InpaintDialogPort) {
-  const legacy = document.getElementById('aiDialog');
-  if (legacy instanceof HTMLDialogElement && legacy.open) return;
   const parking = document.createElement('div');
   parking.hidden = true;
   const formHost = document.createElement('div');
@@ -45,7 +43,6 @@ function mount(port: InpaintDialogPort) {
     host.remove();
     return;
   }
-  legacy?.remove();
   show(null);
   return () => {
     root.unmount();
