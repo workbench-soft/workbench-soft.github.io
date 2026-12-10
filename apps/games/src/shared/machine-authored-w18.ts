@@ -11,7 +11,7 @@ import { NAIL_MISSIONS } from './machine-nail-missions.ts';
 /** W18 genre-parity missions (#1637) published before the walled chapter. */
 export const W18_MISSIONS: Authored[] = [...WORLD_CONDITION_MISSIONS, ...RUNNER_MISSIONS, ...FIRE_MISSIONS];
 
-/** W18 families published after the walled chapter. New families append here. */
+/** W18 families published between the walled chapter and the spatial chapter. Closed: append new sets at the end of `TAIL_MISSIONS`. */
 export const W18_LATE_MISSIONS: Authored[] = [
   ...APPLIANCE_MISSIONS,
   ...PROP_MISSIONS,

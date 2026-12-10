@@ -3,7 +3,7 @@ import { applianceCopy } from '../kinetic/appliance-copy.ts';
 
 const en = applianceCopy('en');
 
-function linked(puzzle: Authored, belts: [string, string][], wires: [string, string][]): Authored {
+export function linked(puzzle: Authored, belts: [string, string][], wires: [string, string][]): Authored {
   if (belts.length) puzzle.level.transmissions = belts.length;
   puzzle.level.wires = wires.length;
   puzzle.solutionWires = [...belts, ...wires];

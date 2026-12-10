@@ -23,7 +23,8 @@ async function outcome(mission: CuratedMission, solution: Part[]) {
 describe('S3D07 chapter 12, Into the Depth', () => {
   it('appends six spatial chapter 12 missions after every earlier ID', () => {
     const ids = SPATIAL_MISSIONS.map(idOf);
-    expect(ids).toEqual(SPATIAL_MISSIONS.map((_, index) => authoredId(AUTHORED.length - 6 + index)));
+    // Published at -357 to -362; later families append after them.
+    expect(ids).toEqual([-357, -358, -359, -360, -361, -362]);
     for (const { metadata, level } of SPATIAL_MISSIONS) {
       expect([metadata.chapter, level.space, level.goals[0].z === undefined]).toEqual([12, 'spatial', false]);
     }

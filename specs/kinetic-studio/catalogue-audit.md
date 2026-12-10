@@ -306,3 +306,11 @@ G05 adds 3 kinds in `NAIL_PARTS`, listed in `DEVICE_PARTS` after the G02
 launchers: `nail`, `plank` and `looseWheel`. They sit in the family
 `nail-pivot`. Authored missions −354 to −356 use each of them as a starting
 or solution part. `seesaw` and `plank` take a rope at their nearer end.
+
+## W18 G10 light
+
+G10 adds 8 kinds in `LIGHT_PARTS`, listed in `DEVICE_PARTS` after the G08
+appliances, the G04 props, the G02 and G03 launchers and the G05 nails: `laser`, `flashlight`, `sunWindow`,
+`mirror`, `prism`, `lightSensor`, `solarPanel` and `magnifier`.
+Authored missions −363 to −366 use them as starting or solution parts.
+Names, library text and lessons ship in 9 languages.

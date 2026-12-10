@@ -18068,5 +18068,209 @@
         }
       }
     ]
+  },
+  {
+    "title": "Mirror trick",
+    "description": "Light the sensor behind the wall. The socket is already on.",
+    "hint": "Place the laser, wire the socket to it, then angle the mirror toward the sensor.",
+    "parts": [
+      {
+        "id": "challenge-socket",
+        "kind": "wallSocket",
+        "x": 60,
+        "y": 380,
+        "a": 0,
+        "switchOn": true
+      },
+      {
+        "id": "challenge-wall",
+        "kind": "wall",
+        "x": 420,
+        "y": 170,
+        "a": 0
+      },
+      {
+        "id": "challenge-eye",
+        "kind": "lightSensor",
+        "x": 560,
+        "y": 100,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-eye",
+        "kind": "state",
+        "state": "on",
+        "holdTicks": 10,
+        "x": 560,
+        "y": 100
+      }
+    ],
+    "inventory": {
+      "laser": 1,
+      "mirror": 1
+    },
+    "budget": 2,
+    "wires": 1
+  },
+  {
+    "title": "Burning glass",
+    "description": "Use the sunlight to light the fuse.",
+    "hint": "Hold the magnifier above the fuse so its focus lands on the cord.",
+    "parts": [
+      {
+        "id": "challenge-sun",
+        "kind": "sunWindow",
+        "x": 400,
+        "y": 40,
+        "a": 0
+      },
+      {
+        "id": "challenge-fuse",
+        "kind": "fuse",
+        "x": 400,
+        "y": 400,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-fuse",
+        "kind": "light",
+        "x": 400,
+        "y": 400
+      }
+    ],
+    "inventory": {
+      "magnifier": 1
+    },
+    "budget": 1
+  },
+  {
+    "title": "Torch button",
+    "description": "The ball will switch on the flashlight. Make its light count.",
+    "hint": "Put the light sensor where the flashlight beams land.",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "steel",
+        "x": 300,
+        "y": 100,
+        "a": 0
+      },
+      {
+        "id": "challenge-eye",
+        "kind": "lightSensor",
+        "x": 600,
+        "y": 380,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-eye",
+        "kind": "state",
+        "state": "on",
+        "holdTicks": 10,
+        "x": 600,
+        "y": 380
+      }
+    ],
+    "inventory": {
+      "flashlight": 1
+    },
+    "budget": 1
+  },
+  {
+    "title": "Solar relay",
+    "description": "Blow the cork ball off the shelf. The falling ball switches on the socket of the laser.",
+    "hint": "Place the solar panel in one prism beam and wire it to the motor.",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "steel",
+        "x": 60,
+        "y": 20,
+        "a": 0
+      },
+      {
+        "id": "challenge-socket",
+        "kind": "wallSocket",
+        "x": 60,
+        "y": 160,
+        "a": 0
+      },
+      {
+        "id": "challenge-laser",
+        "kind": "laser",
+        "x": 140,
+        "y": 90,
+        "a": 0
+      },
+      {
+        "id": "challenge-prism",
+        "kind": "prism",
+        "x": 250,
+        "y": 90,
+        "a": 0
+      },
+      {
+        "id": "challenge-motor",
+        "kind": "electricMotor",
+        "x": 340,
+        "y": 200,
+        "a": 0
+      },
+      {
+        "id": "challenge-fan",
+        "kind": "beltFan",
+        "x": 430,
+        "y": 303,
+        "a": 0
+      },
+      {
+        "id": "challenge-shelf",
+        "kind": "shortBeam",
+        "x": 520,
+        "y": 330,
+        "a": 0
+      },
+      {
+        "id": "challenge-cargo",
+        "kind": "cork",
+        "x": 520,
+        "y": 303,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor",
+        "kind": "longBeam",
+        "x": 640,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-wall",
+        "kind": "wall",
+        "x": 760,
+        "y": 380,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-cargo",
+        "kind": "deliver",
+        "x": 725,
+        "y": 393
+      }
+    ],
+    "inventory": {
+      "solarPanel": 1
+    },
+    "budget": 1,
+    "transmissions": 1,
+    "wires": 2
   }
 ]

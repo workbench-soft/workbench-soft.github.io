@@ -3,6 +3,7 @@ import { toyGeometry } from './gpu-toy-detail.ts';
 import { runnerGeometry } from './gpu-runner-detail.ts';
 import { applianceGeometry } from './gpu-appliance-detail.ts';
 import { propGeometry } from './gpu-prop-detail.ts';
+import { lightGeometry } from './gpu-light-detail.ts';
 import { pivotGeometry } from './gpu-pivot-detail.ts';
 import { BoxGeometry, CylinderGeometry, TorusGeometry, type BufferGeometry } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -25,6 +26,7 @@ export function detailGeometry(kind: Kind): BufferGeometry | undefined {
   if (spec.fire || spec.breakable || spec.launcher || spec.strike || kind === 'detonator')
     return fireGeometry(kind, spec);
   if (spec.appliance) return applianceGeometry(spec.appliance, spec.w, spec.h);
+  if (spec.light) return lightGeometry(spec.light, spec.w, spec.h);
   if (spec.pneumatic) return pneumaticGeometry(spec.pneumatic);
   if (spec.buoyancy) return balloonGeometry(spec.w / 2);
   if (kind === 'hamster' || kind === 'switchedHamster') return undefined;

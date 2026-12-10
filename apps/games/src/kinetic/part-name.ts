@@ -20,6 +20,8 @@ import { applianceCopy } from './appliance-copy.ts';
 import { APPLIANCE_PARTS } from '../shared/machine-appliance-catalog.ts';
 import { launcherCopy, launcherDetails } from './launcher-copy.ts';
 import { LAUNCHER_PARTS } from '../shared/machine-launcher-catalog.ts';
+import { lightCopy, lightDetails } from './light-copy.ts';
+import { LIGHT_PARTS } from '../shared/machine-light-catalog.ts';
 
 type NameCopy = (locale?: string) => Partial<Record<Kind, string>>;
 
@@ -38,6 +40,7 @@ const LOCALIZED: Partial<Record<Kind, NameCopy>> = {
   ...Object.fromEntries(PROP_KINDS.map((kind) => [kind, propCopy])),
   ...Object.fromEntries(Object.keys(LAUNCHER_PARTS).map((kind) => [kind, launcherCopy])),
   ...Object.fromEntries(Object.keys(NAIL_PARTS).map((kind) => [kind, nailCopy])),
+  ...Object.fromEntries(Object.keys(LIGHT_PARTS).map((kind) => [kind, lightCopy])),
 };
 
 // Library text of kinds whose description lives in a 9-language catalogue.
@@ -52,6 +55,9 @@ const DETAILS: Partial<Record<Kind, NameCopy>> = {
   ...Object.fromEntries(PROP_KINDS.map((kind) => [kind, (locale?: string) => propCopy(locale).detail])),
   ...Object.fromEntries(Object.keys(LAUNCHER_PARTS).map((kind) => [kind, launcherDetails])),
   ...Object.fromEntries(Object.keys(NAIL_PARTS).map((kind) => [kind, (locale?: string) => nailCopy(locale).detail])),
+  ...Object.fromEntries(
+    Object.keys(LIGHT_PARTS).map((kind) => [kind, (locale?: string) => lightDetails(PARTS, locale)]),
+  ),
 };
 
 export function partDetail(kind: Kind, locale?: string): string | undefined {

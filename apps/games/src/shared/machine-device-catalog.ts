@@ -7,6 +7,7 @@ import { NAIL_PARTS } from './machine-nail-catalog.ts';
 import { FIRE_PARTS } from './machine-fire-catalog.ts';
 import { APPLIANCE_PARTS } from './machine-appliance-catalog.ts';
 import { LAUNCHER_PARTS } from './machine-launcher-catalog.ts';
+import { LIGHT_PARTS } from './machine-light-catalog.ts';
 
 // The tail of PARTS. W18 genre families append their part objects here,
 // after the W03 catapults and chains, so `machine-catalog.ts` stays small.
@@ -20,4 +21,5 @@ export const DEVICE_PARTS = {
   ...PROP_PARTS,
   ...LAUNCHER_PARTS,
   ...NAIL_PARTS,
+  ...LIGHT_PARTS,
 } as const;
