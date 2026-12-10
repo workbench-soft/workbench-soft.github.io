@@ -25,6 +25,26 @@ Difficulty and expected time are author estimates. Independent human playtest
 acceptance remains open; automated physics verification does not establish
 that a puzzle is easy, enjoyable or well explained.
 
+## Map, stars and Skip for now
+
+The map's chapter cards each have an illustration, solved and star counts, the
+difficulty range and the expected minutes. Every chapter stays open. The first
+chapter with unfinished missions is marked **Recommended next**, and
+**Continue** opens the next unsolved mission on that path, or the last
+campaign mission you played.
+
+Each mission gives up to three stars, all kept on this device:
+
+1. Solve it.
+2. Use at most two hints.
+3. Use no more parts than its par, the part count of the reference solution.
+
+**Skip for now** under the goals moves to the next mission and marks this one
+as skipped. Skipped missions leave the recommended path and show a Skipped tag;
+solving one later clears the tag. The win panel shows the stars earned, the
+best parts and time, a personal-best flag, and **Replay**, **Next mission**,
+**Back to the campaign map** and **Invite**.
+
 ## Hints, progress and replay
 
 Hints reveal one step at a time: the concept, a direction or placement strategy,

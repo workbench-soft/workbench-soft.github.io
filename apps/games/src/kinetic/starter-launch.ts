@@ -5,11 +5,13 @@ import { tutorialCanLeave } from './tutorial-observation.ts';
 import { tutorialDestinationUrl } from './tutorial-launch.ts';
 import { browserStorage } from './library-preferences.ts';
 import { captureView, VIEW_KEY } from './view-preferences.ts';
+import { markTogether } from './together-launch.ts';
 
 export async function openStarterWorkshop(
   editor: EditorState,
   example: StarterExample | 'blank',
   current: () => boolean,
+  together = false,
 ) {
   if (!current() || !tutorialCanLeave(editor)) throw new Error('Workshop is still saving.');
   const blueprint =
@@ -26,5 +28,6 @@ export async function openStarterWorkshop(
   }
   const next = tutorialDestinationUrl({ kind: 'room', id: room }, new URL(location.href));
   next.hash = 'sample-' + example;
+  if (together) markTogether(room);
   location.assign(next);
 }

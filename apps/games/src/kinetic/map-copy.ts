@@ -14,7 +14,7 @@ export type MapCopy = {
   minutes: string;
   skipped: string;
   status: Record<ChapterStatus, string>;
-  levels: readonly [string, string, string, string, string];
+  levels: readonly string[];
   range: string;
   continue: string;
   continueTip: string;

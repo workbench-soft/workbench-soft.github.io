@@ -6,6 +6,7 @@ import { TutorialPreferences } from './TutorialPreferences.tsx';
 import { TutorialReset } from './TutorialReset.tsx';
 import { TutorialPreview } from './TutorialPreview.tsx';
 import { StarterModes } from './StarterModes.tsx';
+import { LandingSlot } from './LandingSlot.tsx';
 import { KineticPrivacyLink } from './KineticPrivacyLink.tsx';
 import { tutorialGuidanceCopy } from '../../kinetic/tutorial-guidance-copy.ts';
 
@@ -44,6 +45,14 @@ export function TutorialWelcome({ session, copy, request, onStart, onResume, onW
           {copy.close}
         </button>
       </div>
+      <LandingSlot
+        session={session}
+        busy={busy}
+        opened={opened}
+        onClose={close}
+        onCampaign={campaign}
+        onLaunch={start}
+      />
       <TutorialReset key={request} session={session} busy={busy} />
       <StarterModes
         language={session.language === 'ru' ? 'ru' : navigator.language}

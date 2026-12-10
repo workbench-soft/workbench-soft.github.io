@@ -43,10 +43,12 @@ const image = new URL(asset('/kinetic-share.png'), Astro.site).href;
       import { bindLanguageSetting } from '../kinetic/language-control.ts';
       import { mountFeedback } from '../kinetic/feedback-ui.ts';
       import { mountPanels } from '../kinetic/panel-ui.ts';
+      import { bindNativeShell } from '../kinetic/native-shell.ts';
       mountPanels();
       bindLanguageSetting();
       mountFeedback();
       start();
+      void bindNativeShell();
     </script>
   </body>
 </html>

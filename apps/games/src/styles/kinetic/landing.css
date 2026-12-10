@@ -1,0 +1,96 @@
+/* W11 landing at the top of the start dialog. */
+.kinetic-landing {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.landing-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 260px);
+  gap: 12px;
+  align-items: center;
+}
+.landing-hero h2 {
+  margin: 0 0 6px;
+  font-size: 24px;
+}
+.landing-preview {
+  margin: 0;
+}
+.landing-preview svg {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  background: #192a37;
+}
+.landing-ramp {
+  fill: #7fc4e8;
+}
+.landing-floor {
+  stroke: #4d677a;
+  stroke-width: 3;
+}
+.landing-ball {
+  fill: #f2d27a;
+}
+.landing-domino {
+  fill: #d0ffda;
+}
+.landing-preview[data-phase='running'] .landing-ball {
+  animation: landing-roll 1s ease-in forwards;
+}
+.landing-preview[data-phase='running'] .landing-domino {
+  animation: landing-topple 0.35s ease-in forwards;
+}
+.landing-preview[data-phase='done'] .landing-ball {
+  transform: translate(118px, 81px);
+}
+.landing-preview[data-phase='done'] .landing-domino {
+  transform: rotate(80deg);
+}
+@keyframes landing-roll {
+  60% {
+    transform: translate(92px, 58px);
+  }
+  to {
+    transform: translate(118px, 81px);
+  }
+}
+@keyframes landing-topple {
+  to {
+    transform: rotate(80deg);
+  }
+}
+.landing-preview figcaption {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 6px;
+}
+.landing-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 8px;
+}
+.landing-actions button {
+  display: grid;
+  gap: 2px;
+  min-height: 56px;
+  padding: 8px 12px;
+  text-align: left;
+}
+.landing-action span {
+  color: #bdd0df;
+  font-size: 13px;
+}
+@media (max-width: 560px) {
+  .landing-hero {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .landing-preview .landing-ball,
+  .landing-preview .landing-domino {
+    animation: none !important;
+  }
+}

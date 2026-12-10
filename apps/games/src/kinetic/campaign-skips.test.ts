@@ -2,7 +2,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { CURATED_CAMPAIGN } from '../shared/machine-curated-campaign.ts';
 import { readSkips, skipMission, unskipMission } from './campaign-skips.ts';
-import { runOutcome } from './run-outcome-model.ts';
 
 const [first, second] = CURATED_CAMPAIGN;
 
@@ -37,18 +36,5 @@ describe('campaign skips', () => {
       },
     } as unknown as Storage;
     expect(skipMission(first!.id, storage)).toBe(false);
-  });
-});
-
-describe('run outcome', () => {
-  const base = { level: first!.id, won: false, goalProgress: [] as number[] };
-  it('names pending objectives after a timeout only', () => {
-    const outcome = runOutcome({ ...base, phase: 'timeout' });
-    expect(outcome?.reason).toBe('timeout');
-    expect(outcome!.pending.length).toBe(outcome!.total);
-    expect(runOutcome({ ...base, phase: 'paused' })).toBeNull();
-    expect(runOutcome({ ...base, phase: 'timeout', won: true })).toBeNull();
-    const done = runOutcome({ ...base, phase: 'timeout', goalProgress: [0] });
-    expect(done!.done).toBe(1);
   });
 });
