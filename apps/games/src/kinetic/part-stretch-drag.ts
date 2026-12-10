@@ -17,7 +17,8 @@ export const stretching = (s: EditorState) => drags.has(s);
 export function beginStretchDrag(s: EditorState, event: { clientX: number; clientY: number }) {
   const rect = s.board.getBoundingClientRect();
   const handle = stretchHandles(s).find(
-    (item) => Math.hypot(event.clientX - rect.left - item.x, event.clientY - rect.top - item.y) <= STRETCH_TARGET_RADIUS,
+    (item) =>
+      Math.hypot(event.clientX - rect.left - item.x, event.clientY - rect.top - item.y) <= STRETCH_TARGET_RADIUS,
   );
   const base = handle && s.design.parts.find((part) => part.id === s.selected);
   if (!handle || !base) return false;

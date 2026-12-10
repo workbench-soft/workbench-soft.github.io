@@ -17,7 +17,8 @@ const axes = new Map<Kind, 'w' | 'h' | undefined>();
 function plainAxis(spec: PartSpec): 'w' | 'h' | undefined {
   if (!spec.fixed || spec.round) return undefined;
   const extra = Object.keys(spec).filter((key) => !PLAIN.has(key));
-  if (extra.some((key) => key !== 'detail' && key !== 'oneWay' && key !== 'belt' && key !== 'stretch')) return undefined;
+  if (extra.some((key) => key !== 'detail' && key !== 'oneWay' && key !== 'belt' && key !== 'stretch'))
+    return undefined;
   if (spec.w >= spec.h * LONG) return 'w';
   return spec.h >= spec.w * LONG ? 'h' : undefined;
 }

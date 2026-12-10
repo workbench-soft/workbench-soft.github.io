@@ -21,7 +21,14 @@ export function bindPointerMove(s: EditorState, defer = (_event: PointerEvent) =
       s.oy = e.clientY - s.pan.y;
     }
     const p = world(s, e);
-    if (!s.pan && !moveStretchDrag(s, p) && !moveRotationDrag(s, p, e.shiftKey) && !moveMarquee(s, e) && !moveGroupDrag(s, p)) movePartDrag(s, p);
+    if (
+      !s.pan &&
+      !moveStretchDrag(s, p) &&
+      !moveRotationDrag(s, p, e.shiftKey) &&
+      !moveMarquee(s, e) &&
+      !moveGroupDrag(s, p)
+    )
+      movePartDrag(s, p);
     s.ghost = p;
     if (s.placement) updatePlacement(s);
     const now = performance.now();
