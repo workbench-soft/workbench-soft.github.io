@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
 import { AUTHORED, authoredId } from '../src/shared/machine-authored.ts';
 import { WALLED_MISSIONS } from '../src/shared/walled/missions.ts';
-import { openPanel, selectPart } from './kinetic-panel-smoke-support.ts';
+import { groupPoint, resetGroupView } from './kinetic-group-support.ts';
+import { openPanel, paint, selectPart } from './kinetic-panel-smoke-support.ts';
 import { waitForPhase } from './kinetic-smoke-helpers.ts';
 
 const partIds = (page: Page) =>
@@ -26,20 +27,17 @@ export async function walledSmoke(page: Page) {
   );
   assert.ok((await page.locator('#terrain-summary li').count()) > 0, 'The objective lists the walls and the niche');
   const before = await partIds(page);
+  await resetGroupView(page);
   await openPanel(page, 'library');
   await page.locator('[data-kind="' + ramp.kind + '"]').press('Enter');
-  await openPanel(page, 'inspector');
-  await page.locator('#place-center').press('Enter');
+  await paint(page);
+  // The centre is outside the allowed niche. Place directly near the socket.
+  const point = await groupPoint(page, { x: ramp.x + 6, y: ramp.y - 4 });
+  await page.mouse.click(point.x, point.y);
   await page.waitForFunction((old) => document.querySelectorAll('#part-picker option').length > old.length, before);
   const id = (await partIds(page)).find((candidate) => !before.includes(candidate));
   assert.ok(id);
   await selectPart(page, id);
-  const precise = page.locator('#precise-panel details');
-  if ((await precise.getAttribute('open')) === null) await precise.locator('summary').press('Enter');
-  // A pose a few pixels off the niche: the server seats it at the niche pose.
-  await page.locator('#precise-x').fill(String(Math.round(ramp.x) + 6));
-  await page.locator('#precise-y').fill(String(Math.round(ramp.y) - 4));
-  await page.locator('#apply-pose').press('Enter');
   await page.waitForFunction(
     ({ x, y }) =>
       Math.abs(Number(document.getElementById('pos-x')?.textContent) - x) < 1.5 &&

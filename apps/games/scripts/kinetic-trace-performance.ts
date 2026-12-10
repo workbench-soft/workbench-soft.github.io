@@ -23,6 +23,9 @@ export async function tracePerformance(page: Page) {
     await paint(page);
     const probe = await traceProbe(page);
     try {
+      // DOM and canvas layout can queue a final paint after a recording import.
+      // A continuous frame loop cannot satisfy this bounded quiescence check.
+      await page.waitForFunction((value) => value.idleFor() >= 200, probe, { polling: 50, timeout: 3000 });
       await probe.evaluate((value) => value.reset());
       await page.waitForTimeout(650);
       const idle = await probe.evaluate((value) => value.read());
