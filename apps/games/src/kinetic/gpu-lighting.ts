@@ -1,12 +1,4 @@
-import {
-  Color,
-  DirectionalLight,
-  HemisphereLight,
-  Mesh,
-  PlaneGeometry,
-  ShadowMaterial,
-  type Scene,
-} from 'three';
+import { Color, DirectionalLight, HemisphereLight, Mesh, PlaneGeometry, ShadowMaterial, type Scene } from 'three';
 
 /** The board centre in 3D space; the key light aims here so shadows fall the same way everywhere. */
 const CENTRE = { x: 480, y: -310 };

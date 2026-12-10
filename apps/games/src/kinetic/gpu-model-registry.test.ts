@@ -59,7 +59,9 @@ describe('Registry-driven 3D models', () => {
   });
 
   it('keeps far silhouettes cheaper than near bodies and low cheaper than high', () => {
-    const costlier = kinds.filter(hasFarLevel).filter((kind) => vertices(kind, 'high', 'far') > vertices(kind, 'high', 'near'));
+    const costlier = kinds
+      .filter(hasFarLevel)
+      .filter((kind) => vertices(kind, 'high', 'far') > vertices(kind, 'high', 'near'));
     expect(costlier).toEqual([]);
     expect(vertices('crate', 'low', 'near')).toBeLessThan(vertices('crate', 'high', 'near'));
     expect(vertices('pulleyLarge', 'low', 'near')).toBeLessThan(vertices('pulleyLarge', 'high', 'near'));

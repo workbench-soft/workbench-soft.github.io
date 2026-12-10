@@ -4,14 +4,14 @@ Kinetic looks like a toy engineering workshop: chunky bevelled parts on a dark b
 
 ## Palette
 
-| Role               | Colour     | Where it shows                          |
-| ------------------ | ---------- | --------------------------------------- |
-| Bench background   | `#132433`  | 3D scene and 2D canvas                  |
-| Grid lines         | `#365267`  | Major grid, every quality tier          |
-| Mechanism metal    | `#243b50`  | Axles, teeth, slats, fulcrum stands     |
-| Selection and goal | `#a9f3ba`  | Selection outline, pulses, goal target  |
-| Signal on          | `#edffa0`  | Signal lamps on powered parts           |
-| Part hue           | per kind   | `color` in the part registry tints each |
+| Role               | Colour    | Where it shows                          |
+| ------------------ | --------- | --------------------------------------- |
+| Bench background   | `#132433` | 3D scene and 2D canvas                  |
+| Grid lines         | `#365267` | Major grid, every quality tier          |
+| Mechanism metal    | `#243b50` | Axles, teeth, slats, fulcrum stands     |
+| Selection and goal | `#a9f3ba` | Selection outline, pulses, goal target  |
+| Signal on          | `#edffa0` | Signal lamps on powered parts           |
+| Part hue           | per kind  | `color` in the part registry tints each |
 
 - **Part hue** each kind keeps one hue from the registry. The material class changes roughness and shine, not the hue.
 - **Contrast** labels on parts use light text with a dark outline, so they stay readable on any hue.
@@ -20,17 +20,17 @@ Kinetic looks like a toy engineering workshop: chunky bevelled parts on a dark b
 
 The renderer shares one finish per material class. `gpu-model-family.ts` picks the class from the part name, then falls back to plastic.
 
-| Class   | Look                       | Example parts                    |
-| ------- | -------------------------- | -------------------------------- |
-| wood    | matte, warm                | timber track, crate, domino      |
-| metal   | soft shine, darker         | steel rail, gears, magnets       |
-| brass   | warm shine                 | brass ball, finish bell          |
-| rubber  | very matte                 | rubber ball, bouncer, grip track |
-| glass   | glossy, see-through        | glass marble                     |
-| ice     | glossy, slightly clear     | ice slide                        |
-| foam    | flat, soft                 | foam block, felt pad, cushion    |
-| stone   | rough                      | brick                            |
-| plastic | satin                      | circuits, blowers, toys          |
+| Class   | Look                   | Example parts                    |
+| ------- | ---------------------- | -------------------------------- |
+| wood    | matte, warm            | timber track, crate, domino      |
+| metal   | soft shine, darker     | steel rail, gears, magnets       |
+| brass   | warm shine             | brass ball, finish bell          |
+| rubber  | very matte             | rubber ball, bouncer, grip track |
+| glass   | glossy, see-through    | glass marble                     |
+| ice     | glossy, slightly clear | ice slide                        |
+| foam    | flat, soft             | foam block, felt pad, cushion    |
+| stone   | rough                  | brick                            |
+| plastic | satin                  | circuits, blowers, toys          |
 
 ## Lighting
 
@@ -52,18 +52,18 @@ The renderer shares one finish per material class. `gpu-model-family.ts` picks t
 
 Manual comparison uses these parts. Each one MUST read as the object named here at 100% zoom in 3D and 2D.
 
-| Part          | Model family | Must show                                   |
-| ------------- | ------------ | ------------------------------------------- |
-| Wooden crate  | crate        | two planks and a diagonal brace             |
-| Domino        | domino       | the groove across the face                  |
-| Timber track  | track        | bolts near both ends                        |
-| Motor wheel   | wheel        | round tyre, hub and 3 spokes                |
-| Large gear    | gear         | teeth standing past the rim                 |
-| Large pulley  | pulley       | a V groove around the rim                   |
-| Pivot lever   | lever        | an axle and a fixed stand under it          |
-| Conveyor belt | conveyor     | rounded ends and slats that move while run  |
-| AND gate      | circuit      | the AND label and 2 terminal posts          |
-| Hamster wheel | hamster      | an upright hamster whose feet run           |
+| Part          | Model family | Must show                                  |
+| ------------- | ------------ | ------------------------------------------ |
+| Wooden crate  | crate        | two planks and a diagonal brace            |
+| Domino        | domino       | the groove across the face                 |
+| Timber track  | track        | bolts near both ends                       |
+| Motor wheel   | wheel        | round tyre, hub and 3 spokes               |
+| Large gear    | gear         | teeth standing past the rim                |
+| Large pulley  | pulley       | a V groove around the rim                  |
+| Pivot lever   | lever        | an axle and a fixed stand under it         |
+| Conveyor belt | conveyor     | rounded ends and slats that move while run |
+| AND gate      | circuit      | the AND label and 2 terminal posts         |
+| Hamster wheel | hamster      | an upright hamster whose feet run          |
 
 ## Type and UI components
 

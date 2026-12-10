@@ -20,11 +20,7 @@ export function draw(s: EditorState, now: number) {
   s.previousFrame = now;
   const wasMoving = Math.hypot(s.velocity.x, s.velocity.y) > 0.02;
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const coasting =
-    !s.pan &&
-    !s.turning &&
-    !s.touch.points.size &&
-    advanceCamera(s, dt, reducedMotion);
+  const coasting = !s.pan && !s.turning && !s.touch.points.size && advanceCamera(s, dt, reducedMotion);
   if (wasMoving) s.dirty = true;
   for (const [id, cursor] of s.cursors) {
     if (now - cursor.at > 3000) {
@@ -66,7 +62,16 @@ export function draw(s: EditorState, now: number) {
     try {
       s.scene?.render(
         s.current.values(),
-        { width: s.width, height: s.height, scale: s.scale, ox: s.ox, oy: s.oy, yaw: s.yaw, pitch: s.pitch, roll: s.roll },
+        {
+          width: s.width,
+          height: s.height,
+          scale: s.scale,
+          ox: s.ox,
+          oy: s.oy,
+          yaw: s.yaw,
+          pitch: s.pitch,
+          roll: s.roll,
+        },
         s.running,
         now,
       );

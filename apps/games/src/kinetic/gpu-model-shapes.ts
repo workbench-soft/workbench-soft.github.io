@@ -1,4 +1,12 @@
-import { BoxGeometry, CylinderGeometry, LatheGeometry, Shape, ExtrudeGeometry, Vector2, type BufferGeometry } from 'three';
+import {
+  BoxGeometry,
+  CylinderGeometry,
+  LatheGeometry,
+  Shape,
+  ExtrudeGeometry,
+  Vector2,
+  type BufferGeometry,
+} from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
@@ -6,7 +14,9 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 export function merge(pieces: BufferGeometry[]) {
   // Keep shared vertices when every piece is indexed; mixed inputs must all drop their index.
   const indexed = pieces.every((piece) => piece.index);
-  const geometry = mergeGeometries(indexed ? pieces : pieces.map((piece) => (piece.index ? piece.toNonIndexed() : piece)));
+  const geometry = mergeGeometries(
+    indexed ? pieces : pieces.map((piece) => (piece.index ? piece.toNonIndexed() : piece)),
+  );
   for (const piece of pieces) piece.dispose();
   return geometry;
 }
@@ -36,37 +46,6 @@ export function chamferedDisc(radius: number, depth: number, radial: number, cha
     ],
     radial,
   );
-}
-
-/** A pulley rim with a V groove that a belt visibly sits in. */
-export function groovedPulley(radius: number, depth: number, radial: number) {
-  const d = depth / 2;
-  const groove = Math.min(6, radius * 0.25);
-  return revolve(
-    [
-      [0, -d],
-      [radius - 1.5, -d],
-      [radius, -d + 1.5],
-      [radius, -d + 3],
-      [radius - groove, 0],
-      [radius, d - 3],
-      [radius, d - 1.5],
-      [radius - 1.5, d],
-      [0, d],
-    ],
-    radial,
-  );
-}
-
-/** A tyre with a rounded tread around a recessed hub. */
-export function tyredWheel(radius: number, depth: number, radial: number) {
-  const d = depth / 2;
-  const tread: [number, number][] = [];
-  for (let i = 0; i <= 6; i++) {
-    const t = -Math.PI / 2 + (i * Math.PI) / 6;
-    tread.push([radius - d + Math.cos(t) * d, Math.sin(t) * d]);
-  }
-  return revolve([[0, -d + 2], [radius - d - 2, -d + 2], ...tread, [radius - d - 2, d - 2], [0, d - 2]], radial);
 }
 
 /** Round fastener heads on the front face, at the given local x/y points. */

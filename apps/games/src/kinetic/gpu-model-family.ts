@@ -63,11 +63,17 @@ const MATERIAL_WORDS: readonly [MaterialClass, RegExp][] = [
   ['glass', /\bglass\b/],
   ['ice', /\bice\b/],
   ['brass', /brass|bell|gong/],
-  ['metal', /steel|iron|metal|bearing|rail|magnet|repeller|bracket|winch|gear|pinion|pulley|flywheel|clutch|\brack\b|carriage|lifting block|hamster/],
+  [
+    'metal',
+    /steel|iron|metal|bearing|rail|magnet|repeller|bracket|winch|gear|pinion|pulley|flywheel|clutch|\brack\b|carriage|lifting block|hamster/,
+  ],
   ['rubber', /rubber|bouncer|bumper|grip|squeak|trampoline|post|balloon/],
   ['foam', /foam|felt|cushion|padded|cork/],
   ['stone', /brick/],
-  ['wood', /wood|timber|crate|domino|lever|seesaw|door|pendulum|chute|funnel|tunnel|corner|basket|shelf|platform|ramp|beam|wall|track|sizing/],
+  [
+    'wood',
+    /wood|timber|crate|domino|lever|seesaw|door|pendulum|chute|funnel|tunnel|corner|basket|shelf|platform|ramp|beam|wall|track|sizing/,
+  ],
 ];
 
 export function materialOf(kind: Kind, spec: PartSpec = PARTS[kind]): MaterialClass {

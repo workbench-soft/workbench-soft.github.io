@@ -1443,23 +1443,23 @@ superseded by #800.
 
 ## Что остаётся
 
-| Пакет | Статус   | Следующие обязательные результаты                                                        |
-| ----- | -------- | ---------------------------------------------------------------------------------------- |
-| W01   | PARTIAL  | Timing drift, capacity, benchmark, observability, release hardening                      |
-| W02   | PARTIAL  | Versioned domain/schema/protocol, migration, validation                                  |
-| W03   | PARTIAL  | Механические семейства, joints, catalogue target и тесты                                 |
-| W04   | PARTIAL  | Runtime deployed; physical devices and independent manual acceptance                     |
-| W05   | PARTIAL  | Independent C02: ≥5 unfamiliar/chapter; ≥80% unaided tutorial                            |
-| W06   | VERIFIED | None for W06; global W05/W13/W15 gates remain open                                       |
-| W07   | PARTIAL  | Endpoint/rotation/alignment, placement, step/speed/trace/replay and manual device gates  |
+| Пакет | Статус   | Следующие обязательные результаты                                                                |
+| ----- | -------- | ------------------------------------------------------------------------------------------------ |
+| W01   | PARTIAL  | Timing drift, capacity, benchmark, observability, release hardening                              |
+| W02   | PARTIAL  | Versioned domain/schema/protocol, migration, validation                                          |
+| W03   | PARTIAL  | Механические семейства, joints, catalogue target и тесты                                         |
+| W04   | PARTIAL  | Runtime deployed; physical devices and independent manual acceptance                             |
+| W05   | PARTIAL  | Independent C02: ≥5 unfamiliar/chapter; ≥80% unaided tutorial                                    |
+| W06   | VERIFIED | None for W06; global W05/W13/W15 gates remain open                                               |
+| W07   | PARTIAL  | Endpoint/rotation/alignment, placement, step/speed/trace/replay and manual device gates          |
 | W08   | PARTIAL  | Manual art comparison, real-GPU phone frame times, physical listening, native audio interruption |
-| W09   | PARTIAL  | N01–N08: protocol, permissions, history, roles, turns, competition                       |
-| W10   | PARTIAL  | Authenticated profile/account sync, device/native lifecycle and remaining PRG acceptance |
-| W11   | PARTIAL  | Guided practice verified; P01 study, landing, map, progression and platform parity       |
-| W12   | OPEN     | Authoring, validation, publish/fork, moderation                                          |
-| W13   | PARTIAL  | EN/RU, manual WCAG, screen reader, real-device parity                                    |
-| W14   | PARTIAL  | Auth/capability, abuse, fuzz, security/operations                                        |
-| W15   | OPEN     | Независимый полный acceptance, stress, rollback, live smoke                              |
+| W09   | PARTIAL  | N01–N08: protocol, permissions, history, roles, turns, competition                               |
+| W10   | PARTIAL  | Authenticated profile/account sync, device/native lifecycle and remaining PRG acceptance         |
+| W11   | PARTIAL  | Guided practice verified; P01 study, landing, map, progression and platform parity               |
+| W12   | OPEN     | Authoring, validation, publish/fork, moderation                                                  |
+| W13   | PARTIAL  | EN/RU, manual WCAG, screen reader, real-device parity                                            |
+| W14   | PARTIAL  | Auth/capability, abuse, fuzz, security/operations                                                |
+| W15   | OPEN     | Независимый полный acceptance, stress, rollback, live smoke                                      |
 
 ## Текущий стек и границы
 

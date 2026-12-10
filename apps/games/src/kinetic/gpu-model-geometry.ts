@@ -3,7 +3,8 @@ import { PARTS, type Kind } from '../shared/machine.ts';
 import { compoundGeometry } from './gpu-compound-geometry.ts';
 import { cageGeometry } from './gpu-hamster.ts';
 import { familyOf } from './gpu-model-family.ts';
-import { bevelledBlock, bolts, chamferedDisc, groovedPulley, merge, stadium, tyredWheel } from './gpu-model-shapes.ts';
+import { bevelledBlock, bolts, chamferedDisc, merge, stadium } from './gpu-model-shapes.ts';
+import { endPoints, groovedPulley, tyredWheel } from './gpu-model-rims.ts';
 import { qualityProfile, type RenderTier } from './scene-quality.ts';
 
 export const BODY_DEPTH = 15;
@@ -62,15 +63,25 @@ function nearGeometry(kind: Kind, tier: RenderTier): BufferGeometry {
         new BoxGeometry(w * 0.6, 1.5, 1).translate(0, 0, BODY_DEPTH / 2 + 0.5),
       ]);
     case 'track':
-      return slab(w, h, tier, h >= 10 ? [[-w / 2 + 9, 0], [w / 2 - 9, 0]] : []);
+      return slab(w, h, tier, h >= 10 ? endPoints(w, 'x') : []);
     case 'wall':
-      return slab(w, h, tier, w >= 10 ? [[0, h / 2 - 9], [0, -h / 2 + 9]] : []);
+      return slab(w, h, tier, w >= 10 ? endPoints(h, 'y') : []);
     case 'arm':
     case 'lever':
       return slab(w, h, tier);
     case 'circuit':
       // Two terminal posts show where wires attach.
-      return slab(w, h, tier, w >= 30 && h >= 20 ? [[-w / 2 + 6, -h / 2 + 6], [w / 2 - 6, -h / 2 + 6]] : []);
+      return slab(
+        w,
+        h,
+        tier,
+        w >= 30 && h >= 20
+          ? [
+              [-w / 2 + 6, -h / 2 + 6],
+              [w / 2 - 6, -h / 2 + 6],
+            ]
+          : [],
+      );
     default:
       return slab(w, h, tier);
   }

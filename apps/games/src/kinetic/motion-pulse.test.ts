@@ -1,7 +1,15 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { Link, Part } from '../shared/machine.ts';
 import { part } from '../shared/machine-puzzle-builder.ts';
-import { BULK_CHANGE, MAX_PULSES, PULSE_MS, livePulses, notePulses, paintPulses, type PulseView } from './motion-pulse.ts';
+import {
+  BULK_CHANGE,
+  MAX_PULSES,
+  PULSE_MS,
+  livePulses,
+  notePulses,
+  paintPulses,
+  type PulseView,
+} from './motion-pulse.ts';
 import { paintAcceleratedLabel } from './accelerated-labels.ts';
 
 function view(parts: Part[] = [], links: Link[] = []): PulseView & { current: Map<string, Part> } {

@@ -51,12 +51,7 @@ export function mountGeometry() {
 }
 
 /** Creates the instanced meshes for one kind, with shared materials from the library. */
-export function createBatch(
-  scene: Scene,
-  kind: Kind,
-  materials: MaterialLibrary,
-  tier: RenderTier = 'high',
-): Batch {
+export function createBatch(scene: Scene, kind: Kind, materials: MaterialLibrary, tier: RenderTier = 'high'): Batch {
   const shadows = tier === 'high';
   const family = familyOf(kind);
   const near = bodyGeometry(kind, tier, 'near');
