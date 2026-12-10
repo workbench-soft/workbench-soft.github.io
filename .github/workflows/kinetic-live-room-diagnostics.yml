@@ -6,6 +6,7 @@ on:
     branches: [main]
     paths:
       - 'scripts/kinetic-room-observability*.ts'
+      - 'scripts/live-quota-*.ts'
       - '.github/workflows/kinetic-live-room-diagnostics.yml'
   workflow_dispatch:
 
@@ -33,7 +34,7 @@ jobs:
           persist-credentials: false
       - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78
       - name: Test scoped telemetry projection
-        run: mise x -- node --test scripts/kinetic-room-observability*.test.ts
+        run: mise x -- node --test scripts/kinetic-room-observability*.test.ts scripts/live-quota-*.test.ts
       # A push runs only the tests above. Live probes run on dispatch, while today's writes allow.
       - name: Diagnose a disposable anonymous room admission
         if: needs.quota.outputs.run == 'true'
