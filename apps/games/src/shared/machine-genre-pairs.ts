@@ -11,4 +11,10 @@ export const GENRE_PAIRS: Partial<Record<Kind, readonly Kind[]>> = {
   conveyor: ['crate', 'ball'],
   trampoline: ['rubber', 'ball'],
   balloon: ['ropeAnchor'],
+  candle: ['fuse', 'match', 'rocket'],
+  fuse: ['dynamite', 'powderKeg'],
+  flint: ['powderKeg', 'match'],
+  detonator: ['dynamite'],
+  dynamite: ['brickPanel', 'plankWall'],
+  powderKeg: ['rocket', 'brickPanel'],
 };

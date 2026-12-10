@@ -25,6 +25,8 @@ export function mechanismContract(kind: Kind) {
     massOffset: { x: spec.massOffsetX ?? 0, unit: 'px' },
     compliance: spec.compliant,
     toy: spec.toy,
+    fire: spec.fire,
+    breakable: spec.breakable,
     physicalBounds: PHYSICAL_PARAMETERS,
     ports: partPorts(kind),
     parameters: instanceParameters(kind),

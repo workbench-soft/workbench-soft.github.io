@@ -15054,5 +15054,202 @@
     "budget": 2,
     "transmissions": 1,
     "wires": 1
+  },
+  {
+    "title": "Fuse to the plank wall",
+    "description": "A plank wall keeps the ball from the receiver. Carry the candle flame to dynamite and let the blast do the rest.",
+    "hint": "Lay the fuse from the candle at (275, 408), then set the dynamite at its end at (378, 402).",
+    "parts": [
+      {
+        "id": "challenge-floor-0",
+        "kind": "longBeam",
+        "x": 420,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-1",
+        "kind": "longBeam",
+        "x": 650,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-candle",
+        "kind": "candle",
+        "x": 190,
+        "y": 398,
+        "a": 0
+      },
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 423,
+        "y": 389,
+        "a": 0
+      },
+      {
+        "id": "challenge-wall",
+        "kind": "plankWall",
+        "x": 454,
+        "y": 351,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "deliver",
+        "x": 640,
+        "y": 389,
+        "via": "dynamite"
+      }
+    ],
+    "inventory": {
+      "fuse": 1,
+      "dynamite": 1
+    },
+    "budget": 2
+  },
+  {
+    "title": "Plunger detonator",
+    "description": "A brick panel holds the steel ball on the slope. Let the falling weight press a detonator wired to dynamite.",
+    "hint": "Put the detonator under the weight at (150, 400), the dynamite beside the panel at (491, 402), and wire them.",
+    "parts": [
+      {
+        "id": "challenge-slope",
+        "kind": "longBeam",
+        "x": 330,
+        "y": 405,
+        "a": 0.12
+      },
+      {
+        "id": "challenge-floor-0",
+        "kind": "longBeam",
+        "x": 560,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-1",
+        "kind": "longBeam",
+        "x": 790,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-weight",
+        "kind": "ball",
+        "x": 150,
+        "y": 100,
+        "a": 0
+      },
+      {
+        "id": "challenge-ball",
+        "kind": "steel",
+        "x": 427,
+        "y": 390,
+        "a": 0
+      },
+      {
+        "id": "challenge-wall",
+        "kind": "brickPanel",
+        "x": 456,
+        "y": 351,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "deliver",
+        "x": 640,
+        "y": 394,
+        "via": "dynamite"
+      }
+    ],
+    "inventory": {
+      "detonator": 1,
+      "dynamite": 1
+    },
+    "budget": 2,
+    "wires": 1
+  },
+  {
+    "title": "Spark relay",
+    "description": "A weight will strike the flint. Turn its spark into a blast that lights the toy rocket and sends it to the high receiver.",
+    "hint": "Place the powder keg between the flint and the rocket at (390, 385), close enough for the spark.",
+    "parts": [
+      {
+        "id": "challenge-floor-0",
+        "kind": "longBeam",
+        "x": 190,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-1",
+        "kind": "longBeam",
+        "x": 420,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-2",
+        "kind": "longBeam",
+        "x": 650,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-weight",
+        "kind": "steel",
+        "x": 330,
+        "y": 100,
+        "a": 0
+      },
+      {
+        "id": "challenge-flint",
+        "kind": "flint",
+        "x": 330,
+        "y": 400,
+        "a": 0
+      },
+      {
+        "id": "challenge-match",
+        "kind": "match",
+        "x": 280,
+        "y": 407,
+        "a": 0
+      },
+      {
+        "id": "challenge-nitro",
+        "kind": "nitro",
+        "x": 230,
+        "y": 394,
+        "a": 0
+      },
+      {
+        "id": "challenge-rocket",
+        "kind": "rocket",
+        "x": 600,
+        "y": 382,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-rocket",
+        "kind": "deliver",
+        "x": 820,
+        "y": 140,
+        "motion": "up",
+        "via": "powderKeg"
+      }
+    ],
+    "inventory": {
+      "powderKeg": 1
+    },
+    "budget": 1
   }
 ]
