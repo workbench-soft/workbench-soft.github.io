@@ -1,6 +1,8 @@
 import { CATAPULTS } from './machine-catapult-catalog.ts';
 import { CHAIN_PARTS } from './machine-chain-catalog.ts';
 import { RUNNER_PARTS } from './machine-runner-catalog.ts';
+import { PIPE_PARTS } from './machine-pipe-catalog.ts';
+import { PROP_PARTS } from './machine-prop-catalog.ts';
 import { FIRE_PARTS } from './machine-fire-catalog.ts';
 import { APPLIANCE_PARTS } from './machine-appliance-catalog.ts';
 
@@ -12,4 +14,6 @@ export const DEVICE_PARTS = {
   ...RUNNER_PARTS,
   ...FIRE_PARTS,
   ...APPLIANCE_PARTS,
+  ...PIPE_PARTS,
+  ...PROP_PARTS,
 } as const;

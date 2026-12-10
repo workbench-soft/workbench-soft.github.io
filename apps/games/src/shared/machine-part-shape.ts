@@ -53,7 +53,14 @@ export function shapedSpec(part: Shaped): PartSpec {
   const axis = stretchAxis(part.kind);
   if (!axis) return spec;
   const next: PartSpec = { ...spec };
-  if (part.size !== undefined) next[axis] = part.size;
+  if (part.size !== undefined) {
+    next[axis] = part.size;
+    // Axis-aligned compound walls, such as a pipe's, stretch with the part.
+    const k = part.size / spec[axis];
+    const at = axis === 'w' ? 'x' : 'y';
+    if (spec.fixtures)
+      next.fixtures = spec.fixtures.map((box) => ({ ...box, [at]: box[at] * k, [axis]: box[axis] * k }));
+  }
   if (part.flip && spec.belt !== undefined) next.belt = -spec.belt;
   return next;
 }
