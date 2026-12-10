@@ -16,5 +16,7 @@ export function collisionProxy(spec: PartSpec) {
 }
 
 export function sensorFixture(spec: PartSpec): boolean {
-  return spec.signal === 'sensor' && spec.sensorMode !== 'limit' && spec.sensorMode !== 'pressure';
+  return (
+    spec.signal === 'sensor' && !spec.remoteSensor && spec.sensorMode !== 'limit' && spec.sensorMode !== 'pressure'
+  );
 }
