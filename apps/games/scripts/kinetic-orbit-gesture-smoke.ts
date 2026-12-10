@@ -65,6 +65,8 @@ export async function orbitGestureSmoke(page: Page) {
   await page.keyboard.up('o');
   assert.equal(await cursor(), 'default');
   await waitForRotation(afterCompass);
+  // Let the debounced keyup save finish before taking the reference angle.
+  await page.waitForTimeout(850);
   const afterKeyboard = await saved();
   await page.mouse.move(x + 65, y - 25, { steps: 5 });
   await page.mouse.up();
