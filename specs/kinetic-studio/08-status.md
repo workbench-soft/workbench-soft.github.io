@@ -2152,7 +2152,10 @@ touch Run control completed both puzzles, and both restored victory
 after reload.
 
 The shared browser workflow stopped on a pre-existing pan-label
-assertion. The dedicated quota-guarded production-room test remains open.
+assertion. W03 now has a separate catalogue job in that workflow. It
+runs the one-way shelf and all eight newer W03 lessons against its own
+local Worker, so failures in the other browser jobs cannot block its
+execution. The quota-guarded production-room test remains open.
 The [physical-device guide](../../apps/games/docs/kinetic-w03-device-acceptance.md)
 has the reference layouts and the remaining manual checks.
 
