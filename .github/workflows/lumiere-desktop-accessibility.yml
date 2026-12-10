@@ -86,10 +86,14 @@ jobs:
         run: mise x -- pnpm test:a11y-fixtures
       - name: Audit every production catalog at both desktop widths
         run: mise x -- pnpm test:a11y
+      - name: Require the evidence files
+        run: test -n "$(ls -A webos/artifacts/accessibility 2>/dev/null)"
       - name: Preserve scanner and rendered failure evidence
-        if: always()
+        if: failure()
+        continue-on-error: true
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: lumiere-mac-accessibility-${{ env.SOURCE_SHA }}
           path: webos/artifacts/accessibility/
           if-no-files-found: error
+          retention-days: 3

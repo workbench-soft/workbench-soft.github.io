@@ -46,11 +46,14 @@ jobs:
           RUNNER_BROWSER_TOOLS: ${{ runner.temp }}/runner-browser
           RUNNER_SCREENSHOTS: ${{ runner.temp }}/runner-screenshots
         run: node scripts/runner-browser-check.mjs
+      - name: Require the evidence files
+        run: ls "$RUNNER_TEMP"/runner-screenshots/*.png > /dev/null
       - name: Preserve desktop and mobile views
-        if: always()
+        if: failure()
+        continue-on-error: true
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: runner-page-screenshots
           path: ${{ runner.temp }}/runner-screenshots/*.png
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 3

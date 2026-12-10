@@ -79,10 +79,11 @@ jobs:
           PAINT_UPSCALE_EVIDENCE: ${{ runner.temp }}/paint-upscale-evidence
         run: mise x -- node scripts/paint-browser-upscale-real.mjs
       - name: Preserve actual outputs and measurements
-        if: always()
+        if: failure()
+        continue-on-error: true
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: paint-upscale-${{ matrix.model }}
           path: ${{ runner.temp }}/paint-upscale-evidence
           if-no-files-found: ignore
-          retention-days: 14
+          retention-days: 3
