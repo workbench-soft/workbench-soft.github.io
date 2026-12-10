@@ -2,6 +2,7 @@ import { crateDetail } from './gpu-crate-detail.ts';
 import { toyGeometry } from './gpu-toy-detail.ts';
 import { runnerGeometry } from './gpu-runner-detail.ts';
 import { applianceGeometry } from './gpu-appliance-detail.ts';
+import { propGeometry } from './gpu-prop-detail.ts';
 import { lightGeometry } from './gpu-light-detail.ts';
 import { pivotGeometry } from './gpu-pivot-detail.ts';
 import { BoxGeometry, CylinderGeometry, TorusGeometry, type BufferGeometry } from 'three';
@@ -21,6 +22,7 @@ export function detailGeometry(kind: Kind): BufferGeometry | undefined {
   if (kind === 'crate') return crateDetail(spec.w, spec.h);
   if (spec.toy) return toyGeometry(spec.toy);
   if (spec.runner) return runnerGeometry(spec.runner, spec.w);
+  if (spec.prop) return propGeometry(spec.prop, spec);
   if (spec.fire || spec.breakable || kind === 'detonator') return fireGeometry(kind, spec);
   if (spec.appliance) return applianceGeometry(spec.appliance, spec.w, spec.h);
   if (spec.light) return lightGeometry(spec.light, spec.w, spec.h);

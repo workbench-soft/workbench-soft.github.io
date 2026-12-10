@@ -289,3 +289,21 @@ G07 runners and the G01 fire parts: `wallSocket`, `powerStrip`,
 `appliance` and `electric-drive` (combined devices). Authored missions
 −341 to −343 use them as starting or solution parts. Names, library text
 and lessons ship in 9 languages.
+
+## W18 G04 pipes, containers and props
+
+G04 adds 20 kinds in `PIPE_PARTS` and `PROP_PARTS`, listed in
+`DEVICE_PARTS` after the G08 appliances: 5 pipes, 4 containers, 6 balls,
+`scatterBumper`, 3 fragile targets and `trapdoor`. They sit in the
+families `pipe-guide`, `air-pipe`, `special-ball`, `scatter-rebound`,
+`cargo-container`, `hanging-container`, `pass-ring`, `fragile-target`
+and `release-latch`. Authored missions −344 to −347 use each of them as a
+starting or solution part.
+
+## W18 G10 light
+
+G10 adds 8 kinds in `LIGHT_PARTS`, listed in `DEVICE_PARTS` after the G08
+appliances and the G04 props: `laser`, `flashlight`, `sunWindow`,
+`mirror`, `prism`, `lightSensor`, `solarPanel` and `magnifier`.
+Authored missions −348 to −351 use them as starting or solution parts.
+Names, library text and lessons ship in 9 languages.

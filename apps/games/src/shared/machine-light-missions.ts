@@ -3,7 +3,9 @@ import { linked } from './machine-appliance-missions.ts';
 import { lightCopy } from '../kinetic/light-copy.ts';
 
 const en = lightCopy('en');
-const lit = (id: string, x: number, y: number) => [{ id, kind: 'state' as const, state: 'on' as const, holdTicks: 10, x, y }];
+const lit = (id: string, x: number, y: number) => [
+  { id, kind: 'state' as const, state: 'on' as const, holdTicks: 10, x, y },
+];
 
 // Training 1: a laser on the socket, a mirror turns the beam up past the wall onto the sensor.
 const mirrorTrick = linked(

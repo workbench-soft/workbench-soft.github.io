@@ -6,6 +6,11 @@ import { latchCopy } from './latch-copy.ts';
 import { chainCopy } from './chain-copy.ts';
 import { runnerCopy } from './runner-copy.ts';
 import { RUNNER_PARTS } from '../shared/machine-runner-catalog.ts';
+import { propCopy } from './prop-copy.ts';
+import { PIPE_PARTS } from '../shared/machine-pipe-catalog.ts';
+import { PROP_PARTS } from '../shared/machine-prop-catalog.ts';
+
+const PROP_KINDS = [...Object.keys(PIPE_PARTS), ...Object.keys(PROP_PARTS)];
 import { fireCopy, fireDetails } from './fire-copy.ts';
 import { FIRE_PARTS } from '../shared/machine-fire-catalog.ts';
 import { applianceCopy } from './appliance-copy.ts';
@@ -27,6 +32,7 @@ const LOCALIZED: Partial<Record<Kind, NameCopy>> = {
   ...Object.fromEntries(Object.keys(RUNNER_PARTS).map((kind) => [kind, runnerCopy])),
   ...Object.fromEntries(Object.keys(FIRE_PARTS).map((kind) => [kind, fireCopy])),
   ...Object.fromEntries(Object.keys(APPLIANCE_PARTS).map((kind) => [kind, applianceCopy])),
+  ...Object.fromEntries(PROP_KINDS.map((kind) => [kind, propCopy])),
   ...Object.fromEntries(Object.keys(LIGHT_PARTS).map((kind) => [kind, lightCopy])),
 };
 
@@ -39,6 +45,7 @@ const DETAILS: Partial<Record<Kind, NameCopy>> = {
   ...Object.fromEntries(
     Object.keys(APPLIANCE_PARTS).map((kind) => [kind, (locale?: string) => applianceCopy(locale).detail]),
   ),
+  ...Object.fromEntries(PROP_KINDS.map((kind) => [kind, (locale?: string) => propCopy(locale).detail])),
   ...Object.fromEntries(
     Object.keys(LIGHT_PARTS).map((kind) => [kind, (locale?: string) => lightDetails(PARTS, locale)]),
   ),

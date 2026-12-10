@@ -18,7 +18,7 @@ export function applianceGeometry(profile: ApplianceProfile, w: number, h: numbe
       return merged([-1, 0, 1].map((i) => plug(i * w * 0.28, 0)));
     case 'lamp':
       return merged([
-        new CylinderGeometry(w * 0.18, w * 0.4, h * 0.36, 16).translate(0, -h * 0.24, 4),
+        new CylinderGeometry(w * 0.18, w * 0.4, h * 0.36, 16).scale(1, 1, 0.3).translate(0, -h * 0.24, 4),
         new BoxGeometry(w * 0.08, h * 0.38, 4).translate(0, h * 0.14, 2),
       ]);
     case 'toaster':
@@ -28,7 +28,10 @@ export function applianceGeometry(profile: ApplianceProfile, w: number, h: numbe
       ]);
     case 'vacuum':
       return merged([
-        new CylinderGeometry(h * 0.5, h * 0.35, w * 0.16, 16).rotateZ(Math.PI / 2).translate(w * 0.56, 0, 0),
+        new CylinderGeometry(h * 0.45, h * 0.3, w * 0.12, 16)
+          .rotateZ(Math.PI / 2)
+          .scale(1, 1, 0.4)
+          .translate(w * 0.42, 0, 2),
         ...[-2, -1, 0, 1].map((i) => new BoxGeometry(w * 0.04, h * 0.6, 6).translate(i * w * 0.12, 0, 2)),
       ]);
     case 'mixer':
