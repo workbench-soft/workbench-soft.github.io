@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Kinetic rooms answer a resume request with command receipts and a retention horizon, without a storage write. Clients drop frames from another round or after a sequence gap, and ask for a fresh snapshot instead.
+
 - Kinetic placement and connection rings stop immediately when reduced motion is enabled, a run starts or the workshop leaves edit mode.
 
 - Kinetic Studio gives every part a recognisable 3D model: toothed gears, grooved pulleys, tyred wheels, levers on stands, moving conveyor slats and a running hamster.
@@ -18,6 +20,7 @@
 - Kinetic Studio adds six electrical, air and magnet missions so each W04 mechanism family has a lesson and a combined challenge.
 - Kinetic Studio adds chain beads: link them into an articulated chain that swings, drapes and strikes, bead by bead.
 - Kinetic Studio adds two spring catapults that hold level until a release signal, then throw cargo back over the pivot.
+- Kinetic Studio checks 240-part frame sizes and physics step time against stored benchmarks, so a slowdown over 10% fails the build.
 
 - Kinetic Studio rooms log anonymous lifecycle events: joins, rejects, runs, timeouts and failed saves, with no room ids or designs.
 - Kinetic Studio sets the page language and checks that each text catalogue ships in all 9 Games languages.

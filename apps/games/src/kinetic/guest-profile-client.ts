@@ -2,6 +2,8 @@ import { decodeVerifiedCredits, type VerifiedCredits } from '../shared/machine-v
 import { guestProfilePost } from './guest-profile-transport.ts';
 import { roomEndpoint } from './room-address.ts';
 import { assertWorkshopLinkResponse } from './guest-profile-link-errors.ts';
+import { guestProfileCopy } from './guest-profile-copy.ts';
+import { fill } from './i18n/define.ts';
 
 const ROOT = '/games/profile/kinetic/';
 const ID = /^[a-f0-9]{32}$/;
@@ -18,7 +20,7 @@ export function guestProfileClient(request = fetch) {
   const post = guestProfilePost(request);
   const action = async (name: string, body?: object) => {
     const response = await post(ROOT + name, body);
-    if (!response.ok) throw Error('Profile request failed (' + response.status + ').');
+    if (!response.ok) throw Error(fill(guestProfileCopy().requestFailed, { status: response.status }));
     return response;
   };
   return {
@@ -26,11 +28,11 @@ export function guestProfileClient(request = fetch) {
       const response = await post(ROOT + 'read');
       if (response.status === 404) return { kind: 'disabled' };
       if (response.status === 403) return { kind: 'expired' };
-      if (!response.ok) throw Error('Profile progress unavailable.');
+      if (!response.ok) throw Error(guestProfileCopy().progressUnavailable);
       const data = await response.json();
       if (data?.disabled === true) return { kind: 'disabled' };
       if (data?.profileId === null) return { kind: 'signed-out' };
-      if (!validId(data?.profileId)) throw Error('Invalid profile response.');
+      if (!validId(data?.profileId)) throw Error(guestProfileCopy().invalidProfile);
       return {
         kind: 'active',
         profile: {
@@ -44,17 +46,17 @@ export function guestProfileClient(request = fetch) {
       await action('create');
     },
     redeem: async (code: string) => {
-      if (!validTransferCode(code)) throw Error('Enter the complete transfer code.');
+      if (!validTransferCode(code)) throw Error(guestProfileCopy().enterCode);
       await action('redeem', { code: code.trim() });
     },
     signOut: async (expectedProfileId?: string) => {
       await action('sign-out', { expectedProfileId });
     },
     erase: async (expectedProfileId: string) => {
-      if (!validId(expectedProfileId)) throw Error('Invalid profile identity.');
+      if (!validId(expectedProfileId)) throw Error(guestProfileCopy().invalidIdentity);
       const response = await action('delete', { expectedProfileId, confirm: true });
       if (response.status !== 202 || (await response.json())?.status !== 'deletion-requested')
-        throw Error('Invalid profile deletion acknowledgement.');
+        throw Error(guestProfileCopy().invalidDeletion);
     },
     revokeOthers: async (expectedProfileId: string) => {
       await action('revoke-others', { expectedProfileId });
@@ -68,24 +70,24 @@ export function guestProfileClient(request = fetch) {
         !Number.isSafeInteger(data.expiresAt) ||
         data.expiresAt <= Date.now()
       )
-        throw Error('Invalid transfer response.');
+        throw Error(guestProfileCopy().invalidTransfer);
       return { code: data.code, expiresAt: data.expiresAt };
     },
     unlink: async (room: string, expectedProfileId: string) => {
-      if (!validId(expectedProfileId)) throw Error('Invalid profile identity.');
+      if (!validId(expectedProfileId)) throw Error(guestProfileCopy().invalidIdentity);
       const response = await post(roomEndpoint(room) + '/profile-unlink', { expectedProfileId });
-      if (response.status === 409) throw Error('Workshop link or profile session changed. Refresh and retry.');
-      if (!response.ok) throw Error('Workshop unlink unavailable (' + response.status + ').');
+      if (response.status === 409) throw Error(guestProfileCopy().linkChanged);
+      if (!response.ok) throw Error(fill(guestProfileCopy().unlinkUnavailable, { status: response.status }));
       const data = await response.json();
       if (data?.profileId !== expectedProfileId || data.status !== 'unlinked')
-        throw Error('Invalid workshop unlink response.');
+        throw Error(guestProfileCopy().invalidUnlink);
     },
     link: async (room: string, expectedProfileId: string) => {
       const response = await post(roomEndpoint(room) + '/profile-link', { expectedProfileId });
       assertWorkshopLinkResponse(response);
       const data = await response.json();
       if (data?.profileId !== expectedProfileId || data.status !== 'linked' || typeof data.pending !== 'boolean')
-        throw Error('Invalid workshop link response.');
+        throw Error(guestProfileCopy().invalidLink);
       return { profileId: expectedProfileId, pending: data.pending as boolean };
     },
   };

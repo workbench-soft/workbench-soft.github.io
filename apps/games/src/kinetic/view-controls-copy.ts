@@ -1,5 +1,14 @@
 import type { RenderQuality } from './scene-quality.ts';
 import { qualityOptions } from './quality-options.ts';
+import { defineCopy } from './i18n/define.ts';
+import ru from './i18n/text/view-controls/ru.ts';
+import de from './i18n/text/view-controls/de.ts';
+import fr from './i18n/text/view-controls/fr.ts';
+import es from './i18n/text/view-controls/es.ts';
+import zh from './i18n/text/view-controls/zh.ts';
+import ja from './i18n/text/view-controls/ja.ts';
+import ko from './i18n/text/view-controls/ko.ts';
+import nb from './i18n/text/view-controls/nb.ts';
 
 const en = {
   select: 'Select and move',
@@ -25,47 +34,25 @@ const en = {
   editing: 'View and editing',
   quality: '3D graphics quality',
   current: 'Current',
+  qualities: {
+    auto: 'Auto (recommended)',
+    low: 'Low (battery saving)',
+    medium: 'Medium (balanced)',
+    high: 'High (sharpest details)',
+  } satisfies Record<RenderQuality, string>,
+  /** Letters on the 3D compass dial. */
+  compass: { n: 'N', e: 'E', s: 'S', w: 'W' },
 };
+type Text<T> = { [K in keyof T]: T[K] extends string ? string : Text<T[K]> };
+export type ViewControlsText = Text<typeof en>;
 
-const ru: typeof en = {
-  select: 'Выбрать и переместить',
-  selectTitle: 'Выбор (V)',
-  pan: 'Переместить рабочее поле',
-  panTitle: 'Панорама (H)',
-  orbit: 'Переключить 3D-вид',
-  orbitTitle: '3D — поворот перетаскиванием или через меню вида',
-  orbitDirections: 'Повернуть 3D-вид',
-  orbitLeft: 'Повернуть влево',
-  orbitRight: 'Повернуть вправо',
-  orbitUp: 'Наклонить вверх',
-  orbitDown: 'Наклонить вниз',
-  zoomOut: 'Уменьшить масштаб',
-  zoomIn: 'Увеличить масштаб',
-  fit: 'Обзор',
-  fitLabel: 'Обзор — показать весь механизм',
-  fitTitle: 'Показать весь механизм',
-  fitMenu: 'Обзор всего механизма',
-  fitSelection: 'Показать выбранные детали',
-  reset: 'Сбросить вид',
-  more: 'Дополнительные настройки вида',
-  editing: 'Вид и редактирование',
-  quality: 'Качество 3D-графики',
-  current: 'Текущее',
-};
+const resolve = defineCopy('view-controls', en, { ru, de, fr, es, zh, ja, ko, nb });
 
-const russianQuality: Record<RenderQuality, string> = {
-  auto: 'Авто (рекомендуется)',
-  low: 'Низкое (экономия заряда)',
-  medium: 'Среднее (баланс)',
-  high: 'Высокое (чёткие детали)',
-};
-
-export function viewControlsCopy(locale = typeof navigator === 'undefined' ? 'en' : navigator.language) {
-  const russian = locale.toLowerCase().split('-')[0] === 'ru';
+export function viewControlsCopy(locale?: string) {
+  const copy = resolve(locale);
   return {
-    lang: russian ? 'ru' : 'en',
-    ...(russian ? ru : en),
-    options: qualityOptions.map(([quality, label]) => [quality, russian ? russianQuality[quality] : label] as const),
-    qualityName: (quality: RenderQuality) => (russian ? russianQuality[quality] : quality),
+    ...copy,
+    options: qualityOptions.map(([quality]) => [quality, copy.qualities[quality]] as const),
+    qualityName: (quality: RenderQuality) => copy.qualities[quality],
   };
 }

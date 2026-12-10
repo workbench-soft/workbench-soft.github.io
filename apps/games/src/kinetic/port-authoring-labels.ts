@@ -1,35 +1,21 @@
-import { PARTS, type Link, type Part } from '../shared/machine.ts';
+import type { Link, Part } from '../shared/machine.ts';
 import type { PartPort } from '../shared/machine-ports.ts';
 import type { PortId } from './port-authoring-state.ts';
+import { fill } from './i18n/define.ts';
+import { partName } from './part-name.ts';
+import { portLabelsCopy } from './port-labels-copy.ts';
 
-export const PORT_NAMES: Record<PortId, string> = {
-  'signal-in': 'Signal IN',
-  'signal-out': 'Signal OUT',
-  set: 'SET input',
-  reset: 'RESET input',
-  axle: 'Axle',
-  rack: 'Rack teeth',
-  'rope-anchor': 'Rope anchor',
-  'rope-load': 'Rope load',
-  hoistLeft: 'Left hoist port',
-  hoistRight: 'Right hoist port',
-  spring: 'Body spring point',
-  'spring-anchor': 'Suspension anchor',
-  'air-in': 'AIR IN',
-  'air-out': 'AIR OUT',
-  'weld-mount': 'Rigid mount',
-  'weld-load': 'Rigid load point',
-};
+export const portName = (id: PortId) => portLabelsCopy().ports[id];
 
 export const portKey = (partId: string, portId: PortId) => JSON.stringify([partId, portId]);
 export const portPartName = (part: Part, index?: number) =>
-  (index === undefined ? '' : index + 1 + '. ') + PARTS[part.kind].name;
+  (index === undefined ? '' : index + 1 + '. ') + partName(part.kind);
 export const portDistance = (distance: number) => String(Math.round(distance * 10) / 10);
 export const portDirection = (link: Link) =>
   link.type && ['wire', 'hose', 'rope', 'hoistLeft', 'hoistRight'].includes(link.type) ? ' → ' : ' ↔ ';
 
 export function portChoiceLabel(port: PartPort, used: number) {
-  const capacity = 'capacity' in port ? ' · ' + used + '/' + port.capacity + ' used' : '';
-  const channel = port.channel === 'wire' ? 'signal' : port.channel;
-  return PORT_NAMES[port.id] + ' · ' + channel + capacity;
+  const copy = portLabelsCopy();
+  const capacity = 'capacity' in port ? ' · ' + fill(copy.used, { used, capacity: port.capacity }) : '';
+  return copy.ports[port.id] + ' · ' + copy.channels[port.channel] + capacity;
 }

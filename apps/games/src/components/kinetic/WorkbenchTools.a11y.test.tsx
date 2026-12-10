@@ -18,7 +18,7 @@ const model: ToolbarModel = {
 afterEach(() => render(null, document.body));
 
 describe('Localized workbench view controls', () => {
-  it.each(['en-US', 'fr-FR'])('keeps the English controls for %s', async (locale) => {
+  it.each(['en-US', 'pt-BR'])('keeps the English controls for %s', async (locale) => {
     render(
       <WorkbenchTools model={model} onAction={vi.fn<(action: ViewAction) => void>()} locale={locale} />,
       document.body,
@@ -28,6 +28,16 @@ describe('Localized workbench view controls', () => {
     expect(fit.querySelector('.control-name')?.textContent).toBe('Fit all — show entire mechanism');
     expect(fit.lang).toBe('en');
     await expect(document.body).toBeAccessible();
+  });
+
+  it('localizes French view controls', () => {
+    render(
+      <WorkbenchTools model={model} onAction={vi.fn<(action: ViewAction) => void>()} locale="fr-FR" />,
+      document.body,
+    );
+    const fit = document.querySelector<HTMLButtonElement>('#zoom-reset')!;
+    expect(fit.querySelector('.control-label')?.textContent).toBe('Tout voir');
+    expect(fit.lang).toBe('fr');
   });
 
   it('localizes Russian view controls without changing camera actions or focus', async () => {

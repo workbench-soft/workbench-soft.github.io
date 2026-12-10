@@ -1,0 +1,30 @@
+import type { ViewControlsText } from '../../../view-controls-copy.ts';
+
+const ko: ViewControlsText = {
+  select: '선택 및 이동',
+  selectTitle: '선택 (V)',
+  pan: '캔버스 이동',
+  panTitle: '이동 (H)',
+  orbit: '3D 보기 전환',
+  orbitTitle: '3D: 드래그하거나 보기 메뉴로 회전',
+  orbitDirections: '3D 보기 회전',
+  orbitLeft: '왼쪽으로 회전',
+  orbitRight: '오른쪽으로 회전',
+  orbitUp: '위로 기울이기',
+  orbitDown: '아래로 기울이기',
+  zoomOut: '축소',
+  zoomIn: '확대',
+  fit: '전체 보기',
+  fitLabel: '전체 보기: 기계 전체 표시',
+  fitTitle: '기계 전체 표시',
+  fitMenu: '보기 맞추기',
+  fitSelection: '선택 항목에 맞추기',
+  reset: '보기 초기화',
+  more: '추가 보기 설정',
+  editing: '보기 및 편집',
+  quality: '3D 그래픽 품질',
+  current: '현재',
+  qualities: { auto: '자동(권장)', low: '낮음(배터리 절약)', medium: '보통(균형)', high: '높음(가장 선명)' },
+  compass: { n: '북', e: '동', s: '남', w: '서' },
+};
+export default ko;

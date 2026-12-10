@@ -1,0 +1,35 @@
+import type { ViewControlsText } from '../../../view-controls-copy.ts';
+
+const nb: ViewControlsText = {
+  select: 'Velg og flytt',
+  selectTitle: 'Velg (V)',
+  pan: 'Panorer lerretet',
+  panTitle: 'Panorer (H)',
+  orbit: 'Slå 3D-visning av eller på',
+  orbitTitle: '3D: dra eller bruk visningsmenyen for å rotere',
+  orbitDirections: 'Roter 3D-visningen',
+  orbitLeft: 'Roter mot venstre',
+  orbitRight: 'Roter mot høyre',
+  orbitUp: 'Vipp opp',
+  orbitDown: 'Vipp ned',
+  zoomOut: 'Zoom ut',
+  zoomIn: 'Zoom inn',
+  fit: 'Vis alt',
+  fitLabel: 'Vis alt: vis hele maskinen',
+  fitTitle: 'Vis hele maskinen',
+  fitMenu: 'Tilpass visningen',
+  fitSelection: 'Tilpass til utvalget',
+  reset: 'Tilbakestill visningen',
+  more: 'Flere visningsvalg',
+  editing: 'Visning og redigering',
+  quality: '3D-grafikkvalitet',
+  current: 'Gjeldende',
+  qualities: {
+    auto: 'Auto (anbefalt)',
+    low: 'Lav (sparer batteri)',
+    medium: 'Middels (balansert)',
+    high: 'Høy (skarpeste detaljer)',
+  },
+  compass: { n: 'N', e: 'Ø', s: 'S', w: 'V' },
+};
+export default nb;

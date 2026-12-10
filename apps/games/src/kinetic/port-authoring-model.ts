@@ -8,9 +8,11 @@ import {
   portDirection,
   portDistance,
   portKey,
+  portName,
   portPartName,
-  PORT_NAMES,
 } from './port-authoring-labels.ts';
+import { fill } from './i18n/define.ts';
+import { portLabelsCopy } from './port-labels-copy.ts';
 import { selectedPort, sourcePort, type PortContext } from './port-authoring-state.ts';
 import { portProblem } from './port-authoring-problem.ts';
 import { portSnap } from './port-authoring-snap.ts';
@@ -21,6 +23,7 @@ export function portAuthoringModel(
   s: PortContext & { scale?: number; selectedIds?: Set<string> },
   unavailable: string,
 ) {
+  const copy = portLabelsCopy();
   const part = s.design.parts.find((item) => item.id === s.selected);
   const first = s.design.parts.find((item) => item.id === s.firstLink);
   const chosen = selectedPort(s),
@@ -29,10 +32,7 @@ export function portAuthoringModel(
   const candidate = first && part && portCandidate(s.design, s.level, first.id, part.id, source, chosen);
   const range = first && part && first.id !== part.id ? portRange(first, part, source, chosen) : undefined;
   const direction = candidate
-    ? PORT_NAMES[candidate.ports.from.portId] +
-      portDirection(candidate.link) +
-      PORT_NAMES[candidate.ports.to.portId] +
-      '. '
+    ? portName(candidate.ports.from.portId) + portDirection(candidate.link) + portName(candidate.ports.to.portId) + '. '
     : '';
   return {
     hasPart: !!part,
@@ -48,19 +48,15 @@ export function portAuthoringModel(
     targets: targets.map(({ id, label }) => ({ id, label })),
     destination: chosen ? (targets.find((target) => target.id === portKey(s.selected, chosen))?.id ?? '') : '',
     source: first
-      ? portPartName(first, s.design.parts.indexOf(first)) +
-        ' · ' +
-        (source ? PORT_NAMES[source] : 'Automatic connection')
+      ? portPartName(first, s.design.parts.indexOf(first)) + ' · ' + (source ? portName(source) : copy.automatic)
       : '',
     preview: range
-      ? direction + 'Distance ' + portDistance(range.distance) + ' px. ' + range.rule
-      : 'Choose a port, then start a connection. Automatic keeps the existing connector choice.',
+      ? fill(copy.distance, { direction, distance: portDistance(range.distance), rule: range.rule })
+      : copy.choosePort,
     reason:
       unavailable ||
       (first && part && first.id !== part.id ? portProblem(s) : '') ||
-      (first && !targets.length
-        ? 'No compatible destinations in this scene. Choose another source port, add a matching part, or adjust its spacing.'
-        : ''),
+      (first && !targets.length ? copy.noTargets : ''),
     canSnap: !unavailable && !!portSnap(s),
     snapRelevant: !!first && !!part && ['gear', 'rack'].includes(transmissionType(first, part) ?? ''),
   };

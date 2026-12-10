@@ -4,6 +4,7 @@ import { selectedBases, groupDelta } from './group-translation.ts';
 import { selectionCount, type SelectionState } from './selection-state.ts';
 import { supportsGroupActions } from './revision-sync.ts';
 import type { SaveStatus } from './save-status.ts';
+import { groupActionCopy } from './group-action-copy.ts';
 
 export type GroupAction = 'duplicate' | 'delete';
 export type GroupActionState = SelectionState &
@@ -12,25 +13,19 @@ export type GroupActionState = SelectionState &
 type Plan = { command: DuplicateParts | DeleteParts; reason?: never } | { command?: never; reason: string };
 
 export function groupActionUnavailable(s: GroupActionState, status?: SaveStatus): string {
-  if (!s.connected)
-    return s.localSend
-      ? 'The local project is not ready. Reopen it before editing this selection.'
-      : 'Reconnect to duplicate or delete this selection.';
-  if (s.running || s.phase !== 'edit') return 'Reset the simulation before duplicating or deleting a selection.';
+  const t = groupActionCopy();
+  if (!s.connected) return s.localSend ? t.notReadyLocal : t.reconnect;
+  if (s.running || s.phase !== 'edit') return t.reset;
   if (s.localSend) {
     if (status === 'local-saved' || status === 'local-conflict-saved') return '';
-    return status === 'local-saving'
-      ? 'Wait for this local project to finish saving before editing this selection.'
-      : 'Recover or reopen this local project before editing this selection.';
+    return status === 'local-saving' ? t.localSaving : t.localRecover;
   }
-  if (!s.member?.participantId) return 'Room membership is required for group actions.';
-  if (s.member.role === 'viewer') return 'View-only members cannot duplicate or delete a selection.';
-  if (!supportsGroupActions(s.revision))
-    return 'Group actions are unavailable in this room. Reconnect to check support.';
-  if (status === 'error') return 'Local edit storage is unavailable. Reload before editing this selection.';
-  if (!status || status === 'loading') return 'Opening local edit storage before editing this selection.';
-  if (status !== 'saved' && status !== 'conflict' && status !== 'rejected')
-    return 'Wait for the pending edit to be confirmed before editing this selection.';
+  if (!s.member?.participantId) return t.membership;
+  if (s.member.role === 'viewer') return t.viewer;
+  if (!supportsGroupActions(s.revision)) return t.unsupported;
+  if (status === 'error') return t.storageError;
+  if (!status || status === 'loading') return t.storageLoading;
+  if (status !== 'saved' && status !== 'conflict' && status !== 'rejected') return t.pending;
   return '';
 }
 
@@ -55,8 +50,7 @@ export function groupActionPlan(
   const reason = groupActionUnavailable(s, status);
   if (reason) return { reason };
   const bases = selectedBases(s);
-  if (bases.length < 2 || bases.length !== selectionCount(s))
-    return { reason: 'Select at least two existing editable parts. Locked mission parts cannot be changed.' };
+  if (bases.length < 2 || bases.length !== selectionCount(s)) return { reason: groupActionCopy().selectTwo };
   const command =
     action === 'delete'
       ? { t: 'delete-parts' as const, bases }
@@ -68,10 +62,11 @@ export function groupActionPlan(
 export function groupActionModel(s: GroupActionState, status?: SaveStatus) {
   const duplicate = groupActionPlan(s, 'duplicate', status);
   const remove = groupActionPlan(s, 'delete', status);
+  const t = groupActionCopy();
   return {
     canDuplicate: !!duplicate.command,
     canDelete: !!remove.command,
-    duplicateReason: duplicate.reason ?? 'Duplicate every selected part and its internal connections.',
-    deleteReason: remove.reason ?? 'Delete every selected part and all of its connections.',
+    duplicateReason: duplicate.reason ?? t.duplicateHint,
+    deleteReason: remove.reason ?? t.deleteHint,
   };
 }

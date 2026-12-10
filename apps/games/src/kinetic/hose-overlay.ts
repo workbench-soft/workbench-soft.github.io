@@ -1,5 +1,6 @@
 import type { Part } from '../shared/machine.ts';
 import { paintWireEndpoint } from './wire-highlight.ts';
+import { canvasLabelCopy } from './canvas-label-copy.ts';
 
 export function paintHose(
   g: CanvasRenderingContext2D,
@@ -29,8 +30,8 @@ export function paintHose(
   g.stroke();
   g.restore();
   if (selected) {
-    paintWireEndpoint(g, a, 'AIR OUT', scale, color);
-    paintWireEndpoint(g, b, 'AIR IN', scale, color);
+    paintWireEndpoint(g, a, canvasLabelCopy().airOut, scale, color);
+    paintWireEndpoint(g, b, canvasLabelCopy().airIn, scale, color);
   }
   g.restore();
 }

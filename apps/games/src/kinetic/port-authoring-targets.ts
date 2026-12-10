@@ -1,7 +1,7 @@
 import type { Blueprint } from '../shared/machine.ts';
 import { partPorts } from '../shared/machine-ports.ts';
 import { portCandidate, type PortCandidate } from './port-authoring-candidate.ts';
-import { PORT_NAMES, portKey, portPartName } from './port-authoring-labels.ts';
+import { portKey, portName, portPartName } from './port-authoring-labels.ts';
 import { sourcePort, type PortContext, type PortId } from './port-authoring-state.ts';
 
 export type PortTarget = PortCandidate & { id: string; partId: string; portId: PortId; label: string };
@@ -24,7 +24,7 @@ export function compatiblePortTargets(s: PortContext): PortTarget[] {
           id: portKey(part.id, port.id),
           partId: part.id,
           portId: port.id,
-          label: portPartName(part, index) + ' · ' + PORT_NAMES[port.id],
+          label: portPartName(part, index) + ' · ' + portName(port.id),
         });
     }
   }

@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "recorded": "2026-12-09",
+  "commit": "local",
+  "runtime": "node v24.23.0 win32 x64 AMD Ryzen 9 5900HX with Radeon Graphics",
+  "tolerance": 0.1,
+  "frames": {
+    "mixed-v1-240": {
+      "frames": 60,
+      "p95FrameBytes": 4033,
+      "bytesPerSecond": 45848
+    },
+    "dynamic-long-ids-v1-240": {
+      "frames": 15,
+      "p95FrameBytes": 16109,
+      "bytesPerSecond": 59754
+    }
+  },
+  "physics": {
+    "gravity-v1-240": {
+      "p50Ms": 0.048,
+      "p95Ms": 2.206,
+      "p95Ratio": 0.0762
+    },
+    "mixed-v1-240": {
+      "p50Ms": 2.299,
+      "p95Ms": 5.76,
+      "p95Ratio": 0.4046
+    }
+  },
+  "justified": {}
+}

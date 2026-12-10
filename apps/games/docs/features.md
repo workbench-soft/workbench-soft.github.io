@@ -22,6 +22,18 @@ Group membership survives reopening local projects and shared rooms.
 Guide: [Selection and groups](kinetic-editor-groups.md).
 Spec: [Persistent part groups](../../../specs/kinetic-studio/persistent-groups.md).
 
+## Kinetic presence and soft edit leases
+
+- **For the person** in a shared room you see which parts other players have
+  selected or drag, with their colour, a shaped badge and "Player N".
+- **Soft lease** picking a part someone else holds shows "Player 2 is editing
+  this part" and leaves the edit allowed. A claim expires 8 seconds after its
+  last refresh.
+- **Languages** labels and the notice ship in all 9 languages.
+
+Guide: [shared rooms](kinetic-collaboration.md).
+Spec: [collaboration core](../../../specs/kinetic-studio/collaboration-core.md).
+
 ## Kinetic first-run choices
 
 - **Behavior:** New visitors choose guided practice, campaign, an empty workshop or an editable sample.
