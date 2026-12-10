@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Kinetic language links still override a saved preference; the same language resolver also compiles without browser globals in the multiplayer Worker.
+
 - Kinetic Studio gives 3D wood, metal, rubber, glass and foam parts distinct finishes; wooden crates show panel seams and diagonal bracing.
 
 - Kinetic Studio adds a Language picker in the Inspector with all 9 Games languages.
