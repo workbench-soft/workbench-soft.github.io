@@ -2,7 +2,7 @@ import { useState } from 'preact/hooks';
 import { GuestProfileLinkConfirmation } from './GuestProfileLinkConfirmation.tsx';
 import { GuestProfileDelete } from './GuestProfileDelete.tsx';
 import { GuestProfileUnlink } from './GuestProfileUnlink.tsx';
-import { GuestProfileDevices } from './GuestProfileDevices.tsx';
+import { GuestProfileAccount } from './GuestProfileAccount.tsx';
 import { GuestProfileSignIn } from './GuestProfileSignIn.tsx';
 import { useGuestProfile } from '../../kinetic/use-guest-profile.ts';
 import type { GuestProfile, GuestProfileClient } from '../../kinetic/guest-profile-client.ts';
@@ -16,7 +16,7 @@ type Props = {
 
 export function GuestProfilePanel({ room, eligible, onProfile, client }: Props) {
   const state = useGuestProfile(onProfile, client);
-  const { api, profile, status, busy, message, transfer, setTransfer, refresh, run } = state;
+  const { api, profile, status, busy, message, refresh, run } = state;
   const [confirmLink, setConfirmLink] = useState<string>();
   if (status?.kind === 'disabled') return null;
   return (
@@ -58,26 +58,7 @@ export function GuestProfilePanel({ room, eligible, onProfile, client }: Props) 
           {profile.deletionEnabled && (
             <GuestProfileDelete key={profile.profileId} profileId={profile.profileId} state={state} />
           )}
-          <GuestProfileDevices
-            key={profile.profileId}
-            busy={busy}
-            transfer={transfer}
-            onTransfer={() => void run(async () => setTransfer(await api.transfer(profile.profileId)), false)}
-            onRevoke={() =>
-              void run(async () => {
-                await api.revokeOthers(profile.profileId);
-                setTransfer(undefined);
-                return 'Other devices revoked.';
-              })
-            }
-            onSignOut={() =>
-              void run(async () => {
-                await api.signOut(profile.profileId);
-                setTransfer(undefined);
-                return 'Signed out.';
-              })
-            }
-          />
+          <GuestProfileAccount key={profile.profileId} room={room} profileId={profile.profileId} state={state} />
         </>
       )}
       {status?.kind === 'signed-out' && (

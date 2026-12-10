@@ -156,6 +156,32 @@ Update that browser before retrying the clear action.
 completion history and result notes. Projects and server room progress remain.
 Earned room credits can return when that room is reopened.
 
+## Sync progress through a guest profile
+
+A signed-in guest profile syncs personal progress between devices. Open the
+guest profile panel; it syncs when it opens and after new local progress, at
+most once every 30 seconds. **Sync personal progress now** starts a sync at once.
+
+A sync sends this device's completion history and result notes, the same fields
+as a progress file. The profile merges them by mission version and keeps the
+better result, then returns the merged copy. The device merges that copy through
+the same interrupted-import journal as a file import. Synced progress stays
+personal and unverified. It never adds verified room credit.
+
+The profile stores at most 1,000 completed missions and 1,000 result notes in
+1 MiB. Larger progress reports that it cannot sync; export a file instead. The
+profile writes only when the merge changes its copy. Deleting the guest profile
+removes the synced copy with the rest of the profile. Device progress stays.
+
+## Leaving and returning to the app
+
+Kinetic treats a hidden tab, a closed or frozen page and a paused Android or
+iOS app as the same exit. A running local attempt pauses and saves its
+checkpoint. Saved edits are already committed, so the exit does not wait for a
+save. Returning to the page or app refreshes local projects and reconnects a
+dropped room connection without a reload. Physical-device suspend and
+termination behaviour still needs acceptance on real devices.
+
 ## Portable file limits and privacy
 
 | File           | Contents                                                                                   | Limits                                                                                                 |

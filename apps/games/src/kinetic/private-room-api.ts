@@ -2,7 +2,7 @@ import type { BlueprintBackup } from '../shared/machine-blueprint-backup.ts';
 import { isParticipant } from '../shared/machine-participant.ts';
 import { roomEndpoint, privateRoom } from './room-address.ts';
 
-async function post(path: string, data: object = {}) {
+export async function post(path: string, data: object = {}) {
   const response = await fetch(path, {
     method: 'POST',
     credentials: 'same-origin',

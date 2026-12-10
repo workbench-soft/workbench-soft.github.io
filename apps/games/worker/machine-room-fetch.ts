@@ -1,5 +1,7 @@
 import { linkRoomProfile } from './machine-room-profile-runtime.ts';
 import { eraseRoomProfile } from './machine-room-profile-erasure.ts';
+import { recoverRoomOwner } from './machine-room-owner-runtime.ts';
+import { cancelInvitationResponse, invitationsResponse } from './machine-private-invite-manage.ts';
 import { bootstrapFork } from './machine-private-fork.ts';
 import type { MachineRoomSession } from './machine-room-session.ts';
 import { personalCreditResponse } from './machine-credit-http.ts';
@@ -39,6 +41,10 @@ export async function fetchMachineRoom(
     const invites = new PrivateInvites(storage, members);
     if (route.action === '/invite') return inviteResponse(request, members, invites);
     if (route.action === '/revoke-invitations') return revokeInvitationsResponse(request, members, invites);
+    if (route.action === '/invitations') return invitationsResponse(request, members, invites);
+    if (route.action === '/cancel-invite') return cancelInvitationResponse(request, members, invites);
+    if (route.action === '/owner-recover')
+      return recoverRoomOwner(request, members, storage, (id) => peers.revoke(id), env);
     if (route.action === '/membership') return joinPrivateRoom(request, members, invites, peers);
   }
   if (path.endsWith('/membership')) return membershipResponse(request, members, peers);

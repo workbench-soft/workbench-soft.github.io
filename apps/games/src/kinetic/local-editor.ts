@@ -13,6 +13,7 @@ import { emitEditSettlement } from './edit-settlement.ts';
 import { settleLocalGroupCopies } from './local-group-result.ts';
 import { localEditorSender } from './local-editor-send.ts';
 import { consumeFallbackNotice } from './room-offline-fallback.ts';
+import { onAppForeground } from './app-lifecycle.ts';
 
 export async function startLocalEditor(s: EditorState, id?: string) {
   updateFeedback('status', 'Opening local project…');
@@ -81,6 +82,7 @@ async function attachLocalEditor(s: EditorState, initial: LocalDraft) {
       updateFeedback('notice', 'This local project could not be refreshed. Export its saved copy before reopening.');
     });
   window.addEventListener('focus', refresh);
+  onAppForeground(refresh);
   window.addEventListener('kinetic-local-projects-updated', refresh);
   window.addEventListener('pagehide', () => simulation.dispose(), { once: true });
   window.addEventListener('pageshow', (event) => {

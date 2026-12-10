@@ -3,6 +3,8 @@ import { profileCookie, profileCookieHeader, validProfileId } from './machine-pr
 import { readPrivateBody } from './machine-private-body.ts';
 import type { ProfileSessions } from './machine-profile-sessions.ts';
 import type { ProfileProgress } from './machine-profile-progress.ts';
+import type { ProfilePersonal } from './machine-profile-personal.ts';
+import { personalSyncResponse } from './machine-profile-personal-http.ts';
 
 const headers = { 'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer' };
 const denied = () => new Response('Profile access denied', { status: 403, headers });
@@ -16,6 +18,7 @@ export async function profileResponse(
   sessions: ProfileSessions,
   progress: ProfileProgress,
   erasureEnabled = false,
+  personal?: ProfilePersonal,
 ) {
   if (!validProfileId(profileId) || request.method !== 'POST' || !membershipOrigin(request)) return denied();
   const credential = profileCookie(request);
@@ -40,6 +43,7 @@ export async function profileResponse(
       { profileId, credits: await progress.read(), ...(erasureEnabled ? { deletionEnabled: true } : {}) },
       { headers },
     );
+  if (action === 'personal-sync' && personal) return personalSyncResponse(request, personal);
   if (action === 'transfer') {
     const transfer = await sessions.transfer(credential.token);
     return transfer

@@ -19,8 +19,8 @@ export type ProfileIngressEnv = CommunityEnv & {
   PROFILE_SOURCE_LIMIT?: Limiter;
   PROFILE_LOCATION_LIMIT?: Limiter;
 };
-const actions = new Set(['create', 'redeem', 'read', 'transfer', 'sign-out', 'revoke-others']);
-const roomAction = /^\/games\/ws\/machine(?:-private)?\/[a-f0-9]{24}\/profile-(?:link|unlink)$/;
+const actions = new Set(['create', 'redeem', 'read', 'transfer', 'sign-out', 'revoke-others', 'personal-sync']);
+const roomAction = /^\/games\/ws\/machine(?:-private)?\/[a-f0-9]{24}\/(?:profile-(?:link|unlink)|owner-recover)$/;
 
 export function protectedProfileRoute(path: string, env: ProfileIngressEnv) {
   if (env.PROFILE_API_ENABLED !== '1') return false;
