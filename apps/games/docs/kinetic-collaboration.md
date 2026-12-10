@@ -19,8 +19,7 @@ Public rooms by link have no owner, so every visitor edits and runs.
 
 ## Modes and rounds
 
-Every room has a mode and a round. Rooms made before modes existed are free
-co-op in their first round. Commands may name the round they were built for; a
-command for an ended round is refused and the room shows the current one.
-Specialization, turn and competition modes add their own rules on top of the
-room rules.
+Rooms made before modes existed are free co-op. Specialization, turn and
+competition modes keep their own mode record with the round and the turn, and
+refuse a command for an ended round before the room rules run. The room rules
+then check the role and what the owner left to editors.

@@ -36,3 +36,65 @@ A scoped branch and draft PR claim W08/V01 quality; W03/W04 part geometry contra
 - GitHub Actions Games, Pages, Kinetic browser, native editor accessibility and audio workflows all reported **skipped** on this PR because their job conditions require `vars.CHECKS_ON_BRANCHES == 'true'` for pull requests. A manually rerun skipped Games check still skipped. Treat all these as unverified, not green.
 - The connector has no Actions workflow-dispatch or repository-variable-write operation. Keep PR #1001 labelled `untested`, unmerged and undeployed until the branch checks are enabled or equivalent manual workflows are run against the exact head.
 - After checks run, resolve any failures, run the integrated production build and browser quality smoke, merge only if green, deploy and verify the source/version. Then update the package register and W08 status without closing the wider V01/V02 workstream.
+
+## 2026-12-10 — W08/V01 material identity and crate construction
+
+The existing renderer gives almost every body the same semi-metallic finish.
+This slice starts the art direction with a consistent workshop palette, readable
+materials and a constructed wooden crate rather than a plain cube. Preserve
+catalogue colours, the existing warm key/cool rim lighting, dark readable
+background, geometry bounds, hit testing, physical state and the 2D fallback.
+
+| Reference part | Visual direction                                   |
+| -------------- | -------------------------------------------------- |
+| Brass ball     | Warm polished metal, broad readable highlight      |
+| Steel bearing  | Cool polished metal, sharper highlight             |
+| Wooden crate   | Matte wood, panel seams and diagonal bracing       |
+| Timber track   | Matte warm wood, clear contact edge                |
+| Rubber ball    | Soft satin finish, broad highlight                 |
+| Rubber post    | Satin rubber, recognizable cylindrical silhouette  |
+| Glass marble   | Smooth opaque glass approximation, crisp highlight |
+| Ice slide      | Smooth cool finish, visible solid contact surface  |
+| Cork ball      | Diffuse, low-metalness finish                      |
+| Foam block     | Matte diffuse finish, clear box silhouette         |
+
+Use explicit catalogue-kind material profiles rather than inferring from colour
+or changing physics. Keep the existing finish for unclassified parts. Glass
+and ice remain opaque to avoid incorrect instanced transparency sorting and
+keep obstacles readable. The crate uses one merged front detail geometry within
+the existing silhouette, with no texture downloads or new dependencies. The
+body and detail remain instanced by kind in every graphics tier. Do not add
+per-part materials or animation, change geometry dimensions, or remove the
+existing 2D/DOM equivalents.
+
+Tests: verify material profiles and actual batch material values for the ten
+reference parts, low/high parity, crate detail bounds and disposal, and default
+finish for unclassified parts. Compare real GPU screenshots and frame cost in
+a representative 240-part scene before claiming visual/performance acceptance.
+The full art bible, textures, all catalogue models and motion remain open.
+This is an implementation slice, not complete V01. Use main-first guarded merge
+and verify main checks and production separately.
+
+## 2026-12-10 — W08/V01 2D material parity
+
+The Canvas renderer currently applies the same bright gradient and sphere
+glint to every material, including cork and foam. Share the 3D material
+classification with the Canvas renderer, without importing Three.js into 2D.
+Use a restrained matte fill for wood and soft materials, a subtle satin
+gradient for rubber, and differentiated polished gradients for metal and
+glass. Unclassified parts and green challenge receivers retain their existing
+fills. Matte spheres do not get a specular glint; rubber, glass and metal
+glints scale with part dimensions. Keep the existing outlines, interaction
+marks, labels, geometry, alpha and selection feedback. Crate seams should
+also appear in the Canvas rendering and library preview.
+
+Avoid allocating a CanvasGradient for matte surfaces; all other parts use
+at most one gradient, as before. Test actual fill and highlight selection,
+receiver precedence, bounded glint dimensions and fallback appearance.
+Verify Canvas and accelerated visual comparisons at representative zooms;
+the code does not establish manual contrast, frame time or GPU acceptance.
+
+Prior slice #1578 is merged. Its five material regression tests passed in
+Games 48456374180 on main be5ff6f9; the suite still failed the unrelated
+localization ratchet in multiplayer files, so production was skipped.
+Do not claim the current release verified.

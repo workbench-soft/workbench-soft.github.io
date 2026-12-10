@@ -12,6 +12,7 @@ import { LIMIT, PARTS, type Kind } from '../shared/machine.ts';
 import { compoundGeometry } from './gpu-compound-geometry.ts';
 import { cageGeometry } from './gpu-hamster.ts';
 import { detailGeometry } from './gpu-part-detail.ts';
+import { surfaceFinish } from './gpu-surface-finish.ts';
 import { qualityProfile, type RenderTier } from './scene-quality.ts';
 
 export const CAPACITY = LIMIT + 16;
@@ -38,8 +39,7 @@ export function createBatch(scene: Scene, kind: Kind, metal: MeshStandardMateria
   else geometry = part.fixtures ? compoundGeometry(part.fixtures, depth) : new BoxGeometry(part.w, part.h, depth);
   const material = new MeshStandardMaterial({
     color: '#ffffff',
-    metalness: kind === 'crate' ? 0.05 : 0.32,
-    roughness: 0.42,
+    ...surfaceFinish(kind),
   });
   const mesh = meshBatch(scene, geometry, material);
   const geometryDetail = detailGeometry(kind);

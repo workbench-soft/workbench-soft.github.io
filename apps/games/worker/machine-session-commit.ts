@@ -28,7 +28,7 @@ export async function commitSession(
     actor ?? receipt?.actorId,
     command?.t === 'level',
   );
-  const round = await session.campaign.rounds.prepare({
+  const round = await session.rounds.prepare({
     prev: session.record,
     next,
     levelChange: command?.t === 'level',
@@ -71,7 +71,7 @@ export async function commitSession(
   });
   session.campaign.committed(progress);
   session.history.committed(history);
-  session.campaign.rounds.committed(round);
+  session.rounds.committed(round);
   session.controls.committed(controls);
   session.sim.controlRev = controls.controlRev;
   return receipts ?? entries;

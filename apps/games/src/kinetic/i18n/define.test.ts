@@ -27,6 +27,20 @@ describe('Kinetic language', () => {
     expect(kineticLang('pt')).toBe('en');
   });
 
+  it('prefers a valid URL language over a saved choice', () => {
+    const previous = location.href;
+    localStorage.setItem('wg-lang', 'ko');
+    try {
+      history.replaceState(null, '', '?lang=de');
+      expect(kineticLang()).toBe('de');
+      expect(kineticLang('fr-CA')).toBe('fr');
+      history.replaceState(null, '', '?lang=pt');
+      expect(kineticLang()).toBe('ko');
+    } finally {
+      history.replaceState(null, '', previous);
+    }
+  });
+
   it('sets the document language', () => {
     expect(applyDocumentLang('ru')).toBe('ru');
     expect(document.documentElement.lang).toBe('ru');

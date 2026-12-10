@@ -30,7 +30,10 @@ export class RoomRounds {
     const roundId = isRoomPolicy(policy) ? policy.roundId : LEGACY_ROUND;
     const decoded = stored === undefined ? undefined : decodeRoomRound(stored);
     if (decoded && decoded.level.id === record.level) {
-      this.value = decoded;
+      // A free round follows the policy round ID, so the room has one round ID.
+      const adopt = decoded.mode === 'free' && decoded.roundId !== roundId;
+      if (adopt) await storage.put({ [ROUND_KEY]: { ...decoded, roundId } });
+      this.value = adopt ? { ...decoded, roundId } : decoded;
       return;
     }
     try {

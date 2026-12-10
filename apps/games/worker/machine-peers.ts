@@ -4,6 +4,7 @@ import type { Participant } from './machine-member-capability.ts';
 import { activePeer, revokePeer, removeInactiveMembers, type Peer } from './machine-peer-access.ts';
 import { parsePeerMessage, ORDINARY_MESSAGE_LIMIT, BULK_EDIT_MESSAGE_LIMIT } from './machine-peer-message.ts';
 import { consumePeerEdit } from './machine-peer-quota.ts';
+import { chargeInvalid } from './machine-peer-junk.ts';
 import { parseInspectionCommand } from '../src/shared/machine-inspection-protocol.ts';
 import { consumeInspection } from './machine-peer-inspection.ts';
 import { acceptFrameAck, sendPeerMessage, isFrame } from './machine-peer-frame.ts';
@@ -38,14 +39,15 @@ export class MachinePeers {
   }
 
   parse(ws: WebSocket, raw: string | ArrayBuffer): Command | RunCommand | undefined {
-    if (!activePeer(ws) || typeof raw !== 'string' || raw.length > BULK_EDIT_MESSAGE_LIMIT) return;
+    if (!activePeer(ws)) return;
     const peer = ws.deserializeAttachment() as Peer;
     const now = Date.now();
+    if (typeof raw !== 'string' || raw.length > BULK_EDIT_MESSAGE_LIMIT) return chargeInvalid(ws, peer, now);
     const large = raw.length > ORDINARY_MESSAGE_LIMIT;
     // Charge enlarged parsing work even when the payload turns out to be invalid.
     if (large && !consumePeerEdit(ws, peer, now)) return;
     const msg = parsePeerMessage(raw);
-    if (!msg) return;
+    if (!msg) return chargeInvalid(ws, peer, now);
     if (msg.t === 'frame-ack') {
       if (!large) acceptFrameAck(ws, peer, msg);
       return;

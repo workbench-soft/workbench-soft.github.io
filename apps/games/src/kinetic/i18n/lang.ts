@@ -7,7 +7,14 @@ export const KINETIC_LANGS = LANGS;
 const page = globalThis as {
   localStorage?: { getItem(key: string): string | null };
   document?: { documentElement: { lang: string } };
+  location?: { search: string };
 };
+
+/** `?lang=` on the page URL, so a link or a blocked storage still picks the language. */
+function urlLang(): string | null {
+  const search = page.location?.search;
+  return search === undefined ? null : new URLSearchParams(search).get('lang');
+}
 
 function savedLang(): string | null {
   try {
@@ -25,13 +32,13 @@ export function langOf(locale: string | null | undefined): KineticLang | undefin
 }
 
 /**
- * The language Kinetic shows. An explicit locale wins, then the language the
- * person picked on the Games site, then the browser language, then English.
+ * The language Kinetic shows. An explicit locale wins, then the URL language,
+ * the Games site choice, the browser language and finally English.
  */
 export function kineticLang(locale?: string): KineticLang {
   if (locale !== undefined) return langOf(locale) ?? 'en';
   const browser = typeof navigator === 'undefined' ? undefined : navigator.language;
-  return langOf(savedLang()) ?? langOf(browser) ?? 'en';
+  return langOf(urlLang()) ?? langOf(savedLang()) ?? langOf(browser) ?? 'en';
 }
 
 /** Keeps the document language in step, so screen readers use the right voice. */

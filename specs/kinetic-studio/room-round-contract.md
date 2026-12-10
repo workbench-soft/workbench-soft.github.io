@@ -45,6 +45,10 @@ cooperation, as 09 requires. An invalid stored round is kept under
 can't block the room. A rollback build that changed the level without the
 round gets a new derived round for that level on the next load.
 
+Records saved by #1569 before this alignment used `free-coop`,
+`specialized-coop`, `turn-coop` and `round`; the decoder reads them under the
+new names. A free round adopts the policy round ID on its next load.
+
 ## Transitions
 
 - A level change starts the next mission of the same policy round:

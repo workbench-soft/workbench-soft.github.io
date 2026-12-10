@@ -22,6 +22,18 @@ describe('Kinetic durable room rounds', () => {
     expect(again.current).toEqual(saved);
   });
 
+  it('reads records saved before the policy alignment', async () => {
+    const storage = new TranslationStorage();
+    const fresh = new RoomRounds(testClock());
+    await fresh.load(storage, room(-2));
+    const { sequence, ...rest } = fresh.current!;
+    storage.values.set(ROUND_KEY, { ...rest, mode: 'free-coop', round: sequence, roundId: 'old-round' });
+    const rounds = new RoomRounds(testClock());
+    await rounds.load(storage, room(-2));
+    expect(rounds.current).toMatchObject({ mode: 'free', sequence: 1, roundId: LEGACY_ROUND });
+    expect(decodeRoomRound(storage.values.get(ROUND_KEY))?.roundId).toBe(LEGACY_ROUND);
+  });
+
   it('backs up an invalid record and follows a rollback level change', async () => {
     const storage = new TranslationStorage();
     storage.values.set(ROUND_KEY, { schemaVersion: 9 });
@@ -51,7 +63,7 @@ describe('Kinetic durable room rounds', () => {
 
   it('commits attempts, victory and the round view with the room', async () => {
     const { session, storage } = await runRoom();
-    const before = session.campaign.rounds.current!;
+    const before = session.rounds.current!;
     expect(before).toMatchObject({ mode: 'free', level: { id: -1 }, attempts: 0 });
     session.sim.clock.prepare();
     await session.transition();
@@ -59,7 +71,7 @@ describe('Kinetic durable room rounds', () => {
     await session.victory();
     expect(storage.values.get(ROUND_KEY)).toMatchObject({ status: 'won', result: { rev: session.record.rev } });
     expect(before.roundId).toBe(LEGACY_ROUND);
-    const state = roomState(session.record, session.sim, 1, 0, session.campaign.rounds.current);
+    const state = roomState(session.record, session.sim, 1, 0, session.rounds.current);
     expect(state.round).toEqual({ mode: 'free', roundId: before.roundId, sequence: 1, status: 'won' });
     await session.transport({ t: 'level', level: -2 }, runHooks);
     expect(storage.values.get(ROUND_KEY)).toMatchObject({ sequence: 2, level: { id: -2 }, attempts: 0 });

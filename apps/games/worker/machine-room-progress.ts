@@ -6,11 +6,8 @@ import { saveCheckpoint } from './machine-checkpoint-storage.ts';
 import type { MachineSimulation } from './machine-simulation.ts';
 import { creditWrites } from './machine-personal-credit.ts';
 import { profileCreditWrites } from './machine-profile-delivery-record.ts';
-import { RoomRounds } from './machine-room-rounds.ts';
 
 export class RoomProgress extends RoomCampaign {
-  // PRG01 round metadata: mode, round, versioned level, attempts and result.
-  readonly rounds = new RoomRounds();
   private participation = participation.emptyParticipation({ level: -1, rev: 0 });
 
   override async load(storage: RoomStorage, record: RoomRecord) {
