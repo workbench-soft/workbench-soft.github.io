@@ -1,5 +1,6 @@
 import { defineCopy } from './i18n/define.ts';
 import type { InstanceParameter } from '../shared/machine-instance-parameters.ts';
+import { launcherCopy } from './launcher-copy.ts';
 import en from './i18n/text/genre-shape/en.ts';
 import ru from './i18n/text/genre-shape/ru.ts';
 import de from './i18n/text/genre-shape/de.ts';
@@ -16,5 +17,6 @@ export const shapeCopy = defineCopy('kinetic.genre-shape', en, { ru, de, fr, es,
 export function settingLabel(parameter: InstanceParameter, locale?: string): string {
   if (parameter.key === 'size') return shapeCopy(locale).length;
   if (parameter.key === 'flip') return shapeCopy(locale).mirrored;
+  if (parameter.key === 'launchSpeed' || parameter.key === 'launchAngle') return launcherCopy(locale)[parameter.key];
   return parameter.label;
 }

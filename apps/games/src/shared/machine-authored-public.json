@@ -16833,5 +16833,364 @@
     },
     "budget": 1,
     "wires": 1
+  },
+  {
+    "title": "Light the cannon",
+    "description": "A domino stands far across the floor. Set the cannon so the candle touches its touch-hole and let the ball fly.",
+    "hint": "Put the cannon right against the candle at (242, 396).",
+    "parts": [
+      {
+        "id": "challenge-floor-0",
+        "kind": "longBeam",
+        "x": 300,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-1",
+        "kind": "longBeam",
+        "x": 530,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-2",
+        "kind": "longBeam",
+        "x": 760,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-3",
+        "kind": "longBeam",
+        "x": 990,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-candle",
+        "kind": "candle",
+        "x": 200,
+        "y": 391,
+        "a": 0
+      },
+      {
+        "id": "challenge-domino",
+        "kind": "domino",
+        "x": 560,
+        "y": 379,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-domino",
+        "kind": "topple",
+        "x": 560,
+        "y": 379
+      }
+    ],
+    "inventory": {
+      "cannon": 1
+    },
+    "budget": 1
+  },
+  {
+    "title": "Jerk the rope",
+    "description": "A ball is about to roll off its ramp. Tie it to the toy gun so the fall pulls the trigger.",
+    "hint": "Run a rope from the toy gun to the ball.",
+    "parts": [
+      {
+        "id": "challenge-floor-0",
+        "kind": "longBeam",
+        "x": 300,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-1",
+        "kind": "longBeam",
+        "x": 530,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-2",
+        "kind": "longBeam",
+        "x": 760,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-gun",
+        "kind": "toyGun",
+        "x": 200,
+        "y": 200,
+        "a": 0
+      },
+      {
+        "id": "challenge-ramp",
+        "kind": "ramp",
+        "x": 200,
+        "y": 320,
+        "a": -0.3
+      },
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 215,
+        "y": 284,
+        "a": 0
+      },
+      {
+        "id": "challenge-domino",
+        "kind": "domino",
+        "x": 600,
+        "y": 379,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-domino",
+        "kind": "topple",
+        "x": 600,
+        "y": 379
+      }
+    ],
+    "inventory": {},
+    "budget": 0,
+    "ropes": 1
+  },
+  {
+    "title": "Slow fuse, loud cannon",
+    "description": "The candle is far from where the cannon must stand. Carry the flame along a fuse and let the cannon topple the domino.",
+    "hint": "Lay the fuse from the candle at (275, 408) and put the cannon at its far end at (389, 396).",
+    "parts": [
+      {
+        "id": "challenge-floor-0",
+        "kind": "longBeam",
+        "x": 300,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-1",
+        "kind": "longBeam",
+        "x": 530,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-2",
+        "kind": "longBeam",
+        "x": 760,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-3",
+        "kind": "longBeam",
+        "x": 990,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-candle",
+        "kind": "candle",
+        "x": 190,
+        "y": 398,
+        "a": 0
+      },
+      {
+        "id": "challenge-domino",
+        "kind": "domino",
+        "x": 707,
+        "y": 379,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-domino",
+        "kind": "topple",
+        "x": 707,
+        "y": 379
+      }
+    ],
+    "inventory": {
+      "fuse": 1,
+      "cannon": 1
+    },
+    "budget": 2
+  },
+  {
+    "title": "Punch the domino",
+    "description": "The switch is already on. Wire it to a spring glove and knock the domino over.",
+    "hint": "Put the glove at (300, 376) facing the domino and wire the switch to it.",
+    "parts": [
+      {
+        "id": "challenge-floor-0",
+        "kind": "longBeam",
+        "x": 300,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-1",
+        "kind": "longBeam",
+        "x": 530,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-switch",
+        "kind": "manualSwitch",
+        "x": 150,
+        "y": 300,
+        "a": 0,
+        "switchOn": true
+      },
+      {
+        "id": "challenge-domino",
+        "kind": "domino",
+        "x": 400,
+        "y": 379,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-domino",
+        "kind": "topple",
+        "x": 400,
+        "y": 379
+      }
+    ],
+    "inventory": {
+      "springGlove": 1
+    },
+    "budget": 1,
+    "wires": 1
+  },
+  {
+    "title": "Drop the hammer",
+    "description": "A domino stands under an empty spot. Hang a latch hammer there and let the switch open its latch.",
+    "hint": "Put the hammer at (350, 300) with its handle over the domino and wire the switch to it.",
+    "parts": [
+      {
+        "id": "challenge-floor-0",
+        "kind": "longBeam",
+        "x": 300,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-1",
+        "kind": "longBeam",
+        "x": 530,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-switch",
+        "kind": "manualSwitch",
+        "x": 150,
+        "y": 200,
+        "a": 0,
+        "switchOn": true
+      },
+      {
+        "id": "challenge-domino",
+        "kind": "domino",
+        "x": 280,
+        "y": 379,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-domino",
+        "kind": "topple",
+        "x": 280,
+        "y": 379
+      }
+    ],
+    "inventory": {
+      "latchHammer": 1
+    },
+    "budget": 1,
+    "wires": 1
+  },
+  {
+    "title": "Punch, press, drop",
+    "description": "The first domino must land on the detonator, and the detonator must drop a hammer on the far domino.",
+    "hint": "Glove at (200, 376) wired from the switch. Hammer at (700, 300) wired from the detonator.",
+    "parts": [
+      {
+        "id": "challenge-floor-0",
+        "kind": "longBeam",
+        "x": 300,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-1",
+        "kind": "longBeam",
+        "x": 530,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-2",
+        "kind": "longBeam",
+        "x": 760,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-switch",
+        "kind": "manualSwitch",
+        "x": 120,
+        "y": 200,
+        "a": 0,
+        "switchOn": true
+      },
+      {
+        "id": "challenge-first",
+        "kind": "domino",
+        "x": 290,
+        "y": 379,
+        "a": 0
+      },
+      {
+        "id": "challenge-detonator",
+        "kind": "detonator",
+        "x": 400,
+        "y": 396,
+        "a": 0
+      },
+      {
+        "id": "challenge-domino",
+        "kind": "domino",
+        "x": 630,
+        "y": 379,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-domino",
+        "kind": "topple",
+        "x": 630,
+        "y": 379
+      }
+    ],
+    "inventory": {
+      "springGlove": 1,
+      "latchHammer": 1
+    },
+    "budget": 2,
+    "wires": 2
   }
 ]
