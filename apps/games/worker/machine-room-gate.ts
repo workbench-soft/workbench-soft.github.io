@@ -9,7 +9,7 @@ import type { Peer } from './machine-peer-access.ts';
 import type { MachineRoomSession } from './machine-room-session.ts';
 import type { MachinePeers } from './machine-peers.ts';
 
-type Message = { t?: unknown; roundId?: unknown; commandId?: unknown };
+type Message = { t?: unknown; commandId?: unknown };
 const legacyTransport = new Set(['play', 'pause', 'reset', 'level', 'run-switch']);
 
 /** Public rooms admit anonymous sockets as editors; private rooms always carry a member. */
@@ -67,8 +67,7 @@ export async function gateRoomCommand(
   }
   const requested = action(msg);
   if (!requested) return false;
-  const roundId = typeof msg.roundId === 'string' ? msg.roundId : msg.roundId === undefined ? undefined : '';
-  const ctx = { actorId: peers.actorId(ws), role, policy: session.policy.current, roundId };
+  const ctx = { actorId: peers.actorId(ws), role, policy: session.policy.current };
   const denied = authorizeAction(ctx, requested);
   if (!denied) return false;
   peers.send(denial(session, msg, denied), ws);

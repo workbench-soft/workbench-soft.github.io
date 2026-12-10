@@ -51,14 +51,11 @@ describe('Kinetic room policy gate (N04/N05)', () => {
     expect(session.policy.current.reset).toBe('owner');
   });
 
-  it('denies every mutation from a viewer and edits for another round', async () => {
+  it('denies every mutation from a viewer and leaves rounds to the mode record', async () => {
     const { session, editor, viewer, send, last } = await policyRoom();
     await send(viewer, historyEnvelope(session, put('viewer-part')));
     expect(last(viewer)).toMatchObject({ t: 'edit-reject', reason: 'invalid', detail: 'forbidden' });
-    const stale = { ...historyEnvelope(session, put('old-round')), roundId: crypto.randomUUID() };
-    await send(editor, stale);
-    expect(last(editor)).toMatchObject({ t: 'edit-reject', detail: 'round' });
-    await send(editor, { ...historyEnvelope(session, put('this-round')), roundId: LEGACY_ROUND });
+    await send(editor, { ...historyEnvelope(session, put('this-round')), roundId: crypto.randomUUID() });
     expect(last(editor)).toMatchObject({ t: 'edit-ack' });
     expect(session.record.design.parts.map(({ id }) => id)).toEqual(['ball', 'this-round']);
   });
