@@ -2274,3 +2274,7 @@ native builds; see remaining work), physical-device suspend/termination and
 Android/iOS resume, screen-reader and manual keyboard acceptance, and live
 production profile sync. Live room suites stay in the daily CI run because of
 the Durable Object write quota.
+
+## 2026-12-10 — W16 / S3D01–S3D03, S3D06 spatial 3D core
+
+- **S3D01 data model** shipped in [#1636](https://github.com/workbench-soft/workbench-soft.github.io/pull/1636). `Blueprint` and `Level` carry `space`; `Part` carries `z` within ±2048 and a normalized quaternion `q`, accepted only in a spatial design. Spatial records write schema 2; planar records keep schema 1, their bytes, `partSignature` and `blueprintHash` (`machine-space.test.ts`). Old clients get close code 4426 and a 9-language update notice in a spatial room.
