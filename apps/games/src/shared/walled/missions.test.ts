@@ -8,6 +8,7 @@ import { verifyReference } from '../machine-reference-verification.ts';
 import { resolveTerrain } from '../machine-terrain-resolve.ts';
 import { KICKER_SEAT } from './missions-b.ts';
 import { WALLED_MISSIONS } from './missions.ts';
+import { SPATIAL_MISSIONS } from '../spatial-missions/missions.ts';
 
 const idOf = (mission: CuratedMission) => authoredId(AUTHORED.findIndex(({ level }) => level === mission.level));
 const withSolution = (mission: CuratedMission, solution: Part[]) => ({ ...structuredClone(mission), solution });
@@ -22,10 +23,11 @@ async function outcome(mission: CuratedMission, solution: Part[]) {
 }
 
 describe('W17 CH04 Tunnels & Niches', () => {
-  it('appends twelve chapter 11 missions after every earlier ID', () => {
+  it('appends twelve chapter 11 missions after every earlier ID, before chapter 12', () => {
     const ids = WALLED_MISSIONS.map(idOf);
+    const first = AUTHORED.length - 12 - SPATIAL_MISSIONS.length;
     expect(ids).toHaveLength(12);
-    expect(ids).toEqual(WALLED_MISSIONS.map((_, index) => authoredId(AUTHORED.length - 12 + index)));
+    expect(ids).toEqual(WALLED_MISSIONS.map((_, index) => authoredId(first + index)));
     expect(WALLED_MISSIONS.every((mission) => mission.metadata.chapter === 11)).toBe(true);
   });
 
