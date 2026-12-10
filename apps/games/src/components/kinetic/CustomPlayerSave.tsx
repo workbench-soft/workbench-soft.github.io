@@ -3,12 +3,14 @@ import type { PlayerChallenge } from '../../shared/machine-custom-player.ts';
 import type { Part } from '../../shared/machine.ts';
 import { downloadPlayerAttempt } from '../../kinetic/custom-player-file.ts';
 import { withCustomAttempts } from '../../kinetic/custom-attempt-storage.ts';
+import { customPlayerCopy } from './custom-player-copy.ts';
 
 type Props = { challenge: PlayerChallenge; placed: readonly Part[]; disabled: boolean };
 export function CustomPlayerSave({ challenge, placed, disabled }: Props) {
   const [message, setMessage] = useState('');
   const [saving, setSaving] = useState(false);
   const pending = useRef<object | undefined>(undefined);
+  const t = customPlayerCopy();
   useEffect(
     () => () => {
       pending.current = undefined;
@@ -20,15 +22,12 @@ export function CustomPlayerSave({ challenge, placed, disabled }: Props) {
     const request = {};
     pending.current = request;
     setSaving(true);
-    setMessage('Saving checkpoint…');
+    setMessage(t.saving);
     try {
       await withCustomAttempts((store) => store.save(challenge, placed));
-      if (pending.current === request) setMessage('Checkpoint saved on this device. Later edits need a new save.');
+      if (pending.current === request) setMessage(t.saved);
     } catch (error) {
-      if (pending.current === request)
-        setMessage(
-          error instanceof Error ? error.message : 'Storage unavailable. Your current construction is unchanged.',
-        );
+      if (pending.current === request) setMessage(error instanceof Error ? error.message : t.storage);
     } finally {
       if (pending.current === request) {
         pending.current = undefined;
@@ -40,18 +39,18 @@ export function CustomPlayerSave({ challenge, placed, disabled }: Props) {
     if (disabled || saving) return;
     try {
       downloadPlayerAttempt(challenge, placed);
-      setMessage('Attempt file exported. Reopen it to continue and test again.');
+      setMessage(t.exported);
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : 'Unable to export attempt.');
+      setMessage(error instanceof Error ? error.message : t.exportFailed);
     }
   }
   return (
     <>
       <button type="button" disabled={disabled || saving} onClick={() => void save()}>
-        Save attempt checkpoint
+        {t.save}
       </button>
       <button type="button" disabled={disabled || saving} onClick={exportFile}>
-        Export attempt file
+        {t.export}
       </button>
       <output aria-live="polite">{message}</output>
     </>
