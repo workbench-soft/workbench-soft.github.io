@@ -7,8 +7,7 @@ import { activePeer } from './machine-peer-access.ts';
 import { closeRoomPeer } from './machine-room-peer-close.ts';
 import { fetchMachineRoom } from './machine-room-fetch.ts';
 import { checkpointHooks } from './machine-room-checkpoint-hooks.ts';
-import { sendRoomSnapshot } from './machine-room-snapshot.ts';
-import { roomCommand } from './machine-room-command.ts';
+import { dispatchRoomMessage, publishRoomState, roomModes, type RoomModes } from './machine-room-dispatch.ts';
 import { MachineInspection } from './machine-inspection-session.ts';
 import { HEARTBEAT_PING, HEARTBEAT_PONG } from '../src/shared/machine-heartbeat.ts';
 import { loadMachineRoom, roomSaveFailedNotice } from './machine-room-load.ts';
@@ -20,6 +19,7 @@ export class MachineRoom extends DurableObject<Env> {
   private readonly queue = new RoomQueue();
   private readonly members: RoomMembers;
   private readonly inspection = new MachineInspection();
+  private readonly modes: RoomModes;
 
   constructor(ctx: DurableObjectState, env: Env) {
     super(ctx, env);
@@ -27,6 +27,7 @@ export class MachineRoom extends DurableObject<Env> {
     this.peers = new MachinePeers(ctx);
     this.members = new RoomMembers(ctx.storage);
     this.session = new MachineRoomSession(ctx.storage);
+    this.modes = roomModes(this.session, this.peers, ctx.storage, this.queue, this.inspection);
     void ctx.blockConcurrencyWhile(() => loadMachineRoom(env, this.parts));
   }
   async fetch(request: Request): Promise<Response> {
@@ -42,8 +43,7 @@ export class MachineRoom extends DurableObject<Env> {
     await this.queue.run(async () => {
       if (!activePeer(ws)) return;
       try {
-        if (await this.inspection.handle(this.session, this.peers, ws, msg)) return;
-        await roomCommand(this.session, this.peers, ws, msg, this.hooks(), (target) => this.sendState(target));
+        await dispatchRoomMessage(this.modes, ws, msg, this.hooks());
       } catch {
         this.saveFailed();
       }
@@ -86,7 +86,6 @@ export class MachineRoom extends DurableObject<Env> {
     return { session: this.session, peers: this.peers, members: this.members, inspection: this.inspection };
   }
   private sendState(ws?: WebSocket) {
-    sendRoomSnapshot(this.session, this.peers, ws);
-    this.inspection.capture(this.session, this.peers, true, ws);
+    publishRoomState(this.modes, ws);
   }
 }
