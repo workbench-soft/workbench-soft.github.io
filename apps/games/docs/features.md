@@ -20,6 +20,15 @@ or reverses a conveyor. Physics, 2D and 3D follow the new length.
 Guide: [Kinetic genre parts](kinetic-genre-parts.md).
 Spec: [Genre parity](../../../specs/kinetic-studio/16-genre-parity.md).
 
+## Kinetic genre goals and works-with cards
+
+Missions can ask to light, pop, blast, fill, reach, launch, hit, protect,
+balance, break or cut, with hold times and start ticks. Library cards list the
+parts each part works with and play a short example.
+
+Guide: [Kinetic genre parts](kinetic-genre-parts.md).
+Spec: [Genre parity](../../../specs/kinetic-studio/16-genre-parity.md).
+
 ## Kinetic saved part groups
 
 Kinetic’s 3D compass toggles orbit and shows the current orientation. Drag to rotate, twist two fingers to roll, or choose a rotation direction in the View menu.

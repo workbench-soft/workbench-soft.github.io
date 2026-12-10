@@ -2,11 +2,15 @@
 
 ## Unreleased
 
+- Paint: prevent native text selection on the editing stage from interfering
+  with selection resize and other canvas drags.
+
 - Kinetic Studio adds belt runners: a squirrel wheel, a bump-start mouse motor, a running drum, a windmill, a hand crank, a belt generator and a belt-driven fan. Belts show their motion and slip under overload.
 - Paint: keep color correction preview busy until its current pixels are
   painted, preventing stale ready frames when Auto preserves highlights.
 
 - Kinetic missions can set gravity from 0 to 2 g and air density from 0 to 2. Three new missions teach light gravity, dense air and both together.
+- Kinetic Studio adds fire and blasts: a candle, match, fuse, flint, dynamite with a plunger detonator, powder keg, nitro and a toy rocket. Blasts push parts and break brick and plank walls. Three new missions teach fuses, the detonator and a spark relay.
 
 - Paint: preserve sampled highlight detail when positive Auto exposure combines
   with locked manual basic adjustments.

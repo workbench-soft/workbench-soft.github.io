@@ -4,9 +4,10 @@ import type { GoalEvidence } from './machine-goal-evidence.ts';
 import type { EvidenceRole } from './machine-evidence-roles.ts';
 import type { HoleFields, LevelTerrain } from './machine-terrain-types.ts';
 import type { Space } from './machine-space.ts';
+import type { GenreGoalFields, GenreGoalKind } from './machine-genre-goal-types.ts';
 
 export type Goal = {
-  kind: 'deliver' | 'topple' | 'spin' | 'stop' | 'hole';
+  kind: 'deliver' | 'topple' | 'spin' | 'stop' | 'hole' | GenreGoalKind;
   id: string;
   x: number;
   y: number;
@@ -17,7 +18,8 @@ export type Goal = {
   maxSpeed?: number;
   spin?: number;
   motion?: 'up';
-} & HoleFields;
+} & HoleFields &
+  GenreGoalFields;
 export type Inventory = Partial<Record<Kind, number>>;
 export type Level = {
   /** Absent means `planar`. */

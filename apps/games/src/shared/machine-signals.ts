@@ -13,10 +13,12 @@ import { tickRegisters } from './machine-register.ts';
 import { activeInputs, orderedSignalNodes } from './machine-signal-order.ts';
 import { samplePulseButton } from './machine-button-pulse.ts';
 import { registerSignalInspection } from './machine-signal-inspection.ts';
+import { isBroken } from './machine-fire-state.ts';
 export { activeSignals, signalPath } from './machine-signal-graph.ts';
 
+/** An actuator acts while its signal is HIGH; a charge that went off by fire has acted too (G01). */
 export function isPowered(items: Body[], model: Body) {
-  return PARTS[model.kind].signal !== 'actuator' || hasSignal(items, model.id);
+  return PARTS[model.kind].signal !== 'actuator' || hasSignal(items, model.id) || isBroken(items, model.id);
 }
 
 export function configureSignals(world: World, entries: Entry[], items: Body[], links: Link[]) {

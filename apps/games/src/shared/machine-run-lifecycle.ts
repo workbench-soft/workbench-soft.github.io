@@ -14,6 +14,8 @@ import {
 } from './machine-checkpoint.ts';
 import { decodeSwitchEvents, type RunSwitchEvent } from './machine-run-switch-events.ts';
 import type { RoomRecord } from './machine-room-record.ts';
+import { spaceOf } from './machine-space.ts';
+import { stepSpatial } from './spatial/spatial-world.ts';
 
 // A fresh model array owns fresh solver, contact, signal and objective state.
 // Planck connects and prepares its world lazily on the first fixed tick.
@@ -21,10 +23,12 @@ export function createRun(design: Blueprint): Body[] {
   return bodies(design);
 }
 
+// A spatial design needs `prepareSpace` awaited first; planar runs never load Rapier.
 export function advanceRun(live: Body[], design: Blueprint, level: number): boolean {
   bindLevelTerrain(live, getLevel(level));
   bindWorldConditions(live, getLevel(level));
-  step(live, design.links);
+  if (spaceOf(design) === 'spatial') stepSpatial(live, design.links);
+  else step(live, design.links);
   return reached(level, live, (id, kind) => contacted(live, id, kind));
 }
 

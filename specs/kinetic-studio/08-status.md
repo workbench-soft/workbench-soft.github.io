@@ -2300,6 +2300,10 @@ the Durable Object write quota.
 
 - **S3D01 data model** shipped in [#1636](https://github.com/workbench-soft/workbench-soft.github.io/pull/1636). `Blueprint` and `Level` carry `space`; `Part` carries `z` within ±2048 and a normalized quaternion `q`, accepted only in a spatial design. Spatial records write schema 2; planar records keep schema 1, their bytes, `partSignature` and `blueprintHash` (`machine-space.test.ts`). Old clients get close code 4426 and a 9-language update notice in a spatial room.
 
+- **S3D02 Rapier engine** `src/shared/spatial/` steps spatial designs at 1/60 s with bodies created in part ID order; `advanceRun` picks the world by `space`. `mise run kinetic-spatial-determinism` on 2026-12-10: 20 fixtures give identical position hashes at ticks 60/600/3600 in Node 24, workerd (`wrangler dev` 4.169), Chromium, Firefox and WebKit (Playwright 1.65.1). A snapshot restore continues exactly like the uninterrupted run; reversing the parts array gives the same hash.
+- **Worker size, free plan** workerd refuses to compile wasm from bytes, so the Worker uses `@dimforge/rapier3d-deterministic` 0.21.0 with its `.wasm` precompiled at upload; browsers and Node load `-compat` 0.21.0 as a lazy chunk. Measured gzip: app Worker today 463 KB; the Rapier Worker bundle (wasm, glue, fixtures) 1.34 MB; together about 1.8 MB of the 3 MB free limit. The exact app Worker figure is recorded with S3D06.
+- **S3D03 shapes, joints, walls** every kind gets a collider inside its W08 model and as deep as it: 15 px slabs, cylinders for round parts, balls as deep as wide (`spatial-catalog.test.ts`). Masses match the planar world, so torques, springs and fields keep their tuning. Pivots, rotors, slides, welds, ropes, springs, fans and magnets work in depth (`spatial-mechanics.test.ts`, `spatial-environment.test.ts`). `terrain` walls of section 15 become fixed convex hulls through the world depth or `size.d`. 134 kinds are ready and 102 planned: 42 signal, 23 drive, 17 device, 9 winch, 6 fluid, 5 surface. Golden hashes were rewritten for the new depth and match on all five platforms.
+
 ## 2026-12-10 — W16 / S3D04, S3D05, S3D07: редактор в пространстве (сессия kin-w16-editor)
 
 - **Часть 1, DONE** [PR #1632](https://github.com/workbench-soft/workbench-soft.github.io/pull/1632):
@@ -2307,7 +2311,7 @@ the Durable Object write quota.
   поверхность и сетку высоты, привязка по трём осям, кватернион с шагом 15°,
   клавиши, два пальца, пересечения с причиной, тень, линия до пола, разрез,
   оси, инспектор и тексты на 9 языках.
-- **Часть 2, IN PROGRESS** [PR #1651](https://github.com/workbench-soft/workbench-soft.github.io/pull/1651):
+- **Часть 2, DONE** [PR #1651](https://github.com/workbench-soft/workbench-soft.github.io/pull/1651):
   объёмный дизайн грузит ленивый редактор. Призрак по лучу, отказ с
   причиной, перетаскивание по осям вида, ручка высоты, кольца с шагом 15°,
   клавиши, два пальца, четыре вида, разрез, тень, линия до пола, оси XYZ,
@@ -2315,6 +2319,10 @@ the Durable Object write quota.
 - **Ждёт** S3D02 и S3D03 для объёмной физики, форм каталога, миссий S3D07 и
   браузерного теста «рампа и шар в глубине попадают в лунку». Групповой
   сдвиг по глубине впереди.
-- **Буфер обмена, IN PROGRESS**: копия и вставка переносят `z`, `q` и
-  `space`; плоская комната отказывает объёмным деталям.
+- **Буфер обмена, DONE** [PR #1656](https://github.com/workbench-soft/workbench-soft.github.io/pull/1656):
+  копия и вставка переносят `z`, `q` и `space`; плоская комната отказывает
+  объёмным деталям.
+- **Main и деплой** Games и Pages зелёные на 2c0bd08b (с #1651); на
+  games.workbench-soft.com лежит ленивый чанк редактора. Kinetic browser
+  quality красный на main ещё до #1651 (collaboration, editor, authoring).
 - **Ручные проверки** телефон, NVDA, VoiceOver, TalkBack: не проводились.
