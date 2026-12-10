@@ -9,7 +9,7 @@ on:
       - 'src/pages/paint/**'
       - 'src/lib/paint-*.ts'
       - 'scripts/paint-production-deployment.sh'
-      - 'scripts/paint-release-service*.mjs'
+      - 'scripts/paint-release-*.mjs'
       - 'scripts/sync-paint-*.mjs'
       - 'astro*.config.mjs'
       - 'mise.toml'
@@ -20,14 +20,7 @@ on:
       - 'public/paint/**'
       - 'scripts/paint-engine-*.mjs'
       - 'scripts/build-paint-engine.mjs'
-      - 'scripts/paint-browser-production.mjs'
-      - 'scripts/paint-browser-combined-history.mjs'
-      - 'scripts/paint-browser-combined-project.mjs'
-      - 'scripts/paint-browser-recovery-observations.mjs'
-      - 'scripts/paint-browser-recovery-identity.mjs'
-      - 'scripts/paint-browser-selection-mask.mjs'
-      - 'scripts/paint-browser-fill.mjs'
-      - 'scripts/paint-browser-move.mjs'
+      - 'scripts/paint-browser-*.mjs'
   workflow_dispatch:
     inputs:
       deployment_run_id:
@@ -91,7 +84,7 @@ jobs:
         run: mise x -- pnpm paint:build
       - name: Test integrated release identity checks
         if: matrix.engine == 'chromium'
-        run: node --test scripts/paint-release-service.node.mjs
+        run: node --test scripts/paint-release-*.node.mjs
       - name: Install pinned browser
         env:
           ENGINE: ${{ matrix.engine }}
