@@ -7,6 +7,7 @@ import { validGoalTolerance } from './machine-goal-tolerances.ts';
 import { validRouteIds } from './machine-route-identity.ts';
 import { isGoalEvidence } from './machine-goal-evidence.ts';
 import { missionInputEvents } from './machine-input-validation.ts';
+import { worldConditionsIssue } from './machine-world-conditions.ts';
 import { terrainIssue } from './machine-terrain-validation.ts';
 import { genreGoalIssue, isGenreGoalKind } from './machine-genre-goal-types.ts';
 
@@ -65,6 +66,8 @@ export function missionIssue(puzzle: Authored): string | undefined {
   if (!bounded(level.budget) || level.parts.length + solution.length > LIMIT) return 'invalid part budget';
   if (!level.goals.length || level.goals.length > LIMIT) return 'invalid goals';
   if (level.completion !== undefined && level.completion !== 'accumulate') return 'invalid completion policy';
+  const worldIssue = worldConditionsIssue(level);
+  if (worldIssue) return worldIssue;
   for (const limit of [level.wires, level.transmissions, level.ropes, level.springs, level.welds, level.hoses]) {
     if (limit !== undefined && !bounded(limit)) return 'invalid connection budget';
   }

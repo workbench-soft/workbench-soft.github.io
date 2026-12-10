@@ -211,3 +211,12 @@ available. Keep the check bounded by the existing sample count.
   CPU path must retain the lock and exact editable contrast, render channels
   252 and 249, show the headroom reason with an exposure reason only for
   a nonzero gain, and agree on applied, history and saved recipe results.
+
+- Preview readiness MUST cover the currently requested canvas paint, not
+  merely worker completion. Keep the animation-frame paint and declare
+  `aria-busy=false` for a successful view only once its current source,
+  Before/After buffers and split have actually been drawn. A current paint
+  failure must surface an error. A zero-exposure Auto result can still
+  change shadows; the browser regression must check the ready shadow
+  sample and exact full-frame Apply parity even when the highlight matches
+  the previous preview.

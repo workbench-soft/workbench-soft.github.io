@@ -14661,5 +14661,100 @@
         "kind": "paddedBasket"
       }
     ]
+  },
+  {
+    "title": "Light-gravity lift",
+    "description": "Gravity here is 0.3 g. Lift the rubber ball into the upper receiver with air alone.",
+    "hint": "Place the gentle blower under the ball at (480, 392), pointing up.",
+    "parts": [
+      {
+        "id": "challenge-floor",
+        "kind": "longBeam",
+        "x": 480,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-ball",
+        "kind": "rubber",
+        "x": 480,
+        "y": 380,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "deliver",
+        "x": 480,
+        "y": 200,
+        "motion": "up",
+        "via": "gentleFan"
+      }
+    ],
+    "inventory": {
+      "gentleFan": 1
+    },
+    "budget": 1,
+    "gravity": 0.3
+  },
+  {
+    "title": "Dense-air balloon",
+    "description": "The air here is twice as dense, so a balloon lifts twice as much. Raise the brass ball into the upper receiver.",
+    "hint": "Place the balloon at (480, 230), then connect it to the brass ball.",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 480,
+        "y": 300,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "deliver",
+        "x": 480,
+        "y": 160,
+        "motion": "up"
+      }
+    ],
+    "inventory": {
+      "balloon": 1
+    },
+    "budget": 1,
+    "airDensity": 2,
+    "springs": 1
+  },
+  {
+    "title": "Moon-base balloon",
+    "description": "Gravity is 0.4 g and the air is 1.6 times as dense. Together they let a balloon lift the steel bearing.",
+    "hint": "Place the balloon at (480, 230), then connect it to the steel bearing.",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "steel",
+        "x": 480,
+        "y": 300,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "deliver",
+        "x": 480,
+        "y": 160,
+        "motion": "up"
+      }
+    ],
+    "inventory": {
+      "balloon": 1
+    },
+    "budget": 1,
+    "gravity": 0.4,
+    "airDensity": 1.6,
+    "springs": 1
   }
 ]

@@ -75,5 +75,7 @@ before generating the offline asset manifest, and serves that entry with
 revalidation required. Hashed assets retain immutable caching.
 The production smoke requires the canonical HTML to match the release
 marker and verifies every distinct compiled JavaScript reference.
-It fails on stale HTML, missing or invalid assets; it does not substitute
-a cache-busting URL for the canonical page or bypass transport checks.
+The verifier gives a temporary HTTP 503 on the marker or an entry page
+the same 30-second propagation window as an older release stamp.
+Persistent errors, mismatched releases and missing or invalid assets
+fail the gate. The checks use canonical URLs.

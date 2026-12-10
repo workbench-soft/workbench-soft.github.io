@@ -2,8 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { AUTHORED, authoredId } from './machine-authored.ts';
 import { applyEdit } from './machine-commands.ts';
 import { contacted } from './machine-contacts.ts';
-import { levelBlueprint, reached } from './machine-levels.ts';
-import { bodies } from './machine.ts';
+import { getLevel, levelBlueprint, reached } from './machine-levels.ts';
+import { bodies as plainBodies, type Blueprint } from './machine.ts';
+import { bindWorldConditions } from './machine-world-conditions.ts';
 import { step } from './machine-physics.ts';
 import { referenceInputPlayer } from './machine-reference-inputs.ts';
 
@@ -11,6 +12,11 @@ describe('Authored engineering challenges', () => {
   for (const [i, puzzle] of AUTHORED.entries()) {
     it(puzzle.level.title + ' has a valid physical solution and requires the special mechanism', () => {
       const id = authoredId(i);
+      const bodies = (design: Blueprint) => {
+        const live = plainBodies(design);
+        bindWorldConditions(live, getLevel(id));
+        return live;
+      };
       const design = levelBlueprint(id);
       const initial = bodies(design);
       for (let tick = 0; tick < 600; tick++) {
