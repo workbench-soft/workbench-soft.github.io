@@ -301,6 +301,10 @@ generator sends a signal while it turns, and belts slip under overload.
 Household electrics run from a wall socket that a hit or a click
 switches: a power strip feeds a desk lamp, a toaster, a vacuum cleaner,
 a kitchen mixer and an electric motor.
+Light beams run from a laser, a flashlight or a sun window. Mirrors
+reflect them, a prism splits them, and a magnifier focuses sunlight to
+light a fuse. A light sensor sends a signal and a solar panel gives
+power while a beam hits it.
 The mission selector includes a workshop exercise for each new part.
 
 Some missions change the world itself. Gravity runs from 0 to 2 g and air

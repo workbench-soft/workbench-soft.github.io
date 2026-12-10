@@ -1,0 +1,40 @@
+export default {
+  laser: 'Laser',
+  flashlight: 'Flashlight',
+  sunWindow: 'Sun window',
+  mirror: 'Mirror',
+  prism: 'Prism',
+  lightSensor: 'Light sensor',
+  solarPanel: 'Solar panel',
+  magnifier: 'Magnifier',
+  detail: {
+    laser: 'Shines a straight beam while it has power.',
+    flashlight: 'Shines a cone of three beams. A moving object that hits its button turns it on for good.',
+    sunWindow: 'Sunlight falls from the window in three parallel beams.',
+    mirror: 'Reflects a beam from either face.',
+    prism: 'Splits each beam into two that leave {split} radians apart from its original path.',
+    lightSensor: 'Sends a signal while a beam hits it.',
+    solarPanel: 'Powers wired appliances while a beam hits it.',
+    magnifier: 'Bends beams to a focus {focal} px away. A flammable part at the focus lights after {seconds} s.',
+  },
+  mirrorTrick: {
+    title: 'Mirror trick',
+    description: 'Light the sensor behind the wall. The socket is already on.',
+    hint: 'Place the laser, wire the socket to it, then angle the mirror toward the sensor.',
+  },
+  burningGlass: {
+    title: 'Burning glass',
+    description: 'Use the sunlight to light the fuse.',
+    hint: 'Hold the magnifier above the fuse so its focus lands on the cord.',
+  },
+  torchButton: {
+    title: 'Torch button',
+    description: 'The ball will switch on the flashlight. Make its light count.',
+    hint: 'Put the light sensor where the flashlight beams land.',
+  },
+  solarRelay: {
+    title: 'Solar relay',
+    description: 'Blow the cork ball off the shelf. The falling ball switches on the socket of the laser.',
+    hint: 'Place the solar panel in one prism beam and wire it to the motor.',
+  },
+};

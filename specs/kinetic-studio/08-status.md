@@ -1441,14 +1441,23 @@ W09/W01/W14/W15. No whole W10 or PRG parent issue closes on this evidence.
 records retention, file limits and recovery paths. Earlier PR #550 is closed as
 superseded by #800.
 
-## W18 / #1637 — семейства жанра G01, G02, G03, G12 (2026-12-11)
+## W18 / #1637 — семейства жанра G01–G05, G07, G08, G10–G14 (2026-12-11)
 
 - **G12** условия мира: [#1650](https://github.com/workbench-soft/workbench-soft.github.io/pull/1650), merge `fdc193a6`. Гравитация и плотность воздуха входят в версию миссии и повтор.
 - **G01** огонь и взрывы: [#1666](https://github.com/workbench-soft/workbench-soft.github.io/pull/1666), merge `bdde50dd`. Свеча, спичка, фитиль, кремень, динамит с подрывной машинкой, бочка, нитро, ракета; стены из кирпича и досок ломаются. Состояния идут в контракт G14.
 - **Проверка G01 и G12** на main `6d4a6d66`, который содержит оба merge: Games, Pages и Kinetic browser quality прошли 2026-12-11.
 - **G02 и G03** метатели и удар: [#1684](https://github.com/workbench-soft/workbench-soft.github.io/pull/1684). Пушка, игрушечный пистолет, перчатка на пружине, молоток на защёлке, снаряды `<родитель>-shot` в повторе, угол и скорость в инспекторе, шесть миссий.
 - **Проверка G02 и G03** merge `3879ad7a` на main: Games, Pages, Kinetic benchmark, W04 browser engines и private mission acceptance прошли 2026-12-11. Kinetic browser quality красный в задаче editor («settled paused replay schedules no idle animation frames»); он красный уже на `38f446d9`, до #1684.
-- **Не проверено** ручная приёмка на устройствах и экранных читалках.
+- **G07** бегунки на лентах: [#1644](https://github.com/workbench-soft/workbench-soft.github.io/pull/1644), merge `d10c78cf`. Беличье колесо, мышиный мотор, беговой барабан, ветряк, ручка, ременный генератор и вентилятор на ремне; ремень показывает ход и проскальзывает.
+- **G08** бытовая электрика: [#1679](https://github.com/workbench-soft/workbench-soft.github.io/pull/1679), merge `5109690a`; починки [#1680](https://github.com/workbench-soft/workbench-soft.github.io/pull/1680) (ID стенных миссий) и [#1683](https://github.com/workbench-soft/workbench-soft.github.io/pull/1683) (3D-рельеф лампы и пылесоса).
+- **Проверка G07 и G08** на main `3879ad7a`, который содержит все эти merge: Games, включая выкладку, прошёл 2026-12-11. Kinetic browser quality там красный на проверке простоя повтора; его чинит отдельная сессия.
+- **G10** свет, лазер и лупа: [#1688](https://github.com/workbench-soft/workbench-soft.github.io/pull/1688); восемь деталей, луч `traceLight` общий для физики и обоих видов, четыре миссии.
+- **G04** трубы, ёмкости, особые мячи и хрупкие цели: [#1681](https://github.com/workbench-soft/workbench-soft.github.io/pull/1681), merge `9d24494d`. Проверка на main `3879ad7a`, который его содержит: Games, включая выкладку, прошёл 2026-12-11.
+- **G05** гвоздь, доска, свободное колесо и верёвки на концах качелей: [#1686](https://github.com/workbench-soft/workbench-soft.github.io/pull/1686), merge `d08121cd`.
+- **G11** ножницы, иголка, чёртик из коробки, ящик-задержка, заводная игрушка и чайник; шар лопается от иглы, пули, огня, ножниц и шестерни. Шесть миссий −367…−372.
+- **Kinetic browser quality** снова зелёный на `0666a2f0` после [#1689](https://github.com/workbench-soft/workbench-soft.github.io/pull/1689).
+- **Workshop Classics** BLOCKED: глава ждёт G06 и G09 на main.
+- **Не проверено** ручная приёмка на устройствах и экранных читалках; луч в объёмном режиме раздела 14.
 
 ## Что остаётся
 
@@ -2326,9 +2335,19 @@ the Durable Object write quota.
   причиной, перетаскивание по осям вида, ручка высоты, кольца с шагом 15°,
   клавиши, два пальца, четыре вида, разрез, тень, линия до пола, оси XYZ,
   поля x, y, z, yaw, pitch, roll.
-- **Ждёт** S3D02 и S3D03 для объёмной физики, форм каталога, миссий S3D07 и
-  браузерного теста «рампа и шар в глубине попадают в лунку». Групповой
-  сдвиг по глубине впереди.
+- **S3D07, миссии** глава 12 «Into the Depth», шесть объёмных миссий:
+  диагональный скат, спуск по спирали, развилка, поворот буквой Г (вместо
+  домино: домино в глубине падают столбиками, цепочка не поворачивает),
+  прыжок через проём, лунка в глубине. Лунка с `z` и стенками спереди и
+  сзади; объёмный шаг ведёт счёт тиков, так лунка засчитывается. Эталоны
+  через `verifyReference` с Rapier: выигрыш, пустое поле, без любой рампы,
+  рампа над лункой, сдвиги ±4 px по x, y, z (`spatial-missions/missions.test.ts`).
+- **Браузерный тест, DONE** шард `catalogue`, `kinetic-depth-smoke.ts`:
+  рампа и шар в глубине попадают в лунку мышью, клавиатурой и касанием.
+  Тест нашёл отказ при постановке на пол: стены в объёмной миссии теперь
+  проверяются в трёх осях.
+- **Ждёт** групповой сдвиг по глубине. Проверка на телефоне и экранных
+  дикторах ручная, не сделана.
 - **Буфер обмена, DONE** [PR #1656](https://github.com/workbench-soft/workbench-soft.github.io/pull/1656):
   копия и вставка переносят `z`, `q` и `space`; плоская комната отказывает
   объёмным деталям.

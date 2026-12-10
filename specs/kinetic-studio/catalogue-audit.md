@@ -307,9 +307,17 @@ launchers: `nail`, `plank` and `looseWheel`. They sit in the family
 `nail-pivot`. Authored missions −354 to −356 use each of them as a starting
 or solution part. `seesaw` and `plank` take a rope at their nearer end.
 
+## W18 G10 light
+
+G10 adds 8 kinds in `LIGHT_PARTS`, listed in `DEVICE_PARTS` after the G08
+appliances, the G04 props, the G02 and G03 launchers and the G05 nails: `laser`, `flashlight`, `sunWindow`,
+`mirror`, `prism`, `lightSensor`, `solarPanel` and `magnifier`.
+Authored missions −363 to −366 use them as starting or solution parts.
+Names, library text and lessons ship in 9 languages.
+
 ## W18 G11 toys and surprise mechanisms
 
-G11 adds 6 kinds in `SURPRISE_PARTS`, listed in `DEVICE_PARTS` after the G05
-nails: `scissors`, `needle`, `jackBox`, `delayBox`, `windupToy` and `kettle`.
+G11 adds 6 kinds in `SURPRISE_PARTS`, listed in `DEVICE_PARTS` after the G10
+lights: `scissors`, `needle`, `jackBox`, `delayBox`, `windupToy` and `kettle`.
 The category `toys-and-surprises` holds them in 5 families. Authored missions
-−357 to −362 use each of them as a starting or solution part.
+−367 to −372 use each of them as a starting or solution part.

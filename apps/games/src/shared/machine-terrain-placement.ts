@@ -1,6 +1,7 @@
 import type { Part } from './machine.ts';
 import type { Level } from './machine-level-types.ts';
-import type { Socket } from './machine-terrain-types.ts';
+import type { Socket, TerrainPiece } from './machine-terrain-types.ts';
+import { spatialWallHit } from './machine-terrain-spatial.ts';
 import { resolveTerrain } from './machine-terrain-resolve.ts';
 import {
   partPolygons,
@@ -67,7 +68,10 @@ export function placementIssue(level: Level, part: Part, parts: readonly Part[])
   const shape = partPolygons(part);
   const hits = (poly: readonly (readonly [number, number])[]) =>
     shape.some((own) => polygonsOverlap(own, poly, PLACEMENT_GAP));
-  if (terrain.terrain.some((piece) => terrainPolygons(piece).some(hits))) return 'terrain-wall';
+  // A spatial mission judges walls in depth too, so parts may stand in front of, behind or on them.
+  const wall = (piece: TerrainPiece) =>
+    level.space === 'spatial' ? spatialWallHit(piece, part) : terrainPolygons(piece).some(hits);
+  if (terrain.terrain.some(wall)) return 'terrain-wall';
   const zones = terrain.zones.map((zone) => ({ zone, poly: rectPolygon(zone, zone.size) }));
   if (zones.some(({ zone, poly }) => zone.kind === 'noBuild' && hits(poly))) return 'terrain-no-build';
   if (!level.buildOnlyInZones) return undefined;

@@ -3,12 +3,15 @@
 ## Unreleased
 
 - Kinetic adds scissors, a needle, a jack-in-the-box, a delay box, a wind-up toy and a kettle (W18 G11). Scissors cut ropes, balloons pop on needles, shots, flames and spinning gears, and a kettle on a flame sends a signal. Six missions teach them.
+- Kinetic stops repainting the hidden workbench while a replay is open, so presence updates from other people no longer wake the page during a paused replay.
+
 - Kinetic adds a nail, a stretchable plank and a loose wheel (W18 G05). A nail pins a loose part so it turns freely, and ropes tie to the ends of planks and seesaws. Three missions teach them.
 - Kinetic adds pipes, a rush pipe, containers, special balls, a scatter bumper, fragile targets and a trapdoor (W18 G04), with four missions.
 - Kinetic spatial designs run on a deterministic Rapier 3D world that gives the same result in Node, the Worker and Chromium, Firefox and WebKit. Planar missions keep Planck and never load Rapier.
 - Kinetic spatial designs give each part a 3D shape as deep as its model. Levers, motors, slides, welds, ropes, springs, fans, magnets and mission walls work in depth; conveyors, sensors, signals and the other mechanisms follow.
 - Kinetic spatial rooms run on the server like planar ones: everyone sees depth and turns, and a room restored after a restart continues the same run.
 
+- Kinetic Studio adds light: a laser, a flashlight with a one-time button, a sun window, mirrors, a prism, a light sensor, a solar panel and a magnifier that lights a fuse with focused sunlight.
 - Kinetic Studio adds household electrics: a wall socket that a hit or a click switches, a power strip, a desk lamp, a toaster that pops what sits on it, a vacuum cleaner, a kitchen mixer and an electric motor that drive belts.
 - Kinetic Studio adds belt runners: a squirrel wheel, a bump-start mouse motor, a running drum, a windmill, a hand crank, a belt generator and a belt-driven fan. Belts show their motion and slip under overload.
 - Kinetic missions can set gravity from 0 to 2 g and air density from 0 to 2. Three new missions teach light gravity, dense air and both together.

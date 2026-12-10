@@ -27,16 +27,29 @@ export function holeSize(goal: Goal) {
 }
 
 // A hole is a cup below its mouth at (x, y): two rim posts and a floor. The
-// level's own floor ends at the posts.
+// level's own floor ends at the posts. A cup with z sits at that depth, with a
+// front and a back wall; without z it runs through the whole world.
 export function holeTerrain(goal: Goal): TerrainPiece[] {
   const { radius, depth } = holeSize(goal);
-  const base = { shape: 'box', material: 'metal' } as const;
-  const id = `hole-${goal.id}`;
-  return [
-    { ...base, id: `${id}-l`, x: goal.x - radius - RIM / 2, y: goal.y + depth / 2, size: { w: RIM, h: depth } },
-    { ...base, id: `${id}-r`, x: goal.x + radius + RIM / 2, y: goal.y + depth / 2, size: { w: RIM, h: depth } },
-    { ...base, id: `${id}-b`, x: goal.x, y: goal.y + depth + RIM / 2, size: { w: 2 * (radius + RIM), h: RIM } },
+  const span = 2 * (radius + RIM);
+  const deep = goal.z === undefined ? undefined : span;
+  const box = (key: string, x: number, y: number, w: number, h: number, z = goal.z, d = deep): TerrainPiece => ({
+    shape: 'box',
+    material: 'metal',
+    id: `hole-${goal.id}-${key}`,
+    x,
+    y,
+    ...(z === undefined ? {} : { z }),
+    size: d === undefined ? { w, h } : { w, h, d },
+  });
+  const cup = [
+    box('l', goal.x - radius - RIM / 2, goal.y + depth / 2, RIM, depth),
+    box('r', goal.x + radius + RIM / 2, goal.y + depth / 2, RIM, depth),
+    box('b', goal.x, goal.y + depth + RIM / 2, span, RIM),
   ];
+  if (goal.z === undefined) return cup;
+  const wall = (key: string, dz: number) => box(key, goal.x, goal.y + depth / 2, span, depth, goal.z! + dz, RIM);
+  return [...cup, wall('f', radius + RIM / 2), wall('k', -radius - RIM / 2)];
 }
 
 export function hasTerrain(level: Level): boolean {
