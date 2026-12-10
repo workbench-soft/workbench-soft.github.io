@@ -10,7 +10,7 @@ import { placementContext } from './placement-context.ts';
 import { place } from './placement-action.ts';
 import { openKeyboardGroupMenu, openPointerGroupMenu } from './group-context-menu.ts';
 import { rightClickGesture } from './right-click-gesture.ts';
-import { beginViewRotation, releasedOrbitControl, setOrbitProjection } from './view-rotation-drag.ts';
+import { beginViewRotation, completeRotationPress } from './view-rotation-drag.ts';
 import { updateToolCursor, pointerTool } from './tool-cursor.ts';
 
 function releasePlacement(s: EditorState, e: PointerEvent, context: string) {
@@ -21,26 +21,35 @@ function releasePlacement(s: EditorState, e: PointerEvent, context: string) {
   place(s, x, y, context);
 }
 
-export function bindPointers(s: EditorState) {
+export function bindPointers(s: EditorState, shortcutsEnabled = () => true) {
   const right = rightClickGesture();
   let pendingPlacement: string | undefined;
   const endPointer = (e: PointerEvent, commit: boolean) => {
     const rightClick = right.finish(e);
     const consumed = !s.turning && endTouch(s, e, commit);
     if (e.pointerId !== s.activePointer) return;
-    const toggleOrbit = commit && releasedOrbitControl(s, e);
+    const rotation = s.turning;
     s.activePointer = null;
     if (commit && !s.turning && pendingPlacement !== undefined) releasePlacement(s, e, pendingPlacement);
     pendingPlacement = undefined;
     finish(s, commit && !consumed);
-    if (toggleOrbit) setOrbitProjection(s, !s.orbit, true);
+    if (commit) completeRotationPress(s, rotation, e);
     if (commit && rightClick) openPointerGroupMenu(s, e);
   };
   s.board.addEventListener('pointerdown', (e) => {
     if (e.pointerType !== 'touch' && s.touch.points.size) return;
-    if (e.button === 1 || (e.button === 0 && s.heldTool === 'orbit' && e.pointerType !== 'touch')) {
+    const altDrag =
+      e.button === 0 &&
+      e.altKey &&
+      !e.shiftKey &&
+      !e.ctrlKey &&
+      !e.metaKey &&
+      e.pointerType !== 'touch' &&
+      s.heldTool !== 'swap' &&
+      shortcutsEnabled();
+    if (e.button === 1 || altDrag) {
       if (s.activePointer === null) pendingPlacement = undefined;
-      beginViewRotation(s, e);
+      beginViewRotation(s, e, altDrag ? 'modifier' : 'middle');
       return;
     }
     if (beginTouch(s, e) || s.activePointer !== null) return;

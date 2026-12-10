@@ -41,7 +41,7 @@ export function updateToolbar(s: EditorState) {
     h(WorkbenchTools, {
       model,
       onAction: (action) => viewAction(s, action),
-      onOrbitPress: (event) => beginViewRotation(s, event, true),
+      onOrbitPress: (event) => beginViewRotation(s, event, 'control'),
       onCompass: compassMount(s),
     }),
     el('view-tools'),

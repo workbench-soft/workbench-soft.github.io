@@ -35,7 +35,7 @@ export class EditorState {
   samples: Sample[] = [];
   velocity: Velocity = { x: 0, y: 0 };
   previousFrame = 0;
-  turning: { x: number; y: number; control: boolean; moved: boolean } | null = null;
+  turning: { x: number; y: number; source: 'middle' | 'control' | 'modifier'; moved: boolean } | null = null;
   heldTool: 'swap' | 'orbit' | null = null;
   design: Blueprint = { parts: [], links: [] };
   selected = '';
