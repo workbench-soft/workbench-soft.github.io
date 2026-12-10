@@ -2133,7 +2133,18 @@ merged these missions at `f84103fa`. All eight lessons passed together on
 the local Worker and two Chromium clients, with keyboard placement,
 touch Run, victory after reloading, and Reset. The complete local Games
 suite passed 4,726 tests with one skip. The [main benchmark](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48511692889/attempts/2)
-passed on retry. The first Games run was cancelled before deployment.
+passed on retry. The [Games rerun](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48511692823/attempts/2)
+passed site lint, Games and Edge checks, and the production build.
+The hosted suite matched the local result of 4,726 passes and one skip.
+The [deployment job](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48511692823/job/149037634181)
+verified the public HTTP release on Cloudflare version
+`a50af9af-8b46-4df1-933e-2bfdec446b53`. A separate uncached request to the
+production release marker returned `f84103fa1bf309df28a40f6064bb61e7af3ad771`.
+On that exact released bundle, Chromium also completed all eight lessons
+in solo mode and restored victory after each reload. The release marker
+matched before and after the run, which opened zero production rooms.
+The shared browser workflow stopped on a pre-existing pan-label
+assertion. The dedicated quota-guarded production-room test remains open.
 The [physical-device guide](../../apps/games/docs/kinetic-w03-device-acceptance.md)
 has the reference layouts and the remaining manual checks.
 
