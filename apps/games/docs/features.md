@@ -29,6 +29,15 @@ parts each part works with and play a short example.
 Guide: [Kinetic genre parts](kinetic-genre-parts.md).
 Spec: [Genre parity](../../../specs/kinetic-studio/16-genre-parity.md).
 
+## Kinetic pipes, containers and fragile targets
+
+Balls roll through pipes and bends, land in buckets and baskets, and break
+aquariums, vases and cages. Special balls, a scatter bumper and a trapdoor
+add new chains.
+
+Guide: [Kinetic genre parts](kinetic-genre-parts.md).
+Spec: [Genre parity](../../../specs/kinetic-studio/16-genre-parity.md).
+
 ## Kinetic saved part groups
 
 Kinetic’s 3D compass toggles orbit and shows the current orientation. Drag to rotate, twist two fingers to roll, or choose a rotation direction in the View menu.

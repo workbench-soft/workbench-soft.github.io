@@ -279,3 +279,13 @@ W03 catapults and chains: `runnerWheel`, `bumpRunner`, `drumTreadmill`,
 `windmill`, `handCrank`, `beltGenerator` and `beltFan`. They sit in the
 rotation families `belt-runner`, `belt-generator` and `wind-rotor`.
 Authored missions −321 to −325 use them as starting or solution parts. Names, library text and lessons ship in 9 languages.
+
+## W18 G04 pipes, containers and props
+
+G04 adds 20 kinds in `PIPE_PARTS` and `PROP_PARTS`, listed in
+`DEVICE_PARTS` after the G01 fire parts: 5 pipes, 4 containers, 6 balls,
+`scatterBumper`, 3 fragile targets and `trapdoor`. They sit in the
+families `pipe-guide`, `air-pipe`, `special-ball`, `scatter-rebound`,
+`cargo-container`, `hanging-container`, `pass-ring`, `fragile-target`
+and `release-latch`. Authored missions −329 to −332 use each of them as a
+starting or solution part.

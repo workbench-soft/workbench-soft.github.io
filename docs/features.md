@@ -27,6 +27,15 @@ break or cut. Library cards show which parts work together.
 Guide: [Kinetic genre parts](../apps/games/docs/kinetic-genre-parts.md).
 Spec: [Genre parity](../specs/kinetic-studio/16-genre-parity.md).
 
+## Kinetic pipes, containers and fragile targets
+
+Balls roll through pipes and bends, land in buckets and baskets, and break
+aquariums, vases and cages. Special balls, a scatter bumper and a trapdoor
+add new chains.
+
+Guide: [Kinetic genre parts](../apps/games/docs/kinetic-genre-parts.md).
+Spec: [Genre parity](../specs/kinetic-studio/16-genre-parity.md).
+
 ## Kinetic workbench camera
 
 Fit All frames the mechanism and mission targets, including on compact screens

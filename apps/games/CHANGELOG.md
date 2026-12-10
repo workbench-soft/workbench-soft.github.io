@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Kinetic adds pipes, a rush pipe, containers, special balls, a scatter bumper, fragile targets and a trapdoor (W18 G04), with four missions.
 - Kinetic spatial designs run on a deterministic Rapier 3D world that gives the same result in Node, the Worker and Chromium, Firefox and WebKit. Planar missions keep Planck and never load Rapier.
 - Kinetic spatial designs give each part a 3D shape as deep as its model. Levers, motors, slides, welds, ropes, springs, fans, magnets and mission walls work in depth; conveyors, sensors, signals and the other mechanisms follow.
 
