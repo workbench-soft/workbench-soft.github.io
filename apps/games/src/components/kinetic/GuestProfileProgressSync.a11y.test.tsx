@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import { render } from 'preact';
+import { act } from 'preact/test-utils';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { GuestProfileProgressSync } from './GuestProfileProgressSync.tsx';
 import { KINETIC_LANGUAGES } from '../../kinetic/copy-locale.ts';
@@ -7,7 +8,11 @@ import { profileSyncCopy } from '../../kinetic/profile-sync-copy.ts';
 import type { ProfileSyncResult } from '../../kinetic/profile-progress-sync.ts';
 
 const profileId = 'b'.repeat(32);
-afterEach(() => render(null, document.body));
+afterEach(() =>
+  act(() => {
+    render(null, document.body);
+  }),
+);
 const failingSync = async (): Promise<ProfileSyncResult> => {
   throw Error('offline');
 };
