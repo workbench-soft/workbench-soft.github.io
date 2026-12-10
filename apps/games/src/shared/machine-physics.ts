@@ -18,6 +18,7 @@ import { configureSignals } from './machine-signals.ts';
 import { observeTransmissionLoads } from './machine-transmission-observer.ts';
 import { balloonUpdater } from './machine-balloon-physics.ts';
 import { pneumaticUpdater } from './machine-pneumatic-physics.ts';
+import { deviceUpdater } from './machine-device-physics.ts';
 import { createTerrain } from './machine-terrain-physics.ts';
 
 // Planck uses metres, kilograms and seconds; the shared blueprint uses pixels.
@@ -43,6 +44,7 @@ function createSimulation(items: Body[], links: Link[]): Simulation {
   const fields = fieldUpdater(world, entries, items);
   const balloons = balloonUpdater(entries);
   const pneumatics = pneumaticUpdater(entries, items, links);
+  const devices = deviceUpdater(world, entries, items, links);
   const observeZones = createTerrain(world, items, entries);
   const observeLoads = observeTransmissionLoads(world, entries, links, items);
   return {
@@ -63,6 +65,7 @@ function createSimulation(items: Body[], links: Link[]): Simulation {
       fields();
       balloons();
       pneumatics();
+      devices();
       updateWinches();
     },
   };

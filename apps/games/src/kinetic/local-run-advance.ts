@@ -1,5 +1,10 @@
 import { advanceRun } from '../shared/machine-run-lifecycle.ts';
-import { applySwitchEvent, MAX_SWITCH_EVENTS, validSwitchTarget } from '../shared/machine-run-switch-events.ts';
+import {
+  applySwitchEvent,
+  MAX_SWITCH_EVENTS,
+  validSwitchTarget,
+  isToggleSwitch,
+} from '../shared/machine-run-switch-events.ts';
 import type { Command } from '../shared/machine-commands.ts';
 import type { LocalRun } from './local-run.ts';
 
@@ -39,7 +44,7 @@ export function switchLocalRun(run: LocalRun, command: Command) {
     return false;
   const part = run.live.find((item) => item.id === command.id);
   if (!validSwitchTarget(part, command.on)) return false;
-  if (part?.kind === 'manualSwitch' && (part.switchOn ?? false) === command.on) return true;
+  if (part && isToggleSwitch(part.kind) && (part.switchOn ?? false) === command.on) return true;
   if (run.events.length >= MAX_SWITCH_EVENTS) return false;
   const event = { tick: run.tick, partId: command.id, on: command.on };
   if (!applySwitchEvent(run.live, event)) return false;

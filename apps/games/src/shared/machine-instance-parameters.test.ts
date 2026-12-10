@@ -20,13 +20,18 @@ describe('W02 instance parameter registry', () => {
     }
     expect(editable.toSorted()).toEqual([
       'adjustableTimer',
+      'beltFan',
+      'beltGenerator',
+      'bumpRunner',
       'camFollower',
       'cyclingLift',
       'cyclingPusher',
       'dampedSpring',
+      'drumTreadmill',
       'gearDrive',
       'gearTorqueHeavy',
       'gearTorqueLight',
+      'handCrank',
       'heavyFrictionClutch',
       'heavyWinch',
       'launchSpring',
@@ -41,11 +46,13 @@ describe('W02 instance parameter registry', () => {
       'retractSpring',
       'reversibleWinch',
       'rigidLift',
+      'runnerWheel',
       'slideCarriage',
       'softSpring',
       'stiffSpring',
       'switchedGear',
       'switchedPulley',
+      'windmill',
     ]);
   });
 

@@ -2,7 +2,7 @@ import { TOY_MISSIONS } from './machine-toy-missions.ts';
 import { GOAL_PART_MISSIONS } from './machine-goal-part-missions.ts';
 import { CABLE_VARIANT_MISSIONS } from './machine-cable-variant-missions.ts';
 import { W03_MECHANISM_MISSIONS } from './machine-w03-missions.ts';
-import { CHAIN_MISSIONS } from './machine-chain-missions.ts';
+import { W18_MISSIONS } from './machine-authored-w18.ts';
 import { LINEAR_VARIANT_MISSIONS } from './machine-linear-variant-missions.ts';
 import { FIELD_VARIANT_MISSIONS } from './machine-field-variant-missions.ts';
 import { IMPACT_TRIGGER_MISSIONS } from './machine-impact-trigger-missions.ts';
@@ -42,7 +42,6 @@ import { landing, support, VARIANT_MISSIONS } from './machine-authored-variant-m
 import { SHAPED_GUIDE_MISSIONS } from './machine-shaped-guide-missions.ts';
 import { PAYLOAD_VARIANTS } from './machine-payload-variants.ts';
 import { releaseLatchMission } from './machine-authored-release-latch.ts';
-import { COMBINED_DEVICE_MISSIONS } from './machine-combined-device-missions.ts';
 import { W04_FAMILY_MISSIONS } from './machine-authored-w04-training.ts';
 
 // Stable negative IDs distinguish authored puzzles from existing procedural room saves.
@@ -93,8 +92,7 @@ export const AUTHORED = [
   ...TOY_MISSIONS,
   ...W03_MECHANISM_MISSIONS,
   ...W04_FAMILY_MISSIONS,
-  ...CHAIN_MISSIONS,
-  ...COMBINED_DEVICE_MISSIONS,
+  ...W18_MISSIONS,
 ] as const;
 export const authoredId = (index: number) => -2 - index;
 export const authoredAt = (id: number): Authored | undefined => AUTHORED[-2 - id];

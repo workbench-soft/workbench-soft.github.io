@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Kinetic Studio adds belt runners: a squirrel wheel, a bump-start mouse motor, a running drum, a windmill, a hand crank, a belt generator and a belt-driven fan. Belts show their motion and slip under overload.
+
 - Paint: preserve sampled highlight detail when positive Auto exposure combines
   with locked manual basic adjustments.
 

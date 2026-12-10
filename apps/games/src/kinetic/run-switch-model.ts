@@ -1,5 +1,5 @@
 import { isCommandId } from '../shared/machine-edit-envelope.ts';
-import { MAX_SWITCH_EVENTS } from '../shared/machine-run-switch-events.ts';
+import { MAX_SWITCH_EVENTS, isToggleSwitch } from '../shared/machine-run-switch-events.ts';
 import type { EditorState } from './state.ts';
 import { selectionCount } from './selection-state.ts';
 
@@ -25,7 +25,7 @@ export function readRunControl(value: { runId?: unknown; switchRevision?: unknow
 export function liveSwitchSetting(s: SwitchState, id: string) {
   const control = s.runControl;
   const part = s.current.get(id);
-  if (!control || !part || part.kind !== 'manualSwitch' || (s.phase !== 'running' && s.phase !== 'paused')) return;
+  if (!control || !part || !isToggleSwitch(part.kind) || (s.phase !== 'running' && s.phase !== 'paused')) return;
   const enabled =
     s.connected && s.member?.role !== 'viewer' && selectionCount(s) <= 1 && control.switchRevision < MAX_SWITCH_EVENTS;
   return { on: part.switchOn ?? false, control, enabled };
