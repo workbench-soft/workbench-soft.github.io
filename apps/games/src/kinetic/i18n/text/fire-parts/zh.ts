@@ -1,0 +1,26 @@
+import type en from './en.ts';
+
+export default {
+  candle: '蜡烛',
+  match: '火柴',
+  fuse: '导火索',
+  flint: '燧石',
+  dynamite: '炸药',
+  powderKeg: '火药桶',
+  nitro: '硝化瓶',
+  rocket: '玩具火箭',
+  detonator: '按压起爆器',
+  brickPanel: '砖墙板',
+  plankWall: '木板墙',
+  candleDetail: '整局都在燃烧。火焰零件碰到火焰 0.2 秒就会着火。',
+  matchDetail: '撞到硬物时点燃，4 秒后熄灭。',
+  fuseDetail: '火焰沿导火索走 2.7 秒，点燃碰到末端的东西。',
+  flintDetail: '用力撞击会迸出火花，点燃 {radius} px 内的火焰零件。',
+  dynamiteDetail: '点燃 1 秒后爆炸，收到 HIGH 信号时立即爆炸。爆炸推开 {radius} px 内的零件，并震碎附近的砖和木头。',
+  powderKegDetail: '点燃半秒后爆炸，爆炸范围 {radius} px。',
+  nitroDetail: '受到猛烈撞击或碰到火就会爆炸。请轻拿轻放。',
+  rocketDetail: '点燃后沿箭头方向推进 1.5 秒。',
+  detonatorDetail: '当 {mass} kg 或更重的东西压住按杆时发出 HIGH。把它连到炸药上。',
+  brickPanelDetail: '近处的强烈爆炸会在上面炸出一个洞。其他撞击不会让它倒下。',
+  plankWallDetail: '范围内的爆炸会把它炸成碎片。只有火烧不坏它。',
+} satisfies typeof en;

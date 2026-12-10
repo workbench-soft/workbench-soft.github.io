@@ -1,4 +1,5 @@
 import { TOY_CATEGORY } from './kinetic-catalogue-toys.ts';
+import { FIRE_CATEGORY } from './kinetic-catalogue-fire.ts';
 import { GOAL_CATEGORY } from './kinetic-catalogue-goals.ts';
 import { LINEAR_CATEGORY } from './kinetic-catalogue-linear.ts';
 import { PASSIVE_CATEGORIES } from './kinetic-catalogue-passive.ts';
@@ -93,4 +94,5 @@ export const CATALOGUE_CATEGORIES: readonly CatalogueCategory[] = [
   TOY_CATEGORY,
   GOAL_CATEGORY,
   SIGNAL_CATEGORIES.combined,
+  FIRE_CATEGORY,
 ];

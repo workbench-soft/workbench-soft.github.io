@@ -7,6 +7,7 @@ import { projection, unproject } from './camera.ts';
 import { mechanismDetail } from './mechanism-detail.ts';
 import { sphereGlint, surfaceFill } from './surface-paint.ts';
 import { isSelected } from './selection-state.ts';
+import { paintFireDetail } from './fire-detail.ts';
 
 export function shape(s: PartRenderContext, p: Part, alpha = 1) {
   const d = shapedSpec(p);
@@ -85,6 +86,7 @@ export function shape(s: PartRenderContext, p: Part, alpha = 1) {
     s.g.fillRect(8, -2, d.w * 0.26, 4);
   }
   mechanismDetail(s.g, p, p.id === s.selected);
+  paintFireDetail(s.g, p);
   if (p.id && (isSelected(s, p.id) || p.id === s.firstLink)) {
     s.g.strokeStyle = '#a9f3ba';
     s.g.lineWidth = 1.5 / s.scale;

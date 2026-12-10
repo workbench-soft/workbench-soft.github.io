@@ -1,4 +1,4 @@
-import { toyProfileError } from './machine-toy-profile.ts';
+import { extraSpecError } from './machine-extra-validation.ts';
 import { geometryError } from './machine-geometry-validation.ts';
 import type { PartSpec } from './machine-materials.ts';
 import { fluidSpecError } from './machine-fluid-parameters.ts';
@@ -86,7 +86,7 @@ export function physicalSpecError(spec: PartSpec): string | undefined {
     if (!inRange('springDamping', spec.spring.damping)) return 'spring.damping';
     if (!spec.fixed || spec.motor !== undefined || spec.transmission || spec.winch) return 'spring fixed anchor';
   }
-  return (spec.toy && toyProfileError(spec.toy)) ?? geometryError(spec);
+  return extraSpecError(spec) ?? geometryError(spec);
 }
 
 export function checkedMaterial(kind: string, spec: PartSpec) {

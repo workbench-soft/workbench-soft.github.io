@@ -4,6 +4,7 @@ import { catapultCopy } from './catapult-copy.ts';
 import { slackHoistCopy } from './slack-hoist-copy.ts';
 import { latchCopy } from './latch-copy.ts';
 import { chainCopy } from './chain-copy.ts';
+import { fireCopy } from './fire-copy.ts';
 
 type NameCopy = (locale?: string) => Partial<Record<Kind, string>>;
 
@@ -16,6 +17,17 @@ const LOCALIZED: Partial<Record<Kind, NameCopy>> = {
   longCatapult: catapultCopy,
   chainBead: chainCopy,
   heavyChainLink: chainCopy,
+  candle: fireCopy,
+  match: fireCopy,
+  fuse: fireCopy,
+  flint: fireCopy,
+  dynamite: fireCopy,
+  powderKeg: fireCopy,
+  nitro: fireCopy,
+  rocket: fireCopy,
+  detonator: fireCopy,
+  brickPanel: fireCopy,
+  plankWall: fireCopy,
 };
 
 export function partName(kind: Kind, locale?: string): string {
