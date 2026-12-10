@@ -48,5 +48,3 @@ export function turn(q: Quat, axis: Axis, degrees: number, free = false): Quat {
   return fromAngles(angles);
 }
 
-/** Planar angle `a` (radians, around the board's normal) as a spatial rotation, as S3D01 migrates it. */
-export const fromPlanar = (a: number): Quat => tuple(new Quaternion(0, 0, Math.sin(a / 2), Math.cos(a / 2)));

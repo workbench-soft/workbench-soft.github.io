@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { fromAngles, fromPlanar, snapQuat, toAngles, turn, wrap } from './rotation.ts';
+import { quatFromAngle } from '../../shared/machine-space.ts';
+import { fromAngles, snapQuat, toAngles, turn, wrap } from './rotation.ts';
 import { spatialKey } from './keys.ts';
 import { IDENTITY } from './types.ts';
 
@@ -32,9 +33,9 @@ describe('spatial rotation', () => {
     expect(turn(fromAngles({ yaw: 180, pitch: 0, roll: 0 }), 'y', 15)[3]).toBeGreaterThanOrEqual(0);
   });
 
-  it('maps a planar angle to a turn about the board normal', () => {
-    close(fromPlanar(Math.PI / 2), [0, 0, Math.SQRT1_2, Math.SQRT1_2]);
-    expect(toAngles(fromPlanar(Math.PI / 6)).roll).toBeCloseTo(30, 6);
+  it('reads the S3D01 planar migration as a roll', () => {
+    close(quatFromAngle(Math.PI / 2), fromAngles({ yaw: 0, pitch: 0, roll: 90 }));
+    expect(toAngles(quatFromAngle(Math.PI / 6)).roll).toBeCloseTo(30, 6);
   });
 });
 

@@ -6,8 +6,7 @@ export type Axis = 'x' | 'y' | 'z';
 export const AXES: readonly Axis[] = ['x', 'y', 'z'];
 export const IDENTITY: Quat = [0, 0, 0, 1];
 
-/** S3D01 start value for the ±z bound; switch to the shared constant once S3D01 is on main. */
-export const SPATIAL_DEPTH = 2048;
+export { SPATIAL_DEPTH } from '../../shared/machine-space.ts';
 
 export const SPATIAL_VIEWS = ['perspective', 'front', 'top', 'side'] as const;
 export type SpatialView = (typeof SPATIAL_VIEWS)[number];

@@ -2133,7 +2133,18 @@ merged these missions at `f84103fa`. All eight lessons passed together on
 the local Worker and two Chromium clients, with keyboard placement,
 touch Run, victory after reloading, and Reset. The complete local Games
 suite passed 4,726 tests with one skip. The [main benchmark](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48511692889/attempts/2)
-passed on retry. The first Games run was cancelled before deployment.
+passed on retry. The [Games rerun](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48511692823/attempts/2)
+passed site lint, Games and Edge checks, and the production build.
+The hosted suite matched the local result of 4,726 passes and one skip.
+The [deployment job](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48511692823/job/149037634181)
+verified the public HTTP release on Cloudflare version
+`a50af9af-8b46-4df1-933e-2bfdec446b53`. A separate uncached request to the
+production release marker returned `f84103fa1bf309df28a40f6064bb61e7af3ad771`.
+On that exact released bundle, Chromium also completed all eight lessons
+in solo mode and restored victory after each reload. The release marker
+matched before and after the run, which opened zero production rooms.
+The shared browser workflow stopped on a pre-existing pan-label
+assertion. The dedicated quota-guarded production-room test remains open.
 The [physical-device guide](../../apps/games/docs/kinetic-w03-device-acceptance.md)
 has the reference layouts and the remaining manual checks.
 
@@ -2264,6 +2275,10 @@ Android/iOS resume, screen-reader and manual keyboard acceptance, and live
 production profile sync. Live room suites stay in the daily CI run because of
 the Durable Object write quota.
 
+## 2026-12-10 — W16 / S3D01–S3D03, S3D06 spatial 3D core
+
+- **S3D01 data model** shipped in [#1636](https://github.com/workbench-soft/workbench-soft.github.io/pull/1636). `Blueprint` and `Level` carry `space`; `Part` carries `z` within ±2048 and a normalized quaternion `q`, accepted only in a spatial design. Spatial records write schema 2; planar records keep schema 1, their bytes, `partSignature` and `blueprintHash` (`machine-space.test.ts`). Old clients get close code 4426 and a 9-language update notice in a spatial room.
+
 ## 2026-12-10 — W16 / S3D04, S3D05, S3D07: редактор в пространстве (сессия kin-w16-editor)
 
 - **Часть 1, IN PROGRESS** [PR #1632](https://github.com/workbench-soft/workbench-soft.github.io/pull/1632):
@@ -2271,6 +2286,6 @@ the Durable Object write quota.
   поверхность и сетку высоты, привязка по трём осям, кватернион с шагом 15°,
   клавиши, два пальца, пересечения с причиной, тень, линия до пола, разрез,
   оси, инспектор и тексты на 9 языках. К редактору пока не подключены.
-- **Ждёт** S3D01 (`space`, `z`, `q`) для подключения к редактору; S3D02 и
+- **Ждёт** подключения к редактору (часть 2, S3D01 уже в main); S3D02 и
   S3D03 для объёмной физики, форм каталога и миссий S3D07.
 - **Ручные проверки** телефон, NVDA, VoiceOver, TalkBack: не проводились.
