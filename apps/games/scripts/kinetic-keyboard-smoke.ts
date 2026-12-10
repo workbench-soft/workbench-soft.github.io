@@ -10,7 +10,7 @@ export async function keyboardSmoke(page: Page) {
   assert.equal(await page.locator('#link').isDisabled(), true);
   await canvas.press('h');
   assert.equal(await pan.getAttribute('aria-pressed'), 'true');
-  assert.equal(await page.locator('#notice').textContent(), 'Drag to pan.');
+  assert.equal(await page.locator('#notice').textContent(), 'Drag to pan. Middle-drag to rotate the 3D view.');
   assert.equal(await page.locator('#link').getAttribute('aria-pressed'), 'false');
   await canvas.press('v');
   assert.equal(await select.getAttribute('aria-pressed'), 'true');
