@@ -3,6 +3,7 @@ import { toyProfileError } from './machine-toy-profile.ts';
 import { runnerProfileError } from './machine-runner-profile.ts';
 import { fireSpecError } from './machine-fire-validation.ts';
 import { applianceProfileError } from './machine-appliance-profile.ts';
+import { launcherSpecError } from './machine-launcher-validation.ts';
 import { lightProfileError } from './machine-light-profile.ts';
 
 // Profile checks of the toy family and the W18 device families.
@@ -15,5 +16,5 @@ export function deviceProfileError(spec: PartSpec): string | undefined {
   }
   if (spec.appliance) return applianceProfileError(spec.appliance);
   if (spec.light) return lightProfileError(spec.light);
-  return fireSpecError(spec);
+  return fireSpecError(spec) ?? launcherSpecError(spec);
 }

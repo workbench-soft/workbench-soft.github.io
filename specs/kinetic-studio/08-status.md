@@ -1441,6 +1441,18 @@ W09/W01/W14/W15. No whole W10 or PRG parent issue closes on this evidence.
 records retention, file limits and recovery paths. Earlier PR #550 is closed as
 superseded by #800.
 
+## W18 / #1637 — семейства жанра G01, G02, G03, G07, G08, G10, G12 (2026-12-11)
+
+- **G12** условия мира: [#1650](https://github.com/workbench-soft/workbench-soft.github.io/pull/1650), merge `fdc193a6`. Гравитация и плотность воздуха входят в версию миссии и повтор.
+- **G01** огонь и взрывы: [#1666](https://github.com/workbench-soft/workbench-soft.github.io/pull/1666), merge `bdde50dd`. Свеча, спичка, фитиль, кремень, динамит с подрывной машинкой, бочка, нитро, ракета; стены из кирпича и досок ломаются. Состояния идут в контракт G14.
+- **Проверка G01 и G12** на main `6d4a6d66`, который содержит оба merge: Games, Pages и Kinetic browser quality прошли 2026-12-11.
+- **G02 и G03** метатели и удар: [#1684](https://github.com/workbench-soft/workbench-soft.github.io/pull/1684). Пушка, игрушечный пистолет, перчатка на пружине, молоток на защёлке, снаряды `<родитель>-shot` в повторе, угол и скорость в инспекторе, шесть миссий.
+- **G07** бегунки на лентах: [#1644](https://github.com/workbench-soft/workbench-soft.github.io/pull/1644), merge `d10c78cf`. Беличье колесо, мышиный мотор, беговой барабан, ветряк, ручка, ременный генератор и вентилятор на ремне; ремень показывает ход и проскальзывает.
+- **G08** бытовая электрика: [#1679](https://github.com/workbench-soft/workbench-soft.github.io/pull/1679), merge `5109690a`; починки [#1680](https://github.com/workbench-soft/workbench-soft.github.io/pull/1680) (ID стенных миссий) и [#1683](https://github.com/workbench-soft/workbench-soft.github.io/pull/1683) (3D-рельеф лампы и пылесоса).
+- **Проверка G07 и G08** на main `3879ad7a`, который содержит все эти merge: Games, включая выкладку, прошёл 2026-12-11. Kinetic browser quality там красный на проверке простоя повтора; его чинит отдельная сессия.
+- **G10** свет, лазер и лупа: PR этой ветки; восемь деталей, луч `traceLight` общий для физики и обоих видов, четыре миссии.
+- **Не проверено** ручная приёмка на устройствах и экранных читалках; луч в объёмном режиме раздела 14.
+
 ## Что остаётся
 
 | Пакет | Статус   | Следующие обязательные результаты                                                                |

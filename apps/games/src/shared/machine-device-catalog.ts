@@ -5,6 +5,7 @@ import { PIPE_PARTS } from './machine-pipe-catalog.ts';
 import { PROP_PARTS } from './machine-prop-catalog.ts';
 import { FIRE_PARTS } from './machine-fire-catalog.ts';
 import { APPLIANCE_PARTS } from './machine-appliance-catalog.ts';
+import { LAUNCHER_PARTS } from './machine-launcher-catalog.ts';
 import { LIGHT_PARTS } from './machine-light-catalog.ts';
 
 // The tail of PARTS. W18 genre families append their part objects here,
@@ -17,5 +18,6 @@ export const DEVICE_PARTS = {
   ...APPLIANCE_PARTS,
   ...PIPE_PARTS,
   ...PROP_PARTS,
+  ...LAUNCHER_PARTS,
   ...LIGHT_PARTS,
 } as const;

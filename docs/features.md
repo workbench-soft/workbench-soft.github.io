@@ -303,5 +303,12 @@ knock, and a lit toy rocket pushes along its nose. A blast pushes nearby
 parts, breaks brick and plank walls, and lights other charges in reach.
 Reduced motion keeps the flames still and drops the flash.
 
+A cannon fires one heavy ball when a flame reaches its touch-hole or a
+HIGH input arrives, and kicks back as it fires. A toy gun fires a marble
+when the rope on its trigger goes taut. The inspector sets the muzzle
+speed and the elevation. A spring glove punches out on HIGH and pulls
+back on LOW, and a latch hammer swings down once its latch opens. What a
+shot, glove or hammer touches counts as hit for mission goals.
+
 Spec: [Kinetic mechanisms](../specs/kinetic-studio/02-mechanisms.md),
-[genre parity G01 and G12](../specs/kinetic-studio/16-genre-parity.md).
+[genre parity G01, G02, G03 and G12](../specs/kinetic-studio/16-genre-parity.md).

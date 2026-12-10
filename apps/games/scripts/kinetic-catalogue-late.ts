@@ -1,4 +1,8 @@
 // Categories that joined after M03, gathered so the family table stays short.
+import { FIRE_CATEGORY } from './kinetic-catalogue-fire.ts';
+import { LAUNCHER_CATEGORY } from './kinetic-catalogue-launchers.ts';
+import { LIGHT_CATEGORY } from './kinetic-catalogue-light.ts';
+
 export { TOY_CATEGORY } from './kinetic-catalogue-toys.ts';
-export { FIRE_CATEGORY } from './kinetic-catalogue-fire.ts';
-export { LIGHT_CATEGORY } from './kinetic-catalogue-light.ts';
+/** W18 genre categories, in the order they joined; append new ones at the end. */
+export const W18_CATEGORIES = [FIRE_CATEGORY, LAUNCHER_CATEGORY, LIGHT_CATEGORY] as const;

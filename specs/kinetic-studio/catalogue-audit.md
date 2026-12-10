@@ -303,7 +303,7 @@ starting or solution part.
 ## W18 G10 light
 
 G10 adds 8 kinds in `LIGHT_PARTS`, listed in `DEVICE_PARTS` after the G08
-appliances and the G04 props: `laser`, `flashlight`, `sunWindow`,
+appliances, the G04 props and the G02 and G03 launchers: `laser`, `flashlight`, `sunWindow`,
 `mirror`, `prism`, `lightSensor`, `solarPanel` and `magnifier`.
-Authored missions −348 to −351 use them as starting or solution parts.
+Authored missions −354 to −357 use them as starting or solution parts.
 Names, library text and lessons ship in 9 languages.

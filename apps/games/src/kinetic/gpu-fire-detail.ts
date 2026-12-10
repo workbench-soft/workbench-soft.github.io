@@ -2,6 +2,7 @@ import { BoxGeometry, ConeGeometry, CylinderGeometry, type BufferGeometry } from
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { Kind } from '../shared/machine.ts';
 import type { PartSpec } from '../shared/machine-materials.ts';
+import { launcherGeometry } from './gpu-launcher-detail.ts';
 
 function merged(pieces: BufferGeometry[]) {
   const detail = mergeGeometries(pieces);
@@ -11,6 +12,7 @@ function merged(pieces: BufferGeometry[]) {
 
 /** Raised 3D markings for G01 parts, kept inside the body box so the camera fit holds. Y points up. */
 export function fireGeometry(kind: Kind, spec: PartSpec): BufferGeometry | undefined {
+  if (spec.launcher || spec.strike) return launcherGeometry(kind, spec);
   const { w, h } = spec;
   if (kind === 'candle') return new CylinderGeometry(1.2, 1.2, 6, 6).translate(0, h / 2 - 3, 0);
   if (kind === 'match')

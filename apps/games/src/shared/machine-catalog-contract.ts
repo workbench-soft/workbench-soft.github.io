@@ -27,6 +27,8 @@ export function mechanismContract(kind: Kind) {
     toy: spec.toy,
     fire: spec.fire,
     breakable: spec.breakable,
+    launcher: spec.launcher,
+    strike: spec.strike,
     physicalBounds: PHYSICAL_PARAMETERS,
     ports: partPorts(kind),
     parameters: instanceParameters(kind),
