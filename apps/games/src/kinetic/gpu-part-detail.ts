@@ -19,7 +19,8 @@ export function detailGeometry(kind: Kind): BufferGeometry | undefined {
   if (kind === 'crate') return crateDetail(spec.w, spec.h);
   if (spec.toy) return toyGeometry(spec.toy);
   if (spec.runner) return runnerGeometry(spec.runner, spec.w);
-  if (spec.fire || spec.breakable || kind === 'detonator') return fireGeometry(kind, spec);
+  if (spec.fire || spec.breakable || spec.launcher || spec.strike || kind === 'detonator')
+    return fireGeometry(kind, spec);
   if (spec.pneumatic) return pneumaticGeometry(spec.pneumatic);
   if (spec.buoyancy) return balloonGeometry(spec.w / 2);
   if (kind === 'hamster' || kind === 'switchedHamster') return undefined;

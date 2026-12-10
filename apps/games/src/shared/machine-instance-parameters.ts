@@ -4,6 +4,7 @@ import { linearParameters } from './machine-linear-settings.ts';
 import { mechanicalParameters } from './machine-mechanical-settings.ts';
 import { frictionParameters } from './machine-friction-settings.ts';
 import { withShapeParameters } from './machine-part-shape-parameters.ts';
+import { launchParameters, type LaunchParameter } from './machine-launch-parameters.ts';
 
 export const INSTANCE_PARAMETER_VERSION = 1;
 export const MAX_DELAY_TICKS = 600;
@@ -39,7 +40,8 @@ export type InstanceParameter =
       min: number;
       max: number;
       defaultValue: number;
-    }>;
+    }>
+  | LaunchParameter;
 
 const timer: InstanceParameter = {
   key: 'delayTicks',
@@ -75,6 +77,7 @@ function baseParameters(kind: Kind): readonly InstanceParameter[] {
     linearParameters(kind) ??
     winchParameters(kind) ??
     frictionParameters(kind) ??
+    launchParameters(kind) ??
     empty
   );
 }

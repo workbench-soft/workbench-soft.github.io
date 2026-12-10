@@ -34,6 +34,10 @@ export type Part = {
   size?: number;
   /** G13 mirror of the shape in its own frame. */
   flip?: boolean;
+  /** G02 muzzle speed of a launcher, in px/s. */
+  launchSpeed?: number;
+  /** G02 elevation above the barrel axis, in degrees. */
+  launchAngle?: number;
 };
 export type Body = Part & { vx: number; vy: number; spin: number };
 export type Link = {

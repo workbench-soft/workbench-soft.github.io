@@ -12,6 +12,7 @@ import { updateTutorial } from './tutorial-bridge.ts';
 import { receivePresenceEvent } from './presence-events.ts';
 import { localRunIssue } from './terrain-reason.ts';
 import { applyRunMarks } from './run-marks.ts';
+import { adoptShots } from './run-shots.ts';
 
 export function applyRoomEvent(s: EditorState, msg: Incoming) {
   if (receivePresenceEvent(s, msg)) return;
@@ -27,6 +28,7 @@ export function applyRoomEvent(s: EditorState, msg: Incoming) {
       updateTutorial(s);
     }
     applyRunMarks(s, msg.marks);
+    adoptShots(s, msg.live);
     for (const [id, x, y, a] of msg.live) {
       const p = s.targets.get(id);
       if (p) Object.assign(p, { x, y, a });
