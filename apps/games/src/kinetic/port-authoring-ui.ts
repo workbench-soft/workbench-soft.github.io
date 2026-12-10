@@ -9,6 +9,7 @@ import { prepareSelectionChange } from './group-selection-ui.ts';
 import { updateFeedback } from './feedback-ui.ts';
 import { inspector } from './inspector.ts';
 import { updateConnectionControls } from './connection-ui.ts';
+import { portLabelsCopy } from './port-labels-copy.ts';
 
 export function portHandlers(s: EditorState) {
   return {
@@ -31,9 +32,8 @@ export function portHandlers(s: EditorState) {
       const reason = portUnavailable(s, readSaveStatus(s));
       if (reason) return updateFeedback('notice', reason);
       const plan = portSnap(s);
-      if (!plan) return updateFeedback('notice', 'No valid nearby drive snap. Review the selected parts and spacing.');
-      if (s.send({ t: 'edit', ...plan }))
-        updateFeedback('notice', 'Drive spacing change sent. Connect the ports after the move is saved.');
+      if (!plan) return updateFeedback('notice', portLabelsCopy().noSnap);
+      if (s.send({ t: 'edit', ...plan })) updateFeedback('notice', portLabelsCopy().snapSent);
     },
   };
 }

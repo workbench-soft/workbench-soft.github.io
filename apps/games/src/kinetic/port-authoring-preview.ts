@@ -2,10 +2,12 @@ import type { Blueprint } from '../shared/machine.ts';
 import { portCandidate } from './port-authoring-candidate.ts';
 import { compatiblePortTargets } from './port-authoring-targets.ts';
 import { portPoint } from './port-authoring-geometry.ts';
-import { PORT_NAMES, portDirection } from './port-authoring-labels.ts';
+import { portDirection, portName } from './port-authoring-labels.ts';
+import { portLabelsCopy } from './port-labels-copy.ts';
 import { selectedPort, sourcePort, type PortContext } from './port-authoring-state.ts';
 
 function preview(s: PortContext) {
+  const copy = portLabelsCopy();
   const parts = new Map(s.design.parts.map((part) => [part.id, part]));
   const first = parts.get(s.firstLink),
     second = parts.get(s.selected);
@@ -30,8 +32,8 @@ function preview(s: PortContext) {
             to: toRef ? portPoint(parts.get(toRef.partId)!, toRef.portId) : portPoint(second, selected),
             valid: !!candidate,
             directed: !!candidate && portDirection(candidate.link).includes('→'),
-            fromLabel: fromRef ? PORT_NAMES[fromRef.portId] : source ? PORT_NAMES[source] : 'First part',
-            toLabel: toRef ? PORT_NAMES[toRef.portId] : selected ? PORT_NAMES[selected] : 'Selected part',
+            fromLabel: fromRef ? portName(fromRef.portId) : source ? portName(source) : copy.firstPart,
+            toLabel: toRef ? portName(toRef.portId) : selected ? portName(selected) : copy.selectedPart,
           }
         : undefined,
   };

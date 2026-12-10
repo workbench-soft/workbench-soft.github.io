@@ -5,7 +5,9 @@ import { rackPose } from '../shared/machine-rack-rules.ts';
 import { MAX_HOSE_LENGTH } from '../shared/machine-pneumatic-profile.ts';
 import { isRopeAnchor } from '../shared/machine-rope-rules.ts';
 import { wireDirection } from '../shared/machine-wires.ts';
-import { portDistance, PORT_NAMES } from './port-authoring-labels.ts';
+import { portDistance, portName } from './port-authoring-labels.ts';
+import { fill } from './i18n/define.ts';
+import { portLabelsCopy } from './port-labels-copy.ts';
 import type { PortId } from './port-authoring-state.ts';
 
 export function portPoint(part: Part, port: PortId | '') {
@@ -13,6 +15,7 @@ export function portPoint(part: Part, port: PortId | '') {
 }
 
 export function portRange(a: Part, b: Part, aPort: PortId | '' = '', bPort: PortId | '' = '') {
+  const copy = portLabelsCopy();
   const hoist = isHoist(a) ? a : isHoist(b) ? b : undefined;
   if (hoist) {
     const load = hoist === a ? b : a;
@@ -22,15 +25,15 @@ export function portRange(a: Part, b: Part, aPort: PortId | '' = '', bPort: Port
     const point = hoistPort(hoist, side);
     return {
       distance: Math.hypot(load.x - point.x, load.y - point.y),
-      rule: PORT_NAMES[side] + ': load at least 40 px below, within 32 px horizontally; rope 40–480 px.',
+      rule: fill(copy.hoistRange, { port: portName(side) }),
     };
   }
   const distance = Math.hypot(a.x - b.x, a.y - b.y);
   const type = transmissionType(a, b);
   const sum = (PARTS[a.kind].w + PARTS[b.kind].w) / 2;
   if (type === 'gear')
-    return { distance, rule: 'Gear centres: ' + portDistance(sum - 5) + '–' + portDistance(sum + 5) + ' px.' };
-  if (type === 'belt') return { distance, rule: 'Pulley centres: ' + portDistance(sum + 5) + '–480 px.' };
+    return { distance, rule: fill(copy.gearRange, { min: portDistance(sum - 5), max: portDistance(sum + 5) }) };
+  if (type === 'belt') return { distance, rule: fill(copy.beltRange, { min: portDistance(sum + 5) }) };
   const rack = rackPose(a, b);
   if (rack) {
     const spec = PARTS[rack.rack.kind];
@@ -38,29 +41,21 @@ export function portRange(a: Part, b: Part, aPort: PortId | '' = '', bPort: Port
     const normal = (spec.h + PARTS[rack.pinion.kind].w) / 2;
     return {
       distance,
-      rule:
-        'Rack: within ' +
-        portDistance(reach) +
-        ' px along its axis; tooth spacing ' +
-        portDistance(normal) +
-        ' ± 5 px.',
+      rule: fill(copy.rackRange, { reach: portDistance(reach), spacing: portDistance(normal) }),
     };
   }
   if (PARTS[a.kind].pneumatic && PARTS[b.kind].pneumatic)
-    return { distance, rule: 'Air hose: at most ' + MAX_HOSE_LENGTH + ' px; AIR OUT to AIR IN.' };
-  if (wireDirection(a, b)) return { distance, rule: 'Signal wire: OUT to IN; no distance limit.' };
-  if (isRopeAnchor(a) || isRopeAnchor(b)) return { distance, rule: 'Rope: 40–480 px between anchor and movable load.' };
+    return { distance, rule: fill(copy.airRange, { max: MAX_HOSE_LENGTH }) };
+  if (wireDirection(a, b)) return { distance, rule: copy.wireRange };
+  if (isRopeAnchor(a) || isRopeAnchor(b)) return { distance, rule: copy.ropeRange };
   if (PARTS[a.kind].weldMount || PARTS[b.kind].weldMount) {
     const x = PARTS[a.kind],
       y = PARTS[b.kind];
     const reach = (Math.hypot(x.w, x.h) + Math.hypot(y.w, y.h)) / 2 + 12;
-    return { distance, rule: 'Rigid joint: 12–' + portDistance(reach) + ' px between mount and movable load.' };
+    return { distance, rule: fill(copy.weldRange, { reach: portDistance(reach) }) };
   }
   return {
     distance,
-    rule:
-      PARTS[a.kind].signal || PARTS[b.kind].signal
-        ? 'Signal wire: OUT to IN; no distance limit.'
-        : 'Spring: no distance limit; rest length is at least 12 px.',
+    rule: PARTS[a.kind].signal || PARTS[b.kind].signal ? copy.wireRange : copy.springRange,
   };
 }
