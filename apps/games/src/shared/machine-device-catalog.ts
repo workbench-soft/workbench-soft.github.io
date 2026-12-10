@@ -1,0 +1,11 @@
+import { CATAPULTS } from './machine-catapult-catalog.ts';
+import { CHAIN_PARTS } from './machine-chain-catalog.ts';
+import { RUNNER_PARTS } from './machine-runner-catalog.ts';
+
+// The tail of PARTS. W18 genre families append their part objects here,
+// after the W03 catapults and chains, so `machine-catalog.ts` stays small.
+export const DEVICE_PARTS = {
+  ...CATAPULTS,
+  ...CHAIN_PARTS,
+  ...RUNNER_PARTS,
+} as const;

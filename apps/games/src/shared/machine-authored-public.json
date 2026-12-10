@@ -14756,5 +14756,303 @@
     "gravity": 0.4,
     "airDensity": 1.6,
     "springs": 1
+  },
+  {
+    "title": "Squirrel power",
+    "description": "Blow the cork ball off its shelf and into the corner. Tina already runs in her wheel.",
+    "hint": "Put the belt-driven fan between the wheel and the ball, arrow to the right, and belt it to the wheel.",
+    "parts": [
+      {
+        "id": "challenge-wheel",
+        "kind": "runnerWheel",
+        "x": 240,
+        "y": 300,
+        "a": 0
+      },
+      {
+        "id": "challenge-shelf",
+        "kind": "shortBeam",
+        "x": 520,
+        "y": 330,
+        "a": 0
+      },
+      {
+        "id": "challenge-cargo",
+        "kind": "cork",
+        "x": 520,
+        "y": 303,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor",
+        "kind": "longBeam",
+        "x": 640,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-wall",
+        "kind": "wall",
+        "x": 760,
+        "y": 380,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-cargo",
+        "kind": "deliver",
+        "x": 725,
+        "y": 393
+      }
+    ],
+    "inventory": {
+      "beltFan": 1
+    },
+    "budget": 1,
+    "transmissions": 1
+  },
+  {
+    "title": "Wind relay",
+    "description": "The blower is too far from the cork ball. Pass its wind along a belt.",
+    "hint": "Stand the windmill in the blower stream and belt it to the fan beside the ball.",
+    "parts": [
+      {
+        "id": "challenge-blower",
+        "kind": "fan",
+        "x": 150,
+        "y": 300,
+        "a": 0
+      },
+      {
+        "id": "challenge-fan",
+        "kind": "beltFan",
+        "x": 560,
+        "y": 303,
+        "a": 0
+      },
+      {
+        "id": "challenge-shelf",
+        "kind": "shortBeam",
+        "x": 640,
+        "y": 330,
+        "a": 0
+      },
+      {
+        "id": "challenge-cargo",
+        "kind": "cork",
+        "x": 640,
+        "y": 303,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor",
+        "kind": "longBeam",
+        "x": 760,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-wall",
+        "kind": "wall",
+        "x": 880,
+        "y": 380,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-cargo",
+        "kind": "deliver",
+        "x": 845,
+        "y": 393
+      }
+    ],
+    "inventory": {
+      "windmill": 1
+    },
+    "budget": 1,
+    "transmissions": 1
+  },
+  {
+    "title": "Toy on the drum",
+    "description": "The toy car only runs in place. Turn its running into wind for the cork ball.",
+    "hint": "Put the running drum under the toy car and belt the drum to the fan beside the ball.",
+    "parts": [
+      {
+        "id": "challenge-toy",
+        "kind": "toyRoadster",
+        "x": 300,
+        "y": 208,
+        "a": 0
+      },
+      {
+        "id": "challenge-fan",
+        "kind": "beltFan",
+        "x": 480,
+        "y": 303,
+        "a": 0
+      },
+      {
+        "id": "challenge-shelf",
+        "kind": "shortBeam",
+        "x": 560,
+        "y": 330,
+        "a": 0
+      },
+      {
+        "id": "challenge-cargo",
+        "kind": "cork",
+        "x": 560,
+        "y": 303,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor",
+        "kind": "longBeam",
+        "x": 680,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-wall",
+        "kind": "wall",
+        "x": 800,
+        "y": 380,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-cargo",
+        "kind": "deliver",
+        "x": 765,
+        "y": 393
+      }
+    ],
+    "inventory": {
+      "drumTreadmill": 1
+    },
+    "budget": 1,
+    "transmissions": 1
+  },
+  {
+    "title": "Crank it",
+    "description": "Blow the cork ball into the corner by hand.",
+    "hint": "Place the hand crank, belt it to the fan, and switch its lever on.",
+    "parts": [
+      {
+        "id": "challenge-fan",
+        "kind": "beltFan",
+        "x": 430,
+        "y": 303,
+        "a": 0
+      },
+      {
+        "id": "challenge-shelf",
+        "kind": "shortBeam",
+        "x": 520,
+        "y": 330,
+        "a": 0
+      },
+      {
+        "id": "challenge-cargo",
+        "kind": "cork",
+        "x": 520,
+        "y": 303,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor",
+        "kind": "longBeam",
+        "x": 640,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-wall",
+        "kind": "wall",
+        "x": 760,
+        "y": 380,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-cargo",
+        "kind": "deliver",
+        "x": 725,
+        "y": 393
+      }
+    ],
+    "inventory": {
+      "handCrank": 1
+    },
+    "budget": 1,
+    "transmissions": 1
+  },
+  {
+    "title": "Mouse alarm",
+    "description": "The falling ball must start the conveyor that carries the cork ball to the corner.",
+    "hint": "Put the mouse motor under the falling ball, belt it to the generator, and wire the generator to the conveyor.",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 400,
+        "y": 120,
+        "a": 0
+      },
+      {
+        "id": "challenge-blower",
+        "kind": "switchedFan",
+        "x": 600,
+        "y": 303,
+        "a": 0
+      },
+      {
+        "id": "challenge-shelf",
+        "kind": "shortBeam",
+        "x": 700,
+        "y": 330,
+        "a": 0
+      },
+      {
+        "id": "challenge-cargo",
+        "kind": "cork",
+        "x": 700,
+        "y": 303,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor",
+        "kind": "longBeam",
+        "x": 820,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-wall",
+        "kind": "wall",
+        "x": 940,
+        "y": 380,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-cargo",
+        "kind": "deliver",
+        "x": 905,
+        "y": 393
+      }
+    ],
+    "inventory": {
+      "bumpRunner": 1,
+      "beltGenerator": 1
+    },
+    "budget": 2,
+    "transmissions": 1,
+    "wires": 1
   }
 ]
