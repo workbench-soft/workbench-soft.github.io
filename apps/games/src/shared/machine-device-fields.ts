@@ -1,5 +1,6 @@
 import type { RunnerProfile } from './machine-runner-profile.ts';
 import type { ApplianceProfile } from './machine-appliance-profile.ts';
+import type { LightProfile } from './machine-light-profile.ts';
 import type { ToyProfile } from './machine-toy-profile.ts';
 import type { FireProfile } from './machine-fire-profile.ts';
 import type { Breakable } from './machine-blast-materials.ts';
@@ -10,6 +11,8 @@ export type DeviceFields = {
   toy?: ToyProfile;
   runner?: RunnerProfile;
   appliance?: ApplianceProfile;
+  /** G10: a light source, an optic or a light receiver. */
+  light?: LightProfile;
   /** A `signal: 'sensor'` part whose level physics sets, not contact. */
   remoteSensor?: true;
   /** G01: a flame, a spark, a charge or a rocket. */

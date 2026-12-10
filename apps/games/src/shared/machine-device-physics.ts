@@ -3,12 +3,17 @@ import type { Body, Link } from './machine.ts';
 import type { Entry } from './machine-physics-bodies.ts';
 import { runnerUpdater } from './machine-runner-physics.ts';
 import { applianceUpdater } from './machine-appliance-physics.ts';
+import { lightUpdater } from './machine-light-physics.ts';
 
 // W18 genre families update here, once a tick after the signal pass and
 // before the world step. Append a family's updater at the end: the order
 // is part of deterministic replay.
 export function deviceUpdater(world: World, entries: Entry[], items: Body[], _links: Link[]) {
-  const updates = [runnerUpdater(world, entries, items), applianceUpdater(world, entries, items)];
+  const updates = [
+    runnerUpdater(world, entries, items),
+    applianceUpdater(world, entries, items),
+    lightUpdater(world, entries, items),
+  ];
   return () => {
     for (const update of updates) update();
   };
