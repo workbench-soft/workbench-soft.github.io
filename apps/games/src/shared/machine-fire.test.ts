@@ -5,6 +5,7 @@ import { part } from './machine-puzzle-builder.ts';
 import { fireMark, fireMarks } from './machine-fire-state.ts';
 import { blastsOf } from './machine-blast-log.ts';
 import { PARTS } from './machine.ts';
+import { hasState, partStates } from './machine-part-state.ts';
 
 function run(parts: Part[], ticks: number, links: Link[] = []) {
   const live: Body[] = bodies({ parts, links });
@@ -35,6 +36,9 @@ describe('G01 fire and blasts', () => {
     expect(fireMark(live, 'd')).toBe('broken');
     expect(blastsOf(live).map((blast) => blast.id)).toEqual(['d']);
     expect(fireMark(live, 'crate')).toBe('broken');
+    expect(partStates(live, 'd').toSorted()).toEqual(['broken', 'exploded', 'lit']);
+    expect(hasState(live, 'f', 'lit') && !hasState(live, 'f', 'burning')).toBe(true);
+    expect(hasState(live, 'c', 'burning')).toBe(true);
   });
 
   it('explodes dynamite from a detonator signal', () => {

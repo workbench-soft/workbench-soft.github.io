@@ -1,4 +1,5 @@
 import type { Body } from './machine.ts';
+import { clearState, markState } from './machine-part-state.ts';
 
 /**
  * Run state of fire parts. It lives beside the live array, like signal
@@ -27,17 +28,23 @@ export function ignite(items: Body[], id: string, tick: number): boolean {
   const entry = record(items, id);
   if (entry.lit !== undefined || entry.spent || entry.broken) return false;
   entry.lit = tick;
+  markState(items, id, 'lit');
+  markState(items, id, 'burning');
   return true;
 }
 
 export function burnOut(items: Body[], id: string) {
   const entry = record(items, id);
-  if (entry.lit !== undefined) entry.spent = true;
+  if (entry.lit === undefined) return;
+  entry.spent = true;
+  clearState(items, id, 'burning');
 }
 
 export function breakPart(items: Body[], id: string) {
   const entry = record(items, id);
   entry.broken = true;
+  clearState(items, id, 'burning');
+  markState(items, id, 'broken');
 }
 
 export const litAt = (items: Body[], id: string) => runs.get(items)?.get(id)?.lit;

@@ -5,6 +5,7 @@ import { recordPhysicsEvent } from './machine-physics-events.ts';
 import { breakPart, isBroken } from './machine-fire-state.ts';
 import { recordBlast } from './machine-blast-log.ts';
 import { BREAK_IMPULSE, type Breakable } from './machine-blast-materials.ts';
+import { markState } from './machine-part-state.ts';
 
 // Existing wooden and brick parts break too; metal, stone, rubber and glass stay whole.
 const LEGACY: Partial<Record<Kind, Breakable>> = {
@@ -36,6 +37,7 @@ export function blast(
   tick: number,
 ): Entry[] {
   removeFromRun(items, source);
+  markState(items, source.model.id, 'exploded');
   const centre = source.body.getWorldCenter();
   recordBlast(items, { id: source.model.id, x: centre.x * PPM, y: centre.y * PPM, radius, impulse, tick });
   const reached: { entry: Entry; distance: number }[] = [];
