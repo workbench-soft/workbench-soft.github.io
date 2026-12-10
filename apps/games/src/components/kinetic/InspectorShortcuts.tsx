@@ -7,6 +7,8 @@ export function InspectorShortcuts() {
         <br />
         <kbd>V</kbd> Select <kbd>H</kbd> Pan
         <br />
+        Hold <kbd>P</kbd> to swap Pan and Select. Hold <kbd>O</kbd> and drag, or middle-drag, to rotate the 3D view.
+        <br />
         <kbd>R</kbd> Rotate preview or selection (Shift: reverse) <kbd>Del</kbd> Delete
         <br />
         <kbd>Space</kbd> Run / pause

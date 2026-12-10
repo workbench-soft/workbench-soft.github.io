@@ -17,8 +17,10 @@ import { selectionShortcut } from './selection-shortcuts.ts';
 import { performSelectionAction } from './selection-actions.ts';
 import { rotatePlacement } from './placement-ui.ts';
 import { handleArrowShortcut } from './arrow-shortcut.ts';
+import { bindHeldTools } from './held-tools.ts';
 
 export function bindShortcuts(s: EditorState) {
+  const heldTool = bindHeldTools(s);
   const mount = el('shortcut-settings');
   let enabled = readShortcuts(browserStorage());
   const update = () =>
@@ -67,6 +69,7 @@ export function bindShortcuts(s: EditorState) {
       return;
     }
     if (!enabled || e.defaultPrevented || e.isComposing || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (heldTool(e)) return;
     if (handleArrowShortcut(s, e, (x, y) => nudge(s, x, y))) return;
     if (e.key === 'Enter' && s.placement) {
       e.preventDefault();

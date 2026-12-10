@@ -6,7 +6,7 @@ const nb: ViewControlsText = {
   pan: 'Panorer lerretet',
   panTitle: 'Panorer (H)',
   orbit: 'Slå 3D-visning av eller på',
-  orbitTitle: '3D: dra eller bruk visningsmenyen for å rotere',
+  orbitTitle: '3D: hold inne og dra, eller bruk visningsmenyen',
   orbitDirections: 'Roter 3D-visningen',
   orbitLeft: 'Roter mot venstre',
   orbitRight: 'Roter mot høyre',

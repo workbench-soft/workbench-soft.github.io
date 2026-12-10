@@ -10,6 +10,8 @@ import { placementContext } from './placement-context.ts';
 import { place } from './placement-action.ts';
 import { openKeyboardGroupMenu, openPointerGroupMenu } from './group-context-menu.ts';
 import { rightClickGesture } from './right-click-gesture.ts';
+import { beginViewRotation, releasedOrbitControl, setOrbitProjection } from './view-rotation-drag.ts';
+import { updateToolCursor, pointerTool } from './tool-cursor.ts';
 
 function releasePlacement(s: EditorState, e: PointerEvent, context: string) {
   const bounds = s.board.getBoundingClientRect();
@@ -24,16 +26,23 @@ export function bindPointers(s: EditorState) {
   let pendingPlacement: string | undefined;
   const endPointer = (e: PointerEvent, commit: boolean) => {
     const rightClick = right.finish(e);
-    const consumed = endTouch(s, e, commit);
+    const consumed = !s.turning && endTouch(s, e, commit);
     if (e.pointerId !== s.activePointer) return;
+    const toggleOrbit = commit && releasedOrbitControl(s, e);
     s.activePointer = null;
-    if (commit && pendingPlacement !== undefined) releasePlacement(s, e, pendingPlacement);
+    if (commit && !s.turning && pendingPlacement !== undefined) releasePlacement(s, e, pendingPlacement);
     pendingPlacement = undefined;
     finish(s, commit && !consumed);
+    if (toggleOrbit) setOrbitProjection(s, !s.orbit, true);
     if (commit && rightClick) openPointerGroupMenu(s, e);
   };
   s.board.addEventListener('pointerdown', (e) => {
     if (e.pointerType !== 'touch' && s.touch.points.size) return;
+    if (e.button === 1 || (e.button === 0 && s.heldTool === 'orbit' && e.pointerType !== 'touch')) {
+      if (s.activePointer === null) pendingPlacement = undefined;
+      beginViewRotation(s, e);
+      return;
+    }
     if (beginTouch(s, e) || s.activePointer !== null) return;
     pendingPlacement = undefined;
     right.begin(e);
@@ -42,10 +51,9 @@ export function bindPointers(s: EditorState) {
     s.board.focus({ preventScroll: true });
     s.board.setPointerCapture(e.pointerId);
     s.samples = [{ x: e.clientX, y: e.clientY, t: performance.now() }];
-    if (s.orbit && (s.tool === 'pan' || e.button === 2) && e.button !== 1) {
-      s.turning = { x: e.clientX, y: e.clientY };
-    } else if (s.tool === 'pan' || e.button === 1 || e.button === 2) {
+    if (pointerTool(s) === 'pan' || e.button === 2) {
       s.pan = { x: e.clientX - s.ox, y: e.clientY - s.oy };
+      updateToolCursor(s);
     } else if (!deferTouchTap(s, e)) {
       if (e.button === 0 && s.placement && canEditScene(s)) pendingPlacement = placementContext(s);
       else if (e.button === 0 || !s.placement) editAtPointer(s, e);

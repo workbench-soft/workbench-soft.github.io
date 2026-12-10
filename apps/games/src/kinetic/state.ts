@@ -34,9 +34,9 @@ export class EditorState {
   roll?: number;
   samples: Sample[] = [];
   velocity: Velocity = { x: 0, y: 0 };
-  inertia: 'pan' | 'orbit' = 'orbit';
   previousFrame = 0;
-  turning: { x: number; y: number } | null = null;
+  turning: { x: number; y: number; control: boolean; moved: boolean } | null = null;
+  heldTool: 'swap' | 'orbit' | null = null;
   design: Blueprint = { parts: [], links: [] };
   selected = '';
   readonly selectedIds = new Set<string>();

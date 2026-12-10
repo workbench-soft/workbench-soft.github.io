@@ -1,6 +1,8 @@
 import type { EditorState } from './state.ts';
+import { pointerTool } from './tool-cursor.ts';
 
 type ArrowState = Pick<EditorState, 'tool' | 'activePointer' | 'ox' | 'oy' | 'velocity' | 'invalidate'> & {
+  heldTool?: EditorState['heldTool'];
   touch: Pick<EditorState['touch'], 'points'>;
 };
 type ArrowEvent = Pick<KeyboardEvent, 'key' | 'shiftKey' | 'repeat' | 'preventDefault'>;
@@ -15,7 +17,8 @@ export function handleArrowShortcut(
   if (!x && !y) return false;
 
   event.preventDefault();
-  if (s.tool === 'pan') {
+  if (s.heldTool === 'orbit') return true;
+  if (pointerTool(s) === 'pan') {
     if (s.activePointer !== null || s.touch.points.size) return true;
     const distance = event.shiftKey ? 12 : 48;
     s.velocity = { x: 0, y: 0 };

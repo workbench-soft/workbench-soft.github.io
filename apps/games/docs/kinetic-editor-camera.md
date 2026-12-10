@@ -18,13 +18,13 @@ link creation and edit acceptance remain server-authoritative.
   below 0.15× to fit wide scenes on small canvases. Zooming in from a fitted
   overview starts at the displayed scale and caps at 3×.
 - Two fingers pan and zoom around their midpoint in both 2D and 3D. One finger
-  still moves a part; the Pan tool or right drag orbits in 3D. Touch placement
+  still moves a part or drags the view with Pan active. Touch placement
   and connection taps commit on release, so a second finger cannot accidentally
   add a part or create a link.
 - A second finger cancels an in-progress part move before moving the camera.
   Additional fingers remain part of that gesture until lifted. A remaining
   finger never turns into an accidental edit.
-- Planar pan and orbit can glide after release. Velocity is bounded to 2 screen
+- Pan can glide after release. Velocity is bounded to 2 screen
   pixels per millisecond, decays, and stops scheduling frames at rest. Reduced
   motion disables inertia, including momentum already in progress.
 - Resizing preserves the scene point under the viewport centre. View/tool
@@ -126,7 +126,9 @@ W10/PRG-S08. Browser emulation does not replace W13/W15 device acceptance.
 
 ## Shared orientation
 
-The compass button toggles 3D. Its globe follows the camera, including drag,
-inertial glide, and two-finger twist. The View menu offers four rotation
-directions without dragging. Two-finger gestures still pan and zoom, and 3D
-rotation keeps the editing plane usable at every supported angle.
+Click the compass to toggle 3D. Hold and drag the compass or the middle mouse
+button to rotate. With the canvas focused, hold **O** and drag to do the same.
+Dragging into 3D keeps the new camera angle, and releasing ends rotation
+immediately. Hold **P** to temporarily swap Pan and Select. The View menu offers
+four rotation directions without dragging. Two-finger gestures continue to pan,
+zoom, and twist in 3D.
