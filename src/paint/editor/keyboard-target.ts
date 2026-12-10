@@ -4,14 +4,13 @@ import { surfaces } from './state-surfaces.js';
 import { upscale } from './state-upscale.js';
 import type { KeyboardTarget } from '../engine/keyboard-routing-types.js';
 
+export function editorDialogIsOpen() {
+  return upscale.upscaleDialog.open || recovery.recentPanel.isOpen() || !!document.querySelector('[data-paint-modal]');
+}
+
 export function keyboardBlocked(event: KeyboardEvent) {
   const target = event.target instanceof Node ? event.target : null;
-  return (
-    (inpaint.aiDialog.open && (!inpaint.aiFloating || inpaint.aiDialog.contains(target))) ||
-    upscale.upscaleDialog.open ||
-    recovery.recentPanel.isOpen() ||
-    Boolean(document.querySelector('[data-paint-modal]'))
-  );
+  return (inpaint.aiDialog.open && (!inpaint.aiFloating || inpaint.aiDialog.contains(target))) || editorDialogIsOpen();
 }
 
 export function keyboardTarget(event: KeyboardEvent): KeyboardTarget {
