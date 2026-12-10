@@ -15,6 +15,7 @@ export function InspectorProject() {
       <div id="local-drafts-panel"></div>
       <div id="progress-backups-panel"></div>
       <div id="offline-status-panel"></div>
+      <div id="diagnostics-panel"></div>
       <div id="autosave-recovery-panel"></div>
       <div id="room-access-panel"></div>
       <div id="recent-projects-panel"></div>

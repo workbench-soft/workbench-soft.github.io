@@ -5,6 +5,7 @@ import { disconnectOutbox } from './outbox-ui.ts';
 import { ReconnectTimer } from './reconnect-timer.ts';
 import { noteRoomFailure } from './room-offline-fallback.ts';
 import { onAppForeground } from './app-lifecycle.ts';
+import { recordClientEvent } from './client-telemetry.ts';
 
 const timers = new WeakMap<EditorState, ReconnectTimer>();
 
@@ -40,6 +41,7 @@ export function reconnect(s: EditorState, connect: () => Promise<void>) {
 
 // A room that never loaded hands over to a local workshop instead of retrying forever.
 export function reconnectOrLeave(s: EditorState, connect: () => Promise<void>, offline?: boolean, busy = false) {
+  recordClientEvent('client_reconnect', { offline: !!offline, busy });
   if (!noteRoomFailure(s, offline, busy)) reconnect(s, connect);
 }
 

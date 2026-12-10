@@ -20,6 +20,7 @@ import { updateToolbar } from './toolbar-ui.ts';
 import { updatePartActions } from './part-actions-ui.ts';
 import { updateRoomAccess } from './private-room-ui.ts';
 import { updateBlueprintBackups } from './blueprint-backup-ui.ts';
+import { updateDiagnostics } from './diagnostics-ui.ts';
 import { updateLocalDrafts } from './local-drafts-ui.ts';
 import { updateProgressBackups } from './progress-backup-ui.ts';
 import { updateRejectedEdits } from './rejected-edits-ui.ts';
@@ -69,6 +70,7 @@ export function inspector(s: EditorState) {
   updateBlueprintBackups(s);
   updateLocalDrafts(s);
   updateProgressBackups(s);
+  updateDiagnostics(s);
   updateTutorial(s);
   s.invalidate();
 }

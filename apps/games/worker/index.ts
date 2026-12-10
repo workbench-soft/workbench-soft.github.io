@@ -4,6 +4,8 @@ import { sameSite } from './origin.ts';
 import { fetchRoomBoundary } from './machine-room-unavailable.ts';
 import { routePrivateRoom } from './machine-private-router.ts';
 import { CAMPAIGN_HINT_PATH, campaignHintResponse } from './machine-campaign-hint.ts';
+import { CLIENT_EVENT_PATH } from '../src/shared/kinetic-client-event.ts';
+import { clientEventResponse } from './kinetic-client-events.ts';
 import { PROFILE_PATH } from './machine-profile-credential.ts';
 import { profileErasureEnabled } from './machine-profile-erasure-http.ts';
 import { disabledProfileResponse, routeProfile } from './machine-profile-router.ts';
@@ -26,6 +28,7 @@ export default {
   async fetch(request, env): Promise<Response> {
     const url = new URL(request.url);
     if (url.pathname === CAMPAIGN_HINT_PATH) return campaignHintResponse(request);
+    if (url.pathname === CLIENT_EVENT_PATH) return clientEventResponse(request);
     const profileEnv = env as Env & ProfileIngressEnv & { PROFILES: DurableObjectNamespace };
     const denied = await admitProfileIngress(request, profileEnv);
     if (denied) return denied;
