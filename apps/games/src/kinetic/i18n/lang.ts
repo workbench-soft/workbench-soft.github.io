@@ -9,6 +9,11 @@ const page = globalThis as {
   document?: { documentElement: { lang: string } };
 };
 
+/** `?lang=` on the page URL, so a link or a blocked storage still picks the language. */
+function urlLang(): string | null {
+  return typeof location === 'undefined' ? null : new URLSearchParams(location.search).get('lang');
+}
+
 function savedLang(): string | null {
   try {
     return page.localStorage?.getItem('wg-lang') ?? null;
@@ -31,7 +36,7 @@ export function langOf(locale: string | null | undefined): KineticLang | undefin
 export function kineticLang(locale?: string): KineticLang {
   if (locale !== undefined) return langOf(locale) ?? 'en';
   const browser = typeof navigator === 'undefined' ? undefined : navigator.language;
-  return langOf(savedLang()) ?? langOf(browser) ?? 'en';
+  return langOf(urlLang()) ?? langOf(savedLang()) ?? langOf(browser) ?? 'en';
 }
 
 /** Keeps the document language in step, so screen readers use the right voice. */

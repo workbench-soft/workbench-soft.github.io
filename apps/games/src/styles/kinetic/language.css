@@ -1,0 +1,17 @@
+.language-setting {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 10px;
+  color: #dce7f1;
+  font-size: 12px;
+}
+
+.language-setting select {
+  min-height: 44px;
+  font: inherit;
+}
+
+.language-setting select:focus-visible {
+  outline: 2px solid #a9f3ba;
+  outline-offset: 2px;
+}

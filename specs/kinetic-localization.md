@@ -11,8 +11,11 @@ errors reach the person through stable codes mapped to catalogue keys.
 
 ## What it does for the person
 
-- **Own language** Kinetic follows the language picked on the Games site, then
-  the browser language, and falls back to English for others.
+- **Own language** Kinetic follows `?lang=`, then the language picked on the
+  Games site, then the browser language, and falls back to English.
+- **Picker** the Inspector shows a Language select above the shortcut setting.
+  A change saves `wg-lang` and reloads with `?lang=`, so it still works when
+  storage is blocked.
 - **No mixed screens** a Russian or Japanese screen shows no English control
   name, error or hint, apart from brand names such as Kinetic Studio.
 - **Page language** the document `lang` matches the shown language, so screen
@@ -30,6 +33,8 @@ errors reach the person through stable codes mapped to catalogue keys.
 
 - `apps/games/src/kinetic/i18n/lang.ts` resolves the language: the saved
   `wg-lang` choice, then `navigator.language`, `no` and `nn` map to `nb`.
+- `apps/games/src/kinetic/language-control.ts` mounts `LanguageSettings.tsx`
+  beside `#shortcut-settings` after the panels render, and sets the page `lang`.
 - `apps/games/src/kinetic/i18n/define.ts` holds `defineCopy(name, catalog)`.
   The catalogue type requires all 9 languages with English's shape. Each call
   registers the catalogue for the sync test and returns a resolver.
@@ -61,6 +66,8 @@ errors reach the person through stable codes mapped to catalogue keys.
 - **Changes** add the language resolver, `defineCopy`, the catalogue sync test
   and the literal ratchet; move the EN/RU-only copy modules, the editor chrome,
   panels, mission text and server error codes into 9-language catalogues.
+- **Picker** add the Language select (translations rule: Settings lets the
+  person pick another language).
 - **Steps** infrastructure and tests first, then one PR per area, lowering the
   baseline in each.
 - **Docs** `specs/kinetic-studio/08-status.md`, `11-task-register.md` and
