@@ -1,5 +1,7 @@
 import { HEARTBEAT_PING } from '../src/shared/machine-heartbeat.ts';
 
+import { parseClientPresence } from '../src/shared/machine-presence.ts';
+
 type Packet = { t: string; [key: string]: unknown };
 
 // Credit acknowledgements release transport backpressure; they do not edit the room.
@@ -20,6 +22,7 @@ export function traceMutationPackets<T extends Packet>(packets: readonly T[]): T
     (packet) =>
       !['cursor', 'inspect-subscribe', 'replay-request'].includes(packet.t) &&
       !isFrameAck(packet) &&
+      !parseClientPresence(packet) &&
       JSON.stringify(packet) !== HEARTBEAT_PING,
   );
 }
