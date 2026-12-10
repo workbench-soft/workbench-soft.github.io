@@ -18272,5 +18272,121 @@
     "budget": 1,
     "transmissions": 1,
     "wires": 2
+  },
+  {
+    "title": "Bellows puff",
+    "description": "Blow out the candle. The ball drops on its own.",
+    "hint": "Put the bellows under the ball and point the spout at the candle.",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "steel",
+        "x": 200,
+        "y": 100,
+        "a": 0
+      },
+      {
+        "id": "challenge-candle",
+        "kind": "candle",
+        "x": 430,
+        "y": 380,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-candle",
+        "kind": "state",
+        "state": "out",
+        "x": 430,
+        "y": 380
+      }
+    ],
+    "inventory": {
+      "bellows": 1
+    },
+    "budget": 1
+  },
+  {
+    "title": "Warm lift",
+    "description": "Lift the hot-air balloon into the marked zone.",
+    "hint": "Set the balloon right above the candle flame and wait for it to warm.",
+    "parts": [
+      {
+        "id": "challenge-shelf",
+        "kind": "shortBeam",
+        "x": 400,
+        "y": 300,
+        "a": 0
+      },
+      {
+        "id": "challenge-balloon",
+        "kind": "hotAirBalloon",
+        "x": 400,
+        "y": 264,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-balloon",
+        "kind": "launch",
+        "x": 400,
+        "y": 170
+      }
+    ],
+    "inventory": {
+      "candle": 1
+    },
+    "budget": 1
+  },
+  {
+    "title": "Steam relay",
+    "description": "Blow out the far candle. The near candle is already lit.",
+    "hint": "Kettle steam pushes the ball off the shelf. Catch it with the bellows.",
+    "parts": [
+      {
+        "id": "challenge-near",
+        "kind": "candle",
+        "x": 150,
+        "y": 400,
+        "a": 0
+      },
+      {
+        "id": "challenge-shelf",
+        "kind": "shortBeam",
+        "x": 300,
+        "y": 380,
+        "a": 0
+      },
+      {
+        "id": "challenge-ball",
+        "kind": "steel",
+        "x": 290,
+        "y": 355,
+        "a": 0
+      },
+      {
+        "id": "challenge-far",
+        "kind": "candle",
+        "x": 640,
+        "y": 400,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-far",
+        "kind": "state",
+        "state": "out",
+        "x": 640,
+        "y": 400
+      }
+    ],
+    "inventory": {
+      "kettle": 1,
+      "bellows": 1
+    },
+    "budget": 2
   }
 ]

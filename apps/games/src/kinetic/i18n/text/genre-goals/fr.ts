@@ -44,6 +44,7 @@ export default {
     launched: 'lancée',
     hit: 'touchée',
     gone: 'retirée',
+    out: 'éteinte',
   },
   worksWith: 'Fonctionne avec',
   example: 'Exemple',

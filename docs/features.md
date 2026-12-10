@@ -292,6 +292,11 @@ generator sends a signal while it turns, and belts slip under overload.
 Household electrics run from a wall socket that a hit or a click
 switches: a power strip feeds a desk lamp, a toaster, a vacuum cleaner,
 a kitchen mixer and an electric motor.
+Air pushes and heats. Bellows puff when something lands on them, a
+flame under a hot-air balloon lifts it, and a flame under a kettle boils
+it until steam jets from the spout. A flow that stays on a candle blows it
+out.
+
 Light beams run from a laser, a flashlight or a sun window. Mirrors
 reflect them, a prism splits them, and a magnifier focuses sunlight to
 light a fuse. A light sensor sends a signal and a solar panel gives

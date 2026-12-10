@@ -44,6 +44,7 @@ export default {
     launched: '発射',
     hit: '命中',
     gone: '消去',
+    out: '消えた',
   },
   worksWith: '組み合わせ',
   example: '例',

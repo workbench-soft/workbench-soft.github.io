@@ -314,3 +314,11 @@ appliances, the G04 props, the G02 and G03 launchers and the G05 nails: `laser`,
 `mirror`, `prism`, `lightSensor`, `solarPanel` and `magnifier`.
 Authored missions −363 to −366 use them as starting or solution parts.
 Names, library text and lessons ship in 9 languages.
+
+## W18 G09 air
+
+G09 adds 3 kinds in `AIR_PARTS`, listed in `DEVICE_PARTS` after the G10
+light parts: `bellows`, `hotAirBalloon` and `kettle`. Each has its own family
+in the category `air-and-heat`. Authored missions −367 to −369 use them as
+starting or solution parts. Names, library text and lessons ship in 9
+languages.

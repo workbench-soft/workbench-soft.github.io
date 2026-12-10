@@ -44,6 +44,7 @@ export default {
     launched: 'запущена',
     hit: 'поражена',
     gone: 'убрана',
+    out: 'погасла',
   },
   worksWith: 'С чем работает',
   example: 'Пример',
