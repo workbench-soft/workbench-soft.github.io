@@ -9,6 +9,8 @@ const chapter = (id: number) => CURATED_CAMPAIGN.filter((mission) => mission.cha
 const record = (level: number, extra: Partial<CampaignRecord>) =>
   ({ level, attempts: 1, hintsUsed: 0, completed: true, ...extra }) as CampaignRecord;
 
+const project = (level: number, lastSeen: number) => ({ level, lastSeen }) as RecentProject;
+
 describe('campaign stars', () => {
   it('awards one star per rule and none before a solve', () => {
     expect(missionStars(false, 2, record(1, { bestParts: 1 })).count).toBe(0);
@@ -59,7 +61,6 @@ describe('campaign map model', () => {
   });
 
   it('continues the curated mission seen most recently', () => {
-    const project = (level: number, lastSeen: number) => ({ level, lastSeen }) as RecentProject;
     const [a, b] = CURATED_CAMPAIGN;
     expect(lastCampaignMission([project(a!.id, 5), project(b!.id, 9), project(1, 20)])?.id).toBe(b!.id);
     expect(lastCampaignMission([project(1, 3)])).toBeUndefined();

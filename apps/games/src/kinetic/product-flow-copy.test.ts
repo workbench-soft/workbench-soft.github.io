@@ -7,8 +7,7 @@ import { resultCopy } from './result-copy.ts';
 
 describe('W11 product-flow copy', () => {
   it('names every chapter in each language', () => {
-    for (const lang of KINETIC_LANGS)
-      for (let id = 1; id <= 10; id++) expect(chapterCopy(id, lang).title, lang + id).not.toBe('');
+    for (const lang of KINETIC_LANGS) for (let id = 1; id <= 10; id++) expect(chapterCopy(id, lang).title).not.toBe('');
     expect(chapterCopy(1, 'en').title).toBe('Gravity School');
     expect(chapterCopy(11, 'en').title).toBe('');
   });

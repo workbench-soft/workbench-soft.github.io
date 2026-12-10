@@ -18,7 +18,7 @@ type Input = {
 
 /** Where Continue on the landing goes: the last other workshop, a local draft, or back to this one. */
 export function landingContinue({ current, busy, projects, draft }: Input): LandingContinue {
-  const other = projects.filter((project) => project.room !== current && !localRoom(project.room))[0];
+  const other = projects.find((project) => project.room !== current && !localRoom(project.room));
   if (other) return { kind: 'room', room: other.room, title: curatedMission(other.level)?.title };
   if (draft && current !== 'local-' + draft) return { kind: 'draft', id: draft };
   return busy ? { kind: 'here' } : undefined;

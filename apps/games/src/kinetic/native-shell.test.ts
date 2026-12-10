@@ -11,7 +11,7 @@ describe('native Back button', () => {
     const [a, b] = [...document.querySelectorAll('dialog')];
     a!.setAttribute('open', '');
     b!.setAttribute('open', '');
-    const close = vi.fn(() => b!.removeAttribute('open'));
+    const close = vi.fn<() => void>(() => b!.removeAttribute('open'));
     Object.assign(b!, { close, requestClose: undefined });
     expect(handleBack(true)).toBe('dialog');
     expect(close).toHaveBeenCalledOnce();

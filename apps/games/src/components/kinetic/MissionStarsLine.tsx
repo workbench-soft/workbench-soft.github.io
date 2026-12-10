@@ -16,9 +16,10 @@ export function MissionStarsLine({ solved, skipped, par, record }: Props) {
   ] as const;
   return (
     <div class="mission-stars" data-mission-stars={stars.count}>
-      <span class="mission-stars-icons" role="img" aria-label={fill(t.stars, { count: stars.count })}>
+      <span class="mission-stars-icons" aria-hidden="true">
         {starText(stars.count)}
       </span>
+      <span style={hidden}>{fill(t.stars, { count: stars.count })}</span>
       {skipped && !solved && <span class="mission-skipped">{t.skipped}</span>}
       <ul class="mission-star-rules">
         {rules.map(([earned, label]) => (
@@ -30,3 +31,12 @@ export function MissionStarsLine({ solved, skipped, par, record }: Props) {
     </div>
   );
 }
+
+/** Read by screen readers in place of the star glyphs. */
+const hidden = {
+  position: 'absolute',
+  width: '1px',
+  height: '1px',
+  overflow: 'hidden',
+  clipPath: 'inset(50%)',
+} as const;
