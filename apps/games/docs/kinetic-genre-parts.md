@@ -70,3 +70,18 @@ Reduced motion shows the last frame of the example.
   its centre.
 - **Missions** Hang it on a nail, Free spin and Hanging bridge teach these
   parts. Names, library text and lessons ship in 9 languages.
+
+## Toys and surprise mechanisms (G11)
+
+- **Scissors** snip once, on a HIGH wire or when a moving part presses the
+  handle. They cut each rope at the blades and pop a balloon there. A belt
+  keeps turning.
+- **Popping** a balloon pops on a needle, a flying shot, a flame, the
+  scissors or a spinning gear or pulley. It lets go of its ropes and leaves.
+- **Jack-in-the-box** a belt turns it. After half a turn it throws what is
+  in front and breaks fragile parts. Flip it to aim left.
+- **Delay box** after 3 belt turns its lid throws up what sits above it.
+- **Wind-up toy** drives for 5 seconds, then stops. Flip it to drive left.
+- **Kettle** over a flame for 2 seconds, it whistles steam and sends HIGH.
+- **Missions** Snip, Pop goes the balloon, Surprise!, Three turns, Wind it
+  up and Tea time teach these parts in 9 languages.

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Kinetic adds scissors, a needle, a jack-in-the-box, a delay box, a wind-up toy and a kettle (W18 G11). Scissors cut ropes, balloons pop on needles, shots, flames and spinning gears, and a kettle on a flame sends a signal. Six missions teach them.
 - Kinetic adds a nail, a stretchable plank and a loose wheel (W18 G05). A nail pins a loose part so it turns freely, and ropes tie to the ends of planks and seesaws. Three missions teach them.
 - Kinetic adds pipes, a rush pipe, containers, special balls, a scatter bumper, fragile targets and a trapdoor (W18 G04), with four missions.
 - Kinetic spatial designs run on a deterministic Rapier 3D world that gives the same result in Node, the Worker and Chromium, Firefox and WebKit. Planar missions keep Planck and never load Rapier.
