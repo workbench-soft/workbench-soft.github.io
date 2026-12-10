@@ -9,6 +9,7 @@ import type { InspectionFrame } from '../shared/machine-inspection-protocol.ts';
 import type { PolicyResult, RoomPolicy } from '../shared/machine-room-policy.ts';
 import type { RoundView } from '../shared/machine-room-round.ts';
 import type { PresenceBroadcast } from '../shared/machine-presence.ts';
+import type { FireMark } from '../shared/machine-fire-state.ts';
 type Pose = [string, number, number, number];
 export type Incoming =
   | {
@@ -46,6 +47,7 @@ export type Incoming =
       signals?: string[];
       impact?: number;
       audio?: MachineSoundFrame;
+      marks?: [string, FireMark][];
       runId?: string;
       tick?: number;
       controlRev?: number;

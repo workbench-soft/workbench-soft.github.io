@@ -13,12 +13,14 @@ import { balloonGeometry } from './gpu-balloon-detail.ts';
 import { pneumaticGeometry } from './gpu-pneumatic-detail.ts';
 import { isStatefulSignal } from '../shared/machine-stateful-kinds.ts';
 import { PARTS, type Kind } from '../shared/machine.ts';
+import { fireGeometry } from './gpu-fire-detail.ts';
 
 export function detailGeometry(kind: Kind): BufferGeometry | undefined {
   const spec = PARTS[kind];
   if (kind === 'crate') return crateDetail(spec.w, spec.h);
   if (spec.toy) return toyGeometry(spec.toy);
   if (spec.runner) return runnerGeometry(spec.runner, spec.w);
+  if (spec.fire || spec.breakable || kind === 'detonator') return fireGeometry(kind, spec);
   if (spec.appliance) return applianceGeometry(spec.appliance, spec.w, spec.h);
   if (spec.pneumatic) return pneumaticGeometry(spec.pneumatic);
   if (spec.buoyancy) return balloonGeometry(spec.w / 2);

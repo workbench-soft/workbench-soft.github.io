@@ -1,0 +1,32 @@
+name: Kinetic spatial determinism
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'apps/games/src/shared/spatial/**'
+      - 'apps/games/worker/rapier-*'
+      - 'apps/games/scripts/kinetic-spatial-*'
+      - 'apps/games/package.json'
+      - 'apps/games/pnpm-lock.yaml'
+      - '.github/workflows/kinetic-spatial.yml'
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  determinism:
+    name: spatial hashes in Node, workerd and 3 browsers
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run: { working-directory: apps/games }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78
+        with:
+          working_directory: apps/games
+      - run: mise x -- pnpm install --frozen-lockfile
+      - run: mise x -- pnpm exec playwright install --with-deps chromium firefox webkit
+      - run: mise run kinetic-spatial-determinism

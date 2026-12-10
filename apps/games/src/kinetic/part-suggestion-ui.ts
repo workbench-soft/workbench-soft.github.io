@@ -9,6 +9,7 @@ import { inspector, setTool } from './inspector.ts';
 import { place } from './placement-action.ts';
 import { closeCompactPanels } from './panel-ui.ts';
 import { suggestedLinkMatches } from './part-suggestion-rules.ts';
+import { keepSuggestionClearance } from './part-suggestion-clearance.ts';
 
 const rendered = new WeakMap<EditorState, string>();
 
@@ -16,6 +17,7 @@ export function updatePartSuggestions(s: EditorState) {
   if (typeof document === 'undefined') return;
   const root = document.getElementById('part-suggestions');
   if (!root) return;
+  keepSuggestionClearance(root);
   const model = partSuggestions(s, readSaveStatus(s));
   const key = JSON.stringify(model ?? null);
   if (rendered.get(s) === key) return;

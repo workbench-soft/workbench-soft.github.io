@@ -16,3 +16,23 @@ What the W18 parts do in the workshop. Spec: [16 Genre parity](../../../specs/ki
 - **Missions** length and mirror work in missions too. A stretched part still
   counts as one part of the inventory.
 - **Screen readers** each grid step and the applied length are announced.
+
+## New mission goals (G14)
+
+- **Light, Pop, Blast, Break, Cut** the goal part must catch fire or switch on,
+  burst, explode, shatter or lose its rope. Each part family reports these
+  states to the goal.
+- **Fill** get the stated number of loose parts inside a bucket, basket or box.
+- **Reach and Launch** bring a part, such as an animal, into the zone, or lift
+  it above the mark.
+- **Hit** strike the target with a moving part.
+- **Protect and Balance** keep a vase from breaking, or a plank level, for the
+  stated ticks.
+- **Combined goals** a mission can ask for several goals at once, each with a
+  hold time and a start tick. The objective panel lists the rules.
+
+## Works with (G14)
+
+Open **About** on a library card. The **Works with** list names the parts it
+meets in campaign missions, and a short example runs the part in a small scene.
+Reduced motion shows the last frame of the example.

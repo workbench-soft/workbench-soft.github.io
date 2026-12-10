@@ -1,0 +1,20 @@
+import type { PARTS } from './machine-catalog.ts';
+
+type Kind = keyof typeof PARTS;
+
+/**
+ * Pairs a W18 family declares for the library card "works with" list, in
+ * both directions: a needle pops a balloon, a candle lights a fuse. Families
+ * append their own lines when they add parts.
+ */
+export const GENRE_PAIRS: Partial<Record<Kind, readonly Kind[]>> = {
+  conveyor: ['crate', 'ball'],
+  trampoline: ['rubber', 'ball'],
+  balloon: ['ropeAnchor'],
+  candle: ['fuse', 'match', 'rocket'],
+  fuse: ['dynamite', 'powderKeg'],
+  flint: ['powderKeg', 'match'],
+  detonator: ['dynamite'],
+  dynamite: ['brickPanel', 'plankWall'],
+  powderKeg: ['rocket', 'brickPanel'],
+};

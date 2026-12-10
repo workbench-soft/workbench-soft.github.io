@@ -2,8 +2,12 @@
 
 ## Unreleased
 
+- Kinetic spatial designs run on a deterministic Rapier 3D world that gives the same result in Node, the Worker and Chromium, Firefox and WebKit. Planar missions keep Planck and never load Rapier.
+- Kinetic spatial designs give each part a 3D shape as deep as its model. Levers, motors, slides, welds, ropes, springs, fans, magnets and mission walls work in depth; conveyors, sensors, signals and the other mechanisms follow.
+
 - Kinetic Studio adds belt runners: a squirrel wheel, a bump-start mouse motor, a running drum, a windmill, a hand crank, a belt generator and a belt-driven fan. Belts show their motion and slip under overload.
 - Kinetic missions can set gravity from 0 to 2 g and air density from 0 to 2. Three new missions teach light gravity, dense air and both together.
+- Kinetic Studio adds fire and blasts: a candle, match, fuse, flint, dynamite with a plunger detonator, powder keg, nitro and a toy rocket. Blasts push parts and break brick and plank walls. Three new missions teach fuses, the detonator and a spark relay.
 
 - Kinetic designs, missions, local projects and replays can mark a spatial 3D world with depth and a quaternion per part. Planar records keep their schema, hashes and replays. An older client that opens a spatial room is told to update instead of drawing a flat scene.
 

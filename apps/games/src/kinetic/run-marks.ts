@@ -1,0 +1,51 @@
+import type { FireMark } from '../shared/machine-fire-state.ts';
+import { PARTS } from '../shared/machine.ts';
+import type { EditorState } from './state.ts';
+
+export type Puff = { x: number; y: number; r: number; at: number };
+type RunMarks = { marks: Map<string, FireMark>; lit: Map<string, number>; puffs: Puff[] };
+
+const runs = new WeakMap<EditorState, RunMarks>();
+
+function marksOf(s: EditorState) {
+  let run = runs.get(s);
+  if (!run) runs.set(s, (run = { marks: new Map(), lit: new Map(), puffs: [] }));
+  return run;
+}
+
+/** Fire marks from the latest frame. Broken parts leave the scene with a puff until the run resets. */
+export function applyRunMarks(s: EditorState, marks: readonly (readonly [string, FireMark])[] = []) {
+  const run = marksOf(s);
+  const now = performance.now();
+  const before = run.marks;
+  run.marks = new Map(marks);
+  for (const id of run.lit.keys()) if (!run.marks.has(id)) run.lit.delete(id);
+  for (const [id, mark] of run.marks) {
+    if (mark === 'burning' && !run.lit.has(id)) run.lit.set(id, now);
+    if (mark !== 'broken') continue;
+    const part = s.current.get(id);
+    if (part && before.get(id) !== 'broken') {
+      const spec = PARTS[part.kind];
+      const r = spec.fire?.role === 'charge' ? spec.fire.radius / 3 : Math.max(spec.w, spec.h) / 2;
+      run.puffs.push({ x: part.x, y: part.y, r, at: now });
+    }
+    s.current.delete(id);
+    s.targets.delete(id);
+  }
+}
+
+/** The fire mark of a part while a run shows; edit mode draws parts as built. */
+export function runMark(s: EditorState, id: string): FireMark | undefined {
+  return s.phase === 'edit' ? undefined : runs.get(s)?.marks.get(id);
+}
+
+/** Milliseconds since this client first saw the part burning. */
+export const burningFor = (s: EditorState, id: string, now: number) => now - (runs.get(s)?.lit.get(id) ?? now);
+
+/** Puffs younger than `life` ms; older ones drop out. */
+export function livePuffs(s: EditorState, now: number, life: number): Puff[] {
+  const run = runs.get(s);
+  if (!run) return [];
+  run.puffs = run.puffs.filter((puff) => now - puff.at < life);
+  return run.puffs;
+}

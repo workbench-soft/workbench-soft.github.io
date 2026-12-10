@@ -3,6 +3,7 @@ import { drainImpact } from '../src/shared/machine-impacts.ts';
 import { machineSoundFrame } from '../src/shared/machine-sound-frame.ts';
 import type { RunTimebase } from '../src/shared/machine-run-timebase.ts';
 import { FrameSender, type FrameIdentity } from './machine-frame-sender.ts';
+import { fireMarks } from '../src/shared/machine-fire-state.ts';
 
 type Outcome = { won: boolean; progress: number[]; signals: string[] };
 export function runFrameIdentity(clock: RunTimebase, controlRev: number): FrameIdentity {
@@ -31,7 +32,7 @@ export class RunFrames {
     this.clear();
     // Capture only committed bodies. A subsequent Step may mutate the world while storage awaits.
     const snapshot = live.map((part) => ({ ...part }));
-    const committed = { ...outcome, impact: drainImpact(live), audio: machineSoundFrame(live) };
+    const committed = { ...outcome, impact: drainImpact(live), audio: machineSoundFrame(live), marks: fireMarks(live) };
     const publish = () => {
       if (this.sender.send(snapshot, committed, broadcast, Date.now(), identity, live, budget))
         this.pending = undefined;

@@ -19,6 +19,14 @@ through end handles or the inspector, and can be mirrored.
 Guide: [Kinetic genre parts](../apps/games/docs/kinetic-genre-parts.md).
 Spec: [Genre parity](../specs/kinetic-studio/16-genre-parity.md).
 
+## Kinetic genre goals and works-with cards
+
+Missions ask to light, pop, blast, fill, reach, launch, hit, protect, balance,
+break or cut. Library cards show which parts work together.
+
+Guide: [Kinetic genre parts](../apps/games/docs/kinetic-genre-parts.md).
+Spec: [Genre parity](../specs/kinetic-studio/16-genre-parity.md).
+
 ## Kinetic workbench camera
 
 Fit All frames the mechanism and mission targets, including on compact screens
@@ -271,5 +279,13 @@ density from 0 to 2 times the usual, so a blower can lift a ball in light
 gravity and a balloon carries more in dense air. The mission panel names
 the conditions, and replays and the server use the same values.
 
+Fire and blasts come in cartoon style. A candle burns for the whole run,
+a match lights on a hard knock, a fuse carries its flame to the far end,
+and a flint throws a spark. Dynamite goes off from fire or from a plunger
+detonator, a powder keg throws a wider blast, nitro goes off on a hard
+knock, and a lit toy rocket pushes along its nose. A blast pushes nearby
+parts, breaks brick and plank walls, and lights other charges in reach.
+Reduced motion keeps the flames still and drops the flash.
+
 Spec: [Kinetic mechanisms](../specs/kinetic-studio/02-mechanisms.md),
-[genre parity G12](../specs/kinetic-studio/16-genre-parity.md).
+[genre parity G01 and G12](../specs/kinetic-studio/16-genre-parity.md).
