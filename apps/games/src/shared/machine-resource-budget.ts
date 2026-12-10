@@ -1,10 +1,11 @@
 import { LIMIT, PARTS, type Blueprint } from './machine.ts';
+import { isHoistType } from './machine-hoist-rules.ts';
 import { beltMotorIds } from './machine-transmission-rules.ts';
 import type { PartSpec } from './machine-materials.ts';
 
 export const RESOURCE_BUDGET_VERSION = 1;
-// Preserve the existing 240-part/240-link envelope, including two
-// auxiliary bodies/joints per part and at most one constraint per link.
+// Keep the 240-part/240-link envelope and reserve auxiliary constraints
+// explicitly for mechanisms that consume more than one per link.
 export const MAX_PHYSICS_BODIES = LIMIT * 3;
 export const MAX_PHYSICS_CONSTRAINTS = LIMIT * 3;
 
@@ -19,12 +20,26 @@ export function auxiliaryBodyCount(spec: PartSpec): number {
 export function reservePhysicsResources(design: Blueprint) {
   let auxiliary = beltMotorIds(design.parts, design.links).size;
   let springJoints = 0;
+  const cappedHoists = new Set<string>();
   for (const part of design.parts) {
     const spec = PARTS[part.kind];
     auxiliary += auxiliaryBodyCount(spec);
     springJoints += Number(!!spec.compliant);
+    if ((spec.hoistRatio ?? 1) > 1) cappedHoists.add(part.id);
   }
-  const connections = design.links.filter((link) => link.type !== 'wire' && link.type !== 'hose').length;
+  let connections = 0;
+  const hoistSides = new Map<string, Set<string>>();
+  for (const link of design.links) {
+    if (link.type === 'wire' || link.type === 'hose') continue;
+    connections++;
+    if (!isHoistType(link.type) || !cappedHoists.has(link.from)) continue;
+    const sides = hoistSides.get(link.from) ?? new Set<string>();
+    sides.add(link.type);
+    hoistSides.set(link.from, sides);
+  }
+  // An occupied pair uses one pulley and two caps. The two links above
+  // already reserve two of the three constraints.
+  for (const sides of hoistSides.values()) if (sides.size === 2) connections++;
   return {
     schemaVersion: RESOURCE_BUDGET_VERSION,
     parts: design.parts.length,

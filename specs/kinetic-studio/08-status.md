@@ -2110,8 +2110,12 @@ the GPU geometry gate and the three cable families.
 The same browser test now runs on main and in the quota-guarded W03
 production suite. Exact-release acceptance for these six missions remains
 open until that suite passes. Physical-device play and screen-reader
-checks are also open. The rope block jam limit still allows about 75 px
-of stretch when cargo wedges under a sheave. Keep [W03 / #381](https://github.com/workbench-soft/workbench-soft.github.io/issues/381)
+checks are also open. On 2:1 and 3:1 blocks, native one-way travel stops
+now cap each strand if the other load reaches its sheave. In the jam
+fixture, peak overrun fell from 81–182 px to under 4 px, and steady-state
+overrun is under 1 px. The room reserves the pulley and both stops. Replay
+engine v36 applies the fix and rejects incompatible v35 run checkpoints
+under the existing version policy. Keep [W03 / #381](https://github.com/workbench-soft/workbench-soft.github.io/issues/381)
 open for the remaining acceptance.
 
 ## 2026-12-10 W08/V01–V02: models, LOD, materials and motion
