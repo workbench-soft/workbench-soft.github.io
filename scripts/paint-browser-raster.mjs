@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import { verifyBlendModes } from './paint-browser-blends.mjs';
+import { verifySelectionResize } from './paint-browser-selection-resize.mjs';
 
-export async function verifyRasterCompositing(page) {
+export async function verifyRasterCompositing(page, browser, url) {
   const result = await page.evaluate(async () => {
     const { createStrokeCompositor } = await import('/paint/modules/stroke-compositor.js');
     const make = () => document.createElement('canvas');
@@ -30,6 +31,7 @@ export async function verifyRasterCompositing(page) {
   assert.equal(result.full[3], 255);
   console.log('Full and dirty-region soft-mask compositing match');
   await verifyBlendModes(page);
+  await verifySelectionResize(browser, url);
 }
 
 export async function verifyTextModifiers(page) {

@@ -70,7 +70,7 @@ export async function verifyPaintFunctionalChecks({ browser, url, page, axe, aud
   await verifyInpaintBrush(browser, url, axe);
   await verifyPrivateInpaintRetry(browser, url, axe);
   await verifyTextureRepair(browser, url, axe);
-  await verifyRasterCompositing(page);
+  await verifyRasterCompositing(page, browser, url);
   await verifyTextModifiers(page);
   await verifyRecentDialog(browser, url);
   await verifyMoveTool(browser, url);
