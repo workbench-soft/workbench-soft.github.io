@@ -76,7 +76,10 @@ try {
   await writeFile(join(directory, 'after.png'), Buffer.from(applied.png.split(',')[1], 'base64'));
   assert.equal(evidence.metrics.outsideChanged, 0, 'No exterior RGBA changes.');
   assert.ok(evidence.metrics.defectAfterMae < evidence.metrics.defectBeforeMae, 'Defect error must improve.');
-  assert.ok(evidence.metrics.selectedAfterMae < evidence.metrics.selectedBeforeMae, 'Selected area error must improve.');
+  assert.ok(
+    evidence.metrics.selectedAfterMae < evidence.metrics.selectedBeforeMae,
+    'Selected area error must improve.',
+  );
   await page.locator('#undo').click();
   assert.equal((await resourceArtwork(page)).png, before.png, 'Exact Undo.');
   await page.locator('#redo').click();

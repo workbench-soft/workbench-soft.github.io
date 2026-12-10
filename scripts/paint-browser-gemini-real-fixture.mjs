@@ -62,7 +62,7 @@ export async function openGeminiFixture(page, prompt) {
 }
 
 export function readGeminiPixels(page) {
-  return page.locator('#image').evaluate((canvas) =>
-    Array.from(canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data),
-  );
+  return page
+    .locator('#image')
+    .evaluate((canvas) => Array.from(canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data));
 }
