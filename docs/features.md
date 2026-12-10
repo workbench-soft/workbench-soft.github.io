@@ -14,7 +14,9 @@ Spec: [Collaboration core](../specs/kinetic-studio/collaboration-core.md).
 ## Kinetic workbench camera
 
 Fit All frames the mechanism and mission targets, including on compact screens
-where a wide build needs an overview below 15% zoom.
+where a wide build needs an overview below 15% zoom. In 3D, material finishes
+make wood, metal, rubber, glass and foam easier to distinguish; wooden crates
+have visible panel seams and bracing.
 
 Guide: [Workbench camera](../apps/games/docs/kinetic-editor-camera.md).
 Spec: [Kinetic editor experience](../specs/kinetic-studio/04-experience.md).
