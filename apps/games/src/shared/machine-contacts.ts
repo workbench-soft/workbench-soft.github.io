@@ -23,6 +23,11 @@ export function trackContacts(world: World, items: Body[], entries: { model: Bod
   });
 }
 
+/** Opens an empty contact history for a world that is not Planck, such as the spatial one. */
+export function startContactHistory(items: Body[]) {
+  histories.set(items, new Map());
+}
+
 export function recordInteraction(items: Body[], a: Body, b: Body) {
   if (!a.id.startsWith('challenge-') || !isPowered(items, b)) return;
   const hits = histories.get(items);

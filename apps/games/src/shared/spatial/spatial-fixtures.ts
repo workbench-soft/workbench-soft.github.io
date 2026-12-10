@@ -1,0 +1,55 @@
+import { bodies, type Blueprint, type Body, type Kind, type Part } from '../machine.ts';
+import { normalQuat, type Quat } from '../machine-space.ts';
+import { stepSpatial } from './spatial-world.ts';
+import { positionHash } from './spatial-snapshot.ts';
+
+/** Ticks where every platform must report the same position hash (1 s, 10 s, 60 s). */
+export const DETERMINISM_TICKS = [60, 600, 3600] as const;
+export const FIXTURE_COUNT = 20;
+const MOVERS: Kind[] = ['ball', 'marble', 'domino', 'crate', 'block'];
+
+// A seeded LCG keeps the scenes identical on every platform without Math.random.
+function lcg(seed: number) {
+  let state = seed >>> 0;
+  return () => {
+    state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+    return state / 2 ** 32;
+  };
+}
+
+const tilt = (r: () => number): Quat => normalQuat([(r() - 0.5) * 0.6, (r() - 0.5) * 0.6, (r() - 0.5) * 0.8, 1]);
+
+/** Fixture `n`: a floor, tilted ramps across the depth and falling bodies above them. */
+export function spatialFixture(n: number): Blueprint {
+  const r = lcg(n * 7919 + 17);
+  const parts: Part[] = [];
+  for (let i = 0; i < 6; i++)
+    parts.push({ id: `floor-${i}`, kind: 'beam', x: 200 + i * 140, y: 900, z: (i % 3) * 40 - 40, a: 0 });
+  const ramps = 2 + (n % 4);
+  for (let i = 0; i < ramps; i++) {
+    const q = tilt(r);
+    parts.push({ id: `ramp-${i}`, kind: 'ramp', x: 220 + r() * 600, y: 400 + r() * 380, z: (r() - 0.5) * 200, a: 0, q });
+  }
+  const movers = 4 + (n % 9);
+  for (let i = 0; i < movers; i++) {
+    const kind = MOVERS[(n + i) % MOVERS.length];
+    parts.push({ id: `${kind}-${i}`, kind, x: 220 + r() * 600, y: 80 + r() * 260, z: (r() - 0.5) * 160, a: 0, q: tilt(r) });
+  }
+  return { parts, links: [], space: 'spatial' };
+}
+
+/** Steps one fixture and returns its position hash at each determinism tick. */
+export function fixtureHashes(n: number): string[] {
+  const live: Body[] = bodies(spatialFixture(n));
+  const hashes: string[] = [];
+  for (let tick = 1; tick <= DETERMINISM_TICKS.at(-1)!; tick++) {
+    stepSpatial(live);
+    if ((DETERMINISM_TICKS as readonly number[]).includes(tick)) hashes.push(positionHash(live));
+  }
+  return hashes;
+}
+
+/** Every fixture's hashes, keyed `fixture-<n>`: the value each platform must reproduce. */
+export function determinismReport(): Record<string, string[]> {
+  return Object.fromEntries(Array.from({ length: FIXTURE_COUNT }, (_, n) => [`fixture-${n}`, fixtureHashes(n)]));
+}
