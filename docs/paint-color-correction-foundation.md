@@ -72,7 +72,13 @@ pass retains each RGB channel's brightest value below 255. The proposal scales
 positive color gains against that channel's sampled headroom after proposed
 exposure and a conservative bound on shadow lift. A bright channel that only
 loses gain does not suppress the other channels. This protects sampled detail,
-not unsampled pixels or additional locked/manual/advanced adjustments.
+not unsampled pixels or additional advanced/manual adjustments. When nonzero
+basic controls are locked, the white-balance proposal also checks the same
+sample through the actual basic renderer at full strength. It compares
+against the effective tonal and locked recipe without the new color gain,
+tries the original, half and quarter deltas and omits unsafe increments.
+This preserves the locked values, avoids new sampled clipping, and leaves
+ordinary unlocked Auto unchanged.
 
 When bright detail limits a positive exposure proposal to zero, a scene with
 an illuminated upper tonal range and dark shadows can still receive bounded

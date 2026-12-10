@@ -1,7 +1,7 @@
 import { correctionKeys, defaultCorrection, validateCorrection } from './color-correction-schema.js';
 import type { CorrectionKey, CorrectionSettings } from './color-correction-schema.js';
 import { measureColorCorrection } from './color-correction-measure.js';
-import { autoWhiteBalance } from './color-correction-auto-balance.js';
+import { autoWhiteBalance, guardAutoBalance } from './color-correction-auto-balance.js';
 import { autoVibrance } from './color-correction-auto-vibrance.js';
 import { autoLimits } from './color-correction-auto-limits.js';
 import { clamp } from './color-correction-space.js';
@@ -70,6 +70,11 @@ export function proposeAutoCorrection(
     }
     if (metrics.neutralCount > Math.max(24, metrics.count * 0.12)) {
       const balance = autoWhiteBalance(metrics, proposed.values, locked);
+      if ((balance.temperature || balance.tint) && [...locked].some((key) => before.values[key] !== 0)) {
+        const renderValues = { ...proposed.values };
+        for (const key of locked) renderValues[key] = before.values[key];
+        Object.assign(balance, guardAutoBalance(source, mask, renderValues, balance));
+      }
       Object.assign(proposed.values, balance);
       if (balance.temperature || balance.tint) reasons.push('white-balance');
     }

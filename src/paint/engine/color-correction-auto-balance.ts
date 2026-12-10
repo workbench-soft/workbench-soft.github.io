@@ -1,5 +1,6 @@
 import { agreedCast } from './color-correction-cast.js';
 import { autoLimits } from './color-correction-auto-limits.js';
+import { preservesSampledBoundaries } from './color-correction-auto-boundaries.js';
 import type { CorrectionMetrics } from './color-correction-measure.js';
 import type { CorrectionKey, CorrectionValues } from './color-correction-schema.js';
 import { clamp, srgbToLinear } from './color-correction-space.js';
@@ -44,4 +45,25 @@ export function autoWhiteBalance(
   const temperature = locked.has('temperature') ? 0 : Math.round(clamp(temperatureGain, ...autoLimits.temperature));
   const tint = locked.has('tint') ? 0 : Math.round(clamp(tintGain, ...autoLimits.tint));
   return limitedBalance(metrics, values, temperature, tint);
+}
+
+// Preserve locked basic adjustments without adding clipping at either RGB boundary.
+export function guardAutoBalance(
+  source: Uint8ClampedArray,
+  mask: Uint8Array | Uint8ClampedArray | undefined,
+  values: CorrectionValues,
+  balance: Pick<CorrectionValues, 'temperature' | 'tint'>,
+) {
+  for (const scale of [1, 0.5, 0.25]) {
+    const displayed = (value: number) => {
+      const rounded = Math.trunc(value * scale);
+      return Math.abs(rounded) >= 2 ? rounded : 0;
+    };
+    const temperature = displayed(balance.temperature);
+    const tint = displayed(balance.tint);
+    if (!temperature && !tint) break;
+    const candidate = { ...values, temperature: temperature || values.temperature, tint: tint || values.tint };
+    if (preservesSampledBoundaries(source, mask, values, candidate)) return { temperature, tint };
+  }
+  return { temperature: 0, tint: 0 };
 }
