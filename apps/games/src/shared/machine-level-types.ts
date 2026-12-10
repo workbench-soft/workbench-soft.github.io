@@ -2,9 +2,10 @@ import type { Kind, Part } from './machine.ts';
 import type { GoalTolerance } from './machine-goal-tolerances.ts';
 import type { GoalEvidence } from './machine-goal-evidence.ts';
 import type { EvidenceRole } from './machine-evidence-roles.ts';
+import type { HoleFields, LevelTerrain } from './machine-terrain-types.ts';
 
 export type Goal = {
-  kind: 'deliver' | 'topple' | 'spin' | 'stop';
+  kind: 'deliver' | 'topple' | 'spin' | 'stop' | 'hole';
   id: string;
   x: number;
   y: number;
@@ -15,7 +16,7 @@ export type Goal = {
   maxSpeed?: number;
   spin?: number;
   motion?: 'up';
-};
+} & HoleFields;
 export type Inventory = Partial<Record<Kind, number>>;
 export type Level = {
   title: string;
@@ -34,4 +35,4 @@ export type Level = {
   springs?: number;
   welds?: number;
   hoses?: number;
-};
+} & LevelTerrain;
