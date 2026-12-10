@@ -1,61 +1,79 @@
-import { libraryEntryCopy } from './library-entry-copy.ts';
+import { defineCopy } from './i18n/define.ts';
 
-const labels = {
-  en: [
-    'Build & edit',
-    'Connections',
-    'Precision & arrangement',
-    'Simulation & inspection',
-    'Project & recovery',
-    'Shortcuts',
-  ],
-  ru: [
-    'Сборка и правка',
-    'Соединения',
-    'Точность и расположение',
-    'Симуляция и анализ',
-    'Проект и восстановление',
-    'Горячие клавиши',
-  ],
-  de: [
-    'Bauen und bearbeiten',
-    'Verbindungen',
-    'Präzision und Anordnung',
-    'Simulation und Analyse',
-    'Projekt und Wiederherstellung',
-    'Tastenkürzel',
-  ],
-  fr: [
-    'Construire et modifier',
-    'Connexions',
-    'Précision et disposition',
-    'Simulation et inspection',
-    'Projet et récupération',
-    'Raccourcis',
-  ],
-  es: [
-    'Construir y editar',
-    'Conexiones',
-    'Precisión y disposición',
-    'Simulación e inspección',
-    'Proyecto y recuperación',
-    'Atajos',
-  ],
-  zh: ['构建与编辑', '连接', '精确调整与排列', '模拟与检查', '项目与恢复', '快捷键'],
-  ja: ['組み立てと編集', '接続', '精密調整と配置', 'シミュレーションと検査', 'プロジェクトと復元', 'ショートカット'],
-  ko: ['조립 및 편집', '연결', '정밀 조정 및 배치', '시뮬레이션 및 검사', '프로젝트 및 복구', '단축키'],
-  nb: [
-    'Bygg og rediger',
-    'Tilkoblinger',
-    'Presisjon og plassering',
-    'Simulering og inspeksjon',
-    'Prosjekt og gjenoppretting',
-    'Snarveier',
-  ],
-} as const;
-
-export function inspectorCopy(locale = 'en') {
-  const { lang } = libraryEntryCopy(locale);
-  const [build, connections, precision, simulation, project, shortcuts] = labels[lang];
-  return { lang, build, connections, precision, simulation, project, shortcuts };
-}
+export const inspectorCopy = defineCopy(
+  'inspector.groups',
+  {
+    build: 'Build & edit',
+    connections: 'Connections',
+    precision: 'Precision & arrangement',
+    simulation: 'Simulation & inspection',
+    project: 'Project & recovery',
+    shortcuts: 'Shortcuts',
+  },
+  {
+    ru: {
+      build: 'Сборка и правка',
+      connections: 'Соединения',
+      precision: 'Точность и расположение',
+      simulation: 'Симуляция и анализ',
+      project: 'Проект и восстановление',
+      shortcuts: 'Горячие клавиши',
+    },
+    de: {
+      build: 'Bauen und bearbeiten',
+      connections: 'Verbindungen',
+      precision: 'Präzision und Anordnung',
+      simulation: 'Simulation und Analyse',
+      project: 'Projekt und Wiederherstellung',
+      shortcuts: 'Tastenkürzel',
+    },
+    fr: {
+      build: 'Construire et modifier',
+      connections: 'Connexions',
+      precision: 'Précision et disposition',
+      simulation: 'Simulation et inspection',
+      project: 'Projet et récupération',
+      shortcuts: 'Raccourcis',
+    },
+    es: {
+      build: 'Construir y editar',
+      connections: 'Conexiones',
+      precision: 'Precisión y disposición',
+      simulation: 'Simulación e inspección',
+      project: 'Proyecto y recuperación',
+      shortcuts: 'Atajos',
+    },
+    zh: {
+      build: '构建与编辑',
+      connections: '连接',
+      precision: '精确调整与排列',
+      simulation: '模拟与检查',
+      project: '项目与恢复',
+      shortcuts: '快捷键',
+    },
+    ja: {
+      build: '組み立てと編集',
+      connections: '接続',
+      precision: '精密調整と配置',
+      simulation: 'シミュレーションと検査',
+      project: 'プロジェクトと復元',
+      shortcuts: 'ショートカット',
+    },
+    ko: {
+      build: '조립 및 편집',
+      connections: '연결',
+      precision: '정밀 조정 및 배치',
+      simulation: '시뮬레이션 및 검사',
+      project: '프로젝트 및 복구',
+      shortcuts: '단축키',
+    },
+    nb: {
+      build: 'Bygg og rediger',
+      connections: 'Tilkoblinger',
+      precision: 'Presisjon og plassering',
+      simulation: 'Simulering og inspeksjon',
+      project: 'Prosjekt og gjenoppretting',
+      shortcuts: 'Snarveier',
+    },
+  },
+);

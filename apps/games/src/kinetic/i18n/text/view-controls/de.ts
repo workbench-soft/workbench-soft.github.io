@@ -1,0 +1,35 @@
+import type { ViewControlsText } from '../../../view-controls-copy.ts';
+
+const de: ViewControlsText = {
+  select: 'Auswählen und verschieben',
+  selectTitle: 'Auswahl (V)',
+  pan: 'Arbeitsfläche verschieben',
+  panTitle: 'Verschieben (H)',
+  orbit: '3D-Ansicht umschalten',
+  orbitTitle: '3D: ziehen oder über das Ansichtsmenü drehen',
+  orbitDirections: '3D-Ansicht drehen',
+  orbitLeft: 'Nach links drehen',
+  orbitRight: 'Nach rechts drehen',
+  orbitUp: 'Nach oben kippen',
+  orbitDown: 'Nach unten kippen',
+  zoomOut: 'Verkleinern',
+  zoomIn: 'Vergrößern',
+  fit: 'Alles zeigen',
+  fitLabel: 'Alles zeigen: ganze Maschine anzeigen',
+  fitTitle: 'Ganze Maschine anzeigen',
+  fitMenu: 'Ansicht einpassen',
+  fitSelection: 'Auswahl einpassen',
+  reset: 'Ansicht zurücksetzen',
+  more: 'Weitere Ansichtsoptionen',
+  editing: 'Ansicht und Bearbeitung',
+  quality: '3D-Grafikqualität',
+  current: 'Aktuell',
+  qualities: {
+    auto: 'Automatisch (empfohlen)',
+    low: 'Niedrig (spart Akku)',
+    medium: 'Mittel (ausgewogen)',
+    high: 'Hoch (schärfste Details)',
+  },
+  compass: { n: 'N', e: 'O', s: 'S', w: 'W' },
+};
+export default de;

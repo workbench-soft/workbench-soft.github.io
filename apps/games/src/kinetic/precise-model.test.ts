@@ -44,7 +44,8 @@ describe('Precise pose model', () => {
     expect(poseFieldError('1,2.3', 0, 'ru-RU')).toContain('конечное число');
     expect(poseFieldError('8192,1', 0, 'ru-RU')).toContain('координату');
     expect(poseFieldError('900000', 2, 'ru-RU')).toContain('Угол');
-    expect(poseFieldError('1,2.3', 0, 'de-DE')).toContain('finite number');
+    expect(poseFieldError('1,2.3', 0, 'de-DE')).toContain('endliche Zahl');
+    expect(poseFieldError('1,2.3', 0, 'pt-BR')).toContain('finite number');
     expect(poseFieldError('4,25', 0, 'ru-RU')).toBe('');
     expect(parsePose(part, ['4,25', '2', '90'])).toEqual({ ...part, x: 4.25 });
   });

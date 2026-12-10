@@ -1,0 +1,35 @@
+import type { ViewControlsText } from '../../../view-controls-copy.ts';
+
+const fr: ViewControlsText = {
+  select: 'Sélectionner et déplacer',
+  selectTitle: 'Sélection (V)',
+  pan: 'Déplacer la vue',
+  panTitle: 'Main (H)',
+  orbit: 'Basculer la vue 3D',
+  orbitTitle: '3D : fais glisser ou utilise le menu Vue pour pivoter',
+  orbitDirections: 'Pivoter la vue 3D',
+  orbitLeft: 'Pivoter à gauche',
+  orbitRight: 'Pivoter à droite',
+  orbitUp: 'Incliner vers le haut',
+  orbitDown: 'Incliner vers le bas',
+  zoomOut: 'Zoom arrière',
+  zoomIn: 'Zoom avant',
+  fit: 'Tout voir',
+  fitLabel: 'Tout voir : afficher toute la machine',
+  fitTitle: 'Afficher toute la machine',
+  fitMenu: 'Ajuster la vue',
+  fitSelection: 'Ajuster à la sélection',
+  reset: 'Réinitialiser la vue',
+  more: 'Plus d’options de vue',
+  editing: 'Vue et modification',
+  quality: 'Qualité graphique 3D',
+  current: 'Actuel',
+  qualities: {
+    auto: 'Auto (recommandé)',
+    low: 'Basse (économie de batterie)',
+    medium: 'Moyenne (équilibrée)',
+    high: 'Haute (détails nets)',
+  },
+  compass: { n: 'N', e: 'E', s: 'S', w: 'O' },
+};
+export default fr;
