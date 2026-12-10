@@ -73,7 +73,7 @@ export type RoundRequest = Pick<RoomRound, 'specializations' | 'turn' | 'competi
 // The explicit new round of 09: a mode can change before a round starts or
 // after it ends, never in the middle of an attempted round.
 export async function startRound(round: RoomRound, request: RoundRequest, clock: RoundClock): Promise<RoomRound> {
-  if (round.status === 'active' && round.attempts > 0) throw new Error('End the current Kinetic round first');
+  if (round.status === 'active' && round.attempts > 0) throw new Error('round-already-active');
   const { mode, start, level, policy, specializations, turn, competitors, roundId } = request;
   const fresh = await freshRound(
     { roomId: round.roomId, roundId, mode, sequence: round.sequence + 1, level, start },
@@ -83,7 +83,7 @@ export async function startRound(round: RoomRound, request: RoundRequest, clock:
   for (const key of ['specializations', 'turn', 'competitors'] as const)
     if (candidate[key] === undefined) delete candidate[key];
   const decoded = decodeRoomRound(candidate);
-  if (!decoded) throw new Error('Invalid Kinetic round settings');
+  if (!decoded) throw new Error('round-settings-invalid');
   return decoded;
 }
 
