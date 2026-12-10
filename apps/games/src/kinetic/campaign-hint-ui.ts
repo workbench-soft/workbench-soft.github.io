@@ -1,6 +1,7 @@
 import { useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { campaignHintLadder, type CampaignHintState } from './campaign-hint-ladder.ts';
 import { fetchCampaignHint } from './campaign-hint-client.ts';
+import { kineticLanguage } from './copy-locale.ts';
 import { recordCampaignHint } from './campaign-notebook.ts';
 
 export function useCampaignHints(level: number, hints?: readonly [string, string]) {
@@ -11,7 +12,7 @@ export function useCampaignHints(level: number, hints?: readonly [string, string
     () =>
       hints
         ? campaignHintLadder(hints, {
-            fetchFinal: (signal) => fetchCampaignHint(level, signal),
+            fetchFinal: (signal) => fetchCampaignHint(level, signal, location, fetch, kineticLanguage()),
             record: (stage) => recordCampaignHint(level, stage),
             change: (state) => {
               if (currentLevel.current === level) setStored({ ...state, level });

@@ -7,7 +7,7 @@ import { publishedCampaign } from './machine-curated-source.ts';
 import { missionRevision } from './machine-mission-contract.ts';
 
 describe('W05 curated campaign acceptance', () => {
-  it('publishes at least 100 distinct concepts across all ten chapters with complete player guidance', async () => {
+  it('publishes at least 100 distinct concepts across all eleven chapters with complete player guidance', async () => {
     expect(CURATED_CAMPAIGN.length).toBeGreaterThanOrEqual(100);
     expect(await publishedCampaign()).toEqual(CURATED_CAMPAIGN);
     expect(new Set(CURATED_CAMPAIGN.map((mission) => mission.id)).size).toBe(CURATED_CAMPAIGN.length);

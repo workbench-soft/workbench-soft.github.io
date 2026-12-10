@@ -14,7 +14,7 @@ export async function keyboardSmoke(page: Page) {
   assert.equal(await page.locator('#link').getAttribute('aria-pressed'), 'false');
   await canvas.press('v');
   assert.equal(await select.getAttribute('aria-pressed'), 'true');
-  await page.locator('.precise-panel summary').press('h');
+  await page.locator('#precise-panel > details > summary').press('h');
   assert.equal(await select.getAttribute('aria-pressed'), 'true');
   await setting.uncheck();
   assert.equal(await setting.isChecked(), false);

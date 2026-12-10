@@ -1,4 +1,4 @@
-import { isPart, LIMIT, PARTS, WORLD, type Part } from './machine.ts';
+import { LIMIT, PARTS, WORLD } from './machine.ts';
 import type { Authored } from './machine-puzzle-builder.ts';
 import type { Goal } from './machine-level-types.ts';
 import { resolveEvidenceRoles, validEvidenceRoles } from './machine-evidence-roles.ts';
@@ -8,6 +8,7 @@ import { validRouteIds } from './machine-route-identity.ts';
 import { isGoalEvidence } from './machine-goal-evidence.ts';
 import { missionInputEvents } from './machine-input-validation.ts';
 import { worldConditionsIssue } from './machine-world-conditions.ts';
+import { collectMissionIds, referenceAdjustmentIssue } from './machine-mission-parts.ts';
 import { terrainIssue } from './machine-terrain-validation.ts';
 import { genreGoalIssue } from './machine-genre-goal-types.ts';
 
@@ -47,21 +48,12 @@ function goalIssue(goal: Goal, ids: Set<string>, known: Set<string>, roles: Set<
   return undefined;
 }
 
-function collect(parts: Part[], ids: Set<string>, prefix: string): string | undefined {
-  for (const part of parts) {
-    if (!isPart(part) || ids.has(part.id) || !part.id.startsWith(prefix))
-      return 'invalid or duplicate ' + prefix + ' ID';
-    ids.add(part.id);
-  }
-  return undefined;
-}
-
 // Structural validation is shared by authored references and generated candidates.
 // Physical verification still uses the authoritative solver independently.
 export function missionIssue(puzzle: Authored): string | undefined {
   const { level, solution, solutionWires = [] } = puzzle;
   if (!level.title.trim() || !level.description.trim()) return 'missing mission text';
-  if (!bounded(level.budget) || level.parts.length + solution.length > LIMIT) return 'invalid part budget';
+  if (!bounded(level.budget) || level.parts.length > LIMIT) return 'invalid part budget';
   if (!level.goals.length || level.goals.length > LIMIT) return 'invalid goals';
   if (level.completion !== undefined && level.completion !== 'accumulate') return 'invalid completion policy';
   const worldIssue = worldConditionsIssue(level);
@@ -70,18 +62,24 @@ export function missionIssue(puzzle: Authored): string | undefined {
     if (limit !== undefined && !bounded(limit)) return 'invalid connection budget';
   }
   const ids = new Set<string>();
-  const initialIssue = collect(level.parts, ids, 'challenge-');
+  const initialIssue = collectMissionIds(level.parts, ids, 'challenge-');
   if (initialIssue) return initialIssue;
   const known = new Set(ids);
-  const solutionIssue = collect(solution, known, 'solution-');
+  const adjustments = solution.filter((part) => ids.has(part.id));
+  const adjustmentIssue = referenceAdjustmentIssue(level, adjustments);
+  if (adjustmentIssue) return adjustmentIssue;
+  const placements = solution.filter((part) => !ids.has(part.id));
+  const solutionIssue = collectMissionIds(placements, known, 'solution-');
   if (solutionIssue) return solutionIssue;
-  if (solution.length > level.budget) return 'reference solution exceeds part budget';
+  if (level.parts.length + placements.length > LIMIT) return 'invalid part budget';
+  if (placements.length > level.budget) return 'reference solution exceeds part budget';
   const inventory = level.inventory ?? {};
   for (const [kind, count] of Object.entries(inventory)) {
     if (!Object.hasOwn(PARTS, kind) || !bounded(count)) return 'invalid inventory entry';
   }
   if (!validEvidenceRoles(level)) return 'invalid evidence roles';
-  if (!resolveEvidenceRoles(level, [...level.parts, ...solution])) return 'missing or ambiguous reference role';
+  const referenceParts = [...level.parts, ...placements];
+  if (!resolveEvidenceRoles(level, referenceParts)) return 'missing or ambiguous reference role';
   const roles = new Set((level.evidenceRoles ?? []).map((role) => role.id));
   const terrain = terrainIssue(level);
   if (terrain) return terrain;
@@ -91,7 +89,6 @@ export function missionIssue(puzzle: Authored): string | undefined {
     if (issue) return issue;
   }
   if (solutionWires.length > LIMIT) return 'too many reference connections';
-  const referenceParts = [...level.parts, ...solution];
   if (!missionInputEvents(puzzle.solutionEvents, referenceParts)) return 'invalid reference input events';
   for (const wire of solutionWires) {
     if (!validMissionConnection(wire, referenceParts)) return 'invalid reference connection';

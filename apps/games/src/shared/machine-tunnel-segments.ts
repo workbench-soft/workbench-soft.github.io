@@ -76,20 +76,3 @@ export function segmentBox(
     ...extra,
   };
 }
-
-// Cuts gaps out of a wall interval, keeping pieces longer than 1 unit.
-export function subtractSpans(
-  span: readonly [number, number],
-  gaps: readonly (readonly [number, number])[],
-): [number, number][] {
-  let pieces: [number, number][] = [[span[0], span[1]]];
-  for (const [g0, g1] of gaps)
-    pieces = pieces.flatMap(([a, b]): [number, number][] => {
-      if (g1 <= a || g0 >= b) return [[a, b]];
-      return [
-        [a, Math.min(b, g0)],
-        [Math.max(a, g1), b],
-      ].filter(([s, e]) => e - s > 1) as [number, number][];
-    });
-  return pieces;
-}

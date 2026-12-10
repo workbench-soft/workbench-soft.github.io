@@ -101,3 +101,8 @@ jobs:
   firefox-recovery:
     if: (github.event_name != 'pull_request' || vars.CHECKS_ON_BRANCHES == 'true')
     uses: ./.github/workflows/paint-firefox-recovery.yml
+  webkit-recovery:
+    if: (github.event_name != 'pull_request' || vars.CHECKS_ON_BRANCHES == 'true')
+    uses: ./.github/workflows/paint-firefox-recovery.yml
+    with:
+      engine: webkit

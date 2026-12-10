@@ -1,5 +1,9 @@
 import { AUTHORED, authoredId } from '../src/shared/machine-authored.ts';
 import { CURATED_SOURCES } from '../src/shared/machine-curated-source.ts';
+import { LANGS } from '../src/shared/langs.ts';
+import { WALLED_MISSIONS } from '../src/shared/walled/missions.ts';
+import { FINAL_HINTS_A } from '../src/shared/walled/final-hints-a.ts';
+import { FINAL_HINTS_B } from '../src/shared/walled/final-hints-b.ts';
 
 export const CAMPAIGN_HINT_PATH = '/api/kinetic/campaign-hint';
 
@@ -12,6 +16,9 @@ const finalHints = new Map(
     return [id, metadata.hints[2]] as const;
   }),
 );
+// Chapter 11 ships its construction hint in every screen language.
+const walledFinal = [...FINAL_HINTS_A, ...FINAL_HINTS_B];
+const translated = new Map(WALLED_MISSIONS.map(({ level }, index) => [ids.get(level)!, walledFinal[index]]));
 const headers = { 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'no-store' };
 
 export function campaignHintResponse(request: Request): Response {
@@ -21,10 +28,13 @@ export function campaignHintResponse(request: Request): Response {
   const url = new URL(request.url);
   if (url.search.length > 64) return invalidMission();
   const raw = url.searchParams.get('mission');
-  if (url.searchParams.size !== 1 || !raw || !/^-?(?:0|[1-9]\d{0,15})$/.test(raw)) return invalidMission();
+  const lang = url.searchParams.get('lang') ?? 'en';
+  const langIndex = (LANGS as readonly string[]).indexOf(lang);
+  if (url.searchParams.size !== (url.searchParams.has('lang') ? 2 : 1) || langIndex < 0) return invalidMission();
+  if (!raw || !/^-?(?:0|[1-9]\d{0,15})$/.test(raw)) return invalidMission();
   const missionId = Number(raw);
   if (!Number.isSafeInteger(missionId) || String(missionId) !== raw) return invalidMission();
-  const hint = finalHints.get(missionId);
+  const hint = translated.get(missionId)?.[langIndex] ?? finalHints.get(missionId);
   if (!hint) return Response.json({ error: 'Mission not found' }, { status: 404, headers });
   return Response.json({ missionId, hint }, { headers });
 }

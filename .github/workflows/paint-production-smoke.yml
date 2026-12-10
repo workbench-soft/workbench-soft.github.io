@@ -9,6 +9,7 @@ on:
       - 'src/pages/paint/**'
       - 'src/lib/paint-*.ts'
       - 'scripts/paint-production-deployment.sh'
+      - 'scripts/paint-production-service-deployment.sh'
       - 'scripts/paint-release-*.mjs'
       - 'scripts/sync-paint-*.mjs'
       - 'astro*.config.mjs'
@@ -26,8 +27,11 @@ on:
       deployment_run_id:
         description: Successful Pages deployment run on main (defaults to the latest actual deployment)
         type: string
+      service_deployment_run_id:
+        description: Successful Paint service deployment run on main for an integrated acceptance run
+        type: string
       service_sha:
-        description: Expected published Paint service SHA for an integrated acceptance run
+        description: Expected Paint service SHA, or an optional cross-check when a service run is supplied
         type: string
 permissions:
   contents: read
@@ -42,6 +46,7 @@ jobs:
     timeout-minutes: 3
     outputs:
       sha: ${{ steps.published.outputs.sha }}
+      service_sha: ${{ steps.service.outputs.sha }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         if: github.event_name == 'workflow_dispatch'
@@ -54,6 +59,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           DEPLOYMENT_RUN_ID: ${{ inputs.deployment_run_id }}
         run: bash scripts/paint-production-deployment.sh
+      - name: Resolve the reviewed Paint service release
+        if: github.event_name == 'workflow_dispatch'
+        id: service
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SERVICE_DEPLOYMENT_RUN_ID: ${{ inputs.service_deployment_run_id }}
+          EXPECTED_SERVICE_SHA: ${{ inputs.service_sha }}
+        run: bash scripts/paint-production-service-deployment.sh
   smoke:
     needs: publication
     if: github.event_name == 'pull_request' || needs.publication.outputs.sha != ''
@@ -98,6 +111,6 @@ jobs:
           PAINT_BROWSER_ROOT: dist-paint
           PAINT_BROWSER_ENGINE: ${{ matrix.engine }}
           PAINT_EXPECTED_RELEASE: ${{ needs.publication.outputs.sha || github.sha }}
-          PAINT_EXPECTED_SERVICE_RELEASE: ${{ inputs.service_sha }}
+          PAINT_EXPECTED_SERVICE_RELEASE: ${{ needs.publication.outputs.service_sha }}
           PAINT_RELEASE_ENGINE: ${{ github.event_name == 'workflow_dispatch' && 'published-source/public/paint/editor-engine.js' || 'public/paint/editor-engine.js' }}
         run: node scripts/paint-browser-production.mjs
