@@ -28,7 +28,9 @@ describe('W17 CH04 Tunnels & Niches', () => {
     expect(ids).toHaveLength(12);
     // Published as -329 to -340; W18_LATE_MISSIONS append after them.
     expect(ids).toEqual(WALLED_MISSIONS.map((_, index) => -329 - index));
-    expect(AUTHORED.slice(-W18_LATE_MISSIONS.length)).toEqual(W18_LATE_MISSIONS);
+    const late = AUTHORED.indexOf(W18_LATE_MISSIONS[0]);
+    expect(AUTHORED.slice(late, late + W18_LATE_MISSIONS.length)).toEqual(W18_LATE_MISSIONS);
+    expect(late).toBe(AUTHORED.indexOf(WALLED_MISSIONS[11]) + 1);
     expect(WALLED_MISSIONS.every((mission) => mission.metadata.chapter === 11)).toBe(true);
   });
 

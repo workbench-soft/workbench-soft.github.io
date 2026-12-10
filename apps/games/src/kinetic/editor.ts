@@ -10,6 +10,7 @@ import { showSaveStatus } from './save-status-ui.ts';
 import { bindShortcuts } from './shortcuts.ts';
 import { bindSound } from './sound-control.ts';
 import { draw } from './render.ts';
+import { replayIsOpen } from './replay-presence.ts';
 import { updateAutosave } from './autosave-ui.ts';
 import { updateRecentProjects } from './recent-project-ui.ts';
 import { newRoomId, readLastRoom, roomFor } from './room-resume.ts';
@@ -37,8 +38,11 @@ export function start() {
     history.replaceState(null, '', url);
   } else if (url.href !== location.href) history.replaceState(null, '', url);
   const state = new EditorState(board, context, room);
+  // The replay studio covers the board and draw() skips it then, so room events
+  // such as presence heartbeats wait; closing the replay invalidates once more.
   state.requestFrame = () => {
-    if (state.frameRequest === null) state.frameRequest = requestAnimationFrame((now) => draw(state, now));
+    if (state.frameRequest === null && !replayIsOpen(state))
+      state.frameRequest = requestAnimationFrame((now) => draw(state, now));
   };
   showSaveStatus(state, 'loading');
   bindViewport(state);

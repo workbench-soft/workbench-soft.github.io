@@ -16,6 +16,7 @@ import { decodeSwitchEvents, type RunSwitchEvent } from './machine-run-switch-ev
 import type { RoomRecord } from './machine-room-record.ts';
 import { spaceOf } from './machine-space.ts';
 import { stepSpatial } from './spatial/spatial-world.ts';
+import { beginEventTick } from './machine-physics-events.ts';
 
 // A fresh model array owns fresh solver, contact, signal and objective state.
 // Planck connects and prepares its world lazily on the first fixed tick.
@@ -27,8 +28,11 @@ export function createRun(design: Blueprint): Body[] {
 export function advanceRun(live: Body[], design: Blueprint, level: number): boolean {
   bindLevelTerrain(live, getLevel(level));
   bindWorldConditions(live, getLevel(level));
-  if (spaceOf(design) === 'spatial') stepSpatial(live, design.links);
-  else step(live, design.links);
+  if (spaceOf(design) === 'spatial') {
+    // Goals that settle over ticks, such as a hole, count on the trace tick the planar step keeps too.
+    beginEventTick(live);
+    stepSpatial(live, design.links);
+  } else step(live, design.links);
   return reached(level, live, (id, kind) => contacted(live, id, kind));
 }
 

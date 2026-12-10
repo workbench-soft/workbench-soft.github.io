@@ -10,6 +10,7 @@ import { conceptFingerprint } from './machine-curated-fingerprint.ts';
 import { CURATED_CIRCUIT_MISSIONS } from './machine-curated-circuits.ts';
 import { CURATED_PHYSICAL_MISSIONS } from './machine-curated-physical.ts';
 import { WALLED_MISSIONS } from './walled/missions.ts';
+import { SPATIAL_MISSIONS } from './spatial-missions/missions.ts';
 import type { CampaignMission } from './machine-curated-types.ts';
 
 export const CURATED_SOURCES = [
@@ -23,6 +24,7 @@ export const CURATED_SOURCES = [
   ...CURATED_CIRCUIT_MISSIONS,
   ...CURATED_PHYSICAL_MISSIONS,
   ...WALLED_MISSIONS,
+  ...SPATIAL_MISSIONS,
 ];
 
 export async function publishedCampaign(): Promise<CampaignMission[]> {

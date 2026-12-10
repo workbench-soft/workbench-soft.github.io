@@ -1,10 +1,14 @@
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
 import { AUTHORED, authoredId } from './machine-authored.ts';
 import { applyEdit } from './machine-commands.ts';
 import { contacted } from './machine-contacts.ts';
 import { levelBlueprint, locked, reached } from './machine-levels.ts';
 import { advanceRun, createRun } from './machine-run-lifecycle.ts';
 import { referenceInputPlayer } from './machine-reference-inputs.ts';
+import { loadRapier } from './spatial/rapier-load.ts';
+
+// Chapter 12 missions run in the spatial world.
+beforeAll(() => loadRapier());
 
 describe('Authored engineering challenges', () => {
   for (const [i, puzzle] of AUTHORED.entries()) {
