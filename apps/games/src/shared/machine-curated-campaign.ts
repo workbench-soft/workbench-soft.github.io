@@ -12,6 +12,7 @@ export const CAMPAIGN_CHAPTERS = [
   { id: 8, title: 'Logic Factory', description: 'Combine signals into precise permissions.' },
   { id: 9, title: 'Hybrid Machines', description: 'Connect physical actions to electrical decisions.' },
   { id: 10, title: 'Master Inventor', description: 'Build and debug complete causal chains.' },
+  { id: 11, title: 'Tunnels & Niches', description: 'Route the ball through pipes, slots and gates.' },
 ] as const;
 
 export const CURATED_CAMPAIGN = data as CampaignMission[];

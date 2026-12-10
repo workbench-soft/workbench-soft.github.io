@@ -3,6 +3,7 @@ import { CHAIN_MISSIONS } from './machine-chain-missions.ts';
 import { COMBINED_DEVICE_MISSIONS } from './machine-combined-device-missions.ts';
 import { W04_FAMILY_MISSIONS } from './machine-authored-w04-training.ts';
 import { W18_MISSIONS } from './machine-authored-w18.ts';
+import { WALLED_MISSIONS } from './walled/missions.ts';
 
 /**
  * The newest authored missions, in their published order. Mission IDs come
@@ -14,4 +15,5 @@ export const TAIL_MISSIONS = [
   ...CHAIN_MISSIONS,
   ...COMBINED_DEVICE_MISSIONS,
   ...W18_MISSIONS,
+  ...WALLED_MISSIONS,
 ];

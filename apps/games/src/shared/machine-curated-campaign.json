@@ -2528,5 +2528,266 @@
     "title": "The fifth-beat engine",
     "fingerprint": "0a2e191c614c07471be379e9b0817fe6f0304437c7fb2c772dda71d3e23763d3",
     "par": 5
+  },
+  {
+    "difficulty": "Foundation",
+    "concepts": ["tunnel exit", "sink"],
+    "estimateMinutes": 3,
+    "perturbation": {
+      "position": 8,
+      "angle": 0.0873
+    },
+    "twist": "The pipe hides the first half of the fall.",
+    "alternatives": ["a longer drop onto a flatter ramp"],
+    "forbidden": ["a part inside the pipe"],
+    "chapter": 11,
+    "hints": [
+      "A falling ball keeps falling until a slope turns it sideways.",
+      "Put a ramp under the shaft, sloping down toward the sink."
+    ],
+    "id": -329,
+    "version": 1,
+    "title": "Bent pipe",
+    "fingerprint": "1f443b57c3d7a4b7057c5834ccdafc61856988c55744159d0a4ceb8cf4e7f826",
+    "par": 1
+  },
+  {
+    "difficulty": "Foundation",
+    "concepts": ["adjust only", "tunnel exit"],
+    "estimateMinutes": 3,
+    "perturbation": {
+      "position": 8,
+      "angle": 0.0873
+    },
+    "twist": "The player adds no parts, only turns one.",
+    "alternatives": ["any angle from about 15 to 25 degrees"],
+    "forbidden": ["turning past the marked range"],
+    "chapter": 11,
+    "hints": [
+      "Select the fixed ramp to see how far it may turn.",
+      "It now slopes away from the sink. Turn it the other way."
+    ],
+    "id": -338,
+    "version": 1,
+    "title": "Tilt only",
+    "fingerprint": "f3e0d7dd1fe9f1cab890ab1f40459c87171d90198598c258e441925255e94f11",
+    "par": 1
+  },
+  {
+    "difficulty": "Foundation",
+    "concepts": ["tunnel exit", "closed area"],
+    "estimateMinutes": 4,
+    "perturbation": {
+      "position": 8,
+      "angle": 0.0873
+    },
+    "twist": "The usual spot under the pipe is hatched.",
+    "alternatives": ["a ramp lower and further left"],
+    "forbidden": ["a part in the hatched strip"],
+    "chapter": 11,
+    "hints": [
+      "Hatched areas refuse parts, but the ball still flies through them.",
+      "Build below the hatched strip with a ramp that sends the ball left."
+    ],
+    "id": -330,
+    "version": 1,
+    "title": "Pipe from the right",
+    "fingerprint": "0b8291978cc4c92b221c817a09219b0a785a28d337eaf423b54742cf325c55e8",
+    "par": 1
+  },
+  {
+    "difficulty": "Apprentice",
+    "concepts": ["slot choice", "shaft"],
+    "estimateMinutes": 4,
+    "perturbation": {
+      "position": 8,
+      "angle": 0.0873
+    },
+    "twist": "One of the two slots leads to a dead end.",
+    "alternatives": ["a ramp dropped near the lower slot at any angle"],
+    "forbidden": ["a ramp outside the slots"],
+    "chapter": 11,
+    "hints": [
+      "A part dropped into a slot takes the slot position and angle.",
+      "The upper slot leads to a dead end. Look lower."
+    ],
+    "id": -332,
+    "version": 1,
+    "title": "Pick the slot",
+    "fingerprint": "fe9362bfb6e07eb47be8e48c7355992c8a7ba53a754f81b4893afb7170e3c88e",
+    "par": 1
+  },
+  {
+    "difficulty": "Apprentice",
+    "concepts": ["closed areas", "long fall"],
+    "estimateMinutes": 4,
+    "perturbation": {
+      "position": 8,
+      "angle": 0.0873
+    },
+    "twist": "Two hatched areas block the obvious spots.",
+    "alternatives": ["a slightly steeper ramp just above the floor"],
+    "forbidden": ["a part in a hatched area"],
+    "chapter": 11,
+    "hints": [
+      "A ramp can catch the ball lower down, after a longer fall.",
+      "Put the ramp below the large hatched area, between it and the floor."
+    ],
+    "id": -335,
+    "version": 1,
+    "title": "Hatched yard",
+    "fingerprint": "d3273fc883cf2cda6de1d9f9304bf78ed80e1c89eb87800c2a56c7d2bbe3e7f8",
+    "par": 1
+  },
+  {
+    "difficulty": "Apprentice",
+    "concepts": ["locked chain", "gap"],
+    "estimateMinutes": 4,
+    "perturbation": {
+      "position": 8,
+      "angle": 0.0873
+    },
+    "twist": "The fixed ramp starts the route but stops short.",
+    "alternatives": ["a slightly steeper ramp a little further right"],
+    "forbidden": ["moving the fixed ramp"],
+    "chapter": 11,
+    "hints": [
+      "Follow the ball from the fixed ramp and look where it falls.",
+      "Catch the ball under the end of the fixed ramp and pass it on toward the floor."
+    ],
+    "id": -337,
+    "version": 1,
+    "title": "Missing link",
+    "fingerprint": "0183a2f12780cafe039a778a83f262e2d22f64eaeb3f74cf53a0e42ac990a464",
+    "par": 1
+  },
+  {
+    "difficulty": "Apprentice",
+    "concepts": ["tunnel exit", "whole tray"],
+    "estimateMinutes": 5,
+    "perturbation": {
+      "position": 8,
+      "angle": 0.0873
+    },
+    "twist": "Both ramps must be on the board.",
+    "alternatives": ["two ramps in a zigzag"],
+    "forbidden": ["leaving a ramp in the tray"],
+    "chapter": 11,
+    "hints": [
+      "Every part in the tray must be on the board before Run.",
+      "Chain the ramps: the first catches the drop, the second carries the ball on toward the sink."
+    ],
+    "id": -331,
+    "version": 1,
+    "title": "Two-ramp descent",
+    "fingerprint": "4333cac12c769c0df66a7e8ceca1a0d79a61d4766e4b1332bf0ffbed894421e0",
+    "par": 2
+  },
+  {
+    "difficulty": "Engineer",
+    "concepts": ["tunnel niche", "jump"],
+    "estimateMinutes": 5,
+    "perturbation": {
+      "position": 8,
+      "angle": 0.0873
+    },
+    "twist": "The only build spot is inside the pipe floor.",
+    "alternatives": ["a ramp dropped anywhere near the niche, which seats it"],
+    "forbidden": ["a part outside the niche"],
+    "chapter": 11,
+    "hints": [
+      "A ramp tilted upward turns rolling speed into a jump.",
+      "Fill the floor niche near the pipe exit with the ramp."
+    ],
+    "id": -333,
+    "version": 1,
+    "title": "Kicker niche",
+    "fingerprint": "ff92eb6ce56d83ee8e30c40767a8cc0194086d38528b066aa36dd59c099284c7",
+    "par": 1
+  },
+  {
+    "difficulty": "Engineer",
+    "concepts": ["hazard", "tunnel exit"],
+    "estimateMinutes": 5,
+    "perturbation": {
+      "position": 8,
+      "angle": 0.0873
+    },
+    "twist": "A short landing touches the spikes and ends the run.",
+    "alternatives": ["a steeper ramp set a little higher"],
+    "forbidden": ["touching the spike strip"],
+    "chapter": 11,
+    "hints": [
+      "Striped zones end the attempt on touch, so the ball must pass over them.",
+      "A slightly lower and flatter ramp throws the ball past the spikes."
+    ],
+    "id": -339,
+    "version": 1,
+    "title": "Spike strip",
+    "fingerprint": "6aea011ae65ca8788225e2e2c5f609db6f204d9b976f25326bb11f35d4809d56",
+    "par": 1
+  },
+  {
+    "difficulty": "Engineer",
+    "concepts": ["ordered gates", "tunnel exit"],
+    "estimateMinutes": 5,
+    "perturbation": {
+      "position": 8,
+      "angle": 0.0873
+    },
+    "twist": "A low roll reaches the sink but misses gate 1.",
+    "alternatives": ["a steeper ramp a little higher"],
+    "forbidden": ["passing gate 2 first"],
+    "chapter": 11,
+    "hints": [
+      "A gate counts only when the ball centre passes through it.",
+      "Launch the ball off the ramp high enough to cross gate 1 before it lands."
+    ],
+    "id": -340,
+    "version": 1,
+    "title": "Gates in order",
+    "fingerprint": "b3926dd9156b48aa44ee50620943fb0471b6b55eb4c442ee93c72c6bc5599a12",
+    "par": 1
+  },
+  {
+    "difficulty": "Engineer",
+    "concepts": ["matched slots", "whole tray"],
+    "estimateMinutes": 6,
+    "perturbation": {
+      "position": 8,
+      "angle": 0.0873
+    },
+    "twist": "Each slot takes only one kind of part.",
+    "alternatives": ["the platform placed before the ramp"],
+    "forbidden": ["a part outside the slots"],
+    "chapter": 11,
+    "hints": [
+      "The label above each slot names the part it takes.",
+      "The ramp turns the ball out of the shaft. The platform bridges the pit."
+    ],
+    "id": -334,
+    "version": 1,
+    "title": "Matched slots",
+    "fingerprint": "889aff48d86100e244f62409ef5f5842675990d367895138cac76b0688a2bd35",
+    "par": 2
+  },
+  {
+    "difficulty": "Engineer",
+    "concepts": ["backstop", "whole tray"],
+    "estimateMinutes": 6,
+    "perturbation": {
+      "position": 8,
+      "angle": 0.0873
+    },
+    "twist": "The sink has no wall, so the player builds one.",
+    "alternatives": ["a platform leaning a little more toward the sink"],
+    "forbidden": ["leaving the platform in the tray"],
+    "chapter": 11,
+    "hints": ["A part standing on end makes a wall.", "Stand the platform almost upright just right of the sink."],
+    "id": -336,
+    "version": 1,
+    "title": "Bring a backstop",
+    "fingerprint": "e881689f694917e1df219a3cd62b93183e594d4fee56c065a25596a8746f6f81",
+    "par": 2
   }
 ]

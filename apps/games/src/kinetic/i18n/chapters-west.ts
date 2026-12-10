@@ -1,6 +1,7 @@
-// Chapter names and one-line descriptions, in chapter order 1 to 10.
+// Chapter names and one-line descriptions, in chapter order 1 to 11.
 export type ChapterLine = readonly [title: string, description: string];
 export type ChapterLines = readonly [
+  ChapterLine,
   ChapterLine,
   ChapterLine,
   ChapterLine,
@@ -25,6 +26,7 @@ export const westChapterCopy = {
     ['Logic Factory', 'Combine signals into precise permissions.'],
     ['Hybrid Machines', 'Connect physical actions to electrical decisions.'],
     ['Master Inventor', 'Build and debug complete causal chains.'],
+    ['Tunnels & Niches', 'Route the ball through pipes, slots and gates.'],
   ],
   ru: [
     ['Школа гравитации', 'Направляйте падающие предметы при ограниченных деталях.'],
@@ -37,6 +39,7 @@ export const westChapterCopy = {
     ['Фабрика логики', 'Собирайте из сигналов точные условия запуска.'],
     ['Гибридные машины', 'Связывайте физические действия с электрическими решениями.'],
     ['Мастер-изобретатель', 'Стройте и отлаживайте полные причинные цепочки.'],
+    ['Туннели и ниши', 'Проведите шар через трубы, прорези и ворота.'],
   ],
   de: [
     ['Schwerkraftschule', 'Lenke fallende Objekte mit wenigen Teilen.'],
@@ -49,6 +52,7 @@ export const westChapterCopy = {
     ['Logikfabrik', 'Verknüpfe Signale zu genauen Freigaben.'],
     ['Hybridmaschinen', 'Verbinde mechanische Aktionen mit elektrischen Entscheidungen.'],
     ['Meistererfinder', 'Baue und prüfe vollständige Ursache-Wirkungs-Ketten.'],
+    ['Tunnel & Nischen', 'Führe die Kugel durch Rohre, Schlitze und Tore.'],
   ],
   fr: [
     ['École de la gravité', 'Guide des objets qui tombent avec peu de pièces.'],
@@ -61,6 +65,7 @@ export const westChapterCopy = {
     ['Usine logique', 'Combine des signaux en autorisations précises.'],
     ['Machines hybrides', 'Relie des actions physiques à des décisions électriques.'],
     ['Maître inventeur', 'Construis et débogue des chaînes de causes complètes.'],
+    ['Tunnels et niches', 'Guide la bille à travers tuyaux, fentes et portes.'],
   ],
   es: [
     ['Escuela de gravedad', 'Guía objetos que caen con piezas limitadas.'],
@@ -73,6 +78,7 @@ export const westChapterCopy = {
     ['Fábrica lógica', 'Combina señales en permisos precisos.'],
     ['Máquinas híbridas', 'Une acciones físicas con decisiones eléctricas.'],
     ['Maestro inventor', 'Construye y depura cadenas causales completas.'],
+    ['Túneles y nichos', 'Lleva la bola por tubos, ranuras y puertas.'],
   ],
   nb: [
     ['Tyngdekraftskolen', 'Styr fallende ting med få deler.'],
@@ -85,5 +91,6 @@ export const westChapterCopy = {
     ['Logikkfabrikken', 'Sett sammen signaler til presise tillatelser.'],
     ['Hybridmaskiner', 'Koble fysiske handlinger til elektriske valg.'],
     ['Mesteroppfinner', 'Bygg og feilsøk hele årsakskjeder.'],
+    ['Tunneler og nisjer', 'Før kula gjennom rør, spor og porter.'],
   ],
 } satisfies Record<string, ChapterLines>;
