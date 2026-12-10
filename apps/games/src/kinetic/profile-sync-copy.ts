@@ -1,5 +1,5 @@
-import { pickCopy } from './copy-locale.ts';
-import { profileSyncEurope, type ProfileSyncCopy } from './profile-sync-copy-a.ts';
+import { defineCopy, fill } from './i18n/define.ts';
+import { profileSyncEurope, type ProfileSyncCopy } from './i18n/text/profile-sync.ts';
 
 const asiaNordic: Record<'zh' | 'ja' | 'ko' | 'nb', ProfileSyncCopy> = {
   zh: {
@@ -40,7 +40,10 @@ const asiaNordic: Record<'zh' | 'ja' | 'ko' | 'nb', ProfileSyncCopy> = {
   },
 };
 
+const { en, ...europe } = profileSyncEurope;
+const resolveProfileSync = defineCopy('profile.sync', en, { ...europe, ...asiaNordic });
+
 export function profileSyncCopy(locale?: string) {
-  const copy = pickCopy({ ...profileSyncEurope, ...asiaNordic }, locale);
-  return { ...copy, syncedCount: (count: number) => copy.synced.replace('{count}', String(count)) };
+  const copy = resolveProfileSync(locale);
+  return { ...copy, syncedCount: (count: number) => fill(copy.synced, { count }) };
 }
