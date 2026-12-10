@@ -7,6 +7,7 @@ import { validGoalTolerance } from './machine-goal-tolerances.ts';
 import { validRouteIds } from './machine-route-identity.ts';
 import { isGoalEvidence } from './machine-goal-evidence.ts';
 import { missionInputEvents } from './machine-input-validation.ts';
+import { terrainIssue } from './machine-terrain-validation.ts';
 
 const bounded = (n: unknown) => typeof n === 'number' && Number.isInteger(n) && n >= 0 && n <= LIMIT;
 const coordinate = (n: unknown) => typeof n === 'number' && Number.isFinite(n) && Math.abs(n) <= WORLD;
@@ -15,7 +16,7 @@ function goalIssue(goal: Goal, ids: Set<string>, known: Set<string>, roles: Set<
   if (!validGoalTolerance(goal)) return 'invalid goal tolerance';
   if (!ids.has(goal.id)) return 'unknown goal part ' + goal.id;
   if (!coordinate(goal.x) || !coordinate(goal.y)) return 'invalid goal coordinates';
-  if (!['deliver', 'topple', 'spin', 'stop'].includes(goal.kind)) return 'invalid goal kind';
+  if (!['deliver', 'topple', 'spin', 'stop', 'hole'].includes(goal.kind)) return 'invalid goal kind';
   if (goal.kind === 'spin' && (!Number.isFinite(goal.spin) || goal.spin === 0)) return 'invalid spin threshold';
   if (goal.maxSpeed !== undefined && (!Number.isFinite(goal.maxSpeed) || goal.maxSpeed < 0)) return 'invalid speed';
   if (goal.motion !== undefined && goal.motion !== 'up') return 'invalid motion';
@@ -77,6 +78,9 @@ export function missionIssue(puzzle: Authored): string | undefined {
   if (!validEvidenceRoles(level)) return 'invalid evidence roles';
   if (!resolveEvidenceRoles(level, [...level.parts, ...solution])) return 'missing or ambiguous reference role';
   const roles = new Set((level.evidenceRoles ?? []).map((role) => role.id));
+  const terrain = terrainIssue(level);
+  if (terrain) return terrain;
+  for (const zone of level.zones ?? []) roles.add(zone.id);
   for (const goal of level.goals) {
     const issue = goalIssue(goal, ids, known, roles);
     if (issue) return issue;
