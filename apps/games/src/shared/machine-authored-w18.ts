@@ -4,10 +4,8 @@ import { RUNNER_MISSIONS } from './machine-runner-missions.ts';
 import { FIRE_MISSIONS } from './machine-fire-missions.ts';
 import { APPLIANCE_MISSIONS } from './machine-appliance-missions.ts';
 
-/** W18 genre-parity missions (#1637). Each family appends its lessons at the end. */
-export const W18_MISSIONS: Authored[] = [
-  ...WORLD_CONDITION_MISSIONS,
-  ...RUNNER_MISSIONS,
-  ...FIRE_MISSIONS,
-  ...APPLIANCE_MISSIONS,
-];
+/** W18 genre-parity missions (#1637) published before the walled chapter. */
+export const W18_MISSIONS: Authored[] = [...WORLD_CONDITION_MISSIONS, ...RUNNER_MISSIONS, ...FIRE_MISSIONS];
+
+/** W18 families published after the walled chapter. New families append here. */
+export const W18_LATE_MISSIONS: Authored[] = [...APPLIANCE_MISSIONS];

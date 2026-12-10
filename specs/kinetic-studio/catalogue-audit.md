@@ -287,5 +287,5 @@ G07 runners and the G01 fire parts: `wallSocket`, `powerStrip`,
 `deskLamp`, `toaster`, `vacuumCleaner`, `kitchenMixer` and
 `electricMotor`. They sit in the families `mains-power` (electrical),
 `appliance` and `electric-drive` (combined devices). Authored missions
-−329 to −331 use them as starting or solution parts. Names, library text
+−341 to −343 use them as starting or solution parts. Names, library text
 and lessons ship in 9 languages.
