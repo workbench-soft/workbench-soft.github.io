@@ -6,10 +6,6 @@ type Key =
   | 'question'
   | 'learn'
   | 'learnTip'
-  | 'campaign'
-  | 'campaignTip'
-  | 'blank'
-  | 'blankTip'
   | 'examples'
   | 'gravity'
   | 'gravityTip'
@@ -24,10 +20,6 @@ const en: StarterCopy = {
   question: 'Build a machine from parts. Run it to see what happens. In Campaign, solve a goal.',
   learn: 'Show me how',
   learnTip: 'Best first step. Place a ball, build a ramp and press Run.',
-  campaign: 'Play the campaign',
-  campaignTip: 'Solve small challenges, then invent more complex machines.',
-  blank: 'Build freely',
-  blankTip: 'Open an empty workshop. No score, no time limit.',
   examples: 'Explore working machines',
   gravity: 'A rolling ball',
   gravityTip: 'Ball + ramp + landing cushion. Watch gravity.',

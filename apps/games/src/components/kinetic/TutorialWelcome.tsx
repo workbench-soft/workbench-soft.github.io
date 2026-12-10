@@ -35,7 +35,7 @@ export function TutorialWelcome({ session, copy, request, onStart, onResume, onW
     <dialog
       ref={dialog}
       class="tutorial-dialog"
-      aria-labelledby="starter-heading"
+      aria-labelledby="landing-title"
       lang={session.language === 'ru' ? 'ru' : navigator.language}
       onClose={closed}
     >
@@ -58,8 +58,6 @@ export function TutorialWelcome({ session, copy, request, onStart, onResume, onW
         language={session.language === 'ru' ? 'ru' : navigator.language}
         busy={busy || !session.canLeave}
         onLearn={() => void start()}
-        onCampaign={campaign}
-        onBlank={() => void start((current) => onWorkshop('blank', current))}
         onExample={(example) => void start((current) => onWorkshop(example, current))}
       />
       <details class="starter-guide-options" lang={session.language}>

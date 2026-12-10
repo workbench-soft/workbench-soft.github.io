@@ -1,7 +1,8 @@
 ## Kinetic landing, campaign map and results
 
 - **Landing:** The start dialog opens with what Kinetic is, a runnable ball-and-dominoes preview, and four ways in: Continue, Campaign, Sandbox and Play together.
-- **Continue:** Reopens the last other workshop or local draft from this device, or returns to the current build.
+- **Continue:** Reopens the newest work from this device: the saved local draft, else the last other online workshop, else the current build.
+- **One chooser:** Below the landing, the start dialog offers only Show me how and three working examples, so each way in appears once.
 - **Campaign map:** Ten illustrated chapters show solved missions, stars, difficulty range and minutes. The first unfinished chapter is marked Recommended, and every chapter stays open.
 - **Stars:** Solve a mission (1), use at most two hints (2), and use no more parts than its par (3). Stars stay on this device.
 - **Skip for now:** Moves to the next mission and marks the skipped one; a later win clears the mark.
