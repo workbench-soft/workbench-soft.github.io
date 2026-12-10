@@ -278,4 +278,4 @@ G07 adds 7 kinds in `RUNNER_PARTS`, listed in `DEVICE_PARTS` after the
 W03 catapults and chains: `runnerWheel`, `bumpRunner`, `drumTreadmill`,
 `windmill`, `handCrank`, `beltGenerator` and `beltFan`. They sit in the
 rotation families `belt-runner`, `belt-generator` and `wind-rotor`.
-Authored missions −318 to −322 use them as starting or solution parts. Names, library text and lessons ship in 9 languages.
+Authored missions −321 to −325 use them as starting or solution parts. Names, library text and lessons ship in 9 languages.

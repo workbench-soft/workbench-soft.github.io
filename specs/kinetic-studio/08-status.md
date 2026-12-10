@@ -2152,7 +2152,10 @@ touch Run control completed both puzzles, and both restored victory
 after reload.
 
 The shared browser workflow stopped on a pre-existing pan-label
-assertion. The dedicated quota-guarded production-room test remains open.
+assertion. W03 now has a separate catalogue job in that workflow. It
+runs the one-way shelf and all eight newer W03 lessons against its own
+local Worker, so failures in the other browser jobs cannot block its
+execution. The quota-guarded production-room test remains open.
 The [physical-device guide](../../apps/games/docs/kinetic-w03-device-acceptance.md)
 has the reference layouts and the remaining manual checks.
 
@@ -2289,11 +2292,17 @@ the Durable Object write quota.
 
 ## 2026-12-10 — W16 / S3D04, S3D05, S3D07: редактор в пространстве (сессия kin-w16-editor)
 
-- **Часть 1, IN PROGRESS** [PR #1632](https://github.com/workbench-soft/workbench-soft.github.io/pull/1632):
+- **Часть 1, DONE** [PR #1632](https://github.com/workbench-soft/workbench-soft.github.io/pull/1632):
   модули `apps/games/src/kinetic/spatial/` с тестами: виды и камера, луч на
   поверхность и сетку высоты, привязка по трём осям, кватернион с шагом 15°,
   клавиши, два пальца, пересечения с причиной, тень, линия до пола, разрез,
-  оси, инспектор и тексты на 9 языках. К редактору пока не подключены.
-- **Ждёт** подключения к редактору (часть 2, S3D01 уже в main); S3D02 и
-  S3D03 для объёмной физики, форм каталога и миссий S3D07.
+  оси, инспектор и тексты на 9 языках.
+- **Часть 2, IN PROGRESS** [PR #1651](https://github.com/workbench-soft/workbench-soft.github.io/pull/1651):
+  объёмный дизайн грузит ленивый редактор. Призрак по лучу, отказ с
+  причиной, перетаскивание по осям вида, ручка высоты, кольца с шагом 15°,
+  клавиши, два пальца, четыре вида, разрез, тень, линия до пола, оси XYZ,
+  поля x, y, z, yaw, pitch, roll.
+- **Ждёт** S3D02 и S3D03 для объёмной физики, форм каталога, миссий S3D07 и
+  браузерного теста «рампа и шар в глубине попадают в лунку». Групповой
+  сдвиг по глубине и буфер обмена с `z` и `q` впереди.
 - **Ручные проверки** телефон, NVDA, VoiceOver, TalkBack: не проводились.

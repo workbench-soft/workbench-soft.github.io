@@ -38,4 +38,8 @@ export type Level = {
   springs?: number;
   welds?: number;
   hoses?: number;
+  /** Gravity in g, 0 to 2. Absent means 1 (G12). */
+  gravity?: number;
+  /** Air density relative to the default, 0 to 2. Absent means 1 (G12). */
+  airDensity?: number;
 } & LevelTerrain;

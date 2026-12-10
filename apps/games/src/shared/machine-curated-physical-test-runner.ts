@@ -6,6 +6,7 @@ import { contacted } from './machine-contacts.ts';
 import { completedGoals, evaluateLevelGoals } from './machine-objectives.ts';
 import { physicsEpisodeTrace } from './machine-physics-events.ts';
 import { bindLevelTerrain } from './machine-terrain-physics.ts';
+import { bindWorldConditions } from './machine-world-conditions.ts';
 
 export function runPhysical(
   puzzle: CuratedMission,
@@ -30,6 +31,7 @@ export function runPhysical(
   const links = design.links.filter((link) => link !== undefined);
   const live = bodies({ parts: design.parts, links });
   bindLevelTerrain(live, puzzle.level);
+  bindWorldConditions(live, puzzle.level);
   let tick = 0;
   let won = false;
   while (!won && tick < maxTicks) {

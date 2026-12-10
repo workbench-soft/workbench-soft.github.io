@@ -204,3 +204,19 @@ available. Keep the check bounded by the existing sample count.
   clipping already caused by manual settings or promise all-pixel/advanced
   protection. Verify a rare highlight at locked contrast +50, safe smaller
   gain, zero-gain rationale, and excluded/transparent highlight behavior.
+
+- Verify the reduced and zero positive-exposure proposals in the compiled
+  browser editor with locked contrast +50 and grayscale highlight values
+  220 and 224, respectively. Both the actual Worker and unavailable-worker
+  CPU path must retain the lock and exact editable contrast, render channels
+  252 and 249, show the headroom reason with an exposure reason only for
+  a nonzero gain, and agree on applied, history and saved recipe results.
+
+- Preview readiness MUST cover the currently requested canvas paint, not
+  merely worker completion. Keep the animation-frame paint and declare
+  `aria-busy=false` for a successful view only once its current source,
+  Before/After buffers and split have actually been drawn. A current paint
+  failure must surface an error. A zero-exposure Auto result can still
+  change shadows; the browser regression must check the ready shadow
+  sample and exact full-frame Apply parity even when the highlight matches
+  the previous preview.

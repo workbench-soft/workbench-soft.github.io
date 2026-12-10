@@ -1,11 +1,11 @@
 import type { EditorState } from './state.ts';
-import { PARTS } from '../shared/machine.ts';
 import { unproject } from './camera.ts';
 import { cancelPointers } from './pointer-edit.ts';
 import { fitCamera, sceneBounds, resizeCamera, manualZoomScale } from './viewport-fit.ts';
 import { workbenchBounds } from './workbench-bounds.ts';
 import { bindViewStorage, restoreView } from './view-storage.ts';
 import { updatePlacement } from './placement-ui.ts';
+import { shapedSpec } from '../shared/machine-part-shape.ts';
 
 export function fit(s: EditorState, selection = false) {
   const bounds = workbenchBounds(s, selection);
@@ -42,7 +42,7 @@ export function world(s: EditorState, e: { clientX: number; clientY: number }) {
 }
 export function hit(s: EditorState, x: number, y: number) {
   return [...s.current.values()].toReversed().find((p) => {
-    const d = PARTS[p.kind];
+    const d = shapedSpec(p);
     const dx = x - p.x;
     const dy = y - p.y;
     const c = Math.cos(p.a);

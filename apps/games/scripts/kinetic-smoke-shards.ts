@@ -20,7 +20,7 @@ import { collaborationShard } from './kinetic-smoke-collaboration.ts';
 type Shard = (browser: Browser, origin: string) => Promise<void>;
 
 // CI runs each shard as its own job against its own local Worker. Collaboration
-// keeps the checks that share one room; the other two open disposable rooms.
+// keeps the checks that share one room; the other shards open disposable rooms.
 export const smokeShards: Record<string, Shard> = {
   collaboration: collaborationShard,
   async editor(browser, origin) {
@@ -36,14 +36,18 @@ export const smokeShards: Record<string, Shard> = {
     });
   },
   async authoring(browser, origin) {
-    await withSmokePages(browser, origin, async (a, b) => {
+    await withSmokePages(browser, origin, async (a) => {
       await historySmoke(a);
       await fragmentSmoke(a);
       await libraryDiscoverySmoke(a);
       await arrangeSmoke(a);
+    });
+    await savedGroupsSmoke(browser, origin);
+  },
+  async catalogue(browser, origin) {
+    await withSmokePages(browser, origin, async (a, b) => {
       await mechanicalCatalogueSmoke(a);
       await cableCatalogueSmoke(a, b);
     });
-    await savedGroupsSmoke(browser, origin);
   },
 };

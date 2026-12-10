@@ -11,6 +11,7 @@ import { admitDurableEdit } from './outbox-edit-guard.ts';
 import { settleGroupCopies } from './group-action-result.ts';
 import { inspector } from './inspector.ts';
 import { sendReplacement } from './run-outbox-ui.ts';
+import { placementText } from './terrain-reason.ts';
 
 const controllers = new WeakMap<EditorState, DurableEditController>();
 const failures = new WeakSet<EditorState>();
@@ -64,6 +65,7 @@ export function disconnectOutbox(s: EditorState) {
 export function receiveEditResult(s: EditorState, value: unknown) {
   const result = parseEditResult(value);
   if (result) controllers.get(s)?.accept(result);
+  if (result?.t === 'edit-reject' && result.code) notice(placementText(result.code, s.level));
 }
 
 // undefined means legacy transport may handle the message. Never downgrade an authenticated edit.
