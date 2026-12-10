@@ -87,6 +87,8 @@ export function readPolicy(value: unknown): RoomPolicy {
 
 /** Keeps a command's round identifier through parsers that copy only known fields. */
 export function keepRound<T extends object>(source: object, parsed: T | undefined): T | undefined {
-  const roundId = (source as { roundId?: unknown }).roundId;
-  return parsed && roundId !== undefined ? { ...parsed, roundId } : parsed;
+  // turnId is the N07 turn guard read by worker/machine-mode-gate.ts.
+  const { roundId, turnId } = source as { roundId?: unknown; turnId?: unknown };
+  if (!parsed) return parsed;
+  return { ...parsed, ...(roundId === undefined ? {} : { roundId }), ...(turnId === undefined ? {} : { turnId }) };
 }
