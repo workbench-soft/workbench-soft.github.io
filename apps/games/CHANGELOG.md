@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Kinetic Studio gives 3D wood, metal, rubber, glass and foam parts distinct finishes; wooden crates show panel seams and diagonal bracing.
+
+- Kinetic Studio adds a Language picker in the Inspector with all 9 Games languages.
+
 - Kinetic Studio adds six electrical, air and magnet missions so each W04 mechanism family has a lesson and a combined challenge.
 - Kinetic Studio adds chain beads: link them into an articulated chain that swings, drapes and strikes, bead by bead.
 - Kinetic Studio adds two spring catapults that hold level until a release signal, then throw cargo back over the pivot.
@@ -9,6 +13,7 @@
 - Kinetic Studio rooms log anonymous lifecycle events: joins, rejects, runs, timeouts and failed saves, with no room ids or designs.
 - Kinetic Studio sets the page language and checks that each text catalogue ships in all 9 Games languages.
 - Kinetic Studio adds two slack pulley blocks whose loose rope lets a weight drop before it lifts, and never pushes.
+- Kinetic Studio private workshops get room rules: the owner picks who may run, reset and change the mission.
 - **Kinetic room rounds:** each shared room now saves its mode, round, mission version, starting design, attempts and first win, so a restarted room keeps them. Existing rooms continue as free cooperation.
 
 - The iPhone and iPad app gets its own icon, launch screen, AdMob banner and a Restore purchase button, ready for the App Store.

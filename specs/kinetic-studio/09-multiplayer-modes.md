@@ -111,3 +111,45 @@ memory и bandwidth; не запускать 12 тяжёлых симуляци�
 rematch проверяются сервером. Проверить 2/4/12 участников и нагрузку.
 Результаты, политика равенства, доступность и share проверены на web
 и mobile; публичный глобальный leaderboard не обязателен для P1.
+
+## Changes
+
+### 2026-12-10 N06, N07, N08 and PRG-S09 implementation (#387, #407)
+
+- **Why** the owner lifted the deferral of N06–N08; W09 and PRG-S09 need
+  every mode, with recovery, before W09 can close.
+- **Extension point** `worker/machine-room-dispatch.ts` runs before the N01–N05
+  command pipeline. It handles mode commands, authorizes shared-room commands
+  for the active mode and routes competitor edits to their own world. Free
+  cooperation passes through unchanged, so N05 work stays independent.
+- **State** one record under `kinetic-mode-v1`: mode, roundId, phase, level,
+  seed, host, players, roles, turn, competition, results. A missing or
+  unreadable record recovers as free cooperation. Each mode change writes one
+  key; each competitor world writes one key per accepted edit, inside
+  `specs/kinetic-room-quota.md`.
+- **Rules** pure modules in `src/shared/machine-mode-*.ts`:
+  - **N06** `machine-mode-registry.ts` maps each part kind and link type to
+    mechanic or electrician from catalogue signal data. A command is dry-run
+    on a copy of the design and needs every specialty its difference touches.
+    Run, pause, reset and switches need operator. Solo and two-player teams
+    combine specialties; an uncovered specialty can be claimed; the host sets
+    roles; players request a role.
+  - **N07** a fixed order; a committed design difference ends the turn
+    (detected by design fingerprint, so recovery after a crash between the
+    edit and the turn record still advances once). Pass, optional turn
+    limit and a 30 s absence grace end it without changing the project.
+    Commands carry `turnId`; a stale one is rejected.
+  - **N08** each competitor edits a server-held world copied from the room
+    design at round start; the shared design stays locked. An attempt is
+    evaluated on the server in bounded chunks, one world at a time, with a
+    fresh deterministic simulation. Ranking: valid victory, fewer parts,
+    fewer ticks; ties share a place. Rival blueprints stay hidden until the
+    round ends or the owner shares.
+- **Client** a mode panel beside room access: selection for the host, lobby
+  with names, roles, ready, invite and leave, a per-mode status line and the
+  results table. All strings ship in the 9 languages; server notices travel
+  as codes and are translated on the client.
+- **Recovery (PRG-S09)** mode, roles, turn, timers (absolute server
+  deadlines), competitor worlds, pending evaluations and results reload from
+  storage after a reconnect or room restart; pending evaluations restart
+  from tick 0 and give the same result.

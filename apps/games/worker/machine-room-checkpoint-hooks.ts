@@ -5,6 +5,7 @@ import type { RunHooks } from './machine-run-hooks.ts';
 import type { MachineInspection } from './machine-inspection-session.ts';
 import { hasActivePlayers } from './machine-player-presence.ts';
 import { CHECKPOINT_RECOVERED, recoverPausedCheckpoint } from './machine-checkpoint-recovery.ts';
+import { roomCheckpointBudget } from './machine-checkpoint-budget.ts';
 
 export function checkpointHooks(
   session: MachineRoomSession,
@@ -17,6 +18,7 @@ export function checkpointHooks(
   let pending = false;
   function save(periodic: boolean) {
     if (periodic && pending) return false;
+    if (periodic && !roomCheckpointBudget(session).take(Date.now())) return false;
     if (periodic) pending = true;
     const runId = session.sim.clock.runId;
     void queue.run(async () => {

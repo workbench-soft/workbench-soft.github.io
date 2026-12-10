@@ -83,10 +83,11 @@ jobs:
           mkdir -p "$KINETIC_SCREENSHOT_DIR"
           mise x -- node scripts/kinetic-production-w07-smoke.ts
       - name: Preserve W07 browser evidence
-        if: always()
+        if: failure()
+        continue-on-error: true
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: kinetic-w07-production
           path: /tmp/kinetic-w07-production
           if-no-files-found: ignore
-          retention-days: 14
+          retention-days: 3

@@ -40,11 +40,11 @@ const image = new URL(asset('/kinetic-share.png'), Astro.site).href;
     <footer><span>WORKBENCH GAMES · KINETIC STUDIO</span><span>SHARED PHYSICS / 60 HZ</span></footer>
     <script>
       import { start } from '../kinetic/editor.ts';
-      import { applyDocumentLang } from '../kinetic/i18n/lang.ts';
+      import { bindLanguageSetting } from '../kinetic/language-control.ts';
       import { mountFeedback } from '../kinetic/feedback-ui.ts';
       import { mountPanels } from '../kinetic/panel-ui.ts';
-      applyDocumentLang();
       mountPanels();
+      bindLanguageSetting();
       mountFeedback();
       start();
     </script>

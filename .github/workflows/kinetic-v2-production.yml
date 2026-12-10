@@ -79,10 +79,11 @@ jobs:
           KINETIC_V2_SCREENSHOT: /tmp/kinetic-v2-production.png
         run: mise x -- node scripts/kinetic-production-v2-smoke.ts
       - name: Preserve production V2 browser view
-        if: always()
+        if: failure()
+        continue-on-error: true
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: kinetic-v2-production
           path: /tmp/kinetic-v2-production.png
           if-no-files-found: ignore
-          retention-days: 14
+          retention-days: 3

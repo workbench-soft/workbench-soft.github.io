@@ -72,10 +72,11 @@ jobs:
           curl --fail --retry 30 --retry-connrefused --retry-delay 1 http://127.0.0.1:8787/games/kinetic/ > /dev/null
           mise x -- node scripts/kinetic-inspector-acceptance.ts
       - name: Preserve inspector screenshots
-        if: always()
+        if: failure()
+        continue-on-error: true
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: kinetic-inspector-acceptance
           path: ${{ runner.temp }}/kinetic-inspector
           if-no-files-found: ignore
-          retention-days: 14
+          retention-days: 3

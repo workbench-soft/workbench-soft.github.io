@@ -2,6 +2,7 @@ import type { Participant } from './machine-member-capability.ts';
 import type { InspectionAttachment } from './machine-inspection-attachment.ts';
 import type { FrameWindow } from './machine-frame-window.ts';
 import type { PublishedRoomCursor } from './machine-peer-publication.ts';
+import type { InvalidBucket } from './machine-peer-junk.ts';
 
 export type Peer = {
   id: string;
@@ -15,6 +16,7 @@ export type Peer = {
   revoked?: boolean;
   frameWindow?: FrameWindow;
   publishedRun?: PublishedRoomCursor;
+  invalid?: InvalidBucket;
 };
 
 const closedPeers = new WeakSet<WebSocket>();

@@ -11,6 +11,7 @@ import { updateFeedback } from './feedback-ui.ts';
 import { openContainingDetails } from './inspector-reveal.ts';
 import { revealPanel } from './panel-ui.ts';
 import { localRoom } from './local-route.ts';
+import { roomPolicy, sendPolicy } from './room-policy-state.ts';
 
 const rendered = new WeakMap<EditorState, string>();
 
@@ -41,7 +42,8 @@ export function updateRoomAccess(s: EditorState) {
   const role = s.connected ? s.member?.role : undefined;
   const isPrivate = privateRoom(s.room);
   const local = localRoom(s.room);
-  const key = JSON.stringify([secure, role, s.room]);
+  const policy = roomPolicy(s);
+  const key = JSON.stringify([secure, role, s.room, policy]);
   if (rendered.get(s) === key) return;
   render(
     h(RoomAccess, {
@@ -54,6 +56,8 @@ export function updateRoomAccess(s: EditorState) {
         location.assign(roomLink(new URL(location.href), room));
       },
       onPublic: () => location.assign(roomLink(new URL(location.href), newRoomId())),
+      policy,
+      onPolicy: (patch) => sendPolicy(s, patch),
     }),
     el('room-access-panel'),
   );

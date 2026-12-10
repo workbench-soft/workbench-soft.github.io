@@ -176,6 +176,9 @@ jobs:
           fi
       - if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          # The deploy job below takes it in the same run, then deletes it.
+          retention-days: 1
 
   deploy:
     needs: [build, checks]
@@ -191,6 +194,8 @@ jobs:
       contents: read
       pages: write
       id-token: write
+      # Deletes the github-pages artifact once the deploy is done.
+      actions: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -204,3 +209,13 @@ jobs:
       - id: deployment
         if: steps.head.outputs.latest == 'true'
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+      # Each artifact is about 110 MB and counts against the org storage quota until it expires.
+      # A failed deploy keeps it, so a rerun of this job can publish it.
+      - name: Delete the published github-pages artifact
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for id in $(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" --jq ".artifacts[] | select(.name == \"github-pages\") | .id"); do
+            gh api -X DELETE "repos/$GITHUB_REPOSITORY/actions/artifacts/$id"
+          done

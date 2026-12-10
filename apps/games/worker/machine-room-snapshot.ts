@@ -17,6 +17,7 @@ export function sendRoomSnapshot(session: MachineRoomSession, peers: SnapshotPee
   const state = {
     ...roomState(session.record, session.sim, sockets.length, session.campaign.count, session.rounds.current),
     ...runControlCapabilities(session),
+    policy: session.policy.view(),
   };
   const summaries = new Map<string | undefined, ReturnType<typeof session.history.view>>();
   for (const ws of target ? [target] : sockets) {

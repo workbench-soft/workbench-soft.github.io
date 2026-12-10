@@ -71,13 +71,14 @@ jobs:
           fi
           mise x -- xvfb-run -a --server-args='-screen 0 1920x1200x24' sh scripts/kinetic-a11y-x11.sh
       - name: Preserve native accessibility evidence
-        if: always()
+        if: failure()
+        continue-on-error: true
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: kinetic-editor-accessibility
           path: ${{ runner.temp }}/kinetic-accessibility
           if-no-files-found: ignore
-          retention-days: 14
+          retention-days: 3
 
   rendered-audits:
     if: (github.event_name != 'pull_request' || vars.CHECKS_ON_BRANCHES == 'true')

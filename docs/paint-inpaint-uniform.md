@@ -53,3 +53,17 @@ The actual offline local worker now has three fixed reference cases: a 1024×102
 ## Refine the mask without closing the floating review
 
 The floating review previously held its active request until Apply or Cancel, so the normal mask input gate rejected even a deliberate move or subtract gesture. Primary-pointer mask input inside the stage now discards an existing staged review before routing the normal gesture, preserving the panel, method and edge blending. Move input outside the mask, pan, unrelated tools, active generation and a committing shared result retain their existing gates. Clearing a floating mask also discards its staged preview. The original request is aborted, its own cancellation lease is released and the polite status explains that repair must be run again; full target and pixel equality checks remain intact. The existing browser journey now requires keyboard generation, move, regeneration, subtract and clear without artwork or history changes, with the accessibility audit and all existing modal/selection cases. Browser and generated bundle parity remain to be verified on main.
+
+## Recover from invalid worker replies
+
+The Local Repair adapter accepts a transferred RGBA result only when its
+typed array and byte length match the requested crop. Worker errors and
+invalid replies settle the request and release its worker exactly once.
+The user can retry from the open dialog with their original selection and
+history. The worker adapter loads on first local repair, which removes
+111 gzip bytes from the startup editor bundle (89,972 to 89,861).
+
+Offline Chromium 134 exercised a test-injected invalid reply after the
+native worker returned, verified the error and resource cleanup, then
+retried the same selection with a real worker. The existing Apply and
+Undo/Redo checks passed with exact artwork and no uncaught errors.

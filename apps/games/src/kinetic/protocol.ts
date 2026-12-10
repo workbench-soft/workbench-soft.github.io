@@ -6,6 +6,7 @@ import type { HistoryView } from '../shared/machine-history-command.ts';
 import type { RunAck, RunReject, RunControlView } from '../shared/machine-run-control-command.ts';
 import type { MachineSoundFrame } from '../shared/machine-sound-types.ts';
 import type { InspectionFrame } from '../shared/machine-inspection-protocol.ts';
+import type { PolicyResult, RoomPolicy } from '../shared/machine-room-policy.ts';
 import type { RoundView } from '../shared/machine-room-round.ts';
 type Pose = [string, number, number, number];
 export type Incoming =
@@ -24,6 +25,7 @@ export type Incoming =
       transportCapabilities?: readonly string[];
       runControl?: RunControlView;
       inspectionProtocol?: number;
+      policy?: RoomPolicy;
       design: Blueprint;
       live: Body[];
       running: boolean;
@@ -71,6 +73,8 @@ export type Incoming =
   | EditReject
   | RunAck
   | RunReject
+  | PolicyResult
+  | { t: 'policy-denied'; detail: string }
   | InspectionFrame
   | { t: 'inspection-error'; v: 1; requestId: string; message: string }
   | { t: 'replay-result'; v: 1; requestId: string; document: unknown };

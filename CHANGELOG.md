@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Paint production checks verify the editor release inside every smoke scenario and recovery reload.
+
 - Kinetic Studio adds chain beads: link them into an articulated chain that swings, drapes and strikes, bead by bead.
 - Kinetic Studio adds two spring catapults that hold level until a release signal, then throw cargo back over the pivot.
 
