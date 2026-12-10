@@ -136,3 +136,13 @@ recipes. Unit regressions for this implementation and the complete 3092-test
 suite passed in [Pages checks on ff760fe7](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48515988064/job/149046319595),
 with successful build and deployment. The new browser scenarios still require
 execution evidence.
+
+Preview readiness includes canvas painting, not just a received worker
+frame. A ready preview must correspond to the actual painted source, Before
+and After buffers and split. The animation-frame paint remains scheduled;
+while it is outstanding, the canvas stays busy. A paint failure for the
+current frame reports an error instead of an endless busy state. The locked
+contrast zero-exposure browser case also checks the changed shadow sample
+before comparing the entire preview with Apply. The prior failure on job
+149055103930 preserved the 249 highlight but differed in 5696 pixels;
+the stale shadow sample was 18 instead of the applied 35.
