@@ -37,6 +37,15 @@ describe('W02 authored mission contracts', () => {
     );
   });
 
+  it('validates locked reference adjustments without using placement budget', () => {
+    const puzzle = AUTHORED.find(({ level }) => level.title === 'Tilt only')!;
+    const [tilt] = puzzle.solution;
+    expect(puzzle.level.budget).toBe(0);
+    expect(authoredMissionIssue(puzzle)).toBeUndefined();
+    expect(authoredMissionIssue({ ...puzzle, solution: [{ ...tilt, a: 1 }] })).toBe('invalid reference adjustment');
+    expect(authoredMissionIssue({ ...puzzle, solution: [tilt, tilt] })).toBe('duplicate reference adjustment');
+  });
+
   it('validates the independent rigid joint budget before accepting authored content', () => {
     const base = fixture();
     for (const welds of [-1, 0.5, 241, NaN, Infinity]) {

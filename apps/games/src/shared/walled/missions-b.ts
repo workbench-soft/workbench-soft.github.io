@@ -30,7 +30,7 @@ export const WALLED_B = [
           path: [
             { x: 40, y: 90 },
             { x: 360, y: 200 },
-            { x: 560, y: 200 },
+            { x: 582, y: 200 },
           ],
           inner: { w: 60, h: 64 },
           wall: 14,
