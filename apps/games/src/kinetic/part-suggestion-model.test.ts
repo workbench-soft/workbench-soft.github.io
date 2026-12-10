@@ -34,6 +34,14 @@ describe('part suggestions', () => {
     expect(partSuggestions(s, 'saved')).toBeUndefined();
   });
 
+  it('keeps the guide in place while dragging the selected part', () => {
+    const s = workshop('wheel');
+    const before = partSuggestions(s, 'saved');
+    const base = s.design.parts[0]!;
+    s.drag = { id: base.id, x: base.x, y: base.y, startX: base.x, startY: base.y, base };
+    expect(partSuggestions(s, 'saved')).toEqual(before);
+  });
+
   it.each([
     ['gearDrive', 'gearSmall', 'gear'],
     ['pulleyDrive', 'pulleySmall', 'belt'],

@@ -26,6 +26,7 @@ export function updatePartSuggestions(s: EditorState) {
       ? h(PartSuggestions, {
           model,
           onAction: (option) => {
+            if (s.drag) return;
             const current = partSuggestions(s, readSaveStatus(s));
             if (current?.source !== model.source || current.channel !== model.channel) return;
             const next = current.options.find(

@@ -19,7 +19,6 @@ export function partSuggestions(s: EditorState, status?: SaveStatus): PartSugges
   if (
     s.tool !== 'select' ||
     s.firstLink ||
-    s.drag ||
     selectionCount(s) !== 1 ||
     (s.placement && !canSuggestWhilePlacing(s)) ||
     placementEditReason(s, status)
