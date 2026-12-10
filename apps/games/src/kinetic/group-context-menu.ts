@@ -9,6 +9,7 @@ import { inspector } from './inspector.ts';
 import { selectionActionContext, selectionUnchanged } from './selection-action-context.ts';
 import { selectionActionModel } from './selection-action-model.ts';
 import { performSelectionAction } from './selection-actions.ts';
+import { deleteCopy } from './delete-copy.ts';
 import { readClipboard } from './clipboard-state.ts';
 import { readSaveStatus } from './save-status-state.ts';
 import { hit, world } from './viewport.ts';
@@ -34,11 +35,7 @@ function openGroupMenu(s: EditorState, point: Point) {
   render(
     h(GroupContextMenu, {
       count,
-      deleteReason: selection.delete
-        ? ''
-        : clipboard.busy
-          ? 'Wait for the current clipboard operation.'
-          : selection.deleteReason,
+      deleteReason: selection.delete ? '' : clipboard.busy ? deleteCopy().clipboard : selection.deleteReason,
       groupAction: group ? 'remove' : model.canGroup ? 'create' : undefined,
       groupingEnabled: model.editable,
       onDelete: () => {

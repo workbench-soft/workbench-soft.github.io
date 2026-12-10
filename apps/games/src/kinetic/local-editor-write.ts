@@ -16,7 +16,7 @@ export async function saveLocalEdit(open: OpenLocalEditorStorage, draft: LocalDr
       'command' in write
         ? await db.edit(draft.id, draft.revision, write.command)
         : await db.restore(draft.id, draft.revision, write.snapshot);
-    if (outcome.kind === 'missing') throw new Error('Local project was removed.');
+    if (outcome.kind === 'missing') throw new Error('local-project-removed');
     let status: SaveStatus = 'local-error';
     if (outcome.kind === 'saved') status = 'local-saved';
     else if (outcome.kind === 'conflict') {

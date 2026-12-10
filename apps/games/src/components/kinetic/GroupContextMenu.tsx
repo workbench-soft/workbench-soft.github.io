@@ -26,12 +26,14 @@ export function GroupContextMenu({ count, deleteReason, groupAction, groupingEna
         if (menu.matches(':popover-open')) menu.hidePopover();
       }}
       onKeyDown={(event) => {
-        if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) return;
+        const { key } = event;
+        const arrow = key === 'ArrowDown' || key === 'ArrowUp';
+        if (!arrow && key !== 'Home' && key !== 'End') return;
         event.preventDefault();
         const items = [...event.currentTarget.querySelectorAll('button')];
         const current = items.indexOf(document.activeElement as HTMLButtonElement);
-        const next = (current + (event.key === 'ArrowUp' ? -1 : 1) + items.length) % items.length;
-        items[event.key === 'Home' ? 0 : event.key === 'End' ? items.length - 1 : next]?.focus();
+        const next = (current + (key === 'ArrowUp' ? -1 : 1) + items.length) % items.length;
+        items[key === 'Home' ? 0 : key === 'End' ? items.length - 1 : next]?.focus();
       }}
     >
       <button
