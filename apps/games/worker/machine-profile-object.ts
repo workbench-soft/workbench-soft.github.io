@@ -1,6 +1,7 @@
 import { DurableObject } from 'cloudflare:workers';
 import { ProfileSessions } from './machine-profile-sessions.ts';
 import { ProfileProgress } from './machine-profile-progress.ts';
+import { ProfilePersonal } from './machine-profile-personal.ts';
 import { ProfileErasure } from './machine-profile-erasure.ts';
 import { profileErasureEnabled, profileErasureResponse } from './machine-profile-erasure-http.ts';
 import { eraseRegisteredProfileRooms, roomErasureTarget } from './machine-profile-room-erasure.ts';
@@ -24,6 +25,7 @@ import { CREATION_OBJECT_NAME, CREATION_ORIGIN, ProfileCreationHttp } from './ma
 export class MachineProfile extends DurableObject<Env> {
   private readonly sessions = new ProfileSessions(this.ctx.storage);
   private readonly progress = new ProfileProgress(this.ctx.storage);
+  private readonly personal = new ProfilePersonal(this.ctx.storage);
   private readonly binding = (this.env as Env & { PROFILES: DurableObjectNamespace }).PROFILES;
   private readonly erasure = new ProfileErasure(
     this.ctx.storage,
@@ -77,7 +79,15 @@ export class MachineProfile extends DurableObject<Env> {
       return this.custom.respond(request, profileId, action, this.sessions, this.queue);
     }
     return this.queue.run(() =>
-      profileResponse(request, profileId, action, this.sessions, this.progress, profileErasureEnabled(env)),
+      profileResponse(
+        request,
+        profileId,
+        action,
+        this.sessions,
+        this.progress,
+        profileErasureEnabled(env),
+        this.personal,
+      ),
     );
   }
 }

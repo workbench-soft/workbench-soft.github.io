@@ -10,8 +10,9 @@ import { readCustomOwnerBody } from './machine-custom-owner-body.ts';
 import { signedOut } from './machine-profile-http.ts';
 import { erasureConfirmationStatus } from './machine-profile-erasure-http.ts';
 import { admitProfileCreation } from './machine-profile-creation-router.ts';
+import { personalSyncBody } from './machine-profile-personal-route.ts';
 
-const actions = new Set(['create', 'redeem', 'read', 'transfer', 'sign-out', 'revoke-others', 'delete']);
+const actions = new Set('create redeem read transfer sign-out revoke-others delete personal-sync'.split(' '));
 const headers = { 'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer' };
 
 // Availability probing must not activate the disabled profile service.
@@ -60,6 +61,11 @@ export async function routeProfile(
     }
   }
   if (action === 'read' && cookie === undefined) return Response.json({ profileId: null }, { headers });
+  if (action === 'personal-sync' && cookie) {
+    const checked = await personalSyncBody(request, cookie);
+    if (checked instanceof Response) return checked;
+    body = checked;
+  }
   if (action === 'transfer' || action === 'sign-out' || action === 'revoke-others') {
     const input = request.body ? await readCustomOwnerBody(request, 1024).catch(() => undefined) : {};
     if (!input) return new Response('Invalid profile request', { status: 400, headers });

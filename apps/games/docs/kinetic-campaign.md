@@ -175,6 +175,17 @@ outstanding transfer codes. Sessions expire after one year; signing out of the
 last device without another authorized device leaves the guest profile
 unrecoverable. Codes belong in request bodies, not links or backups.
 
+A private workshop owner who linked the workshop to a guest profile can recover
+owner access on a new device. Sign in to the same profile there, open the
+workshop and choose **Recover owner access on this device**, then confirm. The
+room checks the profile session and the link to the owner participant. It then
+replaces the owner key in one write and closes sockets that used the old key.
+Other owner devices recover the same way. Other profiles, unlinked owners and
+devices that already have access are refused.
+
+Owners can also open **Show unused invitations** to see each unused link's role
+and expiry, and cancel one link. The list never returns invitation tokens.
+
 These are guest-profile identity endpoints, not account-provider sign-in.
 The local/default Worker configuration keeps profiles disabled. Production
 browser profiles and erasure were activated together on release `36821dcf`

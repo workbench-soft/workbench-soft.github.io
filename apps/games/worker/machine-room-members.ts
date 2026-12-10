@@ -63,6 +63,19 @@ export class RoomMembers {
     });
   }
 
+  // Replace one participant's token in one write; the previous cookie stops working.
+  rotate(participantId: string): Promise<{ member: Participant; token: string } | undefined> {
+    return this.queue.run(async () => {
+      const records = await this.load();
+      const record = records.find((entry) => entry.participantId === participantId);
+      if (!record) return;
+      const token = newMemberToken();
+      const next = { ...record, tokenHash: await hashMemberToken(token) };
+      await this.save(records.map((entry) => (entry === record ? next : entry)));
+      return { member: publicMember(next), token };
+    });
+  }
+
   revoke(participantId: string): Promise<boolean> {
     return this.queue.run(async () => {
       const records = await this.load();

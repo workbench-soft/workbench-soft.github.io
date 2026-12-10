@@ -8,6 +8,7 @@ const LIFETIME = 24 * 60 * 60 * 1000;
 type InviteRole = 'editor' | 'viewer';
 type Invite = { hash: string; role: InviteRole; expiresAt: number };
 
+export const inviteId = (hash: string) => hash.slice(0, 16);
 export const inviteRole = (value: unknown): value is InviteRole => value === 'editor' || value === 'viewer';
 
 function validInvite(value: unknown): value is Invite {
@@ -48,6 +49,20 @@ export class PrivateInvites {
 
   async revokeAll(): Promise<void> {
     await this.storage.put({ [INVITES_KEY]: [] });
+  }
+
+  // The public ID is a hash prefix: it names an invitation but cannot redeem it.
+  async list(now = Date.now()) {
+    return (await this.active(now)).map(({ hash, role, expiresAt }) => ({ id: inviteId(hash), role, expiresAt }));
+  }
+
+  async cancel(id: unknown, now = Date.now()) {
+    if (typeof id !== 'string' || !/^[a-f0-9]{16}$/.test(id)) return false;
+    const entries = await this.active(now);
+    const remaining = entries.filter((entry) => inviteId(entry.hash) !== id);
+    if (remaining.length === entries.length) return false;
+    await this.storage.put({ [INVITES_KEY]: remaining });
+    return true;
   }
 
   async redeem(token: unknown, now = Date.now()) {

@@ -51,6 +51,10 @@ Local play uses the shared physics engine and restores compatible saved runs pau
 Progress files preserve mission versions and merge personal results after a preview.
 Imported results remain unverified; room credentials and permissions stay out of exports.
 Browser storage removal can erase local data, so the interface offers export.
+A signed-in guest profile syncs personal progress between devices; it stays unverified.
+Leaving the page or pausing the app saves a running local attempt and reconnects on return.
+Private workshop owners can recover owner access through their linked guest profile.
+Owners can list unused invitations and cancel one link without revoking the others.
 
 Guide: [Local projects and recovery](../apps/games/docs/kinetic-local-projects.md).
 Spec: [Kinetic persistent progress](../specs/kinetic-studio/10-persistent-progress.md).
