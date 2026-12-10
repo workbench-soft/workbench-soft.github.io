@@ -19,6 +19,7 @@
   background-image: conic-gradient(#d3d3d3 25%, white 0 50%, #d3d3d3 0 75%, white 0);
   background-size: 20px 20px;
   touch-action: none;
+  user-select: none;
 }
 .raster-surface {
   position: absolute;

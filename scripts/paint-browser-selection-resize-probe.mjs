@@ -3,12 +3,18 @@ import assert from 'node:assert/strict';
 // Observe real pointer events without intercepting them or exposing editor state.
 export function installResizeProbe(page) {
   return page.evaluate(() => {
-    const trace = { down: null, events: [], checks: [] };
+    const trace = { down: null, events: [], checks: [], nativeDrags: 0, nativeSelections: 0 };
     window.__paintResizeTrace = trace;
-    for (const type of ['pointerdown', 'pointermove', 'pointerup', 'gotpointercapture', 'lostpointercapture']) {
+    const types = ['pointerdown', 'pointermove', 'pointerup', 'pointercancel', 'gotpointercapture', 'lostpointercapture'];
+    for (const type of [...types, 'dragstart', 'selectstart']) {
       document.addEventListener(
         type,
         (event) => {
+          if (!(event.target instanceof Element)) return;
+          if (event.target.closest('#stage')) {
+            if (type === 'dragstart') trace.nativeDrags++;
+            if (type === 'selectstart') trace.nativeSelections++;
+          }
           const entry = {
             type,
             id: event.pointerId,
