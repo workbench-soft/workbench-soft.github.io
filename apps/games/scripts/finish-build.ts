@@ -3,6 +3,7 @@ import { cpSync, readFileSync, writeFileSync } from 'node:fs';
 import { BASE, DEFAULT_SITE } from '../src/shared/paths.ts';
 import { writeOfflineWorker } from './kinetic-offline-assets.ts';
 import { markKineticRelease } from './kinetic-release-markup.ts';
+import { STATIC_HEADERS } from './kinetic-static-headers.ts';
 
 // The production smoke compares the live static build with the deployed Games commit.
 // Local builds have no release identity; do not invent one from a possibly dirty checkout.
@@ -14,35 +15,7 @@ for (const page of ['kinetic', 'kinetic-profile', 'kinetic-shared']) {
   writeFileSync(path, markKineticRelease(readFileSync(path, 'utf8'), releaseCommit));
 }
 
-// Cache rules for the Worker's static files. Built assets carry a hash in the name, so they never go stale.
-writeFileSync(
-  'dist/_headers',
-  `/games/_astro/*
-  Cache-Control: public, max-age=31536000, immutable
-
-/games/kinetic/
-  Cache-Control: no-cache, must-revalidate
-
-/games/kinetic-profile/
-  Cache-Control: no-cache, must-revalidate
-  Referrer-Policy: no-referrer
-
-/games/kinetic-shared/
-  Cache-Control: no-cache, must-revalidate
-  Referrer-Policy: no-referrer
-
-/games/kinetic/release.json
-  Cache-Control: no-store
-
-/games/kinetic/offline-worker.js
-  Cache-Control: no-cache
-
-/*
-  X-Content-Type-Options: nosniff
-  Referrer-Policy: strict-origin-when-cross-origin
-  Permissions-Policy: camera=(), microphone=(self), geolocation=()
-`,
-);
+writeFileSync('dist/_headers', STATIC_HEADERS);
 
 // Crawlers read robots.txt at the domain root. Cloudflare adds its content signals above these lines.
 const site = process.env.PUBLIC_SITE_URL ?? DEFAULT_SITE;
