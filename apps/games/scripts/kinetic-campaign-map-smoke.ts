@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import type { Locator } from 'playwright';
+import { CAMPAIGN_CHAPTERS, CURATED_CAMPAIGN } from '../src/shared/machine-curated-campaign.ts';
 
 const CHAPTER =
   /^Chapter (\d\d), (.+)\. (Complete|In progress|Recommended next|Open)\. \d+ of \d+ solved, \d+ of \d+ stars\.$/;
@@ -8,14 +9,17 @@ export async function campaignMapSmoke(dialog: Locator) {
   const map = dialog.getByRole('navigation', { name: 'Campaign map' });
   const progress = map.getByRole('progressbar', { name: 'Campaign progress' });
   await progress.waitFor();
-  assert.equal(await progress.getAttribute('max'), '115');
+  assert.equal(await progress.getAttribute('max'), String(CURATED_CAMPAIGN.length));
   const all = map.getByRole('button', { name: 'All chapters', exact: true });
   const first = map.getByRole('button', { name: /^Chapter 01, Gravity School\./ });
   const nodes = await map.locator('.campaign-chapter-node').all();
-  assert.equal(nodes.length, 10);
-  for (const button of nodes) {
+  assert.equal(nodes.length, CAMPAIGN_CHAPTERS.length);
+  for (const [index, button] of nodes.entries()) {
     const match = CHAPTER.exec((await button.locator('.campaign-chapter-label').textContent()) ?? '');
     assert.ok(match, 'chapter label');
+    const chapter = CAMPAIGN_CHAPTERS[index]!;
+    assert.equal(Number(match[1]), chapter.id);
+    assert.equal(match[2], chapter.title);
     assert.ok((await button.textContent())!.includes(match[2]!), 'visible chapter title');
     assert.equal(await button.locator('svg.chapter-art').count(), 1);
   }
