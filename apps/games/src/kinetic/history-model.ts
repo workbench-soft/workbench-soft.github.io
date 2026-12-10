@@ -2,16 +2,18 @@ import type { HistoryHead, HistoryView } from '../shared/machine-history-command
 import type { EditorState } from './state.ts';
 import type { SaveStatus } from './save-status.ts';
 import { supportsHistoryEdits } from './revision-sync.ts';
+import { deleteCopy } from './delete-copy.ts';
+import { savedGroupsCopy } from './saved-groups-copy.ts';
 import { runBlocked } from './run-control-state.ts';
 
 export type HistoryAction = 'undo' | 'redo';
 type State = Pick<EditorState, 'connected' | 'member' | 'phase' | 'revision' | 'localSend'>;
 
 function localBlockedReason(s: State, status: SaveStatus | undefined, undoId?: string) {
-  if (!s.connected || !undoId)
-    return 'Local projects use saved revisions. Open Local projects to restore an earlier revision.';
-  if (runBlocked(s) || s.phase !== 'edit') return 'Reset the simulation before using undo.';
-  return status === 'local-saved' ? '' : 'Wait for the local project to finish saving before using undo.';
+  const copy = deleteCopy();
+  if (!s.connected || !undoId) return copy.revisions;
+  if (runBlocked(s) || s.phase !== 'edit') return copy.reset;
+  return status === 'local-saved' ? '' : copy.saving;
 }
 
 function blockedReason(s: State, status: SaveStatus | undefined, view?: HistoryView) {
@@ -48,12 +50,12 @@ function actionModel(action: HistoryAction, blocked: string, head?: HistoryHead)
 export function historyModel(s: State, status?: SaveStatus, view?: HistoryView, deletionUndoId?: string) {
   if (s.localSend) {
     const blocked = localBlockedReason(s, status, deletionUndoId);
-    const undo = deletionUndoId ? { id: deletionUndoId, label: 'Delete', canApply: true } : undefined;
+    const undo = deletionUndoId ? { id: deletionUndoId, label: savedGroupsCopy().delete, canApply: true } : undefined;
     return {
       undo: actionModel('undo', blocked, undo),
-      redo: actionModel('redo', 'Use saved revisions in Local projects.'),
+      redo: actionModel('redo', deleteCopy().revisions),
       pending: status === 'local-saving',
-      status: blocked || 'Undo the latest deletion in this local project.',
+      status: blocked || deleteCopy().ready,
       undoCount: Number(!!undo),
       redoCount: 0,
     };

@@ -1,6 +1,7 @@
 import { selectionActionModel, type SelectionAction } from './selection-action-model.ts';
 import { selectionUnchanged } from './selection-action-context.ts';
 import { readSaveStatus } from './save-status-state.ts';
+import { deleteCopy } from './delete-copy.ts';
 import { readClipboard } from './clipboard-state.ts';
 import { selectionFeedback } from './selection-action-feedback.ts';
 import type { EditorState } from './state.ts';
@@ -13,7 +14,7 @@ export function allowSelectionAction(s: EditorState, action: SelectionAction, ex
   const model = selectionActionModel(s, readSaveStatus(s), readClipboard(s).busy);
   if (model[action]) return true;
   const reason = readClipboard(s).busy
-    ? 'Wait for the current clipboard operation to finish.'
+    ? deleteCopy().clipboard
     : action === 'copy'
       ? model.copyNote
       : action === 'duplicate'

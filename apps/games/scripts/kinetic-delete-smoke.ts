@@ -39,11 +39,13 @@ export async function deleteSmoke(page: Page, motor: string, gear: string) {
   );
   await page.keyboard.press('Enter');
   const grouped = await localGroupSnapshot(page);
+  assert.equal(grouped.design.groups?.length, 1);
+  const withoutGroup = { ...before.design, parts: before.design.parts.filter(({ id }) => id !== motor && id !== gear) };
 
   await resetGroupView(page);
   await page.mouse.click(point.x, point.y, { button: 'right' });
   await remove.click();
-  assert.deepEqual((await localGroupSnapshot(page)).design, { parts: [], links: [] });
+  assert.deepEqual((await localGroupSnapshot(page)).design, withoutGroup);
   await closePanels(page);
   await page.locator('#history-undo').click();
   assert.deepEqual((await localGroupSnapshot(page)).design, grouped.design);
@@ -52,7 +54,7 @@ export async function deleteSmoke(page: Page, motor: string, gear: string) {
   await page.mouse.click(point.x, point.y);
   await board.press('Delete');
   await localSaved(page);
-  assert.deepEqual((await localGroupSnapshot(page)).design, { parts: [], links: [] });
+  assert.deepEqual((await localGroupSnapshot(page)).design, withoutGroup);
   await closePanels(page);
   await board.press('Control+z');
   assert.deepEqual((await localGroupSnapshot(page)).design, grouped.design);

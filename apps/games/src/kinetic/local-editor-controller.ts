@@ -3,6 +3,7 @@ import type { BlueprintBackup } from '../shared/machine-blueprint-backup.ts';
 import { editDraft, type LocalDraft } from './local-draft-record.ts';
 import type { SaveStatus } from './save-status.ts';
 import { saveLocalEdit, type LocalWrite, type OpenLocalEditorStorage } from './local-editor-write.ts';
+import { deleteCopy } from './delete-copy.ts';
 import { refreshLocalEditor } from './local-editor-refresh.ts';
 import { reportSettlement, type EditSettlement } from './outbox-settlement.ts';
 
@@ -56,13 +57,12 @@ export class LocalDraftController {
     try {
       const result = await saveLocalEdit(this.open, this.draft, write);
       ({ draft: this.draft, status, saved } = result);
-      if ('snapshot' in write && !saved)
-        this.hooks.notice('The deletion could not be undone. Review the saved project.');
+      if ('snapshot' in write && !saved) this.hooks.notice(deleteCopy().failed);
     } catch {
       this.hooks.notice(
         'command' in write
           ? 'Local saving did not complete. Your attempted edit is available in Local projects.'
-          : 'The deletion could not be undone. Reopen the local project before trying again.',
+          : deleteCopy().failed,
       );
     }
     if (status !== 'local-saved' && status !== 'local-conflict-saved' && 'attempted' in write)
@@ -74,7 +74,7 @@ export class LocalDraftController {
       if ('command' in write) {
         if (saved) this.hooks.committed?.(this.draft, write.command);
         reportSettlement(this.hooks.settled, write.command, saved);
-      } else if (saved) this.hooks.notice('Deletion undone.');
+      } else if (saved) this.hooks.notice(deleteCopy().undone);
     } catch {
       this.hooks.notice('The saved design could not be displayed. Reopen the local project to recover it.');
     } finally {

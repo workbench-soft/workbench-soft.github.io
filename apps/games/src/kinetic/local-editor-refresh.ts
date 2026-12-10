@@ -10,7 +10,7 @@ export async function refreshLocalEditor(
   const db = await open();
   try {
     const current = await db.read(controller.draft.id);
-    if (!current) throw new Error('Local project was removed.');
+    if (!current) throw new Error('local-project-removed');
     if (controller.blocked || current.revision <= controller.draft.revision) return;
     controller.busy = true;
     controller.draft = current;
