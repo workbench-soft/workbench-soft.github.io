@@ -4,6 +4,7 @@
 
 - Kinetic spatial designs run on a deterministic Rapier 3D world that gives the same result in Node, the Worker and Chromium, Firefox and WebKit. Planar missions keep Planck and never load Rapier.
 - Kinetic spatial designs give each part a 3D shape as deep as its model. Levers, motors, slides, welds, ropes, springs, fans, magnets and mission walls work in depth; conveyors, sensors, signals and the other mechanisms follow.
+- Kinetic spatial rooms run on the server like planar ones: everyone sees depth and turns, and a room restored after a restart continues the same run.
 
 - Kinetic Studio adds household electrics: a wall socket that a hit or a click switches, a power strip, a desk lamp, a toaster that pops what sits on it, a vacuum cleaner, a kitchen mixer and an electric motor that drive belts.
 - Kinetic Studio adds belt runners: a squirrel wheel, a bump-start mouse motor, a running drum, a windmill, a hand crank, a belt generator and a belt-driven fan. Belts show their motion and slip under overload.
