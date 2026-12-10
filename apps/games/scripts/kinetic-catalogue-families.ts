@@ -1,5 +1,4 @@
-import { TOY_CATEGORY } from './kinetic-catalogue-toys.ts';
-import { FIRE_CATEGORY } from './kinetic-catalogue-fire.ts';
+import { FIRE_CATEGORY, TOY_CATEGORY } from './kinetic-catalogue-late.ts';
 import { GOAL_CATEGORY } from './kinetic-catalogue-goals.ts';
 import { LINEAR_CATEGORY } from './kinetic-catalogue-linear.ts';
 import { PASSIVE_CATEGORIES } from './kinetic-catalogue-passive.ts';

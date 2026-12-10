@@ -7,6 +7,7 @@
   painted, preventing stale ready frames when Auto preserves highlights.
 
 - Kinetic missions can set gravity from 0 to 2 g and air density from 0 to 2. Three new missions teach light gravity, dense air and both together.
+- Kinetic Studio adds fire and blasts: a candle, match, fuse, flint, dynamite with a plunger detonator, powder keg, nitro and a toy rocket. Blasts push parts and break brick and plank walls. Three new missions teach fuses, the detonator and a spark relay.
 
 - Paint: preserve sampled highlight detail when positive Auto exposure combines
   with locked manual basic adjustments.
