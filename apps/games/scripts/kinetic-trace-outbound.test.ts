@@ -6,6 +6,7 @@ describe('trace replay outbound isolation', () => {
     expect(
       traceMutationPackets([
         { t: 'cursor' },
+        { t: 'presence', v: 1, selected: ['ball'] },
         { t: 'inspect-subscribe', partId: 'ball' },
         { t: 'replay-request', requestId: 'capture' },
         { t: 'frame-ack', count: 4 },
@@ -21,6 +22,7 @@ describe('trace replay outbound isolation', () => {
       { t: 'play' },
       { t: 'place' },
       { t: 'new-command' },
+      { t: 'presence', v: 1, selected: [123] },
       { t: 'frame-ack', count: 0 },
       { t: 'frame-ack', count: 3 },
       { t: 'frame-ack', count: '4' },
