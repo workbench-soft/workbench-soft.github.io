@@ -1,0 +1,73 @@
+import type { RigidBody, World } from '@dimforge/rapier3d-deterministic-compat';
+import { PPM } from '../machine-physics-bodies.ts';
+import { validRopePose, ropeEndpoints } from '../machine-rope-rules.ts';
+import { springProfile, springRestLength, validSpringEndpoints } from '../machine-spring-rules.ts';
+import { weldOccupied, weldPair, weldSpacing } from '../machine-weld-rules.ts';
+import { PARTS, type Body, type Link } from '../machine.ts';
+import type { RapierApi } from './rapier-load.ts';
+import { conjugate, IDENTITY, multiply, ORIGIN, rotate, subtract } from './spatial-pose.ts';
+
+type Ends = { a: Body; b: Body; bodyA: RigidBody; bodyB: RigidBody };
+type Joiner = (R: RapierApi, world: World, ends: Ends, link: Link) => boolean;
+const byId = (a: Link, b: Link) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+
+// The load keeps its pose relative to the mount; welded pairs don't collide, as in the planar world.
+const weld: Joiner = (R, world, { a, b, bodyA, bodyB }) => {
+  const pair = weldPair(a, b);
+  if (!pair || !weldSpacing(a, b)) return false;
+  const [mount, load] = pair.mount.id === a.id ? [bodyA, bodyB] : [bodyB, bodyA];
+  const turn = conjugate(mount.rotation());
+  const anchor = rotate(turn, subtract(load.translation(), mount.translation()));
+  const data = R.JointData.fixed(anchor, multiply(turn, load.rotation()), ORIGIN, IDENTITY);
+  world.createImpulseJoint(data, mount, load, true).setContactsEnabled(false);
+  return true;
+};
+
+// Plain ropes only: a winch rope belongs to a planned kind, so no spatial design reaches here with one.
+const rope: Joiner = (R, world, { a, b, bodyA, bodyB }, link) => {
+  const ends = ropeEndpoints(a, b);
+  const reach = Math.hypot(a.x - b.x, a.y - b.y, (a.z ?? 0) - (b.z ?? 0));
+  if (!ends || PARTS[ends[0].kind].winch || !validRopePose(a, b, link.length) || reach > link.length + 1) return false;
+  world.createImpulseJoint(R.JointData.rope(link.length / PPM, ORIGIN, ORIGIN), bodyA, bodyB, true);
+  return true;
+};
+
+// Stiffness and damping from the planar spring's frequency and damping ratio on the pair's reduced mass.
+const spring: Joiner = (R, world, { a, b, bodyA, bodyB }, link) => {
+  if (!validSpringEndpoints(a, b) || (!bodyA.isDynamic() && !bodyB.isDynamic())) return false;
+  const masses = [bodyA, bodyB].filter((body) => body.isDynamic()).map((body) => body.mass());
+  const mass = masses.length === 2 ? (masses[0]! * masses[1]!) / (masses[0]! + masses[1]!) : masses[0]!;
+  const { frequency, damping } = springProfile(a, b);
+  const omega = 2 * Math.PI * frequency;
+  const rest = springRestLength(a, b, link.length) / PPM;
+  const data = R.JointData.spring(rest, mass * omega * omega, 2 * mass * damping * omega, ORIGIN, ORIGIN);
+  world.createImpulseJoint(data, bodyA, bodyB, true);
+  return true;
+};
+
+/** Builds weld, rope and spring links in link ID order; other link types stay planned. */
+export function connectSpatialLinks(
+  R: RapierApi,
+  world: World,
+  bodies: Map<string, RigidBody>,
+  items: Body[],
+  links: Link[],
+) {
+  const parts = new Map(items.map((item) => [item.id, item]));
+  const welds: Link[] = [];
+  const ropes = new Set<string>();
+  for (const link of links.toSorted(byId)) {
+    const a = parts.get(link.from);
+    const b = parts.get(link.to);
+    const bodyA = bodies.get(link.from);
+    const bodyB = bodies.get(link.to);
+    if (!a || !b || !bodyA || !bodyB || a === b) continue;
+    const ends = { a, b, bodyA, bodyB };
+    if (link.type === 'weld' && !weldOccupied(a, b, welds) && weld(R, world, ends, link)) welds.push(link);
+    if (link.type === 'rope') {
+      const anchor = ropeEndpoints(a, b)?.[0].id;
+      if (anchor && !ropes.has(anchor) && rope(R, world, ends, link)) ropes.add(anchor);
+    }
+    if (!link.type) spring(R, world, ends, link);
+  }
+}
