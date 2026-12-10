@@ -1,6 +1,6 @@
 // S3D02 gate: the 20 spatial fixtures must give the recorded hashes in Node, workerd and 3 browser engines.
 // `--write` records the Node hashes as the new golden file. Prints the gzip size of the Rapier Worker bundle.
-import { spawn, execFileSync } from 'node:child_process';
+import { execFileSync } from 'node:child_process';
 import { createServer } from 'node:http';
 import { mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -10,6 +10,7 @@ import { chromium, firefox, webkit } from 'playwright';
 import { loadRapier, SPATIAL_ENGINE } from '../src/shared/spatial/rapier-load.ts';
 import { chooseCompatRapier } from '../src/shared/spatial/rapier-compat.ts';
 import { determinismReport, DETERMINISM_TICKS } from '../src/shared/spatial/spatial-fixtures.ts';
+import { workerdReport } from './kinetic-spatial-determinism-workerd.ts';
 
 const root = join(import.meta.dirname, '..');
 const goldenFile = join(root, 'src/shared/spatial/spatial-determinism.json');
@@ -71,24 +72,8 @@ for (const [name, engine] of [
 }
 server.close();
 
-const port = 8790 + Math.floor(Math.random() * 100);
-const dev = spawn('pnpm', [...configFor('worker'), 'dev', '--port', String(port)], { cwd: root, shell: true });
-try {
-  for (let attempt = 0; attempt < 120; attempt++) {
-    const report = await fetch(`http://127.0.0.1:${port}/`).then(
-      (r) => (r.ok ? r.json() : undefined),
-      () => undefined,
-    );
-    if (report) {
-      results.push(['workerd', report]);
-      break;
-    }
-    await new Promise((resolve) => setTimeout(resolve, 1000));
-  }
-} finally {
-  if (process.platform === 'win32') execFileSync('taskkill', ['/pid', String(dev.pid), '/t', '/f']);
-  else dev.kill();
-}
+const workerd = await workerdReport(configFor('worker'), root);
+if (workerd) results.push(['workerd', workerd]);
 
 const expected = JSON.stringify(golden);
 let failed = results.length !== 5;
@@ -97,4 +82,4 @@ for (const [name, report] of results) {
   failed ||= !same;
   console.log(`${name}: ${same ? 'match' : 'MISMATCH'} (${Object.keys(report).length} fixtures)`);
 }
-if (failed) process.exit(1);
+process.exit(failed ? 1 : 0);
