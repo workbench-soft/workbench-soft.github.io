@@ -6,6 +6,7 @@ import type { MachineInspection } from './machine-inspection-session.ts';
 import { hasActivePlayers } from './machine-player-presence.ts';
 import { CHECKPOINT_RECOVERED, recoverPausedCheckpoint } from './machine-checkpoint-recovery.ts';
 import { roomCheckpointBudget } from './machine-checkpoint-budget.ts';
+import { stampFrameRound } from './machine-frame-round.ts';
 
 export function checkpointHooks(
   session: MachineRoomSession,
@@ -48,7 +49,7 @@ export function checkpointHooks(
           frameBudget: () => inspection.frameBudget,
         }
       : {}),
-    broadcast: (value) => peers.broadcast(value),
+    broadcast: (value) => peers.broadcast(stampFrameRound(value, session.rounds.current)),
     changed: () => save(false),
     checkpoint: () => save(true),
     victory: () => {

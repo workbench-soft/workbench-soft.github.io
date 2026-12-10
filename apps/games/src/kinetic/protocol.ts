@@ -50,6 +50,7 @@ export type Incoming =
       controlRev?: number;
       frame?: number;
       elapsedMs?: number;
+      roundId?: string;
     }
   | {
       t: 'run-state';

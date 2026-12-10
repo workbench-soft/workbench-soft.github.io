@@ -9,6 +9,8 @@ import { TRANSPORT_COMMAND, parseTransportCommand } from '../src/shared/machine-
 import { replaceRoom } from './machine-room-replacement.ts';
 import { runControlState } from './machine-run-control-view.ts';
 import { gateRoomCommand } from './machine-room-gate.ts';
+import { isResumeMessage } from '../src/shared/machine-resume.ts';
+import { resumeRoom } from './machine-room-resume.ts';
 
 export async function roomCommand(
   session: MachineRoomSession,
@@ -18,6 +20,7 @@ export async function roomCommand(
   hooks: RunHooks,
   sendState: (target?: WebSocket) => void,
 ) {
+  if (isResumeMessage(msg)) return resumeRoom(session, peers, ws, msg, sendState);
   if (await gateRoomCommand(session, peers, ws, msg, sendState)) return;
   const actor = peers.actorId(ws);
   if (msg.t === TRANSPORT_COMMAND) {
