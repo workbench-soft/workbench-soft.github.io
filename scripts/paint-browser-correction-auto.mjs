@@ -3,6 +3,7 @@ import { openCorrectionAnalysisFixture } from './paint-browser-correction-analys
 import { autoProbe, observeAutoWorker, releaseAutoReply } from './paint-browser-correction-auto-probe.mjs';
 
 import { verifyLockedAutoHeadroom } from './paint-browser-correction-auto-locked.mjs';
+import { verifyLockedAutoExposure } from './paint-browser-correction-auto-exposure-locks.mjs';
 
 const startName = 'Professional auto color correction';
 const cancelName = 'Cancel Auto analysis';
@@ -86,4 +87,5 @@ export async function verifyAutoInteractions(browser, url, axe) {
   await verifyCancellation(browser, url, axe);
   await verifyFallback(browser, url, axe);
   await verifyLockedAutoHeadroom(browser, url);
+  await verifyLockedAutoExposure(browser, url);
 }
