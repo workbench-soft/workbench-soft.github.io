@@ -4,6 +4,7 @@ import { inspector } from './inspector.ts';
 import { disconnectOutbox } from './outbox-ui.ts';
 import { ReconnectTimer } from './reconnect-timer.ts';
 import { noteRoomFailure } from './room-offline-fallback.ts';
+import { onAppForeground } from './app-lifecycle.ts';
 
 const timers = new WeakMap<EditorState, ReconnectTimer>();
 
@@ -51,16 +52,14 @@ export function bindReconnectLifecycle(s: EditorState, connect: () => Promise<vo
   const offline = () => {
     if (!s.socket && !s.membershipDenied) reconnect(s, connect);
   };
-  const visible = () => {
-    if (document.visibilityState === 'visible') wake();
-  };
   window.addEventListener('online', wake);
   window.addEventListener('offline', offline);
-  document.addEventListener('visibilitychange', visible);
+  // Visible tabs, restored pages and native app resume wake a dropped room connection.
+  const releaseForeground = onAppForeground(wake);
   return () => {
     window.removeEventListener('online', wake);
     window.removeEventListener('offline', offline);
-    document.removeEventListener('visibilitychange', visible);
+    releaseForeground();
     cancelReconnect(s);
   };
 }

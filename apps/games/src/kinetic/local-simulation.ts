@@ -11,6 +11,7 @@ import { localRunStatus, type LocalSimulationContext } from './local-simulation-
 import { advanceLocalSimulation } from './local-simulation-driver.ts';
 import { dispatchLocalSimulation } from './local-simulation-transaction.ts';
 import { registerLocalInspection, refreshLocalInspection } from './inspection-local.ts';
+import { onAppBackground } from './app-lifecycle.ts';
 
 export function createLocalSimulation(s: EditorState) {
   let disposed = false;
@@ -48,10 +49,8 @@ export function createLocalSimulation(s: EditorState) {
   const pause = () => {
     if (context.run?.phase === 'running') dispatchLocalSimulation(context, { t: 'pause' });
   };
-  const visibility = () => {
-    if (document.visibilityState === 'hidden') pause();
-  };
-  document.addEventListener('visibilitychange', visibility);
+  // Hidden tabs, page exit, frozen pages and native app pause all checkpoint a running attempt.
+  const releaseLifecycle = onAppBackground(pause);
   return {
     get blocked() {
       return context.busy;
@@ -84,7 +83,7 @@ export function createLocalSimulation(s: EditorState) {
       disposed = true;
       releaseInspection();
       clearInterval(timer);
-      document.removeEventListener('visibilitychange', visibility);
+      releaseLifecycle();
     },
   };
 }

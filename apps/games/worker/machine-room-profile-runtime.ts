@@ -7,8 +7,8 @@ import { profileLinkResponse, type ProfileAuthorizer } from './machine-profile-l
 import { profileUnlinkResponse } from './machine-profile-unlink.ts';
 import { deliverProfileCredits } from './machine-profile-delivery.ts';
 
-type ProfileEnv = { PROFILES?: DurableObjectNamespace; PROFILE_API_ENABLED?: string };
-function profileTarget(env: ProfileEnv, profileId: string) {
+export type ProfileEnv = { PROFILES?: DurableObjectNamespace; PROFILE_API_ENABLED?: string };
+export function profileTarget(env: ProfileEnv, profileId: string) {
   const namespace = env.PROFILES;
   if (!namespace) throw Error('Profile service unavailable');
   return namespace.get(namespace.idFromName(profileId));
