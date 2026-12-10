@@ -17,6 +17,25 @@ raw WebSocket message from an editor is refused with the same reason.
 
 Public rooms by link have no owner, so every visitor edits and runs.
 
+## Presence and edit leases
+
+Each player sees which parts others have selected or drag. A claimed part gets
+an outline in that player's colour and a badge with a shape and two letters,
+so the claim reads without colour. A dragged part has a solid outline, a
+selected one a dashed outline.
+
+- **Labels** players show as "Player 1", "Player 2" in join order, in your
+  language. The same participant keeps one number across tabs.
+- **Soft lease** select a part another player holds and a notice says
+  "Player 2 is editing this part". You can still edit it; the room settles
+  clashes by revision.
+- **Expiry** a claim lasts 8 seconds after its last refresh. Clients refresh
+  every 4 seconds while something stays selected, so a closed tab frees its
+  parts within 8 seconds.
+- **Viewers** show what they select but cannot hold a drag lease.
+- **Cost** presence is never written to room storage, and each socket sends
+  at most one claim every 150 ms.
+
 ## Modes and rounds
 
 Rooms made before modes existed are free co-op. Specialization, turn and

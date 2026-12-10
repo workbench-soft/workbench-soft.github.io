@@ -8,8 +8,10 @@ import { syncRunOutbox } from './run-outbox-ui.ts';
 import { updateRunClock } from './run-clock-ui.ts';
 import { readSoundFrame } from './sound-frame.ts';
 import { updateTutorial } from './tutorial-bridge.ts';
+import { receivePresenceEvent } from './presence-events.ts';
 
 export function applyRoomEvent(s: EditorState, msg: Incoming) {
+  if (receivePresenceEvent(s, msg)) return;
   if (msg.t === 'frame') {
     if (!acceptRunFrame(s, msg)) return;
     updateGoalProgress(s, msg.progress);
