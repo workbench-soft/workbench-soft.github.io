@@ -22,7 +22,8 @@ export function renderLayersToCanvas<L extends RenderLayer>(
       displayCtx.globalAlpha = item.opacity;
       displayCtx.globalCompositeOperation = item.blend;
       if (draw?.(item)) continue;
-      if (region) {
+      // Keep the dirty destination clip when WebKit needs a whole-source draw for exact pixels.
+      if (region && !navigator.vendor?.startsWith('Apple')) {
         const { x, y, w, h } = region;
         displayCtx.drawImage(item.canvas, x, y, w, h, x, y, w, h);
       } else displayCtx.drawImage(item.canvas, 0, 0);

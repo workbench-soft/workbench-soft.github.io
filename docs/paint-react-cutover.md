@@ -124,14 +124,16 @@ straight RGBA rows. The encoder and decoder process bounded row batches. Existin
 records still open through the native decoder when their PNG layout does not match. The
 portable project format, IndexedDB schema and retained original import bytes are preserved.
 
-The Firefox browser gate closes the compiled editor and loopback server completely, restarts
+The Firefox and WebKit browser gates close the compiled editor and loopback server completely, restarts
 with the same persisted profile through a denying proxy, then compares the full canvas and both
 history directions. Run it against the Paint-only build with `PAINT_BROWSER_DIST=1` and
-`PAINT_BROWSER_ROOT=dist-paint` using `node scripts/paint-browser-cold-restart.mjs firefox`.
+`PAINT_BROWSER_ROOT=dist-paint` using `node scripts/paint-browser-cold-restart.mjs firefox` or the same command with `webkit`.
 
-WebKit 26.0 on Linux passed the single-pixel probe before this change, but its full project
-comparison differed by one level at some stroke edges. Repeat the full project check on
-WebKit and verify physical-device parity separately.
+WebKit 26.5 reproduced a one-level color difference on Undo before restart. The canvas
+backend rounded an antialiased stroke differently for cropped and whole-source drawing.
+Paint uses whole-source draws inside the same dirty destination clip in WebKit so preview,
+Undo/Redo and restored checkpoints use the same compositing path. The complete disconnected
+restart suite passed on Linux WebKit 26.5. Physical Safari and Windows parity remain open.
 
 ## Dialog ownership
 

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Paint preserves stroke-edge colors through Undo, Redo and offline project recovery in WebKit.
+
 - Paint: prevent native text selection on the editing stage from interfering
   with selection resize and other canvas drags.
 
