@@ -59,7 +59,7 @@ jobs:
     needs: [deployment, quota]
     if: needs.deployment.outputs.sha != '' && needs.quota.outputs.run == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -72,7 +72,7 @@ jobs:
         working-directory: apps/games
       - run: mise x -- pnpm exec playwright install --with-deps chromium
         working-directory: apps/games
-      - name: Verify friction clutches on the exact deployed release
+      - name: Verify clutches and cable lessons on the exact deployed release
         working-directory: apps/games
         env:
           KINETIC_RELEASE_SHA: ${{ needs.deployment.outputs.sha }}

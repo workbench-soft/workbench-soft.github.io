@@ -256,5 +256,7 @@ gaps named above now have parts:
 | `articulated-chain` | `chainBead`, `heavyChainLink`         | Colliding beads linked by max-length rope joints, 48 px pitch | #1555 |
 
 Each family has two authored lessons, 2D and 3D render detail, an inspector
-summary and names in 9 languages (#1548, #1552, #1555). Real-device play,
-screen readers and manual acceptance of these parts stay unverified.
+summary and names in 9 languages (#1548, #1552, #1555). The six lessons
+passed a real two-client Chromium run with the local Worker. See the
+[release ledger](08-status.md#w03--m03m04-mechanical-catalogue-2026-12-10-aedt)
+for the exact missions and outstanding production and device acceptance.
