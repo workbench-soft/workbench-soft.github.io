@@ -1,3 +1,5 @@
+import { inspectorProjectCopy } from './inspector-project-copy.ts';
+
 export function InspectorProject() {
   return (
     <>
@@ -5,7 +7,7 @@ export function InspectorProject() {
       <div id="campaign-progress-panel"></div>
       <div id="part-budget-panel"></div>
       <div class="field">
-        Physics <output>60 Hz</output>
+        {inspectorProjectCopy().physics} <output>60 Hz</output>
       </div>
       <div id="sound-panel"></div>
       <div id="rejected-edits-panel"></div>
