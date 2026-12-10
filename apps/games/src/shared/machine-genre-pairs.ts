@@ -26,4 +26,7 @@ export const GENRE_PAIRS: Partial<Record<Kind, readonly Kind[]>> = {
   aquarium: ['billiardBall', 'cannonball'],
   ropeBucket: ['ropeAnchor', 'beachBall'],
   hoopRing: ['basket', 'cannonball'],
+  nail: ['plank', 'looseWheel'],
+  plank: ['nail', 'ropeAnchor'],
+  looseWheel: ['nail', 'ball'],
 };

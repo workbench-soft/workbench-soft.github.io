@@ -36,6 +36,14 @@ add new chains.
 Guide: [Kinetic genre parts](../apps/games/docs/kinetic-genre-parts.md).
 Spec: [Genre parity](../specs/kinetic-studio/16-genre-parity.md).
 
+## Kinetic nails, planks and loose wheels
+
+A nail pins a loose plank or wheel where you put it, and the part turns
+freely. Planks stretch into seesaws of any length, and ropes tie to their ends.
+
+Guide: [Kinetic genre parts](../apps/games/docs/kinetic-genre-parts.md).
+Spec: [Genre parity](../specs/kinetic-studio/16-genre-parity.md).
+
 ## Kinetic workbench camera
 
 Fit All frames the mechanism and mission targets, including on compact screens
