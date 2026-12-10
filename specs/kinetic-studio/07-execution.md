@@ -35,6 +35,8 @@ background completion. Отмечать DONE после merge + проверки
 | W13 Accessibility/i18n P0    | A01, U01–04      | accessibility audit, localization, responsive/manual testing; parallel audits, patches coordinate W07/W11      |
 | W14 Security & operations P0 | S02, Q02–03      | threat model, abuse/fuzz, quotas, release/runbook, no secrets; W09/W10 interfaces                              |
 | W15 Release verification P0  | all              | independent acceptance, devices, soak, rollback, deployment evidence; after feature gates                      |
+| W16 Spatial 3D P1            | S3D01–08         | `space`, z/quaternion, Rapier adapter, colliders, 3D editor, protocol; W02 schema, W07 editor, W08 models      |
+| W17 Walled challenges P1     | CH01–07          | terrain/zones/sockets/hole goal, placement checks, chapter; W05 data; CH05 after W16 S3D04                     |
 
 Не начинать W06 с переписывания legacy generator. Не начинать W08
 с массового импорта тяжёлых ассетов. Не реализовывать W09 через
