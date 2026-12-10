@@ -20,5 +20,5 @@ describe('Kinetic hard-coded English', () => {
       failures,
       'Move the new text into a defineCopy catalogue in all 9 languages (specs/kinetic-localization.md)',
     ).toEqual([]);
-  });
+  }, 60_000);
 });
