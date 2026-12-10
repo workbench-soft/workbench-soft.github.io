@@ -12,6 +12,7 @@ import { openContainingDetails } from './inspector-reveal.ts';
 import { revealPanel } from './panel-ui.ts';
 import { localRoom } from './local-route.ts';
 import { roomPolicy, sendPolicy } from './room-policy-state.ts';
+import { consumeTogether } from './together-launch.ts';
 
 const rendered = new WeakMap<EditorState, string>();
 
@@ -44,6 +45,7 @@ export function updateRoomAccess(s: EditorState) {
   const local = localRoom(s.room);
   const policy = roomPolicy(s);
   const key = JSON.stringify([secure, role, s.room, policy]);
+  consumeTogether(s, share);
   if (rendered.get(s) === key) return;
   render(
     h(RoomAccess, {

@@ -20,4 +20,6 @@ export type CampaignMission = Omit<CuratedMetadata, 'hints'> & {
   version: 1;
   title: string;
   fingerprint: string;
+  /** Player parts in the reference solution. The map awards its efficiency star at or below it. */
+  par: number;
 };

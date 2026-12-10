@@ -1,3 +1,16 @@
+## Kinetic landing, campaign map and results
+
+- **Landing:** The start dialog opens with what Kinetic is, a runnable ball-and-dominoes preview, and four ways in: Continue, Campaign, Sandbox and Play together.
+- **Continue:** Reopens the last other workshop or local draft from this device, or returns to the current build.
+- **Campaign map:** Ten illustrated chapters show solved missions, stars, difficulty range and minutes. The first unfinished chapter is marked Recommended, and every chapter stays open.
+- **Stars:** Solve a mission (1), use at most two hints (2), and use no more parts than its par (3). Stars stay on this device.
+- **Skip for now:** Moves to the next mission and marks the skipped one; a later win clears the mark.
+- **Results:** The win panel shows stars, parts, time, a personal best, and Replay, Next mission, Back to the campaign map and Invite.
+- **Android and iOS:** Back closes the open dialog first, and returning to the app refreshes campaign progress.
+
+Guide: [Kinetic campaign](kinetic-campaign.md).
+Spec: [product flow](../../../specs/kinetic-studio/product-flow.md).
+
 ## Kinetic saved part groups
 
 Kinetic’s 3D compass toggles orbit and shows the current orientation. Drag to rotate, twist two fingers to roll, or choose a rotation direction in the View menu.

@@ -35,6 +35,7 @@ export async function publishedCampaign(): Promise<CampaignMission[]> {
         version: 1 as const,
         title: puzzle.level.title,
         fingerprint: await conceptFingerprint(puzzle.level),
+        par: puzzle.solution.length,
       };
     }),
   );

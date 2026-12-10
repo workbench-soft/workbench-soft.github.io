@@ -4,7 +4,10 @@ import { CampaignFilters } from './CampaignFilters.tsx';
 import { CampaignProgressScope } from './CampaignProgressScope.tsx';
 import type { RoomCampaignHistory } from '../../kinetic/room-campaign-history.ts';
 import { CampaignMap } from './CampaignMap.tsx';
-import { filteredCampaign, initialCampaignFilters, recommendedMission } from '../../kinetic/campaign-browser-model.ts';
+import { filteredCampaign, initialCampaignFilters } from '../../kinetic/campaign-browser-model.ts';
+import { recommendedPathMission } from '../../kinetic/campaign-map-model.ts';
+import type { RecentProject } from '../../kinetic/recent-project-record.ts';
+import { useCampaignSkips } from './use-campaign-skips.ts';
 import type { GuestProfile } from '../../kinetic/guest-profile-client.ts';
 import type { CampaignRecord } from '../../kinetic/campaign-notebook.ts';
 
@@ -13,6 +16,7 @@ type Props = {
   connected: boolean;
   completed: ReadonlySet<number>;
   records: CampaignRecord[];
+  projects: RecentProject[];
   roomHistory?: RoomCampaignHistory;
   roomConnected?: boolean;
   profile?: GuestProfile;
@@ -30,7 +34,9 @@ export function CuratedCampaign(props: Props) {
       ? new Set(props.roomHistory!.completed)
       : props.completed;
   const missions = filteredCampaign(filters, completed);
-  const recommendation = recommendedMission(completed);
+  const skips = useCampaignSkips();
+  const recommendation = recommendedPathMission(completed, skips);
+  const records = shared || personal ? [] : props.records;
   return (
     <>
       <p>Build from gravity experiments to complete causal machines. Difficulty and time are author estimates.</p>
@@ -58,8 +64,11 @@ export function CuratedCampaign(props: Props) {
         </p>
       )}
       <CampaignMap
+        {...props}
         selected={filters.chapter}
         completed={completed}
+        records={records}
+        skips={skips}
         onSelect={(chapter) => setFilters({ ...filters, chapter })}
       />
       <CampaignFilters value={filters} onChange={setFilters} />
@@ -72,12 +81,7 @@ export function CuratedCampaign(props: Props) {
           </button>
         </p>
       )}
-      <CampaignCards
-        {...props}
-        completed={completed}
-        records={shared || personal ? [] : props.records}
-        missions={missions}
-      />
+      <CampaignCards {...props} completed={completed} records={records} skips={skips} missions={missions} />
     </>
   );
 }

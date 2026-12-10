@@ -2150,3 +2150,25 @@ Branch `kinetic-w02-contracts`. Contract: [room round record](room-round-contrac
 Remaining: W09 host commands for `startRound`/`endRound`, N06–N08 runtime
 behaviour, per-competitor worlds, production room verification (live room
 suites run only in the daily CI sweep under the quota policy).
+
+### W11 / P02, C05, P07 landing, map, results and native shell (2026-12-10 AEDT)
+
+This entry's PR ships the W11 coding criteria on top of guided practice
+([#831](https://github.com/workbench-soft/workbench-soft.github.io/pull/831)):
+
+- **P02 landing:** the start dialog opens with a runnable preview and
+  Continue, Campaign, Sandbox and Play together, in all nine languages.
+- **C05 map and progression:** ten illustrated chapters with solved and star
+  totals, a recommended path, open chapters and Skip for now.
+- **Results:** stars from solve, hints and the public par, best parts and
+  time, and Replay, Next, Map and Invite. W07's timeout panel covers failure.
+- **P07 platforms:** Android Back closes dialogs first, local workshops
+  run in the app, and resume refreshes campaign progress.
+
+Local evidence: tsc, the W11 model, copy, skip and native-shell tests, the
+catalogue sync and the architecture guard. Still **unverified**: the P01
+independent human study (needs recruited players), physical Android and iOS
+devices, screen readers and production smoke. Native online rooms stay
+blocked on W14 identity, since membership uses same-origin cookies. Stars
+stay on this device until W10 profile sync. W11 and #389 stay PARTIAL until
+that acceptance is recorded.
