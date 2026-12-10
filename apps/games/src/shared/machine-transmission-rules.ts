@@ -8,12 +8,17 @@ export function transmissionType(a: Part, b: Part) {
   const kind = mechanicalChannel(a.kind);
   return kind && kind === mechanicalChannel(b.kind) ? kind : undefined;
 }
+/** The longest belt, between pulley centres, in world px. */
+export const MAX_BELT_LENGTH = 480;
+
 export function validSpacing(a: Part, b: Part) {
   const kind = transmissionType(a, b);
   if (kind === 'rack') return rackSpacing(a, b);
   const distance = Math.hypot(a.x - b.x, a.y - b.y);
   const sum = (PARTS[a.kind].w + PARTS[b.kind].w) / 2;
-  return kind === 'gear' ? Math.abs(distance - sum) <= 5 : kind === 'belt' && distance >= sum + 5 && distance <= 480;
+  return kind === 'gear'
+    ? Math.abs(distance - sum) <= 5
+    : kind === 'belt' && distance >= sum + 5 && distance <= MAX_BELT_LENGTH;
 }
 // A legacy Motor wheel only needs a physical axle when it drives a belt.
 export function beltMotorIds(parts: readonly Part[], links: readonly Link[]) {

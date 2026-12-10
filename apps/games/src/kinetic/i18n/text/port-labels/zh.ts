@@ -39,7 +39,7 @@ export default {
   snapSent: '已发送传动间距更改。移动保存后再连接端口。',
   hoistRange: '{port}：负载至少在下方 40 px，水平偏差不超过 32 px；绳长 40–480 px。',
   gearRange: '齿轮中心距：{min}–{max} px。',
-  beltRange: '皮带轮中心距：{min}–480 px。',
+  beltRange: '皮带轮中心距：{min}–{max} px。',
   rackRange: '齿条：沿轴向不超过 {reach} px；齿距 {spacing} ± 5 px。',
   airRange: '气管：最长 {max} px；从出气口接到进气口。',
   wireRange: '信号线：从输出接到输入；距离不限。',

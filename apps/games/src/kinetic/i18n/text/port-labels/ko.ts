@@ -39,7 +39,7 @@ export default {
   snapSent: '구동 간격 변경을 보냈습니다. 이동이 저장되면 포트를 연결하세요.',
   hoistRange: '{port}: 하중은 40 px 이상 아래, 가로 32 px 이내. 로프 40–480 px.',
   gearRange: '기어 중심 간격: {min}–{max} px.',
-  beltRange: '풀리 중심 간격: {min}–480 px.',
+  beltRange: '풀리 중심 간격: {min}–{max} px.',
   rackRange: '랙: 축 방향으로 {reach} px 이내. 톱니 간격 {spacing} ± 5 px.',
   airRange: '공기 호스: 최대 {max} px. 공기 출구에서 공기 입구로.',
   wireRange: '신호선: 출력에서 입력으로. 거리 제한 없음.',

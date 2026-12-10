@@ -48,7 +48,7 @@ const en = {
   snapSent: 'Drive spacing change sent. Connect the ports after the move is saved.',
   hoistRange: '{port}: load at least 40 px below, within 32 px horizontally; rope 40–480 px.',
   gearRange: 'Gear centres: {min}–{max} px.',
-  beltRange: 'Pulley centres: {min}–480 px.',
+  beltRange: 'Pulley centres: {min}–{max} px.',
   rackRange: 'Rack: within {reach} px along its axis; tooth spacing {spacing} ± 5 px.',
   airRange: 'Air hose: at most {max} px; AIR OUT to AIR IN.',
   wireRange: 'Signal wire: OUT to IN; no distance limit.',

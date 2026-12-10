@@ -40,7 +40,7 @@ export default {
   snapSent: 'Endring av drivavstand sendt. Koble portene når flyttingen er lagret.',
   hoistRange: '{port}: last minst 40 px under, høyst 32 px til siden; tau 40–480 px.',
   gearRange: 'Tannhjulsentre: {min}–{max} px.',
-  beltRange: 'Reimskivesentre: {min}–480 px.',
+  beltRange: 'Reimskivesentre: {min}–{max} px.',
   rackRange: 'Tannstang: høyst {reach} px langs aksen; tannavstand {spacing} ± 5 px.',
   airRange: 'Luftslange: høyst {max} px; LUFT UT til LUFT INN.',
   wireRange: 'Signalledning: UT til INN; ingen avstandsgrense.',

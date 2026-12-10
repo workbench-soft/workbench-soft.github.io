@@ -40,7 +40,7 @@ export default {
   snapSent: '駆動間隔の変更を送りました。移動が保存されたらポートをつないでください。',
   hoistRange: '{port}：荷は 40 px 以上下、横のずれは 32 px 以内。ロープは 40–480 px。',
   gearRange: 'ギアの中心間：{min}–{max} px。',
-  beltRange: 'プーリーの中心間：{min}–480 px。',
+  beltRange: 'プーリーの中心間：{min}–{max} px。',
   rackRange: 'ラック：軸方向に {reach} px 以内。歯の間隔 {spacing} ± 5 px。',
   airRange: 'エアホース：最大 {max} px。空気出口から空気入口へ。',
   wireRange: '信号線：出力から入力へ。距離の制限なし。',
