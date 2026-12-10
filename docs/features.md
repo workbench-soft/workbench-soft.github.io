@@ -19,6 +19,14 @@ through end handles or the inspector, and can be mirrored.
 Guide: [Kinetic genre parts](../apps/games/docs/kinetic-genre-parts.md).
 Spec: [Genre parity](../specs/kinetic-studio/16-genre-parity.md).
 
+## Kinetic genre goals and works-with cards
+
+Missions ask to light, pop, blast, fill, reach, launch, hit, protect, balance,
+break or cut. Library cards show which parts work together.
+
+Guide: [Kinetic genre parts](../apps/games/docs/kinetic-genre-parts.md).
+Spec: [Genre parity](../specs/kinetic-studio/16-genre-parity.md).
+
 ## Kinetic workbench camera
 
 Fit All frames the mechanism and mission targets, including on compact screens

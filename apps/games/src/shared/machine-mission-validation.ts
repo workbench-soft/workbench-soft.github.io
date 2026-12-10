@@ -9,6 +9,7 @@ import { isGoalEvidence } from './machine-goal-evidence.ts';
 import { missionInputEvents } from './machine-input-validation.ts';
 import { worldConditionsIssue } from './machine-world-conditions.ts';
 import { terrainIssue } from './machine-terrain-validation.ts';
+import { genreGoalIssue } from './machine-genre-goal-types.ts';
 
 const bounded = (n: unknown) => typeof n === 'number' && Number.isInteger(n) && n >= 0 && n <= LIMIT;
 const coordinate = (n: unknown) => typeof n === 'number' && Number.isFinite(n) && Math.abs(n) <= WORLD;
@@ -17,7 +18,8 @@ function goalIssue(goal: Goal, ids: Set<string>, known: Set<string>, roles: Set<
   if (!validGoalTolerance(goal)) return 'invalid goal tolerance';
   if (!ids.has(goal.id)) return 'unknown goal part ' + goal.id;
   if (!coordinate(goal.x) || !coordinate(goal.y)) return 'invalid goal coordinates';
-  if (!['deliver', 'topple', 'spin', 'stop', 'hole'].includes(goal.kind)) return 'invalid goal kind';
+  const kindIssue = genreGoalIssue(goal);
+  if (kindIssue) return kindIssue;
   if (goal.kind === 'spin' && (!Number.isFinite(goal.spin) || goal.spin === 0)) return 'invalid spin threshold';
   if (goal.maxSpeed !== undefined && (!Number.isFinite(goal.maxSpeed) || goal.maxSpeed < 0)) return 'invalid speed';
   if (goal.motion !== undefined && goal.motion !== 'up') return 'invalid motion';
