@@ -2108,14 +2108,29 @@ passed 341 tests, including the catalogue audit, all authored references,
 the GPU geometry gate and the three cable families.
 
 The same browser test now runs on main and in the quota-guarded W03
-production suite. Exact-release acceptance for these six missions remains
-open until that suite passes. Physical-device play and screen-reader
-checks are also open. On 2:1 and 3:1 blocks, native one-way travel stops
+production suite. In [Games run 48509013498](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48509013498),
+the build and [deployment](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48509013498/job/149024448493)
+passed at commit `343b952f`. The full local Games suite passed 4,716 tests.
+On that exact production bundle, all six lessons won, saved, and restored
+victory after reloading in solo mode. The browser blocked room writes
+and sockets during the test. The quota-guarded live-room run,
+physical-device play, and screen-reader checks are still open.
+On 2:1 and 3:1 blocks, native one-way travel stops
 now cap each strand if the other load reaches its sheave. In the jam
 fixture, peak overrun fell from 81–182 px to under 4 px, and steady-state
 overrun is under 1 px. The room reserves the pulley and both stops. Replay
 engine v36 applies the fix and rejects incompatible v35 run checkpoints
-under the existing version policy. Keep [W03 / #381](https://github.com/workbench-soft/workbench-soft.github.io/issues/381)
+under the existing version policy.
+
+Two appended lessons exercise the M03 combined-device routes. In −316,
+the ball breaks the optical beam, the delay relay powers the conveyor,
+and that same ball reaches the receiver after contacting the conveyor.
+In −317, the glass marble passes through the sizing gate and settles in
+a padded basket while the bowling ball stays in the gate's jaws. Both
+use the existing parts and count as authored examples. Reference tests
+reject wiring round the relay or omitting the gate.
+
+Keep [W03 / #381](https://github.com/workbench-soft/workbench-soft.github.io/issues/381)
 open for the remaining acceptance.
 
 ## 2026-12-10 W08/V01–V02: models, LOD, materials and motion
