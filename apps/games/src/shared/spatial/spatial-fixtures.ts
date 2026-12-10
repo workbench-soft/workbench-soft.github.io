@@ -28,12 +28,28 @@ export function spatialFixture(n: number): Blueprint {
   const ramps = 2 + (n % 4);
   for (let i = 0; i < ramps; i++) {
     const q = tilt(r);
-    parts.push({ id: `ramp-${i}`, kind: 'ramp', x: 220 + r() * 600, y: 400 + r() * 380, z: (r() - 0.5) * 200, a: 0, q });
+    parts.push({
+      id: `ramp-${i}`,
+      kind: 'ramp',
+      x: 220 + r() * 600,
+      y: 400 + r() * 380,
+      z: (r() - 0.5) * 200,
+      a: 0,
+      q,
+    });
   }
   const movers = 4 + (n % 9);
   for (let i = 0; i < movers; i++) {
     const kind = MOVERS[(n + i) % MOVERS.length];
-    parts.push({ id: `${kind}-${i}`, kind, x: 220 + r() * 600, y: 80 + r() * 260, z: (r() - 0.5) * 160, a: 0, q: tilt(r) });
+    parts.push({
+      id: `${kind}-${i}`,
+      kind,
+      x: 220 + r() * 600,
+      y: 80 + r() * 260,
+      z: (r() - 0.5) * 160,
+      a: 0,
+      q: tilt(r),
+    });
   }
   return { parts, links: [], space: 'spatial' };
 }

@@ -23,7 +23,11 @@ const configFor = (kind: string) => {
 };
 const bundleOf = (kind: string) => {
   const dir = join(out, kind);
-  execFileSync('pnpm', [...configFor(kind), 'deploy', '--dry-run', '--outdir', dir], { cwd: root, shell: true, stdio: 'inherit' });
+  execFileSync('pnpm', [...configFor(kind), 'deploy', '--dry-run', '--outdir', dir], {
+    cwd: root,
+    shell: true,
+    stdio: 'inherit',
+  });
   return dir;
 };
 type Report = Record<string, string[]>;
@@ -32,7 +36,10 @@ chooseCompatRapier();
 await loadRapier();
 const node = determinismReport();
 if (process.argv.includes('--write'))
-  writeFileSync(goldenFile, JSON.stringify({ engine: SPATIAL_ENGINE, ticks: DETERMINISM_TICKS, hashes: node }, null, 2) + '\n');
+  writeFileSync(
+    goldenFile,
+    JSON.stringify({ engine: SPATIAL_ENGINE, ticks: DETERMINISM_TICKS, hashes: node }, null, 2) + '\n',
+  );
 const golden: Report = JSON.parse(readFileSync(goldenFile, 'utf8')).hashes;
 const results: [string, Report][] = [['node', node]];
 
@@ -47,7 +54,11 @@ const server = createServer((req, res) => {
   res.end(req.url === '/index.js' ? bundle : '<!doctype html><title>spatial</title>');
 }).listen(0);
 const origin = `http://127.0.0.1:${(server.address() as { port: number }).port}`;
-for (const [name, engine] of [['chromium', chromium], ['firefox', firefox], ['webkit', webkit]] as const) {
+for (const [name, engine] of [
+  ['chromium', chromium],
+  ['firefox', firefox],
+  ['webkit', webkit],
+] as const) {
   const browser = await engine.launch();
   const page = await browser.newPage();
   await page.goto(origin + '/');
@@ -64,7 +75,10 @@ const port = 8790 + Math.floor(Math.random() * 100);
 const dev = spawn('pnpm', [...configFor('worker'), 'dev', '--port', String(port)], { cwd: root, shell: true });
 try {
   for (let attempt = 0; attempt < 120; attempt++) {
-    const report = await fetch(`http://127.0.0.1:${port}/`).then((r) => (r.ok ? r.json() : undefined), () => undefined);
+    const report = await fetch(`http://127.0.0.1:${port}/`).then(
+      (r) => (r.ok ? r.json() : undefined),
+      () => undefined,
+    );
     if (report) {
       results.push(['workerd', report]);
       break;

@@ -5,7 +5,9 @@ import * as glue from '@dimforge/rapier3d-deterministic/rapier_wasm3d_bg.js';
 import wasm from '@dimforge/rapier3d-deterministic/rapier_wasm3d_bg.wasm';
 import type { RapierApi } from '../src/shared/spatial/rapier-load.ts';
 
-const instance = new WebAssembly.Instance(wasm, { './rapier_wasm3d_bg.js': glue as unknown as WebAssembly.ModuleImports });
+const instance = new WebAssembly.Instance(wasm, {
+  './rapier_wasm3d_bg.js': glue as unknown as WebAssembly.ModuleImports,
+});
 glue.__wbg_set_wasm(instance.exports);
 
 export default { ...RAPIER, init: async () => {} } as unknown as RapierApi;
