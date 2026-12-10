@@ -26,6 +26,7 @@ describe('W02 instance parameter registry', () => {
       'beltGenerator',
       'bumpRunner',
       'camFollower',
+      'cannon',
       'cyclingLift',
       'cyclingPusher',
       'dampedSpring',
@@ -54,6 +55,7 @@ describe('W02 instance parameter registry', () => {
       'stiffSpring',
       'switchedGear',
       'switchedPulley',
+      'toyGun',
       'windmill',
     ]);
   });

@@ -1,5 +1,6 @@
 import { PARTS } from './machine-catalog.ts';
 import { LAUNCH_ANGLE, LAUNCH_SPEED } from './machine-launcher-profile.ts';
+import { launcherCopy } from '../kinetic/launcher-copy.ts';
 
 type Kind = keyof typeof PARTS;
 export type LaunchParameter = Readonly<{
@@ -22,7 +23,7 @@ export function launchParameters(kind: Kind): readonly LaunchParameter[] | undef
         Object.freeze({
           key: 'launchSpeed',
           kind: 'number',
-          label: 'Muzzle speed',
+          label: launcherCopy('en').launchSpeed,
           unit: 'px/s',
           ...LAUNCH_SPEED,
           defaultValue: profile.speed,
@@ -30,7 +31,7 @@ export function launchParameters(kind: Kind): readonly LaunchParameter[] | undef
         Object.freeze({
           key: 'launchAngle',
           kind: 'number',
-          label: 'Elevation',
+          label: launcherCopy('en').launchAngle,
           unit: 'deg',
           ...LAUNCH_ANGLE,
           defaultValue: profile.angle,
