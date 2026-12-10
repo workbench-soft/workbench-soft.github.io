@@ -93,3 +93,13 @@ compares the last durable draft and Recent metadata byte for byte, checks the
 unsaved indicator and fallback export, and verifies exact pixels and Undo/Redo
 after a subsequent checkpoint and reload. Deterministic controller tests model
 quota rejection both with and without an intervening edit.
+
+### Interrupted Recent deletion (P10.2)
+
+The browser regression must abort a native IndexedDB deletion after the Recent
+metadata request succeeds, verify that the original project and its metadata
+remain unchanged, and leave an unrelated project untouched. The same dialog
+must report the failed removal, retain the row, and allow an explicit retry.
+A successful retry must remove both records atomically. The test uses isolated
+synthetic projects and does not change the existing storage format or behavior.
+Hosted browser results remain required before recording acceptance.

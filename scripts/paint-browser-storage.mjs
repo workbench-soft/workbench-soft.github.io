@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { verifyModelCache } from './paint-browser-model-cache.mjs';
+import { verifyRecentDeletionFailure } from './paint-browser-recent-delete-failure.mjs';
 
 export async function verifyRecovery(page) {
   const result = await page.evaluate(async () => {
@@ -49,4 +50,5 @@ export async function verifyRecovery(page) {
   assert.deepEqual(result.allEntries[0], { id: 'browser-new', updated: 2, name: 'New artwork' });
   console.log('Native IndexedDB and idb recovery schema interoperability passed');
   await verifyModelCache(page.context().browser(), page.url());
+  await verifyRecentDeletionFailure(page.context().browser(), page.url());
 }
