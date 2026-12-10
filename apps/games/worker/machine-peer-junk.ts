@@ -4,7 +4,7 @@ import { markPeerClosing, type Peer } from './machine-peer-access.ts';
 export const INVALID_BURST = 32;
 export const INVALID_REFILL_MS = 250;
 export const INVALID_CLOSE_CODE = 1008;
-export const INVALID_CLOSE_REASON = 'Too many invalid messages';
+export const INVALID_CLOSE_REASON = 'invalid-message-budget-exhausted';
 
 export type InvalidBucket = { at: number; tokens: number };
 

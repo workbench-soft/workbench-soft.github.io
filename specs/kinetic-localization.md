@@ -59,6 +59,18 @@ errors reach the person through stable codes mapped to catalogue keys.
 
 ## Changes
 
+### 2026-12-10 Use stable multiplayer diagnostics
+
+- Invalid turn order, unknown round level, active-round conflicts and invalid
+  round settings use stable error codes (`turn-order-empty`,
+  `round-level-unknown`, `round-already-active`, `round-settings-invalid`).
+  Do not render these codes as UI text; map them through a catalogue when
+  exposing an error to a player.
+- WebSocket policy close 1008 uses `invalid-message-budget-exhausted`; the
+  existing client disconnect/reconnect behavior is unchanged. Round storage
+  and transition logs use stable event identifiers. The literal baseline and
+  ratchet remain unchanged.
+
 ### 2026-12-10 Bring every Kinetic string to 9 languages (W13, #391)
 
 - **Why** A01 asks for EN/RU at least, then the Games languages; the org rule

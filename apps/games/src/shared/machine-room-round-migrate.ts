@@ -15,7 +15,7 @@ export const roundClock: RoundClock = {
 
 export async function roundLevel(id: number): Promise<RoundLevel> {
   const identity = id === -1 ? undefined : await currentMissionProgressIdentity(id);
-  if (id !== -1 && !identity) throw new Error('Unknown Kinetic round level');
+  if (id !== -1 && !identity) throw new Error('round-level-unknown');
   return { id, seed: isV2Level(id) ? v2Seed(id) : null, identity: identity ?? null };
 }
 
