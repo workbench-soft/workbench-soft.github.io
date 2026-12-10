@@ -74,3 +74,27 @@ a representative 240-part scene before claiming visual/performance acceptance.
 The full art bible, textures, all catalogue models and motion remain open.
 This is an implementation slice, not complete V01. Use main-first guarded merge
 and verify main checks and production separately.
+
+## 2026-12-10 — W08/V01 2D material parity
+
+The Canvas renderer currently applies the same bright gradient and sphere
+glint to every material, including cork and foam. Share the 3D material
+classification with the Canvas renderer, without importing Three.js into 2D.
+Use a restrained matte fill for wood and soft materials, a subtle satin
+gradient for rubber, and differentiated polished gradients for metal and
+glass. Unclassified parts and green challenge receivers retain their existing
+fills. Matte spheres do not get a specular glint; rubber, glass and metal
+glints scale with part dimensions. Keep the existing outlines, interaction
+marks, labels, geometry, alpha and selection feedback. Crate seams should
+also appear in the Canvas rendering and library preview.
+
+Avoid allocating a CanvasGradient for matte surfaces; all other parts use
+at most one gradient, as before. Test actual fill and highlight selection,
+receiver precedence, bounded glint dimensions and fallback appearance.
+Verify Canvas and accelerated visual comparisons at representative zooms;
+the code does not establish manual contrast, frame time or GPU acceptance.
+
+Prior slice #1578 is merged. Its five material regression tests passed in
+Games 48456374180 on main be5ff6f9; the suite still failed the unrelated
+localization ratchet in multiplayer files, so production was skipped.
+Do not claim the current release verified.
