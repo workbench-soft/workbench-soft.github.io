@@ -6,7 +6,14 @@ import { resolveTerrain } from '../shared/machine-terrain-resolve.ts';
 import { terrainPolygons } from '../shared/machine-terrain-geometry.ts';
 import { doorShift } from '../shared/machine-terrain-doors.ts';
 
-const COLORS: Record<TerrainMaterial, number> = { stone: 0x6b7380, wood: 0x8a6238, metal: 0x6d8b9a, rubber: 0x4a3c4d };
+const COLORS: Record<TerrainMaterial, number> = {
+  stone: 0x6b7380,
+  brick: 0x8c4536,
+  wood: 0x8a6238,
+  dirt: 0x6a5238,
+  metal: 0x6d8b9a,
+  rubber: 0x4a3c4d,
+};
 const DEPTH = 48;
 type Built = { level: Level; group: Group; doors: { mesh: Mesh; piece: TerrainPiece }[] };
 const built = new WeakMap<Scene, Built>();

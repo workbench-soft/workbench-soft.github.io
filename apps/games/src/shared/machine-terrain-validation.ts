@@ -7,7 +7,7 @@ import { ID, kinds, poseIssue, sizeIssue, tunnelIssue } from './machine-terrain-
 
 function pieceIssue(piece: TerrainPiece, spatial: boolean, partIds: Set<string>) {
   if (!['box', 'ramp', 'arc', 'polygon'].includes(piece.shape)) return 'invalid terrain shape';
-  if (!['stone', 'wood', 'metal', 'rubber'].includes(piece.material)) return 'invalid terrain material';
+  if (!(T.TERRAIN_MATERIAL_NAMES as readonly string[]).includes(piece.material)) return 'invalid terrain material';
   if (piece.shape === 'polygon' && !convexPoints(piece.points)) return 'terrain polygon must be convex';
   if (piece.shape !== 'polygon' && piece.points !== undefined) return 'points on a non-polygon';
   if (piece.door !== undefined && !partIds.has(piece.door?.signalFrom)) return 'door without a locked signal source';
