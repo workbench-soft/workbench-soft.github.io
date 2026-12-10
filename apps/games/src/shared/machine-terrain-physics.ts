@@ -13,10 +13,13 @@ import {
 import { recordPhysicsEvent } from './machine-physics-events.ts';
 import { PPM, type Entry } from './machine-physics-bodies.ts';
 import { createDoors } from './machine-terrain-doors.ts';
+import { DIRT, dirtDrag, joinObservers } from './machine-terrain-dirt.ts';
 
 export const TERRAIN_MATERIALS: Record<TerrainMaterial, { friction: number; restitution: number }> = {
   stone: { friction: 0.6, restitution: 0.1 },
+  brick: { friction: 0.65, restitution: 0.08 },
   wood: { friction: 0.5, restitution: 0.2 },
+  dirt: { friction: 1, restitution: 0 },
   metal: { friction: 0.25, restitution: 0.15 },
   rubber: { friction: 0.9, restitution: 0.65 },
 };
@@ -45,6 +48,7 @@ export function createTerrain(world: World, items: Body[], entries: Entry[]): ((
   if (!terrain || (!terrain.terrain.length && !terrain.zones.length)) return undefined;
   for (const piece of terrain.terrain.filter((item) => !item.door)) {
     const body = world.createBody({ type: 'static' });
+    if (piece.material === 'dirt') body.setUserData(DIRT);
     for (const poly of terrainPolygons(piece))
       body.createFixture(new Polygon(poly.map(([x, y]) => ({ x: x / PPM, y: y / PPM }))), fixture(piece));
   }
@@ -55,11 +59,8 @@ export function createTerrain(world: World, items: Body[], entries: Entry[]): ((
     fixture,
   );
   const zones = observeZones(items, terrain.zones, entries);
-  if (!doors || !zones) return doors ?? zones;
-  return () => {
-    zones();
-    doors();
-  };
+  const dirt = terrain.terrain.some((piece) => piece.material === 'dirt') ? dirtDrag(entries) : undefined;
+  return joinObservers([zones, doors, dirt]);
 }
 
 function observeZones(items: Body[], zones: readonly Zone[], entries: Entry[]): (() => void) | undefined {

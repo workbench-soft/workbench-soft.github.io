@@ -8,6 +8,8 @@ export type TerrainPalette = Record<TerrainMaterial | ZoneKind | 'socket' | 'lab
 
 const LOOKS: TerrainPalette = {
   stone: { fill: '#5d6470', line: '#8d95a3', angle: Math.PI / 4, gap: 10, cross: true },
+  brick: { fill: '#7c3f32', line: '#b8705d', angle: Math.PI / 6, gap: 8, cross: true },
+  dirt: { fill: '#5a4630', line: '#8c7353', angle: -Math.PI / 6, gap: 4 },
   wood: { fill: '#7a5733', line: '#a88052', angle: 0, gap: 7 },
   metal: { fill: '#55707f', line: '#9fc2d4', angle: -Math.PI / 4, gap: 6 },
   rubber: { fill: '#3e3340', line: '#8a6f8f', angle: Math.PI / 2, gap: 5 },

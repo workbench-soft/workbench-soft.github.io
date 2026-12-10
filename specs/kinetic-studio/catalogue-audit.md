@@ -279,3 +279,13 @@ W03 catapults and chains: `runnerWheel`, `bumpRunner`, `drumTreadmill`,
 `windmill`, `handCrank`, `beltGenerator` and `beltFan`. They sit in the
 rotation families `belt-runner`, `belt-generator` and `wind-rotor`.
 Authored missions −321 to −325 use them as starting or solution parts. Names, library text and lessons ship in 9 languages.
+
+## W18 G08 household electrics
+
+G08 adds 7 kinds in `APPLIANCE_PARTS`, listed in `DEVICE_PARTS` after the
+G07 runners and the G01 fire parts: `wallSocket`, `powerStrip`,
+`deskLamp`, `toaster`, `vacuumCleaner`, `kitchenMixer` and
+`electricMotor`. They sit in the families `mains-power` (electrical),
+`appliance` and `electric-drive` (combined devices). Authored missions
+−329 to −331 use them as starting or solution parts. Names, library text
+and lessons ship in 9 languages.

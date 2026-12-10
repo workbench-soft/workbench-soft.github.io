@@ -272,6 +272,9 @@ cargo, clockwork runs down, mice follow toy cheese, and spring jumpers
 launch when they have support. Belt runners turn a belt from a squirrel
 wheel, a mouse motor, a running drum, a windmill or a hand crank. A belt
 generator sends a signal while it turns, and belts slip under overload.
+Household electrics run from a wall socket that a hit or a click
+switches: a power strip feeds a desk lamp, a toaster, a vacuum cleaner,
+a kitchen mixer and an electric motor.
 The mission selector includes a workshop exercise for each new part.
 
 Some missions change the world itself. Gravity runs from 0 to 2 g and air
