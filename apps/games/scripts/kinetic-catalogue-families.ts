@@ -78,7 +78,7 @@ export const CATALOGUE_CATEGORIES: readonly CatalogueCategory[] = [
         ],
       ],
       ['pivot-trigger', ['impactPanel', 'rockerSwitch']],
-      ['release-latch', ['releaseLatch']],
+      ['release-latch', ['releaseLatch', 'trapdoor']],
     ],
   },
   {
