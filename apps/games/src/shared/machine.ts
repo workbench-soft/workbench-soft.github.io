@@ -2,6 +2,7 @@ import type { PartGroup } from './machine-part-group-types.ts';
 import { validPartSettings } from './machine-part-settings.ts';
 import { PARTS } from './machine-catalog.ts';
 import { rememberRolePlacements } from './machine-role-placement.ts';
+import { validSpatialPose, type Quat, type Space } from './machine-space.ts';
 
 export { PARTS };
 
@@ -12,6 +13,10 @@ export type Part = {
   x: number;
   y: number;
   a: number;
+  /** Depth in the spatial world only. */
+  z?: number;
+  /** Spatial orientation; it wins over `a` there. */
+  q?: Quat;
   delayTicks?: number;
   switchOn?: boolean;
   driveSpeed?: number;
@@ -35,7 +40,7 @@ export type Link = {
   targetPort?: 'set' | 'reset';
   type?: 'wire' | 'gear' | 'belt' | 'rope' | 'hoistLeft' | 'hoistRight' | 'rack' | 'weld' | 'hose';
 };
-export type Blueprint = { parts: Part[]; links: Link[]; groups?: PartGroup[] };
+export type Blueprint = { parts: Part[]; links: Link[]; groups?: PartGroup[]; space?: Space };
 export const LIMIT = 240;
 export const WORLD = 8192;
 export const MAX_PART_ANGLE = 10000;
@@ -55,6 +60,7 @@ export function isPart(value: unknown): value is Part {
     Math.abs(p.x) <= WORLD &&
     Math.abs(p.y) <= WORLD &&
     Math.abs(p.a) <= MAX_PART_ANGLE &&
+    validSpatialPose(p) &&
     validPartSettings(p)
   );
 }

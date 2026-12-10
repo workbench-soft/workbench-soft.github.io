@@ -15,6 +15,7 @@ import { privateRoomRoute } from './machine-private-path.ts';
 import type { RoomMembers } from './machine-room-members.ts';
 import type { MachinePeers } from './machine-peers.ts';
 import type { RoomStorage } from './machine-room-storage.ts';
+import { spaceUpgradeSocket } from './machine-space-gate.ts';
 
 export async function fetchMachineRoom(
   request: Request,
@@ -48,5 +49,5 @@ export async function fetchMachineRoom(
     if (route.action === '/membership') return joinPrivateRoom(request, members, invites, peers);
   }
   if (path.endsWith('/membership')) return membershipResponse(request, members, peers);
-  return admitRoomSocket(request, members, peers, sendState);
+  return spaceUpgradeSocket(request, session.record.design) ?? admitRoomSocket(request, members, peers, sendState);
 }

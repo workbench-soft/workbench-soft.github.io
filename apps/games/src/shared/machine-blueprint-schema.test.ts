@@ -17,6 +17,7 @@ describe('Kinetic blueprint schema v1', () => {
   it('does not downgrade unsupported or malformed versions', () => {
     const design = seed();
     expect(decodeBlueprintRecord({ schemaVersion: 2, design })).toBeUndefined();
+    expect(decodeBlueprintRecord({ schemaVersion: 3, design })).toBeUndefined();
     expect(decodeBlueprintRecord(design)).toBeUndefined();
     expect(migrateBlueprint({ ...design, schemaVersion: 2 })).toBeUndefined();
     expect(decodeBlueprintRecord({ schemaVersion: 1, design: null })).toBeUndefined();
