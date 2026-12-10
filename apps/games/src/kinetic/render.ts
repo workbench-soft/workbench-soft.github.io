@@ -6,6 +6,7 @@ import { paintBackground } from './background.ts';
 import { disableScene } from './scene-control.ts';
 import { paintGoals, paintParts } from './overlays.ts';
 import { paintRoleZones } from './role-zone-overlay.ts';
+import { paintTerrain } from './terrain-paint.ts';
 import { paintMarquee } from './selection-marquee.ts';
 import { paintRotationHandle } from './rotation-handle.ts';
 import { paintInspection } from './inspection-overlay.ts';
@@ -47,6 +48,7 @@ export function draw(s: EditorState, now: number) {
     s.g.translate(-480, -310);
   }
 
+  paintTerrain(s, accelerated);
   paintRoleZones(s);
   paintGoals(s);
   if (s.running) {
@@ -73,6 +75,7 @@ export function draw(s: EditorState, now: number) {
           yaw: s.yaw,
           pitch: s.pitch,
           roll: s.roll,
+          terrain: { level: s.level, signals: s.signals },
         },
         s.running,
         now,

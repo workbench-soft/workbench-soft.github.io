@@ -5,6 +5,7 @@ import { MissionSkip } from './MissionSkip.tsx';
 import { curatedMission } from '../../shared/machine-curated-campaign.ts';
 import type { Level } from '../../shared/machine-level-types.ts';
 import { objectiveRows } from '../../kinetic/objective-model.ts';
+import { TerrainSummary } from './TerrainSummary.tsx';
 
 type Props = {
   level: number;
@@ -37,6 +38,7 @@ export function MissionObjective({
       <span class="eyebrow">MISSION OBJECTIVE</span>
       <strong id="objective-title">{mission.title}</strong>
       <p id="objective-copy">{mission.description}</p>
+      <TerrainSummary mission={mission} level={level} />
       <output id="goal-progress">
         {done} / {rows.length} objectives complete
       </output>

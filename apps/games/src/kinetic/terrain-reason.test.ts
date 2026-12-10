@@ -8,6 +8,10 @@ describe('W17 CH02 translated placement reasons', () => {
     );
     expect(localRunIssue('terrain-unused:1', -1, 'en')).toBe('Use every part before Run: 1 part is left.');
     expect(localRunIssue('terrain-socket-empty', -1, 'de')).toBe('Fülle vor dem Start die markierte Nische.');
+    expect(localRunIssue('terrain-hazard', -1, 'en')).toBe(
+      'The ball touched a hazard. Change the route and run again.',
+    );
+    expect(localRunIssue('terrain-gate-order:2', -1, 'en')).toContain('gate 2 too early');
     expect(localRunIssue('Some other issue.', -1, 'ru')).toBe('Some other issue.');
   });
 

@@ -4,6 +4,7 @@ import { configureCamera, type View } from './gpu-camera.ts';
 import { PartBatches } from './gpu-batches.ts';
 import { pixelRatioForTier, qualityTier, type DeviceCapacity, type RenderQuality } from './scene-quality.ts';
 import type { RenderTier } from './scene-quality.ts';
+import { syncTerrainMeshes, type TerrainView } from './gpu-terrain.ts';
 import { createQualityGrid } from './gpu-grid.ts';
 import { lightWorkshop } from './gpu-lighting.ts';
 
@@ -11,7 +12,7 @@ export class WorkshopScene {
   private readonly renderer: WebGLRenderer;
   private readonly scene = new Scene();
   private readonly camera = new OrthographicCamera(-1, 1, 1, -1, 1, 30000);
-  private readonly lights: ReturnType<typeof lightWorkshop>;
+  private readonly lights = lightWorkshop(this.scene);
   private readonly capacity: DeviceCapacity;
   private batches!: PartBatches;
   private grid?: GridHelper;
@@ -42,7 +43,6 @@ export class WorkshopScene {
       onLoss();
     });
     parent.prepend(this.canvas);
-    this.lights = lightWorkshop(this.scene);
     this.applyTier(qualityTier(mode, this.capacity));
   }
 
@@ -72,7 +72,7 @@ export class WorkshopScene {
     this.ratio = 0;
   }
 
-  render(parts: Iterable<Part>, view: View, running = false, now = performance.now()) {
+  render(parts: Iterable<Part>, view: View & TerrainView, running = false, now = performance.now()) {
     if (running && this.lastFrame !== undefined) this.playedMs += Math.min(40, Math.max(0, now - this.lastFrame));
     this.lastFrame = running ? now : undefined;
     const ratio = pixelRatioForTier(this.tier, view.width, view.height, devicePixelRatio || 1);
@@ -84,6 +84,7 @@ export class WorkshopScene {
       this.renderer.setSize(this.width, this.height, false);
     }
     configureCamera(this.camera, view);
+    syncTerrainMeshes(this.scene, view.terrain);
     this.batches.update(parts, { scale: view.scale, playedMs: this.playedMs });
     this.renderer.render(this.scene, this.camera);
   }
