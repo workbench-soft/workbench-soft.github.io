@@ -1,0 +1,64 @@
+.studio-layout {
+  grid-template-rows: minmax(0, 1fr) auto var(--panel-rail);
+}
+.studio-layout > .panel-controls {
+  grid-row: 3;
+}
+#part-suggestions {
+  grid-column: 3;
+  grid-row: 2;
+  min-width: 0;
+  max-height: min(108px, 27cqh);
+  overflow: auto;
+  z-index: 5;
+}
+#part-suggestions:empty {
+  display: none;
+}
+.part-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  padding: 5px 8px;
+  border-top: 1px solid #608c7c;
+  background: #1e322f;
+}
+.part-suggestions p {
+  flex: 1 1 180px;
+  margin: 0;
+  color: #d9eae5;
+  overflow-wrap: anywhere;
+}
+.part-suggestions strong {
+  display: block;
+  color: #d5f7df;
+}
+.part-suggestions button {
+  min-height: 44px;
+  min-width: 44px;
+  max-width: 100%;
+  padding: 4px 8px;
+  border-color: #84ab9c;
+  overflow-wrap: anywhere;
+}
+.part-suggestions button:focus-visible {
+  outline: 2px solid #a9f3ba;
+  outline-offset: -3px;
+}
+.studio-layout[data-layout='compact'] > #part-suggestions {
+  grid-column: 1;
+}
+@container studio (max-height: 320px) and (width < 600px) {
+  .studio-layout[data-layout='compact']:not([data-open-panel='none']) > #part-suggestions {
+    visibility: hidden;
+  }
+}
+@media (forced-colors: active) {
+  .part-suggestions {
+    border-color: CanvasText;
+  }
+  .part-suggestions button:focus-visible {
+    outline-color: Highlight;
+  }
+}

@@ -1,3 +1,4 @@
+import { PartSuggestionsMount } from './PartSuggestions.tsx';
 import { PartsLibrary } from './PartsLibrary.tsx';
 import { Inspector } from './Inspector.tsx';
 import { Workbench } from './Workbench.tsx';
@@ -57,6 +58,7 @@ export function EditorLayout({ model = initial, actions, simpleInspector, locale
         <PanelHeader id="inspector" actions={actions} compact={model.compact} />
         <Inspector simple={simpleInspector} locale={locale} />
       </aside>
+      <PartSuggestionsMount />
       <PanelControls model={model} actions={actions} />
     </div>
   );

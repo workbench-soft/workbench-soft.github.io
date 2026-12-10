@@ -25,7 +25,7 @@ const simulations = new WeakMap<Body[], Simulation>();
 
 function createSimulation(items: Body[], links: Link[]): Simulation {
   const world = new World({ gravity: { x: 0, y: 560 / PPM } });
-  const entries = createEntries(world, items);
+  const entries = createEntries(world, items, links);
   configureOneWayGuides(world, entries);
   const updateRatchets = ratchetUpdater(entries);
   const updateSlides = cyclingSlideUpdater(entries);

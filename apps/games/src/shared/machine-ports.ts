@@ -45,7 +45,7 @@ export function hasSignalOutput(kind: Kind): boolean {
 }
 
 export function mechanicalChannel(kind: Kind): MechanicalPort['channel'] | undefined {
-  return PARTS[kind].transmission;
+  return PARTS[kind].transmission ?? (kind === 'wheel' ? 'belt' : undefined);
 }
 
 export function partPorts(kind: Kind): readonly PartPort[] {

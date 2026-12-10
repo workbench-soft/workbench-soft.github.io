@@ -30,9 +30,6 @@
   width: 100%;
   border-color: #61768a;
 }
-.mission-parts .part svg {
-  max-height: 70px;
-}
 .mission-parts .part:not(:disabled) [data-stock] {
   color: #c6fbd1;
   font-weight: 750;
@@ -80,9 +77,4 @@
   clip-path: inset(50%);
   white-space: nowrap;
   margin: 0;
-}
-@container panel (max-width: 420px) {
-  .mission-parts .part svg {
-    max-height: 56px;
-  }
 }

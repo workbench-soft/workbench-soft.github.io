@@ -11,7 +11,7 @@
   }
   .mission-parts .part {
     display: grid;
-    grid-template-columns: 52px minmax(0, 1fr);
+    grid-template-columns: 40px minmax(0, 1fr);
     align-items: center;
     column-gap: 8px;
     row-gap: 2px;
@@ -21,9 +21,9 @@
     display: none;
   }
   .mission-parts .part svg {
-    grid-row: 1 / span 3;
-    width: 52px;
-    height: 52px;
+    grid-row: 1 / span 2;
+    width: 40px;
+    height: 40px;
   }
   .mission-parts-summary {
     padding: 6px;
@@ -38,7 +38,7 @@
 }
 .mission-parts-single .part {
   display: grid;
-  grid-template-columns: 52px minmax(0, 1fr);
+  grid-template-columns: 40px minmax(0, 1fr);
   align-items: center;
   column-gap: 8px;
   row-gap: 2px;
@@ -48,9 +48,9 @@
   display: none;
 }
 .mission-parts-single .part svg {
-  grid-row: 1 / span 3;
-  width: 52px;
-  height: 52px;
+  grid-row: 1 / span 2;
+  width: 40px;
+  height: 40px;
 }
 .mission-parts-reason:not([hidden]) {
   display: block;
