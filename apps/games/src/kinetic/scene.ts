@@ -1,7 +1,7 @@
 import { OrthographicCamera, PCFShadowMap, Scene, WebGLRenderer, type GridHelper } from 'three';
 import type { Part } from '../shared/machine.ts';
 import { configureCamera, type View } from './gpu-camera.ts';
-import { PartBatches } from './gpu-batches.ts';
+import { PartBatches, type SpatialPass } from './gpu-batches.ts';
 import { pixelRatioForTier, qualityTier, type DeviceCapacity, type RenderQuality } from './scene-quality.ts';
 import type { RenderTier } from './scene-quality.ts';
 import { createQualityGrid } from './gpu-grid.ts';
@@ -9,7 +9,7 @@ import { lightWorkshop } from './gpu-lighting.ts';
 
 export class WorkshopScene {
   private readonly renderer: WebGLRenderer;
-  private readonly scene = new Scene();
+  readonly scene = new Scene();
   private readonly camera = new OrthographicCamera(-1, 1, 1, -1, 1, 30000);
   private readonly lights: ReturnType<typeof lightWorkshop>;
   private readonly capacity: DeviceCapacity;
@@ -72,7 +72,7 @@ export class WorkshopScene {
     this.ratio = 0;
   }
 
-  render(parts: Iterable<Part>, view: View, running = false, now = performance.now()) {
+  render(parts: Iterable<Part>, view: View, running = false, now = performance.now(), pass?: SpatialPass) {
     if (running && this.lastFrame !== undefined) this.playedMs += Math.min(40, Math.max(0, now - this.lastFrame));
     this.lastFrame = running ? now : undefined;
     const ratio = pixelRatioForTier(this.tier, view.width, view.height, devicePixelRatio || 1);
@@ -83,9 +83,10 @@ export class WorkshopScene {
       this.renderer.setPixelRatio(ratio);
       this.renderer.setSize(this.width, this.height, false);
     }
-    configureCamera(this.camera, view);
-    this.batches.update(parts, { scale: view.scale, playedMs: this.playedMs });
-    this.renderer.render(this.scene, this.camera);
+    if (this.grid) this.grid.visible = !pass;
+    if (!pass) configureCamera(this.camera, view);
+    this.batches.update(parts, { scale: view.scale, playedMs: this.playedMs, skip: pass?.skip });
+    this.renderer.render(this.scene, pass?.camera ?? this.camera);
   }
 
   dispose() {
