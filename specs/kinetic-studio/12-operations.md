@@ -163,3 +163,23 @@ and the sample rate.
 - **Limits** active rooms are counted from `room_start` minus `room_empty`;
   an evicted room object logs no end event. Retention and dashboards depend on
   the account's Workers Logs plan and are not verified here.
+
+### W01/E03 — stored benchmark baselines (2026-12-10)
+
+`apps/games/benchmarks/kinetic-baseline.json` stores the 240-part frame
+payloads (`mixed-v1`, `dynamic-long-ids-v1`) and the calibrated physics p95
+(`gravity-v1`, `mixed-v1`) with commit, date and runtime. A metric may grow at
+most 10%; a growth with a reason goes into `justified` under the metric name.
+
+- **Frame bytes** run on a fake clock, so they are deterministic. The gate
+  checks them in every `pnpm test`.
+- **Physics p95** divides step p95 by a fixed floating-point loop, keeps the
+  best of five runs, and fails only when three attempts all regress. It runs
+  with `KINETIC_BENCH=1` (`mise run kinetic-bench`).
+- **Same runner** the `Kinetic benchmark` workflow measures each main commit
+  and its parent in one job and gates `mixed-v1` on the parent. A busy PC
+  swung the ratio 3x between runs, so the stored physics values are reference
+  only. Gravity p95 is spike-bound and reported, not gated.
+- **Evidence** both reports land in the job summary and a 90-day artifact.
+  `KINETIC_BENCH_WRITE=1` rewrites the baseline after an approved change.
+- **Limits** Node timings on CI runners, not browsers, devices or Workers CPU.
