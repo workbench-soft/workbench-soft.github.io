@@ -6,6 +6,7 @@ import { fireMark, fireMarks } from './machine-fire-state.ts';
 import { blastsOf } from './machine-blast-log.ts';
 import { PARTS } from './machine.ts';
 import { hasState, partStates } from './machine-part-state.ts';
+import { hasSignal } from './machine-signal-graph.ts';
 
 function run(parts: Part[], ticks: number, links: Link[] = []) {
   const live: Body[] = bodies({ parts, links });
@@ -66,6 +67,12 @@ describe('G01 fire and blasts', () => {
     const live = run([part('r', 'rocket', 300, 470), part('c', 'candle', 300, 520)], 80);
     expect(fireMark(live, 'r')).toBe('burning');
     expect(at(live, 'r').y).toBeLessThan(400);
+  });
+
+  it('flies a lit rocket through a sensor beam and lights a fuse it brushes', () => {
+    const base = [part('r', 'rocket', 300, 470), part('c', 'candle', 300, 520)];
+    expect(hasSignal(run([...base, part('s', 'sensor', 300, 330)], 80), 's')).toBe(true);
+    expect(fireMark(run([...base, part('f', 'fuse', 385, 300)], 80), 'f')).toBe('burning');
   });
 
   it('replays the same marks and poses', () => {

@@ -67,9 +67,10 @@ export function fireUpdater(world: World, entries: Entry[], items: Body[]) {
       const spent =
         (profile.role === 'match' || profile.role === 'fuse' || profile.role === 'rocket') && age >= profile.burnTicks;
       // A fuse carries its flame to the far end, then lights whatever touches it there.
+      // A rocket in flight lights a fuse on the first touch of its exhaust.
       if (profile.role === 'fuse') {
         if (spent) lightTouching(entry, 1);
-      } else if (!spent) lightTouching(entry, IGNITE_TICKS);
+      } else if (!spent) lightTouching(entry, profile.role === 'rocket' ? 1 : IGNITE_TICKS);
       if (spent) burnOut(items, id);
     }
   };
