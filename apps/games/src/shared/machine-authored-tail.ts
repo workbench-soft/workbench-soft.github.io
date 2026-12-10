@@ -8,6 +8,7 @@ import { SPATIAL_MISSIONS } from './spatial-missions/missions.ts';
 import { LIGHT_MISSIONS } from './machine-light-missions.ts';
 import { SURPRISE_MISSIONS } from './machine-surprise-missions.ts';
 import { AIR_MISSIONS } from './machine-air-missions.ts';
+import { ANIMAL_MISSIONS } from './machine-animal-missions.ts';
 
 /**
  * The newest authored missions, in their published order. Mission IDs come
@@ -25,4 +26,5 @@ export const TAIL_MISSIONS = [
   ...LIGHT_MISSIONS,
   ...SURPRISE_MISSIONS,
   ...AIR_MISSIONS,
+  ...ANIMAL_MISSIONS,
 ];
