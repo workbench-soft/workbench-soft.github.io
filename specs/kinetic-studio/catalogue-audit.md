@@ -268,4 +268,6 @@ existing catalogue. Authored missions −316 and −317 hold reference
 layouts and ordered signal or contact evidence. The loader must
 transport the same cargo that activates the beam. The sorter must hold
 the bowling ball and collect the marble in the same run. These examples
-preserve the catalogue count and all earlier authored IDs.
+preserve the catalogue count and all earlier authored IDs. At `f84103fa`,
+all 229 registered kinds appear as a starting or solution part in at
+least one authored mission.
