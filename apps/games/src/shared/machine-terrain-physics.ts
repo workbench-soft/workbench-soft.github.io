@@ -12,6 +12,7 @@ import {
 } from './machine-terrain-geometry.ts';
 import { recordPhysicsEvent } from './machine-physics-events.ts';
 import { PPM, type Entry } from './machine-physics-bodies.ts';
+import { createDoors } from './machine-terrain-doors.ts';
 
 export const TERRAIN_MATERIALS: Record<TerrainMaterial, { friction: number; restitution: number }> = {
   stone: { friction: 0.6, restitution: 0.1 },
@@ -35,19 +36,35 @@ function zoneShapes(zones: readonly Zone[], kind: Zone['kind']) {
   return zones.filter((zone) => zone.kind === kind).map((zone) => ({ zone, poly: rectPolygon(zone, zone.size) }));
 }
 
-// Walls become static bodies. The returned observer records gate passes and
-// hazard touches by loose round parts after each world step.
+const fixture = (piece: { material: TerrainMaterial }) => ({ density: 0, ...TERRAIN_MATERIALS[piece.material] });
+
+// Walls become static bodies and doors kinematic ones. The returned observer
+// moves the doors and records gate passes and hazard touches after each step.
 export function createTerrain(world: World, items: Body[], entries: Entry[]): (() => void) | undefined {
   const terrain = bound.get(items);
   if (!terrain || (!terrain.terrain.length && !terrain.zones.length)) return undefined;
-  for (const piece of terrain.terrain) {
+  for (const piece of terrain.terrain.filter((item) => !item.door)) {
     const body = world.createBody({ type: 'static' });
-    const material = TERRAIN_MATERIALS[piece.material];
     for (const poly of terrainPolygons(piece))
-      body.createFixture(new Polygon(poly.map(([x, y]) => ({ x: x / PPM, y: y / PPM }))), { density: 0, ...material });
+      body.createFixture(new Polygon(poly.map(([x, y]) => ({ x: x / PPM, y: y / PPM }))), fixture(piece));
   }
-  const gates = zoneShapes(terrain.zones, 'gate');
-  const hazards = zoneShapes(terrain.zones, 'hazard');
+  const doors = createDoors(
+    world,
+    items,
+    terrain.terrain.filter((item) => item.door),
+    fixture,
+  );
+  const zones = observeZones(items, terrain.zones, entries);
+  if (!doors || !zones) return doors ?? zones;
+  return () => {
+    zones();
+    doors();
+  };
+}
+
+function observeZones(items: Body[], zones: readonly Zone[], entries: Entry[]): (() => void) | undefined {
+  const gates = zoneShapes(zones, 'gate');
+  const hazards = zoneShapes(zones, 'hazard');
   if (!gates.length && !hazards.length) return undefined;
   const movers = entries.filter(({ model }) => PARTS[model.kind].round && !PARTS[model.kind].fixed);
   return () => {

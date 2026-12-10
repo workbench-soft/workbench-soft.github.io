@@ -2156,6 +2156,16 @@ assertion. W03 now has a separate catalogue job in that workflow. It
 runs the one-way shelf and all eight newer W03 lessons against its own
 local Worker, so failures in the other browser jobs cannot block its
 execution. The quota-guarded production-room test remains open.
+
+The [catalogue job](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48521319871/job/149064486143)
+passed on `2c0bd08`. [PR #1653](https://github.com/workbench-soft/workbench-soft.github.io/pull/1653)
+gives transient HTTP 503 responses on canonical release URLs the bounded
+propagation wait. The [Games deployment](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48521319854/job/149067319625)
+passed Worker binding, publication boundary and production HTTP checks.
+An independent release check matched `2c0bd08b80a0ac1e67fbcff36426ee335a0b0bed`.
+This succeeded after release `bf0ab20` had served the correct build
+and passed all eight solo lessons but failed the post-upload gate.
+
 The [physical-device guide](../../apps/games/docs/kinetic-w03-device-acceptance.md)
 has the reference layouts and the remaining manual checks.
 
@@ -2307,5 +2317,7 @@ the Durable Object write quota.
   поля x, y, z, yaw, pitch, roll.
 - **Ждёт** S3D02 и S3D03 для объёмной физики, форм каталога, миссий S3D07 и
   браузерного теста «рампа и шар в глубине попадают в лунку». Групповой
-  сдвиг по глубине и буфер обмена с `z` и `q` впереди.
+  сдвиг по глубине впереди.
+- **Буфер обмена, IN PROGRESS**: копия и вставка переносят `z`, `q` и
+  `space`; плоская комната отказывает объёмным деталям.
 - **Ручные проверки** телефон, NVDA, VoiceOver, TalkBack: не проводились.

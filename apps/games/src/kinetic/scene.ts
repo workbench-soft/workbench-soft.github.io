@@ -6,12 +6,13 @@ import { pixelRatioForTier, qualityTier, type DeviceCapacity, type RenderQuality
 import type { RenderTier } from './scene-quality.ts';
 import { createQualityGrid } from './gpu-grid.ts';
 import { lightWorkshop } from './gpu-lighting.ts';
+import { syncTerrainMeshes } from './gpu-terrain.ts';
 
 export class WorkshopScene {
-  private readonly renderer: WebGLRenderer;
+  private readonly renderer = new WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'low-power' });
   readonly scene = new Scene();
   private readonly camera = new OrthographicCamera(-1, 1, 1, -1, 1, 30000);
-  private readonly lights: ReturnType<typeof lightWorkshop>;
+  private readonly lights = lightWorkshop(this.scene);
   private readonly capacity: DeviceCapacity;
   private batches!: PartBatches;
   private grid?: GridHelper;
@@ -23,7 +24,7 @@ export class WorkshopScene {
   /** Simulation time shown so far; it only advances while the run plays, so pause freezes belts. */
   private playedMs = 0;
   private lastFrame?: number;
-  readonly canvas: HTMLCanvasElement;
+  readonly canvas = this.renderer.domElement;
 
   constructor(parent: HTMLElement, onLoss: () => void, mode: RenderQuality = 'auto') {
     this.capacity = {
@@ -31,9 +32,7 @@ export class WorkshopScene {
       memory: (navigator as Navigator & { deviceMemory?: number }).deviceMemory,
     };
     this.mode = mode;
-    this.renderer = new WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'low-power' });
     this.renderer.shadowMap.type = PCFShadowMap;
-    this.canvas = this.renderer.domElement;
     this.canvas.className = 'kinetic-3d';
     this.canvas.setAttribute('aria-hidden', 'true');
     this.setVisible(false);
@@ -42,7 +41,6 @@ export class WorkshopScene {
       onLoss();
     });
     parent.prepend(this.canvas);
-    this.lights = lightWorkshop(this.scene);
     this.applyTier(qualityTier(mode, this.capacity));
   }
 
@@ -85,6 +83,7 @@ export class WorkshopScene {
     }
     if (this.grid) this.grid.visible = !pass;
     if (!pass) configureCamera(this.camera, view);
+    syncTerrainMeshes(this.scene, view);
     this.batches.update(parts, { scale: view.scale, playedMs: this.playedMs, skip: pass?.skip });
     this.renderer.render(this.scene, pass?.camera ?? this.camera);
   }

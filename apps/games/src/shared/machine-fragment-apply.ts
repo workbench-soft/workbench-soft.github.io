@@ -7,6 +7,7 @@ import { copyLink } from './machine-wire-roles.ts';
 import { canAddPart } from './machine-inventory.ts';
 import { validStoredConnection } from './machine-stored-link.ts';
 import { isDeleteParts, isInsertFragment } from './machine-fragment-command.ts';
+import { partsFitSpace, spaceOf } from './machine-space.ts';
 
 export function applyDeleteParts(design: Blueprint, value: unknown): boolean {
   if (!isDeleteParts(value)) return false;
@@ -27,6 +28,8 @@ export function applyInsertFragment(design: Blueprint, level: number, value: unk
   const fragment = value.fragment;
   if (design.parts.length + fragment.parts.length > LIMIT || design.links.length + fragment.links.length > LIMIT)
     return false;
+  // Depth and turn only fit a spatial world; a planar room refuses them whole.
+  if (!partsFitSpace(fragment.parts, spaceOf(design))) return false;
   const existing = new Set([...design.parts, ...design.links].map(({ id }) => id));
   if ([...fragment.parts, ...fragment.links].some(({ id }) => existing.has(id))) return false;
   const parts = [...design.parts];
