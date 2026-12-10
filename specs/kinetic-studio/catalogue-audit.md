@@ -315,10 +315,17 @@ appliances, the G04 props, the G02 and G03 launchers and the G05 nails: `laser`,
 Authored missions −363 to −366 use them as starting or solution parts.
 Names, library text and lessons ship in 9 languages.
 
+## W18 G11 toys and surprise mechanisms
+
+G11 adds 6 kinds in `SURPRISE_PARTS`, listed in `DEVICE_PARTS` after the G10
+lights: `scissors`, `needle`, `jackBox`, `delayBox`, `windupToy` and `kettle`.
+The category `toys-and-surprises` holds them in 5 families. Authored missions
+−367 to −372 use each of them as a starting or solution part.
+
 ## W18 G09 air
 
-G09 adds 3 kinds in `AIR_PARTS`, listed in `DEVICE_PARTS` after the G10
-light parts: `bellows`, `hotAirBalloon` and `kettle`. Each has its own family
-in the category `air-and-heat`. Authored missions −367 to −369 use them as
-starting or solution parts. Names, library text and lessons ship in 9
-languages.
+G09 adds 2 kinds in `AIR_PARTS`, listed in `DEVICE_PARTS` after the G11
+surprises: `bellows` and `hotAirBalloon`. Each has its own family in the
+category `air-and-heat`. The G11 `kettle` gains a steam jet and stays in its
+G11 family. Authored missions −373 to −375 use them as starting or solution
+parts. Names, library text and lessons ship in 9 languages.

@@ -3,12 +3,10 @@ import type en from './en.ts';
 export default {
   bellows: 'Blåsebelg',
   hotAirBalloon: 'Varmluftsballong',
-  kettle: 'Vannkoker',
   detail: {
     bellows: 'En gjenstand i bevegelse som lander på den, blåser ut luft fra tuten i {seconds} s.',
     hotAirBalloon:
       'En flamme under varmer lufta i ballongen. Etter {seconds} s er den varm og stiger, så kjøles den sakte.',
-    kettle: 'En flamme under får vannet til å koke på {seconds} s. Så strømmer damp fra tuten mens flammen brenner.',
   },
   bellowsPuff: {
     title: 'Belgpust',

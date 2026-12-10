@@ -6,7 +6,10 @@ export type AirJet = { range: number; strength: number; cone: number };
 export type AirProfile =
   | ({ mode: 'bellows'; push: number; puffTicks: number } & AirJet)
   | { mode: 'hot'; lift: number; reach: number; warmTicks: number; coolTicks: number }
-  | ({ mode: 'kettle'; reach: number; boilTicks: number } & AirJet);
+  | ({ mode: 'steam' } & AirJet);
+
+/** The jet of the G11 kettle once it whistles. */
+export const KETTLE_STEAM = { mode: 'steam', range: 7, strength: 120, cone: 0.75 } as const;
 
 /** Ticks a flow must stay on a burning candle or match before it goes out. */
 export const BLOW_OUT_TICKS = 8;
@@ -29,9 +32,8 @@ export function airProfileError(profile: AirProfile): string | undefined {
       if (outside(profile.lift, 0.1, 4)) return 'hot lift';
       if (outside(profile.reach, 10, 400)) return 'hot reach';
       return ticks(profile.warmTicks) || ticks(profile.coolTicks) ? 'hot ticks' : undefined;
-    case 'kettle':
-      if (outside(profile.reach, 10, 400)) return 'kettle reach';
-      return ticks(profile.boilTicks) ? 'kettle boil ticks' : jetError(profile);
+    case 'steam':
+      return jetError(profile);
   }
 }
 

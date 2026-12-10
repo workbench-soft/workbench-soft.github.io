@@ -18274,6 +18274,318 @@
     "wires": 2
   },
   {
+    "title": "Snip",
+    "description": "Swing the ball on a rope and drop it into the basket.",
+    "hint": "Tie the anchor to the ball. Put the scissors on the rope and wire the sensor to them.",
+    "parts": [
+      {
+        "id": "challenge-anchor",
+        "kind": "ropeAnchor",
+        "x": 420,
+        "y": 120,
+        "a": 0
+      },
+      {
+        "id": "challenge-ledge",
+        "kind": "shortBeam",
+        "x": 290,
+        "y": 160,
+        "a": 0.3
+      },
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 300,
+        "y": 132,
+        "a": 0
+      },
+      {
+        "id": "challenge-eye",
+        "kind": "sensor",
+        "x": 512,
+        "y": 212,
+        "a": 0
+      },
+      {
+        "id": "challenge-basket",
+        "kind": "basket",
+        "x": 600,
+        "y": 433,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor",
+        "kind": "longBeam",
+        "x": 400,
+        "y": 470,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-basket",
+        "kind": "fill",
+        "via": "ball",
+        "x": 600,
+        "y": 433
+      }
+    ],
+    "inventory": {
+      "scissors": 1
+    },
+    "budget": 1,
+    "ropes": 1,
+    "wires": 1
+  },
+  {
+    "title": "Pop goes the balloon",
+    "description": "Pop the balloon before it floats away.",
+    "hint": "Put the needle above the balloon.",
+    "parts": [
+      {
+        "id": "challenge-balloon",
+        "kind": "balloon",
+        "x": 420,
+        "y": 380,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor",
+        "kind": "longBeam",
+        "x": 420,
+        "y": 470,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-balloon",
+        "kind": "pop",
+        "x": 420,
+        "y": 380
+      }
+    ],
+    "inventory": {
+      "needle": 1
+    },
+    "budget": 1
+  },
+  {
+    "title": "Surprise!",
+    "description": "Break the vase.",
+    "hint": "Put the jack-in-the-box left of the vase and belt it to the motor pulley.",
+    "parts": [
+      {
+        "id": "challenge-motor",
+        "kind": "pulleyDrive",
+        "x": 250,
+        "y": 400,
+        "a": 0
+      },
+      {
+        "id": "challenge-vase",
+        "kind": "vase",
+        "x": 460,
+        "y": 433,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor",
+        "kind": "longBeam",
+        "x": 400,
+        "y": 470,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-vase",
+        "kind": "break",
+        "x": 460,
+        "y": 433
+      }
+    ],
+    "inventory": {
+      "jackBox": 1
+    },
+    "budget": 1,
+    "transmissions": 1
+  },
+  {
+    "title": "Three turns",
+    "description": "Toss the ball over the wall into the basket.",
+    "hint": "Put the delay box under the ball and belt it to the motor pulley.",
+    "parts": [
+      {
+        "id": "challenge-motor",
+        "kind": "pulleyDrive",
+        "x": 250,
+        "y": 400,
+        "a": 0
+      },
+      {
+        "id": "challenge-shelf",
+        "kind": "shortBeam",
+        "x": 420,
+        "y": 388,
+        "a": 0
+      },
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 420,
+        "y": 360,
+        "a": 0
+      },
+      {
+        "id": "challenge-wall",
+        "kind": "wall",
+        "x": 500,
+        "y": 400,
+        "a": 0
+      },
+      {
+        "id": "challenge-basket",
+        "kind": "basket",
+        "x": 570,
+        "y": 433,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor",
+        "kind": "longBeam",
+        "x": 400,
+        "y": 470,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-basket",
+        "kind": "fill",
+        "via": "ball",
+        "x": 570,
+        "y": 433
+      }
+    ],
+    "inventory": {
+      "delayBox": 1
+    },
+    "budget": 1,
+    "transmissions": 1
+  },
+  {
+    "title": "Wind it up",
+    "description": "Push the ball off the shelf into the basket.",
+    "hint": "Put the wind-up toy on the shelf, left of the ball.",
+    "parts": [
+      {
+        "id": "challenge-shelf",
+        "kind": "longBeam",
+        "x": 400,
+        "y": 300,
+        "a": 0
+      },
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 470,
+        "y": 272,
+        "a": 0
+      },
+      {
+        "id": "challenge-basket",
+        "kind": "basket",
+        "x": 610,
+        "y": 433,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor",
+        "kind": "longBeam",
+        "x": 420,
+        "y": 470,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-basket",
+        "kind": "fill",
+        "via": "ball",
+        "x": 610,
+        "y": 433
+      }
+    ],
+    "inventory": {
+      "windupToy": 1
+    },
+    "budget": 1
+  },
+  {
+    "title": "Tea time",
+    "description": "Break the vase. The candle heats the kettle.",
+    "hint": "Wire the kettle to the switched pulley, then belt the pulley to a jack-in-the-box left of the vase.",
+    "parts": [
+      {
+        "id": "challenge-candle",
+        "kind": "candle",
+        "x": 250,
+        "y": 430,
+        "a": 0
+      },
+      {
+        "id": "challenge-kettle",
+        "kind": "kettle",
+        "x": 250,
+        "y": 375,
+        "a": 0
+      },
+      {
+        "id": "challenge-motor",
+        "kind": "switchedPulley",
+        "x": 380,
+        "y": 300,
+        "a": 0
+      },
+      {
+        "id": "challenge-vase",
+        "kind": "vase",
+        "x": 560,
+        "y": 433,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor",
+        "kind": "longBeam",
+        "x": 420,
+        "y": 470,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-2",
+        "kind": "longBeam",
+        "x": 640,
+        "y": 470,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-vase",
+        "kind": "break",
+        "x": 560,
+        "y": 433
+      }
+    ],
+    "inventory": {
+      "jackBox": 1
+    },
+    "budget": 1,
+    "wires": 1,
+    "transmissions": 1
+  },
+  {
     "title": "Bellows puff",
     "description": "Blow out the candle. The ball drops on its own.",
     "hint": "Put the bellows under the ball and point the spout at the candle.",

@@ -3,13 +3,10 @@ import type en from './en.ts';
 export default {
   bellows: 'Soufflet',
   hotAirBalloon: 'Montgolfière',
-  kettle: 'Bouilloire',
   detail: {
     bellows: 'Un objet en mouvement qui tombe dessus fait sortir un souffle d’air du bec pendant {seconds} s.',
     hotAirBalloon:
       'Une flamme dessous chauffe l’air du ballon. Chaud après {seconds} s, il monte, puis refroidit lentement.',
-    kettle:
-      'Une flamme dessous fait bouillir l’eau en {seconds} s. Ensuite la vapeur jaillit du bec tant que la flamme brûle.',
   },
   bellowsPuff: {
     title: 'Coup de soufflet',

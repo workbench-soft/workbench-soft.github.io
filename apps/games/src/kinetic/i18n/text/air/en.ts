@@ -1,11 +1,9 @@
 export default {
   bellows: 'Bellows',
   hotAirBalloon: 'Hot-air balloon',
-  kettle: 'Kettle',
   detail: {
     bellows: 'A moving object that lands on it squeezes out a puff of air for {seconds} s along its spout.',
     hotAirBalloon: 'A flame under it warms the air inside. Fully warm after {seconds} s, it rises, then cools slowly.',
-    kettle: 'A flame under it boils the water in {seconds} s. Then steam jets from the spout while the flame burns.',
   },
   bellowsPuff: {
     title: 'Bellows puff',

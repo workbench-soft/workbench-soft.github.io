@@ -28,7 +28,7 @@ export function detailGeometry(kind: Kind): BufferGeometry | undefined {
     return fireGeometry(kind, spec);
   if (spec.appliance) return applianceGeometry(spec.appliance, spec.w, spec.h);
   if (spec.light) return lightGeometry(spec.light, spec.w, spec.h);
-  if (spec.air) return airGeometry(spec.air, spec.w, spec.h);
+  if (spec.air && spec.air.mode !== 'steam') return airGeometry(spec.air, spec.w, spec.h);
   if (spec.pneumatic) return pneumaticGeometry(spec.pneumatic);
   if (spec.buoyancy) return balloonGeometry(spec.w / 2);
   if (kind === 'hamster' || kind === 'switchedHamster') return undefined;

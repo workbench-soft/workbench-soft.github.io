@@ -6,6 +6,7 @@ import { clearState, markState } from './machine-part-state.ts';
 import { burnOut, isBurning } from './machine-fire-state.ts';
 import { worldConditionsOf } from './machine-world-conditions.ts';
 import { onPress } from './machine-press.ts';
+import { hasSignal } from './machine-signal-graph.ts';
 import { BLOW_OUT_TICKS, type AirProfile } from './machine-air-profile.ts';
 import { airOn, blowFrom, fanBlows, flameBelow, jetAir, type Blow } from './machine-air-flows.ts';
 
@@ -17,7 +18,7 @@ const blowable = (entry: Entry) => {
   return role === 'candle' || role === 'match';
 };
 
-// G09: bellows puff when pressed, flames heat balloons and kettles, and any
+// G09: bellows puff when pressed, flames lift balloons, a whistling kettle steams, and any
 // flow that stays on a candle or match blows it out. Runs in entry order.
 export function airUpdater(world: World, entries: Entry[], items: Body[]) {
   const air: Air[] = entries.flatMap((entry) => {
@@ -48,32 +49,29 @@ export function airUpdater(world: World, entries: Entry[], items: Body[]) {
     for (const part of air) {
       const { entry, profile } = part;
       const id = entry.model.id;
-      let blowing = false;
-      if (profile.mode === 'bellows') {
-        blowing = part.puff > 0;
-        part.puff = Math.max(0, part.puff - 1);
-      } else {
+      if (profile.mode === 'hot') {
+        // Lift against gravity, and drag in proportion to speed, both scaled by air density.
         const warm = flameBelow(fire, items, entry, profile.reach);
-        const full = profile.mode === 'hot' ? profile.warmTicks : profile.boilTicks;
-        const cool = profile.mode === 'hot' ? profile.warmTicks / profile.coolTicks : 1;
-        part.heat = warm ? Math.min(full, part.heat + 1) : Math.max(0, part.heat - cool);
-        if (profile.mode === 'hot') {
-          // Lift against gravity, and drag in proportion to speed, both scaled by air density.
-          const mass = entry.body.getMass();
-          const v = entry.body.getLinearVelocity();
-          const lift = profile.lift * (part.heat / full) * mass * gravity;
-          const drag = HOT_DRAG * mass;
-          entry.body.applyForceToCenter({ x: -drag * v.x * density, y: (-lift - drag * v.y) * density }, true);
-        } else blowing = part.heat >= full;
+        const cool = profile.warmTicks / profile.coolTicks;
+        part.heat = warm ? Math.min(profile.warmTicks, part.heat + 1) : Math.max(0, part.heat - cool);
+        const mass = entry.body.getMass();
+        const v = entry.body.getLinearVelocity();
+        const lift = profile.lift * (part.heat / profile.warmTicks) * mass * gravity;
+        const drag = HOT_DRAG * mass;
+        entry.body.applyForceToCenter({ x: -drag * v.x * density, y: (-lift - drag * v.y) * density }, true);
+        continue;
       }
-      if (profile.mode !== 'hot') {
-        if (blowing) {
-          const blow = blowFrom(entry, jetAir(profile));
-          jet(blow);
-          blows.push(blow);
-          markState(items, id, 'on');
-        } else clearState(items, id, 'on');
+      // Bellows blow while a puff lasts; the G11 kettle steams while it whistles HIGH.
+      const blowing = profile.mode === 'bellows' ? part.puff > 0 : hasSignal(items, id);
+      if (profile.mode === 'bellows') {
+        part.puff = Math.max(0, part.puff - 1);
+        if (blowing) markState(items, id, 'on');
+        else clearState(items, id, 'on');
       }
+      if (!blowing) continue;
+      const blow = blowFrom(entry, jetAir(profile));
+      jet(blow);
+      blows.push(blow);
     }
     for (const candle of candles) {
       const id = candle.model.id;

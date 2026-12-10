@@ -5,7 +5,7 @@ import { hasState } from './machine-part-state.ts';
 import { physicalSpecError } from './machine-physical-parameters.ts';
 import { bindWorldConditions } from './machine-world-conditions.ts';
 import { AIR_PARTS } from './machine-air-catalog.ts';
-import { airProfileError, heatsFrom } from './machine-air-profile.ts';
+import { KETTLE_STEAM, airProfileError, heatsFrom } from './machine-air-profile.ts';
 
 const wire = (from: string, to: string): Link => ({ id: from + '-' + to, from, to, length: 100, type: 'wire' });
 const at = (id: string, kind: Part['kind'], x: number, y = 380, a = 0): Part => ({ id, kind, x, y, a });
@@ -24,7 +24,10 @@ describe('G09 air', () => {
       expect(physicalSpecError(spec)).toBeUndefined();
       expect(airProfileError(spec.air)).toBeUndefined();
     }
-    expect(airProfileError({ ...AIR_PARTS.kettle.air, boilTicks: 0 })).toBe('kettle boil ticks');
+    expect([airProfileError(KETTLE_STEAM), airProfileError({ ...KETTLE_STEAM, cone: 1 })]).toEqual([
+      undefined,
+      'air cone',
+    ]);
     expect([heatsFrom(0, 0, 20, 5, 50, 80), heatsFrom(0, 0, 20, 5, -50, 80), heatsFrom(0, 0, 20, 40, 50, 80)]).toEqual([
       true,
       false,
@@ -61,7 +64,7 @@ describe('G09 air', () => {
     expect(y(dense, 'balloon')).toBeLessThan(y(thin, 'balloon'));
   });
 
-  it('boils a kettle over a flame, then its steam pushes a ball away', () => {
+  it('steams from the kettle once it whistles over a flame, and pushes a ball away', () => {
     const parts = [
       at('candle', 'candle', 150, 400),
       at('kettle', 'kettle', 150, 350),

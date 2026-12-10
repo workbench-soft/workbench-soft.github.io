@@ -16,7 +16,7 @@ export const airCopy = defineCopy('kinetic.air', en, { ru, de, fr, es, zh, ja, k
 /** The time each air part's library text names, in seconds. */
 export function airSeconds(profile: AirProfile): number {
   if (profile.mode === 'bellows') return profile.puffTicks / 60;
-  return (profile.mode === 'hot' ? profile.warmTicks : profile.boilTicks) / 60;
+  return profile.mode === 'hot' ? profile.warmTicks / 60 : 0;
 }
 
 /** Library text with each part's own numbers filled in. */

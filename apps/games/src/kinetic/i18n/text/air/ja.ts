@@ -3,11 +3,9 @@ import type en from './en.ts';
 export default {
   bellows: 'ふいご',
   hotAirBalloon: '熱気球',
-  kettle: 'やかん',
   detail: {
     bellows: '動く物が上に落ちると、口から {seconds} 秒間空気を吹き出します。',
     hotAirBalloon: '下の炎が中の空気を温めます。{seconds} 秒で温まると上昇し、その後ゆっくり冷めます。',
-    kettle: '下の炎が {seconds} 秒でお湯を沸かします。そのあと炎が燃えている間、注ぎ口から蒸気が噴き出します。',
   },
   bellowsPuff: {
     title: 'ふいごのひと吹き',

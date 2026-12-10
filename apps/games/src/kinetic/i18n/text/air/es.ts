@@ -3,12 +3,10 @@ import type en from './en.ts';
 export default {
   bellows: 'Fuelle',
   hotAirBalloon: 'Globo aerostático',
-  kettle: 'Hervidor',
   detail: {
     bellows: 'Un objeto en movimiento que cae encima saca un soplo de aire por la boquilla durante {seconds} s.',
     hotAirBalloon:
       'Una llama debajo calienta el aire del globo. Caliente tras {seconds} s, sube y luego se enfría despacio.',
-    kettle: 'Una llama debajo hace hervir el agua en {seconds} s. Luego sale vapor por el pico mientras arde la llama.',
   },
   bellowsPuff: {
     title: 'Soplo de fuelle',

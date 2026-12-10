@@ -3,13 +3,10 @@ import type en from './en.ts';
 export default {
   bellows: 'Blasebalg',
   hotAirBalloon: 'Heißluftballon',
-  kettle: 'Wasserkessel',
   detail: {
     bellows: 'Landet ein bewegter Gegenstand darauf, bläst er {seconds} s lang Luft aus der Düse.',
     hotAirBalloon:
       'Eine Flamme darunter wärmt die Luft im Ballon. Nach {seconds} s ist er warm und steigt, dann kühlt er langsam ab.',
-    kettle:
-      'Eine Flamme darunter bringt das Wasser in {seconds} s zum Kochen. Dann strömt Dampf aus der Tülle, solange sie brennt.',
   },
   bellowsPuff: {
     title: 'Blasebalg-Stoß',

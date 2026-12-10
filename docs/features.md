@@ -36,6 +36,15 @@ add new chains.
 Guide: [Kinetic genre parts](../apps/games/docs/kinetic-genre-parts.md).
 Spec: [Genre parity](../specs/kinetic-studio/16-genre-parity.md).
 
+## Kinetic toys and surprise mechanisms
+
+Scissors cut ropes, needles and spinning gears pop balloons, and belt-wound
+boxes spring open. A wind-up toy drives for 5 seconds, and a kettle on a flame
+whistles a signal.
+
+Guide: [Kinetic genre parts](../apps/games/docs/kinetic-genre-parts.md).
+Spec: [Genre parity](../specs/kinetic-studio/16-genre-parity.md).
+
 ## Kinetic nails, planks and loose wheels
 
 A nail pins a loose plank or wheel where you put it, and the part turns
@@ -293,8 +302,8 @@ Household electrics run from a wall socket that a hit or a click
 switches: a power strip feeds a desk lamp, a toaster, a vacuum cleaner,
 a kitchen mixer and an electric motor.
 Air pushes and heats. Bellows puff when something lands on them, a
-flame under a hot-air balloon lifts it, and a flame under a kettle boils
-it until steam jets from the spout. A flow that stays on a candle blows it
+flame under a hot-air balloon lifts it, and a whistling kettle jets steam
+from its spout. A flow that stays on a candle blows it
 out.
 
 Light beams run from a laser, a flashlight or a sun window. Mirrors
