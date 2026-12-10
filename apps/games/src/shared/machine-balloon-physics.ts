@@ -2,7 +2,8 @@ import { PARTS } from './machine.ts';
 import type { Entry } from './machine-physics-bodies.ts';
 import { balloonForce, validBuoyancy } from './machine-balloon-profile.ts';
 
-export function balloonUpdater(entries: Entry[]): () => void {
+// Buoyancy and drag both scale with the mission's air density (G12).
+export function balloonUpdater(entries: Entry[], airDensity = 1): () => void {
   const balloons = entries.flatMap(({ model, body }) => {
     const profile = PARTS[model.kind].buoyancy;
     if (!profile) return [];
@@ -12,7 +13,8 @@ export function balloonUpdater(entries: Entry[]): () => void {
   return () => {
     for (const { body, profile } of balloons) {
       const velocity = body.getLinearVelocity();
-      body.applyForceToCenter(balloonForce(profile, velocity.x, velocity.y), true);
+      const force = balloonForce(profile, velocity.x, velocity.y);
+      body.applyForceToCenter(airDensity === 1 ? force : { x: force.x * airDensity, y: force.y * airDensity }, true);
     }
   };
 }

@@ -264,4 +264,10 @@ cargo, clockwork runs down, mice follow toy cheese, and spring jumpers
 launch when they have support.
 The mission selector includes a workshop exercise for each new part.
 
-Spec: [Kinetic mechanisms](../specs/kinetic-studio/02-mechanisms.md).
+Some missions change the world itself. Gravity runs from 0 to 2 g and air
+density from 0 to 2 times the usual, so a blower can lift a ball in light
+gravity and a balloon carries more in dense air. The mission panel names
+the conditions, and replays and the server use the same values.
+
+Spec: [Kinetic mechanisms](../specs/kinetic-studio/02-mechanisms.md),
+[genre parity G12](../specs/kinetic-studio/16-genre-parity.md).

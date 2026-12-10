@@ -1,0 +1,17 @@
+import { W03_MECHANISM_MISSIONS } from './machine-w03-missions.ts';
+import { CHAIN_MISSIONS } from './machine-chain-missions.ts';
+import { COMBINED_DEVICE_MISSIONS } from './machine-combined-device-missions.ts';
+import { W04_FAMILY_MISSIONS } from './machine-authored-w04-training.ts';
+import { W18_MISSIONS } from './machine-authored-w18.ts';
+
+/**
+ * The newest authored missions, in their published order. Mission IDs come
+ * from the position in `AUTHORED`, so new missions only append at the end.
+ */
+export const TAIL_MISSIONS = [
+  ...W03_MECHANISM_MISSIONS,
+  ...W04_FAMILY_MISSIONS,
+  ...CHAIN_MISSIONS,
+  ...COMBINED_DEVICE_MISSIONS,
+  ...W18_MISSIONS,
+];
