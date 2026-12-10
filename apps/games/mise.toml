@@ -30,3 +30,8 @@ run = "pnpm build && pnpm exec cap sync android && pnpm exec cap open android"
 description = "Build the pages and copy them into the iOS app. Xcode on a Mac builds it"
 run = "pnpm build && pnpm exec cap sync ios"
 
+
+[tasks.kinetic-bench]
+description = "Kinetic W01 benchmark gate: frame bytes and calibrated physics p95 against benchmarks/kinetic-baseline.json"
+env = { KINETIC_BENCH = "1", KINETIC_BENCH_REPORT = "benchmark-report.json" }
+run = "pnpm exec vitest run src/shared/machine-benchmark-gate.test.ts"
