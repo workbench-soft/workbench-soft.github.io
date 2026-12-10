@@ -2150,6 +2150,7 @@ Branch `kinetic-w02-contracts`. Contract: [room round record](room-round-contrac
 Remaining: W09 host commands for `startRound`/`endRound`, N06–N08 runtime
 behaviour, per-competitor worlds, production room verification (live room
 suites run only in the daily CI sweep under the quota policy).
+
 ### W11 / P02, C05, P07 landing, map, results and native shell (2026-12-10 AEDT)
 
 This entry's PR ships the W11 coding criteria on top of guided practice

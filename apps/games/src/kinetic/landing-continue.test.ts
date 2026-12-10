@@ -1,7 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import { landingContinue } from './landing-continue.ts';
 
-const project = (room: string, lastSeen: number) => ({ room, rev: 1, level: -1, won: false, lastSeen });
+const project = (room: string, lastSeen: number) => ({
+  schemaVersion: 1 as const,
+  room,
+  rev: 1,
+  level: -1,
+  won: false,
+  lastSeen,
+});
 
 describe('landing Continue', () => {
   it('prefers the last other online workshop', () => {
