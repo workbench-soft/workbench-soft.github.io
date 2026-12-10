@@ -7,6 +7,7 @@ import { isHistoryEdit } from './machine-history-command.ts';
 import { isFragmentEdit } from './machine-fragment-command.ts';
 import { isDuplicateParts } from './machine-group-command.ts';
 import { ARRANGE_PARTS, isArrangeParts } from './machine-arrange-command.ts';
+import type { PlacementCode } from './machine-terrain-placement.ts';
 export { editFingerprint } from './machine-edit-fingerprint.ts';
 
 export const EDIT_PROTOCOL = 1;
@@ -29,6 +30,8 @@ export type EditReject = {
   commandId: string;
   rev: number;
   reason: 'conflict' | 'invalid' | 'id-reused';
+  // W17: why an invalid edit broke a wall, zone or niche rule.
+  code?: PlacementCode;
 };
 
 const object = (value: unknown): value is Record<string, unknown> =>
