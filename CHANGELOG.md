@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Kinetic missions can set gravity from 0 to 2 g and air density from 0 to 2. Three new missions teach light gravity, dense air and both together.
+
 - Paint: preserve sampled highlight detail when positive Auto exposure combines
   with locked manual basic adjustments.
 

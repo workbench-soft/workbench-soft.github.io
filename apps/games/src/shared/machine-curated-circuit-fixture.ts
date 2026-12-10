@@ -1,3 +1,4 @@
+import { bindWorldConditions } from './machine-world-conditions.ts';
 import { bodies, type Blueprint, type Part } from './machine.ts';
 import { makeConnection } from './machine-wires.ts';
 import { step } from './machine-physics.ts';
@@ -25,6 +26,7 @@ export function circuitDesign(puzzle: CuratedMission, transform: (p: Part, index
 // runs each entry through the authoritative edit/run reference corpus.
 export function runCircuit(puzzle: CuratedMission, design: Blueprint, maxTicks = 900) {
   const live = bodies(design);
+  bindWorldConditions(live, puzzle.level);
   let tick = 0;
   let won = false;
   while (tick < maxTicks && !won) {
