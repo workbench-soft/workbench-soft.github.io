@@ -14758,6 +14758,501 @@
     "springs": 1
   },
   {
+    "title": "Squirrel power",
+    "description": "Blow the cork ball off its shelf and into the corner. Tina already runs in her wheel.",
+    "hint": "Put the belt-driven fan between the wheel and the ball, arrow to the right, and belt it to the wheel.",
+    "parts": [
+      {
+        "id": "challenge-wheel",
+        "kind": "runnerWheel",
+        "x": 240,
+        "y": 300,
+        "a": 0
+      },
+      {
+        "id": "challenge-shelf",
+        "kind": "shortBeam",
+        "x": 520,
+        "y": 330,
+        "a": 0
+      },
+      {
+        "id": "challenge-cargo",
+        "kind": "cork",
+        "x": 520,
+        "y": 303,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor",
+        "kind": "longBeam",
+        "x": 640,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-wall",
+        "kind": "wall",
+        "x": 760,
+        "y": 380,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-cargo",
+        "kind": "deliver",
+        "x": 725,
+        "y": 393
+      }
+    ],
+    "inventory": {
+      "beltFan": 1
+    },
+    "budget": 1,
+    "transmissions": 1
+  },
+  {
+    "title": "Wind relay",
+    "description": "The blower is too far from the cork ball. Pass its wind along a belt.",
+    "hint": "Stand the windmill in the blower stream and belt it to the fan beside the ball.",
+    "parts": [
+      {
+        "id": "challenge-blower",
+        "kind": "fan",
+        "x": 150,
+        "y": 300,
+        "a": 0
+      },
+      {
+        "id": "challenge-fan",
+        "kind": "beltFan",
+        "x": 560,
+        "y": 303,
+        "a": 0
+      },
+      {
+        "id": "challenge-shelf",
+        "kind": "shortBeam",
+        "x": 640,
+        "y": 330,
+        "a": 0
+      },
+      {
+        "id": "challenge-cargo",
+        "kind": "cork",
+        "x": 640,
+        "y": 303,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor",
+        "kind": "longBeam",
+        "x": 760,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-wall",
+        "kind": "wall",
+        "x": 880,
+        "y": 380,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-cargo",
+        "kind": "deliver",
+        "x": 845,
+        "y": 393
+      }
+    ],
+    "inventory": {
+      "windmill": 1
+    },
+    "budget": 1,
+    "transmissions": 1
+  },
+  {
+    "title": "Toy on the drum",
+    "description": "The toy car only runs in place. Turn its running into wind for the cork ball.",
+    "hint": "Put the running drum under the toy car and belt the drum to the fan beside the ball.",
+    "parts": [
+      {
+        "id": "challenge-toy",
+        "kind": "toyRoadster",
+        "x": 300,
+        "y": 208,
+        "a": 0
+      },
+      {
+        "id": "challenge-fan",
+        "kind": "beltFan",
+        "x": 480,
+        "y": 303,
+        "a": 0
+      },
+      {
+        "id": "challenge-shelf",
+        "kind": "shortBeam",
+        "x": 560,
+        "y": 330,
+        "a": 0
+      },
+      {
+        "id": "challenge-cargo",
+        "kind": "cork",
+        "x": 560,
+        "y": 303,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor",
+        "kind": "longBeam",
+        "x": 680,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-wall",
+        "kind": "wall",
+        "x": 800,
+        "y": 380,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-cargo",
+        "kind": "deliver",
+        "x": 765,
+        "y": 393
+      }
+    ],
+    "inventory": {
+      "drumTreadmill": 1
+    },
+    "budget": 1,
+    "transmissions": 1
+  },
+  {
+    "title": "Crank it",
+    "description": "Blow the cork ball into the corner by hand.",
+    "hint": "Place the hand crank, belt it to the fan, and switch its lever on.",
+    "parts": [
+      {
+        "id": "challenge-fan",
+        "kind": "beltFan",
+        "x": 430,
+        "y": 303,
+        "a": 0
+      },
+      {
+        "id": "challenge-shelf",
+        "kind": "shortBeam",
+        "x": 520,
+        "y": 330,
+        "a": 0
+      },
+      {
+        "id": "challenge-cargo",
+        "kind": "cork",
+        "x": 520,
+        "y": 303,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor",
+        "kind": "longBeam",
+        "x": 640,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-wall",
+        "kind": "wall",
+        "x": 760,
+        "y": 380,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-cargo",
+        "kind": "deliver",
+        "x": 725,
+        "y": 393
+      }
+    ],
+    "inventory": {
+      "handCrank": 1
+    },
+    "budget": 1,
+    "transmissions": 1
+  },
+  {
+    "title": "Mouse alarm",
+    "description": "The falling ball must start the conveyor that carries the cork ball to the corner.",
+    "hint": "Put the mouse motor under the falling ball, belt it to the generator, and wire the generator to the conveyor.",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 400,
+        "y": 120,
+        "a": 0
+      },
+      {
+        "id": "challenge-blower",
+        "kind": "switchedFan",
+        "x": 600,
+        "y": 303,
+        "a": 0
+      },
+      {
+        "id": "challenge-shelf",
+        "kind": "shortBeam",
+        "x": 700,
+        "y": 330,
+        "a": 0
+      },
+      {
+        "id": "challenge-cargo",
+        "kind": "cork",
+        "x": 700,
+        "y": 303,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor",
+        "kind": "longBeam",
+        "x": 820,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-wall",
+        "kind": "wall",
+        "x": 940,
+        "y": 380,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-cargo",
+        "kind": "deliver",
+        "x": 905,
+        "y": 393
+      }
+    ],
+    "inventory": {
+      "bumpRunner": 1,
+      "beltGenerator": 1
+    },
+    "budget": 2,
+    "transmissions": 1,
+    "wires": 1
+  },
+  {
+    "title": "Fuse to the plank wall",
+    "description": "A plank wall keeps the ball from the receiver. Carry the candle flame to dynamite and let the blast do the rest.",
+    "hint": "Lay the fuse from the candle at (275, 408), then set the dynamite at its end at (378, 402).",
+    "parts": [
+      {
+        "id": "challenge-floor-0",
+        "kind": "longBeam",
+        "x": 420,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-1",
+        "kind": "longBeam",
+        "x": 650,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-candle",
+        "kind": "candle",
+        "x": 190,
+        "y": 398,
+        "a": 0
+      },
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 423,
+        "y": 389,
+        "a": 0
+      },
+      {
+        "id": "challenge-wall",
+        "kind": "plankWall",
+        "x": 454,
+        "y": 351,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "deliver",
+        "x": 640,
+        "y": 389,
+        "via": "dynamite"
+      }
+    ],
+    "inventory": {
+      "fuse": 1,
+      "dynamite": 1
+    },
+    "budget": 2
+  },
+  {
+    "title": "Plunger detonator",
+    "description": "A brick panel holds the steel ball on the slope. Let the falling weight press a detonator wired to dynamite.",
+    "hint": "Put the detonator under the weight at (150, 400), the dynamite beside the panel at (491, 402), and wire them.",
+    "parts": [
+      {
+        "id": "challenge-slope",
+        "kind": "longBeam",
+        "x": 330,
+        "y": 405,
+        "a": 0.12
+      },
+      {
+        "id": "challenge-floor-0",
+        "kind": "longBeam",
+        "x": 560,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-1",
+        "kind": "longBeam",
+        "x": 790,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-weight",
+        "kind": "ball",
+        "x": 150,
+        "y": 100,
+        "a": 0
+      },
+      {
+        "id": "challenge-ball",
+        "kind": "steel",
+        "x": 427,
+        "y": 390,
+        "a": 0
+      },
+      {
+        "id": "challenge-wall",
+        "kind": "brickPanel",
+        "x": 456,
+        "y": 351,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "deliver",
+        "x": 640,
+        "y": 394,
+        "via": "dynamite"
+      }
+    ],
+    "inventory": {
+      "detonator": 1,
+      "dynamite": 1
+    },
+    "budget": 2,
+    "wires": 1
+  },
+  {
+    "title": "Spark relay",
+    "description": "A weight will strike the flint. Turn its spark into a blast that lights the toy rocket and sends it to the high receiver.",
+    "hint": "Place the powder keg between the flint and the rocket at (390, 385), close enough for the spark.",
+    "parts": [
+      {
+        "id": "challenge-floor-0",
+        "kind": "longBeam",
+        "x": 190,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-1",
+        "kind": "longBeam",
+        "x": 420,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-2",
+        "kind": "longBeam",
+        "x": 650,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-weight",
+        "kind": "steel",
+        "x": 330,
+        "y": 100,
+        "a": 0
+      },
+      {
+        "id": "challenge-flint",
+        "kind": "flint",
+        "x": 330,
+        "y": 400,
+        "a": 0
+      },
+      {
+        "id": "challenge-match",
+        "kind": "match",
+        "x": 280,
+        "y": 407,
+        "a": 0
+      },
+      {
+        "id": "challenge-nitro",
+        "kind": "nitro",
+        "x": 230,
+        "y": 394,
+        "a": 0
+      },
+      {
+        "id": "challenge-rocket",
+        "kind": "rocket",
+        "x": 600,
+        "y": 382,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-rocket",
+        "kind": "deliver",
+        "x": 820,
+        "y": 140,
+        "motion": "up",
+        "via": "powderKeg"
+      }
+    ],
+    "inventory": {
+      "powderKeg": 1
+    },
+    "budget": 1
+  },
+  {
     "title": "Bent pipe",
     "description": "The ball rolls through a bent pipe and drops out of its shaft. Send it into the sink.",
     "hint": "A falling ball keeps falling until a slope turns it sideways.",

@@ -42,6 +42,7 @@ export async function verifySelectionResize(browser, url) {
     await page.goto(url);
     await page.locator('#layerList .layer-row').first().waitFor();
     await installResizeProbe(page);
+    assert.equal(await page.locator('#stage').evaluate((stage) => getComputedStyle(stage).userSelect), 'none');
     await openSelectionResizeFixture(page);
     await page.waitForFunction(() => document.getElementById('status').textContent === 'Layered project opened.');
     await page.locator('[data-tool="rectSelect"]').click();
@@ -75,6 +76,11 @@ export async function verifySelectionResize(browser, url) {
     await page.locator('#redo').click();
     assert.equal(await artwork(page), second);
     assert.deepEqual(errors, []);
+    const native = await page.evaluate(() => {
+      const { nativeDrags, nativeSelections } = window.__paintResizeTrace;
+      return { nativeDrags, nativeSelections };
+    });
+    assert.deepEqual(native, { nativeDrags: 0, nativeSelections: 0 }, 'Canvas editing owns the drag gesture');
     console.log('Selection resize origin, Escape cancellation, alpha and exact Undo/Redo passed');
   } catch (error) {
     await reportResizeFailure(page, errors, error);

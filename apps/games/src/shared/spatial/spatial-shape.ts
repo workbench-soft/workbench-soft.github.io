@@ -1,0 +1,52 @@
+import type { ColliderDesc } from '@dimforge/rapier3d-deterministic-compat';
+import { collisionProxy, sensorFixture } from '../machine-body-contract.ts';
+import type { PartSpec } from '../machine-materials.ts';
+import { checkedMaterial } from '../machine-physical-parameters.ts';
+import { PPM } from '../machine-physics-bodies.ts';
+import type { Kind } from '../machine.ts';
+import type { RapierApi } from './rapier-load.ts';
+import { spatialDepth } from './spatial-catalog.ts';
+
+// The planar world counts a contact once its normal impulse passes 0.01 N s per 1/60 s step.
+export const CONTACT_FORCE = 0.6;
+// Rapier cylinders stand on their y axis; a quarter turn about x lays them along z, the depth axis.
+const ALONG_Z = { x: Math.SQRT1_2, y: 0, z: 0, w: Math.SQRT1_2 };
+
+// Planar density is per square metre; this per-volume factor keeps each part as heavy as on the plane,
+// so catalogue torques, springs and field strengths keep their tuning.
+function areaPerVolume(spec: PartSpec) {
+  const proxy = collisionProxy(spec);
+  if (spec.sphere && proxy.shape === 'circle') return (3 * PPM) / (4 * proxy.radius);
+  return PPM / spatialDepth(spec);
+}
+
+// Spheres stay balls, discs become cylinders, outlines become slabs as deep as the W08 model.
+function outline(R: RapierApi, spec: PartSpec): ColliderDesc[] {
+  const proxy = collisionProxy(spec);
+  const half = spatialDepth(spec) / (2 * PPM);
+  if (proxy.shape === 'circle') {
+    const radius = proxy.radius / PPM;
+    return [spec.sphere ? R.ColliderDesc.ball(radius) : R.ColliderDesc.cylinder(half, radius).setRotation(ALONG_Z)];
+  }
+  if (proxy.shape === 'box') return [R.ColliderDesc.cuboid(proxy.width / (2 * PPM), proxy.height / (2 * PPM), half)];
+  return proxy.boxes.map(({ x, y, w, h, angle }) =>
+    R.ColliderDesc.cuboid(w / (2 * PPM), h / (2 * PPM), half)
+      .setTranslation(x / PPM, y / PPM, 0)
+      .setRotation({ x: 0, y: 0, z: Math.sin(angle / 2), w: Math.cos(angle / 2) }),
+  );
+}
+
+/** Colliders for one part, shaped by its own length and mirror, with its catalogue material. */
+export function spatialColliders(R: RapierApi, kind: Kind, spec: PartSpec): ColliderDesc[] {
+  const { density, friction, restitution } = checkedMaterial(kind, spec);
+  const scale = areaPerVolume(spec);
+  return outline(R, spec).map((desc) =>
+    desc
+      .setDensity(density * scale)
+      .setFriction(friction)
+      .setRestitution(restitution)
+      .setSensor(sensorFixture(spec))
+      .setActiveEvents(R.ActiveEvents.CONTACT_FORCE_EVENTS)
+      .setContactForceEventThreshold(CONTACT_FORCE),
+  );
+}

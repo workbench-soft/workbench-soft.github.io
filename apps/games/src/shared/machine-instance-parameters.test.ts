@@ -22,13 +22,18 @@ describe('W02 instance parameter registry', () => {
     for (const kind of editable.filter(stretchable)) expect(instanceParameters(kind).at(-1)?.key).toBe('flip');
     expect(editable.filter((kind) => !stretchable(kind)).toSorted()).toEqual([
       'adjustableTimer',
+      'beltFan',
+      'beltGenerator',
+      'bumpRunner',
       'camFollower',
       'cyclingLift',
       'cyclingPusher',
       'dampedSpring',
+      'drumTreadmill',
       'gearDrive',
       'gearTorqueHeavy',
       'gearTorqueLight',
+      'handCrank',
       'heavyFrictionClutch',
       'heavyWinch',
       'launchSpring',
@@ -43,11 +48,13 @@ describe('W02 instance parameter registry', () => {
       'retractSpring',
       'reversibleWinch',
       'rigidLift',
+      'runnerWheel',
       'slideCarriage',
       'softSpring',
       'stiffSpring',
       'switchedGear',
       'switchedPulley',
+      'windmill',
     ]);
   });
 
