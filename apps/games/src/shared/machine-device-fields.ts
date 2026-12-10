@@ -6,6 +6,7 @@ import type { PropProfile } from './machine-prop-profile.ts';
 import type { FireProfile } from './machine-fire-profile.ts';
 import type { Breakable } from './machine-blast-materials.ts';
 import type { LauncherProfile } from './machine-launcher-profile.ts';
+import type { SurpriseProfile } from './machine-surprise-profile.ts';
 
 // PartSpec fields of the W18 genre families (G06–G10). Each family adds
 // one optional profile here so `machine-materials.ts` stays small.
@@ -29,6 +30,8 @@ export type DeviceFields = {
   breakable?: Breakable;
   /** G02: fires one temporary projectile a run. */
   launcher?: LauncherProfile;
+  /** G11: scissors, needle, boxes on a belt, wind-up toy, kettle. */
+  surprise?: SurpriseProfile;
   /** G03: marks what it touches as hit while it moves. */
   strike?: true;
 };

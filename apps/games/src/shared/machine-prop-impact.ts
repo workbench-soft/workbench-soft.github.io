@@ -21,7 +21,7 @@ function turn(body: PhysicsBody, angle: number) {
 }
 
 // A broken part turns to falling shards: its walls stop colliding.
-function shatter(entry: Entry, items: Body[]) {
+export function shatter(entry: Entry, items: Body[]) {
   markState(items, entry.model.id, 'broken');
   for (let f = entry.body.getFixtureList(); f; f = f.getNext()) f.setSensor(true);
   if (!entry.body.isDynamic()) entry.body.setDynamic();

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Kinetic adds scissors, a needle, a jack-in-the-box, a delay box, a wind-up toy and a kettle (W18 G11). Scissors cut ropes, balloons pop on needles, shots, flames and spinning gears, and a kettle on a flame sends a signal. Six missions teach them.
 - Kinetic stops repainting the hidden workbench while a replay is open, so presence updates from other people no longer wake the page during a paused replay.
 
 - Kinetic adds a nail, a stretchable plank and a loose wheel (W18 G05). A nail pins a loose part so it turns freely, and ropes tie to the ends of planks and seesaws. Three missions teach them.

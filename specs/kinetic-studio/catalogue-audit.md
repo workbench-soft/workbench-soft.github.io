@@ -314,3 +314,10 @@ appliances, the G04 props, the G02 and G03 launchers and the G05 nails: `laser`,
 `mirror`, `prism`, `lightSensor`, `solarPanel` and `magnifier`.
 Authored missions −363 to −366 use them as starting or solution parts.
 Names, library text and lessons ship in 9 languages.
+
+## W18 G11 toys and surprise mechanisms
+
+G11 adds 6 kinds in `SURPRISE_PARTS`, listed in `DEVICE_PARTS` after the G10
+lights: `scissors`, `needle`, `jackBox`, `delayBox`, `windupToy` and `kettle`.
+The category `toys-and-surprises` holds them in 5 families. Authored missions
+−367 to −372 use each of them as a starting or solution part.

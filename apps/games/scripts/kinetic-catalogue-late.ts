@@ -2,7 +2,8 @@
 import { FIRE_CATEGORY } from './kinetic-catalogue-fire.ts';
 import { LAUNCHER_CATEGORY } from './kinetic-catalogue-launchers.ts';
 import { LIGHT_CATEGORY } from './kinetic-catalogue-light.ts';
+import { SURPRISE_CATEGORY } from './kinetic-catalogue-surprises.ts';
 
 export { TOY_CATEGORY } from './kinetic-catalogue-toys.ts';
 /** W18 genre categories, in the order they joined; append new ones at the end. */
-export const W18_CATEGORIES = [FIRE_CATEGORY, LAUNCHER_CATEGORY, LIGHT_CATEGORY] as const;
+export const W18_CATEGORIES = [FIRE_CATEGORY, LAUNCHER_CATEGORY, LIGHT_CATEGORY, SURPRISE_CATEGORY] as const;

@@ -29,4 +29,10 @@ export const GENRE_PAIRS: Partial<Record<Kind, readonly Kind[]>> = {
   nail: ['plank', 'looseWheel'],
   plank: ['nail', 'ropeAnchor'],
   looseWheel: ['nail', 'ball'],
+  scissors: ['ropeAnchor', 'balloon'],
+  needle: ['balloon'],
+  jackBox: ['pulleyDrive', 'vase'],
+  delayBox: ['pulleyDrive', 'ball'],
+  windupToy: ['ball', 'shortBeam'],
+  kettle: ['candle', 'scissors'],
 };

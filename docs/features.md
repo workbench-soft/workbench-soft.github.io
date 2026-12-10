@@ -36,6 +36,15 @@ add new chains.
 Guide: [Kinetic genre parts](../apps/games/docs/kinetic-genre-parts.md).
 Spec: [Genre parity](../specs/kinetic-studio/16-genre-parity.md).
 
+## Kinetic toys and surprise mechanisms
+
+Scissors cut ropes, needles and spinning gears pop balloons, and belt-wound
+boxes spring open. A wind-up toy drives for 5 seconds, and a kettle on a flame
+whistles a signal.
+
+Guide: [Kinetic genre parts](../apps/games/docs/kinetic-genre-parts.md).
+Spec: [Genre parity](../specs/kinetic-studio/16-genre-parity.md).
+
 ## Kinetic nails, planks and loose wheels
 
 A nail pins a loose plank or wheel where you put it, and the part turns
