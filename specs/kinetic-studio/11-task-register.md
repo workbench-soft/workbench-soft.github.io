@@ -24,6 +24,7 @@
 - [W15 / #393](https://github.com/workbench-soft/workbench-soft.github.io/issues/393) — P0: независимая приёмка всех требований, нагрузка, rollback, production smoke.
 - [W16 / #1629](https://github.com/workbench-soft/workbench-soft.github.io/issues/1629) — P1, OPEN 2026-12-10: настоящий объёмный 3D-режим, [раздел 14](14-spatial-3d.md). Сессия ядра ведёт S3D01–S3D03 и S3D06; сессия редактора ведёт S3D04, S3D05 и S3D07 после merge S3D01. S3D01 DONE в [#1636](https://github.com/workbench-soft/workbench-soft.github.io/pull/1636): `space`, `z`, `q`, схема v2 для объёмных записей, шлюз протокола; планарные записи и хеши без изменений.
 - [W17 / #1630](https://github.com/workbench-soft/workbench-soft.github.io/issues/1630) — P1, OPEN 2026-12-10: челленджи со стенами, нишами и лункой, [раздел 15](15-walled-challenges.md). CH01–CH04 сразу в планарном мире; CH05 после W16 S3D04.
+- [W18 / #1637](https://github.com/workbench-soft/workbench-soft.github.io/issues/1637) — P1, OPEN 2026-12-10: полный набор деталей и целей классики жанра, [раздел 16](16-genre-parity.md). G13 и G14 первыми, затем семейства G01–G11 по сессиям, затем глава «Workshop Classics».
 
 Не закрывать целый W-пакет после одного PR. Полный перечень критериев
 и зависимости между W-пакетами сохраняются в [07-execution](07-execution.md).

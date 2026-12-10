@@ -18,25 +18,26 @@ background completion. Отмечать DONE после merge + проверки
 
 ## R02 — Пакеты работ (можно запускать независимо, где указано)
 
-| Пакет / приоритет            | Задачи           | Владелец зоны и зависимости                                                                                    |
-| ---------------------------- | ---------------- | -------------------------------------------------------------------------------------------------------------- |
-| W01 Release hardening P0     | E01–04, Q01–03   | CI, benchmarks, telemetry, simulation scheduling; сначала baseline, не менять semantics без W02                |
-| W02 Domain contracts P0      | M01–02, C04      | shared schema/types, goal/events, migration/versioning; API согласовать первым, W03–06 используют              |
-| W03 Mechanical catalogue P1  | M03–04           | механические registry/joints, torque, ropes, levers; новые отдельные modules, зависит W02 contracts            |
-| W04 Electrical & fields P1   | M05–06           | sensors, circuits, timer, magnetic/air/actuators; отдельные modules; W02 contracts, координация port API с W03 |
-| W05 Curated campaign P0      | C01–02, C05      | данные глав, reference solutions, tests; начать с текущих механизмов, новые главы после W03/W04                |
-| W06 Generator V2 P1          | C03–04           | generator/validation/corpus, versioned seeds; W02, stable fragment APIs W03–05                                 |
-| W07 Editor UX P0             | U01–04, P03      | panels, input, selection, snapping, inspector, undo UI; contracts W02, authoritative operations W09            |
-| W08 Art & audio P1           | V01–03           | assets/renderer/materials/sound; можно начать сразу на current catalogue, registry mapping W03/W04             |
-| W09 Collaboration P0         | N01–08           | room/protocol/permissions/transactions, modes; coordinate W02; W07 consumes API                                |
-| W10 Storage & projects P0    | S01, P03/P05     | schemas/migrations, local projects, export, recovery; W02/W09 contract                                         |
-| W11 Product flow P0          | P01–02, C05, P07 | landing/tutorial/campaign map/results/platform integration; W05 data, W07 UI, W10 progress                     |
-| W12 Custom levels P1         | P04, C04, S02    | authoring/publish/version validation, private sharing; W02/W05/W09/W10                                         |
-| W13 Accessibility/i18n P0    | A01, U01–04      | accessibility audit, localization, responsive/manual testing; parallel audits, patches coordinate W07/W11      |
-| W14 Security & operations P0 | S02, Q02–03      | threat model, abuse/fuzz, quotas, release/runbook, no secrets; W09/W10 interfaces                              |
-| W15 Release verification P0  | all              | independent acceptance, devices, soak, rollback, deployment evidence; after feature gates                      |
-| W16 Spatial 3D P1            | S3D01–08         | `space`, z/quaternion, Rapier adapter, colliders, 3D editor, protocol; W02 schema, W07 editor, W08 models      |
-| W17 Walled challenges P1     | CH01–07          | terrain/zones/sockets/hole goal, placement checks, chapter; W05 data; CH05 after W16 S3D04                     |
+| Пакет / приоритет            | Задачи           | Владелец зоны и зависимости                                                                                                                                            |
+| ---------------------------- | ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| W01 Release hardening P0     | E01–04, Q01–03   | CI, benchmarks, telemetry, simulation scheduling; сначала baseline, не менять semantics без W02                                                                        |
+| W02 Domain contracts P0      | M01–02, C04      | shared schema/types, goal/events, migration/versioning; API согласовать первым, W03–06 используют                                                                      |
+| W03 Mechanical catalogue P1  | M03–04           | механические registry/joints, torque, ropes, levers; новые отдельные modules, зависит W02 contracts                                                                    |
+| W04 Electrical & fields P1   | M05–06           | sensors, circuits, timer, magnetic/air/actuators; отдельные modules; W02 contracts, координация port API с W03                                                         |
+| W05 Curated campaign P0      | C01–02, C05      | данные глав, reference solutions, tests; начать с текущих механизмов, новые главы после W03/W04                                                                        |
+| W06 Generator V2 P1          | C03–04           | generator/validation/corpus, versioned seeds; W02, stable fragment APIs W03–05                                                                                         |
+| W07 Editor UX P0             | U01–04, P03      | panels, input, selection, snapping, inspector, undo UI; contracts W02, authoritative operations W09                                                                    |
+| W08 Art & audio P1           | V01–03           | assets/renderer/materials/sound; можно начать сразу на current catalogue, registry mapping W03/W04                                                                     |
+| W09 Collaboration P0         | N01–08           | room/protocol/permissions/transactions, modes; coordinate W02; W07 consumes API                                                                                        |
+| W10 Storage & projects P0    | S01, P03/P05     | schemas/migrations, local projects, export, recovery; W02/W09 contract                                                                                                 |
+| W11 Product flow P0          | P01–02, C05, P07 | landing/tutorial/campaign map/results/platform integration; W05 data, W07 UI, W10 progress                                                                             |
+| W12 Custom levels P1         | P04, C04, S02    | authoring/publish/version validation, private sharing; W02/W05/W09/W10                                                                                                 |
+| W13 Accessibility/i18n P0    | A01, U01–04      | accessibility audit, localization, responsive/manual testing; parallel audits, patches coordinate W07/W11                                                              |
+| W14 Security & operations P0 | S02, Q02–03      | threat model, abuse/fuzz, quotas, release/runbook, no secrets; W09/W10 interfaces                                                                                      |
+| W15 Release verification P0  | all              | independent acceptance, devices, soak, rollback, deployment evidence; after feature gates                                                                              |
+| W16 Spatial 3D P1            | S3D01–08         | `space`, z/quaternion, Rapier adapter, colliders, 3D editor, protocol; W02 schema, W07 editor, W08 models                                                              |
+| W17 Walled challenges P1     | CH01–07          | terrain/zones/sockets/hole goal, placement checks, chapter; W05 data; CH05 after W16 S3D04                                                                             |
+| W18 Genre parity P1          | G01–14           | fire/explosives, launchers, impact, pipes/containers, pivots, animals, belt runners, appliances, air, light, toys, world settings, resizable parts, goals; W03/W04/W08 |
 
 Не начинать W06 с переписывания legacy generator. Не начинать W08
 с массового импорта тяжёлых ассетов. Не реализовывать W09 через
