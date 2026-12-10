@@ -2326,3 +2326,11 @@ the Durable Object write quota.
   games.workbench-soft.com лежит ленивый чанк редактора. Kinetic browser
   quality красный на main ещё до #1651 (collaboration, editor, authoring).
 - **Ручные проверки** телефон, NVDA, VoiceOver, TalkBack: не проводились.
+
+## 2026-12-11 — W17 / CH01–CH04 челленджи со стенами (сессия kin-w17)
+
+- **CH01–CH03** в main: модель [#1640](https://github.com/workbench-soft/workbench-soft.github.io/pull/1640), проверка размещения [#1647](https://github.com/workbench-soft/workbench-soft.github.io/pull/1647), физика и показ [#1654](https://github.com/workbench-soft/workbench-soft.github.io/pull/1654).
+- **CH04** глава 11 «Tunnels & Niches» в [#1668](https://github.com/workbench-soft/workbench-soft.github.io/pull/1668): 12 своих миссий, эталоны через `verifyReference`, C02 ±8 и ±5°, пустое поле и обходы проигрывают. Main Checks и Pages на 6d4a6d66 зелёные; браузерный шард `catalogue` сыграл «Kicker niche» до лунки.
+- **Материалы** стен `stone`, `brick`, `wood`, `dirt`, `metal`, `rubber`; земля гасит отскок и качение. Разрушение кирпича и дерева ведёт W18 G01.
+- **CH05** BLOCKED на W16: объёмный мир пока без зон и дверей `terrain`.
+- **Вручную** плейтесты C02 по главе 11 не проводились.

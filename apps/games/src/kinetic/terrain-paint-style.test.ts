@@ -1,13 +1,14 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { hatchPolygons, terrainPalette } from './terrain-paint-style.ts';
+import { TERRAIN_MATERIAL_NAMES } from '../shared/machine-terrain-types.ts';
 
 afterEach(() => vi.unstubAllGlobals());
 
 describe('W17 CH03 terrain paint style', () => {
   it('gives each material its own line angle so walls differ without colour', () => {
     const look = terrainPalette();
-    const angles = new Set(['stone', 'wood', 'metal', 'rubber'].map((key) => look[key as 'stone'].angle));
-    expect(angles.size).toBe(4);
+    const angles = new Set(TERRAIN_MATERIAL_NAMES.map((key) => look[key].angle));
+    expect(angles.size).toBe(TERRAIN_MATERIAL_NAMES.length);
   });
 
   it('switches every stroke to system colours in forced colours mode', () => {
