@@ -59,6 +59,15 @@ errors reach the person through stable codes mapped to catalogue keys.
 
 ## Changes
 
+### Release checks for guest recovery and edit history
+
+- Personal progress sync, owner recovery and invitation management use the
+  shared catalogue resolver and follow the selected Kinetic language.
+- Undo and Redo use their visible labels as their accessible names. The
+  action details and unavailable reasons remain accessible descriptions.
+- Competition evaluation timing uses the `KINETIC_COMPETITION_EVALUATION`
+  log event.
+
 ### 2026-12-10 Use stable multiplayer diagnostics
 
 - Invalid turn order, unknown round level, active-round conflicts and invalid
