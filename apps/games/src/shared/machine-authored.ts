@@ -37,12 +37,12 @@ import { CURATED_CIRCUIT_MISSIONS } from './machine-curated-circuits.ts';
 import { CURATED_PHYSICAL_MISSIONS } from './machine-curated-physical.ts';
 import { FRICTION_CLUTCH_MISSIONS } from './machine-authored-friction-clutch.ts';
 import { EXACT_MECHANICAL_EXAMPLES } from './machine-authored-exact-mechanical-examples.ts';
-
 import { CONTACT_SURFACES } from './machine-contact-surface-catalog.ts';
 import { landing, support, VARIANT_MISSIONS } from './machine-authored-variant-missions.ts';
 import { SHAPED_GUIDE_MISSIONS } from './machine-shaped-guide-missions.ts';
 import { PAYLOAD_VARIANTS } from './machine-payload-variants.ts';
 import { releaseLatchMission } from './machine-authored-release-latch.ts';
+import { COMBINED_DEVICE_MISSIONS } from './machine-combined-device-missions.ts';
 import { W04_FAMILY_MISSIONS } from './machine-authored-w04-training.ts';
 
 // Stable negative IDs distinguish authored puzzles from existing procedural room saves.
@@ -94,7 +94,7 @@ export const AUTHORED = [
   ...W03_MECHANISM_MISSIONS,
   ...W04_FAMILY_MISSIONS,
   ...CHAIN_MISSIONS,
+  ...COMBINED_DEVICE_MISSIONS,
 ] as const;
-
 export const authoredId = (index: number) => -2 - index;
 export const authoredAt = (id: number): Authored | undefined => AUTHORED[-2 - id];

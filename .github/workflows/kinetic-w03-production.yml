@@ -72,7 +72,7 @@ jobs:
         working-directory: apps/games
       - run: mise x -- pnpm exec playwright install --with-deps chromium
         working-directory: apps/games
-      - name: Verify clutches and cable lessons on the exact deployed release
+      - name: Verify clutches and mechanical lessons on the exact deployed release
         working-directory: apps/games
         env:
           KINETIC_RELEASE_SHA: ${{ needs.deployment.outputs.sha }}

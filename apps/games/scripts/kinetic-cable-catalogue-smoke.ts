@@ -4,13 +4,14 @@ import type { Page } from 'playwright';
 import { AUTHORED, authoredId } from '../src/shared/machine-authored.ts';
 import { CATAPULT_MISSIONS } from '../src/shared/machine-catapult-missions.ts';
 import { CHAIN_MISSIONS } from '../src/shared/machine-chain-missions.ts';
+import { COMBINED_DEVICE_MISSIONS } from '../src/shared/machine-combined-device-missions.ts';
 import { SLACK_HOIST_MISSIONS } from '../src/shared/machine-slack-hoist-missions.ts';
 import { auditAccessibility } from './kinetic-a11y-axe.ts';
 import { connectCableParts, placeCablePart } from './kinetic-cable-browser-controls.ts';
 import { closePanels, paint } from './kinetic-panel-smoke-support.ts';
 import { connected, waitForPhase } from './kinetic-smoke-helpers.ts';
 
-const lessons = [...SLACK_HOIST_MISSIONS, ...CATAPULT_MISSIONS, ...CHAIN_MISSIONS];
+const lessons = [...SLACK_HOIST_MISSIONS, ...CATAPULT_MISSIONS, ...CHAIN_MISSIONS, ...COMBINED_DEVICE_MISSIONS];
 const victory = (page: Page) => page.locator('#victory').waitFor({ state: 'visible' });
 
 async function counts(page: Page, ropeTotal: number, wireTotal: number) {
@@ -43,7 +44,7 @@ async function viewEvidence(page: Page, kind: string) {
 export async function cableCatalogueSmoke(desktop: Page, mobile: Page) {
   for (const [index, puzzle] of lessons.entries()) {
     const slot = AUTHORED.indexOf(puzzle);
-    assert.ok(slot >= 0, 'Registered public cable lesson');
+    assert.ok(slot >= 0, 'Registered public mechanical lesson');
     desktop.once('dialog', (dialog) => void dialog.accept());
     await desktop.locator('#level').selectOption(String(authoredId(slot)));
     await mobile.waitForFunction(
@@ -74,7 +75,10 @@ export async function cableCatalogueSmoke(desktop: Page, mobile: Page) {
     await desktop.locator('#reset').press('Enter');
     await waitForPhase(mobile, 'EDIT');
     await counts(mobile, ropes, wires);
-    assert.equal(await mobile.locator('#goal-progress').textContent(), '0 / 1 objectives complete');
-    console.log('W03_CABLE_MISSION ' + JSON.stringify({ kind, id: authoredId(slot), ropes, wires }));
+    assert.equal(
+      await mobile.locator('#goal-progress').textContent(),
+      '0 / ' + puzzle.level.goals.length + ' objectives complete',
+    );
+    console.log('W03_MECHANICAL_MISSION ' + JSON.stringify({ kind, id: authoredId(slot), ropes, wires }));
   }
 }

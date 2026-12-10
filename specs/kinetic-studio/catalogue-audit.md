@@ -260,3 +260,12 @@ summary and names in 9 languages (#1548, #1552, #1555). The six lessons
 passed a real two-client Chromium run with the local Worker. See the
 [release ledger](08-status.md#w03--m03m04-mechanical-catalogue-2026-12-10-aedt)
 for the exact missions and outstanding production and device acceptance.
+
+## W03 combined devices
+
+The automatic loader and size-sorting gate are assembled from the
+existing catalogue. Authored missions −316 and −317 hold reference
+layouts and ordered signal or contact evidence. The loader must
+transport the same cargo that activates the beam. The sorter must hold
+the bowling ball and collect the marble in the same run. These examples
+preserve the catalogue count and all earlier authored IDs.

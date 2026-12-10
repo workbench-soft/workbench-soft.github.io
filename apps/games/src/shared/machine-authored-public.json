@@ -14507,5 +14507,159 @@
     },
     "budget": 4,
     "ropes": 4
+  },
+  {
+    "title": "Automatic conveyor loader",
+    "description": "The falling brass ball triggers the delay relay. Carry that same ball to the receiver.",
+    "hint": "Put the conveyor at (480, 350). Wire beam → delay relay → conveyor.",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 480,
+        "y": 95,
+        "a": 0
+      },
+      {
+        "id": "challenge-beam",
+        "kind": "sensor",
+        "x": 480,
+        "y": 190,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "deliver",
+        "x": 544,
+        "y": 316,
+        "evidence": {
+          "schemaVersion": 1,
+          "sequence": [
+            {
+              "type": "signal-high",
+              "sourceId": "challenge-beam",
+              "targetId": "role-timer",
+              "sourcePort": "signal-out",
+              "targetPort": "signal-in"
+            },
+            {
+              "type": "signal-high",
+              "sourceId": "role-timer",
+              "targetId": "role-belt",
+              "sourcePort": "signal-out",
+              "targetPort": "signal-in"
+            },
+            {
+              "type": "contact",
+              "sourceId": "role-belt",
+              "targetId": "challenge-ball"
+            }
+          ]
+        }
+      }
+    ],
+    "inventory": {
+      "timer": 1,
+      "switchedBelt": 1
+    },
+    "budget": 2,
+    "evidenceRoles": [
+      {
+        "id": "role-timer",
+        "kind": "timer"
+      },
+      {
+        "id": "role-belt",
+        "kind": "switchedBelt"
+      }
+    ],
+    "wires": 2
+  },
+  {
+    "title": "Size-sorting gate",
+    "description": "Catch the glass marble below the gate and leave the larger bowling ball resting in its jaws.",
+    "hint": "Set the sizing slot at (480, 300) and the padded basket at (515, 420). The marble reaches the slot first.",
+    "parts": [
+      {
+        "id": "challenge-marble",
+        "kind": "marble",
+        "x": 505,
+        "y": 185,
+        "a": 0
+      },
+      {
+        "id": "challenge-ball",
+        "kind": "bowling",
+        "x": 480,
+        "y": 55,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-marble",
+        "kind": "deliver",
+        "x": 515,
+        "y": 421,
+        "maxSpeed": 30,
+        "tolerance": {
+          "x": 29,
+          "y": 18
+        },
+        "evidence": {
+          "schemaVersion": 1,
+          "sequence": [
+            {
+              "type": "contact",
+              "sourceId": "role-gate",
+              "targetId": "challenge-marble"
+            },
+            {
+              "type": "contact",
+              "sourceId": "role-bin",
+              "targetId": "challenge-marble"
+            }
+          ]
+        }
+      },
+      {
+        "id": "challenge-ball",
+        "kind": "deliver",
+        "x": 480,
+        "y": 288,
+        "maxSpeed": 30,
+        "tolerance": {
+          "x": 18,
+          "y": 24
+        },
+        "evidence": {
+          "schemaVersion": 1,
+          "sequence": [
+            {
+              "type": "contact",
+              "sourceId": "role-gate",
+              "targetId": "challenge-ball"
+            }
+          ]
+        }
+      }
+    ],
+    "inventory": {
+      "marbleSizer": 1,
+      "paddedBasket": 1
+    },
+    "budget": 2,
+    "evidenceRoles": [
+      {
+        "id": "role-gate",
+        "kind": "marbleSizer"
+      },
+      {
+        "id": "role-bin",
+        "kind": "paddedBasket"
+      }
+    ]
   }
 ]
