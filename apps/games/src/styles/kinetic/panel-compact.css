@@ -2,7 +2,8 @@
   --panel-notice-band: 52px;
   /* The notice moves up with the suggestions rail. Keep the sheet above it. */
   --panel-bottom-clearance: calc(
-    var(--panel-rail) + var(--transport-clearance, 72px) + var(--panel-notice-band) + var(--part-suggestion-clearance, 0px)
+    var(--panel-rail) + var(--transport-clearance, 72px) + var(--panel-notice-band) +
+      var(--part-suggestion-clearance, 0px)
   );
   grid-template-columns: minmax(0, 1fr);
 }
