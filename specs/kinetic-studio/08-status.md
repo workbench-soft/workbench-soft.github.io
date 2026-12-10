@@ -2156,6 +2156,16 @@ assertion. W03 now has a separate catalogue job in that workflow. It
 runs the one-way shelf and all eight newer W03 lessons against its own
 local Worker, so failures in the other browser jobs cannot block its
 execution. The quota-guarded production-room test remains open.
+
+The [catalogue job](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48521319871/job/149064486143)
+passed on `2c0bd08`. [PR #1653](https://github.com/workbench-soft/workbench-soft.github.io/pull/1653)
+gives transient HTTP 503 responses on canonical release URLs the bounded
+propagation wait. The [Games deployment](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48521319854/job/149067319625)
+passed Worker binding, publication boundary and production HTTP checks.
+An independent release check matched `2c0bd08b80a0ac1e67fbcff36426ee335a0b0bed`.
+This succeeded after release `bf0ab20` had served the correct build
+and passed all eight solo lessons but failed the post-upload gate.
+
 The [physical-device guide](../../apps/games/docs/kinetic-w03-device-acceptance.md)
 has the reference layouts and the remaining manual checks.
 
