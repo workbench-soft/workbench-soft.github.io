@@ -127,8 +127,10 @@ W10/PRG-S08. Browser emulation does not replace W13/W15 device acceptance.
 ## Shared orientation
 
 Click the compass to toggle 3D. Hold and drag the compass or the middle mouse
-button to rotate. With the canvas focused, hold **O** and drag to do the same.
+button to rotate. You can also hold **Alt** (**Option** on Mac) and drag the
+canvas. Alt/Option-click selects a single group member.
 Dragging into 3D keeps the new camera angle, and releasing ends rotation
-immediately. Hold **P** to temporarily swap Pan and Select. The View menu offers
+immediately. With the canvas focused, hold **Space** to temporarily swap Pan and
+Select. Tap **Space** to run or pause the simulation. The View menu offers
 four rotation directions without dragging. Two-finger gestures continue to pan,
 zoom, and twist in 3D.

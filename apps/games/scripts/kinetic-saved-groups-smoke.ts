@@ -39,6 +39,11 @@ export async function savedGroupsSmoke(browser: Browser, origin: string) {
     assert.ok(group);
     assert.deepEqual(group.members, [motor, gear]);
     await resetGroupView(page);
+    await page.keyboard.down('Alt');
+    await page.mouse.click(point.x, point.y);
+    await page.keyboard.up('Alt');
+    await expectGroup(page, [motor]);
+    await page.locator('#clear-selection').click();
     await page.mouse.click(point.x, point.y);
     await expectGroup(page, [motor, gear]);
     await page.mouse.click(point.x, point.y, { button: 'right' });

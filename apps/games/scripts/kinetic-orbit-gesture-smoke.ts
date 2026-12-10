@@ -46,23 +46,25 @@ export async function orbitGestureSmoke(page: Page) {
   await page.waitForTimeout(800);
   assert.equal(await saved(), afterCompass, 'Pan after rotation does not rotate the camera');
 
-  await page.keyboard.down('p');
+  await page.keyboard.down('Space');
   assert.equal(await cursor(), 'default');
-  await page.keyboard.up('p');
+  await page.waitForTimeout(300);
+  await page.keyboard.up('Space');
   assert.equal(await cursor(), 'grab');
   await page.locator('#select').click();
   await board.focus();
-  await page.keyboard.down('p');
+  await page.keyboard.down('Space');
   assert.equal(await cursor(), 'grab');
-  await page.keyboard.up('p');
+  await page.waitForTimeout(300);
+  await page.keyboard.up('Space');
   assert.equal(await cursor(), 'default');
 
   await page.mouse.move(x, y);
-  await page.keyboard.down('o');
+  await page.keyboard.down('Alt');
   assert.match(await cursor(), /^url\(/);
   await page.mouse.down();
   await page.mouse.move(x + 35, y - 25, { steps: 5 });
-  await page.keyboard.up('o');
+  await page.keyboard.up('Alt');
   assert.equal(await cursor(), 'default');
   await waitForRotation(afterCompass);
   // Let the debounced keyup save finish before taking the reference angle.
@@ -71,7 +73,7 @@ export async function orbitGestureSmoke(page: Page) {
   await page.mouse.move(x + 65, y - 25, { steps: 5 });
   await page.mouse.up();
   await page.waitForTimeout(800);
-  assert.equal(await saved(), afterKeyboard, 'Releasing O ends rotation even while the mouse stays down');
+  assert.equal(await saved(), afterKeyboard, 'Releasing Alt or Option ends rotation even while the mouse stays down');
 
   await page.mouse.move(x, y);
   await page.mouse.down({ button: 'middle' });

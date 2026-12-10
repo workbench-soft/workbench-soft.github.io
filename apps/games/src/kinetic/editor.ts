@@ -42,10 +42,9 @@ export function start() {
   };
   showSaveStatus(state, 'loading');
   bindViewport(state);
-  bindPointers(state);
   bindGridSnap(state);
   bindSound(state);
-  bindShortcuts(state);
+  bindPointers(state, bindShortcuts(state));
   bindStarterHint(state);
   inspector(state);
   bindTutorial(state, firstVisit);
