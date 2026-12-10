@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Paint: protect sampled highlight and shadow detail when Auto white balance
+  combines with locked manual basic controls; reduce unsafe color gains.
+
 - Paint browser quality checks repeated selection resize, Escape cancellation, alpha and exact Undo/Redo.
 
 - Paint adds an opt-in synthetic live Gemini repair verification with cancel, preview, pixel-quality and history checks.

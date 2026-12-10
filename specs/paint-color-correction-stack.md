@@ -170,3 +170,16 @@ available. Keep the check bounded by the existing sample count.
 - The +0.3 EV cap and the original black point MUST remain intact. Professionally
   edited reference cases MUST compare global tone and color independently of
   local sharpening, retouching, simulated bracket blends, and creative glow.
+
+## 2026-12-10: Respect locked settings in Auto color headroom
+
+- A white-balance proposal MUST NOT newly clip an admitted, originally
+  unclipped RGB channel relative to the same basic recipe with locked manual
+  settings and automatic tonal settings but without the new color proposal.
+  Use the existing renderer and deterministic sample. When a nonzero locked
+  setting is present, try the bounded proposal, then half and quarter of its
+  displayed integer deltas, and otherwise omit the unsafe color adjustment.
+- Keep locked values, confidence rules, mask/alpha admission, and ordinary
+  unlocked Auto proposals intact. This full-strength basic-pipeline safeguard
+  does not guarantee clipping-free output from unsampled pixels or advanced
+  manual edits. Keep the existing Auto vibrance boundary rule equivalent.

@@ -21,7 +21,9 @@ Auto can recover dark foreground shadows when a bright background prevents
 positive global exposure; it uses the existing bounded shadow control and
 preserves highlight detail and deliberate low-key scenes. Auto balance uses
 relative near-neutral gains with sampled per-channel highlight protection,
-while still respecting the confidence gate and explicit locks.
+while still respecting the confidence gate and explicit locks. Nonzero locked
+basic settings participate in a sampled renderer check before Auto accepts
+additional temperature or tint; unsafe increments are reduced or omitted.
 The draft is always active without an Enable correction checkbox. Previously
 disabled records are previewed enabled but remain unchanged until Apply;
 Before, strength zero, Remove and Cancel remain available. Auto analysis runs in a disposable worker, with explicit cancel and
