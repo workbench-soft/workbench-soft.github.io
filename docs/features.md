@@ -298,6 +298,7 @@ cargo, clockwork runs down, mice follow toy cheese, and spring jumpers
 launch when they have support. Belt runners turn a belt from a squirrel
 wheel, a mouse motor, a running drum, a windmill or a hand crank. A belt
 generator sends a signal while it turns, and belts slip under overload.
+A belt reaches at most 480 px between pulley centres.
 Household electrics run from a wall socket that a hit or a click
 switches: a power strip feeds a desk lamp, a toaster, a vacuum cleaner,
 a kitchen mixer and an electric motor. A rope jerked on the desk lamp's

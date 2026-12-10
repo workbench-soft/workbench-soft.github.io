@@ -40,7 +40,7 @@ export default {
   snapSent: 'Écart d’entraînement envoyé. Reliez les ports une fois le déplacement enregistré.',
   hoistRange: '{port} : charge au moins 40 px dessous, à 32 px max à l’horizontale ; corde 40–480 px.',
   gearRange: 'Centres des engrenages : {min}–{max} px.',
-  beltRange: 'Centres des poulies : {min}–480 px.',
+  beltRange: 'Centres des poulies : {min}–{max} px.',
   rackRange: 'Crémaillère : à {reach} px max le long de son axe ; pas des dents {spacing} ± 5 px.',
   airRange: 'Tuyau d’air : {max} px max ; SORTIE AIR vers ENTRÉE AIR.',
   wireRange: 'Fil de signal : SORTIE vers ENTRÉE ; aucune limite de distance.',

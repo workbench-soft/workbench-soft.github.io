@@ -40,7 +40,7 @@ export default {
   snapSent: 'Cambio de separación enviado. Conecta los puertos cuando se guarde el movimiento.',
   hoistRange: '{port}: carga al menos 40 px por debajo, a 32 px como máximo en horizontal; cuerda 40–480 px.',
   gearRange: 'Centros de engranajes: {min}–{max} px.',
-  beltRange: 'Centros de poleas: {min}–480 px.',
+  beltRange: 'Centros de poleas: {min}–{max} px.',
   rackRange: 'Cremallera: a {reach} px como máximo a lo largo de su eje; paso de dientes {spacing} ± 5 px.',
   airRange: 'Manguera de aire: {max} px como máximo; SALIDA AIRE a ENTRADA AIRE.',
   wireRange: 'Cable de señal: de SALIDA a ENTRADA; sin límite de distancia.',
