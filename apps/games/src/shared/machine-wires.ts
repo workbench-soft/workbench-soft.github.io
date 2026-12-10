@@ -1,7 +1,7 @@
 import { chooseWireRole, validNamedPort } from './machine-wire-roles.ts';
 import { closesCombinationalCycle } from './machine-circuit-validation.ts';
 import { LIMIT, PARTS, type Link, type Part } from './machine.ts';
-import { isTransmission, transmissionLink } from './machine-transmission-rules.ts';
+import { isTransmission, transmissionLink, transmissionType } from './machine-transmission-rules.ts';
 import { hasSignalOutput, signalInputCapacity, SIGNAL_FAN_OUT } from './machine-ports.ts';
 import { isHoist, isHoistType, makeHoistLink } from './machine-hoist-rules.ts';
 import { makeRope, isRopeAnchor } from './machine-rope-rules.ts';
@@ -62,7 +62,8 @@ export function makeConnection(
   if (isHoist(a) || isHoist(b)) return makeHoistLink(a, b, links, ropeBudget(level), id);
   if (!direction && (isRopeAnchor(a) || isRopeAnchor(b))) return makeRope(a, b, links, ropeBudget(level), id);
   if (PARTS[a.kind].rack || PARTS[b.kind].rack) return transmissionLink(a, b, links, level, id);
-  if (PARTS[a.kind].transmission && PARTS[b.kind].transmission) return transmissionLink(a, b, links, level, id);
+  if (transmissionType(a, b) || (PARTS[a.kind].transmission && PARTS[b.kind].transmission))
+    return transmissionLink(a, b, links, level, id);
   if (direction) {
     if (links.filter((l) => l.type === 'wire').length >= wireBudget(level)) return undefined;
     const [from, to] = direction;

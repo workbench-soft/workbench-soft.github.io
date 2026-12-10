@@ -25,6 +25,21 @@ describe('W02 actual physical resource accounting', () => {
     expect(physicsResourceUsage(live)).toEqual(reserved);
   });
 
+  it('reserves an axle for the Motor wheel when it powers a pulley', () => {
+    const design: Blueprint = {
+      parts: [
+        { id: 'wheel', kind: 'wheel', x: 300, y: 300, a: 0 },
+        { id: 'pulley', kind: 'pulleySmall', x: 480, y: 300, a: 0 },
+      ],
+      links: [{ id: 'belt', from: 'wheel', to: 'pulley', type: 'belt', length: 180 }],
+    };
+    const live = bodies(design);
+    step(live, design.links);
+    const reserved = reservePhysicsResources(design);
+    expect(reserved).toMatchObject({ bodies: 4, constraints: 3 });
+    expect(physicsResourceUsage(live)).toEqual(reserved);
+  });
+
   it('counts auxiliary axle and slide bodies and native joints, not just visible parts', () => {
     const design: Blueprint = {
       parts: [

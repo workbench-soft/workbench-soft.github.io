@@ -6,6 +6,7 @@ import { selectionActor } from './selection-action-context.ts';
 import { armPlacement, placementDraft } from './placement-draft.ts';
 import { repeatPlacement } from './placement-mode.ts';
 import { updateFeedback } from './feedback-ui.ts';
+import { rememberSuggestedSource } from './part-suggestion-state.ts';
 import { inspector } from './inspector.ts';
 
 type Pending = {
@@ -16,10 +17,11 @@ type Pending = {
   selection: number;
   generation: number;
   repeat: boolean;
+  single: boolean;
 };
 const pending = new WeakMap<EditorState, Pending>();
 
-export function rememberPlacement(s: EditorState, part: Part) {
+export function rememberPlacement(s: EditorState, part: Part, single = false) {
   pending.set(s, {
     part: { ...part },
     room: s.room,
@@ -28,6 +30,7 @@ export function rememberPlacement(s: EditorState, part: Part) {
     selection: selectionVersion(s),
     generation: placementDraft(s).generation,
     repeat: repeatPlacement(s),
+    single,
   });
 }
 
@@ -57,11 +60,12 @@ export function settlePlacement(s: EditorState, edit: object, accepted: boolean)
     entry.generation === placementDraft(s).generation
   ) {
     selectOnly(s, part.id);
-    if (!entry.repeat && !repeatPlacement(s)) {
+    if (entry.single || (!entry.repeat && !repeatPlacement(s))) {
       armPlacement(s, null);
       s.ghost = null;
       finished = true;
     }
+    rememberSuggestedSource(s, part.id);
   }
   const saved = s.localSend ? 'Saved on this device.' : 'The room confirmed the placement.';
   const focused = typeof document === 'undefined' ? undefined : document.activeElement;

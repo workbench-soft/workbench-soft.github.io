@@ -9,11 +9,13 @@ import { portHandlers } from './port-authoring-ui.ts';
 import { updateQuickConnection } from './quick-connection-ui.ts';
 import { canvasConnectionModel } from './canvas-connection-model.ts';
 import { openCanvasConnection } from './canvas-connection-ui.ts';
+import { updatePartSuggestions } from './part-suggestion-ui.ts';
 
 const rendered = new WeakMap<EditorState, string>();
 
 export function updateConnectionControls(s: EditorState) {
   updateQuickConnection(s);
+  updatePartSuggestions(s);
   const model = connectionModel(s, readSaveStatus(s));
   const canvas = canvasConnectionModel(s, readSaveStatus(s));
   const key = JSON.stringify([model, canvas]);

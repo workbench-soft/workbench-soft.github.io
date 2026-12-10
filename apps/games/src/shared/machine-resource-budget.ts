@@ -1,4 +1,5 @@
 import { LIMIT, PARTS, type Blueprint } from './machine.ts';
+import { beltMotorIds } from './machine-transmission-rules.ts';
 import type { PartSpec } from './machine-materials.ts';
 
 export const RESOURCE_BUDGET_VERSION = 1;
@@ -16,7 +17,7 @@ export function auxiliaryBodyCount(spec: PartSpec): number {
 // A conservative reservation includes inactive clutches and both hoist
 // links; electrical wires have no native constraint.
 export function reservePhysicsResources(design: Blueprint) {
-  let auxiliary = 0;
+  let auxiliary = beltMotorIds(design.parts, design.links).size;
   let springJoints = 0;
   for (const part of design.parts) {
     const spec = PARTS[part.kind];

@@ -63,8 +63,8 @@ describe('Part library accessible native controls', () => {
     expect(button.props['aria-label']).toBeUndefined();
     expect(libraryElements(node).find((item) => item.type === 'span')?.props.children).toBe('Brass ball');
     expect(libraryElements(node).find((item) => item.props['data-stock'] === true)?.props.children).toBe('Payload');
-    expect(libraryElements(node).find((item) => item.props.id === 'part-size-ball')?.props.children).toBe('44 × 44 px');
     const info = libraryElements(PartLibraryInfo({ kind: 'ball', favorite: true, onFavorite }));
+    expect(info.find((item) => item.props.id === 'part-size-ball')?.props.children).toBe('44 × 44 px');
     expect(info.find((item) => item.type === 'summary')?.props['aria-label']).toBe('About Brass ball');
     expect(info.find((item) => item.props.id === 'part-purpose-ball')?.props.children).toContain('rolls');
     const favorite = info.find((item) => item.type === 'button')!;
