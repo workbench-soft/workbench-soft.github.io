@@ -1,13 +1,16 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { autoProbe, observeAutoWorker } from './paint-browser-correction-auto-probe.mjs';
-
 import { openLockedAutoFixture } from './paint-browser-correction-auto-locked-fixture.mjs';
 
 const preview = 'canvas[aria-label="Layer preview: Before / After"]';
 
 async function runLockedAuto(browser, url, mode) {
-  const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, acceptDownloads: true, locale: 'en-US' });
+  const page = await browser.newPage({
+    viewport: { width: 1280, height: 900 },
+    acceptDownloads: true,
+    locale: 'en-US',
+  });
   const read = (selector) => page.locator(selector).evaluate((canvas) => canvas.toDataURL());
   try {
     await page.goto(url);
@@ -58,7 +61,8 @@ async function runLockedAuto(browser, url, mode) {
     assert.ok(highlight[2] < 255, 'Auto must not clip the previously unclipped highlight');
     const corrected = await read(preview);
     assert.equal(await read('#image'), original, 'preview cannot mutate the source');
-    const probe = mode === 'normal' ? { created: 1, terminated: 1, replies: 1 } : { created: 1, terminated: 0, replies: 0 };
+    const probe =
+      mode === 'normal' ? { created: 1, terminated: 1, replies: 1 } : { created: 1, terminated: 0, replies: 0 };
     assert.deepEqual(await autoProbe(page), probe);
     await dialog.getByRole('button', { name: 'Apply', exact: true }).click();
     await dialog.waitFor({ state: 'hidden' });
