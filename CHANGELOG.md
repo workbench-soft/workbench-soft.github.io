@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Paint: keep color correction preview busy until its current pixels are
+  painted, preventing stale ready frames when Auto preserves highlights.
+
 - Kinetic missions can set gravity from 0 to 2 g and air density from 0 to 2. Three new missions teach light gravity, dense air and both together.
 
 - Paint: preserve sampled highlight detail when positive Auto exposure combines
