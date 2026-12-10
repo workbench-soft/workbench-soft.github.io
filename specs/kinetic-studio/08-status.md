@@ -2263,3 +2263,14 @@ native builds; see remaining work), physical-device suspend/termination and
 Android/iOS resume, screen-reader and manual keyboard acceptance, and live
 production profile sync. Live room suites stay in the daily CI run because of
 the Durable Object write quota.
+
+## 2026-12-10 — W16 / S3D04, S3D05, S3D07: редактор в пространстве (сессия kin-w16-editor)
+
+- **Часть 1, IN PROGRESS** [PR #1632](https://github.com/workbench-soft/workbench-soft.github.io/pull/1632):
+  модули `apps/games/src/kinetic/spatial/` с тестами: виды и камера, луч на
+  поверхность и сетку высоты, привязка по трём осям, кватернион с шагом 15°,
+  клавиши, два пальца, пересечения с причиной, тень, линия до пола, разрез,
+  оси, инспектор и тексты на 9 языках. К редактору пока не подключены.
+- **Ждёт** S3D01 (`space`, `z`, `q`) для подключения к редактору; S3D02 и
+  S3D03 для объёмной физики, форм каталога и миссий S3D07.
+- **Ручные проверки** телефон, NVDA, VoiceOver, TalkBack: не проводились.
