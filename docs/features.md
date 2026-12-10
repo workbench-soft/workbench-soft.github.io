@@ -261,7 +261,9 @@ tightens, spring catapults throw cargo when a signal releases them, chain beads 
 of a run. Catch or sort cargo with baskets and sizing slots. A finish beam,
 scale, counter, flag, bell or gong can mark an arrival. Toy carts push
 cargo, clockwork runs down, mice follow toy cheese, and spring jumpers
-launch when they have support.
+launch when they have support. Belt runners turn a belt from a squirrel
+wheel, a mouse motor, a running drum, a windmill or a hand crank. A belt
+generator sends a signal while it turns, and belts slip under overload.
 The mission selector includes a workshop exercise for each new part.
 
 Some missions change the world itself. Gravity runs from 0 to 2 g and air

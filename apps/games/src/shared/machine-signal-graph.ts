@@ -46,3 +46,13 @@ export function signalEdges(links: Link[]) {
   }
   return { outgoing, incoming };
 }
+
+/** Sets a `remoteSensor` source from physics. Wires read it on the next tick. */
+export function setRemoteSignal(items: Body[], id: string, on: boolean) {
+  const active = states.get(items);
+  if (!active || on === active.has(id)) return;
+  if (on) {
+    active.add(id);
+    histories.get(items)?.add(id);
+  } else active.delete(id);
+}

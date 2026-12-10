@@ -1,11 +1,12 @@
 import type { Kind } from '../../shared/machine.ts';
-import { partName } from '../../kinetic/part-name.ts';
+import { partDetail, partName } from '../../kinetic/part-name.ts';
 import { libraryMetadata } from '../../kinetic/library-metadata.ts';
 
 type Props = { kind: Kind; favorite: boolean; onFavorite: (kind: Kind) => void; compact?: boolean };
 
 export function PartLibraryInfo({ kind, favorite, onFavorite, compact = false }: Props) {
-  const { purpose, material, dimensions } = libraryMetadata(kind);
+  const { purpose: english, material, dimensions } = libraryMetadata(kind);
+  const purpose = partDetail(kind) ?? english;
   const name = partName(kind);
   const star = (
     <button
