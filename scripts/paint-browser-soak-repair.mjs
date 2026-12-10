@@ -42,11 +42,23 @@ export async function verifyRepairEndurance(browser, url, report, persist) {
       await persist();
     }
     await checkAllRepairPixels(page, false);
-    const { dialog, start } = await startRepair(page, 'pass');
+    const invalidIndex = report.repair.cancelled.length;
+    const { dialog } = await startRepair(page, 'invalid');
+    await page.waitForFunction(
+      () => document.querySelector('#aiStatus').textContent === 'Local repair worker returned invalid pixels.',
+    );
+    report.repair.invalid = await readReleasedWorker(page, invalidIndex, 'invalid');
+    assert.equal(await dialog.locator('#aiPreview').isVisible(), false);
+    await checkUnchangedRepair(page, layers);
+    await page.evaluate(() => {
+      window.repairProbe.mode = 'pass';
+    });
+    const start = performance.now();
+    await dialog.locator('#aiGenerate').click();
     const preview = dialog.locator('#aiPreview');
     await preview.waitFor();
     const previewReadyMs = performance.now() - start;
-    const worker = await readReleasedWorker(page, 6, 'pass');
+    const worker = await readReleasedWorker(page, invalidIndex + 1, 'pass');
     await checkUnchangedRepair(page, layers);
     const previewSizes = await preview.locator('img').evaluateAll((images) =>
       Promise.all(

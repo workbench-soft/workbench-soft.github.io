@@ -3,8 +3,6 @@ import ts from 'typescript';
 import { describe, expect, it, vi } from 'vitest';
 import { runRepairWorker } from './engine/repair-worker';
 
-type RepairReply = { result: Uint8ClampedArray<ArrayBuffer>; error?: string };
-
 function fixture() {
   const request = {
     w: 1,
@@ -17,7 +15,7 @@ function fixture() {
   const worker = {
     terminate: vi.fn(),
     postMessage: vi.fn(),
-    onmessage: null as ((event: MessageEvent<RepairReply>) => void) | null,
+    onmessage: null as ((event: MessageEvent<unknown>) => void) | null,
     onerror: null as (() => void) | null,
     onmessageerror: null as (() => void) | null,
   };
@@ -59,6 +57,34 @@ describe('Paint repair worker lifecycle', () => {
     worker.onmessageerror?.();
     await expect(task).rejects.toThrow('Local repair worker failed');
     expect(worker.terminate).toHaveBeenCalledOnce();
+  });
+
+  it.each([
+    null,
+    {},
+    { result: new Uint8Array(4) },
+    { result: new Uint8ClampedArray(3) },
+    { result: new Uint8ClampedArray(new SharedArrayBuffer(4)) },
+    { result: new Uint8ClampedArray(4), error: 'ambiguous' },
+    { error: 123 },
+  ])('rejects invalid replies and ignores queued callbacks: %j', async (data) => {
+    const { request, worker, controller, createWorker } = fixture();
+    const task = runRepairWorker(request, controller.signal, createWorker);
+    const message = worker.onmessage;
+    const error = worker.onmessageerror;
+    message?.(new MessageEvent('message', { data }));
+    await expect(task).rejects.toThrow('Local repair worker returned invalid pixels');
+    error?.();
+    controller.abort();
+    expect(worker.onmessage).toBeNull();
+    expect(worker.terminate).toHaveBeenCalledOnce();
+  });
+
+  it('preserves an explicit worker error', async () => {
+    const { request, worker, controller, createWorker } = fixture();
+    const task = runRepairWorker(request, controller.signal, createWorker);
+    worker.onmessage?.(new MessageEvent('message', { data: { error: 'Unsupported mask.' } }));
+    await expect(task).rejects.toThrow('Unsupported mask.');
   });
 
   it('keeps the standalone runtime synchronized with TypeScript', () => {

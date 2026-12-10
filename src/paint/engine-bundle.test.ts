@@ -13,6 +13,7 @@ it('ships the exact standalone editor bundle without a runtime import waterfall'
     expect(built.contributingInputs).not.toContain('public/paint/modules/' + module + '.js');
   }
   expect(built.inputs.filter((path) => /(?:^|\/)inpaint-(?:generation|transport|seam)\.[jt]s$/.test(path))).toEqual([]);
+  expect(built.inputs.some((path) => /(?:^|\/)repair-worker\.[jt]s$/.test(path))).toBe(false);
   // The editor shares blend constants; room and transport code must stay lazy.
   expect(built.inputs.filter((path) => /(?:^|\/)collaboration\//.test(path))).toEqual([
     'src/paint/collaboration/layer-metadata.ts',
