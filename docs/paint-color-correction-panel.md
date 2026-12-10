@@ -103,3 +103,14 @@ callback picks the newest requested view immediately before rendering. A
 superseded view costs no synchronous pixel calculation. The final view still
 uses the same renderer and reports success or failure; disposal cancels
 pending work. The regression counts renderer calls in a burst of 20 requests.
+
+### Locked Auto headroom browser regression
+
+The compiled editor suite runs the same warm gradient and rare blue highlight
+with a locked +0.5 EV through the real Auto worker and the unavailable-worker
+fallback. It requires a visible nonzero bounded temperature change, no new
+highlight clipping, unchanged exposure/lock, an unchanged source before Apply,
+exact preview and committed canvas pixels, exact Undo/Redo and matching saved
+editable recipes. See `scripts/paint-browser-correction-auto-locked.mjs`.
+The independent paths must match; this is a test contract, not a claim of a
+completed hosted run.
