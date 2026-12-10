@@ -1,0 +1,25 @@
+name: Paint Firefox recovery
+on:
+  workflow_call:
+permissions:
+  contents: read
+
+jobs:
+  cold-restart:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78
+      - run: mise x -- pnpm install --frozen-lockfile
+      - run: mise x -- pnpm paint:build
+      - name: Install the pinned Firefox browser
+        run: |
+          npm install --prefix "$RUNNER_TEMP/paint-browser" --no-audit --no-fund playwright@1.51.1
+          "$RUNNER_TEMP/paint-browser/node_modules/.bin/playwright" install --with-deps firefox
+      - name: Verify exact project and history recovery after offline restart
+        env:
+          PAINT_BROWSER_TOOLS: ${{ runner.temp }}/paint-browser
+          PAINT_BROWSER_DIST: '1'
+          PAINT_BROWSER_ROOT: dist-paint
+        run: node scripts/paint-browser-cold-restart.mjs firefox
