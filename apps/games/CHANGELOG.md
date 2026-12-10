@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Kinetic designs, missions, local projects and replays can mark a spatial 3D world with depth and a quaternion per part. Planar records keep their schema, hashes and replays. An older client that opens a spatial room is told to update instead of drawing a flat scene.
+
 - Stop high-ratio pulley blocks from paying out excess cable when a load reaches its sheave.
 
 - Kinetic rooms answer a resume request with command receipts and a retention horizon, without a storage write. Clients drop frames from another round or after a sequence gap, and ask for a fresh snapshot instead.

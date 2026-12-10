@@ -2,6 +2,7 @@ import type { Kind, Part } from './machine.ts';
 import type { GoalTolerance } from './machine-goal-tolerances.ts';
 import type { GoalEvidence } from './machine-goal-evidence.ts';
 import type { EvidenceRole } from './machine-evidence-roles.ts';
+import type { Space } from './machine-space.ts';
 
 export type Goal = {
   kind: 'deliver' | 'topple' | 'spin' | 'stop';
@@ -18,6 +19,8 @@ export type Goal = {
 };
 export type Inventory = Partial<Record<Kind, number>>;
 export type Level = {
+  /** Absent means `planar`. */
+  space?: Space;
   title: string;
   description: string;
   budget: number;

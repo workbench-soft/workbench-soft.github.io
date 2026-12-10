@@ -6,6 +6,7 @@ import { isLevel } from './machine-levels.ts';
 import { isCommandId } from './machine-edit-envelope.ts';
 import { decodeMissionProgressIdentity, type MissionProgressIdentity } from './machine-mission-progress.ts';
 import type { Blueprint } from './machine.ts';
+import { spaceFields } from './machine-space.ts';
 
 export const BACKUP_BYTES = 256 * 1024;
 export type BlueprintBackup = {
@@ -47,7 +48,7 @@ export function decodeBackup(value: unknown): BlueprintBackup {
     name: b.name.trim(),
     savedAt: b.savedAt,
     level: b.level,
-    design: { parts, links, ...groupFields(b.design.groups?.map(copyPartGroup)) },
+    design: { parts, links, ...groupFields(b.design.groups?.map(copyPartGroup)), ...spaceFields(b.design.space) },
     ...(b.projectId === undefined ? {} : { projectId: b.projectId }),
     ...(b.mission === undefined ? {} : { mission: decodeMissionProgressIdentity(b.mission)! }),
   };

@@ -5,6 +5,7 @@ import type { RoomRecord } from './machine-room-record.ts';
 import { isCommandId } from './machine-edit-envelope.ts';
 import { getLevel } from './machine-levels.ts';
 import { hashMissionRules } from './machine-mission-rule-digest.ts';
+import { spaceOf } from './machine-space.ts';
 
 // Bump on any change to physics, catalog, objectives, or fixed-step semantics.
 export const REPLAY_ENGINE = 'kinetic-planck-1.5.1-replay-v36-w03-hoist-travel';
@@ -53,7 +54,9 @@ export async function blueprintHash(record: RoomRecord): Promise<string> {
   const level = getLevel(record.level);
   if (!level && record.level !== -1) throw Error('Unknown checkpoint mission');
   const rules = level ? await hashMissionRules(level) : null;
-  const input = new TextEncoder().encode(JSON.stringify([record.level, parts, links, rules]));
+  // Planar input keeps its historical shape, so recorded planar hashes still match.
+  const tail = spaceOf(record.design) === 'spatial' ? ['spatial'] : [];
+  const input = new TextEncoder().encode(JSON.stringify([record.level, parts, links, rules, ...tail]));
   const hash = await crypto.subtle.digest('SHA-256', input);
   return Array.from(new Uint8Array(hash), (n) => n.toString(16).padStart(2, '0')).join('');
 }

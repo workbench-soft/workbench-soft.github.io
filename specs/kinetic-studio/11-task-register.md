@@ -22,7 +22,7 @@
 - [W13 / #391](https://github.com/workbench-soft/workbench-soft.github.io/issues/391) — P0: EN/RU, WCAG, keyboard/touch, screen reader, реальные устройства.
 - [W14 / #392](https://github.com/workbench-soft/workbench-soft.github.io/issues/392) — P0: identity/capabilities, abuse, fuzz, quotas, retention, runbook.
 - [W15 / #393](https://github.com/workbench-soft/workbench-soft.github.io/issues/393) — P0: независимая приёмка всех требований, нагрузка, rollback, production smoke.
-- [W16 / #1629](https://github.com/workbench-soft/workbench-soft.github.io/issues/1629) — P1, OPEN 2026-12-10: настоящий объёмный 3D-режим, [раздел 14](14-spatial-3d.md). Сессия ядра ведёт S3D01–S3D03 и S3D06; сессия редактора ведёт S3D04, S3D05 и S3D07 после merge S3D01.
+- [W16 / #1629](https://github.com/workbench-soft/workbench-soft.github.io/issues/1629) — P1, OPEN 2026-12-10: настоящий объёмный 3D-режим, [раздел 14](14-spatial-3d.md). Сессия ядра ведёт S3D01–S3D03 и S3D06; сессия редактора ведёт S3D04, S3D05 и S3D07 после merge S3D01. S3D01 DONE в [#1636](https://github.com/workbench-soft/workbench-soft.github.io/pull/1636): `space`, `z`, `q`, схема v2 для объёмных записей, шлюз протокола; планарные записи и хеши без изменений.
 - [W17 / #1630](https://github.com/workbench-soft/workbench-soft.github.io/issues/1630) — P1, OPEN 2026-12-10: челленджи со стенами, нишами и лункой, [раздел 15](15-walled-challenges.md). CH01–CH04 сразу в планарном мире; CH05 после W16 S3D04.
 
 Не закрывать целый W-пакет после одного PR. Полный перечень критериев
