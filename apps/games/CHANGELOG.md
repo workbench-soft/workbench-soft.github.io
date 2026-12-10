@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Kinetic Studio matches 2D material shading to 3D and shows wooden crate panel seams in the workshop and parts preview.
+
 - Kinetic language links still override a saved preference; the same language resolver also compiles without browser globals in the multiplayer Worker.
 
 - Kinetic Studio gives 3D wood, metal, rubber, glass and foam parts distinct finishes; wooden crates show panel seams and diagonal bracing.

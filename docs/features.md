@@ -16,7 +16,8 @@ Spec: [Collaboration core](../specs/kinetic-studio/collaboration-core.md).
 Fit All frames the mechanism and mission targets, including on compact screens
 where a wide build needs an overview below 15% zoom. In 3D, material finishes
 make wood, metal, rubber, glass and foam easier to distinguish; wooden crates
-have visible panel seams and bracing.
+have visible panel seams and bracing. The 2D view uses matching matte and
+polished finishes, and crate previews show the same panel construction.
 
 Guide: [Workbench camera](../apps/games/docs/kinetic-editor-camera.md).
 Spec: [Kinetic editor experience](../specs/kinetic-studio/04-experience.md).
