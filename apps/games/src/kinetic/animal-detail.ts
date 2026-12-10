@@ -10,7 +10,7 @@ export function paintAnimal(g: CanvasRenderingContext2D, animal: AnimalProfile, 
   g.strokeStyle = '#2b2622';
   g.fillStyle = '#2b2622';
   g.beginPath();
-  if (animal.mode === 'mouse' || animal.mode === 'cat') {
+  if (animal.mode === 'mouse' || animal.mode === 'cat' || animal.mode === 'lizard') {
     const ear = animal.mode === 'cat' ? h * 0.35 : h * 0.3;
     g.moveTo(w * 0.22, -h / 2);
     g.lineTo(w * 0.3, -h / 2 - ear);
@@ -25,6 +25,20 @@ export function paintAnimal(g: CanvasRenderingContext2D, animal: AnimalProfile, 
     g.arc(0, -h * 0.34, w * 0.3, 0, Math.PI * 2);
     g.moveTo(0, -h * 0.1);
     g.lineTo(w * 0.4, h * 0.08);
+    g.stroke();
+  } else if (animal.mode === 'monkey') {
+    g.arc(0, 0, w * 0.32, 0, Math.PI * 2);
+    g.moveTo(0, 0);
+    g.lineTo(0, -h * 0.4);
+    g.stroke();
+    g.beginPath();
+    g.arc(0, -h * 0.4, w * 0.1, 0, Math.PI * 2);
+    g.fill();
+  } else if (animal.mode === 'curtain') {
+    for (const x of [-w * 0.25, 0, w * 0.25]) {
+      g.moveTo(x, -h / 2 + 4);
+      g.lineTo(x, h / 2 - 4);
+    }
     g.stroke();
   } else if (animal.mode === 'food') {
     g.moveTo(-w / 2 + 2, -h * 0.3);

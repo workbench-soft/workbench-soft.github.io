@@ -6,6 +6,10 @@ export default {
   pedestrian: 'Peatón',
   foodCan: 'Lata de comida',
   canOpener: 'Abrelatas',
+  banana: 'Plátano',
+  monkeyBike: 'Mono en bicicleta',
+  curtain: 'Cortina',
+  lizard: 'Lagartija',
   detail: {
     mouse:
       'Corre hacia el queso más cercano que ve y huye de cualquier gato que ve. Cabe por huecos donde un gato no pasa.',
@@ -14,6 +18,26 @@ export default {
       'Camina recto y da la vuelta en una pared. Tras un aterrizaje duro se queda sentado y aturdido un rato.',
     foodCan: 'Comida de gato cerrada. Cuando un abrelatas la abre, un gato se acerca a comer.',
     canOpener: 'Mientras tiene corriente, abre las latas de comida que tiene al lado.',
+    banana: 'Un mono pedalea con fuerza mientras ve uno.',
+    monkeyBike: 'Pedalea y gira su correa mientras ve un plátano. Si lo pierde de vista, se para.',
+    curtain: 'Oculta lo que hay detrás. Un tirón fuerte de su cuerda la abre para siempre.',
+    lizard:
+      'Se queda quieta y lanza hacia arriba y adelante un objeto suelto que tenga delante, luego descansa un momento.',
+  },
+  bananaBike: {
+    title: 'Bici de plátano',
+    description: 'Sopla la bola hasta la esquina.',
+    hint: 'El mono solo pedalea mientras ve un plátano.',
+  },
+  lizardToss: {
+    title: 'Lanzamiento de lagartija',
+    description: 'Sube la bola a la estantería alta.',
+    hint: 'Una lagartija lanza todo lo que tiene delante.',
+  },
+  curtainCall: {
+    title: 'Se abre el telón',
+    description: 'Sopla la bola hasta la esquina.',
+    hint: 'Un peso en la cuerda de la cortina la abre de un tirón, y el mono ve el plátano.',
   },
   cheeseRun: {
     title: 'Carrera al queso',

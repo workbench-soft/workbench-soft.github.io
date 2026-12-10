@@ -23,7 +23,7 @@ describe('G06 animals', () => {
   it('keeps every animal part inside its physical and behaviour bounds', () => {
     for (const spec of Object.values(ANIMAL_PARTS)) {
       expect(physicalSpecError(spec)).toBeUndefined();
-      expect(animalProfileError(spec.animal)).toBeUndefined();
+      if ('animal' in spec && spec.animal) expect(animalProfileError(spec.animal)).toBeUndefined();
     }
     const cat = { mode: 'cat', speed: 3, sight: 420, pounce: 90, scare: 4, fleeTicks: 0 } as const;
     expect(animalProfileError(cat)).toBe('cat flee ticks');

@@ -304,7 +304,9 @@ a kitchen mixer and an electric motor.
 Animals see along straight lines. A mouse runs to cheese and away from
 a cat, and fits through gaps the cat cannot. A cat catches the mouse
 cartoon style, runs from fast objects and walks to open food. A
-pedestrian walks on and turns at walls.
+pedestrian walks on and turns at walls. A monkey on a bike pedals its
+belt while it sees a banana, a jerk on a rope opens a curtain, and a
+lizard flicks objects up and forward.
 
 Air pushes and heats. Bellows puff when something lands on them, a
 flame under a hot-air balloon lifts it, and a whistling kettle jets steam

@@ -1,16 +1,16 @@
 import type { World } from 'planck';
 import { PARTS, type Body } from './machine.ts';
 import type { Entry } from './machine-physics-bodies.ts';
-import { isPowered } from './machine-signals.ts';
 import { hasState, markState } from './machine-part-state.ts';
 import { recordPhysicsEvent } from './machine-physics-events.ts';
 import { THINK_TICKS, isCreature, type AnimalProfile } from './machine-animal-profile.ts';
-import { distance } from './machine-animal-sight.ts';
+import { curtain, lizard, monkey, opener } from './machine-animal-extras.ts';
 import { catMind, mouseMind, pedestrianMind, type Mind, type Scene } from './machine-animal-mind.ts';
 
 const STEER = 10;
 const HOP = 1.4;
 const profileOf = (entry: Entry) => PARTS[entry.model.kind].animal as AnimalProfile;
+const kindOf = (entries: Entry[], kind: string) => entries.filter(({ model }) => model.kind === kind);
 const withMode = (entries: Entry[], mode: AnimalProfile['mode']) =>
   entries.filter((entry) => PARTS[entry.model.kind].animal?.mode === mode);
 
@@ -31,17 +31,22 @@ function catches(world: World, scene: Scene) {
 // a powered can opener opens food cans in reach. Runs in entry order.
 export function animalUpdater(world: World, entries: Entry[], items: Body[]) {
   const animals = entries.filter((entry) => isCreature(PARTS[entry.model.kind].animal));
-  const openers = withMode(entries, 'opener');
-  if (!animals.length && !openers.length) return () => {};
   const cans = withMode(entries, 'food');
-  const aquariums = entries.filter(({ model }) => model.kind === 'aquarium');
+  const extras = [
+    ...withMode(entries, 'opener').map((entry) => opener(entry, cans, items)),
+    ...withMode(entries, 'monkey').map((entry) => monkey(world, entry, kindOf(entries, 'banana'), items)),
+    ...withMode(entries, 'curtain').map((entry) => curtain(entry, items)),
+    ...withMode(entries, 'lizard').map((entry) => lizard(entry, entries)),
+  ];
+  if (!animals.length && !extras.length) return () => {};
+  const aquariums = kindOf(entries, 'aquarium');
   const scene: Scene = {
     world,
     items,
     entries,
     mice: withMode(entries, 'mouse'),
     cats: withMode(entries, 'cat'),
-    cheese: entries.filter(({ model }) => model.kind === 'toyCheese'),
+    cheese: kindOf(entries, 'toyCheese'),
     food: [],
     blasts: new Set(),
   };
@@ -53,12 +58,8 @@ export function animalUpdater(world: World, entries: Entry[], items: Body[]) {
   if (scene.cats.length && scene.mice.length) catches(world, scene);
   let tick = 0;
   return () => {
-    for (const opener of openers) {
-      if (!isPowered(items, opener.model)) continue;
-      const reach = (profileOf(opener) as Extract<AnimalProfile, { mode: 'opener' }>).reach;
-      for (const can of cans) if (distance(opener, can) <= reach) markState(items, can.model.id, 'on');
-    }
     const think = tick++ % THINK_TICKS === 0;
+    for (const extra of extras) extra(think);
     if (think) {
       const open = cans.filter((can) => hasState(items, can.model.id, 'on'));
       scene.food = [...open, ...aquariums.filter((tank) => hasState(items, tank.model.id, 'broken'))];

@@ -337,3 +337,7 @@ air parts: `mouse`, `cat`, `pedestrian`, `foodCan` and `canOpener`. The
 category `animals` holds 4 families: mouse and cat, walker, cat food and can
 opener. Authored missions −376 to −379 use them as starting or solution parts.
 Names, library text and lessons ship in 9 languages.
+
+G06 later adds `banana`, `monkeyBike`, `curtain` and `lizard` to the same
+category, in 3 more families: monkey bike, curtain and lizard. Authored
+missions −380 to −382 use them.
