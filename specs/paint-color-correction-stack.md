@@ -183,3 +183,10 @@ available. Keep the check bounded by the existing sample count.
   unlocked Auto proposals intact. This full-strength basic-pipeline safeguard
   does not guarantee clipping-free output from unsampled pixels or advanced
   manual edits. Keep the existing Auto vibrance boundary rule equivalent.
+
+- Browser acceptance for locked Auto headroom MUST run the real Worker and
+  its unavailable-worker CPU fallback on the same warm gradient with an
+  unclipped blue highlight at locked +0.5 EV. Both paths MUST retain the
+  lock and the exposure, avoid newly clipping the blue channel, preserve
+  the canvas until Apply, and produce identical preview/applied pixels and
+  saved editable recipes, with exact Undo/Redo.
