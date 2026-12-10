@@ -8,7 +8,8 @@ import { chargeInvalid } from './machine-peer-junk.ts';
 import { parseInspectionCommand } from '../src/shared/machine-inspection-protocol.ts';
 import { consumeInspection } from './machine-peer-inspection.ts';
 import { acceptFrameAck, sendPeerMessage, isFrame } from './machine-peer-frame.ts';
-import { HEARTBEAT_VERSION } from '../src/shared/machine-heartbeat.ts';
+import { isPresenceMessage, relayPresence, dropPresence } from './machine-peer-presence.ts';
+import { welcomePeer } from './machine-peer-welcome.ts';
 import { publishedRoomCursor } from './machine-peer-publication.ts';
 
 export class MachinePeers {
@@ -19,11 +20,7 @@ export class MachinePeers {
   }
 
   accept(server: WebSocket, member?: Participant, frameAck = false) {
-    this.ctx.acceptWebSocket(server);
-    const id = crypto.randomUUID();
-    const frameWindow = frameAck ? { sent: 0, acknowledged: 0 } : undefined;
-    server.serializeAttachment({ id, last: 0, cursor: 0, member, frameWindow } satisfies Peer);
-    server.send(JSON.stringify({ t: 'welcome', id, member, frameAck, heartbeat: HEARTBEAT_VERSION }));
+    welcomePeer(this.ctx, this.sockets(), server, member, frameAck);
   }
 
   actorId(ws: WebSocket): string | undefined {
@@ -68,6 +65,7 @@ export class MachinePeers {
       this.broadcast({ t: 'cursor', id: peer.id, x: msg.x, y: msg.y }, ws);
       return;
     }
+    if (isPresenceMessage(msg)) return void relayPresence(this, ws, peer, msg, large);
     if (!large && !consumePeerEdit(ws, peer, now)) return;
     return msg;
   }
@@ -83,6 +81,7 @@ export class MachinePeers {
 
   disconnect(ws: WebSocket) {
     const peer = ws.deserializeAttachment() as Peer;
+    dropPresence(ws);
     const others = this.sockets().filter((s) => s !== ws);
     this.broadcast({ t: 'leave', id: peer.id }, ws);
     this.broadcast({ t: 'peers', count: others.length }, ws);
