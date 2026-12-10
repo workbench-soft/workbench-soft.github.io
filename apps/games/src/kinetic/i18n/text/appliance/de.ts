@@ -9,7 +9,8 @@ export default {
   kitchenMixer: 'Küchenmixer',
   electricMotor: 'Elektromotor',
   detail: {
-    wallSocket: 'Liefert Strom, solange die Wippe an ist. Ein bewegter Gegenstand, der die Dose trifft, schaltet die Wippe um.',
+    wallSocket:
+      'Liefert Strom, solange die Wippe an ist. Ein bewegter Gegenstand, der die Dose trifft, schaltet die Wippe um.',
     powerStrip: 'Leitet Strom von jedem Eingangskabel an alle angeschlossenen Geräte weiter.',
     deskLamp: 'Leuchtet, solange sie Strom hat. Lichtsensoren sehen sie.',
     toaster: 'Wirft nach 1 Sekunde Strom senkrecht hoch, was oben liegt.',
@@ -24,7 +25,8 @@ export default {
   },
   sweep: {
     title: 'Sauber gefegt',
-    description: 'Eine Steckdose muss Staubsauger und Mixer-Lüfter zugleich speisen. Bring die Korkkugel zum Staubsauger.',
+    description:
+      'Eine Steckdose muss Staubsauger und Mixer-Lüfter zugleich speisen. Bring die Korkkugel zum Staubsauger.',
     hint: 'Setz die Steckdosenleiste, verbinde die Steckdose mit ihr und sie mit Staubsauger und Mixer.',
   },
   plant: {

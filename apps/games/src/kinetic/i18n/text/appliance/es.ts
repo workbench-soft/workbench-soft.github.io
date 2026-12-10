@@ -9,7 +9,8 @@ export default {
   kitchenMixer: 'Batidora de cocina',
   electricMotor: 'Motor eléctrico',
   detail: {
-    wallSocket: 'Da corriente mientras su interruptor está encendido. Un objeto en movimiento que lo golpea cambia el interruptor.',
+    wallSocket:
+      'Da corriente mientras su interruptor está encendido. Un objeto en movimiento que lo golpea cambia el interruptor.',
     powerStrip: 'Pasa la corriente de cualquier cable de entrada a todos los aparatos conectados.',
     deskLamp: 'Ilumina mientras tiene corriente. Los sensores de luz la ven.',
     toaster: 'Tras 1 segundo con corriente, lanza hacia arriba lo que tiene encima.',
@@ -24,7 +25,8 @@ export default {
   },
   sweep: {
     title: 'Limpieza total',
-    description: 'Un solo enchufe debe alimentar la aspiradora y el ventilador de la batidora. Lleva la bola de corcho a la aspiradora.',
+    description:
+      'Un solo enchufe debe alimentar la aspiradora y el ventilador de la batidora. Lleva la bola de corcho a la aspiradora.',
     hint: 'Pon la regleta, conecta el enchufe a ella y luego ella a la aspiradora y la batidora.',
   },
   plant: {

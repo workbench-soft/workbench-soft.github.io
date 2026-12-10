@@ -9,12 +9,14 @@ export default {
   kitchenMixer: 'Batteur de cuisine',
   electricMotor: 'Moteur électrique',
   detail: {
-    wallSocket: 'Donne du courant tant que son interrupteur est allumé. Un objet en mouvement qui la frappe bascule l’interrupteur.',
+    wallSocket:
+      'Donne du courant tant que son interrupteur est allumé. Un objet en mouvement qui la frappe bascule l’interrupteur.',
     powerStrip: 'Transmet le courant de n’importe quel fil d’entrée à tous les appareils branchés.',
     deskLamp: 'Éclaire tant qu’elle a du courant. Les capteurs de lumière la voient.',
     toaster: 'Après 1 seconde de courant, projette vers le haut ce qui est posé dessus.',
     vacuumCleaner: 'Avec du courant, attire les objets légers et libres vers sa buse.',
-    kitchenMixer: 'Avec du courant, fait tourner son axe vite mais sans force. Reliez-le à une poulie par une courroie.',
+    kitchenMixer:
+      'Avec du courant, fait tourner son axe vite mais sans force. Reliez-le à une poulie par une courroie.',
     electricMotor: 'Avec du courant, tourne sa courroie lentement et avec beaucoup de force.',
   },
   toast: {
@@ -24,12 +26,14 @@ export default {
   },
   sweep: {
     title: 'Grand ménage',
-    description: 'Une seule prise doit alimenter l’aspirateur et le ventilateur du batteur. Amenez la boule de liège à l’aspirateur.',
+    description:
+      'Une seule prise doit alimenter l’aspirateur et le ventilateur du batteur. Amenez la boule de liège à l’aspirateur.',
     hint: 'Placez la multiprise, reliez-y la prise, puis reliez-la à l’aspirateur et au batteur.',
   },
   plant: {
     title: 'Centrale de l’écureuil',
-    description: 'Tina fait tourner le générateur. Avec son courant, soufflez la boule de liège de l’étagère dans le coin.',
+    description:
+      'Tina fait tourner le générateur. Avec son courant, soufflez la boule de liège de l’étagère dans le coin.',
     hint: 'Placez le moteur électrique, reliez-le au ventilateur par une courroie et à la multiprise par un fil.',
   },
 } satisfies typeof en;
