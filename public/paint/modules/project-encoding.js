@@ -3,8 +3,8 @@ import { projectHeader } from './project-format.js';
 import { createRecoveryEncoder } from './recovery-encoder.js';
 import { encodeRecoverySource } from './raster-transform-storage.js';
 import { encodeProjectSnapshot } from './project-snapshot.js';
-export function createProjectEncoder(resizeHistory, cache) {
-  const encodeRecoveryLayer = createRecoveryEncoder();
+export function createProjectEncoder(resizeHistory, cache, encodeRaster) {
+  const encodeRecoveryLayer = createRecoveryEncoder(encodeRaster);
   const ports = {
     encodeLayer: encodeRecoveryLayer,
     encodeSource: (canvas, pixels) => encodeRecoverySource(canvas, cache, pixels, encodeRecoveryLayer),

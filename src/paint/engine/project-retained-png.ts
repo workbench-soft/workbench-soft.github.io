@@ -29,12 +29,12 @@ export async function drawProjectPng(
 ) {
   let target: HTMLCanvasElement | undefined;
   const acquire = () => (target ??= createCanvas());
-  if (retained) {
+  if (retained || typeof png !== 'string') {
     const path = '/paint/modules/project-png-archive-read.js';
     const reader: typeof import('./project-png-archive-read.js') | null = await import(path).catch(() => null);
     if (await reader?.drawArchiveRaster(png, acquire).catch(() => false)) {
       const canvas = acquire();
-      retainedPngs.set(canvas, await prepareRetainedPng(png));
+      if (retained) retainedPngs.set(canvas, await prepareRetainedPng(png));
       return canvas;
     }
   }

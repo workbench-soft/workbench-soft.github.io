@@ -115,15 +115,23 @@ network access. Set `PAINT_BROWSER_TOOLS` to the browser suite's Playwright inst
 mise x -- node scripts/paint-browser-recovery-alpha.mjs firefox
 ```
 
-The project writer saves native Canvas PNG bytes, and the reader uses native image decoding.
-The Blob and ArrayBuffer storage paths carry the same compressed PNG. Changing the storage
-container, the canvas readback hint or the bitmap premultiplication option leaves the drift in
-place. Exact Firefox recovery remains open and needs a byte-preserving raster round trip with
-the existing memory limits and project compatibility.
+The earlier project writer saved native Canvas PNG bytes and recovered through native image
+decoding. Changing the Blob/ArrayBuffer container, readback hint or bitmap premultiplication
+option left the drift in place.
 
-WebKit 26.0 on Linux passes the single-pixel probe. It also reopens the project offline but fails
-the full raster comparison by one level at some stroke edges. The full-project WebKit result and
-physical-device parity remain open.
+Autosave now reuses Paint's sRGB PNG encoder and restores recognized PNGs directly from their
+straight RGBA rows. The encoder and decoder process bounded row batches. Existing recovery
+records still open through the native decoder when their PNG layout does not match. The
+portable project format, IndexedDB schema and retained original import bytes are preserved.
+
+The Firefox browser gate closes the compiled editor and loopback server completely, restarts
+with the same persisted profile through a denying proxy, then compares the full canvas and both
+history directions. Run it against the Paint-only build with `PAINT_BROWSER_DIST=1` and
+`PAINT_BROWSER_ROOT=dist-paint` using `node scripts/paint-browser-cold-restart.mjs firefox`.
+
+WebKit 26.0 on Linux passed the single-pixel probe before this change, but its full project
+comparison differed by one level at some stroke edges. Repeat the full project check on
+WebKit and verify physical-device parity separately.
 
 ## Dialog ownership
 
