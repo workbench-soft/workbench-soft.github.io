@@ -2143,6 +2143,14 @@ production release marker returned `f84103fa1bf309df28a40f6064bb61e7af3ad771`.
 On that exact released bundle, Chromium also completed all eight lessons
 in solo mode and restored victory after each reload. The release marker
 matched before and after the run, which opened zero production rooms.
+Firefox 135 and WebKit 27.2 each completed the same eight published
+IDs and restored victory after reloading. Both checked the release
+marker before and after the run and opened zero production rooms.
+On the same release, mobile Chromium at 390 × 844 reported zero axe
+violations in both Edit and Victory for the loader and sorter. The
+touch Run control completed both puzzles, and both restored victory
+after reload.
+
 The shared browser workflow stopped on a pre-existing pan-label
 assertion. The dedicated quota-guarded production-room test remains open.
 The [physical-device guide](../../apps/games/docs/kinetic-w03-device-acceptance.md)
