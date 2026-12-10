@@ -7,6 +7,8 @@ import { LandingPreview } from './LandingPreview.tsx';
 type Props = {
   locale?: string;
   busy: boolean;
+  /** Leaving this workshop is not safe yet, so actions that open another one wait. */
+  locked: boolean;
   next: LandingContinue;
   onContinue: () => void;
   onCampaign: () => void;
@@ -21,12 +23,13 @@ function continueLabel(t: ReturnType<typeof landingCopy>, next: NonNullable<Land
 }
 
 /** The start screen: what Kinetic is, a runnable preview, and the four ways in. */
-export function KineticLanding({ locale, busy, next, onContinue, onCampaign, onSandbox, onTogether }: Props) {
+export function KineticLanding(props: Props) {
+  const { locale, busy, locked, next, onContinue, onCampaign, onSandbox, onTogether } = props;
   const t = landingCopy(locale);
   const actions = [
-    { id: 'campaign', title: t.campaign, tip: fill(t.campaignTip, counts), run: onCampaign },
-    { id: 'sandbox', title: t.sandbox, tip: t.sandboxTip, run: onSandbox },
-    { id: 'together', title: t.together, tip: t.togetherTip, run: onTogether },
+    { id: 'campaign', title: t.campaign, tip: fill(t.campaignTip, counts), run: onCampaign, leaves: false },
+    { id: 'sandbox', title: t.sandbox, tip: t.sandboxTip, run: onSandbox, leaves: true },
+    { id: 'together', title: t.together, tip: t.togetherTip, run: onTogether, leaves: true },
   ];
   return (
     <section class="kinetic-landing" aria-labelledby="landing-title" lang={t.lang}>
@@ -43,7 +46,7 @@ export function KineticLanding({ locale, busy, next, onContinue, onCampaign, onS
             type="button"
             class="primary landing-continue"
             data-landing="continue"
-            disabled={busy}
+            disabled={busy || (locked && next.kind !== 'here')}
             onClick={onContinue}
           >
             {continueLabel(t, next)}
@@ -55,7 +58,7 @@ export function KineticLanding({ locale, busy, next, onContinue, onCampaign, onS
             class="landing-action"
             data-landing={action.id}
             key={action.id}
-            disabled={busy}
+            disabled={busy || (locked && action.leaves)}
             onClick={action.run}
           >
             <strong>{action.title}</strong>

@@ -43,10 +43,10 @@ export function LandingSlot({ session, busy, opened, onClose, onCampaign, onLaun
     projects,
     draft: lastDraft(),
   });
-  const leave = busy || !session.canLeave;
   return (
     <KineticLanding
-      busy={leave}
+      busy={busy}
+      locked={!session.canLeave}
       next={next}
       onContinue={() => {
         if (next?.kind === 'room') openOnlineRoom(next.room);
