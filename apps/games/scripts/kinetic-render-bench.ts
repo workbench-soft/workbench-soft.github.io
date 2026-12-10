@@ -17,7 +17,13 @@ const count = Number(flag('--parts') ?? 200);
 
 // Vite already ships with Vitest; reuse it instead of adding a second bundler.
 const fromVitest = createRequire(fileURLToPath(import.meta.resolve('vitest')));
-const { createServer } = (await import(pathToFileURL(fromVitest.resolve('vite')).href)) as typeof import('vite');
+type DevServer = {
+  listen(): Promise<unknown>;
+  close(): Promise<void>;
+  httpServer: { address(): string | { port: number } | null } | null;
+};
+type Vite = { createServer(config: object): Promise<DevServer> };
+const { createServer } = (await import(pathToFileURL(fromVitest.resolve('vite')).href)) as Vite;
 const allow = [here, ...(baseline ? [resolve(baseline, 'apps/games')] : [])];
 const server = await createServer({
   root: here,

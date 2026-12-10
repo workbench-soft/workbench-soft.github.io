@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Kinetic Studio gives every part a recognisable 3D model: toothed gears, grooved pulleys, tyred wheels, levers on stands, moving conveyor slats and a running hamster.
 - Kinetic Studio adds six electrical, air and magnet missions so each W04 mechanism family has a lesson and a combined challenge.
 - Kinetic Studio adds chain beads: link them into an articulated chain that swings, drapes and strikes, bead by bead.
 - Kinetic Studio adds two spring catapults that hold level until a release signal, then throw cargo back over the pivot.

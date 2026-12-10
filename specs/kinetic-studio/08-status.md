@@ -1452,7 +1452,7 @@ superseded by #800.
 | W05   | PARTIAL  | Independent C02: ≥5 unfamiliar/chapter; ≥80% unaided tutorial                            |
 | W06   | VERIFIED | None for W06; global W05/W13/W15 gates remain open                                       |
 | W07   | PARTIAL  | Endpoint/rotation/alignment, placement, step/speed/trace/replay and manual device gates  |
-| W08   | PARTIAL  | V01/V02 art/models/LOD, physical listening and native audio interruption acceptance      |
+| W08   | PARTIAL  | Manual art comparison, real-GPU phone frame times, physical listening, native audio interruption |
 | W09   | PARTIAL  | N01–N08: protocol, permissions, history, roles, turns, competition                       |
 | W10   | PARTIAL  | Authenticated profile/account sync, device/native lifecycle and remaining PRG acceptance |
 | W11   | PARTIAL  | Guided practice verified; P01 study, landing, map, progression and platform parity       |
@@ -2092,3 +2092,30 @@ browser and manual acceptance of the six new parts, and production smoke.
 The jam limit of rope blocks (about 75 px stretch when cargo wedges under a
 sheave) is shared with the legacy blocks. W03 and #381 stay PARTIAL until
 that acceptance is recorded.
+
+## 2026-12-10 W08/V01–V02: models, LOD, materials and motion
+
+Branch `kinetic-w08-visual` implements the remaining V01/V02 coding criteria.
+See the [plan](w08-visual-quality.md) and the [art bible](../../apps/games/docs/kinetic-art-bible.md).
+
+- **Models** each of the 223 catalogue kinds gets a model family from its registry fields. A kind added later falls back to a bevelled block, track or wall. A unit test runs every kind and checks that each body fits its physics footprint.
+- **Materials** batches share one finish per material class, at most 10 materials for the whole catalogue.
+- **LOD** a part narrower than 28 screen pixels draws a plain silhouette. Mechanism details stay at every tier and zoom.
+- **Lighting** High adds one 512 px shadow map on a shadow-only plane behind the parts. Low and Medium skip it.
+- **Mechanism state** conveyor slats scroll with played time, and the hamster feet run from the wheel angle. Both freeze on pause. Lever fulcrum stands stay upright.
+- **Parity** the 3D view paints the 2D circuit labels. `camera.test.ts` and `orientation.test.ts` keep covering projection parity.
+- **Motion** a 180 ms ring marks each placement or connection. Reduced motion, runs, level loads and bulk pastes skip it. The victory card now takes 220 ms.
+
+Frame-time bench ([raw JSON](evidence/w08-render-bench-2026-12-10.json)): 200 parts, 390×844 at DPR 3, 4× CPU throttle, headless Chromium on SwiftShader. Other agent sessions loaded the CPU, so p95 is noisy.
+
+| Tier, zoom    | Change median / p95 ms | Main median / p95 ms |
+| ------------- | ---------------------- | -------------------- |
+| Low, fit      | 66.7 / 161.8           | 74.2 / 121.2         |
+| Medium, fit   | 57.5 / 144.6           | 70.2 / 127.9         |
+| High, fit     | 136.4 / 212.4          | 69.4 / 174.8         |
+| Low, close    | 62.3 / 112.1           | 33.9 / 167.4         |
+| Medium, close | 62.6 / 112.0           | 53.7 / 138.8         |
+| High, close   | 176.4 / 226.1          | 49.7 / 126.8         |
+
+- **Reading** Low and Medium stay within run noise of main. High with shadows costs about 2× on the CPU rasterizer. Auto picks High only with 8 cores and 8 GB.
+- **Unverified** SwiftShader numbers don't show real phone GPU frame times. Manual comparison of the ten reference parts, physical listening and native audio interruption remain human checks.
