@@ -48,8 +48,7 @@ export type PartSpec = W03Fields & {
   rack?: boolean;
   weldMount?: boolean;
   detail?: string;
-  /** Opts a non-plain part into G13 stretching along this axis. */
-  stretch?: 'w' | 'h';
+  stretch?: 'w' | 'h'; // G13 opt-in for a non-plain part
   rockAngle?: number;
   sensorMode?: 'momentary' | 'limit' | 'pressure';
   sensorMass?: number;
