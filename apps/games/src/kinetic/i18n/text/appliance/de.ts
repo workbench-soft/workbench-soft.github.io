@@ -12,7 +12,8 @@ export default {
     wallSocket:
       'Liefert Strom, solange die Wippe an ist. Ein bewegter Gegenstand, der die Dose trifft, schaltet die Wippe um.',
     powerStrip: 'Leitet Strom von jedem Eingangskabel an alle angeschlossenen Geräte weiter.',
-    deskLamp: 'Leuchtet, solange sie Strom hat. Lichtsensoren sehen sie.',
+    deskLamp:
+      'Leuchtet aus dem Schirm, solange sie Strom hat und ihr Schalter an ist. Ein Ruck am Seil der Zugschnur schaltet um. Lichtsensoren sehen den Strahl.',
     toaster: 'Wirft nach 1 Sekunde Strom senkrecht hoch, was oben liegt.',
     vacuumCleaner: 'Zieht mit Strom leichte lose Gegenstände zu seiner Düse.',
     kitchenMixer: 'Dreht mit Strom seine Welle schnell, aber schwach. Verbinde ihn per Riemen mit einer Rolle.',
@@ -33,5 +34,10 @@ export default {
     title: 'Eichhörnchen-Kraftwerk',
     description: 'Tina dreht den Generator. Blas mit seinem Strom die Korkkugel vom Regal in die Ecke.',
     hint: 'Setz den Elektromotor, verbinde ihn per Riemen mit dem Lüfter und per Kabel mit der Leiste.',
+  },
+  cord: {
+    title: 'Zieh an der Schnur',
+    description: 'Die Schreibtischlampe ist aus. Schalte sie ein, damit ihr Licht den Lichtsensor erreicht.',
+    hint: 'Verbinde die Steckdose mit der Lampe und häng die Stahlkugel an einem Seil an die Lampe. Ihr Fall reißt an der Schnur.',
   },
 } satisfies typeof en;

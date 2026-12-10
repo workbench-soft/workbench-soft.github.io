@@ -23,12 +23,13 @@ export class PartBatches {
     private readonly tier: RenderTier = 'high',
   ) {}
 
-  private place(mesh: InstancedMesh, index: number, x: number, y: number, z: number, angle: number, sx = 1, sy = 1) {
+  // A negative sx with sz = -1 turns the shape 180° about its vertical axis: a mirror that keeps its relief in front.
+  private place(m: InstancedMesh, i: number, x: number, y: number, z: number, angle: number, sx = 1, sy = 1, sz = 1) {
     this.transform.position.set(x, y, z);
     this.transform.rotation.set(0, 0, angle);
-    this.transform.scale.set(sx, sy, 1);
+    this.transform.scale.set(sx, sy, sz);
     this.transform.updateMatrix();
-    mesh.setMatrixAt(index, this.transform.matrix);
+    m.setMatrixAt(i, this.transform.matrix);
   }
 
   update(parts: Iterable<Part>, frame: FrameInput = {}) {
@@ -61,7 +62,8 @@ export class PartBatches {
       this.place(batch.mesh, index, part.x, -part.y, spec.sphere ? 0 : -batch.depth / 2, -part.a, sx, sy);
       if (batch.detail) {
         const [x, y] = alongPart(part, batch.family === 'conveyor' ? beltShift(part, frame.playedMs ?? 0) : 0);
-        this.place(batch.detail, index, x, y, 2, -part.a, sx, sy);
+        const turn = spec.mirror && part.flip ? -1 : 1;
+        this.place(batch.detail, index, x, y, 2, -part.a, sx * turn, sy, turn);
       }
       if (batch.mount) {
         const [x, y] = alongPart(part, spec.pivotOffset ?? 0);

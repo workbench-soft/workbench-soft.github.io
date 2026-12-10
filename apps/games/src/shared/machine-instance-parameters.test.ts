@@ -30,6 +30,7 @@ describe('W02 instance parameter registry', () => {
       'cyclingLift',
       'cyclingPusher',
       'dampedSpring',
+      'deskLamp',
       'drumTreadmill',
       'gearDrive',
       'gearTorqueHeavy',

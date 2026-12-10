@@ -8,7 +8,11 @@ import { traceLight } from '../shared/machine-light-trace.ts';
 export function paintLightOverlay(s: Pick<EditorState, 'g' | 'scale' | 'current' | 'signals'>) {
   const parts = [...s.current.values()];
   const trace = traceLight(parts, (p, light) =>
-    light.mode === 'sun' ? true : light.mode === 'torch' ? !!p.switchOn : s.signals.has(p.id),
+    light.mode === 'sun'
+      ? true
+      : light.mode === 'torch'
+        ? !!p.switchOn
+        : s.signals.has(p.id) && (light.mode !== 'lamp' || p.switchOn !== false),
   );
   if (!trace.beams.length) return;
   const g = s.g;

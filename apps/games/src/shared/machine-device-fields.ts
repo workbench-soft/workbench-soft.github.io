@@ -40,4 +40,6 @@ export type DeviceFields = {
   surprise?: SurpriseProfile;
   /** G03: marks what it touches as hit while it moves. */
   strike?: true;
+  /** G08: offers the Mirrored setting without a stretch axis, such as the desk lamp. */
+  mirror?: true;
 };

@@ -12,7 +12,8 @@ export default {
     wallSocket:
       'Da corriente mientras su interruptor está encendido. Un objeto en movimiento que lo golpea cambia el interruptor.',
     powerStrip: 'Pasa la corriente de cualquier cable de entrada a todos los aparatos conectados.',
-    deskLamp: 'Ilumina mientras tiene corriente. Los sensores de luz la ven.',
+    deskLamp:
+      'Ilumina desde su pantalla mientras tiene corriente y su interruptor está encendido. Una cuerda que se tensa de golpe en el cordón cambia el interruptor. Los sensores de luz ven el haz.',
     toaster: 'Tras 1 segundo con corriente, lanza hacia arriba lo que tiene encima.',
     vacuumCleaner: 'Con corriente, atrae los objetos ligeros y sueltos hacia su boquilla.',
     kitchenMixer: 'Con corriente, gira su eje rápido pero con poca fuerza. Únelo a una polea con una correa.',
@@ -33,5 +34,10 @@ export default {
     title: 'Central de la ardilla',
     description: 'Tina mueve el generador. Con su corriente, sopla la bola de corcho de la repisa a la esquina.',
     hint: 'Pon el motor eléctrico, únelo al ventilador con una correa y a la regleta con un cable.',
+  },
+  cord: {
+    title: 'Tira del cordón',
+    description: 'La lámpara de escritorio está apagada. Enciéndela para que su luz llegue al sensor de luz.',
+    hint: 'Conecta el enchufe a la lámpara y cuelga la bola de acero de la lámpara con una cuerda. Al caer, tira del cordón.',
   },
 } satisfies typeof en;

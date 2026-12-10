@@ -11,7 +11,8 @@ export default {
   detail: {
     wallSocket: 'Gir strøm så lenge vippen står på. En gjenstand i fart som treffer kontakten, slår om vippen.',
     powerStrip: 'Sender strøm fra hvilken som helst inngangsledning til alle tilkoblede apparater.',
-    deskLamp: 'Lyser så lenge den har strøm. Lyssensorer ser den.',
+    deskLamp:
+      'Lyser fra skjermen så lenge den har strøm og bryteren er på. Et rykk i tauet på snora slår bryteren om. Lyssensorer ser strålen.',
     toaster: 'Etter 1 sekund med strøm spretter den det som ligger oppå, rett opp.',
     vacuumCleaner: 'Med strøm trekker den lette, løse gjenstander mot munnstykket.',
     kitchenMixer: 'Med strøm snurrer akselen fort, men svakt. Koble den til en trinse med reim.',
@@ -31,5 +32,10 @@ export default {
     title: 'Ekornkraftverket',
     description: 'Tina driver generatoren. Bruk strømmen til å blåse korkkula fra hylla og inn i hjørnet.',
     hint: 'Sett elmotoren, koble den med reim til vifta og med ledning til grenuttaket.',
+  },
+  cord: {
+    title: 'Dra i snora',
+    description: 'Skrivebordslampa er slått av. Slå den på så lyset når lyssensoren.',
+    hint: 'Koble stikkontakten til lampa, og heng stålkula i lampa med et tau. Fallet rykker i snora.',
   },
 } satisfies typeof en;

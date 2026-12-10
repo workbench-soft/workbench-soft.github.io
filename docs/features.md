@@ -300,7 +300,9 @@ wheel, a mouse motor, a running drum, a windmill or a hand crank. A belt
 generator sends a signal while it turns, and belts slip under overload.
 Household electrics run from a wall socket that a hit or a click
 switches: a power strip feeds a desk lamp, a toaster, a vacuum cleaner,
-a kitchen mixer and an electric motor.
+a kitchen mixer and an electric motor. A rope jerked on the desk lamp's
+pull cord switches it, and a lit lamp shines a mirrorable beam that light
+sensors see.
 Animals see along straight lines. A mouse runs to cheese and away from
 a cat, and fits through gaps the cat cannot. A cat catches the mouse
 cartoon style, runs from fast objects and walks to open food. A

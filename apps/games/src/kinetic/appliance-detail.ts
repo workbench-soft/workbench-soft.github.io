@@ -1,4 +1,5 @@
 import type { ApplianceProfile } from '../shared/machine-appliance-profile.ts';
+import { paintLamp } from './appliance-lamp-detail.ts';
 
 const INK = '#182b40';
 const HOT = '#ffb347';
@@ -12,12 +13,12 @@ function outlet(g: CanvasRenderingContext2D, x: number, y: number, r: number) {
 }
 
 // Marks over the plain body of each G08 appliance. Appliances show their live
-// power; a socket shows its rocker.
+// power; a socket shows its rocker, a lamp its cord switch and side.
 export function paintAppliance(
   g: CanvasRenderingContext2D,
   profile: ApplianceProfile,
   { w, h }: { w: number; h: number },
-  part: { id: string; switchOn?: boolean },
+  part: { id: string; switchOn?: boolean; flip?: boolean },
   signals: ReadonlySet<string>,
 ) {
   const on = profile.mode === 'socket' ? !!part.switchOn : signals.has(part.id);
@@ -33,23 +34,7 @@ export function paintAppliance(
   } else if (profile.mode === 'strip') {
     for (let i = -1; i <= 1; i++) outlet(g, i * w * 0.28, 0, h * 0.32);
   } else if (profile.mode === 'lamp') {
-    if (on) {
-      const light = g.createRadialGradient(0, -h * 0.2, 2, 0, -h * 0.2, profile.glow / 2);
-      light.addColorStop(0, 'rgba(255, 236, 150, 0.75)');
-      light.addColorStop(1, 'rgba(255, 236, 150, 0)');
-      g.fillStyle = light;
-      g.fillRect(-profile.glow / 2, -h * 0.2 - profile.glow / 2, profile.glow, profile.glow);
-      g.fillStyle = INK;
-    }
-    g.beginPath();
-    g.moveTo(-w * 0.4, -h * 0.05);
-    g.lineTo(-w * 0.18, -h * 0.42);
-    g.lineTo(w * 0.18, -h * 0.42);
-    g.lineTo(w * 0.4, -h * 0.05);
-    g.closePath();
-    g.stroke();
-    g.fillRect(-w * 0.04, -h * 0.05, w * 0.08, h * 0.38);
-    g.fillRect(-w * 0.3, h * 0.33, w * 0.6, h * 0.1);
+    paintLamp(g, profile.glow, { w, h }, on && part.switchOn !== false, part.flip);
   } else if (profile.mode === 'toaster') {
     g.fillStyle = on ? HOT : INK;
     g.fillRect(-w * 0.32, -h * 0.42, w * 0.64, h * 0.1);
