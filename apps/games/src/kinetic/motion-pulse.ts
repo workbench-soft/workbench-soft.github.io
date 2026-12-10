@@ -36,20 +36,23 @@ export function notePulses(s: PulseView, now: number, reducedMotion: boolean) {
     return;
   }
   const editing = s.phase === 'edit' && !s.running && !reducedMotion;
-  const added = [...parts].filter((id) => !last.parts.has(id));
-  const linked = s.design.links.filter((link) => !last.links.has(link.id));
-  if (editing && added.length + linked.length <= BULK_CHANGE) {
-    for (const id of added) last.pulses.push(...pulseAt(s.current.get(id), now));
-    for (const link of linked) last.pulses.push(...pulseAt(s.current.get(link.to), now));
-  }
-  last.pulses = last.pulses.filter((pulse) => now - pulse.at < PULSE_MS).slice(-MAX_PULSES);
+  if (editing) {
+    const added = [...parts].filter((id) => !last.parts.has(id));
+    const linked = s.design.links.filter((link) => !last.links.has(link.id));
+    if (added.length + linked.length <= BULK_CHANGE) {
+      for (const id of added) last.pulses.push(...pulseAt(s.current.get(id), now));
+      for (const link of linked) last.pulses.push(...pulseAt(s.current.get(link.to), now));
+    }
+    last.pulses = last.pulses.filter((pulse) => now - pulse.at < PULSE_MS).slice(-MAX_PULSES);
+  } else last.pulses.length = 0;
   last.parts = parts;
   last.links = links;
 }
 
 /** Paints live pulses in world space; returns true while any still needs frames. */
 export function paintPulses(g: CanvasRenderingContext2D, s: PulseView, now: number) {
-  const pulses = memory.get(s)?.pulses ?? [];
+  const pulses = memory.get(s)?.pulses;
+  if (!pulses?.length) return false;
   let live = false;
   g.save();
   g.strokeStyle = '#a9f3ba';
