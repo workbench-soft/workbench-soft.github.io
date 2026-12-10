@@ -47,6 +47,14 @@ A scoped branch and draft PR claim W08/V01 quality; W03/W04 part geometry contra
 
 ## Changes
 
+### 2026-12-10 Cancel in-flight decorative pulses
+
+Reduced motion, a running simulation and leaving edit mode must cancel an
+already active placement or connection ring, not just prevent new ones.
+Keep tracking the current part and link IDs during suppression so that returning
+to editing never replays skipped effects. An empty pulse queue does no Canvas
+work. Regression tests exercise each interruption and resuming normal editing.
+
 ### 2026-12-10 W08/V01–V02: art bible, registry-driven 3D models, LOD and motion (#386)
 
 - **Why** issue #386 stays open for V01/V02 after audio V03 and the adaptive quality slice (#1001). The 3D view draws most payloads and structures as plain boxes and cylinders tinted per kind, each batch owns its own material, there is no level of detail by zoom, conveyors do not show belt motion, the hamster only bobs, the 3D view drops the 2D circuit labels, and the victory card animates for 350 ms. New part families from W03/W04 arrive while the work runs, so the model choice must follow the part registry instead of a list of kind names.

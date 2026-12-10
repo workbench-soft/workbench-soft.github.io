@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Kinetic placement and connection rings stop immediately when reduced motion is enabled, a run starts or the workshop leaves edit mode.
+
 - Kinetic Studio gives every part a recognisable 3D model: toothed gears, grooved pulleys, tyred wheels, levers on stands, moving conveyor slats and a running hamster.
 - Kinetic multiplayer validation and socket diagnostics use stable codes rather than English-only messages. Preserve room transitions, abuse limits and the nine-language gate.
 
