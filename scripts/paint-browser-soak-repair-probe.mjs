@@ -15,8 +15,8 @@ export async function installRepairProbe(page) {
           record.replies++;
           record.resultBytes = event.data.result?.byteLength ?? 0;
           record.error = event.data.error ?? null;
-          // Only the test blocks delivery; the reply comes from the real native worker.
-          if (record.mode === 'reply') event.stopImmediatePropagation();
+          if (record.mode === 'reply' || record.mode === 'invalid') event.stopImmediatePropagation();
+          if (record.mode === 'invalid') this.onmessage?.(new MessageEvent('message', { data: null }));
         });
       }
 

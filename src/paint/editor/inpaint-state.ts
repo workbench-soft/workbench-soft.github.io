@@ -3,7 +3,6 @@ import { $, optionalElement } from './dom.js';
 import type { InpaintFormSnapshot } from '../ui/inpaint-dialog-types';
 import { createInpaintDialogPort } from '../../../public/paint/modules/inpaint-dialog-port.js';
 import { createInpaintFormState, renderNativeInpaintForm } from '../../../public/paint/modules/inpaint-form-state.js';
-import { runRepairWorker } from '../engine/repair-worker.js';
 
 export function aiStatus(message: string) {
   inpaint.aiFormState.update({ status: message });
@@ -16,6 +15,10 @@ export async function runLocalInpaint(
   texture = false,
   blend = 'auto',
 ): Promise<HTMLCanvasElement> {
+  if (signal.aborted) throw new Error('Repair cancelled.');
+  const { runRepairWorker }: typeof import('../engine/repair-worker.js') = await import(
+    new URL('./modules/repair-worker.js', location.href).href
+  );
   if (signal.aborted) throw new Error('Repair cancelled.');
   const w = crop.width,
     h = crop.height;
