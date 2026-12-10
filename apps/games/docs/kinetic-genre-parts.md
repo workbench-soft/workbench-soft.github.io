@@ -57,3 +57,16 @@ Reduced motion shows the last frame of the example.
 - **Trapdoor** the floor flap holds until a HIGH signal, then swings down.
 - **Missions** Round the bend, Glass target, Odd balls and Rush hour teach
   these parts. Names, library text and lessons ship in 9 languages.
+
+## Nails, planks and loose wheels (G05)
+
+- **Nail** place a nail over a loose part. When the run starts, the part
+  turns freely around the nail. One nail holds one part.
+- **Stops** pegs and walls stop a nailed plank, so you choose how far it tips.
+- **Plank** a loose board that stretches from 40 to 600 px. On a nail it
+  becomes a seesaw of any length.
+- **Loose wheel** a wheel without a motor. On a nail it spins in place.
+- **Rope ends** a rope ties to the nearer end of a plank or a seesaw, not
+  its centre.
+- **Missions** Hang it on a nail, Free spin and Hanging bridge teach these
+  parts. Names, library text and lessons ship in 9 languages.

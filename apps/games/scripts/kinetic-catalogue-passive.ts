@@ -29,6 +29,7 @@ export const PASSIVE_CATEGORIES = [
     id: 'guides',
     target: 24,
     families: [
+      ['nail-pivot', ['nail', 'plank', 'looseWheel']],
       ['rigid-guide', ['beam', 'ramp', 'rail', 'shortBeam', 'longBeam', 'wall', 'extendedRail', 'thinGuide']],
       ['curved-guide', ['shallowChute', 'deepChute', 'wideChute', 'longChute']],
       ['funnel-guide', ['marbleFunnel', 'ballFunnel', 'crateFunnel', 'wideFunnel']],

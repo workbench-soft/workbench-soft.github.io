@@ -7,6 +7,9 @@ import { hasSignal } from './machine-signal-graph.ts';
 import { hasSignalOutput } from './machine-ports.ts';
 import { PPM, type Entry } from './machine-physics-bodies.ts';
 import { ropeEndpoints, validRopePose } from './machine-rope-rules.ts';
+import { localRopeEnd } from './machine-rope-ends.ts';
+
+const scaled = ({ x, y }: { x: number; y: number }) => ({ x: x / PPM, y: y / PPM });
 
 export function connectRopes(world: World, entries: Entry[], links: Link[], items: Body[]) {
   const byId = new Map(entries.map((entry) => [entry.model.id, entry]));
@@ -24,8 +27,8 @@ export function connectRopes(world: World, entries: Entry[], links: Link[], item
       new RopeJoint({
         bodyA: a.body,
         bodyB: b.body,
-        localAnchorA: { x: 0, y: 0 },
-        localAnchorB: { x: 0, y: 0 },
+        localAnchorA: scaled(localRopeEnd(a.model, b.model)),
+        localAnchorB: scaled(localRopeEnd(b.model, a.model)),
         maxLength: (spec ? winchMaximum(link.length, spec) : link.length) / PPM,
         collideConnected: true,
       }),
