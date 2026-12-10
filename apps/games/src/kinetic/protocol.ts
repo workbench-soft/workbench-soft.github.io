@@ -6,8 +6,8 @@ import type { HistoryView } from '../shared/machine-history-command.ts';
 import type { RunAck, RunReject, RunControlView } from '../shared/machine-run-control-command.ts';
 import type { MachineSoundFrame } from '../shared/machine-sound-types.ts';
 import type { InspectionFrame } from '../shared/machine-inspection-protocol.ts';
-import type { RoundView } from '../shared/machine-room-round.ts';
 import type { PolicyResult, RoomPolicy } from '../shared/machine-room-policy.ts';
+import type { RoundView } from '../shared/machine-room-round.ts';
 type Pose = [string, number, number, number];
 export type Incoming =
   | {
