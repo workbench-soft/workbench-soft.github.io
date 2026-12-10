@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Kinetic spatial designs run on a deterministic Rapier 3D world that gives the same result in Node, the Worker and Chromium, Firefox and WebKit. Planar missions keep Planck and never load Rapier.
+
 - Kinetic Studio adds belt runners: a squirrel wheel, a bump-start mouse motor, a running drum, a windmill, a hand crank, a belt generator and a belt-driven fan. Belts show their motion and slip under overload.
 - Kinetic missions can set gravity from 0 to 2 g and air density from 0 to 2. Three new missions teach light gravity, dense air and both together.
 

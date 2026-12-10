@@ -1,0 +1,26 @@
+{
+  "engine": "kinetic-rapier3d-deterministic-0.21.0-v1",
+  "ticks": [60, 600, 3600],
+  "hashes": {
+    "fixture-0": ["965de355", "d943c8a5", "e19a65b7"],
+    "fixture-1": ["0139d14d", "ec1ef89f", "52e8320f"],
+    "fixture-2": ["56ab9f41", "1d04a08a", "64941686"],
+    "fixture-3": ["2b0296db", "84d7f315", "77d9888a"],
+    "fixture-4": ["203965dd", "be3c3f4d", "0785a12c"],
+    "fixture-5": ["346a4d90", "008c7133", "605bfbd3"],
+    "fixture-6": ["5b89898a", "4a8988b1", "d51177f3"],
+    "fixture-7": ["b2c9a4b9", "262f627e", "9a0343c2"],
+    "fixture-8": ["047b05bb", "20147ba7", "e630d7d9"],
+    "fixture-9": ["202d2efe", "a70845cf", "ef0bc356"],
+    "fixture-10": ["9fd1fdac", "e7e0ba20", "2d6cb537"],
+    "fixture-11": ["9a328c5b", "3548ec2a", "157abe03"],
+    "fixture-12": ["5d3b5b9e", "84bfe1b6", "afbac4bf"],
+    "fixture-13": ["e1bd3bae", "71054248", "902e6b7b"],
+    "fixture-14": ["e6fee880", "4dc89d03", "48a7a5fd"],
+    "fixture-15": ["7fa78b29", "b5627e4f", "bf32ceba"],
+    "fixture-16": ["b825017f", "b7d874bd", "e4111456"],
+    "fixture-17": ["fce2375e", "518eaaa9", "de5edfac"],
+    "fixture-18": ["b73a5945", "6b273cb5", "176bc550"],
+    "fixture-19": ["5da3714f", "071c2f48", "0a5352fc"]
+  }
+}
