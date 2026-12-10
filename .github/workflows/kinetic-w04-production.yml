@@ -85,10 +85,11 @@ jobs:
           KINETIC_EXPECTED_COMMIT: ${{ github.event.workflow_run.head_sha || '' }}
         run: mise x -- node scripts/kinetic-production-w04-smoke.ts
       - name: Preserve visual acceptance evidence
-        if: always()
+        if: failure()
+        continue-on-error: true
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: kinetic-w04-production
           path: /tmp/kinetic-w04-screenshots
           if-no-files-found: ignore
-          retention-days: 7
+          retention-days: 3

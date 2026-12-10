@@ -1,4 +1,5 @@
 import { h, render } from 'preact';
+import { policyPermits } from './room-policy-state.ts';
 import { CampaignJump } from '../components/kinetic/CampaignJump.tsx';
 import { updateVictory } from './victory-ui.ts';
 import { chooseLevel } from './actions.ts';
@@ -10,7 +11,7 @@ const rendered = new WeakMap<EditorState, string>();
 
 export function updateCampaignJump(s: EditorState) {
   updateVictory(s);
-  const connected = s.connected && s.member?.role !== 'viewer' && !runBlocked(s);
+  const connected = s.connected && s.member?.role !== 'viewer' && !runBlocked(s) && policyPermits(s, 'mission');
   const key = s.level + ':' + connected;
   if (rendered.get(s) === key) return;
   render(

@@ -51,10 +51,11 @@ jobs:
           mise x -- node scripts/kinetic-library-profile-compare.ts "$KINETIC_LIBRARY_REPORT_DIR/baseline.json" "$KINETIC_LIBRARY_REPORT_DIR/candidate.json" > "$KINETIC_LIBRARY_REPORT_DIR/comparison.md"
           cat "$KINETIC_LIBRARY_REPORT_DIR/comparison.md" >> "$GITHUB_STEP_SUMMARY"
       - name: Preserve both measurements and comparison
-        if: always()
+        if: failure()
+        continue-on-error: true
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: kinetic-library-profile
           path: /tmp/kinetic-library-profile
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 3

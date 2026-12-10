@@ -11,7 +11,7 @@ export async function loadSession(session: MachineRoomSession, storage: RoomStor
   const receipts = readReceiptJournals(entries, record.rev);
   await history.load(entries.get(HISTORY_KEY), record);
   await controls.load(storage, record);
-  await session.rounds.load(storage, record);
+  await session.campaign.rounds.load(storage, record);
   sim.reset(record.design);
   sim.won = record.won;
   sim.clock.speed = controls.speed;

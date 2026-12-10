@@ -12,12 +12,12 @@ export type RoundEvent = {
   tick?: number;
 };
 
-// A level change starts the next round in the same mode. Competitors restart
+// A level change starts the next mission of the same policy round and mode. Competitors restart
 // with empty worlds; roles and turn order carry over.
 async function nextLevelRound(round: RoomRound, next: RoomRecord, clock: RoundClock) {
-  const { roomId, mode, policy, specializations, turn, competitors } = round;
+  const { roomId, roundId, mode, policy, specializations, turn, competitors } = round;
   const fresh = await freshRound(
-    { roomId, mode, round: round.round + 1, level: next.level, start: next.design },
+    { roomId, roundId, mode, sequence: round.sequence + 1, level: next.level, start: next.design },
     clock,
   );
   const reset = competitors
@@ -66,14 +66,19 @@ export type RoundRequest = Pick<RoomRound, 'specializations' | 'turn' | 'competi
   start: Blueprint;
   level: number;
   policy?: RoundPolicy;
+  /** The new W09 policy round ID; a fresh one when omitted. */
+  roundId?: string;
 };
 
 // The explicit new round of 09: a mode can change before a round starts or
 // after it ends, never in the middle of an attempted round.
 export async function startRound(round: RoomRound, request: RoundRequest, clock: RoundClock): Promise<RoomRound> {
   if (round.status === 'active' && round.attempts > 0) throw new Error('End the current Kinetic round first');
-  const { mode, start, level, policy, specializations, turn, competitors } = request;
-  const fresh = await freshRound({ roomId: round.roomId, mode, round: round.round + 1, level, start }, clock);
+  const { mode, start, level, policy, specializations, turn, competitors, roundId } = request;
+  const fresh = await freshRound(
+    { roomId: round.roomId, roundId, mode, sequence: round.sequence + 1, level, start },
+    clock,
+  );
   const candidate = { ...fresh, policy: policy ?? round.policy, specializations, turn, competitors };
   for (const key of ['specializations', 'turn', 'competitors'] as const)
     if (candidate[key] === undefined) delete candidate[key];

@@ -3,6 +3,8 @@ import type { RoomRound } from '../src/shared/machine-room-round.ts';
 import { roundClock, roundFromRoom, type RoundClock } from '../src/shared/machine-room-round-migrate.ts';
 import { decodeRoomRound } from '../src/shared/machine-room-round-schema.ts';
 import { advanceRound, type RoundEvent } from '../src/shared/machine-room-round-transition.ts';
+import { isRoomPolicy, LEGACY_ROUND } from '../src/shared/machine-room-policy.ts';
+import { POLICY_KEY } from './machine-room-policy-store.ts';
 import type { RoomStorage } from './machine-room-storage.ts';
 
 export const ROUND_KEY = 'room-round-v1';
@@ -21,7 +23,11 @@ export class RoomRounds {
   }
 
   async load(storage: RoomStorage, record: RoomRecord) {
-    const stored = (await storage.get([ROUND_KEY])).get(ROUND_KEY);
+    const entries = await storage.get([ROUND_KEY, POLICY_KEY]);
+    const stored = entries.get(ROUND_KEY);
+    // The W09 room policy owns the round ID; a room without one has the legacy round.
+    const policy = entries.get(POLICY_KEY);
+    const roundId = isRoomPolicy(policy) ? policy.roundId : LEGACY_ROUND;
     const decoded = stored === undefined ? undefined : decodeRoomRound(stored);
     if (decoded && decoded.level.id === record.level) {
       this.value = decoded;
@@ -30,8 +36,8 @@ export class RoomRounds {
     try {
       // A rollback build changed the level without the round: keep the room ID.
       const next = decoded
-        ? await roundFromRoom(record, this.clock, decoded.roomId, decoded.round + 1)
-        : await roundFromRoom(record, this.clock);
+        ? await roundFromRoom(record, this.clock, decoded.roomId, decoded.sequence + 1, decoded.roundId)
+        : await roundFromRoom(record, this.clock, undefined, 1, roundId);
       const backup = stored !== undefined && !decoded ? { [ROUND_BACKUP_KEY]: stored } : {};
       await storage.put({ [ROUND_KEY]: next, ...backup });
       this.value = next;

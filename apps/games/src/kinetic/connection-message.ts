@@ -11,9 +11,12 @@ import { runSnapshotFollows } from './run-control-state.ts';
 import { receiveInspection } from './inspection-events.ts';
 import { receiveReplay } from './replay-capture.ts';
 import { observeRunStream } from './run-stream-ui.ts';
+import { noticeDenial } from './room-policy-state.ts';
 
 export function receiveRoomMessage(s: EditorState, msg: Incoming, socket: WebSocket) {
   if (receiveReplay(s, msg, socket)) return;
+  noticeDenial(msg);
+  if (msg.t === 'policy-ack' || msg.t === 'policy-reject' || msg.t === 'policy-denied') return;
   if (msg.t === 'inspection' || msg.t === 'inspection-error') {
     receiveInspection(s, msg);
     return;

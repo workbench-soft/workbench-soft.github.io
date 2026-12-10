@@ -2,6 +2,15 @@
 
 The features of <https://workbench-soft.com>. The Memories site and the Langflip page have their own folders.
 
+## Kinetic room rules
+
+The owner of a private workshop chooses whether all editors or only the owner
+may run the machine, reset the design and change the mission. The room enforces
+the rules on the server and explains disabled controls.
+
+Guide: [Shared rooms](../apps/games/docs/kinetic-collaboration.md).
+Spec: [Collaboration core](../specs/kinetic-studio/collaboration-core.md).
+
 ## Kinetic workbench camera
 
 Fit All frames the mechanism and mission targets, including on compact screens

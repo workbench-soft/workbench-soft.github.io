@@ -11,6 +11,7 @@ import { translateSelection } from './group-translation.ts';
 import { performGroupAction } from './group-actions.ts';
 import { performArrangement } from './arrange-actions.ts';
 import { localRoom } from './local-route.ts';
+import { policyBlock } from './room-policy-state.ts';
 
 const bound = (v: number) => Math.max(-WORLD, Math.min(WORLD, v));
 
@@ -59,6 +60,8 @@ export function duplicate(s: EditorState) {
 
 export function chooseLevel(s: EditorState, next: number) {
   if (!isLevel(next) || next === s.level || s.member?.role === 'viewer') return;
+  const blocked = policyBlock(s, 'mission');
+  if (blocked) return updateFeedback('notice', blocked);
   const message = localRoom(s.room)
     ? 'Start a new mission in this local project? This replaces its current design. Earlier revisions remain recoverable.'
     : 'Start a new mission? This replaces the shared blueprint for everyone.';

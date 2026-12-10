@@ -52,7 +52,7 @@ function validProgress(value: Record<string, unknown>): boolean {
 export function decodeRoomRound(value: unknown): RoomRound | undefined {
   if (!isObject(value) || value.schemaVersion !== ROOM_ROUND_SCHEMA) return;
   if (!isRoundId(value.roomId) || !isRoundId(value.roundId)) return;
-  if (!isCount(value.round) || value.round < 1) return;
+  if (!isCount(value.sequence) || value.sequence < 1) return;
   if (!ROOM_MODES.includes(value.mode as never) || !ROUND_STATUSES.includes(value.status as never)) return;
   if (!isRoundLevel(value.level) || !isBlueprint(value.start) || !validMilestones(value.milestones)) return;
   if (!validProgress(value)) return;

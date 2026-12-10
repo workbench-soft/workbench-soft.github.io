@@ -6,6 +6,7 @@ import { ROUND_BACKUP_KEY, ROUND_KEY, RoomRounds } from './machine-room-rounds.t
 import { runHooks, runRoom } from './machine-run-control-fixture.ts';
 import { TranslationStorage } from './machine-translate-fixture.ts';
 import { roomState } from './machine-room-state.ts';
+import { LEGACY_ROUND } from '../src/shared/machine-room-policy.ts';
 
 describe('Kinetic durable room rounds', () => {
   it('migrates once, then reuses the stored round', async () => {
@@ -30,7 +31,7 @@ describe('Kinetic durable room rounds', () => {
     const first = rounds.current!;
     const later = new RoomRounds(testClock(9_000));
     await later.load(storage, room(0));
-    expect(later.current).toMatchObject({ roomId: first.roomId, round: 2, level: { id: 0 } });
+    expect(later.current).toMatchObject({ roomId: first.roomId, sequence: 2, level: { id: 0 } });
   });
 
   it('writes only changed rounds and degrades without blocking the room', async () => {
@@ -50,17 +51,18 @@ describe('Kinetic durable room rounds', () => {
 
   it('commits attempts, victory and the round view with the room', async () => {
     const { session, storage } = await runRoom();
-    const before = session.rounds.current!;
-    expect(before).toMatchObject({ mode: 'free-coop', level: { id: -1 }, attempts: 0 });
+    const before = session.campaign.rounds.current!;
+    expect(before).toMatchObject({ mode: 'free', level: { id: -1 }, attempts: 0 });
     session.sim.clock.prepare();
     await session.transition();
     expect(storage.values.get(ROUND_KEY)).toMatchObject({ attempts: 1, lastRunId: session.sim.clock.runId });
     await session.victory();
     expect(storage.values.get(ROUND_KEY)).toMatchObject({ status: 'won', result: { rev: session.record.rev } });
-    const state = roomState(session.record, session.sim, 1, 0, session.rounds.current);
-    expect(state.round).toEqual({ mode: 'free-coop', roundId: before.roundId, number: 1, status: 'won' });
+    expect(before.roundId).toBe(LEGACY_ROUND);
+    const state = roomState(session.record, session.sim, 1, 0, session.campaign.rounds.current);
+    expect(state.round).toEqual({ mode: 'free', roundId: before.roundId, sequence: 1, status: 'won' });
     await session.transport({ t: 'level', level: -2 }, runHooks);
-    expect(storage.values.get(ROUND_KEY)).toMatchObject({ round: 2, level: { id: -2 }, attempts: 0 });
+    expect(storage.values.get(ROUND_KEY)).toMatchObject({ sequence: 2, level: { id: -2 }, attempts: 0 });
   });
 
   it('maps every PRG01 field to a durable key or an owner', () => {

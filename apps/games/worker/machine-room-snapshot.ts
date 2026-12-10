@@ -15,8 +15,9 @@ export function sendRoomSnapshot(session: MachineRoomSession, peers: SnapshotPee
   if (uncommittedVictory(session)) return;
   const sockets = peers.sockets();
   const state = {
-    ...roomState(session.record, session.sim, sockets.length, session.campaign.count, session.rounds.current),
+    ...roomState(session.record, session.sim, sockets.length, session.campaign.count, session.campaign.rounds.current),
     ...runControlCapabilities(session),
+    policy: session.policy.view(),
   };
   const summaries = new Map<string | undefined, ReturnType<typeof session.history.view>>();
   for (const ws of target ? [target] : sockets) {

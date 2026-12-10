@@ -11,9 +11,12 @@ W10 owns local adapters. The record adds to `room-v1`; it does not replace it.
 `room-v1`. It holds the PRG01 metadata that `room-v1` lacked:
 
 - `schemaVersion: 1`, a stable random `roomId` and the `mode`:
-  `free-coop`, `specialized-coop`, `turn-coop` or `competition`.
-- `roundId` (random), a positive `round` number and `status`: `lobby`,
-  `active`, `won` or `ended`.
+  `free`, `specialized`, `turns` or `competition`, the names of the W09
+  room policy (`room-policy-v1`).
+- `roundId`, a positive mission `sequence` and `status`: `lobby`, `active`,
+  `won` or `ended`. The W09 policy owns the round ID: a room without a
+  policy has its `LEGACY_ROUND`, and a mode change passes the new policy
+  round ID to `startRound`.
 - `level`: the numeric level ID, its V2 `seed` or `null`, and the versioned
   mission identity (mission revision and solver version) or `null` for the
   sandbox.
@@ -34,7 +37,7 @@ A free cooperative round carries no mode state. A specialized round needs
 ## Migration and recovery
 
 A room without `room-round-v1` gets a free cooperative round derived from
-`room-v1`: the current level, its level blueprint as `start`, `won` mapped
+`room-v1` and the policy round ID: the current level, its level blueprint as `start`, `won` mapped
 to status `won` and `migratedFrom: 'room-v1'`. Attempts and earlier
 milestones are unknown and start at zero or `null`. Existing rooms stay free
 cooperation, as 09 requires. An invalid stored round is kept under
@@ -44,8 +47,8 @@ round gets a new derived round for that level on the next load.
 
 ## Transitions
 
-- A level change starts a new round: new `roundId`, `round + 1`, new level
-  identity and `start`, zero attempts.
+- A level change starts the next mission of the same policy round:
+  `sequence + 1`, new level identity and `start`, zero attempts.
 - A new run ID counts one attempt and sets `firstRunAt` once.
 - The first committed victory sets `status: won`, `result` and `wonAt`.
   Later edits keep the round result; a new round needs a level change or an
@@ -56,7 +59,7 @@ round gets a new derived round for that level on the next load.
 
 ## Protocol
 
-The `state` frame gains `mode`, `roundId`, `round` and `roundStatus`.
+The `state` frame gains `round: { mode, roundId, sequence, status }` beside the W09 `policy` view.
 Clients that don't read them are unaffected. PRG02 clients can drop frames
 whose `roundId` differs from the round they joined.
 

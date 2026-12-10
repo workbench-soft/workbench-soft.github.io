@@ -2102,6 +2102,7 @@ Branch `kinetic-w02-contracts`. Contract: [room round record](room-round-contrac
   `room-v1`: stable room ID, mode, round ID, round number and status, level
   ID with V2 seed and versioned mission identity, immutable starting
   blueprint, attempts, first validated result, milestones and timer policy.
+  Mode names and the round ID follow the W09 room policy of #1567.
 - **Mode state** specialized, turn and competition rounds carry validated
   specializations, turn order/turnId/deadline and per-competitor summaries,
   each bounded to 12 participants. Free cooperation carries none.
