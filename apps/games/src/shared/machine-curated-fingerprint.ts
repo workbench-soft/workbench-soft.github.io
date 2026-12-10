@@ -2,6 +2,7 @@ import type { Level } from './machine-level-types.ts';
 import type { Part } from './machine.ts';
 import { digest } from './machine-mission-rule-digest.ts';
 import { instanceParameters, instanceParameterValue } from './machine-instance-parameters.ts';
+import { terrainConcept } from './machine-curated-terrain-fingerprint.ts';
 
 const canonical = (value: unknown) =>
   JSON.stringify(value, (_key, item: unknown) =>
@@ -31,7 +32,9 @@ export async function conceptFingerprint(level: Level): Promise<string> {
     sourceId: identify(String(rule.sourceId)),
     targetId: identify(String(rule.targetId)),
   });
+  const terrain = terrainConcept(level);
   return digest({
+    ...(terrain ? { terrain } : {}),
     parts: sorted(level.parts.map(settings)),
     inventory: level.inventory,
     budgets: [level.budget, level.wires, level.transmissions, level.ropes, level.springs, level.welds, level.hoses],

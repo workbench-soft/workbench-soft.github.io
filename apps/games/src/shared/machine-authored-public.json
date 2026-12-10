@@ -14756,5 +14756,1116 @@
     "gravity": 0.4,
     "airDensity": 1.6,
     "springs": 1
+  },
+  {
+    "title": "Bent pipe",
+    "description": "The ball rolls through a bent pipe and drops out of its shaft. Send it into the sink.",
+    "hint": "A falling ball keeps falling until a slope turns it sideways.",
+    "difficulty": "Foundation",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 80,
+        "y": 106,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "hole",
+        "x": 640,
+        "y": 540
+      }
+    ],
+    "budget": 1,
+    "inventory": {
+      "ramp": 1
+    },
+    "terrainVersion": 1,
+    "tunnels": [
+      {
+        "id": "pipe",
+        "path": [
+          {
+            "x": 40,
+            "y": 90
+          },
+          {
+            "x": 380,
+            "y": 180
+          },
+          {
+            "x": 380,
+            "y": 300
+          }
+        ],
+        "inner": {
+          "w": 60,
+          "h": 64
+        },
+        "wall": 14
+      }
+    ],
+    "terrain": [
+      {
+        "id": "floor",
+        "shape": "box",
+        "material": "stone",
+        "x": 301,
+        "y": 550,
+        "size": {
+          "w": 602,
+          "h": 20
+        }
+      },
+      {
+        "id": "backstop",
+        "shape": "box",
+        "material": "wood",
+        "x": 689,
+        "y": 500,
+        "size": {
+          "w": 22,
+          "h": 160
+        }
+      }
+    ]
+  },
+  {
+    "title": "Pipe from the right",
+    "description": "This pipe drops the ball on the right, and the hatched strip below is closed to parts. Reach the sink on the left.",
+    "hint": "Hatched areas refuse parts, but the ball still flies through them.",
+    "difficulty": "Foundation",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 880,
+        "y": 106,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "hole",
+        "x": 320,
+        "y": 540
+      }
+    ],
+    "budget": 1,
+    "inventory": {
+      "ramp": 1
+    },
+    "terrainVersion": 1,
+    "tunnels": [
+      {
+        "id": "pipe",
+        "path": [
+          {
+            "x": 920,
+            "y": 90
+          },
+          {
+            "x": 580,
+            "y": 180
+          },
+          {
+            "x": 580,
+            "y": 300
+          }
+        ],
+        "inner": {
+          "w": 60,
+          "h": 64
+        },
+        "wall": 14
+      }
+    ],
+    "terrain": [
+      {
+        "id": "floor",
+        "shape": "box",
+        "material": "stone",
+        "x": 659,
+        "y": 550,
+        "size": {
+          "w": 602,
+          "h": 20
+        }
+      },
+      {
+        "id": "backstop",
+        "shape": "box",
+        "material": "wood",
+        "x": 271,
+        "y": 500,
+        "size": {
+          "w": 22,
+          "h": 160
+        }
+      }
+    ],
+    "zones": [
+      {
+        "id": "hatch",
+        "kind": "noBuild",
+        "x": 560,
+        "y": 350,
+        "size": {
+          "w": 260,
+          "h": 40
+        }
+      }
+    ]
+  },
+  {
+    "title": "Two-ramp descent",
+    "description": "The pipe drops the ball high up. Use both ramps from the tray to carry it down to the far sink.",
+    "hint": "Every part in the tray must be on the board before Run.",
+    "difficulty": "Apprentice",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 80,
+        "y": 96,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "hole",
+        "x": 820,
+        "y": 560
+      }
+    ],
+    "budget": 2,
+    "inventory": {
+      "ramp": 2
+    },
+    "terrainVersion": 1,
+    "mustUseAll": true,
+    "terrain": [
+      {
+        "id": "floor",
+        "shape": "box",
+        "material": "stone",
+        "x": 391,
+        "y": 570,
+        "size": {
+          "w": 782,
+          "h": 20
+        }
+      },
+      {
+        "id": "backstop",
+        "shape": "box",
+        "material": "wood",
+        "x": 869,
+        "y": 520,
+        "size": {
+          "w": 22,
+          "h": 160
+        }
+      }
+    ],
+    "tunnels": [
+      {
+        "id": "pipe",
+        "path": [
+          {
+            "x": 40,
+            "y": 80
+          },
+          {
+            "x": 280,
+            "y": 140
+          },
+          {
+            "x": 280,
+            "y": 230
+          }
+        ],
+        "inner": {
+          "w": 60,
+          "h": 64
+        },
+        "wall": 14
+      }
+    ]
+  },
+  {
+    "title": "Pick the slot",
+    "description": "Parts go only into the marked slots of the shaft. Choose the slot that sends the ball out to the sink.",
+    "hint": "A part dropped into a slot takes the slot position and angle.",
+    "difficulty": "Apprentice",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 480,
+        "y": 60,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "hole",
+        "x": 760,
+        "y": 540
+      }
+    ],
+    "budget": 1,
+    "inventory": {
+      "ramp": 1
+    },
+    "terrainVersion": 1,
+    "buildOnlyInZones": true,
+    "sockets": [
+      {
+        "id": "slot-upper",
+        "x": 470,
+        "y": 210,
+        "a": -0.7,
+        "accepts": ["ramp"]
+      },
+      {
+        "id": "slot-lower",
+        "x": 490,
+        "y": 340,
+        "a": 0.7,
+        "accepts": ["ramp"]
+      }
+    ],
+    "terrain": [
+      {
+        "id": "shaft-l-a",
+        "shape": "box",
+        "material": "stone",
+        "x": 441,
+        "y": 70,
+        "size": {
+          "w": 14,
+          "h": 100
+        }
+      },
+      {
+        "id": "shaft-l-b",
+        "shape": "box",
+        "material": "stone",
+        "x": 441,
+        "y": 390,
+        "size": {
+          "w": 14,
+          "h": 260
+        }
+      },
+      {
+        "id": "shaft-r-a",
+        "shape": "box",
+        "material": "stone",
+        "x": 519,
+        "y": 140,
+        "size": {
+          "w": 14,
+          "h": 240
+        }
+      },
+      {
+        "id": "shaft-r-b",
+        "shape": "box",
+        "material": "stone",
+        "x": 519,
+        "y": 465,
+        "size": {
+          "w": 14,
+          "h": 130
+        }
+      },
+      {
+        "id": "shaft-floor",
+        "shape": "box",
+        "material": "stone",
+        "x": 480,
+        "y": 527,
+        "size": {
+          "w": 92,
+          "h": 14
+        }
+      },
+      {
+        "id": "pit-floor",
+        "shape": "box",
+        "material": "stone",
+        "x": 360,
+        "y": 330,
+        "size": {
+          "w": 120,
+          "h": 14
+        }
+      },
+      {
+        "id": "pit-wall",
+        "shape": "box",
+        "material": "stone",
+        "x": 300,
+        "y": 270,
+        "size": {
+          "w": 14,
+          "h": 120
+        }
+      },
+      {
+        "id": "floor",
+        "shape": "box",
+        "material": "stone",
+        "x": 626,
+        "y": 550,
+        "size": {
+          "w": 192,
+          "h": 20
+        }
+      },
+      {
+        "id": "backstop",
+        "shape": "box",
+        "material": "wood",
+        "x": 809,
+        "y": 500,
+        "size": {
+          "w": 22,
+          "h": 160
+        }
+      }
+    ]
+  },
+  {
+    "title": "Kicker niche",
+    "description": "A niche in the pipe floor holds one ramp. Use it to kick the ball over the gap to the raised sink.",
+    "hint": "A ramp tilted upward turns rolling speed into a jump.",
+    "difficulty": "Engineer",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 80,
+        "y": 106,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "hole",
+        "x": 820,
+        "y": 420
+      }
+    ],
+    "budget": 1,
+    "inventory": {
+      "ramp": 1
+    },
+    "terrainVersion": 1,
+    "tunnels": [
+      {
+        "id": "pipe",
+        "path": [
+          {
+            "x": 40,
+            "y": 90
+          },
+          {
+            "x": 360,
+            "y": 200
+          },
+          {
+            "x": 560,
+            "y": 200
+          }
+        ],
+        "inner": {
+          "w": 60,
+          "h": 64
+        },
+        "wall": 14,
+        "niches": [
+          {
+            "at": 560,
+            "side": "right",
+            "depth": 30,
+            "width": 150,
+            "accepts": ["ramp"],
+            "a": -0.35
+          }
+        ]
+      }
+    ],
+    "terrain": [
+      {
+        "id": "ledge",
+        "shape": "box",
+        "material": "stone",
+        "x": 740,
+        "y": 430,
+        "size": {
+          "w": 100,
+          "h": 20
+        }
+      },
+      {
+        "id": "backstop",
+        "shape": "box",
+        "material": "wood",
+        "x": 878,
+        "y": 360,
+        "size": {
+          "w": 22,
+          "h": 160
+        }
+      },
+      {
+        "id": "pit",
+        "shape": "box",
+        "material": "stone",
+        "x": 650,
+        "y": 600,
+        "size": {
+          "w": 300,
+          "h": 20
+        }
+      }
+    ]
+  },
+  {
+    "title": "Matched slots",
+    "description": "Each slot takes one kind of part, and both parts must be used. Match them to get the ball across the pit.",
+    "hint": "The label above each slot names the part it takes.",
+    "difficulty": "Engineer",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 480,
+        "y": 60,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "hole",
+        "x": 820,
+        "y": 540
+      }
+    ],
+    "budget": 2,
+    "inventory": {
+      "ramp": 1,
+      "beam": 1
+    },
+    "terrainVersion": 1,
+    "buildOnlyInZones": true,
+    "mustUseAll": true,
+    "sockets": [
+      {
+        "id": "slot-shaft",
+        "x": 490,
+        "y": 340,
+        "a": 0.7,
+        "accepts": ["ramp"]
+      },
+      {
+        "id": "slot-pit",
+        "x": 685,
+        "y": 548,
+        "a": 0,
+        "accepts": ["beam"]
+      }
+    ],
+    "terrain": [
+      {
+        "id": "shaft-l",
+        "shape": "box",
+        "material": "stone",
+        "x": 441,
+        "y": 270,
+        "size": {
+          "w": 14,
+          "h": 500
+        }
+      },
+      {
+        "id": "shaft-r-a",
+        "shape": "box",
+        "material": "stone",
+        "x": 519,
+        "y": 140,
+        "size": {
+          "w": 14,
+          "h": 240
+        }
+      },
+      {
+        "id": "shaft-r-b",
+        "shape": "box",
+        "material": "stone",
+        "x": 519,
+        "y": 465,
+        "size": {
+          "w": 14,
+          "h": 130
+        }
+      },
+      {
+        "id": "shaft-floor",
+        "shape": "box",
+        "material": "stone",
+        "x": 480,
+        "y": 527,
+        "size": {
+          "w": 92,
+          "h": 14
+        }
+      },
+      {
+        "id": "floor-a",
+        "shape": "box",
+        "material": "stone",
+        "x": 575,
+        "y": 550,
+        "size": {
+          "w": 90,
+          "h": 20
+        }
+      },
+      {
+        "id": "floor-b",
+        "shape": "box",
+        "material": "stone",
+        "x": 766,
+        "y": 550,
+        "size": {
+          "w": 32,
+          "h": 20
+        }
+      },
+      {
+        "id": "backstop",
+        "shape": "box",
+        "material": "wood",
+        "x": 869,
+        "y": 480,
+        "size": {
+          "w": 22,
+          "h": 160
+        }
+      }
+    ]
+  },
+  {
+    "title": "Hatched yard",
+    "description": "Two hatched areas block the usual spots under the pipe. Find a place that still guides the ball into the sink.",
+    "hint": "A ramp can catch the ball lower down, after a longer fall.",
+    "difficulty": "Apprentice",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 80,
+        "y": 106,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "hole",
+        "x": 640,
+        "y": 540
+      }
+    ],
+    "budget": 1,
+    "inventory": {
+      "ramp": 1
+    },
+    "terrainVersion": 1,
+    "tunnels": [
+      {
+        "id": "pipe",
+        "path": [
+          {
+            "x": 40,
+            "y": 90
+          },
+          {
+            "x": 380,
+            "y": 180
+          },
+          {
+            "x": 380,
+            "y": 300
+          }
+        ],
+        "inner": {
+          "w": 60,
+          "h": 64
+        },
+        "wall": 14
+      }
+    ],
+    "terrain": [
+      {
+        "id": "floor",
+        "shape": "box",
+        "material": "stone",
+        "x": 301,
+        "y": 550,
+        "size": {
+          "w": 602,
+          "h": 20
+        }
+      },
+      {
+        "id": "backstop",
+        "shape": "box",
+        "material": "wood",
+        "x": 689,
+        "y": 500,
+        "size": {
+          "w": 22,
+          "h": 160
+        }
+      }
+    ],
+    "zones": [
+      {
+        "id": "hatch-a",
+        "kind": "noBuild",
+        "x": 430,
+        "y": 405,
+        "size": {
+          "w": 200,
+          "h": 70
+        }
+      },
+      {
+        "id": "hatch-b",
+        "kind": "noBuild",
+        "x": 600,
+        "y": 470,
+        "size": {
+          "w": 80,
+          "h": 60
+        }
+      }
+    ]
+  },
+  {
+    "title": "Bring a backstop",
+    "description": "This sink has no wall behind it. Use both parts from the tray: one to guide the ball, one to stand behind the cup.",
+    "hint": "A part standing on end makes a wall.",
+    "difficulty": "Engineer",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 80,
+        "y": 106,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "hole",
+        "x": 600,
+        "y": 540
+      }
+    ],
+    "budget": 2,
+    "inventory": {
+      "ramp": 1,
+      "beam": 1
+    },
+    "terrainVersion": 1,
+    "tunnels": [
+      {
+        "id": "pipe",
+        "path": [
+          {
+            "x": 40,
+            "y": 90
+          },
+          {
+            "x": 380,
+            "y": 180
+          },
+          {
+            "x": 380,
+            "y": 300
+          }
+        ],
+        "inner": {
+          "w": 60,
+          "h": 64
+        },
+        "wall": 14
+      }
+    ],
+    "mustUseAll": true,
+    "terrain": [
+      {
+        "id": "floor",
+        "shape": "box",
+        "material": "stone",
+        "x": 281,
+        "y": 550,
+        "size": {
+          "w": 562,
+          "h": 20
+        }
+      }
+    ]
+  },
+  {
+    "title": "Missing link",
+    "description": "A fixed ramp starts the run, but the route breaks before the floor. Add the missing piece.",
+    "hint": "Follow the ball from the fixed ramp and look where it falls.",
+    "difficulty": "Apprentice",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 300,
+        "y": 250,
+        "a": 0
+      },
+      {
+        "id": "challenge-ramp",
+        "kind": "ramp",
+        "x": 320,
+        "y": 330,
+        "a": 0.35
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "hole",
+        "x": 820,
+        "y": 560
+      }
+    ],
+    "budget": 1,
+    "inventory": {
+      "ramp": 1
+    },
+    "terrainVersion": 1,
+    "terrain": [
+      {
+        "id": "floor",
+        "shape": "box",
+        "material": "stone",
+        "x": 691,
+        "y": 570,
+        "size": {
+          "w": 182,
+          "h": 20
+        }
+      },
+      {
+        "id": "backstop",
+        "shape": "box",
+        "material": "wood",
+        "x": 869,
+        "y": 520,
+        "size": {
+          "w": 22,
+          "h": 160
+        }
+      }
+    ]
+  },
+  {
+    "title": "Tilt only",
+    "description": "No parts to add. The ramp under the shaft only turns, inside its marked range. Set its angle so the ball reaches the sink.",
+    "hint": "Select the fixed ramp to see how far it may turn.",
+    "difficulty": "Foundation",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 80,
+        "y": 106,
+        "a": 0
+      },
+      {
+        "id": "challenge-tilter",
+        "kind": "ramp",
+        "x": 420,
+        "y": 430,
+        "a": -0.35
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "hole",
+        "x": 640,
+        "y": 540
+      }
+    ],
+    "budget": 0,
+    "inventory": {},
+    "terrainVersion": 1,
+    "tunnels": [
+      {
+        "id": "pipe",
+        "path": [
+          {
+            "x": 40,
+            "y": 90
+          },
+          {
+            "x": 380,
+            "y": 180
+          },
+          {
+            "x": 380,
+            "y": 300
+          }
+        ],
+        "inner": {
+          "w": 60,
+          "h": 64
+        },
+        "wall": 14
+      }
+    ],
+    "terrain": [
+      {
+        "id": "floor",
+        "shape": "box",
+        "material": "stone",
+        "x": 301,
+        "y": 550,
+        "size": {
+          "w": 602,
+          "h": 20
+        }
+      },
+      {
+        "id": "backstop",
+        "shape": "box",
+        "material": "wood",
+        "x": 689,
+        "y": 500,
+        "size": {
+          "w": 22,
+          "h": 160
+        }
+      }
+    ],
+    "adjustable": [
+      {
+        "partId": "challenge-tilter",
+        "dof": "rotate",
+        "min": 0,
+        "max": 0.8
+      }
+    ]
+  },
+  {
+    "title": "Spike strip",
+    "description": "A strip of spikes lies on the floor before the sink. If the ball touches it, the run stops. Land the ball beyond it.",
+    "hint": "Striped zones end the attempt on touch, so the ball must pass over them.",
+    "difficulty": "Engineer",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 80,
+        "y": 106,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "hole",
+        "x": 640,
+        "y": 540
+      }
+    ],
+    "budget": 1,
+    "inventory": {
+      "ramp": 1
+    },
+    "terrainVersion": 1,
+    "tunnels": [
+      {
+        "id": "pipe",
+        "path": [
+          {
+            "x": 40,
+            "y": 90
+          },
+          {
+            "x": 380,
+            "y": 180
+          },
+          {
+            "x": 380,
+            "y": 300
+          }
+        ],
+        "inner": {
+          "w": 60,
+          "h": 64
+        },
+        "wall": 14
+      }
+    ],
+    "terrain": [
+      {
+        "id": "floor",
+        "shape": "box",
+        "material": "stone",
+        "x": 301,
+        "y": 550,
+        "size": {
+          "w": 602,
+          "h": 20
+        }
+      },
+      {
+        "id": "backstop",
+        "shape": "box",
+        "material": "wood",
+        "x": 689,
+        "y": 500,
+        "size": {
+          "w": 22,
+          "h": 160
+        }
+      }
+    ],
+    "zones": [
+      {
+        "id": "spikes",
+        "kind": "hazard",
+        "x": 500,
+        "y": 532,
+        "size": {
+          "w": 120,
+          "h": 16
+        }
+      }
+    ]
+  },
+  {
+    "title": "Gates in order",
+    "description": "Gate 1 hangs in the air and gate 2 sits over the sink. The ball must pass them in order.",
+    "hint": "A gate counts only when the ball centre passes through it.",
+    "difficulty": "Engineer",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 80,
+        "y": 106,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "hole",
+        "x": 640,
+        "y": 540
+      }
+    ],
+    "budget": 1,
+    "inventory": {
+      "ramp": 1
+    },
+    "terrainVersion": 1,
+    "tunnels": [
+      {
+        "id": "pipe",
+        "path": [
+          {
+            "x": 40,
+            "y": 90
+          },
+          {
+            "x": 380,
+            "y": 180
+          },
+          {
+            "x": 380,
+            "y": 300
+          }
+        ],
+        "inner": {
+          "w": 60,
+          "h": 64
+        },
+        "wall": 14
+      }
+    ],
+    "terrain": [
+      {
+        "id": "floor",
+        "shape": "box",
+        "material": "stone",
+        "x": 301,
+        "y": 550,
+        "size": {
+          "w": 602,
+          "h": 20
+        }
+      },
+      {
+        "id": "backstop",
+        "shape": "box",
+        "material": "wood",
+        "x": 689,
+        "y": 500,
+        "size": {
+          "w": 22,
+          "h": 160
+        }
+      }
+    ],
+    "zones": [
+      {
+        "id": "gate-1",
+        "kind": "gate",
+        "order": 1,
+        "x": 530,
+        "y": 410,
+        "size": {
+          "w": 60,
+          "h": 60
+        }
+      },
+      {
+        "id": "gate-2",
+        "kind": "gate",
+        "order": 2,
+        "x": 640,
+        "y": 500,
+        "size": {
+          "w": 60,
+          "h": 50
+        }
+      }
+    ]
   }
 ]

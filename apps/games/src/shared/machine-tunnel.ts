@@ -1,5 +1,7 @@
 import type { Socket, TerrainPiece, TunnelNiche, TunnelPreset, Zone } from './machine-terrain-types.ts';
-import { segmentBox, segmentPoint, subtractSpans, tunnelSegments, type Segment } from './machine-tunnel-segments.ts';
+import { segmentBox, segmentPoint, tunnelSegments } from './machine-tunnel-segments.ts';
+import { subtractSpans, wallSpans } from './machine-tunnel-joints.ts';
+import type { Segment } from './machine-tunnel-segments.ts';
 
 export const NICHE_WIDTH = 56;
 export type CompiledTunnel = { terrain: TerrainPiece[]; sockets: Socket[]; zones: Zone[] };
@@ -55,13 +57,14 @@ function nichePieces(tunnel: TunnelPreset, segment: Segment, niche: TunnelNiche,
 export function compileTunnel(tunnel: TunnelPreset, spatial = false): CompiledTunnel {
   const out: CompiledTunnel = { terrain: [], sockets: [], zones: [] };
   const { wall, inner } = tunnel;
-  const joint = inner.h / 2 + wall;
   const depth = spatial ? { d: inner.w + 2 * wall } : {};
-  for (const segment of tunnelSegments(tunnel)) {
-    const span = [segment.first ? 0 : -joint, segment.length + (segment.last ? 0 : joint)] as const;
+  const segments = tunnelSegments(tunnel);
+  for (const segment of segments) {
+    const spans = wallSpans(segments, segment, inner.h / 2, wall);
+    const span = spans.span;
     const z = segment.z ? { z: segment.z } : {};
     for (const side of ['left', 'right'] as const) {
-      const pieces = subtractSpans(span, nicheGaps(tunnel, segment, side));
+      const pieces = subtractSpans(spans[side], nicheGaps(tunnel, segment, side));
       pieces.forEach((piece, k) => {
         const id = `${tunnel.id}-${side}-${segment.index}-${k}`;
         const box = segmentBox(segment, id, piece, sideSign(side) * (inner.h / 2 + wall / 2), wall, {
@@ -77,11 +80,10 @@ export function compileTunnel(tunnel: TunnelPreset, spatial = false): CompiledTu
         const box = segmentBox(segment, id, span, 0, inner.h + 2 * wall, { material: tunnel.material ?? 'stone' });
         out.terrain.push({ ...box, z: segment.z + face * (inner.w / 2 + wall / 2), size: { ...box.size, d: wall } });
       }
-    const reach = [segment.first ? 0 : -inner.h / 2, segment.length + (segment.last ? 0 : inner.h / 2)] as const;
-    const inside = segmentBox(segment, `${tunnel.id}-inside-${segment.index}`, reach, 0, inner.h, z);
+    const open = [segment.first ? 0 : -inner.h / 2, segment.length + (segment.last ? 0 : inner.h / 2)] as const;
+    const inside = segmentBox(segment, `${tunnel.id}-inside-${segment.index}`, open, 0, inner.h, z);
     out.zones.push({ id: inside.id, kind: 'noBuild', x: inside.x, y: inside.y, a: inside.a, ...z, size: inside.size });
   }
-  const segments = tunnelSegments(tunnel);
   (tunnel.niches ?? []).forEach((niche, index) => {
     if (niche.side !== 'left' && niche.side !== 'right') return;
     const segment = segments.find((s) => niche.at < s.start + s.length) ?? segments.at(-1)!;
