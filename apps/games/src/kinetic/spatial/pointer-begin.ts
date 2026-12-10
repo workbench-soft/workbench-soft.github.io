@@ -1,0 +1,59 @@
+import { inspector } from '../inspector.ts';
+import { selectGroupMember } from '../saved-group-selection.ts';
+import { canEditScene } from '../scene-edit-guard.ts';
+import { selectOnly } from '../selection-state.ts';
+import type { EditorState } from '../state.ts';
+import { placeSpatial } from './commit.ts';
+import { centerOf, onPlane } from './drag.ts';
+import { HANDLE_RADIUS, toScreen } from './overlay-2d.ts';
+import { caster, pickPart, rayAt, updateGhost } from './pick.ts';
+import type { SpatialRuntime } from './runtime.ts';
+import { spatialSession, type Drag } from './session.ts';
+
+/** What a press starts: a height drag on the knob, a turn on a ring, a placement, a move or a view drag. */
+export function beginPress(s: EditorState, runtime: SpatialRuntime, e: PointerEvent): Drag | null {
+  const session = spatialSession(s);
+  const camera = runtime.aimed(s);
+  const pointer = e.pointerId;
+  const view = (mode: 'orbit' | 'pan'): Drag => ({ mode, pointer, x: e.clientX, y: e.clientY });
+  if (e.button === 1) return view('orbit');
+  if (e.button === 2) return view('pan');
+  const editable = canEditScene(s) && !s.running;
+  const selected = s.design.parts.find((part) => part.id === s.selected);
+  const r = s.board.getBoundingClientRect();
+  const knob = runtime.knob;
+  if (
+    editable &&
+    selected &&
+    knob &&
+    Math.hypot(e.clientX - r.left - knob.x, e.clientY - r.top - knob.y) <= HANDLE_RADIUS + 4
+  )
+    return { mode: 'height', pointer, base: { ...selected }, y: e.clientY, moved: false };
+  if (editable && selected && !s.placement) {
+    const axis = runtime.parts(s.scene!.scene).stage.ringAt(caster(s, camera, e));
+    if (axis) {
+      const c = toScreen(camera, centerOf(selected), s.width, s.height);
+      const angle = (Math.atan2(e.clientY - r.top - c.y, e.clientX - r.left - c.x) * 180) / Math.PI;
+      return { mode: 'turn', pointer, base: { ...selected }, axis, angle, moved: false };
+    }
+  }
+  const ray = rayAt(s, camera, e);
+  if (s.placement && editable) {
+    updateGhost(s, ray);
+    if (session.ghost) placeSpatial(s, session.ghost.center, session.ghost.q);
+    return null;
+  }
+  const id = pickPart(s, ray);
+  if (!id) {
+    selectOnly(s, '');
+    inspector(s);
+    return view(session.view === 'perspective' && !e.altKey ? 'orbit' : 'pan');
+  }
+  selectGroupMember(s, id);
+  inspector(s);
+  const base = s.design.parts.find((part) => part.id === id);
+  const point = base && editable ? onPlane(session.view, base, ray) : null;
+  if (!base || !point) return null;
+  const [x, y, z] = centerOf(base);
+  return { mode: 'move', pointer, base: { ...base }, grab: [point[0] - x, point[1] - y, point[2] - z], moved: false };
+}

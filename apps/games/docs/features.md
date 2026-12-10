@@ -11,6 +11,15 @@
 Guide: [Kinetic campaign](kinetic-campaign.md).
 Spec: [product flow](../../../specs/kinetic-studio/product-flow.md).
 
+## Kinetic stretch and mirror parts
+
+Walls, ramps, beams, tracks and conveyors take any length from 40 to 600 px.
+Drag the end handles or type a length in the inspector; Mirrored flips a ramp
+or reverses a conveyor. Physics, 2D and 3D follow the new length.
+
+Guide: [Kinetic genre parts](kinetic-genre-parts.md).
+Spec: [Genre parity](../../../specs/kinetic-studio/16-genre-parity.md).
+
 ## Kinetic saved part groups
 
 Kinetic’s 3D compass toggles orbit and shows the current orientation. Drag to rotate, twist two fingers to roll, or choose a rotation direction in the View menu.

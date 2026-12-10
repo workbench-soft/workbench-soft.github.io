@@ -44,9 +44,19 @@ async function runScenario(browser, url, mode, { shade, before, after, ev }) {
     assert.equal(await contrast.inputValue(), '50');
     assert.equal(await lock.isChecked(), true);
     assert.equal(await exposure.inputValue(), String(ev));
-    await dialog.getByText('Adjusted highlight headroom', { exact: true }).waitFor();
-    assert.equal(await dialog.getByText('Adjusted exposure', { exact: true }).count(), ev ? 1 : 0);
+    const result = dialog.getByRole('status').filter({
+      has: page.locator('summary').filter({ hasText: 'Last Auto changes' }),
+    });
+    const reasons = (await result.locator('p.guide').innerText()).split(' · ');
+    assert.ok(reasons.includes('Adjusted highlight headroom'), 'Auto must explain the headroom limit');
+    assert.equal(reasons.includes('Adjusted exposure'), ev > 0, 'Exposure reason matches the displayed gain');
     await waitHighlight(page, after);
+    if (ev === 0) {
+      const shadow = await page
+        .locator(preview)
+        .evaluate((canvas) => [...canvas.getContext('2d').getImageData(64, 0, 1, 1).data]);
+      assert.deepEqual(shadow, [35, 35, 35, 255], 'ready preview includes the new shadow recovery');
+    }
     const corrected = await read(preview);
     assert.equal(await read('#image'), original, 'preview leaves the source untouched');
     const probe =

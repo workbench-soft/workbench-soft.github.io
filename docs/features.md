@@ -11,6 +11,14 @@ the rules on the server and explains disabled controls.
 Guide: [Shared rooms](../apps/games/docs/kinetic-collaboration.md).
 Spec: [Collaboration core](../specs/kinetic-studio/collaboration-core.md).
 
+## Kinetic stretch and mirror parts
+
+Walls, ramps, beams, tracks and conveyors take any length from 40 to 600 px
+through end handles or the inspector, and can be mirrored.
+
+Guide: [Kinetic genre parts](../apps/games/docs/kinetic-genre-parts.md).
+Spec: [Genre parity](../specs/kinetic-studio/16-genre-parity.md).
+
 ## Kinetic workbench camera
 
 Fit All frames the mechanism and mission targets, including on compact screens
@@ -256,4 +264,10 @@ cargo, clockwork runs down, mice follow toy cheese, and spring jumpers
 launch when they have support.
 The mission selector includes a workshop exercise for each new part.
 
-Spec: [Kinetic mechanisms](../specs/kinetic-studio/02-mechanisms.md).
+Some missions change the world itself. Gravity runs from 0 to 2 g and air
+density from 0 to 2 times the usual, so a blower can lift a ball in light
+gravity and a balloon carries more in dense air. The mission panel names
+the conditions, and replays and the server use the same values.
+
+Spec: [Kinetic mechanisms](../specs/kinetic-studio/02-mechanisms.md),
+[genre parity G12](../specs/kinetic-studio/16-genre-parity.md).

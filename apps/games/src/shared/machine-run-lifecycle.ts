@@ -4,6 +4,7 @@ import { reached } from './machine-objectives.ts';
 import { contacted } from './machine-contacts.ts';
 import { getLevel } from './machine-levels.ts';
 import { bindLevelTerrain } from './machine-terrain-physics.ts';
+import { bindWorldConditions } from './machine-world-conditions.ts';
 import {
   blueprintHash,
   MAX_RUN_TICKS,
@@ -22,6 +23,7 @@ export function createRun(design: Blueprint): Body[] {
 
 export function advanceRun(live: Body[], design: Blueprint, level: number): boolean {
   bindLevelTerrain(live, getLevel(level));
+  bindWorldConditions(live, getLevel(level));
   step(live, design.links);
   return reached(level, live, (id, kind) => contacted(live, id, kind));
 }

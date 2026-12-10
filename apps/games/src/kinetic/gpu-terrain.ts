@@ -10,7 +10,7 @@ const COLORS: Record<TerrainMaterial, number> = { stone: 0x6b7380, wood: 0x8a623
 const DEPTH = 48;
 type Built = { level: Level; group: Group; doors: { mesh: Mesh; piece: TerrainPiece }[] };
 const built = new WeakMap<Scene, Built>();
-export type TerrainView = { terrain?: { level: number; signals: ReadonlySet<string> } };
+export type TerrainView = { level?: number; signals?: ReadonlySet<string> };
 
 // One extruded mesh per wall piece, in three's y-up space.
 function pieceMesh(piece: TerrainPiece, materials: Map<TerrainMaterial, MeshStandardMaterial>) {
@@ -42,8 +42,10 @@ function dispose(entry: Built) {
 }
 
 // Rebuilds the walls when the level changes and slides doors by the signals.
-export function syncTerrainMeshes(scene: Scene, view: TerrainView['terrain']) {
-  const level = view ? getLevel(view.level) : undefined;
+// The board view is the editor state, which also carries the level and signals.
+export function syncTerrainMeshes(scene: Scene, board: object) {
+  const view = board as TerrainView;
+  const level = view.level === undefined ? undefined : getLevel(view.level);
   let entry = built.get(scene);
   if (entry && entry.level !== level) {
     dispose(entry);
@@ -64,7 +66,7 @@ export function syncTerrainMeshes(scene: Scene, view: TerrainView['terrain']) {
     built.set(scene, (entry = { level, group, doors }));
   }
   for (const { mesh, piece } of entry.doors) {
-    const { dx, dy } = doorShift(piece, view!.signals.has(piece.door!.signalFrom) ? 1 : 0);
+    const { dx, dy } = doorShift(piece, view.signals?.has(piece.door!.signalFrom) ? 1 : 0);
     mesh.position.set(piece.x + dx, -(piece.y + dy), piece.z ?? 0);
   }
 }
