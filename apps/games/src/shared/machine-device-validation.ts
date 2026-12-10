@@ -12,7 +12,6 @@ export function deviceProfileError(spec: PartSpec): string | undefined {
     if (!spec.transmission) return 'runner belt axle';
     return runnerProfileError(spec.runner);
   }
-  return fireSpecError(spec);
   if (spec.appliance) return applianceProfileError(spec.appliance);
-  return undefined;
+  return fireSpecError(spec);
 }

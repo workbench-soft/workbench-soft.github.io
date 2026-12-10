@@ -2,9 +2,7 @@ import type { PartRenderContext } from './render-context.ts';
 import type { Part } from '../shared/machine.ts';
 import { shapedSpec } from '../shared/machine-part-shape.ts';
 import { partOutline, partSurfaceMarks } from './part-outline.ts';
-import { paintToy } from './toy-detail.ts';
-import { paintRunner } from './runner-detail.ts';
-import { paintAppliance } from './appliance-detail.ts';
+import { paintDevice } from './device-detail.ts';
 import { projection, unproject } from './camera.ts';
 import { mechanismDetail } from './mechanism-detail.ts';
 import { sphereGlint, surfaceFill } from './surface-paint.ts';
@@ -39,9 +37,7 @@ export function shape(s: PartRenderContext, p: Part, alpha = 1) {
   s.g.fill();
   s.g.stroke();
   partSurfaceMarks(s.g, d);
-  if (d.toy) paintToy(s.g, d.toy);
-  if (d.runner) paintRunner(s.g, d.runner, d.w, p.a);
-  if (d.appliance) paintAppliance(s.g, d.appliance, d.w, d.h, d.appliance.mode === 'socket' ? !!p.switchOn : s.signals.has(p.id));
+  paintDevice(s.g, d, p, s.signals);
   const glint = sphereGlint(p);
   if (glint) {
     s.g.fillStyle = glint.color;

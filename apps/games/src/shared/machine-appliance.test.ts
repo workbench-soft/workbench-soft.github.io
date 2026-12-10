@@ -43,11 +43,13 @@ describe('G08 household electrics', () => {
     const parts = [on(at('socket', 'wallSocket', 100)), at('toaster', 'toaster', 300), at('cork', 'cork', 300, 262)];
     const items = bodies({ parts, links: [wire('socket', 'toaster')] });
     let peak = 300;
+    let waiting = 0;
     for (let tick = 0; tick < 150; tick++) {
       step(items, [wire('socket', 'toaster')]);
       peak = Math.min(peak, find(items, 'cork').y);
-      if (tick === 50) expect(find(items, 'cork').y).toBeGreaterThan(250);
+      if (tick === 50) waiting = find(items, 'cork').y;
     }
+    expect(waiting).toBeGreaterThan(250);
     expect(peak).toBeLessThan(150);
   });
 

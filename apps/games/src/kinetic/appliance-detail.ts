@@ -11,15 +11,16 @@ function outlet(g: CanvasRenderingContext2D, x: number, y: number, r: number) {
   g.fillRect(x + r * 0.2, y - r * 0.12, r * 0.25, r * 0.25);
 }
 
-// Marks over the plain body of each G08 appliance. `on` is the live power state;
-// a socket shows its rocker instead.
+// Marks over the plain body of each G08 appliance. Appliances show their live
+// power; a socket shows its rocker.
 export function paintAppliance(
   g: CanvasRenderingContext2D,
   profile: ApplianceProfile,
-  w: number,
-  h: number,
-  on: boolean,
+  { w, h }: { w: number; h: number },
+  part: { id: string; switchOn?: boolean },
+  signals: ReadonlySet<string>,
 ) {
+  const on = profile.mode === 'socket' ? !!part.switchOn : signals.has(part.id);
   g.save();
   g.strokeStyle = INK;
   g.fillStyle = INK;
