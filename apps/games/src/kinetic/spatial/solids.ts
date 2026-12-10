@@ -1,4 +1,5 @@
-import { PARTS, WORLD, type Part } from '../../shared/machine.ts';
+import { WORLD, type Part } from '../../shared/machine.ts';
+import { shapedSpec } from '../../shared/machine-part-shape.ts';
 import { getLevel } from '../../shared/machine-levels.ts';
 import { quatFromAngle, SPATIAL_DEPTH } from '../../shared/machine-space.ts';
 import { resolveTerrain } from '../../shared/machine-terrain-resolve.ts';
@@ -15,7 +16,7 @@ const WALL_DEPTH = 24;
 
 /** A part as an oriented box, sized like its drawn model until S3D03 gives each kind its own shape. */
 export function partSolid(part: Part): Solid {
-  const spec = PARTS[part.kind];
+  const spec = shapedSpec(part);
   return {
     id: part.id,
     center: [part.x, part.y, part.z ?? 0],

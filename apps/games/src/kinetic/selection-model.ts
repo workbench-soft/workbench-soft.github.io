@@ -7,6 +7,7 @@ import { mechanismContract } from '../shared/machine-catalog-contract.ts';
 import { fieldDescription } from './field-description.ts';
 import { locked } from '../shared/machine-levels.ts';
 import { pneumaticDescription } from './pneumatic-inspector.ts';
+import { shapedSpec } from '../shared/machine-part-shape.ts';
 
 export type SelectionOption = { id: string; label: string };
 export type SelectionDetails = {
@@ -78,7 +79,7 @@ function movement(part: Part, links: readonly Link[]): string {
 
 export function selectionDetails(part: Part | undefined, links: readonly Link[] = []): SelectionDetails | null {
   if (!part) return null;
-  const p = PARTS[part.kind];
+  const p = shapedSpec(part);
   const contract = mechanismContract(part.kind);
   return {
     name: contract.displayName,

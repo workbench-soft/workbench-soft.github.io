@@ -11,6 +11,7 @@ import { INSERT_FRAGMENT } from './machine-fragment-command.ts';
 import { applyGroupAction, isGroupActionType } from './machine-group-actions.ts';
 import { ARRANGE_PARTS, type ArrangeOperation } from './machine-arrange-command.ts';
 import { applyArrangement } from './machine-arrange-apply.ts';
+import { applyTerrainRules } from './machine-terrain-edit.ts';
 
 export type Command = {
   t: string;
@@ -42,6 +43,10 @@ export function applyEdit(
   msg: Command,
   makeId: () => string = () => crypto.randomUUID(),
 ): boolean {
+  return applyTerrainRules(design, level, msg, () => applyRawEdit(design, level, msg, makeId));
+}
+
+function applyRawEdit(design: Blueprint, level: number, msg: Command, makeId: () => string): boolean {
   if (isPartGroupEditType(msg.t)) return applyPartGroupEdit(design, msg);
   if (msg.t === ARRANGE_PARTS) return applyArrangement(design, level, msg);
   if (isGroupActionType(msg.t)) return applyGroupAction(design, level, msg, makeId);

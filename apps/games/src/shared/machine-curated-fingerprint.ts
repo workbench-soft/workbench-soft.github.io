@@ -13,7 +13,10 @@ const sorted = (values: unknown[]) => values.map(canonical).toSorted();
 const settings = (part: Part) => ({
   kind: part.kind,
   ...Object.fromEntries(
-    instanceParameters(part.kind).map((parameter) => [parameter.key, instanceParameterValue(part, parameter)]),
+    instanceParameters(part.kind)
+      // G13 length and mirror change the form, not the concept.
+      .filter((parameter) => parameter.key !== 'size' && parameter.key !== 'flip')
+      .map((parameter) => [parameter.key, instanceParameterValue(part, parameter)]),
   ),
 });
 
