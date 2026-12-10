@@ -7,8 +7,14 @@ import { runBlocked } from './run-control-state.ts';
 export type HistoryAction = 'undo' | 'redo';
 type State = Pick<EditorState, 'connected' | 'member' | 'phase' | 'revision' | 'localSend'>;
 
+function localBlockedReason(s: State, status: SaveStatus | undefined, undoId?: string) {
+  if (!s.connected || !undoId)
+    return 'Local projects use saved revisions. Open Local projects to restore an earlier revision.';
+  if (runBlocked(s) || s.phase !== 'edit') return 'Reset the simulation before using undo.';
+  return status === 'local-saved' ? '' : 'Wait for the local project to finish saving before using undo.';
+}
+
 function blockedReason(s: State, status: SaveStatus | undefined, view?: HistoryView) {
-  if (s.localSend) return 'Local projects use saved revisions. Open Local projects to restore an earlier revision.';
   if (!s.connected) return 'Reconnect to use your saved edit history.';
   if (!s.member) return 'Room membership is required to use edit history.';
   if (s.member.role === 'viewer') return 'View-only members cannot undo or redo edits.';
@@ -39,7 +45,19 @@ function actionModel(action: HistoryAction, blocked: string, head?: HistoryHead)
   return { enabled: !blocked && !!head?.canApply, id: head?.id, label, reason };
 }
 
-export function historyModel(s: State, status?: SaveStatus, view?: HistoryView) {
+export function historyModel(s: State, status?: SaveStatus, view?: HistoryView, deletionUndoId?: string) {
+  if (s.localSend) {
+    const blocked = localBlockedReason(s, status, deletionUndoId);
+    const undo = deletionUndoId ? { id: deletionUndoId, label: 'Delete', canApply: true } : undefined;
+    return {
+      undo: actionModel('undo', blocked, undo),
+      redo: actionModel('redo', 'Use saved revisions in Local projects.'),
+      pending: status === 'local-saving',
+      status: blocked || 'Undo the latest deletion in this local project.',
+      undoCount: Number(!!undo),
+      redoCount: 0,
+    };
+  }
   const ownView = view?.actorId === s.member?.participantId ? view : undefined;
   const blocked = blockedReason(s, status, ownView);
   const undo = actionModel('undo', blocked, ownView?.undo);

@@ -1,21 +1,62 @@
 import { savedGroupsCopy } from '../../kinetic/saved-groups-copy.ts';
+import { selectionSummary } from './edit-tools-copy.ts';
 
-type Props = { remove: boolean; editable: boolean; onAction: () => void; onLeave: () => void };
+type Props = {
+  count: number;
+  deleteReason: string;
+  groupAction?: 'create' | 'remove';
+  groupingEnabled: boolean;
+  onDelete: () => void;
+  onGroup: () => void;
+};
 
-export function GroupContextMenu({ remove, editable, onAction, onLeave }: Props) {
+export function GroupContextMenu({ count, deleteReason, groupAction, groupingEnabled, onDelete, onGroup }: Props) {
   const copy = savedGroupsCopy();
   return (
-    <div id="group-context-menu" popover="auto" role="menu" lang={copy.lang} aria-label={copy.label}>
+    <div
+      id="group-context-menu"
+      popover="auto"
+      role="menu"
+      tabIndex={-1}
+      lang={copy.lang}
+      aria-label={selectionSummary(count, undefined, copy.lang)}
+      onFocusOut={(event) => {
+        const menu = event.currentTarget;
+        if (event.relatedTarget instanceof Node && menu.contains(event.relatedTarget)) return;
+        if (menu.matches(':popover-open')) menu.hidePopover();
+      }}
+      onKeyDown={(event) => {
+        if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) return;
+        event.preventDefault();
+        const items = [...event.currentTarget.querySelectorAll('button')];
+        const current = items.indexOf(document.activeElement as HTMLButtonElement);
+        const next = (current + (event.key === 'ArrowUp' ? -1 : 1) + items.length) % items.length;
+        items[event.key === 'Home' ? 0 : event.key === 'End' ? items.length - 1 : next]?.focus();
+      }}
+    >
       <button
         type="button"
         role="menuitem"
-        aria-disabled={!editable || undefined}
-        title={editable ? undefined : copy.unavailable}
-        onClick={onAction}
-        onBlur={onLeave}
+        tabIndex={-1}
+        class="danger"
+        aria-disabled={!!deleteReason || undefined}
+        title={deleteReason || undefined}
+        onClick={onDelete}
       >
-        {remove ? copy.remove : copy.create}
+        {copy.delete}
       </button>
+      {groupAction && (
+        <button
+          type="button"
+          role="menuitem"
+          tabIndex={-1}
+          aria-disabled={!groupingEnabled || undefined}
+          title={groupingEnabled ? undefined : copy.unavailable}
+          onClick={onGroup}
+        >
+          {copy[groupAction]}
+        </button>
+      )}
     </div>
   );
 }

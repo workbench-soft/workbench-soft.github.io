@@ -23,7 +23,7 @@ export function selectionActionContext(s: EditorState, camera = false) {
     socketIdentity(s.socket),
     s.level,
     s.phase,
-    s.revision?.rev,
+    s.localSend ? localController(s)?.draft.revision : s.revision?.rev,
     selectionVersion(s),
     selectionIds(s),
   ]);

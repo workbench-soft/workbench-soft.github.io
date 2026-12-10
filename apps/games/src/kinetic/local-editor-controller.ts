@@ -1,12 +1,12 @@
 import type { Command } from '../shared/machine-commands.ts';
 import type { BlueprintBackup } from '../shared/machine-blueprint-backup.ts';
 import { editDraft, type LocalDraft } from './local-draft-record.ts';
-import type { LocalDraftStorage } from './local-draft-storage.ts';
 import type { SaveStatus } from './save-status.ts';
-import { preserveLocalConflict } from './local-edit-recovery.ts';
+import { saveLocalEdit, type LocalWrite, type OpenLocalEditorStorage } from './local-editor-write.ts';
+import { refreshLocalEditor } from './local-editor-refresh.ts';
 import { reportSettlement, type EditSettlement } from './outbox-settlement.ts';
 
-type Hooks = {
+export type LocalEditorHooks = {
   apply: (draft: LocalDraft) => Promise<void> | void;
   committed?: (draft: LocalDraft, command: Command) => void;
   status: (status: SaveStatus) => void;
@@ -18,10 +18,11 @@ type Hooks = {
 export class LocalDraftController {
   busy = false;
   recovery?: BlueprintBackup;
+  private deleteRevision?: number;
   constructor(
     public draft: LocalDraft,
-    private readonly open: () => Promise<Pick<LocalDraftStorage, 'edit' | 'read' | 'create' | 'close'>>,
-    private readonly hooks: Hooks,
+    private readonly open: OpenLocalEditorStorage,
+    private readonly hooks: LocalEditorHooks,
   ) {}
   get blocked() {
     return this.busy || !!this.recovery;
@@ -34,33 +35,46 @@ export class LocalDraftController {
     const command = structuredClone(value) as Command;
     const attempted = editDraft(this.draft, command, Date.now());
     if (!attempted) return false;
+    return this.begin({ command, attempted });
+  }
+  get deletionUndoId() {
+    if (!this.blocked && this.deleteRevision === this.draft.revision) return this.draft.id + '/' + this.draft.revision;
+  }
+  undoDeletion(id: string) {
+    return id === this.deletionUndoId && this.begin({ snapshot: this.draft.revision - 1 });
+  }
+  private begin(write: LocalWrite) {
     this.busy = true;
     this.hooks.status('local-saving');
     this.hooks.changed();
-    void this.commit(command, attempted);
+    void this.commit(write);
     return true;
   }
-  private async commit(command: Command, attempted: LocalDraft) {
+  private async commit(write: LocalWrite) {
     let status: SaveStatus = 'local-error';
+    let saved = false;
     try {
-      const db = await this.open();
-      try {
-        const outcome = await db.edit(this.draft.id, this.draft.revision, command);
-        if (outcome.kind === 'missing') throw new Error('Local project was removed.');
-        this.draft = outcome.draft;
-        if (outcome.kind === 'saved') status = 'local-saved';
-        else if (outcome.kind === 'conflict') status = await preserveLocalConflict(db, attempted.backup);
-      } finally {
-        db.close();
-      }
+      const result = await saveLocalEdit(this.open, this.draft, write);
+      ({ draft: this.draft, status, saved } = result);
+      if ('snapshot' in write && !saved)
+        this.hooks.notice('The deletion could not be undone. Review the saved project.');
     } catch {
-      this.hooks.notice('Local saving did not complete. Your attempted edit is available in Local projects.');
+      this.hooks.notice(
+        'command' in write
+          ? 'Local saving did not complete. Your attempted edit is available in Local projects.'
+          : 'The deletion could not be undone. Reopen the local project before trying again.',
+      );
     }
-    this.recovery = status === 'local-saved' || status === 'local-conflict-saved' ? undefined : attempted.backup;
+    if (status !== 'local-saved' && status !== 'local-conflict-saved' && 'attempted' in write)
+      this.recovery = write.attempted.backup;
+    if (saved && 'command' in write && (write.command.t === 'delete-parts' || write.command.t === 'delete'))
+      this.deleteRevision = this.draft.revision;
     try {
       await this.hooks.apply(this.draft);
-      if (status === 'local-saved') this.hooks.committed?.(this.draft, command);
-      reportSettlement(this.hooks.settled, command, status === 'local-saved');
+      if ('command' in write) {
+        if (saved) this.hooks.committed?.(this.draft, write.command);
+        reportSettlement(this.hooks.settled, write.command, saved);
+      } else if (saved) this.hooks.notice('Deletion undone.');
     } catch {
       this.hooks.notice('The saved design could not be displayed. Reopen the local project to recover it.');
     } finally {
@@ -70,25 +84,7 @@ export class LocalDraftController {
     }
   }
   async refresh() {
-    if (this.blocked) return;
-    const db = await this.open();
-    try {
-      const current = await db.read(this.draft.id);
-      if (!current) throw new Error('Local project was removed.');
-      if (this.blocked || current.revision <= this.draft.revision) return;
-      this.busy = true;
-      this.draft = current;
-      this.hooks.changed();
-      try {
-        await this.hooks.apply(current);
-        this.hooks.status('local-saved');
-      } finally {
-        this.busy = false;
-        this.hooks.changed();
-      }
-    } finally {
-      db.close();
-    }
+    await refreshLocalEditor(this, this.open, this.hooks);
   }
   discardRecovery() {
     if (this.busy) return;

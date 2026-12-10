@@ -38,3 +38,7 @@
   color: #b8c9d9;
   cursor: default;
 }
+#group-context-menu:popover-open {
+  display: grid;
+  gap: 4px;
+}

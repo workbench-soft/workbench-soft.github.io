@@ -19,7 +19,9 @@ and SET/RESET inputs. They receive fresh part and connection IDs. A connection
 from the selection to an unselected part is left attached to the original parts;
 the copied mechanism does not acquire a connection to that external endpoint.
 
-Delete removes every selected part and every connection touching those parts,
+Right-click a part or saved group on the board and choose **Delete**. Right-clicking
+inside a multi-part selection applies the action to that selection. Deletion takes
+effect without a confirmation dialog. It removes every selected part and every connection touching those parts,
 including connections to unselected parts. Unselected parts remain in place.
 With canvas shortcuts enabled and the canvas focused, **Delete** and
 **Backspace** perform the same group action. To duplicate using only a keyboard,
@@ -59,10 +61,10 @@ revision. Copies become selected only after the local transaction and design
 application succeed. A failed or conflicting write does not select unsaved copies;
 the project's existing recovery flow retains the attempted edit.
 
-Use **Show saved revisions** and **Restore saved revision** in Local projects
-to recover an earlier local design. Author-specific Undo/Redo belongs to shared
-rooms. Local controls explain this distinction and do not invent a room history
-for an offline project. See [Local projects](kinetic-local-projects.md) for saved
+Use **Undo** or **Ctrl+Z** (**Command+Z** on macOS) in an open local project
+when deletion is its latest saved edit. Undo restores the parts, connections and
+saved groups together. Use **Show saved revisions** and **Restore saved revision**
+in Local projects to recover an earlier design or after reopening the project. See [Local projects](kinetic-local-projects.md) for saved
 revision limits, conflict recovery and offline preparation.
 
 ## Availability and complete failure
