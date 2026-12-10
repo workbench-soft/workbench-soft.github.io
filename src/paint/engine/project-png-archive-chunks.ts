@@ -1,8 +1,7 @@
 const pngDataPrefixLength = 'data:image/png;base64,'.length;
 const headerSize = 54;
 
-// Paint writes one sRGB tag, one opaque private source chunk and one IDAT.
-// Locate only that known carrier layout without interpreting the source bytes.
+// Exact Paint PNGs contain one sRGB tag, an optional private source chunk and one IDAT.
 export async function readArchiveIdat(png: string | Blob) {
   const header =
     typeof png === 'string'
@@ -12,9 +11,10 @@ export async function readArchiveIdat(png: string | Blob) {
   const view = new DataView(header.buffer);
   if (view.getUint32(33) !== 1 || view.getUint32(37) !== 0x73524742 || header[41] !== 1) return;
   if (view.getUint32(42) !== 0xd9c92c7f) return;
-  if (view.getUint32(50) !== 0x70774253) return;
+  const type = view.getUint32(50);
+  if (type !== 0x70774253 && type !== 0x49444154) return;
   const blob = typeof png === 'string' ? await (await fetch(png)).blob() : png;
-  const idatStart = 58 + view.getUint32(46);
+  const idatStart = type === 0x70774253 ? 58 + view.getUint32(46) : 46;
   if (idatStart + 24 > blob.size) return;
   const idat = new DataView(await blob.slice(idatStart, idatStart + 8).arrayBuffer());
   const idatBytes = idat.getUint32(0);
