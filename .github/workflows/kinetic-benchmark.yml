@@ -1,0 +1,74 @@
+name: Kinetic benchmark
+
+# W01/E03: compares this main commit with its parent on the same runner, so
+# runner speed cancels out. Frame bytes are also checked against the stored
+# baseline. Reports stay as artifacts for 90 days.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'apps/games/src/shared/**'
+      - 'apps/games/worker/**'
+      - 'apps/games/benchmarks/**'
+      - 'apps/games/package.json'
+      - '.github/workflows/kinetic-benchmark.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
+        with:
+          working_directory: apps/games
+      - name: Measure the parent commit
+        id: base
+        env:
+          KINETIC_BENCH: '1'
+          KINETIC_BENCH_REPORT: ${{ runner.temp }}/base.json
+        run: |
+          git worktree add "$RUNNER_TEMP/base" HEAD^
+          cd "$RUNNER_TEMP/base/apps/games"
+          if [ ! -f src/shared/machine-benchmark-gate.test.ts ]; then
+            echo "The parent has no benchmark gate; only the stored baseline applies."
+            exit 0
+          fi
+          mise trust -q
+          mise x -- pnpm install --frozen-lockfile
+          mise x -- pnpm exec vitest run src/shared/machine-benchmark-gate.test.ts || true
+          test -f "$KINETIC_BENCH_REPORT" && echo "report=$KINETIC_BENCH_REPORT" >> "$GITHUB_OUTPUT"
+      - name: Measure this commit and compare
+        working-directory: apps/games
+        env:
+          KINETIC_BENCH: '1'
+          KINETIC_BENCH_BASE: ${{ steps.base.outputs.report }}
+          KINETIC_BENCH_REPORT: ${{ runner.temp }}/head.json
+        run: |
+          mise x -- pnpm install --frozen-lockfile
+          mise x -- pnpm exec vitest run src/shared/machine-benchmark-gate.test.ts
+      - name: Summarize
+        if: always()
+        run: |
+          for f in "$RUNNER_TEMP/base.json" "$RUNNER_TEMP/head.json"; do
+            [ -f "$f" ] || continue
+            { echo "### $(basename "$f")"; echo '```json'; cat "$f"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          done
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: always()
+        with:
+          name: kinetic-benchmark-${{ github.sha }}
+          path: ${{ runner.temp }}/*.json
+          retention-days: 90
+          if-no-files-found: ignore
