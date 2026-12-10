@@ -1,6 +1,6 @@
 import type { Kind } from '../shared/machine.ts';
 
-const finishes = {
+export const SURFACE_FINISHES = {
   metal: { metalness: 0.68, roughness: 0.27 },
   wood: { metalness: 0.02, roughness: 0.82 },
   rubber: { metalness: 0, roughness: 0.72 },
@@ -9,6 +9,7 @@ const finishes = {
   standard: { metalness: 0.32, roughness: 0.42 },
 } as const;
 
+const finishes = SURFACE_FINISHES;
 type Finish = keyof typeof finishes;
 
 // Explicit visual classifications, independent of collision material and tint.

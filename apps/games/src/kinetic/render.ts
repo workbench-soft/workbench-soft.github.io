@@ -11,6 +11,7 @@ import { paintRotationHandle } from './rotation-handle.ts';
 import { paintInspection } from './inspection-overlay.ts';
 import { replayIsOpen } from './replay-presence.ts';
 import { paintOffscreen } from './offscreen-overlay.ts';
+import { notePulses, paintPulses } from './motion-pulse.ts';
 
 export function draw(s: EditorState, now: number) {
   s.frameRequest = null;
@@ -18,11 +19,8 @@ export function draw(s: EditorState, now: number) {
   const dt = Math.min(40, Math.max(0, now - s.previousFrame));
   s.previousFrame = now;
   const wasMoving = Math.hypot(s.velocity.x, s.velocity.y) > 0.02;
-  const coasting =
-    !s.pan &&
-    !s.turning &&
-    !s.touch.points.size &&
-    advanceCamera(s, dt, matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const coasting = !s.pan && !s.turning && !s.touch.points.size && advanceCamera(s, dt, reducedMotion);
   if (wasMoving) s.dirty = true;
   for (const [id, cursor] of s.cursors) {
     if (now - cursor.at > 3000) {
@@ -62,16 +60,21 @@ export function draw(s: EditorState, now: number) {
   }
   if (accelerated) {
     try {
-      s.scene?.render(s.current.values(), {
-        width: s.width,
-        height: s.height,
-        scale: s.scale,
-        ox: s.ox,
-        oy: s.oy,
-        yaw: s.yaw,
-        pitch: s.pitch,
-        roll: s.roll,
-      });
+      s.scene?.render(
+        s.current.values(),
+        {
+          width: s.width,
+          height: s.height,
+          scale: s.scale,
+          ox: s.ox,
+          oy: s.oy,
+          yaw: s.yaw,
+          pitch: s.pitch,
+          roll: s.roll,
+        },
+        s.running,
+        now,
+      );
     } catch {
       s.g.restore();
       disableScene(s);
@@ -81,9 +84,12 @@ export function draw(s: EditorState, now: number) {
 
   paintParts(s, accelerated);
   paintInspection(s);
+  notePulses(s, now, reducedMotion);
+  const pulsing = paintPulses(s.g, s, now);
   s.g.restore();
   paintMarquee(s);
   paintRotationHandle(s);
   paintOffscreen(s);
-  if (s.running || coasting) s.requestFrame?.();
+  if (pulsing) s.dirty = true;
+  if (s.running || coasting || pulsing) s.requestFrame?.();
 }

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Kinetic Studio gives every part a recognisable 3D model: toothed gears, grooved pulleys, tyred wheels, levers on stands, moving conveyor slats and a running hamster.
 - Kinetic multiplayer validation and socket diagnostics use stable codes rather than English-only messages. Preserve room transitions, abuse limits and the nine-language gate.
 
 - Kinetic Studio matches 2D material shading to 3D and shows wooden crate panel seams in the workshop and parts preview.

@@ -74,6 +74,20 @@ Spec: [P04](../../../specs/kinetic-studio/01-product.md).
 Guide: [sound](kinetic-audio.md).
 Spec: [Kinetic experience](../../../specs/kinetic-studio/04-experience.md).
 
+## Kinetic 3D models and motion
+
+- **Behavior:** every catalogue part has a 3D model chosen from its registry
+  fields: toothed gears, grooved pulleys, tyred wheels, levers on stands,
+  conveyors with moving slats and an upright running hamster.
+- **Where:** the 3D view of every Kinetic workshop, room and campaign level.
+- **Feedback:** placing or connecting a part shows one 180 ms ring. Circuit
+  labels such as AND and SR show in 3D as in 2D.
+- **Limits:** far zoom draws plain silhouettes; shadows only on High. Reduced
+  motion turns the ring off, and pause freezes belts and the hamster.
+
+Guide: [3D graphics quality](kinetic-render-quality.md), [art bible](kinetic-art-bible.md).
+Spec: [W08 visual quality](../../../specs/kinetic-studio/w08-visual-quality.md).
+
 ## Kinetic friction clutches
 
 - **Behavior:** light and heavy passive clutches limit torque on each belt.

@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { MeshStandardMaterial, Object3D, OrthographicCamera, Scene, Vector3, type BufferGeometry } from 'three';
+import { Object3D, OrthographicCamera, Scene, Vector3, type BufferGeometry } from 'three';
 import { PARTS, type Kind, type Part } from '../shared/machine.ts';
-import { createBatch } from './gpu-batch-factory.ts';
+import { createBatch, disposeBatch } from './gpu-batch-factory.ts';
+import { MaterialLibrary } from './gpu-materials.ts';
 import { hamsterGeometry } from './gpu-hamster.ts';
 import { configureCamera } from './gpu-camera.ts';
 import { fitCamera, sceneBounds, type Orbit } from './viewport-fit.ts';
@@ -29,7 +30,7 @@ function outsideMargin(geometry: BufferGeometry, transform: Object3D, part: Part
 
 describe('3D fit includes render depth and decorative geometry', () => {
   it('keeps all catalogue bodies and details inside the fit margin at the camera limits', () => {
-    const metal = new MeshStandardMaterial();
+    const metal = new MaterialLibrary();
     for (const kind of Object.keys(PARTS) as Kind[]) {
       const batch = createBatch(new Scene(), kind, metal);
       const meshes = [{ geometry: batch.mesh.geometry, z: PARTS[kind].sphere ? 0 : -batch.depth / 2 }];
@@ -50,25 +51,20 @@ describe('3D fit includes render depth and decorative geometry', () => {
           }
         }
       }
-      batch.mesh.geometry.dispose();
-      (batch.mesh.material as MeshStandardMaterial).dispose();
-      batch.mesh.dispose();
-      batch.detail?.geometry.dispose();
-      batch.detail?.dispose();
+      disposeBatch(batch);
     }
     metal.dispose();
   });
 
   it('also frames the independently upright hamster in front of the wheel', () => {
-    const { body, features } = hamsterGeometry();
+    const { body, features, frontFeet, backFeet } = hamsterGeometry();
     for (const a of [0, Math.PI / 4, Math.PI / 2]) {
       const part: Part = { id: 'selected', kind: 'hamster', x: 480, y: 310, a };
       const transform = new Object3D();
       transform.position.set(part.x, -part.y + Math.sin(a * 8) * 1.4, 2);
-      for (const geometry of [body, features])
+      for (const geometry of [body, features, frontFeet, backFeet])
         expect(outsideMargin(geometry, transform, part, { yaw: 1.15, pitch: 1.05 })).toEqual([]);
     }
-    body.dispose();
-    features.dispose();
+    for (const geometry of [body, features, frontFeet, backFeet]) geometry.dispose();
   });
 });

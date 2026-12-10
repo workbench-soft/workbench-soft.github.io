@@ -8,7 +8,8 @@ describe('Switched hamster rendering', () => {
     const scene = new Scene();
     const batches = new PartBatches(scene);
     batches.update([part('wheel', 'switchedHamster', 480, 300, 1)]);
-    expect(scene.children).toHaveLength(3);
+    // Cage plus the upright body, face and two running feet pairs.
+    expect(scene.children).toHaveLength(5);
     const [cage, hamster] = scene.children;
     if (!(cage instanceof InstancedMesh) || !(hamster instanceof InstancedMesh))
       throw Error('Expected instanced meshes');

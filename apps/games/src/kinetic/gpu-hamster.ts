@@ -28,9 +28,11 @@ export function hamsterGeometry() {
     ellipsoid(11, -10, 1, 11, 10, 9),
     ellipsoid(5, 0, 3, 4, 5, 3),
     ellipsoid(16, 0, 3, 4, 5, 3),
-    ellipsoid(-13, -24, 3, 6, 3, 5),
-    ellipsoid(9, -24, 3, 6, 3, 5),
+    ellipsoid(-22, -12, 1, 3, 2.5, 2.5),
   ]);
   const features = combine([ellipsoid(15, -7, 9, 2, 2, 2), ellipsoid(21, -12, 5, 2.5, 2, 2)]);
-  return { body, features };
+  // Feet are separate so each pair can swing in opposite phase while the animal runs.
+  const backFeet = ellipsoid(-13, -24, 3, 6, 3, 5);
+  const frontFeet = ellipsoid(9, -24, 3, 6, 3, 5);
+  return { body, features, frontFeet, backFeet };
 }

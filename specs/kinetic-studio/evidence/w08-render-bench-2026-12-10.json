@@ -1,0 +1,110 @@
+{
+  "parts": 200,
+  "viewport": "390x844 CSS px, DPR 3",
+  "cpuThrottle": 4,
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "budgets": {
+    "desktopP95Ms": 16.7,
+    "mobileP95Ms": 33.3
+  },
+  "change": [
+    {
+      "tier": "low",
+      "zoom": "fit",
+      "frames": 120,
+      "medianMs": 66.7,
+      "p95Ms": 161.8,
+      "maxMs": 197.5
+    },
+    {
+      "tier": "medium",
+      "zoom": "fit",
+      "frames": 120,
+      "medianMs": 57.5,
+      "p95Ms": 144.6,
+      "maxMs": 170.7
+    },
+    {
+      "tier": "high",
+      "zoom": "fit",
+      "frames": 120,
+      "medianMs": 136.4,
+      "p95Ms": 212.4,
+      "maxMs": 282.4
+    },
+    {
+      "tier": "low",
+      "zoom": "close",
+      "frames": 120,
+      "medianMs": 62.3,
+      "p95Ms": 112.1,
+      "maxMs": 138.9
+    },
+    {
+      "tier": "medium",
+      "zoom": "close",
+      "frames": 120,
+      "medianMs": 62.6,
+      "p95Ms": 112,
+      "maxMs": 140.4
+    },
+    {
+      "tier": "high",
+      "zoom": "close",
+      "frames": 120,
+      "medianMs": 176.4,
+      "p95Ms": 226.1,
+      "maxMs": 243.2
+    }
+  ],
+  "baseline": [
+    {
+      "tier": "low",
+      "zoom": "fit",
+      "frames": 120,
+      "medianMs": 74.2,
+      "p95Ms": 121.2,
+      "maxMs": 154.9
+    },
+    {
+      "tier": "medium",
+      "zoom": "fit",
+      "frames": 120,
+      "medianMs": 70.2,
+      "p95Ms": 127.9,
+      "maxMs": 158.8
+    },
+    {
+      "tier": "high",
+      "zoom": "fit",
+      "frames": 120,
+      "medianMs": 69.4,
+      "p95Ms": 174.8,
+      "maxMs": 208.4
+    },
+    {
+      "tier": "low",
+      "zoom": "close",
+      "frames": 120,
+      "medianMs": 33.9,
+      "p95Ms": 167.4,
+      "maxMs": 271.9
+    },
+    {
+      "tier": "medium",
+      "zoom": "close",
+      "frames": 120,
+      "medianMs": 53.7,
+      "p95Ms": 138.8,
+      "maxMs": 232.4
+    },
+    {
+      "tier": "high",
+      "zoom": "close",
+      "frames": 120,
+      "medianMs": 49.7,
+      "p95Ms": 126.8,
+      "maxMs": 223.6
+    }
+  ]
+}

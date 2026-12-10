@@ -13,6 +13,7 @@ import { paintPlacementPreview } from './placement-overlay.ts';
 import { paintPortPreview } from './port-authoring-overlay.ts';
 import { paintWorldLimit } from './offscreen-overlay.ts';
 import { paintLocked } from './locked-overlay.ts';
+import { paintAcceleratedLabel } from './accelerated-labels.ts';
 
 export { paintGoals } from './goal-overlay.ts';
 
@@ -32,6 +33,7 @@ export function paintParts(s: EditorState, accelerated: boolean) {
     )
       continue;
     if (accelerated) {
+      paintAcceleratedLabel(s.g, p);
       if (isSelected(s, p.id) || p.id === s.firstLink) {
         s.g.save();
         s.g.translate(p.x, p.y);

@@ -1,24 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { MeshStandardMaterial, Scene } from 'three';
+import { Scene } from 'three';
 import { PARTS, type Kind } from '../shared/machine.ts';
-import { createBatch } from './gpu-batch-factory.ts';
+import { createBatch, disposeBatch } from './gpu-batch-factory.ts';
+import { MaterialLibrary } from './gpu-materials.ts';
 import { createQualityGrid } from './gpu-grid.ts';
 import { PartBatches } from './gpu-batches.ts';
 import { part } from '../shared/machine-puzzle-builder.ts';
 
-function disposeBatch(batch: ReturnType<typeof createBatch>) {
-  batch.mesh.removeFromParent();
-  batch.detail?.removeFromParent();
-  batch.mesh.geometry.dispose();
-  (batch.mesh.material as MeshStandardMaterial).dispose();
-  batch.mesh.dispose();
-  batch.detail?.geometry.dispose();
-  batch.detail?.dispose();
-}
-
 describe('GPU quality geometry and lifecycle', () => {
   it('reduces sphere and round-body vertices without dropping part details', () => {
-    const metal = new MeshStandardMaterial();
+    const metal = new MaterialLibrary();
     const round = (Object.keys(PARTS) as Kind[]).find(
       (kind) => PARTS[kind].round && !PARTS[kind].sphere && kind !== 'hamster' && kind !== 'switchedHamster',
     )!;

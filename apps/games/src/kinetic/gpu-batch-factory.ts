@@ -1,48 +1,78 @@
 import {
   BoxGeometry,
-  CylinderGeometry,
   DynamicDrawUsage,
+  ExtrudeGeometry,
   InstancedMesh,
-  MeshStandardMaterial,
-  SphereGeometry,
+  Shape,
   type BufferGeometry,
+  type Material,
   type Scene,
 } from 'three';
 import { LIMIT, PARTS, type Kind } from '../shared/machine.ts';
-import { compoundGeometry } from './gpu-compound-geometry.ts';
-import { cageGeometry } from './gpu-hamster.ts';
 import { detailGeometry } from './gpu-part-detail.ts';
-import { surfaceFinish } from './gpu-surface-finish.ts';
-import { qualityProfile, type RenderTier } from './scene-quality.ts';
+import { familyOf, materialOf, type ModelFamily } from './gpu-model-family.ts';
+import { bodyDepth, bodyGeometry, BODY_DEPTH, hasFarLevel, type DetailLevel } from './gpu-model-geometry.ts';
+import { merge } from './gpu-model-shapes.ts';
+import { MaterialLibrary } from './gpu-materials.ts';
+import type { RenderTier } from './scene-quality.ts';
 
 export const CAPACITY = LIMIT + 16;
-export type Batch = { mesh: InstancedMesh; detail?: InstancedMesh; count: number; depth: number };
+export type Batch = {
+  mesh: InstancedMesh;
+  detail?: InstancedMesh;
+  /** A fixed fulcrum stand behind pivoting parts; it never rotates with the part. */
+  mount?: InstancedMesh;
+  levels: Record<DetailLevel, BufferGeometry>;
+  family: ModelFamily;
+  count: number;
+  depth: number;
+};
 
-function meshBatch(scene: Scene, geometry: BufferGeometry, material: MeshStandardMaterial) {
+function meshBatch(scene: Scene, geometry: BufferGeometry, material: Material, shadows = false) {
   const mesh = new InstancedMesh(geometry, material, CAPACITY);
   mesh.instanceMatrix.setUsage(DynamicDrawUsage);
   mesh.frustumCulled = false;
+  mesh.castShadow = shadows;
   mesh.count = 0;
   scene.add(mesh);
   return mesh;
 }
 
-export function createBatch(scene: Scene, kind: Kind, metal: MeshStandardMaterial, tier: RenderTier = 'high'): Batch {
-  const part = PARTS[kind];
-  const profile = qualityProfile(tier);
-  const depth = part.sphere ? part.w : 15;
-  let geometry: BufferGeometry;
-  if (kind === 'hamster' || kind === 'switchedHamster') geometry = cageGeometry();
-  else if (part.sphere) geometry = new SphereGeometry(part.w / 2, profile.sphereWidth, profile.sphereHeight);
-  else if (part.round)
-    geometry = new CylinderGeometry(part.w / 2, part.w / 2, depth, profile.radial).rotateX(Math.PI / 2);
-  else geometry = part.fixtures ? compoundGeometry(part.fixtures, depth) : new BoxGeometry(part.w, part.h, depth);
-  const material = new MeshStandardMaterial({
-    color: '#ffffff',
-    ...surfaceFinish(kind),
-  });
-  const mesh = meshBatch(scene, geometry, material);
-  const geometryDetail = detailGeometry(kind);
-  const detail = geometryDetail ? meshBatch(scene, geometryDetail, metal) : undefined;
-  return { mesh, detail, count: 0, depth };
+/** A triangular stand from the axle down to a small foot, set just behind the part body. */
+export function mountGeometry() {
+  const shape = new Shape();
+  shape.moveTo(-3, 0);
+  shape.lineTo(3, 0);
+  shape.lineTo(10, -20);
+  shape.lineTo(-10, -20);
+  shape.closePath();
+  const stand = new ExtrudeGeometry(shape, { depth: 4, bevelEnabled: false }).translate(0, 0, -2);
+  return merge([stand, new BoxGeometry(26, 4, 6).translate(0, -21, 0)]);
+}
+
+/** Creates the instanced meshes for one kind, with shared materials from the library. */
+export function createBatch(scene: Scene, kind: Kind, materials: MaterialLibrary, tier: RenderTier = 'high'): Batch {
+  const shadows = tier === 'high';
+  const family = familyOf(kind);
+  const near = bodyGeometry(kind, tier, 'near');
+  const levels = { near, far: hasFarLevel(kind) ? bodyGeometry(kind, tier, 'far') : near };
+  const mesh = meshBatch(scene, near, materials.get(materialOf(kind)), shadows);
+  const detailShape = detailGeometry(kind);
+  // Only bodies cast shadows: small mechanism details add a second pass for little depth cue.
+  const detail = detailShape ? meshBatch(scene, detailShape, materials.mechanism) : undefined;
+  const mount = family === 'lever' ? meshBatch(scene, mountGeometry(), materials.mechanism) : undefined;
+  const depth = PARTS[kind].sphere ? bodyDepth(kind) : BODY_DEPTH;
+  return { mesh, detail, mount, levels, family, count: 0, depth };
+}
+
+/** Detaches the batch's nodes and frees its geometry; shared materials stay with the library. */
+export function disposeBatch(batch: Batch) {
+  for (const mesh of [batch.mesh, batch.detail, batch.mount]) {
+    if (!mesh) continue;
+    mesh.removeFromParent();
+    if (mesh !== batch.mesh) mesh.geometry.dispose();
+    mesh.dispose();
+  }
+  batch.levels.near.dispose();
+  if (batch.levels.far !== batch.levels.near) batch.levels.far.dispose();
 }
