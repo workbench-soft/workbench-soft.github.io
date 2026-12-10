@@ -10,7 +10,7 @@ import { RunMetrics } from './machine-run-metrics.ts';
 import type { RunHooks } from './machine-run-hooks.ts';
 import { TIMEOUT_NOTICE } from './machine-run-notices.ts';
 import { simulationSteps } from './machine-simulation-steps.ts';
-import { stopFinishedRun } from './machine-run-stop.ts';
+import { stopAfterSteps, stopFinishedRun } from './machine-terrain-stop.ts';
 import { CheckpointCadence } from './machine-checkpoint-cadence.ts';
 import { RUN_CALLBACK_MS, RUN_FRAME_CALLBACKS } from './machine-run-cadence.ts';
 export class MachineSimulation {
@@ -80,7 +80,7 @@ export class MachineSimulation {
       hooks.victory();
       return;
     }
-    if (this.clock.expired && stopFinishedRun(this, hooks)) return;
+    if (stopAfterSteps(this, level, hooks)) return;
     if (++this.frameCallbacks % RUN_FRAME_CALLBACKS === 0) {
       const identity = runFrameIdentity(this.clock, this.controlRev);
       this.frames.send(this.live, this.outcome, identity, hooks.broadcast, hooks.frameBudget?.());
