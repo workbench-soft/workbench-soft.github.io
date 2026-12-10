@@ -8,13 +8,19 @@ import { step } from './machine-physics.ts';
 
 const kinds = Object.keys(PARTS) as Kind[];
 
+function finalY(parts: Part[]) {
+  const live = bodies({ parts, links: [] });
+  for (let tick = 0; tick < 90; tick++) step(live, []);
+  return live.find((p) => p.id === 'ball')!.y;
+}
+
 describe('G13 stretchable parts', () => {
   it('stretches plain walls, ramps, beams and conveyors but not mechanisms or payloads', () => {
     for (const kind of ['wall', 'ramp', 'beam', 'longBeam', 'trampoline', 'conveyor', 'reverseBelt'] as Kind[])
-      expect(stretchAxis(kind), kind).toBeDefined();
+      expect([kind, stretchAxis(kind)]).not.toEqual([kind, undefined]);
     expect(stretchAxis('wall')).toBe('h');
     for (const kind of ['ball', 'crate', 'wheel', 'paddle', 'peg', 'magnet'] as Kind[])
-      expect(stretchAxis(kind), kind).toBeUndefined();
+      expect([kind, stretchAxis(kind)]).toEqual([kind, undefined]);
     expect(kinds.filter((kind) => stretchAxis(kind)).length).toBeGreaterThan(10);
   });
 
@@ -59,11 +65,6 @@ describe('G13 stretchable parts', () => {
   it('catches a ball on a stretched platform that the short one misses', () => {
     const ball: Part = { id: 'ball', kind: 'ball', x: 300, y: 100, a: 0 };
     const beam: Part = { id: 'beam', kind: 'beam', x: 100, y: 300, a: 0 };
-    const finalY = (parts: Part[]) => {
-      const live = bodies({ parts, links: [] });
-      for (let tick = 0; tick < 90; tick++) step(live, []);
-      return live.find((p) => p.id === 'ball')!.y;
-    };
     expect(finalY([ball, beam])).toBeGreaterThan(400);
     expect(finalY([ball, { ...beam, size: 600 }])).toBeLessThan(300);
   });
