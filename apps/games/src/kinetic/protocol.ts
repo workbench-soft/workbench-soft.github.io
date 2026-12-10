@@ -7,6 +7,7 @@ import type { RunAck, RunReject, RunControlView } from '../shared/machine-run-co
 import type { MachineSoundFrame } from '../shared/machine-sound-types.ts';
 import type { InspectionFrame } from '../shared/machine-inspection-protocol.ts';
 import type { PolicyResult, RoomPolicy } from '../shared/machine-room-policy.ts';
+import type { RoundView } from '../shared/machine-room-round.ts';
 type Pose = [string, number, number, number];
 export type Incoming =
   | {
@@ -14,6 +15,7 @@ export type Incoming =
       rev?: number;
       recoveryNotice?: string;
       roomCompleted?: number;
+      round?: RoundView;
       editProtocol?: number;
       editCapabilities?: readonly string[];
       history?: HistoryView;
