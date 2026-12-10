@@ -1,0 +1,37 @@
+import type en from './en.ts';
+
+export default {
+  wallSocket: 'Enchufe de pared',
+  powerStrip: 'Regleta',
+  deskLamp: 'Lámpara de escritorio',
+  toaster: 'Tostadora',
+  vacuumCleaner: 'Aspiradora',
+  kitchenMixer: 'Batidora de cocina',
+  electricMotor: 'Motor eléctrico',
+  detail: {
+    wallSocket:
+      'Da corriente mientras su interruptor está encendido. Un objeto en movimiento que lo golpea cambia el interruptor.',
+    powerStrip: 'Pasa la corriente de cualquier cable de entrada a todos los aparatos conectados.',
+    deskLamp: 'Ilumina mientras tiene corriente. Los sensores de luz la ven.',
+    toaster: 'Tras 1 segundo con corriente, lanza hacia arriba lo que tiene encima.',
+    vacuumCleaner: 'Con corriente, atrae los objetos ligeros y sueltos hacia su boquilla.',
+    kitchenMixer: 'Con corriente, gira su eje rápido pero con poca fuerza. Únelo a una polea con una correa.',
+    electricMotor: 'Con corriente, gira su correa despacio y con mucha fuerza.',
+  },
+  toast: {
+    title: 'Salta la tostada',
+    description: 'Lleva el ladrillo a la repisa alta. La bola de acero golpeará el enchufe al caer.',
+    hint: 'Pon la tostadora bajo el ladrillo y conecta el enchufe a ella.',
+  },
+  sweep: {
+    title: 'Limpieza total',
+    description:
+      'Un solo enchufe debe alimentar la aspiradora y el ventilador de la batidora. Lleva la bola de corcho a la aspiradora.',
+    hint: 'Pon la regleta, conecta el enchufe a ella y luego ella a la aspiradora y la batidora.',
+  },
+  plant: {
+    title: 'Central de la ardilla',
+    description: 'Tina mueve el generador. Con su corriente, sopla la bola de corcho de la repisa a la esquina.',
+    hint: 'Pon el motor eléctrico, únelo al ventilador con una correa y a la regleta con un cable.',
+  },
+} satisfies typeof en;

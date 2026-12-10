@@ -280,12 +280,22 @@ W03 catapults and chains: `runnerWheel`, `bumpRunner`, `drumTreadmill`,
 rotation families `belt-runner`, `belt-generator` and `wind-rotor`.
 Authored missions −321 to −325 use them as starting or solution parts. Names, library text and lessons ship in 9 languages.
 
+## W18 G08 household electrics
+
+G08 adds 7 kinds in `APPLIANCE_PARTS`, listed in `DEVICE_PARTS` after the
+G07 runners and the G01 fire parts: `wallSocket`, `powerStrip`,
+`deskLamp`, `toaster`, `vacuumCleaner`, `kitchenMixer` and
+`electricMotor`. They sit in the families `mains-power` (electrical),
+`appliance` and `electric-drive` (combined devices). Authored missions
+−329 to −331 use them as starting or solution parts. Names, library text
+and lessons ship in 9 languages.
+
 ## W18 G04 pipes, containers and props
 
 G04 adds 20 kinds in `PIPE_PARTS` and `PROP_PARTS`, listed in
-`DEVICE_PARTS` after the G01 fire parts: 5 pipes, 4 containers, 6 balls,
+`DEVICE_PARTS` after the G08 appliances: 5 pipes, 4 containers, 6 balls,
 `scatterBumper`, 3 fragile targets and `trapdoor`. They sit in the
 families `pipe-guide`, `air-pipe`, `special-ball`, `scatter-rebound`,
 `cargo-container`, `hanging-container`, `pass-ring`, `fragile-target`
-and `release-latch`. Authored missions −329 to −332 use each of them as a
+and `release-latch`. Authored missions −332 to −335 use each of them as a
 starting or solution part.

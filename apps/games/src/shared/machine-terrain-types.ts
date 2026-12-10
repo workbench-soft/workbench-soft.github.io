@@ -12,7 +12,9 @@ export const TUNNEL_PATH_LIMIT = 16;
 
 export type Pose = { x: number; y: number; z?: number; a?: number; q?: Quat };
 export type Size = { w: number; h: number; d?: number };
-export type TerrainMaterial = 'stone' | 'wood' | 'metal' | 'rubber';
+// Brick breaks and wood burns under W18 blasts; dirt soaks up bounce and roll.
+export const TERRAIN_MATERIAL_NAMES = ['stone', 'brick', 'wood', 'dirt', 'metal', 'rubber'] as const;
+export type TerrainMaterial = (typeof TERRAIN_MATERIAL_NAMES)[number];
 export type TerrainShape = 'box' | 'ramp' | 'arc' | 'polygon';
 
 // box: w x h centred on the pose. ramp: right triangle, slope from the lower

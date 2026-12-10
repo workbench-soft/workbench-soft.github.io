@@ -1,4 +1,5 @@
 import type { EditorState } from './state.ts';
+import { chooseCompatRapier } from '../shared/spatial/rapier-compat.ts';
 import { updateFeedback } from './feedback-ui.ts';
 import { inspector } from './inspector.ts';
 import { cancelPointers } from './pointer-edit.ts';
@@ -12,6 +13,9 @@ import { disconnectReplay } from './replay-capture.ts';
 import { watchSocket } from './socket-liveness.ts';
 import { SPACE_PROTOCOL } from '../shared/machine-space.ts';
 import { spaceUpgradeClosed } from './space-upgrade.ts';
+
+// Browsers compute spatial runs with the base64 Rapier build, fetched as a lazy chunk on first use.
+chooseCompatRapier();
 
 export async function connect(s: EditorState) {
   if (s.connecting || s.membershipDenied || s.socket) return;
