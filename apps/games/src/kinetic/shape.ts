@@ -4,6 +4,7 @@ import { partOutline, partSurfaceMarks } from './part-outline.ts';
 import { paintToy } from './toy-detail.ts';
 import { projection, unproject } from './camera.ts';
 import { mechanismDetail } from './mechanism-detail.ts';
+import { sphereGlint, surfaceFill } from './surface-paint.ts';
 import { isSelected } from './selection-state.ts';
 
 export function shape(s: PartRenderContext, p: Part, alpha = 1) {
@@ -27,12 +28,7 @@ export function shape(s: PartRenderContext, p: Part, alpha = 1) {
       s.g.restore();
     }
   }
-  const material = s.g.createLinearGradient(-d.w / 2, -d.h / 2, d.w / 2, d.h / 2);
-  material.addColorStop(0, '#e7f0fc');
-  material.addColorStop(0.22, p.id.startsWith('challenge-receiver') ? '#a9f3ba' : d.color);
-  material.addColorStop(0.8, p.id.startsWith('challenge-receiver') ? '#68dca0' : d.color);
-  material.addColorStop(1, '#536273');
-  s.g.fillStyle = material;
+  s.g.fillStyle = surfaceFill(s.g, p);
   s.g.strokeStyle = '#0c1420';
   s.g.lineWidth = 2;
   partOutline(s.g, d);
@@ -40,15 +36,24 @@ export function shape(s: PartRenderContext, p: Part, alpha = 1) {
   s.g.stroke();
   partSurfaceMarks(s.g, d);
   if (d.toy) paintToy(s.g, d.toy);
-  if (d.sphere) {
-    s.g.fillStyle = '#fff9';
+  const glint = sphereGlint(p);
+  if (glint) {
+    s.g.fillStyle = glint.color;
     s.g.beginPath();
-    s.g.ellipse(-d.w * 0.15, -d.h * 0.17, 6, 3, -0.7, 0, Math.PI * 2);
+    s.g.ellipse(-d.w * 0.15, -d.h * 0.17, glint.rx, glint.ry, -0.7, 0, Math.PI * 2);
     s.g.fill();
   } else if (p.kind === 'crate') {
     s.g.strokeStyle = '#633e2e';
     s.g.lineWidth = 3;
     s.g.strokeRect(-18, -18, 36, 36);
+    s.g.lineWidth = 1;
+    s.g.beginPath();
+    for (const x of [-d.w / 5, d.w / 5]) {
+      s.g.moveTo(x, -18);
+      s.g.lineTo(x, 18);
+    }
+    s.g.stroke();
+    s.g.lineWidth = 3;
     s.g.beginPath();
     s.g.moveTo(-16, -16);
     s.g.lineTo(16, 16);

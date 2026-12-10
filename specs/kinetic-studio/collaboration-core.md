@@ -7,8 +7,8 @@
   Players see who edits what. The room keeps named snapshots and an author
   history, and every client recovers after a drop without losing edits.
 - **Who** owner, editors and viewers of a room (N01–N05, PRG02–PRG05).
-- **How** each mutation passes one gate: role, room policy, mode rules and
-  round. Modes N06–N08 plug their own rules into that gate.
+- **How** each mutation passes one gate: role and owner policy. The N06–N08
+  mode record (`kinetic-mode-v1`) checks mode, round and turn before it.
 - **Limits** policy, snapshots and presence stay inside the daily Durable
   Object write budget: presence never touches storage, a policy change is one
   row, a named snapshot is one row and at most 8 are kept.
@@ -53,7 +53,7 @@
   Legacy rooms have no key and read as free co-op with the default policy.
 - `worker/machine-room-gate.ts`: runs before every edit, run and transport
   command in `roomCommand`. A denial answers with the existing reject message
-  and reason `invalid`, plus `detail: 'forbidden' | 'round'`, so older
+  and reason `invalid`, plus `detail: 'forbidden'`, so older
   clients still settle the command.
 - Snapshot `state` carries `policy`. Clients keep it in a WeakMap and gate the
   transport, reset and mission controls.
@@ -78,3 +78,8 @@
   role changes; 4) multi-command outbox and stale frame filtering; 5) 2/4/12 acceptance and fault tests; 6) status ledger.
 - **Docs** `08-status.md`, `11-task-register.md`,
   `apps/games/docs/kinetic-collaboration.md`.
+- **Round owner** 2026-12-10: the N06–N08 session owns mode, round, phase and
+  turn in `src/shared/machine-mode-types.ts` (`kinetic-mode-v1`) and checks
+  them in its dispatcher before `roomCommand`. This gate dropped its round
+  check; `RoomPolicy.mode` and `roundId` keep their free defaults and no
+  authorization reads them.

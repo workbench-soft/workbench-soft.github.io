@@ -22,6 +22,7 @@ import type { RunReceipt } from './machine-run-control-record.ts';
 import { rollbackVictory } from './machine-victory-rollback.ts';
 import { pauseAndPersist } from './machine-checkpoint-recovery.ts';
 import { RoomPolicyStore } from './machine-room-policy-store.ts';
+import { RoomRounds } from './machine-room-rounds.ts';
 
 export class MachineRoomSession {
   private current = migrateRoomRecord(new Map());
@@ -30,6 +31,7 @@ export class MachineRoomSession {
   readonly history = new RoomEditHistory();
   readonly controls = new RoomRunControls();
   readonly policy = new RoomPolicyStore();
+  readonly rounds = new RoomRounds();
   private receipts: EditReceipt[] = [];
   constructor(readonly storage: RoomStorage) {}
   get record() {
@@ -84,13 +86,8 @@ export class MachineRoomSession {
   async victory(receipt?: RunReceipt, actor?: string) {
     if (this.current.won) return;
     try {
-      await this.commit(
-        { ...this.current, rev: this.current.rev + 1, won: true },
-        undefined,
-        undefined,
-        receipt,
-        actor,
-      );
+      const next = { ...this.current, rev: this.current.rev + 1, won: true };
+      await this.commit(next, undefined, undefined, receipt, actor);
     } catch (error) {
       if (!receipt && this.sim.won) rollbackVictory(this.sim, this.current);
       this.sim.won = false;

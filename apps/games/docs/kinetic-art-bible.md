@@ -18,19 +18,18 @@ Kinetic looks like a toy engineering workshop: chunky bevelled parts on a dark b
 
 ## Materials
 
-The renderer shares one finish per material class. `gpu-model-family.ts` picks the class from the part name, then falls back to plastic.
+The renderer shares one opaque finish per material class. `gpu-model-family.ts` takes the class from the 2D finish table in `gpu-surface-finish.ts` first, then from the part name, then falls back to plastic.
 
-| Class   | Look                   | Example parts                    |
-| ------- | ---------------------- | -------------------------------- |
-| wood    | matte, warm            | timber track, crate, domino      |
-| metal   | soft shine, darker     | steel rail, gears, magnets       |
-| brass   | warm shine             | brass ball, finish bell          |
-| rubber  | very matte             | rubber ball, bouncer, grip track |
-| glass   | glossy, see-through    | glass marble                     |
-| ice     | glossy, slightly clear | ice slide                        |
-| foam    | flat, soft             | foam block, felt pad, cushion    |
-| stone   | rough                  | brick                            |
-| plastic | satin                  | circuits, blowers, toys          |
+| Class   | Look               | Example parts                    |
+| ------- | ------------------ | -------------------------------- |
+| wood    | matte, warm        | timber track, crate, domino      |
+| metal   | soft shine, darker | steel rail, gears, magnets       |
+| brass   | warm shine         | brass ball, finish bell          |
+| rubber  | very matte         | rubber ball, bouncer, grip track |
+| glass   | glossy, smooth     | glass marble, ice slide          |
+| foam    | flat, soft         | foam block, felt pad, cushion    |
+| stone   | rough              | brick                            |
+| plastic | satin              | circuits, blowers, toys          |
 
 ## Lighting
 

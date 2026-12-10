@@ -52,11 +52,8 @@ function nearGeometry(kind: Kind, tier: RenderTier): BufferGeometry {
     case 'conveyor':
       return stadium(w, h, BODY_DEPTH, tier === 'low' ? 4 : 8);
     case 'crate':
-      return merge([
-        bevelledBlock(w, h, BODY_DEPTH, bevelSegments[tier]),
-        ...[-1, 1].map((side) => new BoxGeometry(w * 0.86, 4, 1.4).translate(0, (side * h) / 3, BODY_DEPTH / 2 + 0.7)),
-        new BoxGeometry(Math.hypot(w, h) * 0.8, 4, 1.4).rotateZ(Math.atan2(h, w)).translate(0, 0, BODY_DEPTH / 2 + 0.7),
-      ]);
+      // Planks and the X brace come from the crate detail mesh in gpu-crate-detail.ts.
+      return bevelledBlock(w, h, BODY_DEPTH, bevelSegments[tier]);
     case 'domino':
       return merge([
         bevelledBlock(w, h, BODY_DEPTH, bevelSegments[tier]),

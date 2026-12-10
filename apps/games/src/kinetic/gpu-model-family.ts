@@ -1,4 +1,5 @@
 import { PARTS, type Kind } from '../shared/machine.ts';
+import { surfaceClass } from './gpu-surface-finish.ts';
 import type { PartSpec } from '../shared/machine-materials.ts';
 
 /** The 3D model each part family gets; chosen from registry fields so new kinds need no code. */
@@ -76,8 +77,12 @@ const MATERIAL_WORDS: readonly [MaterialClass, RegExp][] = [
   ],
 ];
 
+/** The 2D finish table wins, so Canvas and 3D agree; part names refine and cover the rest. */
 export function materialOf(kind: Kind, spec: PartSpec = PARTS[kind]): MaterialClass {
   const name = spec.name.toLowerCase();
-  for (const [material, words] of MATERIAL_WORDS) if (words.test(name)) return material;
-  return 'plastic';
+  const named = MATERIAL_WORDS.find(([, words]) => words.test(name))?.[0] ?? 'plastic';
+  const explicit = surfaceClass(kind);
+  if (explicit === 'standard') return named;
+  if (explicit === 'soft') return 'foam';
+  return explicit;
 }

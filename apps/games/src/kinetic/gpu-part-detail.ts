@@ -1,3 +1,4 @@
+import { crateDetail } from './gpu-crate-detail.ts';
 import { toyGeometry } from './gpu-toy-detail.ts';
 import { pivotGeometry } from './gpu-pivot-detail.ts';
 import { BoxGeometry, CylinderGeometry, TorusGeometry, type BufferGeometry } from 'three';
@@ -13,6 +14,7 @@ import { PARTS, type Kind } from '../shared/machine.ts';
 
 export function detailGeometry(kind: Kind): BufferGeometry | undefined {
   const spec = PARTS[kind];
+  if (kind === 'crate') return crateDetail(spec.w, spec.h);
   if (spec.toy) return toyGeometry(spec.toy);
   if (spec.pneumatic) return pneumaticGeometry(spec.pneumatic);
   if (spec.buoyancy) return balloonGeometry(spec.w / 2);

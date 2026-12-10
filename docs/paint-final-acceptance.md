@@ -18,7 +18,9 @@ It uses disposable synthetic projects, not private images, sharing or AI request
 - Live runs require an actual successful deploy step. The current smoke checks the served React
   document's `paint-release` marker against the deployed source SHA and compares the loaded engine
   bytes with the generated engine checked out at that SHA. Both checks run before and after the
-  editing scenarios. The job summary links the deployment run and source SHA.
+  editing scenarios, on each scenario’s initial navigation, and on its recovery reloads. This
+  catches a release change during a scenario even if the final editor probe sees the original
+  release again. The job summary links the deployment run and source SHA.
 - With `service_sha`, each browser job checks the live Paint room-service health contract and
   exact SHA before and after the editor checks. A changed revision or unavailable endpoint fails
   the job. The result records `serviceRelease`; a null value means only the editor was checked.

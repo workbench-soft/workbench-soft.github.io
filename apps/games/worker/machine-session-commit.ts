@@ -28,6 +28,13 @@ export async function commitSession(
     actor ?? receipt?.actorId,
     command?.t === 'level',
   );
+  const round = await session.rounds.prepare({
+    prev: session.record,
+    next,
+    levelChange: command?.t === 'level',
+    runId: runReceipt?.runId ?? (next.won ? session.sim.clock.runId : undefined),
+    tick: session.sim.clock.tick,
+  });
   const history = await session.history.prepare(session.record, next, receipt, command);
   const controls = session.controls.next(
     next,
@@ -57,12 +64,14 @@ export async function commitSession(
       : undefined;
   await saveRoom(storage, next, receipts, progress.campaign, {
     ...progress.writes,
+    ...round.writes,
     [HISTORY_KEY]: history,
     [RUN_CONTROLS_KEY]: controls,
     ...(checkpoint ? { [CHECKPOINT_KEY]: checkpoint } : {}),
   });
   session.campaign.committed(progress);
   session.history.committed(history);
+  session.rounds.committed(round);
   session.controls.committed(controls);
   session.sim.controlRev = controls.controlRev;
   return receipts ?? entries;

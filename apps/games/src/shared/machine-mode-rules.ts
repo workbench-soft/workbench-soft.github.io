@@ -15,10 +15,9 @@ export type ModeContext = {
   actorId?: string;
   role: RoomRole;
   policy: RoomPolicy;
-  /** The round the client built the command for; absent from older clients. */
-  roundId?: string;
 };
-export type ModeDenial = 'forbidden' | 'round';
+/** Rounds, turns and phases belong to the mode record of N06-N08, checked before this gate. */
+export type ModeDenial = 'forbidden';
 export type ModeRules = { authorize(ctx: ModeContext, action: ModeAction): ModeDenial | undefined };
 
 const freeRules: ModeRules = { authorize: () => undefined };
@@ -50,7 +49,6 @@ export function policyAllows(role: RoomRole | undefined, policy: RoomPolicy, are
 
 export function authorizeAction(ctx: ModeContext, action: ModeAction): ModeDenial | undefined {
   if (ctx.role === 'viewer') return 'forbidden';
-  if (ctx.roundId !== undefined && ctx.roundId !== ctx.policy.roundId) return 'round';
   const area = policyArea(action);
   if (area && !policyAllows(ctx.role, ctx.policy, area)) return 'forbidden';
   // An unknown mode fails closed: a room stored by a newer build stays read-only.

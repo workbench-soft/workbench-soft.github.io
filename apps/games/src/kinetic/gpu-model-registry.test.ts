@@ -45,7 +45,8 @@ describe('Registry-driven 3D models', () => {
     expect(familyOf('andGate')).toBe('circuit');
     expect(familyOf('timber')).toBe('track');
     expect(materialOf('marble')).toBe('glass');
-    expect(materialOf('ice')).toBe('ice');
+    expect(materialOf('ice')).toBe('glass');
+    expect(materialOf('cork')).toBe('foam');
     expect(materialOf('steel')).toBe('metal');
     expect(materialOf('timber')).toBe('wood');
     expect(materialOf('rubber')).toBe('rubber');
