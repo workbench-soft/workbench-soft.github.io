@@ -13,11 +13,7 @@ function setup(navigations) {
   const page = {
     waitForResponse(predicate) {
       acceptsEngine = predicate;
-      return {
-        then(resolve) {
-          resolve({ ok: () => true, body: async () => served.bytes ?? engine });
-        },
-      };
+      return Promise.resolve({ ok: () => true, body: async () => served.bytes ?? engine });
     },
     goto() {
       assert.equal(this, page);
