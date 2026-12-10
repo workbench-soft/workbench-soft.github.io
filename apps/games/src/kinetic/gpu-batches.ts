@@ -3,6 +3,7 @@ import { PARTS, type Kind, type Part } from '../shared/machine.ts';
 import { Hamsters } from './gpu-hamster-batch.ts';
 import { CAPACITY, createBatch, disposeBatch, type Batch } from './gpu-batch-factory.ts';
 import { MaterialLibrary } from './gpu-materials.ts';
+import { shapedSpec } from '../shared/machine-part-shape.ts';
 import { alongPart, beltShift, detailLevel } from './gpu-motion.ts';
 import type { RenderTier } from './scene-quality.ts';
 
@@ -20,9 +21,10 @@ export class PartBatches {
     private readonly tier: RenderTier = 'high',
   ) {}
 
-  private place(mesh: InstancedMesh, index: number, x: number, y: number, z: number, angle: number) {
+  private place(mesh: InstancedMesh, index: number, x: number, y: number, z: number, angle: number, sx = 1, sy = 1) {
     this.transform.position.set(x, y, z);
     this.transform.rotation.set(0, 0, angle);
+    this.transform.scale.set(sx, sy, 1);
     this.transform.updateMatrix();
     mesh.setMatrixAt(index, this.transform.matrix);
   }
@@ -44,12 +46,16 @@ export class PartBatches {
       }
       const index = batch.count++;
       const spec = PARTS[part.kind];
-      this.place(batch.mesh, index, part.x, -part.y, spec.sphere ? 0 : -batch.depth / 2, -part.a);
+      // G13: a stretched part scales its instance along the authored axis.
+      const shaped = shapedSpec(part);
+      const sx = shaped.w / spec.w;
+      const sy = shaped.h / spec.h;
+      this.place(batch.mesh, index, part.x, -part.y, spec.sphere ? 0 : -batch.depth / 2, -part.a, sx, sy);
       this.tint.set(part.id.startsWith('challenge-receiver') ? '#8df0ae' : spec.color);
       batch.mesh.setColorAt(index, this.tint);
       if (batch.detail) {
-        const [x, y] = alongPart(part, batch.family === 'conveyor' ? beltShift(part.kind, frame.playedMs ?? 0) : 0);
-        this.place(batch.detail, index, x, y, 2, -part.a);
+        const [x, y] = alongPart(part, batch.family === 'conveyor' ? beltShift(part, frame.playedMs ?? 0) : 0);
+        this.place(batch.detail, index, x, y, 2, -part.a, sx, sy);
       }
       if (batch.mount) {
         const [x, y] = alongPart(part, spec.pivotOffset ?? 0);

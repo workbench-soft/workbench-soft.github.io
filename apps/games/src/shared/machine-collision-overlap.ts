@@ -1,4 +1,5 @@
-import { PARTS, type Part } from './machine.ts';
+import type { Part } from './machine.ts';
+import { shapedSpec } from './machine-part-shape.ts';
 import { collisionProxy } from './machine-body-contract.ts';
 
 // Ignore tiny contact slop, but report real initial penetration.
@@ -44,8 +45,8 @@ function circleBox(circle: Pose, r: number, box: Pose, w: number, h: number): bo
 }
 
 export function collisionOverlap(a: Part, b: Part): boolean {
-  const pa = collisionProxy(PARTS[a.kind]);
-  const pb = collisionProxy(PARTS[b.kind]);
+  const pa = collisionProxy(shapedSpec(a));
+  const pb = collisionProxy(shapedSpec(b));
   return overlaps(a, pa, b, pb);
 }
 

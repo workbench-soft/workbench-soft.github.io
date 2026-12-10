@@ -1,4 +1,5 @@
 import { PARTS, type Kind, type Part } from '../shared/machine.ts';
+import { shapedSpec } from '../shared/machine-part-shape.ts';
 import type { DetailLevel } from './gpu-model-geometry.ts';
 
 /** A part narrower than this many CSS pixels on screen draws its cheap far silhouette. */
@@ -12,8 +13,8 @@ export function detailLevel(kind: Kind, scale: number): DetailLevel {
 }
 
 /** Local x shift of the conveyor slats, centred so they never leave the belt's rounded ends. */
-export function beltShift(kind: Kind, playedMs: number) {
-  const { w, belt } = PARTS[kind];
+export function beltShift(part: Kind | Pick<Part, 'kind' | 'size' | 'flip'>, playedMs: number) {
+  const { w, belt } = shapedSpec(typeof part === 'string' ? { kind: part } : part);
   if (!belt) return 0;
   const spacing = w / 10;
   const travel = (playedMs / 1000) * BELT_PIXELS_PER_SECOND * belt;

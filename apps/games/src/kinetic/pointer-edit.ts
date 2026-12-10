@@ -13,12 +13,14 @@ import { beginGroupDrag, finishGroupDrag } from './group-drag.ts';
 import { beginMarquee, finishMarquee } from './selection-marquee.ts';
 import { beginRotationDrag } from './rotation-drag.ts';
 import { finishRotationDrag } from './rotation-finish.ts';
+import { beginStretchDrag, finishStretchDrag } from './part-stretch-drag.ts';
 import { selectOnly, selectionCount, toggleSelection } from './selection-state.ts';
 import { selectCanvasPart } from './saved-group-selection.ts';
 
 export function finish(s: EditorState, commit: boolean, reason = 'Move cancelled.') {
   const marquee = finishMarquee(s, commit);
-  if (!finishRotationDrag(s, commit, reason) && !finishGroupDrag(s, commit, reason)) finishPartDrag(s, commit, reason);
+  if (!finishStretchDrag(s, commit) && !finishRotationDrag(s, commit, reason) && !finishGroupDrag(s, commit, reason))
+    finishPartDrag(s, commit, reason);
   s.velocity = { x: 0, y: 0 };
   if (s.pan && commit && !matchMedia('(prefers-reduced-motion: reduce)').matches)
     s.velocity = releaseVelocity(s.samples, performance.now());
@@ -44,7 +46,7 @@ export function cancelPointers(s: EditorState, reason?: string) {
 export function editAtPointer(s: EditorState, e: PointerEvent) {
   if (!s.connected) return;
   const editable = canEditScene(s);
-  if (editable && beginRotationDrag(s, e)) return;
+  if (editable && (beginStretchDrag(s, e) || beginRotationDrag(s, e))) return;
   const point = world(s, e);
   if (editable && s.placement) place(s, point.x, point.y);
   else if (editable && s.tool === 'link') {

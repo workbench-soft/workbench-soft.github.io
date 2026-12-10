@@ -1,5 +1,6 @@
 import { useState } from 'preact/hooks';
 import type { InstanceParameter } from '../../shared/machine-instance-parameters.ts';
+import { settingLabel } from '../../kinetic/genre-shape-copy.ts';
 import { settingError, settingRange, settingValue, UNCHANGED_SETTING } from '../../kinetic/part-setting-value.ts';
 
 type Props = {
@@ -36,7 +37,7 @@ export function PartSettingsPanel({ parameter, fieldId = 'part-setting', initial
       }}
     >
       <div class="precise-field">
-        <label htmlFor={fieldId}>{live ? 'Live switch state' : parameter.label}</label>
+        <label htmlFor={fieldId}>{live ? 'Live switch state' : settingLabel(parameter)}</label>
         {parameter.kind === 'boolean' ? (
           <select
             id={fieldId}
