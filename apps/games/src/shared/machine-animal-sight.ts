@@ -1,7 +1,7 @@
 import type { Vec2Value, World } from 'planck';
 import { PPM, type Entry } from './machine-physics-bodies.ts';
 
-/** Whether a straight line from `from` to `to` crosses no fixed part. */
+/** Whether a straight line from `from` to `to` crosses no fixed solid part; an open curtain is a sensor. */
 export function inSight(world: World, from: Entry, to: Entry): boolean {
   const a = from.body.getPosition();
   const b = to.body.getPosition();
@@ -9,7 +9,7 @@ export function inSight(world: World, from: Entry, to: Entry): boolean {
   let blocked = false;
   world.rayCast(a, b, (fixture) => {
     const body = fixture.getBody();
-    if (body === from.body || body === to.body || !body.isStatic()) return -1;
+    if (body === from.body || body === to.body || !body.isStatic() || fixture.isSensor()) return -1;
     blocked = true;
     return 0;
   });

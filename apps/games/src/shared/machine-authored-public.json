@@ -18918,5 +18918,207 @@
       "shortBeam": 1
     },
     "budget": 1
+  },
+  {
+    "title": "Banana bike",
+    "description": "Blow the ball into the corner.",
+    "hint": "The monkey pedals only while it can see a banana.",
+    "parts": [
+      {
+        "id": "challenge-bike",
+        "kind": "monkeyBike",
+        "x": 240,
+        "y": 300,
+        "a": 0
+      },
+      {
+        "id": "challenge-fan",
+        "kind": "beltFan",
+        "x": 430,
+        "y": 303,
+        "a": 0
+      },
+      {
+        "id": "challenge-banana-shelf",
+        "kind": "shortBeam",
+        "x": 120,
+        "y": 365,
+        "a": 0
+      },
+      {
+        "id": "challenge-shelf",
+        "kind": "shortBeam",
+        "x": 520,
+        "y": 330,
+        "a": 0
+      },
+      {
+        "id": "challenge-cargo",
+        "kind": "cork",
+        "x": 520,
+        "y": 303,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor",
+        "kind": "longBeam",
+        "x": 640,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-wall",
+        "kind": "wall",
+        "x": 760,
+        "y": 380,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-cargo",
+        "kind": "deliver",
+        "x": 725,
+        "y": 393
+      }
+    ],
+    "inventory": {
+      "banana": 1
+    },
+    "budget": 1,
+    "transmissions": 1,
+    "wires": 0
+  },
+  {
+    "title": "Lizard toss",
+    "description": "Get the ball up onto the high shelf.",
+    "hint": "A lizard flicks whatever rolls up in front of it.",
+    "parts": [
+      {
+        "id": "challenge-floor",
+        "kind": "longBeam",
+        "x": 300,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 300,
+        "y": 397,
+        "a": 0
+      },
+      {
+        "id": "challenge-shelf",
+        "kind": "shortBeam",
+        "x": 450,
+        "y": 360,
+        "a": 0
+      },
+      {
+        "id": "challenge-stop",
+        "kind": "wall",
+        "x": 500,
+        "y": 320,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "deliver",
+        "x": 455,
+        "y": 330
+      }
+    ],
+    "inventory": {
+      "lizard": 1
+    },
+    "budget": 1
+  },
+  {
+    "title": "Curtain call",
+    "description": "Blow the ball into the corner.",
+    "hint": "A weight on the curtain rope tugs it open, and the monkey sees the banana.",
+    "parts": [
+      {
+        "id": "challenge-bike",
+        "kind": "monkeyBike",
+        "x": 240,
+        "y": 300,
+        "a": 0
+      },
+      {
+        "id": "challenge-fan",
+        "kind": "beltFan",
+        "x": 430,
+        "y": 303,
+        "a": 0
+      },
+      {
+        "id": "challenge-banana-shelf",
+        "kind": "shortBeam",
+        "x": 120,
+        "y": 365,
+        "a": 0
+      },
+      {
+        "id": "challenge-shelf",
+        "kind": "shortBeam",
+        "x": 520,
+        "y": 330,
+        "a": 0
+      },
+      {
+        "id": "challenge-cargo",
+        "kind": "cork",
+        "x": 520,
+        "y": 303,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor",
+        "kind": "longBeam",
+        "x": 640,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-wall",
+        "kind": "wall",
+        "x": 760,
+        "y": 380,
+        "a": 0
+      },
+      {
+        "id": "challenge-banana",
+        "kind": "banana",
+        "x": 120,
+        "y": 350,
+        "a": 0
+      },
+      {
+        "id": "challenge-curtain",
+        "kind": "curtain",
+        "x": 180,
+        "y": 320,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-cargo",
+        "kind": "deliver",
+        "x": 725,
+        "y": 393
+      }
+    ],
+    "inventory": {
+      "steel": 1
+    },
+    "budget": 1,
+    "transmissions": 1,
+    "wires": 0,
+    "ropes": 1
   }
 ]

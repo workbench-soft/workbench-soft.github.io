@@ -6,6 +6,10 @@ export default {
   pedestrian: '보행자',
   foodCan: '고양이 사료 캔',
   canOpener: '캔 따개',
+  banana: '바나나',
+  monkeyBike: '자전거 탄 원숭이',
+  curtain: '커튼',
+  lizard: '도마뱀',
   detail: {
     mouse:
       '보이는 가장 가까운 치즈로 달려가고, 보이는 고양이에게서는 도망칩니다. 고양이가 못 지나가는 틈도 지나갑니다.',
@@ -13,6 +17,25 @@ export default {
     pedestrian: '똑바로 걷다가 벽에서 돌아섭니다. 세게 떨어지면 한동안 어지러워 앉아 있습니다.',
     foodCan: '닫힌 고양이 사료입니다. 캔 따개가 열면 고양이가 먹으러 옵니다.',
     canOpener: '전기가 들어오는 동안 옆의 사료 캔을 엽니다.',
+    banana: '원숭이는 바나나가 보이는 동안 힘껏 페달을 밟습니다.',
+    monkeyBike: '바나나가 보이는 동안 페달을 밟아 벨트를 돌립니다. 바나나가 안 보이면 멈춥니다.',
+    curtain: '뒤에 있는 것을 가립니다. 줄을 세게 당기면 계속 열려 있습니다.',
+    lizard: '가만히 앉아 있다가 앞에 놓인 물체를 위와 앞으로 튕겨 내고 잠시 쉽니다.',
+  },
+  bananaBike: {
+    title: '바나나 자전거',
+    description: '공을 구석으로 불어 보내세요.',
+    hint: '원숭이는 바나나가 보일 때만 페달을 밟습니다.',
+  },
+  lizardToss: {
+    title: '도마뱀 던지기',
+    description: '공을 높은 선반 위로 올리세요.',
+    hint: '도마뱀은 앞에 있는 것을 튕겨 냅니다.',
+  },
+  curtainCall: {
+    title: '커튼을 열어라',
+    description: '공을 구석으로 불어 보내세요.',
+    hint: '커튼 줄에 매단 추가 확 당겨 커튼을 열면 원숭이가 바나나를 봅니다.',
   },
   cheeseRun: {
     title: '치즈 달리기',

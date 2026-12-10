@@ -4,7 +4,7 @@ import { step } from './machine-physics.ts';
 import { hasState, markState } from './machine-part-state.ts';
 import { physicalSpecError } from './machine-physical-parameters.ts';
 import { ANIMAL_PARTS } from './machine-animal-catalog.ts';
-import { animalProfileError } from './machine-animal-profile.ts';
+import { animalProfileError, type AnimalProfile } from './machine-animal-profile.ts';
 
 const at = (id: string, kind: Part['kind'], x: number, y: number, a = 0): Part => ({ id, kind, x, y, a });
 const floor = (count: number) =>
@@ -21,10 +21,11 @@ const x = (items: Part[], id: string) => items.find((part) => part.id === id)!.x
 
 describe('G06 animals', () => {
   it('keeps every animal part inside its physical and behaviour bounds', () => {
-    for (const spec of Object.values(ANIMAL_PARTS)) {
-      expect(physicalSpecError(spec)).toBeUndefined();
-      expect(animalProfileError(spec.animal)).toBeUndefined();
-    }
+    for (const spec of Object.values(ANIMAL_PARTS)) expect(physicalSpecError(spec)).toBeUndefined();
+    const profiles: AnimalProfile[] = Object.values(ANIMAL_PARTS).flatMap((spec) =>
+      'animal' in spec && spec.animal ? [spec.animal] : [],
+    );
+    expect(profiles.map(animalProfileError).filter(Boolean)).toEqual([]);
     const cat = { mode: 'cat', speed: 3, sight: 420, pounce: 90, scare: 4, fleeTicks: 0 } as const;
     expect(animalProfileError(cat)).toBe('cat flee ticks');
   });

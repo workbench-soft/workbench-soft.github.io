@@ -6,6 +6,10 @@ export default {
   pedestrian: 'Fotgjenger',
   foodCan: 'Kattematboks',
   canOpener: 'Bokseåpner',
+  banana: 'Banan',
+  monkeyBike: 'Ape på sykkel',
+  curtain: 'Gardin',
+  lizard: 'Øgle',
   detail: {
     mouse:
       'Løper til nærmeste ost den ser, og vekk fra enhver katt den ser. Den kommer gjennom åpninger der en katt ikke slipper gjennom.',
@@ -13,6 +17,25 @@ export default {
     pedestrian: 'Går rett fram og snur ved en vegg. Etter en hard landing blir han sittende omtåket en stund.',
     foodCan: 'Lukket kattemat. Når en bokseåpner åpner den, kommer en katt for å spise.',
     canOpener: 'Åpner matbokser ved siden av seg så lenge den har strøm.',
+    banana: 'En ape tråkker hardt så lenge den ser en.',
+    monkeyBike: 'Tråkker og dreier reima så lenge den ser en banan. Er bananen ute av syne, stopper den.',
+    curtain: 'Skjuler det som er bak. Et kraftig rykk i tauet drar den opp for godt.',
+    lizard: 'Sitter stille og slenger en løs gjenstand foran seg opp og fram, så hviler den litt.',
+  },
+  bananaBike: {
+    title: 'Bananasykkel',
+    description: 'Blås kula inn i hjørnet.',
+    hint: 'Apen tråkker bare så lenge den ser en banan.',
+  },
+  lizardToss: {
+    title: 'Øglekast',
+    description: 'Få kula opp på den høye hylla.',
+    hint: 'En øgle slenger det som ligger foran den.',
+  },
+  curtainCall: {
+    title: 'Teppet går opp',
+    description: 'Blås kula inn i hjørnet.',
+    hint: 'Et lodd i gardintauet rykker den opp, og apen ser bananen.',
   },
   cheeseRun: {
     title: 'Osteløpet',

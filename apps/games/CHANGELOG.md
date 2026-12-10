@@ -11,6 +11,7 @@
 - Kinetic spatial designs give each part a 3D shape as deep as its model. Levers, motors, slides, welds, ropes, springs, fans, magnets and mission walls work in depth; conveyors, sensors, signals and the other mechanisms follow.
 - Kinetic spatial rooms run on the server like planar ones: everyone sees depth and turns, and a room restored after a restart continues the same run.
 
+- Kinetic Studio adds a monkey on a bike that pedals its belt while it sees a banana, a curtain that a jerk on its rope pulls open, and a lizard that flicks objects in front of it up and forward.
 - Kinetic Studio adds animals: a mouse that runs to cheese it can see and slips through gaps a cat cannot, a cat that chases and catches the mouse cartoon style and runs from fast objects, a pedestrian who turns at walls, and a food can that a powered can opener opens for the cat.
 - Kinetic Studio adds air: bellows that puff when something lands on them and a hot-air balloon that rises over a candle. A whistling kettle now jets steam that pushes things, and any air flow that stays on a candle blows it out.
 - Kinetic Studio adds light: a laser, a flashlight with a one-time button, a sun window, mirrors, a prism, a light sensor, a solar panel and a magnifier that lights a fuse with focused sunlight.

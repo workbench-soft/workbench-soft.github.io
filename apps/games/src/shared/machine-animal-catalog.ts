@@ -38,4 +38,23 @@ export const ANIMAL_PARTS = {
     animal: { mode: 'opener', reach: 60 },
     detail: en.detail.canOpener,
   },
+  banana: { ...payload(en.banana, 34, 14, '#f2d24b', false, 0.5, 0.1), detail: en.detail.banana },
+  monkeyBike: {
+    ...structure(en.monkeyBike, 64, 64, '#b98552', 0.9, 0.12, true),
+    category: 'Power',
+    transmission: 'belt',
+    clutchTorque: 12,
+    runner: { mode: 'runner' },
+    drive: -3,
+    driveTorque: 30,
+    animal: { mode: 'monkey', sight: 420 },
+    detail: en.detail.monkeyBike,
+  },
+  curtain: {
+    ...structure(en.curtain, 16, 110, '#b0476a', 0.4, 0.05),
+    ropeSlack: 40,
+    animal: { mode: 'curtain', pull: 1.5 },
+    detail: en.detail.curtain,
+  },
+  lizard: creature('lizard', 44, 16, '#6fae5a', 0.7, { mode: 'lizard', reach: 50, toss: 8, cooldown: 60 }),
 } as const satisfies Record<string, PartSpec>;
