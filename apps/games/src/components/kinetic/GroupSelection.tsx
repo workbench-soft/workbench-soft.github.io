@@ -1,4 +1,5 @@
 import type { GroupSelectionModel } from '../../kinetic/group-selection-model.ts';
+import { editToolsCopy, selectionSummary } from './edit-tools-copy.ts';
 
 type Props = {
   model: GroupSelectionModel;
@@ -8,23 +9,23 @@ type Props = {
 };
 
 export function GroupSelection({ model, onToggle, onSelectAll, onClear }: Props) {
+  const copy = editToolsCopy();
   return (
     <div class="group-selection">
       <p id="selection-count" aria-live="polite">
-        {model.count} {model.count === 1 ? 'part' : 'parts'} selected
-        {model.primary ? (model.count > 1 ? ' · Primary: ' : ' · ') + model.primary : ''}
+        {selectionSummary(model.count, model.primary, copy.lang)}
       </p>
       <div class="two">
         <button id="select-all-parts" disabled={!model.canSelectAll} onClick={onSelectAll}>
-          Select all editable
+          {copy.selectAll}
         </button>
         <button id="clear-selection" disabled={!model.count} onClick={onClear}>
-          Clear selection
+          {copy.clearSelection}
         </button>
       </div>
       <details id="group-selection">
-        <summary>Select multiple parts</summary>
-        <fieldset aria-label="Parts in selection">
+        <summary>{copy.selectMultiple}</summary>
+        <fieldset aria-label={copy.partsInSelection}>
           {model.rows.map((row) => (
             <label key={row.id} class="group-selection-row">
               <input
@@ -34,17 +35,12 @@ export function GroupSelection({ model, onToggle, onSelectAll, onClear }: Props)
                 disabled={row.locked}
                 onChange={() => onToggle(row.id)}
               />
-              <span>{row.label + (row.primary && model.count > 1 ? ' · Primary' : '')}</span>
+              <span>{row.label + (row.primary && model.count > 1 ? ' · ' + copy.primary : '')}</span>
             </label>
           ))}
         </fieldset>
       </details>
-      {model.count > 1 && (
-        <p class="group-selection-help">
-          Move, copy, duplicate or delete the selected parts together. Select one part to rotate, change settings or
-          edit connections. Properties below describe the primary part.
-        </p>
-      )}
+      {model.count > 1 && <p class="group-selection-help">{copy.groupHelp}</p>}
     </div>
   );
 }

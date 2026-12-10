@@ -1,10 +1,12 @@
 import type { HistoryAction, HistoryModel } from '../../kinetic/history-model.ts';
+import { historyCopy } from './history-copy.ts';
 
 type Props = { model: HistoryModel; onAction: (action: HistoryAction) => void; detailed?: boolean };
 
 export function HistoryButtons({ model, onAction, detailed = false }: Props) {
+  const copy = historyCopy();
   return (
-    <fieldset class="history-buttons" aria-label="Edit history">
+    <fieldset class="history-buttons" aria-label={copy.label}>
       {(['undo', 'redo'] as const).map((action) => (
         <button
           key={action}
@@ -18,7 +20,7 @@ export function HistoryButtons({ model, onAction, detailed = false }: Props) {
           title={model[action].reason}
           onClick={() => onAction(action)}
         >
-          {action === 'undo' ? 'Undo' : 'Redo'}
+          {copy[action]}
         </button>
       ))}
     </fieldset>
