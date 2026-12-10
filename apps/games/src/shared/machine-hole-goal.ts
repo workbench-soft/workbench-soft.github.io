@@ -6,7 +6,7 @@ import { holeSize } from './machine-terrain-resolve.ts';
 type Settle = { tick: number; count: number };
 const settling = new WeakMap<Part[], Map<number, Settle>>();
 
-// The ball counts once its centre sits inside the cup and it moves slower
+// The ball counts once its centre sits inside the cup, in depth too when the cup has z, and it moves slower
 // than maxSpeed for settleTicks ticks in a row. Previews never settle.
 export function holeReached(goal: Goal, index: number, parts: Part[]): boolean {
   const trace = physicsTraces.get(parts as Body[]);
@@ -17,6 +17,7 @@ export function holeReached(goal: Goal, index: number, parts: Part[]): boolean {
     Math.abs(body.x! - goal.x) <= radius &&
     body.y! >= goal.y &&
     body.y! <= goal.y + depth &&
+    (goal.z === undefined || Math.abs((body.z ?? 0) - goal.z) <= radius) &&
     Math.hypot(body.vx, body.vy) <= maxSpeed;
   const states = settling.get(parts) ?? new Map<number, Settle>();
   settling.set(parts, states);
