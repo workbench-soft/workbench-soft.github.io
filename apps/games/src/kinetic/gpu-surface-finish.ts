@@ -45,6 +45,10 @@ const byKind: Partial<Record<Kind, Finish>> = {
   softStop: 'soft',
 };
 
+export function surfaceClass(kind: Kind): Finish {
+  return byKind[kind] ?? 'standard';
+}
+
 export function surfaceFinish(kind: Kind) {
-  return finishes[byKind[kind] ?? 'standard'];
+  return finishes[surfaceClass(kind)];
 }

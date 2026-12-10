@@ -14,6 +14,7 @@ function detail(kind: BasicKind) {
       return (
         <g fill="none" stroke="#633e2e" strokeWidth="3">
           <rect x="-18" y="-18" width="36" height="36" rx="2" />
+          <path d="M-9.6 -18V18M9.6 -18V18" strokeWidth="1" />
           <path d="M-17 -17L17 17M17 -17L-17 17" />
         </g>
       );
