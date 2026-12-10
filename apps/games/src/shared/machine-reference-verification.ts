@@ -6,6 +6,7 @@ import { applyEdit } from './machine-commands.ts';
 import { getLevel, levelBlueprint, locked } from './machine-levels.ts';
 import { mechanicalRunIssue } from './machine-run-validation.ts';
 import { advanceRun, createRun } from './machine-run-lifecycle.ts';
+import { prepareSpace } from './spatial/rapier-load.ts';
 import { completedGoals } from './machine-objectives.ts';
 import { physicsResourceUsage } from './machine-physics-resources.ts';
 import { physicsCombinedEpisodeTrace, physicsEpisodeTrace } from './machine-physics-events.ts';
@@ -40,6 +41,7 @@ export async function verifyReference(id: number, input: Authored, maxTicks = RE
   }
   const issue = mechanicalRunIssue(design, id);
   if (issue) throw Error(issue);
+  await prepareSpace(design);
   const live = createRun(design);
   const inputs = referenceInputPlayer(puzzle.solutionEvents, design.parts);
   let tick = 0;

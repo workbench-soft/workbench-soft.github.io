@@ -1,9 +1,10 @@
 import { WALLED_TEXT } from '../shared/walled/text.ts';
+import { SPATIAL_TEXT } from '../shared/spatial-missions/text.ts';
 import { defineCopy } from './i18n/define.ts';
 import type { Lang } from '../shared/langs.ts';
 
 const byTitle = (lang: Lang) => ({
-  missions: Object.fromEntries(WALLED_TEXT.map((text) => [text.en[0], text[lang]])),
+  missions: Object.fromEntries([...WALLED_TEXT, ...SPATIAL_TEXT].map((text) => [text.en[0], text[lang]])),
 });
 const walledCatalogue = defineCopy('walled-missions', byTitle('en'), {
   ru: byTitle('ru'),
@@ -16,7 +17,7 @@ const walledCatalogue = defineCopy('walled-missions', byTitle('en'), {
   nb: byTitle('nb'),
 });
 
-/** Title, description and first two hints of a chapter 11 mission in the screen language. */
+/** Title, description and first two hints of a chapter 11 or 12 mission in the screen language. */
 export function walledCopy(englishTitle: string, locale?: string) {
   const { missions } = walledCatalogue(locale);
   if (!Object.hasOwn(missions, englishTitle)) return undefined;

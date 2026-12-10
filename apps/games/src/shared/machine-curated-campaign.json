@@ -2789,5 +2789,137 @@
     "title": "Bring a backstop",
     "fingerprint": "e881689f694917e1df219a3cd62b93183e594d4fee56c065a25596a8746f6f81",
     "par": 2
+  },
+  {
+    "difficulty": "Foundation",
+    "concepts": ["yaw", "depth"],
+    "estimateMinutes": 3,
+    "twist": "The cup is in line with the drop only when the ramp turns in depth.",
+    "alternatives": ["a ramp turned 45° with a flatter roll"],
+    "forbidden": ["a part inside the cup"],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "chapter": 12,
+    "hints": [
+      "A ramp rolls the ball along its own length, so turning it aims the ball in depth too.",
+      "Turn one ramp so its low end points right and toward you."
+    ],
+    "id": -357,
+    "version": 1,
+    "title": "Diagonal ramp",
+    "fingerprint": "0a32e13cf1c7668d793da6418361ed3dd34197a10fefd679ebbff976188dc588",
+    "par": 1
+  },
+  {
+    "difficulty": "Apprentice",
+    "concepts": ["yaw", "top view"],
+    "estimateMinutes": 4,
+    "twist": "Both lanes look the same from the front; only the top view shows the cup.",
+    "alternatives": ["a ramp turned 45° caught a little lower"],
+    "forbidden": ["a ramp turned toward the near lane"],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "chapter": 12,
+    "hints": [
+      "From the front both lanes look the same. The top view shows which side holds the cup.",
+      "Catch the ball after the fixed ramp and turn it away from you, past the end of the wall."
+    ],
+    "id": -359,
+    "version": 1,
+    "title": "Fork in the depth",
+    "fingerprint": "b2b0070d29bb8907e8702a50d90bd837f68395d2f94f2431e0deccbefbef9d49",
+    "par": 1
+  },
+  {
+    "difficulty": "Apprentice",
+    "concepts": ["depth", "top view"],
+    "estimateMinutes": 4,
+    "twist": "From the front the cup seems right under the drop; it is far behind it.",
+    "alternatives": ["one ramp and a longer roll on the floor"],
+    "forbidden": ["a part inside the cup"],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "chapter": 12,
+    "hints": [
+      "Depth is hard to judge from the front. The top view shows the whole way back.",
+      "Chain two ramps that both run away from you."
+    ],
+    "id": -362,
+    "version": 1,
+    "title": "Deep cup",
+    "fingerprint": "edb552639c946f5abb420cd452e72a4331ab5e14353fb7f686ae30c9dd213f0f",
+    "par": 2
+  },
+  {
+    "difficulty": "Apprentice",
+    "concepts": ["yaw", "stacked ramps"],
+    "estimateMinutes": 5,
+    "twist": "The ball changes heading twice on the way down, like a spiral stair.",
+    "alternatives": ["a steeper second ramp placed lower"],
+    "forbidden": ["moving the fixed ramp"],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "chapter": 12,
+    "hints": [
+      "Each ramp sends the ball where its low end points. Stack them so each one catches the last.",
+      "Under the fixed ramp, turn the next ramp toward you, then send a third one back to the left."
+    ],
+    "id": -358,
+    "version": 1,
+    "title": "Spiral descent",
+    "fingerprint": "3bd7e32df4962090bfcfd8258207c70573611b8f142d56ecd8fc15c15ad2b69f",
+    "par": 2
+  },
+  {
+    "difficulty": "Apprentice",
+    "concepts": ["depth", "side view"],
+    "estimateMinutes": 5,
+    "twist": "The first ramp points into the screen and looks short from the front.",
+    "alternatives": ["a longer drop onto a steeper second ramp"],
+    "forbidden": ["a part inside the cup"],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "chapter": 12,
+    "hints": [
+      "A ramp that runs into the depth looks short from the front. Check it from above or from the side.",
+      "Turn the first ramp to run away from you, then catch the ball with a second ramp that runs right."
+    ],
+    "id": -360,
+    "version": 1,
+    "title": "L-shaped turn",
+    "fingerprint": "03a32fa16f17d963c61a3811364980e25d9fc9829c2a02cb8670c757924365fe",
+    "par": 2
+  },
+  {
+    "difficulty": "Engineer",
+    "concepts": ["launch", "depth gap"],
+    "estimateMinutes": 6,
+    "twist": "A shallow ramp drops the ball into the gap; only a steep one clears it.",
+    "alternatives": ["a steeper ramp placed higher"],
+    "forbidden": ["a part bridging the gap"],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "chapter": 12,
+    "hints": [
+      "A steeper ramp throws the ball further. It has to clear the gap before it lands.",
+      "Turn a steep ramp toward you so the ball leaves it above the gap."
+    ],
+    "id": -361,
+    "version": 1,
+    "title": "Jump across the depth",
+    "fingerprint": "81a17c714362df222ff2cc91f02249e99c284246aa72d6b4e7c25a4452c513e9",
+    "par": 1
   }
 ]

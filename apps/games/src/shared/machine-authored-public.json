@@ -17358,5 +17358,715 @@
     },
     "budget": 1,
     "ropes": 1
+  },
+  {
+    "title": "Diagonal ramp",
+    "description": "The ball drops at the back left. The cup sits nearer to you and further right. Send the ball across the depth.",
+    "hint": "A ramp rolls the ball along its own length, so turning it aims the ball in depth too.",
+    "difficulty": "Foundation",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 250,
+        "y": 300,
+        "z": -150,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "hole",
+        "x": 503,
+        "y": 620,
+        "z": -4
+      }
+    ],
+    "budget": 1,
+    "inventory": {
+      "ramp": 1
+    },
+    "terrainVersion": 1,
+    "space": "spatial",
+    "terrain": [
+      {
+        "id": "floor-left",
+        "shape": "box",
+        "material": "stone",
+        "x": 232.5,
+        "y": 630,
+        "z": 0,
+        "size": {
+          "w": 465,
+          "h": 20,
+          "d": 800
+        }
+      },
+      {
+        "id": "floor-right",
+        "shape": "box",
+        "material": "stone",
+        "x": 750.5,
+        "y": 630,
+        "z": 0,
+        "size": {
+          "w": 419,
+          "h": 20,
+          "d": 800
+        }
+      },
+      {
+        "id": "floor-back",
+        "shape": "box",
+        "material": "stone",
+        "x": 503,
+        "y": 630,
+        "z": -221,
+        "size": {
+          "w": 76,
+          "h": 20,
+          "d": 358
+        }
+      },
+      {
+        "id": "floor-front",
+        "shape": "box",
+        "material": "stone",
+        "x": 503,
+        "y": 630,
+        "z": 217,
+        "size": {
+          "w": 76,
+          "h": 20,
+          "d": 366
+        }
+      },
+      {
+        "id": "stop-x",
+        "shape": "box",
+        "material": "stone",
+        "x": 552,
+        "y": 600,
+        "z": -4,
+        "size": {
+          "w": 22,
+          "h": 80,
+          "d": 160
+        }
+      },
+      {
+        "id": "stop-z",
+        "shape": "box",
+        "material": "stone",
+        "x": 503,
+        "y": 600,
+        "z": 45,
+        "size": {
+          "w": 160,
+          "h": 80,
+          "d": 22
+        }
+      }
+    ]
+  },
+  {
+    "title": "Spiral descent",
+    "description": "A fixed ramp starts the ball to the right. Turn it twice on the way down to reach the cup.",
+    "hint": "Each ramp sends the ball where its low end points. Stack them so each one catches the last.",
+    "difficulty": "Apprentice",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 200,
+        "y": 120,
+        "z": 0,
+        "a": 0
+      },
+      {
+        "id": "challenge-ramp",
+        "kind": "ramp",
+        "x": 235.7,
+        "y": 240.6,
+        "z": 0,
+        "a": 0,
+        "q": [0, 0, 0.13052619222005157, 0.9914448613738104]
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "hole",
+        "x": 550,
+        "y": 620,
+        "z": 147
+      }
+    ],
+    "budget": 2,
+    "inventory": {
+      "ramp": 2
+    },
+    "terrainVersion": 1,
+    "space": "spatial",
+    "terrain": [
+      {
+        "id": "floor-left",
+        "shape": "box",
+        "material": "stone",
+        "x": 256,
+        "y": 630,
+        "z": 247.5,
+        "size": {
+          "w": 512,
+          "h": 20,
+          "d": 305
+        }
+      },
+      {
+        "id": "floor-right",
+        "shape": "box",
+        "material": "stone",
+        "x": 774,
+        "y": 630,
+        "z": 247.5,
+        "size": {
+          "w": 372,
+          "h": 20,
+          "d": 305
+        }
+      },
+      {
+        "id": "floor-back",
+        "shape": "box",
+        "material": "stone",
+        "x": 550,
+        "y": 630,
+        "z": 102,
+        "size": {
+          "w": 76,
+          "h": 20,
+          "d": 14
+        }
+      },
+      {
+        "id": "floor-front",
+        "shape": "box",
+        "material": "stone",
+        "x": 550,
+        "y": 630,
+        "z": 292.5,
+        "size": {
+          "w": 76,
+          "h": 20,
+          "d": 215
+        }
+      },
+      {
+        "id": "floor-far",
+        "shape": "box",
+        "material": "stone",
+        "x": 480,
+        "y": 630,
+        "z": -182.5,
+        "size": {
+          "w": 960,
+          "h": 20,
+          "d": 435
+        }
+      },
+      {
+        "id": "stop-x",
+        "shape": "box",
+        "material": "stone",
+        "x": 599,
+        "y": 600,
+        "z": 147,
+        "size": {
+          "w": 22,
+          "h": 80,
+          "d": 160
+        }
+      },
+      {
+        "id": "stop-z",
+        "shape": "box",
+        "material": "stone",
+        "x": 550,
+        "y": 600,
+        "z": 196,
+        "size": {
+          "w": 160,
+          "h": 80,
+          "d": 22
+        }
+      }
+    ]
+  },
+  {
+    "title": "Fork in the depth",
+    "description": "A wall splits the floor into a near lane and a far lane. The cup waits in the far lane.",
+    "hint": "From the front both lanes look the same. The top view shows which side holds the cup.",
+    "difficulty": "Apprentice",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 160,
+        "y": 120,
+        "z": 0,
+        "a": 0
+      },
+      {
+        "id": "challenge-ramp",
+        "kind": "ramp",
+        "x": 195.7,
+        "y": 240.6,
+        "z": 0,
+        "a": 0,
+        "q": [0, 0, 0.13052619222005157, 0.9914448613738104]
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "hole",
+        "x": 668,
+        "y": 620,
+        "z": -170
+      }
+    ],
+    "budget": 1,
+    "inventory": {
+      "ramp": 1
+    },
+    "terrainVersion": 1,
+    "space": "spatial",
+    "terrain": [
+      {
+        "id": "floor-left",
+        "shape": "box",
+        "material": "stone",
+        "x": 315,
+        "y": 630,
+        "z": 0,
+        "size": {
+          "w": 630,
+          "h": 20,
+          "d": 800
+        }
+      },
+      {
+        "id": "floor-right",
+        "shape": "box",
+        "material": "stone",
+        "x": 833,
+        "y": 630,
+        "z": 0,
+        "size": {
+          "w": 254,
+          "h": 20,
+          "d": 800
+        }
+      },
+      {
+        "id": "floor-back",
+        "shape": "box",
+        "material": "stone",
+        "x": 668,
+        "y": 630,
+        "z": -304,
+        "size": {
+          "w": 76,
+          "h": 20,
+          "d": 192
+        }
+      },
+      {
+        "id": "floor-front",
+        "shape": "box",
+        "material": "stone",
+        "x": 668,
+        "y": 630,
+        "z": 134,
+        "size": {
+          "w": 76,
+          "h": 20,
+          "d": 532
+        }
+      },
+      {
+        "id": "stop-x",
+        "shape": "box",
+        "material": "stone",
+        "x": 717,
+        "y": 600,
+        "z": -170,
+        "size": {
+          "w": 22,
+          "h": 80,
+          "d": 160
+        }
+      },
+      {
+        "id": "stop-z",
+        "shape": "box",
+        "material": "stone",
+        "x": 668,
+        "y": 600,
+        "z": -219,
+        "size": {
+          "w": 160,
+          "h": 80,
+          "d": 22
+        }
+      },
+      {
+        "id": "divider",
+        "shape": "box",
+        "material": "stone",
+        "x": 690,
+        "y": 585,
+        "z": 0,
+        "size": {
+          "w": 540,
+          "h": 70,
+          "d": 20
+        }
+      }
+    ]
+  },
+  {
+    "title": "L-shaped turn",
+    "description": "The ball drops near you. The cup sits at the back. Build an L: first into the depth, then to the right.",
+    "hint": "A ramp that runs into the depth looks short from the front. Check it from above or from the side.",
+    "difficulty": "Apprentice",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 300,
+        "y": 150,
+        "z": 250,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "hole",
+        "x": 406,
+        "y": 620,
+        "z": -158
+      }
+    ],
+    "budget": 2,
+    "inventory": {
+      "ramp": 2
+    },
+    "terrainVersion": 1,
+    "space": "spatial",
+    "terrain": [
+      {
+        "id": "floor-left",
+        "shape": "box",
+        "material": "stone",
+        "x": 184,
+        "y": 630,
+        "z": 0,
+        "size": {
+          "w": 368,
+          "h": 20,
+          "d": 800
+        }
+      },
+      {
+        "id": "floor-right",
+        "shape": "box",
+        "material": "stone",
+        "x": 702,
+        "y": 630,
+        "z": 0,
+        "size": {
+          "w": 516,
+          "h": 20,
+          "d": 800
+        }
+      },
+      {
+        "id": "floor-back",
+        "shape": "box",
+        "material": "stone",
+        "x": 406,
+        "y": 630,
+        "z": -298,
+        "size": {
+          "w": 76,
+          "h": 20,
+          "d": 204
+        }
+      },
+      {
+        "id": "floor-front",
+        "shape": "box",
+        "material": "stone",
+        "x": 406,
+        "y": 630,
+        "z": 140,
+        "size": {
+          "w": 76,
+          "h": 20,
+          "d": 520
+        }
+      },
+      {
+        "id": "stop-x",
+        "shape": "box",
+        "material": "stone",
+        "x": 455,
+        "y": 600,
+        "z": -158,
+        "size": {
+          "w": 22,
+          "h": 80,
+          "d": 160
+        }
+      },
+      {
+        "id": "stop-z",
+        "shape": "box",
+        "material": "stone",
+        "x": 406,
+        "y": 600,
+        "z": -207,
+        "size": {
+          "w": 160,
+          "h": 80,
+          "d": 22
+        }
+      }
+    ]
+  },
+  {
+    "title": "Jump across the depth",
+    "description": "The ball drops on a back ledge. A gap runs across the floor, and the cup sits on the near side.",
+    "hint": "A steeper ramp throws the ball further. It has to clear the gap before it lands.",
+    "difficulty": "Engineer",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 400,
+        "y": 250,
+        "z": -300,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "hole",
+        "x": 400,
+        "y": 620,
+        "z": 33
+      }
+    ],
+    "budget": 1,
+    "inventory": {
+      "ramp": 1
+    },
+    "terrainVersion": 1,
+    "space": "spatial",
+    "terrain": [
+      {
+        "id": "floor-left",
+        "shape": "box",
+        "material": "stone",
+        "x": 181,
+        "y": 630,
+        "z": 155,
+        "size": {
+          "w": 362,
+          "h": 20,
+          "d": 490
+        }
+      },
+      {
+        "id": "floor-right",
+        "shape": "box",
+        "material": "stone",
+        "x": 699,
+        "y": 630,
+        "z": 155,
+        "size": {
+          "w": 522,
+          "h": 20,
+          "d": 490
+        }
+      },
+      {
+        "id": "floor-back",
+        "shape": "box",
+        "material": "stone",
+        "x": 400,
+        "y": 630,
+        "z": -47.5,
+        "size": {
+          "w": 76,
+          "h": 20,
+          "d": 85
+        }
+      },
+      {
+        "id": "floor-front",
+        "shape": "box",
+        "material": "stone",
+        "x": 400,
+        "y": 630,
+        "z": 235.5,
+        "size": {
+          "w": 76,
+          "h": 20,
+          "d": 329
+        }
+      },
+      {
+        "id": "back-ledge",
+        "shape": "box",
+        "material": "stone",
+        "x": 480,
+        "y": 630,
+        "z": -290,
+        "size": {
+          "w": 960,
+          "h": 20,
+          "d": 220
+        }
+      },
+      {
+        "id": "stop-z",
+        "shape": "box",
+        "material": "stone",
+        "x": 400,
+        "y": 600,
+        "z": 82,
+        "size": {
+          "w": 160,
+          "h": 80,
+          "d": 22
+        }
+      }
+    ]
+  },
+  {
+    "title": "Deep cup",
+    "description": "The cup sits far back in the scene, and the ball drops at the front. Roll it all the way back.",
+    "hint": "Depth is hard to judge from the front. The top view shows the whole way back.",
+    "difficulty": "Apprentice",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 480,
+        "y": 200,
+        "z": 250,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "hole",
+        "x": 480,
+        "y": 620,
+        "z": -322
+      }
+    ],
+    "budget": 2,
+    "inventory": {
+      "ramp": 2
+    },
+    "terrainVersion": 1,
+    "space": "spatial",
+    "terrain": [
+      {
+        "id": "floor-left",
+        "shape": "box",
+        "material": "stone",
+        "x": 221,
+        "y": 630,
+        "z": -290,
+        "size": {
+          "w": 442,
+          "h": 20,
+          "d": 220
+        }
+      },
+      {
+        "id": "floor-right",
+        "shape": "box",
+        "material": "stone",
+        "x": 739,
+        "y": 630,
+        "z": -290,
+        "size": {
+          "w": 442,
+          "h": 20,
+          "d": 220
+        }
+      },
+      {
+        "id": "floor-back",
+        "shape": "box",
+        "material": "stone",
+        "x": 480,
+        "y": 630,
+        "z": -380,
+        "size": {
+          "w": 76,
+          "h": 20,
+          "d": 40
+        }
+      },
+      {
+        "id": "floor-front",
+        "shape": "box",
+        "material": "stone",
+        "x": 480,
+        "y": 630,
+        "z": -232,
+        "size": {
+          "w": 76,
+          "h": 20,
+          "d": 104
+        }
+      },
+      {
+        "id": "floor-near",
+        "shape": "box",
+        "material": "stone",
+        "x": 480,
+        "y": 630,
+        "z": 155,
+        "size": {
+          "w": 960,
+          "h": 20,
+          "d": 490
+        }
+      },
+      {
+        "id": "stop-z",
+        "shape": "box",
+        "material": "stone",
+        "x": 480,
+        "y": 600,
+        "z": -371,
+        "size": {
+          "w": 160,
+          "h": 80,
+          "d": 22
+        }
+      }
+    ]
   }
 ]

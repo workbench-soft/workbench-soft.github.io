@@ -85,6 +85,7 @@ export type HoleFields = {
   radius?: number;
   depth?: number;
   settleTicks?: number;
+  z?: number; // Depth of the cup in a spatial level; it then gets a front and a back wall.
 };
 
 export type LevelTerrain = {

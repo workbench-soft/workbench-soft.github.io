@@ -4,6 +4,9 @@ import { LANGS } from '../src/shared/langs.ts';
 import { WALLED_MISSIONS } from '../src/shared/walled/missions.ts';
 import { FINAL_HINTS_A } from '../src/shared/walled/final-hints-a.ts';
 import { FINAL_HINTS_B } from '../src/shared/walled/final-hints-b.ts';
+import { SPATIAL_MISSIONS } from '../src/shared/spatial-missions/missions.ts';
+import { spatialFinal } from '../src/shared/spatial-missions/final-hints.ts';
+import { rampPose } from '../src/shared/spatial-missions/geometry.ts';
 
 export const CAMPAIGN_HINT_PATH = '/api/kinetic/campaign-hint';
 
@@ -16,9 +19,12 @@ const finalHints = new Map(
     return [id, metadata.hints[2]] as const;
   }),
 );
-// Chapter 11 ships its construction hint in every screen language.
+// Chapters 11 and 12 ship their construction hint in every screen language.
 const walledFinal = [...FINAL_HINTS_A, ...FINAL_HINTS_B];
-const translated = new Map(WALLED_MISSIONS.map(({ level }, index) => [ids.get(level)!, walledFinal[index]]));
+const translated = new Map<number, readonly string[]>([
+  ...WALLED_MISSIONS.map(({ level }, index) => [ids.get(level)!, walledFinal[index]] as const),
+  ...SPATIAL_MISSIONS.map(({ level, solution }) => [ids.get(level)!, spatialFinal(solution.map(rampPose))] as const),
+]);
 const headers = { 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'no-store' };
 
 export function campaignHintResponse(request: Request): Response {
