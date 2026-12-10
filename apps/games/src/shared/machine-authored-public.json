@@ -16364,6 +16364,477 @@
     ]
   },
   {
+    "title": "Toast pop",
+    "description": "Get the brick onto the high shelf. The steel ball will hit the socket on its way down.",
+    "hint": "Set the toaster under the brick and wire the socket to it.",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "steel",
+        "x": 200,
+        "y": 100,
+        "a": 0
+      },
+      {
+        "id": "challenge-socket",
+        "kind": "wallSocket",
+        "x": 200,
+        "y": 300,
+        "a": 0
+      },
+      {
+        "id": "challenge-lamp",
+        "kind": "deskLamp",
+        "x": 300,
+        "y": 300,
+        "a": 0
+      },
+      {
+        "id": "challenge-cargo",
+        "kind": "brick",
+        "x": 410,
+        "y": 341,
+        "a": 0.25
+      },
+      {
+        "id": "challenge-shelf",
+        "kind": "shortBeam",
+        "x": 520,
+        "y": 320,
+        "a": 0
+      },
+      {
+        "id": "challenge-wall",
+        "kind": "wall",
+        "x": 570,
+        "y": 260,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-cargo",
+        "kind": "deliver",
+        "x": 510,
+        "y": 297
+      }
+    ],
+    "inventory": {
+      "toaster": 1
+    },
+    "budget": 1,
+    "wires": 1
+  },
+  {
+    "title": "Clean sweep",
+    "description": "One socket must run both the vacuum cleaner and the mixer fan. Bring the cork ball to the vacuum.",
+    "hint": "Place the power strip, wire the socket to it, then wire it to the vacuum and the mixer.",
+    "parts": [
+      {
+        "id": "challenge-socket",
+        "kind": "wallSocket",
+        "x": 60,
+        "y": 380,
+        "a": 0,
+        "switchOn": true
+      },
+      {
+        "id": "challenge-mixer",
+        "kind": "kitchenMixer",
+        "x": 140,
+        "y": 230,
+        "a": 0
+      },
+      {
+        "id": "challenge-fan",
+        "kind": "beltFan",
+        "x": 210,
+        "y": 303,
+        "a": 0
+      },
+      {
+        "id": "challenge-shelf",
+        "kind": "shortBeam",
+        "x": 300,
+        "y": 330,
+        "a": 0
+      },
+      {
+        "id": "challenge-cargo",
+        "kind": "cork",
+        "x": 300,
+        "y": 303,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor",
+        "kind": "longBeam",
+        "x": 450,
+        "y": 420,
+        "a": -0.06
+      },
+      {
+        "id": "challenge-stop",
+        "kind": "wall",
+        "x": 318,
+        "y": 470,
+        "a": 0
+      },
+      {
+        "id": "challenge-vacuum",
+        "kind": "vacuumCleaner",
+        "x": 520,
+        "y": 200,
+        "a": 1.5707963267948966
+      },
+      {
+        "id": "challenge-wall",
+        "kind": "wall",
+        "x": 620,
+        "y": 330,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-cargo",
+        "kind": "deliver",
+        "x": 520,
+        "y": 258
+      }
+    ],
+    "inventory": {
+      "powerStrip": 1
+    },
+    "budget": 1,
+    "transmissions": 1,
+    "wires": 3
+  },
+  {
+    "title": "Squirrel power plant",
+    "description": "Tina turns the generator. Use its power to blow the cork ball off the shelf into the corner.",
+    "hint": "Place the electric motor, belt it to the fan and wire it to the power strip.",
+    "parts": [
+      {
+        "id": "challenge-wheel",
+        "kind": "runnerWheel",
+        "x": 120,
+        "y": 300,
+        "a": 0
+      },
+      {
+        "id": "challenge-generator",
+        "kind": "beltGenerator",
+        "x": 250,
+        "y": 300,
+        "a": 0
+      },
+      {
+        "id": "challenge-strip",
+        "kind": "powerStrip",
+        "x": 250,
+        "y": 400,
+        "a": 0
+      },
+      {
+        "id": "challenge-fan",
+        "kind": "beltFan",
+        "x": 430,
+        "y": 303,
+        "a": 0
+      },
+      {
+        "id": "challenge-shelf",
+        "kind": "shortBeam",
+        "x": 520,
+        "y": 330,
+        "a": 0
+      },
+      {
+        "id": "challenge-cargo",
+        "kind": "cork",
+        "x": 520,
+        "y": 303,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor",
+        "kind": "longBeam",
+        "x": 640,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-wall",
+        "kind": "wall",
+        "x": 760,
+        "y": 380,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-cargo",
+        "kind": "deliver",
+        "x": 725,
+        "y": 393
+      }
+    ],
+    "inventory": {
+      "electricMotor": 1
+    },
+    "budget": 1,
+    "transmissions": 2,
+    "wires": 2
+  },
+  {
+    "title": "Round the bend",
+    "description": "Guide the cannonball from the ramp into the basket.",
+    "hint": "Put the elbow pipe at the end of the straight pipe. The cannonball turns down through the ring.",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "cannonball",
+        "x": 72,
+        "y": 160,
+        "a": 0
+      },
+      {
+        "id": "challenge-slope",
+        "kind": "beam",
+        "x": 110,
+        "y": 230,
+        "a": 0.45
+      },
+      {
+        "id": "challenge-run",
+        "kind": "beam",
+        "x": 200,
+        "y": 274,
+        "a": 0
+      },
+      {
+        "id": "challenge-pipe",
+        "kind": "pipeStraight",
+        "x": 350,
+        "y": 246,
+        "a": 0
+      },
+      {
+        "id": "challenge-ring",
+        "kind": "hoopRing",
+        "x": 500,
+        "y": 360,
+        "a": 0
+      },
+      {
+        "id": "challenge-basket",
+        "kind": "basket",
+        "x": 500,
+        "y": 433,
+        "a": 0
+      },
+      {
+        "id": "challenge-decoy",
+        "kind": "goalBox",
+        "x": 720,
+        "y": 430,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor",
+        "kind": "longBeam",
+        "x": 500,
+        "y": 470,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-basket",
+        "kind": "fill",
+        "via": "cannonball",
+        "x": 500,
+        "y": 433
+      }
+    ],
+    "inventory": {
+      "pipeElbow": 1
+    },
+    "budget": 1
+  },
+  {
+    "title": "Glass target",
+    "description": "Break the vase on the shelf.",
+    "hint": "Put the scatter bumper under the tee pipe, a little left of the falling ball.",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "superBall",
+        "x": 380,
+        "y": 60,
+        "a": 0
+      },
+      {
+        "id": "challenge-tee",
+        "kind": "pipeTee",
+        "x": 380,
+        "y": 180,
+        "a": 1.5707963267948966
+      },
+      {
+        "id": "challenge-shelf",
+        "kind": "shortBeam",
+        "x": 600,
+        "y": 300,
+        "a": 0
+      },
+      {
+        "id": "challenge-vase",
+        "kind": "vase",
+        "x": 600,
+        "y": 265,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor",
+        "kind": "longBeam",
+        "x": 450,
+        "y": 470,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-vase",
+        "kind": "break",
+        "x": 600,
+        "y": 265
+      }
+    ],
+    "inventory": {
+      "scatterBumper": 1
+    },
+    "budget": 1
+  },
+  {
+    "title": "Odd balls",
+    "description": "Break the aquarium with the floating billiard ball.",
+    "hint": "Lay the rush pipe around the billiard ball, arrow toward the bend pipe.",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "billiardBall",
+        "x": 200,
+        "y": 200,
+        "a": 0
+      },
+      {
+        "id": "challenge-bend",
+        "kind": "pipeBend",
+        "x": 420,
+        "y": 200,
+        "a": 0
+      },
+      {
+        "id": "challenge-tank",
+        "kind": "aquarium",
+        "x": 600,
+        "y": 400,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor",
+        "kind": "longBeam",
+        "x": 500,
+        "y": 470,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-tank",
+        "kind": "break",
+        "x": 600,
+        "y": 400
+      }
+    ],
+    "inventory": {
+      "rushPipe": 1
+    },
+    "budget": 1
+  },
+  {
+    "title": "Rush hour",
+    "description": "Free the beach ball from the cage and catch it in a bucket.",
+    "hint": "Place the switch, turn it on and wire it to the trapdoor.",
+    "parts": [
+      {
+        "id": "challenge-iron",
+        "kind": "ironBall",
+        "x": 480,
+        "y": 96,
+        "a": 0
+      },
+      {
+        "id": "challenge-door",
+        "kind": "trapdoor",
+        "x": 480,
+        "y": 128,
+        "a": 0
+      },
+      {
+        "id": "challenge-cage",
+        "kind": "birdCage",
+        "x": 500,
+        "y": 280,
+        "a": 0
+      },
+      {
+        "id": "challenge-bird",
+        "kind": "beachBall",
+        "x": 500,
+        "y": 280,
+        "a": 0
+      },
+      {
+        "id": "challenge-pellet",
+        "kind": "pellet",
+        "x": 520,
+        "y": 300,
+        "a": 0
+      },
+      {
+        "id": "challenge-bucket",
+        "kind": "ropeBucket",
+        "x": 500,
+        "y": 421,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor",
+        "kind": "longBeam",
+        "x": 500,
+        "y": 470,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-bucket",
+        "kind": "fill",
+        "via": "beachBall",
+        "x": 500,
+        "y": 421
+      }
+    ],
+    "inventory": {
+      "manualSwitch": 1
+    },
+    "budget": 1,
+    "wires": 1
+  },
+  {
     "title": "Light the cannon",
     "description": "A domino stands far across the floor. Set the cannon so the candle touches its touch-hole and let the ball fly.",
     "hint": "Put the cannon right against the candle at (242, 396).",

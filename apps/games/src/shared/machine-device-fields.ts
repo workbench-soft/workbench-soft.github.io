@@ -1,5 +1,7 @@
 import type { RunnerProfile } from './machine-runner-profile.ts';
+import type { ApplianceProfile } from './machine-appliance-profile.ts';
 import type { ToyProfile } from './machine-toy-profile.ts';
+import type { PropProfile } from './machine-prop-profile.ts';
 import type { FireProfile } from './machine-fire-profile.ts';
 import type { Breakable } from './machine-blast-materials.ts';
 import type { LauncherProfile } from './machine-launcher-profile.ts';
@@ -9,6 +11,9 @@ import type { LauncherProfile } from './machine-launcher-profile.ts';
 export type DeviceFields = {
   toy?: ToyProfile;
   runner?: RunnerProfile;
+  appliance?: ApplianceProfile;
+  /** G04 pipes, containers, special balls and fragile targets. */
+  prop?: PropProfile;
   /** A `signal: 'sensor'` part whose level physics sets, not contact. */
   remoteSensor?: true;
   /** G01: a flame, a spark, a charge or a rocket. */

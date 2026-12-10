@@ -2311,6 +2311,7 @@ the Durable Object write quota.
 - **S3D02 Rapier engine** `src/shared/spatial/` steps spatial designs at 1/60 s with bodies created in part ID order; `advanceRun` picks the world by `space`. `mise run kinetic-spatial-determinism` on 2026-12-10: 20 fixtures give identical position hashes at ticks 60/600/3600 in Node 24, workerd (`wrangler dev` 4.169), Chromium, Firefox and WebKit (Playwright 1.65.1). A snapshot restore continues exactly like the uninterrupted run; reversing the parts array gives the same hash.
 - **Worker size, free plan** workerd refuses to compile wasm from bytes, so the Worker uses `@dimforge/rapier3d-deterministic` 0.21.0 with its `.wasm` precompiled at upload; browsers and Node load `-compat` 0.21.0 as a lazy chunk. Measured gzip: app Worker today 463 KB; the Rapier Worker bundle (wasm, glue, fixtures) 1.34 MB; together about 1.8 MB of the 3 MB free limit. The exact app Worker figure is recorded with S3D06.
 - **S3D03 shapes, joints, walls** every kind gets a collider inside its W08 model and as deep as it: 15 px slabs, cylinders for round parts, balls as deep as wide (`spatial-catalog.test.ts`). Masses match the planar world, so torques, springs and fields keep their tuning. Pivots, rotors, slides, welds, ropes, springs, fans and magnets work in depth (`spatial-mechanics.test.ts`, `spatial-environment.test.ts`). `terrain` walls of section 15 become fixed convex hulls through the world depth or `size.d`. 134 kinds are ready and 102 planned: 42 signal, 23 drive, 17 device, 9 winch, 6 fluid, 5 surface. Golden hashes were rewritten for the new depth and match on all five platforms.
+- **S3D06 server** the Durable Object computes spatial rooms with the workerd build of Rapier; frames add z in 1/16 px and the quaternion in int16. A checkpoint restore gives the same world hash (`worker/machine-spatial-room.test.ts`). `mise run kinetic-spatial-budget` on 2026-12-11 (Node 24): tick p99 2.8 ms at 60 parts and 2.6 ms at 120, against 30 s CPU per incoming message; 60-part frames 2833 B against 1172 B planar, 510 KB/s for 12 clients (42.5 KB/s each of the 60 KiB/s budget); app Worker with Rapier 1.78 MB gzip of the 3 MB free limit. Requests, rows and duration match planar rooms, so the free plan holds without a second Worker.
 
 ## 2026-12-10 — W16 / S3D04, S3D05, S3D07: редактор в пространстве (сессия kin-w16-editor)
 
@@ -2334,3 +2335,11 @@ the Durable Object write quota.
   games.workbench-soft.com лежит ленивый чанк редактора. Kinetic browser
   quality красный на main ещё до #1651 (collaboration, editor, authoring).
 - **Ручные проверки** телефон, NVDA, VoiceOver, TalkBack: не проводились.
+
+## 2026-12-11 — W17 / CH01–CH04 челленджи со стенами (сессия kin-w17)
+
+- **CH01–CH03** в main: модель [#1640](https://github.com/workbench-soft/workbench-soft.github.io/pull/1640), проверка размещения [#1647](https://github.com/workbench-soft/workbench-soft.github.io/pull/1647), физика и показ [#1654](https://github.com/workbench-soft/workbench-soft.github.io/pull/1654).
+- **CH04** глава 11 «Tunnels & Niches» в [#1668](https://github.com/workbench-soft/workbench-soft.github.io/pull/1668): 12 своих миссий, эталоны через `verifyReference`, C02 ±8 и ±5°, пустое поле и обходы проигрывают. Main Checks и Pages на 6d4a6d66 зелёные; браузерный шард `catalogue` сыграл «Kicker niche» до лунки.
+- **Материалы** стен `stone`, `brick`, `wood`, `dirt`, `metal`, `rubber`; земля гасит отскок и качение. Разрушение кирпича и дерева ведёт W18 G01.
+- **CH05** BLOCKED на W16: объёмный мир пока без зон и дверей `terrain`.
+- **Вручную** плейтесты C02 по главе 11 не проводились.

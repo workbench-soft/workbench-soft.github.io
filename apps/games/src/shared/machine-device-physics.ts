@@ -2,6 +2,8 @@ import type { World } from 'planck';
 import type { Body, Link } from './machine.ts';
 import type { Entry } from './machine-physics-bodies.ts';
 import { runnerUpdater } from './machine-runner-physics.ts';
+import { applianceUpdater } from './machine-appliance-physics.ts';
+import { propUpdater } from './machine-prop-physics.ts';
 import { launcherUpdater } from './machine-launcher-physics.ts';
 import { strikeUpdater } from './machine-strike-physics.ts';
 
@@ -11,6 +13,8 @@ import { strikeUpdater } from './machine-strike-physics.ts';
 export function deviceUpdater(world: World, entries: Entry[], items: Body[], links: Link[]) {
   const updates = [
     runnerUpdater(world, entries, items),
+    applianceUpdater(world, entries, items),
+    propUpdater(world, entries, items),
     launcherUpdater(world, entries, items, links),
     strikeUpdater(entries, items),
   ];

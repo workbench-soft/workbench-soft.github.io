@@ -1,15 +1,14 @@
 import { PARTS } from '../shared/machine.ts';
 import { isShotId, shotParent } from '../shared/machine-launcher-shots.ts';
+import type { FramePose } from '../shared/machine-space-frame.ts';
 import type { EditorState } from './state.ts';
-
-type Pose = readonly [string, number, number, number];
 
 /**
  * A launcher's projectile exists only during a run, so the first frame that
  * carries its `<parent>-shot` pose adds it to the scene with the parent's
  * shot kind. The next reset rebuilds the scene from the design without it.
  */
-export function adoptShots(s: EditorState, live: readonly Pose[]) {
+export function adoptShots(s: EditorState, live: readonly FramePose[]) {
   for (const [id, x, y, a] of live) {
     if (s.targets.has(id) || !isShotId(id)) continue;
     const parent = s.current.get(shotParent(id));

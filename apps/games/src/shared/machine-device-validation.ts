@@ -2,6 +2,7 @@ import type { PartSpec } from './machine-materials.ts';
 import { toyProfileError } from './machine-toy-profile.ts';
 import { runnerProfileError } from './machine-runner-profile.ts';
 import { fireSpecError } from './machine-fire-validation.ts';
+import { applianceProfileError } from './machine-appliance-profile.ts';
 import { launcherSpecError } from './machine-launcher-validation.ts';
 
 // Profile checks of the toy family and the W18 device families.
@@ -12,5 +13,6 @@ export function deviceProfileError(spec: PartSpec): string | undefined {
     if (!spec.transmission) return 'runner belt axle';
     return runnerProfileError(spec.runner);
   }
+  if (spec.appliance) return applianceProfileError(spec.appliance);
   return fireSpecError(spec) ?? launcherSpecError(spec);
 }

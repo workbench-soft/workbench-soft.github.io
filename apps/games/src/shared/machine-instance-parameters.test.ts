@@ -56,6 +56,7 @@ describe('W02 instance parameter registry', () => {
       'switchedGear',
       'switchedPulley',
       'toyGun',
+      'wallSocket',
       'windmill',
     ]);
   });
