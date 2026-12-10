@@ -7,6 +7,7 @@ import { contactedRouteIds } from './machine-route-identity.ts';
 import { drivenThrough, drivenThroughIds } from './machine-transmission-evidence.ts';
 import { bindGoalEvidence, bindRouteIds, resolveEvidenceRoles } from './machine-evidence-roles.ts';
 import { getLevel } from './machine-levels.ts';
+import { genreGoalMet } from './machine-genre-goals.ts';
 import { holeReached, terrainGoalReady } from './machine-hole-goal.ts';
 
 type Contacted = (id: string, kind: Kind | readonly Kind[]) => boolean;
@@ -14,6 +15,8 @@ const progress = new WeakMap<Part[], Set<number>>();
 
 function matches(goal: Goal, parts: Part[], contacted: Contacted, roles?: ReadonlyMap<string, string>) {
   if (!validGoalTolerance(goal)) return false;
+  const genre = genreGoalMet(goal, parts, contacted);
+  if (genre !== undefined) return genre;
   const p = parts.find((part) => part.id === goal.id);
   if (
     !p ||

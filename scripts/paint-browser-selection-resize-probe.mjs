@@ -29,27 +29,30 @@ export function installResizeProbe(page) {
 }
 
 export async function inspectResize(page, point, phase) {
-  const state = await page.evaluate(({ point, phase }) => {
-    const trace = window.__paintResizeTrace;
-    const stage = document.getElementById('stage');
-    const handle = document.querySelector('#selectionHandles [data-corner="se"]');
-    const hit = document.elementFromPoint(point.x, point.y);
-    const sample = (id) => [...document.getElementById(id).getContext('2d').getImageData(32, 32, 1, 1).data];
-    const result = {
-      phase,
-      hit: hit?.id || hit?.tagName,
-      corner: hit?.closest('[data-corner]')?.getAttribute('data-corner') ?? null,
-      handle: handle.getBoundingClientRect().toJSON(),
-      stage: stage.getBoundingClientRect().toJSON(),
-      down: trace.down,
-      captured: phase === 'captured' && !!trace.down && stage.hasPointerCapture(trace.down.id),
-      image: sample('image'),
-      overlay: sample('overlay'),
-    };
-    trace.checks.push(result);
-    if (trace.checks.length > 8) trace.checks.shift();
-    return result;
-  }, { point, phase });
+  const state = await page.evaluate(
+    ({ point, phase }) => {
+      const trace = window.__paintResizeTrace;
+      const stage = document.getElementById('stage');
+      const handle = document.querySelector('#selectionHandles [data-corner="se"]');
+      const hit = document.elementFromPoint(point.x, point.y);
+      const sample = (id) => [...document.getElementById(id).getContext('2d').getImageData(32, 32, 1, 1).data];
+      const result = {
+        phase,
+        hit: hit?.id || hit?.tagName,
+        corner: hit?.closest('[data-corner]')?.getAttribute('data-corner') ?? null,
+        handle: handle.getBoundingClientRect().toJSON(),
+        stage: stage.getBoundingClientRect().toJSON(),
+        down: trace.down,
+        captured: phase === 'captured' && !!trace.down && stage.hasPointerCapture(trace.down.id),
+        image: sample('image'),
+        overlay: sample('overlay'),
+      };
+      trace.checks.push(result);
+      if (trace.checks.length > 8) trace.checks.shift();
+      return result;
+    },
+    { point, phase },
+  );
   if (phase === 'before') {
     assert.equal(state.corner, 'se', 'Resize pointer must hit the real southeast handle');
   } else {
@@ -59,16 +62,18 @@ export async function inspectResize(page, point, phase) {
 }
 
 export async function reportResizeFailure(page, errors, error) {
-  const state = await page.evaluate(() => {
-    const image = document.getElementById('image');
-    const handle = document.querySelector('#selectionHandles [data-corner="se"]');
-    return {
-      trace: window.__paintResizeTrace,
-      size: { width: image?.width, height: image?.height },
-      status: document.getElementById('status')?.textContent,
-      tool: document.querySelector('[data-tool][aria-pressed="true"]')?.getAttribute('data-tool'),
-      handle: handle?.getBoundingClientRect().toJSON(),
-    };
-  }).catch((failure) => ({ inspectionError: String(failure) }));
+  const state = await page
+    .evaluate(() => {
+      const image = document.getElementById('image');
+      const handle = document.querySelector('#selectionHandles [data-corner="se"]');
+      return {
+        trace: window.__paintResizeTrace,
+        size: { width: image?.width, height: image?.height },
+        status: document.getElementById('status')?.textContent,
+        tool: document.querySelector('[data-tool][aria-pressed="true"]')?.getAttribute('data-tool'),
+        handle: handle?.getBoundingClientRect().toJSON(),
+      };
+    })
+    .catch((failure) => ({ inspectionError: String(failure) }));
   console.error('Selection resize failure evidence: ' + JSON.stringify({ error: String(error), errors, state }));
 }
