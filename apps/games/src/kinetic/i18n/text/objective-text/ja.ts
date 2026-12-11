@@ -44,7 +44,7 @@ export default {
   maxSpeed: '合計速度 ≤ {speed} px/s。',
   mechanismPath: '必要な機構の経路（順番どおり）：{path}。',
   componentPath: '必要な部品の経路（順番どおり）：{path}。',
-  then: '、次に ',
+  pathJoin: '、次に ',
   requiredComponent: '必要な部品',
   inZone: '({x}, {y})、半径 {r} px のゾーン内の{name}',
 } satisfies typeof en;

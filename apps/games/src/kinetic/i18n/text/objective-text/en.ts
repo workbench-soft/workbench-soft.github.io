@@ -43,7 +43,7 @@ export default {
   maxSpeed: 'Total speed ≤ {speed} px/s.',
   mechanismPath: 'Required mechanism path, in order: {path}.',
   componentPath: 'Required component path, in order: {path}.',
-  then: ', then ',
+  pathJoin: ', then ',
   requiredComponent: 'required component',
   inZone: '{name} in the zone at ({x}, {y}), radius {r} px',
 };

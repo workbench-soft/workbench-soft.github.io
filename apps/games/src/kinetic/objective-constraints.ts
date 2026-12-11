@@ -22,10 +22,10 @@ export function objectiveConstraints(level: Level, goal: Goal) {
   if (goal.maxSpeed !== undefined) rules.push(fill(t.maxSpeed, { speed: goal.maxSpeed }));
   if (goal.via) {
     const kinds = typeof goal.via === 'string' ? [goal.via] : goal.via;
-    rules.push(fill(t.mechanismPath, { path: kinds.map((kind) => partName(kind)).join(t.then) }));
+    rules.push(fill(t.mechanismPath, { path: kinds.map((kind) => partName(kind)).join(t.pathJoin) }));
   }
   if (goal.viaIds)
-    rules.push(fill(t.componentPath, { path: goal.viaIds.map((id) => objectivePartName(level, id)).join(t.then) }));
+    rules.push(fill(t.componentPath, { path: goal.viaIds.map((id) => objectivePartName(level, id)).join(t.pathJoin) }));
   const evidence = goal.evidence;
   const routes = evidence ? (evidence.sequence === undefined ? evidence.alternatives : [evidence.sequence]) : [];
   return {

@@ -44,7 +44,7 @@ export default {
   maxSpeed: 'Total fart ≤ {speed} px/s.',
   mechanismPath: 'Påkrevd mekanismebane, i rekkefølge: {path}.',
   componentPath: 'Påkrevd komponentbane, i rekkefølge: {path}.',
-  then: ', deretter ',
+  pathJoin: ', deretter ',
   requiredComponent: 'påkrevd komponent',
   inZone: '{name} i sonen ved ({x}, {y}), radius {r} px',
 } satisfies typeof en;

@@ -44,7 +44,7 @@ export default {
   maxSpeed: 'Gesamtgeschwindigkeit ≤ {speed} px/s.',
   mechanismPath: 'Nötiger Mechanismuspfad, in Reihenfolge: {path}.',
   componentPath: 'Nötiger Bauteilpfad, in Reihenfolge: {path}.',
-  then: ', dann ',
+  pathJoin: ', dann ',
   requiredComponent: 'benötigtes Bauteil',
   inZone: '{name} in der Zone bei ({x}, {y}), Radius {r} px',
 } satisfies typeof en;

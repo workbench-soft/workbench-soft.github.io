@@ -44,7 +44,7 @@ export default {
   maxSpeed: 'Velocidad total ≤ {speed} px/s.',
   mechanismPath: 'Ruta de mecanismos necesaria, en orden: {path}.',
   componentPath: 'Ruta de componentes necesaria, en orden: {path}.',
-  then: ', luego ',
+  pathJoin: ', luego ',
   requiredComponent: 'componente necesario',
   inZone: '{name} en la zona ({x}, {y}), radio {r} px',
 } satisfies typeof en;

@@ -44,7 +44,7 @@ export default {
   maxSpeed: '总速度 ≤ {speed} px/s。',
   mechanismPath: '所需机构路径（按顺序）：{path}。',
   componentPath: '所需组件路径（按顺序）：{path}。',
-  then: '，然后 ',
+  pathJoin: '，然后 ',
   requiredComponent: '所需组件',
   inZone: '位于 ({x}, {y})、半径 {r} px 区域内的{name}',
 } satisfies typeof en;

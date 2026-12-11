@@ -44,7 +44,7 @@ export default {
   maxSpeed: '전체 속도 ≤ {speed} px/s.',
   mechanismPath: '필요한 기구 경로(순서대로): {path}.',
   componentPath: '필요한 부품 경로(순서대로): {path}.',
-  then: ', 그다음 ',
+  pathJoin: ', 그다음 ',
   requiredComponent: '필요한 부품',
   inZone: '({x}, {y}) 반경 {r} px 구역 안의 {name}',
 } satisfies typeof en;

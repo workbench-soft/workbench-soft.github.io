@@ -44,7 +44,7 @@ export default {
   maxSpeed: 'Общая скорость ≤ {speed} px/с.',
   mechanismPath: 'Нужный путь механизмов по порядку: {path}.',
   componentPath: 'Нужный путь компонентов по порядку: {path}.',
-  then: ', затем ',
+  pathJoin: ', затем ',
   requiredComponent: 'нужный компонент',
   inZone: '{name} в зоне ({x}, {y}), радиус {r} px',
 } satisfies typeof en;
