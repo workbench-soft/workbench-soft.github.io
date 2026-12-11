@@ -2374,3 +2374,25 @@ the Durable Object write quota.
 - **Материалы** стен `stone`, `brick`, `wood`, `dirt`, `metal`, `rubber`; земля гасит отскок и качение. Разрушение кирпича и дерева ведёт W18 G01.
 - **CH05** BLOCKED на W16: объёмный мир пока без зон и дверей `terrain`.
 - **Вручную** плейтесты C02 по главе 11 не проводились.
+
+## W01 / Q03, E03, E04 — observability, baselines and drift (2026-12-11)
+
+- [#1529](https://github.com/workbench-soft/workbench-soft.github.io/pull/1529) `c3241a4e`:
+  `KINETIC_EVENT` for room start/empty, socket join/reject/close, run
+  start/end/timeout/overload and failed saves; allowlisted scalars, random
+  room and run correlation, Worker version id, 120 events per name per minute.
+  [Games 48336365159](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48336365159) passed, deploy included.
+- [#1593](https://github.com/workbench-soft/workbench-soft.github.io/pull/1593) `6b09a6e9`:
+  stored baseline `apps/games/benchmarks/kinetic-baseline.json`, frame-byte
+  gate in every test run, physics p95 gate against the parent on the same
+  runner. [Kinetic benchmark 48493134222](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48493134222)
+  passed; its Games run was cancelled by a newer main push.
+- [#1712](https://github.com/workbench-soft/workbench-soft.github.io/pull/1712) `a9009351`:
+  anonymous `client_error`, `client_webgl_lost`, `client_reconnect` reports
+  and a 9-language Copy diagnostics button without designs or room links.
+- This entry's PR: alert thresholds and the 120 s timer drift test.
+
+W01 stays PARTIAL. Not verified: production log queries, retention and a
+dashboard (account access), WAN or real-device performance, the 100-cycle
+browser memory check on devices, production capacity and rollback rehearsal.
+Local timing on the shared PC swung 3x, so physics p95 only gates on CI.
