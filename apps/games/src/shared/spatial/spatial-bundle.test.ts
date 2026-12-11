@@ -11,15 +11,18 @@ const sources = (dir: string): string[] =>
         ? [join(dir, entry.name)]
         : [],
   );
-const files = [...sources(join(games, 'src')), ...sources(join(games, 'worker'))];
 const name = (file: string) => relative(games, file).replaceAll('\\', '/');
+// Read the 2,838 modules once, at collection: three scans in the tests outran 5 s under load.
+const texts = [...sources(join(games, 'src')), ...sources(join(games, 'worker'))].map(
+  (file) => [name(file), readFileSync(file, 'utf8')] as const,
+);
 // Value imports of a module, `import type` lines left out.
 const users = (needle: string) =>
-  files.flatMap((file) =>
-    readFileSync(file, 'utf8')
+  texts.flatMap(([file, text]) =>
+    text
       .split('\n')
       .filter((line) => line.includes(needle) && !line.trim().startsWith('import type '))
-      .map((line) => `${name(file)}: ${line.trim()}`),
+      .map((line) => `${file}: ${line.trim()}`),
   );
 
 describe('Rapier stays out of planar bundles', () => {
