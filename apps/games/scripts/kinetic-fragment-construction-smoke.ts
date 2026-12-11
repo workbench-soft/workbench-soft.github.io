@@ -34,6 +34,11 @@ export async function fragmentConstructionSmoke(source: Page) {
         await page.keyboard.press('Enter');
       }
       await fragmentShot(page, index ? '30-parts-touch' : '30-parts-keyboard');
+      const recent = page.locator('#recent-projects-panel > details > summary');
+      if (await recent.isVisible()) {
+        const box = await recent.boundingBox();
+        assert.ok(box && box.height >= 44, 'Recent workshops has a full-size interactive target');
+      }
       await accessibilitySmoke([page]);
       assert.deepEqual(watch.rejected, []);
       assert.deepEqual(errors, []);
