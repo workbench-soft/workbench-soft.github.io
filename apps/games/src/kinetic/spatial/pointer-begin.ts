@@ -37,7 +37,8 @@ export function beginPress(s: EditorState, runtime: SpatialRuntime, e: PointerEv
     Math.hypot(e.clientX - r.left - knob.x, e.clientY - r.top - knob.y) <= HANDLE_RADIUS + 4
   )
     return selectedDrag(s, { mode: 'height', pointer, base: { ...selected }, y: e.clientY, moved: false });
-  if (editable && selected && !locked(selected.id) && !e.shiftKey && selectionCount(s) === 1 && !s.placement && s.scene) {
+  const canTurn = editable && selected && !locked(selected.id) && !e.shiftKey && selectionCount(s) === 1;
+  if (canTurn && !s.placement && s.scene) {
     const axis = runtime.parts(s.scene.scene).stage.ringAt(caster(s, camera, e));
     if (axis) {
       const c = toScreen(camera, centerOf(selected), s.width, s.height);

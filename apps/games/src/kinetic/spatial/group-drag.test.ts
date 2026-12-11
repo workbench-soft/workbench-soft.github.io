@@ -12,7 +12,7 @@ function dragging(sent = true) {
   const editCapabilities = ['translate-parts', SPATIAL_TRANSLATE_CAPABILITY];
   s.revision = { rev: 5, editProtocol: 1, editCapabilities };
   const base = s.design.parts[0];
-  const drag = captureSpatialGroup(s, { mode: 'height', pointer: 1, base, y: 0, moved: false })!;
+  const drag = captureSpatialGroup(s, { mode: 'move', pointer: 1, base, grab: [0, 0, 0], moved: false })!;
   spatialSession(s).drag = drag;
   previewSpatialGroup(s, drag, { ...base, z: 48 });
   return { s, drag };
@@ -48,20 +48,19 @@ describe('Atomic spatial group pointer preview', () => {
     expect(s.send).not.toHaveBeenCalled();
   });
 
-  it.each(['touch-cancel', 'view', 'selection', 'running', 'disconnect'] as const)(
-    'discards the entire preview on %s',
-    (cause) => {
-      const { s } = dragging();
-      if (cause === 'view') spatialSession(s).view = 'top';
-      if (cause === 'selection') selectOnly(s, 'a');
-      if (cause === 'running') s.running = true;
-      if (cause === 'disconnect') s.connected = false;
-      finishSpatialPointer(s, cause !== 'touch-cancel');
-      expect(s.send).not.toHaveBeenCalled();
-      expect(spatialSession(s).drag).toBeNull();
-      expect([...spatialPreviewParts(s)]).toEqual([...s.current.values()]);
-    },
-  );
+  const cancellations = ['touch-cancel', 'view', 'selection', 'running', 'disconnect'] as const;
+  it.each(cancellations)('discards the entire preview on %s', (cause) => {
+    const { s } = dragging();
+    const session = spatialSession(s);
+    if (cause === 'view') session.view = session.view === 'top' ? 'front' : 'top';
+    if (cause === 'selection') selectOnly(s, 'a');
+    if (cause === 'running') s.running = true;
+    if (cause === 'disconnect') s.connected = false;
+    finishSpatialPointer(s, cause !== 'touch-cancel');
+    expect(s.send).not.toHaveBeenCalled();
+    expect(spatialSession(s).drag).toBeNull();
+    expect([...spatialPreviewParts(s)]).toEqual([...s.current.values()]);
+  });
 
   it('does not preserve a preview after the send is refused', () => {
     const { s } = dragging(false);
