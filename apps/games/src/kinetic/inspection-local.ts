@@ -4,6 +4,8 @@ import { inspectPart } from '../shared/machine-inspection.ts';
 import { inspectionState } from './inspection-state.ts';
 import { runClient } from './run-control-state.ts';
 import { deliverLocalInspection, type LocalInspection } from './inspection-local-delivery.ts';
+import { inspectionCopy } from './inspection-copy.ts';
+import { replayCaptureText } from './replay-launcher-copy.ts';
 
 const contexts = new WeakMap<EditorState, LocalInspection>();
 export const hasLocalInspection = (s: EditorState) => contexts.has(s);
@@ -45,10 +47,10 @@ export async function captureLocalReplay(s: EditorState) {
   const entry = contexts.get(s),
     context = entry?.context,
     run = context?.run;
-  if (!context || !run || context.busy || context.unavailable) throw Error('Wait for the simulation to finish saving.');
-  if (run.phase === 'running') throw Error('Pause the simulation before capturing a replay.');
+  if (!context || !run || context.busy || context.unavailable) throw Error(replayCaptureText.saving);
+  if (run.phase === 'running') throw Error(replayCaptureText.pause);
   const checkpoint = context.persisted?.checkpoint;
-  if (!checkpoint || checkpoint.tick < 1) throw Error('Run or Step the machine before capturing a replay.');
+  if (!checkpoint || checkpoint.tick < 1) throw Error(replayCaptureText.run);
   const generation = context.generation,
     controlRev = run.controlRev;
   const { createReplayDocument } = await import('../shared/machine-replay-document.ts');
@@ -71,6 +73,6 @@ export async function captureLocalReplay(s: EditorState) {
     context.unavailable ||
     context.persisted?.checkpoint !== checkpoint
   )
-    throw Error('The simulation changed. Capture its current run again.');
+    throw Error(inspectionCopy().changed);
   return replay;
 }

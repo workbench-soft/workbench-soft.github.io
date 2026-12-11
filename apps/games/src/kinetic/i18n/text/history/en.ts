@@ -1,0 +1,26 @@
+import { forms } from '../../count-text.ts';
+
+export default {
+  reconnect: 'Reconnect to use your saved edit history.',
+  membership: 'Room membership is required to use edit history.',
+  viewer: 'View-only members cannot undo or redo edits.',
+  runBlocked: 'Wait for the saved simulation action before using edit history.',
+  reset: 'Reset the simulation before using undo or redo.',
+  unsupported: 'Undo and redo are unavailable in this room. Reconnect to check support.',
+  storageError: 'Local edit storage is unavailable. Reload before using history.',
+  storageLoading: 'Opening local edit storage before using history.',
+  pending: 'Wait for the pending edit to be confirmed before using history.',
+  waiting: 'Waiting for your saved edit history.',
+  undo: 'Undo',
+  redo: 'Redo',
+  nothingUndo: 'Nothing to undo in your saved history.',
+  nothingRedo: 'Nothing to redo in your saved history.',
+  limitsUndo: 'Undo cannot restore this change within the current scene limits.',
+  limitsRedo: 'Redo cannot restore this change within the current scene limits.',
+  changedUndo: 'Undo is unavailable because these parts or connections changed.',
+  changedRedo: 'Redo is unavailable because these parts or connections changed.',
+  undoSteps: forms('{n} undo step', '{n} undo steps'),
+  redoSteps: forms('{n} redo step', '{n} redo steps'),
+  title: 'Your edit history',
+  changed: 'Your saved history changed. Review the latest action before trying again.',
+};

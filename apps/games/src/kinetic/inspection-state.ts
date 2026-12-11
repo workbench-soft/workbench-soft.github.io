@@ -1,6 +1,7 @@
 import type { InspectionFrame } from '../shared/machine-inspection-protocol.ts';
 import type { EditorState } from './state.ts';
 import { runClient } from './run-control-state.ts';
+import { inspectionCopy } from './inspection-copy.ts';
 
 export type InspectionState = {
   enabled: boolean;
@@ -51,7 +52,7 @@ export function acceptInspection(s: EditorState, frame: InspectionFrame) {
   )
     return false;
   state.frame = frame;
-  state.message = frame.observation ? undefined : 'This part is no longer available. Select another part.';
+  state.message = frame.observation ? undefined : inspectionCopy().partGone;
   state.notify?.();
   s.invalidate();
   return true;

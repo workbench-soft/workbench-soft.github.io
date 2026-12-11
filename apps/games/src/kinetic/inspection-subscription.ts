@@ -2,6 +2,7 @@ import { inspectionState } from './inspection-state.ts';
 import type { EditorState } from './state.ts';
 import { refreshLocalInspection, hasLocalInspection } from './inspection-local.ts';
 import { replayIsOpen } from './replay-presence.ts';
+import { inspectionCopy } from './inspection-copy.ts';
 
 export function stopInspection(s: EditorState) {
   const state = inspectionState(s);
@@ -49,6 +50,6 @@ export function syncInspection(s: EditorState) {
     s.socket.send(JSON.stringify({ t: 'inspect-subscribe', v: 1, requestId: state.requestId, partId: state.partId }));
   } catch {
     stopInspection(s);
-    state.message = 'Connection interrupted. Reconnect to resume inspection.';
+    state.message = inspectionCopy().interrupted;
   }
 }
