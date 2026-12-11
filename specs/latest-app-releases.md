@@ -17,7 +17,7 @@ Before removing an older release, the workflow checks that the newer release car
 
 ## How it runs
 
-The `Retain latest app releases` workflow runs on publication and hourly. A manual run defaults to preview. It uses the download repository's GitHub token and needs no machine account. The preview prints the release that replaces each removal candidate.
+The `Retain latest app releases` workflow runs on publication and hourly. A manual run defaults to preview. A publication run retries the listing for up to 2 minutes when an older version is still available and its replacement is missing from the plan. It uses the download repository's GitHub token and needs no machine account. The preview prints the release that replaces each removal candidate.
 
 The Actions reports that CI uploads use a separate storage pool. Release retention handles downloads in GitHub Releases.
 
@@ -27,3 +27,7 @@ The Actions reports that CI uploads use a separate storage pool. Release retenti
 
 - **Workflow** add a publication trigger, an hourly run and a manual preview.
 - **Policy** test numeric order, preserved aliases and incomplete replacements.
+
+### 2026-12-11 Retry after a publication event
+
+The Windows release event can appear before its uploaded files are visible in the release list. The workflow checks the list again before falling back to the hourly schedule.

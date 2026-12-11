@@ -1,6 +1,7 @@
 import { execFileSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import { setTimeout } from 'node:timers/promises';
-import { hasReplacementFor, releasesToPrune, type Release } from './app-release-retention.ts';
+import { awaitingReleaseAssets, hasReplacementFor, releasesToPrune, type Release } from './app-release-retention.ts';
 
 const repository = 'workbench-soft/workbench-soft.github.io';
 const apply = process.argv.includes('--apply');
@@ -13,8 +14,23 @@ function api(...args: string[]): string {
 }
 
 const endpoint = `repos/${repository}/releases`;
-const pages = JSON.parse(api('--paginate', '--slurp', `${endpoint}?per_page=100`)) as Release[][];
-const plan = releasesToPrune(pages.flat());
+function listReleases(): Release[] {
+  const pages = JSON.parse(api('--paginate', '--slurp', `${endpoint}?per_page=100`)) as Release[][];
+  return pages.flat();
+}
+
+const eventPath = process.env.GITHUB_EVENT_PATH;
+const event: { release?: { tag_name?: string } } | undefined =
+  process.env.GITHUB_EVENT_NAME === 'release' && eventPath ? JSON.parse(readFileSync(eventPath, 'utf8')) : undefined;
+const tag = event?.release?.tag_name;
+let releases = listReleases();
+let plan = releasesToPrune(releases);
+for (let retry = 0; tag && retry < 6 && awaitingReleaseAssets(releases, plan, tag); retry++) {
+  console.log(`Waiting for the uploaded replacement for ${tag}`);
+  await setTimeout(20_000);
+  releases = listReleases();
+  plan = releasesToPrune(releases);
+}
 
 for (const { latest, old } of plan) {
   for (const candidate of old) {
