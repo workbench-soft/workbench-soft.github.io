@@ -1,0 +1,25 @@
+export default {
+  manage: 'Manage mission sharing',
+  note: 'Links grant access to this exact revision for seven days. The reference solution stays private.',
+  legend: 'Share a verified revision',
+  revision: 'Revision to share',
+  mode: 'Access mode',
+  options: {
+    player: 'Player: build and test locally',
+    viewer: 'Viewer: inspect only',
+    editor: 'Editor: create a private remix',
+  },
+  modes: { player: 'player', viewer: 'viewer', editor: 'editor' },
+  generate: 'Generate or replace {mode} link',
+  revoke: 'Revoke {mode} link',
+  copy: 'Copy this {mode} link',
+  expires: 'Expires {time}.',
+  keep: 'Keep this link somewhere safe. It is not stored in plain text on the server.',
+  generating: 'Generating {mode} link…',
+  revoking: 'Revoking access…',
+  ready: 'Link ready. Any previous link for this revision and mode is now invalid.',
+  revoked: 'Link revoked. Previously downloaded copies remain.',
+  editorRegion: 'Shared mission editor',
+  editorIntro:
+    'Editor access · Create your own private draft from your construction. The original mission cannot be changed.',
+};

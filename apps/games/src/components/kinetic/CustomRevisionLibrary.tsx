@@ -5,6 +5,8 @@ import { CustomShareControls } from './CustomShareControls.tsx';
 import { useCustomRevisionLibrary } from './use-custom-revision-library.ts';
 import { CustomRevisionVersion } from './CustomRevisionVersion.tsx';
 import { lineageCopy } from '../../kinetic/custom-lineage-copy.ts';
+import { customRevisionLibraryCopy } from '../../kinetic/custom-revision-library-copy.ts';
+import { fill } from '../../kinetic/i18n/define.ts';
 
 type Props = { profileId: string; client?: CustomRevisionClient; shareClient?: CustomShareClient };
 export function CustomRevisionLibrary({ profileId, client, shareClient }: Props) {
@@ -15,17 +17,18 @@ export function CustomRevisionLibrary({ profileId, client, shareClient }: Props)
   const current = revisions?.find((item) => item.revisionId === selected);
   const earlier = revisions?.find((item) => item.revisionId === current?.previousRevisionId);
   const lineage = lineageCopy();
+  const t = customRevisionLibraryCopy();
   return (
-    <details class="custom-publication-disclosure">
-      <summary>Your verified private missions</summary>
-      <p>Find previously verified revisions by name. Nothing is shared until you generate a player link.</p>
+    <details class="custom-publication-disclosure" lang={t.lang}>
+      <summary>{t.summary}</summary>
+      <p>{t.intro}</p>
       <button type="button" disabled={busy} onClick={refresh}>
-        {revisions ? 'Refresh private mission library' : 'Load saved revisions'}
+        {revisions ? t.refresh : t.load}
       </button>
       <output aria-live="polite">{message}</output>
       {!!revisions?.length && (
         <label>
-          Select a saved revision
+          {t.select}
           <select value={selected} disabled={busy} onChange={(event) => setSelected(event.currentTarget.value)}>
             {revisions.map((item) => (
               <option key={item.revisionId} value={item.revisionId}>
@@ -36,10 +39,10 @@ export function CustomRevisionLibrary({ profileId, client, shareClient }: Props)
         </label>
       )}
       {current && (
-        <section aria-label="Selected private revision">
+        <section aria-label={t.selected}>
           <h4>{current.title}</h4>
           <p>{current.description}</p>
-          <p>Player part budget: {current.budget}</p>
+          <p>{fill(t.budget, { n: current.budget })}</p>
           {current.previousRevisionId && (
             <p lang={lineage.lang}>
               {lineage.format('earlier', {
@@ -48,7 +51,7 @@ export function CustomRevisionLibrary({ profileId, client, shareClient }: Props)
             </p>
           )}
           <button type="button" disabled={busy} onClick={download}>
-            Download player challenge
+            {t.download}
           </button>
           <CustomShareControls
             key={current.revisionId}

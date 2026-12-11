@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { customShareClient, type CustomShareClient } from '../../kinetic/custom-share-client.ts';
 import type { CustomShareMode } from '../../shared/machine-custom-share-mode.ts';
 import { customShareLink, validCustomRevisionId } from '../../kinetic/custom-share-address.ts';
+import { customShareCopy } from '../../kinetic/custom-share-copy.ts';
+import { fill } from '../../kinetic/i18n/define.ts';
 
 export function useCustomShare(profileId: string, initialRevision = '', client?: CustomShareClient) {
   const api = useRef(client ?? customShareClient()).current;
@@ -37,12 +39,13 @@ export function useCustomShare(profileId: string, initialRevision = '', client?:
     pending.current = controller;
     setBusy(true);
     setLink(undefined);
-    setMessage(revoke ? 'Revoking access…' : 'Generating ' + mode + ' link…');
+    const t = customShareCopy();
+    setMessage(revoke ? t.revoking : fill(t.generating, { mode: t.modes[mode] }));
     try {
       if (revoke) {
         if (mode !== 'player') await api.revoke(profileId, revision, controller.signal, mode);
         else await api.revoke(profileId, revision, controller.signal);
-        if (!controller.signal.aborted) setMessage('Link revoked. Previously downloaded copies remain.');
+        if (!controller.signal.aborted) setMessage(t.revoked);
       } else {
         const result =
           mode !== 'player'
@@ -50,7 +53,7 @@ export function useCustomShare(profileId: string, initialRevision = '', client?:
             : await api.issue(profileId, revision, controller.signal);
         if (controller.signal.aborted) return;
         setLink({ url: customShareLink(location.origin, result.code), expiresAt: result.expiresAt });
-        setMessage('Link ready. Any previous link for this revision and mode is now invalid.');
+        setMessage(t.ready);
       }
     } catch (error) {
       if (!controller.signal.aborted) setMessage(error instanceof Error ? error.message : 'Unable to update access.');

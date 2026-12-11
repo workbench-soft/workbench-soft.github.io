@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { CustomPublicationClient } from '../../kinetic/custom-publication-client.ts';
 import { readCustomPublicationFiles } from '../../kinetic/custom-publication-files.ts';
+import { customPublicationCopy } from '../../kinetic/custom-publication-copy.ts';
 
 export function useCustomPublication(profileId: string, client: CustomPublicationClient) {
   const [draft, setDraft] = useState<File>();
@@ -29,15 +30,16 @@ export function useCustomPublication(profileId: string, client: CustomPublicatio
     pending.current = controller;
     setBusy(true);
     setRevision(undefined);
-    setMessage('Checking the two mission files…');
+    const t = customPublicationCopy();
+    setMessage(t.checking);
     try {
       const submission = await readCustomPublicationFiles(draft, attempt);
       controller.signal.throwIfAborted();
-      setMessage('Server is replaying your player attempt…');
+      setMessage(t.replaying);
       const result = await client.submit(profileId, submission, controller.signal);
       if (pending.current !== controller || controller.signal.aborted) return;
       setRevision(result.revisionId);
-      setMessage(result.kind === 'existing' ? 'Verified revision already exists.' : 'Verified private revision saved.');
+      setMessage(result.kind === 'existing' ? t.exists : t.saved);
     } catch (error) {
       if (!controller.signal.aborted) setMessage(error instanceof Error ? error.message : 'Verification failed.');
     } finally {
@@ -51,7 +53,7 @@ export function useCustomPublication(profileId: string, client: CustomPublicatio
     pending.current?.abort();
     pending.current = undefined;
     setBusy(false);
-    setMessage('Stopped waiting. The server may still finish verification; retry after the cooldown.');
+    setMessage(customPublicationCopy().stopped);
   }
   return { ready: !!draft && !!attempt, busy, message, revision, select, submit, cancel };
 }

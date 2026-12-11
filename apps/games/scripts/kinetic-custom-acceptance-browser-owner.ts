@@ -39,7 +39,7 @@ export async function publishInBrowser(page: Page) {
   assert.equal(await panel.getByLabel('Verified private revision ID').inputValue(), revisionId);
   await panel.getByText('Your verified private missions', { exact: true }).click();
   await panel.getByRole('button', { name: 'Load saved revisions' }).press('Enter');
-  await panel.getByText('1 verified revisions loaded.', { exact: true }).waitFor();
+  await panel.getByText('1 verified revision loaded.', { exact: true }).waitFor();
   await panel.getByLabel('Select a saved revision').waitFor({ state: 'visible' });
   assert.equal(await panel.getByLabel('Select a saved revision').inputValue(), revisionId);
   const selected = panel.getByRole('region', { name: 'Selected private revision' });
