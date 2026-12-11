@@ -7,6 +7,8 @@ import { HISTORY_CAPABILITY } from './machine-history-command.ts';
 import { FRAGMENT_CAPABILITY } from './machine-fragment-command.ts';
 import { GROUP_ACTIONS_CAPABILITY } from './machine-group-command.ts';
 import { ARRANGE_CAPABILITY } from './machine-arrange-command.ts';
+import { SPATIAL_DEPTH, spaceOf } from './machine-space.ts';
+import { spatialGroupClear } from './machine-terrain-spatial.ts';
 
 export const TRANSLATE_PARTS = 'translate-parts';
 export const EDIT_CAPABILITIES: readonly string[] = Object.freeze([
@@ -17,7 +19,7 @@ export const EDIT_CAPABILITIES: readonly string[] = Object.freeze([
   ARRANGE_CAPABILITY,
   PART_GROUPS_CAPABILITY,
 ]);
-export type TranslateParts = { t: typeof TRANSLATE_PARTS; bases: Part[]; dx: number; dy: number };
+export type TranslateParts = { t: typeof TRANSLATE_PARTS; bases: Part[]; dx: number; dy: number; dz?: number };
 
 export function isTranslateParts(value: unknown): value is TranslateParts {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return false;
@@ -32,7 +34,9 @@ export function isTranslateParts(value: unknown): value is TranslateParts {
     !Number.isFinite(edit.dx) ||
     !Number.isFinite(edit.dy) ||
     Math.abs(edit.dx) > 2 * WORLD ||
-    Math.abs(edit.dy) > 2 * WORLD
+    Math.abs(edit.dy) > 2 * WORLD ||
+    (edit.dz !== undefined &&
+      (typeof edit.dz !== 'number' || !Number.isFinite(edit.dz) || Math.abs(edit.dz) > 2 * SPATIAL_DEPTH))
   )
     return false;
   const ids = new Set<string>();
@@ -45,7 +49,10 @@ export function isTranslateParts(value: unknown): value is TranslateParts {
 
 // Validate every member before replacing any part; links and unselected parts stay intact.
 export function applyTranslateParts(design: Blueprint, level: number, value: unknown): boolean {
-  if (!isTranslateParts(value) || (value.dx === 0 && value.dy === 0)) return false;
+  if (!isTranslateParts(value)) return false;
+  const dz = value.dz ?? 0;
+  const spatial = spaceOf(design) === 'spatial';
+  if ((!spatial && value.dz !== undefined) || (!value.dx && !value.dy && !dz)) return false;
   const current = new Map(design.parts.map((part) => [part.id, part]));
   const moved = new Map<string, Part>();
   let changed = false;
@@ -53,17 +60,23 @@ export function applyTranslateParts(design: Blueprint, level: number, value: unk
     const part = current.get(base.id);
     if (!part || locked(part.id) || !samePose(part, base) || (level !== -1 && hasMechanicalSettings(part)))
       return false;
-    const next = copyPart({ ...part, x: part.x + value.dx, y: part.y + value.dy });
+    const next = copyPart({
+      ...part,
+      x: part.x + value.dx,
+      y: part.y + value.dy,
+      ...(dz ? { z: (part.z ?? 0) + dz } : {}),
+    });
     if (!isPart(next)) return false;
-    changed ||= next.x !== part.x || next.y !== part.y;
+    changed ||= next.x !== part.x || next.y !== part.y || next.z !== part.z;
     moved.set(part.id, next);
   }
-  if (!changed) return false;
+  if (!changed || (spatial && !spatialGroupClear(design.parts, moved))) return false;
   design.parts = design.parts.map((part) => moved.get(part.id) ?? part);
   return true;
 }
 
 export function translatePartsSignature(edit: TranslateParts) {
   const bases = edit.bases.toSorted((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
-  return [edit.dx, edit.dy, bases.map(partSignature)];
+  // Never alter a historical planar receipt fingerprint.
+  return [edit.dx, edit.dy, bases.map(partSignature), ...(edit.dz === undefined ? [] : [edit.dz])];
 }

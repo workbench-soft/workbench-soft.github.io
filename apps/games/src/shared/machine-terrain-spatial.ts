@@ -26,6 +26,16 @@ export function partBox(part: Part): OrientedBox {
   );
 }
 
+/** A rigidly translated group may retain internal contacts, but cannot overlap stationary bodies. */
+export function spatialGroupClear(parts: readonly Part[], moved: ReadonlyMap<string, Part>): boolean {
+  const still = parts.filter((part) => !moved.has(part.id)).map(partBox);
+  for (const part of moved.values()) {
+    const candidate = partBox(part);
+    if (still.some((other) => boxesOverlap(candidate, other, TOUCH))) return false;
+  }
+  return true;
+}
+
 /** True when a part posed in a spatial mission stands inside the wall in all three axes. */
 export function spatialWallHit(piece: TerrainPiece, part: Part): boolean {
   const wall = box(

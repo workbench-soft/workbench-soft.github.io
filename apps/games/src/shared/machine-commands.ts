@@ -22,6 +22,7 @@ export type Command = {
   ids?: string[];
   dx?: number;
   dy?: number;
+  dz?: number;
   id?: string;
   from?: string;
   to?: string;

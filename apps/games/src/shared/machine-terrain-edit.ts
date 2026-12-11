@@ -13,7 +13,13 @@ export function placementRejection(design: Blueprint): PlacementCode | undefined
   return rejections.get(design);
 }
 
-const samePose = (a: Part | undefined, b: Part) => !!a && a.x === b.x && a.y === b.y && a.a === b.a;
+const samePose = (a: Part | undefined, b: Part) =>
+  !!a &&
+  a.x === b.x &&
+  a.y === b.y &&
+  a.a === b.a &&
+  a.z === b.z &&
+  JSON.stringify(a.q) === JSON.stringify(b.q);
 
 function adjustEdit(design: Blueprint, level: Level, msg: Command): boolean {
   const next = msg.part!;
