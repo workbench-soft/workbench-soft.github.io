@@ -1,6 +1,7 @@
 import { PARTS, type Blueprint } from '../../shared/machine.ts';
 import { CUSTOM_EXTRA_GOAL_LIMIT, type CustomExtraGoal } from '../../shared/machine-custom-goals.ts';
 import { objectiveCopy } from '../../kinetic/custom-objective-copy.ts';
+import { partName } from '../../kinetic/part-name.ts';
 
 type Props = {
   design: Blueprint;
@@ -44,7 +45,7 @@ export function CustomMissionObjectives({ design, target, goals, onChange }: Pro
                   .filter((part) => part.id === goal.partId || !goals.some((other) => other.partId === part.id))
                   .map((part) => (
                     <option key={part.id} value={part.id}>
-                      {PARTS[part.kind].name} ({Math.round(part.x)}, {Math.round(part.y)})
+                      {partName(part.kind)} ({Math.round(part.x)}, {Math.round(part.y)})
                     </option>
                   ))}
               </select>

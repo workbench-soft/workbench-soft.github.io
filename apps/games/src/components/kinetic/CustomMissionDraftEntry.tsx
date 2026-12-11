@@ -3,6 +3,7 @@ import type { Blueprint } from '../../shared/machine.ts';
 import type { CustomDraftOptions } from '../../shared/machine-custom-draft.ts';
 import { readPrivateMission } from '../../kinetic/custom-mission-draft-file.ts';
 import { CustomMissionDraftPanel } from './CustomMissionDraftPanel.tsx';
+import { customAuthoringCopy } from '../../kinetic/custom-authoring-copy.ts';
 
 type Editor = { design: Blueprint; options?: CustomDraftOptions };
 
@@ -14,6 +15,7 @@ export function CustomMissionDraftEntry({ snapshot }: { snapshot?: () => Bluepri
   const createButton = useRef<HTMLButtonElement>(null);
   const fileInput = useRef<HTMLInputElement>(null);
   const returnFocus = useRef<'create' | 'import' | undefined>(undefined);
+  const t = customAuthoringCopy();
   useEffect(
     () => () => {
       pending.current = undefined;
@@ -30,7 +32,7 @@ export function CustomMissionDraftEntry({ snapshot }: { snapshot?: () => Bluepri
     if (pending.current) return;
     const current = snapshot?.();
     if (!current || current.links.length) {
-      setMessage('Open an editable free workshop without connections and stop the simulation first.');
+      setMessage(t.needWorkshop);
       return;
     }
     setMessage('');
@@ -43,7 +45,7 @@ export function CustomMissionDraftEntry({ snapshot }: { snapshot?: () => Bluepri
     const request = {};
     pending.current = request;
     setBusy(true);
-    setMessage('Reading private mission draft…');
+    setMessage(t.reading);
     try {
       const next = await readPrivateMission(file);
       if (pending.current !== request) return;
@@ -67,11 +69,11 @@ export function CustomMissionDraftEntry({ snapshot }: { snapshot?: () => Bluepri
         <div class="campaign-actions">
           {snapshot && (
             <button ref={createButton} type="button" disabled={busy} onClick={capture}>
-              Create private delivery mission
+              {t.create}
             </button>
           )}
           <label>
-            Reopen private mission draft
+            {t.reopen}
             <input
               ref={fileInput}
               type="file"

@@ -1,12 +1,17 @@
 import { useState } from 'preact/hooks';
 import { PARTS, type Kind } from '../../shared/machine.ts';
 import type { CustomStock } from '../../shared/machine-custom-stock.ts';
+import { partName } from '../../kinetic/part-name.ts';
+import { customAuthoringCopy } from '../../kinetic/custom-authoring-copy.ts';
+import { fill } from '../../kinetic/i18n/define.ts';
 
 type Props = { stock: CustomStock; onChange: (stock: CustomStock) => void };
-const kinds = (Object.keys(PARTS) as Kind[]).toSorted((a, b) => PARTS[a].name.localeCompare(PARTS[b].name));
+const allKinds = Object.keys(PARTS) as Kind[];
 
 export function CustomMissionStockFields({ stock, onChange }: Props) {
   const [selected, setSelected] = useState<Kind | ''>('');
+  const t = customAuthoringCopy();
+  const kinds = allKinds.toSorted((a, b) => partName(a).localeCompare(partName(b), t.lang));
   const included = kinds.filter((kind) => Object.hasOwn(stock.inventory, kind));
   function remove(kind: Kind) {
     const inventory = { ...stock.inventory };
@@ -18,7 +23,7 @@ export function CustomMissionStockFields({ stock, onChange }: Props) {
       {included.map((kind) => (
         <div key={kind}>
           <label>
-            {PARTS[kind].name} stock
+            {fill(t.stockOf, { part: partName(kind) })}
             <input
               type="number"
               name={'stock-' + kind}
@@ -31,20 +36,20 @@ export function CustomMissionStockFields({ stock, onChange }: Props) {
               }
             />
           </label>
-          <button type="button" onClick={() => remove(kind)} aria-label={'Remove ' + PARTS[kind].name + ' from stock'}>
-            Remove
+          <button type="button" onClick={() => remove(kind)} aria-label={fill(t.removeFrom, { part: partName(kind) })}>
+            {t.remove}
           </button>
         </div>
       ))}
       <label>
-        Add available part type
+        {t.addType}
         <select value={selected} onChange={(event) => setSelected(event.currentTarget.value as Kind | '')}>
-          <option value="">Choose a part type</option>
+          <option value="">{t.chooseType}</option>
           {kinds
             .filter((kind) => !Object.hasOwn(stock.inventory, kind))
             .map((kind) => (
               <option key={kind} value={kind}>
-                {PARTS[kind].name}
+                {partName(kind)}
               </option>
             ))}
         </select>
@@ -58,7 +63,7 @@ export function CustomMissionStockFields({ stock, onChange }: Props) {
           setSelected('');
         }}
       >
-        Add to stock
+        {t.add}
       </button>
     </>
   );
