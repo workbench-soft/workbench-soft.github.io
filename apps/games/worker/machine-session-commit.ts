@@ -68,7 +68,7 @@ export async function commitSession(
     [HISTORY_KEY]: history,
     [RUN_CONTROLS_KEY]: controls,
     ...(checkpoint ? { [CHECKPOINT_KEY]: checkpoint } : {}),
-  });
+  }, { record: session.record, receipts: entries });
   session.campaign.committed(progress);
   session.history.committed(history);
   session.rounds.committed(round);

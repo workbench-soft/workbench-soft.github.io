@@ -52,11 +52,17 @@ export function readReceiptJournals(entries: ReadonlyMap<string, unknown>, rev: 
   ];
 }
 
-export function receiptWrites(entries: EditReceipt[]) {
-  return {
-    [RECEIPTS_KEY]: entries.filter((entry) => entry.actorId === undefined),
-    [MEMBER_RECEIPTS_KEY]: entries.filter((entry) => entry.actorId !== undefined),
-  };
+const same = (a: EditReceipt[], b: EditReceipt[]) => a.length === b.length && a.every((entry, i) => entry === b[i]);
+
+/** An edit appends to one journal; the other one keeps its stored value and costs no row. */
+export function receiptWrites(entries: EditReceipt[], previous?: EditReceipt[]) {
+  const writes: Record<string, EditReceipt[]> = {};
+  for (const [key, scoped] of [[RECEIPTS_KEY, false], [MEMBER_RECEIPTS_KEY, true]] as const) {
+    const journal = entries.filter((entry) => (entry.actorId !== undefined) === scoped);
+    const before = previous?.filter((entry) => (entry.actorId !== undefined) === scoped);
+    if (!before || !same(journal, before)) writes[key] = journal;
+  }
+  return writes;
 }
 
 export function appendReceipt(entries: EditReceipt[], receipt: EditReceipt): EditReceipt[] {
