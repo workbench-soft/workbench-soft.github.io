@@ -60,11 +60,7 @@ export class LocalDraftController {
       ({ draft: this.draft, status, saved } = result);
       if ('snapshot' in write && !saved) this.hooks.notice(deleteCopy().failed);
     } catch {
-      this.hooks.notice(
-        'command' in write
-          ? localProjectCopy().savingFailed
-          : deleteCopy().failed,
-      );
+      this.hooks.notice('command' in write ? localProjectCopy().savingFailed : deleteCopy().failed);
     }
     if (status !== 'local-saved' && status !== 'local-conflict-saved' && 'attempted' in write)
       this.recovery = write.attempted.backup;

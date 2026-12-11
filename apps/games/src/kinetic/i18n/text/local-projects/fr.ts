@@ -4,7 +4,8 @@ export default {
   draftName: 'Brouillon local',
   draftChanged: 'Le brouillon a changé. Actualise et réessaie.',
   limit: 'Limite de brouillons locaux atteinte. Exporte et supprime d’abord un ancien brouillon.',
-  closeTabs: 'Ferme les autres onglets Kinetic, puis rouvre les projets locaux pour terminer la mise à niveau du stockage.',
+  closeTabs:
+    'Ferme les autres onglets Kinetic, puis rouvre les projets locaux pour terminer la mise à niveau du stockage.',
   damaged: 'Les données du projet sont endommagées ou d’une version non prise en charge.',
   changedOrFailed: 'Le projet a changé ou n’a pas pu être mis à jour. Actualise et réessaie.',
   noRecovery: 'Aucune modification tentée à récupérer.',
@@ -23,7 +24,8 @@ export default {
   localOnly: 'Local uniquement',
   unavailable: 'Projet local indisponible',
   chooseAnother: 'Choisis ou récupère un autre projet local. Aucun atelier en ligne n’a été ouvert.',
-  stayOnDevice: 'Les modifications et résultats d’entraînement restent sur cet appareil. Exporte une sauvegarde pour garder une autre copie.',
+  stayOnDevice:
+    'Les modifications et résultats d’entraînement restent sur cet appareil. Exporte une sauvegarde pour garder une autre copie.',
   refreshFailed: 'Ce projet local n’a pas pu être actualisé. Exporte sa copie enregistrée avant de le rouvrir.',
   status: 'Projet local',
 } satisfies typeof en;

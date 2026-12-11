@@ -23,7 +23,9 @@ export default {
   localOnly: 'Bare lokalt',
   unavailable: 'Lokalt prosjekt utilgjengelig',
   chooseAnother: 'Velg eller gjenopprett et annet lokalt prosjekt. Ingen nettbasert verksted ble åpnet.',
-  stayOnDevice: 'Endringer og øvingsresultater blir på denne enheten. Eksporter en sikkerhetskopi for å beholde en ekstra kopi.',
-  refreshFailed: 'Dette lokale prosjektet kunne ikke oppdateres. Eksporter den lagrede kopien før du åpner det på nytt.',
+  stayOnDevice:
+    'Endringer og øvingsresultater blir på denne enheten. Eksporter en sikkerhetskopi for å beholde en ekstra kopi.',
+  refreshFailed:
+    'Dette lokale prosjektet kunne ikke oppdateres. Eksporter den lagrede kopien før du åpner det på nytt.',
   status: 'Lokalt prosjekt',
 } satisfies typeof en;
