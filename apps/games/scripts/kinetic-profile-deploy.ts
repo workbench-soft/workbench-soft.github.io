@@ -20,6 +20,7 @@ import {
 } from './kinetic-publication-deploy-policy.ts';
 import { verifyDeployedPublication } from './kinetic-release-publication-activation.ts';
 import { planCommunityRollout } from './kinetic-community-rollout.ts';
+import { reportDeployFailure } from './kinetic-deploy-failure.ts';
 
 async function settings() {
   const account = process.env.CLOUDFLARE_ACCOUNT_ID;
@@ -31,7 +32,7 @@ async function settings() {
     redirect: 'error',
     signal: AbortSignal.timeout(15000),
   });
-  if (!response.ok) throw Error('Worker settings request failed');
+  if (!response.ok) throw Error('Worker settings request failed (HTTP ' + response.status + ')');
   return deploymentBindings(await response.json());
 }
 
@@ -93,8 +94,6 @@ async function deploy() {
 }
 try {
   await deploy();
-} catch {
-  // Do not log API responses, generated secret values or exceptions from tools.
-  console.error('Games deployment or profile binding verification failed.');
-  process.exitCode = 1;
+} catch (error) {
+  reportDeployFailure(error);
 }
