@@ -2372,7 +2372,8 @@ the Durable Object write quota.
 - **CH01–CH03** в main: модель [#1640](https://github.com/workbench-soft/workbench-soft.github.io/pull/1640), проверка размещения [#1647](https://github.com/workbench-soft/workbench-soft.github.io/pull/1647), физика и показ [#1654](https://github.com/workbench-soft/workbench-soft.github.io/pull/1654).
 - **CH04** глава 11 «Tunnels & Niches» в [#1668](https://github.com/workbench-soft/workbench-soft.github.io/pull/1668): 12 своих миссий, эталоны через `verifyReference`, C02 ±8 и ±5°, пустое поле и обходы проигрывают. Main Checks и Pages на 6d4a6d66 зелёные; браузерный шард `catalogue` сыграл «Kicker niche» до лунки.
 - **Материалы** стен `stone`, `brick`, `wood`, `dirt`, `metal`, `rubber`; земля гасит отскок и качение. Разрушение кирпича и дерева ведёт W18 G01.
-- **CH05** BLOCKED на W16: объёмный мир пока без зон и дверей `terrain`.
+- **CH05** DONE: зоны, двери A11 и тоннель в объёме в [#1718](https://github.com/workbench-soft/workbench-soft.github.io/pull/1718) (main 019761a9, Games deploy проверен повторным прогоном 48716571609); 8 объёмных миссий в [#1724](https://github.com/workbench-soft/workbench-soft.github.io/pull/1724), 42 теста миссий, браузерный смоук `W17_CH05_MISSION` прошёл «Ceiling fan niche» до лунки.
+- **Вручную** плейтесты объёмных миссий и телефон не проводились.
 - **Вручную** плейтесты C02 по главе 11 не проводились.
 
 ## W01 / Q03, E03, E04 — observability, baselines and drift (2026-12-11)
