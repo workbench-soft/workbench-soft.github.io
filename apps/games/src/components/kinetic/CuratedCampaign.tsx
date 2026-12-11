@@ -10,6 +10,8 @@ import type { RecentProject } from '../../kinetic/recent-project-record.ts';
 import { useCampaignSkips } from './use-campaign-skips.ts';
 import type { GuestProfile } from '../../kinetic/guest-profile-client.ts';
 import type { CampaignRecord } from '../../kinetic/campaign-notebook.ts';
+import { campaignBrowserCopy } from './campaign-browser-copy.ts';
+import { countText } from './count-text.ts';
 
 type Props = {
   current: number;
@@ -37,9 +39,10 @@ export function CuratedCampaign(props: Props) {
   const skips = useCampaignSkips();
   const recommendation = recommendedPathMission(completed, skips);
   const records = shared || personal ? [] : props.records;
+  const t = campaignBrowserCopy();
   return (
     <>
-      <p>Build from gravity experiments to complete causal machines. Difficulty and time are author estimates.</p>
+      <p>{t.intro}</p>
       <CampaignProgressScope
         shared={shared}
         history={props.roomHistory}
@@ -57,9 +60,9 @@ export function CuratedCampaign(props: Props) {
       />
       {recommendation && recommendation.id !== props.current && (
         <p class="campaign-recommendation">
-          Recommended: <strong>{recommendation.title}</strong>{' '}
+          {t.recommended} <strong>{recommendation.title}</strong>{' '}
           <button type="button" disabled={!props.connected} onClick={() => props.onChoose(recommendation.id)}>
-            Start recommended mission
+            {t.startRecommended}
           </button>
         </p>
       )}
@@ -72,12 +75,12 @@ export function CuratedCampaign(props: Props) {
         onSelect={(chapter) => setFilters({ ...filters, chapter })}
       />
       <CampaignFilters value={filters} onChange={setFilters} />
-      <output aria-live="polite">{missions.length} missions shown</output>
+      <output aria-live="polite">{countText(t.lang, missions.length, t.shown)}</output>
       {!missions.length && (
         <p>
-          No missions match.{' '}
+          {t.noMatch}{' '}
           <button type="button" onClick={() => setFilters(initialCampaignFilters())}>
-            Clear campaign filters
+            {t.clear}
           </button>
         </p>
       )}

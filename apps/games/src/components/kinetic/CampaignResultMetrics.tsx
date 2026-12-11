@@ -1,12 +1,13 @@
 import { PARTS, type Kind } from '../../shared/machine.ts';
 import type { CampaignResult } from '../../kinetic/campaign-notebook-result.ts';
+import { campaignRunCopy } from './campaign-run-copy.ts';
+import { fill } from '../../kinetic/i18n/define.ts';
 
 export function CampaignResultMetrics({ result }: { result: CampaignResult }) {
+  const t = campaignRunCopy();
   return (
-    <section aria-label="Best practice result">
-      <p>
-        Best practice run: {(result.elapsedMs / 1000).toFixed(1)} seconds. Fewer parts rank first; time breaks a tie.
-      </p>
+    <section aria-label={t.bestResult}>
+      <p>{fill(t.bestRun, { s: (result.elapsedMs / 1000).toFixed(1) })}</p>
       {result.parts ? (
         <ul>
           {Object.entries(result.inventory).map(([kind, count]) => (
@@ -16,9 +17,9 @@ export function CampaignResultMetrics({ result }: { result: CampaignResult }) {
           ))}
         </ul>
       ) : (
-        <p>No player-placed parts used.</p>
+        <p>{t.noParts}</p>
       )}
-      <p>These results stay personal. Room verification comes from the server.</p>
+      <p>{t.personal}</p>
     </section>
   );
 }

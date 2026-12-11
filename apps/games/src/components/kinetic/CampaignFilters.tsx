@@ -1,66 +1,73 @@
 import { CAMPAIGN_CHAPTERS, CURATED_CAMPAIGN } from '../../shared/machine-curated-campaign.ts';
 import type { CampaignFilters as Filters } from '../../kinetic/campaign-browser-model.ts';
+import { campaignBrowserCopy } from './campaign-browser-copy.ts';
+import { chapterCopy } from '../../kinetic/chapter-copy.ts';
+import { difficultyName, mapCopy } from '../../kinetic/map-copy.ts';
+import type { MissionDifficulty } from '../../shared/machine-curated-types.ts';
 
 type Props = { value: Filters; onChange: (next: Filters) => void };
 const concepts = [...new Set(CURATED_CAMPAIGN.flatMap((mission) => mission.concepts))].toSorted();
-const difficulties = ['Foundation', 'Apprentice', 'Engineer', 'Inventor', 'Master'];
+const difficulties: MissionDifficulty[] = ['Foundation', 'Apprentice', 'Engineer', 'Inventor', 'Master'];
 
 export function CampaignFilters({ value, onChange }: Props) {
   const update = (key: keyof Filters, next: string) => onChange({ ...value, [key]: next });
+  const [t, map] = [campaignBrowserCopy(), mapCopy()];
   return (
     <div class="campaign-filters">
       <label>
-        Search campaign
+        {t.search}
         <input type="search" value={value.query} onInput={(e) => update('query', e.currentTarget.value)} />
       </label>
       <label>
-        <span id="campaign-chapter-filter-label">Chapter</span>
+        <span id="campaign-chapter-filter-label">{t.chapter}</span>
         <select
           aria-labelledby="campaign-chapter-filter-label"
           value={value.chapter}
           onChange={(e) => update('chapter', e.currentTarget.value)}
         >
-          <option value="">All chapters</option>
+          <option value="">{map.all}</option>
           {CAMPAIGN_CHAPTERS.map((chapter) => (
             <option key={chapter.id} value={String(chapter.id)}>
-              {chapter.title}
+              {chapterCopy(chapter.id).title}
             </option>
           ))}
         </select>
       </label>
       <label>
-        <span id="campaign-completion-filter-label">Completion</span>
+        <span id="campaign-completion-filter-label">{t.completion}</span>
         <select
           aria-labelledby="campaign-completion-filter-label"
           value={value.status}
           onChange={(e) => update('status', e.currentTarget.value)}
         >
-          <option value="all">All missions</option>
-          <option value="unsolved">Unsolved</option>
-          <option value="solved">Solved</option>
+          <option value="all">{t.allMissions}</option>
+          <option value="unsolved">{t.unsolved}</option>
+          <option value="solved">{t.solved}</option>
         </select>
       </label>
       <label>
-        <span id="campaign-difficulty-filter-label">Difficulty</span>
+        <span id="campaign-difficulty-filter-label">{t.difficulty}</span>
         <select
           aria-labelledby="campaign-difficulty-filter-label"
           value={value.difficulty}
           onChange={(e) => update('difficulty', e.currentTarget.value)}
         >
-          <option value="">Any difficulty</option>
+          <option value="">{t.anyDifficulty}</option>
           {difficulties.map((difficulty) => (
-            <option key={difficulty}>{difficulty}</option>
+            <option key={difficulty} value={difficulty}>
+              {difficultyName(map, difficulty)}
+            </option>
           ))}
         </select>
       </label>
       <label>
-        <span id="campaign-concept-filter-label">Mechanism concept</span>
+        <span id="campaign-concept-filter-label">{t.concept}</span>
         <select
           aria-labelledby="campaign-concept-filter-label"
           value={value.concept}
           onChange={(e) => update('concept', e.currentTarget.value)}
         >
-          <option value="">All concepts</option>
+          <option value="">{t.allConcepts}</option>
           {concepts.map((concept) => (
             <option key={concept}>{concept}</option>
           ))}
