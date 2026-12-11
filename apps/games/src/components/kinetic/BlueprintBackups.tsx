@@ -2,6 +2,8 @@ import { useState } from 'preact/hooks';
 import type { SavedBackup } from '../../kinetic/blueprint-backup-storage.ts';
 import type { BlueprintBackup } from '../../shared/machine-blueprint-backup.ts';
 import { BlueprintImport } from './BlueprintImport.tsx';
+import { blueprintBackupsCopy } from './blueprint-backups-copy.ts';
+import { countText } from './count-text.ts';
 type Props = {
   canSave: boolean;
   canFork: boolean;
@@ -19,6 +21,7 @@ export function BlueprintBackups(props: Props) {
   const [name, setName] = useState('');
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState('');
+  const t = blueprintBackupsCopy();
   async function act(action: () => Promise<void>, success: string) {
     setBusy(true);
     setStatus('');
@@ -26,58 +29,58 @@ export function BlueprintBackups(props: Props) {
       await action();
       setStatus(success);
     } catch (error) {
-      setStatus(error instanceof Error ? error.message : 'Backup operation failed.');
+      setStatus(error instanceof Error ? error.message : t.failed);
     } finally {
       setBusy(false);
     }
   }
   return (
     <details>
-      <summary>Blueprint backups</summary>
-      <p>Local copies of committed designs. Import stores a separate backup, never changes the live room.</p>
+      <summary>{t.summary}</summary>
+      <p>{t.intro}</p>
       <label>
-        Backup name
+        {t.name}
         <input maxLength={80} value={name} onInput={(e) => setName(e.currentTarget.value)} />
       </label>
       <button
         type="button"
         disabled={!canSave || !name.trim() || busy}
-        onClick={() => void act(() => onSave(name), 'Blueprint saved on this device.')}
+        onClick={() => void act(() => onSave(name), t.saved)}
       >
-        Save blueprint
+        {t.save}
       </button>
       <BlueprintImport disabled={busy} onRead={props.onRead} onImport={onImport} />
-      <button type="button" disabled={busy} onClick={() => void act(onRefresh, 'Backups refreshed.')}>
-        Refresh backups
+      <button type="button" disabled={busy} onClick={() => void act(onRefresh, t.refreshed)}>
+        {t.refresh}
       </button>
       <ul class="room-members">
         {backups.map((entry) => (
           <li key={entry.id}>
             <span>
-              {entry.backup.name} · {entry.backup.design.parts.length} parts
+              {entry.backup.name} · {countText(t.lang, entry.backup.design.parts.length, t.parts)}
             </span>
             <button
               type="button"
               disabled={!canFork || busy}
               onClick={() => {
-                if (confirm('Open this design in a new private workshop? The current room will be unchanged.')) {
-                  void act(() => onFork(entry), 'Private workshop created.');
+                if (confirm(t.confirmFork)) {
+                  void act(() => onFork(entry), t.forked);
                 }
               }}
             >
-              Open in new workshop
+              {t.fork}
             </button>
             <button type="button" onClick={() => onExport(entry)}>
-              Export JSON
+              {t.export}
             </button>
             <button
               type="button"
               disabled={busy}
               onClick={() => {
-                if (confirm('Remove this local backup?')) void act(() => onRemove(entry.id), 'Local backup removed.');
+                if (confirm(t.confirmRemove)) void act(() => onRemove(entry.id), t.removed);
               }}
             >
-              Remove backup
+              {t.remove}
             </button>
           </li>
         ))}

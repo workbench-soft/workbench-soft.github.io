@@ -2,6 +2,8 @@ import { CompoundPartIcon } from './CompoundPartIcon.tsx';
 import { PARTS } from '../../shared/machine.ts';
 import type { BlueprintBackup } from '../../shared/machine-blueprint-backup.ts';
 import { sceneBounds } from '../../kinetic/viewport-fit.ts';
+import { blueprintBackupsCopy } from './blueprint-backups-copy.ts';
+import { fill } from '../../kinetic/i18n/define.ts';
 
 type Props = { backup: BlueprintBackup };
 export function BlueprintPreview({ backup }: Props) {
@@ -13,7 +15,7 @@ export function BlueprintPreview({ backup }: Props) {
   return (
     <svg
       role="img"
-      aria-label={backup.name + ' blueprint preview'}
+      aria-label={fill(blueprintBackupsCopy().preview, { name: backup.name })}
       width="160"
       height="96"
       viewBox={[bounds.left - 16, bounds.top - 16, width, height].join(' ')}
