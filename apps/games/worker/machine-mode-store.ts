@@ -48,10 +48,6 @@ export function modeRuntime(owner: object, storage: RoomStorage, level: number):
   return pending;
 }
 
-export function loadedRuntime(owner: object): ModeRuntime | undefined {
-  return runtimes.get(owner);
-}
-
 // The state and any changed worlds go in one atomic multi-key write; memory
 // changes only after storage accepted it.
 export async function saveMode(

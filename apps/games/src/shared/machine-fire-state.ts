@@ -71,12 +71,3 @@ export function fireMarks(items: Body[]): [string, FireMark][] {
   }
   return marks;
 }
-
-/** Replaces the marks from a frame, so a client draws what the server simulates. */
-export function applyFireMarks(items: Body[], marks: readonly (readonly [string, FireMark])[]) {
-  const map = records(items);
-  map.clear();
-  for (const [id, mark] of marks) {
-    map.set(id, mark === 'broken' ? { broken: true } : { lit: 0, ...(mark === 'spent' ? { spent: true } : {}) });
-  }
-}
