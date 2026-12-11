@@ -3,8 +3,8 @@ import { join } from 'node:path';
 import { LANGS, type Lang } from '../../../shared/langs.ts';
 import type { MissionText } from './source.ts';
 
-/** Languages whose mission text is complete. Each finished language joins here. */
-export const COMPLETE_LANGS: readonly Lang[] = ['en', 'ru', 'de', 'fr', 'es'];
+/** Languages whose mission text must be complete: all 9. */
+export const COMPLETE_LANGS: readonly Lang[] = LANGS;
 
 /** A set of catalogues: `client` ships to the browser, `final` stays in the Worker. */
 export type MissionSet = { dir: string; source: () => MissionText };

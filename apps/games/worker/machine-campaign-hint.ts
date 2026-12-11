@@ -1,6 +1,7 @@
 import { AUTHORED, authoredId } from '../src/shared/machine-authored.ts';
 import { CURATED_SOURCES } from '../src/shared/machine-curated-source.ts';
 import { LANGS } from '../src/shared/langs.ts';
+import { translatedFinalHint } from './machine-campaign-hint-text.ts';
 import { WALLED_MISSIONS } from '../src/shared/walled/missions.ts';
 import { FINAL_HINTS_A } from '../src/shared/walled/final-hints-a.ts';
 import { FINAL_HINTS_B } from '../src/shared/walled/final-hints-b.ts';
@@ -46,7 +47,8 @@ export function campaignHintResponse(request: Request): Response {
   if (!raw || !/^-?(?:0|[1-9]\d{0,15})$/.test(raw)) return invalidMission();
   const missionId = Number(raw);
   if (!Number.isSafeInteger(missionId) || String(missionId) !== raw) return invalidMission();
-  const hint = translated.get(missionId)?.[langIndex] ?? finalHints.get(missionId);
+  const hint =
+    translated.get(missionId)?.[langIndex] ?? translatedFinalHint(lang, missionId) ?? finalHints.get(missionId);
   if (!hint) return Response.json({ error: 'Mission not found' }, { status: 404, headers });
   return Response.json({ missionId, hint }, { headers });
 }
