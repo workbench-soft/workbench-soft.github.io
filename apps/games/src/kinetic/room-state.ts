@@ -8,6 +8,8 @@ import { readRunControl } from './run-switch-model.ts';
 import { restorePartDrag } from './part-drag.ts';
 import { updateFeedback } from './feedback-ui.ts';
 import { serverText } from './server-text-copy.ts';
+import { fill } from './i18n/define.ts';
+import { feedbackCopy } from './feedback-copy.ts';
 import { inspector } from './inspector.ts';
 import { type Incoming } from './protocol.ts';
 import { reconcileSelection, selectOnly } from './selection-state.ts';
@@ -34,7 +36,7 @@ export function applyState(s: EditorState, msg: Extract<Incoming, { t: 'state' }
   rememberPolicy(s, msg.policy);
   rememberRecords(s, msg);
   s.connected = true;
-  updateFeedback('status', 'Connected');
+  updateFeedback('status', feedbackCopy().connected);
   const oldDrag = s.drag && s.current.get(s.drag.id);
   s.design = msg.design;
   s.running = msg.running;
@@ -71,6 +73,6 @@ export function applyState(s: EditorState, msg: Extract<Incoming, { t: 'state' }
   const group = restoreGroupDrag(s, replaced);
   restoreRotationDrag(s, replaced);
   if (!group) restorePartDrag(s, oldDrag, replaced);
-  updateFeedback('people', msg.count + ' online');
+  updateFeedback('people', fill(feedbackCopy().online, { n: msg.count }));
   inspector(s);
 }
