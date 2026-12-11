@@ -13,6 +13,7 @@
 - [ ] **Apple account** join the Apple Developer Program, 99 USD a year (payment). 1. Open <https://developer.apple.com/programs/enroll/> and enroll as Workbench Soft. 2. Open <https://codemagic.io/signup> and sign up with GitHub. 3. Tell an agent "set up the iOS build of the games". It adds the iOS AdMob app, Universal Links, the tracking prompt and `PrivacyInfo.xcprivacy`. [feat-games]
 - [ ] **Token** give the deploy token "Access: Apps and Policies" Edit, so `mise run invite` works (denied). Until then invites go through the dashboard, as the README says. `powershell -NoProfile -ExecutionPolicy Bypass -File "$env:WBS_ROOT\workbench-soft.github.io\scripts\person-steps\private-access-token.ps1"` [private-apps]
 - [ ] **Ad units** once AdSense approves the site (wait): 1. Make 3 display ad units: the article, a games page and a games room. 2. Open <https://github.com/workbench-soft/workbench-soft.github.io/settings/variables/actions>. 3. Set `ADSENSE_CLIENT` to `ca-pub-8598703460892343`, then `ADSENSE_SLOT_ARTICLE`, `ADSENSE_SLOT_PAGE` and `ADSENSE_SLOT_ROOM` to the unit IDs. [adsense]
+- [ ] **Play Data safety** once a Games build with native guest profiles reaches Play, update the Data safety form: the app now stores a random guest profile ID and session token in the Keystore and sends personal progress to the Workbench Soft Worker, deletable through the existing deletion page (wait). [kinetic-w10]
 
 ## Other
 

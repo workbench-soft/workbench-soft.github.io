@@ -832,15 +832,16 @@ identity. No cache-busting alternate page or weakened source check is used.
 
 ### Web-only activation boundary
 
-The Android and iOS Capacitor bundles use a local origin and do not yet have
-secure native profile credentials. The profile client explicitly returns
-disabled availability and rejects every profile mutation without making a
-network request when the native platform is detected. The isolated acceptance
-runs the compiled external deletion page with a simulated native bridge and
-verifies that no profile request or sign-in control appears. This is not
+The Android and iOS Capacitor bundles use a local origin, so they keep the
+profile credential in the Keystore or Keychain through the SecureStorage plugin
+and send it as a bearer token over native HTTP. Without that plugin the profile
+client returns disabled availability and makes no network request. The
+isolated acceptance runs the compiled external deletion page with a simulated
+native bridge that lacks the plugin and verifies that no profile request or
+sign-in control appears. This is not
 physical-device or store acceptance. Web activation does not enable native
-account creation; native secure identity and store Data safety/deletion URL
-review remain separate work. The public browser deletion page is available
+account creation by itself; native secure identity ships in the app build, and
+store Data safety/deletion URL review remains separate work. The public browser deletion page is available
 independently of the installed app. Community and publication flags stay off.
 The Games deploy also requires site lint as well as the Games/Edge checks.
 
@@ -863,7 +864,7 @@ The configuration alone is not evidence of activation: Games must pass the
 cumulative checks and site lint, exact-source isolated acceptance and the
 fresh historical inventory before upload. The live smoke must then verify
 both canonical pages, signed-out availability and revocation of one disposable
-profile. Community publishing and native profile identity remain disabled.
+profile. Community publishing remains disabled.
 If acceptance or inventory fails, do not bypass the gate. If upload succeeds
 but verification fails, investigate the actual deployed state and preserve
 access to deletion for any profiles already created; do not assume rollback

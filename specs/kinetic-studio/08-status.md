@@ -2479,3 +2479,24 @@ Main `378f713c` contains every PR below; its [Games run 48762297777](https://git
 - **Resume and stale frames** [#1598](https://github.com/workbench-soft/workbench-soft.github.io/pull/1598): the server answers resume from edit, run and transport receipts without writes; frames carry the round; clients drop other-round frames and request a snapshot on a gap.
 - **Offline outbox** [#1727](https://github.com/workbench-soft/workbench-soft.github.io/pull/1727): up to 32 queued single-part edits per room and participant in IndexedDB, sent one at a time; a reject turns the rest into drafts.
 - **Left** placement, group, history and fragment actions stay single-flight; edits cannot start while offline; the client run outbox sends no resume; PRG-S05 live restart/hibernation and 2/4/12 latency/rollback on production rooms stay with the daily CI sweep (#1450, #1459). Browser, device and screen-reader acceptance is **unverified**.
+
+## 2026-12-11 — W10 / PRG-S03 native secure profile credentials
+
+**Status: IMPLEMENTED — code merged; physical-device Keystore/Keychain acceptance pending.**
+Spec entry: [10-persistent-progress](10-persistent-progress.md) "2026-12-11".
+
+- **Storage** `@aparajita/capacitor-secure-storage` 8.0.1 keeps the guest profile
+  credential in the Android Keystore or iOS Keychain. Without the native plugin
+  the profile stays disabled and no request leaves the app.
+- **Transport** native profile calls use `CapacitorHttp` with a bearer
+  credential; the Worker adapter `machine-profile-bearer.ts` maps it to the
+  existing cookie path before ingress and returns new credentials in a header.
+  Requests carrying a cookie or a browser origin are refused.
+- **Scope** workshop link, unlink and owner recovery stay web-only; the app hides
+  those controls because native rooms join with anonymous sockets.
+- **Evidence** Vitest covers the adapter (rewrite, refusals, credential header),
+  the native transport and the credential store. The isolated native-bridge
+  acceptance still proves a bundle without the plugin never calls the API.
+
+**Unverified:** Keystore/Keychain behaviour on physical Android and iOS devices,
+native HTTP against production, and the Play Data safety update (in TODO.md).
