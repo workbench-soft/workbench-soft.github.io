@@ -5,6 +5,7 @@ import type { EditorState } from './state.ts';
 import { inspectionState, currentInspection } from './inspection-state.ts';
 import { syncInspection } from './inspection-subscription.ts';
 import { inspectionChain } from './inspection-chain.ts';
+import { inspectionCopy } from './inspection-copy.ts';
 
 const rendered = new WeakMap<EditorState, string>();
 export function updateInspection(s: EditorState) {
@@ -18,20 +19,18 @@ export function updateInspection(s: EditorState) {
   }
   syncInspection(s);
   const frame = currentInspection(s);
+  const t = inspectionCopy();
   const message = !state.enabled
-    ? 'Off. Enable to inspect actual physics without changing your machine.'
+    ? t.off
     : !s.connected
-      ? 'Reconnect to resume live inspection.'
+      ? t.reconnect
       : !state.supported
-        ? 'Live inspection is unavailable in this room. Reconnect to check support.'
+        ? t.unsupported
         : !s.selected
-          ? 'Select a part to inspect its motion, contacts and signal.'
+          ? t.select
           : document.visibilityState === 'hidden'
-            ? 'Inspection pauses while this page is hidden.'
-            : (state.message ??
-              (frame
-                ? 'Live inspection active. Readings update up to four times per second.'
-                : 'Waiting for the selected part’s current simulation state…'));
+            ? t.hidden
+            : (state.message ?? (frame ? t.active : t.waiting));
   const model = {
     enabled: state.enabled,
     overlay: state.overlay,
@@ -63,5 +62,5 @@ export function updateInspection(s: EditorState) {
 }
 function partName(s: EditorState, id: string) {
   const index = s.design.parts.findIndex((part) => part.id === id);
-  return index < 0 ? 'Removed part' : localPartName(s.design.parts[index].kind) + ' · ' + (index + 1);
+  return index < 0 ? inspectionCopy().removed : localPartName(s.design.parts[index].kind) + ' · ' + (index + 1);
 }

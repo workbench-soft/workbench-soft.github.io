@@ -1,6 +1,7 @@
 import { updateToolCursor } from './tool-cursor.ts';
 import type { EditorState } from './state.ts';
-import { PARTS, type Kind } from '../shared/machine.ts';
+import { type Kind } from '../shared/machine.ts';
+import { toolHint } from './tool-hint.ts';
 import { updatePartBudget } from './part-budget-ui.ts';
 import { updateFeedback } from './feedback-ui.ts';
 import { type Tool } from './state.ts';
@@ -83,16 +84,6 @@ export function setTool(s: EditorState, next: Tool, kind: Kind | null = null, re
   if (next !== 'link' || !resumeConnection) s.firstLink = '';
   if (next === 'link') selectOnly(s, s.selected);
   s.ghost = null;
-  updateFeedback(
-    'notice',
-    (discarded ? 'Unfinished preview angle discarded. ' : '') +
-      (kind
-        ? 'Place ' + PARTS[kind].name + ': click or tap the board, or press Place.'
-        : next === 'link'
-          ? 'Select two parts to connect.'
-          : next === 'pan'
-            ? 'Drag to pan. Middle-drag to rotate the 3D view.'
-            : 'Drag to move or box-select. Shift-click adds parts. Middle-drag to rotate the 3D view.'),
-  );
+  updateFeedback('notice', toolHint(!!discarded, kind, next));
   inspector(s);
 }

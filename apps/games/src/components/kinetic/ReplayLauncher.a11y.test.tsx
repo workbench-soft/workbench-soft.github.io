@@ -50,7 +50,7 @@ describe('localized replay launcher', () => {
   });
 
   it('uses English for other locales and every capture restriction has a Russian translation', () => {
-    const fallback = replayLauncherCopy('fr-FR');
+    const fallback = replayLauncherCopy('pt-BR');
     expect(fallback.lang).toBe('en');
     expect(fallback.title).toBe('Run replays');
     const ru = replayLauncherCopy('ru-RU');

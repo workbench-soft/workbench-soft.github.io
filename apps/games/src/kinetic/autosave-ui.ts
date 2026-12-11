@@ -10,10 +10,11 @@ import { roomLink } from './room-address.ts';
 import { supportsMembership } from './member-connect.ts';
 import type { EditorState } from './state.ts';
 import { el } from './dom.ts';
+import { localBackupCopy } from './local-backup-copy.ts';
 
 function mount(s: EditorState) {
   let entry: Autosave | undefined;
-  let status = 'Loading local recovery…';
+  let status = localBackupCopy().loading;
   let lastRev = -1;
   let pending: Autosave | undefined;
   let busy = false;
@@ -53,14 +54,14 @@ function mount(s: EditorState) {
           pending = undefined;
           if (next) await db.write(next);
           entry = await db.read(s.room);
-          status = entry ? 'Local recovery copy saved.' : 'No local recovery copy yet.';
+          status = entry ? localBackupCopy().saved : localBackupCopy().none;
           show();
         } while (pending);
       } finally {
         db.close();
       }
     } catch {
-      status = 'Local autosave failed. Online room is unaffected.';
+      status = localBackupCopy().failed;
       lastRev = -1;
       show();
     } finally {
@@ -79,7 +80,7 @@ function mount(s: EditorState) {
       lastRev = pending.rev;
       void pump();
     } catch {
-      status = 'Invalid design; local recovery not updated.';
+      status = localBackupCopy().invalidDesign;
       show();
     }
   };

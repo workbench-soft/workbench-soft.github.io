@@ -2,11 +2,19 @@ import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
 import { openPanel } from './kinetic-panel-smoke-support.ts';
 import type { EditEnvelope } from '../src/shared/machine-edit-envelope.ts';
+import {
+  parseResumeRequest,
+  parseResumeReceipts,
+  type ResumeRequest,
+  type ResumeReceipts,
+} from '../src/shared/machine-resume.ts';
 
 export async function outboxSmoke(page: Page) {
   const context = await page.context().browser()!.newContext();
   const guest = await context.newPage();
   const sent: EditEnvelope[] = [];
+  const resumes: ResumeRequest[] = [];
+  const receipts: ResumeReceipts[] = [];
   let dropped = false;
   try {
     await guest.routeWebSocket('**/games/ws/machine/*', (socket) => {
@@ -14,10 +22,14 @@ export async function outboxSmoke(page: Page) {
       socket.onMessage((message) => {
         const value = JSON.parse(String(message));
         if (value.t === 'edit-command') sent.push(value);
+        const resume = parseResumeRequest(value);
+        if (resume) resumes.push(resume);
         server.send(message);
       });
       server.onMessage((message) => {
         const value = JSON.parse(String(message));
+        const receipt = parseResumeReceipts(value);
+        if (receipt) receipts.push(receipt);
         if (value.t === 'edit-ack' && !dropped) {
           dropped = true;
           return;
@@ -58,8 +70,19 @@ export async function outboxSmoke(page: Page) {
       }
     });
     await guest.locator('#save-status[data-status="saved"]').waitFor();
-    assert.ok(sent.length >= 2, 'Reload replayed the original saved envelope');
-    for (const command of sent) assert.deepEqual(command, original);
+    assert.ok(
+      resumes.some((resume) => resume.pending.includes(original.commandId)),
+      'Reload queried the original ID',
+    );
+    assert.ok(
+      receipts.some((answer) =>
+        answer.receipts.some(
+          (r) => r.commandId === original.commandId && r.status === 'committed' && r.rev === original.expectedRev + 1,
+        ),
+      ),
+      'The authoritative receipt settles the pending envelope',
+    );
+    assert.deepEqual(sent, [original], 'A known committed envelope is never resent');
     assert.equal(await guest.locator('#count').textContent(), '1 / 1');
   } finally {
     await context.close();

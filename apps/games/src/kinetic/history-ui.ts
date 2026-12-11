@@ -8,6 +8,7 @@ import { setTool } from './inspector.ts';
 import { updateFeedback } from './feedback-ui.ts';
 import type { EditorState } from './state.ts';
 import { el } from './dom.ts';
+import { historyCopy } from './history-copy.ts';
 import { localController } from './local-edit-session.ts';
 import { updateRoomRecords } from './room-records-ui.ts';
 
@@ -18,7 +19,7 @@ const modelFor = (s: EditorState) =>
 export function performHistoryAction(s: EditorState, action: HistoryAction, expectedId?: string) {
   const entry = modelFor(s)[action];
   if (expectedId !== undefined && expectedId !== entry.id) {
-    updateFeedback('notice', 'Your saved history changed. Review the latest action before trying again.');
+    updateFeedback('notice', historyCopy().changed);
     return false;
   }
   if (!entry.enabled || !entry.id) {

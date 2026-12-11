@@ -5,6 +5,8 @@ import type { EditorState } from './state.ts';
 import { el } from './dom.ts';
 import { openContainingDetails } from './inspector-reveal.ts';
 import { revealPanel } from './panel-ui.ts';
+import { localBackupCopy } from './local-backup-copy.ts';
+import { fill } from './i18n/define.ts';
 
 export function openCampaignCheckpoints() {
   const details = el('blueprint-backups-panel').querySelector('details');
@@ -15,16 +17,20 @@ export function openCampaignCheckpoints() {
   details.querySelector('summary')?.focus();
 }
 
+function checkpointName(title?: string) {
+  const t = localBackupCopy();
+  return fill(t.checkpointName, { title: title ?? t.freeWorkshop }).slice(0, 80);
+}
+
 export async function saveCampaignCheckpoint(s: EditorState) {
-  if (!s.connected || !s.revision || s.member?.role === 'viewer')
-    throw Error('Connect as an editor to save a checkpoint.');
+  if (!s.connected || !s.revision || s.member?.role === 'viewer') throw Error(localBackupCopy().checkpointEditor);
   const backup = decodeBackup({
     schemaVersion: 1,
     catalogVersion: 1,
     savedAt: Date.now(),
     level: s.level,
     design: s.design,
-    name: ('Checkpoint · ' + (getLevel(s.level)?.title ?? 'Free workshop')).slice(0, 80),
+    name: checkpointName(getLevel(s.level)?.title),
   });
   const db = await openBackups();
   try {

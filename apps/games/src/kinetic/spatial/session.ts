@@ -2,6 +2,7 @@ import type { Part } from '../../shared/machine.ts';
 import { browserStorage } from '../library-preferences.ts';
 import type { EditorState } from '../state.ts';
 import type { Refusal } from './overlap.ts';
+import type { SpatialGroupDrag } from './group-drag.ts';
 import type { Axis, Quat, Vec3 } from './types.ts';
 import { decodeSpatialView, encodeSpatialView, SPATIAL_VIEW_KEY, type SavedSpatialView } from './view-store.ts';
 
@@ -10,8 +11,8 @@ export const FLOOR_Y = 620;
 
 export type Ghost = { center: Vec3; q: Quat; refusal: Refusal | null };
 export type Drag =
-  | { mode: 'move'; pointer: number; base: Part; grab: Vec3; moved: boolean }
-  | { mode: 'height'; pointer: number; base: Part; y: number; moved: boolean }
+  | { mode: 'move'; pointer: number; base: Part; grab: Vec3; moved: boolean; group?: SpatialGroupDrag }
+  | { mode: 'height'; pointer: number; base: Part; y: number; moved: boolean; group?: SpatialGroupDrag }
   | { mode: 'turn'; pointer: number; base: Part; axis: Axis; angle: number; moved: boolean }
   | { mode: 'orbit'; pointer: number; x: number; y: number }
   | { mode: 'pan'; pointer: number; x: number; y: number };

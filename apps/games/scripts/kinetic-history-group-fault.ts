@@ -2,15 +2,21 @@ import type { Page } from 'playwright';
 import { recordHistory, type HistoryCommand, type HistoryWatch } from './kinetic-history-observer.ts';
 
 export async function groupCopyFault(page: Page, watch: HistoryWatch) {
-  const faults: { unsupported: boolean; dropped: boolean; original?: HistoryCommand } = {
+  const faults: { unsupported: boolean; dropped: boolean; resumeRequests: number; original?: HistoryCommand } = {
     unsupported: false,
     dropped: false,
+    resumeRequests: 0,
   };
   await page.routeWebSocket('**/games/ws/machine/*', (socket) => {
     const server = socket.connectToServer();
     socket.onMessage((message) => {
       const value = JSON.parse(String(message));
       recordHistory(watch, 'sent', message);
+      // Model a legacy Worker without the resume handshake.
+      if (value.t === 'resume') {
+        faults.resumeRequests++;
+        return;
+      }
       if (value.t === 'edit-command' && value.edit?.t === 'duplicate-parts') faults.original ??= value;
       server.send(message);
     });

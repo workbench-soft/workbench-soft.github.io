@@ -2083,7 +2083,7 @@
             ],
             [
               "Desplazamiento con auriculares",
-              "Siguiente y Anterior por Bluetooth desplazan la posición del medio actual. Auto usa cinco segundos por pulsación y acelera las pulsaciones mantenidas hasta pasos de 120 segundos; también hay pasos fijos. El dispositivo debe transmitir el comando."
+              "Siguiente y Anterior por Bluetooth cambian de pista en música y avanzan o retroceden en películas y audiolibros. Auto desplaza 5 segundos por pulsación y acelera si el dispositivo detecta una pulsación larga. Elige Auto, 5, 10 o 30 segundos directamente en «Más acciones»."
             ]
           ]
         }

@@ -1,14 +1,20 @@
 import { inspector } from '../inspector.ts';
-import { selectGroupMember } from '../saved-group-selection.ts';
+import { selectCanvasPart } from '../saved-group-selection.ts';
+import { locked } from '../../shared/machine-levels.ts';
 import { canEditScene } from '../scene-edit-guard.ts';
-import { selectOnly } from '../selection-state.ts';
+import { selectOnly, selectionCount, toggleSelection } from '../selection-state.ts';
 import type { EditorState } from '../state.ts';
 import { placeSpatial } from './commit.ts';
 import { centerOf, onPlane } from './drag.ts';
+import { captureSpatialGroup } from './group-drag.ts';
 import { HANDLE_RADIUS, toScreen } from './overlay-2d.ts';
 import { caster, pickPart, rayAt, updateGhost } from './pick.ts';
 import type { SpatialRuntime } from './runtime.ts';
 import { spatialSession, type Drag } from './session.ts';
+
+function selectedDrag(s: EditorState, drag: Extract<Drag, { mode: 'move' | 'height' }>): Drag | null {
+  return selectionCount(s) > 1 ? captureSpatialGroup(s, drag) : drag;
+}
 
 /** What a press starts: a height drag on the knob, a turn on a ring, a placement, a move or a view drag. */
 export function beginPress(s: EditorState, runtime: SpatialRuntime, e: PointerEvent): Drag | null {
@@ -25,12 +31,15 @@ export function beginPress(s: EditorState, runtime: SpatialRuntime, e: PointerEv
   if (
     editable &&
     selected &&
+    !locked(selected.id) &&
+    !e.shiftKey &&
     knob &&
     Math.hypot(e.clientX - r.left - knob.x, e.clientY - r.top - knob.y) <= HANDLE_RADIUS + 4
   )
-    return { mode: 'height', pointer, base: { ...selected }, y: e.clientY, moved: false };
-  if (editable && selected && !s.placement) {
-    const axis = runtime.parts(s.scene!.scene).stage.ringAt(caster(s, camera, e));
+    return selectedDrag(s, { mode: 'height', pointer, base: { ...selected }, y: e.clientY, moved: false });
+  const canTurn = editable && selected && !locked(selected.id) && !e.shiftKey && selectionCount(s) === 1;
+  if (canTurn && !s.placement && s.scene) {
+    const axis = runtime.parts(s.scene.scene).stage.ringAt(caster(s, camera, e));
     if (axis) {
       const c = toScreen(camera, centerOf(selected), s.width, s.height);
       const angle = (Math.atan2(e.clientY - r.top - c.y, e.clientX - r.left - c.x) * 180) / Math.PI;
@@ -49,11 +58,17 @@ export function beginPress(s: EditorState, runtime: SpatialRuntime, e: PointerEv
     inspector(s);
     return view(session.view === 'perspective' && !e.altKey ? 'orbit' : 'pan');
   }
-  selectGroupMember(s, id);
+  if (e.shiftKey) {
+    toggleSelection(s, id);
+    inspector(s);
+    return null;
+  }
+  selectCanvasPart(s, id, e.altKey);
   inspector(s);
   const base = s.design.parts.find((part) => part.id === id);
   const point = base && editable ? onPlane(session.view, base, ray) : null;
-  if (!base || !point) return null;
+  if (!base || locked(base.id) || !point) return null;
   const [x, y, z] = centerOf(base);
-  return { mode: 'move', pointer, base: { ...base }, grab: [point[0] - x, point[1] - y, point[2] - z], moved: false };
+  const grab = [point[0] - x, point[1] - y, point[2] - z] as const;
+  return selectedDrag(s, { mode: 'move', pointer, base: { ...base }, grab, moved: false });
 }

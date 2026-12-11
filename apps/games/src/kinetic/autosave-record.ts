@@ -1,4 +1,5 @@
 import { decodeBackup, type BlueprintBackup } from '../shared/machine-blueprint-backup.ts';
+import { localBackupCopy } from './local-backup-copy.ts';
 
 export const AUTOSAVE_LIMIT = 32;
 export type Autosave = { schemaVersion: 1; room: string; rev: number; backup: BlueprintBackup };
@@ -9,7 +10,7 @@ export function publicAutosaveRoom(room: unknown): room is string {
 }
 
 export function decodeAutosave(value: unknown): Autosave {
-  if (!value || typeof value !== 'object') throw new Error('Invalid autosave');
+  if (!value || typeof value !== 'object') throw new Error(localBackupCopy().invalidAutosave);
   const entry = value as Autosave;
   if (
     entry.schemaVersion !== 1 ||
@@ -17,7 +18,7 @@ export function decodeAutosave(value: unknown): Autosave {
     !Number.isSafeInteger(entry.rev) ||
     entry.rev < 0
   ) {
-    throw new Error('Invalid autosave');
+    throw new Error(localBackupCopy().invalidAutosave);
   }
   return { schemaVersion: 1, room: entry.room, rev: entry.rev, backup: decodeBackup(entry.backup) };
 }

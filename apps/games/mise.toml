@@ -43,3 +43,7 @@ run = "node scripts/kinetic-spatial-budget.ts"
 [tasks.kinetic-spatial-determinism]
 description = "W16 S3D02 gate: 20 spatial fixtures give the recorded Rapier hashes in Node, workerd, Chromium, Firefox and WebKit"
 run = "node scripts/kinetic-spatial-determinism.ts"
+
+[tasks.app-store-listing]
+description = "Write store/app-store-listing.json to App Store Connect, with the API key from Bitwarden"
+run = 'bws run -- "node --no-warnings scripts/app-store-listing.ts"'

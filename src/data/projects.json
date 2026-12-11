@@ -1499,7 +1499,7 @@
           },
           {
             "name": "Headset seeking",
-            "text": "Bluetooth Next and Previous seek the current media. Auto uses five seconds per tap and accelerates held commands up to 120-second steps; fixed steps are optional. Hardware must deliver the command."
+            "text": "Bluetooth Next and Previous switch tracks in music and seek in films and audiobooks. Auto seeks 5 seconds per tap and accelerates supported holds. Choose Auto, 5, 10 or 30 seconds directly in More actions."
           }
         ]
       }

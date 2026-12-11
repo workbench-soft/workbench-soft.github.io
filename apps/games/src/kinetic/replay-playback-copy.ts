@@ -1,4 +1,5 @@
-import { replayLauncherCopy } from './replay-launcher-copy.ts';
+import { defineCopy, fill } from './i18n/define.ts';
+import { replayText } from './i18n/text/replay/index.ts';
 
 const en = {
   preview: 'Read-only replay preview',
@@ -20,47 +21,27 @@ const en = {
   previousLabel: '−4 ticks, previous preview sample',
   nextLabel: '+4 ticks, next preview sample',
   speed: 'Playback speed',
+  timelineText: '{now} seconds of {end} seconds',
+  clockText: '{now} / {end} s · tick {tick}',
 };
+export type ReplayPlaybackText = typeof en;
 
-const ru: typeof en = {
-  preview: 'Просмотр повтора без редактирования',
-  canvas: 'Предпросмотр механизма',
-  fit: 'Показать весь кадр',
-  zoomIn: 'Приблизить',
-  zoomOut: 'Отдалить',
-  zoomInLabel: 'Приблизить повтор',
-  zoomOutLabel: 'Отдалить повтор',
-  help: 'Перетаскивайте для перемещения. В фокусе: стрелки — сдвиг, +/− — масштаб, F — обзор. Шкала: стрелки, Home и End.',
-  physics:
-    'Физика воспроизводится с частотой 60 фиксированных шагов в секунду. Движение интерполируется по 15 отсчётам в секунду; сигналы сохраняют последнее состояние.',
-  position: 'Позиция повтора',
-  play: 'Воспроизвести',
-  pause: 'Пауза',
-  start: 'В начало',
-  previous: '−4 шага',
-  next: '+4 шага',
-  previousLabel: '−4 шага, предыдущий отсчёт повтора',
-  nextLabel: '+4 шага, следующий отсчёт повтора',
-  speed: 'Скорость воспроизведения',
-};
+const resolve = defineCopy('replay.playback', en, replayText('playback'));
 
 export function replayPlaybackCopy(locale?: string) {
-  const { lang } = replayLauncherCopy(locale);
-  const russian = lang === 'ru';
-  const seconds = new Intl.NumberFormat(lang, {
+  const copy = resolve(locale);
+  const seconds = new Intl.NumberFormat(copy.lang, {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
     useGrouping: false,
   });
-  const rate = new Intl.NumberFormat(lang, { maximumFractionDigits: 2 });
-  const time = (tick: number) => (russian ? seconds.format(tick / 60) : (tick / 60).toFixed(2));
+  const rate = new Intl.NumberFormat(copy.lang, { maximumFractionDigits: 2 });
+  const time = (tick: number) => seconds.format(tick / 60);
   return {
-    ...(russian ? ru : en),
-    lang,
-    timeline: (tick: number, end: number) =>
-      russian ? `${time(tick)} с из ${time(end)} с` : `${time(tick)} seconds of ${time(end)} seconds`,
+    ...copy,
+    timeline: (tick: number, end: number) => fill(copy.timelineText, { now: time(tick), end: time(end) }),
     clock: (tick: number, end: number) =>
-      `${time(tick)} / ${time(end)} ${russian ? 'с · шаг' : 's · tick'} ${Math.floor(tick)}`,
+      fill(copy.clockText, { now: time(tick), end: time(end), tick: Math.floor(tick) }),
     rate: (value: number) => `${rate.format(value)}×`,
   };
 }

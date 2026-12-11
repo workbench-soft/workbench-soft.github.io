@@ -73,7 +73,7 @@ export async function solveInCommunity(page: Page, catalog: Locator) {
   assert.ok(!(await result.request().allHeaders()).cookie, 'Public read omits credentials');
   assert.equal(await result.headerValue('set-cookie'), null);
   await catalog.getByRole('heading', { name: 'Browser Catch' }).waitFor();
-  await verifyPlayer(page);
+  await verifyPlayer(page, 'community');
   await replayNearbySolution(catalog);
   await catalog.getByRole('button', { name: 'Close player attempt' }).and(page.locator(':enabled')).press('Enter');
   await page.waitForFunction(() => document.activeElement?.textContent?.trim() === 'Community missions');

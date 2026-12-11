@@ -68,7 +68,7 @@ const features: Arch['features'] = {
   'Four home destinations and a content filter':
     'Destination and media-type filter are independent state. Device folder traversal keeps matching files and their ancestor folders, and the filter also scopes Play all and Shuffle all.',
   'Headset seeking':
-    'The shared seek policy maps delivered directional media commands to short or accelerating steps, stops repeating on release and keeps the fixed preference in settings.',
+    'The shared seek policy maps delivered directional media commands to short or accelerating steps, stops repeating on release and keeps the fixed preference in settings. Choose Auto, 5, 10 or 30 seconds directly in More actions.',
 };
 
 export default features;

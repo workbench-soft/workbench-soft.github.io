@@ -22,8 +22,17 @@ function counts(sensor: Body, target: Body | undefined, body: RigidBody) {
 
 function touching(world: World, sensor: SpatialEntry, colliders: Map<number, Body>) {
   const bodies = new Map<number, RigidBody>();
+  const momentary = PARTS[sensor.model.kind].sensorMode === 'momentary';
   for (let i = 0; i < sensor.body.numColliders(); i++) {
     const own = sensor.body.collider(i);
+    if (momentary) {
+      world.intersectionPairsWith(own, (other: Collider) => {
+        const body = other.parent();
+        if (body && body.handle !== sensor.body.handle && counts(sensor.model, colliders.get(other.handle), body))
+          bodies.set(body.handle, body);
+      });
+      continue;
+    }
     world.contactPairsWith(own, (other: Collider) => {
       const body = other.parent();
       if (!body || body.handle === sensor.body.handle || bodies.has(body.handle)) return;

@@ -1,15 +1,19 @@
 import { currentMissionOption, missionGroups } from '../../kinetic/mission-options.ts';
+import { missionCopy } from './mission-copy.ts';
 
 type Props = { level: number; connected: boolean; onChoose: (level: number) => void };
 
 export function MissionSelector({ level, connected, onChoose }: Props) {
   const current = currentMissionOption(level);
+  const t = missionCopy();
   return (
     <>
-      <label htmlFor="level">MISSION</label>
+      <label htmlFor="level" lang={t.lang}>
+        {t.pickerLabel}
+      </label>
       <select
         id="level"
-        aria-label="Mission"
+        aria-label={t.picker}
         value={String(level)}
         disabled={!connected}
         onChange={(event) => {
@@ -18,7 +22,9 @@ export function MissionSelector({ level, connected, onChoose }: Props) {
           if (connected && next !== level) onChoose(next);
         }}
       >
-        <option value="-1">Free workshop</option>
+        <option value="-1" lang={t.lang}>
+          {t.freeWorkshop}
+        </option>
         {missionGroups.map((group) => (
           <optgroup key={group.label} label={group.label}>
             {group.options.map(({ id, label }) => (

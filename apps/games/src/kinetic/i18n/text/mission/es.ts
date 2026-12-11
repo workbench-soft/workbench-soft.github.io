@@ -1,0 +1,42 @@
+import type { MissionText } from './en.ts';
+
+/** Spanish text for `mission-copy.ts`. */
+export default {
+  pickerLabel: 'MISIÓN',
+  picker: 'Misión',
+  freeWorkshop: 'Taller libre',
+  objective: 'OBJETIVO DE LA MISIÓN',
+  progress: '{done} / {total} objetivos cumplidos',
+  details: 'Detalles de los objetivos',
+  accumulate: 'Cumple todos los objetivos en la misma ejecución; pueden terminar en momentos distintos.',
+  together: 'Cumple todos los objetivos a la vez.',
+  complete: 'Cumplido',
+  pending: 'Pendiente',
+  anyRoute: 'Completa cualquiera de estas rutas de eventos.',
+  inOrder: 'Eventos necesarios, en orden.',
+  ticks: 'Cada evento debe empezar en un tick posterior al anterior. 60 ticks = 1 segundo.',
+  forbidden: 'Estos eventos no deben ocurrir:',
+  needHint: '¿Necesitas una pista?',
+  hints: 'Pistas · {shown} / 3 reveladas',
+  hintIntro: 'Revela una pista cada vez. La última explica la construcción.',
+  loadingHint: 'Cargando pista de construcción…',
+  retryHint: 'Reintentar pista de construcción',
+  revealConstruction: 'Revelar pista de construcción',
+  revealDirection: 'Revelar pista de dirección',
+  revealConcept: 'Revelar pista de idea',
+  taskParts: 'Piezas para esta tarea',
+  piecesLeft: {
+    one: 'Queda {n} pieza',
+    few: 'Quedan {n} piezas',
+    many: 'Quedan {n} piezas',
+    other: 'Quedan {n} piezas',
+  },
+  types: {
+    one: '{n} tipo',
+    few: '{n} tipos',
+    many: '{n} tipos',
+    other: '{n} tipos',
+  },
+  taskHint: 'Elige una pieza y toca o arrastra para colocarla.',
+  allTaskParts: 'Mostrar todas las piezas',
+} satisfies MissionText;

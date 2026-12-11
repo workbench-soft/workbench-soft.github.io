@@ -13,6 +13,9 @@ vi.mock('./inspector.ts', () => ({ inspector: vi.fn<() => void>() }));
 vi.mock('./outbox-ui.ts', () => ({ syncOutbox: vi.fn<() => void>(), receiveEditResult: vi.fn<() => void>() }));
 vi.mock('./run-outbox-ui.ts', () => ({ syncRunOutbox: vi.fn<() => void>(), receiveRunResult: vi.fn<() => void>() }));
 
+// receiveRoomMessage MAY send on the socket (mode sync), so the fake socket accepts sends.
+const socket = { send: vi.fn<(text: string) => void>() } as unknown as WebSocket;
+
 describe('snapshot ordering before adoption', () => {
   it('ignores stale full and small snapshots before revisions, scene, capabilities or UI can change', () => {
     const s = selectionActionState();
@@ -38,7 +41,7 @@ describe('snapshot ordering before adoption', () => {
         level: 4,
         signals: ['uncommitted'],
       };
-      receiveRoomMessage(s, state, {} as WebSocket);
+      receiveRoomMessage(s, state, socket);
       applyState(s, state);
       receiveRoomMessage(
         s,
@@ -53,7 +56,7 @@ describe('snapshot ordering before adoption', () => {
           progress: [1],
           signals: ['uncommitted'],
         },
-        {} as WebSocket,
+        socket,
       );
       expect(s.design).toBe(original.design);
       expect(s.revision).toBe(original.revision);

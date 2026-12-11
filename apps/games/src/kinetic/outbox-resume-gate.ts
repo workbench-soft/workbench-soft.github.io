@@ -3,6 +3,7 @@ import type { EditFlight } from './outbox-flight.ts';
 import type { Link } from './outbox-link.ts';
 import type { DraftCause } from './outbox-queue.ts';
 import { RESUME_WAIT, resumeDecision } from './outbox-resume.ts';
+import { supportsVersionedEdits } from './revision-sync.ts';
 
 /**
  * Once per connection, asks the room about every waiting command and holds
@@ -14,8 +15,8 @@ export class ResumeGate {
   private timer?: ReturnType<typeof setTimeout>;
   private cause?: DraftCause;
 
-  start(flight: EditFlight, link: Link, lastRev: number, expire: () => void) {
-    if (this.started) return;
+  start(flight: EditFlight, link: Link, lastRev: number | undefined, expire: () => void) {
+    if (this.started || lastRev === undefined || !supportsVersionedEdits(flight.revision)) return;
     this.started = true;
     if (!link.resume || !flight.pending) return;
     flight.holding = true;

@@ -2,6 +2,8 @@ import { curatedMission } from '../../shared/machine-curated-campaign.ts';
 import { useMemo } from 'preact/hooks';
 import { useCampaignHints } from '../../kinetic/campaign-hint-ui.ts';
 import { walledCopy } from '../../kinetic/walled-copy.ts';
+import { fill } from '../../kinetic/i18n/define.ts';
+import { missionCopy } from './mission-copy.ts';
 
 type Props = { level: number; fallback?: string };
 export function MissionHints({ level, fallback }: Props) {
@@ -9,17 +11,18 @@ export function MissionHints({ level, fallback }: Props) {
   const ladder = useMemo(() => (mission && walledCopy(mission.title)?.hints) ?? mission?.hints, [mission]);
   const hints = useCampaignHints(level, ladder);
   const shown = hints.hints.length;
+  const t = missionCopy();
   if (!mission)
     return fallback ? (
-      <details id="mission-hint">
-        <summary>Need a hint?</summary>
+      <details id="mission-hint" lang={t.lang}>
+        <summary>{t.needHint}</summary>
         <p id="hint-copy">{fallback}</p>
       </details>
     ) : null;
   return (
-    <details id="mission-hint">
-      <summary>Hints · {shown} / 3 revealed</summary>
-      {shown === 0 && <p>Reveal one hint at a time. The final hint explains the construction.</p>}
+    <details id="mission-hint" lang={t.lang}>
+      <summary>{fill(t.hints, { shown })}</summary>
+      {shown === 0 && <p>{t.hintIntro}</p>}
       <ol id="hint-copy">
         {hints.hints.map((hint) => (
           <li key={hint}>{hint}</li>
@@ -28,14 +31,14 @@ export function MissionHints({ level, fallback }: Props) {
       {shown < 3 && (
         <button type="button" onClick={hints.reveal} disabled={hints.loading}>
           {hints.loading
-            ? 'Loading construction hint…'
+            ? t.loadingHint
             : hints.error
-              ? 'Retry construction hint'
+              ? t.retryHint
               : shown === 2
-                ? 'Reveal construction hint'
+                ? t.revealConstruction
                 : shown === 1
-                  ? 'Reveal direction hint'
-                  : 'Reveal concept hint'}
+                  ? t.revealDirection
+                  : t.revealConcept}
         </button>
       )}
       <output aria-live="polite">{hints.error || hints.status}</output>

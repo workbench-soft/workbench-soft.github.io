@@ -47,7 +47,7 @@ it('localizes the timeline, speed and transport without changing the simulation 
 });
 
 it('keeps existing English labels and numeric formats for unsupported locales', () => {
-  const copy = replayPlaybackCopy('fr-FR');
+  const copy = replayPlaybackCopy('pt-BR');
   expect(copy.lang).toBe('en');
   expect(copy.timeline(90, 180)).toBe('1.50 seconds of 3.00 seconds');
   expect(copy.clock(90, 180)).toBe('1.50 / 3.00 s · tick 90');

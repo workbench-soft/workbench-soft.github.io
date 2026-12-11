@@ -103,3 +103,31 @@ must report the failed removal, retain the row, and allow an explicit retry.
 A successful retry must remove both records atomically. The test uses isolated
 synthetic projects and does not change the existing storage format or behavior.
 Hosted browser results remain required before recording acceptance.
+
+### Native legacy recovery migration (P10.2)
+
+The browser regression creates a version-one recovery draft directly through
+native IndexedDB, without Recent metadata or saved history. It opens the draft
+through Recent, checks the recovered artwork, edits it, undoes the edit and
+waits for the durable checkpoint. The migrated record must retain the original
+project ID, create its Recent metadata and store the redo entry. A reload must
+recover the exact pixels and allow both Redo and Undo without changing identity.
+This scenario supplements the existing native schema interoperability check.
+[PR #1751](https://github.com/workbench-soft/workbench-soft.github.io/pull/1751)
+passed in all three browser modes at revision `a2b76c96` in
+[hosted browser CI](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48747844184/job/149855871598).
+Firefox and WebKit offline restart jobs also passed. The subsequent format-only
+[PR #1752](https://github.com/workbench-soft/workbench-soft.github.io/pull/1752)
+unblocked the [Pages deployment](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48748293160/job/149858318055)
+at `35281768`. Physical-device acceptance remains pending.
+
+### Recent refresh failure after adoption (P10.2)
+
+The browser scenario interrupts the real IndexedDB cursor transaction for the
+Recent list after a saved project has been adopted. Opening must still succeed,
+close the dialog, preserve the project identity and both history directions,
+and show separate retry feedback. Reopening Recent must refresh the list and
+exclude the active project. Distinct opaque pixel checkpoints exercise Undo and
+Redo. This extends the direct tests from
+[PR #975](https://github.com/workbench-soft/workbench-soft.github.io/pull/975)
+without changing the runtime or storage schema. Hosted results remain pending.

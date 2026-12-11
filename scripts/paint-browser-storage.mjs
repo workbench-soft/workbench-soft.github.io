@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict';
+import { verifyLegacyRecovery } from './paint-browser-legacy-recovery.mjs';
 import { verifyModelCache } from './paint-browser-model-cache.mjs';
+import { verifyRecentBusySettings } from './paint-browser-recent-busy-settings.mjs';
 import { verifyRecentDeletionFailure } from './paint-browser-recent-delete-failure.mjs';
+import { verifyRecentRefreshFailure } from './paint-browser-recent-refresh-failure.mjs';
 
 export async function verifyRecovery(page) {
   const result = await page.evaluate(async () => {
@@ -51,4 +54,7 @@ export async function verifyRecovery(page) {
   console.log('Native IndexedDB and idb recovery schema interoperability passed');
   await verifyModelCache(page.context().browser(), page.url());
   await verifyRecentDeletionFailure(page.context().browser(), page.url());
+  await verifyLegacyRecovery(page.context().browser(), page.url());
+  await verifyRecentRefreshFailure(page.context().browser(), page.url());
+  if (process.env.PAINT_BROWSER_DIST === '1') await verifyRecentBusySettings(page.context().browser(), page.url());
 }

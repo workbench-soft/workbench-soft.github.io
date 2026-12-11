@@ -1,6 +1,6 @@
 import { EditFlight, type Receipt, type Revision } from './outbox-flight.ts';
 import { stagePending, type Storage, type SettledEdit } from './outbox-operations.ts';
-import { saveStatus, type SaveFlags, type SaveStatus } from './save-status.ts';
+import { outboxSaveStatus, type SaveFlags, type SaveStatus } from './save-status.ts';
 import { sendWithTimeout, type Link } from './outbox-link.ts';
 import { rejectStage, type EditSettlement } from './outbox-settlement.ts';
 import { QUEUE_LIMIT } from './outbox-queue.ts';
@@ -36,7 +36,6 @@ export class DurableEditController {
   snapshot(revision: Revision | undefined, link: Link) {
     this.flight.revision = revision;
     this.link = link;
-    if (this.flags.ready && revision) this.gate.start(this.flight, link, revision.rev, () => this.receipts());
     this.pump();
   }
   receipts(answer?: ResumeReceipts) {
@@ -66,8 +65,9 @@ export class DurableEditController {
     if (this.flight.accept(receipt)) this.pump();
   }
   private pump() {
-    this.onStatus?.(saveStatus(this.flags, !!this.link, this.flight.status), this.flight.queue.length);
+    this.onStatus?.(outboxSaveStatus(this.flags, !!this.link, this.flight), this.flight.queue.length);
     if (!this.flags.ready || this.flags.busy || this.flags.failed || !this.link) return;
+    this.gate.start(this.flight, this.link, this.flight.revision?.rev, () => this.receipts());
     const command = this.flight.replay;
     if (!command && this.flight.status !== 'pending') this.stopTimer();
     if (this.flight.canSettle) void this.run(() => this.settle());
