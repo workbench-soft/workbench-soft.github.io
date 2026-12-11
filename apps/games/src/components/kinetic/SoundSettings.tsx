@@ -2,6 +2,7 @@ import type { SoundChannel, SoundLevels } from '../../kinetic/sound-settings.ts'
 import type { SoundStatus } from '../../kinetic/sound-status.ts';
 import { SoundChannelInput } from './SoundChannel.tsx';
 import { SoundFeedback } from './SoundFeedback.tsx';
+import { workbenchControlsCopy } from './workbench-controls-copy.ts';
 
 type Props = {
   enabled: boolean;
@@ -15,9 +16,9 @@ type Props = {
   onPreview: () => void;
 };
 const channels = [
-  { key: 'master', id: 'sound-volume', label: 'Master volume', help: 'Overall output' },
-  { key: 'effects', id: 'sound-effects-volume', label: 'Effects volume', help: 'Impacts, devices and feedback' },
-  { key: 'music', id: 'sound-music-volume', label: 'Music volume', help: 'Optional music during runs' },
+  { key: 'master', id: 'sound-volume', help: 'masterHelp' },
+  { key: 'effects', id: 'sound-effects-volume', help: 'effectsHelp' },
+  { key: 'music', id: 'sound-music-volume', help: 'musicHelp' },
 ] as const;
 
 export function SoundSettings({
@@ -34,27 +35,30 @@ export function SoundSettings({
   const preview =
     available && enabled && levels.master > 0 && levels.effects > 0 && ['waiting', 'ready'].includes(status);
   const retry = status === 'failed' || status === 'interrupted';
+  const t = workbenchControlsCopy();
   return (
-    <fieldset class="sound-settings" aria-describedby="sound-status sound-save-status">
-      <legend>Sound</legend>
+    <fieldset class="sound-settings" aria-describedby="sound-status sound-save-status" lang={t.lang}>
+      <legend>{t.sound}</legend>
       <div class="sound-toggle-row">
         <button
           id="sound"
           type="button"
-          aria-label="Sound"
+          aria-label={t.sound}
           aria-pressed={enabled}
           disabled={!available}
           onClick={onToggle}
         >
-          Sound
+          {t.sound}
         </button>
         <span class="sound-enabled" aria-hidden="true">
-          {enabled ? 'On' : 'Off'}
+          {enabled ? t.on : t.off}
         </span>
       </div>
-      {channels.map(({ key, ...channel }) => (
+      {channels.map(({ key, id, help }) => (
         <SoundChannelInput
-          {...channel}
+          id={id}
+          label={t[key]}
+          help={t[help]}
           key={key}
           value={levels[key]}
           available={available}
@@ -70,16 +74,16 @@ export function SoundSettings({
           onClick={onPreview}
           aria-describedby="sound-preview-help"
         >
-          Preview sound
+          {t.preview}
         </button>
         {retry && (
           <button id="sound-retry" type="button" onClick={onRetry}>
-            Retry sound
+            {t.retry}
           </button>
         )}
       </div>
       <p id="sound-preview-help" class="sound-help">
-        Preview uses Master and Effects. Sound pauses when you leave this tab.
+        {t.previewHelp}
       </p>
     </fieldset>
   );
