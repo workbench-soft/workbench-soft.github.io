@@ -64,7 +64,6 @@
   "src/components/kinetic/RejectedEdits.tsx": 4,
   "src/components/kinetic/RoomAccess.tsx": 4,
   "src/components/kinetic/RoomInvitations.tsx": 7,
-  "src/components/kinetic/RoomRoster.tsx": 3,
   "src/components/kinetic/RoomShare.tsx": 2,
   "src/components/kinetic/RunOptions.tsx": 2,
   "src/components/kinetic/SelectedPartCard.tsx": 2,

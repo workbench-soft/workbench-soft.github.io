@@ -22,6 +22,7 @@ describe('Compact inspector groups', () => {
       'selection-details-panel',
       'selection-actions-panel',
       'history-panel',
+      'room-records-panel',
     ]);
     const mount = document.querySelector('#connection-panel');
     groups[1].open = true;

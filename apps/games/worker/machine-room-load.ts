@@ -6,6 +6,7 @@ import { reconcileRecoveredPeers } from './machine-room-rehydrate.ts';
 import { CHECKPOINT_UNSAVED } from './machine-checkpoint-recovery.ts';
 import { telemetryVersion } from './kinetic-telemetry.ts';
 import { bindRoomTelemetry, roomEvent } from './kinetic-room-telemetry.ts';
+import { bindRoomRecords } from './machine-room-records.ts';
 
 export type RoomParts = {
   session: MachineRoomSession;
@@ -19,6 +20,7 @@ export async function loadMachineRoom(env: unknown, room: RoomParts) {
   bindRoomTelemetry(room.peers, room.session.sim);
   await room.session.load();
   room.peers.prune(await room.members.roster());
+  await bindRoomRecords(room.session, () => room.members.cached());
   reconcileRecoveredPeers(room.session, room.peers);
   room.inspection.restore(room.peers);
   roomEvent(room.peers, 'room_start', {

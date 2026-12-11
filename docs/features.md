@@ -19,6 +19,10 @@ The owner of a private workshop chooses whether all editors or only the owner
 may run the machine, reset the design and change the mission. The room enforces
 the rules on the server and explains disabled controls.
 
+Every member sees who changed what and when. The room keeps 8 named snapshots;
+a restore warns everyone first and saves the replaced design. The owner can make
+a member read-only, restore editing and hand ownership to another member.
+
 Guide: [Shared rooms](../apps/games/docs/kinetic-collaboration.md).
 Spec: [Collaboration core](../specs/kinetic-studio/collaboration-core.md).
 

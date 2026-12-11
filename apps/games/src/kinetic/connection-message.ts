@@ -14,12 +14,18 @@ import { observeRunStream } from './run-stream-ui.ts';
 import { rememberRound, roundFollows } from './run-frame-filter.ts';
 import { noticeDenial } from './room-policy-state.ts';
 import { receiveMode } from './mode-client.ts';
+import { receiveSnapshotMessage } from './room-snapshot-actions.ts';
+import { receiveMemberUpdate } from './room-member-update.ts';
 
 export function receiveRoomMessage(s: EditorState, msg: Incoming, socket: WebSocket) {
   if (receiveReplay(s, msg, socket)) return;
   if (receiveMode(s, msg as unknown as Record<string, unknown>, socket)) return;
   noticeDenial(msg);
   if (msg.t === 'policy-ack' || msg.t === 'policy-reject' || msg.t === 'policy-denied') return;
+  if (receiveSnapshotMessage(s, msg) || receiveMemberUpdate(s, msg)) {
+    s.invalidate();
+    return;
+  }
   if (msg.t === 'inspection' || msg.t === 'inspection-error') {
     receiveInspection(s, msg);
     return;

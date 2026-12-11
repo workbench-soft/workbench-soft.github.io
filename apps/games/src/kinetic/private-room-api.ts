@@ -54,3 +54,11 @@ export async function getRoster(room: string) {
 export async function revokeMember(room: string, participantId: string) {
   await post(roomEndpoint(room) + '/revoke', { participantId });
 }
+
+export async function changeMemberRole(room: string, participantId: string, role: 'editor' | 'viewer') {
+  await post(roomEndpoint(room) + '/role', { participantId, role });
+}
+
+export async function transferOwnership(room: string, participantId: string) {
+  await post(roomEndpoint(room) + '/transfer', { participantId });
+}

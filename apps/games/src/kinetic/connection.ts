@@ -3,7 +3,7 @@ import { chooseCompatRapier } from '../shared/spatial/rapier-compat.ts';
 import { updateFeedback } from './feedback-ui.ts';
 import { inspector } from './inspector.ts';
 import { cancelPointers } from './pointer-edit.ts';
-import { enrollMember, MembershipError, sameMember } from './member-connect.ts';
+import { enrollMember, MembershipError, sameMember, sameParticipant } from './member-connect.ts';
 import { reconnectOrLeave, denyMembership, cancelReconnect } from './connection-retry.ts';
 import { inviteFrom, roomEndpoint, roomLink } from './room-address.ts';
 import { prepareOutbox, disconnectOutbox } from './outbox-ui.ts';
@@ -27,7 +27,7 @@ export async function connect(s: EditorState) {
   s.connecting = true;
   try {
     const member = await enrollMember(s.room, new URL(location.href));
-    if (s.member && !sameMember(s.member, member)) {
+    if (s.member && !sameParticipant(s.member, member)) {
       denyMembership(s, 'Room identity changed. Reload to recover your session.');
       return;
     }

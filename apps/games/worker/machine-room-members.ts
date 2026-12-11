@@ -86,6 +86,21 @@ export class RoomMembers {
     });
   }
 
+  /** The roster as last loaded, for synchronous labels; undefined before the first load. */
+  cached(): Participant[] | undefined {
+    return this.records?.map(publicMember);
+  }
+
+  /** Applies a validated change in one write; the change returns undefined to refuse. */
+  update<T>(change: (records: MemberRecord[]) => { records: MemberRecord[]; result: T } | undefined) {
+    return this.queue.run(async () => {
+      const next = change(await this.load());
+      if (!next) return;
+      await this.save(decodeMembers(next.records));
+      return next.result;
+    });
+  }
+
   roster(): Promise<Participant[]> {
     return this.queue.run(async () => (await this.load()).map(publicMember));
   }

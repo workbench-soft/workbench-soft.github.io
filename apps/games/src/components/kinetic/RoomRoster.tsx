@@ -1,60 +1,75 @@
 import { useState } from 'preact/hooks';
 import type { Participant } from '../../shared/machine-participant.ts';
-import { getRoster, revokeMember } from '../../kinetic/private-room-api.ts';
+import { changeMemberRole, getRoster, revokeMember, transferOwnership } from '../../kinetic/private-room-api.ts';
+import { roomRolesCopy } from '../../kinetic/room-roles-copy.ts';
+import { roomActivityCopy } from '../../kinetic/room-activity-copy.ts';
+import { actorName } from '../../kinetic/room-records-format.ts';
+import { fill } from '../../kinetic/i18n/define.ts';
+import { RoomRosterMember } from './RoomRosterMember.tsx';
 
-export function RoomRoster({ room }: { room: string }) {
+type Pending = { kind: 'revoke' | 'transfer'; id: string; label: string } | undefined;
+
+/** The owner's participant list: read-only, editing, new owner and revoke, each checked by the room. */
+export function RoomRoster({ room, locale }: { room: string; locale?: string }) {
+  const copy = roomRolesCopy(locale);
+  const people = roomActivityCopy(locale);
   const [members, setMembers] = useState<Participant[]>([]);
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState('');
-  const [selected, setSelected] = useState('');
+  const [pending, setPending] = useState<Pending>();
 
-  async function refresh(revokeId?: string) {
+  async function run(action: (() => Promise<void>) | undefined, done: string, reload = true) {
     setBusy(true);
     setStatus('');
     try {
-      if (revokeId) await revokeMember(room, revokeId);
-      setMembers(await getRoster(room));
-      setStatus(revokeId ? 'Access revoked.' : 'Participant list updated.');
-      setSelected('');
+      if (action) await action();
+      if (reload) setMembers(await getRoster(room));
+      setStatus(done);
+      setPending(undefined);
     } catch {
-      setStatus('Could not update access. Refresh the participant list to check.');
+      setStatus(copy.failed);
     } finally {
       setBusy(false);
     }
   }
 
+  const label = (index: number) => actorName(people, { who: index + 1, role: members[index]!.role });
+  const confirm = pending && (pending.kind === 'revoke' ? copy.revokeConfirm : copy.transferConfirm);
   return (
-    <section aria-label="Participants">
-      <button type="button" disabled={busy} onClick={() => void refresh()}>
-        Refresh participants
+    <section aria-label={copy.title} lang={copy.lang}>
+      <button type="button" disabled={busy} onClick={() => void run(undefined, copy.updated)}>
+        {copy.refresh}
       </button>
       <ul class="room-members">
-        {members.map((member) => (
-          <li key={member.participantId}>
-            <span>
-              {member.role} · {member.participantId.slice(0, 8)}
-            </span>
-            {member.role !== 'owner' && (
-              <button
-                type="button"
-                disabled={busy}
-                aria-label={'Revoke access for ' + member.participantId}
-                onClick={() => setSelected(member.participantId)}
-              >
-                Revoke
-              </button>
-            )}
-          </li>
+        {members.map((member, index) => (
+          <RoomRosterMember
+            key={member.participantId}
+            member={member}
+            label={label(index)}
+            busy={busy}
+            copy={copy}
+            onRole={(role) => void run(() => changeMemberRole(room, member.participantId, role), copy.roleChanged)}
+            onTransfer={() => setPending({ kind: 'transfer', id: member.participantId, label: label(index) })}
+            onRevoke={() => setPending({ kind: 'revoke', id: member.participantId, label: label(index) })}
+          />
         ))}
       </ul>
-      {selected && (
-        <fieldset aria-label="Confirm access revocation">
-          <p>Revoke this participant's access and disconnect them?</p>
-          <button type="button" disabled={busy} onClick={() => void refresh(selected)}>
-            Confirm revoke
+      {pending && confirm && (
+        <fieldset aria-label={copy.confirmGroup}>
+          <p>{fill(confirm, { who: pending.label })}</p>
+          <button
+            type="button"
+            disabled={busy}
+            onClick={() =>
+              void (pending.kind === 'revoke'
+                ? run(() => revokeMember(room, pending.id), copy.revoked)
+                : run(() => transferOwnership(room, pending.id), copy.transferred, false))
+            }
+          >
+            {pending.kind === 'revoke' ? copy.confirmRevoke : copy.confirmTransfer}
           </button>
-          <button type="button" disabled={busy} onClick={() => setSelected('')}>
-            Cancel
+          <button type="button" disabled={busy} onClick={() => setPending(undefined)}>
+            {copy.cancel}
           </button>
         </fieldset>
       )}
