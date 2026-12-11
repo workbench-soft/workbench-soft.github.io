@@ -15,8 +15,6 @@
   "src/kinetic/member-connect.ts": 1,
   "src/kinetic/native-profile-credential.ts": 2,
   "src/kinetic/native-profile-transport.ts": 2,
-  "src/kinetic/objective-event-model.ts": 5,
-  "src/kinetic/objective-model.ts": 1,
   "src/kinetic/outbox-flight.ts": 1,
   "src/kinetic/outbox-idb.ts": 1,
   "src/kinetic/outbox-operations.ts": 1,
