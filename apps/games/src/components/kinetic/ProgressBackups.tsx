@@ -2,19 +2,21 @@ import { useState } from 'preact/hooks';
 import { useProgressBackups, type ProgressBackupActions } from '../../kinetic/progress-backup-actions.ts';
 import { ProgressBackupPreview } from './ProgressBackupPreview.tsx';
 import { ProgressClear } from './ProgressClear.tsx';
+import { progressPanelCopy } from './progress-panel-copy.ts';
 
 export function ProgressBackups(props: ProgressBackupActions) {
   const { preview, setPreview, busy, status, act } = useProgressBackups(props);
   const [remove, setRemove] = useState(false);
+  const t = progressPanelCopy();
   return (
-    <details>
-      <summary>Progress backups</summary>
-      <p>Keep a portable copy of this device’s campaign history. Clearing browser data can remove local progress.</p>
-      <button type="button" disabled={busy} onClick={() => void act(props.onExport, 'Progress file exported.')}>
-        Export progress
+    <details lang={t.lang}>
+      <summary>{t.title}</summary>
+      <p>{t.intro}</p>
+      <button type="button" disabled={busy} onClick={() => void act(props.onExport, t.exported)}>
+        {t.export}
       </button>
       <label>
-        Import progress
+        {t.import}
         <input
           type="file"
           accept=".json,application/json"
@@ -23,22 +25,16 @@ export function ProgressBackups(props: ProgressBackupActions) {
             const input = event.currentTarget;
             const file = input.files?.[0];
             input.value = '';
-            if (file)
-              void act(async () => setPreview(await props.onPreview(file)), 'Review the progress file before merging.');
+            if (file) void act(async () => setPreview(await props.onPreview(file)), t.review);
           }}
         />
       </label>
       <button
         type="button"
         disabled={busy}
-        onClick={() =>
-          void act(
-            async () => setPreview(await props.onRecover()),
-            'Recovery checked. Confirm any pending import to finish merging.',
-          )
-        }
+        onClick={() => void act(async () => setPreview(await props.onRecover()), t.recoveryChecked)}
       >
-        Recover interrupted import
+        {t.recover}
       </button>
       {preview && (
         <ProgressBackupPreview
@@ -49,7 +45,7 @@ export function ProgressBackups(props: ProgressBackupActions) {
             void act(async () => {
               await props.onImport(preview);
               setPreview(undefined);
-            }, 'Progress merged on this device.')
+            }, t.merged)
           }
         />
       )}
@@ -63,7 +59,7 @@ export function ProgressBackups(props: ProgressBackupActions) {
             await props.onClear();
             setRemove(false);
             setPreview(undefined);
-          }, 'Local progress cleared.')
+          }, t.cleared)
         }
       />
       <output aria-live="polite">{status}</output>

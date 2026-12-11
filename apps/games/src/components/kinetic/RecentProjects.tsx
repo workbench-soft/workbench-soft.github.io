@@ -2,6 +2,8 @@ import { useState } from 'preact/hooks';
 import { getLevel } from '../../shared/machine-levels.ts';
 import { privateRoom } from '../../kinetic/room-address.ts';
 import type { RecentProject } from '../../kinetic/recent-project-record.ts';
+import { fill } from '../../kinetic/i18n/define.ts';
+import { progressPanelCopy } from './progress-panel-copy.ts';
 
 type Props = {
   current: string;
@@ -13,6 +15,7 @@ type Props = {
 };
 
 export function RecentProjects({ current, projects, failed, onOpen, onForget, onRefresh }: Props) {
+  const t = progressPanelCopy();
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
   async function act(action: () => Promise<void>) {
@@ -21,42 +24,42 @@ export function RecentProjects({ current, projects, failed, onOpen, onForget, on
     try {
       await action();
     } catch {
-      setMessage('Could not update recent workshops. Try again.');
+      setMessage(t.recentFailed);
     } finally {
       setBusy(false);
     }
   }
   return (
-    <details>
-      <summary>Recent workshops</summary>
-      <p>Saved links on this device. Opening always reconnects to the server.</p>
-      {failed && <p>Recent workshops unavailable.</p>}
+    <details lang={t.lang}>
+      <summary>{t.recentTitle}</summary>
+      <p>{t.recentIntro}</p>
+      {failed && <p>{t.recentUnavailable}</p>}
       <button type="button" disabled={busy} onClick={() => void act(onRefresh)}>
-        Refresh workshops
+        {t.refreshWorkshops}
       </button>
       <ul class="room-members">
         {projects.map((project) => (
           <li key={project.room}>
             <span>
-              {getLevel(project.level)?.title ?? 'Sandbox'} · {privateRoom(project.room) ? 'Private' : 'Public'}
-              {project.won ? ' · Completed' : ''}
+              {getLevel(project.level)?.title ?? t.sandbox} · {privateRoom(project.room) ? t.private : t.public}
+              {project.won ? ' · ' + t.completed : ''}
               <small> · {new Date(project.lastSeen).toLocaleString()}</small>
             </span>
             <button type="button" disabled={current === project.room} onClick={() => onOpen(project.room)}>
-              {current === project.room ? 'Current workshop' : 'Resume workshop'}
+              {current === project.room ? t.currentWorkshop : t.resume}
             </button>
             <button
               type="button"
               disabled={busy}
-              aria-label={'Forget workshop ' + project.room}
+              aria-label={fill(t.forgetNamed, { room: project.room })}
               onClick={() => void act(() => onForget(project.room))}
             >
-              Forget
+              {t.forget}
             </button>
           </li>
         ))}
       </ul>
-      {!projects.length && <p>No recent workshops yet.</p>}
+      {!projects.length && <p>{t.noRecent}</p>}
       <output>{message}</output>
     </details>
   );

@@ -1,11 +1,15 @@
 import { useState } from 'preact/hooks';
 import type { RejectedEdit } from '../../kinetic/rejected-edit.ts';
 import { outboxQueueCopy } from '../../kinetic/outbox-queue-copy.ts';
+import { countText } from './count-text.ts';
+import { sessionPanelCopy } from './session-panel-copy.ts';
 
 type Props = { onLoad: () => Promise<RejectedEdit[]>; onRetry: (draft: RejectedEdit) => string };
-const historyName = (type?: string) => (type === 'history-undo' ? 'Undo' : type === 'history-redo' ? 'Redo' : '');
+const historyName = (type?: string) =>
+  type === 'history-undo' ? sessionPanelCopy().undo : type === 'history-redo' ? sessionPanelCopy().redo : '';
 
 export function RejectedEdits({ onLoad, onRetry }: Props) {
+  const t = sessionPanelCopy();
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
   const [records, setRecords] = useState<RejectedEdit[]>([]);
@@ -22,34 +26,34 @@ export function RejectedEdits({ onLoad, onRetry }: Props) {
     setMessage('');
     try {
       const loaded = await onLoad();
-      setMessage(loaded.length ? loaded.length + ' rejected edits retained locally.' : 'No rejected edits saved.');
+      setMessage(loaded.length ? countText(t.lang, loaded.length, t.retained) : t.noneSaved);
       setRecords(loaded);
     } catch {
-      setMessage('Could not read saved edits. Please try again.');
+      setMessage(t.readFailed);
     } finally {
       setBusy(false);
     }
   }
 
   return (
-    <details>
-      <summary>Saved rejected edits</summary>
+    <details lang={t.lang}>
+      <summary>{t.rejectedTitle}</summary>
       <button type="button" disabled={busy} onClick={() => void load()}>
-        {busy ? 'Loading…' : 'Load saved edits'}
+        {busy ? t.loading : t.load}
       </button>
       <output>{message}</output>
       {!!records.length && (
         <>
           <label>
-            Choose saved edit
+            {t.chooseSaved}
             <select value={selected} onChange={(event) => setSelected(event.currentTarget.value)}>
-              <option value="">Choose an edit</option>
+              <option value="">{t.chooseEdit}</option>
               {records.map(({ entry, receipt }) => (
                 <option key={entry.command.commandId} value={entry.command.commandId}>
                   {historyName(entry.command.edit.t) || entry.command.edit.t} ·{' '}
                   {historyName(entry.command.edit.t)
-                    ? 'saved history action'
-                    : (entry.command.edit.part?.kind ?? 'connection or part')}{' '}
+                    ? t.historyAction
+                    : (entry.command.edit.part?.kind ?? t.connectionOrPart)}{' '}
                   · {receipt.reason} · {entry.command.commandId.slice(0, 8)}
                 </option>
               ))}
@@ -64,13 +68,13 @@ export function RejectedEdits({ onLoad, onRetry }: Props) {
               if (draft) setMessage(onRetry(draft));
             }}
           >
-            {selectedHistory ? 'Review history action' : 'Review and retry edit'}
+            {selectedHistory ? t.reviewHistory : t.reviewRetry}
           </button>
         </>
       )}
       {json && (
         <label>
-          Original edit data (select and copy to keep a backup)
+          {t.original}
           <textarea readOnly rows={6} value={json} onFocus={(event) => event.currentTarget.select()} />
         </label>
       )}
