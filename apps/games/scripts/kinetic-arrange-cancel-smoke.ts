@@ -7,6 +7,7 @@ import { until } from './kinetic-smoke-helpers.ts';
 import { previewRotation, rotationPoints } from './kinetic-arrange-pointer-support.ts';
 import type { ArrangeFaults } from './kinetic-arrange-fault-route.ts';
 import { arrangeReady, openArrange } from './kinetic-arrange-support.ts';
+import de from '../src/kinetic/i18n/text/arrange-panel/de.ts';
 
 export async function arrangeCancelSmoke(
   a: Page,
@@ -51,6 +52,6 @@ export async function arrangeCancelSmoke(
   await openArrange(a);
   await a.locator('#arrange-angle').fill('27,5');
   await historyNudge(b, [watches[1], watches[0]], outside, 'right');
-  await a.locator('#arrange-status').filter({ hasText: 'Unsubmitted rotation was cancelled' }).waitFor();
+  await a.locator('#arrange-status').filter({ hasText: de.cancelled }).waitFor();
   assert.equal(await a.locator('#arrange-angle').inputValue(), '15', 'A stale numeric draft is explicitly cancelled');
 }

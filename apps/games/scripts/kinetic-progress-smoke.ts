@@ -50,7 +50,7 @@ export async function progressBackupSmoke(page: Page) {
     await upload(JSON.stringify(backup));
     await panel.getByRole('button', { name: 'Confirm progress import', exact: true }).click();
     await panel.getByText('Progress merged on this device.', { exact: true }).waitFor();
-    assert.match(await workshop.locator('#campaign-progress').innerText(), /^1 missions/);
+    assert.match(await workshop.locator('#campaign-progress').innerText(), /^1 mission completed/);
     await workshop.reload();
     await ready();
     await openPanel(workshop, 'inspector');
@@ -67,7 +67,7 @@ export async function progressBackupSmoke(page: Page) {
     assert.doesNotMatch(raw, /excluded-secret|room-credit|participantId/);
     await panel.getByRole('button', { name: 'Clear progress on this device', exact: true }).click();
     await panel.getByRole('button', { name: 'Keep local progress', exact: true }).click();
-    assert.match(await workshop.locator('#campaign-progress').innerText(), /^1 missions/);
+    assert.match(await workshop.locator('#campaign-progress').innerText(), /^1 mission completed/);
     await panel.getByRole('button', { name: 'Clear progress on this device', exact: true }).click();
     await panel.getByRole('button', { name: 'Confirm clear local progress', exact: true }).click();
     await panel.getByText('Local progress cleared.', { exact: true }).waitFor();
