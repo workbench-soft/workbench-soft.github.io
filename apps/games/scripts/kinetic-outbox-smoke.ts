@@ -70,7 +70,10 @@ export async function outboxSmoke(page: Page) {
       }
     });
     await guest.locator('#save-status[data-status="saved"]').waitFor();
-    assert.ok(resumes.some((resume) => resume.pending.includes(original.commandId)), 'Reload queried the original ID');
+    assert.ok(
+      resumes.some((resume) => resume.pending.includes(original.commandId)),
+      'Reload queried the original ID',
+    );
     assert.ok(
       receipts.some((answer) =>
         answer.receipts.some(
