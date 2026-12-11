@@ -244,6 +244,9 @@ rating. Opening a listing checks the immutable revision digest and displayed
 summary again before launching the local player. Signed-in profiles can report
 using a fixed safety reason. A recorded report removes the listing from the
 local browser pending moderation; refresh retrieves the latest approved list.
+After building at least one part, **Create private remix draft** forks the
+listing into a private draft attributed to its digest-checked revision, as an
+editor link does. The community revision stays unchanged.
 Disabled transport renders no community controls. No private reference or
 profile credentials are returned in public responses. Owner opt-in UI,
 moderator review UI, retention/abuse acceptance and production verification
@@ -496,6 +499,28 @@ viewer, community and moderator previews list and draw every objective.
 Drafts without extra objectives keep their original canonical shape and
 revision IDs. Forged player files with reordered, moved, duplicated or
 unsupported objectives are rejected. Labels ship in all nine app languages.
+
+### Author-shared hint and solution (P04/C04)
+
+**Player help** in the draft sets what players may reveal: nothing (default),
+the hint, or the hint and the full reference solution. The choice is part of
+the private draft and of the immutable revision, so drafts without it keep
+their revision IDs. Players see **Show the author’s hint** and **Load the
+author’s solution** only when shared, and open them when they choose. The
+shared solution carries player part IDs and loads like a construction. Server
+publication replays a shared solution and rejects the revision when it fails
+the mission. Decoding rejects forged help: empty hints, foreign part IDs or
+more parts than the budget.
+
+### Versions of your own revisions (P04/S02)
+
+In **Your verified private missions**, select a revision and open its private
+draft file to start a new version. The draft names the selected revision as
+`previousRevisionId`, which becomes part of the new immutable revision.
+Publication rejects a version whose earlier revision the same profile does not
+own. The library shows **Replaces your earlier revision** with its title and
+short ID. Earlier revisions, their links and community listings stay
+unchanged; drafts without a version link keep their revision IDs.
 
 ### Workshop profile erasure boundary (internal)
 

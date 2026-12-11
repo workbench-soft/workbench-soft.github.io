@@ -1,5 +1,4 @@
 import type { EditorState } from './state.ts';
-import { PARTS } from '../shared/machine.ts';
 import { paintConnections } from './wire-overlay.ts';
 import { paintSlideTracks } from './slide-overlay.ts';
 import { paintFieldRange } from './field-range.ts';
@@ -15,6 +14,10 @@ import { paintPortPreview } from './port-authoring-overlay.ts';
 import { paintWorldLimit } from './offscreen-overlay.ts';
 import { paintLocked } from './locked-overlay.ts';
 import { paintAcceleratedLabel } from './accelerated-labels.ts';
+import { shapedSpec } from '../shared/machine-part-shape.ts';
+import { paintFireOverlay } from './fire-overlay.ts';
+import { paintLightOverlay } from './light-overlay.ts';
+import { paintAirOverlay } from './air-overlay.ts';
 
 export { paintGoals } from './goal-overlay.ts';
 
@@ -23,7 +26,7 @@ export function paintParts(s: EditorState, accelerated: boolean) {
   paintSlideTracks(s);
   paintConnections(s);
   for (const p of s.current.values()) {
-    const d = PARTS[p.kind];
+    const d = shapedSpec(p);
     const r = Math.hypot(d.w, d.h) / 2;
     if (
       !s.orbit &&
@@ -48,6 +51,9 @@ export function paintParts(s: EditorState, accelerated: boolean) {
       }
     } else shape(s, p);
   }
+  paintFireOverlay(s);
+  paintLightOverlay(s);
+  paintAirOverlay(s);
   paintLocked(s);
   paintOverlapWarnings(s);
   const dragged = s.drag && s.current.get(s.drag.id);

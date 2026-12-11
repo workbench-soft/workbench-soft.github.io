@@ -1441,6 +1441,35 @@ W09/W01/W14/W15. No whole W10 or PRG parent issue closes on this evidence.
 records retention, file limits and recovery paths. Earlier PR #550 is closed as
 superseded by #800.
 
+## W18 / #1637 — семейства жанра G01–G14 (2026-12-11)
+
+- **G12** условия мира: [#1650](https://github.com/workbench-soft/workbench-soft.github.io/pull/1650), merge `fdc193a6`. Гравитация и плотность воздуха входят в версию миссии и повтор.
+- **G01** огонь и взрывы: [#1666](https://github.com/workbench-soft/workbench-soft.github.io/pull/1666), merge `bdde50dd`. Свеча, спичка, фитиль, кремень, динамит с подрывной машинкой, бочка, нитро, ракета; стены из кирпича и досок ломаются. Состояния идут в контракт G14.
+- **Проверка G01 и G12** на main `6d4a6d66`, который содержит оба merge: Games, Pages и Kinetic browser quality прошли 2026-12-11.
+- **G02 и G03** метатели и удар: [#1684](https://github.com/workbench-soft/workbench-soft.github.io/pull/1684). Пушка, игрушечный пистолет, перчатка на пружине, молоток на защёлке, снаряды `<родитель>-shot` в повторе, угол и скорость в инспекторе, шесть миссий.
+- **Проверка G02 и G03** merge `3879ad7a` на main: Games, Pages, Kinetic benchmark, W04 browser engines и private mission acceptance прошли 2026-12-11. Kinetic browser quality красный в задаче editor («settled paused replay schedules no idle animation frames»); он красный уже на `38f446d9`, до #1684.
+- **G07** бегунки на лентах: [#1644](https://github.com/workbench-soft/workbench-soft.github.io/pull/1644), merge `d10c78cf`. Беличье колесо, мышиный мотор, беговой барабан, ветряк, ручка, ременный генератор и вентилятор на ремне; ремень показывает ход и проскальзывает.
+- **G08** бытовая электрика: [#1679](https://github.com/workbench-soft/workbench-soft.github.io/pull/1679), merge `5109690a`; починки [#1680](https://github.com/workbench-soft/workbench-soft.github.io/pull/1680) (ID стенных миссий) и [#1683](https://github.com/workbench-soft/workbench-soft.github.io/pull/1683) (3D-рельеф лампы и пылесоса).
+- **Проверка G07 и G08** на main `3879ad7a`, который содержит все эти merge: Games, включая выкладку, прошёл 2026-12-11. Kinetic browser quality там красный на проверке простоя повтора; его чинит отдельная сессия.
+- **G10** свет, лазер и лупа: [#1688](https://github.com/workbench-soft/workbench-soft.github.io/pull/1688); восемь деталей, луч `traceLight` общий для физики и обоих видов, четыре миссии.
+- **G09** воздух: [#1692](https://github.com/workbench-soft/workbench-soft.github.io/pull/1692), merge `2e257eaf`. Мехи, воздушный шар над пламенем, пар чайника G11; любой поток задувает свечу. Три миссии −373…−375. Проверка на main `62898e4f`, который его содержит: Games, включая выкладку, Pages, benchmark, W04 browser engines, private mission acceptance и Generator V2 прошли 2026-12-11. Kinetic browser quality там красный на глубинной проверке `kinetic-depth-smoke.ts` из #1690 и #1693; её ведёт сессия W16 editor.
+- **G06** животные: [#1694](https://github.com/workbench-soft/workbench-soft.github.io/pull/1694), merge `fc003305`. Мышь, кошка, пешеход, банка корма и консервный нож; зрение по лучу, мышь проходит в щель, кошка ловит мышь мультяшно и пугается движения. Четыре миссии −376…−379. Проверка на main `cc0546ad`, который его содержит: Games, включая выкладку, Kinetic browser quality, Pages, W04 browser engines, private mission acceptance и Generator V2 прошли 2026-12-11.
+- **G06, вторая часть** мартышка на велосипеде видит банан и крутит ремень, рывок верёвки открывает шторку, ящерица подбрасывает предметы. Три миссии −380…−382.
+- **G08 лампа со шнурком** [#1698](https://github.com/workbench-soft/workbench-soft.github.io/pull/1698), merge `3402865e`. Рывок верёвки за шнурок переключает `deskLamp`, горящая лампа светит конусом G10 на датчик света и солнечную панель, лампу можно отразить. Миссия «Дёрни за шнурок» −383.
+- **G07 предел ремня** [#1699](https://github.com/workbench-soft/workbench-soft.github.io/pull/1699), merge `25c9a629`. Связь `belt` уже не создавалась дальше 480 px между центрами шкивов; теперь это константа `MAX_BELT_LENGTH` для правила и подсказки порта, тест закрепляет её для бегунков G07.
+- **G07 конвейер** [#1700](https://github.com/workbench-soft/workbench-soft.github.io/pull/1700), merge `c4cad45e`. Лента идёт по петле: сверху везёт вперёд, снизу возвращает назад, на торцах идёт вверх и вниз; в 2D и 3D видны обе ветви.
+- **Проверка лампы, ремня и конвейера** на main `c4cad45e`, который содержит все три merge: Games, включая выкладку, Kinetic browser quality, Pages, benchmark, W04 docs quality, W04 browser engines, private mission acceptance и Generator V2 прошли 2026-12-11.
+- **G10 луч в объёме** [#1703](https://github.com/workbench-soft/workbench-soft.github.io/pull/1703), merge `cbf10644`. Солнце, фонарь, зеркало, призма и лупа работают в объёмном мире: `traceSpatialLight` ведёт лучи по Rapier `castRayAndGetNormal`, лупа поджигает фитиль в фокусе, объёмный редактор рисует лучи; `SPATIAL_ENGINE` прежний. Проверка на main `cbf10644`: Games, включая выкладку, Pages, benchmark, spatial determinism, W04 docs quality, W04 browser engines, private mission acceptance и Generator V2 прошли 2026-12-11; Kinetic browser quality прошёл со второй попытки, первая упала по таймауту `kinetic-depth-smoke.ts`, как и первая попытка на `ca616c34` до этого merge.
+- **G09 плотный воздух и струя мехов** [#1704](https://github.com/workbench-soft/workbench-soft.github.io/pull/1704), merge `d172190f`. Вентилятор дует сильнее в плотном воздухе и слабее в разреженном, магниты как были; кадр прогона несёт `air` с ID дующих мехов, и слой воздуха рисует их струю в 2D и 3D. Проверка на main `d172190f`: Games, включая выкладку, Pages, benchmark, W04 docs quality, W04 browser engines и private mission acceptance прошли 2026-12-11. Kinetic browser quality там красный дважды на ожидании победы в `kinetic-depth-smoke.ts` (миссия «Diagonal ramp»); тот же сбой воспроизводится локально на `c4cad45e` до G10 и G09 (1 из 6 прогонов), его ведёт отдельная сессия.
+- **G04** трубы, ёмкости, особые мячи и хрупкие цели: [#1681](https://github.com/workbench-soft/workbench-soft.github.io/pull/1681), merge `9d24494d`. Проверка на main `3879ad7a`, который его содержит: Games, включая выкладку, прошёл 2026-12-11.
+- **G05** гвоздь, доска, свободное колесо и верёвки на концах качелей: [#1686](https://github.com/workbench-soft/workbench-soft.github.io/pull/1686), merge `d08121cd`.
+- **G11** ножницы, иголка, чёртик из коробки, ящик-задержка, заводная игрушка и чайник; шар лопается от иглы, пули, огня, ножниц и шестерни. Шесть миссий −367…−372.
+- **Kinetic browser quality** снова зелёный на `0666a2f0` после [#1689](https://github.com/workbench-soft/workbench-soft.github.io/pull/1689).
+- **G11, merge** [#1691](https://github.com/workbench-soft/workbench-soft.github.io/pull/1691), merge `e18aefab`. Проверка на main `c473a82a`, который его содержит: Games, включая выкладку, W04 browser engines, Kinetic browser quality, benchmark, private mission acceptance, Pages и Generator V2 прошли 2026-12-11.
+- **Workshop Classics** глава 13 кураторской кампании, 15 миссий −384…−398, [#1702](https://github.com/workbench-soft/workbench-soft.github.io/pull/1702), merge `ca616c34`. Каждая цепь выигрывает с эталоном, проигрывает с пустой сценой и без любой связи и выигрывает при сдвиге каждой детали эталона на ±4 px и ±0,03 рад.
+- **Workshop Classics, main** на `ca616c34` прошли Pages, W04 browser engines, W04 docs quality, benchmark, private mission acceptance и Kinetic browser quality (перезапуск). Games, включая выкладку, прошёл на `cbf10644`, который содержит главу. Kinetic browser quality на `cbf10644` один раз упал в объёмном смоуке главы 12 и прошёл при перезапуске.
+- **Не проверено** ручная приёмка на устройствах и экранных читалках.
+
 ## Что остаётся
 
 | Пакет | Статус   | Следующие обязательные результаты                                                                |
@@ -2084,14 +2113,93 @@ session closed the three cable gaps of [the catalogue audit](catalogue-audit.md)
   the 100-line guard ([#1552](https://github.com/workbench-soft/workbench-soft.github.io/pull/1552))
   and the Worker typecheck that #1548 broke ([#1558](https://github.com/workbench-soft/workbench-soft.github.io/pull/1558)).
 
-Local evidence: the new joint, catapult, chain and i18n tests, the rope,
-hoist, history, authored and public-mission suites, oxlint, oxfmt and tsc.
-Main checks and the Games deploy for `c4044ebf` are recorded in this
-entry's PR. Still **unverified**: physical devices, screen readers,
-browser and manual acceptance of the six new parts, and production smoke.
-The jam limit of rope blocks (about 75 px stretch when cargo wedges under a
-sheave) is shared with the legacy blocks. W03 and #381 stay PARTIAL until
-that acceptance is recorded.
+At source `1f30d834`, the audit found 229 kinds, 98 behaviour families
+and zero category shortfalls. Games and Edge checks and the Games build
+passed in [run 48506859879](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48506859879).
+The [deployment job](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48506859879/job/149016720500)
+passed its production HTTP check. An independent uncached request to
+`/games/kinetic/release.json` returned that exact commit.
+
+The local Worker and two Chromium clients completed all six teaching
+missions. These are the exact authored IDs.
+
+| Family            | Mission IDs | Saved connections per mission |
+| ----------------- | ----------- | ----------------------------- |
+| Slack pulley      | −304, −305  | Two ropes                     |
+| Catapult          | −306, −307  | One wire                      |
+| Articulated chain | −314, −315  | Four links                    |
+
+The desktop client placed and linked parts by keyboard. The test captured
+2D and accelerated 3D views. The mobile viewport used touch to run the
+machine, reloaded into victory, and retained the connections after Reset.
+A mobile WCAG axe scan reported zero violations. The targeted suites
+passed 341 tests, including the catalogue audit, all authored references,
+the GPU geometry gate and the three cable families.
+
+The same browser test now runs on main and in the quota-guarded W03
+production suite. In [Games run 48509013498](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48509013498),
+the build and [deployment](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48509013498/job/149024448493)
+passed at commit `343b952f`. The full local Games suite passed 4,716 tests.
+On that exact production bundle, all six lessons won, saved, and restored
+victory after reloading in solo mode. The browser blocked room writes
+and sockets during the test. The quota-guarded live-room run,
+physical-device play, and screen-reader checks are still open.
+On 2:1 and 3:1 blocks, native one-way travel stops
+now cap each strand if the other load reaches its sheave. In the jam
+fixture, peak overrun fell from 81–182 px to under 4 px, and steady-state
+overrun is under 1 px. The room reserves the pulley and both stops. Replay
+engine v36 applies the fix and rejects incompatible v35 run checkpoints
+under the existing version policy.
+
+Two appended lessons exercise the M03 combined-device routes. In −316,
+the ball breaks the optical beam, the delay relay powers the conveyor,
+and that same ball reaches the receiver after contacting the conveyor.
+In −317, the glass marble passes through the sizing gate and settles in
+a padded basket while the bowling ball stays in the gate's jaws. Both
+use the existing parts and count as authored examples. Reference tests
+reject wiring around the relay or omitting the gate. [#1626](https://github.com/workbench-soft/workbench-soft.github.io/pull/1626)
+merged these missions at `f84103fa`. All eight lessons passed together on
+the local Worker and two Chromium clients, with keyboard placement,
+touch Run, victory after reloading, and Reset. The complete local Games
+suite passed 4,726 tests with one skip. The [main benchmark](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48511692889/attempts/2)
+passed on retry. The [Games rerun](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48511692823/attempts/2)
+passed site lint, Games and Edge checks, and the production build.
+The hosted suite matched the local result of 4,726 passes and one skip.
+The [deployment job](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48511692823/job/149037634181)
+verified the public HTTP release on Cloudflare version
+`a50af9af-8b46-4df1-933e-2bfdec446b53`. A separate uncached request to the
+production release marker returned `f84103fa1bf309df28a40f6064bb61e7af3ad771`.
+On that exact released bundle, Chromium also completed all eight lessons
+in solo mode and restored victory after each reload. The release marker
+matched before and after the run, which opened zero production rooms.
+Firefox 135 and WebKit 27.2 each completed the same eight published
+IDs and restored victory after reloading. Both checked the release
+marker before and after the run and opened zero production rooms.
+On the same release, mobile Chromium at 390 × 844 reported zero axe
+violations in both Edit and Victory for the loader and sorter. The
+touch Run control completed both puzzles, and both restored victory
+after reload.
+
+The shared browser workflow stopped on a pre-existing pan-label
+assertion. W03 now has a separate catalogue job in that workflow. It
+runs the one-way shelf and all eight newer W03 lessons against its own
+local Worker, so failures in the other browser jobs cannot block its
+execution. The quota-guarded production-room test remains open.
+
+The [catalogue job](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48521319871/job/149064486143)
+passed on `2c0bd08`. [PR #1653](https://github.com/workbench-soft/workbench-soft.github.io/pull/1653)
+gives transient HTTP 503 responses on canonical release URLs the bounded
+propagation wait. The [Games deployment](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48521319854/job/149067319625)
+passed Worker binding, publication boundary and production HTTP checks.
+An independent release check matched `2c0bd08b80a0ac1e67fbcff36426ee335a0b0bed`.
+This succeeded after release `bf0ab20` had served the correct build
+and passed all eight solo lessons but failed the post-upload gate.
+
+The [physical-device guide](../../apps/games/docs/kinetic-w03-device-acceptance.md)
+has the reference layouts and the remaining manual checks.
+
+Keep [W03 / #381](https://github.com/workbench-soft/workbench-soft.github.io/issues/381)
+open for the remaining acceptance.
 
 ## 2026-12-10 W08/V01–V02: models, LOD, materials and motion
 
@@ -2216,3 +2324,104 @@ native builds; see remaining work), physical-device suspend/termination and
 Android/iOS resume, screen-reader and manual keyboard acceptance, and live
 production profile sync. Live room suites stay in the daily CI run because of
 the Durable Object write quota.
+
+## 2026-12-10 — W16 / S3D01–S3D03, S3D06 spatial 3D core
+
+- **S3D01 data model** shipped in [#1636](https://github.com/workbench-soft/workbench-soft.github.io/pull/1636). `Blueprint` and `Level` carry `space`; `Part` carries `z` within ±2048 and a normalized quaternion `q`, accepted only in a spatial design. Spatial records write schema 2; planar records keep schema 1, their bytes, `partSignature` and `blueprintHash` (`machine-space.test.ts`). Old clients get close code 4426 and a 9-language update notice in a spatial room.
+
+- **S3D02 Rapier engine** `src/shared/spatial/` steps spatial designs at 1/60 s with bodies created in part ID order; `advanceRun` picks the world by `space`. `mise run kinetic-spatial-determinism` on 2026-12-10: 20 fixtures give identical position hashes at ticks 60/600/3600 in Node 24, workerd (`wrangler dev` 4.169), Chromium, Firefox and WebKit (Playwright 1.65.1). A snapshot restore continues exactly like the uninterrupted run; reversing the parts array gives the same hash.
+- **Worker size, free plan** workerd refuses to compile wasm from bytes, so the Worker uses `@dimforge/rapier3d-deterministic` 0.21.0 with its `.wasm` precompiled at upload; browsers and Node load `-compat` 0.21.0 as a lazy chunk. Measured gzip: app Worker today 463 KB; the Rapier Worker bundle (wasm, glue, fixtures) 1.34 MB; together about 1.8 MB of the 3 MB free limit. The exact app Worker figure is recorded with S3D06.
+- **S3D03 shapes, joints, walls** every kind gets a collider inside its W08 model and as deep as it: 15 px slabs, cylinders for round parts, balls as deep as wide (`spatial-catalog.test.ts`). Masses match the planar world, so torques, springs and fields keep their tuning. Pivots, rotors, slides, welds, ropes, springs, fans and magnets work in depth (`spatial-mechanics.test.ts`, `spatial-environment.test.ts`). `terrain` walls of section 15 become fixed convex hulls through the world depth or `size.d`. 134 kinds are ready and 102 planned: 42 signal, 23 drive, 17 device, 9 winch, 6 fluid, 5 surface. Golden hashes were rewritten for the new depth and match on all five platforms.
+- **S3D06 server** the Durable Object computes spatial rooms with the workerd build of Rapier; frames add z in 1/16 px and the quaternion in int16. A checkpoint restore gives the same world hash (`worker/machine-spatial-room.test.ts`). `mise run kinetic-spatial-budget` on 2026-12-11 (Node 24): tick p99 2.8 ms at 60 parts and 2.6 ms at 120, against 30 s CPU per incoming message; 60-part frames 2833 B against 1172 B planar, 510 KB/s for 12 clients (42.5 KB/s each of the 60 KiB/s budget); app Worker with Rapier 1.78 MB gzip of the 3 MB free limit. Requests, rows and duration match planar rooms, so the free plan holds without a second Worker.
+
+## 2026-12-10 — W16 / S3D04, S3D05, S3D07: редактор в пространстве (сессия kin-w16-editor)
+
+- **Часть 1, DONE** [PR #1632](https://github.com/workbench-soft/workbench-soft.github.io/pull/1632):
+  модули `apps/games/src/kinetic/spatial/` с тестами: виды и камера, луч на
+  поверхность и сетку высоты, привязка по трём осям, кватернион с шагом 15°,
+  клавиши, два пальца, пересечения с причиной, тень, линия до пола, разрез,
+  оси, инспектор и тексты на 9 языках.
+- **Часть 2, DONE** [PR #1651](https://github.com/workbench-soft/workbench-soft.github.io/pull/1651):
+  объёмный дизайн грузит ленивый редактор. Призрак по лучу, отказ с
+  причиной, перетаскивание по осям вида, ручка высоты, кольца с шагом 15°,
+  клавиши, два пальца, четыре вида, разрез, тень, линия до пола, оси XYZ,
+  поля x, y, z, yaw, pitch, roll.
+- **S3D07, миссии** глава 12 «Into the Depth», шесть объёмных миссий:
+  диагональный скат, спуск по спирали, развилка, поворот буквой Г (вместо
+  домино: домино в глубине падают столбиками, цепочка не поворачивает),
+  прыжок через проём, лунка в глубине. Лунка с `z` и стенками спереди и
+  сзади; объёмный шаг ведёт счёт тиков, так лунка засчитывается. Эталоны
+  через `verifyReference` с Rapier: выигрыш, пустое поле, без любой рампы,
+  рампа над лункой, сдвиги ±4 px по x, y, z (`spatial-missions/missions.test.ts`).
+- **Браузерный тест, DONE** шард `catalogue`, `kinetic-depth-smoke.ts`:
+  рампа и шар в глубине попадают в лунку мышью, клавиатурой и касанием.
+  Тест нашёл отказ при постановке на пол: стены в объёмной миссии теперь
+  проверяются в трёх осях.
+- **Ждёт** групповой сдвиг по глубине. Проверка на телефоне и экранных
+  дикторах ручная, не сделана.
+- **Буфер обмена, DONE** [PR #1656](https://github.com/workbench-soft/workbench-soft.github.io/pull/1656):
+  копия и вставка переносят `z`, `q` и `space`; плоская комната отказывает
+  объёмным деталям.
+- **Main и деплой** Games и Pages зелёные на 2c0bd08b (с #1651); на
+  games.workbench-soft.com лежит ленивый чанк редактора. Kinetic browser
+  quality красный на main ещё до #1651 (collaboration, editor, authoring).
+- **Ручные проверки** телефон, NVDA, VoiceOver, TalkBack: не проводились.
+
+## 2026-12-11 — W17 / CH01–CH04 челленджи со стенами (сессия kin-w17)
+
+- **CH01–CH03** в main: модель [#1640](https://github.com/workbench-soft/workbench-soft.github.io/pull/1640), проверка размещения [#1647](https://github.com/workbench-soft/workbench-soft.github.io/pull/1647), физика и показ [#1654](https://github.com/workbench-soft/workbench-soft.github.io/pull/1654).
+- **CH04** глава 11 «Tunnels & Niches» в [#1668](https://github.com/workbench-soft/workbench-soft.github.io/pull/1668): 12 своих миссий, эталоны через `verifyReference`, C02 ±8 и ±5°, пустое поле и обходы проигрывают. Main Checks и Pages на 6d4a6d66 зелёные; браузерный шард `catalogue` сыграл «Kicker niche» до лунки.
+- **Материалы** стен `stone`, `brick`, `wood`, `dirt`, `metal`, `rubber`; земля гасит отскок и качение. Разрушение кирпича и дерева ведёт W18 G01.
+- **CH05** BLOCKED на W16: объёмный мир пока без зон и дверей `terrain`.
+- **Вручную** плейтесты C02 по главе 11 не проводились.
+
+## W01 / Q03, E03, E04 — observability, baselines and drift (2026-12-11)
+
+- [#1529](https://github.com/workbench-soft/workbench-soft.github.io/pull/1529) `c3241a4e`:
+  `KINETIC_EVENT` for room start/empty, socket join/reject/close, run
+  start/end/timeout/overload and failed saves; allowlisted scalars, random
+  room and run correlation, Worker version id, 120 events per name per minute.
+  [Games 48336365159](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48336365159) passed, deploy included.
+- [#1593](https://github.com/workbench-soft/workbench-soft.github.io/pull/1593) `6b09a6e9`:
+  stored baseline `apps/games/benchmarks/kinetic-baseline.json`, frame-byte
+  gate in every test run, physics p95 gate against the parent on the same
+  runner. [Kinetic benchmark 48493134222](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48493134222)
+  passed; its Games run was cancelled by a newer main push.
+- [#1712](https://github.com/workbench-soft/workbench-soft.github.io/pull/1712) `a9009351`:
+  anonymous `client_error`, `client_webgl_lost`, `client_reconnect` reports
+  and a 9-language Copy diagnostics button without designs or room links.
+- This entry's PR: alert thresholds and the 120 s timer drift test.
+
+W01 stays PARTIAL. Not verified: production log queries, retention and a
+dashboard (account access), WAN or real-device performance, the 100-cycle
+browser memory check on devices, production capacity and rollback rehearsal.
+Local timing on the shared PC swung 3x, so physics p95 only gates on CI.
+
+## 2026-12-11 — W12 community remix, author-shared help and version lineage
+
+- **Community remix:** [#1717](https://github.com/workbench-soft/workbench-soft.github.io/pull/1717)
+  lets a community player fork a verified listing into a private draft
+  attributed to its digest-checked revision, through the editor-link remix
+  path.
+- **Author-shared help:** [#1719](https://github.com/workbench-soft/workbench-soft.github.io/pull/1719)
+  adds **Player help** to the draft: nothing, the hint, or the hint and full
+  solution. The choice is part of the immutable revision. Server publication
+  replays a shared solution and rejects one that fails; decoding rejects
+  forged help.
+- **Version lineage:** [#1720](https://github.com/workbench-soft/workbench-soft.github.io/pull/1720)
+  opens a revision's private draft file as a new version with
+  `previousRevisionId`. Publication rejects links to revisions the profile
+  does not own, and the library shows the replaced revision.
+- **Stable IDs:** drafts and revisions without the new fields are unchanged.
+- **Languages:** new strings ship in all nine languages through `defineCopy`.
+- **Local evidence:** 178 custom, community and i18n tests pass, with oxlint
+  and tsc clean.
+
+Remaining W12 work:
+
+- **Connection budgets:** custom missions are still connection-free. They
+  need connection placement in the player, links in attempts and drafts, and
+  server replay.
+- **UI translation:** the older custom-mission UI is still English-only.
+- **Checks and activation:** physical-device and manual accessibility checks,
+  and live community activation, remain open.

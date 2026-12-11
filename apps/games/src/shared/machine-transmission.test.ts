@@ -28,6 +28,14 @@ describe('Mechanical power transfer', () => {
     expect(live[1].spin).toBeCloseTo(-4, 1);
     expect(run('pulleyDrive', 'pulleySmall', 180, false)[1].spin).toBeCloseTo(0);
   });
+  it('drives a separated pulley from the Motor wheel and preserves unlinked rotation', () => {
+    const [wheel, pulley] = run('wheel', 'pulleySmall', 180, true);
+    expect(wheel.spin).toBeCloseTo(-2.4, 1);
+    expect(pulley.spin).toBeCloseTo(-3.8, 1);
+    const [unlinkedWheel, unlinkedPulley] = run('wheel', 'pulleySmall', 180, false);
+    expect(unlinkedWheel.spin).toBeCloseTo(-2.4, 1);
+    expect(unlinkedPulley.spin).toBeCloseTo(0);
+  });
   it('rejects distant gears and mixed transmissions', () => {
     const design: Blueprint = {
       parts: [part('a', 'gearDrive', 100, 100), part('b', 'gearLarge', 500, 100), part('c', 'pulleySmall', 180, 100)],

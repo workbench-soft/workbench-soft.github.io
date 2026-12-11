@@ -9,10 +9,16 @@ import { applyPrecisePose, preciseSaveReason } from './precise-submit.ts';
 import { readSaveStatus } from './save-status-state.ts';
 import { selectionCount } from './selection-state.ts';
 import { preciseCopy } from './precise-copy.ts';
+import { spatialController } from './spatial/mode.ts';
 
 const rendered = new WeakMap<EditorState, string>();
 
 export function updatePreciseEdit(s: EditorState) {
+  const spatial = spatialController(s);
+  if (spatial) {
+    rendered.delete(s);
+    return spatial.updatePose(s);
+  }
   const part = s.design.parts.find((p) => p.id === s.selected);
   const pose = poseSnapshot(part);
   const enabled = !!part && selectionCount(s) <= 1 && !locked(part.id) && canEditScene(s);

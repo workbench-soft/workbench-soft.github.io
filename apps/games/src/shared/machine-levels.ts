@@ -8,6 +8,7 @@ import { remixMission, powerMission } from './machine-generated-public.ts';
 import { isV2Level } from './machine-v2-id.ts';
 import { generateV2 } from './machine-v2-generator.ts';
 import type { Level } from './machine-level-types.ts';
+import { spaceFields } from './machine-space.ts';
 
 export { LEVELS, FIRST_CAMPAIGN, MAX_LEVEL };
 export { SOURCE, RECEIVER } from './machine-classics.ts';
@@ -42,7 +43,7 @@ export function isLevel(value: unknown): value is number {
 export function levelBlueprint(index: number): Blueprint {
   const level = getLevel(index);
   if (!level) throw new Error('Invalid level');
-  return { parts: level.parts.map((part) => ({ ...part })), links: [] };
+  return { parts: level.parts.map((part) => ({ ...part })), links: [], ...spaceFields(level.space) };
 }
 
 export function locked(id: string): boolean {

@@ -18,15 +18,18 @@ link creation and edit acceptance remain server-authoritative.
   below 0.15× to fit wide scenes on small canvases. Zooming in from a fitted
   overview starts at the displayed scale and caps at 3×.
 - Two fingers pan and zoom around their midpoint in both 2D and 3D. One finger
-  still moves a part; the Pan tool or right drag orbits in 3D. Touch placement
+  still moves a part or drags the view with Pan active. Touch placement
   and connection taps commit on release, so a second finger cannot accidentally
   add a part or create a link.
 - A second finger cancels an in-progress part move before moving the camera.
   Additional fingers remain part of that gesture until lifted. A remaining
   finger never turns into an accidental edit.
-- Planar pan and orbit can glide after release. Velocity is bounded to 2 screen
+- Pan can glide after release. Velocity is bounded to 2 screen
   pixels per millisecond, decays, and stops scheduling frames at rest. Reduced
   motion disables inertia, including momentum already in progress.
+- The part suggestion rail overlays the bottom of the canvas and lifts the
+  run controls and notice above it, so showing or hiding it never resizes the
+  board, moves the camera or cancels a move.
 - Resizing preserves the scene point under the viewport centre. View/tool
   changes, resizing, Escape, pointer cancellation, lost capture, focus loss and
   disconnection cancel an active move. Remote changes cancel conflicting moves
@@ -126,7 +129,11 @@ W10/PRG-S08. Browser emulation does not replace W13/W15 device acceptance.
 
 ## Shared orientation
 
-The compass button toggles 3D. Its globe follows the camera, including drag,
-inertial glide, and two-finger twist. The View menu offers four rotation
-directions without dragging. Two-finger gestures still pan and zoom, and 3D
-rotation keeps the editing plane usable at every supported angle.
+Click the compass to toggle 3D. Hold and drag the compass or the middle mouse
+button to rotate. You can also hold **Alt** (**Option** on Mac) and drag the
+canvas. Alt/Option-click selects a single group member.
+Dragging into 3D keeps the new camera angle, and releasing ends rotation
+immediately. With the canvas focused, hold **Space** to temporarily swap Pan and
+Select. Tap **Space** to run or pause the simulation. The View menu offers
+four rotation directions without dragging. Two-finger gestures continue to pan,
+zoom, and twist in 3D.

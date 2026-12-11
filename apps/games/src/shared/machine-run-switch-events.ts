@@ -1,4 +1,4 @@
-import type { Body, Part } from './machine.ts';
+import { PARTS, type Body, type Kind, type Part } from './machine.ts';
 import { pressPulseButton } from './machine-button-pulse.ts';
 
 export const MAX_SWITCH_EVENTS = 256;
@@ -30,8 +30,12 @@ export function decodeSwitchEvents(value: unknown, completedTick: number): RunSw
   return events;
 }
 
+/** A part a player flips during a run: the manual switch, the G07 hand crank and the G08 socket. */
+export const isToggleSwitch = (kind: Kind) =>
+  kind === 'manualSwitch' || PARTS[kind].runner?.mode === 'crank' || PARTS[kind].appliance?.mode === 'socket';
+
 export function validSwitchTarget(part: Part | undefined, on: boolean): boolean {
-  return part?.kind === 'manualSwitch' || (part?.kind === 'manualButton' && on);
+  return (!!part && isToggleSwitch(part.kind)) || (part?.kind === 'manualButton' && on);
 }
 
 // Set rather than toggle. Only the live simulation changes, not its initial blueprint.

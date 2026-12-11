@@ -111,14 +111,14 @@ charges its budget. A message passes in this order:
 | Viewer escalation                | Viewer role rejected before the edit bucket                    | `machine-peer-quota`, `machine-member-socket`    |
 | Guessing a private room id       | 96-bit random id, cookie path-scoped, no listing               | Private body and invitation tests                |
 | XSS in names and levels          | React text rendering, no `innerHTML` with user text            | Component tests; `nosniff` and frame headers     |
-| Oversized or recursive frames    | Byte limits before `JSON.parse`; parsers bound depth and count | `machine-peer-message-fuzz`, envelope fuzz       |
-| Malformed or fuzzed messages     | Typed parsers return nothing; invalid budget closes the socket | Fuzz tests, `machine-peer-junk`                  |
+| Oversized or recursive frames    | Byte limits before `JSON.parse`; parsers bound depth and count | `machine-protocol-fuzz`, `machine-body-fuzz`     |
+| Malformed or fuzzed messages     | Typed parsers return nothing; invalid budget closes the socket | `machine-protocol-fuzz`, `machine-peer-junk`     |
 | Rate abuse on one socket         | Edit, cursor, read and invalid buckets                         | `machine-peer-quota`, `machine-peer-junk`        |
 | Reconnect storm                  | Socket caps 2 per member, 12 per room; jittered client backoff | `machine-member-socket`, transport admission     |
 | Profile and community abuse      | Source and location ingress limits, report window 10 min       | `machine-profile-ingress`, report admission      |
 | Room creation flood              | Planned ingress limit on create and fork (see residual risks)  | Pending                                          |
 | Write quota exhaustion           | Live tests in CI once a day, write guard, checkpoint budget    | `machine-checkpoint-budget`, guard tests         |
-| Clickjacking of room pages       | `X-Frame-Options: SAMEORIGIN`, `frame-ancestors 'self'`        | `finish-build` header test                       |
+| Clickjacking of room pages       | `X-Frame-Options: SAMEORIGIN`, `frame-ancestors 'self'`        | `kinetic-static-headers` test                    |
 | Secret in the client bundle      | Secrets only as Worker secrets; repo secret scan in CI         | Site lint secret scan                            |
 | Token or address in telemetry    | Telemetry fields are counts and codes; source keys are HMACs   | Run metrics tests                                |
 

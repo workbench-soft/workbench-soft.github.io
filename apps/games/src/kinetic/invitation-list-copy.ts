@@ -1,5 +1,5 @@
-import { pickCopy } from './copy-locale.ts';
-import { invitationListEurope, type InvitationListCopy } from './invitation-list-copy-a.ts';
+import { defineCopy } from './i18n/define.ts';
+import { invitationListEurope, type InvitationListCopy } from './i18n/text/invitation-list.ts';
 
 const asiaNordic: Record<'zh' | 'ja' | 'ko' | 'nb', InvitationListCopy> = {
   zh: {
@@ -52,4 +52,5 @@ const asiaNordic: Record<'zh' | 'ja' | 'ko' | 'nb', InvitationListCopy> = {
   },
 };
 
-export const invitationListCopy = (locale?: string) => pickCopy({ ...invitationListEurope, ...asiaNordic }, locale);
+const { en, ...europe } = invitationListEurope;
+export const invitationListCopy = defineCopy('room.invitationList', en, { ...europe, ...asiaNordic });

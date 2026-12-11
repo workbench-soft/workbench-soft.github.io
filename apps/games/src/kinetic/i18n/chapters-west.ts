@@ -1,18 +1,6 @@
-// Chapter names and one-line descriptions, in chapter order 1 to 10.
-export type ChapterLine = readonly [title: string, description: string];
-export type ChapterLines = readonly [
-  ChapterLine,
-  ChapterLine,
-  ChapterLine,
-  ChapterLine,
-  ChapterLine,
-  ChapterLine,
-  ChapterLine,
-  ChapterLine,
-  ChapterLine,
-  ChapterLine,
-];
+import type { ChapterLines } from './chapter-lines.ts';
 
+export type { ChapterLine, ChapterLines } from './chapter-lines.ts';
 export const westChapterCopy = {
   en: [
     ['Gravity School', 'Guide falling objects with limited materials.'],
@@ -25,6 +13,9 @@ export const westChapterCopy = {
     ['Logic Factory', 'Combine signals into precise permissions.'],
     ['Hybrid Machines', 'Connect physical actions to electrical decisions.'],
     ['Master Inventor', 'Build and debug complete causal chains.'],
+    ['Tunnels & Niches', 'Route the ball through pipes, slots and gates.'],
+    ['Into the Depth', 'Turn and tilt ramps to roll the ball through space.'],
+    ['Workshop Classics', 'Build long chains of fire, light, steam and toys.'],
   ],
   ru: [
     ['Школа гравитации', 'Направляйте падающие предметы при ограниченных деталях.'],
@@ -37,6 +28,9 @@ export const westChapterCopy = {
     ['Фабрика логики', 'Собирайте из сигналов точные условия запуска.'],
     ['Гибридные машины', 'Связывайте физические действия с электрическими решениями.'],
     ['Мастер-изобретатель', 'Стройте и отлаживайте полные причинные цепочки.'],
+    ['Туннели и ниши', 'Проведите шар через трубы, прорези и ворота.'],
+    ['В глубину', 'Поворачивайте и наклоняйте рампы, чтобы прокатить шар в пространстве.'],
+    ['Классика мастерской', 'Стройте длинные цепи из огня, света, пара и игрушек.'],
   ],
   de: [
     ['Schwerkraftschule', 'Lenke fallende Objekte mit wenigen Teilen.'],
@@ -49,6 +43,9 @@ export const westChapterCopy = {
     ['Logikfabrik', 'Verknüpfe Signale zu genauen Freigaben.'],
     ['Hybridmaschinen', 'Verbinde mechanische Aktionen mit elektrischen Entscheidungen.'],
     ['Meistererfinder', 'Baue und prüfe vollständige Ursache-Wirkungs-Ketten.'],
+    ['Tunnel & Nischen', 'Führe die Kugel durch Rohre, Schlitze und Tore.'],
+    ['In die Tiefe', 'Dreh und neige Rampen, um die Kugel durch den Raum zu rollen.'],
+    ['Werkstatt-Klassiker', 'Baue lange Ketten aus Feuer, Licht, Dampf und Spielzeug.'],
   ],
   fr: [
     ['École de la gravité', 'Guide des objets qui tombent avec peu de pièces.'],
@@ -61,6 +58,9 @@ export const westChapterCopy = {
     ['Usine logique', 'Combine des signaux en autorisations précises.'],
     ['Machines hybrides', 'Relie des actions physiques à des décisions électriques.'],
     ['Maître inventeur', 'Construis et débogue des chaînes de causes complètes.'],
+    ['Tunnels et niches', 'Guide la bille à travers tuyaux, fentes et portes.'],
+    ['Dans la profondeur', 'Tourne et incline les rampes pour faire rouler la bille dans l’espace.'],
+    ['Classiques de l’atelier', 'Construis de longues chaînes de feu, de lumière, de vapeur et de jouets.'],
   ],
   es: [
     ['Escuela de gravedad', 'Guía objetos que caen con piezas limitadas.'],
@@ -73,6 +73,9 @@ export const westChapterCopy = {
     ['Fábrica lógica', 'Combina señales en permisos precisos.'],
     ['Máquinas híbridas', 'Une acciones físicas con decisiones eléctricas.'],
     ['Maestro inventor', 'Construye y depura cadenas causales completas.'],
+    ['Túneles y nichos', 'Lleva la bola por tubos, ranuras y puertas.'],
+    ['Hacia el fondo', 'Gira e inclina rampas para hacer rodar la bola por el espacio.'],
+    ['Clásicos del taller', 'Construye cadenas largas de fuego, luz, vapor y juguetes.'],
   ],
   nb: [
     ['Tyngdekraftskolen', 'Styr fallende ting med få deler.'],
@@ -85,5 +88,8 @@ export const westChapterCopy = {
     ['Logikkfabrikken', 'Sett sammen signaler til presise tillatelser.'],
     ['Hybridmaskiner', 'Koble fysiske handlinger til elektriske valg.'],
     ['Mesteroppfinner', 'Bygg og feilsøk hele årsakskjeder.'],
+    ['Tunneler og nisjer', 'Før kula gjennom rør, spor og porter.'],
+    ['Inn i dybden', 'Drei og vipp ramper for å rulle kula gjennom rommet.'],
+    ['Verkstedklassikere', 'Bygg lange kjeder av ild, lys, damp og leker.'],
   ],
 } satisfies Record<string, ChapterLines>;

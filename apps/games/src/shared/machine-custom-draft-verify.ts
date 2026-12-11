@@ -1,5 +1,7 @@
 import { bodies, type Blueprint } from './machine.ts';
 import { step } from './machine-physics.ts';
+import { bindLevelTerrain } from './machine-terrain-physics.ts';
+import { bindWorldConditions } from './machine-world-conditions.ts';
 import { evaluateLevelGoals } from './machine-objectives.ts';
 import { mechanicalRunIssue } from './machine-run-validation.ts';
 import type { Level } from './machine-level-types.ts';
@@ -18,6 +20,8 @@ export async function solveCustomLevel(
 ) {
   const limit = customTickLimit(maxTicks);
   const live = bodies(design);
+  bindLevelTerrain(live, level);
+  bindWorldConditions(live, level);
   for (let tick = 0; tick <= limit; tick++) {
     signal?.throwIfAborted();
     if (evaluateLevelGoals(level, live)) return tick;

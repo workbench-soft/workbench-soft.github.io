@@ -6,7 +6,7 @@ const de: ViewControlsText = {
   pan: 'Arbeitsfläche verschieben',
   panTitle: 'Verschieben (H)',
   orbit: '3D-Ansicht umschalten',
-  orbitTitle: '3D: ziehen oder über das Ansichtsmenü drehen',
+  orbitTitle: '3D: gedrückt halten und ziehen oder das Ansichtsmenü verwenden',
   orbitDirections: '3D-Ansicht drehen',
   orbitLeft: 'Nach links drehen',
   orbitRight: 'Nach rechts drehen',

@@ -44,14 +44,14 @@ export async function selectedPartPalette(page: Page, kind = 'ball') {
     palette.background,
     'The selected system palette has distinct text and background',
   );
-  assert.equal(palette.labels.length, 3, 'Name, inventory and dimensions are all exposed');
+  assert.equal(palette.labels.length, 2, 'Name and inventory are shown on the compact tile');
   const contrastRatios: number[] = [];
   for (const label of palette.labels) {
     assert.ok(label.text?.trim());
     assert.equal(label.adjustment, 'none', 'Only selected labels preserve the explicit user system-colour pair');
     assert.equal(label.foreground, palette.foreground, 'Selected labels use the system HighlightText colour');
     assert.equal(label.fill, palette.foreground, 'Actual text fill matches the selected foreground');
-    assert.equal(label.background, palette.labels[0].background, 'All three labels use the same system background');
+    assert.equal(label.background, palette.labels[0].background, 'Both labels use the same system background');
     const background = rgba(label.background),
       parent = rgba(palette.background);
     assert.ok(background[3] > 0, 'The selected label has an explicit background');

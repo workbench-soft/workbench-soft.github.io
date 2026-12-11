@@ -37,7 +37,7 @@ export async function starterSmoke(browser: Browser, origin: string) {
     await page.waitForFunction(() => document.getElementById('mode')?.textContent === 'EDIT');
     await page.locator('#tutorial-help').click();
     const sampleRoom = new URL(page.url()).searchParams.get('room');
-    await page.locator('.starter-mode-grid [data-mode="blank"]').click();
+    await page.locator('[data-landing="sandbox"]').click();
     await page.waitForURL((url) => url.searchParams.get('room') !== sampleRoom);
     await connected(page);
     await page.locator('.starter-hint').waitFor({ state: 'visible' });

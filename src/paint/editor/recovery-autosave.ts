@@ -9,12 +9,13 @@ import { createAutosaveController } from '../engine/autosave-controller.js';
 import { encodeCompositionProject } from '../engine/color-correction-composition-project.js';
 import { versionCorrectionProject } from '../engine/color-correction-project.js';
 import { createProjectEncoder } from '../../../public/paint/modules/project-encoding.js';
+import { encodeRecoveryRaster } from '../engine/recovery-encoder.js';
 import { createRecoveryWriter } from '../engine/recovery-raster-storage.js';
 import { writeRecoveryProject } from '../engine/recovery-drafts.js';
 import type { DocumentSnapshot } from './types.js';
 
 export function initializeRecoveryAutosave() {
-  const encode = createProjectEncoder(model.resizeHistory, surfaces.rasterTransforms);
+  const encode = createProjectEncoder(model.resizeHistory, surfaces.rasterTransforms, encodeRecoveryRaster);
   recovery.autosave = createAutosaveController<DocumentSnapshot, unknown>({
     read: () => ({
       id: recovery.recoveryId,

@@ -9,6 +9,7 @@ import { CustomPlayerPartList } from './CustomPlayerPartList.tsx';
 import { CustomPlayerRecoveryStatus } from './CustomPlayerRecoveryStatus.tsx';
 import { CustomPlayerPreview } from './CustomPlayerPreview.tsx';
 import { CustomPlayerSearch } from './CustomPlayerSearch.tsx';
+import { CustomPlayerReveal } from './CustomPlayerReveal.tsx';
 
 type Props = {
   challenge: PlayerChallenge;
@@ -36,6 +37,7 @@ export function CustomPlayerPanel({ challenge, initial, onClose, onRemix }: Prop
       </p>
       <CustomPlayerPreview challenge={challenge} placed={placed} />
       <CustomPlayerStartingParts parts={challenge.level.parts} />
+      <CustomPlayerReveal challenge={challenge} disabled={busy} onLoad={change} />
       <fieldset disabled={busy}>
         <legend>Build your attempt</legend>
         <CustomPlayerPartList

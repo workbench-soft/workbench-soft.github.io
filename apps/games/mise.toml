@@ -35,3 +35,11 @@ run = "pnpm build && pnpm exec cap sync ios"
 description = "Kinetic W01 benchmark gate: frame bytes and calibrated physics p95 against benchmarks/kinetic-baseline.json"
 env = { KINETIC_BENCH = "1", KINETIC_BENCH_REPORT = "benchmark-report.json" }
 run = "pnpm exec vitest run src/shared/machine-benchmark-gate.test.ts"
+
+[tasks.kinetic-spatial-budget]
+description = "W16 S3D06: server CPU per spatial tick, frame traffic for 12 clients, app Worker size with Rapier"
+run = "node scripts/kinetic-spatial-budget.ts"
+
+[tasks.kinetic-spatial-determinism]
+description = "W16 S3D02 gate: 20 spatial fixtures give the recorded Rapier hashes in Node, workerd, Chromium, Firefox and WebKit"
+run = "node scripts/kinetic-spatial-determinism.ts"

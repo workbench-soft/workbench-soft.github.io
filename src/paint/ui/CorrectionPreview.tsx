@@ -5,6 +5,14 @@ import type { CorrectionCopy } from './color-correction-copy';
 import { useCorrectionPreview } from './use-color-correction-preview';
 import { paintCorrectionPreview } from './color-correction-preview-paint';
 
+type PaintedFrame = {
+  source: ColorScopeInput;
+  before: Uint8ClampedArray;
+  after: Uint8ClampedArray;
+  split: number;
+  failed: boolean;
+};
+
 export function CorrectionPreview({
   source,
   settings,
@@ -21,21 +29,24 @@ export function CorrectionPreview({
   const [splitState, setSplitState] = useState({ comparison, value: 0 });
   const split = splitState.comparison === comparison ? splitState.value : 0;
   const setSplit = (value: number) => setSplitState({ comparison, value });
-  const [error, setError] = useState(false);
+  const [painted, setPainted] = useState<PaintedFrame>();
   const canvas = useRef<HTMLCanvasElement>(null);
   const frames = useCorrectionPreview(source, comparison, { settings, enabled });
-  const failed = (split > 0 && frames.beforeError) || (split < 100 && frames.afterError);
-  const updating = !failed && ((split > 0 && !frames.before.ready) || (split < 100 && !frames.after.ready));
   const before = frames.before.pixels;
   const after = frames.after.pixels;
+  // A worker reply is not yet visible: the canvas is painted on the next animation frame.
+  const current =
+    painted?.source === source && painted.before === before && painted.after === after && painted.split === split;
+  const failed = (split > 0 && frames.beforeError) || (split < 100 && frames.afterError) || (current && painted.failed);
+  const updating = !failed && (!current || (split > 0 && !frames.before.ready) || (split < 100 && !frames.after.ready));
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
       if (!canvas.current) return;
       try {
         paintCorrectionPreview(canvas.current, source, before, after, split);
-        setError(false);
+        setPainted({ source, before, after, split, failed: false });
       } catch {
-        setError(true);
+        setPainted({ source, before, after, split, failed: true });
       }
     });
     return () => cancelAnimationFrame(frame);
@@ -69,7 +80,7 @@ export function CorrectionPreview({
         />
       </label>
       {updating && <p role="status">{copy.previewWorking}</p>}
-      {(error || failed) && <p role="alert">{copy.previewError}</p>}
+      {failed && <p role="alert">{copy.previewError}</p>}
     </section>
   );
 }

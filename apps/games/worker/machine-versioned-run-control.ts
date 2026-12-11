@@ -2,6 +2,8 @@ import { isCommandId } from '../src/shared/machine-edit-envelope.ts';
 import { runFingerprint } from '../src/shared/machine-run-control-envelope.ts';
 import type { RunCommand, RunAck, RunReject } from '../src/shared/machine-run-control-command.ts';
 import { advanceRun, createRun } from '../src/shared/machine-run-lifecycle.ts';
+import { spaceOf } from '../src/shared/machine-space.ts';
+import { prepareSpace } from '../src/shared/spatial/rapier-load.ts';
 import { replayRun } from '../src/shared/machine-replay.ts';
 import { mechanicalRunIssue } from '../src/shared/machine-run-validation.ts';
 import { restoreSwitchEvents, runSwitchEvents } from './machine-switch-journal.ts';
@@ -60,6 +62,7 @@ export async function versionedRunControl(
     if (command.op.t === 'speed') sim.clock.speed = command.op.speed;
     else {
       if (!sim.clock.manualStep()) return reject('invalid');
+      if (spaceOf(session.record.design) === 'spatial') await prepareSpace(session.record.design);
       sim.won = advanceRun(sim.live, session.record.design, session.record.level);
     }
     const receipt = {

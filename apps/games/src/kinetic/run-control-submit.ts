@@ -6,10 +6,11 @@ import { runControlModel } from './run-control-model.ts';
 import { readSaveStatus } from './save-status-state.ts';
 import { mechanicalRunIssue } from '../shared/machine-run-validation.ts';
 import { cancelPointers } from './pointer-edit.ts';
+import { localRunIssue } from './terrain-reason.ts';
 
 export function submitRunAction(s: EditorState, op: RunOperation, remote: () => boolean) {
   const state = runClient(s),
-    issue = mechanicalRunIssue(s.design, s.level);
+    issue = localRunIssue(mechanicalRunIssue(s.design, s.level), s.level);
   const model = runControlModel(s, state, readSaveStatus(s), issue);
   if (!model[op.t]) {
     updateFeedback('notice', op.t === 'step' ? model.stepReason : model.speedReason);

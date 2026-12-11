@@ -12,8 +12,12 @@ type Header = ReturnType<typeof projectHeader>;
 type EncodedSource = Awaited<ReturnType<typeof encodeRecoverySource<HTMLCanvasElement>>>;
 
 // Copy-on-write canvases share compressed pixels across history checkpoints.
-export function createProjectEncoder(resizeHistory: WeakSet<object>, cache?: Cache<HTMLCanvasElement> | null) {
-  const encodeRecoveryLayer = createRecoveryEncoder();
+export function createProjectEncoder(
+  resizeHistory: WeakSet<object>,
+  cache?: Cache<HTMLCanvasElement> | null,
+  encodeRaster?: Parameters<typeof createRecoveryEncoder>[0],
+) {
+  const encodeRecoveryLayer = createRecoveryEncoder(encodeRaster);
   const ports = {
     encodeLayer: encodeRecoveryLayer,
     encodeSource: (canvas: HTMLCanvasElement, pixels: Pixels) =>

@@ -3,9 +3,10 @@ import type { Authored } from './machine-puzzle-builder.ts';
 import { missionRevision, referenceMissionContract } from './machine-mission-contract.ts';
 import { validReferenceWire } from './machine-reference-wire.ts';
 import { applyEdit } from './machine-commands.ts';
-import { getLevel, levelBlueprint } from './machine-levels.ts';
+import { getLevel, levelBlueprint, locked } from './machine-levels.ts';
 import { mechanicalRunIssue } from './machine-run-validation.ts';
 import { advanceRun, createRun } from './machine-run-lifecycle.ts';
+import { prepareSpace } from './spatial/rapier-load.ts';
 import { completedGoals } from './machine-objectives.ts';
 import { physicsResourceUsage } from './machine-physics-resources.ts';
 import { physicsCombinedEpisodeTrace, physicsEpisodeTrace } from './machine-physics-events.ts';
@@ -27,7 +28,9 @@ export async function verifyReference(id: number, input: Authored, maxTicks = RE
   if (!Number.isInteger(maxTicks) || maxTicks < 1 || maxTicks > MAX_RUN_TICKS) throw Error('Invalid reference budget');
   const design = levelBlueprint(id);
   for (const part of puzzle.solution) {
-    if (!applyEdit(design, id, { t: 'put', part })) throw Error('Invalid reference part ' + part.id);
+    // A locked part in a recipe is an adjustable one: it moves, it is not added.
+    if (!applyEdit(design, id, { t: locked(part.id) ? 'edit' : 'put', part }))
+      throw Error('Invalid reference part ' + part.id);
   }
   let linkIndex = 0;
   for (const wire of puzzle.solutionWires ?? []) {
@@ -38,6 +41,7 @@ export async function verifyReference(id: number, input: Authored, maxTicks = RE
   }
   const issue = mechanicalRunIssue(design, id);
   if (issue) throw Error(issue);
+  await prepareSpace(design);
   const live = createRun(design);
   const inputs = referenceInputPlayer(puzzle.solutionEvents, design.parts);
   let tick = 0;

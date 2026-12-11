@@ -2,9 +2,15 @@ import { isMissionRecord, matchesMissionValue } from './machine-custom-canonical
 import { customMissionText } from './machine-custom-draft.ts';
 import { LIMIT } from './machine.ts';
 import { isCustomRevisionId } from './machine-custom-revision-id.ts';
+import { customLineageField, type LineageField } from './machine-custom-lineage.ts';
 
 export const CUSTOM_REVISION_LIMIT = 32;
-export type CustomRevisionSummary = { revisionId: string; title: string; description: string; budget: number };
+export type CustomRevisionSummary = LineageField & {
+  revisionId: string;
+  title: string;
+  description: string;
+  budget: number;
+};
 export { isCustomRevisionId } from './machine-custom-revision-id.ts';
 
 function decodeSummary(value: unknown): CustomRevisionSummary {
@@ -24,6 +30,7 @@ function decodeSummary(value: unknown): CustomRevisionSummary {
     title: customMissionText(value.title, 80),
     description: customMissionText(value.description, 400),
     budget: value.budget,
+    ...customLineageField(value.previousRevisionId),
   };
   if (!matchesMissionValue(value, summary)) throw Error('Invalid private mission summary.');
   return summary;

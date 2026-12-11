@@ -43,7 +43,7 @@ runs:
           ${{ runner.temp }}/kinetic-browser-screenshots/w07-trace-*.json
         if-no-files-found: ignore
         retention-days: 3
-    - name: Preserve W03 clutch acceptance evidence
+    - name: Preserve W03 mechanical acceptance evidence
       if: always()
       uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
       with:

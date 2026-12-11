@@ -1,0 +1,37 @@
+name: Kinetic nightly fuzz
+
+# PR and main runs keep a 300-case fuzz smoke in the Games suite. This runs the
+# protocol and body parser fuzz with many more cases once a night. No live room.
+# specs/kinetic-studio/13-security-operations.md
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kinetic-fuzz-nightly
+  cancel-in-progress: true
+
+jobs:
+  fuzz:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: apps/games
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78
+        with:
+          working_directory: apps/games
+      - run: mise x -- pnpm install --frozen-lockfile
+      - name: Fuzz the protocol and payload parsers
+        env:
+          KINETIC_FUZZ_RUNS: '10000'
+        run: mise x -- pnpm exec vitest run worker/machine-protocol-fuzz.test.ts worker/machine-body-fuzz.test.ts

@@ -6,7 +6,7 @@ const ko: ViewControlsText = {
   pan: '캔버스 이동',
   panTitle: '이동 (H)',
   orbit: '3D 보기 전환',
-  orbitTitle: '3D: 드래그하거나 보기 메뉴로 회전',
+  orbitTitle: '3D: 누른 상태로 드래그하거나 보기 메뉴 사용',
   orbitDirections: '3D 보기 회전',
   orbitLeft: '왼쪽으로 회전',
   orbitRight: '오른쪽으로 회전',

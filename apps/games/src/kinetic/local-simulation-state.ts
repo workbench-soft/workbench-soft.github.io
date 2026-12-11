@@ -13,6 +13,11 @@ import { runClient } from './run-control-state.ts';
 import { RUN_CAPABILITIES } from '../shared/machine-run-control-command.ts';
 import { updateTransport } from './transport-ui.ts';
 import { leaveSceneEditing } from './run-phase-ui.ts';
+import { updateFeedback } from './feedback-ui.ts';
+import { localRunIssue } from './terrain-reason.ts';
+import { applyRunAir, applyRunMarks } from './run-marks.ts';
+import { fireMarks } from '../shared/machine-fire-state.ts';
+import { blowingParts } from '../shared/machine-air-marks.ts';
 
 export function showLocalRun(s: EditorState, run: LocalRun, committed = false) {
   leaveSceneEditing(s, run.phase);
@@ -44,8 +49,11 @@ export function showLocalRun(s: EditorState, run: LocalRun, committed = false) {
     s.current.set(part.id, { ...part });
     s.targets.set(part.id, { ...part });
   }
+  applyRunMarks(s, fireMarks(run.live));
+  applyRunAir(s, blowingParts(run.live));
   updateSignalStatus(s);
   if (changed) {
+    if (run.terrainNotice) updateFeedback('notice', localRunIssue(run.terrainNotice, s.level) ?? '');
     updateCampaign(s);
     const inventory: Inventory = {};
     for (const part of run.draft.backup.design.parts)

@@ -21,7 +21,11 @@ Auto can recover dark foreground shadows when a bright background prevents
 positive global exposure; it uses the existing bounded shadow control and
 preserves highlight detail and deliberate low-key scenes. Auto balance uses
 relative near-neutral gains with sampled per-channel highlight protection,
-while still respecting the confidence gate and explicit locks.
+while still respecting the confidence gate and explicit locks. Nonzero locked
+basic settings participate in a sampled renderer check before Auto accepts
+additional temperature or tint; unsafe increments are reduced or omitted.
+Positive Auto exposure likewise checks effective locked and automatic tonal
+settings against the same basic recipe without that exposure increment.
 The draft is always active without an Enable correction checkbox. Previously
 disabled records are previewed enabled but remain unchanged until Apply;
 Before, strength zero, Remove and Cancel remain available. Auto analysis runs in a disposable worker, with explicit cancel and
@@ -101,3 +105,44 @@ callback picks the newest requested view immediately before rendering. A
 superseded view costs no synchronous pixel calculation. The final view still
 uses the same renderer and reports success or failure; disposal cancels
 pending work. The regression counts renderer calls in a burst of 20 requests.
+
+### Locked Auto headroom browser regression
+
+The compiled editor suite runs the same warm gradient and rare blue highlight
+with a locked +0.5 EV through the real Auto worker and the unavailable-worker
+fallback. It requires a visible nonzero bounded temperature change, no new
+highlight clipping, unchanged exposure/lock, an unchanged source before Apply,
+exact preview and committed canvas pixels, exact Undo/Redo and matching saved
+editable recipes. See `scripts/paint-browser-correction-auto-locked.mjs`.
+Both independent paths passed in the compiled React and offline editor at
+revision `0be17e7340752d14e0e39924611c5f1648176713` ([job 149039199557](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48514002455/job/149039199557),
+09:24:45 and 09:26:27 UTC). The full workflow was canceled after the offline
+Auto test, and the standalone and compiled selection-resize tests failed.
+This is scoped Auto evidence, not a successful overall browser gate.
+
+The shared Paint browser workflow collects each mode's test outcome separately,
+so a standalone assertion failure cannot hide compiled React or offline test
+results. Its final required step checks that all three original modes passed;
+a failed, skipped or missing mode cannot be reported as a successful job.
+Dependency and build failures remain fatal. Cancellation remains cancellation.
+
+The locked-contrast browser regression uses the same bounded preview size and
+real Worker/fallback paths with grayscale ramps. Contrast +50 is retained.
+For a rare 220 highlight, Auto reduces exposure to +0.1 EV and preserves
+channel 252; for 224, exposure stays zero and preserves channel 249. Both
+cases must show the headroom rationale, show an exposure rationale only
+for a nonzero proposal, and match committed pixels, history and saved
+recipes. Unit regressions for this implementation and the complete 3092-test
+suite passed in [Pages checks on ff760fe7](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48515988064/job/149046319595),
+with successful build and deployment. The new browser scenarios still require
+execution evidence.
+
+Preview readiness includes canvas painting, not just a received worker
+frame. A ready preview must correspond to the actual painted source, Before
+and After buffers and split. The animation-frame paint remains scheduled;
+while it is outstanding, the canvas stays busy. A paint failure for the
+current frame reports an error instead of an endless busy state. The locked
+contrast zero-exposure browser case also checks the changed shadow sample
+before comparing the entire preview with Apply. The prior failure on job
+149055103930 preserved the 249 highlight but differed in 5696 pixels;
+the stale shadow sample was 18 instead of the applied 35.

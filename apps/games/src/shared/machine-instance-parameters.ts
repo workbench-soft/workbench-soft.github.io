@@ -3,6 +3,8 @@ import { winchParameters } from './machine-winch-settings.ts';
 import { linearParameters } from './machine-linear-settings.ts';
 import { mechanicalParameters } from './machine-mechanical-settings.ts';
 import { frictionParameters } from './machine-friction-settings.ts';
+import { withShapeParameters } from './machine-part-shape-parameters.ts';
+import { launchParameters, type LaunchParameter } from './machine-launch-parameters.ts';
 
 export const INSTANCE_PARAMETER_VERSION = 1;
 export const MAX_DELAY_TICKS = 600;
@@ -10,15 +12,15 @@ export const DEFAULT_DELAY_TICKS = 60;
 
 export type InstanceParameter =
   | Readonly<{
-      key: 'delayTicks';
+      key: 'delayTicks' | 'size';
       kind: 'integer';
       label: string;
-      unit: 'tick';
+      unit: 'tick' | 'px';
       min: number;
       max: number;
       defaultValue: number;
     }>
-  | Readonly<{ key: 'switchOn'; kind: 'boolean'; label: string; defaultValue: boolean }>
+  | Readonly<{ key: 'switchOn' | 'flip'; kind: 'boolean'; label: string; defaultValue: boolean }>
   | Readonly<{
       key:
         | 'driveSpeed'
@@ -38,7 +40,8 @@ export type InstanceParameter =
       min: number;
       max: number;
       defaultValue: number;
-    }>;
+    }>
+  | LaunchParameter;
 
 const timer: InstanceParameter = {
   key: 'delayTicks',
@@ -59,16 +62,24 @@ const manual: InstanceParameter = {
 const registry: Partial<Record<Kind, readonly InstanceParameter[]>> = {
   adjustableTimer: Object.freeze([Object.freeze(timer)]),
   manualSwitch: Object.freeze([Object.freeze(manual)]),
+  handCrank: Object.freeze([Object.freeze(manual), ...(frictionParameters('handCrank') ?? [])]),
+  wallSocket: Object.freeze([Object.freeze(manual)]),
+  deskLamp: Object.freeze([Object.freeze({ ...manual, defaultValue: true })]), // the pull cord starts on
 };
 const empty: readonly InstanceParameter[] = Object.freeze([]);
 
 export function instanceParameters(kind: Kind): readonly InstanceParameter[] {
+  return withShapeParameters(kind, baseParameters);
+}
+
+function baseParameters(kind: Kind): readonly InstanceParameter[] {
   return (
     registry[kind] ??
     mechanicalParameters(kind) ??
     linearParameters(kind) ??
     winchParameters(kind) ??
     frictionParameters(kind) ??
+    launchParameters(kind) ??
     empty
   );
 }

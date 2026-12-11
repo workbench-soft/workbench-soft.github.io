@@ -115,15 +115,34 @@ network access. Set `PAINT_BROWSER_TOOLS` to the browser suite's Playwright inst
 mise x -- node scripts/paint-browser-recovery-alpha.mjs firefox
 ```
 
-The project writer saves native Canvas PNG bytes, and the reader uses native image decoding.
-The Blob and ArrayBuffer storage paths carry the same compressed PNG. Changing the storage
-container, the canvas readback hint or the bitmap premultiplication option leaves the drift in
-place. Exact Firefox recovery remains open and needs a byte-preserving raster round trip with
-the existing memory limits and project compatibility.
+The earlier project writer saved native Canvas PNG bytes and recovered through native image
+decoding. Changing the Blob/ArrayBuffer container, readback hint or bitmap premultiplication
+option left the drift in place.
 
-WebKit 26.0 on Linux passes the single-pixel probe. It also reopens the project offline but fails
-the full raster comparison by one level at some stroke edges. The full-project WebKit result and
-physical-device parity remain open.
+Autosave now reuses Paint's sRGB PNG encoder and restores recognized PNGs directly from their
+straight RGBA rows. The encoder and decoder process bounded row batches. Existing recovery
+records still open through the native decoder when their PNG layout does not match. The
+portable project format, IndexedDB schema and retained original import bytes are preserved.
+
+The Firefox and WebKit browser gates close the compiled editor and loopback server completely, restarts
+with the same persisted profile through a denying proxy, then compares the full canvas and both
+history directions. Run it against the Paint-only build with `PAINT_BROWSER_DIST=1` and
+`PAINT_BROWSER_ROOT=dist-paint` using `node scripts/paint-browser-cold-restart.mjs firefox` or the same command with `webkit`.
+
+WebKit 26.5 reproduced a one-level color difference on Undo before restart. The canvas
+backend rounded an antialiased stroke differently for cropped and whole-source drawing.
+Paint uses whole-source draws inside the same dirty destination clip in WebKit so preview,
+Undo/Redo and restored checkpoints use the same compositing path. The complete disconnected
+restart suite passed on Linux WebKit 26.5. Physical Safari and Windows parity remain open.
+
+## Dialog ownership
+
+The compiled public and local shells mount Inpaint, Upscale and Recent directly
+through their typed React dialog ports. The standalone entry point uses the
+native dialog adapters. The browser quality suite checks that compiled pages
+have no native dialog markup and runs the same Recent clipboard test in all
+three modes. Recent blocks an image paste while open. After Escape closes it,
+one paste into the canvas creates one layer.
 
 ## Physical Windows acceptance
 

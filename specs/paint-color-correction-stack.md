@@ -170,3 +170,53 @@ available. Keep the check bounded by the existing sample count.
 - The +0.3 EV cap and the original black point MUST remain intact. Professionally
   edited reference cases MUST compare global tone and color independently of
   local sharpening, retouching, simulated bracket blends, and creative glow.
+
+## 2026-12-10: Respect locked settings in Auto color headroom
+
+- A white-balance proposal MUST NOT newly clip an admitted, originally
+  unclipped RGB channel relative to the same basic recipe with locked manual
+  settings and automatic tonal settings but without the new color proposal.
+  Use the existing renderer and deterministic sample. When a nonzero locked
+  setting is present, try the bounded proposal, then half and quarter of its
+  displayed integer deltas, and otherwise omit the unsafe color adjustment.
+- Keep locked values, confidence rules, mask/alpha admission, and ordinary
+  unlocked Auto proposals intact. This full-strength basic-pipeline safeguard
+  does not guarantee clipping-free output from unsampled pixels or advanced
+  manual edits. Keep the existing Auto vibrance boundary rule equivalent.
+
+- Browser acceptance for locked Auto headroom MUST run the real Worker and
+  its unavailable-worker CPU fallback on the same warm gradient with an
+  unclipped blue highlight at locked +0.5 EV. Both paths MUST retain the
+  lock and the exposure, avoid newly clipping the blue channel, preserve
+  the canvas until Apply, and produce identical preview/applied pixels and
+  saved editable recipes, with exact Undo/Redo.
+
+## 2026-12-10: Positive Auto exposure with locked manual adjustments
+
+- When any nonzero basic setting is locked, a positive unlocked Auto exposure
+  MUST preserve sampled unclipped RGB detail relative to the same effective
+  locked and proposed tonal recipe with exposure zero. Try the original gain,
+  then half and quarter rounded down to the displayed 0.1 EV step; otherwise
+  omit the gain. Report reduced or omitted exposure as headroom-limited; the
+  exposure reason MUST only accompany a nonzero unlocked proposal.
+- Keep all locked values, original unlocked calibration, mask/alpha admission,
+  the bounded sample and editable manual pipeline. The guard does not undo
+  clipping already caused by manual settings or promise all-pixel/advanced
+  protection. Verify a rare highlight at locked contrast +50, safe smaller
+  gain, zero-gain rationale, and excluded/transparent highlight behavior.
+
+- Verify the reduced and zero positive-exposure proposals in the compiled
+  browser editor with locked contrast +50 and grayscale highlight values
+  220 and 224, respectively. Both the actual Worker and unavailable-worker
+  CPU path must retain the lock and exact editable contrast, render channels
+  252 and 249, show the headroom reason with an exposure reason only for
+  a nonzero gain, and agree on applied, history and saved recipe results.
+
+- Preview readiness MUST cover the currently requested canvas paint, not
+  merely worker completion. Keep the animation-frame paint and declare
+  `aria-busy=false` for a successful view only once its current source,
+  Before/After buffers and split have actually been drawn. A current paint
+  failure must surface an error. A zero-exposure Auto result can still
+  change shadows; the browser regression must check the ready shadow
+  sample and exact full-frame Apply parity even when the highlight matches
+  the previous preview.

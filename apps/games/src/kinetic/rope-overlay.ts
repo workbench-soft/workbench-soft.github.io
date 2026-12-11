@@ -1,6 +1,7 @@
 import { PARTS, type Part } from '../shared/machine.ts';
 import { winchMaximum } from '../shared/machine-winch-settings.ts';
 import type { MachinePhase } from '../shared/machine-phase.ts';
+import { ropeEnd } from '../shared/machine-rope-ends.ts';
 
 export function paintRope(
   g: CanvasRenderingContext2D,
@@ -22,8 +23,10 @@ export function paintRope(
   g.lineWidth = (chain ? 4 : 2) / scale;
   g.setLineDash(distance > maximum + 1 ? [5 / scale, 4 / scale] : []);
   g.beginPath();
-  g.moveTo(a.x, a.y);
-  g.quadraticCurveTo((a.x + b.x) / 2, (a.y + b.y) / 2 + sag, b.x, b.y);
+  const from = ropeEnd(a, b);
+  const to = ropeEnd(b, a);
+  g.moveTo(from.x, from.y);
+  g.quadraticCurveTo((from.x + to.x) / 2, (from.y + to.y) / 2 + sag, to.x, to.y);
   g.stroke();
   g.restore();
 }

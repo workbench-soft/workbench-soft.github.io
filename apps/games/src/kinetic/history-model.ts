@@ -2,13 +2,21 @@ import type { HistoryHead, HistoryView } from '../shared/machine-history-command
 import type { EditorState } from './state.ts';
 import type { SaveStatus } from './save-status.ts';
 import { supportsHistoryEdits } from './revision-sync.ts';
+import { deleteCopy } from './delete-copy.ts';
+import { savedGroupsCopy } from './saved-groups-copy.ts';
 import { runBlocked } from './run-control-state.ts';
 
 export type HistoryAction = 'undo' | 'redo';
 type State = Pick<EditorState, 'connected' | 'member' | 'phase' | 'revision' | 'localSend'>;
 
+function localBlockedReason(s: State, status: SaveStatus | undefined, undoId?: string) {
+  const copy = deleteCopy();
+  if (!s.connected || !undoId) return copy.revisions;
+  if (runBlocked(s) || s.phase !== 'edit') return copy.reset;
+  return status === 'local-saved' ? '' : copy.saving;
+}
+
 function blockedReason(s: State, status: SaveStatus | undefined, view?: HistoryView) {
-  if (s.localSend) return 'Local projects use saved revisions. Open Local projects to restore an earlier revision.';
   if (!s.connected) return 'Reconnect to use your saved edit history.';
   if (!s.member) return 'Room membership is required to use edit history.';
   if (s.member.role === 'viewer') return 'View-only members cannot undo or redo edits.';
@@ -39,7 +47,19 @@ function actionModel(action: HistoryAction, blocked: string, head?: HistoryHead)
   return { enabled: !blocked && !!head?.canApply, id: head?.id, label, reason };
 }
 
-export function historyModel(s: State, status?: SaveStatus, view?: HistoryView) {
+export function historyModel(s: State, status?: SaveStatus, view?: HistoryView, deletionUndoId?: string) {
+  if (s.localSend) {
+    const blocked = localBlockedReason(s, status, deletionUndoId);
+    const undo = deletionUndoId ? { id: deletionUndoId, label: savedGroupsCopy().delete, canApply: true } : undefined;
+    return {
+      undo: actionModel('undo', blocked, undo),
+      redo: actionModel('redo', deleteCopy().revisions),
+      pending: status === 'local-saving',
+      status: blocked || deleteCopy().ready,
+      undoCount: Number(!!undo),
+      redoCount: 0,
+    };
+  }
   const ownView = view?.actorId === s.member?.participantId ? view : undefined;
   const blocked = blockedReason(s, status, ownView);
   const undo = actionModel('undo', blocked, ownView?.undo);

@@ -8,6 +8,7 @@ describe('Local project write recovery', () => {
     const { db, draft, hooks } = await setup();
     const open = async () => ({
       read: db.read.bind(db),
+      restore: db.restore.bind(db),
       create: db.create.bind(db),
       close: vi.fn<() => void>(),
       edit: vi.fn<LocalDraftStorage['edit']>().mockRejectedValue(new DOMException('No space', 'QuotaExceededError')),
@@ -40,6 +41,7 @@ describe('Local project write recovery', () => {
     await db.edit(draft.id, 0, { t: 'put', part: { ...part, id: 'another-tab' } });
     const open = async () => ({
       read: db.read.bind(db),
+      restore: db.restore.bind(db),
       edit: db.edit.bind(db),
       close: vi.fn<() => void>(),
       create: vi.fn<LocalDraftStorage['create']>().mockRejectedValue(Error('Local project limit reached')),

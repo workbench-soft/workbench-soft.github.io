@@ -26,6 +26,10 @@ export const objectiveRuDe: Record<'ru' | 'de', ObjectiveLangText> = {
       limit: 'Можно добавить не больше трёх целей.',
       missing: 'В сохранённой мастерской нет стартовой детали.',
       invalid: 'Цели миссии заданы неверно.',
+      reveal: 'Выберите, что могут открыть игроки.',
+      hint: 'Напишите подсказку, прежде чем делиться ею.',
+      solution: 'Общее решение не выполняет миссию.',
+      lineage: 'Выберите одну из своих прежних ревизий.',
     },
   },
   de: {
@@ -52,6 +56,10 @@ export const objectiveRuDe: Record<'ru' | 'de', ObjectiveLangText> = {
       limit: 'Wähle höchstens drei weitere Ziele.',
       missing: 'Ein Startteil fehlt in der erfassten Werkstatt.',
       invalid: 'Die Missionsziele sind ungültig.',
+      reveal: 'Wähle, was Spieler aufdecken dürfen.',
+      hint: 'Schreibe einen Hinweis, bevor du ihn teilst.',
+      solution: 'Die geteilte Lösung erfüllt die Mission nicht.',
+      lineage: 'Wähle eine deiner früheren Revisionen.',
     },
   },
 };

@@ -68,11 +68,13 @@ async function deploy() {
   } finally {
     if (directory) rmSync(directory, { recursive: true, force: true });
   }
+  console.info('Checking deployed Games bindings');
   const deployed = await settings();
   verifyProfileDeployment(deployed);
   const after = profileDeploymentState(deployed);
   if (after !== target) throw Error('Deployed profile flags differ from checked-in configuration');
   if (publicationDeploymentState(deployed) !== publication.target) throw Error('Deployed publication flags differ');
+  console.info('Checking deployed Kinetic release and publication boundary');
   await verifyDeployedPublication(publication, process.env.GITHUB_SHA);
   await community.verify(deployed);
   console.info(
@@ -89,7 +91,6 @@ async function deploy() {
     await verifyLiveProfileActivation(process.env.GITHUB_SHA);
   }
 }
-
 try {
   await deploy();
 } catch {

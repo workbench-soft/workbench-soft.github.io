@@ -31,30 +31,7 @@ export function connectPart(s: EditorState, id: string, targetPort?: Link['targe
       targetPort,
     )?.link;
     if (!link) updateFeedback('notice', portProblem(s, id, targetPort));
-    else {
-      if (!s.send({ t: 'link', from: link.from, to: link.to, targetPort: link.targetPort })) return;
-      clearPortConnection(s);
-      updateFeedback(
-        'notice',
-        link.type === 'wire'
-          ? 'Signal wire connected' + (link.targetPort ? ' to ' + link.targetPort.toUpperCase() : '') + '.'
-          : link.type === 'hose'
-            ? 'Air hose connected: AIR OUT to AIR IN.'
-            : link.type === 'gear'
-              ? 'Gears meshed.'
-              : link.type === 'rack'
-                ? 'Rack and pinion connected.'
-                : link.type === 'belt'
-                  ? 'Drive belt connected.'
-                  : link.type === 'rope'
-                    ? 'Rope connected. Its maximum length is fixed.'
-                    : isHoistType(link.type)
-                      ? 'Hoist side connected. Connect a load to the other side as well.'
-                      : link.type === 'weld'
-                        ? 'Rigid joint connected.'
-                        : 'Spring connected.',
-      );
-    }
+    else if (!submitPartConnection(s, link)) return;
   } else {
     beginPortConnection(s, id);
     const first = s.design.parts.find((p) => p.id === id);
@@ -66,4 +43,31 @@ export function connectPart(s: EditorState, id: string, targetPort?: Link['targe
   }
   updateConnectionControls(s);
   s.invalidate();
+}
+
+// The caller resolves and validates the candidate against the current design.
+export function submitPartConnection(s: EditorState, link: Link): boolean {
+  if (!s.send({ t: 'link', from: link.from, to: link.to, targetPort: link.targetPort })) return false;
+  clearPortConnection(s);
+  updateFeedback(
+    'notice',
+    link.type === 'wire'
+      ? 'Signal wire connected' + (link.targetPort ? ' to ' + link.targetPort.toUpperCase() : '') + '.'
+      : link.type === 'hose'
+        ? 'Air hose connected: AIR OUT to AIR IN.'
+        : link.type === 'gear'
+          ? 'Gears meshed.'
+          : link.type === 'rack'
+            ? 'Rack and pinion connected.'
+            : link.type === 'belt'
+              ? 'Drive belt connected.'
+              : link.type === 'rope'
+                ? 'Rope connected. Its maximum length is fixed.'
+                : isHoistType(link.type)
+                  ? 'Hoist side connected. Connect a load to the other side as well.'
+                  : link.type === 'weld'
+                    ? 'Rigid joint connected.'
+                    : 'Spring connected.',
+  );
+  return true;
 }

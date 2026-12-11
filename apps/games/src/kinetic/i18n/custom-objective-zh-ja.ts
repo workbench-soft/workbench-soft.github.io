@@ -26,6 +26,10 @@ export const objectiveZhJa: Record<'zh' | 'ja', ObjectiveLangText> = {
       limit: '最多只能添加三个附加目标。',
       missing: '保存的工作台中缺少一个初始零件。',
       invalid: '任务目标无效。',
+      reveal: '请选择玩家可以查看的内容。',
+      hint: '请先写好提示再共享。',
+      solution: '共享的解法无法完成任务。',
+      lineage: '请选择你自己之前的一个修订版。',
     },
   },
   ja: {
@@ -52,6 +56,10 @@ export const objectiveZhJa: Record<'zh' | 'ja', ObjectiveLangText> = {
       limit: '追加の目標は 3 つまでです。',
       missing: '保存した作業台にスタート部品がありません。',
       invalid: 'ミッションの目標が正しくありません。',
+      reveal: 'プレイヤーが見られるものを選んでください。',
+      hint: '共有する前にヒントを書いてください。',
+      solution: '共有した解答ではミッションを達成できません。',
+      lineage: '自分の以前のリビジョンを選んでください。',
     },
   },
 };

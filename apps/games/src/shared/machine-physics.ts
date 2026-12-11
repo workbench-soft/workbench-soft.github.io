@@ -18,14 +18,21 @@ import { configureSignals } from './machine-signals.ts';
 import { observeTransmissionLoads } from './machine-transmission-observer.ts';
 import { balloonUpdater } from './machine-balloon-physics.ts';
 import { pneumaticUpdater } from './machine-pneumatic-physics.ts';
+import { deviceUpdater } from './machine-device-physics.ts';
+import { createTerrain } from './machine-terrain-physics.ts';
+import { applyAirDensity } from './machine-world-air.ts';
+import { fireUpdater } from './machine-fire-physics.ts';
+import { GRAVITY_PX, worldConditionsOf } from './machine-world-conditions.ts';
 
 // Planck uses metres, kilograms and seconds; the shared blueprint uses pixels.
 type Simulation = PhysicsTickContext;
 const simulations = new WeakMap<Body[], Simulation>();
 
 function createSimulation(items: Body[], links: Link[]): Simulation {
-  const world = new World({ gravity: { x: 0, y: 560 / PPM } });
-  const entries = createEntries(world, items);
+  const conditions = worldConditionsOf(items);
+  const world = new World({ gravity: { x: 0, y: (GRAVITY_PX * conditions.gravity) / PPM } });
+  const entries = createEntries(world, items, links);
+  applyAirDensity(entries, conditions.airDensity);
   configureOneWayGuides(world, entries);
   const updateRatchets = ratchetUpdater(entries);
   const updateSlides = cyclingSlideUpdater(entries);
@@ -40,12 +47,21 @@ function createSimulation(items: Body[], links: Link[]): Simulation {
   const signals = configureSignals(world, entries, items, links);
   configureBelts(world, entries, items);
   const fields = fieldUpdater(world, entries, items);
-  const balloons = balloonUpdater(entries);
+  const balloons = balloonUpdater(entries, conditions.airDensity);
+  const fire = fireUpdater(world, entries, items);
   const pneumatics = pneumaticUpdater(entries, items, links);
+  const devices = deviceUpdater(world, entries, items, links);
+  const observeZones = createTerrain(world, items, entries);
+  const observeLoads = observeTransmissionLoads(world, entries, links, items);
   return {
     world,
     entries,
-    observeStep: observeTransmissionLoads(world, entries, links, items),
+    observeStep: observeZones
+      ? () => {
+          observeLoads?.();
+          observeZones();
+        }
+      : observeLoads,
     updateFields: () => {
       signals();
       updateClutches();
@@ -54,7 +70,9 @@ function createSimulation(items: Body[], links: Link[]): Simulation {
       updateToys();
       fields();
       balloons();
+      fire();
       pneumatics();
+      devices();
       updateWinches();
     },
   };

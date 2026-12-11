@@ -7,9 +7,13 @@ export async function fetchCampaignHint(
   signal: AbortSignal,
   current: Pick<Location, 'protocol'> = location,
   request: typeof fetch = fetch,
+  lang = 'en',
 ): Promise<string> {
   const origin = current.protocol === 'capacitor:' || current.protocol === 'ionic:' ? DEFAULT_SITE : '';
-  const response = await request(origin + CAMPAIGN_HINT_PATH + '?mission=' + mission, { signal, cache: 'no-store' });
+  const response = await request(
+    origin + CAMPAIGN_HINT_PATH + '?mission=' + mission + (lang === 'en' ? '' : '&lang=' + lang),
+    { signal, cache: 'no-store' },
+  );
   if (!response.ok) throw Error('Construction hint unavailable.');
   const value: unknown = await response.json();
   if (

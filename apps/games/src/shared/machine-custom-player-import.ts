@@ -11,6 +11,8 @@ import { isCustomTickLimit } from './machine-custom-time.ts';
 import { PRIVATE_MISSION_BYTES } from './machine-custom-draft-import.ts';
 import { decodeCustomInventory } from './machine-custom-inventory.ts';
 import type { PlayerChallenge } from './machine-custom-player.ts';
+import { decodePlayerReveal } from './machine-custom-reveal.ts';
+import { customLineageField } from './machine-custom-lineage.ts';
 
 function invalid(): never {
   throw Error('Invalid or unsupported player challenge.');
@@ -48,6 +50,12 @@ export function decodePlayerChallenge(value: unknown): PlayerChallenge {
   } catch {
     invalid();
   }
+  let reveal;
+  try {
+    reveal = { ...decodePlayerReveal(value, budget), ...customLineageField(value.previousRevisionId) };
+  } catch {
+    invalid();
+  }
   const challenge: PlayerChallenge = {
     schemaVersion: 1,
     ...(sourceRevisionId ? { sourceRevisionId } : {}),
@@ -63,6 +71,7 @@ export function decodePlayerChallenge(value: unknown): PlayerChallenge {
       budget,
       inventory: decodeCustomInventory(level.inventory, budget),
     },
+    ...reveal,
   };
   if (!matchesMissionValue(value, challenge)) invalid();
   return challenge;

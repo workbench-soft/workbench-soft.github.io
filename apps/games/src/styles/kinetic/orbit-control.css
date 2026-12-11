@@ -4,6 +4,7 @@
   place-items: center;
   min-inline-size: 44px;
   padding: 0;
+  touch-action: none;
   --compass-north: #a9f3ba;
 }
 
@@ -29,4 +30,22 @@
 .orbit-globe svg {
   display: block;
   inline-size: 100%;
+}
+
+#board:not([data-tool]),
+#board[data-tool='select'] {
+  cursor: default;
+}
+#board[data-tool='pan'] {
+  cursor: grab;
+}
+#board[data-tool='panning'] {
+  cursor: grabbing;
+}
+#board[data-tool='orbit'],
+.workbench:has(#board[data-tool='orbit']) #orbit {
+  cursor:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none'%3E%3Cpath id='orbit' d='M20 8a9 9 0 1 0 0 8M20 3v5h-5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cuse href='%23orbit' stroke='%23121c28' stroke-width='4'/%3E%3Cuse href='%23orbit' stroke='white' stroke-width='2'/%3E%3C/svg%3E")
+      12 12,
+    move;
 }

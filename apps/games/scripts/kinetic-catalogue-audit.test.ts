@@ -27,7 +27,7 @@ describe('Kinetic M03 source catalogue audit', () => {
       'delay-timer',
       ['timer', 'timerFast', 'timerSecond', 'timerLong', 'adjustableTimer'],
     ]);
-    expect(report.matrixTarget).toBe(212);
+    expect(report.matrixTarget).toBe(246);
     expect(report.matrixShortfall).toBe(
       report.categories.reduce((total, { target, kinds }) => total + Math.max(0, target - kinds.length), 0),
     );

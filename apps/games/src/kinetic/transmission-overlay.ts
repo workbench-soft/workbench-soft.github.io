@@ -22,6 +22,11 @@ export function paintTransmission(
     const offset = Math.acos(Math.max(-1, Math.min(1, (ra - rb) / Math.max(distance, 1))));
     for (const side of [-1, 1]) {
       const normal = angle + side * offset;
+      // Each strand moves with the rim of one pulley, so a slipping belt shows marks drifting apart.
+      if (valid && !disengaged) {
+        g.setLineDash([7 / scale, 5 / scale]);
+        g.lineDashOffset = side < 0 ? -a.a * ra : b.a * rb;
+      }
       g.beginPath();
       g.moveTo(a.x + ra * Math.cos(normal), a.y + ra * Math.sin(normal));
       g.lineTo(b.x + rb * Math.cos(normal), b.y + rb * Math.sin(normal));

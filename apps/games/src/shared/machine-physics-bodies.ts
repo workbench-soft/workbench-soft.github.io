@@ -1,15 +1,21 @@
 import { type Body as PhysicsBody, Box, Circle, type RevoluteJoint, type World } from 'planck';
-import { PARTS, type Body } from './machine.ts';
+import type { Body, Link } from './machine.ts';
 import { prepareMechanism } from './machine-mechanism-handlers.ts';
 import { bodyType, collisionProxy, sensorFixture } from './machine-body-contract.ts';
+import { beltMotorIds } from './machine-transmission-rules.ts';
 import { checkedMaterial } from './machine-physical-parameters.ts';
+import { shapedSpec } from './machine-part-shape.ts';
 
 export const PPM = 40;
 export type Entry = { model: Body; body: PhysicsBody; axle?: RevoluteJoint };
 
-export function createEntries(world: World, items: Body[]): Entry[] {
+export function createEntries(world: World, items: Body[], links: Link[] = []): Entry[] {
+  const beltMotors = beltMotorIds(items, links);
   return items.map((model) => {
-    const part = PARTS[model.kind];
+    const original = shapedSpec(model);
+    const part = beltMotors.has(model.id)
+      ? { ...original, transmission: 'belt' as const, drive: original.motor }
+      : original;
     const material = checkedMaterial(model.kind, part);
     const proxy = collisionProxy(part);
     const body = world.createBody({

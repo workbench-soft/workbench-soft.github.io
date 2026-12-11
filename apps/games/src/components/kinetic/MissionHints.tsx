@@ -1,10 +1,13 @@
 import { curatedMission } from '../../shared/machine-curated-campaign.ts';
+import { useMemo } from 'preact/hooks';
 import { useCampaignHints } from '../../kinetic/campaign-hint-ui.ts';
+import { walledCopy } from '../../kinetic/walled-copy.ts';
 
 type Props = { level: number; fallback?: string };
 export function MissionHints({ level, fallback }: Props) {
   const mission = curatedMission(level);
-  const hints = useCampaignHints(level, mission?.hints);
+  const ladder = useMemo(() => (mission && walledCopy(mission.title)?.hints) ?? mission?.hints, [mission]);
+  const hints = useCampaignHints(level, ladder);
   const shown = hints.hints.length;
   if (!mission)
     return fallback ? (

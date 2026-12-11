@@ -2,6 +2,9 @@ import assert from 'node:assert/strict';
 import { openCorrectionAnalysisFixture } from './paint-browser-correction-analysis-fixture.mjs';
 import { autoProbe, observeAutoWorker, releaseAutoReply } from './paint-browser-correction-auto-probe.mjs';
 
+import { verifyLockedAutoHeadroom } from './paint-browser-correction-auto-locked.mjs';
+import { verifyLockedAutoExposure } from './paint-browser-correction-auto-exposure-locks.mjs';
+
 const startName = 'Professional auto color correction';
 const cancelName = 'Cancel Auto analysis';
 const cancelled = 'Auto analysis canceled. No automatic changes were applied.';
@@ -83,4 +86,6 @@ async function verifyFallback(browser, url, axe) {
 export async function verifyAutoInteractions(browser, url, axe) {
   await verifyCancellation(browser, url, axe);
   await verifyFallback(browser, url, axe);
+  await verifyLockedAutoHeadroom(browser, url);
+  await verifyLockedAutoExposure(browser, url);
 }

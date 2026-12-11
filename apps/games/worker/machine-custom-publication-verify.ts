@@ -7,6 +7,7 @@ import { mechanicalRunIssue } from '../src/shared/machine-run-validation.ts';
 import { playerDesign, runPlayerAttempt } from '../src/shared/machine-custom-player-attempt.ts';
 import { digest } from '../src/shared/machine-mission-rule-digest.ts';
 import type { Part } from '../src/shared/machine.ts';
+import { objectiveError } from '../src/shared/machine-custom-goals.ts';
 
 export type CustomRevision = {
   schemaVersion: 1;
@@ -45,6 +46,19 @@ function canonicalSubmission(input: unknown) {
   return { challenge, attempt };
 }
 
+// A solution the author shares with players must itself complete the mission.
+async function requireSharedSolution(challenge: PlayerChallenge, signal?: AbortSignal) {
+  if (!challenge.solution) return;
+  let shared;
+  try {
+    shared = await runPlayerAttempt(challenge, challenge.solution, signal);
+  } catch {
+    shared = undefined;
+  }
+  signal?.throwIfAborted();
+  if (shared?.kind !== 'solved') throw new InvalidCustomSubmission(objectiveError('solution').message);
+}
+
 // Server-only. Client results or credentials are not inputs.
 export async function verifyCustomPublication(input: unknown, signal?: AbortSignal) {
   signal?.throwIfAborted();
@@ -60,6 +74,7 @@ export async function verifyCustomPublication(input: unknown, signal?: AbortSign
   const result = await runPlayerAttempt(challenge, attempt.placed, signal);
   signal?.throwIfAborted();
   if (result.kind !== 'solved') return result;
+  await requireSharedSolution(challenge, signal);
   const revisionId = await digest(challenge);
   const revision: CustomRevision = { schemaVersion: 1, revisionId, challenge };
   const proof = { revisionId, placed: attempt.placed, ticks: result.ticks };

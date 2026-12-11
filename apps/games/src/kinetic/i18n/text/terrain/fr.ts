@@ -1,0 +1,32 @@
+import type en from './en.ts';
+
+export default {
+  wall: 'Dans un mur. Placez la pièce dans un espace libre.',
+  noBuild: 'Zone interdite. Aucune pièce dans la zone hachurée.',
+  buildOnly: 'Construisez seulement dans les zones marquées.',
+  socketOnly: 'Dans cette mission, les pièces vont seulement dans les niches.',
+  socketKind: 'Cette niche accepte : {kinds}.',
+  socketTaken: 'Cette niche contient déjà une pièce. Retirez-la d’abord.',
+  adjustRange: 'Cette pièce tourne ou glisse seulement dans sa plage marquée.',
+  unused: {
+    one: 'Utilisez toutes les pièces avant de lancer : il reste {n} pièce.',
+    few: 'Utilisez toutes les pièces avant de lancer : il reste {n} pièces.',
+    many: 'Utilisez toutes les pièces avant de lancer : il reste {n} pièces.',
+    other: 'Utilisez toutes les pièces avant de lancer : il reste {n} pièces.',
+  },
+  socketEmpty: 'Remplissez la niche marquée avant de lancer.',
+  hazard: 'La bille a touché une zone dangereuse. Changez le parcours et relancez.',
+  gateOrder: 'La bille est passée trop tôt par la porte {gate}. Passez les portes dans l’ordre.',
+  rejected: 'Le serveur a refusé le coup : {reason}',
+  heading: 'Terrain',
+  sink: 'Trou',
+  door: 'Porte',
+  summaryWalls: 'Les murs et les tunnels arrêtent les pièces et la bille. Construisez dans l’espace libre.',
+  summaryNiches: 'Niches : {n}. Elles acceptent {kinds}.',
+  summaryAll: 'Utilisez toutes les pièces du bac.',
+  summaryDoors: 'Une porte s’ouvre tant que son capteur envoie un signal.',
+  summaryHazard: 'Gardez la bille hors des zones de danger rayées.',
+  summaryGates: 'Passez les portes numérotées dans l’ordre, de 1 à {n}.',
+  summarySink: 'La bille doit s’arrêter dans le trou.',
+  summaryAdjust: 'Les pièces marquées tournent ou glissent seulement dans leur plage.',
+} satisfies typeof en;

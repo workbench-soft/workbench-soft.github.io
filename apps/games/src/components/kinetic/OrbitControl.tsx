@@ -7,10 +7,11 @@ type Props = {
   active: boolean;
   copy: ReturnType<typeof viewControlsCopy>;
   onToggle: () => void;
+  onPress?: (event: PointerEvent) => void;
   onCompass?: (value: Compass | undefined) => void;
 };
 
-export function OrbitControl({ active, copy, onToggle, onCompass }: Props) {
+export function OrbitControl({ active, copy, onToggle, onPress, onCompass }: Props) {
   const dial = useRef<HTMLSpanElement>(null);
   const globe = useRef<HTMLSpanElement>(null);
   useLayoutEffect(() => {
@@ -23,7 +24,18 @@ export function OrbitControl({ active, copy, onToggle, onCompass }: Props) {
   }, [copy.compass, onCompass]);
 
   return (
-    <button id="orbit" lang={copy.lang} aria-pressed={active} title={copy.orbitTitle} onClick={onToggle}>
+    <button
+      id="orbit"
+      lang={copy.lang}
+      aria-pressed={active}
+      title={copy.orbitTitle}
+      onPointerDown={(event) => {
+        if (event.button === 0) onPress?.(event);
+      }}
+      onClick={(event) => {
+        if (event.detail === 0) onToggle();
+      }}
+    >
       {/* The name comes from content: aria-label would not contain the dial's visible N E S W. */}
       <span class="control-name">{copy.orbit}</span>
       <span class="orbit-dial" aria-hidden="true" ref={dial} />

@@ -3,7 +3,7 @@ import { LIMIT, type Blueprint } from './machine.ts';
 import { isCustomRevisionId } from './machine-custom-revision-id.ts';
 import { isBlueprint } from './machine-blueprint-schema.ts';
 import { copyPart } from './machine-part-settings.ts';
-import { createCustomDraft, type CustomDraftOptions } from './machine-custom-draft.ts';
+import { createCustomDraft, draftFieldsFrom, type CustomDraftOptions } from './machine-custom-draft.ts';
 import { isCustomBuildArea } from './machine-custom-build-area.ts';
 import { customDraftStock, customStockOverride } from './machine-custom-stock.ts';
 import { isCustomTickLimit } from './machine-custom-time.ts';
@@ -75,6 +75,7 @@ export function reopenPrivateMission(value: unknown): PrivateMissionEditor {
     ...(buildArea ? { buildArea } : {}),
     ...(maxTicks !== undefined ? { maxTicks } : {}),
     ...(sourceRevisionId ? { sourceRevisionId } : {}),
+    ...draftFieldsFrom(value),
     title: level.title,
     description: level.description,
     hint: level.hint,

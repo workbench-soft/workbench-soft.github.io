@@ -4,7 +4,7 @@ import type { Entry } from './machine-physics-bodies.ts';
 
 function touchingSensor(sensor: Body, target: Body, body: PhysicsBody) {
   const spec = PARTS[sensor.kind];
-  if (spec.signal !== 'sensor' || spec.rockAngle !== undefined) return false;
+  if (spec.signal !== 'sensor' || spec.rockAngle !== undefined || spec.remoteSensor) return false;
   return spec.sensorMode === 'pressure'
     ? body.isDynamic()
     : spec.sensorMode === 'limit'

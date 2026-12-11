@@ -1,0 +1,64 @@
+import { Group, LineSegments, Mesh, MeshStandardMaterial, type Material, type Scene } from 'three';
+import type { Level } from '../shared/machine-level-types.ts';
+import { getLevel } from '../shared/machine-levels.ts';
+import type { TerrainMaterial, TerrainPiece } from '../shared/machine-terrain-types.ts';
+import { resolveTerrain } from '../shared/machine-terrain-resolve.ts';
+import { doorPosition } from '../shared/machine-terrain-door-pose.ts';
+import { terrainMarks } from './gpu-terrain-marks.ts';
+import { look, pieceMesh } from './gpu-terrain-mesh.ts';
+
+type Built = { level: Level; group: Group; walls: Map<string, Mesh>; doors: { mesh: Mesh; piece: TerrainPiece }[] };
+const built = new WeakMap<Scene, Built>();
+export type TerrainView = { level?: number; signals?: ReadonlySet<string> };
+
+function dispose(entry: Built) {
+  entry.group.removeFromParent();
+  const materials = new Set<Material>();
+  entry.group.traverse((node) => {
+    if (!(node instanceof Mesh) && !(node instanceof LineSegments)) return;
+    node.geometry.dispose();
+    if (!(node.material instanceof MeshStandardMaterial)) materials.add(node.material as Material);
+  });
+  for (const material of materials) material.dispose();
+}
+
+// Rebuilds the walls and marks when the level changes and slides doors by the signals.
+// The board view is the editor state, which also carries the level and signals.
+export function syncTerrainMeshes(scene: Scene, board: object) {
+  const view = board as TerrainView;
+  const level = view.level === undefined ? undefined : getLevel(view.level);
+  let entry = built.get(scene);
+  if (entry && entry.level !== level) {
+    dispose(entry);
+    built.delete(scene);
+    entry = undefined;
+  }
+  if (!level) return;
+  if (!entry) {
+    const group = new Group();
+    const walls = new Map<string, Mesh>();
+    const doors: Built['doors'] = [];
+    for (const piece of resolveTerrain(level).terrain) {
+      const mesh = pieceMesh(scene, piece);
+      group.add(mesh);
+      walls.set(piece.id, mesh);
+      if (piece.door) doors.push({ mesh, piece });
+    }
+    group.add(terrainMarks(level));
+    scene.add(group);
+    built.set(scene, (entry = { level, group, walls, doors }));
+  }
+  for (const { mesh, piece } of entry.doors) {
+    const [x, y, z] = doorPosition(piece, view.signals?.has(piece.door!.signalFrom) ? 1 : 0);
+    mesh.position.set(x, -y, z);
+  }
+}
+
+/** S3D05 cut: walls between the camera and the focus turn see-through; the rest stay solid. */
+export function cutTerrain(scene: Scene, ids: ReadonlySet<string>, opacity: number) {
+  for (const [id, mesh] of built.get(scene)?.walls ?? []) {
+    const { solid, clear } = look(scene, mesh.userData.material as TerrainMaterial);
+    clear.opacity = opacity;
+    mesh.material = ids.has(id) ? clear : solid;
+  }
+}

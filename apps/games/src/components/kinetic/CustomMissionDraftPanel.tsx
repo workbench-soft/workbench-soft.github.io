@@ -8,6 +8,8 @@ import { CustomMissionStock } from './CustomMissionStock.tsx';
 import { CustomMissionBuildArea } from './CustomMissionBuildArea.tsx';
 import { CustomMissionTimeLimit } from './CustomMissionTimeLimit.tsx';
 import { CustomMissionObjectives } from './CustomMissionObjectives.tsx';
+import { CustomMissionReveal } from './CustomMissionReveal.tsx';
+import { lineageCopy } from '../../kinetic/custom-lineage-copy.ts';
 
 type Props = { design: Blueprint; initial?: CustomDraftOptions; onClose: () => void };
 
@@ -21,6 +23,9 @@ export function CustomMissionDraftPanel({ design, initial, onClose }: Props) {
         Private mission draft
       </h3>
       {options.sourceRevisionId && <p>Remix source revision: {options.sourceRevisionId}</p>}
+      {options.previousRevisionId && (
+        <p lang={lineageCopy().lang}>{lineageCopy().format('previous', { id: options.previousRevisionId })}</p>
+      )}
       <p>Captured workshop: {design.parts.length} parts. Export is private and does not publish a level.</p>
       <fieldset disabled={busy}>
         <legend>Delivery mission rules</legend>
@@ -39,6 +44,7 @@ export function CustomMissionDraftPanel({ design, initial, onClose }: Props) {
           goals={options.extraGoals ?? []}
           onChange={(extraGoals) => update({ ...options, extraGoals })}
         />
+        <CustomMissionReveal reveal={options.reveal} onChange={(reveal) => update({ ...options, reveal })} />
         <CustomMissionTimeLimit maxTicks={options.maxTicks} onChange={(maxTicks) => update({ ...options, maxTicks })} />
         <CustomMissionStock design={design} options={options} onChange={(stock) => update({ ...options, stock })} />
         <CustomMissionBuildArea

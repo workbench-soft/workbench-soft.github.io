@@ -2,17 +2,17 @@ import type { Blueprint, Body } from '../src/shared/machine.ts';
 import { createRun } from '../src/shared/machine-run-lifecycle.ts';
 import type { SavedRun } from '../src/shared/machine-run-checkpoint.ts';
 import { activeSignals } from '../src/shared/machine-signals.ts';
-import type { MachinePhase } from '../src/shared/machine-phase.ts';
 import { RunFrames, runFrameIdentity } from './machine-run-frames.ts';
 import { completedGoals } from '../src/shared/machine-objectives.ts';
 import { RunClock } from './machine-run-clock.ts';
 import { RunMetrics } from './machine-run-metrics.ts';
 import type { RunHooks } from './machine-run-hooks.ts';
 import { TIMEOUT_NOTICE } from './machine-run-notices.ts';
-import { simulationSteps } from './machine-simulation-steps.ts';
-import { stopFinishedRun } from './machine-run-stop.ts';
+import { simulationPhase, simulationSteps } from './machine-simulation-steps.ts';
+import { stopAfterSteps, stopFinishedRun } from './machine-terrain-stop.ts';
 import { CheckpointCadence } from './machine-checkpoint-cadence.ts';
 import { RUN_CALLBACK_MS, RUN_FRAME_CALLBACKS } from './machine-run-cadence.ts';
+import { whenSpaceReady } from './machine-spatial-engine.ts';
 export class MachineSimulation {
   live: Body[] = [];
   running = false;
@@ -26,11 +26,8 @@ export class MachineSimulation {
   private readonly metrics = new RunMetrics();
   private readonly checkpoints = new CheckpointCadence();
 
-  get phase(): MachinePhase {
-    if (this.won) return 'victory';
-    if (this.running) return 'running';
-    if (this.clock.expired) return 'timeout';
-    return this.clock.runId ? 'paused' : 'edit';
+  get phase() {
+    return simulationPhase(this);
   }
   get outcome() {
     return { won: this.won, progress: completedGoals(this.live), signals: activeSignals(this.live) };
@@ -58,12 +55,15 @@ export class MachineSimulation {
 
   play(design: Blueprint, level: number, hooks: RunHooks) {
     if (this.running) return;
-    if (this.clock.expired) {
-      hooks.broadcast(TIMEOUT_NOTICE);
-      return;
-    }
+    if (this.clock.expired) return hooks.broadcast(TIMEOUT_NOTICE);
     this.running = true;
     this.recoveryNotice = undefined;
+    whenSpaceReady(design, this, hooks, () => this.begin(design, level, hooks));
+  }
+
+  // A spatial room loads Rapier first; the clock starts with the first step it can take.
+  private begin(design: Blueprint, level: number, hooks: RunHooks) {
+    if (!this.running || this.timer !== null) return;
     this.clock.start();
     this.metrics.start(undefined, this.clock.runId);
     this.checkpoints.begin(this.clock);
@@ -80,7 +80,7 @@ export class MachineSimulation {
       hooks.victory();
       return;
     }
-    if (this.clock.expired && stopFinishedRun(this, hooks)) return;
+    if (stopAfterSteps(this, level, hooks)) return;
     if (++this.frameCallbacks % RUN_FRAME_CALLBACKS === 0) {
       const identity = runFrameIdentity(this.clock, this.controlRev);
       this.frames.send(this.live, this.outcome, identity, hooks.broadcast, hooks.frameBudget?.());

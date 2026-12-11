@@ -8,6 +8,7 @@ const en = {
   name: 'Group name (optional)',
   create: 'Group selection',
   remove: 'Ungroup',
+  delete: 'Delete',
   editMember: 'Edit one member',
   unavailable: 'Grouping is available when the workshop is ready to edit.',
 };

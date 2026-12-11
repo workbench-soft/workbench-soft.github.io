@@ -21,7 +21,7 @@ type Props = {
 export function PartTile({ row, selected, favorite, visible, canEdit, onSelect, onFavorite, compact }: Props) {
   const { kind, available, allowed, label } = row;
   const name = partName(kind);
-  const { purpose, dimensions } = libraryMetadata(kind);
+  const { purpose } = libraryMetadata(kind);
   return (
     <div class="part-tile" hidden={!visible}>
       <button
@@ -50,9 +50,6 @@ export function PartTile({ row, selected, favorite, visible, canEdit, onSelect, 
         <PartIcon kind={kind} />
         <span>{name}</span>
         <small data-stock>{label}</small>
-        <small class="part-size" id={'part-size-' + kind}>
-          {dimensions}
-        </small>
       </button>
       <PartLibraryInfo kind={kind} favorite={favorite} onFavorite={onFavorite} compact={compact} />
     </div>

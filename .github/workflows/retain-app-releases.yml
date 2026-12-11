@@ -1,0 +1,43 @@
+name: Retain latest app releases
+
+on:
+  release:
+    types: [published]
+  schedule:
+    - cron: '37 * * * *'
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: Remove older releases when a verified replacement exists
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: retain-app-releases
+  cancel-in-progress: false
+
+jobs:
+  retain:
+    if: github.repository == 'workbench-soft/workbench-soft.github.io' && (github.event_name == 'release' || github.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: refs/heads/main
+          persist-credentials: false
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
+      - run: mise x -- node --test scripts/app-release-retention.test.ts
+      - name: Check published app releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+          APPLY: ${{ github.event_name != 'workflow_dispatch' || inputs.apply }}
+        run: |
+          if [ "$APPLY" = true ]; then
+            mise x -- node scripts/prune-app-releases.ts --apply
+          else
+            mise x -- node scripts/prune-app-releases.ts
+          fi

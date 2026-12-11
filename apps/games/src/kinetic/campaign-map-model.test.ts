@@ -29,7 +29,7 @@ describe('campaign stars', () => {
 describe('campaign map model', () => {
   it('recommends the first unfinished chapter and keeps every chapter open', () => {
     const rows = chapterSummaries({ completed: new Set(chapter(1).map((m) => m.id)), records: [], skips: [] });
-    expect(rows).toHaveLength(10);
+    expect(rows).toHaveLength(13);
     expect(rows[0]).toMatchObject({ status: 'complete', done: chapter(1).length });
     expect(rows[1]!.status).toBe('recommended');
     expect(rows.slice(2).every((row) => row.status === 'open')).toBe(true);

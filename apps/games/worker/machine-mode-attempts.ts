@@ -52,7 +52,7 @@ async function evaluateQueue(ctx: ModeContext, runtime: ModeRuntime) {
       await pause();
       result = evaluateChunk(job, EVALUATION_CHUNK_TICKS);
     }
-    console.info('Kinetic competition evaluation', { ticks: result.ticks, ms: performance.now() - started });
+    console.info('KINETIC_COMPETITION_EVALUATION', { ticks: result.ticks, ms: performance.now() - started });
     const attempt = { runId: head.runId, rev: head.rev, ...result };
     await enqueue(async () => {
       const competition = runtime.state.competition;

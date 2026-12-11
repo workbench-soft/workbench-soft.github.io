@@ -39,7 +39,8 @@ function drivePathMatches(items: Body[], id: string, matches: (path: Body[], rot
     const body = models.get(queue[i]);
     if (body) {
       const spec = PARTS[body.kind];
-      if (spec.drive !== undefined && (spec.signal !== 'actuator' || hasSignal(items, body.id))) {
+      const drivesBelt = body.kind === 'wheel' && graph.has(body.id);
+      if ((spec.drive !== undefined || drivesBelt) && (spec.signal !== 'actuator' || hasSignal(items, body.id))) {
         if (matches([...signalPath(items, body), body], intermediateRotors(body.id, parents, models))) return true;
       }
     }

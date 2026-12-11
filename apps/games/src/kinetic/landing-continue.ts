@@ -16,10 +16,13 @@ type Input = {
   draft?: string;
 };
 
-/** Where Continue on the landing goes: the last other workshop, a local draft, or back to this one. */
+/**
+ * Where Continue on the landing goes: the saved local draft, the last other online workshop, or back to this one.
+ * Connecting to an online workshop clears the saved draft, so a saved draft is always the newest work.
+ */
 export function landingContinue({ current, busy, projects, draft }: Input): LandingContinue {
+  if (draft && current !== 'local-' + draft) return { kind: 'draft', id: draft };
   const other = projects.find((project) => project.room !== current && !localRoom(project.room));
   if (other) return { kind: 'room', room: other.room, title: curatedMission(other.level)?.title };
-  if (draft && current !== 'local-' + draft) return { kind: 'draft', id: draft };
   return busy ? { kind: 'here' } : undefined;
 }

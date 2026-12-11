@@ -1,6 +1,6 @@
 import { PARTS, type Part } from '../shared/machine.ts';
 import { hoistPort, isHoist } from '../shared/machine-hoist-rules.ts';
-import { transmissionType } from '../shared/machine-transmission-rules.ts';
+import { MAX_BELT_LENGTH, transmissionType } from '../shared/machine-transmission-rules.ts';
 import { rackPose } from '../shared/machine-rack-rules.ts';
 import { MAX_HOSE_LENGTH } from '../shared/machine-pneumatic-profile.ts';
 import { isRopeAnchor } from '../shared/machine-rope-rules.ts';
@@ -33,7 +33,8 @@ export function portRange(a: Part, b: Part, aPort: PortId | '' = '', bPort: Port
   const sum = (PARTS[a.kind].w + PARTS[b.kind].w) / 2;
   if (type === 'gear')
     return { distance, rule: fill(copy.gearRange, { min: portDistance(sum - 5), max: portDistance(sum + 5) }) };
-  if (type === 'belt') return { distance, rule: fill(copy.beltRange, { min: portDistance(sum + 5) }) };
+  if (type === 'belt')
+    return { distance, rule: fill(copy.beltRange, { min: portDistance(sum + 5), max: MAX_BELT_LENGTH }) };
   const rack = rackPose(a, b);
   if (rack) {
     const spec = PARTS[rack.rack.kind];

@@ -17,8 +17,10 @@ import { selectionShortcut } from './selection-shortcuts.ts';
 import { performSelectionAction } from './selection-actions.ts';
 import { rotatePlacement } from './placement-ui.ts';
 import { handleArrowShortcut } from './arrow-shortcut.ts';
+import { bindHeldTools } from './held-tools.ts';
 
 export function bindShortcuts(s: EditorState) {
+  const heldTool = bindHeldTools(s, () => simulationAction(s, s.running ? 'pause' : 'play'));
   const mount = el('shortcut-settings');
   let enabled = readShortcuts(browserStorage());
   const update = () =>
@@ -36,6 +38,7 @@ export function bindShortcuts(s: EditorState) {
   update();
   s.board.addEventListener('keydown', (e) => {
     if (e.target !== s.board) return;
+    if (enabled && heldTool(e)) return;
     const selection = selectionShortcut(e, enabled);
     if (selection) {
       e.preventDefault();
@@ -71,9 +74,6 @@ export function bindShortcuts(s: EditorState) {
     if (e.key === 'Enter' && s.placement) {
       e.preventDefault();
       if (!e.repeat) performPartAction(s, 'place');
-    } else if (e.key === ' ') {
-      e.preventDefault();
-      if (!e.repeat) simulationAction(s, s.running ? 'pause' : 'play');
     } else if (e.key.toLowerCase() === 'v' || e.key === 'Escape') setTool(s, 'select');
     else if (e.key.toLowerCase() === 'h') setTool(s, 'pan');
     else if (e.key.toLowerCase() === 'r' && !e.repeat) {
@@ -81,4 +81,5 @@ export function bindShortcuts(s: EditorState) {
       else rotate(s, e.shiftKey ? -1 : 1);
     }
   });
+  return () => enabled;
 }

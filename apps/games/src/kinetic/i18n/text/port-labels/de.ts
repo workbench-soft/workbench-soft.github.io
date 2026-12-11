@@ -40,7 +40,7 @@ export default {
   snapSent: 'Antriebsabstand gesendet. Verbinde die Anschlüsse, sobald die Bewegung gespeichert ist.',
   hoistRange: '{port}: Last mindestens 40 px darunter, höchstens 32 px seitlich; Seil 40–480 px.',
   gearRange: 'Zahnradmitten: {min}–{max} px.',
-  beltRange: 'Riemenscheibenmitten: {min}–480 px.',
+  beltRange: 'Riemenscheibenmitten: {min}–{max} px.',
   rackRange: 'Zahnstange: höchstens {reach} px entlang der Achse; Zahnabstand {spacing} ± 5 px.',
   airRange: 'Luftschlauch: höchstens {max} px; LUFT AUS zu LUFT EIN.',
   wireRange: 'Signalkabel: AUS zu EIN; beliebiger Abstand.',

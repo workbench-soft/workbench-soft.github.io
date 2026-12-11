@@ -38,7 +38,7 @@ describe('W11 campaign map', () => {
     const completed = new Set(CURATED_CAMPAIGN.slice(0, 3).map((mission) => mission.id));
     completed.add(1000000000000);
     const chapters = campaignChapterProgress(completed);
-    expect(chapters).toHaveLength(10);
+    expect(chapters).toHaveLength(13);
     expect(chapters.reduce((sum, chapter) => sum + chapter.total, 0)).toBe(CURATED_CAMPAIGN.length);
     expect(chapters.reduce((sum, chapter) => sum + chapter.done, 0)).toBe(3);
     expect(chapters.every((chapter) => chapter.done <= chapter.total)).toBe(true);
