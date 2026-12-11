@@ -5,6 +5,8 @@ import { useCommunityMissions } from './use-community-missions.ts';
 import { CommunityMissionFilters } from './CommunityMissionFilters.tsx';
 import { CommunityMissionCards } from './CommunityMissionCards.tsx';
 import { CustomSharedEditor } from './CustomSharedEditor.tsx';
+import { communityBrowserCopy } from '../../kinetic/community-browser-copy.ts';
+import { countText } from '../../kinetic/i18n/count-text.ts';
 
 type Props = { profileId?: string; client?: CommunityClient };
 export function CommunityMissionBrowser({ profileId, client }: Props) {
@@ -24,9 +26,10 @@ export function CommunityMissionBrowser({ profileId, client }: Props) {
   }, [session]);
   if (state === 'disabled' || state === 'loading') return null;
   const shown = filterCommunity(listings, filters);
+  const t = communityBrowserCopy();
   return (
     <details class="community-browser">
-      <summary ref={summary}>Community missions</summary>
+      <summary ref={summary}>{t.title}</summary>
       {session ? (
         <CustomSharedEditor
           challenge={session.challenge}
@@ -39,9 +42,9 @@ export function CommunityMissionBrowser({ profileId, client }: Props) {
         />
       ) : (
         <>
-          <p>Play reviewed, verified missions. Your construction and checkpoints stay on this device.</p>
+          <p>{t.intro}</p>
           <button type="button" disabled={busy} onClick={refresh}>
-            Refresh community missions
+            {t.refresh}
           </button>
           <output aria-live="polite">{message}</output>
           {state === 'ready' && (
@@ -51,12 +54,8 @@ export function CommunityMissionBrowser({ profileId, client }: Props) {
                 categories={communityCategories(listings)}
                 onChange={setFilters}
               />
-              <p aria-live="polite">
-                {shown.length} of {listings.length} missions
-              </p>
-              {!shown.length && (
-                <p>{listings.length ? 'No missions match these filters.' : 'No approved community missions yet.'}</p>
-              )}
+              <p aria-live="polite">{countText(t.lang, t.shown, listings.length, { shown: shown.length })}</p>
+              {!shown.length && <p>{listings.length ? t.noMatch : t.empty}</p>}
               <CommunityMissionCards
                 listings={shown}
                 busy={busy}

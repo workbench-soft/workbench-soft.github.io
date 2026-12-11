@@ -1,0 +1,37 @@
+import { forms } from '../../count-text.ts';
+import type en from './en.ts';
+
+export default {
+  title: '社区审核',
+  intro: '审核任务的确切修订版和安全举报。只有已批准的任务才会出现在公开目录中。',
+  refresh: '刷新审核队列',
+  awaiting: forms('{n} 个任务等待审核', '{n} 个任务等待审核'),
+  none: '没有等待审核的任务。',
+  flagged: '已被举报，已隐藏',
+  pending: '待审核',
+  reports: forms('{n} 条举报', '{n} 条举报'),
+  inspect: '检查任务',
+  inspectLabel: '检查 {title}',
+  loading: '正在加载审核队列…',
+  checking: '正在检查不可变的任务修订版…',
+  deciding: '正在提交审核决定…',
+  approved: '任务已获批准进入社区目录。',
+  rejected: '任务已被拒绝，仍保持私密。',
+  detail: {
+    label: '检查任务以供审核',
+    revision: '修订版：{id}',
+    remix: '改编自修订版：{id}',
+    flagged: '被举报后已隐藏',
+    pending: '等待首次审核',
+    concerns: '举报的问题（{n}）',
+    noReports: '没有举报。',
+    scene: '初始场景和目标',
+    objective: '在 {seconds} 秒内送到 ({x}, {y})。零件预算：{budget}。',
+    stock: '可用库存',
+    legend: '审核此确切修订版',
+    confirm: '我已检查公开文字、任务和举报的问题。',
+    approve: '批准进入社区',
+    reject: '拒绝任务',
+    back: '返回审核队列',
+  },
+} satisfies typeof en;

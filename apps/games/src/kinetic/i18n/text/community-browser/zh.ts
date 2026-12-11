@@ -1,0 +1,53 @@
+import { forms } from '../../count-text.ts';
+import type en from './en.ts';
+
+export default {
+  title: '社区任务',
+  intro: '游玩经过审核和验证的任务。你的搭建和检查点只保存在此设备上。',
+  refresh: '刷新社区任务',
+  shown: forms('{shown} / {n} 个任务', '{shown} / {n} 个任务'),
+  noMatch: '没有符合这些筛选条件的任务。',
+  empty: '还没有已批准的社区任务。',
+  opening: '正在打开已验证的任务…',
+  reporting: '正在提交举报…',
+  result: {
+    recorded: '举报已记录。任务已移除，等待审核。',
+    duplicate: '你已经举报过此任务。',
+    unavailable: '此任务已不可用。',
+    capacity: '举报数量已达上限。请稍后再试。',
+  },
+  meta: forms('{n} 个零件 · 时限 {seconds} 秒', '{n} 个零件 · 时限 {seconds} 秒'),
+  play: '开始任务',
+  playLabel: '开始任务：{title}',
+  filters: {
+    search: '搜索任务',
+    category: '机关类别',
+    allCategories: '所有类别',
+    budget: '复杂度（零件预算）',
+    anyBudget: '不限预算',
+    upTo: forms('最多 {n} 个零件', '最多 {n} 个零件'),
+    duration: '任务最长时长',
+    anyDuration: '不限时长',
+    within: forms('{n} 秒以内', '{n} 秒以内'),
+    sort: '任务排序',
+    newest: '最新提交优先',
+    title: '标题 A–Z',
+    fewest: '零件最少优先',
+    shortest: '时限最短优先',
+    clear: '清除筛选',
+  },
+  report: {
+    summary: '举报任务',
+    intro: '举报安全问题。新的举报可能会暂时隐藏此任务以待审核。',
+    reason: '举报原因',
+    choose: '选择原因',
+    submit: '提交举报',
+    signIn: '登录你的访客档案后才能举报此任务。',
+  },
+  reasons: {
+    'unsafe-text': '不安全或辱骂性文字',
+    'personal-information': '个人信息',
+    'inappropriate-content': '不当内容',
+    other: '其他安全问题',
+  },
+} satisfies typeof en;

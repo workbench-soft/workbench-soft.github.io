@@ -5,6 +5,9 @@ import {
 } from '../../kinetic/community-moderation-client.ts';
 import { useCommunityModeration } from './use-community-moderation.ts';
 import { CommunityReviewDetail } from './CommunityReviewDetail.tsx';
+import { communityModerationCopy } from '../../kinetic/community-moderation-copy.ts';
+import { fill } from '../../kinetic/i18n/define.ts';
+import { countText } from '../../kinetic/i18n/count-text.ts';
 
 type Props = { profileId: string; client?: CommunityModerationClient };
 export function CommunityModerationPanel({ profileId, client }: Props) {
@@ -23,12 +26,13 @@ export function CommunityModerationPanel({ profileId, client }: Props) {
     }
   }, [selection]);
   if (status === 'loading' || status === 'disabled') return null;
+  const t = communityModerationCopy();
   return (
     <details class="community-browser">
-      <summary ref={summary}>Community moderation</summary>
-      <p>Review exact mission revisions and safety reports. Only approved missions appear in the public catalog.</p>
+      <summary ref={summary}>{t.title}</summary>
+      <p>{t.intro}</p>
       <button type="button" disabled={busy} onClick={refresh}>
-        Refresh review queue
+        {t.refresh}
       </button>
       <output aria-live="polite">{message}</output>
       {status === 'ready' &&
@@ -42,22 +46,23 @@ export function CommunityModerationPanel({ profileId, client }: Props) {
           />
         ) : (
           <>
-            <p>{queue.length ? queue.length + ' missions awaiting review' : 'No missions awaiting review.'}</p>
+            <p>{queue.length ? countText(t.lang, t.awaiting, queue.length) : t.none}</p>
             <ul class="community-mission-list">
               {queue.map((item) => (
                 <li key={item.summary.listingId} class="community-mission-card">
                   <h4>{item.summary.title}</h4>
                   <p>{item.summary.description}</p>
                   <p>
-                    {item.state === 'flagged' ? 'Reported — hidden' : 'Pending'} · {item.reasons.length} reports
+                    {item.state === 'flagged' ? t.flagged : t.pending} ·{' '}
+                    {countText(t.lang, t.reports, item.reasons.length)}
                   </p>
                   <button
                     type="button"
                     disabled={busy}
-                    aria-label={'Inspect ' + item.summary.title}
+                    aria-label={fill(t.inspectLabel, { title: item.summary.title })}
                     onClick={() => inspect(item)}
                   >
-                    Inspect mission
+                    {t.inspect}
                   </button>
                 </li>
               ))}

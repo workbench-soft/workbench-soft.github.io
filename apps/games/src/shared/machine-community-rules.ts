@@ -1,15 +1,11 @@
 export const COMMUNITY_LIMIT = 64;
 
-export const REPORT_REASONS = {
-  'unsafe-text': 'Unsafe or abusive text',
-  'personal-information': 'Personal information',
-  'inappropriate-content': 'Inappropriate content',
-  other: 'Other safety concern',
-} as const;
-export type ReportReason = keyof typeof REPORT_REASONS;
+/** Report reason codes, in the order the report form lists them. Labels live in the UI catalogue. */
+export const REPORT_REASONS = ['unsafe-text', 'personal-information', 'inappropriate-content', 'other'] as const;
+export type ReportReason = (typeof REPORT_REASONS)[number];
 
 export function isReportReason(value: unknown): value is ReportReason {
-  return typeof value === 'string' && Object.hasOwn(REPORT_REASONS, value);
+  return (REPORT_REASONS as readonly unknown[]).includes(value);
 }
 
 export type ReportResult = 'recorded' | 'duplicate' | 'capacity' | 'unavailable';

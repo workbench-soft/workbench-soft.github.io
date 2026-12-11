@@ -1,6 +1,10 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { PARTS } from '../../shared/machine.ts';
+import { PARTS, type Kind } from '../../shared/machine.ts';
 import { REPORT_REASONS } from '../../shared/machine-community-rules.ts';
+import { communityBrowserCopy } from '../../kinetic/community-browser-copy.ts';
+import { communityModerationCopy } from '../../kinetic/community-moderation-copy.ts';
+import { fill } from '../../kinetic/i18n/define.ts';
+import { partName } from '../../kinetic/part-name.ts';
 import type { PlayerChallenge } from '../../shared/machine-custom-player.ts';
 import type { ReviewItem } from '../../kinetic/community-moderation-schema.ts';
 import type { ModerationDecision } from '../../kinetic/community-moderation-client.ts';
@@ -21,62 +25,62 @@ export function CommunityReviewDetail({ review, challenge, busy, onDecide, onClo
   useEffect(() => heading.current?.focus(), []);
   const { level, maxTicks } = challenge;
   const goal = level.goals[0];
+  const t = communityModerationCopy().detail;
+  const { reasons } = communityBrowserCopy();
   return (
-    <section class="community-mission-card" aria-label="Inspect mission for moderation">
+    <section class="community-mission-card" aria-label={t.label}>
       <h3 ref={heading} tabIndex={-1}>
         {level.title}
       </h3>
       <p>{level.description}</p>
-      <p>Revision: {review.summary.revisionId}</p>
-      {challenge.sourceRevisionId && <p>Remix of revision: {challenge.sourceRevisionId}</p>}
-      <p>{review.state === 'flagged' ? 'Hidden after reporting' : 'Pending initial review'}</p>
-      <h4>Reported concerns ({review.reasons.length})</h4>
+      <p>{fill(t.revision, { id: review.summary.revisionId })}</p>
+      {challenge.sourceRevisionId && <p>{fill(t.remix, { id: challenge.sourceRevisionId })}</p>}
+      <p>{review.state === 'flagged' ? t.flagged : t.pending}</p>
+      <h4>{fill(t.concerns, { n: review.reasons.length })}</h4>
       {review.reasons.length ? (
         <ul>
-          {Object.entries(REPORT_REASONS).map(([reason, label]) => {
+          {REPORT_REASONS.map((reason) => {
             const count = review.reasons.filter((entry) => entry === reason).length;
             return count ? (
               <li key={reason}>
-                {label} ({count})
+                {reasons[reason]} ({count})
               </li>
             ) : null;
           })}
         </ul>
       ) : (
-        <p>No reports.</p>
+        <p>{t.noReports}</p>
       )}
-      <h4>Starting scene and objective</h4>
-      <p>
-        Deliver to ({goal.x}, {goal.y}) within {maxTicks / 60}s. Part budget: {level.budget}.
-      </p>
+      <h4>{t.scene}</h4>
+      <p>{fill(t.objective, { x: goal.x, y: goal.y, seconds: maxTicks / 60, budget: level.budget })}</p>
       <CustomPlayerPreview challenge={challenge} placed={[]} />
       <CustomPlayerStartingParts parts={level.parts} />
-      <h4>Available stock</h4>
+      <h4>{t.stock}</h4>
       <ul>
-        {Object.entries(PARTS).map(([kind, spec]) => {
-          const count = level.inventory[kind as keyof typeof PARTS];
+        {Object.keys(PARTS).map((kind) => {
+          const count = level.inventory[kind as Kind];
           return count ? (
             <li key={kind}>
-              {spec.name}: {count}
+              {partName(kind as Kind)}: {count}
             </li>
           ) : null;
         })}
       </ul>
       <fieldset disabled={busy}>
-        <legend>Review this exact revision</legend>
+        <legend>{t.legend}</legend>
         <label>
           <input type="checkbox" checked={confirmed} onChange={(event) => setConfirmed(event.currentTarget.checked)} />
-          I reviewed the public text, mission and reported concerns.
+          {t.confirm}
         </label>
         <div class="campaign-actions">
           <button type="button" disabled={!confirmed} onClick={() => onDecide('approved')}>
-            Approve for community
+            {t.approve}
           </button>
           <button type="button" disabled={!confirmed} onClick={() => onDecide('rejected')}>
-            Reject mission
+            {t.reject}
           </button>
           <button type="button" onClick={onClose}>
-            Back to review queue
+            {t.back}
           </button>
         </div>
       </fieldset>

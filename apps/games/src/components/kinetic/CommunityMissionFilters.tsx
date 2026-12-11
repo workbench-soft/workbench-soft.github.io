@@ -1,5 +1,7 @@
 import type { CommunityFilters, CommunitySort } from '../../kinetic/community-filters.ts';
 import { DEFAULT_COMMUNITY_FILTERS } from '../../kinetic/community-filters.ts';
+import { communityBrowserCopy } from '../../kinetic/community-browser-copy.ts';
+import { countText } from '../../kinetic/i18n/count-text.ts';
 
 type Props = {
   filters: CommunityFilters;
@@ -7,10 +9,11 @@ type Props = {
   onChange: (value: CommunityFilters) => void;
 };
 export function CommunityMissionFilters({ filters, categories, onChange }: Props) {
+  const { lang, filters: t } = communityBrowserCopy();
   return (
     <div class="campaign-filters community-filters">
       <label>
-        Search missions
+        {t.search}
         <input
           type="search"
           maxLength={100}
@@ -19,12 +22,12 @@ export function CommunityMissionFilters({ filters, categories, onChange }: Props
         />
       </label>
       <label>
-        Mechanism category
+        {t.category}
         <select
           value={filters.category}
           onChange={(event) => onChange({ ...filters, category: event.currentTarget.value })}
         >
-          <option value="">All categories</option>
+          <option value="">{t.allCategories}</option>
           {categories.map((category) => (
             <option key={category} value={category}>
               {category}
@@ -33,43 +36,47 @@ export function CommunityMissionFilters({ filters, categories, onChange }: Props
         </select>
       </label>
       <label>
-        Complexity (part budget)
+        {t.budget}
         <select
           value={String(filters.budget)}
           onChange={(event) => onChange({ ...filters, budget: Number(event.currentTarget.value) })}
         >
-          <option value="0">Any budget</option>
-          <option value="5">Up to 5 parts</option>
-          <option value="15">Up to 15 parts</option>
-          <option value="40">Up to 40 parts</option>
+          <option value="0">{t.anyBudget}</option>
+          {[5, 15, 40].map((n) => (
+            <option key={n} value={String(n)}>
+              {countText(lang, t.upTo, n)}
+            </option>
+          ))}
         </select>
       </label>
       <label>
-        Maximum mission duration
+        {t.duration}
         <select
           value={String(filters.seconds)}
           onChange={(event) => onChange({ ...filters, seconds: Number(event.currentTarget.value) })}
         >
-          <option value="0">Any duration</option>
-          <option value="5">5 seconds or less</option>
-          <option value="10">10 seconds or less</option>
-          <option value="15">15 seconds or less</option>
+          <option value="0">{t.anyDuration}</option>
+          {[5, 10, 15].map((n) => (
+            <option key={n} value={String(n)}>
+              {countText(lang, t.within, n)}
+            </option>
+          ))}
         </select>
       </label>
       <label>
-        Sort missions
+        {t.sort}
         <select
           value={filters.sort}
           onChange={(event) => onChange({ ...filters, sort: event.currentTarget.value as CommunitySort })}
         >
-          <option value="newest">Newest submitted first</option>
-          <option value="title">Title A–Z</option>
-          <option value="budget">Fewest parts first</option>
-          <option value="duration">Shortest limit first</option>
+          <option value="newest">{t.newest}</option>
+          <option value="title">{t.title}</option>
+          <option value="budget">{t.fewest}</option>
+          <option value="duration">{t.shortest}</option>
         </select>
       </label>
       <button type="button" onClick={() => onChange(DEFAULT_COMMUNITY_FILTERS)}>
-        Clear filters
+        {t.clear}
       </button>
     </div>
   );

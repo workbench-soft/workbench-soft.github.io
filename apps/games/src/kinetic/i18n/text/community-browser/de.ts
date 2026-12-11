@@ -1,0 +1,53 @@
+import { forms } from '../../count-text.ts';
+import type en from './en.ts';
+
+export default {
+  title: 'Community-Missionen',
+  intro: 'Spiele geprüfte, verifizierte Missionen. Deine Konstruktion und Checkpoints bleiben auf diesem Gerät.',
+  refresh: 'Community-Missionen aktualisieren',
+  shown: forms('{shown} von {n} Mission', '{shown} von {n} Missionen'),
+  noMatch: 'Keine Mission passt zu diesen Filtern.',
+  empty: 'Noch keine freigegebenen Community-Missionen.',
+  opening: 'Verifizierte Mission wird geöffnet…',
+  reporting: 'Meldung wird gesendet…',
+  result: {
+    recorded: 'Meldung erfasst. Mission bis zur Prüfung entfernt.',
+    duplicate: 'Du hast diese Mission schon gemeldet.',
+    unavailable: 'Diese Mission ist nicht mehr verfügbar.',
+    capacity: 'Meldelimit erreicht. Versuch es später noch einmal.',
+  },
+  meta: forms('{n} Teil · {seconds} s Zeitlimit', '{n} Teile · {seconds} s Zeitlimit'),
+  play: 'Mission spielen',
+  playLabel: 'Mission spielen: {title}',
+  filters: {
+    search: 'Missionen suchen',
+    category: 'Mechanik-Kategorie',
+    allCategories: 'Alle Kategorien',
+    budget: 'Komplexität (Teilebudget)',
+    anyBudget: 'Beliebiges Budget',
+    upTo: forms('Bis {n} Teil', 'Bis {n} Teile'),
+    duration: 'Maximale Missionsdauer',
+    anyDuration: 'Beliebige Dauer',
+    within: forms('{n} Sekunde oder weniger', '{n} Sekunden oder weniger'),
+    sort: 'Missionen sortieren',
+    newest: 'Neueste zuerst',
+    title: 'Titel A–Z',
+    fewest: 'Wenigste Teile zuerst',
+    shortest: 'Kürzestes Limit zuerst',
+    clear: 'Filter zurücksetzen',
+  },
+  report: {
+    summary: 'Mission melden',
+    intro: 'Melde Sicherheitsbedenken. Neue Meldungen können diese Mission zur Prüfung vorübergehend ausblenden.',
+    reason: 'Grund der Meldung',
+    choose: 'Grund wählen',
+    submit: 'Meldung senden',
+    signIn: 'Melde dich in deinem Gastprofil an, um diese Mission zu melden.',
+  },
+  reasons: {
+    'unsafe-text': 'Unsicherer oder beleidigender Text',
+    'personal-information': 'Persönliche Daten',
+    'inappropriate-content': 'Unangemessene Inhalte',
+    other: 'Anderes Sicherheitsproblem',
+  },
+} satisfies typeof en;

@@ -2,8 +2,10 @@ import { useCallback, useEffect, useRef, useState } from 'preact/hooks';
 import type { CommunityModerationClient, ModerationDecision } from '../../kinetic/community-moderation-client.ts';
 import type { ReviewItem } from '../../kinetic/community-moderation-schema.ts';
 import type { PlayerChallenge } from '../../shared/machine-custom-player.ts';
+import { communityModerationCopy } from '../../kinetic/community-moderation-copy.ts';
 
 export function useCommunityModeration(profileId: string, api: CommunityModerationClient) {
+  const t = communityModerationCopy();
   const [status, setStatus] = useState<'loading' | 'disabled' | 'ready' | 'error'>('loading');
   const [queue, setQueue] = useState<ReviewItem[]>([]);
   const [selection, setSelection] = useState<{ review: ReviewItem; challenge: PlayerChallenge }>();
@@ -39,8 +41,8 @@ export function useCommunityModeration(profileId: string, api: CommunityModerati
       setQueue(listings ?? []);
       setStatus(listings ? 'ready' : 'disabled');
       setMessage('');
-    }, 'Loading review queue…');
-  }, [api, profileId, run]);
+    }, t.loading);
+  }, [api, profileId, run, t.loading]);
   useEffect(() => {
     refresh();
     return () => {
@@ -55,7 +57,7 @@ export function useCommunityModeration(profileId: string, api: CommunityModerati
       if (signal.aborted) return;
       setSelection(snapshot);
       setMessage('');
-    }, 'Checking immutable mission revision…');
+    }, t.checking);
   }
   function decide(decision: ModerationDecision) {
     if (status !== 'ready' || !selection || pending.current) return;
@@ -65,12 +67,8 @@ export function useCommunityModeration(profileId: string, api: CommunityModerati
       if (signal.aborted) return;
       setQueue((items) => items.filter((entry) => entry.summary.listingId !== item.summary.listingId));
       setSelection(undefined);
-      setMessage(
-        decision === 'approved'
-          ? 'Mission approved for the community catalog.'
-          : 'Mission rejected. It remains private.',
-      );
-    }, 'Submitting review decision…');
+      setMessage(decision === 'approved' ? t.approved : t.rejected);
+    }, t.deciding);
   }
   return { status, queue, selection, busy, message, refresh, inspect, decide, close: () => setSelection(undefined) };
 }

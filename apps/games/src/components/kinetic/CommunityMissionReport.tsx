@@ -1,5 +1,6 @@
 import { useState } from 'preact/hooks';
 import { REPORT_REASONS, isReportReason, type ReportReason } from '../../shared/machine-community-rules.ts';
+import { communityBrowserCopy } from '../../kinetic/community-browser-copy.ts';
 
 type Props = {
   signedIn: boolean;
@@ -8,9 +9,10 @@ type Props = {
 };
 export function CommunityMissionReport({ signedIn, busy, onReport }: Props) {
   const [reason, setReason] = useState<ReportReason | ''>('');
+  const { report: t, reasons } = communityBrowserCopy();
   return (
     <details>
-      <summary>Report mission</summary>
+      <summary>{t.summary}</summary>
       {signedIn ? (
         <form
           onSubmit={(event) => {
@@ -18,9 +20,9 @@ export function CommunityMissionReport({ signedIn, busy, onReport }: Props) {
             if (reason && !busy) onReport(reason);
           }}
         >
-          <p>Report safety concerns. New reports may temporarily hide this mission for review.</p>
+          <p>{t.intro}</p>
           <label>
-            Reason for reporting
+            {t.reason}
             <select
               required
               disabled={busy}
@@ -30,20 +32,20 @@ export function CommunityMissionReport({ signedIn, busy, onReport }: Props) {
                 setReason(isReportReason(value) ? value : '');
               }}
             >
-              <option value="">Choose a reason</option>
-              {Object.entries(REPORT_REASONS).map(([value, label]) => (
+              <option value="">{t.choose}</option>
+              {REPORT_REASONS.map((value) => (
                 <option key={value} value={value}>
-                  {label}
+                  {reasons[value]}
                 </option>
               ))}
             </select>
           </label>
           <button type="submit" disabled={busy || !reason}>
-            Submit report
+            {t.submit}
           </button>
         </form>
       ) : (
-        <p>Sign in to your guest profile to report this mission.</p>
+        <p>{t.signIn}</p>
       )}
     </details>
   );

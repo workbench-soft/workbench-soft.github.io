@@ -1,0 +1,37 @@
+import { forms } from '../../count-text.ts';
+import type en from './en.ts';
+
+export default {
+  title: '커뮤니티 검토',
+  intro: '미션의 정확한 리비전과 안전 신고를 검토하세요. 공개 카탈로그에는 승인된 미션만 표시됩니다.',
+  refresh: '검토 대기열 새로 고침',
+  awaiting: forms('검토 대기 중인 미션 {n}개', '검토 대기 중인 미션 {n}개'),
+  none: '검토 대기 중인 미션이 없습니다.',
+  flagged: '신고됨, 숨김',
+  pending: '대기 중',
+  reports: forms('신고 {n}건', '신고 {n}건'),
+  inspect: '미션 확인',
+  inspectLabel: '{title} 확인',
+  loading: '검토 대기열을 불러오는 중…',
+  checking: '변경할 수 없는 미션 리비전을 확인하는 중…',
+  deciding: '검토 결정을 보내는 중…',
+  approved: '미션이 커뮤니티 카탈로그에 승인되었습니다.',
+  rejected: '미션이 거절되었습니다. 비공개로 유지됩니다.',
+  detail: {
+    label: '검토할 미션 확인',
+    revision: '리비전: {id}',
+    remix: '리믹스 원본 리비전: {id}',
+    flagged: '신고 후 숨김',
+    pending: '첫 검토 대기 중',
+    concerns: '신고된 문제({n})',
+    noReports: '신고가 없습니다.',
+    scene: '시작 장면과 목표',
+    objective: '{seconds}초 안에 ({x}, {y})로 배달. 부품 예산: {budget}.',
+    stock: '사용 가능한 부품',
+    legend: '이 리비전 검토',
+    confirm: '공개 텍스트, 미션, 신고된 문제를 확인했습니다.',
+    approve: '커뮤니티에 승인',
+    reject: '미션 거절',
+    back: '검토 대기열로 돌아가기',
+  },
+} satisfies typeof en;

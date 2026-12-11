@@ -1,0 +1,53 @@
+import { forms } from '../../count-text.ts';
+import type en from './en.ts';
+
+export default {
+  title: '커뮤니티 미션',
+  intro: '검토와 검증을 마친 미션을 플레이하세요. 내 구성과 체크포인트는 이 기기에만 남습니다.',
+  refresh: '커뮤니티 미션 새로 고침',
+  shown: forms('미션 {n}개 중 {shown}개', '미션 {n}개 중 {shown}개'),
+  noMatch: '이 필터에 맞는 미션이 없습니다.',
+  empty: '아직 승인된 커뮤니티 미션이 없습니다.',
+  opening: '검증된 미션을 여는 중…',
+  reporting: '신고를 보내는 중…',
+  result: {
+    recorded: '신고가 접수되었습니다. 검토가 끝날 때까지 미션을 내렸습니다.',
+    duplicate: '이미 이 미션을 신고했습니다.',
+    unavailable: '이 미션은 더 이상 이용할 수 없습니다.',
+    capacity: '신고 한도에 도달했습니다. 나중에 다시 시도하세요.',
+  },
+  meta: forms('부품 {n}개 · 제한 시간 {seconds}초', '부품 {n}개 · 제한 시간 {seconds}초'),
+  play: '미션 플레이',
+  playLabel: '미션 플레이: {title}',
+  filters: {
+    search: '미션 검색',
+    category: '장치 카테고리',
+    allCategories: '모든 카테고리',
+    budget: '복잡도(부품 예산)',
+    anyBudget: '모든 예산',
+    upTo: forms('부품 {n}개 이하', '부품 {n}개 이하'),
+    duration: '최대 미션 시간',
+    anyDuration: '모든 시간',
+    within: forms('{n}초 이하', '{n}초 이하'),
+    sort: '미션 정렬',
+    newest: '최근 제출순',
+    title: '제목 A–Z',
+    fewest: '부품 적은 순',
+    shortest: '제한 시간 짧은 순',
+    clear: '필터 지우기',
+  },
+  report: {
+    summary: '미션 신고',
+    intro: '안전 문제를 신고하세요. 새 신고가 들어오면 검토를 위해 이 미션이 잠시 숨겨질 수 있습니다.',
+    reason: '신고 사유',
+    choose: '사유 선택',
+    submit: '신고 보내기',
+    signIn: '이 미션을 신고하려면 게스트 프로필에 로그인하세요.',
+  },
+  reasons: {
+    'unsafe-text': '위험하거나 모욕적인 텍스트',
+    'personal-information': '개인 정보',
+    'inappropriate-content': '부적절한 콘텐츠',
+    other: '기타 안전 문제',
+  },
+} satisfies typeof en;
