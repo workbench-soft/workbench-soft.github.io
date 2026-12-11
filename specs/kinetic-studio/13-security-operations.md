@@ -66,7 +66,7 @@ default fetch handler and fails if a denied request reaches a Durable Object.
 | `/games/ws/machine/<24 hex>`                     | WS upgrade | `Upgrade`, `sameSite`                                   | Member cookie or anonymous viewer              |
 | `/games/ws/machine/<id>/membership`, `/credits`  | POST       | `sameSite`                                              | Same-origin POST, member cookie, caps          |
 | `/games/ws/machine/<id>/profile-link`, `-unlink` | POST       | Feature flag, profile ingress limit, exact Origin       | Member cookie plus profile cookie              |
-| `/games/ws/machine-private/create`, `/fork`      | POST       | Exact Origin; random 96-bit room id from the Worker     | Bootstrap issues the owner credential          |
+| `/games/ws/machine-private/create`, `/fork`      | POST       | Source limit, exact Origin; random 96-bit room id       | Bootstrap issues the owner credential          |
 | `/games/ws/machine-private/<id>`                 | WS upgrade | Exact Origin, `Upgrade`                                 | Member cookie required, revocation checked     |
 | `/games/ws/machine-private/<id>/<action>`        | POST       | Exact Origin, POST only                                 | Owner for invite, roster, revoke; invite token |
 | `/games/profile/kinetic/<action>`                | POST       | Feature flags, exact Origin, source and location limits | Profile cookie; creation admission secret      |
@@ -116,7 +116,7 @@ charges its budget. A message passes in this order:
 | Rate abuse on one socket         | Edit, cursor, read and invalid buckets                         | `machine-peer-quota`, `machine-peer-junk`        |
 | Reconnect storm                  | Socket caps 2 per member, 12 per room; jittered client backoff | `machine-member-socket`, transport admission     |
 | Profile and community abuse      | Source and location ingress limits, report window 10 min       | `machine-profile-ingress`, report admission      |
-| Room creation flood              | Planned ingress limit on create and fork (see residual risks)  | Pending                                          |
+| Room creation flood              | 20 creations and forks a minute per source network             | `machine-room-ingress`                           |
 | Write quota exhaustion           | Live tests in CI once a day, write guard, checkpoint budget    | `machine-checkpoint-budget`, guard tests         |
 | Clickjacking of room pages       | `X-Frame-Options: SAMEORIGIN`, `frame-ancestors 'self'`        | `kinetic-static-headers` test                    |
 | Secret in the client bundle      | Secrets only as Worker secrets; repo secret scan in CI         | Site lint secret scan                            |
@@ -136,6 +136,7 @@ charges its budget. A message passes in this order:
 | Edit receipts                   | 128                                       | `machine-edit-receipts.ts`              |
 | Periodic checkpoints            | Every 4 s for 450 a UTC day, then 30 s    | `machine-checkpoint-budget.ts`          |
 | Profile ingress                 | 120 a minute per source, 600 per location | `wrangler.jsonc` rate limits            |
+| Private room creation and forks | 20 a minute per source network, then 429  | `machine-room-ingress.ts`               |
 | Custom mission submission       | One per 30 s per profile                  | `machine-custom-owner-quota.ts`         |
 | Community report window         | 10 minutes                                | `machine-community-report-admission.ts` |
 
@@ -192,10 +193,9 @@ charges its budget. A message passes in this order:
 
 ## Residual risks
 
-- **Room creation flood** `machine-private/create` and `fork` have no
-  ingress rate limit yet. A scripted client can open rooms; each costs about
-  8 rows. The limit needs `worker/index.ts` and `wrangler.jsonc`, which W01
-  holds; it follows once W01 merges.
+- **Room creation from many networks** the creation limit counts per
+  source network. A client spread over many networks can still open rooms;
+  each costs about 8 rows, and the write budget and quota alarms catch it.
 - **Public room ids** a public machine room id is chosen by the client; any
   24-hex id opens a room. Public rooms are public by design.
 - **Native identity** native and anonymous sockets count individually until
@@ -222,3 +222,15 @@ charges its budget. A message passes in this order:
   hand-written generator would repeat it.
 - **Docs** [kinetic-room-quota](../kinetic-room-quota.md), [08-status](08-status.md),
   [11-task-register](11-task-register.md).
+
+### 2026-12-11 Rate limit on private room creation (W14)
+
+- **Why** private room creation and forks had no ingress limit, and each
+  new room writes about 8 rows of the shared daily quota.
+- **Changes** `worker/machine-room-ingress.ts` limits `machine-private/create`
+  and `fork` to 20 a minute per source network through the new
+  `ROOM_CREATE_LIMIT` rate-limit binding, keyed by an HMAC of the network
+  under the admission secret. Over the limit the Worker answers 429 with
+  `Retry-After: 60`, and the page shows "Too many new rooms from this
+  network. Try again in a minute." in all 9 languages. A local Worker without
+  the secret skips the limit; the deploy check now requires the binding.

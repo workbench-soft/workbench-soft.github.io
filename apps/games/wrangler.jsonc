@@ -31,6 +31,8 @@
   "ratelimits": [
     { "name": "PROFILE_SOURCE_LIMIT", "namespace_id": "816207431", "simple": { "limit": 120, "period": 60 } },
     { "name": "PROFILE_LOCATION_LIMIT", "namespace_id": "816207432", "simple": { "limit": 600, "period": 60 } },
+    // New private rooms and forks per source network; specs/kinetic-studio/13-security-operations.md.
+    { "name": "ROOM_CREATE_LIMIT", "namespace_id": "816207433", "simple": { "limit": 20, "period": 60 } },
   ],
   "durable_objects": {
     "bindings": [

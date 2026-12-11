@@ -17,6 +17,7 @@ import { communityAction, MODERATOR_READY_PATH } from './machine-community-path.
 import { moderatorReadiness } from './machine-community-moderator-ready.ts';
 import { routeCommunity } from './machine-community-router.ts';
 import { admitProfileIngress, type ProfileIngressEnv } from './machine-profile-ingress.ts';
+import { admitRoomCreation } from './machine-room-ingress.ts';
 
 export { RoomObject } from './room-object.ts';
 export { MachineRoom } from './machine-room.ts';
@@ -55,6 +56,8 @@ export default {
     if (url.pathname === '/') return Response.redirect(`${url.origin}${BASE}/`, 302);
 
     if (url.pathname.startsWith('/games/ws/machine-private/')) {
+      const limited = await admitRoomCreation(request, profileEnv);
+      if (limited) return limited;
       const binding = (env as Env & { MACHINES: DurableObjectNamespace }).MACHINES;
       return (await routePrivateRoom(request, binding)) ?? new Response('Not found', { status: 404 });
     }
