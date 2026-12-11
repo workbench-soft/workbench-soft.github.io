@@ -1,3 +1,4 @@
+import { campaignNotebookCopy } from './campaign-notebook-copy.ts';
 export type CampaignHintState = { hints: string[]; loading: boolean; error?: string; status?: string };
 type Actions = {
   fetchFinal: (signal: AbortSignal) => Promise<string>;
@@ -15,7 +16,7 @@ export function campaignHintLadder(concepts: readonly [string, string], actions:
   };
   const record = (stage: number) => {
     void actions.record(stage).catch(() => {
-      if (active) update({ status: 'Hint shown. Could not save hint history on this device.' });
+      if (active) update({ status: campaignNotebookCopy().hintNotSaved });
     });
   };
   return {
@@ -35,7 +36,7 @@ export function campaignHintLadder(concepts: readonly [string, string], actions:
         update({ hints: [...state.hints, hint], loading: false });
         record(3);
       } catch {
-        if (active) update({ loading: false, error: 'Could not load the construction hint. Please try again.' });
+        if (active) update({ loading: false, error: campaignNotebookCopy().hintFailed });
       }
     },
     dispose() {

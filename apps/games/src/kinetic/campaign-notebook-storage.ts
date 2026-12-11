@@ -9,6 +9,7 @@ import {
   notebookKey,
   type CampaignRecord,
 } from './campaign-notebook-record.ts';
+import { campaignNotebookCopy } from './campaign-notebook-copy.ts';
 
 const DATABASE = 'kinetic-campaign-notebook-v1';
 const RECORDS = 'missions';
@@ -41,7 +42,7 @@ export class CampaignNotebook {
   }
 
   async hint(identity: MissionProgressIdentity, stage: number) {
-    if (!Number.isInteger(stage) || stage < 1 || stage > 3) throw Error('Invalid hint stage');
+    if (!Number.isInteger(stage) || stage < 1 || stage > 3) throw Error(campaignNotebookCopy().invalidHintStage);
     const tx = this.db.transaction(RECORDS, 'readwrite');
     const done = completed(tx);
     const store = tx.objectStore(RECORDS);
