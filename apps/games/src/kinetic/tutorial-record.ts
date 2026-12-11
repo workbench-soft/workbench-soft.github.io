@@ -1,3 +1,4 @@
+import { isLang } from '../shared/langs.ts';
 import { WORLD } from '../shared/machine.ts';
 import { isCommandId } from '../shared/machine-edit-envelope.ts';
 import { privateRoom } from './room-address.ts';
@@ -35,7 +36,7 @@ export function decodeTutorial(value: unknown): TutorialRecord | undefined {
     value.schemaVersion !== 1 ||
     typeof value.room !== 'string' ||
     !privateRoom(value.room) ||
-    (value.language !== 'en' && value.language !== 'ru') ||
+    !isLang(value.language) ||
     typeof value.active !== 'boolean' ||
     (value.resetArmed !== undefined && typeof value.resetArmed !== 'boolean') ||
     typeof value.index !== 'number' ||
