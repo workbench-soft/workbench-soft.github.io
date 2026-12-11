@@ -1,4 +1,5 @@
 import type { PlacementModel } from '../../kinetic/placement-ui.ts';
+import { partsPanelCopy } from './parts-panel-copy.ts';
 
 type Props = {
   model: PlacementModel;
@@ -10,22 +11,18 @@ type Props = {
 
 export function PlacementPanel({ model, onAngle, onRotate, onPlace, onCancel }: Props) {
   const statusIsError = !!model.error && model.status === model.error;
+  const t = partsPanelCopy();
   return (
-    <section class="placement-panel" aria-label="Place a part" data-preview-state={model.state}>
+    <section class="placement-panel" aria-label={t.placeAria} data-preview-state={model.state} lang={t.lang}>
       {model.name && (
         <>
-          <h3>Placement preview</h3>
+          <h3>{t.preview}</h3>
           <p id="placement-description">
             <strong>{model.name}</strong> · {model.size} · {model.angle}
           </p>
-          <label htmlFor="placement-angle">Preview angle (degrees)</label>
+          <label htmlFor="placement-angle">{t.angle}</label>
           <div class="placement-angle-row">
-            <button
-              id="placement-rotate-left"
-              type="button"
-              aria-label="Rotate placement preview 15 degrees counterclockwise"
-              onClick={() => onRotate(-1)}
-            >
+            <button id="placement-rotate-left" type="button" aria-label={t.rotateLeft} onClick={() => onRotate(-1)}>
               ↶
             </button>
             <input
@@ -41,16 +38,11 @@ export function PlacementPanel({ model, onAngle, onRotate, onPlace, onCancel }: 
               }
               onInput={(event) => onAngle(event.currentTarget.value)}
             />
-            <button
-              id="placement-rotate-right"
-              type="button"
-              aria-label="Rotate placement preview 15 degrees clockwise"
-              onClick={() => onRotate(1)}
-            >
+            <button id="placement-rotate-right" type="button" aria-label={t.rotateRight} onClick={() => onRotate(1)}>
               ↷
             </button>
           </div>
-          <p id="placement-angle-help">Use a dot or comma for decimals. Angles wrap at 360°.</p>
+          <p id="placement-angle-help">{t.angleHelp}</p>
           {model.error && !statusIsError && <p id="placement-angle-error">{model.error}</p>}
         </>
       )}
@@ -64,16 +56,13 @@ export function PlacementPanel({ model, onAngle, onRotate, onPlace, onCancel }: 
         disabled={!model.canPlace}
         onClick={onPlace}
       >
-        {model.suggested ? 'Place ramp below ball' : 'Place selected type at centre'}
+        {model.suggested ? t.placeRamp : t.placeCentre}
       </button>
       {model.name && (
         <>
-          <p>
-            Click or tap the scene to choose a position. Enter confirms{' '}
-            {model.suggested ? 'the suggested position.' : 'the visible scene centre.'}
-          </p>
+          <p>{model.suggested ? t.confirmSuggested : t.confirmCentre}</p>
           <button id="placement-cancel" type="button" onClick={onCancel}>
-            Cancel placement
+            {t.cancel}
           </button>
         </>
       )}
