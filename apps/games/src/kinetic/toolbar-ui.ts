@@ -1,3 +1,4 @@
+import { selectionEditCopy } from './selection-edit-copy.ts';
 import { h, render } from 'preact';
 import { WorkbenchTools } from '../components/kinetic/WorkbenchTools.tsx';
 import { LinkTool } from '../components/kinetic/LinkTool.tsx';
@@ -19,7 +20,7 @@ const rendered = new WeakMap<EditorState, string>();
 
 function viewAction(s: EditorState, action: ViewAction) {
   if (isOrbitStep(action) && !s.orbit) return;
-  cancelPointers(s, 'Move cancelled before changing the view.');
+  cancelPointers(s, selectionEditCopy().moveBeforeView);
   if (action === 'select' || action === 'pan') setTool(s, action);
   else if (isOrbitStep(action)) stepOrbit(s, action);
   else if (action === 'zoom-in') zoom(s, 1.25);

@@ -1,3 +1,4 @@
+import { workbenchNoticeCopy } from './workbench-notice-copy.ts';
 import { mechanicalRunIssue } from '../shared/machine-run-validation.ts';
 import { h, render } from 'preact';
 import { SimulationTransport } from '../components/kinetic/SimulationTransport.tsx';
@@ -31,7 +32,7 @@ function modelFor(s: EditorState) {
 export function simulationAction(s: EditorState, action: TransportAction) {
   if (!modelFor(s)[action]) return;
   if (action === 'play') {
-    cancelPointers(s, 'Move cancelled before changing simulation mode.');
+    cancelPointers(s, workbenchNoticeCopy().moveBeforeMode);
     setTool(s, 'select');
   }
   s.send({ t: action });

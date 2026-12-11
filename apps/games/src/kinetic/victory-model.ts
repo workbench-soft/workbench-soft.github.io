@@ -1,3 +1,4 @@
+import { resultCopy } from './result-copy.ts';
 import { getLevel } from '../shared/machine-levels.ts';
 import { curatedMission } from '../shared/machine-curated-campaign.ts';
 import { nextMission } from './campaign-navigation.ts';
@@ -11,7 +12,7 @@ export function victoryModel(s: VictoryState) {
   const next = nextMission(s.level);
   return {
     level: s.level,
-    title: getLevel(s.level)?.title ?? 'Mission complete',
+    title: getLevel(s.level)?.title ?? resultCopy().complete,
     par: curatedMission(s.level)?.par,
     next,
     hasNext: next !== s.level,

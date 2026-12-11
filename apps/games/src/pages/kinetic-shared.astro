@@ -19,10 +19,14 @@ import '../styles/kinetic/custom-shared.css';
   <body class="kinetic-shared-page">
     <header><a class="brand" href="/games/kinetic/">KINETIC STUDIO</a></header>
     <main class="campaign-dialog shared-mission-card">
-      <h1>Shared mission</h1>
+      <h1 data-kt="sharedTitle">Shared mission</h1>
       <SharedMissionPage client:only="preact" />
       <noscript>Enable JavaScript to open the shared mission.</noscript>
     </main>
-    <footer><a href="/games/kinetic/">Open full workshop</a></footer>
+    <footer><a href="/games/kinetic/" data-kt="openFull">Open full workshop</a></footer>
+    <script>
+      import { translatePage } from '../kinetic/page-chrome-copy.ts';
+      translatePage();
+    </script>
   </body>
 </html>
