@@ -74,7 +74,7 @@
 }
 
 .guest-profile-panel summary,
-.custom-publication-disclosure > summary,
+.custom-publication-disclosure summary,
 .shared-mission-card summary {
   min-height: 44px;
   padding-block: 12px;
@@ -83,7 +83,7 @@
   overflow-wrap: anywhere;
 }
 .guest-profile-panel summary:focus-visible,
-.custom-publication-disclosure > summary:focus-visible,
+.custom-publication-disclosure summary:focus-visible,
 .shared-mission-card summary:focus-visible {
   outline: 2px solid #a9f3ba;
   outline-offset: -2px;
