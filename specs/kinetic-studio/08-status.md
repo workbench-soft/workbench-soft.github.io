@@ -2450,3 +2450,15 @@ Remaining W12 work:
 - **Open** live 2/4/12-player acceptance on production rooms, production
   CPU and bandwidth profiling, physical devices and screen readers. Live room
   suites stay off local runs because of the Durable Object write quota.
+
+## 2026-12-11 — W14 / PRG-S10 security, abuse limits and write budget
+
+**Status: PARTIAL.** Merged to main:
+
+- [#1530](https://github.com/workbench-soft/workbench-soft.github.io/pull/1530): threat model, entry-point inventory, limits, retention and runbook in [13-security-operations](13-security-operations.md); quota spec entry.
+- [#1571](https://github.com/workbench-soft/workbench-soft.github.io/pull/1571): invalid-message budget per socket (32 burst, 4/s, close 1008); per-room checkpoint write budget (450 fast checkpoints a UTC day, then one per 30 s, about 3,100 rows a day for a room running all day instead of 21,600); burn-rate issue in `do-quota-alert.yml` when today's writes project past 100,000.
+- [#1602](https://github.com/workbench-soft/workbench-soft.github.io/pull/1602): `fast-check` fuzz tests for the peer message, edit envelope, run control, transport, inspection, saved-run, blueprint and room-record parsers and the private, fork and custom-mission body readers; nightly 10,000-case fuzz workflow; route security matrix over the real Worker entry (18 denied rows reach no Durable Object); `X-Frame-Options` and `frame-ancestors` on every static page.
+
+Local evidence: the new tests pass (budget 8, fuzz and route 31, script 6); a 4,000-case protocol fuzz passed. Main checks and the Games deploy for these merges were not inspected in this session.
+
+Open: an ingress rate limit on `machine-private/create` and `fork` (needs new `ratelimits` bindings and deploy verification), a script Content Security Policy, production load, eviction and WAN gates, and live verification of the write budget against daily analytics. #392 and #408 stay open.
