@@ -1,5 +1,6 @@
 import { useRef, useState } from 'preact/hooks';
 import { CampaignTabs, type CampaignTab } from './CampaignTabs.tsx';
+import { campaignDialogCopy } from './campaign-dialog-copy.ts';
 import { CuratedCampaign } from './CuratedCampaign.tsx';
 import { GeneratedCampaign } from './GeneratedCampaign.tsx';
 import { GuestProfilePanel } from './GuestProfilePanel.tsx';
@@ -8,6 +9,7 @@ import { CustomCampaign } from './CustomCampaign.tsx';
 import type { CampaignBrowserProps } from './campaign-browser-props.ts';
 
 export function CampaignBrowser(props: CampaignBrowserProps) {
+  const t = campaignDialogCopy();
   const dialog = useRef<HTMLDialogElement>(null);
   const [opened, setOpened] = useState(false);
   const [profile, setProfile] = useState<GuestProfile>();
@@ -23,8 +25,8 @@ export function CampaignBrowser(props: CampaignBrowserProps) {
         type="button"
         id="campaign-open"
         aria-haspopup="dialog"
-        aria-label="Campaign map"
-        title="Campaign map"
+        aria-label={t.mapName}
+        title={t.mapName}
         onClick={() => {
           setProfile(undefined);
           setOpened(true);
@@ -33,17 +35,17 @@ export function CampaignBrowser(props: CampaignBrowserProps) {
         }}
       >
         <span class="expanded-header-label" aria-hidden="true">
-          Campaign
+          {t.campaign}
         </span>
         <span class="compact-header-label" aria-hidden="true">
-          Map
+          {t.map}
         </span>
       </button>
       <dialog onClose={() => setOpened(false)} ref={dialog} class="campaign-dialog" aria-labelledby="campaign-title">
         <div class="campaign-dialog-head">
-          <h2 id="campaign-title">Choose your next invention</h2>
+          <h2 id="campaign-title">{t.heading}</h2>
           <button type="button" onClick={close}>
-            Close campaign
+            {t.close}
           </button>
         </div>
         <CampaignTabs selected={tab} onSelect={setTab} />
