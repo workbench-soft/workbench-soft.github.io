@@ -1,5 +1,6 @@
 import { defineCopy } from './i18n/define.ts';
 import { replayText } from './i18n/text/replay/index.ts';
+import { knownServerText } from './server-text-copy.ts';
 
 const en = {
   title: 'Run replays',
@@ -27,7 +28,10 @@ export function replayLauncherCopy(locale?: string) {
     ...copy,
     reason: (reason: string) => {
       const key = reasons.find((candidate) => en[candidate] === reason);
-      return key ? { text: copy[key], lang: copy.lang } : { text: reason, lang: 'en' as const };
+      if (key) return { text: copy[key], lang: copy.lang };
+      // Replay errors from the Worker arrive as its English text.
+      const server = knownServerText(reason, undefined, copy.lang);
+      return server ? { text: server, lang: copy.lang } : { text: reason, lang: 'en' as const };
     },
   };
 }

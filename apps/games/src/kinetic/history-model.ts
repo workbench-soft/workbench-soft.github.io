@@ -7,6 +7,7 @@ import { savedGroupsCopy } from './saved-groups-copy.ts';
 import { runBlocked } from './run-control-state.ts';
 import { historyCopy } from './history-copy.ts';
 import { countText } from './i18n/count-text.ts';
+import { knownServerText } from './server-text-copy.ts';
 
 export type HistoryAction = 'undo' | 'redo';
 type State = Pick<EditorState, 'connected' | 'member' | 'phase' | 'revision' | 'localSend'>;
@@ -37,7 +38,7 @@ function actionModel(action: HistoryAction, blocked: string, head?: HistoryHead)
   const t = historyCopy();
   const undo = action === 'undo';
   const name = undo ? t.undo : t.redo;
-  const label = head ? name + ': ' + head.label : name;
+  const label = head ? name + ': ' + (knownServerText(head.label) ?? head.label) : name;
   const reason =
     blocked ||
     (!head

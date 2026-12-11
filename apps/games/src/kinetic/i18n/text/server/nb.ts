@@ -43,8 +43,4 @@ export default {
   historyArrange: 'Ordne utvalget',
   historyGroup: 'Grupper utvalget',
   historyUngroup: 'Løs opp gruppe',
-  reportUnsafeText: 'Farlig eller krenkende tekst',
-  reportPersonal: 'Personopplysninger',
-  reportInappropriate: 'Upassende innhold',
-  reportOther: 'Annet sikkerhetsproblem',
 } satisfies typeof en;

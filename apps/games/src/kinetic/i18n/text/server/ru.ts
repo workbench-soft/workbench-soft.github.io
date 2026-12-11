@@ -41,8 +41,4 @@ export default {
   historyArrange: 'Выравнивание выделения',
   historyGroup: 'Группировка выделения',
   historyUngroup: 'Разгруппировка деталей',
-  reportUnsafeText: 'Опасный или оскорбительный текст',
-  reportPersonal: 'Личные данные',
-  reportInappropriate: 'Неприемлемое содержимое',
-  reportOther: 'Другая угроза безопасности',
 } satisfies typeof en;

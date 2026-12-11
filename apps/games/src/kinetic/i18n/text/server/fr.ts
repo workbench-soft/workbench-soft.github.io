@@ -42,8 +42,4 @@ export default {
   historyArrange: 'Aligner la sélection',
   historyGroup: 'Grouper la sélection',
   historyUngroup: 'Dégrouper les pièces',
-  reportUnsafeText: 'Texte dangereux ou injurieux',
-  reportPersonal: 'Informations personnelles',
-  reportInappropriate: 'Contenu inapproprié',
-  reportOther: 'Autre problème de sécurité',
 } satisfies typeof en;

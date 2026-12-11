@@ -1,6 +1,7 @@
 import type { InspectionCommand } from '../src/shared/machine-inspection-protocol.ts';
 import type { Peer } from './machine-peer-access.ts';
 import { consumeEdit } from './machine-rate-limit.ts';
+import { SERVER_TEXT } from './machine-run-notices.ts';
 
 export function consumeInspection(ws: WebSocket, peer: Peer, command: InspectionCommand, now: number) {
   if (command.t === 'inspect-subscribe' && command.partId === null) return true;
@@ -16,7 +17,8 @@ export function consumeInspection(ws: WebSocket, peer: Peer, command: Inspection
         t: 'inspection-error',
         v: 1,
         requestId: command.requestId,
-        message: 'Please wait a moment before requesting another inspection or replay.',
+        code: 'inspectionWait',
+        message: SERVER_TEXT.inspectionWait,
       }),
     );
   return allowed;

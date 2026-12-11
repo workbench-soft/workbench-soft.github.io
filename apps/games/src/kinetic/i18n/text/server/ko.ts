@@ -40,8 +40,4 @@ export default {
   historyArrange: '선택 항목 정렬',
   historyGroup: '선택 항목 그룹화',
   historyUngroup: '부품 그룹 해제',
-  reportUnsafeText: '위험하거나 모욕적인 텍스트',
-  reportPersonal: '개인 정보',
-  reportInappropriate: '부적절한 콘텐츠',
-  reportOther: '기타 안전 문제',
 } satisfies typeof en;
