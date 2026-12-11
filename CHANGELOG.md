@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The Sky Altar card opens the live sky in the browser at /skyaltar/sky/, with "Open the sky" in each of the 9 languages.
 - The Sky Altar card on the astrology pages shows a readable Google Play button, styled like the site's other main buttons.
 - The website's not-found page explains the error in its main heading and names the logo's home destination for assistive technology.
 
