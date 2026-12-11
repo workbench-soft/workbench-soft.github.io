@@ -201,7 +201,7 @@
   "src/kinetic/tutorial-model.ts": 1,
   "src/kinetic/tutorial-ui.ts": 1,
   "src/kinetic/use-guest-profile.ts": 2,
-  "src/kinetic/use-shared-mission.ts": 4,
+  "src/kinetic/use-shared-mission.ts": 3,
   "src/kinetic/victory-model.ts": 1,
   "src/kinetic/viewport.ts": 1,
   "src/pages/kinetic.astro": 4,
