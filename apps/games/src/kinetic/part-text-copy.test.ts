@@ -10,15 +10,11 @@ import { partText } from './part-text-copy.ts';
  */
 const PENDING = new Set(
   `
-  oneWayShelf metalPlate coatedTrack softStop steelBrake longBrake springBumper dampedBumper compactSeesaw
-  shallowSeesaw compactSwingDoor wideSwingDoor reverseSwingDoor narrowSwingDoor lightCounterLever
-  heavyCounterLever reverseCounterLever shortPendulum longPendulum heavyPendulum miniDomino narrowDomino
-  broadDomino lowDomino gripDomino leadDomino impactPanel rockerSwitch cyclingPusher cyclingLift camDrive
-  camFollower compactConveyor ratioLift tripleLift shortSlackAnchor longSlackAnchor launchSpring
-  retractSpring marbleBasket paddedBasket wideBasket marbleSizer squareSizer lightScale heavyScale finishBell
-  finishGong finishSensor finishCounter finishFlag squeakPad toyRoadster toyHauler toyReverseCart
-  sprintWindup touringWindup cargoWindup baitMouse scoutMouse toyCheese springJumper cargoJumper
-  slackLiftingBlock slackRatioLift springCatapult longCatapult chainBead heavyChainLink
+  shortSlackAnchor longSlackAnchor launchSpring retractSpring marbleBasket paddedBasket wideBasket
+  marbleSizer squareSizer lightScale heavyScale finishBell finishGong finishSensor finishCounter finishFlag
+  squeakPad toyRoadster toyHauler toyReverseCart sprintWindup touringWindup cargoWindup baitMouse scoutMouse
+  toyCheese springJumper cargoJumper slackLiftingBlock slackRatioLift springCatapult longCatapult chainBead
+  heavyChainLink
 `.split(/\s+/),
 );
 PENDING.delete('');
