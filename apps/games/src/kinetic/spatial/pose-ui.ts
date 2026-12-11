@@ -32,11 +32,9 @@ export function updateSpatialPose(s: EditorState) {
       pose,
       summary,
       enabled,
-      onApply: (next) => {
-        // A refusal explains itself in the editor notice.
-        if (part) commitPose(s, part, { ...part, x: next.x, y: next.y, z: next.z, q: partQuat(next.q), a: 0 });
-        return '';
-      },
+      // A refusal explains itself in the editor notice.
+      onApply: (next) =>
+        !!part && commitPose(s, part, { ...part, x: next.x, y: next.y, z: next.z, q: partQuat(next.q), a: 0 }),
     }),
     el('precise-panel'),
   );

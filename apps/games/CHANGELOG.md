@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Kinetic spatial pose fields go back to the room's pose when the editor refuses an edit, so a field shows where the part really stands.
 - Kinetic fans blow harder in dense air and softer in thin air, and a pressed bellows shows its puff of air in 2D and 3D.
 - Kinetic light works in spatial 3D designs: sun windows, flashlights, mirrors, prisms and magnifiers trace their beams through the 3D world, a magnifier lights a fuse in depth, and the 3D editor draws the beams.
 - Kinetic adds chapter 13, Workshop Classics: 15 missions with long chains of fire, light, steam, animals and toys (W18). Each mission has a reference build, three hints and texts in 9 languages.
