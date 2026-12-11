@@ -6,6 +6,7 @@ import { ReconnectTimer } from './reconnect-timer.ts';
 import { noteRoomFailure } from './room-offline-fallback.ts';
 import { onAppForeground } from './app-lifecycle.ts';
 import { recordClientEvent } from './client-telemetry.ts';
+import { connectionCopy } from './connection-copy.ts';
 
 const timers = new WeakMap<EditorState, ReconnectTimer>();
 
@@ -19,7 +20,7 @@ export function denyMembership(s: EditorState, message: string) {
   s.connected = false;
   s.sound.sync(false, false);
   disconnectOutbox(s);
-  updateFeedback('status', 'Membership unavailable');
+  updateFeedback('status', connectionCopy().membership);
   updateFeedback('notice', message);
   inspector(s);
 }
@@ -28,14 +29,14 @@ export function reconnect(s: EditorState, connect: () => Promise<void>) {
   if (s.membershipDenied) return;
   if (navigator.onLine === false) {
     cancelReconnect(s);
-    updateFeedback('status', 'Offline — waiting for network');
+    updateFeedback('status', connectionCopy().offline);
     return;
   }
   let timer = timers.get(s);
   if (!timer) timers.set(s, (timer = new ReconnectTimer()));
   if (timer.schedule(s.retry, () => void connect())) {
     s.retry++;
-    updateFeedback('status', 'Reconnecting…');
+    updateFeedback('status', connectionCopy().reconnecting);
   }
 }
 
