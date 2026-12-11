@@ -43,9 +43,7 @@ describe('W12 player-only challenge package', () => {
   });
 
   it('rejects forged metadata and respects cancellation', async () => {
-    await expect(preparePlayerChallenge({ ...fixture(), verified: true })).rejects.toThrow(
-      'Invalid or unsupported private delivery mission.',
-    );
+    await expect(preparePlayerChallenge({ ...fixture(), verified: true })).rejects.toThrow('custom-error:file');
     const controller = new AbortController();
     controller.abort();
     await expect(preparePlayerChallenge(fixture(), controller.signal)).rejects.toThrow('This operation was aborted');

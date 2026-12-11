@@ -4,6 +4,7 @@ import type { CommunitySummary } from '../../shared/machine-community-summary.ts
 import type { ReportReason } from '../../shared/machine-community-rules.ts';
 import type { PlayerChallenge } from '../../shared/machine-custom-player.ts';
 import { communityBrowserCopy } from '../../kinetic/community-browser-copy.ts';
+import { customErrorText } from '../../kinetic/custom-error-copy.ts';
 
 export function useCommunityMissions(api: CommunityClient, profileId?: string) {
   const [state, setState] = useState<'loading' | 'ready' | 'disabled' | 'error'>('loading');
@@ -22,7 +23,7 @@ export function useCommunityMissions(api: CommunityClient, profileId?: string) {
       await work(controller.signal);
     } catch (cause) {
       if (!controller.signal.aborted) {
-        setMessage(cause instanceof Error ? cause.message : 'Community request failed.');
+        setMessage(customErrorText(cause));
         error();
       }
     } finally {

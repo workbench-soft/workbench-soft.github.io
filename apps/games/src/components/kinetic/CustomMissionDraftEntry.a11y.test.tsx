@@ -50,7 +50,9 @@ describe('Reopen private mission draft', () => {
     render(<CustomMissionDraftEntry snapshot={snapshot} />, document.body);
     select('{');
     await vi.waitFor(() =>
-      expect(document.querySelector('output')?.textContent).toContain('Invalid private mission JSON'),
+      expect(document.querySelector('output')?.textContent).toContain(
+        'This file is not a mission file Kinetic can open.',
+      ),
     );
     expect(document.querySelector<HTMLInputElement>('input[type="file"]')?.disabled).toBe(false);
     await expect(document.body).toBeAccessible();

@@ -4,23 +4,23 @@ import { decodePlayerAttempt, type PlayerAttempt } from '../shared/machine-custo
 import { playerChallengeFromDraft } from '../shared/machine-custom-player.ts';
 import { matchesMissionValue } from '../shared/machine-custom-canonical.ts';
 import { readPrivateMission } from './custom-mission-draft-file.ts';
+import { customError } from '../shared/machine-custom-error.ts';
 
 export type CustomSubmission = { schemaVersion: 1; draft: PrivateMissionDraft; attempt: PlayerAttempt };
 
 export async function readCustomPublicationFiles(draftFile: File, attemptFile: File): Promise<CustomSubmission> {
-  if (attemptFile.size > PRIVATE_MISSION_BYTES) throw Error('Player attempt file is too large.');
+  if (attemptFile.size > PRIVATE_MISSION_BYTES) throw customError('tooLarge');
   const { design, options } = await readPrivateMission(draftFile);
   const draft = createCustomDraft(design, options);
   let raw: unknown;
   try {
     const text = await attemptFile.text();
-    if (new TextEncoder().encode(text).length > PRIVATE_MISSION_BYTES) throw Error('File too large');
+    if (new TextEncoder().encode(text).length > PRIVATE_MISSION_BYTES) throw customError('tooLarge');
     raw = JSON.parse(text);
   } catch {
-    throw Error('Invalid player attempt file.');
+    throw customError('file');
   }
   const attempt = decodePlayerAttempt(raw);
-  if (!matchesMissionValue(attempt.challenge, playerChallengeFromDraft(draft)))
-    throw Error('The attempt belongs to a different mission revision. Export a matching draft and attempt.');
+  if (!matchesMissionValue(attempt.challenge, playerChallengeFromDraft(draft))) throw customError('attemptMismatch');
   return { schemaVersion: 1, draft, attempt };
 }

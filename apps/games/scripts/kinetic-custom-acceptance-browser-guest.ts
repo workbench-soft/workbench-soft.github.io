@@ -43,7 +43,9 @@ export async function openSharedInBrowser(page: Page, link: string, expected = 2
   assert.equal(await read.headerValue('set-cookie'), null);
   assert.equal(await page.evaluate(() => location.hash), '', 'Capability removed from the address bar');
   if (expected === 404) {
-    await page.getByText('Mission or sharing is unavailable. The link may have expired.', { exact: true }).waitFor();
+    await page
+      .getByText('The mission or its sharing is unavailable. The link may have expired.', { exact: true })
+      .waitFor();
     return;
   }
   await page.getByRole('heading', { name: 'Browser Catch', exact: true }).waitFor();

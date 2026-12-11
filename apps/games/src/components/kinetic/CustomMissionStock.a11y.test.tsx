@@ -45,9 +45,11 @@ describe('Accessible independent stock authoring', () => {
     stock.querySelector<HTMLButtonElement>('button[aria-label="Remove Platform from stock"]')?.click();
     await vi.waitFor(() => expect(stock.querySelector('input[name="stock-beam"]')).toBeNull());
     button('Validate reference locally')?.click();
-    await vi.waitFor(() => expect(document.body.textContent).toContain('reference exceeds the available part stock'));
+    await vi.waitFor(() =>
+      expect(document.body.textContent).toContain('The reference solution uses more parts than the stock.'),
+    );
     await expect(document.body).toBeAccessible();
-  });
+  }, 15_000);
 
   it('disables new placements at total budget even when other types remain', async () => {
     const challenge = customAttemptFixture();

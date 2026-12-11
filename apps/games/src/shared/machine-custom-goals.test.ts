@@ -79,10 +79,10 @@ describe('W12 additional custom objectives', () => {
     const forge = (goals: unknown[]) => () =>
       decodePlayerChallenge({ ...challenge, level: { ...challenge.level, goals } });
     const [primary, topple] = challenge.level.goals;
-    expect(forge([topple, primary])).toThrow('Invalid or unsupported player challenge.');
-    expect(forge([primary, { ...topple, x: topple.x + 1 }])).toThrow('Invalid or unsupported player challenge.');
-    expect(forge([primary, { ...topple, kind: 'spin', spin: 1 }])).toThrow('Invalid or unsupported player challenge.');
-    expect(forge([primary, primary])).toThrow('Invalid or unsupported player challenge.');
-    expect(forge([primary, topple, topple, topple, topple])).toThrow('Invalid or unsupported player challenge.');
+    expect(forge([topple, primary])).toThrow('custom-error:file');
+    expect(forge([primary, { ...topple, x: topple.x + 1 }])).toThrow('custom-error:file');
+    expect(forge([primary, { ...topple, kind: 'spin', spin: 1 }])).toThrow('custom-error:file');
+    expect(forge([primary, primary])).toThrow('custom-error:file');
+    expect(forge([primary, topple, topple, topple, topple])).toThrow('custom-error:file');
   });
 });

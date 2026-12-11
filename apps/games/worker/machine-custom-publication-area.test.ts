@@ -24,7 +24,7 @@ describe('Authoritative custom construction area', () => {
         ...submission,
         attempt: { ...attempt, placed: [{ ...attempt.placed[0], x: 479 }] },
       }),
-    ).rejects.toThrow('construction area');
+    ).rejects.toThrow('custom-error:buildPlace');
     await expect(verifyCustomPublication({ ...submission, attempt: original.attempt })).rejects.toThrow(
       'Player attempt belongs to another mission revision',
     );

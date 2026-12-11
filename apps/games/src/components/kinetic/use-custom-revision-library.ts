@@ -4,6 +4,7 @@ import { downloadPlayerMission } from '../../kinetic/custom-mission-draft-file.t
 import type { CustomRevisionSummary } from '../../shared/machine-custom-revision-summary.ts';
 import { customRevisionLibraryCopy } from '../../kinetic/custom-revision-library-copy.ts';
 import { countText } from '../../kinetic/i18n/count-text.ts';
+import { customErrorText } from '../../kinetic/custom-error-copy.ts';
 
 export function useCustomRevisionLibrary(profileId: string, client?: CustomRevisionClient) {
   const api = useRef(client ?? customRevisionClient()).current;
@@ -28,8 +29,7 @@ export function useCustomRevisionLibrary(profileId: string, client?: CustomRevis
     try {
       await work(controller.signal);
     } catch (error) {
-      if (!controller.signal.aborted)
-        setMessage(error instanceof Error ? error.message : 'Private mission library unavailable.');
+      if (!controller.signal.aborted) setMessage(customErrorText(error));
     } finally {
       if (pending.current === controller) {
         pending.current = undefined;

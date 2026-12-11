@@ -3,6 +3,7 @@ import type { CommunityModerationClient, ModerationDecision } from '../../kineti
 import type { ReviewItem } from '../../kinetic/community-moderation-schema.ts';
 import type { PlayerChallenge } from '../../shared/machine-custom-player.ts';
 import { communityModerationCopy } from '../../kinetic/community-moderation-copy.ts';
+import { customErrorText } from '../../kinetic/custom-error-copy.ts';
 
 export function useCommunityModeration(profileId: string, api: CommunityModerationClient) {
   const t = communityModerationCopy();
@@ -24,7 +25,7 @@ export function useCommunityModeration(profileId: string, api: CommunityModerati
       if (!controller.signal.aborted) {
         setSelection(undefined);
         setStatus('error');
-        setMessage(error instanceof Error ? error.message : 'Community review request failed.');
+        setMessage(customErrorText(error));
       }
     } finally {
       if (pending.current === controller) {

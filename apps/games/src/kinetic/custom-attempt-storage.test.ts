@@ -33,15 +33,15 @@ describe('Custom attempt checkpoints', () => {
 
   it('rejects invalid records instead of granting victory or restoring altered parts', () => {
     const saved = newCustomAttempt(customAttemptFixture(), [beam]);
-    expect(() => decodeCustomAttempt({ ...saved, won: true })).toThrow('Invalid saved custom attempt fields.');
+    expect(() => decodeCustomAttempt({ ...saved, won: true })).toThrow('custom-error:savedAttempt');
     expect(() => decodeCustomAttempt({ ...saved, placed: [{ ...beam, id: 'challenge-0' }] })).toThrow(
-      'Invalid or duplicate player part.',
+      'custom-error:part',
     );
     expect(() => decodeCustomAttempt({ ...saved, challenge: { ...saved.challenge, engine: 'old' } })).toThrow(
-      'Invalid or unsupported player challenge.',
+      'custom-error:file',
     );
     expect(() => decodeCustomAttempt({ ...saved, placed: [beam, { ...beam, id: 'player-1' }] })).toThrow(
-      'The part budget is exhausted.',
+      'custom-error:budgetSpent',
     );
   });
 
@@ -56,7 +56,7 @@ describe('Custom attempt checkpoints', () => {
       expect(outcomes.filter((item) => item.status === 'fulfilled')).toHaveLength(1);
       expect(outcomes.filter((item) => item.status === 'rejected')).toHaveLength(1);
       expect((await a.list()).attempts).toHaveLength(CUSTOM_ATTEMPT_LIMIT);
-      await expect(a.save(challenge, [])).rejects.toThrow('Saved attempt limit reached.');
+      await expect(a.save(challenge, [])).rejects.toThrow('custom-error:saveLimit');
     } finally {
       a.close();
       b.close();

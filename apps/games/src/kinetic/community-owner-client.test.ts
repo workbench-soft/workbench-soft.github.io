@@ -30,9 +30,9 @@ describe('Community owner client', () => {
       body: JSON.stringify({ expectedProfileId: profileId }),
     });
     request.mockResolvedValueOnce(Response.json({ listings: [{ ...item, reference: [] }] }));
-    await expect(api.list(profileId, signal)).rejects.toThrow('Invalid community publication status');
+    await expect(api.list(profileId, signal)).rejects.toThrow('custom-error:response');
     request.mockResolvedValueOnce(Response.json({ listings: [item, item] }));
-    await expect(api.list(profileId, signal)).rejects.toThrow('Invalid community publication status');
+    await expect(api.list(profileId, signal)).rejects.toThrow('custom-error:response');
   });
 
   it('submits only the selected immutable revision and validates withdrawal receipts', async () => {
@@ -44,13 +44,13 @@ describe('Community owner client', () => {
       body: JSON.stringify({ expectedProfileId: profileId, revisionId }),
     });
     request.mockResolvedValueOnce(Response.json({ listingId, state: 'public', solution: [] }));
-    await expect(api.submit(profileId, revisionId, signal)).rejects.toThrow('Invalid community submission receipt');
+    await expect(api.submit(profileId, revisionId, signal)).rejects.toThrow('custom-error:response');
     request.mockResolvedValueOnce(Response.json({ withdrawn: true }));
     await api.withdraw(profileId, listingId, signal);
     expect(request.mock.calls[2][1]).toMatchObject({
       body: JSON.stringify({ expectedProfileId: profileId, listingId }),
     });
     request.mockResolvedValueOnce(new Response(null, { status: 409 }));
-    await expect(api.withdraw(profileId, listingId, signal)).rejects.toThrow('Profile session changed');
+    await expect(api.withdraw(profileId, listingId, signal)).rejects.toThrow('custom-error:session');
   });
 });

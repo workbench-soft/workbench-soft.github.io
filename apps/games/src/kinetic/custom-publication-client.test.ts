@@ -30,9 +30,9 @@ describe('Custom mission publication client', () => {
       body: JSON.stringify({ expectedProfileId: profileId, submission }),
     });
     request.mockResolvedValueOnce(Response.json({ kind: 'stored', revision: { ...revision, solution: [] } }));
-    await expect(client.submit(profileId, submission, signal)).rejects.toThrow('does not match');
+    await expect(client.submit(profileId, submission, signal)).rejects.toThrow('custom-error:response');
     request.mockResolvedValueOnce(new Response(null, { status: 429 }));
-    await expect(client.submit(profileId, submission, signal)).rejects.toThrow('Verification limit reached');
+    await expect(client.submit(profileId, submission, signal)).rejects.toThrow('custom-error:verifyLimit');
   });
 
   it('requires actual matching draft and attempt files before submission', async () => {
@@ -45,9 +45,9 @@ describe('Custom mission publication client', () => {
     });
     await expect(
       readCustomPublicationFiles(file, publicationFile(customPublicationFixture('Other').attempt, 'attempt.json')),
-    ).rejects.toThrow('different mission revision');
+    ).rejects.toThrow('custom-error:attemptMismatch');
     await expect(
       readCustomPublicationFiles(file, publicationFile(attempt.challenge, 'challenge.json')),
-    ).rejects.toThrow('Invalid or unsupported player attempt.');
+    ).rejects.toThrow('custom-error:file');
   });
 });

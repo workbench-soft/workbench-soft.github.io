@@ -34,15 +34,9 @@ describe('W12 portable player attempt recovery', () => {
   it('rejects fabricated results, altered locked parts, foreign inventory and duplicate IDs', () => {
     const beam = part('player-0', 'beam', 480, 300);
     const attempt = createPlayerAttempt(challenge, [beam]);
-    expect(() => parsePlayerSession(JSON.stringify({ ...attempt, won: true }))).toThrow(
-      'Invalid or unsupported player attempt.',
-    );
-    expect(() => createPlayerAttempt(challenge, [part('challenge-0', 'beam', 0, 0)])).toThrow(
-      'Invalid or duplicate player part.',
-    );
-    expect(() => createPlayerAttempt(challenge, [beam, beam])).toThrow('Invalid or duplicate player part.');
-    expect(() => createPlayerAttempt(challenge, [part('player-1', 'ball', 0, 0)])).toThrow(
-      'That part is not available in the inventory.',
-    );
+    expect(() => parsePlayerSession(JSON.stringify({ ...attempt, won: true }))).toThrow('custom-error:file');
+    expect(() => createPlayerAttempt(challenge, [part('challenge-0', 'beam', 0, 0)])).toThrow('custom-error:part');
+    expect(() => createPlayerAttempt(challenge, [beam, beam])).toThrow('custom-error:part');
+    expect(() => createPlayerAttempt(challenge, [part('player-1', 'ball', 0, 0)])).toThrow('custom-error:partStock');
   });
 });

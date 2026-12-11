@@ -9,6 +9,7 @@ import { CUSTOM_DRAFT_TICK_LIMIT } from './machine-custom-time.ts';
 import { extraGoalsFromLevel } from './machine-custom-goals.ts';
 import type { ReferenceWire } from './machine-puzzle-builder.ts';
 import { connectionOverride, connectionUse, levelConnections } from './machine-custom-connections.ts';
+import { customError } from './machine-custom-error.ts';
 
 // The source ID comes from the digest-checked editor link response.
 // The new reference comes exclusively from the recipient's construction.
@@ -18,9 +19,9 @@ export function remixCustomMission(
   placed: readonly Part[],
   wires: readonly ReferenceWire[] = [],
 ): PrivateMissionEditor {
-  if (!isCustomRevisionId(sourceRevisionId)) throw Error('Invalid source revision attribution.');
+  if (!isCustomRevisionId(sourceRevisionId)) throw customError('source');
   const challenge = decodePlayerChallenge(input);
-  if (!placed.length) throw Error('Build at least one part of your own before creating a remix.');
+  if (!placed.length) throw customError('remixOwn');
   const design = playerDesign(challenge, placed, wires);
   const { level } = challenge;
   const goal = level.goals[0];

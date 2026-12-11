@@ -49,7 +49,7 @@ describe('Bounded custom mission alternatives', () => {
     expect(await searchCustomAlternative(createPlayerAttempt(trivial, attempt.placed))).toEqual({
       kind: 'search-trivial',
     });
-    await expect(searchCustomAlternative({ ...attempt, verified: true })).rejects.toThrow('Invalid');
+    await expect(searchCustomAlternative({ ...attempt, verified: true })).rejects.toThrow('custom-error:file');
     const controller = new AbortController();
     controller.abort(Error('Cancelled'));
     await expect(searchCustomAlternative(attempt, controller.signal)).rejects.toThrow('Cancelled');

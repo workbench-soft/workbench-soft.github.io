@@ -23,7 +23,7 @@ describe('Authoritative independent stock and budget', () => {
     const ramp = part('player-1', 'ramp', 600, 300);
     await expect(
       verifyCustomPublication({ ...submission, attempt: { ...attempt, placed: [...attempt.placed, ramp] } }),
-    ).rejects.toThrow('part budget is exhausted');
+    ).rejects.toThrow('custom-error:budgetSpent');
     await expect(verifyCustomPublication({ ...submission, attempt: original.attempt })).rejects.toThrow(
       'Player attempt belongs to another mission revision',
     );

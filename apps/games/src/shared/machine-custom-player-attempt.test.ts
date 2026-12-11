@@ -28,33 +28,25 @@ describe('Local custom mission player', () => {
   it('rejects untrusted payloads, private reference data and inconsistent stock', () => {
     const input = fixture();
     expect(parse(input)).toEqual(input);
-    expect(() => parse({ ...input, solution: [] })).toThrow('Invalid or unsupported player challenge.');
-    expect(() => parse({ ...input, engine: 'old' })).toThrow('Invalid or unsupported player challenge.');
-    expect(() => parse({ ...input, level: { ...input.level, budget: 2 } })).toThrow(
-      'Invalid or unsupported player challenge.',
-    );
-    expect(() => parse({ ...input, level: { ...input.level, inventory: { ball: 0 } } })).toThrow(
-      'Invalid or unsupported player challenge.',
-    );
+    expect(() => parse({ ...input, solution: [] })).toThrow('custom-error:file');
+    expect(() => parse({ ...input, engine: 'old' })).toThrow('custom-error:file');
+    expect(() => parse({ ...input, level: { ...input.level, budget: 2 } })).toThrow('custom-error:file');
+    expect(() => parse({ ...input, level: { ...input.level, inventory: { ball: 0 } } })).toThrow('custom-error:file');
     expect(() => parse({ ...input, level: { ...input.level, goals: [{ ...input.level.goals[0], x: 9000 }] } })).toThrow(
-      'Invalid or unsupported player challenge.',
+      'custom-error:file',
     );
-    expect(() => parsePlayerChallenge('{')).toThrow('Invalid player challenge JSON.');
-    expect(() => parsePlayerChallenge(' '.repeat(256 * 1024 + 1))).toThrow('Player challenge file is too large.');
+    expect(() => parsePlayerChallenge('{')).toThrow('custom-error:file');
+    expect(() => parsePlayerChallenge(' '.repeat(256 * 1024 + 1))).toThrow('custom-error:tooLarge');
   });
 
   it('preserves locked parts and rejects budget, type and ID violations', () => {
     const input = fixture();
     const beam = part('player-0', 'beam', 480, 300);
     expect(playerDesign(input, [beam]).parts).toEqual([...input.level.parts, beam]);
-    expect(() => playerDesign(input, [beam, part('player-1', 'beam', 480, 300)])).toThrow(
-      'The part budget is exhausted.',
-    );
-    expect(() => playerDesign(input, [part('player-0', 'ball', 480, 300)])).toThrow('That part is not available');
-    expect(() => playerDesign(input, [part('challenge-0', 'beam', 480, 300)])).toThrow(
-      'Invalid or duplicate player part.',
-    );
-    expect(() => playerDesign(input, [part('challenge-1', 'beam', 480, 300)])).toThrow('Invalid player part');
+    expect(() => playerDesign(input, [beam, part('player-1', 'beam', 480, 300)])).toThrow('custom-error:budgetSpent');
+    expect(() => playerDesign(input, [part('player-0', 'ball', 480, 300)])).toThrow('custom-error:partStock');
+    expect(() => playerDesign(input, [part('challenge-0', 'beam', 480, 300)])).toThrow('custom-error:part');
+    expect(() => playerDesign(input, [part('challenge-1', 'beam', 480, 300)])).toThrow('custom-error:part');
     expect(input.level.parts).toEqual([part('challenge-0', 'ball', 480, 100)]);
   });
 

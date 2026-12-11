@@ -1,4 +1,5 @@
 import { BASE } from '../shared/paths.ts';
+import { customError } from '../shared/machine-custom-error.ts';
 
 export const CUSTOM_SHARED_PAGE = BASE + '/kinetic-shared/';
 const CODE = /^[a-f0-9]{32}\.[a-f0-9]{64}$/;
@@ -6,7 +7,7 @@ export const validCustomShareCode = (value: unknown): value is string => typeof 
 export const validCustomRevisionId = (value: string) => /^[a-f0-9]{64}$/.test(value);
 
 export function customShareLink(origin: string, code: string) {
-  if (!validCustomShareCode(code)) throw Error('Invalid mission access code.');
+  if (!validCustomShareCode(code)) throw customError('shareCode');
   const url = new URL(CUSTOM_SHARED_PAGE, origin);
   url.hash = new URLSearchParams({ mission: code }).toString();
   return url.href;
