@@ -7,6 +7,8 @@ import { FINAL_HINTS_B } from '../src/shared/walled/final-hints-b.ts';
 import { SPATIAL_MISSIONS } from '../src/shared/spatial-missions/missions.ts';
 import { spatialFinal } from '../src/shared/spatial-missions/final-hints.ts';
 import { rampPose } from '../src/shared/spatial-missions/geometry.ts';
+import { WORKSHOP_MISSIONS } from '../src/shared/workshop/missions.ts';
+import { WORKSHOP_FINAL } from '../src/shared/workshop/builder.ts';
 
 export const CAMPAIGN_HINT_PATH = '/api/kinetic/campaign-hint';
 
@@ -19,11 +21,12 @@ const finalHints = new Map(
     return [id, metadata.hints[2]] as const;
   }),
 );
-// Chapters 11 and 12 ship their construction hint in every screen language.
+// Chapters 11, 12 and 13 ship their construction hint in every screen language.
 const walledFinal = [...FINAL_HINTS_A, ...FINAL_HINTS_B];
 const translated = new Map<number, readonly string[]>([
   ...WALLED_MISSIONS.map(({ level }, index) => [ids.get(level)!, walledFinal[index]] as const),
   ...SPATIAL_MISSIONS.map(({ level, solution }) => [ids.get(level)!, spatialFinal(solution.map(rampPose))] as const),
+  ...WORKSHOP_MISSIONS.map(({ level }) => [ids.get(level)!, WORKSHOP_FINAL.get(level)!] as const),
 ]);
 const headers = { 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'no-store' };
 

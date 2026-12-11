@@ -11,6 +11,14 @@ the rules on the server and explains disabled controls.
 Guide: [Shared rooms](../apps/games/docs/kinetic-collaboration.md).
 Spec: [Collaboration core](../specs/kinetic-studio/collaboration-core.md).
 
+## Kinetic Workshop Classics chapter
+
+Chapter 13 of the campaign holds 15 long chain missions built from the W18
+genre parts, with hints and texts in 9 languages.
+
+Guide: [Kinetic campaign](../apps/games/docs/kinetic-campaign.md).
+Spec: [Genre parity](../specs/kinetic-studio/16-genre-parity.md).
+
 ## Kinetic stretch and mirror parts
 
 Walls, ramps, beams, tracks and conveyors take any length from 40 to 600 px

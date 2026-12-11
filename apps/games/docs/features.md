@@ -2,7 +2,7 @@
 
 - **Landing:** The start dialog opens with what Kinetic is, a runnable ball-and-dominoes preview, and four ways in: Continue, Campaign, Sandbox and Play together.
 - **Continue:** Reopens the last other workshop or local draft from this device, or returns to the current build.
-- **Campaign map:** Ten illustrated chapters show solved missions, stars, difficulty range and minutes. The first unfinished chapter is marked Recommended, and every chapter stays open.
+- **Campaign map:** Thirteen illustrated chapters show solved missions, stars, difficulty range and minutes. The first unfinished chapter is marked Recommended, and every chapter stays open.
 - **Stars:** Solve a mission (1), use at most two hints (2), and use no more parts than its par (3). Stars stay on this device.
 - **Skip for now:** Moves to the next mission and marks the skipped one; a later win clears the mark.
 - **Results:** The win panel shows stars, parts, time, a personal best, and Replay, Next mission, Back to the campaign map and Invite.
@@ -10,6 +10,16 @@
 
 Guide: [Kinetic campaign](kinetic-campaign.md).
 Spec: [product flow](../../../specs/kinetic-studio/product-flow.md).
+
+## Kinetic Workshop Classics chapter
+
+Chapter 13 of the campaign holds 15 missions built from the W18 genre parts.
+Each one is a long chain: a kettle fires a cannon by wire, a torch lights a
+sensor that sets off dynamite, a monkey pedals a generator. The last hint
+names every part to place and every wire or belt in the screen language.
+
+Guide: [Kinetic campaign](kinetic-campaign.md).
+Spec: [Genre parity](../../../specs/kinetic-studio/16-genre-parity.md).
 
 ## Kinetic stretch and mirror parts
 
