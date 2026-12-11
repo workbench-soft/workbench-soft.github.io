@@ -46,7 +46,7 @@ async function deploy() {
   const community = await planCommunityRollout(previous, local, reviewed, target, publication.target);
   if (publication.activating) await waitForCustomAcceptance(process.env.GITHUB_SHA, process.env.GITHUB_TOKEN);
   assertProfileDeploymentTransition(before, target);
-  if (target === 'enabled') verifyProfileDeployment(previous);
+  if (target === 'enabled') verifyProfileDeployment(previous, false);
   if (before === 'disabled' && target === 'enabled') {
     await waitForProfileAcceptance(process.env.GITHUB_SHA, process.env.GITHUB_TOKEN);
     const audit = spawnSync('node', ['scripts/kinetic-profile-inventory-run.ts'], { stdio: 'inherit' });

@@ -88,6 +88,7 @@ describe('Profile admission deployment policy', () => {
     expect(() => prepareProfileSecret([{ ...secret, type: 'plain_text' }])).toThrow('not a secret');
     expect(() => verifyProfileDeployment(limits)).toThrow('secret missing');
     expect(() => verifyProfileDeployment([secret, limits[0]])).toThrow('rate-limit binding missing');
+    expect(() => verifyProfileDeployment([secret, ...limits.slice(0, 2)], false)).not.toThrow();
     expect(() => deploymentBindings({ success: false })).toThrow('settings unavailable');
     expect(() => deploymentBindings({ success: true, result: { bindings: [null] } })).toThrow('Invalid Worker binding');
     expect(deploymentBindings({ success: true, result: { bindings: [secret] } })).toEqual([secret]);

@@ -39,9 +39,11 @@ export function prepareProfileSecret(bindings: Binding[], generate = () => rando
   return { [PROFILE_SECRET]: secret };
 }
 
-export function verifyProfileDeployment(bindings: Binding[]) {
+/** Before a deploy, the live Worker lacks limiters this deploy adds; check those only after it. */
+export function verifyProfileDeployment(bindings: Binding[], deployed = true) {
   if (!hasSecret(bindings)) throw Error('Profile admission secret missing after deployment');
-  for (const name of ['PROFILE_SOURCE_LIMIT', 'PROFILE_LOCATION_LIMIT', 'ROOM_CREATE_LIMIT']) {
+  const added = deployed ? ['ROOM_CREATE_LIMIT'] : [];
+  for (const name of ['PROFILE_SOURCE_LIMIT', 'PROFILE_LOCATION_LIMIT', ...added]) {
     const limiter = findBinding(bindings, name);
     if (limiter?.type !== 'ratelimit') throw Error('Profile rate-limit binding missing after deployment');
   }
