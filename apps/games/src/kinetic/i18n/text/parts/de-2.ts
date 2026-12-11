@@ -1,0 +1,71 @@
+import type { PartTexts } from '../../../part-text-copy.ts';
+
+export default {
+  grip: ['Griffbahn', 'Eine feste Bahn mit hoher Reibung, auf der nichts rutscht.'],
+  ice: ['Eisrutsche', 'Eine feste Bahn mit sehr wenig Reibung, auf der alles leicht gleitet.'],
+  shortBeam: ['Kurzer Balken', 'Eine kurze feste Plattform, die Lasten über eine kleine Lücke trägt.'],
+  longBeam: ['Langer Balken', 'Eine lange feste Plattform, die Lasten über eine breitere Lücke trägt.'],
+  wall: ['Wand', 'Eine hohe feste Sperre, die bewegte Lasten stoppt und umlenkt.'],
+  ropeAnchor: [
+    'Seilanker',
+    'Mit einer losen Last verbinden. Das Seil behält seine Anfangslänge als Höchstlänge und drückt nie.',
+  ],
+  peg: ['Stahlstift', 'Ein kleines festes Stahlhindernis, das bewegte Lasten umlenkt.'],
+  post: ['Gummipfosten', 'Ein festes Gummihindernis, von dem bewegte Lasten abprallen.'],
+  trampoline: ['Trampolin', 'Eine breite feste Fläche, von der aufprallende Lasten hochspringen.'],
+  cushion: ['Prallkissen', 'Eine feste Fläche, die kaum zurückfedert und Stöße dämpft.'],
+  hamster: ['Hamsterrad', 'Ein angetriebenes Rad, das sich um seine feste Achse dreht und Lasten bewegt.'],
+  reverseWheel: ['Gegenrad', 'Ein angetriebenes Rad, das sich gegen das Antriebsrad dreht.'],
+  fastWheel: ['Schnellrolle', 'Eine kleine angetriebene Rolle, die sich schneller dreht als das Antriebsrad.'],
+  slowWheel: ['Kraftrolle', 'Eine große angetriebene Rolle, die sich langsamer dreht als das Antriebsrad.'],
+  reverseArm: ['Gegenarm', 'Ein angetriebener Arm, der sich gegen den Antriebsarm dreht.'],
+  longArm: ['Kurbelarm', 'Ein langer angetriebener Arm, der sich langsam dreht und eine größere Fläche überstreicht.'],
+  spinner: ['Kreisel', 'Ein kurzer angetriebener Arm, der sich schnell um seine feste Achse dreht.'],
+  conveyor: ['Förderband', 'Trägt Objekte auf seiner bewegten Oberfläche mit.'],
+  reverseBelt: ['Gegenband', 'Trägt Objekte in die andere Richtung.'],
+  magnet: ['Elektromagnet', 'Zieht Stahlkugeln und Eisengewichte in der Nähe an.'],
+  fan: ['Gebläse', 'Schiebt bewegte Objekte in der Nähe mit Luft nach vorn.'],
+  lever: ['Drehhebel', 'Dreht sich unter dem Gewicht von Objekten um seine feste Mittelachse.'],
+  seesaw: ['Lange Wippe', 'Ein längerer ausbalancierter Hebel mit Drehpunkt in der Mitte.'],
+  steelMagnet: ['Stahlmagnet', 'Zieht nur Stahlkugeln an, bis 160 px und 100 N.'],
+  ironMagnet: ['Eisenmagnet', 'Zieht nur Eisengewichte an, bis 280 px und 150 N.'],
+  narrowFan: ['Schmales Gebläse', 'Gebündelter Luftstrom: 280 px, 60°-Kegel, bis 90 N.'],
+  wideFan: ['Breites Gebläse', 'Breiter Luftstrom: 160 px, 120°-Kegel, bis 65 N.'],
+  precisionJet: ['Präzisionsdüse', 'Ein langer 40°-Luftkegel reicht bis 320 px und erreicht bis 95 N.'],
+  gentleFan: ['Sanftes Gebläse', 'Kurzer, breiter Luftstrom reicht 120 px weit mit bis zu 28 N.'],
+  mixedMetalRepeller: ['Metallabstoßer', 'Stößt Stahlkugeln und Eisengewichte bis 190 px weg, mit bis zu 110 N.'],
+  switchedSteelMagnet: ['Schaltbarer Stahlmagnet', 'Magnet nur für Stahl, aktiv bei HIGH am Draht.'],
+  switchedNarrowFan: ['Schaltbares schmales Gebläse', 'Gebündelter Luftstrom, aktiv bei HIGH am Draht.'],
+  steelRepeller: [
+    'Stahlabstoßer',
+    'Stößt nur Stahlkugeln ab, bis 160 px und 100 N. Pfeile nach außen zeigen die Kraftrichtung.',
+  ],
+  ironRepeller: [
+    'Eisenabstoßer',
+    'Stößt nur Eisengewichte ab, bis 280 px und 150 N. Andere Materialien bleiben unberührt.',
+  ],
+  switchedSteelRepeller: [
+    'Schaltbarer Stahlabstoßer',
+    'Stößt Stahlkugeln ab, solange HIGH am Draht liegt. LOW oder kein Draht schaltet das Feld aus.',
+  ],
+  switchedIronRepeller: [
+    'Schaltbarer Eisenabstoßer',
+    'Stößt Eisengewichte ab, solange HIGH am Draht liegt. LOW oder kein Draht schaltet das Feld aus.',
+  ],
+  balloon: [
+    'Ballon',
+    'Steigt mit 12 N Auftrieb. Luftwiderstand begrenzt das Tempo. Eine leichte Last an einer Feder steigt mit, eine schwere zieht ihn nach unten.',
+  ],
+  airCompressor: [
+    'Kompressor',
+    'Geregelte Luft mit 120 kPa. LUFT AUS per Schlauch mit einem Ventil oder Zylinder verbinden.',
+  ],
+  strongCompressor: [
+    'Hochdruckkompressor',
+    'Geregelte 240 kPa verdoppeln die Zylinderkraft. Höchstens vier abgehende Schläuche.',
+  ],
+  airValve: [
+    'Entlüftungsventil',
+    'HIGH verbindet LUFT EIN mit LUFT AUS. LOW oder kein Draht sperrt die Zufuhr und entlüftet den Druck dahinter.',
+  ],
+} satisfies PartTexts;

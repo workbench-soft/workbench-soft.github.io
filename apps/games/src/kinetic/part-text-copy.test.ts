@@ -10,31 +10,28 @@ import { partText } from './part-text-copy.ts';
  */
 const PENDING = new Set(
   `
-  grip ice shortBeam longBeam wall ropeAnchor peg post trampoline cushion hamster reverseWheel fastWheel
-  slowWheel reverseArm longArm spinner conveyor reverseBelt magnet fan lever seesaw steelMagnet ironMagnet
-  narrowFan wideFan precisionJet gentleFan mixedMetalRepeller switchedSteelMagnet switchedNarrowFan
-  steelRepeller ironRepeller switchedSteelRepeller switchedIronRepeller balloon airCompressor
-  strongCompressor airValve pneumaticPiston pneumaticLift manualButton offsetLever reverseOffsetLever
-  limitedHinge rigidMount rigidLift rackRail slideCarriage linearPusher liftingCarriage reversibleWinch
-  lightWinch heavyWinch liftingBlock softSpring stiffSpring dampedSpring pressureSwitch limitSwitch
-  adjustableTimer manualSwitch relay timerFast timerSecond timerLong setResetLatch tickRegister clock
-  edgeDetector pulseGenerator toggleLatch counterThree debounce sensor contactSensor timer switchedFan
-  switchedMagnet switchedBelt switchedHamster switchedWheel andGate orGate xorGate nandGate norGate notGate
-  gearTorqueLight gearTorqueHeavy pulleyTorqueLight pulleyTorqueHeavy lightFrictionClutch heavyFrictionClutch
-  beltClutch gearDrive gearSmall gearLarge pulleyDrive pulleySmall pulleyLarge gearPinion gearGiant
-  pulleyCompact pulleyGiant switchedGear switchedPulley flywheel ratchetPulley woodBall hardwoodCube
-  extendedRail thinGuide rubberBrake feltBrake releaseLatch brassCylinder rubberCylinder steelRing woodRing
-  offsetWeightLeft offsetWeightRight smallBrassBall largeWoodBall shallowChute deepChute wideChute longChute
-  marbleFunnel ballFunnel crateFunnel wideFunnel marbleTunnel ballTunnel crateTunnel longTunnel lowCorner
-  tallCorner wideCorner oneWayShelf metalPlate coatedTrack softStop steelBrake longBrake springBumper
-  dampedBumper compactSeesaw shallowSeesaw compactSwingDoor wideSwingDoor reverseSwingDoor narrowSwingDoor
-  lightCounterLever heavyCounterLever reverseCounterLever shortPendulum longPendulum heavyPendulum miniDomino
-  narrowDomino broadDomino lowDomino gripDomino leadDomino impactPanel rockerSwitch cyclingPusher cyclingLift
-  camDrive camFollower compactConveyor ratioLift tripleLift shortSlackAnchor longSlackAnchor launchSpring
-  retractSpring marbleBasket paddedBasket wideBasket marbleSizer squareSizer lightScale heavyScale finishBell
-  finishGong finishSensor finishCounter finishFlag squeakPad toyRoadster toyHauler toyReverseCart
-  sprintWindup touringWindup cargoWindup baitMouse scoutMouse toyCheese springJumper cargoJumper
-  slackLiftingBlock slackRatioLift springCatapult longCatapult chainBead heavyChainLink`.split(/\s+/),
+  pneumaticPiston pneumaticLift manualButton offsetLever reverseOffsetLever limitedHinge rigidMount rigidLift
+  rackRail slideCarriage linearPusher liftingCarriage reversibleWinch lightWinch heavyWinch liftingBlock
+  softSpring stiffSpring dampedSpring pressureSwitch limitSwitch adjustableTimer manualSwitch relay timerFast
+  timerSecond timerLong setResetLatch tickRegister clock edgeDetector pulseGenerator toggleLatch counterThree
+  debounce sensor contactSensor timer switchedFan switchedMagnet switchedBelt switchedHamster switchedWheel
+  andGate orGate xorGate nandGate norGate notGate gearTorqueLight gearTorqueHeavy pulleyTorqueLight
+  pulleyTorqueHeavy lightFrictionClutch heavyFrictionClutch beltClutch gearDrive gearSmall gearLarge
+  pulleyDrive pulleySmall pulleyLarge gearPinion gearGiant pulleyCompact pulleyGiant switchedGear
+  switchedPulley flywheel ratchetPulley woodBall hardwoodCube extendedRail thinGuide rubberBrake feltBrake
+  releaseLatch brassCylinder rubberCylinder steelRing woodRing offsetWeightLeft offsetWeightRight
+  smallBrassBall largeWoodBall shallowChute deepChute wideChute longChute marbleFunnel ballFunnel crateFunnel
+  wideFunnel marbleTunnel ballTunnel crateTunnel longTunnel lowCorner tallCorner wideCorner oneWayShelf
+  metalPlate coatedTrack softStop steelBrake longBrake springBumper dampedBumper compactSeesaw shallowSeesaw
+  compactSwingDoor wideSwingDoor reverseSwingDoor narrowSwingDoor lightCounterLever heavyCounterLever
+  reverseCounterLever shortPendulum longPendulum heavyPendulum miniDomino narrowDomino broadDomino lowDomino
+  gripDomino leadDomino impactPanel rockerSwitch cyclingPusher cyclingLift camDrive camFollower
+  compactConveyor ratioLift tripleLift shortSlackAnchor longSlackAnchor launchSpring retractSpring
+  marbleBasket paddedBasket wideBasket marbleSizer squareSizer lightScale heavyScale finishBell finishGong
+  finishSensor finishCounter finishFlag squeakPad toyRoadster toyHauler toyReverseCart sprintWindup
+  touringWindup cargoWindup baitMouse scoutMouse toyCheese springJumper cargoJumper slackLiftingBlock
+  slackRatioLift springCatapult longCatapult chainBead heavyChainLink
+`.split(/\s+/),
 );
 PENDING.delete('');
 
