@@ -46,6 +46,13 @@ errors reach the person through stable codes mapped to catalogue keys.
   literals per Kinetic source file and fails when a file holds more than
   `literal-baseline.json` allows. `node scripts/kinetic-i18n-baseline.ts
   --write` lowers the baseline once strings move to catalogues.
+- `apps/games/scripts/kinetic-mission-text.ts --write` extracts every
+  mission string a person reads into `src/kinetic/i18n/missions/en.json`, keyed
+  by mission id and field, and drops translations whose English changed.
+  Construction hints go to `missions/final/` for the Worker only.
+  `src/kinetic/mission-text.ts` lazy-loads one `missions/<lang>.json`, and
+  `mission-level-text.ts` rebuilds generated titles and briefs from templates.
+  `mission-text.test.ts` fails on stale English or a gap in a finished language.
 
 ## Limits
 
@@ -133,3 +140,14 @@ errors reach the person through stable codes mapped to catalogue keys.
   custom errors show the person's language.
 - **Left** HTTP error bodies the client only reads by status, close reasons and
   storage invariant errors stay English: no client shows them.
+
+### 2026-12-11 Mission text in 9 languages (W13 g8b, #391)
+
+- **Why** mission titles, briefs, hints and twists come from data the Worker
+  also verifies and fingerprints, so the English source stays as it is.
+- **Changes** an extraction script writes `missions/en.json`; display sites
+  read titles, briefs, hints and campaign cards through `mission-text.ts`.
+  Each language lands in its own PR and then joins `COMPLETE_LANGS`.
+- **Left** part names inside generated V2 placement hints follow the part
+  catalogue; the Worker construction hint stays English until it takes a
+  `lang` parameter.

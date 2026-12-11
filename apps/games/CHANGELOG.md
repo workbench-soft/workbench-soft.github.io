@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Kinetic 3D orbit drag turns the board with the hand: a drag left pushes the left edge away instead of bringing it closer.
 - The Games deploy log names the deploy check that failed, such as a missing Worker binding or the HTTP status of the Worker settings request. Tool and network errors still show only their kind and code.
 - Kinetic spatial pose fields go back to the room's pose when the editor refuses an edit, so a field shows where the part really stands.
 - Kinetic fans blow harder in dense air and softer in thin air, and a pressed bellows shows its puff of air in 2D and 3D.

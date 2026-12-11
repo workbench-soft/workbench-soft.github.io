@@ -4,11 +4,15 @@ import { useCampaignHints } from '../../kinetic/campaign-hint-ui.ts';
 import { walledCopy } from '../../kinetic/walled-copy.ts';
 import { fill } from '../../kinetic/i18n/define.ts';
 import { missionCopy } from './mission-copy.ts';
+import { campaignMissionText } from '../../kinetic/mission-campaign-text.ts';
 
 type Props = { level: number; fallback?: string };
 export function MissionHints({ level, fallback }: Props) {
   const mission = curatedMission(level);
-  const ladder = useMemo(() => (mission && walledCopy(mission.title)?.hints) ?? mission?.hints, [mission]);
+  const ladder = useMemo(
+    () => (mission && walledCopy(mission.title)?.hints) ?? (mission && campaignMissionText(mission).hints),
+    [mission],
+  );
   const hints = useCampaignHints(level, ladder);
   const shown = hints.hints.length;
   const t = missionCopy();

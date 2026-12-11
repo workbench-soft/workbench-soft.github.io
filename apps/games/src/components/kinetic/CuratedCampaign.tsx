@@ -8,6 +8,7 @@ import { filteredCampaign, initialCampaignFilters } from '../../kinetic/campaign
 import { recommendedPathMission } from '../../kinetic/campaign-map-model.ts';
 import type { RecentProject } from '../../kinetic/recent-project-record.ts';
 import { useCampaignSkips } from './use-campaign-skips.ts';
+import { campaignMissionText } from '../../kinetic/mission-campaign-text.ts';
 import type { GuestProfile } from '../../kinetic/guest-profile-client.ts';
 import type { CampaignRecord } from '../../kinetic/campaign-notebook.ts';
 import { campaignBrowserCopy } from './campaign-browser-copy.ts';
@@ -60,7 +61,7 @@ export function CuratedCampaign(props: Props) {
       />
       {recommendation && recommendation.id !== props.current && (
         <p class="campaign-recommendation">
-          {t.recommended} <strong>{recommendation.title}</strong>{' '}
+          {t.recommended} <strong>{campaignMissionText(recommendation).title}</strong>{' '}
           <button type="button" disabled={!props.connected} onClick={() => props.onChoose(recommendation.id)}>
             {t.startRecommended}
           </button>

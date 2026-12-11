@@ -10,6 +10,7 @@ import { worldConditionsLine } from '../../kinetic/world-conditions-copy.ts';
 import { walledCopy } from '../../kinetic/walled-copy.ts';
 import { fill } from '../../kinetic/i18n/define.ts';
 import { missionCopy } from './mission-copy.ts';
+import { levelText } from '../../kinetic/mission-level-text.ts';
 
 type Props = {
   level: number;
@@ -39,14 +40,15 @@ export function MissionObjective({
   const done = rows.filter((row) => row.done).length;
   const world = worldConditionsLine(mission);
   const own = walledCopy(mission.title);
+  const text = levelText(level, mission);
   const t = missionCopy();
   return (
     <div class="objective" id="objective">
       <span class="eyebrow" lang={t.lang}>
         {t.objective}
       </span>
-      <strong id="objective-title">{own?.title ?? mission.title}</strong>
-      <p id="objective-copy">{own?.description ?? mission.description}</p>
+      <strong id="objective-title">{own?.title ?? text.title}</strong>
+      <p id="objective-copy">{own?.description ?? text.description}</p>
       <TerrainSummary mission={mission} level={level} />
       {world && (
         <p id="objective-world" lang={world.lang}>
@@ -70,7 +72,7 @@ export function MissionObjective({
           </ol>
         </details>
       )}
-      <MissionHints key={'hint-' + level} level={level} fallback={mission.hint} />
+      <MissionHints key={'hint-' + level} level={level} fallback={text.hint} />
       {onSkip && curatedMission(level) && !won && (
         <MissionSkip key={'skip-' + level} enabled={canReplay} onSkip={onSkip} />
       )}

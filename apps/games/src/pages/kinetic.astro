@@ -44,11 +44,13 @@ const image = new URL(asset('/kinetic-share.png'), Astro.site).href;
       import { mountFeedback } from '../kinetic/feedback-ui.ts';
       import { mountPanels } from '../kinetic/panel-ui.ts';
       import { bindNativeShell } from '../kinetic/native-shell.ts';
+      import { loadMissionText } from '../kinetic/mission-text.ts';
       import { translatePage } from '../kinetic/page-chrome-copy.ts';
       mountPanels();
-      bindLanguageSetting();
+      const lang = bindLanguageSetting();
       translatePage();
       mountFeedback();
+      await loadMissionText(lang);
       start();
       void bindNativeShell();
     </script>

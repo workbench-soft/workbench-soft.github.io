@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The Sky Altar card on the astrology pages shows a readable Google Play button, styled like the site's other main buttons.
 - The website's not-found page explains the error in its main heading and names the logo's home destination for assistive technology.
 
 - Kinetic fans blow harder in dense air and softer in thin air, and a pressed bellows shows its puff of air in 2D and 3D.
