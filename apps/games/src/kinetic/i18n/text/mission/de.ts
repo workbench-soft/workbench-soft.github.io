@@ -1,0 +1,42 @@
+import type { MissionText } from './en.ts';
+
+/** German text for `mission-copy.ts`. */
+export default {
+  pickerLabel: 'MISSION',
+  picker: 'Mission',
+  freeWorkshop: 'Freie Werkstatt',
+  objective: 'MISSIONSZIEL',
+  progress: '{done} / {total} Ziele erreicht',
+  details: 'Zieldetails',
+  accumulate: 'Erfülle alle Ziele im selben Lauf; sie dürfen zu verschiedenen Zeiten fertig werden.',
+  together: 'Erfülle alle Ziele gleichzeitig.',
+  complete: 'Erledigt',
+  pending: 'Offen',
+  anyRoute: 'Schließe eine dieser Ereignisfolgen ab.',
+  inOrder: 'Nötige Ereignisse, der Reihe nach.',
+  ticks: 'Jedes Ereignis muss einen Tick später als das vorige beginnen. 60 Ticks = 1 Sekunde.',
+  forbidden: 'Diese Ereignisse dürfen nicht eintreten:',
+  needHint: 'Brauchst du einen Tipp?',
+  hints: 'Tipps · {shown} / 3 aufgedeckt',
+  hintIntro: 'Decke einen Tipp nach dem anderen auf. Der letzte erklärt die Konstruktion.',
+  loadingHint: 'Konstruktionstipp wird geladen…',
+  retryHint: 'Konstruktionstipp erneut laden',
+  revealConstruction: 'Konstruktionstipp zeigen',
+  revealDirection: 'Richtungstipp zeigen',
+  revealConcept: 'Ideentipp zeigen',
+  taskParts: 'Bauteile für diese Aufgabe',
+  piecesLeft: {
+    one: '{n} Teil übrig',
+    few: '{n} Teile übrig',
+    many: '{n} Teile übrig',
+    other: '{n} Teile übrig',
+  },
+  types: {
+    one: '{n} Art',
+    few: '{n} Arten',
+    many: '{n} Arten',
+    other: '{n} Arten',
+  },
+  taskHint: 'Wähle ein Bauteil, dann tippe oder ziehe, um es zu platzieren.',
+  allTaskParts: 'Alle Aufgabenteile zeigen',
+} satisfies MissionText;

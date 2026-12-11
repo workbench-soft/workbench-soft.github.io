@@ -8,6 +8,8 @@ import { objectiveRows } from '../../kinetic/objective-model.ts';
 import { TerrainSummary } from './TerrainSummary.tsx';
 import { worldConditionsLine } from '../../kinetic/world-conditions-copy.ts';
 import { walledCopy } from '../../kinetic/walled-copy.ts';
+import { fill } from '../../kinetic/i18n/define.ts';
+import { missionCopy } from './mission-copy.ts';
 
 type Props = {
   level: number;
@@ -37,9 +39,12 @@ export function MissionObjective({
   const done = rows.filter((row) => row.done).length;
   const world = worldConditionsLine(mission);
   const own = walledCopy(mission.title);
+  const t = missionCopy();
   return (
     <div class="objective" id="objective">
-      <span class="eyebrow">MISSION OBJECTIVE</span>
+      <span class="eyebrow" lang={t.lang}>
+        {t.objective}
+      </span>
       <strong id="objective-title">{own?.title ?? mission.title}</strong>
       <p id="objective-copy">{own?.description ?? mission.description}</p>
       <TerrainSummary mission={mission} level={level} />
@@ -48,23 +53,17 @@ export function MissionObjective({
           {world.label}: {world.text}
         </p>
       )}
-      <output id="goal-progress">
-        {done} / {rows.length} objectives complete
+      <output id="goal-progress" lang={t.lang}>
+        {fill(t.progress, { done, total: rows.length })}
       </output>
       {rows.length > 0 && (
-        <details key={'goals-' + level}>
-          <summary>Objective details</summary>
-          {rows.length > 1 && (
-            <p>
-              {mission.completion === 'accumulate'
-                ? 'Complete all objectives during the same run; they can finish at different times.'
-                : 'Meet all objectives at the same time.'}
-            </p>
-          )}
+        <details key={'goals-' + level} lang={t.lang}>
+          <summary>{t.details}</summary>
+          {rows.length > 1 && <p>{mission.completion === 'accumulate' ? t.accumulate : t.together}</p>}
           <ol class="objective-list">
             {rows.map((row) => (
               <li key={row.index}>
-                {row.label}: {row.done ? 'Complete' : 'Pending'}
+                {row.label}: {row.done ? t.complete : t.pending}
                 <ObjectiveRequirements requirements={row.requirements} />
               </li>
             ))}

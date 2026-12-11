@@ -1,6 +1,8 @@
 import type { LibraryFilter, LibraryRow } from '../../kinetic/library-model.ts';
 import type { LibraryScope } from '../../kinetic/library-preferences.ts';
 import { taskPartsFiltered } from '../../kinetic/task-parts-filter.ts';
+import { countText } from './count-text.ts';
+import { missionCopy } from './mission-copy.ts';
 
 type Props = { rows: LibraryRow[]; filter: LibraryFilter; scope: LibraryScope; onReset: () => void };
 
@@ -8,16 +10,17 @@ export function MissionPartsSummary({ rows, filter, scope, onReset }: Props) {
   const available = rows.filter((row) => row.allowed && row.available > 0);
   const count = available.reduce((sum, row) => sum + row.available, 0);
   const filtered = taskPartsFiltered(filter, scope);
+  const t = missionCopy();
   return (
-    <section class="mission-parts-summary" aria-labelledby="mission-parts-title">
-      <h2 id="mission-parts-title">Parts for this task</h2>
+    <section class="mission-parts-summary" aria-labelledby="mission-parts-title" lang={t.lang}>
+      <h2 id="mission-parts-title">{t.taskParts}</h2>
       <output aria-live="polite">
-        {count} {count === 1 ? 'piece' : 'pieces'} left · {available.length} {available.length === 1 ? 'type' : 'types'}
+        {countText(t.lang, count, t.piecesLeft)} · {countText(t.lang, available.length, t.types)}
       </output>
-      <p>Choose a part, then tap or drag to place it.</p>
+      <p>{t.taskHint}</p>
       {filtered && (
         <button type="button" onClick={onReset}>
-          Show all task parts
+          {t.allTaskParts}
         </button>
       )}
     </section>
