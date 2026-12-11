@@ -7,6 +7,7 @@ import { remixCustomMission } from '../../shared/machine-custom-remix.ts';
 import { CustomMissionDraftPanel } from './CustomMissionDraftPanel.tsx';
 import { CustomPlayerPanel } from './CustomPlayerPanel.tsx';
 import { objectiveErrorText } from '../../kinetic/custom-objective-copy.ts';
+import { customShareCopy } from '../../kinetic/custom-share-copy.ts';
 
 type Props = { challenge: PlayerChallenge; revisionId: string; intro?: ComponentChildren; onClose: () => void };
 // Editor links and community listings both fork through the digest-checked revision ID.
@@ -14,6 +15,7 @@ export function CustomSharedEditor({ challenge, revisionId, intro, onClose }: Pr
   const [draft, setDraft] = useState<PrivateMissionEditor>();
   const [initial, setInitial] = useState<Part[]>();
   const [message, setMessage] = useState('');
+  const t = customShareCopy();
   function fork(placed: readonly Part[]) {
     try {
       const editor = remixCustomMission(challenge, revisionId, placed);
@@ -25,14 +27,8 @@ export function CustomSharedEditor({ challenge, revisionId, intro, onClose }: Pr
     }
   }
   return (
-    <section aria-label="Shared mission editor">
-      {intro === undefined ? (
-        <p>
-          Editor access · Create your own private draft from your construction. The original mission cannot be changed.
-        </p>
-      ) : (
-        intro
-      )}
+    <section aria-label={t.editorRegion}>
+      {intro === undefined ? <p lang={t.lang}>{t.editorIntro}</p> : intro}
       {draft ? (
         <CustomMissionDraftPanel design={draft.design} initial={draft.options} onClose={() => setDraft(undefined)} />
       ) : (

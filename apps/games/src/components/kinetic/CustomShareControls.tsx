@@ -2,6 +2,8 @@ import { useId, useState } from 'preact/hooks';
 import { isCustomShareMode } from '../../shared/machine-custom-share-mode.ts';
 import type { CustomShareClient } from '../../kinetic/custom-share-client.ts';
 import { useCustomShare } from './use-custom-share.ts';
+import { customShareCopy } from '../../kinetic/custom-share-copy.ts';
+import { fill } from '../../kinetic/i18n/define.ts';
 
 type Props = {
   profileId: string;
@@ -18,22 +20,24 @@ export function CustomShareControls({ profileId, initialRevision, fixedRevision,
   );
   const [expanded, setExpanded] = useState(false);
   const controlsId = useId();
+  const t = customShareCopy();
+  const named = { mode: t.modes[mode] };
   return (
-    <div>
+    <div lang={t.lang}>
       <button
         type="button"
         aria-expanded={expanded}
         aria-controls={controlsId}
         onClick={() => setExpanded((open) => !open)}
       >
-        Manage mission sharing
+        {t.manage}
       </button>
       <div id={controlsId} hidden={!expanded}>
-        <p>Links grant access to this exact revision for seven days. The reference solution stays private.</p>
+        <p>{t.note}</p>
         <fieldset disabled={disabled || busy}>
-          <legend>Share a verified revision</legend>
+          <legend>{t.legend}</legend>
           <label>
-            Revision to share
+            {t.revision}
             <input
               type="text"
               value={revision}
@@ -43,7 +47,7 @@ export function CustomShareControls({ profileId, initialRevision, fixedRevision,
             />
           </label>
           <label>
-            Access mode
+            {t.mode}
             <select
               value={mode}
               onChange={(event) => {
@@ -51,17 +55,17 @@ export function CustomShareControls({ profileId, initialRevision, fixedRevision,
                 if (isCustomShareMode(value)) changeMode(value);
               }}
             >
-              <option value="player">Player — build and test locally</option>
-              <option value="viewer">Viewer — inspect only</option>
-              <option value="editor">Editor — create a private remix</option>
+              <option value="player">{t.options.player}</option>
+              <option value="viewer">{t.options.viewer}</option>
+              <option value="editor">{t.options.editor}</option>
             </select>
           </label>
           <div class="campaign-actions">
             <button type="button" disabled={!ready} onClick={() => void run()}>
-              Generate or replace {mode} link
+              {fill(t.generate, named)}
             </button>
             <button type="button" disabled={!ready} onClick={() => void run(true)}>
-              Revoke {mode} link
+              {fill(t.revoke, named)}
             </button>
           </div>
         </fieldset>
@@ -69,11 +73,11 @@ export function CustomShareControls({ profileId, initialRevision, fixedRevision,
         {link && (
           <div>
             <label>
-              Copy this {mode} link
+              {fill(t.copy, named)}
               <input type="text" readOnly value={link.url} onFocus={(event) => event.currentTarget.select()} />
             </label>
-            <p>Expires {new Date(link.expiresAt).toLocaleString()}.</p>
-            <p>Keep this link somewhere safe. It is not stored in plain text on the server.</p>
+            <p>{fill(t.expires, { time: new Date(link.expiresAt).toLocaleString(t.lang) })}</p>
+            <p>{t.keep}</p>
           </div>
         )}
       </div>

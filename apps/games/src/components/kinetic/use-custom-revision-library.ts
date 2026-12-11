@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { customRevisionClient, type CustomRevisionClient } from '../../kinetic/custom-revision-client.ts';
 import { downloadPlayerMission } from '../../kinetic/custom-mission-draft-file.ts';
 import type { CustomRevisionSummary } from '../../shared/machine-custom-revision-summary.ts';
+import { customRevisionLibraryCopy } from '../../kinetic/custom-revision-library-copy.ts';
+import { countText } from '../../kinetic/i18n/count-text.ts';
 
 export function useCustomRevisionLibrary(profileId: string, client?: CustomRevisionClient) {
   const api = useRef(client ?? customRevisionClient()).current;
@@ -36,6 +38,7 @@ export function useCustomRevisionLibrary(profileId: string, client?: CustomRevis
     }
   }
   function refresh() {
+    const t = customRevisionLibraryCopy();
     setSelected('');
     setRevisions(undefined);
     void run(async (signal) => {
@@ -43,17 +46,18 @@ export function useCustomRevisionLibrary(profileId: string, client?: CustomRevis
       if (signal.aborted) return;
       setRevisions(items);
       setSelected(items[0]?.revisionId ?? '');
-      setMessage(items.length ? items.length + ' verified revisions loaded.' : 'No verified private missions yet.');
-    }, 'Loading saved revisions…');
+      setMessage(items.length ? countText(t.lang, t.loaded, items.length) : t.none);
+    }, t.loading);
   }
   function download() {
     if (!selected) return;
+    const t = customRevisionLibraryCopy();
     void run(async (signal) => {
       const challenge = await api.read(profileId, selected, signal);
       if (signal.aborted) return;
       downloadPlayerMission(challenge);
-      setMessage('Player challenge downloaded without the private reference.');
-    }, 'Loading selected mission…');
+      setMessage(t.downloaded);
+    }, t.opening);
   }
   return { revisions, selected, setSelected, busy, message, refresh, download };
 }

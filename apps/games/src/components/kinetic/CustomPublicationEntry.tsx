@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { customPublicationClient, type CustomPublicationClient } from '../../kinetic/custom-publication-client.ts';
 import { CustomPublicationForm } from './CustomPublicationForm.tsx';
 import { CustomRevisionLibrary } from './CustomRevisionLibrary.tsx';
+import { customPublicationCopy } from '../../kinetic/custom-publication-copy.ts';
 
 type Props = { profileId: string; client?: CustomPublicationClient };
 export function CustomPublicationEntry({ profileId, client }: Props) {
@@ -20,10 +21,11 @@ export function CustomPublicationEntry({ profileId, client }: Props) {
       });
     return () => controller.abort();
   }, [api, profileId, retry]);
+  const t = customPublicationCopy();
   if (status === 'error')
     return (
-      <div>
-        <output aria-live="polite">Private mission verification is temporarily unavailable.</output>
+      <div lang={t.lang}>
+        <output aria-live="polite">{t.unavailable}</output>
         <button
           type="button"
           onClick={() => {
@@ -31,7 +33,7 @@ export function CustomPublicationEntry({ profileId, client }: Props) {
             setRetry(retry + 1);
           }}
         >
-          Retry verification availability
+          {t.retry}
         </button>
       </div>
     );
