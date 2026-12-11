@@ -16,6 +16,12 @@ function type(id: string, value: string) {
   return field;
 }
 
+function key(id: string, value: string) {
+  const field = document.querySelector<HTMLInputElement>(id)!;
+  field.dispatchEvent(new KeyboardEvent('keydown', { key: value, bubbles: true, cancelable: true }));
+  return field.value;
+}
+
 describe('Spatial pose fields', () => {
   it('keep a sent value while the room confirms it', async () => {
     const apply = vi.fn<(next: Pose) => boolean>().mockReturnValue(true);
@@ -60,11 +66,6 @@ describe('Spatial pose fields', () => {
   it('steps coordinates on the selected grid and angles by fifteen degrees', () => {
     const apply = vi.fn<(next: Pose) => boolean>().mockReturnValue(true);
     render(<SpatialPosePanel pose={pose} summary="" enabled gridStep={24} onApply={apply} />, document.body);
-    const key = (id: string, value: string) => {
-      const field = document.querySelector<HTMLInputElement>(id)!;
-      field.dispatchEvent(new KeyboardEvent('keydown', { key: value, bubbles: true, cancelable: true }));
-      return field.value;
-    };
     expect(key('#spatial-z', 'ArrowUp')).toBe('-6');
     expect(apply).toHaveBeenLastCalledWith({ ...pose, z: -6 });
     expect(key('#spatial-yaw', 'ArrowDown')).toBe('-15');
