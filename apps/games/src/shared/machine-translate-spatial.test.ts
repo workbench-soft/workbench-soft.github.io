@@ -40,8 +40,9 @@ describe('S3D04 atomic group movement in depth', () => {
   it('rejects invalid depth, stale bases, collisions and planar depth commands atomically', () => {
     const design = group();
     const before = structuredClone(design);
-    for (const dz of [NaN, Infinity, 2 * SPATIAL_DEPTH + 1])
+    for (const dz of [NaN, Infinity, 2 * SPATIAL_DEPTH + 1]) {
       expect(isTranslateParts(command(design.parts, dz))).toBe(false);
+    }
     expect(applyEdit(design, -1, command(design.parts, SPATIAL_DEPTH))).toBe(false);
     const stale = command(design.parts, 24);
     stale.bases[1].z = 1;
@@ -58,9 +59,9 @@ describe('S3D04 atomic group movement in depth', () => {
   });
 
   it('rechecks spatial mission walls when only depth changes', () => {
-    const index = AUTHORED_LEVELS.findIndex(
-      (level) => level.space === 'spatial' && resolveTerrain(level).terrain.some((piece) => piece.id === 'divider'),
-    );
+    const index = AUTHORED_LEVELS.findIndex((level) => {
+      return level.space === 'spatial' && resolveTerrain(level).terrain.some((piece) => piece.id === 'divider');
+    });
     expect(index).toBeGreaterThanOrEqual(0);
     const wall = resolveTerrain(AUTHORED_LEVELS[index]).terrain.find((piece) => piece.id === 'divider')!;
     const part = { ...ball('a', wall.x, (wall.z ?? 0) + 100), y: wall.y };

@@ -9,7 +9,8 @@ const key = (value: string) => ({ key: value } as KeyboardEvent);
 function spatialState() {
   const s = groupState();
   s.design.space = 'spatial';
-  s.revision = { rev: 5, editProtocol: 1, editCapabilities: ['translate-parts', SPATIAL_TRANSLATE_CAPABILITY] };
+  const editCapabilities = ['translate-parts', SPATIAL_TRANSLATE_CAPABILITY];
+  s.revision = { rev: 5, editProtocol: 1, editCapabilities };
   return s;
 }
 

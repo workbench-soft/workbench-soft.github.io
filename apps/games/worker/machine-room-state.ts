@@ -14,11 +14,11 @@ export function roomState(
   roomCompleted = 0,
   round?: RoomRound,
 ) {
+  const spatial = record.design.space === 'spatial';
   return {
     t: 'state',
     editProtocol: EDIT_PROTOCOL,
-    editCapabilities:
-      record.design.space === 'spatial' ? [...roomEditCapabilities, SPATIAL_TRANSLATE_CAPABILITY] : roomEditCapabilities,
+    editCapabilities: spatial ? [...roomEditCapabilities, SPATIAL_TRANSLATE_CAPABILITY] : roomEditCapabilities,
     design: record.design,
     live: sim.live,
     rev: record.rev,
