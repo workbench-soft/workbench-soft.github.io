@@ -11,7 +11,7 @@ export const campaignDialogCopy = defineCopy(
   },
   {
     ru: {
-      mapName: 'Карта кампании',
+      mapName: 'Кампания — карта',
       campaign: 'Кампания',
       map: 'Карта',
       heading: 'Выберите своё следующее изобретение',
