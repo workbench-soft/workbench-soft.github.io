@@ -2462,3 +2462,9 @@ Remaining W12 work:
 Local evidence: the new tests pass (budget 8, fuzz and route 31, script 6); a 4,000-case protocol fuzz passed. Main checks and the Games deploy for these merges were not inspected in this session.
 
 Open: an ingress rate limit on `machine-private/create` and `fork` (needs new `ratelimits` bindings and deploy verification), a script Content Security Policy, production load, eviction and WAN gates, and live verification of the write budget against daily analytics. #392 and #408 stay open.
+
+## 2026-12-11 — W12 custom-mission and community UI in 9 languages
+
+- **Errors** [#1737](https://github.com/workbench-soft/workbench-soft.github.io/pull/1737): shared rules and the custom and community clients throw `custom-error:<code>`; `customErrorText` shows them in the person's language (51 codes, 9 languages).
+- **Screens** authoring [#1733](https://github.com/workbench-soft/workbench-soft.github.io/pull/1733), sharing and publication [#1731](https://github.com/workbench-soft/workbench-soft.github.io/pull/1731), community [#1734](https://github.com/workbench-soft/workbench-soft.github.io/pull/1734) moved their text into `defineCopy` catalogues. The player screens PR was still in progress at this entry.
+- **Left** mechanism category names from `PARTS`, the "Custom" tab label in `CampaignTabs.tsx`, worker HTTP bodies (not shown on screen) and a look at each screen in a second language.
