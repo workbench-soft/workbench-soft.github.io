@@ -6,6 +6,7 @@ import { paint } from './kinetic-panel-smoke-support.ts';
 import type { HistoryWatch } from './kinetic-history-observer.ts';
 import { historyReverse } from './kinetic-history-support.ts';
 import { arrangeCommit, arrangeShot, openArrange } from './kinetic-arrange-support.ts';
+import arrangeDe from '../src/kinetic/i18n/text/arrange-panel/de.ts';
 
 export async function arrangeBasicSmoke(page: Page, watches: HistoryWatch[], ids: string[]) {
   await selectGroup(page, ids);
@@ -42,8 +43,9 @@ export async function arrangeBasicSmoke(page: Page, watches: HistoryWatch[], ids
   await historyReverse(page, watches, 'redo', numeric.after.design);
   await historyReverse(page, watches, 'undo', numeric.before.design);
   for (const [input, message] of [
-    ['NaN', 'finite decimal'],
-    ['1000', 'Angle limited to 360°'],
+    // The room smoke runs in de-DE, so the status uses the German catalogue.
+    ['NaN', arrangeDe.badAngle],
+    ['1000', arrangeDe.limited.replace('{deg}', '360').trim()],
   ]) {
     const count = watches[0].commands.length;
     await page.locator('#arrange-angle').fill(input);
