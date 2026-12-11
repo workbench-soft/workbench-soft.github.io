@@ -5,7 +5,7 @@ import { groupState } from '../group-test-support.ts';
 import { spatialKeyDown } from './keyboard.ts';
 import { moveSpatialGroup } from './group-move.ts';
 
-const key = (value: string) => ({ key: value } as KeyboardEvent);
+const key = (value: string) => ({ key: value }) as KeyboardEvent;
 function spatialState() {
   const s = groupState();
   s.design.space = 'spatial';

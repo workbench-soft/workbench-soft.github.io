@@ -29,11 +29,7 @@ describe('S3D04 atomic group movement in depth', () => {
     const before = structuredClone(design);
     const still = design.parts[2];
     expect(applyEdit(design, -1, command(design.parts.slice(0, 2), 24))).toBe(true);
-    expect(design.parts).toEqual([
-      { ...before.parts[0], z: -76 },
-      { ...before.parts[1], z: 24 },
-      before.parts[2],
-    ]);
+    expect(design.parts).toEqual([{ ...before.parts[0], z: -76 }, { ...before.parts[1], z: 24 }, before.parts[2]]);
     expect(design.parts[2]).toBe(still);
   });
 
