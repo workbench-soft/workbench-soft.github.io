@@ -336,3 +336,25 @@ unverified unless recorded in [08-status](08-status.md).
 5. Single-part edits queue; group, history, fragment and placement actions keep
    waiting for an empty queue. New edits while the socket is closed are still
    refused.
+
+### 2026-12-11 Native secure profile credentials (W10 / #388, PRG-S03 #401)
+
+Native Android and iOS builds turn the guest profile on with a bearer credential.
+
+1. **Storage.** `@aparajita/capacitor-secure-storage` 8.0.1 (MIT, Capacitor 8)
+   keeps `profileId.token` in the Android Keystore or iOS Keychain. A failed
+   read or write keeps the profile disabled on that device.
+2. **Transport.** Profile calls go over `CapacitorHttp` to the site with
+   `X-Kinetic-Credential: bearer` and `Authorization: Bearer <credential>`.
+   Native HTTP sends no cookies, so the browser cookie path stays separate.
+3. **Worker adapter.** `machine-profile-bearer.ts` runs before ingress. It
+   accepts bearer mode only on the eight profile actions, refuses a request
+   that also carries a cookie or a browser origin, and rewrites the request to
+   the existing cookie form. A profile `Set-Cookie` in the answer becomes a
+   `Kinetic-Profile-Credential` header; an empty value clears the credential.
+   Browsers cannot add these headers cross-origin without a CORS preflight,
+   which the Worker never grants.
+4. **Scope.** Room link, unlink and owner recovery stay web-only, because
+   native rooms join with anonymous sockets.
+
+Physical-device Keystore/Keychain checks stay unverified until a device run.
