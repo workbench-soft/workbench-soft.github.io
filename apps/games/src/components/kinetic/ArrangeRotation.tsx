@@ -1,6 +1,9 @@
 import { useLayoutEffect, useState } from 'preact/hooks';
 import type { ArrangeOperation } from '../../shared/machine-arrange-command.ts';
 import { parseRotationInput } from '../../kinetic/arrange-numeric.ts';
+import { arrangePanelCopy } from './arrange-panel-copy.ts';
+import { arrangeCopy } from '../../kinetic/arrange-copy.ts';
+import { fill } from '../../kinetic/i18n/define.ts';
 
 type Props = { enabled: boolean; pending: boolean; context: string; onAction: (operation: ArrangeOperation) => string };
 export function ArrangeRotation({ enabled, pending, context, onAction }: Props) {
@@ -8,12 +11,13 @@ export function ArrangeRotation({ enabled, pending, context, onAction }: Props) 
   const [dirty, setDirty] = useState(false),
     [message, setMessage] = useState('');
   const changed = draft.context !== context;
+  const t = arrangePanelCopy();
   useLayoutEffect(() => {
     if (!changed) return;
     setDraft({ context, text: '15' });
     setDirty(false);
-    setMessage(dirty ? 'Selection changed. Unsubmitted rotation was cancelled.' : '');
-  }, [changed, context, dirty]);
+    setMessage(dirty ? t.cancelled : '');
+  }, [changed, context, dirty, t.cancelled]);
   return (
     <div class="arrange-rotation">
       <div class="arrange-pair">
@@ -21,7 +25,7 @@ export function ArrangeRotation({ enabled, pending, context, onAction }: Props) 
           id="rotate-selection-left"
           disabled={!enabled && !pending}
           aria-disabled={!enabled || undefined}
-          aria-label="Rotate selection 15 degrees counterclockwise"
+          aria-label={t.rotateLeft}
           onClick={() => enabled && onAction({ t: 'rotate', angle: -Math.PI / 12 })}
         >
           ↶ 15°
@@ -30,7 +34,7 @@ export function ArrangeRotation({ enabled, pending, context, onAction }: Props) 
           id="rotate-selection-right"
           disabled={!enabled && !pending}
           aria-disabled={!enabled || undefined}
-          aria-label="Rotate selection 15 degrees clockwise"
+          aria-label={t.rotateRight}
           onClick={() => enabled && onAction({ t: 'rotate', angle: Math.PI / 12 })}
         >
           ↷ 15°
@@ -43,15 +47,15 @@ export function ArrangeRotation({ enabled, pending, context, onAction }: Props) 
           if (!enabled || changed) return;
           const value = parseRotationInput(draft.text, navigator.language);
           if (!value) {
-            setMessage('Enter a finite decimal angle without grouping separators.');
+            setMessage(t.badAngle);
             return;
           }
           const result = onAction({ t: 'rotate', angle: value.angle });
-          setMessage((value.clamped ? `Angle limited to ${value.degrees}°. ` : '') + result);
-          if (result === 'Selection arrangement sent.') setDirty(false);
+          setMessage((value.clamped ? fill(t.limited, { deg: value.degrees }) : '') + result);
+          if (result === arrangeCopy().sent) setDirty(false);
         }}
       >
-        <label htmlFor="arrange-angle">Rotate by (degrees)</label>
+        <label htmlFor="arrange-angle">{t.angle}</label>
         <input
           id="arrange-angle"
           type="text"
@@ -75,13 +79,10 @@ export function ArrangeRotation({ enabled, pending, context, onAction }: Props) 
           disabled={!enabled && !pending}
           aria-disabled={!enabled || undefined}
         >
-          Rotate selection
+          {t.rotate}
         </button>
       </form>
-      <p id="arrange-rotation-note">
-        Rotate around the selection centre. R: 15° clockwise; Shift+R: 15° counterclockwise. Decimal angles are limited
-        to −360°…360°. Drag the round handle on the canvas; hold Shift for 15° steps. Escape cancels.
-      </p>
+      <p id="arrange-rotation-note">{t.rotateHelp}</p>
       <output id="arrange-status" aria-live="polite">
         {message}
       </output>

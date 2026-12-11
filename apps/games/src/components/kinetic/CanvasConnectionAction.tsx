@@ -1,10 +1,12 @@
 import type { CanvasConnectionModel } from '../../kinetic/canvas-connection-model.ts';
+import { selectionTextCopy } from './selection-text-copy.ts';
 
 export type CanvasConnectionProps = { canvas: CanvasConnectionModel; onCanvas: () => void };
 
 export function CanvasConnectionAction({ canvas, onCanvas }: CanvasConnectionProps) {
+  const t = selectionTextCopy();
   return (
-    <div class="canvas-connection" hidden={!canvas.visible} lang="en">
+    <div class="canvas-connection" hidden={!canvas.visible} lang={t.lang}>
       <button
         id="connection-on-board"
         type="button"
@@ -12,11 +14,9 @@ export function CanvasConnectionAction({ canvas, onCanvas }: CanvasConnectionPro
         aria-describedby="connection-on-board-help"
         onClick={onCanvas}
       >
-        {canvas.started ? 'Choose destination on mechanism' : 'Connect on mechanism'}
+        {canvas.started ? t.chooseDestination : t.connect}
       </button>
-      <p id="connection-on-board-help">
-        {canvas.reason || 'Choose a matching part on the workbench, or use the exact port picker below.'}
-      </p>
+      <p id="connection-on-board-help">{canvas.reason || t.connectHelp}</p>
     </div>
   );
 }
