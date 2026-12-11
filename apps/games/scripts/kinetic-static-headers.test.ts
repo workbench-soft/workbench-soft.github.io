@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { STATIC_HEADERS } from './kinetic-static-headers.ts';
+import { staticHeaders } from './kinetic-static-headers.ts';
+
+const STATIC_HEADERS = staticHeaders("script-src 'self'");
 
 function rules(path: string) {
   const block = STATIC_HEADERS.split('\n\n').find((entry) => entry.startsWith(path + '\n'));
@@ -15,7 +17,9 @@ describe('Static security headers', () => {
   it('keeps every page out of foreign frames and blocks plugin content', () => {
     const all = rules('/*');
     expect(all).toContain('X-Frame-Options: SAMEORIGIN');
-    expect(all).toContain("Content-Security-Policy: frame-ancestors 'self'; object-src 'none'; base-uri 'self'");
+    expect(all).toContain(
+      "Content-Security-Policy: frame-ancestors 'self'; object-src 'none'; base-uri 'self'; script-src 'self'",
+    );
     expect(all).toContain('X-Content-Type-Options: nosniff');
   });
 

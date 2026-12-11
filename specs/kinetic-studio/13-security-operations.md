@@ -200,8 +200,6 @@ charges its budget. A message passes in this order:
   24-hex id opens a room. Public rooms are public by design.
 - **Native identity** native and anonymous sockets count individually until
   secure native identity lands (PRG-S03).
-- **Content Security Policy** a script policy needs Astro's hashed inline
-  scripts first; only frame, type and referrer headers ship now.
 - **Production gates** load, eviction and WAN measurements stay with W01 and
   PRG-S10; this file does not claim them.
 
@@ -234,3 +232,17 @@ charges its budget. A message passes in this order:
   `Retry-After: 60`, and the page shows "Too many new rooms from this
   network. Try again in a minute." in all 9 languages. A local Worker without
   the secret skips the limit; the deploy check now requires the binding.
+
+### 2026-12-11 Script security policy with hashed inline scripts (W14)
+
+- **Why** S02 asks for a CSP; pages had frame and type headers only.
+- **Changes** `scripts/kinetic-script-policy.ts` hashes every inline script in
+  the built pages after `finish-build` has marked them, and `_headers` sends
+  one policy for all pages: `script-src 'self' 'wasm-unsafe-eval'`, the
+  visit counter host `static.cloudflareinsights.com` and the SHA-256 of each
+  inline script. JSON-LD data blocks are not hashed and do not run. Rapier's
+  physics engine needs `'wasm-unsafe-eval'`; JavaScript eval stays blocked.
+- **Native** the Android and iOS apps load `dist` without `_headers`, so the
+  bridge script Capacitor injects is unaffected.
+- **Check** a local Worker served the build and six pages, the Kinetic
+  editor included, loaded with no policy violation and a rendered canvas.
