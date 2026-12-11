@@ -1,4 +1,4 @@
-import { Color, Object3D, type Camera, type InstancedMesh, type Scene } from 'three';
+import { Color, type Camera, type Scene } from 'three';
 import { PARTS, type Kind, type Part } from '../shared/machine.ts';
 import { Hamsters } from './gpu-hamster-batch.ts';
 import { CAPACITY, createBatch, disposeBatch, type Batch } from './gpu-batch-factory.ts';
@@ -7,6 +7,7 @@ import { shapedSpec } from '../shared/machine-part-shape.ts';
 import { alongPart, beltShift, detailLevel } from './gpu-motion.ts';
 import type { RenderTier } from './scene-quality.ts';
 import { placeSpatial } from './gpu-spatial-pose.ts';
+import { placeInstance as place } from './gpu-instance-place.ts';
 
 /** Per-frame inputs: zoom for detail, played time for belts, parts a spatial pass draws see-through. */
 export type FrameInput = { scale?: number; playedMs?: number; skip?: ReadonlySet<string> };
@@ -15,22 +16,12 @@ export type SpatialPass = { camera: Camera; skip?: ReadonlySet<string> };
 export class PartBatches {
   private hamsters?: Hamsters;
   private readonly batches = new Map<Kind, Batch>();
-  private readonly transform = new Object3D();
   private readonly tint = new Color();
   readonly materials = new MaterialLibrary();
   constructor(
     private readonly scene: Scene,
     private readonly tier: RenderTier = 'high',
   ) {}
-
-  // A negative sx with sz = -1 turns the shape 180° about its vertical axis: a mirror that keeps its relief in front.
-  private place(m: InstancedMesh, i: number, x: number, y: number, z: number, angle: number, sx = 1, sy = 1, sz = 1) {
-    this.transform.position.set(x, y, z);
-    this.transform.rotation.set(0, 0, angle);
-    this.transform.scale.set(sx, sy, sz);
-    this.transform.updateMatrix();
-    m.setMatrixAt(i, this.transform.matrix);
-  }
 
   update(parts: Iterable<Part>, frame: FrameInput = {}) {
     const scale = frame.scale ?? 1;
@@ -59,15 +50,19 @@ export class PartBatches {
       const shaped = shapedSpec(part);
       const sx = shaped.w / spec.w;
       const sy = shaped.h / spec.h;
-      this.place(batch.mesh, index, part.x, -part.y, spec.sphere ? 0 : -batch.depth / 2, -part.a, sx, sy);
+      place(batch.mesh, index, part.x, -part.y, spec.sphere ? 0 : -batch.depth / 2, -part.a, sx, sy);
+      const shift = batch.family === 'conveyor' ? beltShift(part, frame.playedMs ?? 0) : 0;
       if (batch.detail) {
-        const [x, y] = alongPart(part, batch.family === 'conveyor' ? beltShift(part, frame.playedMs ?? 0) : 0);
+        const [x, y] = alongPart(part, shift);
         const turn = spec.mirror && part.flip ? -1 : 1;
-        this.place(batch.detail, index, x, y, 2, -part.a, sx * turn, sy, turn);
+        place(batch.detail, index, x, y, 2, -part.a, sx * turn, sy, turn);
       }
       if (batch.mount) {
-        const [x, y] = alongPart(part, spec.pivotOffset ?? 0);
-        this.place(batch.mount, index, x, y, -batch.depth - 2.5, 0);
+        // A conveyor's bottom run returns against its top run; a lever's stand stays upright behind it.
+        const belt = batch.family === 'conveyor';
+        const [x, y] = alongPart(part, belt ? -shift : (spec.pivotOffset ?? 0));
+        if (belt) place(batch.mount, index, x, y, 2, -part.a, sx, sy);
+        else place(batch.mount, index, x, y, -batch.depth - 2.5, 0);
       }
     }
     for (const [kind, batch] of this.batches) this.flush(batch, detailLevel(kind, scale));

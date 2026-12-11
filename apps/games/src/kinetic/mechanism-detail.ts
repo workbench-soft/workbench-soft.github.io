@@ -8,6 +8,7 @@ import { paintBalloon } from './balloon-detail.ts';
 import { paintPneumatic } from './pneumatic-detail.ts';
 import { paintPivot } from './pivot-detail.ts';
 import { canvasLabelCopy } from './canvas-label-copy.ts';
+import { paintBeltRuns } from './belt-detail.ts';
 
 export function mechanismDetail(g: CanvasRenderingContext2D, p: Part, selected: boolean) {
   if (p.kind === 'hamster' || p.kind === 'switchedHamster') {
@@ -49,14 +50,7 @@ export function mechanismDetail(g: CanvasRenderingContext2D, p: Part, selected: 
     g.lineTo(6, 4);
     g.stroke();
   } else if (d.belt !== undefined) {
-    for (let x = -d.w / 2 + 14; x < d.w / 2; x += 20) {
-      const dir = Math.sign(d.belt);
-      g.beginPath();
-      g.moveTo(x - 4 * dir, -6);
-      g.lineTo(x + 4 * dir, 0);
-      g.lineTo(x - 4 * dir, 6);
-      g.stroke();
-    }
+    paintBeltRuns(g, d.w, d.h, d.belt);
   } else if (p.kind === 'liftingBlock' || d.hoistRatio || d.winch || d.spring) {
     for (const x of d.winch || d.spring ? [0] : [-48, 48]) {
       g.beginPath();
