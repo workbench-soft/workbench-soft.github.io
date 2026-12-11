@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The Games deploy log names the deploy check that failed, such as a missing Worker binding or the HTTP status of the Worker settings request. Tool and network errors still show only their kind and code.
 - Kinetic spatial pose fields go back to the room's pose when the editor refuses an edit, so a field shows where the part really stands.
 - Kinetic fans blow harder in dense air and softer in thin air, and a pressed bellows shows its puff of air in 2D and 3D.
 - Kinetic light works in spatial 3D designs: sun windows, flashlights, mirrors, prisms and magnifiers trace their beams through the 3D world, a magnifier lights a fuse in depth, and the 3D editor draws the beams.
