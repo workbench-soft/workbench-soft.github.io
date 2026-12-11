@@ -6,6 +6,7 @@ import { watchHistory } from './kinetic-history-observer.ts';
 import { accessibleTarget } from './kinetic-a11y-focus.ts';
 import { accessibilitySmoke } from './kinetic-smoke-accessibility.ts';
 import { libraryShot } from './kinetic-library-browser-support.ts';
+import deNotice from '../src/kinetic/i18n/text/workbench-notice/de.ts';
 
 async function railTargets(page: Page) {
   const ids = await page
@@ -62,7 +63,9 @@ async function mobileBuild(browser: Browser, origin: string, locale: string) {
     await railTargets(page);
     await accessibleTarget(page, '#play', 44);
     await page.locator('#play').tap();
-    await page.waitForFunction(() => document.getElementById('mode')?.textContent === 'RUNNING');
+    // The phase label follows the page locale.
+    const running = locale.startsWith('de') ? deNotice.phases.running : 'RUNNING';
+    await page.waitForFunction((text) => document.getElementById('mode')?.textContent === text, running);
     await until(() => Math.abs((watch.positions.get(ball.id) ?? ball.x) - ball.x) > 5, 'Mobile starter ball rolls');
     console.log(
       'KINETIC_FIRST_BUILD_MOBILE ' + JSON.stringify({ locale, elapsedMs: performance.now() - start, parts: 2 }),
