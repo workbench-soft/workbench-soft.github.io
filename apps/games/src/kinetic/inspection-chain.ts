@@ -2,6 +2,7 @@ import { PARTS } from '../shared/machine.ts';
 import type { EditorState } from './state.ts';
 import { signalStatus } from './signal-model.ts';
 import { markStop } from './inspection-stop.ts';
+import { inspectionCopy } from './inspection-copy.ts';
 
 export type InspectionNode = {
   id: string;
@@ -37,7 +38,7 @@ export function inspectionChain(s: EditorState) {
       ...node,
       label: PARTS[part.kind].name,
       on: s.signals.has(node.id),
-      reason: signalStatus({ design: s.design, signals: s.signals, selected: node.id }) ?? 'No digital signal.',
+      reason: signalStatus({ design: s.design, signals: s.signals, selected: node.id }) ?? inspectionCopy().noSignal,
     });
     for (const from of incoming.get(node.id) ?? [])
       if (!seen.has(from))
