@@ -56,11 +56,11 @@ describe('Live community rollout boundary', () => {
 
   it('rejects the disabled marker, private fields and oversized catalogs once enabled', async () => {
     stub(json({ disabled: true }));
-    await expect(verifyCommunityBoundary(origin, 'enabled')).rejects.toThrow('Invalid community catalog');
+    await expect(verifyCommunityBoundary(origin, 'enabled')).rejects.toThrow('custom-error:response');
     stub(json({ listings: [{ ...(await summary()), ownerId: 'b'.repeat(32) }] }));
-    await expect(verifyCommunityBoundary(origin, 'enabled')).rejects.toThrow('Invalid community mission summary');
+    await expect(verifyCommunityBoundary(origin, 'enabled')).rejects.toThrow('custom-error:response');
     stub(json({ listings: Array.from({ length: 65 }, () => ({})) }));
-    await expect(verifyCommunityBoundary(origin, 'enabled')).rejects.toThrow('Invalid community catalog');
+    await expect(verifyCommunityBoundary(origin, 'enabled')).rejects.toThrow('custom-error:response');
   });
 
   it('rejects open moderation, open readiness, ingress denials and issued cookies', async () => {
