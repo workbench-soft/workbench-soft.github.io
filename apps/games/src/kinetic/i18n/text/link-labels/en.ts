@@ -1,0 +1,16 @@
+export default {
+  missing: 'Missing part',
+  hoseOut: 'AIR OUT hose to {name}',
+  hoseIn: 'AIR IN hose from {name}',
+  wireTo: 'Wire to {name}',
+  wireFrom: 'Wire from {name}',
+  hoistLeft: 'Left hoist port to {name}',
+  hoistRight: 'Right hoist port to {name}',
+  weld: 'Rigid joint to {name}',
+  rack: 'Rack drive to {name}',
+  rope: 'Rope ({length} px) to {name}',
+  gear: 'Gear to {name}',
+  belt: 'Belt to {name}',
+  spring: 'Spring to {name}',
+  choose: 'Choose a connection to remove.',
+};
