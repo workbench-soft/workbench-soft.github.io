@@ -1,6 +1,8 @@
 import type { PartTexts } from '../../../part-text-copy.ts';
 import p1 from './de-1.ts';
 import p2 from './de-2.ts';
+import p3 from './de-3.ts';
+import p4 from './de-4.ts';
 
 /** Part names and descriptions in de, merged from batches. */
-export default { ...p1, ...p2 } satisfies PartTexts;
+export default { ...p1, ...p2, ...p3, ...p4 } satisfies PartTexts;
