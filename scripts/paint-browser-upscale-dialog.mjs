@@ -11,6 +11,10 @@ export async function verifyUpscaleDialog(browser, url) {
     await form.waitFor();
     const model = form.locator('#upscaleModel');
     await model.selectOption('general');
+    const processing = form.locator('#upscaleProcessingLocation');
+    assert.equal(await model.getAttribute('aria-describedby'), 'upscaleProcessingLocation');
+    assert.match(await processing.textContent(), /Local processing: your image stays on this device/);
+    assert.match(await dialog.textContent(), /private SeedVR2\s+sends the image/);
     await form.locator('#upscaleFactor').selectOption('2');
     await page.waitForFunction(() => /1920 × 1200/.test(document.getElementById('upscaleDimensions')?.textContent));
     assert.equal(await form.locator('#upscaleDimensions[data-paint-react]').count(), 1);
@@ -62,6 +66,18 @@ export async function verifyUpscaleDialog(browser, url) {
     assert.ok(await dialog.evaluate((node) => node.scrollWidth <= node.clientWidth + 1));
     await form.locator('#upscaleClose').click();
     await dialog.waitFor({ state: 'hidden' });
+    await page.route('**/paint/seedvr2/status', (route) => route.fulfill({ json: { available: true } }));
+    await page.locator('#upscale').click();
+    await dialog.waitFor();
+    await page.waitForFunction(() => !document.getElementById('seedvr2Option')?.disabled);
+    await model.selectOption('seedvr2');
+    assert.match(await processing.textContent(), /Private processing: your image is sent to your configured ComfyUI/);
+    assert.equal(await form.locator('#seedvr2Settings').isVisible(), true);
+    await model.selectOption('general');
+    assert.match(await processing.textContent(), /Local processing: your image stays on this device/);
+    await form.locator('#upscaleClose').click();
+    await dialog.waitFor({ state: 'hidden' });
+    console.log('React upscale discloses local and private model processing locations');
   } finally {
     await page.close();
   }

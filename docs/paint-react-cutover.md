@@ -163,6 +163,16 @@ browser dialog regression checks unique role/name matches for all three model
 rows without downloading or deleting assets. Hosted browser results and
 physical assistive-technology acceptance remain separate.
 
+### Upscale processing disclosure (P01/P21)
+
+The React dialog distinguishes local inference (image remains on the device;
+model assets may be downloaded) from private SeedVR2, which sends the image
+to the configured ComfyUI instance. The selected-model description is linked
+to the model selector and announced when selection changes. The compiled
+browser regression simulates private availability, checks both descriptions
+and returns to a local model without invoking inference or uploading images.
+Actual private inference and physical-device acceptance remain separate.
+
 ## Physical Windows acceptance
 
 Use a disposable test image/project; do not clear the browser profile, IndexedDB or existing model cache. On the actual Windows device, start PowerShell in the workspace root. With internet connected, launch the normal Paint shortcut or run:
