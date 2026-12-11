@@ -25,12 +25,10 @@ function blockedReason(s: State, status: SaveStatus | undefined, view?: HistoryV
   if (s.member.role === 'viewer') return t.viewer;
   if (runBlocked(s)) return t.runBlocked;
   if (s.phase !== 'edit') return t.reset;
-  if (!supportsHistoryEdits(s.revision))
-    return t.unsupported;
+  if (!supportsHistoryEdits(s.revision)) return t.unsupported;
   if (status === 'error') return t.storageError;
   if (!status || status === 'loading') return t.storageLoading;
-  if (status !== 'saved' && status !== 'conflict' && status !== 'rejected')
-    return t.pending;
+  if (status !== 'saved' && status !== 'conflict' && status !== 'rejected') return t.pending;
   if (!view || view.actorId !== s.member.participantId) return t.waiting;
   return '';
 }

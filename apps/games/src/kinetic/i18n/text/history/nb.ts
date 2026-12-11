@@ -2,7 +2,6 @@ import { forms } from '../../count-text.ts';
 import type en from './en.ts';
 
 export default {
-    'Lokale prosjekter bruker lagrede versjoner. Åpne Lokale prosjekter for å gjenopprette en tidligere versjon.',
   reconnect: 'Koble til på nytt for å bruke den lagrede redigeringshistorikken.',
   membership: 'Redigeringshistorikk krever medlemskap i rommet.',
   viewer: 'Medlemmer med bare visning kan ikke angre eller gjøre om endringer.',

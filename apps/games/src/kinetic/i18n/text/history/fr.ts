@@ -2,7 +2,6 @@ import { forms } from '../../count-text.ts';
 import type en from './en.ts';
 
 export default {
-    'Les projets locaux utilisent des versions enregistrées. Ouvre Projets locaux pour restaurer une version antérieure.',
   reconnect: 'Reconnecte-toi pour utiliser ton historique de modifications.',
   membership: 'Il faut être membre de la salle pour utiliser l’historique.',
   viewer: 'Les spectateurs ne peuvent pas annuler ni rétablir de modifications.',

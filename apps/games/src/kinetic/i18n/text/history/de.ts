@@ -2,7 +2,6 @@ import { forms } from '../../count-text.ts';
 import type en from './en.ts';
 
 export default {
-    'Lokale Projekte nutzen gespeicherte Versionen. Öffne Lokale Projekte, um eine frühere Version wiederherzustellen.',
   reconnect: 'Verbinde dich neu, um deinen gespeicherten Verlauf zu nutzen.',
   membership: 'Für den Bearbeitungsverlauf ist eine Raummitgliedschaft nötig.',
   viewer: 'Zuschauer können Änderungen nicht rückgängig machen oder wiederholen.',

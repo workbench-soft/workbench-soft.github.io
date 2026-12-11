@@ -2,7 +2,6 @@ import { forms } from '../../count-text.ts';
 import type en from './en.ts';
 
 export default {
-    'ローカルプロジェクトは保存した版を使います。以前の版に戻すには「ローカルプロジェクト」を開いてください。',
   reconnect: '保存した編集履歴を使うには再接続してください。',
   membership: '編集履歴を使うにはルームへの参加が必要です。',
   viewer: '閲覧専用メンバーは編集を元に戻したりやり直したりできません。',
