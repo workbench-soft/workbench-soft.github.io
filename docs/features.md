@@ -11,6 +11,16 @@ the rules on the server and explains disabled controls.
 Guide: [Shared rooms](../apps/games/docs/kinetic-collaboration.md).
 Spec: [Collaboration core](../specs/kinetic-studio/collaboration-core.md).
 
+## Kinetic tunnels, zones and doors in depth
+
+In a spatial mission a tunnel runs in all three axes with four walls, and a
+niche can sit in any of them, the ceiling too. No-build, build-only, gate and
+hazard zones are boxes in depth. A door slides open while its switch is
+pressed. Walls that hide the chosen part or the running ball turn see-through.
+
+Guide: [Kinetic campaign](../apps/games/docs/kinetic-campaign.md).
+Spec: [Walled challenges](../specs/kinetic-studio/15-walled-challenges.md).
+
 ## Kinetic Workshop Classics chapter
 
 Chapter 13 of the campaign holds 15 long chain missions built from the W18

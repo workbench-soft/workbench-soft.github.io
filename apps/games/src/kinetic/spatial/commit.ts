@@ -39,16 +39,11 @@ export function placeSpatial(s: EditorState, center: Vec3, q: Quat): boolean {
     updateFeedback('notice', preview.reason);
     return false;
   }
-  const part: Part = {
-    ...preview.part,
-    x: center[0],
-    y: center[1],
-    z: center[2],
-    q: partQuat(q),
-    a: 0,
-    id: crypto.randomUUID(),
-  };
-  const found = placementRefusal(s, part);
+  const pose = preview.seated ? {} : { x: center[0], y: center[1], z: center[2], q: partQuat(q), a: 0 };
+  const part: Part = { ...preview.part, ...pose, id: crypto.randomUUID() };
+  // A part in a niche fills the pocket, so only other parts can block it, as the server judges.
+  const others = sceneSolids(s, part.id).filter((solid) => !preview.seated || !solid.wall);
+  const found = refusal(partSolid(part), others, BUILD_SPACE);
   if (found) {
     explainRefusal(s, found);
     return false;

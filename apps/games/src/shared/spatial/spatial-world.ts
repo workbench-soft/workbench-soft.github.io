@@ -12,7 +12,8 @@ import { spatialLightUpdater } from './spatial-light.ts';
 import { connectSpatialMechanism } from './spatial-joints.ts';
 import { connectSpatialLinks } from './spatial-links.ts';
 import { spatialColliders } from './spatial-shape.ts';
-import { createSpatialTerrain } from './spatial-terrain.ts';
+import { createSpatialTerrain, type SpatialDoor } from './spatial-terrain.ts';
+import { spatialTerrainObserver } from './spatial-terrain-observer.ts';
 
 export { writeBack, type SpatialEntry } from './spatial-body.ts';
 /** Same pull as the planar world at normal gravity: 560 px/s² down the screen's y axis. */
@@ -25,6 +26,9 @@ export type SpatialSimulation = {
   colliders: Map<number, Body>;
   /** Work before each solver step: fan and magnet forces, then G10 light. */
   update: () => void;
+  doors: SpatialDoor[];
+  /** Work after each step: sensors, A11 doors, gate and hazard events. */
+  observe: () => void;
 };
 
 const simulations = new WeakMap<Body[], SpatialSimulation>();
@@ -48,10 +52,11 @@ export function createSpatialWorld(items: Body[], links: Link[] = []): SpatialSi
     return { model, body };
   });
   connectSpatialLinks(R, world, bodies, items, links);
-  createSpatialTerrain(R, world, items);
+  const doors = createSpatialTerrain(R, world, items);
   startContactHistory(items);
   const update = spatialUpdater(world, entries, items, colliders);
-  return { world, entries, events: new R.EventQueue(true), colliders, update };
+  const observe = spatialTerrainObserver(world, entries, items, doors, colliders);
+  return { world, entries, events: new R.EventQueue(true), colliders, update, doors, observe };
 }
 
 /** The work of each tick before the solver step: fan and magnet forces, then G10 light. */
@@ -80,6 +85,7 @@ export function stepSpatial(items: Body[], links: Link[] = []) {
   simulation.world.step(simulation.events);
   for (const entry of simulation.entries) writeBack(entry);
   recordSpatialContacts(items, simulation);
+  simulation.observe();
 }
 
 /** Replaces the world after a snapshot restore; the model array keeps its identity. */

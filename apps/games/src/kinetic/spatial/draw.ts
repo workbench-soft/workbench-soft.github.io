@@ -8,6 +8,7 @@ import type { SpatialRuntime } from './runtime.ts';
 import { FLOOR_Y, spatialSession } from './session.ts';
 import { bounds, type Solid } from './solid.ts';
 import { partSolid } from './solids.ts';
+import { cutWalls, runningFocus } from './terrain-cut.ts';
 import type { SpatialView, Vec3 } from './types.ts';
 
 const AXIS: Record<Exclude<SpatialView, 'perspective'>, { axis: 0 | 1 | 2; sign: 1 | -1 }> = {
@@ -39,7 +40,7 @@ export function drawSpatial(s: EditorState, runtime: SpatialRuntime, now: number
   const solids = [...s.current.values()].map(partSolid);
   const selected = solids.find((solid) => solid.id === s.selected) ?? null;
   const ghost = session.ghost && { id: 'ghost', center: session.ghost.center, q: session.ghost.q, half: ghostHalf(s) };
-  const focus = ghost ?? selected;
+  const focus = ghost ?? selected ?? runningFocus(s);
   const eye: Vec3 = [camera.position.x, -camera.position.y, camera.position.z];
   const cut = focus ? new Set(occluders(eye, focus.center, solids, new Set([focus.id]))) : new Set<string>();
   const range = depthRange(solids, session.view);
@@ -58,6 +59,7 @@ export function drawSpatial(s: EditorState, runtime: SpatialRuntime, now: number
   const editable = canEditScene(s) && !s.running;
   stage.update(FLOOR_Y, selected, ghost && { solid: ghost, refused: !!session.ghost?.refusal }, editable);
   seeThrough.draw(bodies);
+  cutWalls(s, eye, focus);
   const view = { width: s.width, height: s.height, scale: session.scale, ox: 0, oy: 0, yaw: 0, pitch: 0 };
   s.scene.render(s.current.values(), view, s.running, now, { camera, skip: new Set([...cut, ...hidden]) });
   paintSpatialBeams(s, camera);

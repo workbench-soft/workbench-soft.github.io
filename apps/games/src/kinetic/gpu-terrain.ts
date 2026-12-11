@@ -1,54 +1,28 @@
-import { ExtrudeGeometry, Group, Mesh, MeshStandardMaterial, Shape, type Scene } from 'three';
+import { Group, LineSegments, Mesh, MeshStandardMaterial, type Material, type Scene } from 'three';
 import type { Level } from '../shared/machine-level-types.ts';
 import { getLevel } from '../shared/machine-levels.ts';
 import type { TerrainMaterial, TerrainPiece } from '../shared/machine-terrain-types.ts';
 import { resolveTerrain } from '../shared/machine-terrain-resolve.ts';
-import { terrainPolygons } from '../shared/machine-terrain-geometry.ts';
-import { doorShift } from '../shared/machine-terrain-doors.ts';
+import { doorPosition } from '../shared/machine-terrain-door-pose.ts';
+import { terrainMarks } from './gpu-terrain-marks.ts';
+import { look, pieceMesh } from './gpu-terrain-mesh.ts';
 
-const COLORS: Record<TerrainMaterial, number> = {
-  stone: 0x6b7380,
-  brick: 0x8c4536,
-  wood: 0x8a6238,
-  dirt: 0x6a5238,
-  metal: 0x6d8b9a,
-  rubber: 0x4a3c4d,
-};
-const DEPTH = 48;
-type Built = { level: Level; group: Group; doors: { mesh: Mesh; piece: TerrainPiece }[] };
+type Built = { level: Level; group: Group; walls: Map<string, Mesh>; doors: { mesh: Mesh; piece: TerrainPiece }[] };
 const built = new WeakMap<Scene, Built>();
 export type TerrainView = { level?: number; signals?: ReadonlySet<string> };
 
-// One extruded mesh per wall piece, in three's y-up space.
-function pieceMesh(piece: TerrainPiece, materials: Map<TerrainMaterial, MeshStandardMaterial>) {
-  const shapes = terrainPolygons(piece).map((poly) => {
-    const shape = new Shape();
-    poly.forEach(([x, y], i) => (i ? shape.lineTo(x - piece.x, piece.y - y) : shape.moveTo(x - piece.x, piece.y - y)));
-    return shape;
-  });
-  const depth = piece.size.d ?? DEPTH;
-  const geometry = new ExtrudeGeometry(shapes, { depth, bevelEnabled: false }).translate(0, 0, -depth / 2);
-  let material = materials.get(piece.material);
-  if (!material)
-    materials.set(piece.material, (material = new MeshStandardMaterial({ color: COLORS[piece.material] })));
-  const mesh = new Mesh(geometry, material);
-  mesh.position.set(piece.x, -piece.y, piece.z ?? 0);
-  mesh.receiveShadow = true;
-  return mesh;
-}
-
 function dispose(entry: Built) {
   entry.group.removeFromParent();
-  const materials = new Set<MeshStandardMaterial>();
+  const materials = new Set<Material>();
   entry.group.traverse((node) => {
-    if (!(node instanceof Mesh)) return;
+    if (!(node instanceof Mesh) && !(node instanceof LineSegments)) return;
     node.geometry.dispose();
-    materials.add(node.material as MeshStandardMaterial);
+    if (!(node.material instanceof MeshStandardMaterial)) materials.add(node.material as Material);
   });
   for (const material of materials) material.dispose();
 }
 
-// Rebuilds the walls when the level changes and slides doors by the signals.
+// Rebuilds the walls and marks when the level changes and slides doors by the signals.
 // The board view is the editor state, which also carries the level and signals.
 export function syncTerrainMeshes(scene: Scene, board: object) {
   const view = board as TerrainView;
@@ -62,18 +36,29 @@ export function syncTerrainMeshes(scene: Scene, board: object) {
   if (!level) return;
   if (!entry) {
     const group = new Group();
-    const materials = new Map<TerrainMaterial, MeshStandardMaterial>();
+    const walls = new Map<string, Mesh>();
     const doors: Built['doors'] = [];
     for (const piece of resolveTerrain(level).terrain) {
-      const mesh = pieceMesh(piece, materials);
+      const mesh = pieceMesh(scene, piece);
       group.add(mesh);
+      walls.set(piece.id, mesh);
       if (piece.door) doors.push({ mesh, piece });
     }
+    group.add(terrainMarks(level));
     scene.add(group);
-    built.set(scene, (entry = { level, group, doors }));
+    built.set(scene, (entry = { level, group, walls, doors }));
   }
   for (const { mesh, piece } of entry.doors) {
-    const { dx, dy } = doorShift(piece, view.signals?.has(piece.door!.signalFrom) ? 1 : 0);
-    mesh.position.set(piece.x + dx, -(piece.y + dy), piece.z ?? 0);
+    const [x, y, z] = doorPosition(piece, view.signals?.has(piece.door!.signalFrom) ? 1 : 0);
+    mesh.position.set(x, -y, z);
+  }
+}
+
+/** S3D05 cut: walls between the camera and the focus turn see-through; the rest stay solid. */
+export function cutTerrain(scene: Scene, ids: ReadonlySet<string>, opacity: number) {
+  for (const [id, mesh] of built.get(scene)?.walls ?? []) {
+    const { solid, clear } = look(scene, mesh.userData.material as TerrainMaterial);
+    clear.opacity = opacity;
+    mesh.material = ids.has(id) ? clear : solid;
   }
 }

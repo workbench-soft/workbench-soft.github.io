@@ -38,7 +38,9 @@ export function placementPreview(s: EditorState, point: PlacementPoint, status?:
   const terrain = bounds || !hasPlacementRules(level) ? undefined : placementIssue(level!, part, s.design.parts);
   const near = terrain === 'terrain-socket-kind' ? nearbySocket(level!, part)?.accepts : undefined;
   const reason = baseReason || bounds || (terrain ? placementText(terrain, s.level, near) : '');
-  return { part, snap: { ...snap, x: part.x, y: part.y }, reason, valid: !reason, finite, terrain };
+  // `seated` marks a part that took a niche pose; a spatial placement keeps that pose.
+  const seated = part !== free;
+  return { part, snap: { ...snap, x: part.x, y: part.y }, reason, valid: !reason, finite, terrain, seated };
 }
 
 export function placementDescription(s: Pick<EditorState, 'placement'>) {
