@@ -31,7 +31,7 @@ const advanced: Arch['features'] = {
   Settings:
     '小さな値は expo-sqlite のキーバリュー保存にあり、起動時に読みます。NAS のパスワードは安全な保存場所にあります。',
   'Duplicates on the NAS':
-    'インデックスのクエリが NAS のファイルを撮影時刻とサイズでまとめます。WebDAV でバイトを比べて各組を確かめてから、コピーを NAS のごみ箱へ移します。',
+    'インデックスは NAS のファイルを撮影時刻とサイズでまとめます。オプションの NAS インデクサーは SHA-256 で内容を確認します。インデクサーが利用できないときは WebDAV でファイルのバイトを比べます。',
   Updates:
     '共有の更新パッケージが最新の GitHub リリースを読み、Android のインストーラーを開きます。Google Play 版はこれを空の代替に差し替えます。',
   'Light, blur and fonts':

@@ -29,7 +29,7 @@ const advanced: Arch['features'] = {
     'Kotlin으로 만든 로컬 Expo 모듈이 한 번의 허락으로 카메라 폴더를 읽습니다. 그 파일은 NAS 파일과 같은 색인에 들어갑니다.',
   Settings: '작은 값은 expo-sqlite의 키값 저장소에 있고 시작할 때 읽습니다. NAS 비밀번호는 보안 저장소에 있습니다.',
   'Duplicates on the NAS':
-    '색인 조회가 NAS 파일을 촬영 시각과 크기로 묶습니다. WebDAV로 바이트를 비교해 쌍을 확인한 뒤에야 사본이 NAS 휴지통으로 갑니다.',
+    '색인은 NAS 파일을 촬영 시각과 크기로 묶습니다. 선택 사항인 NAS 색인기는 SHA-256으로 내용을 확인합니다. 색인기를 사용할 수 없으면 WebDAV로 파일의 바이트를 비교합니다.',
   Updates:
     '공유 업데이트 패키지가 최신 GitHub 릴리스를 읽고 Android 설치 관리자를 엽니다. Google Play 빌드는 이를 빈 대체 모듈로 바꿉니다.',
   'Light, blur and fonts':
