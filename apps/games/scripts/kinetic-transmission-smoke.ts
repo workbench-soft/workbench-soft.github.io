@@ -52,11 +52,11 @@ export async function transmissionSmoke(a: Page, b: Page) {
     await page.waitForFunction(() => JSON.parse(localStorage.getItem('kinetic-completed') ?? '[]').includes(-19));
     await page.waitForFunction(() => {
       const progress = document.getElementById('campaign-progress')?.textContent ?? '';
-      return /[1-9]\d* personal completions verified in this room/.test(progress);
+      return /[1-9]\d* personal completions? verified in this room/.test(progress);
     });
-    assert.match((await page.locator('#campaign-progress').textContent()) ?? '', /missions completed on this device/);
+    assert.match((await page.locator('#campaign-progress').textContent()) ?? '', /missions? completed on this device/);
   }
-  const shared = (await a.locator('#campaign-progress').textContent())?.match(/(\d+) missions completed in this room/);
+  const shared = (await a.locator('#campaign-progress').textContent())?.match(/(\d+) missions? completed in this room/);
   assert.ok(shared && Number(shared[1]) > 0);
   assert.match((await b.locator('#campaign-progress').textContent()) ?? '', new RegExp(shared[0]));
   assert.equal(await a.locator('#goal-progress').textContent(), '1 / 1 objectives complete');

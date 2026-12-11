@@ -76,7 +76,7 @@ export async function libraryLayoutSmoke(page: Page) {
   for (const control of [
     page.getByRole('button', { name: 'Expand all', exact: true }),
     page.getByRole('button', { name: 'Collapse all', exact: true }),
-    page.locator('.library-category[data-family="Balls"] > summary'),
+    page.locator('.library-category[data-family="balls"] > summary'),
     ball,
   ]) {
     await page.keyboard.press('Tab');

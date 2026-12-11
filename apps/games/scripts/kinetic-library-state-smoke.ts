@@ -9,7 +9,7 @@ export async function libraryStateSmoke(page: Page) {
   const search = page.locator('#parts-search');
   const collection = page.getByRole('combobox', { name: 'Part collection' });
   const ball = page.locator('[data-kind="ball"]');
-  const balls = page.locator('.library-category[data-family="Balls"]');
+  const balls = page.locator('.library-category[data-family="balls"]');
   await page.getByRole('button', { name: 'Collapse all', exact: true }).click();
   await ball.waitFor({ state: 'hidden' });
   assert.equal(await balls.getAttribute('open'), null);
