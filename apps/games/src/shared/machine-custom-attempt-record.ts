@@ -5,22 +5,30 @@ import { PRIVATE_MISSION_BYTES } from './machine-custom-draft-import.ts';
 import type { PlayerChallenge } from './machine-custom-player.ts';
 import { playerDesign } from './machine-custom-player-attempt.ts';
 import { decodePlayerChallenge } from './machine-custom-player-import.ts';
+import type { ReferenceWire } from './machine-puzzle-builder.ts';
+import { copyWire } from './machine-custom-connections.ts';
 
 export type PlayerAttempt = {
   schemaVersion: 1;
   kind: 'kinetic-player-attempt';
   challenge: PlayerChallenge;
   placed: Part[];
+  wires?: ReferenceWire[];
 };
 
-export function createPlayerAttempt(input: unknown, placed: readonly Part[]): PlayerAttempt {
+export function createPlayerAttempt(
+  input: unknown,
+  placed: readonly Part[],
+  wires: readonly ReferenceWire[] = [],
+): PlayerAttempt {
   const challenge = decodePlayerChallenge(input);
-  const design = playerDesign(challenge, placed);
+  const design = playerDesign(challenge, placed, wires);
   return {
     schemaVersion: 1,
     kind: 'kinetic-player-attempt',
     challenge,
     placed: design.parts.slice(challenge.level.parts.length),
+    ...(wires.length ? { wires: wires.map(copyWire) } : {}),
   };
 }
 
@@ -30,7 +38,8 @@ export function decodePlayerAttempt(value: unknown): PlayerAttempt {
     throw Error('Invalid or unsupported player attempt.');
   const additions = { parts: value.placed, links: [] };
   if (!isBlueprint(additions)) throw Error('Invalid or unsupported player attempt.');
-  const attempt = createPlayerAttempt(value.challenge, additions.parts);
+  // Connection pairs are checked by the shared builder inside createPlayerAttempt.
+  const attempt = createPlayerAttempt(value.challenge, additions.parts, (value.wires ?? []) as ReferenceWire[]);
   if (!matchesMissionValue(value, attempt)) throw Error('Invalid or unsupported player attempt.');
   return attempt;
 }

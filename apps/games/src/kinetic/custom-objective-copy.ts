@@ -32,6 +32,8 @@ const en = {
     hint: 'Write a hint before sharing it with players.',
     solution: 'The shared solution does not complete the mission.',
     lineage: 'Choose one of your own earlier revisions.',
+    connection: 'These parts cannot be connected.',
+    connectionBudget: 'Keep each kind of connection within its budget.',
   },
 };
 export type ObjectiveText = typeof en;

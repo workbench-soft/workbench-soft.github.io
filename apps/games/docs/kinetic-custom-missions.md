@@ -535,7 +535,8 @@ equals what the reference uses. The author may raise any of them up to the
 
 A file never states a connection's type. One shared builder,
 `machine-custom-connections.ts`, rebuilds each link from its endpoints with
-the campaign connection rules, then checks the per-kind budgets. A draft
+the campaign connection rules, then checks the per-kind budgets. Rope,
+spring and joint lengths follow the part positions. A draft
 whose rebuilt type differs from the captured one is rejected. Reference
 validation, player tests, imported attempts, remixes and server publication
 all use that builder. Nearby search stays limited to attempts without

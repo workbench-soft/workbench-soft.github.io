@@ -13,6 +13,7 @@ import { decodeCustomInventory } from './machine-custom-inventory.ts';
 import type { PlayerChallenge } from './machine-custom-player.ts';
 import { decodePlayerReveal } from './machine-custom-reveal.ts';
 import { customLineageField } from './machine-custom-lineage.ts';
+import { levelConnections } from './machine-custom-connections.ts';
 
 function invalid(): never {
   throw Error('Invalid or unsupported player challenge.');
@@ -50,8 +51,9 @@ export function decodePlayerChallenge(value: unknown): PlayerChallenge {
   } catch {
     invalid();
   }
-  let reveal;
+  let reveal, connections;
   try {
+    connections = levelConnections(level);
     reveal = { ...decodePlayerReveal(value, budget), ...customLineageField(value.previousRevisionId) };
   } catch {
     invalid();
@@ -70,6 +72,7 @@ export function decodePlayerChallenge(value: unknown): PlayerChallenge {
       goals,
       budget,
       inventory: decodeCustomInventory(level.inventory, budget),
+      ...connections,
     },
     ...reveal,
   };

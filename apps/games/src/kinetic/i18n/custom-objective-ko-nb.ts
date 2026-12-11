@@ -30,6 +30,8 @@ export const objectiveKoNb: Record<'ko' | 'nb', ObjectiveLangText> = {
       hint: '공유하기 전에 힌트를 작성하세요.',
       solution: '공유한 해답으로는 미션을 완료할 수 없습니다.',
       lineage: '자신의 이전 리비전 중 하나를 고르세요.',
+      connection: '이 부품들은 연결할 수 없습니다.',
+      connectionBudget: '각 연결 종류를 예산 안에서 사용하세요.',
     },
   },
   nb: {
@@ -60,6 +62,8 @@ export const objectiveKoNb: Record<'ko' | 'nb', ObjectiveLangText> = {
       hint: 'Skriv et hint før du deler det.',
       solution: 'Den delte løsningen fullfører ikke oppdraget.',
       lineage: 'Velg en av dine tidligere revisjoner.',
+      connection: 'Disse delene kan ikke kobles sammen.',
+      connectionBudget: 'Hold hver tilkoblingstype innenfor budsjettet.',
     },
   },
 };

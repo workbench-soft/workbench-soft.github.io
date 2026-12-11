@@ -15,7 +15,7 @@ export async function executeCustomMissionJob(value: unknown): Promise<CustomMis
   }
   if (value.kind === 'attempt' && Object.hasOwn(value, 'attempt')) {
     const attempt = decodePlayerAttempt(value.attempt);
-    return runPlayerAttempt(attempt.challenge, attempt.placed);
+    return runPlayerAttempt(attempt.challenge, attempt.placed, undefined, attempt.wires);
   }
   if (value.kind === 'search' && Object.hasOwn(value, 'attempt')) return searchCustomAlternative(value.attempt);
   throw Error('Invalid mission worker job.');

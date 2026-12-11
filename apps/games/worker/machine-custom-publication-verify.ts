@@ -8,6 +8,7 @@ import { playerDesign, runPlayerAttempt } from '../src/shared/machine-custom-pla
 import { digest } from '../src/shared/machine-mission-rule-digest.ts';
 import type { Part } from '../src/shared/machine.ts';
 import { objectiveError } from '../src/shared/machine-custom-goals.ts';
+import type { ReferenceWire } from '../src/shared/machine-puzzle-builder.ts';
 
 export type CustomRevision = {
   schemaVersion: 1;
@@ -18,6 +19,7 @@ export type CustomReference = {
   schemaVersion: 1;
   revisionId: string;
   placed: Part[];
+  wires?: ReferenceWire[];
   ticks: number;
   referenceHash: string;
 };
@@ -41,7 +43,7 @@ function canonicalSubmission(input: unknown) {
     throw Error('Player attempt belongs to another mission revision.');
   const issue =
     mechanicalRunIssue(playerDesign(challenge, []), -1) ??
-    mechanicalRunIssue(playerDesign(challenge, attempt.placed), -1);
+    mechanicalRunIssue(playerDesign(challenge, attempt.placed, attempt.wires), -1);
   if (issue) throw Error(issue);
   return { challenge, attempt };
 }
@@ -51,7 +53,7 @@ async function requireSharedSolution(challenge: PlayerChallenge, signal?: AbortS
   if (!challenge.solution) return;
   let shared;
   try {
-    shared = await runPlayerAttempt(challenge, challenge.solution, signal);
+    shared = await runPlayerAttempt(challenge, challenge.solution, signal, challenge.solutionWires);
   } catch {
     shared = undefined;
   }
@@ -71,13 +73,14 @@ export async function verifyCustomPublication(input: unknown, signal?: AbortSign
     );
   }
   const { challenge, attempt } = submission;
-  const result = await runPlayerAttempt(challenge, attempt.placed, signal);
+  const result = await runPlayerAttempt(challenge, attempt.placed, signal, attempt.wires);
   signal?.throwIfAborted();
   if (result.kind !== 'solved') return result;
   await requireSharedSolution(challenge, signal);
   const revisionId = await digest(challenge);
   const revision: CustomRevision = { schemaVersion: 1, revisionId, challenge };
-  const proof = { revisionId, placed: attempt.placed, ticks: result.ticks };
+  const wires = attempt.wires ? { wires: attempt.wires } : {};
+  const proof = { revisionId, placed: attempt.placed, ...wires, ticks: result.ticks };
   const reference: CustomReference = { schemaVersion: 1, ...proof, referenceHash: await digest(proof) };
   signal?.throwIfAborted();
   return { kind: 'verified', revision, reference } as const;

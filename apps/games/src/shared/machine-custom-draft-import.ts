@@ -8,6 +8,7 @@ import { isCustomBuildArea } from './machine-custom-build-area.ts';
 import { customDraftStock, customStockOverride } from './machine-custom-stock.ts';
 import { isCustomTickLimit } from './machine-custom-time.ts';
 import { extraGoalsFromLevel } from './machine-custom-goals.ts';
+import { connectionOverride, connectionUse, customLinks, levelConnections } from './machine-custom-connections.ts';
 
 export const PRIVATE_MISSION_BYTES = 256 * 1024;
 export type PrivateMissionEditor = { design: Blueprint; options: CustomDraftOptions };
@@ -16,18 +17,14 @@ function invalid(): never {
   throw Error('Invalid or unsupported private delivery mission.');
 }
 
-// Only the connection-free v1 authoring format is supported. Rebuild
+// Only the v1 authoring format is supported. Rebuild
 // the source order from its generated IDs and validate by re-creating the draft.
 export function reopenPrivateMission(value: unknown): PrivateMissionEditor {
   if (!isMissionRecord(value) || value.schemaVersion !== 1 || value.visibility !== 'private') invalid();
-  const buildArea = value.buildArea;
+  const { buildArea, maxTicks, sourceRevisionId, level, solution } = value;
   if (buildArea !== undefined && !isCustomBuildArea(buildArea)) invalid();
-  const maxTicks = value.maxTicks;
   if (maxTicks !== undefined && !isCustomTickLimit(maxTicks)) invalid();
-  const sourceRevisionId = value.sourceRevisionId;
   if (sourceRevisionId !== undefined && !isCustomRevisionId(sourceRevisionId)) invalid();
-  const level = value.level;
-  const solution = value.solution;
   if (!isMissionRecord(level) || !Array.isArray(level.parts) || !Array.isArray(solution)) invalid();
   if (level.parts.length + solution.length > LIMIT) invalid();
   const captured = { parts: [...level.parts, ...solution], links: [] };
@@ -55,7 +52,8 @@ export function reopenPrivateMission(value: unknown): PrivateMissionEditor {
     .map(copyPart)
     .toSorted((a, b) => Number(a.id.split('-')[1]) - Number(b.id.split('-')[1]));
   if (parts.some((part, i) => part.id !== 'challenge-' + i && part.id !== 'solution-' + i)) invalid();
-  const design: Blueprint = { parts, links: [] };
+  const links = customLinks(parts, value.solutionWires ?? []);
+  const design: Blueprint = { parts, links };
   const reference = parts.filter((part) => part.id.startsWith('solution-'));
   let stock;
   try {
@@ -76,6 +74,7 @@ export function reopenPrivateMission(value: unknown): PrivateMissionEditor {
     ...(maxTicks !== undefined ? { maxTicks } : {}),
     ...(sourceRevisionId ? { sourceRevisionId } : {}),
     ...draftFieldsFrom(value),
+    ...connectionOverride(connectionUse(links), levelConnections(level)),
     title: level.title,
     description: level.description,
     hint: level.hint,

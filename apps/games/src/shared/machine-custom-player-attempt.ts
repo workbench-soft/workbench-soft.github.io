@@ -7,10 +7,12 @@ import { mechanicalRunIssue } from './machine-run-validation.ts';
 import { solveCustomLevel } from './machine-custom-draft-verify.ts';
 import { decodePlayerChallenge } from './machine-custom-player-import.ts';
 import type { PlayerChallenge } from './machine-custom-player.ts';
+import type { ReferenceWire } from './machine-puzzle-builder.ts';
+import { customLinks, levelConnections } from './machine-custom-connections.ts';
 
 // Starting parts are never accepted from a player. Only a bounded set of
-// additional parts is supplied, and this preview format has no connections.
-export function playerDesign(challenge: PlayerChallenge, placed: readonly Part[]): Blueprint {
+// additional parts and connections within the per-kind budgets is supplied.
+export function playerDesign(challenge: PlayerChallenge, placed: readonly Part[], wires: unknown = []): Blueprint {
   if (placed.length > challenge.level.budget) throw Error('The part budget is exhausted.');
   const design = { parts: [...challenge.level.parts, ...placed], links: [] };
   if (!isBlueprint(design)) throw Error('Invalid or duplicate player part.');
@@ -28,13 +30,19 @@ export function playerDesign(challenge: PlayerChallenge, placed: readonly Part[]
       throw Error('That part is not available in the inventory.');
     used.set(part.kind, count);
   }
-  return { parts: design.parts.map(copyPart), links: [] };
+  const parts = design.parts.map(copyPart);
+  return { parts, links: customLinks(parts, wires, levelConnections(challenge.level)) };
 }
 
-export async function runPlayerAttempt(input: unknown, placed: readonly Part[], signal?: AbortSignal) {
+export async function runPlayerAttempt(
+  input: unknown,
+  placed: readonly Part[],
+  signal?: AbortSignal,
+  wires: readonly ReferenceWire[] = [],
+) {
   signal?.throwIfAborted();
   const challenge = decodePlayerChallenge(input);
-  const design = playerDesign(challenge, placed);
+  const design = playerDesign(challenge, placed, wires);
   const initial = playerDesign(challenge, []);
   const issue = mechanicalRunIssue(initial, -1) ?? mechanicalRunIssue(design, -1);
   if (issue) throw Error(issue);

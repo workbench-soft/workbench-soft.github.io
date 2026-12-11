@@ -9,6 +9,7 @@ import { REPLAY_ENGINE } from './machine-checkpoint.ts';
 import type { Inventory, Level } from './machine-level-types.ts';
 import { playerReveal, type PlayerReveal } from './machine-custom-reveal.ts';
 import { customLineageField, type LineageField } from './machine-custom-lineage.ts';
+import { levelConnections, type ConnectionKind } from './machine-custom-connections.ts';
 
 export type PlayerChallenge = PlayerReveal &
   LineageField & {
@@ -18,7 +19,9 @@ export type PlayerChallenge = PlayerReveal &
     engine: typeof REPLAY_ENGINE;
     maxTicks: number;
     buildArea?: CustomBuildArea;
-    level: Pick<Level, 'title' | 'description' | 'parts' | 'goals' | 'budget'> & { inventory: Inventory };
+    level: Pick<Level, 'title' | 'description' | 'parts' | 'goals' | 'budget' | ConnectionKind> & {
+      inventory: Inventory;
+    };
   };
 
 // Call only with a canonical draft. The hint and solution reach players only when the author chose so.
@@ -39,8 +42,9 @@ export function playerChallengeFromDraft(draft: PrivateMissionDraft): PlayerChal
       goals: goals.map(playerGoal),
       budget,
       inventory: { ...inventory },
+      ...levelConnections(draft.level),
     },
-    ...playerReveal(draft.reveal, draft.level.hint ?? '', draft.solution),
+    ...playerReveal(draft.reveal, draft.level.hint ?? '', draft.solution, draft.solutionWires),
     ...customLineageField(draft.previousRevisionId),
   };
   return challenge;
