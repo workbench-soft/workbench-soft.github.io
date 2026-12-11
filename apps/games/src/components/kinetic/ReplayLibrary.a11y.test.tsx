@@ -46,7 +46,7 @@ it('uses English fallback and marks unknown errors as English', async () => {
   render(
     <ReplayLibrary
       entries={[]}
-      locale="fr"
+      locale="pt-BR"
       busy={false}
       message="Unexpected storage error."
       onOpen={vi.fn<(replay: typeof entry) => void>()}

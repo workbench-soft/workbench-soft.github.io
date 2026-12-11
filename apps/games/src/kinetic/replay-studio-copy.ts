@@ -1,3 +1,5 @@
+import { defineCopy, fill, pluralOf } from './i18n/define.ts';
+import { replayText } from './i18n/text/replay/index.ts';
 import { replayLauncherCopy } from './replay-launcher-copy.ts';
 
 const en = {
@@ -13,61 +15,46 @@ const en = {
   victory: 'Recorded goal reproduced',
   timeout: 'Run limit reached',
   paused: 'Paused recording',
+  preparedText: 'Prepared {n} physics ticks.',
+  partCount: { one: '{n} part', few: '{n} parts', many: '{n} parts', other: '{n} parts' },
+  /** Status text that `replay-session.ts` and the file reader report in English. */
+  messages: {
+    cancelled: 'Replay preparation cancelled. Choose a run to preview.',
+    reading: 'Reading replay…',
+    rebuilding: 'Rebuilding fixed physics ticks…',
+    ready: 'Replay ready. Your workshop is unchanged.',
+    worker: 'Replay worker could not start. Reload and try again.',
+    failed: 'Replay could not be opened.',
+    size: 'Replay files must be at most 256 KiB.',
+    invalid: 'Choose a valid Kinetic replay JSON file.',
+  },
 };
+type Nested = 'partCount' | 'messages';
+export type ReplayStudioText = { [K in keyof typeof en]: K extends Nested ? (typeof en)[K] : string };
 
-const ru: typeof en = {
-  eyebrow: 'KINETIC / ПОВТОР',
-  title: 'Просмотр симуляции',
-  close: 'Закрыть повтор',
-  description: 'Отдельный просмотр без редактирования. Перематывайте запись, не перемещая детали и не меняя прогресс.',
-  capture: 'Записать текущую симуляцию',
-  import: 'Импортировать повтор',
-  cancel: 'Отменить подготовку',
-  captureHelp: 'Запись включает чертёж и сохранённые действия управления.',
-  empty: 'Запишите симуляцию на паузе или импортируйте файл повтора.',
-  victory: 'Записанная цель воспроизведена',
-  timeout: 'Достигнут лимит симуляции',
-  paused: 'Запись на паузе',
-};
-
-const messages: Record<string, string> = {
-  'Replay preparation cancelled. Choose a run to preview.':
-    'Подготовка повтора отменена. Выберите запись для просмотра.',
-  'Reading replay…': 'Чтение повтора…',
-  'Rebuilding fixed physics ticks…': 'Восстановление шагов физической симуляции…',
-  'Replay ready. Your workshop is unchanged.': 'Повтор готов. Ваша мастерская не изменилась.',
-  'Replay worker could not start. Reload and try again.':
-    'Не удалось запустить обработчик повтора. Перезагрузите страницу.',
-  'Replay could not be opened.': 'Не удалось открыть повтор.',
-  'Replay files must be at most 256 KiB.': 'Размер файла повтора не должен превышать 256 КиБ.',
-  'Choose a valid Kinetic replay JSON file.': 'Выберите корректный JSON-файл повтора Kinetic.',
-};
+const resolve = defineCopy('replay.studio', en, replayText('studio'));
+const keys = Object.keys(en.messages) as (keyof typeof en.messages)[];
 
 export function replayStudioCopy(locale?: string) {
-  const launcher = replayLauncherCopy(locale);
-  const russian = launcher.lang === 'ru';
-  const labels = russian ? ru : en;
-  const formatter = new Intl.NumberFormat(launcher.lang);
-  const plural = new Intl.PluralRules(launcher.lang);
-  function parts(count: number) {
-    if (!russian) return `${count} parts`;
-    const form = plural.select(count);
-    const noun = form === 'one' ? 'деталь' : form === 'few' ? 'детали' : 'деталей';
-    return `${formatter.format(count)} ${noun}`;
-  }
+  const copy = resolve(locale);
+  const launcher = replayLauncherCopy(copy.lang);
+  const formatter = new Intl.NumberFormat(copy.lang);
+  const parts = (count: number) => {
+    const form = pluralOf(copy.lang, count);
+    const text = form === 'one' || form === 'few' || form === 'many' ? copy.partCount[form] : copy.partCount.other;
+    return fill(text, { n: formatter.format(count) });
+  };
   return {
-    ...labels,
-    lang: launcher.lang,
+    ...copy,
     reason: launcher.reason,
     message: (value: string) => {
-      const translated = russian && Object.hasOwn(messages, value) ? messages[value] : undefined;
-      return translated ? { text: translated, lang: 'ru' } : launcher.reason(value);
+      const key = keys.find((candidate) => en.messages[candidate] === value);
+      return key ? { text: copy.messages[key], lang: copy.lang } : launcher.reason(value);
     },
-    prepared: (tick: number) =>
-      russian ? `Подготовлено шагов физики: ${formatter.format(tick)}.` : `Prepared ${tick} physics ticks.`,
+    prepared: (tick: number) => fill(copy.preparedText, { n: formatter.format(tick) }),
     parts,
     result: (count: number, phase: string) => {
-      const status = phase === 'victory' ? labels.victory : phase === 'timeout' ? labels.timeout : labels.paused;
+      const status = phase === 'victory' ? copy.victory : phase === 'timeout' ? copy.timeout : copy.paused;
       return `${parts(count)} · ${status}`;
     },
   };

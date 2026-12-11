@@ -41,6 +41,6 @@ it('translates preparation feedback and Russian plurals while preserving unknown
   expect(ru.parts(15)).toBe('15 деталей');
   expect(ru.message('Reading replay…')).toEqual({ text: 'Чтение повтора…', lang: 'ru' });
   expect(ru.message('Future error')).toEqual({ text: 'Future error', lang: 'en' });
-  expect(replayStudioCopy('fr').title).toBe('Review the run');
+  expect(replayStudioCopy('pt-BR').title).toBe('Review the run');
   expect(replayStudioCopy('en').result(2, 'victory')).toBe('2 parts · Recorded goal reproduced');
 });
