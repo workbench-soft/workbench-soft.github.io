@@ -1,5 +1,6 @@
 import { SPATIAL_TRANSLATE_CAPABILITY } from '../../shared/machine-translate.ts';
-import { groupMoveAvailable, selectedBases } from '../group-translation.ts';
+import { groupMoveAvailable, selectedBases, unchangedBases } from '../group-translation.ts';
+import type { Part } from '../../shared/machine.ts';
 import { updateFeedback } from '../feedback-ui.ts';
 import { groupActionCopy } from '../group-action-copy.ts';
 import type { EditorState } from '../state.ts';
@@ -8,19 +9,32 @@ import { groupRefusal } from './overlap.ts';
 import { BUILD_SPACE, partSolid, sceneSolids } from './solids.ts';
 import type { Vec3 } from './types.ts';
 
-/** One XYZ delta for every selected member, with no partial or legacy edit fallback. */
-export function moveSpatialGroup(s: EditorState, [dx, dy, dz]: Vec3): boolean {
+export function canMoveSpatialGroup(s: EditorState): boolean {
   const supported = s.localSend || s.revision?.editCapabilities?.includes(SPATIAL_TRANSLATE_CAPABILITY);
-  if (!groupMoveAvailable(s) || !supported) {
+  return s.design.space === 'spatial' && groupMoveAvailable(s) && !!supported;
+}
+
+export function translatedPart(part: Part, [dx, dy, dz]: Vec3): Part {
+  return { ...part, x: part.x + dx, y: part.y + dy, ...(dz ? { z: (part.z ?? 0) + dz } : {}) };
+}
+
+/** One XYZ delta for every captured member, with no partial or legacy edit fallback. */
+export function sendSpatialGroup(s: EditorState, bases: Part[], delta: Vec3): boolean {
+  if (!canMoveSpatialGroup(s) || !unchangedBases(s, bases)) {
     updateFeedback('notice', groupActionCopy().moveUnavailable);
     return false;
   }
-  const bases = selectedBases(s);
-  const moved = bases.map((part) => partSolid({ ...part, x: part.x + dx, y: part.y + dy, z: (part.z ?? 0) + dz }));
+  if (!bases.length || !delta.every(Number.isFinite) || !delta.some(Boolean)) return false;
+  const moved = bases.map((part) => partSolid(translatedPart(part, delta)));
   const found = groupRefusal(moved, sceneSolids(s), BUILD_SPACE);
   if (found) {
     explainRefusal(s, found);
     return false;
   }
+  const [dx, dy, dz] = delta;
   return s.send({ t: 'translate-parts', bases, dx, dy, dz });
+}
+
+export function moveSpatialGroup(s: EditorState, delta: Vec3): boolean {
+  return sendSpatialGroup(s, selectedBases(s), delta);
 }

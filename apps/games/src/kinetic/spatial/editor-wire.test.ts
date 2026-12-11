@@ -33,6 +33,13 @@ describe('spatial move drag', () => {
     expect(moved).toMatchObject({ x: 350, y: 430, z: 40 });
   });
 
+  it('does not snap a frozen depth coordinate that is off the grid', () => {
+    const base = { ...ramp, z: 43 };
+    const drag = { mode: 'move' as const, pointer: 1, base, grab: [0, 0, 0] as const, moved: false };
+    const moved = movedPart(state('front'), drag, ray([352, 431, 900], [352, 431, 0]));
+    expect(moved).toMatchObject({ x: 350, y: 430, z: 43 });
+  });
+
   it('slides in x and z in the top view and keeps height', () => {
     const drag = { mode: 'move' as const, pointer: 1, base: ramp, grab: [0, 0, 0] as const, moved: false };
     const moved = movedPart(state('top'), drag, ray([412, -900, -118], [412, 0, -118]));

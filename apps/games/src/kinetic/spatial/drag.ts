@@ -34,7 +34,9 @@ export function movedPart(s: EditorState, drag: Extract<Drag, { mode: 'move' }>,
   if (!point) return null;
   const next = [...centerOf(drag.base)] as [number, number, number];
   for (const axis of DRAG_AXES[view]) next[INDEX[axis]] = point[INDEX[axis]] - drag.grab[INDEX[axis]];
-  const [x, y, z] = snapToGrid(next, s.gridStep);
+  const snapped = snapToGrid(next, s.gridStep);
+  for (const axis of DRAG_AXES[view]) next[INDEX[axis]] = snapped[INDEX[axis]];
+  const [x, y, z] = next;
   return { ...drag.base, x, y, z };
 }
 
