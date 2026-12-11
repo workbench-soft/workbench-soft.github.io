@@ -183,6 +183,7 @@ most 10%; a growth with a reason goes into `justified` under the metric name.
 - **Evidence** both reports land in the job summary and a 90-day artifact.
   `KINETIC_BENCH_WRITE=1` rewrites the baseline after an approved change.
 - **Limits** Node timings on CI runners, not browsers, devices or Workers CPU.
+
 ### W01/Q03 — browser reports and Copy diagnostics (2026-12-10)
 
 The page counts uncaught errors, rejected promises, WebGL loss or failure and
