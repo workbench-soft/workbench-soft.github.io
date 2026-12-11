@@ -38,6 +38,12 @@ describe('room mode panel', () => {
     await expect(document.body).toBeAccessible();
   });
 
+  it('offers the mode choice from the default free cooperation, which is always playing', () => {
+    const onCommand = show({ ...freeMode(-1), players: [] }, 'b');
+    document.querySelector<HTMLButtonElement>('fieldset button')!.click();
+    expect(onCommand.mock.calls[0][0]).toMatchObject({ t: 'mode-select', mode: 'free' });
+  });
+
   it('marks the active turn in words and aria-current, with pass only for the active player', async () => {
     const turn = { turnId: 4, order: ['h', 'b', 'c'], active: 'b', startedAt: 0, deadline: Date.now() + 30_000 };
     const onCommand = show(base({ mode: 'turns', phase: 'playing', turn } as Partial<ModeState>));
