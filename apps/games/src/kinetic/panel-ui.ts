@@ -8,6 +8,7 @@ import type { PanelId } from './panel-model.ts';
 import { bindPanelViewport } from './panel-viewport.ts';
 import { bindPanelFocus } from './panel-focus.ts';
 import { simpleInspectorFor } from './inspector-startup.ts';
+import { kineticLang } from './i18n/lang.ts';
 
 let current: PanelController | undefined;
 let cancelGesture = () => {};
@@ -33,7 +34,7 @@ export function mountPanels() {
   if (!root) return;
   let initial = true;
   const simpleInspector = simpleInspectorFor(new URL(location.href));
-  const locale = navigator.language;
+  const locale = kineticLang();
   const state = new PanelController(() => {
     const tree = h(EditorLayout, { model: state.model, actions, simpleInspector, locale });
     if (initial) {

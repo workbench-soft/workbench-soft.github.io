@@ -2,7 +2,7 @@
 import { render } from 'preact';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { RoomPendingInvitations } from './RoomPendingInvitations.tsx';
-import { KINETIC_LANGUAGES } from '../../kinetic/copy-locale.ts';
+import { KINETIC_LANGS as KINETIC_LANGUAGES } from '../../kinetic/i18n/lang.ts';
 import { invitationListCopy } from '../../kinetic/invitation-list-copy.ts';
 
 const room = 'p-' + 'a'.repeat(24);
