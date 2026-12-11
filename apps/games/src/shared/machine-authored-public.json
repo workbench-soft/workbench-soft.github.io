@@ -20164,5 +20164,1319 @@
     "terrainVersion": 1,
     "wires": 1,
     "transmissions": 1
+  },
+  {
+    "title": "Hill tunnel",
+    "description": "The ball drops at the back left. A tunnel dips, climbs a hill and falls again to the cup. Get the ball into its shaft.",
+    "hint": "A ball that falls far enough has the speed to climb the next hill.",
+    "difficulty": "Apprentice",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 100,
+        "y": 40,
+        "z": -150,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "hole",
+        "x": 850,
+        "y": 620,
+        "z": -62
+      }
+    ],
+    "budget": 1,
+    "inventory": {
+      "ramp": 1
+    },
+    "terrainVersion": 1,
+    "space": "spatial",
+    "terrain": [
+      {
+        "id": "floor-left",
+        "shape": "box",
+        "material": "stone",
+        "x": 406,
+        "y": 630,
+        "z": 0,
+        "size": {
+          "w": 812,
+          "h": 20,
+          "d": 800
+        }
+      },
+      {
+        "id": "floor-right",
+        "shape": "box",
+        "material": "stone",
+        "x": 924,
+        "y": 630,
+        "z": 0,
+        "size": {
+          "w": 72,
+          "h": 20,
+          "d": 800
+        }
+      },
+      {
+        "id": "floor-back",
+        "shape": "box",
+        "material": "stone",
+        "x": 850,
+        "y": 630,
+        "z": -250,
+        "size": {
+          "w": 76,
+          "h": 20,
+          "d": 300
+        }
+      },
+      {
+        "id": "floor-front",
+        "shape": "box",
+        "material": "stone",
+        "x": 850,
+        "y": 630,
+        "z": 188,
+        "size": {
+          "w": 76,
+          "h": 20,
+          "d": 424
+        }
+      },
+      {
+        "id": "stop-x",
+        "shape": "box",
+        "material": "stone",
+        "x": 899,
+        "y": 600,
+        "z": -62,
+        "size": {
+          "w": 22,
+          "h": 80,
+          "d": 160
+        }
+      }
+    ],
+    "tunnels": [
+      {
+        "id": "hill",
+        "inner": {
+          "w": 80,
+          "h": 80
+        },
+        "wall": 12,
+        "path": [
+          {
+            "x": 262,
+            "y": 240,
+            "z": -62
+          },
+          {
+            "x": 262,
+            "y": 320,
+            "z": -62
+          },
+          {
+            "x": 295,
+            "y": 390,
+            "z": -62
+          },
+          {
+            "x": 400,
+            "y": 480,
+            "z": -62
+          },
+          {
+            "x": 530,
+            "y": 445,
+            "z": -62
+          },
+          {
+            "x": 650,
+            "y": 560,
+            "z": -62
+          },
+          {
+            "x": 720,
+            "y": 580,
+            "z": -62
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Ceiling fan niche",
+    "description": "The ball drops into a tunnel and gets stuck in a dip before a hill. Two niches in the ceiling take a fan.",
+    "hint": "A fan pushes only what is in front of it, so it must sit before the ball.",
+    "difficulty": "Engineer",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 140,
+        "y": 60,
+        "z": 0,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "hole",
+        "x": 880,
+        "y": 620,
+        "z": 0
+      }
+    ],
+    "budget": 1,
+    "inventory": {
+      "fan": 1
+    },
+    "terrainVersion": 1,
+    "space": "spatial",
+    "terrain": [
+      {
+        "id": "floor-left",
+        "shape": "box",
+        "material": "stone",
+        "x": 421,
+        "y": 630,
+        "z": 0,
+        "size": {
+          "w": 842,
+          "h": 20,
+          "d": 800
+        }
+      },
+      {
+        "id": "floor-right",
+        "shape": "box",
+        "material": "stone",
+        "x": 939,
+        "y": 630,
+        "z": 0,
+        "size": {
+          "w": 42,
+          "h": 20,
+          "d": 800
+        }
+      },
+      {
+        "id": "floor-back",
+        "shape": "box",
+        "material": "stone",
+        "x": 880,
+        "y": 630,
+        "z": -219,
+        "size": {
+          "w": 76,
+          "h": 20,
+          "d": 362
+        }
+      },
+      {
+        "id": "floor-front",
+        "shape": "box",
+        "material": "stone",
+        "x": 880,
+        "y": 630,
+        "z": 219,
+        "size": {
+          "w": 76,
+          "h": 20,
+          "d": 362
+        }
+      },
+      {
+        "id": "stop-x",
+        "shape": "box",
+        "material": "stone",
+        "x": 929,
+        "y": 600,
+        "z": 0,
+        "size": {
+          "w": 22,
+          "h": 80,
+          "d": 160
+        }
+      }
+    ],
+    "tunnels": [
+      {
+        "id": "niches",
+        "inner": {
+          "w": 80,
+          "h": 80
+        },
+        "wall": 12,
+        "path": [
+          {
+            "x": 140,
+            "y": 20,
+            "z": 0
+          },
+          {
+            "x": 140,
+            "y": 300,
+            "z": 0
+          },
+          {
+            "x": 200,
+            "y": 400,
+            "z": 0
+          },
+          {
+            "x": 300,
+            "y": 450,
+            "z": 0
+          },
+          {
+            "x": 380,
+            "y": 470,
+            "z": 0
+          },
+          {
+            "x": 460,
+            "y": 450,
+            "z": 0
+          },
+          {
+            "x": 580,
+            "y": 300,
+            "z": 0
+          },
+          {
+            "x": 660,
+            "y": 330,
+            "z": 0
+          },
+          {
+            "x": 740,
+            "y": 520,
+            "z": 0
+          },
+          {
+            "x": 790,
+            "y": 580,
+            "z": 0
+          }
+        ],
+        "niches": [
+          {
+            "at": 540,
+            "side": "left",
+            "depth": 50,
+            "accepts": ["fan"],
+            "a": 0.5
+          },
+          {
+            "at": 908,
+            "side": "left",
+            "depth": 50,
+            "accepts": ["fan"],
+            "a": 0.5
+          }
+        ]
+      }
+    ],
+    "buildOnlyInZones": true
+  },
+  {
+    "title": "Fork in the deep",
+    "description": "The ball drops above two shafts. One leads left to spikes, the other leads back into the depth to the cup. Ramps fit only in the marked box.",
+    "hint": "A ramp sends the ball where its low end points, so its turn picks the shaft.",
+    "difficulty": "Apprentice",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 300,
+        "y": 60,
+        "z": 0,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "hole",
+        "x": 300,
+        "y": 620,
+        "z": -480
+      }
+    ],
+    "budget": 1,
+    "inventory": {
+      "ramp": 1
+    },
+    "terrainVersion": 1,
+    "space": "spatial",
+    "terrain": [
+      {
+        "id": "floor-left",
+        "shape": "box",
+        "material": "stone",
+        "x": 131,
+        "y": 630,
+        "z": -140,
+        "size": {
+          "w": 262,
+          "h": 20,
+          "d": 880
+        }
+      },
+      {
+        "id": "floor-right",
+        "shape": "box",
+        "material": "stone",
+        "x": 649,
+        "y": 630,
+        "z": -140,
+        "size": {
+          "w": 622,
+          "h": 20,
+          "d": 880
+        }
+      },
+      {
+        "id": "floor-back",
+        "shape": "box",
+        "material": "stone",
+        "x": 300,
+        "y": 630,
+        "z": -549,
+        "size": {
+          "w": 76,
+          "h": 20,
+          "d": 62
+        }
+      },
+      {
+        "id": "floor-front",
+        "shape": "box",
+        "material": "stone",
+        "x": 300,
+        "y": 630,
+        "z": -71,
+        "size": {
+          "w": 76,
+          "h": 20,
+          "d": 742
+        }
+      },
+      {
+        "id": "stop-z",
+        "shape": "box",
+        "material": "stone",
+        "x": 300,
+        "y": 600,
+        "z": -529,
+        "size": {
+          "w": 160,
+          "h": 80,
+          "d": 22
+        }
+      }
+    ],
+    "tunnels": [
+      {
+        "id": "deep",
+        "inner": {
+          "w": 80,
+          "h": 80
+        },
+        "wall": 12,
+        "path": [
+          {
+            "x": 300,
+            "y": 270,
+            "z": -185
+          },
+          {
+            "x": 300,
+            "y": 400,
+            "z": -185
+          },
+          {
+            "x": 300,
+            "y": 470,
+            "z": -260
+          },
+          {
+            "x": 300,
+            "y": 560,
+            "z": -360
+          },
+          {
+            "x": 300,
+            "y": 580,
+            "z": -410
+          }
+        ]
+      },
+      {
+        "id": "left",
+        "inner": {
+          "w": 80,
+          "h": 80
+        },
+        "wall": 12,
+        "path": [
+          {
+            "x": 115,
+            "y": 270,
+            "z": 0
+          },
+          {
+            "x": 115,
+            "y": 400,
+            "z": 0
+          },
+          {
+            "x": 70,
+            "y": 500,
+            "z": 0
+          },
+          {
+            "x": 40,
+            "y": 560,
+            "z": 0
+          }
+        ]
+      }
+    ],
+    "zones": [
+      {
+        "id": "ramp-box",
+        "kind": "buildOnly",
+        "x": 300,
+        "y": 190,
+        "z": 0,
+        "size": {
+          "w": 360,
+          "h": 160,
+          "d": 360
+        },
+        "accepts": ["ramp"]
+      },
+      {
+        "id": "spikes",
+        "kind": "hazard",
+        "x": 30,
+        "y": 590,
+        "z": 0,
+        "size": {
+          "w": 60,
+          "h": 60,
+          "d": 120
+        }
+      }
+    ],
+    "buildOnlyInZones": true
+  },
+  {
+    "title": "Window wall",
+    "description": "The cup is behind a wall, and parts can’t stand behind it. The only way through is a window above the floor.",
+    "hint": "The ball leaves a ramp at the height of its low end.",
+    "difficulty": "Engineer",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 430,
+        "y": 60,
+        "z": -10,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "hole",
+        "x": 430,
+        "y": 620,
+        "z": -330
+      }
+    ],
+    "budget": 1,
+    "inventory": {
+      "ramp": 1
+    },
+    "terrainVersion": 1,
+    "space": "spatial",
+    "terrain": [
+      {
+        "id": "floor-left",
+        "shape": "box",
+        "material": "stone",
+        "x": 196,
+        "y": 630,
+        "z": 0,
+        "size": {
+          "w": 392,
+          "h": 20,
+          "d": 800
+        }
+      },
+      {
+        "id": "floor-right",
+        "shape": "box",
+        "material": "stone",
+        "x": 714,
+        "y": 630,
+        "z": 0,
+        "size": {
+          "w": 492,
+          "h": 20,
+          "d": 800
+        }
+      },
+      {
+        "id": "floor-back",
+        "shape": "box",
+        "material": "stone",
+        "x": 430,
+        "y": 630,
+        "z": -384,
+        "size": {
+          "w": 76,
+          "h": 20,
+          "d": 32
+        }
+      },
+      {
+        "id": "floor-front",
+        "shape": "box",
+        "material": "stone",
+        "x": 430,
+        "y": 630,
+        "z": 54,
+        "size": {
+          "w": 76,
+          "h": 20,
+          "d": 692
+        }
+      },
+      {
+        "id": "stop-z",
+        "shape": "box",
+        "material": "stone",
+        "x": 430,
+        "y": 600,
+        "z": -379,
+        "size": {
+          "w": 160,
+          "h": 80,
+          "d": 22
+        }
+      },
+      {
+        "id": "wall-left",
+        "shape": "box",
+        "material": "stone",
+        "x": 185,
+        "y": 460,
+        "z": -150,
+        "size": {
+          "w": 370,
+          "h": 320,
+          "d": 20
+        }
+      },
+      {
+        "id": "wall-right",
+        "shape": "box",
+        "material": "stone",
+        "x": 725,
+        "y": 460,
+        "z": -150,
+        "size": {
+          "w": 470,
+          "h": 320,
+          "d": 20
+        }
+      },
+      {
+        "id": "wall-top",
+        "shape": "box",
+        "material": "stone",
+        "x": 430,
+        "y": 370,
+        "z": -150,
+        "size": {
+          "w": 120,
+          "h": 140,
+          "d": 20
+        }
+      },
+      {
+        "id": "wall-sill",
+        "shape": "box",
+        "material": "stone",
+        "x": 430,
+        "y": 580,
+        "z": -150,
+        "size": {
+          "w": 120,
+          "h": 80,
+          "d": 20
+        }
+      }
+    ],
+    "zones": [
+      {
+        "id": "behind",
+        "kind": "noBuild",
+        "x": 480,
+        "y": 400,
+        "z": -400,
+        "size": {
+          "w": 960,
+          "h": 800,
+          "d": 480
+        }
+      }
+    ]
+  },
+  {
+    "title": "Two-plane gates",
+    "description": "The ball must fly through an upright gate, then fall through a flat one, in that order, before the cup counts.",
+    "hint": "A gate counts only when the ball centre passes through it.",
+    "difficulty": "Engineer",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 150,
+        "y": 60,
+        "z": 0,
+        "a": 0
+      },
+      {
+        "id": "challenge-ramp",
+        "kind": "ramp",
+        "x": 185.7,
+        "y": 180.6,
+        "z": 0,
+        "a": 0,
+        "q": [0, 0, 0.13052619222005157, 0.9914448613738104]
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "hole",
+        "x": 650,
+        "y": 620,
+        "z": -182
+      }
+    ],
+    "budget": 1,
+    "inventory": {
+      "ramp": 1
+    },
+    "terrainVersion": 1,
+    "space": "spatial",
+    "terrain": [
+      {
+        "id": "floor-left",
+        "shape": "box",
+        "material": "stone",
+        "x": 306,
+        "y": 630,
+        "z": 0,
+        "size": {
+          "w": 612,
+          "h": 20,
+          "d": 800
+        }
+      },
+      {
+        "id": "floor-right",
+        "shape": "box",
+        "material": "stone",
+        "x": 824,
+        "y": 630,
+        "z": 0,
+        "size": {
+          "w": 272,
+          "h": 20,
+          "d": 800
+        }
+      },
+      {
+        "id": "floor-back",
+        "shape": "box",
+        "material": "stone",
+        "x": 650,
+        "y": 630,
+        "z": -310,
+        "size": {
+          "w": 76,
+          "h": 20,
+          "d": 180
+        }
+      },
+      {
+        "id": "floor-front",
+        "shape": "box",
+        "material": "stone",
+        "x": 650,
+        "y": 630,
+        "z": 128,
+        "size": {
+          "w": 76,
+          "h": 20,
+          "d": 544
+        }
+      },
+      {
+        "id": "stop-x",
+        "shape": "box",
+        "material": "stone",
+        "x": 699,
+        "y": 600,
+        "z": -182,
+        "size": {
+          "w": 22,
+          "h": 80,
+          "d": 160
+        }
+      },
+      {
+        "id": "stop-z",
+        "shape": "box",
+        "material": "stone",
+        "x": 650,
+        "y": 600,
+        "z": -231,
+        "size": {
+          "w": 160,
+          "h": 80,
+          "d": 22
+        }
+      }
+    ],
+    "zones": [
+      {
+        "id": "ring-up",
+        "kind": "gate",
+        "order": 1,
+        "x": 303,
+        "y": 195,
+        "z": 0,
+        "size": {
+          "w": 20,
+          "h": 90,
+          "d": 90
+        }
+      },
+      {
+        "id": "ring-flat",
+        "kind": "gate",
+        "order": 2,
+        "x": 475,
+        "y": 450,
+        "z": -64,
+        "size": {
+          "w": 70,
+          "h": 20,
+          "d": 70
+        }
+      }
+    ]
+  },
+  {
+    "title": "Weighted door",
+    "description": "The ball waits behind a metal door. A second ball drops at the front. The door lifts while that ball presses the switch.",
+    "hint": "A door stays open only while its switch is pressed, so the weight must rest on it.",
+    "difficulty": "Inventor",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 560,
+        "y": 570,
+        "z": 0,
+        "a": 0
+      },
+      {
+        "id": "challenge-weight",
+        "kind": "ball",
+        "x": 240,
+        "y": 60,
+        "z": 120,
+        "a": 0
+      },
+      {
+        "id": "challenge-switch",
+        "kind": "limitSwitch",
+        "x": 392,
+        "y": 584,
+        "z": 0,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "hole",
+        "x": 770,
+        "y": 620,
+        "z": 0
+      }
+    ],
+    "budget": 1,
+    "inventory": {
+      "ramp": 1
+    },
+    "terrainVersion": 1,
+    "space": "spatial",
+    "terrain": [
+      {
+        "id": "floor-left",
+        "shape": "box",
+        "material": "stone",
+        "x": 366,
+        "y": 630,
+        "z": 0,
+        "size": {
+          "w": 732,
+          "h": 20,
+          "d": 800
+        }
+      },
+      {
+        "id": "floor-right",
+        "shape": "box",
+        "material": "stone",
+        "x": 884,
+        "y": 630,
+        "z": 0,
+        "size": {
+          "w": 152,
+          "h": 20,
+          "d": 800
+        }
+      },
+      {
+        "id": "floor-back",
+        "shape": "box",
+        "material": "stone",
+        "x": 770,
+        "y": 630,
+        "z": -219,
+        "size": {
+          "w": 76,
+          "h": 20,
+          "d": 362
+        }
+      },
+      {
+        "id": "floor-front",
+        "shape": "box",
+        "material": "stone",
+        "x": 770,
+        "y": 630,
+        "z": 219,
+        "size": {
+          "w": 76,
+          "h": 20,
+          "d": 362
+        }
+      },
+      {
+        "id": "stop-x",
+        "shape": "box",
+        "material": "stone",
+        "x": 819,
+        "y": 600,
+        "z": 0,
+        "size": {
+          "w": 22,
+          "h": 80,
+          "d": 160
+        }
+      },
+      {
+        "id": "bay",
+        "shape": "box",
+        "material": "stone",
+        "x": 565,
+        "y": 612,
+        "z": 0,
+        "size": {
+          "w": 190,
+          "h": 16,
+          "d": 100
+        },
+        "a": 0.1
+      },
+      {
+        "id": "bay-back",
+        "shape": "box",
+        "material": "stone",
+        "x": 466,
+        "y": 570,
+        "z": 0,
+        "size": {
+          "w": 12,
+          "h": 100,
+          "d": 124
+        }
+      },
+      {
+        "id": "bay-near",
+        "shape": "box",
+        "material": "stone",
+        "x": 560,
+        "y": 570,
+        "z": 56,
+        "size": {
+          "w": 200,
+          "h": 100,
+          "d": 12
+        }
+      },
+      {
+        "id": "bay-far",
+        "shape": "box",
+        "material": "stone",
+        "x": 560,
+        "y": 570,
+        "z": -56,
+        "size": {
+          "w": 200,
+          "h": 100,
+          "d": 12
+        }
+      },
+      {
+        "id": "door",
+        "shape": "box",
+        "material": "metal",
+        "x": 668,
+        "y": 556,
+        "z": 0,
+        "size": {
+          "w": 20,
+          "h": 108,
+          "d": 100
+        },
+        "door": {
+          "signalFrom": "challenge-switch"
+        }
+      },
+      {
+        "id": "bed",
+        "shape": "box",
+        "material": "stone",
+        "x": 300,
+        "y": 612,
+        "z": 0,
+        "size": {
+          "w": 190,
+          "h": 16,
+          "d": 100
+        },
+        "a": 0.08
+      },
+      {
+        "id": "bed-far",
+        "shape": "box",
+        "material": "stone",
+        "x": 300,
+        "y": 575,
+        "z": -56,
+        "size": {
+          "w": 200,
+          "h": 80,
+          "d": 12
+        }
+      }
+    ]
+  },
+  {
+    "title": "Ball sorter",
+    "description": "A brass ball and a steel bearing drop side by side. Each has its own cup: brass at the back, steel at the front.",
+    "hint": "Each cup counts only its own ball, so the two ramps turn opposite ways.",
+    "difficulty": "Apprentice",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 200,
+        "y": 120,
+        "z": -100,
+        "a": 0
+      },
+      {
+        "id": "challenge-bearing",
+        "kind": "steel",
+        "x": 200,
+        "y": 300,
+        "z": 100,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "hole",
+        "x": 509,
+        "y": 620,
+        "z": -279
+      },
+      {
+        "id": "challenge-bearing",
+        "kind": "hole",
+        "x": 509,
+        "y": 620,
+        "z": 281
+      }
+    ],
+    "budget": 2,
+    "inventory": {
+      "ramp": 2
+    },
+    "terrainVersion": 1,
+    "space": "spatial",
+    "terrain": [
+      {
+        "id": "floor-left",
+        "shape": "box",
+        "material": "stone",
+        "x": 235.5,
+        "y": 630,
+        "z": 0,
+        "size": {
+          "w": 471,
+          "h": 20,
+          "d": 800
+        }
+      },
+      {
+        "id": "floor-right",
+        "shape": "box",
+        "material": "stone",
+        "x": 753.5,
+        "y": 630,
+        "z": 0,
+        "size": {
+          "w": 413,
+          "h": 20,
+          "d": 800
+        }
+      },
+      {
+        "id": "floor-back",
+        "shape": "box",
+        "material": "stone",
+        "x": 509,
+        "y": 630,
+        "z": -358.5,
+        "size": {
+          "w": 76,
+          "h": 20,
+          "d": 83
+        }
+      },
+      {
+        "id": "floor-middle",
+        "shape": "box",
+        "material": "stone",
+        "x": 509,
+        "y": 630,
+        "z": 1,
+        "size": {
+          "w": 76,
+          "h": 20,
+          "d": 484
+        }
+      },
+      {
+        "id": "floor-front",
+        "shape": "box",
+        "material": "stone",
+        "x": 509,
+        "y": 630,
+        "z": 359.5,
+        "size": {
+          "w": 76,
+          "h": 20,
+          "d": 81
+        }
+      },
+      {
+        "id": "stop-x-brass",
+        "shape": "box",
+        "material": "stone",
+        "x": 558,
+        "y": 600,
+        "z": -279,
+        "size": {
+          "w": 22,
+          "h": 80,
+          "d": 160
+        }
+      },
+      {
+        "id": "stop-z-brass",
+        "shape": "box",
+        "material": "stone",
+        "x": 509,
+        "y": 600,
+        "z": -328,
+        "size": {
+          "w": 160,
+          "h": 80,
+          "d": 22
+        }
+      },
+      {
+        "id": "stop-x-steel",
+        "shape": "box",
+        "material": "stone",
+        "x": 558,
+        "y": 600,
+        "z": 281,
+        "size": {
+          "w": 22,
+          "h": 80,
+          "d": 160
+        }
+      },
+      {
+        "id": "stop-z-steel",
+        "shape": "box",
+        "material": "stone",
+        "x": 509,
+        "y": 600,
+        "z": 330,
+        "size": {
+          "w": 160,
+          "h": 80,
+          "d": 22
+        }
+      }
+    ],
+    "completion": "accumulate"
+  },
+  {
+    "title": "One turn saves two",
+    "description": "Three ramps are in the box, but one is enough. The cup sits to the right and far back from the drop.",
+    "hint": "Two straight ramps make an L-turn; one turned ramp makes it in a single line.",
+    "difficulty": "Apprentice",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 180,
+        "y": 200,
+        "z": 160,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "hole",
+        "x": 530,
+        "y": 620,
+        "z": -133
+      }
+    ],
+    "budget": 3,
+    "inventory": {
+      "ramp": 3
+    },
+    "terrainVersion": 1,
+    "space": "spatial",
+    "terrain": [
+      {
+        "id": "floor-left",
+        "shape": "box",
+        "material": "stone",
+        "x": 246,
+        "y": 630,
+        "z": 0,
+        "size": {
+          "w": 492,
+          "h": 20,
+          "d": 800
+        }
+      },
+      {
+        "id": "floor-right",
+        "shape": "box",
+        "material": "stone",
+        "x": 764,
+        "y": 630,
+        "z": 0,
+        "size": {
+          "w": 392,
+          "h": 20,
+          "d": 800
+        }
+      },
+      {
+        "id": "floor-back",
+        "shape": "box",
+        "material": "stone",
+        "x": 530,
+        "y": 630,
+        "z": -285.5,
+        "size": {
+          "w": 76,
+          "h": 20,
+          "d": 229
+        }
+      },
+      {
+        "id": "floor-front",
+        "shape": "box",
+        "material": "stone",
+        "x": 530,
+        "y": 630,
+        "z": 152.5,
+        "size": {
+          "w": 76,
+          "h": 20,
+          "d": 495
+        }
+      },
+      {
+        "id": "stop-x",
+        "shape": "box",
+        "material": "stone",
+        "x": 579,
+        "y": 600,
+        "z": -133,
+        "size": {
+          "w": 22,
+          "h": 80,
+          "d": 160
+        }
+      },
+      {
+        "id": "stop-z",
+        "shape": "box",
+        "material": "stone",
+        "x": 530,
+        "y": 600,
+        "z": -182,
+        "size": {
+          "w": 160,
+          "h": 80,
+          "d": 22
+        }
+      }
+    ]
   }
 ]

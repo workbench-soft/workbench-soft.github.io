@@ -18,6 +18,7 @@ import { savedGroupsSmoke } from './kinetic-saved-groups-smoke.ts';
 import { collaborationShard } from './kinetic-smoke-collaboration.ts';
 import { walledSmoke } from './kinetic-walled-smoke.ts';
 import { depthSmoke } from './kinetic-depth-smoke.ts';
+import { walled3dSmoke } from './kinetic-walled3d-smoke.ts';
 
 type Shard = (browser: Browser, origin: string) => Promise<void>;
 
@@ -52,6 +53,7 @@ export const smokeShards: Record<string, Shard> = {
       await cableCatalogueSmoke(a, b);
       await walledSmoke(a);
       await depthSmoke(a, b);
+      await walled3dSmoke(a);
     });
   },
 };

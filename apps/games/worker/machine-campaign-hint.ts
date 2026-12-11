@@ -9,6 +9,8 @@ import { spatialFinal } from '../src/shared/spatial-missions/final-hints.ts';
 import { rampPose } from '../src/shared/spatial-missions/geometry.ts';
 import { WORKSHOP_MISSIONS } from '../src/shared/workshop/missions.ts';
 import { WORKSHOP_FINAL } from '../src/shared/workshop/builder.ts';
+import { WALLED3D_MISSIONS } from '../src/shared/walled3d/missions.ts';
+import { WALLED3D_FINAL } from '../src/shared/walled3d/builder.ts';
 
 export const CAMPAIGN_HINT_PATH = '/api/kinetic/campaign-hint';
 
@@ -27,6 +29,7 @@ const translated = new Map<number, readonly string[]>([
   ...WALLED_MISSIONS.map(({ level }, index) => [ids.get(level)!, walledFinal[index]] as const),
   ...SPATIAL_MISSIONS.map(({ level, solution }) => [ids.get(level)!, spatialFinal(solution.map(rampPose))] as const),
   ...WORKSHOP_MISSIONS.map(({ level }) => [ids.get(level)!, WORKSHOP_FINAL.get(level)!] as const),
+  ...WALLED3D_MISSIONS.map(({ level }) => [ids.get(level)!, WALLED3D_FINAL.get(level)!] as const),
 ]);
 const headers = { 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'no-store' };
 

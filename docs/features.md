@@ -28,6 +28,9 @@ In a spatial mission a tunnel runs in all three axes with four walls, and a
 niche can sit in any of them, the ceiling too. No-build, build-only, gate and
 hazard zones are boxes in depth. A door slides open while its switch is
 pressed. Walls that hide the chosen part or the running ball turn see-through.
+Chapter 11 ends with 8 missions in depth: a hill tunnel, a fan in a ceiling
+niche, a fork into the depth, a window wall, gates in two planes, a weighted
+door, a ball sorter and a one-ramp economy puzzle.
 
 Guide: [Kinetic campaign](../apps/games/docs/kinetic-campaign.md).
 Spec: [Walled challenges](../specs/kinetic-studio/15-walled-challenges.md).
