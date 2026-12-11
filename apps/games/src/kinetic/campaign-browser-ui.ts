@@ -13,12 +13,13 @@ import { el } from './dom.ts';
 import { roomCampaignHistory, type RoomCampaignHistory } from './room-campaign-history.ts';
 import { refreshRoomCredits } from './campaign-ui.ts';
 import { runBlocked } from './run-control-state.ts';
+import { campaignNotebookCopy } from './campaign-notebook-copy.ts';
 
 function mount(s: EditorState) {
   let completed: number[] = [];
   let records: CampaignRecord[] = [];
   let projects: RecentProject[] = [];
-  let status = 'Loading progress on this device…';
+  let status = campaignNotebookCopy().loading;
   let version = 0;
   let last = '';
   let lastHistory: RoomCampaignHistory | undefined;
@@ -77,9 +78,7 @@ function mount(s: EditorState) {
     if (results[1].status === 'fulfilled') records = results[1].value;
     if (results[2].status === 'fulfilled') projects = results[2].value;
     completed = [...new Set([...completed, ...records.filter((entry) => entry.completed).map((entry) => entry.level)])];
-    status = results.some((result) => result.status === 'rejected')
-      ? 'Some saved progress is unavailable. Reopen the campaign to retry.'
-      : 'Progress is stored on this device. Shared victories are recorded from the server.';
+    status = campaignNotebookCopy()[results.some((result) => result.status === 'rejected') ? 'partial' : 'stored'];
     version++;
     show();
   });

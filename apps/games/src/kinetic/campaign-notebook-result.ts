@@ -1,6 +1,7 @@
 import { PARTS, LIMIT, type Kind } from '../shared/machine.ts';
 import type { Inventory } from '../shared/machine-level-types.ts';
 import { RUN_BUDGET_MS } from '../shared/machine-checkpoint.ts';
+import { campaignNotebookCopy } from './campaign-notebook-copy.ts';
 
 export type CampaignRunMetrics = { elapsedMs: number; inventory: Inventory };
 export type CampaignResult = CampaignRunMetrics & { parts: number };
@@ -21,16 +22,16 @@ export function decodeCampaignResult(value: unknown): CampaignResult {
     typeof data.inventory !== 'object' ||
     Array.isArray(data.inventory)
   )
-    throw Error('Invalid campaign result');
+    throw Error(campaignNotebookCopy().invalidResult);
   const inventory: Inventory = {};
   let parts = 0;
   for (const [kind, count] of Object.entries(data.inventory).toSorted(([a], [b]) => a.localeCompare(b))) {
     if (!Object.hasOwn(PARTS, kind) || !Number.isSafeInteger(count) || count < 1 || count > LIMIT)
-      throw Error('Invalid campaign result inventory');
+      throw Error(campaignNotebookCopy().invalidInventory);
     inventory[kind as Kind] = count;
     parts += count;
   }
-  if (parts !== data.parts) throw Error('Campaign result inventory does not match its part count');
+  if (parts !== data.parts) throw Error(campaignNotebookCopy().inventoryCount);
   return { parts, elapsedMs: data.elapsedMs, inventory };
 }
 

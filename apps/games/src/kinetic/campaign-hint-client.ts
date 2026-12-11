@@ -1,4 +1,5 @@
 import { DEFAULT_SITE } from '../shared/paths.ts';
+import { campaignNotebookCopy } from './campaign-notebook-copy.ts';
 
 export const CAMPAIGN_HINT_PATH = '/api/kinetic/campaign-hint';
 
@@ -14,7 +15,7 @@ export async function fetchCampaignHint(
     origin + CAMPAIGN_HINT_PATH + '?mission=' + mission + (lang === 'en' ? '' : '&lang=' + lang),
     { signal, cache: 'no-store' },
   );
-  if (!response.ok) throw Error('Construction hint unavailable.');
+  if (!response.ok) throw Error(campaignNotebookCopy().hintUnavailable);
   const value: unknown = await response.json();
   if (
     !value ||
@@ -26,6 +27,6 @@ export async function fetchCampaignHint(
     !value.hint.trim() ||
     value.hint.length > 8000
   )
-    throw Error('Invalid construction hint response.');
+    throw Error(campaignNotebookCopy().hintInvalid);
   return value.hint;
 }

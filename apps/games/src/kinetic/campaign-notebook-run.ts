@@ -2,6 +2,7 @@ import type { MissionProgressIdentity } from '../shared/machine-mission-progress
 import { completed } from './outbox-idb.ts';
 import { decodeCampaignRecord, newCampaignRecord, notebookKey } from './campaign-notebook-record.ts';
 import { betterCampaignScore, decodeCampaignResult, type CampaignRunMetrics } from './campaign-notebook-result.ts';
+import { campaignNotebookCopy } from './campaign-notebook-copy.ts';
 
 export async function recordNotebookRun(
   db: IDBDatabase,
@@ -12,7 +13,8 @@ export async function recordNotebookRun(
   parts: number,
   metrics?: CampaignRunMetrics,
 ) {
-  if (!room || !runId || !Number.isSafeInteger(parts) || parts < 0 || parts > 240) throw Error('Invalid observed run');
+  if (!room || !runId || !Number.isSafeInteger(parts) || parts < 0 || parts > 240)
+    throw Error(campaignNotebookCopy().invalidRun);
   const bestResult = metrics === undefined ? undefined : decodeCampaignResult({ parts, ...metrics });
   const key = notebookKey(identity);
   const receipt = JSON.stringify([key, room, runId]);
