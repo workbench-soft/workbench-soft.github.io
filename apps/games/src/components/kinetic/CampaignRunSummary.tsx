@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'preact/hooks';
 import { loadCampaignRecords, type CampaignRecord } from '../../kinetic/campaign-notebook.ts';
 import { CampaignResultMetrics } from './CampaignResultMetrics.tsx';
+import { campaignRunCopy } from './campaign-run-copy.ts';
+import { countText } from './count-text.ts';
 
 type Props = {
   level: number;
@@ -15,14 +17,15 @@ export function CampaignRunSummary({ level, won, canReplay, onReplay, onCheckpoi
   const [failed, setFailed] = useState(false);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState('');
+  const t = campaignRunCopy();
   async function save() {
     setSaving(true);
     setMessage('');
     try {
       await onCheckpoint();
-      setMessage('Checkpoint saved on this device.');
+      setMessage(t.saved);
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : 'Could not save checkpoint.');
+      setMessage(error instanceof Error ? error.message : t.saveFailed);
     } finally {
       setSaving(false);
     }
@@ -52,28 +55,24 @@ export function CampaignRunSummary({ level, won, canReplay, onReplay, onCheckpoi
   }, [level]);
   return (
     <details class="campaign-run-summary">
-      <summary>Attempts and saved design</summary>
+      <summary>{t.summary}</summary>
       <p>
-        {record?.attempts ?? 0} recorded attempts · {record?.hintsUsed ?? 0} hints used
+        {countText(t.lang, record?.attempts ?? 0, t.attempts)} · {countText(t.lang, record?.hintsUsed ?? 0, t.hints)}
       </p>
-      {record?.bestParts !== undefined && (
-        <p>
-          Best successful design: {record.bestParts} placed {record.bestParts === 1 ? 'part' : 'parts'}.
-        </p>
-      )}
-      {failed && <p>Attempt history unavailable on this device.</p>}
+      {record?.bestParts !== undefined && <p>{countText(t.lang, record.bestParts, t.best)}</p>}
+      {failed && <p>{t.unavailable}</p>}
       {record?.bestResult && <CampaignResultMetrics result={record.bestResult} />}
-      <p>Retry keeps your blueprint. Local autosave preserves committed edits; named backups keep a checkpoint.</p>
+      <p>{t.retry}</p>
       {won && (
         <button type="button" disabled={!canReplay} onClick={onReplay}>
-          Replay this design
+          {t.replay}
         </button>
       )}
       <button type="button" disabled={!canReplay || saving} onClick={() => void save()}>
-        Save a design checkpoint
+        {t.save}
       </button>
       <button type="button" onClick={onOpenCheckpoints}>
-        Open saved checkpoints
+        {t.open}
       </button>
       <output aria-live="polite">{message}</output>
     </details>

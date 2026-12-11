@@ -5,6 +5,8 @@ import { chapterCopy } from '../../kinetic/chapter-copy.ts';
 import { MissionStarsLine } from './MissionStarsLine.tsx';
 import { difficultyName, mapCopy } from '../../kinetic/map-copy.ts';
 import { fill } from '../../kinetic/i18n/define.ts';
+import { campaignBrowserCopy } from './campaign-browser-copy.ts';
+import { countText } from './count-text.ts';
 
 type Props = {
   missions: CampaignMission[];
@@ -17,6 +19,7 @@ type Props = {
 };
 export function CampaignCards({ missions, completed, records, skips, current, connected, onChoose }: Props) {
   const t = mapCopy();
+  const c = campaignBrowserCopy();
   return (
     <div class="campaign-chapters">
       {CAMPAIGN_CHAPTERS.map((chapter) => {
@@ -29,7 +32,10 @@ export function CampaignCards({ missions, completed, records, skips, current, co
             <p>
               {chapterCopy(chapter.id).description}{' '}
               <span>
-                {all.filter((mission) => completed.has(mission.id)).length} / {all.length} complete
+                {fill(c.complete, {
+                  done: all.filter((mission) => completed.has(mission.id)).length,
+                  total: all.length,
+                })}
               </span>
             </p>
             <div class="campaign-cards">
@@ -50,11 +56,9 @@ export function CampaignCards({ missions, completed, records, skips, current, co
                       record={record}
                     />
                     <p>
-                      {completed.has(mission.id) ? 'Completed' : 'Unsolved'}
-                      {record ? ' · ' + record.attempts + ' attempts' : ''}
-                      {record?.bestParts !== undefined
-                        ? ' · Best: ' + record.bestParts + (record.bestParts === 1 ? ' part' : ' parts')
-                        : ''}
+                      {completed.has(mission.id) ? c.completed : c.unsolved}
+                      {record ? ' · ' + countText(t.lang, record.attempts, c.attempts) : ''}
+                      {record?.bestParts !== undefined ? ' · ' + countText(t.lang, record.bestParts, c.best) : ''}
                     </p>
                     <button
                       type="button"
@@ -63,11 +67,7 @@ export function CampaignCards({ missions, completed, records, skips, current, co
                       disabled={!connected || current === mission.id}
                       onClick={() => onChoose(mission.id)}
                     >
-                      {current === mission.id
-                        ? 'Current mission'
-                        : completed.has(mission.id)
-                          ? 'Replay mission'
-                          : 'Start mission'}
+                      {current === mission.id ? c.current : completed.has(mission.id) ? c.replay : c.start}
                     </button>
                   </article>
                 );
