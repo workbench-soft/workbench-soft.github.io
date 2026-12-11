@@ -15,8 +15,11 @@ function visibleWorlds(runtime: ModeRuntime, viewer: string | undefined) {
   if (!competition) return undefined;
   const over = state.phase === 'finished';
   const worlds: Record<string, ModeWorld['design']> = {};
-  for (const [id, world] of runtime.worlds)
-    if (id !== viewer && canSeeWorld(competition, viewer, id, over)) worlds[id] = world.design;
+  // Memory still holds worlds of earlier rounds' competitors; only this round's count.
+  for (const { participantId: id } of competition.competitors) {
+    const world = runtime.worlds.get(id);
+    if (world && id !== viewer && canSeeWorld(competition, viewer, id, over)) worlds[id] = world.design;
+  }
   return Object.keys(worlds).length ? worlds : undefined;
 }
 
