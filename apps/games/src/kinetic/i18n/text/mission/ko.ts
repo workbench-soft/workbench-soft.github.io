@@ -1,0 +1,42 @@
+import type { MissionText } from './en.ts';
+
+/** Korean text for `mission-copy.ts`. */
+export default {
+  pickerLabel: '미션',
+  picker: '미션',
+  freeWorkshop: '자유 작업실',
+  objective: '미션 목표',
+  progress: '목표 {done} / {total} 완료',
+  details: '목표 세부 정보',
+  accumulate: '한 번의 실행 안에서 모든 목표를 달성하세요. 완료 시점은 달라도 됩니다.',
+  together: '모든 목표를 동시에 달성하세요.',
+  complete: '완료',
+  pending: '대기 중',
+  anyRoute: '다음 이벤트 경로 중 하나를 완료하세요.',
+  inOrder: '필요한 이벤트(순서대로).',
+  ticks: '각 이벤트는 이전 이벤트보다 늦은 틱에 시작해야 합니다. 60틱 = 1초.',
+  forbidden: '다음 이벤트는 일어나면 안 됩니다:',
+  needHint: '힌트가 필요하세요?',
+  hints: '힌트 · {shown} / 3 공개',
+  hintIntro: '힌트를 하나씩 공개하세요. 마지막 힌트는 구조를 설명합니다.',
+  loadingHint: '구조 힌트를 불러오는 중…',
+  retryHint: '구조 힌트 다시 시도',
+  revealConstruction: '구조 힌트 공개',
+  revealDirection: '방향 힌트 공개',
+  revealConcept: '개념 힌트 공개',
+  taskParts: '이 과제의 부품',
+  piecesLeft: {
+    one: '{n}개 남음',
+    few: '{n}개 남음',
+    many: '{n}개 남음',
+    other: '{n}개 남음',
+  },
+  types: {
+    one: '{n}종',
+    few: '{n}종',
+    many: '{n}종',
+    other: '{n}종',
+  },
+  taskHint: '부품을 고른 뒤 탭하거나 끌어서 배치하세요.',
+  allTaskParts: '과제 부품 모두 보기',
+} satisfies MissionText;
