@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Part } from '../../shared/machine.ts';
+import type { ReferenceWire } from '../../shared/machine-puzzle-builder.ts';
 import { playerDesign } from '../../shared/machine-custom-player-attempt.ts';
 import { createPlayerAttempt } from '../../shared/machine-custom-attempt-record.ts';
 import { runCustomMissionWorker } from '../../kinetic/custom-mission-worker-client.ts';
@@ -10,19 +11,27 @@ import { customErrorText } from '../../kinetic/custom-error-copy.ts';
 import { customRunCopy } from '../../kinetic/custom-run-copy.ts';
 import { countText } from '../../kinetic/i18n/count-text.ts';
 
-export function useCustomPlayer(challenge: PlayerChallenge, initial: Part[] = []) {
+// Removing a part removes its connections.
+const keptWires = (challenge: PlayerChallenge, placed: readonly Part[], wires: readonly ReferenceWire[]) => {
+  const ids = new Set([...challenge.level.parts, ...placed].map((part) => part.id));
+  return wires.filter((wire) => ids.has(wire[0]) && ids.has(wire[1]));
+};
+
+export function useCustomPlayer(challenge: PlayerChallenge, initial: Part[] = [], initialWires: ReferenceWire[] = []) {
   const [placed, setPlaced] = useState<Part[]>(initial);
+  const [wires, setWires] = useState<ReferenceWire[]>(initialWires);
   const recovery = useCustomRecovery(challenge);
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
   const pending = useRef<AbortController | undefined>(undefined);
   useEffect(() => () => pending.current?.abort(), []);
-  function change(next: Part[]) {
+  function change(next: Part[], nextWires = keptWires(challenge, next, wires)) {
     if (pending.current) return false;
     try {
-      playerDesign(challenge, next);
+      playerDesign(challenge, next, nextWires);
       setPlaced(next);
-      recovery.save(next);
+      setWires(nextWires);
+      recovery.save(next, nextWires);
       setMessage('');
       return true;
     } catch (error) {
@@ -46,7 +55,7 @@ export function useCustomPlayer(challenge: PlayerChallenge, initial: Part[] = []
     const t = customRunCopy();
     setMessage(search ? t.checking : t.simulating);
     try {
-      const attempt = createPlayerAttempt(challenge, placed);
+      const attempt = createPlayerAttempt(challenge, placed, wires);
       if (search) {
         const result = await nearbySearchMessage(attempt, controller.signal);
         if (!controller.signal.aborted) setMessage(result);
@@ -76,5 +85,6 @@ export function useCustomPlayer(challenge: PlayerChallenge, initial: Part[] = []
     setBusy(false);
     setMessage(customRunCopy().cancelled);
   }
-  return { placed, message, busy, place, change, run, cancel, recovery };
+  const connect = (next: ReferenceWire[]) => change(placed, next);
+  return { placed, wires, message, busy, place, change, connect, run, cancel, recovery };
 }

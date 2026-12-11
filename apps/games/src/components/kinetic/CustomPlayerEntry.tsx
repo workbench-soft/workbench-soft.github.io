@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { PlayerChallenge } from '../../shared/machine-custom-player.ts';
 import type { Part } from '../../shared/machine.ts';
+import type { ReferenceWire } from '../../shared/machine-puzzle-builder.ts';
 import type { SavedCustomAttempt } from '../../kinetic/custom-attempt-record.ts';
 import { CustomPlayerSavedList } from './CustomPlayerSavedList.tsx';
 import { CustomPlayerPanel } from './CustomPlayerPanel.tsx';
@@ -8,7 +9,11 @@ import { customErrorText } from '../../kinetic/custom-error-copy.ts';
 import { customPlayerCopy } from './custom-player-copy.ts';
 
 export function CustomPlayerEntry() {
-  const [session, setSession] = useState<{ challenge: PlayerChallenge; initial?: Part[] }>();
+  const [session, setSession] = useState<{
+    challenge: PlayerChallenge;
+    initial?: Part[];
+    initialWires?: ReferenceWire[];
+  }>();
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
   const pending = useRef<object | undefined>(undefined);
@@ -38,7 +43,7 @@ export function CustomPlayerEntry() {
       const { readPlayerSession } = await import('../../kinetic/custom-player-file.ts');
       const value = await readPlayerSession(file);
       if (pending.current !== request) return;
-      setSession({ challenge: value.challenge, initial: value.placed });
+      setSession({ challenge: value.challenge, initial: value.placed, initialWires: value.wires });
       setMessage('');
       restore.current = true;
     } catch (error) {
@@ -55,7 +60,7 @@ export function CustomPlayerEntry() {
     if (pending.current) return;
     restore.current = true;
     setMessage('');
-    setSession({ challenge: attempt.challenge, initial: attempt.placed });
+    setSession({ challenge: attempt.challenge, initial: attempt.placed, initialWires: attempt.wires });
   }
 
   return (
