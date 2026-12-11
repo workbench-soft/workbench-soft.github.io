@@ -2425,3 +2425,27 @@ Remaining W12 work:
 - **UI translation:** the older custom-mission UI is still English-only.
 - **Checks and activation:** physical-device and manual accessibility checks,
   and live community activation, remain open.
+
+## 2026-12-11 — W09 / N06, N07, N08 and PRG-S09 game modes (session kin-modes)
+
+- **Rules (#1574)** shared modules `machine-mode-*.ts` define the mode state
+  `kinetic-mode-v1`, the specialty registry, turns, competition ranking and
+  the action policy.
+- **Room runtime (#1601)** `worker/machine-room-dispatch.ts` runs mode
+  commands, then the mode gate, then the N01–N05 pipeline. N06 checks the
+  specialties each edit touches. N07 lets only the active player build and
+  hands the turn on after a commit, a pass, a server-clock expiry or 30 s away.
+  N08 keeps one server world per competitor and evaluates attempts one world
+  at a time; rival blueprints stay hidden.
+- **Recovery (PRG-S09)** mode state, worlds, pending attempts and results
+  reload after a restart; a missed turn advance reconciles from the design
+  fingerprint.
+- **Client** `ModePanel` beside room access: host setup, lobby with ready,
+  roles HUD, turn queue with countdown, competition actions and the result
+  table, in all 9 languages. Server notices arrive as codes.
+- **Checks** 21 Worker mode tests (2/3/4-player turns, 2/4/12-player roles,
+  turns and competition with write counts), 13 shared rule tests, the panel
+  accessibility test and the room regression suite.
+- **Open** live 2/4/12-player acceptance on production rooms, production
+  CPU and bandwidth profiling, physical devices and screen readers. Live room
+  suites stay off local runs because of the Durable Object write quota.

@@ -65,10 +65,3 @@ export function receiveMode(s: EditorState, msg: Record<string, unknown>, socket
   for (const listener of listeners) listener(s);
   return true;
 }
-
-// N07: stamp outgoing building commands with the current turn so a queued
-// command from an earlier turn is rejected instead of spending a new one.
-export function stampTurn<T extends object>(s: EditorState, command: T): T {
-  const turn = views.get(s)?.state.turn;
-  return turn && views.get(s)?.state.mode === 'turns' ? { ...command, turnId: turn.turnId } : command;
-}
