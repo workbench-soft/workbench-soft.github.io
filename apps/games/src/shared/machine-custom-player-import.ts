@@ -12,6 +12,7 @@ import { PRIVATE_MISSION_BYTES } from './machine-custom-draft-import.ts';
 import { decodeCustomInventory } from './machine-custom-inventory.ts';
 import type { PlayerChallenge } from './machine-custom-player.ts';
 import { decodePlayerReveal } from './machine-custom-reveal.ts';
+import { customLineageField } from './machine-custom-lineage.ts';
 
 function invalid(): never {
   throw Error('Invalid or unsupported player challenge.');
@@ -51,7 +52,7 @@ export function decodePlayerChallenge(value: unknown): PlayerChallenge {
   }
   let reveal;
   try {
-    reveal = decodePlayerReveal(value, budget);
+    reveal = { ...decodePlayerReveal(value, budget), ...customLineageField(value.previousRevisionId) };
   } catch {
     invalid();
   }

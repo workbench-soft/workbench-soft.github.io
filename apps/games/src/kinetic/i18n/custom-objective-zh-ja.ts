@@ -29,6 +29,7 @@ export const objectiveZhJa: Record<'zh' | 'ja', ObjectiveLangText> = {
       reveal: '请选择玩家可以查看的内容。',
       hint: '请先写好提示再共享。',
       solution: '共享的解法无法完成任务。',
+      lineage: '请选择你自己之前的一个修订版。',
     },
   },
   ja: {
@@ -58,6 +59,7 @@ export const objectiveZhJa: Record<'zh' | 'ja', ObjectiveLangText> = {
       reveal: 'プレイヤーが見られるものを選んでください。',
       hint: '共有する前にヒントを書いてください。',
       solution: '共有した解答ではミッションを達成できません。',
+      lineage: '自分の以前のリビジョンを選んでください。',
     },
   },
 };

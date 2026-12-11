@@ -1,7 +1,8 @@
 import { RoomQueue } from './machine-room-queue.ts';
 import type { RoomStorage } from './machine-room-storage.ts';
 import { PROFILE_ERASURE_KEY, profileErased } from './machine-profile-erasure-marker.ts';
-import { verifyCustomPublication } from './machine-custom-publication-verify.ts';
+import { InvalidCustomSubmission, verifyCustomPublication } from './machine-custom-publication-verify.ts';
+import { objectiveError } from '../src/shared/machine-custom-goals.ts';
 import {
   CUSTOM_REVISION_INDEX,
   CUSTOM_REVISION_LIMIT,
@@ -44,7 +45,8 @@ export class CustomPublicationStore {
         ids.toReversed().map(async (revisionId) => {
           const { challenge } = await decodeCustomRevision(revisions.get(revisionKey(revisionId)), revisionId);
           const { title, description, budget } = challenge.level;
-          return { revisionId, title, description, budget };
+          const { previousRevisionId } = challenge;
+          return { revisionId, title, description, budget, ...(previousRevisionId ? { previousRevisionId } : {}) };
         }),
       );
     });
@@ -66,6 +68,8 @@ export class CustomPublicationStore {
         const records = await this.storage.get([CUSTOM_REVISION_INDEX, key, privateKey, PROFILE_ERASURE_KEY]);
         if (records.has(PROFILE_ERASURE_KEY)) throw Error('Profile erased.');
         const ids = decodeRevisionIndex(records.get(CUSTOM_REVISION_INDEX));
+        const previous = revision.challenge.previousRevisionId;
+        if (previous && !ids.includes(previous)) throw new InvalidCustomSubmission(objectiveError('lineage').message);
         if (ids.includes(id)) {
           const existing = await decodeCustomRevision(records.get(key), id);
           if (!records.has(privateKey)) throw Error('Missing custom revision reference.');

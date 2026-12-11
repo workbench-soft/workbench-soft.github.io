@@ -3,6 +3,8 @@ import type { CustomShareClient } from '../../kinetic/custom-share-client.ts';
 import { CommunityPublicationControls } from './CommunityPublicationControls.tsx';
 import { CustomShareControls } from './CustomShareControls.tsx';
 import { useCustomRevisionLibrary } from './use-custom-revision-library.ts';
+import { CustomRevisionVersion } from './CustomRevisionVersion.tsx';
+import { lineageCopy } from '../../kinetic/custom-lineage-copy.ts';
 
 type Props = { profileId: string; client?: CustomRevisionClient; shareClient?: CustomShareClient };
 export function CustomRevisionLibrary({ profileId, client, shareClient }: Props) {
@@ -11,6 +13,8 @@ export function CustomRevisionLibrary({ profileId, client, shareClient }: Props)
     client,
   );
   const current = revisions?.find((item) => item.revisionId === selected);
+  const earlier = revisions?.find((item) => item.revisionId === current?.previousRevisionId);
+  const lineage = lineageCopy();
   return (
     <details class="custom-publication-disclosure">
       <summary>Your verified private missions</summary>
@@ -36,6 +40,13 @@ export function CustomRevisionLibrary({ profileId, client, shareClient }: Props)
           <h4>{current.title}</h4>
           <p>{current.description}</p>
           <p>Player part budget: {current.budget}</p>
+          {current.previousRevisionId && (
+            <p lang={lineage.lang}>
+              {lineage.format('earlier', {
+                name: (earlier?.title ?? '') + ' · ' + current.previousRevisionId.slice(0, 12),
+              })}
+            </p>
+          )}
           <button type="button" disabled={busy} onClick={download}>
             Download player challenge
           </button>
@@ -46,6 +57,11 @@ export function CustomRevisionLibrary({ profileId, client, shareClient }: Props)
             fixedRevision
             disabled={busy}
             client={shareClient}
+          />
+          <CustomRevisionVersion
+            key={'version-' + current.revisionId}
+            revisionId={current.revisionId}
+            disabled={busy}
           />
           <CommunityPublicationControls
             key={'community-' + current.revisionId}
