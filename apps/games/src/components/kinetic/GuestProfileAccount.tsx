@@ -3,6 +3,7 @@ import type { useGuestProfile } from '../../kinetic/use-guest-profile.ts';
 import { GuestProfileDevices } from './GuestProfileDevices.tsx';
 import { GuestProfileOwnerRecovery } from './GuestProfileOwnerRecovery.tsx';
 import { GuestProfileProgressSync } from './GuestProfileProgressSync.tsx';
+import { guestProfilePanelCopy } from './guest-profile-panel-copy.ts';
 
 type Props = {
   room: string;
@@ -13,6 +14,7 @@ type Props = {
 // Device access and owner recovery for an active guest profile.
 export function GuestProfileAccount({ room, profileId, state }: Props) {
   const { api, run, busy, transfer, setTransfer } = state;
+  const t = guestProfilePanelCopy();
   return (
     <>
       <GuestProfileProgressSync profileId={profileId} />
@@ -25,14 +27,14 @@ export function GuestProfileAccount({ room, profileId, state }: Props) {
           void run(async () => {
             await api.revokeOthers(profileId);
             setTransfer(undefined);
-            return 'Other devices revoked.';
+            return t.revoked;
           })
         }
         onSignOut={() =>
           void run(async () => {
             await api.signOut(profileId);
             setTransfer(undefined);
-            return 'Signed out.';
+            return t.signedOut;
           })
         }
       />

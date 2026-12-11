@@ -2,28 +2,30 @@ import { useRef } from 'preact/hooks';
 import { useGuestProfile } from '../../kinetic/use-guest-profile.ts';
 import { GuestProfileDelete } from './GuestProfileDelete.tsx';
 import { GuestProfileSignIn } from './GuestProfileSignIn.tsx';
+import { guestProfilePanelCopy } from './guest-profile-panel-copy.ts';
 
 export function GuestProfileDeletionPage() {
   const state = useGuestProfile(() => undefined);
   const { api, status, profile, busy, message, run, refresh } = state;
   const feedback = useRef<HTMLOutputElement>(null);
+  const t = guestProfilePanelCopy();
   return (
-    <section aria-label="Manage existing guest profile">
+    <section aria-label={t.manage}>
       <output ref={feedback} tabIndex={-1}>
         {message}
       </output>
-      {status?.kind === 'disabled' && <p>Guest profiles are currently unavailable.</p>}
+      {status?.kind === 'disabled' && <p>{t.unavailable}</p>}
       {status?.kind === 'signed-out' && (
         <GuestProfileSignIn busy={busy} onRedeem={(code) => void run(() => api.redeem(code))} />
       )}
       {status?.kind === 'expired' && (
         <button type="button" disabled={busy} onClick={() => void run(() => api.signOut())}>
-          Clear expired profile session
+          {t.clearExpired}
         </button>
       )}
       {profile && (
         <>
-          <p>Connected to your existing guest profile.</p>
+          <p>{t.connected}</p>
           {profile.deletionEnabled ? (
             <GuestProfileDelete
               key={profile.profileId}
@@ -32,12 +34,12 @@ export function GuestProfileDeletionPage() {
               onAccepted={() => feedback.current?.focus()}
             />
           ) : (
-            <p>Profile deletion is currently unavailable. Use the contact option below for assistance.</p>
+            <p>{t.deleteUnavailable}</p>
           )}
         </>
       )}
       <button type="button" disabled={busy} onClick={refresh}>
-        Refresh profile status
+        {t.refreshStatus}
       </button>
     </section>
   );

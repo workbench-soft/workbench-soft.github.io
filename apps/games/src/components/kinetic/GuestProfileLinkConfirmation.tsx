@@ -1,3 +1,5 @@
+import { guestProfilePanelCopy } from './guest-profile-panel-copy.ts';
+
 type Props = {
   busy: boolean;
   eligible: boolean;
@@ -6,14 +8,15 @@ type Props = {
 };
 
 export function GuestProfileLinkConfirmation({ busy, eligible, onConfirm, onCancel }: Props) {
+  const t = guestProfilePanelCopy();
   return (
-    <section aria-label="Confirm workshop link">
-      <p>This participant’s past and future earned credits go to this profile. You can unlink this workshop later.</p>
+    <section aria-label={t.confirmLinkSection}>
+      <p>{t.linkNote}</p>
       <button type="button" disabled={busy || !eligible} onClick={onConfirm}>
-        Confirm link workshop
+        {t.confirmLink}
       </button>
       <button type="button" disabled={busy} onClick={onCancel}>
-        Cancel link
+        {t.cancelLink}
       </button>
     </section>
   );

@@ -7,6 +7,8 @@ import { GuestProfileAccount } from './GuestProfileAccount.tsx';
 import { GuestProfileSignIn } from './GuestProfileSignIn.tsx';
 import { useGuestProfile } from '../../kinetic/use-guest-profile.ts';
 import type { GuestProfile, GuestProfileClient } from '../../kinetic/guest-profile-client.ts';
+import { guestProfilePanelCopy } from './guest-profile-panel-copy.ts';
+import { countText } from './count-text.ts';
 
 type Props = {
   room: string;
@@ -19,22 +21,23 @@ export function GuestProfilePanel({ room, eligible, onProfile, client }: Props) 
   const state = useGuestProfile(onProfile, client);
   const { api, profile, status, busy, message, refresh, run } = state;
   const [confirmLink, setConfirmLink] = useState<string>();
+  const t = guestProfilePanelCopy();
   if (status?.kind === 'disabled') return null;
   return (
     <details class="guest-profile-panel">
-      <summary>Guest profile and device transfer</summary>
-      <p>Verified profile achievements stay separate from this device and shared workshop history.</p>
+      <summary>{t.summary}</summary>
+      <p>{t.intro}</p>
       <output>{message}</output>
       {profile && (
         <>
-          <output>{profile.credits.completed.length} verified profile completions</output>
+          <output>{countText(t.lang, profile.credits.completed.length, t.completions)}</output>
           {/* Native rooms join with anonymous sockets, so workshop links stay web-only. */}
           {!isNative() && (
             <>
               <button type="button" disabled={busy || !eligible} onClick={() => setConfirmLink(profile.profileId)}>
-                Link or check this workshop
+                {t.link}
               </button>
-              {!eligible && <p>Join this workshop as an editor to link its earned credits.</p>}
+              {!eligible && <p>{t.joinEditor}</p>}
               {confirmLink === profile.profileId && (
                 <GuestProfileLinkConfirmation
                   busy={busy}
@@ -43,9 +46,7 @@ export function GuestProfilePanel({ room, eligible, onProfile, client }: Props) 
                     setConfirmLink(undefined);
                     void run(async () => {
                       const link = await api.link(room, profile.profileId);
-                      return link.pending
-                        ? 'Workshop linked. Credit delivery pending; check again to confirm.'
-                        : 'Workshop credits delivered.';
+                      return link.pending ? t.linkedPending : t.delivered;
                     });
                   }}
                   onCancel={() => setConfirmLink(undefined)}
@@ -76,11 +77,11 @@ export function GuestProfilePanel({ room, eligible, onProfile, client }: Props) 
       )}
       {status?.kind === 'expired' && (
         <button type="button" disabled={busy} onClick={() => void run(() => api.signOut())}>
-          Clear expired profile session
+          {t.clearExpired}
         </button>
       )}
       <button type="button" disabled={busy} onClick={refresh}>
-        Refresh profile progress
+        {t.refresh}
       </button>
     </details>
   );
