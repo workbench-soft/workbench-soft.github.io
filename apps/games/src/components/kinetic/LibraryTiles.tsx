@@ -68,7 +68,7 @@ export function LibraryTiles(props: Props) {
         return (
           <details key={group.family} class="library-category" data-family={group.family} open hidden={count === 0}>
             <summary>
-              {group.family} <span class="library-category-count">{count}</span>
+              {group.label} <span class="library-category-count">{count}</span>
             </summary>
             <div class="library-category-body">
               <TileGrid {...props} rows={group.rows} />

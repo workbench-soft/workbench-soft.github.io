@@ -9,6 +9,7 @@ import { placementPreview } from './placement-preview.ts';
 import { readSaveStatus } from './save-status-state.ts';
 import { updatePlacement } from './placement-ui.ts';
 import { updateFeedback } from './feedback-ui.ts';
+import { libraryCopy } from './library-copy.ts';
 
 export function bindLibraryDrop(s: EditorState) {
   let active: { kind: Kind; context: string } | undefined;
@@ -29,7 +30,7 @@ export function bindLibraryDrop(s: EditorState) {
     if (!placementUnchanged(s, active.context)) {
       active = undefined;
       clear();
-      updateFeedback('notice', 'Placement drag cancelled because the workshop or preview changed.');
+      updateFeedback('notice', libraryCopy().dragCancelled);
       return;
     }
     const point = world(s, event);

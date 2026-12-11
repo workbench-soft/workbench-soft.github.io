@@ -1,33 +1,20 @@
-import type { LibraryText } from './en.ts';
+import { forms } from '../../count-text.ts';
+import type en from './en.ts';
 
-/** German text for `library-copy.ts`. */
 export default {
-  lessonParts: 'Das sind die Bauteile deiner aktuellen Übung.',
-  showAll: {
-    one: 'Alle {n} Bauteil zeigen',
-    few: 'Alle {n} Bauteile zeigen',
-    many: 'Alle {n} Bauteile zeigen',
-    other: 'Alle {n} Bauteile zeigen',
+  families: {
+    balls: 'Kugeln',
+    planks: 'Bretter & Schienen',
+    blocks: 'Blöcke & Gewichte',
+    motors: 'Motoren & Antriebe',
+    linkages: 'Mechanische Verbindungen',
+    electricity: 'Elektrik',
+    air: 'Luft & Magnete',
+    targets: 'Ziele & Behälter',
+    toys: 'Spielzeug',
   },
-  availableOnly: 'Nur verfügbare',
-  showUnavailable: 'Nicht verfügbare zeigen',
-  findOrFilter: 'Bauteile suchen oder filtern',
-  category: 'Bauteilkategorie',
-  allCategories: 'Alle Kategorien',
-  categories: {
-    Payload: 'Last',
-    Structure: 'Struktur',
-    Power: 'Antrieb',
-  },
-  collection: 'Bauteilsammlung',
-  lesson: 'Übungsbauteile',
-  all: 'Alle Bauteile',
-  favorites: 'Favoriten',
-  recent: 'Zuletzt',
-  find: 'Bauteile suchen',
-  placeholder: 'Name, Material oder Zweck',
-  searchHelp: 'Suche auf Englisch, etwa „wood“, „cog“ oder „lift“. Größen in Szenenpixeln.',
-  expandAll: 'Alle aufklappen',
-  collapseAll: 'Alle zuklappen',
-  connect: '＋ Bauteile verbinden',
-} satisfies LibraryText;
+  notInMission: 'Nicht in dieser Mission',
+  left: forms('Noch {n}', 'Noch {n}'),
+  sceneLimit: 'Szenenlimit erreicht',
+  dragCancelled: 'Platzieren abgebrochen, weil sich die Werkstatt oder die Vorschau geändert hat.',
+} satisfies typeof en;

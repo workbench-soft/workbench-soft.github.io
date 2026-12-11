@@ -31,27 +31,27 @@ describe('Parts library accordion', () => {
   it('retains disclosure and tile identity on ordinary renders, reopening matching groups on search', () => {
     mount();
     const ball = document.querySelector('[data-kind="ball"]');
-    const balls = group('Balls');
+    const balls = group('balls');
     expect(balls.open).toBe(true);
     balls.open = false;
     mount();
     expect(balls.open).toBe(false);
     mount(new Set(['ball']), 'brass');
     expect(balls.open).toBe(true);
-    expect(group('Electricity').hidden).toBe(true);
+    expect(group('electricity').hidden).toBe(true);
     expect(document.querySelector('[data-kind="ball"]')).toBe(ball);
-    expect(group('Balls')).toBe(balls);
+    expect(group('balls')).toBe(balls);
   });
 
   it('expands and collapses groups with accessible native controls', async () => {
     mount();
     const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('.library-accordion-actions button'));
     buttons[1]!.click();
-    expect(group('Balls').open).toBe(false);
-    expect(group('Planks & tracks').open).toBe(false);
+    expect(group('balls').open).toBe(false);
+    expect(group('planks').open).toBe(false);
     await expect(document.body).toBeAccessible();
     buttons[0]!.click();
-    expect(group('Electricity').open).toBe(true);
+    expect(group('electricity').open).toBe(true);
     await expect(document.body).toBeAccessible();
   });
 });
