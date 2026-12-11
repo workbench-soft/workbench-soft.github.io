@@ -18,6 +18,7 @@ const secret = { name: PROFILE_SECRET, type: 'secret_text' };
 const limits = [
   { name: 'PROFILE_SOURCE_LIMIT', type: 'ratelimit' },
   { name: 'PROFILE_LOCATION_LIMIT', type: 'ratelimit' },
+  { name: 'ROOM_CREATE_LIMIT', type: 'ratelimit' },
 ];
 
 describe('Profile admission deployment policy', () => {
