@@ -61,3 +61,12 @@ to do next.
   - Native Back, resume and link handling.
 - **Steps** spec first, then copy and models with tests, then components, then the native shell, then status docs.
 - **Docs** `apps/games/docs/kinetic-campaign.md`, `apps/games/docs/features.md`, `08-status.md`, `11-task-register.md`.
+
+### 2026-12-10 One chooser in the start dialog, Continue picks the newer draft (#389)
+
+- **Why** the start dialog showed the landing and the older mode chooser together, so Campaign and an empty workshop each appeared twice. The dialog took its name from the older heading. Continue sent players to an older online workshop even when their local draft was newer.
+- **Changes**
+  - The older chooser keeps only Show me how and the three examples. Campaign and Build freely now live on the landing alone.
+  - The dialog takes its name from the landing title.
+  - Continue offers the saved local draft before other online workshops. Connecting to an online workshop already clears the saved draft, so a saved draft is always the newest work.
+- **Docs** `apps/games/docs/features.md`.

@@ -33,7 +33,7 @@ async function mobileBuild(browser: Browser, origin: string, locale: string) {
     await connected(page);
     await page.locator('#tutorial-help').tap();
     const room = new URL(page.url()).searchParams.get('room');
-    await page.locator('.starter-mode-grid [data-mode="blank"]').tap();
+    await page.locator('[data-landing="sandbox"]').tap();
     await page.waitForURL((url) => url.searchParams.get('room') !== room);
     await connected(page);
     await page.locator('#starter-dismiss').tap();

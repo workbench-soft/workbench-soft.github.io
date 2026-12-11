@@ -11,16 +11,24 @@ const project = (room: string, lastSeen: number) => ({
 });
 
 describe('landing Continue', () => {
-  it('prefers the last other online workshop', () => {
+  it('prefers the saved draft, which is newer than every online workshop', () => {
     const projects = [project('here', 3), project('local-abc', 2), project('p-other', 1)];
     expect(landingContinue({ current: 'here', busy: true, projects, draft: 'd1' })).toEqual({
+      kind: 'draft',
+      id: 'd1',
+    });
+  });
+
+  it('otherwise opens the last other online workshop', () => {
+    const projects = [project('here', 3), project('local-abc', 2), project('p-other', 1)];
+    expect(landingContinue({ current: 'local-d1', busy: true, projects: projects.slice(1), draft: 'd1' })).toEqual({
       kind: 'room',
       room: 'p-other',
       title: undefined,
     });
   });
 
-  it('falls back to a local draft, then to this workshop when it holds work', () => {
+  it('falls back to this workshop when it holds work', () => {
     expect(landingContinue({ current: 'here', busy: false, projects: [], draft: 'd1' })).toEqual({
       kind: 'draft',
       id: 'd1',
