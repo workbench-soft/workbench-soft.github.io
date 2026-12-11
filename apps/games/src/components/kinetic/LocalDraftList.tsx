@@ -2,6 +2,9 @@ import type { LocalDraft } from '../../kinetic/local-draft-record.ts';
 import { LocalDraftHistory } from './LocalDraftHistory.tsx';
 import { BlueprintPreview } from './BlueprintPreview.tsx';
 import { getLevel } from '../../shared/machine-levels.ts';
+import { fill } from '../../kinetic/i18n/define.ts';
+import { countText } from './count-text.ts';
+import { localDraftsCopy } from './local-drafts-copy.ts';
 
 export type DraftActions = {
   onOpen: (id: string) => void;
@@ -22,58 +25,56 @@ type Props = DraftActions & {
 };
 
 export function LocalDraftList(p: Props) {
+  const t = localDraftsCopy();
   return (
-    <ul class="room-members">
+    <ul class="room-members" lang={t.lang}>
       {p.drafts.map((draft) => {
         const current = p.room === 'local-' + draft.id;
         return (
           <li key={draft.id}>
             <BlueprintPreview backup={draft.backup} />
-            <span>
-              {draft.backup.name} · Revision {draft.revision}
-            </span>
-            <small>{getLevel(draft.backup.level)?.title ?? 'Free workshop'}</small>
+            <span>{fill(t.nameRevision, { name: draft.backup.name, revision: draft.revision })}</span>
+            <small>{getLevel(draft.backup.level)?.title ?? t.freeWorkshop}</small>
             <small>
-              {new Date(draft.backup.savedAt).toLocaleString()} · {draft.backup.design.parts.length} parts
+              {new Date(draft.backup.savedAt).toLocaleString()} ·{' '}
+              {countText(t.lang, draft.backup.design.parts.length, t.parts)}
             </small>
             <button type="button" disabled={p.busy || current} onClick={() => p.onOpen(draft.id)}>
-              {current ? 'Current local project' : 'Open local project'}
+              {current ? t.current : t.open}
             </button>
             <button type="button" disabled={p.busy} onClick={() => p.onExport(draft)}>
-              Export project
+              {t.export}
             </button>
             <button
               type="button"
               disabled={p.busy}
               onClick={() => {
-                const name = prompt('Rename local project', draft.backup.name);
+                const name = prompt(t.renamePrompt, draft.backup.name);
                 if (name !== null) void p.act(() => p.onRename(draft, name));
               }}
             >
-              Rename project
+              {t.rename}
             </button>
             <button type="button" disabled={p.busy} onClick={() => void p.act(() => p.onDuplicate(draft))}>
-              Duplicate project
+              {t.duplicate}
             </button>
             <button
               type="button"
               disabled={p.busy || !p.online}
               onClick={() => {
-                if (confirm('Publish this saved revision as a new private workshop?'))
-                  void p.act(() => p.onPublish(draft));
+                if (confirm(t.publishConfirm)) void p.act(() => p.onPublish(draft));
               }}
             >
-              Publish private copy
+              {t.publish}
             </button>
             <button
               type="button"
               disabled={p.busy}
               onClick={() => {
-                if (confirm('Remove this local project and its revision history? Export a copy first to keep it.'))
-                  void p.act(() => p.onRemove(draft));
+                if (confirm(t.removeConfirm)) void p.act(() => p.onRemove(draft));
               }}
             >
-              Remove project
+              {t.remove}
             </button>
             <LocalDraftHistory
               id={draft.id}
