@@ -16,7 +16,7 @@ describe('campaign shell copy', () => {
     const tabs = campaignTabsCopy(lang);
     expect(new Set([tabs.curated, tabs.generated, tabs.custom]).size).toBe(3);
     const copy = campaignDialogCopy(lang);
-    expect(copy.mapName.toLowerCase()).toContain(copy.campaign.toLowerCase());
-    expect(copy.mapName.toLowerCase()).toContain(copy.map.toLowerCase());
+    const spoken = copy.mapName.toLowerCase().replace(/[:—]/gu, ' ').replace(/\s+/gu, ' ').trim();
+    expect(spoken).toBe(`${copy.campaign.toLowerCase()} ${copy.map.toLowerCase()}`);
   });
 });
