@@ -5,6 +5,11 @@ import type { Page } from 'playwright';
 import { currentMissionProgressIdentity } from '../src/shared/machine-mission-progress.ts';
 import { newCampaignRecord } from '../src/kinetic/campaign-notebook-record.ts';
 import { parseProgressBackup } from '../src/kinetic/progress-backup-record.ts';
+import { countText } from '../src/components/kinetic/count-text.ts';
+import progressEn from '../src/kinetic/i18n/text/progress-panel/en.ts';
+
+/** Matches the English device count the progress line starts with. */
+const onDevice = (n: number) => new RegExp('^' + countText('en', n, progressEn.onDevice));
 
 export async function progressBackupSmoke(page: Page) {
   const context = await page
@@ -45,12 +50,12 @@ export async function progressBackupSmoke(page: Page) {
     assert.equal(await panel.getByRole('button', { name: 'Confirm progress import', exact: true }).count(), 0);
     await upload(JSON.stringify(backup));
     await panel.getByLabel('Progress import preview', { exact: true }).waitFor();
-    assert.match(await workshop.locator('#campaign-progress').innerText(), /^0 missions/);
+    assert.match(await workshop.locator('#campaign-progress').innerText(), onDevice(0));
     await panel.getByRole('button', { name: 'Cancel progress import', exact: true }).click();
     await upload(JSON.stringify(backup));
     await panel.getByRole('button', { name: 'Confirm progress import', exact: true }).click();
     await panel.getByText('Progress merged on this device.', { exact: true }).waitFor();
-    assert.match(await workshop.locator('#campaign-progress').innerText(), /^1 missions/);
+    assert.match(await workshop.locator('#campaign-progress').innerText(), onDevice(1));
     await workshop.reload();
     await ready();
     await openPanel(workshop, 'inspector');
@@ -67,11 +72,11 @@ export async function progressBackupSmoke(page: Page) {
     assert.doesNotMatch(raw, /excluded-secret|room-credit|participantId/);
     await panel.getByRole('button', { name: 'Clear progress on this device', exact: true }).click();
     await panel.getByRole('button', { name: 'Keep local progress', exact: true }).click();
-    assert.match(await workshop.locator('#campaign-progress').innerText(), /^1 missions/);
+    assert.match(await workshop.locator('#campaign-progress').innerText(), onDevice(1));
     await panel.getByRole('button', { name: 'Clear progress on this device', exact: true }).click();
     await panel.getByRole('button', { name: 'Confirm clear local progress', exact: true }).click();
     await panel.getByText('Local progress cleared.', { exact: true }).waitFor();
-    assert.match(await workshop.locator('#campaign-progress').innerText(), /^0 missions/);
+    assert.match(await workshop.locator('#campaign-progress').innerText(), onDevice(0));
     assert.equal(workshop.url(), original);
     assert.equal(await workshop.locator('#count').textContent(), count);
   } finally {
