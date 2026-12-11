@@ -520,8 +520,13 @@ score, since the browser keeps a secret token.
 - **Restore** App Review wants a way to restore a bought `remove_ads`. A
   "Restore purchase" button sits beside "Remove ads" in both apps. It says
   what it does while it runs and what it found, in 9 languages.
-- **Languages** `InfoPlist.strings` in the 9 app languages gives the tracking
-  prompt text, and lets the App Store list the 9 languages.
+- **Languages** `InfoPlist.strings` in the 9 app languages holds the home
+  screen name and lets the App Store list the 9 languages.
+- **No tracking key** App Store Connect refused version 1.0 with
+  `BINARY_INDICATES_APP_TRACKS_USERS`: `Info.plist` held
+  `NSUserTrackingUsageDescription` while App Privacy says no tracking. The
+  app calls no ATT request and the AdMob message is GDPR only, so the key
+  and its 9 translations go, and the answers stay "not used to track".
 - **Privacy manifest** `ios/App/App/PrivacyInfo.xcprivacy` lists the device
   id and the ad data the AdMob banner uses, not linked and not tracking.
 - **Build** `.github/workflows/games-ios.yml` calls the shared
