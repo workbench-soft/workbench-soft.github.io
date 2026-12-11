@@ -1,4 +1,6 @@
 import { PARTS, WORLD, isPart, type Part } from '../shared/machine.ts';
+import { partName } from './part-name.ts';
+import { placementTextCopy } from './placement-text-copy.ts';
 import { canAddPart } from '../shared/machine-inventory.ts';
 import type { EditorState } from './state.ts';
 import type { SaveStatus } from './save-status.ts';
@@ -15,12 +17,9 @@ export type PlacementPoint = Pick<Part, 'x' | 'y' | 'z' | 'q'>;
 export function placementBaseReason(s: EditorState, status?: SaveStatus) {
   const readiness = placementEditReason(s, status);
   if (readiness) return readiness;
-  if (!s.placement) return 'Choose a part from the library to preview placement.';
+  if (!s.placement) return placementTextCopy().choosePart;
   const draft = placementDraft(s);
-  return (
-    draft.error ||
-    (!canAddPart(s.design.parts, s.level, s.placement) ? 'No stock or scene capacity remains for this part.' : '')
-  );
+  return draft.error || (!canAddPart(s.design.parts, s.level, s.placement) ? placementTextCopy().noStock : '');
 }
 
 export function placementPreview(s: EditorState, point: PlacementPoint, status?: SaveStatus) {
@@ -34,7 +33,7 @@ export function placementPreview(s: EditorState, point: PlacementPoint, status?:
   const level = getLevel(s.level);
   const free = { ...raw, x: snap.x, y: snap.y };
   const part = hasPlacementRules(level) ? snapToSocket(level!, free, s.design.parts) : free;
-  const bounds = !inside || !isPart(part) ? 'Move the preview inside the workshop bounds before placing.' : '';
+  const bounds = !inside || !isPart(part) ? placementTextCopy().outside : '';
   const terrain = bounds || !hasPlacementRules(level) ? undefined : placementIssue(level!, part, s.design.parts);
   const near = terrain === 'terrain-socket-kind' ? nearbySocket(level!, part)?.accepts : undefined;
   const reason = baseReason || bounds || (terrain ? placementText(terrain, s.level, near) : '');
@@ -46,7 +45,7 @@ export function placementPreview(s: EditorState, point: PlacementPoint, status?:
 export function placementDescription(s: Pick<EditorState, 'placement'>) {
   const draft = placementDraft(s);
   const definition = draft.kind && PARTS[draft.kind];
-  return definition
-    ? { name: definition.name, size: `${definition.w} × ${definition.h} px`, angle: angleText(draft.angle) + '°' }
+  return definition && draft.kind
+    ? { name: partName(draft.kind), size: `${definition.w} × ${definition.h} px`, angle: angleText(draft.angle) + '°' }
     : { name: '', size: '', angle: '' };
 }
