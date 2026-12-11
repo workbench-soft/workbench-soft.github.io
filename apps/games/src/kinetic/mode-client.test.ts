@@ -3,7 +3,7 @@ import { freeMode, type ModeState } from '../shared/machine-mode-types.ts';
 import { receiveMode } from './mode-client.ts';
 import type { EditorState } from './state.ts';
 
-vi.mock('./feedback-ui.ts', () => ({ updateFeedback: vi.fn() }));
+vi.mock('./feedback-ui.ts', () => ({ updateFeedback: vi.fn<typeof import('./feedback-ui.ts').updateFeedback>() }));
 
 afterEach(() => vi.unstubAllGlobals());
 
