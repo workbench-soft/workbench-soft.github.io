@@ -136,6 +136,7 @@ A signed-in guest profile syncs personal progress between devices; it stays unve
 Leaving the page or pausing the app saves a running local attempt and reconnects on return.
 Private workshop owners can recover owner access through their linked guest profile.
 Owners can list unused invitations and cancel one link without revoking the others.
+The Android and iOS apps keep the guest profile credential in the Keystore or Keychain.
 
 Guide: [Local projects and recovery](../apps/games/docs/kinetic-local-projects.md).
 Spec: [Kinetic persistent progress](../specs/kinetic-studio/10-persistent-progress.md).

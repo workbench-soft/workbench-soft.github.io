@@ -1,4 +1,5 @@
 import { useState } from 'preact/hooks';
+import { isNative } from '../../game/platform.ts';
 import { GuestProfileLinkConfirmation } from './GuestProfileLinkConfirmation.tsx';
 import { GuestProfileDelete } from './GuestProfileDelete.tsx';
 import { GuestProfileUnlink } from './GuestProfileUnlink.tsx';
@@ -27,33 +28,38 @@ export function GuestProfilePanel({ room, eligible, onProfile, client }: Props) 
       {profile && (
         <>
           <output>{profile.credits.completed.length} verified profile completions</output>
-          <button type="button" disabled={busy || !eligible} onClick={() => setConfirmLink(profile.profileId)}>
-            Link or check this workshop
-          </button>
-          {!eligible && <p>Join this workshop as an editor to link its earned credits.</p>}
-          {confirmLink === profile.profileId && (
-            <GuestProfileLinkConfirmation
-              busy={busy}
-              eligible={eligible}
-              onConfirm={() => {
-                setConfirmLink(undefined);
-                void run(async () => {
-                  const link = await api.link(room, profile.profileId);
-                  return link.pending
-                    ? 'Workshop linked. Credit delivery pending; check again to confirm.'
-                    : 'Workshop credits delivered.';
-                });
-              }}
-              onCancel={() => setConfirmLink(undefined)}
-            />
-          )}
-          {eligible && (
-            <GuestProfileUnlink
-              key={room + ':' + profile.profileId}
-              room={room}
-              profileId={profile.profileId}
-              state={state}
-            />
+          {/* Native rooms join with anonymous sockets, so workshop links stay web-only. */}
+          {!isNative() && (
+            <>
+              <button type="button" disabled={busy || !eligible} onClick={() => setConfirmLink(profile.profileId)}>
+                Link or check this workshop
+              </button>
+              {!eligible && <p>Join this workshop as an editor to link its earned credits.</p>}
+              {confirmLink === profile.profileId && (
+                <GuestProfileLinkConfirmation
+                  busy={busy}
+                  eligible={eligible}
+                  onConfirm={() => {
+                    setConfirmLink(undefined);
+                    void run(async () => {
+                      const link = await api.link(room, profile.profileId);
+                      return link.pending
+                        ? 'Workshop linked. Credit delivery pending; check again to confirm.'
+                        : 'Workshop credits delivered.';
+                    });
+                  }}
+                  onCancel={() => setConfirmLink(undefined)}
+                />
+              )}
+              {eligible && (
+                <GuestProfileUnlink
+                  key={room + ':' + profile.profileId}
+                  room={room}
+                  profileId={profile.profileId}
+                  state={state}
+                />
+              )}
+            </>
           )}
           {profile.deletionEnabled && (
             <GuestProfileDelete key={profile.profileId} profileId={profile.profileId} state={state} />

@@ -18,6 +18,7 @@ import { moderatorReadiness } from './machine-community-moderator-ready.ts';
 import { routeCommunity } from './machine-community-router.ts';
 import { admitProfileIngress, type ProfileIngressEnv } from './machine-profile-ingress.ts';
 import { admitRoomCreation } from './machine-room-ingress.ts';
+import { bearerWorker } from './machine-profile-bearer.ts';
 
 export { RoomObject } from './room-object.ts';
 export { MachineRoom } from './machine-room.ts';
@@ -25,7 +26,7 @@ export { MachineProfile } from './machine-profile-object.ts';
 
 const ROOM_PATH = new RegExp(`^${BASE}/(ws|r)/([A-Za-z0-9]+)/?$`);
 
-export default {
+const worker = {
   async fetch(request, env): Promise<Response> {
     const url = new URL(request.url);
     if (url.pathname === CAMPAIGN_HINT_PATH) return campaignHintResponse(request);
@@ -95,3 +96,4 @@ export default {
     return env.ASSETS.fetch(request);
   },
 } satisfies ExportedHandler<Env>;
+export default bearerWorker(worker) satisfies ExportedHandler<Env>;

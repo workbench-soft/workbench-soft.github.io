@@ -213,7 +213,11 @@ These are guest-profile identity endpoints, not account-provider sign-in.
 The local/default Worker configuration keeps profiles disabled. Production
 browser profiles and erasure were activated together on release `36821dcf`
 after the isolated acceptance, ingress limits and deployment inventory checks
-passed. Native profile access, custom publication and community remain gated.
+passed. Custom publication and community remain gated.
+Android and iOS builds reach the same profile with a credential kept in the
+Android Keystore or iOS Keychain and sent as a bearer token over native HTTP.
+Workshop links and owner recovery stay in the browser, where rooms use member
+cookies; the app hides those controls.
 When profiles are disabled, same-origin availability reads report that state
 without accessing profile storage; writes and workshop links stay blocked.
 An explicit room-to-profile link requires both same-origin authenticated

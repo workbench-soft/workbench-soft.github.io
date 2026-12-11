@@ -1,3 +1,4 @@
+import { isNative } from '../../game/platform.ts';
 import type { useGuestProfile } from '../../kinetic/use-guest-profile.ts';
 import { GuestProfileDevices } from './GuestProfileDevices.tsx';
 import { GuestProfileOwnerRecovery } from './GuestProfileOwnerRecovery.tsx';
@@ -15,7 +16,7 @@ export function GuestProfileAccount({ room, profileId, state }: Props) {
   return (
     <>
       <GuestProfileProgressSync profileId={profileId} />
-      <GuestProfileOwnerRecovery room={room} />
+      {!isNative() && <GuestProfileOwnerRecovery room={room} />}
       <GuestProfileDevices
         busy={busy}
         transfer={transfer}

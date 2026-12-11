@@ -1,5 +1,10 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { guestProfileClient } from './guest-profile-client.ts';
+import { nativeProfilePost } from './native-profile-transport.ts';
+
+vi.mock('./native-profile-transport.ts', () => ({
+  nativeProfilePost: vi.fn<(path: string, body?: object) => Promise<Response>>(),
+}));
 
 const id = 'a'.repeat(32);
 const code = id + '.' + 'b'.repeat(64);
@@ -7,26 +12,20 @@ const credits = { schemaVersion: 1, catalogVersion: 1, completed: [3] };
 describe('Guest profile client', () => {
   afterEach(() => vi.unstubAllGlobals());
 
-  it('keeps all profile requests disabled in the native app even with an enabled web service', async () => {
+  it('sends native profile requests through the bearer transport, never the browser cookie path', async () => {
     vi.stubGlobal('Capacitor', { isNativePlatform: () => true });
-    const request = vi.fn<typeof fetch>().mockResolvedValue(Response.json({ profileId: id, credits }));
+    vi.mocked(nativeProfilePost).mockResolvedValue(Response.json({ profileId: id, credits }));
+    const request = vi.fn<typeof fetch>().mockResolvedValue(Response.json({ profileId: null }));
     const api = guestProfileClient(request);
-    expect(await api.read()).toEqual({ kind: 'disabled' });
-    for (const action of [
-      () => api.create(),
-      () => api.redeem(code),
-      () => api.signOut(id),
-      () => api.revokeOthers(id),
-      () => api.transfer(id),
-      () => api.erase(id),
-      () => api.link('b'.repeat(24), id),
-      () => api.unlink('b'.repeat(24), id),
-    ]) {
-      await expect(action()).rejects.toThrow('404');
-    }
+    expect(await api.read()).toMatchObject({ kind: 'active', profile: { profileId: id } });
+    await api.signOut(id);
+    expect(vi.mocked(nativeProfilePost).mock.calls).toEqual([
+      ['/games/profile/kinetic/read', undefined],
+      ['/games/profile/kinetic/sign-out', { expectedProfileId: id }],
+    ]);
     expect(request).not.toHaveBeenCalled();
     vi.stubGlobal('Capacitor', { isNativePlatform: () => false });
-    expect(await api.read()).toMatchObject({ kind: 'active' });
+    expect(await api.read()).toEqual({ kind: 'signed-out' });
     expect(request).toHaveBeenCalledOnce();
   });
 

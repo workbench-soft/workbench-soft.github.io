@@ -3,8 +3,9 @@ import { chromium } from 'playwright';
 
 const origin = 'http://127.0.0.1:8787';
 
-// Simulate the native bridge against the enabled isolated Worker. This
-// verifies the bundled web client boundary, not a physical native device.
+// Simulate a native bridge without the SecureStorage plugin against the enabled isolated Worker.
+// The bundle must keep the profile disabled rather than fall back to browser storage.
+// This verifies the bundled web client boundary, not a physical native device.
 export async function verifyNativeProfileUnavailable() {
   const browser = await chromium.launch();
   try {
@@ -26,7 +27,7 @@ export async function verifyNativeProfileUnavailable() {
     assert.equal(await page.getByRole('textbox', { name: 'Code from another device' }).count(), 0);
     assert.equal(await page.getByRole('button', { name: 'Create guest profile' }).count(), 0);
     assert.equal(await page.getByRole('button', { name: 'Delete guest profile' }).count(), 0);
-    assert.equal(requests, 0, 'Native bundle never contacts the enabled web profile API');
+    assert.equal(requests, 0, 'Native bundle without secure storage never contacts the profile API');
   } finally {
     await browser.close();
   }
