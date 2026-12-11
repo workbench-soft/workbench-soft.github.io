@@ -103,3 +103,14 @@ must report the failed removal, retain the row, and allow an explicit retry.
 A successful retry must remove both records atomically. The test uses isolated
 synthetic projects and does not change the existing storage format or behavior.
 Hosted browser results remain required before recording acceptance.
+
+### Native legacy recovery migration (P10.2)
+
+The browser regression creates a version-one recovery draft directly through
+native IndexedDB, without Recent metadata or saved history. It opens the draft
+through Recent, checks the recovered artwork, edits it, undoes the edit and
+waits for the durable checkpoint. The migrated record must retain the original
+project ID, create its Recent metadata and store the redo entry. A reload must
+recover the exact pixels and allow both Redo and Undo without changing identity.
+This scenario supplements the existing native schema interoperability check;
+hosted browser acceptance and physical device verification remain pending.
