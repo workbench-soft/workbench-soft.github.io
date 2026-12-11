@@ -1,3 +1,4 @@
+import { partEditCopy } from './part-edit-copy.ts';
 import { canEditScene } from './scene-edit-guard.ts';
 import type { EditorState } from './state.ts';
 import { locked } from '../shared/machine-levels.ts';
@@ -17,7 +18,7 @@ import { beginStretchDrag, finishStretchDrag } from './part-stretch-drag.ts';
 import { selectOnly, selectionCount, toggleSelection } from './selection-state.ts';
 import { selectCanvasPart } from './saved-group-selection.ts';
 
-export function finish(s: EditorState, commit: boolean, reason = 'Move cancelled.') {
+export function finish(s: EditorState, commit: boolean, reason = partEditCopy().moveCancelled) {
   const marquee = finishMarquee(s, commit);
   if (!finishStretchDrag(s, commit) && !finishRotationDrag(s, commit, reason) && !finishGroupDrag(s, commit, reason))
     finishPartDrag(s, commit, reason);
@@ -67,8 +68,7 @@ export function editAtPointer(s: EditorState, e: PointerEvent) {
     }
     selectCanvasPart(s, item.id, e.altKey);
     if (selectionCount(s) > 1) {
-      if (editable && !beginGroupDrag(s, item.id, point))
-        updateFeedback('notice', 'Group movement is unavailable. Reset the simulation or reconnect to edit.');
+      if (editable && !beginGroupDrag(s, item.id, point)) updateFeedback('notice', partEditCopy().groupUnavailable);
       inspector(s);
       return;
     }

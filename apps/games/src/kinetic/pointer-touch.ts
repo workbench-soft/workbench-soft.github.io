@@ -1,3 +1,4 @@
+import { partEditCopy } from './part-edit-copy.ts';
 import type { EditorState } from './state.ts';
 import { editAtPointer, finish } from './pointer-edit.ts';
 import { placementContext, placementUnchanged } from './placement-context.ts';
@@ -16,7 +17,7 @@ export function beginTouch(s: EditorState, e: PointerEvent) {
   if (!s.touch.add(e.pointerId, point(s, e), s)) return true;
   s.board.setPointerCapture(e.pointerId);
   if (!s.touch.consumed) return false;
-  finish(s, false, 'Move cancelled for a two-finger view gesture.');
+  finish(s, false, partEditCopy().twoFinger);
   s.activePointer = null;
   s.ghost = null;
   return true;
@@ -46,7 +47,7 @@ export function endTouch(s: EditorState, e: PointerEvent, commit: boolean) {
   s.touch.move(e.pointerId, point(s, e));
   if (!s.touch.consumed && s.touch.tap && commit && s.touch.tap.mode === (s.placement ?? s.tool)) {
     if (!s.placement || placementUnchanged(s, placements.get(s))) editAtPointer(s, e);
-    else updateFeedback('notice', 'Placement cancelled because the workshop or preview changed.');
+    else updateFeedback('notice', partEditCopy().placementCancelled);
   }
   placements.delete(s);
   const consumed = s.touch.consumed;
