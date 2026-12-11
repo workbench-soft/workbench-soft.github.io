@@ -1,5 +1,6 @@
 import { completed, result } from './outbox-idb.ts';
 import { AUTOSAVE_LIMIT, decodeAutosave, publicAutosaveRoom, type Autosave } from './autosave-record.ts';
+import { localBackupCopy } from './local-backup-copy.ts';
 
 const DB = 'kinetic-autosave-v1';
 const STORE = 'workshops';
@@ -44,7 +45,7 @@ export class AutosaveStorage {
   }
 
   async remove(room: string) {
-    if (!publicAutosaveRoom(room)) throw new Error('Invalid autosave room');
+    if (!publicAutosaveRoom(room)) throw new Error(localBackupCopy().invalidAutosaveRoom);
     const tx = this.db.transaction(STORE, 'readwrite');
     const done = completed(tx);
     tx.objectStore(STORE).delete(room);
