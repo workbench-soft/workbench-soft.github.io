@@ -1,0 +1,33 @@
+import type en from './en.ts';
+
+export default {
+  states: {
+    pending: '等待审核员审核',
+    approved: '已批准，在社区中可见',
+    flagged: '已隐藏，等待进一步审核',
+    rejected: '已拒绝，未公开',
+    withdrawn: '已撤回，未公开',
+  },
+  summary: '发布到社区',
+  intro: '只审核所选的不可变修订版。私密引用和提示保持私密。',
+  check: '查看社区状态',
+  refresh: '刷新社区状态',
+  status: '社区状态：{state}',
+  private: '私密，未提交',
+  expiry: '社区审核记录会在 30 天后过期。之后再次提交会开始新的审核。',
+  confirmLegend: '确认公开提交',
+  approvalNote: '批准后，这个确切的挑战及其标题和描述将对所有人可见。',
+  consent: '我已检查公开文字，想要提交此修订版。',
+  submit: '提交社区审核',
+  removeLegend: '移出社区',
+  withdrawNote: '撤回会立即隐藏此发布。它在社区中的副本和审核记录会在 30 天后删除。已下载的挑战无法收回。',
+  confirmWithdraw: '确认撤回此发布。',
+  withdraw: '撤回社区发布',
+  checking: '正在检查社区发布状态…',
+  updated: '发布状态已更新。',
+  disabled: '社区发布未启用。',
+  submitting: '正在提交修订版以供审核…',
+  received: '已收到提交。请在下方查看当前审核状态。',
+  withdrawing: '正在撤回社区发布…',
+  withdrawn: '社区发布已撤回。你的私密修订版没有变化。',
+} satisfies typeof en;

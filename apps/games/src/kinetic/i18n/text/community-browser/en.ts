@@ -1,0 +1,53 @@
+import type { ReportReason } from '../../../../shared/machine-community-rules.ts';
+import { forms } from '../../count-text.ts';
+
+export default {
+  title: 'Community missions',
+  intro: 'Play reviewed, verified missions. Your construction and checkpoints stay on this device.',
+  refresh: 'Refresh community missions',
+  shown: forms('{shown} of {n} mission', '{shown} of {n} missions'),
+  noMatch: 'No missions match these filters.',
+  empty: 'No approved community missions yet.',
+  opening: 'Opening verified mission…',
+  reporting: 'Submitting report…',
+  result: {
+    recorded: 'Report recorded. Mission removed pending review.',
+    duplicate: 'You have already reported this mission.',
+    unavailable: 'This mission is no longer available.',
+    capacity: 'Report capacity reached. Please try again later.',
+  },
+  meta: forms('{n} part · {seconds}s time limit', '{n} parts · {seconds}s time limit'),
+  play: 'Play mission',
+  playLabel: 'Play mission: {title}',
+  filters: {
+    search: 'Search missions',
+    category: 'Mechanism category',
+    allCategories: 'All categories',
+    budget: 'Complexity (part budget)',
+    anyBudget: 'Any budget',
+    upTo: forms('Up to {n} part', 'Up to {n} parts'),
+    duration: 'Maximum mission duration',
+    anyDuration: 'Any duration',
+    within: forms('{n} second or less', '{n} seconds or less'),
+    sort: 'Sort missions',
+    newest: 'Newest submitted first',
+    title: 'Title A–Z',
+    fewest: 'Fewest parts first',
+    shortest: 'Shortest limit first',
+    clear: 'Clear filters',
+  },
+  report: {
+    summary: 'Report mission',
+    intro: 'Report safety concerns. New reports may temporarily hide this mission for review.',
+    reason: 'Reason for reporting',
+    choose: 'Choose a reason',
+    submit: 'Submit report',
+    signIn: 'Sign in to your guest profile to report this mission.',
+  },
+  reasons: {
+    'unsafe-text': 'Unsafe or abusive text',
+    'personal-information': 'Personal information',
+    'inappropriate-content': 'Inappropriate content',
+    other: 'Other safety concern',
+  } satisfies Record<ReportReason, string>,
+};

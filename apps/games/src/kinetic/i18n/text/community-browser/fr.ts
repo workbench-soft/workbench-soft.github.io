@@ -1,0 +1,53 @@
+import { forms } from '../../count-text.ts';
+import type en from './en.ts';
+
+export default {
+  title: 'Missions de la communauté',
+  intro: 'Joue à des missions vérifiées. Ta construction et tes points de contrôle restent sur cet appareil.',
+  refresh: 'Actualiser les missions de la communauté',
+  shown: forms('{shown} sur {n} mission', '{shown} sur {n} missions'),
+  noMatch: 'Aucune mission ne correspond à ces filtres.',
+  empty: 'Aucune mission de la communauté approuvée pour l’instant.',
+  opening: 'Ouverture de la mission vérifiée…',
+  reporting: 'Envoi du signalement…',
+  result: {
+    recorded: 'Signalement enregistré. Mission retirée en attendant la vérification.',
+    duplicate: 'Tu as déjà signalé cette mission.',
+    unavailable: 'Cette mission n’est plus disponible.',
+    capacity: 'Limite de signalements atteinte. Réessaie plus tard.',
+  },
+  meta: forms('{n} pièce · limite de {seconds} s', '{n} pièces · limite de {seconds} s'),
+  play: 'Jouer la mission',
+  playLabel: 'Jouer la mission : {title}',
+  filters: {
+    search: 'Chercher des missions',
+    category: 'Catégorie de mécanisme',
+    allCategories: 'Toutes les catégories',
+    budget: 'Complexité (budget de pièces)',
+    anyBudget: 'Tout budget',
+    upTo: forms('Jusqu’à {n} pièce', 'Jusqu’à {n} pièces'),
+    duration: 'Durée maximale de la mission',
+    anyDuration: 'Toute durée',
+    within: forms('{n} seconde ou moins', '{n} secondes ou moins'),
+    sort: 'Trier les missions',
+    newest: 'Plus récentes d’abord',
+    title: 'Titre A–Z',
+    fewest: 'Moins de pièces d’abord',
+    shortest: 'Limite la plus courte d’abord',
+    clear: 'Effacer les filtres',
+  },
+  report: {
+    summary: 'Signaler la mission',
+    intro: 'Signale un problème de sécurité. Un nouveau signalement peut masquer la mission le temps de la vérifier.',
+    reason: 'Motif du signalement',
+    choose: 'Choisis un motif',
+    submit: 'Envoyer le signalement',
+    signIn: 'Connecte-toi à ton profil invité pour signaler cette mission.',
+  },
+  reasons: {
+    'unsafe-text': 'Texte dangereux ou injurieux',
+    'personal-information': 'Informations personnelles',
+    'inappropriate-content': 'Contenu inapproprié',
+    other: 'Autre problème de sécurité',
+  },
+} satisfies typeof en;

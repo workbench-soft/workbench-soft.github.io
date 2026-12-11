@@ -6,6 +6,7 @@ import {
 } from '../../kinetic/community-owner-client.ts';
 import { communityText } from '../../shared/machine-community-summary.ts';
 import type { CustomRevisionSummary } from '../../shared/machine-custom-revision-summary.ts';
+import { communityPublicationCopy } from '../../kinetic/community-publication-copy.ts';
 
 export function useCommunityPublication(
   profileId: string,
@@ -13,6 +14,7 @@ export function useCommunityPublication(
   client?: CommunityOwnerClient,
 ) {
   const api = useRef(client ?? communityOwnerClient()).current;
+  const t = communityPublicationCopy();
   const [status, setStatus] = useState<'unknown' | 'disabled' | 'ready'>('unknown');
   const [listing, setListing] = useState<CommunitySubmission>();
   const [busy, setBusy] = useState(false);
@@ -47,33 +49,33 @@ export function useCommunityPublication(
     }
   }
   function refresh() {
-    void run('Checking community publication status…', async (signal) => {
+    void run(t.checking, async (signal) => {
       const records = await api.list(profileId, signal);
       if (signal.aborted) return;
       const item = records?.find((entry) => entry.summary.revisionId === revision.revisionId);
       setListing(item ? { listingId: item.summary.listingId, state: item.state } : undefined);
       setStatus(records ? 'ready' : 'disabled');
-      setMessage(records ? 'Publication status updated.' : 'Community publication is not enabled.');
+      setMessage(records ? t.updated : t.disabled);
     });
   }
   function submit() {
     if (status !== 'ready' || listing) return;
-    void run('Submitting revision for review…', async (signal) => {
+    void run(t.submitting, async (signal) => {
       communityText(revision.title, 80);
       communityText(revision.description, 400);
       const receipt = await api.submit(profileId, revision.revisionId, signal);
       if (signal.aborted) return;
       setListing(receipt);
-      setMessage('Submission received. Check the current review status below.');
+      setMessage(t.received);
     });
   }
   function withdraw() {
     if (status !== 'ready' || !listing || listing.state === 'withdrawn') return;
-    void run('Withdrawing community listing…', async (signal) => {
+    void run(t.withdrawing, async (signal) => {
       await api.withdraw(profileId, listing.listingId, signal);
       if (signal.aborted) return;
       setListing({ ...listing, state: 'withdrawn' });
-      setMessage('Community listing withdrawn. Your private revision is unchanged.');
+      setMessage(t.withdrawn);
     });
   }
   return { status, listing, busy, message, refresh, submit, withdraw };

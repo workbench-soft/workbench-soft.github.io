@@ -1,0 +1,53 @@
+import { forms } from '../../count-text.ts';
+import type en from './en.ts';
+
+export default {
+  title: 'Fellesskapsoppdrag',
+  intro: 'Spill gjennomgåtte, verifiserte oppdrag. Konstruksjonen og sjekkpunktene dine blir på denne enheten.',
+  refresh: 'Oppdater fellesskapsoppdrag',
+  shown: forms('{shown} av {n} oppdrag', '{shown} av {n} oppdrag'),
+  noMatch: 'Ingen oppdrag passer med disse filtrene.',
+  empty: 'Ingen godkjente fellesskapsoppdrag ennå.',
+  opening: 'Åpner verifisert oppdrag…',
+  reporting: 'Sender rapport…',
+  result: {
+    recorded: 'Rapporten er registrert. Oppdraget er fjernet til det er gjennomgått.',
+    duplicate: 'Du har allerede rapportert dette oppdraget.',
+    unavailable: 'Dette oppdraget er ikke lenger tilgjengelig.',
+    capacity: 'Grensen for rapporter er nådd. Prøv igjen senere.',
+  },
+  meta: forms('{n} del · tidsgrense {seconds} s', '{n} deler · tidsgrense {seconds} s'),
+  play: 'Spill oppdrag',
+  playLabel: 'Spill oppdrag: {title}',
+  filters: {
+    search: 'Søk i oppdrag',
+    category: 'Mekanismekategori',
+    allCategories: 'Alle kategorier',
+    budget: 'Kompleksitet (delbudsjett)',
+    anyBudget: 'Alle budsjetter',
+    upTo: forms('Opptil {n} del', 'Opptil {n} deler'),
+    duration: 'Lengste oppdragstid',
+    anyDuration: 'Alle varigheter',
+    within: forms('{n} sekund eller mindre', '{n} sekunder eller mindre'),
+    sort: 'Sorter oppdrag',
+    newest: 'Nyeste først',
+    title: 'Tittel A–Å',
+    fewest: 'Færrest deler først',
+    shortest: 'Korteste grense først',
+    clear: 'Nullstill filtre',
+  },
+  report: {
+    summary: 'Rapporter oppdrag',
+    intro: 'Rapporter sikkerhetsproblemer. Nye rapporter kan skjule oppdraget en stund mens det gjennomgås.',
+    reason: 'Grunn til rapporten',
+    choose: 'Velg en grunn',
+    submit: 'Send rapport',
+    signIn: 'Logg inn på gjesteprofilen din for å rapportere dette oppdraget.',
+  },
+  reasons: {
+    'unsafe-text': 'Utrygg eller krenkende tekst',
+    'personal-information': 'Personopplysninger',
+    'inappropriate-content': 'Upassende innhold',
+    other: 'Annet sikkerhetsproblem',
+  },
+} satisfies typeof en;
