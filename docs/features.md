@@ -2,6 +2,17 @@
 
 The features of <https://workbench-soft.com>. The Memories site and the Langflip page have their own folders.
 
+## Kinetic game modes
+
+The host of a shared room picks one of four modes. Free cooperation lets
+everyone build at once. Specialist roles split tools between mechanic,
+electrician and operator. Taking turns allows one building action per turn
+on a server clock. Competition gives each player a separate machine for the
+same mission, and the server checks and ranks every attempt. Rounds, roles,
+turns and results survive reconnects and room restarts.
+
+Spec: [Multiplayer modes](../specs/kinetic-studio/09-multiplayer-modes.md).
+
 ## Kinetic room rules
 
 The owner of a private workshop chooses whether all editors or only the owner
