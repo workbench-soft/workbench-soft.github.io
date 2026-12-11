@@ -4,6 +4,8 @@ import { privateRoom } from '../../kinetic/room-address.ts';
 import { RoomInvitations } from './RoomInvitations.tsx';
 import { RoomPolicyControls } from './RoomPolicyControls.tsx';
 import type { PolicyPatch, RoomPolicy } from '../../shared/machine-room-policy.ts';
+import { roomActivityCopy } from '../../kinetic/room-activity-copy.ts';
+import { roomPanelCopy } from './room-panel-copy.ts';
 
 type Props = {
   room: string;
@@ -20,30 +22,31 @@ export function RoomAccess({ room, secure, role, local, onCreate, onPublic, poli
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const isPrivate = privateRoom(room);
+  const t = roomPanelCopy();
   async function create() {
     setBusy(true);
     setError('');
     try {
       await onCreate();
     } catch {
-      setError('Could not create a private workshop. Please try again.');
+      setError(t.createFailed);
     } finally {
       setBusy(false);
     }
   }
   return (
-    <section aria-label="Room access">
+    <section aria-label={t.accessAria} lang={t.lang}>
       <button id="new-workshop" type="button" onClick={onPublic}>
-        {local ? 'New online workshop ↗' : 'New workshop ↗'}
+        {local ? t.newOnline : t.newWorkshop}
       </button>
       <p>
-        {local ? 'Local project · not shared' : isPrivate ? 'Private workshop' : 'Public workshop'}
-        {role ? ' · ' + role : ''}
+        {local ? t.localNotShared : isPrivate ? t.private : t.public}
+        {role ? ' · ' + roomActivityCopy().roles[role] : ''}
       </p>
       <button type="button" disabled={!secure || busy} onClick={() => void create()}>
-        {busy ? 'Creating…' : 'New private workshop'}
+        {busy ? t.creating : t.newPrivate}
       </button>
-      {!secure && <p>Private workshops require a secure browser.</p>}
+      {!secure && <p>{t.secureNeeded}</p>}
       {isPrivate && role === 'owner' && <RoomInvitations key={room} room={room} />}
       {isPrivate && policy && onPolicy && role && (
         <RoomPolicyControls policy={policy} owner={role === 'owner'} onChange={onPolicy} />
