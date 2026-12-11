@@ -15,7 +15,9 @@ const sets: MissionSet[] = [
 if (process.argv.includes('--write')) {
   for (const set of sets) {
     const dropped = writeMissionText(set);
-    console.log(`${set.dir}: ${Object.keys(set.source()).length} English strings, ${dropped} stale translations dropped.`);
+    console.log(
+      `${set.dir}: ${Object.keys(set.source()).length} English strings, ${dropped} stale translations dropped.`,
+    );
   }
 } else {
   const issues = sets.flatMap((set) => missionTextIssues(set));
