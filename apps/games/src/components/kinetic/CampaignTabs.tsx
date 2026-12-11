@@ -1,23 +1,22 @@
+import { campaignTabsCopy } from './campaign-tabs-copy.ts';
+
 export type CampaignTab = 'curated' | 'generated' | 'custom';
-const tabs = [
-  { id: 'curated', label: 'Curated' },
-  { id: 'generated', label: 'Generated' },
-  { id: 'custom', label: 'Custom' },
-] as const;
+const tabs = ['curated', 'generated', 'custom'] as const;
 type Props = { selected: CampaignTab; onSelect: (tab: CampaignTab) => void };
 export function CampaignTabs({ selected, onSelect }: Props) {
+  const t = campaignTabsCopy();
   return (
-    <div class="campaign-tabs" role="tablist" aria-label="Mission collection">
+    <div class="campaign-tabs" role="tablist" aria-label={t.collection}>
       {tabs.map((tab, index) => (
         <button
-          key={tab.id}
+          key={tab}
           type="button"
           role="tab"
-          id={'campaign-tab-' + tab.id}
-          aria-controls={'campaign-panel-' + tab.id}
-          aria-selected={selected === tab.id}
-          tabIndex={selected === tab.id ? 0 : -1}
-          onClick={() => onSelect(tab.id)}
+          id={'campaign-tab-' + tab}
+          aria-controls={'campaign-panel-' + tab}
+          aria-selected={selected === tab}
+          tabIndex={selected === tab ? 0 : -1}
+          onClick={() => onSelect(tab)}
           onKeyDown={(event) => {
             const next =
               event.key === 'Home'
@@ -31,11 +30,11 @@ export function CampaignTabs({ selected, onSelect }: Props) {
                       : -1;
             if (next < 0) return;
             event.preventDefault();
-            onSelect(tabs[next].id);
+            onSelect(tabs[next]);
             event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>('button')[next]?.focus();
           }}
         >
-          {tab.label}
+          {t[tab]}
         </button>
       ))}
     </div>
