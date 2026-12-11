@@ -458,7 +458,6 @@
   "worker/machine-member-capability.ts": 1,
   "worker/machine-member-cookie.ts": 1,
   "worker/machine-member-socket.ts": 1,
-  "worker/machine-mode-attempts.ts": 1,
   "worker/machine-owner-recovery.ts": 5,
   "worker/machine-participation.ts": 2,
   "worker/machine-peer-access.ts": 1,
