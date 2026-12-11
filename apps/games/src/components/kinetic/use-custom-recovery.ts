@@ -3,14 +3,14 @@ import type { Part } from '../../shared/machine.ts';
 import type { PlayerChallenge } from '../../shared/machine-custom-player.ts';
 import { withCustomAttempts } from '../../kinetic/custom-attempt-storage.ts';
 import { customErrorText } from '../../kinetic/custom-error-copy.ts';
+import { customRunCopy } from '../../kinetic/custom-run-copy.ts';
+import { fill } from '../../kinetic/i18n/define.ts';
 
 type RecoveryState = { kind: 'idle' | 'saving' | 'saved' | 'failed'; message: string };
 
 export function useCustomRecovery(challenge: PlayerChallenge) {
-  const [state, setState] = useState<RecoveryState>({
-    kind: 'idle',
-    message: 'Edits are saved automatically on this device.',
-  });
+  const t = customRunCopy();
+  const [state, setState] = useState<RecoveryState>({ kind: 'idle', message: t.autoSave });
   const id = useRef<string | undefined>(undefined);
   const queue = useRef<Promise<void>>(Promise.resolve());
   const generation = useRef(0);
@@ -24,7 +24,7 @@ export function useCustomRecovery(challenge: PlayerChallenge) {
 
   function save(placed: readonly Part[]) {
     const sequence = ++generation.current;
-    setState({ kind: 'saving', message: 'Saving recovery…' });
+    setState({ kind: 'saving', message: t.savingRecovery });
     // Coalesce queued edits and serialize in-flight writes. Already accepted
     // edits keep their pending write even if the campaign panel unmounts.
     async function write() {
@@ -32,12 +32,10 @@ export function useCustomRecovery(challenge: PlayerChallenge) {
       try {
         const recoveryId = (id.current ??= crypto.randomUUID());
         await withCustomAttempts((store) => store.writeRecovery(recoveryId, challenge, placed), 'recovery');
-        if (mounted.current && sequence === generation.current)
-          setState({ kind: 'saved', message: 'Recovery saved on this device.' });
+        if (mounted.current && sequence === generation.current) setState({ kind: 'saved', message: t.recoverySaved });
       } catch (error) {
         if (mounted.current && sequence === generation.current) {
-          const detail = customErrorText(error);
-          setState({ kind: 'failed', message: 'Recovery not saved. ' + detail });
+          setState({ kind: 'failed', message: fill(t.notSaved, { detail: customErrorText(error) }) });
         }
       }
     }
