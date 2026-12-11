@@ -14,7 +14,7 @@ import { sendReplacement } from './run-outbox-ui.ts';
 import { placementText } from './terrain-reason.ts';
 import { outboxLink } from './outbox-socket.ts';
 import { parseResumeReceipts } from '../shared/machine-resume.ts';
-import { outboxQueueCopy } from './outbox-queue-copy.ts';
+import { outboxNoticeCopy, outboxQueueCopy } from './outbox-notice-copy.ts';
 import { readQueued } from './save-status-state.ts';
 import { QUEUE_LIMIT, QUEUEABLE } from './outbox-queue.ts';
 
@@ -43,7 +43,7 @@ export async function prepareOutbox(s: EditorState) {
   } catch {
     failures.add(s);
     showSaveStatus(s, 'error');
-    notice('Local edit storage is unavailable. Reload before editing.');
+    notice(outboxNoticeCopy().storageError);
   }
 }
 
@@ -79,21 +79,21 @@ export function sendDurable(s: EditorState, value: object): boolean | undefined 
   if (!admitDurableEdit(s, value)) return false;
   if (!s.member) return;
   if (!supportsVersionedEdits(s.revision)) {
-    notice('Room edit protocol is unavailable. Reconnect before editing.');
+    notice(outboxNoticeCopy().protocol);
     return false;
   }
   const controller = controllers.get(s);
   const queueable = 't' in value && QUEUEABLE.has(value.t as string);
   if (!controller || !controller.accepting || (controller.blocked && !queueable)) {
     const full = queueable && readQueued(s) >= QUEUE_LIMIT;
-    notice(full ? outboxQueueCopy().full : 'Waiting for local command storage or the previous edit. Please try again.');
+    notice(full ? outboxQueueCopy().full : outboxNoticeCopy().waiting);
     return false;
   }
   const replacement = sendReplacement(s, value);
   if (replacement !== undefined) return replacement;
   if (!isDurableEdit(value)) return;
   if (!controller.submit(value)) {
-    notice('Edit could not be queued. Review your change and try again.');
+    notice(outboxNoticeCopy().notQueued);
     return false;
   }
   return true;
