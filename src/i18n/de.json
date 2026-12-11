@@ -2098,7 +2098,7 @@
             ],
             [
               "Spulen mit dem Headset",
-              "Bluetooth Weiter und Zurück spulen die aktuelle Datei. Automatik nutzt fünf Sekunden pro Tipp und beschleunigt gehaltene Befehle auf Schritte bis 120 Sekunden; feste Schritte sind wählbar. Das Gerät muss den Befehl liefern."
+              "Bluetooth Weiter und Zurück wechseln bei Musik den Titel und spulen bei Filmen und Hörbüchern. Automatik springt beim Antippen 5 Sekunden und beschleunigt, wenn das Gerät langes Drücken meldet. Automatik sowie 5, 10 oder 30 Sekunden stehen direkt unter „Weitere Aktionen“ zur Auswahl."
             ]
           ]
         }
