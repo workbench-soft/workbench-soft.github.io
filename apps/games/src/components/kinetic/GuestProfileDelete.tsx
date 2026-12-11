@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { useGuestProfile } from '../../kinetic/use-guest-profile.ts';
+import { guestProfilePanelCopy } from './guest-profile-panel-copy.ts';
 
 type Props = {
   profileId: string;
@@ -13,6 +14,7 @@ export function GuestProfileDelete({ profileId, state, onAccepted }: Props) {
   const [confirmed, setConfirmed] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
   const checkbox = useRef<HTMLInputElement>(null);
+  const t = guestProfilePanelCopy();
   useEffect(() => {
     if (confirming) checkbox.current?.focus();
   }, [confirming]);
@@ -30,15 +32,12 @@ export function GuestProfileDelete({ profileId, state, onAccepted }: Props) {
         aria-expanded={confirming}
         onClick={() => (confirming ? cancel() : setConfirming(true))}
       >
-        Delete guest profile
+        {t.delete}
       </button>
       {confirming && (
         <fieldset class="guest-profile-delete" disabled={busy}>
-          <legend>Confirm permanent profile deletion</legend>
-          <p>
-            This removes profile achievements, owned published missions and profile links, and revokes every device and
-            unused transfer code. Shared workshop history and local workshop credits remain. This cannot be undone.
-          </p>
+          <legend>{t.confirmLegend}</legend>
+          <p>{t.deleteWarning}</p>
           <label>
             <input
               ref={checkbox}
@@ -46,7 +45,7 @@ export function GuestProfileDelete({ profileId, state, onAccepted }: Props) {
               checked={confirmed}
               onChange={(event) => setConfirmed(event.currentTarget.checked)}
             />
-            I understand that my guest profile will be permanently deleted.
+            {t.understand}
           </label>
           <button
             type="button"
@@ -56,14 +55,14 @@ export function GuestProfileDelete({ profileId, state, onAccepted }: Props) {
                 await api.erase(profileId);
                 if (onAccepted) onAccepted();
                 else trigger.current?.closest('details')?.querySelector('summary')?.focus();
-                return 'Profile deletion requested. All devices revoked; data cleanup continues.';
+                return t.deleted;
               })
             }
           >
-            Request permanent deletion
+            {t.requestDelete}
           </button>
           <button type="button" onClick={cancel}>
-            Cancel deletion
+            {t.cancelDelete}
           </button>
         </fieldset>
       )}

@@ -1,0 +1,66 @@
+import type en from './en.ts';
+
+export default {
+  summary: 'Gastprofil und Geräteübertragung',
+  intro: 'Bestätigte Profilerfolge bleiben getrennt von diesem Gerät und dem gemeinsamen Werkstattverlauf.',
+  completions: {
+    one: '{n} bestätigter Profilabschluss',
+    few: '{n} bestätigte Profilabschlüsse',
+    many: '{n} bestätigte Profilabschlüsse',
+    other: '{n} bestätigte Profilabschlüsse',
+  },
+  link: 'Werkstatt verknüpfen oder prüfen',
+  joinEditor: 'Tritt dieser Werkstatt als Bearbeiter bei, um ihre verdienten Punkte zu verknüpfen.',
+  linkedPending: 'Werkstatt verknüpft. Die Punkte werden noch übertragen; prüfe erneut zur Bestätigung.',
+  delivered: 'Werkstattpunkte übertragen.',
+  clearExpired: 'Abgelaufene Profilsitzung löschen',
+  refresh: 'Profilfortschritt aktualisieren',
+  revoked: 'Andere Geräte entfernt.',
+  signedOut: 'Abgemeldet.',
+  generate: 'Übertragungscode erstellen',
+  codeSection: 'Einmaliger Übertragungscode',
+  keepPrivate: 'Halte diesen Code geheim. Er gewährt einmal Zugriff auf dieses Profil und läuft nach zehn Minuten ab.',
+  codeLabel: 'Übertragungscode (markieren und kopieren)',
+  revoke: 'Andere Geräte entfernen',
+  signOut: 'Vom Gastprofil abmelden',
+  confirmSection: 'Zugriffsänderung bestätigen',
+  revokeWarning: 'Andere Geräte und ungenutzte Übertragungscodes verlieren den Zugriff. Dieses Gerät behält ihn.',
+  signOutWarning:
+    'Ist dies dein letztes berechtigtes Gerät, kann die Abmeldung den Zugriff auf dieses Gastprofil dauerhaft beenden.',
+  confirmRevoke: 'Entfernen bestätigen',
+  confirmSignOut: 'Abmelden bestätigen',
+  cancelAccess: 'Änderung abbrechen',
+  delete: 'Gastprofil löschen',
+  confirmLegend: 'Endgültiges Löschen des Profils bestätigen',
+  deleteWarning:
+    'Das entfernt Profilerfolge, deine veröffentlichten Missionen und Profilverknüpfungen und entzieht jedem Gerät und ungenutzten Übertragungscode den Zugriff. Gemeinsamer Werkstattverlauf und lokale Werkstattpunkte bleiben. Das lässt sich nicht rückgängig machen.',
+  understand: 'Mir ist klar, dass mein Gastprofil endgültig gelöscht wird.',
+  deleted: 'Löschen des Profils angefordert. Alle Geräte entfernt; die Daten werden weiter bereinigt.',
+  requestDelete: 'Endgültiges Löschen anfordern',
+  cancelDelete: 'Löschen abbrechen',
+  manage: 'Bestehendes Gastprofil verwalten',
+  unavailable: 'Gastprofile sind gerade nicht verfügbar.',
+  connected: 'Mit deinem bestehenden Gastprofil verbunden.',
+  deleteUnavailable:
+    'Das Löschen von Profilen ist gerade nicht verfügbar. Nutze für Hilfe die Kontaktmöglichkeit unten.',
+  refreshStatus: 'Profilstatus aktualisieren',
+  confirmLinkSection: 'Werkstattverknüpfung bestätigen',
+  linkNote:
+    'Die bisherigen und künftigen Punkte dieses Teilnehmers gehen an dieses Profil. Du kannst die Werkstatt später wieder trennen.',
+  confirmLink: 'Verknüpfen bestätigen',
+  cancelLink: 'Verknüpfen abbrechen',
+  createIntro:
+    'Erstelle ein Gastprofil oder gib einen Code von einem berechtigten Gerät ein. Das ist keine Kontoanmeldung.',
+  redeemIntro:
+    'Gib einen einmaligen Übertragungscode von einem berechtigten Gerät ein, um auf dein bestehendes Profil zuzugreifen.',
+  create: 'Gastprofil erstellen',
+  codeFrom: 'Code von einem anderen Gerät',
+  connect: 'Dieses Gerät verbinden',
+  unlinkSummary: 'Werkstatt trennen',
+  unlinkNote:
+    'Künftige Werkstattpunkte gehen nicht mehr an dieses Profil. Bereits übertragene oder laufende Punkte bleiben, ebenso die Werkstatt und ihre lokalen Punkte.',
+  confirmUnlinking: 'Trennen bestätigen',
+  stopLink: 'Die aktuelle Verknüpfung von Werkstatt und Profil beenden.',
+  unlinked: 'Werkstatt getrennt. Künftige Punkte werden nicht mehr übertragen.',
+  confirmUnlink: 'Trennen bestätigen',
+} satisfies typeof en;

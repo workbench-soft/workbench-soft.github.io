@@ -1,25 +1,23 @@
 import { useState } from 'preact/hooks';
 import { validTransferCode } from '../../kinetic/guest-profile-client.ts';
 import { KineticPrivacyLink } from './KineticPrivacyLink.tsx';
+import { guestProfilePanelCopy } from './guest-profile-panel-copy.ts';
 
 type Props = { busy: boolean; onCreate?: () => void; onRedeem: (code: string) => void };
 export function GuestProfileSignIn({ busy, onCreate, onRedeem }: Props) {
   const [code, setCode] = useState('');
+  const t = guestProfilePanelCopy();
   return (
     <>
-      <p>
-        {onCreate
-          ? 'Create a guest profile or enter a code from an authorized device. This is not an account login.'
-          : 'Enter a one-time transfer code from an authorized device to access your existing profile.'}
-      </p>
+      <p>{onCreate ? t.createIntro : t.redeemIntro}</p>
       <KineticPrivacyLink />
       {onCreate && (
         <button type="button" disabled={busy} onClick={onCreate}>
-          Create guest profile
+          {t.create}
         </button>
       )}
       <label>
-        Code from another device
+        {t.codeFrom}
         <input
           value={code}
           maxLength={110}
@@ -37,7 +35,7 @@ export function GuestProfileSignIn({ busy, onCreate, onRedeem }: Props) {
           setCode('');
         }}
       >
-        Connect this device
+        {t.connect}
       </button>
     </>
   );

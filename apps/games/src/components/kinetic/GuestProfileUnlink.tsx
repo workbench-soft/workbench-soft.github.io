@@ -1,5 +1,6 @@
 import { useState } from 'preact/hooks';
 import type { useGuestProfile } from '../../kinetic/use-guest-profile.ts';
+import { guestProfilePanelCopy } from './guest-profile-panel-copy.ts';
 
 type Props = {
   room: string;
@@ -10,18 +11,16 @@ type Props = {
 export function GuestProfileUnlink({ room, profileId, state }: Props) {
   const [confirmed, setConfirmed] = useState(false);
   const { api, run, busy } = state;
+  const t = guestProfilePanelCopy();
   return (
     <details>
-      <summary>Unlink this workshop</summary>
-      <p>
-        Stop sending future workshop credits to this profile. Credits already delivered or being delivered remain, as do
-        the workshop and its earned local credits.
-      </p>
+      <summary>{t.unlinkSummary}</summary>
+      <p>{t.unlinkNote}</p>
       <fieldset disabled={busy}>
-        <legend>Confirm unlinking</legend>
+        <legend>{t.confirmUnlinking}</legend>
         <label>
           <input type="checkbox" checked={confirmed} onChange={(event) => setConfirmed(event.currentTarget.checked)} />
-          Stop the current workshop-to-profile link.
+          {t.stopLink}
         </label>
         <button
           type="button"
@@ -30,11 +29,11 @@ export function GuestProfileUnlink({ room, profileId, state }: Props) {
             setConfirmed(false);
             void run(async () => {
               await api.unlink(room, profileId);
-              return 'Workshop unlinked. Future credit delivery stopped.';
+              return t.unlinked;
             });
           }}
         >
-          Confirm unlink workshop
+          {t.confirmUnlink}
         </button>
       </fieldset>
     </details>
