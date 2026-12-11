@@ -1,3 +1,5 @@
+import { communityBrowserCopy } from './community-browser-copy.ts';
+import { workbenchNoticeCopy } from './workbench-notice-copy.ts';
 import { useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { customShareCode } from './custom-share-address.ts';
 import { customShareClient, type CustomShareClient } from './custom-share-client.ts';
@@ -20,7 +22,7 @@ export function useSharedMission(client?: CustomShareClient) {
       pending.current = undefined;
       setSession(undefined);
       setInput(code ?? '');
-      setMessage(code ? '' : 'Enter a valid mission link or access code.');
+      setMessage(code ? '' : workbenchNoticeCopy().invalidShare);
       setBusy(false);
     };
     window.addEventListener('hashchange', consume);
@@ -35,13 +37,13 @@ export function useSharedMission(client?: CustomShareClient) {
     if (pending.current) return;
     const code = customShareCode(input, location.origin);
     if (!code) {
-      setMessage('Enter a valid mission link or access code.');
+      setMessage(workbenchNoticeCopy().invalidShare);
       return;
     }
     const controller = new AbortController();
     pending.current = controller;
     setBusy(true);
-    setMessage('Opening verified mission…');
+    setMessage(communityBrowserCopy().opening);
     try {
       const result = await api.read(code, controller.signal);
       if (controller.signal.aborted) return;

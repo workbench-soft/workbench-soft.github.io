@@ -1,7 +1,7 @@
 import type { EditorState } from './state.ts';
 import { readTutorialProgress } from './tutorial-browser-storage.ts';
 import { privateRoom } from './room-address.ts';
-import { updateFeedback } from './feedback-ui.ts';
+import { showNotice } from './workbench-notice-copy.ts';
 
 export function bindTutorial(s: EditorState, firstVisit: boolean) {
   const learn = location.hash === '#learn' && privateRoom(s.room);
@@ -13,7 +13,7 @@ export function bindTutorial(s: EditorState, firstVisit: boolean) {
       (await mount()).open();
     } catch {
       loaded = undefined;
-      updateFeedback('notice', 'Help could not load. Check your connection and try Help again.');
+      showNotice('helpFailed');
     }
   };
   document.getElementById('tutorial-help')?.addEventListener('click', () => void open());

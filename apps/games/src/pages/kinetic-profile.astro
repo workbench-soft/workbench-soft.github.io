@@ -20,15 +20,19 @@ import '../styles/kinetic/profile-deletion-page.css';
   <body class="kinetic-shared-page">
     <header><a class="brand" href="/games/">WORKBENCH GAMES</a></header>
     <main class="campaign-dialog shared-mission-card profile-deletion-page">
-      <h1>Delete your Kinetic guest profile</h1>
-      <p>Request permanent deletion of your profile and its associated data without opening a workshop or installing the app.</p>
-      <p>Use a device already connected to your profile, or enter a one-time transfer code from an authorized device.</p>
+      <h1 data-kt="profileTitle">Delete your Kinetic guest profile</h1>
+      <p data-kt="profileIntro">Request permanent deletion of your profile and its associated data without opening a workshop or installing the app.</p>
+      <p data-kt="profileDevice">Use a device already connected to your profile, or enter a one-time transfer code from an authorized device.</p>
       <GuestProfileDeletionPage client:only="preact" />
       <noscript>Enable JavaScript to request deletion, or use the contact option below.</noscript>
-      <h2>Lost access to all devices?</h2>
-      <p>Contact <a href={`mailto:${CONTACT}`}>{CONTACT}</a> for help requesting removal. Never send a session cookie or transfer code by email.</p>
-      <a class="kinetic-privacy-link" href="/games/privacy/">Workbench Games privacy policy</a>
+      <h2 data-kt="lostAccess">Lost access to all devices?</h2>
+      <p><span data-kt="contact">Contact</span> <a href={`mailto:${CONTACT}`}>{CONTACT}</a><span data-kt="contactHelp"> for help requesting removal. Never send a session cookie or transfer code by email.</span></p>
+      <a class="kinetic-privacy-link" href="/games/privacy/" data-kt="privacy">Workbench Games privacy policy</a>
     </main>
-    <footer><a href="/games/kinetic/">Open Kinetic Studio</a></footer>
+    <footer><a href="/games/kinetic/" data-kt="openStudio">Open Kinetic Studio</a></footer>
+    <script>
+      import { translatePage } from '../kinetic/page-chrome-copy.ts';
+      translatePage();
+    </script>
   </body>
 </html>

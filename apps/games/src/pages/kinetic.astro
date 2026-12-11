@@ -31,13 +31,13 @@ const image = new URL(asset('/kinetic-share.png'), Astro.site).href;
   </head>
   <body>
     <header>
-      <a class="brand" title="Workbench Games home" href="/games/"><b class="mark" aria-hidden="true">K</b><span>KINETIC <small>STUDIO / 01</small></span></a>
+      <a class="brand" title="Workbench Games home" data-kt-title="home" href="/games/"><b class="mark" aria-hidden="true">K</b><span>KINETIC <small>STUDIO / 01</small></span></a>
       <div class="mission"><div class="mission" id="mission-selector"></div><div id="campaign-browser-panel"></div></div>
-      <div class="session"><button id="tutorial-help" type="button" aria-haspopup="dialog">Help</button><span id="session-feedback"></span><span id="share-panel"></span></div>
+      <div class="session"><button id="tutorial-help" type="button" aria-haspopup="dialog" data-kt="help">Help</button><span id="session-feedback"></span><span id="share-panel"></span></div>
     </header>
     <div id="tutorial-root"></div>
     <main id="editor-layout"><EditorLayout /></main>
-    <footer><span>WORKBENCH GAMES · KINETIC STUDIO</span><span>SHARED PHYSICS / 60 HZ</span></footer>
+    <footer><span data-kt="footer">WORKBENCH GAMES · KINETIC STUDIO</span><span data-kt="physics">SHARED PHYSICS / 60 HZ</span></footer>
     <script>
       import { start } from '../kinetic/editor.ts';
       import { bindLanguageSetting } from '../kinetic/language-control.ts';
@@ -45,8 +45,10 @@ const image = new URL(asset('/kinetic-share.png'), Astro.site).href;
       import { mountPanels } from '../kinetic/panel-ui.ts';
       import { bindNativeShell } from '../kinetic/native-shell.ts';
       import { loadMissionText } from '../kinetic/mission-text.ts';
+      import { translatePage } from '../kinetic/page-chrome-copy.ts';
       mountPanels();
       const lang = bindLanguageSetting();
+      translatePage();
       mountFeedback();
       await loadMissionText(lang);
       start();

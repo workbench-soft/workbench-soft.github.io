@@ -1,3 +1,4 @@
+import { workbenchNoticeCopy } from './workbench-notice-copy.ts';
 import { useCallback, useEffect, useRef, useState } from 'preact/hooks';
 import {
   guestProfileClient,
@@ -15,7 +16,7 @@ export function useGuestProfile(onProfile: (profile?: GuestProfile) => void, cli
   }, [onProfile]);
   const [status, setStatus] = useState<GuestProfileStatus>();
   const [busy, setBusy] = useState(false);
-  const [message, setMessage] = useState('Checking profile availability…');
+  const [message, setMessage] = useState(() => workbenchNoticeCopy().checkingProfile);
   const [transfer, setTransfer] = useState<TransferCode>();
   const active = useRef(false);
   const running = useRef(false);
@@ -43,7 +44,7 @@ export function useGuestProfile(onProfile: (profile?: GuestProfile) => void, cli
         setStatus(undefined);
         setTransfer(undefined);
         onProfileRef.current(undefined);
-        setMessage(error instanceof Error ? error.message : 'Profile unavailable. Try again.');
+        setMessage(error instanceof Error ? error.message : workbenchNoticeCopy().profileUnavailable);
       } finally {
         running.current = false;
         if (active.current) {

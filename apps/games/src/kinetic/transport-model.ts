@@ -1,3 +1,4 @@
+import { workbenchNoticeCopy } from './workbench-notice-copy.ts';
 import type { MachinePhase } from '../shared/machine-phase.ts';
 
 export type TransportPhase = MachinePhase | 'disconnected';
@@ -10,11 +11,12 @@ export function transportModel(
   blockedReason?: string,
 ) {
   const visible: TransportPhase = connected ? phase : 'disconnected';
+  const t = workbenchNoticeCopy();
   return {
     phase: visible,
-    label: !connected ? 'OFFLINE' : visible === 'edit' && blockedReason ? 'FIX LINKS' : visible.toUpperCase(),
+    label: !connected ? t.offline : phase === 'edit' && blockedReason ? t.fixLinks : t.phases[phase],
     blockedReason,
-    playLabel: phase === 'paused' ? 'Resume' : phase === 'victory' ? 'Run again' : 'Run machine',
+    playLabel: phase === 'paused' ? t.resume : phase === 'victory' ? t.runAgain : t.run,
     play: connected && canControl && !blockedReason && phase !== 'running' && phase !== 'timeout',
     pause: connected && canControl && phase === 'running',
     reset: connected && canControl,
