@@ -289,7 +289,9 @@ Use a flywheel to carry motion or a ratchet pulley to prevent backdrive.
 Domino tiles transfer impacts, rocker switches send signals as they tip,
 and directional air jets or metal repellers steer loose cargo. A cam and
 follower turn rotation into lift. Cycling slides reverse at their travel
-stops, and a compact conveyor fits smaller builds. Pulley blocks trade
+stops, and a compact conveyor fits smaller builds. A conveyor runs as a
+loop: its top carries objects forward and its underside carries back what
+presses on it. Pulley blocks trade
 travel for lifting force, slack blocks let a weight drop before the rope
 tightens, spring catapults throw cargo when a signal releases them, chain beads link into an articulated chain that swings and strikes, and preloaded springs pull or push at the start
 of a run. Catch or sort cargo with baskets and sizing slots. A finish beam,

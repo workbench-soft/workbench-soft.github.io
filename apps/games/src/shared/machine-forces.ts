@@ -18,12 +18,10 @@ export function configureBelts(world: World, entries: Entry[], items: Body[]) {
     if (!a || !b) return;
     const belt = PARTS[a.kind].belt !== undefined ? a : PARTS[b.kind].belt !== undefined ? b : undefined;
     if (!belt) return;
-    const normal = contact.getWorldManifold(null)?.normal;
-    if (!normal) return;
-    // Box2D tangent is (normal.y, -normal.x); target relative surface velocity is B minus A.
-    const speed = isPowered(items, belt) ? (shapedSpec(belt).belt ?? 0) : 0;
-    const projection = Math.cos(belt.a) * normal.y - Math.sin(belt.a) * normal.x;
-    contact.setTangentSpeed((belt === a ? 1 : -1) * speed * projection);
+    // The surface runs round the loop: forward on top, down the front end, back underneath, up the
+    // rear end. Box2D's tangent (normal.y, -normal.x) turns with the contact normal, so that loop is
+    // one tangent speed of -belt for either body order, any side and any angle.
+    contact.setTangentSpeed(isPowered(items, belt) ? -(shapedSpec(belt).belt ?? 0) : 0);
   });
 }
 
