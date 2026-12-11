@@ -16,18 +16,22 @@ const box = (center: [number, number, number], half: [number, number, number], [
   q: { x, y, z, w },
 });
 
-/** True when a part posed in a spatial mission stands inside the wall in all three axes. */
-export function spatialWallHit(piece: TerrainPiece, part: Part): boolean {
+/** The box a part fills in a spatial mission, as the editor and the server judge it. */
+export function partBox(part: Part): OrientedBox {
   const spec = shapedSpec(part);
-  const own = box(
+  return box(
     [part.x, part.y, part.z ?? 0],
     [spec.w / 2, spec.h / 2, (PARTS[part.kind].sphere ? spec.w : BODY_DEPTH) / 2],
     part.q ?? quatFromAngle(part.a),
   );
+}
+
+/** True when a part posed in a spatial mission stands inside the wall in all three axes. */
+export function spatialWallHit(piece: TerrainPiece, part: Part): boolean {
   const wall = box(
     [piece.x, piece.y, piece.z ?? 0],
     [piece.size.w / 2, piece.size.h / 2, (piece.size.d ?? WALL_DEPTH) / 2],
     piece.q ?? quatFromAngle(piece.a ?? 0),
   );
-  return boxesOverlap(own, wall, TOUCH);
+  return boxesOverlap(partBox(part), wall, TOUCH);
 }
