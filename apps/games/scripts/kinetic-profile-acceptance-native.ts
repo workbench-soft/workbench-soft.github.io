@@ -10,10 +10,10 @@ export async function verifyNativeProfileUnavailable() {
   const browser = await chromium.launch();
   try {
     const context = await browser.newContext();
+    // @capacitor/core replaces globalThis.Capacitor and detects Android from androidBridge,
+    // so a read-only fake global throws at import and blanks the page.
     await context.addInitScript(() => {
-      Object.defineProperty(globalThis, 'Capacitor', {
-        value: { isNativePlatform: () => true, getPlatform: () => 'android' },
-      });
+      Object.assign(globalThis, { androidBridge: { postMessage: () => undefined } });
     });
     const page = await context.newPage();
     let requests = 0;
