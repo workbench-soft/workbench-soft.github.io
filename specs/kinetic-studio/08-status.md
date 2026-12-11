@@ -2520,3 +2520,24 @@ Spec entry: [10-persistent-progress](10-persistent-progress.md) "2026-12-11".
 
 **Unverified:** Keystore/Keychain behaviour on physical Android and iOS devices,
 native HTTP against production, and the Play Data safety update (in TODO.md).
+
+## 2026-12-12 — W12 connection budgets and translated UI deployed
+
+Main `6022a270` contains every W12 PR from 2026-12-11. Its
+[Games run 48792836334](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48792836334)
+passed site-lint, check (edge), check (games) and deploy.
+
+- **Connection budgets:** [#1730](https://github.com/workbench-soft/workbench-soft.github.io/pull/1730),
+  [#1735](https://github.com/workbench-soft/workbench-soft.github.io/pull/1735) and player connections
+  [#1788](https://github.com/workbench-soft/workbench-soft.github.io/pull/1788) are live.
+- **Languages:** custom-mission and community screens, including the player
+  ([#1738](https://github.com/workbench-soft/workbench-soft.github.io/pull/1738),
+  [#1777](https://github.com/workbench-soft/workbench-soft.github.io/pull/1777)), are live in 9 languages.
+- **Main repairs:** [#1810](https://github.com/workbench-soft/workbench-soft.github.io/pull/1810) updated the
+  time-limit notice test after #1776. [#1814](https://github.com/workbench-soft/workbench-soft.github.io/pull/1814)
+  moved the `ROOM_CREATE_LIMIT` check after the deploy, since #1771 had
+  blocked every deploy before wrangler started.
+- **Community:** the deploy log shows `community: disabled`, `listings: 0`.
+
+**Unverified:** physical-device and manual accessibility checks, and live
+community activation, which waits for the owner switch.
