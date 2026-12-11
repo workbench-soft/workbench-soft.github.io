@@ -70,7 +70,7 @@ async function deploy() {
   }
   console.info('Checking deployed Games bindings');
   const deployed = await settings();
-  verifyProfileDeployment(deployed);
+  verifyProfileDeployment(deployed, ['ROOM_CREATE_LIMIT']);
   const after = profileDeploymentState(deployed);
   if (after !== target) throw Error('Deployed profile flags differ from checked-in configuration');
   if (publicationDeploymentState(deployed) !== publication.target) throw Error('Deployed publication flags differ');
