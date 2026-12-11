@@ -8,6 +8,7 @@ import { ResumeGate } from './outbox-resume-gate.ts';
 import { settleFlight } from './outbox-settle-flight.ts';
 import { outboxQueueCopy } from './outbox-queue-copy.ts';
 import type { ResumeReceipts } from '../shared/machine-resume.ts';
+import { outboxNoticeCopy } from './outbox-notice-copy.ts';
 export class DurableEditController {
   private readonly flags: SaveFlags = { ready: false, busy: false, failed: false };
   private readonly gate = new ResumeGate();
@@ -78,7 +79,7 @@ export class DurableEditController {
     this.flags.outcome = await settleFlight(this.storage, this.flight, cause, this.onCommitted, this.onSettled);
     this.stopTimer();
     if (cause === 'ambiguous') this.notice(outboxQueueCopy().ambiguous);
-    else if (this.flags.outcome) this.notice('Edit rejected. Your original change was retained locally.');
+    else if (this.flags.outcome) this.notice(outboxNoticeCopy().rejected);
   }
   private stopTimer() {
     clearTimeout(this.timer);
@@ -91,7 +92,7 @@ export class DurableEditController {
       await task();
     } catch {
       this.flags.failed = true;
-      this.notice('Local edit storage is unavailable. Reload to recover pending edits before editing again.');
+      this.notice(outboxNoticeCopy().storageReload);
     } finally {
       this.flags.busy = false;
       this.pump();

@@ -3,14 +3,15 @@ import { capabilityNotice, editCapability, isDurableEdit } from './edit-capabili
 import { supportsVersionedEdits } from './revision-sync.ts';
 import { runBlocked } from './run-control-state.ts';
 import { updateFeedback } from './feedback-ui.ts';
+import { outboxNoticeCopy } from './outbox-notice-copy.ts';
 
 export function admitDurableEdit(s: EditorState, value: object) {
   const capability = editCapability(value);
   const reason =
     isDurableEdit(value) && s.phase !== 'edit'
-      ? 'Reset the simulation before changing the blueprint.'
+      ? outboxNoticeCopy().resetFirst
       : runBlocked(s)
-        ? 'Wait for the saved simulation action to finish before changing the workshop.'
+        ? outboxNoticeCopy().waitRun
         : capability &&
             (!s.member || !supportsVersionedEdits(s.revision) || !s.revision?.editCapabilities?.includes(capability))
           ? capabilityNotice(capability)
