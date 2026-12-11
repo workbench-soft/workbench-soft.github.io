@@ -27,7 +27,7 @@ export async function offlineVictorySmoke(page: Page) {
           });
         }),
     );
-  await page.waitForFunction(() => document.getElementById('campaign-progress')?.textContent?.startsWith('1 missions'));
+  await page.waitForFunction(() => document.getElementById('campaign-progress')?.textContent?.startsWith('1 mission completed'));
   const result = (await records())[0] as { completed: boolean; bestResult?: { elapsedMs: number } };
   assert.equal(result.completed, true);
   assert.ok(result.bestResult && result.bestResult.elapsedMs > 0);
