@@ -1,3 +1,4 @@
+import { selectionEditCopy } from './selection-edit-copy.ts';
 import { extractFragment } from '../shared/machine-fragment.ts';
 import { copyPart } from '../shared/machine-part-settings.ts';
 import type { DeleteParts } from '../shared/machine-fragment-command.ts';
@@ -21,13 +22,13 @@ export async function performSelectionAction(s: EditorState, action: SelectionAc
   if (action === 'duplicate') {
     const source = extractFragment(s.design, selectionIds(s));
     if (source) return insertSelection(s, source.fragment, 24, 24, 'duplicate', source.externalLinks);
-    selectionFeedback(s, 'This selection cannot be duplicated. Review its parts and connections.');
+    selectionFeedback(s, selectionEditCopy().cannotDuplicate);
     return false;
   }
   const edit: DeleteParts = { t: 'delete-parts', bases: selectedEditableParts(s).map(copyPart) };
   setTool(s, 'select');
   if (!s.send(edit)) {
-    selectionFeedback(s, 'The selection change could not be queued. Wait for synchronization and try again.');
+    selectionFeedback(s, selectionEditCopy().notQueued);
     return false;
   }
   rememberSelectionAction(s, edit, action);

@@ -1,3 +1,4 @@
+import { selectionEditCopy } from './selection-edit-copy.ts';
 import { selectionActionModel, type SelectionAction } from './selection-action-model.ts';
 import { selectionUnchanged } from './selection-action-context.ts';
 import { readSaveStatus } from './save-status-state.ts';
@@ -8,7 +9,7 @@ import type { EditorState } from './state.ts';
 
 export function allowSelectionAction(s: EditorState, action: SelectionAction, expected?: string) {
   if (!selectionUnchanged(s, expected)) {
-    selectionFeedback(s, 'Your selection or workshop changed. Review the current selection before trying again.');
+    selectionFeedback(s, selectionEditCopy().changed);
     return false;
   }
   const model = selectionActionModel(s, readSaveStatus(s), readClipboard(s).busy);
