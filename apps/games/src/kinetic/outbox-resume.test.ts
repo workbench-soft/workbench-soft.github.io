@@ -15,22 +15,24 @@ const answer = (receipts: ResumeReceipts['receipts'], horizonRev = 0, rev = 9): 
   horizonRev,
 });
 
-async function reconnected() {
+async function reconnected(snapshotBeforeLoad = false) {
   const db = await openOutbox(new IDBFactory());
   await db.stage(entry(0, 5));
   await db.stage(entry(1, 6), [ids[0]]);
   const notice = vi.fn<(message: string) => void>();
   const controller = new DurableEditController(new EditFlight(room, actor), db, notice);
-  await controller.load();
+  const loading = controller.load();
   const socket = link();
+  if (!snapshotBeforeLoad) await loading;
   controller.snapshot({ rev: 9, editProtocol: 1 }, socket);
+  await loading;
   const close = () => (controller.disconnect(), db.close());
   return { db, controller, socket, notice, close };
 }
 
 describe('Kinetic resume handshake on the client (PRG-S02)', () => {
-  it('settles a committed command from its receipt and sends the next one', async () => {
-    const h = await reconnected();
+  it.each([false, true])('settles the receipt before replay (early snapshot: %s)', async (early) => {
+    const h = await reconnected(early);
     try {
       expect(h.socket.resumes).toEqual([{ pending: [ids[0], ids[1]], lastRev: 9 }]);
       h.controller.receipts(answer([{ commandId: crypto.randomUUID(), status: 'unknown' }]));
