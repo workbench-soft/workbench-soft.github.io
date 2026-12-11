@@ -52,8 +52,6 @@
   "src/components/kinetic/SoundSettings.tsx": 4,
   "src/components/kinetic/TutorialGuide.tsx": 1,
   "src/components/kinetic/TutorialReset.tsx": 4,
-  "src/components/kinetic/use-custom-player.ts": 4,
-  "src/components/kinetic/use-custom-recovery.ts": 3,
   "src/components/kinetic/Workbench.tsx": 4,
   "src/kinetic/actions.ts": 4,
   "src/kinetic/basic-parts.ts": 3,

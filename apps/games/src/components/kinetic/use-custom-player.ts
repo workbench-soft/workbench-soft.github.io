@@ -7,6 +7,8 @@ import { nearbySearchMessage } from '../../kinetic/custom-mission-search-message
 import type { PlayerChallenge } from '../../shared/machine-custom-player.ts';
 import { useCustomRecovery } from './use-custom-recovery.ts';
 import { customErrorText } from '../../kinetic/custom-error-copy.ts';
+import { customRunCopy } from '../../kinetic/custom-run-copy.ts';
+import { countText } from '../../kinetic/i18n/count-text.ts';
 
 export function useCustomPlayer(challenge: PlayerChallenge, initial: Part[] = []) {
   const [placed, setPlaced] = useState<Part[]>(initial);
@@ -41,7 +43,8 @@ export function useCustomPlayer(challenge: PlayerChallenge, initial: Part[] = []
     const controller = new AbortController();
     pending.current = controller;
     setBusy(true);
-    setMessage(search ? 'Checking nearby support positions…' : 'Simulating your construction…');
+    const t = customRunCopy();
+    setMessage(search ? t.checking : t.simulating);
     try {
       const attempt = createPlayerAttempt(challenge, placed);
       if (search) {
@@ -53,10 +56,10 @@ export function useCustomPlayer(challenge: PlayerChallenge, initial: Part[] = []
       if (!controller.signal.aborted)
         setMessage(
           result.kind === 'solved'
-            ? 'Solved locally in ' + result.ticks + ' ticks!'
+            ? countText(t.lang, t.solved, result.ticks)
             : result.kind === 'trivial'
-              ? 'Invalid challenge: the starting scene already wins.'
-              : 'Goal not reached. Adjust your construction and try again.',
+              ? t.trivial
+              : t.missed,
         );
     } catch (error) {
       if (!controller.signal.aborted) setMessage(customErrorText(error));
@@ -71,7 +74,7 @@ export function useCustomPlayer(challenge: PlayerChallenge, initial: Part[] = []
     pending.current?.abort();
     pending.current = undefined;
     setBusy(false);
-    setMessage('Simulation cancelled. Your construction is unchanged.');
+    setMessage(customRunCopy().cancelled);
   }
   return { placed, message, busy, place, change, run, cancel, recovery };
 }
