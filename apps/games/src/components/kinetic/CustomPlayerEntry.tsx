@@ -5,6 +5,7 @@ import type { SavedCustomAttempt } from '../../kinetic/custom-attempt-record.ts'
 import { CustomPlayerSavedList } from './CustomPlayerSavedList.tsx';
 import { CustomPlayerPanel } from './CustomPlayerPanel.tsx';
 import { customErrorText } from '../../kinetic/custom-error-copy.ts';
+import { customPlayerCopy } from './custom-player-copy.ts';
 
 export function CustomPlayerEntry() {
   const [session, setSession] = useState<{ challenge: PlayerChallenge; initial?: Part[] }>();
@@ -13,6 +14,7 @@ export function CustomPlayerEntry() {
   const pending = useRef<object | undefined>(undefined);
   const input = useRef<HTMLInputElement>(null);
   const restore = useRef(false);
+  const t = customPlayerCopy();
   useEffect(
     () => () => {
       pending.current = undefined;
@@ -31,7 +33,7 @@ export function CustomPlayerEntry() {
     const request = {};
     pending.current = request;
     setBusy(true);
-    setMessage('Reading player challenge…');
+    setMessage(t.reading);
     try {
       const { readPlayerSession } = await import('../../kinetic/custom-player-file.ts');
       const value = await readPlayerSession(file);
@@ -57,10 +59,10 @@ export function CustomPlayerEntry() {
   }
 
   return (
-    <section aria-label="Play a custom mission">
+    <section aria-label={t.section}>
       {!session && (
         <label>
-          Open player challenge or saved attempt
+          {t.open}
           <input
             ref={input}
             type="file"

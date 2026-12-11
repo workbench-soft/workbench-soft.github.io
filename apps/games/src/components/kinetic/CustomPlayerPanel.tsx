@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { PARTS, type Part } from '../../shared/machine.ts';
+import type { Part } from '../../shared/machine.ts';
 import type { PlayerChallenge } from '../../shared/machine-custom-player.ts';
 import { useCustomPlayer } from './use-custom-player.ts';
 import { CustomPlayerPlacement } from './CustomPlayerPlacement.tsx';
@@ -10,6 +10,8 @@ import { CustomPlayerRecoveryStatus } from './CustomPlayerRecoveryStatus.tsx';
 import { CustomPlayerPreview } from './CustomPlayerPreview.tsx';
 import { CustomPlayerSearch } from './CustomPlayerSearch.tsx';
 import { CustomPlayerReveal } from './CustomPlayerReveal.tsx';
+import { customPlayerCopy, playerBrief } from './custom-player-copy.ts';
+import { fill } from '../../kinetic/i18n/define.ts';
 
 type Props = {
   challenge: PlayerChallenge;
@@ -23,23 +25,20 @@ export function CustomPlayerPanel({ challenge, initial, onClose, onRemix }: Prop
   const [editing, setEditing] = useState<Part>();
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => heading.current?.focus(), []);
-  const goal = challenge.level.goals[0];
+  const t = customPlayerCopy();
   return (
     <>
       <h3 ref={heading} tabIndex={-1}>
         {challenge.level.title}
       </h3>
       <p>{challenge.level.description}</p>
-      {challenge.sourceRevisionId && <p>Remix of revision: {challenge.sourceRevisionId}</p>}
-      <p>
-        Deliver {PARTS[challenge.level.parts.find((p) => p.id === goal.id)!.kind].name} to ({goal.x}, {goal.y}). Maximum{' '}
-        {challenge.maxTicks / 60} seconds. Parts used: {placed.length} / {challenge.level.budget}.
-      </p>
+      {challenge.sourceRevisionId && <p>{fill(t.remixOf, { id: challenge.sourceRevisionId })}</p>}
+      <p>{playerBrief(challenge, placed.length)}</p>
       <CustomPlayerPreview challenge={challenge} placed={placed} />
       <CustomPlayerStartingParts parts={challenge.level.parts} />
       <CustomPlayerReveal challenge={challenge} disabled={busy} onLoad={change} />
       <fieldset disabled={busy}>
-        <legend>Build your attempt</legend>
+        <legend>{t.build}</legend>
         <CustomPlayerPartList
           placed={placed}
           onEdit={setEditing}
@@ -62,17 +61,17 @@ export function CustomPlayerPanel({ challenge, initial, onClose, onRemix }: Prop
             if (change([])) setEditing(undefined);
           }}
         >
-          Clear added parts
+          {t.clear}
         </button>
       </fieldset>
       <div class="campaign-actions">
         <button type="button" disabled={busy} onClick={() => void run()}>
-          Test construction
+          {t.test}
         </button>
         <CustomPlayerSearch challenge={challenge} placed={placed} busy={busy} onSearch={() => void run(true)} />
         {busy && (
           <button type="button" onClick={cancel}>
-            Cancel test
+            {t.cancelTest}
           </button>
         )}
         <CustomPlayerSave challenge={challenge} placed={placed} disabled={busy} />
@@ -82,18 +81,16 @@ export function CustomPlayerPanel({ challenge, initial, onClose, onRemix }: Prop
             disabled={busy || !placed.length || recovery.state.kind === 'saving'}
             onClick={() => onRemix(placed)}
           >
-            Create private remix draft
+            {t.remix}
           </button>
         )}
         <button type="button" disabled={recovery.state.kind === 'saving'} onClick={onClose}>
-          {recovery.state.kind === 'failed' ? 'Close and discard unsaved changes' : 'Close player attempt'}
+          {recovery.state.kind === 'failed' ? t.closeDiscard : t.close}
         </button>
       </div>
       <output aria-live="polite">{message}</output>
       <CustomPlayerRecoveryStatus recovery={recovery} placed={placed} />
-      <p>
-        Use checkpoints or export for permanent copies. Recovery stays on this device. No campaign credit is awarded.
-      </p>
+      <p>{t.note}</p>
     </>
   );
 }

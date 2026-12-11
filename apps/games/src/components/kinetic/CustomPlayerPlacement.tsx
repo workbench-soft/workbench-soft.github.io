@@ -2,6 +2,8 @@ import { useState } from 'preact/hooks';
 import { FULL_BUILD_AREA } from '../../shared/machine-custom-build-area.ts';
 import { PARTS, type Kind, type Part } from '../../shared/machine.ts';
 import type { PlayerChallenge } from '../../shared/machine-custom-player.ts';
+import { customPlayerCopy } from './custom-player-copy.ts';
+import { fill } from '../../kinetic/i18n/define.ts';
 
 type Props = {
   challenge: PlayerChallenge;
@@ -21,6 +23,7 @@ export function CustomPlayerPlacement({ challenge, placed, editing, onPlace, onC
     editing?.kind ?? available.find((item) => item.remaining > 0)?.kind ?? '',
   );
   const goal = challenge.level.goals[0];
+  const t = customPlayerCopy();
   const { minX, minY, maxX, maxY } = challenge.buildArea ?? FULL_BUILD_AREA;
   const [x, setX] = useState(editing?.x ?? Math.min(maxX, Math.max(minX, goal.x)));
   const [y, setY] = useState(editing?.y ?? Math.min(maxY, Math.max(minY, goal.y)));
@@ -32,24 +35,22 @@ export function CustomPlayerPlacement({ challenge, placed, editing, onPlace, onC
     <form
       onSubmit={(event) => {
         event.preventDefault();
-        if (kind && permitted && onPlace({ kind, x, y, a: (angle * Math.PI) / 180 }, editing?.id)) {
-          onCancel();
-        }
+        if (kind && permitted && onPlace({ kind, x, y, a: (angle * Math.PI) / 180 }, editing?.id)) onCancel();
       }}
     >
       <label>
-        Part type
+        {t.partType}
         <select required value={kind} onChange={(event) => setKind(event.currentTarget.value as Kind | '')}>
-          <option value="">Choose a part</option>
+          <option value="">{t.choose}</option>
           {available.map((item) => (
             <option key={item.kind} value={item.kind} disabled={item.remaining <= 0}>
-              {PARTS[item.kind].name} ({item.remaining} available)
+              {fill(t.available, { part: PARTS[item.kind].name, n: item.remaining })}
             </option>
           ))}
         </select>
       </label>
       <label>
-        Part X (px)
+        {t.partX}
         <input
           type="number"
           required
@@ -61,7 +62,7 @@ export function CustomPlayerPlacement({ challenge, placed, editing, onPlace, onC
         />
       </label>
       <label>
-        Part Y (px)
+        {t.partY}
         <input
           type="number"
           required
@@ -73,7 +74,7 @@ export function CustomPlayerPlacement({ challenge, placed, editing, onPlace, onC
         />
       </label>
       <label>
-        Rotation (degrees)
+        {t.rotation}
         <input
           type="number"
           required
@@ -86,11 +87,11 @@ export function CustomPlayerPlacement({ challenge, placed, editing, onPlace, onC
       </label>
       <div class="campaign-actions">
         <button type="submit" disabled={!permitted || ![x, y, angle].every(Number.isFinite)}>
-          {editing ? 'Apply part edit' : 'Add part'}
+          {editing ? t.apply : t.add}
         </button>
         {editing && (
           <button type="button" onClick={onCancel}>
-            Cancel edit
+            {t.cancelEdit}
           </button>
         )}
       </div>
