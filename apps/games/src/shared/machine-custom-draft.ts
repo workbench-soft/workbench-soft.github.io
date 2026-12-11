@@ -6,10 +6,10 @@ import { missionIssue } from './machine-mission-validation.ts';
 import { CUSTOM_DRAFT_TICK_LIMIT, customTickLimit } from './machine-custom-time.ts';
 import { customBuildArea, requireCustomBuildPositions, type CustomBuildArea } from './machine-custom-build-area.ts';
 import { customDraftStock, type CustomStock } from './machine-custom-stock.ts';
-import type { Authored } from './machine-puzzle-builder.ts';
+import { customRevealField, type AuthoredReveal, type RevealField } from './machine-custom-reveal.ts';
 import { customExtraGoalIds, customExtraGoals, deliverGoal, type CustomExtraGoal } from './machine-custom-goals.ts';
 
-export type CustomDraftOptions = {
+export type CustomDraftOptions = RevealField & {
   buildArea?: CustomBuildArea;
   stock?: CustomStock;
   extraGoals?: readonly CustomExtraGoal[];
@@ -23,7 +23,7 @@ export type CustomDraftOptions = {
   x: number;
   y: number;
 };
-export type PrivateMissionDraft = Authored & {
+export type PrivateMissionDraft = AuthoredReveal & {
   schemaVersion: 1;
   visibility: 'private';
   buildArea?: CustomBuildArea;
@@ -41,8 +41,7 @@ export function customMissionText(value: string, limit: number, required = true)
   return text;
 }
 
-// The draft format supports connection-free delivery puzzles with optional extra objectives.
-// Never mutate a live room or infer a published mission identity.
+// Connection-free delivery drafts only; never mutate a live room or infer a published identity.
 export function createCustomDraft(design: Blueprint, options: CustomDraftOptions): PrivateMissionDraft {
   const maxTicks = customTickLimit(options.maxTicks);
   const buildArea = customBuildArea(options.buildArea);
@@ -96,5 +95,5 @@ export function createCustomDraft(design: Blueprint, options: CustomDraftOptions
   };
   const issue = missionIssue(draft);
   if (issue) throw Error(issue);
-  return draft;
+  return { ...draft, ...customRevealField(options.reveal, options.hint) };
 }

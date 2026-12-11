@@ -3,7 +3,8 @@ import type { Goal } from './machine-level-types.ts';
 import { isMissionRecord } from './machine-custom-canonical.ts';
 
 export const CUSTOM_EXTRA_GOAL_LIMIT = 3;
-export type ObjectiveError = 'part' | 'payload' | 'destination' | 'kind' | 'upright' | 'limit' | 'missing' | 'invalid';
+type RuleError = 'part' | 'payload' | 'destination' | 'kind' | 'upright' | 'limit';
+export type ObjectiveError = RuleError | 'missing' | 'invalid' | 'reveal' | 'hint' | 'solution';
 // Errors carry a stable code; the UI shows it through the objective copy catalogue.
 export const objectiveError = (code: ObjectiveError) => Error('custom-objective:' + code);
 export const CUSTOM_DELIVERY_SPEED = 35;

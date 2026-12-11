@@ -7,8 +7,9 @@ import { copyPart } from './machine-part-settings.ts';
 import { playerGoal } from './machine-custom-goals.ts';
 import { REPLAY_ENGINE } from './machine-checkpoint.ts';
 import type { Inventory, Level } from './machine-level-types.ts';
+import { playerReveal, type PlayerReveal } from './machine-custom-reveal.ts';
 
-export type PlayerChallenge = {
+export type PlayerChallenge = PlayerReveal & {
   schemaVersion: 1;
   sourceRevisionId?: string;
   kind: 'kinetic-player-challenge';
@@ -18,7 +19,7 @@ export type PlayerChallenge = {
   level: Pick<Level, 'title' | 'description' | 'parts' | 'goals' | 'budget'> & { inventory: Inventory };
 };
 
-// Call only with a canonical draft. Keep the private solution and hint separate.
+// Call only with a canonical draft. The hint and solution reach players only when the author chose so.
 export function playerChallengeFromDraft(draft: PrivateMissionDraft): PlayerChallenge {
   const { title, description, parts, goals, budget, inventory } = draft.level;
   const buildArea = customBuildArea(draft.buildArea);
@@ -37,6 +38,7 @@ export function playerChallengeFromDraft(draft: PrivateMissionDraft): PlayerChal
       budget,
       inventory: { ...inventory },
     },
+    ...playerReveal(draft.reveal, draft.level.hint ?? '', draft.solution),
   };
   return challenge;
 }

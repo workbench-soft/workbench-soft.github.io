@@ -26,6 +26,9 @@ export const objectiveKoNb: Record<'ko' | 'nb', ObjectiveLangText> = {
       limit: '추가 목표는 최대 세 개까지입니다.',
       missing: '저장된 작업대에 시작 부품이 없습니다.',
       invalid: '미션 목표가 올바르지 않습니다.',
+      reveal: '플레이어가 볼 수 있는 것을 고르세요.',
+      hint: '공유하기 전에 힌트를 작성하세요.',
+      solution: '공유한 해답으로는 미션을 완료할 수 없습니다.',
     },
   },
   nb: {
@@ -52,6 +55,9 @@ export const objectiveKoNb: Record<'ko' | 'nb', ObjectiveLangText> = {
       limit: 'Velg høyst tre ekstra mål.',
       missing: 'En startdel mangler i det lagrede verkstedet.',
       invalid: 'Målene i oppdraget er ugyldige.',
+      reveal: 'Velg hva spillere kan vise.',
+      hint: 'Skriv et hint før du deler det.',
+      solution: 'Den delte løsningen fullfører ikke oppdraget.',
     },
   },
 };
