@@ -2396,3 +2396,32 @@ W01 stays PARTIAL. Not verified: production log queries, retention and a
 dashboard (account access), WAN or real-device performance, the 100-cycle
 browser memory check on devices, production capacity and rollback rehearsal.
 Local timing on the shared PC swung 3x, so physics p95 only gates on CI.
+
+## 2026-12-11 — W12 community remix, author-shared help and version lineage
+
+- **Community remix:** [#1717](https://github.com/workbench-soft/workbench-soft.github.io/pull/1717)
+  lets a community player fork a verified listing into a private draft
+  attributed to its digest-checked revision, through the editor-link remix
+  path.
+- **Author-shared help:** [#1719](https://github.com/workbench-soft/workbench-soft.github.io/pull/1719)
+  adds **Player help** to the draft: nothing, the hint, or the hint and full
+  solution. The choice is part of the immutable revision. Server publication
+  replays a shared solution and rejects one that fails; decoding rejects
+  forged help.
+- **Version lineage:** [#1720](https://github.com/workbench-soft/workbench-soft.github.io/pull/1720)
+  opens a revision's private draft file as a new version with
+  `previousRevisionId`. Publication rejects links to revisions the profile
+  does not own, and the library shows the replaced revision.
+- **Stable IDs:** drafts and revisions without the new fields are unchanged.
+- **Languages:** new strings ship in all nine languages through `defineCopy`.
+- **Local evidence:** 178 custom, community and i18n tests pass, with oxlint
+  and tsc clean.
+
+Remaining W12 work:
+
+- **Connection budgets:** custom missions are still connection-free. They
+  need connection placement in the player, links in attempts and drafts, and
+  server replay.
+- **UI translation:** the older custom-mission UI is still English-only.
+- **Checks and activation:** physical-device and manual accessibility checks,
+  and live community activation, remain open.
