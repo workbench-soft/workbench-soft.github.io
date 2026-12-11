@@ -11,7 +11,7 @@ export default {
   saving: 'LAGRER…',
   reset: 'Tilbakestill simuleringen',
   stepTitle: 'Gå nøyaktig ett fast fysikksteg fram',
-  stepAria: 'Gå en sekstidels sekund fram i simuleringen',
+  stepAria: 'Steg: gå en sekstidels sekund fram i simuleringen',
   step: 'Steg',
   pause: 'Sett simuleringen på pause',
   shortcuts: 'Hurtigtaster for lerretet',

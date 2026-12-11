@@ -11,7 +11,7 @@ export default {
   saving: 'ENREGISTREMENT…',
   reset: 'Réinitialiser la simulation',
   stepTitle: 'Avancer d’exactement un pas physique',
-  stepAria: 'Avancer la simulation d’un soixantième de seconde',
+  stepAria: 'Pas : avancer la simulation d’un soixantième de seconde',
   step: 'Pas',
   pause: 'Mettre la simulation en pause',
   shortcuts: 'Raccourcis clavier de la toile',

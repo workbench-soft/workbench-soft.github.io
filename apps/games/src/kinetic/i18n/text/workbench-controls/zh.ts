@@ -11,7 +11,7 @@ export default {
   saving: '正在保存…',
   reset: '重置模拟',
   stepTitle: '精确前进一个固定物理步',
-  stepAria: '将模拟前进六十分之一秒',
+  stepAria: '单步：将模拟前进六十分之一秒',
   step: '单步',
   pause: '暂停模拟',
   shortcuts: '画布键盘快捷键',
