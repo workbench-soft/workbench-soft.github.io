@@ -321,7 +321,8 @@ pedestrian walks on and turns at walls. A monkey on a bike pedals its
 belt while it sees a banana, a jerk on a rope opens a curtain, and a
 lizard flicks objects up and forward.
 
-Air pushes and heats. Bellows puff when something lands on them, a
+Air pushes and heats. Bellows puff a visible jet when something lands
+on them, a
 flame under a hot-air balloon lifts it, and a whistling kettle jets steam
 from its spout. A flow that stays on a candle blows it
 out.
@@ -336,7 +337,8 @@ The mission selector includes a workshop exercise for each new part.
 
 Some missions change the world itself. Gravity runs from 0 to 2 g and air
 density from 0 to 2 times the usual, so a blower can lift a ball in light
-gravity and a balloon carries more in dense air. The mission panel names
+gravity and a balloon carries more in dense air. Fans, bellows and
+steam blow harder in dense air and softer in thin air. The mission panel names
 the conditions, and replays and the server use the same values.
 
 Fire and blasts come in cartoon style. A candle burns for the whole run,

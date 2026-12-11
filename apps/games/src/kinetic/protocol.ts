@@ -49,6 +49,8 @@ export type Incoming =
       impact?: number;
       audio?: MachineSoundFrame;
       marks?: [string, FireMark][];
+      /** G09 bellows puffing this tick. */
+      air?: string[];
       runId?: string;
       tick?: number;
       controlRev?: number;
