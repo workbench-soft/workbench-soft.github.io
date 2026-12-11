@@ -3,7 +3,7 @@ import type { RoomRecord } from '../src/shared/machine-room-record.ts';
 import { roundView, type RoomRound } from '../src/shared/machine-room-round.ts';
 import type { MachineSimulation } from './machine-simulation.ts';
 import { CONCURRENT_PLACEMENT_CAPABILITY, EDIT_PROTOCOL } from '../src/shared/machine-edit-envelope.ts';
-import { EDIT_CAPABILITIES } from '../src/shared/machine-translate.ts';
+import { EDIT_CAPABILITIES, SPATIAL_TRANSLATE_CAPABILITY } from '../src/shared/machine-translate.ts';
 
 const roomEditCapabilities = [...EDIT_CAPABILITIES, CONCURRENT_PLACEMENT_CAPABILITY];
 
@@ -17,7 +17,8 @@ export function roomState(
   return {
     t: 'state',
     editProtocol: EDIT_PROTOCOL,
-    editCapabilities: roomEditCapabilities,
+    editCapabilities:
+      record.design.space === 'spatial' ? [...roomEditCapabilities, SPATIAL_TRANSLATE_CAPABILITY] : roomEditCapabilities,
     design: record.design,
     live: sim.live,
     rev: record.rev,

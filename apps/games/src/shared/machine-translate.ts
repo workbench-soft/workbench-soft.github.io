@@ -11,6 +11,7 @@ import { SPATIAL_DEPTH, spaceOf } from './machine-space.ts';
 import { spatialGroupClear } from './machine-terrain-spatial.ts';
 
 export const TRANSLATE_PARTS = 'translate-parts';
+export const SPATIAL_TRANSLATE_CAPABILITY = 'translate-spatial-parts';
 export const EDIT_CAPABILITIES: readonly string[] = Object.freeze([
   TRANSLATE_PARTS,
   HISTORY_CAPABILITY,

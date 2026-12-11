@@ -1,3 +1,4 @@
+import { SPATIAL_TRANSLATE_CAPABILITY } from '../../shared/machine-translate.ts';
 import { groupMoveAvailable, selectedBases } from '../group-translation.ts';
 import { updateFeedback } from '../feedback-ui.ts';
 import { groupActionCopy } from '../group-action-copy.ts';
@@ -9,7 +10,10 @@ import type { Vec3 } from './types.ts';
 
 /** One XYZ delta for every selected member, with no partial or legacy edit fallback. */
 export function moveSpatialGroup(s: EditorState, [dx, dy, dz]: Vec3): boolean {
-  if (!groupMoveAvailable(s)) {
+  if (
+    !groupMoveAvailable(s) ||
+    (!s.localSend && !s.revision?.editCapabilities?.includes(SPATIAL_TRANSLATE_CAPABILITY))
+  ) {
     updateFeedback('notice', groupActionCopy().moveUnavailable);
     return false;
   }

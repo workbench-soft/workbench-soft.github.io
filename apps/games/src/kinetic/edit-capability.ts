@@ -8,6 +8,7 @@ import { HISTORY_CAPABILITY, isHistoryType } from '../shared/machine-history-com
 import { FRAGMENT_CAPABILITY, isFragmentType, isInsertFragment } from '../shared/machine-fragment-command.ts';
 import { GROUP_ACTIONS_CAPABILITY, isGroupActionType } from '../shared/machine-group-actions.ts';
 import { ARRANGE_PARTS, ARRANGE_CAPABILITY } from '../shared/machine-arrange-command.ts';
+import { SPATIAL_TRANSLATE_CAPABILITY } from '../shared/machine-translate.ts';
 
 const ordinaryEdits = new Set(['put', 'edit', 'delete', 'disconnect', 'unlink', 'link']);
 
@@ -18,7 +19,8 @@ export function editCapability(edit: object): string | undefined {
   if (isInsertFragment(edit) && edit.fragment.groups?.length) return PART_GROUPS_CAPABILITY;
   if (isPartGroupEditType(edit.t)) return PART_GROUPS_CAPABILITY;
   if (edit.t === ARRANGE_PARTS) return ARRANGE_CAPABILITY;
-  if (edit.t === 'translate-parts') return 'translate-parts';
+  if (edit.t === 'translate-parts')
+    return 'dz' in edit && edit.dz !== undefined ? SPATIAL_TRANSLATE_CAPABILITY : 'translate-parts';
   if (isGroupActionType(edit.t)) return GROUP_ACTIONS_CAPABILITY;
   if (isHistoryType(edit.t)) return HISTORY_CAPABILITY;
   if (isFragmentType(edit.t)) return FRAGMENT_CAPABILITY;
@@ -30,7 +32,7 @@ export function isDurableEdit(edit: object): boolean {
 
 export function capabilityNotice(capability: string): string {
   const label =
-    capability === 'translate-parts'
+    capability === 'translate-parts' || capability === SPATIAL_TRANSLATE_CAPABILITY
       ? 'Group movement is'
       : capability === HISTORY_CAPABILITY
         ? 'Undo and redo are'
@@ -52,7 +54,7 @@ export const durableEditTypes = new Set([
 
 export function unavailableEdit(capability: string) {
   const label =
-    capability === 'translate-parts'
+    capability === 'translate-parts' || capability === SPATIAL_TRANSLATE_CAPABILITY
       ? 'Group movement is'
       : capability === GROUP_ACTIONS_CAPABILITY
         ? 'Group duplication and deletion are'
