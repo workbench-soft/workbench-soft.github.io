@@ -1,0 +1,50 @@
+name: Lumiere iOS
+
+# Builds the Lumiere Player iPhone app from the private lumiere-player repo for the simulator, walks its Maestro flows
+# and, with upload on, sends a signed build to App Store Connect. The repo is public, so the hosted Mac spends no
+# Actions minutes, and the ios-vm runner of the owner's Mac is not needed. CODE_STATS_TOKEN reads every workbench-soft
+# repo and writes none, so the source stays private and only the build log is public. specs/ios.md of lumiere-player
+# has the plan.
+on:
+  workflow_dispatch:
+    inputs:
+      sha:
+        description: lumiere-player commit to build. Empty takes its main branch.
+        type: string
+        default: ''
+      upload:
+        description: Upload a signed build to App Store Connect once the flows pass
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  ios:
+    uses: workbench-soft/ci/.github/workflows/ios-simulator.yml@main
+    with:
+      repository: workbench-soft/lumiere-player
+      ref: ${{ inputs.sha }}
+      kind: native
+      workspace: ios/Lumiere.xcodeproj
+      scheme: Lumiere
+      # The root mise.toml pins Java and Python for Android; the simulator job needs only Node.
+      install_args: node
+      runner: '["ubuntu-latest"]'
+      ios_runner: '["macos-latest"]'
+      upload: ${{ inputs.upload }}
+      # The App Store version record. ios-upload moves a build past it once Apple approved it.
+      marketing_version: '1.0'
+    secrets:
+      checkout_token: ${{ secrets.CODE_STATS_TOKEN }}
+      # The App Store Connect key and the team's distribution certificate, from the vault.
+      ASC_API_KEY_P8: ${{ secrets.ASC_API_KEY_P8 }}
+      ASC_API_KEY_ID: ${{ secrets.ASC_API_KEY_ID }}
+      ASC_API_ISSUER_ID: ${{ secrets.ASC_API_ISSUER_ID }}
+      APPLE_DIST_CERT_P12_BASE64: ${{ secrets.APPLE_DIST_CERT_P12_BASE64 }}
+      APPLE_DIST_CERT_PASSWORD: ${{ secrets.APPLE_DIST_CERT_PASSWORD }}
