@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { verifyLegacyRecovery } from './paint-browser-legacy-recovery.mjs';
 import { verifyModelCache } from './paint-browser-model-cache.mjs';
 import { verifyRecentDeletionFailure } from './paint-browser-recent-delete-failure.mjs';
 
@@ -51,4 +52,5 @@ export async function verifyRecovery(page) {
   console.log('Native IndexedDB and idb recovery schema interoperability passed');
   await verifyModelCache(page.context().browser(), page.url());
   await verifyRecentDeletionFailure(page.context().browser(), page.url());
+  await verifyLegacyRecovery(page.context().browser(), page.url());
 }
