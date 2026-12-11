@@ -220,3 +220,33 @@ usage telemetry is not a billing counter and cannot substitute for live recovery
 - **Room** once a room spends its 450 fast checkpoints, its next periodic
   checkpoints MUST come 30 seconds apart, as the budget test shows.
 - **Alarm** a fast early burn MUST get its issue before 70,000 rows.
+
+## 2026-12-12: fewer rows per edit (performance audit)
+
+### Problem
+
+- **Unchanged keys** each edit put 11 keys, each a billed row. The `level`
+  and `won` mirrors were rewritten with the values they already held, and
+  both receipt journals were rewritten although an edit appends to one.
+
+### Change
+
+- **Skip unchanged keys** `saveRoom` in `worker/machine-room-storage.ts`
+  takes the stored record and receipts. It leaves out `level` and `won` when
+  they match and the journal the edit didn't touch. Stored values stay the
+  same, so rollback builds and `loadRoom` read identical mirrors.
+
+### Check
+
+- **Rows** an edit in a member room MUST put 8 keys, not 11, as
+  `worker/machine-room-write-rows.test.ts` shows.
+
+### Open
+
+- **Mirrors** `design` and `rev` still duplicate `room-v1` on every edit,
+  2 rows, for rollback compatibility. Dropping them needs a versioned change.
+- **Checkpoint clear** every edit writes `room-run-checkpoint-v1: null`, 1
+  row, even when no checkpoint is stored.
+- **First visit** a first visit joins a fresh public room behind the
+  landing, about 8 rows, even when the visitor then picks Sandbox or Together
+  and forks another room.
