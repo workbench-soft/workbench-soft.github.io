@@ -1,5 +1,6 @@
 import type { Kind } from '../../shared/machine.ts';
 import { partDetail, partName } from '../../kinetic/part-name.ts';
+import { materialName } from '../../kinetic/part-terms-copy.ts';
 import { libraryMetadata } from '../../kinetic/library-metadata.ts';
 import { PartWorksWith } from './PartWorksWith.tsx';
 import { fill } from '../../kinetic/i18n/define.ts';
@@ -28,7 +29,9 @@ export function PartLibraryInfo({ kind, favorite, onFavorite, compact = false }:
       <details>
         <summary aria-label={fill(t.aboutNamed, { name })}>{t.about}</summary>
         <p id={'part-purpose-' + kind}>{purpose}</p>
-        <p id={'part-material-' + kind}>{fill(t.material, { material: material ?? t.unspecified })}</p>
+        <p id={'part-material-' + kind}>
+          {fill(t.material, { material: material ? materialName(material) : t.unspecified })}
+        </p>
         <p id={'part-size-' + kind}>{dimensions}</p>
         <PartWorksWith kind={kind} />
         {compact && star}
