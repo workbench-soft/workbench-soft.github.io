@@ -21,8 +21,7 @@ const es: ReplayLibraryText = {
       saved: 'Repetición guardada en este dispositivo.',
       removed: 'Repetición guardada eliminada.',
       unreadable: 'No se puede leer una repetición guardada.',
-      unavailable:
-        'El almacenamiento de repeticiones no está disponible. Aún puedes ver y exportar una simulación.',
+      unavailable: 'El almacenamiento de repeticiones no está disponible. Aún puedes ver y exportar una simulación.',
       full: 'El almacenamiento de repeticiones está lleno. Exporta y quita antes una repetición antigua.',
       failed: 'No se pudo guardar la repetición.',
       exportOnly: 'El almacenamiento de repeticiones no está disponible. Exporta esta vista previa para conservarla.',

@@ -3,7 +3,8 @@ import type { ReplayPlayerText } from './index.ts';
 const de: ReplayPlayerText = {
   launcher: {
     title: 'Lauf-Wiederholungen',
-    description: 'Nimm einen pausierten Lauf auf, spule durch die Zeitleiste und speichere oder exportiere die Wiederholung.',
+    description:
+      'Nimm einen pausierten Lauf auf, spule durch die Zeitleiste und speichere oder exportiere die Wiederholung.',
     capture: 'Wiederholung aufnehmen',
     library: 'Wiederholungen öffnen',
     opening: 'Wiederholungsstudio wird geöffnet…',

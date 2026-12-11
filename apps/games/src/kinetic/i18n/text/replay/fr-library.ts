@@ -5,7 +5,8 @@ const fr: ReplayLibraryText = {
     summary: 'Rediffusions enregistrées',
     limit: 'Jusqu’à cinq rediffusions et 1 Mio sur cet appareil. Exporte un fichier pour garder une copie à part.',
     refresh: 'Actualiser les rediffusions enregistrées',
-    empty: 'Aucune rediffusion enregistrée. Ouvre l’aperçu d’une simulation, puis choisis « Enregistrer la rediffusion ».',
+    empty:
+      'Aucune rediffusion enregistrée. Ouvre l’aperçu d’une simulation, puis choisis « Enregistrer la rediffusion ».',
     preview: 'Aperçu',
     export: 'Exporter',
     remove: 'Supprimer',
