@@ -2,6 +2,7 @@ import { srOnly } from './sr-only.ts';
 import type { CampaignRecord } from '../../kinetic/campaign-notebook-record.ts';
 import { missionStars, starText } from '../../kinetic/campaign-stars.ts';
 import { fill } from '../../kinetic/i18n/define.ts';
+import { countText } from '../../kinetic/i18n/count-text.ts';
 import { resultCopy } from '../../kinetic/result-copy.ts';
 
 type Props = { solved: boolean; skipped?: boolean; par: number; record?: CampaignRecord };
@@ -13,7 +14,7 @@ export function MissionStarsLine({ solved, skipped, par, record }: Props) {
   const rules = [
     [stars.solved, t.starSolved],
     [stars.hints, t.starHints],
-    [stars.efficient, fill(t.starParts, { par })],
+    [stars.efficient, countText(t.lang, t.starParts, par)],
   ] as const;
   return (
     <div class="mission-stars" data-mission-stars={stars.count}>

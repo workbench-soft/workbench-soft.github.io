@@ -1,4 +1,5 @@
 import type { ResultCopy } from '../result-copy.ts';
+import { forms } from './count-text.ts';
 
 export const resultCopyC = {
   ja: {
@@ -8,7 +9,7 @@ export const resultCopyC = {
     stars: '星 {count}/3',
     starSolved: 'クリア',
     starHints: '手順ヒントなし',
-    starParts: '置いた部品が {par} 個以下',
+    starParts: forms('置いた部品が {n} 個以下', '置いた部品が {n} 個以下'),
     skipped: 'いったん飛ばしました',
     parts: '置いた部品：{parts}',
     time: '実行時間：{seconds} 秒',
@@ -30,7 +31,7 @@ export const resultCopyC = {
     stars: '별 {count}/3개',
     starSolved: '해결',
     starHints: '단계별 힌트 없이',
-    starParts: '배치한 부품 {par}개 이하',
+    starParts: forms('배치한 부품 {n}개 이하', '배치한 부품 {n}개 이하'),
     skipped: '잠시 건너뜀',
     parts: '배치한 부품: {parts}',
     time: '실행 시간: {seconds}초',
