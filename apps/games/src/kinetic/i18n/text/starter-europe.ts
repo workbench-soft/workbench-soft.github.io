@@ -1,6 +1,6 @@
-import type { StarterCopy } from './starter-copy.ts';
+import type { StarterCopy } from '../../starter-copy.ts';
 
-export const europeanStarterCopy = {
+export const starterEurope = {
   ru: {
     heading: 'Что хотите создать?',
     question: 'Соберите механизм из деталей и запустите его. В кампании нужно достичь цели.',
@@ -66,4 +66,4 @@ export const europeanStarterCopy = {
     circuit: 'Bryter og motor',
     circuitTip: 'Bryter + ledning + hjul. Lær om signaler.',
   },
-} satisfies Record<string, StarterCopy>;
+} satisfies Record<'ru' | 'de' | 'fr' | 'es' | 'nb', StarterCopy>;
