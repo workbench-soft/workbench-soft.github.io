@@ -77,7 +77,7 @@ export function spatialLightUpdater(
   });
   const burnTicks = lenses.length ? Math.min(...lenses) : Infinity;
   const cast = rapierCast(R, world, colliders, new Map(entries.map(({ model, body }) => [model.id, body])));
-  const kinds = new Map(entries.map(({ model }) => [model.id, model.kind]));
+  const models = new Map(entries.map(({ model }) => [model.id, model]));
   const heat = new Map<string, number>();
   const before = new Map<number, number>();
   const loose = entries.filter(({ body }) => body.isDynamic());
@@ -88,9 +88,9 @@ export function spatialLightUpdater(
       if (!entry.model.switchOn && pressed(world, entry.body, push, before)) entry.model.switchOn = true;
     if (torches.length) for (const { body } of loose) before.set(body.handle, speed(body));
     const poses = entries.map(({ model }) => spatialPose(model));
-    const trace = traceSpatialLight(poses, cast, (part, profile) => sourceLit(items, part, profile));
+    const trace = traceSpatialLight(poses, cast, (part, profile) => sourceLit(items, models.get(part.id)!, profile));
     for (const [id, hit] of trace.hits) {
-      if (!hit.focused || !flammable(PARTS[kinds.get(id)!].fire)) continue;
+      if (!hit.focused || !flammable(PARTS[models.get(id)!.kind].fire)) continue;
       const ticks = (heat.get(id) ?? 0) + 1;
       heat.set(id, ticks);
       if (ticks >= burnTicks) ignite(items, id, tick);
