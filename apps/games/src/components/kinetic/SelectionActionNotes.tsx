@@ -1,15 +1,17 @@
 import type { SelectionActionModel } from '../../kinetic/selection-action-model.ts';
+import { selectionPanelCopy } from './selection-panel-copy.ts';
 
 export function SelectionActionNotes({ model }: { model: SelectionActionModel }) {
   const reason = model.editReason || (model.count ? model.duplicateReason || model.deleteReason : model.copyNote);
-  const edit = model.editReason || 'Paste adds the copied selection at the visible scene centre.';
-  const duplicate = model.duplicateReason || 'Duplicate adds a copy up to 24 px right and down.';
-  const remove = model.deleteReason || 'Delete removes the selected parts and all their connections.';
+  const t = selectionPanelCopy();
+  const edit = model.editReason || t.pasteNote;
+  const duplicate = model.duplicateReason || t.duplicateNote;
+  const remove = model.deleteReason || t.deleteNote;
   return (
     <>
       {reason && <p class="selection-action-reason">{reason}</p>}
-      <details class="selection-action-help" id="selection-action-help">
-        <summary>Action details</summary>
+      <details class="selection-action-help" id="selection-action-help" lang={t.lang}>
+        <summary>{t.details}</summary>
         <p id="selection-copy-note">{model.copyNote}</p>
         <p id="selection-edit-note">{edit}</p>
         <p id="selection-duplicate-note">

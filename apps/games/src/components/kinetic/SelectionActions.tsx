@@ -1,4 +1,7 @@
-import { partCount, type SelectionAction, type SelectionActionModel } from '../../kinetic/selection-action-model.ts';
+import type { SelectionAction, SelectionActionModel } from '../../kinetic/selection-action-model.ts';
+import { fill } from '../../kinetic/i18n/define.ts';
+import { countText } from './count-text.ts';
+import { selectionPanelCopy } from './selection-panel-copy.ts';
 import type { ClipboardState } from '../../kinetic/clipboard-state.ts';
 import { ClipboardText } from './ClipboardText.tsx';
 import { SelectionActionNotes } from './SelectionActionNotes.tsx';
@@ -13,18 +16,20 @@ type Props = {
 };
 
 export function SelectionActions({ model, clipboard, onAction, onOpen, onText, onPasteText }: Props) {
+  const t = selectionPanelCopy();
+  const parts = countText(t.lang, model.count, t.parts);
   return (
-    <section class="selection-actions" aria-labelledby="selection-actions-title">
-      <h3 id="selection-actions-title">Selection actions</h3>
+    <section class="selection-actions" aria-labelledby="selection-actions-title" lang={t.lang}>
+      <h3 id="selection-actions-title">{t.title}</h3>
       <div class="selection-action-grid" aria-busy={clipboard.busy}>
         <button
           id="copy-selection"
-          aria-label={model.count ? `Copy ${partCount(model.count)}` : 'Copy selected parts'}
+          aria-label={model.count ? fill(t.copyCount, { parts }) : t.copyAll}
           disabled={!model.copy}
           aria-describedby="selection-copy-description"
           onClick={() => onAction('copy')}
         >
-          Copy
+          {t.copy}
         </button>
         <button
           id="paste-selection"
@@ -32,26 +37,26 @@ export function SelectionActions({ model, clipboard, onAction, onOpen, onText, o
           aria-describedby="selection-edit-description"
           onClick={() => onAction('paste')}
         >
-          Paste
+          {t.paste}
         </button>
         <button
           id="duplicate"
-          aria-label={model.count ? `Duplicate ${partCount(model.count)}` : 'Duplicate selected parts'}
+          aria-label={model.count ? fill(t.duplicateCount, { parts }) : t.duplicateAll}
           disabled={!model.duplicate}
           aria-describedby="selection-duplicate-description selection-copy-description"
           onClick={() => onAction('duplicate')}
         >
-          Duplicate
+          {t.duplicate}
         </button>
         <button
           id="delete"
-          aria-label={model.count ? `Delete ${partCount(model.count)}` : 'Delete selected parts'}
+          aria-label={model.count ? fill(t.deleteCount, { parts }) : t.deleteAll}
           class="danger"
           disabled={!model.delete}
           aria-describedby="group-delete-description"
           onClick={() => onAction('delete')}
         >
-          Delete
+          {t.delete}
         </button>
       </div>
       <SelectionActionNotes model={model} />

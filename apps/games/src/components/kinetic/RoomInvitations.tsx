@@ -4,14 +4,15 @@ import { roomLink } from '../../kinetic/room-address.ts';
 import { RoomRoster } from './RoomRoster.tsx';
 import { RoomPendingInvitations } from './RoomPendingInvitations.tsx';
 import { tutorialInvitationCreated } from '../../kinetic/tutorial-bridge.ts';
+import { roomPanelCopy } from './room-panel-copy.ts';
 
 export function RoomInvitations({ room }: { room: string }) {
+  const t = roomPanelCopy();
   const [role, setRole] = useState<'editor' | 'viewer'>('editor');
   const [link, setLink] = useState('');
   const [status, setStatus] = useState('');
   const [busy, setBusy] = useState(false);
   const [confirming, setConfirming] = useState(false);
-
   async function issue() {
     setBusy(true);
     setLink('');
@@ -19,25 +20,24 @@ export function RoomInvitations({ room }: { room: string }) {
     try {
       const token = await createInvitation(room, role);
       setLink(roomLink(new URL(location.href), room, token).href);
-      setStatus('Single-use invitation ready. Expires in 24 hours.');
+      setStatus(t.ready);
       tutorialInvitationCreated(room);
     } catch {
-      setStatus('Could not create an invitation. Please try again.');
+      setStatus(t.inviteFailed);
     } finally {
       setBusy(false);
     }
   }
-
   async function revoke() {
     setBusy(true);
     setLink('');
-    setStatus('Revoking unused invitations…');
+    setStatus(t.revoking);
     try {
       await revokeInvitations(room);
       setConfirming(false);
-      setStatus('Unused invitations revoked. Existing participants keep access.');
+      setStatus(t.revoked);
     } catch {
-      setStatus('Could not confirm revocation. Please try again.');
+      setStatus(t.revokeFailed);
     } finally {
       setBusy(false);
     }
@@ -47,49 +47,49 @@ export function RoomInvitations({ room }: { room: string }) {
     setBusy(true);
     try {
       await navigator.clipboard.writeText(link);
-      setStatus('Invitation copied.');
+      setStatus(t.copied);
     } catch {
-      setStatus('Select and copy the invitation link below.');
+      setStatus(t.copyManual);
     } finally {
       setBusy(false);
     }
   }
 
   return (
-    <details id="private-invitations">
-      <summary>Invitations and access</summary>
+    <details id="private-invitations" lang={t.lang}>
+      <summary>{t.title}</summary>
       <label>
-        Invitation permission
+        {t.permission}
         <select
           disabled={busy || confirming}
           value={role}
           onChange={(event) => setRole(event.currentTarget.value === 'viewer' ? 'viewer' : 'editor')}
         >
-          <option value="editor">Editor</option>
-          <option value="viewer">Viewer (read only)</option>
+          <option value="editor">{t.editor}</option>
+          <option value="viewer">{t.viewer}</option>
         </select>
       </label>
       <button type="button" disabled={busy || confirming} onClick={() => void issue()}>
-        Create invitation
+        {t.create}
       </button>
       {link && (
         <>
           <label>
-            Invitation link
+            {t.link}
             <input readOnly value={link} onFocus={(event) => event.currentTarget.select()} />
           </label>
           <button type="button" disabled={busy || confirming} onClick={() => void copy()}>
-            Copy invitation
+            {t.copy}
           </button>
         </>
       )}
-      {confirming && <p>All unused invitation links will stop working. Existing participants keep access.</p>}
+      {confirming && <p>{t.revokeWarn}</p>}
       <button type="button" disabled={busy} onClick={() => (confirming ? void revoke() : setConfirming(true))}>
-        {confirming ? 'Confirm revoke unused invitations' : 'Revoke unused invitations'}
+        {confirming ? t.confirmRevoke : t.revoke}
       </button>
       {confirming && (
         <button type="button" disabled={busy} onClick={() => setConfirming(false)}>
-          Cancel invitation revocation
+          {t.cancelRevoke}
         </button>
       )}
       <output>{status}</output>
