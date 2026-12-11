@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
+import { parseResumeRequest, parseResumeReceipts } from '../src/shared/machine-resume.ts';
 import { connected, until } from './kinetic-smoke-helpers.ts';
 import { openPanel } from './kinetic-panel-smoke-support.ts';
 import { groupShot, selectGroup } from './kinetic-group-support.ts';
@@ -16,6 +17,8 @@ export async function groupReplaySmoke(source: Page, peers: GroupWatch[], ids: s
   guest.on('pageerror', (error) => errors.push(error.message));
   let commandId = '';
   let dropped = false;
+  let queried = false;
+  let receivedRev: number | undefined;
   try {
     console.log('Group recovery: forward authoritative states but withhold this group command acknowledgement');
     await guest.routeWebSocket('**/games/ws/machine/*', (socket) => {
@@ -24,6 +27,7 @@ export async function groupReplaySmoke(source: Page, peers: GroupWatch[], ids: s
         recordGroup(watch, 'sent', message);
         const value = JSON.parse(String(message));
         if (value.t === 'edit-command' && value.edit?.t === 'translate-parts') commandId ||= value.commandId;
+        if (parseResumeRequest(value)?.pending.includes(commandId)) queried = true;
         server.send(message);
       });
       server.onMessage((message) => {
@@ -32,6 +36,8 @@ export async function groupReplaySmoke(source: Page, peers: GroupWatch[], ids: s
           dropped = true;
           return;
         }
+        for (const receipt of parseResumeReceipts(value)?.receipts ?? [])
+          if (receipt.commandId === commandId && receipt.status === 'committed') receivedRev = receipt.rev;
         recordGroup(watch, 'received', message);
         socket.send(message);
       });
@@ -64,17 +70,14 @@ export async function groupReplaySmoke(source: Page, peers: GroupWatch[], ids: s
       parts: before.design.parts.map((part) => (ids.includes(part.id) ? { ...part, y: part.y - 10 } : part)),
     };
     assertGroupStates(before, expected, watches, starts);
-    console.log('Group recovery: reload replays the exact original envelope and receives its original revision');
+    console.log('Group recovery: reload queries the original command ID and settles its committed receipt');
     await guest.reload();
     await connected(guest);
     await openPanel(guest, 'inspector');
     await guest.locator('#save-status[data-status="saved"]').waitFor();
-    await until(
-      () => watch.edits.length >= 2 && watch.acknowledgements.includes(commandId),
-      'Exact durable replay is acknowledged',
-    );
-    for (const command of watch.edits)
-      assert.deepEqual(command, original, 'Replay retains command ID, revision, bases and delta');
+    assert.ok(queried, 'Reconnect requests the original command ID');
+    assert.equal(receivedRev, before.rev + 1, 'The original revision is confirmed by the room');
+    assert.deepEqual(watch.edits, [original], 'The committed group envelope is never sent twice');
     assertGroupStates(before, expected, watches, starts);
     assert.deepEqual(
       peers.map((item) => item.edits.length),
@@ -84,9 +87,7 @@ export async function groupReplaySmoke(source: Page, peers: GroupWatch[], ids: s
     assert.deepEqual(watch.rejected, []);
     assert.deepEqual(errors, []);
     await groupShot(guest, 'lost-ack-reload');
-    console.log(
-      'Group recovery: original command replayed; poses, links and revision remained unchanged after replay.',
-    );
+    console.log('Group recovery: receipt settled without replay; poses, links and revision stayed unchanged.');
   } finally {
     await context.close();
   }
