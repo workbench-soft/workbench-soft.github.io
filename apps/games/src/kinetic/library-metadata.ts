@@ -1,6 +1,8 @@
 import { PARTS, type Kind } from '../shared/machine.ts';
 import { basePurposes, knownMaterials, materialTerms } from './library-base-metadata.ts';
 import { featureTerms } from './library-feature-terms.ts';
+import { KINETIC_LANGS } from './i18n/lang.ts';
+import { partName } from './part-name.ts';
 
 export const libraryNormalize = (value: string) =>
   value
@@ -23,6 +25,8 @@ const metadata = new Map(
       [
         kind,
         part.name,
+        // Search finds a part by its name in any language, English included.
+        ...KINETIC_LANGS.map((lang) => partName(kind, lang)),
         part.category,
         purpose,
         dimensions,

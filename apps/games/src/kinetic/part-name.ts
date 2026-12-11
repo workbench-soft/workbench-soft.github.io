@@ -1,5 +1,6 @@
 import { PARTS, type Kind } from '../shared/machine.ts';
 import { fill } from './i18n/define.ts';
+import { partText } from './part-text-copy.ts';
 import { catapultCopy } from './catapult-copy.ts';
 import { slackHoistCopy } from './slack-hoist-copy.ts';
 import { latchCopy } from './latch-copy.ts';
@@ -77,11 +78,11 @@ const DETAILS: Partial<Record<Kind, NameCopy>> = {
 };
 
 export function partDetail(kind: Kind, locale?: string): string | undefined {
-  return DETAILS[kind]?.(locale)[kind];
+  return DETAILS[kind]?.(locale)[kind] ?? partText(kind, locale)?.[1];
 }
 
 export function partName(kind: Kind, locale?: string): string {
-  return LOCALIZED[kind]?.(locale)[kind] ?? PARTS[kind].name;
+  return LOCALIZED[kind]?.(locale)[kind] ?? partText(kind, locale)?.[0] ?? PARTS[kind].name;
 }
 
 export function catapultSummary(kind: Kind, locale?: string): string {
