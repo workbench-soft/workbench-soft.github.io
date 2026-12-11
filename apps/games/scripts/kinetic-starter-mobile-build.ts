@@ -62,7 +62,7 @@ async function mobileBuild(browser: Browser, origin: string, locale: string) {
     await railTargets(page);
     await accessibleTarget(page, '#play', 44);
     await page.locator('#play').tap();
-    await page.waitForFunction(() => document.getElementById('mode')?.textContent === 'RUNNING');
+    await page.waitForFunction(() => document.getElementById('mode')?.dataset.phase === 'running');
     await until(() => Math.abs((watch.positions.get(ball.id) ?? ball.x) - ball.x) > 5, 'Mobile starter ball rolls');
     console.log(
       'KINETIC_FIRST_BUILD_MOBILE ' + JSON.stringify({ locale, elapsedMs: performance.now() - start, parts: 2 }),

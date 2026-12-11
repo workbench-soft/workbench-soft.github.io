@@ -21,6 +21,7 @@ export function SimulationTransport({ model, onAction, run, onStep, onSpeed, onT
       <output
         id="mode"
         class="transport-mode"
+        data-phase={model.phase}
         title={model.blockedReason}
         aria-label={run.pending ? t.savingAction : label}
       >
