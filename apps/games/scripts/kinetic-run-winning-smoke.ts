@@ -60,10 +60,7 @@ export async function runWinningSmoke(a: Page, b: Page, watches: RunWatch[], fau
     (await runPending(a)).map((row) => row.command),
     [original],
   );
-  await a
-    .locator('#campaign-progress')
-    .filter({ hasText: oneVerified })
-    .waitFor({ state: 'attached' });
+  await a.locator('#campaign-progress').filter({ hasText: oneVerified }).waitFor({ state: 'attached' });
   await a.getByText('Best successful design: 2 placed parts.', { exact: true }).waitFor({ state: 'attached' });
   const notebook = await runRows<CampaignRecord>(a, 'kinetic-campaign-notebook-v1', 'missions');
   assert.equal(notebook.find((entry) => entry.level === fixture.level)?.attempts, 1);
@@ -79,10 +76,7 @@ export async function runWinningSmoke(a: Page, b: Page, watches: RunWatch[], fau
   assert.equal(runView(watches[0]).controlRev, before.controlRev + 1);
   assert.equal(watches[0].current!.rev, revision + 1, 'Winning replay creates no second result revision');
   assert.equal(runState(watches[0]).roomCompleted, completed + 1, 'Winning replay grants no second room completion');
-  await a
-    .locator('#campaign-progress')
-    .filter({ hasText: oneVerified })
-    .waitFor({ state: 'attached' });
+  await a.locator('#campaign-progress').filter({ hasText: oneVerified }).waitFor({ state: 'attached' });
   assert.deepEqual(await runRows(a, 'kinetic-campaign-notebook-v1', 'missions'), notebook);
   assert.deepEqual(await runPending(a), []);
   assert.equal(await a.locator('#step').isDisabled(), true);
