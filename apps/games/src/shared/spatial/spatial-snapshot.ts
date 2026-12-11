@@ -1,7 +1,6 @@
 import { STEP, type Body } from '../machine.ts';
 import { rapier } from './rapier-load.ts';
-import { spatialFieldUpdater } from './spatial-fields.ts';
-import { adoptSpatialWorld, spatialSimulation, writeBack } from './spatial-world.ts';
+import { adoptSpatialWorld, spatialSimulation, spatialUpdater, writeBack } from './spatial-world.ts';
 
 /** Full solver state, contacts and warm starts included. */
 export function takeSpatialSnapshot(items: Body[]): Uint8Array {
@@ -20,7 +19,7 @@ export function restoreSpatialSnapshot(items: Body[], bytes: Uint8Array) {
     entries,
     events: new R.EventQueue(true),
     colliders: previous.colliders,
-    update: spatialFieldUpdater(entries, items),
+    update: spatialUpdater(world, entries, items, previous.colliders),
   });
   for (const entry of entries) writeBack(entry);
 }

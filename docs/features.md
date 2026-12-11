@@ -329,7 +329,9 @@ out.
 Light beams run from a laser, a flashlight or a sun window. Mirrors
 reflect them, a prism splits them, and a magnifier focuses sunlight to
 light a fuse. A light sensor sends a signal and a solar panel gives
-power while a beam hits it.
+power while a beam hits it. In a spatial design the beams run in depth
+too: a mirror turned in depth sends light out of the plane, and the 3D
+editor draws every beam.
 The mission selector includes a workshop exercise for each new part.
 
 Some missions change the world itself. Gravity runs from 0 to 2 g and air
