@@ -7,7 +7,7 @@
 
 ## 1. Основные пакеты W01–W15
 
-- [W01 / #379](https://github.com/workbench-soft/workbench-soft.github.io/issues/379) — P0: hardening, timing, capacity, telemetry, CI; PR #364 закрывает только бюджет запуска.
+- [W01 / #379](https://github.com/workbench-soft/workbench-soft.github.io/issues/379) — PARTIAL P0: hardening, timing, capacity, telemetry, CI. Code: #1529 server events, #1593 benchmark baselines, #1712 browser reports and Copy diagnostics, alert thresholds and drift test (2026-12-11). Open: production log queries, dashboard, retention, real-device and WAN measurements, rollback rehearsal. PR #364 закрывает только бюджет запуска.
 - [W02 / #380](https://github.com/workbench-soft/workbench-soft.github.io/issues/380) — P0, PARTIAL: схемы, стабильные ID, versioned protocol, validation; PR #409 — начальный room record. 2026-12-10: durable round record `room-round-v1` (mode, round, versioned level identity, start blueprint, attempts, result, milestones, mode state) and version-aware round compatibility; see [room round contract](room-round-contract.md) and [08-status](08-status.md).
 - [W03 / #381](https://github.com/workbench-soft/workbench-soft.github.io/issues/381) — P1: механика, реальные joints и каталог; согласовать W02/W04. 2026-12-10: 229 видов и 98 семейств; закрыты блоки со слабиной, пружинные катапульты и шарнирные цепи (#1533, #1538, #1555); остаются физические устройства и ручная приёмка.
 - [W04 / #382](https://github.com/workbench-soft/workbench-soft.github.io/issues/382) — P1: электричество, пневматика, field mechanisms; полная физика и тесты. 2026-12-10: каждое W04-семейство имеет обучающую и комбинированную миссию (gate `kinetic-w04-mission-coverage`); остаются только физические устройства и ручная приёмка.
