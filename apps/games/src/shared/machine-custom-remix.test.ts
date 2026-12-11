@@ -48,10 +48,12 @@ describe('Private mission remix', () => {
     const challenge = playerChallengeFromDraft(fixture());
     const id = 'a'.repeat(64);
     const placed = [part('player-0', 'beam', 480, 300)];
-    expect(() => remixCustomMission(challenge, id, [])).toThrow('Build at least one');
-    expect(() => remixCustomMission(challenge, 'not-a-revision', placed)).toThrow('Invalid source');
-    expect(() => remixCustomMission(challenge, id, [part('player-0', 'ball', 480, 300)])).toThrow('not available');
-    expect(() => decodePlayerChallenge({ ...challenge, sourceRevisionId: 'bad' })).toThrow('Invalid or unsupported');
-    expect(() => reopenPrivateMission({ ...fixture(), sourceRevisionId: 'bad' })).toThrow('Invalid or unsupported');
+    expect(() => remixCustomMission(challenge, id, [])).toThrow('custom-error:remixOwn');
+    expect(() => remixCustomMission(challenge, 'not-a-revision', placed)).toThrow('custom-error:source');
+    expect(() => remixCustomMission(challenge, id, [part('player-0', 'ball', 480, 300)])).toThrow(
+      'custom-error:partStock',
+    );
+    expect(() => decodePlayerChallenge({ ...challenge, sourceRevisionId: 'bad' })).toThrow('custom-error:file');
+    expect(() => reopenPrivateMission({ ...fixture(), sourceRevisionId: 'bad' })).toThrow('custom-error:file');
   });
 });

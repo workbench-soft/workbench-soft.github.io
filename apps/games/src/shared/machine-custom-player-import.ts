@@ -8,15 +8,16 @@ import { isMissionRecord, matchesMissionValue } from './machine-custom-canonical
 import { REPLAY_ENGINE } from './machine-checkpoint.ts';
 import { customBuildArea, isCustomBuildArea } from './machine-custom-build-area.ts';
 import { isCustomTickLimit } from './machine-custom-time.ts';
-import { PRIVATE_MISSION_BYTES } from './machine-custom-draft-import.ts';
+import { parseCustomJson } from './machine-custom-json.ts';
 import { decodeCustomInventory } from './machine-custom-inventory.ts';
 import type { PlayerChallenge } from './machine-custom-player.ts';
 import { decodePlayerReveal } from './machine-custom-reveal.ts';
 import { customLineageField } from './machine-custom-lineage.ts';
 import { levelConnections } from './machine-custom-connections.ts';
+import { customError } from './machine-custom-error.ts';
 
 function invalid(): never {
-  throw Error('Invalid or unsupported player challenge.');
+  throw customError('file');
 }
 
 export function decodePlayerChallenge(value: unknown): PlayerChallenge {
@@ -81,12 +82,6 @@ export function decodePlayerChallenge(value: unknown): PlayerChallenge {
 }
 
 export function parsePlayerChallenge(raw: string): PlayerChallenge {
-  if (new TextEncoder().encode(raw).length > PRIVATE_MISSION_BYTES) throw Error('Player challenge file is too large.');
-  let value: unknown;
-  try {
-    value = JSON.parse(raw);
-  } catch {
-    throw Error('Invalid player challenge JSON.');
-  }
+  const value = parseCustomJson(raw);
   return decodePlayerChallenge(value);
 }

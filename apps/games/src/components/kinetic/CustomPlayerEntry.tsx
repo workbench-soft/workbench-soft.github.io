@@ -4,6 +4,7 @@ import type { Part } from '../../shared/machine.ts';
 import type { SavedCustomAttempt } from '../../kinetic/custom-attempt-record.ts';
 import { CustomPlayerSavedList } from './CustomPlayerSavedList.tsx';
 import { CustomPlayerPanel } from './CustomPlayerPanel.tsx';
+import { customErrorText } from '../../kinetic/custom-error-copy.ts';
 import { customPlayerCopy } from './custom-player-copy.ts';
 
 export function CustomPlayerEntry() {
@@ -41,7 +42,7 @@ export function CustomPlayerEntry() {
       setMessage('');
       restore.current = true;
     } catch (error) {
-      if (pending.current === request) setMessage(error instanceof Error ? error.message : t.openFailed);
+      if (pending.current === request) setMessage(customErrorText(error));
     } finally {
       if (pending.current === request) {
         pending.current = undefined;

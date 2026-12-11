@@ -28,7 +28,7 @@ describe('Server custom publication verification', () => {
     const input = publicationFixture();
     await expect(verifyCustomPublication({ ...input, won: true })).rejects.toThrow('Invalid custom publication');
     await expect(verifyCustomPublication({ ...input, attempt: { ...input.attempt, won: true } })).rejects.toThrow(
-      'Invalid or unsupported player attempt.',
+      'custom-error:file',
     );
     await expect(
       verifyCustomPublication({ ...input, attempt: publicationFixture('Different mission').attempt }),

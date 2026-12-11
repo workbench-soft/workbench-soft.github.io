@@ -3,6 +3,7 @@ import type { PlayerChallenge } from '../../shared/machine-custom-player.ts';
 import type { Part } from '../../shared/machine.ts';
 import { downloadPlayerAttempt } from '../../kinetic/custom-player-file.ts';
 import { withCustomAttempts } from '../../kinetic/custom-attempt-storage.ts';
+import { customErrorText } from '../../kinetic/custom-error-copy.ts';
 import { customPlayerCopy } from './custom-player-copy.ts';
 
 type Props = { challenge: PlayerChallenge; placed: readonly Part[]; disabled: boolean };
@@ -27,7 +28,7 @@ export function CustomPlayerSave({ challenge, placed, disabled }: Props) {
       await withCustomAttempts((store) => store.save(challenge, placed));
       if (pending.current === request) setMessage(t.saved);
     } catch (error) {
-      if (pending.current === request) setMessage(error instanceof Error ? error.message : t.storage);
+      if (pending.current === request) setMessage(customErrorText(error));
     } finally {
       if (pending.current === request) {
         pending.current = undefined;
@@ -41,7 +42,7 @@ export function CustomPlayerSave({ challenge, placed, disabled }: Props) {
       downloadPlayerAttempt(challenge, placed);
       setMessage(t.exported);
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : t.exportFailed);
+      setMessage(customErrorText(error));
     }
   }
   return (

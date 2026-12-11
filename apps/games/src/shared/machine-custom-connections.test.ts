@@ -70,7 +70,7 @@ describe('W12 custom mission connection budgets', () => {
     expect(() => createPlayerAttempt(twoMounts, [mount, second], [weldWire, ['player-1', 'challenge-0']])).toThrow(
       'custom-objective:connectionBudget',
     );
-    expect(() => decodePlayerAttempt({ ...attempt, wires: [] })).toThrow('Invalid or unsupported player attempt.');
+    expect(() => decodePlayerAttempt({ ...attempt, wires: [] })).toThrow('custom-error:file');
     expect(() => decodePlayerAttempt({ ...attempt, wires: [['player-0', 'challenge-1', 'weld']] })).toThrow(
       'custom-objective:connection',
     );

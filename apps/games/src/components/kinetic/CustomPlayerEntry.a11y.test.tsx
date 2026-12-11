@@ -35,7 +35,11 @@ describe('Player challenge entry', () => {
   it('reports a bad import and opens a valid challenge with accessible controls', async () => {
     render(<CustomPlayerEntry />, document.body);
     choose('{');
-    await vi.waitFor(() => expect(document.querySelector('output')?.textContent).toContain('Invalid player challenge'));
+    await vi.waitFor(() =>
+      expect(document.querySelector('output')?.textContent).toContain(
+        'This file is not a mission file Kinetic can open.',
+      ),
+    );
     await expect(document.body).toBeAccessible();
     choose(JSON.stringify(fixture));
     await vi.waitFor(() => expect(document.querySelector('h3')?.textContent).toBe('Delivery challenge'));

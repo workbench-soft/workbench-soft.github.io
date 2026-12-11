@@ -25,13 +25,13 @@ describe('Community moderation client', () => {
     request.mockResolvedValueOnce(Response.json({ listings: [item] }));
     expect(await api.list(profileId, signal)).toEqual([item]);
     request.mockResolvedValueOnce(Response.json({ listings: [{ ...item, ownerId: 'private' }] }));
-    await expect(api.list(profileId, signal)).rejects.toThrow('Invalid community review item.');
+    await expect(api.list(profileId, signal)).rejects.toThrow('custom-error:response');
     request.mockResolvedValueOnce(Response.json({ review: item, revision }));
     expect(await api.inspect(profileId, item, signal)).toEqual({ review: item, challenge });
     request.mockResolvedValueOnce(Response.json({ review: { ...item, reasons: ['other'] }, revision }));
-    await expect(api.inspect(profileId, item, signal)).rejects.toThrow('Review changed');
+    await expect(api.inspect(profileId, item, signal)).rejects.toThrow('custom-error:reviewChanged');
     request.mockResolvedValueOnce(Response.json({ review: item, revision: { ...revision, reference: [] } }));
-    await expect(api.inspect(profileId, item, signal)).rejects.toThrow('Invalid review snapshot');
+    await expect(api.inspect(profileId, item, signal)).rejects.toThrow('custom-error:response');
     request.mockResolvedValueOnce(Response.json({ decided: true }));
     await api.decide(profileId, item, 'approved', signal);
     expect(request.mock.calls.at(-1)?.[1]).toMatchObject({
@@ -46,6 +46,6 @@ describe('Community moderation client', () => {
       }),
     });
     request.mockResolvedValueOnce(new Response(null, { status: 409 }));
-    await expect(api.decide(profileId, item, 'rejected', signal)).rejects.toThrow('Review changed');
+    await expect(api.decide(profileId, item, 'rejected', signal)).rejects.toThrow('custom-error:reviewChanged');
   });
 });

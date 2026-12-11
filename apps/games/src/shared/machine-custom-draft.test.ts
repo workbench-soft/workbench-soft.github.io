@@ -32,19 +32,13 @@ describe('W12 private custom mission draft', () => {
   });
 
   it('rejects invalid or all-locked input before simulation', () => {
-    expect(() => createCustomDraft(design(), { ...options, x: NaN })).toThrow(
-      'Enter a destination within the workshop bounds.',
-    );
-    expect(() => createCustomDraft(design(), { ...options, targetId: 'platform' })).toThrow(
-      'Choose a loose payload as the delivery target.',
-    );
+    expect(() => createCustomDraft(design(), { ...options, x: NaN })).toThrow('custom-objective:destination');
+    expect(() => createCustomDraft(design(), { ...options, targetId: 'platform' })).toThrow('custom-error:payload');
     expect(() => createCustomDraft(design(), { ...options, lockedIds: ['missing'] })).toThrow(
-      'A starting part is missing from the captured workshop.',
+      'custom-objective:missing',
     );
-    expect(() => createCustomDraft(design(), { ...options, lockedIds: ['platform'] })).toThrow(
-      'Leave at least one part for the player to place.',
-    );
-    expect(() => createCustomDraft(design(), { ...options, title: '' })).toThrow('Enter valid mission text.');
+    expect(() => createCustomDraft(design(), { ...options, lockedIds: ['platform'] })).toThrow('custom-error:placeOne');
+    expect(() => createCustomDraft(design(), { ...options, title: '' })).toThrow('custom-error:text');
   });
 
   it('distinguishes trivial and unsolved puzzles, and supports cancellation', async () => {

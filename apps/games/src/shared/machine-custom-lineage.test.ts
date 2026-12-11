@@ -31,8 +31,6 @@ describe('Own revision lineage', () => {
       'custom-objective:lineage',
     );
     const challenge = playerChallengeFromDraft(createCustomDraft(design, options));
-    expect(() => decodePlayerChallenge({ ...challenge, previousRevisionId: 'v1' })).toThrow(
-      'Invalid or unsupported player challenge.',
-    );
+    expect(() => decodePlayerChallenge({ ...challenge, previousRevisionId: 'v1' })).toThrow('custom-error:file');
   });
 });

@@ -5,10 +5,11 @@ import { LIMIT, PARTS, type Kind } from './machine.ts';
 import type { PlayerChallenge } from './machine-custom-player.ts';
 import { isCustomTickLimit } from './machine-custom-time.ts';
 import { COMMUNITY_LIMIT } from './machine-community-rules.ts';
+import { customError } from './machine-custom-error.ts';
 
-// One message per decoded shape keeps the public catalogue errors uniform.
-function invalid(shape: 'summary' | 'catalog'): never {
-  throw Error(shape === 'summary' ? 'Invalid community mission summary.' : 'Invalid community catalog.');
+// Every malformed summary or catalogue fails with the same code.
+function invalid(): never {
+  throw customError('response');
 }
 
 export type CommunitySummary = {
@@ -24,10 +25,8 @@ export type CommunitySummary = {
 // A conservative structural filter, not an automatic content approval.
 export function communityText(value: string, limit: number) {
   const text = customMissionText(value, limit);
-  if (/[<>\u007f-\u009f\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff]/u.test(text))
-    throw Error('Public mission text must be plain text without hidden formatting.');
-  if (/(?:https?:\/\/|www\.|\S+@\S+\.\S+)/i.test(text))
-    throw Error('Remove links and contact addresses from public mission text.');
+  if (/[<>\u007f-\u009f\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff]/u.test(text)) throw customError('plainText');
+  if (/(?:https?:\/\/|www\.|\S+@\S+\.\S+)/i.test(text)) throw customError('links');
   return text;
 }
 
@@ -64,7 +63,7 @@ export function decodeCommunitySummary(value: unknown): CommunitySummary {
     value.kinds.length > Object.keys(PARTS).length ||
     !value.kinds.every((kind): kind is Kind => typeof kind === 'string' && Object.hasOwn(PARTS, kind))
   )
-    invalid('summary');
+    invalid();
   const result: CommunitySummary = {
     listingId: value.listingId,
     revisionId: value.revisionId,
@@ -74,19 +73,18 @@ export function decodeCommunitySummary(value: unknown): CommunitySummary {
     maxTicks: value.maxTicks,
     kinds: [...new Set(value.kinds)].toSorted(),
   };
-  if (!matchesMissionValue(value, result)) invalid('summary');
+  if (!matchesMissionValue(value, result)) invalid();
   return result;
 }
 
 // The public catalog holds only approved summaries: bounded, unique and with no extra fields.
 export function decodeCommunityCatalog(value: unknown): CommunitySummary[] {
-  if (!isMissionRecord(value) || !Array.isArray(value.listings) || value.listings.length > COMMUNITY_LIMIT)
-    invalid('catalog');
+  if (!isMissionRecord(value) || !Array.isArray(value.listings) || value.listings.length > COMMUNITY_LIMIT) invalid();
   const listings = value.listings.map(decodeCommunitySummary);
   if (
     new Set(listings.map((item) => item.listingId)).size !== listings.length ||
     !matchesMissionValue(value, { listings })
   )
-    invalid('catalog');
+    invalid();
   return listings;
 }

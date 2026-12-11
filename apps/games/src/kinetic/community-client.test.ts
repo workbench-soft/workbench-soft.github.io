@@ -20,14 +20,14 @@ describe('Community catalog client', () => {
     expect(await client.list(signal)).toEqual([summary]);
     expect(request.mock.calls[2][1]).toMatchObject({ credentials: 'omit', cache: 'no-store' });
     request.mockResolvedValueOnce(Response.json({ listings: [summary, summary] }));
-    await expect(client.list(signal)).rejects.toThrow('Invalid community catalog.');
+    await expect(client.list(signal)).rejects.toThrow('custom-error:response');
     const revision = { schemaVersion: 1, revisionId, challenge };
     request.mockResolvedValueOnce(Response.json({ revision }));
     expect(await client.read(summary, signal)).toEqual(challenge);
     request.mockResolvedValueOnce(Response.json({ revision, reference: [] }));
-    await expect(client.read(summary, signal)).rejects.toThrow('Community revision does not match');
+    await expect(client.read(summary, signal)).rejects.toThrow('custom-error:response');
     request.mockResolvedValueOnce(new Response(null, { status: 404 }));
-    await expect(client.read(summary, signal)).rejects.toThrow('no longer available');
+    await expect(client.read(summary, signal)).rejects.toThrow('custom-error:missionGone');
   });
 
   it('reports only with the expected authenticated profile and a bounded reason', async () => {
@@ -42,6 +42,6 @@ describe('Community catalog client', () => {
       body: JSON.stringify({ expectedProfileId: profileId, listingId, reason: 'unsafe-text' }),
     });
     request.mockResolvedValueOnce(Response.json({ result: 'recorded', reporter: 'secret' }));
-    await expect(client.report(profileId, listingId, 'other', signal)).rejects.toThrow('Invalid community report');
+    await expect(client.report(profileId, listingId, 'other', signal)).rejects.toThrow('custom-error:response');
   });
 });

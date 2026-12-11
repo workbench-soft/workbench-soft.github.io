@@ -9,13 +9,14 @@ import { decodePlayerChallenge } from './machine-custom-player-import.ts';
 import type { PlayerChallenge } from './machine-custom-player.ts';
 import type { ReferenceWire } from './machine-puzzle-builder.ts';
 import { customLinks, levelConnections } from './machine-custom-connections.ts';
+import { customError } from './machine-custom-error.ts';
 
 // Starting parts are never accepted from a player. Only a bounded set of
 // additional parts and connections within the per-kind budgets is supplied.
 export function playerDesign(challenge: PlayerChallenge, placed: readonly Part[], wires: unknown = []): Blueprint {
-  if (placed.length > challenge.level.budget) throw Error('The part budget is exhausted.');
+  if (placed.length > challenge.level.budget) throw customError('budgetSpent');
   const design = { parts: [...challenge.level.parts, ...placed], links: [] };
-  if (!isBlueprint(design)) throw Error('Invalid or duplicate player part.');
+  if (!isBlueprint(design)) throw customError('part');
   requireCustomBuildPositions(challenge.buildArea, placed);
   const used = new Map<Kind, number>();
   for (const part of placed) {
@@ -24,10 +25,9 @@ export function playerDesign(challenge: PlayerChallenge, placed: readonly Part[]
       hasMechanicalSettings(part) ||
       !matchesMissionValue(part, copyPart(part))
     )
-      throw Error('Invalid player part or locked part edit.');
+      throw customError('part');
     const count = (used.get(part.kind) ?? 0) + 1;
-    if (count > (challenge.level.inventory[part.kind] ?? 0))
-      throw Error('That part is not available in the inventory.');
+    if (count > (challenge.level.inventory[part.kind] ?? 0)) throw customError('partStock');
     used.set(part.kind, count);
   }
   const parts = design.parts.map(copyPart);

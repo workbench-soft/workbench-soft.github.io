@@ -46,15 +46,15 @@ describe('Independent custom mission stock and part budget', () => {
     expect(await runPlayerAttempt(challenge, placed)).toMatchObject({ kind: 'solved' });
     const ramp = part('player-1', 'ramp', 600, 300);
     expect(playerDesign(challenge, [ramp]).parts).toHaveLength(2);
-    expect(() => playerDesign(challenge, [...placed, ramp])).toThrow('part budget is exhausted');
+    expect(() => playerDesign(challenge, [...placed, ramp])).toThrow('custom-error:budgetSpent');
     const flexible = playerChallengeFromDraft(
       createCustomDraft(design, { ...options, stock: { budget: 2, inventory: { beam: 1, ramp: 2 } } }),
     );
     expect(playerDesign(flexible, [...placed, ramp]).parts).toHaveLength(3);
     const extraBeam = part('player-1', 'beam', 600, 300);
-    expect(() => createPlayerAttempt(flexible, [...placed, extraBeam])).toThrow('not available in the inventory');
+    expect(() => createPlayerAttempt(flexible, [...placed, extraBeam])).toThrow('custom-error:partStock');
     const attempt = createPlayerAttempt(flexible, placed);
-    expect(() => decodePlayerAttempt({ ...attempt, placed: [...placed, extraBeam] })).toThrow('not available');
+    expect(() => decodePlayerAttempt({ ...attempt, placed: [...placed, extraBeam] })).toThrow('custom-error:partStock');
   });
 
   it('rejects invalid counts, excessive stock, capacity overflow and reference exclusions', () => {
@@ -69,10 +69,10 @@ describe('Independent custom mission stock and part budget', () => {
       { budget: 240, inventory: { beam: 240 } },
     ]) {
       const level = { ...legacy.level, ...invalidStock };
-      expect(() => reopenPrivateMission({ ...legacy, level })).toThrow('Invalid or unsupported private');
+      expect(() => reopenPrivateMission({ ...legacy, level })).toThrow('custom-error:file');
     }
     expect(() => createCustomDraft(design, { ...options, stock: { budget: 1, inventory: { ramp: 1 } } })).toThrow(
-      'reference exceeds the available part stock',
+      'custom-error:referenceStock',
     );
   });
 });

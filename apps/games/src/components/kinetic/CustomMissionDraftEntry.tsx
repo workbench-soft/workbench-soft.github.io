@@ -4,6 +4,7 @@ import type { CustomDraftOptions } from '../../shared/machine-custom-draft.ts';
 import { readPrivateMission } from '../../kinetic/custom-mission-draft-file.ts';
 import { CustomMissionDraftPanel } from './CustomMissionDraftPanel.tsx';
 import { customAuthoringCopy } from '../../kinetic/custom-authoring-copy.ts';
+import { customErrorText } from '../../kinetic/custom-error-copy.ts';
 
 type Editor = { design: Blueprint; options?: CustomDraftOptions };
 
@@ -53,8 +54,7 @@ export function CustomMissionDraftEntry({ snapshot }: { snapshot?: () => Bluepri
       setMessage('');
       setEditor(next);
     } catch (error) {
-      if (pending.current === request)
-        setMessage(error instanceof Error ? error.message : 'Unable to reopen private mission.');
+      if (pending.current === request) setMessage(customErrorText(error));
     } finally {
       if (pending.current === request) {
         pending.current = undefined;

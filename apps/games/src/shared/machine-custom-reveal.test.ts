@@ -49,7 +49,6 @@ describe('Author-shared hint and solution', () => {
       { ...shared, solution: [] },
       { ...shared, hint: '' },
     ];
-    for (const value of forged)
-      expect(() => decodePlayerChallenge(value)).toThrow('Invalid or unsupported player challenge.');
+    for (const value of forged) expect(() => decodePlayerChallenge(value)).toThrow('custom-error:file');
   });
 });

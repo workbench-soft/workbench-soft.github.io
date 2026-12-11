@@ -2,6 +2,7 @@ import { decodePlayerAttempt } from '../shared/machine-custom-attempt-record.ts'
 import { isMissionRecord, matchesMissionValue } from '../shared/machine-custom-canonical.ts';
 import type { PlayerChallenge } from '../shared/machine-custom-player.ts';
 import type { Part } from '../shared/machine.ts';
+import { customError } from '../shared/machine-custom-error.ts';
 
 export type SavedCustomAttempt = {
   schemaVersion: 1;
@@ -22,7 +23,7 @@ export function decodeCustomAttempt(value: unknown): SavedCustomAttempt {
     value.savedAt < 0 ||
     value.savedAt > 8640000000000000
   )
-    throw Error('Invalid saved custom attempt.');
+    throw customError('savedAttempt');
   const { challenge, placed } = decodePlayerAttempt({
     schemaVersion: 1,
     kind: 'kinetic-player-attempt',
@@ -30,7 +31,7 @@ export function decodeCustomAttempt(value: unknown): SavedCustomAttempt {
     placed: value.placed,
   });
   const attempt: SavedCustomAttempt = { schemaVersion: 1, id: value.id, savedAt: value.savedAt, challenge, placed };
-  if (!matchesMissionValue(value, attempt)) throw Error('Invalid saved custom attempt fields.');
+  if (!matchesMissionValue(value, attempt)) throw customError('savedAttempt');
   return attempt;
 }
 

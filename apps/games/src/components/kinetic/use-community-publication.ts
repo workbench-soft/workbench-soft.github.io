@@ -7,6 +7,7 @@ import {
 import { communityText } from '../../shared/machine-community-summary.ts';
 import type { CustomRevisionSummary } from '../../shared/machine-custom-revision-summary.ts';
 import { communityPublicationCopy } from '../../kinetic/community-publication-copy.ts';
+import { customErrorText } from '../../kinetic/custom-error-copy.ts';
 
 export function useCommunityPublication(
   profileId: string,
@@ -39,7 +40,7 @@ export function useCommunityPublication(
       if (!controller.signal.aborted) {
         // A write might have succeeded before a transport failure. Require a fresh status check.
         setStatus('unknown');
-        setMessage(error instanceof Error ? error.message : 'Community request failed.');
+        setMessage(customErrorText(error));
       }
     } finally {
       if (pending.current === controller) {

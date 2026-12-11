@@ -3,9 +3,10 @@ import { PRIVATE_MISSION_BYTES } from '../shared/machine-custom-draft-import.ts'
 import type { PlayerChallenge } from '../shared/machine-custom-player.ts';
 import type { Part } from '../shared/machine.ts';
 import { downloadMissionJson } from './custom-mission-download.ts';
+import { customError } from '../shared/machine-custom-error.ts';
 
 export async function readPlayerSession(file: File) {
-  if (file.size > PRIVATE_MISSION_BYTES) throw Error('Player challenge file is too large.');
+  if (file.size > PRIVATE_MISSION_BYTES) throw customError('tooLarge');
   return parsePlayerSession(await file.text());
 }
 
