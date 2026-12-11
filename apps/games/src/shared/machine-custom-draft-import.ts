@@ -75,6 +75,7 @@ export function reopenPrivateMission(value: unknown): PrivateMissionEditor {
     ...(buildArea ? { buildArea } : {}),
     ...(maxTicks !== undefined ? { maxTicks } : {}),
     ...(sourceRevisionId ? { sourceRevisionId } : {}),
+    ...(value.reveal === undefined ? {} : { reveal: value.reveal as CustomDraftOptions['reveal'] }),
     title: level.title,
     description: level.description,
     hint: level.hint,

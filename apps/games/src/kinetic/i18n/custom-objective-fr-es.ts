@@ -26,6 +26,9 @@ export const objectiveFrEs: Record<'fr' | 'es', ObjectiveLangText> = {
       limit: 'Choisis au plus trois objectifs supplémentaires.',
       missing: 'Une pièce de départ manque dans l’atelier capturé.',
       invalid: 'Les objectifs de la mission ne sont pas valides.',
+      reveal: 'Choisis ce que les joueurs peuvent révéler.',
+      hint: 'Écris un indice avant de le partager.',
+      solution: 'La solution partagée ne réussit pas la mission.',
     },
   },
   es: {
@@ -52,6 +55,9 @@ export const objectiveFrEs: Record<'fr' | 'es', ObjectiveLangText> = {
       limit: 'Elige como máximo tres objetivos adicionales.',
       missing: 'Falta una pieza inicial en el taller capturado.',
       invalid: 'Los objetivos de la misión no son válidos.',
+      reveal: 'Elige qué pueden revelar los jugadores.',
+      hint: 'Escribe una pista antes de compartirla.',
+      solution: 'La solución compartida no completa la misión.',
     },
   },
 };

@@ -500,6 +500,18 @@ Drafts without extra objectives keep their original canonical shape and
 revision IDs. Forged player files with reordered, moved, duplicated or
 unsupported objectives are rejected. Labels ship in all nine app languages.
 
+### Author-shared hint and solution (P04/C04)
+
+**Player help** in the draft sets what players may reveal: nothing (default),
+the hint, or the hint and the full reference solution. The choice is part of
+the private draft and of the immutable revision, so drafts without it keep
+their revision IDs. Players see **Show the author’s hint** and **Load the
+author’s solution** only when shared, and open them when they choose. The
+shared solution carries player part IDs and loads like a construction. Server
+publication replays a shared solution and rejects the revision when it fails
+the mission. Decoding rejects forged help: empty hints, foreign part IDs or
+more parts than the budget.
+
 ### Workshop profile erasure boundary (internal)
 
 An internal room-only POST can remove every pending or already delivered
