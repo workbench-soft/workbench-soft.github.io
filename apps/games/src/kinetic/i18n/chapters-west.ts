@@ -15,6 +15,7 @@ export const westChapterCopy = {
     ['Master Inventor', 'Build and debug complete causal chains.'],
     ['Tunnels & Niches', 'Route the ball through pipes, slots and gates.'],
     ['Into the Depth', 'Turn and tilt ramps to roll the ball through space.'],
+    ['Workshop Classics', 'Build long chains of fire, light, steam and toys.'],
   ],
   ru: [
     ['Школа гравитации', 'Направляйте падающие предметы при ограниченных деталях.'],
@@ -29,6 +30,7 @@ export const westChapterCopy = {
     ['Мастер-изобретатель', 'Стройте и отлаживайте полные причинные цепочки.'],
     ['Туннели и ниши', 'Проведите шар через трубы, прорези и ворота.'],
     ['В глубину', 'Поворачивайте и наклоняйте рампы, чтобы прокатить шар в пространстве.'],
+    ['Классика мастерской', 'Стройте длинные цепи из огня, света, пара и игрушек.'],
   ],
   de: [
     ['Schwerkraftschule', 'Lenke fallende Objekte mit wenigen Teilen.'],
@@ -43,6 +45,7 @@ export const westChapterCopy = {
     ['Meistererfinder', 'Baue und prüfe vollständige Ursache-Wirkungs-Ketten.'],
     ['Tunnel & Nischen', 'Führe die Kugel durch Rohre, Schlitze und Tore.'],
     ['In die Tiefe', 'Dreh und neige Rampen, um die Kugel durch den Raum zu rollen.'],
+    ['Werkstatt-Klassiker', 'Baue lange Ketten aus Feuer, Licht, Dampf und Spielzeug.'],
   ],
   fr: [
     ['École de la gravité', 'Guide des objets qui tombent avec peu de pièces.'],
@@ -57,6 +60,7 @@ export const westChapterCopy = {
     ['Maître inventeur', 'Construis et débogue des chaînes de causes complètes.'],
     ['Tunnels et niches', 'Guide la bille à travers tuyaux, fentes et portes.'],
     ['Dans la profondeur', 'Tourne et incline les rampes pour faire rouler la bille dans l’espace.'],
+    ['Classiques de l’atelier', 'Construis de longues chaînes de feu, de lumière, de vapeur et de jouets.'],
   ],
   es: [
     ['Escuela de gravedad', 'Guía objetos que caen con piezas limitadas.'],
@@ -71,6 +75,7 @@ export const westChapterCopy = {
     ['Maestro inventor', 'Construye y depura cadenas causales completas.'],
     ['Túneles y nichos', 'Lleva la bola por tubos, ranuras y puertas.'],
     ['Hacia el fondo', 'Gira e inclina rampas para hacer rodar la bola por el espacio.'],
+    ['Clásicos del taller', 'Construye cadenas largas de fuego, luz, vapor y juguetes.'],
   ],
   nb: [
     ['Tyngdekraftskolen', 'Styr fallende ting med få deler.'],
@@ -85,5 +90,6 @@ export const westChapterCopy = {
     ['Mesteroppfinner', 'Bygg og feilsøk hele årsakskjeder.'],
     ['Tunneler og nisjer', 'Før kula gjennom rør, spor og porter.'],
     ['Inn i dybden', 'Drei og vipp ramper for å rulle kula gjennom rommet.'],
+    ['Verkstedklassikere', 'Bygg lange kjeder av ild, lys, damp og leker.'],
   ],
 } satisfies Record<string, ChapterLines>;

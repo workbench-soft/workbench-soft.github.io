@@ -19120,5 +19120,1002 @@
     "transmissions": 1,
     "wires": 0,
     "ropes": 1
+  },
+  {
+    "title": "Kettle salute",
+    "description": "A candle burns on the left and a domino stands far to the right. Make the flame fire a cannon across the room.",
+    "hint": "A kettle over a flame starts to whistle, and its whistle is a signal you can wire to a device.",
+    "difficulty": "Foundation",
+    "parts": [
+      {
+        "id": "challenge-floor-0",
+        "kind": "longBeam",
+        "x": 300,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-1",
+        "kind": "longBeam",
+        "x": 530,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-2",
+        "kind": "longBeam",
+        "x": 760,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-candle",
+        "kind": "candle",
+        "x": 200,
+        "y": 391,
+        "a": 0
+      },
+      {
+        "id": "challenge-domino",
+        "kind": "domino",
+        "x": 700,
+        "y": 379,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-domino",
+        "kind": "topple",
+        "x": 700,
+        "y": 379
+      }
+    ],
+    "budget": 2,
+    "inventory": {
+      "kettle": 1,
+      "cannon": 1
+    },
+    "terrainVersion": 1,
+    "wires": 1
+  },
+  {
+    "title": "Weight and punch",
+    "description": "A steel weight is about to fall. Turn its landing into a punch that knocks the domino down.",
+    "hint": "A pressure plate sends a signal while something heavy rests on it.",
+    "difficulty": "Foundation",
+    "parts": [
+      {
+        "id": "challenge-floor-0",
+        "kind": "longBeam",
+        "x": 300,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-1",
+        "kind": "longBeam",
+        "x": 530,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-weight",
+        "kind": "steel",
+        "x": 150,
+        "y": 100,
+        "a": 0
+      },
+      {
+        "id": "challenge-domino",
+        "kind": "domino",
+        "x": 420,
+        "y": 379,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-domino",
+        "kind": "topple",
+        "x": 420,
+        "y": 379
+      }
+    ],
+    "budget": 2,
+    "inventory": {
+      "pressureSwitch": 1,
+      "springGlove": 1
+    },
+    "terrainVersion": 1,
+    "wires": 1
+  },
+  {
+    "title": "Wheel and the balloon",
+    "description": "A balloon presses against the ceiling and a running wheel turns beside it. Pop the balloon.",
+    "hint": "A belt carries the wheel’s turning to a fan, and moving air pushes a balloon along.",
+    "difficulty": "Apprentice",
+    "parts": [
+      {
+        "id": "challenge-wheel",
+        "kind": "runnerWheel",
+        "x": 240,
+        "y": 300,
+        "a": 0
+      },
+      {
+        "id": "challenge-ceiling",
+        "kind": "longBeam",
+        "x": 560,
+        "y": 250,
+        "a": 0
+      },
+      {
+        "id": "challenge-balloon",
+        "kind": "balloon",
+        "x": 520,
+        "y": 290,
+        "a": 0
+      },
+      {
+        "id": "challenge-stop",
+        "kind": "wall",
+        "x": 720,
+        "y": 300,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-balloon",
+        "kind": "pop",
+        "x": 680,
+        "y": 290
+      }
+    ],
+    "budget": 2,
+    "inventory": {
+      "beltFan": 1,
+      "needle": 1
+    },
+    "terrainVersion": 1,
+    "transmissions": 1
+  },
+  {
+    "title": "Supper by wire",
+    "description": "A hungry cat waits by a closed can, and a weight is about to fall. Get the cat to its supper.",
+    "hint": "A can opener works only while it gets a signal, and the cat walks only to an open can.",
+    "difficulty": "Apprentice",
+    "parts": [
+      {
+        "id": "challenge-floor-0",
+        "kind": "longBeam",
+        "x": 115,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-1",
+        "kind": "longBeam",
+        "x": 345,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-2",
+        "kind": "longBeam",
+        "x": 575,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-weight",
+        "kind": "steel",
+        "x": 640,
+        "y": 100,
+        "a": 0
+      },
+      {
+        "id": "challenge-cat",
+        "kind": "cat",
+        "x": 150,
+        "y": 394,
+        "a": 0
+      },
+      {
+        "id": "challenge-can",
+        "kind": "foodCan",
+        "x": 520,
+        "y": 398,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-cat",
+        "kind": "reach",
+        "x": 474,
+        "y": 394
+      }
+    ],
+    "budget": 2,
+    "inventory": {
+      "pressureSwitch": 1,
+      "canOpener": 1
+    },
+    "terrainVersion": 1,
+    "wires": 1
+  },
+  {
+    "title": "Torch and blast",
+    "description": "A steel ball waits behind a brick panel, and a weight is about to fall at the far left. Free the ball.",
+    "hint": "A light sensor sends a signal while light reaches it, and a flashlight switches on when pressed.",
+    "difficulty": "Apprentice",
+    "parts": [
+      {
+        "id": "challenge-weight",
+        "kind": "steel",
+        "x": 60,
+        "y": 100,
+        "a": 0
+      },
+      {
+        "id": "challenge-eye",
+        "kind": "lightSensor",
+        "x": 180,
+        "y": 375,
+        "a": 0
+      },
+      {
+        "id": "challenge-slope",
+        "kind": "longBeam",
+        "x": 330,
+        "y": 405,
+        "a": 0.12
+      },
+      {
+        "id": "challenge-ball",
+        "kind": "steel",
+        "x": 427,
+        "y": 390,
+        "a": 0
+      },
+      {
+        "id": "challenge-wall",
+        "kind": "brickPanel",
+        "x": 456,
+        "y": 351,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-0",
+        "kind": "longBeam",
+        "x": 560,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-1",
+        "kind": "longBeam",
+        "x": 790,
+        "y": 420,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "deliver",
+        "x": 640,
+        "y": 394,
+        "via": "dynamite"
+      }
+    ],
+    "budget": 2,
+    "inventory": {
+      "flashlight": 1,
+      "dynamite": 1
+    },
+    "terrainVersion": 1,
+    "wires": 1
+  },
+  {
+    "title": "Fuse to the plate",
+    "description": "A candle lights a fuse to a charge behind a plank wall. The freed ball has to bring down the far domino.",
+    "hint": "A rolling ball fires a plate only if it stays on it.",
+    "difficulty": "Engineer",
+    "parts": [
+      {
+        "id": "challenge-floor-0",
+        "kind": "longBeam",
+        "x": 420,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-1",
+        "kind": "longBeam",
+        "x": 650,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-2",
+        "kind": "longBeam",
+        "x": 880,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-candle",
+        "kind": "candle",
+        "x": 205,
+        "y": 398,
+        "a": 0
+      },
+      {
+        "id": "challenge-fuse",
+        "kind": "fuse",
+        "x": 283,
+        "y": 408,
+        "a": 0
+      },
+      {
+        "id": "challenge-dynamite",
+        "kind": "dynamite",
+        "x": 378,
+        "y": 402,
+        "a": 0
+      },
+      {
+        "id": "challenge-ball",
+        "kind": "steel",
+        "x": 423,
+        "y": 389,
+        "a": 0
+      },
+      {
+        "id": "challenge-wall",
+        "kind": "plankWall",
+        "x": 454,
+        "y": 351,
+        "a": 0
+      },
+      {
+        "id": "challenge-plate",
+        "kind": "pressureSwitch",
+        "x": 700,
+        "y": 402,
+        "a": 0
+      },
+      {
+        "id": "challenge-domino",
+        "kind": "domino",
+        "x": 915,
+        "y": 379,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-domino",
+        "kind": "topple",
+        "x": 915,
+        "y": 379
+      }
+    ],
+    "budget": 2,
+    "inventory": {
+      "wall": 1,
+      "springGlove": 1
+    },
+    "terrainVersion": 1,
+    "wires": 1
+  },
+  {
+    "title": "Steam express",
+    "description": "A candle, a motor and a cork on a shelf. Blow the cork into the corner, with steam as the only power.",
+    "hint": "The kettle signal can start a motor, and a belt brings the motor’s turning to a fan.",
+    "difficulty": "Engineer",
+    "parts": [
+      {
+        "id": "challenge-candle",
+        "kind": "candle",
+        "x": 120,
+        "y": 391,
+        "a": 0
+      },
+      {
+        "id": "challenge-motor",
+        "kind": "electricMotor",
+        "x": 340,
+        "y": 200,
+        "a": 0
+      },
+      {
+        "id": "challenge-shelf",
+        "kind": "shortBeam",
+        "x": 520,
+        "y": 330,
+        "a": 0
+      },
+      {
+        "id": "challenge-cargo",
+        "kind": "cork",
+        "x": 520,
+        "y": 303,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor",
+        "kind": "longBeam",
+        "x": 640,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-wall",
+        "kind": "wall",
+        "x": 760,
+        "y": 380,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-cargo",
+        "kind": "deliver",
+        "x": 725,
+        "y": 393
+      }
+    ],
+    "budget": 2,
+    "inventory": {
+      "kettle": 1,
+      "beltFan": 1
+    },
+    "terrainVersion": 1,
+    "wires": 1,
+    "transmissions": 1
+  },
+  {
+    "title": "Laser tripwire",
+    "description": "A light sensor hangs high above the floor and a domino stands far away. Light the sensor to fire a cannon.",
+    "hint": "A laser beam runs straight, and a mirror at 45 degrees turns it a quarter turn.",
+    "difficulty": "Engineer",
+    "parts": [
+      {
+        "id": "challenge-socket",
+        "kind": "wallSocket",
+        "x": 60,
+        "y": 380,
+        "a": 0,
+        "switchOn": true
+      },
+      {
+        "id": "challenge-eye",
+        "kind": "lightSensor",
+        "x": 560,
+        "y": 220,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-0",
+        "kind": "longBeam",
+        "x": 880,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-domino",
+        "kind": "domino",
+        "x": 900,
+        "y": 379,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-domino",
+        "kind": "topple",
+        "x": 900,
+        "y": 379
+      }
+    ],
+    "budget": 3,
+    "inventory": {
+      "laser": 1,
+      "mirror": 1,
+      "cannon": 1
+    },
+    "terrainVersion": 1,
+    "wires": 2
+  },
+  {
+    "title": "Pedal power",
+    "description": "A monkey sits on a bike next to an empty shelf. Turn its pedalling into a shot that brings the far domino down.",
+    "hint": "The monkey pedals while it sees a banana, and a generator on the belt turns that work into power.",
+    "difficulty": "Engineer",
+    "parts": [
+      {
+        "id": "challenge-bike",
+        "kind": "monkeyBike",
+        "x": 240,
+        "y": 300,
+        "a": 0
+      },
+      {
+        "id": "challenge-banana-shelf",
+        "kind": "shortBeam",
+        "x": 120,
+        "y": 365,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-0",
+        "kind": "longBeam",
+        "x": 600,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-1",
+        "kind": "longBeam",
+        "x": 830,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-domino",
+        "kind": "domino",
+        "x": 820,
+        "y": 379,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-domino",
+        "kind": "topple",
+        "x": 820,
+        "y": 379
+      }
+    ],
+    "budget": 3,
+    "inventory": {
+      "banana": 1,
+      "beltGenerator": 1,
+      "cannon": 1
+    },
+    "terrainVersion": 1,
+    "wires": 1,
+    "transmissions": 1
+  },
+  {
+    "title": "Sunlit fuse",
+    "description": "Sunlight falls from a window onto a fuse, and a plank wall holds a steel ball. Free the ball with the sun alone.",
+    "hint": "A magnifier gathers sunlight into one hot spot that can light a fuse.",
+    "difficulty": "Inventor",
+    "parts": [
+      {
+        "id": "challenge-sun",
+        "kind": "sunWindow",
+        "x": 400,
+        "y": 40,
+        "a": 0
+      },
+      {
+        "id": "challenge-fuse",
+        "kind": "fuse",
+        "x": 400,
+        "y": 408,
+        "a": 0
+      },
+      {
+        "id": "challenge-ball",
+        "kind": "steel",
+        "x": 548,
+        "y": 389,
+        "a": 0
+      },
+      {
+        "id": "challenge-wall",
+        "kind": "plankWall",
+        "x": 579,
+        "y": 351,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-0",
+        "kind": "longBeam",
+        "x": 545,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-1",
+        "kind": "longBeam",
+        "x": 775,
+        "y": 420,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "deliver",
+        "x": 765,
+        "y": 389,
+        "via": "dynamite"
+      }
+    ],
+    "budget": 2,
+    "inventory": {
+      "magnifier": 1,
+      "dynamite": 1
+    },
+    "terrainVersion": 1
+  },
+  {
+    "title": "Rocket mail",
+    "description": "A weight, a flint, a powder keg and a rocket are ready. The balloon drifts away before the rocket arrives. Pop it.",
+    "hint": "A balloon rises until something stops it, and a burning rocket pops what it touches.",
+    "difficulty": "Inventor",
+    "parts": [
+      {
+        "id": "challenge-floor-0",
+        "kind": "longBeam",
+        "x": 190,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-1",
+        "kind": "longBeam",
+        "x": 420,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-2",
+        "kind": "longBeam",
+        "x": 650,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-weight",
+        "kind": "steel",
+        "x": 330,
+        "y": 100,
+        "a": 0
+      },
+      {
+        "id": "challenge-flint",
+        "kind": "flint",
+        "x": 330,
+        "y": 400,
+        "a": 0
+      },
+      {
+        "id": "challenge-match",
+        "kind": "match",
+        "x": 280,
+        "y": 407,
+        "a": 0
+      },
+      {
+        "id": "challenge-nitro",
+        "kind": "nitro",
+        "x": 230,
+        "y": 394,
+        "a": 0
+      },
+      {
+        "id": "challenge-rocket",
+        "kind": "rocket",
+        "x": 600,
+        "y": 382,
+        "a": 0
+      },
+      {
+        "id": "challenge-keg",
+        "kind": "powderKeg",
+        "x": 390,
+        "y": 385,
+        "a": 0
+      },
+      {
+        "id": "challenge-balloon",
+        "kind": "balloon",
+        "x": 850,
+        "y": 180,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-balloon",
+        "kind": "pop",
+        "x": 850,
+        "y": 180
+      }
+    ],
+    "budget": 1,
+    "inventory": {
+      "longBeam": 1
+    },
+    "terrainVersion": 1
+  },
+  {
+    "title": "Clockwork plate",
+    "description": "A steel ball rests on a shelf above a pressure plate, and a domino stands far to the right. Knock the domino down.",
+    "hint": "A wind-up toy drives forward by itself and pushes whatever is in front of it.",
+    "difficulty": "Inventor",
+    "parts": [
+      {
+        "id": "challenge-shelf",
+        "kind": "longBeam",
+        "x": 400,
+        "y": 300,
+        "a": 0
+      },
+      {
+        "id": "challenge-ball",
+        "kind": "steel",
+        "x": 470,
+        "y": 272,
+        "a": 0
+      },
+      {
+        "id": "challenge-plate",
+        "kind": "pressureSwitch",
+        "x": 580,
+        "y": 452,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor",
+        "kind": "longBeam",
+        "x": 560,
+        "y": 470,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-0",
+        "kind": "longBeam",
+        "x": 830,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-domino",
+        "kind": "domino",
+        "x": 860,
+        "y": 379,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-domino",
+        "kind": "topple",
+        "x": 860,
+        "y": 379
+      }
+    ],
+    "budget": 2,
+    "inventory": {
+      "windupToy": 1,
+      "springGlove": 1
+    },
+    "terrainVersion": 1,
+    "wires": 1
+  },
+  {
+    "title": "Steam and the vase",
+    "description": "A candle, a pulley motor, a ball and a vase. Break the vase without any part of yours touching it.",
+    "hint": "A jack-in-the-box opens after enough belt turns and throws whatever stands in front of it.",
+    "difficulty": "Master",
+    "parts": [
+      {
+        "id": "challenge-candle",
+        "kind": "candle",
+        "x": 250,
+        "y": 430,
+        "a": 0
+      },
+      {
+        "id": "challenge-motor",
+        "kind": "switchedPulley",
+        "x": 380,
+        "y": 300,
+        "a": 0
+      },
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 560,
+        "y": 438,
+        "a": 0
+      },
+      {
+        "id": "challenge-vase",
+        "kind": "vase",
+        "x": 700,
+        "y": 434,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor",
+        "kind": "longBeam",
+        "x": 420,
+        "y": 470,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-2",
+        "kind": "longBeam",
+        "x": 650,
+        "y": 470,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-vase",
+        "kind": "break",
+        "x": 700,
+        "y": 434
+      }
+    ],
+    "budget": 2,
+    "inventory": {
+      "kettle": 1,
+      "jackBox": 1
+    },
+    "terrainVersion": 1,
+    "wires": 1,
+    "transmissions": 1
+  },
+  {
+    "title": "Grand workshop",
+    "description": "A candle on the left, two dominoes and a floor sensor between them. Bring down the far domino with two machines in a row.",
+    "hint": "A falling domino can press a sensor, and one signal starts the next machine.",
+    "difficulty": "Master",
+    "parts": [
+      {
+        "id": "challenge-floor-0",
+        "kind": "longBeam",
+        "x": 115,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-1",
+        "kind": "longBeam",
+        "x": 345,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-2",
+        "kind": "longBeam",
+        "x": 575,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-3",
+        "kind": "longBeam",
+        "x": 805,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-candle",
+        "kind": "candle",
+        "x": 100,
+        "y": 391,
+        "a": 0
+      },
+      {
+        "id": "challenge-first",
+        "kind": "domino",
+        "x": 560,
+        "y": 379,
+        "a": 0
+      },
+      {
+        "id": "challenge-eye",
+        "kind": "sensor",
+        "x": 630,
+        "y": 402,
+        "a": 0
+      },
+      {
+        "id": "challenge-domino",
+        "kind": "domino",
+        "x": 820,
+        "y": 379,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-domino",
+        "kind": "topple",
+        "x": 820,
+        "y": 379
+      }
+    ],
+    "budget": 3,
+    "inventory": {
+      "kettle": 1,
+      "cannon": 1,
+      "springGlove": 1
+    },
+    "terrainVersion": 1,
+    "wires": 2
+  },
+  {
+    "title": "Whistle and pop",
+    "description": "Only a candle, a motor and a balloon under the ceiling. Build the rest of the machine and pop the balloon.",
+    "hint": "Heat becomes a signal, the signal turns a motor, the motor makes wind, and the wind moves the balloon.",
+    "difficulty": "Master",
+    "parts": [
+      {
+        "id": "challenge-candle",
+        "kind": "candle",
+        "x": 120,
+        "y": 391,
+        "a": 0
+      },
+      {
+        "id": "challenge-motor",
+        "kind": "electricMotor",
+        "x": 340,
+        "y": 200,
+        "a": 0
+      },
+      {
+        "id": "challenge-ceiling",
+        "kind": "longBeam",
+        "x": 560,
+        "y": 250,
+        "a": 0
+      },
+      {
+        "id": "challenge-balloon",
+        "kind": "balloon",
+        "x": 520,
+        "y": 290,
+        "a": 0
+      },
+      {
+        "id": "challenge-stop",
+        "kind": "wall",
+        "x": 720,
+        "y": 300,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-balloon",
+        "kind": "pop",
+        "x": 680,
+        "y": 290
+      }
+    ],
+    "budget": 3,
+    "inventory": {
+      "kettle": 1,
+      "beltFan": 1,
+      "needle": 1
+    },
+    "terrainVersion": 1,
+    "wires": 1,
+    "transmissions": 1
   }
 ]

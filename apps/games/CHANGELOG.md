@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Kinetic adds chapter 13, Workshop Classics: 15 missions with long chains of fire, light, steam, animals and toys (W18). Each mission has a reference build, three hints and texts in 9 languages.
 - Kinetic adds scissors, a needle, a jack-in-the-box, a delay box, a wind-up toy and a kettle (W18 G11). Scissors cut ropes, balloons pop on needles, shots, flames and spinning gears, and a kettle on a flame sends a signal. Six missions teach them.
 - Kinetic stops repainting the hidden workbench while a replay is open, so presence updates from other people no longer wake the page during a paused replay.
 
