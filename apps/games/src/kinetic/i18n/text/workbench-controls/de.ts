@@ -11,7 +11,7 @@ export default {
   saving: 'SPEICHERT…',
   reset: 'Simulation zurücksetzen',
   stepTitle: 'Genau einen festen Physikschritt weiter',
-  stepAria: 'Simulation um eine Sechzigstelsekunde weiter',
+  stepAria: 'Schritt: Simulation um eine Sechzigstelsekunde weiter',
   step: 'Schritt',
   pause: 'Simulation pausieren',
   shortcuts: 'Tastenkürzel für die Fläche',

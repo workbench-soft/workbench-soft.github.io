@@ -11,7 +11,7 @@ export default {
   saving: '저장 중…',
   reset: '시뮬레이션 초기화',
   stepTitle: '고정 물리 단계를 정확히 하나 진행',
-  stepAria: '시뮬레이션을 60분의 1초 진행',
+  stepAria: '단계: 시뮬레이션을 60분의 1초 진행',
   step: '단계',
   pause: '시뮬레이션 일시 정지',
   shortcuts: '캔버스 키보드 단축키',
