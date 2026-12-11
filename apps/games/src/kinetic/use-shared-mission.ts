@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { customShareCode } from './custom-share-address.ts';
 import { customShareClient, type CustomShareClient } from './custom-share-client.ts';
+import { customErrorText } from './custom-error-copy.ts';
 
 export function useSharedMission(client?: CustomShareClient) {
   const api = useRef(client ?? customShareClient()).current;
@@ -47,8 +48,7 @@ export function useSharedMission(client?: CustomShareClient) {
       setSession(result);
       setMessage('');
     } catch (error) {
-      if (!controller.signal.aborted)
-        setMessage(error instanceof Error ? error.message : 'Unable to open shared mission.');
+      if (!controller.signal.aborted) setMessage(customErrorText(error));
     } finally {
       if (pending.current === controller) {
         pending.current = undefined;
