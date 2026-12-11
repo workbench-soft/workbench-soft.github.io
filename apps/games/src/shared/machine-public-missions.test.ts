@@ -17,11 +17,18 @@ const publicRules = (level: Level) => publicData({ ...level, hint: undefined });
 describe('W05 public mission data', () => {
   it('publishes every stable ID with the exact starting scene and physical rules', async () => {
     expect(AUTHORED_LEVELS.map(publicRules)).toEqual(AUTHORED.map(({ level }) => publicRules(level)));
-    for (const [index, puzzle] of AUTHORED.entries()) {
+    // 810 Web Crypto digests: awaited one by one they took over 5 s on Windows.
+    const revisions = await Promise.all(
+      AUTHORED.map(async (puzzle, index) => {
+        const level = authoredLevelAt(authoredId(index));
+        return [level && (await missionRevision({ level, solution: [] })), await missionRevision(puzzle)];
+      }),
+    );
+    for (const [index] of AUTHORED.entries()) {
       const id = authoredId(index);
       const level = authoredLevelAt(id)!;
       expect(getLevel(id)).toBe(level);
-      expect(await missionRevision({ level, solution: [] })).toBe(await missionRevision(puzzle));
+      expect(revisions[index][0]).toBe(revisions[index][1]);
       expect(level).not.toHaveProperty('solution');
       expect(level).not.toHaveProperty('solutionWires');
       expect(level).not.toHaveProperty('solutionEvents');
