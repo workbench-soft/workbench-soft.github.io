@@ -7,25 +7,11 @@ import {
   HISTORY_BYTE_LIMIT,
   historyBytes,
 } from './machine-history-limits.ts';
-import { SERVER_TEXT } from './machine-run-notices.ts';
+import { historyLabels, type HistoryOperation } from './machine-history-labels.ts';
+
+export { historyLabels, type HistoryOperation };
 
 export const HISTORY_KEY = 'room-edit-history-v1';
-export const historyLabels = {
-  put: SERVER_TEXT.historyPut,
-  edit: SERVER_TEXT.historyEdit,
-  delete: SERVER_TEXT.historyDelete,
-  link: SERVER_TEXT.historyLink,
-  unlink: SERVER_TEXT.historyUnlink,
-  disconnect: SERVER_TEXT.historyDisconnect,
-  'translate-parts': SERVER_TEXT.historyMove,
-  'delete-parts': SERVER_TEXT.historyDeleteSelection,
-  'insert-fragment': SERVER_TEXT.historyInsert,
-  'duplicate-parts': SERVER_TEXT.historyDuplicate,
-  'arrange-parts': SERVER_TEXT.historyArrange,
-  'save-part-group': SERVER_TEXT.historyGroup,
-  'remove-part-group': SERVER_TEXT.historyUngroup,
-} as const;
-export type HistoryOperation = keyof typeof historyLabels;
 export type HistoryEntry = {
   id: string;
   actorId: string;
