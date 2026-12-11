@@ -10,6 +10,7 @@ import {
 } from 'three';
 import { LIMIT, PARTS, type Kind } from '../shared/machine.ts';
 import { detailGeometry } from './gpu-part-detail.ts';
+import { beltSlats } from './gpu-belt-detail.ts';
 import { familyOf, materialOf, type ModelFamily } from './gpu-model-family.ts';
 import { bodyDepth, bodyGeometry, BODY_DEPTH, hasFarLevel, type DetailLevel } from './gpu-model-geometry.ts';
 import { merge } from './gpu-model-shapes.ts';
@@ -20,7 +21,7 @@ export const CAPACITY = LIMIT + 16;
 export type Batch = {
   mesh: InstancedMesh;
   detail?: InstancedMesh;
-  /** A fixed fulcrum stand behind pivoting parts; it never rotates with the part. */
+  /** A lever's fixed fulcrum stand, which never turns, or a conveyor's returning bottom run. */
   mount?: InstancedMesh;
   levels: Record<DetailLevel, BufferGeometry>;
   family: ModelFamily;
@@ -60,7 +61,13 @@ export function createBatch(scene: Scene, kind: Kind, materials: MaterialLibrary
   const detailShape = detailGeometry(kind);
   // Only bodies cast shadows: small mechanism details add a second pass for little depth cue.
   const detail = detailShape ? meshBatch(scene, detailShape, materials.mechanism) : undefined;
-  const mount = family === 'lever' ? meshBatch(scene, mountGeometry(), materials.mechanism) : undefined;
+  const spec = PARTS[kind];
+  const mount =
+    family === 'lever'
+      ? meshBatch(scene, mountGeometry(), materials.mechanism)
+      : family === 'conveyor'
+        ? meshBatch(scene, beltSlats(spec.w, spec.h, -1), materials.mechanism)
+        : undefined;
   const depth = PARTS[kind].sphere ? bodyDepth(kind) : BODY_DEPTH;
   return { mesh, detail, mount, levels, family, count: 0, depth };
 }

@@ -10,6 +10,7 @@ import { SURPRISE_MISSIONS } from './machine-surprise-missions.ts';
 import { AIR_MISSIONS } from './machine-air-missions.ts';
 import { ANIMAL_MISSIONS } from './machine-animal-missions.ts';
 import { MONKEY_MISSIONS } from './machine-monkey-missions.ts';
+import { LAMP_MISSIONS } from './machine-lamp-missions.ts';
 import { WORKSHOP_MISSIONS } from './workshop/missions.ts';
 
 /**
@@ -30,5 +31,6 @@ export const TAIL_MISSIONS = [
   ...AIR_MISSIONS,
   ...ANIMAL_MISSIONS,
   ...MONKEY_MISSIONS,
+  ...LAMP_MISSIONS,
   ...WORKSHOP_MISSIONS,
 ];

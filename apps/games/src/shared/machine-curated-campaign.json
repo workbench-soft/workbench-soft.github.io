@@ -2938,7 +2938,7 @@
       "A kettle over a flame starts to whistle, and its whistle is a signal you can wire to a device.",
       "Hang a kettle over the candle and wire it to a cannon aimed at the domino."
     ],
-    "id": -383,
+    "id": -384,
     "version": 1,
     "title": "Kettle salute",
     "fingerprint": "52f09e19d73e3a44955fbf1998a0d6551eff63d32aaf5ad5e6ce7fdfabe8a5e4",
@@ -2960,7 +2960,7 @@
       "A pressure plate sends a signal while something heavy rests on it.",
       "Put a plate under the weight and wire it to a spring glove facing the domino."
     ],
-    "id": -384,
+    "id": -385,
     "version": 1,
     "title": "Weight and punch",
     "fingerprint": "ac1da12a1c359deb552a4854559c3a72ca6504e5c8cfa7ebcecfd50d33aa7e55",
@@ -2982,7 +2982,7 @@
       "A belt carries the wheel’s turning to a fan, and moving air pushes a balloon along.",
       "Belt the wheel to a fan that blows along the ceiling, and set a pin where the balloon stops."
     ],
-    "id": -385,
+    "id": -386,
     "version": 1,
     "title": "Wheel and the balloon",
     "fingerprint": "7d4e0f3422fd612830f71d3c2ce370c6e9124c8b2d5b70c9b81b9873efb859f6",
@@ -3004,7 +3004,7 @@
       "A can opener works only while it gets a signal, and the cat walks only to an open can.",
       "Catch the weight on a plate and wire the plate to a can opener on the can."
     ],
-    "id": -386,
+    "id": -387,
     "version": 1,
     "title": "Supper by wire",
     "fingerprint": "53faa266c610e6512f7a477e80d6b65934286701fb2b0b3e213738a1d2733872",
@@ -3026,7 +3026,7 @@
       "A light sensor sends a signal while light reaches it, and a flashlight switches on when pressed.",
       "Put a flashlight under the weight facing the eye, and wire the eye to dynamite at the brick panel."
     ],
-    "id": -387,
+    "id": -388,
     "version": 1,
     "title": "Torch and blast",
     "fingerprint": "42c000faad69e3a8086b325c761b9bc595b41eb4051735db3e0addd03ab928f5",
@@ -3048,7 +3048,7 @@
       "The kettle signal can start a motor, and a belt brings the motor’s turning to a fan.",
       "Hang a kettle over the candle and wire it to the motor. Belt the motor to a fan aimed at the cork."
     ],
-    "id": -389,
+    "id": -390,
     "version": 1,
     "title": "Steam express",
     "fingerprint": "dbd1b076de14c2d3818ea3c525b2924d3c1554cf9507bc12ec43f7091afb41c9",
@@ -3070,7 +3070,7 @@
       "A rolling ball fires a plate only if it stays on it.",
       "Stand a wall just past the plate, and wire the plate to a spring glove beyond the wall."
     ],
-    "id": -388,
+    "id": -389,
     "version": 1,
     "title": "Fuse to the plate",
     "fingerprint": "f51194a4d29e559373edaaa6a5fadadf84fe9cdbabaefb978f7d963ce5ec63d9",
@@ -3092,7 +3092,7 @@
       "A laser beam runs straight, and a mirror at 45 degrees turns it a quarter turn.",
       "Power a laser from the socket, fold its beam up to the sensor with a mirror, and wire the sensor to a cannon."
     ],
-    "id": -390,
+    "id": -391,
     "version": 1,
     "title": "Laser tripwire",
     "fingerprint": "9638b45e4ce694d9bfc92a50f5991b77e0e5b3d28bf1fe8c7e7acaa7142a0c65",
@@ -3114,7 +3114,7 @@
       "The monkey pedals while it sees a banana, and a generator on the belt turns that work into power.",
       "Put a banana on the shelf, belt the bike to a generator and wire the generator to a cannon."
     ],
-    "id": -391,
+    "id": -392,
     "version": 1,
     "title": "Pedal power",
     "fingerprint": "9126c7300fd4f4ad3026059016ca8e68d163aeafa5c55700eb2f3a4edc2307ff",
@@ -3136,7 +3136,7 @@
       "A wind-up toy drives forward by itself and pushes whatever is in front of it.",
       "Start a wind-up toy behind the ball, and wire the plate to a spring glove by the domino."
     ],
-    "id": -394,
+    "id": -395,
     "version": 1,
     "title": "Clockwork plate",
     "fingerprint": "ed80e99440d6eb1907eb0d6a4289f5bbf88305863bb1a61d3c6db2344fba34a8",
@@ -3158,7 +3158,7 @@
       "A magnifier gathers sunlight into one hot spot that can light a fuse.",
       "Focus the sun on the fuse with a magnifier, and put dynamite at the far end of the fuse."
     ],
-    "id": -392,
+    "id": -393,
     "version": 1,
     "title": "Sunlit fuse",
     "fingerprint": "6d0a8138413552870cc83fcc7d2c3bd8308f910fe41cb9e05ecb50c4c5a62bec",
@@ -3180,7 +3180,7 @@
       "A balloon rises until something stops it, and a burning rocket pops what it touches.",
       "Lay a long beam above the rocket’s flight, so the balloon waits under it."
     ],
-    "id": -393,
+    "id": -394,
     "version": 1,
     "title": "Rocket mail",
     "fingerprint": "d4cfe0124a6ad6096025d808119777cfd79682324e6845c3def46a48b5f910a0",
@@ -3202,7 +3202,7 @@
       "A jack-in-the-box opens after enough belt turns and throws whatever stands in front of it.",
       "Hang a kettle over the candle wired to the pulley, and belt the pulley to a jack facing the ball."
     ],
-    "id": -395,
+    "id": -396,
     "version": 1,
     "title": "Steam and the vase",
     "fingerprint": "64fb78a609eb6de90f382bfc4e47360e615dd8673649d2ccf37f6a01c43688bf",
@@ -3224,7 +3224,7 @@
       "A falling domino can press a sensor, and one signal starts the next machine.",
       "Fire a cannon from a kettle signal at the first domino, and wire the sensor behind it to a glove by the far one."
     ],
-    "id": -396,
+    "id": -397,
     "version": 1,
     "title": "Grand workshop",
     "fingerprint": "d9d655992f510a18087ac8a5217e9e045090cd33a389357415f66effc5f37a23",
@@ -3246,7 +3246,7 @@
       "Heat becomes a signal, the signal turns a motor, the motor makes wind, and the wind moves the balloon.",
       "Wire a kettle over the candle to the motor, belt the motor to a fan and set a pin at the stop wall."
     ],
-    "id": -397,
+    "id": -398,
     "version": 1,
     "title": "Whistle and pop",
     "fingerprint": "72bcc50079f73325f643f3d8d5fab3fa24d63f027cfa7b24055f541d2123ca7b",

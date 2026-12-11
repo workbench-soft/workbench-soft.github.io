@@ -297,7 +297,9 @@ Use a flywheel to carry motion or a ratchet pulley to prevent backdrive.
 Domino tiles transfer impacts, rocker switches send signals as they tip,
 and directional air jets or metal repellers steer loose cargo. A cam and
 follower turn rotation into lift. Cycling slides reverse at their travel
-stops, and a compact conveyor fits smaller builds. Pulley blocks trade
+stops, and a compact conveyor fits smaller builds. A conveyor runs as a
+loop: its top carries objects forward and its underside carries back what
+presses on it. Pulley blocks trade
 travel for lifting force, slack blocks let a weight drop before the rope
 tightens, spring catapults throw cargo when a signal releases them, chain beads link into an articulated chain that swings and strikes, and preloaded springs pull or push at the start
 of a run. Catch or sort cargo with baskets and sizing slots. A finish beam,
@@ -306,9 +308,12 @@ cargo, clockwork runs down, mice follow toy cheese, and spring jumpers
 launch when they have support. Belt runners turn a belt from a squirrel
 wheel, a mouse motor, a running drum, a windmill or a hand crank. A belt
 generator sends a signal while it turns, and belts slip under overload.
+A belt reaches at most 480 px between pulley centres.
 Household electrics run from a wall socket that a hit or a click
 switches: a power strip feeds a desk lamp, a toaster, a vacuum cleaner,
-a kitchen mixer and an electric motor.
+a kitchen mixer and an electric motor. A rope jerked on the desk lamp's
+pull cord switches it, and a lit lamp shines a mirrorable beam that light
+sensors see.
 Animals see along straight lines. A mouse runs to cheese and away from
 a cat, and fits through gaps the cat cannot. A cat catches the mouse
 cartoon style, runs from fast objects and walks to open food. A

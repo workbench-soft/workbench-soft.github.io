@@ -3,6 +3,9 @@
 ## Unreleased
 
 - Kinetic adds chapter 13, Workshop Classics: 15 missions with long chains of fire, light, steam, animals and toys (W18). Each mission has a reference build, three hints and texts in 9 languages.
+- Kinetic conveyors run as a loop: the top carries objects forward and the underside carries what presses on it back. Conveyors show both runs in 2D and 3D.
+- Kinetic belts stop at 480 px between pulley centres. Belt runners follow the same limit, and the port hint shows it from the same rule.
+- Kinetic Studio desk lamps have a pull cord: a rope jerked taut switches the lamp on or off. A lit lamp shines a beam that light sensors and solar panels see, and the lamp can be mirrored to face either way. A new mission teaches it.
 - Kinetic adds scissors, a needle, a jack-in-the-box, a delay box, a wind-up toy and a kettle (W18 G11). Scissors cut ropes, balloons pop on needles, shots, flames and spinning gears, and a kettle on a flame sends a signal. Six missions teach them.
 - Kinetic stops repainting the hidden workbench while a replay is open, so presence updates from other people no longer wake the page during a paused replay.
 

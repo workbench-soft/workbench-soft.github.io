@@ -28,9 +28,9 @@ export function placeSpatial(batch: Batch, index: number, part: Part, playedMs: 
   pose.compose(at.set(part.x, -part.y, part.z ?? 0), turn, size);
   set(batch.mesh, index, 0, 0, 0);
   const front = spec.sphere ? 0 : batch.depth / 2;
-  if (batch.detail) {
-    const shift = batch.family === 'conveyor' ? beltShift(part, playedMs) : 0;
-    set(batch.detail, index, shift, 0, front + 2);
-  }
-  if (batch.mount) set(batch.mount, index, spec.pivotOffset ?? 0, 0, -front - 2.5);
+  const belt = batch.family === 'conveyor';
+  const shift = belt ? beltShift(part, playedMs) : 0;
+  if (batch.detail) set(batch.detail, index, shift, 0, front + 2);
+  // A conveyor's bottom run moves back; a lever's stand sits behind the part.
+  if (batch.mount) set(batch.mount, index, belt ? -shift : (spec.pivotOffset ?? 0), 0, belt ? front + 2 : -front - 2.5);
 }

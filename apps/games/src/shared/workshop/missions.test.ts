@@ -19,7 +19,7 @@ const W18 = new Set(['kettle', 'cannon', 'springGlove', 'beltFan', 'needle', 'ca
 
 describe('W18 chapter 13, Workshop Classics', () => {
   it('appends fifteen chapter 13 missions after every earlier ID', () => {
-    expect(WORKSHOP_MISSIONS.map(idOf)).toEqual(Array.from({ length: 15 }, (_, i) => -383 - i));
+    expect(WORKSHOP_MISSIONS.map(idOf)).toEqual(Array.from({ length: 15 }, (_, i) => -384 - i));
     expect(WORKSHOP_MISSIONS.every(({ metadata }) => metadata.chapter === 13)).toBe(true);
     expect(WORKSHOP_TEXT.map((text) => text.en[0])).toEqual(WORKSHOP_MISSIONS.map(({ level }) => level.title));
   });

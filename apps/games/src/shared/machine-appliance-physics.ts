@@ -5,6 +5,7 @@ import type { ApplianceProfile } from './machine-appliance-profile.ts';
 import { isPowered } from './machine-signals.ts';
 import { fieldForce } from './machine-field-force.ts';
 import { fieldTargets } from './machine-field-targets.ts';
+import { lampCord } from './machine-appliance-lamp.ts';
 
 type Update = () => void;
 type Mode<M> = Extract<ApplianceProfile, { mode: M }>;
@@ -82,6 +83,7 @@ export function applianceUpdater(world: World, entries: Entry[], items: Body[]):
     if (profile?.mode === 'socket') return [socket(world, entry, profile)];
     if (profile?.mode === 'toaster') return [toaster(entry, items, profile)];
     if (profile?.mode === 'vacuum') return [vacuum(world, entries, entry, items, profile)];
+    if (profile?.mode === 'lamp') return [lampCord(entry, items, profile)];
     return [];
   });
   return () => {

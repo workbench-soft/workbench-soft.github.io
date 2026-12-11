@@ -64,6 +64,7 @@ const registry: Partial<Record<Kind, readonly InstanceParameter[]>> = {
   manualSwitch: Object.freeze([Object.freeze(manual)]),
   handCrank: Object.freeze([Object.freeze(manual), ...(frictionParameters('handCrank') ?? [])]),
   wallSocket: Object.freeze([Object.freeze(manual)]),
+  deskLamp: Object.freeze([Object.freeze({ ...manual, defaultValue: true })]), // the pull cord starts on
 };
 const empty: readonly InstanceParameter[] = Object.freeze([]);
 

@@ -9,7 +9,8 @@ export default {
   detail: {
     wallSocket: 'Sends power while its rocker is on. A moving object that hits the socket flips the rocker.',
     powerStrip: 'Passes power from any input wire to every appliance wired to it.',
-    deskLamp: 'Shines while it has power. Light sensors will see it.',
+    deskLamp:
+      'Shines from its shade while it has power and its switch is on. A rope jerked taut on its cord flips the switch. Light sensors see the beam.',
     toaster: 'Pops whatever sits on top straight up after 1 second of power.',
     vacuumCleaner: 'Pulls light loose objects toward its nozzle while it has power.',
     kitchenMixer: 'Spins its shaft fast but weakly while it has power. Belt it to a pulley.',
@@ -29,5 +30,10 @@ export default {
     title: 'Squirrel power plant',
     description: 'Tina turns the generator. Use its power to blow the cork ball off the shelf into the corner.',
     hint: 'Place the electric motor, belt it to the fan and wire it to the power strip.',
+  },
+  cord: {
+    title: 'Pull the cord',
+    description: 'The desk lamp is switched off. Turn it on so its light reaches the light sensor.',
+    hint: 'Wire the socket to the lamp, then hang the steel ball from the lamp on a rope. Its fall jerks the cord.',
   },
 };

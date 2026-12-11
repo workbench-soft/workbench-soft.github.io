@@ -11,7 +11,7 @@ export default {
   detail: {
     wallSocket: '开关打开时供电。移动的物体撞到插座会拨动开关。',
     powerStrip: '把任一输入导线的电送给所有接上的电器。',
-    deskLamp: '通电时发光。光传感器能看到它。',
+    deskLamp: '通电且开关打开时，从灯罩发光。绳子猛地拉紧拉绳会切换开关。光传感器能看到光束。',
     toaster: '通电 1 秒后，把放在上面的东西向上弹起。',
     vacuumCleaner: '通电时把轻的松散物体吸向吸嘴。',
     kitchenMixer: '通电时轴转得快但力气小。用皮带把它连到滑轮上。',
@@ -31,5 +31,10 @@ export default {
     title: '松鼠发电站',
     description: '蒂娜带动发电机。用它的电把软木球从架子吹进角落。',
     hint: '放下电动机，用皮带连到风扇，用导线连到插线板。',
+  },
+  cord: {
+    title: '拉一下灯绳',
+    description: '台灯关着。打开它，让灯光照到光传感器。',
+    hint: '从插座接线到台灯，再用绳子把钢球挂在台灯上。钢球落下会拉动灯绳。',
   },
 } satisfies typeof en;
