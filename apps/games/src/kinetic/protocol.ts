@@ -9,10 +9,12 @@ import type { MachineSoundFrame } from '../shared/machine-sound-types.ts';
 import type { InspectionFrame } from '../shared/machine-inspection-protocol.ts';
 import type { PolicyResult, RoomPolicy } from '../shared/machine-room-policy.ts';
 import type { RoundView } from '../shared/machine-room-round.ts';
+import type { ResumeReceipts } from '../shared/machine-resume.ts';
 import type { PresenceBroadcast } from '../shared/machine-presence.ts';
 import type { FireMark } from '../shared/machine-fire-state.ts';
 type Pose = FramePose;
 export type Incoming =
+  | ResumeReceipts
   | {
       t: 'state';
       rev?: number;

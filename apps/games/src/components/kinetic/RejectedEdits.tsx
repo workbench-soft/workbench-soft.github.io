@@ -1,5 +1,6 @@
 import { useState } from 'preact/hooks';
 import type { RejectedEdit } from '../../kinetic/rejected-edit.ts';
+import { outboxQueueCopy } from '../../kinetic/outbox-queue-copy.ts';
 
 type Props = { onLoad: () => Promise<RejectedEdit[]>; onRetry: (draft: RejectedEdit) => string };
 const historyName = (type?: string) => (type === 'history-undo' ? 'Undo' : type === 'history-redo' ? 'Redo' : '');
@@ -10,9 +11,9 @@ export function RejectedEdits({ onLoad, onRetry }: Props) {
   const [records, setRecords] = useState<RejectedEdit[]>([]);
   const [selected, setSelected] = useState('');
   const json = records.length ? JSON.stringify(records, null, 2) : '';
-  const selectedHistory = historyName(
-    records.find((record) => record.entry.command.commandId === selected)?.entry.command.edit.t,
-  );
+  const chosen = records.find((record) => record.entry.command.commandId === selected);
+  const selectedHistory = historyName(chosen?.entry.command.edit.t);
+  const cause = chosen?.cause && outboxQueueCopy()[chosen.cause];
 
   async function load() {
     setBusy(true);
@@ -54,6 +55,7 @@ export function RejectedEdits({ onLoad, onRetry }: Props) {
               ))}
             </select>
           </label>
+          {cause && <p>{cause}</p>}
           <button
             type="button"
             disabled={busy || !selected}
