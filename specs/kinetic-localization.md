@@ -127,5 +127,9 @@ errors reach the person through stable codes mapped to catalogue keys.
 - **Replay and history** replay and inspection errors carry a code; an
   internal replay failure answers `replayFailed`. History labels come from the
   same English file and show in the person's language in Undo and Redo.
+- **Run issues** the shared validators return English from
+  `src/kinetic/i18n/text/run-issue/en.ts`; `localRunIssue` maps it through
+  `src/kinetic/run-issue-copy.ts`, so the Run warning, the run notice and
+  custom errors show the person's language.
 - **Left** HTTP error bodies the client only reads by status, close reasons and
   storage invariant errors stay English: no client shows them.

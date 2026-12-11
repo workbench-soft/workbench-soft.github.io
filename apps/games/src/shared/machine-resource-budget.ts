@@ -2,6 +2,7 @@ import { LIMIT, PARTS, type Blueprint } from './machine.ts';
 import { isHoistType } from './machine-hoist-rules.ts';
 import { beltMotorIds } from './machine-transmission-rules.ts';
 import type { PartSpec } from './machine-materials.ts';
+import RUN_ISSUE from '../kinetic/i18n/text/run-issue/en.ts';
 
 export const RESOURCE_BUDGET_VERSION = 1;
 // Keep the 240-part/240-link envelope and reserve auxiliary constraints
@@ -50,6 +51,6 @@ export function reservePhysicsResources(design: Blueprint) {
 
 export function physicsBudgetIssue(design: Blueprint): string | undefined {
   const usage = reservePhysicsResources(design);
-  if (usage.bodies > MAX_PHYSICS_BODIES) return 'Too many physical bodies before running.';
-  if (usage.constraints > MAX_PHYSICS_CONSTRAINTS) return 'Too many physical constraints before running.';
+  if (usage.bodies > MAX_PHYSICS_BODIES) return RUN_ISSUE.tooManyBodies;
+  if (usage.constraints > MAX_PHYSICS_CONSTRAINTS) return RUN_ISSUE.tooManyConstraints;
 }

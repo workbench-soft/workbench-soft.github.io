@@ -15,6 +15,7 @@ import {
   transmissionType,
   validSpacing,
 } from './machine-transmission-rules.ts';
+import RUN_ISSUE from '../kinetic/i18n/text/run-issue/en.ts';
 
 // Validate the authored/edited blueprint, not moving bodies. Invalid drafts stay editable.
 export function mechanicalRunIssue(design: Blueprint, level: number): string | undefined {
@@ -24,24 +25,21 @@ export function mechanicalRunIssue(design: Blueprint, level: number): string | u
   if (terrainIssue) return terrainIssue;
   const pneumaticIssue = pneumaticRunIssue(design, hoseBudget(level));
   if (pneumaticIssue) return pneumaticIssue;
-  if (level !== -1 && design.parts.some((part) => part.driveSpeed !== undefined))
-    return 'Custom drive speeds are available only in the sandbox.';
-  if (level !== -1 && design.parts.some((part) => part.driveTorque !== undefined))
-    return 'Custom drive torque is available only in the sandbox.';
-  if (level !== -1 && design.parts.some((part) => part.clutchTorque !== undefined))
-    return 'Custom clutch torque is available only in the sandbox.';
+  if (level !== -1 && design.parts.some((part) => part.driveSpeed !== undefined)) return RUN_ISSUE.customDriveSpeed;
+  if (level !== -1 && design.parts.some((part) => part.driveTorque !== undefined)) return RUN_ISSUE.customDriveTorque;
+  if (level !== -1 && design.parts.some((part) => part.clutchTorque !== undefined)) return RUN_ISSUE.customClutchTorque;
   if (level !== -1 && design.parts.some((part) => part.springFrequency !== undefined))
-    return 'Custom spring frequency is available only in the sandbox.';
+    return RUN_ISSUE.customSpringFrequency;
   if (level !== -1 && design.parts.some((part) => part.springDamping !== undefined))
-    return 'Custom spring damping is available only in the sandbox.';
+    return RUN_ISSUE.customSpringDamping;
   const customSlide = design.parts.some(
     (p) => p.slideSpeed !== undefined || p.slideForce !== undefined || p.slideTravel !== undefined,
   );
-  if (level !== -1 && customSlide) return 'Custom linear settings are available only in the sandbox.';
+  if (level !== -1 && customSlide) return RUN_ISSUE.customLinear;
   const customWinch = design.parts.some(
     (p) => p.winchSpeed !== undefined || p.winchForce !== undefined || p.winchMinimum !== undefined,
   );
-  if (level !== -1 && customWinch) return 'Custom winch settings are available only in the sandbox.';
+  if (level !== -1 && customWinch) return RUN_ISSUE.customWinch;
   const circuitIssue = circuitRunIssue(design, level);
   if (circuitIssue) return circuitIssue;
   const weldIssue = weldRunIssue(design, weldBudget(level));
@@ -61,24 +59,20 @@ export function mechanicalRunIssue(design: Blueprint, level: number): string | u
     const a = parts.get(link.from);
     const b = parts.get(link.to);
     if (isTransmission(link)) {
-      if (!a || !b || transmissionType(a, b) !== link.type || !validSpacing(a, b))
-        return 'Repair the gear or belt spacing and compatible rotor types before running.';
-      if (link.type === 'rack' && rackOccupied(a, b, drives)) return 'Use only one pinion per rack before running.';
-      if (closesTransmissionCycle(link.from, link.to, drives))
-        return 'Remove the redundant or cyclic gear/belt connection before running.';
+      if (!a || !b || transmissionType(a, b) !== link.type || !validSpacing(a, b)) return RUN_ISSUE.repairTransmission;
+      if (link.type === 'rack' && rackOccupied(a, b, drives)) return RUN_ISSUE.onePinion;
+      if (closesTransmissionCycle(link.from, link.to, drives)) return RUN_ISSUE.cyclicTransmission;
       drives.push(link);
     } else if (link.type === 'rope') {
       ropes++;
       const endpoints = a && b && ropeEndpoints(a, b);
-      if (!a || !b || !endpoints || !validRopePose(a, b, link.length))
-        return 'Repair the stretched rope or incompatible rope endpoints before running.';
-      if (anchors.has(endpoints[0].id)) return 'Use only one rope per anchor before running.';
-      if (hoistLoads.has(endpoints[1].id)) return 'A hoist load cannot share a rope anchor connection.';
+      if (!a || !b || !endpoints || !validRopePose(a, b, link.length)) return RUN_ISSUE.repairRope;
+      if (anchors.has(endpoints[0].id)) return RUN_ISSUE.oneRopePerAnchor;
+      if (hoistLoads.has(endpoints[1].id)) return RUN_ISSUE.hoistSharedAnchor;
       anchors.add(endpoints[0].id);
     }
   }
-  if (drives.length > transmissionBudget(level)) return 'Remove excess drive connections before running.';
-  if (ropes > ropeBudget(level)) return 'Remove excess rope connections before running.';
-  if (hasInvalidHoist(design.parts, design.links))
-    return 'Complete both hoist ports with distinct loads at their connected lengths before running.';
+  if (drives.length > transmissionBudget(level)) return RUN_ISSUE.excessDrives;
+  if (ropes > ropeBudget(level)) return RUN_ISSUE.excessRopes;
+  if (hasInvalidHoist(design.parts, design.links)) return RUN_ISSUE.hoistPorts;
 }
