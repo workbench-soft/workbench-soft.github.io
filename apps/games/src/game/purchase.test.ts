@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { owns, REMOVE_ADS } from './purchase.ts';
+import { IOS_REMOVE_ADS, owns, REMOVE_ADS } from './purchase.ts';
 
 describe('Remove ads purchase', () => {
   it('counts a paid Play purchase', () => {
@@ -12,6 +12,6 @@ describe('Remove ads purchase', () => {
   });
 
   it('counts a StoreKit purchase, which has no state', () => {
-    expect(owns([{ productIdentifier: REMOVE_ADS }])).toBe(true);
+    expect(owns([{ productIdentifier: IOS_REMOVE_ADS }])).toBe(true);
   });
 });

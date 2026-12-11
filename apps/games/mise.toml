@@ -47,3 +47,11 @@ run = "node scripts/kinetic-spatial-determinism.ts"
 [tasks.app-store-listing]
 description = "Write store/app-store-listing.json to App Store Connect, with the API key from Bitwarden"
 run = 'bws run -- "node --no-warnings scripts/app-store-listing.ts"'
+
+[tasks.app-store-setup]
+description = "Write store/app-store-release.json and store/screenshots to App Store Connect: categories, age rating, price, territories, review notes, the purchase and the shots"
+run = [
+  'bws run -- "node --no-warnings scripts/app-store/release.ts"',
+  'bws run -- "node --no-warnings scripts/app-store/iap.ts"',
+  'bws run -- "node --no-warnings scripts/app-store/shots.ts"',
+]

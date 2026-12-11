@@ -544,6 +544,17 @@ score, since the browser keeps a secret token.
   - `.github/workflows/games-ios.yml`, `.github/secret-rotation.json`.
   - `apps/games/scripts/render-ios-images.ts` the iOS icon and launch screen
     from the games logo, in place of the Capacitor placeholders.
+- **iOS product id** App Store product ids are unique across the account,
+  and tickalot holds `remove_ads`. The iOS purchase is `games_remove_ads`
+  (A$2.99 like Play, App Store id `6846001163`); Android keeps `remove_ads`.
+  `owns()` accepts both ids.
+- **Store scripts** `scripts/app-store/` writes the rest of the record
+  through the API: `release.ts` the Games, Family and Word categories,
+  content rights, age rating, free price, territories without China (a game
+  there needs a licence) and the review notes; `iap.ts` the purchase with
+  its 9 texts, price and review shot; `shots.ts` the 6.9-inch iPhone and
+  13-inch iPad shots from `store/screenshots/`. `store/app-store-release.json`
+  holds their data. `mise run app-store-setup` runs them.
 - **Steps** this entry, then the code and the workflow, then the store
   listing, the build upload and the review.
 - **Docs** `apps/games/docs/features.md`, `apps/games/README.md`,
