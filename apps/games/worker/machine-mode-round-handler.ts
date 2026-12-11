@@ -23,9 +23,13 @@ function roundChange(ctx: ModeContext, runtime: ModeRuntime, ws: WebSocket, cmd:
   switch (cmd.t) {
     case 'mode-sync':
       return state;
-    case 'mode-select':
+    case 'mode-select': {
       if (!hosted) return 'host-only';
-      return selectMode(state, cmd, level) ?? 'phase';
+      const selected = selectMode(state, cmd, level);
+      if (!selected || selected.mode === 'free') return selected ?? 'phase';
+      // Players who arrived during free cooperation were never listed; the lobby lists them.
+      return [...connectedIds(ctx)].reduce((next, id) => joinPlayer(next, id, now), selected);
+    }
     case 'mode-ready':
       if (!actor || state.phase !== 'lobby') return actor ? 'phase' : 'not-player';
       return {
