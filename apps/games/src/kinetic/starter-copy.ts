@@ -1,5 +1,6 @@
-import { europeanStarterCopy } from './starter-copy-europe.ts';
-import { asianStarterCopy } from './starter-copy-asia.ts';
+import { defineCopy } from './i18n/define.ts';
+import { starterEurope } from './i18n/text/starter-europe.ts';
+import { starterAsia } from './i18n/text/starter-asia.ts';
 
 type Key =
   | 'heading'
@@ -28,10 +29,7 @@ const en: StarterCopy = {
   circuit: 'Switch and motor',
   circuitTip: 'Switch + wire + wheel. Learn how signals work.',
 };
-const translations: Record<string, StarterCopy> = { en, ...europeanStarterCopy, ...asianStarterCopy };
+const resolve = defineCopy('starter.modes', en, { ...starterEurope, ...starterAsia });
 
-export function starterCopy(language: string): StarterCopy {
-  const locale = language.toLowerCase().split('-')[0];
-  const key = locale === 'no' ? 'nb' : locale;
-  return Object.hasOwn(translations, key) ? (translations[key] ?? en) : en;
-}
+/** The start screen text in the language of a BCP 47 tag, English for others. */
+export const starterCopy = (language?: string) => resolve(language);

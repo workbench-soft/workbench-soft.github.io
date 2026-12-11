@@ -27,9 +27,6 @@ const NOT_TEXT = new Set(['../clipboard-copy.ts', '../group-copy-selection.ts'])
  * each one moves to `defineCopy` with all 9 languages.
  */
 const LEGACY = new Set<string>([
-  '../starter-copy-asia.ts',
-  '../starter-copy-europe.ts',
-  '../starter-copy.ts',
   '../tutorial-copy-en.ts',
   '../tutorial-copy-ru.ts',
   '../tutorial-copy.ts',

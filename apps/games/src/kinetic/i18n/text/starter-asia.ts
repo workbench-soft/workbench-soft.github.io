@@ -1,6 +1,6 @@
-import type { StarterCopy } from './starter-copy.ts';
+import type { StarterCopy } from '../../starter-copy.ts';
 
-export const asianStarterCopy = {
+export const starterAsia = {
   zh: {
     heading: '你想造什么？',
     question: '用零件组装机器，运行看看效果。战役模式有明确目标。',
@@ -40,4 +40,4 @@ export const asianStarterCopy = {
     circuit: '스위치와 모터',
     circuitTip: '스위치 + 전선 + 바퀴. 신호를 배우세요.',
   },
-} satisfies Record<string, StarterCopy>;
+} satisfies Record<'zh' | 'ja' | 'ko', StarterCopy>;
