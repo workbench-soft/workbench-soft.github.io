@@ -1,7 +1,7 @@
 # Kinetic campaign
 
 Open **Campaign** beside the mission selector. The curated campaign has
-148 selected missions in thirteen chapters. Search by title, choose a chapter,
+156 selected missions in thirteen chapters. Search by title, choose a chapter,
 difficulty or concept, and filter completed or unfinished missions. The original
 mission selector remains available for every published authored mission,
 including catalogue examples and earlier mission versions.
@@ -20,7 +20,7 @@ including catalogue examples and earlier mission versions.
 | Logic Factory     |       14 | AND/OR/NOT/XOR, connected low signals and memory                    |
 | Hybrid Machines   |       14 | Signal paths controlling mechanical delivery and rotation           |
 | Master Inventor   |        6 | Multi-stage causal chains, timing, memory and power distribution    |
-| Tunnels & Niches  |       12 | Pipes, slots, gates and walled holes                                |
+| Tunnels & Niches  |       20 | Pipes, slots, gates, doors and walled holes, flat and in depth      |
 | Into the Depth    |        6 | Turned and tilted ramps in the 3D world                             |
 | Workshop Classics |       15 | Long chains of fire, light, steam, animals and toys                 |
 
