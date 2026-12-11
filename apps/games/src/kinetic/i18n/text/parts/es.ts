@@ -7,6 +7,8 @@ import p5 from './es-5.ts';
 import p6 from './es-6.ts';
 import p7 from './es-7.ts';
 import p8 from './es-8.ts';
+import p9 from './es-9.ts';
+import p10 from './es-10.ts';
 
 /** Part names and descriptions in es, merged from batches. */
-export default { ...p1, ...p2, ...p3, ...p4, ...p5, ...p6, ...p7, ...p8 } satisfies PartTexts;
+export default { ...p1, ...p2, ...p3, ...p4, ...p5, ...p6, ...p7, ...p8, ...p9, ...p10 } satisfies PartTexts;

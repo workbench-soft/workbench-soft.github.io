@@ -7,6 +7,8 @@ import p5 from './ja-5.ts';
 import p6 from './ja-6.ts';
 import p7 from './ja-7.ts';
 import p8 from './ja-8.ts';
+import p9 from './ja-9.ts';
+import p10 from './ja-10.ts';
 
 /** Part names and descriptions in ja, merged from batches. */
-export default { ...p1, ...p2, ...p3, ...p4, ...p5, ...p6, ...p7, ...p8 } satisfies PartTexts;
+export default { ...p1, ...p2, ...p3, ...p4, ...p5, ...p6, ...p7, ...p8, ...p9, ...p10 } satisfies PartTexts;
