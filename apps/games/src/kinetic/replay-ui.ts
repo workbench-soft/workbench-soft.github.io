@@ -1,3 +1,4 @@
+import { replayViewCopy } from './replay-view-copy.ts';
 import { h, render } from 'preact';
 import { ReplayLauncher } from '../components/kinetic/ReplayLauncher.tsx';
 import { publishReplayAvailability } from './replay-availability.ts';
@@ -25,7 +26,7 @@ export function updateReplayControls(s: EditorState) {
         updateReplayControls(s);
         void import('./replay-studio.ts')
           .then(({ openReplayStudio }) => openReplayStudio(s, capture, launcherId))
-          .catch(() => updateFeedback('notice', 'Replay studio could not load. Reconnect and try again.'))
+          .catch(() => updateFeedback('notice', replayViewCopy().studioFailed))
           .finally(() => {
             opening.delete(s);
             updateReplayControls(s);
