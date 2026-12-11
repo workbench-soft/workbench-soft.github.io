@@ -10,6 +10,11 @@ import { runPending, runRows } from './kinetic-run-storage-support.ts';
 import { until } from './kinetic-smoke-helpers.ts';
 import { closePanels } from './kinetic-panel-smoke-support.ts';
 import { historyView } from './kinetic-history-observer.ts';
+import { countText } from '../src/components/kinetic/count-text.ts';
+import progressEn from '../src/kinetic/i18n/text/progress-panel/en.ts';
+
+/** The English catalogue line the progress panel shows after one verified win. */
+const oneVerified = countText('en', 1, progressEn.verified);
 
 export async function runWinningSmoke(a: Page, b: Page, watches: RunWatch[], faults: RunFaults) {
   const fixture = await runMissionFixture(a, watches),
@@ -57,7 +62,7 @@ export async function runWinningSmoke(a: Page, b: Page, watches: RunWatch[], fau
   );
   await a
     .locator('#campaign-progress')
-    .filter({ hasText: '1 personal completions verified in this room' })
+    .filter({ hasText: oneVerified })
     .waitFor({ state: 'attached' });
   await a.getByText('Best successful design: 2 placed parts.', { exact: true }).waitFor({ state: 'attached' });
   const notebook = await runRows<CampaignRecord>(a, 'kinetic-campaign-notebook-v1', 'missions');
@@ -76,7 +81,7 @@ export async function runWinningSmoke(a: Page, b: Page, watches: RunWatch[], fau
   assert.equal(runState(watches[0]).roomCompleted, completed + 1, 'Winning replay grants no second room completion');
   await a
     .locator('#campaign-progress')
-    .filter({ hasText: '1 personal completions verified in this room' })
+    .filter({ hasText: oneVerified })
     .waitFor({ state: 'attached' });
   assert.deepEqual(await runRows(a, 'kinetic-campaign-notebook-v1', 'missions'), notebook);
   assert.deepEqual(await runPending(a), []);
