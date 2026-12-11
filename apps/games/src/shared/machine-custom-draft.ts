@@ -11,6 +11,8 @@ import { customDraftStock, type CustomStock } from './machine-custom-stock.ts';
 import { draftFields, type AuthoredFields, type DraftFields } from './machine-custom-draft-fields.ts';
 export { draftFieldsFrom } from './machine-custom-draft-fields.ts';
 import { customExtraGoalIds, customExtraGoals, deliverGoal, type CustomExtraGoal } from './machine-custom-goals.ts';
+import { objectiveError } from './machine-custom-goals.ts';
+import { customError } from './machine-custom-error.ts';
 
 export type CustomDraftOptions = DraftFields & {
   buildArea?: CustomBuildArea;
@@ -41,7 +43,7 @@ export function customMissionText(value: string, limit: number, required = true)
     const code = character.charCodeAt(0);
     return code < 32 || code === 127;
   });
-  if ((required && !text) || text.length > limit || hasControl) throw Error('Enter valid mission text.');
+  if ((required && !text) || text.length > limit || hasControl) throw customError('text');
   return text;
 }
 
@@ -50,21 +52,19 @@ export function createCustomDraft(design: Blueprint, options: CustomDraftOptions
   const maxTicks = customTickLimit(options.maxTicks);
   const buildArea = customBuildArea(options.buildArea);
   if (options.sourceRevisionId !== undefined && !isCustomRevisionId(options.sourceRevisionId))
-    throw Error('Invalid source revision attribution.');
-  if (!isBlueprint(design)) throw Error('Use a valid workshop for this draft format.');
-  if (design.parts.some(hasMechanicalSettings)) throw Error('Use default mechanical settings for this mission.');
+    throw customError('source');
+  if (!isBlueprint(design)) throw customError('workshop');
+  if (design.parts.some(hasMechanicalSettings)) throw customError('settings');
   const target = design.parts.find((part) => part.id === options.targetId);
-  if (!target || PARTS[target.kind].fixed || PARTS[target.kind].category !== 'Payload')
-    throw Error('Choose a loose payload as the delivery target.');
+  if (!target || PARTS[target.kind].fixed || PARTS[target.kind].category !== 'Payload') throw customError('payload');
   const extraIds = customExtraGoalIds(design, target.id, options.extraGoals);
   const locked = new Set([...options.lockedIds, target.id, ...extraIds]);
-  if ([...locked].some((id) => !design.parts.some((part) => part.id === id)))
-    throw Error('A starting part is missing from the captured workshop.');
+  if ([...locked].some((id) => !design.parts.some((part) => part.id === id))) throw objectiveError('missing');
   if (![options.x, options.y].every((value) => Number.isFinite(value) && Math.abs(value) <= WORLD))
-    throw Error('Enter a destination within the workshop bounds.');
+    throw objectiveError('destination');
   const split = splitCustomDesign(design, locked, options.connections);
   const { initial, solution, ids, connections } = split;
-  if (!solution.length) throw Error('Leave at least one part for the player to place.');
+  if (!solution.length) throw customError('placeOne');
   requireCustomBuildPositions(buildArea, solution);
   const stock = customDraftStock(solution, initial.length, options.stock);
   const draft: PrivateMissionDraft = {

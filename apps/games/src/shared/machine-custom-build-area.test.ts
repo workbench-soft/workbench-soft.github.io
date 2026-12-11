@@ -49,12 +49,12 @@ describe('Custom mission construction area', () => {
     expect(await runPlayerAttempt(challenge, placed)).toMatchObject({ kind: 'solved' });
     expect(createPlayerAttempt(challenge, [{ ...placed[0], x: 500, y: 320 }]).placed).toHaveLength(1);
     const forged = { ...placed[0], x: 479.9 };
-    expect(() => createPlayerAttempt(challenge, [forged])).toThrow('construction area');
+    expect(() => createPlayerAttempt(challenge, [forged])).toThrow('custom-error:buildPlace');
     expect(() => decodePlayerAttempt({ ...createPlayerAttempt(challenge, placed), placed: [forged] })).toThrow(
-      'construction area',
+      'custom-error:buildPlace',
     );
     expect(() => createCustomDraft(design, { ...options, buildArea: { ...area, minX: 481 } })).toThrow(
-      'construction area',
+      'custom-error:buildPlace',
     );
     expect(customSearchCandidates(challenge, placed)).toEqual([]);
     expect(await searchCustomAlternative(createPlayerAttempt(challenge, placed))).toEqual({
@@ -73,8 +73,8 @@ describe('Custom mission construction area', () => {
       { ...area, extra: true },
       FULL_BUILD_AREA,
     ]) {
-      expect(() => reopenPrivateMission({ ...draft, buildArea })).toThrow('Invalid or unsupported private');
-      expect(() => decodePlayerChallenge({ ...challenge, buildArea })).toThrow('Invalid or unsupported player');
+      expect(() => reopenPrivateMission({ ...draft, buildArea })).toThrow('custom-error:file');
+      expect(() => decodePlayerChallenge({ ...challenge, buildArea })).toThrow('custom-error:file');
     }
   });
 });

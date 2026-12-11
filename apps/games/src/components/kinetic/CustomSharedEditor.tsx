@@ -6,8 +6,8 @@ import type { PrivateMissionEditor } from '../../shared/machine-custom-draft-imp
 import { remixCustomMission } from '../../shared/machine-custom-remix.ts';
 import { CustomMissionDraftPanel } from './CustomMissionDraftPanel.tsx';
 import { CustomPlayerPanel } from './CustomPlayerPanel.tsx';
-import { objectiveErrorText } from '../../kinetic/custom-objective-copy.ts';
 import { customShareCopy } from '../../kinetic/custom-share-copy.ts';
+import { customErrorText } from '../../kinetic/custom-error-copy.ts';
 
 type Props = { challenge: PlayerChallenge; revisionId: string; intro?: ComponentChildren; onClose: () => void };
 // Editor links and community listings both fork through the digest-checked revision ID.
@@ -23,7 +23,7 @@ export function CustomSharedEditor({ challenge, revisionId, intro, onClose }: Pr
       setDraft(editor);
       setMessage('');
     } catch (error) {
-      setMessage(error instanceof Error ? objectiveErrorText(error.message) : 'Unable to create private remix.');
+      setMessage(customErrorText(error));
     }
   }
   return (

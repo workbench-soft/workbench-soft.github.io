@@ -4,6 +4,7 @@ import type { CustomShareMode } from '../../shared/machine-custom-share-mode.ts'
 import { customShareLink, validCustomRevisionId } from '../../kinetic/custom-share-address.ts';
 import { customShareCopy } from '../../kinetic/custom-share-copy.ts';
 import { fill } from '../../kinetic/i18n/define.ts';
+import { customErrorText } from '../../kinetic/custom-error-copy.ts';
 
 export function useCustomShare(profileId: string, initialRevision = '', client?: CustomShareClient) {
   const api = useRef(client ?? customShareClient()).current;
@@ -56,7 +57,7 @@ export function useCustomShare(profileId: string, initialRevision = '', client?:
         setMessage(t.ready);
       }
     } catch (error) {
-      if (!controller.signal.aborted) setMessage(error instanceof Error ? error.message : 'Unable to update access.');
+      if (!controller.signal.aborted) setMessage(customErrorText(error));
     } finally {
       if (pending.current === controller) {
         pending.current = undefined;

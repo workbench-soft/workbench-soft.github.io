@@ -42,13 +42,13 @@ describe('Nearby search worker contract', () => {
       const { worker, controller, attempt, makeWorker } = fixture();
       const result = runCustomMissionWorker({ kind: 'search', attempt }, controller.signal, makeWorker);
       worker.reply(verdict);
-      await expect(result).rejects.toThrow(/Invalid|Unexpected/);
+      await expect(result).rejects.toThrow('custom-error:checker');
       expect(worker.terminate).toHaveBeenCalledOnce();
     }
     const { worker, controller, attempt, makeWorker } = fixture();
     const result = runCustomMissionWorker({ kind: 'attempt', attempt }, controller.signal, makeWorker);
     worker.reply({ kind: 'no-alternative' });
-    await expect(result).rejects.toThrow('Unexpected mission worker outcome');
+    await expect(result).rejects.toThrow('custom-error:checker');
   });
 
   it('dispatches search jobs to the actual shared solver', async () => {

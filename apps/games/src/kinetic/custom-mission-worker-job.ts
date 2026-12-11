@@ -4,11 +4,12 @@ import { decodePlayerAttempt } from '../shared/machine-custom-attempt-record.ts'
 import { runPlayerAttempt } from '../shared/machine-custom-player-attempt.ts';
 import { searchCustomAlternative } from '../shared/machine-custom-alternative.ts';
 import type { CustomMissionOutcome } from './custom-mission-worker-protocol.ts';
+import { customError } from '../shared/machine-custom-error.ts';
 
 // Use the same canonical inputs and physics as authoritative server replay.
 // Never send a private solution back as part of the local verification receipt.
 export async function executeCustomMissionJob(value: unknown): Promise<CustomMissionOutcome> {
-  if (!isMissionRecord(value) || Object.keys(value).length !== 2) throw Error('Invalid mission worker job.');
+  if (!isMissionRecord(value) || Object.keys(value).length !== 2) throw customError('checker');
   if (value.kind === 'draft' && Object.hasOwn(value, 'draft')) {
     const result = await preparePlayerChallenge(value.draft);
     return result.kind === 'solved' ? { kind: 'solved', ticks: result.ticks } : { kind: result.kind };
@@ -18,5 +19,5 @@ export async function executeCustomMissionJob(value: unknown): Promise<CustomMis
     return runPlayerAttempt(attempt.challenge, attempt.placed, undefined, attempt.wires);
   }
   if (value.kind === 'search' && Object.hasOwn(value, 'attempt')) return searchCustomAlternative(value.attempt);
-  throw Error('Invalid mission worker job.');
+  throw customError('checker');
 }

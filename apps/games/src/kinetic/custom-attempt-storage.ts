@@ -4,6 +4,7 @@ export { CUSTOM_ATTEMPT_LIMIT } from './custom-attempt-write.ts';
 import { decodeCustomAttempt, newCustomAttempt, type SavedCustomAttempt } from './custom-attempt-record.ts';
 import type { PlayerChallenge } from '../shared/machine-custom-player.ts';
 import type { Part } from '../shared/machine.ts';
+import { customError } from '../shared/machine-custom-error.ts';
 
 export type AttemptStoreKind = 'checkpoint' | 'recovery';
 const DATABASES = { checkpoint: 'kinetic-custom-attempts-v1', recovery: 'kinetic-custom-recovery-v1' };
@@ -37,12 +38,12 @@ export class CustomAttemptStorage {
   }
 
   async save(challenge: PlayerChallenge, placed: readonly Part[]) {
-    if (this.kind !== 'checkpoint') throw Error('Use the recovery writer for automatic saves.');
+    if (this.kind !== 'checkpoint') throw customError('saveKind');
     return commitCustomAttempt(this.db, newCustomAttempt(challenge, placed), false);
   }
 
   async writeRecovery(id: string, challenge: PlayerChallenge, placed: readonly Part[]) {
-    if (this.kind !== 'recovery') throw Error('Recovery cannot overwrite manual checkpoints.');
+    if (this.kind !== 'recovery') throw customError('saveKind');
     return commitCustomAttempt(this.db, newCustomAttempt(challenge, placed, id), true);
   }
 

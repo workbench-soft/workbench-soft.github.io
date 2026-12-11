@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import type { CustomPublicationClient } from '../../kinetic/custom-publication-client.ts';
 import { readCustomPublicationFiles } from '../../kinetic/custom-publication-files.ts';
 import { customPublicationCopy } from '../../kinetic/custom-publication-copy.ts';
+import { customErrorText } from '../../kinetic/custom-error-copy.ts';
 
 export function useCustomPublication(profileId: string, client: CustomPublicationClient) {
   const [draft, setDraft] = useState<File>();
@@ -41,7 +42,7 @@ export function useCustomPublication(profileId: string, client: CustomPublicatio
       setRevision(result.revisionId);
       setMessage(result.kind === 'existing' ? t.exists : t.saved);
     } catch (error) {
-      if (!controller.signal.aborted) setMessage(error instanceof Error ? error.message : 'Verification failed.');
+      if (!controller.signal.aborted) setMessage(customErrorText(error));
     } finally {
       if (pending.current === controller) {
         pending.current = undefined;

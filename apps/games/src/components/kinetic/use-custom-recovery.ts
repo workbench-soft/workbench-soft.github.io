@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Part } from '../../shared/machine.ts';
 import type { PlayerChallenge } from '../../shared/machine-custom-player.ts';
 import { withCustomAttempts } from '../../kinetic/custom-attempt-storage.ts';
+import { customErrorText } from '../../kinetic/custom-error-copy.ts';
 
 type RecoveryState = { kind: 'idle' | 'saving' | 'saved' | 'failed'; message: string };
 
@@ -35,7 +36,7 @@ export function useCustomRecovery(challenge: PlayerChallenge) {
           setState({ kind: 'saved', message: 'Recovery saved on this device.' });
       } catch (error) {
         if (mounted.current && sequence === generation.current) {
-          const detail = error instanceof Error ? error.message : 'Storage unavailable.';
+          const detail = customErrorText(error);
           setState({ kind: 'failed', message: 'Recovery not saved. ' + detail });
         }
       }

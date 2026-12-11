@@ -6,6 +6,7 @@ import { runCustomMissionWorker } from '../../kinetic/custom-mission-worker-clie
 import { nearbySearchMessage } from '../../kinetic/custom-mission-search-message.ts';
 import type { PlayerChallenge } from '../../shared/machine-custom-player.ts';
 import { useCustomRecovery } from './use-custom-recovery.ts';
+import { customErrorText } from '../../kinetic/custom-error-copy.ts';
 
 export function useCustomPlayer(challenge: PlayerChallenge, initial: Part[] = []) {
   const [placed, setPlaced] = useState<Part[]>(initial);
@@ -23,7 +24,7 @@ export function useCustomPlayer(challenge: PlayerChallenge, initial: Part[] = []
       setMessage('');
       return true;
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : 'Unable to edit attempt.');
+      setMessage(customErrorText(error));
       return false;
     }
   }
@@ -58,7 +59,7 @@ export function useCustomPlayer(challenge: PlayerChallenge, initial: Part[] = []
               : 'Goal not reached. Adjust your construction and try again.',
         );
     } catch (error) {
-      if (!controller.signal.aborted) setMessage(error instanceof Error ? error.message : 'Simulation failed.');
+      if (!controller.signal.aborted) setMessage(customErrorText(error));
     } finally {
       if (pending.current === controller) {
         pending.current = undefined;

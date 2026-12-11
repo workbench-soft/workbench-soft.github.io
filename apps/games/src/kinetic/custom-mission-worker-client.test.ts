@@ -37,7 +37,7 @@ describe('Mission worker lifecycle', () => {
     const { worker, run } = fixture();
     const result = run();
     worker.reply({ type: 'result', result: { kind: 'solved', ticks: 901 } });
-    await expect(result).rejects.toThrow('Invalid mission worker response');
+    await expect(result).rejects.toThrow('custom-error:checker');
     expect(worker.terminate).toHaveBeenCalledOnce();
   });
 
@@ -50,7 +50,7 @@ describe('Mission worker lifecycle', () => {
       () => worker as unknown as Worker,
     );
     worker.reply({ type: 'result', result: { kind: 'solved', ticks: 61 } });
-    await expect(result).rejects.toThrow('exceeded the selected time limit');
+    await expect(result).rejects.toThrow('custom-error:checkerTime');
     expect(worker.terminate).toHaveBeenCalledOnce();
   });
 
@@ -67,7 +67,7 @@ describe('Mission worker lifecycle', () => {
     vi.useFakeTimers();
     const { worker, run } = fixture();
     await Promise.all([
-      expect(run()).rejects.toThrow('Local verification timed out'),
+      expect(run()).rejects.toThrow('custom-error:timeout'),
       vi.advanceTimersByTimeAsync(CUSTOM_MISSION_JOB_TIMEOUT),
     ]);
     expect(worker.terminate).toHaveBeenCalledOnce();
@@ -83,7 +83,7 @@ describe('Mission worker lifecycle', () => {
     ).rejects.toThrow('Worker unavailable');
     const result = run();
     worker.dispatchEvent(new Event('error'));
-    await expect(result).rejects.toThrow('Mission worker failed');
+    await expect(result).rejects.toThrow('custom-error:checkerFailed');
     expect(worker.terminate).toHaveBeenCalledOnce();
   });
 });

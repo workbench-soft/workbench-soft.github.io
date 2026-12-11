@@ -2,8 +2,8 @@ import { useState } from 'preact/hooks';
 import type { PrivateMissionEditor } from '../../shared/machine-custom-draft-import.ts';
 import { readPrivateMission } from '../../kinetic/custom-mission-draft-file.ts';
 import { lineageCopy } from '../../kinetic/custom-lineage-copy.ts';
-import { objectiveErrorText } from '../../kinetic/custom-objective-copy.ts';
 import { CustomMissionDraftPanel } from './CustomMissionDraftPanel.tsx';
+import { customErrorText } from '../../kinetic/custom-error-copy.ts';
 
 type Props = { revisionId: string; disabled: boolean };
 // The author's own draft file holds the reference; the new draft names the selected revision.
@@ -18,7 +18,7 @@ export function CustomRevisionVersion({ revisionId, disabled }: Props) {
       setEditor({ ...opened, options: { ...opened.options, previousRevisionId: revisionId } });
       setMessage('');
     } catch (error) {
-      setMessage(error instanceof Error ? objectiveErrorText(error.message) : String(error));
+      setMessage(customErrorText(error));
     }
   }
   if (editor)

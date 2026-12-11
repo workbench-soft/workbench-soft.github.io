@@ -3,6 +3,7 @@ import { playerDesign } from './machine-custom-player-attempt.ts';
 import { mechanicalRunIssue } from './machine-run-validation.ts';
 import { solveCustomLevel } from './machine-custom-draft-verify.ts';
 import { customSearchCandidates, supportsCustomSearch } from './machine-custom-search-candidates.ts';
+import { customError } from './machine-custom-error.ts';
 
 export type CustomMissionSearchVerdict =
   | { kind: 'alternative'; candidateIndex: number; ticks: number }
@@ -16,8 +17,7 @@ export async function searchCustomAlternative(
   signal?.throwIfAborted();
   const { challenge, placed, wires } = decodePlayerAttempt(input);
   const candidates = customSearchCandidates(challenge, placed);
-  if (wires || !supportsCustomSearch(challenge, placed))
-    throw Error('Nearby search requires one support part in a small delivery scene.');
+  if (wires || !supportsCustomSearch(challenge, placed)) throw customError('nearby');
   const initial = playerDesign(challenge, []);
   const initialIssue = mechanicalRunIssue(initial, -1);
   if (initialIssue) throw Error(initialIssue);

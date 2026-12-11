@@ -21,11 +21,11 @@ describe('Private mission library client', () => {
       body: JSON.stringify({ expectedProfileId: profileId }),
     });
     request.mockResolvedValueOnce(Response.json({ revisions: [item, item] }));
-    await expect(client.list(profileId, signal)).rejects.toThrow('Duplicate');
+    await expect(client.list(profileId, signal)).rejects.toThrow('custom-error:response');
     request.mockResolvedValueOnce(Response.json({ revisions: [{ ...item, reference: [] }] }));
-    await expect(client.list(profileId, signal)).rejects.toThrow('Invalid private mission summary');
+    await expect(client.list(profileId, signal)).rejects.toThrow('custom-error:response');
     request.mockResolvedValueOnce(new Response(null, { status: 403 }));
-    await expect(client.list(profileId, signal)).rejects.toThrow('Profile session changed');
+    await expect(client.list(profileId, signal)).rejects.toThrow('custom-error:session');
   });
 
   it('downloads only the exact content-addressed player challenge', async () => {
@@ -37,8 +37,8 @@ describe('Private mission library client', () => {
     request.mockResolvedValueOnce(Response.json({ revision }));
     expect(await client.read(profileId, revisionId, signal)).toEqual(challenge);
     request.mockResolvedValueOnce(Response.json({ revision: { ...revision, reference: [] } }));
-    await expect(client.read(profileId, revisionId, signal)).rejects.toThrow('Invalid private revision');
+    await expect(client.read(profileId, revisionId, signal)).rejects.toThrow('custom-error:response');
     request.mockResolvedValueOnce(Response.json({ revision }));
-    await expect(client.read(profileId, 'a'.repeat(64), signal)).rejects.toThrow('Invalid private revision');
+    await expect(client.read(profileId, 'a'.repeat(64), signal)).rejects.toThrow('custom-error:response');
   });
 });

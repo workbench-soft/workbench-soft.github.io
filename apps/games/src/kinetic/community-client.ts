@@ -7,6 +7,7 @@ import {
 import { isReportReason, isReportResult, type ReportReason } from '../shared/machine-community-rules.ts';
 import { decodePlayerChallenge } from '../shared/machine-custom-player-import.ts';
 import { digest } from '../shared/machine-mission-rule-digest.ts';
+import { customError } from '../shared/machine-custom-error.ts';
 
 const ROOT = '/games/profile/kinetic/community-';
 
@@ -23,10 +24,10 @@ export function communityClient(request = fetch) {
       signal: AbortSignal.any([signal, AbortSignal.timeout(15_000)]),
     });
     if (action === 'list' && response.status === 404) return;
-    if (response.status === 404) throw Error('This mission is no longer available. Refresh the catalog.');
-    if (response.status === 403 || response.status === 409) throw Error('Your profile session changed. Sign in again.');
-    if (response.status === 429) throw Error('Community service busy. Try again shortly.');
-    if (!response.ok) throw Error('Community service unavailable. Try again.');
+    if (response.status === 404) throw customError('missionGone');
+    if (response.status === 403 || response.status === 409) throw customError('session');
+    if (response.status === 429) throw customError('busy');
+    if (!response.ok) throw customError('down');
     return response;
   }
   return {
@@ -39,9 +40,9 @@ export function communityClient(request = fetch) {
     },
     async read(summary: CommunitySummary, signal: AbortSignal) {
       const response = await post('read', { listingId: summary.listingId }, signal);
-      if (!response) throw Error('Mission unavailable.');
+      if (!response) throw customError('down');
       const value: unknown = await response.json();
-      if (!isMissionRecord(value) || !isMissionRecord(value.revision)) throw Error('Invalid community revision.');
+      if (!isMissionRecord(value) || !isMissionRecord(value.revision)) throw customError('response');
       const challenge = decodePlayerChallenge(value.revision.challenge);
       const revisionId = await digest(challenge);
       if (
@@ -49,20 +50,20 @@ export function communityClient(request = fetch) {
         !matchesMissionValue(value, { revision: { schemaVersion: 1, revisionId, challenge } }) ||
         !matchesMissionValue(communitySummary(summary.listingId, revisionId, challenge), summary)
       )
-        throw Error('Community revision does not match the selected listing.');
+        throw customError('response');
       return challenge;
     },
     async report(profileId: string, listingId: string, reason: ReportReason, signal: AbortSignal) {
-      if (!isReportReason(reason)) throw Error('Select a valid reporting reason.');
+      if (!isReportReason(reason)) throw customError('reason');
       const response = await post('report', { expectedProfileId: profileId, listingId, reason }, signal, true);
-      if (!response) throw Error('Reporting unavailable.');
+      if (!response) throw customError('down');
       const value: unknown = await response.json();
       if (
         !isMissionRecord(value) ||
         !isReportResult(value.result) ||
         !matchesMissionValue(value, { result: value.result })
       )
-        throw Error('Invalid community report response.');
+        throw customError('response');
       return value.result;
     },
   };

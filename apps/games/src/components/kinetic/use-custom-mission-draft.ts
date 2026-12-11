@@ -4,8 +4,8 @@ import { createCustomDraft, type CustomDraftOptions } from '../../shared/machine
 import { downloadPrivateMission, downloadPlayerMission } from '../../kinetic/custom-mission-draft-file.ts';
 import { runCustomMissionWorker } from '../../kinetic/custom-mission-worker-client.ts';
 import { customTickLimit } from '../../shared/machine-custom-time.ts';
-import { objectiveErrorText } from '../../kinetic/custom-objective-copy.ts';
 import { customAuthoringCopy } from '../../kinetic/custom-authoring-copy.ts';
+import { customErrorText } from '../../kinetic/custom-error-copy.ts';
 export function useCustomMissionDraft(design: Blueprint, initial?: CustomDraftOptions) {
   const t = customAuthoringCopy();
   const [options, setOptions] = useState<CustomDraftOptions>(
@@ -32,7 +32,7 @@ export function useCustomMissionDraft(design: Blueprint, initial?: CustomDraftOp
       downloadPrivateMission(createCustomDraft(design, options));
       setMessage(t.exported);
     } catch (error) {
-      setMessage(error instanceof Error ? objectiveErrorText(error.message) : 'Unable to export draft.');
+      setMessage(customErrorText(error));
     }
   }
   async function verify(exportPlayer = false) {
@@ -60,8 +60,7 @@ export function useCustomMissionDraft(design: Blueprint, initial?: CustomDraftOp
             : t.count(t.unsolved, customTickLimit(draft.maxTicks)),
       );
     } catch (error) {
-      if (!controller.signal.aborted)
-        setMessage(error instanceof Error ? objectiveErrorText(error.message) : 'Validation failed.');
+      if (!controller.signal.aborted) setMessage(customErrorText(error));
     } finally {
       if (pending.current === controller) {
         pending.current = undefined;

@@ -3,6 +3,7 @@ import type { PlayerChallenge } from '../../shared/machine-custom-player.ts';
 import type { Part } from '../../shared/machine.ts';
 import { downloadPlayerAttempt } from '../../kinetic/custom-player-file.ts';
 import { withCustomAttempts } from '../../kinetic/custom-attempt-storage.ts';
+import { customErrorText } from '../../kinetic/custom-error-copy.ts';
 
 type Props = { challenge: PlayerChallenge; placed: readonly Part[]; disabled: boolean };
 export function CustomPlayerSave({ challenge, placed, disabled }: Props) {
@@ -25,10 +26,7 @@ export function CustomPlayerSave({ challenge, placed, disabled }: Props) {
       await withCustomAttempts((store) => store.save(challenge, placed));
       if (pending.current === request) setMessage('Checkpoint saved on this device. Later edits need a new save.');
     } catch (error) {
-      if (pending.current === request)
-        setMessage(
-          error instanceof Error ? error.message : 'Storage unavailable. Your current construction is unchanged.',
-        );
+      if (pending.current === request) setMessage(customErrorText(error));
     } finally {
       if (pending.current === request) {
         pending.current = undefined;
@@ -42,7 +40,7 @@ export function CustomPlayerSave({ challenge, placed, disabled }: Props) {
       downloadPlayerAttempt(challenge, placed);
       setMessage('Attempt file exported. Reopen it to continue and test again.');
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : 'Unable to export attempt.');
+      setMessage(customErrorText(error));
     }
   }
   return (

@@ -60,7 +60,7 @@ describe('Community publication review', () => {
   it('rejects unsafe text and never indexes a failed storage write', async () => {
     const unsafe = await fixture('<script>bad</script>');
     await expect(unsafe.review.submit(owner, unsafe.revision.revisionId, unsafe.privateStore)).rejects.toThrow(
-      'plain text',
+      'custom-error:plainText',
     );
     expect(await unsafe.catalog.list()).toEqual([]);
     const { privateStore, revision, memory, review, catalog } = await fixture();

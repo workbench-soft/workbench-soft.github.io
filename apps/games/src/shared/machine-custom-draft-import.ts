@@ -9,12 +9,14 @@ import { customDraftStock, customStockOverride } from './machine-custom-stock.ts
 import { isCustomTickLimit } from './machine-custom-time.ts';
 import { extraGoalsFromLevel } from './machine-custom-goals.ts';
 import { connectionOverride, connectionUse, customLinks, levelConnections } from './machine-custom-connections.ts';
+import { customError } from './machine-custom-error.ts';
+import { parseCustomJson } from './machine-custom-json.ts';
 
-export const PRIVATE_MISSION_BYTES = 256 * 1024;
+export { PRIVATE_MISSION_BYTES } from './machine-custom-json.ts';
 export type PrivateMissionEditor = { design: Blueprint; options: CustomDraftOptions };
 
 function invalid(): never {
-  throw Error('Invalid or unsupported private delivery mission.');
+  throw customError('file');
 }
 
 // Only the v1 authoring format is supported. Rebuild
@@ -88,12 +90,6 @@ export function reopenPrivateMission(value: unknown): PrivateMissionEditor {
 }
 
 export function parsePrivateMission(raw: string): PrivateMissionEditor {
-  if (new TextEncoder().encode(raw).length > PRIVATE_MISSION_BYTES) throw Error('Private mission file is too large.');
-  let value: unknown;
-  try {
-    value = JSON.parse(raw);
-  } catch {
-    throw Error('Invalid private mission JSON.');
-  }
+  const value = parseCustomJson(raw);
   return reopenPrivateMission(value);
 }
