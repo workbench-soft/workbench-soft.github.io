@@ -11,7 +11,7 @@ export default {
   saving: 'GUARDANDO…',
   reset: 'Restablecer simulación',
   stepTitle: 'Avanzar exactamente un paso físico',
-  stepAria: 'Avanzar la simulación una sexagésima de segundo',
+  stepAria: 'Paso: avanzar la simulación una sexagésima de segundo',
   step: 'Paso',
   pause: 'Pausar simulación',
   shortcuts: 'Atajos de teclado del lienzo',
