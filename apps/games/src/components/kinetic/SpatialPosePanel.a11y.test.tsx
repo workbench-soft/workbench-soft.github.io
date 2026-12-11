@@ -1,9 +1,8 @@
 // @vitest-environment jsdom
 import { render } from 'preact';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import type { Pose } from '../../kinetic/spatial/inspector-fields.ts';
+import { readField, type Pose } from '../../kinetic/spatial/inspector-fields.ts';
 import { IDENTITY } from '../../kinetic/spatial/types.ts';
-import { readField } from '../../kinetic/spatial/inspector-fields.ts';
 import { preciseCopy } from '../../kinetic/precise-copy.ts';
 import { SpatialPosePanel } from './SpatialPosePanel.tsx';
 
