@@ -1462,7 +1462,8 @@ superseded by #800.
 - **G05** гвоздь, доска, свободное колесо и верёвки на концах качелей: [#1686](https://github.com/workbench-soft/workbench-soft.github.io/pull/1686), merge `d08121cd`.
 - **G11** ножницы, иголка, чёртик из коробки, ящик-задержка, заводная игрушка и чайник; шар лопается от иглы, пули, огня, ножниц и шестерни. Шесть миссий −367…−372.
 - **Kinetic browser quality** снова зелёный на `0666a2f0` после [#1689](https://github.com/workbench-soft/workbench-soft.github.io/pull/1689).
-- **Workshop Classics** G06 и G09 теперь на main; глава больше их не ждёт.
+- **G11, merge** [#1691](https://github.com/workbench-soft/workbench-soft.github.io/pull/1691), merge `e18aefab`. Проверка на main `c473a82a`, который его содержит: Games, включая выкладку, W04 browser engines, Kinetic browser quality, benchmark, private mission acceptance, Pages и Generator V2 прошли 2026-12-11.
+- **Workshop Classics** глава 13 кураторской кампании, 15 миссий −384…−398 в ветке `kinetic-w18-classics`. Каждая цепь выигрывает с эталоном, проигрывает с пустой сценой и без любой связи и выигрывает при сдвиге каждой детали эталона на ±4 px и ±0,03 рад.
 - **Не проверено** ручная приёмка на устройствах и экранных читалках; луч в объёмном режиме раздела 14.
 
 ## Что остаётся

@@ -11,6 +11,7 @@ import { AIR_MISSIONS } from './machine-air-missions.ts';
 import { ANIMAL_MISSIONS } from './machine-animal-missions.ts';
 import { MONKEY_MISSIONS } from './machine-monkey-missions.ts';
 import { LAMP_MISSIONS } from './machine-lamp-missions.ts';
+import { WORKSHOP_MISSIONS } from './workshop/missions.ts';
 
 /**
  * The newest authored missions, in their published order. Mission IDs come
@@ -31,4 +32,5 @@ export const TAIL_MISSIONS = [
   ...ANIMAL_MISSIONS,
   ...MONKEY_MISSIONS,
   ...LAMP_MISSIONS,
+  ...WORKSHOP_MISSIONS,
 ];
