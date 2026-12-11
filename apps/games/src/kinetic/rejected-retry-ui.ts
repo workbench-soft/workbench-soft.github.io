@@ -1,10 +1,10 @@
 import type { EditorState } from './state.ts';
 import type { RejectedEdit } from './rejected-edit.ts';
 import { previewRetry } from './rejected-retry.ts';
-import { getLevel } from '../shared/machine-levels.ts';
 import { fill } from './i18n/define.ts';
 import { libraryEntryCopy } from './library-entry-copy.ts';
 import { editNoticeCopy } from './edit-notice-copy.ts';
+import { missionTitle } from './mission-level-text.ts';
 
 export function retryRejected(s: EditorState, draft: RejectedEdit): string {
   const copy = editNoticeCopy();
@@ -14,7 +14,7 @@ export function retryRejected(s: EditorState, draft: RejectedEdit): string {
   }
   const preview = previewRetry(draft, s.design, s.level);
   if ('reason' in preview) return preview.reason;
-  const mission = getLevel(s.level)?.title ?? libraryEntryCopy().sandbox;
+  const mission = missionTitle(s.level) ?? libraryEntryCopy().sandbox;
   if (!confirm(fill(copy.confirm, { label: preview.label, mission }))) {
     return copy.retryCancelled;
   }

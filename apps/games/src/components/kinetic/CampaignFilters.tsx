@@ -1,4 +1,5 @@
 import { CAMPAIGN_CHAPTERS, CURATED_CAMPAIGN } from '../../shared/machine-curated-campaign.ts';
+import { chapterCopy } from '../../kinetic/chapter-copy.ts';
 import type { CampaignFilters as Filters } from '../../kinetic/campaign-browser-model.ts';
 import { campaignBrowserCopy } from './campaign-browser-copy.ts';
 import { chapterCopy } from '../../kinetic/chapter-copy.ts';

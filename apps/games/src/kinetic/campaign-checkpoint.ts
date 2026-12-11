@@ -1,5 +1,5 @@
 import { decodeBackup } from '../shared/machine-blueprint-backup.ts';
-import { getLevel } from '../shared/machine-levels.ts';
+import { missionTitle } from './mission-level-text.ts';
 import { openBackups } from './blueprint-backup-storage.ts';
 import type { EditorState } from './state.ts';
 import { el } from './dom.ts';
@@ -30,7 +30,7 @@ export async function saveCampaignCheckpoint(s: EditorState) {
     savedAt: Date.now(),
     level: s.level,
     design: s.design,
-    name: checkpointName(getLevel(s.level)?.title),
+    name: checkpointName(missionTitle(s.level)),
   });
   const db = await openBackups();
   try {

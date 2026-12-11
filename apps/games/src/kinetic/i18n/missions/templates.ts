@@ -4,13 +4,11 @@ import { V2_PATTERNS } from '../../../shared/machine-v2-patterns.ts';
 /** Payloads the procedural campaign can pick; see `machine-campaign.ts`. */
 export const CAMPAIGN_PAYLOADS = ['ball', 'steel', 'cork', 'marble'] as const;
 
-/** Difficulty names the generators and the curated campaign show. */
+/**
+ * Difficulty names only the generators show. The five campaign ranks
+ * (Foundation to Master) come from `map-copy.ts`.
+ */
 export const DIFFICULTIES = [
-  'Foundation',
-  'Apprentice',
-  'Engineer',
-  'Inventor',
-  'Master',
   'Discovery',
   'Workshop',
   'Mechanics',
