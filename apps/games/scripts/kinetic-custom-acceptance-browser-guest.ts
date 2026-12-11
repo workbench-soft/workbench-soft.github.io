@@ -71,9 +71,17 @@ async function placeBeam(page: Page) {
   await page.getByText('Recovery saved on this device.', { exact: true }).waitFor();
 }
 
-export async function verifyPlayer(page: Page) {
-  assert.equal(await page.getByRole('button', { name: 'Create private remix draft' }).count(), 0);
+export async function verifyPlayer(page: Page, access: 'player' | 'community' = 'player') {
+  const remix = page.getByRole('button', { name: 'Create private remix draft' });
+  if (access === 'community') {
+    await remix.waitFor();
+    assert.equal(await remix.isDisabled(), true, 'A remix requires an original player contribution');
+  } else {
+    assert.equal(await remix.count(), 0, 'Private player links do not permit remixing');
+  }
   await placeBeam(page);
+  if (access === 'community') await remix.and(page.locator(':enabled')).waitFor();
+  else assert.equal(await remix.count(), 0);
   await page.getByRole('button', { name: 'Test construction' }).press('Enter');
   await page.getByText(/^Solved locally in \d+ ticks!$/).waitFor();
   await accessibilitySmoke([page]);
