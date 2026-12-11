@@ -52,7 +52,9 @@ export function receiveMode(s: EditorState, msg: Record<string, unknown>, socket
     if (NOTICE_CODES.includes(code)) updateFeedback('notice', modeCopy()[code]);
     return true;
   }
-  if (msg.t === 'peers' && views.get(s)?.state.phase === 'playing') sendMode(s, { t: 'mode-wake' });
+  const current = views.get(s)?.state;
+  if (msg.t === 'peers' && current && current.mode !== 'free' && current.phase === 'playing')
+    sendMode(s, { t: 'mode-wake' });
   if (msg.t !== 'mode' || !msg.state || typeof msg.now !== 'number') return false;
   const view: ModeView = {
     state: msg.state as ModeState,

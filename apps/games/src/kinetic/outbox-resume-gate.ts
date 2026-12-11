@@ -14,8 +14,8 @@ export class ResumeGate {
   private timer?: ReturnType<typeof setTimeout>;
   private cause?: DraftCause;
 
-  start(flight: EditFlight, link: Link, lastRev: number, expire: () => void) {
-    if (this.started) return;
+  start(flight: EditFlight, link: Link, lastRev: number | undefined, expire: () => void) {
+    if (this.started || lastRev === undefined) return;
     this.started = true;
     if (!link.resume || !flight.pending) return;
     flight.holding = true;

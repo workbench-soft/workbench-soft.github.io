@@ -50,6 +50,7 @@ export async function historyGroupReplay(source: Page, peers: HistoryWatch[], id
     await guest.reload();
     await connected(guest);
     await guest.locator('#save-status[data-status="waiting"]').waitFor({ state: 'attached' });
+    await until(() => faults.resumeRequests > 0, 'Legacy room ignores the resume handshake');
     await selectGroup(guest, ids);
     assert.equal(await guest.locator('#duplicate').isDisabled(), true);
     assert.equal(await guest.locator('#delete').isDisabled(), true);
@@ -66,6 +67,7 @@ export async function historyGroupReplay(source: Page, peers: HistoryWatch[], id
       () => watch.acknowledgements.includes(original.commandId!) && watch.commands.length >= held + 1,
       'Capability return recovers the original group receipt',
     );
+    assert.ok(faults.resumeRequests >= 2, 'Both reconnects negotiate before legacy replay');
     for (const command of watch.commands.filter((entry) => entry.commandId === original.commandId))
       assert.deepEqual(command, original, 'Replay retains original IDs, bases, displacement and expected revision');
     historyAtomic(before, copied, watches, starts);
