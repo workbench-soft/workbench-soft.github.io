@@ -1126,7 +1126,9 @@ flag in `scripts/kinetic-community-deploy-policy.ts` and passes that planned
 value to Wrangler. Like the private publication marker,
 `COMMUNITY_ACTIVATION_PENDING` is a reviewed config field, not a Worker binding.
 
-To switch community on:
+To switch community on, run
+`scripts/person-steps/kinetic-community-activation.ps1`, which walks steps 1
+and 2 and opens the PR for review:
 
 1. **Moderator** the owner sets the GitHub Actions secret
    `KINETIC_COMMUNITY_MODERATOR_PROFILE_ID`, deploys with community still off
