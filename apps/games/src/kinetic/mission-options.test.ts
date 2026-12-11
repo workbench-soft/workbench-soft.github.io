@@ -5,7 +5,7 @@ import { v2LevelId, v2Seed, V2_COUNT } from '../shared/machine-v2-id.ts';
 
 describe('Mission selector options', () => {
   it('preserves unique stable IDs and the authored title', () => {
-    const options = missionGroups.flatMap((group) => group.options);
+    const options = missionGroups().flatMap((group) => group.options);
     expect(new Set(options.map(({ id }) => id)).size).toBe(options.length);
     expect(options.find(({ id }) => id === -2)?.label).toBe('Hamster express');
     for (const { id } of options) expect(currentMissionOption(id)).toBeUndefined();
@@ -25,7 +25,7 @@ describe('Mission selector options', () => {
   });
 
   it('labels diverse V2 recommendations with their real seeds and restores an unlisted seed', () => {
-    const options = missionGroups.find((group) => group.label === 'Generator V2')!.options;
+    const options = missionGroups().find((group) => group.label === 'Generator V2')!.options;
     expect(options).toHaveLength(100);
     expect(v2Seed(options[0].id)).toBe(1);
     expect(options.some(({ id }) => v2Seed(id) > 100)).toBe(true);
