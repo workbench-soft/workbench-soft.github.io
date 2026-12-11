@@ -71,7 +71,10 @@ export async function depthSmoke(a: Page, b: Page) {
     ['yaw', yaw + 15],
     ['roll', roll],
   ];
+  // The editor takes one room edit at a time and refuses the next until the room confirms the last.
+  const saved = () => a.locator('#save-status[data-status="saved"]').waitFor();
   for (const [name, value] of typed) {
+    await saved();
     await a.locator('#spatial-' + name).fill(String(value));
     await a.locator('#spatial-' + name).press('Tab');
     await a.waitForFunction(
@@ -79,10 +82,10 @@ export async function depthSmoke(a: Page, b: Page) {
       [name, value] as const,
     );
   }
-  await a.locator('#save-status[data-status="saved"]').waitFor();
+  await saved();
   await turnTo(a, 'Shift+T', yaw);
   assert.ok(Math.abs((await field(a, 'z')) - z) < 0.6 && Math.abs((await field(a, 'roll')) - roll) < 0.6);
-  await a.locator('#save-status[data-status="saved"]').waitFor();
+  await saved();
   await b.locator('#play').tap();
   for (const page of [b, a]) await page.locator('#victory').waitFor({ state: 'visible' });
   await a.locator('#reset').press('Enter');

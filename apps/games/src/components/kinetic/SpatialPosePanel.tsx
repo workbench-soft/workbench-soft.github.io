@@ -15,8 +15,8 @@ type Props = {
   summary: string;
   enabled: boolean;
   locale?: string;
-  /** Sends the new pose; returns an error to show, or '' once sent. */
-  onApply: (pose: Pose) => string;
+  /** Sends the new pose; false when the editor refused it and its notice says why. */
+  onApply: (pose: Pose) => boolean;
 };
 
 /** Exact x, y, z, yaw, pitch and roll of the selected part in a spatial mission. */
@@ -26,9 +26,11 @@ export function SpatialPosePanel({ pose, summary, enabled, locale, onApply }: Pr
   const apply = (field: PoseField, input: HTMLInputElement) => {
     if (!pose) return;
     const result = writeField(pose, field, input.value);
-    const error = 'pose' in result ? onApply(result.pose) : copy.fieldError(result);
+    const error = 'pose' in result ? '' : copy.fieldError(result);
     input.setAttribute('aria-invalid', String(!!error));
     setStatus(error ? `${copy.fields[field]}: ${error}` : '');
+    // A refused edit shows the pose the room still holds, not the typed one.
+    if ('pose' in result && !onApply(result.pose)) input.value = String(readField(pose, field));
   };
   return (
     <details class="precise-panel" lang={copy.lang} open>
