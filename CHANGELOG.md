@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- The website's not-found page explains the error in its main heading and names the logo's home destination for assistive technology.
+
 - Kinetic fans blow harder in dense air and softer in thin air, and a pressed bellows shows its puff of air in 2D and 3D.
 - Kinetic light works in spatial 3D designs: sun windows, flashlights, mirrors, prisms and magnifiers trace their beams through the 3D world, a magnifier lights a fuse in depth, and the 3D editor draws the beams.
 - Kinetic conveyors run as a loop: the top carries objects forward and the underside carries what presses on it back. Conveyors show both runs in 2D and 3D.
