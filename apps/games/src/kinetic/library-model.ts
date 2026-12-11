@@ -2,7 +2,7 @@ import { PARTS, type Kind, type Part } from '../shared/machine.ts';
 import { getLevel } from '../shared/machine-levels.ts';
 import { inventorySnapshot } from '../shared/machine-inventory.ts';
 import { libraryMetadata, libraryNormalize } from './library-metadata.ts';
-import { libraryCopy } from './library-copy.ts';
+import { libraryRowCopy } from './library-row-copy.ts';
 import { countText } from './i18n/count-text.ts';
 
 export type LibraryRow = { kind: Kind; allowed: boolean; available: number; label: string };
@@ -19,7 +19,7 @@ const kinds = Object.keys(PARTS) as Kind[];
 export function libraryRows(parts: Part[], level: number): LibraryRow[] {
   const inventory = getLevel(level)?.inventory;
   const remaining = inventorySnapshot(parts, level);
-  const t = libraryCopy();
+  const t = libraryRowCopy();
   return kinds.map((kind) => {
     const available = remaining(kind);
     const allowed = !inventory || Object.hasOwn(inventory, kind);

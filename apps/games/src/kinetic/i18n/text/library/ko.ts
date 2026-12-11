@@ -1,20 +1,33 @@
-import { forms } from '../../count-text.ts';
-import type en from './en.ts';
+import type { LibraryText } from './en.ts';
 
+/** Korean text for `library-copy.ts`. */
 export default {
-  families: {
-    balls: '공',
-    planks: '판과 레일',
-    blocks: '블록과 추',
-    motors: '모터와 구동',
-    linkages: '기계 연결',
-    electricity: '전기',
-    air: '공기와 자석',
-    targets: '목표와 용기',
-    toys: '장난감',
+  lessonParts: '현재 연습에서 쓰는 부품입니다.',
+  showAll: {
+    one: '부품 {n}개 모두 보기',
+    few: '부품 {n}개 모두 보기',
+    many: '부품 {n}개 모두 보기',
+    other: '부품 {n}개 모두 보기',
   },
-  notInMission: '이 미션에서 쓸 수 없어요',
-  left: forms('{n}개 남음', '{n}개 남음'),
-  sceneLimit: '장면 한도에 도달했어요',
-  dragCancelled: '작업실이나 미리보기가 바뀌어 배치 드래그를 취소했어요.',
-} satisfies typeof en;
+  availableOnly: '사용 가능만',
+  showUnavailable: '사용 불가 부품 보기',
+  findOrFilter: '부품 찾기 또는 필터',
+  category: '부품 분류',
+  allCategories: '모든 분류',
+  categories: {
+    Payload: '화물',
+    Structure: '구조',
+    Power: '동력',
+  },
+  collection: '부품 모음',
+  lesson: '레슨 부품',
+  all: '모든 부품',
+  favorites: '즐겨찾기',
+  recent: '최근',
+  find: '부품 찾기',
+  placeholder: '이름, 재료 또는 용도',
+  searchHelp: '영어로 검색하세요. 예: “wood”, “cog”, “lift”. 크기는 장면 픽셀 단위입니다.',
+  expandAll: '모두 펼치기',
+  collapseAll: '모두 접기',
+  connect: '＋ 부품 연결',
+} satisfies LibraryText;

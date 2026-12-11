@@ -1,20 +1,33 @@
-import { forms } from '../../count-text.ts';
-import type en from './en.ts';
+import type { LibraryText } from './en.ts';
 
+/** Norwegian text for `library-copy.ts`. */
 export default {
-  families: {
-    balls: 'Kuler',
-    planks: 'Planker og skinner',
-    blocks: 'Blokker og vekter',
-    motors: 'Motorer og drivverk',
-    linkages: 'Mekaniske ledd',
-    electricity: 'Elektrisitet',
-    air: 'Luft og magneter',
-    targets: 'Mål og beholdere',
-    toys: 'Leker',
+  lessonParts: 'Dette er delene i den gjeldende øvelsen.',
+  showAll: {
+    one: 'Vis alle {n} del',
+    few: 'Vis alle {n} deler',
+    many: 'Vis alle {n} deler',
+    other: 'Vis alle {n} deler',
   },
-  notInMission: 'Ikke i dette oppdraget',
-  left: forms('{n} igjen', '{n} igjen'),
-  sceneLimit: 'Scenegrensen er nådd',
-  dragCancelled: 'Plasseringen ble avbrutt fordi verkstedet eller forhåndsvisningen endret seg.',
-} satisfies typeof en;
+  availableOnly: 'Bare tilgjengelige',
+  showUnavailable: 'Vis utilgjengelige deler',
+  findOrFilter: 'Finn eller filtrer deler',
+  category: 'Delkategori',
+  allCategories: 'Alle kategorier',
+  categories: {
+    Payload: 'Last',
+    Structure: 'Struktur',
+    Power: 'Kraft',
+  },
+  collection: 'Delsamling',
+  lesson: 'Øvelsesdeler',
+  all: 'Alle deler',
+  favorites: 'Favoritter',
+  recent: 'Nylige',
+  find: 'Finn deler',
+  placeholder: 'Navn, materiale eller formål',
+  searchHelp: 'Søk på engelsk, for eksempel «wood», «cog» eller «lift». Størrelse vises i scenepiksler.',
+  expandAll: 'Vis alle',
+  collapseAll: 'Skjul alle',
+  connect: '＋ Koble deler',
+} satisfies LibraryText;

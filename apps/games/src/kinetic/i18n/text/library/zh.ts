@@ -1,20 +1,33 @@
-import { forms } from '../../count-text.ts';
-import type en from './en.ts';
+import type { LibraryText } from './en.ts';
 
+/** Chinese text for `library-copy.ts`. */
 export default {
-  families: {
-    balls: '球',
-    planks: '木板与轨道',
-    blocks: '方块与重物',
-    motors: '电机与驱动',
-    linkages: '机械连杆',
-    electricity: '电路',
-    air: '气动与磁力',
-    targets: '目标与容器',
-    toys: '玩具',
+  lessonParts: '这些是当前练习使用的零件。',
+  showAll: {
+    one: '显示全部 {n} 个零件',
+    few: '显示全部 {n} 个零件',
+    many: '显示全部 {n} 个零件',
+    other: '显示全部 {n} 个零件',
   },
-  notInMission: '本任务不可用',
-  left: forms('剩余 {n}', '剩余 {n}'),
-  sceneLimit: '已达场景上限',
-  dragCancelled: '工坊或预览已更改，放置拖动已取消。',
-} satisfies typeof en;
+  availableOnly: '仅显示可用',
+  showUnavailable: '显示不可用零件',
+  findOrFilter: '查找或筛选零件',
+  category: '零件类别',
+  allCategories: '所有类别',
+  categories: {
+    Payload: '载荷',
+    Structure: '结构',
+    Power: '动力',
+  },
+  collection: '零件集合',
+  lesson: '课程零件',
+  all: '全部零件',
+  favorites: '收藏',
+  recent: '最近使用',
+  find: '查找零件',
+  placeholder: '名称、材料或用途',
+  searchHelp: '请用英文搜索，如“wood”“cog”或“lift”。尺寸以场景像素显示。',
+  expandAll: '全部展开',
+  collapseAll: '全部收起',
+  connect: '＋ 连接零件',
+} satisfies LibraryText;

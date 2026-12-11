@@ -3,7 +3,7 @@ import type { PartSpec } from '../shared/machine-materials.ts';
 import { GOAL_PARTS } from '../shared/machine-goal-catalog.ts';
 import { TOY_PARTS } from '../shared/machine-toy-catalog.ts';
 import type { LibraryRow } from './library-model.ts';
-import { libraryCopy } from './library-copy.ts';
+import { libraryRowCopy } from './library-row-copy.ts';
 
 const families = ['balls', 'planks', 'blocks', 'motors', 'linkages', 'electricity', 'air', 'targets', 'toys'] as const;
 
@@ -39,7 +39,7 @@ export function libraryFamily(kind: Kind): LibraryFamily {
 const familyByKind = new Map((Object.keys(PARTS) as Kind[]).map((kind) => [kind, libraryFamily(kind)]));
 
 export function groupLibraryRows(rows: readonly LibraryRow[]) {
-  const labels = libraryCopy().families;
+  const labels = libraryRowCopy().families;
   const groups = families.map((family) => ({ family, label: labels[family], rows: [] as LibraryRow[] }));
   const byFamily = new Map(groups.map((group) => [group.family, group.rows]));
   for (const row of rows) byFamily.get(familyByKind.get(row.kind)!)!.push(row);

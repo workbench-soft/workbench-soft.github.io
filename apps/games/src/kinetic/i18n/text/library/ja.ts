@@ -1,20 +1,33 @@
-import { forms } from '../../count-text.ts';
-import type en from './en.ts';
+import type { LibraryText } from './en.ts';
 
+/** Japanese text for `library-copy.ts`. */
 export default {
-  families: {
-    balls: 'ボール',
-    planks: '板とレール',
-    blocks: 'ブロックとおもり',
-    motors: 'モーターと駆動',
-    linkages: '機械リンク',
-    electricity: '電気',
-    air: '空気と磁石',
-    targets: 'ターゲットと容器',
-    toys: 'おもちゃ',
+  lessonParts: '現在の練習で使う部品です。',
+  showAll: {
+    one: '全 {n} 個の部品を表示',
+    few: '全 {n} 個の部品を表示',
+    many: '全 {n} 個の部品を表示',
+    other: '全 {n} 個の部品を表示',
   },
-  notInMission: 'このミッションでは使えません',
-  left: forms('残り {n}', '残り {n}'),
-  sceneLimit: 'シーンの上限に達しました',
-  dragCancelled: '工房かプレビューが変わったため、配置のドラッグを取り消しました。',
-} satisfies typeof en;
+  availableOnly: '使える部品のみ',
+  showUnavailable: '使えない部品も表示',
+  findOrFilter: '部品を検索・絞り込み',
+  category: '部品カテゴリ',
+  allCategories: 'すべてのカテゴリ',
+  categories: {
+    Payload: '荷物',
+    Structure: '構造',
+    Power: '動力',
+  },
+  collection: '部品コレクション',
+  lesson: 'レッスンの部品',
+  all: 'すべての部品',
+  favorites: 'お気に入り',
+  recent: '最近',
+  find: '部品を検索',
+  placeholder: '名前、素材、用途',
+  searchHelp: '英語で検索してください（例:「wood」「cog」「lift」）。サイズはシーンのピクセル単位です。',
+  expandAll: 'すべて展開',
+  collapseAll: 'すべて折りたたむ',
+  connect: '＋ 部品をつなぐ',
+} satisfies LibraryText;
