@@ -154,6 +154,15 @@ header read, rejects it, checks the existing pixels and retries successfully.
 This slice changes only the compiled React UI; native fallback and physical
 Windows acceptance remain separate. Hosted regression results remain required.
 
+### Model cache accessibility (P01/P21)
+
+The React model manager exposes a distinct accessible name for each Download
+or Delete action using the existing model name and cache status. Its model list
+also exposes the existing busy state to assistive technology. The compiled
+browser dialog regression checks unique role/name matches for all three model
+rows without downloading or deleting assets. Hosted browser results and
+physical assistive-technology acceptance remain separate.
+
 ## Physical Windows acceptance
 
 Use a disposable test image/project; do not clear the browser profile, IndexedDB or existing model cache. On the actual Windows device, start PowerShell in the workspace root. With internet connected, launch the normal Paint shortcut or run:

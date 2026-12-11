@@ -11,11 +11,16 @@ const ModelRows = memo(function ModelRows({
   activate: UpscaleModelView['activate'];
 }) {
   return (
-    <div id="modelCacheList">
+    <div id="modelCacheList" aria-busy={busy}>
       {rows.map((row) => (
         <div key={row.id} className="layer-actions">
           <span>{row.label}</span>
-          <button type="button" disabled={busy} onClick={() => activate(row)}>
+          <button
+            type="button"
+            aria-label={(row.downloaded ? 'Delete ' : 'Download ') + row.label}
+            disabled={busy}
+            onClick={() => activate(row)}
+          >
             {row.downloaded ? 'Delete' : 'Download'}
           </button>
         </div>
