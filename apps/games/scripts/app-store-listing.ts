@@ -9,13 +9,7 @@ type Doc = { data: { id: string; attributes: Record<string, string> }[] | { id: 
 
 /** One call through asc.ts of the workspace repo, which signs the token with the vault key. */
 function asc(method: string, path: string, body?: object): Doc {
-  const args = [
-    '--no-warnings',
-    `${process.env.WBS_ROOT}/scripts/asc.ts`,
-    method,
-    path,
-    JSON.stringify(body ?? {}),
-  ];
+  const args = ['--no-warnings', `${process.env.WBS_ROOT}/scripts/asc.ts`, method, path, JSON.stringify(body ?? {})];
   const out = spawnSync(process.execPath, args, { encoding: 'utf8' }).stdout;
   const status = Number(out.slice(0, 3));
   if (status >= 300) throw new Error(`${method} ${path}: ${out.slice(0, 600)}`);
@@ -25,13 +19,7 @@ function asc(method: string, path: string, body?: object): Doc {
 const list = (path: string) => asc('GET', path).data as { id: string; attributes: Record<string, string> }[];
 
 /** Updates the row of each locale, or creates it under its parent. */
-function upsert(
-  type: string,
-  rowsPath: string,
-  parent: [string, string],
-  locale: string,
-  attributes: object,
-) {
+function upsert(type: string, rowsPath: string, parent: [string, string], locale: string, attributes: object) {
   // A new name in one table can add the row of the other, so each call reads the rows again.
   const row = list(rowsPath).find((r) => r.attributes.locale === locale);
   if (row) return asc('PATCH', `/v1/${type}/${row.id}`, { data: { type, id: row.id, attributes } });
