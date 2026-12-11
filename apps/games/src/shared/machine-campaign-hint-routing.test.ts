@@ -49,6 +49,9 @@ describe('Kinetic final hint deployment route', () => {
     const config = readFileSync(new URL('../../wrangler.jsonc', import.meta.url), 'utf8');
     const routes = config.match(/"run_worker_first"\s*:\s*(\[[^\]]*\])/);
     expect(routes).not.toBeNull();
-    expect(JSON.parse(routes![1])).toContain('/api/kinetic/campaign-hint');
+    // JSONC allows a trailing comma after the last route.
+    const list = JSON.parse(routes![1].replace(/,\s*\]$/, ']'));
+    expect(list).toContain('/api/kinetic/campaign-hint');
+    expect(list).toContain('/api/kinetic/client-event');
   });
 });
