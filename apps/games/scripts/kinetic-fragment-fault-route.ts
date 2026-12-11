@@ -27,6 +27,8 @@ export async function fragmentFaultRoute(page: Page, watch: HistoryWatch) {
     socket.onMessage((message) => {
       const value = JSON.parse(String(message));
       recordHistory(watch, 'sent', message);
+      // Model a legacy Worker: recovery must replay the saved envelope when resume is not supported.
+      if (value.t === 'resume') return;
       if (value.t === 'edit-command' && value.edit?.t === 'insert-fragment') {
         if (faults.dropInsert && !faults.original) faults.original = value;
         if (faults.holdInsert && !faults.held) {
