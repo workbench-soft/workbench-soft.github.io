@@ -24,7 +24,7 @@ const advanced: Arch['features'] = {
     '一个用 Kotlin 写的本地 Expo 模块凭一次授权读取相机文件夹。其中的文件和 NAS 文件进入同一个索引。',
   Settings: '小的设置值放在 expo-sqlite 的键值存储里，启动时载入。NAS 密码放在安全存储里。',
   'Duplicates on the NAS':
-    '一条索引查询按拍摄时间和大小把 NAS 文件分组。通过 WebDAV 比对字节确认每一对后，副本才进 NAS 回收站。',
+    '索引按拍摄时间和大小对 NAS 文件分组。可选的 NAS 索引器用 SHA-256 检查文件内容。索引器不可用时，应用通过 WebDAV 比对文件字节。',
   Updates: '一个共用的更新包读取最新的 GitHub 发布，并打开 Android 安装程序。Google Play 版本把它换成空的占位模块。',
   'Light, blur and fonts': 'Konva 滤镜先应用颜色滑块，再在椭圆或条带周围加模糊。每段文字保留自己的字体家族。',
   'On the iPhone':
