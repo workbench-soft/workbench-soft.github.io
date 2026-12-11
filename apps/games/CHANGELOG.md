@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Kinetic light works in spatial 3D designs: sun windows, flashlights, mirrors, prisms and magnifiers trace their beams through the 3D world, a magnifier lights a fuse in depth, and the 3D editor draws the beams.
 - Kinetic conveyors run as a loop: the top carries objects forward and the underside carries what presses on it back. Conveyors show both runs in 2D and 3D.
 - Kinetic belts stop at 480 px between pulley centres. Belt runners follow the same limit, and the port hint shows it from the same rule.
 - Kinetic Studio desk lamps have a pull cord: a rope jerked taut switches the lamp on or off. A lit lamp shines a beam that light sensors and solar panels see, and the lamp can be mirrored to face either way. A new mission teaches it.

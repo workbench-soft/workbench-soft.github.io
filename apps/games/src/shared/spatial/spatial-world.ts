@@ -8,6 +8,7 @@ import { rapier } from './rapier-load.ts';
 import { bodyDesc, writeBack, type SpatialEntry } from './spatial-body.ts';
 import { recordSpatialContacts } from './spatial-contacts.ts';
 import { spatialFieldUpdater } from './spatial-fields.ts';
+import { spatialLightUpdater } from './spatial-light.ts';
 import { connectSpatialMechanism } from './spatial-joints.ts';
 import { connectSpatialLinks } from './spatial-links.ts';
 import { spatialColliders } from './spatial-shape.ts';
@@ -22,7 +23,7 @@ export type SpatialSimulation = {
   entries: SpatialEntry[];
   events: EventQueue;
   colliders: Map<number, Body>;
-  /** Forces applied before each solver step: fans and magnets. */
+  /** Work before each solver step: fan and magnet forces, then G10 light. */
   update: () => void;
 };
 
@@ -49,8 +50,18 @@ export function createSpatialWorld(items: Body[], links: Link[] = []): SpatialSi
   connectSpatialLinks(R, world, bodies, items, links);
   createSpatialTerrain(R, world, items);
   startContactHistory(items);
-  const update = spatialFieldUpdater(entries, items);
+  const update = spatialUpdater(world, entries, items, colliders);
   return { world, entries, events: new R.EventQueue(true), colliders, update };
+}
+
+/** The work of each tick before the solver step: fan and magnet forces, then G10 light. */
+export function spatialUpdater(world: World, entries: SpatialEntry[], items: Body[], colliders: Map<number, Body>) {
+  const fields = spatialFieldUpdater(entries, items);
+  const light = spatialLightUpdater(rapier(), world, entries, items, colliders);
+  return () => {
+    fields();
+    light();
+  };
 }
 
 export function spatialSimulation(items: Body[], links: Link[] = []): SpatialSimulation {

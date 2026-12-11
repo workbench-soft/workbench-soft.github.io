@@ -1,5 +1,17 @@
 import type { EditorState } from './state.ts';
+import type { Part } from '../shared/machine.ts';
+import type { LightProfile } from '../shared/machine-light-profile.ts';
 import { traceLight } from '../shared/machine-light-trace.ts';
+
+/** Which sources the editor shows lit: the sun always, a torch once pressed, the rest on their signal. */
+export const editorLit =
+  (s: Pick<EditorState, 'signals'>) =>
+  (p: Part, light: LightProfile): boolean =>
+    light.mode === 'sun'
+      ? true
+      : light.mode === 'torch'
+        ? !!p.switchOn
+        : s.signals.has(p.id) && (light.mode !== 'lamp' || p.switchOn !== false);
 
 /**
  * G10 beams over the scene, from the same trace the physics runs. The sun
@@ -7,13 +19,7 @@ import { traceLight } from '../shared/machine-light-trace.ts';
  */
 export function paintLightOverlay(s: Pick<EditorState, 'g' | 'scale' | 'current' | 'signals'>) {
   const parts = [...s.current.values()];
-  const trace = traceLight(parts, (p, light) =>
-    light.mode === 'sun'
-      ? true
-      : light.mode === 'torch'
-        ? !!p.switchOn
-        : s.signals.has(p.id) && (light.mode !== 'lamp' || p.switchOn !== false),
-  );
+  const trace = traceLight(parts, editorLit(s));
   if (!trace.beams.length) return;
   const g = s.g;
   g.save();

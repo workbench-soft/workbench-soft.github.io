@@ -2,6 +2,7 @@ import { canEditScene } from '../scene-edit-guard.ts';
 import { enableScene } from '../scene-control.ts';
 import type { EditorState } from '../state.ts';
 import { cutOpacity, CUT_FADE_MS, hiddenByCut, occluders } from './depth-cues.ts';
+import { paintSpatialBeams } from './light-beams.ts';
 import { paintHeightHandle, paintTriad, toScreen } from './overlay-2d.ts';
 import type { SpatialRuntime } from './runtime.ts';
 import { FLOOR_Y, spatialSession } from './session.ts';
@@ -59,6 +60,7 @@ export function drawSpatial(s: EditorState, runtime: SpatialRuntime, now: number
   seeThrough.draw(bodies);
   const view = { width: s.width, height: s.height, scale: session.scale, ox: 0, oy: 0, yaw: 0, pitch: 0 };
   s.scene.render(s.current.values(), view, s.running, now, { camera, skip: new Set([...cut, ...hidden]) });
+  paintSpatialBeams(s, camera);
   paintTriad(s.g, camera, s.height);
   runtime.knob = null;
   if (focus && editable) {

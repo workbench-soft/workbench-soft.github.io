@@ -1,6 +1,7 @@
 import type { Part } from './machine.ts';
 import { shapedSpec } from './machine-part-shape.ts';
-import { LAMP_SHADE, lightOf } from './machine-light-sources.ts';
+import { lightOf } from './machine-light-sources.ts';
+import { localRays } from './machine-light-emit.ts';
 import { isLightSource, type LightProfile } from './machine-light-profile.ts';
 import { hitShape, rotate, type LightShape } from './machine-light-geometry.ts';
 
@@ -17,18 +18,9 @@ export const FOCUS_RADIUS = 30;
 const profileOf = lightOf;
 
 function emit(p: Part, profile: LightProfile, rays: Ray[]) {
-  const spec = shapedSpec(p);
-  const side = p.flip ? -1 : 1;
-  const [ax, ay] = [Math.cos(p.a) * side, Math.sin(p.a) * side];
-  const ray = (x: number, y: number, dx: number, dy: number) => rays.push({ x, y, dx, dy, skip: p.id, depth: 0 });
-  if (profile.mode === 'laser') ray(p.x, p.y, ax, ay);
-  if (profile.mode === 'torch') for (const k of [-1, 0, 1]) ray(p.x, p.y, ...rotate(ax, ay, k * profile.cone));
-  if (profile.mode === 'sun')
-    for (const k of [-1, 0, 1]) ray(p.x + (ax * k * spec.w) / 3, p.y + (ay * k * spec.w) / 3, -ay * side, ax * side);
-  if (profile.mode === 'lamp') {
-    const [ox, oy] = rotate(side * LAMP_SHADE.x * spec.w, LAMP_SHADE.y * spec.h, p.a);
-    const [dx, dy] = rotate(side * Math.cos(LAMP_SHADE.tilt), Math.sin(LAMP_SHADE.tilt), p.a);
-    for (const k of [-1, 0, 1]) ray(p.x + ox, p.y + oy, ...rotate(dx, dy, k * profile.cone));
+  for (const [ox, oy, dx, dy] of localRays(p, profile)) {
+    const [[x, y], [rx, ry]] = [rotate(ox, oy, p.a), rotate(dx, dy, p.a)];
+    rays.push({ x: p.x + x, y: p.y + y, dx: rx, dy: ry, skip: p.id, depth: 0 });
   }
 }
 
