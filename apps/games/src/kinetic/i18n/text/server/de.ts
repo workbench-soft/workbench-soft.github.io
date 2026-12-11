@@ -4,12 +4,15 @@ export default {
   fallback: 'Etwas ist schiefgelaufen. Versuch es noch einmal.',
   checkpointUnsaved:
     'Simulation pausiert: Der Speicherpunkt ließ sich nicht sichern. Setze fort oder pausiere erneut, um es nochmal zu versuchen. Ein Neustart kann die letzten Bewegungen verlieren.',
-  checkpointRecovered: 'Simulation pausiert, Speicherpunkt nach einer Speicherstörung gesichert. Setze fort, wenn du so weit bist.',
+  checkpointRecovered:
+    'Simulation pausiert, Speicherpunkt nach einer Speicherstörung gesichert. Setze fort, wenn du so weit bist.',
   runRestored: 'Lauf vom letzten Speicherpunkt wiederhergestellt. Setze fort, wenn du so weit bist.',
-  runNotRestored: 'Der vorige Lauf ließ sich nicht wiederherstellen. Der gespeicherte Bauplan bleibt; starte einen neuen Lauf.',
+  runNotRestored:
+    'Der vorige Lauf ließ sich nicht wiederherstellen. Der gespeicherte Bauplan bleibt; starte einen neuen Lauf.',
   roomSaveFailed: 'Raum nicht gespeichert. Die zuletzt gespeicherte Konstruktion bleibt; versuch es noch einmal.',
   timeLimit: 'Zeitlimit erreicht. Setze die Maschine zurück oder ändere die Konstruktion und versuch es erneut.',
-  fellBehind: 'Simulation pausiert, weil sie nicht mithalten konnte. Setze fort, um beim gespeicherten Schritt weiterzumachen.',
+  fellBehind:
+    'Simulation pausiert, weil sie nicht mithalten konnte. Setze fort, um beim gespeicherten Schritt weiterzumachen.',
   generatedUnavailable: 'Für dieses generierte Level gibt es keine geprüfte Lösung. Wähle ein anderes Level.',
   generatedBusy: 'Die Prüfung generierter Level ist ausgelastet. Versuch es noch einmal.',
   viewOnly: 'Mitglieder mit Lesezugriff können nichts bearbeiten.',

@@ -4,9 +4,11 @@ export default {
   fallback: 'Un problème est survenu. Réessaie.',
   checkpointUnsaved:
     'Simulation en pause : le point de sauvegarde n’a pas pu être enregistré. Reprends ou remets en pause pour réessayer. Un redémarrage peut perdre les derniers mouvements.',
-  checkpointRecovered: 'Simulation en pause, point de sauvegarde enregistré après une panne de stockage. Reprends quand tu veux.',
+  checkpointRecovered:
+    'Simulation en pause, point de sauvegarde enregistré après une panne de stockage. Reprends quand tu veux.',
   runRestored: 'Essai restauré depuis le dernier point de sauvegarde. Reprends quand tu veux.',
-  runNotRestored: 'L’essai précédent n’a pas pu être restauré. Le plan enregistré est conservé ; lance un nouvel essai.',
+  runNotRestored:
+    'L’essai précédent n’a pas pu être restauré. Le plan enregistré est conservé ; lance un nouvel essai.',
   roomSaveFailed: 'La salle n’a pas été enregistrée. La dernière construction enregistrée est conservée ; réessaie.',
   timeLimit: 'Temps écoulé. Réinitialise la machine ou modifie ta construction, puis réessaie.',
   fellBehind: 'Simulation en pause, car elle prenait du retard. Reprends pour continuer depuis le pas enregistré.',

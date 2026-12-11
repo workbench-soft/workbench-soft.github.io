@@ -5,6 +5,7 @@ import type { RoomMembers } from './machine-room-members.ts';
 import { readPrivateBody } from './machine-private-body.ts';
 import type { AdmissionPeers } from './machine-peer-admission.ts';
 import { peerAdmission, peerAdmissionResponse } from './machine-peer-admission.ts';
+import { SERVER_TEXT } from './machine-run-notices.ts';
 
 const denied = () => new Response('Private room access denied', { status: 403 });
 const noStore = { 'Cache-Control': 'no-store' };
@@ -41,7 +42,7 @@ export async function joinPrivateRoom(
     issued = await invites.redeem(invite);
   } catch (error) {
     if (error instanceof Error && error.message === 'Kinetic room membership limit reached')
-      return new Response('Room participant limit reached.', { status: 429, headers: noStore });
+      return new Response(SERVER_TEXT.participantLimit, { status: 429, headers: noStore });
     throw error;
   }
   if (!issued) return denied();

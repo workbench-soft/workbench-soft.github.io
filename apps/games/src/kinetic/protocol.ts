@@ -77,7 +77,7 @@ export type Incoming =
     }
   | { t: 'cursor'; id: string; x: number; y: number }
   | { t: 'peers'; count: number }
-  | { t: 'notice'; message: string }
+  | { t: 'notice'; message: string; code?: string }
   | { t: 'leave'; id: string }
   | PresenceBroadcast
   | { t: 'welcome'; id: string; member?: Participant; frameAck?: boolean; heartbeat?: number }

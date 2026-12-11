@@ -1,6 +1,7 @@
 import { isParticipant, type Participant } from '../shared/machine-participant.ts';
 import { inviteFrom, privateRoom, roomEndpoint } from './room-address.ts';
 import { offlineWorkshopCopy } from './offline-workshop-copy.ts';
+import { serverText } from './server-text-copy.ts';
 
 // Mirrors ROOM_FAILURE_HEADER in worker/machine-room-unavailable.ts.
 const ROOM_FAILURE_HEADER = 'x-kinetic-room-failure';
@@ -40,7 +41,7 @@ export async function enrollMember(room: string, url: URL, request: typeof fetch
   if (response.status === 403) throw new MembershipError('Room membership is not authorized.');
   if (response.status === 429) {
     const reason = (await response.text().catch(() => '')).trim().slice(0, 160);
-    throw new MembershipError(reason || 'Room membership limit reached.');
+    throw new MembershipError(reason ? serverText(reason) : 'Room membership limit reached.');
   }
   if (response.status === 503 && response.headers.get(ROOM_FAILURE_HEADER) === 'quota')
     throw new MembershipError(offlineWorkshopCopy().busy, true, true);

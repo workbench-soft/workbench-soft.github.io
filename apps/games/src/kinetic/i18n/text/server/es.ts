@@ -4,7 +4,8 @@ export default {
   fallback: 'Algo salió mal. Inténtalo de nuevo.',
   checkpointUnsaved:
     'Simulación en pausa: no se pudo guardar el punto de control. Reanuda o vuelve a pausar para reintentarlo. Un reinicio puede perder el movimiento reciente.',
-  checkpointRecovered: 'Simulación en pausa y punto de control guardado tras un fallo de almacenamiento. Reanuda cuando quieras.',
+  checkpointRecovered:
+    'Simulación en pausa y punto de control guardado tras un fallo de almacenamiento. Reanuda cuando quieras.',
   runRestored: 'Prueba restaurada desde el último punto de control. Reanuda cuando quieras.',
   runNotRestored: 'No se pudo restaurar la prueba anterior. El plano guardado se conserva; empieza una prueba nueva.',
   roomSaveFailed: 'No se pudo guardar la sala. Se conserva el último diseño guardado; inténtalo de nuevo.',

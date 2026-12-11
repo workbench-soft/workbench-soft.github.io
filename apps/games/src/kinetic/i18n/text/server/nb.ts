@@ -4,12 +4,15 @@ export default {
   fallback: 'Noe gikk galt. Prøv igjen.',
   checkpointUnsaved:
     'Simuleringen er satt på pause: sjekkpunktet kunne ikke lagres. Fortsett eller sett på pause igjen for å prøve på nytt. En omstart kan miste de siste bevegelsene.',
-  checkpointRecovered: 'Simuleringen er satt på pause og sjekkpunktet lagret etter et lagringsavbrudd. Fortsett når du er klar.',
+  checkpointRecovered:
+    'Simuleringen er satt på pause og sjekkpunktet lagret etter et lagringsavbrudd. Fortsett når du er klar.',
   runRestored: 'Kjøringen er gjenopprettet fra det siste sjekkpunktet. Fortsett når du er klar.',
-  runNotRestored: 'Den forrige kjøringen kunne ikke gjenopprettes. Den lagrede tegningen er beholdt; start en ny kjøring.',
+  runNotRestored:
+    'Den forrige kjøringen kunne ikke gjenopprettes. Den lagrede tegningen er beholdt; start en ny kjøring.',
   roomSaveFailed: 'Rommet ble ikke lagret. Det sist lagrede designet er beholdt; prøv igjen.',
   timeLimit: 'Tiden er ute. Tilbakestill maskinen eller endre designet, og prøv igjen.',
-  fellBehind: 'Simuleringen er satt på pause fordi den ikke holdt følge. Fortsett for å gå videre fra det lagrede steget.',
+  fellBehind:
+    'Simuleringen er satt på pause fordi den ikke holdt følge. Fortsett for å gå videre fra det lagrede steget.',
   generatedUnavailable: 'Dette genererte nivået har ingen bekreftet løsning. Velg et annet nivå.',
   generatedBusy: 'Kontrollen av genererte nivåer er opptatt. Prøv igjen.',
   viewOnly: 'Et medlem med lesetilgang kan ikke redigere.',

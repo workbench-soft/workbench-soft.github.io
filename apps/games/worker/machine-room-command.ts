@@ -12,6 +12,7 @@ import { gateRoomCommand } from './machine-room-gate.ts';
 import { isResumeMessage } from '../src/shared/machine-resume.ts';
 import { resumeRoom } from './machine-room-resume.ts';
 import { snapshotCommand } from './machine-room-snapshot-command.ts';
+import { serverNotice } from './machine-run-notices.ts';
 
 export async function roomCommand(
   session: MachineRoomSession,
@@ -52,7 +53,7 @@ export async function roomCommand(
   if (msg.t === EDIT_COMMAND) {
     const envelope = parseEditEnvelope(msg);
     if (!envelope) {
-      peers.send({ t: 'notice', message: 'Invalid versioned edit command.' }, ws);
+      peers.send(serverNotice('editInvalid'), ws);
       return;
     }
     const before = session.record.rev;
@@ -67,6 +68,6 @@ export async function roomCommand(
     sendState();
     return;
   }
-  peers.send({ t: 'notice', message: 'Edit rejected: another player changed the part, or a limit was reached.' }, ws);
+  peers.send(serverNotice('editRejected'), ws);
   sendState(ws);
 }

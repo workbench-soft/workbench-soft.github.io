@@ -7,6 +7,7 @@ import { updateCampaign } from './campaign-ui.ts';
 import { readRunControl } from './run-switch-model.ts';
 import { restorePartDrag } from './part-drag.ts';
 import { updateFeedback } from './feedback-ui.ts';
+import { serverText } from './server-text-copy.ts';
 import { inspector } from './inspector.ts';
 import { type Incoming } from './protocol.ts';
 import { reconcileSelection, selectOnly } from './selection-state.ts';
@@ -26,7 +27,7 @@ export function applyState(s: EditorState, msg: Extract<Incoming, { t: 'state' }
   const phase = msg.phase ?? (msg.running ? 'running' : msg.won ? 'victory' : 'edit');
   leaveSceneEditing(s, phase);
   applySoundState(s, msg);
-  if (!s.connected && msg.recoveryNotice) updateFeedback('notice', msg.recoveryNotice);
+  if (!s.connected && msg.recoveryNotice) updateFeedback('notice', serverText(msg.recoveryNotice));
   const reconnected = !s.connected;
   applyRunSnapshot(s, msg);
   inspectionState(s).supported = msg.inspectionProtocol === 1;

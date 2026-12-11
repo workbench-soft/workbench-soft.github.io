@@ -1,8 +1,13 @@
-export const TIMEOUT_NOTICE = {
-  t: 'notice',
-  message: 'Time limit reached. Reset the machine or edit your design to try again.',
-};
-export const OVERLOAD_NOTICE = {
-  t: 'notice',
-  message: 'Simulation paused because it fell behind. Resume to continue from the saved tick.',
-};
+import SERVER_TEXT from '../src/kinetic/i18n/text/server/en.ts';
+
+export { SERVER_TEXT };
+
+/** A notice with its stable code; the English stays for clients that predate the code. */
+export const serverNotice = (code: keyof typeof SERVER_TEXT) => ({
+  t: 'notice' as const,
+  code,
+  message: SERVER_TEXT[code],
+});
+
+export const TIMEOUT_NOTICE = serverNotice('timeLimit');
+export const OVERLOAD_NOTICE = serverNotice('fellBehind');
