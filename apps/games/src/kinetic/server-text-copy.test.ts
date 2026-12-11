@@ -29,3 +29,14 @@ describe('Worker text in the person’s language', () => {
     debug.mockRestore();
   });
 });
+
+describe('Worker replay errors in the replay studio', () => {
+  it('translates a Worker reason the launcher does not own', async () => {
+    const { replayLauncherCopy } = await import('./replay-launcher-copy.ts');
+    expect(replayLauncherCopy('ru').reason(en.replayNoCheckpoint)).toEqual({
+      text: ru.replayNoCheckpoint,
+      lang: 'ru',
+    });
+    expect(replayLauncherCopy('ru').reason('Unknown edge text')).toEqual({ text: 'Unknown edge text', lang: 'en' });
+  });
+});

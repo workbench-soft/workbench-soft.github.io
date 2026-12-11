@@ -124,5 +124,8 @@ errors reach the person through stable codes mapped to catalogue keys.
   `src/kinetic/server-text-copy.ts` maps a code, then a known English text,
   to the person's language, and shows a translated "Something went wrong. Try
   again." for unknown text.
+- **Replay and history** replay and inspection errors carry a code; an
+  internal replay failure answers `replayFailed`. History labels come from the
+  same English file and show in the person's language in Undo and Redo.
 - **Left** HTTP error bodies the client only reads by status, close reasons and
   storage invariant errors stay English: no client shows them.

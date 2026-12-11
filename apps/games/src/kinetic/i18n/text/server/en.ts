@@ -42,8 +42,4 @@ export default {
   historyArrange: 'Arrange selection',
   historyGroup: 'Group selection',
   historyUngroup: 'Ungroup parts',
-  reportUnsafeText: 'Unsafe or abusive text',
-  reportPersonal: 'Personal information',
-  reportInappropriate: 'Inappropriate content',
-  reportOther: 'Other safety concern',
 };

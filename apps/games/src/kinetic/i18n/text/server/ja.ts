@@ -41,8 +41,4 @@ export default {
   historyArrange: '選択範囲を整列',
   historyGroup: '選択範囲をグループ化',
   historyUngroup: '部品のグループを解除',
-  reportUnsafeText: '危険または攻撃的な文章',
-  reportPersonal: '個人情報',
-  reportInappropriate: '不適切な内容',
-  reportOther: 'その他の安全上の問題',
 } satisfies typeof en;

@@ -43,8 +43,4 @@ export default {
   historyArrange: 'Auswahl anordnen',
   historyGroup: 'Auswahl gruppieren',
   historyUngroup: 'Gruppe auflösen',
-  reportUnsafeText: 'Gefährlicher oder beleidigender Text',
-  reportPersonal: 'Persönliche Daten',
-  reportInappropriate: 'Unangemessener Inhalt',
-  reportOther: 'Anderes Sicherheitsproblem',
 } satisfies typeof en;

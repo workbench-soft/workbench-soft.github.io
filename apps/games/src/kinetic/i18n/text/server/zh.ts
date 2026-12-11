@@ -39,8 +39,4 @@ export default {
   historyArrange: '排列所选',
   historyGroup: '将所选编组',
   historyUngroup: '取消零件编组',
-  reportUnsafeText: '不安全或辱骂性文字',
-  reportPersonal: '个人信息',
-  reportInappropriate: '不当内容',
-  reportOther: '其他安全问题',
 } satisfies typeof en;
