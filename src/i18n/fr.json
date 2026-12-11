@@ -2137,7 +2137,7 @@
             ],
             [
               "Recherche dans le média avec un casque",
-              "Les commandes Bluetooth Suivant et Précédent déplacent la position du média en cours. Le mode Auto utilise cinq secondes par pression et accélère les pressions maintenues jusqu’à 120 secondes ; des pas fixes sont disponibles. Le matériel doit transmettre la commande."
+              "Les commandes Bluetooth Suivant et Précédent changent de piste en musique et déplacent la lecture dans les films et les livres audio. En mode Auto, un appui fait un saut de 5 secondes. Le saut augmente si l’appareil transmet un appui prolongé. Le mode Auto et les pas de 5, 10 ou 30 secondes se règlent directement dans « Autres actions »."
             ]
           ]
         }

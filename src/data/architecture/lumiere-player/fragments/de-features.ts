@@ -68,7 +68,7 @@ const features: Arch['features'] = {
   'Four home destinations and a content filter':
     'Startbereich und Medientypfilter sind unabhängige Zustände. Die Ordnersuche behält passende Dateien und deren übergeordnete Ordner; der Filter gilt auch für Alle abspielen und Zufallswiedergabe.',
   'Headset seeking':
-    'Die gemeinsame Spulregel wandelt gelieferte Richtungsbefehle in kurze oder beschleunigte Schritte um, stoppt beim Loslassen und speichert die feste Schrittweite.',
+    'Die gemeinsame Spulregel wandelt gelieferte Richtungsbefehle in kurze oder beschleunigte Schritte um, stoppt beim Loslassen und speichert die feste Schrittweite. Automatik sowie 5, 10 oder 30 Sekunden stehen direkt unter „Weitere Aktionen“ zur Auswahl.',
 };
 
 export default features;
