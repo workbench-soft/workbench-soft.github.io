@@ -9,6 +9,7 @@ const code = 'a'.repeat(32) + '.' + 'b'.repeat(64);
 afterEach(() => {
   render(null, document.body);
   history.replaceState(null, '', '/');
+  localStorage.removeItem('wg-lang');
 });
 
 describe('Shared mission access errors', () => {
@@ -16,7 +17,8 @@ describe('Shared mission access errors', () => {
     ['en', 'The mission or its sharing is unavailable. The link may have expired.'],
     ['ru', 'Миссия или доступ к ней недоступны. Возможно, ссылка устарела.'],
   ])('shows a readable expired-link error in %s', async (lang, expected) => {
-    history.replaceState(null, '', '/games/kinetic-shared/?lang=' + lang + '#mission=' + code);
+    localStorage.setItem('wg-lang', lang);
+    history.replaceState(null, '', '/games/kinetic-shared/#mission=' + code);
     const request = vi.fn<typeof fetch>().mockResolvedValue(new Response(null, { status: 404 }));
     render(<SharedMissionPage client={customShareClient(request)} />, document.body);
     await vi.waitFor(() => expect(location.hash).toBe(''));
