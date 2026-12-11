@@ -11,10 +11,7 @@ export async function setupOffline() {
     return;
   }
   show(false, outboxNoticeCopy().offlinePreparing);
-  const timeout = setTimeout(
-    () => show(false, outboxNoticeCopy().offlineNotReady),
-    30000,
-  );
+  const timeout = setTimeout(() => show(false, outboxNoticeCopy().offlineNotReady), 30000);
   try {
     try {
       await navigator.serviceWorker.register('/games/kinetic/offline-worker.js', {

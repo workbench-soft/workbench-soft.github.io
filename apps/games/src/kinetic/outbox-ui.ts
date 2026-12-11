@@ -14,10 +14,9 @@ import { sendReplacement } from './run-outbox-ui.ts';
 import { placementText } from './terrain-reason.ts';
 import { outboxLink } from './outbox-socket.ts';
 import { parseResumeReceipts } from '../shared/machine-resume.ts';
-import { outboxQueueCopy } from './outbox-queue-copy.ts';
+import { outboxNoticeCopy, outboxQueueCopy } from './outbox-notice-copy.ts';
 import { readQueued } from './save-status-state.ts';
 import { QUEUE_LIMIT, QUEUEABLE } from './outbox-queue.ts';
-import { outboxNoticeCopy } from './outbox-notice-copy.ts';
 
 const controllers = new WeakMap<EditorState, DurableEditController>();
 const failures = new WeakSet<EditorState>();

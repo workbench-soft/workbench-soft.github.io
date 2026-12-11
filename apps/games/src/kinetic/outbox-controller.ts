@@ -6,9 +6,8 @@ import { rejectStage, type EditSettlement } from './outbox-settlement.ts';
 import { QUEUE_LIMIT } from './outbox-queue.ts';
 import { ResumeGate } from './outbox-resume-gate.ts';
 import { settleFlight } from './outbox-settle-flight.ts';
-import { outboxQueueCopy } from './outbox-queue-copy.ts';
+import { outboxNoticeCopy, outboxQueueCopy } from './outbox-notice-copy.ts';
 import type { ResumeReceipts } from '../shared/machine-resume.ts';
-import { outboxNoticeCopy } from './outbox-notice-copy.ts';
 export class DurableEditController {
   private readonly flags: SaveFlags = { ready: false, busy: false, failed: false };
   private readonly gate = new ResumeGate();
