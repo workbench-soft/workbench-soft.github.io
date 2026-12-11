@@ -2,22 +2,6 @@ import { describe, expect, it } from 'vitest';
 import { PARTS, type Kind } from '../shared/machine.ts';
 import { KINETIC_LANGS } from './i18n/lang.ts';
 import { partDetail, partName } from './part-name.ts';
-import { partText } from './part-text-copy.ts';
-
-/**
- * Kinds whose name and description still wait for their translation batch.
- * This list only shrinks: a new part ships its text in all 9 languages.
- */
-const PENDING = new Set(
-  `
-  shortSlackAnchor longSlackAnchor launchSpring retractSpring marbleBasket paddedBasket wideBasket
-  marbleSizer squareSizer lightScale heavyScale finishBell finishGong finishSensor finishCounter finishFlag
-  squeakPad toyRoadster toyHauler toyReverseCart sprintWindup touringWindup cargoWindup baitMouse scoutMouse
-  toyCheese springJumper cargoJumper slackLiftingBlock slackRatioLift springCatapult longCatapult chainBead
-  heavyChainLink
-`.split(/\s+/),
-);
-PENDING.delete('');
 
 const kinds = Object.keys(PARTS) as Kind[];
 const others = KINETIC_LANGS.filter((lang) => lang !== 'en');
@@ -25,23 +9,16 @@ const others = KINETIC_LANGS.filter((lang) => lang !== 'en');
 describe('part names and descriptions', () => {
   it('gives every part a name and a description in every language', () => {
     const missing = kinds.flatMap((kind) =>
-      PENDING.has(kind)
-        ? []
-        : others.flatMap((lang) =>
-            partName(kind, lang).trim() && partDetail(kind, lang)?.trim() ? [] : [`${kind} ${lang}`],
-          ),
+      others.flatMap((lang) =>
+        partName(kind, lang).trim() && partDetail(kind, lang)?.trim() ? [] : [`${kind} ${lang}`],
+      ),
     );
     expect(missing).toEqual([]);
   });
 
   it('names Russian parts in Cyrillic, so English left behind shows', () => {
-    const english = kinds.filter((kind) => !PENDING.has(kind) && partName(kind, 'ru') === PARTS[kind].name);
+    const english = kinds.filter((kind) => partName(kind, 'ru') === PARTS[kind].name);
     expect(english).toEqual([]);
-  });
-
-  it('keeps the pending list to real kinds still without text', () => {
-    const stale = [...PENDING].filter((kind) => !(kind in PARTS) || partText(kind as Kind, 'ru'));
-    expect(stale, 'Remove these from PENDING').toEqual([]);
   });
 
   it('reads English from the shared catalogue', () => {
