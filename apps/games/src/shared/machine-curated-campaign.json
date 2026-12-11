@@ -2597,6 +2597,28 @@
   },
   {
     "difficulty": "Apprentice",
+    "concepts": ["economy", "yaw"],
+    "estimateMinutes": 3,
+    "twist": "The box holds three ramps; the efficiency star asks for one.",
+    "alternatives": ["two ramps in an L-turn"],
+    "forbidden": ["a fourth ramp"],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "chapter": 11,
+    "hints": [
+      "Two straight ramps make an L-turn; one turned ramp makes it in a single line.",
+      "Turn one ramp so its low end points right and away from you."
+    ],
+    "id": -406,
+    "version": 1,
+    "title": "One turn saves two",
+    "fingerprint": "69b18be794d3858d5f41c00c0cc99a5e6c7c968d98c29636e18734013eb19dd5",
+    "par": 1
+  },
+  {
+    "difficulty": "Apprentice",
     "concepts": ["slot choice", "shaft"],
     "estimateMinutes": 4,
     "perturbation": {
@@ -2660,6 +2682,72 @@
     "title": "Missing link",
     "fingerprint": "0183a2f12780cafe039a778a83f262e2d22f64eaeb3f74cf53a0e42ac990a464",
     "par": 1
+  },
+  {
+    "difficulty": "Apprentice",
+    "concepts": ["tunnel", "yaw", "momentum"],
+    "estimateMinutes": 4,
+    "twist": "The ramp only aims the ball; the drop into the shaft gives it the speed for the hill.",
+    "alternatives": ["a ramp turned 25° placed a little lower"],
+    "forbidden": ["a part inside the tunnel"],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "chapter": 11,
+    "hints": [
+      "A ball that falls far enough has the speed to climb the next hill.",
+      "Turn one ramp so the ball rolls right and toward you, then drops into the shaft."
+    ],
+    "id": -399,
+    "version": 1,
+    "title": "Hill tunnel",
+    "fingerprint": "37e508f8c90ebd76ff5bd6399ef21626b7a7da1211749a4524dd550f0e8ff674",
+    "par": 1
+  },
+  {
+    "difficulty": "Apprentice",
+    "concepts": ["fork", "yaw", "build zone"],
+    "estimateMinutes": 4,
+    "twist": "Both shafts sit under the same box; only the ramp’s turn decides which one the ball takes.",
+    "alternatives": ["a ramp turned 80° to 100°"],
+    "forbidden": ["a ramp outside the marked box"],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "chapter": 11,
+    "hints": [
+      "A ramp sends the ball where its low end points, so its turn picks the shaft.",
+      "Turn the ramp so its low end points away from you."
+    ],
+    "id": -401,
+    "version": 1,
+    "title": "Fork in the deep",
+    "fingerprint": "06ec2083904a400c383333c3f5323ca77ea6aa146001272bb11919da6968bba1",
+    "par": 1
+  },
+  {
+    "difficulty": "Apprentice",
+    "concepts": ["sorting", "yaw", "two goals"],
+    "estimateMinutes": 4,
+    "twist": "Each cup takes only its own ball, so swapping the turns loses both.",
+    "alternatives": ["either ramp nudged 4 px along any axis"],
+    "forbidden": ["both balls in one cup"],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "chapter": 11,
+    "hints": [
+      "Each cup counts only its own ball, so the two ramps turn opposite ways.",
+      "Turn the brass ball’s ramp away from you and the bearing’s ramp toward you."
+    ],
+    "id": -405,
+    "version": 1,
+    "title": "Ball sorter",
+    "fingerprint": "fd2f98c0b1f4569bf539cd592ba0f85fb7b2f123fa14972591383a74d70d40f3",
+    "par": 2
   },
   {
     "difficulty": "Apprentice",
@@ -2751,6 +2839,72 @@
   },
   {
     "difficulty": "Engineer",
+    "concepts": ["niche", "fan", "tunnel"],
+    "estimateMinutes": 5,
+    "twist": "The fan has to sit before the dip, upstream of where the ball stops.",
+    "alternatives": ["the fan nudged 4 px, which snaps back into its niche"],
+    "forbidden": ["a fan outside a niche", "the niche past the hill"],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "chapter": 11,
+    "hints": [
+      "A fan pushes only what is in front of it, so it must sit before the ball.",
+      "Put the fan in the niche before the dip, not the one past the hill."
+    ],
+    "id": -400,
+    "version": 1,
+    "title": "Ceiling fan niche",
+    "fingerprint": "b7abe778a3b63f430bc03c98423fa13943cc4e9980639c8db7f0755272f21bb3",
+    "par": 1
+  },
+  {
+    "difficulty": "Engineer",
+    "concepts": ["window", "height", "no-build zone"],
+    "estimateMinutes": 5,
+    "twist": "The ramp must end at window height, because parts can’t stand behind the wall.",
+    "alternatives": ["a ramp 10 px lower"],
+    "forbidden": ["a part behind the wall"],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "chapter": 11,
+    "hints": [
+      "The ball leaves a ramp at the height of its low end.",
+      "Point a ramp into the depth so its low end sits just below the window top."
+    ],
+    "id": -402,
+    "version": 1,
+    "title": "Window wall",
+    "fingerprint": "bcfe1470be6e74b21997507d2a061071c4d9d3346865d47ad0c8630d5ef29c01",
+    "par": 1
+  },
+  {
+    "difficulty": "Engineer",
+    "concepts": ["gate order", "yaw", "flight"],
+    "estimateMinutes": 5,
+    "twist": "The first gate stands upright and the second lies flat, so the ball must change plane between them.",
+    "alternatives": ["the ramp nudged 4 px along any axis"],
+    "forbidden": ["a ramp that skips the flat gate"],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "chapter": 11,
+    "hints": [
+      "A gate counts only when the ball centre passes through it.",
+      "Catch the ball after the first gate and turn it into the depth over the second."
+    ],
+    "id": -403,
+    "version": 1,
+    "title": "Two-plane gates",
+    "fingerprint": "cf8ca23fce4387aef5d40370409ccfed37a1d2f174450b4c15c95ddc73d120ea",
+    "par": 1
+  },
+  {
+    "difficulty": "Engineer",
     "concepts": ["matched slots", "whole tray"],
     "estimateMinutes": 6,
     "perturbation": {
@@ -2789,6 +2943,28 @@
     "title": "Bring a backstop",
     "fingerprint": "e881689f694917e1df219a3cd62b93183e594d4fee56c065a25596a8746f6f81",
     "par": 2
+  },
+  {
+    "difficulty": "Inventor",
+    "concepts": ["door", "switch", "weight"],
+    "estimateMinutes": 6,
+    "twist": "The ramp moves the second ball, not the one that scores.",
+    "alternatives": ["a ramp 10 px lower"],
+    "forbidden": ["a part touching the door"],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "chapter": 11,
+    "hints": [
+      "A door stays open only while its switch is pressed, so the weight must rest on it.",
+      "Turn a ramp into the depth so the weight lands in the sloped bed by the switch."
+    ],
+    "id": -404,
+    "version": 1,
+    "title": "Weighted door",
+    "fingerprint": "4bb28063ec72426c10882ee781ce99b1380c968947edcfb9e75e6813261ed67e",
+    "par": 1
   },
   {
     "difficulty": "Foundation",
