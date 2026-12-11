@@ -2,7 +2,7 @@ import { forms } from '../../count-text.ts';
 import type en from './en.ts';
 
 export default {
-  needWorkshop: '先に、接続のない編集可能な自由工作室を開き、シミュレーションを止めてください。',
+  needWorkshop: '先に、編集可能な自由工作室を開き、シミュレーションを止めてください。',
   reading: '非公開のミッション下書きを読み込み中…',
   create: '非公開の配達ミッションを作る',
   reopen: '非公開のミッション下書きを開き直す',

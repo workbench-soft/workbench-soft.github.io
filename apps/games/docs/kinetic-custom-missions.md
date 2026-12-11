@@ -1,7 +1,7 @@
 # Kinetic private delivery mission drafts (W12 / P04, C04, S02)
 
 Open **Campaign → Custom**. Create a private delivery mission from an editable,
-stopped, connection-free workshop. Choose a delivery payload, locked starting
+stopped workshop; its connections become part of the reference. Choose a delivery payload, locked starting
 parts, destination, title, description and optional hint. The remaining parts
 become the reference solution and determine the initial part inventory.
 
@@ -23,9 +23,8 @@ against the existing authoring rules before opening. Failed imports can be retri
 **Validate reference locally** runs a bounded physics check on the starting scene
 and reference. A reopened draft is not automatically marked solved. Local
 validation is not server verification, and a valid private draft may still be
-unsolved. Connections, additional objective types, a full player editor,
-server-side publication validation, immutable revisions, share permissions and
-community moderation remain future W12 work.
+unsolved. Later sections cover connections, objectives, publication, sharing
+and moderation.
 
 **Export player challenge file** reruns local validation and, only if the reference
 solves a nontrivial starting scene, saves a separate versioned player-preview

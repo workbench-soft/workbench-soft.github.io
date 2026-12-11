@@ -5,6 +5,7 @@ import { useCustomMissionDraft } from './use-custom-mission-draft.ts';
 import { CustomMissionDraftFields } from './CustomMissionDraftFields.tsx';
 import { CustomMissionStartingParts } from './CustomMissionStartingParts.tsx';
 import { CustomMissionStock } from './CustomMissionStock.tsx';
+import { CustomMissionConnectionBudget } from './CustomMissionConnectionBudget.tsx';
 import { CustomMissionBuildArea } from './CustomMissionBuildArea.tsx';
 import { CustomMissionTimeLimit } from './CustomMissionTimeLimit.tsx';
 import { CustomMissionObjectives } from './CustomMissionObjectives.tsx';
@@ -50,6 +51,11 @@ export function CustomMissionDraftPanel({ design, initial, onClose }: Props) {
         <CustomMissionReveal reveal={options.reveal} onChange={(reveal) => update({ ...options, reveal })} />
         <CustomMissionTimeLimit maxTicks={options.maxTicks} onChange={(maxTicks) => update({ ...options, maxTicks })} />
         <CustomMissionStock design={design} options={options} onChange={(stock) => update({ ...options, stock })} />
+        <CustomMissionConnectionBudget
+          design={design}
+          options={options}
+          onChange={(connections) => update({ ...options, connections })}
+        />
         <CustomMissionBuildArea
           parts={design.parts}
           area={options.buildArea}

@@ -5,7 +5,8 @@ import { CustomPlayerConnections } from './CustomPlayerConnections.tsx';
 import { CustomMissionConnectionBudget } from './CustomMissionConnectionBudget.tsx';
 import { createCustomDraft } from '../../shared/machine-custom-draft.ts';
 import { playerChallengeFromDraft } from '../../shared/machine-custom-player.ts';
-import { part } from '../../shared/machine-puzzle-builder.ts';
+import { part, type ReferenceWire } from '../../shared/machine-puzzle-builder.ts';
+import type { CustomConnections } from '../../shared/machine-custom-connections.ts';
 import { customAttemptFixture } from '../../kinetic/custom-attempt-fixture.ts';
 import { connectionCopy } from '../../kinetic/custom-connection-copy.ts';
 import { KINETIC_LANGS } from '../../kinetic/i18n/lang.ts';
@@ -34,7 +35,7 @@ const choose = (select: HTMLSelectElement, value: string) => {
 describe('Accessible custom mission connections', () => {
   it('shows the budget per kind and connects two chosen parts', async () => {
     const challenge = playerChallengeFromDraft(createCustomDraft(design, options));
-    const onChange = vi.fn(() => true);
+    const onChange = vi.fn<(wires: ReferenceWire[]) => boolean>(() => true);
     render(
       <CustomPlayerConnections challenge={challenge} placed={[mount]} wires={[]} onChange={onChange} />,
       document.body,
@@ -51,7 +52,7 @@ describe('Accessible custom mission connections', () => {
 
   it('lists placed connections with a remove button each', async () => {
     const challenge = playerChallengeFromDraft(createCustomDraft(design, options));
-    const onChange = vi.fn(() => true);
+    const onChange = vi.fn<(wires: ReferenceWire[]) => boolean>(() => true);
     const wires: [string, string][] = [['player-0', 'challenge-1']];
     render(
       <CustomPlayerConnections challenge={challenge} placed={[mount]} wires={wires} onChange={onChange} />,
@@ -73,7 +74,7 @@ describe('Accessible custom mission connections', () => {
   });
 
   it('lets the author raise each budget from what the reference uses', async () => {
-    const onChange = vi.fn();
+    const onChange = vi.fn<(connections: CustomConnections | undefined) => void>();
     render(<CustomMissionConnectionBudget design={design} options={options} onChange={onChange} />, document.body);
     document.querySelector<HTMLInputElement>('input[type="checkbox"]')?.click();
     expect(onChange).toHaveBeenCalledWith({ welds: 1 });

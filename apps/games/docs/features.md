@@ -133,7 +133,8 @@ Spec: [U03](../../../specs/kinetic-studio/04-experience.md).
 - **Where:** Campaign → Custom. Capture a workshop or reopen an exported draft.
 - **Behavior:** author or import a private draft, export a solution-free challenge, play locally and use automatic recovery or independent checkpoints.
 - **Safety:** reopening validates the versioned document without changing the workshop or publishing a solution.
-- **Limits:** connection-free delivery missions and a local coordinate-based player preview; server publication and canvas integration are not yet available.
+- **Connections:** the draft sets a budget per connection kind; players connect parts within it, and server publication replays the connections.
+- **Limits:** delivery and topple objectives with a coordinate-based player preview; canvas integration is not yet available.
 
 Guide: [private mission drafts](kinetic-custom-missions.md).
 Spec: [P04](../../../specs/kinetic-studio/01-product.md).

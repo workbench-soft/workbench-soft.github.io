@@ -1,7 +1,7 @@
 import { forms } from '../../count-text.ts';
 
 export default {
-  needWorkshop: 'Open an editable free workshop without connections and stop the simulation first.',
+  needWorkshop: 'Open an editable free workshop and stop the simulation first.',
   reading: 'Reading private mission draft…',
   create: 'Create private delivery mission',
   reopen: 'Reopen private mission draft',

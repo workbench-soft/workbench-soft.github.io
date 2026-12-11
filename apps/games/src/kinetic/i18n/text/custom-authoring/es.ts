@@ -2,7 +2,7 @@ import { forms } from '../../count-text.ts';
 import type en from './en.ts';
 
 export default {
-  needWorkshop: 'Primero abre un taller libre editable sin conexiones y detén la simulación.',
+  needWorkshop: 'Primero abre un taller libre editable y detén la simulación.',
   reading: 'Leyendo el borrador privado de la misión…',
   create: 'Crear misión de entrega privada',
   reopen: 'Reabrir borrador privado de misión',

@@ -2,7 +2,7 @@ import { forms } from '../../count-text.ts';
 import type en from './en.ts';
 
 export default {
-  needWorkshop: 'Åpne først et redigerbart fritt verksted uten koblinger, og stopp simuleringen.',
+  needWorkshop: 'Åpne først et redigerbart fritt verksted, og stopp simuleringen.',
   reading: 'Leser privat oppdragsutkast…',
   create: 'Lag et privat leveringsoppdrag',
   reopen: 'Åpne privat oppdragsutkast igjen',
