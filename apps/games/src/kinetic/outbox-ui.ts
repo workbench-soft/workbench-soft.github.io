@@ -51,8 +51,9 @@ export function syncOutbox(s: EditorState, socket: WebSocket) {
   if (s.member?.role === 'viewer') return showSaveStatus(s, 'viewer');
   if (!s.member) return showSaveStatus(s, 'legacy');
   if (failures.has(s)) return showSaveStatus(s, 'error');
-  controllers.get(s)?.snapshot(s.revision, outboxLink(s, socket));
-  if (!supportsVersionedEdits(s.revision)) showSaveStatus(s, 'unsupported');
+  const controller = controllers.get(s);
+  if (controller) controller.snapshot(s.revision, outboxLink(s, socket));
+  else if (!supportsVersionedEdits(s.revision)) showSaveStatus(s, 'unsupported');
 }
 
 export function disconnectOutbox(s: EditorState) {

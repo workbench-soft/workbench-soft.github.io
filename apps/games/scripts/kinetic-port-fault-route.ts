@@ -21,6 +21,8 @@ export async function portFaultRoute(page: Page, watch: HistoryWatch) {
     socket.onMessage((message) => {
       const value = JSON.parse(String(message));
       recordHistory(watch, 'sent', message);
+      // Exercise the legacy fallback: this simulated Worker cannot answer resume requests.
+      if (value.t === 'resume') return;
       if (value.t === 'edit-command' && value.edit?.t === 'link') {
         if (faults.dropAck && !faults.original) faults.original = value;
         if (faults.hold) {

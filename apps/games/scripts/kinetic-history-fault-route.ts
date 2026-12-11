@@ -30,6 +30,8 @@ export async function historyFaultRoute(page: Page, watch: HistoryWatch) {
     socket.onMessage((message) => {
       const value = JSON.parse(String(message));
       recordHistory(watch, 'sent', message);
+      // Exercise the legacy fallback: this simulated Worker cannot answer resume requests.
+      if (value.t === 'resume') return;
       if (value.t === 'edit-command' && value.edit?.t === 'history-undo') {
         if (faults.dropUndo && !faults.original) faults.original = value;
         if (faults.holdUndo && !faults.held) {

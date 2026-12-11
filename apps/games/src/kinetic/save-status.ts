@@ -1,4 +1,5 @@
-import type { FlightStatus } from './outbox-flight.ts';
+import type { EditFlight, FlightStatus } from './outbox-flight.ts';
+import { supportsVersionedEdits } from './revision-sync.ts';
 
 export type SaveStatus =
   | 'local-saving'
@@ -29,6 +30,11 @@ export function saveStatus(flags: SaveFlags, online: boolean, flight: FlightStat
   if (flight === 'hold') return 'waiting';
   if (flags.busy || flight !== 'idle') return 'saving';
   return flags.outcome ?? 'saved';
+}
+
+export function outboxSaveStatus(flags: SaveFlags, online: boolean, flight: EditFlight): SaveStatus {
+  if (!flags.failed && online && !supportsVersionedEdits(flight.revision)) return 'unsupported';
+  return saveStatus(flags, online, flight.status);
 }
 
 export const saveLabels: Record<SaveStatus, string> = {
