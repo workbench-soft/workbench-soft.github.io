@@ -2,7 +2,6 @@ import { CAMPAIGN_CHAPTERS, CURATED_CAMPAIGN } from '../../shared/machine-curate
 import { chapterCopy } from '../../kinetic/chapter-copy.ts';
 import type { CampaignFilters as Filters } from '../../kinetic/campaign-browser-model.ts';
 import { campaignBrowserCopy } from './campaign-browser-copy.ts';
-import { chapterCopy } from '../../kinetic/chapter-copy.ts';
 import { difficultyName, mapCopy } from '../../kinetic/map-copy.ts';
 import type { MissionDifficulty } from '../../shared/machine-curated-types.ts';
 
