@@ -1,7 +1,7 @@
 import type { LocalDraft } from '../../kinetic/local-draft-record.ts';
 import { LocalDraftHistory } from './LocalDraftHistory.tsx';
 import { BlueprintPreview } from './BlueprintPreview.tsx';
-import { getLevel } from '../../shared/machine-levels.ts';
+import { missionTitle } from '../../kinetic/mission-level-text.ts';
 import { fill } from '../../kinetic/i18n/define.ts';
 import { countText } from './count-text.ts';
 import { localDraftsCopy } from './local-drafts-copy.ts';
@@ -34,7 +34,7 @@ export function LocalDraftList(p: Props) {
           <li key={draft.id}>
             <BlueprintPreview backup={draft.backup} />
             <span>{fill(t.nameRevision, { name: draft.backup.name, revision: draft.revision })}</span>
-            <small>{getLevel(draft.backup.level)?.title ?? t.freeWorkshop}</small>
+            <small>{missionTitle(draft.backup.level) ?? t.freeWorkshop}</small>
             <small>
               {new Date(draft.backup.savedAt).toLocaleString()} ·{' '}
               {countText(t.lang, draft.backup.design.parts.length, t.parts)}
