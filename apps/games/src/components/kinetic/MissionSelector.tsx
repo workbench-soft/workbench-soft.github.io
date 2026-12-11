@@ -25,7 +25,7 @@ export function MissionSelector({ level, connected, onChoose }: Props) {
         <option value="-1" lang={t.lang}>
           {t.freeWorkshop}
         </option>
-        {missionGroups.map((group) => (
+        {missionGroups().map((group) => (
           <optgroup key={group.label} label={group.label}>
             {group.options.map(({ id, label }) => (
               <option key={id} value={String(id)}>

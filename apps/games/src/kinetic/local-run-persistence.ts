@@ -1,6 +1,7 @@
 import { openLocalRuns } from './local-run-storage.ts';
 import { captureLocalRun, restoreLocalRun } from './local-run-recovery.ts';
 import type { LocalRun } from './local-run.ts';
+import { localRunCopy } from './local-run-copy.ts';
 
 export class LocalRunPersistence {
   private stamp?: number;
@@ -16,13 +17,13 @@ export class LocalRunPersistence {
       this.blocked = false;
       if (record && record.revision === run.draft.revision) {
         if (!(await restoreLocalRun(run, record))) {
-          return 'The saved run is incompatible. Your blueprint is intact. Start a new run.';
+          return localRunCopy().incompatible;
         }
-        return record.won || !record.checkpoint ? undefined : 'Local run restored paused at its last checkpoint.';
+        return record.won || !record.checkpoint ? undefined : localRunCopy().restoredPaused;
       }
     } catch {
       this.blocked = true;
-      return 'The saved run could not be restored. Your blueprint is intact; duplicate this project to start again.';
+      return localRunCopy().notRestored;
     } finally {
       db.close();
     }
@@ -31,14 +32,14 @@ export class LocalRunPersistence {
   save(run: LocalRun) {
     const snapshot = captureLocalRun(run, 0);
     const task = this.queue.then(async () => {
-      if (this.blocked) throw Error('Reload the project or duplicate it before saving another run.');
+      if (this.blocked) throw Error(localRunCopy().reloadFirst);
       const record = await snapshot;
       record.stamp = (this.stamp ?? 0) + 1;
       const db = await openLocalRuns();
       try {
         if (!(await db.write(record, this.stamp))) {
           this.blocked = true;
-          throw Error('Another tab saved this project’s run. Reload to recover its latest checkpoint.');
+          throw Error(localRunCopy().otherTab);
         }
         this.stamp = record.stamp;
         return record;

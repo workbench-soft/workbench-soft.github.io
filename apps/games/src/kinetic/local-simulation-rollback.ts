@@ -4,6 +4,7 @@ import type { LocalRunRecord } from './local-run-record.ts';
 import { localRunStatus, type LocalSimulationContext } from './local-simulation-context.ts';
 import { showSaveStatus } from './save-status-ui.ts';
 import { updateFeedback } from './feedback-ui.ts';
+import { localRunCopy } from './local-run-copy.ts';
 
 export async function restoreLocalSimulation(
   context: LocalSimulationContext,
@@ -19,7 +20,7 @@ export async function restoreLocalSimulation(
   if (context.generation !== generation) return;
   if (!storageFailed && recovered && wasRunning && restored.phase === 'paused') restored.phase = 'running';
   context.run = restored;
-  const message = error instanceof Error ? error.message : 'The simulation action could not be saved.';
+  const message = error instanceof Error ? error.message : localRunCopy().notSaved;
   if (storageFailed) context.unavailable = message;
   showSaveStatus(context.state, storageFailed ? 'local-run-error' : 'local-saved');
   localRunStatus(context, storageFailed ? 'error' : 'idle', message);
