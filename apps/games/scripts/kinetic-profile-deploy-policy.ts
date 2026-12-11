@@ -39,9 +39,10 @@ export function prepareProfileSecret(bindings: Binding[], generate = () => rando
   return { [PROFILE_SECRET]: secret };
 }
 
-export function verifyProfileDeployment(bindings: Binding[]) {
+// The live Worker gains newer limits only from this deploy, so callers name them for the post-deploy check.
+export function verifyProfileDeployment(bindings: Binding[], added: readonly string[] = []) {
   if (!hasSecret(bindings)) throw Error('Profile admission secret missing after deployment');
-  for (const name of ['PROFILE_SOURCE_LIMIT', 'PROFILE_LOCATION_LIMIT', 'ROOM_CREATE_LIMIT']) {
+  for (const name of ['PROFILE_SOURCE_LIMIT', 'PROFILE_LOCATION_LIMIT', ...added]) {
     const limiter = findBinding(bindings, name);
     if (limiter?.type !== 'ratelimit') throw Error('Profile rate-limit binding missing after deployment');
   }

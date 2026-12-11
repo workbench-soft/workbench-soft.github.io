@@ -88,6 +88,11 @@ describe('Profile admission deployment policy', () => {
     expect(() => prepareProfileSecret([{ ...secret, type: 'plain_text' }])).toThrow('not a secret');
     expect(() => verifyProfileDeployment(limits)).toThrow('secret missing');
     expect(() => verifyProfileDeployment([secret, limits[0]])).toThrow('rate-limit binding missing');
+    // A Worker deployed before ROOM_CREATE_LIMIT passes the pre-deploy check; the post-deploy check names it.
+    expect(() => verifyProfileDeployment([secret, limits[0], limits[1]])).not.toThrow();
+    expect(() => verifyProfileDeployment([secret, limits[0], limits[1]], ['ROOM_CREATE_LIMIT'])).toThrow(
+      'binding missing',
+    );
     expect(() => deploymentBindings({ success: false })).toThrow('settings unavailable');
     expect(() => deploymentBindings({ success: true, result: { bindings: [null] } })).toThrow('Invalid Worker binding');
     expect(deploymentBindings({ success: true, result: { bindings: [secret] } })).toEqual([secret]);
