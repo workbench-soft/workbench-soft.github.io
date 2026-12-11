@@ -46,7 +46,7 @@ export function ModePanel({ view, text, canPlay, connected, onCommand }: Props) 
               aria-pressed={me.ready}
               onClick={() => onCommand({ t: 'mode-ready', ready: !me.ready })}
             >
-              {me.ready ? text.ready : text.notReady}
+              {text.ready}
             </button>
           )}
           {isHost(view) && (

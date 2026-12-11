@@ -44,6 +44,15 @@ describe('room mode panel', () => {
     expect(onCommand.mock.calls[0][0]).toMatchObject({ t: 'mode-select', mode: 'free' });
   });
 
+  it('keeps the ready toggle name fixed and reports its state through aria-pressed', () => {
+    const lobby = (ready: boolean) => base({ mode: 'turns', phase: 'lobby', players: [{ ...players[1], ready }] });
+    for (const ready of [false, true]) {
+      show(lobby(ready));
+      const toggle = document.querySelector('[aria-pressed]');
+      expect([toggle?.textContent, toggle?.getAttribute('aria-pressed')]).toEqual([text.ready, String(ready)]);
+    }
+  });
+
   it('marks the active turn in words and aria-current, with pass only for the active player', async () => {
     const turn = { turnId: 4, order: ['h', 'b', 'c'], active: 'b', startedAt: 0, deadline: Date.now() + 30_000 };
     const onCommand = show(base({ mode: 'turns', phase: 'playing', turn } as Partial<ModeState>));
