@@ -10,17 +10,13 @@ import type { Vec3 } from './types.ts';
 
 /** One XYZ delta for every selected member, with no partial or legacy edit fallback. */
 export function moveSpatialGroup(s: EditorState, [dx, dy, dz]: Vec3): boolean {
-  if (
-    !groupMoveAvailable(s) ||
-    (!s.localSend && !s.revision?.editCapabilities?.includes(SPATIAL_TRANSLATE_CAPABILITY))
-  ) {
+  const supported = s.localSend || s.revision?.editCapabilities?.includes(SPATIAL_TRANSLATE_CAPABILITY);
+  if (!groupMoveAvailable(s) || !supported) {
     updateFeedback('notice', groupActionCopy().moveUnavailable);
     return false;
   }
   const bases = selectedBases(s);
-  const moved = bases.map((part) =>
-    partSolid({ ...part, x: part.x + dx, y: part.y + dy, z: (part.z ?? 0) + dz }),
-  );
+  const moved = bases.map((part) => partSolid({ ...part, x: part.x + dx, y: part.y + dy, z: (part.z ?? 0) + dz }));
   const found = groupRefusal(moved, sceneSolids(s), BUILD_SPACE);
   if (found) {
     explainRefusal(s, found);
