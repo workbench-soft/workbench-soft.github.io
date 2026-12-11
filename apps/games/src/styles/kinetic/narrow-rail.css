@@ -2,9 +2,10 @@
 .panel-controls[data-narrow='true'] {
   gap: 4px;
 }
+/* German "Bauteilbibliothek" wraps to three lines at 320px; 1.1 keeps them inside the 52px rail. */
 .panel-controls[data-narrow='true'] button {
   font-size: 12px;
-  line-height: 1.2;
+  line-height: 1.1;
   padding: 4px;
   overflow-wrap: anywhere;
 }
