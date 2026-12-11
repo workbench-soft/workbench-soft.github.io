@@ -13,6 +13,7 @@ import { disconnectReplay } from './replay-capture.ts';
 import { watchSocket } from './socket-liveness.ts';
 import { SPACE_PROTOCOL } from '../shared/machine-space.ts';
 import { spaceUpgradeClosed } from './space-upgrade.ts';
+import { connectionCopy } from './connection-copy.ts';
 
 // Browsers compute spatial runs with the base64 Rapier build, fetched as a lazy chunk on first use.
 chooseCompatRapier();
@@ -28,7 +29,7 @@ export async function connect(s: EditorState) {
   try {
     const member = await enrollMember(s.room, new URL(location.href));
     if (s.member && !sameParticipant(s.member, member)) {
-      denyMembership(s, 'Room identity changed. Reload to recover your session.');
+      denyMembership(s, connectionCopy().identityChanged);
       return;
     }
     s.member = member;
@@ -51,7 +52,7 @@ function openSocket(s: EditorState) {
   s.socket = socket;
   const liveness = watchSocket(socket);
   socket.addEventListener('open', () => {
-    updateFeedback('status', 'Synchronizing…');
+    updateFeedback('status', connectionCopy().synchronizing);
     inspector(s);
   });
   socket.addEventListener('close', (event) => {
@@ -65,7 +66,7 @@ function openSocket(s: EditorState) {
     s.running = false;
     s.signals.clear();
     s.firstLink = '';
-    cancelPointers(s, 'Move cancelled after losing the connection. Reconnect before editing.');
+    cancelPointers(s, connectionCopy().moveLost);
     s.cursors.clear();
     clearTimeout(s.cursorExpiry);
     inspector(s);
@@ -77,7 +78,7 @@ function openSocket(s: EditorState) {
     'message',
     socketMessages(s, socket, liveness, (msg) => {
       if (sameMember(s.member, msg.member)) return true;
-      denyMembership(s, 'Room identity could not be verified. Reload to try again.');
+      denyMembership(s, connectionCopy().identityUnverified);
       socket.close(1000);
       return false;
     }),

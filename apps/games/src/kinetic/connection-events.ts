@@ -15,6 +15,8 @@ import { applyRunAir, applyRunMarks } from './run-marks.ts';
 import { adoptShots } from './run-shots.ts';
 import { readFramePose } from '../shared/machine-space-frame.ts';
 import { knownServerText } from './server-text-copy.ts';
+import { feedbackCopy } from './feedback-copy.ts';
+import { fill } from './i18n/define.ts';
 
 export function applyRoomEvent(s: EditorState, msg: Incoming) {
   if (receivePresenceEvent(s, msg)) return;
@@ -47,6 +49,6 @@ export function applyRoomEvent(s: EditorState, msg: Incoming) {
   } else if (msg.t === 'notice') {
     updateFeedback('notice', knownServerText(msg.message, msg.code) ?? localRunIssue(msg.message, s.level) ?? '');
   } else if (msg.t === 'peers') {
-    updateFeedback('people', msg.count + ' online');
+    updateFeedback('people', fill(feedbackCopy().online, { n: msg.count }));
   }
 }
