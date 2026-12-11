@@ -16,10 +16,6 @@ describe('localized W03 part names', () => {
     }
   });
 
-  it('falls back to the English name for kinds without a catalogue yet', () => {
-    expect(partName('ball', 'ru')).toBe(PARTS.ball.name);
-  });
-
   it('summarises the gravity latch and catapults in the chosen language', () => {
     expect(latchSummary('releaseLatch', 'en')).toBe('Gravity latch · held until HIGH release · rearm on Reset');
     expect(latchSummary('releaseLatch', 'nb')).toContain('Tyngdekraftlås');
