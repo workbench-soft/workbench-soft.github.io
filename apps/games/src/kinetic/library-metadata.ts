@@ -3,6 +3,7 @@ import { basePurposes, knownMaterials, materialTerms } from './library-base-meta
 import { featureTerms } from './library-feature-terms.ts';
 import { KINETIC_LANGS } from './i18n/lang.ts';
 import { partName } from './part-name.ts';
+import { materialName } from './part-terms-copy.ts';
 
 export const libraryNormalize = (value: string) =>
   value
@@ -32,6 +33,7 @@ const metadata = new Map(
         dimensions,
         material,
         materialTerms[material ?? ''],
+        ...(material ? KINETIC_LANGS.map((lang) => materialName(material, lang)) : []),
         featureTerms(kind, part),
       ].join(' '),
     );
