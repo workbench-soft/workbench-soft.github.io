@@ -1,0 +1,28 @@
+import type { PartMotionText } from '../../../part-motion-copy.ts';
+
+export default {
+  locked: '{name} (gesperrt)',
+  size: '{w} × {h} px',
+  buoyant: 'Schwimmend · {lift} N Auftrieb · {drag} N/(m/s) Widerstand · {max} N Kraftgrenze',
+  spring: 'Feder ({frequency} Hz, Dämpfung {damping})',
+  rigidLift: 'Starrer Hub · {travel} px Weg',
+  bracket: 'Starre Halterung',
+  rack: 'Zahnstange · vom Ritzel angetrieben, 120 px Weg',
+  cycling: 'Pendelschlitten',
+  powered: 'Angetriebener Schlitten',
+  free: 'Freier Schlitten',
+  slide: '{motion} ({travel} px Weg)',
+  frictionClutch: 'Rutschkupplung · {torque} N m je Riemen an der Kupplungswelle · HIGH kuppelt, LOW löst',
+  clutch: 'Kupplung · hoch kuppelt, niedrig löst',
+  drive: 'Antrieb ({speed} rad/s, höchstens {torque} N m)',
+  pivoting: 'Drehbar gelagert',
+  motor: 'Motorbetrieben',
+  sensor: 'Sensor',
+  button: 'Impulstaster · 6 Takte (0,1 s) · löst von selbst',
+  springPlate: 'Federplatte · {travel} px Weg · {frequency} Hz',
+  oneWay: 'Einweg-Auflage · Fracht passiert die unmarkierte Seite',
+  massLeft: 'Beweglich · Schwerpunkt {offset} px links',
+  massRight: 'Beweglich · Schwerpunkt {offset} px rechts',
+  fixed: 'Fest',
+  dynamic: 'Beweglich',
+} satisfies PartMotionText;

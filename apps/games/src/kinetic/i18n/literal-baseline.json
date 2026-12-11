@@ -41,8 +41,6 @@
   "src/kinetic/run-outbox-storage.ts": 2,
   "src/kinetic/run-outbox-ui.ts": 1,
   "src/kinetic/run-stream-ui.ts": 1,
-  "src/kinetic/selection-model.ts": 4,
-  "src/kinetic/signal-model.ts": 8,
   "src/kinetic/socket-liveness.ts": 1,
   "src/kinetic/starter-launch.ts": 3,
   "src/kinetic/state.ts": 2,

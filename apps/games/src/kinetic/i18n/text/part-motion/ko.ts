@@ -1,0 +1,28 @@
+import type { PartMotionText } from '../../../part-motion-copy.ts';
+
+export default {
+  locked: '{name} (잠김)',
+  size: '{w} × {h} px',
+  buoyant: '부력 · 양력 {lift} N · 항력 {drag} N/(m/s) · 힘 한도 {max} N',
+  spring: '스프링 ({frequency} Hz, 감쇠 {damping})',
+  rigidLift: '고정 리프트 · 이동 거리 {travel} px',
+  bracket: '고정 장착 브래킷',
+  rack: '랙 · 피니언 구동, 이동 거리 120 px',
+  cycling: '왕복 슬라이드',
+  powered: '동력 슬라이드',
+  free: '자유 슬라이드',
+  slide: '{motion} (이동 거리 {travel} px)',
+  frictionClutch: '마찰 클러치 · 클러치 축의 벨트당 {torque} N m · HIGH 연결, LOW 해제',
+  clutch: '클러치 · 높음이면 연결, 낮음이면 해제',
+  drive: '구동 ({speed} rad/s, 최대 {torque} N m)',
+  pivoting: '회전함',
+  motor: '모터 구동',
+  sensor: '센서',
+  button: '펄스 버튼 · 6틱 (0.1초) · 자동 해제',
+  springPlate: '스프링 판 · 이동 거리 {travel} px · {frequency} Hz',
+  oneWay: '일방향 받침 · 화물은 표시 없는 쪽으로 통과',
+  massLeft: '움직임 · 무게 중심 왼쪽 {offset} px',
+  massRight: '움직임 · 무게 중심 오른쪽 {offset} px',
+  fixed: '고정',
+  dynamic: '움직임',
+} satisfies PartMotionText;
