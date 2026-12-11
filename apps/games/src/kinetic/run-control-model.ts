@@ -1,34 +1,28 @@
+import { runTextCopy } from './run-text-copy.ts';
 import type { EditorState } from './state.ts';
 import type { SaveStatus } from './save-status.ts';
 import type { RunClientState } from './run-control-state.ts';
 
 type State = Pick<EditorState, 'connected' | 'member' | 'localSend' | 'phase'>;
 export function runControlModel(s: State, run: RunClientState, saved?: SaveStatus, issue?: string) {
+  const copy = runTextCopy();
   const readOnly = !s.localSend && (!s.member || s.member.role === 'viewer');
   const reason = !s.connected
-    ? 'Reconnect before controlling the simulation.'
+    ? copy.reconnect
     : readOnly
-      ? 'An editor role is required to control the simulation.'
+      ? copy.editorRole
       : run.status === 'error'
-        ? (run.message ?? 'Reload to recover simulation storage.')
+        ? (run.message ?? copy.reloadStorage)
         : run.status === 'unsupported' && run.restriction
           ? run.restriction
           : !['saved', 'conflict', 'rejected', 'local-saved'].includes(saved ?? '')
-            ? 'Wait for the design to finish saving.'
+            ? copy.waitDesign
             : ['loading', 'saving', 'pending', 'offline'].includes(run.status)
-              ? 'Waiting for the saved simulation action to be confirmed.'
+              ? copy.waitAction
               : '';
-  const unavailable =
-    !run.view || !run.capabilities.length
-      ? 'Step and speed are unavailable in this room. Reconnect to check support.'
-      : '';
-  const terminal = s.phase === 'victory' || s.phase === 'timeout' ? 'Reset the simulation to start another run.' : '';
-  const stepReason =
-    reason ||
-    unavailable ||
-    terminal ||
-    (s.phase === 'running' ? 'Pause the simulation before stepping.' : issue) ||
-    '';
+  const unavailable = !run.view || !run.capabilities.length ? copy.noStepSpeed : '';
+  const terminal = s.phase === 'victory' || s.phase === 'timeout' ? copy.resetToRun : '';
+  const stepReason = reason || unavailable || terminal || (s.phase === 'running' ? copy.pauseToStep : issue) || '';
   const speedReason = reason || unavailable || terminal;
   return {
     reason,

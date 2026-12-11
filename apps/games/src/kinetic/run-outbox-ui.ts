@@ -1,3 +1,4 @@
+import { runTextCopy } from './run-text-copy.ts';
 import { submitRunAction } from './run-control-submit.ts';
 import type { EditorState } from './state.ts';
 import type { RunOperation } from '../shared/machine-run-control-command.ts';
@@ -37,7 +38,7 @@ export async function prepareRunOutbox(s: EditorState) {
     await controller.load();
   } catch {
     state.status = 'error';
-    state.message = 'Simulation storage is unavailable. Reload before continuing.';
+    state.message = runTextCopy().storageContinue;
   }
 }
 export function syncRunOutbox(s: EditorState, socket = s.socket) {
@@ -90,6 +91,6 @@ export function sendReplacement(s: EditorState, value: object): boolean | undefi
   const op = transportOperation(value, state.view);
   if (!op || !state.capabilities.includes(op.t)) return;
   if (controllers.get(s)?.submit(op)) return true;
-  updateFeedback('notice', 'Wait for the saved simulation action or reconnect before controlling the simulation.');
+  updateFeedback('notice', runTextCopy().waitOrReconnect);
   return false;
 }

@@ -1,3 +1,4 @@
+import { runTextCopy } from './run-text-copy.ts';
 import type { DurableOperation } from './run-outbox-command.ts';
 import { RunFlight, type RunSnapshot, type RunReceipt } from './run-outbox-flight.ts';
 import type { RunOutboxStorage } from './run-outbox-storage.ts';
@@ -57,8 +58,7 @@ export class RunOutboxController {
     try {
       const inserted = await this.storage.stage(entry);
       this.flight.restore(inserted ? entry : await this.storage.read(entry.room, entry.actor));
-      if (!inserted)
-        this.changed('pending', 'Another tab has a pending simulation action. Recovering that action first.');
+      if (!inserted) this.changed('pending', runTextCopy().otherTab);
     } catch {
       this.failed = true;
     } finally {
@@ -69,10 +69,7 @@ export class RunOutboxController {
   private pump() {
     const f = this.flight;
     const status = runOutboxStatus(this.ready, this.busy, this.failed, !!this.link, f);
-    this.changed(
-      status,
-      this.failed ? 'Simulation storage is unavailable. Reload to recover the pending action.' : undefined,
-    );
+    this.changed(status, this.failed ? runTextCopy().storagePending : undefined);
     if ((this.blocked && (!this.ready || this.busy || this.failed)) || !this.link) return;
     if (f.canSettle) {
       clearTimeout(this.timer);

@@ -1,3 +1,4 @@
+import { runTextCopy } from './run-text-copy.ts';
 import type { EditorState } from './state.ts';
 import type { RunOperation } from '../shared/machine-run-control-command.ts';
 import { runClient } from './run-control-state.ts';
@@ -18,7 +19,7 @@ export function submitRunAction(s: EditorState, op: RunOperation, remote: () => 
   }
   state.message = undefined;
   if (op.t === 'step') {
-    cancelPointers(s, 'Move cancelled before stepping the simulation.');
+    cancelPointers(s, runTextCopy().moveBeforeStep);
     s.sound.unlock();
   }
   if (s.localSend && state.view && s.revision)
