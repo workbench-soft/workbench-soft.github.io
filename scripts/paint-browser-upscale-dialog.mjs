@@ -32,6 +32,19 @@ export async function verifyUpscaleDialog(browser, url) {
     await form.locator('#modelStorageInfo').waitFor();
     const firstModel = form.locator('#modelCacheList button').first();
     await firstModel.waitFor();
+    const list = form.locator('#modelCacheList');
+    await page.waitForFunction(() => document.querySelectorAll('#modelCacheList .layer-actions').length === 3);
+    assert.equal(await list.getAttribute('aria-busy'), 'false');
+    const rows = list.locator('.layer-actions');
+    for (const row of await rows.all()) {
+      const label = await row.locator('span').textContent();
+      const action = await row.locator('button').textContent();
+      assert.ok(label && (action === 'Download' || action === 'Delete'));
+      const name = action + ' ' + label;
+      assert.equal(await list.getByRole('button', { name, exact: true }).count(), 1);
+      assert.equal(await row.getByRole('button', { name, exact: true }).count(), 1);
+    }
+    console.log('React model cache actions have unique model-specific accessible names');
     await firstModel.evaluate((node) => (window.paintModelRow = node));
     await form.locator('#upscaleModel').evaluate((node) => (window.paintUpscaleField = node));
     await page.keyboard.press('Escape');
