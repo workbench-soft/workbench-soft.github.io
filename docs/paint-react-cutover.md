@@ -144,6 +144,16 @@ have no native dialog markup and runs the same Recent clipboard test in all
 three modes. Recent blocks an image paste while open. After Escape closes it,
 one paste into the canvas creates one layer.
 
+### Recent operation safety (P01/P04/P10)
+
+The compiled React Recent dialog uses its existing busy state to disable the
+local autosave preference and Revert to original while a project action is
+pending. A failed action restores the controls without changing the preference
+or replacing the current artwork. The browser regression delays a real PNG
+header read, rejects it, checks the existing pixels and retries successfully.
+This slice changes only the compiled React UI; native fallback and physical
+Windows acceptance remain separate. Hosted regression results remain required.
+
 ## Physical Windows acceptance
 
 Use a disposable test image/project; do not clear the browser profile, IndexedDB or existing model cache. On the actual Windows device, start PowerShell in the workspace root. With internet connected, launch the normal Paint shortcut or run:
