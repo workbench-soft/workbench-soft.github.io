@@ -3,6 +3,8 @@ import { drawSpatial } from './draw.ts';
 import { bindSpatialKeys } from './keyboard.ts';
 import type { SpatialController } from './mode.ts';
 import { bindSpatialPointers } from './pointer.ts';
+import { finishSpatialPointer } from './pointer-motion.ts';
+import { spatialSession } from './session.ts';
 import { updateSpatialPose } from './pose-ui.ts';
 import { SpatialRuntime } from './runtime.ts';
 import { syncSpatialViewMenu } from './view-menu.ts';
@@ -26,6 +28,8 @@ export function createController(s: EditorState): SpatialController {
     hide(state) {
       if (!shown) return;
       shown = false;
+      finishSpatialPointer(state, false);
+      spatialSession(state).fingers.clear();
       runtime.hide();
       syncSpatialViewMenu(state, false);
     },

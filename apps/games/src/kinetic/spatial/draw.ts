@@ -3,6 +3,7 @@ import { enableScene } from '../scene-control.ts';
 import type { EditorState } from '../state.ts';
 import { cutOpacity, CUT_FADE_MS, hiddenByCut, occluders } from './depth-cues.ts';
 import { paintSpatialBeams } from './light-beams.ts';
+import { spatialPreviewParts } from './group-drag.ts';
 import { paintHeightHandle, paintTriad, toScreen } from './overlay-2d.ts';
 import type { SpatialRuntime } from './runtime.ts';
 import { FLOOR_Y, spatialSession } from './session.ts';
@@ -37,7 +38,8 @@ export function drawSpatial(s: EditorState, runtime: SpatialRuntime, now: number
   s.scene.setVisible(true);
   const camera = runtime.aimed(s);
   const { stage, seeThrough } = runtime.parts(s.scene.scene);
-  const solids = [...s.current.values()].map(partSolid);
+  const parts = [...spatialPreviewParts(s)];
+  const solids = parts.map(partSolid);
   const selected = solids.find((solid) => solid.id === s.selected) ?? null;
   const ghost = session.ghost && { id: 'ghost', center: session.ghost.center, q: session.ghost.q, half: ghostHalf(s) };
   const focus = ghost ?? selected ?? runningFocus(s);
@@ -61,7 +63,7 @@ export function drawSpatial(s: EditorState, runtime: SpatialRuntime, now: number
   seeThrough.draw(bodies);
   cutWalls(s, eye, focus);
   const view = { width: s.width, height: s.height, scale: session.scale, ox: 0, oy: 0, yaw: 0, pitch: 0 };
-  s.scene.render(s.current.values(), view, s.running, now, { camera, skip: new Set([...cut, ...hidden]) });
+  s.scene.render(parts, view, s.running, now, { camera, skip: new Set([...cut, ...hidden]) });
   paintSpatialBeams(s, camera);
   paintTriad(s.g, camera, s.height);
   runtime.knob = null;
