@@ -27,6 +27,7 @@ export class Inspector extends Component<Props> {
           <div id="selection-details-panel"></div>
           <div id="selection-actions-panel"></div>
           <div id="history-panel"></div>
+          <div id="room-records-panel"></div>
         </InspectorGroup>
         <InspectorGroup id="inspector-connections" title={copy.connections} {...group}>
           <div id="connect-action"></div>

@@ -93,3 +93,40 @@ keeps each until the room's durable answer and the matching snapshot arrive.
   queue of one.
 - **Not yet** new edits are refused while the socket is closed; edits queued
   before a disconnect or a reload stay and send after reconnect.
+
+## Room activity
+
+**Room activity** under **Your edit history** lists the last 32 edits: who,
+what and when. People show by their place in the room list and their role,
+such as "Member 2 · Editor", and your own edits read "You". Nobody sees
+another person's internal id. The list rides on the edit the room already
+saves, so it costs no extra storage writes.
+
+## Named snapshots
+
+Type a name of up to 40 characters and press **Save snapshot**. The room keeps
+the 8 newest and shows who saved each one and when. Saving and restoring follow
+the **Design reset** rule, so the owner may keep them to themselves.
+
+- **Restore** asks you to confirm, then tells everyone in the room before and
+  after. The room first saves the current design as "Before restoring …", so
+  later work stays recoverable. Restoring is refused while the machine runs.
+  A snapshot of another mission also needs the **Mission change** rule.
+- **Open as new workshop** copies the snapshot into a new private workshop you
+  own, and leaves the shared room as it is.
+- **Undo** entries that a restore overlaps turn blocked rather than rolling
+  anyone's edit back.
+
+## Roles
+
+The owner manages each person under **Participants**:
+
+- **Make read-only** turns an editor into a viewer. **Allow editing** turns
+  them back. The change applies to their next command without a reconnect,
+  and their controls update with a notice.
+- **Make owner** hands the room to another member after a confirm. You stay in
+  the room as an editor.
+- **Revoke** removes a person and disconnects them.
+
+The owner's own role never changes from the list, so the room always keeps one
+owner. The room checks every change again on the server.

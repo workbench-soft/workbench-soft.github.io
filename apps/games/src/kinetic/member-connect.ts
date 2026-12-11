@@ -56,3 +56,8 @@ export function sameMember(expected: Participant | undefined, received: unknown)
   if (!isParticipant(received)) return false;
   return received.participantId === expected.participantId && received.role === expected.role;
 }
+
+/** The owner may change a member's role between connections; the participant must stay the same. */
+export function sameParticipant(expected: Participant, received: Participant | undefined): boolean {
+  return received?.participantId === expected.participantId;
+}

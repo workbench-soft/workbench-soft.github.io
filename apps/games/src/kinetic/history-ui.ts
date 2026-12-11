@@ -9,6 +9,7 @@ import { updateFeedback } from './feedback-ui.ts';
 import type { EditorState } from './state.ts';
 import { el } from './dom.ts';
 import { localController } from './local-edit-session.ts';
+import { updateRoomRecords } from './room-records-ui.ts';
 
 const rendered = new WeakMap<EditorState, string>();
 const modelFor = (s: EditorState) =>
@@ -30,6 +31,7 @@ export function performHistoryAction(s: EditorState, action: HistoryAction, expe
 }
 
 export function updateHistory(s: EditorState) {
+  updateRoomRecords(s);
   const model = modelFor(s);
   const key = JSON.stringify(model);
   if (rendered.get(s) === key) return;

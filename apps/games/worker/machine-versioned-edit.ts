@@ -8,6 +8,7 @@ import { ARRANGE_PARTS } from '../src/shared/machine-arrange-command.ts';
 import { coversEditRevisions, matchReceipt, type EditReceipt } from './machine-edit-receipts.ts';
 import type { MachineRoomSession } from './machine-room-session.ts';
 import { editPlacementCode } from '../src/shared/machine-terrain-edit.ts';
+import { isOperation } from '../src/shared/machine-room-records.ts';
 
 export async function versionedRoomEdit(
   session: MachineRoomSession,
@@ -48,7 +49,15 @@ export async function versionedRoomEdit(
   )
     return reject('conflict');
   if (wasRunning || session.sim.running) return reject('invalid');
-  const receipt = { commandId, fingerprint, rev: currentRev + 1, ...(actorId ? { actorId } : {}) };
+  const op = isOperation(envelope.edit.t) ? { op: envelope.edit.t } : {};
+  const receipt = {
+    commandId,
+    fingerprint,
+    rev: currentRev + 1,
+    ...(actorId ? { actorId } : {}),
+    ...op,
+    at: Date.now(),
+  };
   if (!(await session.edit(envelope.edit, receipt))) {
     const code = concurrent ? undefined : editPlacementCode(session.record.design, session.record.level, envelope.edit);
     return { ...reject(concurrent ? 'conflict' : 'invalid'), ...(code ? { code } : {}) };
