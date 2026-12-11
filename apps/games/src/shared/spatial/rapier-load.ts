@@ -4,7 +4,7 @@ import type { Blueprint } from '../machine.ts';
 
 export type RapierApi = typeof RAPIER;
 /** Replay and checkpoint identity of the spatial engine; bump on any change to the step. */
-export const SPATIAL_ENGINE = 'kinetic-rapier3d-deterministic-0.21.0-v1';
+export const SPATIAL_ENGINE = 'kinetic-rapier3d-deterministic-0.21.0-v2';
 
 let api: RapierApi | undefined;
 let loading: Promise<RapierApi> | undefined;
