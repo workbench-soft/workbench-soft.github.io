@@ -29,7 +29,11 @@ export function SpatialPosePanel(props: Props) {
   const copy = spatialCopy(locale);
   const [status, setStatus] = useState('');
   const apply = (field: PoseField, input: HTMLInputElement, result: FieldResult, stepping = false) => {
-    if (!pose || !enabled || saveBlocked) return;
+    if (!pose) return;
+    if (!enabled || saveBlocked) {
+      input.value = String(readField(pose, field));
+      return;
+    }
     const error = 'pose' in result ? '' : copy.fieldError(result);
     input.setAttribute('aria-invalid', String(!!error));
     setStatus(error ? `${copy.fields[field]}: ${error}` : '');
@@ -57,6 +61,7 @@ export function SpatialPosePanel(props: Props) {
               defaultValue={pose ? String(readField(pose, field)) : ''}
               disabled={!enabled || !pose}
               readOnly={!!saveBlocked}
+              aria-keyshortcuts="ArrowUp ArrowDown"
               aria-describedby={saveBlocked ? 'spatial-pose-save-status' : undefined}
               onChange={(event) => {
                 if (pose) apply(field, event.currentTarget, writeField(pose, field, event.currentTarget.value));

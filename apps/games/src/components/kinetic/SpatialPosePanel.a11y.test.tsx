@@ -48,6 +48,7 @@ describe('Spatial pose fields', () => {
     expect(field.getAttribute('aria-describedby')).toBe('spatial-pose-save-status');
     expect(document.getElementById('spatial-pose-save-status')?.textContent?.trim()).toBe(reason);
     type('#spatial-z', '-45');
+    expect(field.value).toBe('-30');
     field.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowUp', bubbles: true }));
     expect(apply).not.toHaveBeenCalled();
     await expect(document.body).toBeAccessible();
