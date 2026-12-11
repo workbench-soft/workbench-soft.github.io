@@ -49,7 +49,8 @@ errors reach the person through stable codes mapped to catalogue keys.
 - `apps/games/scripts/kinetic-mission-text.ts --write` extracts every
   mission string a person reads into `src/kinetic/i18n/missions/en.json`, keyed
   by mission id and field, and drops translations whose English changed.
-  Construction hints go to `missions/final/` for the Worker only.
+  Construction hints go to `missions/final/` for the Worker only;
+  `worker/machine-campaign-hint-text.ts` reads them by `lang`.
   `src/kinetic/mission-text.ts` lazy-loads one `missions/<lang>.json`, and
   `mission-level-text.ts` rebuilds generated titles and briefs from templates.
   `mission-text.test.ts` fails on stale English or a gap in a finished language.
@@ -148,6 +149,8 @@ errors reach the person through stable codes mapped to catalogue keys.
 - **Changes** an extraction script writes `missions/en.json`; display sites
   read titles, briefs, hints and campaign cards through `mission-text.ts`.
   Each language lands in its own PR and then joins `COMPLETE_LANGS`.
+- **Done** all 9 languages ship; `COMPLETE_LANGS` lists them all. The Worker
+  serves the curated construction hint from `missions/final/<lang>.json` when
+  the client sends `lang`.
 - **Left** part names inside generated V2 placement hints follow the part
-  catalogue; the Worker construction hint stays English until it takes a
-  `lang` parameter.
+  catalogue; native-speaker review of the machine translations stays open.
