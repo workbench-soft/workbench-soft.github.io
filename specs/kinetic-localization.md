@@ -113,3 +113,16 @@ errors reach the person through stable codes mapped to catalogue keys.
   lowering `literal-baseline.json`.
 - **Docs** `specs/kinetic-studio/08-status.md` and the W12 line of
   `11-task-register.md`.
+
+### 2026-12-11 Worker text in the person's language (W13 g7, #391)
+
+- **Why** the Worker sends English notices, recovery text and limit replies.
+  The translations rule asks for a stable code and a client mapper.
+- **Changes** `src/kinetic/i18n/text/server/<lang>.ts` holds the text by code;
+  the Worker imports the English file, so both sides share one source.
+  Notices carry `code` beside the English `message` for older clients.
+  `src/kinetic/server-text-copy.ts` maps a code, then a known English text,
+  to the person's language, and shows a translated "Something went wrong. Try
+  again." for unknown text.
+- **Left** HTTP error bodies the client only reads by status, close reasons and
+  storage invariant errors stay English: no client shows them.

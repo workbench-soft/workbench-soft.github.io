@@ -6,6 +6,7 @@ import { runSwitchEvents, restoreSwitchEvents } from './machine-switch-journal.t
 import type { RunSwitchEvent } from '../src/shared/machine-run-switch-events.ts';
 import type { MachineSimulation } from './machine-simulation.ts';
 import type { RoomRunControls } from './machine-run-controls.ts';
+import { SERVER_TEXT } from './machine-run-notices.ts';
 
 export const CHECKPOINT_KEY = 'room-run-checkpoint-v1';
 
@@ -44,8 +45,8 @@ export async function restoreCheckpoint(
     const live = await restoreSavedRun(saved, record);
     sim.restore(live, saved);
     restoreSwitchEvents(live, saved.switchEvents ?? []);
-    sim.recoveryNotice = 'Run restored from the last saved checkpoint. Resume when ready.';
+    sim.recoveryNotice = SERVER_TEXT.runRestored;
   } catch {
-    sim.recoveryNotice = 'Previous run could not be restored. Saved blueprint retained; start a new run.';
+    sim.recoveryNotice = SERVER_TEXT.runNotRestored;
   }
 }

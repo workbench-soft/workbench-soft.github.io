@@ -4,7 +4,8 @@ import type { RoomQueue } from './machine-room-queue.ts';
 import type { RunHooks } from './machine-run-hooks.ts';
 import type { MachineInspection } from './machine-inspection-session.ts';
 import { hasActivePlayers } from './machine-player-presence.ts';
-import { CHECKPOINT_RECOVERED, recoverPausedCheckpoint } from './machine-checkpoint-recovery.ts';
+import { recoverPausedCheckpoint } from './machine-checkpoint-recovery.ts';
+import { serverNotice } from './machine-run-notices.ts';
 import { roomCheckpointBudget } from './machine-checkpoint-budget.ts';
 import { stampFrameRound } from './machine-frame-round.ts';
 
@@ -31,7 +32,7 @@ export function checkpointHooks(
         if (!periodic) changed();
       } catch {
         if (await recoverPausedCheckpoint(session)) {
-          peers.broadcast({ t: 'notice', message: CHECKPOINT_RECOVERED });
+          peers.broadcast(serverNotice('checkpointRecovered'));
           changed();
         } else failed();
       } finally {
