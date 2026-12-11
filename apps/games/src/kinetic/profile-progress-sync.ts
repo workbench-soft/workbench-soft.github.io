@@ -34,6 +34,7 @@ export class SyncThrottle {
   private running = false;
   private queued = false;
   private queuedForce = false;
+  private disposed = false;
 
   constructor(
     private readonly run: () => Promise<void>,
@@ -42,6 +43,7 @@ export class SyncThrottle {
   ) {}
 
   request(force = false) {
+    if (this.disposed) return;
     if (this.running) {
       this.queued = true;
       this.queuedForce ||= force;
@@ -75,7 +77,9 @@ export class SyncThrottle {
     }
   }
 
+  // A closed panel or a changed profile must not sync afterwards, queued requests included.
   dispose() {
+    this.disposed = true;
     clearTimeout(this.timer);
     this.timer = undefined;
   }

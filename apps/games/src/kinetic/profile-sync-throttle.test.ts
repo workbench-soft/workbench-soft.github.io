@@ -25,4 +25,18 @@ describe('Sync throttle', () => {
     throttle.dispose();
     vi.useRealTimers();
   });
+
+  it('starts no sync after dispose, even one queued during a run', async () => {
+    let release!: () => void;
+    const run = vi.fn<() => Promise<void>>(() => new Promise<void>((resolve) => (release = resolve)));
+    const throttle = new SyncThrottle(run, 0);
+    throttle.request();
+    throttle.request(true);
+    throttle.dispose();
+    release();
+    await new Promise((resolve) => setTimeout(resolve, 10));
+    expect(run).toHaveBeenCalledTimes(1);
+    throttle.request(true);
+    expect(run).toHaveBeenCalledTimes(1);
+  });
 });
