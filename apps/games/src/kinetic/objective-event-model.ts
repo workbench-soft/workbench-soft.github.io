@@ -1,49 +1,47 @@
 import type { EventPattern } from '../shared/machine-goal-evidence.ts';
 import type { Level } from '../shared/machine-level-types.ts';
 import { objectivePartName } from './objective-part-name.ts';
+import { objectiveCopy } from './objective-copy.ts';
+import { fill } from './i18n/define.ts';
+import { countText } from './i18n/count-text.ts';
 
-const seconds = (ticks: number) => Number((ticks / 60).toFixed(3)) + ' s';
-const ticks = (value: number) => value + (value === 1 ? ' tick' : ' ticks') + ' (' + seconds(value) + ')';
-const interval = (min: number | undefined, max: number | undefined) =>
-  min !== undefined && max !== undefined
-    ? min === max
-      ? ticks(min)
-      : min + '–' + max + ' ticks (' + seconds(min) + '–' + seconds(max) + ')'
-    : min !== undefined
-      ? 'at least ' + ticks(min)
-      : 'at most ' + ticks(max!);
+type Text = ReturnType<typeof objectiveCopy>;
+const seconds = (ticks: number) => Number((ticks / 60).toFixed(3));
+const ticks = (t: Text, value: number) => countText(t.lang, t.ticks, value, { s: seconds(value) });
+function interval(t: Text, min: number | undefined, max: number | undefined) {
+  if (min !== undefined && max !== undefined)
+    return min === max ? ticks(t, min) : fill(t.tickRange, { min, max, minS: seconds(min), maxS: seconds(max) });
+  return min !== undefined ? fill(t.atLeast, { ticks: ticks(t, min) }) : fill(t.atMost, { ticks: ticks(t, max!) });
+}
 const names = {
-  'signal-high': 'HIGH signal',
-  'signal-low': 'LOW signal',
-  contact: 'Physical contact',
-  field: 'Field influence',
-  gate: 'Gate',
-  hazard: 'Hazard',
-  'pneumatic-pressure': 'Air pressure',
-  'transmission-load': 'Transmitted load',
-  'transmission-power': 'Transmitted power',
+  'signal-high': 'signalHigh',
+  'signal-low': 'signalLow',
+  contact: 'contact',
+  field: 'field',
+  gate: 'gate',
+  hazard: 'hazard',
+  'pneumatic-pressure': 'pneumaticPressure',
+  'transmission-load': 'transmissionLoad',
+  'transmission-power': 'transmissionPower',
 } as const;
-const ports = {
-  'signal-in': 'signal input',
-  set: 'SET input',
-  reset: 'RESET input',
-  axle: 'axle',
-  'air-in': 'AIR IN port',
-} as const;
+const ports = { 'signal-in': 'signalIn', set: 'setIn', reset: 'resetIn', axle: 'axle', 'air-in': 'airIn' } as const;
+type PortKey = (typeof ports)[keyof typeof ports] | 'airOut';
 
 export function objectiveEvent(level: Level, event: EventPattern): string {
-  const target = objectivePartName(level, event.targetId) + (event.targetPort ? ' ' + ports[event.targetPort] : '');
-  const source = objectivePartName(level, event.sourceId) + (event.sourcePort === 'air-out' ? ' AIR OUT port' : '');
-  const details = [names[event.type] + ' from ' + source + ' to ' + target];
+  const t = objectiveCopy();
+  const at = (name: string, port?: PortKey) => (port ? fill(t.withPort, { name, port: t[port] }) : name);
+  const target = at(objectivePartName(level, event.targetId), event.targetPort && ports[event.targetPort]);
+  const source = at(objectivePartName(level, event.sourceId), event.sourcePort === 'air-out' ? 'airOut' : undefined);
+  const details = [fill(t.fromTo, { event: t[names[event.type]], source, target })];
   if (event.minTick !== undefined || event.maxTick !== undefined)
-    details.push('start ' + interval(event.minTick, event.maxTick) + ' after the run begins');
+    details.push(fill(t.startRun, { interval: interval(t, event.minTick, event.maxTick) }));
   if (event.minDelay !== undefined || event.maxDelay !== undefined)
-    details.push('start ' + interval(event.minDelay ?? 1, event.maxDelay) + ' after the previous event starts');
+    details.push(fill(t.startPrevious, { interval: interval(t, event.minDelay ?? 1, event.maxDelay) }));
   if (event.minDuration !== undefined || event.maxDuration !== undefined)
     details.push(
-      'lasts ' +
-        interval(event.minDuration ?? 1, event.maxDuration) +
-        (event.maxDuration !== undefined ? ' and must end' : ''),
+      fill(event.maxDuration !== undefined ? t.lastsEnd : t.lasts, {
+        interval: interval(t, event.minDuration ?? 1, event.maxDuration),
+      }),
     );
-  return details.join('; ') + '.';
+  return fill(t.sentence, { all: details.join(t.separator) });
 }
