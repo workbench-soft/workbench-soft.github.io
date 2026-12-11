@@ -4,7 +4,7 @@ import { communityCategories, DEFAULT_COMMUNITY_FILTERS, filterCommunity } from 
 import { useCommunityMissions } from './use-community-missions.ts';
 import { CommunityMissionFilters } from './CommunityMissionFilters.tsx';
 import { CommunityMissionCards } from './CommunityMissionCards.tsx';
-import { CustomPlayerPanel } from './CustomPlayerPanel.tsx';
+import { CustomSharedEditor } from './CustomSharedEditor.tsx';
 
 type Props = { profileId?: string; client?: CommunityClient };
 export function CommunityMissionBrowser({ profileId, client }: Props) {
@@ -28,8 +28,10 @@ export function CommunityMissionBrowser({ profileId, client }: Props) {
     <details class="community-browser">
       <summary ref={summary}>Community missions</summary>
       {session ? (
-        <CustomPlayerPanel
-          challenge={session}
+        <CustomSharedEditor
+          challenge={session.challenge}
+          revisionId={session.revisionId}
+          intro={null}
           onClose={() => {
             restore.current = true;
             close();

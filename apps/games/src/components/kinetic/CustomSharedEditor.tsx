@@ -1,3 +1,4 @@
+import type { ComponentChildren } from 'preact';
 import { useState } from 'preact/hooks';
 import type { Part } from '../../shared/machine.ts';
 import type { PlayerChallenge } from '../../shared/machine-custom-player.ts';
@@ -7,8 +8,9 @@ import { CustomMissionDraftPanel } from './CustomMissionDraftPanel.tsx';
 import { CustomPlayerPanel } from './CustomPlayerPanel.tsx';
 import { objectiveErrorText } from '../../kinetic/custom-objective-copy.ts';
 
-type Props = { challenge: PlayerChallenge; revisionId: string; onClose: () => void };
-export function CustomSharedEditor({ challenge, revisionId, onClose }: Props) {
+type Props = { challenge: PlayerChallenge; revisionId: string; intro?: ComponentChildren; onClose: () => void };
+// Editor links and community listings both fork through the digest-checked revision ID.
+export function CustomSharedEditor({ challenge, revisionId, intro, onClose }: Props) {
   const [draft, setDraft] = useState<PrivateMissionEditor>();
   const [initial, setInitial] = useState<Part[]>();
   const [message, setMessage] = useState('');
@@ -24,9 +26,13 @@ export function CustomSharedEditor({ challenge, revisionId, onClose }: Props) {
   }
   return (
     <section aria-label="Shared mission editor">
-      <p>
-        Editor access · Create your own private draft from your construction. The original mission cannot be changed.
-      </p>
+      {intro === undefined ? (
+        <p>
+          Editor access · Create your own private draft from your construction. The original mission cannot be changed.
+        </p>
+      ) : (
+        intro
+      )}
       {draft ? (
         <CustomMissionDraftPanel design={draft.design} initial={draft.options} onClose={() => setDraft(undefined)} />
       ) : (
