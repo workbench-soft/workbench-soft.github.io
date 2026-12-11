@@ -38,17 +38,9 @@ function entry(value: unknown, rev: number): HistoryEntry | undefined {
   )
     return;
   const patch = decodeHistoryPatch(item.patch);
-  return patch
-    ? {
-        id: item.id,
-        actorId: item.actorId,
-        rev: item.rev,
-        operation: item.operation,
-        undone: item.undone,
-        blocked: item.blocked,
-        patch,
-      }
-    : undefined;
+  if (!patch) return undefined;
+  const { id, actorId, operation, undone, blocked } = item;
+  return { id, actorId, rev: item.rev, operation, undone, blocked, patch };
 }
 
 export function decodeHistory(value: unknown, rev: number, level: number, hash: string): HistoryRecord | undefined {
