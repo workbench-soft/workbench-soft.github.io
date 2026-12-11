@@ -12,6 +12,7 @@ afterEach(() => render(null, document.body));
 const players = ['h', 'b', 'c'].map((id, i) => ({ participantId: id, ready: true, joined: i }));
 const base = (patch: Partial<ModeState>): ModeState => ({ ...freeMode(-1), host: 'h', players, ...patch });
 const text = modeCopy('en');
+const lobby = (ready: boolean) => base({ mode: 'turns', phase: 'lobby', players: [{ ...players[1], ready }] });
 const view = (state: ModeState, you = 'b') => ({ state, you, skew: 0 });
 const buttons = () => [...document.querySelectorAll('button')].map((b) => b.textContent);
 const show = (state: ModeState, you?: string, onCommand = vi.fn<(cmd: ModeCommand) => void>()) => {
@@ -45,7 +46,6 @@ describe('room mode panel', () => {
   });
 
   it('keeps the ready toggle name fixed and reports its state through aria-pressed', () => {
-    const lobby = (ready: boolean) => base({ mode: 'turns', phase: 'lobby', players: [{ ...players[1], ready }] });
     for (const ready of [false, true]) {
       show(lobby(ready));
       const toggle = document.querySelector('[aria-pressed]');
