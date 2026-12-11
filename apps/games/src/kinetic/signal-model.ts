@@ -18,7 +18,8 @@ export function signalStatus(s: Pick<EditorState, 'design' | 'selected' | 'signa
   if (signal === 'manual') return fill(t.switch, { state: part.switchOn ? t.on : t.off });
   if (PARTS[part.kind].sensorMode === 'momentary') return say(active ? t.contact : t.noContact);
   const spec = PARTS[part.kind];
-  if (spec.sensorMode === 'pressure') return say(fill(active ? t.loadAbove : t.loadBelow, { mass: spec.sensorMass }));
+  if (spec.sensorMode === 'pressure')
+    return say(fill(active ? t.loadAbove : t.loadBelow, { mass: spec.sensorMass ?? 0 }));
   if (spec.rockAngle !== undefined) return say(active ? t.tipped : t.rest);
   if (PARTS[part.kind].sensorMode === 'limit') return say(active ? t.pressed : t.released);
   const inputs = s.design.links.filter((link) => link.type === 'wire' && link.to === part.id);
