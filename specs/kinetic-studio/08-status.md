@@ -1467,7 +1467,7 @@ superseded by #800.
 - **Kinetic browser quality** снова зелёный на `0666a2f0` после [#1689](https://github.com/workbench-soft/workbench-soft.github.io/pull/1689).
 - **G11, merge** [#1691](https://github.com/workbench-soft/workbench-soft.github.io/pull/1691), merge `e18aefab`. Проверка на main `c473a82a`, который его содержит: Games, включая выкладку, W04 browser engines, Kinetic browser quality, benchmark, private mission acceptance, Pages и Generator V2 прошли 2026-12-11.
 - **Workshop Classics** глава 13 кураторской кампании, 15 миссий −384…−398, [#1702](https://github.com/workbench-soft/workbench-soft.github.io/pull/1702), merge `ca616c34`. Каждая цепь выигрывает с эталоном, проигрывает с пустой сценой и без любой связи и выигрывает при сдвиге каждой детали эталона на ±4 px и ±0,03 рад.
-- **Workshop Classics, main** на `ca616c34` прошли Pages, W04 browser engines, W04 docs quality, benchmark, private mission acceptance и Kinetic browser quality (перезапуск). Games, включая выкладку, прошёл на `cbf10644`, который содержит главу. Kinetic browser quality на `cbf10644` красный: объёмный смоук главы 12 не дождался победы после [#1703](https://github.com/workbench-soft/workbench-soft.github.io/pull/1703).
+- **Workshop Classics, main** на `ca616c34` прошли Pages, W04 browser engines, W04 docs quality, benchmark, private mission acceptance и Kinetic browser quality (перезапуск). Games, включая выкладку, прошёл на `cbf10644`, который содержит главу. Kinetic browser quality на `cbf10644` один раз упал в объёмном смоуке главы 12 и прошёл при перезапуске.
 - **Не проверено** ручная приёмка на устройствах и экранных читалках; луч в объёмном режиме раздела 14.
 
 ## Что остаётся
