@@ -14,6 +14,7 @@
 - [ ] **Token** give the deploy token "Access: Apps and Policies" Edit, so `mise run invite` works (denied). Until then invites go through the dashboard, as the README says. `powershell -NoProfile -ExecutionPolicy Bypass -File "$env:WBS_ROOT\workbench-soft.github.io\scripts\person-steps\private-access-token.ps1"` [private-apps]
 - [ ] **Ad units** once AdSense approves the site (wait): 1. Make 3 display ad units: the article, a games page and a games room. 2. Open <https://github.com/workbench-soft/workbench-soft.github.io/settings/variables/actions>. 3. Set `ADSENSE_CLIENT` to `ca-pub-8598703460892343`, then `ADSENSE_SLOT_ARTICLE`, `ADSENSE_SLOT_PAGE` and `ADSENSE_SLOT_ROOM` to the unit IDs. [adsense]
 - [ ] **Play Data safety** once a Games build with native guest profiles reaches Play, update the Data safety form: the app now stores a random guest profile ID and session token in the Keystore and sends personal progress to the Workbench Soft Worker, deletable through the existing deletion page (wait). [kinetic-w10]
+- [ ] **Kinetic community** pick a dedicated moderator guest profile on one device and switch the community catalog on. The script asks for its profile ID, sets the secret, runs the guarded deploy, has you confirm readiness on that device and opens the switch PR for you to merge (login). `powershell -NoProfile -ExecutionPolicy Bypass -File "$env:WBS_ROOT\workbench-soft.github.io\scripts\person-steps\kinetic-community-activation.ps1"` [kinetic-w12]
 
 ## Other
 
