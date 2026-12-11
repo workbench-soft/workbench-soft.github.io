@@ -9,6 +9,7 @@ import { FRAGMENT_CAPABILITY, isFragmentType, isInsertFragment } from '../shared
 import { GROUP_ACTIONS_CAPABILITY, isGroupActionType } from '../shared/machine-group-actions.ts';
 import { ARRANGE_PARTS, ARRANGE_CAPABILITY } from '../shared/machine-arrange-command.ts';
 import { SPATIAL_TRANSLATE_CAPABILITY } from '../shared/machine-translate.ts';
+import { editNoticesCopy } from './edit-notices-copy.ts';
 
 const ordinaryEdits = new Set(['put', 'edit', 'delete', 'disconnect', 'unlink', 'link']);
 
@@ -31,13 +32,12 @@ export function isDurableEdit(edit: object): boolean {
 }
 
 export function capabilityNotice(capability: string): string {
-  const label =
-    capability === 'translate-parts' || capability === SPATIAL_TRANSLATE_CAPABILITY
-      ? 'Group movement is'
-      : capability === HISTORY_CAPABILITY
-        ? 'Undo and redo are'
-        : 'Group editing is';
-  return label + ' unavailable in this room. Reconnect before trying again.';
+  const t = editNoticesCopy();
+  return capability === 'translate-parts' || capability === SPATIAL_TRANSLATE_CAPABILITY
+    ? t.moveUnavailable
+    : capability === HISTORY_CAPABILITY
+      ? t.historyUnavailable
+      : t.groupUnavailable;
 }
 export const durableEditTypes = new Set([
   ...ordinaryEdits,
@@ -53,11 +53,10 @@ export const durableEditTypes = new Set([
 ]);
 
 export function unavailableEdit(capability: string) {
-  const label =
-    capability === 'translate-parts' || capability === SPATIAL_TRANSLATE_CAPABILITY
-      ? 'Group movement is'
-      : capability === GROUP_ACTIONS_CAPABILITY
-        ? 'Group duplication and deletion are'
-        : 'Undo and redo are';
-  return label + ' unavailable in this room. Reconnect before trying again.';
+  const t = editNoticesCopy();
+  return capability === 'translate-parts' || capability === SPATIAL_TRANSLATE_CAPABILITY
+    ? t.moveUnavailable
+    : capability === GROUP_ACTIONS_CAPABILITY
+      ? t.groupActionsUnavailable
+      : t.historyUnavailable;
 }
