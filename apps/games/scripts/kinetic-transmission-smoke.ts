@@ -17,8 +17,8 @@ export async function transmissionSmoke(a: Page, b: Page) {
   await a.locator('#save-status[data-status="saved"]').waitFor({ state: 'attached' });
   const driver = await a.locator('#part-picker').inputValue();
   assert.ok(driver);
-  if (!(await a.locator('.precise-panel').evaluate((node) => (node as HTMLDetailsElement).open)))
-    await a.locator('.precise-panel summary').click();
+  if (!(await a.locator('#precise-panel > details').evaluate((node) => (node as HTMLDetailsElement).open)))
+    await a.locator('#precise-panel > details > summary').click();
   // This mission needs an exact 80px gear separation, independent of the visible insertion centre.
   await a.locator('#precise-x').fill('480');
   await a.locator('#precise-y').fill('300');
@@ -29,7 +29,7 @@ export async function transmissionSmoke(a: Page, b: Page) {
       document.getElementById('pos-y')?.textContent === '300',
   );
   await a.locator('#save-status[data-status="saved"]').waitFor({ state: 'attached' });
-  await a.locator('.precise-panel summary').click();
+  await a.locator('#precise-panel > details > summary').click();
   await selectPart(b, driver);
   await b.waitForFunction(
     () =>

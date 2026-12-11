@@ -26,7 +26,7 @@ describe('Kinetic implicit ports v1', () => {
         capacity = 1;
       else if (['and', 'or', 'xor', 'nand', 'nor', 'setReset'].includes(spec.signal ?? '')) capacity = 2;
       expect(signalInputCapacity(kind)).toBe(capacity);
-      expect(mechanicalChannel(kind)).toBe(spec.transmission);
+      expect(mechanicalChannel(kind)).toBe(kind === 'wheel' ? 'belt' : spec.transmission);
     }
   });
 
@@ -51,5 +51,6 @@ describe('Kinetic implicit ports v1', () => {
     expect(wireDirection(actuator, part('switchedFan'))).toBeUndefined();
     expect(transmissionType(actuator, part('gearSmall'))).toBe('gear');
     expect(transmissionType(actuator, part('pulleySmall'))).toBeUndefined();
+    expect(transmissionType(part('wheel'), part('pulleySmall'))).toBe('belt');
   });
 });

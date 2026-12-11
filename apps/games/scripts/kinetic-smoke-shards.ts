@@ -1,3 +1,4 @@
+import { cableCatalogueSmoke } from './kinetic-cable-catalogue-smoke.ts';
 import type { Browser } from 'playwright';
 import { cameraSmoke } from './kinetic-camera-smoke.ts';
 import { mechanicalSnapSmoke } from './kinetic-mechanical-snap-smoke.ts';
@@ -15,11 +16,13 @@ import { arrangeSmoke } from './kinetic-arrange-smoke.ts';
 import { withSmokePages } from './kinetic-smoke-pages.ts';
 import { savedGroupsSmoke } from './kinetic-saved-groups-smoke.ts';
 import { collaborationShard } from './kinetic-smoke-collaboration.ts';
+import { walledSmoke } from './kinetic-walled-smoke.ts';
+import { depthSmoke } from './kinetic-depth-smoke.ts';
 
 type Shard = (browser: Browser, origin: string) => Promise<void>;
 
 // CI runs each shard as its own job against its own local Worker. Collaboration
-// keeps the checks that share one room; the other two open disposable rooms.
+// keeps the checks that share one room; the other shards open disposable rooms.
 export const smokeShards: Record<string, Shard> = {
   collaboration: collaborationShard,
   async editor(browser, origin) {
@@ -40,8 +43,15 @@ export const smokeShards: Record<string, Shard> = {
       await fragmentSmoke(a);
       await libraryDiscoverySmoke(a);
       await arrangeSmoke(a);
-      await mechanicalCatalogueSmoke(a);
     });
     await savedGroupsSmoke(browser, origin);
+  },
+  async catalogue(browser, origin) {
+    await withSmokePages(browser, origin, async (a, b) => {
+      await mechanicalCatalogueSmoke(a);
+      await cableCatalogueSmoke(a, b);
+      await walledSmoke(a);
+      await depthSmoke(a, b);
+    });
   },
 };

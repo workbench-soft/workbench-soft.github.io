@@ -7,7 +7,7 @@ import { rememberPlacement, forgetPlacement } from './placement-confirmation.ts'
 import { defaultPlacement } from './starter-ramp-placement.ts';
 import { updatePlacement } from './placement-ui.ts';
 
-export function place(s: EditorState, x: number, y: number, expected?: string): boolean {
+export function place(s: EditorState, x: number, y: number, expected?: string, single = false): boolean {
   if (!placementUnchanged(s, expected)) {
     updateFeedback('notice', 'Placement changed. Review the current preview before placing.');
     return false;
@@ -21,7 +21,7 @@ export function place(s: EditorState, x: number, y: number, expected?: string): 
     return false;
   }
   const part = { ...preview.part, id: crypto.randomUUID() };
-  rememberPlacement(s, part);
+  rememberPlacement(s, part, single);
   if (!s.send({ t: 'put', part })) {
     forgetPlacement(s);
     updatePlacement(s);

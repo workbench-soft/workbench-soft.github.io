@@ -58,6 +58,14 @@ const scenes: Record<number, readonly Shape[]> = {
     ['c', 'beam', 30, 28, 6],
     ['r', 'part', 46, 22, 10, 12],
   ],
+  // Chapter 13: a candle under a kettle, a wire to a cannon and its shot.
+  13: [
+    ['r', 'part', 6, 30, 4, 12],
+    ['r', 'part', 2, 16, 12, 8],
+    ['p', 'path', 'M14 20 H30 V34'],
+    ['r', 'beam', 30, 34, 16, 8],
+    ['c', 'ball', 56, 26, 4],
+  ],
 };
 
 function draw(shape: Shape, index: number) {

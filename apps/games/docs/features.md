@@ -3,7 +3,7 @@
 - **Landing:** The start dialog opens with what Kinetic is, a runnable ball-and-dominoes preview, and four ways in: Continue, Campaign, Sandbox and Play together.
 - **Continue:** Reopens the newest work from this device: the saved local draft, else the last other online workshop, else the current build.
 - **One chooser:** Below the landing, the start dialog offers only Show me how and three working examples, so each way in appears once.
-- **Campaign map:** Ten illustrated chapters show solved missions, stars, difficulty range and minutes. The first unfinished chapter is marked Recommended, and every chapter stays open.
+- **Campaign map:** Thirteen illustrated chapters show solved missions, stars, difficulty range and minutes. The first unfinished chapter is marked Recommended, and every chapter stays open.
 - **Stars:** Solve a mission (1), use at most two hints (2), and use no more parts than its par (3). Stars stay on this device.
 - **Skip for now:** Moves to the next mission and marks the skipped one; a later win clears the mark.
 - **Results:** The win panel shows stars, parts, time, a personal best, and Replay, Next mission, Back to the campaign map and Invite.
@@ -11,6 +11,60 @@
 
 Guide: [Kinetic campaign](kinetic-campaign.md).
 Spec: [product flow](../../../specs/kinetic-studio/product-flow.md).
+
+## Kinetic Workshop Classics chapter
+
+Chapter 13 of the campaign holds 15 missions built from the W18 genre parts.
+Each one is a long chain: a kettle fires a cannon by wire, a torch lights a
+sensor that sets off dynamite, a monkey pedals a generator. The last hint
+names every part to place and every wire or belt in the screen language.
+
+Guide: [Kinetic campaign](kinetic-campaign.md).
+Spec: [Genre parity](../../../specs/kinetic-studio/16-genre-parity.md).
+
+## Kinetic stretch and mirror parts
+
+Walls, ramps, beams, tracks and conveyors take any length from 40 to 600 px.
+Drag the end handles or type a length in the inspector; Mirrored flips a ramp
+or reverses a conveyor. Physics, 2D and 3D follow the new length.
+
+Guide: [Kinetic genre parts](kinetic-genre-parts.md).
+Spec: [Genre parity](../../../specs/kinetic-studio/16-genre-parity.md).
+
+## Kinetic genre goals and works-with cards
+
+Missions can ask to light, pop, blast, fill, reach, launch, hit, protect,
+balance, break or cut, with hold times and start ticks. Library cards list the
+parts each part works with and play a short example.
+
+Guide: [Kinetic genre parts](kinetic-genre-parts.md).
+Spec: [Genre parity](../../../specs/kinetic-studio/16-genre-parity.md).
+
+## Kinetic pipes, containers and fragile targets
+
+Balls roll through pipes and bends, land in buckets and baskets, and break
+aquariums, vases and cages. Special balls, a scatter bumper and a trapdoor
+add new chains.
+
+Guide: [Kinetic genre parts](kinetic-genre-parts.md).
+Spec: [Genre parity](../../../specs/kinetic-studio/16-genre-parity.md).
+
+## Kinetic toys and surprise mechanisms
+
+Scissors cut ropes, needles and spinning gears pop balloons, and belt-wound
+boxes spring open. A wind-up toy drives for 5 seconds, and a kettle on a flame
+whistles a signal.
+
+Guide: [Kinetic genre parts](kinetic-genre-parts.md).
+Spec: [Genre parity](../../../specs/kinetic-studio/16-genre-parity.md).
+
+## Kinetic nails, planks and loose wheels
+
+A nail pins a loose plank or wheel where you put it, and the part turns
+freely. Planks stretch into seesaws of any length, and ropes tie to their ends.
+
+Guide: [Kinetic genre parts](kinetic-genre-parts.md).
+Spec: [Genre parity](../../../specs/kinetic-studio/16-genre-parity.md).
 
 ## Kinetic saved part groups
 

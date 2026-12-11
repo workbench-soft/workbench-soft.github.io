@@ -111,6 +111,11 @@ charge, mice that follow bait ahead, and grounded spring jumpers.
 срабатывание сцепления, груз на блоке, reset; результаты в численных
 допусках, известные невозможные соединения отклоняются до Run.
 
+The high-ratio blocks add two native pull-only travel stops. Each strand’s
+maximum accounts for the other load’s minimum clearance from the sheave.
+The room counts the pulley and both travel stops in its constraint budget.
+The 1:1 blocks keep their existing solver.
+
 ## M05 — Электрика и причинность (P0/P1)
 
 - Существующий датчик latched; добавить отдельные momentary/contact

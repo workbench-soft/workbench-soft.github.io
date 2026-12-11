@@ -1,5 +1,6 @@
 import type { Part } from './machine.ts';
 import { instanceParameters, validInstanceParameter } from './machine-instance-parameters.ts';
+import { normalQuat } from './machine-space.ts';
 export { MAX_DELAY_TICKS, DEFAULT_DELAY_TICKS } from './machine-instance-parameters.ts';
 
 // Append only: these positions are persisted in receipt and checkpoint hashes.
@@ -17,7 +18,13 @@ const keys = [
   'winchForce',
   'winchMinimum',
   'clutchTorque',
+  'size',
+  'flip',
+  'launchSpeed',
+  'launchAngle',
 ] as const;
+// Shape keys are form, not mechanics, so missions accept them.
+const mechanical = keys.slice(2, keys.indexOf('size'));
 
 export function validPartSettings(part: Part): boolean {
   const parameters = instanceParameters(part.kind);
@@ -36,6 +43,8 @@ export function copyPart(part: Part): Part {
   for (const key of keys) {
     if (part[key] !== undefined) Object.assign(result, { [key]: part[key] });
   }
+  if (part.z !== undefined) result.z = part.z;
+  if (part.q !== undefined) result.q = normalQuat(part.q);
   return result;
 }
 
@@ -46,9 +55,11 @@ export function partSignature(part: Part) {
   const settings = keys.map((key) => part[key] ?? null);
   while (settings.length && settings.at(-1) === null) settings.pop();
   if (settings.length === 1) settings.push(null);
-  return [...pose, ...settings];
+  // Settings hold scalars only, so a trailing object marks the spatial pose without shifting a slot.
+  const spatial = part.z === undefined && part.q === undefined ? [] : [{ z: part.z ?? 0, q: part.q ?? null }];
+  return [...pose, ...settings, ...spatial];
 }
 
 export function hasMechanicalSettings(part: Part): boolean {
-  return keys.slice(2).some((key) => part[key] !== undefined);
+  return mechanical.some((key) => part[key] !== undefined);
 }

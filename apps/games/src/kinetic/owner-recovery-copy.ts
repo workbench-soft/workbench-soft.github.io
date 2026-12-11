@@ -1,5 +1,5 @@
-import { pickCopy } from './copy-locale.ts';
-import { ownerRecoveryEurope, type OwnerRecoveryCopy } from './owner-recovery-copy-a.ts';
+import { defineCopy } from './i18n/define.ts';
+import { ownerRecoveryEurope, type OwnerRecoveryCopy } from './i18n/text/owner-recovery.ts';
 
 const asiaNordic: Record<'zh' | 'ja' | 'ko' | 'nb', OwnerRecoveryCopy> = {
   zh: {
@@ -48,4 +48,5 @@ const asiaNordic: Record<'zh' | 'ja' | 'ko' | 'nb', OwnerRecoveryCopy> = {
   },
 };
 
-export const ownerRecoveryCopy = (locale?: string) => pickCopy({ ...ownerRecoveryEurope, ...asiaNordic }, locale);
+const { en, ...europe } = ownerRecoveryEurope;
+export const ownerRecoveryCopy = defineCopy('room.ownerRecovery', en, { ...europe, ...asiaNordic });

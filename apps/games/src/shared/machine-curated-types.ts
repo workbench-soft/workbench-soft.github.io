@@ -1,6 +1,6 @@
 import type { Authored } from './machine-puzzle-builder.ts';
 
-export type ChapterId = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10;
+export type ChapterId = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13;
 export type MissionDifficulty = 'Foundation' | 'Apprentice' | 'Engineer' | 'Inventor' | 'Master';
 export type CuratedMetadata = {
   chapter: ChapterId;

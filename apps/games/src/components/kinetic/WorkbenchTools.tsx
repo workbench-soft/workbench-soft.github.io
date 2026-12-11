@@ -7,11 +7,12 @@ import { FitButton } from './FitButton.tsx';
 type Props = {
   model: ToolbarModel;
   onAction: (action: ViewAction) => void;
+  onOrbitPress?: (event: PointerEvent) => void;
   locale?: string;
   onCompass?: (value: Compass | undefined) => void;
 };
 
-export function WorkbenchTools({ model, onAction, locale, onCompass }: Props) {
+export function WorkbenchTools({ model, onAction, onOrbitPress, locale, onCompass }: Props) {
   const copy = viewControlsCopy(locale);
   return (
     <>
@@ -35,7 +36,13 @@ export function WorkbenchTools({ model, onAction, locale, onCompass }: Props) {
       >
         ✥
       </button>
-      <OrbitControl active={model.orbit} copy={copy} onToggle={() => onAction('orbit')} onCompass={onCompass} />
+      <OrbitControl
+        active={model.orbit}
+        copy={copy}
+        onToggle={() => onAction('orbit')}
+        onCompass={onCompass}
+        onPress={onOrbitPress}
+      />
       <button id="zoom-out" lang={copy.lang} aria-label={copy.zoomOut} onClick={() => onAction('zoom-out')}>
         −
       </button>

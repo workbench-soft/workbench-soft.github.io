@@ -1,5 +1,11 @@
 import { crateDetail } from './gpu-crate-detail.ts';
 import { toyGeometry } from './gpu-toy-detail.ts';
+import { runnerGeometry } from './gpu-runner-detail.ts';
+import { applianceGeometry } from './gpu-appliance-detail.ts';
+import { propGeometry } from './gpu-prop-detail.ts';
+import { lightGeometry } from './gpu-light-detail.ts';
+import { airGeometry } from './gpu-air-detail.ts';
+import { animalGeometry } from './gpu-animal-detail.ts';
 import { pivotGeometry } from './gpu-pivot-detail.ts';
 import { BoxGeometry, CylinderGeometry, TorusGeometry, type BufferGeometry } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -11,11 +17,21 @@ import { balloonGeometry } from './gpu-balloon-detail.ts';
 import { pneumaticGeometry } from './gpu-pneumatic-detail.ts';
 import { isStatefulSignal } from '../shared/machine-stateful-kinds.ts';
 import { PARTS, type Kind } from '../shared/machine.ts';
+import { fireGeometry } from './gpu-fire-detail.ts';
+import { beltSlats } from './gpu-belt-detail.ts';
 
 export function detailGeometry(kind: Kind): BufferGeometry | undefined {
   const spec = PARTS[kind];
   if (kind === 'crate') return crateDetail(spec.w, spec.h);
   if (spec.toy) return toyGeometry(spec.toy);
+  if (spec.runner) return runnerGeometry(spec.runner, spec.w);
+  if (spec.prop) return propGeometry(spec.prop, spec);
+  if (spec.fire || spec.breakable || spec.launcher || spec.strike || kind === 'detonator')
+    return fireGeometry(kind, spec);
+  if (spec.appliance) return applianceGeometry(spec.appliance, spec.w, spec.h);
+  if (spec.light) return lightGeometry(spec.light, spec.w, spec.h);
+  if (spec.air && spec.air.mode !== 'steam') return airGeometry(spec.air, spec.w, spec.h);
+  if (spec.animal) return animalGeometry(spec.animal, spec.w, spec.h);
   if (spec.pneumatic) return pneumaticGeometry(spec.pneumatic);
   if (spec.buoyancy) return balloonGeometry(spec.w / 2);
   if (kind === 'hamster' || kind === 'switchedHamster') return undefined;
@@ -37,14 +53,7 @@ export function detailGeometry(kind: Kind): BufferGeometry | undefined {
   if (spec.signal === 'button') return new CylinderGeometry(12, 14, 8, 24).rotateX(Math.PI / 2);
   if (spec.signal === 'setReset' || spec.signal === 'register' || isStatefulSignal(spec.signal))
     return new BoxGeometry(25, 12, 5);
-  if (spec.belt !== undefined) {
-    const bars = Array.from({ length: 9 }, (_, i) =>
-      new BoxGeometry(5, spec.h * 0.68, 4).translate(((i - 4) * spec.w) / 10, 0, 0),
-    );
-    const detail = mergeGeometries(bars);
-    for (const bar of bars) bar.dispose();
-    return detail;
-  }
+  if (spec.belt !== undefined) return beltSlats(spec.w, spec.h, 1);
   if (spec.compliant) return new BoxGeometry(spec.w * 0.75, 3, 3);
   if (spec.spring) return new TorusGeometry(9, 3, 8, 20);
   if (spec.winch) return winchGeometry(!!spec.winch.payout);

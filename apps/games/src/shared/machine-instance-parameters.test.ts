@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { PARTS, isPart, type Kind, type Part } from './machine.ts';
 import { instanceParameters, instanceParameterValue, validInstanceParameter } from './machine-instance-parameters.ts';
 import { copyPart, partSignature } from './machine-part-settings.ts';
+import { stretchable } from './machine-part-shape.ts';
 
 const part = (kind: Kind): Part => ({ id: 'fixture', kind, x: 0, y: 0, a: 0 });
 
@@ -18,15 +19,23 @@ describe('W02 instance parameter registry', () => {
         expect(isPart({ ...part('ball'), [parameter.key]: parameter.defaultValue })).toBe(false);
       }
     }
-    expect(editable.toSorted()).toEqual([
+    for (const kind of editable.filter(stretchable)) expect(instanceParameters(kind).at(-1)?.key).toBe('flip');
+    expect(editable.filter((kind) => !stretchable(kind)).toSorted()).toEqual([
       'adjustableTimer',
+      'beltFan',
+      'beltGenerator',
+      'bumpRunner',
       'camFollower',
+      'cannon',
       'cyclingLift',
       'cyclingPusher',
       'dampedSpring',
+      'deskLamp',
+      'drumTreadmill',
       'gearDrive',
       'gearTorqueHeavy',
       'gearTorqueLight',
+      'handCrank',
       'heavyFrictionClutch',
       'heavyWinch',
       'launchSpring',
@@ -41,11 +50,15 @@ describe('W02 instance parameter registry', () => {
       'retractSpring',
       'reversibleWinch',
       'rigidLift',
+      'runnerWheel',
       'slideCarriage',
       'softSpring',
       'stiffSpring',
       'switchedGear',
       'switchedPulley',
+      'toyGun',
+      'wallSocket',
+      'windmill',
     ]);
   });
 

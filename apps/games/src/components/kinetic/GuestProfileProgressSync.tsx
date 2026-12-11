@@ -19,6 +19,7 @@ export function GuestProfileProgressSync({ profileId, locale, sync = syncProfile
 
   useEffect(() => {
     const text = profileSyncCopy(locale);
+    const events = window;
     let active = true;
     let importing = false;
     const run = async () => {
@@ -40,7 +41,7 @@ export function GuestProfileProgressSync({ profileId, locale, sync = syncProfile
       setStatus(text.syncedCount(result.completed));
       if (!result.changed) return;
       importing = true;
-      window.dispatchEvent(new Event(UPDATED));
+      events.dispatchEvent(new Event(UPDATED));
       importing = false;
     };
     const current = new SyncThrottle(run, interval);
@@ -48,12 +49,12 @@ export function GuestProfileProgressSync({ profileId, locale, sync = syncProfile
     const changed = () => {
       if (!importing) current.request();
     };
-    window.addEventListener(UPDATED, changed);
+    events.addEventListener(UPDATED, changed);
     current.request();
     return () => {
       active = false;
       current.dispose();
-      window.removeEventListener(UPDATED, changed);
+      events.removeEventListener(UPDATED, changed);
     };
   }, [profileId, locale, sync, interval]);
 

@@ -6,7 +6,7 @@ const zh: ViewControlsText = {
   pan: '平移画布',
   panTitle: '平移 (H)',
   orbit: '切换 3D 环绕视图',
-  orbitTitle: '3D：拖动或使用视图菜单旋转',
+  orbitTitle: '3D：按住并拖动，或使用视图菜单',
   orbitDirections: '旋转 3D 视图',
   orbitLeft: '向左旋转',
   orbitRight: '向右旋转',

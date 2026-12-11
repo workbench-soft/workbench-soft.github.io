@@ -67,3 +67,35 @@ Offline Chromium 134 exercised a test-injected invalid reply after the
 native worker returned, verified the error and resource cleanup, then
 retried the same selection with a real worker. The existing Apply and
 Undo/Redo checks passed with exact artwork and no uncaught errors.
+
+## Authorized live Gemini verification (P08 / W05)
+
+The opt-in real-provider check exercises the existing compiled loopback editor
+and authorized private launcher without intercepting or replacing its provider
+responses. A fresh browser context loads only a synthetic blue image with a
+magenta defect. It checks that opening the dialog sends no generation request,
+cancels the first explicitly submitted request, and retries with a real
+response. Preview must preserve the original artwork and history; Apply must
+improve both defect and selected-region mean absolute RGBA error, preserve
+every exterior RGBA pixel, and support exact Undo/Redo. No artwork from the
+normal browser profile is used.
+
+On the authorized Windows workstation, start Paint normally with the existing
+vault-backed runner configuration. With the repository's Playwright tools
+available through `PAINT_BROWSER_TOOLS`, run in PowerShell from the site repo:
+
+```powershell
+$env:PAINT_REAL_GEMINI = '1'
+$env:PAINT_GEMINI_EVIDENCE = Join-Path $env:TEMP 'paint-gemini-evidence'
+mise x -- node scripts/paint-browser-gemini-real.mjs
+Remove-Item Env:PAINT_REAL_GEMINI
+```
+
+The flag explicitly permits two synthetic generation requests (a canceled
+request may still incur provider work). The browser is limited to the known
+loopback origin; no direct external requests or credentials are logged. Save
+the generated evidence JSON and synthetic before/after PNGs, together with
+the launcher revision and provider configuration identity (not tokens).
+A missing runner or a failed real reply is not a passing result. This is one
+synthetic quality gate, not the complete photographic, mask, device or
+provider acceptance corpus. The live check remains unverified until run.

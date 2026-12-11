@@ -17,12 +17,12 @@ export function retainedRecoveryPng(canvas) {
 export async function drawProjectPng(png, width, height, createCanvas, retained) {
   let target;
   const acquire = () => (target ??= createCanvas());
-  if (retained) {
+  if (retained || typeof png !== 'string') {
     const path = '/paint/modules/project-png-archive-read.js';
     const reader = await import(path).catch(() => null);
     if (await reader?.drawArchiveRaster(png, acquire).catch(() => false)) {
       const canvas = acquire();
-      retainedPngs.set(canvas, await prepareRetainedPng(png));
+      if (retained) retainedPngs.set(canvas, await prepareRetainedPng(png));
       return canvas;
     }
   }

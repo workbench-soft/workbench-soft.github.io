@@ -1,3 +1,4 @@
+import { cableCatalogueSmoke } from './kinetic-cable-catalogue-smoke.ts';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { chromium } from 'playwright';
@@ -26,12 +27,13 @@ try {
   assert.equal((await b.goto(a.url()))?.status(), 200);
   await connected(b);
   await frictionClutchSmoke(a, b);
+  await cableCatalogueSmoke(a, b);
   assert.deepEqual(errors, []);
   await verifyProductionRelease(sourceSha);
   console.log(
     JSON.stringify(
       {
-        check: 'kinetic-w03-friction-clutch-production',
+        check: 'kinetic-w03-mechanical-catalogue-production',
         sourceSha,
         origin,
         passed: [
@@ -41,7 +43,9 @@ try {
           'release and coasting',
           'paused reconnect and reset',
           '2D and accelerated 3D',
-          'both teaching mission victories',
+          'both clutch victories and the W03 mechanical lesson victories',
+          'connection and victory persistence on reconnect',
+          'mobile mechanical editor axe scan',
           'live release before and after',
         ],
         devices: ['desktop browser', 'mobile browser emulation'],

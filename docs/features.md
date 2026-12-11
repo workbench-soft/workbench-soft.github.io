@@ -11,6 +11,56 @@ the rules on the server and explains disabled controls.
 Guide: [Shared rooms](../apps/games/docs/kinetic-collaboration.md).
 Spec: [Collaboration core](../specs/kinetic-studio/collaboration-core.md).
 
+## Kinetic Workshop Classics chapter
+
+Chapter 13 of the campaign holds 15 long chain missions built from the W18
+genre parts, with hints and texts in 9 languages.
+
+Guide: [Kinetic campaign](../apps/games/docs/kinetic-campaign.md).
+Spec: [Genre parity](../specs/kinetic-studio/16-genre-parity.md).
+
+## Kinetic stretch and mirror parts
+
+Walls, ramps, beams, tracks and conveyors take any length from 40 to 600 px
+through end handles or the inspector, and can be mirrored.
+
+Guide: [Kinetic genre parts](../apps/games/docs/kinetic-genre-parts.md).
+Spec: [Genre parity](../specs/kinetic-studio/16-genre-parity.md).
+
+## Kinetic genre goals and works-with cards
+
+Missions ask to light, pop, blast, fill, reach, launch, hit, protect, balance,
+break or cut. Library cards show which parts work together.
+
+Guide: [Kinetic genre parts](../apps/games/docs/kinetic-genre-parts.md).
+Spec: [Genre parity](../specs/kinetic-studio/16-genre-parity.md).
+
+## Kinetic pipes, containers and fragile targets
+
+Balls roll through pipes and bends, land in buckets and baskets, and break
+aquariums, vases and cages. Special balls, a scatter bumper and a trapdoor
+add new chains.
+
+Guide: [Kinetic genre parts](../apps/games/docs/kinetic-genre-parts.md).
+Spec: [Genre parity](../specs/kinetic-studio/16-genre-parity.md).
+
+## Kinetic toys and surprise mechanisms
+
+Scissors cut ropes, needles and spinning gears pop balloons, and belt-wound
+boxes spring open. A wind-up toy drives for 5 seconds, and a kettle on a flame
+whistles a signal.
+
+Guide: [Kinetic genre parts](../apps/games/docs/kinetic-genre-parts.md).
+Spec: [Genre parity](../specs/kinetic-studio/16-genre-parity.md).
+
+## Kinetic nails, planks and loose wheels
+
+A nail pins a loose plank or wheel where you put it, and the part turns
+freely. Planks stretch into seesaws of any length, and ropes tie to their ends.
+
+Guide: [Kinetic genre parts](../apps/games/docs/kinetic-genre-parts.md).
+Spec: [Genre parity](../specs/kinetic-studio/16-genre-parity.md).
+
 ## Kinetic workbench camera
 
 Fit All frames the mechanism and mission targets, including on compact screens
@@ -247,13 +297,64 @@ Use a flywheel to carry motion or a ratchet pulley to prevent backdrive.
 Domino tiles transfer impacts, rocker switches send signals as they tip,
 and directional air jets or metal repellers steer loose cargo. A cam and
 follower turn rotation into lift. Cycling slides reverse at their travel
-stops, and a compact conveyor fits smaller builds. Pulley blocks trade
+stops, and a compact conveyor fits smaller builds. A conveyor runs as a
+loop: its top carries objects forward and its underside carries back what
+presses on it. Pulley blocks trade
 travel for lifting force, slack blocks let a weight drop before the rope
 tightens, spring catapults throw cargo when a signal releases them, chain beads link into an articulated chain that swings and strikes, and preloaded springs pull or push at the start
 of a run. Catch or sort cargo with baskets and sizing slots. A finish beam,
 scale, counter, flag, bell or gong can mark an arrival. Toy carts push
 cargo, clockwork runs down, mice follow toy cheese, and spring jumpers
-launch when they have support.
+launch when they have support. Belt runners turn a belt from a squirrel
+wheel, a mouse motor, a running drum, a windmill or a hand crank. A belt
+generator sends a signal while it turns, and belts slip under overload.
+A belt reaches at most 480 px between pulley centres.
+Household electrics run from a wall socket that a hit or a click
+switches: a power strip feeds a desk lamp, a toaster, a vacuum cleaner,
+a kitchen mixer and an electric motor. A rope jerked on the desk lamp's
+pull cord switches it, and a lit lamp shines a mirrorable beam that light
+sensors see.
+Animals see along straight lines. A mouse runs to cheese and away from
+a cat, and fits through gaps the cat cannot. A cat catches the mouse
+cartoon style, runs from fast objects and walks to open food. A
+pedestrian walks on and turns at walls. A monkey on a bike pedals its
+belt while it sees a banana, a jerk on a rope opens a curtain, and a
+lizard flicks objects up and forward.
+
+Air pushes and heats. Bellows puff a visible jet when something lands
+on them, a
+flame under a hot-air balloon lifts it, and a whistling kettle jets steam
+from its spout. A flow that stays on a candle blows it
+out.
+
+Light beams run from a laser, a flashlight or a sun window. Mirrors
+reflect them, a prism splits them, and a magnifier focuses sunlight to
+light a fuse. A light sensor sends a signal and a solar panel gives
+power while a beam hits it. In a spatial design the beams run in depth
+too: a mirror turned in depth sends light out of the plane, and the 3D
+editor draws every beam.
 The mission selector includes a workshop exercise for each new part.
 
-Spec: [Kinetic mechanisms](../specs/kinetic-studio/02-mechanisms.md).
+Some missions change the world itself. Gravity runs from 0 to 2 g and air
+density from 0 to 2 times the usual, so a blower can lift a ball in light
+gravity and a balloon carries more in dense air. Fans, bellows and
+steam blow harder in dense air and softer in thin air. The mission panel names
+the conditions, and replays and the server use the same values.
+
+Fire and blasts come in cartoon style. A candle burns for the whole run,
+a match lights on a hard knock, a fuse carries its flame to the far end,
+and a flint throws a spark. Dynamite goes off from fire or from a plunger
+detonator, a powder keg throws a wider blast, nitro goes off on a hard
+knock, and a lit toy rocket pushes along its nose. A blast pushes nearby
+parts, breaks brick and plank walls, and lights other charges in reach.
+Reduced motion keeps the flames still and drops the flash.
+
+A cannon fires one heavy ball when a flame reaches its touch-hole or a
+HIGH input arrives, and kicks back as it fires. A toy gun fires a marble
+when the rope on its trigger goes taut. The inspector sets the muzzle
+speed and the elevation. A spring glove punches out on HIGH and pulls
+back on LOW, and a latch hammer swings down once its latch opens. What a
+shot, glove or hammer touches counts as hit for mission goals.
+
+Spec: [Kinetic mechanisms](../specs/kinetic-studio/02-mechanisms.md),
+[genre parity G01, G02, G03 and G12](../specs/kinetic-studio/16-genre-parity.md).

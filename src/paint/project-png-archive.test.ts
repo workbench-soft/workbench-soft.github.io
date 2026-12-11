@@ -32,24 +32,24 @@ function fakeCanvas(height: number) {
   };
 }
 
-async function carrier() {
+async function carrier(archive?: Uint8Array<ArrayBuffer>) {
   const context = { getImageData: () => ({ data: rgba }) } as unknown as CanvasRenderingContext2D;
-  return (await encodeRgbaPng(context, 1, 2, source))!;
+  return (await encodeRgbaPng(context, 1, 2, archive))!;
 }
 
 afterEach(() => vi.unstubAllGlobals());
 
 describe('retained PNG archive pixel restore', () => {
-  it('puts the original straight RGBA into the working canvas', async () => {
+  it.each([undefined, source])('restores exact RGBA with optional source bytes (%s)', async (archive) => {
     const { canvas, put } = fakeCanvas(2);
-    expect(await drawArchiveRaster(await carrier(), canvas)).toBe(true);
+    expect(await drawArchiveRaster(await carrier(archive), canvas)).toBe(true);
     expect(put).toHaveBeenCalledOnce();
     expect(put.mock.calls[0][0].data.slice(0, rgba.length)).toEqual(rgba);
   });
 
   it('rejects excess decompressed rows and removes partial output', async () => {
     const { canvas, clear } = fakeCanvas(1);
-    await expect(drawArchiveRaster(await carrier(), canvas)).rejects.toThrow('Invalid archive PNG scanline.');
+    await expect(drawArchiveRaster(await carrier(source), canvas)).rejects.toThrow('Invalid archive PNG scanline.');
     expect(clear).toHaveBeenCalledWith(0, 0, 1, 1);
   });
 

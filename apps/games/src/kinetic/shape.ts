@@ -1,14 +1,16 @@
 import type { PartRenderContext } from './render-context.ts';
-import { PARTS, type Part } from '../shared/machine.ts';
+import type { Part } from '../shared/machine.ts';
+import { shapedSpec } from '../shared/machine-part-shape.ts';
 import { partOutline, partSurfaceMarks } from './part-outline.ts';
-import { paintToy } from './toy-detail.ts';
+import { paintDevice } from './device-detail.ts';
 import { projection, unproject } from './camera.ts';
 import { mechanismDetail } from './mechanism-detail.ts';
 import { sphereGlint, surfaceFill } from './surface-paint.ts';
 import { isSelected } from './selection-state.ts';
+import { paintFireDetail } from './fire-detail.ts';
 
 export function shape(s: PartRenderContext, p: Part, alpha = 1) {
-  const d = PARTS[p.kind];
+  const d = shapedSpec(p);
   s.g.save();
   s.g.translate(p.x, p.y);
   s.g.rotate(p.a);
@@ -35,7 +37,7 @@ export function shape(s: PartRenderContext, p: Part, alpha = 1) {
   s.g.fill();
   s.g.stroke();
   partSurfaceMarks(s.g, d);
-  if (d.toy) paintToy(s.g, d.toy);
+  paintDevice(s.g, d, p, s.signals);
   const glint = sphereGlint(p);
   if (glint) {
     s.g.fillStyle = glint.color;
@@ -84,6 +86,7 @@ export function shape(s: PartRenderContext, p: Part, alpha = 1) {
     s.g.fillRect(8, -2, d.w * 0.26, 4);
   }
   mechanismDetail(s.g, p, p.id === s.selected);
+  paintFireDetail(s.g, p);
   if (p.id && (isSelected(s, p.id) || p.id === s.firstLink)) {
     s.g.strokeStyle = '#a9f3ba';
     s.g.lineWidth = 1.5 / s.scale;

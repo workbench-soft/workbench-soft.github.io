@@ -2,6 +2,36 @@
 
 ## Unreleased
 
+- Kinetic spatial pose fields go back to the room's pose when the editor refuses an edit, so a field shows where the part really stands.
+- Kinetic fans blow harder in dense air and softer in thin air, and a pressed bellows shows its puff of air in 2D and 3D.
+- Kinetic light works in spatial 3D designs: sun windows, flashlights, mirrors, prisms and magnifiers trace their beams through the 3D world, a magnifier lights a fuse in depth, and the 3D editor draws the beams.
+- Kinetic adds chapter 13, Workshop Classics: 15 missions with long chains of fire, light, steam, animals and toys (W18). Each mission has a reference build, three hints and texts in 9 languages.
+- Kinetic conveyors run as a loop: the top carries objects forward and the underside carries what presses on it back. Conveyors show both runs in 2D and 3D.
+- Kinetic belts stop at 480 px between pulley centres. Belt runners follow the same limit, and the port hint shows it from the same rule.
+- Kinetic Studio desk lamps have a pull cord: a rope jerked taut switches the lamp on or off. A lit lamp shines a beam that light sensors and solar panels see, and the lamp can be mirrored to face either way. A new mission teaches it.
+- Kinetic adds scissors, a needle, a jack-in-the-box, a delay box, a wind-up toy and a kettle (W18 G11). Scissors cut ropes, balloons pop on needles, shots, flames and spinning gears, and a kettle on a flame sends a signal. Six missions teach them.
+- Kinetic stops repainting the hidden workbench while a replay is open, so presence updates from other people no longer wake the page during a paused replay.
+
+- Kinetic adds a nail, a stretchable plank and a loose wheel (W18 G05). A nail pins a loose part so it turns freely, and ropes tie to the ends of planks and seesaws. Three missions teach them.
+- Kinetic adds pipes, a rush pipe, containers, special balls, a scatter bumper, fragile targets and a trapdoor (W18 G04), with four missions.
+- Kinetic spatial designs run on a deterministic Rapier 3D world that gives the same result in Node, the Worker and Chromium, Firefox and WebKit. Planar missions keep Planck and never load Rapier.
+- Kinetic spatial designs give each part a 3D shape as deep as its model. Levers, motors, slides, welds, ropes, springs, fans, magnets and mission walls work in depth; conveyors, sensors, signals and the other mechanisms follow.
+- Kinetic spatial rooms run on the server like planar ones: everyone sees depth and turns, and a room restored after a restart continues the same run.
+
+- Kinetic Studio adds a monkey on a bike that pedals its belt while it sees a banana, a curtain that a jerk on its rope pulls open, and a lizard that flicks objects in front of it up and forward.
+- Kinetic Studio adds animals: a mouse that runs to cheese it can see and slips through gaps a cat cannot, a cat that chases and catches the mouse cartoon style and runs from fast objects, a pedestrian who turns at walls, and a food can that a powered can opener opens for the cat.
+- Kinetic Studio adds air: bellows that puff when something lands on them and a hot-air balloon that rises over a candle. A whistling kettle now jets steam that pushes things, and any air flow that stays on a candle blows it out.
+- Kinetic Studio adds light: a laser, a flashlight with a one-time button, a sun window, mirrors, a prism, a light sensor, a solar panel and a magnifier that lights a fuse with focused sunlight.
+- Kinetic Studio adds household electrics: a wall socket that a hit or a click switches, a power strip, a desk lamp, a toaster that pops what sits on it, a vacuum cleaner, a kitchen mixer and an electric motor that drive belts.
+- Kinetic Studio adds belt runners: a squirrel wheel, a bump-start mouse motor, a running drum, a windmill, a hand crank, a belt generator and a belt-driven fan. Belts show their motion and slip under overload.
+- Kinetic missions can set gravity from 0 to 2 g and air density from 0 to 2. Three new missions teach light gravity, dense air and both together.
+- Kinetic Studio adds a cannon, a toy gun, a spring glove and a latch hammer. Shots appear during the run, replay the same way and mark what they hit. The inspector sets the muzzle speed and elevation. Six new missions teach them.
+- Kinetic Studio adds fire and blasts: a candle, match, fuse, flint, dynamite with a plunger detonator, powder keg, nitro and a toy rocket. Blasts push parts and break brick and plank walls. Three new missions teach fuses, the detonator and a spark relay.
+
+- Kinetic designs, missions, local projects and replays can mark a spatial 3D world with depth and a quaternion per part. Planar records keep their schema, hashes and replays. An older client that opens a spatial room is told to update instead of drawing a flat scene.
+
+- Stop high-ratio pulley blocks from paying out excess cable when a load reaches its sheave.
+
 - Kinetic rooms answer a resume request with command receipts and a retention horizon, without a storage write. Clients drop frames from another round or after a sequence gap, and ask for a fresh snapshot instead.
 
 - Kinetic placement and connection rings stop immediately when reduced motion is enabled, a run starts or the workshop leaves edit mode.

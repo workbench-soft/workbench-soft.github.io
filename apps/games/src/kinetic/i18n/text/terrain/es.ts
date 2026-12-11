@@ -1,0 +1,32 @@
+import type en from './en.ts';
+
+export default {
+  wall: 'Dentro de una pared. Mueve la pieza a un espacio libre.',
+  noBuild: 'Zona prohibida. Las piezas no van en el área rayada.',
+  buildOnly: 'Construye solo dentro de las áreas marcadas.',
+  socketOnly: 'En esta misión, las piezas van solo en los nichos.',
+  socketKind: 'Este nicho admite: {kinds}.',
+  socketTaken: 'Este nicho ya tiene una pieza. Quítala primero.',
+  adjustRange: 'Esta pieza solo gira o se desliza dentro de su rango marcado.',
+  unused: {
+    one: 'Usa todas las piezas antes de ejecutar: queda {n} pieza.',
+    few: 'Usa todas las piezas antes de ejecutar: quedan {n} piezas.',
+    many: 'Usa todas las piezas antes de ejecutar: quedan {n} piezas.',
+    other: 'Usa todas las piezas antes de ejecutar: quedan {n} piezas.',
+  },
+  socketEmpty: 'Llena el nicho marcado antes de ejecutar.',
+  hazard: 'La bola tocó una zona de peligro. Cambia la ruta y vuelve a ejecutar.',
+  gateOrder: 'La bola pasó por la puerta {gate} demasiado pronto. Pasa las puertas en orden.',
+  rejected: 'El servidor rechazó el movimiento: {reason}',
+  heading: 'Terreno',
+  sink: 'Hoyo',
+  door: 'Puerta',
+  summaryWalls: 'Los muros y túneles frenan las piezas y la bola. Construye en espacio libre.',
+  summaryNiches: 'Nichos: {n}. Admiten {kinds}.',
+  summaryAll: 'Usa todas las piezas de la bandeja.',
+  summaryDoors: 'Una puerta se abre mientras su sensor envía una señal.',
+  summaryHazard: 'Mantén la bola fuera de las zonas de peligro rayadas.',
+  summaryGates: 'Pasa las puertas numeradas en orden, de 1 a {n}.',
+  summarySink: 'La bola debe quedar quieta dentro del hoyo.',
+  summaryAdjust: 'Las piezas marcadas solo giran o se deslizan dentro de su rango.',
+} satisfies typeof en;

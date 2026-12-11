@@ -10,6 +10,10 @@ import { updateRunClock } from './run-clock-ui.ts';
 import { readSoundFrame } from './sound-frame.ts';
 import { updateTutorial } from './tutorial-bridge.ts';
 import { receivePresenceEvent } from './presence-events.ts';
+import { localRunIssue } from './terrain-reason.ts';
+import { applyRunAir, applyRunMarks } from './run-marks.ts';
+import { adoptShots } from './run-shots.ts';
+import { readFramePose } from '../shared/machine-space-frame.ts';
 
 export function applyRoomEvent(s: EditorState, msg: Incoming) {
   if (receivePresenceEvent(s, msg)) return;
@@ -24,9 +28,12 @@ export function applyRoomEvent(s: EditorState, msg: Incoming) {
       updateSignalStatus(s);
       updateTutorial(s);
     }
-    for (const [id, x, y, a] of msg.live) {
-      const p = s.targets.get(id);
-      if (p) Object.assign(p, { x, y, a });
+    applyRunMarks(s, msg.marks);
+    applyRunAir(s, msg.air);
+    adoptShots(s, msg.live);
+    for (const pose of msg.live) {
+      const p = s.targets.get(pose[0]);
+      if (p) Object.assign(p, readFramePose(pose));
     }
     syncRunOutbox(s);
     updateRunClock(s);
@@ -37,7 +44,7 @@ export function applyRoomEvent(s: EditorState, msg: Incoming) {
   } else if (msg.t === 'leave') {
     s.cursors.delete(msg.id);
   } else if (msg.t === 'notice') {
-    updateFeedback('notice', msg.message);
+    updateFeedback('notice', localRunIssue(msg.message, s.level) ?? '');
   } else if (msg.t === 'peers') {
     updateFeedback('people', msg.count + ' online');
   }

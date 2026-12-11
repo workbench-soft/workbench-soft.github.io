@@ -14507,5 +14507,5662 @@
     },
     "budget": 4,
     "ropes": 4
+  },
+  {
+    "title": "Automatic conveyor loader",
+    "description": "The falling brass ball triggers the delay relay. Carry that same ball to the receiver.",
+    "hint": "Put the conveyor at (480, 350). Wire beam → delay relay → conveyor.",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 480,
+        "y": 95,
+        "a": 0
+      },
+      {
+        "id": "challenge-beam",
+        "kind": "sensor",
+        "x": 480,
+        "y": 190,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "deliver",
+        "x": 544,
+        "y": 316,
+        "evidence": {
+          "schemaVersion": 1,
+          "sequence": [
+            {
+              "type": "signal-high",
+              "sourceId": "challenge-beam",
+              "targetId": "role-timer",
+              "sourcePort": "signal-out",
+              "targetPort": "signal-in"
+            },
+            {
+              "type": "signal-high",
+              "sourceId": "role-timer",
+              "targetId": "role-belt",
+              "sourcePort": "signal-out",
+              "targetPort": "signal-in"
+            },
+            {
+              "type": "contact",
+              "sourceId": "role-belt",
+              "targetId": "challenge-ball"
+            }
+          ]
+        }
+      }
+    ],
+    "inventory": {
+      "timer": 1,
+      "switchedBelt": 1
+    },
+    "budget": 2,
+    "evidenceRoles": [
+      {
+        "id": "role-timer",
+        "kind": "timer"
+      },
+      {
+        "id": "role-belt",
+        "kind": "switchedBelt"
+      }
+    ],
+    "wires": 2
+  },
+  {
+    "title": "Size-sorting gate",
+    "description": "Catch the glass marble below the gate and leave the larger bowling ball resting in its jaws.",
+    "hint": "Set the sizing slot at (480, 300) and the padded basket at (515, 420). The marble reaches the slot first.",
+    "parts": [
+      {
+        "id": "challenge-marble",
+        "kind": "marble",
+        "x": 505,
+        "y": 185,
+        "a": 0
+      },
+      {
+        "id": "challenge-ball",
+        "kind": "bowling",
+        "x": 480,
+        "y": 55,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-marble",
+        "kind": "deliver",
+        "x": 515,
+        "y": 421,
+        "maxSpeed": 30,
+        "tolerance": {
+          "x": 29,
+          "y": 18
+        },
+        "evidence": {
+          "schemaVersion": 1,
+          "sequence": [
+            {
+              "type": "contact",
+              "sourceId": "role-gate",
+              "targetId": "challenge-marble"
+            },
+            {
+              "type": "contact",
+              "sourceId": "role-bin",
+              "targetId": "challenge-marble"
+            }
+          ]
+        }
+      },
+      {
+        "id": "challenge-ball",
+        "kind": "deliver",
+        "x": 480,
+        "y": 288,
+        "maxSpeed": 30,
+        "tolerance": {
+          "x": 18,
+          "y": 24
+        },
+        "evidence": {
+          "schemaVersion": 1,
+          "sequence": [
+            {
+              "type": "contact",
+              "sourceId": "role-gate",
+              "targetId": "challenge-ball"
+            }
+          ]
+        }
+      }
+    ],
+    "inventory": {
+      "marbleSizer": 1,
+      "paddedBasket": 1
+    },
+    "budget": 2,
+    "evidenceRoles": [
+      {
+        "id": "role-gate",
+        "kind": "marbleSizer"
+      },
+      {
+        "id": "role-bin",
+        "kind": "paddedBasket"
+      }
+    ]
+  },
+  {
+    "title": "Light-gravity lift",
+    "description": "Gravity here is 0.3 g. Lift the rubber ball into the upper receiver with air alone.",
+    "hint": "Place the gentle blower under the ball at (480, 392), pointing up.",
+    "parts": [
+      {
+        "id": "challenge-floor",
+        "kind": "longBeam",
+        "x": 480,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-ball",
+        "kind": "rubber",
+        "x": 480,
+        "y": 380,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "deliver",
+        "x": 480,
+        "y": 200,
+        "motion": "up",
+        "via": "gentleFan"
+      }
+    ],
+    "inventory": {
+      "gentleFan": 1
+    },
+    "budget": 1,
+    "gravity": 0.3
+  },
+  {
+    "title": "Dense-air balloon",
+    "description": "The air here is twice as dense, so a balloon lifts twice as much. Raise the brass ball into the upper receiver.",
+    "hint": "Place the balloon at (480, 230), then connect it to the brass ball.",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 480,
+        "y": 300,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "deliver",
+        "x": 480,
+        "y": 160,
+        "motion": "up"
+      }
+    ],
+    "inventory": {
+      "balloon": 1
+    },
+    "budget": 1,
+    "airDensity": 2,
+    "springs": 1
+  },
+  {
+    "title": "Moon-base balloon",
+    "description": "Gravity is 0.4 g and the air is 1.6 times as dense. Together they let a balloon lift the steel bearing.",
+    "hint": "Place the balloon at (480, 230), then connect it to the steel bearing.",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "steel",
+        "x": 480,
+        "y": 300,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "deliver",
+        "x": 480,
+        "y": 160,
+        "motion": "up"
+      }
+    ],
+    "inventory": {
+      "balloon": 1
+    },
+    "budget": 1,
+    "gravity": 0.4,
+    "airDensity": 1.6,
+    "springs": 1
+  },
+  {
+    "title": "Squirrel power",
+    "description": "Blow the cork ball off its shelf and into the corner. Tina already runs in her wheel.",
+    "hint": "Put the belt-driven fan between the wheel and the ball, arrow to the right, and belt it to the wheel.",
+    "parts": [
+      {
+        "id": "challenge-wheel",
+        "kind": "runnerWheel",
+        "x": 240,
+        "y": 300,
+        "a": 0
+      },
+      {
+        "id": "challenge-shelf",
+        "kind": "shortBeam",
+        "x": 520,
+        "y": 330,
+        "a": 0
+      },
+      {
+        "id": "challenge-cargo",
+        "kind": "cork",
+        "x": 520,
+        "y": 303,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor",
+        "kind": "longBeam",
+        "x": 640,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-wall",
+        "kind": "wall",
+        "x": 760,
+        "y": 380,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-cargo",
+        "kind": "deliver",
+        "x": 725,
+        "y": 393
+      }
+    ],
+    "inventory": {
+      "beltFan": 1
+    },
+    "budget": 1,
+    "transmissions": 1
+  },
+  {
+    "title": "Wind relay",
+    "description": "The blower is too far from the cork ball. Pass its wind along a belt.",
+    "hint": "Stand the windmill in the blower stream and belt it to the fan beside the ball.",
+    "parts": [
+      {
+        "id": "challenge-blower",
+        "kind": "fan",
+        "x": 150,
+        "y": 300,
+        "a": 0
+      },
+      {
+        "id": "challenge-fan",
+        "kind": "beltFan",
+        "x": 560,
+        "y": 303,
+        "a": 0
+      },
+      {
+        "id": "challenge-shelf",
+        "kind": "shortBeam",
+        "x": 640,
+        "y": 330,
+        "a": 0
+      },
+      {
+        "id": "challenge-cargo",
+        "kind": "cork",
+        "x": 640,
+        "y": 303,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor",
+        "kind": "longBeam",
+        "x": 760,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-wall",
+        "kind": "wall",
+        "x": 880,
+        "y": 380,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-cargo",
+        "kind": "deliver",
+        "x": 845,
+        "y": 393
+      }
+    ],
+    "inventory": {
+      "windmill": 1
+    },
+    "budget": 1,
+    "transmissions": 1
+  },
+  {
+    "title": "Toy on the drum",
+    "description": "The toy car only runs in place. Turn its running into wind for the cork ball.",
+    "hint": "Put the running drum under the toy car and belt the drum to the fan beside the ball.",
+    "parts": [
+      {
+        "id": "challenge-toy",
+        "kind": "toyRoadster",
+        "x": 300,
+        "y": 208,
+        "a": 0
+      },
+      {
+        "id": "challenge-fan",
+        "kind": "beltFan",
+        "x": 480,
+        "y": 303,
+        "a": 0
+      },
+      {
+        "id": "challenge-shelf",
+        "kind": "shortBeam",
+        "x": 560,
+        "y": 330,
+        "a": 0
+      },
+      {
+        "id": "challenge-cargo",
+        "kind": "cork",
+        "x": 560,
+        "y": 303,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor",
+        "kind": "longBeam",
+        "x": 680,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-wall",
+        "kind": "wall",
+        "x": 800,
+        "y": 380,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-cargo",
+        "kind": "deliver",
+        "x": 765,
+        "y": 393
+      }
+    ],
+    "inventory": {
+      "drumTreadmill": 1
+    },
+    "budget": 1,
+    "transmissions": 1
+  },
+  {
+    "title": "Crank it",
+    "description": "Blow the cork ball into the corner by hand.",
+    "hint": "Place the hand crank, belt it to the fan, and switch its lever on.",
+    "parts": [
+      {
+        "id": "challenge-fan",
+        "kind": "beltFan",
+        "x": 430,
+        "y": 303,
+        "a": 0
+      },
+      {
+        "id": "challenge-shelf",
+        "kind": "shortBeam",
+        "x": 520,
+        "y": 330,
+        "a": 0
+      },
+      {
+        "id": "challenge-cargo",
+        "kind": "cork",
+        "x": 520,
+        "y": 303,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor",
+        "kind": "longBeam",
+        "x": 640,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-wall",
+        "kind": "wall",
+        "x": 760,
+        "y": 380,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-cargo",
+        "kind": "deliver",
+        "x": 725,
+        "y": 393
+      }
+    ],
+    "inventory": {
+      "handCrank": 1
+    },
+    "budget": 1,
+    "transmissions": 1
+  },
+  {
+    "title": "Mouse alarm",
+    "description": "The falling ball must start the conveyor that carries the cork ball to the corner.",
+    "hint": "Put the mouse motor under the falling ball, belt it to the generator, and wire the generator to the conveyor.",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 400,
+        "y": 120,
+        "a": 0
+      },
+      {
+        "id": "challenge-blower",
+        "kind": "switchedFan",
+        "x": 600,
+        "y": 303,
+        "a": 0
+      },
+      {
+        "id": "challenge-shelf",
+        "kind": "shortBeam",
+        "x": 700,
+        "y": 330,
+        "a": 0
+      },
+      {
+        "id": "challenge-cargo",
+        "kind": "cork",
+        "x": 700,
+        "y": 303,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor",
+        "kind": "longBeam",
+        "x": 820,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-wall",
+        "kind": "wall",
+        "x": 940,
+        "y": 380,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-cargo",
+        "kind": "deliver",
+        "x": 905,
+        "y": 393
+      }
+    ],
+    "inventory": {
+      "bumpRunner": 1,
+      "beltGenerator": 1
+    },
+    "budget": 2,
+    "transmissions": 1,
+    "wires": 1
+  },
+  {
+    "title": "Fuse to the plank wall",
+    "description": "A plank wall keeps the ball from the receiver. Carry the candle flame to dynamite and let the blast do the rest.",
+    "hint": "Lay the fuse from the candle at (275, 408), then set the dynamite at its end at (378, 402).",
+    "parts": [
+      {
+        "id": "challenge-floor-0",
+        "kind": "longBeam",
+        "x": 420,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-1",
+        "kind": "longBeam",
+        "x": 650,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-candle",
+        "kind": "candle",
+        "x": 190,
+        "y": 398,
+        "a": 0
+      },
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 423,
+        "y": 389,
+        "a": 0
+      },
+      {
+        "id": "challenge-wall",
+        "kind": "plankWall",
+        "x": 454,
+        "y": 351,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "deliver",
+        "x": 640,
+        "y": 389,
+        "via": "dynamite"
+      }
+    ],
+    "inventory": {
+      "fuse": 1,
+      "dynamite": 1
+    },
+    "budget": 2
+  },
+  {
+    "title": "Plunger detonator",
+    "description": "A brick panel holds the steel ball on the slope. Let the falling weight press a detonator wired to dynamite.",
+    "hint": "Put the detonator under the weight at (150, 400), the dynamite beside the panel at (491, 402), and wire them.",
+    "parts": [
+      {
+        "id": "challenge-slope",
+        "kind": "longBeam",
+        "x": 330,
+        "y": 405,
+        "a": 0.12
+      },
+      {
+        "id": "challenge-floor-0",
+        "kind": "longBeam",
+        "x": 560,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-1",
+        "kind": "longBeam",
+        "x": 790,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-weight",
+        "kind": "ball",
+        "x": 150,
+        "y": 100,
+        "a": 0
+      },
+      {
+        "id": "challenge-ball",
+        "kind": "steel",
+        "x": 427,
+        "y": 390,
+        "a": 0
+      },
+      {
+        "id": "challenge-wall",
+        "kind": "brickPanel",
+        "x": 456,
+        "y": 351,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "deliver",
+        "x": 640,
+        "y": 394,
+        "via": "dynamite"
+      }
+    ],
+    "inventory": {
+      "detonator": 1,
+      "dynamite": 1
+    },
+    "budget": 2,
+    "wires": 1
+  },
+  {
+    "title": "Spark relay",
+    "description": "A weight will strike the flint. Turn its spark into a blast that lights the toy rocket and sends it to the high receiver.",
+    "hint": "Place the powder keg between the flint and the rocket at (390, 385), close enough for the spark.",
+    "parts": [
+      {
+        "id": "challenge-floor-0",
+        "kind": "longBeam",
+        "x": 190,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-1",
+        "kind": "longBeam",
+        "x": 420,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-2",
+        "kind": "longBeam",
+        "x": 650,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-weight",
+        "kind": "steel",
+        "x": 330,
+        "y": 100,
+        "a": 0
+      },
+      {
+        "id": "challenge-flint",
+        "kind": "flint",
+        "x": 330,
+        "y": 400,
+        "a": 0
+      },
+      {
+        "id": "challenge-match",
+        "kind": "match",
+        "x": 280,
+        "y": 407,
+        "a": 0
+      },
+      {
+        "id": "challenge-nitro",
+        "kind": "nitro",
+        "x": 230,
+        "y": 394,
+        "a": 0
+      },
+      {
+        "id": "challenge-rocket",
+        "kind": "rocket",
+        "x": 600,
+        "y": 382,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-rocket",
+        "kind": "deliver",
+        "x": 820,
+        "y": 140,
+        "motion": "up",
+        "via": "powderKeg"
+      }
+    ],
+    "inventory": {
+      "powderKeg": 1
+    },
+    "budget": 1
+  },
+  {
+    "title": "Bent pipe",
+    "description": "The ball rolls through a bent pipe and drops out of its shaft. Send it into the sink.",
+    "hint": "A falling ball keeps falling until a slope turns it sideways.",
+    "difficulty": "Foundation",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 80,
+        "y": 106,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "hole",
+        "x": 640,
+        "y": 540
+      }
+    ],
+    "budget": 1,
+    "inventory": {
+      "ramp": 1
+    },
+    "terrainVersion": 1,
+    "tunnels": [
+      {
+        "id": "pipe",
+        "path": [
+          {
+            "x": 40,
+            "y": 90
+          },
+          {
+            "x": 380,
+            "y": 180
+          },
+          {
+            "x": 380,
+            "y": 300
+          }
+        ],
+        "inner": {
+          "w": 60,
+          "h": 64
+        },
+        "wall": 14
+      }
+    ],
+    "terrain": [
+      {
+        "id": "floor",
+        "shape": "box",
+        "material": "stone",
+        "x": 301,
+        "y": 550,
+        "size": {
+          "w": 602,
+          "h": 20
+        }
+      },
+      {
+        "id": "backstop",
+        "shape": "box",
+        "material": "wood",
+        "x": 689,
+        "y": 500,
+        "size": {
+          "w": 22,
+          "h": 160
+        }
+      }
+    ]
+  },
+  {
+    "title": "Pipe from the right",
+    "description": "This pipe drops the ball on the right, and the hatched strip below is closed to parts. Reach the sink on the left.",
+    "hint": "Hatched areas refuse parts, but the ball still flies through them.",
+    "difficulty": "Foundation",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 880,
+        "y": 106,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "hole",
+        "x": 320,
+        "y": 540
+      }
+    ],
+    "budget": 1,
+    "inventory": {
+      "ramp": 1
+    },
+    "terrainVersion": 1,
+    "tunnels": [
+      {
+        "id": "pipe",
+        "path": [
+          {
+            "x": 920,
+            "y": 90
+          },
+          {
+            "x": 580,
+            "y": 180
+          },
+          {
+            "x": 580,
+            "y": 300
+          }
+        ],
+        "inner": {
+          "w": 60,
+          "h": 64
+        },
+        "wall": 14
+      }
+    ],
+    "terrain": [
+      {
+        "id": "floor",
+        "shape": "box",
+        "material": "stone",
+        "x": 659,
+        "y": 550,
+        "size": {
+          "w": 602,
+          "h": 20
+        }
+      },
+      {
+        "id": "backstop",
+        "shape": "box",
+        "material": "wood",
+        "x": 271,
+        "y": 500,
+        "size": {
+          "w": 22,
+          "h": 160
+        }
+      }
+    ],
+    "zones": [
+      {
+        "id": "hatch",
+        "kind": "noBuild",
+        "x": 560,
+        "y": 350,
+        "size": {
+          "w": 260,
+          "h": 40
+        }
+      }
+    ]
+  },
+  {
+    "title": "Two-ramp descent",
+    "description": "The pipe drops the ball high up. Use both ramps from the tray to carry it down to the far sink.",
+    "hint": "Every part in the tray must be on the board before Run.",
+    "difficulty": "Apprentice",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 80,
+        "y": 96,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "hole",
+        "x": 820,
+        "y": 560
+      }
+    ],
+    "budget": 2,
+    "inventory": {
+      "ramp": 2
+    },
+    "terrainVersion": 1,
+    "mustUseAll": true,
+    "terrain": [
+      {
+        "id": "floor",
+        "shape": "box",
+        "material": "stone",
+        "x": 391,
+        "y": 570,
+        "size": {
+          "w": 782,
+          "h": 20
+        }
+      },
+      {
+        "id": "backstop",
+        "shape": "box",
+        "material": "wood",
+        "x": 869,
+        "y": 520,
+        "size": {
+          "w": 22,
+          "h": 160
+        }
+      }
+    ],
+    "tunnels": [
+      {
+        "id": "pipe",
+        "path": [
+          {
+            "x": 40,
+            "y": 80
+          },
+          {
+            "x": 280,
+            "y": 140
+          },
+          {
+            "x": 280,
+            "y": 230
+          }
+        ],
+        "inner": {
+          "w": 60,
+          "h": 64
+        },
+        "wall": 14
+      }
+    ]
+  },
+  {
+    "title": "Pick the slot",
+    "description": "Parts go only into the marked slots of the shaft. Choose the slot that sends the ball out to the sink.",
+    "hint": "A part dropped into a slot takes the slot position and angle.",
+    "difficulty": "Apprentice",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 480,
+        "y": 60,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "hole",
+        "x": 760,
+        "y": 540
+      }
+    ],
+    "budget": 1,
+    "inventory": {
+      "ramp": 1
+    },
+    "terrainVersion": 1,
+    "buildOnlyInZones": true,
+    "sockets": [
+      {
+        "id": "slot-upper",
+        "x": 470,
+        "y": 210,
+        "a": -0.7,
+        "accepts": ["ramp"]
+      },
+      {
+        "id": "slot-lower",
+        "x": 490,
+        "y": 340,
+        "a": 0.7,
+        "accepts": ["ramp"]
+      }
+    ],
+    "terrain": [
+      {
+        "id": "shaft-l-a",
+        "shape": "box",
+        "material": "stone",
+        "x": 441,
+        "y": 70,
+        "size": {
+          "w": 14,
+          "h": 100
+        }
+      },
+      {
+        "id": "shaft-l-b",
+        "shape": "box",
+        "material": "stone",
+        "x": 441,
+        "y": 390,
+        "size": {
+          "w": 14,
+          "h": 260
+        }
+      },
+      {
+        "id": "shaft-r-a",
+        "shape": "box",
+        "material": "stone",
+        "x": 519,
+        "y": 140,
+        "size": {
+          "w": 14,
+          "h": 240
+        }
+      },
+      {
+        "id": "shaft-r-b",
+        "shape": "box",
+        "material": "stone",
+        "x": 519,
+        "y": 465,
+        "size": {
+          "w": 14,
+          "h": 130
+        }
+      },
+      {
+        "id": "shaft-floor",
+        "shape": "box",
+        "material": "stone",
+        "x": 480,
+        "y": 527,
+        "size": {
+          "w": 92,
+          "h": 14
+        }
+      },
+      {
+        "id": "pit-floor",
+        "shape": "box",
+        "material": "stone",
+        "x": 360,
+        "y": 330,
+        "size": {
+          "w": 120,
+          "h": 14
+        }
+      },
+      {
+        "id": "pit-wall",
+        "shape": "box",
+        "material": "stone",
+        "x": 300,
+        "y": 270,
+        "size": {
+          "w": 14,
+          "h": 120
+        }
+      },
+      {
+        "id": "floor",
+        "shape": "box",
+        "material": "stone",
+        "x": 626,
+        "y": 550,
+        "size": {
+          "w": 192,
+          "h": 20
+        }
+      },
+      {
+        "id": "backstop",
+        "shape": "box",
+        "material": "wood",
+        "x": 809,
+        "y": 500,
+        "size": {
+          "w": 22,
+          "h": 160
+        }
+      }
+    ]
+  },
+  {
+    "title": "Kicker niche",
+    "description": "A niche in the pipe floor holds one ramp. Use it to kick the ball over the gap to the raised sink.",
+    "hint": "A ramp tilted upward turns rolling speed into a jump.",
+    "difficulty": "Engineer",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 80,
+        "y": 106,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "hole",
+        "x": 820,
+        "y": 420
+      }
+    ],
+    "budget": 1,
+    "inventory": {
+      "ramp": 1
+    },
+    "terrainVersion": 1,
+    "tunnels": [
+      {
+        "id": "pipe",
+        "path": [
+          {
+            "x": 40,
+            "y": 90
+          },
+          {
+            "x": 360,
+            "y": 200
+          },
+          {
+            "x": 582,
+            "y": 200
+          }
+        ],
+        "inner": {
+          "w": 60,
+          "h": 64
+        },
+        "wall": 14,
+        "niches": [
+          {
+            "at": 560,
+            "side": "right",
+            "depth": 30,
+            "width": 150,
+            "accepts": ["ramp"],
+            "a": -0.35
+          }
+        ]
+      }
+    ],
+    "terrain": [
+      {
+        "id": "ledge",
+        "shape": "box",
+        "material": "stone",
+        "x": 740,
+        "y": 430,
+        "size": {
+          "w": 100,
+          "h": 20
+        }
+      },
+      {
+        "id": "backstop",
+        "shape": "box",
+        "material": "wood",
+        "x": 878,
+        "y": 360,
+        "size": {
+          "w": 22,
+          "h": 160
+        }
+      },
+      {
+        "id": "pit",
+        "shape": "box",
+        "material": "stone",
+        "x": 650,
+        "y": 600,
+        "size": {
+          "w": 300,
+          "h": 20
+        }
+      }
+    ]
+  },
+  {
+    "title": "Matched slots",
+    "description": "Each slot takes one kind of part, and both parts must be used. Match them to get the ball across the pit.",
+    "hint": "The label above each slot names the part it takes.",
+    "difficulty": "Engineer",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 480,
+        "y": 60,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "hole",
+        "x": 820,
+        "y": 540
+      }
+    ],
+    "budget": 2,
+    "inventory": {
+      "ramp": 1,
+      "beam": 1
+    },
+    "terrainVersion": 1,
+    "buildOnlyInZones": true,
+    "mustUseAll": true,
+    "sockets": [
+      {
+        "id": "slot-shaft",
+        "x": 490,
+        "y": 340,
+        "a": 0.7,
+        "accepts": ["ramp"]
+      },
+      {
+        "id": "slot-pit",
+        "x": 685,
+        "y": 548,
+        "a": 0,
+        "accepts": ["beam"]
+      }
+    ],
+    "terrain": [
+      {
+        "id": "shaft-l",
+        "shape": "box",
+        "material": "stone",
+        "x": 441,
+        "y": 270,
+        "size": {
+          "w": 14,
+          "h": 500
+        }
+      },
+      {
+        "id": "shaft-r-a",
+        "shape": "box",
+        "material": "stone",
+        "x": 519,
+        "y": 140,
+        "size": {
+          "w": 14,
+          "h": 240
+        }
+      },
+      {
+        "id": "shaft-r-b",
+        "shape": "box",
+        "material": "stone",
+        "x": 519,
+        "y": 465,
+        "size": {
+          "w": 14,
+          "h": 130
+        }
+      },
+      {
+        "id": "shaft-floor",
+        "shape": "box",
+        "material": "stone",
+        "x": 480,
+        "y": 527,
+        "size": {
+          "w": 92,
+          "h": 14
+        }
+      },
+      {
+        "id": "floor-a",
+        "shape": "box",
+        "material": "stone",
+        "x": 575,
+        "y": 550,
+        "size": {
+          "w": 90,
+          "h": 20
+        }
+      },
+      {
+        "id": "floor-b",
+        "shape": "box",
+        "material": "stone",
+        "x": 766,
+        "y": 550,
+        "size": {
+          "w": 32,
+          "h": 20
+        }
+      },
+      {
+        "id": "backstop",
+        "shape": "box",
+        "material": "wood",
+        "x": 869,
+        "y": 480,
+        "size": {
+          "w": 22,
+          "h": 160
+        }
+      }
+    ]
+  },
+  {
+    "title": "Hatched yard",
+    "description": "Two hatched areas block the usual spots under the pipe. Find a place that still guides the ball into the sink.",
+    "hint": "A ramp can catch the ball lower down, after a longer fall.",
+    "difficulty": "Apprentice",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 80,
+        "y": 106,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "hole",
+        "x": 640,
+        "y": 540
+      }
+    ],
+    "budget": 1,
+    "inventory": {
+      "ramp": 1
+    },
+    "terrainVersion": 1,
+    "tunnels": [
+      {
+        "id": "pipe",
+        "path": [
+          {
+            "x": 40,
+            "y": 90
+          },
+          {
+            "x": 380,
+            "y": 180
+          },
+          {
+            "x": 380,
+            "y": 300
+          }
+        ],
+        "inner": {
+          "w": 60,
+          "h": 64
+        },
+        "wall": 14
+      }
+    ],
+    "terrain": [
+      {
+        "id": "floor",
+        "shape": "box",
+        "material": "stone",
+        "x": 301,
+        "y": 550,
+        "size": {
+          "w": 602,
+          "h": 20
+        }
+      },
+      {
+        "id": "backstop",
+        "shape": "box",
+        "material": "wood",
+        "x": 689,
+        "y": 500,
+        "size": {
+          "w": 22,
+          "h": 160
+        }
+      }
+    ],
+    "zones": [
+      {
+        "id": "hatch-a",
+        "kind": "noBuild",
+        "x": 430,
+        "y": 405,
+        "size": {
+          "w": 200,
+          "h": 70
+        }
+      },
+      {
+        "id": "hatch-b",
+        "kind": "noBuild",
+        "x": 600,
+        "y": 470,
+        "size": {
+          "w": 80,
+          "h": 60
+        }
+      }
+    ]
+  },
+  {
+    "title": "Bring a backstop",
+    "description": "This sink has no wall behind it. Use both parts from the tray: one to guide the ball, one to stand behind the cup.",
+    "hint": "A part standing on end makes a wall.",
+    "difficulty": "Engineer",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 80,
+        "y": 106,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "hole",
+        "x": 600,
+        "y": 540
+      }
+    ],
+    "budget": 2,
+    "inventory": {
+      "ramp": 1,
+      "beam": 1
+    },
+    "terrainVersion": 1,
+    "tunnels": [
+      {
+        "id": "pipe",
+        "path": [
+          {
+            "x": 40,
+            "y": 90
+          },
+          {
+            "x": 380,
+            "y": 180
+          },
+          {
+            "x": 380,
+            "y": 300
+          }
+        ],
+        "inner": {
+          "w": 60,
+          "h": 64
+        },
+        "wall": 14
+      }
+    ],
+    "mustUseAll": true,
+    "terrain": [
+      {
+        "id": "floor",
+        "shape": "box",
+        "material": "stone",
+        "x": 281,
+        "y": 550,
+        "size": {
+          "w": 562,
+          "h": 20
+        }
+      }
+    ]
+  },
+  {
+    "title": "Missing link",
+    "description": "A fixed ramp starts the run, but the route breaks before the floor. Add the missing piece.",
+    "hint": "Follow the ball from the fixed ramp and look where it falls.",
+    "difficulty": "Apprentice",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 300,
+        "y": 250,
+        "a": 0
+      },
+      {
+        "id": "challenge-ramp",
+        "kind": "ramp",
+        "x": 320,
+        "y": 330,
+        "a": 0.35
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "hole",
+        "x": 820,
+        "y": 560
+      }
+    ],
+    "budget": 1,
+    "inventory": {
+      "ramp": 1
+    },
+    "terrainVersion": 1,
+    "terrain": [
+      {
+        "id": "floor",
+        "shape": "box",
+        "material": "stone",
+        "x": 691,
+        "y": 570,
+        "size": {
+          "w": 182,
+          "h": 20
+        }
+      },
+      {
+        "id": "backstop",
+        "shape": "box",
+        "material": "wood",
+        "x": 869,
+        "y": 520,
+        "size": {
+          "w": 22,
+          "h": 160
+        }
+      }
+    ]
+  },
+  {
+    "title": "Tilt only",
+    "description": "No parts to add. The ramp under the shaft only turns, inside its marked range. Set its angle so the ball reaches the sink.",
+    "hint": "Select the fixed ramp to see how far it may turn.",
+    "difficulty": "Foundation",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 80,
+        "y": 106,
+        "a": 0
+      },
+      {
+        "id": "challenge-tilter",
+        "kind": "ramp",
+        "x": 420,
+        "y": 430,
+        "a": -0.35
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "hole",
+        "x": 640,
+        "y": 540
+      }
+    ],
+    "budget": 0,
+    "inventory": {},
+    "terrainVersion": 1,
+    "tunnels": [
+      {
+        "id": "pipe",
+        "path": [
+          {
+            "x": 40,
+            "y": 90
+          },
+          {
+            "x": 380,
+            "y": 180
+          },
+          {
+            "x": 380,
+            "y": 300
+          }
+        ],
+        "inner": {
+          "w": 60,
+          "h": 64
+        },
+        "wall": 14
+      }
+    ],
+    "terrain": [
+      {
+        "id": "floor",
+        "shape": "box",
+        "material": "stone",
+        "x": 301,
+        "y": 550,
+        "size": {
+          "w": 602,
+          "h": 20
+        }
+      },
+      {
+        "id": "backstop",
+        "shape": "box",
+        "material": "wood",
+        "x": 689,
+        "y": 500,
+        "size": {
+          "w": 22,
+          "h": 160
+        }
+      }
+    ],
+    "adjustable": [
+      {
+        "partId": "challenge-tilter",
+        "dof": "rotate",
+        "min": 0,
+        "max": 0.8
+      }
+    ]
+  },
+  {
+    "title": "Spike strip",
+    "description": "A strip of spikes lies on the floor before the sink. If the ball touches it, the run stops. Land the ball beyond it.",
+    "hint": "Striped zones end the attempt on touch, so the ball must pass over them.",
+    "difficulty": "Engineer",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 80,
+        "y": 106,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "hole",
+        "x": 640,
+        "y": 540
+      }
+    ],
+    "budget": 1,
+    "inventory": {
+      "ramp": 1
+    },
+    "terrainVersion": 1,
+    "tunnels": [
+      {
+        "id": "pipe",
+        "path": [
+          {
+            "x": 40,
+            "y": 90
+          },
+          {
+            "x": 380,
+            "y": 180
+          },
+          {
+            "x": 380,
+            "y": 300
+          }
+        ],
+        "inner": {
+          "w": 60,
+          "h": 64
+        },
+        "wall": 14
+      }
+    ],
+    "terrain": [
+      {
+        "id": "floor",
+        "shape": "box",
+        "material": "stone",
+        "x": 301,
+        "y": 550,
+        "size": {
+          "w": 602,
+          "h": 20
+        }
+      },
+      {
+        "id": "backstop",
+        "shape": "box",
+        "material": "wood",
+        "x": 689,
+        "y": 500,
+        "size": {
+          "w": 22,
+          "h": 160
+        }
+      }
+    ],
+    "zones": [
+      {
+        "id": "spikes",
+        "kind": "hazard",
+        "x": 500,
+        "y": 532,
+        "size": {
+          "w": 120,
+          "h": 16
+        }
+      }
+    ]
+  },
+  {
+    "title": "Gates in order",
+    "description": "Gate 1 hangs in the air and gate 2 sits over the sink. The ball must pass them in order.",
+    "hint": "A gate counts only when the ball centre passes through it.",
+    "difficulty": "Engineer",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 80,
+        "y": 106,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "hole",
+        "x": 640,
+        "y": 540
+      }
+    ],
+    "budget": 1,
+    "inventory": {
+      "ramp": 1
+    },
+    "terrainVersion": 1,
+    "tunnels": [
+      {
+        "id": "pipe",
+        "path": [
+          {
+            "x": 40,
+            "y": 90
+          },
+          {
+            "x": 380,
+            "y": 180
+          },
+          {
+            "x": 380,
+            "y": 300
+          }
+        ],
+        "inner": {
+          "w": 60,
+          "h": 64
+        },
+        "wall": 14
+      }
+    ],
+    "terrain": [
+      {
+        "id": "floor",
+        "shape": "box",
+        "material": "stone",
+        "x": 301,
+        "y": 550,
+        "size": {
+          "w": 602,
+          "h": 20
+        }
+      },
+      {
+        "id": "backstop",
+        "shape": "box",
+        "material": "wood",
+        "x": 689,
+        "y": 500,
+        "size": {
+          "w": 22,
+          "h": 160
+        }
+      }
+    ],
+    "zones": [
+      {
+        "id": "gate-1",
+        "kind": "gate",
+        "order": 1,
+        "x": 530,
+        "y": 410,
+        "size": {
+          "w": 60,
+          "h": 60
+        }
+      },
+      {
+        "id": "gate-2",
+        "kind": "gate",
+        "order": 2,
+        "x": 640,
+        "y": 500,
+        "size": {
+          "w": 60,
+          "h": 50
+        }
+      }
+    ]
+  },
+  {
+    "title": "Toast pop",
+    "description": "Get the brick onto the high shelf. The steel ball will hit the socket on its way down.",
+    "hint": "Set the toaster under the brick and wire the socket to it.",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "steel",
+        "x": 200,
+        "y": 100,
+        "a": 0
+      },
+      {
+        "id": "challenge-socket",
+        "kind": "wallSocket",
+        "x": 200,
+        "y": 300,
+        "a": 0
+      },
+      {
+        "id": "challenge-lamp",
+        "kind": "deskLamp",
+        "x": 300,
+        "y": 300,
+        "a": 0
+      },
+      {
+        "id": "challenge-cargo",
+        "kind": "brick",
+        "x": 410,
+        "y": 341,
+        "a": 0.25
+      },
+      {
+        "id": "challenge-shelf",
+        "kind": "shortBeam",
+        "x": 520,
+        "y": 320,
+        "a": 0
+      },
+      {
+        "id": "challenge-wall",
+        "kind": "wall",
+        "x": 570,
+        "y": 260,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-cargo",
+        "kind": "deliver",
+        "x": 510,
+        "y": 297
+      }
+    ],
+    "inventory": {
+      "toaster": 1
+    },
+    "budget": 1,
+    "wires": 1
+  },
+  {
+    "title": "Clean sweep",
+    "description": "One socket must run both the vacuum cleaner and the mixer fan. Bring the cork ball to the vacuum.",
+    "hint": "Place the power strip, wire the socket to it, then wire it to the vacuum and the mixer.",
+    "parts": [
+      {
+        "id": "challenge-socket",
+        "kind": "wallSocket",
+        "x": 60,
+        "y": 380,
+        "a": 0,
+        "switchOn": true
+      },
+      {
+        "id": "challenge-mixer",
+        "kind": "kitchenMixer",
+        "x": 140,
+        "y": 230,
+        "a": 0
+      },
+      {
+        "id": "challenge-fan",
+        "kind": "beltFan",
+        "x": 210,
+        "y": 303,
+        "a": 0
+      },
+      {
+        "id": "challenge-shelf",
+        "kind": "shortBeam",
+        "x": 300,
+        "y": 330,
+        "a": 0
+      },
+      {
+        "id": "challenge-cargo",
+        "kind": "cork",
+        "x": 300,
+        "y": 303,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor",
+        "kind": "longBeam",
+        "x": 450,
+        "y": 420,
+        "a": -0.06
+      },
+      {
+        "id": "challenge-stop",
+        "kind": "wall",
+        "x": 318,
+        "y": 470,
+        "a": 0
+      },
+      {
+        "id": "challenge-vacuum",
+        "kind": "vacuumCleaner",
+        "x": 520,
+        "y": 200,
+        "a": 1.5707963267948966
+      },
+      {
+        "id": "challenge-wall",
+        "kind": "wall",
+        "x": 620,
+        "y": 330,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-cargo",
+        "kind": "deliver",
+        "x": 520,
+        "y": 258
+      }
+    ],
+    "inventory": {
+      "powerStrip": 1
+    },
+    "budget": 1,
+    "transmissions": 1,
+    "wires": 3
+  },
+  {
+    "title": "Squirrel power plant",
+    "description": "Tina turns the generator. Use its power to blow the cork ball off the shelf into the corner.",
+    "hint": "Place the electric motor, belt it to the fan and wire it to the power strip.",
+    "parts": [
+      {
+        "id": "challenge-wheel",
+        "kind": "runnerWheel",
+        "x": 120,
+        "y": 300,
+        "a": 0
+      },
+      {
+        "id": "challenge-generator",
+        "kind": "beltGenerator",
+        "x": 250,
+        "y": 300,
+        "a": 0
+      },
+      {
+        "id": "challenge-strip",
+        "kind": "powerStrip",
+        "x": 250,
+        "y": 400,
+        "a": 0
+      },
+      {
+        "id": "challenge-fan",
+        "kind": "beltFan",
+        "x": 430,
+        "y": 303,
+        "a": 0
+      },
+      {
+        "id": "challenge-shelf",
+        "kind": "shortBeam",
+        "x": 520,
+        "y": 330,
+        "a": 0
+      },
+      {
+        "id": "challenge-cargo",
+        "kind": "cork",
+        "x": 520,
+        "y": 303,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor",
+        "kind": "longBeam",
+        "x": 640,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-wall",
+        "kind": "wall",
+        "x": 760,
+        "y": 380,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-cargo",
+        "kind": "deliver",
+        "x": 725,
+        "y": 393
+      }
+    ],
+    "inventory": {
+      "electricMotor": 1
+    },
+    "budget": 1,
+    "transmissions": 2,
+    "wires": 2
+  },
+  {
+    "title": "Round the bend",
+    "description": "Guide the cannonball from the ramp into the basket.",
+    "hint": "Put the elbow pipe at the end of the straight pipe. The cannonball turns down through the ring.",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "cannonball",
+        "x": 72,
+        "y": 160,
+        "a": 0
+      },
+      {
+        "id": "challenge-slope",
+        "kind": "beam",
+        "x": 110,
+        "y": 230,
+        "a": 0.45
+      },
+      {
+        "id": "challenge-run",
+        "kind": "beam",
+        "x": 200,
+        "y": 274,
+        "a": 0
+      },
+      {
+        "id": "challenge-pipe",
+        "kind": "pipeStraight",
+        "x": 350,
+        "y": 246,
+        "a": 0
+      },
+      {
+        "id": "challenge-ring",
+        "kind": "hoopRing",
+        "x": 500,
+        "y": 360,
+        "a": 0
+      },
+      {
+        "id": "challenge-basket",
+        "kind": "basket",
+        "x": 500,
+        "y": 433,
+        "a": 0
+      },
+      {
+        "id": "challenge-decoy",
+        "kind": "goalBox",
+        "x": 720,
+        "y": 430,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor",
+        "kind": "longBeam",
+        "x": 500,
+        "y": 470,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-basket",
+        "kind": "fill",
+        "via": "cannonball",
+        "x": 500,
+        "y": 433
+      }
+    ],
+    "inventory": {
+      "pipeElbow": 1
+    },
+    "budget": 1
+  },
+  {
+    "title": "Glass target",
+    "description": "Break the vase on the shelf.",
+    "hint": "Put the scatter bumper under the tee pipe, a little left of the falling ball.",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "superBall",
+        "x": 380,
+        "y": 60,
+        "a": 0
+      },
+      {
+        "id": "challenge-tee",
+        "kind": "pipeTee",
+        "x": 380,
+        "y": 180,
+        "a": 1.5707963267948966
+      },
+      {
+        "id": "challenge-shelf",
+        "kind": "shortBeam",
+        "x": 600,
+        "y": 300,
+        "a": 0
+      },
+      {
+        "id": "challenge-vase",
+        "kind": "vase",
+        "x": 600,
+        "y": 265,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor",
+        "kind": "longBeam",
+        "x": 450,
+        "y": 470,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-vase",
+        "kind": "break",
+        "x": 600,
+        "y": 265
+      }
+    ],
+    "inventory": {
+      "scatterBumper": 1
+    },
+    "budget": 1
+  },
+  {
+    "title": "Odd balls",
+    "description": "Break the aquarium with the floating billiard ball.",
+    "hint": "Lay the rush pipe around the billiard ball, arrow toward the bend pipe.",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "billiardBall",
+        "x": 200,
+        "y": 200,
+        "a": 0
+      },
+      {
+        "id": "challenge-bend",
+        "kind": "pipeBend",
+        "x": 420,
+        "y": 200,
+        "a": 0
+      },
+      {
+        "id": "challenge-tank",
+        "kind": "aquarium",
+        "x": 600,
+        "y": 400,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor",
+        "kind": "longBeam",
+        "x": 500,
+        "y": 470,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-tank",
+        "kind": "break",
+        "x": 600,
+        "y": 400
+      }
+    ],
+    "inventory": {
+      "rushPipe": 1
+    },
+    "budget": 1
+  },
+  {
+    "title": "Rush hour",
+    "description": "Free the beach ball from the cage and catch it in a bucket.",
+    "hint": "Place the switch, turn it on and wire it to the trapdoor.",
+    "parts": [
+      {
+        "id": "challenge-iron",
+        "kind": "ironBall",
+        "x": 480,
+        "y": 96,
+        "a": 0
+      },
+      {
+        "id": "challenge-door",
+        "kind": "trapdoor",
+        "x": 480,
+        "y": 128,
+        "a": 0
+      },
+      {
+        "id": "challenge-cage",
+        "kind": "birdCage",
+        "x": 500,
+        "y": 280,
+        "a": 0
+      },
+      {
+        "id": "challenge-bird",
+        "kind": "beachBall",
+        "x": 500,
+        "y": 280,
+        "a": 0
+      },
+      {
+        "id": "challenge-pellet",
+        "kind": "pellet",
+        "x": 520,
+        "y": 300,
+        "a": 0
+      },
+      {
+        "id": "challenge-bucket",
+        "kind": "ropeBucket",
+        "x": 500,
+        "y": 421,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor",
+        "kind": "longBeam",
+        "x": 500,
+        "y": 470,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-bucket",
+        "kind": "fill",
+        "via": "beachBall",
+        "x": 500,
+        "y": 421
+      }
+    ],
+    "inventory": {
+      "manualSwitch": 1
+    },
+    "budget": 1,
+    "wires": 1
+  },
+  {
+    "title": "Light the cannon",
+    "description": "A domino stands far across the floor. Set the cannon so the candle touches its touch-hole and let the ball fly.",
+    "hint": "Put the cannon right against the candle at (242, 396).",
+    "parts": [
+      {
+        "id": "challenge-floor-0",
+        "kind": "longBeam",
+        "x": 300,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-1",
+        "kind": "longBeam",
+        "x": 530,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-2",
+        "kind": "longBeam",
+        "x": 760,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-3",
+        "kind": "longBeam",
+        "x": 990,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-candle",
+        "kind": "candle",
+        "x": 200,
+        "y": 391,
+        "a": 0
+      },
+      {
+        "id": "challenge-domino",
+        "kind": "domino",
+        "x": 560,
+        "y": 379,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-domino",
+        "kind": "topple",
+        "x": 560,
+        "y": 379
+      }
+    ],
+    "inventory": {
+      "cannon": 1
+    },
+    "budget": 1
+  },
+  {
+    "title": "Jerk the rope",
+    "description": "A ball is about to roll off its ramp. Tie it to the toy gun so the fall pulls the trigger.",
+    "hint": "Run a rope from the toy gun to the ball.",
+    "parts": [
+      {
+        "id": "challenge-floor-0",
+        "kind": "longBeam",
+        "x": 300,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-1",
+        "kind": "longBeam",
+        "x": 530,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-2",
+        "kind": "longBeam",
+        "x": 760,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-gun",
+        "kind": "toyGun",
+        "x": 200,
+        "y": 200,
+        "a": 0
+      },
+      {
+        "id": "challenge-ramp",
+        "kind": "ramp",
+        "x": 200,
+        "y": 320,
+        "a": -0.3
+      },
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 215,
+        "y": 284,
+        "a": 0
+      },
+      {
+        "id": "challenge-domino",
+        "kind": "domino",
+        "x": 600,
+        "y": 379,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-domino",
+        "kind": "topple",
+        "x": 600,
+        "y": 379
+      }
+    ],
+    "inventory": {},
+    "budget": 0,
+    "ropes": 1
+  },
+  {
+    "title": "Slow fuse, loud cannon",
+    "description": "The candle is far from where the cannon must stand. Carry the flame along a fuse and let the cannon topple the domino.",
+    "hint": "Lay the fuse from the candle at (275, 408) and put the cannon at its far end at (389, 396).",
+    "parts": [
+      {
+        "id": "challenge-floor-0",
+        "kind": "longBeam",
+        "x": 300,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-1",
+        "kind": "longBeam",
+        "x": 530,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-2",
+        "kind": "longBeam",
+        "x": 760,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-3",
+        "kind": "longBeam",
+        "x": 990,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-candle",
+        "kind": "candle",
+        "x": 190,
+        "y": 398,
+        "a": 0
+      },
+      {
+        "id": "challenge-domino",
+        "kind": "domino",
+        "x": 707,
+        "y": 379,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-domino",
+        "kind": "topple",
+        "x": 707,
+        "y": 379
+      }
+    ],
+    "inventory": {
+      "fuse": 1,
+      "cannon": 1
+    },
+    "budget": 2
+  },
+  {
+    "title": "Punch the domino",
+    "description": "The switch is already on. Wire it to a spring glove and knock the domino over.",
+    "hint": "Put the glove at (300, 376) facing the domino and wire the switch to it.",
+    "parts": [
+      {
+        "id": "challenge-floor-0",
+        "kind": "longBeam",
+        "x": 300,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-1",
+        "kind": "longBeam",
+        "x": 530,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-switch",
+        "kind": "manualSwitch",
+        "x": 150,
+        "y": 300,
+        "a": 0,
+        "switchOn": true
+      },
+      {
+        "id": "challenge-domino",
+        "kind": "domino",
+        "x": 400,
+        "y": 379,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-domino",
+        "kind": "topple",
+        "x": 400,
+        "y": 379
+      }
+    ],
+    "inventory": {
+      "springGlove": 1
+    },
+    "budget": 1,
+    "wires": 1
+  },
+  {
+    "title": "Drop the hammer",
+    "description": "A domino stands under an empty spot. Hang a latch hammer there and let the switch open its latch.",
+    "hint": "Put the hammer at (350, 300) with its handle over the domino and wire the switch to it.",
+    "parts": [
+      {
+        "id": "challenge-floor-0",
+        "kind": "longBeam",
+        "x": 300,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-1",
+        "kind": "longBeam",
+        "x": 530,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-switch",
+        "kind": "manualSwitch",
+        "x": 150,
+        "y": 200,
+        "a": 0,
+        "switchOn": true
+      },
+      {
+        "id": "challenge-domino",
+        "kind": "domino",
+        "x": 280,
+        "y": 379,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-domino",
+        "kind": "topple",
+        "x": 280,
+        "y": 379
+      }
+    ],
+    "inventory": {
+      "latchHammer": 1
+    },
+    "budget": 1,
+    "wires": 1
+  },
+  {
+    "title": "Punch, press, drop",
+    "description": "The first domino must land on the detonator, and the detonator must drop a hammer on the far domino.",
+    "hint": "Glove at (200, 376) wired from the switch. Hammer at (700, 300) wired from the detonator.",
+    "parts": [
+      {
+        "id": "challenge-floor-0",
+        "kind": "longBeam",
+        "x": 300,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-1",
+        "kind": "longBeam",
+        "x": 530,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-2",
+        "kind": "longBeam",
+        "x": 760,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-switch",
+        "kind": "manualSwitch",
+        "x": 120,
+        "y": 200,
+        "a": 0,
+        "switchOn": true
+      },
+      {
+        "id": "challenge-first",
+        "kind": "domino",
+        "x": 290,
+        "y": 379,
+        "a": 0
+      },
+      {
+        "id": "challenge-detonator",
+        "kind": "detonator",
+        "x": 400,
+        "y": 396,
+        "a": 0
+      },
+      {
+        "id": "challenge-domino",
+        "kind": "domino",
+        "x": 630,
+        "y": 379,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-domino",
+        "kind": "topple",
+        "x": 630,
+        "y": 379
+      }
+    ],
+    "inventory": {
+      "springGlove": 1,
+      "latchHammer": 1
+    },
+    "budget": 2,
+    "wires": 2
+  },
+  {
+    "title": "Hang it on a nail",
+    "description": "Tip the ball off the plank into the basket.",
+    "hint": "Put the nail near the left end of the plank. The long side drops onto the peg and the ball rolls off.",
+    "parts": [
+      {
+        "id": "challenge-plank",
+        "kind": "plank",
+        "x": 400,
+        "y": 250,
+        "a": 0
+      },
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 440,
+        "y": 221,
+        "a": 0
+      },
+      {
+        "id": "challenge-stop",
+        "kind": "peg",
+        "x": 450,
+        "y": 310,
+        "a": 0
+      },
+      {
+        "id": "challenge-basket",
+        "kind": "basket",
+        "x": 540,
+        "y": 433,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor",
+        "kind": "longBeam",
+        "x": 380,
+        "y": 470,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-2",
+        "kind": "longBeam",
+        "x": 610,
+        "y": 470,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-basket",
+        "kind": "fill",
+        "via": "ball",
+        "x": 540,
+        "y": 433
+      }
+    ],
+    "inventory": {
+      "nail": 1
+    },
+    "budget": 1
+  },
+  {
+    "title": "Free spin",
+    "description": "Nail the wheel so the falling ball glances off it into the box.",
+    "hint": "Put the nail at the centre of the loose wheel. It spins instead of falling.",
+    "parts": [
+      {
+        "id": "challenge-wheel",
+        "kind": "looseWheel",
+        "x": 400,
+        "y": 260,
+        "a": 0
+      },
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 445,
+        "y": 120,
+        "a": 0
+      },
+      {
+        "id": "challenge-box",
+        "kind": "goalBox",
+        "x": 524,
+        "y": 430,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-box",
+        "kind": "fill",
+        "via": "ball",
+        "x": 524,
+        "y": 430
+      }
+    ],
+    "inventory": {
+      "nail": 1
+    },
+    "budget": 1
+  },
+  {
+    "title": "Hanging bridge",
+    "description": "Hold the plank up so the ball rolls down into the basket.",
+    "hint": "Nail the left end of the plank, then tie the rope anchor to its right end.",
+    "parts": [
+      {
+        "id": "challenge-plank",
+        "kind": "plank",
+        "x": 400,
+        "y": 300,
+        "a": 0
+      },
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 330,
+        "y": 271,
+        "a": 0
+      },
+      {
+        "id": "challenge-anchor",
+        "kind": "ropeAnchor",
+        "x": 500,
+        "y": 220,
+        "a": 0
+      },
+      {
+        "id": "challenge-basket",
+        "kind": "basket",
+        "x": 620,
+        "y": 433,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor",
+        "kind": "longBeam",
+        "x": 380,
+        "y": 470,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-2",
+        "kind": "longBeam",
+        "x": 610,
+        "y": 470,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-basket",
+        "kind": "fill",
+        "via": "ball",
+        "x": 620,
+        "y": 433
+      }
+    ],
+    "inventory": {
+      "nail": 1
+    },
+    "budget": 1,
+    "ropes": 1
+  },
+  {
+    "title": "Diagonal ramp",
+    "description": "The ball drops at the back left. The cup sits nearer to you and further right. Send the ball across the depth.",
+    "hint": "A ramp rolls the ball along its own length, so turning it aims the ball in depth too.",
+    "difficulty": "Foundation",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 250,
+        "y": 300,
+        "z": -150,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "hole",
+        "x": 503,
+        "y": 620,
+        "z": -4
+      }
+    ],
+    "budget": 1,
+    "inventory": {
+      "ramp": 1
+    },
+    "terrainVersion": 1,
+    "space": "spatial",
+    "terrain": [
+      {
+        "id": "floor-left",
+        "shape": "box",
+        "material": "stone",
+        "x": 232.5,
+        "y": 630,
+        "z": 0,
+        "size": {
+          "w": 465,
+          "h": 20,
+          "d": 800
+        }
+      },
+      {
+        "id": "floor-right",
+        "shape": "box",
+        "material": "stone",
+        "x": 750.5,
+        "y": 630,
+        "z": 0,
+        "size": {
+          "w": 419,
+          "h": 20,
+          "d": 800
+        }
+      },
+      {
+        "id": "floor-back",
+        "shape": "box",
+        "material": "stone",
+        "x": 503,
+        "y": 630,
+        "z": -221,
+        "size": {
+          "w": 76,
+          "h": 20,
+          "d": 358
+        }
+      },
+      {
+        "id": "floor-front",
+        "shape": "box",
+        "material": "stone",
+        "x": 503,
+        "y": 630,
+        "z": 217,
+        "size": {
+          "w": 76,
+          "h": 20,
+          "d": 366
+        }
+      },
+      {
+        "id": "stop-x",
+        "shape": "box",
+        "material": "stone",
+        "x": 552,
+        "y": 600,
+        "z": -4,
+        "size": {
+          "w": 22,
+          "h": 80,
+          "d": 160
+        }
+      },
+      {
+        "id": "stop-z",
+        "shape": "box",
+        "material": "stone",
+        "x": 503,
+        "y": 600,
+        "z": 45,
+        "size": {
+          "w": 160,
+          "h": 80,
+          "d": 22
+        }
+      }
+    ]
+  },
+  {
+    "title": "Spiral descent",
+    "description": "A fixed ramp starts the ball to the right. Turn it twice on the way down to reach the cup.",
+    "hint": "Each ramp sends the ball where its low end points. Stack them so each one catches the last.",
+    "difficulty": "Apprentice",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 200,
+        "y": 120,
+        "z": 0,
+        "a": 0
+      },
+      {
+        "id": "challenge-ramp",
+        "kind": "ramp",
+        "x": 235.7,
+        "y": 240.6,
+        "z": 0,
+        "a": 0,
+        "q": [0, 0, 0.13052619222005157, 0.9914448613738104]
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "hole",
+        "x": 550,
+        "y": 620,
+        "z": 147
+      }
+    ],
+    "budget": 2,
+    "inventory": {
+      "ramp": 2
+    },
+    "terrainVersion": 1,
+    "space": "spatial",
+    "terrain": [
+      {
+        "id": "floor-left",
+        "shape": "box",
+        "material": "stone",
+        "x": 256,
+        "y": 630,
+        "z": 247.5,
+        "size": {
+          "w": 512,
+          "h": 20,
+          "d": 305
+        }
+      },
+      {
+        "id": "floor-right",
+        "shape": "box",
+        "material": "stone",
+        "x": 774,
+        "y": 630,
+        "z": 247.5,
+        "size": {
+          "w": 372,
+          "h": 20,
+          "d": 305
+        }
+      },
+      {
+        "id": "floor-back",
+        "shape": "box",
+        "material": "stone",
+        "x": 550,
+        "y": 630,
+        "z": 102,
+        "size": {
+          "w": 76,
+          "h": 20,
+          "d": 14
+        }
+      },
+      {
+        "id": "floor-front",
+        "shape": "box",
+        "material": "stone",
+        "x": 550,
+        "y": 630,
+        "z": 292.5,
+        "size": {
+          "w": 76,
+          "h": 20,
+          "d": 215
+        }
+      },
+      {
+        "id": "floor-far",
+        "shape": "box",
+        "material": "stone",
+        "x": 480,
+        "y": 630,
+        "z": -182.5,
+        "size": {
+          "w": 960,
+          "h": 20,
+          "d": 435
+        }
+      },
+      {
+        "id": "stop-x",
+        "shape": "box",
+        "material": "stone",
+        "x": 599,
+        "y": 600,
+        "z": 147,
+        "size": {
+          "w": 22,
+          "h": 80,
+          "d": 160
+        }
+      },
+      {
+        "id": "stop-z",
+        "shape": "box",
+        "material": "stone",
+        "x": 550,
+        "y": 600,
+        "z": 196,
+        "size": {
+          "w": 160,
+          "h": 80,
+          "d": 22
+        }
+      }
+    ]
+  },
+  {
+    "title": "Fork in the depth",
+    "description": "A wall splits the floor into a near lane and a far lane. The cup waits in the far lane.",
+    "hint": "From the front both lanes look the same. The top view shows which side holds the cup.",
+    "difficulty": "Apprentice",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 160,
+        "y": 120,
+        "z": 0,
+        "a": 0
+      },
+      {
+        "id": "challenge-ramp",
+        "kind": "ramp",
+        "x": 195.7,
+        "y": 240.6,
+        "z": 0,
+        "a": 0,
+        "q": [0, 0, 0.13052619222005157, 0.9914448613738104]
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "hole",
+        "x": 668,
+        "y": 620,
+        "z": -170
+      }
+    ],
+    "budget": 1,
+    "inventory": {
+      "ramp": 1
+    },
+    "terrainVersion": 1,
+    "space": "spatial",
+    "terrain": [
+      {
+        "id": "floor-left",
+        "shape": "box",
+        "material": "stone",
+        "x": 315,
+        "y": 630,
+        "z": 0,
+        "size": {
+          "w": 630,
+          "h": 20,
+          "d": 800
+        }
+      },
+      {
+        "id": "floor-right",
+        "shape": "box",
+        "material": "stone",
+        "x": 833,
+        "y": 630,
+        "z": 0,
+        "size": {
+          "w": 254,
+          "h": 20,
+          "d": 800
+        }
+      },
+      {
+        "id": "floor-back",
+        "shape": "box",
+        "material": "stone",
+        "x": 668,
+        "y": 630,
+        "z": -304,
+        "size": {
+          "w": 76,
+          "h": 20,
+          "d": 192
+        }
+      },
+      {
+        "id": "floor-front",
+        "shape": "box",
+        "material": "stone",
+        "x": 668,
+        "y": 630,
+        "z": 134,
+        "size": {
+          "w": 76,
+          "h": 20,
+          "d": 532
+        }
+      },
+      {
+        "id": "stop-x",
+        "shape": "box",
+        "material": "stone",
+        "x": 717,
+        "y": 600,
+        "z": -170,
+        "size": {
+          "w": 22,
+          "h": 80,
+          "d": 160
+        }
+      },
+      {
+        "id": "stop-z",
+        "shape": "box",
+        "material": "stone",
+        "x": 668,
+        "y": 600,
+        "z": -219,
+        "size": {
+          "w": 160,
+          "h": 80,
+          "d": 22
+        }
+      },
+      {
+        "id": "divider",
+        "shape": "box",
+        "material": "stone",
+        "x": 690,
+        "y": 585,
+        "z": 0,
+        "size": {
+          "w": 540,
+          "h": 70,
+          "d": 20
+        }
+      }
+    ]
+  },
+  {
+    "title": "L-shaped turn",
+    "description": "The ball drops near you. The cup sits at the back. Build an L: first into the depth, then to the right.",
+    "hint": "A ramp that runs into the depth looks short from the front. Check it from above or from the side.",
+    "difficulty": "Apprentice",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 300,
+        "y": 150,
+        "z": 250,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "hole",
+        "x": 406,
+        "y": 620,
+        "z": -158
+      }
+    ],
+    "budget": 2,
+    "inventory": {
+      "ramp": 2
+    },
+    "terrainVersion": 1,
+    "space": "spatial",
+    "terrain": [
+      {
+        "id": "floor-left",
+        "shape": "box",
+        "material": "stone",
+        "x": 184,
+        "y": 630,
+        "z": 0,
+        "size": {
+          "w": 368,
+          "h": 20,
+          "d": 800
+        }
+      },
+      {
+        "id": "floor-right",
+        "shape": "box",
+        "material": "stone",
+        "x": 702,
+        "y": 630,
+        "z": 0,
+        "size": {
+          "w": 516,
+          "h": 20,
+          "d": 800
+        }
+      },
+      {
+        "id": "floor-back",
+        "shape": "box",
+        "material": "stone",
+        "x": 406,
+        "y": 630,
+        "z": -298,
+        "size": {
+          "w": 76,
+          "h": 20,
+          "d": 204
+        }
+      },
+      {
+        "id": "floor-front",
+        "shape": "box",
+        "material": "stone",
+        "x": 406,
+        "y": 630,
+        "z": 140,
+        "size": {
+          "w": 76,
+          "h": 20,
+          "d": 520
+        }
+      },
+      {
+        "id": "stop-x",
+        "shape": "box",
+        "material": "stone",
+        "x": 455,
+        "y": 600,
+        "z": -158,
+        "size": {
+          "w": 22,
+          "h": 80,
+          "d": 160
+        }
+      },
+      {
+        "id": "stop-z",
+        "shape": "box",
+        "material": "stone",
+        "x": 406,
+        "y": 600,
+        "z": -207,
+        "size": {
+          "w": 160,
+          "h": 80,
+          "d": 22
+        }
+      }
+    ]
+  },
+  {
+    "title": "Jump across the depth",
+    "description": "The ball drops on a back ledge. A gap runs across the floor, and the cup sits on the near side.",
+    "hint": "A steeper ramp throws the ball further. It has to clear the gap before it lands.",
+    "difficulty": "Engineer",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 400,
+        "y": 250,
+        "z": -300,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "hole",
+        "x": 400,
+        "y": 620,
+        "z": 33
+      }
+    ],
+    "budget": 1,
+    "inventory": {
+      "ramp": 1
+    },
+    "terrainVersion": 1,
+    "space": "spatial",
+    "terrain": [
+      {
+        "id": "floor-left",
+        "shape": "box",
+        "material": "stone",
+        "x": 181,
+        "y": 630,
+        "z": 155,
+        "size": {
+          "w": 362,
+          "h": 20,
+          "d": 490
+        }
+      },
+      {
+        "id": "floor-right",
+        "shape": "box",
+        "material": "stone",
+        "x": 699,
+        "y": 630,
+        "z": 155,
+        "size": {
+          "w": 522,
+          "h": 20,
+          "d": 490
+        }
+      },
+      {
+        "id": "floor-back",
+        "shape": "box",
+        "material": "stone",
+        "x": 400,
+        "y": 630,
+        "z": -47.5,
+        "size": {
+          "w": 76,
+          "h": 20,
+          "d": 85
+        }
+      },
+      {
+        "id": "floor-front",
+        "shape": "box",
+        "material": "stone",
+        "x": 400,
+        "y": 630,
+        "z": 235.5,
+        "size": {
+          "w": 76,
+          "h": 20,
+          "d": 329
+        }
+      },
+      {
+        "id": "back-ledge",
+        "shape": "box",
+        "material": "stone",
+        "x": 480,
+        "y": 630,
+        "z": -290,
+        "size": {
+          "w": 960,
+          "h": 20,
+          "d": 220
+        }
+      },
+      {
+        "id": "stop-z",
+        "shape": "box",
+        "material": "stone",
+        "x": 400,
+        "y": 600,
+        "z": 82,
+        "size": {
+          "w": 160,
+          "h": 80,
+          "d": 22
+        }
+      }
+    ]
+  },
+  {
+    "title": "Deep cup",
+    "description": "The cup sits far back in the scene, and the ball drops at the front. Roll it all the way back.",
+    "hint": "Depth is hard to judge from the front. The top view shows the whole way back.",
+    "difficulty": "Apprentice",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 480,
+        "y": 200,
+        "z": 250,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "hole",
+        "x": 480,
+        "y": 620,
+        "z": -322
+      }
+    ],
+    "budget": 2,
+    "inventory": {
+      "ramp": 2
+    },
+    "terrainVersion": 1,
+    "space": "spatial",
+    "terrain": [
+      {
+        "id": "floor-left",
+        "shape": "box",
+        "material": "stone",
+        "x": 221,
+        "y": 630,
+        "z": -290,
+        "size": {
+          "w": 442,
+          "h": 20,
+          "d": 220
+        }
+      },
+      {
+        "id": "floor-right",
+        "shape": "box",
+        "material": "stone",
+        "x": 739,
+        "y": 630,
+        "z": -290,
+        "size": {
+          "w": 442,
+          "h": 20,
+          "d": 220
+        }
+      },
+      {
+        "id": "floor-back",
+        "shape": "box",
+        "material": "stone",
+        "x": 480,
+        "y": 630,
+        "z": -380,
+        "size": {
+          "w": 76,
+          "h": 20,
+          "d": 40
+        }
+      },
+      {
+        "id": "floor-front",
+        "shape": "box",
+        "material": "stone",
+        "x": 480,
+        "y": 630,
+        "z": -232,
+        "size": {
+          "w": 76,
+          "h": 20,
+          "d": 104
+        }
+      },
+      {
+        "id": "floor-near",
+        "shape": "box",
+        "material": "stone",
+        "x": 480,
+        "y": 630,
+        "z": 155,
+        "size": {
+          "w": 960,
+          "h": 20,
+          "d": 490
+        }
+      },
+      {
+        "id": "stop-z",
+        "shape": "box",
+        "material": "stone",
+        "x": 480,
+        "y": 600,
+        "z": -371,
+        "size": {
+          "w": 160,
+          "h": 80,
+          "d": 22
+        }
+      }
+    ]
+  },
+  {
+    "title": "Mirror trick",
+    "description": "Light the sensor behind the wall. The socket is already on.",
+    "hint": "Place the laser, wire the socket to it, then angle the mirror toward the sensor.",
+    "parts": [
+      {
+        "id": "challenge-socket",
+        "kind": "wallSocket",
+        "x": 60,
+        "y": 380,
+        "a": 0,
+        "switchOn": true
+      },
+      {
+        "id": "challenge-wall",
+        "kind": "wall",
+        "x": 420,
+        "y": 170,
+        "a": 0
+      },
+      {
+        "id": "challenge-eye",
+        "kind": "lightSensor",
+        "x": 560,
+        "y": 100,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-eye",
+        "kind": "state",
+        "state": "on",
+        "holdTicks": 10,
+        "x": 560,
+        "y": 100
+      }
+    ],
+    "inventory": {
+      "laser": 1,
+      "mirror": 1
+    },
+    "budget": 2,
+    "wires": 1
+  },
+  {
+    "title": "Burning glass",
+    "description": "Use the sunlight to light the fuse.",
+    "hint": "Hold the magnifier above the fuse so its focus lands on the cord.",
+    "parts": [
+      {
+        "id": "challenge-sun",
+        "kind": "sunWindow",
+        "x": 400,
+        "y": 40,
+        "a": 0
+      },
+      {
+        "id": "challenge-fuse",
+        "kind": "fuse",
+        "x": 400,
+        "y": 400,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-fuse",
+        "kind": "light",
+        "x": 400,
+        "y": 400
+      }
+    ],
+    "inventory": {
+      "magnifier": 1
+    },
+    "budget": 1
+  },
+  {
+    "title": "Torch button",
+    "description": "The ball will switch on the flashlight. Make its light count.",
+    "hint": "Put the light sensor where the flashlight beams land.",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "steel",
+        "x": 300,
+        "y": 100,
+        "a": 0
+      },
+      {
+        "id": "challenge-eye",
+        "kind": "lightSensor",
+        "x": 600,
+        "y": 380,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-eye",
+        "kind": "state",
+        "state": "on",
+        "holdTicks": 10,
+        "x": 600,
+        "y": 380
+      }
+    ],
+    "inventory": {
+      "flashlight": 1
+    },
+    "budget": 1
+  },
+  {
+    "title": "Solar relay",
+    "description": "Blow the cork ball off the shelf. The falling ball switches on the socket of the laser.",
+    "hint": "Place the solar panel in one prism beam and wire it to the motor.",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "steel",
+        "x": 60,
+        "y": 20,
+        "a": 0
+      },
+      {
+        "id": "challenge-socket",
+        "kind": "wallSocket",
+        "x": 60,
+        "y": 160,
+        "a": 0
+      },
+      {
+        "id": "challenge-laser",
+        "kind": "laser",
+        "x": 140,
+        "y": 90,
+        "a": 0
+      },
+      {
+        "id": "challenge-prism",
+        "kind": "prism",
+        "x": 250,
+        "y": 90,
+        "a": 0
+      },
+      {
+        "id": "challenge-motor",
+        "kind": "electricMotor",
+        "x": 340,
+        "y": 200,
+        "a": 0
+      },
+      {
+        "id": "challenge-fan",
+        "kind": "beltFan",
+        "x": 430,
+        "y": 303,
+        "a": 0
+      },
+      {
+        "id": "challenge-shelf",
+        "kind": "shortBeam",
+        "x": 520,
+        "y": 330,
+        "a": 0
+      },
+      {
+        "id": "challenge-cargo",
+        "kind": "cork",
+        "x": 520,
+        "y": 303,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor",
+        "kind": "longBeam",
+        "x": 640,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-wall",
+        "kind": "wall",
+        "x": 760,
+        "y": 380,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-cargo",
+        "kind": "deliver",
+        "x": 725,
+        "y": 393
+      }
+    ],
+    "inventory": {
+      "solarPanel": 1
+    },
+    "budget": 1,
+    "transmissions": 1,
+    "wires": 2
+  },
+  {
+    "title": "Snip",
+    "description": "Swing the ball on a rope and drop it into the basket.",
+    "hint": "Tie the anchor to the ball. Put the scissors on the rope and wire the sensor to them.",
+    "parts": [
+      {
+        "id": "challenge-anchor",
+        "kind": "ropeAnchor",
+        "x": 420,
+        "y": 120,
+        "a": 0
+      },
+      {
+        "id": "challenge-ledge",
+        "kind": "shortBeam",
+        "x": 290,
+        "y": 160,
+        "a": 0.3
+      },
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 300,
+        "y": 132,
+        "a": 0
+      },
+      {
+        "id": "challenge-eye",
+        "kind": "sensor",
+        "x": 512,
+        "y": 212,
+        "a": 0
+      },
+      {
+        "id": "challenge-basket",
+        "kind": "basket",
+        "x": 600,
+        "y": 433,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor",
+        "kind": "longBeam",
+        "x": 400,
+        "y": 470,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-basket",
+        "kind": "fill",
+        "via": "ball",
+        "x": 600,
+        "y": 433
+      }
+    ],
+    "inventory": {
+      "scissors": 1
+    },
+    "budget": 1,
+    "ropes": 1,
+    "wires": 1
+  },
+  {
+    "title": "Pop goes the balloon",
+    "description": "Pop the balloon before it floats away.",
+    "hint": "Put the needle above the balloon.",
+    "parts": [
+      {
+        "id": "challenge-balloon",
+        "kind": "balloon",
+        "x": 420,
+        "y": 380,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor",
+        "kind": "longBeam",
+        "x": 420,
+        "y": 470,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-balloon",
+        "kind": "pop",
+        "x": 420,
+        "y": 380
+      }
+    ],
+    "inventory": {
+      "needle": 1
+    },
+    "budget": 1
+  },
+  {
+    "title": "Surprise!",
+    "description": "Break the vase.",
+    "hint": "Put the jack-in-the-box left of the vase and belt it to the motor pulley.",
+    "parts": [
+      {
+        "id": "challenge-motor",
+        "kind": "pulleyDrive",
+        "x": 250,
+        "y": 400,
+        "a": 0
+      },
+      {
+        "id": "challenge-vase",
+        "kind": "vase",
+        "x": 460,
+        "y": 433,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor",
+        "kind": "longBeam",
+        "x": 400,
+        "y": 470,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-vase",
+        "kind": "break",
+        "x": 460,
+        "y": 433
+      }
+    ],
+    "inventory": {
+      "jackBox": 1
+    },
+    "budget": 1,
+    "transmissions": 1
+  },
+  {
+    "title": "Three turns",
+    "description": "Toss the ball over the wall into the basket.",
+    "hint": "Put the delay box under the ball and belt it to the motor pulley.",
+    "parts": [
+      {
+        "id": "challenge-motor",
+        "kind": "pulleyDrive",
+        "x": 250,
+        "y": 400,
+        "a": 0
+      },
+      {
+        "id": "challenge-shelf",
+        "kind": "shortBeam",
+        "x": 420,
+        "y": 388,
+        "a": 0
+      },
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 420,
+        "y": 360,
+        "a": 0
+      },
+      {
+        "id": "challenge-wall",
+        "kind": "wall",
+        "x": 500,
+        "y": 400,
+        "a": 0
+      },
+      {
+        "id": "challenge-basket",
+        "kind": "basket",
+        "x": 570,
+        "y": 433,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor",
+        "kind": "longBeam",
+        "x": 400,
+        "y": 470,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-basket",
+        "kind": "fill",
+        "via": "ball",
+        "x": 570,
+        "y": 433
+      }
+    ],
+    "inventory": {
+      "delayBox": 1
+    },
+    "budget": 1,
+    "transmissions": 1
+  },
+  {
+    "title": "Wind it up",
+    "description": "Push the ball off the shelf into the basket.",
+    "hint": "Put the wind-up toy on the shelf, left of the ball.",
+    "parts": [
+      {
+        "id": "challenge-shelf",
+        "kind": "longBeam",
+        "x": 400,
+        "y": 300,
+        "a": 0
+      },
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 470,
+        "y": 272,
+        "a": 0
+      },
+      {
+        "id": "challenge-basket",
+        "kind": "basket",
+        "x": 610,
+        "y": 433,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor",
+        "kind": "longBeam",
+        "x": 420,
+        "y": 470,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-basket",
+        "kind": "fill",
+        "via": "ball",
+        "x": 610,
+        "y": 433
+      }
+    ],
+    "inventory": {
+      "windupToy": 1
+    },
+    "budget": 1
+  },
+  {
+    "title": "Tea time",
+    "description": "Break the vase. The candle heats the kettle.",
+    "hint": "Wire the kettle to the switched pulley, then belt the pulley to a jack-in-the-box left of the vase.",
+    "parts": [
+      {
+        "id": "challenge-candle",
+        "kind": "candle",
+        "x": 250,
+        "y": 430,
+        "a": 0
+      },
+      {
+        "id": "challenge-kettle",
+        "kind": "kettle",
+        "x": 250,
+        "y": 375,
+        "a": 0
+      },
+      {
+        "id": "challenge-motor",
+        "kind": "switchedPulley",
+        "x": 380,
+        "y": 300,
+        "a": 0
+      },
+      {
+        "id": "challenge-vase",
+        "kind": "vase",
+        "x": 560,
+        "y": 433,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor",
+        "kind": "longBeam",
+        "x": 420,
+        "y": 470,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-2",
+        "kind": "longBeam",
+        "x": 640,
+        "y": 470,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-vase",
+        "kind": "break",
+        "x": 560,
+        "y": 433
+      }
+    ],
+    "inventory": {
+      "jackBox": 1
+    },
+    "budget": 1,
+    "wires": 1,
+    "transmissions": 1
+  },
+  {
+    "title": "Bellows puff",
+    "description": "Blow out the candle. The ball drops on its own.",
+    "hint": "Put the bellows under the ball and point the spout at the candle.",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "steel",
+        "x": 200,
+        "y": 100,
+        "a": 0
+      },
+      {
+        "id": "challenge-candle",
+        "kind": "candle",
+        "x": 430,
+        "y": 380,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-candle",
+        "kind": "state",
+        "state": "out",
+        "x": 430,
+        "y": 380
+      }
+    ],
+    "inventory": {
+      "bellows": 1
+    },
+    "budget": 1
+  },
+  {
+    "title": "Warm lift",
+    "description": "Lift the hot-air balloon into the marked zone.",
+    "hint": "Set the balloon right above the candle flame and wait for it to warm.",
+    "parts": [
+      {
+        "id": "challenge-shelf",
+        "kind": "shortBeam",
+        "x": 400,
+        "y": 300,
+        "a": 0
+      },
+      {
+        "id": "challenge-balloon",
+        "kind": "hotAirBalloon",
+        "x": 400,
+        "y": 264,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-balloon",
+        "kind": "launch",
+        "x": 400,
+        "y": 170
+      }
+    ],
+    "inventory": {
+      "candle": 1
+    },
+    "budget": 1
+  },
+  {
+    "title": "Steam relay",
+    "description": "Blow out the far candle. The near candle is already lit.",
+    "hint": "Kettle steam pushes the ball off the shelf. Catch it with the bellows.",
+    "parts": [
+      {
+        "id": "challenge-near",
+        "kind": "candle",
+        "x": 150,
+        "y": 400,
+        "a": 0
+      },
+      {
+        "id": "challenge-shelf",
+        "kind": "shortBeam",
+        "x": 300,
+        "y": 380,
+        "a": 0
+      },
+      {
+        "id": "challenge-ball",
+        "kind": "steel",
+        "x": 290,
+        "y": 355,
+        "a": 0
+      },
+      {
+        "id": "challenge-far",
+        "kind": "candle",
+        "x": 640,
+        "y": 400,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-far",
+        "kind": "state",
+        "state": "out",
+        "x": 640,
+        "y": 400
+      }
+    ],
+    "inventory": {
+      "kettle": 1,
+      "bellows": 1
+    },
+    "budget": 2
+  },
+  {
+    "title": "Cheese run",
+    "description": "Get the mouse to the far end of the floor.",
+    "hint": "A mouse runs to cheese it can see.",
+    "parts": [
+      {
+        "id": "challenge-floor-0",
+        "kind": "longBeam",
+        "x": 115,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-1",
+        "kind": "longBeam",
+        "x": 345,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-2",
+        "kind": "longBeam",
+        "x": 575,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-mouse",
+        "kind": "mouse",
+        "x": 180,
+        "y": 402,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-mouse",
+        "kind": "reach",
+        "x": 515,
+        "y": 402
+      }
+    ],
+    "inventory": {
+      "toyCheese": 1
+    },
+    "budget": 1
+  },
+  {
+    "title": "Dinner time",
+    "description": "Bring the cat over to the food can.",
+    "hint": "Put the can opener next to the can and wire the socket to it.",
+    "parts": [
+      {
+        "id": "challenge-floor-0",
+        "kind": "longBeam",
+        "x": 115,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-1",
+        "kind": "longBeam",
+        "x": 345,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-2",
+        "kind": "longBeam",
+        "x": 575,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-cat",
+        "kind": "cat",
+        "x": 150,
+        "y": 394,
+        "a": 0
+      },
+      {
+        "id": "challenge-can",
+        "kind": "foodCan",
+        "x": 520,
+        "y": 398,
+        "a": 0
+      },
+      {
+        "id": "challenge-socket",
+        "kind": "wallSocket",
+        "x": 640,
+        "y": 300,
+        "a": 0,
+        "switchOn": true
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-cat",
+        "kind": "reach",
+        "x": 474,
+        "y": 394
+      }
+    ],
+    "inventory": {
+      "canOpener": 1
+    },
+    "budget": 1,
+    "wires": 1
+  },
+  {
+    "title": "Way home",
+    "description": "Get the pedestrian back to the left side of the floor.",
+    "hint": "A pedestrian turns back at a wall.",
+    "parts": [
+      {
+        "id": "challenge-floor-0",
+        "kind": "longBeam",
+        "x": 115,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-1",
+        "kind": "longBeam",
+        "x": 345,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-2",
+        "kind": "longBeam",
+        "x": 575,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-pedestrian",
+        "kind": "pedestrian",
+        "x": 480,
+        "y": 383,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-pedestrian",
+        "kind": "reach",
+        "x": 400,
+        "y": 383
+      }
+    ],
+    "inventory": {
+      "wall": 1
+    },
+    "budget": 1
+  },
+  {
+    "title": "Mouse hole",
+    "description": "Keep the mouse ahead of the cat all the way to the far end.",
+    "hint": "A low beam leaves a gap the mouse fits through and the cat does not.",
+    "parts": [
+      {
+        "id": "challenge-floor-0",
+        "kind": "longBeam",
+        "x": 115,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-1",
+        "kind": "longBeam",
+        "x": 345,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-2",
+        "kind": "longBeam",
+        "x": 575,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-3",
+        "kind": "longBeam",
+        "x": 805,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-cat",
+        "kind": "cat",
+        "x": 60,
+        "y": 394,
+        "a": 0
+      },
+      {
+        "id": "challenge-mouse",
+        "kind": "mouse",
+        "x": 250,
+        "y": 402,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-mouse",
+        "kind": "reach",
+        "x": 740,
+        "y": 402
+      }
+    ],
+    "inventory": {
+      "shortBeam": 1
+    },
+    "budget": 1
+  },
+  {
+    "title": "Banana bike",
+    "description": "Blow the ball into the corner.",
+    "hint": "The monkey pedals only while it can see a banana.",
+    "parts": [
+      {
+        "id": "challenge-bike",
+        "kind": "monkeyBike",
+        "x": 240,
+        "y": 300,
+        "a": 0
+      },
+      {
+        "id": "challenge-fan",
+        "kind": "beltFan",
+        "x": 430,
+        "y": 303,
+        "a": 0
+      },
+      {
+        "id": "challenge-banana-shelf",
+        "kind": "shortBeam",
+        "x": 120,
+        "y": 365,
+        "a": 0
+      },
+      {
+        "id": "challenge-shelf",
+        "kind": "shortBeam",
+        "x": 520,
+        "y": 330,
+        "a": 0
+      },
+      {
+        "id": "challenge-cargo",
+        "kind": "cork",
+        "x": 520,
+        "y": 303,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor",
+        "kind": "longBeam",
+        "x": 640,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-wall",
+        "kind": "wall",
+        "x": 760,
+        "y": 380,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-cargo",
+        "kind": "deliver",
+        "x": 725,
+        "y": 393
+      }
+    ],
+    "inventory": {
+      "banana": 1
+    },
+    "budget": 1,
+    "transmissions": 1,
+    "wires": 0
+  },
+  {
+    "title": "Lizard toss",
+    "description": "Get the ball up onto the high shelf.",
+    "hint": "A lizard flicks whatever rolls up in front of it.",
+    "parts": [
+      {
+        "id": "challenge-floor",
+        "kind": "longBeam",
+        "x": 300,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 300,
+        "y": 397,
+        "a": 0
+      },
+      {
+        "id": "challenge-shelf",
+        "kind": "shortBeam",
+        "x": 450,
+        "y": 360,
+        "a": 0
+      },
+      {
+        "id": "challenge-stop",
+        "kind": "wall",
+        "x": 500,
+        "y": 320,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "deliver",
+        "x": 455,
+        "y": 330
+      }
+    ],
+    "inventory": {
+      "lizard": 1
+    },
+    "budget": 1
+  },
+  {
+    "title": "Curtain call",
+    "description": "Blow the ball into the corner.",
+    "hint": "A weight on the curtain rope tugs it open, and the monkey sees the banana.",
+    "parts": [
+      {
+        "id": "challenge-bike",
+        "kind": "monkeyBike",
+        "x": 240,
+        "y": 300,
+        "a": 0
+      },
+      {
+        "id": "challenge-fan",
+        "kind": "beltFan",
+        "x": 430,
+        "y": 303,
+        "a": 0
+      },
+      {
+        "id": "challenge-banana-shelf",
+        "kind": "shortBeam",
+        "x": 120,
+        "y": 365,
+        "a": 0
+      },
+      {
+        "id": "challenge-shelf",
+        "kind": "shortBeam",
+        "x": 520,
+        "y": 330,
+        "a": 0
+      },
+      {
+        "id": "challenge-cargo",
+        "kind": "cork",
+        "x": 520,
+        "y": 303,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor",
+        "kind": "longBeam",
+        "x": 640,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-wall",
+        "kind": "wall",
+        "x": 760,
+        "y": 380,
+        "a": 0
+      },
+      {
+        "id": "challenge-banana",
+        "kind": "banana",
+        "x": 120,
+        "y": 350,
+        "a": 0
+      },
+      {
+        "id": "challenge-curtain",
+        "kind": "curtain",
+        "x": 180,
+        "y": 320,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-cargo",
+        "kind": "deliver",
+        "x": 725,
+        "y": 393
+      }
+    ],
+    "inventory": {
+      "steel": 1
+    },
+    "budget": 1,
+    "transmissions": 1,
+    "wires": 0,
+    "ropes": 1
+  },
+  {
+    "title": "Pull the cord",
+    "description": "The desk lamp is switched off. Turn it on so its light reaches the light sensor.",
+    "hint": "Wire the socket to the lamp, then hang the steel ball from the lamp on a rope. Its fall jerks the cord.",
+    "parts": [
+      {
+        "id": "challenge-socket",
+        "kind": "wallSocket",
+        "x": 60,
+        "y": 380,
+        "a": 0,
+        "switchOn": true
+      },
+      {
+        "id": "challenge-lamp",
+        "kind": "deskLamp",
+        "x": 420,
+        "y": 300,
+        "a": 0,
+        "switchOn": false,
+        "flip": true
+      },
+      {
+        "id": "challenge-eye",
+        "kind": "lightSensor",
+        "x": 220,
+        "y": 340,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-eye",
+        "kind": "state",
+        "state": "on",
+        "holdTicks": 10,
+        "x": 220,
+        "y": 340
+      }
+    ],
+    "inventory": {
+      "steel": 1
+    },
+    "budget": 1,
+    "wires": 1,
+    "ropes": 1
+  },
+  {
+    "title": "Kettle salute",
+    "description": "A candle burns on the left and a domino stands far to the right. Make the flame fire a cannon across the room.",
+    "hint": "A kettle over a flame starts to whistle, and its whistle is a signal you can wire to a device.",
+    "difficulty": "Foundation",
+    "parts": [
+      {
+        "id": "challenge-floor-0",
+        "kind": "longBeam",
+        "x": 300,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-1",
+        "kind": "longBeam",
+        "x": 530,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-2",
+        "kind": "longBeam",
+        "x": 760,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-candle",
+        "kind": "candle",
+        "x": 200,
+        "y": 391,
+        "a": 0
+      },
+      {
+        "id": "challenge-domino",
+        "kind": "domino",
+        "x": 700,
+        "y": 379,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-domino",
+        "kind": "topple",
+        "x": 700,
+        "y": 379
+      }
+    ],
+    "budget": 2,
+    "inventory": {
+      "kettle": 1,
+      "cannon": 1
+    },
+    "terrainVersion": 1,
+    "wires": 1
+  },
+  {
+    "title": "Weight and punch",
+    "description": "A steel weight is about to fall. Turn its landing into a punch that knocks the domino down.",
+    "hint": "A pressure plate sends a signal while something heavy rests on it.",
+    "difficulty": "Foundation",
+    "parts": [
+      {
+        "id": "challenge-floor-0",
+        "kind": "longBeam",
+        "x": 300,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-1",
+        "kind": "longBeam",
+        "x": 530,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-weight",
+        "kind": "steel",
+        "x": 150,
+        "y": 100,
+        "a": 0
+      },
+      {
+        "id": "challenge-domino",
+        "kind": "domino",
+        "x": 420,
+        "y": 379,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-domino",
+        "kind": "topple",
+        "x": 420,
+        "y": 379
+      }
+    ],
+    "budget": 2,
+    "inventory": {
+      "pressureSwitch": 1,
+      "springGlove": 1
+    },
+    "terrainVersion": 1,
+    "wires": 1
+  },
+  {
+    "title": "Wheel and the balloon",
+    "description": "A balloon presses against the ceiling and a running wheel turns beside it. Pop the balloon.",
+    "hint": "A belt carries the wheel’s turning to a fan, and moving air pushes a balloon along.",
+    "difficulty": "Apprentice",
+    "parts": [
+      {
+        "id": "challenge-wheel",
+        "kind": "runnerWheel",
+        "x": 240,
+        "y": 300,
+        "a": 0
+      },
+      {
+        "id": "challenge-ceiling",
+        "kind": "longBeam",
+        "x": 560,
+        "y": 250,
+        "a": 0
+      },
+      {
+        "id": "challenge-balloon",
+        "kind": "balloon",
+        "x": 520,
+        "y": 290,
+        "a": 0
+      },
+      {
+        "id": "challenge-stop",
+        "kind": "wall",
+        "x": 720,
+        "y": 300,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-balloon",
+        "kind": "pop",
+        "x": 680,
+        "y": 290
+      }
+    ],
+    "budget": 2,
+    "inventory": {
+      "beltFan": 1,
+      "needle": 1
+    },
+    "terrainVersion": 1,
+    "transmissions": 1
+  },
+  {
+    "title": "Supper by wire",
+    "description": "A hungry cat waits by a closed can, and a weight is about to fall. Get the cat to its supper.",
+    "hint": "A can opener works only while it gets a signal, and the cat walks only to an open can.",
+    "difficulty": "Apprentice",
+    "parts": [
+      {
+        "id": "challenge-floor-0",
+        "kind": "longBeam",
+        "x": 115,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-1",
+        "kind": "longBeam",
+        "x": 345,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-2",
+        "kind": "longBeam",
+        "x": 575,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-weight",
+        "kind": "steel",
+        "x": 640,
+        "y": 100,
+        "a": 0
+      },
+      {
+        "id": "challenge-cat",
+        "kind": "cat",
+        "x": 150,
+        "y": 394,
+        "a": 0
+      },
+      {
+        "id": "challenge-can",
+        "kind": "foodCan",
+        "x": 520,
+        "y": 398,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-cat",
+        "kind": "reach",
+        "x": 474,
+        "y": 394
+      }
+    ],
+    "budget": 2,
+    "inventory": {
+      "pressureSwitch": 1,
+      "canOpener": 1
+    },
+    "terrainVersion": 1,
+    "wires": 1
+  },
+  {
+    "title": "Torch and blast",
+    "description": "A steel ball waits behind a brick panel, and a weight is about to fall at the far left. Free the ball.",
+    "hint": "A light sensor sends a signal while light reaches it, and a flashlight switches on when pressed.",
+    "difficulty": "Apprentice",
+    "parts": [
+      {
+        "id": "challenge-weight",
+        "kind": "steel",
+        "x": 60,
+        "y": 100,
+        "a": 0
+      },
+      {
+        "id": "challenge-eye",
+        "kind": "lightSensor",
+        "x": 180,
+        "y": 375,
+        "a": 0
+      },
+      {
+        "id": "challenge-slope",
+        "kind": "longBeam",
+        "x": 330,
+        "y": 405,
+        "a": 0.12
+      },
+      {
+        "id": "challenge-ball",
+        "kind": "steel",
+        "x": 427,
+        "y": 390,
+        "a": 0
+      },
+      {
+        "id": "challenge-wall",
+        "kind": "brickPanel",
+        "x": 456,
+        "y": 351,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-0",
+        "kind": "longBeam",
+        "x": 560,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-1",
+        "kind": "longBeam",
+        "x": 790,
+        "y": 420,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "deliver",
+        "x": 640,
+        "y": 394,
+        "via": "dynamite"
+      }
+    ],
+    "budget": 2,
+    "inventory": {
+      "flashlight": 1,
+      "dynamite": 1
+    },
+    "terrainVersion": 1,
+    "wires": 1
+  },
+  {
+    "title": "Fuse to the plate",
+    "description": "A candle lights a fuse to a charge behind a plank wall. The freed ball has to bring down the far domino.",
+    "hint": "A rolling ball fires a plate only if it stays on it.",
+    "difficulty": "Engineer",
+    "parts": [
+      {
+        "id": "challenge-floor-0",
+        "kind": "longBeam",
+        "x": 420,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-1",
+        "kind": "longBeam",
+        "x": 650,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-2",
+        "kind": "longBeam",
+        "x": 880,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-candle",
+        "kind": "candle",
+        "x": 205,
+        "y": 398,
+        "a": 0
+      },
+      {
+        "id": "challenge-fuse",
+        "kind": "fuse",
+        "x": 283,
+        "y": 408,
+        "a": 0
+      },
+      {
+        "id": "challenge-dynamite",
+        "kind": "dynamite",
+        "x": 378,
+        "y": 402,
+        "a": 0
+      },
+      {
+        "id": "challenge-ball",
+        "kind": "steel",
+        "x": 423,
+        "y": 389,
+        "a": 0
+      },
+      {
+        "id": "challenge-wall",
+        "kind": "plankWall",
+        "x": 454,
+        "y": 351,
+        "a": 0
+      },
+      {
+        "id": "challenge-plate",
+        "kind": "pressureSwitch",
+        "x": 700,
+        "y": 402,
+        "a": 0
+      },
+      {
+        "id": "challenge-domino",
+        "kind": "domino",
+        "x": 915,
+        "y": 379,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-domino",
+        "kind": "topple",
+        "x": 915,
+        "y": 379
+      }
+    ],
+    "budget": 2,
+    "inventory": {
+      "wall": 1,
+      "springGlove": 1
+    },
+    "terrainVersion": 1,
+    "wires": 1
+  },
+  {
+    "title": "Steam express",
+    "description": "A candle, a motor and a cork on a shelf. Blow the cork into the corner, with steam as the only power.",
+    "hint": "The kettle signal can start a motor, and a belt brings the motor’s turning to a fan.",
+    "difficulty": "Engineer",
+    "parts": [
+      {
+        "id": "challenge-candle",
+        "kind": "candle",
+        "x": 120,
+        "y": 391,
+        "a": 0
+      },
+      {
+        "id": "challenge-motor",
+        "kind": "electricMotor",
+        "x": 340,
+        "y": 200,
+        "a": 0
+      },
+      {
+        "id": "challenge-shelf",
+        "kind": "shortBeam",
+        "x": 520,
+        "y": 330,
+        "a": 0
+      },
+      {
+        "id": "challenge-cargo",
+        "kind": "cork",
+        "x": 520,
+        "y": 303,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor",
+        "kind": "longBeam",
+        "x": 640,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-wall",
+        "kind": "wall",
+        "x": 760,
+        "y": 380,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-cargo",
+        "kind": "deliver",
+        "x": 725,
+        "y": 393
+      }
+    ],
+    "budget": 2,
+    "inventory": {
+      "kettle": 1,
+      "beltFan": 1
+    },
+    "terrainVersion": 1,
+    "wires": 1,
+    "transmissions": 1
+  },
+  {
+    "title": "Laser tripwire",
+    "description": "A light sensor hangs high above the floor and a domino stands far away. Light the sensor to fire a cannon.",
+    "hint": "A laser beam runs straight, and a mirror at 45 degrees turns it a quarter turn.",
+    "difficulty": "Engineer",
+    "parts": [
+      {
+        "id": "challenge-socket",
+        "kind": "wallSocket",
+        "x": 60,
+        "y": 380,
+        "a": 0,
+        "switchOn": true
+      },
+      {
+        "id": "challenge-eye",
+        "kind": "lightSensor",
+        "x": 560,
+        "y": 220,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-0",
+        "kind": "longBeam",
+        "x": 880,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-domino",
+        "kind": "domino",
+        "x": 900,
+        "y": 379,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-domino",
+        "kind": "topple",
+        "x": 900,
+        "y": 379
+      }
+    ],
+    "budget": 3,
+    "inventory": {
+      "laser": 1,
+      "mirror": 1,
+      "cannon": 1
+    },
+    "terrainVersion": 1,
+    "wires": 2
+  },
+  {
+    "title": "Pedal power",
+    "description": "A monkey sits on a bike next to an empty shelf. Turn its pedalling into a shot that brings the far domino down.",
+    "hint": "The monkey pedals while it sees a banana, and a generator on the belt turns that work into power.",
+    "difficulty": "Engineer",
+    "parts": [
+      {
+        "id": "challenge-bike",
+        "kind": "monkeyBike",
+        "x": 240,
+        "y": 300,
+        "a": 0
+      },
+      {
+        "id": "challenge-banana-shelf",
+        "kind": "shortBeam",
+        "x": 120,
+        "y": 365,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-0",
+        "kind": "longBeam",
+        "x": 600,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-1",
+        "kind": "longBeam",
+        "x": 830,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-domino",
+        "kind": "domino",
+        "x": 820,
+        "y": 379,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-domino",
+        "kind": "topple",
+        "x": 820,
+        "y": 379
+      }
+    ],
+    "budget": 3,
+    "inventory": {
+      "banana": 1,
+      "beltGenerator": 1,
+      "cannon": 1
+    },
+    "terrainVersion": 1,
+    "wires": 1,
+    "transmissions": 1
+  },
+  {
+    "title": "Sunlit fuse",
+    "description": "Sunlight falls from a window onto a fuse, and a plank wall holds a steel ball. Free the ball with the sun alone.",
+    "hint": "A magnifier gathers sunlight into one hot spot that can light a fuse.",
+    "difficulty": "Inventor",
+    "parts": [
+      {
+        "id": "challenge-sun",
+        "kind": "sunWindow",
+        "x": 400,
+        "y": 40,
+        "a": 0
+      },
+      {
+        "id": "challenge-fuse",
+        "kind": "fuse",
+        "x": 400,
+        "y": 408,
+        "a": 0
+      },
+      {
+        "id": "challenge-ball",
+        "kind": "steel",
+        "x": 548,
+        "y": 389,
+        "a": 0
+      },
+      {
+        "id": "challenge-wall",
+        "kind": "plankWall",
+        "x": 579,
+        "y": 351,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-0",
+        "kind": "longBeam",
+        "x": 545,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-1",
+        "kind": "longBeam",
+        "x": 775,
+        "y": 420,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "deliver",
+        "x": 765,
+        "y": 389,
+        "via": "dynamite"
+      }
+    ],
+    "budget": 2,
+    "inventory": {
+      "magnifier": 1,
+      "dynamite": 1
+    },
+    "terrainVersion": 1
+  },
+  {
+    "title": "Rocket mail",
+    "description": "A weight, a flint, a powder keg and a rocket are ready. The balloon drifts away before the rocket arrives. Pop it.",
+    "hint": "A balloon rises until something stops it, and a burning rocket pops what it touches.",
+    "difficulty": "Inventor",
+    "parts": [
+      {
+        "id": "challenge-floor-0",
+        "kind": "longBeam",
+        "x": 190,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-1",
+        "kind": "longBeam",
+        "x": 420,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-2",
+        "kind": "longBeam",
+        "x": 650,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-weight",
+        "kind": "steel",
+        "x": 330,
+        "y": 100,
+        "a": 0
+      },
+      {
+        "id": "challenge-flint",
+        "kind": "flint",
+        "x": 330,
+        "y": 400,
+        "a": 0
+      },
+      {
+        "id": "challenge-match",
+        "kind": "match",
+        "x": 280,
+        "y": 407,
+        "a": 0
+      },
+      {
+        "id": "challenge-nitro",
+        "kind": "nitro",
+        "x": 230,
+        "y": 394,
+        "a": 0
+      },
+      {
+        "id": "challenge-rocket",
+        "kind": "rocket",
+        "x": 600,
+        "y": 382,
+        "a": 0
+      },
+      {
+        "id": "challenge-keg",
+        "kind": "powderKeg",
+        "x": 390,
+        "y": 385,
+        "a": 0
+      },
+      {
+        "id": "challenge-balloon",
+        "kind": "balloon",
+        "x": 850,
+        "y": 180,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-balloon",
+        "kind": "pop",
+        "x": 850,
+        "y": 180
+      }
+    ],
+    "budget": 1,
+    "inventory": {
+      "longBeam": 1
+    },
+    "terrainVersion": 1
+  },
+  {
+    "title": "Clockwork plate",
+    "description": "A steel ball rests on a shelf above a pressure plate, and a domino stands far to the right. Knock the domino down.",
+    "hint": "A wind-up toy drives forward by itself and pushes whatever is in front of it.",
+    "difficulty": "Inventor",
+    "parts": [
+      {
+        "id": "challenge-shelf",
+        "kind": "longBeam",
+        "x": 400,
+        "y": 300,
+        "a": 0
+      },
+      {
+        "id": "challenge-ball",
+        "kind": "steel",
+        "x": 470,
+        "y": 272,
+        "a": 0
+      },
+      {
+        "id": "challenge-plate",
+        "kind": "pressureSwitch",
+        "x": 580,
+        "y": 452,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor",
+        "kind": "longBeam",
+        "x": 560,
+        "y": 470,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-0",
+        "kind": "longBeam",
+        "x": 830,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-domino",
+        "kind": "domino",
+        "x": 860,
+        "y": 379,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-domino",
+        "kind": "topple",
+        "x": 860,
+        "y": 379
+      }
+    ],
+    "budget": 2,
+    "inventory": {
+      "windupToy": 1,
+      "springGlove": 1
+    },
+    "terrainVersion": 1,
+    "wires": 1
+  },
+  {
+    "title": "Steam and the vase",
+    "description": "A candle, a pulley motor, a ball and a vase. Break the vase without any part of yours touching it.",
+    "hint": "A jack-in-the-box opens after enough belt turns and throws whatever stands in front of it.",
+    "difficulty": "Master",
+    "parts": [
+      {
+        "id": "challenge-candle",
+        "kind": "candle",
+        "x": 250,
+        "y": 430,
+        "a": 0
+      },
+      {
+        "id": "challenge-motor",
+        "kind": "switchedPulley",
+        "x": 380,
+        "y": 300,
+        "a": 0
+      },
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 560,
+        "y": 438,
+        "a": 0
+      },
+      {
+        "id": "challenge-vase",
+        "kind": "vase",
+        "x": 700,
+        "y": 434,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor",
+        "kind": "longBeam",
+        "x": 420,
+        "y": 470,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-2",
+        "kind": "longBeam",
+        "x": 650,
+        "y": 470,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-vase",
+        "kind": "break",
+        "x": 700,
+        "y": 434
+      }
+    ],
+    "budget": 2,
+    "inventory": {
+      "kettle": 1,
+      "jackBox": 1
+    },
+    "terrainVersion": 1,
+    "wires": 1,
+    "transmissions": 1
+  },
+  {
+    "title": "Grand workshop",
+    "description": "A candle on the left, two dominoes and a floor sensor between them. Bring down the far domino with two machines in a row.",
+    "hint": "A falling domino can press a sensor, and one signal starts the next machine.",
+    "difficulty": "Master",
+    "parts": [
+      {
+        "id": "challenge-floor-0",
+        "kind": "longBeam",
+        "x": 115,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-1",
+        "kind": "longBeam",
+        "x": 345,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-2",
+        "kind": "longBeam",
+        "x": 575,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-3",
+        "kind": "longBeam",
+        "x": 805,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-candle",
+        "kind": "candle",
+        "x": 100,
+        "y": 391,
+        "a": 0
+      },
+      {
+        "id": "challenge-first",
+        "kind": "domino",
+        "x": 560,
+        "y": 379,
+        "a": 0
+      },
+      {
+        "id": "challenge-eye",
+        "kind": "sensor",
+        "x": 630,
+        "y": 402,
+        "a": 0
+      },
+      {
+        "id": "challenge-domino",
+        "kind": "domino",
+        "x": 820,
+        "y": 379,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-domino",
+        "kind": "topple",
+        "x": 820,
+        "y": 379
+      }
+    ],
+    "budget": 3,
+    "inventory": {
+      "kettle": 1,
+      "cannon": 1,
+      "springGlove": 1
+    },
+    "terrainVersion": 1,
+    "wires": 2
+  },
+  {
+    "title": "Whistle and pop",
+    "description": "Only a candle, a motor and a balloon under the ceiling. Build the rest of the machine and pop the balloon.",
+    "hint": "Heat becomes a signal, the signal turns a motor, the motor makes wind, and the wind moves the balloon.",
+    "difficulty": "Master",
+    "parts": [
+      {
+        "id": "challenge-candle",
+        "kind": "candle",
+        "x": 120,
+        "y": 391,
+        "a": 0
+      },
+      {
+        "id": "challenge-motor",
+        "kind": "electricMotor",
+        "x": 340,
+        "y": 200,
+        "a": 0
+      },
+      {
+        "id": "challenge-ceiling",
+        "kind": "longBeam",
+        "x": 560,
+        "y": 250,
+        "a": 0
+      },
+      {
+        "id": "challenge-balloon",
+        "kind": "balloon",
+        "x": 520,
+        "y": 290,
+        "a": 0
+      },
+      {
+        "id": "challenge-stop",
+        "kind": "wall",
+        "x": 720,
+        "y": 300,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-balloon",
+        "kind": "pop",
+        "x": 680,
+        "y": 290
+      }
+    ],
+    "budget": 3,
+    "inventory": {
+      "kettle": 1,
+      "beltFan": 1,
+      "needle": 1
+    },
+    "terrainVersion": 1,
+    "wires": 1,
+    "transmissions": 1
   }
 ]

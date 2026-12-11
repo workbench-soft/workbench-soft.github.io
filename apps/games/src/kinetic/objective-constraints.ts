@@ -3,9 +3,10 @@ import type { Goal, Level } from '../shared/machine-level-types.ts';
 import { deliveryTolerance } from '../shared/machine-goal-tolerances.ts';
 import { objectivePartName } from './objective-part-name.ts';
 import { objectiveEvent } from './objective-event-model.ts';
+import { genreGoalRules } from './genre-goal-copy.ts';
 
 export function objectiveConstraints(level: Level, goal: Goal) {
-  const rules: string[] = [];
+  const rules: string[] = genreGoalRules(goal);
   if (goal.kind === 'spin' && goal.spin !== undefined)
     rules.push(
       'Rotation ' +

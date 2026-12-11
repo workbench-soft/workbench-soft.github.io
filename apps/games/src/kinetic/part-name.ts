@@ -4,6 +4,30 @@ import { catapultCopy } from './catapult-copy.ts';
 import { slackHoistCopy } from './slack-hoist-copy.ts';
 import { latchCopy } from './latch-copy.ts';
 import { chainCopy } from './chain-copy.ts';
+import { runnerCopy } from './runner-copy.ts';
+import { RUNNER_PARTS } from '../shared/machine-runner-catalog.ts';
+import { propCopy } from './prop-copy.ts';
+import { PIPE_PARTS } from '../shared/machine-pipe-catalog.ts';
+import { PROP_PARTS } from '../shared/machine-prop-catalog.ts';
+
+import { nailCopy } from './nail-copy.ts';
+import { NAIL_PARTS } from '../shared/machine-nail-catalog.ts';
+import { surpriseCopy } from './surprise-copy.ts';
+import { SURPRISE_PARTS } from '../shared/machine-surprise-catalog.ts';
+
+const PROP_KINDS = [...Object.keys(PIPE_PARTS), ...Object.keys(PROP_PARTS)];
+import { fireCopy, fireDetails } from './fire-copy.ts';
+import { FIRE_PARTS } from '../shared/machine-fire-catalog.ts';
+import { applianceCopy } from './appliance-copy.ts';
+import { APPLIANCE_PARTS } from '../shared/machine-appliance-catalog.ts';
+import { launcherCopy, launcherDetails } from './launcher-copy.ts';
+import { LAUNCHER_PARTS } from '../shared/machine-launcher-catalog.ts';
+import { lightCopy, lightDetails } from './light-copy.ts';
+import { LIGHT_PARTS } from '../shared/machine-light-catalog.ts';
+import { airCopy, airDetails } from './air-copy.ts';
+import { AIR_PARTS } from '../shared/machine-air-catalog.ts';
+import { animalCopy } from './animal-copy.ts';
+import { ANIMAL_PARTS } from '../shared/machine-animal-catalog.ts';
 
 type NameCopy = (locale?: string) => Partial<Record<Kind, string>>;
 
@@ -16,7 +40,45 @@ const LOCALIZED: Partial<Record<Kind, NameCopy>> = {
   longCatapult: catapultCopy,
   chainBead: chainCopy,
   heavyChainLink: chainCopy,
+  ...Object.fromEntries(Object.keys(RUNNER_PARTS).map((kind) => [kind, runnerCopy])),
+  ...Object.fromEntries(Object.keys(FIRE_PARTS).map((kind) => [kind, fireCopy])),
+  ...Object.fromEntries(Object.keys(APPLIANCE_PARTS).map((kind) => [kind, applianceCopy])),
+  ...Object.fromEntries(PROP_KINDS.map((kind) => [kind, propCopy])),
+  ...Object.fromEntries(Object.keys(LAUNCHER_PARTS).map((kind) => [kind, launcherCopy])),
+  ...Object.fromEntries(Object.keys(NAIL_PARTS).map((kind) => [kind, nailCopy])),
+  ...Object.fromEntries(Object.keys(LIGHT_PARTS).map((kind) => [kind, lightCopy])),
+  ...Object.fromEntries(Object.keys(SURPRISE_PARTS).map((kind) => [kind, surpriseCopy])),
+  ...Object.fromEntries(Object.keys(AIR_PARTS).map((kind) => [kind, airCopy])),
+  ...Object.fromEntries(Object.keys(ANIMAL_PARTS).map((kind) => [kind, animalCopy])),
 };
+
+// Library text of kinds whose description lives in a 9-language catalogue.
+const DETAILS: Partial<Record<Kind, NameCopy>> = {
+  ...Object.fromEntries(
+    Object.keys(RUNNER_PARTS).map((kind) => [kind, (locale?: string) => runnerCopy(locale).detail]),
+  ),
+  ...Object.fromEntries(Object.keys(FIRE_PARTS).map((kind) => [kind, (locale?: string) => fireDetails(PARTS, locale)])),
+  ...Object.fromEntries(
+    Object.keys(APPLIANCE_PARTS).map((kind) => [kind, (locale?: string) => applianceCopy(locale).detail]),
+  ),
+  ...Object.fromEntries(PROP_KINDS.map((kind) => [kind, (locale?: string) => propCopy(locale).detail])),
+  ...Object.fromEntries(Object.keys(LAUNCHER_PARTS).map((kind) => [kind, launcherDetails])),
+  ...Object.fromEntries(Object.keys(NAIL_PARTS).map((kind) => [kind, (locale?: string) => nailCopy(locale).detail])),
+  ...Object.fromEntries(
+    Object.keys(LIGHT_PARTS).map((kind) => [kind, (locale?: string) => lightDetails(PARTS, locale)]),
+  ),
+  ...Object.fromEntries(
+    Object.keys(SURPRISE_PARTS).map((kind) => [kind, (locale?: string) => surpriseCopy(locale).detail]),
+  ),
+  ...Object.fromEntries(Object.keys(AIR_PARTS).map((kind) => [kind, (locale?: string) => airDetails(PARTS, locale)])),
+  ...Object.fromEntries(
+    Object.keys(ANIMAL_PARTS).map((kind) => [kind, (locale?: string) => animalCopy(locale).detail]),
+  ),
+};
+
+export function partDetail(kind: Kind, locale?: string): string | undefined {
+  return DETAILS[kind]?.(locale)[kind];
+}
 
 export function partName(kind: Kind, locale?: string): string {
   return LOCALIZED[kind]?.(locale)[kind] ?? PARTS[kind].name;

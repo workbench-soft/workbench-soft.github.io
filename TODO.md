@@ -6,6 +6,7 @@
 - [ ] The games apps ship Preact, Capacitor, canvas-confetti and Fredoka with no licence notices. Add a notices page or file. [app-audit]
 - [ ] The stack strip in `src/components/Marquee.astro` pauses only on hover, with no keyboard or touch pause (WCAG 2.2.2). Add a pause control. [app-audit]
 - [ ] `src/pages/apps/catalog.json.ts` still hand-codes the GuitarUp Tuner entry, which belongs in `src/data/projects.ts`. [app-audit]
+- [ ] Bring back the Lumiere Mac accessibility gate (reverted from #842) once `lumiere-player` ships `a11y:source` in `webos/` and `desktop/`, plus `a11y:coverage`, `a11y:build`, `test:a11y-fixtures`, `test:a11y` and `webos/a11y/ci-matrix.mjs` (wait). [fix/lumiere-mac-gate-revert]
 
 ## Setup
 

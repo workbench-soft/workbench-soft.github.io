@@ -1,18 +1,21 @@
-import { Color, Object3D, type InstancedMesh, type Scene } from 'three';
+import { Color, type Camera, type Scene } from 'three';
 import { PARTS, type Kind, type Part } from '../shared/machine.ts';
 import { Hamsters } from './gpu-hamster-batch.ts';
 import { CAPACITY, createBatch, disposeBatch, type Batch } from './gpu-batch-factory.ts';
 import { MaterialLibrary } from './gpu-materials.ts';
+import { shapedSpec } from '../shared/machine-part-shape.ts';
 import { alongPart, beltShift, detailLevel } from './gpu-motion.ts';
 import type { RenderTier } from './scene-quality.ts';
+import { placeSpatial } from './gpu-spatial-pose.ts';
+import { placeInstance as place } from './gpu-instance-place.ts';
 
-/** Per-frame presentation inputs: zoom for level of detail and played time for belt motion. */
-export type FrameInput = { scale?: number; playedMs?: number };
+/** Per-frame inputs: zoom for detail, played time for belts, parts a spatial pass draws see-through. */
+export type FrameInput = { scale?: number; playedMs?: number; skip?: ReadonlySet<string> };
+export type SpatialPass = { camera: Camera; skip?: ReadonlySet<string> };
 
 export class PartBatches {
   private hamsters?: Hamsters;
   private readonly batches = new Map<Kind, Batch>();
-  private readonly transform = new Object3D();
   private readonly tint = new Color();
   readonly materials = new MaterialLibrary();
   constructor(
@@ -20,18 +23,12 @@ export class PartBatches {
     private readonly tier: RenderTier = 'high',
   ) {}
 
-  private place(mesh: InstancedMesh, index: number, x: number, y: number, z: number, angle: number) {
-    this.transform.position.set(x, y, z);
-    this.transform.rotation.set(0, 0, angle);
-    this.transform.updateMatrix();
-    mesh.setMatrixAt(index, this.transform.matrix);
-  }
-
   update(parts: Iterable<Part>, frame: FrameInput = {}) {
     const scale = frame.scale ?? 1;
     for (const batch of this.batches.values()) batch.count = 0;
     this.hamsters?.reset();
     for (const part of parts) {
+      if (frame.skip?.has(part.id)) continue;
       let batch = this.batches.get(part.kind);
       if (!batch) {
         batch = createBatch(this.scene, part.kind, this.materials, this.tier);
@@ -44,16 +41,28 @@ export class PartBatches {
       }
       const index = batch.count++;
       const spec = PARTS[part.kind];
-      this.place(batch.mesh, index, part.x, -part.y, spec.sphere ? 0 : -batch.depth / 2, -part.a);
       this.tint.set(part.id.startsWith('challenge-receiver') ? '#8df0ae' : spec.color);
       batch.mesh.setColorAt(index, this.tint);
+      if (part.q) {
+        placeSpatial(batch, index, part, frame.playedMs ?? 0);
+        continue;
+      }
+      const shaped = shapedSpec(part);
+      const sx = shaped.w / spec.w;
+      const sy = shaped.h / spec.h;
+      place(batch.mesh, index, part.x, -part.y, spec.sphere ? 0 : -batch.depth / 2, -part.a, sx, sy);
+      const shift = batch.family === 'conveyor' ? beltShift(part, frame.playedMs ?? 0) : 0;
       if (batch.detail) {
-        const [x, y] = alongPart(part, batch.family === 'conveyor' ? beltShift(part.kind, frame.playedMs ?? 0) : 0);
-        this.place(batch.detail, index, x, y, 2, -part.a);
+        const [x, y] = alongPart(part, shift);
+        const turn = spec.mirror && part.flip ? -1 : 1;
+        place(batch.detail, index, x, y, 2, -part.a, sx * turn, sy, turn);
       }
       if (batch.mount) {
-        const [x, y] = alongPart(part, spec.pivotOffset ?? 0);
-        this.place(batch.mount, index, x, y, -batch.depth - 2.5, 0);
+        // A conveyor's bottom run returns against its top run; a lever's stand stays upright behind it.
+        const belt = batch.family === 'conveyor';
+        const [x, y] = alongPart(part, belt ? -shift : (spec.pivotOffset ?? 0));
+        if (belt) place(batch.mount, index, x, y, 2, -part.a, sx, sy);
+        else place(batch.mount, index, x, y, -batch.depth - 2.5, 0);
       }
     }
     for (const [kind, batch] of this.batches) this.flush(batch, detailLevel(kind, scale));

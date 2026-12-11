@@ -1,3 +1,4 @@
+import { updateToolCursor } from './tool-cursor.ts';
 import type { EditorState } from './state.ts';
 import { PARTS, type Kind } from '../shared/machine.ts';
 import { updatePartBudget } from './part-budget-ui.ts';
@@ -76,6 +77,7 @@ export function setTool(s: EditorState, next: Tool, kind: Kind | null = null, re
   cancelPointers(s);
   s.tool = next;
   const discarded = armPlacement(s, kind);
+  updateToolCursor(s);
   if (next !== 'link' || !resumeConnection) s.firstLink = '';
   if (next === 'link') selectOnly(s, s.selected);
   s.ghost = null;
@@ -87,10 +89,8 @@ export function setTool(s: EditorState, next: Tool, kind: Kind | null = null, re
         : next === 'link'
           ? 'Select two parts to connect.'
           : next === 'pan'
-            ? s.orbit
-              ? 'Drag to orbit. Middle-drag to pan.'
-              : 'Drag to pan.'
-            : 'Drag to move or box-select. Shift-click adds parts. Right-drag changes the view.'),
+            ? 'Drag to pan. Middle-drag to rotate the 3D view.'
+            : 'Drag to move or box-select. Shift-click adds parts. Middle-drag to rotate the 3D view.'),
   );
   inspector(s);
 }

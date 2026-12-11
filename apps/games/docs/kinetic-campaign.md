@@ -1,7 +1,7 @@
 # Kinetic campaign
 
 Open **Campaign** beside the mission selector. The curated campaign has
-115 selected missions in ten chapters. Search by title, choose a chapter,
+148 selected missions in thirteen chapters. Search by title, choose a chapter,
 difficulty or concept, and filter completed or unfinished missions. The original
 mission selector remains available for every published authored mission,
 including catalogue examples and earlier mission versions.
@@ -20,6 +20,9 @@ including catalogue examples and earlier mission versions.
 | Logic Factory     |       14 | AND/OR/NOT/XOR, connected low signals and memory                    |
 | Hybrid Machines   |       14 | Signal paths controlling mechanical delivery and rotation           |
 | Master Inventor   |        6 | Multi-stage causal chains, timing, memory and power distribution    |
+| Tunnels & Niches  |       12 | Pipes, slots, gates and walled holes                                |
+| Into the Depth    |        6 | Turned and tilted ramps in the 3D world                             |
+| Workshop Classics |       15 | Long chains of fire, light, steam, animals and toys                 |
 
 Difficulty and expected time are author estimates. Independent human playtest
 acceptance remains open; automated physics verification does not establish
@@ -377,7 +380,8 @@ pnpm test:kinetic-browser
 
 `pnpm test:kinetic-browser` runs every browser shard in turn. CI runs each
 shard of `scripts/kinetic-smoke-shards.ts` as its own job; set
-`KINETIC_SMOKE_SHARD=editor` (or `collaboration`, `authoring`) to run one.
+`KINETIC_SMOKE_SHARD=editor` (or `collaboration`, `authoring`,
+`catalogue`) to run one.
 
 Commit both generated JSON manifests with their source changes. The build
 checks them before packaging. Do not hand-edit generated mission data or

@@ -12,8 +12,8 @@ export async function weldSmoke(a: Page, b: Page) {
   await a.locator('#save-status[data-status="saved"]').waitFor({ state: 'attached' });
   const bracket = await a.locator('#part-picker').inputValue();
   assert.ok(bracket);
-  if (!(await a.locator('.precise-panel').evaluate((node) => (node as HTMLDetailsElement).open)))
-    await a.locator('.precise-panel summary').click();
+  if (!(await a.locator('#precise-panel > details').evaluate((node) => (node as HTMLDetailsElement).open)))
+    await a.locator('#precise-panel > details > summary').click();
   await a.locator('#precise-x').fill('430');
   await a.locator('#precise-y').fill('340');
   await a.locator('#precise-angle').fill('0');

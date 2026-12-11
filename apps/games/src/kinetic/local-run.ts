@@ -13,6 +13,8 @@ export class LocalRun extends RunTimebase {
   phase: MachinePhase = 'edit';
   events: RunSwitchEvent[] = [];
   overloaded = false;
+  /** A coded W17 terrain failure that paused the run. */
+  terrainNotice?: string;
   controlRev = 0;
   get clock() {
     return this;
@@ -34,6 +36,7 @@ export class LocalRun extends RunTimebase {
     this.prepare();
     this.resumed();
     this.overloaded = false;
+    this.terrainNotice = undefined;
     this.phase = 'running';
     this.controlRev++;
     return true;

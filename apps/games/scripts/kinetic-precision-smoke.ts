@@ -4,7 +4,7 @@ import type { Page } from 'playwright';
 
 export async function precisionSmoke(a: Page, b: Page) {
   await selectPart(a, 'challenge-receiver');
-  await a.locator('.precise-panel summary').click();
+  await a.locator('#precise-panel > details > summary').click();
   assert.equal(await a.locator('#precise-x').isDisabled(), true);
   const inverter = await a.locator('#part-picker option').filter({ hasText: 'NOT gate' }).getAttribute('value');
   assert.ok(inverter);

@@ -256,5 +256,90 @@ gaps named above now have parts:
 | `articulated-chain` | `chainBead`, `heavyChainLink`         | Colliding beads linked by max-length rope joints, 48 px pitch | #1555 |
 
 Each family has two authored lessons, 2D and 3D render detail, an inspector
-summary and names in 9 languages (#1548, #1552, #1555). Real-device play,
-screen readers and manual acceptance of these parts stay unverified.
+summary and names in 9 languages (#1548, #1552, #1555). The six lessons
+passed a real two-client Chromium run with the local Worker. See the
+[release ledger](08-status.md#w03--m03m04-mechanical-catalogue-2026-12-10-aedt)
+for the exact missions and outstanding production and device acceptance.
+
+## W03 combined devices
+
+The automatic loader and size-sorting gate are assembled from the
+existing catalogue. Authored missions −316 and −317 hold reference
+layouts and ordered signal or contact evidence. The loader must
+transport the same cargo that activates the beam. The sorter must hold
+the bowling ball and collect the marble in the same run. These examples
+preserve the catalogue count and all earlier authored IDs. At `f84103fa`,
+all 229 registered kinds appear as a starting or solution part in at
+least one authored mission.
+
+## W18 G07 belt runners
+
+G07 adds 7 kinds in `RUNNER_PARTS`, listed in `DEVICE_PARTS` after the
+W03 catapults and chains: `runnerWheel`, `bumpRunner`, `drumTreadmill`,
+`windmill`, `handCrank`, `beltGenerator` and `beltFan`. They sit in the
+rotation families `belt-runner`, `belt-generator` and `wind-rotor`.
+Authored missions −321 to −325 use them as starting or solution parts. Names, library text and lessons ship in 9 languages.
+
+## W18 G08 household electrics
+
+G08 adds 7 kinds in `APPLIANCE_PARTS`, listed in `DEVICE_PARTS` after the
+G07 runners and the G01 fire parts: `wallSocket`, `powerStrip`,
+`deskLamp`, `toaster`, `vacuumCleaner`, `kitchenMixer` and
+`electricMotor`. They sit in the families `mains-power` (electrical),
+`appliance` and `electric-drive` (combined devices). Authored missions
+−341 to −343 use them as starting or solution parts. Names, library text
+and lessons ship in 9 languages. The desk lamp later gained a pull cord, a
+mirror setting and a G10 beam; mission −383 teaches the cord. It stays in
+the `appliance` family, so the family count does not change.
+
+## W18 G04 pipes, containers and props
+
+G04 adds 20 kinds in `PIPE_PARTS` and `PROP_PARTS`, listed in
+`DEVICE_PARTS` after the G08 appliances: 5 pipes, 4 containers, 6 balls,
+`scatterBumper`, 3 fragile targets and `trapdoor`. They sit in the
+families `pipe-guide`, `air-pipe`, `special-ball`, `scatter-rebound`,
+`cargo-container`, `hanging-container`, `pass-ring`, `fragile-target`
+and `release-latch`. Authored missions −344 to −347 use each of them as a
+starting or solution part.
+
+## W18 G05 nails, planks and loose wheels
+
+G05 adds 3 kinds in `NAIL_PARTS`, listed in `DEVICE_PARTS` after the G02
+launchers: `nail`, `plank` and `looseWheel`. They sit in the family
+`nail-pivot`. Authored missions −354 to −356 use each of them as a starting
+or solution part. `seesaw` and `plank` take a rope at their nearer end.
+
+## W18 G10 light
+
+G10 adds 8 kinds in `LIGHT_PARTS`, listed in `DEVICE_PARTS` after the G08
+appliances, the G04 props, the G02 and G03 launchers and the G05 nails: `laser`, `flashlight`, `sunWindow`,
+`mirror`, `prism`, `lightSensor`, `solarPanel` and `magnifier`.
+Authored missions −363 to −366 use them as starting or solution parts.
+Names, library text and lessons ship in 9 languages.
+
+## W18 G11 toys and surprise mechanisms
+
+G11 adds 6 kinds in `SURPRISE_PARTS`, listed in `DEVICE_PARTS` after the G10
+lights: `scissors`, `needle`, `jackBox`, `delayBox`, `windupToy` and `kettle`.
+The category `toys-and-surprises` holds them in 5 families. Authored missions
+−367 to −372 use each of them as a starting or solution part.
+
+## W18 G09 air
+
+G09 adds 2 kinds in `AIR_PARTS`, listed in `DEVICE_PARTS` after the G11
+surprises: `bellows` and `hotAirBalloon`. Each has its own family in the
+category `air-and-heat`. The G11 `kettle` gains a steam jet and stays in its
+G11 family. Authored missions −373 to −375 use them as starting or solution
+parts. Names, library text and lessons ship in 9 languages.
+
+## W18 G06 animals
+
+G06 adds 5 kinds in `ANIMAL_PARTS`, listed in `DEVICE_PARTS` after the G09
+air parts: `mouse`, `cat`, `pedestrian`, `foodCan` and `canOpener`. The
+category `animals` holds 4 families: mouse and cat, walker, cat food and can
+opener. Authored missions −376 to −379 use them as starting or solution parts.
+Names, library text and lessons ship in 9 languages.
+
+G06 later adds `banana`, `monkeyBike`, `curtain` and `lizard` to the same
+category, in 3 more families: monkey bike, curtain and lizard. Authored
+missions −380 to −382 use them.

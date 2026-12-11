@@ -10,9 +10,10 @@ export async function readArchiveIdat(png) {
   const view = new DataView(header.buffer);
   if (view.getUint32(33) !== 1 || view.getUint32(37) !== 0x73524742 || header[41] !== 1) return;
   if (view.getUint32(42) !== 0xd9c92c7f) return;
-  if (view.getUint32(50) !== 0x70774253) return;
+  const type = view.getUint32(50);
+  if (type !== 0x70774253 && type !== 0x49444154) return;
   const blob = typeof png === 'string' ? await (await fetch(png)).blob() : png;
-  const idatStart = 58 + view.getUint32(46);
+  const idatStart = type === 0x70774253 ? 58 + view.getUint32(46) : 46;
   if (idatStart + 24 > blob.size) return;
   const idat = new DataView(await blob.slice(idatStart, idatStart + 8).arrayBuffer());
   const idatBytes = idat.getUint32(0);

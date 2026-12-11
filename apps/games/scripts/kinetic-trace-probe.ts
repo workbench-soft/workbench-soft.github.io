@@ -13,6 +13,7 @@ export const traceProbe = (page: Page) =>
       clockChanges = 0,
       partChanges = 0,
       seeks: number[] = [];
+    let lastFrameAt = performance.now();
     const clock = document.getElementById('replay-clock')!,
       part = document.getElementById('replay-part-state')!;
     let previousClock = clock.textContent,
@@ -37,6 +38,7 @@ export const traceProbe = (page: Page) =>
     window.requestAnimationFrame = (callback) =>
       raf.call(window, (at) => {
         frames++;
+        lastFrameAt = performance.now();
         callback(at);
       });
     const observer = new MutationObserver(() => {
@@ -47,6 +49,7 @@ export const traceProbe = (page: Page) =>
     });
     for (const node of [clock, part]) observer.observe(node, { subtree: true, childList: true, characterData: true });
     return {
+      idleFor: () => performance.now() - lastFrameAt,
       reset() {
         draws = [];
         frames = clockChanges = partChanges = 0;

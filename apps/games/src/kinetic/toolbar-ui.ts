@@ -4,12 +4,11 @@ import { LinkTool } from '../components/kinetic/LinkTool.tsx';
 import { toolbarModel, type ViewAction } from './toolbar-model.ts';
 import type { EditorState } from './state.ts';
 import { el } from './dom.ts';
-import { updateFeedback } from './feedback-ui.ts';
 import { setTool } from './inspector.ts';
-import { enableScene } from './scene-control.ts';
+import { beginViewRotation, setOrbitProjection } from './view-rotation-drag.ts';
 import { setRenderQuality } from './quality-control.ts';
 import type { RenderQuality } from './scene-quality.ts';
-import { fit, resetView, zoom } from './viewport.ts';
+import { resetView, zoom } from './viewport.ts';
 import { cancelPointers } from './pointer-edit.ts';
 import { fitWorkbench } from './fit-workbench.ts';
 import { compassMount } from './orbit-indicator.ts';
@@ -31,18 +30,7 @@ function viewAction(s: EditorState, action: ViewAction) {
   else if (action.startsWith('quality-')) {
     setRenderQuality(s, action.slice(8) as RenderQuality);
     updateToolbar(s);
-  } else {
-    s.orbit = !s.orbit;
-    s.scene?.setVisible(s.orbit);
-    if (s.orbit) void enableScene(s);
-    s.velocity = { x: 0, y: 0 };
-    setTool(s, s.orbit ? 'pan' : 'select');
-    fit(s);
-    updateFeedback(
-      'notice',
-      s.orbit ? 'Drag to orbit. Select tool to edit; right-drag to orbit.' : 'Precision 2D view.',
-    );
-  }
+  } else if (action === 'orbit') setOrbitProjection(s, !s.orbit, true);
 }
 
 export function updateToolbar(s: EditorState) {
@@ -50,7 +38,12 @@ export function updateToolbar(s: EditorState) {
   const key = JSON.stringify(model);
   if (rendered.get(s) === key) return;
   render(
-    h(WorkbenchTools, { model, onAction: (action) => viewAction(s, action), onCompass: compassMount(s) }),
+    h(WorkbenchTools, {
+      model,
+      onAction: (action) => viewAction(s, action),
+      onOrbitPress: (event) => beginViewRotation(s, event, 'control'),
+      onCompass: compassMount(s),
+    }),
     el('view-tools'),
   );
   render(

@@ -3,9 +3,14 @@ import { join } from 'node:path';
 import { AUTHORED } from '../src/shared/machine-authored.ts';
 import { CURATED_SOURCES } from '../src/shared/machine-curated-source.ts';
 
-// Reference IDs occur only in unpublished construction recipes. Check the
-// actual emitted browser assets as well as the source dependency boundary.
-const privateIds = new Set(AUTHORED.flatMap(({ solution }) => solution.map(({ id }) => id)));
+// Reference-only IDs must stay out of browser assets. An adjustable part's
+// identity and initial pose belong to the public board.
+const privateIds = new Set(
+  AUTHORED.flatMap(({ level, solution }) => {
+    const publicIds = new Set(level.parts.map(({ id }) => id));
+    return solution.map(({ id }) => id).filter((id) => !publicIds.has(id));
+  }),
+);
 const privateHints = new Set(
   CURATED_SOURCES.filter(({ metadata }) => metadata.hints[2] !== metadata.hints[0]).map(
     ({ metadata }) => metadata.hints[2],

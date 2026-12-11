@@ -1,0 +1,57 @@
+export default {
+  mouse: 'Mouse',
+  cat: 'Cat',
+  pedestrian: 'Pedestrian',
+  foodCan: 'Food can',
+  canOpener: 'Can opener',
+  banana: 'Banana',
+  monkeyBike: 'Monkey on a bike',
+  curtain: 'Curtain',
+  lizard: 'Lizard',
+  detail: {
+    mouse: 'Runs to the nearest cheese it can see and away from any cat it can see. It fits through gaps a cat cannot.',
+    cat: 'Chases a mouse it can see and pounces on it. A fast object or a blast nearby scares it away for a while. Without a mouse it walks to open food.',
+    pedestrian: 'Walks straight ahead and turns back at a wall. A hard landing leaves it sitting dazed for a while.',
+    foodCan: 'Closed cat food. Once a can opener opens it, a cat walks over to eat.',
+    canOpener: 'While it has power, it opens food cans next to it.',
+    banana: 'A monkey pedals hard while it can see one.',
+    monkeyBike: 'Pedals and turns its belt while it sees a banana. Out of sight, it stops.',
+    curtain: 'Hides what is behind it. A sharp tug on its rope draws it open for good.',
+    lizard: 'Sits still and flicks a loose object in front of it up and forward, then rests a moment.',
+  },
+  bananaBike: {
+    title: 'Banana bike',
+    description: 'Blow the ball into the corner.',
+    hint: 'The monkey pedals only while it can see a banana.',
+  },
+  lizardToss: {
+    title: 'Lizard toss',
+    description: 'Get the ball up onto the high shelf.',
+    hint: 'A lizard flicks whatever rolls up in front of it.',
+  },
+  curtainCall: {
+    title: 'Curtain call',
+    description: 'Blow the ball into the corner.',
+    hint: 'A weight on the curtain rope tugs it open, and the monkey sees the banana.',
+  },
+  cheeseRun: {
+    title: 'Cheese run',
+    description: 'Get the mouse to the far end of the floor.',
+    hint: 'A mouse runs to cheese it can see.',
+  },
+  dinnerTime: {
+    title: 'Dinner time',
+    description: 'Bring the cat over to the food can.',
+    hint: 'Put the can opener next to the can and wire the socket to it.',
+  },
+  wayHome: {
+    title: 'Way home',
+    description: 'Get the pedestrian back to the left side of the floor.',
+    hint: 'A pedestrian turns back at a wall.',
+  },
+  mouseHole: {
+    title: 'Mouse hole',
+    description: 'Keep the mouse ahead of the cat all the way to the far end.',
+    hint: 'A low beam leaves a gap the mouse fits through and the cat does not.',
+  },
+};

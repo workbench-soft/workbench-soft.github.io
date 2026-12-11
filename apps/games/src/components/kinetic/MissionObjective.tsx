@@ -5,6 +5,9 @@ import { MissionSkip } from './MissionSkip.tsx';
 import { curatedMission } from '../../shared/machine-curated-campaign.ts';
 import type { Level } from '../../shared/machine-level-types.ts';
 import { objectiveRows } from '../../kinetic/objective-model.ts';
+import { TerrainSummary } from './TerrainSummary.tsx';
+import { worldConditionsLine } from '../../kinetic/world-conditions-copy.ts';
+import { walledCopy } from '../../kinetic/walled-copy.ts';
 
 type Props = {
   level: number;
@@ -32,11 +35,19 @@ export function MissionObjective({
   if (!mission) return null;
   const rows = objectiveRows(mission, progress, won);
   const done = rows.filter((row) => row.done).length;
+  const world = worldConditionsLine(mission);
+  const own = walledCopy(mission.title);
   return (
     <div class="objective" id="objective">
       <span class="eyebrow">MISSION OBJECTIVE</span>
-      <strong id="objective-title">{mission.title}</strong>
-      <p id="objective-copy">{mission.description}</p>
+      <strong id="objective-title">{own?.title ?? mission.title}</strong>
+      <p id="objective-copy">{own?.description ?? mission.description}</p>
+      <TerrainSummary mission={mission} level={level} />
+      {world && (
+        <p id="objective-world" lang={world.lang}>
+          {world.label}: {world.text}
+        </p>
+      )}
       <output id="goal-progress">
         {done} / {rows.length} objectives complete
       </output>

@@ -8,9 +8,11 @@ import { setTool } from './inspector.ts';
 import { updateFeedback } from './feedback-ui.ts';
 import type { EditorState } from './state.ts';
 import { el } from './dom.ts';
+import { localController } from './local-edit-session.ts';
 
 const rendered = new WeakMap<EditorState, string>();
-const modelFor = (s: EditorState) => historyModel(s, readSaveStatus(s), readHistoryView(s));
+const modelFor = (s: EditorState) =>
+  historyModel(s, readSaveStatus(s), readHistoryView(s), localController(s)?.deletionUndoId);
 
 export function performHistoryAction(s: EditorState, action: HistoryAction, expectedId?: string) {
   const entry = modelFor(s)[action];
@@ -23,6 +25,7 @@ export function performHistoryAction(s: EditorState, action: HistoryAction, expe
     return false;
   }
   setTool(s, 'select');
+  if (s.localSend) return localController(s)?.undoDeletion(entry.id) ?? false;
   return s.send({ t: action === 'undo' ? 'history-undo' : 'history-redo', id: entry.id });
 }
 

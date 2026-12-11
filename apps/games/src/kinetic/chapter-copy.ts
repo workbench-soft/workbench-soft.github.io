@@ -16,7 +16,7 @@ export const chapterCatalogue = defineCopy('campaign-chapters', c(west.en), {
   ko: c(asia.ko),
 });
 
-/** The translated name and description of a campaign chapter (1 to 10). */
+/** The translated name and description of a campaign chapter (1 to 11). */
 export function chapterCopy(id: number, locale?: string) {
   const line = chapterCatalogue(locale).chapters[id - 1];
   return { title: line?.[0] ?? '', description: line?.[1] ?? '' };

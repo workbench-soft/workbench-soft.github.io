@@ -1,6 +1,7 @@
 import { copyPartGroup, groupFields } from './machine-part-groups.ts';
 import type { Blueprint } from './machine.ts';
 import { copyPart } from './machine-part-settings.ts';
+import { spaceFields } from './machine-space.ts';
 import { copyLink } from './machine-wire-roles.ts';
 import { isFragmentBlueprint } from './machine-fragment-canonical.ts';
 
@@ -30,6 +31,7 @@ export function decodeFragment(value: unknown): ClipboardFragment | undefined {
       parts: fragment.design.parts.map(copyPart),
       links: fragment.design.links.map(copyLink),
       ...groupFields(fragment.design.groups?.map(copyPartGroup)),
+      ...spaceFields(fragment.design.space),
     },
   };
 }

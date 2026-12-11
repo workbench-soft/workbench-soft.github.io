@@ -6,7 +6,7 @@ const fr: ViewControlsText = {
   pan: 'Déplacer la vue',
   panTitle: 'Main (H)',
   orbit: 'Basculer la vue 3D',
-  orbitTitle: '3D : fais glisser ou utilise le menu Vue pour pivoter',
+  orbitTitle: '3D : maintenir et faire glisser, ou utiliser le menu Vue',
   orbitDirections: 'Pivoter la vue 3D',
   orbitLeft: 'Pivoter à gauche',
   orbitRight: 'Pivoter à droite',

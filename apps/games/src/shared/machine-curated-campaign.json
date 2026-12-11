@@ -2528,5 +2528,728 @@
     "title": "The fifth-beat engine",
     "fingerprint": "0a2e191c614c07471be379e9b0817fe6f0304437c7fb2c772dda71d3e23763d3",
     "par": 5
+  },
+  {
+    "difficulty": "Foundation",
+    "concepts": ["tunnel exit", "sink"],
+    "estimateMinutes": 3,
+    "perturbation": {
+      "position": 8,
+      "angle": 0.0873
+    },
+    "twist": "The pipe hides the first half of the fall.",
+    "alternatives": ["a longer drop onto a flatter ramp"],
+    "forbidden": ["a part inside the pipe"],
+    "chapter": 11,
+    "hints": [
+      "A falling ball keeps falling until a slope turns it sideways.",
+      "Put a ramp under the shaft, sloping down toward the sink."
+    ],
+    "id": -329,
+    "version": 1,
+    "title": "Bent pipe",
+    "fingerprint": "1f443b57c3d7a4b7057c5834ccdafc61856988c55744159d0a4ceb8cf4e7f826",
+    "par": 1
+  },
+  {
+    "difficulty": "Foundation",
+    "concepts": ["adjust only", "tunnel exit"],
+    "estimateMinutes": 3,
+    "perturbation": {
+      "position": 8,
+      "angle": 0.0873
+    },
+    "twist": "The player adds no parts, only turns one.",
+    "alternatives": ["any angle from about 15 to 25 degrees"],
+    "forbidden": ["turning past the marked range"],
+    "chapter": 11,
+    "hints": [
+      "Select the fixed ramp to see how far it may turn.",
+      "It now slopes away from the sink. Turn it the other way."
+    ],
+    "id": -338,
+    "version": 1,
+    "title": "Tilt only",
+    "fingerprint": "f3e0d7dd1fe9f1cab890ab1f40459c87171d90198598c258e441925255e94f11",
+    "par": 1
+  },
+  {
+    "difficulty": "Foundation",
+    "concepts": ["tunnel exit", "closed area"],
+    "estimateMinutes": 4,
+    "perturbation": {
+      "position": 8,
+      "angle": 0.0873
+    },
+    "twist": "The usual spot under the pipe is hatched.",
+    "alternatives": ["a ramp lower and further left"],
+    "forbidden": ["a part in the hatched strip"],
+    "chapter": 11,
+    "hints": [
+      "Hatched areas refuse parts, but the ball still flies through them.",
+      "Build below the hatched strip with a ramp that sends the ball left."
+    ],
+    "id": -330,
+    "version": 1,
+    "title": "Pipe from the right",
+    "fingerprint": "0b8291978cc4c92b221c817a09219b0a785a28d337eaf423b54742cf325c55e8",
+    "par": 1
+  },
+  {
+    "difficulty": "Apprentice",
+    "concepts": ["slot choice", "shaft"],
+    "estimateMinutes": 4,
+    "perturbation": {
+      "position": 8,
+      "angle": 0.0873
+    },
+    "twist": "One of the two slots leads to a dead end.",
+    "alternatives": ["a ramp dropped near the lower slot at any angle"],
+    "forbidden": ["a ramp outside the slots"],
+    "chapter": 11,
+    "hints": [
+      "A part dropped into a slot takes the slot position and angle.",
+      "The upper slot leads to a dead end. Look lower."
+    ],
+    "id": -332,
+    "version": 1,
+    "title": "Pick the slot",
+    "fingerprint": "fe9362bfb6e07eb47be8e48c7355992c8a7ba53a754f81b4893afb7170e3c88e",
+    "par": 1
+  },
+  {
+    "difficulty": "Apprentice",
+    "concepts": ["closed areas", "long fall"],
+    "estimateMinutes": 4,
+    "perturbation": {
+      "position": 8,
+      "angle": 0.0873
+    },
+    "twist": "Two hatched areas block the obvious spots.",
+    "alternatives": ["a slightly steeper ramp just above the floor"],
+    "forbidden": ["a part in a hatched area"],
+    "chapter": 11,
+    "hints": [
+      "A ramp can catch the ball lower down, after a longer fall.",
+      "Put the ramp below the large hatched area, between it and the floor."
+    ],
+    "id": -335,
+    "version": 1,
+    "title": "Hatched yard",
+    "fingerprint": "d3273fc883cf2cda6de1d9f9304bf78ed80e1c89eb87800c2a56c7d2bbe3e7f8",
+    "par": 1
+  },
+  {
+    "difficulty": "Apprentice",
+    "concepts": ["locked chain", "gap"],
+    "estimateMinutes": 4,
+    "perturbation": {
+      "position": 8,
+      "angle": 0.0873
+    },
+    "twist": "The fixed ramp starts the route but stops short.",
+    "alternatives": ["a slightly steeper ramp a little further right"],
+    "forbidden": ["moving the fixed ramp"],
+    "chapter": 11,
+    "hints": [
+      "Follow the ball from the fixed ramp and look where it falls.",
+      "Catch the ball under the end of the fixed ramp and pass it on toward the floor."
+    ],
+    "id": -337,
+    "version": 1,
+    "title": "Missing link",
+    "fingerprint": "0183a2f12780cafe039a778a83f262e2d22f64eaeb3f74cf53a0e42ac990a464",
+    "par": 1
+  },
+  {
+    "difficulty": "Apprentice",
+    "concepts": ["tunnel exit", "whole tray"],
+    "estimateMinutes": 5,
+    "perturbation": {
+      "position": 8,
+      "angle": 0.0873
+    },
+    "twist": "Both ramps must be on the board.",
+    "alternatives": ["two ramps in a zigzag"],
+    "forbidden": ["leaving a ramp in the tray"],
+    "chapter": 11,
+    "hints": [
+      "Every part in the tray must be on the board before Run.",
+      "Chain the ramps: the first catches the drop, the second carries the ball on toward the sink."
+    ],
+    "id": -331,
+    "version": 1,
+    "title": "Two-ramp descent",
+    "fingerprint": "4333cac12c769c0df66a7e8ceca1a0d79a61d4766e4b1332bf0ffbed894421e0",
+    "par": 2
+  },
+  {
+    "difficulty": "Engineer",
+    "concepts": ["tunnel niche", "jump"],
+    "estimateMinutes": 5,
+    "perturbation": {
+      "position": 8,
+      "angle": 0.0873
+    },
+    "twist": "The only build spot is inside the pipe floor.",
+    "alternatives": ["a ramp dropped anywhere near the niche, which seats it"],
+    "forbidden": ["a part outside the niche"],
+    "chapter": 11,
+    "hints": [
+      "A ramp tilted upward turns rolling speed into a jump.",
+      "Fill the floor niche near the pipe exit with the ramp."
+    ],
+    "id": -333,
+    "version": 1,
+    "title": "Kicker niche",
+    "fingerprint": "ff92eb6ce56d83ee8e30c40767a8cc0194086d38528b066aa36dd59c099284c7",
+    "par": 1
+  },
+  {
+    "difficulty": "Engineer",
+    "concepts": ["hazard", "tunnel exit"],
+    "estimateMinutes": 5,
+    "perturbation": {
+      "position": 8,
+      "angle": 0.0873
+    },
+    "twist": "A short landing touches the spikes and ends the run.",
+    "alternatives": ["a steeper ramp set a little higher"],
+    "forbidden": ["touching the spike strip"],
+    "chapter": 11,
+    "hints": [
+      "Striped zones end the attempt on touch, so the ball must pass over them.",
+      "A slightly lower and flatter ramp throws the ball past the spikes."
+    ],
+    "id": -339,
+    "version": 1,
+    "title": "Spike strip",
+    "fingerprint": "6aea011ae65ca8788225e2e2c5f609db6f204d9b976f25326bb11f35d4809d56",
+    "par": 1
+  },
+  {
+    "difficulty": "Engineer",
+    "concepts": ["ordered gates", "tunnel exit"],
+    "estimateMinutes": 5,
+    "perturbation": {
+      "position": 8,
+      "angle": 0.0873
+    },
+    "twist": "A low roll reaches the sink but misses gate 1.",
+    "alternatives": ["a steeper ramp a little higher"],
+    "forbidden": ["passing gate 2 first"],
+    "chapter": 11,
+    "hints": [
+      "A gate counts only when the ball centre passes through it.",
+      "Launch the ball off the ramp high enough to cross gate 1 before it lands."
+    ],
+    "id": -340,
+    "version": 1,
+    "title": "Gates in order",
+    "fingerprint": "b3926dd9156b48aa44ee50620943fb0471b6b55eb4c442ee93c72c6bc5599a12",
+    "par": 1
+  },
+  {
+    "difficulty": "Engineer",
+    "concepts": ["matched slots", "whole tray"],
+    "estimateMinutes": 6,
+    "perturbation": {
+      "position": 8,
+      "angle": 0.0873
+    },
+    "twist": "Each slot takes only one kind of part.",
+    "alternatives": ["the platform placed before the ramp"],
+    "forbidden": ["a part outside the slots"],
+    "chapter": 11,
+    "hints": [
+      "The label above each slot names the part it takes.",
+      "The ramp turns the ball out of the shaft. The platform bridges the pit."
+    ],
+    "id": -334,
+    "version": 1,
+    "title": "Matched slots",
+    "fingerprint": "889aff48d86100e244f62409ef5f5842675990d367895138cac76b0688a2bd35",
+    "par": 2
+  },
+  {
+    "difficulty": "Engineer",
+    "concepts": ["backstop", "whole tray"],
+    "estimateMinutes": 6,
+    "perturbation": {
+      "position": 8,
+      "angle": 0.0873
+    },
+    "twist": "The sink has no wall, so the player builds one.",
+    "alternatives": ["a platform leaning a little more toward the sink"],
+    "forbidden": ["leaving the platform in the tray"],
+    "chapter": 11,
+    "hints": ["A part standing on end makes a wall.", "Stand the platform almost upright just right of the sink."],
+    "id": -336,
+    "version": 1,
+    "title": "Bring a backstop",
+    "fingerprint": "e881689f694917e1df219a3cd62b93183e594d4fee56c065a25596a8746f6f81",
+    "par": 2
+  },
+  {
+    "difficulty": "Foundation",
+    "concepts": ["yaw", "depth"],
+    "estimateMinutes": 3,
+    "twist": "The cup is in line with the drop only when the ramp turns in depth.",
+    "alternatives": ["a ramp turned 45° with a flatter roll"],
+    "forbidden": ["a part inside the cup"],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "chapter": 12,
+    "hints": [
+      "A ramp rolls the ball along its own length, so turning it aims the ball in depth too.",
+      "Turn one ramp so its low end points right and toward you."
+    ],
+    "id": -357,
+    "version": 1,
+    "title": "Diagonal ramp",
+    "fingerprint": "0a32e13cf1c7668d793da6418361ed3dd34197a10fefd679ebbff976188dc588",
+    "par": 1
+  },
+  {
+    "difficulty": "Apprentice",
+    "concepts": ["yaw", "top view"],
+    "estimateMinutes": 4,
+    "twist": "Both lanes look the same from the front; only the top view shows the cup.",
+    "alternatives": ["a ramp turned 45° caught a little lower"],
+    "forbidden": ["a ramp turned toward the near lane"],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "chapter": 12,
+    "hints": [
+      "From the front both lanes look the same. The top view shows which side holds the cup.",
+      "Catch the ball after the fixed ramp and turn it away from you, past the end of the wall."
+    ],
+    "id": -359,
+    "version": 1,
+    "title": "Fork in the depth",
+    "fingerprint": "b2b0070d29bb8907e8702a50d90bd837f68395d2f94f2431e0deccbefbef9d49",
+    "par": 1
+  },
+  {
+    "difficulty": "Apprentice",
+    "concepts": ["depth", "top view"],
+    "estimateMinutes": 4,
+    "twist": "From the front the cup seems right under the drop; it is far behind it.",
+    "alternatives": ["one ramp and a longer roll on the floor"],
+    "forbidden": ["a part inside the cup"],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "chapter": 12,
+    "hints": [
+      "Depth is hard to judge from the front. The top view shows the whole way back.",
+      "Chain two ramps that both run away from you."
+    ],
+    "id": -362,
+    "version": 1,
+    "title": "Deep cup",
+    "fingerprint": "edb552639c946f5abb420cd452e72a4331ab5e14353fb7f686ae30c9dd213f0f",
+    "par": 2
+  },
+  {
+    "difficulty": "Apprentice",
+    "concepts": ["yaw", "stacked ramps"],
+    "estimateMinutes": 5,
+    "twist": "The ball changes heading twice on the way down, like a spiral stair.",
+    "alternatives": ["a steeper second ramp placed lower"],
+    "forbidden": ["moving the fixed ramp"],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "chapter": 12,
+    "hints": [
+      "Each ramp sends the ball where its low end points. Stack them so each one catches the last.",
+      "Under the fixed ramp, turn the next ramp toward you, then send a third one back to the left."
+    ],
+    "id": -358,
+    "version": 1,
+    "title": "Spiral descent",
+    "fingerprint": "3bd7e32df4962090bfcfd8258207c70573611b8f142d56ecd8fc15c15ad2b69f",
+    "par": 2
+  },
+  {
+    "difficulty": "Apprentice",
+    "concepts": ["depth", "side view"],
+    "estimateMinutes": 5,
+    "twist": "The first ramp points into the screen and looks short from the front.",
+    "alternatives": ["a longer drop onto a steeper second ramp"],
+    "forbidden": ["a part inside the cup"],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "chapter": 12,
+    "hints": [
+      "A ramp that runs into the depth looks short from the front. Check it from above or from the side.",
+      "Turn the first ramp to run away from you, then catch the ball with a second ramp that runs right."
+    ],
+    "id": -360,
+    "version": 1,
+    "title": "L-shaped turn",
+    "fingerprint": "03a32fa16f17d963c61a3811364980e25d9fc9829c2a02cb8670c757924365fe",
+    "par": 2
+  },
+  {
+    "difficulty": "Engineer",
+    "concepts": ["launch", "depth gap"],
+    "estimateMinutes": 6,
+    "twist": "A shallow ramp drops the ball into the gap; only a steep one clears it.",
+    "alternatives": ["a steeper ramp placed higher"],
+    "forbidden": ["a part bridging the gap"],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "chapter": 12,
+    "hints": [
+      "A steeper ramp throws the ball further. It has to clear the gap before it lands.",
+      "Turn a steep ramp toward you so the ball leaves it above the gap."
+    ],
+    "id": -361,
+    "version": 1,
+    "title": "Jump across the depth",
+    "fingerprint": "81a17c714362df222ff2cc91f02249e99c284246aa72d6b4e7c25a4452c513e9",
+    "par": 1
+  },
+  {
+    "difficulty": "Foundation",
+    "concepts": ["heat", "remote signal", "cannon"],
+    "estimateMinutes": 4,
+    "twist": "The flame stays far from the cannon: the kettle whistle fires it by wire.",
+    "alternatives": ["a kettle a little to the side of the flame"],
+    "forbidden": ["a cannon touching the candle"],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "chapter": 13,
+    "hints": [
+      "A kettle over a flame starts to whistle, and its whistle is a signal you can wire to a device.",
+      "Hang a kettle over the candle and wire it to a cannon aimed at the domino."
+    ],
+    "id": -384,
+    "version": 1,
+    "title": "Kettle salute",
+    "fingerprint": "52f09e19d73e3a44955fbf1998a0d6551eff63d32aaf5ad5e6ce7fdfabe8a5e4",
+    "par": 2
+  },
+  {
+    "difficulty": "Foundation",
+    "concepts": ["pressure plate", "spring glove"],
+    "estimateMinutes": 4,
+    "twist": "A falling weight closes the plate, and the plate throws the punch.",
+    "alternatives": ["a glove a little closer to the domino"],
+    "forbidden": ["a glove under the falling weight"],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "chapter": 13,
+    "hints": [
+      "A pressure plate sends a signal while something heavy rests on it.",
+      "Put a plate under the weight and wire it to a spring glove facing the domino."
+    ],
+    "id": -385,
+    "version": 1,
+    "title": "Weight and punch",
+    "fingerprint": "ac1da12a1c359deb552a4854559c3a72ca6504e5c8cfa7ebcecfd50d33aa7e55",
+    "par": 2
+  },
+  {
+    "difficulty": "Apprentice",
+    "concepts": ["runner wheel", "belt", "fan", "balloon"],
+    "estimateMinutes": 5,
+    "twist": "The balloon hugs the ceiling until a belt-driven fan pushes it onto the pin.",
+    "alternatives": ["a pin a little lower on the stop wall"],
+    "forbidden": ["a pin under the balloon"],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "chapter": 13,
+    "hints": [
+      "A belt carries the wheel’s turning to a fan, and moving air pushes a balloon along.",
+      "Belt the wheel to a fan that blows along the ceiling, and set a pin where the balloon stops."
+    ],
+    "id": -386,
+    "version": 1,
+    "title": "Wheel and the balloon",
+    "fingerprint": "7d4e0f3422fd612830f71d3c2ce370c6e9124c8b2d5b70c9b81b9873efb859f6",
+    "par": 2
+  },
+  {
+    "difficulty": "Apprentice",
+    "concepts": ["pressure plate", "can opener", "cat"],
+    "estimateMinutes": 5,
+    "twist": "The cat only walks once the can is open, and the can only opens on the plate signal.",
+    "alternatives": ["a plate a little higher under the weight"],
+    "forbidden": ["moving the cat"],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "chapter": 13,
+    "hints": [
+      "A can opener works only while it gets a signal, and the cat walks only to an open can.",
+      "Catch the weight on a plate and wire the plate to a can opener on the can."
+    ],
+    "id": -387,
+    "version": 1,
+    "title": "Supper by wire",
+    "fingerprint": "53faa266c610e6512f7a477e80d6b65934286701fb2b0b3e213738a1d2733872",
+    "par": 2
+  },
+  {
+    "difficulty": "Apprentice",
+    "concepts": ["flashlight", "light sensor", "dynamite"],
+    "estimateMinutes": 6,
+    "twist": "Light carries the signal: the weight presses the torch, the eye sees it and fires the charge.",
+    "alternatives": ["a charge a little lower against the brick panel"],
+    "forbidden": ["a torch pointing away from the eye"],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "chapter": 13,
+    "hints": [
+      "A light sensor sends a signal while light reaches it, and a flashlight switches on when pressed.",
+      "Put a flashlight under the weight facing the eye, and wire the eye to dynamite at the brick panel."
+    ],
+    "id": -388,
+    "version": 1,
+    "title": "Torch and blast",
+    "fingerprint": "42c000faad69e3a8086b325c761b9bc595b41eb4051735db3e0addd03ab928f5",
+    "par": 2
+  },
+  {
+    "difficulty": "Engineer",
+    "concepts": ["heat", "remote signal", "motor", "belt", "fan"],
+    "estimateMinutes": 6,
+    "twist": "Steam powers the whole line: kettle, wire, motor, belt, fan and a cork in the corner.",
+    "alternatives": ["a fan a little lower under the motor"],
+    "forbidden": ["a fan facing away from the cork"],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "chapter": 13,
+    "hints": [
+      "The kettle signal can start a motor, and a belt brings the motor’s turning to a fan.",
+      "Hang a kettle over the candle and wire it to the motor. Belt the motor to a fan aimed at the cork."
+    ],
+    "id": -390,
+    "version": 1,
+    "title": "Steam express",
+    "fingerprint": "dbd1b076de14c2d3818ea3c525b2924d3c1554cf9507bc12ec43f7091afb41c9",
+    "par": 2
+  },
+  {
+    "difficulty": "Engineer",
+    "concepts": ["fuse", "dynamite", "pressure plate", "spring glove"],
+    "estimateMinutes": 7,
+    "twist": "The blast frees the ball, but only a wall stops it on the plate long enough to fire the glove.",
+    "alternatives": ["a stop wall a little further right"],
+    "forbidden": ["a glove in the path of the rolling ball"],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "chapter": 13,
+    "hints": [
+      "A rolling ball fires a plate only if it stays on it.",
+      "Stand a wall just past the plate, and wire the plate to a spring glove beyond the wall."
+    ],
+    "id": -389,
+    "version": 1,
+    "title": "Fuse to the plate",
+    "fingerprint": "f51194a4d29e559373edaaa6a5fadadf84fe9cdbabaefb978f7d963ce5ec63d9",
+    "par": 2
+  },
+  {
+    "difficulty": "Engineer",
+    "concepts": ["laser", "mirror", "light sensor", "cannon"],
+    "estimateMinutes": 7,
+    "twist": "The eye sits above the laser, so a mirror has to fold the beam up before the cannon fires.",
+    "alternatives": ["a laser a little closer to the mirror"],
+    "forbidden": ["a cannon in the laser beam"],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "chapter": 13,
+    "hints": [
+      "A laser beam runs straight, and a mirror at 45 degrees turns it a quarter turn.",
+      "Power a laser from the socket, fold its beam up to the sensor with a mirror, and wire the sensor to a cannon."
+    ],
+    "id": -391,
+    "version": 1,
+    "title": "Laser tripwire",
+    "fingerprint": "9638b45e4ce694d9bfc92a50f5991b77e0e5b3d28bf1fe8c7e7acaa7142a0c65",
+    "par": 3
+  },
+  {
+    "difficulty": "Engineer",
+    "concepts": ["monkey", "belt", "generator", "cannon"],
+    "estimateMinutes": 7,
+    "twist": "The monkey pedals for the banana, and its pedalling becomes the power that fires the cannon.",
+    "alternatives": ["a generator a little higher on the belt line"],
+    "forbidden": ["a banana out of the monkey sight"],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "chapter": 13,
+    "hints": [
+      "The monkey pedals while it sees a banana, and a generator on the belt turns that work into power.",
+      "Put a banana on the shelf, belt the bike to a generator and wire the generator to a cannon."
+    ],
+    "id": -392,
+    "version": 1,
+    "title": "Pedal power",
+    "fingerprint": "9126c7300fd4f4ad3026059016ca8e68d163aeafa5c55700eb2f3a4edc2307ff",
+    "par": 3
+  },
+  {
+    "difficulty": "Inventor",
+    "concepts": ["wind-up toy", "pressure plate", "spring glove"],
+    "estimateMinutes": 6,
+    "twist": "The toy pushes the steel ball off the shelf; its landing on the plate fires the glove.",
+    "alternatives": ["a toy started a little further from the ball"],
+    "forbidden": ["a glove on the shelf"],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "chapter": 13,
+    "hints": [
+      "A wind-up toy drives forward by itself and pushes whatever is in front of it.",
+      "Start a wind-up toy behind the ball, and wire the plate to a spring glove by the domino."
+    ],
+    "id": -395,
+    "version": 1,
+    "title": "Clockwork plate",
+    "fingerprint": "ed80e99440d6eb1907eb0d6a4289f5bbf88305863bb1a61d3c6db2344fba34a8",
+    "par": 2
+  },
+  {
+    "difficulty": "Inventor",
+    "concepts": ["sunlight", "magnifier", "fuse", "dynamite"],
+    "estimateMinutes": 7,
+    "twist": "The sun is the only flame: the lens lights the fuse that sets off the charge.",
+    "alternatives": ["a lens a little higher with the same focus"],
+    "forbidden": ["a charge in the light path"],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "chapter": 13,
+    "hints": [
+      "A magnifier gathers sunlight into one hot spot that can light a fuse.",
+      "Focus the sun on the fuse with a magnifier, and put dynamite at the far end of the fuse."
+    ],
+    "id": -393,
+    "version": 1,
+    "title": "Sunlit fuse",
+    "fingerprint": "6d0a8138413552870cc83fcc7d2c3bd8308f910fe41cb9e05ecb50c4c5a62bec",
+    "par": 2
+  },
+  {
+    "difficulty": "Inventor",
+    "concepts": ["flint", "powder keg", "rocket", "balloon"],
+    "estimateMinutes": 8,
+    "twist": "The fire chain already works; the puzzle is keeping the balloon in the rocket path.",
+    "alternatives": ["a ceiling beam a little lower over the rocket path"],
+    "forbidden": ["moving the powder keg"],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "chapter": 13,
+    "hints": [
+      "A balloon rises until something stops it, and a burning rocket pops what it touches.",
+      "Lay a long beam above the rocket’s flight, so the balloon waits under it."
+    ],
+    "id": -394,
+    "version": 1,
+    "title": "Rocket mail",
+    "fingerprint": "d4cfe0124a6ad6096025d808119777cfd79682324e6845c3def46a48b5f910a0",
+    "par": 1
+  },
+  {
+    "difficulty": "Master",
+    "concepts": ["heat", "remote signal", "pulley", "belt", "jack-in-the-box"],
+    "estimateMinutes": 8,
+    "twist": "The jack only touches the ball; the thrown ball breaks the vase.",
+    "alternatives": ["a kettle a little higher over the flame"],
+    "forbidden": ["a jack facing away from the ball"],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "chapter": 13,
+    "hints": [
+      "A jack-in-the-box opens after enough belt turns and throws whatever stands in front of it.",
+      "Hang a kettle over the candle wired to the pulley, and belt the pulley to a jack facing the ball."
+    ],
+    "id": -396,
+    "version": 1,
+    "title": "Steam and the vase",
+    "fingerprint": "64fb78a609eb6de90f382bfc4e47360e615dd8673649d2ccf37f6a01c43688bf",
+    "par": 2
+  },
+  {
+    "difficulty": "Master",
+    "concepts": ["heat", "cannon", "domino", "optical sensor", "spring glove"],
+    "estimateMinutes": 9,
+    "twist": "Two wires and two shots: the cannon fells one domino, the glove the other.",
+    "alternatives": ["a cannon a little closer to the first domino"],
+    "forbidden": ["a glove beside the first domino"],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "chapter": 13,
+    "hints": [
+      "A falling domino can press a sensor, and one signal starts the next machine.",
+      "Fire a cannon from a kettle signal at the first domino, and wire the sensor behind it to a glove by the far one."
+    ],
+    "id": -397,
+    "version": 1,
+    "title": "Grand workshop",
+    "fingerprint": "d9d655992f510a18087ac8a5217e9e045090cd33a389357415f66effc5f37a23",
+    "par": 3
+  },
+  {
+    "difficulty": "Master",
+    "concepts": ["heat", "remote signal", "motor", "fan", "balloon"],
+    "estimateMinutes": 9,
+    "twist": "Every part from the flame to the pin is yours to place, and each one carries the push on.",
+    "alternatives": ["a pin a little lower on the stop wall"],
+    "forbidden": ["a pin under the balloon"],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "chapter": 13,
+    "hints": [
+      "Heat becomes a signal, the signal turns a motor, the motor makes wind, and the wind moves the balloon.",
+      "Wire a kettle over the candle to the motor, belt the motor to a fan and set a pin at the stop wall."
+    ],
+    "id": -398,
+    "version": 1,
+    "title": "Whistle and pop",
+    "fingerprint": "72bcc50079f73325f643f3d8d5fab3fa24d63f027cfa7b24055f541d2123ca7b",
+    "par": 3
   }
 ]

@@ -1,3 +1,4 @@
+import { isToggleSwitch } from '../shared/machine-run-switch-events.ts';
 import { PARTS, type Link, type Part } from '../shared/machine.ts';
 import { partSettingParameters } from './part-setting-parameters.ts';
 
@@ -20,7 +21,7 @@ export function selectionContextModel(part: Part | undefined, links: readonly Li
   const button = part.kind === 'manualButton';
   const settingsLabel = button
     ? 'Pulse button controls'
-    : part.kind === 'manualSwitch'
+    : isToggleSwitch(part.kind)
       ? 'Switch controls'
       : parameters.length
         ? 'Part settings'

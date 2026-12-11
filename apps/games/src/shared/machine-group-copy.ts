@@ -8,6 +8,7 @@ import { isBlueprint } from './machine-blueprint-schema.ts';
 import { physicsBudgetIssue } from './machine-resource-budget.ts';
 import { groupLinkIssue } from './machine-group-links.ts';
 import { validGroupId, type DuplicateParts } from './machine-group-command.ts';
+import { spaceFields } from './machine-space.ts';
 
 export type GroupActionPlan = { design: Blueprint; reason?: never } | { design?: never; reason: string };
 
@@ -46,7 +47,12 @@ export function copyGroup(
     copied.links.push(copyLink({ ...link, id, from: mapping.get(link.from)!, to: mapping.get(link.to)! }));
   }
   const groups = [...(design.groups ?? []), ...remapWholeGroups(design.groups, mapping)];
-  const next = { parts, links: [...design.links, ...copied.links], ...groupFields(groups) };
+  const next = {
+    parts,
+    links: [...design.links, ...copied.links],
+    ...groupFields(groups),
+    ...spaceFields(design.space),
+  };
   if (!isBlueprint(next)) return { reason: 'The copied construction contains invalid parts or connections.' };
   const reason = physicsBudgetIssue(next) ?? groupLinkIssue(next, copied, level);
   return reason ? { reason } : { design: next };

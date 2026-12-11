@@ -1,11 +1,12 @@
 import { LIMIT, PARTS, WORLD, type Part } from '../shared/machine.ts';
+import { shapedSpec } from '../shared/machine-part-shape.ts';
 
 type Point = { x: number; y: number };
 export type EndpointSnap = { x: number; y: number; target: string; point: Point; distance: number };
 
 // Long parts (beams, ramps, rods, tracks) expose their two ends along the long axis.
-export function partEndpoints(part: Pick<Part, 'kind' | 'x' | 'y' | 'a'>): Point[] {
-  const spec = PARTS[part.kind];
+export function partEndpoints(part: Pick<Part, 'kind' | 'x' | 'y' | 'a' | 'size'>): Point[] {
+  const spec = PARTS[part.kind] && shapedSpec(part);
   if (!spec || spec.w < 2 * spec.h || !Number.isFinite(part.a)) return [];
   const dx = (Math.cos(part.a) * spec.w) / 2;
   const dy = (Math.sin(part.a) * spec.w) / 2;
