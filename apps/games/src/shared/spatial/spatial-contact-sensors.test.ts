@@ -5,6 +5,7 @@ import { chooseCompatRapier } from './rapier-compat.ts';
 import { loadRapier } from './rapier-load.ts';
 import { spatialDesignIssue } from './spatial-catalog.ts';
 import { stepSpatial } from './spatial-world.ts';
+import { positionHash, restoreSpatialSnapshot, takeSpatialSnapshot } from './spatial-snapshot.ts';
 
 beforeAll(() => {
   chooseCompatRapier();
@@ -41,6 +42,19 @@ describe('Spatial contact sensors (S3D03)', () => {
     expect(states.at(-1)).toBe(false);
     expect(wasSignalActive(live, 'sensor')).toBe(true);
     expect(live[1].y).toBeGreaterThan(300);
+  });
+
+  it('reproduces subsequent sensor states and poses after a solver snapshot restore', () => {
+    const payload = at('ball', 'ball', 250, 140, 100);
+    const straight = fixture('contactSensor', [payload]);
+    const restored = fixture('contactSensor', [payload]);
+    expect(run(restored, 30)).toEqual(run(straight, 30));
+    const snapshot = takeSpatialSnapshot(restored);
+    const expected = run(straight, 90);
+    run(restored, 45);
+    restoreSpatialSnapshot(restored, snapshot);
+    expect(run(restored, 90)).toEqual(expected);
+    expect(positionHash(restored)).toBe(positionHash(straight));
   });
 
   it('does not detect the same projected pose at another depth', () => {
