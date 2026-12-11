@@ -1,10 +1,18 @@
 import { ROUTES } from '../../site/routes.ts';
+import { siteLang } from '../../shared/langs.ts';
+import { privacyLinkCopy } from '../../kinetic/privacy-link-copy.ts';
 
-export function KineticPrivacyLink({ locale = 'en' }: { locale?: string }) {
-  const lang = locale.toLowerCase().split('-')[0] === 'ru' ? 'ru' : 'en';
+export function KineticPrivacyLink({ locale }: { locale?: string }) {
+  const copy = privacyLinkCopy(locale);
   return (
-    <a class="kinetic-privacy-link" href={ROUTES.privacy[lang]} target="_blank" rel="noopener noreferrer" lang={lang}>
-      {lang === 'ru' ? 'Конфиденциальность (в новой вкладке)' : 'Privacy policy (opens in a new tab)'}
+    <a
+      class="kinetic-privacy-link"
+      href={ROUTES.privacy[siteLang(copy.lang)]}
+      target="_blank"
+      rel="noopener noreferrer"
+      lang={copy.lang}
+    >
+      {copy.label}
     </a>
   );
 }

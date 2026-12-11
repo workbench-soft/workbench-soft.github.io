@@ -35,7 +35,8 @@ export const guidanceEurope: Record<'ru' | 'de' | 'fr' | 'es' | 'nb', GuidanceTe
     pauseBeforeLeaving: 'Choisis « Mettre en pause » avant de revenir ou de recommencer.',
     runFirst: 'Choisis d’abord « Lancer la machine », puis continue cette tâche.',
     resetFirst: 'Choisis « Réinitialiser la simulation » pour revenir à l’édition, puis continue cette tâche.',
-    missingStarter: 'L’interrupteur ou le moteur de départ manque. Recommence pour ouvrir un nouvel atelier d’entraînement.',
+    missingStarter:
+      'L’interrupteur ou le moteur de départ manque. Recommence pour ouvrir un nouvel atelier d’entraînement.',
     missingPlatform: 'Place d’abord une plateforme, puis sélectionne-la dans « Choisir une pièce placée ».',
     choosePlatform: 'Choisis « Plateforme » dans la bibliothèque Parts avant de la placer.',
     wireFirst:

@@ -38,8 +38,6 @@
   "src/components/kinetic/SimulationTransport.tsx": 6,
   "src/components/kinetic/SoundFeedback.tsx": 11,
   "src/components/kinetic/SoundSettings.tsx": 4,
-  "src/components/kinetic/TutorialGuide.tsx": 1,
-  "src/components/kinetic/TutorialReset.tsx": 4,
   "src/components/kinetic/Workbench.tsx": 4,
   "src/kinetic/canvas-connection-model.ts": 2,
   "src/kinetic/canvas-connection-ui.ts": 1,

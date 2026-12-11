@@ -42,7 +42,7 @@ export function TutorialGuide({ record, copy, saved, status, canLeave, ...action
         <p>{step ? copy.steps[step].body : `${done} ${copy.completed} · ${skipped} ${copy.skipped}`}</p>
         {step && (
           <details class="tutorial-tip">
-            <summary>{record.language === 'ru' ? 'Подсказка для клавиатуры' : 'Keyboard tip'}</summary>
+            <summary>{copy.keyboardTip}</summary>
             <p>{copy.steps[step].tip}</p>
           </details>
         )}

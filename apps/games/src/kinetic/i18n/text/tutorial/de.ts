@@ -36,7 +36,8 @@ const de: TutorialCopy = {
   together: 'Gemeinsam spielen',
   preview: 'Mechanismus ausprobieren',
   previewStop: 'Vorschau beenden',
-  allDone: 'Übung abgeschlossen. Starte neu, um übersprungene Aufgaben nachzuholen, oder kehre zu deiner Werkstatt zurück.',
+  allDone:
+    'Übung abgeschlossen. Starte neu, um übersprungene Aufgaben nachzuholen, oder kehre zu deiner Werkstatt zurück.',
   eyebrow: 'KINETIC / HIER STARTEN',
   keyboardTip: 'Tipp für die Tastatur',
   steps,
