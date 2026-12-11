@@ -26,8 +26,9 @@
 #quick-placement:empty {
   display: none;
 }
+/* Keep its word whole; the wider Parts and Inspector buttons give up the space instead. */
 #quick-placement {
-  flex: 0 1 auto;
+  flex: 0 0 auto;
   min-width: 44px;
 }
 .panel-controls :is(#quick-place, #quick-starter-part) {
