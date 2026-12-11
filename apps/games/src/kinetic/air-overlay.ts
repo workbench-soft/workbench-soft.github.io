@@ -1,7 +1,8 @@
 import { PARTS } from '../shared/machine.ts';
 import { heatsFrom } from '../shared/machine-air-profile.ts';
 import type { EditorState } from './state.ts';
-import { burningFor, runMark } from './run-marks.ts';
+import { burningFor, runBlowing, runMark } from './run-marks.ts';
+import { PPM } from '../shared/machine-physics-bodies.ts';
 
 const TICK_MS = 1000 / 60;
 
@@ -18,8 +19,9 @@ function heatedFor(s: EditorState, id: string, reach: number, now: number): numb
 }
 
 /**
- * G09 steam from a whistling kettle and a glow in a warm balloon, from the
- * same signal and flame rule the physics uses. Reduced motion keeps the wisps still.
+ * G09 steam from a whistling kettle, the puff of a pressed bellows and a glow
+ * in a warm balloon, from the same signal, frame and flame rule the physics
+ * uses. Reduced motion keeps the wisps still.
  */
 export function paintAirOverlay(s: EditorState, now = performance.now()) {
   if (s.phase === 'edit') return;
@@ -27,9 +29,10 @@ export function paintAirOverlay(s: EditorState, now = performance.now()) {
   const g = s.g;
   for (const part of s.current.values()) {
     const air = PARTS[part.kind].air;
-    if (!air || air.mode === 'bellows') continue;
+    if (!air) continue;
     const heated = air.mode === 'hot' ? heatedFor(s, part.id, air.reach, now) : 0;
     if (heated < 0 || (air.mode === 'steam' && !s.signals.has(part.id))) continue;
+    if (air.mode === 'bellows' && !runBlowing(s, part.id)) continue;
     const spec = PARTS[part.kind];
     g.save();
     g.translate(part.x, part.y);
@@ -42,11 +45,15 @@ export function paintAirOverlay(s: EditorState, now = performance.now()) {
       g.fill();
     } else {
       const drift = still ? 0 : (now / 400) % 1;
-      g.fillStyle = 'rgba(236, 242, 248, 0.7)';
+      // Steam rises as it goes; a bellows puff fans out straight along its cone.
+      const rise = air.mode === 'steam' ? 6 : 0;
+      const spread = air.mode === 'steam' ? 10 : Math.sqrt(1 - air.cone ** 2) * air.range * PPM * 0.25;
+      const reach = air.range * (air.mode === 'steam' ? 30 : PPM);
+      g.fillStyle = air.mode === 'steam' ? 'rgba(236, 242, 248, 0.7)' : 'rgba(214, 232, 246, 0.55)';
       for (let i = 0; i < 4; i++) {
         const t = (i + drift) / 4;
         g.beginPath();
-        g.arc(spec.w / 2 + t * air.range * 30, -t * 6, 4 + t * 10, 0, Math.PI * 2);
+        g.arc(spec.w / 2 + t * reach, -t * rise, 4 + t * spread, 0, Math.PI * 2);
         g.fill();
       }
     }
