@@ -2,7 +2,7 @@ import { forms } from '../../count-text.ts';
 import type en from './en.ts';
 
 export default {
-  needWorkshop: '먼저 연결이 없는 편집 가능한 자유 작업실을 열고 시뮬레이션을 멈추세요.',
+  needWorkshop: '먼저 편집 가능한 자유 작업실을 열고 시뮬레이션을 멈추세요.',
   reading: '비공개 미션 초안을 읽는 중…',
   create: '비공개 배달 미션 만들기',
   reopen: '비공개 미션 초안 다시 열기',

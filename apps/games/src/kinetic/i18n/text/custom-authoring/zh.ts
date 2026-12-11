@@ -2,7 +2,7 @@ import { forms } from '../../count-text.ts';
 import type en from './en.ts';
 
 export default {
-  needWorkshop: '请先打开一个可编辑、没有连接的自由工坊，并停止模拟。',
+  needWorkshop: '请先打开一个可编辑的自由工坊，并停止模拟。',
   reading: '正在读取私密任务草稿…',
   create: '创建私密运送任务',
   reopen: '重新打开私密任务草稿',

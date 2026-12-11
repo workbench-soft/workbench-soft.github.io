@@ -2,7 +2,7 @@ import { forms } from '../../count-text.ts';
 import type en from './en.ts';
 
 export default {
-  needWorkshop: 'Ouvre d’abord un atelier libre modifiable sans liaisons et arrête la simulation.',
+  needWorkshop: 'Ouvre d’abord un atelier libre modifiable et arrête la simulation.',
   reading: 'Lecture du brouillon privé de mission…',
   create: 'Créer une mission de livraison privée',
   reopen: 'Rouvrir un brouillon privé de mission',

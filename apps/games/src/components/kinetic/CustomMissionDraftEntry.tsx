@@ -31,7 +31,7 @@ export function CustomMissionDraftEntry({ snapshot }: { snapshot?: () => Bluepri
   function capture() {
     if (pending.current) return;
     const current = snapshot?.();
-    if (!current || current.links.length) {
+    if (!current) {
       setMessage(t.needWorkshop);
       return;
     }

@@ -2,7 +2,7 @@ import { forms } from '../../count-text.ts';
 import type en from './en.ts';
 
 export default {
-  needWorkshop: 'Öffne zuerst eine bearbeitbare freie Werkstatt ohne Verbindungen und stoppe die Simulation.',
+  needWorkshop: 'Öffne zuerst eine bearbeitbare freie Werkstatt und stoppe die Simulation.',
   reading: 'Privater Missionsentwurf wird gelesen…',
   create: 'Private Liefermission erstellen',
   reopen: 'Privaten Missionsentwurf öffnen',
