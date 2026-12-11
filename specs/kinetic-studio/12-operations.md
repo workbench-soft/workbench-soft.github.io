@@ -183,3 +183,21 @@ most 10%; a growth with a reason goes into `justified` under the metric name.
 - **Evidence** both reports land in the job summary and a 90-day artifact.
   `KINETIC_BENCH_WRITE=1` rewrites the baseline after an approved change.
 - **Limits** Node timings on CI runners, not browsers, devices or Workers CPU.
+
+### W01/Q03 — browser reports and Copy diagnostics (2026-12-10)
+
+The page counts uncaught errors, rejected promises, WebGL loss or failure and
+room reconnects. Each distinct one goes to `POST /api/kinetic/client-event` by
+`sendBeacon`, at most five per page, and the Worker logs it as a
+`KINETIC_EVENT` (`client_error`, `client_webgl_lost`, `client_reconnect`).
+
+- **Privacy** an error sends its name and an 8-hex FNV signature of name,
+  message and first stack frame. Message text, blueprints and room links stay
+  on the device. The Worker keeps only `kind`, `signature`, `count`,
+  `renderer`, `online`, `offline` and `busy`.
+- **Bounds** same-site only, at most 1 KiB, no Durable Object call, so no
+  storage writes; the shared per-isolate event bound applies.
+- **Copy diagnostics** the Project panel button copies `key=value` lines:
+  deployed commit from `release.json`, time, language, browser, viewport,
+  online, room connected, renderer, event counts and the last ten event codes.
+  A refused clipboard shows the text for manual copy. All text is in 9 languages.

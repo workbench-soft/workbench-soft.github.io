@@ -33,6 +33,7 @@
 - Stop high-ratio pulley blocks from paying out excess cable when a load reaches its sheave.
 
 - Kinetic rooms answer a resume request with command receipts and a retention horizon, without a storage write. Clients drop frames from another round or after a sequence gap, and ask for a fresh snapshot instead.
+- Kinetic Studio adds Copy diagnostics in the Project panel and reports anonymous error codes, 3D graphics losses and reconnects, with no designs or room links.
 
 - Kinetic placement and connection rings stop immediately when reduced motion is enabled, a run starts or the workshop leaves edit mode.
 
