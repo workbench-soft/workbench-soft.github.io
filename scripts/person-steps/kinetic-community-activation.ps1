@@ -31,8 +31,10 @@ if (& $secretAt) {
   Start-Process $games
   Write-Host 'On the moderator device, Kinetic opened in Chrome. Press F12, open the Console tab,'
   Write-Host 'paste the line the script copied (Ctrl+V), press Enter and copy the 32-character ID it prints.'
+  Write-Host 'If it prints null, this browser has no guest profile: join a room as an editor, press Campaign,'
+  Write-Host 'open "Guest profile and device transfer", press "Create guest profile", then run the line again.'
   $profileId = (Read-Host 'Paste the moderator profile ID').Trim().Trim("'", '"')
-  if ($profileId -notmatch '^[a-f0-9]{32}$') { throw 'The ID must be 32 lowercase hex characters.' }
+  if ($profileId -notmatch '^[a-f0-9]{32}$') { throw 'The ID must be 32 lowercase hex characters. Create the guest profile first if it printed null.' }
   $env:BWS_ACCESS_TOKEN = [Environment]::GetEnvironmentVariable('BWS_ACCESS_TOKEN', 'User')
   $project = ((mise x -- bws project list -o json | ConvertFrom-Json) | Where-Object { $_.name -eq 'workbench-soft' }).id
   $saved = (mise x -- bws secret list $project -o json | ConvertFrom-Json) | Where-Object { $_.key -eq $key }
