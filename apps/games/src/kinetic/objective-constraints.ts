@@ -1,50 +1,31 @@
-import { PARTS } from '../shared/machine.ts';
 import type { Goal, Level } from '../shared/machine-level-types.ts';
 import { deliveryTolerance } from '../shared/machine-goal-tolerances.ts';
 import { objectivePartName } from './objective-part-name.ts';
 import { objectiveEvent } from './objective-event-model.ts';
 import { genreGoalRules } from './genre-goal-copy.ts';
+import { objectiveCopy } from './objective-copy.ts';
+import { fill } from './i18n/define.ts';
+import { partName } from './part-name.ts';
 
 export function objectiveConstraints(level: Level, goal: Goal) {
+  const t = objectiveCopy();
   const rules: string[] = genreGoalRules(goal);
   if (goal.kind === 'spin' && goal.spin !== undefined)
-    rules.push(
-      'Rotation ' +
-        (goal.spin < 0 ? '≤ ' : '≥ ') +
-        goal.spin +
-        ' rad/s (' +
-        (goal.spin < 0 ? 'counterclockwise' : 'clockwise') +
-        ').',
-    );
-  if (goal.kind === 'stop')
-    rules.push('Start under power, then remove the signal and slow below 0.1 rad/s in either direction.');
-  if (goal.kind === 'topple') rules.push('Tilt past 53.13° from upright toward either side, before passing 126.87°.');
+    rules.push(fill(goal.spin < 0 ? t.rotationCcw : t.rotationCw, { spin: goal.spin }));
+  if (goal.kind === 'stop') rules.push(t.stopRule);
+  if (goal.kind === 'topple') rules.push(t.toppleRule);
   if (goal.kind === 'deliver') {
     const tolerance = deliveryTolerance(goal);
-    rules.push(
-      'Receiver centre (' +
-        goal.x +
-        ', ' +
-        goal.y +
-        '); tolerance ±' +
-        tolerance.x +
-        ' px horizontally and ±' +
-        tolerance.y +
-        ' px vertically.',
-    );
+    rules.push(fill(t.deliverRule, { x: goal.x, y: goal.y, tx: tolerance.x, ty: tolerance.y }));
   }
-  if (goal.motion === 'up') rules.push('Pass the receiver moving upward faster than 20 px/s.');
-  if (goal.maxSpeed !== undefined) rules.push('Total speed ≤ ' + goal.maxSpeed + ' px/s.');
+  if (goal.motion === 'up') rules.push(t.upRule);
+  if (goal.maxSpeed !== undefined) rules.push(fill(t.maxSpeed, { speed: goal.maxSpeed }));
   if (goal.via) {
     const kinds = typeof goal.via === 'string' ? [goal.via] : goal.via;
-    rules.push('Required mechanism path, in order: ' + kinds.map((kind) => PARTS[kind].name).join(', then ') + '.');
+    rules.push(fill(t.mechanismPath, { path: kinds.map((kind) => partName(kind)).join(t.then) }));
   }
   if (goal.viaIds)
-    rules.push(
-      'Required component path, in order: ' +
-        goal.viaIds.map((id) => objectivePartName(level, id)).join(', then ') +
-        '.',
-    );
+    rules.push(fill(t.componentPath, { path: goal.viaIds.map((id) => objectivePartName(level, id)).join(t.then) }));
   const evidence = goal.evidence;
   const routes = evidence ? (evidence.sequence === undefined ? evidence.alternatives : [evidence.sequence]) : [];
   return {
