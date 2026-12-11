@@ -1,3 +1,4 @@
+import { replayViewCopy } from './replay-view-copy.ts';
 import { useLayoutEffect, useRef, useState } from 'preact/hooks';
 import type { ReplayDocument } from '../shared/machine-replay-document.ts';
 import type { ReplayIndex } from '../shared/machine-replay-index.ts';
@@ -33,7 +34,7 @@ export function useReplayPlayer(replay: ReplayDocument, index: ReplayIndex) {
         document.removeEventListener('visibilitychange', visibility);
       };
     } catch (reason) {
-      setError(reason instanceof Error ? reason.message : 'Preview could not be drawn.');
+      setError(reason instanceof Error ? reason.message : replayViewCopy().drawFailed);
     }
   }, [replay, index]);
   return { canvas, player, view, error };

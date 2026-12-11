@@ -1,3 +1,4 @@
+import { progressBackupCopy } from './progress-backup-copy.ts';
 import {
   decodeProgressBackup,
   parseProgressBackup,
@@ -6,7 +7,7 @@ import {
 } from './progress-backup-record.ts';
 
 export async function readProgressBackup(file: File) {
-  if (file.size > PROGRESS_BYTES) throw Error('Progress backup exceeds 5 MB');
+  if (file.size > PROGRESS_BYTES) throw Error(progressBackupCopy().tooLarge);
   return parseProgressBackup(await file.text());
 }
 

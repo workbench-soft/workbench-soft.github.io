@@ -1,3 +1,4 @@
+import { replayViewCopy } from './replay-view-copy.ts';
 import type { ReplayDocument } from '../shared/machine-replay-document.ts';
 import type { ReplayIndex } from '../shared/machine-replay-index.ts';
 import { sampleReplayParts } from './replay-render-state.ts';
@@ -25,7 +26,7 @@ export class ReplayRenderer {
     readonly index: ReplayIndex,
   ) {
     const context = canvas.getContext('2d');
-    if (!context) throw Error('Canvas preview is unavailable. You can still export this replay.');
+    if (!context) throw Error(replayViewCopy().noCanvas);
     this.g = context;
     this.parts = document.blueprint.design.parts.map((part) => ({ ...part }));
     this.current = new Map(this.parts.map((part) => [part.id, part]));

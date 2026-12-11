@@ -1,3 +1,4 @@
+import { progressBackupCopy } from './progress-backup-copy.ts';
 import { FIRST_CAMPAIGN, isLevel } from '../shared/machine-levels.ts';
 import { REMIX_START } from '../shared/machine-remix-builder.ts';
 import { decodeMissionProgressIdentity, type MissionProgressIdentity } from '../shared/machine-mission-progress.ts';
@@ -18,7 +19,8 @@ export type DeviceCompletion = {
 };
 
 export function deviceCompletion(level: number, source: CompletionSource): DeviceCompletion {
-  if (!isLevel(level) || level === -1 || !sources.includes(source)) throw new Error('Invalid completed mission');
+  if (!isLevel(level) || level === -1 || !sources.includes(source))
+    throw new Error(progressBackupCopy().invalidMission);
   return { schemaVersion: 1, catalogVersion: 1, level, source };
 }
 
@@ -27,18 +29,19 @@ export const completionVersionKey = (identity: MissionProgressIdentity) =>
 
 export function decodeDeviceCompletion(value: unknown): DeviceCompletion {
   const entry = value as DeviceCompletion;
-  if (!entry || entry.schemaVersion !== 1 || entry.catalogVersion !== 1) throw Error('Invalid completed mission');
+  if (!entry || entry.schemaVersion !== 1 || entry.catalogVersion !== 1)
+    throw Error(progressBackupCopy().invalidMission);
   const decoded = deviceCompletion(entry.level, entry.source);
   if (entry.versions !== undefined) {
     if (!Array.isArray(entry.versions) || entry.versions.length > COMPLETION_VERSIONS)
-      throw Error('Invalid completion versions');
+      throw Error(progressBackupCopy().invalidVersions);
     const seen = new Set<string>();
     decoded.versions = entry.versions.map((version) => {
       const identity = decodeMissionProgressIdentity(version?.identity);
       if (!identity || identity.missionId !== entry.level || !sources.includes(version.source))
-        throw Error('Invalid completion version');
+        throw Error(progressBackupCopy().invalidVersion);
       const key = completionVersionKey(identity);
-      if (seen.has(key)) throw Error('Duplicate completion version');
+      if (seen.has(key)) throw Error(progressBackupCopy().duplicateVersion);
       seen.add(key);
       return { identity, source: version.source };
     });
@@ -50,7 +53,7 @@ export function mergeDeviceCompletion(previous: unknown, incoming: DeviceComplet
   const next = decodeDeviceCompletion(incoming);
   if (previous === undefined) return next;
   const before = decodeDeviceCompletion(previous);
-  if (before.level !== next.level) throw Error('Mismatched completed mission');
+  if (before.level !== next.level) throw Error(progressBackupCopy().mismatchedMission);
   const versions = new Map((before.versions ?? []).map((version) => [completionVersionKey(version.identity), version]));
   for (const version of next.versions ?? []) {
     const key = completionVersionKey(version.identity);
@@ -70,7 +73,7 @@ export function mergeDeviceCompletion(previous: unknown, incoming: DeviceComplet
 export function migrateDeviceHistory(raw: string | null): DeviceCompletion[] {
   if (raw === null) return [];
   const values: unknown = JSON.parse(raw);
-  if (!Array.isArray(values) || values.length > 2000) throw new Error('Invalid legacy campaign history');
+  if (!Array.isArray(values) || values.length > 2000) throw new Error(progressBackupCopy().invalidLegacy);
   const levels = new Set<number>();
   for (const id of values) {
     if (typeof id !== 'number' || !Number.isSafeInteger(id)) continue;

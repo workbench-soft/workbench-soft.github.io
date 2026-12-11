@@ -1,3 +1,4 @@
+import { progressBackupCopy } from './progress-backup-copy.ts';
 export type ProgressLock = {
   request<T>(name: string, operation: () => Promise<T>): Promise<T>;
 };
@@ -10,11 +11,6 @@ export function coordinateProgress<T>(
   locks: ProgressLock | null | undefined = globalThis.navigator?.locks,
 ): Promise<T> {
   if (locks) return locks.request(PROGRESS_LOCK, operation);
-  if (destructive)
-    return Promise.reject(
-      Error(
-        'This browser cannot coordinate progress deletion across tabs. Update the browser and retry. Export progress and projects before clearing site data in browser settings.',
-      ),
-    );
+  if (destructive) return Promise.reject(Error(progressBackupCopy().noLocks));
   return operation();
 }
