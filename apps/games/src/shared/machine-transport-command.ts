@@ -1,6 +1,7 @@
 import { isCommandId } from './machine-edit-envelope.ts';
 import { isLevel } from './machine-levels.ts';
 import { runInteger } from './machine-run-control-envelope.ts';
+import { sha256Hex } from './sha256-hex.ts';
 
 export const TRANSPORT_COMMAND = 'transport-command';
 export const TRANSPORT_PROTOCOL = 1;
@@ -54,6 +55,5 @@ export function parseTransportCommand(value: unknown): TransportCommand | undefi
 
 export async function transportFingerprint(c: TransportCommand) {
   const data = ['room-transport-v1', c.expectedRev, c.expectedControlRev, c.runId ?? null, c.op];
-  const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(JSON.stringify(data)));
-  return Array.from(new Uint8Array(hash), (byte) => byte.toString(16).padStart(2, '0')).join('');
+  return sha256Hex(JSON.stringify(data));
 }

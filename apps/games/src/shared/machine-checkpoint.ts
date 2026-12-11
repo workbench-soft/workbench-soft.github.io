@@ -7,6 +7,7 @@ import { getLevel } from './machine-levels.ts';
 import { hashMissionRules } from './machine-mission-rule-digest.ts';
 import { spaceOf } from './machine-space.ts';
 import { SPATIAL_ENGINE } from './spatial/rapier-load.ts';
+import { sha256Hex } from './sha256-hex.ts';
 
 // Bump on any change to physics, catalog, objectives, or fixed-step semantics.
 export const REPLAY_ENGINE = 'kinetic-planck-1.5.1-replay-v36-w03-hoist-travel';
@@ -58,8 +59,7 @@ export async function blueprintHash(record: RoomRecord): Promise<string> {
   // Planar input keeps its historical shape; spatial input names its solver, so a Rapier bump retires old runs.
   const tail = spaceOf(record.design) === 'spatial' ? ['spatial', SPATIAL_ENGINE] : [];
   const input = new TextEncoder().encode(JSON.stringify([record.level, parts, links, rules, ...tail]));
-  const hash = await crypto.subtle.digest('SHA-256', input);
-  return Array.from(new Uint8Array(hash), (n) => n.toString(16).padStart(2, '0')).join('');
+  return sha256Hex(input);
 }
 
 export async function matchesCheckpoint(checkpoint: RunCheckpoint, record: RoomRecord): Promise<boolean> {

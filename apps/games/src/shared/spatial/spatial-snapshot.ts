@@ -2,6 +2,7 @@ import { STEP, type Body } from '../machine.ts';
 import { rapier } from './rapier-load.ts';
 import { adoptSpatialWorld, spatialSimulation, spatialUpdater, writeBack } from './spatial-world.ts';
 import { spatialTerrainObserver } from './spatial-terrain-observer.ts';
+import { sha256Hex } from '../sha256-hex.ts';
 
 /** Full solver state, contacts and warm starts included. */
 export function takeSpatialSnapshot(items: Body[]): Uint8Array {
@@ -29,8 +30,7 @@ export function restoreSpatialSnapshot(items: Body[], bytes: Uint8Array) {
 
 /** SHA-256 of a snapshot, stored with spatial replays. */
 export async function snapshotHash(bytes: Uint8Array): Promise<string> {
-  const digest = await crypto.subtle.digest('SHA-256', bytes as Uint8Array<ArrayBuffer>);
-  return Array.from(new Uint8Array(digest), (n) => n.toString(16).padStart(2, '0')).join('');
+  return sha256Hex(bytes);
 }
 
 /** FNV-1a over the float32 bits of every pose, in part ID order: equal hashes mean equal worlds. */
