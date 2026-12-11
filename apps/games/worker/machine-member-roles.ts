@@ -1,4 +1,5 @@
-import { publicMember, type MemberRecord, type Participant } from './machine-member-capability.ts';
+import { decodeMembers, publicMember, type MemberRecord, type Participant } from './machine-member-capability.ts';
+import type { RoomMembers } from './machine-room-members.ts';
 
 export type RoleChange = { records: MemberRecord[]; result: Participant[] };
 
@@ -31,4 +32,14 @@ export function transferOwner(records: MemberRecord[], ownerId: string, targetId
     records: records.map((entry) => (entry === owner ? previous : entry === target ? next : entry)),
     result: [publicMember(next), publicMember(previous)],
   };
+}
+
+/** Applies a validated change in one write inside the members queue; undefined refuses it. */
+export function updateMembers(members: RoomMembers, change: (records: MemberRecord[]) => RoleChange | undefined) {
+  return members.queue.run(async () => {
+    const next = change(await members.load());
+    if (!next) return;
+    await members.save(decodeMembers(next.records));
+    return next.result;
+  });
 }

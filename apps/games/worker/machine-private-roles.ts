@@ -1,7 +1,7 @@
 import { isCommandId } from '../src/shared/machine-edit-envelope.ts';
 import { privateMember } from './machine-private-admission.ts';
 import { readPrivateBody } from './machine-private-body.ts';
-import { changeRole, transferOwner } from './machine-member-roles.ts';
+import { changeRole, transferOwner, updateMembers } from './machine-member-roles.ts';
 import type { Participant } from './machine-member-capability.ts';
 import type { Peer } from './machine-peer-access.ts';
 import type { RoomMembers } from './machine-room-members.ts';
@@ -31,7 +31,7 @@ export async function roleResponse(request: Request, members: RoomMembers, peers
   const { participantId, role } = await readPrivateBody(request);
   if (!isCommandId(participantId)) return new Response('invalid-participant', { status: 400, headers });
   // The change checks ownership again inside the members queue, against the stored roster.
-  const changed = await members.update((records) =>
+  const changed = await updateMembers(members, (records) =>
     transfer
       ? transferOwner(records, owner.participantId, participantId)
       : changeRole(records, owner.participantId, participantId, role),

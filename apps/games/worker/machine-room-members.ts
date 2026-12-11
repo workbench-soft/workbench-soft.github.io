@@ -18,17 +18,17 @@ export const MEMBERS_KEY = 'room-members-v1';
 // Server-internal registry. Callers must authorize issuance/revocation.
 // Existing public rooms must not grant ownership to the first returning socket.
 export class RoomMembers {
-  private readonly queue = new RoomQueue();
+  readonly queue = new RoomQueue();
   private records: MemberRecord[] | undefined;
 
   constructor(private readonly storage: RoomStorage) {}
 
-  private async load() {
+  async load() {
     if (!this.records) this.records = decodeMembers((await this.storage.get([MEMBERS_KEY])).get(MEMBERS_KEY));
     return this.records;
   }
 
-  private async save(records: MemberRecord[], extra: Record<string, unknown> = {}) {
+  async save(records: MemberRecord[], extra: Record<string, unknown> = {}) {
     await this.storage.put({ ...extra, [MEMBERS_KEY]: records });
     this.records = records;
   }
@@ -89,16 +89,6 @@ export class RoomMembers {
   /** The roster as last loaded, for synchronous labels; undefined before the first load. */
   cached(): Participant[] | undefined {
     return this.records?.map(publicMember);
-  }
-
-  /** Applies a validated change in one write; the change returns undefined to refuse. */
-  update<T>(change: (records: MemberRecord[]) => { records: MemberRecord[]; result: T } | undefined) {
-    return this.queue.run(async () => {
-      const next = change(await this.load());
-      if (!next) return;
-      await this.save(decodeMembers(next.records));
-      return next.result;
-    });
   }
 
   roster(): Promise<Participant[]> {
