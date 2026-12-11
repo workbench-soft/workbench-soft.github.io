@@ -5,6 +5,7 @@ import { selectionCount, type SelectionState } from './selection-state.ts';
 import { supportsGroupActions } from './revision-sync.ts';
 import type { SaveStatus } from './save-status.ts';
 import { groupActionCopy } from './group-action-copy.ts';
+import { groupReasonText } from './group-reason.ts';
 
 export type GroupAction = 'duplicate' | 'delete';
 export type GroupActionState = SelectionState &
@@ -56,7 +57,7 @@ export function groupActionPlan(
       ? { t: 'delete-parts' as const, bases }
       : { t: 'duplicate-parts' as const, bases, ids: bases.map(() => makeId()), ...groupDelta(bases, 24, 24) };
   const planned = planGroupAction(s.design, s.level, command, makeId);
-  return planned.reason ? { reason: planned.reason } : { command };
+  return planned.reason ? { reason: groupReasonText(planned.reason, s.level) } : { command };
 }
 
 export function groupActionModel(s: GroupActionState, status?: SaveStatus) {
