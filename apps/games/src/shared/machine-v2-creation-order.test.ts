@@ -16,24 +16,26 @@ function playerIdentity(puzzle: Authored) {
   return puzzle;
 }
 
+// Twelve patterns in four seed groups. One test per seed: each verification
+// awaits three Web Crypto digests, and 96 of them in one test outran 5 s under load.
+const seeds = Array.from({ length: 48 }, (_, index) => index + 1);
+
 describe('W06 player creation-order independence', () => {
-  it('accepts all twelve patterns in four seed groups with reversed wiring and player UUIDs', async () => {
-    for (let seed = 1; seed <= 48; seed++) {
-      const id = v2LevelId(seed);
-      const reversed = generateV2(id);
-      reversed.solutionWires?.reverse();
-      const wiring = await verifyReference(id, reversed);
-      expect({ seed, won: wiring.won, truncated: wiring.traceTruncated }).toEqual({
-        seed,
-        won: true,
-        truncated: false,
-      });
-      const player = await verifyReference(id, playerIdentity(generateV2(id)));
-      expect({ seed, won: player.won, truncated: player.traceTruncated }).toEqual({
-        seed,
-        won: true,
-        truncated: false,
-      });
-    }
+  it.each(seeds)('accepts seed %i with reversed wiring and player UUIDs', async (seed) => {
+    const id = v2LevelId(seed);
+    const reversed = generateV2(id);
+    reversed.solutionWires?.reverse();
+    const wiring = await verifyReference(id, reversed);
+    expect({ seed, won: wiring.won, truncated: wiring.traceTruncated }).toEqual({
+      seed,
+      won: true,
+      truncated: false,
+    });
+    const player = await verifyReference(id, playerIdentity(generateV2(id)));
+    expect({ seed, won: player.won, truncated: player.traceTruncated }).toEqual({
+      seed,
+      won: true,
+      truncated: false,
+    });
   });
 });
