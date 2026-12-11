@@ -1,3 +1,4 @@
+import { editNoticeCopy } from './edit-notice-copy.ts';
 import { h, render } from 'preact';
 import type { EditorState } from './state.ts';
 import { el } from './dom.ts';
@@ -33,9 +34,9 @@ async function share(s: EditorState) {
   const invite = roomLink(new URL('/games/kinetic/', 'https://games.workbench-soft.com'), s.room);
   try {
     await navigator.clipboard.writeText(invite.href);
-    updateFeedback('notice', 'Invite copied. Anyone with the link can edit.');
+    updateFeedback('notice', editNoticeCopy().inviteCopied);
   } catch {
-    prompt('Copy invite link', invite.href);
+    prompt(editNoticeCopy().copyInvite, invite.href);
   }
 }
 

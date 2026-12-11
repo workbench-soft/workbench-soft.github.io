@@ -1,3 +1,4 @@
+import { editNoticeCopy } from './edit-notice-copy.ts';
 import { canConnect } from '../shared/machine-wires.ts';
 import type { EditorState } from './state.ts';
 import { portUnavailable, type ConnectionState } from './port-authoring-availability.ts';
@@ -11,7 +12,7 @@ export function quickConnectionModel(s: State, status?: SaveStatus) {
   const blocked = visible && !active;
   const unavailable = blocked ? portUnavailable(s, status) : '';
   const exhausted = blocked && !unavailable && !canConnect(s.design.links, s.level);
-  const reason = unavailable || (exhausted ? 'All connector allowances are used.' : '');
+  const reason = unavailable || (exhausted ? editNoticeCopy().allowances : '');
   return { visible, active, reason };
 }
 

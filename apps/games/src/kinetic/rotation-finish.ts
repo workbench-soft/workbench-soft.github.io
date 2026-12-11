@@ -5,9 +5,10 @@ import { arrangementContext, arrangementModel } from './arrange-model.ts';
 import { readSaveStatus } from './save-status-state.ts';
 import { commitArrangement } from './arrange-actions.ts';
 import { updateFeedback } from './feedback-ui.ts';
+import { editNoticeCopy } from './edit-notice-copy.ts';
 import { rotationDrags, restoreRotationPreview } from './rotation-state.ts';
 
-export function finishRotationDrag(s: EditorState, commit: boolean, reason = 'Rotation cancelled.') {
+export function finishRotationDrag(s: EditorState, commit: boolean, reason = editNoticeCopy().rotationCancelled) {
   const drag = rotationDrags.get(s);
   if (!drag) return false;
   rotationDrags.delete(s);
@@ -30,7 +31,7 @@ export function restoreRotationDrag(s: EditorState, replaced = false) {
   if (!drag) return;
   if (replaced || drag.context !== arrangementContext(s) || !arrangementModel(s, readSaveStatus(s)).rotate) {
     rotationDrags.delete(s);
-    updateFeedback('notice', 'Rotation cancelled because the selection or workshop changed.');
+    updateFeedback('notice', editNoticeCopy().rotationChanged);
     return;
   }
   for (const part of arrangedParts(drag.bases, { t: 'rotate', angle: drag.angle })) s.current.set(part.id, part);

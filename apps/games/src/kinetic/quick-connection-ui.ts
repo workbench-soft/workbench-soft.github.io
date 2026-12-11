@@ -1,3 +1,4 @@
+import { editNoticeCopy } from './edit-notice-copy.ts';
 import { h, render } from 'preact';
 import { QuickConnection } from '../components/kinetic/QuickConnection.tsx';
 import type { EditorState } from './state.ts';
@@ -34,7 +35,7 @@ export function updateQuickConnection(s: EditorState) {
               openContainingDetails(el('connect-action'));
               openContainingDetails(el('part-picker'));
               el('part-picker').focus();
-              updateFeedback('notice', 'Choose a part, start its connection, then choose a compatible destination.');
+              updateFeedback('notice', editNoticeCopy().connectHint);
             } else if (!keyboard) {
               if (current.active) closeCompactPanels(true);
               else fitWorkbench(s, false, true);
