@@ -3,6 +3,7 @@ import { decodeDraft, newDraft, type LocalDraft } from './local-draft-record.ts'
 import { DRAFT_STORE, LOCAL_DRAFT_LIMIT } from './local-draft-database.ts';
 import type { BlueprintBackup } from '../shared/machine-blueprint-backup.ts';
 import type { DraftEditResult } from './local-draft-change.ts';
+import { localProjectCopy } from './local-project-copy.ts';
 
 function addDraft(tx: IDBTransaction, draft: LocalDraft, fail: () => void) {
   const store = tx.objectStore(DRAFT_STORE);
@@ -18,7 +19,7 @@ function addDraft(tx: IDBTransaction, draft: LocalDraft, fail: () => void) {
 }
 
 function capacityError(error: unknown) {
-  return new Error('Local draft limit reached. Export and remove an older draft first.', { cause: error });
+  return new Error(localProjectCopy().limit, { cause: error });
 }
 
 export async function createDraft(db: IDBDatabase, backup: BlueprintBackup) {

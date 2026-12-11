@@ -6,6 +6,7 @@ import { saveLocalEdit, type LocalWrite, type OpenLocalEditorStorage } from './l
 import { deleteCopy } from './delete-copy.ts';
 import { refreshLocalEditor } from './local-editor-refresh.ts';
 import { reportSettlement, type EditSettlement } from './outbox-settlement.ts';
+import { localProjectCopy } from './local-project-copy.ts';
 
 export type LocalEditorHooks = {
   apply: (draft: LocalDraft) => Promise<void> | void;
@@ -30,7 +31,7 @@ export class LocalDraftController {
   }
   submit(value: object): boolean {
     if (this.blocked) {
-      this.hooks.notice('Finish saving or recover your attempted edit before editing again.');
+      this.hooks.notice(localProjectCopy().finishSaving);
       return false;
     }
     const command = structuredClone(value) as Command;
@@ -61,7 +62,7 @@ export class LocalDraftController {
     } catch {
       this.hooks.notice(
         'command' in write
-          ? 'Local saving did not complete. Your attempted edit is available in Local projects.'
+          ? localProjectCopy().savingFailed
           : deleteCopy().failed,
       );
     }
@@ -76,7 +77,7 @@ export class LocalDraftController {
         reportSettlement(this.hooks.settled, write.command, saved);
       } else if (saved) this.hooks.notice(deleteCopy().undone);
     } catch {
-      this.hooks.notice('The saved design could not be displayed. Reopen the local project to recover it.');
+      this.hooks.notice(localProjectCopy().displayFailed);
     } finally {
       this.busy = false;
       this.hooks.status(status);
