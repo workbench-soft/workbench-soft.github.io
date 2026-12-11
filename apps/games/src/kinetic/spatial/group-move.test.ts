@@ -16,14 +16,14 @@ function spatialState() {
 describe('Spatial group keyboard movement', () => {
   it('sends one depth or height edit for the entire selection, not individual part edits', () => {
     const s = spatialState();
-    s.gridStep = 10;
+    s.gridStep = 12;
     expect(spatialKeyDown(s, key('ArrowUp'))).toBe(true);
     expect(s.send).toHaveBeenCalledWith({
       t: 'translate-parts',
       bases: s.design.parts.slice(0, 2),
       dx: 0,
       dy: 0,
-      dz: -10,
+      dz: -12,
     });
     expect(spatialKeyDown(s, key('PageUp'))).toBe(true);
     expect(s.send).toHaveBeenCalledTimes(2);
@@ -31,7 +31,7 @@ describe('Spatial group keyboard movement', () => {
       t: 'translate-parts',
       bases: s.design.parts.slice(0, 2),
       dx: 0,
-      dy: -10,
+      dy: -12,
       dz: 0,
     });
   });
