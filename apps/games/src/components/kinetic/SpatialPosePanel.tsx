@@ -2,7 +2,9 @@ import { useState } from 'preact/hooks';
 import {
   POSE_FIELDS,
   readField,
+  stepField,
   writeField,
+  type FieldResult,
   type Pose,
   type PoseField,
 } from '../../kinetic/spatial/inspector-fields.ts';
@@ -15,22 +17,27 @@ type Props = {
   summary: string;
   enabled: boolean;
   locale?: string;
+  saveBlocked?: string;
+  gridStep?: number;
   /** Sends the new pose; false when the editor refused it and its notice says why. */
   onApply: (pose: Pose) => boolean;
 };
 
 /** Exact x, y, z, yaw, pitch and roll of the selected part in a spatial mission. */
-export function SpatialPosePanel({ pose, summary, enabled, locale, onApply }: Props) {
+export function SpatialPosePanel(props: Props) {
+  const { pose, summary, enabled, locale, onApply, saveBlocked = '', gridStep = 12 } = props;
   const copy = spatialCopy(locale);
   const [status, setStatus] = useState('');
-  const apply = (field: PoseField, input: HTMLInputElement) => {
-    if (!pose) return;
-    const result = writeField(pose, field, input.value);
+  const apply = (field: PoseField, input: HTMLInputElement, result: FieldResult, stepping = false) => {
+    if (!pose || !enabled || saveBlocked) return;
     const error = 'pose' in result ? '' : copy.fieldError(result);
     input.setAttribute('aria-invalid', String(!!error));
     setStatus(error ? `${copy.fields[field]}: ${error}` : '');
     // A refused edit shows the pose the room still holds, not the typed one.
-    if ('pose' in result && !onApply(result.pose)) input.value = String(readField(pose, field));
+    if ('pose' in result) {
+      const accepted = onApply(result.pose);
+      if (!accepted || stepping) input.value = String(readField(accepted ? result.pose : pose, field));
+    }
   };
   return (
     <details class="precise-panel" lang={copy.lang} open>
@@ -49,11 +56,25 @@ export function SpatialPosePanel({ pose, summary, enabled, locale, onApply }: Pr
               inputMode="decimal"
               defaultValue={pose ? String(readField(pose, field)) : ''}
               disabled={!enabled || !pose}
-              onChange={(event) => apply(field, event.currentTarget)}
+              readOnly={!!saveBlocked}
+              aria-describedby={saveBlocked ? 'spatial-pose-save-status' : undefined}
+              onChange={(event) => {
+                if (pose) apply(field, event.currentTarget, writeField(pose, field, event.currentTarget.value));
+              }}
+              onKeyDown={(event) => {
+                if (!pose || !enabled || saveBlocked || event.altKey || event.ctrlKey || event.metaKey) return;
+                if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown') return;
+                event.preventDefault();
+                const direction = event.key === 'ArrowUp' ? 1 : -1;
+                apply(field, event.currentTarget, stepField(pose, field, direction, gridStep), true);
+              }}
             />
           </label>
         ))}
       </form>
+      <output id="spatial-pose-save-status" aria-live="polite">
+        {saveBlocked}
+      </output>
       <p role="alert">{status}</p>
       <p class="precise-hint">{copy.keys}</p>
       <p class="precise-hint">{copy.heightHandle}</p>
