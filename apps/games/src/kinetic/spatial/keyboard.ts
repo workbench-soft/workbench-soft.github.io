@@ -8,6 +8,8 @@ import { isSpatial } from './mode.ts';
 import { turn } from './rotation.ts';
 import { spatialSession } from './session.ts';
 import { IDENTITY, partQuat } from './types.ts';
+import { selectionCount } from '../selection-state.ts';
+import { moveSpatialGroup } from './group-move.ts';
 
 const stepOf = (s: EditorState) => s.gridStep || 12;
 const typing = (target: EventTarget | null) =>
@@ -32,7 +34,8 @@ export function spatialKeyDown(s: EditorState, e: KeyboardEvent): boolean {
   if (!base) return false;
   if ('move' in command) {
     const [dx, dy, dz] = command.move;
-    commitPose(s, base, { ...base, x: base.x + dx, y: base.y + dy, z: (base.z ?? 0) + dz });
+    if (selectionCount(s) > 1) moveSpatialGroup(s, command.move);
+    else commitPose(s, base, { ...base, x: base.x + dx, y: base.y + dy, z: (base.z ?? 0) + dz });
   } else
     commitPose(s, base, {
       ...base,
@@ -52,6 +55,7 @@ export function spatialWheel(s: EditorState, e: WheelEvent) {
   const by = Math.sign(e.deltaY || e.deltaX) * stepOf(s);
   const base = selectedPart(s);
   if (s.placement || !base) session.gridY += by;
+  else if (selectionCount(s) > 1) moveSpatialGroup(s, [0, by, 0]);
   else commitPose(s, base, { ...base, y: base.y + by });
   s.invalidate();
 }

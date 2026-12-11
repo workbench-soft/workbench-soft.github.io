@@ -13,7 +13,13 @@ export function placementRejection(design: Blueprint): PlacementCode | undefined
   return rejections.get(design);
 }
 
-const samePose = (a: Part | undefined, b: Part) => !!a && a.x === b.x && a.y === b.y && a.a === b.a;
+const samePose = (a: Part | undefined, b: Part) =>
+  !!a &&
+  a.x === b.x &&
+  a.y === b.y &&
+  a.a === b.a &&
+  a.z === b.z &&
+  JSON.stringify(a.q) === JSON.stringify(b.q);
 
 function adjustEdit(design: Blueprint, level: Level, msg: Command): boolean {
   const next = msg.part!;
@@ -43,7 +49,9 @@ export function applyTerrainRules(design: Blueprint, levelIndex: number, msg: Co
   const moved = design.parts.flatMap((part, index) =>
     !locked(part.id) && !samePose(old.get(part.id), part) ? [index] : [],
   );
-  for (const index of moved) design.parts[index] = snapToSocket(level!, design.parts[index], design.parts);
+  // A rigid spatial group must not snap members independently and deform its layout.
+  if (design.space !== 'spatial' || msg.t !== 'translate-parts')
+    for (const index of moved) design.parts[index] = snapToSocket(level!, design.parts[index], design.parts);
   for (const index of moved) {
     const issue = placementIssue(level!, design.parts[index], design.parts);
     if (!issue) continue;
