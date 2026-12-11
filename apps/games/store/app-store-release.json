@@ -1,0 +1,49 @@
+{
+  "excludedTerritories": ["CHN"],
+  "notes": "Workbench Games holds three party games for friends and family (Guess the drawing, Drawing telephone, Clue duel) and Kinetic Studio, a physics sandbox. No account or sign-in is needed. To try it alone: tap Kinetic Studio at the bottom of the home screen, pick \"A rolling ball\" and press Run machine; Kinetic also opens a local workshop on the device when there is no network. To see a party game: tap Create a room, then an animal. The lobby shows the invite link; open it on a second device or in a browser at https://games.workbench-soft.com/games/ and press Play. The pages, art and word lists ship inside the app, so the home screen, the help pages and Kinetic Studio load without a network; the party games use our room server to sync players. Rooms are private: only people with the link or the 6-letter code can join, the host can remove any player, players pick an animal and an optional nickname, and there are no profiles, no public chat and no friend lists. Guesses typed in a round are seen only by the players of that room, and \"For little ones\" mode plays with pictures and taps. Kinetic community missions are reviewed by us before they appear in the public catalog. Remove ads is a one-time non-consumable purchase (games_remove_ads) under the lobby, with Restore purchase beside it; both are hidden in \"For little ones\" rooms. Banner ads come from Google AdMob, behind Google's consent message.",
+  "iap": {
+    "productId": "games_remove_ads",
+    "referenceName": "Remove ads",
+    "price": "2.99",
+    "baseTerritory": "AUS",
+    "reviewNote": "Under the lobby (Create a room, then tap an animal), the Remove ads button buys this one-time purchase and Restore purchase brings it back. After the purchase the banner ads stop showing.",
+    "locales": {
+      "en-US": {
+        "name": "Remove ads",
+        "description": "Turns off the ads for good."
+      },
+      "ru": {
+        "name": "Убрать рекламу",
+        "description": "Отключает рекламу навсегда."
+      },
+      "de-DE": {
+        "name": "Werbung entfernen",
+        "description": "Schaltet die Werbung dauerhaft ab."
+      },
+      "fr-FR": {
+        "name": "Retirer les pubs",
+        "description": "Désactive les publicités pour de bon."
+      },
+      "es-ES": {
+        "name": "Quitar anuncios",
+        "description": "Desactiva los anuncios para siempre."
+      },
+      "zh-Hans": {
+        "name": "移除广告",
+        "description": "永久关闭广告。"
+      },
+      "ja": {
+        "name": "広告を削除",
+        "description": "広告を完全にオフにします。"
+      },
+      "ko": {
+        "name": "광고 제거",
+        "description": "광고를 영구적으로 끕니다."
+      },
+      "no": {
+        "name": "Fjern reklame",
+        "description": "Slår av reklamen for godt."
+      }
+    }
+  }
+}
