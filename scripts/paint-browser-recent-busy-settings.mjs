@@ -33,7 +33,7 @@ async function pauseNextHeaderRead(page) {
     Blob.prototype.arrayBuffer = async function () {
       if (this.size === 33) {
         Blob.prototype.arrayBuffer = read;
-        await new Promise((resolve, reject) => {
+        await new Promise((_resolve, reject) => {
           window.failRecentHeader = () => reject(new Error('Synthetic PNG read failure.'));
         });
       }
@@ -50,7 +50,9 @@ export async function verifyRecentBusySettings(browser, url) {
     await page.goto(url);
     await page.waitForFunction(() => document.querySelector('#layerList .layer-row'));
     await openAdmissionFile(page, await projectAdmissionFixture(page));
-    await page.waitForFunction(() => document.querySelector('#recoveryStatus').textContent.startsWith('Saved locally:'));
+    await page.waitForFunction(() =>
+      document.querySelector('#recoveryStatus').textContent.startsWith('Saved locally:'),
+    );
     const original = await readAdmissionPixels(page);
     await seedRecentProject(page);
     await page.locator('#recentFiles').click();
@@ -69,7 +71,9 @@ export async function verifyRecentBusySettings(browser, url) {
     await page.keyboard.press('Escape');
     assert.equal(await dialog.isVisible(), true, 'pending project open cannot dismiss the dialog');
     await page.evaluate(() => window.failRecentHeader());
-    await page.waitForFunction(() => document.querySelector('#recentMessage').textContent === 'Synthetic PNG read failure.');
+    await page.waitForFunction(
+      () => document.querySelector('#recentMessage').textContent === 'Synthetic PNG read failure.',
+    );
     assert.deepEqual(await readAdmissionPixels(page), original);
     assert.equal(await autosave.isChecked(), true);
     assert.equal(await autosave.isEnabled(), true);
