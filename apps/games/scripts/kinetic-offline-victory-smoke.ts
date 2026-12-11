@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
+import { countText } from '../src/components/kinetic/count-text.ts';
+import progressEn from '../src/kinetic/i18n/text/progress-panel/en.ts';
 import { importOfflineMission, localReady, locallySaved } from './kinetic-offline-project-support.ts';
 
 export async function offlineVictorySmoke(page: Page) {
@@ -27,7 +29,10 @@ export async function offlineVictorySmoke(page: Page) {
           });
         }),
     );
-  await page.waitForFunction(() => document.getElementById('campaign-progress')?.textContent?.startsWith('1 missions'));
+  await page.waitForFunction(
+    (text) => document.getElementById('campaign-progress')?.textContent?.startsWith(text),
+    countText('en', 1, progressEn.onDevice),
+  );
   const result = (await records())[0] as { completed: boolean; bestResult?: { elapsedMs: number } };
   assert.equal(result.completed, true);
   assert.ok(result.bestResult && result.bestResult.elapsedMs > 0);
