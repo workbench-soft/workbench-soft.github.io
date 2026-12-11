@@ -1,6 +1,7 @@
 import type { Kind } from '../shared/machine.ts';
 import { libraryOrder, type LibraryFilter, type LibraryRow } from './library-model.ts';
 import type { LibraryPreferences, LibraryScope } from './library-preferences.ts';
+import { workshopActionsCopy } from './workshop-actions-copy.ts';
 
 export const basicPartKinds = ['ball', 'ramp', 'beam', 'domino', 'crate', 'wheel', 'cushion', 'paddle'] as const;
 const basics = new Set<Kind>(basicPartKinds);
@@ -25,9 +26,7 @@ export function collectionOrder(rows: LibraryRow[], scope: LibraryScope, prefere
 }
 
 export function collectionEmpty(scope: LibraryScope, preferences: LibraryPreferences) {
-  if (scope === 'favorites' && !preferences.favorites.length)
-    return 'No favorites yet. Choose All parts and use a Favorite star.';
-  if (scope === 'recent' && !preferences.recent.length)
-    return 'No recent parts yet. Choose All parts and select a part.';
-  return 'No matching parts. Change the filters.';
+  if (scope === 'favorites' && !preferences.favorites.length) return workshopActionsCopy().emptyFavorites;
+  if (scope === 'recent' && !preferences.recent.length) return workshopActionsCopy().emptyRecent;
+  return workshopActionsCopy().emptyMatch;
 }
