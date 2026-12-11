@@ -30,6 +30,8 @@ export const objectiveRuDe: Record<'ru' | 'de', ObjectiveLangText> = {
       hint: 'Напишите подсказку, прежде чем делиться ею.',
       solution: 'Общее решение не выполняет миссию.',
       lineage: 'Выберите одну из своих прежних ревизий.',
+      connection: 'Эти детали нельзя соединить.',
+      connectionBudget: 'Не превышайте бюджет соединений каждого типа.',
     },
   },
   de: {
@@ -60,6 +62,8 @@ export const objectiveRuDe: Record<'ru' | 'de', ObjectiveLangText> = {
       hint: 'Schreibe einen Hinweis, bevor du ihn teilst.',
       solution: 'Die geteilte Lösung erfüllt die Mission nicht.',
       lineage: 'Wähle eine deiner früheren Revisionen.',
+      connection: 'Diese Teile lassen sich nicht verbinden.',
+      connectionBudget: 'Halte jede Verbindungsart innerhalb ihres Budgets.',
     },
   },
 };

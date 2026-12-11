@@ -1,7 +1,9 @@
 import { PARTS, WORLD, type Blueprint } from './machine.ts';
 import { isCustomRevisionId } from './machine-custom-revision-id.ts';
 import { isBlueprint } from './machine-blueprint-schema.ts';
-import { copyPart, hasMechanicalSettings } from './machine-part-settings.ts';
+import { hasMechanicalSettings } from './machine-part-settings.ts';
+import { splitCustomDesign } from './machine-custom-reference.ts';
+import type { CustomConnections } from './machine-custom-connections.ts';
 import { missionIssue } from './machine-mission-validation.ts';
 import { CUSTOM_DRAFT_TICK_LIMIT, customTickLimit } from './machine-custom-time.ts';
 import { customBuildArea, requireCustomBuildPositions, type CustomBuildArea } from './machine-custom-build-area.ts';
@@ -13,6 +15,7 @@ import { customExtraGoalIds, customExtraGoals, deliverGoal, type CustomExtraGoal
 export type CustomDraftOptions = DraftFields & {
   buildArea?: CustomBuildArea;
   stock?: CustomStock;
+  connections?: CustomConnections;
   extraGoals?: readonly CustomExtraGoal[];
   sourceRevisionId?: string;
   maxTicks?: number;
@@ -42,14 +45,13 @@ export function customMissionText(value: string, limit: number, required = true)
   return text;
 }
 
-// Connection-free delivery drafts only; never mutate a live room or infer a published identity.
+// Delivery drafts only; never mutate a live room or infer a published identity.
 export function createCustomDraft(design: Blueprint, options: CustomDraftOptions): PrivateMissionDraft {
   const maxTicks = customTickLimit(options.maxTicks);
   const buildArea = customBuildArea(options.buildArea);
   if (options.sourceRevisionId !== undefined && !isCustomRevisionId(options.sourceRevisionId))
     throw Error('Invalid source revision attribution.');
-  if (!isBlueprint(design) || design.links.length)
-    throw Error('Use a valid workshop without connections for this draft format.');
+  if (!isBlueprint(design)) throw Error('Use a valid workshop for this draft format.');
   if (design.parts.some(hasMechanicalSettings)) throw Error('Use default mechanical settings for this mission.');
   const target = design.parts.find((part) => part.id === options.targetId);
   if (!target || PARTS[target.kind].fixed || PARTS[target.kind].category !== 'Payload')
@@ -60,17 +62,8 @@ export function createCustomDraft(design: Blueprint, options: CustomDraftOptions
     throw Error('A starting part is missing from the captured workshop.');
   if (![options.x, options.y].every((value) => Number.isFinite(value) && Math.abs(value) <= WORLD))
     throw Error('Enter a destination within the workshop bounds.');
-  const initial = [];
-  const solution = [];
-  const ids = new Map<string, string>();
-  for (const [index, part] of design.parts.entries()) {
-    const fixed = locked.has(part.id);
-    const id = (fixed ? 'challenge-' : 'solution-') + index;
-    const next = { ...copyPart(part), id };
-    ids.set(part.id, id);
-    if (fixed) initial.push(next);
-    else solution.push(next);
-  }
+  const split = splitCustomDesign(design, locked, options.connections);
+  const { initial, solution, ids, connections } = split;
   if (!solution.length) throw Error('Leave at least one part for the player to place.');
   requireCustomBuildPositions(buildArea, solution);
   const stock = customDraftStock(solution, initial.length, options.stock);
@@ -91,8 +84,10 @@ export function createCustomDraft(design: Blueprint, options: CustomDraftOptions
       ],
       inventory: stock.inventory,
       budget: stock.budget,
+      ...connections,
     },
     solution,
+    ...split.reference,
   };
   const issue = missionIssue(draft);
   if (issue) throw Error(issue);

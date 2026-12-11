@@ -14,9 +14,9 @@ export async function searchCustomAlternative(
   signal?: AbortSignal,
 ): Promise<CustomMissionSearchVerdict> {
   signal?.throwIfAborted();
-  const { challenge, placed } = decodePlayerAttempt(input);
+  const { challenge, placed, wires } = decodePlayerAttempt(input);
   const candidates = customSearchCandidates(challenge, placed);
-  if (!supportsCustomSearch(challenge, placed))
+  if (wires || !supportsCustomSearch(challenge, placed))
     throw Error('Nearby search requires one support part in a small delivery scene.');
   const initial = playerDesign(challenge, []);
   const initialIssue = mechanicalRunIssue(initial, -1);

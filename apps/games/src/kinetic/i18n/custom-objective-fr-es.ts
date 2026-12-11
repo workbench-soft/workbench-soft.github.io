@@ -30,6 +30,8 @@ export const objectiveFrEs: Record<'fr' | 'es', ObjectiveLangText> = {
       hint: 'Écris un indice avant de le partager.',
       solution: 'La solution partagée ne réussit pas la mission.',
       lineage: 'Choisis une de tes révisions précédentes.',
+      connection: 'Ces pièces ne peuvent pas être reliées.',
+      connectionBudget: 'Reste dans le budget de chaque type de connexion.',
     },
   },
   es: {
@@ -60,6 +62,8 @@ export const objectiveFrEs: Record<'fr' | 'es', ObjectiveLangText> = {
       hint: 'Escribe una pista antes de compartirla.',
       solution: 'La solución compartida no completa la misión.',
       lineage: 'Elige una de tus revisiones anteriores.',
+      connection: 'Estas piezas no se pueden conectar.',
+      connectionBudget: 'Mantén cada tipo de conexión dentro de su presupuesto.',
     },
   },
 };

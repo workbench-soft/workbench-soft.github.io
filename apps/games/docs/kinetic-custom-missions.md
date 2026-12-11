@@ -522,6 +522,38 @@ own. The library shows **Replaces your earlier revision** with its title and
 short ID. Earlier revisions, their links and community listings stay
 unchanged; drafts without a version link keep their revision IDs.
 
+### Connection budgets (P04/C04)
+
+A captured workshop may now hold connections: wires, gears and belts, ropes
+and hoists, springs, rigid joints and air hoses. Each captured connection
+becomes part of the reference solution, stored in capture order as
+`solutionWires` endpoint pairs on the generated part IDs. The draft sets a
+budget per connection kind (`wires`, `transmissions`, `ropes`, `springs`,
+`welds`, `hoses` on the level, as campaign levels do). By default each budget
+equals what the reference uses. The author may raise any of them up to the
+240 ceiling. A kind without a budget allows no connections.
+
+A file never states a connection's type. One shared builder,
+`machine-custom-connections.ts`, rebuilds each link from its endpoints with
+the campaign connection rules, then checks the per-kind budgets. Rope,
+spring and joint lengths follow the part positions. A draft
+whose rebuilt type differs from the captured one is rejected. Reference
+validation, player tests, imported attempts, remixes and server publication
+all use that builder. Nearby search stays limited to attempts without
+connections.
+
+Players see the remaining budget per kind. **Connect parts** picks two parts,
+starting or added, and adds the connection the rules allow. Each connection
+can be removed, and removing a part removes its connections. Attempts,
+checkpoints, recovery, the author-shared solution and private remixes carry
+connections as `wires` endpoint pairs. `verifyCustomPublication` replays the
+author attempt and a shared solution with their connections and keeps them
+in the reference proof.
+
+Drafts, player files, attempts and revisions without connections omit every
+new field, so their canonical shape and revision IDs are unchanged. New
+messages ship in all nine app languages.
+
 ### Workshop profile erasure boundary (internal)
 
 An internal room-only POST can remove every pending or already delivered

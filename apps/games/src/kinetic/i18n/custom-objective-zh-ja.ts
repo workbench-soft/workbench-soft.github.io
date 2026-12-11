@@ -30,6 +30,8 @@ export const objectiveZhJa: Record<'zh' | 'ja', ObjectiveLangText> = {
       hint: '请先写好提示再共享。',
       solution: '共享的解法无法完成任务。',
       lineage: '请选择你自己之前的一个修订版。',
+      connection: '这些部件之间不能连接。',
+      connectionBudget: '每种连接的数量不能超过其预算。',
     },
   },
   ja: {
@@ -60,6 +62,8 @@ export const objectiveZhJa: Record<'zh' | 'ja', ObjectiveLangText> = {
       hint: '共有する前にヒントを書いてください。',
       solution: '共有した解答ではミッションを達成できません。',
       lineage: '自分の以前のリビジョンを選んでください。',
+      connection: 'これらのパーツは接続できません。',
+      connectionBudget: '各種類の接続は予算内に収めてください。',
     },
   },
 };
