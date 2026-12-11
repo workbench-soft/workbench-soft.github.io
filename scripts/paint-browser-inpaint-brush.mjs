@@ -33,13 +33,16 @@ export async function verifyInpaintBrush(browser, url, axe) {
     if (process.env.PAINT_BROWSER_DIST === '1') {
       assert.equal(await page.locator('#aiDialog[data-paint-react]').count(), 1);
       assert.equal(await page.locator('#aiDialog[data-paint-modal]').count(), 0);
+      assert.equal(await page.locator('#aiMode').getAttribute('aria-describedby'), 'aiModeGuide');
+      assert.equal(await page.locator('#aiModeGuide').getAttribute('role'), 'status');
     }
     await page.locator('#aiMode').selectOption('texture');
     assert.equal(await page.locator('#aiBlendField').isVisible(), true);
-    assert.match(await page.locator('#aiModeGuide').textContent(), /matching intact background/);
+    assert.match(await page.locator('#aiModeGuide').textContent(), /matching intact background.*Nothing is uploaded/);
     await page.locator('#aiBlend').selectOption('strong');
     await page.locator('#aiMode').selectOption('local');
     assert.equal(await page.locator('#aiBlendField').isVisible(), false);
+    assert.match(await page.locator('#aiModeGuide').textContent(), /No upload or account required/);
     await page.locator('#aiMode').selectOption('texture');
     assert.equal(await page.locator('#aiBlend').inputValue(), 'strong');
     await page.locator('#aiMode').selectOption('local');

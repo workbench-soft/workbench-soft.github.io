@@ -44,6 +44,15 @@ export async function verifyPrivateInpaintRetry(browser, url, axe) {
     await page.locator('#aiFillSelection').click();
     await page.waitForFunction(() => !document.querySelector('#aiGeminiOption').disabled);
     await page.locator('#aiMode').selectOption('gemini');
+    if (process.env.PAINT_BROWSER_DIST === '1') {
+      assert.equal(await page.locator('#aiMode').getAttribute('aria-describedby'), 'aiModeGuide');
+      assert.equal(await page.locator('#aiModeGuide').getAttribute('role'), 'status');
+    }
+    assert.match(
+      await page.locator('#aiModeGuide').textContent(),
+      /selected region and surrounding context are uploaded/,
+    );
+    assert.equal(payloads.length, 0, 'Choosing a method does not send artwork');
     const prompt = 'Replace the defect with blue background';
     await page.locator('#aiPrompt').fill(prompt);
     const generate = page.locator('#aiGenerate');

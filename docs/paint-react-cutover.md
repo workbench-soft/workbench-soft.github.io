@@ -173,6 +173,14 @@ browser regression simulates private availability, checks both descriptions
 and returns to a local model without invoking inference or uploading images.
 Actual private inference and physical-device acceptance remain separate.
 
+### Inpaint method disclosure (P01/P21)
+
+The compiled React method selector references its existing processing guide. Changes to the
+local or private method are exposed through a status region. The floating brush and modal
+private-provider browser regressions check the association, local no-upload guidance and
+private crop/context upload guidance before generation. The private provider is simulated;
+actual inference and physical assistive-technology acceptance remain separate.
+
 ## Physical Windows acceptance
 
 Use a disposable test image/project; do not clear the browser profile, IndexedDB or existing model cache. On the actual Windows device, start PowerShell in the workspace root. With internet connected, launch the normal Paint shortcut or run:
