@@ -1,0 +1,41 @@
+import type { SessionPanelText } from './en.ts';
+
+/** Korean text for `session-panel-copy.ts`. */
+export default {
+  undo: '실행 취소',
+  redo: '다시 실행',
+  retained: {
+    one: '거부된 편집 {n}개를 로컬에 보관했습니다.',
+    few: '거부된 편집 {n}개를 로컬에 보관했습니다.',
+    many: '거부된 편집 {n}개를 로컬에 보관했습니다.',
+    other: '거부된 편집 {n}개를 로컬에 보관했습니다.',
+  },
+  noneSaved: '저장된 거부 편집이 없습니다.',
+  readFailed: '저장된 편집을 읽지 못했습니다. 다시 시도하세요.',
+  rejectedTitle: '저장된 거부 편집',
+  loading: '불러오는 중…',
+  load: '저장된 편집 불러오기',
+  chooseSaved: '저장된 편집 선택',
+  chooseEdit: '편집 선택',
+  historyAction: '저장된 기록 작업',
+  connectionOrPart: '연결 또는 부품',
+  reviewHistory: '기록 작업 검토',
+  reviewRetry: '검토 후 다시 시도',
+  original: '원본 편집 데이터(선택해 복사하면 백업으로 보관할 수 있습니다)',
+  speedSummary: '{speed}×, 시뮬레이션 속도와 시간',
+  timing: '시뮬레이션 시간',
+  speed: '시뮬레이션 속도',
+  quarter: '4분의 1 속도',
+  half: '절반 속도',
+  normal: '보통 속도',
+  double: '2배 속도',
+  physics: '물리는 시뮬레이션 1초당 고정 60단계로 계산됩니다.',
+  stepHelp:
+    '일시 정지 중 “단계”는 1/60초씩 진행합니다. 실행은 활성 또는 시뮬레이션 120초에 끝납니다. “초기화”는 1× 속도로 편집으로 돌아갑니다.',
+  notice: '작업대 알림',
+  openAria: '공유 미션 열기',
+  sharedIntro: '계정 없이 검증된 사용자 미션을 열 수 있습니다. 시도는 이 기기에만 남습니다.',
+  linkLabel: '미션 접근 링크 또는 코드',
+  open: '공유 미션 열기',
+  secretNote: '여기서 링크를 열었다면 비밀 값은 주소 표시줄에서 지워졌습니다. 다시 열려면 원래 링크를 보관하세요.',
+} satisfies SessionPanelText;

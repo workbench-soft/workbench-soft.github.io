@@ -3,9 +3,11 @@ import { useSharedMission } from '../../kinetic/use-shared-mission.ts';
 import { CustomMissionViewer } from './CustomMissionViewer.tsx';
 import { CustomPlayerPanel } from './CustomPlayerPanel.tsx';
 import { CustomSharedEditor } from './CustomSharedEditor.tsx';
+import { sessionPanelCopy } from './session-panel-copy.ts';
 
 export function SharedMissionPage({ client }: { client?: CustomShareClient }) {
   const { input, setInput, session, setSession, message, busy, open } = useSharedMission(client);
+  const t = sessionPanelCopy();
   if (session?.mode === 'editor')
     return (
       <CustomSharedEditor
@@ -21,8 +23,8 @@ export function SharedMissionPage({ client }: { client?: CustomShareClient }) {
       <CustomPlayerPanel challenge={session.challenge} onClose={() => setSession(undefined)} />
     );
   return (
-    <section aria-label="Open shared mission">
-      <p>Open a verified custom mission without an account. Your attempt remains local to this device.</p>
+    <section aria-label={t.openAria} lang={t.lang}>
+      <p>{t.sharedIntro}</p>
       <form
         onSubmit={(event) => {
           event.preventDefault();
@@ -30,7 +32,7 @@ export function SharedMissionPage({ client }: { client?: CustomShareClient }) {
         }}
       >
         <label>
-          Mission access link or code
+          {t.linkLabel}
           <input
             type="password"
             autoComplete="off"
@@ -41,14 +43,11 @@ export function SharedMissionPage({ client }: { client?: CustomShareClient }) {
           />
         </label>
         <button type="submit" disabled={busy || !input.trim()}>
-          Open shared mission
+          {t.open}
         </button>
       </form>
       <output aria-live="polite">{message}</output>
-      <p>
-        If a link was opened here, its secret has been removed from the address bar. Keep the original link to reopen
-        it.
-      </p>
+      <p>{t.secretNote}</p>
     </section>
   );
 }

@@ -1,3 +1,5 @@
+import { progressPanelCopy } from './progress-panel-copy.ts';
+
 type Props = {
   busy: boolean;
   confirming: boolean;
@@ -7,23 +9,21 @@ type Props = {
 };
 
 export function ProgressClear({ busy, confirming, onRequest, onCancel, onConfirm }: Props) {
+  const t = progressPanelCopy();
   return (
     <>
       <button type="button" disabled={busy} onClick={onRequest}>
-        Clear progress on this device
+        {t.clear}
       </button>
       {confirming && (
-        <section aria-label="Confirm local progress deletion">
-          <p>
-            Delete local completion history and result notes? Export first to keep a copy. Projects and room progress
-            stay.
-          </p>
-          <p>Verified room completions may return when you reopen that room.</p>
+        <section aria-label={t.clearAria} lang={t.lang}>
+          <p>{t.clearWarn}</p>
+          <p>{t.clearReturn}</p>
           <button type="button" disabled={busy} onClick={onConfirm}>
-            Confirm clear local progress
+            {t.confirmClear}
           </button>
           <button type="button" disabled={busy} onClick={onCancel}>
-            Keep local progress
+            {t.keep}
           </button>
         </section>
       )}
