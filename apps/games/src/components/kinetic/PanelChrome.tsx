@@ -1,8 +1,10 @@
-import type { CSSProperties } from 'preact';
 import type { PanelId } from '../../kinetic/panel-model.ts';
 import type { PanelController } from '../../kinetic/panel-controller.ts';
 import { PlacementRailMount } from './PlacementRailMount.tsx';
 import { HistoryMount } from './HistoryMount.tsx';
+import { fill } from '../../kinetic/i18n/define.ts';
+import { partsPanelCopy } from './parts-panel-copy.ts';
+export { panelStyle } from './panel-style.ts';
 
 export type PanelActions = {
   toggle: (id: PanelId) => void;
@@ -11,24 +13,25 @@ export type PanelActions = {
   resizeKey: (id: PanelId, event: KeyboardEvent) => void;
   swipe: (id: PanelId, event: PointerEvent) => void;
 };
-export const panelName = (id: PanelId) => (id === 'library' ? 'Parts' : 'Inspector');
+export const panelName = (id: PanelId) => (id === 'library' ? partsPanelCopy().parts : partsPanelCopy().inspector);
 type Props = { id: PanelId; model: PanelController['model']; actions?: PanelActions };
 
 export function PanelHeader({ id, actions, compact = false }: Pick<Props, 'id' | 'actions'> & { compact?: boolean }) {
   const Heading = id === 'library' ? 'h1' : 'h2';
+  const t = partsPanelCopy();
   return (
-    <div class="panel-header">
+    <div class="panel-header" lang={t.lang}>
       <div class="panel-grip" aria-hidden="true" onPointerDown={(e) => actions?.swipe(id, e)} />
       <Heading id={id + '-title'} tabIndex={-1}>
-        {id === 'library' ? 'Parts library' : 'Inspector'}
+        {id === 'library' ? t.library : t.inspector}
       </Heading>
       <button
         id={'close-' + id}
         type="button"
-        aria-label={compact ? 'Back to mechanism — close ' + panelName(id) : 'Close ' + panelName(id)}
+        aria-label={fill(compact ? t.backClose : t.closeNamed, { name: panelName(id) })}
         onClick={() => actions?.close(id)}
       >
-        {compact ? 'Back to mechanism' : 'Close'}
+        {compact ? t.back : t.close}
       </button>
     </div>
   );
@@ -37,6 +40,7 @@ export function PanelHeader({ id, actions, compact = false }: Pick<Props, 'id' |
 // The ARIA window-splitter is focusable; a native thematic hr is non-interactive.
 /* oxlint-disable jsx-a11y/prefer-tag-over-role */
 export function PanelSeparator({ id, model, actions }: Props) {
+  const t = partsPanelCopy();
   return (
     <div
       id={id + '-resizer'}
@@ -47,12 +51,13 @@ export function PanelSeparator({ id, model, actions }: Props) {
       hidden={model.compact || !model.visible[id]}
       aria-orientation="vertical"
       aria-labelledby={id + '-title'}
-      title="Drag or use the arrow keys to resize. Enter closes this panel."
+      title={t.resize}
+      lang={t.lang}
       aria-controls={id + '-panel'}
       aria-valuemin={model.limits[id].min}
       aria-valuemax={model.limits[id].max}
       aria-valuenow={model.widths[id]}
-      aria-valuetext={model.widths[id] + ' pixels'}
+      aria-valuetext={fill(t.pixels, { n: model.widths[id] })}
       onPointerDown={(e) => actions?.resize(id, e)}
       onKeyDown={(e) => actions?.resizeKey(id, e)}
     />
@@ -66,7 +71,7 @@ export function PanelControls({ model, actions }: Omit<Props, 'id'>) {
       id="panel-controls"
       class="panel-controls"
       data-narrow={model.canvasWidth <= 380}
-      aria-label="Workshop panels and edit history"
+      aria-label={partsPanelCopy().panels}
     >
       <HistoryMount />
       {(['library', 'inspector'] as const).map((id) => (
@@ -85,14 +90,4 @@ export function PanelControls({ model, actions }: Omit<Props, 'id'>) {
       <PlacementRailMount />
     </nav>
   );
-}
-
-export function panelStyle(model: PanelController['model']): CSSProperties {
-  return {
-    '--library-width': model.widths.library + 'px',
-    '--inspector-width': model.widths.inspector + 'px',
-    '--panel-drag-y': model.offset + 'px',
-    top: model.top + 'px',
-    ...(model.height === null ? {} : { height: model.height + 'px' }),
-  };
 }

@@ -2,6 +2,8 @@ import { useState } from 'preact/hooks';
 import type { InstanceParameter } from '../../shared/machine-instance-parameters.ts';
 import { settingLabel } from '../../kinetic/genre-shape-copy.ts';
 import { settingError, settingRange, settingValue, UNCHANGED_SETTING } from '../../kinetic/part-setting-value.ts';
+import { fill } from '../../kinetic/i18n/define.ts';
+import { partsPanelCopy } from './parts-panel-copy.ts';
 
 type Props = {
   parameter: InstanceParameter;
@@ -18,9 +20,11 @@ export function PartSettingsPanel({ parameter, fieldId = 'part-setting', initial
   const [attempted, setAttempted] = useState(false);
   const parsed = settingValue(parameter, value);
   const error = settingError(parameter, parsed);
+  const t = partsPanelCopy();
   return (
     <form
       class="precise-panel"
+      lang={t.lang}
       noValidate
       onSubmit={(event) => {
         event.preventDefault();
@@ -37,7 +41,7 @@ export function PartSettingsPanel({ parameter, fieldId = 'part-setting', initial
       }}
     >
       <div class="precise-field">
-        <label htmlFor={fieldId}>{live ? 'Live switch state' : settingLabel(parameter)}</label>
+        <label htmlFor={fieldId}>{live ? t.liveSwitch : settingLabel(parameter)}</label>
         {parameter.kind === 'boolean' ? (
           <select
             id={fieldId}
@@ -45,8 +49,8 @@ export function PartSettingsPanel({ parameter, fieldId = 'part-setting', initial
             disabled={!enabled}
             onChange={(event) => setValue(event.currentTarget.value)}
           >
-            <option value="0">OFF</option>
-            <option value="1">ON</option>
+            <option value="0">{t.off}</option>
+            <option value="1">{t.on}</option>
           </select>
         ) : (
           <>
@@ -68,9 +72,11 @@ export function PartSettingsPanel({ parameter, fieldId = 'part-setting', initial
           </>
         )}
       </div>
-      {parameter.key === 'delayTicks' && !error ? <output>{Math.round((parsed / 60) * 1000) / 1000} s</output> : null}
+      {parameter.key === 'delayTicks' && !error ? (
+        <output>{fill(t.seconds, { n: Math.round((parsed / 60) * 1000) / 1000 })}</output>
+      ) : null}
       <button type="submit" disabled={!enabled || value === String(initial)}>
-        {live ? 'Set switch' : 'Apply setting'}
+        {live ? t.setSwitch : t.apply}
       </button>
       <output id={fieldId + '-status'}>{status}</output>
     </form>

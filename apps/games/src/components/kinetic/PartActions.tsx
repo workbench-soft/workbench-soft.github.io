@@ -1,4 +1,5 @@
 import type { PartActionModel } from '../../kinetic/part-action-model.ts';
+import { partsPanelCopy } from './parts-panel-copy.ts';
 
 export type PartAction =
   | 'place'
@@ -13,6 +14,7 @@ export type PartAction =
 type Props = { model: PartActionModel; onAction: (action: PartAction) => void };
 
 export function MovePart({ model, onAction }: Props) {
+  const t = partsPanelCopy();
   return (
     <>
       {model.moveNote && (
@@ -20,35 +22,35 @@ export function MovePart({ model, onAction }: Props) {
           {model.moveNote}
         </p>
       )}
-      <fieldset class="nudge" aria-label={model.group ? 'Move selected parts' : 'Move selected part'}>
-        <button id="move-left" aria-label="Move left" disabled={!model.canMove} onClick={() => onAction('left')}>
+      <fieldset class="nudge" aria-label={model.group ? t.moveParts : t.movePart}>
+        <button id="move-left" aria-label={t.left} disabled={!model.canMove} onClick={() => onAction('left')}>
           ←
         </button>
-        <button id="move-up" aria-label="Move up" disabled={!model.canMove} onClick={() => onAction('up')}>
+        <button id="move-up" aria-label={t.up} disabled={!model.canMove} onClick={() => onAction('up')}>
           ↑
         </button>
-        <button id="move-down" aria-label="Move down" disabled={!model.canMove} onClick={() => onAction('down')}>
+        <button id="move-down" aria-label={t.down} disabled={!model.canMove} onClick={() => onAction('down')}>
           ↓
         </button>
-        <button id="move-right" aria-label="Move right" disabled={!model.canMove} onClick={() => onAction('right')}>
+        <button id="move-right" aria-label={t.right} disabled={!model.canMove} onClick={() => onAction('right')}>
           →
         </button>
       </fieldset>
-      <dl class="pose-readout" aria-label={model.group ? 'Primary part pose' : 'Selected part pose'}>
+      <dl class="pose-readout" lang={t.lang} aria-label={model.group ? t.primaryPose : t.pose}>
         <div>
-          <dt>Position X</dt>
+          <dt>{t.posX}</dt>
           <dd>
             <output id="pos-x">{model.x}</output>
           </dd>
         </div>
         <div>
-          <dt>Position Y</dt>
+          <dt>{t.posY}</dt>
           <dd>
             <output id="pos-y">{model.y}</output>
           </dd>
         </div>
         <div>
-          <dt>Rotation</dt>
+          <dt>{t.rotation}</dt>
           <dd>
             <output id="angle">{model.angle}</output>
           </dd>
