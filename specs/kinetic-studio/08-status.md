@@ -2476,7 +2476,12 @@ Remaining W12 work:
 
 Local evidence: the new tests pass (budget 8, fuzz and route 31, script 6); a 4,000-case protocol fuzz passed. Main checks and the Games deploy for these merges were not inspected in this session.
 
-Open: an ingress rate limit on `machine-private/create` and `fork` (needs new `ratelimits` bindings and deploy verification), a script Content Security Policy, production load, eviction and WAN gates, and live verification of the write budget against daily analytics. #392 and #408 stay open.
+Later the same day:
+
+- [#1771](https://github.com/workbench-soft/workbench-soft.github.io/pull/1771): private room creation and forks limited to 20 a minute per source network (`ROOM_CREATE_LIMIT`, HMAC key, 429 with the message in all 9 languages); the deploy check requires the binding.
+- [#1786](https://github.com/workbench-soft/workbench-soft.github.io/pull/1786): `script-src 'self' 'wasm-unsafe-eval'`, the visit counter host and the SHA-256 of every built inline script. A local Worker served the build; six pages, the Kinetic editor included, loaded in Chromium with no policy violation.
+
+Open: production load, eviction and WAN gates, and live verification of the write budget and the room creation limit against daily analytics. #392 and #408 stay open.
 
 ## 2026-12-11 — W12 custom-mission and community UI in 9 languages
 
