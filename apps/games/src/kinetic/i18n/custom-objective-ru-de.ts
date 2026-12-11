@@ -29,6 +29,7 @@ export const objectiveRuDe: Record<'ru' | 'de', ObjectiveLangText> = {
       reveal: 'Выберите, что могут открыть игроки.',
       hint: 'Напишите подсказку, прежде чем делиться ею.',
       solution: 'Общее решение не выполняет миссию.',
+      lineage: 'Выберите одну из своих прежних ревизий.',
     },
   },
   de: {
@@ -58,6 +59,7 @@ export const objectiveRuDe: Record<'ru' | 'de', ObjectiveLangText> = {
       reveal: 'Wähle, was Spieler aufdecken dürfen.',
       hint: 'Schreibe einen Hinweis, bevor du ihn teilst.',
       solution: 'Die geteilte Lösung erfüllt die Mission nicht.',
+      lineage: 'Wähle eine deiner früheren Revisionen.',
     },
   },
 };

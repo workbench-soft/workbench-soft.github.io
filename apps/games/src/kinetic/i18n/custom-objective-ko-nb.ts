@@ -29,6 +29,7 @@ export const objectiveKoNb: Record<'ko' | 'nb', ObjectiveLangText> = {
       reveal: '플레이어가 볼 수 있는 것을 고르세요.',
       hint: '공유하기 전에 힌트를 작성하세요.',
       solution: '공유한 해답으로는 미션을 완료할 수 없습니다.',
+      lineage: '자신의 이전 리비전 중 하나를 고르세요.',
     },
   },
   nb: {
@@ -58,6 +59,7 @@ export const objectiveKoNb: Record<'ko' | 'nb', ObjectiveLangText> = {
       reveal: 'Velg hva spillere kan vise.',
       hint: 'Skriv et hint før du deler det.',
       solution: 'Den delte løsningen fullfører ikke oppdraget.',
+      lineage: 'Velg en av dine tidligere revisjoner.',
     },
   },
 };

@@ -4,12 +4,10 @@ import { copyPart, hasMechanicalSettings } from './machine-part-settings.ts';
 import { isMissionRecord, matchesMissionValue } from './machine-custom-canonical.ts';
 import { customMissionText } from './machine-custom-draft.ts';
 import { objectiveError } from './machine-custom-goals.ts';
-import type { Authored } from './machine-puzzle-builder.ts';
 
 // The author chooses, per draft, whether players may open the hint or the whole reference.
 export type CustomReveal = 'hint' | 'solution';
 export type RevealField = { reveal?: CustomReveal };
-export type AuthoredReveal = Authored & RevealField;
 export type PlayerReveal = { hint?: string; solution?: Part[] };
 
 export function customRevealField(reveal: unknown, hint: string): RevealField {

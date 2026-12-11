@@ -8,16 +8,18 @@ import { playerGoal } from './machine-custom-goals.ts';
 import { REPLAY_ENGINE } from './machine-checkpoint.ts';
 import type { Inventory, Level } from './machine-level-types.ts';
 import { playerReveal, type PlayerReveal } from './machine-custom-reveal.ts';
+import { customLineageField, type LineageField } from './machine-custom-lineage.ts';
 
-export type PlayerChallenge = PlayerReveal & {
-  schemaVersion: 1;
-  sourceRevisionId?: string;
-  kind: 'kinetic-player-challenge';
-  engine: typeof REPLAY_ENGINE;
-  maxTicks: number;
-  buildArea?: CustomBuildArea;
-  level: Pick<Level, 'title' | 'description' | 'parts' | 'goals' | 'budget'> & { inventory: Inventory };
-};
+export type PlayerChallenge = PlayerReveal &
+  LineageField & {
+    schemaVersion: 1;
+    sourceRevisionId?: string;
+    kind: 'kinetic-player-challenge';
+    engine: typeof REPLAY_ENGINE;
+    maxTicks: number;
+    buildArea?: CustomBuildArea;
+    level: Pick<Level, 'title' | 'description' | 'parts' | 'goals' | 'budget'> & { inventory: Inventory };
+  };
 
 // Call only with a canonical draft. The hint and solution reach players only when the author chose so.
 export function playerChallengeFromDraft(draft: PrivateMissionDraft): PlayerChallenge {
@@ -39,6 +41,7 @@ export function playerChallengeFromDraft(draft: PrivateMissionDraft): PlayerChal
       inventory: { ...inventory },
     },
     ...playerReveal(draft.reveal, draft.level.hint ?? '', draft.solution),
+    ...customLineageField(draft.previousRevisionId),
   };
   return challenge;
 }

@@ -512,6 +512,16 @@ publication replays a shared solution and rejects the revision when it fails
 the mission. Decoding rejects forged help: empty hints, foreign part IDs or
 more parts than the budget.
 
+### Versions of your own revisions (P04/S02)
+
+In **Your verified private missions**, select a revision and open its private
+draft file to start a new version. The draft names the selected revision as
+`previousRevisionId`, which becomes part of the new immutable revision.
+Publication rejects a version whose earlier revision the same profile does not
+own. The library shows **Replaces your earlier revision** with its title and
+short ID. Earlier revisions, their links and community listings stay
+unchanged; drafts without a version link keep their revision IDs.
+
 ### Workshop profile erasure boundary (internal)
 
 An internal room-only POST can remove every pending or already delivered

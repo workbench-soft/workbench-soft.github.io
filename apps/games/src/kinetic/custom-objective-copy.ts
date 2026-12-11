@@ -31,6 +31,7 @@ const en = {
     reveal: 'Choose what players may reveal.',
     hint: 'Write a hint before sharing it with players.',
     solution: 'The shared solution does not complete the mission.',
+    lineage: 'Choose one of your own earlier revisions.',
   },
 };
 export type ObjectiveText = typeof en;

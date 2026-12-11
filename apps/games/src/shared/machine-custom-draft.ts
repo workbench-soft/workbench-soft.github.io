@@ -6,10 +6,11 @@ import { missionIssue } from './machine-mission-validation.ts';
 import { CUSTOM_DRAFT_TICK_LIMIT, customTickLimit } from './machine-custom-time.ts';
 import { customBuildArea, requireCustomBuildPositions, type CustomBuildArea } from './machine-custom-build-area.ts';
 import { customDraftStock, type CustomStock } from './machine-custom-stock.ts';
-import { customRevealField, type AuthoredReveal, type RevealField } from './machine-custom-reveal.ts';
+import { draftFields, type AuthoredFields, type DraftFields } from './machine-custom-draft-fields.ts';
+export { draftFieldsFrom } from './machine-custom-draft-fields.ts';
 import { customExtraGoalIds, customExtraGoals, deliverGoal, type CustomExtraGoal } from './machine-custom-goals.ts';
 
-export type CustomDraftOptions = RevealField & {
+export type CustomDraftOptions = DraftFields & {
   buildArea?: CustomBuildArea;
   stock?: CustomStock;
   extraGoals?: readonly CustomExtraGoal[];
@@ -23,7 +24,7 @@ export type CustomDraftOptions = RevealField & {
   x: number;
   y: number;
 };
-export type PrivateMissionDraft = AuthoredReveal & {
+export type PrivateMissionDraft = AuthoredFields & {
   schemaVersion: 1;
   visibility: 'private';
   buildArea?: CustomBuildArea;
@@ -95,5 +96,5 @@ export function createCustomDraft(design: Blueprint, options: CustomDraftOptions
   };
   const issue = missionIssue(draft);
   if (issue) throw Error(issue);
-  return { ...draft, ...customRevealField(options.reveal, options.hint) };
+  return { ...draft, ...draftFields(options) };
 }
