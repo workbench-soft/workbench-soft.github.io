@@ -1,5 +1,5 @@
 import { useState } from 'preact/hooks';
-import { getLevel } from '../../shared/machine-levels.ts';
+import { missionTitle } from '../../kinetic/mission-level-text.ts';
 import { privateRoom } from '../../kinetic/room-address.ts';
 import type { RecentProject } from '../../kinetic/recent-project-record.ts';
 
@@ -38,7 +38,7 @@ export function RecentProjects({ current, projects, failed, onOpen, onForget, on
         {projects.map((project) => (
           <li key={project.room}>
             <span>
-              {getLevel(project.level)?.title ?? 'Sandbox'} · {privateRoom(project.room) ? 'Private' : 'Public'}
+              {missionTitle(project.level) ?? 'Sandbox'} · {privateRoom(project.room) ? 'Private' : 'Public'}
               {project.won ? ' · Completed' : ''}
               <small> · {new Date(project.lastSeen).toLocaleString()}</small>
             </span>

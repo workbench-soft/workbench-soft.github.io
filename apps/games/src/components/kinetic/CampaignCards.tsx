@@ -5,6 +5,7 @@ import { chapterCopy } from '../../kinetic/chapter-copy.ts';
 import { MissionStarsLine } from './MissionStarsLine.tsx';
 import { difficultyName, mapCopy } from '../../kinetic/map-copy.ts';
 import { fill } from '../../kinetic/i18n/define.ts';
+import { campaignMissionText } from '../../kinetic/mission-campaign-text.ts';
 
 type Props = {
   missions: CampaignMission[];
@@ -37,8 +38,8 @@ export function CampaignCards({ missions, completed, records, skips, current, co
                 const record = records.find((entry) => entry.level === mission.id);
                 return (
                   <article key={mission.id} class="campaign-card" data-campaign-card={mission.id}>
-                    <h4>{mission.title}</h4>
-                    <p>{mission.twist}</p>
+                    <h4>{campaignMissionText(mission).title}</h4>
+                    <p>{campaignMissionText(mission).twist}</p>
                     <p class="campaign-meta">
                       {difficultyName(t, mission.difficulty)} · {fill(t.minutes, { minutes: mission.estimateMinutes })}
                     </p>

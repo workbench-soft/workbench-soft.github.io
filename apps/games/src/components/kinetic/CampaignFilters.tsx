@@ -1,4 +1,6 @@
 import { CAMPAIGN_CHAPTERS, CURATED_CAMPAIGN } from '../../shared/machine-curated-campaign.ts';
+import { chapterCopy } from '../../kinetic/chapter-copy.ts';
+import { difficultyText } from '../../kinetic/mission-text.ts';
 import type { CampaignFilters as Filters } from '../../kinetic/campaign-browser-model.ts';
 
 type Props = { value: Filters; onChange: (next: Filters) => void };
@@ -23,7 +25,7 @@ export function CampaignFilters({ value, onChange }: Props) {
           <option value="">All chapters</option>
           {CAMPAIGN_CHAPTERS.map((chapter) => (
             <option key={chapter.id} value={String(chapter.id)}>
-              {chapter.title}
+              {chapterCopy(chapter.id).title}
             </option>
           ))}
         </select>
@@ -49,7 +51,9 @@ export function CampaignFilters({ value, onChange }: Props) {
         >
           <option value="">Any difficulty</option>
           {difficulties.map((difficulty) => (
-            <option key={difficulty}>{difficulty}</option>
+            <option key={difficulty} value={difficulty}>
+              {difficultyText(difficulty)}
+            </option>
           ))}
         </select>
       </label>

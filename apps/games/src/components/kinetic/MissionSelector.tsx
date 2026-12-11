@@ -1,5 +1,6 @@
 import { currentMissionOption, missionGroups } from '../../kinetic/mission-options.ts';
 import { missionCopy } from './mission-copy.ts';
+import { optionTitle } from '../../kinetic/mission-level-text.ts';
 
 type Props = { level: number; connected: boolean; onChoose: (level: number) => void };
 
@@ -29,7 +30,7 @@ export function MissionSelector({ level, connected, onChoose }: Props) {
           <optgroup key={group.label} label={group.label}>
             {group.options.map(({ id, label }) => (
               <option key={id} value={String(id)}>
-                {label}
+                {optionTitle(id, label)}
               </option>
             ))}
           </optgroup>

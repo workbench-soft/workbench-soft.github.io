@@ -1,7 +1,7 @@
 import { AUTHORED_LEVELS, authoredId } from '../../../shared/machine-authored-public.ts';
 import { AUTHORED } from '../../../shared/machine-authored.ts';
 import { LEVELS } from '../../../shared/machine-classics.ts';
-import { CAMPAIGN_CHAPTERS, CURATED_CAMPAIGN } from '../../../shared/machine-curated-campaign.ts';
+import { CURATED_CAMPAIGN } from '../../../shared/machine-curated-campaign.ts';
 import { CURATED_SOURCES } from '../../../shared/machine-curated-source.ts';
 import type { Level } from '../../../shared/machine-level-types.ts';
 import { DIFFICULTIES, templateText } from './templates.ts';
@@ -16,14 +16,11 @@ function levelText(out: MissionText, prefix: string, level: Level) {
 
 /**
  * Every English mission string the browser shows, keyed by a stable mission
- * id and field path. Generated missions use the templates beside this file.
+ * id and field path. Generated missions use the templates beside this file;
+ * chapter names live in `chapter-copy.ts`.
  */
 export function clientMissionText(): MissionText {
   const out: MissionText = {};
-  for (const chapter of CAMPAIGN_CHAPTERS) {
-    out['chapter.' + chapter.id + '.title'] = chapter.title;
-    out['chapter.' + chapter.id + '.description'] = chapter.description;
-  }
   for (const name of DIFFICULTIES) out['difficulty.' + name] = name;
   LEVELS.forEach((level, index) => levelText(out, 'classic.' + index, level));
   AUTHORED_LEVELS.forEach((level, index) => levelText(out, 'authored.' + authoredId(index), level));
@@ -45,4 +42,3 @@ export function finalHintText(): MissionText {
   for (const { level, metadata } of CURATED_SOURCES) out['campaign.' + ids.get(level) + '.hints.2'] = metadata.hints[2];
   return out;
 }
-

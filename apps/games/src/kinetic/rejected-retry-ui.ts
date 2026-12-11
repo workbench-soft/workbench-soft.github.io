@@ -1,7 +1,7 @@
 import type { EditorState } from './state.ts';
 import type { RejectedEdit } from './rejected-edit.ts';
 import { previewRetry } from './rejected-retry.ts';
-import { getLevel } from '../shared/machine-levels.ts';
+import { missionTitle } from './mission-level-text.ts';
 
 export function retryRejected(s: EditorState, draft: RejectedEdit): string {
   if (!s.connected || s.running || !s.member || s.member.role === 'viewer') return 'Editing is unavailable.';
@@ -10,7 +10,7 @@ export function retryRejected(s: EditorState, draft: RejectedEdit): string {
   }
   const preview = previewRetry(draft, s.design, s.level);
   if ('reason' in preview) return preview.reason;
-  const mission = getLevel(s.level)?.title ?? 'Free workshop';
+  const mission = missionTitle(s.level) ?? 'Free workshop';
   if (!confirm(preview.label + ' in ' + mission + '? This sends a new edit to everyone in the room.')) {
     return 'Retry cancelled.';
   }

@@ -8,6 +8,7 @@ import { filteredCampaign, initialCampaignFilters } from '../../kinetic/campaign
 import { recommendedPathMission } from '../../kinetic/campaign-map-model.ts';
 import type { RecentProject } from '../../kinetic/recent-project-record.ts';
 import { useCampaignSkips } from './use-campaign-skips.ts';
+import { campaignMissionText } from '../../kinetic/mission-campaign-text.ts';
 import type { GuestProfile } from '../../kinetic/guest-profile-client.ts';
 import type { CampaignRecord } from '../../kinetic/campaign-notebook.ts';
 
@@ -57,7 +58,7 @@ export function CuratedCampaign(props: Props) {
       />
       {recommendation && recommendation.id !== props.current && (
         <p class="campaign-recommendation">
-          Recommended: <strong>{recommendation.title}</strong>{' '}
+          Recommended: <strong>{campaignMissionText(recommendation).title}</strong>{' '}
           <button type="button" disabled={!props.connected} onClick={() => props.onChoose(recommendation.id)}>
             Start recommended mission
           </button>
