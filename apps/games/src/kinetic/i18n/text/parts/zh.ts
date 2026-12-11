@@ -5,6 +5,8 @@ import p3 from './zh-3.ts';
 import p4 from './zh-4.ts';
 import p5 from './zh-5.ts';
 import p6 from './zh-6.ts';
+import p7 from './zh-7.ts';
+import p8 from './zh-8.ts';
 
 /** Part names and descriptions in zh, merged from batches. */
-export default { ...p1, ...p2, ...p3, ...p4, ...p5, ...p6 } satisfies PartTexts;
+export default { ...p1, ...p2, ...p3, ...p4, ...p5, ...p6, ...p7, ...p8 } satisfies PartTexts;

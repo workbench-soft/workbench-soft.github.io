@@ -5,6 +5,8 @@ import p3 from './ko-3.ts';
 import p4 from './ko-4.ts';
 import p5 from './ko-5.ts';
 import p6 from './ko-6.ts';
+import p7 from './ko-7.ts';
+import p8 from './ko-8.ts';
 
 /** Part names and descriptions in ko, merged from batches. */
-export default { ...p1, ...p2, ...p3, ...p4, ...p5, ...p6 } satisfies PartTexts;
+export default { ...p1, ...p2, ...p3, ...p4, ...p5, ...p6, ...p7, ...p8 } satisfies PartTexts;
