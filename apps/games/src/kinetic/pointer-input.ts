@@ -1,3 +1,4 @@
+import { partEditCopy } from './part-edit-copy.ts';
 import type { EditorState } from './state.ts';
 import { world, zoom } from './viewport.ts';
 import { bindPointerMove } from './pointer-move.ts';
@@ -76,12 +77,12 @@ export function bindPointers(s: EditorState, shortcutsEnabled = () => true) {
     if (e.key === 'Escape') cancelPointers(s);
     else openKeyboardGroupMenu(s, e);
   });
-  window.addEventListener('blur', () => cancelPointers(s, 'Move cancelled because the workshop lost focus.'));
+  window.addEventListener('blur', () => cancelPointers(s, partEditCopy().lostFocus));
   s.board.addEventListener(
     'wheel',
     (e) => {
       e.preventDefault();
-      if (s.activePointer !== null || s.touch.points.size) cancelPointers(s, 'Gesture cancelled while zooming.');
+      if (s.activePointer !== null || s.touch.points.size) cancelPointers(s, partEditCopy().zoomCancel);
       s.velocity = { x: 0, y: 0 };
       const r = s.board.getBoundingClientRect();
       zoom(s, Math.exp(-e.deltaY * 0.0015), e.clientX - r.left, e.clientY - r.top);

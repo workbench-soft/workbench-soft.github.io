@@ -1,3 +1,4 @@
+import { partEditCopy } from './part-edit-copy.ts';
 import { instanceParameterValue, type InstanceParameter } from '../shared/machine-instance-parameters.ts';
 import { validPartSettings } from '../shared/machine-part-settings.ts';
 import { mirrored } from '../shared/machine-part-shape.ts';
@@ -30,7 +31,7 @@ export function applyPartSetting(
     !available ||
     Number(instanceParameterValue(current, available)) !== initial
   )
-    return 'Setting changed or editing is unavailable. Review the latest state.';
+    return partEditCopy().settingChanged;
   const error = settingError(available, value);
   if (error) return error;
   if (initial === value) return UNCHANGED_SETTING;
@@ -38,6 +39,6 @@ export function applyPartSetting(
     available.key === 'flip'
       ? mirrored(current)
       : { ...current, [available.key]: available.kind === 'boolean' ? value === 1 : value };
-  if (!validPartSettings(next)) return 'Review the current part settings before trying again.';
-  return s.send({ t: 'edit', part: next, base: current }) ? 'Setting change sent.' : 'Setting change not sent.';
+  if (!validPartSettings(next)) return partEditCopy().reviewSettings;
+  return s.send({ t: 'edit', part: next, base: current }) ? partEditCopy().settingSent : partEditCopy().settingNotSent;
 }

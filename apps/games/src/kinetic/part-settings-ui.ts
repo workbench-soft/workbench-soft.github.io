@@ -1,3 +1,4 @@
+import { partEditCopy } from './part-edit-copy.ts';
 import { h, render } from 'preact';
 import { PartSettingsPanel } from '../components/kinetic/PartSettingsPanel.tsx';
 import { instanceParameterValue, type InstanceParameter } from '../shared/machine-instance-parameters.ts';
@@ -26,8 +27,8 @@ function setting(s: EditorState, part: Part, parameter: InstanceParameter, index
     onApply: (value: number) => {
       if (live) {
         const command = runSwitchCommand(s, part.id, live.control, value);
-        if (!command) return 'Run or switch state changed. Review the latest values.';
-        return s.send(command) ? 'Switch command sent.' : 'Switch command not sent.';
+        if (!command) return partEditCopy().switchChanged;
+        return s.send(command) ? partEditCopy().switchSent : partEditCopy().switchNotSent;
       }
       return applyPartSetting(s, part.id, part.kind, parameter, initial, value);
     },
