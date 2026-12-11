@@ -13,7 +13,7 @@ on:
   # The code numbers of the Engineering section follow GitHub each night.
   schedule:
     - cron: '23 17 * * *'
-  # A property-trends web release starts a deploy, so its token needs no Actions write.
+  # A property-trends or Sky Altar web release starts a deploy, so its token needs no Actions write.
   release:
     types: [published]
 
@@ -27,9 +27,9 @@ concurrency:
 
 jobs:
   # The github-pages environment deploys only from main, and a release runs on its tag.
-  # So a property-trends web release starts this workflow again on main.
+  # So a property-trends or Sky Altar web release starts this workflow again on main.
   redeploy:
-    if: (github.event_name != 'pull_request' || vars.CHECKS_ON_BRANCHES == 'true') && (github.event_name == 'release' && startsWith(github.event.release.tag_name, 'property-trends-web-'))
+    if: (github.event_name != 'pull_request' || vars.CHECKS_ON_BRANCHES == 'true') && (github.event_name == 'release' && (startsWith(github.event.release.tag_name, 'property-trends-web-') || startsWith(github.event.release.tag_name, 'skyaltar-web-')))
     runs-on: ubuntu-latest
     permissions:
       actions: write
@@ -161,19 +161,25 @@ jobs:
           # AdSense reads /ads.txt. It holds the same publisher line as app-ads.txt.
           sudo cp app-ads.txt _site/ads.txt
           sudo cp -r langflip _site/
-      # property-trends publishes its web build with its data as a release here. The newest one goes under /property-trends/.
-      - name: Add Property Trends
+      # property-trends and skyaltar publish their web builds as releases here. The newest of each goes under its folder.
+      - name: Add Property Trends and the Sky Altar sky
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           # A failed list fails the build, so an API error can't publish the site without the section.
           tags=$(gh release list --repo "$GITHUB_REPOSITORY" --limit 200 --json tagName --jq '.[].tagName')
-          tag=$(printf '%s\n' "$tags" | grep '^property-trends-web-v' | sort -V | tail -n 1 || true)
-          if [ -n "$tag" ]; then
-            gh release download "$tag" --repo "$GITHUB_REPOSITORY" --pattern property-trends-web.tar.gz --dir "$RUNNER_TEMP"
-            sudo mkdir -p _site/property-trends
-            sudo tar -xzf "$RUNNER_TEMP/property-trends-web.tar.gz" -C _site/property-trends
-          fi
+          # Each line: tag prefix, archive name, folder under _site.
+          while read -r prefix archive folder; do
+            tag=$(printf '%s\n' "$tags" | grep "^$prefix" | sort -V | tail -n 1 || true)
+            if [ -n "$tag" ]; then
+              gh release download "$tag" --repo "$GITHUB_REPOSITORY" --pattern "$archive" --dir "$RUNNER_TEMP"
+              sudo mkdir -p "_site/$folder"
+              sudo tar -xzf "$RUNNER_TEMP/$archive" -C "_site/$folder"
+            fi
+          done <<'LIST'
+          property-trends-web-v property-trends-web.tar.gz property-trends
+          skyaltar-web-v skyaltar-web.tar.gz skyaltar/sky
+          LIST
       - if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:

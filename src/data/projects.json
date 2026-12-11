@@ -1275,6 +1275,10 @@
     "stack": ["Expo", "React Native", "Skia", "Astronomy Engine"],
     "links": [
       {
+        "href": "/skyaltar/sky/",
+        "label": "Open the sky"
+      },
+      {
         "href": "/skyaltar/astrology/",
         "label": "Astrology guide"
       },

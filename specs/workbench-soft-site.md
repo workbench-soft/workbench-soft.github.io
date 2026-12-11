@@ -626,3 +626,19 @@ The studio needed one public site for its apps and their installers.
 - **Acceptance** verify catalog and architecture parity, source limits, main
   checks and actual publication. Keep private audit and release evidence in
   the corresponding repositories.
+
+### 2026-12-12 The Sky Altar sky under /skyaltar/sky/
+
+- **Why** the owner asked for the live Sky Altar sky on the site. The app
+  already builds its sky for the web, so the site hosts that build.
+- **Changes**
+  - **`pages.yml`** the step that unpacks Property Trends now also unpacks
+    the newest `skyaltar-web-v*` release into `_site/skyaltar/sky/`, after
+    the Jekyll Sky Altar pages. No release means no folder. A Sky Altar web
+    release starts the `redeploy` job too.
+  - **Releases** the Release workflow of `skyaltar` publishes one on each
+    push to `main` that ships an APK, after a browser launch check.
+  - **Page** the Sky Altar card gets "Open the sky" as its first link, in
+    each of the 9 languages, and its Web platform links there.
+- **Limits** the first visit loads CanvasKit, about 7 MB, before the sky
+  shows.

@@ -13,6 +13,7 @@ const browserApps = new Set([
   'property-trends',
   'games',
   'tripforge',
+  'skyaltar',
 ]);
 
 /** Only associate links with a platform when the catalog explicitly supports that destination. */
