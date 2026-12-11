@@ -1,6 +1,7 @@
 import type { ComponentChildren } from 'preact';
 import { useState } from 'preact/hooks';
 import type { Part } from '../../shared/machine.ts';
+import type { ReferenceWire } from '../../shared/machine-puzzle-builder.ts';
 import type { PlayerChallenge } from '../../shared/machine-custom-player.ts';
 import type { PrivateMissionEditor } from '../../shared/machine-custom-draft-import.ts';
 import { remixCustomMission } from '../../shared/machine-custom-remix.ts';
@@ -14,12 +15,14 @@ type Props = { challenge: PlayerChallenge; revisionId: string; intro?: Component
 export function CustomSharedEditor({ challenge, revisionId, intro, onClose }: Props) {
   const [draft, setDraft] = useState<PrivateMissionEditor>();
   const [initial, setInitial] = useState<Part[]>();
+  const [initialWires, setInitialWires] = useState<ReferenceWire[]>();
   const [message, setMessage] = useState('');
   const t = customShareCopy();
-  function fork(placed: readonly Part[]) {
+  function fork(placed: readonly Part[], wires: readonly ReferenceWire[]) {
     try {
-      const editor = remixCustomMission(challenge, revisionId, placed);
+      const editor = remixCustomMission(challenge, revisionId, placed, wires);
       setInitial(editor.design.parts.slice(challenge.level.parts.length));
+      setInitialWires([...wires]);
       setDraft(editor);
       setMessage('');
     } catch (error) {
@@ -32,7 +35,7 @@ export function CustomSharedEditor({ challenge, revisionId, intro, onClose }: Pr
       {draft ? (
         <CustomMissionDraftPanel design={draft.design} initial={draft.options} onClose={() => setDraft(undefined)} />
       ) : (
-        <CustomPlayerPanel challenge={challenge} initial={initial} onRemix={fork} onClose={onClose} />
+        <CustomPlayerPanel {...{ challenge, initial, initialWires }} onRemix={fork} onClose={onClose} />
       )}
       <output aria-live="polite">{message}</output>
     </section>

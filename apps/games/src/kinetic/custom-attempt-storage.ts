@@ -1,4 +1,5 @@
 import { completed, result } from './outbox-idb.ts';
+import type { ReferenceWire } from '../shared/machine-puzzle-builder.ts';
 import { commitCustomAttempt, CUSTOM_ATTEMPT_STORE as STORE } from './custom-attempt-write.ts';
 export { CUSTOM_ATTEMPT_LIMIT } from './custom-attempt-write.ts';
 import { decodeCustomAttempt, newCustomAttempt, type SavedCustomAttempt } from './custom-attempt-record.ts';
@@ -37,14 +38,19 @@ export class CustomAttemptStorage {
     return { attempts: attempts.toSorted((a, b) => b.savedAt - a.savedAt), issues };
   }
 
-  async save(challenge: PlayerChallenge, placed: readonly Part[]) {
+  async save(challenge: PlayerChallenge, placed: readonly Part[], wires: readonly ReferenceWire[] = []) {
     if (this.kind !== 'checkpoint') throw customError('saveKind');
-    return commitCustomAttempt(this.db, newCustomAttempt(challenge, placed), false);
+    return commitCustomAttempt(this.db, newCustomAttempt(challenge, placed, undefined, wires), false);
   }
 
-  async writeRecovery(id: string, challenge: PlayerChallenge, placed: readonly Part[]) {
+  async writeRecovery(
+    id: string,
+    challenge: PlayerChallenge,
+    placed: readonly Part[],
+    wires: readonly ReferenceWire[] = [],
+  ) {
     if (this.kind !== 'recovery') throw customError('saveKind');
-    return commitCustomAttempt(this.db, newCustomAttempt(challenge, placed, id), true);
+    return commitCustomAttempt(this.db, newCustomAttempt(challenge, placed, id, wires), true);
   }
 
   async remove(id: string) {

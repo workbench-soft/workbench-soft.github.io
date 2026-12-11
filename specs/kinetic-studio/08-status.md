@@ -6,6 +6,21 @@
 evidence и незакрытыми критериями. Статусы PARTIAL, OPEN, VERIFIED;
 VERIFIED относится только к указанному vertical slice.
 
+## W12 / P04, C04 — бюджеты соединений в custom missions (2026-12-11 AEDT)
+
+- [#1730](https://github.com/workbench-soft/workbench-soft.github.io/pull/1730): черновик принимает мастерскую с соединениями, хранит
+  `solutionWires` и бюджет по видам (wires, transmissions, ropes, springs,
+  welds, hoses). Попытка несёт `wires`, `verifyCustomPublication` их
+  проигрывает. Черновики и ревизии без соединений сохраняют revision ID.
+- [#1735](https://github.com/workbench-soft/workbench-soft.github.io/pull/1735): автор захватывает мастерскую с соединениями и может поднять
+  бюджет каждого вида; тексты на 9 языках.
+- [#1732](https://github.com/workbench-soft/workbench-soft.github.io/pull/1732): 44 px цель у вложенных summary, community acceptance снова
+  проходит.
+- Player PR: игрок соединяет детали в пределах бюджета; checkpoint,
+  recovery, экспорт и remix сохраняют соединения. Nearby search работает
+  только для попыток без соединений.
+- PARTIAL: ручная проверка на устройстве и screen reader не проводилась.
+
 ## W01 / E04, W07 / U04 — timing и recovery (2026-12-07 UTC)
 
 - [#1164](https://github.com/workbench-soft/workbench-soft.github.io/pull/1164):
