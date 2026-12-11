@@ -31,6 +31,7 @@
 - Kinetic designs, missions, local projects and replays can mark a spatial 3D world with depth and a quaternion per part. Planar records keep their schema, hashes and replays. An older client that opens a spatial room is told to update instead of drawing a flat scene.
 
 - Stop high-ratio pulley blocks from paying out excess cable when a load reaches its sheave.
+- Kinetic queues up to 32 part edits behind one in flight and keeps them across reconnects and reloads. On reconnect the room says which ones it already saved; an edit it can no longer vouch for, and edits behind a refused one, become drafts to review.
 
 - Kinetic rooms answer a resume request with command receipts and a retention horizon, without a storage write. Clients drop frames from another round or after a sequence gap, and ask for a fresh snapshot instead.
 - Kinetic Studio adds Copy diagnostics in the Project panel and reports anonymous error codes, 3D graphics losses and reconnects, with no designs or room links.

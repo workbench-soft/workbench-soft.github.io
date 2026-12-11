@@ -12,6 +12,11 @@ import { settleGroupCopies } from './group-action-result.ts';
 import { inspector } from './inspector.ts';
 import { sendReplacement } from './run-outbox-ui.ts';
 import { placementText } from './terrain-reason.ts';
+import { outboxLink } from './outbox-socket.ts';
+import { parseResumeReceipts } from '../shared/machine-resume.ts';
+import { outboxQueueCopy } from './outbox-queue-copy.ts';
+import { readQueued } from './save-status-state.ts';
+import { QUEUE_LIMIT, QUEUEABLE } from './outbox-queue.ts';
 
 const controllers = new WeakMap<EditorState, DurableEditController>();
 const failures = new WeakSet<EditorState>();
@@ -27,7 +32,7 @@ export async function prepareOutbox(s: EditorState) {
       flight,
       storage,
       notice,
-      (status) => showSaveStatus(s, status),
+      (status, queued) => showSaveStatus(s, status, queued),
       (entry, receipt) => {
         if (settleGroupCopies(s, entry, receipt)) inspector(s);
       },
@@ -46,13 +51,7 @@ export function syncOutbox(s: EditorState, socket: WebSocket) {
   if (s.member?.role === 'viewer') return showSaveStatus(s, 'viewer');
   if (!s.member) return showSaveStatus(s, 'legacy');
   if (failures.has(s)) return showSaveStatus(s, 'error');
-  controllers.get(s)?.snapshot(s.revision, {
-    send: (command) => {
-      if (s.socket !== socket || socket.readyState !== WebSocket.OPEN) throw new Error('Socket closed');
-      socket.send(JSON.stringify(command));
-    },
-    reconnect: () => socket.close(),
-  });
+  controllers.get(s)?.snapshot(s.revision, outboxLink(s, socket));
   if (!supportsVersionedEdits(s.revision)) showSaveStatus(s, 'unsupported');
 }
 
@@ -68,6 +67,11 @@ export function receiveEditResult(s: EditorState, value: unknown) {
   if (result?.t === 'edit-reject' && result.code) notice(placementText(result.code, s.level));
 }
 
+export function receiveResumeReceipts(s: EditorState, value: unknown) {
+  const answer = parseResumeReceipts(value);
+  if (answer) controllers.get(s)?.receipts(answer);
+}
+
 // undefined means legacy transport may handle the message. Never downgrade an authenticated edit.
 export function sendDurable(s: EditorState, value: object): boolean | undefined {
   if (!('t' in value) || value.t === 'cursor') return;
@@ -78,8 +82,10 @@ export function sendDurable(s: EditorState, value: object): boolean | undefined 
     return false;
   }
   const controller = controllers.get(s);
-  if (!controller || controller.blocked) {
-    notice('Waiting for local command storage or the previous edit. Please try again.');
+  const queueable = 't' in value && QUEUEABLE.has(value.t as string);
+  if (!controller || !controller.accepting || (controller.blocked && !queueable)) {
+    const full = queueable && readQueued(s) >= QUEUE_LIMIT;
+    notice(full ? outboxQueueCopy().full : 'Waiting for local command storage or the previous edit. Please try again.');
     return false;
   }
   const replacement = sendReplacement(s, value);
