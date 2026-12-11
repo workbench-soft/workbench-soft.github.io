@@ -33,7 +33,8 @@ export function libraryFamily(kind: Kind): LibraryFamily {
     return 'linkages';
   if (part.motor !== undefined || part.drive !== undefined || part.belt !== undefined) return 'motors';
   if (part.category === 'Payload') return 'blocks';
-  return part.category === 'Structure' ? 'planks' : 'linkages';
+  if (part.category === 'Structure') return 'planks';
+  return 'linkages';
 }
 
 const familyByKind = new Map((Object.keys(PARTS) as Kind[]).map((kind) => [kind, libraryFamily(kind)]));
