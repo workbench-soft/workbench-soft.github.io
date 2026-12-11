@@ -93,3 +93,23 @@ errors reach the person through stable codes mapped to catalogue keys.
   baseline in each.
 - **Docs** `specs/kinetic-studio/08-status.md`, `11-task-register.md` and
   `apps/games/docs/kinetic-editor-accessibility.md`.
+
+### 2026-12-11 Translate the custom-mission and community UI (W12, #390)
+
+- **Why** the custom-mission and community screens predate the W13
+  catalogues and still show English in every language.
+- **Errors** shared rules and the custom and community clients throw
+  `custom-error:<code>`. `customErrorText` in
+  `src/kinetic/custom-error-copy.ts` maps those codes, the existing
+  `custom-objective:` codes and terrain run codes to the person's language.
+  Text from other validators passes through unchanged, as
+  `objectiveErrorText` and `localRunIssue` already do.
+- **Screens** each `Custom*`, `Community*`, `use-custom-*` and
+  `use-community-*` module reads its text from a `defineCopy` catalogue.
+  Language data sits in `src/kinetic/i18n/text/<catalogue>/` once a module
+  would pass 100 lines.
+- **Steps** this entry first, then the error codes and one PR per screen
+  group (authoring, player, sharing and publication, community), each
+  lowering `literal-baseline.json`.
+- **Docs** `specs/kinetic-studio/08-status.md` and the W12 line of
+  `11-task-register.md`.
