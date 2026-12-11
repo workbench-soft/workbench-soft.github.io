@@ -244,6 +244,9 @@ rating. Opening a listing checks the immutable revision digest and displayed
 summary again before launching the local player. Signed-in profiles can report
 using a fixed safety reason. A recorded report removes the listing from the
 local browser pending moderation; refresh retrieves the latest approved list.
+After building at least one part, **Create private remix draft** forks the
+listing into a private draft attributed to its digest-checked revision, as an
+editor link does. The community revision stays unchanged.
 Disabled transport renders no community controls. No private reference or
 profile credentials are returned in public responses. Owner opt-in UI,
 moderator review UI, retention/abuse acceptance and production verification

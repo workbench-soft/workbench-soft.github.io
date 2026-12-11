@@ -7,7 +7,7 @@ import type { PlayerChallenge } from '../../shared/machine-custom-player.ts';
 export function useCommunityMissions(api: CommunityClient, profileId?: string) {
   const [state, setState] = useState<'loading' | 'ready' | 'disabled' | 'error'>('loading');
   const [listings, setListings] = useState<CommunitySummary[]>([]);
-  const [session, setSession] = useState<PlayerChallenge>();
+  const [session, setSession] = useState<{ challenge: PlayerChallenge; revisionId: string }>();
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
   const pending = useRef<AbortController | undefined>(undefined);
@@ -56,7 +56,7 @@ export function useCommunityMissions(api: CommunityClient, profileId?: string) {
       async (signal) => {
         const challenge = await api.read(summary, signal);
         if (signal.aborted) return;
-        setSession(challenge);
+        setSession({ challenge, revisionId: summary.revisionId });
         setMessage('');
       },
       () => undefined,
