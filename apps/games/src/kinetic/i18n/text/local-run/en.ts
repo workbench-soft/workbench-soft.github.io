@@ -1,7 +1,9 @@
 export default {
   slowRun: 'Simulation paused because this device fell behind. Resume to continue from the saved tick.',
-  otherMission: 'This project uses a different mission or physics version. Its design is safe to export or edit; choose a current mission before running.',
-  fixedParts: 'This design does not match the mission’s fixed parts, inventory or connection rules. Export it or select a fresh mission before running.',
+  otherMission:
+    'This project uses a different mission or physics version. Its design is safe to export or edit; choose a current mission before running.',
+  fixedParts:
+    'This design does not match the mission’s fixed parts, inventory or connection rules. Export it or select a fresh mission before running.',
   incompatible: 'The saved run is incompatible. Your blueprint is intact. Start a new run.',
   restoredPaused: 'Local run restored paused at its last checkpoint.',
   notRestored: 'The saved run could not be restored. Your blueprint is intact; duplicate this project to start again.',

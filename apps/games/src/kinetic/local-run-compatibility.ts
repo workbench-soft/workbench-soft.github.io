@@ -9,6 +9,5 @@ export const slowRunNotice = () => localRunCopy().slowRun;
 export async function localRunCompatibility(backup: BlueprintBackup) {
   if (backup.mission && (await missionProgressCompatibility(backup.level, backup.mission)) !== 'current')
     return localRunCopy().otherMission;
-  if (!forkRecord(backup))
-    return localRunCopy().fixedParts;
+  if (!forkRecord(backup)) return localRunCopy().fixedParts;
 }
