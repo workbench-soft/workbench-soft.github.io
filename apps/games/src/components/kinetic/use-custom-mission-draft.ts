@@ -5,10 +5,12 @@ import { downloadPrivateMission, downloadPlayerMission } from '../../kinetic/cus
 import { runCustomMissionWorker } from '../../kinetic/custom-mission-worker-client.ts';
 import { customTickLimit } from '../../shared/machine-custom-time.ts';
 import { objectiveErrorText } from '../../kinetic/custom-objective-copy.ts';
+import { customAuthoringCopy } from '../../kinetic/custom-authoring-copy.ts';
 export function useCustomMissionDraft(design: Blueprint, initial?: CustomDraftOptions) {
+  const t = customAuthoringCopy();
   const [options, setOptions] = useState<CustomDraftOptions>(
     initial ?? {
-      title: 'My delivery mission',
+      title: t.defaultTitle,
       description: '',
       hint: '',
       targetId: '',
@@ -17,7 +19,7 @@ export function useCustomMissionDraft(design: Blueprint, initial?: CustomDraftOp
       y: 320,
     },
   );
-  const [message, setMessage] = useState(initial ? 'Private draft reopened. Validate again after editing.' : '');
+  const [message, setMessage] = useState(initial ? t.reopened : '');
   const [busy, setBusy] = useState(false);
   const pending = useRef<AbortController | undefined>(undefined);
   useEffect(() => () => pending.current?.abort(), []);
@@ -28,7 +30,7 @@ export function useCustomMissionDraft(design: Blueprint, initial?: CustomDraftOp
   function save() {
     try {
       downloadPrivateMission(createCustomDraft(design, options));
-      setMessage('Private draft exported. It contains your reference solution; do not share it with players.');
+      setMessage(t.exported);
     } catch (error) {
       setMessage(error instanceof Error ? objectiveErrorText(error.message) : 'Unable to export draft.');
     }
@@ -38,7 +40,7 @@ export function useCustomMissionDraft(design: Blueprint, initial?: CustomDraftOp
     const controller = new AbortController();
     pending.current = controller;
     setBusy(true);
-    setMessage('Checking starting scene and reference solution…');
+    setMessage(t.checking);
     try {
       const draft = createCustomDraft(design, options);
       const result = await runCustomMissionWorker({ kind: 'draft', draft }, controller.signal);
@@ -47,17 +49,15 @@ export function useCustomMissionDraft(design: Blueprint, initial?: CustomDraftOp
         const { playerChallengeFromDraft } = await import('../../shared/machine-custom-player.ts');
         if (controller.signal.aborted) return;
         downloadPlayerMission(playerChallengeFromDraft(draft));
-        setMessage('Player challenge exported without the reference or hint. Not published.');
+        setMessage(t.playerExported);
         return;
       }
       setMessage(
         result.kind === 'solved'
-          ? 'Local reference solved in ' + result.ticks + ' ticks. Not published.'
+          ? t.count(t.solved, result.ticks)
           : result.kind === 'trivial'
-            ? 'The starting scene already wins. Change the destination or locked parts.'
-            : 'Reference did not solve within ' +
-              customTickLimit(draft.maxTicks) +
-              ' ticks. Edit the mission and try again.',
+            ? t.trivial
+            : t.count(t.unsolved, customTickLimit(draft.maxTicks)),
       );
     } catch (error) {
       if (!controller.signal.aborted)
@@ -73,7 +73,7 @@ export function useCustomMissionDraft(design: Blueprint, initial?: CustomDraftOp
     pending.current?.abort();
     pending.current = undefined;
     setBusy(false);
-    setMessage('Local validation cancelled.');
+    setMessage(t.cancelled);
   }
   return { options, message, busy, update, save, verify, cancel };
 }

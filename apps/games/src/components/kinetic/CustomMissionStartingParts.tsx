@@ -1,4 +1,6 @@
 import { PARTS, type Blueprint } from '../../shared/machine.ts';
+import { partName } from '../../kinetic/part-name.ts';
+import { customAuthoringCopy } from '../../kinetic/custom-authoring-copy.ts';
 
 type Props = {
   design: Blueprint;
@@ -11,21 +13,22 @@ type Props = {
 
 export function CustomMissionStartingParts(p: Props) {
   const payloads = p.design.parts.filter((part) => !PARTS[part.kind].fixed && PARTS[part.kind].category === 'Payload');
+  const t = customAuthoringCopy();
   return (
     <>
       <label>
-        Delivery payload
+        {t.payload}
         <select value={p.target} disabled={p.disabled} onChange={(event) => p.onTarget(event.currentTarget.value)}>
-          <option value="">Choose a payload</option>
+          <option value="">{t.choosePayload}</option>
           {payloads.map((part) => (
             <option key={part.id} value={part.id}>
-              {PARTS[part.kind].name} ({Math.round(part.x)}, {Math.round(part.y)})
+              {partName(part.kind)} ({Math.round(part.x)}, {Math.round(part.y)})
             </option>
           ))}
         </select>
       </label>
       <fieldset disabled={p.disabled}>
-        <legend>Locked starting parts (the delivery payload is always locked)</legend>
+        <legend>{t.locked}</legend>
         {p.design.parts.map((part) => (
           <label key={part.id} style={{ display: 'block' }}>
             <input
@@ -38,7 +41,7 @@ export function CustomMissionStartingParts(p: Props) {
                 )
               }
             />
-            {PARTS[part.kind].name} ({Math.round(part.x)}, {Math.round(part.y)})
+            {partName(part.kind)} ({Math.round(part.x)}, {Math.round(part.y)})
           </label>
         ))}
       </fieldset>

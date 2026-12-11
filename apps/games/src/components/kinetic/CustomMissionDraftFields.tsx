@@ -1,4 +1,5 @@
 import type { CustomDraftOptions } from '../../shared/machine-custom-draft.ts';
+import { customAuthoringCopy } from '../../kinetic/custom-authoring-copy.ts';
 
 type Props = {
   options: CustomDraftOptions;
@@ -6,11 +7,12 @@ type Props = {
 };
 
 export function CustomMissionDraftFields({ options, onChange }: Props) {
+  const t = customAuthoringCopy();
   return (
     <>
       {(['title', 'description', 'hint'] as const).map((key) => (
         <label key={key}>
-          {key === 'title' ? 'Mission title' : key === 'description' ? 'Description' : 'Optional hint'}
+          {t[key]}
           <input
             required={key !== 'hint'}
             maxLength={key === 'title' ? 80 : key === 'description' ? 400 : 200}
@@ -21,7 +23,7 @@ export function CustomMissionDraftFields({ options, onChange }: Props) {
       ))}
       {(['x', 'y'] as const).map((axis) => (
         <label key={axis}>
-          Destination {axis.toUpperCase()} (px)
+          {axis === 'x' ? t.destX : t.destY}
           <input
             type="number"
             required
