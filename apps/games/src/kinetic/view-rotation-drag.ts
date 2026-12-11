@@ -43,7 +43,8 @@ export function moveViewRotation(s: EditorState, e: PointerEvent) {
   drag.x = e.clientX;
   drag.y = e.clientY;
   if (!s.orbit) setOrbitProjection(s, true);
-  rotateOrbit(s, dx, dy);
+  // A drag left pushes the board's left edge away, as if the hand turns the board itself.
+  rotateOrbit(s, -dx, dy);
   s.invalidate();
   return true;
 }
