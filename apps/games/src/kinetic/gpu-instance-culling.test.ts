@@ -19,11 +19,7 @@ describe('Conservative instance visibility', () => {
   it('tracks all body, detail, mount and animal bounds as the parts move in and out of view', () => {
     const scene = new Scene();
     const batches = new PartBatches(scene);
-    const parts = [
-      part('crate', 'crate', 0, 0),
-      part('lever', 'lever', 0, 0),
-      part('hamster', 'hamster', 0, 0),
-    ];
+    const parts = [part('crate', 'crate', 0, 0), part('lever', 'lever', 0, 0), part('hamster', 'hamster', 0, 0)];
     const camera = frustum();
     batches.update(parts);
     const nodes = meshes(scene);
