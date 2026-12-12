@@ -9,7 +9,7 @@ export async function mainMenuSmoke(browser: Browser, origin: string) {
     const page = await context.newPage();
     const errors: string[] = [];
     page.on('pageerror', (error) => errors.push(error.message));
-    await page.goto(origin + '/games/kinetic-menu/');
+    await page.goto(origin + '/games/kinetic/');
     await page.locator('[data-menu-mode="campaigns"]').waitFor();
     assert.equal(await page.locator('#editor-layout, #board').count(), 0, 'Main menu has no mounted editor');
     assert.equal(await page.locator('.menu-mode').count(), 4);
@@ -23,7 +23,7 @@ export async function mainMenuSmoke(browser: Browser, origin: string) {
     await openPanel(page, 'inspector', false);
     assert.equal(await page.locator('#inspector-precision').getAttribute('open'), null);
     await page.locator('#kinetic-home').click();
-    await page.waitForURL((url) => url.pathname.endsWith('/kinetic-menu/'));
+    await page.waitForURL((url) => url.pathname.endsWith('/kinetic/') && !url.searchParams.has('room'));
     await page.locator('.menu-continue').waitFor();
     await page.locator('[data-menu-mode="campaigns"]').click();
     await page.locator('[data-campaign-series="gravity"]').click();

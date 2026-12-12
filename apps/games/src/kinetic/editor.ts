@@ -30,6 +30,7 @@ export function start() {
     !['room', 'draft', 'new'].some((key) => new URL(location.href).searchParams.has(key)) &&
     (consumeTutorialWelcome() || (!readLastRoom() && !lastDraft()));
   const url = resumeLocalRoute(new URL(location.href));
+  url.searchParams.delete('resume');
   const local = url.searchParams.has('draft');
   const id = draftId(url);
   const room = local ? 'local-' + (id ?? 'invalid') : roomFor(url, readLastRoom(), newRoomId);

@@ -22,6 +22,9 @@ export async function tutorialResetSmoke(page: Page, origin: string) {
   await connected(page);
   assert.equal(await page.locator('.tutorial-dialog[open]').count(), 0, 'Explicit room link skips the welcome');
   await page.goto(origin + '/games/kinetic/');
+  await page.locator('.menu-mode').first().waitFor();
+  assert.equal(await page.locator('canvas, .tutorial-dialog').count(), 0);
+  await page.goto(origin + '/games/kinetic/?resume=1');
   await page.locator('.starter-mode-grid [data-mode="learn"]').waitFor({ state: 'visible' });
   await page.keyboard.press('Escape');
   await page.locator('.starter-mode-grid').waitFor({ state: 'hidden' });

@@ -15,7 +15,7 @@ export async function responsiveMainMenu(browser: Browser, origin: string) {
       const page = await context.newPage();
       const sockets: string[] = [];
       page.on('websocket', (socket) => sockets.push(socket.url()));
-      await page.goto(origin + '/games/kinetic-menu/?lang=en');
+      await page.goto(origin + '/games/kinetic/?lang=en');
       const modes = page.locator('.menu-mode');
       await modes.first().waitFor();
       assert.equal(await modes.count(), 4);

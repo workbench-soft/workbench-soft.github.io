@@ -18,20 +18,8 @@ import '../styles/kinetic/menu-phone.css';
       <h1>KINETIC</h1>
     </main>
     <script>
-      import { h, render } from 'preact';
-      import { KineticMainMenu } from '../components/kinetic/KineticMainMenu.tsx';
-      import { bindLanguageSetting } from '../kinetic/language-control.ts';
-      import { loadMissionText } from '../kinetic/mission-text.ts';
-      import { bindNativeShell } from '../kinetic/native-shell.ts';
-      const root = document.getElementById('kinetic-main-menu');
-      const lang = bindLanguageSetting();
-      await loadMissionText(lang);
-      if (root?.dataset.editor) {
-        const editor = new URL(root.dataset.editor, location.origin);
-        editor.searchParams.set('lang', lang);
-        render(h(KineticMainMenu, { editor }), root);
-        void bindNativeShell();
-      }
+      import { mountMainMenu } from '../kinetic/mount-main-menu.ts';
+      await mountMainMenu();
     </script>
   </body>
 </html>
