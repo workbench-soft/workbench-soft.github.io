@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Paint: handle failed companion metadata requests without unhandled storage rejections; preserve atomic recovery and deletion.
+
 - Paint: explain what pausing local autosave means for saved projects and new edits.
 
 - Site: use one catalog for documentation links and guide screenshot metadata.
