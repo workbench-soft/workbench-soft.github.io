@@ -44,7 +44,8 @@ export function createAutosaveController(options) {
       }
       return true;
     } catch {
-      onError();
+      const latest = read();
+      if (context.generation === latest.generation && latest.enabled) onError();
       return false;
     }
   }

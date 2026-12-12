@@ -47,7 +47,8 @@ export function createAutosaveController<S extends RevisionState, E>(options: Au
       }
       return true;
     } catch {
-      onError();
+      const latest = read();
+      if (context.generation === latest.generation && latest.enabled) onError();
       return false;
     }
   }

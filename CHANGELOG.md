@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Paint: prevent obsolete autosave failures from overwriting a paused or replaced document's recovery status.
+
 - Paint: keep local image creation and import independent of Recent-list read failures.
 
 - Paint: keep the paused autosave notice accurate when restarting or restoring a saved project.
