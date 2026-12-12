@@ -1,4 +1,5 @@
 import { DirectionalLight, Mesh, OrthographicCamera, ShadowMaterial } from 'three';
+import type { Part } from '../src/shared/machine.ts';
 import { WorkshopScene } from '../src/kinetic/scene.ts';
 import { part } from '../src/shared/machine-puzzle-builder.ts';
 
@@ -12,9 +13,9 @@ export function checkShadowModes() {
   camera.position.set(160, -120, 1000);
   camera.updateMatrixWorld();
   const pass = { camera };
-  const parts = [
-    { ...part('front', 'crate', 100, 100), z: 100, q: [0, 0, 0, 1] as [number, number, number, number] },
-    { ...part('back', 'crate', 220, 100), z: -100, q: [0, 0, 0, 1] as [number, number, number, number] },
+  const parts: Part[] = [
+    { ...part('front', 'crate', 100, 100), z: 100, q: [0, 0, 0, 1] },
+    { ...part('back', 'crate', 220, 100), z: -100, q: [0, 0, 0, 1] },
   ];
   try {
     const sheet = scene.scene.children.find(
@@ -29,7 +30,14 @@ export function checkShadowModes() {
       scene.render(parts, view, false, 0, pass);
       results.push([key.castShadow, sheet.visible]);
     }
-    const expected = [[true, true], [true, false], [false, false], [false, false], [true, true], [true, false]];
+    const expected = [
+      [true, true],
+      [true, false],
+      [false, false],
+      [false, false],
+      [true, true],
+      [true, false],
+    ];
     if (JSON.stringify(results) !== JSON.stringify(expected)) throw Error('Incorrect shadow mode transition');
     if ((sheet.material as ShadowMaterial).depthWrite) throw Error('Shadow sheet writes depth');
     const gl = scene.canvas.getContext('webgl2');
