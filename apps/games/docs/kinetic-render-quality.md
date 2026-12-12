@@ -89,3 +89,9 @@ scene owns its grid, placement and selection cues, and cutaway box
 geometry and materials. The context lifecycle check now renders spatial
 nodes in all 18 teardown cycles and verifies their release, rather than
 only exercising planar instance batches.
+
+Placement and connection pulses now share the same bounded 180 ms
+lifecycle in planar and spatial views. Spatial rings project their
+actual depth and shaped dimensions, keep a two CSS pixel outline,
+and stop requesting frames when fully offscreen or expired. Reduced
+motion and leaving edit mode cancel existing pulses as before.

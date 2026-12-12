@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Kinetic spatial missions show depth-aware placement and connection confirmation pulses, respecting reduced motion.
+
 - Kinetic releases spatial grid, gizmo, preview and cutaway resources with the workshop scene.
 
 - Kinetic spatial placement no longer reuses a stale ghost after a missed ray or changed placement draft.

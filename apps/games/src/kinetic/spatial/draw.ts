@@ -2,6 +2,7 @@ import { canEditScene } from '../scene-edit-guard.ts';
 import { enableScene } from '../scene-control.ts';
 import type { EditorState } from '../state.ts';
 import { cutOpacity, CUT_FADE_MS, hiddenByCut, occluders } from './depth-cues.ts';
+import { paintSpatialPulses } from './feedback-pulses.ts';
 import { activeGhost } from './ghost.ts';
 import { paintSpatialGoals } from './goal-markers.ts';
 import { paintSpatialBeams } from './light-beams.ts';
@@ -77,6 +78,7 @@ export function drawSpatial(s: EditorState, runtime: SpatialRuntime, now: number
   s.scene.render(parts, view, s.running, now, { camera, skip: new Set([...cut, ...hidden]) });
   paintSpatialBeams(s, camera);
   paintSpatialGoals(s, camera);
+  const pulsing = paintSpatialPulses(s, camera, now, reducedMotion);
   paintTriad(s.g, camera, s.height);
   runtime.knob = null;
   if (selected && editable && !s.placement) {
@@ -84,7 +86,7 @@ export function drawSpatial(s: EditorState, runtime: SpatialRuntime, now: number
     if (top.visible) runtime.knob = paintHeightHandle(s.g, top);
   }
   const fading = !reducedMotion && [...session.fading.values()].some((start) => now - start < CUT_FADE_MS);
-  if (s.running || fading || refused) s.invalidate();
+  if (s.running || fading || refused || pulsing) s.invalidate();
 }
 
 function ghostHalf(s: EditorState): Vec3 {
