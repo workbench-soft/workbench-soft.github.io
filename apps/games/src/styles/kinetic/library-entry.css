@@ -12,13 +12,6 @@
   font-size: 12px;
   line-height: 1.5;
 }
-.library-entry p[hidden] {
-  display: none;
-}
-.library-entry button {
-  min-height: 44px;
-  border-color: #a9f3ba;
-}
 #toggle-library {
   border-color: #a9f3ba;
   font-weight: 750;

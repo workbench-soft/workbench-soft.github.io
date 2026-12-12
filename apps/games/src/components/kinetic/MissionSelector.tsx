@@ -20,12 +20,14 @@ export function MissionSelector({ level, connected, onChoose }: Props) {
         onChange={(event) => {
           const next = Number(event.currentTarget.value);
           event.currentTarget.value = String(level);
-          if (connected && next !== level) onChoose(next);
+          if (connected && next !== -1 && next !== level) onChoose(next);
         }}
       >
-        <option value="-1" lang={t.lang}>
-          {t.freeWorkshop}
-        </option>
+        {level === -1 && (
+          <option value="-1" lang={t.lang} disabled>
+            {t.freeWorkshop}
+          </option>
+        )}
         {missionGroups().map((group) => (
           <optgroup key={group.label} label={group.label}>
             {group.options.map(({ id, label }) => (

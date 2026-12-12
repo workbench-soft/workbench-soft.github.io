@@ -3,7 +3,6 @@ import { PartsGrid } from '../components/kinetic/PartsGrid.tsx';
 import type { Kind } from '../shared/machine.ts';
 import { el } from './dom.ts';
 import { libraryRows } from './library-model.ts';
-import { chooseLevel } from './actions.ts';
 import { placementEditReason } from './placement-readiness.ts';
 import { readSaveStatus } from './save-status-state.ts';
 import { starterUsesBasics } from './starter-hint.ts';
@@ -46,9 +45,6 @@ export function refreshInventory(s: EditorState) {
       selected: s.placement,
       onSelect: (kind) => {
         if (!reasonFor(s)) onSelect(kind);
-      },
-      onFreeWorkshop: () => {
-        if (!reasonFor(s)) chooseLevel(s, -1);
       },
     }),
     el('parts-library'),

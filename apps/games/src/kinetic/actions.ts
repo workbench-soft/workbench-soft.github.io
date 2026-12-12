@@ -60,7 +60,8 @@ export function duplicate(s: EditorState) {
 }
 
 export function chooseLevel(s: EditorState, next: number) {
-  if (!isLevel(next) || next === s.level || s.member?.role === 'viewer') return false;
+  // Start a free workshop from the main menu, never by replacing a mission.
+  if (next === -1 || !isLevel(next) || next === s.level || s.member?.role === 'viewer') return false;
   const blocked = policyBlock(s, 'mission');
   if (blocked) {
     updateFeedback('notice', blocked);
