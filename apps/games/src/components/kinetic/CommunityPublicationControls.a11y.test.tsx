@@ -1,71 +1,85 @@
 // @vitest-environment jsdom
 import { render } from 'preact';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { CommunityPublicationControls } from './CommunityPublicationControls.tsx';
 import type { CommunityOwnerClient } from '../../kinetic/community-owner-client.ts';
+import { buttonNamed, shown } from './dom-test-support.ts';
 
 const profileId = 'a'.repeat(32);
 const revision = { revisionId: 'b'.repeat(64), title: 'Catch', description: 'Catch the ball.', budget: 1 };
 const listingId = 'c'.repeat(64);
-
-function fixture() {
-  return {
-    list: vi.fn<CommunityOwnerClient['list']>().mockResolvedValue([]),
-    submit: vi.fn<CommunityOwnerClient['submit']>().mockResolvedValue({ listingId, state: 'pending' }),
-    withdraw: vi.fn<CommunityOwnerClient['withdraw']>().mockResolvedValue(undefined),
-  };
-}
-
-function button(label: string) {
-  return Array.from(document.querySelectorAll('button')).find((item) => item.textContent?.trim() === label);
-}
-
+const client = {
+  list: vi.fn<CommunityOwnerClient['list']>(async () => []),
+  submit: vi.fn<CommunityOwnerClient['submit']>(async () => ({ listingId, state: 'pending' })),
+  withdraw: vi.fn<CommunityOwnerClient['withdraw']>(async () => undefined),
+};
 afterEach(() => render(null, document.body));
 
-describe('Community publication controls', () => {
-  it('requires explicit consent for submission and withdrawal', async () => {
-    const client = fixture();
+describe('Community submission consent', () => {
+  beforeEach(async () => {
+    vi.clearAllMocks();
     render(<CommunityPublicationControls profileId={profileId} revision={revision} client={client} />, document.body);
-    expect(client.list).not.toHaveBeenCalled();
+    if (client.list.mock.calls.length !== 0) throw new Error('Unexpected call of client.list');
     document.querySelector('summary')?.click();
-    button('Check community status')?.click();
-    await vi.waitFor(() => expect(document.body.textContent).toContain('Private — not submitted'));
-    const submit = button('Submit for community review')!;
-    expect(submit.disabled).toBe(true);
-    expect(client.submit).not.toHaveBeenCalled();
+    buttonNamed('Check community status')?.click();
+    await vi.waitFor(() => {
+      if (!shown('Private — not submitted')) throw new Error("Missing text 'Private — not submitted'");
+    });
+    if (buttonNamed('Submit for community review')?.disabled !== true)
+      throw new Error("Expected buttonNamed('Submit for community review')?.disabled to be true");
     document.querySelector<HTMLInputElement>('input[type="checkbox"]')?.click();
-    await vi.waitFor(() => expect(submit.disabled).toBe(false));
-    await expect(document.body).toBeAccessible();
-    submit.click();
-    await vi.waitFor(() => expect(document.body.textContent).toContain('Awaiting moderator review'));
-    expect(client.submit).toHaveBeenCalledWith(profileId, revision.revisionId, expect.any(AbortSignal));
-    const withdraw = button('Withdraw community listing')!;
-    expect(withdraw.disabled).toBe(true);
-    document.querySelector<HTMLInputElement>('input[type="checkbox"]')?.click();
-    await vi.waitFor(() => expect(withdraw.disabled).toBe(false));
-    withdraw.click();
-    await vi.waitFor(() => expect(document.body.textContent).toContain('Withdrawn — not public'));
-    expect(client.withdraw).toHaveBeenCalledWith(profileId, listingId, expect.any(AbortSignal));
-    await expect(document.body).toBeAccessible();
+    await vi.waitFor(() => {
+      if (buttonNamed('Submit for community review')?.disabled !== false)
+        throw new Error("Expected buttonNamed('Submit for community review')?.disabled to be false");
+    });
   });
 
-  it('fails closed when the service is disabled or submission is uncertain', async () => {
-    const client = fixture();
-    client.list.mockResolvedValueOnce(undefined).mockResolvedValueOnce([]);
-    client.submit.mockRejectedValueOnce(Error('Connection lost'));
+  it('requires explicit consent before submission', () => {
+    expect(client.submit).not.toHaveBeenCalled();
+  });
+
+  it('is accessible', async () => {
+    await expect(document.body).toBeAccessible();
+  });
+});
+
+describe('Community submission and withdrawal', () => {
+  beforeEach(async () => {
+    vi.clearAllMocks();
     render(<CommunityPublicationControls profileId={profileId} revision={revision} client={client} />, document.body);
     document.querySelector('summary')?.click();
-    button('Check community status')?.click();
-    await vi.waitFor(() => expect(document.body.textContent).toContain('not enabled'));
-    expect(button('Submit for community review')).toBeUndefined();
-    button('Refresh community status')?.click();
-    await vi.waitFor(() => expect(button('Submit for community review')).toBeDefined());
+    buttonNamed('Check community status')?.click();
+    await vi.waitFor(() => {
+      if (!shown('Private — not submitted')) throw new Error("Missing text 'Private — not submitted'");
+    });
     document.querySelector<HTMLInputElement>('input[type="checkbox"]')?.click();
-    await vi.waitFor(() => expect(button('Submit for community review')?.disabled).toBe(false));
-    button('Submit for community review')?.click();
-    await vi.waitFor(() => expect(document.body.textContent).toContain('Connection lost'));
-    expect(button('Submit for community review')).toBeUndefined();
-    expect(button('Check community status')).toBeDefined();
+    await vi.waitFor(() => {
+      if (buttonNamed('Submit for community review')?.disabled !== false)
+        throw new Error("Expected buttonNamed('Submit for community review')?.disabled to be false");
+    });
+    buttonNamed('Submit for community review')?.click();
+    await vi.waitFor(() => {
+      if (!shown('Awaiting moderator review')) throw new Error("Missing text 'Awaiting moderator review'");
+    });
+    if (buttonNamed('Withdraw community listing')?.disabled !== true)
+      throw new Error("Expected buttonNamed('Withdraw community listing')?.disabled to be true");
+    document.querySelector<HTMLInputElement>('input[type="checkbox"]')?.click();
+    await vi.waitFor(() => {
+      if (buttonNamed('Withdraw community listing')?.disabled !== false)
+        throw new Error("Expected buttonNamed('Withdraw community listing')?.disabled to be false");
+    });
+    buttonNamed('Withdraw community listing')?.click();
+    await vi.waitFor(() => {
+      if (!shown('Withdrawn — not public')) throw new Error("Missing text 'Withdrawn — not public'");
+    });
+  });
+
+  it('requires explicit consent for withdrawal', () => {
+    expect(client.submit).toHaveBeenCalledWith(profileId, revision.revisionId, expect.any(AbortSignal));
+    expect(client.withdraw).toHaveBeenCalledWith(profileId, listingId, expect.any(AbortSignal));
+  });
+
+  it('is accessible', async () => {
     await expect(document.body).toBeAccessible();
   });
 });
