@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
 import { connected } from './kinetic-smoke-helpers.ts';
+import { openCampaignExplorer } from './kinetic-campaign-smoke-support.ts';
 import { closePanels, openPanel, panelExpanded } from './kinetic-panel-smoke-support.ts';
 
 export async function panelRevealSmoke(page: Page) {
@@ -13,6 +14,7 @@ export async function panelRevealSmoke(page: Page) {
   await closePanels(page);
   await page.locator('#campaign-open').click();
   const dialog = page.getByRole('dialog');
+  await openCampaignExplorer(dialog);
   await dialog.getByRole('tab', { name: 'Custom', exact: true }).click();
   await dialog.getByRole('button', { name: 'Open saved blueprints' }).click();
   await dialog.waitFor({ state: 'hidden' });
