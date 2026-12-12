@@ -5,6 +5,7 @@ import { isFragmentEdit, fragmentEditSignature } from './machine-fragment-comman
 import { isDuplicateParts, groupActionSignature } from './machine-group-command.ts';
 import type { EditEnvelope } from './machine-edit-envelope.ts';
 import { isArrangeParts, arrangeSignature } from './machine-arrange-command.ts';
+import { sha256Hex } from './sha256-hex.ts';
 
 export async function editFingerprint({ edit, expectedRev, allowConcurrentPlacement }: EditEnvelope): Promise<string> {
   const payload = isPartGroupEdit(edit)
@@ -14,8 +15,7 @@ export async function editFingerprint({ edit, expectedRev, allowConcurrentPlacem
     : editPayload(edit);
   const signature = [expectedRev, edit.t, payload, ...(allowConcurrentPlacement ? [true] : [])];
   const bytes = new TextEncoder().encode(JSON.stringify(signature));
-  const digest = await crypto.subtle.digest('SHA-256', bytes);
-  return Array.from(new Uint8Array(digest), (n) => n.toString(16).padStart(2, '0')).join('');
+  return sha256Hex(bytes);
 }
 
 function editPayload(edit: EditEnvelope['edit']) {

@@ -27,10 +27,6 @@ export function registerModeRules(mode: string, rules: ModeRules) {
   registry.set(mode, rules);
 }
 
-export function modeRules(mode: string): ModeRules | undefined {
-  return registry.get(mode);
-}
-
 /** The policy area an action belongs to, or none for design edits. */
 export function policyArea(action: ModeAction): PolicyArea | undefined {
   if (action.kind === 'edit') return;

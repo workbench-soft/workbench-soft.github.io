@@ -12,6 +12,7 @@ afterEach(() => render(null, document.body));
 const players = ['h', 'b', 'c'].map((id, i) => ({ participantId: id, ready: true, joined: i }));
 const base = (patch: Partial<ModeState>): ModeState => ({ ...freeMode(-1), host: 'h', players, ...patch });
 const text = modeCopy('en');
+const lobby = (ready: boolean) => base({ mode: 'turns', phase: 'lobby', players: [{ ...players[1], ready }] });
 const view = (state: ModeState, you = 'b') => ({ state, you, skew: 0 });
 const buttons = () => [...document.querySelectorAll('button')].map((b) => b.textContent);
 const show = (state: ModeState, you?: string, onCommand = vi.fn<(cmd: ModeCommand) => void>()) => {
@@ -36,6 +37,20 @@ describe('room mode panel', () => {
     document.querySelector<HTMLButtonElement>('fieldset button')!.click();
     expect(onCommand.mock.calls[0][0]).toMatchObject({ t: 'mode-select', mode: 'turns' });
     await expect(document.body).toBeAccessible();
+  });
+
+  it('offers the mode choice from the default free cooperation, which is always playing', () => {
+    const onCommand = show({ ...freeMode(-1), players: [] }, 'b');
+    document.querySelector<HTMLButtonElement>('fieldset button')!.click();
+    expect(onCommand.mock.calls[0][0]).toMatchObject({ t: 'mode-select', mode: 'free' });
+  });
+
+  it('keeps the ready toggle name fixed and reports its state through aria-pressed', () => {
+    for (const ready of [false, true]) {
+      show(lobby(ready));
+      const toggle = document.querySelector('[aria-pressed]');
+      expect([toggle?.textContent, toggle?.getAttribute('aria-pressed')]).toEqual([text.ready, String(ready)]);
+    }
   });
 
   it('marks the active turn in words and aria-current, with pass only for the active player', async () => {

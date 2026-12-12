@@ -2,7 +2,7 @@
 import { render } from 'preact';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { GuestProfileOwnerRecovery } from './GuestProfileOwnerRecovery.tsx';
-import { KINETIC_LANGUAGES } from '../../kinetic/copy-locale.ts';
+import { KINETIC_LANGS as KINETIC_LANGUAGES } from '../../kinetic/i18n/lang.ts';
 import { ownerRecoveryCopy } from '../../kinetic/owner-recovery-copy.ts';
 
 const room = 'p-' + 'a'.repeat(24);

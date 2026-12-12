@@ -10,6 +10,13 @@ import { leaveWorlds, reconciled } from './machine-mode-reconcile.ts';
 
 type Result = ModeState | 'host-only' | 'phase' | 'not-player' | 'not-ready' | undefined;
 
+// A new lobby lists everyone in the room: players who arrived during free cooperation or
+// watched a competition were never listed, and the client shows Ready only to listed players.
+const lobby = (ctx: ModeContext, state: ModeState | undefined, now: number) =>
+  !state || state.mode === 'free'
+    ? state
+    : [...connectedIds(ctx)].reduce((next, id) => joinPlayer(next, id, now), state);
+
 function roundChange(ctx: ModeContext, runtime: ModeRuntime, ws: WebSocket, cmd: ModeCommand): Result {
   const now = nowOf(ctx);
   const actor = playerId(ctx, ws);
@@ -25,7 +32,7 @@ function roundChange(ctx: ModeContext, runtime: ModeRuntime, ws: WebSocket, cmd:
       return state;
     case 'mode-select':
       if (!hosted) return 'host-only';
-      return selectMode(state, cmd, level) ?? 'phase';
+      return lobby(ctx, selectMode(state, cmd, level), now) ?? 'phase';
     case 'mode-ready':
       if (!actor || state.phase !== 'lobby') return actor ? 'phase' : 'not-player';
       return {
@@ -45,7 +52,7 @@ function roundChange(ctx: ModeContext, runtime: ModeRuntime, ws: WebSocket, cmd:
       return finishRound(state.competition ? { ...state, competition: { ...state.competition, pending: [] } } : state);
     case 'mode-round':
       if (!hosted) return 'host-only';
-      return nextRound(state, cmd.rematch, level) ?? 'phase';
+      return lobby(ctx, nextRound(state, cmd.rematch, level), now) ?? 'phase';
   }
 }
 

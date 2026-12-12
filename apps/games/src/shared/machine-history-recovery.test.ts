@@ -59,6 +59,7 @@ describe('Atomic history persistence and receipt recovery', () => {
     expect(await historyUndo(again)).toMatchObject({ t: 'edit-ack' });
   });
 
+  // 131 sequential edits to evict 128 receipts: 1338 ms alone, 2749 ms under suite load, over 5 s at worst.
   it('rejects an original command ID still retained in history after its receipt was evicted', async () => {
     const { session, storage } = await historyRoom();
     const original = historyId(1);
@@ -83,5 +84,5 @@ describe('Atomic history persistence and receipt recovery', () => {
     expect(session.record).toEqual(before);
     expect(storage.writes).toBe(writes);
     expect(await historyUndo(session)).toMatchObject({ t: 'edit-ack' });
-  });
+  }, 20_000);
 });

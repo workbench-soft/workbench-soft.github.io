@@ -5,6 +5,7 @@ import type { MachineRoomSession } from './machine-room-session.ts';
 import { actorLabel, type Roster } from './machine-room-activity.ts';
 import { uncommittedVictory } from './machine-run-control-view.ts';
 import { generatedAdmissionIssue } from './machine-generated-admission.ts';
+import { sha256Hex } from '../src/shared/sha256-hex.ts';
 
 type Restore = Extract<SnapshotCommand, { op: 'restore' }>;
 type NoticePeers = { broadcast(value: unknown): void };
@@ -12,8 +13,7 @@ export type RestoreAccess = { actorId?: string; roster: Roster; mission: boolean
 
 async function fingerprint(command: Restore) {
   const bytes = new TextEncoder().encode(JSON.stringify([RESTORE_OP, command.id, command.expectedRev]));
-  const digest = await crypto.subtle.digest('SHA-256', bytes);
-  return Array.from(new Uint8Array(digest), (n) => n.toString(16).padStart(2, '0')).join('');
+  return sha256Hex(bytes);
 }
 
 /**

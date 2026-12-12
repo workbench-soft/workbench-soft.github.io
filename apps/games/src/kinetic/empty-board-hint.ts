@@ -4,6 +4,7 @@ import type { EditorState } from './state.ts';
 import { el } from './dom.ts';
 import { revealPanel } from './panel-ui.ts';
 import { starterHintActive } from './starter-hint.ts';
+import { kineticLang } from './i18n/lang.ts';
 
 type Board = Pick<EditorState, 'connected' | 'running' | 'phase'> & { parts: number; starter: boolean };
 
@@ -34,7 +35,7 @@ export function updateEmptyBoardHint(s: EditorState) {
   }
   render(
     h(EmptyBoardHint, {
-      language: navigator.language,
+      language: kineticLang(),
       onOpen: () => {
         revealPanel('library');
         el('library-title').focus({ preventScroll: true });

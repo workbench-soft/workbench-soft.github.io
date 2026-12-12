@@ -60,9 +60,3 @@ export function requestRole(roles: RoleState, participantId: string, specialty: 
   if (roles.requests.length >= 24) return;
   return { ...roles, requests: [...roles.requests, { participantId, specialty }] };
 }
-
-export function dropPlayerRoles(roles: RoleState, participantId: string): RoleState {
-  const assignments = { ...roles.assignments };
-  delete assignments[participantId];
-  return { assignments, requests: roles.requests.filter((r) => r.participantId !== participantId) };
-}

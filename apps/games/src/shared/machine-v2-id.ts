@@ -5,7 +5,6 @@ export const V2_GENERATOR_VERSION = 2;
 export const V2_START = -1_000_000_000;
 export const V2_COUNT = 1_000_000_000;
 export const V2_END = V2_START - V2_COUNT + 1;
-export const V2_SMOKE_COUNT = 100;
 
 export function isV2Level(id: unknown): id is number {
   return typeof id === 'number' && Number.isSafeInteger(id) && id <= V2_START && id >= V2_END;

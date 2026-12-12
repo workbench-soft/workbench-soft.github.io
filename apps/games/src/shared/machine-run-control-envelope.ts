@@ -1,6 +1,7 @@
 import { isCommandId } from './machine-edit-envelope.ts';
 import { MAX_RUN_TICKS } from './machine-checkpoint.ts';
 import { isRunSpeed, RUN_COMMAND, RUN_PROTOCOL, type RunCommand } from './machine-run-control-command.ts';
+import { sha256Hex } from './sha256-hex.ts';
 
 export const runInteger = (value: unknown, max = Number.MAX_SAFE_INTEGER - 1): value is number =>
   typeof value === 'number' && Number.isSafeInteger(value) && value >= 0 && value <= max;
@@ -46,6 +47,5 @@ export async function runFingerprint(c: RunCommand): Promise<string> {
     c.op.t,
     c.op.t === 'step' ? c.op.expectedTick : c.op.speed,
   ];
-  const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(JSON.stringify(value)));
-  return Array.from(new Uint8Array(hash), (byte) => byte.toString(16).padStart(2, '0')).join('');
+  return sha256Hex(JSON.stringify(value));
 }

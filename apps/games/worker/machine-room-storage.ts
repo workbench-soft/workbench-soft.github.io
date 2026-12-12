@@ -16,10 +16,21 @@ export const ROOM_KEY = 'room-v1';
 const KEY = ROOM_KEY;
 const LEGACY = ['design', 'rev', 'level', 'won'];
 
-export function roomWrites(record: RoomRecord) {
+/** Every key is a billed row, so mirrors that already hold the value of `previous` stay unwritten. */
+export function roomWrites(record: RoomRecord, previous?: RoomRecord) {
   const { design, rev, level, won } = record;
-  return { [KEY]: record, design, rev, level, won, [CHECKPOINT_KEY]: null };
+  return {
+    [KEY]: record,
+    design,
+    rev,
+    ...(previous?.level === level ? {} : { level }),
+    ...(previous?.won === won ? {} : { won }),
+    [CHECKPOINT_KEY]: null,
+  };
 }
+
+/** What storage already holds, so a save can skip keys that would not change. */
+export type StoredRoom = { record: RoomRecord; receipts: EditReceipt[] };
 
 // Mirror legacy fields in the same atomic multi-key write for rollback compatibility.
 export async function saveRoom(
@@ -28,10 +39,11 @@ export async function saveRoom(
   receipts?: EditReceipt[],
   campaign?: VerifiedCredits,
   progressWrites: Record<string, unknown> = {},
+  stored?: StoredRoom,
 ): Promise<void> {
   await storage.put({
-    ...roomWrites(record),
-    ...(receipts ? receiptWrites(receipts) : {}),
+    ...roomWrites(record, stored?.record),
+    ...(receipts ? receiptWrites(receipts, stored?.receipts) : {}),
     ...(campaign ? { [CAMPAIGN_KEY]: campaign } : {}),
     ...progressWrites,
   });

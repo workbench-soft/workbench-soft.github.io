@@ -3,7 +3,7 @@ import { render } from 'preact';
 import { act } from 'preact/test-utils';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { GuestProfileProgressSync } from './GuestProfileProgressSync.tsx';
-import { KINETIC_LANGUAGES } from '../../kinetic/copy-locale.ts';
+import { KINETIC_LANGS as KINETIC_LANGUAGES } from '../../kinetic/i18n/lang.ts';
 import { profileSyncCopy } from '../../kinetic/profile-sync-copy.ts';
 import type { ProfileSyncResult } from '../../kinetic/profile-progress-sync.ts';
 

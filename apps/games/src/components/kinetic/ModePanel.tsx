@@ -19,7 +19,8 @@ export function ModePanel({ view, text, canPlay, connected, onCommand }: Props) 
   if (!view) return null;
   const { state } = view;
   const me = state.players.find((p) => p.participantId === view.you);
-  const canSetup = canPlay && state.phase !== 'playing' && (isHost(view) || state.mode === 'free');
+  // Free cooperation is always 'playing', and the server lets anyone leave it, as `selectMode` does.
+  const canSetup = canPlay && (state.mode === 'free' || (state.phase !== 'playing' && isHost(view)));
   return (
     <details class="mode-panel" open={state.mode !== 'free'}>
       <summary>
@@ -45,7 +46,7 @@ export function ModePanel({ view, text, canPlay, connected, onCommand }: Props) 
               aria-pressed={me.ready}
               onClick={() => onCommand({ t: 'mode-ready', ready: !me.ready })}
             >
-              {me.ready ? text.ready : text.notReady}
+              {text.ready}
             </button>
           )}
           {isHost(view) && (

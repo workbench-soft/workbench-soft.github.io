@@ -2,7 +2,7 @@ import { applyEdit, type Command } from '../src/shared/machine-commands.ts';
 import { EDIT_COMMAND, parseEditEnvelope } from '../src/shared/machine-edit-envelope.ts';
 import { isHistoryType } from '../src/shared/machine-history-command.ts';
 import { RUN_COMMAND } from '../src/shared/machine-run-control-command.ts';
-import { TRANSPORT_COMMAND } from '../src/shared/machine-transport-command.ts';
+import { parseTransportCommand, TRANSPORT_COMMAND } from '../src/shared/machine-transport-command.ts';
 import { changeSpecialties } from '../src/shared/machine-mode-registry.ts';
 import { authorizeAction, type ModeAction } from '../src/shared/machine-mode-policy.ts';
 import { nowOf, playerId, type ModeContext } from './machine-mode-context.ts';
@@ -17,6 +17,7 @@ type Message = Record<string, unknown>;
 // Dry-run the edit on a copy so N06 permissions follow the actual blueprint
 // difference: kind and link type through the shared registry.
 function classify(ctx: ModeContext, msg: Message): ModeAction {
+  if (msg.t === 'level' || parseTransportCommand(msg)?.op.t === 'level') return { kind: 'mission' };
   if (RUN_TYPES.has(msg.t as string)) return { kind: 'run' };
   const edit = (msg.t === EDIT_COMMAND ? parseEditEnvelope(msg)?.edit : msg) as Command | undefined;
   if (!edit || isHistoryType(edit.t)) return { kind: 'history' };

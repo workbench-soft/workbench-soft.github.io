@@ -11,6 +11,7 @@ import type { transportModel } from './transport-model.ts';
 import { setRepeatPlacement } from './placement-mode.ts';
 import { rememberBlankWorkshop, isBlankWorkshop, enableStarterBuild } from './starter-build.ts';
 import { updatePlacement } from './placement-ui.ts';
+import { kineticLang } from './i18n/lang.ts';
 
 const active = new WeakMap<EditorState, { example: StarterChoice; key: string }>();
 
@@ -61,7 +62,7 @@ export function updateStarterHint(s: EditorState, transport: ReturnType<typeof t
   render(
     h(StarterHint, {
       example: entry.example,
-      language: navigator.language,
+      language: kineticLang(),
       model,
       onDismiss: close,
       onAction: () => {

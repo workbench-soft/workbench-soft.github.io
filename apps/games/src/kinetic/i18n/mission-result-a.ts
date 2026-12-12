@@ -1,4 +1,5 @@
 import type { ResultCopy } from '../result-copy.ts';
+import { forms } from './count-text.ts';
 
 export const resultCopyA = {
   ru: {
@@ -8,7 +9,7 @@ export const resultCopyA = {
     stars: 'Звёзд: {count} из 3',
     starSolved: 'Решено',
     starHints: 'Без пошаговой подсказки',
-    starParts: 'Не больше {par} поставленных деталей',
+    starParts: forms('Не больше {n} поставленной детали', 'Не больше {n} поставленных деталей'),
     skipped: 'Пропущено пока',
     parts: 'Поставлено деталей: {parts}',
     time: 'Время запуска: {seconds} с',
@@ -30,7 +31,7 @@ export const resultCopyA = {
     stars: '{count} von 3 Sternen',
     starSolved: 'Gelöst',
     starHints: 'Ohne Schritt-für-Schritt-Hinweis',
-    starParts: 'Höchstens {par} platzierte Teile',
+    starParts: forms('Höchstens {n} platziertes Teil', 'Höchstens {n} platzierte Teile'),
     skipped: 'Vorerst übersprungen',
     parts: 'Platzierte Teile: {parts}',
     time: 'Laufzeit: {seconds} s',
@@ -52,7 +53,7 @@ export const resultCopyA = {
     stars: '{count} étoiles sur 3',
     starSolved: 'Résolue',
     starHints: 'Sans l’indice pas à pas',
-    starParts: '{par} pièces posées au maximum',
+    starParts: forms('{n} pièce posée au maximum', '{n} pièces posées au maximum'),
     skipped: 'Passée pour l’instant',
     parts: 'Pièces posées : {parts}',
     time: 'Durée du lancement : {seconds} s',

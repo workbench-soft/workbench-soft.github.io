@@ -2,7 +2,11 @@ import type { ModeNoticeCode } from './machine-mode-command.ts';
 import { holds } from './machine-mode-roles.ts';
 import type { ModeState, Specialty } from './machine-mode-types.ts';
 
-export type ModeAction = { kind: 'design'; needed: ReadonlySet<Specialty> } | { kind: 'history' } | { kind: 'run' };
+export type ModeAction =
+  | { kind: 'design'; needed: ReadonlySet<Specialty> }
+  | { kind: 'history' }
+  | { kind: 'run' }
+  | { kind: 'mission' };
 
 export const isPlayer = (state: ModeState, actor: string | undefined) =>
   !!actor && state.players.some((p) => p.participantId === actor);
@@ -19,6 +23,8 @@ export function authorizeAction(
   if (state.mode === 'competition') return state.phase === 'playing' ? 'competition-locked' : 'phase';
   if (state.phase !== 'playing') return 'phase';
   if (!isPlayer(state, actor)) return 'not-player';
+  // A new mission replaces the shared blueprint and the round's level: only a new round may do that.
+  if (action.kind === 'mission') return 'phase';
   if (state.mode === 'roles') {
     if (action.kind === 'run') return holds(state.roles, actor, 'operator') ? undefined : 'role-operator';
     if (action.kind === 'history')
