@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { PARTS } from '../shared/machine.ts';
 import { part } from '../shared/machine-puzzle-builder.ts';
 import { shapedSpec } from '../shared/machine-part-shape.ts';
@@ -6,31 +6,7 @@ import { modelFasteners } from './model-fasteners.ts';
 import { paintFasteners, paintMotorMark } from './reference-detail.ts';
 import { paintAcceleratedLabel } from './accelerated-labels.ts';
 import { mechanismDetail } from './mechanism-detail.ts';
-
-function graphics() {
-  const labels: string[][] = [];
-  const fake = {
-    fillStyle: '',
-    strokeStyle: '',
-    save: vi.fn<CanvasRenderingContext2D['save']>(),
-    restore: vi.fn<CanvasRenderingContext2D['restore']>(),
-    translate: vi.fn<CanvasRenderingContext2D['translate']>(),
-    rotate: vi.fn<CanvasRenderingContext2D['rotate']>(),
-    beginPath: vi.fn<CanvasRenderingContext2D['beginPath']>(),
-    ellipse: vi.fn<CanvasRenderingContext2D['ellipse']>(),
-    arc: vi.fn<CanvasRenderingContext2D['arc']>(),
-    fill: vi.fn<CanvasRenderingContext2D['fill']>(),
-    stroke: vi.fn<CanvasRenderingContext2D['stroke']>(),
-    fillRect: vi.fn<CanvasRenderingContext2D['fillRect']>(),
-    strokeText: vi.fn<CanvasRenderingContext2D['strokeText']>((label) => {
-      labels.push([label, fake.strokeStyle]);
-    }),
-    fillText: vi.fn<CanvasRenderingContext2D['fillText']>((label) => {
-      labels.push([label, fake.fillStyle]);
-    }),
-  };
-  return { fake, g: fake as unknown as CanvasRenderingContext2D, labels };
-}
+import { graphics } from './reference-detail-test-context.ts';
 
 describe('Reference Canvas details', () => {
   it('shares nominal anchors for tracks, walls and circuit posts', () => {
