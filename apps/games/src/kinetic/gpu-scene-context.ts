@@ -5,7 +5,10 @@ export class SceneContext {
   private disposed = false;
   private readonly lost: (event: Event) => void;
 
-  constructor(private readonly renderer: WebGLRenderer, onLoss: () => void) {
+  constructor(
+    private readonly renderer: WebGLRenderer,
+    onLoss: () => void,
+  ) {
     this.lost = (event) => {
       event.preventDefault();
       if (!this.disposed) onLoss();
