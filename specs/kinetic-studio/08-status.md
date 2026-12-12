@@ -1501,7 +1501,7 @@ superseded by #800.
 | W10   | PARTIAL  | Authenticated profile/account sync, device/native lifecycle and remaining PRG acceptance         |
 | W11   | PARTIAL  | Guided practice verified; P01 study, landing, map, progression and platform parity               |
 | W12   | OPEN     | Authoring, validation, publish/fork, moderation                                                  |
-| W13   | PARTIAL  | EN/RU, manual WCAG, screen reader, real-device parity                                            |
+| W13   | PARTIAL  | Coding done; native-speaker review, screen readers and real-device parity                        |
 | W14   | PARTIAL  | Auth/capability, abuse, fuzz, security/operations                                                |
 | W15   | OPEN     | Независимый полный acceptance, stress, rollback, live smoke                                      |
 
@@ -2541,3 +2541,52 @@ passed site-lint, check (edge), check (games) and deploy.
 
 **Unverified:** physical-device and manual accessibility checks, and live
 community activation, which waits for the owner switch.
+
+## 2026-12-12 — W13 / A01, U01–U04 accessibility and 9 languages (#391)
+
+Every Kinetic string a person sees now ships in en, ru, de, fr, es, zh, ja, ko
+and nb, including server, run-issue and replay errors. About 60 W13 PRs merged
+from 2026-12-10 to 2026-12-12; the full list is on
+[#391](https://github.com/workbench-soft/workbench-soft.github.io/issues/391).
+
+- **Guards:** [#1531](https://github.com/workbench-soft/workbench-soft.github.io/pull/1531)
+  adds `defineCopy`, `catalog-sync.test.ts` (shape, placeholders, plural
+  arity, leftover English in every language) and the literal ratchet
+  `literal-ratchet.test.ts`. A new or changed string fails until all 9
+  languages ship. `part-text-copy.test.ts`, `part-terms-copy.test.ts` and
+  `mission-text.test.ts` do the same for part, setting and mission data.
+- **Picker:** [#1573](https://github.com/workbench-soft/workbench-soft.github.io/pull/1573)
+  adds the Language setting (`?lang=`, `wg-lang`, `<html lang>`), each option
+  marked with its own `lang`.
+- **Editor and components:** copy modules, editor modules and components in
+  groups g1–g6 (for example #1597, #1739, #1792, #1600, #1823, #1594, #1831,
+  #1741, #1798, #1599, #1838, #1802, #1842). The three Kinetic pages swap
+  their chrome through `page-chrome-copy.ts`.
+- **Server text:** [#1776](https://github.com/workbench-soft/workbench-soft.github.io/pull/1776),
+  [#1782](https://github.com/workbench-soft/workbench-soft.github.io/pull/1782) and
+  [#1791](https://github.com/workbench-soft/workbench-soft.github.io/pull/1791)
+  send codes beside the English Worker text; `server-text-copy.ts` and
+  `run-issue-copy.ts` map 37 server codes and 30 run issues on the client.
+- **Data:** 306 part kinds, 13 settings and 11 materials (#1774–#1830);
+  1,663 mission strings per language (#1841, #1845, #1850), with the Worker
+  serving curated construction hints in the client's language.
+- **Last sweep:** [#1853](https://github.com/workbench-soft/workbench-soft.github.io/pull/1853)
+  maps the replay capture errors and localizes part names in V2 hints.
+- **Literal count:** 2,337 counted literals at the start, 1,421 now. The rest
+  is English source data the catalogues and Worker read, Worker text no client
+  shows, caught internal errors and page meta; `specs/kinetic-localization.md`
+  breaks it down. The ratchet stops it from growing.
+- **Bugs fixed on the way:** `ArrangeRotation` cleared its draft only on the
+  English result; `CanvasConnectionAction` hard-coded `lang="en"`.
+- **WCAG automation:** `a11y:coverage` (`wbs-a11y check dom src/components/kinetic`) failed on 60 test files and 3 newer ones; #1855–#1858, #1877, #1878 and this PR give each rendered interaction its own `describe`, `beforeEach` and awaited axe test, and the Kinetic editor accessibility workflow now runs the gate. Logic-only suites moved to `src/kinetic`.
+- **Main repairs from W13:** #1797 (101-line Worker file), #1846 (optional
+  sensor mass in `signal-model.ts`), #1851 (de-DE starter smoke waited for the
+  English `RUNNING`).
+
+Evidence: Games checks and the Pages deploy passed on `7c15b073` (all string groups merged) and `c07a5002` (accessibility batches); main Games passed again on `2991f44c`.
+
+**Unverified:** native-speaker review of all 8 translations (machine and
+agent written), NVDA, VoiceOver and TalkBack spoken navigation and live
+announcements, Windows high-contrast themes on real hardware, and touch
+parity on physical phones and tablets. No screen was checked by a person in a
+second language.

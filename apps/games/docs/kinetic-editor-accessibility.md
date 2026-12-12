@@ -150,11 +150,21 @@ The game now registers the verified shared Vitest matcher and tests real Preact
 library details, library filters, part tiles and placement validation with axe.
 Use `mise x -- pnpm a11y:focused` to run the current rendered DOM audits.
 
-The pinned 0.2.0 interaction checker audits each authored Kinetic suite; the full `mise x -- pnpm a11y:coverage` gate still fails on review cases.
-The codemod's file discovery matches all 258 Vitest Kinetic files, but some
-logic-only suites require classifier fixes and rendered suites need independent
-fixtures before that full command can pass. Focused audits do not certify all
-WCAG 2.2 AA criteria or replace native screen-reader verification.
+The pinned 0.2.0 interaction checker audits each authored Kinetic suite, and
+`mise x -- pnpm a11y:coverage` passes on every file in `src/components/kinetic`.
+The Kinetic editor accessibility workflow runs it before `a11y:focused`, so a
+new rendered interaction fails CI until it sits in its own `describe` with a
+`beforeEach` and one awaited `toBeAccessible()` test. Logic-only suites live in
+`src/kinetic`. Read-only DOM queries for setup sit in `dom-test-support.ts`.
+Focused audits do not certify all WCAG 2.2 AA criteria or replace native
+screen-reader verification.
+
+## Languages
+
+Each rendered string ships in en, ru, de, fr, es, zh, ja, ko and nb.
+`catalog-sync.test.ts` and the literal ratchet in `src/kinetic/i18n` fail on a
+missing language, and the Language setting marks each option with its own
+`lang`. See [the localization spec](../../../specs/kinetic-localization.md).
 
 ## Rendered component interaction inventory
 
