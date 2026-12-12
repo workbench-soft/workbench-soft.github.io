@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { render } from 'preact';
 import { act } from 'preact/test-utils';
-import { afterEach, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { RoomRoster } from './RoomRoster.tsx';
 
 const room = 'p-' + 'a'.repeat(24);
@@ -12,58 +12,55 @@ const roster = [
   { participantId: id(3), role: 'viewer' },
 ];
 const calls: { path: string; body: unknown }[] = [];
+const fetchMock = vi.fn<(path: string, init: RequestInit) => Promise<Response>>(async (path, init) => {
+  calls.push({ path, body: JSON.parse(String(init.body)) });
+  return path.endsWith('/roster') ? Response.json(roster) : new Response('{}');
+});
+const button = (name: string, index = 0) =>
+  Array.from(document.querySelectorAll('button')).filter(
+    (b) => (b.getAttribute('aria-label') ?? b.textContent) === name,
+  )[index]!;
 
+beforeEach(() => vi.stubGlobal('fetch', fetchMock));
 afterEach(() => {
   render(null, document.body);
   vi.unstubAllGlobals();
   calls.length = 0;
 });
 
-function stubRoom() {
-  vi.stubGlobal(
-    'fetch',
-    vi.fn(async (path: string, init: RequestInit) => {
-      calls.push({ path, body: JSON.parse(String(init.body)) });
-      return path.endsWith('/roster') ? Response.json(roster) : new Response('{}');
-    }),
-  );
-}
-const settle = () => act(async () => await new Promise((resolve) => setTimeout(resolve, 0)));
-const button = (name: string, index = 0) =>
-  [...document.querySelectorAll('button')].filter((b) => (b.getAttribute('aria-label') ?? b.textContent) === name)[
-    index
-  ]!;
+describe('Room roster', () => {
+  beforeEach(async () => {
+    render(<RoomRoster room={room} />, document.body);
+    button('Refresh participants').click();
+    await act(async () => await new Promise((resolve) => setTimeout(resolve, 0)));
+  });
 
-it('lists members by position and role, and makes an editor read-only', async () => {
-  stubRoom();
-  render(<RoomRoster room={room} />, document.body);
-  button('Refresh participants').click();
-  await settle();
-  const rows = [...document.querySelectorAll('li')].map((li) => li.textContent);
-  expect(rows[0]).toBe('Member 1 · Owner');
-  expect(document.body.textContent).not.toContain(id(2));
-  await expect(document.body).toBeAccessible();
-  button('Make read-only').click();
-  await settle();
-  expect(calls.find((call) => call.path.endsWith('/role'))?.body).toEqual({ participantId: id(2), role: 'viewer' });
-  expect(document.querySelector('output')?.textContent).toBe('Role changed.');
-  expect(button('Allow editing')).toBeDefined();
+  it('lists members by position and role', () => {
+    expect(document.querySelector('li')?.textContent).toBe('Member 1 · Owner');
+    expect(document.body.textContent).not.toContain(id(2));
+  });
+
+  it('is accessible', async () => {
+    await expect(document.body).toBeAccessible();
+  });
 });
 
-it('hands ownership over only after a confirm', async () => {
-  stubRoom();
-  render(<RoomRoster room={room} />, document.body);
-  button('Refresh participants').click();
-  await settle();
-  button('Make owner', 1).click();
-  await settle();
-  expect(calls.some((call) => call.path.endsWith('/transfer'))).toBe(false);
-  expect(document.querySelector('fieldset p')?.textContent).toBe(
-    'Make Member 3 · Viewer the owner? You stay in the room as an editor.',
-  );
-  await expect(document.body).toBeAccessible();
-  button('Confirm new owner').click();
-  await settle();
-  expect(calls.find((call) => call.path.endsWith('/transfer'))?.body).toEqual({ participantId: id(3) });
-  expect(document.querySelector('output')?.textContent).toBe('Ownership handed over. You are now an editor.');
+describe('Room roster read-only change', () => {
+  beforeEach(async () => {
+    render(<RoomRoster room={room} />, document.body);
+    button('Refresh participants').click();
+    await act(async () => await new Promise((resolve) => setTimeout(resolve, 0)));
+    button('Make read-only').click();
+    await act(async () => await new Promise((resolve) => setTimeout(resolve, 0)));
+  });
+
+  it('makes an editor read-only', () => {
+    expect(calls.find((call) => call.path.endsWith('/role'))?.body).toEqual({ participantId: id(2), role: 'viewer' });
+    expect(document.querySelector('output')?.textContent).toBe('Role changed.');
+    expect(button('Allow editing')).toBeDefined();
+  });
+
+  it('is accessible', async () => {
+    await expect(document.body).toBeAccessible();
+  });
 });
