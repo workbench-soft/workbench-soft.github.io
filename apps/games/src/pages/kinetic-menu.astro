@@ -2,6 +2,8 @@
 import { asset } from '../site/routes.ts';
 import '../styles/kinetic.css';
 import '../styles/kinetic/main-menu.css';
+import '../styles/kinetic/menu-details.css';
+import '../styles/kinetic/menu-phone.css';
 ---
 <!doctype html>
 <html lang="en">
@@ -20,6 +22,7 @@ import '../styles/kinetic/main-menu.css';
       import { KineticMainMenu } from '../components/kinetic/KineticMainMenu.tsx';
       import { bindLanguageSetting } from '../kinetic/language-control.ts';
       import { loadMissionText } from '../kinetic/mission-text.ts';
+      import { bindNativeShell } from '../kinetic/native-shell.ts';
       const root = document.getElementById('kinetic-main-menu');
       const lang = bindLanguageSetting();
       await loadMissionText(lang);
@@ -27,6 +30,7 @@ import '../styles/kinetic/main-menu.css';
         const editor = new URL(root.dataset.editor, location.origin);
         editor.searchParams.set('lang', lang);
         render(h(KineticMainMenu, { editor }), root);
+        void bindNativeShell();
       }
     </script>
   </body>

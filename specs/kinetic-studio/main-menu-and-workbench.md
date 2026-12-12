@@ -75,3 +75,13 @@ leaving, or replaying never erases another participant's progress.
 
 This specification supersedes the old default editor-first landing in
 [product-flow.md](product-flow.md) and [first-run-experience.md](first-run-experience.md).
+
+### Cross-platform acceptance
+
+Use the same mode names and direct actions on touch and desktop. On a fresh
+320px portrait screen, the four primary modes fit in a single vertical list.
+Keep interactive targets at least 44px. Browser Back restores menu sections;
+Android Back closes a dialog or compact sheet before the guarded Home action.
+Native local workshops use the same mission/inventory/physics rules as offline
+browser projects. Native room invitation and guided-room parity remain separate
+integration work and must not be claimed complete without physical-device tests.

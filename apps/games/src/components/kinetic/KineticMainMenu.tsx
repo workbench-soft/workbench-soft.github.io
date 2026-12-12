@@ -11,10 +11,11 @@ import { StarterModes } from './StarterModes.tsx';
 import { GeneratedCampaign } from './GeneratedCampaign.tsx';
 import { LanguageSettings } from './LanguageSettings.tsx';
 import { KineticPrivacyLink } from './KineticPrivacyLink.tsx';
+import { useMenuNavigation } from '../../kinetic/menu-navigation.ts';
 
 export function KineticMainMenu({ editor }: { editor: URL }) {
   const t = menuCopy();
-  const [section, setSection] = useState<MenuMode | 'home'>('home');
+  const [section, setSection] = useMenuNavigation();
   const [data, setData] = useState<MenuData>();
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);

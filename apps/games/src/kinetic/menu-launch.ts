@@ -15,6 +15,9 @@ import { tutorialSandbox } from './tutorial-sandbox.ts';
 import { newTutorial } from './tutorial-model.ts';
 import { saveTutorialProgress } from './tutorial-browser-storage.ts';
 import { kineticLang } from './i18n/lang.ts';
+import { isNative } from '../game/platform.ts';
+
+export const menuUsesLocal = () => isNative() || navigator.onLine === false;
 
 export function menuEditorUrl(editor: URL, destination: MenuDestination, hash = '') {
   const url = destination.kind === 'room' ? roomLink(editor, destination.id) : draftLink(editor, destination.id);
@@ -24,7 +27,7 @@ export function menuEditorUrl(editor: URL, destination: MenuDestination, hash = 
 }
 
 async function createWorkshop(backup: BlueprintBackup): Promise<MenuDestination> {
-  if (navigator.onLine !== false) return { kind: 'room', id: await forkPrivateRoom(backup) };
+  if (!menuUsesLocal()) return { kind: 'room', id: await forkPrivateRoom(backup) };
   const db = await openLocalDrafts();
   try {
     return { kind: 'draft', id: (await db.create(backup)).id };
@@ -42,9 +45,9 @@ export async function launchMenuMission(editor: URL, level: number, data: MenuDa
     const online = readCampaignSession(store, series.id, false);
     const draft = local && data.drafts.find((entry) => entry.id === local.room.slice(6));
     const project = online && data.recent.find((entry) => entry.room === online.room);
-    const preferDraft = navigator.onLine === false || !online || draft?.id === lastDraft();
+    const preferDraft = menuUsesLocal() || !online || draft?.id === lastDraft();
     if (draft?.backup.level === level && preferDraft) return menuEditorUrl(editor, { kind: 'draft', id: draft.id });
-    if (online && navigator.onLine !== false && (project?.level ?? online.level) === level)
+    if (online && !menuUsesLocal() && (project?.level ?? online.level) === level)
       return menuEditorUrl(editor, { kind: 'room', id: online.room });
     if (draft?.backup.level === level) return menuEditorUrl(editor, { kind: 'draft', id: draft.id });
   }
@@ -70,6 +73,7 @@ export async function launchMenuWorkshop(editor: URL, example?: StarterExample) 
 }
 
 export async function launchMenuLesson(editor: URL, data: MenuData) {
+  if (menuUsesLocal()) throw Error('guided-lesson-requires-room');
   const room = await forkPrivateRoom(tutorialSandbox());
   const returnTo = data.next;
   const saved = saveTutorialProgress(newTutorial(room, kineticLang(), returnTo));

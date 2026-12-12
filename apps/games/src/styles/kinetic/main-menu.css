@@ -6,7 +6,7 @@ body.kinetic-menu-page {
 }
 .main-menu {
   display: grid;
-  gap: 18px;
+  gap: 16px;
   width: min(100%, 820px);
   margin-inline: auto;
   padding: clamp(16px, 4vw, 40px);
@@ -76,12 +76,4 @@ body.kinetic-menu-page {
 .menu-projects button {
   width: 100%;
   text-align: start;
-}
-@media (max-width: 520px) {
-  .menu-modes {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .menu-mode {
-    min-height: 100px;
-  }
 }

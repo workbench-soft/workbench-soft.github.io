@@ -1,0 +1,24 @@
+@media (max-width: 520px) {
+  .main-menu {
+    gap: 12px;
+  }
+  .menu-modes {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .menu-mode {
+    grid-template-columns: 36px minmax(0, 1fr);
+    align-items: center;
+    column-gap: 10px;
+    row-gap: 4px;
+    min-height: 72px;
+    padding: 10px 12px;
+  }
+  .menu-mode-icon {
+    grid-row: span 2;
+    font-size: 1.7rem;
+  }
+  .menu-mode strong {
+    font-size: 1.1rem;
+  }
+}
