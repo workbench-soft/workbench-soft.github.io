@@ -60,7 +60,10 @@ export async function accessibleTarget(page: Page, selector: string, minimum = 0
     };
   });
   assert.ok(result.visible && result.hit, selector + ' is fully visible and unobscured: ' + JSON.stringify(result));
-  assert.ok(result.width >= minimum && result.height >= minimum, selector + ' meets the ' + minimum + ' CSS px target');
+  assert.ok(
+    result.width >= minimum && result.height >= minimum,
+    selector + ' meets the ' + minimum + ' CSS px target: ' + JSON.stringify(result),
+  );
   return result;
 }
 
