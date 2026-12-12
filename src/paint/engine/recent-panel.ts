@@ -43,8 +43,7 @@ export function createRecentPanel({
         view.update(entries);
         if (pending) busy(true);
       }
-      if (removedId !== undefined) status('Recent project removed.');
-      else if (!pending) status(entries.length ? '' : 'No other recent projects. Open or create a file.');
+      if (!pending) status(entries.length ? '' : 'No other recent projects. Open or create a file.');
       return entries.length;
     } catch (error) {
       if (token === request) status('Could not load Recent. Reopen to retry.');
@@ -71,8 +70,9 @@ export function createRecentPanel({
     status(removing ? 'Removing project…' : 'Opening project…');
     try {
       const success = await (removing ? onRemove : onOpen)(id);
+      if (success && removing) await refresh(id);
       if (success && !removing) popup.dismiss();
-      else if (success) await refresh(id);
+      else if (success) status('Recent project removed.');
       else status(removing ? 'Removal cancelled.' : 'Project was not opened.');
     } catch (error) {
       status(
