@@ -1,12 +1,6 @@
 import type { Lang } from '../i18n/locales';
 
-export const guideProject: Record<string, { id: string; name: string; shots: number[] }> = {
-  'guitarup-tuner': { id: 'guitar-upscale', name: 'GuitarUp', shots: [0, 1] },
-  lumiere: { id: 'lumiere-player', name: 'Lumiere Player', shots: [0, 1, 2, 3] },
-  farnear: { id: 'farnear', name: 'Farnear', shots: [1, 2] },
-  songfactory: { id: 'songfactory', name: 'Songfactory', shots: [0, 1] },
-  workspace: { id: 'archon', name: 'Archon', shots: [0, 1] },
-};
+export { guideProject } from './guide-catalog';
 
 type GuideUi = { contents: string; screenshots: string; note: string; screenshot: string; top: string };
 

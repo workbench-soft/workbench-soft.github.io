@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Site: use one catalog for documentation links and guide screenshot metadata.
+
 - Paint: retain keyboard focus after removing a recent project, including the final row.
 
 - Paint: distinguish a committed Recent project deletion from a failed subsequent list refresh.
