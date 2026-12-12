@@ -12,8 +12,8 @@ importers:
         specifier: ^8.0.1
         version: 8.0.1
       '@capacitor-community/admob':
-        specifier: ^8.5.0
-        version: 8.5.0
+        specifier: ^8.5.1
+        version: 8.5.1
       '@capacitor/android':
         specifier: ^8.6.3
         version: 8.6.3(@capacitor/core@8.6.3)
@@ -401,8 +401,8 @@ packages:
   '@cacheable/utils@2.5.0':
     resolution: {integrity: sha512-buipgOVDkkPXNR5+xBpDw7Zk2n1EvU7qBJCNUcL7rhQ//kfpOXPAvQ511Os0vpLYJ1pZnvudNytkQt2hst3wqA==}
 
-  '@capacitor-community/admob@8.5.0':
-    resolution: {integrity: sha512-m6LEbBhsz2As/HffJ/5Yi3AD00gnwejJj1v8GaGmlkTvcqFa04Xkcs5bKnQ5HiuYjqypwD110/UDLh5TEsdEug==}
+  '@capacitor-community/admob@8.5.1':
+    resolution: {integrity: sha512-6wtL37gqdx1EY2eSawDXGU46eTbymDtS2XXtVbnnPnsO7bxdVhLIKG4aMWrvNSZN1len1kU3nH2JwRWyhxL9Pw==}
     engines: {node: '>=22.0.0'}
 
   '@capacitor/android@8.6.3':
@@ -1781,10 +1781,10 @@ packages:
   '@vitest/spy@5.1.2':
     resolution: {integrity: sha512-PQl0/3+p9GaY71+MHywN6oyHfLhVDD5kcbm7oNRldA2F0ExMU3S8RQdnpteJ9gFAdK5P6KCgE6LqCpUgy57KzA==}
 
-  '@webview-native-ui/engine@1.0.11':
-    resolution: {integrity: sha512-+gSA43PpzOflopNNpR0jyDYvnw39eMcy77vhziWOug6nLpEwj14WZschM8c6k4OUNT9iJpUxRpDsrYBV6HMQJg==}
+  '@webview-native-ui/engine@1.2.0':
+    resolution: {integrity: sha512-DQWwb4w+dekQO24UgZ10TkXIQmPHv7Y4aaF3patfkjbHT9VvnGQx+NJJ8dOst0m9ZT8LZp0Z/uOzNDGkhbKQzg==}
     peerDependencies:
-      '@capacitor/core': '>=8.0.0 <9'
+      '@capacitor/core': ^8.0.0 || ^9.0.0
       '@ionic/core': '>=8.8.1 <10'
     peerDependenciesMeta:
       '@capacitor/core':
@@ -3924,11 +3924,11 @@ snapshots:
       hashery: 1.5.1
       keyv: 5.6.0
 
-  '@capacitor-community/admob@8.5.0':
+  '@capacitor-community/admob@8.5.1':
     dependencies:
       '@capacitor/core': 8.6.3
       '@rdlabo/capacitor-docgen': 0.4.1
-      '@webview-native-ui/engine': 1.0.11(@capacitor/core@8.6.3)
+      '@webview-native-ui/engine': 1.2.0(@capacitor/core@8.6.3)
     transitivePeerDependencies:
       - '@ionic/core'
 
@@ -5013,7 +5013,7 @@ snapshots:
 
   '@vitest/spy@5.1.2': {}
 
-  '@webview-native-ui/engine@1.0.11(@capacitor/core@8.6.3)':
+  '@webview-native-ui/engine@1.2.0(@capacitor/core@8.6.3)':
     dependencies:
       '@rdlabo/ionic-theme-utils': 0.1.5
     optionalDependencies:
