@@ -14,6 +14,7 @@ import { runBlocked } from './run-control-state.ts';
 import type { CampaignBrowserProps } from '../components/kinetic/campaign-browser-props.ts';
 import { simulationAction } from './transport-ui.ts';
 import { loadCampaignBrowserData } from './campaign-browser-data.ts';
+import { playCampaignMission } from './campaign-session-launch.ts';
 
 function mount(s: EditorState) {
   let completed: number[] = [];
@@ -50,6 +51,7 @@ function mount(s: EditorState) {
         projects,
         progressState,
         onChoose: (id) => chooseLevel(s, id),
+        onPlayCampaign: (id, current) => playCampaignMission(s, id, current),
         onReplayCurrent: s.won ? () => simulationAction(s, 'play') : undefined,
         onRefresh: () => {
           void refresh();
@@ -70,7 +72,6 @@ function mount(s: EditorState) {
     if (results[0].status === 'fulfilled') completed = results[0].value.map((entry) => entry.level);
     if (results[1].status === 'fulfilled') records = results[1].value;
     if (results[2].status === 'fulfilled') projects = results[2].value;
-    completed = [...new Set([...completed, ...records.filter((entry) => entry.completed).map((entry) => entry.level)])];
     progressState = results.some((result) => result.status === 'rejected') ? 'partial' : 'stored';
     version++;
     show();

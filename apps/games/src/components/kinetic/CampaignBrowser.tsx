@@ -1,25 +1,13 @@
 import { useRef, useState } from 'preact/hooks';
 import { campaignDialogCopy } from './campaign-dialog-copy.ts';
-import { campaignPathCopy } from './campaign-path-copy.ts';
-import { campaignNotebookCopy } from '../../kinetic/campaign-notebook-copy.ts';
-import { CampaignPath } from './CampaignPath.tsx';
-import { CampaignExplorer } from './CampaignExplorer.tsx';
+import { CampaignBrowserContent } from './CampaignBrowserContent.tsx';
 import type { CampaignBrowserProps } from './campaign-browser-props.ts';
 
 export function CampaignBrowser(props: CampaignBrowserProps) {
   const t = campaignDialogCopy();
-  const path = campaignPathCopy();
   const dialog = useRef<HTMLDialogElement>(null);
   const [opened, setOpened] = useState(false);
-  const [explore, setExplore] = useState(false);
   const close = () => dialog.current?.close();
-  const choose = (id: number) => {
-    if (!props.connected) return;
-    if (id === props.current) {
-      if (props.completed.includes(id)) props.onReplayCurrent?.();
-      close();
-    } else if (props.onChoose(id)) close();
-  };
   return (
     <>
       <button
@@ -29,7 +17,6 @@ export function CampaignBrowser(props: CampaignBrowserProps) {
         aria-label={t.mapName}
         title={t.mapName}
         onClick={() => {
-          setExplore(false);
           setOpened(true);
           props.onRefresh();
           dialog.current?.showModal();
@@ -50,31 +37,7 @@ export function CampaignBrowser(props: CampaignBrowserProps) {
             {t.close}
           </button>
         </div>
-        {opened && (
-          <>
-            {(explore || props.progressState !== 'stored') && (
-              <output class="campaign-status">{campaignNotebookCopy()[props.progressState]}</output>
-            )}
-            {!explore && props.progressState !== 'loading' && (
-              <CampaignPath {...props} completed={new Set(props.completed)} onChoose={choose} />
-            )}
-            <button
-              type="button"
-              class="campaign-explorer-toggle"
-              aria-expanded={explore}
-              aria-controls="campaign-explorer"
-              onClick={() => {
-                setExplore(!explore);
-                if (dialog.current) dialog.current.scrollTop = 0;
-              }}
-            >
-              {explore ? path.back : path.explore}
-            </button>
-            <div id="campaign-explorer" hidden={!explore}>
-              {explore && <CampaignExplorer {...props} choose={choose} close={close} />}
-            </div>
-          </>
-        )}
+        {opened && <CampaignBrowserContent {...props} close={close} />}
       </dialog>
     </>
   );
