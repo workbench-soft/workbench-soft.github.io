@@ -95,9 +95,6 @@ function gpuSheet(parts: Part[], tier: RenderTier, orbit = false) {
 }
 export function captureReferenceSheets() {
   const parts = referenceParts();
-  return [
-    canvasSheet(parts),
-    ...(['low', 'medium', 'high'] as const).map((tier) => gpuSheet(parts, tier)),
-    gpuSheet(parts, 'high', true),
-  ];
+  const tiers: RenderTier[] = ['low', 'medium', 'high'];
+  return [canvasSheet(parts), ...tiers.map((tier) => gpuSheet(parts, tier)), gpuSheet(parts, 'high', true)];
 }
