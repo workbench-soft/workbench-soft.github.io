@@ -34,9 +34,18 @@ function graphics() {
 
 describe('Reference Canvas details', () => {
   it('shares nominal anchors for tracks, walls and circuit posts', () => {
-    expect(modelFasteners('timber')).toEqual([[-66, 0], [66, 0]]);
-    expect(modelFasteners('wall')).toEqual([[0, 66], [0, -66]]);
-    expect(modelFasteners('andGate')).toEqual([[-24, -14], [24, -14]]);
+    expect(modelFasteners('timber')).toEqual([
+      [-66, 0],
+      [66, 0],
+    ]);
+    expect(modelFasteners('wall')).toEqual([
+      [0, 66],
+      [0, -66],
+    ]);
+    expect(modelFasteners('andGate')).toEqual([
+      [-24, -14],
+      [24, -14],
+    ]);
     expect(modelFasteners('ball')).toEqual([]);
   });
 
@@ -83,7 +92,10 @@ describe('Reference Canvas details', () => {
     const p = part('gate', 'andGate', 10, 20);
     mechanismDetail(flat.g, p, false);
     paintAcceleratedLabel(gpu.g, p);
-    const expected = [['AND', '#0c1420'], ['AND', '#f4f8ff']];
+    const expected = [
+      ['AND', '#0c1420'],
+      ['AND', '#f4f8ff'],
+    ];
     expect(flat.labels).toEqual(expected);
     expect(gpu.labels).toEqual(expected);
     expect(flat.fake.restore).toHaveBeenCalledTimes(flat.fake.save.mock.calls.length);
