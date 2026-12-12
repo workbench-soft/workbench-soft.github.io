@@ -19,7 +19,6 @@ describe('Canvas material parity', () => {
     expect(g.createLinearGradient).not.toHaveBeenCalled();
     expect(sphereGlint(part('matte', kind, 0, 0, 0))).toBeUndefined();
   });
-
   it('preserves receiver precedence and the default palette', () => {
     const { g, gradient } = fixture();
     surfaceFill(g, part('challenge-receiver-1', 'crate', 0, 0, 0));
@@ -51,14 +50,12 @@ describe('Canvas material parity', () => {
     expect(glint.rx).toBeLessThan(PARTS[kind].w / 2);
     expect(glint.ry).toBeLessThan(PARTS[kind].h / 2);
   });
-
   it('gives satin rubber a softer glint than glass and omits glints on non-spheres', () => {
     expect(sphereGlint(part('rubber', 'rubber', 0, 0, 0))?.color).toBe('#fff5');
     expect(sphereGlint(part('glass', 'marble', 0, 0, 0))?.color).toBe('#fff9');
     const kinds: Kind[] = ['crate', 'ice', 'post'];
     for (const kind of kinds) expect(sphereGlint(part('body', kind, 0, 0, 0))).toBeUndefined();
   });
-
   it('matches the 3D material registry across the entire catalogue', () => {
     for (const kind of Object.keys(PARTS) as Kind[]) {
       const { g, gradient } = fixture();
@@ -66,18 +63,21 @@ describe('Canvas material parity', () => {
       const material = materialOf(kind);
       const isMatte = material === 'wood' || material === 'foam' || material === 'stone';
       const fill = surfaceFill(g, p);
-      if (isMatte) {
-        expect(fill, kind).toBe(PARTS[kind].color);
-        expect(g.createLinearGradient, kind).not.toHaveBeenCalled();
-      } else {
-        expect(fill, kind).toBe(gradient);
-        expect(g.createLinearGradient, kind).toHaveBeenCalledTimes(1);
-        expect(gradient.addColorStop.mock.calls[1]?.[1], kind).toBe(PARTS[kind].color);
-      }
-      expect(Boolean(sphereGlint(p)), kind).toBe(Boolean(PARTS[kind].sphere) && !isMatte);
+      expect({
+        kind,
+        fillMatches: fill === (isMatte ? PARTS[kind].color : gradient),
+        gradientCalls: g.createLinearGradient.mock.calls.length,
+        tint: gradient.addColorStop.mock.calls[1]?.[1],
+        glint: Boolean(sphereGlint(p)),
+      }).toEqual({
+        kind,
+        fillMatches: true,
+        gradientCalls: isMatte ? 0 : 1,
+        tint: isMatte ? undefined : PARTS[kind].color,
+        glint: Boolean(PARTS[kind].sphere) && !isMatte,
+      });
     }
   });
-
   it('uses the registry fallback for additional wood, stone and metal parts', () => {
     for (const kind of ['ramp', 'brick'] as const) {
       const { g } = fixture();
@@ -88,7 +88,6 @@ describe('Canvas material parity', () => {
     surfaceFill(g, part('gear', 'gearLarge', 0, 0, 0));
     expect(gradient.addColorStop.mock.calls[1]).toEqual([0.25, PARTS.gearLarge.color]);
   });
-
   it('spans the actual stretched metal track, not its catalogue length', () => {
     const { g } = fixture();
     surfaceFill(g, { ...part('long', 'rail', 0, 0, 0), size: 600 });
