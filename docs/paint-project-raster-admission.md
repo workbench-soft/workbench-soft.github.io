@@ -157,7 +157,11 @@ artwork created while startup was in progress. The autosave controller checks
 readiness, preferences and dirty state, so this does not write a blank document
 or override a paused or unavailable store. A database-open failure still skips
 scheduling. Direct startup tests cover both secondary failures and the open
-failure; hosted browser and release evidence is pending.
+failure. The native regression delays delivery of the successful IndexedDB
+open until a portable project has been edited and undone. It then aborts the
+first Recent cursor and verifies that the pre-readiness edits, project ID,
+baseline and both history directions are saved without further interaction
+and recovered on reload. Hosted execution of this new scenario remains pending.
 
 ### Committed removal and secondary Recent refresh (P10.2)
 
@@ -170,4 +174,10 @@ first aborts deletion, verifies exact preservation, then commits deletion on
 retry and aborts the next read-only cursor when reopening Recent. It checks both deleted
 records, unchanged unrelated records, truthful feedback and successful refresh.
 Direct tests also cover cancellation, ordinary success and a stale list result.
-No schema changes. Hosted evidence is pending.
+No schema changes. [PR #1898](https://github.com/workbench-soft/workbench-soft.github.io/pull/1898)
+and [AutoHeal #1913](https://github.com/workbench-soft/workbench-soft.github.io/pull/1913)
+passed all three modes in the [hosted browser job](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48980813954/job/150653065339).
+The Firefox and WebKit cold-restart jobs and endurance also passed; the
+[service deployment](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48980813910/job/150653454114)
+passed. Pages for that exact revision was cancelled; live site identity is
+separate.
