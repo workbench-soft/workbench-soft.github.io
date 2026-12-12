@@ -12,6 +12,7 @@ import { verifyRecoveryPause } from './paint-browser-recovery-pause.mjs';
 import { verifyLocalCreationRecentFailure } from './paint-browser-local-creation-recent-failure.mjs';
 import { verifyPausedAutosaveFailure } from './paint-browser-paused-autosave-failure.mjs';
 import { verifyRecentStorageUnavailable } from './paint-browser-recent-storage-unavailable.mjs';
+import { verifyRecoveryConnectionClose } from './paint-browser-recovery-connection-close.mjs';
 
 export async function verifyRecovery(page) {
   const result = await page.evaluate(async () => {
@@ -72,5 +73,6 @@ export async function verifyRecovery(page) {
   await verifyLocalCreationRecentFailure(page.context().browser(), page.url());
   await verifyPausedAutosaveFailure(page.context().browser(), page.url());
   await verifyRecentStorageUnavailable(page.context().browser(), page.url());
+  await verifyRecoveryConnectionClose(page.context().browser(), page.url());
   if (process.env.PAINT_BROWSER_DIST === '1') await verifyRecentBusySettings(page.context().browser(), page.url());
 }
