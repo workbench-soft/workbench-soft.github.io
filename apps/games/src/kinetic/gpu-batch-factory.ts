@@ -32,7 +32,7 @@ export type Batch = {
 function meshBatch(scene: Scene, geometry: BufferGeometry, material: Material, shadows = false) {
   const mesh = new InstancedMesh(geometry, material, CAPACITY);
   mesh.instanceMatrix.setUsage(DynamicDrawUsage);
-  mesh.frustumCulled = false;
+  mesh.visible = false;
   mesh.castShadow = shadows;
   mesh.count = 0;
   scene.add(mesh);
