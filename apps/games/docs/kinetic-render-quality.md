@@ -44,3 +44,9 @@ the first allocation only upload the active matrix and colour prefixes.
 One active body uses 76 bytes of update data rather than its full reserved
 buffer. Details and hamster meshes use the same bounded update rule. Actual
 frame-time changes depend on the GPU and are measured by the render workflow.
+
+Instance bounds are refreshed from the actual active transforms and selected
+geometry before rendering. Camera and light frustum tests can skip off-screen
+batches without removing their parts or incorrectly suppressing their shadows.
+Empty retained batches stay hidden until reused. Stretch, rotation, spatial
+poses and zoom-level geometry changes are covered by focused tests.

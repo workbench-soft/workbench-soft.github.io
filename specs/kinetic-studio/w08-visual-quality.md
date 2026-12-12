@@ -207,3 +207,24 @@ one-instance byte budgets. Initial buffer allocation is still full size;
 the optimization bounds subsequent updates. Re-run the reference sheets
 and 240-part benchmark on main; compare software timings with the
 recorded run without treating cross-run differences as controlled proof.
+
+### 2026-12-13 W08/V01 conservative instanced visibility
+
+The follow-up render run [48979527117](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48979527117)
+passed all reference checks after active-prefix uploads. SwiftShader p95
+fit/close ms: Low 103.3/87.5, Medium 140.0/130.3, High 204.8/256.9.
+Runner-to-runner differences are not a controlled A/B comparison.
+
+Instanced bodies, details, mounts and hamster meshes currently disable
+frustum culling because their bounds would otherwise become stale when
+instance transforms change. Recompute each active mesh's conservative
+bounding sphere after writing its active prefix and selecting its LOD.
+Use Three's camera and shadow-camera culling rather than removing parts
+from the simulation or manually deciding which off-screen parts cast
+shadows. Hide empty retained meshes and restore visibility on reuse.
+Keep all material, geometry, animation, quality and physics semantics.
+
+Verify bounds after movement, shrink/repopulation, rotation, stretching,
+spatial poses, and LOD changes; test all detail and hamster nodes.
+Rerun independent reference sheets and 240-part close/fit timings.
+Do not equate fewer eligible mesh submissions with measured device FPS.

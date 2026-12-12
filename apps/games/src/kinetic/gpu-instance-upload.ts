@@ -11,6 +11,9 @@ function uploadPrefix(attribute: InstancedBufferAttribute, count: number) {
 /** Update only the active contiguous prefix, not the reserved instance capacity. */
 export function flushInstances(mesh: InstancedMesh, count: number) {
   mesh.count = count;
+  mesh.visible = count > 0;
+  // Instance poses and LOD may change every frame; never cull against stale bounds.
+  if (count) mesh.computeBoundingSphere();
   uploadPrefix(mesh.instanceMatrix, count);
   const colors = mesh.instanceColor;
   if (colors) {

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Kinetic 3D skips off-screen instance batches using refreshed bounds, while keeping their physics and shadow casting intact.
+
 - Kinetic 3D uploads only active instance data instead of each batch's full reserved buffer during animation.
 
 - Kinetic library part buttons keep their 44 px height in very short layouts, such as 400% browser zoom, while grouped families share one tile height.

@@ -22,7 +22,7 @@ export class Hamsters {
     ];
     for (const mesh of this.meshes) {
       mesh.count = 0;
-      mesh.frustumCulled = false;
+      mesh.visible = false;
       mesh.instanceMatrix.setUsage(DynamicDrawUsage);
       scene.add(mesh);
     }
