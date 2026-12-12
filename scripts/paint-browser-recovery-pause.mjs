@@ -80,6 +80,11 @@ export async function verifyRecoveryPause(browser, url) {
     assert.deepEqual(await readAdmissionPixels(page), before);
     await page.locator('#redo').click();
     assert.deepEqual(await readAdmissionPixels(page), later);
+    await saved(page);
+    await setAutosave(page, false);
+    await page.evaluate(() => sessionStorage.removeItem('paint-recent-project'));
+    await page.reload();
+    await page.waitForFunction((status) => document.querySelector('#recoveryStatus').textContent === status, pausedStatus);
     assert.deepEqual(errors, []);
     console.log('Paint recovery pause preserves saved projects and resumes exact edited history after reload');
   } finally {
