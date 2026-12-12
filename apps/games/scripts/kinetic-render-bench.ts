@@ -77,11 +77,9 @@ try {
   for (const [label, root] of roots) {
     report[label] = await page.evaluate(
       ([moduleRoot, parts, frameCount]) =>
-        (window as unknown as { kineticBench: (r: string, n: number, frames: number) => Promise<unknown> }).kineticBench(
-          moduleRoot as string,
-          parts as number,
-          frameCount as number,
-        ),
+        (
+          window as unknown as { kineticBench: (r: string, n: number, frames: number) => Promise<unknown> }
+        ).kineticBench(moduleRoot as string, parts as number, frameCount as number),
       [root, count, frames] as const,
     );
   }

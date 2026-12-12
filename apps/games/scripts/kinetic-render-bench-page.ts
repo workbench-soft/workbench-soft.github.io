@@ -68,7 +68,8 @@ async function run(root: string, count: number, frames = 120) {
   await measure(module, 'low', 'fit', count, 20);
   const results: Stats[] = [];
   for (const zoom of ['fit', 'close'] as const)
-    for (const tier of ['low', 'medium', 'high'] as const) results.push(await measure(module, tier, zoom, count, frames));
+    for (const tier of ['low', 'medium', 'high'] as const)
+      results.push(await measure(module, tier, zoom, count, frames));
   return results;
 }
 
