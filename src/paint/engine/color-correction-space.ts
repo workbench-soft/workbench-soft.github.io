@@ -3,9 +3,20 @@ export const srgbToLinear = Float64Array.from({ length: 256 }, (_, value) => {
   return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
 });
 
-export function linearToSrgb8(value: number) {
+function encodeSrgb8(value: number) {
   const x = Math.max(0, Math.min(1, value));
   return Math.round(255 * (x <= 0.0031308 ? x * 12.92 : 1.055 * x ** (1 / 2.4) - 0.055));
+}
+
+const srgbBuckets = 4096;
+const srgbBucketEdges = Uint8Array.from({ length: srgbBuckets + 1 }, (_, index) => encodeSrgb8(index / srgbBuckets));
+
+export function linearToSrgb8(value: number) {
+  if (!(value > 0 && value < 1)) return encodeSrgb8(value);
+  const index = Math.floor(value * srgbBuckets);
+  const low = srgbBucketEdges[index];
+  // The rounded transfer is monotone. Equal endpoints prove the byte throughout the bucket.
+  return low === srgbBucketEdges[index + 1] ? low : encodeSrgb8(value);
 }
 
 export function luminance(red: number, green: number, blue: number) {
