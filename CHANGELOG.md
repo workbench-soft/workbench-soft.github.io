@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Paint: keep autosave active for new artwork when the startup Recent list or previous project recovery fails.
+
 - The live Sky Altar sky loads its fonts, and /.well-known/security.txt is served: the Pages upload keeps dot folders.
 - The Sky Altar card opens the live sky in the browser at /skyaltar/sky/, with "Open the sky" in each of the 9 languages.
 - The Sky Altar card on the astrology pages shows a readable Google Play button, styled like the site's other main buttons.
