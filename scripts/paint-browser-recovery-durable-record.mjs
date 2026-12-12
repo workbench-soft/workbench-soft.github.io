@@ -37,3 +37,27 @@ export async function abortNextRecoveryWrite(page) {
     };
   });
 }
+
+export async function rejectNextRecoveryMetadataWrite(page) {
+  await page.evaluate(() => {
+    const put = IDBObjectStore.prototype.put;
+    let projectId;
+    let projectCompleted = false;
+    IDBObjectStore.prototype.put = function (value, ...args) {
+      if (this.transaction.db.name !== 'workbench-paint-recovery' || this.name !== 'drafts')
+        return put.call(this, value, ...args);
+      if (value.project) {
+        projectId = value.id;
+        const request = put.call(this, value, ...args);
+        request.addEventListener('success', () => (projectCompleted = true), { once: true });
+        return request;
+      }
+      if (projectId && value.id === 'recent-meta:' + projectId) {
+        IDBObjectStore.prototype.put = put;
+        window.paintMetadataFailureAfterProject = projectCompleted;
+        throw new DOMException('Injected metadata quota failure', 'QuotaExceededError');
+      }
+      return put.call(this, value, ...args);
+    };
+  });
+}
