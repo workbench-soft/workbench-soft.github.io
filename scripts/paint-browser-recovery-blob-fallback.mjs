@@ -70,7 +70,10 @@ export async function verifyRecoveryBlobFallback(browser, url) {
     assert.deepEqual(await readAdmissionPixels(page), before);
     const recovered = await saveAdmissionProject(page);
     assert.deepEqual(recovered.layers[0].originalRaster, portable.layers[0].originalRaster);
-    assert.deepEqual(recovered.layers.map((layer) => layer.layerKey), portable.layers.map((layer) => layer.layerKey));
+    assert.deepEqual(
+      recovered.layers.map((layer) => layer.layerKey),
+      portable.layers.map((layer) => layer.layerKey),
+    );
     await page.locator('#undo').click();
     assert.deepEqual(await readAdmissionPixels(page), original);
     await page.locator('#redo').click();
