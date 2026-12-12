@@ -285,3 +285,11 @@ The editor uses the same canonical project encoding, decoding, retained-PNG
 cache, and recovery raster storage modules. Generated standalone modules
 remain available to external callers; the bundle regression rejects a second
 contributing copy of these modules in the bundled editor.
+
+The [pinned generation and test job](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48999719882/job/150713282223)
+passed 16 focused tests, including exact generated runtime parity, the
+existing 90,000-byte gzip gate, and the strengthened canonical-input
+assertions. Image import and layer addition now share the same retained
+PNG cache as save, autosave and recovery decoding. The engine decreased
+from 89,974 to 89,891 gzip bytes. Main browser and deployment evidence for
+this change remains pending.
