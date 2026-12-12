@@ -18,7 +18,7 @@ jobs:
       - name: Generate assets using pinned repository tools
         run: |
           mise x -- pnpm install --frozen-lockfile
-          mise x -- pnpm exec oxfmt src/paint/engine/autosave-controller.ts src/paint/recovery-checkpoint-lifetime.test.ts scripts/paint-browser-storage.mjs scripts/paint-browser-recovery-connection-close.mjs
+          mise x -- pnpm exec oxfmt src/paint/editor/text-edit.ts src/paint/editor/text-place.ts src/paint/engine-bundle.test.ts src/paint/engine/autosave-controller.ts src/paint/recovery-checkpoint-lifetime.test.ts scripts/paint-browser-storage.mjs scripts/paint-browser-recovery-connection-close.mjs
           mise x -- pnpm paint:engine
       - name: Report exact source and public asset deltas
         run: |
@@ -26,7 +26,7 @@ jobs:
           import { execFileSync } from 'node:child_process';
           import { readFileSync } from 'node:fs';
           import { gzipSync } from 'node:zlib';
-          const paths = ["public/paint/editor-engine.js","public/paint/modules/autosave-controller.js","src/paint/engine/autosave-controller.ts","src/paint/recovery-checkpoint-lifetime.test.ts","scripts/paint-browser-storage.mjs","scripts/paint-browser-recovery-connection-close.mjs"];
+          const paths = ["public/paint/editor-engine.js","public/paint/modules/autosave-controller.js","src/paint/editor/text-edit.ts","src/paint/editor/text-place.ts","src/paint/engine-bundle.test.ts","src/paint/engine/autosave-controller.ts","src/paint/recovery-checkpoint-lifetime.test.ts","scripts/paint-browser-storage.mjs","scripts/paint-browser-recovery-connection-close.mjs"];
           const changed = execFileSync('git', ['diff', '--name-only'], { encoding: 'utf8' }).trim().split('\n').filter(Boolean);
           if (changed.some(path => !paths.includes(path))) throw Error('Unexpected generated files: ' + changed.join(', '));
           for (const path of changed) {
@@ -64,5 +64,5 @@ jobs:
             console.log('PAINT_DUPLICATE ' + JSON.stringify({path, canonical, bytes:data.bytesInOutput, canonicalBytes:contributing.get(canonical).bytesInOutput, parents:parents.get(path), canonicalParents:parents.get(canonical)}));
           }
           NODE
-      - name: Verify focused lifetime and generated parity tests
+      - name: Verify canonical text metadata and lifetime tests
         run: mise x -- pnpm exec vitest run src/paint/recovery-checkpoint-lifetime.test.ts src/paint/autosave-queue.test.ts src/paint/recovery.test.ts src/paint/engine-bundle.test.ts
