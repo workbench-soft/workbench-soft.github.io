@@ -14,7 +14,7 @@ import { choose } from './tool-palette.js';
 import { renderTextSurface, editTextLayer } from '../engine/text-lifecycle.js';
 import { textFont } from '../engine/text-bounds.js';
 import { requestEditorForm, textForm } from '../../../public/paint/modules/editor-forms.js';
-import { validText } from '../../../public/paint/modules/text-metadata.js';
+import { validText } from '../engine/text-metadata.js';
 import { insertLayer } from '../engine/layer-stack.js';
 
 export function textCanvas(metadata: TextMetadata) {
