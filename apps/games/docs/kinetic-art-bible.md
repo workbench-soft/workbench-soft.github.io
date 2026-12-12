@@ -18,7 +18,7 @@ Kinetic looks like a toy engineering workshop: chunky bevelled parts on a dark b
 
 ## Materials
 
-The renderer shares one opaque finish per material class. `gpu-model-family.ts` takes the class from the 2D finish table in `gpu-surface-finish.ts` first, then from the part name, then falls back to plastic.
+Both renderers use the same catalogue material classifier. `gpu-model-family.ts` takes the class from the explicit finish table in `gpu-surface-finish.ts` first, then from the part name, then falls back to plastic. The GPU shares one opaque material per class; Canvas uses cached tint palettes, flat matte surfaces and highlights fitted to the actual stretched part.
 
 | Class   | Look               | Example parts                    |
 | ------- | ------------------ | -------------------------------- |
