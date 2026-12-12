@@ -377,3 +377,10 @@ reload. It checks the prior durable records, current pixels, paused setting,
 resumed checkpoint with both history directions, previous project restoration
 and independent portable-file opening. Physical device denial remains a
 separate acceptance gate.
+
+The [pinned generation and test job](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49013137149/job/150756954125)
+passed all 19 focused tests, including generated runtime parity and the
+strict engine size gate. The first two candidates exceeded or reached the
+limit; the final candidate clears the unavailable database handle and
+reuses the existing error boundary. Standalone engine gzip size is 89,977
+bytes (previously 89,946). Main browser and deployment checks remain pending.
