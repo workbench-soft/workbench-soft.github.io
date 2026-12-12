@@ -1,3 +1,5 @@
+export const pausedRecoveryStatus = 'Autosave paused. Existing recent projects are retained.';
+
 type Ports = {
   update(enabled: boolean): void;
   persist(value: 'on' | 'off'): void;
@@ -19,6 +21,6 @@ export function changeRecoveryPreference(enabled: boolean, ports: Ports) {
     else ports.schedule();
   } else {
     ports.cancel();
-    ports.status('Autosave paused. Existing recent projects are retained.');
+    ports.status(pausedRecoveryStatus);
   }
 }
