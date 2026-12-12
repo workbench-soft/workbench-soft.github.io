@@ -31,18 +31,14 @@ export function createAutosaveController<S extends RevisionState, E>(options: Au
     onStatus('Saving ' + context.name + ' locally…');
     timer = setTimeout(() => void flush(), 350);
   }
-  async function commit(
-    context: AutosaveContext<S>,
-    state: S,
-    past: readonly S[],
-    next: readonly S[],
-    target: typeof checkpoint,
-  ) {
+  async function commit(context: AutosaveContext<S>, state: S, target: typeof checkpoint) {
+    const { past, next } = context;
     const valid = (latest = read()) =>
       target === checkpoint && context.generation === latest.generation && latest.ready;
     try {
       if (!valid()) return false;
-      const record = await encodeAutosaveRecord(context as AutosaveContext<S> & { original: S }, state, past, next, encode);
+      const source = context as AutosaveContext<S> & { original: S };
+      const record = await encodeAutosaveRecord(source, state, past, next, encode);
       const latest = read();
       if (!valid(latest) || !latest.enabled) return false;
       await write(record);
@@ -52,7 +48,8 @@ export function createAutosaveController<S extends RevisionState, E>(options: Au
       if (read().enabled) onStatus('Saved locally: ' + context.name + '. Original and undo/redo retained.');
       return true;
     } catch {
-      if (valid() && read().enabled) onError();
+      const latest = read();
+      if (valid(latest) && latest.enabled) onError();
       return false;
     }
   }
@@ -71,16 +68,19 @@ export function createAutosaveController<S extends RevisionState, E>(options: Au
     }
     if (current()) return true;
     const state = snapshot();
-    const { past, next } = { past: context.past.slice(), next: context.next.slice() };
+    const attempted = {
+      ...context,
+      ...{ revision: state.revision, activeId: state.activeId },
+      past: context.past.slice(),
+      next: context.next.slice(),
+    };
     const target = checkpoint;
-    pending = enqueue(() => commit(context, state, past, next, target));
+    pending = enqueue(() => commit(attempted, state, target));
     let committed: boolean | undefined;
     try {
       committed = await pending;
     } finally {
       pending = null;
-      // Retry only newer edits or a replacement checkpoint lifetime.
-      const attempted = { ...context, revision: state.revision, activeId: state.activeId, past, next };
       if (committed || target !== checkpoint || !sameAutosaveCheckpoint(attempted, read())) schedule();
     }
     return force && committed && !current() ? flush(true) : Boolean(committed);
