@@ -18,7 +18,7 @@ export async function resumeSmoke(page: Page) {
   const room = original.searchParams.get('room');
   const connected = () => page.waitForFunction(() => document.getElementById('status')?.textContent === 'Connected');
   const count = await page.locator('#count').textContent();
-  await page.goto(original.origin + original.pathname);
+  await page.goto(original.origin + original.pathname + '?resume=1');
   await connected();
   assert.equal(new URL(page.url()).searchParams.get('room'), room);
   assert.equal(await page.locator('#count').textContent(), count);
