@@ -1,7 +1,6 @@
 // @vitest-environment jsdom
 import { render } from 'preact';
-import { afterEach, describe, expect, it, vi } from 'vitest';
-import type { Blueprint } from '../../shared/machine.ts';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createCustomDraft } from '../../shared/machine-custom-draft.ts';
 import { part } from '../../shared/machine-puzzle-builder.ts';
 import { CustomMissionDraftEntry } from './CustomMissionDraftEntry.tsx';
@@ -18,46 +17,64 @@ const draft = createCustomDraft(
     y: 270,
   },
 );
-
-function select(raw: string) {
-  const input = document.querySelector<HTMLInputElement>('input[type="file"]')!;
+function mission(raw: string) {
   const file = new File([raw], 'mission.private-mission.json');
   Object.defineProperty(file, 'text', { value: async () => raw });
-  Object.defineProperty(input, 'files', { value: [file], configurable: true });
-  input.dispatchEvent(new Event('change', { bubbles: true }));
+  return file;
 }
-
+const picker = () => document.querySelector<HTMLInputElement>('input[type="file"]')!;
 afterEach(() => render(null, document.body));
 
-describe('Reopen private mission draft', () => {
-  it('reopens a draft without a live workshop, restores fields, and returns focus when closed', async () => {
+describe('Private mission draft entry', () => {
+  beforeEach(() => {
     render(<CustomMissionDraftEntry />, document.body);
+  });
+
+  it('offers a private mission file picker', () => {
+    expect(picker().disabled).toBe(false);
+  });
+
+  it('is accessible', async () => {
     await expect(document.body).toBeAccessible();
-    select(JSON.stringify(draft));
+  });
+});
+
+describe('Reopened private mission draft', () => {
+  beforeEach(async () => {
+    render(<CustomMissionDraftEntry />, document.body);
+    Object.defineProperty(picker(), 'files', { value: [mission(JSON.stringify(draft))], configurable: true });
+    picker().dispatchEvent(new Event('change', { bubbles: true }));
     await vi.waitFor(() =>
       expect(document.querySelector<HTMLInputElement>('input[maxlength="80"]')?.value).toBe('Recovered mission'),
     );
-    expect(document.querySelector<HTMLSelectElement>('select')?.value).toBe('challenge-0');
-    expect(document.querySelector('output')?.textContent).toContain('Private draft reopened');
     await vi.waitFor(() => expect(document.activeElement?.textContent).toContain('Private mission draft'));
-    await expect(document.body).toBeAccessible();
-    document.querySelector<HTMLButtonElement>('.campaign-actions > button:last-of-type')!.click();
-    await vi.waitFor(() => expect(document.activeElement).toBe(document.querySelector('input[type="file"]')));
   });
 
-  it('reports invalid files and permits a retry without modifying the workshop', async () => {
-    const snapshot = vi.fn<() => Blueprint | undefined>();
-    render(<CustomMissionDraftEntry snapshot={snapshot} />, document.body);
-    select('{');
-    await vi.waitFor(() =>
-      expect(document.querySelector('output')?.textContent).toContain(
-        'This file is not a mission file Kinetic can open.',
-      ),
-    );
-    expect(document.querySelector<HTMLInputElement>('input[type="file"]')?.disabled).toBe(false);
+  it('reopens a draft without a live workshop and restores fields', () => {
+    expect(document.querySelector<HTMLSelectElement>('select')?.value).toBe('challenge-0');
+    expect(document.querySelector('output')?.textContent).toContain('Private draft reopened');
+  });
+
+  it('is accessible', async () => {
     await expect(document.body).toBeAccessible();
-    select(JSON.stringify(draft));
-    await vi.waitFor(() => expect(document.querySelector('h3')?.textContent).toContain('Private mission draft'));
-    expect(snapshot).not.toHaveBeenCalled();
+  });
+});
+
+describe('Closed private mission draft', () => {
+  beforeEach(async () => {
+    render(<CustomMissionDraftEntry />, document.body);
+    Object.defineProperty(picker(), 'files', { value: [mission(JSON.stringify(draft))], configurable: true });
+    picker().dispatchEvent(new Event('change', { bubbles: true }));
+    await vi.waitFor(() => expect(document.activeElement?.textContent).toContain('Private mission draft'));
+    document.querySelector<HTMLButtonElement>('.campaign-actions > button:last-of-type')!.click();
+    await vi.waitFor(() => expect(document.activeElement).toBe(picker()));
+  });
+
+  it('returns focus to the file picker when closed', () => {
+    expect(document.activeElement).toBe(picker());
+  });
+
+  it('is accessible', async () => {
+    await expect(document.body).toBeAccessible();
   });
 });

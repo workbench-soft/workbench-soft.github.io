@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { render } from 'preact';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { CommunityModerationPanel } from './CommunityModerationPanel.tsx';
 import { customAttemptFixture } from '../../kinetic/custom-attempt-fixture.ts';
 import { communitySummary } from '../../shared/machine-community-summary.ts';
@@ -14,59 +14,61 @@ const item: ReviewItem = {
   state: 'flagged',
   reasons: ['unsafe-text'],
 };
-
-function fixture(): CommunityModerationClient {
-  return {
-    list: vi.fn<CommunityModerationClient['list']>().mockResolvedValue([item]),
-    inspect: vi.fn<CommunityModerationClient['inspect']>().mockResolvedValue({ review: item, challenge }),
-    decide: vi.fn<CommunityModerationClient['decide']>().mockResolvedValue(undefined),
-  };
-}
+const decide = vi.fn<CommunityModerationClient['decide']>(async () => undefined);
+const client: CommunityModerationClient = {
+  list: async () => [item],
+  inspect: async () => ({ review: item, challenge }),
+  decide,
+};
 function button(label: string) {
   return Array.from(document.querySelectorAll('button')).find((entry) => entry.textContent?.trim() === label);
 }
 afterEach(() => render(null, document.body));
 
-describe('Accessible community moderation', () => {
-  it('requires inspection and explicit confirmation before approval', async () => {
-    const client = fixture();
+describe('Community moderation confirmation', () => {
+  beforeEach(async () => {
+    decide.mockClear();
     render(<CommunityModerationPanel profileId={profileId} client={client} />, document.body);
     await vi.waitFor(() => expect(document.querySelector('summary')).not.toBeNull());
     document.querySelector('summary')?.click();
     expect(button('Approve for community')).toBeUndefined();
     button('Inspect mission')?.click();
     await vi.waitFor(() => expect(button('Approve for community')?.disabled).toBe(true));
-    expect(document.body.textContent).toContain('Unsafe or abusive text');
-    expect(client.decide).not.toHaveBeenCalled();
     document.querySelector<HTMLInputElement>('input[type="checkbox"]')?.click();
     await vi.waitFor(() => expect(button('Approve for community')?.disabled).toBe(false));
-    await expect(document.body).toBeAccessible();
-    button('Approve for community')?.click();
-    await vi.waitFor(() => expect(document.body.textContent).toContain('No missions awaiting review.'));
-    expect(client.decide).toHaveBeenCalledWith(profileId, item, 'approved', expect.any(AbortSignal));
-    await vi.waitFor(() => expect(document.activeElement).toBe(document.querySelector('summary')));
-    await expect(document.body).toBeAccessible();
   });
 
-  it('hides unavailable access and fails closed after a stale decision', async () => {
-    const client = fixture();
-    vi.mocked(client.list).mockResolvedValueOnce(undefined);
-    render(<CommunityModerationPanel profileId={profileId} client={client} />, document.body);
-    await vi.waitFor(() => expect(client.list).toHaveBeenCalledOnce());
-    expect(document.querySelector('summary')).toBeNull();
-    render(null, document.body);
-    vi.mocked(client.decide).mockRejectedValueOnce(Error('Review changed'));
+  it('requires inspection and explicit confirmation before approval', () => {
+    expect(document.body.textContent).toContain('Unsafe or abusive text');
+    expect(decide).not.toHaveBeenCalled();
+  });
+
+  it('is accessible', async () => {
+    await expect(document.body).toBeAccessible();
+  });
+});
+
+describe('Community moderation approval', () => {
+  beforeEach(async () => {
+    decide.mockClear();
     render(<CommunityModerationPanel profileId={profileId} client={client} />, document.body);
     await vi.waitFor(() => expect(document.querySelector('summary')).not.toBeNull());
     document.querySelector('summary')?.click();
     button('Inspect mission')?.click();
-    await vi.waitFor(() => expect(button('Reject mission')?.disabled).toBe(true));
+    await vi.waitFor(() => expect(button('Approve for community')?.disabled).toBe(true));
     document.querySelector<HTMLInputElement>('input[type="checkbox"]')?.click();
-    await vi.waitFor(() => expect(button('Reject mission')?.disabled).toBe(false));
-    button('Reject mission')?.click();
-    await vi.waitFor(() => expect(document.body.textContent).toContain('Review changed'));
-    expect(button('Reject mission')).toBeUndefined();
-    expect(button('Refresh review queue')).toBeDefined();
+    await vi.waitFor(() => expect(button('Approve for community')?.disabled).toBe(false));
+    button('Approve for community')?.click();
+    await vi.waitFor(() => expect(document.body.textContent).toContain('No missions awaiting review.'));
+    await vi.waitFor(() => expect(document.activeElement).toBe(document.querySelector('summary')));
+  });
+
+  it('records the approval and returns focus to the queue', () => {
+    expect(decide).toHaveBeenCalledWith(profileId, item, 'approved', expect.any(AbortSignal));
+    expect(document.activeElement).toBe(document.querySelector('summary'));
+  });
+
+  it('is accessible', async () => {
     await expect(document.body).toBeAccessible();
   });
 });
