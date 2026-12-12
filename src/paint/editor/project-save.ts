@@ -12,6 +12,7 @@ import { versionCorrectionProject } from '../engine/color-correction-project.js'
 import { encodeProject } from '../../../public/paint/modules/project-format.js';
 import { downloadBlob } from '../../../public/paint/modules/download-blob.js';
 import { runRecoveryTransaction } from '../engine/recovery-transaction.js';
+import { pausedRecoveryStatus } from '../engine/recovery-preference.js';
 import type { RecoveryMode, RecoveryStore } from './recovery-types.js';
 
 export function saveProject() {
@@ -48,8 +49,11 @@ export async function recoveryRequest<M extends RecoveryMode, T>(
   return runRecoveryTransaction({ transaction: () => database.transaction('drafts', mode) }, mode, action);
 }
 
-export function recoveryStatus(message: string) {
-  ui.editorStatus.set('recoveryStatus', message);
+export function recoveryStatus(message: string, respectPreference?: true) {
+  ui.editorStatus.set(
+    'recoveryStatus',
+    respectPreference && !recovery.recoveryView.getSnapshot().enabled ? pausedRecoveryStatus : message,
+  );
 }
 
 export function recoveryError() {
