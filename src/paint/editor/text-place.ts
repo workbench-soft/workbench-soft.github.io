@@ -8,7 +8,7 @@ import { layerRoom } from './document-raster.js';
 import { changeLayers } from './layer-actions.js';
 import { newLayer } from './document-capture.js';
 import { textCanvas } from './text-edit.js';
-import { validText } from '../../../public/paint/modules/text-metadata.js';
+import { validText } from '../engine/text-metadata.js';
 import { insertLayer } from '../engine/layer-stack.js';
 import { placeEditableText } from '../engine/text-placement.js';
 
