@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Kinetic spatial missions show localized, depth-aware goal markers with a distinct completion check.
+
 - Kinetic keeps the planar shadow sheet out of spatial missions while retaining High-tier terrain shadows.
 
 - Kinetic spatial missions render their terrain, live doors and cutaway walls together in the same frame.

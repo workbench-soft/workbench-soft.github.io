@@ -2,6 +2,7 @@ import { canEditScene } from '../scene-edit-guard.ts';
 import { enableScene } from '../scene-control.ts';
 import type { EditorState } from '../state.ts';
 import { cutOpacity, CUT_FADE_MS, hiddenByCut, occluders } from './depth-cues.ts';
+import { paintSpatialGoals } from './goal-markers.ts';
 import { paintSpatialBeams } from './light-beams.ts';
 import { spatialPreviewParts } from './group-drag.ts';
 import { paintHeightHandle, paintTriad, toScreen } from './overlay-2d.ts';
@@ -73,6 +74,7 @@ export function drawSpatial(s: EditorState, runtime: SpatialRuntime, now: number
   };
   s.scene.render(parts, view, s.running, now, { camera, skip: new Set([...cut, ...hidden]) });
   paintSpatialBeams(s, camera);
+  paintSpatialGoals(s, camera);
   paintTriad(s.g, camera, s.height);
   runtime.knob = null;
   if (focus && editable) {

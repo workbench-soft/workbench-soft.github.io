@@ -1,8 +1,27 @@
+import type { Goal } from '../shared/machine-level-types.ts';
 import type { EditorState } from './state.ts';
 import { getLevel } from '../shared/machine-levels.ts';
 import { canvasLabelCopy } from './canvas-label-copy.ts';
 import { genreGoalLabel } from './genre-goal-copy.ts';
 import { terrainCopy } from './terrain-copy.ts';
+
+/** Identical localized objective captions in the planar and spatial renderers. */
+export function goalCaption(goal: Goal, complete: boolean, locale?: string) {
+  const t = canvasLabelCopy(locale);
+  if (complete) return t.complete;
+  return (
+    genreGoalLabel(goal, locale) ??
+    (goal.kind === 'topple'
+      ? t.topple
+      : goal.kind === 'spin'
+        ? t.drive
+        : goal.kind === 'stop'
+          ? t.stop
+          : goal.kind === 'hole'
+            ? terrainCopy(locale).sink
+            : t.receiver)
+  );
+}
 
 export function paintGoals(s: Pick<EditorState, 'g' | 'level' | 'won' | 'goalProgress'>) {
   const mission = getLevel(s.level);
@@ -28,22 +47,7 @@ export function paintGoals(s: Pick<EditorState, 'g' | 'level' | 'won' | 'goalPro
     s.g.setLineDash([]);
     s.g.font = '11px system-ui';
     s.g.fillStyle = '#a9f3ba';
-    s.g.fillText(
-      complete
-        ? t.complete
-        : (genreGoalLabel(goal) ??
-            (goal.kind === 'topple'
-              ? t.topple
-              : goal.kind === 'spin'
-                ? t.drive
-                : goal.kind === 'stop'
-                  ? t.stop
-                  : goal.kind === 'hole'
-                    ? terrainCopy().sink
-                    : t.receiver)),
-      goal.x - 30,
-      goal.y - 36,
-    );
+    s.g.fillText(goalCaption(goal, complete), goal.x - 30, goal.y - 36);
     s.g.restore();
   }
 }

@@ -8,11 +8,6 @@ import { placeRamp } from './kinetic-depth-placement.ts';
 import { turnTo } from './kinetic-depth-turn.ts';
 import { waitForPhase } from './kinetic-smoke-helpers.ts';
 
-const partIds = (page: Page) =>
-  page
-    .locator('#part-picker option')
-    .evaluateAll((options) => options.map((option) => (option as HTMLOptionElement).value));
-
 const field = (page: Page, name: string) =>
   page
     .locator('#spatial-' + name)
