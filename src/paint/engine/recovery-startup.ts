@@ -1,10 +1,7 @@
-import { pausedRecoveryStatus } from './recovery-preference.js';
-
 type Ports<D> = {
   preference(): string | null;
   generation(): unknown;
   setEnabled(enabled: boolean): void;
-  enabled(): boolean;
   openDatabase(unavailable: () => void): Promise<D>;
   setDatabase(database: D): void;
   setReady(ready: boolean): void;
@@ -31,7 +28,6 @@ export async function initializeRecovery<D>(ports: Ports<D>) {
     });
     ports.setDatabase(database);
     ports.setReady(true);
-    if (!ports.enabled()) ports.status(pausedRecoveryStatus);
   } catch {
     ports.error();
     return;
@@ -46,7 +42,7 @@ export async function initializeRecovery<D>(ports: Ports<D>) {
     const { hasOriginal, busy } = ports.state();
     if (generation === ports.generation() && previousId && !hasOriginal && !busy && ports.hasRecent(previousId))
       await ports.openRecent(previousId);
-    if (!ports.state().hasOriginal && ports.enabled())
+    if (!ports.state().hasOriginal)
       ports.status(count ? 'Select a recent file to continue editing.' : 'Projects stay in this browser.');
   } catch {
     ports.error();
