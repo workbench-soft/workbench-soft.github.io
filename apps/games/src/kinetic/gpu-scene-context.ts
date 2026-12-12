@@ -1,4 +1,5 @@
-import type { WebGLRenderer } from 'three';
+import type { Scene, WebGLRenderer } from 'three';
+import { disposeSceneResources } from './gpu-scene-resources.ts';
 
 /** Owns the loss listener and distinguishes deliberate disposal from unexpected GPU failure. */
 export class SceneContext {
@@ -8,6 +9,7 @@ export class SceneContext {
   constructor(
     private readonly renderer: WebGLRenderer,
     onLoss: () => void,
+    private readonly scene: Scene,
   ) {
     this.lost = (event) => {
       event.preventDefault();
@@ -21,6 +23,7 @@ export class SceneContext {
     this.disposed = true;
     this.renderer.domElement.removeEventListener('webglcontextlost', this.lost);
     try {
+      disposeSceneResources(this.scene);
       release();
     } finally {
       this.renderer.dispose();
