@@ -96,4 +96,3 @@ export function drawSpatial(s: EditorState, runtime: SpatialRuntime, now: number
   const fading = !reducedMotion && [...session.fading.values()].some((start) => now - start < CUT_FADE_MS);
   if (s.running || fading || refused || pulsing) s.invalidate();
 }
-
