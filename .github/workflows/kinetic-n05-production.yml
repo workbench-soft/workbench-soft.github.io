@@ -1,4 +1,4 @@
-name: Kinetic N05 participant admission production smoke
+name: Kinetic N05 admission and recovery production smoke
 
 on:
   workflow_dispatch:
@@ -64,7 +64,7 @@ jobs:
         working-directory: apps/games
       - run: mise x -- pnpm exec playwright install --with-deps chromium
         working-directory: apps/games
-      - name: Verify N05 participant and member-socket limits on the exact deployed release
+      - name: Verify N05 admission limits and authenticated recovery on the exact deployed release
         working-directory: apps/games
         env:
           KINETIC_RELEASE_SHA: ${{ needs.deployment.outputs.sha }}
