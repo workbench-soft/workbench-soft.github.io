@@ -18,7 +18,7 @@ jobs:
       - name: Generate assets using pinned repository tools
         run: |
           mise x -- pnpm install --frozen-lockfile
-          mise x -- pnpm exec oxfmt src/paint/engine/recovery-preference.ts src/paint/engine/recovery-startup.ts src/paint/engine/project-opening.ts src/paint/editor/project-open.ts src/paint/editor/recovery-lifecycle.ts src/paint/recovery-startup-fixture.ts src/paint/recovery-startup.test.ts src/paint/project-opening-fixture.ts src/paint/recovery-paused-status.test.ts scripts/paint-browser-recovery-pause.mjs
+          mise x -- pnpm exec oxfmt src/paint/editor/project-save.ts src/paint/engine/recovery-preference.ts src/paint/engine/recovery-startup.ts src/paint/engine/project-opening.ts src/paint/editor/project-open.ts src/paint/editor/recovery-lifecycle.ts src/paint/recovery-startup-fixture.ts src/paint/recovery-startup.test.ts src/paint/project-opening-fixture.ts src/paint/recovery-paused-status.test.ts scripts/paint-browser-recovery-pause.mjs
           mise x -- pnpm paint:engine
       - name: Report exact source and public asset deltas
         run: |
@@ -26,7 +26,7 @@ jobs:
           import { execFileSync } from 'node:child_process';
           import { readFileSync } from 'node:fs';
           import { gzipSync } from 'node:zlib';
-          const paths = ["public/paint/editor-engine.js","public/paint/modules/recovery-preference.js","public/paint/modules/recovery-startup.js","public/paint/modules/project-opening.js","src/paint/engine/recovery-preference.ts","src/paint/engine/recovery-startup.ts","src/paint/engine/project-opening.ts","src/paint/editor/project-open.ts","src/paint/editor/recovery-lifecycle.ts","src/paint/recovery-startup-fixture.ts","src/paint/recovery-startup.test.ts","src/paint/project-opening-fixture.ts","src/paint/recovery-paused-status.test.ts","scripts/paint-browser-recovery-pause.mjs"];
+          const paths = ["public/paint/editor-engine.js","public/paint/modules/recovery-preference.js","public/paint/modules/recovery-startup.js","public/paint/modules/project-opening.js","src/paint/editor/project-save.ts","src/paint/engine/recovery-preference.ts","src/paint/engine/recovery-startup.ts","src/paint/engine/project-opening.ts","src/paint/editor/project-open.ts","src/paint/editor/recovery-lifecycle.ts","src/paint/recovery-startup-fixture.ts","src/paint/recovery-startup.test.ts","src/paint/project-opening-fixture.ts","src/paint/recovery-paused-status.test.ts","scripts/paint-browser-recovery-pause.mjs"];
           const changed = execFileSync('git', ['diff', '--name-only'], { encoding: 'utf8' }).trim().split('\n').filter(Boolean);
           if (changed.some(path => !paths.includes(path))) throw new Error('Unexpected generated files: ' + changed.join(', '));
           for (const path of changed) {
