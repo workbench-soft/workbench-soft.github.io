@@ -266,3 +266,15 @@ skipped parts, and use actual dimensions for spatial poses too. Keep
 material, mechanical details, culling, capacity and physics unchanged.
 Test mixed sizes, skipped instances, shrink/repopulation, and quaternion
 poses. Verify the focused suite and real reference renders after merge.
+
+### 2026-12-13 W08 verification and source-line repair
+
+Actual-size LOD #1918 passed all 18 focused tests and reference captures in
+[48982973436](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48982973436),
+including the three new resized-part cases. W04 engine checks passed.
+The separate Games release gate failed on the reformatted 105-line reference
+test (Games 48983663977, affected job 150662085085). Extract the existing
+fully typed Canvas test fixture; retain all six reference assertions and
+ensure both files remain below the source-line limit after formatting.
+No production renderer changes or relaxed checks. Verify the new main
+release separately from the successful focused tests.
