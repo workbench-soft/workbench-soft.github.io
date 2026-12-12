@@ -9,7 +9,12 @@ import { disposeTerrainLooks, look, pieceMesh } from './gpu-terrain-mesh.ts';
 
 type Built = { level: Level; group: Group; walls: Map<string, Mesh>; doors: { mesh: Mesh; piece: TerrainPiece }[] };
 const built = new WeakMap<Scene, Built>();
-export type TerrainView = { level?: number; signals?: ReadonlySet<string> };
+export type TerrainView = {
+  level?: number;
+  signals?: ReadonlySet<string>;
+  terrainCut?: { ids: ReadonlySet<string>; opacity: number };
+};
+const NO_CUT = new Set<string>();
 
 function dispose(entry: Built) {
   entry.group.removeFromParent();
@@ -52,6 +57,7 @@ export function syncTerrainMeshes(scene: Scene, board: object) {
     const [x, y, z] = doorPosition(piece, view.signals?.has(piece.door!.signalFrom) ? 1 : 0);
     mesh.position.set(x, -y, z);
   }
+  cutTerrain(scene, view.terrainCut?.ids ?? NO_CUT, view.terrainCut?.opacity ?? 1);
 }
 
 /** S3D05 cut: walls between the camera and the focus turn see-through; the rest stay solid. */
