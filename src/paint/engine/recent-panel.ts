@@ -4,19 +4,8 @@ import { bindNativeRecentPanel } from './native-recent-panel.js';
 import type { RecentPanelOptions } from './recent-panel-types.js';
 import type { RecentEntry } from '../ui/recent-projects-types.js';
 // Keep storage refresh and action state separate from native dialog positioning.
-export function createRecentPanel({
-  dialog,
-  trigger,
-  close,
-  list,
-  more,
-  message,
-  recovery,
-  load,
-  onOpen,
-  onRemove,
-  onError,
-}: RecentPanelOptions) {
+export function createRecentPanel(options: RecentPanelOptions) {
+  const { dialog, trigger, close, list, more, message, recovery, load, onOpen, onRemove, onError } = options;
   let request = 0;
   let entries: RecentEntry[] = [];
   let pending = false;
@@ -63,6 +52,17 @@ export function createRecentPanel({
       refresh().catch(onError);
     },
   });
+  async function finishRemoval(id: string) {
+    entries = entries.filter((entry) => entry.id !== id);
+    view.update(entries);
+    busy(true);
+    try {
+      await refresh();
+      status('Recent project removed.');
+    } catch {
+      status('Project removed, but Recent could not refresh. Open Recent to retry.');
+    }
+  }
   async function runAction(action: string, id: string) {
     if (pending || !popup.isOpen() || !entries.some((entry) => entry.id === id)) return;
     if (action !== 'open' && action !== 'remove') return;
@@ -72,7 +72,7 @@ export function createRecentPanel({
     try {
       const success = await (removing ? onRemove : onOpen)(id);
       if (success && !removing) popup.dismiss();
-      else if (success) status('Recent project removed.');
+      else if (success) await finishRemoval(id);
       else status(removing ? 'Removal cancelled.' : 'Project was not opened.');
     } catch (error) {
       status(
