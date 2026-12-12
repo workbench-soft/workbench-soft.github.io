@@ -5,7 +5,6 @@ import { playerChallengeFromDraft, preparePlayerChallenge } from './machine-cust
 import { decodePlayerChallenge } from './machine-custom-player-import.ts';
 import { createPlayerAttempt, decodePlayerAttempt } from './machine-custom-attempt-record.ts';
 import { playerDesign, runPlayerAttempt } from './machine-custom-player-attempt.ts';
-import { remixCustomMission } from './machine-custom-remix.ts';
 import { digest } from './machine-mission-rule-digest.ts';
 import { part } from './machine-puzzle-builder.ts';
 
@@ -35,9 +34,6 @@ describe('Independent custom mission stock and part budget', () => {
     const challenge = playerChallengeFromDraft(draft);
     expect(decodePlayerChallenge(challenge)).toEqual(challenge);
     expect(await digest(challenge)).not.toBe(await digest(playerChallengeFromDraft(legacy)));
-    const remix = remixCustomMission(challenge, 'a'.repeat(64), placed);
-    expect(remix.options.stock).toEqual(stock);
-    expect(createCustomDraft(remix.design, remix.options).level.inventory).toEqual(stock.inventory);
     expect(await preparePlayerChallenge(draft)).toMatchObject({ kind: 'solved' });
   });
 

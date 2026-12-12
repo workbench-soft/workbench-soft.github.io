@@ -25,7 +25,6 @@ describe('Static security headers', () => {
 
   it('hides profile and shared pages from referrers and keeps hashed assets immutable', () => {
     expect(rules('/games/kinetic-profile/')).toContain('Referrer-Policy: no-referrer');
-    expect(rules('/games/kinetic-shared/')).toContain('Referrer-Policy: no-referrer');
     expect(rules('/games/_astro/*')).toContain('Cache-Control: public, max-age=31536000, immutable');
   });
 });

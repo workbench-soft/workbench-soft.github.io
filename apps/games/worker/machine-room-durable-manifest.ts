@@ -2,7 +2,6 @@ import { CHECKPOINT_KEY } from './machine-checkpoint-storage.ts';
 import { MEMBER_RECEIPTS_KEY, RECEIPTS_KEY } from './machine-edit-receipts.ts';
 import { HISTORY_KEY } from './machine-history-record.ts';
 import { PARTICIPATION_KEY } from './machine-participation.ts';
-import { PROFILE_DELIVERY_KEY } from './machine-profile-delivery-record.ts';
 import { CAMPAIGN_KEY } from './machine-room-campaign.ts';
 import { MEMBERS_KEY } from './machine-room-members.ts';
 import { POLICY_KEY } from './machine-room-policy-store.ts';
@@ -48,7 +47,6 @@ export const PRG01_FIELDS = {
   journal: [HISTORY_KEY],
   editReceipts: [RECEIPTS_KEY, MEMBER_RECEIPTS_KEY],
   runReceipts: [RUN_CONTROLS_KEY],
-  profileOutbox: [PROFILE_DELIVERY_KEY],
   competitorSummary: [ROUND_KEY],
   competitorWorlds: 'W09 N08',
 } as const satisfies Record<string, readonly string[] | string>;

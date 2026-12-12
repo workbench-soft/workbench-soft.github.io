@@ -7,7 +7,6 @@ import { createPlayerAttempt, decodePlayerAttempt } from './machine-custom-attem
 import { runPlayerAttempt } from './machine-custom-player-attempt.ts';
 import { customSearchCandidates } from './machine-custom-search-candidates.ts';
 import { searchCustomAlternative } from './machine-custom-alternative.ts';
-import { remixCustomMission } from './machine-custom-remix.ts';
 import { FULL_BUILD_AREA } from './machine-custom-build-area.ts';
 import { digest } from './machine-mission-rule-digest.ts';
 import { part } from './machine-puzzle-builder.ts';
@@ -39,7 +38,6 @@ describe('Custom mission construction area', () => {
     const challenge = playerChallengeFromDraft(draft);
     expect(decodePlayerChallenge(challenge)).toEqual(challenge);
     expect(await digest(challenge)).not.toBe(await digest(oldChallenge));
-    expect(remixCustomMission(challenge, 'a'.repeat(64), placed).options.buildArea).toEqual(area);
   });
 
   it('admits inclusive boundaries but rejects out-of-area reference and player positions', async () => {

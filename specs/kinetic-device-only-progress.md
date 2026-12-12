@@ -23,3 +23,29 @@ the profile UI only adds steps.
 
 Not done: removing the profile and community code itself. It stays behind the
 hidden link until the owner asks for it back or for its removal.
+
+## 2026-12-12 — remove profile, publication and community code
+
+The owner asked to delete the unused code and every stored profile.
+
+- **Client** the guest profile, publication, revision library, share link,
+  community browser and moderation screens, their clients, copies and the
+  `?profiles=1` switch are gone. The shared mission page
+  `/games/kinetic-shared/` is gone, so old share links show the 404 page.
+- **Notice page** `/games/kinetic-profile/` stays as a static page in 9
+  languages that says profiles were removed and their data deleted, since the
+  privacy policy and store listings link to it.
+- **Worker** the `MachineProfile` Durable Object, its routes, the community,
+  custom owner and custom share routes, room profile links, owner recovery and
+  profile credit delivery are gone. Wrangler migration `v4` deletes the
+  `MachineProfile` class with all its stored data. A room alarm left from
+  profile delivery now only deletes that record.
+- **Kept** device progress, room credits that feed device progress, private
+  rooms and their creation rate limit `ROOM_CREATE_LIMIT`. The limit still keys
+  its pseudonyms with `PROFILE_CREATION_ADMISSION_SECRET`, so that Worker
+  secret stays.
+- **Deploy** the Games workflow runs a plain `wrangler deploy`. The guarded
+  profile deploy, its policies and the profile, custom and community
+  acceptance workflows are deleted.
+- **Native** the Keystore and Keychain plugin
+  `@aparajita/capacitor-secure-storage` is removed.

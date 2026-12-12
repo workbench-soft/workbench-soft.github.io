@@ -11,7 +11,6 @@ import { dispatchRoomMessage, publishRoomState, roomModes, type RoomModes } from
 import { MachineInspection } from './machine-inspection-session.ts';
 import { HEARTBEAT_PING, HEARTBEAT_PONG } from '../src/shared/machine-heartbeat.ts';
 import { loadMachineRoom, roomSaveFailedNotice } from './machine-room-load.ts';
-import { deliverRoomProfiles } from './machine-room-profile-runtime.ts';
 
 export class MachineRoom extends DurableObject<Env> {
   protected readonly session: MachineRoomSession;
@@ -33,7 +32,7 @@ export class MachineRoom extends DurableObject<Env> {
   async fetch(request: Request): Promise<Response> {
     const send = (ws: WebSocket) => this.sendState(ws);
     return this.queue.run(() =>
-      fetchMachineRoom(request, this.members, this.peers, this.ctx.storage, send, this.session, this.env),
+      fetchMachineRoom(request, this.members, this.peers, this.ctx.storage, send, this.session),
     );
   }
 
@@ -78,8 +77,9 @@ export class MachineRoom extends DurableObject<Env> {
   }
 
   webSocketError = (ws: WebSocket) => this.webSocketClose(ws);
-  alarm() {
-    return deliverRoomProfiles(this.ctx.storage, this.queue, this.env);
+  // Rooms once queued credits for guest profiles; a pending alarm deletes that record.
+  async alarm() {
+    await this.ctx.storage.delete('room-profile-delivery-v1');
   }
 
   private get parts() {

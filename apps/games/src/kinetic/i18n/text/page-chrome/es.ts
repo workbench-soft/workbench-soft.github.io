@@ -5,17 +5,12 @@ export default {
   help: 'Ayuda',
   footer: 'WORKBENCH GAMES · KINETIC STUDIO',
   physics: 'FÍSICA COMPARTIDA / 60 HZ',
-  profileTitle: 'Eliminar tu perfil de invitado de Kinetic',
+  profileTitle: 'Kinetic ya no tiene perfiles de invitado',
   profileIntro:
-    'Solicita la eliminación definitiva de tu perfil y sus datos asociados sin abrir un taller ni instalar la aplicación.',
-  profileDevice:
-    'Usa un dispositivo ya conectado a tu perfil o introduce un código de transferencia de un solo uso desde un dispositivo autorizado.',
-  lostAccess: '¿Ya no tienes acceso a ningún dispositivo?',
+    'Todos los perfiles de invitado y sus datos se eliminaron de nuestros servidores. Kinetic guarda tu progreso solo en este navegador o en la aplicación.',
+  profileDevice: 'Para borrar ese progreso, elimina los datos del sitio en tu navegador o desinstala la aplicación.',
   contact: 'Escribe a',
-  contactHelp:
-    ' para pedir la eliminación. No envíes nunca una cookie de sesión ni un código de transferencia por correo.',
+  contactHelp: ' si tienes preguntas.',
   privacy: 'Política de privacidad de Workbench Games',
   openStudio: 'Abrir Kinetic Studio',
-  sharedTitle: 'Misión compartida',
-  openFull: 'Abrir el taller completo',
 } satisfies PageChromeText;

@@ -3,7 +3,7 @@ import { PrivateInvites } from './machine-private-invites.ts';
 import { cancelInvitationResponse, invitationsResponse } from './machine-private-invite-manage.ts';
 import { privateRoomRoute } from './machine-private-path.ts';
 import { RoomMembers } from './machine-room-members.ts';
-import { DeliveryStorage } from './machine-profile-delivery-fixture.ts';
+import { ListStorage as DeliveryStorage } from './machine-list-storage-fixture.ts';
 
 const site = 'https://games.example.test';
 const room = '/games/ws/machine-private/' + 'a'.repeat(24);

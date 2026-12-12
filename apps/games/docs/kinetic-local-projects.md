@@ -92,7 +92,7 @@ available for editing, history recovery and export. Simulation and checkpoint
 restoration stay blocked until an explicit mission change selects current rules.
 Legacy projects with no recorded mission version keep their unknown provenance.
 Every mission run also checks the same fixed parts, inventory and connection
-rules as online publication before restoring a checkpoint or awarding progress.
+rules as online rooms before restoring a checkpoint or awarding progress.
 
 If the device cannot keep up, the local run pauses and reports the problem.
 Resume continues from the retained tick. If a checkpoint cannot be saved, the
@@ -155,23 +155,6 @@ Update that browser before retrying the clear action.
 **Clear progress on this device** requires confirmation. It removes local
 completion history and result notes. Projects and server room progress remain.
 Earned room credits can return when that room is reopened.
-
-## Sync progress through a guest profile
-
-A signed-in guest profile syncs personal progress between devices. Open the
-guest profile panel; it syncs when it opens and after new local progress, at
-most once every 30 seconds. **Sync personal progress now** starts a sync at once.
-
-A sync sends this device's completion history and result notes, the same fields
-as a progress file. The profile merges them by mission version and keeps the
-better result, then returns the merged copy. The device merges that copy through
-the same interrupted-import journal as a file import. Synced progress stays
-personal and unverified. It never adds verified room credit.
-
-The profile stores at most 1,000 completed missions and 1,000 result notes in
-1 MiB. Larger progress reports that it cannot sync; export a file instead. The
-profile writes only when the merge changes its copy. Deleting the guest profile
-removes the synced copy with the rest of the profile. Device progress stays.
 
 ## Leaving and returning to the app
 
