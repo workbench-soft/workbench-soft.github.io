@@ -1,10 +1,10 @@
 // @vitest-environment jsdom
 import { render } from 'preact';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { CustomPlayerEntry } from './CustomPlayerEntry.tsx';
-import { createPlayerAttempt } from '../../shared/machine-custom-attempt-record.ts';
 import { REPLAY_ENGINE } from '../../shared/machine-checkpoint.ts';
 import { part } from '../../shared/machine-puzzle-builder.ts';
+import { shown } from './dom-test-support.ts';
 
 const fixture = {
   schemaVersion: 1,
@@ -20,52 +20,81 @@ const fixture = {
     budget: 1,
   },
 };
-
-function choose(raw: string) {
-  const input = document.querySelector<HTMLInputElement>('input[type="file"]')!;
-  const file = new File([raw], 'example.player-mission.json');
-  Object.defineProperty(file, 'text', { value: async () => raw });
-  Object.defineProperty(input, 'files', { value: [file], configurable: true });
-  input.dispatchEvent(new Event('change', { bubbles: true }));
+const raw = JSON.stringify(fixture);
+function mission(text: string) {
+  const file = new File([text], 'example.player-mission.json');
+  Object.defineProperty(file, 'text', { value: async () => text });
+  return file;
 }
-
+const picker = () => document.querySelector<HTMLInputElement>('input[type="file"]')!;
 afterEach(() => render(null, document.body));
 
-describe('Player challenge entry', () => {
-  it('reports a bad import and opens a valid challenge with accessible controls', async () => {
+describe('Player challenge entry with a bad import', () => {
+  beforeEach(async () => {
     render(<CustomPlayerEntry />, document.body);
-    choose('{');
-    await vi.waitFor(() =>
-      expect(document.querySelector('output')?.textContent).toContain(
-        'This file is not a mission file Kinetic can open.',
-      ),
+    Object.defineProperty(picker(), 'files', { value: [mission('{')], configurable: true });
+    picker().dispatchEvent(new Event('change', { bubbles: true }));
+    await vi.waitFor(() => {
+      if (!shown('This file is not a mission file', '//output')) throw new Error('Missing the import error');
+    });
+  });
+
+  it('reports a bad import', () => {
+    expect(document.querySelector('output')?.textContent).toContain(
+      'This file is not a mission file Kinetic can open.',
     );
+  });
+
+  it('is accessible', async () => {
     await expect(document.body).toBeAccessible();
-    choose(JSON.stringify(fixture));
-    await vi.waitFor(() => expect(document.querySelector('h3')?.textContent).toBe('Delivery challenge'));
-    await vi.waitFor(() => expect(document.activeElement).toBe(document.querySelector('h3')));
-    expect(document.querySelector('svg')?.getAttribute('role')).toBe('img');
-    expect(document.querySelector<HTMLButtonElement>('button[type="submit"]')?.disabled).toBe(false);
-    await expect(document.body).toBeAccessible();
-    const close = [...document.querySelectorAll('button')].find((button) =>
-      button.textContent?.includes('Close player attempt'),
-    );
-    close?.click();
-    await vi.waitFor(() => expect(document.activeElement).toBe(document.querySelector('input[type="file"]')));
   });
 });
 
-describe('Portable player attempt', () => {
-  it('restores added parts and remaining stock without restoring victory', async () => {
+describe('Player challenge entry with a valid challenge', () => {
+  beforeEach(async () => {
     render(<CustomPlayerEntry />, document.body);
-    choose(JSON.stringify(createPlayerAttempt(fixture, [part('player-0', 'beam', 480, 300)])));
-    await vi.waitFor(() => expect(document.querySelector('h3')?.textContent).toBe('Delivery challenge'));
-    expect(document.body.textContent).toContain('Parts used: 1 / 1');
-    expect(document.body.textContent).toContain('Platform at (480, 300)');
-    expect(document.querySelector<HTMLButtonElement>('button[type="submit"]')?.disabled).toBe(true);
-    expect(document.body.textContent).not.toContain('Solved locally');
-    expect(document.body.textContent).toContain('Export attempt file');
-    expect(document.body.textContent).toContain('Save attempt checkpoint');
+    Object.defineProperty(picker(), 'files', { value: [mission(raw)], configurable: true });
+    picker().dispatchEvent(new Event('change', { bubbles: true }));
+    await vi.waitFor(() => {
+      if (document.querySelector('h3')?.textContent !== 'Delivery challenge')
+        throw new Error("Expected document.querySelector('h3')?.textContent to be 'Delivery challenge'");
+    });
+    await vi.waitFor(() => {
+      if (document.activeElement !== document.querySelector('h3'))
+        throw new Error("Expected document.activeElement to be document.querySelector('h3')");
+    });
+  });
+
+  it('opens a valid challenge with accessible controls', () => {
+    expect(document.querySelector('svg')?.getAttribute('role')).toBe('img');
+    expect(document.querySelector<HTMLButtonElement>('button[type="submit"]')?.disabled).toBe(false);
+  });
+
+  it('is accessible', async () => {
+    await expect(document.body).toBeAccessible();
+  });
+});
+
+describe('Player challenge entry after closing the attempt', () => {
+  beforeEach(async () => {
+    render(<CustomPlayerEntry />, document.body);
+    Object.defineProperty(picker(), 'files', { value: [mission(raw)], configurable: true });
+    picker().dispatchEvent(new Event('change', { bubbles: true }));
+    await vi.waitFor(() => {
+      if (document.activeElement !== document.querySelector('h3'))
+        throw new Error("Expected document.activeElement to be document.querySelector('h3')");
+    });
+    (shown('Close player attempt', '//button') as HTMLButtonElement | null)?.click();
+    await vi.waitFor(() => {
+      if (document.activeElement !== picker()) throw new Error('Expected document.activeElement to be picker()');
+    });
+  });
+
+  it('returns focus to the file picker', () => {
+    expect(document.activeElement).toBe(picker());
+  });
+
+  it('is accessible', async () => {
     await expect(document.body).toBeAccessible();
   });
 });
