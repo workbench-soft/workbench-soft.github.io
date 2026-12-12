@@ -88,7 +88,7 @@ jobs:
           sparse-checkout: public/paint/editor-engine.js
           sparse-checkout-cone-mode: false
           persist-credentials: false
-      - uses: jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a
+      - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92
       - if: github.event_name == 'pull_request'
         run: mise x -- pnpm install --frozen-lockfile
       - if: github.event_name == 'pull_request'
