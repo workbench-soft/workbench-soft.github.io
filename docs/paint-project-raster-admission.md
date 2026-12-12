@@ -280,3 +280,8 @@ existing three-mode pause regression checks the live status after restoring
 a saved project, during paused edits, after resumption, and on startup
 without a session checkpoint. The focused project-opening tests distinguish
 preference-sensitive checkpoint feedback from real refresh failures.
+
+The editor uses the same canonical project encoding, decoding, retained-PNG
+cache, and recovery raster storage modules. Generated standalone modules
+remain available to external callers; the bundle regression rejects a second
+contributing copy of these modules in the bundled editor.
