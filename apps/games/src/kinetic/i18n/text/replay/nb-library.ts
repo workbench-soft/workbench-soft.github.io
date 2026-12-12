@@ -53,6 +53,10 @@ const nb: ReplayLibraryText = {
       failed: 'Reprisen kunne ikke åpnes.',
       size: 'Reprisefiler kan være på høyst 256 KiB.',
       invalid: 'Velg en gyldig JSON-fil med en Kinetic-reprise.',
+      captureCancelled: 'Opptak av reprisen avbrutt.',
+      captureTimeout: 'Opptaket av reprisen fikk tidsavbrudd. Koble til på nytt og prøv igjen.',
+      captureInterrupted: 'Tilkoblingen ble brutt. Koble til på nytt og ta opp igjen.',
+      captureLost: 'Tilkoblingen ble brutt. Ta opp reprisen igjen etter at du har koblet til.',
     },
   },
 };

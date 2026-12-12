@@ -52,6 +52,10 @@ const ko: ReplayLibraryText = {
       failed: '리플레이를 열지 못했습니다.',
       size: '리플레이 파일은 256 KiB 이하여야 합니다.',
       invalid: '올바른 Kinetic 리플레이 JSON 파일을 고르세요.',
+      captureCancelled: '리플레이 기록을 취소했습니다.',
+      captureTimeout: '리플레이 기록 시간이 초과되었습니다. 다시 연결한 뒤 다시 시도하세요.',
+      captureInterrupted: '연결이 끊겼습니다. 다시 연결한 뒤 다시 기록하세요.',
+      captureLost: '연결이 끊겼습니다. 다시 연결한 뒤 리플레이를 다시 기록하세요.',
     },
   },
 };
