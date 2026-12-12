@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Paint: keep Recent removal and list errors separate from the active artwork's autosave status.
+
 - Paint: handle failed companion metadata requests without unhandled storage rejections; preserve atomic recovery and deletion.
 
 - Paint: explain what pausing local autosave means for saved projects and new edits.
