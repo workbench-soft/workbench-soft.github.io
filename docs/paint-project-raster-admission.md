@@ -352,3 +352,8 @@ Recent retry message, edits and manually exports a portable fallback,
 checks the original durable records, reloads with storage restored, and opens
 the exported fallback independently. The injected fault is not a physical
 browser or device storage denial test.
+
+The [pinned generation and test job](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49011282655/job/150750945077)
+passed all 17 focused tests, including generated runtime parity and the
+existing 90,000-byte size gate. Standalone engine gzip size is 89,946 bytes
+(previously 89,896). New native browser and deployment checks remain pending.
