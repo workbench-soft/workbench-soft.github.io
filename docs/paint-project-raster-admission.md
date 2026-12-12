@@ -209,11 +209,23 @@ and that cancelling a replacement after a failed forced save preserves both
 history directions. An explicit portable project download is reopened in a
 fresh browser context and compared for exact pixels and complete exported
 metadata, including retained original raster and hidden editable text.
-The fault is injected, not physical disk exhaustion. Hosted verification
-remains pending.
+The fault is injected, not physical disk exhaustion. [PR #1932](https://github.com/workbench-soft/workbench-soft.github.io/pull/1932)
+passed in all three modes in the [hosted browser job](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48988730961/job/150678127744),
+plus Firefox and WebKit cold restart, [Pages deployment](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48988730956/job/150678701014)
+and [service deployment](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48988730946/job/150678594844).
 
 The shared formatting repair [#1931](https://github.com/workbench-soft/workbench-soft.github.io/pull/1931)
 passed the [Pages deployment](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48987128604/job/150673703829),
 [service deployment](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48987128609/job/150673598977)
 and [browser suite](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48987128629)
 on revision `9b571c7676ad63b9fb8d69d39ff5748dfd4581bf`.
+
+### Recovery pause and resumption (P10.1a/P10.3/P21)
+
+Recent explains that local recovery stays in this browser, that pausing
+retains existing projects, and that new edits need a manual project save.
+The native and React checkboxes reference the same visible description.
+The browser regression pauses using the keyboard, reloads the last durable
+checkpoint, verifies the preference and untouched stored records after
+editing while paused, then resumes recovery and reloads the exact new
+checkpoint and both history directions. Hosted verification remains pending.
