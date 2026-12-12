@@ -31,6 +31,8 @@
 @import './kinetic/campaign-browser-controls.css';
 @import './kinetic/campaign-browser-mobile.css';
 @import './kinetic/campaign-map.css';
+@import './kinetic/campaign-path.css';
+@import './kinetic/campaign-series.css';
 @import './kinetic/product-flow.css';
 @import './kinetic/landing.css';
 @import './kinetic/view-options.css';

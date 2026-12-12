@@ -36,7 +36,8 @@
   color: #b9f1cb;
   font-size: 0.9rem;
 }
-.campaign-dialog .campaign-path-play {
+.campaign-dialog .campaign-path-play,
+.main-menu .campaign-path-play {
   min-height: 52px;
   background: #a9f3ba;
   color: #132c22;

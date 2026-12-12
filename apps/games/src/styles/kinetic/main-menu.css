@@ -66,13 +66,6 @@ body.kinetic-menu-page {
 .menu-projects button {
   min-height: 44px;
 }
-.main-menu .campaign-series-card {
-  display: grid;
-  width: 100%;
-  gap: 10px;
-  min-height: 120px;
-  text-align: start;
-}
 .menu-projects {
   display: grid;
   gap: 8px;

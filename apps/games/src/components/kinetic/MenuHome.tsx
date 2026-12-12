@@ -1,7 +1,7 @@
 import { menuCopy } from '../../kinetic/menu-copy.ts';
 import { landingCopy } from '../../kinetic/landing-copy.ts';
-import { starterCopy } from '../../kinetic/starter-copy.ts';
-import { CAMPAIGN_CHAPTERS, CURATED_CAMPAIGN } from '../../shared/machine-curated-campaign.ts';
+import { CAMPAIGN_SERIES } from '../../shared/machine-campaign-series.ts';
+import { CURATED_CAMPAIGN } from '../../shared/machine-curated-campaign.ts';
 import { fill } from '../../kinetic/i18n/define.ts';
 
 export type MenuMode = 'campaigns' | 'workshop' | 'lessons' | 'challenges' | 'projects' | 'settings';
@@ -16,13 +16,12 @@ type Props = {
 export function MenuHome({ canContinue, busy, onContinue, onSelect }: Props) {
   const t = menuCopy();
   const landing = landingCopy();
-  const starter = starterCopy();
-  const counts = { missions: CURATED_CAMPAIGN.length, chapters: CAMPAIGN_CHAPTERS.length };
+  const counts = { missions: CURATED_CAMPAIGN.length, count: CAMPAIGN_SERIES.length };
   const modes = [
-    { id: 'campaigns', icon: '⚑', tip: fill(landing.campaignTip, counts) },
+    { id: 'campaigns', icon: '⚑', tip: fill(t.campaignTip, counts) },
     { id: 'workshop', icon: '⚙', tip: landing.sandboxTip },
-    { id: 'lessons', icon: '▤', tip: starter.learnTip },
-    { id: 'challenges', icon: '◇', tip: starter.question },
+    { id: 'lessons', icon: '▤', tip: t.lessonTip },
+    { id: 'challenges', icon: '◇', tip: t.challengeTip },
   ] as const;
   return (
     <>

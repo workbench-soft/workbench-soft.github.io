@@ -42,11 +42,8 @@ export async function launchMenuMission(editor: URL, level: number, data: MenuDa
     const online = readCampaignSession(store, series.id, false);
     const draft = local && data.drafts.find((entry) => entry.id === local.room.slice(6));
     const project = online && data.recent.find((entry) => entry.room === online.room);
-    if (
-      draft?.backup.level === level &&
-      (navigator.onLine === false || !online || draft.id === lastDraft())
-    )
-      return menuEditorUrl(editor, { kind: 'draft', id: draft.id });
+    const preferDraft = navigator.onLine === false || !online || draft?.id === lastDraft();
+    if (draft?.backup.level === level && preferDraft) return menuEditorUrl(editor, { kind: 'draft', id: draft.id });
     if (online && navigator.onLine !== false && (project?.level ?? online.level) === level)
       return menuEditorUrl(editor, { kind: 'room', id: online.room });
     if (draft?.backup.level === level) return menuEditorUrl(editor, { kind: 'draft', id: draft.id });
