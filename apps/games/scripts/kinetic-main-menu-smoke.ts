@@ -31,6 +31,16 @@ export async function mainMenuSmoke(browser: Browser, origin: string) {
     await page.waitForURL((url) => url.searchParams.get('room')?.startsWith('p-') === true);
     await connected(page);
     assert.equal(await page.locator('#free-workshop, #level option[value="-1"]').count(), 0);
+    await page.setViewportSize({ width: 360, height: 640 });
+    await page.locator('.studio-layout[data-layout="compact"]').waitFor();
+    const bounds = await page.locator('#history-undo, #history-redo, #share').evaluateAll((nodes) =>
+      nodes.map((node) => {
+        const rect = node.getBoundingClientRect();
+        return { x: rect.x, right: rect.right, width: rect.width, height: rect.height };
+      }),
+    );
+    assert.equal(bounds.length, 3);
+    assert.ok(bounds.every(({ x, right, width, height }) => x >= 0 && right <= 360 && width >= 44 && height >= 44));
     assert.deepEqual(errors, []);
     console.log('KINETIC_MAIN_MENU isolated entry, focused workbench, home and campaign passed');
   } finally {
