@@ -15,6 +15,37 @@ describe('Autosave operation queue', () => {
     expect(autosave.current()).toBe(true);
   });
 
+  it.each(['pause', 'replace'] as const)('ignores stale write feedback after %s', async (action) => {
+    const { autosave, context, error, put, switchDocument } = recoveryFixture();
+    let start!: () => void;
+    let rejectWrite!: (error: Error) => void;
+    const started = new Promise<void>((resolve) => {
+      start = resolve;
+    });
+    put.mockImplementationOnce(() => {
+      start();
+      return new Promise<never>((_resolve, reject) => {
+        rejectWrite = reject;
+      });
+    });
+    const saving = autosave.flush();
+    await started;
+    if (action === 'pause') {
+      context.enabled = false;
+      autosave.cancel();
+    } else switchDocument();
+    rejectWrite(new Error('Obsolete write failed'));
+    await expect(saving).resolves.toBe(false);
+    expect(error).not.toHaveBeenCalled();
+    expect(autosave.current()).toBe(false);
+    if (action === 'pause') {
+      context.enabled = true;
+      await expect(autosave.flush()).resolves.toBe(true);
+      expect(put).toHaveBeenCalledTimes(2);
+      expect(autosave.current()).toBe(true);
+    }
+  });
+
   it('reports an actual autosave failure and permits a successful retry', async () => {
     const { autosave, error, put } = recoveryFixture();
     put.mockRejectedValueOnce(new Error('Storage write failed'));
