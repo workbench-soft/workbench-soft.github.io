@@ -1,8 +1,6 @@
 import { h, render } from 'preact';
 import { CampaignBrowser } from '../components/kinetic/CampaignBrowser.tsx';
-import { loadCampaignRecords, type CampaignRecord } from './campaign-notebook.ts';
-import { openPersonalProgress } from './personal-progress-storage.ts';
-import { openRecentProjects } from './recent-project-storage.ts';
+import type { CampaignRecord } from './campaign-notebook.ts';
 import type { RecentProject } from './recent-project-record.ts';
 import type { EditorState } from './state.ts';
 import { openCampaignCheckpoints } from './campaign-checkpoint.ts';
@@ -15,6 +13,7 @@ import { refreshRoomCredits } from './campaign-ui.ts';
 import { runBlocked } from './run-control-state.ts';
 import type { CampaignBrowserProps } from '../components/kinetic/campaign-browser-props.ts';
 import { simulationAction } from './transport-ui.ts';
+import { loadCampaignBrowserData } from './campaign-browser-data.ts';
 
 function mount(s: EditorState) {
   let completed: number[] = [];
@@ -26,7 +25,15 @@ function mount(s: EditorState) {
   let lastHistory: RoomCampaignHistory | undefined;
   const show = () => {
     const history = roomCampaignHistory(s);
-    const key = JSON.stringify([s.level, s.won, s.connected, s.member?.role, s.membershipDenied, version, runBlocked(s)]);
+    const key = JSON.stringify([
+      s.level,
+      s.won,
+      s.connected,
+      s.member?.role,
+      s.membershipDenied,
+      version,
+      runBlocked(s),
+    ]);
     if (last === key && lastHistory === history) return;
     last = key;
     lastHistory = history;
@@ -59,23 +66,7 @@ function mount(s: EditorState) {
     );
   };
   const refresh = campaignRefreshQueue(async () => {
-    const results = await Promise.allSettled([
-      openPersonalProgress().then(async (db) => {
-        try {
-          return await db.list();
-        } finally {
-          db.close();
-        }
-      }),
-      loadCampaignRecords(),
-      openRecentProjects().then(async (db) => {
-        try {
-          return await db.list();
-        } finally {
-          db.close();
-        }
-      }),
-    ]);
+    const results = await loadCampaignBrowserData();
     if (results[0].status === 'fulfilled') completed = results[0].value.map((entry) => entry.level);
     if (results[1].status === 'fulfilled') records = results[1].value;
     if (results[2].status === 'fulfilled') projects = results[2].value;

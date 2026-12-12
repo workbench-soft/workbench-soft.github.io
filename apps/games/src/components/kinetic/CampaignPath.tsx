@@ -61,8 +61,12 @@ export function CampaignPath({ current, connected, completed, onChoose }: Props)
                     <span class="campaign-path-completed">✓ {c.completed}</span>
                     <strong>{fill(t.level, { number })} · {title}</strong>
                   </div>
-                  <button type="button" disabled={!connected} onClick={() => onChoose(mission.id)}
-                    aria-label={c.replay + ': ' + title}>
+                  <button
+                    type="button"
+                    disabled={!connected}
+                    onClick={() => onChoose(mission.id)}
+                    aria-label={c.replay + ': ' + title}
+                  >
                     {c.replay}
                   </button>
                 </li>
