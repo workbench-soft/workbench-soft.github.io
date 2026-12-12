@@ -428,3 +428,8 @@ transaction completion and injects its close notification; it checks the
 adopted pixels, failure notice, unload guard, prior durable session pointer,
 reconnection, exact checkpoint and both history directions after reload.
 Physical termination acceptance remains separate from this injected fault.
+
+The [pinned generation and test job](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49017434717/job/150770780481)
+passed all eight focused tests, including generated runtime parity and the
+strict engine size gate. Standalone engine gzip size is 89,896 bytes
+(previously 89,869). Main native browser and deployment checks remain pending.
