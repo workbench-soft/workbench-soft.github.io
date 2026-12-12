@@ -21,7 +21,7 @@
   border-radius: 14px;
   background: #223d36;
 }
-.campaign-path-next h3 {
+.campaign-path-next h4 {
   margin: 0;
   font-size: clamp(1.25rem, 4vw, 1.75rem);
   overflow-wrap: anywhere;
@@ -47,7 +47,7 @@
 .campaign-path-play:disabled {
   opacity: 0.55;
 }
-.campaign-path-history h3 {
+.campaign-path-history h4 {
   margin: 0 0 12px;
 }
 .campaign-path-levels {

@@ -32,3 +32,11 @@ export async function campaignFailureEvidence(a: Page, b: Page, check: () => Pro
     throw error;
   }
 }
+
+export async function selectGravityCampaign(dialog: Locator) {
+  await dialog.locator('[data-campaign-series="gravity"]').click();
+  const next = dialog.locator('[data-campaign-path-next]');
+  await next.waitFor();
+  assert.equal(await dialog.getByRole('tablist').count(), 0, 'Campaign opens without filters');
+  assert.equal(await next.isEnabled(), true);
+}

@@ -1,38 +1,45 @@
-import { CURATED_CAMPAIGN } from '../../shared/machine-curated-campaign.ts';
-import { recommendedPathMission } from '../../kinetic/campaign-map-model.ts';
+import { seriesRecommended, seriesProgress, type CampaignSeries } from '../../shared/machine-campaign-series.ts';
 import { campaignMissionText } from '../../kinetic/mission-campaign-text.ts';
 import { fill } from '../../kinetic/i18n/define.ts';
 import { mapCopy } from '../../kinetic/map-copy.ts';
 import { campaignBrowserCopy } from './campaign-browser-copy.ts';
 import { campaignPathCopy } from './campaign-path-copy.ts';
+import { campaignSeriesCopy } from './campaign-series-copy.ts';
+import { campaignSeriesNames } from './campaign-series-names.ts';
 import { useCampaignSkips } from './use-campaign-skips.ts';
 
 type Props = {
+  series: CampaignSeries;
   current: number;
   connected: boolean;
   completed: ReadonlySet<number>;
+  started?: boolean;
   onChoose: (id: number) => void;
 };
 
-export function CampaignPath({ current, connected, completed, onChoose }: Props) {
+export function CampaignPath({ series, current, connected, completed, started, onChoose }: Props) {
   const t = campaignPathCopy();
   const c = campaignBrowserCopy();
   const map = mapCopy();
+  const award = campaignSeriesCopy();
   const skips = useCampaignSkips();
-  const next = recommendedPathMission(completed, skips);
-  const levels = CURATED_CAMPAIGN.map((mission, index) => ({ mission, number: index + 1 }));
-  const done = levels.filter(({ mission }) => completed.has(mission.id));
+  const next = seriesRecommended(series, completed, skips);
+  const { done, total } = seriesProgress(series, completed);
+  const levels = series.missions.map((mission, index) => ({ mission, number: index + 1 }));
+  const history = levels.filter(({ mission }) => completed.has(mission.id));
   const nextNumber = levels.find(({ mission }) => mission.id === next?.id)?.number ?? 1;
+  const levelTitle = (number: number, title: string) => fill(t.level, { number }) + ' · ' + title;
   return (
     <div class="campaign-path">
+      <h3 id="campaign-selected-title">{campaignSeriesNames()[series.id]}</h3>
       <div class="campaign-path-progress">
-        <strong>{fill(c.complete, { done: done.length, total: levels.length })}</strong>
-        <progress aria-label={map.progress} max={levels.length} value={done.length} />
+        <strong>{fill(c.complete, { done, total })}</strong>
+        <progress aria-label={map.progress} max={total} value={done} />
       </div>
       {next ? (
         <section class="campaign-path-next" aria-labelledby="campaign-path-title">
           <span class="campaign-path-eyebrow">{t.next}</span>
-          <h3 id="campaign-path-title">{fill(t.level, { number: nextNumber })} · {campaignMissionText(next).title}</h3>
+          <h4 id="campaign-path-title">{levelTitle(nextNumber, campaignMissionText(next).title)}</h4>
           <p>{campaignMissionText(next).twist}</p>
           <button
             type="button"
@@ -41,23 +48,29 @@ export function CampaignPath({ current, connected, completed, onChoose }: Props)
             disabled={!connected}
             onClick={() => onChoose(next.id)}
           >
-            {current === next.id ? map.continue : c.start}
+            {current === next.id || done > 0 || started ? map.continue : c.start}
           </button>
         </section>
       ) : (
-        <h3 class="campaign-path-next">{t.finished}</h3>
+        <section class="campaign-path-next" aria-labelledby="campaign-path-title">
+          <h4 id="campaign-path-title">{t.finished}</h4>
+          <strong class="campaign-earned">
+            <span aria-hidden="true">🏆</span>
+            {award.earned}
+          </strong>
+        </section>
       )}
-      {done.length > 0 && (
+      {history.length > 0 && (
         <section class="campaign-path-history" aria-labelledby="campaign-path-history">
-          <h3 id="campaign-path-history">{t.completedLevels}</h3>
+          <h4 id="campaign-path-history">{t.completedLevels}</h4>
           <ol class="campaign-path-levels">
-            {done.map(({ mission, number }) => {
+            {history.map(({ mission, number }) => {
               const title = campaignMissionText(mission).title;
               return (
                 <li key={mission.id} data-campaign-path-completed={mission.id}>
                   <div>
-                    <span class="campaign-path-completed">✓ {c.completed}</span>
-                    <strong>{fill(t.level, { number })} · {title}</strong>
+                    <span class="campaign-path-completed">{'✓ ' + c.completed}</span>
+                    <strong>{levelTitle(number, title)}</strong>
                   </div>
                   <button
                     type="button"

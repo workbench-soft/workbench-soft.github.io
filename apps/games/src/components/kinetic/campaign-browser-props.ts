@@ -15,6 +15,7 @@ export type CampaignBrowserProps = {
   projects: RecentProject[];
   progressState: 'loading' | 'stored' | 'partial';
   onChoose: (id: number) => boolean;
+  onPlayCampaign: (id: number, current: () => boolean) => Promise<boolean>;
   onReplayCurrent?: () => void;
   onOpen: (room: string) => void;
   onBackups: () => void;

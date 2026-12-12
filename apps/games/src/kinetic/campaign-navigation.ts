@@ -1,4 +1,4 @@
-import { curatedMission, nextCuratedMission } from '../shared/machine-curated-campaign.ts';
+import { campaignSeriesFor, seriesNextMission } from '../shared/machine-campaign-series.ts';
 import { FIRST_CAMPAIGN, MAX_LEVEL, isLevel } from '../shared/machine-levels.ts';
 import { authoredLevelAt } from '../shared/machine-authored-public.ts';
 import { POWER_START, isPowerLevel } from '../shared/machine-power-remix-builder.ts';
@@ -33,7 +33,7 @@ export function campaignLevelId(kind: CampaignKind, number: number): number | un
 export function nextMission(level: number): number {
   const address = campaignAddress(level);
   if (address) return campaignLevelId(address.kind, address.number + 1) ?? level;
-  if (curatedMission(level)) return nextCuratedMission(level) ?? level;
+  if (campaignSeriesFor(level)) return seriesNextMission(level) ?? level;
   if (level < -1) return authoredLevelAt(level - 1) ? level - 1 : POWER_START;
   return Math.min(MAX_LEVEL, level + 1);
 }

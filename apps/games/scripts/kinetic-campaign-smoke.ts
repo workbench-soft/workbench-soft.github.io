@@ -9,6 +9,7 @@ import {
   campaignFilterLabels,
   campaignScreenshot,
   openCampaignExplorer,
+  selectGravityCampaign,
 } from './kinetic-campaign-smoke-support.ts';
 
 const open = async (page: Page) => {
@@ -20,10 +21,8 @@ async function checkCampaign(a: Page, b: Page, hintRequests: string[]) {
   const title = 'Against gravity';
   await open(a);
   const dialog = a.getByRole('dialog');
-  const next = dialog.locator('[data-campaign-path-next]');
-  await next.waitFor();
-  assert.equal(await dialog.getByRole('tablist').count(), 0, 'Campaign opens directly on the play path');
-  assert.equal(await next.isEnabled(), true);
+  await selectGravityCampaign(dialog);
+  await dialog.locator('#campaign-back-to-list').click();
   await campaignFilterLabels(dialog);
   await campaignMapSmoke(dialog);
   await dialog.getByLabel('Search campaign', { exact: true }).fill(title);
@@ -48,6 +47,7 @@ async function checkCampaign(a: Page, b: Page, hintRequests: string[]) {
   );
   await campaignHintsSmoke(a, b, hintRequests);
   await open(a);
+  await selectGravityCampaign(dialog);
   await dialog.locator('[data-campaign-path-completed="-3"]').waitFor();
   await openCampaignExplorer(dialog);
   await dialog.getByLabel('Search campaign', { exact: true }).fill(title);
@@ -75,7 +75,7 @@ async function checkCampaign(a: Page, b: Page, hintRequests: string[]) {
   for (const page of [a, b]) {
     if (page === a) {
       await open(a);
-      await page.locator('[data-campaign-path-next]').waitFor();
+      await selectGravityCampaign(dialog);
     }
     const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
     assert.deepEqual(

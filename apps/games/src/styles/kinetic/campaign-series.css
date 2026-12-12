@@ -1,0 +1,76 @@
+.campaign-selector {
+  display: grid;
+  gap: 12px;
+  margin-top: 20px;
+}
+.campaign-selector h3,
+.campaign-device-label,
+.campaign-trophy-count {
+  margin: 0;
+}
+.campaign-trophy-count {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  color: #f3db96;
+}
+.campaign-device-label {
+  color: #bdd0df;
+}
+.campaign-series-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+  gap: 12px;
+  padding: 0;
+  margin: 0;
+}
+.campaign-dialog .campaign-series-card {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+  height: 100%;
+  padding: 18px;
+  text-align: start;
+  border: 1px solid #638477;
+  border-radius: 12px;
+  background: #20313e;
+  color: #edf1f7;
+  overflow-wrap: anywhere;
+}
+.campaign-series-card strong {
+  font-size: 1.2rem;
+}
+.campaign-series-card:hover,
+.campaign-series-card:focus-visible {
+  border-color: #a9f3ba;
+  outline: 2px solid #a9f3ba;
+  outline-offset: 2px;
+}
+.campaign-series-meter {
+  display: block;
+  height: 8px;
+  border-radius: 8px;
+  background: #415968;
+  overflow: hidden;
+}
+.campaign-series-meter > span {
+  display: block;
+  height: 100%;
+  background: #a9f3ba;
+}
+.campaign-series-action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: #b9f1cb;
+  font-weight: 700;
+}
+.campaign-earned {
+  color: #f3db96;
+}
+#campaign-back-to-list {
+  margin-top: 16px;
+}
