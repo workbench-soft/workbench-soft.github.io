@@ -28,6 +28,11 @@ export async function initializeRecovery<D>(ports: Ports<D>) {
     });
     ports.setDatabase(database);
     ports.setReady(true);
+  } catch {
+    ports.error();
+    return;
+  }
+  try {
     const count = await ports.refreshRecent();
     let previousId: string | null = null;
     // Session restoration is optional.
@@ -39,8 +44,10 @@ export async function initializeRecovery<D>(ports: Ports<D>) {
       await ports.openRecent(previousId);
     if (!ports.state().hasOriginal)
       ports.status(count ? 'Select a recent file to continue editing.' : 'Projects stay in this browser.');
-    ports.schedule();
   } catch {
     ports.error();
+  } finally {
+    // Recent loading is secondary to the recovery database and current artwork.
+    ports.schedule();
   }
 }

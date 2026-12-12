@@ -73,13 +73,24 @@ describe('Paint recovery initialization', () => {
     expect(state.hasOriginal).toBe(true);
   });
 
-  it('reports open, refresh and restoration failures without scheduling startup recovery', async () => {
-    for (const method of ['openDatabase', 'refreshRecent', 'openRecent'] as const) {
-      const { ports } = recoveryStartupFixture();
-      ports[method].mockRejectedValueOnce(new Error('Storage failed'));
-      await initializeRecovery(ports);
-      expect(ports.error).toHaveBeenCalledOnce();
-      expect(ports.schedule).not.toHaveBeenCalled();
-    }
+  it('reports a database open failure without scheduling startup recovery', async () => {
+    const { ports } = recoveryStartupFixture();
+    ports.openDatabase.mockRejectedValueOnce(new Error('Storage failed'));
+    await initializeRecovery(ports);
+    expect(ports.error).toHaveBeenCalledOnce();
+    expect(ports.setReady).not.toHaveBeenCalled();
+    expect(ports.schedule).not.toHaveBeenCalled();
+  });
+
+  it.each(['refreshRecent', 'openRecent'] as const)('schedules recovery after %s fails', async (method) => {
+    const { ports, state } = recoveryStartupFixture();
+    ports[method].mockImplementationOnce(async () => {
+      state.hasOriginal = true;
+      throw new Error('Storage failed');
+    });
+    await initializeRecovery(ports);
+    expect(ports.setReady).toHaveBeenCalledWith(true);
+    expect(ports.error).toHaveBeenCalledOnce();
+    expect(ports.schedule).toHaveBeenCalledOnce();
   });
 });

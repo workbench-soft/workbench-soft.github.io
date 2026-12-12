@@ -146,3 +146,14 @@ candidate before document replacement, keep the active project ID and exact
 portable export unchanged, retain both history directions, and allow further
 Undo and Redo. The failed candidate remains available in Recent for inspection.
 The storage format and runtime remain unchanged. Hosted evidence is pending.
+
+### Startup recovery scheduling (P10.1)
+
+Opening IndexedDB establishes the local recovery capability independently of the
+initial Recent list or automatic previous-draft restoration. If either secondary
+operation rejects, report the existing recovery error and still schedule any
+artwork created while startup was in progress. The autosave controller checks
+readiness, preferences and dirty state, so this does not write a blank document
+or override a paused or unavailable store. A database-open failure still skips
+scheduling. Direct startup tests cover both secondary failures and the open
+failure; hosted browser and release evidence is pending.

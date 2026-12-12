@@ -11,6 +11,11 @@ export async function initializeRecovery(ports) {
     });
     ports.setDatabase(database);
     ports.setReady(true);
+  } catch {
+    ports.error();
+    return;
+  }
+  try {
     const count = await ports.refreshRecent();
     let previousId = null;
     try {
@@ -21,8 +26,9 @@ export async function initializeRecovery(ports) {
       await ports.openRecent(previousId);
     if (!ports.state().hasOriginal)
       ports.status(count ? 'Select a recent file to continue editing.' : 'Projects stay in this browser.');
-    ports.schedule();
   } catch {
     ports.error();
+  } finally {
+    ports.schedule();
   }
 }
