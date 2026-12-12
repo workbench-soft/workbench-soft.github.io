@@ -11,7 +11,7 @@ describe('Paint recovery initialization', () => {
     expect(ports.setDatabase.mock.calls[0]?.[0]).toBe(database);
     expect(ports.setReady).toHaveBeenCalledWith(true);
     expect(ports.openRecent).toHaveBeenCalledWith('previous');
-    expect(ports.status).toHaveBeenCalledWith('Autosave paused. Existing recent projects are retained.');
+    expect(ports.status).not.toHaveBeenCalled();
     expect(ports.schedule).toHaveBeenCalledOnce();
   });
 
