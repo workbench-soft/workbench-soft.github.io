@@ -46,5 +46,5 @@ jobs:
             }
           }
           NODE
-      - name: Verify compact reconnect and generated parity tests
+      - name: Verify cleared database handle and generated parity tests
         run: mise x -- pnpm exec vitest run src/paint/recovery-reconnect.test.ts src/paint/recovery-startup.test.ts src/paint/recovery.test.ts src/paint/engine-bundle.test.ts
