@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { Part } from '../../shared/machine.ts';
+import type { Link, Part } from '../../shared/machine.ts';
 import { part } from '../../shared/machine-puzzle-builder.ts';
 import { notePulses, paintPulses, PULSE_MS, type PulseView } from '../motion-pulse.ts';
 import { graphics } from '../reference-detail-test-context.ts';
@@ -59,6 +59,23 @@ describe('Spatial placement and connection feedback', () => {
     expect(paintPulses(g, view, 212, project)).toBe(false);
     notePulses(view, 213, false);
     expect(paintPulses(g, view, 214, project)).toBe(false);
+  });
+
+  it('projects new connections at the target depth and cancels when a run starts', () => {
+    const { view, current } = state();
+    const { g, fake } = graphics();
+    current.set('a', part('a', 'ball', 0, 0));
+    current.set('b', { ...part('b', 'ramp', 20, 30), z: 100 });
+    notePulses(view, 0, false);
+    view.design = { links: [{ id: 'link', from: 'a', to: 'b', length: 80 } as Link] };
+    notePulses(view, 5, false);
+    expect(paintPulses(g, view, 20, projection('top'))).toBe(true);
+    const [x, y] = fake.arc.mock.calls[0]!;
+    expect(x).toBeCloseTo(420);
+    expect(y).toBeCloseTo(400);
+    view.running = true;
+    notePulses(view, 21, false);
+    expect(paintPulses(g, view, 22, projection('top'))).toBe(false);
   });
 
   it('does not request extra frames when the entire pulse is offscreen', () => {

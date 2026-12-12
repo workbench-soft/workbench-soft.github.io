@@ -1,5 +1,5 @@
 import type { Camera } from 'three';
-import { notePulses, paintPulses, type PulseProjection } from '../motion-pulse.ts';
+import { livePulses, notePulses, paintPulses, type PulseProjection } from '../motion-pulse.ts';
 import type { EditorState } from '../state.ts';
 import { toScreen } from './overlay-2d.ts';
 
@@ -22,5 +22,5 @@ export function pulseProjection(camera: Camera, { width, height }: View): PulseP
 
 export function paintSpatialPulses(s: EditorState, camera: Camera, now: number, reducedMotion: boolean) {
   notePulses(s, now, reducedMotion);
-  return paintPulses(s.g, s, now, pulseProjection(camera, s));
+  return livePulses(s) > 0 && paintPulses(s.g, s, now, pulseProjection(camera, s));
 }
