@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { Mesh, Scene } from 'three';
 import type { Level } from '../../shared/machine-level-types.ts';
-import { CUT_OPACITY } from './depth-cues.ts';
+import { cutawayEye, CUT_OPACITY } from './depth-cues.ts';
 import { IDENTITY } from './types.ts';
 
 const level: Level = {
@@ -51,6 +51,14 @@ describe('Spatial terrain frames', () => {
     expect(look(scene, 'metal').clear.opacity).toBe(CUT_OPACITY);
     expect(aside.material).toBe(look(scene, 'stone').solid);
     expect(door.position.toArray()).toEqual([0, -0, 100]);
+    const offCentre = { ...focus, center: [200, 0, 0] as const };
+    const cameraEye = [0, 0, 300] as const;
+    syncTerrainMeshes(scene, spatialTerrainView(state, cameraEye, offCentre));
+    expect(aside.material).toBe(look(scene, 'stone').solid);
+    const origin = cutawayEye(cameraEye, offCentre.center, 'front');
+    syncTerrainMeshes(scene, spatialTerrainView(state, origin, offCentre));
+    expect(door.material).toBe(look(scene, 'metal').solid);
+    expect(aside.material).toBe(look(scene, 'stone').clear);
     disposeTerrainMeshes(scene);
   });
 

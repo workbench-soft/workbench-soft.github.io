@@ -537,7 +537,7 @@ new receipt diagnostic. Editor acceptance reached group translation:
 native drag and ArrowRight each committed once, both peers reached
 revision 11, but Shift+ArrowUp arrived while IndexedDB was settling
 the previous edit. The notice explicitly reported the busy outbox.
-Use the existing polling helper for receipts and wait on the public
+Keep the receipt predicate evaluated on every poll and wait on the public
 saved status between deliberate sequential group gestures; retain
 the exact delta, one-command, one-revision and peer-state assertions.
 

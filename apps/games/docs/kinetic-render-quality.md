@@ -115,3 +115,9 @@ body has enough screen space. Labels follow actual depth and the current
 camera, omit hidden/cutaway parts and avoid drawing through opaque bodies
 and terrain using conservative oriented-box visibility checks. The
 accessible inspector still supplies the part name and signal state.
+
+Front, top and side spatial views use parallel cutaway sight lines through
+the selected part, placement ghost or running objective. The same line
+controls body and terrain occlusion, including live doors. Perspective
+retains its actual camera eye. Off-centre targets no longer depend on a
+diagonal ray through the centre of an orthographic camera.

@@ -1,7 +1,7 @@
 import { canEditScene } from '../scene-edit-guard.ts';
 import { enableScene } from '../scene-control.ts';
 import type { EditorState } from '../state.ts';
-import { cutOpacity, CUT_FADE_MS, hiddenByCut, occluders } from './depth-cues.ts';
+import { cutawayEye, cutOpacity, CUT_FADE_MS, hiddenByCut, occluders } from './depth-cues.ts';
 import { paintSpatialPulses } from './feedback-pulses.ts';
 import { activeGhost } from './ghost.ts';
 import { paintSpatialCircuitLabels } from './circuit-labels.ts';
@@ -48,7 +48,7 @@ export function drawSpatial(s: EditorState, runtime: SpatialRuntime, now: number
   const preview = activeGhost(s);
   const ghost = preview && { id: 'ghost', center: preview.center, q: preview.q, half: ghostHalf(s) };
   const focus = ghost ?? selected ?? runningFocus(s);
-  const eye: Vec3 = [camera.position.x, -camera.position.y, camera.position.z];
+  const eye = cutawayEye([camera.position.x, -camera.position.y, camera.position.z], focus?.center, session.view);
   const cut = focus ? new Set(occluders(eye, focus.center, solids, new Set([focus.id]))) : new Set<string>();
   const range = depthRange(solids, session.view);
   const hidden = solids.filter((solid) => hiddenByCut(solid, session.view, session.cut, range)).map((x) => x.id);
