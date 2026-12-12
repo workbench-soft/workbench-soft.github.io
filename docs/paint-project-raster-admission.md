@@ -312,4 +312,21 @@ error. Actual autosave failure paths remain unchanged.
 The [pinned generation and test job](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49005576527/job/150732245295)
 passed all 11 focused tests, including generated runtime parity and the
 unchanged engine size gate. Standalone engine gzip size decreased from
-89,891 to 89,877 bytes. Main browser and deployment checks remain pending.
+89,891 to 89,877 bytes. [PR #1949](https://github.com/workbench-soft/workbench-soft.github.io/pull/1949)
+passed the [three-mode browser matrix](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49005703220/job/150732646880),
+Firefox/WebKit cold restart, endurance and [service deployment](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49005703194/job/150733132280).
+The initial Pages formatter failure was repaired on main; [actual successor deployment](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49008612428/job/150742812307)
+at revision `07067bc4331dc3ec03b124cc761ed0588237f46b` passed.
+
+### Obsolete autosave failures (P10.1/P10.2)
+
+A failing in-flight write still returns failure to its caller. Its error
+feedback belongs to the active artwork and only appears if that document
+and enabled recovery preference are still current. An obsolete failure
+cannot overwrite the deliberate pause notice or a replacement artwork's
+status. Active autosave failures still provide manual-save guidance.
+The focused race tests reject a pending write after pausing or replacing
+the document and verify retry behavior. The browser regression pauses
+recovery as the first native IndexedDB write request succeeds, then aborts
+its transaction. It checks the prior durable checkpoint, paused notice,
+current pixels, resumed recovery and both history directions after reload.
