@@ -47,7 +47,7 @@ export function createRecentPanel({
       else if (!pending) status(entries.length ? '' : 'No other recent projects. Open or create a file.');
       return entries.length;
     } catch (error) {
-      if (token === request) status('Could not load recent projects. Try opening Recent again.');
+      if (token === request) status('Could not load Recent. Reopen to retry.');
       throw error;
     }
   }
