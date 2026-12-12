@@ -1,5 +1,6 @@
 import { collisionProxy } from '../machine-body-contract.ts';
 import type { PartSpec } from '../machine-materials.ts';
+import { isLogicGate } from '../machine-logic-gates.ts';
 import { PARTS, type Blueprint, type Kind, type Link } from '../machine.ts';
 
 /** Depth of a flat part in the W08 model; a sphere is as deep as it is wide. */
@@ -36,16 +37,17 @@ const PLANNED: readonly (readonly [keyof PartSpec, PlannedReason])[] = [
   ['runner', 'device'],
   ['compliant', 'device'],
 ];
-/** Link types the spatial world builds: weld, rope and the untyped spring. */
-const READY_LINKS = new Set<Link['type']>([undefined, 'weld', 'rope']);
+/** Physical joints and the shared combinational signal graph. */
+const READY_LINKS = new Set<Link['type']>([undefined, 'weld', 'rope', 'wire']);
 
 export function spatialSupport(kind: Kind): SpatialSupport {
   const spec = PARTS[kind];
-  // Optical and contact sensors have spatial sampling; rocker and remote sensors do not.
   const contact = spec.signal === 'sensor' && !!spec.sensorMode && spec.rockAngle === undefined && !spec.remoteSensor;
-  const supportedSensor = kind === 'sensor' || contact;
+  const circuit = isLogicGate(spec.signal) || spec.signal === 'manual';
+  const field = kind === 'switchedFan' || kind === 'switchedMagnet';
+  const supportedSignal = kind === 'sensor' || contact || circuit || field;
   const planned = PLANNED.find(([key]) => {
-    if (supportedSensor && (key === 'signal' || key === 'sensorMode')) return false;
+    if (supportedSignal && (key === 'signal' || key === 'sensorMode')) return false;
     return spec[key] !== undefined && spec[key] !== false;
   });
   return planned ? { state: 'planned', reason: planned[1] } : { state: 'ready' };
