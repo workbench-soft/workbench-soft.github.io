@@ -17,14 +17,14 @@ export function CampaignSelector({ completed, started, onSelect }: Props) {
   const c = campaignBrowserCopy();
   const map = mapCopy();
   const rows = CAMPAIGN_SERIES.map((series) => ({ id: series.id, ...seriesProgress(series, completed) }));
-  const earned = rows.filter((row) => row.earned).length;
-  const trophies = fill(t.trophies, { done: earned, total: rows.length });
+  const earnedCount = rows.filter((row) => row.earned).length;
+  const trophies = fill(t.trophies, { done: earnedCount, total: rows.length });
   return (
     <section class="campaign-selector" aria-labelledby="campaign-list-title">
       <h3 id="campaign-list-title" tabIndex={-1}>
         {t.choose}
       </h3>
-      <p class="campaign-trophy-count" data-campaign-trophies={earned}>
+      <p class="campaign-trophy-count" data-campaign-trophies={earnedCount}>
         <span aria-hidden="true">🏆</span>
         {trophies}
       </p>

@@ -19,7 +19,10 @@ afterEach(() => {
 
 describe('Campaign play-first view', () => {
   it('starts the first curated level without filters or settings', async () => {
-    render(<CampaignPath series={series} current={-1} connected completed={new Set()} onChoose={onChoose} />, document.body);
+    render(
+      <CampaignPath series={series} current={-1} connected completed={new Set()} onChoose={onChoose} />,
+      document.body,
+    );
     expect(next()?.dataset.campaignPathNext).toBe(String(first.id));
     expect(next()?.textContent).toBe('Start mission');
     expect(document.querySelector('#campaign-path-title')?.textContent).toContain('Level 1');
@@ -60,7 +63,10 @@ describe('Campaign play-first view', () => {
 
   it('does not invent a next level after completing the campaign', () => {
     const completed = new Set(series.missions.map((mission) => mission.id));
-    render(<CampaignPath series={series} current={first.id} connected completed={completed} onChoose={onChoose} />, document.body);
+    render(
+      <CampaignPath series={series} current={first.id} connected completed={completed} onChoose={onChoose} />,
+      document.body,
+    );
     expect(next()).toBeNull();
     expect(document.querySelectorAll('[data-campaign-path-completed]')).toHaveLength(series.missions.length);
     expect(document.querySelector('#campaign-path-title')?.textContent).toBe('Campaign complete!');

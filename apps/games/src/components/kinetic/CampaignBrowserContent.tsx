@@ -39,7 +39,7 @@ export function CampaignBrowserContent(props: Props) {
         <output class="campaign-status">{campaignNotebookCopy()[props.progressState]}</output>
       )}
       {failed && <p role="alert">{copy.launchFailed}</p>}
-      {pending && <p role="status">{copy.starting}</p>}
+      {pending && <output>{copy.starting}</output>}
       {!explore && props.progressState !== 'loading' && (
         <>
           {series ? (

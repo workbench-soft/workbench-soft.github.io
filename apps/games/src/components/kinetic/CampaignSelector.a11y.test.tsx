@@ -1,14 +1,14 @@
 // @vitest-environment jsdom
 import { render } from 'preact';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { CAMPAIGN_SERIES } from '../../shared/machine-campaign-series.ts';
+import { CAMPAIGN_SERIES, type CampaignSeriesId } from '../../shared/machine-campaign-series.ts';
 import { CampaignSelector } from './CampaignSelector.tsx';
 
 afterEach(() => render(null, document.body));
 
 describe('Campaign selection and trophies', () => {
   it('shows every independently selectable route with a personal trophy count', async () => {
-    const select = vi.fn();
+    const select = vi.fn<(id: CampaignSeriesId) => void>();
     const completed = new Set(CAMPAIGN_SERIES[0]!.missions.map((mission) => mission.id));
     completed.add(CAMPAIGN_SERIES[1]!.missions[0]!.id);
     render(<CampaignSelector completed={completed} onSelect={select} />, document.body);
