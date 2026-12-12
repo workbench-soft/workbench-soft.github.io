@@ -409,7 +409,7 @@ in #1940 so it cannot block release lint.
 
 ### 2026-12-13 W08/V02 spatial preview validity
 
-#1941 passed 33 focused render tests, 18 WebGL lifecycle cycles and six
+PR #1941 passed 33 focused render tests, 18 WebGL lifecycle cycles and six
 shadow mode transitions (48994897382), Games 5846 passed/1 skipped,
 W04 engines, Pages and production smoke on e6997576 (48994897299).
 Catalogue (including Diagonal Ramp and Ceiling Fan Niche), collaboration
@@ -426,3 +426,20 @@ suppress selected-part gizmos while placement is armed so a stale height
 knob cannot consume the placement press. Clear the ghost when leaving
 spatial mode. Keep valid placement and edit behavior unchanged.
 Test miss/recovery, draft change, cancellation and grid/mission changes.
+
+### 2026-12-13 W08/V01 spatial resource lifecycle
+
+PR #1943 passed all four integrated browser shards (48998335691),
+both W04 engines, 36 focused rendering tests and Games 5849 passed/1
+skipped. Its site lint failed on a Markdown paragraph beginning with
+a bare PR number. Correct the heading-like text.
+
+Spatial runtime currently owns additional grid, ghost, shadow,
+drop-line, ring and cutaway meshes outside the workshop's disposal
+path. Attach their owner to the actual scene lifetime, detach and
+dispose its resources once before the renderer closes, and release
+the runtime's references. Keep shared unit-box geometry scoped to
+the same owner, so disposing one scene cannot invalidate another.
+Preserve the existing cache when merely switching views. Verify
+replacement, independent scenes, repeated teardown and actual
+Chromium context disposal with spatial nodes present.
