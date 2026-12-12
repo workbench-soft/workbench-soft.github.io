@@ -67,3 +67,8 @@ Spatial terrain synchronization uses the current mission and door signals,
 then applies its cutaway state before drawing. An open door no longer
 occludes a part at its former closed position; clearing focus or returning
 to a planar view restores solid wall materials.
+
+High quality casts directional shadows onto real terrain. The artificial
+planar shadow sheet is visible only in planar orbit views, never inside a
+spatial mission, and does not write depth over transparent details. The
+lifecycle evidence includes six actual quality/view mode transitions.

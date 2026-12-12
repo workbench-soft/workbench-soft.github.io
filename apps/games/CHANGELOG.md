@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Kinetic keeps the planar shadow sheet out of spatial missions while retaining High-tier terrain shadows.
+
 - Kinetic spatial missions render their terrain, live doors and cutaway walls together in the same frame.
 
 - Kinetic releases WebGL contexts and cached terrain resources when a 3D scene is disposed, without triggering an intentional-loss notice.

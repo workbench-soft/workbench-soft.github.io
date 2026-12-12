@@ -12,7 +12,16 @@ const level: Level = {
   goals: [],
   space: 'spatial',
   terrain: [
-    { id: 'door', shape: 'box', material: 'metal', x: 0, y: 0, z: 100, size: { w: 80, h: 100, d: 20 }, door: { signalFrom: 's' } },
+    {
+      id: 'door',
+      shape: 'box',
+      material: 'metal',
+      x: 0,
+      y: 0,
+      z: 100,
+      size: { w: 80, h: 100, d: 20 },
+      door: { signalFrom: 's' },
+    },
     { id: 'aside', shape: 'box', material: 'stone', x: 200, y: 0, z: 100, size: { w: 80, h: 100, d: 20 } },
   ],
 };

@@ -1,3 +1,4 @@
+import { checkShadowModes } from './kinetic-render-shadow.ts';
 import { WorkshopScene } from '../src/kinetic/scene.ts';
 import { part } from '../src/shared/machine-puzzle-builder.ts';
 
@@ -49,5 +50,5 @@ export async function checkSceneLifecycle() {
   }
   await nextFrame();
   check(document.querySelectorAll('canvas.kinetic-3d').length === original, 'Scene canvas count grew');
-  return { disposedContexts: count, unexpectedLosses: losses - 1, genuineLosses: 1 };
+  return { disposedContexts: count, unexpectedLosses: losses - 1, genuineLosses: 1, shadowModes: checkShadowModes() };
 }

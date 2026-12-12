@@ -23,13 +23,14 @@ export function spatialTerrainView(
   focus: Solid | null,
 ): TerrainView {
   const level = getLevel(s.level);
-  const walls = level && focus
-    ? resolveTerrain(level).terrain.map((piece) => {
-        const wall = wallSolid(piece);
-        if (piece.door) wall.center = doorPosition(piece, s.signals.has(piece.door.signalFrom) ? 1 : 0);
-        return wall;
-      })
-    : [];
+  const walls =
+    level && focus
+      ? resolveTerrain(level).terrain.map((piece) => {
+          const wall = wallSolid(piece);
+          if (piece.door) wall.center = doorPosition(piece, s.signals.has(piece.door.signalFrom) ? 1 : 0);
+          return wall;
+        })
+      : [];
   const ids = focus ? occluders(eye, focus.center, walls, new Set()) : [];
   return { level: s.level, signals: s.signals, terrainCut: { ids: new Set(ids), opacity: CUT_OPACITY } };
 }
