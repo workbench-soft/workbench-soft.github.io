@@ -5,6 +5,7 @@ import { verifyRecentBusySettings } from './paint-browser-recent-busy-settings.m
 import { verifyRecentDeletionFailure } from './paint-browser-recent-delete-failure.mjs';
 import { verifyRecentRefreshFailure } from './paint-browser-recent-refresh-failure.mjs';
 import { verifyStartupRecoveryFailure } from './paint-browser-startup-recovery.mjs';
+import { verifyRecoveryBlobFallback } from './paint-browser-recovery-blob-fallback.mjs';
 
 export async function verifyRecovery(page) {
   const result = await page.evaluate(async () => {
@@ -58,5 +59,6 @@ export async function verifyRecovery(page) {
   await verifyLegacyRecovery(page.context().browser(), page.url());
   await verifyRecentRefreshFailure(page.context().browser(), page.url());
   await verifyStartupRecoveryFailure(page.context().browser(), page.url());
+  await verifyRecoveryBlobFallback(page.context().browser(), page.url());
   if (process.env.PAINT_BROWSER_DIST === '1') await verifyRecentBusySettings(page.context().browser(), page.url());
 }
