@@ -45,6 +45,22 @@ describe('Spatial signal-powered fields', () => {
     expect(a[3].x - b[3].x).toBeGreaterThan(2);
   });
 
+  it('attracts a steel ball only when the switched magnet receives power', () => {
+    const design = fixture(false);
+    design.parts[2] = { ...design.parts[2], kind: 'switchedMagnet' };
+    design.parts[3] = { ...design.parts[3], kind: 'steel' };
+    const powered = bodies(design);
+    const idle = bodies(design);
+    applySwitchEvent(idle, { tick: 0, partId: 'switch', on: true });
+    expect(spatialDesignIssue(design)).toBeUndefined();
+    stepSpatial(powered, design.links);
+    stepSpatial(idle, design.links);
+    expect(hasSignal(powered, 'fan')).toBe(true);
+    expect(hasSignal(idle, 'fan')).toBe(false);
+    expect(powered[3].vx).toBeLessThan(-1);
+    expect(idle[3].vx).toBe(0);
+  });
+
   it('restores live switch state, provenance and subsequent physical poses from copied bytes', () => {
     const design = fixture(false);
     const live = bodies(design);

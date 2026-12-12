@@ -15,6 +15,7 @@ import { createSpatialTerrain, type SpatialDoor } from './spatial-terrain.ts';
 import { spatialTerrainObserver } from './spatial-terrain-observer.ts';
 
 export { writeBack, type SpatialEntry } from './spatial-body.ts';
+export { spatialUpdater } from './spatial-updater.ts';
 /** Same pull as the planar world at normal gravity: 560 px/s² down the screen's y axis. */
 export const SPATIAL_GRAVITY = GRAVITY_PX / PPM;
 /** `colliders` maps a collider handle to its part; handles survive a snapshot restore. */
