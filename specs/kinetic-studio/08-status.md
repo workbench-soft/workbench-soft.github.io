@@ -2590,3 +2590,21 @@ agent written), NVDA, VoiceOver and TalkBack spoken navigation and live
 announcements, Windows high-contrast themes on real hardware, and touch
 parity on physical phones and tablets. No screen was checked by a person in a
 second language.
+
+## 2026-12-12 — guest profiles, publication and community deleted
+
+[#1883](https://github.com/workbench-soft/workbench-soft.github.io/pull/1883)
+deleted the profile, publication, share link and community code.
+[#1884](https://github.com/workbench-soft/workbench-soft.github.io/pull/1884)
+restored a copy key that #1882 removed, which had blocked every deploy.
+[Games run 48974273568](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48974273568)
+on `b4faabe9` passed every check and deployed Worker version
+`5fd46563-c001-4549-81c3-15fd65c4e082`.
+
+- **Data:** the deploy has no `PROFILES` binding, so migration `v4` deleted
+  the `MachineProfile` class with every stored profile.
+- **Live:** `/games/kinetic-profile/` shows the removal notice,
+  `/games/kinetic-shared/` answers 404, and the profile API is gone.
+
+**Unverified:** physical-device checks of the Android and iOS builds without
+the secure storage plugin.
