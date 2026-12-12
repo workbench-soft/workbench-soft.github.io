@@ -330,3 +330,9 @@ the document and verify retry behavior. The browser regression pauses
 recovery as the first native IndexedDB write request succeeds, then aborts
 its transaction. It checks the prior durable checkpoint, paused notice,
 current pixels, resumed recovery and both history directions after reload.
+
+The [pinned generation and test job](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49008931601/job/150743101501)
+passed all 12 focused tests, including generated runtime parity and the
+existing engine size gate. Standalone engine gzip size is 89,896 bytes
+(previously 89,877). The new native browser and deployment evidence remains
+pending.
