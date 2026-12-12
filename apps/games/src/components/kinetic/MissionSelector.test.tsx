@@ -1,33 +1,76 @@
 // @vitest-environment jsdom
 import { render } from 'preact';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { MissionSelector } from './MissionSelector.tsx';
 
 const onChoose = vi.fn<(level: number) => void>();
-const selector = () => document.querySelector<HTMLSelectElement>('#level')!;
 
 afterEach(() => {
   render(null, document.body);
   onChoose.mockClear();
 });
 
-describe('Mission picker cannot enter free workshop', () => {
-  it('omits sandbox from mission choices and rejects a stale sandbox selection', () => {
+describe('Mission picker with a stale sandbox choice', () => {
+  beforeEach(() => {
     render(<MissionSelector level={0} connected onChoose={onChoose} />, document.body);
-    expect(selector().querySelector('option[value="-1"]')).toBeNull();
-    selector().add(new Option('Free workshop', '-1'));
-    selector().value = '-1';
-    selector().dispatchEvent(new Event('change', { bubbles: true }));
-    expect(onChoose).not.toHaveBeenCalled();
-    expect(selector().value).toBe('0');
+    const select = document.querySelector<HTMLSelectElement>('#level')!;
+    select.insertAdjacentHTML('beforeend', '<option value="-1">Free workshop</option>');
+    select.value = '-1';
+    select.dispatchEvent(new Event('change', { bubbles: true }));
   });
 
-  it('shows sandbox only as the current disabled value and still allows choosing a mission', () => {
+  it('rejects the sandbox selection and keeps the mission', () => {
+    expect(onChoose).not.toHaveBeenCalled();
+    expect(document.querySelector<HTMLSelectElement>('#level')?.value).toBe('0');
+  });
+
+  it('is accessible', async () => {
+    await expect(document.body).toBeAccessible();
+  });
+});
+
+describe('Mission picker without sandbox in its choices', () => {
+  beforeEach(() => {
+    render(<MissionSelector level={0} connected onChoose={onChoose} />, document.body);
+  });
+
+  it('omits sandbox from mission choices', () => {
+    expect(document.querySelector('option[value="-1"]')).toBeNull();
+  });
+
+  it('is accessible', async () => {
+    await expect(document.body).toBeAccessible();
+  });
+});
+
+describe('Mission picker opened from free workshop', () => {
+  beforeEach(() => {
     render(<MissionSelector level={-1} connected onChoose={onChoose} />, document.body);
-    expect(selector().value).toBe('-1');
-    expect(selector().querySelector<HTMLOptionElement>('option[value="-1"]')?.disabled).toBe(true);
-    selector().value = '0';
-    selector().dispatchEvent(new Event('change', { bubbles: true }));
+  });
+
+  it('shows sandbox only as the current disabled value', () => {
+    expect(document.querySelector<HTMLSelectElement>('#level')?.value).toBe('-1');
+    expect(document.querySelector<HTMLOptionElement>('option[value="-1"]')?.disabled).toBe(true);
+  });
+
+  it('is accessible', async () => {
+    await expect(document.body).toBeAccessible();
+  });
+});
+
+describe('Mission picker choosing a mission from free workshop', () => {
+  beforeEach(() => {
+    render(<MissionSelector level={-1} connected onChoose={onChoose} />, document.body);
+    const select = document.querySelector<HTMLSelectElement>('#level')!;
+    select.value = '0';
+    select.dispatchEvent(new Event('change', { bubbles: true }));
+  });
+
+  it('still allows choosing a mission', () => {
     expect(onChoose).toHaveBeenCalledExactlyOnceWith(0);
+  });
+
+  it('is accessible', async () => {
+    await expect(document.body).toBeAccessible();
   });
 });
