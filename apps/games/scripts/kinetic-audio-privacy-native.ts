@@ -35,7 +35,7 @@ export async function audioPrivacyNative(browser: Browser, fixture: AudioPrivacy
   await popup.close();
   assert.equal(await page.evaluate(() => 'localTelemetryFixtureRan' in window), false);
   assert.deepEqual(fixture.telemetry(), [], 'No parser, preload, iframe, popup or beacon reaches the endpoint');
-  await page.goto(fixture.origin + '/games/kinetic/');
+  await page.goto(fixture.origin + '/games/kinetic/?resume=1');
   await ready(page);
   await page.evaluate(async () => {
     await navigator.serviceWorker.register('/games/kinetic/offline-worker.js');
