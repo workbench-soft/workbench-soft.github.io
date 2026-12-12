@@ -2,21 +2,24 @@ import assert from 'node:assert/strict';
 import { projectAdmissionFixture } from './paint-browser-project-admission-fixture.mjs';
 
 async function seedProjects(page) {
-  await page.evaluate(async (project) => {
-    const { openRecoveryDatabase, runRecoveryTransaction, writeRecoveryProject } =
-      await import('/paint/modules/recovery-store.js');
-    const db = await openRecoveryDatabase();
-    try {
-      await runRecoveryTransaction(db, 'readwrite', (store) =>
-        Promise.all([
-          writeRecoveryProject(store, { id: 'focus-first', name: 'First project', updated: 2, project }),
-          writeRecoveryProject(store, { id: 'focus-last', name: 'Last project', updated: 1, project }),
-        ]),
-      );
-    } finally {
-      db.close();
-    }
-  }, await projectAdmissionFixture(page));
+  await page.evaluate(
+    async (project) => {
+      const { openRecoveryDatabase, runRecoveryTransaction, writeRecoveryProject } =
+        await import('/paint/modules/recovery-store.js');
+      const db = await openRecoveryDatabase();
+      try {
+        await runRecoveryTransaction(db, 'readwrite', (store) =>
+          Promise.all([
+            writeRecoveryProject(store, { id: 'focus-first', name: 'First project', updated: 2, project }),
+            writeRecoveryProject(store, { id: 'focus-last', name: 'Last project', updated: 1, project }),
+          ]),
+        );
+      } finally {
+        db.close();
+      }
+    },
+    await projectAdmissionFixture(page),
+  );
 }
 
 async function keyboardRemove(page, button, accepted) {

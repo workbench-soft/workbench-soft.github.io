@@ -22,12 +22,7 @@ export function WorkshopMissionAuthoring({ enabled, snapshot }: Props) {
       >
         {t.create}
       </button>
-      <dialog
-        ref={dialog}
-        class="campaign-dialog"
-        aria-label={t.heading}
-        onClose={() => setDesign(undefined)}
-      >
+      <dialog ref={dialog} class="campaign-dialog" aria-label={t.heading} onClose={() => setDesign(undefined)}>
         {design && <CustomMissionDraftPanel design={design} onClose={() => dialog.current?.close()} />}
       </dialog>
     </>

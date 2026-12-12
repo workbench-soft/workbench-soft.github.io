@@ -17,9 +17,7 @@ export function updateCampaignJump(s: EditorState) {
     const key = 'focused:' + s.level + ':' + enabled;
     if (rendered.get(s) !== key) {
       render(
-        s.level === -1
-          ? h(WorkshopMissionAuthoring, { enabled, snapshot: () => structuredClone(s.design) })
-          : null,
+        s.level === -1 ? h(WorkshopMissionAuthoring, { enabled, snapshot: () => structuredClone(s.design) }) : null,
         el('campaign-jump-panel'),
       );
       rendered.set(s, key);

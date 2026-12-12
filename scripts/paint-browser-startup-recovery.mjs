@@ -69,7 +69,9 @@ export async function verifyStartupRecoveryFailure(browser, url) {
     assert.equal(await page.evaluate(() => sessionStorage.getItem('paint-recent-project')), null);
     await failInitialRecent(page);
     await page.waitForFunction(() => window.startupRecentAborted === true);
-    await page.waitForFunction(() => document.querySelector('#recoveryStatus').textContent.startsWith('Saved locally:'));
+    await page.waitForFunction(() =>
+      document.querySelector('#recoveryStatus').textContent.startsWith('Saved locally:'),
+    );
     const [draft, metadata] = await durableRecord(page);
     assert.equal(draft.id, metadata.id.slice('recent-meta:'.length));
     assert.equal(metadata.name, 'startup-artwork.paint.json');
