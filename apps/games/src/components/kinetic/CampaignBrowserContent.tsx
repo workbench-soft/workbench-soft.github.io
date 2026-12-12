@@ -44,7 +44,12 @@ export function CampaignBrowserContent(props: Props) {
         <>
           {series ? (
             <>
-              <button id="campaign-back-to-list" type="button" disabled={pending} onClick={() => setSelected(undefined)}>
+              <button
+                id="campaign-back-to-list"
+                type="button"
+                disabled={pending}
+                onClick={() => setSelected(undefined)}
+              >
                 {copy.all}
               </button>
               <CampaignPath

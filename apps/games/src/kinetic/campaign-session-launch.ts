@@ -52,7 +52,7 @@ export async function playCampaignMission(s: EditorState, level: number, current
   const target = campaignSeriesFor(level);
   if (!target || !current() || !s.connected || s.member?.role === 'viewer') return false;
   const store = browserStorage();
-  if (!store) throw Error('Campaign workshop storage unavailable');
+  if (!store) throw Error('campaign-storage-unavailable');
   const active = campaignSeriesFor(s.level);
   if (active?.id === target.id) {
     rememberCampaignSession(store, s.room, s.level);
@@ -60,14 +60,14 @@ export async function playCampaignMission(s: EditorState, level: number, current
     if (s.won) simulationAction(s, 'play');
     return true;
   }
-  if (!tutorialCanLeave(s)) throw Error('Workshop is still saving');
+  if (!tutorialCanLeave(s)) throw Error('campaign-workshop-saving');
   const original = s.level;
   if (active) rememberCampaignSession(store, s.room, original);
   const local = localRoom(s.room);
   const saved = readCampaignSession(store, target.id, local);
   const destination = local ? await localDestination(saved, level) : await onlineDestination(saved, level);
   if (!current()) return false;
-  if (s.level !== original || !tutorialCanLeave(s)) throw Error('Workshop changed while opening campaign');
+  if (s.level !== original || !tutorialCanLeave(s)) throw Error('campaign-workshop-changed');
   rememberCampaignSession(store, local ? 'local-' + destination : destination, level);
   if (local) openDraft(destination);
   else openOnlineRoom(destination);

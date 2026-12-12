@@ -6,7 +6,9 @@ import { browserStorage } from './library-preferences.ts';
 
 export type CampaignSession = { room: string; level: number };
 type Store = Pick<Storage, 'getItem' | 'setItem'>;
-const key = (series: CampaignSeriesId, local: boolean) => 'kinetic-campaign-v1-' + series + (local ? '-local' : '-room');
+function key(series: CampaignSeriesId, local: boolean) {
+  return 'kinetic-campaign-v1-' + series + (local ? '-local' : '-room');
+}
 
 function validSession(value: unknown, series: CampaignSeriesId, local: boolean): value is CampaignSession {
   const entry = value as CampaignSession | null;
@@ -32,16 +34,15 @@ export function rememberCampaignSession(store: Store, room: string, level: numbe
   if (!series) return;
   const entry = { room, level };
   const local = localRoom(room);
-  if (!validSession(entry, series, local)) throw Error('Invalid campaign workshop');
+  if (!validSession(entry, series, local)) throw Error('campaign-workshop-invalid');
   store.setItem(key(series, local), JSON.stringify(entry));
 }
 
 export function startedCampaigns(room: string, level: number) {
   const store = browserStorage();
   const current = campaignSeriesFor(level)?.id;
-  return new Set(
-    CAMPAIGN_SERIES.filter(({ id }) => id === current || (store && readCampaignSession(store, id, localRoom(room)))).map(
-      ({ id }) => id,
-    ),
+  const started = CAMPAIGN_SERIES.filter(
+    ({ id }) => id === current || (store && readCampaignSession(store, id, localRoom(room))),
   );
+  return new Set(started.map(({ id }) => id));
 }

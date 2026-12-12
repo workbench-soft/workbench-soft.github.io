@@ -30,7 +30,7 @@ describe('Campaign workshop references', () => {
 
   it('rejects corrupt or cross-campaign saved routes', () => {
     const store = storage();
-    expect(() => rememberCampaignSession(store, 'invalid', gravity)).toThrow('Invalid campaign workshop');
+    expect(() => rememberCampaignSession(store, 'invalid', gravity)).toThrow('campaign-workshop-invalid');
     store.setItem('kinetic-campaign-v1-gravity-room', JSON.stringify({ room: roomA, level: logic }));
     expect(readCampaignSession(store, 'gravity', false)).toBeUndefined();
   });
