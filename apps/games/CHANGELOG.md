@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Kinetic uses the same catalogue material classes in 2D and 3D, including named variants; shading follows the actual length of stretched parts.
+
 - Kinetic opens Free Workshop from the main menu instead of replacing a mission from the parts library or mission picker. Mission stock stays focused on the current task.
 - Kinetic 3D orbit drag turns the board with the hand: a drag left pushes the left edge away instead of bringing it closer.
 - The Games deploy log names the deploy check that failed, such as a missing Worker binding or the HTTP status of the Worker settings request. Tool and network errors still show only their kind and code.

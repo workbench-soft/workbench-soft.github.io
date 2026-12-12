@@ -30,7 +30,7 @@ export function shape(s: PartRenderContext, p: Part, alpha = 1) {
       s.g.restore();
     }
   }
-  s.g.fillStyle = surfaceFill(s.g, p);
+  s.g.fillStyle = surfaceFill(s.g, p, d);
   s.g.strokeStyle = '#0c1420';
   s.g.lineWidth = 2;
   partOutline(s.g, d);

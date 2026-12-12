@@ -130,3 +130,32 @@ Prior slice #1578 is merged. Its five material regression tests passed in
 Games 48456374180 on main be5ff6f9; the suite still failed the unrelated
 localization ratchet in multiplayer files, so production was skipped.
 Do not claim the current release verified.
+
+### 2026-12-12 W08/V01 complete catalogue surface parity
+
+- **Gap:** the 3D model registry resolves a material for every catalogue kind,
+  but Canvas still consults only the original explicit 30-kind finish table.
+  Named metal, wood, stone and other variants thus have generic shading in
+  2D. The Canvas gradient also uses catalogue dimensions instead of the
+  actual stretched part's dimensions.
+- **Changes:** use the registry's pure material classifier for both views.
+  Cache Canvas palettes by kind (never cache a transform-dependent gradient).
+  Wood, foam and stone use matte fills; glass/ice, metal/brass and rubber
+  receive their respective highlights. Keep the current plastic fallback,
+  original catalogue tints, and green receiver override. Use the actual
+  shaped dimensions to place the gradient; no change to the physical shape,
+  selection outline, model geometry or 3D material values.
+- **Acceptance:** audit every current kind against the shared classification;
+  check the actual Canvas fill, gradient count and tint, matte/sphere
+  highlight handling, named fallback variants, and a stretched metal rail.
+  Keep the previous receiver precedence and real browser/visual acceptance.
+  Do not claim measured GPU or Canvas frame-time improvement from allocation
+  counts alone.
+- **Prior evidence:** Games run
+  [48975210750](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48975210750)
+  on `56987fe84c664e377c4384dac3414b05a3e5e717` passed 5,809 tests
+  (one skipped), including the 5 GPU and 11 Canvas surface tests; its
+  deployment verified the exact HTTP release. Browser quality
+  [48975210742](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48975210742)
+  remained failed on separate editor/collaboration/authoring cases.
+  This is not complete W08 acceptance.
