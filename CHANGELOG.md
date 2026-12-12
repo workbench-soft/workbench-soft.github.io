@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Paint: explain what pausing local autosave means for saved projects and new edits.
+
 - Site: use one catalog for documentation links and guide screenshot metadata.
 
 - Paint: retain keyboard focus after removing a recent project, including the final row.
