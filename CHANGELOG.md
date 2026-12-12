@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Paint: retain recovery protection when the connection that supplied a reopened project closes before adoption.
+
 - Paint: invalidate in-flight autosave checkpoints when recovery storage disconnects and retry safely after reconnect.
 
 - Paint: retry unavailable recovery storage from Recent without reloading or replacing active artwork.

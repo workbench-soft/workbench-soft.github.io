@@ -410,4 +410,26 @@ The bundle diagnostic identified duplicate text-metadata validation;
 text editing, placement and project encoding now use the same canonical
 validator. The bundle regression prevents the generated duplicate from
 contributing. Standalone engine gzip size decreased from 89,977 to 89,869
-bytes. Main browser and deployment checks for this change remain pending.
+bytes. [PR #1957](https://github.com/workbench-soft/workbench-soft.github.io/pull/1957)
+passed the [three-mode browser matrix](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49015420972/job/150764293851),
+Firefox/WebKit cold restart, endurance, [Pages deployment](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49015420955/job/150764902499)
+and [service deployment](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49015420981/job/150764785540).
+
+### Recovered artwork after its read connection closes (P10.2)
+
+A successful read and decode may outlive the connection that supplied the
+recovery record. Project adoption retains the decoded artwork, baseline,
+identity and history, but only marks it durably checkpointed if that same
+connection is still active. If the connection was replaced or closed, keep
+unload protection and let recovery write the adopted document after reconnect.
+The focused opening test checks adoption without a false saved notice. The
+browser regression closes the actual IndexedDB connection at a project-read
+transaction completion and injects its close notification; it checks the
+adopted pixels, failure notice, unload guard, prior durable session pointer,
+reconnection, exact checkpoint and both history directions after reload.
+Physical termination acceptance remains separate from this injected fault.
+
+The [pinned generation and test job](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49017434717/job/150770780481)
+passed all eight focused tests, including generated runtime parity and the
+strict engine size gate. Standalone engine gzip size is 89,896 bytes
+(previously 89,869). Main native browser and deployment checks remain pending.
