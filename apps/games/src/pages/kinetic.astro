@@ -31,7 +31,10 @@ const image = new URL(asset('/kinetic-share.png'), Astro.site).href;
   </head>
   <body>
     <header>
-      <a id="kinetic-home" class="brand" href={asset('/kinetic-menu/')}><b class="mark" aria-hidden="true">K</b><span>KINETIC <small>Main menu</small></span></a>
+      <a id="kinetic-home" class="brand" href={asset('/kinetic-menu/')}>
+        <svg aria-hidden="true" class="home-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10H3z"/><path d="M9 20v-7h6v7"/></svg>
+        <span class="kinetic-home-label">Main menu</span>
+      </a>
       <div class="mission"><div class="mission" id="mission-selector"></div><div id="campaign-browser-panel"></div></div>
       <div class="session"><button id="tutorial-help" type="button" aria-haspopup="dialog" data-kt="help">Help</button><span id="session-feedback"></span><span id="share-panel"></span></div>
     </header>

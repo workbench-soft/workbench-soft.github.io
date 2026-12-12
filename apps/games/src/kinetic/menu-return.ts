@@ -10,9 +10,7 @@ export function bindMainMenu(s: EditorState) {
   if (!(link instanceof HTMLAnchorElement)) return;
   const t = menuCopy();
   link.title = t.home;
-  const brandLabel = link.querySelector('small');
-  if (brandLabel) brandLabel.textContent = t.home;
-  link.setAttribute('aria-label', 'KINETIC ' + t.home);
+  link.querySelector('.kinetic-home-label')?.replaceChildren(t.home);
   const destination = new URL(link.href);
   destination.searchParams.set('lang', t.lang);
   link.href = destination.href;
