@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { KINETIC_LANGS } from '../../kinetic/i18n/lang.ts';
-import { campaignDialogCopy } from './campaign-dialog-copy.ts';
-import { campaignTabsCopy } from './campaign-tabs-copy.ts';
+import { KINETIC_LANGS } from './lang.ts';
+import { campaignDialogCopy } from '../../components/kinetic/campaign-dialog-copy.ts';
+import { campaignTabsCopy } from '../../components/kinetic/campaign-tabs-copy.ts';
 
 describe('campaign shell copy', () => {
   it('preserves the English names and selects the requested locale', () => {

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { KINETIC_LANGS } from '../../kinetic/i18n/lang.ts';
-import { workbenchControlsCopy } from './workbench-controls-copy.ts';
+import { KINETIC_LANGS } from './lang.ts';
+import { workbenchControlsCopy } from '../../components/kinetic/workbench-controls-copy.ts';
 
 describe('workbench controls copy', () => {
   // WCAG 2.5.3: a spoken name holds the visible label, so voice users can say what they see.
