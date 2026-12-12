@@ -3,9 +3,19 @@ import { attachRecentDialog } from './recent-dialog.js';
 import { bindNativeRecentPanel } from './native-recent-panel.js';
 import type { RecentPanelOptions } from './recent-panel-types.js';
 import type { RecentEntry } from '../ui/recent-projects-types.js';
-// Keep storage refresh and action state separate from native dialog positioning.
-export function createRecentPanel(options: RecentPanelOptions) {
-  const { dialog, trigger, close, list, more, message, recovery, load, onOpen, onRemove, onError } = options;
+export function createRecentPanel({
+  dialog,
+  trigger,
+  close,
+  list,
+  more,
+  message,
+  recovery,
+  load,
+  onOpen,
+  onRemove,
+  onError,
+}: RecentPanelOptions) {
   let request = 0;
   let entries: RecentEntry[] = [];
   let pending = false;
@@ -22,17 +32,18 @@ export function createRecentPanel(options: RecentPanelOptions) {
     view.setBusy(value);
     native?.busy(value);
   }
-  async function refresh() {
+  async function refresh(removedId?: string) {
     const token = ++request;
     try {
-      const result = await load();
+      const result = removedId === undefined ? await load() : entries.filter((entry) => entry.id !== removedId);
       if (token !== request) return entries.length;
       entries = result;
       if (popup.isOpen()) {
         view.update(entries);
         if (pending) busy(true);
       }
-      if (!pending) status(entries.length ? '' : 'No other recent projects. Open or create a file to get started.');
+      if (removedId !== undefined) status('Recent project removed.');
+      else if (!pending) status(entries.length ? '' : 'No other recent projects. Open or create a file to get started.');
       return entries.length;
     } catch (error) {
       if (token === request) status('Could not load recent projects. Try opening Recent again.');
@@ -61,12 +72,8 @@ export function createRecentPanel(options: RecentPanelOptions) {
     try {
       const success = await (removing ? onRemove : onOpen)(id);
       if (success && !removing) popup.dismiss();
-      else if (success) {
-        request++;
-        entries = entries.filter((entry) => entry.id !== id);
-        view.update(entries);
-        status('Recent project removed.');
-      } else status(removing ? 'Removal cancelled.' : 'Project was not opened.');
+      else if (success) await refresh(id);
+      else status(removing ? 'Removal cancelled.' : 'Project was not opened.');
     } catch (error) {
       status(
         removing
