@@ -549,3 +549,24 @@ origin with the target along the projection plane; preserve the
 perspective eye and current live door transforms. Verify all three
 projection directions and actual off-axis body/terrain occlusion.
 No changes to the physical model, hit testing or command protocol.
+
+### 2026-12-13 W08/V01 spatial placement preview fidelity
+
+PR #1951 passed all five workflows: 65 focused rendering tests,
+5871 Games tests (one skipped), all four integrated browser shards
+and both W04 engines. Exact production release smoke passed in
+49008612517. Hosted software rendering p95 for 240 parts was
+152.7/160.2/378.6 ms fit and 110.5/166.3/436 ms close; this
+does not demonstrate the physical-device frame budgets.
+
+The spatial ghost currently checks only oriented-box overlap at
+the raw ray landing. The placement command independently checks
+inventory, readiness, terrain, and socket seating and can use a
+different pose. Share one pure candidate evaluator, render the
+actual seated pose and refusal state, and reevaluate against current
+room readiness and design before sending. Spatial grid placement
+must not be validated at an unrelated planar mechanical snap.
+Preserve existing landing, three-axis grid, collision and server
+admission semantics. Test socket pose parity on the published W17
+niche mission, readiness, stock, invalid angles, and overlap. Keep
+the ghost's input pose separate from its resolved display pose.
