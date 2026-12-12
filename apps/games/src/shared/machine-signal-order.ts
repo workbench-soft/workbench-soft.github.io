@@ -2,14 +2,15 @@ import { PARTS, type Body, type Link } from './machine.ts';
 import type { Entry } from './machine-physics-bodies.ts';
 import { signalEdges } from './machine-signal-graph.ts';
 
-export type SignalNode = {
-  entry: Entry;
+type SignalEntry = { model: Body };
+export type SignalNode<E extends SignalEntry = Entry> = {
+  entry: E;
   inputs: Body[];
   namedInputs?: Partial<Record<'set' | 'reset', Body>>;
   kind: NonNullable<(typeof PARTS)[keyof typeof PARTS]['signal']>;
 };
 
-export function orderedSignalNodes(entries: Entry[], links: Link[]): SignalNode[] {
+export function orderedSignalNodes<E extends SignalEntry>(entries: E[], links: Link[]): SignalNode<E>[] {
   const byId = new Map(entries.filter(({ model }) => PARTS[model.kind].signal).map((entry) => [entry.model.id, entry]));
   const valid = links.filter(({ from, to, type }) => type === 'wire' && byId.has(from) && byId.has(to));
   const { incoming } = signalEdges(valid);
@@ -18,7 +19,7 @@ export function orderedSignalNodes(entries: Entry[], links: Link[]): SignalNode[
   );
   const indegree = new Map([...byId.keys()].map((id) => [id, dependencies.get(id)?.length ?? 0]));
   const queue = [...byId.keys()].filter((id) => !indegree.get(id));
-  const nodes: SignalNode[] = [];
+  const nodes: SignalNode<E>[] = [];
   for (let i = 0; i < queue.length; i++) {
     const id = queue[i];
     const entry = byId.get(id)!;
@@ -44,7 +45,7 @@ export function orderedSignalNodes(entries: Entry[], links: Link[]): SignalNode[
   return nodes;
 }
 
-export function activeInputs(node: SignalNode, active: Set<string>): Body[] | undefined {
+export function activeInputs(node: SignalNode<SignalEntry>, active: Set<string>): Body[] | undefined {
   const { kind, inputs } = node;
   if (kind === 'manual') return inputs.length === 0 && node.entry.model.switchOn ? [] : undefined;
   if (kind === 'not') return inputs.length === 1 && !active.has(inputs[0].id) ? inputs : undefined;
