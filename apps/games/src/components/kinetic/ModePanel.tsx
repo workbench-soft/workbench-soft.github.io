@@ -19,8 +19,9 @@ export function ModePanel({ view, text, canPlay, connected, onCommand }: Props) 
   if (!view) return null;
   const { state } = view;
   const me = state.players.find((p) => p.participantId === view.you);
-  // Free cooperation is always 'playing', and the server lets anyone leave it, as `selectMode` does.
-  const canSetup = canPlay && (state.mode === 'free' || (state.phase !== 'playing' && isHost(view)));
+  // Free cooperation is always 'playing', so the host, or anyone while no host is recorded, may leave it.
+  const host = isHost(view) || (state.mode === 'free' && !state.host);
+  const canSetup = canPlay && host && (state.mode === 'free' || state.phase !== 'playing');
   return (
     <details class="mode-panel" open={state.mode !== 'free'}>
       <summary>

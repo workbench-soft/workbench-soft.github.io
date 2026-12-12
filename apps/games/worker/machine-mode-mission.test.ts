@@ -24,3 +24,23 @@ describe('mission changes during a mode round', () => {
       expect(room.last(host, 'mode-notice')).toEqual({ t: 'mode-notice', code: 'phase' });
     });
 });
+
+describe('mission switches that bypassed the round lock', () => {
+  it('refuses a snapshot restore mid-round with a snapshot result', async () => {
+    const room = await startedRoom('turns', 2);
+    const [host] = room.clients;
+    const commandId = crypto.randomUUID();
+    const restore = { t: 'room-snapshot', v: 1, op: 'restore', id: 'other', expectedRev: room.session.record.rev };
+    await room.send(host, { ...restore, commandId, turnId: 1 });
+    expect(room.last(host, 'room-snapshot-result')).toMatchObject({ commandId, ok: false, reason: 'forbidden' });
+    expect(room.last(host, 'mode-notice')).toEqual({ t: 'mode-notice', code: 'phase' });
+  });
+
+  it('tells a competitor that a level change is locked', async () => {
+    const room = await startedRoom('competition', 2);
+    const [, guest] = room.clients;
+    await room.send(guest, { t: 'level', level: 0 });
+    expect(room.session.record.level).toBe(-1);
+    expect(room.last(guest, 'mode-notice')).toEqual({ t: 'mode-notice', code: 'competition-locked' });
+  });
+});

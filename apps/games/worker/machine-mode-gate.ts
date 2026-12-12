@@ -1,6 +1,7 @@
 import { applyEdit, type Command } from '../src/shared/machine-commands.ts';
 import { EDIT_COMMAND, parseEditEnvelope } from '../src/shared/machine-edit-envelope.ts';
 import { isHistoryType } from '../src/shared/machine-history-command.ts';
+import { SNAPSHOT_COMMAND } from '../src/shared/machine-room-records.ts';
 import { RUN_COMMAND } from '../src/shared/machine-run-control-command.ts';
 import { parseTransportCommand, TRANSPORT_COMMAND } from '../src/shared/machine-transport-command.ts';
 import { changeSpecialties } from '../src/shared/machine-mode-registry.ts';
@@ -17,7 +18,9 @@ type Message = Record<string, unknown>;
 // Dry-run the edit on a copy so N06 permissions follow the actual blueprint
 // difference: kind and link type through the shared registry.
 function classify(ctx: ModeContext, msg: Message): ModeAction {
+  // A level change or a snapshot restore replaces the blueprint and may switch the mission.
   if (msg.t === 'level' || parseTransportCommand(msg)?.op.t === 'level') return { kind: 'mission' };
+  if (msg.t === SNAPSHOT_COMMAND && msg.op === 'restore') return { kind: 'mission' };
   if (RUN_TYPES.has(msg.t as string)) return { kind: 'run' };
   const edit = (msg.t === EDIT_COMMAND ? parseEditEnvelope(msg)?.edit : msg) as Command | undefined;
   if (!edit || isHistoryType(edit.t)) return { kind: 'history' };
@@ -30,7 +33,10 @@ function classify(ctx: ModeContext, msg: Message): ModeAction {
 function reject(ctx: ModeContext, ws: WebSocket, msg: Message, code: string) {
   const commandId = typeof msg.commandId === 'string' ? msg.commandId : undefined;
   const rev = ctx.session.record.rev;
-  if (commandId && msg.t === EDIT_COMMAND) ctx.peers.send({ t: 'edit-reject', commandId, rev, reason: 'invalid' }, ws);
+  if (commandId && msg.t === SNAPSHOT_COMMAND)
+    ctx.peers.send({ t: 'room-snapshot-result', commandId, op: msg.op, ok: false, reason: 'forbidden' }, ws);
+  else if (commandId && msg.t === EDIT_COMMAND)
+    ctx.peers.send({ t: 'edit-reject', commandId, rev, reason: 'invalid' }, ws);
   else if (commandId)
     ctx.peers.send(
       { t: 'run-reject', commandId, rev, controlRev: ctx.session.controls.revision, reason: 'unavailable' },
@@ -51,6 +57,7 @@ export async function gateRoomCommand(ctx: ModeContext, runtime: ModeRuntime, ws
     competing &&
     actor &&
     action.kind !== 'run' &&
+    action.kind !== 'mission' &&
     state.competition?.competitors.some((c) => c.participantId === actor)
   ) {
     await worldEdit(ctx, runtime, ws, actor, msg);
