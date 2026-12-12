@@ -16,7 +16,7 @@ export function MenuChallenges({ connected, onChoose }: Props) {
         <summary>{missionMenuCopy().classic}</summary>
         <div class="campaign-actions">
           {LEVELS.map((level, id) => (
-            <button key={id} type="button" disabled={!connected} onClick={() => onChoose(id)}>
+            <button key={level.title} type="button" disabled={!connected} onClick={() => onChoose(id)}>
               {optionTitle(id, level.title)}
             </button>
           ))}
