@@ -18,7 +18,7 @@
     "a11y:focused": "vitest run src/components/kinetic"
   },
   "dependencies": {
-    "@capacitor-community/admob": "^8.5.0",
+    "@capacitor-community/admob": "^8.5.1",
     "@capacitor/android": "^8.6.3",
     "@capacitor/app": "^8.1.2",
     "@capacitor/core": "^8.6.3",
