@@ -228,4 +228,23 @@ The native and React checkboxes reference the same visible description.
 The browser regression pauses using the keyboard, reloads the last durable
 checkpoint, verifies the preference and untouched stored records after
 editing while paused, then resumes recovery and reloads the exact new
-checkpoint and both history directions. Hosted verification remains pending.
+checkpoint and both history directions. [PR #1935](https://github.com/workbench-soft/workbench-soft.github.io/pull/1935)
+passed the [three-mode browser regression](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48990665212/job/150684203886),
+Firefox/WebKit cold restart, endurance and [service deployment](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48990665178/job/150684750697).
+Pages was blocked by unrelated Kinetic formatting; [#1937](https://github.com/workbench-soft/workbench-soft.github.io/pull/1937) repairs the current formatter failure.
+
+### Atomic companion-request failure (P10.2)
+
+Await each draft and companion metadata request within the same native
+transaction. A synchronous failure when submitting the second request can
+no longer orphan a rejected first-request promise. A successful first request
+is still not a durable checkpoint: the enclosing transaction must commit.
+The unit regression covers write and delete request ordering and error
+propagation. The editor regression injects a metadata quota error after the
+native artwork request succeeds, checks rollback to the exact durable
+records, and then saves and reloads subsequent edits with history intact.
+The existing native transaction-abort scenario remains in the suite.
+The [pinned generation job](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48992738067/job/150690795213)
+passed seven focused tests, exact runtime parity, and reduced the standalone
+engine from 89,996 to 89,984 gzip bytes (limit below 90,000). Browser and
+release verification of the new scenario remain pending.
