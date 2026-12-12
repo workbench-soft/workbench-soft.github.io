@@ -432,4 +432,9 @@ Physical termination acceptance remains separate from this injected fault.
 The [pinned generation and test job](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49017434717/job/150770780481)
 passed all eight focused tests, including generated runtime parity and the
 strict engine size gate. Standalone engine gzip size is 89,896 bytes
-(previously 89,869). Main native browser and deployment checks remain pending.
+(previously 89,869). [PR #1958](https://github.com/workbench-soft/workbench-soft.github.io/pull/1958)
+passed the [three-mode browser matrix](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49017571321/job/150771216913),
+Firefox/WebKit cold restart, [endurance](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49017571335/job/150771216677),
+[Pages deployment](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49017571316/job/150771819747)
+and [service deployment](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49017571353/job/150771640644).
+Direct production interaction and physical-device acceptance remain unverified.
