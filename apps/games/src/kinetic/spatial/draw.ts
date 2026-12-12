@@ -14,7 +14,7 @@ import { FLOOR_Y, spatialSession } from './session.ts';
 import { bounds, type Solid } from './solid.ts';
 import { partSolid } from './solids.ts';
 import { runningFocus, spatialTerrainView } from './terrain-cut.ts';
-import type { SpatialView, Vec3 } from './types.ts';
+import type { SpatialView } from './types.ts';
 
 const AXIS: Record<Exclude<SpatialView, 'perspective'>, { axis: 0 | 1 | 2; sign: 1 | -1 }> = {
   front: { axis: 2, sign: 1 },
@@ -46,7 +46,7 @@ export function drawSpatial(s: EditorState, runtime: SpatialRuntime, now: number
   const solids = parts.map(partSolid);
   const selected = solids.find((solid) => solid.id === s.selected) ?? null;
   const preview = activeGhost(s);
-  const ghost = preview && { id: 'ghost', center: preview.center, q: preview.q, half: ghostHalf(s) };
+  const ghost = preview?.solid ?? null;
   const focus = ghost ?? selected ?? runningFocus(s);
   const eye = cutawayEye([camera.position.x, -camera.position.y, camera.position.z], focus?.center, session.view);
   const cut = focus ? new Set(occluders(eye, focus.center, solids, new Set([focus.id]))) : new Set<string>();
@@ -64,7 +64,12 @@ export function drawSpatial(s: EditorState, runtime: SpatialRuntime, now: number
       refused: solid.id === refused,
     }));
   const editable = canEditScene(s) && !s.running;
-  stage.update(FLOOR_Y, selected, ghost && { solid: ghost, refused: !!preview?.refusal }, editable && !s.placement);
+  stage.update(
+    FLOOR_Y,
+    selected,
+    preview && { solid: preview.solid, refused: !!(preview.reason || preview.refusal) },
+    editable && !s.placement,
+  );
   seeThrough.draw(bodies);
   const view = {
     width: s.width,
@@ -92,7 +97,3 @@ export function drawSpatial(s: EditorState, runtime: SpatialRuntime, now: number
   if (s.running || fading || refused || pulsing) s.invalidate();
 }
 
-function ghostHalf(s: EditorState): Vec3 {
-  if (!s.placement) return [0, 0, 0];
-  return partSolid({ id: 'ghost', kind: s.placement, x: 0, y: 0, a: 0 }).half;
-}

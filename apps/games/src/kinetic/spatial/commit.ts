@@ -3,17 +3,16 @@ import { partName } from '../part-name.ts';
 import { samePose } from '../../shared/machine-edit-base.ts';
 import { locked } from '../../shared/machine-levels.ts';
 import { updateFeedback } from '../feedback-ui.ts';
-import { rememberPlacement } from '../placement-confirmation.ts';
-import { placementPreview } from '../placement-preview.ts';
+import { forgetPlacement, rememberPlacement } from '../placement-confirmation.ts';
 import { updatePlacement } from '../placement-ui.ts';
-import { readSaveStatus } from '../save-status-state.ts';
 import { canEditScene } from '../scene-edit-guard.ts';
 import type { EditorState } from '../state.ts';
 import { refusal, type Refusal } from './overlap.ts';
 import { spatialSession } from './session.ts';
 import { BUILD_SPACE, partSolid, sceneSolids } from './solids.ts';
 import { spatialCopy } from './spatial-copy.ts';
-import { partQuat, type Quat, type Vec3 } from './types.ts';
+import { spatialPlacementCandidate } from './placement-candidate.ts';
+import type { Quat, Vec3 } from './types.ts';
 
 const nameOf = (s: EditorState) => (id: string) => {
   const part = s.design.parts.find((p) => p.id === id);
@@ -34,22 +33,19 @@ export function explainRefusal(s: EditorState, found: Refusal) {
 
 /** Places the chosen library part at a spatial pose; refused spots explain themselves. */
 export function placeSpatial(s: EditorState, center: Vec3, q: Quat): boolean {
-  const preview = placementPreview(s, { x: center[0], y: center[1], z: center[2], q: partQuat(q) }, readSaveStatus(s));
-  if (!preview.valid || !preview.part) {
-    updateFeedback('notice', preview.reason);
+  const candidate = spatialPlacementCandidate(s, center, q);
+  if (candidate.reason || !candidate.part) {
+    updateFeedback('notice', candidate.reason);
     return false;
   }
-  const pose = preview.seated ? {} : { x: center[0], y: center[1], z: center[2], q: partQuat(q), a: 0 };
-  const part: Part = { ...preview.part, ...pose, id: crypto.randomUUID() };
-  // A part in a niche fills the pocket, so only other parts can block it, as the server judges.
-  const others = sceneSolids(s, part.id).filter((solid) => !preview.seated || !solid.wall);
-  const found = refusal(partSolid(part), others, BUILD_SPACE);
-  if (found) {
-    explainRefusal(s, found);
+  if (candidate.refusal) {
+    explainRefusal(s, candidate.refusal);
     return false;
   }
+  const part = { ...candidate.part, id: crypto.randomUUID() };
   rememberPlacement(s, part);
   const sent = s.send({ t: 'put', part });
+  if (!sent) forgetPlacement(s);
   updatePlacement(s);
   return sent;
 }

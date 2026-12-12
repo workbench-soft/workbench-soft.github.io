@@ -121,3 +121,10 @@ the selected part, placement ghost or running objective. The same line
 controls body and terrain occlusion, including live doors. Perspective
 retains its actual camera eye. Off-centre targets no longer depend on a
 diagonal ray through the centre of an orthographic camera.
+
+Spatial placement previews and committed candidates share one resolved
+pose and validation path. The ghost follows the actual niche position and
+quaternion, turns red for readiness, stock, terrain or collision refusal,
+and rechecks current room state when redrawn or clicked. The spatial ray
+and three-axis grid remain the source of the free pose, without an extra
+planar snap during validation.

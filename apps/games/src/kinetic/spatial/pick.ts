@@ -2,8 +2,7 @@ import { Raycaster, Vector2, Vector3, type Camera, type Ray } from 'three';
 import { quatFromAngle } from '../../shared/machine-space.ts';
 import { placementDraft } from '../placement-draft.ts';
 import type { EditorState } from '../state.ts';
-import { placementRefusal } from './commit.ts';
-import { ghostContext } from './ghost.ts';
+import { createGhost } from './ghost.ts';
 import { land, pointerRay, restOn } from './ray.ts';
 import { spatialSession } from './session.ts';
 import { bounds, extents, orientedBox } from './solid.ts';
@@ -53,6 +52,5 @@ export function updateGhost(s: EditorState, ray: Ray) {
   const landing = land(ray, surfaces, session.gridY);
   if (!landing) return;
   const center = snapToGrid(restOn(landing, extents(partSolid(probe))), s.gridStep);
-  const refusal = placementRefusal(s, { ...probe, x: center[0], y: center[1], z: center[2] });
-  return (session.ghost = { center, q, refusal, context: ghostContext(s) });
+  return (session.ghost = createGhost(s, center, q)) ?? undefined;
 }
