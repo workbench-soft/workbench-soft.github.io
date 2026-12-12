@@ -406,3 +406,23 @@ no extra animation frames, input, physics or accessibility-tree changes.
 Verify projection in top/side views, completion state and clipping.
 Remove the unused depth-smoke helper left by the fixture extraction
 in #1940 so it cannot block release lint.
+
+### 2026-12-13 W08/V02 spatial preview validity
+
+#1941 passed 33 focused render tests, 18 WebGL lifecycle cycles and six
+shadow mode transitions (48994897382), Games 5846 passed/1 skipped,
+W04 engines, Pages and production smoke on e6997576 (48994897299).
+Catalogue (including Diagonal Ramp and Ceiling Fan Niche), collaboration
+and authoring passed in 48994897393. Editor reaches the intentional
+focused-layout absence of the campaign browser in panel-reveal smoke.
+Use the existing direct-room fixture for this panel test, retaining
+the native campaign, saved-blueprint, private-room and focus assertions.
+
+A spatial ghost persists on a ray miss, and the draw path still displays
+it after cancellation or a new placement draft. Key the ghost by draft
+generation, mission and build-plane/grid setting, clear it before each
+pick, and render only the current preview. Commit only the fresh hit;
+suppress selected-part gizmos while placement is armed so a stale height
+knob cannot consume the placement press. Clear the ghost when leaving
+spatial mode. Keep valid placement and edit behavior unchanged.
+Test miss/recovery, draft change, cancellation and grid/mission changes.

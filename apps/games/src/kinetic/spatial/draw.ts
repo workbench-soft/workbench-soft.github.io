@@ -2,6 +2,7 @@ import { canEditScene } from '../scene-edit-guard.ts';
 import { enableScene } from '../scene-control.ts';
 import type { EditorState } from '../state.ts';
 import { cutOpacity, CUT_FADE_MS, hiddenByCut, occluders } from './depth-cues.ts';
+import { activeGhost } from './ghost.ts';
 import { paintSpatialGoals } from './goal-markers.ts';
 import { paintSpatialBeams } from './light-beams.ts';
 import { spatialPreviewParts } from './group-drag.ts';
@@ -42,7 +43,8 @@ export function drawSpatial(s: EditorState, runtime: SpatialRuntime, now: number
   const parts = [...spatialPreviewParts(s)];
   const solids = parts.map(partSolid);
   const selected = solids.find((solid) => solid.id === s.selected) ?? null;
-  const ghost = session.ghost && { id: 'ghost', center: session.ghost.center, q: session.ghost.q, half: ghostHalf(s) };
+  const preview = activeGhost(s);
+  const ghost = preview && { id: 'ghost', center: preview.center, q: preview.q, half: ghostHalf(s) };
   const focus = ghost ?? selected ?? runningFocus(s);
   const eye: Vec3 = [camera.position.x, -camera.position.y, camera.position.z];
   const cut = focus ? new Set(occluders(eye, focus.center, solids, new Set([focus.id]))) : new Set<string>();
@@ -60,7 +62,7 @@ export function drawSpatial(s: EditorState, runtime: SpatialRuntime, now: number
       refused: solid.id === refused,
     }));
   const editable = canEditScene(s) && !s.running;
-  stage.update(FLOOR_Y, selected, ghost && { solid: ghost, refused: !!session.ghost?.refusal }, editable);
+  stage.update(FLOOR_Y, selected, ghost && { solid: ghost, refused: !!preview?.refusal }, editable && !s.placement);
   seeThrough.draw(bodies);
   const view = {
     width: s.width,
@@ -77,8 +79,8 @@ export function drawSpatial(s: EditorState, runtime: SpatialRuntime, now: number
   paintSpatialGoals(s, camera);
   paintTriad(s.g, camera, s.height);
   runtime.knob = null;
-  if (focus && editable) {
-    const top = toScreen(camera, [focus.center[0], bounds(focus).min[1], focus.center[2]], s.width, s.height);
+  if (selected && editable && !s.placement) {
+    const top = toScreen(camera, [selected.center[0], bounds(selected).min[1], selected.center[2]], s.width, s.height);
     if (top.visible) runtime.knob = paintHeightHandle(s.g, top);
   }
   const fading = !reducedMotion && [...session.fading.values()].some((start) => now - start < CUT_FADE_MS);

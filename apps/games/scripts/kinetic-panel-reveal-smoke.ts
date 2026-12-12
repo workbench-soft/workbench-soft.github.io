@@ -6,6 +6,13 @@ import { closePanels, openPanel, panelExpanded } from './kinetic-panel-smoke-sup
 
 export async function panelRevealSmoke(page: Page) {
   console.log('Panels: campaign saved-blueprints and private-room share reveal the inspector');
+  // The campaign browser is intentionally absent from the focused workshop.
+  // Preserve the current private room and peer authorization in the direct editor.
+  const direct = new URL(page.url());
+  direct.searchParams.delete('layout');
+  assert.equal((await page.goto(direct.href))?.status(), 200);
+  await connected(page);
+  await page.locator('#save-status[data-status="saved"]').waitFor({ state: 'attached' });
   await page.setViewportSize({ width: 390, height: 844 });
   await openPanel(page, 'inspector', false);
   const project = page.locator('#inspector-project');

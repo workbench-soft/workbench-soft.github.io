@@ -9,7 +9,7 @@ import { decodeSpatialView, encodeSpatialView, SPATIAL_VIEW_KEY, type SavedSpati
 /** Floor of a spatial mission: the bottom edge of the planar board, so migrated designs stand on it. */
 export const FLOOR_Y = 620;
 
-export type Ghost = { center: Vec3; q: Quat; refusal: Refusal | null };
+export type Ghost = { center: Vec3; q: Quat; refusal: Refusal | null; context: string };
 export type Drag =
   | { mode: 'move'; pointer: number; base: Part; grab: Vec3; moved: boolean; group?: SpatialGroupDrag }
   | { mode: 'height'; pointer: number; base: Part; y: number; moved: boolean; group?: SpatialGroupDrag }

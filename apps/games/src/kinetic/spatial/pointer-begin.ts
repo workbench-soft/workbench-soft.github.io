@@ -30,6 +30,7 @@ export function beginPress(s: EditorState, runtime: SpatialRuntime, e: PointerEv
   const knob = runtime.knob;
   if (
     editable &&
+    !s.placement &&
     selected &&
     !locked(selected.id) &&
     !e.shiftKey &&
@@ -48,8 +49,8 @@ export function beginPress(s: EditorState, runtime: SpatialRuntime, e: PointerEv
   }
   const ray = rayAt(s, camera, e);
   if (s.placement && editable) {
-    updateGhost(s, ray);
-    if (session.ghost) placeSpatial(s, session.ghost.center, session.ghost.q);
+    const ghost = updateGhost(s, ray);
+    if (ghost) placeSpatial(s, ghost.center, ghost.q);
     return null;
   }
   const id = pickPart(s, ray);
