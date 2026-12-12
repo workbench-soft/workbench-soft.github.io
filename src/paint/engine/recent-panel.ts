@@ -62,13 +62,10 @@ export function createRecentPanel(options: RecentPanelOptions) {
       const success = await (removing ? onRemove : onOpen)(id);
       if (success && !removing) popup.dismiss();
       else if (success) {
+        request++;
         entries = entries.filter((entry) => entry.id !== id);
         view.update(entries);
-        busy(true);
-        await refresh().then(
-          () => status('Recent project removed.'),
-          () => status('Recent project removed. Reopen Recent to refresh.'),
-        );
+        status('Recent project removed.');
       } else status(removing ? 'Removal cancelled.' : 'Project was not opened.');
     } catch (error) {
       status(
