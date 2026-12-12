@@ -278,3 +278,24 @@ fully typed Canvas test fixture; retain all six reference assertions and
 ensure both files remain below the source-line limit after formatting.
 No production renderer changes or relaxed checks. Verify the new main
 release separately from the successful focused tests.
+
+### 2026-12-13 W08/V01–V02 shaped conveyor presentation
+
+Canvas draws belt direction marks from nominal catalogue dimensions, so
+a resized belt has incorrect coverage and a mirrored belt points the
+wrong way. Paint the direction marks from the actual shaped spec, use
+symmetrical spacing within the rounded ends, and stroke them in a single
+path. Match the rounded conveyor silhouette in Canvas without changing
+the collision geometry.
+
+Spatial slat motion currently applies the stretch factor twice: the
+phase is already in shaped world units before it is passed through the
+scaled instance pose. Convert that offset back into model-local units
+before applying the spatial matrix. Keep the existing phase, top/return
+directions, planar poses, shared models and animation clock. No new
+continuous animation loop or simulation changes.
+
+Test resized/mirrored Canvas marks, their bounds and rounded outline,
+plus planar/spatial slat displacement for stretched and shortened
+rotated conveyors. Include the focused tests in the independent render
+quality workflow; verify main and production separately.
