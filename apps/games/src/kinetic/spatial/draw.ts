@@ -9,7 +9,7 @@ import type { SpatialRuntime } from './runtime.ts';
 import { FLOOR_Y, spatialSession } from './session.ts';
 import { bounds, type Solid } from './solid.ts';
 import { partSolid } from './solids.ts';
-import { cutWalls, runningFocus } from './terrain-cut.ts';
+import { runningFocus, spatialTerrainView } from './terrain-cut.ts';
 import type { SpatialView, Vec3 } from './types.ts';
 
 const AXIS: Record<Exclude<SpatialView, 'perspective'>, { axis: 0 | 1 | 2; sign: 1 | -1 }> = {
@@ -61,8 +61,16 @@ export function drawSpatial(s: EditorState, runtime: SpatialRuntime, now: number
   const editable = canEditScene(s) && !s.running;
   stage.update(FLOOR_Y, selected, ghost && { solid: ghost, refused: !!session.ghost?.refusal }, editable);
   seeThrough.draw(bodies);
-  cutWalls(s, eye, focus);
-  const view = { width: s.width, height: s.height, scale: session.scale, ox: 0, oy: 0, yaw: 0, pitch: 0 };
+  const view = {
+    width: s.width,
+    height: s.height,
+    scale: session.scale,
+    ox: 0,
+    oy: 0,
+    yaw: 0,
+    pitch: 0,
+    ...spatialTerrainView(s, eye, focus),
+  };
   s.scene.render(parts, view, s.running, now, { camera, skip: new Set([...cut, ...hidden]) });
   paintSpatialBeams(s, camera);
   paintTriad(s.g, camera, s.height);

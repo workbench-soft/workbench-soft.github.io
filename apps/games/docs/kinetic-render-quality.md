@@ -62,3 +62,8 @@ The real Chromium reference workflow exercises 18 create/render/dispose
 cycles and a genuine active context loss, recording `lifecycle.json`.
 Intentional disposal must not announce a failure; genuine loss still
 reaches the editor's existing compatible fallback handler.
+
+Spatial terrain synchronization uses the current mission and door signals,
+then applies its cutaway state before drawing. An open door no longer
+occludes a part at its former closed position; clearing focus or returning
+to a planar view restores solid wall materials.
