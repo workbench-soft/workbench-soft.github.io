@@ -84,7 +84,10 @@ export async function verifyRecoveryPause(browser, url) {
     await setAutosave(page, false);
     await page.evaluate(() => sessionStorage.removeItem('paint-recent-project'));
     await page.reload();
-    await page.waitForFunction((status) => document.querySelector('#recoveryStatus').textContent === status, pausedStatus);
+    await page.waitForFunction(
+      (status) => document.querySelector('#recoveryStatus').textContent === status,
+      pausedStatus,
+    );
     assert.deepEqual(errors, []);
     console.log('Paint recovery pause preserves saved projects and resumes exact edited history after reload');
   } finally {
