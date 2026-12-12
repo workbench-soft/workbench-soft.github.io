@@ -23,7 +23,6 @@ export function initializeRecoveryRecent() {
           recovery.recoveryStartup = initRecovery(true);
         await recovery.recoveryStartup;
       }
-      if (!recovery.recoveryReady) throw Error('Browser recovery storage is unavailable.');
       return recoveryRequest('readonly', (store) => readRecoveryDrafts(store, recovery.recoveryId));
     },
     onOpen: (id: string) => openProject(null, id),
