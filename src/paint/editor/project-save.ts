@@ -9,7 +9,7 @@ import { say } from './tool-settings.js';
 import { saveLayeredProject } from '../engine/project-commands.js';
 import { encodeCompositionProject } from '../engine/color-correction-composition-project.js';
 import { versionCorrectionProject } from '../engine/color-correction-project.js';
-import { encodeProject } from '../../../public/paint/modules/project-format.js';
+import { encodeProject } from '../engine/project-format.js';
 import { downloadBlob } from '../../../public/paint/modules/download-blob.js';
 import { runRecoveryTransaction } from '../engine/recovery-transaction.js';
 import { pausedRecoveryStatus } from '../engine/recovery-preference.js';
