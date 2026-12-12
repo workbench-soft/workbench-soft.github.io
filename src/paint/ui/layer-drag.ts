@@ -3,31 +3,48 @@ import type { LayerActions } from './layer-types';
 
 export function createLayerDrag(actions: LayerActions) {
   let dragged: number | null = null;
+  let target: HTMLDivElement | null = null;
+  function clearTarget() {
+    if (target) delete target.dataset.drop;
+    target = null;
+  }
+  function reset() {
+    dragged = null;
+    clearTarget();
+  }
   return {
     start(id: number, event: DragEvent<HTMLDivElement>) {
+      reset();
       if (actions.busy()) return event.preventDefault();
       dragged = id;
       event.dataTransfer.setData('text/plain', String(id));
       event.dataTransfer.effectAllowed = 'move';
     },
     over(id: number, event: DragEvent<HTMLDivElement>) {
-      if (dragged === null || dragged === id || actions.busy()) return;
+      if (dragged === null || dragged === id || actions.busy()) {
+        clearTarget();
+        return;
+      }
       event.preventDefault();
-      event.currentTarget.dataset.drop = 'true';
+      if (target !== event.currentTarget) {
+        clearTarget();
+        target = event.currentTarget;
+        target.dataset.drop = 'true';
+      }
     },
     leave(event: DragEvent<HTMLDivElement>) {
-      delete event.currentTarget.dataset.drop;
+      if (target !== event.currentTarget) return;
+      if (event.relatedTarget instanceof Node && target.contains(event.relatedTarget)) return;
+      clearTarget();
     },
-    end(event: DragEvent<HTMLDivElement>) {
-      dragged = null;
-      delete event.currentTarget.dataset.drop;
+    end() {
+      reset();
     },
     drop(id: number, event: DragEvent<HTMLDivElement>) {
-      delete event.currentTarget.dataset.drop;
-      if (dragged === null || actions.busy()) return;
-      event.preventDefault();
       const from = dragged;
-      dragged = null;
+      reset();
+      if (from === null || actions.busy()) return;
+      event.preventDefault();
       if (from !== id) actions.move(from, id);
     },
   };

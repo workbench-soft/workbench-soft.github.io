@@ -181,6 +181,16 @@ private-provider browser regressions check the association, local no-upload guid
 private crop/context upload guidance before generation. The private provider is simulated;
 actual inference and physical assistive-technology acceptance remain separate.
 
+### Layer drag feedback (P01/P07/P21)
+
+The React layer list tracks a single highlighted drop target. Cancelling a
+reorder, returning to the source, or completing a drop clears the target;
+movement between children of the same row retains its feedback. The compiled
+browser regression checks these transitions, unchanged order after cancellation,
+and successful reordering with Undo. Existing layer buttons remain available
+for keyboard operation. Native fallback is unchanged; hosted results and
+physical touch/stylus acceptance remain separate.
+
 ## Physical Windows acceptance
 
 Use a disposable test image/project; do not clear the browser profile, IndexedDB or existing model cache. On the actual Windows device, start PowerShell in the workspace root. With internet connected, launch the normal Paint shortcut or run:
