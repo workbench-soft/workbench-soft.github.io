@@ -7,7 +7,7 @@ import {
 } from './paint-browser-project-admission-state.mjs';
 import { durableRecord } from './paint-browser-recovery-durable-record.mjs';
 
-async function holdRecoveryStartup(page) {
+export async function holdRecoveryStartup(page) {
   await page.addInitScript(() => {
     if (sessionStorage.getItem('paint-test-startup-hold')) return;
     sessionStorage.setItem('paint-test-startup-hold', '1');
