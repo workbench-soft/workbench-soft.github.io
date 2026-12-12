@@ -43,6 +43,7 @@ export async function requestDeletionInBrowser(profile: Profile) {
     await dismissFirstVisitTutorial(page);
     await page.getByRole('button', { name: 'Campaign map' }).click();
     const dialog = page.getByRole('dialog');
+    await dialog.getByRole('button', { name: 'Explore all levels and settings', exact: true }).click();
     const summary = dialog.getByText('Guest profile and device transfer', { exact: true });
     await summary.press('Enter');
     const trigger = dialog.getByRole('button', { name: 'Delete guest profile', exact: true });

@@ -13,8 +13,9 @@ export type CampaignBrowserProps = {
   profileEligible?: boolean;
   records: CampaignRecord[];
   projects: RecentProject[];
-  status: string;
-  onChoose: (id: number) => void;
+  progressState: 'loading' | 'stored' | 'partial';
+  onChoose: (id: number) => boolean;
+  onReplayCurrent?: () => void;
   onOpen: (room: string) => void;
   onBackups: () => void;
   onSnapshot?: () => Blueprint | undefined;

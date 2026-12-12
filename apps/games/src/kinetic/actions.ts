@@ -60,10 +60,13 @@ export function duplicate(s: EditorState) {
 }
 
 export function chooseLevel(s: EditorState, next: number) {
-  if (!isLevel(next) || next === s.level || s.member?.role === 'viewer') return;
+  if (!isLevel(next) || next === s.level || s.member?.role === 'viewer') return false;
   const blocked = policyBlock(s, 'mission');
-  if (blocked) return updateFeedback('notice', blocked);
+  if (blocked) {
+    updateFeedback('notice', blocked);
+    return false;
+  }
   const message = workshopActionsCopy()[localRoom(s.room) ? 'newMissionLocal' : 'newMissionShared'];
-  if (!s.connected || !confirm(message)) return;
-  s.send({ t: 'level', level: next });
+  if (!s.connected || !confirm(message)) return false;
+  return s.send({ t: 'level', level: next });
 }

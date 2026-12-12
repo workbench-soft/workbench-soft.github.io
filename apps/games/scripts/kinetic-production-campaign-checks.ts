@@ -19,6 +19,8 @@ export async function productionCampaignCatalogue(page: Page) {
   await page.locator('#campaign-open').click();
   const dialog = page.getByRole('dialog');
   await dialog.waitFor();
+  await dialog.locator('[data-campaign-path-next]').waitFor();
+  await dialog.getByRole('button', { name: 'Explore all levels and settings', exact: true }).click();
   await dialog.getByText(CURATED_CAMPAIGN.length + ' missions shown', { exact: true }).waitFor();
   const curated = await dialog.locator('[data-campaign-card]').evaluateAll((cards) =>
     cards.map((card) => ({

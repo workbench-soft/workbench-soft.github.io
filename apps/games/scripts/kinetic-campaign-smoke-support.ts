@@ -3,7 +3,13 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { Locator, Page } from 'playwright';
 
+export async function openCampaignExplorer(dialog: Locator) {
+  const toggle = dialog.getByRole('button', { name: 'Explore all levels and settings', exact: true });
+  await toggle.click();
+}
+
 export async function campaignFilterLabels(dialog: Locator) {
+  await openCampaignExplorer(dialog);
   for (const name of ['Search campaign', 'Chapter', 'Completion', 'Difficulty', 'Mechanism concept']) {
     const control = dialog.getByLabel(name, { exact: true });
     await control.waitFor();
