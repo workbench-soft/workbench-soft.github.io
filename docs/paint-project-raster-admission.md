@@ -102,7 +102,11 @@ remain unchanged, and leave an unrelated project untouched. The same dialog
 must report the failed removal, retain the row, and allow an explicit retry.
 A successful retry must remove both records atomically. The test uses isolated
 synthetic projects and does not change the existing storage format or behavior.
-Hosted browser results remain required before recording acceptance.
+[PR #1591](https://github.com/workbench-soft/workbench-soft.github.io/pull/1591)
+passed the scenario in all three editor modes in
+[hosted browser CI](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48483960147/job/148938123496).
+[Pages deployment](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48483960081/job/148938946684)
+also passed at `a054ccdb`.
 
 ### Native legacy recovery migration (P10.2)
 
@@ -130,4 +134,15 @@ and show separate retry feedback. Reopening Recent must refresh the list and
 exclude the active project. Distinct opaque pixel checkpoints exercise Undo and
 Redo. This extends the direct tests from
 [PR #975](https://github.com/workbench-soft/workbench-soft.github.io/pull/975)
-without changing the runtime or storage schema. Hosted results remain pending.
+without changing the runtime or storage schema. [PR #1753](https://github.com/workbench-soft/workbench-soft.github.io/pull/1753)
+passed in all three editor modes in
+[hosted browser CI](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48749450627/job/149861243623).
+
+### Corrupt historical rasters (P10.2)
+
+A native recovery record can contain a valid current image but an invalid
+original, Undo or Redo snapshot. The browser regression must reject each
+candidate before document replacement, keep the active project ID and exact
+portable export unchanged, retain both history directions, and allow further
+Undo and Redo. The failed candidate remains available in Recent for inspection.
+The storage format and runtime remain unchanged. Hosted evidence is pending.
