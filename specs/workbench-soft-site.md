@@ -642,3 +642,8 @@ The studio needed one public site for its apps and their installers.
     each of the 9 languages, and its Web platform links there.
 - **Limits** the first visit loads CanvasKit, about 7 MB, before the sky
   shows.
+- **Hidden folders** the first live sky stayed blank: Expo puts its fonts
+  under `assets/node_modules/.pnpm/`, and the Pages artifact dropped each dot
+  folder, so the fonts 404ed. `upload-pages-artifact` now runs with
+  `include-hidden-files: true`, which also serves
+  `public/.well-known/security.txt` for the first time.

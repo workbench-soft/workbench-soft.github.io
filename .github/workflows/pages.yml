@@ -185,6 +185,8 @@ jobs:
         with:
           # The deploy job below takes it in the same run, then deletes it.
           retention-days: 1
+          # Keeps dot folders: /.well-known/ and the Expo fonts of /skyaltar/sky/ under assets/node_modules/.pnpm/.
+          include-hidden-files: true
 
   deploy:
     needs: [build, checks]
