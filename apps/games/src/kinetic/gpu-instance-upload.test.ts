@@ -24,9 +24,7 @@ describe('GPU active instance uploads', () => {
     expect(nodes.map((mesh) => mesh.instanceMatrix.updateRanges)).toEqual(nodes.map((mesh) => prefix(mesh.count, 16)));
     const bodies = nodes.filter((mesh) => mesh.instanceColor !== null);
     expect(bodies).toHaveLength(4);
-    expect(bodies.map((mesh) => mesh.instanceColor!.updateRanges)).toEqual(
-      bodies.map((mesh) => prefix(mesh.count, 3)),
-    );
+    expect(bodies.map((mesh) => mesh.instanceColor!.updateRanges)).toEqual(bodies.map((mesh) => prefix(mesh.count, 3)));
     expect(bodies.every((mesh) => mesh.instanceColor!.usage === DynamicDrawUsage)).toBe(true);
     batches.dispose();
     expect(scene.children).toHaveLength(0);
@@ -69,7 +67,8 @@ describe('GPU active instance uploads', () => {
     const attributes = [mesh.instanceMatrix, mesh.instanceColor!];
     const bytes = attributes.reduce(
       (sum, attribute) =>
-        sum + attribute.updateRanges.reduce((total, range) => total + range.count * attribute.array.BYTES_PER_ELEMENT, 0),
+        sum +
+        attribute.updateRanges.reduce((total, range) => total + range.count * attribute.array.BYTES_PER_ELEMENT, 0),
       0,
     );
     expect(bytes).toBe(76);
