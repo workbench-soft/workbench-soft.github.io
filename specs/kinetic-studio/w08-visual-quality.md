@@ -443,3 +443,22 @@ the same owner, so disposing one scene cannot invalidate another.
 Preserve the existing cache when merely switching views. Verify
 replacement, independent scenes, repeated teardown and actual
 Chromium context disposal with spatial nodes present.
+
+### 2026-12-13 W08/V02 spatial placement and connection feedback
+
+PR #1945 passed all five workflows on 85dcfca3: 38 focused renderer
+tests, all 18 spatial context teardown cycles, six shadow transitions,
+5851 Games tests (one skipped), both W04 engines and all four browser
+shards. The exact production release smoke passed in 49000310083.
+Hosted SwiftShader p95 for 240 parts at fit zoom was 126.6/141/263.3 ms
+(Low/Medium/High), and close zoom 86.9/131/296.5 ms. These are not
+physical-device GPU frame times and do not establish the mobile budget.
+
+Spatial drawing currently returns before the shared placement and link
+pulse path. Reuse its bounded 180 ms lifecycle, but project the pulse
+centre and radius using the active 3D camera, including the part's depth
+and stretched dimensions. Keep the 2 CSS pixel stroke, suppress offscreen
+rings, cancel active feedback when reduced motion or run mode changes,
+and request frames only while a visible pulse remains. No changes to
+authoritative pose, links, simulation, accessibility tree or input.
+Verify projections, expiry, cancellation, bulk load and pause behavior.
