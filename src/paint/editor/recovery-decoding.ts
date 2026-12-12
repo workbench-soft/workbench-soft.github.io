@@ -4,7 +4,7 @@ import { surfaces } from './state-surfaces.js';
 import { newLayer } from './document-capture.js';
 import { restoreCorrectionLayers } from '../engine/color-correction-project.js';
 import { prepareCompositionProject } from '../engine/color-correction-composition-project.js';
-import { decodeProjectState } from '../../../public/paint/modules/project-decoding.js';
+import { decodeProjectState } from '../engine/project-decoding.js';
 import { loadCorrectionRenderer } from './color-correction-renderer.js';
 import { hasEnabledCorrection } from '../engine/color-correction-layer.js';
 import type { DocumentSnapshot } from './types.js';
