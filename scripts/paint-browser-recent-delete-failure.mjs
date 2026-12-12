@@ -84,7 +84,7 @@ export async function verifyRecentDeletionFailure(browser, url) {
     await dialog.getByText('Recent project removed.', { exact: true }).waitFor();
     assert.deepEqual(await readDeletionRecords(page), [null, null, ...before.slice(2)]);
     assert.equal(await dialog.getByRole('button', { name: 'Open Untouched artwork' }).isVisible(), true);
-    for (const expected of ['Could not load recent projects. Try opening Recent again.', '']) {
+    for (const expected of ['Could not load Recent. Reopen to retry.', '']) {
       await dialog.locator('#recentClose').click();
       await page.locator('#recentFiles').click();
       await page.waitForFunction((text) => document.querySelector('#recentMessage').textContent === text, expected);
