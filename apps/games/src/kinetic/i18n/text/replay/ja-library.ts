@@ -53,6 +53,10 @@ const ja: ReplayLibraryText = {
       failed: 'リプレイを開けませんでした。',
       size: 'リプレイファイルは 256 KiB 以下にしてください。',
       invalid: '有効な Kinetic リプレイの JSON ファイルを選んでください。',
+      captureCancelled: 'リプレイの記録をキャンセルしました。',
+      captureTimeout: 'リプレイの記録がタイムアウトしました。再接続してもう一度お試しください。',
+      captureInterrupted: '接続が途切れました。再接続してもう一度記録してください。',
+      captureLost: '接続が途切れました。再接続後にリプレイをもう一度記録してください。',
     },
   },
 };

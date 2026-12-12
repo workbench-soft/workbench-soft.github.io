@@ -1,8 +1,10 @@
 import type { Level } from '../shared/machine-level-types.ts';
+import { PARTS, type Kind } from '../shared/machine.ts';
 import { V2_PATTERNS } from '../shared/machine-v2-patterns.ts';
 import { v2Seed } from '../shared/machine-v2-id.ts';
 import { difficultyText, missionTemplate, templateEnglish } from './mission-text.ts';
 import type { LevelText } from './mission-level-text.ts';
+import { partName } from './part-name.ts';
 
 // Generated V2 briefs are the pattern objective plus these fixed sentences.
 const SENTENCES = ['fan', 'magnet', 'hamster', 'conveyor', 'barrier'];
@@ -22,17 +24,21 @@ function description(text: string, objective: string, local: string): string {
   return [local, ...(rest ? rest.split(/(?<=\.) (?=[A-Z])/).map(sentence) : [])].join(' ');
 }
 
+const KINDS = new Map(Object.entries(PARTS).map(([kind, spec]) => [spec.name, kind as Kind]));
+/** The generator writes English part names; show the catalogue name in the shown language. */
+const localPart = (name: string) => (KINDS.has(name) ? partName(KINDS.get(name)!) : name);
+
 const PLACE = /^(.+) near \((-?\d+), (-?\d+)\)(?:, delay (\d+) ticks)?$/;
 const AT = /^(.+) at \((-?\d+), (-?\d+)\)$/;
 function placement(text: string): string {
   const m = PLACE.exec(text);
   if (!m) return text;
-  const vars = { part: m[1]!, x: m[2]!, y: m[3]! };
+  const vars = { part: localPart(m[1]!), x: m[2]!, y: m[3]! };
   return m[4] ? missionTemplate('v2.hint.delay', { ...vars, n: m[4] }) : missionTemplate('v2.hint.near', vars);
 }
 function endpoint(text: string): string {
   const m = AT.exec(text);
-  return m ? missionTemplate('v2.hint.at', { part: m[1]!, x: m[2]!, y: m[3]! }) : text;
+  return m ? missionTemplate('v2.hint.at', { part: localPart(m[1]!), x: m[2]!, y: m[3]! }) : text;
 }
 function link(text: string): string {
   const [from = '', to = ''] = text.split(' → ');
