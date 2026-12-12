@@ -11,6 +11,11 @@ const next = () => document.querySelector<HTMLButtonElement>('[data-campaign-pat
 const replay = () => document.querySelector<HTMLButtonElement>('[data-campaign-path-completed] button');
 const onChoose = vi.fn<(id: number) => void>();
 
+function show(current: number, completed: ReadonlySet<number>, connected = true) {
+  const props = { series, current, completed, connected, onChoose };
+  render(<CampaignPath {...props} />, document.body);
+}
+
 afterEach(() => {
   render(null, document.body);
   localStorage.clear();
@@ -19,10 +24,7 @@ afterEach(() => {
 
 describe('Campaign play-first view', () => {
   it('starts the first curated level without filters or settings', async () => {
-    render(
-      <CampaignPath series={series} current={-1} connected completed={new Set()} onChoose={onChoose} />,
-      document.body,
-    );
+    show(-1, new Set());
     expect(next()?.dataset.campaignPathNext).toBe(String(first.id));
     expect(next()?.textContent).toBe('Start mission');
     expect(document.querySelector('#campaign-path-title')?.textContent).toContain('Level 1');
@@ -34,10 +36,7 @@ describe('Campaign play-first view', () => {
   });
 
   it('shows the second level and keeps the completed first level replayable', async () => {
-    render(
-      <CampaignPath series={series} current={first.id} connected completed={new Set([first.id])} onChoose={onChoose} />,
-      document.body,
-    );
+    show(first.id, new Set([first.id]));
     expect(next()?.dataset.campaignPathNext).toBe(String(second.id));
     expect(document.querySelector('#campaign-path-title')?.textContent).toContain('Level 2');
     expect(document.querySelector('progress')?.value).toBe(1);
@@ -50,12 +49,9 @@ describe('Campaign play-first view', () => {
   });
 
   it('continues the current unfinished level and respects offline restrictions', () => {
-    const view = (connected: boolean) => (
-      <CampaignPath series={series} current={first.id} connected={connected} completed={new Set()} onChoose={onChoose} />
-    );
-    render(view(true), document.body);
+    show(first.id, new Set());
     expect(next()?.textContent).toBe('Continue');
-    render(view(false), document.body);
+    show(first.id, new Set(), false);
     expect(next()?.disabled).toBe(true);
     next()?.click();
     expect(onChoose).not.toHaveBeenCalled();
@@ -63,10 +59,7 @@ describe('Campaign play-first view', () => {
 
   it('does not invent a next level after completing the campaign', () => {
     const completed = new Set(series.missions.map((mission) => mission.id));
-    render(
-      <CampaignPath series={series} current={first.id} connected completed={completed} onChoose={onChoose} />,
-      document.body,
-    );
+    show(first.id, completed);
     expect(next()).toBeNull();
     expect(document.querySelectorAll('[data-campaign-path-completed]')).toHaveLength(series.missions.length);
     expect(document.querySelector('#campaign-path-title')?.textContent).toBe('Campaign complete!');
