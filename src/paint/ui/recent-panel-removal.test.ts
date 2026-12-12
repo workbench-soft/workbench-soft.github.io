@@ -49,7 +49,7 @@ describe('Recent removal transaction and refresh isolation', () => {
     expect(port.rows.getState()).toMatchObject({
       entries: [other],
       busy: false,
-      message: 'Project removed, but Recent could not refresh. Open Recent to retry.',
+      message: 'Recent project removed. Reopen Recent to refresh.',
     });
     expect(port.canDismiss()).toBe(true);
     load.mockResolvedValueOnce([other]);
