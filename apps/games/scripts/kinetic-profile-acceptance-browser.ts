@@ -38,7 +38,7 @@ export async function requestDeletionInBrowser(profile: Profile) {
     page.on('request', (request) => {
       if (request.url() === origin + deletionPath) requests++;
     });
-    assert.equal((await page.goto(origin + '/games/kinetic/?resume=1'))?.status(), 200);
+    assert.equal((await page.goto(origin + '/games/kinetic/?resume=1&profiles=1'))?.status(), 200);
     await page.waitForFunction(() => document.getElementById('status')?.textContent === 'Connected');
     await dismissFirstVisitTutorial(page);
     await page.getByRole('button', { name: 'Campaign map' }).click();

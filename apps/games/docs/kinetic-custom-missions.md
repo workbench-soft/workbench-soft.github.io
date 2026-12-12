@@ -1126,9 +1126,9 @@ flag in `scripts/kinetic-community-deploy-policy.ts` and passes that planned
 value to Wrangler. Like the private publication marker,
 `COMMUNITY_ACTIVATION_PENDING` is a reviewed config field, not a Worker binding.
 
-To switch community on, run
-`scripts/person-steps/kinetic-community-activation.ps1`, which walks steps 1
-and 2 and opens the PR for review:
+Since 2026-12-12 the owner keeps community off and players see no profile,
+publication or community screens, per `specs/kinetic-device-only-progress.md`.
+`?profiles=1` shows them for acceptance runs. To switch community on later:
 
 1. **Moderator** the owner sets the GitHub Actions secret
    `KINETIC_COMMUNITY_MODERATOR_PROFILE_ID`, deploys with community still off

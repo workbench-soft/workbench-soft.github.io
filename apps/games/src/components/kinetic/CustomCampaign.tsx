@@ -7,6 +7,7 @@ import { CustomMissionDraftEntry } from './CustomMissionDraftEntry.tsx';
 import { CommunityMissionBrowser } from './CommunityMissionBrowser.tsx';
 import { CommunityModerationPanel } from './CommunityModerationPanel.tsx';
 import { customWorkshopsCopy } from '../../kinetic/custom-workshops-copy.ts';
+import { profilesVisible } from '../../kinetic/profiles-visible.ts';
 
 type Props = {
   room: string;
@@ -43,7 +44,7 @@ export function CustomCampaign({
       </div>
       <CustomMissionDraftEntry snapshot={onSnapshot} />
       <CustomPlayerEntry />
-      <CommunityMissionBrowser key={profileId ?? 'guest'} profileId={profileId} />
+      {profilesVisible() && <CommunityMissionBrowser key={profileId ?? 'guest'} profileId={profileId} />}
       {profileId && <CustomPublicationEntry key={profileId} profileId={profileId} />}
       {profileId && <CommunityModerationPanel key={'review-' + profileId} profileId={profileId} />}
       <ul class="campaign-workshops">

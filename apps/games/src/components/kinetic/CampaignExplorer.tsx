@@ -6,6 +6,7 @@ import { GuestProfilePanel } from './GuestProfilePanel.tsx';
 import type { GuestProfile } from '../../kinetic/guest-profile-client.ts';
 import { CustomCampaign } from './CustomCampaign.tsx';
 import type { CampaignBrowserProps } from './campaign-browser-props.ts';
+import { profilesVisible } from '../../kinetic/profiles-visible.ts';
 
 type Props = CampaignBrowserProps & { choose: (id: number) => void; close: () => void };
 
@@ -15,7 +16,9 @@ export function CampaignExplorer(props: Props) {
   return (
     <>
       <CampaignTabs selected={tab} onSelect={setTab} />
-      <GuestProfilePanel room={props.room} eligible={!!props.profileEligible} onProfile={setProfile} />
+      {profilesVisible() && (
+        <GuestProfilePanel room={props.room} eligible={!!props.profileEligible} onProfile={setProfile} />
+      )}
       {(['curated', 'generated', 'custom'] as const).map((panel) => (
         <div
           key={panel}

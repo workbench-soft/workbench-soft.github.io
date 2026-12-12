@@ -17,7 +17,7 @@ function jsonFile(name: string, value: unknown) {
 
 export async function publishInBrowser(page: Page) {
   await page.bringToFront();
-  assert.equal((await page.goto(origin + '/games/kinetic/'))?.status(), 200);
+  assert.equal((await page.goto(origin + '/games/kinetic/?resume=1&profiles=1'))?.status(), 200);
   await page.waitForFunction(() => document.getElementById('status')?.textContent === 'Connected');
   await dismissFirstVisitTutorial(page);
   await page.getByRole('button', { name: 'Campaign map' }).click();
