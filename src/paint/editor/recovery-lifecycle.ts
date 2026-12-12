@@ -32,7 +32,7 @@ export function startRecent(name: string | null | undefined) {
   });
 }
 
-export async function initRecovery(reconnect = false) {
+export function initRecovery(reconnect = false) {
   return initializeRecovery({
     preference: () => localStorage.getItem('paint-local-recovery'),
     generation: () => model.documentRevisions.generation,
