@@ -318,3 +318,21 @@ Exercise repeated creation, actual rendering, disposal, and genuine context
 loss in the existing real Chromium evidence workflow. Verify terrain
 disposal with event-count regression tests. Keep production verification
 and manual device acceptance separate.
+
+### 2026-12-13 W08/V01 spatial terrain and cutaway frame
+
+Scene lifecycle #1930 passed 26 focused tests, 18 actual Chromium context
+cycles, no unexpected losses and one genuine loss callback in 48986747075.
+Games 48987128722 failed three existing Node UI tests after mission controls
+were changed; #1933 restores their isolated UI fixtures without weakening
+assertions. Release remains unverified.
+
+Spatial draw currently creates a camera-only view that omits the mission
+and signal fields consumed by terrain sync, and calls cutTerrain before
+terrain is built. Pass a typed terrain view with the mission, signals and
+occluding wall IDs to the existing scene renderer. Synchronize terrain,
+move doors, then apply cutaway materials before rendering the same frame.
+Compute occlusion from the current open/closed door pose. Restore solid
+materials when focus is cleared or when leaving spatial rendering.
+Preserve gameplay, physics and depth controls. Add first-frame, moving-door
+and mission-transition regressions and run them in rendering evidence.
