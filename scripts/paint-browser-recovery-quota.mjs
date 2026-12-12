@@ -13,7 +13,8 @@ async function rejectRecoveryQuota(page) {
     const put = IDBObjectStore.prototype.put;
     window.paintQuotaRejections = 0;
     IDBObjectStore.prototype.put = function (value, ...args) {
-      if (this.transaction.db.name === 'workbench-paint-recovery' && this.name === 'drafts' && value.project) {
+      const tx = this.transaction;
+      if (tx.db.name === 'workbench-paint-recovery' && this.name === 'drafts' && value.project) {
         window.paintQuotaRejections++;
         throw new DOMException('Injected storage quota failure', 'QuotaExceededError');
       }
@@ -47,8 +48,9 @@ export async function verifyRecoveryQuota(browser, url) {
     await page.goto(url);
     await page.locator('#layerList .layer-row').first().waitFor();
     const project = await projectAdmissionFixture(page);
-    const text = { value: 'Recovery caption', font: 'sans-serif', color: '#123456', x: 2, y: 8, sx: 1, sy: 1, size: 10 };
-    project.layers.push({ ...project.layers[1], name: 'Caption', layerKey: '3'.repeat(32), visible: false, text });
+    const text = { value: 'Caption', font: 'Arial', color: '#123456', x: 2, y: 8, sx: 1, sy: 1, size: 10 };
+    const caption = { ...project.layers[1], name: 'Caption', layerKey: '3'.repeat(32), visible: false, text };
+    project.layers.push(caption);
     await openAdmissionFile(page, project, 'quota-test.paint.json');
     await opened(page);
     await page.waitForFunction(() =>
@@ -86,7 +88,7 @@ export async function verifyRecoveryQuota(browser, url) {
     assert.deepEqual(await durableRecord(page), durable);
     await verifyPortableFallback(browser, url, fallback, before);
     assert.deepEqual(errors, []);
-    console.log('Paint quota failure preserves durable records, cancelled discard, and independently reopened manual copy');
+    console.log('Paint quota failure preserves durable records, cancelled discard and reopened manual copy');
   } finally {
     await page.close();
   }
