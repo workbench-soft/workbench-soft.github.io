@@ -33,7 +33,10 @@ export async function initializeRecovery<D>(ports: Ports<D>, reconnect = false) 
     return;
   }
   // A retry reconnects storage without restoring a previous project or rereading preferences.
-  if (reconnect) return ports.schedule();
+  if (reconnect) {
+    ports.status('Projects stay in this browser.');
+    return ports.schedule();
+  }
   try {
     const count = await ports.refreshRecent();
     let previousId: string | null = null;
