@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+
+- Corrected the Open in Remote Repo architecture descriptions in all nine languages to explain automatic Marketplace publication after Checks.
 - Paint: keep local image creation and import independent of Recent-list read failures.
 
 - Paint: keep the paused autosave notice accurate when restarting or restoring a saved project.

@@ -22,7 +22,7 @@ const arch: Arch = {
   links: [
     { to: 'GitHub', text: '포크와 .vsix가 담긴 릴리스를 둡니다. 기본은 GitHub 링크입니다.' },
     { to: 'GitLab and Bitbucket', text: 'GitHub와 함께 쓰는 링크 대상으로, API 호출 없이 원격 URL로 만듭니다.' },
-    { to: 'Visual Studio Marketplace', text: '확장을 등록해 둡니다. 그곳 게시는 매번 손으로 합니다.' },
+    { to: 'Visual Studio Marketplace', text: '확장을 등록해 둡니다. Checks가 통과하면 릴리스 워크플로가 동일한 .vsix를 자동으로 게시합니다.' },
   ],
   design: {
     scale: [
@@ -52,7 +52,7 @@ const arch: Arch = {
     ],
     operations: [
       'push마다 Checks가 lint, 타입 검사, 단위 테스트, 빌드를 돌리고, 릴리스 워크플로가 옆에서 .vsix를 빌드합니다.',
-      'Checks가 통과하면 게이트 스크립트가 빌드를 게시하고, Checks가 실패하면 취소합니다. Marketplace 게시는 수동으로 남습니다.',
+      'Checks가 통과하면 게이트 스크립트가 빌드를 게시하고, Checks가 실패하면 취소합니다. 이후 워크플로가 OIDC 신뢰할 수 있는 게시를 사용해 동일한 .vsix를 Marketplace에 게시합니다.',
       'git과 links의 순수 TypeScript는 mise run test로 Node에서 돌고, VS Code 테스트 창이 필요한 것은 편집기 연결 코드뿐입니다.',
     ],
     tradeoffs: [

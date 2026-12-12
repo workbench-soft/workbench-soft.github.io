@@ -28,7 +28,7 @@ const arch: Arch = {
   links: [
     { to: 'GitHub', text: 'Huser forken og utgivelsene med .vsix. GitHub-lenker er standard.' },
     { to: 'GitLab and Bitbucket', text: 'Lenkemål ved siden av GitHub, bygget fra remote-URL-en uten API-kall.' },
-    { to: 'Visual Studio Marketplace', text: 'Viser utvidelsen. Hver publisering der gjøres for hånd.' },
+    { to: 'Visual Studio Marketplace', text: 'Viser utvidelsen. Release-arbeidsflyten publiserer automatisk samme .vsix der etter at Checks har bestått.' },
   ],
   design: {
     scale: [
@@ -58,7 +58,7 @@ const arch: Arch = {
     ],
     operations: [
       'Checks kjører lint, typesjekk, enhetstester og bygg ved hver push, og release-arbeidsflyten bygger .vsix ved siden av.',
-      'Et portskript publiserer bygget når Checks består, og en mislykket Checks avbryter det. Publisering til Marketplace forblir manuell.',
+      'Et portskript publiserer bygget når Checks består, og en mislykket Checks avbryter det. Arbeidsflyten publiserer deretter samme .vsix til Marketplace med OIDC-basert klarert publisering.',
       'Vanlig TypeScript i git og links kjører i Node under mise run test, og bare editorlimet trenger et VS Code-testvindu.',
     ],
     tradeoffs: [

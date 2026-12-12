@@ -31,7 +31,7 @@ const arch: Arch = {
   links: [
     { to: 'GitHub', text: 'Hostet den Fork und seine Releases mit der .vsix. GitHub-Links sind der Standard.' },
     { to: 'GitLab and Bitbucket', text: 'Linkziele neben GitHub, gebaut aus der Remote-URL ohne API-Aufruf.' },
-    { to: 'Visual Studio Marketplace', text: 'Listet die Erweiterung. Jede Veröffentlichung dort geschieht von Hand.' },
+    { to: 'Visual Studio Marketplace', text: 'Listet die Erweiterung. Der Release-Workflow veröffentlicht dort dieselbe .vsix automatisch, nachdem Checks bestanden wurden.' },
   ],
   design: {
     scale: [
@@ -61,7 +61,7 @@ const arch: Arch = {
     ],
     operations: [
       'Checks führen Lint, Typprüfung, Unit-Tests und Build bei jedem Push aus, und der Release-Workflow baut daneben die .vsix.',
-      'Ein Gate-Skript veröffentlicht den Build, sobald Checks bestehen, und ein fehlgeschlagener Checks-Lauf bricht ihn ab. Die Marketplace-Veröffentlichung bleibt manuell.',
+      'Ein Gate-Skript veröffentlicht den Build, sobald Checks bestehen, und ein fehlgeschlagener Checks-Lauf bricht ihn ab. Anschließend veröffentlicht der Workflow dieselbe .vsix im Marketplace per OIDC Trusted Publishing.',
       'Einfaches TypeScript in git und links läuft in Node unter mise run test, und nur der Editor-Kleber braucht ein VS-Code-Testfenster.',
     ],
     tradeoffs: [

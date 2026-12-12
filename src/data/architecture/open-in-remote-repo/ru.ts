@@ -25,7 +25,7 @@ const arch: Arch = {
   links: [
     { to: 'GitHub', text: 'Хранит форк и его релизы с .vsix. Ссылки на GitHub идут по умолчанию.' },
     { to: 'GitLab and Bitbucket', text: 'Цели ссылок рядом с GitHub, собранные из URL remote без вызова API.' },
-    { to: 'Visual Studio Marketplace', text: 'Показывает расширение. Каждая публикация туда идёт вручную.' },
+    { to: 'Visual Studio Marketplace', text: 'Показывает расширение. Workflow релиза автоматически публикует туда тот же .vsix после успешного прохождения Checks.' },
   ],
   design: {
     scale: [
@@ -55,7 +55,7 @@ const arch: Arch = {
     ],
     operations: [
       'Checks гоняют lint, проверку типов, юнит-тесты и сборку на каждый push, а workflow релиза собирает .vsix рядом с ними.',
-      'Скрипт-шлюз публикует сборку, когда Checks прошли, а упавший Checks её отменяет. Публикация в Marketplace остаётся ручной.',
+      'Скрипт-шлюз публикует сборку, когда Checks прошли, а упавший Checks её отменяет. Затем workflow публикует тот же .vsix в Marketplace через доверенную публикацию OIDC.',
       'Обычный TypeScript в git и links запускается в Node через mise run test, а окно тестов VS Code нужно только для кода редактора.',
     ],
     tradeoffs: [

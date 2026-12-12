@@ -25,7 +25,7 @@ const arch: Arch = {
   links: [
     { to: 'GitHub', text: 'フォークと .vsix 付きのリリースを置きます。既定は GitHub のリンクです。' },
     { to: 'GitLab and Bitbucket', text: 'GitHub と並ぶリンク先で、API を呼ばずにリモート URL から組み立てます。' },
-    { to: 'Visual Studio Marketplace', text: '拡張を掲載します。そこへの公開は毎回手作業です。' },
+    { to: 'Visual Studio Marketplace', text: '拡張を掲載します。Checks が通るとリリースのワークフローが同じ .vsix を自動で公開します。' },
   ],
   design: {
     scale: [
@@ -55,7 +55,7 @@ const arch: Arch = {
     ],
     operations: [
       'push のたびに Checks が lint、型チェック、ユニットテスト、ビルドを実行し、リリースのワークフローが横で .vsix をビルドします。',
-      'Checks が通るとゲートスクリプトがビルドを公開し、Checks が失敗すると取り消します。Marketplace への公開は手動のままです。',
+      'Checks が通るとゲートスクリプトがビルドを公開し、Checks が失敗すると取り消します。その後、ワークフローが OIDC の Trusted Publishing を使って同じ .vsix を Marketplace に公開します。',
       'git と links の素の TypeScript は mise run test で Node 上で動き、VS Code のテストウィンドウが要るのはエディターとの接続部分だけです。',
     ],
     tradeoffs: [

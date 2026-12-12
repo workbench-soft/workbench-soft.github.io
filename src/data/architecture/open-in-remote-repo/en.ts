@@ -28,7 +28,7 @@ const arch: Arch = {
   links: [
     { to: 'GitHub', text: 'Hosts the fork and its releases with the .vsix. GitHub links are the default.' },
     { to: 'GitLab and Bitbucket', text: 'Link targets beside GitHub, built from the remote URL with no API call.' },
-    { to: 'Visual Studio Marketplace', text: 'Lists the extension. Each publish there is done by hand.' },
+    { to: 'Visual Studio Marketplace', text: 'Lists the extension. The release workflow publishes the same .vsix there automatically after Checks pass.' },
   ],
   design: {
     scale: [
@@ -58,7 +58,7 @@ const arch: Arch = {
     ],
     operations: [
       'Checks run lint, the type check, the unit tests and the build on each push, and the release workflow builds the .vsix beside them.',
-      'A gate script publishes the build once Checks pass, and a failed Checks run cancels it. A Marketplace publish stays manual.',
+      'A gate script publishes the build once Checks pass, and a failed Checks run cancels it. The workflow then publishes the same .vsix to Marketplace using OIDC trusted publishing.',
       'Plain TypeScript in git and links runs in Node under mise run test, and only the editor glue needs a VS Code test window.',
     ],
     tradeoffs: [

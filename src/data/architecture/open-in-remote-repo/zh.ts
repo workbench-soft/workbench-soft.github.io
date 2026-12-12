@@ -21,7 +21,7 @@ const arch: Arch = {
   links: [
     { to: 'GitHub', text: '托管这个分支项目和带 .vsix 的版本。默认生成 GitHub 链接。' },
     { to: 'GitLab and Bitbucket', text: 'GitHub 之外的链接目标，由远程 URL 生成，不调用 API。' },
-    { to: 'Visual Studio Marketplace', text: '上架这个扩展。每次发布到那里都是手动完成。' },
+    { to: 'Visual Studio Marketplace', text: '上架这个扩展。Checks 通过后，发布工作流会自动将同一个 .vsix 发布到这里。' },
   ],
   design: {
     scale: [
@@ -51,7 +51,7 @@ const arch: Arch = {
     ],
     operations: [
       '每次推送 Checks 都会运行 lint、类型检查、单元测试和构建，发布工作流在旁边构建 .vsix。',
-      'Checks 通过后，门控脚本发布该构建，Checks 失败则取消它。发布到 Marketplace 仍是手动的。',
+      'Checks 通过后，门控脚本发布该构建，Checks 失败则取消它。随后工作流通过 OIDC 可信发布将同一个 .vsix 发布到 Marketplace。',
       'git 和 links 里的普通 TypeScript 通过 mise run test 在 Node 里运行，只有编辑器胶水代码需要 VS Code 测试窗口。',
     ],
     tradeoffs: [

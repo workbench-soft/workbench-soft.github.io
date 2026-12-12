@@ -37,7 +37,7 @@ const arch: Arch = {
       to: 'GitLab and Bitbucket',
       text: 'Destinos de enlace junto a GitHub, armados desde la URL del remoto sin llamar a una API.',
     },
-    { to: 'Visual Studio Marketplace', text: 'Lista la extensión. Cada publicación allí se hace a mano.' },
+    { to: 'Visual Studio Marketplace', text: 'Lista la extensión. El flujo de publicación publica allí el mismo .vsix automáticamente tras superar Checks.' },
   ],
   design: {
     scale: [
@@ -67,7 +67,7 @@ const arch: Arch = {
     ],
     operations: [
       'Checks ejecuta lint, comprobación de tipos, pruebas unitarias y compilación en cada push, y el workflow de release construye el .vsix a su lado.',
-      'Un script de puerta publica la compilación cuando Checks pasa, y un Checks fallido la cancela. La publicación en el Marketplace sigue siendo manual.',
+      'Un script de puerta publica la compilación cuando Checks pasa, y un Checks fallido la cancela. Después, el flujo publica el mismo .vsix en Marketplace mediante publicación de confianza con OIDC.',
       'El TypeScript simple de git y links corre en Node con mise run test, y solo el pegamento del editor necesita una ventana de pruebas de VS Code.',
     ],
     tradeoffs: [
