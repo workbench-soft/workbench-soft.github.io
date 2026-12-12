@@ -20,8 +20,7 @@ export async function openLayeredProject(file, draftId, ports) {
     ports.setName(name);
     if (draftId) {
       ports.setDraftId(draftId);
-      if (record?.baseline) {
-        ports.checkpoint(current, past, next);
+      if (record?.baseline && ports.checkpoint(current, past, next)) {
         ports.status('Saved locally: ' + name + '. Original and undo/redo retained.', true);
       }
     }
