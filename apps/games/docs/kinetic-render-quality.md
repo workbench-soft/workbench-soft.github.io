@@ -109,3 +109,9 @@ and UV seams and triangle order are preserved. Regression checks compare
 the expanded attributes at every bevel tier; the real WebGL lifecycle
 artifact records the High-quality crate's actual vertex and index bytes.
 These are geometry memory measurements, not physical GPU frame times.
+
+Spatial circuits keep the shared high-contrast label when the oriented
+body has enough screen space. Labels follow actual depth and the current
+camera, omit hidden/cutaway parts and avoid drawing through opaque bodies
+and terrain using conservative oriented-box visibility checks. The
+accessible inspector still supplies the part name and signal state.

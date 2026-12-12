@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Kinetic shows readable circuit marks in spatial views, respecting depth cuts and opaque occluders.
+
 - Kinetic retains indexed procedural model vertices to reduce GPU geometry memory without removing visual detail.
 
 - Kinetic skips unchanged instance matrix and tint uploads and redundant bounding-sphere updates.
