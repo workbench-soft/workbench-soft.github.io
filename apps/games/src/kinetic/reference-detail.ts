@@ -12,13 +12,14 @@ export function paintFasteners(g: CanvasRenderingContext2D, p: Part, shaped: Par
   const sy = shaped.h / spec.h;
   g.save();
   for (const [x, y] of points) {
+    const cy = y === 0 ? 0 : -y * sy;
     g.fillStyle = '#243b50';
     g.beginPath();
-    g.ellipse(x * sx, -y * sy, 2.6 * sx, 2.6 * sy, 0, 0, Math.PI * 2);
+    g.ellipse(x * sx, cy, 2.6 * sx, 2.6 * sy, 0, 0, Math.PI * 2);
     g.fill();
     g.fillStyle = '#e7f0fc';
     g.beginPath();
-    g.ellipse(x * sx, -y * sy, 0.9 * sx, 0.9 * sy, 0, 0, Math.PI * 2);
+    g.ellipse(x * sx, cy, 0.9 * sx, 0.9 * sy, 0, 0, Math.PI * 2);
     g.fill();
   }
   g.restore();

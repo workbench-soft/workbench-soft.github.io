@@ -7,7 +7,15 @@ const anchors = new Map<Kind, readonly Anchor[]>();
 /** Two fastener points 9 px in from the ends, in model-local coordinates (y up). */
 export function endPoints(length: number, axis: 'x' | 'y'): Anchor[] {
   const end = length / 2 - 9;
-  return axis === 'x' ? [[-end, 0], [end, 0]] : [[0, end], [0, -end]];
+  return axis === 'x'
+    ? [
+        [-end, 0],
+        [end, 0],
+      ]
+    : [
+        [0, end],
+        [0, -end],
+      ];
 }
 
 function anchorsFor(kind: Kind): readonly Anchor[] {
@@ -18,7 +26,12 @@ function anchorsFor(kind: Kind): readonly Anchor[] {
     case 'wall':
       return w >= 10 ? endPoints(h, 'y') : [];
     case 'circuit':
-      return w >= 30 && h >= 20 ? [[-w / 2 + 6, -h / 2 + 6], [w / 2 - 6, -h / 2 + 6]] : [];
+      return w >= 30 && h >= 20
+        ? [
+            [-w / 2 + 6, -h / 2 + 6],
+            [w / 2 - 6, -h / 2 + 6],
+          ]
+        : [];
     default:
       return [];
   }

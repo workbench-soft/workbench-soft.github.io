@@ -46,6 +46,14 @@ describe('Reference Canvas details', () => {
     expect(fake.restore).toHaveBeenCalledTimes(1);
   });
 
+  it('places circuit terminals below the label in Canvas coordinates', () => {
+    const { g, fake } = graphics();
+    const p = part('gate', 'andGate', 0, 0);
+    paintFasteners(g, p, PARTS.andGate);
+    expect(fake.ellipse).toHaveBeenNthCalledWith(1, -24, 14, 2.6, 2.6, 0, 0, Math.PI * 2);
+    expect(fake.ellipse).toHaveBeenNthCalledWith(3, 24, 14, 2.6, 2.6, 0, 0, Math.PI * 2);
+  });
+
   it('draws three spokes, a rim and a hub for the motor wheel', () => {
     const { g, fake } = graphics();
     const p = part('wheel', 'wheel', 0, 0);
@@ -55,6 +63,14 @@ describe('Reference Canvas details', () => {
     expect(fake.arc).toHaveBeenNthCalledWith(1, 0, 0, PARTS.wheel.w / 2 - 3, 0, Math.PI * 2);
     expect(fake.arc).toHaveBeenNthCalledWith(2, 0, 0, 7, 0, Math.PI * 2);
     expect(fake.restore).toHaveBeenCalledTimes(1);
+  });
+
+  it('preserves the motor-arm cue without adding wheel spokes', () => {
+    const { g, fake } = graphics();
+    const p = part('paddle', 'paddle', 0, 0);
+    paintMotorMark(g, p, PARTS.paddle);
+    expect(fake.fillRect).toHaveBeenCalledExactlyOnceWith(8, -2, PARTS.paddle.w * 0.26, 4);
+    expect(fake.rotate).not.toHaveBeenCalled();
   });
 
   it('uses the same opaque outlined circuit label in Canvas and accelerated views', () => {
