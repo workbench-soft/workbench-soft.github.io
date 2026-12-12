@@ -1,4 +1,4 @@
-import type { MainMenuCopy } from './menu-copy.ts';
+import type { MainMenuCopy } from '../menu-copy.ts';
 
 export const menuCopyB = {
   zh: {

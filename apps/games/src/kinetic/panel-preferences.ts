@@ -7,8 +7,7 @@ export function readPanelPreferences(storage?: Pick<Storage, 'getItem'>, focused
   if (focused) defaults.inspector.collapsed = true;
   try {
     const record: unknown = JSON.parse(storage?.getItem(PANEL_STORAGE_KEY) ?? 'null');
-    if (!record || typeof record !== 'object' || !('version' in record) || record.version !== 1)
-      return defaults;
+    if (!record || typeof record !== 'object' || !('version' in record) || record.version !== 1) return defaults;
     return normalizePanelPreferences(record);
   } catch {
     return defaults;
