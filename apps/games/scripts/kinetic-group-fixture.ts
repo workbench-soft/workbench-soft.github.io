@@ -1,11 +1,12 @@
+import { openFreeWorkshop, joinFreeWorkshop } from './kinetic-free-workshop-fixture.ts';
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
-import { clearWorkshop, place, until } from './kinetic-smoke-helpers.ts';
+import { clearWorkshop, connected, place, until } from './kinetic-smoke-helpers.ts';
 import { openPanel, selectPart } from './kinetic-panel-smoke-support.ts';
 import { expectGroup, groupBox, openGroup } from './kinetic-group-support.ts';
 import { latest, peersAgree, type GroupWatch } from './kinetic-group-observer.ts';
 
-export async function groupFixture(a: Page, watches: GroupWatch[]) {
+export async function groupFixture(a: Page, peer: Page, watches: GroupWatch[]) {
   console.log('Group selection: locked mission fixtures and public select-all');
   const fixed = latest(watches[0]).design.parts.map((part) => part.id);
   assert.ok(fixed.length > 0, 'The fresh mission contains locked fixtures');
@@ -36,8 +37,9 @@ export async function groupFixture(a: Page, watches: GroupWatch[]) {
   assert.equal(watches[0].edits.length, baseline, 'Selecting locked and editable parts does not mutate them');
 
   console.log('Group fixture: linked gears and one untouched part');
-  a.once('dialog', (dialog) => void dialog.accept());
-  await a.locator('#level').selectOption('-1');
+  await openFreeWorkshop(a);
+  await joinFreeWorkshop(a, peer);
+  await connected(peer);
   await clearWorkshop(a);
   const driver = await place(a, 'gearDrive', 'Motor gear', 400, 300);
   const gear = await place(a, 'gearSmall', 'Small gear', 456, 300);

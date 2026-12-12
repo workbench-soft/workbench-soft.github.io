@@ -1,3 +1,4 @@
+import { joinFreeWorkshop } from './kinetic-free-workshop-fixture.ts';
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
 import { selectGroup } from './kinetic-group-support.ts';
@@ -19,7 +20,7 @@ export async function arrangeConflictSmoke(a: Page, b: Page, peers: HistoryWatch
   const faults = await arrangeFaultRoute(page, watch),
     selected = ids.slice(0, 6);
   try {
-    await page.goto(a.url());
+    await joinFreeWorkshop(a, page);
     await arrangeReady(page, watch);
     await selectGroup(page, selected);
     await openArrange(page);

@@ -1,3 +1,4 @@
+import { joinFreeWorkshop } from './kinetic-free-workshop-fixture.ts';
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
 import { parseResumeRequest, parseResumeReceipts } from '../src/shared/machine-resume.ts';
@@ -42,7 +43,7 @@ export async function groupReplaySmoke(source: Page, peers: GroupWatch[], ids: s
         socket.send(message);
       });
     });
-    assert.equal((await guest.goto(source.url()))?.status(), 200);
+    await joinFreeWorkshop(source, guest);
     await connected(guest);
     await selectGroup(guest, ids);
     const before = latest(watch);

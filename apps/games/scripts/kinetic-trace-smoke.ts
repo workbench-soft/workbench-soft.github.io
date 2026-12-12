@@ -1,3 +1,4 @@
+import { openFreeWorkshop } from './kinetic-free-workshop-fixture.ts';
 import assert from 'node:assert/strict';
 import { mkdir } from 'node:fs/promises';
 import type { Page } from 'playwright';
@@ -41,7 +42,7 @@ export async function traceReplaySmoke(source: Page) {
   try {
     if (process.env.KINETIC_SCREENSHOT_DIR) await mkdir(process.env.KINETIC_SCREENSHOT_DIR, { recursive: true });
     console.log('Trace/replay: public private-viewer inspection, capture and isolated native replay controls');
-    assert.equal((await host.goto(new URL('/games/kinetic/?new=1', source.url()).href))?.status(), 200);
+    await openFreeWorkshop(host, source.url());
     await connected(host);
     const ids = await traceFixture(host, viewer, watches);
     await traceAvailability(host, viewer, watches);
