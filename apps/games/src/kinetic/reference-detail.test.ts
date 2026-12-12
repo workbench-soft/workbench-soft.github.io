@@ -12,18 +12,22 @@ function graphics() {
   const fake = {
     fillStyle: '',
     strokeStyle: '',
-    save: vi.fn(),
-    restore: vi.fn(),
-    translate: vi.fn(),
-    rotate: vi.fn(),
-    beginPath: vi.fn(),
-    ellipse: vi.fn(),
-    arc: vi.fn(),
-    fill: vi.fn(),
-    stroke: vi.fn(),
-    fillRect: vi.fn(),
-    strokeText: vi.fn((label: string) => labels.push([label, fake.strokeStyle])),
-    fillText: vi.fn((label: string) => labels.push([label, fake.fillStyle])),
+    save: vi.fn<CanvasRenderingContext2D['save']>(),
+    restore: vi.fn<CanvasRenderingContext2D['restore']>(),
+    translate: vi.fn<CanvasRenderingContext2D['translate']>(),
+    rotate: vi.fn<CanvasRenderingContext2D['rotate']>(),
+    beginPath: vi.fn<CanvasRenderingContext2D['beginPath']>(),
+    ellipse: vi.fn<CanvasRenderingContext2D['ellipse']>(),
+    arc: vi.fn<CanvasRenderingContext2D['arc']>(),
+    fill: vi.fn<CanvasRenderingContext2D['fill']>(),
+    stroke: vi.fn<CanvasRenderingContext2D['stroke']>(),
+    fillRect: vi.fn<CanvasRenderingContext2D['fillRect']>(),
+    strokeText: vi.fn<CanvasRenderingContext2D['strokeText']>((label) => {
+      labels.push([label, fake.strokeStyle]);
+    }),
+    fillText: vi.fn<CanvasRenderingContext2D['fillText']>((label) => {
+      labels.push([label, fake.fillStyle]);
+    }),
   };
   return { fake, g: fake as unknown as CanvasRenderingContext2D, labels };
 }
