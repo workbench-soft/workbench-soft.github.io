@@ -4,9 +4,8 @@ import { PartBatches } from './gpu-batches.ts';
 import { detailLevel } from './gpu-motion.ts';
 import { part } from '../shared/machine-puzzle-builder.ts';
 
-const body = (scene: Scene) => scene.children.find(
-  (node): node is InstancedMesh => node instanceof InstancedMesh && node.instanceColor !== null,
-)!;
+const body = (scene: Scene) =>
+  scene.children.find((node): node is InstancedMesh => node instanceof InstancedMesh && node.instanceColor !== null)!;
 
 describe('Actual-size model detail', () => {
   it('uses near detail on a stretched rail even when its nominal size would be far', () => {
