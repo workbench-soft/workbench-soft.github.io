@@ -336,3 +336,21 @@ Compute occlusion from the current open/closed door pose. Restore solid
 materials when focus is cleared or when leaving spatial rendering.
 Preserve gameplay, physics and depth controls. Add first-frame, moving-door
 and mission-transition regressions and run them in rendering evidence.
+
+### 2026-12-13 W08/V01 spatial shadow surface
+
+Spatial terrain #1934 passed 29 focused renderer tests, 18 WebGL
+lifecycle cycles and the Games unit suite (5842 passed, one skipped).
+The site-wide formatter rejected two terrain files; correct their
+format without changing the tested behavior. W04 browser engines passed.
+The general browser smoke failures include removed mission selectors and
+a spatial ramp-placement timeout; those remain separate acceptance gaps.
+
+The planar shadow catcher is an XY sheet behind the planar workshop.
+A spatial world can have bodies on either side of that sheet, so it
+must not appear inside the volume. Keep the High-tier directional
+shadows on real terrain, but hide the planar catcher for spatial
+passes and restore it on returning to planar views. The transparent
+catcher must not write depth; retain the same light, map and opacity.
+Verify repeated mode and quality changes without creating more lights
+or catchers, and exercise the real scene renderer in Chromium.
