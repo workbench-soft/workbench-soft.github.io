@@ -139,10 +139,42 @@ execution evidence.
 
 Preview readiness includes canvas painting, not just a received worker
 frame. A ready preview must correspond to the actual painted source, Before
-and After buffers and split. The animation-frame paint remains scheduled;
-while it is outstanding, the canvas stays busy. A paint failure for the
+and After buffers and split. Paint runs in the layout phase of the React
+commit so the ready state does not wait for an additional animation frame.
+The canvas stays busy until the current pixels are written. A paint failure for the
 current frame reports an error instead of an endless busy state. The locked
 contrast zero-exposure browser case also checks the changed shadow sample
 before comparing the entire preview with Apply. The prior failure on job
 149055103930 preserved the 249 highlight but differed in 5696 pixels;
 the stale shadow sample was 18 instead of the applied 35.
+
+## 8 MP interactive preview benchmark
+
+Run the benchmark after `pnpm paint:build`, with Playwright 1.51.1, Chromium 134 and axe-core 4.10.3
+installed into the directory passed as `PAINT_BROWSER_TOOLS`.
+
+```sh
+PAINT_BROWSER_TOOLS=/path/to/browser-tools PAINT_BROWSER_DIST=1 PAINT_BROWSER_ROOT=dist-paint \
+  node scripts/paint-browser-correction-preview-benchmark.mjs
+```
+
+The benchmark opens a synthetic 4000×2000 project and dispatches range input events
+to the React Exposure control. It times input to matching RGBA data painted into the 512×256
+preview canvas. One phase waits for each of 24 changes to paint. A second phase sends 34 changes
+on successive animation frames, requires the final change to paint, and reports both submitted
+and painted rates. JSON includes individual matched frame timings. A dropped input does not count
+as a rendered frame. The timing ends at the Canvas write and excludes compositor presentation.
+
+Three paired runs on Linux 6.18.64, headless Chromium 134.0.6998.35 and Intel Xeon
+Platinum 8573C compared `fa513248` with layout-phase painting. Each cell reports
+the three runs in pair order. The browser ran in a shared container and the input rate varied.
+
+| Measurement                                  | Baseline            | Layout-phase painting |
+| -------------------------------------------- | ------------------- | --------------------- |
+| Isolated input-to-write p95 (ms)             | 92.8, 233.4, 118.5  | 48.5, 108.6, 82.7     |
+| Continuous input rate (per second)           | 17.02, 14.38, 16.56 | 19.24, 21.58, 16.67   |
+| Continuous matching canvas frames (of 34)    | 1, 1, 1             | 34, 14, 33            |
+| Continuous matching canvas writes per second | 0.49, 0.41, 0.47    | 19.20, 8.68, 15.89    |
+
+P25.8 remains open. Repeat on documented desktop and mobile reference devices
+and measure presentation, selection and composition previews, and full-size Apply and export.

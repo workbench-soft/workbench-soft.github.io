@@ -26,8 +26,12 @@ export async function panelRevealSmoke(page: Page) {
   await closePanels(page);
   await openPanel(page, 'inspector', false);
   if ((await project.getAttribute('open')) === null) await project.locator('> summary').click();
+  const originalRoom = new URL(page.url()).searchParams.get('room');
   await page.getByRole('button', { name: 'New private workshop' }).click();
-  await page.waitForURL((url) => url.searchParams.get('room')?.startsWith('p-') === true);
+  await page.waitForURL((url) => {
+    const room = url.searchParams.get('room');
+    return room !== originalRoom && room?.startsWith('p-') === true;
+  });
   await connected(page);
   await panelExpanded(page, 'inspector', false);
   await openPanel(page, 'inspector', false);

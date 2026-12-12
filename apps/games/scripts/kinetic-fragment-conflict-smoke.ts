@@ -1,3 +1,4 @@
+import { joinFreeWorkshop } from './kinetic-free-workshop-fixture.ts';
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
 import type { Blueprint } from '../src/shared/machine.ts';
@@ -20,7 +21,7 @@ export async function fragmentConflictSmoke(a: Page, b: Page, peers: HistoryWatc
     watch = emptyHistoryWatch();
   const faults = await fragmentFaultRoute(page, watch);
   try {
-    await page.goto(a.url());
+    await joinFreeWorkshop(a, page);
     await fragmentReady(page, watch);
     const source = selectedFragment(historyState(watch).design, ids.slice(0, 8));
     await selectGroup(page, ids.slice(0, 8));

@@ -1,3 +1,4 @@
+import { openFreeWorkshop } from './kinetic-free-workshop-fixture.ts';
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
 import { watchHistory } from './kinetic-history-observer.ts';
@@ -20,7 +21,7 @@ export async function fragmentConstructionSmoke(source: Page) {
         watch = watchHistory(page);
       const errors: string[] = [];
       page.on('pageerror', (error) => errors.push(error.message));
-      await page.goto(new URL('/games/kinetic/?new=1', source.url()).href);
+      await openFreeWorkshop(page, source.url());
       await fragmentReady(page, watch);
       await emptyFragmentWorkshop(page, [watch]);
       console.log(

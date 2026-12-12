@@ -1,3 +1,4 @@
+import { openFreeWorkshop, joinFreeWorkshop } from './kinetic-free-workshop-fixture.ts';
 import assert from 'node:assert/strict';
 import { mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -36,13 +37,10 @@ export async function cameraSmoke(source: Page, peer: Page) {
       });
     }
     const edits = watchCameraEdits(a);
-    await a.goto(new URL('/games/kinetic/?new=1', source.url()).href);
+    await openFreeWorkshop(a, source.url());
     await connected(a);
-    await b.goto(a.url());
+    await joinFreeWorkshop(a, b);
     await connected(b);
-    a.once('dialog', (dialog) => void dialog.accept());
-    await a.locator('#level').selectOption('-1');
-    await b.waitForFunction(() => (document.getElementById('level') as HTMLSelectElement).value === '-1');
     await clearWorkshop(a);
     await partCount(b, 0);
     const driver = await place(a, 'gearDrive', 'Motor gear', 400, 300);

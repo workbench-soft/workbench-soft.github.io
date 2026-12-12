@@ -13,8 +13,6 @@ export async function historyFixture(a: Page, b: Page, watches: HistoryWatch[]) 
     await openPanel(page, 'inspector');
     await historyUi(page, watches[index]);
   }
-  a.once('dialog', (dialog) => void dialog.accept());
-  await a.locator('#level').selectOption('-1');
   await clearWorkshop(a);
   await historySaved(a);
   const driver = await place(a, 'gearDrive', 'Motor gear', 400, 300);

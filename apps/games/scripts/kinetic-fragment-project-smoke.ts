@@ -1,3 +1,4 @@
+import { openFreeWorkshop } from './kinetic-free-workshop-fixture.ts';
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
 import { selectGroup } from './kinetic-group-support.ts';
@@ -27,7 +28,7 @@ export async function fragmentProjectSmoke(source: Page) {
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
   try {
-    await page.goto(new URL('/games/kinetic/?new=1', source.url()).href);
+    await openFreeWorkshop(page, source.url());
     await fragmentReady(page, watch);
     await emptyFragmentWorkshop(page, [watch]);
     console.log('Fragments P03: build a 100-part connected chain through public controls');
