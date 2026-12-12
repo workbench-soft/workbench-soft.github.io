@@ -402,3 +402,12 @@ a synthetic close notification before the application's completion handler.
 It checks the failure notice, unload protection, exact durable data, same-page
 reconnect and both history directions after reload. The injected close event
 is not evidence of physical browser termination behavior.
+
+The [pinned generation and test job](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49015303304/job/150763894593)
+passed all 16 focused tests, including generated runtime parity and the
+strict engine size gate. The first candidate reached 90,000 gzip bytes.
+The bundle diagnostic identified duplicate text-metadata validation;
+text editing, placement and project encoding now use the same canonical
+validator. The bundle regression prevents the generated duplicate from
+contributing. Standalone engine gzip size decreased from 89,977 to 89,869
+bytes. Main browser and deployment checks for this change remain pending.
