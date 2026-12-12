@@ -53,7 +53,7 @@ describe('spatial catalogue registry (S3D03)', () => {
     expect(ready.filter((kind) => spatialSupport(kind).state !== 'ready')).toEqual([]);
     const conveyor = kinds.find((kind) => PARTS[kind].belt !== undefined)!;
     expect(spatialSupport(conveyor)).toEqual({ state: 'planned', reason: 'surface' });
-    expect(spatialSupport('sensor')).toEqual({ state: 'planned', reason: 'signal' });
+    expect(spatialSupport('sensor')).toEqual({ state: 'ready' });
     expect(spatialSupport('andGate')).toEqual({ state: 'planned', reason: 'signal' });
     for (const sensor of ['contactSensor', 'limitSwitch', 'pressureSwitch'] as const)
       expect(spatialSupport(sensor)).toEqual({ state: 'ready' });

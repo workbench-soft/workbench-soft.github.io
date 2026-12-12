@@ -2,19 +2,23 @@ import { STEP, type Body } from '../machine.ts';
 import { rapier } from './rapier-load.ts';
 import { adoptSpatialWorld, spatialSimulation, spatialUpdater, writeBack } from './spatial-world.ts';
 import { spatialTerrainObserver } from './spatial-terrain-observer.ts';
+import { packSpatialSnapshot, unpackSpatialSnapshot } from './spatial-snapshot-format.ts';
+import { restoreSensorFlags } from './spatial-sensor-state.ts';
 
-/** Full solver state, contacts and warm starts included. */
+/** Full solver state, contacts, warm starts and sensor state included. */
 export function takeSpatialSnapshot(items: Body[]): Uint8Array {
-  return spatialSimulation(items).world.takeSnapshot();
+  return packSpatialSnapshot(items, spatialSimulation(items).world.takeSnapshot());
 }
 
 /** Restores a snapshot into the run that took it and writes the restored pose back to the models. */
 export function restoreSpatialSnapshot(items: Body[], bytes: Uint8Array) {
+  const { solver, flags } = unpackSpatialSnapshot(items, bytes);
   const R = rapier();
   const previous = spatialSimulation(items);
-  const world = R.World.restoreSnapshot(bytes);
+  const world = R.World.restoreSnapshot(solver);
   world.timestep = STEP;
   const entries = previous.entries.map(({ model, body }) => ({ model, body: world.getRigidBody(body.handle) }));
+  restoreSensorFlags(items, flags);
   adoptSpatialWorld(items, {
     world,
     entries,

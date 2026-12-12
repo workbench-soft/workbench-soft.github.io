@@ -41,10 +41,11 @@ const READY_LINKS = new Set<Link['type']>([undefined, 'weld', 'rope']);
 
 export function spatialSupport(kind: Kind): SpatialSupport {
   const spec = PARTS[kind];
-  // Contact sensors already have spatial sampling; latched, rocker and remote sensors do not.
+  // Optical and contact sensors have spatial sampling; rocker and remote sensors do not.
   const contact = spec.signal === 'sensor' && !!spec.sensorMode && spec.rockAngle === undefined && !spec.remoteSensor;
+  const supportedSensor = kind === 'sensor' || contact;
   const planned = PLANNED.find(([key]) => {
-    if (contact && (key === 'signal' || key === 'sensorMode')) return false;
+    if (supportedSensor && (key === 'signal' || key === 'sensorMode')) return false;
     return spec[key] !== undefined && spec[key] !== false;
   });
   return planned ? { state: 'planned', reason: planned[1] } : { state: 'ready' };
