@@ -82,8 +82,7 @@ export async function verifyRecentDeletionFailure(browser, url) {
     await remove.click();
     await target.waitFor({ state: 'detached' });
     await page.waitForFunction(
-      () => document.querySelector('#recentMessage').textContent ===
-        'Project removed, but Recent could not refresh. Open Recent to retry.',
+      () => document.querySelector('#recentMessage').textContent === 'Recent project removed. Reopen Recent to refresh.',
     );
     assert.deepEqual(await readDeletionRecords(page), [null, null, ...before.slice(2)]);
     assert.equal(await dialog.getByRole('button', { name: 'Open Untouched artwork' }).isVisible(), true);
