@@ -22,7 +22,7 @@ export async function openLayeredProject(file, draftId, ports) {
       ports.setDraftId(draftId);
       if (record?.baseline) {
         ports.checkpoint(current, past, next);
-        ports.status('Saved locally: ' + name + '. Original and undo/redo retained.');
+        ports.status('Saved locally: ' + name + '. Original and undo/redo retained.', true);
       }
     }
     ports.enableReset();
