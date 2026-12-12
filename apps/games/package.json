@@ -42,7 +42,7 @@
     "@astrojs/preact": "^6.1.6",
     "@astrojs/sitemap": "^3.7.6",
     "@axe-core/playwright": "4.14.1",
-    "@capacitor/cli": "^8.6.3",
+    "@capacitor/cli": "^9.1.0",
     "@resvg/resvg-js": "^2.6.2",
     "@types/canvas-confetti": "^1.9.0",
     "@types/three": "0.187.0",
