@@ -24,3 +24,17 @@ Low and Medium spend fewer vertices on basic spheres and round bodies and reduce
 - **Motion** conveyor slats and the running hamster move only while the run plays, and freeze on pause. Placing or connecting a part shows one short ring, which reduced motion turns off.
 
 **Frame-time bench:** `node scripts/kinetic-render-bench.ts --baseline <other checkout>` renders 200 catalogue parts per tier at a 390×844 phone viewport with 4× CPU throttling and prints median and p95 frame times. Headless Chromium draws with SwiftShader on the CPU, so compare tiers and revisions with it; real phone GPUs stay a manual check.
+
+### Independent visual evidence
+
+The **Kinetic render quality** main workflow captures the actual ten art-bible
+models in Canvas and Low/Medium/High WebGL front views, plus a High orbit
+view. Each front cell must differ from its empty background before its caption
+is drawn. It also measures 240 parts at fit and close zoom (60 sampled frames
+per tier after warm-up), without opening a room or needing a Worker. Download
+the run's `kinetic-render-<sha>` artifact for PNGs, pixel counts and timings.
+
+To reproduce locally from `apps/games`:
+`node scripts/kinetic-render-bench.ts --parts 240 --frames 60 --references ./render-evidence --out ./render-evidence/timings.json`.
+These are headless software-renderer samples, not proof of physical GPU FPS or
+manual art-bible approval. The full browser and accessibility checks remain.

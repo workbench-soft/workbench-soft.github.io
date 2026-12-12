@@ -3,6 +3,8 @@ import type { Page } from 'playwright';
 import { privateRoom, roomEndpoint, roomLink } from '../src/kinetic/room-address.ts';
 import { connected } from './kinetic-smoke-helpers.ts';
 
+export const workshopSocket = /\/games\/ws\/machine(?:-private)?\/[^/?]+(?:\?.*)?$/;
+
 // Free Workshop is entered from Home. The resulting private room requires an invitation for each fresh peer.
 export async function openFreeWorkshop(page: Page, base = page.url()) {
   const menu = new URL('/games/kinetic/', base);

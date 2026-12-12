@@ -1,4 +1,4 @@
-import { joinFreeWorkshop } from './kinetic-free-workshop-fixture.ts';
+import { joinFreeWorkshop, workshopSocket } from './kinetic-free-workshop-fixture.ts';
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
 import { parseResumeRequest, parseResumeReceipts } from '../src/shared/machine-resume.ts';
@@ -22,7 +22,7 @@ export async function groupReplaySmoke(source: Page, peers: GroupWatch[], ids: s
   let receivedRev: number | undefined;
   try {
     console.log('Group recovery: forward authoritative states but withhold this group command acknowledgement');
-    await guest.routeWebSocket('**/games/ws/machine/*', (socket) => {
+    await guest.routeWebSocket(workshopSocket, (socket) => {
       const server = socket.connectToServer();
       socket.onMessage((message) => {
         recordGroup(watch, 'sent', message);

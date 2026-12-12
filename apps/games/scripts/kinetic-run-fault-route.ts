@@ -1,3 +1,4 @@
+import { workshopSocket } from './kinetic-free-workshop-fixture.ts';
 import type { Page } from 'playwright';
 import type { RunCommand } from '../src/shared/machine-run-control-command.ts';
 import { recordRun, type RunWatch } from './kinetic-run-observer.ts';
@@ -14,7 +15,7 @@ export type RunFaults = {
 };
 export async function runFaultRoute(page: Page, watch: RunWatch) {
   const faults: RunFaults = { dropAck: false, dropped: false, unsupported: false, hold: false, holdPose: false };
-  await page.routeWebSocket('**/games/ws/machine/*', (socket) => {
+  await page.routeWebSocket(workshopSocket, (socket) => {
     const server = socket.connectToServer();
     socket.onMessage((message) => {
       const value = JSON.parse(String(message));

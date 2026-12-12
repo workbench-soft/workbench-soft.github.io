@@ -1,3 +1,4 @@
+import { workshopSocket } from './kinetic-free-workshop-fixture.ts';
 import type { Page } from 'playwright';
 import { recordHistory, type HistoryCommand, type HistoryWatch } from './kinetic-history-observer.ts';
 
@@ -20,7 +21,7 @@ export async function historyFaultRoute(page: Page, watch: HistoryWatch) {
     dropped: false,
     holdUndo: false,
   };
-  await page.routeWebSocket('**/games/ws/machine/*', async (socket) => {
+  await page.routeWebSocket(workshopSocket, async (socket) => {
     if (faults.offline) {
       await socket.close({ code: 1012, reason: 'History offline acceptance' });
       return;
