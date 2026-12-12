@@ -14,6 +14,8 @@ vi.mock('preact', async (original) => ({
   render: vi.fn<typeof render>(),
 }));
 vi.mock('./dom.ts', () => ({ el: () => ({}) }));
+vi.mock('./mission-selector-ui.ts', () => ({ updateMissionSelector: vi.fn<() => void>() }));
+vi.mock('./campaign-jump-ui.ts', () => ({ updateCampaignJump: vi.fn<() => void>() }));
 vi.mock('./transport-ui.ts', () => ({ updateTransport: vi.fn<() => void>() }));
 vi.mock('./selection-actions-ui.ts', () => ({ updateSelectionActions: vi.fn<() => void>() }));
 vi.mock('./part-actions-ui.ts', () => ({ updatePartActions: vi.fn<() => void>() }));
