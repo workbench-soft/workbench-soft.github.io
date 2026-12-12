@@ -43,8 +43,8 @@ export async function verifyLocalCreationRecentFailure(browser, url) {
     await page.locator('#layerList .layer-row').first().waitFor();
     const fixture = await projectAdmissionFixture(page);
     await openAdmissionFile(page, fixture, 'preserved.paint.json');
-    await page.waitForFunction(
-      () => document.querySelector('#recoveryStatus').textContent.startsWith('Saved locally:'),
+    await page.waitForFunction(() =>
+      document.querySelector('#recoveryStatus').textContent.startsWith('Saved locally:'),
     );
     const previous = await durableRecord(page);
     const original = await readAdmissionPixels(page);
