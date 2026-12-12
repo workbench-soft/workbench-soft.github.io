@@ -10,7 +10,12 @@ export function bindMainMenu(s: EditorState) {
   if (!(link instanceof HTMLAnchorElement)) return;
   const t = menuCopy();
   link.title = t.home;
-  link.setAttribute('aria-label', t.home);
+  const brandLabel = link.querySelector('small');
+  if (brandLabel) brandLabel.textContent = t.home;
+  link.setAttribute('aria-label', 'KINETIC ' + t.home);
+  const destination = new URL(link.href);
+  destination.searchParams.set('lang', t.lang);
+  link.href = destination.href;
   link.addEventListener('click', (event) => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     if (!tutorialCanLeave(s)) {

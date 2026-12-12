@@ -1,6 +1,6 @@
 import { defineCopy } from './i18n/define.ts';
-import { menuCopyA } from './menu-copy-a.ts';
-import { menuCopyB } from './menu-copy-b.ts';
+import { menuCopyA } from './i18n/menu-a.ts';
+import { menuCopyB } from './i18n/menu-b.ts';
 
 const en = {
   home: 'Main menu',
