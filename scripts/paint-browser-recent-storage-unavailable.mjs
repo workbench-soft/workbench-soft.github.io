@@ -39,8 +39,8 @@ export async function verifyRecentStorageUnavailable(browser, url) {
     await page.locator('#layerList .layer-row').first().waitFor();
     const fixture = await projectAdmissionFixture(page);
     await openAdmissionFile(page, fixture, 'retained-startup.paint.json');
-    await page.waitForFunction(
-      () => document.querySelector('#recoveryStatus').textContent.startsWith('Saved locally:'),
+    await page.waitForFunction(() =>
+      document.querySelector('#recoveryStatus').textContent.startsWith('Saved locally:'),
     );
     const original = await readAdmissionPixels(page);
     const durable = await durableRecord(page);
@@ -90,7 +90,9 @@ export async function verifyRecentStorageUnavailable(browser, url) {
       await copy.close();
     }
     assert.deepEqual(errors, []);
-    console.log('Paint Recent distinguishes pending and denied storage from empty projects and retains portable artwork');
+    console.log(
+      'Paint Recent distinguishes pending and denied storage from empty projects and retains portable artwork',
+    );
   } finally {
     await page.close();
   }
