@@ -247,3 +247,22 @@ and reduced-motion behavior. Avoid importing Three.js into Canvas.
 Verify the reference anchor positions, stretching, spoke count and label
 paint/state restoration with focused tests. Capture the reference sheets
 again; presence checks alone do not establish human visual acceptance.
+
+### 2026-12-13 W08/V01 actual-size detail levels
+
+Reference parity #1915 passed all 15 focused checks and all integrated
+browser quality and W04 engine checks on `5249e173`; Games lint required
+typed Canvas mocks, repaired in #1917. Software renderer timings varied
+between runners; do not infer a performance regression from these samples.
+
+A stretched or shortened part currently uses its nominal catalogue width
+and height to choose the 28 CSS-pixel body LOD. Select the LOD from the
+largest actual shaped dimension among the active instances of each kind.
+This preserves detail on long parts at zoomed-out views while allowing
+shortened parts to use the far body. Keep a single shared batch per kind
+rather than doubling instance buffers for mixed sizes; choose near when
+any active instance requires it. Reset the maximum each frame, ignore
+skipped parts, and use actual dimensions for spatial poses too. Keep
+material, mechanical details, culling, capacity and physics unchanged.
+Test mixed sizes, skipped instances, shrink/repopulation, and quaternion
+poses. Verify the focused suite and real reference renders after merge.
