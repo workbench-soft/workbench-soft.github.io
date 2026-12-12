@@ -42,7 +42,11 @@ describe('Unchanged instance buffers', () => {
   it('updates changed poses and animated details without retransmitting stable tints', () => {
     const scene = new Scene();
     const batches = new PartBatches(scene);
-    const parts = [part('crate', 'crate', 10, 20), part('belt', 'conveyor', 110, 20), part('animal', 'hamster', 210, 20)];
+    const parts = [
+      part('crate', 'crate', 10, 20),
+      part('belt', 'conveyor', 110, 20),
+      part('animal', 'hamster', 210, 20),
+    ];
     batches.update(parts);
     const nodes = meshes(scene);
     const first = versions(nodes);

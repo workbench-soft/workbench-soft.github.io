@@ -16,21 +16,24 @@ export function runningFocus(s: EditorState): Solid | null {
   return ball ? partSolid(ball) : null;
 }
 
+/** Live terrain boxes shared by the cutaway and projected circuit labels. */
+export function spatialTerrainSolids(s: Pick<EditorState, 'level' | 'signals'>) {
+  const level = getLevel(s.level);
+  if (!level) return [];
+  return resolveTerrain(level).terrain.map((piece) => {
+    const wall = wallSolid(piece);
+    if (piece.door) wall.center = doorPosition(piece, s.signals.has(piece.door.signalFrom) ? 1 : 0);
+    return wall;
+  });
+}
+
 /** The complete terrain input for one spatial frame, including the live door poses. */
 export function spatialTerrainView(
   s: Pick<EditorState, 'level' | 'signals'>,
   eye: Vec3,
   focus: Solid | null,
 ): TerrainView {
-  const level = getLevel(s.level);
-  const walls =
-    level && focus
-      ? resolveTerrain(level).terrain.map((piece) => {
-          const wall = wallSolid(piece);
-          if (piece.door) wall.center = doorPosition(piece, s.signals.has(piece.door.signalFrom) ? 1 : 0);
-          return wall;
-        })
-      : [];
+  const walls = focus ? spatialTerrainSolids(s) : [];
   const ids = focus ? occluders(eye, focus.center, walls, new Set()) : [];
   return { level: s.level, signals: s.signals, terrainCut: { ids: new Set(ids), opacity: CUT_OPACITY } };
 }

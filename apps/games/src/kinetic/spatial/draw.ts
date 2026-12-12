@@ -4,6 +4,7 @@ import type { EditorState } from '../state.ts';
 import { cutOpacity, CUT_FADE_MS, hiddenByCut, occluders } from './depth-cues.ts';
 import { paintSpatialPulses } from './feedback-pulses.ts';
 import { activeGhost } from './ghost.ts';
+import { paintSpatialCircuitLabels } from './circuit-labels.ts';
 import { paintSpatialGoals } from './goal-markers.ts';
 import { paintSpatialBeams } from './light-beams.ts';
 import { spatialPreviewParts } from './group-drag.ts';
@@ -75,7 +76,9 @@ export function drawSpatial(s: EditorState, runtime: SpatialRuntime, now: number
     pitch: 0,
     ...spatialTerrainView(s, eye, focus),
   };
-  s.scene.render(parts, view, s.running, now, { camera, skip: new Set([...cut, ...hidden]) });
+  const skip = new Set([...cut, ...hidden]);
+  s.scene.render(parts, view, s.running, now, { camera, skip });
+  paintSpatialCircuitLabels(s, camera, parts, solids, skip, view.terrainCut?.ids);
   paintSpatialBeams(s, camera);
   paintSpatialGoals(s, camera);
   const pulsing = paintSpatialPulses(s, camera, now, reducedMotion);

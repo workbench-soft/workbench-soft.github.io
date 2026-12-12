@@ -1,7 +1,8 @@
 import { openFreeWorkshop } from './kinetic-free-workshop-fixture.ts';
 import { openPanel, selectPart } from './kinetic-panel-smoke-support.ts';
 import assert from 'node:assert/strict';
-import type { Page, WebSocket } from 'playwright';
+import type { Page } from 'playwright';
+import { watchButtonReceipts } from './kinetic-button-receipt.ts';
 import { clearWorkshop, connected, link, place } from './kinetic-pneumatic-smoke.ts';
 
 const signal = (page: Page, value: string) =>
@@ -22,19 +23,7 @@ async function invite(page: Page, role: 'editor' | 'viewer') {
 
 export async function pulseButtonSmoke(a: Page, b: Page) {
   const originals = [a.url(), b.url()];
-  let revision = 0;
-  const observe = (socket: WebSocket) =>
-    socket.on('framereceived', ({ payload }) => {
-      const message = JSON.parse(String(payload));
-      if (message.t === 'state' && typeof message.switchRevision === 'number') revision = message.switchRevision;
-    });
-  async function receipt(expected: number) {
-    const end = Date.now() + 15000;
-    const committed = () => revision >= expected;
-    while (!committed() && Date.now() < end) await new Promise((resolve) => setTimeout(resolve, 50));
-    assert.equal(revision, expected, 'The press is committed to the authoritative journal');
-  }
-  b.on('websocket', observe);
+  const receipts = watchButtonReceipts(a, b);
   try {
     await openPanel(a, 'inspector');
     await openFreeWorkshop(a);
@@ -55,8 +44,12 @@ export async function pulseButtonSmoke(a: Page, b: Page) {
       const control = document.getElementById('press-pulse-button') as HTMLButtonElement | null;
       return control && !control.disabled;
     });
-    await a.locator('#press-pulse-button').press('Enter');
-    await receipt(1);
+    await a.bringToFront();
+    const press = a.locator('#press-pulse-button');
+    await press.focus();
+    assert.equal(await press.evaluate((node) => node === document.activeElement), true, 'The pulse button has focus');
+    await press.press('Enter');
+    await receipts.receipt(1);
     await signal(b, 'Signal: powered');
     await selectPart(b, button);
     await signal(b, 'Button: LOW · press during Run or Pause');
@@ -65,7 +58,7 @@ export async function pulseButtonSmoke(a: Page, b: Page) {
     await b.waitForFunction(() => document.getElementById('mode')?.textContent === 'PAUSED');
     await selectPart(b, button);
     await b.locator('#press-pulse-button').tap();
-    await receipt(2);
+    await receipts.receipt(2);
     await b.reload();
     await connected(b);
     assert.equal(await b.locator('#mode').textContent(), 'PAUSED');
@@ -88,7 +81,7 @@ export async function pulseButtonSmoke(a: Page, b: Page) {
     await b.waitForFunction(() => document.getElementById('mode')?.textContent === 'EDIT');
     assert.equal(await b.locator('#press-pulse-button').isDisabled(), true);
   } finally {
-    b.off('websocket', observe);
+    receipts.stop();
     await Promise.all([a.goto(originals[0]), b.goto(originals[1])]);
     await Promise.all([connected(a), connected(b)]);
   }

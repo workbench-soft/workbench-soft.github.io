@@ -506,3 +506,25 @@ instance-stability test formatting. Compare reconstructed triangle
 attributes and actual vertex/index buffer byte counts at all tiers;
 capture real WebGL geometry accounting and existing reference images.
 Do not treat byte savings or hosted timing variability as physical FPS.
+
+### 2026-12-13 W08/V01 spatial circuit readability
+
+PR #1948 passed 57 focused renderer tests, 5863 Games tests (one
+skipped), Pages and all four integrated browser shards. Actual
+High crate geometry retained 588 triangles and reduced vertex/index
+bytes from 56448 to 15688 (72.2 percent). Hosted p95 was
+108.3/113.1/206.9 ms fit and 67.5/101.5/220.6 ms close; physical
+GPU acceptance remains open. Site lint still flags instance-stability
+test formatting; WebKit intermittently reports a missing first
+authoritative pulse-button receipt (0 instead of 1).
+
+Spatial rendering bypasses the existing circuit label overlay.
+Project circuit labels through the actual spatial camera and keep
+them legible at readable zooms. Honor depth-cut and cutaway body
+visibility, avoid showing labels through solid parts or terrain, and
+do not introduce animation or change simulation/input. Test actual
+depth, offscreen and tiny projections, hidden and occluded circuits,
+and transparent occluders. Repair the identified formatting and
+instrument the failing keyboard acceptance scenario with verified
+focus, outgoing run-switch and authoritative receipt diagnostics,
+without retrying the press or weakening the assertion.
