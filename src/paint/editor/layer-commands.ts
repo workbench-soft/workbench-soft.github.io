@@ -18,7 +18,7 @@ import { insertLayer } from '../engine/layer-stack.js';
 import { createLayerStructureCommands } from './layer-structure-commands.js';
 import { layerBlends, bindNativeLayerControls } from '../../../public/paint/modules/layer-commands.js';
 import { blendModes } from '../collaboration/layer-metadata';
-import { retainedPngs } from '../../../public/paint/modules/project-retained-png.js';
+import { retainedPngs } from '../engine/project-retained-png.js';
 
 type RetainedSource = NonNullable<ReturnType<typeof surfaces.rasterTransforms.record>>;
 
