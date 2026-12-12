@@ -20,7 +20,8 @@ export function createAutosaveController<S extends RevisionState, E>(options: Au
   };
   function enqueue<T>(action: () => T | PromiseLike<T>) {
     const operation = queue.then(action);
-    queue = operation.catch(onError);
+    // Keep the queue usable after a failure; the operation's caller owns its feedback.
+    queue = operation.catch(() => {});
     return operation;
   }
   function schedule() {
