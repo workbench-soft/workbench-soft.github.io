@@ -161,7 +161,10 @@ failure. The native regression delays delivery of the successful IndexedDB
 open until a portable project has been edited and undone. It then aborts the
 first Recent cursor and verifies that the pre-readiness edits, project ID,
 baseline and both history directions are saved without further interaction
-and recovered on reload. Hosted execution of this new scenario remains pending.
+and recovered on reload. [PR #1916](https://github.com/workbench-soft/workbench-soft.github.io/pull/1916)
+passed this scenario in all three modes in the [hosted browser job](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48982224900/job/150657504375).
+Firefox and WebKit cold restart and the service check passed; Pages for that
+revision was cancelled.
 
 ### Committed removal and secondary Recent refresh (P10.2)
 
@@ -181,3 +184,15 @@ The Firefox and WebKit cold-restart jobs and endurance also passed; the
 [service deployment](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48980813910/job/150653454114)
 passed. Pages for that exact revision was cancelled; live site identity is
 separate.
+
+### Native Blob serialization fallback (P10.2)
+
+The recovery writer retries the recognized IndexedDB Blob serialization
+UnknownError with ArrayBuffer-backed PNGs. The browser regression injects
+that error at the native project put boundary (not a replacement storage
+implementation) after a durable Blob checkpoint. It requires a successful
+buffer checkpoint under the same project ID, including the baseline, Undo,
+Redo and retained original. Reload must restore exact pixels, both history
+directions, retained source metadata and persistent layer identities. Other
+storage errors still follow the existing failed-write path. Hosted execution
+of this scenario is pending.
