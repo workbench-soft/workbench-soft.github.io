@@ -356,4 +356,24 @@ browser or device storage denial test.
 The [pinned generation and test job](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49011282655/job/150750945077)
 passed all 17 focused tests, including generated runtime parity and the
 existing 90,000-byte size gate. Standalone engine gzip size is 89,946 bytes
-(previously 89,896). New native browser and deployment checks remain pending.
+(previously 89,896). [PR #1954](https://github.com/workbench-soft/workbench-soft.github.io/pull/1954)
+passed the [three-mode browser matrix](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49011476745/job/150751563739),
+Firefox/WebKit cold restart, endurance and [service deployment](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49011476541/job/150752073103).
+The initial Pages formatting blocker was repaired in #1955; the [actual successor deployment](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49012588537/job/150755746948)
+passed at revision `6f14323c8e5a998065c5b464707923535e1c6fcb`.
+
+### Retry an unavailable recovery connection (P10.2)
+
+Reopening Recent retries the recovery connection if it is unavailable.
+Concurrent requests share the pending initialization, and reconnecting does
+not reread preferences or automatically adopt an earlier project. A lost
+connection invalidates its checkpoint so a stale in-memory checkpoint cannot
+suppress protection or subsequent autosave. Successful reconnect clears the
+obsolete failure status and schedules the active document, subject to its
+current preference. The browser test retains the delayed-startup scenario,
+then holds a native open denial across repeated Recent opens, edits and
+exports a manual fallback, releases the denial, and reconnects without a
+reload. It checks the prior durable records, current pixels, paused setting,
+resumed checkpoint with both history directions, previous project restoration
+and independent portable-file opening. Physical device denial remains a
+separate acceptance gate.
