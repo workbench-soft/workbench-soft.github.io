@@ -37,6 +37,7 @@ export async function initRecovery() {
     preference: () => localStorage.getItem('paint-local-recovery'),
     generation: () => model.documentRevisions.generation,
     setEnabled: (enabled) => recovery.recoveryView.update({ enabled }),
+    enabled: () => recovery.recoveryView.getSnapshot().enabled,
     openDatabase: (unavailable) => openRecoveryDatabase(unavailable),
     setDatabase(database) {
       recovery.recoveryDb = database;
