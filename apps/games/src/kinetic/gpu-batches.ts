@@ -26,7 +26,10 @@ export class PartBatches {
 
   update(parts: Iterable<Part>, frame: FrameInput = {}) {
     const scale = frame.scale ?? 1;
-    for (const batch of this.batches.values()) batch.count = 0;
+    for (const batch of this.batches.values()) {
+      batch.count = 0;
+      batch.span = 0;
+    }
     this.hamsters?.reset();
     for (const part of parts) {
       if (frame.skip?.has(part.id)) continue;
@@ -44,11 +47,12 @@ export class PartBatches {
       const spec = PARTS[part.kind];
       this.tint.set(part.id.startsWith('challenge-receiver') ? '#8df0ae' : spec.color);
       batch.mesh.setColorAt(index, this.tint);
+      const shaped = shapedSpec(part);
+      batch.span = Math.max(batch.span, shaped.w, shaped.h);
       if (part.q) {
-        placeSpatial(batch, index, part, frame.playedMs ?? 0);
+        placeSpatial(batch, index, part, frame.playedMs ?? 0, shaped);
         continue;
       }
-      const shaped = shapedSpec(part);
       const sx = shaped.w / spec.w;
       const sy = shaped.h / spec.h;
       place(batch.mesh, index, part.x, -part.y, spec.sphere ? 0 : -batch.depth / 2, -part.a, sx, sy);
@@ -66,7 +70,7 @@ export class PartBatches {
         else place(batch.mount, index, x, y, -batch.depth - 2.5, 0);
       }
     }
-    for (const [kind, batch] of this.batches) this.flush(batch, detailLevel(kind, scale));
+    for (const [kind, batch] of this.batches) this.flush(batch, detailLevel(kind, scale, batch.span));
     this.hamsters?.flush();
   }
 

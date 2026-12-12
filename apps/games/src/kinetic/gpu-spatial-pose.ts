@@ -20,10 +20,9 @@ function set(mesh: InstancedMesh, index: number, x: number, y: number, z: number
  * slats and mounts keep the offsets the planar view gives them, turned with the part.
  * A stretched part (G13) scales along its own axes.
  */
-export function placeSpatial(batch: Batch, index: number, part: Part, playedMs: number) {
+export function placeSpatial(batch: Batch, index: number, part: Part, playedMs: number, shaped = shapedSpec(part)) {
   turn.set(...quatToRender(part.q!));
   const spec = PARTS[part.kind];
-  const shaped = shapedSpec(part);
   size.set(shaped.w / spec.w, shaped.h / spec.h, 1);
   pose.compose(at.set(part.x, -part.y, part.z ?? 0), turn, size);
   set(batch.mesh, index, 0, 0, 0);
