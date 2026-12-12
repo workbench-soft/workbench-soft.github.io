@@ -1,6 +1,7 @@
 // Runs inside the bench browser page. It renders the whole catalogue through the GPU scene and
 // times each frame from submit to a one-pixel read-back, so GPU work is included.
 import { PARTS, type Kind, type Part } from '../src/shared/machine.ts';
+import { captureReferenceSheets } from './kinetic-render-reference-page.ts';
 import type { RenderQuality } from '../src/kinetic/scene-quality.ts';
 
 type SceneModule = typeof import('../src/kinetic/scene.ts');
@@ -26,7 +27,7 @@ function view(zoom: 'fit' | 'close') {
   return { width: innerWidth, height: innerHeight, scale, ox, oy, yaw: 0.35, pitch: 0.25, roll: 0 };
 }
 
-async function measure(module: SceneModule, tier: RenderQuality, zoom: 'fit' | 'close', count: number) {
+async function measure(module: SceneModule, tier: RenderQuality, zoom: 'fit' | 'close', count: number, frames: number) {
   let lost = false;
   const scene = new module.WorkshopScene(document.body, () => (lost = true), tier);
   scene.setVisible(true);
@@ -34,7 +35,7 @@ async function measure(module: SceneModule, tier: RenderQuality, zoom: 'fit' | '
   const pixel = new Uint8Array(4);
   const parts = fixture(count);
   const times: number[] = [];
-  for (let frame = 0; frame < 140; frame++) {
+  for (let frame = 0; frame < 20 + frames; frame++) {
     for (const [i, part] of parts.entries()) part.a = Math.sin(frame / 9 + i) * 0.4;
     const start = performance.now();
     scene.render(parts, view(zoom), true, start);
@@ -56,15 +57,16 @@ async function measure(module: SceneModule, tier: RenderQuality, zoom: 'fit' | '
   return stats;
 }
 
-async function run(root: string, count: number) {
+async function run(root: string, count: number, frames = 120) {
   const module = (await import(/* @vite-ignore */ `${root}/src/kinetic/scene.ts`)) as SceneModule;
   // A discarded pass warms the JIT and shader cache so the first measured tier is not penalised.
-  await measure(module, 'low', 'fit', count);
+  await measure(module, 'low', 'fit', count, 20);
   const results: Stats[] = [];
   for (const zoom of ['fit', 'close'] as const)
-    for (const tier of ['low', 'medium', 'high'] as const) results.push(await measure(module, tier, zoom, count));
+    for (const tier of ['low', 'medium', 'high'] as const) results.push(await measure(module, tier, zoom, count, frames));
   return results;
 }
 
 (window as Window & { kineticBench?: typeof run }).kineticBench = run;
+(window as Window & { kineticReferences?: typeof captureReferenceSheets }).kineticReferences = captureReferenceSheets;
 document.title = 'ready';

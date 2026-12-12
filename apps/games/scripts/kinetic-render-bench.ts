@@ -2,7 +2,7 @@
 // with 4x CPU throttling. Usage: node scripts/kinetic-render-bench.ts [--baseline <checkout>] [--out <file>]
 import { createRequire } from 'node:module';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { chromium } from 'playwright';
 
@@ -14,6 +14,10 @@ const flag = (name: string) => {
 const baseline = flag('--baseline');
 const out = flag('--out');
 const count = Number(flag('--parts') ?? 200);
+const frames = Number(flag('--frames') ?? 120);
+const references = flag('--references');
+if (!Number.isInteger(count) || count < 1 || count > 240 || !Number.isInteger(frames) || frames < 20 || frames > 120)
+  throw new Error('Invalid part or frame count');
 
 // Vite already ships with Vitest; reuse it instead of adding a second bundler.
 const fromVitest = createRequire(fileURLToPath(import.meta.resolve('vitest')));
@@ -39,13 +43,22 @@ try {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3 });
   const page = await context.newPage();
   const cdp = await context.newCDPSession(page);
-  await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
   await page.goto(`http://127.0.0.1:${port}/scripts/kinetic-render-bench.html`);
   await page.waitForFunction(() => document.title === 'ready', undefined, { timeout: 60_000 });
+  if (references) {
+    mkdirSync(references, { recursive: true });
+    const sheets = await page.evaluate(() =>
+      (window as unknown as { kineticReferences: typeof import('./kinetic-render-reference-page.ts').captureReferenceSheets }).kineticReferences(),
+    );
+    for (const sheet of sheets) writeFileSync(resolve(references, sheet.name + '.png'), Buffer.from(sheet.png.split(',')[1]!, 'base64'));
+    writeFileSync(resolve(references, 'reference-pixels.json'), JSON.stringify(sheets.map(({ name, counts }) => ({ name, counts })), null, 2) + '\n');
+  }
+  await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
   const roots: [string, string][] = [['change', '']];
   if (baseline) roots.push(['baseline', '/@fs/' + resolve(baseline, 'apps/games').replaceAll('\\', '/')]);
   const report: Record<string, unknown> = {
     parts: count,
+    framesPerSample: frames,
     viewport: '390x844 CSS px, DPR 3',
     cpuThrottle: 4,
     renderer: await page.evaluate(() => {
@@ -57,12 +70,13 @@ try {
   };
   for (const [label, root] of roots) {
     report[label] = await page.evaluate(
-      ([moduleRoot, parts]) =>
-        (window as unknown as { kineticBench: (r: string, n: number) => Promise<unknown> }).kineticBench(
+      ([moduleRoot, parts, frameCount]) =>
+        (window as unknown as { kineticBench: (r: string, n: number, frames: number) => Promise<unknown> }).kineticBench(
           moduleRoot as string,
           parts as number,
+          frameCount as number,
         ),
-      [root, count] as const,
+      [root, count, frames] as const,
     );
   }
   const text = JSON.stringify(report, null, 2);

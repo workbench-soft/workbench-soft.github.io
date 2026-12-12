@@ -1,0 +1,48 @@
+name: Kinetic render quality
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'apps/games/src/kinetic/gpu-*.ts'
+      - 'apps/games/src/kinetic/scene*.ts'
+      - 'apps/games/src/kinetic/shape.ts'
+      - 'apps/games/src/kinetic/surface-paint.ts'
+      - 'apps/games/scripts/kinetic-render-*'
+      - '.github/workflows/kinetic-render-quality.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref_name }}
+  cancel-in-progress: true
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: apps/games
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78
+        with:
+          working_directory: apps/games
+      - run: mise x -- pnpm install --frozen-lockfile
+      - run: mise x -- pnpm exec playwright install --with-deps chromium
+      - name: Check reference evidence helpers
+        run: mise x -- pnpm exec vitest run scripts/kinetic-render-reference.test.ts
+      - name: Capture models and measure a maximum-size scene
+        run: |
+          mkdir -p "$RUNNER_TEMP/kinetic-render"
+          mise x -- node scripts/kinetic-render-bench.ts --parts 240 --frames 60 --references "$RUNNER_TEMP/kinetic-render" --out "$RUNNER_TEMP/kinetic-render/timings.json"
+          test -s "$RUNNER_TEMP/kinetic-render/timings.json"
+      - name: Preserve visual and timing evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: kinetic-render-${{ github.sha }}
+          path: ${{ runner.temp }}/kinetic-render/
+          retention-days: 7
+          if-no-files-found: warn
