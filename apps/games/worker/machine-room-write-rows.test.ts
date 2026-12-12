@@ -8,7 +8,9 @@ describe('room edit write rows', () => {
   it('leaves unchanged mirrors and the other receipt journal unwritten', async () => {
     const { session, storage } = await historyRoom();
     const part = session.record.design.parts[0];
-    expect(await historyDo(session, { t: 'edit', base: session.record.design.parts[0], part: { ...part, x: part.x + 20 } })).toMatchObject({
+    expect(
+      await historyDo(session, { t: 'edit', base: session.record.design.parts[0], part: { ...part, x: part.x + 20 } }),
+    ).toMatchObject({
       t: 'edit-ack',
       rev: 6,
     });

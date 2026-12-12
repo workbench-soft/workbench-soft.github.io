@@ -62,13 +62,20 @@ export async function commitSession(
           controls.controlRev,
         )
       : undefined;
-  await saveRoom(storage, next, receipts, progress.campaign, {
-    ...progress.writes,
-    ...round.writes,
-    [HISTORY_KEY]: history,
-    [RUN_CONTROLS_KEY]: controls,
-    ...(checkpoint ? { [CHECKPOINT_KEY]: checkpoint } : {}),
-  }, { record: session.record, receipts: entries });
+  await saveRoom(
+    storage,
+    next,
+    receipts,
+    progress.campaign,
+    {
+      ...progress.writes,
+      ...round.writes,
+      [HISTORY_KEY]: history,
+      [RUN_CONTROLS_KEY]: controls,
+      ...(checkpoint ? { [CHECKPOINT_KEY]: checkpoint } : {}),
+    },
+    { record: session.record, receipts: entries },
+  );
   session.campaign.committed(progress);
   session.history.committed(history);
   session.rounds.committed(round);

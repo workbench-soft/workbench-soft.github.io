@@ -53,10 +53,13 @@ export async function campaignHintsSmoke(a: Page, b: Page, requests: string[]) {
   await a.locator('#victory').waitFor();
   await b.locator('#victory').waitFor();
   for (const page of [a, b]) {
-    const covered = await page.locator('#victory .victory-actions button').last().evaluate((node) => {
-      const box = node.getBoundingClientRect();
-      return !node.contains(document.elementFromPoint(box.x + box.width / 2, box.bottom - 4));
-    });
+    const covered = await page
+      .locator('#victory .victory-actions button')
+      .last()
+      .evaluate((node) => {
+        const box = node.getBoundingClientRect();
+        return !node.contains(document.elementFromPoint(box.x + box.width / 2, box.bottom - 4));
+      });
     assert.equal(covered, false, 'No workbench notice covers a result button');
   }
   await a.locator('#replay-design').click();

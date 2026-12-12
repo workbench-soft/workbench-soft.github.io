@@ -57,7 +57,10 @@ const same = (a: EditReceipt[], b: EditReceipt[]) => a.length === b.length && a.
 /** An edit appends to one journal; the other one keeps its stored value and costs no row. */
 export function receiptWrites(entries: EditReceipt[], previous?: EditReceipt[]) {
   const writes: Record<string, EditReceipt[]> = {};
-  for (const [key, scoped] of [[RECEIPTS_KEY, false], [MEMBER_RECEIPTS_KEY, true]] as const) {
+  for (const [key, scoped] of [
+    [RECEIPTS_KEY, false],
+    [MEMBER_RECEIPTS_KEY, true],
+  ] as const) {
     const journal = entries.filter((entry) => (entry.actorId !== undefined) === scoped);
     const before = previous?.filter((entry) => (entry.actorId !== undefined) === scoped);
     if (!before || !same(journal, before)) writes[key] = journal;
