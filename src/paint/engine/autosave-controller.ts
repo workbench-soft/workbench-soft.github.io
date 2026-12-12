@@ -2,7 +2,6 @@ import { createAutosaveCheckpoint, sameAutosaveCheckpoint, type RevisionState } 
 import { encodeAutosaveRecord } from './autosave-record.js';
 import type { AutosaveContext, AutosaveOptions } from './autosave-controller-types.js';
 
-// Serialize writes, coalesce edits and keep a stable checkpoint across async encoding.
 export function createAutosaveController<S extends RevisionState, E>(options: AutosaveOptions<S, E>) {
   const { read, snapshot, encode, write, onStatus, onError, onCheckpoint, onCommit } = options;
   let checkpoint = createAutosaveCheckpoint<S>();
@@ -20,7 +19,6 @@ export function createAutosaveController<S extends RevisionState, E>(options: Au
   };
   function enqueue<T>(action: () => T | PromiseLike<T>) {
     const operation = queue.then(action);
-    // Keep the queue usable after a failure; the operation's caller owns its feedback.
     queue = operation.catch(() => {});
     return operation;
   }
@@ -70,7 +68,8 @@ export function createAutosaveController<S extends RevisionState, E>(options: Au
     const state = snapshot();
     const attempted = {
       ...context,
-      ...{ revision: state.revision, activeId: state.activeId },
+      revision: state.revision,
+      activeId: state.activeId,
       past: context.past.slice(),
       next: context.next.slice(),
     };
