@@ -54,7 +54,6 @@ export async function openProject(file: File | null, draftId: string | null = nu
     },
     checkpoint: recovery.autosave.mark,
     status: recoveryStatus,
-    recoveryEnabled: () => recovery.recoveryView.getSnapshot().enabled,
     enableReset: () => recovery.recoveryView.update({ canReset: true }),
     markSaved,
     refreshHistory,
