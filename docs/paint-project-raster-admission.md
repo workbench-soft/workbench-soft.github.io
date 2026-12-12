@@ -266,5 +266,30 @@ It compares exact durable records and active pixels. The existing native
 transaction-abort and post-commit refresh tests remain intact.
 The [pinned generation job](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48996050791/job/150701385850)
 passed three focused tests including engine parity; the standalone bundle
-shrunk from 89,984 to 89,974 gzip bytes. Main browser and deployment checks
-for the new regression remain pending.
+shrunk from 89,984 to 89,974 gzip bytes. [PR #1942](https://github.com/workbench-soft/workbench-soft.github.io/pull/1942)
+passed the [three-mode browser matrix](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48996177020/job/150701800582),
+Firefox/WebKit cold restart, endurance, [Pages deployment](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48996177046/job/150702392370)
+and [service deployment](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48996177023/job/150702252370).
+
+### Preference-aware recovery status (P10.1a/P21)
+
+Restoring an existing durable checkpoint does not re-enable local autosave.
+Normal startup hints and restored checkpoint feedback honor the current
+preference; actual recovery and Recent refresh errors remain visible. The
+existing three-mode pause regression checks the live status after restoring
+a saved project, during paused edits, after resumption, and on startup
+without a session checkpoint. The focused project-opening tests distinguish
+preference-sensitive checkpoint feedback from real refresh failures.
+
+The editor uses the same canonical project encoding, decoding, retained-PNG
+cache, and recovery raster storage modules. Generated standalone modules
+remain available to external callers; the bundle regression rejects a second
+contributing copy of these modules in the bundled editor.
+
+The [pinned generation and test job](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48999719882/job/150713282223)
+passed 16 focused tests, including exact generated runtime parity, the
+existing 90,000-byte gzip gate, and the strengthened canonical-input
+assertions. Image import and layer addition now share the same retained
+PNG cache as save, autosave and recovery decoding. The engine decreased
+from 89,974 to 89,891 gzip bytes. Main browser and deployment evidence for
+this change remains pending.

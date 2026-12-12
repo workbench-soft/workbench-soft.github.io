@@ -15,7 +15,7 @@ import { say } from './tool-settings.js';
 import { countRetainedLayerPixels } from '../engine/document-model.js';
 import { pixelBounds } from '../engine/pixel-bounds.js';
 import { createBlankImage } from '../engine/new-image.js';
-import { retainedPngs } from '../../../public/paint/modules/project-retained-png.js';
+import { retainedPngs } from '../engine/project-retained-png.js';
 import type { prepareImportArchive } from '../engine/image-import.js';
 import { requestEditorForm, canvasForm } from '../../../public/paint/modules/editor-forms.js';
 

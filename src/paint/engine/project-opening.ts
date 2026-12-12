@@ -20,7 +20,7 @@ type Ports<F, S, I> = {
   setName(name: string): void;
   setDraftId(id: I): void;
   checkpoint(state: S, past: S[], next: S[]): void;
-  status(message: string): void;
+  status(message: string, respectPreference?: true): void;
   enableReset(): void;
   markSaved(): void;
   refreshHistory(): void;
@@ -57,7 +57,7 @@ export async function openLayeredProject<F extends FileSource, S extends Project
       ports.setDraftId(draftId);
       if (record?.baseline) {
         ports.checkpoint(current, past, next);
-        ports.status('Saved locally: ' + name + '. Original and undo/redo retained.');
+        ports.status('Saved locally: ' + name + '. Original and undo/redo retained.', true);
       }
     }
     ports.enableReset();

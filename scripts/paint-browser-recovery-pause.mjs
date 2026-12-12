@@ -52,6 +52,8 @@ export async function verifyRecoveryPause(browser, url) {
     await page.waitForFunction(
       () => document.querySelector('#status').textContent === 'Recent project opened with its edit history.',
     );
+    const pausedStatus = 'Autosave paused. Existing recent projects are retained.';
+    assert.equal(await page.locator('#recoveryStatus').textContent(), pausedStatus);
     assert.deepEqual(await readAdmissionPixels(page), initial);
     const paused = await openRecoverySettings(page);
     assert.equal(await paused.isChecked(), false);
@@ -59,6 +61,7 @@ export async function verifyRecoveryPause(browser, url) {
     const { before, later } = await prepareCancellationHistory(page);
     assert.notDeepEqual(before, initial);
     assert.deepEqual(await durableRecord(page), durable);
+    assert.equal(await page.locator('#recoveryStatus').textContent(), pausedStatus);
     await setAutosave(page, true);
     await saved(page);
     const [record, metadata] = await durableRecord(page);
@@ -77,6 +80,14 @@ export async function verifyRecoveryPause(browser, url) {
     assert.deepEqual(await readAdmissionPixels(page), before);
     await page.locator('#redo').click();
     assert.deepEqual(await readAdmissionPixels(page), later);
+    await saved(page);
+    await setAutosave(page, false);
+    await page.evaluate(() => sessionStorage.removeItem('paint-recent-project'));
+    await page.reload();
+    await page.waitForFunction(
+      (status) => document.querySelector('#recoveryStatus').textContent === status,
+      pausedStatus,
+    );
     assert.deepEqual(errors, []);
     console.log('Paint recovery pause preserves saved projects and resumes exact edited history after reload');
   } finally {

@@ -52,7 +52,7 @@ export async function initRecovery() {
     }),
     hasRecent: recovery.recentPanel.has,
     openRecent: (id) => openProject(null, id),
-    status: recoveryStatus,
+    status: (message) => recoveryStatus(message, true),
     schedule: recovery.scheduleRecovery,
     error: recoveryError,
   });
