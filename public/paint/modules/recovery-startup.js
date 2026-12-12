@@ -1,8 +1,8 @@
 // Generated from src/paint/engine/recovery-startup.ts. Do not edit directly.
-export async function initializeRecovery(ports) {
+export async function initializeRecovery(ports, reconnect = false) {
   const generation = ports.generation();
   try {
-    ports.setEnabled(ports.preference() !== 'off');
+    if (!reconnect) ports.setEnabled(ports.preference() !== 'off');
   } catch {}
   try {
     const database = await ports.openDatabase(() => {
@@ -16,6 +16,7 @@ export async function initializeRecovery(ports) {
     return;
   }
   try {
+    if (reconnect) return ports.status('Projects stay in this browser.');
     const count = await ports.refreshRecent();
     let previousId = null;
     try {

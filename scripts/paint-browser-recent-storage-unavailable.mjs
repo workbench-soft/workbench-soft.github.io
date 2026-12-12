@@ -9,26 +9,7 @@ import {
 import { durableRecord } from './paint-browser-recovery-durable-record.mjs';
 import { holdRecoveryStartup } from './paint-browser-startup-recovery.mjs';
 
-async function blockNextRecoveryStartup(page) {
-  await page.addInitScript(() => {
-    if (sessionStorage.getItem('paint-test-startup-blocked')) return;
-    const open = IDBFactory.prototype.open;
-    IDBFactory.prototype.open = function (name, ...args) {
-      if (name !== 'workbench-paint-recovery') return open.call(this, name, ...args);
-      IDBFactory.prototype.open = open;
-      sessionStorage.setItem('paint-test-startup-blocked', '1');
-      throw new DOMException('Injected browser storage denial', 'SecurityError');
-    };
-  });
-}
-
-async function assertRestored(page, original, durable) {
-  await page.waitForFunction(
-    () => document.querySelector('#status').textContent === 'Recent project opened with its edit history.',
-  );
-  assert.deepEqual(await readAdmissionPixels(page), original);
-  assert.deepEqual(await durableRecord(page), durable);
-}
+import { assertRestored, blockNextRecoveryStartup, verifyManualCopy } from './paint-browser-recent-storage-fixture.mjs';
 
 export async function verifyRecentStorageUnavailable(browser, url) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
@@ -66,30 +47,41 @@ export async function verifyRecentStorageUnavailable(browser, url) {
     await recent.click();
     await dialog.getByText('Could not load Recent. Reopen to retry.', { exact: true }).waitFor();
     assert.equal(await dialog.getByText('No other recent projects. Open or create a file.').count(), 0);
+    const checkbox = dialog.getByRole('checkbox', { name: 'Automatically save projects locally' });
+    await checkbox.uncheck();
     await dialog.locator('#recentClose').click();
     await openAdmissionFile(page, fixture, 'manual-fallback.paint.json');
     await page.waitForFunction(() => document.querySelector('#status').textContent === 'Layered project opened.');
     const { before } = await prepareCancellationHistory(page);
     assert.notDeepEqual(before, original);
     const manual = await saveAdmissionProject(page);
-    assert.deepEqual(await durableRecord(page), durable);
     await recent.click();
     await dialog.getByText('Could not load Recent. Reopen to retry.', { exact: true }).waitFor();
     await dialog.locator('#recentClose').click();
-    page.once('dialog', (prompt) => prompt.accept());
+    await page.evaluate(() => window.releaseRecoveryDenial());
+    assert.deepEqual(await durableRecord(page), durable);
+    await recent.click();
+    const retained = dialog.getByRole('button', { name: 'Open retained-startup.paint.json' });
+    await retained.waitFor();
+    assert.equal(await checkbox.isChecked(), false);
+    assert.match(await page.locator('#recoveryStatus').textContent(), /^Autosave paused/);
+    assert.deepEqual(await readAdmissionPixels(page), before);
+    await checkbox.check();
+    await page.waitForFunction(() =>
+      document.querySelector('#recoveryStatus').textContent.startsWith('Saved locally: manual-fallback.paint.json.'),
+    );
+    const [record] = await durableRecord(page);
+    assert.notEqual(record.id, durable[0].id);
+    assert.equal(record.undo.length, 1);
+    assert.equal(record.redo.length, 1);
+    await retained.click();
+    await dialog.waitFor({ state: 'hidden' });
+    await assertRestored(page, original, durable);
     await page.reload();
     await assertRestored(page, original, durable);
-    const copy = await browser.newPage({ viewport: { width: 1280, height: 900 } });
-    try {
-      await copy.goto(url);
-      await copy.locator('#layerList .layer-row').first().waitFor();
-      await openAdmissionFile(copy, manual, 'reopened-manual.paint.json');
-      await copy.waitForFunction(() => document.querySelector('#status').textContent === 'Layered project opened.');
-      assert.deepEqual(await readAdmissionPixels(copy), before);
-    } finally {
-      await copy.close();
-    }
+    await verifyManualCopy(browser, url, manual, before);
     assert.deepEqual(errors, []);
+    console.log('Paint Recent reconnect preserves current artwork and paused preference, then resumes exact history');
     console.log(
       'Paint Recent distinguishes pending and denied storage from empty projects and retains portable artwork',
     );
