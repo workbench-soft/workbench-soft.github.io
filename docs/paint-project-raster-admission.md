@@ -334,5 +334,21 @@ current pixels, resumed recovery and both history directions after reload.
 The [pinned generation and test job](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49008931601/job/150743101501)
 passed all 12 focused tests, including generated runtime parity and the
 existing engine size gate. Standalone engine gzip size is 89,896 bytes
-(previously 89,877). The new native browser and deployment evidence remains
-pending.
+(previously 89,877). [PR #1952](https://github.com/workbench-soft/workbench-soft.github.io/pull/1952)
+passed the [three-mode browser matrix](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49009058940/job/150743512784),
+Firefox/WebKit cold restart, endurance, [Pages deployment](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49009058881/job/150744258098)
+and [service deployment](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49009058806/job/150743985034).
+
+### Recent while browser recovery storage is unavailable (P10.2/P21)
+
+Explicit Recent opens wait for pending recovery startup and report retry
+feedback when storage is denied or unavailable rather than a false empty
+list. Background list refreshes before storage readiness return immediately,
+so adopting a local image or portable project cannot deadlock on startup.
+The browser regression holds the actual IndexedDB open success notification,
+opens Recent while pending, releases it, and restores an exact saved artwork.
+It then injects a one-time native storage-open SecurityError, verifies the
+Recent retry message, edits and manually exports a portable fallback,
+checks the original durable records, reloads with storage restored, and opens
+the exported fallback independently. The injected fault is not a physical
+browser or device storage denial test.
