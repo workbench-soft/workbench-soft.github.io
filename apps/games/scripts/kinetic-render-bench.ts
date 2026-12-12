@@ -48,9 +48,11 @@ try {
   await page.waitForFunction(() => document.title === 'ready', undefined, { timeout: 60_000 });
   if (references) {
     mkdirSync(references, { recursive: true });
-    const sheets = await page.evaluate(() =>
-      (window as Window & { kineticReferences: typeof captureReferenceSheets }).kineticReferences(),
-    );
+    const sheets = await page.evaluate(() => {
+      const capture = (window as Window & { kineticReferences?: typeof captureReferenceSheets }).kineticReferences;
+      if (!capture) throw new Error('Kinetic reference capture is unavailable');
+      return capture();
+    });
     for (const sheet of sheets)
       writeFileSync(resolve(references, sheet.name + '.png'), Buffer.from(sheet.png.split(',')[1]!, 'base64'));
     const referencePixels = sheets.map(({ name, counts }) => ({ name, counts }));
