@@ -308,3 +308,8 @@ pixels, the previous durable checkpoint, and the restored prior artwork after
 a successful Recent retry. The focused creation test preserves non-blocking
 refresh and asserts that an unrelated list failure does not report an artwork
 error. Actual autosave failure paths remain unchanged.
+
+The [pinned generation and test job](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49005576527/job/150732245295)
+passed all 11 focused tests, including generated runtime parity and the
+unchanged engine size gate. Standalone engine gzip size decreased from
+89,891 to 89,877 bytes. Main browser and deployment checks remain pending.
