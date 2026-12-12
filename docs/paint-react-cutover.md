@@ -181,6 +181,12 @@ private-provider browser regressions check the association, local no-upload guid
 private crop/context upload guidance before generation. The private provider is simulated;
 actual inference and physical assistive-technology acceptance remain separate.
 
+The operation status (`#aiStatus`) and method guide (`#aiModeGuide`) are distinct live
+regions. The mask-refinement regression selects the operation status by identity and role,
+retaining the preview-discard, exact artwork/history and axe assertions. This repairs the
+[main browser failure](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48976805285/job/150640122108)
+caused by the previous single-status assumption; hosted rerun evidence remains pending.
+
 ### Layer drag feedback (P01/P07/P21)
 
 The React layer list tracks a single highlighted drop target. Cancelling a
