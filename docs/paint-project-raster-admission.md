@@ -162,12 +162,12 @@ failure; hosted browser and release evidence is pending.
 ### Committed removal and secondary Recent refresh (P10.2)
 
 After the deletion transaction commits, remove the confirmed row from Recent
-immediately and refresh the remaining entries. A rejected refresh does not
-undo the committed deletion or report a failed removal. The dialog retains
-other cached rows and offers reopening Recent to retry loading. Older list
-requests cannot reintroduce the deleted entry. The native browser regression
+immediately without a redundant database read. Reopening Recent independently
+refreshes the remaining entries. A rejected refresh retains the cached list
+without resurrecting the removed entry or reporting a failed removal. Older
+list requests cannot reintroduce the deleted entry. The native browser regression
 first aborts deletion, verifies exact preservation, then commits deletion on
-retry while aborting the subsequent read-only cursor. It checks both deleted
+retry and aborts the next read-only cursor when reopening Recent. It checks both deleted
 records, unchanged unrelated records, truthful feedback and successful refresh.
 Direct tests also cover cancellation, ordinary success and a stale list result.
 No schema changes. Hosted evidence is pending.
