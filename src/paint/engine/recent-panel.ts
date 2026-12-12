@@ -44,7 +44,7 @@ export function createRecentPanel({
         if (pending) busy(true);
       }
       if (removedId !== undefined) status('Recent project removed.');
-      else if (!pending) status(entries.length ? '' : 'No other recent projects. Open or create a file to get started.');
+      else if (!pending) status(entries.length ? '' : 'No other recent projects. Open or create a file.');
       return entries.length;
     } catch (error) {
       if (token === request) status('Could not load recent projects. Try opening Recent again.');
