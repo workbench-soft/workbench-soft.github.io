@@ -52,6 +52,8 @@ export async function verifyRecoveryPause(browser, url) {
     await page.waitForFunction(
       () => document.querySelector('#status').textContent === 'Recent project opened with its edit history.',
     );
+    const pausedStatus = 'Autosave paused. Existing recent projects are retained.';
+    assert.equal(await page.locator('#recoveryStatus').textContent(), pausedStatus);
     assert.deepEqual(await readAdmissionPixels(page), initial);
     const paused = await openRecoverySettings(page);
     assert.equal(await paused.isChecked(), false);
@@ -59,6 +61,7 @@ export async function verifyRecoveryPause(browser, url) {
     const { before, later } = await prepareCancellationHistory(page);
     assert.notDeepEqual(before, initial);
     assert.deepEqual(await durableRecord(page), durable);
+    assert.equal(await page.locator('#recoveryStatus').textContent(), pausedStatus);
     await setAutosave(page, true);
     await saved(page);
     const [record, metadata] = await durableRecord(page);
