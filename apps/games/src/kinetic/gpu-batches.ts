@@ -7,6 +7,7 @@ import { shapedSpec } from '../shared/machine-part-shape.ts';
 import { alongPart, beltShift, detailLevel } from './gpu-motion.ts';
 import type { RenderTier } from './scene-quality.ts';
 import { placeSpatial } from './gpu-spatial-pose.ts';
+import { flushInstances } from './gpu-instance-upload.ts';
 import { placeInstance as place } from './gpu-instance-place.ts';
 
 /** Per-frame inputs: zoom for detail, played time for belts, parts a spatial pass draws see-through. */
@@ -73,10 +74,8 @@ export class PartBatches {
     if (batch.count && batch.mesh.geometry !== batch.levels[level]) batch.mesh.geometry = batch.levels[level];
     for (const mesh of [batch.mesh, batch.detail, batch.mount]) {
       if (!mesh) continue;
-      mesh.count = batch.count;
-      if (batch.count) mesh.instanceMatrix.needsUpdate = true;
+      flushInstances(mesh, batch.count);
     }
-    if (batch.count && batch.mesh.instanceColor) batch.mesh.instanceColor.needsUpdate = true;
   }
 
   /** Number of live instanced nodes, for budget tests and diagnostics. */

@@ -183,3 +183,27 @@ Previous material slice and assertion repair: Games
 [48976995925](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48976995925)
 passed 5,815 tests (one skipped), including all 14 Canvas material tests.
 Production smoke verified `a5c0522eac4236c7245274cb558e0bd6e830f14d`.
+
+### 2026-12-13 W08/V01 bounded dynamic instance uploads
+
+The first independent render run [48977910537](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48977910537)
+passed all reference presence checks and generated five PNGs plus JSON.
+On SwiftShader, with 240 parts and 4x CPU throttling, p95 fit/close times
+were 128.3/108.2 ms Low, 140.4/150.3 ms Medium, and 262/323.9 ms High.
+These are software-rendered measurements, not device FPS.
+
+Every instanced body/detail/mount reserves capacity for the part budget,
+but the renderer only draws the active prefix. On steady-state frames
+it currently marks the entire matrix and colour attributes dirty.
+Use one contiguous update range per active attribute, including the
+four hamster batches. Mark lazily created body colours DynamicDrawUsage
+before their first GPU upload. Clear stale ranges before replacing them;
+empty batches must not upload and must redraw correctly when repopulated.
+
+Keep allocation capacity, instance positions, materials, visibility,
+geometry, animation, spatial poses and disposal unchanged. Test all
+mesh types, active counts, shrinking/empty/repopulated batches and
+one-instance byte budgets. Initial buffer allocation is still full size;
+the optimization bounds subsequent updates. Re-run the reference sheets
+and 240-part benchmark on main; compare software timings with the
+recorded run without treating cross-run differences as controlled proof.

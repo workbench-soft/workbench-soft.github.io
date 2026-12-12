@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Kinetic 3D uploads only active instance data instead of each batch's full reserved buffer during animation.
+
 - Kinetic library part buttons keep their 44 px height in very short layouts, such as 400% browser zoom, while grouped families share one tile height.
 - Kinetic uses the same catalogue material classes in 2D and 3D, including named variants; shading follows the actual length of stretched parts.
 
