@@ -1,3 +1,4 @@
+import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
 import { openPanel } from './kinetic-panel-smoke-support.ts';
 
@@ -25,3 +26,17 @@ export async function newLocalProject(page: Page, name: string) {
 }
 export const localSaved = (page: Page) =>
   page.locator('#save-status[data-status="local-saved"]').waitFor({ state: 'attached' });
+
+export async function resumeLocalProjectFromMenu(page: Page, draft: string) {
+  const draftUrl = new URL(draft);
+  const draftId = draftUrl.searchParams.get('draft');
+  assert.ok(draftId);
+  await page.goto(new URL(draftUrl.pathname, draftUrl).href);
+  await page.locator('.menu-continue').click();
+  await localReady(page);
+  assert.equal(
+    new URL(page.url()).searchParams.get('draft'),
+    draftId,
+    'Continue resumes the last successfully opened local project',
+  );
+}

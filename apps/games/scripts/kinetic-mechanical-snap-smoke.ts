@@ -1,5 +1,5 @@
 import { openFreeWorkshop, joinFreeWorkshop } from './kinetic-free-workshop-fixture.ts';
-import { selectPart } from './kinetic-panel-smoke-support.ts';
+import { openPanel, selectPart } from './kinetic-panel-smoke-support.ts';
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
 import { clearWorkshop, connected, place } from './kinetic-smoke-helpers.ts';
@@ -21,6 +21,7 @@ export async function mechanicalSnapSmoke(a: Page, b: Page) {
     await connected(peer);
     await clearWorkshop(owner);
     console.log('Mechanical snap: setting defaults, local isolation and reload');
+    await openPanel(owner, 'inspector');
     assert.equal(await owner.locator('#mechanical-snap').isChecked(), false);
     await owner.locator('#mechanical-snap').check();
     assert.equal(await peer.locator('#mechanical-snap').isChecked(), false);
