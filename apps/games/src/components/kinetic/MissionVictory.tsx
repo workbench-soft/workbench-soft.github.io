@@ -9,10 +9,11 @@ type Props = {
   onNext: (level: number) => void;
   onReplay: () => void;
   onMap: () => void;
+  mapLabel?: string;
   onInvite?: () => void;
 };
 
-export function MissionVictory({ model, onNext, onReplay, onMap, onInvite }: Props) {
+export function MissionVictory({ model, onNext, onReplay, onMap, mapLabel, onInvite }: Props) {
   const t = resultCopy();
   const curated = model?.par !== undefined;
   const { record, best } = useMissionRecord(model?.level ?? 0, !!model && curated);
@@ -49,7 +50,7 @@ export function MissionVictory({ model, onNext, onReplay, onMap, onInvite }: Pro
         )}
         {curated && (
           <button type="button" data-victory-map onClick={onMap}>
-            {t.map}
+            {mapLabel ?? t.map}
           </button>
         )}
         {onInvite && (

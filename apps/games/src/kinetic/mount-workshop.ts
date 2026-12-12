@@ -10,6 +10,7 @@ export async function mountWorkshop() {
   const template = document.getElementById('kinetic-workshop-template');
   if (!(template instanceof HTMLTemplateElement)) return;
   document.body.classList.remove('kinetic-menu-page');
+  document.body.classList.toggle('kinetic-focused', new URL(location.href).searchParams.get('layout') === 'focus');
   document.body.replaceChildren(template.content);
   mountPanels();
   const lang = bindLanguageSetting();

@@ -8,7 +8,7 @@ import { MenuHome, type MenuMode } from './MenuHome.tsx';
 import { MenuCampaigns } from './MenuCampaigns.tsx';
 import { MenuProjects } from './MenuProjects.tsx';
 import { StarterModes } from './StarterModes.tsx';
-import { GeneratedCampaign } from './GeneratedCampaign.tsx';
+import { MenuChallenges } from './MenuChallenges.tsx';
 import { LanguageSettings } from './LanguageSettings.tsx';
 import { KineticPrivacyLink } from './KineticPrivacyLink.tsx';
 import { useMenuNavigation } from '../../kinetic/menu-navigation.ts';
@@ -83,7 +83,7 @@ export function KineticMainMenu({ editor }: { editor: URL }) {
           onExample={(example) => void launch(() => launchMenuWorkshop(editor, example))}
         />
       )}
-      {section === 'challenges' && <GeneratedCampaign connected={!busy && !!data} onChoose={choose} />}
+      {section === 'challenges' && <MenuChallenges connected={!busy && !!data} onChoose={choose} />}
       {section === 'projects' && data && <MenuProjects data={data} busy={busy} onOpen={open} />}
       {section === 'settings' && (
         <LanguageSettings
