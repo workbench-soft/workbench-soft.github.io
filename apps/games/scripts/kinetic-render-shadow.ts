@@ -6,9 +6,13 @@ import { part } from '../src/shared/machine-puzzle-builder.ts';
 const view = { width: 320, height: 240, scale: 1, ox: 0, oy: 0, yaw: 0, pitch: 0 };
 
 export function checkShadowModes() {
-  const scene = new WorkshopScene(document.body, () => {
-    throw Error('Shadow mode context lost');
-  }, 'high');
+  const scene = new WorkshopScene(
+    document.body,
+    () => {
+      throw Error('Shadow mode context lost');
+    },
+    'high',
+  );
   const camera = new OrthographicCamera(-160, 160, 120, -120, 1, 2000);
   camera.position.set(160, -120, 1000);
   camera.updateMatrixWorld();
