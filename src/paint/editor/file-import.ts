@@ -10,7 +10,6 @@ import { resetCanvas } from './document-reset.js';
 import { renderDocument } from './document-raster.js';
 import { renderLayers } from './layer-presentation.js';
 import { startRecent } from './recovery-lifecycle.js';
-import { recoveryError } from './project-save.js';
 import { say } from './tool-settings.js';
 import { countRetainedLayerPixels } from '../engine/document-model.js';
 import { pixelBounds } from '../engine/pixel-bounds.js';
@@ -62,7 +61,8 @@ export async function openFile(file: File | undefined, asLayer = false) {
       renderDocument();
       renderLayers(true);
       startRecent(name);
-      void recovery.refreshRecoveryDrafts().catch(recoveryError);
+      // Recent owns its own retry feedback; this is not an autosave failure.
+      void recovery.refreshRecoveryDrafts().catch(() => {});
     },
     say,
   });
@@ -85,7 +85,6 @@ export async function newImage() {
       startRecent(name);
     },
     refreshRecent: recovery.refreshRecoveryDrafts,
-    recoveryError,
     say,
   });
 }

@@ -291,5 +291,25 @@ passed 16 focused tests, including exact generated runtime parity, the
 existing 90,000-byte gzip gate, and the strengthened canonical-input
 assertions. Image import and layer addition now share the same retained
 PNG cache as save, autosave and recovery decoding. The engine decreased
-from 89,974 to 89,891 gzip bytes. Main browser and deployment evidence for
-this change remains pending.
+from 89,974 to 89,891 gzip bytes. [PR #1944](https://github.com/workbench-soft/workbench-soft.github.io/pull/1944)
+passed the [three-mode browser matrix](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48999858294/job/150713731214),
+Firefox/WebKit cold restart, endurance and [service deployment](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48999858331/job/150714248930).
+The initial Pages lint failure was resolved by the [actual successor deployment](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49000310008/job/150715785666)
+at revision `85dcfca37bf0bd0074fa872f45ba181de8714a95`.
+
+### Local creation and secondary Recent reads (P10.2)
+
+Opening a raster image or creating a blank image no longer treats a failed
+Recent-list refresh as an autosave failure. The Recent view owns its list
+retry message, while the active artwork retains its actual recovery status.
+The new browser regression aborts the native Recent cursor during PNG import
+and blank creation while autosave is paused. It compares the new artwork's
+pixels, the previous durable checkpoint, and the restored prior artwork after
+a successful Recent retry. The focused creation test preserves non-blocking
+refresh and asserts that an unrelated list failure does not report an artwork
+error. Actual autosave failure paths remain unchanged.
+
+The [pinned generation and test job](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49005576527/job/150732245295)
+passed all 11 focused tests, including generated runtime parity and the
+unchanged engine size gate. Standalone engine gzip size decreased from
+89,891 to 89,877 bytes. Main browser and deployment checks remain pending.
