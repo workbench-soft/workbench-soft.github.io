@@ -85,3 +85,13 @@ Android Back closes a dialog or compact sheet before the guarded Home action.
 Native local workshops use the same mission/inventory/physics rules as offline
 browser projects. Native room invitation and guided-room parity remain separate
 integration work and must not be claimed complete without physical-device tests.
+
+### Canonical entry
+
+The ordinary `/games/kinetic/` address is the menu, including language queries
+and section fragments. An explicit room, draft, new or resume query requests
+the workshop. The editor shell is an inert template until that request; the
+menu never starts the editor, simulation or a socket. The legacy menu address
+remains an alias. Both paths use the same menu component. The canonical cached
+HTML supports both menu and local-draft routes without changing the offline
+worker's scope or adding an extra network redirect.

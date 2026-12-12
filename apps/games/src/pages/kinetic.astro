@@ -2,9 +2,12 @@
 import { EditorLayout } from '../components/kinetic/EditorLayout.tsx';
 import { asset } from '../site/routes.ts';
 import '../styles/kinetic.css';
+import '../styles/kinetic/main-menu.css';
+import '../styles/kinetic/menu-details.css';
+import '../styles/kinetic/menu-phone.css';
 
 const title = 'Kinetic Studio — Workbench Games';
-const description = 'Build impossible chain reactions together in a shared physics workshop.';
+const description = 'Build machines, solve campaigns, learn physics and invite friends.';
 const canonical = new URL(asset('/kinetic/'), Astro.site).href;
 const image = new URL(asset('/kinetic-share.png'), Astro.site).href;
 ---
@@ -29,9 +32,11 @@ const image = new URL(asset('/kinetic-share.png'), Astro.site).href;
     <meta property="og:image:alt" content="Kinetic Studio. A ball rolls down a ramp toward a chain of dominoes." />
     <meta name="twitter:card" content="summary_large_image" />
   </head>
-  <body>
+  <body class="kinetic-menu-page">
+    <main id="kinetic-main-menu" data-editor={asset('/kinetic/')}><h1>KINETIC</h1></main>
+    <template id="kinetic-workshop-template">
     <header>
-      <a id="kinetic-home" class="brand" href={asset('/kinetic-menu/')}>
+      <a id="kinetic-home" class="brand" href={asset('/kinetic/')}>
         <svg aria-hidden="true" class="home-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10H3z"/><path d="M9 20v-7h6v7"/></svg>
         <span class="kinetic-home-label">Main menu</span>
       </a>
@@ -41,21 +46,17 @@ const image = new URL(asset('/kinetic-share.png'), Astro.site).href;
     <div id="tutorial-root"></div>
     <main id="editor-layout"><EditorLayout /></main>
     <footer><span data-kt="footer">WORKBENCH GAMES · KINETIC STUDIO</span><span data-kt="physics">SHARED PHYSICS / 60 HZ</span></footer>
+    </template>
     <script>
-      import { start } from '../kinetic/editor.ts';
-      import { bindLanguageSetting } from '../kinetic/language-control.ts';
-      import { mountFeedback } from '../kinetic/feedback-ui.ts';
-      import { mountPanels } from '../kinetic/panel-ui.ts';
-      import { bindNativeShell } from '../kinetic/native-shell.ts';
-      import { loadMissionText } from '../kinetic/mission-text.ts';
-      import { translatePage } from '../kinetic/page-chrome-copy.ts';
-      mountPanels();
-      const lang = bindLanguageSetting();
-      translatePage();
-      mountFeedback();
-      await loadMissionText(lang);
-      start();
-      void bindNativeShell();
+      import { opensWorkshop } from '../kinetic/entry-route.ts';
+      if (opensWorkshop(new URL(location.href))) {
+        const { mountWorkshop } = await import('../kinetic/mount-workshop.ts');
+        await mountWorkshop();
+      } else {
+        document.getElementById('kinetic-workshop-template')?.remove();
+        const { mountMainMenu } = await import('../kinetic/mount-main-menu.ts');
+        await mountMainMenu();
+      }
     </script>
   </body>
 </html>

@@ -42,7 +42,7 @@ try {
         requestFailures.push(`${request.failure()?.errorText}: ${request.url()}`);
     });
   }
-  assert.equal((await a.goto(origin + '/games/kinetic/'))?.status(), 200);
+  assert.equal((await a.goto(origin + '/games/kinetic/?resume=1'))?.status(), 200);
   await a.waitForFunction(() => document.getElementById('status')?.textContent === 'Connected');
   await dismissFirstVisitTutorial(a);
   assert.match(new URL(a.url()).searchParams.get('room') ?? '', /^[a-f0-9]{24}$/);
