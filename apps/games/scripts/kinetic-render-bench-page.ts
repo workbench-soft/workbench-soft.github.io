@@ -2,6 +2,7 @@
 // times each frame from submit to a one-pixel read-back, so GPU work is included.
 import { PARTS, type Kind, type Part } from '../src/shared/machine.ts';
 import { captureReferenceSheets } from './kinetic-render-reference-page.ts';
+import { checkSceneLifecycle } from './kinetic-render-lifecycle.ts';
 import type { RenderQuality } from '../src/kinetic/scene-quality.ts';
 
 type SceneModule = typeof import('../src/kinetic/scene.ts');
@@ -75,4 +76,5 @@ async function run(root: string, count: number, frames = 120) {
 
 (window as Window & { kineticBench?: typeof run }).kineticBench = run;
 (window as Window & { kineticReferences?: typeof captureReferenceSheets }).kineticReferences = captureReferenceSheets;
+(window as Window & { kineticLifecycle?: typeof checkSceneLifecycle }).kineticLifecycle = checkSceneLifecycle;
 document.title = 'ready';

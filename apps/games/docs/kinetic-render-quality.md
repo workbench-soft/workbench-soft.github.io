@@ -55,3 +55,10 @@ Conveyor direction arrows use the shaped belt's actual length and mirror,
 with symmetrical spacing inside the rounded Canvas silhouette. Spatial
 slat translation uses the same world-space offset as the planar 3D view;
 the scaled spatial pose applies the length factor only once.
+
+Scene teardown releases the scene-local terrain geometry and both material
+variants, removes its context-loss handler and explicitly releases WebGL.
+The real Chromium reference workflow exercises 18 create/render/dispose
+cycles and a genuine active context loss, recording `lifecycle.json`.
+Intentional disposal must not announce a failure; genuine loss still
+reaches the editor's existing compatible fallback handler.

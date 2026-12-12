@@ -2,10 +2,10 @@
 // with 4x CPU throttling. Usage: node scripts/kinetic-render-bench.ts [--baseline <checkout>] [--out <file>]
 import { createRequire } from 'node:module';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { chromium } from 'playwright';
-import type { captureReferenceSheets } from './kinetic-render-reference-page.ts';
+import { captureEvidence } from './kinetic-render-capture.ts';
 
 const here = fileURLToPath(new URL('..', import.meta.url));
 const flag = (name: string) => {
@@ -46,18 +46,7 @@ try {
   const cdp = await context.newCDPSession(page);
   await page.goto(`http://127.0.0.1:${port}/scripts/kinetic-render-bench.html`);
   await page.waitForFunction(() => document.title === 'ready', undefined, { timeout: 60_000 });
-  if (references) {
-    mkdirSync(references, { recursive: true });
-    const sheets = await page.evaluate(() => {
-      const capture = (window as Window & { kineticReferences?: typeof captureReferenceSheets }).kineticReferences;
-      if (!capture) throw new Error('Kinetic reference capture is unavailable');
-      return capture();
-    });
-    for (const sheet of sheets)
-      writeFileSync(resolve(references, sheet.name + '.png'), Buffer.from(sheet.png.split(',')[1]!, 'base64'));
-    const referencePixels = sheets.map(({ name, counts }) => ({ name, counts }));
-    writeFileSync(resolve(references, 'reference-pixels.json'), JSON.stringify(referencePixels, null, 2) + '\n');
-  }
+  if (references) await captureEvidence(page, references);
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
   const roots: [string, string][] = [['change', '']];
   if (baseline) roots.push(['baseline', '/@fs/' + resolve(baseline, 'apps/games').replaceAll('\\', '/')]);

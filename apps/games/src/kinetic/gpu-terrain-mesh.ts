@@ -46,3 +46,12 @@ export function pieceMesh(scene: Scene, piece: TerrainPiece) {
   mesh.userData.material = piece.material;
   return mesh;
 }
+
+/** Releases both material variants owned by this scene, not other scenes. */
+export function disposeTerrainLooks(scene: Scene) {
+  for (const { solid, clear } of looks.get(scene)?.values() ?? []) {
+    solid.dispose();
+    clear.dispose();
+  }
+  looks.delete(scene);
+}

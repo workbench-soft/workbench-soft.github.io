@@ -39,7 +39,7 @@ jobs:
       - run: mise x -- pnpm exec playwright install --with-deps chromium
       - name: Check reference and instance rendering regressions
         run: |
-          mise x -- pnpm exec vitest run scripts/kinetic-render-reference.test.ts src/kinetic/gpu-instance-upload.test.ts src/kinetic/gpu-instance-culling.test.ts src/kinetic/reference-detail.test.ts src/kinetic/gpu-shaped-lod.test.ts src/kinetic/belt-detail.test.ts src/kinetic/gpu-belt-pose.test.ts
+          mise x -- pnpm exec vitest run scripts/kinetic-render-reference.test.ts src/kinetic/gpu-instance-upload.test.ts src/kinetic/gpu-instance-culling.test.ts src/kinetic/reference-detail.test.ts src/kinetic/gpu-shaped-lod.test.ts src/kinetic/belt-detail.test.ts src/kinetic/gpu-belt-pose.test.ts src/kinetic/gpu-terrain.test.ts
       - name: Capture models and measure a maximum-size scene
         run: |
           mkdir -p "$RUNNER_TEMP/kinetic-render"
