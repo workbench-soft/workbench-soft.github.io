@@ -1,5 +1,6 @@
 import { SpatialRuntime } from '../src/kinetic/spatial/runtime.ts';
 import { spatialLifecycle } from './kinetic-render-spatial-lifecycle.ts';
+import { checkStableInstanceUploads } from './kinetic-render-instance-stability.ts';
 import { checkShadowModes } from './kinetic-render-shadow.ts';
 import { WorkshopScene } from '../src/kinetic/scene.ts';
 import { part } from '../src/shared/machine-puzzle-builder.ts';
@@ -61,5 +62,6 @@ export async function checkSceneLifecycle() {
     unexpectedLosses: losses - 1,
     genuineLosses: 1,
     shadowModes: checkShadowModes(),
+    instanceUploads: checkStableInstanceUploads(),
   };
 }

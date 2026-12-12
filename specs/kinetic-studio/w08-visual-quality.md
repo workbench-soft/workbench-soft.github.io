@@ -462,3 +462,26 @@ rings, cancel active feedback when reduced motion or run mode changes,
 and request frames only while a visible pulse remains. No changes to
 authoritative pose, links, simulation, accessibility tree or input.
 Verify projections, expiry, cancellation, bulk load and pause behavior.
+
+### 2026-12-13 W08/V01 unchanged instance buffer uploads
+
+PR #1946 passed all five workflows on e15fab47: 50 focused render
+tests, 5856 Games tests (one skipped), all 18 spatial context cycles,
+both W04 engines and all four integrated browser shards. Exact
+production release smoke passed in 49001907144. Software-renderer
+p95 for 240 parts was 100.2/102.5/202.3 ms at fit zoom and
+64.3/98.4/219.1 ms at close zoom (Low/Medium/High).
+
+Every frame currently rewrites and uploads every active instance
+matrix and tint and recomputes its bounds, including stationary parts
+and camera-only redraws. Compare the actual Float32 instance values
+before writing, retain pending upload ranges for culled batches, and
+only dirty the active prefix when its values or instance count change.
+Refresh bounds on pose, count or geometry changes. Preserve all
+material, detail, shadow, placement and simulation behavior.
+
+Check stationary mixed batches, animated belt/animal details, tint
+changes, in-place pose mutations, empty/reused instances, LOD and
+unconsumed update ranges. In real Chromium measure the scheduled
+instance attribute bytes for 240 stationary bodies and their movement;
+these are upload-work counts, not an assertion of physical FPS.
