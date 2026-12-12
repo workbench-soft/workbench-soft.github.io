@@ -47,11 +47,7 @@ describe('Recent removal transaction and refresh isolation', () => {
     expect(onRemove).toHaveBeenCalledWith(target.id);
     expect(panel.has(target.id)).toBe(false);
     expect(panel.has(other.id)).toBe(true);
-    expect(port.rows.getState()).toMatchObject({
-      entries: [other],
-      busy: false,
-      message: 'Recent project removed.',
-    });
+    expect(port.rows.getState()).toMatchObject({ entries: [other], busy: false, message: 'Recent project removed.' });
     expect(port.canDismiss()).toBe(true);
     load.mockRejectedValueOnce(new Error('List unavailable'));
     await expect(panel.refresh()).rejects.toThrow('List unavailable');
@@ -67,11 +63,7 @@ describe('Recent removal transaction and refresh isolation', () => {
     await port.rows.runAction('remove', target.id);
     expect(load).not.toHaveBeenCalled();
     expect(panel.has(target.id)).toBe(false);
-    expect(port.rows.getState()).toMatchObject({
-      entries: [other],
-      busy: false,
-      message: 'Recent project removed.',
-    });
+    expect(port.rows.getState()).toMatchObject({ entries: [other], busy: false, message: 'Recent project removed.' });
   });
 
   it('keeps the original row when deletion rejects', async () => {
@@ -95,6 +87,10 @@ describe('Recent removal transaction and refresh isolation', () => {
     await port.rows.runAction('remove', target.id);
     expect(load).not.toHaveBeenCalled();
     expect(panel.has(target.id)).toBe(true);
-    expect(port.rows.getState()).toMatchObject({ entries: [target, other], busy: false, message: 'Removal cancelled.' });
+    expect(port.rows.getState()).toMatchObject({
+      entries: [target, other],
+      busy: false,
+      message: 'Removal cancelled.',
+    });
   });
 });

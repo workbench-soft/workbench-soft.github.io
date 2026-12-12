@@ -48,13 +48,15 @@ try {
   await page.waitForFunction(() => document.title === 'ready', undefined, { timeout: 60_000 });
   if (references) {
     mkdirSync(references, { recursive: true });
-    const sheets = await page.evaluate(() =>
-      (window as Window & { kineticReferences: typeof captureReferenceSheets }).kineticReferences(),
-    );
+    const sheets = await page.evaluate(() => {
+      const capture = (window as Window & { kineticReferences?: typeof captureReferenceSheets }).kineticReferences;
+      if (!capture) throw new Error('Kinetic reference capture is unavailable');
+      return capture();
+    });
     for (const sheet of sheets)
       writeFileSync(resolve(references, sheet.name + '.png'), Buffer.from(sheet.png.split(',')[1]!, 'base64'));
-    const counts = sheets.map(({ name, counts }) => ({ name, counts }));
-    writeFileSync(resolve(references, 'reference-pixels.json'), JSON.stringify(counts, null, 2) + '\n');
+    const referencePixels = sheets.map(({ name, counts }) => ({ name, counts }));
+    writeFileSync(resolve(references, 'reference-pixels.json'), JSON.stringify(referencePixels, null, 2) + '\n');
   }
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
   const roots: [string, string][] = [['change', '']];
@@ -75,11 +77,9 @@ try {
   for (const [label, root] of roots) {
     report[label] = await page.evaluate(
       ([moduleRoot, parts, frameCount]) =>
-        (window as unknown as { kineticBench: (r: string, n: number, frames: number) => Promise<unknown> }).kineticBench(
-          moduleRoot as string,
-          parts as number,
-          frameCount as number,
-        ),
+        (
+          window as unknown as { kineticBench: (r: string, n: number, frames: number) => Promise<unknown> }
+        ).kineticBench(moduleRoot as string, parts as number, frameCount as number),
       [root, count, frames] as const,
     );
   }

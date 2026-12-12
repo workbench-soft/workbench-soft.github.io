@@ -20,6 +20,13 @@ The integrated library exposed tiles taller than their scrollport at native 200%
 and 400% zoom. Short compact panels now use horizontal tiles; very short panels
 keep the icon, full name, availability and dimensions within the same focused
 target. Native checks also cover About, Favorite and the longest catalogue name.
+The grouped library's equal tile height uses `min-block-size`, which is
+`min-height` in horizontal text. It now keeps a 44 px floor, since the 400% run
+measured the very short tile below the target once the floor was dropped.
+Each case opens a new private workshop from the main menu, the only free
+workshop entry since the mission picker lost its free workshop option. A newer
+production deployment cancels an older acceptance run, whose release marker
+check would otherwise fail on the newer commit.
 
 ## Status and evidence
 

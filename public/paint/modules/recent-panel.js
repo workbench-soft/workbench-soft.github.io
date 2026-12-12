@@ -63,16 +63,17 @@ export function createRecentPanel({
     },
   });
   async function runAction(action, id) {
-    if (pending || !popup.isOpen() || !has(id) || (action !== 'open' && action !== 'remove')) return;
     const removing = action === 'remove';
+    if (pending || !popup.isOpen() || !has(id) || (!removing && action !== 'open')) return;
     busy(true);
     status(removing ? 'Removing project…' : 'Opening project…');
     try {
       const success = await (removing ? onRemove : onOpen)(id);
-      if (success && removing) await refresh(id);
-      if (success && !removing) popup.dismiss();
-      else if (success) status('Recent project removed.');
-      else status(removing ? 'Removal cancelled.' : 'Project was not opened.');
+      if (!success) status(removing ? 'Removal cancelled.' : 'Project was not opened.');
+      else if (removing) {
+        await refresh(id);
+        status('Recent project removed.');
+      } else popup.dismiss();
     } catch (error) {
       status(removing ? 'Could not remove this project. Try again.' : error.message || 'Could not open this project.');
     } finally {
