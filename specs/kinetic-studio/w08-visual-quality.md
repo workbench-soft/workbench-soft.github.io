@@ -228,3 +228,22 @@ Verify bounds after movement, shrink/repopulation, rotation, stretching,
 spatial poses, and LOD changes; test all detail and hamster nodes.
 Rerun independent reference sheets and 240-part close/fit timings.
 Do not equate fewer eligible mesh submissions with measured device FPS.
+
+### 2026-12-13 W08/V01 reference-model Canvas details
+
+Run [48980457784](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48980457784)
+passed nine focused tests and all reference sheets after culling. SwiftShader
+p95 fit/close ms: Low 69.8/60.3, Medium 128.8/87.8, High 186.3/188.8.
+Separate runs, not a controlled comparison or physical GPU acceptance.
+
+Align the art-bible reference parts in the Canvas and accelerated renderers:
+track/wall bolts and circuit terminal posts share the GPU model's nominal
+anchors, scaled to the actual stretched dimensions; motor wheels have a
+rim, hub and three spokes instead of a single arm; circuit labels use the
+same light fill with an opaque dark outline in both views. Preserve existing
+non-wheel motor marks, device/sensor marks, part geometry, physics, selection
+and reduced-motion behavior. Avoid importing Three.js into Canvas.
+
+Verify the reference anchor positions, stretching, spoke count and label
+paint/state restoration with focused tests. Capture the reference sheets
+again; presence checks alone do not establish human visual acceptance.

@@ -6,6 +6,10 @@ on:
       - 'apps/games/src/kinetic/gpu-*.ts'
       - 'apps/games/src/kinetic/scene*.ts'
       - 'apps/games/src/kinetic/shape.ts'
+      - 'apps/games/src/kinetic/model-fasteners.ts'
+      - 'apps/games/src/kinetic/reference-detail*.ts'
+      - 'apps/games/src/kinetic/accelerated-labels.ts'
+      - 'apps/games/src/kinetic/mechanism-detail.ts'
       - 'apps/games/src/kinetic/surface-paint.ts'
       - 'apps/games/scripts/kinetic-render-*'
       - '.github/workflows/kinetic-render-quality.yml'
@@ -33,7 +37,7 @@ jobs:
       - run: mise x -- pnpm exec playwright install --with-deps chromium
       - name: Check reference and instance rendering regressions
         run: |
-          mise x -- pnpm exec vitest run scripts/kinetic-render-reference.test.ts src/kinetic/gpu-instance-upload.test.ts src/kinetic/gpu-instance-culling.test.ts
+          mise x -- pnpm exec vitest run scripts/kinetic-render-reference.test.ts src/kinetic/gpu-instance-upload.test.ts src/kinetic/gpu-instance-culling.test.ts src/kinetic/reference-detail.test.ts
       - name: Capture models and measure a maximum-size scene
         run: |
           mkdir -p "$RUNNER_TEMP/kinetic-render"

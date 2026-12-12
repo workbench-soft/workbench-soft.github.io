@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Kinetic Canvas adds shared fasteners, three-spoke motor wheels and outlined circuit labels for 2D/3D visual consistency.
+
 - Kinetic 3D skips off-screen instance batches using refreshed bounds, while keeping their physics and shadow casting intact.
 
 - Kinetic 3D uploads only active instance data instead of each batch's full reserved buffer during animation.
