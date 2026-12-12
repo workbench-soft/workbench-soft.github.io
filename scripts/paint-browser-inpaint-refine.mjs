@@ -16,7 +16,8 @@ async function assertDiscarded(page, before) {
   assert.equal(await page.locator('#aiGenerate').textContent(), 'Repair');
   assert.equal(await page.locator('#aiMode').inputValue(), 'texture');
   assert.equal(await page.locator('#aiBlend').inputValue(), 'strong');
-  assert.match(await page.locator('#aiDialog').getByRole('status').textContent(), /Preview discarded/);
+  const operationStatus = page.locator('#aiDialog').getByRole('status').and(page.locator('#aiStatus'));
+  assert.match(await operationStatus.textContent(), /Preview discarded/);
   assert.deepEqual(await resourceArtwork(page), before, 'mask refinement leaves artwork and history unchanged');
 }
 
