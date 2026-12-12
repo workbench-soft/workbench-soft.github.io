@@ -1,7 +1,9 @@
-import { PARTS, type Link, type Part } from '../shared/machine.ts';
+import type { Link, Part } from '../shared/machine.ts';
+import { shapedSpec } from '../shared/machine-part-shape.ts';
 
 /** One ring that grows and fades around a part the person just placed or connected. */
-type Pulse = { x: number; y: number; r: number; at: number };
+export type Pulse = { x: number; y: number; z: number; r: number; at: number };
+export type PulseProjection = (pulse: Pulse, radius: number) => { x: number; y: number; r: number } | null;
 type Memory = { level: number; parts: Set<string>; links: Set<string>; pulses: Pulse[] };
 
 export const PULSE_MS = 180;
@@ -22,8 +24,8 @@ const memory = new WeakMap<PulseView, Memory>();
 
 function pulseAt(part: Part | undefined, now: number): Pulse[] {
   if (!part) return [];
-  const { w, h } = PARTS[part.kind];
-  return [{ x: part.x, y: part.y, r: Math.hypot(w, h) / 2, at: now }];
+  const { w, h } = shapedSpec(part);
+  return [{ x: part.x, y: part.y, z: part.z ?? 0, r: Math.hypot(w, h) / 2, at: now }];
 }
 
 /** Compares this frame's parts and links with the last frame and queues a pulse for each new one. */
@@ -49,22 +51,25 @@ export function notePulses(s: PulseView, now: number, reducedMotion: boolean) {
   last.links = links;
 }
 
-/** Paints live pulses in world space; returns true while any still needs frames. */
-export function paintPulses(g: CanvasRenderingContext2D, s: PulseView, now: number) {
+/** Paints live pulses in world space or through a screen projection. */
+export function paintPulses(g: CanvasRenderingContext2D, s: PulseView, now: number, project?: PulseProjection) {
   const pulses = memory.get(s)?.pulses;
   if (!pulses?.length) return false;
   let live = false;
   g.save();
   g.strokeStyle = '#a9f3ba';
-  g.lineWidth = 2 / s.scale;
+  g.lineWidth = project ? 2 : 2 / s.scale;
   for (const pulse of pulses) {
     const t = (now - pulse.at) / PULSE_MS;
     if (t < 0 || t >= 1) continue;
-    live = true;
     const eased = 1 - (1 - t) ** 3;
+    const radius = pulse.r + 4 + 10 * eased;
+    const ring = project ? project(pulse, radius) : { x: pulse.x, y: pulse.y, r: radius };
+    if (!ring) continue;
+    live = true;
     g.globalAlpha = 1 - t;
     g.beginPath();
-    g.arc(pulse.x, pulse.y, pulse.r + 4 + 10 * eased, 0, Math.PI * 2);
+    g.arc(ring.x, ring.y, ring.r, 0, Math.PI * 2);
     g.stroke();
   }
   g.restore();
