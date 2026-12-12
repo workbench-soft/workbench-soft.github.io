@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Kinetic releases WebGL contexts and cached terrain resources when a 3D scene is disposed, without triggering an intentional-loss notice.
+
 - Kinetic shows correctly directed arrows on resized and mirrored conveyor belts and keeps spatial belt motion consistent with planar 3D.
 
 - Kinetic 3D uses actual stretched and shortened part dimensions to select model detail at each zoom.

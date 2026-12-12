@@ -5,8 +5,9 @@ import { PartBatches, type SpatialPass } from './gpu-batches.ts';
 import { pixelRatioForTier, qualityTier, type DeviceCapacity, type RenderQuality } from './scene-quality.ts';
 import type { RenderTier } from './scene-quality.ts';
 import { createQualityGrid } from './gpu-grid.ts';
+import { SceneContext } from './gpu-scene-context.ts';
 import { lightWorkshop } from './gpu-lighting.ts';
-import { syncTerrainMeshes } from './gpu-terrain.ts';
+import { disposeTerrainMeshes, syncTerrainMeshes } from './gpu-terrain.ts';
 
 export class WorkshopScene {
   private readonly renderer = new WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'low-power' });
@@ -25,6 +26,7 @@ export class WorkshopScene {
   private playedMs = 0;
   private lastFrame?: number;
   readonly canvas = this.renderer.domElement;
+  private readonly context: SceneContext;
 
   constructor(parent: HTMLElement, onLoss: () => void, mode: RenderQuality = 'auto') {
     this.capacity = {
@@ -36,10 +38,7 @@ export class WorkshopScene {
     this.canvas.className = 'kinetic-3d';
     this.canvas.setAttribute('aria-hidden', 'true');
     this.setVisible(false);
-    this.canvas.addEventListener('webglcontextlost', (event) => {
-      event.preventDefault();
-      onLoss();
-    });
+    this.context = new SceneContext(this.renderer, onLoss);
     parent.prepend(this.canvas);
     this.applyTier(qualityTier(mode, this.capacity));
   }
@@ -89,11 +88,12 @@ export class WorkshopScene {
   }
 
   dispose() {
-    this.batches.dispose();
-    this.grid?.removeFromParent();
-    this.grid?.dispose();
-    this.lights.dispose();
-    this.renderer.dispose();
-    this.canvas.remove();
+    this.context.dispose(() => {
+      this.batches.dispose();
+      disposeTerrainMeshes(this.scene);
+      this.grid?.removeFromParent();
+      this.grid?.dispose();
+      this.lights.dispose();
+    });
   }
 }

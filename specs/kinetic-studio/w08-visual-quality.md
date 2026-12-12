@@ -299,3 +299,22 @@ Test resized/mirrored Canvas marks, their bounds and rounded outline,
 plus planar/spatial slat displacement for stretched and shortened
 rotated conveyors. Include the focused tests in the independent render
 quality workflow; verify main and production separately.
+
+### 2026-12-13 W08/V01 scene disposal
+
+Conveyor parity #1925 passed all 23 focused rendering tests, W04 engine
+checks and Games check (5838 passed, one skipped) on `2252a836`.
+Site lint was blocked by independent Paint script formatting; catalogue
+depth smoke timed out on part placement. Do not claim a new release.
+
+A disposed workshop currently frees batches and lights but leaves cached
+terrain resources and does not explicitly release its WebGL context.
+Dispose terrain geometry and per-scene material caches, detach the context
+loss listener before intentional teardown, release the context, and make
+disposal idempotent. Genuine context loss still triggers fallback.
+Do not change active scenes, physics, rendering quality or editor behavior.
+
+Exercise repeated creation, actual rendering, disposal, and genuine context
+loss in the existing real Chromium evidence workflow. Verify terrain
+disposal with event-count regression tests. Keep production verification
+and manual device acceptance separate.

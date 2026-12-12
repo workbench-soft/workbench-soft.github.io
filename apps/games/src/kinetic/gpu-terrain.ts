@@ -5,7 +5,7 @@ import type { TerrainMaterial, TerrainPiece } from '../shared/machine-terrain-ty
 import { resolveTerrain } from '../shared/machine-terrain-resolve.ts';
 import { doorPosition } from '../shared/machine-terrain-door-pose.ts';
 import { terrainMarks } from './gpu-terrain-marks.ts';
-import { look, pieceMesh } from './gpu-terrain-mesh.ts';
+import { disposeTerrainLooks, look, pieceMesh } from './gpu-terrain-mesh.ts';
 
 type Built = { level: Level; group: Group; walls: Map<string, Mesh>; doors: { mesh: Mesh; piece: TerrainPiece }[] };
 const built = new WeakMap<Scene, Built>();
@@ -61,4 +61,12 @@ export function cutTerrain(scene: Scene, ids: ReadonlySet<string>, opacity: numb
     clear.opacity = opacity;
     mesh.material = ids.has(id) ? clear : solid;
   }
+}
+
+/** Final scene teardown releases the scene-local geometry and material cache. */
+export function disposeTerrainMeshes(scene: Scene) {
+  const entry = built.get(scene);
+  if (entry) dispose(entry);
+  built.delete(scene);
+  disposeTerrainLooks(scene);
 }
