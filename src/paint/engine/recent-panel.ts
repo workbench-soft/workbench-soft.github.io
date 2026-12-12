@@ -19,6 +19,7 @@ export function createRecentPanel({
   let request = 0;
   let entries: RecentEntry[] = [];
   let pending = false;
+  const has = (id: string) => entries.some((entry) => entry.id === id);
   const view = createRecentList(list, more, close, runAction, recovery, trigger.ownerDocument);
   let native = dialog
     ? bindNativeRecentPanel({ list, more, close, message, runAction, expand: view.expand, canDismiss: () => !pending })
@@ -64,8 +65,7 @@ export function createRecentPanel({
     },
   });
   async function runAction(action: string, id: string) {
-    if (pending || !popup.isOpen() || !entries.some((entry) => entry.id === id)) return;
-    if (action !== 'open' && action !== 'remove') return;
+    if (pending || !popup.isOpen() || !has(id) || (action !== 'open' && action !== 'remove')) return;
     const removing = action === 'remove';
     busy(true);
     status(removing ? 'Removing project…' : 'Opening project…');
@@ -95,6 +95,6 @@ export function createRecentPanel({
     isOpen: popup.isOpen,
     toggle: popup.toggle,
     subscribeOpen: popup.subscribeOpen,
-    has: (id: string) => entries.some((entry) => entry.id === id),
+    has,
   };
 }
