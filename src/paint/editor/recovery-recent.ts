@@ -14,10 +14,11 @@ export function initializeRecoveryRecent() {
     more: $('recentMore'),
     message: $('recentMessage'),
     recovery: recovery.recoveryView,
-    load: () =>
-      recovery.recoveryReady
-        ? recoveryRequest('readonly', (store) => readRecoveryDrafts(store, recovery.recoveryId))
-        : [],
+    load: async () => {
+      if (!recovery.recoveryReady) await recovery.recoveryStartup;
+      if (!recovery.recoveryReady) throw Error('Browser recovery storage is unavailable.');
+      return recoveryRequest('readonly', (store) => readRecoveryDrafts(store, recovery.recoveryId));
+    },
     onOpen: (id: string) => openProject(null, id),
     onRemove: async (id: string) => {
       if (!confirm('Permanently remove this local project and its edit history?')) return false;
@@ -27,5 +28,6 @@ export function initializeRecoveryRecent() {
     // Recent reports its own read errors without replacing the active autosave status.
     onError: () => {},
   });
-  recovery.refreshRecoveryDrafts = recovery.recentPanel.refresh;
+  // Document adoption must not wait for recovery startup; explicit Recent opens can wait.
+  recovery.refreshRecoveryDrafts = () => (recovery.recoveryReady ? recovery.recentPanel.refresh() : Promise.resolve(0));
 }

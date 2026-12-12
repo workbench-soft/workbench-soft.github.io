@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Paint: distinguish unavailable or pending recovery storage from an empty Recent list and keep manual project saving available.
+
 - Paint: prevent obsolete autosave failures from overwriting a paused or replaced document's recovery status.
 
 - Paint: keep local image creation and import independent of Recent-list read failures.
