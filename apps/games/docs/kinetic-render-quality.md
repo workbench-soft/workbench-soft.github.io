@@ -95,3 +95,10 @@ lifecycle in planar and spatial views. Spatial rings project their
 actual depth and shaped dimensions, keep a two CSS pixel outline,
 and stop requesting frames when fully offscreen or expired. Reduced
 motion and leaving edit mode cancel existing pulses as before.
+
+Unchanged Float32 instance transforms and tints no longer dirty their
+attributes. Pending active-prefix uploads survive culling until consumed;
+poses, counts and LOD changes refresh conservative bounds. The real
+Chromium lifecycle evidence includes a 240-body stationary camera-redraw
+and moving-body scenario, reporting scheduled instance attribute bytes.
+These counts exclude initial allocation and are not physical GPU timings.

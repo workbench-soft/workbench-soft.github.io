@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Kinetic skips unchanged instance matrix and tint uploads and redundant bounding-sphere updates.
+
 - Kinetic spatial missions show depth-aware placement and connection confirmation pulses, respecting reduced motion.
 
 - Kinetic releases spatial grid, gizmo, preview and cutaway resources with the workshop scene.
