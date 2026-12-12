@@ -1,3 +1,4 @@
+import { openFreeWorkshop } from './kinetic-free-workshop-fixture.ts';
 import { openPanel, selectPart } from './kinetic-panel-smoke-support.ts';
 import assert from 'node:assert/strict';
 import type { Page, WebSocket } from 'playwright';
@@ -36,11 +37,7 @@ export async function pulseButtonSmoke(a: Page, b: Page) {
   b.on('websocket', observe);
   try {
     await openPanel(a, 'inspector');
-    await a.getByRole('button', { name: 'New private workshop' }).click();
-    await a.waitForURL((url) => url.searchParams.get('room')?.startsWith('p-') === true);
-    await connected(a);
-    a.once('dialog', (dialog) => void dialog.accept());
-    await a.locator('#level').selectOption('-1');
+    await openFreeWorkshop(a);
     await clearWorkshop(a);
     const button = await place(a, 'manualButton', 'Pulse button', 100, 80);
     const latch = await place(a, 'toggleLatch', 'Toggle latch', 300, 80);

@@ -21,8 +21,6 @@ export async function clutchConnection(page: Page, from: string, to: string, cou
 }
 
 export async function clutchFixture(a: Page, b: Page) {
-  a.once('dialog', (dialog) => void dialog.accept());
-  await a.locator('#level').selectOption('-1');
   await clearWorkshop(a);
   const drive = await place(a, 'pulleyTorqueHeavy', 'High-torque motor pulley', 180, 300);
   const clutch = await place(a, 'lightFrictionClutch', 'Light friction clutch', 420, 300);

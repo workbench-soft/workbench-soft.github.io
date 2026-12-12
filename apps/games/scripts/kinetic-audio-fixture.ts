@@ -3,8 +3,6 @@ import type { Page, WebSocketRoute } from 'playwright';
 import { clearWorkshop, place } from './kinetic-smoke-helpers.ts';
 
 export async function audioFixture(page: Page) {
-  page.once('dialog', (dialog) => void dialog.accept());
-  await page.locator('#level').selectOption('-1');
   await clearWorkshop(page);
   await place(page, 'wheel', 'Motor wheel', 200, 150);
   await place(page, 'fan', 'Air blower', 450, 150);

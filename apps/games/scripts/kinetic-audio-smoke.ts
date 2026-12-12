@@ -1,3 +1,4 @@
+import { openFreeWorkshop, joinFreeWorkshop } from './kinetic-free-workshop-fixture.ts';
 import assert from 'node:assert/strict';
 import type { Browser } from 'playwright';
 import { connected } from './kinetic-smoke-helpers.ts';
@@ -23,10 +24,10 @@ export async function audioSmoke(browser: Browser, origin: string) {
     const errors: string[] = [];
     for (const page of [a, b]) page.on('pageerror', (error) => errors.push(error.message));
     const connections = [await audioConnection(a), await audioConnection(b)];
-    assert.equal((await a.goto(origin + '/games/kinetic/?new=1'))?.status(), 200);
+    await openFreeWorkshop(a, origin);
     await connected(a);
     await audioFixture(a);
-    assert.equal((await b.goto(a.url()))?.status(), 200);
+    await joinFreeWorkshop(a, b);
     await connected(b);
     console.log('Audio: desktop and touch mixer, local persistence and gesture gating');
     await audioControls(a, b);

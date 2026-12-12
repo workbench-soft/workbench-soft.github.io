@@ -1,3 +1,4 @@
+import { openFreeWorkshop } from './kinetic-free-workshop-fixture.ts';
 import { selectPart } from './kinetic-panel-smoke-support.ts';
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
@@ -19,12 +20,7 @@ export async function pneumaticSmoke(a: Page, b: Page, checkAccelerated3D = true
   const originals = [a.url(), b.url()];
   const { positions, stop } = watchPositions(b);
   try {
-    await a.getByRole('button', { name: 'New private workshop' }).click();
-    await a.waitForURL((url) => url.searchParams.get('room')?.startsWith('p-') === true);
-    await connected(a);
-    a.once('dialog', (dialog) => void dialog.accept());
-    await a.locator('#level').selectOption('-1');
-    await a.waitForFunction(() => (document.getElementById('level') as HTMLSelectElement).value === '-1');
+    await openFreeWorkshop(a);
     await clearWorkshop(a);
     const supply = await place(a, 'airCompressor', 'Air compressor', 120, 220);
     assert.match((await a.locator('#part-properties').textContent()) ?? '', /120 kPa/);

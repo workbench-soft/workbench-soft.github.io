@@ -46,7 +46,7 @@ export async function groupSmoke(source: Page, peer: Page) {
     await connected(a);
     assert.equal((await b.goto(a.url()))?.status(), 200);
     await connected(b);
-    const ids = await groupFixture(a, watches);
+    const ids = await groupFixture(a, b, watches);
     await groupSelectionSmoke(a, b, watches, ids);
     await groupCameraSmoke(a, watches[0], ids);
     await groupMoveSmoke(a, watches, ids);
