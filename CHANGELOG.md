@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Paint: retain keyboard focus after removing a recent project, including the final row.
+
 - Paint: distinguish a committed Recent project deletion from a failed subsequent list refresh.
 
 - Paint: keep autosave active for new artwork when the startup Recent list or previous project recovery fails.
