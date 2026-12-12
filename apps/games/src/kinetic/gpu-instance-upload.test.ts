@@ -21,9 +21,7 @@ describe('GPU active instance uploads', () => {
     const nodes = meshes(scene);
     expect(nodes.length).toBeGreaterThanOrEqual(10);
     expect(nodes.every((mesh) => mesh.count > 0)).toBe(true);
-    expect(nodes.map((mesh) => mesh.instanceMatrix.updateRanges)).toEqual(
-      nodes.map((mesh) => prefix(mesh.count, 16)),
-    );
+    expect(nodes.map((mesh) => mesh.instanceMatrix.updateRanges)).toEqual(nodes.map((mesh) => prefix(mesh.count, 16)));
     const bodies = nodes.filter((mesh) => mesh.instanceColor !== null);
     expect(bodies).toHaveLength(4);
     expect(bodies.map((mesh) => mesh.instanceColor!.updateRanges)).toEqual(
@@ -69,8 +67,11 @@ describe('GPU active instance uploads', () => {
     batches.update([part('ball', 'ball', 0, 0, 0)]);
     const mesh = meshes(scene)[0]!;
     const attributes = [mesh.instanceMatrix, mesh.instanceColor!];
-    const bytes = attributes.reduce((sum, attribute) =>
-      sum + attribute.updateRanges.reduce((total, range) => total + range.count * attribute.array.BYTES_PER_ELEMENT, 0), 0);
+    const bytes = attributes.reduce(
+      (sum, attribute) =>
+        sum + attribute.updateRanges.reduce((total, range) => total + range.count * attribute.array.BYTES_PER_ELEMENT, 0),
+      0,
+    );
     expect(bytes).toBe(76);
     expect(attributes.reduce((sum, attribute) => sum + attribute.array.byteLength, 0)).toBeGreaterThan(bytes * 200);
     batches.dispose();

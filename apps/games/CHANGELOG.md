@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Kinetic 3D uploads only active instance data instead of each batch's full reserved buffer during animation.
+
 - Kinetic uses the same catalogue material classes in 2D and 3D, including named variants; shading follows the actual length of stretched parts.
 
 - Kinetic opens Free Workshop from the main menu instead of replacing a mission from the parts library or mission picker. Mission stock stays focused on the current task.
