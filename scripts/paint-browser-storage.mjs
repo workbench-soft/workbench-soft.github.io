@@ -7,6 +7,7 @@ import { verifyRecentRefreshFailure } from './paint-browser-recent-refresh-failu
 import { verifyStartupRecoveryFailure } from './paint-browser-startup-recovery.mjs';
 import { verifyRecoveryBlobFallback } from './paint-browser-recovery-blob-fallback.mjs';
 import { verifyRecentRemovalFocus } from './paint-browser-recent-removal-focus.mjs';
+import { verifyRecoveryQuota } from './paint-browser-recovery-quota.mjs';
 
 export async function verifyRecovery(page) {
   const result = await page.evaluate(async () => {
@@ -62,5 +63,6 @@ export async function verifyRecovery(page) {
   await verifyStartupRecoveryFailure(page.context().browser(), page.url());
   await verifyRecoveryBlobFallback(page.context().browser(), page.url());
   await verifyRecentRemovalFocus(page.context().browser(), page.url());
+  await verifyRecoveryQuota(page.context().browser(), page.url());
   if (process.env.PAINT_BROWSER_DIST === '1') await verifyRecentBusySettings(page.context().browser(), page.url());
 }

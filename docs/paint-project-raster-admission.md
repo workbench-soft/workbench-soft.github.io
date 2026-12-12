@@ -199,3 +199,21 @@ passed in all three editor modes in the [hosted browser job](https://github.com/
 Firefox and WebKit cold restart passed. The shared Pages and service line
 gates failed on an unrelated Kinetic source file, since corrected on main;
 actual deployment of that revision remains unverified.
+
+### Quota failure and independent manual recovery (P10.2)
+
+After a durable checkpoint, the browser regression injects a persistent
+QuotaExceededError at the native IndexedDB project put boundary. It checks
+that the old records stay unchanged, that the dirty artwork remains editable,
+and that cancelling a replacement after a failed forced save preserves both
+history directions. An explicit portable project download is reopened in a
+fresh browser context and compared for exact pixels and complete exported
+metadata, including retained original raster and hidden editable text.
+The fault is injected, not physical disk exhaustion. Hosted verification
+remains pending.
+
+The shared formatting repair [#1931](https://github.com/workbench-soft/workbench-soft.github.io/pull/1931)
+passed the [Pages deployment](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48987128604/job/150673703829),
+[service deployment](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48987128609/job/150673598977)
+and [browser suite](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48987128629)
+on revision `9b571c7676ad63b9fb8d69d39ff5748dfd4581bf`.
