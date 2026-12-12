@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { drag } from './paint-browser-move.mjs';
+import { verifyLayerDrag } from './paint-browser-layer-drag.mjs';
 
 export async function verifyReactLayers(browser, url) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
@@ -45,6 +46,7 @@ export async function verifyReactLayers(browser, url) {
     await page.keyboard.press('Escape');
     assert.equal(await dialog.isVisible(), false);
     assert.equal(await active.locator('.layer-select span').textContent(), 'Ink layer');
+    await verifyLayerDrag(page, list);
     // Track the real thumbnail canvases rather than component render counts.
     await page.evaluate(() => {
       const rows = [...document.querySelectorAll('#layerList .layer-row')];
