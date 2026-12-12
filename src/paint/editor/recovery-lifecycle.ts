@@ -44,6 +44,7 @@ export function initRecovery(reconnect = false) {
     setReady(ready) {
       recovery.recoveryReady = ready;
       if (!ready) {
+        recovery.recoveryDb = undefined;
         recovery.autosave.reset();
         refreshDirtyState();
       }
