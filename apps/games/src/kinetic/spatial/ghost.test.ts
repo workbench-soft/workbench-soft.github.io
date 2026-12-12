@@ -1,19 +1,16 @@
 import { Ray, Vector3 } from 'three';
 import { describe, expect, it } from 'vitest';
 import { armPlacement, changePlacementAngle, placementDraft } from '../placement-draft.ts';
-import type { EditorState } from '../state.ts';
+import { placementState } from '../placement-test-support.ts';
 import { activeGhost } from './ghost.ts';
 import { updateGhost } from './pick.ts';
 import { spatialSession } from './session.ts';
 
 function state() {
-  return {
-    placement: 'ramp',
-    level: -999,
-    gridStep: 0,
-    design: { parts: [], links: [], space: 'spatial' },
-    current: new Map(),
-  } as unknown as EditorState;
+  const s = placementState();
+  s.design = { parts: [], links: [], space: 'spatial' };
+  s.current.clear();
+  return s;
 }
 const hit = new Ray(new Vector3(360, -100, 100), new Vector3(0, 1, 0));
 const miss = new Ray(new Vector3(360, -100, 100), new Vector3(0, 0, 1));

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Kinetic spatial placement ghosts match the actual seated pose and current room, inventory and collision validation.
+
 - Kinetic aligns spatial cutaways with the actual front, top and side projections.
 
 - Kinetic shows readable circuit marks in spatial views, respecting depth cuts and opaque occluders.

@@ -2,6 +2,7 @@ import type { Part } from '../../shared/machine.ts';
 import { browserStorage } from '../library-preferences.ts';
 import type { EditorState } from '../state.ts';
 import type { Refusal } from './overlap.ts';
+import type { Solid } from './solid.ts';
 import type { SpatialGroupDrag } from './group-drag.ts';
 import type { Axis, Quat, Vec3 } from './types.ts';
 import { decodeSpatialView, encodeSpatialView, SPATIAL_VIEW_KEY, type SavedSpatialView } from './view-store.ts';
@@ -9,7 +10,14 @@ import { decodeSpatialView, encodeSpatialView, SPATIAL_VIEW_KEY, type SavedSpati
 /** Floor of a spatial mission: the bottom edge of the planar board, so migrated designs stand on it. */
 export const FLOOR_Y = 620;
 
-export type Ghost = { center: Vec3; q: Quat; refusal: Refusal | null; context: string };
+export type Ghost = {
+  center: Vec3;
+  q: Quat;
+  solid: Solid;
+  reason: string;
+  refusal: Refusal | null;
+  context: string;
+};
 export type Drag =
   | { mode: 'move'; pointer: number; base: Part; grab: Vec3; moved: boolean; group?: SpatialGroupDrag }
   | { mode: 'height'; pointer: number; base: Part; y: number; moved: boolean; group?: SpatialGroupDrag }
