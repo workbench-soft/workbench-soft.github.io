@@ -2,15 +2,12 @@ import { vi } from 'vitest';
 
 export function recoveryStartupFixture() {
   const database = {};
-  const state = { hasOriginal: false, busy: false, generation: Symbol(), enabled: true };
+  const state = { hasOriginal: false, busy: false, generation: Symbol() };
   let unavailable: (() => void) | undefined;
   const ports = {
     preference: vi.fn((): string | null => null),
     generation: () => state.generation,
-    setEnabled: vi.fn((enabled: boolean) => {
-      state.enabled = enabled;
-    }),
-    enabled: () => state.enabled,
+    setEnabled: vi.fn(),
     openDatabase: vi.fn(async (callback: () => void) => {
       unavailable = callback;
       return database;
