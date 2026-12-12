@@ -1,6 +1,7 @@
 import { recovery } from './state-recovery.js';
 import { $ } from './dom.js';
 import { openProject } from './project-open.js';
+import { initRecovery } from './recovery-lifecycle.js';
 import { recoveryRequest } from './project-save.js';
 import { createRecentPanel } from '../../../public/paint/modules/recent-panel.js';
 import { readRecoveryDrafts, deleteRecoveryProject } from '../engine/recovery-drafts.js';
@@ -15,7 +16,13 @@ export function initializeRecoveryRecent() {
     message: $('recentMessage'),
     recovery: recovery.recoveryView,
     load: async () => {
-      if (!recovery.recoveryReady) await recovery.recoveryStartup;
+      if (!recovery.recoveryReady) {
+        const pending = recovery.recoveryStartup;
+        await pending;
+        if (!recovery.recoveryReady && pending === recovery.recoveryStartup)
+          recovery.recoveryStartup = initRecovery(true);
+        await recovery.recoveryStartup;
+      }
       if (!recovery.recoveryReady) throw Error('Browser recovery storage is unavailable.');
       return recoveryRequest('readonly', (store) => readRecoveryDrafts(store, recovery.recoveryId));
     },
