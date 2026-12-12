@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Paint: distinguish a committed Recent project deletion from a failed subsequent list refresh.
+
 - Paint: keep autosave active for new artwork when the startup Recent list or previous project recovery fails.
 
 - The live Sky Altar sky loads its fonts, and /.well-known/security.txt is served: the Pages upload keeps dot folders.
