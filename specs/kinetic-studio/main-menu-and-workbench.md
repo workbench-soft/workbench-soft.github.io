@@ -1,0 +1,77 @@
+# Kinetic: simple main menu and focused workbench
+
+## Product contract (2026-12-12)
+
+Kinetic is a single-player-first construction game. Cooperation is optional
+inside a workshop, not a separate mode or a mandatory lobby. The first screen
+is a full page menu, not a modal over a running editor.
+
+### Main menu
+
+- Start with four choices: Campaigns, Free workshop, Lessons, Challenges.
+- Offer Continue only when there is real saved work. Projects, achievements
+  and settings are secondary destinations, not requirements to start playing.
+- Choosing Campaigns shows the five independent routes with progress and
+  trophies. A player can start or resume any route independently. Inside a
+  route, prefer the next unfinished mission and allow completed missions to
+  be replayed. Skipped or co-op-ahead missions must not imply earlier credit.
+- Lessons can be chosen in any order; use independent practice workshops.
+  Guided practice is optional, never a first-visit interruption.
+- Free workshop opens an empty independent blueprint with the entire catalog
+  available. The technical scene limit remains valid; no mission goal.
+- Challenges offer standalone puzzles, generated challenges and community
+  missions without the campaign ordering requirement.
+- Never initialize physics, a canvas, a socket, or a private room merely by
+  viewing the menu. Explicit room, draft and invitation links still bypass it.
+- Home is reachable from every workshop. Wait for durable save and a safe
+  editing state before leaving; do not discard a design or stop a peer's run.
+  Browser Back and direct links must continue to work.
+
+### Workbench hierarchy
+
+1. The canvas and the parts palette are the primary experience. The palette
+   is open on a fresh wide-screen session; its mobile button is always visible.
+2. In a mission, show only supplied kinds by default, including the remaining
+   stock per kind. Exhausted kinds remain visible but cannot be placed.
+   Mission inventory is enforced by the same authoritative edit rules online
+   and locally. A free workshop has access to every supported kind.
+3. The visible editing rail keeps Add parts, direct placement, selection,
+   Undo/Redo, Connect when relevant, and Run/Reset easy to reach. Display
+   the current mission goal compactly. Do not duplicate controls unnecessarily.
+4. Inspector starts collapsed on a focused fresh session. One clearly named
+   button opens it. Present named sections for construction, connections,
+   precision, simulation, project recovery and keyboard shortcuts. A section
+   expands inline; avoid chains of dialogs or three-level menus.
+5. Context actions (settings of a selected part, compatible connectors,
+   backups, invitations) reveal the relevant panel and focus the exact control.
+   Do not make a player scroll past unrelated advanced tools to find it.
+6. Do not automatically open every panel or hide advanced functionality.
+   Respect explicit local panel preferences, keyboard navigation, touch,
+   reduced motion, and WCAG 2.2 AA. On small screens, at most one panel
+   overlays the board; the main rail remains reachable.
+
+### Optional cooperative campaigns
+
+The host can invite a friend into a private room from the workbench. Personal
+campaign completions are independent. If the players have different progress,
+offer the earliest missing shared mission in a separate room or continue the
+host's current mission; no automatic credit for skipped missions. A valid
+shared win awards eligible participants actual mission credit only. Joining,
+leaving, or replaying never erases another participant's progress.
+
+### Implementation checkpoints
+
+- M01: standalone menu route and normal Games entry, independent launchers,
+  saved campaign resume, optional lessons and generated challenges. Home
+  uses the existing durable-save guard. Add menu and route acceptance.
+- M02: canonical bare Kinetic route becomes the menu; audit native entry,
+  legacy URLs and browser smoke setup so explicit project links still work.
+- M03: consolidate in-workshop campaign/explorer entry points, strict
+  progression, complete projects/achievement/settings destinations and
+  cooperative progress-choice workflow. Preserve community and recovery tools.
+- M04: validate focused workbench on 320px phones, tablets and desktop,
+  including selection, inventory counts, keyboard-only access, screen readers
+  and physical touch. Measure actual novice task success, not just test counts.
+
+This specification supersedes the old default editor-first landing in
+[product-flow.md](product-flow.md) and [first-run-experience.md](first-run-experience.md).

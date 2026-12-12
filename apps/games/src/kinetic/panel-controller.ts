@@ -14,8 +14,9 @@ export class PanelController {
   constructor(
     public changed: () => void,
     private storage?: Storage,
+    focused = false,
   ) {
-    this.preferences = readPanelPreferences(storage);
+    this.preferences = readPanelPreferences(storage, focused);
   }
   get model() {
     return {

@@ -1,0 +1,94 @@
+body.kinetic-menu-page {
+  display: block;
+  min-height: 100dvh;
+  height: auto;
+  overflow: auto;
+}
+.main-menu {
+  display: grid;
+  gap: 18px;
+  width: min(100%, 820px);
+  margin-inline: auto;
+  padding: clamp(16px, 4vw, 40px);
+}
+.main-menu h1 {
+  margin: 0;
+  color: #e2f5e9;
+  font-size: clamp(28px, 5vw, 44px);
+  overflow-wrap: anywhere;
+}
+.menu-lead {
+  color: #b9cbd8;
+  margin: 0;
+  font-size: 1.2rem;
+}
+.menu-modes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.menu-mode {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding: 20px;
+  text-align: start;
+  background: #20313e;
+  border-color: #587281;
+  min-height: 146px;
+  overflow-wrap: anywhere;
+}
+.menu-mode[data-menu-mode='campaigns'] {
+  background: #29483e;
+  border-color: #83b5a0;
+}
+.menu-mode strong {
+  font-size: 1.3rem;
+}
+.menu-mode-icon {
+  font-size: 2rem;
+  color: #b8f1c7;
+}
+.menu-mode > span:last-child {
+  color: #c0d3df;
+  line-height: 1.4;
+}
+.menu-continue {
+  min-height: 52px;
+}
+.menu-secondary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.menu-secondary button,
+.main-menu > button,
+.menu-projects button {
+  min-height: 44px;
+}
+.main-menu .campaign-series-card {
+  display: grid;
+  width: 100%;
+  gap: 10px;
+  min-height: 120px;
+  text-align: start;
+}
+.menu-projects {
+  display: grid;
+  gap: 8px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.menu-projects button {
+  width: 100%;
+  text-align: start;
+}
+@media (max-width: 520px) {
+  .menu-modes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .menu-mode {
+    min-height: 100px;
+  }
+}

@@ -20,6 +20,7 @@ import { setupOffline } from './offline-client.ts';
 import { bindTutorial } from './tutorial-bootstrap.ts';
 import { consumeTutorialWelcome } from './tutorial-replay.ts';
 import { bindStarterHint } from './starter-hint.ts';
+import { bindMainMenu } from './menu-return.ts';
 
 export function start() {
   const board = el<HTMLCanvasElement>('board');
@@ -52,6 +53,7 @@ export function start() {
   bindStarterHint(state);
   inspector(state);
   bindTutorial(state, firstVisit);
+  bindMainMenu(state);
   void setupOffline();
   if (local) void startLocalEditor(state, id);
   else {

@@ -1,0 +1,33 @@
+---
+import { asset } from '../site/routes.ts';
+import '../styles/kinetic.css';
+import '../styles/kinetic/main-menu.css';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#111923" />
+    <title>Kinetic Studio</title>
+  </head>
+  <body class="kinetic-menu-page">
+    <main id="kinetic-main-menu" data-editor={asset('/kinetic/')}>
+      <h1>KINETIC</h1>
+    </main>
+    <script>
+      import { h, render } from 'preact';
+      import { KineticMainMenu } from '../components/kinetic/KineticMainMenu.tsx';
+      import { bindLanguageSetting } from '../kinetic/language-control.ts';
+      import { loadMissionText } from '../kinetic/mission-text.ts';
+      const root = document.getElementById('kinetic-main-menu');
+      const lang = bindLanguageSetting();
+      await loadMissionText(lang);
+      if (root?.dataset.editor) {
+        const editor = new URL(root.dataset.editor, location.origin);
+        editor.searchParams.set('lang', lang);
+        render(h(KineticMainMenu, { editor }), root);
+      }
+    </script>
+  </body>
+</html>

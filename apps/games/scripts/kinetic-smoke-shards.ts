@@ -1,5 +1,6 @@
 import { cableCatalogueSmoke } from './kinetic-cable-catalogue-smoke.ts';
 import { campaignSessionSmoke } from './kinetic-campaign-session-smoke.ts';
+import { mainMenuSmoke } from './kinetic-main-menu-smoke.ts';
 import type { Browser } from 'playwright';
 import { cameraSmoke } from './kinetic-camera-smoke.ts';
 import { mechanicalSnapSmoke } from './kinetic-mechanical-snap-smoke.ts';
@@ -47,6 +48,7 @@ export const smokeShards: Record<string, Shard> = {
       await arrangeSmoke(a);
     });
     await savedGroupsSmoke(browser, origin);
+    await mainMenuSmoke(browser, origin);
     await campaignSessionSmoke(browser, origin);
   },
   async catalogue(browser, origin) {
