@@ -528,3 +528,24 @@ and transparent occluders. Repair the identified formatting and
 instrument the failing keyboard acceptance scenario with verified
 focus, outgoing run-switch and authoritative receipt diagnostics,
 without retrying the press or weakening the assertion.
+
+### 2026-12-13 W08/V01 orthographic cutaway alignment
+
+PR #1950 passed 61 focused rendering tests and both W04 engines.
+Games/Pages were blocked by no-unmodified-loop-condition in the
+new receipt diagnostic. Editor acceptance reached group translation:
+native drag and ArrowRight each committed once, both peers reached
+revision 11, but Shift+ArrowUp arrived while IndexedDB was settling
+the previous edit. The notice explicitly reported the busy outbox.
+Use the existing polling helper for receipts and wait on the public
+saved status between deliberate sequential group gestures; retain
+the exact delta, one-command, one-revision and peer-state assertions.
+
+Spatial part and terrain cutaways currently cast from the centre
+of the camera even in front/top/side projections. Orthographic
+sight lines are parallel, so off-centre targets can remain obscured
+while unrelated objects turn transparent. Align the cutaway ray's
+origin with the target along the projection plane; preserve the
+perspective eye and current live door transforms. Verify all three
+projection directions and actual off-axis body/terrain occlusion.
+No changes to the physical model, hit testing or command protocol.
