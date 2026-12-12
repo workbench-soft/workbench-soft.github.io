@@ -24,6 +24,7 @@ jobs:
           node --input-type=module <<'NODE'
           import { execFileSync } from 'node:child_process';
           import { readFileSync } from 'node:fs';
+          import { gzipSync } from 'node:zlib';
           const paths = ['public/paint/editor-engine.js', 'public/paint/modules/recent-panel.js'];
           const changed = execFileSync('git', ['diff', '--name-only'], { encoding: 'utf8' }).trim().split('\n');
           if (changed.some(path => !paths.includes(path))) throw new Error('Unexpected generated files: ' + changed.join(', '));
@@ -36,6 +37,7 @@ jobs:
             while (suffix < before.length - prefix && suffix < after.length - prefix &&
               before[before.length - suffix - 1] === after[after.length - suffix - 1]) suffix++;
             const delta = after.slice(prefix, after.length - suffix);
+            console.log('PAINT_GZIP ' + JSON.stringify({ path, before: gzipSync(before).byteLength, after: gzipSync(after).byteLength }));
             const sha = execFileSync('git', ['hash-object', path], { encoding: 'utf8' }).trim();
             console.log('PAINT_GENERATED_META ' + JSON.stringify({ path, prefix, suffix, sha, length: after.length, chunks: Math.ceil(delta.length / 3000) }));
             for (let i = 0; i < delta.length; i += 3000) {
