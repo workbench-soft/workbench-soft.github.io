@@ -15,11 +15,15 @@ async function closeAfterProjectRead(page, id) {
       const tx = this.transaction;
       if (tx.db.name === 'workbench-paint-recovery' && this.name === 'drafts' && value === key) {
         IDBObjectStore.prototype.get = get;
-        tx.addEventListener('complete', () => {
-          tx.db.close();
-          tx.db.dispatchEvent(new Event('close'));
-          window.paintRecoveryClosedAfterRead = true;
-        }, { once: true });
+        tx.addEventListener(
+          'complete',
+          () => {
+            tx.db.close();
+            tx.db.dispatchEvent(new Event('close'));
+            window.paintRecoveryClosedAfterRead = true;
+          },
+          { once: true },
+        );
       }
       return request;
     };
@@ -27,7 +31,10 @@ async function closeAfterProjectRead(page, id) {
 }
 
 const saved = (page, name) =>
-  page.waitForFunction((project) => document.querySelector('#recoveryStatus').textContent.startsWith('Saved locally: ' + project + '.'), name);
+  page.waitForFunction(
+    (project) => document.querySelector('#recoveryStatus').textContent.startsWith('Saved locally: ' + project + '.'),
+    name,
+  );
 
 export async function verifyRecoveryReadClose(browser, url) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
@@ -58,11 +65,15 @@ export async function verifyRecoveryReadClose(browser, url) {
     await dialog.waitFor({ state: 'hidden' });
     assert.deepEqual(await readAdmissionPixels(page), before);
     assert.match(await page.locator('#recoveryStatus').textContent(), /^Local autosave failed/);
-    assert.equal(await page.evaluate(() => {
-      const event = new Event('beforeunload', { cancelable: true });
-      window.dispatchEvent(event);
-      return event.defaultPrevented;
-    }), true, 'restored artwork with an invalidated connection retains unload protection');
+    assert.equal(
+      await page.evaluate(() => {
+        const event = new Event('beforeunload', { cancelable: true });
+        window.dispatchEvent(event);
+        return event.defaultPrevented;
+      }),
+      true,
+      'restored artwork with an invalidated connection retains unload protection',
+    );
     assert.deepEqual(await durableRecord(page), other);
     await recent.click();
     await saved(page, 'read-close.paint.json');
