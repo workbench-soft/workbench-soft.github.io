@@ -6,8 +6,16 @@ export const REFERENCE_ORIGIN = { x: 80, y: 50 } as const;
 
 // The ten mechanical references in docs/kinetic-art-bible.md, in reading order.
 export const REFERENCE_KINDS = [
-  'crate', 'domino', 'timber', 'wheel', 'gearLarge',
-  'pulleyLarge', 'lever', 'conveyor', 'andGate', 'hamster',
+  'crate',
+  'domino',
+  'timber',
+  'wheel',
+  'gearLarge',
+  'pulleyLarge',
+  'lever',
+  'conveyor',
+  'andGate',
+  'hamster',
 ] as const satisfies readonly Kind[];
 
 export function referenceParts(): Part[] {
@@ -25,7 +33,9 @@ export function changedPixels(before: Uint8ClampedArray, after: Uint8ClampedArra
   if (before.length !== after.length || before.length % 4) throw new Error('Mismatched reference images');
   let changed = 0;
   for (let i = 0; i < before.length; i += 4) {
-    const distance = Math.abs(before[i]! - after[i]!) + Math.abs(before[i + 1]! - after[i + 1]!) +
+    const distance =
+      Math.abs(before[i]! - after[i]!) +
+      Math.abs(before[i + 1]! - after[i + 1]!) +
       Math.abs(before[i + 2]! - after[i + 2]!);
     if (distance >= 24) changed++;
   }

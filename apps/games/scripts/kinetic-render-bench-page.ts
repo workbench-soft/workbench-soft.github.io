@@ -30,21 +30,26 @@ function view(zoom: 'fit' | 'close') {
 async function measure(module: SceneModule, tier: RenderQuality, zoom: 'fit' | 'close', count: number, frames: number) {
   let lost = false;
   const scene = new module.WorkshopScene(document.body, () => (lost = true), tier);
-  scene.setVisible(true);
-  const gl = (scene.canvas.getContext('webgl2') ?? scene.canvas.getContext('webgl'))!;
-  const pixel = new Uint8Array(4);
-  const parts = fixture(count);
   const times: number[] = [];
-  for (let frame = 0; frame < 20 + frames; frame++) {
-    for (const [i, part] of parts.entries()) part.a = Math.sin(frame / 9 + i) * 0.4;
-    const start = performance.now();
-    scene.render(parts, view(zoom), true, start);
-    gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel);
-    if (frame >= 20) times.push(performance.now() - start);
-    await new Promise(requestAnimationFrame);
+  try {
+    scene.setVisible(true);
+    const gl = scene.canvas.getContext('webgl2');
+    if (!gl) throw new Error('WebGL2 unavailable during benchmark');
+    const pixel = new Uint8Array(4);
+    const parts = fixture(count);
+    const camera = view(zoom);
+    for (let frame = 0; frame < 20 + frames; frame++) {
+      for (const [i, part] of parts.entries()) part.a = Math.sin(frame / 9 + i) * 0.4;
+      const start = performance.now();
+      scene.render(parts, camera, true, start);
+      gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel);
+      if (frame >= 20) times.push(performance.now() - start);
+      await new Promise(requestAnimationFrame);
+    }
+    if (lost || gl.isContextLost() || gl.getError() !== gl.NO_ERROR) throw new Error('WebGL benchmark failed');
+  } finally {
+    scene.dispose();
   }
-  scene.dispose();
-  if (lost) throw new Error('WebGL context lost during the bench');
   times.sort((a, b) => a - b);
   const stats: Stats = {
     tier,

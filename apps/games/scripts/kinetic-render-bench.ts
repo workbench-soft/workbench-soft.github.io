@@ -5,6 +5,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { chromium } from 'playwright';
+import type { captureReferenceSheets } from './kinetic-render-reference-page.ts';
 
 const here = fileURLToPath(new URL('..', import.meta.url));
 const flag = (name: string) => {
@@ -48,15 +49,18 @@ try {
   if (references) {
     mkdirSync(references, { recursive: true });
     const sheets = await page.evaluate(() =>
-      (window as unknown as { kineticReferences: typeof import('./kinetic-render-reference-page.ts').captureReferenceSheets }).kineticReferences(),
+      (window as Window & { kineticReferences: typeof captureReferenceSheets }).kineticReferences(),
     );
-    for (const sheet of sheets) writeFileSync(resolve(references, sheet.name + '.png'), Buffer.from(sheet.png.split(',')[1]!, 'base64'));
-    writeFileSync(resolve(references, 'reference-pixels.json'), JSON.stringify(sheets.map(({ name, counts }) => ({ name, counts })), null, 2) + '\n');
+    for (const sheet of sheets)
+      writeFileSync(resolve(references, sheet.name + '.png'), Buffer.from(sheet.png.split(',')[1]!, 'base64'));
+    const counts = sheets.map(({ name, counts }) => ({ name, counts }));
+    writeFileSync(resolve(references, 'reference-pixels.json'), JSON.stringify(counts, null, 2) + '\n');
   }
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
   const roots: [string, string][] = [['change', '']];
   if (baseline) roots.push(['baseline', '/@fs/' + resolve(baseline, 'apps/games').replaceAll('\\', '/')]);
   const report: Record<string, unknown> = {
+    release: process.env.GITHUB_SHA ?? null,
     parts: count,
     framesPerSample: frames,
     viewport: '390x844 CSS px, DPR 3',

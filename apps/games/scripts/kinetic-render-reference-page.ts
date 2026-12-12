@@ -5,10 +5,13 @@ import { projection } from '../src/kinetic/camera.ts';
 import { WorkshopScene } from '../src/kinetic/scene.ts';
 import type { RenderTier } from '../src/kinetic/scene-quality.ts';
 import {
-  changedPixels, referenceParts, referenceRegion, REFERENCE_WIDTH as width,
-  REFERENCE_HEIGHT as height, REFERENCE_ORIGIN as origin,
+  changedPixels,
+  referenceParts,
+  referenceRegion,
+  REFERENCE_WIDTH as width,
+  REFERENCE_HEIGHT as height,
+  REFERENCE_ORIGIN as origin,
 } from './kinetic-render-reference.ts';
-
 function canvas() {
   const c = document.createElement('canvas');
   c.width = width;
@@ -17,14 +20,12 @@ function canvas() {
   if (!g) throw new Error('Reference Canvas unavailable');
   return g;
 }
-
 function samples(g: CanvasRenderingContext2D, parts: Part[]) {
   return parts.map((p) => {
     const r = referenceRegion(p);
     return g.getImageData(r.x, r.y, r.width, r.height).data;
   });
 }
-
 function evidence(g: CanvasRenderingContext2D, parts: Part[], before: Uint8ClampedArray[]) {
   return samples(g, parts).map((after, i) => {
     const changed = changedPixels(before[i]!, after);
@@ -32,14 +33,12 @@ function evidence(g: CanvasRenderingContext2D, parts: Part[], before: Uint8Clamp
     return { kind: parts[i]!.kind, changed };
   });
 }
-
 function captions(g: CanvasRenderingContext2D, parts: Part[]) {
   g.fillStyle = '#e7f0fc';
   g.font = '16px system-ui';
   g.textAlign = 'center';
   for (const p of parts) g.fillText(PARTS[p.kind].name, p.x + origin.x, p.y + origin.y + 100);
 }
-
 function canvasSheet(parts: Part[]) {
   const g = canvas();
   g.fillStyle = '#132433';
@@ -48,8 +47,15 @@ function canvasSheet(parts: Part[]) {
   g.save();
   g.translate(origin.x, origin.y);
   const context = {
-    g, orbit: false, yaw: 0, pitch: 0, scale: 1, selected: '',
-    selectedIds: new Set<string>(), firstLink: '', signals: new Set<string>(),
+    g,
+    orbit: false,
+    yaw: 0,
+    pitch: 0,
+    scale: 1,
+    selected: '',
+    selectedIds: new Set<string>(),
+    firstLink: '',
+    signals: new Set<string>(),
   };
   for (const p of parts) shape(context, p);
   g.restore();
@@ -57,12 +63,12 @@ function canvasSheet(parts: Part[]) {
   captions(g, parts);
   return { name: 'canvas', counts, png: g.canvas.toDataURL() };
 }
-
 function gpuSheet(parts: Part[], tier: RenderTier, orbit = false) {
   const g = canvas();
   let lost = false;
   const scene = new WorkshopScene(document.body, () => (lost = true), tier);
-  const yaw = orbit ? 0.32 : 0, pitch = orbit ? 0.38 : 0;
+  const yaw = orbit ? 0.32 : 0;
+  const pitch = orbit ? 0.38 : 0;
   const view = { width, height, scale: 1, ox: origin.x, oy: origin.y, yaw, pitch, roll: 0 };
   try {
     scene.setVisible(true);
@@ -87,9 +93,7 @@ function gpuSheet(parts: Part[], tier: RenderTier, orbit = false) {
     scene.dispose();
   }
 }
-
 export function captureReferenceSheets() {
   const parts = referenceParts();
-  return [canvasSheet(parts), gpuSheet(parts, 'low'), gpuSheet(parts, 'medium'), gpuSheet(parts, 'high'),
-    gpuSheet(parts, 'high', true)];
+  return [canvasSheet(parts), ...(['low', 'medium', 'high'] as const).map((tier) => gpuSheet(parts, tier)), gpuSheet(parts, 'high', true)];
 }
