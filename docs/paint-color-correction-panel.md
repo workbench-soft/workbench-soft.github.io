@@ -178,3 +178,18 @@ the three runs in pair order. The browser ran in a shared container and the inpu
 
 P25.8 remains open. Repeat on documented desktop and mobile reference devices
 and measure presentation, selection and composition previews, and full-size Apply and export.
+
+## Full-resolution sRGB encoding
+
+Preview and full-size rendering share a 4,097-byte lookup for final sRGB encoding.
+When both ends of a linear-light interval round to the same byte, encoding uses
+that byte. Intervals that cross a rounding boundary use the original transfer
+function. The regression compares exact bytes across the interval, all byte
+boundaries, the transfer-function junction and out-of-range inputs.
+
+On Linux 6.18.64 with Node 24.24.0, five alternating measured runs used a
+deterministic 8 MP mixed-alpha raster, a non-neutral basic recipe at 80% strength
+and reused output buffers. Median renderer time fell from 2,657 to 2,075 ms with
+no mask and from 2,073 to 1,625 ms with a varying 8-bit mask. All 32 million
+RGBA bytes matched the baseline in every run. These timings cover the renderer
+only. Reference-device frame rate and end-to-end latency remain open.
