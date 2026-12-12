@@ -2,7 +2,7 @@ import { signalState } from '../machine-signal-graph.ts';
 import type { Body } from '../machine.ts';
 
 const kept = new WeakMap<Body[], ReturnType<typeof signalState>>();
-const sortedIds = (items: Body[]) => items.map((part) => part.id).sort();
+const sortedIds = (items: Body[]) => items.map((part) => part.id).toSorted();
 
 export function spatialSensorState(items: Body[]) {
   const state = kept.get(items) ?? signalState(items);

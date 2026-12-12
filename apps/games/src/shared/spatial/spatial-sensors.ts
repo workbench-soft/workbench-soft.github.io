@@ -1,7 +1,6 @@
 import type { Collider, RigidBody, World } from '@dimforge/rapier3d-deterministic-compat';
 import { PARTS, type Body } from '../machine.ts';
 import type { SpatialEntry } from './spatial-body.ts';
-
 import { spatialSensorState } from './spatial-sensor-state.ts';
 
 /** Optical, contact, limit and pressure sensors; rockers and remote sensors stay planned. */
