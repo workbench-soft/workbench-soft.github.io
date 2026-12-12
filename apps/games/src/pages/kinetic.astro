@@ -41,7 +41,7 @@ const image = new URL(asset('/kinetic-share.png'), Astro.site).href;
         <span class="kinetic-home-label">Main menu</span>
       </a>
       <div class="mission"><div class="mission" id="mission-selector"></div><div id="campaign-browser-panel"></div></div>
-      <div class="session"><button id="tutorial-help" type="button" aria-haspopup="dialog" data-kt="help">Help</button><span id="session-feedback"></span><span id="share-panel"></span></div>
+      <div class="session"><button id="tutorial-help" type="button" aria-haspopup="dialog"><span class="expanded-help-label" data-kt="help">Help</span><span class="compact-help-label" aria-hidden="true">?</span></button><span id="session-feedback"></span><span id="share-panel"></span></div>
     </header>
     <div id="tutorial-root"></div>
     <main id="editor-layout"><EditorLayout /></main>

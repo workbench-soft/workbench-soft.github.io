@@ -83,6 +83,7 @@ function mount(s: EditorState) {
 const panels = new WeakMap<EditorState, () => void>();
 export const refreshMountedCampaignBrowser = (s: EditorState) => panels.get(s)?.();
 export function updateCampaignBrowser(s: EditorState) {
+  if (document.body.classList.contains('kinetic-focused')) return;
   let show = panels.get(s);
   if (!show) {
     show = mount(s);

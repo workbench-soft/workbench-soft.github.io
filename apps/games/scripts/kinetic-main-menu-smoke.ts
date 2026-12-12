@@ -17,6 +17,8 @@ export async function mainMenuSmoke(browser: Browser, origin: string) {
     await page.locator('[data-menu-mode="workshop"]').click();
     await page.waitForURL((url) => url.searchParams.get('room')?.startsWith('p-') === true);
     await connected(page);
+    await page.locator('#current-mission').waitFor();
+    assert.equal(await page.locator('#level, #campaign-open, #mission-jump').count(), 0);
     await page.waitForFunction(() => document.getElementById('save-status')?.dataset.status === 'saved');
     assert.equal(await page.locator('#toggle-library').getAttribute('aria-expanded'), 'true');
     assert.equal(await page.locator('#toggle-inspector').getAttribute('aria-expanded'), 'false');
@@ -30,7 +32,8 @@ export async function mainMenuSmoke(browser: Browser, origin: string) {
     await page.locator('[data-campaign-path-next]').click();
     await page.waitForURL((url) => url.searchParams.get('room')?.startsWith('p-') === true);
     await connected(page);
-    assert.equal(await page.locator('#free-workshop, #level option[value="-1"]').count(), 0);
+    await page.locator('#current-mission').waitFor();
+    assert.equal(await page.locator('#free-workshop, #level, #campaign-open, #mission-jump').count(), 0);
     await page.setViewportSize({ width: 360, height: 640 });
     await page.locator('.studio-layout[data-layout="compact"]').waitFor();
     const bounds = await page.locator('#history-undo, #history-redo, #share').evaluateAll((nodes) =>
