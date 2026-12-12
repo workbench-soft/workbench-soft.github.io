@@ -1,4 +1,5 @@
 import { PARTS, type Part } from '../shared/machine.ts';
+import { shapedSpec } from '../shared/machine-part-shape.ts';
 import { circuitLabel } from '../shared/machine-circuit-label.ts';
 import { paintHamster } from './hamster-detail.ts';
 import { paintFieldRange } from './field-range.ts';
@@ -48,7 +49,8 @@ export function mechanismDetail(g: CanvasRenderingContext2D, p: Part, selected: 
     g.lineTo(6, 4);
     g.stroke();
   } else if (d.belt !== undefined) {
-    paintBeltRuns(g, d.w, d.h, d.belt);
+    const shaped = shapedSpec(p);
+    paintBeltRuns(g, shaped.w, shaped.h, shaped.belt ?? d.belt);
   } else if (p.kind === 'liftingBlock' || d.hoistRatio || d.winch || d.spring) {
     for (const x of d.winch || d.spring ? [0] : [-48, 48]) {
       g.beginPath();

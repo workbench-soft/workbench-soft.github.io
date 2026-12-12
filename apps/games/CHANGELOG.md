@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Kinetic shows correctly directed arrows on resized and mirrored conveyor belts and keeps spatial belt motion consistent with planar 3D.
+
 - Kinetic 3D uses actual stretched and shortened part dimensions to select model detail at each zoom.
 
 - Kinetic Canvas adds shared fasteners, three-spoke motor wheels and outlined circuit labels for 2D/3D visual consistency.
