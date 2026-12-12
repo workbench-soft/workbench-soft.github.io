@@ -52,17 +52,6 @@ export function createRecentPanel(options: RecentPanelOptions) {
       refresh().catch(onError);
     },
   });
-  async function finishRemoval(id: string) {
-    entries = entries.filter((entry) => entry.id !== id);
-    view.update(entries);
-    busy(true);
-    try {
-      await refresh();
-      status('Recent project removed.');
-    } catch {
-      status('Project removed, but Recent could not refresh. Open Recent to retry.');
-    }
-  }
   async function runAction(action: string, id: string) {
     if (pending || !popup.isOpen() || !entries.some((entry) => entry.id === id)) return;
     if (action !== 'open' && action !== 'remove') return;
@@ -72,7 +61,15 @@ export function createRecentPanel(options: RecentPanelOptions) {
     try {
       const success = await (removing ? onRemove : onOpen)(id);
       if (success && !removing) popup.dismiss();
-      else if (success) await finishRemoval(id);
+      else if (success) {
+        entries = entries.filter((entry) => entry.id !== id);
+        view.update(entries);
+        busy(true);
+        await refresh().then(
+          () => status('Recent project removed.'),
+          () => status('Recent project removed. Reopen Recent to refresh.'),
+        );
+      }
       else status(removing ? 'Removal cancelled.' : 'Project was not opened.');
     } catch (error) {
       status(
