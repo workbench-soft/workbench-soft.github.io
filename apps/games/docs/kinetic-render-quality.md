@@ -38,3 +38,9 @@ To reproduce locally from `apps/games`:
 `node scripts/kinetic-render-bench.ts --parts 240 --frames 60 --references ./render-evidence --out ./render-evidence/timings.json`.
 These are headless software-renderer samples, not proof of physical GPU FPS or
 manual art-bible approval. The full browser and accessibility checks remain.
+
+Dynamic instance buffers reserve the existing part-budget capacity, but after
+the first allocation only upload the active matrix and colour prefixes.
+One active body uses 76 bytes of update data rather than its full reserved
+buffer. Details and hamster meshes use the same bounded update rule. Actual
+frame-time changes depend on the GPU and are measured by the render workflow.
