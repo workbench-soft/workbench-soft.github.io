@@ -14,18 +14,14 @@ const en = {
   help: 'Help',
   footer: 'WORKBENCH GAMES · KINETIC STUDIO',
   physics: 'SHARED PHYSICS / 60 HZ',
-  profileTitle: 'Delete your Kinetic guest profile',
+  profileTitle: 'Kinetic no longer has guest profiles',
   profileIntro:
-    'Request permanent deletion of your profile and its associated data without opening a workshop or installing the app.',
-  profileDevice:
-    'Use a device already connected to your profile, or enter a one-time transfer code from an authorized device.',
-  lostAccess: 'Lost access to all devices?',
+    'All guest profiles and their data were deleted from our servers. Kinetic keeps your progress only in this browser or app.',
+  profileDevice: 'To remove that progress, clear the site data in your browser or uninstall the app.',
   contact: 'Contact',
-  contactHelp: ' for help requesting removal. Never send a session cookie or transfer code by email.',
+  contactHelp: ' with any questions.',
   privacy: 'Workbench Games privacy policy',
   openStudio: 'Open Kinetic Studio',
-  sharedTitle: 'Shared mission',
-  openFull: 'Open full workshop',
 };
 
 export type PageChromeText = typeof en;

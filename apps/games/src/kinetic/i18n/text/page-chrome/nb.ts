@@ -5,16 +5,12 @@ export default {
   help: 'Hjelp',
   footer: 'WORKBENCH GAMES · KINETIC STUDIO',
   physics: 'DELT FYSIKK / 60 HZ',
-  profileTitle: 'Slett gjesteprofilen din i Kinetic',
+  profileTitle: 'Kinetic har ikke lenger gjesteprofiler',
   profileIntro:
-    'Be om permanent sletting av profilen og tilhørende data uten å åpne et verksted eller installere appen.',
-  profileDevice:
-    'Bruk en enhet som allerede er koblet til profilen, eller skriv inn en engangs overføringskode fra en godkjent enhet.',
-  lostAccess: 'Mistet tilgang til alle enheter?',
+    'Alle gjesteprofiler og dataene deres er slettet fra serverne våre. Kinetic lagrer fremgangen din bare i denne nettleseren eller appen.',
+  profileDevice: 'For å fjerne fremgangen sletter du nettstedsdataene i nettleseren eller avinstallerer appen.',
   contact: 'Kontakt',
-  contactHelp: ' for å be om sletting. Send aldri en øktinformasjonskapsel eller overføringskode på e-post.',
+  contactHelp: ' hvis du har spørsmål.',
   privacy: 'Personvernerklæring for Workbench Games',
   openStudio: 'Åpne Kinetic Studio',
-  sharedTitle: 'Delt oppdrag',
-  openFull: 'Åpne hele verkstedet',
 } satisfies PageChromeText;

@@ -11,10 +11,6 @@ export const staticHeaders = (scriptPolicy: string) => `/games/_astro/*
   Cache-Control: no-cache, must-revalidate
   Referrer-Policy: no-referrer
 
-/games/kinetic-shared/
-  Cache-Control: no-cache, must-revalidate
-  Referrer-Policy: no-referrer
-
 /games/kinetic/release.json
   Cache-Control: no-store
 

@@ -5,7 +5,6 @@ import * as participation from './machine-participation.ts';
 import { saveCheckpoint } from './machine-checkpoint-storage.ts';
 import type { MachineSimulation } from './machine-simulation.ts';
 import { creditWrites } from './machine-personal-credit.ts';
-import { profileCreditWrites } from './machine-profile-delivery-record.ts';
 
 export class RoomProgress extends RoomCampaign {
   private participation = participation.emptyParticipation({ level: -1, rev: 0 });
@@ -20,11 +19,10 @@ export class RoomProgress extends RoomCampaign {
     const roster = participation.nextParticipation(this.participation, before, next, actor, replaceMission);
     const campaign = next.won ? await this.next(next.level) : undefined;
     const credits = next.won ? await creditWrites(storage, next.level, roster.actors) : {};
-    const deliveries = await profileCreditWrites(storage, credits);
     return {
       participation: roster,
       campaign,
-      writes: { [participation.PARTICIPATION_KEY]: roster, ...credits, ...deliveries },
+      writes: { [participation.PARTICIPATION_KEY]: roster, ...credits },
     };
   }
 

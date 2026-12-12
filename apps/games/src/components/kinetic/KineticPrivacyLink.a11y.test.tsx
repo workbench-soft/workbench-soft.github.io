@@ -1,28 +1,21 @@
 // @vitest-environment jsdom
 import { render } from 'preact';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { KineticPrivacyLink } from './KineticPrivacyLink.tsx';
-import { GuestProfileSignIn } from './GuestProfileSignIn.tsx';
 
-const create = vi.fn<() => void>();
 const link = () => document.querySelector<HTMLAnchorElement>('a')!;
 afterEach(() => render(null, document.body));
 
-describe('Privacy link before creating a guest profile', () => {
+describe('Privacy link', () => {
   beforeEach(() => {
-    create.mockClear();
-    render(<GuestProfileSignIn busy={false} onCreate={create} onRedeem={() => {}} />, document.body);
-    document.querySelector<HTMLAnchorElement>('.kinetic-privacy-link')!.focus();
+    render(<KineticPrivacyLink locale="en-AU" />, document.body);
   });
 
-  it('provides privacy information before creating a guest profile', () => {
-    const privacy = document.querySelector<HTMLAnchorElement>('.kinetic-privacy-link')!;
-    expect(privacy.getAttribute('href')).toBe('/games/privacy/');
-    expect(privacy.target).toBe('_blank');
-    expect(privacy.rel).toBe('noopener noreferrer');
-    expect(privacy.textContent).toContain('opens in a new tab');
-    expect(create).not.toHaveBeenCalled();
-    expect(document.activeElement).toBe(privacy);
+  it('opens the privacy policy in a new tab', () => {
+    expect(link().getAttribute('href')).toBe('/games/privacy/');
+    expect(link().target).toBe('_blank');
+    expect(link().rel).toBe('noopener noreferrer');
+    expect(link().textContent).toContain('opens in a new tab');
   });
 
   it('is accessible', async () => {

@@ -1,6 +1,3 @@
-import { linkRoomProfile } from './machine-room-profile-runtime.ts';
-import { eraseRoomProfile } from './machine-room-profile-erasure.ts';
-import { recoverRoomOwner } from './machine-room-owner-runtime.ts';
 import { cancelInvitationResponse, invitationsResponse } from './machine-private-invite-manage.ts';
 import { bootstrapFork } from './machine-private-fork.ts';
 import type { MachineRoomSession } from './machine-room-session.ts';
@@ -25,13 +22,9 @@ export async function fetchMachineRoom(
   storage: RoomStorage,
   sendState: (ws: WebSocket) => void,
   session: MachineRoomSession,
-  env?: Env,
 ): Promise<Response> {
   const url = new URL(request.url);
-  if (url.origin === 'https://kinetic-room.internal') return eraseRoomProfile(request, storage, env);
   const path = url.pathname;
-  if (path.endsWith('/profile-link') || path.endsWith('/profile-unlink'))
-    return env ? linkRoomProfile(request, members, storage, env) : new Response('Not found', { status: 404 });
   if (path.endsWith('/credits')) return personalCreditResponse(request, members, storage);
   if (path.startsWith('/games/ws/machine-private/')) {
     if (path.endsWith('/bootstrap-fork')) return bootstrapFork(request, members, session);
@@ -47,8 +40,6 @@ export async function fetchMachineRoom(
     if (route.action === '/revoke-invitations') return revokeInvitationsResponse(request, members, invites);
     if (route.action === '/invitations') return invitationsResponse(request, members, invites);
     if (route.action === '/cancel-invite') return cancelInvitationResponse(request, members, invites);
-    if (route.action === '/owner-recover')
-      return recoverRoomOwner(request, members, storage, (id) => peers.revoke(id), env);
     if (route.action === '/membership') return joinPrivateRoom(request, members, invites, peers);
   }
   if (path.endsWith('/membership')) return membershipResponse(request, members, peers);

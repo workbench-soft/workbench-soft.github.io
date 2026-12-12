@@ -4,7 +4,6 @@ import { verifyCustomDraft } from './machine-custom-draft-verify.ts';
 import { reopenPrivateMission } from './machine-custom-draft-import.ts';
 import { playerChallengeFromDraft } from './machine-custom-player.ts';
 import { decodePlayerChallenge } from './machine-custom-player-import.ts';
-import { remixCustomMission } from './machine-custom-remix.ts';
 import { part } from './machine-puzzle-builder.ts';
 
 const design = () => ({
@@ -26,7 +25,6 @@ const options = {
   x: 480,
   y: 270,
 };
-const revision = 'a'.repeat(64);
 
 describe('W12 additional custom objectives', () => {
   it('keeps the legacy single-goal shape when no objective is added', () => {
@@ -45,11 +43,6 @@ describe('W12 additional custom objectives', () => {
     expect(reopened.options.lockedIds).toEqual(['challenge-2', 'challenge-4']);
     const challenge = playerChallengeFromDraft(draft);
     expect(decodePlayerChallenge(JSON.parse(JSON.stringify(challenge)))).toEqual(challenge);
-    const remix = remixCustomMission(challenge, revision, [{ ...draft.solution[0], id: 'player-1' }]);
-    const remixed = createCustomDraft(remix.design, remix.options).level.goals;
-    expect(remixed.map(({ kind, x, y }) => [kind, x, y])).toEqual(
-      draft.level.goals.map(({ kind, x, y }) => [kind, x, y]),
-    );
   });
 
   it('supports a second delivery target', () => {
