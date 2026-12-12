@@ -19,7 +19,7 @@ Low and Medium spend fewer vertices on basic spheres and round bodies and reduce
 
 - **Models from the registry** each part kind gets a 3D model family from its registry fields: gear, pulley, wheel, lever, conveyor, circuit, crate, track and more. A new kind with no special fields gets a bevelled block, track or wall by its shape. See the [art bible](kinetic-art-bible.md).
 - **Shared materials** parts share one finish per material class, such as wood, metal or glass. The part's own colour tints the finish.
-- **Zoom detail** a part narrower than 28 screen pixels draws a plain silhouette. Mechanism details such as teeth, slats and axles stay at every zoom and tier.
+- **Zoom detail** a batch whose largest actual part dimension is under 28 screen pixels draws plain body silhouettes. Stretching and shortening affect that decision; mixed sizes retain the near body when any active instance needs it. Mechanism details such as teeth, slats and axles stay at every zoom and tier.
 - **Shadows** High adds one soft shadow on the bench behind the parts. Low and Medium skip it.
 - **Motion** conveyor slats and the running hamster move only while the run plays, and freeze on pause. Placing or connecting a part shows one short ring, which reduced motion turns off.
 

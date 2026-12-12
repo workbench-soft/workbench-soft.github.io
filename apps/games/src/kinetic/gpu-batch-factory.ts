@@ -26,6 +26,8 @@ export type Batch = {
   levels: Record<DetailLevel, BufferGeometry>;
   family: ModelFamily;
   count: number;
+  /** Largest actual body dimension among active instances in this frame. */
+  span: number;
   depth: number;
 };
 
@@ -69,7 +71,7 @@ export function createBatch(scene: Scene, kind: Kind, materials: MaterialLibrary
         ? meshBatch(scene, beltSlats(spec.w, spec.h, -1), materials.mechanism)
         : undefined;
   const depth = PARTS[kind].sphere ? bodyDepth(kind) : BODY_DEPTH;
-  return { mesh, detail, mount, levels, family, count: 0, depth };
+  return { mesh, detail, mount, levels, family, count: 0, span: 0, depth };
 }
 
 /** Detaches the batch's nodes and frees its geometry; shared materials stay with the library. */
