@@ -14,6 +14,20 @@ describe('Restored checkpoint status', () => {
     );
   });
 
+  it('adopts a recovered project without claiming durability after its connection is lost', async () => {
+    const { ports, loaded } = projectOpeningFixture();
+    loaded.record = { name: 'Artwork', baseline: {} };
+    ports.checkpoint.mockReturnValueOnce(false);
+    expect(await openLayeredProject(null, 'draft', ports)).toBe(true);
+    expect(ports.restore).toHaveBeenCalledWith(loaded.current);
+    expect(ports.setBaseline).toHaveBeenCalledWith(loaded.baseline);
+    expect(ports.replaceHistory).toHaveBeenCalledWith(loaded.past, loaded.next);
+    expect(ports.setDraftId).toHaveBeenCalledWith('draft');
+    expect(ports.status).not.toHaveBeenCalled();
+    expect(ports.say).toHaveBeenCalledWith('Recent project opened with its edit history.');
+    expect(ports.scheduleRecovery).toHaveBeenCalledOnce();
+  });
+
   it('keeps actual refresh errors visible independently of autosave preference', async () => {
     const { ports, loaded } = projectOpeningFixture();
     loaded.record = { name: 'Artwork', baseline: {} };
