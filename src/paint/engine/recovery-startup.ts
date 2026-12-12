@@ -15,11 +15,11 @@ type Ports<D> = {
   error(): void;
 };
 
-export async function initializeRecovery<D>(ports: Ports<D>) {
+export async function initializeRecovery<D>(ports: Ports<D>, reconnect = false) {
   const generation = ports.generation();
   // A blocked preference store must not disable available project storage.
   try {
-    ports.setEnabled(ports.preference() !== 'off');
+    if (!reconnect) ports.setEnabled(ports.preference() !== 'off');
   } catch {}
   try {
     const database = await ports.openDatabase(() => {
@@ -32,6 +32,8 @@ export async function initializeRecovery<D>(ports: Ports<D>) {
     ports.error();
     return;
   }
+  // A retry reconnects storage without restoring a previous project or rereading preferences.
+  if (reconnect) return ports.schedule();
   try {
     const count = await ports.refreshRecent();
     let previousId: string | null = null;
