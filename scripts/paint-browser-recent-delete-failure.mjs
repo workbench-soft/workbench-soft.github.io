@@ -81,15 +81,15 @@ export async function verifyRecentDeletionFailure(browser, url) {
     page.once('dialog', (prompt) => prompt.accept());
     await remove.click();
     await target.waitFor({ state: 'detached' });
-    await page.waitForFunction(
-      () => document.querySelector('#recentMessage').textContent === 'Recent project removed. Reopen Recent to refresh.',
-    );
+    await dialog.getByText('Recent project removed.', { exact: true }).waitFor();
     assert.deepEqual(await readDeletionRecords(page), [null, null, ...before.slice(2)]);
     assert.equal(await dialog.getByRole('button', { name: 'Open Untouched artwork' }).isVisible(), true);
-    await dialog.locator('#recentClose').click();
-    await page.locator('#recentFiles').click();
-    await page.waitForFunction(() => document.querySelector('#recentMessage').textContent === '');
-    assert.equal(await target.count(), 0);
+    for (const expected of ['Could not load recent projects. Try opening Recent again.', '']) {
+      await dialog.locator('#recentClose').click();
+      await page.locator('#recentFiles').click();
+      await page.waitForFunction((text) => document.querySelector('#recentMessage').textContent === text, expected);
+      assert.equal(await target.count(), 0);
+    }
     assert.deepEqual(errors, []);
     console.log('Paint Recent deletion abort preserves exact recovery records and supports retry');
     console.log('Paint committed Recent deletion survives native refresh abort');
