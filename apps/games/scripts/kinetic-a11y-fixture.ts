@@ -6,7 +6,10 @@ import { openPanel, selectPart } from './kinetic-panel-smoke-support.ts';
 import { accessibilityObservations } from './kinetic-a11y-evidence.ts';
 
 export async function accessibilityFixture(page: Page, watch: HistoryWatch, origin: string) {
-  await page.goto(origin + '/games/kinetic/?new=1');
+  // A free workshop opens only from the main menu, as a new private room.
+  await page.goto(origin + '/games/kinetic/');
+  await page.locator('[data-menu-mode="workshop"]').click();
+  await page.waitForURL((url) => url.searchParams.get('room')?.startsWith('p-') === true);
   await fragmentReady(page, watch);
   await emptyFragmentWorkshop(page, [watch]);
   const source = await fragmentPlace(page, [watch], 'manualSwitch', 240, 220);

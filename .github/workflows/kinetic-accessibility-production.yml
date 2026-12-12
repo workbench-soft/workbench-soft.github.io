@@ -14,7 +14,9 @@ permissions:
 
 concurrency:
   group: kinetic-native-accessibility-production
-  cancel-in-progress: false
+  # A newer deployment replaces the release marker, so an older run can only fail
+  # deployed-source-after. The newer deployment runs its own acceptance.
+  cancel-in-progress: true
 
 jobs:
   deployment:
