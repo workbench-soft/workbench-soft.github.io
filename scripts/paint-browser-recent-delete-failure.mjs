@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { projectAdmissionFixture } from './paint-browser-project-admission-fixture.mjs';
+import { abortNextRecentRefresh } from './paint-browser-recent-refresh-failure.mjs';
 
 async function readDeletionRecords(page) {
   return page.evaluate(async () => {
@@ -76,13 +77,22 @@ export async function verifyRecentDeletionFailure(browser, url) {
     );
     assert.equal(await target.isVisible(), true);
     assert.deepEqual(await readDeletionRecords(page), before, 'failed deletion preserves both projects and metadata');
+    await abortNextRecentRefresh(page);
     page.once('dialog', (prompt) => prompt.accept());
     await remove.click();
     await target.waitFor({ state: 'detached' });
+    await dialog.getByText('Recent project removed.', { exact: true }).waitFor();
     assert.deepEqual(await readDeletionRecords(page), [null, null, ...before.slice(2)]);
     assert.equal(await dialog.getByRole('button', { name: 'Open Untouched artwork' }).isVisible(), true);
+    for (const expected of ['Could not load Recent. Reopen to retry.', '']) {
+      await dialog.locator('#recentClose').click();
+      await page.locator('#recentFiles').click();
+      await page.waitForFunction((text) => document.querySelector('#recentMessage').textContent === text, expected);
+      assert.equal(await target.count(), 0);
+    }
     assert.deepEqual(errors, []);
     console.log('Paint Recent deletion abort preserves exact recovery records and supports retry');
+    console.log('Paint committed Recent deletion survives native refresh abort');
   } finally {
     await page.close();
   }

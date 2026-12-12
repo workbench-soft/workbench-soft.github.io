@@ -145,7 +145,8 @@ original, Undo or Redo snapshot. The browser regression must reject each
 candidate before document replacement, keep the active project ID and exact
 portable export unchanged, retain both history directions, and allow further
 Undo and Redo. The failed candidate remains available in Recent for inspection.
-The storage format and runtime remain unchanged. Hosted evidence is pending.
+The storage format and runtime remain unchanged. [PR #1887](https://github.com/workbench-soft/workbench-soft.github.io/pull/1887)
+passed in all three modes in the [successor browser job](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48977296089/job/150641600450).
 
 ### Startup recovery scheduling (P10.1)
 
@@ -157,3 +158,16 @@ readiness, preferences and dirty state, so this does not write a blank document
 or override a paused or unavailable store. A database-open failure still skips
 scheduling. Direct startup tests cover both secondary failures and the open
 failure; hosted browser and release evidence is pending.
+
+### Committed removal and secondary Recent refresh (P10.2)
+
+After the deletion transaction commits, remove the confirmed row from Recent
+immediately without a redundant database read. Reopening Recent independently
+refreshes the remaining entries. A rejected refresh retains the cached list
+without resurrecting the removed entry or reporting a failed removal. Older
+list requests cannot reintroduce the deleted entry. The native browser regression
+first aborts deletion, verifies exact preservation, then commits deletion on
+retry and aborts the next read-only cursor when reopening Recent. It checks both deleted
+records, unchanged unrelated records, truthful feedback and successful refresh.
+Direct tests also cover cancellation, ordinary success and a stale list result.
+No schema changes. Hosted evidence is pending.

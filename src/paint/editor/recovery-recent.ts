@@ -22,7 +22,6 @@ export function initializeRecoveryRecent() {
     onRemove: async (id: string) => {
       if (!confirm('Permanently remove this local project and its edit history?')) return false;
       await recovery.autosave.enqueue(() => recoveryRequest('readwrite', (store) => deleteRecoveryProject(store, id)));
-      await recovery.refreshRecoveryDrafts();
       recoveryStatus('Recent project removed.');
       return true;
     },
