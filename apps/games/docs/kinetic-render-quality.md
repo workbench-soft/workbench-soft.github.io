@@ -72,3 +72,9 @@ High quality casts directional shadows onto real terrain. The artificial
 planar shadow sheet is visible only in planar orbit views, never inside a
 spatial mission, and does not write depth over transparent details. The
 lifecycle evidence includes six actual quality/view mode transitions.
+
+Spatial objectives carry a fixed-size high-contrast target symbol and a
+localized caption at the actual projected depth. Completion changes the
+symbol to a check and the caption to the existing completion text, without
+relying on colour or scheduling additional animation frames. The accessible
+objective panel remains the textual source of mission progress.

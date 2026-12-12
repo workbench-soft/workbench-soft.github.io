@@ -392,3 +392,17 @@ part-creation, removal, precise pose, keyboard turn and victory checks,
 and include refusal/save diagnostics on failure. This is a deterministic
 browser fixture repair; do not claim the underlying timeout resolved
 until the integrated browser run passes.
+
+### 2026-12-13 W08/V02 spatial objective cues
+
+The spatial renderer returns before the planar goal overlay is drawn.
+A spatial cup or receiver has no readable on-board objective or completion
+cue even though terrain and the textual objective panel exist. Project
+its actual x/y/z anchor through the active camera and paint a readable
+screen-space target marker with the same localized caption and completion
+state as the planar renderer. Use a check shape and text, not colour
+alone; omit offscreen and behind-camera anchors. Keep markers static,
+no extra animation frames, input, physics or accessibility-tree changes.
+Verify projection in top/side views, completion state and clipping.
+Remove the unused depth-smoke helper left by the fixture extraction
+in #1940 so it cannot block release lint.
