@@ -34,13 +34,14 @@ async function removalFixture() {
 }
 
 describe('Recent removal transaction and refresh isolation', () => {
-  it('keeps a committed removal when refresh rejects and ignores older results', async () => {
+  it('keeps a committed removal across failed and stale refreshes', async () => {
     const { panel, port, load, onRemove, target, other } = await removalFixture();
     let finishStale!: (entries: RecentEntry[]) => void;
     load.mockImplementationOnce(() => new Promise((resolve) => (finishStale = resolve)));
     const stale = panel.refresh();
-    load.mockRejectedValueOnce(new Error('List unavailable'));
+    load.mockClear();
     await port.rows.runAction('remove', target.id);
+    expect(load).not.toHaveBeenCalled();
     finishStale([target, other]);
     await stale;
     expect(onRemove).toHaveBeenCalledWith(target.id);
@@ -49,18 +50,22 @@ describe('Recent removal transaction and refresh isolation', () => {
     expect(port.rows.getState()).toMatchObject({
       entries: [other],
       busy: false,
-      message: 'Recent project removed. Reopen Recent to refresh.',
+      message: 'Recent project removed.',
     });
     expect(port.canDismiss()).toBe(true);
+    load.mockRejectedValueOnce(new Error('List unavailable'));
+    await expect(panel.refresh()).rejects.toThrow('List unavailable');
+    expect(port.rows.getState().entries).toEqual([other]);
     load.mockResolvedValueOnce([other]);
     await panel.refresh();
     expect(port.rows.getState()).toMatchObject({ entries: [other], message: '' });
   });
 
-  it('refreshes the remaining entries and reports a committed removal', async () => {
+  it('reports a committed removal without rereading storage', async () => {
     const { panel, port, load, target, other } = await removalFixture();
-    load.mockResolvedValueOnce([other]);
+    load.mockClear();
     await port.rows.runAction('remove', target.id);
+    expect(load).not.toHaveBeenCalled();
     expect(panel.has(target.id)).toBe(false);
     expect(port.rows.getState()).toMatchObject({
       entries: [other],
