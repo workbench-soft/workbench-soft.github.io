@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Paint: retry unavailable recovery storage from Recent without reloading or replacing active artwork.
+
 - Paint: distinguish unavailable or pending recovery storage from an empty Recent list and keep manual project saving available.
 
 - Paint: prevent obsolete autosave failures from overwriting a paused or replaced document's recovery status.
