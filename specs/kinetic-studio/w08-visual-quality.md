@@ -159,3 +159,27 @@ Do not claim the current release verified.
   [48975210742](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48975210742)
   remained failed on separate editor/collaboration/authoring cases.
   This is not complete W08 acceptance.
+
+### 2026-12-13 W08/V01 independent renderer acceptance
+
+The general browser smoke currently fails at the mission picker before
+reaching rendering checks. Add a separate main-only Chromium evidence job
+that needs no room, Worker or campaign state. Exercise the actual Canvas
+shape painter and WebGL scene on the same ten art-bible reference parts.
+Record labelled front-view PNGs for Canvas and all three WebGL tiers, plus
+a High orbit view. On each front sheet compare every reference cell against
+the empty scene before adding labels: missing models must fail the run.
+Keep context loss and rendering errors fatal. Record 240-part fit/close
+median and p95 timings through the existing synchronous GPU readback
+benchmark. Save screenshots and JSON as short-retention artifacts.
+
+This measures headless SwiftShader, not physical GPU performance. Do not
+gate release on CPU-rendered absolute FPS or claim human visual approval
+from pixel presence alone. Keep the existing integrated browser and
+accessibility gates; this job does not replace them. Scope the trigger to
+renderer/evidence source changes and cancel superseded runs on main.
+
+Previous material slice and assertion repair: Games
+[48976995925](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48976995925)
+passed 5,815 tests (one skipped), including all 14 Canvas material tests.
+Production smoke verified `a5c0522eac4236c7245274cb558e0bd6e830f14d`.
