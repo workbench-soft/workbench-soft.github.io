@@ -53,8 +53,8 @@ try {
     );
     for (const sheet of sheets)
       writeFileSync(resolve(references, sheet.name + '.png'), Buffer.from(sheet.png.split(',')[1]!, 'base64'));
-    const counts = sheets.map(({ name, counts }) => ({ name, counts }));
-    writeFileSync(resolve(references, 'reference-pixels.json'), JSON.stringify(counts, null, 2) + '\n');
+    const referencePixels = sheets.map(({ name, counts }) => ({ name, counts }));
+    writeFileSync(resolve(references, 'reference-pixels.json'), JSON.stringify(referencePixels, null, 2) + '\n');
   }
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
   const roots: [string, string][] = [['change', '']];
