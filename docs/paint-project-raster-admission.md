@@ -194,5 +194,8 @@ implementation) after a durable Blob checkpoint. It requires a successful
 buffer checkpoint under the same project ID, including the baseline, Undo,
 Redo and retained original. Reload must restore exact pixels, both history
 directions, retained source metadata and persistent layer identities. Other
-storage errors still follow the existing failed-write path. Hosted execution
-of this scenario is pending.
+storage errors still follow the existing failed-write path. [PR #1923](https://github.com/workbench-soft/workbench-soft.github.io/pull/1923)
+passed in all three editor modes in the [hosted browser job](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48983862013/job/150662708070).
+Firefox and WebKit cold restart passed. The shared Pages and service line
+gates failed on an unrelated Kinetic source file, since corrected on main;
+actual deployment of that revision remains unverified.
