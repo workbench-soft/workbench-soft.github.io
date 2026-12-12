@@ -102,3 +102,10 @@ poses, counts and LOD changes refresh conservative bounds. The real
 Chromium lifecycle evidence includes a 240-body stationary camera-redraw
 and moving-body scenario, reporting scheduled instance attribute bytes.
 These counts exclude initial allocation and are not physical GPU timings.
+
+Rounded boxes and mixed procedural geometry merges retain indexed vertex
+buffers rather than expanding shared triangle vertices. Position, normal
+and UV seams and triangle order are preserved. Regression checks compare
+the expanded attributes at every bevel tier; the real WebGL lifecycle
+artifact records the High-quality crate's actual vertex and index bytes.
+These are geometry memory measurements, not physical GPU frame times.
