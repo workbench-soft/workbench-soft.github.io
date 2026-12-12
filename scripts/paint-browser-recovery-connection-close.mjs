@@ -15,11 +15,15 @@ async function closeAfterNextRecoveryCommit(page) {
       if (this.name === 'workbench-paint-recovery' && mode === 'readwrite') {
         IDBDatabase.prototype.transaction = transaction;
         // Register before idb attaches its transaction completion listener.
-        tx.addEventListener('complete', () => {
-          this.close();
-          this.dispatchEvent(new Event('close'));
-          window.paintRecoveryClosedAfterCommit = true;
-        }, { once: true });
+        tx.addEventListener(
+          'complete',
+          () => {
+            this.close();
+            this.dispatchEvent(new Event('close'));
+            window.paintRecoveryClosedAfterCommit = true;
+          },
+          { once: true },
+        );
       }
       return tx;
     };
@@ -54,11 +58,15 @@ export async function verifyRecoveryConnectionClose(browser, url) {
     assert.equal(committed.undo.length, 1);
     assert.equal(committed.redo.length, 1);
     assert.match(await page.locator('#recoveryStatus').textContent(), /^Local autosave failed/);
-    assert.equal(await page.evaluate(() => {
-      const event = new Event('beforeunload', { cancelable: true });
-      window.dispatchEvent(event);
-      return event.defaultPrevented;
-    }), true, 'connection loss retains unload protection');
+    assert.equal(
+      await page.evaluate(() => {
+        const event = new Event('beforeunload', { cancelable: true });
+        window.dispatchEvent(event);
+        return event.defaultPrevented;
+      }),
+      true,
+      'connection loss retains unload protection',
+    );
     await dialog.locator('#recentClose').click();
     assert.deepEqual(await readAdmissionPixels(page), before);
     await recent.click();
