@@ -383,4 +383,31 @@ passed all 19 focused tests, including generated runtime parity and the
 strict engine size gate. The first two candidates exceeded or reached the
 limit; the final candidate clears the unavailable database handle and
 reuses the existing error boundary. Standalone engine gzip size is 89,977
-bytes (previously 89,946). Main browser and deployment checks remain pending.
+bytes (previously 89,946). [PR #1956](https://github.com/workbench-soft/workbench-soft.github.io/pull/1956)
+passed the [three-mode browser matrix](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49013262024/job/150757361060),
+Firefox/WebKit cold restart, endurance, [Pages deployment](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49013261994/job/150758060727)
+and [service deployment](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49013262124/job/150757845097).
+
+### Invalidated checkpoint lifetime (P10.1/P10.2)
+
+Resetting the recovery checkpoint invalidates its in-flight operation, not
+only the last stored revision. A queued operation from an obsolete lifetime
+cannot encode, and an obsolete encoding or write completion cannot mark
+current, clear unload protection or report misleading feedback. The retry
+scheduler handles a new checkpoint lifetime even if the artwork has not
+changed. Focused tests cover queued, encoding, resolved and rejected writes
+across connection invalidation and reconnect. The browser regression closes
+the real IndexedDB connection at native transaction completion and dispatches
+a synthetic close notification before the application's completion handler.
+It checks the failure notice, unload protection, exact durable data, same-page
+reconnect and both history directions after reload. The injected close event
+is not evidence of physical browser termination behavior.
+
+The [pinned generation and test job](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49015303304/job/150763894593)
+passed all 16 focused tests, including generated runtime parity and the
+strict engine size gate. The first candidate reached 90,000 gzip bytes.
+The bundle diagnostic identified duplicate text-metadata validation;
+text editing, placement and project encoding now use the same canonical
+validator. The bundle regression prevents the generated duplicate from
+contributing. Standalone engine gzip size decreased from 89,977 to 89,869
+bytes. Main browser and deployment checks for this change remain pending.

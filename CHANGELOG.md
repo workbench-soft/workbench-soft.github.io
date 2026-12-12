@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Paint: invalidate in-flight autosave checkpoints when recovery storage disconnects and retry safely after reconnect.
+
 - Paint: retry unavailable recovery storage from Recent without reloading or replacing active artwork.
 
 - Paint: distinguish unavailable or pending recovery storage from an empty Recent list and keep manual project saving available.
