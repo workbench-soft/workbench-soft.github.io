@@ -83,3 +83,9 @@ Spatial placement ghosts are valid only for the current draft, mission,
 projection and build grid. A missed pointer ray clears the previous hit;
 canceling or changing the draft removes its stale preview. Selected-part
 handles do not intercept placement gestures.
+
+Spatial resources are attached to their workshop scene lifetime. Each
+scene owns its grid, placement and selection cues, and cutaway box
+geometry and materials. The context lifecycle check now renders spatial
+nodes in all 18 teardown cycles and verifies their release, rather than
+only exercising planar instance batches.

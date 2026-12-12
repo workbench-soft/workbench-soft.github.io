@@ -1,3 +1,5 @@
+import { SpatialRuntime } from '../src/kinetic/spatial/runtime.ts';
+import { spatialLifecycle } from './kinetic-render-spatial-lifecycle.ts';
 import { checkShadowModes } from './kinetic-render-shadow.ts';
 import { WorkshopScene } from '../src/kinetic/scene.ts';
 import { part } from '../src/shared/machine-puzzle-builder.ts';
@@ -14,20 +16,23 @@ function check(value: boolean, message: string) {
 export async function checkSceneLifecycle() {
   let losses = 0;
   const count = 18;
+  const runtime = new SpatialRuntime();
   const original = document.querySelectorAll('canvas.kinetic-3d').length;
   for (let i = 0; i < count; i++) {
     const scene = new WorkshopScene(document.body, () => losses++, 'low');
+    const spatial = spatialLifecycle(runtime, scene);
     const gl = scene.canvas.getContext('webgl2');
     try {
       if (!gl) throw Error('Lifecycle WebGL unavailable');
       scene.setVisible(true);
-      scene.render(parts, view);
+      scene.render(parts, view, false, 0, { camera: spatial.camera });
       gl.finish();
       check(!gl.isContextLost() && gl.getError() === gl.NO_ERROR, 'New context could not render');
     } finally {
       scene.dispose();
       scene.dispose();
     }
+    spatial.verify();
     check(!scene.canvas.isConnected, 'Disposed canvas retained');
     check(gl !== null && gl.isContextLost(), 'Disposed context not released');
     await nextFrame();
@@ -50,5 +55,11 @@ export async function checkSceneLifecycle() {
   }
   await nextFrame();
   check(document.querySelectorAll('canvas.kinetic-3d').length === original, 'Scene canvas count grew');
-  return { disposedContexts: count, unexpectedLosses: losses - 1, genuineLosses: 1, shadowModes: checkShadowModes() };
+  return {
+    disposedContexts: count,
+    spatialContexts: count,
+    unexpectedLosses: losses - 1,
+    genuineLosses: 1,
+    shadowModes: checkShadowModes(),
+  };
 }

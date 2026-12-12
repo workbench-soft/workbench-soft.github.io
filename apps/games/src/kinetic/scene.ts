@@ -38,7 +38,7 @@ export class WorkshopScene {
     this.canvas.className = 'kinetic-3d';
     this.canvas.setAttribute('aria-hidden', 'true');
     this.setVisible(false);
-    this.context = new SceneContext(this.renderer, onLoss);
+    this.context = new SceneContext(this.renderer, onLoss, this.scene);
     parent.prepend(this.canvas);
     this.applyTier(qualityTier(mode, this.capacity));
   }

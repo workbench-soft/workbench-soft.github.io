@@ -1,4 +1,5 @@
 import type { OrthographicCamera, PerspectiveCamera, Scene } from 'three';
+import { registerSceneResource } from '../gpu-scene-resources.ts';
 import type { EditorState } from '../state.ts';
 import { SeeThrough } from './see-through.ts';
 import { spatialSession } from './session.ts';
@@ -11,7 +12,7 @@ type Camera = PerspectiveCamera | OrthographicCamera;
 /** Three.js objects of the spatial editor, rebuilt when the workshop scene is (after a lost context). */
 export class SpatialRuntime {
   private readonly cameras = new Map<SpatialView, Camera>();
-  private built?: { scene: Scene; stage: SpatialStage; seeThrough: SeeThrough };
+  private built?: { scene: Scene; stage: SpatialStage; seeThrough: SeeThrough; unregister: () => void };
   /** Where the height knob was drawn this frame, for the pointer handler. */
   knob: { x: number; y: number } | null = null;
 
@@ -39,9 +40,23 @@ export class SpatialRuntime {
   }
 
   parts(scene: Scene) {
-    if (this.built?.scene !== scene)
-      this.built = { scene, stage: new SpatialStage(scene), seeThrough: new SeeThrough(scene) };
+    if (this.built?.scene !== scene) {
+      this.release();
+      const stage = new SpatialStage(scene);
+      const seeThrough = new SeeThrough(scene, stage.box);
+      this.built = { scene, stage, seeThrough, unregister: registerSceneResource(scene, () => this.release()) };
+    }
     return this.built;
+  }
+
+  private release() {
+    const built = this.built;
+    if (!built) return;
+    this.built = undefined;
+    this.knob = null;
+    built.unregister();
+    built.seeThrough.dispose();
+    built.stage.dispose();
   }
 
   hide() {
