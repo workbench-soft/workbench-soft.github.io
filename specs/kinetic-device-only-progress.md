@@ -10,8 +10,9 @@ the profile UI only adds steps.
   transfer", the community mission browser, custom mission publication or
   community moderation. Publication and moderation already depend on a profile
   ID, so hiding the panel hides them too.
-- **Kept** local progress, local custom drafts, the mission player, share
-  links and saved workshops work as before.
+- **Kept** local progress, local custom drafts, the mission player, opening
+  existing share links and saved workshops work as before. Making new share
+  links needs publication, so it is hidden too.
 - **Hidden link** `?profiles=1` on the Kinetic page shows the hidden screens
   for the rest of the browser session. The browser acceptance scripts for
   profiles, custom publication and community open the page with it.
