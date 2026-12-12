@@ -18,7 +18,7 @@ export function createAutosaveController(options) {
   };
   function enqueue(action) {
     const operation = queue.then(action);
-    queue = operation.catch(onError);
+    queue = operation.catch(() => {});
     return operation;
   }
   function schedule() {
