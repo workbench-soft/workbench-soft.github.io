@@ -5,7 +5,7 @@ import type { AutosaveContext, AutosaveOptions } from './autosave-controller-typ
 // Serialize writes, coalesce edits and keep a stable checkpoint across async encoding.
 export function createAutosaveController<S extends RevisionState, E>(options: AutosaveOptions<S, E>) {
   const { read, snapshot, encode, write, onStatus, onError, onCheckpoint, onCommit } = options;
-  const checkpoint = createAutosaveCheckpoint<S>();
+  let checkpoint = createAutosaveCheckpoint<S>();
   let timer: ReturnType<typeof setTimeout> | null = null;
   let pending: Promise<boolean> | null = null;
   let queue: Promise<unknown> = Promise.resolve();
@@ -31,24 +31,28 @@ export function createAutosaveController<S extends RevisionState, E>(options: Au
     onStatus('Saving ' + context.name + ' locally…');
     timer = setTimeout(() => void flush(), 350);
   }
-  async function commit(context: AutosaveContext<S>, state: S, past: readonly S[], next: readonly S[]) {
+  async function commit(
+    context: AutosaveContext<S>,
+    state: S,
+    past: readonly S[],
+    next: readonly S[],
+    target: typeof checkpoint,
+  ) {
+    const valid = (latest = read()) =>
+      target === checkpoint && context.generation === latest.generation && latest.ready;
     try {
-      const source = context as AutosaveContext<S> & { original: S };
-      const record = await encodeAutosaveRecord(source, state, past, next, encode);
+      if (!valid()) return false;
+      const record = await encodeAutosaveRecord(context as AutosaveContext<S> & { original: S }, state, past, next, encode);
       const latest = read();
-      if (context.generation !== latest.generation || !latest.enabled || !latest.ready) return false;
+      if (!valid(latest) || !latest.enabled) return false;
       await write(record);
-      if (context.generation !== read().generation) return false;
+      if (!valid()) return false;
       mark(state, past, next);
       onCommit();
-      if (read().enabled) {
-        const status = 'Saved locally: ' + context.name + '. Original and undo/redo retained.';
-        onStatus(status);
-      }
+      if (read().enabled) onStatus('Saved locally: ' + context.name + '. Original and undo/redo retained.');
       return true;
     } catch {
-      const latest = read();
-      if (context.generation === latest.generation && latest.enabled) onError();
+      if (valid() && read().enabled) onError();
       return false;
     }
   }
@@ -67,17 +71,17 @@ export function createAutosaveController<S extends RevisionState, E>(options: Au
     }
     if (current()) return true;
     const state = snapshot();
-    const past = context.past.slice();
-    const next = context.next.slice();
-    pending = enqueue(() => commit(context, state, past, next));
+    const { past, next } = { past: context.past.slice(), next: context.next.slice() };
+    const target = checkpoint;
+    pending = enqueue(() => commit(context, state, past, next, target));
     let committed: boolean | undefined;
     try {
       committed = await pending;
     } finally {
       pending = null;
-      // A distinct edit may have arrived during the failed write. Retry only that newer state.
+      // Retry only newer edits or a replacement checkpoint lifetime.
       const attempted = { ...context, revision: state.revision, activeId: state.activeId, past, next };
-      if (committed || !sameAutosaveCheckpoint(attempted, read())) schedule();
+      if (committed || target !== checkpoint || !sameAutosaveCheckpoint(attempted, read())) schedule();
     }
     return force && committed && !current() ? flush(true) : Boolean(committed);
   }
@@ -90,7 +94,7 @@ export function createAutosaveController<S extends RevisionState, E>(options: Au
     enqueue,
     reset() {
       cancel();
-      checkpoint.reset();
+      checkpoint = createAutosaveCheckpoint<S>();
     },
   };
 }
