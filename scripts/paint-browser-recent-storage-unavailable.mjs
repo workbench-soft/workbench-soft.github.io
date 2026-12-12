@@ -9,11 +9,7 @@ import {
 import { durableRecord } from './paint-browser-recovery-durable-record.mjs';
 import { holdRecoveryStartup } from './paint-browser-startup-recovery.mjs';
 
-import {
-  assertRestored,
-  blockNextRecoveryStartup,
-  verifyManualCopy,
-} from './paint-browser-recent-storage-fixture.mjs';
+import { assertRestored, blockNextRecoveryStartup, verifyManualCopy } from './paint-browser-recent-storage-fixture.mjs';
 
 export async function verifyRecentStorageUnavailable(browser, url) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
@@ -71,8 +67,8 @@ export async function verifyRecentStorageUnavailable(browser, url) {
     assert.match(await page.locator('#recoveryStatus').textContent(), /^Autosave paused/);
     assert.deepEqual(await readAdmissionPixels(page), before);
     await checkbox.check();
-    await page.waitForFunction(
-      () => document.querySelector('#recoveryStatus').textContent.startsWith('Saved locally: manual-fallback.paint.json.'),
+    await page.waitForFunction(() =>
+      document.querySelector('#recoveryStatus').textContent.startsWith('Saved locally: manual-fallback.paint.json.'),
     );
     const [record] = await durableRecord(page);
     assert.notEqual(record.id, durable[0].id);
