@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Kinetic retains indexed procedural model vertices to reduce GPU geometry memory without removing visual detail.
+
 - Kinetic skips unchanged instance matrix and tint uploads and redundant bounding-sphere updates.
 
 - Kinetic spatial missions show depth-aware placement and connection confirmation pulses, respecting reduced motion.

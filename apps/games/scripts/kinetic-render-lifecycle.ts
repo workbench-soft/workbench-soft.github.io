@@ -1,5 +1,6 @@
 import { SpatialRuntime } from '../src/kinetic/spatial/runtime.ts';
 import { spatialLifecycle } from './kinetic-render-spatial-lifecycle.ts';
+import { checkIndexedModel } from './kinetic-render-indexed-model.ts';
 import { checkStableInstanceUploads } from './kinetic-render-instance-stability.ts';
 import { checkShadowModes } from './kinetic-render-shadow.ts';
 import { WorkshopScene } from '../src/kinetic/scene.ts';
@@ -63,5 +64,6 @@ export async function checkSceneLifecycle() {
     genuineLosses: 1,
     shadowModes: checkShadowModes(),
     instanceUploads: checkStableInstanceUploads(),
+    indexedModel: checkIndexedModel(),
   };
 }

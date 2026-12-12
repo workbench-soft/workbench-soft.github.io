@@ -4,7 +4,8 @@ import { part } from '../shared/machine-puzzle-builder.ts';
 import { PartBatches } from './gpu-batches.ts';
 
 const meshes = (scene: Scene) => scene.children.filter((node): node is InstancedMesh => node instanceof InstancedMesh);
-const versions = (nodes: InstancedMesh[]) => nodes.map((node) => [node.instanceMatrix.version, node.instanceColor?.version]);
+const versions = (nodes: InstancedMesh[]) =>
+  nodes.map((node) => [node.instanceMatrix.version, node.instanceColor?.version]);
 const consume = (nodes: InstancedMesh[]) => {
   for (const node of nodes) {
     node.instanceMatrix.clearUpdateRanges();

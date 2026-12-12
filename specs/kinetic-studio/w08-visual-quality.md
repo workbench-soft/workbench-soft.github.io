@@ -485,3 +485,24 @@ changes, in-place pose mutations, empty/reused instances, LOD and
 unconsumed update ranges. In real Chromium measure the scheduled
 instance attribute bytes for 240 stationary bodies and their movement;
 these are upload-work counts, not an assertion of physical FPS.
+
+### 2026-12-13 W08/V01 indexed procedural geometry
+
+PR #1947 passed 53 rendering tests, 5859 Games tests (one skipped),
+both W04 engines, Pages and all four integrated browser shards.
+Chromium confirmed 240-body scheduled uploads of 18240 bytes before,
+15360 moving and zero stationary after the change. Hosted p95 was
+109.1/148.9/295.4 ms fit and 107.1/144/330.2 ms close, so the run
+does not demonstrate faster end-to-end rendering. Site lint blocked
+deployment on formatting in the new instance-stability test.
+
+Rounded boxes are emitted as non-indexed triangle vertices, and mixed
+geometry merges currently expand indexed pieces to non-indexed data.
+Index the rounded-box and other non-indexed inputs with Three's vertex
+merger, preserving position, normal and UV seams and triangle order.
+Dispose original and temporary geometry; retain existing triangle count,
+silhouette, shading, quality modes, materials and part bounds. Fix the
+instance-stability test formatting. Compare reconstructed triangle
+attributes and actual vertex/index buffer byte counts at all tiers;
+capture real WebGL geometry accounting and existing reference images.
+Do not treat byte savings or hosted timing variability as physical FPS.
