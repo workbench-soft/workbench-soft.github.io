@@ -8,6 +8,7 @@ import {
   newLocalProject,
   openLocalProjects,
   placeLocalBall,
+  resumeLocalProjectFromMenu,
 } from './kinetic-local-project-support.ts';
 import { localDraftFaultSmoke } from './kinetic-local-draft-fault-smoke.ts';
 import { localGroupSmoke } from './kinetic-local-group-smoke.ts';
@@ -46,9 +47,8 @@ export async function localDraftSmoke(page: Page) {
     await localReady(workshop);
     assert.equal(workshop.url(), draft);
     assert.equal(await workshop.locator('#count').textContent(), count);
-    await workshop.goto(new URL(draft).origin + new URL(draft).pathname);
-    await localReady(workshop);
-    assert.equal(workshop.url(), draft, 'A bare launch resumes the last successfully opened local project');
+    await resumeLocalProjectFromMenu(workshop, draft);
+    assert.equal(await workshop.locator('#count').textContent(), count);
     assert.equal(sockets, 0, 'Local creation, editing and reload never open a WebSocket');
     const panel = await openLocalProjects(workshop);
     let row = panel.locator('li').filter({ hasText: 'Local acceptance' });
