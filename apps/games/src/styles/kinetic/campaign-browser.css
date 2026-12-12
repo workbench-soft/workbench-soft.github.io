@@ -1,3 +1,5 @@
+@import './campaign-path.css';
+
 #campaign-open {
   min-height: 36px;
   padding: 6px 10px;

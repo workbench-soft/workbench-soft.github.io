@@ -12,6 +12,7 @@ export async function openCustomCampaign(page: Page, signedIn = false) {
   await dismissFirstVisitTutorial(page);
   await page.getByRole('button', { name: 'Campaign map' }).click();
   const dialog = page.getByRole('dialog');
+  await dialog.getByRole('button', { name: 'Explore all levels and settings', exact: true }).click();
   if (signedIn) {
     await dialog.getByText('Guest profile and device transfer', { exact: true }).press('Enter');
     await dialog.getByText('0 verified profile completions', { exact: true }).waitFor();

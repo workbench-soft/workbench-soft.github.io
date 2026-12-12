@@ -13,19 +13,20 @@ import { el } from './dom.ts';
 import { roomCampaignHistory, type RoomCampaignHistory } from './room-campaign-history.ts';
 import { refreshRoomCredits } from './campaign-ui.ts';
 import { runBlocked } from './run-control-state.ts';
-import { campaignNotebookCopy } from './campaign-notebook-copy.ts';
+import type { CampaignBrowserProps } from '../components/kinetic/campaign-browser-props.ts';
+import { simulationAction } from './transport-ui.ts';
 
 function mount(s: EditorState) {
   let completed: number[] = [];
   let records: CampaignRecord[] = [];
   let projects: RecentProject[] = [];
-  let status = campaignNotebookCopy().loading;
+  let progressState: CampaignBrowserProps['progressState'] = 'loading';
   let version = 0;
   let last = '';
   let lastHistory: RoomCampaignHistory | undefined;
   const show = () => {
     const history = roomCampaignHistory(s);
-    const key = JSON.stringify([s.level, s.connected, s.member?.role, s.membershipDenied, version, runBlocked(s)]);
+    const key = JSON.stringify([s.level, s.won, s.connected, s.member?.role, s.membershipDenied, version, runBlocked(s)]);
     if (last === key && lastHistory === history) return;
     last = key;
     lastHistory = history;
@@ -40,8 +41,9 @@ function mount(s: EditorState) {
         profileEligible: s.connected && !!s.member && s.member.role !== 'viewer' && !s.membershipDenied,
         records,
         projects,
-        status,
+        progressState,
         onChoose: (id) => chooseLevel(s, id),
+        onReplayCurrent: s.won ? () => simulationAction(s, 'play') : undefined,
         onRefresh: () => {
           void refresh();
           refreshRoomCredits(s);
@@ -78,7 +80,7 @@ function mount(s: EditorState) {
     if (results[1].status === 'fulfilled') records = results[1].value;
     if (results[2].status === 'fulfilled') projects = results[2].value;
     completed = [...new Set([...completed, ...records.filter((entry) => entry.completed).map((entry) => entry.level)])];
-    status = campaignNotebookCopy()[results.some((result) => result.status === 'rejected') ? 'partial' : 'stored'];
+    progressState = results.some((result) => result.status === 'rejected') ? 'partial' : 'stored';
     version++;
     show();
   });

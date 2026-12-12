@@ -4,7 +4,12 @@ import { AxeBuilder } from '@axe-core/playwright';
 import { campaignHintsSmoke } from './kinetic-campaign-hints-smoke.ts';
 import { generatedCampaignSmoke } from './kinetic-campaign-generated-smoke.ts';
 import { campaignMapSmoke } from './kinetic-campaign-map-smoke.ts';
-import { campaignFailureEvidence, campaignFilterLabels, campaignScreenshot } from './kinetic-campaign-smoke-support.ts';
+import {
+  campaignFailureEvidence,
+  campaignFilterLabels,
+  campaignScreenshot,
+  openCampaignExplorer,
+} from './kinetic-campaign-smoke-support.ts';
 
 const open = async (page: Page) => {
   await page.locator('#campaign-open').click();
@@ -15,6 +20,10 @@ async function checkCampaign(a: Page, b: Page, hintRequests: string[]) {
   const title = 'Against gravity';
   await open(a);
   const dialog = a.getByRole('dialog');
+  const next = dialog.locator('[data-campaign-path-next]');
+  await next.waitFor();
+  assert.equal(await dialog.getByRole('tablist').count(), 0, 'Campaign opens directly on the play path');
+  assert.equal(await next.isEnabled(), true);
   await campaignFilterLabels(dialog);
   await campaignMapSmoke(dialog);
   await dialog.getByLabel('Search campaign', { exact: true }).fill(title);
@@ -29,8 +38,7 @@ async function checkCampaign(a: Page, b: Page, hintRequests: string[]) {
   a.once('dialog', (prompt) => void prompt.dismiss());
   await dialog.locator('[data-campaign-mission="-3"]').click();
   assert.equal(await a.locator('#level').inputValue(), original, 'Cancelled mission change keeps the shared design');
-  await open(a);
-  await dialog.getByLabel('Search campaign', { exact: true }).fill(title);
+  assert.equal(await dialog.isVisible(), true, 'Cancelling stays in the campaign');
   a.once('dialog', (prompt) => void prompt.accept());
   await dialog.locator('[data-campaign-mission="-3"]').click();
   await Promise.all(
@@ -40,6 +48,8 @@ async function checkCampaign(a: Page, b: Page, hintRequests: string[]) {
   );
   await campaignHintsSmoke(a, b, hintRequests);
   await open(a);
+  await dialog.locator('[data-campaign-path-completed="-3"]').waitFor();
+  await openCampaignExplorer(dialog);
   await dialog.getByLabel('Search campaign', { exact: true }).fill(title);
   await dialog.getByLabel('Completion', { exact: true }).selectOption('solved');
   await dialog.locator('[data-campaign-card="-3"]').waitFor();
@@ -65,7 +75,7 @@ async function checkCampaign(a: Page, b: Page, hintRequests: string[]) {
   for (const page of [a, b]) {
     if (page === a) {
       await open(a);
-      await page.getByRole('tab', { name: 'Curated', exact: true }).click();
+      await page.locator('[data-campaign-path-next]').waitFor();
     }
     const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
     assert.deepEqual(
