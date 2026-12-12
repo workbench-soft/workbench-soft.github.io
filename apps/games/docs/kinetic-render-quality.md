@@ -50,3 +50,8 @@ geometry before rendering. Camera and light frustum tests can skip off-screen
 batches without removing their parts or incorrectly suppressing their shadows.
 Empty retained batches stay hidden until reused. Stretch, rotation, spatial
 poses and zoom-level geometry changes are covered by focused tests.
+
+Conveyor direction arrows use the shaped belt's actual length and mirror,
+with symmetrical spacing inside the rounded Canvas silhouette. Spatial
+slat translation uses the same world-space offset as the planar 3D view;
+the scaled spatial pose applies the length factor only once.
