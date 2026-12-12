@@ -50,6 +50,14 @@ const TOWARD_EYE: Record<Exclude<SpatialView, 'perspective'>, { axis: 0 | 1 | 2;
   side: { axis: 0, sign: 1 },
 };
 
+/** Orthographic rays start directly above the target in the projection plane. */
+export function cutawayEye(eye: Vec3, target: Vec3 | undefined, view: SpatialView): Vec3 {
+  if (!target || view === 'perspective') return eye;
+  const origin: [number, number, number] = [...target];
+  origin[TOWARD_EYE[view].axis] = eye[TOWARD_EYE[view].axis];
+  return origin;
+}
+
 /**
  * Whether the depth cut slider hides a solid in a projection. `cut` runs from 0 to 1 over the scene's
  * depth range `[near, far]` along the view; a solid wholly on the eye's side of the cut plane hides.

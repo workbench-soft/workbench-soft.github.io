@@ -20,7 +20,8 @@ export function watchButtonReceipts(owner: Page, peer: Page) {
   return {
     async receipt(expected: number) {
       const end = Date.now() + 15000;
-      while (revision < expected && Date.now() < end) await new Promise((resolve) => setTimeout(resolve, 50));
+      const committed = () => revision >= expected;
+      while (!committed() && Date.now() < end) await new Promise((resolve) => setTimeout(resolve, 50));
       const focus = await owner.evaluate(() => ({
         active: document.activeElement?.id,
         disabled: document.querySelector<HTMLButtonElement>('#press-pulse-button')?.disabled,

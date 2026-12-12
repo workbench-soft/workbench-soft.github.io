@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Kinetic aligns spatial cutaways with the actual front, top and side projections.
+
 - Kinetic shows readable circuit marks in spatial views, respecting depth cuts and opaque occluders.
 
 - Kinetic retains indexed procedural model vertices to reduce GPU geometry memory without removing visual detail.
