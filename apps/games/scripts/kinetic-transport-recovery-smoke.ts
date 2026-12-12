@@ -1,4 +1,4 @@
-import { openFreeWorkshop, joinFreeWorkshop } from './kinetic-free-workshop-fixture.ts';
+import { openMissionTransitionWorkshop, joinFreeWorkshop } from './kinetic-free-workshop-fixture.ts';
 import assert from 'node:assert/strict';
 import type { Browser } from 'playwright';
 import { emptyRunWatch, runState, runView, watchRun } from './kinetic-run-observer.ts';
@@ -20,7 +20,7 @@ export async function transportRecoverySmoke(browser: Browser, origin: string) {
     const faults = await transportFaultRoute(a, owner);
     const errors: string[] = [];
     for (const page of [a, b]) page.on('pageerror', (error) => errors.push(error.message));
-    await openFreeWorkshop(a, origin);
+    await openMissionTransitionWorkshop(a, origin);
     await runReady(a, owner);
     await joinFreeWorkshop(a, b);
     await runReady(b, peer);
