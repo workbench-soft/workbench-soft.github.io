@@ -3,6 +3,7 @@ import { expect, it } from 'vitest';
 import { locales, pathOf, tags } from '../i18n/locales';
 import { projects } from './projects';
 import { guideLinkFor } from './guide-links';
+import { guideProject } from './guide-content';
 
 it('links every published guide from the correct project and the documentation index', () => {
   const files = readdirSync('src/pages/docs').filter((name) => name.endsWith('.md') && name !== 'index.md');
@@ -23,7 +24,17 @@ it('links every published guide from the correct project and the documentation i
       expect(guideLinkFor(id, lang)?.label).toBeTruthy();
     }
   }
-  expect(guideLinkFor('missing')).toBeUndefined();
+  for (const id of ['missing', 'constructor', 'toString', '__proto__']) {
+    expect(guideLinkFor(id)).toBeUndefined();
+  }
+});
+
+it('keeps screenshot guide slugs and project links in sync', () => {
+  for (const [slug, { id }] of Object.entries(guideProject)) {
+    expect(guideLinkFor(id)?.href).toBe(`/docs/${slug}/`);
+  }
+  expect(guideProject.medpoisk).toBeUndefined();
+  expect(guideProject.paint).toBeUndefined();
 });
 
 it('publishes the same guide set and index in every supported language', () => {
