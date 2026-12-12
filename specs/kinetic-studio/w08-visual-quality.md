@@ -372,3 +372,23 @@ Preserve real UI gestures, authorization, independent peer sessions and
 all existing assertions. Keep the focused menu acceptance unchanged.
 The spatial ramp-placement timeout and WebKit button receipt failure
 remain separate verification gaps.
+
+### 2026-12-13 W08 spatial browser acceptance continuation
+
+Games, site lint, Pages, production release and both W04 browser engines
+passed on `4b4cda90` (#1939; Games 48993691440, W04 48993691359).
+Authoring passed in 48993691579. The remaining editor and collaboration
+failures reach the same intentionally removed focused-layout mission
+selector in port-locked and friction-clutch mission checks. Use the
+existing direct-room fixture for both, retaining private-room access
+and the actual native mission-selection gesture.
+
+Catalogue still times out after the mobile peer has placed and removed
+its ramp, on the desktop's arbitrary centre click. Wait for confirmed
+room state and real WebGL, choose the top projection via its public
+control, and click a known clear floor coordinate in the diagonal-ramp
+mission. Verify the board receives the real touch/mouse gesture, retain
+part-creation, removal, precise pose, keyboard turn and victory checks,
+and include refusal/save diagnostics on failure. This is a deterministic
+browser fixture repair; do not claim the underlying timeout resolved
+until the integrated browser run passes.

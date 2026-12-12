@@ -3,7 +3,8 @@ import type { Page } from 'playwright';
 import { AUTHORED, authoredId } from '../src/shared/machine-authored.ts';
 import { rampPose } from '../src/shared/spatial-missions/geometry.ts';
 import { SPATIAL_MISSIONS } from '../src/shared/spatial-missions/missions.ts';
-import { closePanels, openPanel, paint, selectPart } from './kinetic-panel-smoke-support.ts';
+import { openPanel, selectPart } from './kinetic-panel-smoke-support.ts';
+import { placeRamp } from './kinetic-depth-placement.ts';
 import { turnTo } from './kinetic-depth-turn.ts';
 import { waitForPhase } from './kinetic-smoke-helpers.ts';
 
@@ -11,24 +12,6 @@ const partIds = (page: Page) =>
   page
     .locator('#part-picker option')
     .evaluateAll((options) => options.map((option) => (option as HTMLOptionElement).value));
-
-// Picks the library ramp and presses the board centre, with the mouse or a finger.
-async function placeRamp(page: Page, kind: string, touch: boolean) {
-  const before = await partIds(page);
-  await openPanel(page, 'library');
-  const tile = page.locator('[data-kind="' + kind + '"]');
-  await (touch ? tile.tap() : tile.click());
-  await closePanels(page);
-  await paint(page);
-  const box = await page.locator('#board').boundingBox();
-  assert.ok(box);
-  const centre = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
-  await (touch ? page.touchscreen.tap(centre.x, centre.y) : page.mouse.click(centre.x, centre.y));
-  await page.waitForFunction((old) => document.querySelectorAll('#part-picker option').length > old, before.length);
-  const id = (await partIds(page)).find((candidate) => !before.includes(candidate));
-  assert.ok(id, 'The pressed ramp joins the scene');
-  return id;
-}
 
 const field = (page: Page, name: string) =>
   page
