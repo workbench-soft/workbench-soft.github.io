@@ -32,9 +32,7 @@ export function CampaignPath({ current, connected, completed, onChoose }: Props)
       {next ? (
         <section class="campaign-path-next" aria-labelledby="campaign-path-title">
           <span class="campaign-path-eyebrow">{t.next}</span>
-          <h3 id="campaign-path-title">
-            {fill(t.level, { number: nextNumber })} · {campaignMissionText(next).title}
-          </h3>
+          <h3 id="campaign-path-title">{fill(t.level, { number: nextNumber })} · {campaignMissionText(next).title}</h3>
           <p>{campaignMissionText(next).twist}</p>
           <button
             type="button"
