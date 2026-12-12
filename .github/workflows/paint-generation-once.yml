@@ -46,5 +46,30 @@ jobs:
             }
           }
           NODE
+      - name: Inspect project raster dependency paths
+        run: |
+          git grep -n -E "public/paint/modules/(project-retained-png|raster-transform-storage|recovery-encoder|recovery-raster-storage)\\.js" -- src/paint || true
+          mise x -- node --input-type=module <<'NODE'
+          import { build } from 'esbuild';
+          const { metafile } = await build({ entryPoints: ['src/paint/editor/index.ts'], bundle: true, format: 'esm', platform: 'browser', target: 'es2022', minify: true, write: false, metafile: true });
+          const contributing = new Set(Object.values(metafile.outputs).flatMap(out => Object.entries(out.inputs).filter(([, data]) => data.bytesInOutput > 0).map(([path]) => path)));
+          const parents = new Map();
+          for (const [from, data] of Object.entries(metafile.inputs)) {
+            for (const item of data.imports) {
+              if (!parents.has(item.path)) parents.set(item.path, []);
+              parents.get(item.path).push(from);
+            }
+          }
+          for (const path of [...contributing].filter(path => /public\/paint\/modules\/(project-retained-png|raster-transform-storage|recovery-encoder|recovery-raster-storage)\.js$/.test(path))) {
+            const seen = new Set();
+            const chain = (at, depth) => {
+              if (seen.has(at) || depth > 10) return;
+              seen.add(at);
+              console.log('PAINT_IMPORT ' + JSON.stringify({ path, at, depth, parents: parents.get(at) || [] }));
+              if (!at.startsWith('src/paint/')) for (const parent of parents.get(at) || []) chain(parent, depth + 1);
+            };
+            chain(path, 0);
+          }
+          NODE
       - name: Verify focused recovery and generated parity tests
         run: mise x -- pnpm exec vitest run src/paint/recovery-paused-status.test.ts src/paint/recovery-startup.test.ts src/paint/project-opening.test.ts src/paint/engine-bundle.test.ts
