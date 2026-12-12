@@ -1,0 +1,38 @@
+import assert from 'node:assert/strict';
+import type { Browser } from 'playwright';
+import { connected } from './kinetic-smoke-helpers.ts';
+import { openPanel } from './kinetic-panel-smoke-support.ts';
+
+export async function mainMenuSmoke(browser: Browser, origin: string) {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+  try {
+    const page = await context.newPage();
+    const errors: string[] = [];
+    page.on('pageerror', (error) => errors.push(error.message));
+    await page.goto(origin + '/games/kinetic-menu/');
+    await page.locator('[data-menu-mode="campaigns"]').waitFor();
+    assert.equal(await page.locator('#editor-layout, #board').count(), 0, 'Main menu has no mounted editor');
+    assert.equal(await page.locator('.menu-mode').count(), 4);
+    assert.equal(await page.locator('.menu-continue').count(), 0);
+    await page.locator('[data-menu-mode="workshop"]').click();
+    await page.waitForURL((url) => url.searchParams.get('room')?.startsWith('p-') === true);
+    await connected(page);
+    await page.waitForFunction(() => document.getElementById('save-status')?.dataset.status === 'saved');
+    assert.equal(await page.locator('#toggle-library').getAttribute('aria-expanded'), 'true');
+    assert.equal(await page.locator('#toggle-inspector').getAttribute('aria-expanded'), 'false');
+    await openPanel(page, 'inspector', false);
+    assert.equal(await page.locator('#inspector-precision').getAttribute('open'), null);
+    await page.locator('#kinetic-home').click();
+    await page.waitForURL((url) => url.pathname.endsWith('/kinetic-menu/'));
+    await page.locator('.menu-continue').waitFor();
+    await page.locator('[data-menu-mode="campaigns"]').click();
+    await page.locator('[data-campaign-series="gravity"]').click();
+    await page.locator('[data-campaign-path-next]').click();
+    await page.waitForURL((url) => url.searchParams.get('room')?.startsWith('p-') === true);
+    await connected(page);
+    assert.deepEqual(errors, []);
+    console.log('KINETIC_MAIN_MENU isolated entry, focused workbench, home and campaign passed');
+  } finally {
+    await context.close();
+  }
+}

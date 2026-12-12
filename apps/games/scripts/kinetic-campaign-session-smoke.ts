@@ -3,7 +3,6 @@ import type { Browser, Page } from 'playwright';
 import { CAMPAIGN_SERIES, type CampaignSeriesId } from '../src/shared/machine-campaign-series.ts';
 import { connected } from './kinetic-smoke-helpers.ts';
 import { openPanel } from './kinetic-panel-smoke-support.ts';
-import { dismissFirstVisitTutorial } from './kinetic-tutorial-dismiss.ts';
 
 const room = (page: Page) => new URL(page.url()).searchParams.get('room');
 const saved = (page: Page) => page.locator('#save-status[data-status="saved"]').waitFor();
@@ -34,10 +33,9 @@ export async function campaignSessionSmoke(browser: Browser, origin: string) {
     page.on('pageerror', (error) => errors.push(error.message));
     await page.goto(origin + '/games/kinetic/?new=1');
     await connected(page);
-    await dismissFirstVisitTutorial(page);
     const gravity = await start(page, 'gravity');
     await openPanel(page, 'library');
-    await page.locator('[data-kind="ramp"]').click();
+    await page.locator('button[data-kind]:not(:disabled)').first().click();
     await openPanel(page, 'inspector');
     await page.locator('#place-center').click();
     await page.waitForFunction(() => document.getElementById('count')?.textContent?.startsWith('1 /'));
