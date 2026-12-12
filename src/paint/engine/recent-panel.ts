@@ -69,8 +69,7 @@ export function createRecentPanel(options: RecentPanelOptions) {
           () => status('Recent project removed.'),
           () => status('Recent project removed. Reopen Recent to refresh.'),
         );
-      }
-      else status(removing ? 'Removal cancelled.' : 'Project was not opened.');
+      } else status(removing ? 'Removal cancelled.' : 'Project was not opened.');
     } catch (error) {
       status(
         removing
