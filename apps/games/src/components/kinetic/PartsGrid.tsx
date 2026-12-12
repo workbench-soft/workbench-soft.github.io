@@ -24,12 +24,11 @@ type Props = {
   canEdit: boolean;
   onSelect: (kind: Kind) => void;
   reason?: string;
-  onFreeWorkshop?: () => void;
 };
 
 export function PartsGrid(props: Props) {
   const { room, sandbox = false, preferBasics = false, rows, selected, canEdit, onSelect } = props;
-  const { reason = '', onFreeWorkshop } = props;
+  const { reason = '' } = props;
   const { preferences, remember, favorite } = usePartPreferences(onSelect);
   const { filter, setFilter, scope, setScope, guided, switchBasics } = useLessonLibrary(room, sandbox, preferBasics);
   const allowedKinds = collectionKinds(scope, preferences, guided?.kinds);
@@ -48,12 +47,13 @@ export function PartsGrid(props: Props) {
     setScope('all');
     setFilter(defaultLibraryFilter);
   };
-  const entry = (
-    <LibraryEntry limited={unavailable > 0} reason={reason} onFreeWorkshop={onFreeWorkshop} mission={mission} />
-  );
   return (
     <>
-      {mission ? <MissionPartsSummary rows={rows} filter={filter} scope={scope} onReset={reset} /> : entry}
+      {mission ? (
+        <MissionPartsSummary rows={rows} filter={filter} scope={scope} onReset={reset} />
+      ) : (
+        <LibraryEntry reason={reason} />
+      )}
       {sandbox && scope !== 'lesson' && (
         <BasicPartsNotice active={scope === 'basics'} total={rows.length} onSwitch={switchBasics} />
       )}
@@ -93,7 +93,6 @@ export function PartsGrid(props: Props) {
           {countText(t.lang, unavailable, t.notSupplied)}
         </p>
       )}
-      {mission && entry}
     </>
   );
 }

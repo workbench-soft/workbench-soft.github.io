@@ -30,6 +30,7 @@ export async function mainMenuSmoke(browser: Browser, origin: string) {
     await page.locator('[data-campaign-path-next]').click();
     await page.waitForURL((url) => url.searchParams.get('room')?.startsWith('p-') === true);
     await connected(page);
+    assert.equal(await page.locator('#free-workshop, #level option[value="-1"]').count(), 0);
     assert.deepEqual(errors, []);
     console.log('KINETIC_MAIN_MENU isolated entry, focused workbench, home and campaign passed');
   } finally {
