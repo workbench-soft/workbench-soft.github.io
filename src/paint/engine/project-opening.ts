@@ -1,3 +1,5 @@
+import { pausedRecoveryStatus } from './recovery-preference.js';
+
 type FileSource = { name?: string };
 type ProjectState = { width: number; height: number };
 type LoadedProject<S> = {
@@ -21,6 +23,7 @@ type Ports<F, S, I> = {
   setDraftId(id: I): void;
   checkpoint(state: S, past: S[], next: S[]): void;
   status(message: string): void;
+  recoveryEnabled(): boolean;
   enableReset(): void;
   markSaved(): void;
   refreshHistory(): void;
@@ -55,11 +58,10 @@ export async function openLayeredProject<F extends FileSource, S extends Project
     ports.setName(name);
     if (draftId) {
       ports.setDraftId(draftId);
-      if (record?.baseline) {
-        ports.checkpoint(current, past, next);
-        ports.status('Saved locally: ' + name + '. Original and undo/redo retained.');
-      }
+      if (record?.baseline) ports.checkpoint(current, past, next);
     }
+    if (!ports.recoveryEnabled()) ports.status(pausedRecoveryStatus);
+    else if (draftId && record?.baseline) ports.status('Saved locally: ' + name + '. Original and undo/redo retained.');
     ports.enableReset();
     ports.markSaved();
     ports.refreshHistory();
