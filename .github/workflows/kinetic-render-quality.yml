@@ -8,6 +8,11 @@ on:
       - 'apps/games/src/kinetic/spatial/terrain-cut*.ts'
       - 'apps/games/src/kinetic/spatial/draw.ts'
       - 'apps/games/src/kinetic/spatial/goal-markers*.ts'
+      - 'apps/games/src/kinetic/spatial/ghost*.ts'
+      - 'apps/games/src/kinetic/spatial/pick.ts'
+      - 'apps/games/src/kinetic/spatial/pointer-begin.ts'
+      - 'apps/games/src/kinetic/spatial/session.ts'
+      - 'apps/games/src/kinetic/spatial/controller.ts'
       - 'apps/games/src/kinetic/goal-overlay.ts'
       - 'apps/games/src/kinetic/shape.ts'
       - 'apps/games/src/kinetic/belt-detail*.ts'
@@ -43,7 +48,7 @@ jobs:
       - run: mise x -- pnpm exec playwright install --with-deps chromium
       - name: Check reference and instance rendering regressions
         run: |
-          mise x -- pnpm exec vitest run scripts/kinetic-render-reference.test.ts src/kinetic/gpu-instance-upload.test.ts src/kinetic/gpu-instance-culling.test.ts src/kinetic/reference-detail.test.ts src/kinetic/gpu-shaped-lod.test.ts src/kinetic/belt-detail.test.ts src/kinetic/gpu-belt-pose.test.ts src/kinetic/gpu-terrain.test.ts src/kinetic/spatial/terrain-cut.test.ts src/kinetic/gpu-lighting.test.ts src/kinetic/spatial/goal-markers.test.ts
+          mise x -- pnpm exec vitest run scripts/kinetic-render-reference.test.ts src/kinetic/gpu-instance-upload.test.ts src/kinetic/gpu-instance-culling.test.ts src/kinetic/reference-detail.test.ts src/kinetic/gpu-shaped-lod.test.ts src/kinetic/belt-detail.test.ts src/kinetic/gpu-belt-pose.test.ts src/kinetic/gpu-terrain.test.ts src/kinetic/spatial/terrain-cut.test.ts src/kinetic/gpu-lighting.test.ts src/kinetic/spatial/goal-markers.test.ts src/kinetic/spatial/ghost.test.ts
       - name: Capture models and measure a maximum-size scene
         run: |
           mkdir -p "$RUNNER_TEMP/kinetic-render"

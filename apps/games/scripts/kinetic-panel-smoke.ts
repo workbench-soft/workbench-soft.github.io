@@ -1,4 +1,4 @@
-import { openFreeWorkshop, joinFreeWorkshop } from './kinetic-free-workshop-fixture.ts';
+import { openMissionTransitionWorkshop, joinFreeWorkshop } from './kinetic-free-workshop-fixture.ts';
 import assert from 'node:assert/strict';
 import { mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -34,7 +34,7 @@ export async function panelSmoke(source: Page, peer: Page) {
   }
   try {
     console.log('Panels: fresh desktop/mobile contexts and disposable workshop');
-    await openFreeWorkshop(a, source.url());
+    await openMissionTransitionWorkshop(a, source.url());
     await connected(a);
     await joinFreeWorkshop(a, b);
     await connected(b);

@@ -78,3 +78,8 @@ localized caption at the actual projected depth. Completion changes the
 symbol to a check and the caption to the existing completion text, without
 relying on colour or scheduling additional animation frames. The accessible
 objective panel remains the textual source of mission progress.
+
+Spatial placement ghosts are valid only for the current draft, mission,
+projection and build grid. A missed pointer ray clears the previous hit;
+canceling or changing the draft removes its stale preview. Selected-part
+handles do not intercept placement gestures.
