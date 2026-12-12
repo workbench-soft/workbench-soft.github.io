@@ -6,12 +6,16 @@ import {
   readAdmissionPixels,
   saveAdmissionProject,
 } from './paint-browser-project-admission-state.mjs';
-import { abortNextRecoveryWrite, durableRecord } from './paint-browser-recovery-durable-record.mjs';
+import {
+  abortNextRecoveryWrite,
+  durableRecord,
+  rejectNextRecoveryMetadataWrite,
+} from './paint-browser-recovery-durable-record.mjs';
 
 const saved = (page) =>
   page.waitForFunction(() => document.querySelector('#recoveryStatus').textContent.startsWith('Saved locally:'));
 
-export async function verifyRecoveryWriteFailure(browser, url) {
+async function verifyFailure(browser, url, fail) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, acceptDownloads: true });
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
@@ -28,13 +32,15 @@ export async function verifyRecoveryWriteFailure(browser, url) {
     await page.locator('[data-tool="brush"]').click();
     await page.locator('#size').fill('4');
     await page.locator('#brushFeather').fill('0');
-    await abortNextRecoveryWrite(page);
+    await fail(page);
     await drag(page, { x: 5, y: 16 }, { x: 32, y: 16 });
     await page.waitForFunction(
       () =>
         document.querySelector('#recoveryStatus').textContent ===
         'Local autosave failed. Save a project file to keep your work.',
     );
+    if (fail === rejectNextRecoveryMetadataWrite)
+      assert.equal(await page.evaluate(() => window.paintMetadataFailureAfterProject), true);
     const edited = await readAdmissionPixels(page);
     assert.notDeepEqual(edited, original);
     assert.deepEqual(
@@ -71,8 +77,13 @@ export async function verifyRecoveryWriteFailure(browser, url) {
     assert.deepEqual(errors, []);
     console.log(
       'Paint recovery preserves the previous durable checkpoint on native write failure and saves subsequent edits',
+      fail.name,
     );
   } finally {
     await page.close();
   }
+}
+
+export async function verifyRecoveryWriteFailure(browser, url) {
+  for (const fail of [abortNextRecoveryWrite, rejectNextRecoveryMetadataWrite]) await verifyFailure(browser, url, fail);
 }
