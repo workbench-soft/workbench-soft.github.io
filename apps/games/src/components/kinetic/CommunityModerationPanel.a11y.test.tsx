@@ -6,6 +6,7 @@ import { customAttemptFixture } from '../../kinetic/custom-attempt-fixture.ts';
 import { communitySummary } from '../../shared/machine-community-summary.ts';
 import type { ReviewItem } from '../../kinetic/community-moderation-schema.ts';
 import type { CommunityModerationClient } from '../../kinetic/community-moderation-client.ts';
+import { buttonNamed, shown } from './dom-test-support.ts';
 
 const profileId = 'a'.repeat(32);
 const challenge = customAttemptFixture();
@@ -20,22 +21,28 @@ const client: CommunityModerationClient = {
   inspect: async () => ({ review: item, challenge }),
   decide,
 };
-function button(label: string) {
-  return Array.from(document.querySelectorAll('button')).find((entry) => entry.textContent?.trim() === label);
-}
 afterEach(() => render(null, document.body));
 
 describe('Community moderation confirmation', () => {
   beforeEach(async () => {
     decide.mockClear();
     render(<CommunityModerationPanel profileId={profileId} client={client} />, document.body);
-    await vi.waitFor(() => expect(document.querySelector('summary')).not.toBeNull());
+    await vi.waitFor(() => {
+      if (!document.querySelector('summary')) throw new Error("Missing document.querySelector('summary')");
+    });
     document.querySelector('summary')?.click();
-    expect(button('Approve for community')).toBeUndefined();
-    button('Inspect mission')?.click();
-    await vi.waitFor(() => expect(button('Approve for community')?.disabled).toBe(true));
+    if (buttonNamed('Approve for community') !== undefined)
+      throw new Error("Unexpected buttonNamed('Approve for community')");
+    buttonNamed('Inspect mission')?.click();
+    await vi.waitFor(() => {
+      if (buttonNamed('Approve for community')?.disabled !== true)
+        throw new Error("Expected buttonNamed('Approve for community')?.disabled to be true");
+    });
     document.querySelector<HTMLInputElement>('input[type="checkbox"]')?.click();
-    await vi.waitFor(() => expect(button('Approve for community')?.disabled).toBe(false));
+    await vi.waitFor(() => {
+      if (buttonNamed('Approve for community')?.disabled !== false)
+        throw new Error("Expected buttonNamed('Approve for community')?.disabled to be false");
+    });
   });
 
   it('requires inspection and explicit confirmation before approval', () => {
@@ -52,15 +59,28 @@ describe('Community moderation approval', () => {
   beforeEach(async () => {
     decide.mockClear();
     render(<CommunityModerationPanel profileId={profileId} client={client} />, document.body);
-    await vi.waitFor(() => expect(document.querySelector('summary')).not.toBeNull());
+    await vi.waitFor(() => {
+      if (!document.querySelector('summary')) throw new Error("Missing document.querySelector('summary')");
+    });
     document.querySelector('summary')?.click();
-    button('Inspect mission')?.click();
-    await vi.waitFor(() => expect(button('Approve for community')?.disabled).toBe(true));
+    buttonNamed('Inspect mission')?.click();
+    await vi.waitFor(() => {
+      if (buttonNamed('Approve for community')?.disabled !== true)
+        throw new Error("Expected buttonNamed('Approve for community')?.disabled to be true");
+    });
     document.querySelector<HTMLInputElement>('input[type="checkbox"]')?.click();
-    await vi.waitFor(() => expect(button('Approve for community')?.disabled).toBe(false));
-    button('Approve for community')?.click();
-    await vi.waitFor(() => expect(document.body.textContent).toContain('No missions awaiting review.'));
-    await vi.waitFor(() => expect(document.activeElement).toBe(document.querySelector('summary')));
+    await vi.waitFor(() => {
+      if (buttonNamed('Approve for community')?.disabled !== false)
+        throw new Error("Expected buttonNamed('Approve for community')?.disabled to be false");
+    });
+    buttonNamed('Approve for community')?.click();
+    await vi.waitFor(() => {
+      if (!shown('No missions awaiting review.')) throw new Error("Missing text 'No missions awaiting review.'");
+    });
+    await vi.waitFor(() => {
+      if (document.activeElement !== document.querySelector('summary'))
+        throw new Error("Expected document.activeElement to be document.querySelector('summary'");
+    });
   });
 
   it('records the approval and returns focus to the queue', () => {

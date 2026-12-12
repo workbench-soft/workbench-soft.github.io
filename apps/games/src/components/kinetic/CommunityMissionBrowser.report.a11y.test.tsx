@@ -5,6 +5,7 @@ import { CommunityMissionBrowser } from './CommunityMissionBrowser.tsx';
 import type { CommunityClient } from '../../kinetic/community-client.ts';
 import { customAttemptFixture } from '../../kinetic/custom-attempt-fixture.ts';
 import { communitySummary } from '../../shared/machine-community-summary.ts';
+import { shown } from './dom-test-support.ts';
 
 const challenge = customAttemptFixture();
 const summary = communitySummary('a'.repeat(64), 'b'.repeat(64), challenge);
@@ -17,27 +18,40 @@ describe('Community browser attempt and report', () => {
   beforeEach(async () => {
     report.mockClear();
     render(<CommunityMissionBrowser client={client} profileId={profileId} />, document.body);
-    await vi.waitFor(() => expect(document.querySelector('summary')).not.toBeNull());
+    await vi.waitFor(() => {
+      if (!document.querySelector('summary')) throw new Error("Missing document.querySelector('summary')");
+    });
     document.querySelector('summary')?.click();
-    await vi.waitFor(() => expect(document.querySelector('[aria-label="Play mission: Catch"]')).not.toBeNull());
+    await vi.waitFor(() => {
+      if (!document.querySelector('[aria-label="Play mission: Catch"]'))
+        throw new Error('Missing document.querySelector(\'[aria-label="Play mission: Catch"]\')');
+    });
     document.querySelector<HTMLButtonElement>('[aria-label="Play mission: Catch"]')?.click();
-    await vi.waitFor(() => expect(document.body.textContent).toContain('Parts used: 0 / 1'));
+    await vi.waitFor(() => {
+      if (!shown('Parts used: 0 / 1')) throw new Error("Missing text 'Parts used: 0 / 1'");
+    });
     const close = Array.from(document.querySelectorAll('button')).find(
       (button) => button.textContent?.trim() === 'Close player attempt',
     );
     close?.click();
-    await vi.waitFor(() => expect(document.activeElement).toBe(document.querySelector('summary')));
+    await vi.waitFor(() => {
+      if (document.activeElement !== document.querySelector('summary'))
+        throw new Error("Expected document.activeElement to be document.querySelector('summary'");
+    });
     document.querySelectorAll('summary')[1]?.click();
     const reason = document.querySelector<HTMLSelectElement>('.community-mission-card select')!;
     reason.value = 'unsafe-text';
     reason.dispatchEvent(new Event('change', { bubbles: true }));
-    await vi.waitFor(() =>
-      expect(document.querySelector<HTMLButtonElement>('.community-mission-card button[type="submit"]')?.disabled).toBe(
-        false,
-      ),
-    );
+    await vi.waitFor(() => {
+      if (
+        document.querySelector<HTMLButtonElement>('.community-mission-card button[type="submit"]')?.disabled !== false
+      )
+        throw new Error("Expected document.querySelector<HTMLButtonElement>('.community-mission");
+    });
     reason.form?.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
-    await vi.waitFor(() => expect(document.body.textContent).toContain('Report recorded'));
+    await vi.waitFor(() => {
+      if (!shown('Report recorded')) throw new Error("Missing text 'Report recorded'");
+    });
   });
 
   it('opens a mission, restores focus and reports as the current profile', () => {

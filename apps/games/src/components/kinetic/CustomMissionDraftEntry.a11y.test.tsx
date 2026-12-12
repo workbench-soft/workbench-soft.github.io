@@ -44,10 +44,14 @@ describe('Reopened private mission draft', () => {
     render(<CustomMissionDraftEntry />, document.body);
     Object.defineProperty(picker(), 'files', { value: [mission(JSON.stringify(draft))], configurable: true });
     picker().dispatchEvent(new Event('change', { bubbles: true }));
-    await vi.waitFor(() =>
-      expect(document.querySelector<HTMLInputElement>('input[maxlength="80"]')?.value).toBe('Recovered mission'),
-    );
-    await vi.waitFor(() => expect(document.activeElement?.textContent).toContain('Private mission draft'));
+    await vi.waitFor(() => {
+      if (document.querySelector<HTMLInputElement>('input[maxlength="80"]')?.value !== 'Recovered mission')
+        throw new Error('Expected document.querySelector<HTMLInputElement>(\'input[maxlength="80');
+    });
+    await vi.waitFor(() => {
+      if (!document.activeElement?.textContent?.includes('Private mission draft'))
+        throw new Error("Missing 'Private mission draft'");
+    });
   });
 
   it('reopens a draft without a live workshop and restores fields', () => {
@@ -65,9 +69,14 @@ describe('Closed private mission draft', () => {
     render(<CustomMissionDraftEntry />, document.body);
     Object.defineProperty(picker(), 'files', { value: [mission(JSON.stringify(draft))], configurable: true });
     picker().dispatchEvent(new Event('change', { bubbles: true }));
-    await vi.waitFor(() => expect(document.activeElement?.textContent).toContain('Private mission draft'));
+    await vi.waitFor(() => {
+      if (!document.activeElement?.textContent?.includes('Private mission draft'))
+        throw new Error("Missing 'Private mission draft'");
+    });
     document.querySelector<HTMLButtonElement>('.campaign-actions > button:last-of-type')!.click();
-    await vi.waitFor(() => expect(document.activeElement).toBe(picker()));
+    await vi.waitFor(() => {
+      if (document.activeElement !== picker()) throw new Error('Expected document.activeElement to be picker()');
+    });
   });
 
   it('returns focus to the file picker when closed', () => {

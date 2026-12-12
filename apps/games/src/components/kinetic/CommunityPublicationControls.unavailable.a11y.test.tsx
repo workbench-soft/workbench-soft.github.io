@@ -3,6 +3,7 @@ import { render } from 'preact';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { CommunityPublicationControls } from './CommunityPublicationControls.tsx';
 import type { CommunityOwnerClient } from '../../kinetic/community-owner-client.ts';
+import { buttonNamed, shown } from './dom-test-support.ts';
 
 const profileId = 'a'.repeat(32);
 const revision = { revisionId: 'b'.repeat(64), title: 'Catch', description: 'Catch the ball.', budget: 1 };
@@ -14,9 +15,6 @@ const client: CommunityOwnerClient = {
   },
   withdraw: async () => undefined,
 };
-function button(label: string) {
-  return Array.from(document.querySelectorAll('button')).find((item) => item.textContent?.trim() === label);
-}
 afterEach(() => render(null, document.body));
 
 describe('Disabled or uncertain community submission', () => {
@@ -25,20 +23,31 @@ describe('Disabled or uncertain community submission', () => {
     list.mockResolvedValueOnce(undefined);
     render(<CommunityPublicationControls profileId={profileId} revision={revision} client={client} />, document.body);
     document.querySelector('summary')?.click();
-    button('Check community status')?.click();
-    await vi.waitFor(() => expect(document.body.textContent).toContain('not enabled'));
-    expect(button('Submit for community review')).toBeUndefined();
-    button('Refresh community status')?.click();
-    await vi.waitFor(() => expect(button('Submit for community review')).toBeDefined());
+    buttonNamed('Check community status')?.click();
+    await vi.waitFor(() => {
+      if (!shown('not enabled')) throw new Error("Missing text 'not enabled'");
+    });
+    if (buttonNamed('Submit for community review') !== undefined)
+      throw new Error("Unexpected buttonNamed('Submit for community review')");
+    buttonNamed('Refresh community status')?.click();
+    await vi.waitFor(() => {
+      if (buttonNamed('Submit for community review') === undefined)
+        throw new Error("Missing buttonNamed('Submit for community review')");
+    });
     document.querySelector<HTMLInputElement>('input[type="checkbox"]')?.click();
-    await vi.waitFor(() => expect(button('Submit for community review')?.disabled).toBe(false));
-    button('Submit for community review')?.click();
-    await vi.waitFor(() => expect(document.body.textContent).toContain('Connection lost'));
+    await vi.waitFor(() => {
+      if (buttonNamed('Submit for community review')?.disabled !== false)
+        throw new Error("Expected buttonNamed('Submit for community review')?.disabled to be false");
+    });
+    buttonNamed('Submit for community review')?.click();
+    await vi.waitFor(() => {
+      if (!shown('Connection lost')) throw new Error("Missing text 'Connection lost'");
+    });
   });
 
   it('fails closed when the service is disabled or submission is uncertain', () => {
-    expect(button('Submit for community review')).toBeUndefined();
-    expect(button('Check community status')).toBeDefined();
+    expect(buttonNamed('Submit for community review')).toBeUndefined();
+    expect(buttonNamed('Check community status')).toBeDefined();
   });
 
   it('is accessible', async () => {

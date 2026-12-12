@@ -3,6 +3,7 @@ import { render } from 'preact';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { CustomMissionDraftPanel } from './CustomMissionDraftPanel.tsx';
 import { part } from '../../shared/machine-puzzle-builder.ts';
+import { shown } from './dom-test-support.ts';
 
 const workers: ValidationWorker[] = [];
 class ValidationWorker extends EventTarget {
@@ -31,10 +32,12 @@ describe('Selected mission duration', () => {
       <CustomMissionDraftPanel design={design} initial={{ ...initial, x: 480, y: 270 }} onClose={() => undefined} />,
       document.body,
     );
-    expect(limit().value).toBe('900');
+    if (limit().value !== '900') throw new Error("Expected limit().value to be '900'");
     limit().value = '60';
     limit().dispatchEvent(new Event('change', { bubbles: true }));
-    await vi.waitFor(() => expect(limit().value).toBe('60'));
+    await vi.waitFor(() => {
+      if (limit().value !== '60') throw new Error("Expected limit().value to be '60'");
+    });
   });
 
   it('keeps the selected duration', () => {
@@ -55,20 +58,26 @@ describe('Mission duration after a failed solution', () => {
     );
     limit().value = '60';
     limit().dispatchEvent(new Event('change', { bubbles: true }));
-    await vi.waitFor(() => expect(limit().value).toBe('60'));
+    await vi.waitFor(() => {
+      if (limit().value !== '60') throw new Error("Expected limit().value to be '60'");
+    });
     Array.from(document.querySelectorAll('button'))
       .find((button) => button.textContent?.includes('Validate reference locally'))
       ?.click();
-    await vi.waitFor(() => expect(workers).toHaveLength(1));
+    await vi.waitFor(() => {
+      if (workers.length !== 1) throw new Error('Expected workers to have length 1');
+    });
+    workers[0].dispatchEvent(new MessageEvent('message', { data: unsolved }));
+    await vi.waitFor(() => {
+      if (!shown('within 60 ticks')) throw new Error("Missing text 'within 60 ticks'");
+    });
+  });
+
+  it('uses the selected duration for validation and retains it after a failed solution', () => {
     expect(workers[0].postMessage).toHaveBeenCalledWith(
       expect.objectContaining({ kind: 'draft', draft: expect.objectContaining({ maxTicks: 60 }) }),
       [],
     );
-    workers[0].dispatchEvent(new MessageEvent('message', { data: unsolved }));
-    await vi.waitFor(() => expect(document.body.textContent).toContain('within 60 ticks'));
-  });
-
-  it('uses the selected duration for validation and retains it after a failed solution', () => {
     expect(limit().value).toBe('60');
     expect(limit().disabled).toBe(false);
   });

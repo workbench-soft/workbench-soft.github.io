@@ -5,6 +5,7 @@ import { CustomMissionDraftPanel } from './CustomMissionDraftPanel.tsx';
 import { CustomPlayerPanel } from './CustomPlayerPanel.tsx';
 import { customAttemptFixture } from '../../kinetic/custom-attempt-fixture.ts';
 import { part } from '../../shared/machine-puzzle-builder.ts';
+import { shown } from './dom-test-support.ts';
 
 const design = { parts: [part('ball', 'ball', 480, 100), part('beam', 'beam', 480, 300)], links: [] };
 const initial = { title: 'Catch', description: 'Catch the ball.', hint: '', targetId: 'ball', lockedIds: [] };
@@ -22,7 +23,9 @@ describe('Construction area enabled', () => {
       document.body,
     );
     area()?.querySelector<HTMLInputElement>('input[type="checkbox"]')?.click();
-    await vi.waitFor(() => expect(minX()).not.toBeNull());
+    await vi.waitFor(() => {
+      if (!minX()) throw new Error('Missing minX()');
+    });
   });
 
   it('enables labelled author fields', () => {
@@ -41,14 +44,20 @@ describe('Construction area reference outside the area', () => {
       document.body,
     );
     area()?.querySelector<HTMLInputElement>('input[type="checkbox"]')?.click();
-    await vi.waitFor(() => expect(minX()).not.toBeNull());
+    await vi.waitFor(() => {
+      if (!minX()) throw new Error('Missing minX()');
+    });
     minX()!.value = '481';
     minX()!.dispatchEvent(new Event('input', { bubbles: true }));
-    await vi.waitFor(() => expect(minX()?.value).toBe('481'));
+    await vi.waitFor(() => {
+      if (minX()?.value !== '481') throw new Error("Expected minX()?.value to be '481'");
+    });
     Array.from(document.querySelectorAll('button'))
       .find((item) => item.textContent?.includes('Validate reference locally'))
       ?.click();
-    await vi.waitFor(() => expect(document.body.textContent).toContain('inside the construction area'));
+    await vi.waitFor(() => {
+      if (!shown('inside the construction area')) throw new Error("Missing text 'inside the construction area'");
+    });
   });
 
   it('reports an out-of-area reference', () => {

@@ -5,6 +5,7 @@ import { CommunityMissionBrowser } from './CommunityMissionBrowser.tsx';
 import type { CommunityClient } from '../../kinetic/community-client.ts';
 import { customAttemptFixture } from '../../kinetic/custom-attempt-fixture.ts';
 import { communitySummary } from '../../shared/machine-community-summary.ts';
+import { shown } from './dom-test-support.ts';
 
 const challenge = customAttemptFixture();
 const summary = communitySummary('a'.repeat(64), 'b'.repeat(64), challenge);
@@ -24,7 +25,9 @@ describe('Disabled community browser', () => {
       </main>,
       document.body,
     );
-    await vi.waitFor(() => expect(disabledList).toHaveBeenCalledOnce());
+    await vi.waitFor(() => {
+      if (disabledList.mock.calls.length !== 1) throw new Error('Expected one call of disabledList');
+    });
   });
 
   it('does not display the catalog when disabled', () => {
@@ -39,15 +42,22 @@ describe('Disabled community browser', () => {
 describe('Community browser search', () => {
   beforeEach(async () => {
     render(<CommunityMissionBrowser client={client} profileId={profileId} />, document.body);
-    await vi.waitFor(() => expect(document.querySelector('summary')).not.toBeNull());
+    await vi.waitFor(() => {
+      if (!document.querySelector('summary')) throw new Error("Missing document.querySelector('summary')");
+    });
     document.querySelector('summary')?.click();
     const search = document.querySelector<HTMLInputElement>('input[type="search"]')!;
     search.value = 'nonexistent';
     search.dispatchEvent(new Event('input', { bubbles: true }));
-    await vi.waitFor(() => expect(document.body.textContent).toContain('No missions match'));
+    await vi.waitFor(() => {
+      if (!shown('No missions match')) throw new Error("Missing text 'No missions match'");
+    });
     search.value = '';
     search.dispatchEvent(new Event('input', { bubbles: true }));
-    await vi.waitFor(() => expect(document.querySelector('[aria-label="Play mission: Catch"]')).not.toBeNull());
+    await vi.waitFor(() => {
+      if (!document.querySelector('[aria-label="Play mission: Catch"]'))
+        throw new Error('Missing document.querySelector(\'[aria-label="Play mission: Catch"]\')');
+    });
   });
 
   it('restores the full catalog after an empty search', () => {
