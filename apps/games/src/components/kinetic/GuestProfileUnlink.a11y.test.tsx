@@ -3,6 +3,7 @@ import { render } from 'preact';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { GuestProfilePanel } from './GuestProfilePanel.tsx';
 import { guestProfileFixture, profile, profileId, room } from './guest-profile-test-fixture.ts';
+import { shown } from './dom-test-support.ts';
 
 const { api, onProfile, state } = guestProfileFixture();
 const summary = () =>
@@ -16,7 +17,9 @@ describe('Workshop unlink confirmation', () => {
     vi.clearAllMocks();
     state.current = { kind: 'active', profile };
     render(<GuestProfilePanel room={room} eligible client={api} onProfile={onProfile} />, document.body);
-    await vi.waitFor(() => expect(summary()).toBeDefined());
+    await vi.waitFor(() => {
+      if (summary() === undefined) throw new Error('Missing summary()');
+    });
     document.querySelector('details')!.open = true;
     summary()?.click();
   });
@@ -36,13 +39,19 @@ describe('Workshop unlink confirmed', () => {
     vi.clearAllMocks();
     state.current = { kind: 'active', profile };
     render(<GuestProfilePanel room={room} eligible client={api} onProfile={onProfile} />, document.body);
-    await vi.waitFor(() => expect(summary()).toBeDefined());
+    await vi.waitFor(() => {
+      if (summary() === undefined) throw new Error('Missing summary()');
+    });
     document.querySelector('details')!.open = true;
     summary()?.click();
     field()?.querySelector<HTMLInputElement>('input')?.click();
-    await vi.waitFor(() => expect(confirm()?.disabled).toBe(false));
+    await vi.waitFor(() => {
+      if (confirm()?.disabled !== false) throw new Error('Expected confirm()?.disabled to be false');
+    });
     confirm()?.click();
-    await vi.waitFor(() => expect(document.body.textContent).toContain('Workshop unlinked.'));
+    await vi.waitFor(() => {
+      if (!shown('Workshop unlinked.')) throw new Error("Missing text 'Workshop unlinked.'");
+    });
   });
 
   it('announces successful unlink', () => {

@@ -30,9 +30,12 @@ describe('Copied diagnostics', () => {
     write.mockClear();
     render(<DiagnosticsPanel build={async () => 'kinetic-diagnostics=1'} write={write} locale="en" />, document.body);
     button().click();
-    await vi.waitFor(() =>
-      expect(document.querySelector('output')?.textContent).toBe('Diagnostics copied. Paste them into your report.'),
-    );
+    await vi.waitFor(() => {
+      if (document.querySelector('output')?.textContent !== 'Diagnostics copied. Paste them into your report.')
+        throw new Error(
+          "Expected document.querySelector('output')?.textContent to be 'Diagnostics copied. Paste them into your report.'",
+        );
+    });
   });
 
   it('copies the report in one press and announces the result', () => {
@@ -49,7 +52,10 @@ describe('Diagnostics refused by the clipboard', () => {
   beforeEach(async () => {
     render(<DiagnosticsPanel build={async () => 'commit=abc1234'} write={refuse} locale="ru" />, document.body);
     button().click();
-    await vi.waitFor(() => expect(document.querySelector('textarea')?.value).toBe('commit=abc1234'));
+    await vi.waitFor(() => {
+      if (document.querySelector('textarea')?.value !== 'commit=abc1234')
+        throw new Error("Expected document.querySelector('textarea')?.value to be 'commit=abc1234'");
+    });
   });
 
   it('shows the report for manual copy when the clipboard refuses', () => {
