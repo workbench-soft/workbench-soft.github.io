@@ -84,7 +84,9 @@ export async function verifyPausedAutosaveFailure(browser, url) {
     await page.locator('#redo').click();
     assert.deepEqual(await readAdmissionPixels(page), later);
     assert.deepEqual(errors, []);
-    console.log('Paint paused autosave abort retains exact durable checkpoint and resumes without stale failure feedback');
+    console.log(
+      'Paint paused autosave abort retains exact durable checkpoint and resumes without stale failure feedback',
+    );
   } finally {
     await page.close();
   }
