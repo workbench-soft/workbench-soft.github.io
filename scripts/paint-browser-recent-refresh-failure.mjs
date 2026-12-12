@@ -35,7 +35,7 @@ async function seedProjects(page) {
   });
 }
 
-async function abortNextRecentRefresh(page) {
+export async function abortNextRecentRefresh(page) {
   await page.evaluate(() => {
     const open = IDBIndex.prototype.openKeyCursor;
     IDBIndex.prototype.openKeyCursor = function (...args) {
