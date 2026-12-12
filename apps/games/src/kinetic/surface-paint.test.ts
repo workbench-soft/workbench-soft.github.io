@@ -6,7 +6,9 @@ import { sphereGlint, surfaceFill } from './surface-paint.ts';
 
 function fixture() {
   const gradient = { addColorStop: vi.fn<(offset: number, color: string) => void>() };
-  const g = { createLinearGradient: vi.fn<(x0: number, y0: number, x1: number, y1: number) => typeof gradient>(() => gradient) };
+  const g = {
+    createLinearGradient: vi.fn<(x0: number, y0: number, x1: number, y1: number) => typeof gradient>(() => gradient),
+  };
   return { g, gradient };
 }
 
