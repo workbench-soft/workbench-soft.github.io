@@ -1,4 +1,4 @@
-import { openFreeWorkshop, joinFreeWorkshop } from './kinetic-free-workshop-fixture.ts';
+import { openMissionTransitionWorkshop, joinFreeWorkshop } from './kinetic-free-workshop-fixture.ts';
 import assert from 'node:assert/strict';
 import { mkdir } from 'node:fs/promises';
 import type { Page } from 'playwright';
@@ -40,7 +40,7 @@ export async function historySmoke(source: Page) {
   try {
     if (process.env.KINETIC_SCREENSHOT_DIR) await mkdir(process.env.KINETIC_SCREENSHOT_DIR, { recursive: true });
     console.log('History smoke: fresh independent authors, disposable room and initial-socket observers');
-    await openFreeWorkshop(a, source.url());
+    await openMissionTransitionWorkshop(a, source.url());
     await historyReady(a, watches[0]);
     await joinFreeWorkshop(a, b);
     await historyReady(b, watches[1]);

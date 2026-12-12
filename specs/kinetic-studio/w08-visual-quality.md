@@ -354,3 +354,21 @@ passes and restore it on returning to planar views. The transparent
 catcher must not write depth; retain the same light, map and opacity.
 Verify repeated mode and quality changes without creating more lights
 or catchers, and exercise the real scene renderer in Chromium.
+
+### 2026-12-13 W08 integrated browser acceptance
+
+Lighting #1936 passed 30 focused tests, 18 context disposal cycles and six
+actual WebGL quality/view transitions in 48991759608. The Games suite
+passed 5843 tests (one skipped). The formatter follow-up #1937 passed
+Games, site lint and the production release smoke (48992599191, deployed
+revision `ec2a6a05`). Integrated browser acceptance is still incomplete.
+
+The editor, authoring and collaboration shards used the focused private
+workshop fixture for native same-room mission replacements after the menu
+intentionally removed mission switching from that layout. Open the same
+private room in the supported direct-room editor for the four suites
+that explicitly verify replacement commands, history and Paste guards.
+Preserve real UI gestures, authorization, independent peer sessions and
+all existing assertions. Keep the focused menu acceptance unchanged.
+The spatial ramp-placement timeout and WebKit button receipt failure
+remain separate verification gaps.
