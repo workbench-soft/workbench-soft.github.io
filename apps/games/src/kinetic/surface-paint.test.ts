@@ -1,11 +1,12 @@
 import { describe, expect, it, vi } from 'vitest';
 import { PARTS, type Kind } from '../shared/machine.ts';
+import { materialOf } from './gpu-model-family.ts';
 import { part } from '../shared/machine-puzzle-builder.ts';
 import { sphereGlint, surfaceFill } from './surface-paint.ts';
 
 function fixture() {
   const gradient = { addColorStop: vi.fn<(offset: number, color: string) => void>() };
-  const g = { createLinearGradient: vi.fn<() => typeof gradient>(() => gradient) };
+  const g = { createLinearGradient: vi.fn<(x0: number, y0: number, x1: number, y1: number) => typeof gradient>(() => gradient) };
   return { g, gradient };
 }
 
@@ -27,11 +28,11 @@ describe('Canvas material parity', () => {
       [1, '#536273'],
     ]);
     gradient.addColorStop.mockClear();
-    surfaceFill(g, part('default', 'ramp', 0, 0, 0));
+    surfaceFill(g, part('default', 'precisionJet', 0, 0, 0));
     expect(gradient.addColorStop.mock.calls).toEqual([
       [0, '#e7f0fc'],
-      [0.22, PARTS.ramp.color],
-      [0.8, PARTS.ramp.color],
+      [0.22, PARTS.precisionJet.color],
+      [0.8, PARTS.precisionJet.color],
       [1, '#536273'],
     ]);
   });
@@ -54,5 +55,41 @@ describe('Canvas material parity', () => {
     expect(sphereGlint(part('glass', 'marble', 0, 0, 0))?.color).toBe('#fff9');
     const kinds: Kind[] = ['crate', 'ice', 'post'];
     for (const kind of kinds) expect(sphereGlint(part('body', kind, 0, 0, 0))).toBeUndefined();
+  });
+
+  it('matches the 3D material registry across the entire catalogue', () => {
+    for (const kind of Object.keys(PARTS) as Kind[]) {
+      const { g, gradient } = fixture();
+      const p = part('catalogue', kind, 0, 0, 0);
+      const material = materialOf(kind);
+      const isMatte = material === 'wood' || material === 'foam' || material === 'stone';
+      const fill = surfaceFill(g, p);
+      if (isMatte) {
+        expect(fill, kind).toBe(PARTS[kind].color);
+        expect(g.createLinearGradient, kind).not.toHaveBeenCalled();
+      } else {
+        expect(fill, kind).toBe(gradient);
+        expect(g.createLinearGradient, kind).toHaveBeenCalledTimes(1);
+        expect(gradient.addColorStop.mock.calls[1]?.[1], kind).toBe(PARTS[kind].color);
+      }
+      expect(Boolean(sphereGlint(p)), kind).toBe(Boolean(PARTS[kind].sphere) && !isMatte);
+    }
+  });
+
+  it('uses the registry fallback for additional wood, stone and metal parts', () => {
+    for (const kind of ['ramp', 'brick'] as const) {
+      const { g } = fixture();
+      expect(surfaceFill(g, part('matte', kind, 0, 0, 0))).toBe(PARTS[kind].color);
+      expect(g.createLinearGradient).not.toHaveBeenCalled();
+    }
+    const { g, gradient } = fixture();
+    surfaceFill(g, part('gear', 'gearLarge', 0, 0, 0));
+    expect(gradient.addColorStop.mock.calls[1]).toEqual([0.25, PARTS.gearLarge.color]);
+  });
+
+  it('spans the actual stretched metal track, not its catalogue length', () => {
+    const { g } = fixture();
+    surfaceFill(g, { ...part('long', 'rail', 0, 0, 0), size: 600 });
+    expect(g.createLinearGradient).toHaveBeenCalledWith(-300, -PARTS.rail.h / 2, 300, PARTS.rail.h / 2);
   });
 });
