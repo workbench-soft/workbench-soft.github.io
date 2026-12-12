@@ -53,7 +53,6 @@ export class WorkshopScene {
     this.scene.add(this.grid);
     this.batches = new PartBatches(this.scene, tier);
     this.renderer.shadowMap.enabled = tier === 'high';
-    this.lights.setShadows(tier === 'high');
   }
 
   setVisible(visible: boolean) {
@@ -81,6 +80,7 @@ export class WorkshopScene {
       this.renderer.setSize(this.width, this.height, false);
     }
     if (this.grid) this.grid.visible = !pass;
+    this.lights.setShadows(this.tier === 'high', !!pass);
     if (!pass) configureCamera(this.camera, view);
     syncTerrainMeshes(this.scene, view);
     this.batches.update(parts, { scale: view.scale, playedMs: this.playedMs, skip: pass?.skip });

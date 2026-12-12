@@ -23,15 +23,16 @@ export function lightWorkshop(scene: Scene) {
   const rim = new DirectionalLight('#78bbff', 1.6);
   rim.position.set(500, -300, 200);
   scene.add(rim);
-  const catcher = new Mesh(new PlaneGeometry(2400, 1600), new ShadowMaterial({ color: '#04090f', opacity: 0.32 }));
+  const material = new ShadowMaterial({ color: '#04090f', opacity: 0.32, depthWrite: false });
+  const catcher = new Mesh(new PlaneGeometry(2400, 1600), material);
   catcher.position.set(CENTRE.x, CENTRE.y, SHADOW_PLANE_Z);
   catcher.receiveShadow = true;
   scene.add(catcher);
   return {
-    /** Turns the shadow pass on for High and off for Low/Medium, without rebuilding lights. */
-    setShadows(enabled: boolean) {
+    /** High casts onto real terrain; the artificial bench sheet belongs only to planar views. */
+    setShadows(enabled: boolean, spatial = false) {
       key.castShadow = enabled;
-      catcher.visible = enabled;
+      catcher.visible = enabled && !spatial;
     },
     dispose() {
       key.shadow.map?.dispose();
