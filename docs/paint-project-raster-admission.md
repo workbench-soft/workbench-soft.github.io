@@ -246,5 +246,25 @@ records, and then saves and reloads subsequent edits with history intact.
 The existing native transaction-abort scenario remains in the suite.
 The [pinned generation job](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48992738067/job/150690795213)
 passed seven focused tests, exact runtime parity, and reduced the standalone
-engine from 89,996 to 89,984 gzip bytes (limit below 90,000). Browser and
-release verification of the new scenario remain pending.
+engine from 89,996 to 89,984 gzip bytes (limit below 90,000). [PR #1938](https://github.com/workbench-soft/workbench-soft.github.io/pull/1938)
+passed both native faults in [all three editor modes](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48992873901/job/150691223026),
+Firefox/WebKit cold restart, endurance, [Pages deployment](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48992873882/job/150691847073)
+and [service deployment](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48992873886/job/150691702418).
+
+### Isolate Recent operation feedback (P10.2/P21)
+
+Recent list failures and removal outcomes belong to the Recent live region,
+not the active artwork's recovery status. The shared serialized operation
+queue remains usable after rejection without reporting every operation as an
+autosave failure; the autosave commit still reports its actual failures.
+The unit tests cover a failed queued operation followed by a successful save,
+and a genuine failed save followed by a successful retry. The browser
+regression retains the active artwork's saved and paused statuses through
+native deletion abort, synchronous companion-delete failure after the first
+request succeeds, committed removal, and a failed then successful refresh.
+It compares exact durable records and active pixels. The existing native
+transaction-abort and post-commit refresh tests remain intact.
+The [pinned generation job](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48996050791/job/150701385850)
+passed three focused tests including engine parity; the standalone bundle
+shrunk from 89,984 to 89,974 gzip bytes. Main browser and deployment checks
+for the new regression remain pending.
