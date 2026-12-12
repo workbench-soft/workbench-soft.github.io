@@ -32,7 +32,7 @@ export function startRecent(name: string | null | undefined) {
   });
 }
 
-export async function initRecovery() {
+export async function initRecovery(reconnect = false) {
   return initializeRecovery({
     preference: () => localStorage.getItem('paint-local-recovery'),
     generation: () => model.documentRevisions.generation,
@@ -43,6 +43,10 @@ export async function initRecovery() {
     },
     setReady(ready) {
       recovery.recoveryReady = ready;
+      if (!ready) {
+        recovery.autosave.reset();
+        refreshDirtyState();
+      }
     },
     refreshRecent: recovery.refreshRecoveryDrafts,
     previousId: () => sessionStorage.getItem('paint-recent-project'),
@@ -55,7 +59,7 @@ export async function initRecovery() {
     status: (message) => recoveryStatus(message, true),
     schedule: recovery.scheduleRecovery,
     error: recoveryError,
-  });
+  }, reconnect);
 }
 
 export function setRecoveryEnabled(enabled: boolean) {
