@@ -13,5 +13,6 @@ description: Guides pratiques des applications et outils Workbench Soft.
 - [GuitarUp Tuner — cordes et accordage](/fr/docs/guitarup-tuner/) — Accorder une guitare à six, sept ou huit cordes avec un nombre fixe de cordes.
 - [Songfactory — catalogue et visuels](/fr/docs/songfactory/) — Écouter les prises locales, suivre la production et gérer les versions des pochettes.
 - [Outils Workspace — Paint local et impression](/fr/docs/workspace/) — Lancer l’éditeur local et imprimer épreuves et lots séparément sous Windows.
+- [Système de design de Workbench Soft](/fr/docs/design-system/). Règles, jetons et composants communs aux applications Workbench Soft.
 
 Consultez aussi le [catalogue des applications](/apps/) et les [outils en ligne](/fr/tools/). Ces guides décrivent les fonctions intégrées ; une mise à jour peut être nécessaire.

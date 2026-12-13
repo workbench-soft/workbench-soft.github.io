@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- The design system guide is available from the documentation index in all supported languages.
+
 - **Lumiere Mac downloads** use the Android release date version for the same source.
 
 - Kinetic: collapse mission goals, browse parts in a compact phone panel, and choose compatible connection endpoints by touch.

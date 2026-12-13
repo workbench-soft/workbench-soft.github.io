@@ -656,3 +656,9 @@ The studio needed one public site for its apps and their installers.
   docs index links it.
 - **Kept in step** the design rules in `agent-skills-private` require each
   change to the design system to update this page in the same change set.
+
+### 2026-12-14 Design system guide in every language
+
+- The design system guide belongs to the documentation index for each locale.
+- The guide MUST use the same localized routes and language picker as the app guides. The app catalog MUST continue to link each app guide from its project.
+- The site checks MUST cover index links and locale parity for both the design system guide and the app guides.

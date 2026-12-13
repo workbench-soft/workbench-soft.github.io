@@ -13,5 +13,6 @@ description: Praktiske veiledninger for Workbench Soft-apper og verktøy.
 - [GuitarUp Tuner – strenger og stemming](/nb/docs/guitarup-tuner/) — Stem seks-, sju- eller åttestrengsgitar med fast antall strenger.
 - [Songfactory – katalog og omslag](/nb/docs/songfactory/) — Lytt til lokale opptak, følg produksjonstrinn og administrer omslagsversjoner.
 - [Workspace-verktøy – lokal Paint og utskrift](/nb/docs/workspace/) — Start lokal editor og bruk separate prøve- og batchutskrifter på Windows.
+- [Designsystemet til Workbench Soft](/nb/docs/design-system/). Felles regler, designtokener og komponenter for Workbench Soft.
 
 Se også [appkatalogen](/apps/) og [nettverktøyene](/nb/tools/). Veiledningene beskriver innførte funksjoner; installerte apper kan trenge oppdatering.
