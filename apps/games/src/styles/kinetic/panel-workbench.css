@@ -53,6 +53,12 @@
   }
 }
 
+@container workbench (max-width: 500px) {
+  .studio-layout[data-layout='compact']:not([data-open-panel='none']) .tools > :is(#pan, #zoom-out, #zoom-in) {
+    display: none;
+  }
+}
+
 @container workbench (max-height: 330px) {
   .studio-layout[data-layout='compact']:not([data-open-panel='none']) .tools > :not(#view-options) {
     display: none;
