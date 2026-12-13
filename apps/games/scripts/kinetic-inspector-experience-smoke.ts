@@ -38,8 +38,7 @@ async function phoneStock(page: Page) {
     await page.setViewportSize(viewport);
     await paint(page);
     await openPanel(page, 'library', false);
-    await page.locator('.mission-parts-summary').waitFor();
-    assert.equal(await page.locator('#parts-search').isVisible(), false);
+    await accessibleTarget(page, '#parts-search', 44);
     const first = page.locator('.mission-parts .part:visible:not(:disabled)').first();
     await first.waitFor();
     const kind = await first.getAttribute('data-kind');
@@ -50,6 +49,9 @@ async function phoneStock(page: Page) {
     await accessibleTarget(page, '#close-library', 44);
     await accessibilitySmoke([page]);
     await libraryShot(page, 'task-stock-' + viewport.width);
+    await page.locator('#expand-library').tap();
+    await page.locator('.mission-parts-summary').waitFor();
+    await page.locator('#expand-library').tap();
     await page.locator('#close-library').tap();
     assert.equal(await page.locator('#toggle-library').getAttribute('aria-expanded'), 'false');
   }

@@ -54,7 +54,8 @@ the compact list includes familiar, recent and favorite parts. Use the plus
 button in the panel header to expand the catalog and open its filters. After
 choosing a part, tap the board to place it or use the × button to cancel.
 
-The goals header keeps the mission title and progress visible. Its arrow
+On compact screens, goals start collapsed on a fresh device. The goals header
+keeps the mission title and progress visible. Its arrow
 toggles a scrolling description, hints and checkpoints, and the device remembers
 this choice. A tap on a visible compatible connection endpoint uses that
 endpoint. When several endpoints are near the tap, choose one in Inspector.
