@@ -38,16 +38,28 @@ commit when its pointer is released.
 At 850 CSS pixels or narrower, one panel or neither panel is open. The regular
 compact presentation is a bottom sheet; short landscape views place it beside
 the workbench. Very short, narrow views prioritize the panel's form, Close and
-simulation controls while hiding the canvas and panel toggle rail temporarily.
+simulation controls. The canvas remains visible in the surrounding area.
 
-Close a sheet with Close, its toggle, Escape while focus is in the panel or its
-controls, or a downward swipe of at least 60 px on its grip. The swipe must be
+Close a sheet with Back to mechanism, its toggle, Escape, Android Back or a
+downward swipe of at least 60 px on its grip. The swipe must be
 predominantly vertical. Short or cancelled swipes restore the sheet; scrolling
 its content does not dismiss it. Reduced motion disables the sheet transition.
 
 Clicking or tapping a part tile arms placement, closes the compact library and
 focuses the canvas. Native library dragstart keeps the panel and source tile
 open so HTML drag/drop can finish. Choosing a tile alone does not place a part.
+
+On a phone, Parts opens with search and the mission's stock. In a free workshop,
+the compact list includes familiar, recent and favorite parts. Use the plus
+button in the panel header to expand the catalog and open its filters. After
+choosing a part, tap the board to place it or use the × button to cancel.
+
+The goals header keeps the mission title and progress visible. Its arrow
+toggles a scrolling description, hints and checkpoints, and the device remembers
+this choice. A tap on a visible compatible connection endpoint uses that
+endpoint. When several endpoints are near the tap, choose one in Inspector.
+Drag on an empty area to pan. A second finger takes control of the camera
+without saving the interrupted move.
 
 ### Preferences, state and focus
 

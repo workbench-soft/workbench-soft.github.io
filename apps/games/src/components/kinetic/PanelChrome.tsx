@@ -1,3 +1,4 @@
+import { LibraryExpansion } from './LibraryExpansion.tsx';
 import type { PanelId } from '../../kinetic/panel-model.ts';
 import type { PanelController } from '../../kinetic/panel-controller.ts';
 import { PlacementRailMount } from './PlacementRailMount.tsx';
@@ -25,6 +26,7 @@ export function PanelHeader({ id, actions, compact = false }: Pick<Props, 'id' |
       <Heading id={id + '-title'} tabIndex={-1}>
         {id === 'library' ? t.library : t.inspector}
       </Heading>
+      {compact && id === 'library' && <LibraryExpansion />}
       <button
         id={'close-' + id}
         type="button"
@@ -73,21 +75,26 @@ export function PanelControls({ model, actions }: Omit<Props, 'id'>) {
       data-narrow={model.canvasWidth <= 380}
       aria-label={partsPanelCopy().panels}
     >
+      <PanelToggle id="library" model={model} actions={actions} />
       <HistoryMount />
-      {(['library', 'inspector'] as const).map((id) => (
-        <button
-          key={id}
-          id={'toggle-' + id}
-          type="button"
-          aria-controls={id + '-panel'}
-          aria-expanded={model.visible[id]}
-          onClick={() => actions?.toggle(id)}
-        >
-          {id === 'library' && <span aria-hidden="true">＋ </span>}
-          {panelName(id)}
-        </button>
-      ))}
+      <PanelToggle id="inspector" model={model} actions={actions} />
       <PlacementRailMount />
     </nav>
+  );
+}
+
+function PanelToggle({ id, model, actions }: Props) {
+  return (
+    <button
+      key={id}
+      id={'toggle-' + id}
+      type="button"
+      aria-controls={id + '-panel'}
+      aria-expanded={model.visible[id]}
+      onClick={() => actions?.toggle(id)}
+    >
+      {id === 'library' && <span aria-hidden="true">＋ </span>}
+      {panelName(id)}
+    </button>
   );
 }

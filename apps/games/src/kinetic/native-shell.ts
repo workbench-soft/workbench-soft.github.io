@@ -17,6 +17,7 @@ export function handleBack(canGoBack: boolean, doc: Document = document) {
     close.click();
     return 'panel';
   }
+  if (doc.defaultView?.dispatchEvent(new Event('kinetic-cancel-edit', { cancelable: true })) === false) return 'edit';
   const home = doc.getElementById('kinetic-home');
   if (home instanceof HTMLAnchorElement) {
     home.click();

@@ -20,6 +20,7 @@ import { withSmokePages } from './kinetic-smoke-pages.ts';
 import { savedGroupsSmoke } from './kinetic-saved-groups-smoke.ts';
 import { collaborationShard } from './kinetic-smoke-collaboration.ts';
 import { walledSmoke } from './kinetic-walled-smoke.ts';
+import { mobileUxSmoke } from './kinetic-mobile-ux-smoke.ts';
 import { depthSmoke } from './kinetic-depth-smoke.ts';
 import { walled3dSmoke } from './kinetic-walled3d-smoke.ts';
 
@@ -48,6 +49,7 @@ export const smokeShards: Record<string, Shard> = {
       await libraryDiscoverySmoke(a);
       await arrangeSmoke(a);
     });
+    await mobileUxSmoke(browser, origin);
     await savedGroupsSmoke(browser, origin);
     await responsiveMainMenu(browser, origin);
     await mainMenuSmoke(browser, origin);

@@ -2,6 +2,16 @@
 
 The features of <https://workbench-soft.com>. The Memories site and the Langflip page have their own folders.
 
+## Kinetic mobile workshop
+
+Collapse mission goals to keep the title and progress in view. Parts opens in a
+short panel with search and available parts. Choose a tile, then tap the board
+to place it. Tap a highlighted connection endpoint or choose among nearby
+endpoints in Inspector. A two-finger camera gesture cancels an unfinished move.
+
+Guide: [Kinetic editor panels](../apps/games/docs/kinetic-editor-panels.md).
+Spec: [Kinetic mobile UX](../specs/kinetic-studio/mobile-ux.md).
+
 ## Kinetic game modes
 
 The host of a shared room picks one of four modes. Free cooperation lets

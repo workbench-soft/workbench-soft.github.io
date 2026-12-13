@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Kinetic: collapse mission goals, browse parts in a compact phone panel, and choose compatible connection endpoints by touch.
+
 - Paint: retain recovery protection when the connection that supplied a reopened project closes before adoption.
 
 - Paint: invalidate in-flight autosave checkpoints when recovery storage disconnects and retry safely after reconnect.

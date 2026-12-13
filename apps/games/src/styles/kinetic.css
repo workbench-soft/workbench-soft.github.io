@@ -12,6 +12,7 @@
 @import './kinetic/tablet.css';
 @import './kinetic/mobile.css';
 @import './kinetic/missions.css';
+@import './kinetic/objective.css';
 @import './kinetic/mission-mobile.css';
 @import './kinetic/motion.css';
 @import './kinetic/accessibility.css';
@@ -67,6 +68,7 @@
 @import './kinetic/selected-part-card.css';
 @import './kinetic/primary-editing.css';
 @import './kinetic/task-parts-phone.css';
+@import './kinetic/library-dock.css';
 @import './kinetic/offscreen.css';
 @import './kinetic/run-outcome.css';
 @import './kinetic/editor-cues.css';

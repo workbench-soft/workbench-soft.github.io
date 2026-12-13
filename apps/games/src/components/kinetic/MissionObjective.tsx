@@ -1,3 +1,4 @@
+import { MissionGoalDisclosure } from './MissionGoalDisclosure.tsx';
 import { ObjectiveRequirements } from './ObjectiveRequirements.tsx';
 import { MissionHints } from './MissionHints.tsx';
 import { CampaignRunSummary } from './CampaignRunSummary.tsx';
@@ -43,11 +44,7 @@ export function MissionObjective({
   const text = levelText(level, mission);
   const t = missionCopy();
   return (
-    <div class="objective" id="objective">
-      <span class="eyebrow" lang={t.lang}>
-        {t.objective}
-      </span>
-      <strong id="objective-title">{own?.title ?? text.title}</strong>
+    <MissionGoalDisclosure title={own?.title ?? text.title} progress={fill(t.progress, { done, total: rows.length })}>
       <p id="objective-copy">{own?.description ?? text.description}</p>
       <TerrainSummary mission={mission} level={level} />
       {world && (
@@ -55,9 +52,6 @@ export function MissionObjective({
           {world.label}: {world.text}
         </p>
       )}
-      <output id="goal-progress" lang={t.lang}>
-        {fill(t.progress, { done, total: rows.length })}
-      </output>
       {rows.length > 0 && (
         <details key={'goals-' + level} lang={t.lang}>
           <summary>{t.details}</summary>
@@ -87,6 +81,6 @@ export function MissionObjective({
           onOpenCheckpoints={onOpenCheckpoints}
         />
       )}
-    </div>
+    </MissionGoalDisclosure>
   );
 }
