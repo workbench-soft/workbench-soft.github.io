@@ -45,7 +45,13 @@ export function endTouch(s: EditorState, e: PointerEvent, commit: boolean) {
   if (e.pointerType !== 'touch') return false;
   if (!s.touch.points.has(e.pointerId)) return true;
   s.touch.move(e.pointerId, point(s, e));
-  if (!s.touch.consumed && s.touch.tap && commit && s.touch.tap.mode === (s.placement ?? s.tool)) {
+  if (
+    !s.touch.consumed &&
+    s.touch.tap &&
+    commit &&
+    s.touch.tap.mode === (s.placement ?? s.tool) &&
+    s.board.ownerDocument.elementFromPoint(e.clientX, e.clientY) === s.board
+  ) {
     if (!s.placement || placementUnchanged(s, placements.get(s))) editAtPointer(s, e);
     else updateFeedback('notice', partEditCopy().placementCancelled);
   }

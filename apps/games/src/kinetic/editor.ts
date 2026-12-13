@@ -1,3 +1,4 @@
+import { bindEditorDismissal } from './editor-dismissal.ts';
 import { el } from './dom.ts';
 import { EditorState } from './state.ts';
 import { connect } from './connection.ts';
@@ -51,6 +52,7 @@ export function start() {
   bindGridSnap(state);
   bindSound(state);
   bindPointers(state, bindShortcuts(state));
+  bindEditorDismissal(state);
   bindStarterHint(state);
   inspector(state);
   bindTutorial(state, firstVisit);

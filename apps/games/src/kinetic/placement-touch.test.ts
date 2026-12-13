@@ -14,9 +14,15 @@ const begin = (s: EditorState) => {
 };
 beforeEach(() => vi.clearAllMocks());
 
+function tapState(onBoard = true) {
+  const s = placementState();
+  Object.assign(s.board, { ownerDocument: { elementFromPoint: () => (onBoard ? s.board : null) } });
+  return s;
+}
+
 describe('Touch placement context', () => {
   it('submits a stationary tap only on release and ignores a cancelled touch', () => {
-    const s = placementState();
+    const s = tapState();
     begin(s);
     expect(editAtPointer).not.toHaveBeenCalled();
     endTouch(s, event, true);
@@ -45,20 +51,26 @@ describe('Touch placement context', () => {
       },
     ];
     for (const change of changes) {
-      const s = placementState();
+      const s = tapState();
       begin(s);
       change(s);
       endTouch(s, event, true);
     }
     expect(editAtPointer).not.toHaveBeenCalled();
   });
+  it('ignores a release over a control covering the board', () => {
+    const s = tapState(false);
+    begin(s);
+    endTouch(s, event, true);
+    expect(editAtPointer).not.toHaveBeenCalled();
+  });
   it('does not place during a two-finger gesture or after a moved tap', () => {
-    const s = placementState();
+    const s = tapState();
     begin(s);
     beginTouch(s, { ...event, pointerId: 8, clientX: 400 } as PointerEvent);
     endTouch(s, event, true);
     expect(editAtPointer).not.toHaveBeenCalled();
-    const moved = placementState();
+    const moved = tapState();
     begin(moved);
     endTouch(moved, { ...event, clientX: 390 } as PointerEvent, true);
     expect(editAtPointer).not.toHaveBeenCalled();

@@ -1,3 +1,4 @@
+import { compactLibrary, expandedLibrary, quickLibraryKinds } from '../../kinetic/library-presentation.ts';
 import type { Kind } from '../../shared/machine.ts';
 import { defaultLibraryFilter, libraryMatcher, type LibraryRow } from '../../kinetic/library-model.ts';
 import { LibraryEntry } from './LibraryEntry.tsx';
@@ -28,33 +29,33 @@ type Props = {
 
 export function PartsGrid(props: Props) {
   const { room, sandbox = false, preferBasics = false, rows, selected, canEdit, onSelect } = props;
-  const { reason = '' } = props;
+  const reason = props.reason ?? '';
   const { preferences, remember, favorite } = usePartPreferences(onSelect);
   const { filter, setFilter, scope, setScope, guided, switchBasics } = useLessonLibrary(room, sandbox, preferBasics);
+  const compact = compactLibrary.value;
+  const quick = compact && !expandedLibrary.value;
   const allowedKinds = collectionKinds(scope, preferences, guided?.kinds);
   const matches = libraryMatcher(filter);
-  const visible = rows.filter((row) => matches(row) && (!allowedKinds || allowedKinds.has(row.kind)));
-  const ordered = collectionOrder(rows, scope, preferences);
+  const quickKinds =
+    quick && sandbox && scope === 'all' && !filter.query.trim() ? quickLibraryKinds(preferences) : null;
+  const visible = rows.filter((row) => matches(row) && (allowedKinds ?? quickKinds)?.has(row.kind) !== false);
+  const ordered = collectionOrder(rows, quick && scope === 'all' ? 'recent' : scope, preferences);
   const unavailable = rows.filter((row) => !row.allowed).length;
   const visibleKinds = new Set(visible.map((row) => row.kind));
   const mission = !sandbox;
   const filtered = taskPartsFiltered(filter, scope);
-  const grouped = sandbox && scope === 'all';
+  const grouped = sandbox && scope === 'all' && !quick;
   const t = partsPanelCopy();
-  const orderHint = grouped ? t.orderGrouped : t.order;
   const resultClass = mission && visible.length && !filtered ? 'library-results-quiet' : 'library-results';
-  const reset = () => {
+  function reset() {
     setScope('all');
     setFilter(defaultLibraryFilter);
-  };
+  }
   return (
     <>
-      {mission ? (
-        <MissionPartsSummary rows={rows} filter={filter} scope={scope} onReset={reset} />
-      ) : (
-        <LibraryEntry reason={reason} />
-      )}
-      {sandbox && scope !== 'lesson' && (
+      {!quick && mission && <MissionPartsSummary rows={rows} filter={filter} scope={scope} onReset={reset} />}
+      {!quick && !mission && <LibraryEntry reason={reason} />}
+      {!quick && sandbox && scope !== 'lesson' && (
         <BasicPartsNotice active={scope === 'basics'} total={rows.length} onSwitch={switchBasics} />
       )}
       <LibraryFilters
@@ -63,23 +64,24 @@ export function PartsGrid(props: Props) {
         hasUnavailable={unavailable > 0}
         hasLesson={!!guided}
         hasBasics={sandbox}
-        compactOptions={mission}
+        compactOptions={mission && !compact}
+        mobileCatalogue={compact ? !quick : undefined}
         onFilter={setFilter}
         onScope={setScope}
         repeat={props.repeat}
         onRepeat={sandbox && !guided ? props.onRepeat : undefined}
       />
-      <LessonPartsNotice active={scope === 'lesson'} total={rows.length} showAll={reset} />
+      {!quick && <LessonPartsNotice active={scope === 'lesson'} total={rows.length} showAll={reset} />}
       <output id="library-results" class={resultClass} aria-live="polite">
         {visible.length
-          ? `${countText(t.lang, visible.length, t.matching)} ${orderHint}`
+          ? `${countText(t.lang, visible.length, t.matching)} ${grouped ? t.orderGrouped : t.order}`
           : collectionEmpty(scope, preferences)}
       </output>
       {mission && <MissionEditReason reason={reason} />}
       <LibraryTiles
         rows={ordered}
         visibleKinds={visibleKinds}
-        compact={mission}
+        compact={mission || quick}
         grouped={grouped}
         revealKey={filtered ? JSON.stringify(filter) : ''}
         selected={selected}

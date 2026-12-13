@@ -20,6 +20,7 @@ import { withSmokePages } from './kinetic-smoke-pages.ts';
 import { savedGroupsSmoke } from './kinetic-saved-groups-smoke.ts';
 import { collaborationShard } from './kinetic-smoke-collaboration.ts';
 import { walledSmoke } from './kinetic-walled-smoke.ts';
+import { mobileUxSmoke } from './kinetic-mobile-ux-smoke.ts';
 import { depthSmoke } from './kinetic-depth-smoke.ts';
 import { walled3dSmoke } from './kinetic-walled3d-smoke.ts';
 
@@ -29,6 +30,7 @@ type Shard = (browser: Browser, origin: string) => Promise<void>;
 // keeps the checks that share one room; the other shards open disposable rooms.
 export const smokeShards: Record<string, Shard> = {
   collaboration: collaborationShard,
+  'mobile-ux': mobileUxSmoke,
   async editor(browser, origin) {
     await withSmokePages(browser, origin, async (a, b) => {
       await traceReplaySmoke(a);

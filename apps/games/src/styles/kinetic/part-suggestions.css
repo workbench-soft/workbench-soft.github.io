@@ -1,7 +1,7 @@
 .studio-layout {
   grid-template-rows: minmax(0, 1fr) auto var(--panel-rail);
 }
-.studio-layout > .panel-controls {
+.studio-layout[data-layout='wide'] > .panel-controls {
   grid-row: 3;
 }
 /* The rail overlays the canvas, so showing it never resizes the board. */
@@ -62,14 +62,14 @@
 .studio-layout[data-layout='compact'] > #part-suggestions {
   grid-column: 1;
 }
-@container studio (max-height: 320px) and (width < 600px) {
-  .studio-layout[data-layout='compact']:not([data-open-panel='none']) > #part-suggestions {
-    visibility: hidden;
-  }
-  .studio-layout[data-layout='compact']:not([data-open-panel='none']) :is(.workbench-overlays, #notice-panel) {
-    bottom: 0;
-  }
+.studio-layout[data-layout='compact']:not([data-open-panel='none']) > #part-suggestions {
+  display: none;
 }
+
+.studio-layout[data-layout='compact']:not([data-open-panel='none']) :is(.workbench-overlays, #notice-panel) {
+  bottom: 0;
+}
+
 @media (forced-colors: active) {
   .part-suggestions {
     border-color: CanvasText;

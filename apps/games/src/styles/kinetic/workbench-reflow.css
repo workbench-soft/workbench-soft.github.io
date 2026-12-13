@@ -1,26 +1,58 @@
 @container workbench (max-width: 500px) {
   .tools {
-    gap: 2px;
+    gap: 8px;
     padding: 3px;
   }
   .tools button {
     padding-inline: 5px;
-  }
-  .objective {
-    max-width: min(220px, calc(100% - 16px));
-    max-height: min(48%, calc(100% - var(--objective-top, 74px) - 90px));
-    overflow: auto;
-    overscroll-behavior: contain;
-    pointer-events: auto;
-  }
-  .objective summary {
-    min-height: 44px;
-    overflow-wrap: normal;
   }
 }
 @media (forced-colors: active) {
   .panel-controls .history-buttons svg,
   #share svg {
     stroke: ButtonText;
+  }
+}
+
+#quick-placement:not(:empty) {
+  display: flex;
+  gap: 8px;
+}
+
+.panel-controls #quick-cancel-place {
+  display: none;
+}
+
+.studio-layout[data-layout='compact'] .panel-controls #quick-cancel-place {
+  display: inline-block;
+  min-width: 44px;
+  padding-inline: 8px;
+}
+
+@container studio (max-width: 380px) {
+  .studio-layout[data-layout='compact'] {
+    --transport-clearance: 72px;
+  }
+
+  .panel-controls:has(#quick-cancel-place) #quick-placement {
+    max-width: none;
+  }
+}
+
+@container workbench (max-width: 375px) {
+  .tools > :is(#pan, #zoom-out, #zoom-in) {
+    display: none;
+  }
+
+  .studio-layout[data-open-panel='none'] .objective {
+    --objective-top: 64px;
+  }
+
+  .transport-mode {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
   }
 }

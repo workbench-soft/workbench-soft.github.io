@@ -46,30 +46,30 @@
   .transport {
     max-width: calc(100% - 16px);
     padding: 4px;
-    gap: 4px;
+    gap: 8px;
   }
   .transport button {
     padding-inline: 8px;
   }
 }
-@container workbench (max-width: 351px) {
-  .objective {
-    --objective-top: 122px;
-    top: var(--objective-top);
-    left: 8px;
-    max-width: calc(100% - 16px);
+
+@container workbench (max-height: 330px) {
+  .studio-layout[data-layout='compact']:not([data-open-panel='none']) .tools > :not(#view-options) {
+    display: none;
+  }
+
+  .studio-layout[data-layout='compact']:not([data-open-panel='none']) .objective {
+    --objective-top: 8px;
+    width: min(264px, calc(100% - 72px));
   }
 }
-@container workbench (max-height: 400px) {
-  .objective,
-  .objective:has(details[open]) {
-    max-height: max(0px, calc(100% - var(--objective-top, 74px) - 80px));
-    overflow: auto;
-    overscroll-behavior: contain;
-    pointer-events: auto;
-    padding: 6px 8px;
+
+@container workbench (max-height: 220px) {
+  .studio-layout[data-layout='compact']:not([data-open-panel='none']) .transport-mode {
+    display: none;
   }
-  .objective strong {
-    font-size: 13px;
+
+  .studio-layout[data-layout='compact']:not([data-open-panel='none']) .transport {
+    bottom: 4px;
   }
 }
