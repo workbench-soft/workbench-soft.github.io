@@ -647,3 +647,12 @@ The studio needed one public site for its apps and their installers.
   folder, so the fonts 404ed. `upload-pages-artifact` now runs with
   `include-hidden-files: true`, which also serves
   `public/.well-known/security.txt` for the first time.
+
+## 2026-12-13 Design system page
+
+- **What** `/docs/design-system/` explains the shared design system: rules,
+  tokens, product themes, the decision guide, generators, how an app syncs,
+  wires and checks it, how it changes, and where the rollout stands. The
+  docs index links it.
+- **Kept in step** the design rules in `agent-skills-private` require each
+  change to the design system to update this page in the same change set.
