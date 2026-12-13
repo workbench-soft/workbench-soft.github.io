@@ -22,7 +22,12 @@ export async function emptyFragmentWorkshop(page: Page, watches: HistoryWatch[])
 export async function fragmentPlace(page: Page, watches: HistoryWatch[], kind: Kind, x: number, y: number) {
   await historySaved(page);
   await openPanel(page, 'library');
-  await page.locator('[data-kind="' + kind + '"]').click();
+  const tile = page.locator('[data-kind="' + kind + '"]');
+  const expand = page.locator('#expand-library[aria-expanded="false"]');
+  if (!(await tile.isVisible()) && (await expand.isVisible())) await expand.click();
+  const collection = page.getByRole('combobox', { name: 'Part collection' });
+  if (!(await tile.isVisible()) && (await collection.isVisible())) await collection.selectOption('all');
+  await tile.click();
   await openPanel(page, 'inspector');
   const placed = await historyCommit(page, watches, () => page.locator('#place-center').click(), undefined, 'put');
   const part = placed.after.design.parts.find((item) => !placed.before.design.parts.some((old) => old.id === item.id));

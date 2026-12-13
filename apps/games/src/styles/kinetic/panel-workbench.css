@@ -79,3 +79,7 @@
     bottom: 4px;
   }
 }
+
+.studio-layout[data-layout='compact'][data-open-panel='none']:has(#board[data-tool='link']) #notice {
+  max-height: min(64px, 25cqh);
+}
