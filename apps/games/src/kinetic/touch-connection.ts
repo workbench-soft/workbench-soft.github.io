@@ -3,6 +3,7 @@ import { connectPart } from './connection-actions.ts';
 import { inspector } from './inspector.ts';
 import { openContainingDetails } from './inspector-reveal.ts';
 import { revealPanel } from './panel-ui.ts';
+import { portCandidate } from './port-authoring-candidate.ts';
 import { portPoint } from './port-authoring-geometry.ts';
 import { choosePort } from './port-authoring-state.ts';
 import { compatiblePortTargets } from './port-authoring-targets.ts';
@@ -25,7 +26,11 @@ export function touchConnect(s: EditorState, point: Point) {
   if (!s.firstLink) {
     const part = hit(s, point.x, point.y);
     if (!part) return false;
-    const ports = partPorts(part.kind).filter((port) => near(portPoint(part, port.id)));
+    const ports = partPorts(part.kind).filter(
+      (port) =>
+        near(portPoint(part, port.id)) &&
+        s.design.parts.some((other) => portCandidate(s.design, s.level, part.id, other.id, port.id)),
+    );
     if (!ports.length) return false;
     selectOnly(s, part.id);
     if (ports.length === 1) {

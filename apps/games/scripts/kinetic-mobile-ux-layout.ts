@@ -29,6 +29,7 @@ export async function mobileUxLayout(page: Page, width: number, height: number) 
   const board = await page.locator('#board').boundingBox();
   assert.ok(board);
   await openPanel(page, 'library');
+  if (width > 850) await page.locator('#library-options > summary').click();
   for (const id of ['parts-search', 'play', 'close-library']) await visibleControl(page, page.locator('#' + id));
   const sheet = await page.locator('#library-panel').boundingBox();
   assert.ok(sheet);

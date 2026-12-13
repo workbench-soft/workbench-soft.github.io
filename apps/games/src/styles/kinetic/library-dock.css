@@ -74,3 +74,9 @@
     height: auto;
   }
 }
+
+@container studio (max-width: 380px) and (min-height: 321px) {
+  .studio-layout[data-layout='compact'][data-library-expanded='false'] > #library-panel {
+    inset-inline: 16px;
+  }
+}

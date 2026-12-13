@@ -30,6 +30,7 @@ type Shard = (browser: Browser, origin: string) => Promise<void>;
 // keeps the checks that share one room; the other shards open disposable rooms.
 export const smokeShards: Record<string, Shard> = {
   collaboration: collaborationShard,
+  'mobile-ux': mobileUxSmoke,
   async editor(browser, origin) {
     await withSmokePages(browser, origin, async (a, b) => {
       await traceReplaySmoke(a);
@@ -49,7 +50,6 @@ export const smokeShards: Record<string, Shard> = {
       await libraryDiscoverySmoke(a);
       await arrangeSmoke(a);
     });
-    await mobileUxSmoke(browser, origin);
     await savedGroupsSmoke(browser, origin);
     await responsiveMainMenu(browser, origin);
     await mainMenuSmoke(browser, origin);
