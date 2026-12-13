@@ -8,10 +8,16 @@ VERIFIED относится только к указанному vertical slice.
 
 ## KUX01–KUX06 — мобильный редактор (PARTIAL)
 
-- Добавлены сворачиваемые цели, компактный поиск деталей, выбор совместимого
-  порта касанием и отмена незавершённых жестов.
-- Проверка в CI проходит по сценарию Games Kinetic Browser Quality.
-  Ручная проверка на Android и iOS и тест с новым игроком остаются открытыми.
+- [#1966](https://github.com/workbench-soft/workbench-soft.github.io/pull/1966)
+  добавляет отдельные области для панелей, сворачиваемые цели и соединение
+  деталей касанием. [#1967](https://github.com/workbench-soft/workbench-soft.github.io/pull/1967)
+  уточняет обработку жеста и сохраняет доступ к полю на узком экране.
+- [#1968](https://github.com/workbench-soft/workbench-soft.github.io/pull/1968)
+  меняет значок перезапуска и начинает показ целей на телефоне с компактной шапки.
+- [Chromium mobile-ux](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49105233014)
+  прошёл на пяти размерах. Локальная проверка Axe на 390×844 прошла для
+  Parts и Inspector. Ручная приёмка на Android и iOS и тест с новым игроком
+  остаются открытыми.
 
 ## W12 / P04, C04 — бюджеты соединений в custom missions (2026-12-11 AEDT)
 
