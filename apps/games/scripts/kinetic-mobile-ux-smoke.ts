@@ -117,7 +117,7 @@ export async function mobileUxSmoke(browser: Browser, origin: string) {
       await historySaved(page);
       await mobileUxLayout(page, width, height);
       if (process.env.KINETIC_SCREENSHOT_DIR)
-        await page.screenshot({ path: process.env.KINETIC_SCREENSHOT_DIR + `/kux-parts-${width}x${height}.png` });
+        await page.screenshot({ path: process.env.KINETIC_SCREENSHOT_DIR + `/w07-kux-parts-${width}x${height}.png` });
       await buildAndRun(page, watch, touch);
       await page.reload();
       await page.waitForFunction(
