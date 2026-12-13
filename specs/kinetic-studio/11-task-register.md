@@ -5,6 +5,10 @@
 Нормативные критерии — разделы 01–07, 09–10; доказательства — [08-status](08-status.md).
 Статус issue и активные PR перепроверять перед началом каждой сессии.
 
+## Приоритет владельца — мобильный UX (P0)
+
+- [KUX01–KUX06](mobile-ux.md) — OPEN: свернуть цели миссии, исправить gaps, убрать полноэкранные Parts/Inspector для обычных действий, упростить HUD и проверить полный мобильный игровой цикл. Это отдельная очередь приёмки W07/W11; не считать закрытой по ранее выпущенным панелям.
+
 ## 1. Основные пакеты W01–W15
 
 - [W01 / #379](https://github.com/workbench-soft/workbench-soft.github.io/issues/379) — PARTIAL P0: hardening, timing, capacity, telemetry, CI. Code: #1529 server events, #1593 benchmark baselines, #1712 browser reports and Copy diagnostics, alert thresholds and drift test (2026-12-11). Open: production log queries, dashboard, retention, real-device and WAN measurements, rollback rehearsal. PR #364 закрывает только бюджет запуска.

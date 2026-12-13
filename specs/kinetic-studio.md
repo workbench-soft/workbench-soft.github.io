@@ -26,6 +26,7 @@ Production: <https://games.workbench-soft.com/games/kinetic/>.
 - [14. Объёмный 3D-режим](kinetic-studio/14-spatial-3d.md): S3D01–S3D08, пакет W16, P1.
 - [15. Челленджи со стенами, нишами и лункой](kinetic-studio/15-walled-challenges.md): CH01–CH07, пакет W17, P1.
 - [16. Полный набор жанра](kinetic-studio/16-genre-parity.md): G01–G14, пакет W18, P1.
+- [Мобильный UX и свободное игровое поле](kinetic-studio/mobile-ux.md): KUX01–KUX06, P0, приоритет владельца от 2026-12-13.
 
 Обозначения: P0 — блокер полноценного production-релиза; P1 — обязательная
 функция целевого продукта; P2 — дальнейшее развитие после v1, не обещать
