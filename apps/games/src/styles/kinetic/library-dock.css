@@ -8,7 +8,7 @@
   padding: 4px 8px;
 }
 
-.studio-layout[data-layout='compact'] #library-panel .panel-grip {
+.studio-layout[data-layout='compact'] #library-panel .panel-header .panel-grip {
   width: 44px;
   height: 12px;
   left: calc(50% - 22px);

@@ -1,4 +1,5 @@
 import { LibraryExpansion } from './LibraryExpansion.tsx';
+import { PanelGrip } from './PanelGrip.tsx';
 import type { PanelId } from '../../kinetic/panel-model.ts';
 import type { PanelController } from '../../kinetic/panel-controller.ts';
 import { PlacementRailMount } from './PlacementRailMount.tsx';
@@ -6,7 +7,6 @@ import { HistoryMount } from './HistoryMount.tsx';
 import { fill } from '../../kinetic/i18n/define.ts';
 import { partsPanelCopy } from './parts-panel-copy.ts';
 export { panelStyle } from './panel-style.ts';
-
 export type PanelActions = {
   toggle: (id: PanelId) => void;
   close: (id: PanelId) => void;
@@ -22,7 +22,7 @@ export function PanelHeader({ id, actions, compact = false }: Pick<Props, 'id' |
   const t = partsPanelCopy();
   return (
     <div class="panel-header" lang={t.lang}>
-      <div class="panel-grip" aria-hidden="true" onPointerDown={(e) => actions?.swipe(id, e)} />
+      <PanelGrip onSwipe={(event) => actions?.swipe(id, event)} />
       <Heading id={id + '-title'} tabIndex={-1}>
         {id === 'library' ? t.library : t.inspector}
       </Heading>
