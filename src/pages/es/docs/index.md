@@ -13,5 +13,6 @@ description: Guías prácticas de las aplicaciones y herramientas de Workbench S
 - [GuitarUp Tuner — cuerdas y afinación](/es/docs/guitarup-tuner/) — Afina una guitarra de seis, siete u ocho cuerdas con cantidad fija.
 - [Songfactory — catálogo y arte](/es/docs/songfactory/) — Escucha tomas locales, sigue la producción y gestiona versiones de portadas.
 - [Herramientas Workspace — Paint local e impresión](/es/docs/workspace/) — Inicia el editor local y usa pruebas y lotes de impresión separados en Windows.
+- [Sistema de diseño de Workbench Soft](/es/docs/design-system/). Reglas, tokens y componentes comunes de Workbench Soft.
 
 Consulta también el [catálogo de aplicaciones](/apps/) y las [herramientas en línea](/es/tools/). Las guías describen funciones integradas; puede ser necesario actualizar la aplicación.

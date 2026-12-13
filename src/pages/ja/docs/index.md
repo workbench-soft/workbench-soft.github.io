@@ -13,5 +13,6 @@ description: Workbench Soft のアプリとツールの実用ガイド。
 - [GuitarUp Tuner — 弦とチューニング](/ja/docs/guitarup-tuner/) — 6弦、7弦、8弦ギターを固定弦数で調律。
 - [Songfactory — カタログとアートワーク](/ja/docs/songfactory/) — ローカルテイク、制作段階、カバー画像の版管理。
 - [Workspace ツール — ローカル Paint と印刷](/ja/docs/workspace/) — Windows でローカルエディター、試し刷り、一括印刷を使用。
+- [Workbench Soft デザインシステム](/ja/docs/design-system/)。Workbench Soft のアプリで使う共通ルール、トークン、コンポーネント。
 
 [アプリ一覧](/apps/)と[オンラインツール](/ja/tools/)もご覧ください。統合済みの機能を説明しており、アプリの更新が必要な場合があります。

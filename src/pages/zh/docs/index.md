@@ -13,5 +13,6 @@ description: Workbench Soft 应用与工具的实用指南。
 - [GuitarUp Tuner — 琴弦与调弦](/zh/docs/guitarup-tuner/) — 为六、七、八弦吉他设定固定弦数与基准音。
 - [Songfactory — 目录与封面](/zh/docs/songfactory/) — 试听本地版本，跟踪制作阶段，管理封面版本。
 - [Workspace 工具 — 本地 Paint 与打印](/zh/docs/workspace/) — Windows 本地编辑器、试印与批量打印。
+- [Workbench Soft 设计系统](/zh/docs/design-system/)。Workbench Soft 应用共用的规则、令牌和组件。
 
 参阅[应用目录](/apps/)和[在线工具](/zh/tools/)。本指南介绍已合并功能，已安装版本可能需要更新。

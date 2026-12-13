@@ -5,7 +5,7 @@ import { projects } from './projects';
 import { guideLinkFor } from './guide-links';
 import { guideProject } from './guide-content';
 
-it('links every published guide from the correct project and the documentation index', () => {
+it('links app guides from their projects and every guide from the documentation index', () => {
   const files = readdirSync('src/pages/docs').filter((name) => name.endsWith('.md') && name !== 'index.md');
   const index = readFileSync('src/pages/docs/index.md', 'utf8');
   const ids = [...projects.map((p) => p.id), 'paint'];
@@ -13,8 +13,10 @@ it('links every published guide from the correct project and the documentation i
     const link = guideLinkFor(id);
     return link ? [link.href] : [];
   });
-  expect([...links].sort()).toEqual(files.map((name) => `/docs/${name.slice(0, -3)}/`).sort());
-  for (const href of links) expect(index).toContain(`(${href})`);
+  const siteGuides = ['/docs/design-system/'];
+  const publishedLinks = [...links, ...siteGuides];
+  expect(publishedLinks.sort()).toEqual(files.map((name) => `/docs/${name.slice(0, -3)}/`).sort());
+  for (const href of publishedLinks) expect(index).toContain(`(${href})`);
   for (const id of ids) {
     const link = guideLinkFor(id);
     if (!link) continue;
@@ -24,7 +26,7 @@ it('links every published guide from the correct project and the documentation i
       expect(guideLinkFor(id, lang)?.label).toBeTruthy();
     }
   }
-  for (const id of ['missing', 'constructor', 'toString', '__proto__']) {
+  for (const id of ['design-system', 'missing', 'constructor', 'toString', '__proto__']) {
     expect(guideLinkFor(id)).toBeUndefined();
   }
 });
