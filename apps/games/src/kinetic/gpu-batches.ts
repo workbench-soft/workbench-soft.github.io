@@ -7,6 +7,7 @@ import { shapedSpec } from '../shared/machine-part-shape.ts';
 import { alongPart, beltShift, detailLevel } from './gpu-motion.ts';
 import type { RenderTier } from './scene-quality.ts';
 import { placeSpatial } from './gpu-spatial-pose.ts';
+import { flushInstances, writeInstanceColor } from './gpu-instance-upload.ts';
 import { placeInstance as place } from './gpu-instance-place.ts';
 
 /** Per-frame inputs: zoom for detail, played time for belts, parts a spatial pass draws see-through. */
@@ -25,7 +26,10 @@ export class PartBatches {
 
   update(parts: Iterable<Part>, frame: FrameInput = {}) {
     const scale = frame.scale ?? 1;
-    for (const batch of this.batches.values()) batch.count = 0;
+    for (const batch of this.batches.values()) {
+      batch.count = 0;
+      batch.span = 0;
+    }
     this.hamsters?.reset();
     for (const part of parts) {
       if (frame.skip?.has(part.id)) continue;
@@ -42,12 +46,13 @@ export class PartBatches {
       const index = batch.count++;
       const spec = PARTS[part.kind];
       this.tint.set(part.id.startsWith('challenge-receiver') ? '#8df0ae' : spec.color);
-      batch.mesh.setColorAt(index, this.tint);
+      writeInstanceColor(batch.mesh, index, this.tint);
+      const shaped = shapedSpec(part);
+      batch.span = Math.max(batch.span, shaped.w, shaped.h);
       if (part.q) {
-        placeSpatial(batch, index, part, frame.playedMs ?? 0);
+        placeSpatial(batch, index, part, frame.playedMs ?? 0, shaped);
         continue;
       }
-      const shaped = shapedSpec(part);
       const sx = shaped.w / spec.w;
       const sy = shaped.h / spec.h;
       place(batch.mesh, index, part.x, -part.y, spec.sphere ? 0 : -batch.depth / 2, -part.a, sx, sy);
@@ -65,7 +70,7 @@ export class PartBatches {
         else place(batch.mount, index, x, y, -batch.depth - 2.5, 0);
       }
     }
-    for (const [kind, batch] of this.batches) this.flush(batch, detailLevel(kind, scale));
+    for (const [kind, batch] of this.batches) this.flush(batch, detailLevel(kind, scale, batch.span));
     this.hamsters?.flush();
   }
 
@@ -73,10 +78,8 @@ export class PartBatches {
     if (batch.count && batch.mesh.geometry !== batch.levels[level]) batch.mesh.geometry = batch.levels[level];
     for (const mesh of [batch.mesh, batch.detail, batch.mount]) {
       if (!mesh) continue;
-      mesh.count = batch.count;
-      if (batch.count) mesh.instanceMatrix.needsUpdate = true;
+      flushInstances(mesh, batch.count);
     }
-    if (batch.count && batch.mesh.instanceColor) batch.mesh.instanceColor.needsUpdate = true;
   }
 
   /** Number of live instanced nodes, for budget tests and diagnostics. */

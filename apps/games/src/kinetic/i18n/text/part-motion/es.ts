@@ -1,0 +1,28 @@
+import type { PartMotionText } from '../../../part-motion-copy.ts';
+
+export default {
+  locked: '{name} (bloqueada)',
+  size: '{w} × {h} px',
+  buoyant: 'Flotante · empuje {lift} N · arrastre {drag} N/(m/s) · fuerza máxima {max} N',
+  spring: 'Muelle ({frequency} Hz, amortiguación {damping})',
+  rigidLift: 'Elevador rígido · recorrido {travel} px',
+  bracket: 'Soporte de montaje rígido',
+  rack: 'Cremallera · movida por piñón, recorrido 120 px',
+  cycling: 'Corredera de vaivén',
+  powered: 'Corredera motorizada',
+  free: 'Corredera libre',
+  slide: '{motion} (recorrido {travel} px)',
+  frictionClutch: 'Embrague de fricción · {torque} N m por correa en el eje · HIGH acopla, LOW suelta',
+  clutch: 'Embrague · alto acopla, bajo suelta',
+  drive: 'Transmisión ({speed} rad/s, máximo {torque} N m)',
+  pivoting: 'Pivotante',
+  motor: 'Con motor',
+  sensor: 'Sensor',
+  button: 'Botón de pulso · 6 pasos (0,1 s) · se suelta solo',
+  springPlate: 'Placa de muelle · recorrido {travel} px · {frequency} Hz',
+  oneWay: 'Soporte de un sentido · la carga pasa por el lado sin marcar',
+  massLeft: 'Móvil · centro de masa {offset} px a la izquierda',
+  massRight: 'Móvil · centro de masa {offset} px a la derecha',
+  fixed: 'Fija',
+  dynamic: 'Móvil',
+} satisfies PartMotionText;

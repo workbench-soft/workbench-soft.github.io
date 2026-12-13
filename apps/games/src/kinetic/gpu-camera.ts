@@ -1,7 +1,8 @@
 import { Vector3, type OrthographicCamera } from 'three';
 import { orbitBasis, type Orbit } from './orientation.ts';
+import type { TerrainView } from './gpu-terrain.ts';
 
-export type View = { width: number; height: number; scale: number; ox: number; oy: number } & Orbit;
+export type View = { width: number; height: number; scale: number; ox: number; oy: number } & Orbit & TerrainView;
 const CENTER = new Vector3(480, -310, 0);
 const DISTANCE = 12000;
 

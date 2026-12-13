@@ -1,6 +1,7 @@
 import type { Kind } from '../shared/machine.ts';
 import { defaultOrientation, ROTATION_STEP } from '../shared/machine-mechanism-actions.ts';
 import type { EditorState } from './state.ts';
+import { placementTextCopy } from './placement-text-copy.ts';
 
 type PlacementState = Pick<EditorState, 'placement'>;
 type Draft = { kind: Kind | null; generation: number; angle: number; text: string; error: string };
@@ -51,7 +52,7 @@ export function changePlacementAngle(s: PlacementState, generation: number, text
     text,
     angle: angle ?? draft.angle,
     generation: draft.generation + 1,
-    error: angle === undefined ? 'Enter a finite decimal angle. Use a dot or comma for decimals.' : '',
+    error: angle === undefined ? placementTextCopy().angleError : '',
   });
   return true;
 }

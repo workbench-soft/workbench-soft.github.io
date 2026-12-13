@@ -1,5 +1,6 @@
 import { PARTS, type Blueprint, type Link, type Part } from './machine.ts';
 import { AIR_FAN_OUT, MAX_HOSE_LENGTH } from './machine-pneumatic-profile.ts';
+import RUN_ISSUE from '../kinetic/i18n/text/run-issue/en.ts';
 
 function output(part: Part) {
   const role = PARTS[part.kind].pneumatic?.role;
@@ -47,7 +48,7 @@ export function pneumaticRunIssue(design: Blueprint, budget: number): string | u
       hose.length < 12 ||
       hose.length > MAX_HOSE_LENGTH
     )
-      return 'Repair air hoses: AIR OUT to AIR IN, one inlet, four outlets, no cycles, maximum 720 px.';
+      return RUN_ISSUE.airHoses;
     accepted.push(hose);
   }
 }

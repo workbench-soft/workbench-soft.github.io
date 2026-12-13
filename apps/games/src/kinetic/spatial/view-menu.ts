@@ -1,5 +1,6 @@
 import type { EditorState } from '../state.ts';
 import { saveSpatialView, spatialSession } from './session.ts';
+import { finishSpatialPointer } from './pointer-motion.ts';
 import { spatialCopy } from './spatial-copy.ts';
 import { SPATIAL_VIEWS, type SpatialView } from './types.ts';
 
@@ -27,6 +28,7 @@ function build(s: EditorState) {
   cut.title = copy.depthCut;
   select.addEventListener('change', () => {
     const session = spatialSession(s);
+    finishSpatialPointer(s, false);
     session.view = select.value as SpatialView;
     saveSpatialView(session);
     syncSpatialViewMenu(s);

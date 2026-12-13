@@ -1,0 +1,72 @@
+{
+  "urls": {
+    "supportUrl": "https://games.workbench-soft.com/games/about/",
+    "marketingUrl": "https://games.workbench-soft.com/games/",
+    "privacyPolicyUrl": "https://games.workbench-soft.com/games/privacy/"
+  },
+  "locales": {
+    "en-US": {
+      "name": "Workbench Games",
+      "subtitle": "Draw, guess and build together",
+      "keywords": "party,drawing,guess,sketch,telephone,word game,friends,physics,sandbox,chain reaction,kids",
+      "promotionalText": "Make a room, send the link, and friends join in a minute with no account. Or build machines in Kinetic Studio, even offline.",
+      "description": "Workbench Games holds free party games and a physics workshop in one app.\n\nParty games for 2 to 12 players. Make a room, send the link, and friends join from a phone, tablet or computer in a minute, with no account.\n\n• Guess the drawing: one player draws a word, the others guess in the chat. A faster right guess earns more points.\n• Drawing telephone: a phrase goes round the group. Each player draws the last phrase or describes the last drawing, and at the end everyone sees how the story changed.\n• Clue duel: a team word game where every clue is public and stealing pays.\n• Kids mode: pictures in place of words, guesses by tap and more time, with no ads.\n\nKinetic Studio is a physics workshop. Place ramps, balls, levers, springs, motors and switches, then press Run and watch the chain reaction. Solve the practice missions and the campaign, or build your own machine. Kinetic Studio works with no connection, and your projects stay on your device.\n\n• 9 languages: English, Russian, German, French, Spanish, Chinese, Japanese, Korean and Norwegian.\n• Remove ads once with a single purchase, and restore it on a new device."
+    },
+    "ru": {
+      "name": "Workbench Games",
+      "subtitle": "Рисуй, угадывай, строй вместе",
+      "keywords": "игры для компании,рисовать,угадать,крокодил,испорченный телефон,слова,друзья,физика,механизмы,дети",
+      "promotionalText": "Создай комнату, отправь ссылку, и друзья зайдут за минуту без аккаунта. Или строй механизмы в Kinetic Studio, даже без интернета.",
+      "description": "Workbench Games: бесплатные игры для компании и физическая мастерская в одном приложении.\n\nИгры для компании от 2 до 12 игроков. Создай комнату, отправь ссылку, и друзья за минуту зайдут с телефона, планшета или компьютера, без аккаунта.\n\n• Угадай рисунок: один игрок рисует слово, остальные угадывают в чате. Чем быстрее верный ответ, тем больше очков.\n• Испорченный телефон: фраза идёт по кругу. Каждый рисует последнюю фразу или описывает последний рисунок, а в конце все видят, как изменилась история.\n• Дуэль подсказок: командная игра в слова, где каждая подсказка видна всем, а перехват приносит очки.\n• Режим для малышей: картинки вместо слов, ответ касанием, больше времени и без рекламы.\n\nKinetic Studio: физическая мастерская. Ставь горки, шары, рычаги, пружины, моторы и переключатели, нажми «Запуск» и смотри на цепную реакцию. Проходи учебные задания и кампанию или строй свой механизм. Kinetic Studio работает без интернета, а проекты остаются на устройстве.\n\n• 9 языков: английский, русский, немецкий, французский, испанский, китайский, японский, корейский и норвежский.\n• Реклама убирается одной покупкой, и её можно восстановить на новом устройстве."
+    },
+    "de-DE": {
+      "name": "Workbench Games",
+      "subtitle": "Malen, raten, gemeinsam bauen",
+      "keywords": "partyspiel,malen,raten,stille post,wortspiel,freunde,physik,sandbox,kettenreaktion,kinder",
+      "promotionalText": "Erstelle einen Raum, schick den Link, und Freunde sind in einer Minute dabei, ohne Konto. Oder baue Maschinen in Kinetic Studio, auch offline.",
+      "description": "Workbench Games vereint kostenlose Partyspiele und eine Physikwerkstatt in einer App.\n\nPartyspiele für 2 bis 12 Spieler. Erstelle einen Raum, schick den Link, und deine Freunde sind in einer Minute dabei, vom Handy, Tablet oder Computer, ohne Konto.\n\n• Errate das Bild: Ein Spieler malt ein Wort, die anderen raten im Chat. Je schneller die richtige Antwort, desto mehr Punkte.\n• Mal-Stille-Post: Ein Satz geht reihum. Jeder malt den letzten Satz oder beschreibt das letzte Bild. Am Ende sehen alle, wie sich die Geschichte verändert hat.\n• Hinweis-Duell: ein Wortspiel für Teams, bei dem jeder Hinweis offen liegt und sich Klauen lohnt.\n• Kindermodus: Bilder statt Wörter, Raten per Tippen, mehr Zeit und keine Werbung.\n\nKinetic Studio ist eine Physikwerkstatt. Setze Rampen, Kugeln, Hebel, Federn, Motoren und Schalter, drücke Start und sieh der Kettenreaktion zu. Löse die Übungsmissionen und die Kampagne oder baue deine eigene Maschine. Kinetic Studio läuft ohne Verbindung, und deine Projekte bleiben auf deinem Gerät.\n\n• 9 Sprachen: Englisch, Russisch, Deutsch, Französisch, Spanisch, Chinesisch, Japanisch, Koreanisch und Norwegisch.\n• Werbung entfernst du mit einem einzigen Kauf, und auf einem neuen Gerät stellst du ihn wieder her."
+    },
+    "fr-FR": {
+      "name": "Workbench Games",
+      "subtitle": "Dessine, devine et construis",
+      "keywords": "jeu de soirée,dessin,deviner,téléphone,mots,amis,physique,bac à sable,réaction en chaîne,enfants",
+      "promotionalText": "Crée une salle, envoie le lien, et tes amis te rejoignent en une minute sans compte. Ou construis des machines dans Kinetic Studio, même hors ligne.",
+      "description": "Workbench Games réunit des jeux de soirée gratuits et un atelier de physique dans une seule app.\n\nDes jeux de soirée de 2 à 12 joueurs. Crée une salle, envoie le lien, et tes amis te rejoignent en une minute depuis leur téléphone, leur tablette ou leur ordinateur, sans compte.\n\n• Devine le dessin : un joueur dessine un mot, les autres devinent dans le chat. Plus la bonne réponse arrive vite, plus elle rapporte.\n• Téléphone dessiné : une phrase fait le tour du groupe. Chacun dessine la dernière phrase ou décrit le dernier dessin, et à la fin tout le monde voit comment l’histoire a changé.\n• Duel d’indices : un jeu de mots en équipe où chaque indice est public et où voler rapporte.\n• Mode enfants : des images au lieu des mots, des réponses par toucher, plus de temps et aucune pub.\n\nKinetic Studio est un atelier de physique. Place des rampes, des billes, des leviers, des ressorts, des moteurs et des interrupteurs, appuie sur Lancer et regarde la réaction en chaîne. Résous les missions d’entraînement et la campagne, ou construis ta propre machine. Kinetic Studio marche sans connexion, et tes projets restent sur ton appareil.\n\n• 9 langues : anglais, russe, allemand, français, espagnol, chinois, japonais, coréen et norvégien.\n• Retire les pubs avec un seul achat, et restaure-le sur un nouvel appareil."
+    },
+    "es-ES": {
+      "name": "Workbench Games",
+      "subtitle": "Dibuja, adivina y construye",
+      "keywords": "juegos de fiesta,dibujar,adivinar,teléfono,palabras,amigos,física,sandbox,reacción en cadena,niños",
+      "promotionalText": "Crea una sala, envía el enlace y tus amigos entran en un minuto sin cuenta. O construye máquinas en Kinetic Studio, incluso sin conexión.",
+      "description": "Workbench Games reúne juegos de fiesta gratis y un taller de física en una sola app.\n\nJuegos de fiesta para 2 a 12 jugadores. Crea una sala, envía el enlace y tus amigos entran en un minuto desde su móvil, tableta u ordenador, sin cuenta.\n\n• Adivina el dibujo: un jugador dibuja una palabra y los demás adivinan en el chat. Cuanto antes llega la respuesta correcta, más puntos gana.\n• Teléfono dibujado: una frase da la vuelta al grupo. Cada jugador dibuja la última frase o describe el último dibujo, y al final todos ven cómo cambió la historia.\n• Duelo de pistas: un juego de palabras por equipos donde cada pista es pública y robar tiene premio.\n• Modo infantil: imágenes en lugar de palabras, respuestas con un toque, más tiempo y sin anuncios.\n\nKinetic Studio es un taller de física. Coloca rampas, bolas, palancas, muelles, motores e interruptores, pulsa Iniciar y mira la reacción en cadena. Resuelve las misiones de práctica y la campaña, o construye tu propia máquina. Kinetic Studio funciona sin conexión y tus proyectos se quedan en tu dispositivo.\n\n• 9 idiomas: inglés, ruso, alemán, francés, español, chino, japonés, coreano y noruego.\n• Quita los anuncios con una sola compra y restáurala en un dispositivo nuevo."
+    },
+    "zh-Hans": {
+      "name": "Workbench Games",
+      "subtitle": "一起画、一起猜、一起搭",
+      "keywords": "聚会游戏,你画我猜,画画,猜词,传话,朋友,物理,沙盒,连锁反应,儿童",
+      "promotionalText": "创建房间，发送链接，朋友一分钟内即可加入，无需账号。也可以在 Kinetic Studio 里搭建机械，离线也能玩。",
+      "description": "Workbench Games 把免费的聚会游戏和一个物理工坊放进同一个应用。\n\n适合 2 到 12 人的聚会游戏。创建房间，发送链接，朋友一分钟内就能用手机、平板或电脑加入，无需账号。\n\n• 你画我猜：一名玩家画出一个词，其他人在聊天里猜。猜对得越快，得分越多。\n• 画画传话：一句话在大家之间传递。每人画出上一句话，或描述上一幅画，最后大家一起看故事变成了什么样。\n• 提示对决：团队猜词游戏，每条提示都公开，抢分也有回报。\n• 儿童模式：用图片代替文字，点一下就能作答，时间更长，没有广告。\n\nKinetic Studio 是一个物理工坊。摆放斜坡、小球、杠杆、弹簧、马达和开关，按下运行，看连锁反应发生。完成练习任务和战役，或搭建你自己的机械。Kinetic Studio 无需联网，项目保存在你的设备上。\n\n• 9 种语言：英语、俄语、德语、法语、西班牙语、中文、日语、韩语和挪威语。\n• 一次购买即可移除广告，并可在新设备上恢复。"
+    },
+    "ja": {
+      "name": "Workbench Games",
+      "subtitle": "描いて、当てて、みんなで作る",
+      "keywords": "パーティーゲーム,お絵かき,絵当て,伝言,言葉遊び,友だち,物理,サンドボックス,連鎖反応,子ども",
+      "promotionalText": "ルームを作ってリンクを送れば、友だちはアカウントなしで1分で参加。Kinetic Studio ではオフラインでも装置を組み立てられます。",
+      "description": "Workbench Games は、無料のパーティーゲームと物理ワークショップをひとつにまとめたアプリです。\n\n2〜12人で遊べるパーティーゲーム。ルームを作ってリンクを送れば、友だちはスマホ、タブレット、パソコンから1分で参加できます。アカウントは不要です。\n\n• お絵かき当て：1人がお題を描き、ほかのみんながチャットで当てます。早く正解するほど高得点です。\n• お絵かき伝言：フレーズがみんなの間を回ります。前の言葉を絵にしたり、前の絵を言葉にしたりして、最後に話がどう変わったかをみんなで見ます。\n• ヒント対決：ヒントがすべて公開されるチーム対戦の言葉ゲーム。横取りも得点になります。\n• キッズモード：言葉の代わりに絵、タップで回答、時間も長めで広告なし。\n\nKinetic Studio は物理のワークショップです。坂、ボール、てこ、ばね、モーター、スイッチを置いて実行を押し、連鎖反応を眺めましょう。練習ミッションやキャンペーンに挑戦したり、自分だけの装置を作ったりできます。Kinetic Studio は通信なしで動き、プロジェクトは端末に保存されます。\n\n• 9言語：英語、ロシア語、ドイツ語、フランス語、スペイン語、中国語、日本語、韓国語、ノルウェー語。\n• 1回の購入で広告を削除でき、新しい端末でも復元できます。"
+    },
+    "ko": {
+      "name": "Workbench Games",
+      "subtitle": "함께 그리고, 맞히고, 만들기",
+      "keywords": "파티 게임,그림 맞히기,스케치,그림,단어 게임,친구,물리,샌드박스,연쇄 반응,아이",
+      "promotionalText": "방을 만들고 링크를 보내면 친구들이 계정 없이 1분 만에 들어옵니다. Kinetic Studio에서는 오프라인으로도 장치를 만들 수 있습니다.",
+      "description": "Workbench Games는 무료 파티 게임과 물리 작업실을 한 앱에 담았습니다.\n\n2~12명이 함께하는 파티 게임. 방을 만들고 링크를 보내면 친구들이 휴대폰, 태블릿, 컴퓨터에서 1분 만에 들어옵니다. 계정은 필요 없습니다.\n\n• 그림 맞히기: 한 명이 단어를 그리고 나머지는 채팅으로 맞힙니다. 정답을 빨리 맞힐수록 점수가 높습니다.\n• 그림 전달 놀이: 문장이 한 바퀴 돕니다. 각자 앞의 문장을 그리거나 앞의 그림을 글로 설명하고, 마지막에 이야기가 어떻게 바뀌었는지 함께 봅니다.\n• 힌트 대결: 모든 힌트가 공개되는 팀 단어 게임으로, 가로채기도 점수가 됩니다.\n• 어린이 모드: 단어 대신 그림, 탭으로 답하기, 더 긴 시간, 광고 없음.\n\nKinetic Studio는 물리 작업실입니다. 경사로, 공, 지렛대, 스프링, 모터, 스위치를 놓고 실행을 누른 뒤 연쇄 반응을 지켜보세요. 연습 미션과 캠페인을 풀거나 나만의 장치를 만들 수 있습니다. Kinetic Studio는 인터넷 없이 작동하며 프로젝트는 기기에 저장됩니다.\n\n• 9개 언어: 영어, 러시아어, 독일어, 프랑스어, 스페인어, 중국어, 일본어, 한국어, 노르웨이어.\n• 한 번의 구매로 광고를 제거하고 새 기기에서 복원할 수 있습니다."
+    },
+    "no": {
+      "name": "Workbench Games",
+      "subtitle": "Tegn, gjett og bygg sammen",
+      "keywords": "selskapsspill,tegne,gjette,hviskeleken,ordspill,venner,fysikk,sandkasse,kjedereaksjon,barn",
+      "promotionalText": "Lag et rom, send lenken, og vennene er med på et minutt uten konto. Eller bygg maskiner i Kinetic Studio, også uten nett.",
+      "description": "Workbench Games samler gratis selskapsspill og et fysikkverksted i én app.\n\nSelskapsspill for 2 til 12 spillere. Lag et rom, send lenken, og vennene er med på et minutt fra mobil, nettbrett eller PC, uten konto.\n\n• Gjett tegningen: én spiller tegner et ord, de andre gjetter i chatten. Jo raskere riktig svar, jo flere poeng.\n• Tegnehviskeleken: en setning går rundt i gruppen. Hver spiller tegner den siste setningen eller beskriver den siste tegningen, og til slutt ser alle hvordan historien endret seg.\n• Hintduell: et ordspill for lag der hvert hint er åpent og det lønner seg å stjele.\n• Barnemodus: bilder i stedet for ord, svar med et trykk, mer tid og ingen reklame.\n\nKinetic Studio er et fysikkverksted. Sett ut ramper, kuler, spaker, fjærer, motorer og brytere, trykk Kjør og se kjedereaksjonen. Løs øvingsoppdragene og kampanjen, eller bygg din egen maskin. Kinetic Studio virker uten nett, og prosjektene blir på enheten din.\n\n• 9 språk: engelsk, russisk, tysk, fransk, spansk, kinesisk, japansk, koreansk og norsk.\n• Fjern reklamen med ett kjøp, og gjenopprett det på en ny enhet."
+    }
+  }
+}

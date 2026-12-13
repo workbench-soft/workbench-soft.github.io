@@ -15,7 +15,13 @@ export function InpaintForm({ actions, formState }: { actions: InpaintActions; f
     >
       <label>
         Method
-        <select id="aiMode" value={state.mode} disabled={state.busy} onChange={(e) => actions.setMode(e.target.value)}>
+        <select
+          id="aiMode"
+          aria-describedby="aiModeGuide"
+          value={state.mode}
+          disabled={state.busy}
+          onChange={(e) => actions.setMode(e.target.value)}
+        >
           <option value="local">Local repair (smooth, free)</option>
           <option value="texture">Local repair (texture, free)</option>
           <option
@@ -29,7 +35,7 @@ export function InpaintForm({ actions, formState }: { actions: InpaintActions; f
           </option>
         </select>
       </label>
-      <p className="guide" id="aiModeGuide">
+      <p className="guide" id="aiModeGuide" role="status">
         {state.guide}
       </p>
       <label id="aiBlendField" hidden={state.mode === 'local'}>

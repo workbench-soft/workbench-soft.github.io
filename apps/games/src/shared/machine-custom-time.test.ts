@@ -6,7 +6,6 @@ import { playerChallengeFromDraft, preparePlayerChallenge } from './machine-cust
 import { createPlayerAttempt } from './machine-custom-attempt-record.ts';
 import { runPlayerAttempt } from './machine-custom-player-attempt.ts';
 import { searchCustomAlternative } from './machine-custom-alternative.ts';
-import { remixCustomMission } from './machine-custom-remix.ts';
 import { digest } from './machine-mission-rule-digest.ts';
 import { part } from './machine-puzzle-builder.ts';
 
@@ -36,8 +35,6 @@ describe('Authored custom mission duration', () => {
     expect(decodePlayerChallenge(challenge)).toEqual(challenge);
     expect(challenge.maxTicks).toBe(300);
     expect(await digest(challenge)).not.toBe(await digest(playerChallengeFromDraft(legacy)));
-    const remix = remixCustomMission(challenge, 'a'.repeat(64), placed);
-    expect(remix.options.maxTicks).toBe(300);
   });
 
   it('enforces the same selected limit for reference, player attempt and bounded search', async () => {
@@ -57,10 +54,10 @@ describe('Authored custom mission duration', () => {
     const draft = createCustomDraft(design, options);
     const challenge = playerChallengeFromDraft(draft);
     for (const maxTicks of [0, 59, 61, 901, -60, 60.5, NaN, Infinity]) {
-      expect(() => createCustomDraft(design, { ...options, maxTicks })).toThrow('Choose a mission duration');
-      expect(() => reopenPrivateMission({ ...draft, maxTicks })).toThrow('Invalid or unsupported private');
-      expect(() => decodePlayerChallenge({ ...challenge, maxTicks })).toThrow('Invalid or unsupported player');
+      expect(() => createCustomDraft(design, { ...options, maxTicks })).toThrow('custom-error:duration');
+      expect(() => reopenPrivateMission({ ...draft, maxTicks })).toThrow('custom-error:file');
+      expect(() => decodePlayerChallenge({ ...challenge, maxTicks })).toThrow('custom-error:file');
     }
-    expect(() => reopenPrivateMission({ ...draft, maxTicks: 900 })).toThrow('Invalid or unsupported private');
+    expect(() => reopenPrivateMission({ ...draft, maxTicks: 900 })).toThrow('custom-error:file');
   });
 });

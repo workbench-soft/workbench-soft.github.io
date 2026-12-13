@@ -1,5 +1,6 @@
 import { PARTS, type Blueprint, type Link, type Part } from './machine.ts';
 import { hasRopeLoad } from './machine-cable-ports.ts';
+import RUN_ISSUE from '../kinetic/i18n/text/run-issue/en.ts';
 
 export function weldPair(a: Part, b: Part) {
   const mount = PARTS[a.kind].weldMount ? a : PARTS[b.kind].weldMount ? b : undefined;
@@ -33,14 +34,14 @@ export function makeWeldLink(a: Part, b: Part, links: Link[], budget: number, id
 
 export function weldRunIssue(design: Blueprint, budget: number) {
   const welds = design.links.filter((l) => l.type === 'weld');
-  if (welds.length > budget) return 'Remove excess rigid joints before running.';
+  if (welds.length > budget) return RUN_ISSUE.excessWelds;
   const byId = new Map(design.parts.map((p) => [p.id, p]));
   const accepted: Link[] = [];
   for (const link of welds) {
     const a = byId.get(link.from);
     const b = byId.get(link.to);
-    if (!a || !b || !weldSpacing(a, b)) return 'Repair rigid joint spacing and compatible endpoints before running.';
-    if (weldOccupied(a, b, accepted)) return 'Use only one rigid joint per bracket and load before running.';
+    if (!a || !b || !weldSpacing(a, b)) return RUN_ISSUE.repairWelds;
+    if (weldOccupied(a, b, accepted)) return RUN_ISSUE.oneWeldPerBracket;
     accepted.push(link);
   }
 }

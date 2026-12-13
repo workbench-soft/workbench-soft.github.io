@@ -1,4 +1,5 @@
-import { replayLauncherCopy } from './replay-launcher-copy.ts';
+import { defineCopy, fill } from './i18n/define.ts';
+import { replayText } from './i18n/text/replay/index.ts';
 
 const en = {
   summary: 'Saved replays',
@@ -8,54 +9,39 @@ const en = {
   preview: 'Preview',
   export: 'Export',
   remove: 'Remove',
-  confirm: (name: string) => `Remove the saved replay “${name}” from this device?`,
+  confirmText: 'Remove the saved replay “{name}” from this device?',
   name: 'Replay name',
   save: 'Save replay',
   exportReplay: 'Export replay',
   exported: 'Replay file exported.',
+  /** Status text that `replay-storage.ts` and its hook report in English. */
+  messages: {
+    loading: 'Loading saved replays…',
+    refreshed: 'Saved replays refreshed.',
+    loaded: 'Saved replays loaded.',
+    saved: 'Replay saved on this device.',
+    removed: 'Saved replay removed.',
+    unreadable: 'A saved replay record is unreadable.',
+    unavailable: 'Replay storage is unavailable. You can still preview and export a run.',
+    full: 'Replay storage is full. Export and remove an older replay first.',
+    failed: 'Replay could not be saved.',
+    exportOnly: 'Replay storage is unavailable. Export this preview to keep it.',
+    invalid: 'Invalid saved replay.',
+  },
 };
+export type ReplayStorageText = { [K in keyof typeof en]: K extends 'messages' ? typeof en.messages : string };
 
-const ru: typeof en = {
-  summary: 'Сохранённые повторы',
-  limit:
-    'На этом устройстве можно хранить до пяти повторов общим объёмом до 1 МиБ. Экспортируйте файл для отдельной копии.',
-  refresh: 'Обновить сохранённые повторы',
-  empty: 'Пока нет сохранённых повторов. Откройте запись и выберите «Сохранить повтор».',
-  preview: 'Просмотреть',
-  export: 'Экспортировать',
-  remove: 'Удалить',
-  confirm: (name) => `Удалить сохранённый повтор «${name}» с этого устройства?`,
-  name: 'Название повтора',
-  save: 'Сохранить повтор',
-  exportReplay: 'Экспортировать повтор',
-  exported: 'Файл повтора экспортирован.',
-};
-
-const messages: Record<string, string> = {
-  'Loading saved replays…': 'Загрузка сохранённых повторов…',
-  'Saved replays refreshed.': 'Список сохранённых повторов обновлён.',
-  'Saved replays loaded.': 'Сохранённые повторы загружены.',
-  'Replay saved on this device.': 'Повтор сохранён на этом устройстве.',
-  'Saved replay removed.': 'Сохранённый повтор удалён.',
-  'A saved replay record is unreadable.': 'Не удалось прочитать сохранённый повтор.',
-  'Replay storage is unavailable. You can still preview and export a run.':
-    'Хранилище повторов недоступно. Запись по-прежнему можно открыть и экспортировать.',
-  'Replay storage is full. Export and remove an older replay first.':
-    'Хранилище повторов заполнено. Сначала экспортируйте и удалите один из старых повторов.',
-  'Replay could not be saved.': 'Не удалось сохранить повтор.',
-  'Replay storage is unavailable. Export this preview to keep it.':
-    'Хранилище повторов недоступно. Экспортируйте запись, чтобы сохранить её.',
-  'Invalid saved replay.': 'Неверный сохранённый повтор.',
-};
+const resolve = defineCopy('replay.storage', en, replayText('storage'));
+const keys = Object.keys(en.messages) as (keyof typeof en.messages)[];
 
 export function replayStorageCopy(locale?: string) {
-  const { lang } = replayLauncherCopy(locale);
+  const copy = resolve(locale);
   return {
-    ...(lang === 'ru' ? ru : en),
-    lang,
-    message: (value: string) =>
-      lang === 'ru' && Object.hasOwn(messages, value)
-        ? { text: messages[value], lang: 'ru' }
-        : { text: value, lang: 'en' },
+    ...copy,
+    confirm: (name: string) => fill(copy.confirmText, { name }),
+    message: (value: string) => {
+      const key = keys.find((candidate) => en.messages[candidate] === value);
+      return key ? { text: copy.messages[key], lang: copy.lang } : { text: value, lang: 'en' as const };
+    },
   };
 }

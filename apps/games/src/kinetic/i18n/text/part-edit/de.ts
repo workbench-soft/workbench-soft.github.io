@@ -1,0 +1,30 @@
+import type { PartEditText } from '../../../part-edit-copy.ts';
+
+export default {
+  viewOnly: 'Auswahl nur zum Ansehen.',
+  resetGroup: 'Setze die Simulation zurück, um diese Gruppe zu verschieben.',
+  reconnectGroup: 'Verbinde dich mit einem bearbeitbaren Raum, um diese Gruppe zu verschieben.',
+  moveCancelled: 'Verschieben abgebrochen.',
+  moveChanged: 'Verschieben abgebrochen, weil sich Auswahl oder Werkstatt geändert haben.',
+  moveBounds: 'Verschieben abgebrochen. Setze das Teil innerhalb der Werkstatt ab.',
+  moveShared: 'Verschieben abgebrochen, weil sich das geteilte Teil oder die Simulation geändert hat.',
+  lostFocus: 'Verschieben abgebrochen, weil die Werkstatt den Fokus verloren hat.',
+  twoFinger: 'Verschieben für eine Zwei-Finger-Geste abgebrochen.',
+  zoomCancel: 'Geste beim Zoomen abgebrochen.',
+  placementCancelled: 'Platzieren abgebrochen, weil sich Werkstatt oder Vorschau geändert haben.',
+  groupUnavailable:
+    'Die Gruppe lässt sich gerade nicht verschieben. Setze die Simulation zurück oder verbinde dich neu.',
+  spacing: 'Mechanischer Abstand ausgerichtet. Verbinde die Teile, damit sie greifen.',
+  settingChanged: 'Die Einstellung hat sich geändert oder Bearbeiten ist nicht möglich. Prüfe den aktuellen Stand.',
+  reviewSettings: 'Prüfe die aktuellen Teileinstellungen und versuche es erneut.',
+  settingSent: 'Einstellung gesendet.',
+  settingNotSent: 'Einstellung nicht gesendet.',
+  unchanged: 'Die Einstellung ist unverändert.',
+  rangeWhole: 'Gib eine ganze Zahl von {min} bis {max} {unit} ein.',
+  rangeFinite: 'Gib einen endlichen Wert von {min} bis {max} {unit} ein.',
+  onOff: 'Wähle ON oder OFF.',
+  finite: 'Gib eine endliche Zahl ein, mit Punkt oder Komma als Dezimalzeichen.',
+  switchChanged: 'Lauf- oder Schalterzustand hat sich geändert. Prüfe die aktuellen Werte.',
+  switchSent: 'Schaltbefehl gesendet.',
+  switchNotSent: 'Schaltbefehl nicht gesendet.',
+} satisfies PartEditText;

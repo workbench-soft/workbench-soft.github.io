@@ -1,5 +1,6 @@
 import { completed } from './outbox-idb.ts';
 import type { SavedCustomAttempt } from './custom-attempt-record.ts';
+import { customError } from '../shared/machine-custom-error.ts';
 
 export const CUSTOM_ATTEMPT_STORE = 'attempts';
 export const CUSTOM_ATTEMPT_LIMIT = 32;
@@ -38,7 +39,7 @@ export async function commitCustomAttempt(db: IDBDatabase, attempt: SavedCustomA
   try {
     await done;
   } catch (error) {
-    if (full) throw Error('Saved attempt limit reached. Remove an older checkpoint first.', { cause: error });
+    if (full) throw customError('saveLimit', { cause: error });
     throw error;
   }
   return attempt;

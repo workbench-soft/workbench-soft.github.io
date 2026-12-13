@@ -144,6 +144,70 @@ have no native dialog markup and runs the same Recent clipboard test in all
 three modes. Recent blocks an image paste while open. After Escape closes it,
 one paste into the canvas creates one layer.
 
+### Recent operation safety (P01/P04/P10)
+
+The compiled React Recent dialog uses its existing busy state to disable the
+local autosave preference and Revert to original while a project action is
+pending. A failed action restores the controls without changing the preference
+or replacing the current artwork. The browser regression delays a real PNG
+header read, rejects it, checks the existing pixels and retries successfully.
+This slice changes only the compiled React UI; native fallback and physical
+Windows acceptance remain separate. Hosted regression results remain required.
+
+### Model cache accessibility (P01/P21)
+
+The React model manager exposes a distinct accessible name for each Download
+or Delete action using the existing model name and cache status. Its model list
+also exposes the existing busy state to assistive technology. The compiled
+browser dialog regression checks unique role/name matches for all three model
+rows without downloading or deleting assets. Hosted browser results and
+physical assistive-technology acceptance remain separate.
+
+### Upscale processing disclosure (P01/P21)
+
+The React dialog distinguishes local inference (image remains on the device;
+model assets may be downloaded) from private SeedVR2, which sends the image
+to the configured ComfyUI instance. The selected-model description is linked
+to the model selector and announced when selection changes. The compiled
+browser regression simulates private availability, checks both descriptions
+and returns to a local model without invoking inference or uploading images.
+Actual private inference and physical-device acceptance remain separate.
+
+### Inpaint method disclosure (P01/P21)
+
+The compiled React method selector references its existing processing guide. Changes to the
+local or private method are exposed through a status region. The floating brush and modal
+private-provider browser regressions check the association, local no-upload guidance and
+private crop/context upload guidance before generation. The private provider is simulated;
+actual inference and physical assistive-technology acceptance remain separate.
+
+The operation status (`#aiStatus`) and method guide (`#aiModeGuide`) are distinct live
+regions. The mask-refinement regression selects the operation status by identity and role,
+retaining the preview-discard, exact artwork/history and axe assertions. This repairs the
+[main browser failure](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48976805285/job/150640122108)
+caused by the previous single-status assumption; hosted rerun evidence remains pending.
+
+### Layer drag feedback (P01/P07/P21)
+
+The React layer list tracks a single highlighted drop target. Cancelling a
+reorder, returning to the source, or completing a drop clears the target;
+movement between children of the same row retains its feedback. The compiled
+browser regression checks these transitions, unchanged order after cancellation,
+and successful reordering with Undo. Existing layer buttons remain available
+for keyboard operation. Native fallback is unchanged; hosted results and
+physical touch/stylus acceptance remain separate.
+
+### Recent keyboard focus after deletion (P01/P21)
+
+In the compiled editor the focused row can unmount after the engine has
+published the updated list. Restore focus at that row's React layout cleanup:
+prefer the next project's Open action, then the previous one, then Close if
+the list is empty. Cancellation keeps the existing focused button; closing
+Recent returns focus to its toolbar trigger. The browser regression uses
+keyboard confirmation, cancellation and sequential deletion through the final
+row in all three editor modes. Native fallback is unchanged; hosted and
+physical assistive-technology verification remain separate.
+
 ## Physical Windows acceptance
 
 Use a disposable test image/project; do not clear the browser profile, IndexedDB or existing model cache. On the actual Windows device, start PowerShell in the workspace root. With internet connected, launch the normal Paint shortcut or run:

@@ -2,6 +2,8 @@ import type { ArrangeOperation } from '../../shared/machine-arrange-command.ts';
 import type { ArrangementModel } from '../../kinetic/arrange-model.ts';
 import { ALIGN_OPTIONS } from '../../kinetic/arrange-options.ts';
 import { ArrangeRotation } from './ArrangeRotation.tsx';
+import { arrangePanelCopy } from './arrange-panel-copy.ts';
+import { fill } from '../../kinetic/i18n/define.ts';
 
 export function ArrangePanel({
   model,
@@ -12,14 +14,13 @@ export function ArrangePanel({
   context: string;
   onAction: (operation: ArrangeOperation) => string;
 }) {
+  const t = arrangePanelCopy();
   return (
     <details class="arrange-panel" id="arrange-options">
-      <summary>Arrange selection</summary>
-      <p id="arrange-note">
-        {model.reason || `${model.count} selected. Connections keep their original settings and rest lengths.`}
-      </p>
+      <summary>{t.summary}</summary>
+      <p id="arrange-note">{model.reason || fill(t.selected, { n: model.count })}</p>
       <fieldset aria-busy={model.pending} aria-describedby="arrange-align-note">
-        <legend>Align parts</legend>
+        <legend>{t.align}</legend>
         <div class="arrange-grid">
           {ALIGN_OPTIONS.map(({ id, label, operation }) => (
             <button
@@ -33,10 +34,10 @@ export function ArrangePanel({
             </button>
           ))}
         </div>
-        <p id="arrange-align-note">Align two or more parts to the selection’s edges or centre.</p>
+        <p id="arrange-align-note">{t.alignNote}</p>
       </fieldset>
       <fieldset aria-busy={model.pending} aria-describedby="arrange-distribute-note">
-        <legend>Evenly spaced centres</legend>
+        <legend>{t.spaced}</legend>
         <div class="arrange-pair">
           <button
             id="distribute-horizontal"
@@ -44,7 +45,7 @@ export function ArrangePanel({
             aria-disabled={!model.distribute || undefined}
             onClick={() => model.distribute && onAction({ t: 'distribute', axis: 'x' })}
           >
-            Horizontal centres
+            {t.horizontal}
           </button>
           <button
             id="distribute-vertical"
@@ -52,15 +53,13 @@ export function ArrangePanel({
             aria-disabled={!model.distribute || undefined}
             onClick={() => model.distribute && onAction({ t: 'distribute', axis: 'y' })}
           >
-            Vertical centres
+            {t.vertical}
           </button>
         </div>
-        <p id="arrange-distribute-note">Select at least three parts. First and last centres stay fixed.</p>
+        <p id="arrange-distribute-note">{t.spacedNote}</p>
       </fieldset>
       <ArrangeRotation enabled={model.rotate} pending={model.pending} context={context} onAction={onAction} />
-      <p>
-        A rotation moves the whole selection together. If any part leaves the workspace, the complete action is refused.
-      </p>
+      <p>{t.rotationNote}</p>
     </details>
   );
 }

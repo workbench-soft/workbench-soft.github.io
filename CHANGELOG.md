@@ -2,6 +2,40 @@
 
 ## Unreleased
 
+- Paint: retain recovery protection when the connection that supplied a reopened project closes before adoption.
+
+- Paint: invalidate in-flight autosave checkpoints when recovery storage disconnects and retry safely after reconnect.
+
+- Paint: retry unavailable recovery storage from Recent without reloading or replacing active artwork.
+
+- Paint: distinguish unavailable or pending recovery storage from an empty Recent list and keep manual project saving available.
+
+- Paint: prevent obsolete autosave failures from overwriting a paused or replaced document's recovery status.
+
+- Paint: keep local image creation and import independent of Recent-list read failures.
+
+- Paint: keep the paused autosave notice accurate when restarting or restoring a saved project.
+
+- Paint: keep Recent removal and list errors separate from the active artwork's autosave status.
+
+- Paint: handle failed companion metadata requests without unhandled storage rejections; preserve atomic recovery and deletion.
+
+- Paint: explain what pausing local autosave means for saved projects and new edits.
+
+- Site: use one catalog for documentation links and guide screenshot metadata.
+
+- Paint: retain keyboard focus after removing a recent project, including the final row.
+
+- Paint: distinguish a committed Recent project deletion from a failed subsequent list refresh.
+
+- Paint: keep autosave active for new artwork when the startup Recent list or previous project recovery fails.
+
+- The live Sky Altar sky loads its fonts, and /.well-known/security.txt is served: the Pages upload keeps dot folders.
+- The Sky Altar card opens the live sky in the browser at /skyaltar/sky/, with "Open the sky" in each of the 9 languages.
+- The Sky Altar card on the astrology pages shows a readable Google Play button, styled like the site's other main buttons.
+- The website's not-found page explains the error in its main heading and names the logo's home destination for assistive technology.
+
+- Kinetic fans blow harder in dense air and softer in thin air, and a pressed bellows shows its puff of air in 2D and 3D.
 - Kinetic light works in spatial 3D designs: sun windows, flashlights, mirrors, prisms and magnifiers trace their beams through the 3D world, a magnifier lights a fuse in depth, and the 3D editor draws the beams.
 - Kinetic conveyors run as a loop: the top carries objects forward and the underside carries what presses on it back. Conveyors show both runs in 2D and 3D.
 - Kinetic belts stop at 480 px between pulley centres. Belt runners follow the same limit, and the port hint shows it from the same rule.

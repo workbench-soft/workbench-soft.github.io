@@ -1,3 +1,4 @@
+import { partEditCopy } from './part-edit-copy.ts';
 import type { EditorState } from './state.ts';
 import { locked } from '../shared/machine-levels.ts';
 import { canAddPart } from '../shared/machine-inventory.ts';
@@ -34,10 +35,10 @@ export function partActionModel(s: ActionState, status?: SaveStatus) {
       !group || canMove
         ? ''
         : s.member?.role === 'viewer'
-          ? 'View-only selection.'
+          ? partEditCopy().viewOnly
           : s.connected && s.phase && s.phase !== 'edit'
-            ? 'Reset the simulation to move this group.'
-            : 'Reconnect to an editable room to move this group.',
+            ? partEditCopy().resetGroup
+            : partEditCopy().reconnectGroup,
     group,
     canDuplicate:
       editable && (actions ? actions.canDuplicate : canChange && !!p && canAddPart(s.design.parts, s.level, p.kind)),

@@ -1,3 +1,4 @@
+import { joinFreeWorkshop } from './kinetic-free-workshop-fixture.ts';
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
 import { selectGroup } from './kinetic-group-support.ts';
@@ -20,7 +21,7 @@ export async function fragmentNetworkSmoke(source: Page, peers: HistoryWatch[], 
   page.on('pageerror', (error) => errors.push(error.message));
   try {
     faults.unsupported = true;
-    await page.goto(source.url());
+    await joinFreeWorkshop(source, page);
     await historyReady(page, watch);
     await selectGroup(page, ids);
     const original = historyState(watch).design;

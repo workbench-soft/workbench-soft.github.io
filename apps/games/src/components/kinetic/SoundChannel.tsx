@@ -1,3 +1,5 @@
+import { workbenchControlsCopy } from './workbench-controls-copy.ts';
+
 type Props = {
   id: string;
   label: string;
@@ -24,7 +26,7 @@ export function SoundChannelInput({ id, label, help, value, available, onLevel }
         step="5"
         value={value}
         aria-label={label}
-        aria-valuetext={value === 0 ? '0%, muted' : value + '%'}
+        aria-valuetext={value === 0 ? workbenchControlsCopy().mutedValue : value + '%'}
         aria-describedby={id + '-help'}
         disabled={!available}
         onInput={(event) => onLevel(Number(event.currentTarget.value))}

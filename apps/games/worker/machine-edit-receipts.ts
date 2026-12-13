@@ -1,10 +1,19 @@
 import { isCommandId, type EditEnvelope } from '../src/shared/machine-edit-envelope.ts';
+import { isOperation, RESTORE_OP } from '../src/shared/machine-room-records.ts';
 
 export const RECEIPTS_KEY = 'room-edit-receipts-v1';
 export const MEMBER_RECEIPTS_KEY = 'room-member-edit-receipts-v1';
 export const RECEIPT_LIMIT = 128;
 
-export type EditReceipt = { commandId: string; fingerprint: string; rev: number; actorId?: string };
+// `op` and `at` (server ms) feed the activity panel. Older receipts lack them.
+export type EditReceipt = {
+  commandId: string;
+  fingerprint: string;
+  rev: number;
+  actorId?: string;
+  op?: string;
+  at?: number;
+};
 
 function valid(value: unknown, rev: number, scoped: boolean): value is EditReceipt {
   if (!value || typeof value !== 'object') return false;
@@ -16,7 +25,9 @@ function valid(value: unknown, rev: number, scoped: boolean): value is EditRecei
     /^[a-f0-9]{64}$/.test(entry.fingerprint) &&
     Number.isSafeInteger(entry.rev) &&
     entry.rev > 0 &&
-    entry.rev <= rev
+    entry.rev <= rev &&
+    (entry.op === undefined || isOperation(entry.op)) &&
+    (entry.at === undefined || (Number.isSafeInteger(entry.at) && entry.at > 0))
   );
 }
 
@@ -66,8 +77,10 @@ export function matchReceipt(entries: EditReceipt[], envelope: EditEnvelope, fin
 export function coversEditRevisions(entries: EditReceipt[], expectedRev: number, currentRev: number): boolean {
   // A missing receipt can be a mission change, reset, victory, legacy edit, or journal eviction.
   if (expectedRev >= currentRev || currentRev - expectedRev > entries.length) return false;
+  // A snapshot restore replaces the design, so it never admits a concurrent placement.
+  const edits = entries.filter(({ op }) => op !== RESTORE_OP);
   return (
-    new Set(entries.filter(({ rev }) => rev > expectedRev && rev <= currentRev).map(({ rev }) => rev)).size ===
+    new Set(edits.filter(({ rev }) => rev > expectedRev && rev <= currentRev).map(({ rev }) => rev)).size ===
     currentRev - expectedRev
   );
 }

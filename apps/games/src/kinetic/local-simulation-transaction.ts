@@ -7,11 +7,12 @@ import { showSaveStatus } from './save-status-ui.ts';
 import { finishLocalSimulation, restoreLocalSimulation } from './local-simulation-rollback.ts';
 import { parseRunCommand } from '../shared/machine-run-control-envelope.ts';
 import { runSuccessMessage } from './run-control-feedback.ts';
+import { localRunCopy } from './local-run-copy.ts';
 
 export function dispatchLocalSimulation(context: LocalSimulationContext, value: object) {
   if (!localSimulationCommand(value)) return false;
   if (!context.run || context.busy || context.unavailable) {
-    updateFeedback('notice', context.unavailable || 'Wait for the saved simulation action to finish.');
+    updateFeedback('notice', context.unavailable || localRunCopy().waitSaved);
     return true;
   }
   void commitLocalSimulation(context, value);

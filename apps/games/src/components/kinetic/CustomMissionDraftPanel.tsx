@@ -5,9 +5,14 @@ import { useCustomMissionDraft } from './use-custom-mission-draft.ts';
 import { CustomMissionDraftFields } from './CustomMissionDraftFields.tsx';
 import { CustomMissionStartingParts } from './CustomMissionStartingParts.tsx';
 import { CustomMissionStock } from './CustomMissionStock.tsx';
+import { CustomMissionConnectionBudget } from './CustomMissionConnectionBudget.tsx';
 import { CustomMissionBuildArea } from './CustomMissionBuildArea.tsx';
 import { CustomMissionTimeLimit } from './CustomMissionTimeLimit.tsx';
 import { CustomMissionObjectives } from './CustomMissionObjectives.tsx';
+import { CustomMissionReveal } from './CustomMissionReveal.tsx';
+import { lineageCopy } from '../../kinetic/custom-lineage-copy.ts';
+import { customAuthoringCopy } from '../../kinetic/custom-authoring-copy.ts';
+import { fill } from '../../kinetic/i18n/define.ts';
 
 type Props = { design: Blueprint; initial?: CustomDraftOptions; onClose: () => void };
 
@@ -15,15 +20,19 @@ export function CustomMissionDraftPanel({ design, initial, onClose }: Props) {
   const { options, message, busy, update, save, verify, cancel } = useCustomMissionDraft(design, initial);
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => heading.current?.focus(), []);
+  const t = customAuthoringCopy();
   return (
-    <section aria-label="Private mission draft">
+    <section aria-label={t.heading} lang={t.lang}>
       <h3 ref={heading} tabIndex={-1}>
-        Private mission draft
+        {t.heading}
       </h3>
-      {options.sourceRevisionId && <p>Remix source revision: {options.sourceRevisionId}</p>}
-      <p>Captured workshop: {design.parts.length} parts. Export is private and does not publish a level.</p>
+      {options.sourceRevisionId && <p>{fill(t.source, { id: options.sourceRevisionId })}</p>}
+      {options.previousRevisionId && (
+        <p lang={lineageCopy().lang}>{lineageCopy().format('previous', { id: options.previousRevisionId })}</p>
+      )}
+      <p>{t.count(t.captured, design.parts.length)}</p>
       <fieldset disabled={busy}>
-        <legend>Delivery mission rules</legend>
+        <legend>{t.rules}</legend>
         <CustomMissionDraftFields options={options} onChange={update} />
         <CustomMissionStartingParts
           design={design}
@@ -39,8 +48,14 @@ export function CustomMissionDraftPanel({ design, initial, onClose }: Props) {
           goals={options.extraGoals ?? []}
           onChange={(extraGoals) => update({ ...options, extraGoals })}
         />
+        <CustomMissionReveal reveal={options.reveal} onChange={(reveal) => update({ ...options, reveal })} />
         <CustomMissionTimeLimit maxTicks={options.maxTicks} onChange={(maxTicks) => update({ ...options, maxTicks })} />
         <CustomMissionStock design={design} options={options} onChange={(stock) => update({ ...options, stock })} />
+        <CustomMissionConnectionBudget
+          design={design}
+          options={options}
+          onChange={(connections) => update({ ...options, connections })}
+        />
         <CustomMissionBuildArea
           parts={design.parts}
           area={options.buildArea}
@@ -49,24 +64,24 @@ export function CustomMissionDraftPanel({ design, initial, onClose }: Props) {
       </fieldset>
       <div class="campaign-actions">
         <button type="button" disabled={busy} onClick={() => void verify()}>
-          Validate reference locally
+          {t.validate}
         </button>
         <button type="button" disabled={busy} onClick={save}>
-          Export private draft
+          {t.exportDraft}
         </button>
         <button type="button" disabled={busy} onClick={() => void verify(true)}>
-          Export player challenge file
+          {t.exportPlayer}
         </button>
         {busy && (
           <button type="button" onClick={cancel}>
-            Cancel validation
+            {t.cancel}
           </button>
         )}
         <button type="button" onClick={onClose}>
-          Close draft
+          {t.close}
         </button>
       </div>
-      <p>Open the player file in Custom to test a construction without the reference or hint.</p>
+      <p>{t.playerHelp}</p>
       <output aria-live="polite">{message}</output>
     </section>
   );

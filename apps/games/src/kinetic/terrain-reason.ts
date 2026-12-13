@@ -8,6 +8,7 @@ import { fill } from './i18n/define.ts';
 import { countText } from './i18n/count-text.ts';
 import { partName } from './part-name.ts';
 import { terrainCopy } from './terrain-copy.ts';
+import { knownRunIssue } from './run-issue-copy.ts';
 
 const KEYS = {
   'terrain-wall': 'wall',
@@ -35,7 +36,7 @@ export function placementText(code: PlacementCode, levelIndex: number, kinds?: r
   return fill(copy[KEYS[code]], { kinds: socketKinds(levelIndex, locale, kinds) });
 }
 
-// Run issues and notices arrive as stable codes; other text passes through.
+// Run issues and notices arrive as stable codes or known English; other text passes through.
 export function localRunIssue(issue: string | undefined, levelIndex: number, locale?: string) {
   if (!issue) return issue;
   const copy = terrainCopy(locale);
@@ -44,5 +45,6 @@ export function localRunIssue(issue: string | undefined, levelIndex: number, loc
   if (issue === SOCKET_EMPTY) return copy.socketEmpty;
   if (issue === HAZARD_NOTICE) return copy.hazard;
   if (issue.startsWith(GATE_PREFIX)) return fill(copy.gateOrder, { gate: issue.slice(GATE_PREFIX.length) });
-  return isPlacementCode(issue) ? placementText(issue, levelIndex, undefined, locale) : issue;
+  if (isPlacementCode(issue)) return placementText(issue, levelIndex, undefined, locale);
+  return knownRunIssue(issue, locale) ?? issue;
 }

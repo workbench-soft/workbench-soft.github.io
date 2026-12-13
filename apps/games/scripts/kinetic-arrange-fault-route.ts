@@ -1,3 +1,4 @@
+import { workshopSocket } from './kinetic-free-workshop-fixture.ts';
 import type { Page } from 'playwright';
 import { recordHistory, type HistoryCommand, type HistoryWatch } from './kinetic-history-observer.ts';
 
@@ -12,11 +13,13 @@ export type ArrangeFaults = {
 
 export async function arrangeFaultRoute(page: Page, watch: HistoryWatch) {
   const faults: ArrangeFaults = { unsupported: false, drop: false, dropped: false, hold: false };
-  await page.routeWebSocket('**/games/ws/machine/*', (socket) => {
+  await page.routeWebSocket(workshopSocket, (socket) => {
     const server = socket.connectToServer();
     socket.onMessage((message) => {
       const value = JSON.parse(String(message));
       recordHistory(watch, 'sent', message);
+      // Model a legacy Worker: recovery must replay the saved envelope when resume is not supported.
+      if (value.t === 'resume') return;
       if (value.t === 'arrange-parts') watch.commands.push(value);
       if (value.t === 'edit-command' && value.edit?.t === 'arrange-parts') {
         if (faults.drop && !faults.original) faults.original = value;

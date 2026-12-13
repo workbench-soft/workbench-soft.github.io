@@ -1,4 +1,5 @@
 import { result } from './outbox-idb.ts';
+import { localProjectCopy } from './local-project-copy.ts';
 
 export const DRAFT_DATABASE = 'kinetic-local-drafts-v1';
 export const DRAFT_STORE = 'drafts';
@@ -40,7 +41,7 @@ export async function openDraftDatabase(factory: IDBFactory) {
       'blocked',
       () => {
         blocked = true;
-        reject(Error('Close other Kinetic tabs, then reopen local projects to finish upgrading storage.'));
+        reject(Error(localProjectCopy().closeTabs));
       },
       { once: true },
     ),

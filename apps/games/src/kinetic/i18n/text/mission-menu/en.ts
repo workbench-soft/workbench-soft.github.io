@@ -1,0 +1,16 @@
+export default {
+  authored: 'Inventor stories · authored',
+  generator: 'Generator V2',
+  power: 'Power lab · endless',
+  remix: 'Invention remix · endless',
+  training: 'Gravity training',
+  classic: 'Classic challenges',
+  powerItem: 'Power lab {n}',
+  remixItem: 'Remix {n}',
+  trainingItem: 'Mission {n}',
+  seedItem: 'Generator V2 · seed {n}',
+  secureBrowser: 'Private rooms require a secure browser.',
+  notAuthorized: 'Room membership is not authorized.',
+  limit: 'Room membership limit reached.',
+  unavailable: 'Room membership unavailable.',
+};

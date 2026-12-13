@@ -26,19 +26,7 @@ const NOT_TEXT = new Set(['../clipboard-copy.ts', '../group-copy-selection.ts'])
  * Text modules still on the older inline pattern. This list only shrinks:
  * each one moves to `defineCopy` with all 9 languages.
  */
-const LEGACY = new Set<string>([
-  '../replay-launcher-copy.ts',
-  '../replay-playback-copy.ts',
-  '../replay-storage-copy.ts',
-  '../replay-studio-copy.ts',
-  '../starter-copy-asia.ts',
-  '../starter-copy-europe.ts',
-  '../starter-copy.ts',
-  '../tutorial-copy-en.ts',
-  '../tutorial-copy-ru.ts',
-  '../tutorial-copy.ts',
-  '../tutorial-guidance-copy.ts',
-]);
+const LEGACY = new Set<string>([]);
 
 const textModules = Object.keys(sources).filter((path) => !NOT_TEXT.has(path));
 

@@ -1,0 +1,28 @@
+import type { PartMotionText } from '../../../part-motion-copy.ts';
+
+export default {
+  locked: '{name} (verrouillée)',
+  size: '{w} × {h} px',
+  buoyant: 'Flottante · portance {lift} N · traînée {drag} N/(m/s) · force max {max} N',
+  spring: 'Ressort ({frequency} Hz, amortissement {damping})',
+  rigidLift: 'Élévateur rigide · course {travel} px',
+  bracket: 'Support de fixation rigide',
+  rack: 'Crémaillère · entraînée par pignon, course 120 px',
+  cycling: 'Glissière alternative',
+  powered: 'Glissière motorisée',
+  free: 'Glissière libre',
+  slide: '{motion} (course {travel} px)',
+  frictionClutch: 'Embrayage à friction · {torque} N m par courroie à l’arbre · HIGH embraye, LOW libère',
+  clutch: 'Embrayage · haut embraye, bas libère',
+  drive: 'Entraînement ({speed} rad/s, {torque} N m maximum)',
+  pivoting: 'Pivotante',
+  motor: 'Motorisée',
+  sensor: 'Capteur',
+  button: 'Bouton à impulsion · 6 pas (0,1 s) · relâchement automatique',
+  springPlate: 'Plaque à ressort · course {travel} px · {frequency} Hz',
+  oneWay: 'Support à sens unique · la charge traverse par le côté non marqué',
+  massLeft: 'Mobile · centre de masse à {offset} px à gauche',
+  massRight: 'Mobile · centre de masse à {offset} px à droite',
+  fixed: 'Fixe',
+  dynamic: 'Mobile',
+} satisfies PartMotionText;

@@ -2,6 +2,8 @@ import { LIMIT, type Blueprint } from '../../shared/machine.ts';
 import type { CustomDraftOptions } from '../../shared/machine-custom-draft.ts';
 import { derivedCustomStock, type CustomStock } from '../../shared/machine-custom-stock.ts';
 import { CustomMissionStockFields } from './CustomMissionStockFields.tsx';
+import { customAuthoringCopy } from '../../kinetic/custom-authoring-copy.ts';
+import { fill } from '../../kinetic/i18n/define.ts';
 
 type Props = {
   design: Blueprint;
@@ -15,23 +17,24 @@ export function CustomMissionStock({ design, options, onChange }: Props) {
   const derived = derivedCustomStock(reference);
   const stock = options.stock;
   const maxBudget = LIMIT - (design.parts.length - reference.length);
+  const t = customAuthoringCopy();
   return (
-    <fieldset>
-      <legend>Part budget and inventory</legend>
+    <fieldset lang={t.lang}>
+      <legend>{t.stockLegend}</legend>
       <label>
         <input
           type="checkbox"
           checked={stock !== undefined}
           onChange={(event) => onChange(event.currentTarget.checked ? derived : undefined)}
         />
-        Customize available part stock
+        {t.stockToggle}
       </label>
-      <p>Reference uses {reference.length} parts. By default, players receive exactly those parts.</p>
+      <p>{t.count(t.reference, reference.length)}</p>
       {stock && (
         <>
-          <p>Offer alternative types, but set a total placement budget. The reference must fit both limits.</p>
+          <p>{t.stockHelp}</p>
           <label>
-            Total part budget
+            {t.budget}
             <input
               name="custom-part-budget"
               type="number"
@@ -43,9 +46,7 @@ export function CustomMissionStock({ design, options, onChange }: Props) {
               onInput={(event) => onChange({ ...stock, budget: event.currentTarget.valueAsNumber })}
             />
           </label>
-          <p>
-            Available stock: at most {LIMIT} parts across all types, with up to {maxBudget} placed.
-          </p>
+          <p>{fill(t.available, { limit: LIMIT, n: maxBudget })}</p>
           <CustomMissionStockFields stock={stock} onChange={onChange} />
         </>
       )}

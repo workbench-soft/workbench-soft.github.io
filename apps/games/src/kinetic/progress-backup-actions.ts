@@ -1,3 +1,5 @@
+import { fill } from './i18n/define.ts';
+import { progressBackupCopy } from './progress-backup-copy.ts';
 import { useEffect, useState } from 'preact/hooks';
 import type { ProgressBackup } from './progress-backup-record.ts';
 
@@ -13,7 +15,7 @@ export function useProgressBackups(props: ProgressBackupActions) {
   const { onRecover } = props;
   const [preview, setPreview] = useState<ProgressBackup>();
   const [busy, setBusy] = useState(true);
-  const [status, setStatus] = useState('Checking saved progress…');
+  const [status, setStatus] = useState(() => progressBackupCopy().checking);
   async function act(action: () => Promise<void>, message: string) {
     setBusy(true);
     setStatus('');
@@ -21,9 +23,8 @@ export function useProgressBackups(props: ProgressBackupActions) {
       await action();
       setStatus(message);
     } catch (error) {
-      setStatus(
-        (error instanceof Error ? error.message : 'Progress operation failed.') + ' Room progress remains available.',
-      );
+      const copy = progressBackupCopy();
+      setStatus(fill(copy.roomRemains, { message: error instanceof Error ? error.message : copy.failed }));
     } finally {
       setBusy(false);
     }
@@ -34,14 +35,10 @@ export function useProgressBackups(props: ProgressBackupActions) {
       .then((backup) => {
         if (!active) return;
         setPreview(backup);
-        setStatus(
-          backup
-            ? 'An interrupted import is ready to retry. Confirm to finish merging.'
-            : 'Progress backups are ready.',
-        );
+        setStatus(backup ? progressBackupCopy().interrupted : progressBackupCopy().ready);
       })
       .catch(() => {
-        if (active) setStatus('Saved progress recovery is unavailable. Retry after checking device storage.');
+        if (active) setStatus(progressBackupCopy().recoveryUnavailable);
       })
       .finally(() => {
         if (active) setBusy(false);

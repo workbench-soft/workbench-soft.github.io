@@ -65,5 +65,6 @@ mise run app:android
 - **Play secrets** the repo holds `GAMES_ANDROID_KEYSTORE_BASE64`, `GAMES_ANDROID_KEYSTORE_PASSWORD` and `PLAY_SERVICE_ACCOUNT_JSON`, copied from Bitwarden by `rotate-secrets.ps1 -FromVault`. The upload key, alias `upload`, sits in `%USERPROFILE%\.android-keys\games`.
 - **Play listing** `store/play-listing.json` holds the title and the descriptions in the 9 store languages. A change there goes to Play through the Play Developer API.
 - **Consent** the AdMob message "Workbench Games GDPR" asks for consent in the EEA, the UK and Switzerland, in 8 languages. In the apps, the Ad privacy choices button on the privacy page changes the answer, where Google asks for one.
-- **Remove ads** the `remove_ads` one-time product of Play Console, bought through `@capgo/native-purchases`.
+- **Remove ads** the `remove_ads` one-time product of Play Console and `games_remove_ads` of App Store Connect, bought through `@capgo/native-purchases`.
+- **App Store** `mise run app-store-listing` writes the texts, then `mise run app-store-setup` the categories, age rating, price, territories, review notes, the purchase and the shots in `store/screenshots/`.
 - **App Links** `well-known/assetlinks.json` holds the Play app signing certificates, and the build copies it to `/.well-known/` of the site.

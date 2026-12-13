@@ -1,3 +1,4 @@
+import { selectionEditCopy } from './selection-edit-copy.ts';
 import type { EditorState } from './state.ts';
 import type { SelectionContext, SelectionContextAction } from './selection-context-model.ts';
 import { selectionCount } from './selection-state.ts';
@@ -9,7 +10,7 @@ import { revealPanelFocus } from './panel-focus.ts';
 export function navigateSelectionContext(s: EditorState, model: SelectionContext, action: SelectionContextAction) {
   if (s.selected !== model.id || selectionCount(s) !== model.count) return;
   if (action === 'fit') {
-    cancelPointers(s, 'Move cancelled before changing the view.');
+    cancelPointers(s, selectionEditCopy().moveBeforeView);
     fitWorkbench(s, true);
     s.board.focus({ preventScroll: true });
     return;

@@ -1,0 +1,28 @@
+import type { PartMotionText } from '../../../part-motion-copy.ts';
+
+export default {
+  locked: '{name} (закреплено)',
+  size: '{w} × {h} px',
+  buoyant: 'Плавучая · подъём {lift} Н · сопротивление {drag} Н/(м/с) · предел силы {max} Н',
+  spring: 'Пружина ({frequency} Гц, затухание {damping})',
+  rigidLift: 'Жёсткий подъёмник · ход {travel} px',
+  bracket: 'Жёсткий крепёжный кронштейн',
+  rack: 'Рейка · от шестерни, ход 120 px',
+  cycling: 'Возвратный ползун',
+  powered: 'Приводной ползун',
+  free: 'Свободный ползун',
+  slide: '{motion} (ход {travel} px)',
+  frictionClutch: 'Фрикционная муфта · {torque} Н·м на ремень у вала муфты · HIGH включает, LOW отпускает',
+  clutch: 'Муфта · высокий включает, низкий отпускает',
+  drive: 'Привод ({speed} рад/с, до {torque} Н·м)',
+  pivoting: 'Вращается на оси',
+  motor: 'С мотором',
+  sensor: 'Датчик',
+  button: 'Кнопка-импульс · 6 тактов (0,1 с) · отпускается сама',
+  springPlate: 'Пружинная пластина · ход {travel} px · {frequency} Гц',
+  oneWay: 'Односторонняя опора · груз проходит с неотмеченной стороны',
+  massLeft: 'Подвижная · центр масс на {offset} px левее',
+  massRight: 'Подвижная · центр масс на {offset} px правее',
+  fixed: 'Закреплённая',
+  dynamic: 'Подвижная',
+} satisfies PartMotionText;

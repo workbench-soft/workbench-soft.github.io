@@ -5,7 +5,8 @@ import { linkSignature } from '../shared/machine-wire-roles.ts';
 import { replaceSelection, selectionVersion } from './selection-state.ts';
 import { selectionActor } from './selection-action-context.ts';
 import { selectionFeedback } from './selection-action-feedback.ts';
-import { partCount, connectionCount } from './selection-action-model.ts';
+import { connectionsText, partsText, selectionEditCopy } from './selection-edit-copy.ts';
+import { fill } from './i18n/define.ts';
 import { inspector } from './inspector.ts';
 import type { EditorState } from './state.ts';
 
@@ -39,12 +40,7 @@ export function rememberSelectionAction(
     selection: selectionVersion(s),
     externalLinks,
   });
-  selectionFeedback(
-    s,
-    s.localSend
-      ? 'Saving the selection change on this device…'
-      : 'Waiting for the room to confirm the selection change…',
-  );
+  selectionFeedback(s, s.localSend ? selectionEditCopy().savingLocal : selectionEditCopy().waitingRoom);
 }
 
 function includesFragment(design: Blueprint, fragment: Blueprint) {
@@ -67,12 +63,7 @@ export function settleSelectionAction(s: EditorState, edit: object, accepted: bo
   pending.delete(s);
   if (entry.actor !== selectionActor(s) || entry.room !== s.room || entry.level !== s.level) return;
   if (!accepted) {
-    selectionFeedback(
-      s,
-      s.localSend
-        ? 'The local selection change could not be saved. Review Local projects before trying again.'
-        : 'Selection change was not applied. Review the saved or recovered design before trying again.',
-    );
+    selectionFeedback(s, s.localSend ? selectionEditCopy().localFailed : selectionEditCopy().notApplied);
     inspector(s);
     return;
   }
@@ -90,11 +81,10 @@ export function settleSelectionAction(s: EditorState, edit: object, accepted: bo
       inserted.parts[0]?.id,
     );
   const count = inserted?.parts.length ?? (entry.edit.t === 'delete-parts' ? entry.edit.bases.length : 0);
-  const verb = entry.action === 'duplicate' ? 'Duplicated' : entry.action === 'paste' ? 'Pasted' : 'Deleted';
-  const omitted = entry.externalLinks ? `${connectionCount(entry.externalLinks)} to other parts omitted. ` : '';
-  selectionFeedback(
-    s,
-    `${verb} ${partCount(count)}. ${omitted}${s.localSend ? 'Saved on this device.' : 'The room confirmed the change.'}`,
-  );
+  const copy = selectionEditCopy();
+  const text = entry.action === 'duplicate' ? copy.duplicated : entry.action === 'paste' ? copy.pasted : copy.deleted;
+  const omitted = entry.externalLinks ? fill(copy.omitted, { connections: connectionsText(entry.externalLinks) }) : '';
+  const saved = s.localSend ? copy.savedLocal : copy.roomConfirmed;
+  selectionFeedback(s, fill(text, { parts: partsText(count), omitted, saved }));
   inspector(s);
 }

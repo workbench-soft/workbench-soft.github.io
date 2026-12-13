@@ -1,3 +1,4 @@
+import { openMissionTransitionWorkshop, joinFreeWorkshop } from './kinetic-free-workshop-fixture.ts';
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
 import { accessibilitySmoke } from './kinetic-smoke-accessibility.ts';
@@ -38,9 +39,9 @@ export async function fragmentRoomSmoke(source: Page) {
     });
   }
   try {
-    await a.goto(new URL('/games/kinetic/?new=1', source.url()).href);
+    await openMissionTransitionWorkshop(a, source.url());
     await fragmentReady(a, watches[0]);
-    await b.goto(a.url());
+    await joinFreeWorkshop(a, b);
     await fragmentReady(b, watches[1]);
     const { ids, selected, fragment } = await fragmentFixture(a, watches);
     await fragmentBasicSmoke(a, watches, selected);

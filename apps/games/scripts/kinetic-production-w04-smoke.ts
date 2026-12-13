@@ -21,7 +21,7 @@ try {
     b = await mobile.newPage();
   const errors: string[] = [];
   for (const page of [a, b]) page.on('pageerror', (error) => errors.push(error.message));
-  await a.goto('https://games.workbench-soft.com/games/kinetic/');
+  await a.goto('https://games.workbench-soft.com/games/kinetic/?resume=1');
   await a.waitForFunction(() => document.getElementById('status')?.textContent === 'Connected');
   await dismissFirstVisitTutorial(a);
   assert.ok(new URL(a.url()).searchParams.get('room'), 'Created an isolated workshop');

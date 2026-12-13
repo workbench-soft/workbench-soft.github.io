@@ -1,3 +1,4 @@
+import { workbenchNoticeCopy } from './workbench-notice-copy.ts';
 import type { EditorState } from './state.ts';
 import { unproject } from './camera.ts';
 import { cancelPointers } from './pointer-edit.ts';
@@ -59,8 +60,7 @@ export function bindViewport(s: EditorState) {
   new ResizeObserver(() => {
     const width = Math.max(1, s.board.clientWidth);
     const height = Math.max(1, s.board.clientHeight);
-    if (!initial && (width !== s.width || height !== s.height))
-      cancelPointers(s, 'Move cancelled because the workbench resized.');
+    if (!initial && (width !== s.width || height !== s.height)) cancelPointers(s, workbenchNoticeCopy().moveResized);
     Object.assign(s, resizeCamera(s, width, height), { width, height });
     const dpr = Math.min(2, devicePixelRatio || 1, Math.sqrt(6_000_000 / (s.width * s.height)));
     s.board.width = Math.round(s.width * dpr);

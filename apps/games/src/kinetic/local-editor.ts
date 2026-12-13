@@ -14,10 +14,11 @@ import { settleLocalGroupCopies } from './local-group-result.ts';
 import { localEditorSender } from './local-editor-send.ts';
 import { consumeFallbackNotice } from './room-offline-fallback.ts';
 import { onAppForeground } from './app-lifecycle.ts';
+import { localProjectCopy } from './local-project-copy.ts';
+import { localStatus } from './local-status.ts';
 
 export async function startLocalEditor(s: EditorState, id?: string) {
-  updateFeedback('status', 'Opening local project…');
-  updateFeedback('people', 'Local only');
+  localStatus(localProjectCopy().opening);
   try {
     if (!id) throw new Error('Invalid local project address.');
     const db = await openLocalDrafts();
@@ -36,8 +37,8 @@ export async function startLocalEditor(s: EditorState, id?: string) {
     s.connected = false;
     s.sound.sync(false, false);
     showSaveStatus(s, 'local-unavailable');
-    updateFeedback('status', 'Local project unavailable');
-    updateFeedback('notice', 'Choose or recover another local project. No online workshop was opened.');
+    updateFeedback('status', localProjectCopy().unavailable);
+    updateFeedback('notice', localProjectCopy().chooseAnother);
     inspector(s);
   }
 }
@@ -66,7 +67,7 @@ async function attachLocalEditor(s: EditorState, initial: LocalDraft) {
   });
   setLocalController(s, controller);
   s.localSend = localEditorSender(s, controller, simulation, () => ready);
-  updateFeedback('notice', 'Edits and practice results stay on this device. Export a backup to keep another copy.');
+  updateFeedback('notice', localProjectCopy().stayOnDevice);
   s.connected = true;
   try {
     await apply(initial);
@@ -79,7 +80,7 @@ async function attachLocalEditor(s: EditorState, initial: LocalDraft) {
   const refresh = () =>
     void controller.refresh().catch(() => {
       showSaveStatus(s, 'local-unavailable');
-      updateFeedback('notice', 'This local project could not be refreshed. Export its saved copy before reopening.');
+      updateFeedback('notice', localProjectCopy().refreshFailed);
     });
   window.addEventListener('focus', refresh);
   onAppForeground(refresh);
@@ -93,7 +94,6 @@ async function attachLocalEditor(s: EditorState, initial: LocalDraft) {
     event.preventDefault();
     event.returnValue = '';
   });
-  updateFeedback('status', 'Local project');
-  updateFeedback('people', 'Local only');
+  localStatus(localProjectCopy().status);
   showSaveStatus(s, 'local-saved');
 }

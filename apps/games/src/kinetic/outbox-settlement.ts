@@ -1,6 +1,7 @@
 import type { SettledEdit } from './outbox-operations.ts';
 import type { PendingEdit } from './outbox-record.ts';
 import type { Receipt } from './outbox-flight.ts';
+import { outboxNoticeCopy } from './outbox-notice-copy.ts';
 export type EditSettlement = (edit: object, accepted: boolean) => void;
 export const settlementOutcome = (receipt: Receipt) =>
   receipt.t === 'edit-ack' ? undefined : receipt.reason === 'conflict' ? 'conflict' : 'rejected';
@@ -31,5 +32,5 @@ export function reportEditSettlement(
 
 export function rejectStage(notice: (message: string) => void, listener: EditSettlement | undefined, edit: object) {
   reportSettlement(listener, edit, false);
-  notice('Another tab has a pending edit. Please retry after synchronization.');
+  notice(outboxNoticeCopy().otherTab);
 }

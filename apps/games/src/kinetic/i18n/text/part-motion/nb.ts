@@ -1,0 +1,28 @@
+import type { PartMotionText } from '../../../part-motion-copy.ts';
+
+export default {
+  locked: '{name} (låst)',
+  size: '{w} × {h} px',
+  buoyant: 'Flytende · {lift} N løft · {drag} N/(m/s) motstand · {max} N kraftgrense',
+  spring: 'Fjær ({frequency} Hz, demping {damping})',
+  rigidLift: 'Stiv heis · {travel} px vandring',
+  bracket: 'Stivt monteringsbeslag',
+  rack: 'Tannstang · drevet av tannhjul, 120 px vandring',
+  cycling: 'Pendlende slede',
+  powered: 'Drevet slede',
+  free: 'Fri slede',
+  slide: '{motion} ({travel} px vandring)',
+  frictionClutch: 'Friksjonsclutch · {torque} N m per reim ved clutchakselen · HIGH kobler inn, LOW slipper',
+  clutch: 'Clutch · høy kobler inn, lav slipper',
+  drive: 'Drift ({speed} rad/s, maks {torque} N m)',
+  pivoting: 'Dreibar',
+  motor: 'Motordrevet',
+  sensor: 'Sensor',
+  button: 'Pulsknapp · 6 tikk (0,1 s) · slipper av seg selv',
+  springPlate: 'Fjærplate · {travel} px vandring · {frequency} Hz',
+  oneWay: 'Enveisstøtte · last passerer gjennom den umerkede siden',
+  massLeft: 'Bevegelig · massesenter {offset} px til venstre',
+  massRight: 'Bevegelig · massesenter {offset} px til høyre',
+  fixed: 'Fast',
+  dynamic: 'Bevegelig',
+} satisfies PartMotionText;

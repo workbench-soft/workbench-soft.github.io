@@ -6,6 +6,7 @@ import { setTool } from './inspector.ts';
 import { rememberSelectionAction } from './selection-action-confirmation.ts';
 import { selectionFeedback } from './selection-action-feedback.ts';
 import type { EditorState } from './state.ts';
+import { editNoticesCopy } from './edit-notices-copy.ts';
 
 export function fragmentOffset(fragment: ClipboardFragment, centre: { x: number; y: number }) {
   const bounds = sceneBounds(fragment.design.parts);
@@ -22,23 +23,17 @@ export function insertSelection(
 ) {
   const fragment = remapFragment(source, dx, dy);
   if (!fragment) {
-    selectionFeedback(
-      s,
-      'The whole selection must fit inside the workshop. Move the view or original parts and try again.',
-    );
+    selectionFeedback(s, editNoticesCopy().outside);
     return false;
   }
   const edit: InsertFragment = { t: 'insert-fragment', fragment };
   if (!applyInsertFragment(structuredClone(s.design), s.level, edit)) {
-    selectionFeedback(
-      s,
-      'The whole selection cannot be added with the available parts, connection rules or scene limits.',
-    );
+    selectionFeedback(s, editNoticesCopy().noFit);
     return false;
   }
   setTool(s, 'select');
   if (!s.send(edit)) {
-    selectionFeedback(s, 'The selection change could not be queued. Wait for synchronization and try again.');
+    selectionFeedback(s, editNoticesCopy().notQueued);
     return false;
   }
   rememberSelectionAction(s, edit, action, externalLinks);

@@ -2,11 +2,12 @@ import { FIRST_CAMPAIGN } from '../src/shared/machine-campaign.ts';
 import { isPowerLevel } from '../src/shared/machine-power-remix.ts';
 import { verifyGeneratedReference } from '../src/shared/machine-generated-reference.ts';
 import { isV2Level } from '../src/shared/machine-v2-id.ts';
+import { SERVER_TEXT } from './machine-run-notices.ts';
 
 export const GENERATED_CACHE_LIMIT = 128;
 export const GENERATED_PENDING_LIMIT = 4;
-const unavailable = 'Generated level has no verified reference solution. Choose another level.';
-const busy = 'Generated level verification is busy. Try again.';
+const unavailable = SERVER_TEXT.generatedUnavailable;
+const busy = SERVER_TEXT.generatedBusy;
 type Verify = (id: number) => Promise<{ won: boolean; traceTruncated: boolean }>;
 
 // Cache is isolate-local and implicitly scoped to this deployed generator/solver version.

@@ -2,6 +2,7 @@ import type { Socket, TerrainPiece, TunnelNiche, TunnelPreset, Zone } from './ma
 import { segmentBox, segmentPoint, tunnelSegments } from './machine-tunnel-segments.ts';
 import { subtractSpans, wallSpans } from './machine-tunnel-joints.ts';
 import type { Segment } from './machine-tunnel-segments.ts';
+import { compileSpatialTunnel } from './machine-tunnel-spatial.ts';
 
 export const NICHE_WIDTH = 56;
 export type CompiledTunnel = { terrain: TerrainPiece[]; sockets: Socket[]; zones: Zone[] };
@@ -53,15 +54,14 @@ function nichePieces(tunnel: TunnelPreset, segment: Segment, niche: TunnelNiche,
 
 // Lays a tunnel preset out as walls, one socket per niche and a noBuild zone
 // over the clear inside. Planar tunnels get the two walls beside the path;
-// spatial ones also get the camera face (unless open) and the far face.
+// spatial ones run in three axes with four walls (machine-tunnel-spatial.ts).
 export function compileTunnel(tunnel: TunnelPreset, spatial = false): CompiledTunnel {
+  if (spatial) return compileSpatialTunnel(tunnel);
   const out: CompiledTunnel = { terrain: [], sockets: [], zones: [] };
   const { wall, inner } = tunnel;
-  const depth = spatial ? { d: inner.w + 2 * wall } : {};
   const segments = tunnelSegments(tunnel);
   for (const segment of segments) {
     const spans = wallSpans(segments, segment, inner.h / 2, wall);
-    const span = spans.span;
     const z = segment.z ? { z: segment.z } : {};
     for (const side of ['left', 'right'] as const) {
       const pieces = subtractSpans(spans[side], nicheGaps(tunnel, segment, side));
@@ -71,15 +71,9 @@ export function compileTunnel(tunnel: TunnelPreset, spatial = false): CompiledTu
           material: tunnel.material ?? 'stone',
           ...z,
         });
-        out.terrain.push({ ...box, size: { ...box.size, ...depth } });
+        out.terrain.push(box);
       });
     }
-    if (spatial)
-      for (const face of tunnel.open === 'top' ? [-1] : [1, -1]) {
-        const id = `${tunnel.id}-${face > 0 ? 'top' : 'bottom'}-${segment.index}`;
-        const box = segmentBox(segment, id, span, 0, inner.h + 2 * wall, { material: tunnel.material ?? 'stone' });
-        out.terrain.push({ ...box, z: segment.z + face * (inner.w / 2 + wall / 2), size: { ...box.size, d: wall } });
-      }
     const open = [segment.first ? 0 : -inner.h / 2, segment.length + (segment.last ? 0 : inner.h / 2)] as const;
     const inside = segmentBox(segment, `${tunnel.id}-inside-${segment.index}`, open, 0, inner.h, z);
     out.zones.push({ id: inside.id, kind: 'noBuild', x: inside.x, y: inside.y, a: inside.a, ...z, size: inside.size });

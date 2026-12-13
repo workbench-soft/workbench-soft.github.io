@@ -69,5 +69,6 @@
 }
 .library-accordion .part-tile > .part {
   box-sizing: border-box;
-  min-block-size: var(--part-block-size, auto);
+  /* min-block-size is min-height here, so the equalized size keeps the 44 px target. */
+  min-block-size: max(44px, var(--part-block-size, 0px));
 }

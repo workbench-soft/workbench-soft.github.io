@@ -18,14 +18,14 @@ import type { Solid } from './solid.ts';
 import { quatToRender, toRender, type Axis } from './types.ts';
 
 const RING_COLORS: Record<Axis, string> = { x: '#e5534b', y: '#57ab5a', z: '#539bf5' };
-export const box = new BoxGeometry(1, 1, 1);
 export const translucent = (color: string, opacity: number) =>
   new MeshBasicMaterial({ color, transparent: true, opacity, depthWrite: false });
 
 /** Three.js objects the spatial editor adds to the workshop scene: floor, ghost, cues, gizmo. */
 export class SpatialStage {
+  readonly box = new BoxGeometry(1, 1, 1);
   private readonly floor = new GridHelper(16384, 256, '#4d7a99', '#2b4558');
-  private readonly ghost = new Mesh(box, translucent('#4ade80', 0.45));
+  private readonly ghost = new Mesh(this.box, translucent('#4ade80', 0.45));
   private readonly shadow = new Mesh(new CircleGeometry(1, 32).rotateX(-Math.PI / 2), translucent('#000000', 0.28));
   private readonly line = new Line(new BufferGeometry(), new LineBasicMaterial({ color: '#f5d76e' }));
   readonly rings = (['x', 'y', 'z'] as Axis[]).map((axis) => {
@@ -38,6 +38,16 @@ export class SpatialStage {
 
   constructor(scene: Scene) {
     scene.add(this.floor, this.ghost, this.shadow, this.line, ...this.rings);
+  }
+
+  dispose() {
+    this.floor.removeFromParent();
+    this.floor.dispose();
+    for (const node of [this.ghost, this.shadow, this.line, ...this.rings]) {
+      node.removeFromParent();
+      node.geometry.dispose();
+      node.material.dispose();
+    }
   }
 
   hide() {

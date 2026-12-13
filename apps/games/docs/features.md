@@ -1,7 +1,8 @@
 ## Kinetic landing, campaign map and results
 
 - **Landing:** The start dialog opens with what Kinetic is, a runnable ball-and-dominoes preview, and four ways in: Continue, Campaign, Sandbox and Play together.
-- **Continue:** Reopens the last other workshop or local draft from this device, or returns to the current build.
+- **Continue:** Reopens the newest work from this device: the saved local draft, else the last other online workshop, else the current build.
+- **One chooser:** Below the landing, the start dialog offers only Show me how and three working examples, so each way in appears once.
 - **Campaign map:** Thirteen illustrated chapters show solved missions, stars, difficulty range and minutes. The first unfinished chapter is marked Recommended, and every chapter stays open.
 - **Stars:** Solve a mission (1), use at most two hints (2), and use no more parts than its par (3). Stars stay on this device.
 - **Skip for now:** Moves to the next mission and marks the skipped one; a later win clears the mark.
@@ -67,7 +68,7 @@ Spec: [Genre parity](../../../specs/kinetic-studio/16-genre-parity.md).
 
 ## Kinetic saved part groups
 
-Kinetic’s 3D compass toggles orbit and shows the current orientation. Drag to rotate, twist two fingers to roll, or choose a rotation direction in the View menu.
+Kinetic’s 3D compass toggles orbit and shows the current orientation. Drag to rotate: a drag left pushes the left edge away, a drag right the right edge. Twist two fingers to roll, or choose a rotation direction in the View menu.
 
 Right-click selected parts to group or ungroup them. Use **Saved groups** to
 select an assembly, and **Edit one member** to transform a part within it.
@@ -115,7 +116,7 @@ Spec: [Party games](../../../specs/party-games.md).
 ## Kinetic 3D camera without dragging
 
 - **Where:** enable 3D, then open More view controls (⋯).
-- **Appearance:** wood, metal, rubber, glass and foam use distinct surface finishes; crates show panel seams and bracing. All quality tiers retain these cues. The 2D fallback uses matching material shading and crate seams. Part colours, labels and physics are unchanged.
+- **Appearance:** wood, metal, rubber, glass and foam use distinct surface finishes; crates show panel seams and bracing. All quality tiers retain these cues. The 2D fallback uses matching material shading across the whole catalogue and crate seams; highlights follow the actual stretched size. Part colours, labels and physics are unchanged.
 - **Behavior:** rotate left/right or tilt up/down in bounded steps using the native menu with keyboard, touch or mouse.
 - **Safety:** camera actions are local, preserve zoom and do not edit or broadcast the shared blueprint.
 - **Access:** English and Russian labels; no extra toolbar buttons or canvas shortcut requirement.
@@ -132,7 +133,8 @@ Spec: [U03](../../../specs/kinetic-studio/04-experience.md).
 - **Where:** Campaign → Custom. Capture a workshop or reopen an exported draft.
 - **Behavior:** author or import a private draft, export a solution-free challenge, play locally and use automatic recovery or independent checkpoints.
 - **Safety:** reopening validates the versioned document without changing the workshop or publishing a solution.
-- **Limits:** connection-free delivery missions and a local coordinate-based player preview; server publication and canvas integration are not yet available.
+- **Connections:** the draft sets a budget per connection kind; players connect parts within it, and server publication replays the connections.
+- **Limits:** delivery and topple objectives with a coordinate-based player preview; canvas integration is not yet available.
 
 Guide: [private mission drafts](kinetic-custom-missions.md).
 Spec: [P04](../../../specs/kinetic-studio/01-product.md).

@@ -1,3 +1,5 @@
+import { fill } from './i18n/define.ts';
+import { progressBackupCopy } from './progress-backup-copy.ts';
 import { h, render } from 'preact';
 import { ProgressBackups } from '../components/kinetic/ProgressBackups.tsx';
 import {
@@ -30,9 +32,9 @@ export function updateProgressBackups(s: EditorState) {
         try {
           await importProgressBackup(backup);
         } catch (error) {
+          const copy = progressBackupCopy();
           throw Error(
-            'Progress import is unfinished. Retry after resolving the storage error: ' +
-              (error instanceof Error ? error.message : 'storage unavailable'),
+            fill(copy.importUnfinished, { error: error instanceof Error ? error.message : copy.storageUnavailable }),
             { cause: error },
           );
         } finally {
@@ -52,11 +54,10 @@ export function updateProgressBackups(s: EditorState) {
         try {
           await clearLocalProgress();
         } catch (error) {
-          throw Error(
-            'Some local progress may remain. ' +
-              (error instanceof Error ? error.message : 'Retry after checking device storage.'),
-            { cause: error },
-          );
+          const copy = progressBackupCopy();
+          throw Error(fill(copy.someRemain, { error: error instanceof Error ? error.message : copy.retryStorage }), {
+            cause: error,
+          });
         } finally {
           await changed(s);
         }

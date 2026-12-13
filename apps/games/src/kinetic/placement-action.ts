@@ -6,10 +6,11 @@ import { updateFeedback } from './feedback-ui.ts';
 import { rememberPlacement, forgetPlacement } from './placement-confirmation.ts';
 import { defaultPlacement } from './starter-ramp-placement.ts';
 import { updatePlacement } from './placement-ui.ts';
+import { placementTextCopy } from './placement-text-copy.ts';
 
 export function place(s: EditorState, x: number, y: number, expected?: string, single = false): boolean {
   if (!placementUnchanged(s, expected)) {
-    updateFeedback('notice', 'Placement changed. Review the current preview before placing.');
+    updateFeedback('notice', placementTextCopy().changed);
     return false;
   }
   s.ghost = { x, y };
@@ -27,10 +28,7 @@ export function place(s: EditorState, x: number, y: number, expected?: string, s
     updatePlacement(s);
     return false;
   }
-  updateFeedback(
-    'notice',
-    s.localSend ? 'Saving the placed part on this device…' : 'Waiting for the room to confirm placement…',
-  );
+  updateFeedback('notice', s.localSend ? placementTextCopy().savingLocal : placementTextCopy().waitingRoom);
   updatePlacement(s);
   return true;
 }
@@ -39,7 +37,7 @@ export function placeAtCentre(s: EditorState, expected?: string, expectedSuggest
   const { point, suggested } = defaultPlacement(s);
   if (expectedSuggested !== undefined && expectedSuggested !== suggested) {
     updatePlacement(s);
-    updateFeedback('notice', 'Placement preview changed. Review it before confirming.');
+    updateFeedback('notice', placementTextCopy().previewChanged);
     s.invalidate();
     return false;
   }

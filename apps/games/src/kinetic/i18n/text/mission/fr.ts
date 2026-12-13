@@ -1,0 +1,42 @@
+import type { MissionText } from './en.ts';
+
+/** French text for `mission-copy.ts`. */
+export default {
+  pickerLabel: 'MISSION',
+  picker: 'Mission',
+  freeWorkshop: 'Atelier libre',
+  objective: 'OBJECTIF DE MISSION',
+  progress: '{done} / {total} objectifs atteints',
+  details: 'Détails des objectifs',
+  accumulate: 'Atteignez tous les objectifs pendant la même exécution ; ils peuvent finir à des moments différents.',
+  together: 'Atteignez tous les objectifs en même temps.',
+  complete: 'Atteint',
+  pending: 'En attente',
+  anyRoute: 'Réalisez l’un de ces enchaînements d’événements.',
+  inOrder: 'Événements requis, dans l’ordre.',
+  ticks: 'Chaque événement doit commencer à un tick plus tardif que le précédent. 60 ticks = 1 seconde.',
+  forbidden: 'Ces événements ne doivent pas se produire :',
+  needHint: 'Besoin d’un indice ?',
+  hints: 'Indices · {shown} / 3 révélés',
+  hintIntro: 'Révélez un indice à la fois. Le dernier explique la construction.',
+  loadingHint: 'Chargement de l’indice de construction…',
+  retryHint: 'Recharger l’indice de construction',
+  revealConstruction: 'Révéler l’indice de construction',
+  revealDirection: 'Révéler l’indice de direction',
+  revealConcept: 'Révéler l’indice d’idée',
+  taskParts: 'Pièces pour cette tâche',
+  piecesLeft: {
+    one: '{n} pièce restante',
+    few: '{n} pièces restantes',
+    many: '{n} pièces restantes',
+    other: '{n} pièces restantes',
+  },
+  types: {
+    one: '{n} type',
+    few: '{n} types',
+    many: '{n} types',
+    other: '{n} types',
+  },
+  taskHint: 'Choisissez une pièce, puis touchez ou faites glisser pour la placer.',
+  allTaskParts: 'Toutes les pièces de la tâche',
+} satisfies MissionText;

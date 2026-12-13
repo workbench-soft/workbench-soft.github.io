@@ -1,2 +1,2 @@
-/* The tracking prompt the AdMob consent flow can show. */
-NSUserTrackingUsageDescription = "Permet aux jeux gratuits d’afficher des pubs plus adaptées. Si tu refuses, les pubs restent, sans tes données.";
+/* The home screen name. The app asks for no tracking permission, so it holds no tracking prompt. */
+CFBundleDisplayName = "Workbench Games";

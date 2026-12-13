@@ -1,9 +1,11 @@
 import type { objectiveConstraints } from '../../kinetic/objective-constraints.ts';
+import { missionCopy } from './mission-copy.ts';
 
 type Props = { requirements: ReturnType<typeof objectiveConstraints> };
 export function ObjectiveRequirements({ requirements: { rules, routes, forbidden } }: Props) {
+  const t = missionCopy();
   return (
-    <div class="objective-requirements">
+    <div class="objective-requirements" lang={t.lang}>
       <ul>
         {rules.map((rule) => (
           <li key={rule}>{rule}</li>
@@ -12,8 +14,7 @@ export function ObjectiveRequirements({ requirements: { rules, routes, forbidden
       {!!routes.length && (
         <>
           <p>
-            {routes.length > 1 ? 'Complete any one of these event routes.' : 'Required events, in order.'} Each event
-            must start on a later tick than the previous one. 60 ticks = 1 second.
+            {routes.length > 1 ? t.anyRoute : t.inOrder} {t.ticks}
           </p>
           {routes.map((route) => (
             <ol key={route.join(';')}>
@@ -26,7 +27,7 @@ export function ObjectiveRequirements({ requirements: { rules, routes, forbidden
       )}
       {!!forbidden.length && (
         <>
-          <p>These events must not occur:</p>
+          <p>{t.forbidden}</p>
           <ul>
             {forbidden.map((event) => (
               <li key={event}>{event}</li>

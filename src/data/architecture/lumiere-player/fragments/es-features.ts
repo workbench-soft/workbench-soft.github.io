@@ -68,7 +68,7 @@ const features: Arch['features'] = {
   'Four home destinations and a content filter':
     'El destino y el filtro de tipo de medio son estados independientes. El recorrido de carpetas conserva los archivos coincidentes y sus carpetas superiores; el filtro también limita Reproducir todo y Aleatorio.',
   'Headset seeking':
-    'La política compartida convierte las órdenes recibidas en pasos cortos o acelerados, detiene la repetición al soltar y guarda el paso fijo en los ajustes.',
+    'La política compartida convierte las órdenes recibidas en pasos cortos o acelerados, detiene la repetición al soltar y guarda el paso fijo en los ajustes. Elige Auto, 5, 10 o 30 segundos directamente en «Más acciones».',
 };
 
 export default features;

@@ -1,6 +1,8 @@
 import { useState } from 'preact/hooks';
 import type { BlueprintBackup } from '../../shared/machine-blueprint-backup.ts';
 import { BlueprintPreview } from './BlueprintPreview.tsx';
+import { blueprintBackupsCopy } from './blueprint-backups-copy.ts';
+import { countText } from './count-text.ts';
 
 type Props = {
   disabled: boolean;
@@ -11,15 +13,16 @@ export function BlueprintImport({ disabled, onRead, onImport }: Props) {
   const [backup, setBackup] = useState<BlueprintBackup>();
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState('');
+  const t = blueprintBackupsCopy();
   async function read(file: File) {
     setBusy(true);
     setBackup(undefined);
-    setStatus('Validating blueprint…');
+    setStatus(t.validating);
     try {
       setBackup(await onRead(file));
-      setStatus('Validated. Review the blueprint before importing.');
+      setStatus(t.validated);
     } catch (error) {
-      setStatus(error instanceof Error ? error.message : 'Could not read the blueprint.');
+      setStatus(error instanceof Error ? error.message : t.readFailed);
     } finally {
       setBusy(false);
     }
@@ -30,17 +33,17 @@ export function BlueprintImport({ disabled, onRead, onImport }: Props) {
     try {
       await onImport(backup);
       setBackup(undefined);
-      setStatus('Imported as a separate local backup.');
+      setStatus(t.imported);
     } catch (error) {
-      setStatus(error instanceof Error ? error.message : 'The blueprint could not be saved.');
+      setStatus(error instanceof Error ? error.message : t.saveFailed);
     } finally {
       setBusy(false);
     }
   }
   return (
-    <section aria-label="Import blueprint preview">
+    <section aria-label={t.section}>
       <label>
-        Import blueprint
+        {t.import}
         <input
           type="file"
           accept=".json,application/json"
@@ -56,27 +59,22 @@ export function BlueprintImport({ disabled, onRead, onImport }: Props) {
         <>
           <BlueprintPreview backup={backup} />
           <p>
-            {backup.name} · {backup.design.parts.length} parts · {backup.design.links.length} connections
+            {backup.name} · {countText(t.lang, backup.design.parts.length, t.parts)} ·{' '}
+            {countText(t.lang, backup.design.links.length, t.links)}
           </p>
-          <p>
-            {backup.mission
-              ? 'Mission version recorded'
-              : backup.level === -1
-                ? 'Sandbox project'
-                : 'Legacy backup: mission version not recorded'}
-          </p>
+          <p>{backup.mission ? t.mission : backup.level === -1 ? t.sandbox : t.legacy}</p>
           <button type="button" disabled={disabled || busy} onClick={() => void importBackup()}>
-            Import as separate backup
+            {t.importAs}
           </button>
           <button
             type="button"
             disabled={busy}
             onClick={() => {
               setBackup(undefined);
-              setStatus('Import cancelled.');
+              setStatus(t.cancelled);
             }}
           >
-            Cancel import
+            {t.cancel}
           </button>
         </>
       )}

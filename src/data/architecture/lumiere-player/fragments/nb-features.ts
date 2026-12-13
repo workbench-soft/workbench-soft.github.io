@@ -68,7 +68,7 @@ const features: Arch['features'] = {
   'Four home destinations and a content filter':
     'Hovedvisning og medietypefilter er uavhengige tilstander. Gjennomgang av enhetsmapper beholder treff og deres overordnede mapper; filteret gjelder også Spill alle og Tilfeldig avspilling.',
   'Headset seeking':
-    'Den felles spoleregelen gjør mottatte retningskommandoer om til korte eller akselererende trinn, stopper gjentakelse ved slipp og lagrer fast trinnlengde i innstillingene.',
+    'Den felles spoleregelen gjør mottatte retningskommandoer om til korte eller akselererende trinn, stopper gjentakelse ved slipp og lagrer fast trinnlengde i innstillingene. Velg Auto, 5, 10 eller 30 sekunder direkte under «Flere handlinger».',
 };
 
 export default features;

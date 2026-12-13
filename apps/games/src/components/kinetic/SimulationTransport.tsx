@@ -2,6 +2,7 @@ import type { TransportAction, transportModel } from '../../kinetic/transport-mo
 import type { runControlModel } from '../../kinetic/run-control-model.ts';
 import type { RunSpeed } from '../../shared/machine-run-control-command.ts';
 import { RunOptions } from './RunOptions.tsx';
+import { workbenchControlsCopy } from './workbench-controls-copy.ts';
 
 type Props = {
   model: ReturnType<typeof transportModel>;
@@ -13,6 +14,7 @@ type Props = {
 };
 
 export function SimulationTransport({ model, onAction, run, onStep, onSpeed, onTiming }: Props) {
+  const t = workbenchControlsCopy();
   const label = model.blockedReason ? `${model.label}. ${model.blockedReason}` : model.label;
   return (
     <>
@@ -20,15 +22,15 @@ export function SimulationTransport({ model, onAction, run, onStep, onSpeed, onT
         id="mode"
         class="transport-mode"
         title={model.blockedReason}
-        aria-label={run.pending ? 'Saving simulation action' : label}
+        aria-label={run.pending ? t.savingAction : label}
       >
-        {run.pending ? 'SAVING…' : model.label}
+        {run.pending ? t.saving : model.label}
       </output>
       <div class="transport-main" aria-busy={run.pending}>
         <button
           id="reset"
-          aria-label="Reset simulation"
-          title="Reset simulation"
+          aria-label={t.reset}
+          title={t.reset}
           disabled={!model.reset && !run.pending}
           aria-disabled={!model.reset || undefined}
           onClick={() => onAction('reset')}
@@ -50,16 +52,16 @@ export function SimulationTransport({ model, onAction, run, onStep, onSpeed, onT
           id="step"
           disabled={!run.step && !run.pending}
           aria-disabled={!run.step || undefined}
-          title={run.stepReason || 'Advance exactly one fixed physics step'}
-          aria-label="Step simulation by one sixtieth of a second"
+          title={run.stepReason || t.stepTitle}
+          aria-label={t.stepAria}
           onClick={() => run.step && onStep()}
         >
-          Step
+          {t.step}
         </button>
         <RunOptions model={run} onSpeed={onSpeed} onTiming={onTiming} />
         <button
           id="pause"
-          aria-label="Pause simulation"
+          aria-label={t.pause}
           disabled={!model.pause && !run.pending}
           aria-disabled={!model.pause || undefined}
           onClick={() => onAction('pause')}

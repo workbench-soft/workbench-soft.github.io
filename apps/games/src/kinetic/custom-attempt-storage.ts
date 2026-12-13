@@ -1,9 +1,11 @@
 import { completed, result } from './outbox-idb.ts';
+import type { ReferenceWire } from '../shared/machine-puzzle-builder.ts';
 import { commitCustomAttempt, CUSTOM_ATTEMPT_STORE as STORE } from './custom-attempt-write.ts';
 export { CUSTOM_ATTEMPT_LIMIT } from './custom-attempt-write.ts';
 import { decodeCustomAttempt, newCustomAttempt, type SavedCustomAttempt } from './custom-attempt-record.ts';
 import type { PlayerChallenge } from '../shared/machine-custom-player.ts';
 import type { Part } from '../shared/machine.ts';
+import { customError } from '../shared/machine-custom-error.ts';
 
 export type AttemptStoreKind = 'checkpoint' | 'recovery';
 const DATABASES = { checkpoint: 'kinetic-custom-attempts-v1', recovery: 'kinetic-custom-recovery-v1' };
@@ -36,14 +38,19 @@ export class CustomAttemptStorage {
     return { attempts: attempts.toSorted((a, b) => b.savedAt - a.savedAt), issues };
   }
 
-  async save(challenge: PlayerChallenge, placed: readonly Part[]) {
-    if (this.kind !== 'checkpoint') throw Error('Use the recovery writer for automatic saves.');
-    return commitCustomAttempt(this.db, newCustomAttempt(challenge, placed), false);
+  async save(challenge: PlayerChallenge, placed: readonly Part[], wires: readonly ReferenceWire[] = []) {
+    if (this.kind !== 'checkpoint') throw customError('saveKind');
+    return commitCustomAttempt(this.db, newCustomAttempt(challenge, placed, undefined, wires), false);
   }
 
-  async writeRecovery(id: string, challenge: PlayerChallenge, placed: readonly Part[]) {
-    if (this.kind !== 'recovery') throw Error('Recovery cannot overwrite manual checkpoints.');
-    return commitCustomAttempt(this.db, newCustomAttempt(challenge, placed, id), true);
+  async writeRecovery(
+    id: string,
+    challenge: PlayerChallenge,
+    placed: readonly Part[],
+    wires: readonly ReferenceWire[] = [],
+  ) {
+    if (this.kind !== 'recovery') throw customError('saveKind');
+    return commitCustomAttempt(this.db, newCustomAttempt(challenge, placed, id, wires), true);
   }
 
   async remove(id: string) {

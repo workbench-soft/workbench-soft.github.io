@@ -1,4 +1,7 @@
-import { isPart, PARTS, type Part } from '../shared/machine.ts';
+import { isPart, type Part } from '../shared/machine.ts';
+import { fill } from './i18n/define.ts';
+import { partName } from './part-name.ts';
+import { placementTextCopy } from './placement-text-copy.ts';
 import { samePose } from '../shared/machine-edit-base.ts';
 import type { EditorState } from './state.ts';
 import { selectOnly, selectionVersion } from './selection-state.ts';
@@ -45,7 +48,7 @@ export function settlePlacement(s: EditorState, edit: object, accepted: boolean)
   pending.delete(s);
   if (entry.actor !== selectionActor(s) || entry.room !== s.room || entry.level !== s.level) return;
   if (!accepted) {
-    updateFeedback('notice', 'Placement was not applied. Review the saved or recovered design before trying again.');
+    updateFeedback('notice', placementTextCopy().notApplied);
     inspector(s);
     return;
   }
@@ -67,13 +70,11 @@ export function settlePlacement(s: EditorState, edit: object, accepted: boolean)
     }
     rememberSuggestedSource(s, part.id);
   }
-  const saved = s.localSend ? 'Saved on this device.' : 'The room confirmed the placement.';
+  const copy = placementTextCopy();
+  const saved = s.localSend ? copy.savedLocal : copy.roomConfirmed;
   const focused = typeof document === 'undefined' ? undefined : document.activeElement;
   const restoreFocus = finished && !!focused?.closest('#place-panel, #quick-placement');
-  updateFeedback(
-    'notice',
-    `${PARTS[entry.part.kind].name} added. ${saved}` + (finished ? ' Drag to move it or choose another part.' : ''),
-  );
+  updateFeedback('notice', fill(finished ? copy.addedNext : copy.added, { name: partName(entry.part.kind), saved }));
   inspector(s);
   if (restoreFocus) s.board.focus({ preventScroll: true });
 }

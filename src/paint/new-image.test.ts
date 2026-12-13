@@ -10,19 +10,18 @@ function fixture() {
     confirmDiscard: vi.fn(async () => true),
     create: vi.fn(),
     refreshRecent: vi.fn(async () => {}),
-    recoveryError: vi.fn(),
     say: vi.fn(),
   };
 }
 
 describe('Paint blank image command', () => {
-  it('creates a confirmed document and refreshes recovery without waiting for storage', async () => {
+  it('creates a confirmed document without reporting a Recent refresh failure as an artwork error', async () => {
     const ports = fixture();
     ports.refreshRecent.mockRejectedValueOnce(new Error('Storage blocked'));
     await createBlankImage(ports);
     expect(ports.create).toHaveBeenCalledWith(800, 600, 'Untitled 800 × 600');
     expect(ports.refreshRecent).toHaveBeenCalledOnce();
-    expect(ports.recoveryError).toHaveBeenCalledOnce();
+    expect(ports.say).not.toHaveBeenCalled();
   });
 
   it('rejects obsolete dialogs and busy documents before asking to discard', async () => {

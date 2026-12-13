@@ -3,32 +3,10 @@ import type { Page } from 'playwright';
 import { AUTHORED, authoredId } from '../src/shared/machine-authored.ts';
 import { rampPose } from '../src/shared/spatial-missions/geometry.ts';
 import { SPATIAL_MISSIONS } from '../src/shared/spatial-missions/missions.ts';
-import { closePanels, openPanel, paint, selectPart } from './kinetic-panel-smoke-support.ts';
+import { openPanel, selectPart } from './kinetic-panel-smoke-support.ts';
+import { placeRamp } from './kinetic-depth-placement.ts';
 import { turnTo } from './kinetic-depth-turn.ts';
 import { waitForPhase } from './kinetic-smoke-helpers.ts';
-
-const partIds = (page: Page) =>
-  page
-    .locator('#part-picker option')
-    .evaluateAll((options) => options.map((option) => (option as HTMLOptionElement).value));
-
-// Picks the library ramp and presses the board centre, with the mouse or a finger.
-async function placeRamp(page: Page, kind: string, touch: boolean) {
-  const before = await partIds(page);
-  await openPanel(page, 'library');
-  const tile = page.locator('[data-kind="' + kind + '"]');
-  await (touch ? tile.tap() : tile.click());
-  await closePanels(page);
-  await paint(page);
-  const box = await page.locator('#board').boundingBox();
-  assert.ok(box);
-  const centre = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
-  await (touch ? page.touchscreen.tap(centre.x, centre.y) : page.mouse.click(centre.x, centre.y));
-  await page.waitForFunction((old) => document.querySelectorAll('#part-picker option').length > old, before.length);
-  const id = (await partIds(page)).find((candidate) => !before.includes(candidate));
-  assert.ok(id, 'The pressed ramp joins the scene');
-  return id;
-}
 
 const field = (page: Page, name: string) =>
   page
@@ -71,7 +49,10 @@ export async function depthSmoke(a: Page, b: Page) {
     ['yaw', yaw + 15],
     ['roll', roll],
   ];
+  // The editor takes one room edit at a time and refuses the next until the room confirms the last.
+  const saved = () => a.locator('#save-status[data-status="saved"]').waitFor();
   for (const [name, value] of typed) {
+    await saved();
     await a.locator('#spatial-' + name).fill(String(value));
     await a.locator('#spatial-' + name).press('Tab');
     await a.waitForFunction(
@@ -79,10 +60,10 @@ export async function depthSmoke(a: Page, b: Page) {
       [name, value] as const,
     );
   }
-  await a.locator('#save-status[data-status="saved"]').waitFor();
+  await saved();
   await turnTo(a, 'Shift+T', yaw);
   assert.ok(Math.abs((await field(a, 'z')) - z) < 0.6 && Math.abs((await field(a, 'roll')) - roll) < 0.6);
-  await a.locator('#save-status[data-status="saved"]').waitFor();
+  await saved();
   await b.locator('#play').tap();
   for (const page of [b, a]) await page.locator('#victory').waitFor({ state: 'visible' });
   await a.locator('#reset').press('Enter');

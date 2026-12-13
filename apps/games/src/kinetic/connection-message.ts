@@ -3,7 +3,7 @@ import type { Incoming } from './protocol.ts';
 import { applyState } from './room-state.ts';
 import { acceptRoomSnapshot } from './room-revision-ui.ts';
 import { rememberRoom } from './room-resume.ts';
-import { syncOutbox, receiveEditResult } from './outbox-ui.ts';
+import { syncOutbox, receiveEditResult, receiveResumeReceipts } from './outbox-ui.ts';
 import { syncRunOutbox, receiveRunResult } from './run-outbox-ui.ts';
 import { applyRoomEvent } from './connection-events.ts';
 import { applyRunEvent } from './run-control-events.ts';
@@ -13,11 +13,19 @@ import { receiveReplay } from './replay-capture.ts';
 import { observeRunStream } from './run-stream-ui.ts';
 import { rememberRound, roundFollows } from './run-frame-filter.ts';
 import { noticeDenial } from './room-policy-state.ts';
+import { receiveMode } from './mode-client.ts';
+import { receiveSnapshotMessage } from './room-snapshot-actions.ts';
+import { receiveMemberUpdate } from './room-member-update.ts';
 
 export function receiveRoomMessage(s: EditorState, msg: Incoming, socket: WebSocket) {
   if (receiveReplay(s, msg, socket)) return;
+  if (receiveMode(s, msg as unknown as Record<string, unknown>, socket)) return;
   noticeDenial(msg);
   if (msg.t === 'policy-ack' || msg.t === 'policy-reject' || msg.t === 'policy-denied') return;
+  if (receiveSnapshotMessage(s, msg) || receiveMemberUpdate(s, msg)) {
+    s.invalidate();
+    return;
+  }
   if (msg.t === 'inspection' || msg.t === 'inspection-error') {
     receiveInspection(s, msg);
     return;
@@ -32,6 +40,7 @@ export function receiveRoomMessage(s: EditorState, msg: Incoming, socket: WebSoc
     syncOutbox(s, socket);
     syncRunOutbox(s, socket);
   } else if (msg.t === 'edit-ack' || msg.t === 'edit-reject') receiveEditResult(s, msg);
+  else if (msg.t === 'receipts') receiveResumeReceipts(s, msg);
   else if (msg.t === 'run-ack' || msg.t === 'run-reject') receiveRunResult(s, msg);
   else if (msg.t === 'run-state') {
     if (!applyRunEvent(s, msg)) return;

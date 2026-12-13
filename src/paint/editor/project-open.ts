@@ -18,6 +18,7 @@ import { updateHistoryButtons } from '../../../public/paint/modules/file-command
 
 export async function openProject(file: File | null, draftId: string | null = null) {
   if (blockSharedChange()) return;
+  const database = recovery.recoveryDb;
   return openLayeredProject(file, draftId, {
     busy: () => Boolean(input.gesture || model.loadingProject),
     generation: () => model.documentRevisions.generation,
@@ -52,7 +53,11 @@ export async function openProject(file: File | null, draftId: string | null = nu
     setDraftId(id) {
       recovery.recoveryId = id;
     },
-    checkpoint: recovery.autosave.mark,
+    checkpoint(state, past, next) {
+      if (!database || recovery.recoveryDb !== database) return false;
+      recovery.autosave.mark(state, past, next);
+      return true;
+    },
     status: recoveryStatus,
     enableReset: () => recovery.recoveryView.update({ canReset: true }),
     markSaved,

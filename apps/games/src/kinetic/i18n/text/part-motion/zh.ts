@@ -1,0 +1,28 @@
+import type { PartMotionText } from '../../../part-motion-copy.ts';
+
+export default {
+  locked: '{name}（已锁定）',
+  size: '{w} × {h} px',
+  buoyant: '浮力 · 升力 {lift} N · 阻力 {drag} N/(m/s) · 力上限 {max} N',
+  spring: '弹簧（{frequency} Hz，阻尼 {damping}）',
+  rigidLift: '刚性升降 · 行程 {travel} px',
+  bracket: '刚性安装支架',
+  rack: '齿条 · 由小齿轮驱动，行程 120 px',
+  cycling: '往复滑块',
+  powered: '动力滑块',
+  free: '自由滑块',
+  slide: '{motion}（行程 {travel} px）',
+  frictionClutch: '摩擦离合器 · 离合器轴上每条皮带 {torque} N m · HIGH 接合，LOW 松开',
+  clutch: '离合器 · 高电平接合，低电平松开',
+  drive: '驱动（{speed} rad/s，最大 {torque} N m）',
+  pivoting: '可转动',
+  motor: '电机驱动',
+  sensor: '传感器',
+  button: '脉冲按钮 · 6 个时刻（0.1 秒）· 自动松开',
+  springPlate: '弹簧板 · 行程 {travel} px · {frequency} Hz',
+  oneWay: '单向支撑 · 货物可从无标记的一侧穿过',
+  massLeft: '可动 · 质心偏左 {offset} px',
+  massRight: '可动 · 质心偏右 {offset} px',
+  fixed: '固定',
+  dynamic: '可动',
+} satisfies PartMotionText;

@@ -52,14 +52,17 @@ export async function libraryDiscoverySmoke(source: Page) {
     await libraryUnavailableTouch(b);
     const level = await a.locator('#level').inputValue();
     await a.locator('#save-status[data-status="saved"]').waitFor({ state: 'attached' });
-    a.once('dialog', (dialog) => void dialog.dismiss());
-    await a.locator('#free-workshop').click();
-    assert.equal(await a.locator('#level').inputValue(), level);
-    a.once('dialog', (dialog) => void dialog.accept());
-    await a.locator('#free-workshop').click();
-    await b.locator('#objective').waitFor({ state: 'detached' });
-    await a.locator('#objective').waitFor({ state: 'detached' });
-    await a.locator('#save-status[data-status="saved"]').waitFor({ state: 'attached' });
+    for (const page of [a, b]) {
+      assert.equal(await page.locator('#free-workshop, #level option[value="-1"]').count(), 0);
+      assert.equal(await page.locator('#level').inputValue(), level);
+      await page.locator('#save-status[data-status="saved"]').waitFor({ state: 'attached' });
+      await page.locator('#kinetic-home').click();
+      await page.locator('[data-menu-mode="workshop"]').click();
+      await connected(page);
+      await page.locator('#objective').waitFor({ state: 'detached' });
+      await page.locator('#save-status[data-status="saved"]').waitFor({ state: 'attached' });
+      await openPanel(page, 'library');
+    }
     const actual = await libraryProfile(a);
     const synthetic = await libraryDomStress(a);
     console.log('Library profile: ' + JSON.stringify({ actual, inventory, synthetic }));

@@ -1,6 +1,7 @@
 import { AUTHORED, authoredId } from '../src/shared/machine-authored.ts';
 import { CURATED_SOURCES } from '../src/shared/machine-curated-source.ts';
 import { LANGS } from '../src/shared/langs.ts';
+import { translatedFinalHint } from './machine-campaign-hint-text.ts';
 import { WALLED_MISSIONS } from '../src/shared/walled/missions.ts';
 import { FINAL_HINTS_A } from '../src/shared/walled/final-hints-a.ts';
 import { FINAL_HINTS_B } from '../src/shared/walled/final-hints-b.ts';
@@ -9,6 +10,8 @@ import { spatialFinal } from '../src/shared/spatial-missions/final-hints.ts';
 import { rampPose } from '../src/shared/spatial-missions/geometry.ts';
 import { WORKSHOP_MISSIONS } from '../src/shared/workshop/missions.ts';
 import { WORKSHOP_FINAL } from '../src/shared/workshop/builder.ts';
+import { WALLED3D_MISSIONS } from '../src/shared/walled3d/missions.ts';
+import { WALLED3D_FINAL } from '../src/shared/walled3d/builder.ts';
 
 export const CAMPAIGN_HINT_PATH = '/api/kinetic/campaign-hint';
 
@@ -27,6 +30,7 @@ const translated = new Map<number, readonly string[]>([
   ...WALLED_MISSIONS.map(({ level }, index) => [ids.get(level)!, walledFinal[index]] as const),
   ...SPATIAL_MISSIONS.map(({ level, solution }) => [ids.get(level)!, spatialFinal(solution.map(rampPose))] as const),
   ...WORKSHOP_MISSIONS.map(({ level }) => [ids.get(level)!, WORKSHOP_FINAL.get(level)!] as const),
+  ...WALLED3D_MISSIONS.map(({ level }) => [ids.get(level)!, WALLED3D_FINAL.get(level)!] as const),
 ]);
 const headers = { 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'no-store' };
 
@@ -43,7 +47,8 @@ export function campaignHintResponse(request: Request): Response {
   if (!raw || !/^-?(?:0|[1-9]\d{0,15})$/.test(raw)) return invalidMission();
   const missionId = Number(raw);
   if (!Number.isSafeInteger(missionId) || String(missionId) !== raw) return invalidMission();
-  const hint = translated.get(missionId)?.[langIndex] ?? finalHints.get(missionId);
+  const hint =
+    translated.get(missionId)?.[langIndex] ?? translatedFinalHint(lang, missionId) ?? finalHints.get(missionId);
   if (!hint) return Response.json({ error: 'Mission not found' }, { status: 404, headers });
   return Response.json({ missionId, hint }, { headers });
 }

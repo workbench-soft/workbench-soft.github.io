@@ -5,6 +5,7 @@ import { readGridStep, saveGridStep } from './grid-snap.ts';
 import { readMechanicalSnap, saveMechanicalSnap } from './mechanical-snap-preferences.ts';
 import { el } from './dom.ts';
 import type { EditorState } from './state.ts';
+import { updatePreciseEdit } from './precise-edit.ts';
 
 export function bindGridSnap(s: EditorState) {
   s.gridStep = readGridStep(browserStorage());
@@ -24,6 +25,7 @@ export function bindGridSnap(s: EditorState) {
         onChange: (step) => {
           s.gridStep = step;
           saveGridStep(step, browserStorage());
+          if (s.design.space === 'spatial') updatePreciseEdit(s);
           s.invalidate();
           update();
         },

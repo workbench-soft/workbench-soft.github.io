@@ -8,31 +8,33 @@ import { exportBackup } from './blueprint-backup-file.ts';
 import { exportLocalProject } from './local-project-export.ts';
 import { openDraft, openOnlineRoom } from './local-route.ts';
 import { localController, localProjectsChanged } from './local-edit-session.ts';
+import { localProjectCopy } from './local-project-copy.ts';
+import { fill } from './i18n/define.ts';
 
 type Run = (action?: (db: LocalDraftStorage) => Promise<void>) => Promise<void>;
 function saved(outcome: DraftEditResult) {
-  if (outcome.kind !== 'saved') throw new Error('Project changed or could not be updated. Refresh and try again.');
+  if (outcome.kind !== 'saved') throw new Error(localProjectCopy().changedOrFailed);
   localProjectsChanged();
 }
 
 export function localDraftPanelActions(s: EditorState, run: Run) {
   const recovery = () => {
     const backup = localController(s)?.recovery;
-    if (!backup) throw new Error('No attempted edit to recover.');
+    if (!backup) throw new Error(localProjectCopy().noRecovery);
     return backup;
   };
   return {
     onOpen: openDraft,
     onCreate: async (name: string, source?: SavedBackup | 'current') => {
       if (source === 'current' && (!s.connected || !s.revision || s.member?.role === 'viewer'))
-        throw new Error('Current design unavailable.');
+        throw new Error(localProjectCopy().currentUnavailable);
       const original = source && source !== 'current' ? source.backup : currentBackup(s, !!source);
       const backup = decodeBackup({ ...original, name: name.trim() || original.name, savedAt: Date.now() });
       await run(async (db) => openDraft((await db.create(backup)).id));
     },
     onRemove: (draft: LocalDraft) =>
       run(async (db) => {
-        if (!(await db.remove(draft.id, draft.revision))) throw new Error('Project changed. Refresh and try again.');
+        if (!(await db.remove(draft.id, draft.revision))) throw new Error(localProjectCopy().projectChanged);
         if (s.room === 'local-' + draft.id) location.reload();
       }),
     onExport: (draft: LocalDraft) => exportLocalProject(draft),
@@ -54,7 +56,7 @@ export function localDraftPanelActions(s: EditorState, run: Run) {
     onSaveRecovery: () =>
       run(async (db) => {
         const backup = recovery();
-        await db.create({ ...backup, name: (backup.name + ' recovered').slice(0, 80) });
+        await db.create({ ...backup, name: fill(localProjectCopy().recovered, { name: backup.name }).slice(0, 80) });
         localController(s)?.discardRecovery();
       }),
     onDiscardRecovery: () => localController(s)?.discardRecovery(),
@@ -65,7 +67,7 @@ export function localDraftPanelActions(s: EditorState, run: Run) {
       }),
     onRemoveCorrupt: (id: string) =>
       run(async (db) => {
-        if (!(await db.removeCorrupt(id))) throw new Error('Project changed. Refresh and try again.');
+        if (!(await db.removeCorrupt(id))) throw new Error(localProjectCopy().projectChanged);
       }),
   };
 }

@@ -18,6 +18,7 @@ export function createRecentPanel({
   let request = 0;
   let entries = [];
   let pending = false;
+  const has = (id) => entries.some((entry) => entry.id === id);
   const view = createRecentList(list, more, close, runAction, recovery, trigger.ownerDocument);
   let native = dialog
     ? bindNativeRecentPanel({ list, more, close, message, runAction, expand: view.expand, canDismiss: () => !pending })
@@ -31,20 +32,20 @@ export function createRecentPanel({
     view.setBusy(value);
     native?.busy(value);
   }
-  async function refresh() {
+  async function refresh(removedId) {
     const token = ++request;
     try {
-      const result = await load();
+      const result = removedId === undefined ? await load() : entries.filter((entry) => entry.id !== removedId);
       if (token !== request) return entries.length;
       entries = result;
       if (popup.isOpen()) {
         view.update(entries);
         if (pending) busy(true);
       }
-      if (!pending) status(entries.length ? '' : 'No other recent projects. Open or create a file to get started.');
+      if (!pending) status(entries.length ? '' : 'No other recent projects. Open or create a file.');
       return entries.length;
     } catch (error) {
-      if (token === request) status('Could not load recent projects. Try opening Recent again.');
+      if (token === request) status('Could not load Recent. Reopen to retry.');
       throw error;
     }
   }
@@ -62,16 +63,16 @@ export function createRecentPanel({
     },
   });
   async function runAction(action, id) {
-    if (pending || !popup.isOpen() || !entries.some((entry) => entry.id === id)) return;
-    if (action !== 'open' && action !== 'remove') return;
     const removing = action === 'remove';
+    if (pending || !popup.isOpen() || !has(id) || (!removing && action !== 'open')) return;
     busy(true);
     status(removing ? 'Removing project…' : 'Opening project…');
     try {
       const success = await (removing ? onRemove : onOpen)(id);
-      if (success && !removing) popup.dismiss();
-      else if (success) status('Recent project removed.');
-      else status(removing ? 'Removal cancelled.' : 'Project was not opened.');
+      if (!success) return status(removing ? 'Removal cancelled.' : 'Project was not opened.');
+      if (!removing) return popup.dismiss();
+      await refresh(id);
+      status('Recent project removed.');
     } catch (error) {
       status(removing ? 'Could not remove this project. Try again.' : error.message || 'Could not open this project.');
     } finally {
@@ -89,6 +90,6 @@ export function createRecentPanel({
     isOpen: popup.isOpen,
     toggle: popup.toggle,
     subscribeOpen: popup.subscribeOpen,
-    has: (id) => entries.some((entry) => entry.id === id),
+    has,
   };
 }

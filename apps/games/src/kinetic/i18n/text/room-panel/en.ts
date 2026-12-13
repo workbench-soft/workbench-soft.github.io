@@ -1,0 +1,38 @@
+/** English text for `room-panel-copy.ts`; every other language takes this shape. */
+const en = {
+  accessAria: 'Room access',
+  newOnline: 'New online workshop ↗',
+  newWorkshop: 'New workshop ↗',
+  localNotShared: 'Local project · not shared',
+  private: 'Private workshop',
+  public: 'Public workshop',
+  creating: 'Creating…',
+  newPrivate: 'New private workshop',
+  secureNeeded: 'Private workshops require a secure browser.',
+  createFailed: 'Could not create a private workshop. Please try again.',
+  ready: 'Single-use invitation ready. Expires in 24 hours.',
+  inviteFailed: 'Could not create an invitation. Please try again.',
+  revoking: 'Revoking unused invitations…',
+  revoked: 'Unused invitations revoked. Existing participants keep access.',
+  revokeFailed: 'Could not confirm revocation. Please try again.',
+  copied: 'Invitation copied.',
+  copyManual: 'Select and copy the invitation link below.',
+  title: 'Invitations and access',
+  permission: 'Invitation permission',
+  editor: 'Editor',
+  viewer: 'Viewer (read only)',
+  create: 'Create invitation',
+  link: 'Invitation link',
+  copy: 'Copy invitation',
+  revokeWarn: 'All unused invitation links will stop working. Existing participants keep access.',
+  confirmRevoke: 'Confirm revoke unused invitations',
+  revoke: 'Revoke unused invitations',
+  cancelRevoke: 'Cancel invitation revocation',
+  manageInvitations: 'Manage invitations',
+  shareRoom: 'Share room',
+  manage: 'Manage',
+  share: 'Share',
+};
+
+export default en;
+export type RoomPanelText = typeof en;

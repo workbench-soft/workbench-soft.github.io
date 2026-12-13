@@ -319,3 +319,42 @@ unverified unless recorded in [08-status](08-status.md).
 4. The client outbox (PRG-S04 / #402) uses the receipts next: committed
    commands settle, unknown commands at or after the horizon are sent again,
    and older unknown commands become recoverable drafts.
+
+### 2026-12-11 Multi-command offline outbox (PRG-S04 / #402)
+
+1. The edit outbox stores an ordered queue of up to 32 commands per room and
+   participant in IndexedDB, schema 2. A schema 1 single-command record reads
+   as a queue of one. A tab appends only onto the queue it last saw.
+2. Commands send strictly one at a time. A queued command expects the
+   revision after its predecessor; it is rebased to the acknowledged revision
+   R only when R is one past the predecessor's expected revision.
+3. A rejected command and every command behind it become drafts. Drafts behind
+   it are marked `dependent`; drafts the resume horizon can't vouch for are
+   marked `ambiguous`, with translated explanations.
+4. On reconnect the client sends `resume` and holds replay until `receipts`
+   arrives or 3 seconds pass; with no answer it replays the head exactly.
+5. Single-part edits queue; group, history, fragment and placement actions keep
+   waiting for an empty queue. New edits while the socket is closed are still
+   refused.
+
+### 2026-12-11 Native secure profile credentials (W10 / #388, PRG-S03 #401)
+
+Native Android and iOS builds turn the guest profile on with a bearer credential.
+
+1. **Storage.** `@aparajita/capacitor-secure-storage` 8.0.1 (MIT, Capacitor 8)
+   keeps `profileId.token` in the Android Keystore or iOS Keychain. A failed
+   read or write keeps the profile disabled on that device.
+2. **Transport.** Profile calls go over `CapacitorHttp` to the site with
+   `X-Kinetic-Credential: bearer` and `Authorization: Bearer <credential>`.
+   Native HTTP sends no cookies, so the browser cookie path stays separate.
+3. **Worker adapter.** `machine-profile-bearer.ts` runs before ingress. It
+   accepts bearer mode only on the eight profile actions, refuses a request
+   that also carries a cookie or a browser origin, and rewrites the request to
+   the existing cookie form. A profile `Set-Cookie` in the answer becomes a
+   `Kinetic-Profile-Credential` header; an empty value clears the credential.
+   Browsers cannot add these headers cross-origin without a CORS preflight,
+   which the Worker never grants.
+4. **Scope.** Room link, unlink and owner recovery stay web-only, because
+   native rooms join with anonymous sockets.
+
+Physical-device Keystore/Keychain checks stay unverified until a device run.

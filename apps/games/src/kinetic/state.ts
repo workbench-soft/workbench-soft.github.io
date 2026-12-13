@@ -4,7 +4,7 @@ import type { Sample, Velocity } from './camera.ts';
 import type { WorkshopScene } from './scene.ts';
 import type { RenderQuality } from './scene-quality.ts';
 import { SoundEffects } from './sound.ts';
-import { updateFeedback } from './feedback-ui.ts';
+import { showNotice } from './workbench-notice-copy.ts';
 import type { GridStep } from './grid-snap.ts';
 import type { SnapshotRevision } from './revision-sync.ts';
 import { sendDurable } from './outbox-ui.ts';
@@ -85,11 +85,11 @@ export class EditorState {
   send(value: object) {
     if (this.localSend) return this.localSend(value);
     if (!this.connected || this.socket?.readyState !== WebSocket.OPEN) {
-      updateFeedback('notice', 'Connecting to the room. Please try again when connected.');
+      showNotice('connecting');
       return false;
     }
     if (this.member?.role === 'viewer' && (!('t' in value) || value.t !== 'cursor')) {
-      updateFeedback('notice', 'View-only member cannot edit.');
+      showNotice('viewOnly');
       return false;
     }
     const queued = sendDurable(this, value);

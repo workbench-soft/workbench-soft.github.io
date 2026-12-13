@@ -1,6 +1,7 @@
 import { result } from './outbox-idb.ts';
 import { decodeDraft, type LocalDraft } from './local-draft-record.ts';
 import { DRAFT_STORE, DRAFT_HISTORY, DRAFT_LEGACY } from './local-draft-database.ts';
+import { localProjectCopy } from './local-project-copy.ts';
 
 export type DraftIssue = { id: string; reason: string };
 
@@ -12,7 +13,7 @@ export async function draftLibrary(db: IDBDatabase) {
     try {
       drafts.push(decodeDraft(row));
     } catch {
-      issues.push({ id: String(row?.id ?? ''), reason: 'Project data is damaged or uses an unsupported version.' });
+      issues.push({ id: String(row?.id ?? ''), reason: localProjectCopy().damaged });
     }
   }
   return { drafts: drafts.toSorted((a, b) => b.backup.savedAt - a.backup.savedAt), issues };

@@ -1,6 +1,7 @@
 import { completed, result } from './outbox-idb.ts';
 import { decodeBackup, type BlueprintBackup } from '../shared/machine-blueprint-backup.ts';
 import { isCommandId } from '../shared/machine-edit-envelope.ts';
+import { localBackupCopy } from './local-backup-copy.ts';
 
 const DB = 'kinetic-blueprint-backups-v1';
 const STORE = 'backups';
@@ -22,7 +23,7 @@ export class BackupStorage {
     const records = await result(this.db.transaction(STORE, 'readonly').objectStore(STORE).getAll());
     return records
       .map((record) => {
-        if (!isCommandId(record?.id)) throw new Error('Invalid backup ID');
+        if (!isCommandId(record?.id)) throw new Error(localBackupCopy().invalidId);
         return { id: record.id, backup: decodeBackup(record.backup) };
       })
       .toSorted((a, b) => b.backup.savedAt - a.backup.savedAt);
@@ -44,14 +45,14 @@ export class BackupStorage {
     try {
       await done;
     } catch (error) {
-      if (full) throw new Error('Backup limit reached. Export and remove an older backup first.', { cause: error });
+      if (full) throw new Error(localBackupCopy().limit, { cause: error });
       throw error;
     }
     return entry;
   }
 
   async remove(id: string) {
-    if (!isCommandId(id)) throw new Error('Invalid backup ID');
+    if (!isCommandId(id)) throw new Error(localBackupCopy().invalidId);
     const tx = this.db.transaction(STORE, 'readwrite');
     const done = completed(tx);
     tx.objectStore(STORE).delete(id);

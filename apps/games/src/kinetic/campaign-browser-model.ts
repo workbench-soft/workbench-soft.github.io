@@ -1,4 +1,5 @@
 import { CAMPAIGN_CHAPTERS, CURATED_CAMPAIGN } from '../shared/machine-curated-campaign.ts';
+import { campaignMissionText } from './mission-campaign-text.ts';
 import type { CampaignMission } from '../shared/machine-curated-types.ts';
 
 export type CampaignFilters = {
@@ -20,7 +21,10 @@ export function filteredCampaign(filters: CampaignFilters, completed: ReadonlySe
   const query = filters.query.trim().toLocaleLowerCase();
   return CURATED_CAMPAIGN.filter(
     (mission) =>
-      (!query || mission.title.toLocaleLowerCase().includes(query)) &&
+      (!query ||
+        [mission.title, campaignMissionText(mission).title].some((title) =>
+          title.toLocaleLowerCase().includes(query),
+        )) &&
       (!filters.chapter || String(mission.chapter) === filters.chapter) &&
       (!filters.difficulty || mission.difficulty === filters.difficulty) &&
       (!filters.concept || mission.concepts.includes(filters.concept)) &&

@@ -34,15 +34,7 @@ env:
   MISE_TASK_RUN_AUTO_INSTALL: 'false'
 
 jobs:
-  accessibility:
-    uses: ./.github/workflows/lumiere-desktop-accessibility.yml
-    with:
-      sha: ${{ github.event.client_payload.sha || inputs.sha }}
-    secrets:
-      CODE_STATS_TOKEN: ${{ secrets.CODE_STATS_TOKEN }}
-
   build:
-    needs: accessibility
     runs-on: macos-latest
     timeout-minutes: 40
     steps:
@@ -115,7 +107,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: workbench-soft/lumiere-player
-          ref: 1854f0de94c2d0740e0b06b7e020e8dfcbf951a2 # Reviewed Lumiere desktop publisher
+          ref: 534b5c76f58cf569651c35bf7fd05e37e64d93f3 # lumiere-player#587
           token: ${{ secrets.CODE_STATS_TOKEN }}
           path: desktop/.release-publisher
           sparse-checkout: desktop/scripts

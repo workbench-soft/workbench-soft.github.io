@@ -9,6 +9,7 @@ import {
 import type { CustomMissionSearchVerdict } from '../shared/machine-custom-alternative.ts';
 import { customSearchCandidates } from '../shared/machine-custom-search-candidates.ts';
 import { customTickLimit } from '../shared/machine-custom-time.ts';
+import { customError } from '../shared/machine-custom-error.ts';
 
 export const CUSTOM_MISSION_JOB_TIMEOUT = 30_000;
 
@@ -47,10 +48,7 @@ export async function runCustomMissionWorker(
     function abort() {
       finish(() => reject(signal.reason));
     }
-    const timer = setTimeout(
-      () => finish(() => reject(Error('Local verification timed out. Your construction is unchanged.'))),
-      CUSTOM_MISSION_JOB_TIMEOUT,
-    );
+    const timer = setTimeout(() => finish(() => reject(customError('timeout'))), CUSTOM_MISSION_JOB_TIMEOUT);
     signal.addEventListener('abort', abort, { once: true });
     worker.addEventListener('message', (event: MessageEvent<unknown>) => {
       if (settled) return;
@@ -61,16 +59,15 @@ export async function runCustomMissionWorker(
           const result = reply.result;
           const search =
             result.kind === 'alternative' || result.kind === 'no-alternative' || result.kind === 'search-trivial';
-          if (search !== (job.kind === 'search')) throw Error('Unexpected mission worker outcome.');
+          if (search !== (job.kind === 'search')) throw customError('checker');
           const limit = job.kind === 'draft' ? customTickLimit(job.draft.maxTicks) : job.attempt.challenge.maxTicks;
-          if ('ticks' in result && result.ticks > limit)
-            throw Error('Mission worker exceeded the selected time limit.');
+          if ('ticks' in result && result.ticks > limit) throw customError('checkerTime');
           if (
             job.kind === 'search' &&
             result.kind === 'alternative' &&
             !customSearchCandidates(job.attempt.challenge, job.attempt.placed)[result.candidateIndex]
           )
-            throw Error('Invalid nearby search candidate.');
+            throw customError('checker');
           finish(() => resolve(result));
         }
       } catch (error) {
@@ -78,10 +75,10 @@ export async function runCustomMissionWorker(
       }
     });
     worker.addEventListener('error', () => {
-      finish(() => reject(Error('Mission worker failed. Reload and try again.')));
+      finish(() => reject(customError('checkerFailed')));
     });
     worker.addEventListener('messageerror', () => {
-      finish(() => reject(Error('Mission worker response could not be read.')));
+      finish(() => reject(customError('checker')));
     });
     try {
       signal.throwIfAborted();

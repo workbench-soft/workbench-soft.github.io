@@ -8,13 +8,14 @@ import { supportsMembership } from './member-connect.ts';
 import { localDraftPanelActions } from './local-draft-panel-actions.ts';
 import { localController } from './local-edit-session.ts';
 import { el } from './dom.ts';
+import { localProjectCopy } from './local-project-copy.ts';
 
 const panels = new WeakMap<EditorState, () => void>();
 function mount(s: EditorState) {
   let drafts: LocalDraft[] = [];
   let backups: SavedBackup[] = [];
   let issues: { id: string; reason: string }[] = [];
-  let status = 'Loading local projects…';
+  let status = localProjectCopy().loading;
   let last = '';
   let queue = Promise.resolve();
   async function readBackups() {
@@ -27,7 +28,7 @@ function mount(s: EditorState) {
       }
     } catch {
       backups = [];
-      status = 'Blueprint backups are unavailable. Local projects remain available.';
+      status = localProjectCopy().backupsUnavailable;
     }
   }
   function run(action?: (db: LocalDraftStorage) => Promise<void>) {
@@ -45,7 +46,7 @@ function mount(s: EditorState) {
       show();
     });
     queue = task.catch((error) => {
-      status = error instanceof Error ? error.message : 'Local project storage unavailable.';
+      status = error instanceof Error ? error.message : localProjectCopy().storageUnavailable;
       show();
     });
     return task;

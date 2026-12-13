@@ -1,6 +1,7 @@
 import type { InspectionFrame } from '../../shared/machine-inspection-protocol.ts';
 import type { InspectionNode } from '../../kinetic/inspection-chain.ts';
 import { InspectionReadout } from './InspectionReadout.tsx';
+import { inspectionPanelCopy } from './inspection-panel-copy.ts';
 
 export type InspectionPanelModel = {
   enabled: boolean;
@@ -20,9 +21,10 @@ export function InspectionPanel({
   onEnabled: (value: boolean) => void;
   onOverlay: (value: boolean) => void;
 }) {
+  const t = inspectionPanelCopy();
   return (
     <details class="inspection-panel" id="inspection-details">
-      <summary>Live inspection</summary>
+      <summary>{t.summary}</summary>
       <label class="inspection-option">
         <input
           id="inspection-enabled"
@@ -30,7 +32,7 @@ export function InspectionPanel({
           checked={model.enabled}
           onChange={(e) => onEnabled(e.currentTarget.checked)}
         />
-        Inspect selected part
+        {t.inspect}
       </label>
       <output id="inspection-status">{model.message}</output>
       {model.enabled && (
@@ -42,9 +44,9 @@ export function InspectionPanel({
               checked={model.overlay}
               onChange={(e) => onOverlay(e.currentTarget.checked)}
             />
-            Velocity and contact overlay
+            {t.overlay}
           </label>
-          <p>Green arrows show motion direction; gold lines show active contacts. Exact values appear below.</p>
+          <p>{t.overlayHelp}</p>
           {model.frame && <h4>{model.partName}</h4>}
           <InspectionReadout frame={model.frame} chain={model.chain} names={model.contactNames} />
         </>

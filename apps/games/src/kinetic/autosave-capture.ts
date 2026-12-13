@@ -1,5 +1,7 @@
 import { decodeAutosave } from './autosave-record.ts';
 import type { EditorState } from './state.ts';
+import { localBackupCopy } from './local-backup-copy.ts';
+import { fill } from './i18n/define.ts';
 
 export function captureAutosave(s: EditorState, rev: number) {
   return decodeAutosave({
@@ -9,7 +11,7 @@ export function captureAutosave(s: EditorState, rev: number) {
     backup: {
       schemaVersion: 1,
       catalogVersion: 1,
-      name: 'Workshop autosave ' + s.room.slice(0, 8),
+      name: fill(localBackupCopy().autosaveName, { room: s.room.slice(0, 8) }),
       savedAt: Date.now(),
       level: s.level,
       design: s.design,

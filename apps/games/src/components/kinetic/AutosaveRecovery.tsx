@@ -1,5 +1,8 @@
 import { useState } from 'preact/hooks';
 import type { Autosave } from '../../kinetic/autosave-record.ts';
+import { autosaveRecoveryCopy } from './autosave-recovery-copy.ts';
+import { countText } from './count-text.ts';
+import { fill } from '../../kinetic/i18n/define.ts';
 
 type Props = {
   entry?: Autosave;
@@ -13,6 +16,7 @@ type Props = {
 export function AutosaveRecovery({ entry, status, online, onExport, onKeep, onFork }: Props) {
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState('');
+  const t = autosaveRecoveryCopy();
   async function act(action: () => Promise<void>, message: string) {
     setBusy(true);
     setNotice('');
@@ -20,38 +24,38 @@ export function AutosaveRecovery({ entry, status, online, onExport, onKeep, onFo
       await action();
       setNotice(message);
     } catch (error) {
-      setNotice(error instanceof Error ? error.message : 'Recovery failed.');
+      setNotice(error instanceof Error ? error.message : t.failed);
     } finally {
       setBusy(false);
     }
   }
   return (
     <details>
-      <summary>Automatic local recovery</summary>
-      <p>Latest confirmed public workshop design on this device. Never overwrites the online room.</p>
+      <summary>{t.summary}</summary>
+      <p>{t.intro}</p>
       <output>{status}</output>
       {entry && (
         <div>
           <p>
-            Revision {entry.rev} · {entry.backup.design.parts.length} parts ·{' '}
-            {new Date(entry.backup.savedAt).toLocaleString()}
+            {fill(t.revision, { rev: entry.rev })} · {countText(t.lang, entry.backup.design.parts.length, t.parts)} ·{' '}
+            {new Date(entry.backup.savedAt).toLocaleString(t.lang)}
           </p>
           <button type="button" onClick={() => onExport(entry)}>
-            Export autosave
+            {t.export}
           </button>
-          <button type="button" disabled={busy} onClick={() => void act(() => onKeep(entry), 'Named backup saved.')}>
-            Keep as named backup
+          <button type="button" disabled={busy} onClick={() => void act(() => onKeep(entry), t.kept)}>
+            {t.keep}
           </button>
           <button
             type="button"
             disabled={busy || !online}
             onClick={() => {
-              if (confirm('Recover this design in a new private workshop?')) {
-                void act(() => onFork(entry), 'Workshop created.');
+              if (confirm(t.confirmFork)) {
+                void act(() => onFork(entry), t.created);
               }
             }}
           >
-            Recover in new workshop
+            {t.fork}
           </button>
         </div>
       )}

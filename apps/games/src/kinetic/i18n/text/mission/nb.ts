@@ -1,0 +1,42 @@
+import type { MissionText } from './en.ts';
+
+/** Norwegian text for `mission-copy.ts`. */
+export default {
+  pickerLabel: 'OPPDRAG',
+  picker: 'Oppdrag',
+  freeWorkshop: 'Fritt verksted',
+  objective: 'OPPDRAGSMÅL',
+  progress: '{done} / {total} mål fullført',
+  details: 'Måldetaljer',
+  accumulate: 'Fullfør alle mål i samme kjøring; de kan bli ferdige til ulik tid.',
+  together: 'Oppfyll alle mål samtidig.',
+  complete: 'Fullført',
+  pending: 'Venter',
+  anyRoute: 'Fullfør én av disse hendelsesrekkene.',
+  inOrder: 'Nødvendige hendelser, i rekkefølge.',
+  ticks: 'Hver hendelse må starte på et senere tikk enn den forrige. 60 tikk = 1 sekund.',
+  forbidden: 'Disse hendelsene må ikke skje:',
+  needHint: 'Trenger du et hint?',
+  hints: 'Hint · {shown} / 3 vist',
+  hintIntro: 'Vis ett hint om gangen. Det siste hintet forklarer konstruksjonen.',
+  loadingHint: 'Laster konstruksjonshint…',
+  retryHint: 'Prøv konstruksjonshint igjen',
+  revealConstruction: 'Vis konstruksjonshint',
+  revealDirection: 'Vis retningshint',
+  revealConcept: 'Vis idéhint',
+  taskParts: 'Deler til denne oppgaven',
+  piecesLeft: {
+    one: '{n} del igjen',
+    few: '{n} deler igjen',
+    many: '{n} deler igjen',
+    other: '{n} deler igjen',
+  },
+  types: {
+    one: '{n} type',
+    few: '{n} typer',
+    many: '{n} typer',
+    other: '{n} typer',
+  },
+  taskHint: 'Velg en del, og trykk eller dra for å plassere den.',
+  allTaskParts: 'Vis alle oppgavedeler',
+} satisfies MissionText;

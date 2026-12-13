@@ -8,15 +8,10 @@ import { historyCommit, historySaved } from './kinetic-history-support.ts';
 import { fragmentDelete } from './kinetic-fragment-support.ts';
 
 export async function emptyFragmentWorkshop(page: Page, watches: HistoryWatch[]) {
-  await openPanel(page, 'inspector');
-  if (historyState(watches[0]).level !== -1) {
-    page.once('dialog', (dialog) => void dialog.accept());
-    await page.locator('#level').selectOption('-1');
-    await until(
-      () => watches.every((watch) => historyState(watch).level === -1),
-      'The free workshop reaches every peer',
-    );
-  }
+  await until(
+    () => watches.every((watch) => watch.states.at(-1)?.level === -1),
+    'The free workshop reaches every peer',
+  );
   const ids = historyState(watches[0]).design.parts.map((part) => part.id);
   if (ids.length) await fragmentDelete(page, watches, ids);
   await openPanel(page, 'inspector');

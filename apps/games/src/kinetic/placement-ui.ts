@@ -10,6 +10,7 @@ import { placeAtCentre } from './placement-action.ts';
 import { observeEditSettlement } from './edit-settlement.ts';
 import { settlePlacement } from './placement-confirmation.ts';
 import { updateFeedback } from './feedback-ui.ts';
+import { placementTextCopy } from './placement-text-copy.ts';
 import { setTool } from './inspector.ts';
 import { closeCompactPanels } from './panel-ui.ts';
 import { updateQuickPlacement } from './quick-placement-ui.ts';
@@ -35,11 +36,7 @@ export function placementModel(s: EditorState) {
     canPlace,
     suggested: target?.suggested ?? false,
     state: !draft.kind ? 'idle' : reason ? 'invalid' : 'valid',
-    status:
-      reason ||
-      (target?.suggested
-        ? 'Suggested ramp below the ball. Confirm with Place or Enter, or choose your own position.'
-        : 'Ready to place. The outlined preview uses this angle and size.'),
+    status: reason || (target?.suggested ? placementTextCopy().suggested : placementTextCopy().ready),
   };
 }
 export type PlacementModel = ReturnType<typeof placementModel>;
@@ -64,7 +61,7 @@ export function updatePlacement(s: EditorState) {
   rendered.set(s, key);
   const current = () => {
     if (placementUnchanged(s, context)) return true;
-    updateFeedback('notice', 'Placement changed. Review the current preview before continuing.');
+    updateFeedback('notice', placementTextCopy().changedContinue);
     return false;
   };
   render(

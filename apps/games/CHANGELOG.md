@@ -2,6 +2,48 @@
 
 ## Unreleased
 
+- Kinetic spatial placement ghosts match the actual seated pose and current room, inventory and collision validation.
+
+- Kinetic aligns spatial cutaways with the actual front, top and side projections.
+
+- Kinetic shows readable circuit marks in spatial views, respecting depth cuts and opaque occluders.
+
+- Kinetic retains indexed procedural model vertices to reduce GPU geometry memory without removing visual detail.
+
+- Kinetic skips unchanged instance matrix and tint uploads and redundant bounding-sphere updates.
+
+- Kinetic spatial missions show depth-aware placement and connection confirmation pulses, respecting reduced motion.
+
+- Kinetic releases spatial grid, gizmo, preview and cutaway resources with the workshop scene.
+
+- Kinetic spatial placement no longer reuses a stale ghost after a missed ray or changed placement draft.
+
+- Kinetic spatial missions show localized, depth-aware goal markers with a distinct completion check.
+
+- Kinetic keeps the planar shadow sheet out of spatial missions while retaining High-tier terrain shadows.
+
+- Kinetic spatial missions render their terrain, live doors and cutaway walls together in the same frame.
+
+- Kinetic releases WebGL contexts and cached terrain resources when a 3D scene is disposed, without triggering an intentional-loss notice.
+
+- Kinetic shows correctly directed arrows on resized and mirrored conveyor belts and keeps spatial belt motion consistent with planar 3D.
+
+- Kinetic 3D uses actual stretched and shortened part dimensions to select model detail at each zoom.
+
+- Kinetic Canvas adds shared fasteners, three-spoke motor wheels and outlined circuit labels for 2D/3D visual consistency.
+
+- Kinetic 3D skips off-screen instance batches using refreshed bounds, while keeping their physics and shadow casting intact.
+
+- Kinetic 3D uploads only active instance data instead of each batch's full reserved buffer during animation.
+
+- Kinetic library part buttons keep their 44 px height in very short layouts, such as 400% browser zoom, while grouped families share one tile height.
+- Kinetic uses the same catalogue material classes in 2D and 3D, including named variants; shading follows the actual length of stretched parts.
+
+- Kinetic opens Free Workshop from the main menu instead of replacing a mission from the parts library or mission picker. Mission stock stays focused on the current task.
+- Kinetic 3D orbit drag turns the board with the hand: a drag left pushes the left edge away instead of bringing it closer.
+- The Games deploy log names the deploy check that failed, such as a missing Worker binding or the HTTP status of the Worker settings request. Tool and network errors still show only their kind and code.
+- Kinetic spatial pose fields go back to the room's pose when the editor refuses an edit, so a field shows where the part really stands.
+- Kinetic fans blow harder in dense air and softer in thin air, and a pressed bellows shows its puff of air in 2D and 3D.
 - Kinetic light works in spatial 3D designs: sun windows, flashlights, mirrors, prisms and magnifiers trace their beams through the 3D world, a magnifier lights a fuse in depth, and the 3D editor draws the beams.
 - Kinetic adds chapter 13, Workshop Classics: 15 missions with long chains of fire, light, steam, animals and toys (W18). Each mission has a reference build, three hints and texts in 9 languages.
 - Kinetic conveyors run as a loop: the top carries objects forward and the underside carries what presses on it back. Conveyors show both runs in 2D and 3D.
@@ -29,8 +71,11 @@
 - Kinetic designs, missions, local projects and replays can mark a spatial 3D world with depth and a quaternion per part. Planar records keep their schema, hashes and replays. An older client that opens a spatial room is told to update instead of drawing a flat scene.
 
 - Stop high-ratio pulley blocks from paying out excess cable when a load reaches its sheave.
+- Kinetic queues up to 32 part edits behind one in flight and keeps them across reconnects and reloads. On reconnect the room says which ones it already saved; an edit it can no longer vouch for, and edits behind a refused one, become drafts to review.
 
 - Kinetic rooms answer a resume request with command receipts and a retention horizon, without a storage write. Clients drop frames from another round or after a sequence gap, and ask for a fresh snapshot instead.
+- Kinetic Studio adds Copy diagnostics in the Project panel and reports anonymous error codes, 3D graphics losses and reconnects, with no designs or room links.
+- Kinetic Studio rooms show who edited what and when, keep 8 named snapshots that restore after a warning or open as a new workshop, and let the owner make a member read-only or hand over ownership.
 
 - Kinetic placement and connection rings stop immediately when reduced motion is enabled, a run starts or the workshop leaves edit mode.
 

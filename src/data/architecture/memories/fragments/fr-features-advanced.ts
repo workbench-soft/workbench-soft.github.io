@@ -32,7 +32,7 @@ const advanced: Arch['features'] = {
   Settings:
     'Les petites valeurs restent dans le stockage clé valeur d’expo-sqlite et se chargent au démarrage. Le mot de passe du NAS reste dans le stockage sécurisé.',
   'Duplicates on the NAS':
-    'Une requête sur l’index groupe les fichiers du NAS par heure de prise et taille. Une comparaison des octets en WebDAV prouve chaque paire avant que la copie parte dans la corbeille du NAS.',
+    'L’index regroupe les fichiers du NAS par heure de prise de vue et par taille. L’indexeur NAS facultatif vérifie le contenu avec SHA-256. En son absence, l’application compare les octets via WebDAV.',
   Updates:
     'Un paquet de mise à jour partagé lit la dernière release GitHub et ouvre l’installeur Android. La version Google Play le remplace par des modules vides.',
   'Light, blur and fonts':

@@ -7,7 +7,6 @@ import { createPlayerAttempt, decodePlayerAttempt } from './machine-custom-attem
 import { runPlayerAttempt } from './machine-custom-player-attempt.ts';
 import { customSearchCandidates } from './machine-custom-search-candidates.ts';
 import { searchCustomAlternative } from './machine-custom-alternative.ts';
-import { remixCustomMission } from './machine-custom-remix.ts';
 import { FULL_BUILD_AREA } from './machine-custom-build-area.ts';
 import { digest } from './machine-mission-rule-digest.ts';
 import { part } from './machine-puzzle-builder.ts';
@@ -39,7 +38,6 @@ describe('Custom mission construction area', () => {
     const challenge = playerChallengeFromDraft(draft);
     expect(decodePlayerChallenge(challenge)).toEqual(challenge);
     expect(await digest(challenge)).not.toBe(await digest(oldChallenge));
-    expect(remixCustomMission(challenge, 'a'.repeat(64), placed).options.buildArea).toEqual(area);
   });
 
   it('admits inclusive boundaries but rejects out-of-area reference and player positions', async () => {
@@ -49,12 +47,12 @@ describe('Custom mission construction area', () => {
     expect(await runPlayerAttempt(challenge, placed)).toMatchObject({ kind: 'solved' });
     expect(createPlayerAttempt(challenge, [{ ...placed[0], x: 500, y: 320 }]).placed).toHaveLength(1);
     const forged = { ...placed[0], x: 479.9 };
-    expect(() => createPlayerAttempt(challenge, [forged])).toThrow('construction area');
+    expect(() => createPlayerAttempt(challenge, [forged])).toThrow('custom-error:buildPlace');
     expect(() => decodePlayerAttempt({ ...createPlayerAttempt(challenge, placed), placed: [forged] })).toThrow(
-      'construction area',
+      'custom-error:buildPlace',
     );
     expect(() => createCustomDraft(design, { ...options, buildArea: { ...area, minX: 481 } })).toThrow(
-      'construction area',
+      'custom-error:buildPlace',
     );
     expect(customSearchCandidates(challenge, placed)).toEqual([]);
     expect(await searchCustomAlternative(createPlayerAttempt(challenge, placed))).toEqual({
@@ -73,8 +71,8 @@ describe('Custom mission construction area', () => {
       { ...area, extra: true },
       FULL_BUILD_AREA,
     ]) {
-      expect(() => reopenPrivateMission({ ...draft, buildArea })).toThrow('Invalid or unsupported private');
-      expect(() => decodePlayerChallenge({ ...challenge, buildArea })).toThrow('Invalid or unsupported player');
+      expect(() => reopenPrivateMission({ ...draft, buildArea })).toThrow('custom-error:file');
+      expect(() => decodePlayerChallenge({ ...challenge, buildArea })).toThrow('custom-error:file');
     }
   });
 });

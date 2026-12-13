@@ -5,6 +5,8 @@ import { sceneBounds } from '../../kinetic/viewport-fit.ts';
 import { deliveryTolerance } from '../../shared/machine-goal-tolerances.ts';
 import { CustomGoalMarkers } from './CustomGoalMarkers.tsx';
 import { CustomObjectiveList } from './CustomObjectiveList.tsx';
+import { customPlayerCopy } from './custom-player-copy.ts';
+import { fill } from '../../kinetic/i18n/define.ts';
 
 export function CustomPlayerPreview({ challenge, placed }: { challenge: PlayerChallenge; placed: readonly Part[] }) {
   const parts = [...challenge.level.parts, ...placed];
@@ -18,17 +20,14 @@ export function CustomPlayerPreview({ challenge, placed }: { challenge: PlayerCh
     bounds.bottom = Math.max(bounds.bottom, area.maxY);
   }
   const tolerance = deliveryTolerance(goal);
+  const t = customPlayerCopy();
   return (
     <>
       <CustomObjectiveList parts={challenge.level.parts} goals={challenge.level.goals} />
-      {area && (
-        <p>
-          Construction area for part centres: X {area.minX} to {area.maxX}, Y {area.minY} to {area.maxY} px.
-        </p>
-      )}
+      {area && <p>{fill(t.area, { minX: area.minX, maxX: area.maxX, minY: area.minY, maxY: area.maxY })}</p>}
       <svg
         role="img"
-        aria-label="Construction preview with starting parts, added parts and objective targets"
+        aria-label={t.preview}
         width="100%"
         height="180"
         viewBox={[

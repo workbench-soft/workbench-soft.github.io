@@ -4,6 +4,7 @@ import type { LibraryRow } from '../../kinetic/library-model.ts';
 import { groupLibraryRows } from '../../kinetic/library-groups.ts';
 import { PartTile } from './PartTile.tsx';
 import { keepPartHeightsEqual } from '../../kinetic/equal-part-heights.ts';
+import { libraryCopy } from './library-copy.ts';
 
 type Props = {
   rows: LibraryRow[];
@@ -51,14 +52,15 @@ export function LibraryTiles(props: Props) {
   }, [grouped, revealKey]);
   useLayoutEffect(() => (grouped && root.current ? keepPartHeightsEqual(root.current) : undefined), [grouped]);
   if (!grouped) return <TileGrid {...props} />;
+  const t = libraryCopy();
   return (
     <div class="library-accordion" ref={root}>
-      <div class="library-accordion-actions" hidden={visibleKinds.size === 0}>
+      <div class="library-accordion-actions" hidden={visibleKinds.size === 0} lang={t.lang}>
         <button type="button" onClick={() => setGroups(root.current, true)}>
-          Expand all
+          {t.expandAll}
         </button>
         <button type="button" onClick={() => setGroups(root.current, false)}>
-          Collapse all
+          {t.collapseAll}
         </button>
       </div>
       {groupLibraryRows(rows).map((group) => {
@@ -66,7 +68,7 @@ export function LibraryTiles(props: Props) {
         return (
           <details key={group.family} class="library-category" data-family={group.family} open hidden={count === 0}>
             <summary>
-              {group.family} <span class="library-category-count">{count}</span>
+              {group.label} <span class="library-category-count">{count}</span>
             </summary>
             <div class="library-category-body">
               <TileGrid {...props} rows={group.rows} />

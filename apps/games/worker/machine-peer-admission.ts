@@ -1,6 +1,7 @@
 import type { Participant } from '../src/shared/machine-participant.ts';
 import { PARTICIPANT_LIMIT } from './machine-member-capability.ts';
 export { PARTICIPANT_LIMIT };
+import { SERVER_TEXT } from './machine-run-notices.ts';
 
 export type AdmissionSocket = {
   readyState: number;
@@ -39,9 +40,9 @@ export function peerAdmission(sockets: readonly AdmissionSocket[], member?: Part
 export function peerAdmissionResponse(limit: AdmissionLimit | undefined): Response | undefined {
   if (!limit) return;
   const messages: Record<AdmissionLimit, string> = {
-    'participant-limit': 'Room participant limit reached.',
-    'socket-limit': 'Room connection limit reached.',
-    'member-socket-limit': 'This participant already has two active room connections.',
+    'participant-limit': SERVER_TEXT.participantLimit,
+    'socket-limit': SERVER_TEXT.socketLimit,
+    'member-socket-limit': SERVER_TEXT.memberSocketLimit,
   };
   return new Response(messages[limit], {
     status: 429,

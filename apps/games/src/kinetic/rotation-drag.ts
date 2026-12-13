@@ -1,3 +1,4 @@
+import { editNoticeCopy } from './edit-notice-copy.ts';
 import type { EditorState } from './state.ts';
 import { isPart } from '../shared/machine.ts';
 import { arrangedParts, arrangeAngle } from '../shared/machine-arrange-geometry.ts';
@@ -43,7 +44,7 @@ export function moveRotationDrag(s: EditorState, point: { x: number; y: number }
     !Number.isFinite(point.x) ||
     !Number.isFinite(point.y)
   ) {
-    finishRotationDrag(s, false, 'Rotation cancelled because the selection or workshop changed.');
+    finishRotationDrag(s, false, editNoticeCopy().rotationChanged);
     return true;
   }
   if (Math.hypot(point.x - drag.centre.x, point.y - drag.centre.y) < 1e-6) return true;

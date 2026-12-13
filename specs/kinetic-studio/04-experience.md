@@ -318,3 +318,12 @@ the Parts entry and offer a visible centre-placement action outside Inspector.
 Retain authoritative inventory, existing confirmation and click/tap/drag/keyboard
 placement. Cover restricted-to-sandbox and compact placement with browser checks;
 physical novice acceptance and deployment remain open until verified.
+
+### 2026-12-12 Orbit drag turns the board with the hand across
+
+The owner found the 3D orbit drag turned the wrong way across: a drag left
+brought the board's left edge closer. `moveViewRotation` in
+`apps/games/src/kinetic/view-rotation-drag.ts` now flips the move across, so a
+drag left pushes the left edge away and a drag right the right edge. The up
+and down drag, the View menu steps and the spatial 3D orbit keep their
+direction. Docs: `apps/games/docs/features.md`, `apps/games/CHANGELOG.md`.

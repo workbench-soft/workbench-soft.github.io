@@ -11,7 +11,7 @@
   mode record (`kinetic-mode-v1`) checks mode, round and turn before it.
 - **Limits** policy, snapshots and presence stay inside the daily Durable
   Object write budget: presence never touches storage, a policy change is one
-  row, a named snapshot is one row and at most 8 are kept.
+  row, a named snapshot is two rows and at most 8 are kept.
 
 ## What it does for the person
 
@@ -22,8 +22,10 @@
   dragging, with that player's colour and initials. A short lease warns before
   two players edit the same part; it expires on its own and never locks the
   scene.
-- **Named snapshots** the owner saves a named snapshot, sees who saved what and
-  when, and restores one after a warning to everyone in the room.
+- **Activity** every member sees the last 32 edits: who, what and when.
+- **Named snapshots** the owner, or editors when the reset rule allows,
+  saves a named snapshot, sees who saved what and when, restores one after a
+  warning to everyone in the room, or opens it as a new private workshop.
 - **Roles** the owner can make an editor read-only, restore editing, and hand
   ownership to another member.
 - **Offline edits** edits made while the socket is down queue in order and
@@ -68,7 +70,8 @@
 
 ## Limits
 
-- **Writes** policy change: 1 row. Named snapshot: 1 row, at most 8 per room.
+- **Writes** policy change: 1 row. Named snapshot: 2 rows (its slot and the
+  index), at most 8 per room. Activity history: 0 extra rows.
   Presence and leases: memory and socket attachments only.
 - **Leases** expire after 8 seconds without a refresh.
 - **Queue** at most 32 offline commands per room and participant.
@@ -100,3 +103,40 @@
   in 9 languages. Claims stay in memory, out of the 2 KB socket attachment.
 - **Docs** `apps/games/docs/kinetic-collaboration.md`,
   `apps/games/docs/features.md`.
+
+### 2026-12-10 Activity history, named snapshots and role changes (W09 #387, N02, N04)
+
+- **Why** N02 asks for a history panel with who, what and when, named
+  snapshots and a return to a snapshot that warns everyone. N04 asks for
+  read-only demotion and an owner change that keeps the project safe.
+- **Activity** each edit receipt gains optional `op` (edit type) and `at`
+  (server time). Old receipts still decode, and rollback builds ignore the
+  fields. The `state` snapshot carries `activity`: the last 32 receipts, each
+  with a roster position and role, never a participant id. Each socket sees
+  its own entries marked `self`. The receipt already lands in the edit's
+  `storage.put`, so the panel costs 0 extra rows.
+- **Snapshots** the `room-snapshot` socket command saves, restores or fetches.
+  Saving needs the `reset` area of the room rules. It writes one of 8 slots,
+  `room-snapshot:<slot>`, and the index `room-snapshots-v1` in one put: 2
+  rows. The oldest snapshot's slot is overwritten in that put, so its value
+  goes with it. `state` carries the index (name, who, when, revision); the
+  list costs 0 rows.
+- **Restore** needs the `reset` area, and the `mission` area when the
+  snapshot is for another mission. It is refused while the machine runs, on a
+  stale revision and during an uncommitted victory. It first saves the
+  current design as an automatic "Before restoring" snapshot, then commits the
+  snapshot as a new revision through the room commit path with its own
+  receipt. Undo entries the restore overlaps become blocked, never rolled back.
+  Every socket gets a notice before and after. The client asks to confirm.
+- **Fork** any editor or owner fetches a snapshot design (0 rows) and opens it
+  as a new private workshop through the existing fork endpoint.
+- **Roles** owner HTTP actions `/role` (editor or viewer, never the owner) and
+  `/transfer` (a member becomes owner, the old owner becomes editor). Each is
+  one write of `room-members-v1`, checked again on the server. Open sockets of
+  the changed members keep their connection: the attachment role changes in
+  place, so the next command already meets the new role, and the socket gets a
+  `member` message to update its controls. We picked this over closing the
+  sockets because the server check is immediate either way, and a reconnect
+  would replay queued edits under a role the client has not learned yet.
+  Reconnect accepts a changed role for the same participant.
+- **Tests** fake storage and fake sockets only. No live room.

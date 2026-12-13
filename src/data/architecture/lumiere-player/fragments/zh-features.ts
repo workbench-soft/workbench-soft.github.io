@@ -55,7 +55,8 @@ const features: Arch['features'] = {
     'Android 上的 OpenActivity 接收每个视频和音乐文件，并把读取权限交给播放器。在桌面上，安装程序注册这些类型，页面通过 /luna/opened 取一次文件，并从它所在的文件夹播放。',
   'Four home destinations and a content filter':
     '首页入口与媒体类型筛选是独立状态。设备目录遍历保留匹配文件及其上级文件夹，筛选也限制全部播放及随机播放。',
-  'Headset seeking': '共享快进快退策略将收到的方向指令映射为短步长或加速步长，松开时停止重复，并保存固定步长设置。',
+  'Headset seeking':
+    '共享快进快退策略将收到的方向指令映射为短步长或加速步长，松开时停止重复，并保存固定步长设置。可直接在“更多操作”中选择自动、5 秒、10 秒或 30 秒。',
 };
 
 export default features;

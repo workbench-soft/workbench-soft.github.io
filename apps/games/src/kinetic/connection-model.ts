@@ -1,6 +1,5 @@
 import { mechanicalRunIssue } from '../shared/machine-run-validation.ts';
 import { SIGNAL_FAN_OUT, hasSignalOutput } from '../shared/machine-ports.ts';
-import { PARTS } from '../shared/machine.ts';
 import { canConnect } from '../shared/machine-wires.ts';
 import { hasInvalidHoist, isHoistType } from '../shared/machine-hoist-rules.ts';
 import { validRopePose } from '../shared/machine-rope-rules.ts';
@@ -13,10 +12,14 @@ import { portAuthoringModel } from './port-authoring-model.ts';
 import { portCandidate } from './port-authoring-candidate.ts';
 import { selectedPort, sourcePort } from './port-authoring-state.ts';
 import { localRunIssue } from './terrain-reason.ts';
+import { connectionCopy } from './connection-copy.ts';
+import { fill } from './i18n/define.ts';
+import { partName } from './part-name.ts';
 
 export function connectionModel(s: ConnectionState, status?: SaveStatus) {
   const p = s.design.parts.find((part) => part.id === s.selected);
   const first = s.design.parts.find((part) => part.id === s.firstLink);
+  const t = connectionCopy();
   const unavailable = portUnavailable(s, status),
     enabled = !unavailable;
   const available = canConnect(s.design.links, s.level);
@@ -47,18 +50,14 @@ export function connectionModel(s: ConnectionState, status?: SaveStatus) {
     return !a || !b || !validRopePose(a, b, link.length);
   });
   return {
-    ports: portAuthoringModel(
-      s,
-      unavailable ||
-        (!available ? 'All connector allowances are used. Remove a connection before adding another.' : ''),
-    ),
+    ports: portAuthoringModel(s, unavailable || (!available ? t.allowancesRemove : '')),
     namedPorts,
     hasNamedPorts: p?.kind === 'setResetLatch',
     outputs,
     canConnect: enabled && compatible && (available || (!!first && p?.id === first.id)),
     canDisconnect: enabled && !!p && s.design.links.some((l) => l.from === p.id || l.to === p.id),
-    label: first ? (p?.id === first.id ? 'Cancel connection' : 'Connect to first part') : 'Connect selected part',
-    first: first ? 'First: ' + PARTS[first.kind].name + '. Choose a compatible second part.' : '',
+    label: first ? (p?.id === first.id ? t.cancelLabel : t.connectFirst) : t.connectSelected,
+    first: first ? fill(t.first, { part: partName(first.kind) }) : '',
     wires: s.design.links.filter((l) => l.type === 'wire').length + ' / ' + wireBudget(s.level),
     hoses: s.design.links.filter((l) => l.type === 'hose').length + ' / ' + hoseBudget(s.level),
     welds: s.design.links.filter((l) => l.type === 'weld').length + ' / ' + weldBudget(s.level),

@@ -32,17 +32,23 @@ export function mountPanels() {
   const root = document.getElementById('editor-layout');
   if (!root) return;
   let initial = true;
-  const simpleInspector = simpleInspectorFor(new URL(location.href));
+  const url = new URL(location.href);
+  const simpleInspector = simpleInspectorFor(url);
+  const focused = url.searchParams.get('layout') === 'focus';
   const locale = navigator.language;
-  const state = new PanelController(() => {
-    const tree = h(EditorLayout, { model: state.model, actions, simpleInspector, locale });
-    if (initial) {
-      initial = false;
-      // Hydrate the server defaults first, then apply the device's preferences.
-      hydrate(h(EditorLayout, { actions }), root);
-    }
-    render(tree, root);
-  }, browserStorage());
+  const state = new PanelController(
+    () => {
+      const tree = h(EditorLayout, { model: state.model, actions, simpleInspector, locale });
+      if (initial) {
+        initial = false;
+        // Hydrate the server defaults first, then apply the device's preferences.
+        hydrate(h(EditorLayout, { actions }), root);
+      }
+      render(tree, root);
+    },
+    browserStorage(),
+    focused,
+  );
   current = state;
   const actions: PanelActions = {
     toggle: (id) => {

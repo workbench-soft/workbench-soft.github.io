@@ -1,0 +1,51 @@
+/** English text for `selection-panel-copy.ts`; every other language takes this shape. */
+const en = {
+  pick: 'Select a placed part',
+  choose: 'Choose a part',
+  none: 'No part selected',
+  locked: '{name} (locked)',
+  tools: 'Selected part tools',
+  selected: {
+    one: '{n} part selected',
+    few: '{n} parts selected',
+    many: '{n} parts selected',
+    other: '{n} parts selected',
+  },
+  links: {
+    one: '{n} attached link',
+    few: '{n} attached links',
+    many: '{n} attached links',
+    other: '{n} attached links',
+  },
+  showSelection: 'Show selection on mechanism',
+  show: 'Show on mechanism',
+  title: 'Selection actions',
+  parts: {
+    one: '{n} part',
+    few: '{n} parts',
+    many: '{n} parts',
+    other: '{n} parts',
+  },
+  copyCount: 'Copy {parts}',
+  copyAll: 'Copy selected parts',
+  copy: 'Copy',
+  paste: 'Paste',
+  duplicateCount: 'Duplicate {parts}',
+  duplicateAll: 'Duplicate selected parts',
+  duplicate: 'Duplicate',
+  deleteCount: 'Delete {parts}',
+  deleteAll: 'Delete selected parts',
+  delete: 'Delete',
+  details: 'Action details',
+  pasteNote: 'Paste adds the copied selection at the visible scene centre.',
+  duplicateNote: 'Duplicate adds a copy up to 24 px right and down.',
+  deleteNote: 'Delete removes the selected parts and all their connections.',
+  properties: 'Physical properties',
+  size: 'Size',
+  movement: 'Movement',
+  friction: 'Friction',
+  restitution: 'Restitution',
+};
+
+export default en;
+export type SelectionPanelText = typeof en;

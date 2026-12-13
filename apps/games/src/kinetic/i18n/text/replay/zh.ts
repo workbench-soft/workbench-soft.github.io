@@ -1,0 +1,40 @@
+import type { ReplayPlayerText } from './index.ts';
+
+const zh: ReplayPlayerText = {
+  launcher: {
+    title: '运行回放',
+    description: '录制暂停中的运行，拖动时间轴，并保存或导出回放。',
+    capture: '录制回放',
+    library: '打开回放库',
+    opening: '正在打开回放工作室…',
+    ready: '可以录制当前运行。',
+    reconnect: '请重新连接后再录制回放。',
+    unavailable: '此房间无法录制回放。',
+    pause: '请暂停模拟以录制当前运行。',
+    run: '请先运行机器或单步执行，再录制回放。',
+    saving: '请等待模拟保存完成。',
+  },
+  playback: {
+    preview: '只读回放预览',
+    canvas: '回放机器预览',
+    fit: '适应当前帧',
+    zoomIn: '放大',
+    zoomOut: '缩小',
+    zoomInLabel: '放大回放',
+    zoomOutLabel: '缩小回放',
+    help: '拖动以平移。预览获得焦点时：方向键平移，+/− 缩放，F 适应画面。时间轴支持方向键、Home 和 End。',
+    physics: '物理以每秒 60 个固定步长重现。运动按每秒 15 个采样插值；信号保持最后一次采样的状态。',
+    position: '回放位置',
+    play: '播放预览',
+    pause: '暂停预览',
+    start: '开头',
+    previous: '−4 步',
+    next: '+4 步',
+    previousLabel: '−4 步，上一个预览采样',
+    nextLabel: '+4 步，下一个预览采样',
+    speed: '播放速度',
+    timelineText: '第 {now} 秒，共 {end} 秒',
+    clockText: '{now} / {end} 秒 · 第 {tick} 步',
+  },
+};
+export default zh;

@@ -8,6 +8,7 @@ import { mechanismDetail } from './mechanism-detail.ts';
 import { sphereGlint, surfaceFill } from './surface-paint.ts';
 import { isSelected } from './selection-state.ts';
 import { paintFireDetail } from './fire-detail.ts';
+import { paintFasteners, paintMotorMark } from './reference-detail.ts';
 
 export function shape(s: PartRenderContext, p: Part, alpha = 1) {
   const d = shapedSpec(p);
@@ -30,13 +31,14 @@ export function shape(s: PartRenderContext, p: Part, alpha = 1) {
       s.g.restore();
     }
   }
-  s.g.fillStyle = surfaceFill(s.g, p);
+  s.g.fillStyle = surfaceFill(s.g, p, d);
   s.g.strokeStyle = '#0c1420';
   s.g.lineWidth = 2;
   partOutline(s.g, d);
   s.g.fill();
   s.g.stroke();
   partSurfaceMarks(s.g, d);
+  paintFasteners(s.g, p, d);
   paintDevice(s.g, d, p, s.signals);
   const glint = sphereGlint(p);
   if (glint) {
@@ -78,13 +80,7 @@ export function shape(s: PartRenderContext, p: Part, alpha = 1) {
     s.g.fillStyle = '#ffe2da';
     s.g.fillRect(-30, -5, 60, 3);
   }
-  if (d.motor !== undefined) {
-    s.g.fillStyle = '#182b40';
-    s.g.beginPath();
-    s.g.arc(0, 0, 5, 0, 7);
-    s.g.fill();
-    s.g.fillRect(8, -2, d.w * 0.26, 4);
-  }
+  paintMotorMark(s.g, p, d);
   mechanismDetail(s.g, p, p.id === s.selected);
   paintFireDetail(s.g, p);
   if (p.id && (isSelected(s, p.id) || p.id === s.firstLink)) {

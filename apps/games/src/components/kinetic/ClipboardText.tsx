@@ -1,5 +1,6 @@
 import { useRef } from 'preact/hooks';
 import type { ClipboardState } from '../../kinetic/clipboard-state.ts';
+import { selectionTextCopy } from './selection-text-copy.ts';
 
 type Props = {
   state: ClipboardState;
@@ -11,14 +12,12 @@ type Props = {
 
 export function ClipboardText({ state, canPaste, onOpen, onText, onPaste }: Props) {
   const input = useRef<HTMLTextAreaElement>(null);
+  const t = selectionTextCopy();
   return (
     <details id="clipboard-fallback" open={state.open} onToggle={(event) => onOpen(event.currentTarget.open)}>
-      <summary>Copy or paste selection text</summary>
-      <p id="clipboard-text-help">
-        Use this field when browser clipboard access is unavailable. Copy fills it with your selection. Maximum 128 KiB
-        of UTF-8 text.
-      </p>
-      <label htmlFor="clipboard-text">Kinetic selection JSON</label>
+      <summary>{t.summary}</summary>
+      <p id="clipboard-text-help">{t.help}</p>
+      <label htmlFor="clipboard-text">{t.json}</label>
       <textarea
         ref={input}
         id="clipboard-text"
@@ -38,10 +37,10 @@ export function ClipboardText({ state, canPaste, onOpen, onText, onPaste }: Prop
             input.current?.select();
           }}
         >
-          Select text
+          {t.select}
         </button>
         <button id="paste-text" disabled={!canPaste || !state.text.trim()} onClick={onPaste}>
-          Paste text
+          {t.paste}
         </button>
       </div>
     </details>

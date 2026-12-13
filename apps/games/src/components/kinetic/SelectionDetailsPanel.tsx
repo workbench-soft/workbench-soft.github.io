@@ -1,6 +1,7 @@
 import type { SelectionDetails } from '../../kinetic/selection-model.ts';
 import type { GroupSelectionModel } from '../../kinetic/group-selection-model.ts';
 import { GroupSelection } from './GroupSelection.tsx';
+import { selectionPanelCopy } from './selection-panel-copy.ts';
 
 type Props = {
   details: SelectionDetails | null;
@@ -11,27 +12,28 @@ type Props = {
 };
 
 export function SelectionDetailsPanel({ details, group, ...actions }: Props) {
+  const t = selectionPanelCopy();
   return (
     <>
       <GroupSelection model={group} {...actions} />
       {details && (
-        <details id="part-properties" class="part-properties">
-          <summary>Physical properties</summary>
+        <details id="part-properties" class="part-properties" lang={t.lang}>
+          <summary>{t.properties}</summary>
           <dl>
             <div>
-              <dt>Size</dt>
+              <dt>{t.size}</dt>
               <dd>{details.size}</dd>
             </div>
             <div>
-              <dt>Movement</dt>
+              <dt>{t.movement}</dt>
               <dd>{details.movement}</dd>
             </div>
             <div>
-              <dt>Friction</dt>
+              <dt>{t.friction}</dt>
               <dd>{details.friction}</dd>
             </div>
             <div>
-              <dt>Restitution</dt>
+              <dt>{t.restitution}</dt>
               <dd>{details.restitution}</dd>
             </div>
           </dl>

@@ -2,14 +2,42 @@
 
 The features of <https://workbench-soft.com>. The Memories site and the Langflip page have their own folders.
 
+## Kinetic game modes
+
+The host of a shared room picks one of four modes. Free cooperation lets
+everyone build at once. Specialist roles split tools between mechanic,
+electrician and operator. Taking turns allows one building action per turn
+on a server clock. Competition gives each player a separate machine for the
+same mission, and the server checks and ranks every attempt. Rounds, roles,
+turns and results survive reconnects and room restarts.
+
+Spec: [Multiplayer modes](../specs/kinetic-studio/09-multiplayer-modes.md).
+
 ## Kinetic room rules
 
 The owner of a private workshop chooses whether all editors or only the owner
 may run the machine, reset the design and change the mission. The room enforces
 the rules on the server and explains disabled controls.
 
+Every member sees who changed what and when. The room keeps 8 named snapshots;
+a restore warns everyone first and saves the replaced design. The owner can make
+a member read-only, restore editing and hand ownership to another member.
+
 Guide: [Shared rooms](../apps/games/docs/kinetic-collaboration.md).
 Spec: [Collaboration core](../specs/kinetic-studio/collaboration-core.md).
+
+## Kinetic tunnels, zones and doors in depth
+
+In a spatial mission a tunnel runs in all three axes with four walls, and a
+niche can sit in any of them, the ceiling too. No-build, build-only, gate and
+hazard zones are boxes in depth. A door slides open while its switch is
+pressed. Walls that hide the chosen part or the running ball turn see-through.
+Chapter 11 ends with 8 missions in depth: a hill tunnel, a fan in a ceiling
+niche, a fork into the depth, a window wall, gates in two planes, a weighted
+door, a ball sorter and a one-ramp economy puzzle.
+
+Guide: [Kinetic campaign](../apps/games/docs/kinetic-campaign.md).
+Spec: [Walled challenges](../specs/kinetic-studio/15-walled-challenges.md).
 
 ## Kinetic Workshop Classics chapter
 
@@ -67,7 +95,8 @@ Fit All frames the mechanism and mission targets, including on compact screens
 where a wide build needs an overview below 15% zoom. In 3D, material finishes
 make wood, metal, rubber, glass and foam easier to distinguish; wooden crates
 have visible panel seams and bracing. The 2D view uses matching matte and
-polished finishes, and crate previews show the same panel construction.
+polished finishes across the whole catalogue, including stretched parts, and
+crate previews show the same panel construction.
 
 Guide: [Workbench camera](../apps/games/docs/kinetic-editor-camera.md).
 Spec: [Kinetic editor experience](../specs/kinetic-studio/04-experience.md).
@@ -104,9 +133,8 @@ Local play uses the shared physics engine and restores compatible saved runs pau
 Progress files preserve mission versions and merge personal results after a preview.
 Imported results remain unverified; room credentials and permissions stay out of exports.
 Browser storage removal can erase local data, so the interface offers export.
-A signed-in guest profile syncs personal progress between devices; it stays unverified.
+Progress stays on the device with no profile or registration; guest profiles, publication and community were removed with their data.
 Leaving the page or pausing the app saves a running local attempt and reconnects on return.
-Private workshop owners can recover owner access through their linked guest profile.
 Owners can list unused invitations and cancel one link without revoking the others.
 
 Guide: [Local projects and recovery](../apps/games/docs/kinetic-local-projects.md).
@@ -321,7 +349,8 @@ pedestrian walks on and turns at walls. A monkey on a bike pedals its
 belt while it sees a banana, a jerk on a rope opens a curtain, and a
 lizard flicks objects up and forward.
 
-Air pushes and heats. Bellows puff when something lands on them, a
+Air pushes and heats. Bellows puff a visible jet when something lands
+on them, a
 flame under a hot-air balloon lifts it, and a whistling kettle jets steam
 from its spout. A flow that stays on a candle blows it
 out.
@@ -336,7 +365,8 @@ The mission selector includes a workshop exercise for each new part.
 
 Some missions change the world itself. Gravity runs from 0 to 2 g and air
 density from 0 to 2 times the usual, so a blower can lift a ball in light
-gravity and a balloon carries more in dense air. The mission panel names
+gravity and a balloon carries more in dense air. Fans, bellows and
+steam blow harder in dense air and softer in thin air. The mission panel names
 the conditions, and replays and the server use the same values.
 
 Fire and blasts come in cartoon style. A candle burns for the whole run,

@@ -1,0 +1,42 @@
+import type { MissionText } from './en.ts';
+
+/** Chinese text for `mission-copy.ts`. */
+export default {
+  pickerLabel: '任务',
+  picker: '任务',
+  freeWorkshop: '自由工坊',
+  objective: '任务目标',
+  progress: '已完成 {done} / {total} 个目标',
+  details: '目标详情',
+  accumulate: '在同一次运行中完成所有目标；它们可以在不同时间完成。',
+  together: '同时满足所有目标。',
+  complete: '已完成',
+  pending: '未完成',
+  anyRoute: '完成以下任意一条事件路线。',
+  inOrder: '必需事件，按顺序。',
+  ticks: '每个事件必须在比上一个更晚的时刻开始。60 个时刻 = 1 秒。',
+  forbidden: '以下事件不得发生：',
+  needHint: '需要提示吗？',
+  hints: '提示 · 已显示 {shown} / 3',
+  hintIntro: '一次显示一条提示。最后一条会讲解结构。',
+  loadingHint: '正在加载结构提示…',
+  retryHint: '重试结构提示',
+  revealConstruction: '显示结构提示',
+  revealDirection: '显示方向提示',
+  revealConcept: '显示思路提示',
+  taskParts: '本任务的零件',
+  piecesLeft: {
+    one: '剩余 {n} 个',
+    few: '剩余 {n} 个',
+    many: '剩余 {n} 个',
+    other: '剩余 {n} 个',
+  },
+  types: {
+    one: '{n} 种',
+    few: '{n} 种',
+    many: '{n} 种',
+    other: '{n} 种',
+  },
+  taskHint: '选择零件，然后点按或拖动来放置。',
+  allTaskParts: '显示全部任务零件',
+} satisfies MissionText;

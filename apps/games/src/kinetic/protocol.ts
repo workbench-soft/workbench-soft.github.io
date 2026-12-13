@@ -8,11 +8,14 @@ import type { RunAck, RunReject, RunControlView } from '../shared/machine-run-co
 import type { MachineSoundFrame } from '../shared/machine-sound-types.ts';
 import type { InspectionFrame } from '../shared/machine-inspection-protocol.ts';
 import type { PolicyResult, RoomPolicy } from '../shared/machine-room-policy.ts';
+import type * as Records from '../shared/machine-room-records.ts';
 import type { RoundView } from '../shared/machine-room-round.ts';
+import type { ResumeReceipts } from '../shared/machine-resume.ts';
 import type { PresenceBroadcast } from '../shared/machine-presence.ts';
 import type { FireMark } from '../shared/machine-fire-state.ts';
 type Pose = FramePose;
 export type Incoming =
+  | ResumeReceipts
   | {
       t: 'state';
       rev?: number;
@@ -29,6 +32,8 @@ export type Incoming =
       runControl?: RunControlView;
       inspectionProtocol?: number;
       policy?: RoomPolicy;
+      activity?: Records.ActivityEntry[];
+      snapshots?: Records.SnapshotSummary[];
       design: Blueprint;
       live: Body[];
       running: boolean;
@@ -49,6 +54,8 @@ export type Incoming =
       impact?: number;
       audio?: MachineSoundFrame;
       marks?: [string, FireMark][];
+      /** G09 bellows puffing this tick. */
+      air?: string[];
       runId?: string;
       tick?: number;
       controlRev?: number;
@@ -70,7 +77,7 @@ export type Incoming =
     }
   | { t: 'cursor'; id: string; x: number; y: number }
   | { t: 'peers'; count: number }
-  | { t: 'notice'; message: string }
+  | { t: 'notice'; message: string; code?: string }
   | { t: 'leave'; id: string }
   | PresenceBroadcast
   | { t: 'welcome'; id: string; member?: Participant; frameAck?: boolean; heartbeat?: number }
@@ -80,6 +87,10 @@ export type Incoming =
   | RunAck
   | RunReject
   | PolicyResult
+  | Records.SnapshotResult
+  | Records.SnapshotDesign
+  | Records.SnapshotNotice
+  | { t: 'member'; member: Participant }
   | { t: 'policy-denied'; detail: string }
   | InspectionFrame
   | { t: 'inspection-error'; v: 1; requestId: string; message: string }

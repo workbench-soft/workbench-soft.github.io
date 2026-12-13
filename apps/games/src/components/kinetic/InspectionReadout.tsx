@@ -2,60 +2,66 @@ import type { InspectionFrame } from '../../shared/machine-inspection-protocol.t
 import type { InspectionNode } from '../../kinetic/inspection-chain.ts';
 import { InspectionMotion, inspectionNumber as number } from './InspectionMotion.tsx';
 import { stopCopy } from '../../kinetic/inspection-stop.ts';
+import { inspectionPanelCopy } from './inspection-panel-copy.ts';
+import { fill } from '../../kinetic/i18n/define.ts';
+import { countText } from './count-text.ts';
 type Props = { frame?: InspectionFrame; chain: InspectionNode[]; names: Record<string, string> };
 export function InspectionReadout({ frame, chain, names }: Props) {
   const value = frame?.observation;
   if (!frame || !value) return null;
   const stop = stopCopy();
+  const t = inspectionPanelCopy();
   return (
     <div class="inspection-readout" aria-live="off">
       <p class="inspection-sample">
-        Observed at tick {frame.runControl.tick} · {(frame.runControl.tick / 60).toFixed(2)} s
+        {fill(t.observed, { tick: frame.runControl.tick, s: (frame.runControl.tick / 60).toFixed(2) })}
       </p>
       <InspectionMotion value={value} />
       <dl class="inspection-values">
         {value.signal !== null && (
           <div>
-            <dt>Signal</dt>
+            <dt>{t.signal}</dt>
             <dd>{value.signal ? 'HIGH' : 'LOW'}</dd>
           </div>
         )}
         {value.switchOn !== undefined && (
           <div>
-            <dt>Live switch</dt>
-            <dd>{value.switchOn ? 'ON' : 'OFF'}</dd>
+            <dt>{t.liveSwitch}</dt>
+            <dd>{value.switchOn ? t.on : t.off}</dd>
           </div>
         )}
         {value.timer && (
           <div>
-            <dt>Timer remaining</dt>
+            <dt>{t.timer}</dt>
             <dd>
               {value.timer.remainingTicks === null
-                ? 'Waiting for input'
-                : `${value.timer.remainingTicks} ticks · ${number(value.timer.remainingTicks / 60)} s`}
+                ? t.waiting
+                : countText(t.lang, value.timer.remainingTicks, t.ticks, {
+                    s: number(value.timer.remainingTicks / 60),
+                  })}
             </dd>
           </div>
         )}
       </dl>
-      <h4>Recent contacts</h4>
+      <h4>{t.recent}</h4>
       {!value.contacts.length ? (
-        <p>No recorded contacts for this part.</p>
+        <p>{t.noContacts}</p>
       ) : (
         <ul>
           {value.contacts.map((c) => (
             <li key={c.id}>
-              <span>{names[c.id] ?? 'Removed part'}</span> · ticks {c.startTick}–{c.endTick}
-              {frame.runControl.tick - c.endTick <= 1 ? ' · active' : ''}
+              <span>{names[c.id] ?? t.removed}</span> · {fill(t.span, { from: c.startTick, to: c.endTick })}
+              {frame.runControl.tick - c.endTick <= 1 ? ' · ' + t.active : ''}
             </li>
           ))}
         </ul>
       )}
-      {value.truncated && <p>Showing the bounded contact history; earlier contacts may be omitted.</p>}
+      {value.truncated && <p>{t.truncated}</p>}
       {!!chain.length && (
         <>
-          <h4>Signal chain</h4>
-          <p>Latest signal frame. Up to six upstream parts; expand an input by selecting it in the inspector.</p>
-          <ol class="inspection-chain" aria-label="Signal connections and observed states">
+          <h4>{t.chain}</h4>
+          <p>{t.chainHelp}</p>
+          <ol class="inspection-chain" aria-label={t.chainLabel}>
             {chain.map((node) => (
               <li key={node.id} style={{ '--chain-depth': Math.min(3, node.depth) }}>
                 <span class="inspection-level" data-active={node.on}>

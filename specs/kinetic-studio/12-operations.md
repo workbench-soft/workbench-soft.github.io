@@ -183,3 +183,45 @@ most 10%; a growth with a reason goes into `justified` under the metric name.
 - **Evidence** both reports land in the job summary and a 90-day artifact.
   `KINETIC_BENCH_WRITE=1` rewrites the baseline after an approved change.
 - **Limits** Node timings on CI runners, not browsers, devices or Workers CPU.
+
+### W01/Q03 — browser reports and Copy diagnostics (2026-12-10)
+
+The page counts uncaught errors, rejected promises, WebGL loss or failure and
+room reconnects. Each distinct one goes to `POST /api/kinetic/client-event` by
+`sendBeacon`, at most five per page, and the Worker logs it as a
+`KINETIC_EVENT` (`client_error`, `client_webgl_lost`, `client_reconnect`).
+
+- **Privacy** an error sends its name and an 8-hex FNV signature of name,
+  message and first stack frame. Message text, blueprints and room links stay
+  on the device. The Worker keeps only `kind`, `signature`, `count`,
+  `renderer`, `online`, `offline` and `busy`.
+- **Bounds** same-site only, at most 1 KiB, no Durable Object call, so no
+  storage writes; the shared per-isolate event bound applies.
+- **Copy diagnostics** the Project panel button copies `key=value` lines:
+  deployed commit from `release.json`, time, language, browser, viewport,
+  online, room connected, renderer, event counts and the last ten event codes.
+  A refused clipboard shows the text for manual copy. All text is in 9 languages.
+
+### W01/Q03 — alert thresholds and E04 drift check (2026-12-11)
+
+`src/shared/kinetic-alert-thresholds.ts` turns one window of `KINETIC_EVENT`
+and `KINETIC_RUN_METRICS` counts into alerts. It triggers an investigation;
+it does not claim an SLO.
+
+| Alert           | Fires when                                     | Level |
+| --------------- | ---------------------------------------------- | ----- |
+| `tick-p95`      | `tickElapsedP95Ms` above 8 ms                  | warn  |
+| `payload`       | payload above 64 KiB/s per client              | warn  |
+| `tick-backlog`  | `pendingMax` at 60 ticks or more               | warn  |
+| `overload`      | any `run_overload`                             | warn  |
+| `save-failure`  | any `save_failed`                              | page  |
+| `join-success`  | joins below 99.5% of 20+ non-capacity attempts | page  |
+| `client-errors` | `client_error` above 0.1% of page reports      | warn  |
+
+- **Room full** 429 capacity rejects stay out of join success.
+- **Drift** `machine-run-drift.test.ts` runs 120 s of late and stalled 33 ms
+  callbacks on seeds 1, 7 and 42: 1x and 0.5x end within one tick of the wall
+  clock, catch-up stays under the 60-tick overload line, 2x reaches the tick
+  cap with no debt.
+- **Not wired** no scheduled job reads Workers Logs yet; the account's
+  Observability query access and a dashboard remain to set up.

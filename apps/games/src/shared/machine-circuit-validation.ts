@@ -2,6 +2,7 @@ import { PARTS, type Blueprint, type Link, type Part } from './machine.ts';
 import { hasSignalOutput, signalInputCapacity, SIGNAL_FAN_OUT } from './machine-ports.ts';
 import { chooseWireRole } from './machine-wire-roles.ts';
 import { wireBudget } from './machine-inventory.ts';
+import RUN_ISSUE from '../kinetic/i18n/text/run-issue/en.ts';
 
 // Incoming edges of registers belong to the sampling phase, not the DAG.
 export function closesCombinationalCycle(from: string, to: string, links: Link[], parts: readonly Part[]): boolean {
@@ -28,7 +29,7 @@ export function closesCombinationalCycle(from: string, to: string, links: Link[]
 
 export function circuitRunIssue(design: Blueprint, level: number): string | undefined {
   const wires = design.links.filter((link) => link.type === 'wire');
-  if (wires.length > wireBudget(level)) return 'Remove excess signal wires before running.';
+  if (wires.length > wireBudget(level)) return RUN_ISSUE.excessWires;
   const parts = new Map(design.parts.map((part) => [part.id, part]));
   const incoming = new Map<string, number>();
   const outgoing = new Map<string, number>();
@@ -40,21 +41,19 @@ export function circuitRunIssue(design: Blueprint, level: number): string | unde
     const b = parts.get(to);
     const count = (incoming.get(to) ?? 0) + 1;
     const fanOut = (outgoing.get(from) ?? 0) + 1;
-    if (fanOut > SIGNAL_FAN_OUT) return 'Signal output exceeds 16 wires. Split the circuit with relays.';
+    if (fanOut > SIGNAL_FAN_OUT) return RUN_ISSUE.signalFanOut;
     outgoing.set(from, fanOut);
     const pair = from + ':' + to;
     if (!a || !b || from === to || !hasSignalOutput(a.kind) || count > signalInputCapacity(b.kind) || pairs.has(pair))
-      return 'Repair invalid or duplicate signal inputs before running.';
-    if (chooseWireRole(b, admitted, targetPort) !== targetPort)
-      return 'Repair missing, invalid or occupied SET/RESET ports before running.';
+      return RUN_ISSUE.repairSignalInputs;
+    if (chooseWireRole(b, admitted, targetPort) !== targetPort) return RUN_ISSUE.repairSetReset;
     admitted.push(wire);
     incoming.set(to, count);
     pairs.add(pair);
   }
   const accepted: Link[] = [];
   for (const wire of wires) {
-    if (closesCombinationalCycle(wire.from, wire.to, accepted, design.parts))
-      return 'Feedback requires an explicit tick register. Remove the combinational cycle.';
+    if (closesCombinationalCycle(wire.from, wire.to, accepted, design.parts)) return RUN_ISSUE.feedbackRegister;
     accepted.push(wire);
   }
 }

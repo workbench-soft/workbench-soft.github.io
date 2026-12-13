@@ -8,6 +8,7 @@ import type { Level } from './machine-level-types.ts';
 import type { PrivateMissionDraft } from './machine-custom-draft.ts';
 
 import { customDraftStock } from './machine-custom-stock.ts';
+import { customLinks, levelConnections } from './machine-custom-connections.ts';
 import { customBuildArea, requireCustomBuildPositions } from './machine-custom-build-area.ts';
 import { CUSTOM_DRAFT_TICK_LIMIT, customTickLimit } from './machine-custom-time.ts';
 export { CUSTOM_DRAFT_TICK_LIMIT };
@@ -42,7 +43,9 @@ export async function verifyCustomDraft(input: PrivateMissionDraft, signal?: Abo
     inventory: draft.level.inventory,
   });
   const initial = { parts: draft.level.parts, links: [] };
-  const reference = { parts: [...draft.level.parts, ...draft.solution], links: [] };
+  const parts = [...draft.level.parts, ...draft.solution];
+  const budget = levelConnections(draft.level);
+  const reference = { parts, links: customLinks(parts, draft.solutionWires ?? [], budget) };
   const issue = mechanicalRunIssue(reference, -1);
   if (issue) throw Error(issue);
   if ((await solveCustomLevel(draft.level, initial, signal, limit)) !== undefined) return { kind: 'trivial' } as const;

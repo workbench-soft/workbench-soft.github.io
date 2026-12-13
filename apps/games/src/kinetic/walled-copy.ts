@@ -1,12 +1,13 @@
 import { WALLED_TEXT } from '../shared/walled/text.ts';
 import { SPATIAL_TEXT } from '../shared/spatial-missions/text.ts';
 import { WORKSHOP_TEXT } from '../shared/workshop/text.ts';
+import { WALLED3D_TEXT } from '../shared/walled3d/text.ts';
 import { defineCopy } from './i18n/define.ts';
 import type { Lang } from '../shared/langs.ts';
 
 const byTitle = (lang: Lang) => ({
   missions: Object.fromEntries(
-    [...WALLED_TEXT, ...SPATIAL_TEXT, ...WORKSHOP_TEXT].map((text) => [text.en[0], text[lang]]),
+    [...WALLED_TEXT, ...SPATIAL_TEXT, ...WORKSHOP_TEXT, ...WALLED3D_TEXT].map((text) => [text.en[0], text[lang]]),
   ),
 });
 const walledCatalogue = defineCopy('walled-missions', byTitle('en'), {

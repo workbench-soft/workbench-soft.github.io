@@ -35,7 +35,8 @@ export function UpscaleDialog({ open, formHost, parking, cancel, trigger }: Prop
           <div className="eyebrow">Neural super-resolution</div>
           <Dialog.Title>AI upscale image</Dialog.Title>
           <Dialog.Description className="guide">
-            Enlarge the visible image with a neural model on this device. No image uploads or Gemini quota.
+            Enlarge the visible image with a neural model. Local models process it on this device; private SeedVR2 sends
+            the image to your configured ComfyUI instance.
           </Dialog.Description>
           <div ref={attach} />
         </Dialog.Content>

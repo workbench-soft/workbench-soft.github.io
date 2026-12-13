@@ -7,9 +7,8 @@ export const FAR_PIXELS = 28;
 /** Belt surface speed in px per second for a belt value of 1. */
 export const BELT_PIXELS_PER_SECOND = 10;
 
-export function detailLevel(kind: Kind, scale: number): DetailLevel {
-  const { w, h } = PARTS[kind];
-  return Math.max(w, h) * scale < FAR_PIXELS ? 'far' : 'near';
+export function detailLevel(kind: Kind, scale: number, span = Math.max(PARTS[kind].w, PARTS[kind].h)): DetailLevel {
+  return span * scale < FAR_PIXELS ? 'far' : 'near';
 }
 
 /** Local x shift of the conveyor slats, centred so they never leave the belt's rounded ends. */

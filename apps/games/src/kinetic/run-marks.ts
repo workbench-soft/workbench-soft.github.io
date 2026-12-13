@@ -3,13 +3,13 @@ import { PARTS } from '../shared/machine.ts';
 import type { EditorState } from './state.ts';
 
 export type Puff = { x: number; y: number; r: number; at: number };
-type RunMarks = { marks: Map<string, FireMark>; lit: Map<string, number>; puffs: Puff[] };
+type RunMarks = { marks: Map<string, FireMark>; lit: Map<string, number>; puffs: Puff[]; air: Set<string> };
 
 const runs = new WeakMap<EditorState, RunMarks>();
 
 function marksOf(s: EditorState) {
   let run = runs.get(s);
-  if (!run) runs.set(s, (run = { marks: new Map(), lit: new Map(), puffs: [] }));
+  if (!run) runs.set(s, (run = { marks: new Map(), lit: new Map(), puffs: [], air: new Set() }));
   return run;
 }
 
@@ -33,6 +33,14 @@ export function applyRunMarks(s: EditorState, marks: readonly (readonly [string,
     s.targets.delete(id);
   }
 }
+
+/** G09 air parts blowing in the latest frame. */
+export function applyRunAir(s: EditorState, ids: readonly string[] = []) {
+  marksOf(s).air = new Set(ids);
+}
+
+/** Whether a bellows puffs in the frame a run shows; edit mode shows none. */
+export const runBlowing = (s: EditorState, id: string) => s.phase !== 'edit' && !!runs.get(s)?.air.has(id);
 
 /** The fire mark of a part while a run shows; edit mode draws parts as built. */
 export function runMark(s: EditorState, id: string): FireMark | undefined {

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { releasesToPrune, type Release } from './app-release-retention.ts';
+import { awaitingReleaseAssets, releasesToPrune, type Release } from './app-release-retention.ts';
 
 function release(tag: string, names: string[], overrides: Partial<Release> = {}): Release {
   return {
@@ -49,4 +49,15 @@ test('waits for active uploads and ignores drafts and prereleases', () => {
     releasesToPrune([old, release(current.tag_name, ['Player.exe']), draft, preview])[0]?.old.map((entry) => entry.tag),
     [old.tag_name],
   );
+});
+
+test('waits for a newly published tag to carry the replacement assets', () => {
+  const old = release('player-v0.1.9', ['Player.exe', 'latest.yml']);
+  const tag = 'player-v0.1.10';
+  const partial = [old, release(tag, ['Player.exe'])];
+  assert.equal(awaitingReleaseAssets([old], [], tag), true);
+  assert.equal(awaitingReleaseAssets(partial, releasesToPrune(partial), tag), true);
+  const complete = [old, release(tag, ['Player.exe', 'latest.yml'])];
+  assert.equal(awaitingReleaseAssets(complete, releasesToPrune(complete), tag), false);
+  assert.equal(awaitingReleaseAssets(partial, releasesToPrune(partial), 'another-v0.1.10'), false);
 });

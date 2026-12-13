@@ -3,6 +3,8 @@ import { portCandidate } from './port-authoring-candidate.ts';
 import { compatiblePortTargets } from './port-authoring-targets.ts';
 import { portPoint } from './port-authoring-geometry.ts';
 import { portChoiceIdentity, selectedPort, sourcePort, type PortContext } from './port-authoring-state.ts';
+import { connectionCopy } from './connection-copy.ts';
+import { fill } from './i18n/define.ts';
 
 type Marker = { partId: string; x: number; y: number; direct: boolean };
 
@@ -47,7 +49,7 @@ export function connectionTargetGuidance(s: PortContext) {
 
 export function connectionTargetNotice(s: PortContext) {
   const { direct, precise } = connectionTargetGuidance(s);
-  if (!direct && !precise) return ' No compatible parts yet. Add a matching part or adjust its spacing.';
-  const hint = precise ? '. ◇ Choose a port in Inspector → Connections: ' + precise : '';
-  return ' ✓ Ready to connect: ' + direct + hint + '.';
+  const t = connectionCopy();
+  if (!direct && !precise) return ' ' + t.noTargets;
+  return ' ' + fill(precise ? t.readyPorts : t.ready, { n: direct, m: precise });
 }

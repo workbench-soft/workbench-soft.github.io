@@ -1,9 +1,10 @@
 import { LIMIT, PARTS, type Kind } from './machine.ts';
 import { isMissionRecord } from './machine-custom-canonical.ts';
 import type { Inventory } from './machine-level-types.ts';
+import { customError } from './machine-custom-error.ts';
 
 function invalid(): never {
-  throw Error('Invalid or unsupported player challenge.');
+  throw customError('file');
 }
 
 export function decodeCustomInventory(value: unknown, budget: number): Inventory {

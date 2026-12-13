@@ -12,16 +12,17 @@ import { performGroupAction } from './group-actions.ts';
 import { performArrangement } from './arrange-actions.ts';
 import { localRoom } from './local-route.ts';
 import { policyBlock } from './room-policy-state.ts';
+import { workshopActionsCopy } from './workshop-actions-copy.ts';
 
 const bound = (v: number) => Math.max(-WORLD, Math.min(WORLD, v));
 
 function sendPoseStep(s: EditorState, base: Part, part: Part) {
   if (!isPart(part)) {
-    updateFeedback('notice', 'Position or rotation is outside the supported range.');
+    updateFeedback('notice', workshopActionsCopy().poseRange);
     return;
   }
   if (samePose(base, part)) {
-    updateFeedback('notice', 'The part cannot move farther in that direction.');
+    updateFeedback('notice', workshopActionsCopy().poseLimit);
     return;
   }
   s.send({ t: 'edit', base, part });
@@ -59,12 +60,14 @@ export function duplicate(s: EditorState) {
 }
 
 export function chooseLevel(s: EditorState, next: number) {
-  if (!isLevel(next) || next === s.level || s.member?.role === 'viewer') return;
+  // Start a free workshop from the main menu, never by replacing a mission.
+  if (next === -1 || !isLevel(next) || next === s.level || s.member?.role === 'viewer') return false;
   const blocked = policyBlock(s, 'mission');
-  if (blocked) return updateFeedback('notice', blocked);
-  const message = localRoom(s.room)
-    ? 'Start a new mission in this local project? This replaces its current design. Earlier revisions remain recoverable.'
-    : 'Start a new mission? This replaces the shared blueprint for everyone.';
-  if (!s.connected || !confirm(message)) return;
-  s.send({ t: 'level', level: next });
+  if (blocked) {
+    updateFeedback('notice', blocked);
+    return false;
+  }
+  const message = workshopActionsCopy()[localRoom(s.room) ? 'newMissionLocal' : 'newMissionShared'];
+  if (!s.connected || !confirm(message)) return false;
+  return s.send({ t: 'level', level: next });
 }

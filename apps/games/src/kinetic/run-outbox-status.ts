@@ -1,3 +1,4 @@
+import { runTextCopy } from './run-text-copy.ts';
 import type { RunStatus } from './run-control-state.ts';
 import type { RunFlight, RunReceipt } from './run-outbox-flight.ts';
 import type { DurableOperation } from './run-outbox-command.ts';
@@ -19,9 +20,7 @@ export function runOutboxStatus(
 }
 export function runResultMessage(receipt: RunReceipt, operation: DurableOperation) {
   if (receipt.t !== 'run-reject') return runSuccessMessage(operation, receipt.tick);
-  return receipt.reason === 'conflict'
-    ? 'The simulation changed before your action. Review its current state and try again.'
-    : 'That simulation action is unavailable in the current state.';
+  return receipt.reason === 'conflict' ? runTextCopy().conflict : runTextCopy().unavailable;
 }
 export function sendRunWithTimeout(
   link: { send: (command: object) => void; reconnect: () => void },

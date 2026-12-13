@@ -4,7 +4,6 @@ import { verifyCustomDraft } from './machine-custom-draft-verify.ts';
 import { reopenPrivateMission } from './machine-custom-draft-import.ts';
 import { playerChallengeFromDraft } from './machine-custom-player.ts';
 import { decodePlayerChallenge } from './machine-custom-player-import.ts';
-import { remixCustomMission } from './machine-custom-remix.ts';
 import { part } from './machine-puzzle-builder.ts';
 
 const design = () => ({
@@ -26,7 +25,6 @@ const options = {
   x: 480,
   y: 270,
 };
-const revision = 'a'.repeat(64);
 
 describe('W12 additional custom objectives', () => {
   it('keeps the legacy single-goal shape when no objective is added', () => {
@@ -45,11 +43,6 @@ describe('W12 additional custom objectives', () => {
     expect(reopened.options.lockedIds).toEqual(['challenge-2', 'challenge-4']);
     const challenge = playerChallengeFromDraft(draft);
     expect(decodePlayerChallenge(JSON.parse(JSON.stringify(challenge)))).toEqual(challenge);
-    const remix = remixCustomMission(challenge, revision, [{ ...draft.solution[0], id: 'player-1' }]);
-    const remixed = createCustomDraft(remix.design, remix.options).level.goals;
-    expect(remixed.map(({ kind, x, y }) => [kind, x, y])).toEqual(
-      draft.level.goals.map(({ kind, x, y }) => [kind, x, y]),
-    );
   });
 
   it('supports a second delivery target', () => {
@@ -79,10 +72,10 @@ describe('W12 additional custom objectives', () => {
     const forge = (goals: unknown[]) => () =>
       decodePlayerChallenge({ ...challenge, level: { ...challenge.level, goals } });
     const [primary, topple] = challenge.level.goals;
-    expect(forge([topple, primary])).toThrow('Invalid or unsupported player challenge.');
-    expect(forge([primary, { ...topple, x: topple.x + 1 }])).toThrow('Invalid or unsupported player challenge.');
-    expect(forge([primary, { ...topple, kind: 'spin', spin: 1 }])).toThrow('Invalid or unsupported player challenge.');
-    expect(forge([primary, primary])).toThrow('Invalid or unsupported player challenge.');
-    expect(forge([primary, topple, topple, topple, topple])).toThrow('Invalid or unsupported player challenge.');
+    expect(forge([topple, primary])).toThrow('custom-error:file');
+    expect(forge([primary, { ...topple, x: topple.x + 1 }])).toThrow('custom-error:file');
+    expect(forge([primary, { ...topple, kind: 'spin', spin: 1 }])).toThrow('custom-error:file');
+    expect(forge([primary, primary])).toThrow('custom-error:file');
+    expect(forge([primary, topple, topple, topple, topple])).toThrow('custom-error:file');
   });
 });

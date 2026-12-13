@@ -1,14 +1,20 @@
 import { canEditScene } from '../scene-edit-guard.ts';
 import { enableScene } from '../scene-control.ts';
 import type { EditorState } from '../state.ts';
-import { cutOpacity, CUT_FADE_MS, hiddenByCut, occluders } from './depth-cues.ts';
+import { cutawayEye, cutOpacity, CUT_FADE_MS, hiddenByCut, occluders } from './depth-cues.ts';
+import { paintSpatialPulses } from './feedback-pulses.ts';
+import { activeGhost } from './ghost.ts';
+import { paintSpatialCircuitLabels } from './circuit-labels.ts';
+import { paintSpatialGoals } from './goal-markers.ts';
 import { paintSpatialBeams } from './light-beams.ts';
+import { spatialPreviewParts } from './group-drag.ts';
 import { paintHeightHandle, paintTriad, toScreen } from './overlay-2d.ts';
 import type { SpatialRuntime } from './runtime.ts';
 import { FLOOR_Y, spatialSession } from './session.ts';
 import { bounds, type Solid } from './solid.ts';
 import { partSolid } from './solids.ts';
-import type { SpatialView, Vec3 } from './types.ts';
+import { runningFocus, spatialTerrainView } from './terrain-cut.ts';
+import type { SpatialView } from './types.ts';
 
 const AXIS: Record<Exclude<SpatialView, 'perspective'>, { axis: 0 | 1 | 2; sign: 1 | -1 }> = {
   front: { axis: 2, sign: 1 },
@@ -36,11 +42,13 @@ export function drawSpatial(s: EditorState, runtime: SpatialRuntime, now: number
   s.scene.setVisible(true);
   const camera = runtime.aimed(s);
   const { stage, seeThrough } = runtime.parts(s.scene.scene);
-  const solids = [...s.current.values()].map(partSolid);
+  const parts = [...spatialPreviewParts(s)];
+  const solids = parts.map(partSolid);
   const selected = solids.find((solid) => solid.id === s.selected) ?? null;
-  const ghost = session.ghost && { id: 'ghost', center: session.ghost.center, q: session.ghost.q, half: ghostHalf(s) };
-  const focus = ghost ?? selected;
-  const eye: Vec3 = [camera.position.x, -camera.position.y, camera.position.z];
+  const preview = activeGhost(s);
+  const ghost = preview?.solid ?? null;
+  const focus = ghost ?? selected ?? runningFocus(s);
+  const eye = cutawayEye([camera.position.x, -camera.position.y, camera.position.z], focus?.center, session.view);
   const cut = focus ? new Set(occluders(eye, focus.center, solids, new Set([focus.id]))) : new Set<string>();
   const range = depthRange(solids, session.view);
   const hidden = solids.filter((solid) => hiddenByCut(solid, session.view, session.cut, range)).map((x) => x.id);
@@ -56,22 +64,35 @@ export function drawSpatial(s: EditorState, runtime: SpatialRuntime, now: number
       refused: solid.id === refused,
     }));
   const editable = canEditScene(s) && !s.running;
-  stage.update(FLOOR_Y, selected, ghost && { solid: ghost, refused: !!session.ghost?.refusal }, editable);
+  stage.update(
+    FLOOR_Y,
+    selected,
+    preview && { solid: preview.solid, refused: !!(preview.reason || preview.refusal) },
+    editable && !s.placement,
+  );
   seeThrough.draw(bodies);
-  const view = { width: s.width, height: s.height, scale: session.scale, ox: 0, oy: 0, yaw: 0, pitch: 0 };
-  s.scene.render(s.current.values(), view, s.running, now, { camera, skip: new Set([...cut, ...hidden]) });
+  const view = {
+    width: s.width,
+    height: s.height,
+    scale: session.scale,
+    ox: 0,
+    oy: 0,
+    yaw: 0,
+    pitch: 0,
+    ...spatialTerrainView(s, eye, focus),
+  };
+  const skip = new Set([...cut, ...hidden]);
+  s.scene.render(parts, view, s.running, now, { camera, skip });
+  paintSpatialCircuitLabels(s, camera, parts, solids, skip, view.terrainCut?.ids);
   paintSpatialBeams(s, camera);
+  paintSpatialGoals(s, camera);
+  const pulsing = paintSpatialPulses(s, camera, now, reducedMotion);
   paintTriad(s.g, camera, s.height);
   runtime.knob = null;
-  if (focus && editable) {
-    const top = toScreen(camera, [focus.center[0], bounds(focus).min[1], focus.center[2]], s.width, s.height);
+  if (selected && editable && !s.placement) {
+    const top = toScreen(camera, [selected.center[0], bounds(selected).min[1], selected.center[2]], s.width, s.height);
     if (top.visible) runtime.knob = paintHeightHandle(s.g, top);
   }
   const fading = !reducedMotion && [...session.fading.values()].some((start) => now - start < CUT_FADE_MS);
-  if (s.running || fading || refused) s.invalidate();
-}
-
-function ghostHalf(s: EditorState): Vec3 {
-  if (!s.placement) return [0, 0, 0];
-  return partSolid({ id: 'ghost', kind: s.placement, x: 0, y: 0, a: 0 }).half;
+  if (s.running || fading || refused || pulsing) s.invalidate();
 }

@@ -9,31 +9,42 @@ import { pendingEdit, matchesResult, recoveryAction } from './outbox-recovery.ts
 import type { PendingEdit } from './outbox-record.ts';
 import type { SnapshotRevision } from './revision-sync.ts';
 import { editCapability } from './edit-capability.ts';
+import { QUEUE_LIMIT, QUEUEABLE } from './outbox-queue.ts';
 
 export type Receipt = EditAck | EditReject;
 export type Revision = SnapshotRevision;
 export type FlightStatus = 'idle' | 'pending' | 'hold' | 'conflict' | 'rejected' | 'saved';
 
 export class EditFlight {
-  pending?: PendingEdit;
+  queue: PendingEdit[] = [];
   receipt?: Receipt;
   revision?: Revision;
+  /** Set while the room answers a resume request: nothing is replayed until it does or the wait ends. */
+  holding = false;
 
   constructor(
     readonly room: string,
     readonly actor: string,
   ) {}
 
-  restore(entry?: PendingEdit) {
-    if (entry && (entry.room !== this.room || entry.participantId !== this.actor)) {
+  get pending(): PendingEdit | undefined {
+    return this.queue[0];
+  }
+
+  restore(entries?: PendingEdit | readonly PendingEdit[]) {
+    const queue = entries === undefined ? [] : Array.isArray(entries) ? [...entries] : [entries as PendingEdit];
+    if (queue.some((entry) => entry.room !== this.room || entry.participantId !== this.actor)) {
       throw new Error('Outbox identity mismatch');
     }
-    this.pending = entry;
-    this.receipt = undefined;
+    if (queue[0]?.command.commandId !== this.pending?.command.commandId) this.receipt = undefined;
+    this.queue = queue;
   }
 
   create(edit: object, commandId: string): PendingEdit | undefined {
-    if (this.pending || this.revision?.editProtocol !== EDIT_PROTOCOL) return;
+    if (this.queue.length >= QUEUE_LIMIT || this.revision?.editProtocol !== EDIT_PROTOCOL) return;
+    if (this.queue.some((entry) => entry.command.commandId === commandId)) return;
+    if (this.queue.length && !('t' in edit && QUEUEABLE.has(edit.t as string))) return;
+    const last = this.queue.at(-1)?.command.expectedRev;
     const capability = editCapability(edit);
     if (capability && !this.revision.editCapabilities?.includes(capability)) return;
     const concurrent =
@@ -42,7 +53,8 @@ export class EditFlight {
       t: 'edit-command',
       v: EDIT_PROTOCOL,
       commandId,
-      expectedRev: this.revision.rev,
+      // A queued command expects its predecessor to land at the next revision.
+      expectedRev: last === undefined ? this.revision.rev : last + 1,
       edit,
       ...(concurrent ? { allowConcurrentPlacement: true } : {}),
     });
@@ -57,7 +69,7 @@ export class EditFlight {
   }
 
   get replay() {
-    if (!this.pending || this.receipt || !this.revision) return;
+    if (!this.pending || this.receipt || !this.revision || this.holding) return;
     const { rev, editProtocol, editCapabilities } = this.revision;
     if (recoveryAction(this.pending, rev, editProtocol, editCapabilities) === 'retry-original')
       return this.pending.command;

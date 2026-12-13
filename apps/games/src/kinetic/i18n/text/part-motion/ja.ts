@@ -1,0 +1,28 @@
+import type { PartMotionText } from '../../../part-motion-copy.ts';
+
+export default {
+  locked: '{name}（固定済み）',
+  size: '{w} × {h} px',
+  buoyant: '浮力あり · 浮力 {lift} N · 抵抗 {drag} N/(m/s) · 力の上限 {max} N',
+  spring: 'ばね（{frequency} Hz、減衰 {damping}）',
+  rigidLift: '剛体リフト · ストローク {travel} px',
+  bracket: '剛体の取り付け金具',
+  rack: 'ラック · ピニオン駆動、ストローク 120 px',
+  cycling: '往復スライド',
+  powered: '動力スライド',
+  free: 'フリースライド',
+  slide: '{motion}（ストローク {travel} px）',
+  frictionClutch: '摩擦クラッチ · クラッチ軸でベルト1本あたり {torque} N m · HIGH でつながり、LOW で外れる',
+  clutch: 'クラッチ · 高でつながり、低で外れる',
+  drive: '駆動（{speed} rad/s、最大 {torque} N m）',
+  pivoting: '回転する',
+  motor: 'モーター駆動',
+  sensor: 'センサー',
+  button: 'パルスボタン · 6 ティック（0.1 秒）· 自動で戻る',
+  springPlate: 'ばね板 · ストローク {travel} px · {frequency} Hz',
+  oneWay: '一方通行の支え · 荷物は印のない側から通り抜ける',
+  massLeft: '可動 · 重心は左へ {offset} px',
+  massRight: '可動 · 重心は右へ {offset} px',
+  fixed: '固定',
+  dynamic: '可動',
+} satisfies PartMotionText;

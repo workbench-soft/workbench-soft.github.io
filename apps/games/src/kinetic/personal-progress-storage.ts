@@ -1,3 +1,4 @@
+import { progressBackupCopy } from './progress-backup-copy.ts';
 import type { VerifiedCredits } from '../shared/machine-verified-credit-ledger.ts';
 import { deviceCredits } from './personal-progress-credit-import.ts';
 import { currentMissionProgressIdentity } from '../shared/machine-mission-progress.ts';
@@ -62,7 +63,7 @@ export class PersonalProgressStorage {
     request.addEventListener('success', () => {
       try {
         if (request.result !== undefined && JSON.stringify(request.result) !== JSON.stringify(value))
-          throw Error('Finish the pending progress import before importing another file.');
+          throw Error(progressBackupCopy().pendingImport);
         store.put(value, PENDING_PROGRESS);
       } catch (error) {
         failure = error;

@@ -36,10 +36,10 @@ describe('Isolated custom mission physics job', () => {
       await runPlayerAttempt(attempt.challenge, attempt.placed),
     );
     await expect(executeCustomMissionJob({ kind: 'attempt', attempt: { ...attempt, won: true } })).rejects.toThrow(
-      'Invalid or unsupported player attempt',
+      'custom-error:file',
     );
     await expect(executeCustomMissionJob({ kind: 'draft', draft: draft(), verified: true })).rejects.toThrow(
-      'Invalid mission worker job',
+      'custom-error:checker',
     );
   });
 });

@@ -79,3 +79,13 @@ The verifier gives a temporary HTTP 503 on the marker or an entry page
 the same 30-second propagation window as an older release stamp.
 Persistent errors, mismatched releases and missing or invalid assets
 fail the gate. The checks use canonical URLs.
+
+## Authenticated N05 recovery
+
+The quota-guarded N05 production browser check pauses a running simulation in
+the admission fixture and reconnects one authenticated participant at 2, 4, and
+12 peers. The returning browser must retain its participant identity and
+receive the same paused revision, run control state, and shared design.
+The check still verifies the thirteenth-person and third-tab admission limits.
+It reuses the existing admission room and verifies the live release commit
+before and after. This is separate from hard-crash and physical-device acceptance.

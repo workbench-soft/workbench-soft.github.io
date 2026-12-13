@@ -5,6 +5,7 @@ import type { LocalDraft } from '../../kinetic/local-draft-record.ts';
 import type { SavedBackup } from '../../kinetic/blueprint-backup-storage.ts';
 import type { BlueprintBackup } from '../../shared/machine-blueprint-backup.ts';
 import { LocalDraftCreation } from './LocalDraftCreation.tsx';
+import { localDraftsCopy } from './local-drafts-copy.ts';
 
 type Props = DraftActions & {
   room: string;
@@ -26,6 +27,7 @@ type Props = DraftActions & {
 };
 
 export function LocalDrafts(p: Props) {
+  const t = localDraftsCopy();
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
   const [expanded, setExpanded] = useState(false);
@@ -35,34 +37,32 @@ export function LocalDrafts(p: Props) {
     try {
       await action();
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : 'Local project operation failed.');
+      setMessage(error instanceof Error ? error.message : t.failed);
     } finally {
       setBusy(false);
     }
   }
   const disabled = busy || p.saving;
   return (
-    <details open={expanded}>
+    <details open={expanded} lang={t.lang}>
       <summary
         onClick={(event) => {
           event.preventDefault();
           setExpanded(!expanded);
         }}
       >
-        Local projects
+        {t.title}
       </summary>
       {expanded && (
         <>
-          <p>
-            Independent designs saved on this device. Export a copy before clearing browser data or changing devices.
-          </p>
+          <p>{t.intro}</p>
           <LocalDraftCreation {...p} disabled={disabled || !!p.recovery} act={act} />
           <button type="button" disabled={disabled} onClick={() => void act(p.onRefresh)}>
-            Refresh local projects
+            {t.refresh}
           </button>
           <LocalDraftRecovery {...p} busy={disabled} act={act} />
           <LocalDraftList {...p} busy={disabled || !!p.recovery} act={act} />
-          {!p.drafts.length && !p.issues.length && <p>No local projects yet.</p>}
+          {!p.drafts.length && !p.issues.length && <p>{t.none}</p>}
           <output aria-live="polite">{p.status}</output>
           <output aria-live="polite">{message}</output>
         </>

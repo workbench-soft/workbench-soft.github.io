@@ -7,6 +7,9 @@ import { updateCampaign } from './campaign-ui.ts';
 import { readRunControl } from './run-switch-model.ts';
 import { restorePartDrag } from './part-drag.ts';
 import { updateFeedback } from './feedback-ui.ts';
+import { serverText } from './server-text-copy.ts';
+import { fill } from './i18n/define.ts';
+import { feedbackCopy } from './feedback-copy.ts';
 import { inspector } from './inspector.ts';
 import { type Incoming } from './protocol.ts';
 import { reconcileSelection, selectOnly } from './selection-state.ts';
@@ -19,19 +22,21 @@ import { applySoundState } from './sound-state.ts';
 import { leaveSceneEditing } from './run-phase-ui.ts';
 import { inspectionState } from './inspection-state.ts';
 import { rememberPolicy } from './room-policy-state.ts';
+import { rememberRecords } from './room-records-state.ts';
 
 export function applyState(s: EditorState, msg: Extract<Incoming, { t: 'state' }>) {
   if (!runSnapshotFollows(s, msg)) return;
   const phase = msg.phase ?? (msg.running ? 'running' : msg.won ? 'victory' : 'edit');
   leaveSceneEditing(s, phase);
   applySoundState(s, msg);
-  if (!s.connected && msg.recoveryNotice) updateFeedback('notice', msg.recoveryNotice);
+  if (!s.connected && msg.recoveryNotice) updateFeedback('notice', serverText(msg.recoveryNotice));
   const reconnected = !s.connected;
   applyRunSnapshot(s, msg);
   inspectionState(s).supported = msg.inspectionProtocol === 1;
   rememberPolicy(s, msg.policy);
+  rememberRecords(s, msg);
   s.connected = true;
-  updateFeedback('status', 'Connected');
+  updateFeedback('status', feedbackCopy().connected);
   const oldDrag = s.drag && s.current.get(s.drag.id);
   s.design = msg.design;
   s.running = msg.running;
@@ -68,6 +73,6 @@ export function applyState(s: EditorState, msg: Extract<Incoming, { t: 'state' }
   const group = restoreGroupDrag(s, replaced);
   restoreRotationDrag(s, replaced);
   if (!group) restorePartDrag(s, oldDrag, replaced);
-  updateFeedback('people', msg.count + ' online');
+  updateFeedback('people', fill(feedbackCopy().online, { n: msg.count }));
   inspector(s);
 }

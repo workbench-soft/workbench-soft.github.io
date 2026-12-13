@@ -1,0 +1,32 @@
+#kinetic-home {
+  min-height: 44px;
+  min-width: 44px;
+  gap: 6px;
+  letter-spacing: 0;
+}
+.home-mark {
+  width: 28px;
+  height: 28px;
+  flex: none;
+  color: #a9f3ba;
+}
+.kinetic-home-label {
+  font-size: 12px;
+  max-width: 90px;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 650px), (max-height: 400px) {
+  #kinetic-home {
+    position: relative;
+    justify-content: center;
+  }
+  #kinetic-home > .kinetic-home-label {
+    display: block;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

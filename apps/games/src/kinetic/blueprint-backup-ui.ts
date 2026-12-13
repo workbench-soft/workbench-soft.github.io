@@ -8,6 +8,7 @@ import { el } from './dom.ts';
 import { forkPrivateRoom } from './private-room-api.ts';
 import { roomLink } from './room-address.ts';
 import { supportsMembership } from './member-connect.ts';
+import { localBackupCopy } from './local-backup-copy.ts';
 
 const panels = new WeakMap<EditorState, () => void>();
 
@@ -43,7 +44,7 @@ export function updateBlueprintBackups(s: EditorState) {
         canFork,
         backups,
         onSave: async (name) => {
-          if (!s.connected || !s.revision || s.member?.role === 'viewer') throw new Error('Workshop not ready');
+          if (!s.connected || !s.revision || s.member?.role === 'viewer') throw new Error(localBackupCopy().notReady);
           const backup = decodeBackup({
             schemaVersion: 1,
             catalogVersion: 1,

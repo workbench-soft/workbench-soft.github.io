@@ -6,6 +6,21 @@
 evidence и незакрытыми критериями. Статусы PARTIAL, OPEN, VERIFIED;
 VERIFIED относится только к указанному vertical slice.
 
+## W12 / P04, C04 — бюджеты соединений в custom missions (2026-12-11 AEDT)
+
+- [#1730](https://github.com/workbench-soft/workbench-soft.github.io/pull/1730): черновик принимает мастерскую с соединениями, хранит
+  `solutionWires` и бюджет по видам (wires, transmissions, ropes, springs,
+  welds, hoses). Попытка несёт `wires`, `verifyCustomPublication` их
+  проигрывает. Черновики и ревизии без соединений сохраняют revision ID.
+- [#1735](https://github.com/workbench-soft/workbench-soft.github.io/pull/1735): автор захватывает мастерскую с соединениями и может поднять
+  бюджет каждого вида; тексты на 9 языках.
+- [#1732](https://github.com/workbench-soft/workbench-soft.github.io/pull/1732): 44 px цель у вложенных summary, community acceptance снова
+  проходит.
+- Player PR: игрок соединяет детали в пределах бюджета; checkpoint,
+  recovery, экспорт и remix сохраняют соединения. Nearby search работает
+  только для попыток без соединений.
+- PARTIAL: ручная проверка на устройстве и screen reader не проводилась.
+
 ## W01 / E04, W07 / U04 — timing и recovery (2026-12-07 UTC)
 
 - [#1164](https://github.com/workbench-soft/workbench-soft.github.io/pull/1164):
@@ -1459,14 +1474,16 @@ superseded by #800.
 - **G07 предел ремня** [#1699](https://github.com/workbench-soft/workbench-soft.github.io/pull/1699), merge `25c9a629`. Связь `belt` уже не создавалась дальше 480 px между центрами шкивов; теперь это константа `MAX_BELT_LENGTH` для правила и подсказки порта, тест закрепляет её для бегунков G07.
 - **G07 конвейер** [#1700](https://github.com/workbench-soft/workbench-soft.github.io/pull/1700), merge `c4cad45e`. Лента идёт по петле: сверху везёт вперёд, снизу возвращает назад, на торцах идёт вверх и вниз; в 2D и 3D видны обе ветви.
 - **Проверка лампы, ремня и конвейера** на main `c4cad45e`, который содержит все три merge: Games, включая выкладку, Kinetic browser quality, Pages, benchmark, W04 docs quality, W04 browser engines, private mission acceptance и Generator V2 прошли 2026-12-11.
-- **G10 луч в объёме** солнце, фонарь, зеркало, призма и лупа работают в объёмном мире: `traceSpatialLight` ведёт лучи по Rapier `castRayAndGetNormal`, лупа поджигает фитиль в фокусе, объёмный редактор рисует лучи; `SPATIAL_ENGINE` прежний.
+- **G10 луч в объёме** [#1703](https://github.com/workbench-soft/workbench-soft.github.io/pull/1703), merge `cbf10644`. Солнце, фонарь, зеркало, призма и лупа работают в объёмном мире: `traceSpatialLight` ведёт лучи по Rapier `castRayAndGetNormal`, лупа поджигает фитиль в фокусе, объёмный редактор рисует лучи; `SPATIAL_ENGINE` прежний. Проверка на main `cbf10644`: Games, включая выкладку, Pages, benchmark, spatial determinism, W04 docs quality, W04 browser engines, private mission acceptance и Generator V2 прошли 2026-12-11; Kinetic browser quality прошёл со второй попытки, первая упала по таймауту `kinetic-depth-smoke.ts`, как и первая попытка на `ca616c34` до этого merge.
+- **G09 плотный воздух и струя мехов** [#1704](https://github.com/workbench-soft/workbench-soft.github.io/pull/1704), merge `d172190f`. Вентилятор дует сильнее в плотном воздухе и слабее в разреженном, магниты как были; кадр прогона несёт `air` с ID дующих мехов, и слой воздуха рисует их струю в 2D и 3D. Проверка на main `d172190f`: Games, включая выкладку, Pages, benchmark, W04 docs quality, W04 browser engines и private mission acceptance прошли 2026-12-11. Kinetic browser quality там красный дважды на ожидании победы в `kinetic-depth-smoke.ts` (миссия «Diagonal ramp»); тот же сбой воспроизводится локально на `c4cad45e` до G10 и G09 (1 из 6 прогонов), его ведёт отдельная сессия.
 - **G04** трубы, ёмкости, особые мячи и хрупкие цели: [#1681](https://github.com/workbench-soft/workbench-soft.github.io/pull/1681), merge `9d24494d`. Проверка на main `3879ad7a`, который его содержит: Games, включая выкладку, прошёл 2026-12-11.
 - **G05** гвоздь, доска, свободное колесо и верёвки на концах качелей: [#1686](https://github.com/workbench-soft/workbench-soft.github.io/pull/1686), merge `d08121cd`.
 - **G11** ножницы, иголка, чёртик из коробки, ящик-задержка, заводная игрушка и чайник; шар лопается от иглы, пули, огня, ножниц и шестерни. Шесть миссий −367…−372.
 - **Kinetic browser quality** снова зелёный на `0666a2f0` после [#1689](https://github.com/workbench-soft/workbench-soft.github.io/pull/1689).
 - **G11, merge** [#1691](https://github.com/workbench-soft/workbench-soft.github.io/pull/1691), merge `e18aefab`. Проверка на main `c473a82a`, который его содержит: Games, включая выкладку, W04 browser engines, Kinetic browser quality, benchmark, private mission acceptance, Pages и Generator V2 прошли 2026-12-11.
-- **Workshop Classics** глава 13 кураторской кампании, 15 миссий −384…−398 в ветке `kinetic-w18-classics`. Каждая цепь выигрывает с эталоном, проигрывает с пустой сценой и без любой связи и выигрывает при сдвиге каждой детали эталона на ±4 px и ±0,03 рад.
-- **Не проверено** ручная приёмка на устройствах и экранных читалках; луч в объёмном режиме раздела 14.
+- **Workshop Classics** глава 13 кураторской кампании, 15 миссий −384…−398, [#1702](https://github.com/workbench-soft/workbench-soft.github.io/pull/1702), merge `ca616c34`. Каждая цепь выигрывает с эталоном, проигрывает с пустой сценой и без любой связи и выигрывает при сдвиге каждой детали эталона на ±4 px и ±0,03 рад.
+- **Workshop Classics, main** на `ca616c34` прошли Pages, W04 browser engines, W04 docs quality, benchmark, private mission acceptance и Kinetic browser quality (перезапуск). Games, включая выкладку, прошёл на `cbf10644`, который содержит главу. Kinetic browser quality на `cbf10644` один раз упал в объёмном смоуке главы 12 и прошёл при перезапуске.
+- **Не проверено** ручная приёмка на устройствах и экранных читалках.
 
 ## Что остаётся
 
@@ -1484,7 +1501,7 @@ superseded by #800.
 | W10   | PARTIAL  | Authenticated profile/account sync, device/native lifecycle and remaining PRG acceptance         |
 | W11   | PARTIAL  | Guided practice verified; P01 study, landing, map, progression and platform parity               |
 | W12   | OPEN     | Authoring, validation, publish/fork, moderation                                                  |
-| W13   | PARTIAL  | EN/RU, manual WCAG, screen reader, real-device parity                                            |
+| W13   | PARTIAL  | Coding done; native-speaker review, screen readers and real-device parity                        |
 | W14   | PARTIAL  | Auth/capability, abuse, fuzz, security/operations                                                |
 | W15   | OPEN     | Независимый полный acceptance, stress, rollback, live smoke                                      |
 
@@ -2370,5 +2387,224 @@ the Durable Object write quota.
 - **CH01–CH03** в main: модель [#1640](https://github.com/workbench-soft/workbench-soft.github.io/pull/1640), проверка размещения [#1647](https://github.com/workbench-soft/workbench-soft.github.io/pull/1647), физика и показ [#1654](https://github.com/workbench-soft/workbench-soft.github.io/pull/1654).
 - **CH04** глава 11 «Tunnels & Niches» в [#1668](https://github.com/workbench-soft/workbench-soft.github.io/pull/1668): 12 своих миссий, эталоны через `verifyReference`, C02 ±8 и ±5°, пустое поле и обходы проигрывают. Main Checks и Pages на 6d4a6d66 зелёные; браузерный шард `catalogue` сыграл «Kicker niche» до лунки.
 - **Материалы** стен `stone`, `brick`, `wood`, `dirt`, `metal`, `rubber`; земля гасит отскок и качение. Разрушение кирпича и дерева ведёт W18 G01.
-- **CH05** BLOCKED на W16: объёмный мир пока без зон и дверей `terrain`.
+- **CH05** DONE: зоны, двери A11 и тоннель в объёме в [#1718](https://github.com/workbench-soft/workbench-soft.github.io/pull/1718) (main 019761a9, Games deploy проверен повторным прогоном 48716571609); 8 объёмных миссий в [#1724](https://github.com/workbench-soft/workbench-soft.github.io/pull/1724), 42 теста миссий, браузерный смоук `W17_CH05_MISSION` прошёл «Ceiling fan niche» до лунки.
+- **Вручную** плейтесты объёмных миссий и телефон не проводились.
 - **Вручную** плейтесты C02 по главе 11 не проводились.
+
+## W01 / Q03, E03, E04 — observability, baselines and drift (2026-12-11)
+
+- [#1529](https://github.com/workbench-soft/workbench-soft.github.io/pull/1529) `c3241a4e`:
+  `KINETIC_EVENT` for room start/empty, socket join/reject/close, run
+  start/end/timeout/overload and failed saves; allowlisted scalars, random
+  room and run correlation, Worker version id, 120 events per name per minute.
+  [Games 48336365159](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48336365159) passed, deploy included.
+- [#1593](https://github.com/workbench-soft/workbench-soft.github.io/pull/1593) `6b09a6e9`:
+  stored baseline `apps/games/benchmarks/kinetic-baseline.json`, frame-byte
+  gate in every test run, physics p95 gate against the parent on the same
+  runner. [Kinetic benchmark 48493134222](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48493134222)
+  passed; its Games run was cancelled by a newer main push.
+- [#1712](https://github.com/workbench-soft/workbench-soft.github.io/pull/1712) `a9009351`:
+  anonymous `client_error`, `client_webgl_lost`, `client_reconnect` reports
+  and a 9-language Copy diagnostics button without designs or room links.
+- This entry's PR: alert thresholds and the 120 s timer drift test.
+
+W01 stays PARTIAL. Not verified: production log queries, retention and a
+dashboard (account access), WAN or real-device performance, the 100-cycle
+browser memory check on devices, production capacity and rollback rehearsal.
+Local timing on the shared PC swung 3x, so physics p95 only gates on CI.
+
+## 2026-12-11 — W12 community remix, author-shared help and version lineage
+
+- **Community remix:** [#1717](https://github.com/workbench-soft/workbench-soft.github.io/pull/1717)
+  lets a community player fork a verified listing into a private draft
+  attributed to its digest-checked revision, through the editor-link remix
+  path.
+- **Author-shared help:** [#1719](https://github.com/workbench-soft/workbench-soft.github.io/pull/1719)
+  adds **Player help** to the draft: nothing, the hint, or the hint and full
+  solution. The choice is part of the immutable revision. Server publication
+  replays a shared solution and rejects one that fails; decoding rejects
+  forged help.
+- **Version lineage:** [#1720](https://github.com/workbench-soft/workbench-soft.github.io/pull/1720)
+  opens a revision's private draft file as a new version with
+  `previousRevisionId`. Publication rejects links to revisions the profile
+  does not own, and the library shows the replaced revision.
+- **Stable IDs:** drafts and revisions without the new fields are unchanged.
+- **Languages:** new strings ship in all nine languages through `defineCopy`.
+- **Local evidence:** 178 custom, community and i18n tests pass, with oxlint
+  and tsc clean.
+
+Remaining W12 work:
+
+- **Connection budgets:** custom missions are still connection-free. They
+  need connection placement in the player, links in attempts and drafts, and
+  server replay.
+- **UI translation:** the older custom-mission UI is still English-only.
+- **Checks and activation:** physical-device and manual accessibility checks,
+  and live community activation, remain open.
+
+## 2026-12-11 — W09 / N06, N07, N08 and PRG-S09 game modes (session kin-modes)
+
+- **Rules (#1574)** shared modules `machine-mode-*.ts` define the mode state
+  `kinetic-mode-v1`, the specialty registry, turns, competition ranking and
+  the action policy.
+- **Room runtime (#1601)** `worker/machine-room-dispatch.ts` runs mode
+  commands, then the mode gate, then the N01–N05 pipeline. N06 checks the
+  specialties each edit touches. N07 lets only the active player build and
+  hands the turn on after a commit, a pass, a server-clock expiry or 30 s away.
+  N08 keeps one server world per competitor and evaluates attempts one world
+  at a time; rival blueprints stay hidden.
+- **Recovery (PRG-S09)** mode state, worlds, pending attempts and results
+  reload after a restart; a missed turn advance reconciles from the design
+  fingerprint.
+- **Client** `ModePanel` beside room access: host setup, lobby with ready,
+  roles HUD, turn queue with countdown, competition actions and the result
+  table, in all 9 languages. Server notices arrive as codes.
+- **Checks** 21 Worker mode tests (2/3/4-player turns, 2/4/12-player roles,
+  turns and competition with write counts), 13 shared rule tests, the panel
+  accessibility test and the room regression suite.
+- **Open** live 2/4/12-player acceptance on production rooms, production
+  CPU and bandwidth profiling, physical devices and screen readers. Live room
+  suites stay off local runs because of the Durable Object write quota.
+
+## 2026-12-11 — W14 / PRG-S10 security, abuse limits and write budget
+
+**Status: PARTIAL.** Merged to main:
+
+- [#1530](https://github.com/workbench-soft/workbench-soft.github.io/pull/1530): threat model, entry-point inventory, limits, retention and runbook in [13-security-operations](13-security-operations.md); quota spec entry.
+- [#1571](https://github.com/workbench-soft/workbench-soft.github.io/pull/1571): invalid-message budget per socket (32 burst, 4/s, close 1008); per-room checkpoint write budget (450 fast checkpoints a UTC day, then one per 30 s, about 3,100 rows a day for a room running all day instead of 21,600); burn-rate issue in `do-quota-alert.yml` when today's writes project past 100,000.
+- [#1602](https://github.com/workbench-soft/workbench-soft.github.io/pull/1602): `fast-check` fuzz tests for the peer message, edit envelope, run control, transport, inspection, saved-run, blueprint and room-record parsers and the private, fork and custom-mission body readers; nightly 10,000-case fuzz workflow; route security matrix over the real Worker entry (18 denied rows reach no Durable Object); `X-Frame-Options` and `frame-ancestors` on every static page.
+
+Local evidence: the new tests pass (budget 8, fuzz and route 31, script 6); a 4,000-case protocol fuzz passed. Delivery: #1771 broke the Games deploy gate (the pre-deploy binding check required `ROOM_CREATE_LIMIT` before the deploy that adds it); [#1814](https://github.com/workbench-soft/workbench-soft.github.io/pull/1814) checks it only after deploy. Games run 48792836334 on `6022a270` passed checks and deployed version `f510969f`, with all three rate-limit bindings confirmed. `games.workbench-soft.com` serves the hashed script policy, and five live pages loaded in Chromium with no policy violation. Kinetic browser quality fails on main for reasons outside W14: the `Balls` library locator since `e02c9682` and a progress text wait since W13 #1789.
+
+Later the same day:
+
+- [#1771](https://github.com/workbench-soft/workbench-soft.github.io/pull/1771): private room creation and forks limited to 20 a minute per source network (`ROOM_CREATE_LIMIT`, HMAC key, 429 with the message in all 9 languages); the deploy check requires the binding.
+- [#1786](https://github.com/workbench-soft/workbench-soft.github.io/pull/1786): `script-src 'self' 'wasm-unsafe-eval'`, the visit counter host and the SHA-256 of every built inline script. A local Worker served the build; six pages, the Kinetic editor included, loaded in Chromium with no policy violation.
+
+Open: production load, eviction and WAN gates, and live verification of the write budget and the room creation limit against daily analytics. #392 and #408 stay open.
+
+## 2026-12-11 — W12 custom-mission and community UI in 9 languages
+
+- **Errors** [#1737](https://github.com/workbench-soft/workbench-soft.github.io/pull/1737): shared rules and the custom and community clients throw `custom-error:<code>`; `customErrorText` shows them in the person's language (51 codes, 9 languages).
+- **Screens** authoring [#1733](https://github.com/workbench-soft/workbench-soft.github.io/pull/1733), sharing and publication [#1731](https://github.com/workbench-soft/workbench-soft.github.io/pull/1731), community [#1734](https://github.com/workbench-soft/workbench-soft.github.io/pull/1734) moved their text into `defineCopy` catalogues. The player screens PR was still in progress at this entry.
+- **Left** mechanism category names from `PARTS`, the "Custom" tab label in `CampaignTabs.tsx`, worker HTTP bodies (not shown on screen) and a look at each screen in a second language.
+
+## 2026-12-11 — W09 / N01–N05 collaboration core, PRG-S02/S04/S05
+
+Main `378f713c` contains every PR below; its [Games run 48762297777](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48762297777) passed checks and deploy.
+
+- **Room rules and gate** [#1567](https://github.com/workbench-soft/workbench-soft.github.io/pull/1567), [#1575](https://github.com/workbench-soft/workbench-soft.github.io/pull/1575): the owner sets who may run, reset and change the mission; every edit, run and transport command passes one gate (role, owner policy, mode rules). Rounds and turns belong to the N06–N08 mode record. Tests cover 2/4/12 concurrent members, 100 sequential edits, same-part conflicts, delete without resurrection, a failed commit retried once and simultaneous mission changes.
+- **Presence and soft leases** [#1596](https://github.com/workbench-soft/workbench-soft.github.io/pull/1596): selections and drags per seat, 8 s expiry, a notice on shared parts; no storage writes.
+- **Activity, named snapshots, roles** [#1729](https://github.com/workbench-soft/workbench-soft.github.io/pull/1729), [#1743](https://github.com/workbench-soft/workbench-soft.github.io/pull/1743): last 32 edits with who, what and when (0 extra rows), 8 snapshot slots (2 rows per save), announced restore with an automatic backup, read-only demotion and ownership transfer.
+- **Resume and stale frames** [#1598](https://github.com/workbench-soft/workbench-soft.github.io/pull/1598): the server answers resume from edit, run and transport receipts without writes; frames carry the round; clients drop other-round frames and request a snapshot on a gap.
+- **Offline outbox** [#1727](https://github.com/workbench-soft/workbench-soft.github.io/pull/1727): up to 32 queued single-part edits per room and participant in IndexedDB, sent one at a time; a reject turns the rest into drafts.
+- **Left** placement, group, history and fragment actions stay single-flight; edits cannot start while offline; the client run outbox sends no resume; PRG-S05 live restart/hibernation and 2/4/12 latency/rollback on production rooms stay with the daily CI sweep (#1450, #1459). Browser, device and screen-reader acceptance is **unverified**.
+
+## 2026-12-11 — W10 / PRG-S03 native secure profile credentials
+
+**Status: IMPLEMENTED — code merged; physical-device Keystore/Keychain acceptance pending.**
+Spec entry: [10-persistent-progress](10-persistent-progress.md) "2026-12-11".
+
+- **Storage** `@aparajita/capacitor-secure-storage` 8.0.1 keeps the guest profile
+  credential in the Android Keystore or iOS Keychain. Without the native plugin
+  the profile stays disabled and no request leaves the app.
+- **Transport** native profile calls use `CapacitorHttp` with a bearer
+  credential; the Worker adapter `machine-profile-bearer.ts` maps it to the
+  existing cookie path before ingress and returns new credentials in a header.
+  Requests carrying a cookie or a browser origin are refused.
+- **Scope** workshop link, unlink and owner recovery stay web-only; the app hides
+  those controls because native rooms join with anonymous sockets.
+- **Evidence** Vitest covers the adapter (rewrite, refusals, credential header),
+  the native transport and the credential store. The isolated native-bridge
+  acceptance still proves a bundle without the plugin never calls the API.
+
+**Unverified:** Keystore/Keychain behaviour on physical Android and iOS devices,
+native HTTP against production, and the Play Data safety update (in TODO.md).
+
+## 2026-12-12 — W12 connection budgets and translated UI deployed
+
+Main `6022a270` contains every W12 PR from 2026-12-11. Its
+[Games run 48792836334](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48792836334)
+passed site-lint, check (edge), check (games) and deploy.
+
+- **Connection budgets:** [#1730](https://github.com/workbench-soft/workbench-soft.github.io/pull/1730),
+  [#1735](https://github.com/workbench-soft/workbench-soft.github.io/pull/1735) and player connections
+  [#1788](https://github.com/workbench-soft/workbench-soft.github.io/pull/1788) are live.
+- **Languages:** custom-mission and community screens, including the player
+  ([#1738](https://github.com/workbench-soft/workbench-soft.github.io/pull/1738),
+  [#1777](https://github.com/workbench-soft/workbench-soft.github.io/pull/1777)), are live in 9 languages.
+- **Main repairs:** [#1810](https://github.com/workbench-soft/workbench-soft.github.io/pull/1810) updated the
+  time-limit notice test after #1776. [#1814](https://github.com/workbench-soft/workbench-soft.github.io/pull/1814)
+  moved the `ROOM_CREATE_LIMIT` check after the deploy, since #1771 had
+  blocked every deploy before wrangler started.
+- **Community:** the deploy log shows `community: disabled`, `listings: 0`.
+
+**Unverified:** physical-device and manual accessibility checks, and live
+community activation, which waits for the owner switch.
+
+## 2026-12-12 — W13 / A01, U01–U04 accessibility and 9 languages (#391)
+
+Every Kinetic string a person sees now ships in en, ru, de, fr, es, zh, ja, ko
+and nb, including server, run-issue and replay errors. About 60 W13 PRs merged
+from 2026-12-10 to 2026-12-12; the full list is on
+[#391](https://github.com/workbench-soft/workbench-soft.github.io/issues/391).
+
+- **Guards:** [#1531](https://github.com/workbench-soft/workbench-soft.github.io/pull/1531)
+  adds `defineCopy`, `catalog-sync.test.ts` (shape, placeholders, plural
+  arity, leftover English in every language) and the literal ratchet
+  `literal-ratchet.test.ts`. A new or changed string fails until all 9
+  languages ship. `part-text-copy.test.ts`, `part-terms-copy.test.ts` and
+  `mission-text.test.ts` do the same for part, setting and mission data.
+- **Picker:** [#1573](https://github.com/workbench-soft/workbench-soft.github.io/pull/1573)
+  adds the Language setting (`?lang=`, `wg-lang`, `<html lang>`), each option
+  marked with its own `lang`.
+- **Editor and components:** copy modules, editor modules and components in
+  groups g1–g6 (for example #1597, #1739, #1792, #1600, #1823, #1594, #1831,
+  #1741, #1798, #1599, #1838, #1802, #1842). The three Kinetic pages swap
+  their chrome through `page-chrome-copy.ts`.
+- **Server text:** [#1776](https://github.com/workbench-soft/workbench-soft.github.io/pull/1776),
+  [#1782](https://github.com/workbench-soft/workbench-soft.github.io/pull/1782) and
+  [#1791](https://github.com/workbench-soft/workbench-soft.github.io/pull/1791)
+  send codes beside the English Worker text; `server-text-copy.ts` and
+  `run-issue-copy.ts` map 37 server codes and 30 run issues on the client.
+- **Data:** 306 part kinds, 13 settings and 11 materials (#1774–#1830);
+  1,663 mission strings per language (#1841, #1845, #1850), with the Worker
+  serving curated construction hints in the client's language.
+- **Last sweep:** [#1853](https://github.com/workbench-soft/workbench-soft.github.io/pull/1853)
+  maps the replay capture errors and localizes part names in V2 hints.
+- **Literal count:** 2,337 counted literals at the start, 1,421 now. The rest
+  is English source data the catalogues and Worker read, Worker text no client
+  shows, caught internal errors and page meta; `specs/kinetic-localization.md`
+  breaks it down. The ratchet stops it from growing.
+- **Bugs fixed on the way:** `ArrangeRotation` cleared its draft only on the
+  English result; `CanvasConnectionAction` hard-coded `lang="en"`.
+- **WCAG automation:** `a11y:coverage` (`wbs-a11y check dom src/components/kinetic`) failed on 60 test files and 3 newer ones; #1855–#1858, #1877, #1878 and this PR give each rendered interaction its own `describe`, `beforeEach` and awaited axe test, and the Kinetic editor accessibility workflow now runs the gate. Logic-only suites moved to `src/kinetic`.
+- **Main repairs from W13:** #1797 (101-line Worker file), #1846 (optional
+  sensor mass in `signal-model.ts`), #1851 (de-DE starter smoke waited for the
+  English `RUNNING`).
+
+Evidence: Games checks and the Pages deploy passed on `7c15b073` (all string groups merged) and `c07a5002` (accessibility batches); main Games passed again on `2991f44c`.
+
+**Unverified:** native-speaker review of all 8 translations (machine and
+agent written), NVDA, VoiceOver and TalkBack spoken navigation and live
+announcements, Windows high-contrast themes on real hardware, and touch
+parity on physical phones and tablets. No screen was checked by a person in a
+second language.
+
+## 2026-12-12 — guest profiles, publication and community deleted
+
+[#1883](https://github.com/workbench-soft/workbench-soft.github.io/pull/1883)
+deleted the profile, publication, share link and community code.
+[#1884](https://github.com/workbench-soft/workbench-soft.github.io/pull/1884)
+restored a copy key that #1882 removed, which had blocked every deploy.
+[Games run 48974273568](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48974273568)
+on `b4faabe9` passed every check and deployed Worker version
+`5fd46563-c001-4549-81c3-15fd65c4e082`.
+
+- **Data:** the deploy has no `PROFILES` binding, so migration `v4` deleted
+  the `MachineProfile` class with every stored profile.
+- **Live:** `/games/kinetic-profile/` shows the removal notice,
+  `/games/kinetic-shared/` answers 404, and the profile API is gone.
+
+**Unverified:** physical-device checks of the Android and iOS builds without
+the secure storage plugin.

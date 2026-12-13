@@ -1,3 +1,4 @@
+import { selectionEditCopy } from './selection-edit-copy.ts';
 import { isToggleSwitch } from '../shared/machine-run-switch-events.ts';
 import { PARTS, type Link, type Part } from '../shared/machine.ts';
 import { partSettingParameters } from './part-setting-parameters.ts';
@@ -7,24 +8,25 @@ export type SelectionContextAction = 'fit' | 'connections' | 'settings';
 export function selectionContextModel(part: Part | undefined, links: readonly Link[], count: number, level: number) {
   if (!part || !count) return null;
   const spec = PARTS[part.kind];
+  const copy = selectionEditCopy();
   const connectionLabel =
     spec.transmission === 'belt'
-      ? 'Belt connections'
+      ? copy.belt
       : spec.transmission === 'gear' || spec.rack
-        ? 'Gear connections'
+        ? copy.gear
         : spec.pneumatic
-          ? 'Air connections'
+          ? copy.air
           : spec.signal
-            ? 'Signal connections'
-            : 'Connections';
+            ? copy.signal
+            : copy.links;
   const parameters = partSettingParameters(part.kind, level);
   const button = part.kind === 'manualButton';
   const settingsLabel = button
-    ? 'Pulse button controls'
+    ? copy.pulse
     : isToggleSwitch(part.kind)
-      ? 'Switch controls'
+      ? copy.switch
       : parameters.length
-        ? 'Part settings'
+        ? copy.settings
         : '';
   return {
     id: part.id,

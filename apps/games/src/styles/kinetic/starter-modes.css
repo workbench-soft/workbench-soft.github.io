@@ -9,7 +9,6 @@
   margin: 20px 0 10px;
   font-size: 17px;
 }
-.starter-mode-grid,
 .starter-example-grid {
   display: grid;
   gap: 12px;
@@ -75,7 +74,6 @@
   min-height: 44px;
 }
 @media (max-width: 620px) {
-  .starter-mode-grid,
   .starter-example-grid {
     grid-template-columns: 1fr;
   }

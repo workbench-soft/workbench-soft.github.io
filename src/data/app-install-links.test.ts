@@ -22,8 +22,8 @@ it('never offers a GitHub APK release as an iOS or web installation', () => {
   expect(installLinks(app, 'Web')).toEqual([]);
 });
 
-it('preserves official App Store links and keeps an astrology guide separate from web installation', () => {
+it('preserves official App Store links and opens the web sky, not the astrology guide, on the Web', () => {
   const app = publicApps().find((app) => app.id === 'skyaltar')!;
   expect(installLinks(app, 'iOS')[0].href).toContain('apps.apple.com/');
-  expect(installLinks(app, 'Web')).toEqual([]);
+  expect(installLinks(app, 'Web').map((link) => link.href)).toEqual(['/skyaltar/sky/']);
 });

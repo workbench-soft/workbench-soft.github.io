@@ -1,3 +1,4 @@
+import { openMissionTransitionWorkshop, joinFreeWorkshop } from './kinetic-free-workshop-fixture.ts';
 import assert from 'node:assert/strict';
 import { mkdir } from 'node:fs/promises';
 import type { Page } from 'playwright';
@@ -27,9 +28,9 @@ export async function runControlSmoke(source: Page) {
   try {
     if (process.env.KINETIC_SCREENSHOT_DIR) await mkdir(process.env.KINETIC_SCREENSHOT_DIR, { recursive: true });
     console.log('Run controls: native Step and speed on independent desktop and touch peers');
-    assert.equal((await a.goto(new URL('/games/kinetic/?new=1', source.url()).href))?.status(), 200);
+    await openMissionTransitionWorkshop(a, source.url());
     await runReady(a, watches[0]);
-    assert.equal((await b.goto(a.url()))?.status(), 200);
+    await joinFreeWorkshop(a, b);
     await runReady(b, watches[1]);
     assert.notEqual(watches[0].actors.at(-1), watches[1].actors.at(-1));
     await runBasicSmoke(a, b, watches);

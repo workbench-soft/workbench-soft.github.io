@@ -4,19 +4,19 @@ import { serializeControlledRun } from '../src/shared/machine-run-checkpoint.ts'
 import type { MachineRoomSession } from './machine-room-session.ts';
 import { uncommittedVictory } from './machine-run-control-view.ts';
 import { runSwitchEvents } from './machine-switch-journal.ts';
+import { SERVER_TEXT } from './machine-run-notices.ts';
 
 export async function captureRoomReplay(
   session: MachineRoomSession,
   command: Extract<InspectionCommand, { t: 'replay-request' }>,
 ) {
-  if (!session.controls.available || uncommittedVictory(session))
-    throw Error('Wait for the simulation to finish saving.');
+  if (!session.controls.available || uncommittedVictory(session)) throw Error(SERVER_TEXT.replaySaving);
   const { sim, record } = session;
   if (record.rev !== command.expectedRev || session.controls.revision !== command.expectedControlRev)
-    throw Error('The simulation changed. Capture its current run again.');
-  if (sim.running) throw Error('Pause the simulation before capturing a replay.');
-  if (!sim.clock.runId || !sim.clock.tick) throw Error('Run or Step the machine before capturing a replay.');
+    throw Error(SERVER_TEXT.replayChanged);
+  if (sim.running) throw Error(SERVER_TEXT.replayPause);
+  if (!sim.clock.runId || !sim.clock.tick) throw Error(SERVER_TEXT.replayRun);
   const saved = await serializeControlledRun(record, sim.clock, session.controls.revision, runSwitchEvents(sim.live));
-  if (!saved) throw Error('This run has no replayable checkpoint.');
+  if (!saved) throw Error(SERVER_TEXT.replayNoCheckpoint);
   return createReplayDocument(record, saved);
 }

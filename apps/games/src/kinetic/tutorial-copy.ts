@@ -1,5 +1,13 @@
-import { englishTutorial } from './tutorial-copy-en.ts';
-import { russianTutorial } from './tutorial-copy-ru.ts';
+import { defineCopy } from './i18n/define.ts';
+import en from './i18n/text/tutorial/en.ts';
+import ru from './i18n/text/tutorial/ru.ts';
+import de from './i18n/text/tutorial/de.ts';
+import fr from './i18n/text/tutorial/fr.ts';
+import es from './i18n/text/tutorial/es.ts';
+import zh from './i18n/text/tutorial/zh.ts';
+import ja from './i18n/text/tutorial/ja.ts';
+import ko from './i18n/text/tutorial/ko.ts';
+import nb from './i18n/text/tutorial/nb.ts';
 import type { TutorialStep } from './tutorial-steps.ts';
 import type { TutorialLanguage } from './tutorial-types.ts';
 
@@ -39,9 +47,13 @@ export type TutorialCopy = {
   preview: string;
   previewStop: string;
   allDone: string;
+  eyebrow: string;
+  keyboardTip: string;
   steps: Record<TutorialStep, { title: string; body: string; tip: string }>;
 };
 
-export function tutorialCopy(language: TutorialLanguage): TutorialCopy {
-  return language === 'ru' ? russianTutorial : englishTutorial;
+const resolve = defineCopy('tutorial', en, { ru, de, fr, es, zh, ja, ko, nb });
+
+export function tutorialCopy(language: TutorialLanguage): TutorialCopy & { lang: TutorialLanguage } {
+  return resolve(language);
 }

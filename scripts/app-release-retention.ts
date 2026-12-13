@@ -8,21 +8,27 @@ export type Release = {
   assets: Asset[];
 };
 
-type AppRelease = { release: Release; tag: string; channel: string; version: string; parts: number[] };
+type AppTag = { tag: string; channel: string; version: string; parts: number[] };
+type AppRelease = AppTag & { release: Release };
 export type RetentionGroup = { latest: AppRelease; old: AppRelease[] };
 
-function appRelease(release: Release): AppRelease | undefined {
-  const tag = release.tag_name;
+function appTag(tag: string): AppTag | undefined {
   const match = /^([a-z0-9][a-z0-9-]*)-v(\d+(?:\.\d+){1,3})$/.exec(tag);
-  if (!match || release.draft || release.prerelease || !release.published_at) return;
+  if (!match) return;
   const [, channel, version] = match;
   if (!channel || !version) return;
   const parts = version.split('.').map(Number);
   if (!parts.every(Number.isSafeInteger)) return;
-  return { release, tag, channel, version, parts };
+  return { tag, channel, version, parts };
 }
 
-function compare(left: AppRelease, right: AppRelease): number {
+function appRelease(release: Release): AppRelease | undefined {
+  if (release.draft || release.prerelease || !release.published_at) return;
+  const identity = appTag(release.tag_name);
+  return identity && { ...identity, release };
+}
+
+function compare(left: AppTag, right: AppTag): number {
   for (let index = 0; index < 4; index++) {
     const diff = (right.parts[index] ?? 0) - (left.parts[index] ?? 0);
     if (diff) return diff;
@@ -64,4 +70,14 @@ export function releasesToPrune(releases: Release[]): RetentionGroup[] {
     if (old.length) plan.push({ latest, old });
   }
   return plan;
+}
+
+export function awaitingReleaseAssets(releases: Release[], plan: RetentionGroup[], tag: string): boolean {
+  const published = appTag(tag);
+  if (!published) return false;
+  if (plan.some(({ latest }) => latest.channel === published.channel && compare(latest, published) <= 0)) return false;
+  return releases.some((release) => {
+    const previous = appRelease(release);
+    return previous?.channel === published.channel && compare(published, previous) < 0;
+  });
 }

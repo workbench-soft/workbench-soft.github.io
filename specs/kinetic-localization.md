@@ -46,6 +46,14 @@ errors reach the person through stable codes mapped to catalogue keys.
   literals per Kinetic source file and fails when a file holds more than
   `literal-baseline.json` allows. `node scripts/kinetic-i18n-baseline.ts
   --write` lowers the baseline once strings move to catalogues.
+- `apps/games/scripts/kinetic-mission-text.ts --write` extracts every
+  mission string a person reads into `src/kinetic/i18n/missions/en.json`, keyed
+  by mission id and field, and drops translations whose English changed.
+  Construction hints go to `missions/final/` for the Worker only;
+  `worker/machine-campaign-hint-text.ts` reads them by `lang`.
+  `src/kinetic/mission-text.ts` lazy-loads one `missions/<lang>.json`, and
+  `mission-level-text.ts` rebuilds generated titles and briefs from templates.
+  `mission-text.test.ts` fails on stale English or a gap in a finished language.
 
 ## Limits
 
@@ -93,3 +101,71 @@ errors reach the person through stable codes mapped to catalogue keys.
   baseline in each.
 - **Docs** `specs/kinetic-studio/08-status.md`, `11-task-register.md` and
   `apps/games/docs/kinetic-editor-accessibility.md`.
+
+### 2026-12-11 Translate the custom-mission and community UI (W12, #390)
+
+- **Why** the custom-mission and community screens predate the W13
+  catalogues and still show English in every language.
+- **Errors** shared rules and the custom and community clients throw
+  `custom-error:<code>`. `customErrorText` in
+  `src/kinetic/custom-error-copy.ts` maps those codes, the existing
+  `custom-objective:` codes and terrain run codes to the person's language.
+  Text from other validators passes through unchanged, as
+  `objectiveErrorText` and `localRunIssue` already do.
+- **Screens** each `Custom*`, `Community*`, `use-custom-*` and
+  `use-community-*` module reads its text from a `defineCopy` catalogue.
+  Language data sits in `src/kinetic/i18n/text/<catalogue>/` once a module
+  would pass 100 lines.
+- **Steps** this entry first, then the error codes and one PR per screen
+  group (authoring, player, sharing and publication, community), each
+  lowering `literal-baseline.json`.
+- **Docs** `specs/kinetic-studio/08-status.md` and the W12 line of
+  `11-task-register.md`.
+
+### 2026-12-11 Worker text in the person's language (W13 g7, #391)
+
+- **Why** the Worker sends English notices, recovery text and limit replies.
+  The translations rule asks for a stable code and a client mapper.
+- **Changes** `src/kinetic/i18n/text/server/<lang>.ts` holds the text by code;
+  the Worker imports the English file, so both sides share one source.
+  Notices carry `code` beside the English `message` for older clients.
+  `src/kinetic/server-text-copy.ts` maps a code, then a known English text,
+  to the person's language, and shows a translated "Something went wrong. Try
+  again." for unknown text.
+- **Replay and history** replay and inspection errors carry a code; an
+  internal replay failure answers `replayFailed`. History labels come from the
+  same English file and show in the person's language in Undo and Redo.
+- **Run issues** the shared validators return English from
+  `src/kinetic/i18n/text/run-issue/en.ts`; `localRunIssue` maps it through
+  `src/kinetic/run-issue-copy.ts`, so the Run warning, the run notice and
+  custom errors show the person's language.
+- **Left** HTTP error bodies the client only reads by status, close reasons and
+  storage invariant errors stay English: no client shows them.
+
+### 2026-12-11 Mission text in 9 languages (W13 g8b, #391)
+
+- **Why** mission titles, briefs, hints and twists come from data the Worker
+  also verifies and fingerprints, so the English source stays as it is.
+- **Changes** an extraction script writes `missions/en.json`; display sites
+  read titles, briefs, hints and campaign cards through `mission-text.ts`.
+  Each language lands in its own PR and then joins `COMPLETE_LANGS`.
+- **Done** all 9 languages ship; `COMPLETE_LANGS` lists them all. The Worker
+  serves the curated construction hint from `missions/final/<lang>.json` when
+  the client sends `lang`.
+- **Left** part names inside generated V2 placement hints follow the part
+  catalogue; native-speaker review of the machine translations stays open.
+
+### 2026-12-12 Close the W13 string sweep (#391)
+
+- **Why** the last sweep of main found four replay capture errors with no
+  catalogue key, and generated V2 hints still named parts in English.
+- **Changes** `replay-studio-copy.ts` maps the four `replay-capture.ts` errors
+  in 9 languages, with `replay-capture-text.test.ts`. `mission-v2-text.ts`
+  turns each English part name in a V2 placement or wiring hint into the
+  catalogue name through `partName()`.
+- **Counted literals left (1,421)** English source data that the catalogues
+  and the Worker read (`src/shared`, 1,008), Worker text no client shows (310:
+  HTTP bodies the client replaces, invariant errors, close reasons, logs),
+  internal errors that callers catch and replace (94 in `src/kinetic`), the
+  page `<title>` and meta text, and the party room page. The ratchet keeps the
+  count from growing.

@@ -1,6 +1,7 @@
 import type { BlueprintBackup } from '../shared/machine-blueprint-backup.ts';
 import { isParticipant } from '../shared/machine-participant.ts';
 import { roomEndpoint, privateRoom } from './room-address.ts';
+import { privateRoomLimitCopy } from './private-room-limit-copy.ts';
 
 export async function post(path: string, data: object = {}) {
   const response = await fetch(path, {
@@ -10,6 +11,7 @@ export async function post(path: string, data: object = {}) {
     signal: AbortSignal.timeout(10000),
     body: JSON.stringify(data),
   });
+  if (response.status === 429) throw new Error(privateRoomLimitCopy().limit);
   if (!response.ok) throw new Error('Room request failed (' + response.status + ').');
   return response;
 }
@@ -53,4 +55,12 @@ export async function getRoster(room: string) {
 
 export async function revokeMember(room: string, participantId: string) {
   await post(roomEndpoint(room) + '/revoke', { participantId });
+}
+
+export async function changeMemberRole(room: string, participantId: string, role: 'editor' | 'viewer') {
+  await post(roomEndpoint(room) + '/role', { participantId, role });
+}
+
+export async function transferOwnership(room: string, participantId: string) {
+  await post(roomEndpoint(room) + '/transfer', { participantId });
 }

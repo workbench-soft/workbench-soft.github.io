@@ -67,3 +67,66 @@ socket's handler drops every message once a newer socket replaced it
   (`src/kinetic/run-frame-filter.ts`).
 - **Rounds** once connected, a snapshot from an older round sequence than the
   one on screen is dropped.
+
+## Offline outbox
+
+Each participant keeps up to 32 design edits per room in an ordered IndexedDB
+queue (`src/kinetic/outbox-queue.ts`). The client sends one at a time and
+keeps each until the room's durable answer and the matching snapshot arrive.
+
+- **What queues** moving, rotating, deleting, placing by drop, connecting and
+  disconnecting single parts MAY queue behind an edit in flight. Group, history,
+  fragment and placement actions still wait for the queue to empty.
+- **Rebase** a queued edit expects the revision right after its predecessor.
+  When the predecessor lands at exactly that revision, the next edit keeps it;
+  otherwise the room answers a conflict.
+- **Conflicts** a refused edit and every edit behind it become drafts under
+  **Saved rejected edits**, marked as queued behind a refused edit. They are
+  not sent again by themselves.
+- **Reconnect** the client sends `resume` with every waiting command ID. A
+  committed command settles, an unknown one built at or after `horizonRev` is
+  sent again, and an older unknown one becomes a draft with an explanation.
+  Without an answer in 3 seconds (an older Worker) the client replays the head
+  command exactly, as before.
+- **Status** the save status shows how many edits wait to send.
+- **Upgrade** a single pending command saved by an earlier build reads as a
+  queue of one.
+- **Not yet** new edits are refused while the socket is closed; edits queued
+  before a disconnect or a reload stay and send after reconnect.
+
+## Room activity
+
+**Room activity** under **Your edit history** lists the last 32 edits: who,
+what and when. People show by their place in the room list and their role,
+such as "Member 2 · Editor", and your own edits read "You". Nobody sees
+another person's internal id. The list rides on the edit the room already
+saves, so it costs no extra storage writes.
+
+## Named snapshots
+
+Type a name of up to 40 characters and press **Save snapshot**. The room keeps
+the 8 newest and shows who saved each one and when. Saving and restoring follow
+the **Design reset** rule, so the owner may keep them to themselves.
+
+- **Restore** asks you to confirm, then tells everyone in the room before and
+  after. The room first saves the current design as "Before restoring …", so
+  later work stays recoverable. Restoring is refused while the machine runs.
+  A snapshot of another mission also needs the **Mission change** rule.
+- **Open as new workshop** copies the snapshot into a new private workshop you
+  own, and leaves the shared room as it is.
+- **Undo** entries that a restore overlaps turn blocked rather than rolling
+  anyone's edit back.
+
+## Roles
+
+The owner manages each person under **Participants**:
+
+- **Make read-only** turns an editor into a viewer. **Allow editing** turns
+  them back. The change applies to their next command without a reconnect,
+  and their controls update with a notice.
+- **Make owner** hands the room to another member after a confirm. You stay in
+  the room as an editor.
+- **Revoke** removes a person and disconnects them.
+
+The owner's own role never changes from the list, so the room always keeps one
+owner. The room checks every change again on the server.

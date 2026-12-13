@@ -1,38 +1,33 @@
 import { WORLD, type Part } from '../../shared/machine.ts';
 import { suggestedCustomBuildArea, type CustomBuildArea } from '../../shared/machine-custom-build-area.ts';
+import { customAuthoringCopy } from '../../kinetic/custom-authoring-copy.ts';
 
 type Props = {
   parts: readonly Part[];
   area?: CustomBuildArea;
   onChange: (area: CustomBuildArea | undefined) => void;
 };
-const fields = [
-  ['minX', 'Minimum X (px)'],
-  ['maxX', 'Maximum X (px)'],
-  ['minY', 'Minimum Y (px)'],
-  ['maxY', 'Maximum Y (px)'],
-] as const;
+const fields = ['minX', 'maxX', 'minY', 'maxY'] as const;
 
 export function CustomMissionBuildArea({ parts, area, onChange }: Props) {
+  const t = customAuthoringCopy();
   return (
-    <fieldset>
-      <legend>Construction area</legend>
+    <fieldset lang={t.lang}>
+      <legend>{t.areaLegend}</legend>
       <label>
         <input
           type="checkbox"
           checked={area !== undefined}
           onChange={(event) => onChange(event.currentTarget.checked ? suggestedCustomBuildArea(parts) : undefined)}
         />
-        Restrict added part centres
+        {t.areaToggle}
       </label>
       {area && (
         <>
-          <p>
-            Only added part centres must be inside this rectangle. Locked parts and simulated movement are unrestricted.
-          </p>
-          {fields.map(([key, label]) => (
+          <p>{t.areaHelp}</p>
+          {fields.map((key) => (
             <label key={key}>
-              {label}
+              {t[key]}
               <input
                 type="number"
                 name={'build-' + key}

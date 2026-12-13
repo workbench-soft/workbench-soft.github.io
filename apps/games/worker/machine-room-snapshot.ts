@@ -1,6 +1,7 @@
 import { roomState } from './machine-room-state.ts';
 import type { MachineRoomSession } from './machine-room-session.ts';
 import { runControlCapabilities, uncommittedVictory } from './machine-run-control-view.ts';
+import { recordsView } from './machine-room-records.ts';
 
 export type SnapshotPeers = {
   sockets(): WebSocket[];
@@ -25,7 +26,7 @@ export function sendRoomSnapshot(session: MachineRoomSession, peers: SnapshotPee
     if (!summaries.has(actorId)) summaries.set(actorId, session.history.view(session.record, actorId));
     const history = summaries.get(actorId);
     try {
-      peers.send({ ...state, ...(history ? { history } : {}) }, ws);
+      peers.send({ ...state, ...recordsView(session, actorId), ...(history ? { history } : {}) }, ws);
     } catch {
       try {
         ws.close(1011, 'Socket unavailable');

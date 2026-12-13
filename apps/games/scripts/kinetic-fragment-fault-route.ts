@@ -1,3 +1,4 @@
+import { workshopSocket } from './kinetic-free-workshop-fixture.ts';
 import type { Page } from 'playwright';
 import { recordHistory, type HistoryCommand, type HistoryWatch } from './kinetic-history-observer.ts';
 
@@ -20,13 +21,15 @@ export async function fragmentFaultRoute(page: Page, watch: HistoryWatch) {
     dropped: false,
     holdInsert: false,
   };
-  await page.routeWebSocket('**/games/ws/machine/*', async (socket) => {
+  await page.routeWebSocket(workshopSocket, async (socket) => {
     if (faults.offline) return socket.close({ code: 1012, reason: 'Fragment outage acceptance' });
     const server = socket.connectToServer();
     faults.disconnect = () => socket.close({ code: 1012, reason: 'Fragment outage acceptance' });
     socket.onMessage((message) => {
       const value = JSON.parse(String(message));
       recordHistory(watch, 'sent', message);
+      // Model a legacy Worker: recovery must replay the saved envelope when resume is not supported.
+      if (value.t === 'resume') return;
       if (value.t === 'edit-command' && value.edit?.t === 'insert-fragment') {
         if (faults.dropInsert && !faults.original) faults.original = value;
         if (faults.holdInsert && !faults.held) {

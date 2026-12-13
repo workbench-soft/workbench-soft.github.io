@@ -1,4 +1,7 @@
 import { cableCatalogueSmoke } from './kinetic-cable-catalogue-smoke.ts';
+import { campaignSessionSmoke } from './kinetic-campaign-session-smoke.ts';
+import { mainMenuSmoke } from './kinetic-main-menu-smoke.ts';
+import { responsiveMainMenu } from './kinetic-main-menu-responsive.ts';
 import type { Browser } from 'playwright';
 import { cameraSmoke } from './kinetic-camera-smoke.ts';
 import { mechanicalSnapSmoke } from './kinetic-mechanical-snap-smoke.ts';
@@ -18,6 +21,7 @@ import { savedGroupsSmoke } from './kinetic-saved-groups-smoke.ts';
 import { collaborationShard } from './kinetic-smoke-collaboration.ts';
 import { walledSmoke } from './kinetic-walled-smoke.ts';
 import { depthSmoke } from './kinetic-depth-smoke.ts';
+import { walled3dSmoke } from './kinetic-walled3d-smoke.ts';
 
 type Shard = (browser: Browser, origin: string) => Promise<void>;
 
@@ -45,6 +49,9 @@ export const smokeShards: Record<string, Shard> = {
       await arrangeSmoke(a);
     });
     await savedGroupsSmoke(browser, origin);
+    await responsiveMainMenu(browser, origin);
+    await mainMenuSmoke(browser, origin);
+    await campaignSessionSmoke(browser, origin);
   },
   async catalogue(browser, origin) {
     await withSmokePages(browser, origin, async (a, b) => {
@@ -52,6 +59,7 @@ export const smokeShards: Record<string, Shard> = {
       await cableCatalogueSmoke(a, b);
       await walledSmoke(a);
       await depthSmoke(a, b);
+      await walled3dSmoke(a);
     });
   },
 };

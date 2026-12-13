@@ -7,24 +7,11 @@ import {
   HISTORY_BYTE_LIMIT,
   historyBytes,
 } from './machine-history-limits.ts';
+import { historyLabels, type HistoryOperation } from './machine-history-labels.ts';
+
+export { historyLabels, type HistoryOperation };
 
 export const HISTORY_KEY = 'room-edit-history-v1';
-export const historyLabels = {
-  put: 'Add part',
-  edit: 'Edit part',
-  delete: 'Delete part',
-  link: 'Connect parts',
-  unlink: 'Remove connection',
-  disconnect: 'Disconnect part',
-  'translate-parts': 'Move selection',
-  'delete-parts': 'Delete selection',
-  'insert-fragment': 'Insert selection',
-  'duplicate-parts': 'Duplicate selection',
-  'arrange-parts': 'Arrange selection',
-  'save-part-group': 'Group selection',
-  'remove-part-group': 'Ungroup parts',
-} as const;
-export type HistoryOperation = keyof typeof historyLabels;
 export type HistoryEntry = {
   id: string;
   actorId: string;
@@ -51,17 +38,9 @@ function entry(value: unknown, rev: number): HistoryEntry | undefined {
   )
     return;
   const patch = decodeHistoryPatch(item.patch);
-  return patch
-    ? {
-        id: item.id,
-        actorId: item.actorId,
-        rev: item.rev,
-        operation: item.operation,
-        undone: item.undone,
-        blocked: item.blocked,
-        patch,
-      }
-    : undefined;
+  if (!patch) return undefined;
+  const { id, actorId, operation, undone, blocked } = item;
+  return { id, actorId, rev: item.rev, operation, undone, blocked, patch };
 }
 
 export function decodeHistory(value: unknown, rev: number, level: number, hash: string): HistoryRecord | undefined {

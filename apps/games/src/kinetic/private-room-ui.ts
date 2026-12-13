@@ -1,3 +1,4 @@
+import { editNoticeCopy } from './edit-notice-copy.ts';
 import { h, render } from 'preact';
 import type { EditorState } from './state.ts';
 import { el } from './dom.ts';
@@ -13,6 +14,7 @@ import { revealPanel } from './panel-ui.ts';
 import { localRoom } from './local-route.ts';
 import { roomPolicy, sendPolicy } from './room-policy-state.ts';
 import { consumeTogether } from './together-launch.ts';
+import { updateModePanel } from './mode-ui.ts';
 
 const rendered = new WeakMap<EditorState, string>();
 
@@ -32,9 +34,9 @@ async function share(s: EditorState) {
   const invite = roomLink(new URL('/games/kinetic/', 'https://games.workbench-soft.com'), s.room);
   try {
     await navigator.clipboard.writeText(invite.href);
-    updateFeedback('notice', 'Invite copied. Anyone with the link can edit.');
+    updateFeedback('notice', editNoticeCopy().inviteCopied);
   } catch {
-    prompt('Copy invite link', invite.href);
+    prompt(editNoticeCopy().copyInvite, invite.href);
   }
 }
 
@@ -46,6 +48,7 @@ export function updateRoomAccess(s: EditorState) {
   const policy = roomPolicy(s);
   const key = JSON.stringify([secure, role, s.room, policy]);
   consumeTogether(s, share);
+  updateModePanel(s);
   if (rendered.get(s) === key) return;
   render(
     h(RoomAccess, {

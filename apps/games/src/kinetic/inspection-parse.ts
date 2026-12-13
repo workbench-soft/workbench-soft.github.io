@@ -69,7 +69,7 @@ export function parseInspectionFrame(value: unknown): InspectionFrame | undefine
 }
 export function inspectionError(value: unknown) {
   if (!value || typeof value !== 'object') return;
-  const v = value as { t: string; v: number; requestId: string; message: string };
+  const v = value as { t: string; v: number; requestId: string; message: string; code?: unknown };
   if (
     v.t === 'inspection-error' &&
     v.v === 1 &&

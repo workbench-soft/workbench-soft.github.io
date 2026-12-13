@@ -6,20 +6,18 @@ import { arrangementContext, arrangementModel } from './arrange-model.ts';
 import { readSaveStatus } from './save-status-state.ts';
 import { updateFeedback } from './feedback-ui.ts';
 import { cancelPointers } from './pointer-edit.ts';
+import { arrangeCopy } from './arrange-copy.ts';
 
 export function commitArrangement(s: EditorState, command: ArrangeParts, expected: string) {
   const model = arrangementModel(s, readSaveStatus(s));
-  const reason =
-    expected !== arrangementContext(s)
-      ? 'The selection or workshop changed. Review it before arranging again.'
-      : model.reason;
+  const reason = expected !== arrangementContext(s) ? arrangeCopy().changed : model.reason;
   if (reason) return { sent: false, message: reason };
   const plan = planArrangement(s.design, s.level, command);
   if (!plan.design) return { sent: false, message: plan.reason! };
   const sent = s.send(command);
   return {
     sent,
-    message: sent ? 'Selection arrangement sent.' : 'Arrangement was not sent. Review the selection and try again.',
+    message: sent ? arrangeCopy().sent : arrangeCopy().notSent,
   };
 }
 
@@ -30,7 +28,7 @@ export function performArrangement(s: EditorState, operation: ArrangeOperation, 
     updateFeedback('notice', reason);
     return reason;
   }
-  cancelPointers(s, 'Move cancelled before arranging the selection.');
+  cancelPointers(s, arrangeCopy().moveCancelled);
   const result = commitArrangement(s, command, expected);
   updateFeedback('notice', result.message);
   return result.message;

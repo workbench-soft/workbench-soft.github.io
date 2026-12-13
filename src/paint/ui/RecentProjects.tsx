@@ -1,4 +1,4 @@
-import { memo } from 'react';
+import { memo, useLayoutEffect, useRef } from 'react';
 import { useStore } from 'zustand';
 import type { StoreApi } from 'zustand/vanilla';
 import type { RecentAction, RecentEntry, RecentRowsState } from './recent-projects-types';
@@ -10,8 +10,20 @@ const RecentProject = memo(function RecentProject({
   busy,
   runAction,
 }: RecentEntry & { busy: boolean; runAction: RecentAction }) {
+  const row = useRef<HTMLLIElement>(null);
+  useLayoutEffect(() => {
+    const element = row.current;
+    return () => {
+      if (!element?.contains(element.ownerDocument.activeElement)) return;
+      const target =
+        element.nextElementSibling?.querySelector('button') ||
+        element.previousElementSibling?.querySelector('button') ||
+        element.ownerDocument.getElementById('recentClose');
+      target?.focus();
+    };
+  }, []);
   return (
-    <li>
+    <li ref={row}>
       <button
         type="button"
         className="recent-open"

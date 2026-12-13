@@ -1,4 +1,5 @@
 import { Component } from 'preact';
+import { partsPanelCopy } from './parts-panel-copy.ts';
 
 // Existing Preact islands own their children; panel changes never reconcile them.
 export class PartsLibrary extends Component {
@@ -6,16 +7,14 @@ export class PartsLibrary extends Component {
     return false;
   }
   render() {
+    const t = partsPanelCopy();
     return (
       <div class="panel-body">
         <div id="parts-library" class="library-content"></div>
-        <div class="connect">
-          <span class="eyebrow">02 / CONNECT</span>
+        <div class="connect" lang={t.lang}>
+          <span class="eyebrow">{t.connectStep}</span>
           <div id="link-tool-panel"></div>
-          <p>
-            Pick two compatible parts. Wire sensors and relays, mesh gears at touching distance, or connect two
-            separated pulleys with a belt.
-          </p>
+          <p>{t.connectHelp}</p>
         </div>
       </div>
     );

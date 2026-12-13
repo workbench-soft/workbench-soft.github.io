@@ -8,6 +8,9 @@ import { fieldDescription } from './field-description.ts';
 import { locked } from '../shared/machine-levels.ts';
 import { pneumaticDescription } from './pneumatic-inspector.ts';
 import { shapedSpec } from '../shared/machine-part-shape.ts';
+import { partName } from './part-name.ts';
+import { fill } from './i18n/define.ts';
+import { partMotionCopy } from './part-motion-copy.ts';
 
 export type SelectionOption = { id: string; label: string };
 export type SelectionDetails = {
@@ -22,59 +25,58 @@ export type SelectionDetails = {
 export function selectionOptions(parts: Part[]): SelectionOption[] {
   return parts.map((part, i) => ({
     id: part.id,
-    label: i + 1 + '. ' + PARTS[part.kind].name + (locked(part.id) ? ' (locked)' : ''),
+    label:
+      i +
+      1 +
+      '. ' +
+      (locked(part.id) ? fill(partMotionCopy().locked, { name: partName(part.kind) }) : partName(part.kind)),
   }));
 }
 
 function movement(part: Part, links: readonly Link[]): string {
   const { kind } = part;
   const p: PartSpec = PARTS[kind];
+  const t = partMotionCopy();
   const pneumatic = pneumaticDescription(part);
   if (pneumatic) return pneumatic;
   const field = fieldDescription(kind);
   if (field) return field;
   if (p.buoyancy) {
-    return `Buoyant · ${p.buoyancy.lift} N lift · ${p.buoyancy.drag} N/(m/s) drag · ${p.buoyancy.maxForce} N force limit`;
+    return fill(t.buoyant, { lift: p.buoyancy.lift, drag: p.buoyancy.drag, max: p.buoyancy.maxForce });
   }
   if (p.spring) {
     const frequency = part.springFrequency ?? p.spring.frequency;
     const damping = part.springDamping ?? p.spring.damping;
-    return `Spring (${frequency} Hz, damping ${damping})`;
+    return fill(t.spring, { frequency, damping });
   }
   const winch = winchMovement(part, links);
   if (winch) return winch;
-  if (p.weldMount)
-    return p.slide ? 'Rigid lift · ' + (part.slideTravel ?? p.slide.travel) + ' px travel' : 'Rigid mounting bracket';
-  if (p.rack) return 'Rack · pinion-driven, 120 px travel';
+  if (p.weldMount) return p.slide ? fill(t.rigidLift, { travel: part.slideTravel ?? p.slide.travel }) : t.bracket;
+  if (p.rack) return t.rack;
   if (p.slide) {
     const travel = part.slideTravel ?? p.slide.travel;
-    const motion = p.reciprocating ? 'Cycling slide' : p.slide.speed ? 'Powered slide' : 'Free slide';
-    return motion + ` (${travel} px travel)`;
+    const motion = p.reciprocating ? t.cycling : p.slide.speed ? t.powered : t.free;
+    return fill(t.slide, { motion, travel });
   }
   if (p.releaseLatch) return latchSummary(part.kind);
   const pivot = pivotDescription(p);
   if (pivot) return pivot;
-  if (p.clutchTorque !== undefined)
-    return (
-      'Friction clutch · ' +
-      (part.clutchTorque ?? p.clutchTorque) +
-      ' N m per belt at clutch shaft · HIGH engages, LOW releases'
-    );
-  if (p.clutch) return 'Clutch · high engages, low releases';
+  if (p.clutchTorque !== undefined) return fill(t.frictionClutch, { torque: part.clutchTorque ?? p.clutchTorque });
+  if (p.clutch) return t.clutch;
   if (p.transmission && p.drive !== undefined) {
     const speed = part.driveSpeed ?? p.drive;
     const torque = part.driveTorque ?? p.driveTorque ?? 120;
-    return `Drive (${speed} rad/s, ${torque} N m maximum)`;
+    return fill(t.drive, { speed, torque });
   }
-  if (p.transmission || p.pivot) return 'Pivoting';
-  if (p.motor !== undefined) return 'Motor-driven';
-  if (p.signal === 'sensor') return 'Sensor';
-  if (p.signal === 'button') return 'Pulse button · 6 ticks (0.1 s) · automatic release';
-  if (p.compliant) return 'Spring plate · ' + p.compliant.travel + ' px travel · ' + p.compliant.frequency + ' Hz';
-  if (p.oneWay) return 'One-way support · cargo passes through the unmarked side';
+  if (p.transmission || p.pivot) return t.pivoting;
+  if (p.motor !== undefined) return t.motor;
+  if (p.signal === 'sensor') return t.sensor;
+  if (p.signal === 'button') return t.button;
+  if (p.compliant) return fill(t.springPlate, { travel: p.compliant.travel, frequency: p.compliant.frequency });
+  if (p.oneWay) return t.oneWay;
   if (p.massOffsetX !== undefined)
-    return 'Dynamic · centre of mass ' + Math.abs(p.massOffsetX) + ' px ' + (p.massOffsetX < 0 ? 'left' : 'right');
-  return p.fixed ? 'Fixed' : 'Dynamic';
+    return fill(p.massOffsetX < 0 ? t.massLeft : t.massRight, { offset: Math.abs(p.massOffsetX) });
+  return p.fixed ? t.fixed : t.dynamic;
 }
 
 export function selectionDetails(part: Part | undefined, links: readonly Link[] = []): SelectionDetails | null {
@@ -82,9 +84,9 @@ export function selectionDetails(part: Part | undefined, links: readonly Link[] 
   const p = shapedSpec(part);
   const contract = mechanismContract(part.kind);
   return {
-    name: contract.displayName,
+    name: partName(part.kind),
     locked: locked(part.id),
-    size: p.w + ' × ' + p.h + ' px',
+    size: fill(partMotionCopy().size, { w: p.w, h: p.h }),
     movement: movement(part, links),
     friction: contract.material.friction,
     restitution: contract.material.restitution,

@@ -3,19 +3,21 @@ import { cpSync, readFileSync, writeFileSync } from 'node:fs';
 import { BASE, DEFAULT_SITE } from '../src/shared/paths.ts';
 import { writeOfflineWorker } from './kinetic-offline-assets.ts';
 import { markKineticRelease } from './kinetic-release-markup.ts';
-import { STATIC_HEADERS } from './kinetic-static-headers.ts';
+import { staticHeaders } from './kinetic-static-headers.ts';
+import { builtScriptPolicy } from './kinetic-script-policy.ts';
 
 // The production smoke compares the live static build with the deployed Games commit.
 // Local builds have no release identity; do not invent one from a possibly dirty checkout.
 const releaseCommit = process.env.GITHUB_SHA ?? null;
 if (releaseCommit !== null && !/^[a-f0-9]{40}$/.test(releaseCommit)) throw Error('Invalid release commit');
 writeFileSync('dist/games/kinetic/release.json', JSON.stringify({ schemaVersion: 1, commit: releaseCommit }) + '\n');
-for (const page of ['kinetic', 'kinetic-profile', 'kinetic-shared']) {
+for (const page of ['kinetic', 'kinetic-profile']) {
   const path = 'dist/games/' + page + '/index.html';
   writeFileSync(path, markKineticRelease(readFileSync(path, 'utf8'), releaseCommit));
 }
 
-writeFileSync('dist/_headers', STATIC_HEADERS);
+// Pages are final here, so the inline script hashes match what the Worker serves.
+writeFileSync('dist/_headers', staticHeaders(builtScriptPolicy()));
 
 // Crawlers read robots.txt at the domain root. Cloudflare adds its content signals above these lines.
 const site = process.env.PUBLIC_SITE_URL ?? DEFAULT_SITE;

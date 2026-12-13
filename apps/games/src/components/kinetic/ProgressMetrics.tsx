@@ -1,4 +1,6 @@
 import type { CreditSyncStatus } from '../../kinetic/campaign-credit-sync.ts';
+import { countText } from './count-text.ts';
+import { progressPanelCopy } from './progress-panel-copy.ts';
 
 type CampaignProps = {
   completed: number | null;
@@ -9,21 +11,20 @@ type CampaignProps = {
 };
 
 export function CampaignProgress({ completed, shared, verified, status, onRefresh }: CampaignProps) {
+  const t = progressPanelCopy();
   return (
     <>
-      <output id="campaign-progress">
-        {completed === null
-          ? 'Current mission progress is stored in your room.'
-          : completed + ' missions completed on this device'}
-        {verified !== undefined && <span> · {verified} personal completions verified in this room</span>}
-        {shared !== undefined && <span> · {shared} missions completed in this room</span>}
-        {status === 'syncing' && <span> · Synchronizing personal progress…</span>}
-        {status === 'retrying' && <span> · Personal progress sync delayed; retrying automatically.</span>}
-        {status === 'unavailable' && <span> · Personal progress sync unavailable. Room progress is retained.</span>}
+      <output id="campaign-progress" lang={t.lang}>
+        {completed === null ? t.inRoom : countText(t.lang, completed, t.onDevice)}
+        {verified !== undefined && <span> · {countText(t.lang, verified, t.verified)}</span>}
+        {shared !== undefined && <span> · {countText(t.lang, shared, t.sharedRoom)}</span>}
+        {status === 'syncing' && <span> · {t.syncing}</span>}
+        {status === 'retrying' && <span> · {t.retrying}</span>}
+        {status === 'unavailable' && <span> · {t.unavailable}</span>}
       </output>
       {onRefresh && (
         <button type="button" disabled={status === 'syncing'} onClick={onRefresh}>
-          Refresh personal progress
+          {t.refresh}
         </button>
       )}
     </>
@@ -31,9 +32,10 @@ export function CampaignProgress({ completed, shared, verified, status, onRefres
 }
 
 export function PartBudget({ used, budget }: { used: number; budget: number }) {
+  const t = progressPanelCopy();
   return (
-    <div class="field">
-      Parts <output id="count">{used + ' / ' + budget}</output>
+    <div class="field" lang={t.lang}>
+      {t.parts} <output id="count">{used + ' / ' + budget}</output>
     </div>
   );
 }

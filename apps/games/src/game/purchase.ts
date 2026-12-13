@@ -4,6 +4,10 @@ import { isNative } from './platform.ts';
 import { load, save } from './storage.ts';
 
 export const REMOVE_ADS = 'remove_ads';
+/** App Store product ids are unique across the account, and tickalot holds remove_ads there. */
+export const IOS_REMOVE_ADS = 'games_remove_ads';
+
+const ios = () => (globalThis as { Capacitor?: { getPlatform(): string } }).Capacitor?.getPlatform() === 'ios';
 
 type Bought = { productIdentifier: string; purchaseState?: string };
 
@@ -12,7 +16,7 @@ export const adsRemoved = signal(load('adsRemoved') === '1');
 
 /** Play reports a paid purchase with state "1"; StoreKit leaves the state out. */
 export const owns = (purchases: Bought[]): boolean =>
-  purchases.some((p) => p.productIdentifier === REMOVE_ADS && (p.purchaseState ?? '1') === '1');
+  purchases.some((p) => [REMOVE_ADS, IOS_REMOVE_ADS].includes(p.productIdentifier) && (p.purchaseState ?? '1') === '1');
 
 function keep(on: boolean): void {
   adsRemoved.value = on;
@@ -53,7 +57,7 @@ export async function buyRemoveAds(): Promise<void> {
     const bought = await (
       await plugin()
     ).purchaseProduct({
-      productIdentifier: REMOVE_ADS,
+      productIdentifier: ios() ? IOS_REMOVE_ADS : REMOVE_ADS,
       productType: PURCHASE_TYPE.INAPP,
     });
     if (owns([bought])) keep(true);

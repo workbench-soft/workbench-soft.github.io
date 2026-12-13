@@ -1,6 +1,7 @@
 import { PARTS, type Blueprint, type Link, type Part } from './machine.ts';
 import { hasSpringAnchor } from './machine-spring-ports.ts';
 import { loosePayload } from './machine-rope-rules.ts';
+import RUN_ISSUE from '../kinetic/i18n/text/run-issue/en.ts';
 
 export const DEFAULT_SPRING = { frequency: 3, damping: 0.55 };
 export function springProfile(a: Part, b: Part) {
@@ -38,16 +39,16 @@ export function makeSpringLink(a: Part, b: Part, links: Link[], id: string): Lin
 
 export function springRunIssue(design: Blueprint, budget: number): string | undefined {
   const springs = design.links.filter((l) => !l.type);
-  if (springs.length > budget) return 'Remove excess spring connections before running.';
+  if (springs.length > budget) return RUN_ISSUE.excessSprings;
   const parts = new Map(design.parts.map((p) => [p.id, p]));
   const anchors = new Set<string>();
   for (const link of springs) {
     const a = parts.get(link.from);
     const b = parts.get(link.to);
-    if (!a || !b || !validSpringEndpoints(a, b)) return 'Repair incompatible spring endpoints before running.';
+    if (!a || !b || !validSpringEndpoints(a, b)) return RUN_ISSUE.repairSprings;
     const anchor = springAnchor(a, b);
     if (!anchor) continue;
-    if (anchors.has(anchor.id)) return 'Use only one spring per suspension anchor before running.';
+    if (anchors.has(anchor.id)) return RUN_ISSUE.oneSpringPerAnchor;
     anchors.add(anchor.id);
   }
 }

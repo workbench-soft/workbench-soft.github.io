@@ -53,7 +53,7 @@ export function calibrationMs(rounds = 7) {
     for (let i = 1; i < 400_000; i++) sink += Math.sin(i) * Math.sqrt(i) + (i % 7);
     times.push(performance.now() - begin);
   }
-  if (!Number.isFinite(sink)) throw new Error('Calibration overflowed');
+  if (!Number.isFinite(sink)) throw new RangeError('calibration overflowed');
   times.sort((a, b) => a - b);
   return Math.max(0.001, times[Math.floor(times.length / 2)]!);
 }

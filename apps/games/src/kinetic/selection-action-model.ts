@@ -1,3 +1,4 @@
+import { fill } from './i18n/define.ts';
 import { LIMIT, WORLD, type Part } from '../shared/machine.ts';
 import { inventorySnapshot } from '../shared/machine-inventory.ts';
 import { locked, partBudget, usedParts } from '../shared/machine-levels.ts';
@@ -7,10 +8,11 @@ import type { SaveStatus } from './save-status.ts';
 import type { EditorState } from './state.ts';
 import { groupActionModel } from './group-action-plan.ts';
 import { runBlocked } from './run-control-state.ts';
+import { connectionsText, partsText, selectionEditCopy } from './selection-edit-copy.ts';
 
 export type SelectionAction = 'copy' | 'paste' | 'duplicate' | 'delete';
-export const partCount = (count: number) => `${count} ${count === 1 ? 'part' : 'parts'}`;
-export const connectionCount = (count: number) => `${count} ${count === 1 ? 'connection' : 'connections'}`;
+/** Kept for callers outside this file; counts read in the page language. */
+export { partsText as partCount, connectionsText as connectionCount } from './selection-edit-copy.ts';
 
 export function selectedEditableParts(s: Pick<EditorState, 'design' | 'selected' | 'selectedIds'>) {
   const ids = new Set(selectionIds(s));
@@ -19,29 +21,24 @@ export function selectedEditableParts(s: Pick<EditorState, 'design' | 'selected'
 }
 
 export function selectionEditReason(s: EditorState, status?: SaveStatus) {
-  if (!s.connected)
-    return s.localSend ? 'Reopen the local project before changing parts.' : 'Reconnect before changing the selection.';
-  if (runBlocked(s)) return 'Wait for the saved simulation action before changing the selection.';
-  if (s.phase !== 'edit') return 'Reset the simulation before changing parts.';
+  const copy = selectionEditCopy();
+  if (!s.connected) return s.localSend ? copy.reopenLocal : copy.reconnect;
+  if (runBlocked(s)) return copy.runPending;
+  if (s.phase !== 'edit') return copy.reset;
   if (s.localSend)
-    return status === 'local-saved'
-      ? ''
-      : status === 'local-saving'
-        ? 'Wait for the local project to finish saving.'
-        : 'Recover or reopen the local project before changing parts.';
-  if (!s.member) return 'Room membership is required to change parts.';
-  if (s.member.role === 'viewer') return 'View-only members can copy parts but cannot change the workshop.';
-  if (!supportsFragmentEdits(s.revision))
-    return 'Selection editing is unavailable in this room. Reconnect to check support.';
-  if (status === 'error') return 'Local edit storage is unavailable. Reload before editing.';
-  if (!status || status === 'loading') return 'Opening local edit storage before editing.';
-  if (!['saved', 'conflict', 'rejected'].includes(status)) return 'Wait for the pending edit to be confirmed.';
+    return status === 'local-saved' ? '' : status === 'local-saving' ? copy.localSaving : copy.localRecover;
+  if (!s.member) return copy.membership;
+  if (s.member.role === 'viewer') return copy.viewer;
+  if (!supportsFragmentEdits(s.revision)) return copy.protocol;
+  if (status === 'error') return copy.storageError;
+  if (!status || status === 'loading') return copy.storageOpening;
+  if (!['saved', 'conflict', 'rejected'].includes(status)) return copy.pending;
   return '';
 }
 
 function duplicateLimit(s: EditorState, parts: Part[], links: number) {
   if (parts.some((part) => Math.abs(part.x + 24) > WORLD || Math.abs(part.y + 24) > WORLD))
-    return 'The whole selection must fit 24 px right and down inside the workshop to duplicate.';
+    return selectionEditCopy().fit;
   const available = inventorySnapshot(s.design.parts, s.level);
   const counts = new Map<Part['kind'], number>();
   for (const part of parts) counts.set(part.kind, (counts.get(part.kind) ?? 0) + 1);
@@ -50,7 +47,7 @@ function duplicateLimit(s: EditorState, parts: Part[], links: number) {
     [...counts].some(([kind, count]) => count > available(kind)) ||
     s.design.links.length + links > LIMIT
   )
-    return 'There is not enough room or available inventory to duplicate the whole selection.';
+    return selectionEditCopy().noRoom;
   return '';
 }
 
@@ -60,7 +57,7 @@ export function selectionActionModel(s: EditorState, status?: SaveStatus, busy =
   const ids = new Set(parts.map((part) => part.id));
   const internal = s.design.links.filter((link) => ids.has(link.from) && ids.has(link.to)).length;
   const external = s.design.links.filter((link) => ids.has(link.from) !== ids.has(link.to)).length;
-  const selectionReason = parts.length ? '' : 'Select one or more editable parts to copy, duplicate or delete.';
+  const selectionReason = parts.length ? '' : selectionEditCopy().selectParts;
   const editReason = selectionEditReason(s, status);
   const group = parts.length > 1 ? groupActionModel(s, status) : undefined;
   const duplicateReason = simulationPending
@@ -78,10 +75,10 @@ export function selectionActionModel(s: EditorState, status?: SaveStatus, busy =
         : group.deleteReason
       : editReason || selectionReason;
   const copyNote = parts.length
-    ? `${partCount(parts.length)} · ${connectionCount(internal)} inside the selection. ` +
+    ? fill(selectionEditCopy().inside, { parts: partsText(parts.length), connections: connectionsText(internal) }) +
       (external
-        ? `${connectionCount(external)} to other parts will be left out of copies.`
-        : 'Copies keep all internal connections.')
+        ? fill(selectionEditCopy().external, { connections: connectionsText(external) })
+        : selectionEditCopy().keepsAll)
     : selectionReason;
   return {
     count: parts.length,

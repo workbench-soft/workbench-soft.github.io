@@ -1,4 +1,5 @@
-import { PARTS, type Part } from '../../shared/machine.ts';
+import type { Part } from '../../shared/machine.ts';
+import { partName } from '../../kinetic/part-name.ts';
 import type { Goal } from '../../shared/machine-level-types.ts';
 import { objectiveCopy } from '../../kinetic/custom-objective-copy.ts';
 
@@ -14,7 +15,7 @@ export function CustomObjectiveList({ parts, goals }: Props) {
       <ul>
         {goals.slice(1).map((goal) => {
           const part = parts.find((candidate) => candidate.id === goal.id);
-          const name = part ? PARTS[part.kind].name : goal.id;
+          const name = part ? partName(part.kind, copy.lang) : goal.id;
           const values = { part: name, x: Math.round(goal.x), y: Math.round(goal.y) };
           return <li key={goal.id}>{copy.format(goal.kind === 'topple' ? 'toppleLine' : 'deliverLine', values)}</li>;
         })}

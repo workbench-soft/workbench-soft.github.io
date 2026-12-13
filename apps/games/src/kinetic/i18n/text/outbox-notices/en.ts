@@ -1,0 +1,18 @@
+export default {
+  offlineUnsupported: 'Offline reopening is unavailable in this browser. Export projects to keep a backup.',
+  offlinePreparing: 'Preparing files for offline projects…',
+  offlineNotReady: 'Offline files are not ready. Keep this page open or retry online.',
+  offlinePending: 'An offline update is pending. Close Kinetic tabs and reopen online to finish it.',
+  offlineReady: 'Local projects are ready to reopen and run offline.',
+  offlineIncomplete: 'Offline files are incomplete. Reopen online to prepare them.',
+  offlineFailed: 'Offline files could not be saved. Local project export is still available.',
+  rejected: 'Edit rejected. Your original change was retained locally.',
+  storageReload: 'Local edit storage is unavailable. Reload to recover pending edits before editing again.',
+  resetFirst: 'Reset the simulation before changing the blueprint.',
+  waitRun: 'Wait for the saved simulation action to finish before changing the workshop.',
+  otherTab: 'Another tab has a pending edit. Please retry after synchronization.',
+  storageError: 'Local edit storage is unavailable. Reload before editing.',
+  protocol: 'Room edit protocol is unavailable. Reconnect before editing.',
+  waiting: 'Waiting for local command storage or the previous edit. Please try again.',
+  notQueued: 'Edit could not be queued. Review your change and try again.',
+};

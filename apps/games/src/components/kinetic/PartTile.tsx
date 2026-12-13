@@ -1,5 +1,5 @@
 import type { Kind } from '../../shared/machine.ts';
-import { partName } from '../../kinetic/part-name.ts';
+import { partDetail, partName } from '../../kinetic/part-name.ts';
 import type { LibraryRow } from '../../kinetic/library-model.ts';
 import { PartIcon } from './PartIcon.tsx';
 import { beginPartDrag } from '../../kinetic/library-drop.ts';
@@ -29,7 +29,7 @@ export function PartTile({ row, selected, favorite, visible, canEdit, onSelect, 
         data-kind={kind}
         aria-pressed={selected}
         aria-describedby={'part-purpose-' + kind + ' part-material-' + kind}
-        title={purpose}
+        title={partDetail(kind) ?? purpose}
         hidden={!visible}
         disabled={!canEdit || !allowed || available === 0}
         draggable={canEdit && allowed && available > 0 && visible}

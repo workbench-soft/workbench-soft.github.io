@@ -1,43 +1,51 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { PARTS, type Part } from '../../shared/machine.ts';
+import type { Part } from '../../shared/machine.ts';
+import type { ReferenceWire as Wire } from '../../shared/machine-puzzle-builder.ts';
+import { CustomPlayerConnections } from './CustomPlayerConnections.tsx';
 import type { PlayerChallenge } from '../../shared/machine-custom-player.ts';
 import { useCustomPlayer } from './use-custom-player.ts';
 import { CustomPlayerPlacement } from './CustomPlayerPlacement.tsx';
-import { CustomPlayerSave } from './CustomPlayerSave.tsx';
 import { CustomPlayerStartingParts } from './CustomPlayerStartingParts.tsx';
 import { CustomPlayerPartList } from './CustomPlayerPartList.tsx';
 import { CustomPlayerRecoveryStatus } from './CustomPlayerRecoveryStatus.tsx';
 import { CustomPlayerPreview } from './CustomPlayerPreview.tsx';
-import { CustomPlayerSearch } from './CustomPlayerSearch.tsx';
+import { CustomPlayerActions } from './CustomPlayerActions.tsx';
+import { CustomPlayerReveal } from './CustomPlayerReveal.tsx';
+import { customPlayerCopy, playerBrief } from './custom-player-copy.ts';
+import { fill } from '../../kinetic/i18n/define.ts';
 
 type Props = {
   challenge: PlayerChallenge;
   initial?: Part[];
+  initialWires?: Wire[];
   onClose: () => void;
-  onRemix?: (placed: readonly Part[]) => void;
+  onRemix?: (placed: readonly Part[], wires: readonly Wire[]) => void;
 };
 
-export function CustomPlayerPanel({ challenge, initial, onClose, onRemix }: Props) {
-  const { placed, message, busy, place, change, run, cancel, recovery } = useCustomPlayer(challenge, initial);
+export function CustomPlayerPanel({ challenge, initial, initialWires, onClose, onRemix }: Props) {
+  const player = useCustomPlayer(challenge, initial, initialWires);
+  const { placed, wires, message, busy, place, change, connect, run, cancel, recovery } = player;
   const [editing, setEditing] = useState<Part>();
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => heading.current?.focus(), []);
-  const goal = challenge.level.goals[0];
+  const t = customPlayerCopy();
   return (
     <>
       <h3 ref={heading} tabIndex={-1}>
         {challenge.level.title}
       </h3>
       <p>{challenge.level.description}</p>
-      {challenge.sourceRevisionId && <p>Remix of revision: {challenge.sourceRevisionId}</p>}
-      <p>
-        Deliver {PARTS[challenge.level.parts.find((p) => p.id === goal.id)!.kind].name} to ({goal.x}, {goal.y}). Maximum{' '}
-        {challenge.maxTicks / 60} seconds. Parts used: {placed.length} / {challenge.level.budget}.
-      </p>
+      {challenge.sourceRevisionId && <p>{fill(t.remixOf, { id: challenge.sourceRevisionId })}</p>}
+      <p>{playerBrief(challenge, placed.length)}</p>
       <CustomPlayerPreview challenge={challenge} placed={placed} />
       <CustomPlayerStartingParts parts={challenge.level.parts} />
+      <CustomPlayerReveal
+        challenge={challenge}
+        disabled={busy}
+        onLoad={(parts) => change(parts, challenge.solutionWires ?? [])}
+      />
       <fieldset disabled={busy}>
-        <legend>Build your attempt</legend>
+        <legend>{t.build}</legend>
         <CustomPlayerPartList
           placed={placed}
           onEdit={setEditing}
@@ -53,45 +61,24 @@ export function CustomPlayerPanel({ challenge, initial, onClose, onRemix }: Prop
           onPlace={place}
           onCancel={() => setEditing(undefined)}
         />
+        <CustomPlayerConnections challenge={challenge} placed={placed} wires={wires} onChange={connect} />
         <button
           type="button"
           disabled={!placed.length}
           onClick={() => {
-            if (change([])) setEditing(undefined);
+            if (change([], [])) setEditing(undefined);
           }}
         >
-          Clear added parts
+          {t.clear}
         </button>
       </fieldset>
-      <div class="campaign-actions">
-        <button type="button" disabled={busy} onClick={() => void run()}>
-          Test construction
-        </button>
-        <CustomPlayerSearch challenge={challenge} placed={placed} busy={busy} onSearch={() => void run(true)} />
-        {busy && (
-          <button type="button" onClick={cancel}>
-            Cancel test
-          </button>
-        )}
-        <CustomPlayerSave challenge={challenge} placed={placed} disabled={busy} />
-        {onRemix && (
-          <button
-            type="button"
-            disabled={busy || !placed.length || recovery.state.kind === 'saving'}
-            onClick={() => onRemix(placed)}
-          >
-            Create private remix draft
-          </button>
-        )}
-        <button type="button" disabled={recovery.state.kind === 'saving'} onClick={onClose}>
-          {recovery.state.kind === 'failed' ? 'Close and discard unsaved changes' : 'Close player attempt'}
-        </button>
-      </div>
+      <CustomPlayerActions
+        {...{ challenge, placed, wires, busy, run, cancel, onClose, onRemix }}
+        recovery={recovery.state.kind}
+      />
       <output aria-live="polite">{message}</output>
       <CustomPlayerRecoveryStatus recovery={recovery} placed={placed} />
-      <p>
-        Use checkpoints or export for permanent copies. Recovery stays on this device. No campaign credit is awarded.
-      </p>
+      <p>{t.note}</p>
     </>
   );
 }

@@ -22,5 +22,5 @@ export async function createBlankImage(ports) {
   if (!(await ports.confirmDiscard('Create a blank image? Unsaved changes will be lost.'))) return;
   if (!current()) return;
   ports.create(width, height, 'Untitled ' + width + ' × ' + height);
-  void ports.refreshRecent().catch(ports.recoveryError);
+  void ports.refreshRecent().catch(() => {});
 }

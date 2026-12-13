@@ -1,5 +1,6 @@
 import { WORLD } from './machine.ts';
 import { isMissionRecord, matchesMissionValue } from './machine-custom-canonical.ts';
+import { customError } from './machine-custom-error.ts';
 
 export type CustomBuildArea = { minX: number; minY: number; maxX: number; maxY: number };
 export const FULL_BUILD_AREA: Readonly<CustomBuildArea> = {
@@ -28,7 +29,7 @@ export function isCustomBuildArea(value: unknown): value is CustomBuildArea {
 // Unrestricted legacy missions omit this field.
 export function customBuildArea(value: unknown): CustomBuildArea | undefined {
   if (value === undefined) return;
-  if (!isCustomBuildArea(value)) throw Error('Enter a valid construction area within the workshop bounds.');
+  if (!isCustomBuildArea(value)) throw customError('buildArea');
   if (matchesMissionValue(value, FULL_BUILD_AREA)) return;
   const { minX, minY, maxX, maxY } = value;
   return { minX, minY, maxX, maxY };
@@ -41,8 +42,7 @@ export function withinCustomBuildArea(area: CustomBuildArea | undefined, point: 
 }
 
 export function requireCustomBuildPositions(area: CustomBuildArea | undefined, parts: readonly Position[]) {
-  if (parts.some((part) => !withinCustomBuildArea(area, part)))
-    throw Error('Place added part centres inside the construction area.');
+  if (parts.some((part) => !withinCustomBuildArea(area, part))) throw customError('buildPlace');
 }
 
 export function suggestedCustomBuildArea(parts: readonly Position[]): CustomBuildArea {

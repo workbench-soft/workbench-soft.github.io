@@ -32,7 +32,7 @@ const advanced: Arch['features'] = {
   Settings:
     'Små verdier ligger i nøkkel og verdi-lageret til expo-sqlite og lastes ved oppstart. NAS-passordet ligger i den sikre lagringen.',
   'Duplicates on the NAS':
-    'En spørring mot indeksen grupperer NAS-filer etter opptakstid og størrelse. En bytesammenligning over WebDAV bekrefter hvert par før kopien går til papirkurven på NAS-en.',
+    'Indeksen grupperer NAS-filer etter opptakstid og størrelse. Den valgfrie NAS-indeksereren sjekker innholdet med SHA-256. Appen sammenligner filene bytevis over WebDAV når indeksereren er utilgjengelig.',
   Updates:
     'En delt oppdateringspakke leser siste GitHub-utgivelse og åpner Android-installasjonen. Google Play-versjonen bytter den ut med tomme erstatninger.',
   'Light, blur and fonts':

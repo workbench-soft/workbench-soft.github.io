@@ -1,25 +1,36 @@
-import { STEP, type Body } from '../machine.ts';
+import { STEP, type Body, type Link } from '../machine.ts';
 import { rapier } from './rapier-load.ts';
-import { adoptSpatialWorld, spatialSimulation, spatialUpdater, writeBack } from './spatial-world.ts';
+import { adoptSpatialWorld, spatialSimulation, writeBack } from './spatial-world.ts';
+import { spatialUpdater } from './spatial-updater.ts';
+import { spatialTerrainObserver } from './spatial-terrain-observer.ts';
+import { packSpatialSnapshot, unpackSpatialSnapshot } from './spatial-snapshot-format.ts';
+import { restoreSensorFlags } from './spatial-sensor-state.ts';
+import { restoreSignalExtras } from './spatial-signal-snapshot.ts';
 
-/** Full solver state, contacts and warm starts included. */
+/** Full solver state, contacts, warm starts and sensor state included. */
 export function takeSpatialSnapshot(items: Body[]): Uint8Array {
-  return spatialSimulation(items).world.takeSnapshot();
+  return packSpatialSnapshot(items, spatialSimulation(items).world.takeSnapshot());
 }
 
 /** Restores a snapshot into the run that took it and writes the restored pose back to the models. */
-export function restoreSpatialSnapshot(items: Body[], bytes: Uint8Array) {
+export function restoreSpatialSnapshot(items: Body[], bytes: Uint8Array, links: Link[] = []) {
+  const { solver, flags, extras } = unpackSpatialSnapshot(items, bytes);
   const R = rapier();
-  const previous = spatialSimulation(items);
-  const world = R.World.restoreSnapshot(bytes);
+  const previous = spatialSimulation(items, links);
+  const world = R.World.restoreSnapshot(solver);
   world.timestep = STEP;
   const entries = previous.entries.map(({ model, body }) => ({ model, body: world.getRigidBody(body.handle) }));
+  restoreSensorFlags(items, flags);
+  restoreSignalExtras(items, extras);
   adoptSpatialWorld(items, {
     world,
     entries,
     events: new R.EventQueue(true),
     colliders: previous.colliders,
-    update: spatialUpdater(world, entries, items, previous.colliders),
+    links: previous.links,
+    update: spatialUpdater(world, entries, items, previous.colliders, previous.links),
+    doors: previous.doors,
+    observe: spatialTerrainObserver(world, entries, items, previous.doors, previous.colliders),
   });
   for (const entry of entries) writeBack(entry);
 }

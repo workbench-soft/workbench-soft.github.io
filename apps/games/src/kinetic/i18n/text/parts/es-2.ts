@@ -1,0 +1,71 @@
+import type { PartTexts } from '../../../part-text-copy.ts';
+
+export default {
+  grip: ['Pista adherente', 'Una pista fija con mucha fricción que evita deslizamientos.'],
+  ice: ['Tobogán de hielo', 'Una pista fija con muy poca fricción para deslizarse con facilidad.'],
+  shortBeam: ['Viga corta', 'Una plataforma fija corta que sostiene cargas sobre un hueco pequeño.'],
+  longBeam: ['Viga larga', 'Una plataforma fija larga que sostiene cargas sobre un hueco más ancho.'],
+  wall: ['Pared', 'Una barrera fija y alta que frena y desvía las cargas en movimiento.'],
+  ropeAnchor: [
+    'Anclaje de cuerda',
+    'Conéctalo a una carga suelta. La cuerda mantiene su longitud inicial como máximo y nunca empuja.',
+  ],
+  peg: ['Clavija de acero', 'Un pequeño obstáculo fijo de acero que desvía las cargas en movimiento.'],
+  post: ['Poste de goma', 'Un obstáculo fijo de goma que hace rebotar las cargas en movimiento.'],
+  trampoline: ['Cama elástica', 'Una superficie fija y ancha que hace botar las cargas que chocan con ella.'],
+  cushion: ['Cojín de impacto', 'Una superficie fija casi sin rebote que suaviza los choques.'],
+  hamster: ['Rueda de hámster', 'Una rueda con motor que gira sobre su eje fijo para mover cargas.'],
+  reverseWheel: ['Rueda inversa', 'Una rueda con motor que gira al revés que la rueda motriz.'],
+  fastWheel: ['Rodillo rápido', 'Un rodillo pequeño con motor que gira más rápido que la rueda motriz.'],
+  slowWheel: ['Rodillo de fuerza', 'Un rodillo grande con motor que gira más despacio que la rueda motriz.'],
+  reverseArm: ['Brazo inverso', 'Un brazo con motor que gira al revés que el brazo motriz.'],
+  longArm: ['Manivela', 'Un brazo largo con motor que gira despacio y barre un área mayor.'],
+  spinner: ['Molinete', 'Un brazo corto con motor que gira rápido sobre su eje fijo.'],
+  conveyor: ['Cinta transportadora', 'Lleva los objetos sobre su superficie en movimiento.'],
+  reverseBelt: ['Cinta inversa', 'Lleva los objetos en sentido contrario.'],
+  magnet: ['Electroimán', 'Atrae las bolas de acero y las pesas de hierro cercanas.'],
+  fan: ['Soplador', 'Empuja con aire los objetos en movimiento cercanos.'],
+  lever: ['Palanca con eje', 'Gira sobre su eje central fijo bajo el peso de los objetos.'],
+  seesaw: ['Balancín largo', 'Una palanca equilibrada más larga con pivote central.'],
+  steelMagnet: ['Imán de acero', 'Solo atrae bolas de acero, hasta 160 px y 100 N.'],
+  ironMagnet: ['Imán de hierro', 'Solo atrae pesas de hierro, hasta 280 px y 150 N.'],
+  narrowFan: ['Soplador estrecho', 'Chorro de aire concentrado: 280 px, cono de 60°, hasta 90 N.'],
+  wideFan: ['Soplador ancho', 'Chorro de aire amplio: 160 px, cono de 120°, hasta 65 N.'],
+  precisionJet: ['Chorro de precisión', 'Un cono de aire largo de 40° llega a 320 px con hasta 95 N.'],
+  gentleFan: ['Soplador suave', 'Un chorro de aire corto y amplio llega a 120 px con hasta 28 N.'],
+  mixedMetalRepeller: ['Repulsor de metales', 'Aleja bolas de acero y pesas de hierro hasta 190 px, con hasta 110 N.'],
+  switchedSteelMagnet: ['Imán de acero conmutado', 'Imán solo para acero, activo con HIGH en el cable.'],
+  switchedNarrowFan: ['Soplador estrecho conmutado', 'Chorro de aire concentrado, activo con HIGH en el cable.'],
+  steelRepeller: [
+    'Repulsor de acero',
+    'Solo repele bolas de acero, hasta 160 px y 100 N. Las flechas hacia fuera muestran la dirección de la fuerza.',
+  ],
+  ironRepeller: [
+    'Repulsor de hierro',
+    'Solo repele pesas de hierro, hasta 280 px y 150 N. No afecta a otros materiales.',
+  ],
+  switchedSteelRepeller: [
+    'Repulsor de acero conmutado',
+    'Repele bolas de acero mientras el cable está en HIGH. En LOW o sin cable, el campo se apaga.',
+  ],
+  switchedIronRepeller: [
+    'Repulsor de hierro conmutado',
+    'Repele pesas de hierro mientras el cable está en HIGH. En LOW o sin cable, el campo se apaga.',
+  ],
+  balloon: [
+    'Globo',
+    'Sube con 12 N de empuje. La resistencia del aire limita la velocidad. Una carga ligera unida con un resorte sube, una pesada lo arrastra hacia abajo.',
+  ],
+  airCompressor: [
+    'Compresor de aire',
+    'Suministro de aire regulado a 120 kPa. Conecta SALIDA AIRE a una válvula o un cilindro con una manguera.',
+  ],
+  strongCompressor: [
+    'Compresor de alta presión',
+    'El suministro regulado a 240 kPa duplica la fuerza del cilindro. Cuatro mangueras de salida como máximo.',
+  ],
+  airValve: [
+    'Válvula de purga',
+    'HIGH une ENTRADA AIRE con SALIDA AIRE. En LOW o sin cable cierra el suministro y purga la presión de después.',
+  ],
+} satisfies PartTexts;

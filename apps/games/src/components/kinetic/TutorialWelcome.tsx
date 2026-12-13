@@ -35,12 +35,12 @@ export function TutorialWelcome({ session, copy, request, onStart, onResume, onW
     <dialog
       ref={dialog}
       class="tutorial-dialog"
-      aria-labelledby="starter-heading"
-      lang={session.language === 'ru' ? 'ru' : navigator.language}
+      aria-labelledby="landing-title"
+      lang={session.language}
       onClose={closed}
     >
       <div class="tutorial-dialog-head">
-        <span class="eyebrow">KINETIC / START HERE</span>
+        <span class="eyebrow">{copy.eyebrow}</span>
         <button type="button" disabled={busy} onClick={close}>
           {copy.close}
         </button>
@@ -55,11 +55,9 @@ export function TutorialWelcome({ session, copy, request, onStart, onResume, onW
       />
       <TutorialReset key={request} session={session} busy={busy} />
       <StarterModes
-        language={session.language === 'ru' ? 'ru' : navigator.language}
+        language={session.language}
         busy={busy || !session.canLeave}
         onLearn={() => void start()}
-        onCampaign={campaign}
-        onBlank={() => void start((current) => onWorkshop('blank', current))}
         onExample={(example) => void start((current) => onWorkshop(example, current))}
       />
       <details class="starter-guide-options" lang={session.language}>

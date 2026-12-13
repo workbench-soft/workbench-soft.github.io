@@ -2,7 +2,8 @@ import { localRunStatus, type LocalSimulationContext } from './local-simulation-
 import { restoreLocalSimulation, finishLocalSimulation } from './local-simulation-rollback.ts';
 import { showSaveStatus } from './save-status-ui.ts';
 import { updateFeedback } from './feedback-ui.ts';
-import { SLOW_RUN_NOTICE } from './local-run-compatibility.ts';
+import { slowRunNotice } from './local-run-compatibility.ts';
+import { localRunCopy } from './local-run-copy.ts';
 
 export async function persistLocalSimulation(context: LocalSimulationContext) {
   const run = context.run,
@@ -32,9 +33,9 @@ export function advanceLocalSimulation(context: LocalSimulationContext, now = pe
   context.previous = now;
   if (elapsed > 2000) {
     run.pause();
-    updateFeedback('notice', 'Simulation paused after this tab was suspended. Resume when you are ready.');
+    updateFeedback('notice', localRunCopy().suspended);
   } else run.advance(elapsed);
-  if (run.overloaded) updateFeedback('notice', SLOW_RUN_NOTICE);
+  if (run.overloaded) updateFeedback('notice', slowRunNotice());
   if (run.phase !== 'running') void persistLocalSimulation(context);
   else {
     if (publish) context.show();

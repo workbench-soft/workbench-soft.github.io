@@ -1,5 +1,8 @@
 import { useState } from 'preact/hooks';
 import type { LocalDraft } from '../../kinetic/local-draft-record.ts';
+import { countText } from './count-text.ts';
+import { fill } from '../../kinetic/i18n/define.ts';
+import { localDraftsCopy } from './local-drafts-copy.ts';
 
 type Props = {
   id: string;
@@ -10,11 +13,12 @@ type Props = {
   act: (action: () => Promise<void>) => Promise<void>;
 };
 export function LocalDraftHistory(p: Props) {
+  const t = localDraftsCopy();
   const [snapshots, setSnapshots] = useState<LocalDraft[]>([]);
   const [selected, setSelected] = useState('');
   const [loaded, setLoaded] = useState(false);
   return (
-    <div>
+    <div lang={t.lang}>
       <button
         type="button"
         disabled={p.busy}
@@ -26,23 +30,27 @@ export function LocalDraftHistory(p: Props) {
           })
         }
       >
-        Show saved revisions
+        {t.showRevisions}
       </button>
-      {loaded && !snapshots.length && <p>No earlier saved revisions are available.</p>}
+      {loaded && !snapshots.length && <p>{t.noRevisions}</p>}
       {!!snapshots.length && (
         <>
           <label>
-            Saved revision
+            {t.savedRevision}
             <select
-              aria-label="Saved revision"
+              aria-label={t.savedRevision}
               value={selected}
               disabled={p.busy}
               onChange={(event) => setSelected(event.currentTarget.value)}
             >
-              <option value="">Choose a saved revision</option>
+              <option value="">{t.chooseRevision}</option>
               {snapshots.map((draft) => (
                 <option key={draft.revision} value={draft.revision}>
-                  Revision {draft.revision} · {draft.backup.name} · {draft.backup.design.parts.length} parts
+                  {fill(t.revisionOption, {
+                    revision: draft.revision,
+                    name: draft.backup.name,
+                    parts: countText(t.lang, draft.backup.design.parts.length, t.parts),
+                  })}
                 </option>
               ))}
             </select>
@@ -51,7 +59,7 @@ export function LocalDraftHistory(p: Props) {
             type="button"
             disabled={p.busy || selected === '' || Number(selected) === p.revision}
             onClick={() => {
-              if (confirm('Restore this saved revision? The current design will remain in revision history.'))
+              if (confirm(t.restoreConfirm))
                 void p.act(async () => {
                   await p.onRestore(Number(selected));
                   setSnapshots([]);
@@ -60,7 +68,7 @@ export function LocalDraftHistory(p: Props) {
                 });
             }}
           >
-            Restore saved revision
+            {t.restore}
           </button>
         </>
       )}

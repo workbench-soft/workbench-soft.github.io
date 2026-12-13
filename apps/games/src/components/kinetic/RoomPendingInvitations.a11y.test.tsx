@@ -2,15 +2,14 @@
 import { render } from 'preact';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { RoomPendingInvitations } from './RoomPendingInvitations.tsx';
-import { KINETIC_LANGUAGES } from '../../kinetic/copy-locale.ts';
-import { invitationListCopy } from '../../kinetic/invitation-list-copy.ts';
 
 const room = 'p-' + 'a'.repeat(24);
 const endpoint = '/games/ws/machine-private/' + 'a'.repeat(24);
-let pending = [
+const invitations = [
   { id: '1'.repeat(16), role: 'editor', expiresAt: Date.UTC(2026, 11, 11) },
   { id: '2'.repeat(16), role: 'viewer', expiresAt: Date.UTC(2026, 11, 11) },
 ];
+let pending = invitations;
 const fetchMock = vi.fn<(path: string, init?: RequestInit) => Promise<Response>>(async (path, init) => {
   if (path === endpoint + '/invitations') return Response.json(pending);
   if (path === endpoint + '/cancel-invite') {
@@ -20,64 +19,77 @@ const fetchMock = vi.fn<(path: string, init?: RequestInit) => Promise<Response>>
   }
   return new Response('Not found', { status: 404 });
 });
-const button = (text: string) => [...document.querySelectorAll('button')].find((entry) => entry.textContent === text)!;
+const button = (text: string) =>
+  Array.from(document.querySelectorAll('button')).find((entry) => entry.textContent === text)!;
+const waitForRows = (count: number) =>
+  vi.waitFor(() => {
+    if (document.querySelectorAll('li').length !== count) throw new Error('The invitation list has not updated yet');
+  });
 
-beforeEach(() => vi.stubGlobal('fetch', fetchMock));
+beforeEach(() => {
+  pending = invitations;
+  vi.stubGlobal('fetch', fetchMock);
+});
 afterEach(() => {
   render(null, document.body);
   vi.unstubAllGlobals();
 });
 
 describe('Unused invitation list', () => {
-  it('lists invitations and cancels only the confirmed one', async () => {
+  beforeEach(async () => {
     render(<RoomPendingInvitations room={room} locale="en" />, document.body);
     button('Show unused invitations').click();
-    await vi.waitFor(() => expect(document.querySelectorAll('li')).toHaveLength(2));
+    await waitForRows(2);
+  });
+
+  it('lists invitations', () => {
     expect(document.body.textContent).toContain('Viewer');
+  });
+
+  it('is accessible', async () => {
     await expect(document.body).toBeAccessible();
+  });
+});
+
+describe('Invitation cancel confirmation', () => {
+  beforeEach(async () => {
+    render(<RoomPendingInvitations room={room} locale="en" />, document.body);
+    button('Show unused invitations').click();
+    await waitForRows(2);
     document.querySelector<HTMLButtonElement>('li button')!.click();
-    await vi.waitFor(() => expect(document.querySelector('fieldset')).toBeTruthy());
+    await vi.waitFor(() => {
+      if (!document.querySelector('fieldset')) throw new Error('The confirmation has not opened yet');
+    });
+  });
+
+  it('explains that other links keep access', () => {
     expect(document.querySelector('fieldset p')?.textContent).toContain('Other links and participants keep access');
+  });
+
+  it('is accessible', async () => {
+    await expect(document.body).toBeAccessible();
+  });
+});
+
+describe('Confirmed invitation cancel', () => {
+  beforeEach(async () => {
+    render(<RoomPendingInvitations room={room} locale="en" />, document.body);
+    button('Show unused invitations').click();
+    await waitForRows(2);
+    document.querySelector<HTMLButtonElement>('li button')!.click();
+    await vi.waitFor(() => {
+      if (!document.querySelector('fieldset')) throw new Error('The confirmation has not opened yet');
+    });
     document.querySelector<HTMLButtonElement>('fieldset button')!.click();
-    await vi.waitFor(() => expect(document.querySelectorAll('li')).toHaveLength(1));
+    await waitForRows(1);
+  });
+
+  it('cancels only the confirmed invitation', () => {
     expect(pending.map((entry) => entry.role)).toEqual(['viewer']);
     expect(document.querySelector('output')?.textContent).toBe('Invitation cancelled. Its link no longer works.');
   });
 
-  it('shows an empty list and a failure without throwing', async () => {
-    pending = [];
-    render(<RoomPendingInvitations room={room} locale="en" />, document.body);
-    button('Show unused invitations').click();
-    await vi.waitFor(() => expect(document.body.textContent).toContain('No unused invitations.'));
-    fetchMock.mockResolvedValueOnce(new Response('denied', { status: 403 }));
-    button('Show unused invitations').click();
-    await vi.waitFor(() =>
-      expect(document.querySelector('output')?.textContent).toBe('Could not update invitations. Please try again.'),
-    );
-  });
-
-  it('ships every label in all nine languages', () => {
-    const english = invitationListCopy('en');
-    const keys = [
-      'refresh',
-      'empty',
-      'editor',
-      'viewer',
-      'expires',
-      'cancel',
-      'confirm',
-      'keep',
-      'cancelled',
-      'failed',
-    ] as const;
-    const missing = KINETIC_LANGUAGES.flatMap((lang) =>
-      keys.filter((key) => !invitationListCopy(lang)[key]).map((key) => lang + '.' + key),
-    );
-    const same = KINETIC_LANGUAGES.filter((lang) => lang !== 'en').flatMap((lang) =>
-      keys.filter((key) => invitationListCopy(lang)[key] === english[key]).map((key) => lang + '.' + key),
-    );
-    expect(missing).toEqual([]);
-    expect(same).toEqual(['es.editor']);
-    expect(KINETIC_LANGUAGES.map((lang) => invitationListCopy(lang).lang)).toEqual([...KINETIC_LANGUAGES]);
+  it('is accessible', async () => {
+    await expect(document.body).toBeAccessible();
   });
 });

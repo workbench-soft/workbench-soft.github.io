@@ -656,10 +656,14 @@
       <p id="recentMessage" class="guide" role="status">Loading recent projects…</p>
       <ul id="recentList" aria-label="Recent projects"></ul>
       <button id="recentMore" hidden>Show more projects</button>
+      <p class="guide" id="recoveryGuide">
+        Local recovery stays in this browser. Pausing keeps existing projects; save a project file to keep new edits.
+      </p>
       <div class="recent-settings">
-        <label class="check"
-          ><input id="recoveryEnabled" type="checkbox" checked /> Automatically save projects locally</label
-        >
+        <label class="check">
+          <input id="recoveryEnabled" type="checkbox" aria-describedby="recoveryGuide" checked />
+          Automatically save projects locally
+        </label>
         <button id="resetOriginal" disabled>Revert to original</button>
       </div>
     </dialog>

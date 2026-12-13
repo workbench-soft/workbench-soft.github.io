@@ -31,7 +31,9 @@ export function tunnelIssue(t: TunnelPreset, spatial: boolean) {
   for (const p of t.path) if (poseIssue(p, spatial)) return 'invalid tunnel path';
   let length = 0;
   for (let i = 1; i < t.path.length; i++) {
-    const step = Math.hypot(t.path[i].x - t.path[i - 1].x, t.path[i].y - t.path[i - 1].y);
+    const [p, q] = [t.path[i - 1], t.path[i]];
+    // A spatial run may go straight into depth, so its length counts z too.
+    const step = Math.hypot(q.x - p.x, q.y - p.y, (q.z ?? 0) - (p.z ?? 0));
     if (step < 1) return 'tunnel segment too short';
     length += step;
   }

@@ -1,0 +1,25 @@
+import type { World } from '@dimforge/rapier3d-deterministic-compat';
+import type { Body, Link } from '../machine.ts';
+import { rapier } from './rapier-load.ts';
+import type { SpatialEntry } from './spatial-body.ts';
+import { spatialFieldUpdater } from './spatial-fields.ts';
+import { spatialLightUpdater } from './spatial-light.ts';
+import { spatialSignalUpdater } from './spatial-signals.ts';
+
+/** Update signals before forces, matching the planar tick order. */
+export function spatialUpdater(
+  world: World,
+  entries: SpatialEntry[],
+  items: Body[],
+  colliders: Map<number, Body>,
+  links: Link[],
+) {
+  const signals = spatialSignalUpdater(entries, items, links);
+  const fields = spatialFieldUpdater(entries, items);
+  const light = spatialLightUpdater(rapier(), world, entries, items, colliders);
+  return () => {
+    signals();
+    fields();
+    light();
+  };
+}

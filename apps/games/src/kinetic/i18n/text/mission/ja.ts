@@ -1,0 +1,42 @@
+import type { MissionText } from './en.ts';
+
+/** Japanese text for `mission-copy.ts`. */
+export default {
+  pickerLabel: 'ミッション',
+  picker: 'ミッション',
+  freeWorkshop: '自由工作室',
+  objective: 'ミッション目標',
+  progress: '目標 {done} / {total} 達成',
+  details: '目標の詳細',
+  accumulate: '同じ実行中にすべての目標を達成してください。達成のタイミングは別々でもかまいません。',
+  together: 'すべての目標を同時に満たしてください。',
+  complete: '達成',
+  pending: '未達成',
+  anyRoute: '次のイベントの流れのどれか1つを達成してください。',
+  inOrder: '必要なイベント（順番どおり）。',
+  ticks: '各イベントは前のイベントより後のティックで始まる必要があります。60 ティック = 1 秒。',
+  forbidden: '次のイベントは起きてはいけません:',
+  needHint: 'ヒントが必要ですか？',
+  hints: 'ヒント · {shown} / 3 表示済み',
+  hintIntro: 'ヒントは1つずつ表示されます。最後のヒントで構造がわかります。',
+  loadingHint: '構造のヒントを読み込み中…',
+  retryHint: '構造のヒントを再試行',
+  revealConstruction: '構造のヒントを表示',
+  revealDirection: '方向のヒントを表示',
+  revealConcept: '考え方のヒントを表示',
+  taskParts: 'このタスクの部品',
+  piecesLeft: {
+    one: '残り {n} 個',
+    few: '残り {n} 個',
+    many: '残り {n} 個',
+    other: '残り {n} 個',
+  },
+  types: {
+    one: '{n} 種類',
+    few: '{n} 種類',
+    many: '{n} 種類',
+    other: '{n} 種類',
+  },
+  taskHint: '部品を選び、タップまたはドラッグして配置します。',
+  allTaskParts: 'タスクの部品をすべて表示',
+} satisfies MissionText;

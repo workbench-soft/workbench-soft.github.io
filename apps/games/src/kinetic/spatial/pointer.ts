@@ -1,18 +1,15 @@
 import type { EditorState } from '../state.ts';
-import { commitPose } from './commit.ts';
-import { centerOf, liftedPart, movedPart, panTarget, turnedPart } from './drag.ts';
 import { isSpatial } from './mode.ts';
-import { toScreen } from './overlay-2d.ts';
 import { rayAt, updateGhost } from './pick.ts';
 import { beginPress } from './pointer-begin.ts';
+import { finishSpatialPointer, moveSpatialPointer } from './pointer-motion.ts';
 import type { SpatialRuntime } from './runtime.ts';
-import { saveSpatialView, spatialSession } from './session.ts';
-import { twoFingerOrbit, ORBIT_PER_PIXEL } from './touch.ts';
-import { clampPitch } from './view-store.ts';
+import { spatialSession } from './session.ts';
+import { twoFingerOrbit } from './touch.ts';
 
 /**
- * Pointer input of a spatial mission. It listens in the capture phase and stops the planar
- * handlers, which map the pointer to the flat board. Planar designs pass straight through.
+ * Spatial pointers take precedence over planar board input. A second finger
+ * cancels the edit before camera movement, and only the owning pointer can commit.
  */
 export function bindSpatialPointers(s: EditorState, runtime: SpatialRuntime) {
   const take = (e: Event) => {
@@ -27,9 +24,10 @@ export function bindSpatialPointers(s: EditorState, runtime: SpatialRuntime) {
     (e) => {
       if (!take(e)) return;
       const session = spatialSession(s);
+      finishSpatialPointer(s, false);
       board.setPointerCapture(e.pointerId);
       if (e.pointerType === 'touch') session.fingers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-      session.drag = session.fingers.size > 1 ? null : beginPress(s, runtime, e);
+      if (session.fingers.size < 2) session.drag = beginPress(s, runtime, e);
       s.invalidate();
     },
     { capture: true },
@@ -48,35 +46,13 @@ export function bindSpatialPointers(s: EditorState, runtime: SpatialRuntime) {
         return s.invalidate();
       }
       if (finger) Object.assign(finger, { x: e.clientX, y: e.clientY });
-      const drag = session.drag;
+      if (session.fingers.size > 1) return;
       const camera = runtime.aimed(s);
-      if (!drag) {
-        if (s.placement) updateGhost(s, rayAt(s, camera, e));
-        return s.invalidate();
+      if (session.drag) moveSpatialPointer(s, session.drag, camera, e);
+      else if (s.placement) {
+        updateGhost(s, rayAt(s, camera, e));
+        s.invalidate();
       }
-      if (drag.mode === 'orbit' || drag.mode === 'pan') {
-        const [dx, dy] = [e.clientX - drag.x, e.clientY - drag.y];
-        Object.assign(drag, { x: e.clientX, y: e.clientY });
-        if (drag.mode === 'pan' || session.view !== 'perspective') panTarget(s, camera, dx, dy);
-        else
-          Object.assign(session, {
-            yaw: session.yaw - dx * ORBIT_PER_PIXEL,
-            pitch: clampPitch(session.pitch + dy * ORBIT_PER_PIXEL),
-          });
-        return s.invalidate();
-      }
-      const r = board.getBoundingClientRect();
-      const centre = toScreen(camera, centerOf(drag.base), s.width, s.height);
-      const next =
-        drag.mode === 'move'
-          ? movedPart(s, drag, rayAt(s, camera, e))
-          : drag.mode === 'height'
-            ? liftedPart(s, drag, e.clientY)
-            : turnedPart(drag, { x: centre.x + r.left, y: centre.y + r.top }, e);
-      if (!next) return;
-      drag.moved = true;
-      s.current.set(next.id, next);
-      s.invalidate();
     },
     { capture: true },
   );
@@ -84,16 +60,15 @@ export function bindSpatialPointers(s: EditorState, runtime: SpatialRuntime) {
     if (!take(e)) return;
     const session = spatialSession(s);
     session.fingers.delete(e.pointerId);
-    const drag = session.drag;
-    session.drag = null;
-    if (drag?.mode === 'orbit' || drag?.mode === 'pan') saveSpatialView(session);
-    else if (drag?.moved) {
-      const next = s.current.get(drag.base.id);
-      if (commit && next) commitPose(s, drag.base, next);
-      else s.current.set(drag.base.id, drag.base);
-    }
+    if (session.drag?.pointer === e.pointerId) finishSpatialPointer(s, commit);
     s.invalidate();
   };
   board.addEventListener('pointerup', (e) => end(e, true), { capture: true });
   board.addEventListener('pointercancel', (e) => end(e, false), { capture: true });
+  board.addEventListener('lostpointercapture', (e) => end(e, false), { capture: true });
+  window.addEventListener('blur', () => {
+    if (!isSpatial(s)) return;
+    spatialSession(s).fingers.clear();
+    finishSpatialPointer(s, false);
+  });
 }

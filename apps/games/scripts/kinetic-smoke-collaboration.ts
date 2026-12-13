@@ -29,6 +29,8 @@ import { tutorialSmoke } from './kinetic-tutorial-smoke.ts';
 import { starterSmoke } from './kinetic-starter-smoke.ts';
 import { inspectorExperienceSmoke } from './kinetic-inspector-experience-smoke.ts';
 import { withSmokePages } from './kinetic-smoke-pages.ts';
+import { connected } from './kinetic-smoke-helpers.ts';
+import { expandInspectorTools } from './kinetic-panel-smoke-support.ts';
 
 async function beforePeer(a: Page) {
   await heavySoak(a);
@@ -56,7 +58,13 @@ export async function collaborationShard(browser: Browser, origin: string) {
       await precisionSmoke(a, b);
       await weldSmoke(a, b);
       await v2Smoke(a, b);
+      const originalRoom = a.url();
       await manualSwitchSmoke(a, b);
+      for (const page of [a, b]) {
+        await page.goto(originalRoom);
+        await connected(page);
+        await expandInspectorTools(page);
+      }
       await pneumaticSmoke(a, b);
       await pulseButtonSmoke(a, b);
       await winchSmoke(a, b);

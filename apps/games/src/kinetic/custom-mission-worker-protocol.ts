@@ -5,6 +5,7 @@ import { isMissionRecord, matchesMissionValue } from '../shared/machine-custom-c
 import type { CustomMissionSearchVerdict } from '../shared/machine-custom-alternative.ts';
 import { CUSTOM_SEARCH_LIMIT } from '../shared/machine-custom-search-candidates.ts';
 import { CUSTOM_DRAFT_TICK_LIMIT } from '../shared/machine-custom-time.ts';
+import { customError } from '../shared/machine-custom-error.ts';
 
 export type CustomMissionVerificationJob =
   | { kind: 'draft'; draft: PrivateMissionDraft }
@@ -20,7 +21,7 @@ function validTicks(value: unknown): value is number {
 }
 
 export function decodeCustomMissionReply(value: unknown): CustomMissionReply {
-  if (!isMissionRecord(value)) throw Error('Invalid mission worker response.');
+  if (!isMissionRecord(value)) throw customError('checker');
   if (value.type === 'error' && typeof value.message === 'string' && value.message.length <= 400) {
     const reply = { type: 'error' as const, message: value.message };
     if (matchesMissionValue(value, reply)) return reply;
@@ -45,5 +46,5 @@ export function decodeCustomMissionReply(value: unknown): CustomMissionReply {
       if (matchesMissionValue(value, reply)) return reply;
     }
   }
-  throw Error('Invalid mission worker response.');
+  throw customError('checker');
 }

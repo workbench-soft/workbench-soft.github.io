@@ -5,6 +5,7 @@ import type { MachinePeers } from './machine-peers.ts';
 import { runControlView, uncommittedVictory } from './machine-run-control-view.ts';
 import { clearInspection, deliverInspection, type InspectionSubscription } from './machine-inspection-delivery.ts';
 import { captureRoomReplay } from './machine-replay-capture.ts';
+import { SERVER_TEXT, serverCode } from './machine-run-notices.ts';
 import { FRAME_PAYLOAD_BUDGET } from './machine-frame-sender.ts';
 import { readInspectionAttachment, saveInspectionAttachment } from './machine-inspection-attachment.ts';
 
@@ -52,15 +53,10 @@ export class MachineInspection {
         const document = await captureRoomReplay(session, command);
         peers.send({ t: 'replay-result', v: 1, requestId: command.requestId, document }, ws);
       } catch (error) {
-        peers.send(
-          {
-            t: 'inspection-error',
-            v: 1,
-            requestId: command.requestId,
-            message: error instanceof Error ? error.message : 'Replay capture failed. Try again.',
-          },
-          ws,
-        );
+        // Known reasons keep their code; storage and other internal errors stay out of the reply.
+        const code = (error instanceof Error && serverCode(error.message)) || 'replayFailed';
+        const reply = { t: 'inspection-error', v: 1, requestId: command.requestId, code, message: SERVER_TEXT[code] };
+        peers.send(reply, ws);
       }
     }
     return true;

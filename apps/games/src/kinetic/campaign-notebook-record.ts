@@ -1,5 +1,6 @@
 import { decodeMissionProgressIdentity, type MissionProgressIdentity } from '../shared/machine-mission-progress.ts';
 import { betterCampaignScore, decodeCampaignResult, type CampaignResult } from './campaign-notebook-result.ts';
+import { campaignNotebookCopy } from './campaign-notebook-copy.ts';
 
 export type CampaignRecord = {
   schemaVersion: 1;
@@ -14,7 +15,7 @@ export type CampaignRecord = {
 };
 
 export function notebookKey(identity: MissionProgressIdentity): string {
-  if (!decodeMissionProgressIdentity(identity)) throw Error('Invalid mission identity');
+  if (!decodeMissionProgressIdentity(identity)) throw Error(campaignNotebookCopy().invalidIdentity);
   return [identity.missionId, identity.missionRevision, identity.solverVersion].join(':');
 }
 
@@ -49,9 +50,9 @@ export function decodeCampaignRecord(value: unknown): CampaignRecord {
     (record.bestParts !== undefined &&
       (!record.completed || !Number.isSafeInteger(record.bestParts) || record.bestParts < 0 || record.bestParts > 240))
   )
-    throw Error('Invalid campaign notebook record');
+    throw Error(campaignNotebookCopy().invalidRecord);
   const bestResult = record.bestResult === undefined ? undefined : decodeCampaignResult(record.bestResult);
-  if (bestResult && bestResult.parts !== record.bestParts) throw Error('Mismatched campaign best result');
+  if (bestResult && bestResult.parts !== record.bestParts) throw Error(campaignNotebookCopy().mismatchedBest);
   return {
     schemaVersion: 1,
     key: record.key,
@@ -69,7 +70,7 @@ export function mergeCampaignRecord(previous: unknown, incoming: CampaignRecord)
   const next = decodeCampaignRecord(incoming);
   if (previous === undefined) return next;
   const before = decodeCampaignRecord(previous);
-  if (before.key !== next.key) throw Error('Mismatched campaign versions');
+  if (before.key !== next.key) throw Error(campaignNotebookCopy().mismatchedVersions);
   const score = betterCampaignScore(before, next);
   return decodeCampaignRecord({
     ...before,

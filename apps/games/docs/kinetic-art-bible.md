@@ -18,7 +18,7 @@ Kinetic looks like a toy engineering workshop: chunky bevelled parts on a dark b
 
 ## Materials
 
-The renderer shares one opaque finish per material class. `gpu-model-family.ts` takes the class from the 2D finish table in `gpu-surface-finish.ts` first, then from the part name, then falls back to plastic.
+Both renderers use the same catalogue material classifier. `gpu-model-family.ts` takes the class from the explicit finish table in `gpu-surface-finish.ts` first, then from the part name, then falls back to plastic. The GPU shares one opaque material per class; Canvas uses cached tint palettes, flat matte surfaces and highlights fitted to the actual stretched part.
 
 | Class   | Look               | Example parts                    |
 | ------- | ------------------ | -------------------------------- |
@@ -42,8 +42,8 @@ The renderer shares one opaque finish per material class. `gpu-model-family.ts` 
 ## Shape language
 
 - **Bevels** every slab has rounded edges. Low uses a single chamfer, High a smooth round.
-- **Fasteners** tracks, walls and circuit boxes carry round bolt heads on the front face.
-- **Function first** each part shows how it works: gear teeth, a grooved pulley rim, a tyre with spokes, a belt with slats.
+- **Fasteners** tracks, walls and circuit boxes carry round bolt heads on the front face. Both renderers use the same anchors and scale them with the part.
+- **Function first** each part shows how it works: gear teeth, a grooved pulley rim, a tyre with three spokes, a belt with slats. The reference motor wheel has the same rotation cues in Canvas and WebGL.
 - **Footprint** a model stays inside the part's physics rectangle, so what the player sees is what collides.
 - **Fallback** an unknown kind gets a bevelled block, track or wall by its proportions.
 

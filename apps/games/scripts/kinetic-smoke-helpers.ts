@@ -1,9 +1,10 @@
 import { openPanel, selectPart } from './kinetic-panel-smoke-support.ts';
 import assert from 'node:assert/strict';
 import type { Page, WebSocket } from 'playwright';
+import { CONNECTED_TEXT } from './kinetic-connected-text.ts';
 
 export const connected = (page: Page) =>
-  page.waitForFunction(() => document.getElementById('status')?.textContent === 'Connected');
+  page.waitForFunction((names) => names.includes(document.getElementById('status')?.textContent ?? ''), CONNECTED_TEXT);
 export const waitForPhase = (page: Page, phase: 'RUNNING' | 'PAUSED' | 'EDIT') =>
   page.waitForFunction((expected) => document.getElementById('mode')?.textContent === expected, phase);
 export const pressure = (page: Page, value: number) =>

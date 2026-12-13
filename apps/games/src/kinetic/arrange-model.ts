@@ -6,6 +6,7 @@ import { supportsArrangement } from './revision-sync.ts';
 import { partSignature } from '../shared/machine-part-settings.ts';
 import { arrangementCentre } from '../shared/machine-arrange-geometry.ts';
 import { runBlocked } from './run-control-state.ts';
+import { arrangeCopy } from './arrange-copy.ts';
 
 export function arrangementContext(s: EditorState) {
   return JSON.stringify([selectionActionContext(s), s.revision?.editCapabilities, selectedBases(s).map(partSignature)]);
@@ -14,23 +15,24 @@ export function arrangementContext(s: EditorState) {
 export function arrangementModel(s: EditorState, status?: SaveStatus) {
   const bases = selectedBases(s),
     count = bases.length,
-    simulationPending = runBlocked(s);
+    simulationPending = runBlocked(s),
+    t = arrangeCopy();
   const reason = !s.connected
-    ? 'Reconnect before arranging parts.'
+    ? t.reconnect
     : simulationPending
-      ? 'Wait for the saved simulation action before arranging parts.'
+      ? t.waitRun
       : s.phase !== 'edit'
-        ? 'Reset the simulation before arranging parts.'
+        ? t.resetRun
         : s.member?.role === 'viewer'
-          ? 'View-only members cannot arrange parts.'
+          ? t.viewOnly
           : !count
-            ? 'Select editable parts to arrange.'
+            ? t.select
             : !s.localSend && !supportsArrangement(s.revision)
-              ? 'Arrangement tools are unavailable in this room. Reconnect to check support.'
+              ? t.unsupported
               : !groupMoveAvailable(s)
-                ? 'Arrangement is unavailable for this selection.'
+                ? t.unavailable
                 : !(s.localSend ? ['local-saved'] : ['saved', 'conflict', 'rejected']).includes(status ?? '')
-                  ? 'Wait for the saved edit before arranging parts.'
+                  ? t.waitEdit
                   : '';
   return {
     count,

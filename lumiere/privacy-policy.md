@@ -1,18 +1,39 @@
 ---
 title: Lumiere Player Privacy Policy
-description: Lumiere Player keeps your files, positions, NAS logins and settings on your device. Google AdMob shows a banner on phones.
-last_modified_at: 2026-11-14
+description: Lumiere Player keeps your files, positions, NAS logins and settings on your device. Google AdMob shows a banner on Android phones, and the iPhone app has no ads.
+last_modified_at: 2026-12-11
 ---
 
 # Lumiere Player Privacy Policy
 
-Last updated: 15 November 2026
+Last updated: 11 December 2026
 
 Lumiere Player plays your own videos, music and audiobooks from the device,
 a USB stick or a network share, on Android phones, tablets and Google TV. The app sends
 no data to the developer. Your files, playback positions, NAS logins and
 settings stay on your device. On a phone a banner from Google AdMob shows
 under the file list, and Google collects the data listed under "Ads".
+
+## On the iPhone
+
+The iPhone app from the App Store plays your own films, music and
+audiobooks from its folder in the Files app and from folders you pick in
+Files. It sends no data to the developer and shows no ads.
+
+- **What it stores** the place in each film and book, the folders you
+  picked and the settings, in the app's storage on the iPhone.
+- **Microphone and speech**, only after you tap the mic or turn on Hey
+  Lumi. The words are recognised on the iPhone when it supports that, and
+  otherwise by Apple's speech service under Apple's privacy policy. Hey
+  Lumi hears the wake phrase on the iPhone, and no audio of it leaves the
+  phone. iOS shows the microphone sign while it listens.
+- **Network** only the App Store, to sell "Lumiere Pro" and check that you
+  bought it. The iPhone app has no NAS logins, SponsorBlock, Wikidata,
+  online music or ads.
+- **Deleting** deleting the app removes all of it. Apple keeps the record
+  of your purchase, so it comes back after a reinstall.
+
+The sections below describe the Android app.
 
 ## What the app stores, and where
 

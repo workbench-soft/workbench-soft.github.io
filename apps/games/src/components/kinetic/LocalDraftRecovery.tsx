@@ -1,6 +1,8 @@
 import type { BlueprintBackup } from '../../shared/machine-blueprint-backup.ts';
 import type { LocalDraft } from '../../kinetic/local-draft-record.ts';
 import { LocalDraftHistory } from './LocalDraftHistory.tsx';
+import { fill } from '../../kinetic/i18n/define.ts';
+import { localDraftsCopy } from './local-drafts-copy.ts';
 
 type Props = {
   recovery?: BlueprintBackup;
@@ -15,31 +17,32 @@ type Props = {
   act: (action: () => Promise<void>) => Promise<void>;
 };
 export function LocalDraftRecovery(p: Props) {
+  const t = localDraftsCopy();
   return (
     <>
       {p.recovery && (
-        <section aria-label="Unsaved local edit">
-          <p>Your attempted edit is held in this tab. Export it or save a separate project before closing the tab.</p>
+        <section aria-label={t.unsaved} lang={t.lang}>
+          <p>{t.held}</p>
           <button type="button" onClick={p.onExportRecovery}>
-            Export attempted edit
+            {t.exportEdit}
           </button>
           <button type="button" disabled={p.busy} onClick={() => void p.act(p.onSaveRecovery)}>
-            Save separate recovery project
+            {t.saveRecovery}
           </button>
           <button
             type="button"
             disabled={p.busy}
             onClick={() => {
-              if (confirm('Discard the attempted edit and keep the saved project?')) p.onDiscardRecovery();
+              if (confirm(t.discardConfirm)) p.onDiscardRecovery();
             }}
           >
-            Discard attempted edit
+            {t.discard}
           </button>
         </section>
       )}
       {p.issues.map((issue) => (
-        <section key={issue.id} aria-label="Damaged local project">
-          <p>Project {issue.id} could not be read. Other projects remain available.</p>
+        <section key={issue.id} aria-label={t.damaged} lang={t.lang}>
+          <p>{fill(t.damagedNote, { id: issue.id })}</p>
           <LocalDraftHistory
             id={issue.id}
             busy={p.busy}
@@ -51,11 +54,10 @@ export function LocalDraftRecovery(p: Props) {
             type="button"
             disabled={p.busy}
             onClick={() => {
-              if (confirm('Remove this damaged local project and its saved revisions?'))
-                void p.act(() => p.onRemoveCorrupt(issue.id));
+              if (confirm(t.removeDamagedConfirm)) void p.act(() => p.onRemoveCorrupt(issue.id));
             }}
           >
-            Remove damaged project
+            {t.removeDamaged}
           </button>
         </section>
       ))}

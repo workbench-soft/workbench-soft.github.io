@@ -1,3 +1,4 @@
+import { progressBackupCopy } from './progress-backup-copy.ts';
 import { decodeMissionProgressIdentity, type MissionProgressIdentity } from '../shared/machine-mission-progress.ts';
 import { decodeCampaignRecord, type CampaignRecord } from './campaign-notebook-record.ts';
 import { COMPLETION_VERSIONS, completionVersionKey, deviceCompletion } from './personal-progress-record.ts';
@@ -29,7 +30,7 @@ export function decodeProgressBackup(value: unknown): ProgressBackup {
     !Array.isArray(data.notebook) ||
     data.notebook.length > PROGRESS_RECORDS
   )
-    throw Error('Unsupported or invalid progress backup');
+    throw Error(progressBackupCopy().invalidBackup);
   const levels = new Set<number>();
   const completed = data.completed.map((entry) => {
     if (
@@ -38,14 +39,14 @@ export function decodeProgressBackup(value: unknown): ProgressBackup {
       !Array.isArray(entry.identities) ||
       entry.identities.length > COMPLETION_VERSIONS
     )
-      throw Error('Invalid progress completions');
+      throw Error(progressBackupCopy().invalidCompletions);
     const level = deviceCompletion(entry.level, 'imported-device').level;
     levels.add(level);
     const seen = new Set<string>();
     const identities = entry.identities.map((candidate) => {
       const identity = decodeMissionProgressIdentity(candidate);
       if (!identity || identity.missionId !== level || seen.has(completionVersionKey(identity)))
-        throw Error('Invalid progress mission version');
+        throw Error(progressBackupCopy().invalidMissionVersion);
       seen.add(completionVersionKey(identity));
       return identity;
     });
@@ -54,7 +55,7 @@ export function decodeProgressBackup(value: unknown): ProgressBackup {
   const keys = new Set<string>();
   const notebook = data.notebook.map((candidate) => {
     const entry = decodeCampaignRecord(candidate);
-    if (keys.has(entry.key)) throw Error('Duplicate campaign result');
+    if (keys.has(entry.key)) throw Error(progressBackupCopy().duplicateResult);
     keys.add(entry.key);
     return entry;
   });
@@ -62,7 +63,7 @@ export function decodeProgressBackup(value: unknown): ProgressBackup {
 }
 
 export function parseProgressBackup(raw: string) {
-  if (new TextEncoder().encode(raw).byteLength > PROGRESS_BYTES) throw Error('Progress backup exceeds 5 MB');
+  if (new TextEncoder().encode(raw).byteLength > PROGRESS_BYTES) throw Error(progressBackupCopy().tooLarge);
   return decodeProgressBackup(JSON.parse(raw));
 }
 

@@ -1,3 +1,4 @@
+import { partEditCopy } from './part-edit-copy.ts';
 import { canEditScene } from './scene-edit-guard.ts';
 import type { EditorState } from './state.ts';
 import { updateFeedback } from './feedback-ui.ts';
@@ -47,14 +48,14 @@ export function finishPartDrag(s: EditorState, commit: boolean, reason: string) 
   const changed = part && (part.x !== drag.x || part.y !== drag.y);
   if (!commit || !canContinue(s, base)) {
     restoreBase(s, drag.id, base);
-    updateFeedback('notice', commit ? 'Move cancelled because the selection or workshop changed.' : reason);
+    updateFeedback('notice', commit ? partEditCopy().moveChanged : reason);
     return;
   }
   if (!changed || !part) return;
   const next = { ...drag.base, x: part.x, y: part.y };
   if (!isPart(next)) {
     restoreBase(s, drag.id, base);
-    updateFeedback('notice', 'Move cancelled. Place the part inside the workshop bounds.');
+    updateFeedback('notice', partEditCopy().moveBounds);
     return;
   }
   if (samePose(drag.base, next) || !s.send({ t: 'edit', base: drag.base, part: next })) {
@@ -63,7 +64,7 @@ export function finishPartDrag(s: EditorState, commit: boolean, reason: string) 
   }
   const snapped = placementSnap(s, part);
   if (snapped.type === 'endpoint') updateFeedback('notice', endpointSnapCopy().joined);
-  else if (snapped.target) updateFeedback('notice', 'Mechanical spacing aligned. Connect the parts to engage them.');
+  else if (snapped.target) updateFeedback('notice', partEditCopy().spacing);
 }
 
 // Full snapshots already replaced the preview; cancellation must not restore stale poses.
@@ -74,5 +75,5 @@ export function restorePartDrag(s: EditorState, previous: Part | undefined | nul
     return;
   }
   s.drag = null;
-  updateFeedback('notice', 'Move cancelled because the shared part or simulation changed.');
+  updateFeedback('notice', partEditCopy().moveShared);
 }

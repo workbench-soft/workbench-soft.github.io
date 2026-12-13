@@ -11,9 +11,12 @@ import { readSoundFrame } from './sound-frame.ts';
 import { updateTutorial } from './tutorial-bridge.ts';
 import { receivePresenceEvent } from './presence-events.ts';
 import { localRunIssue } from './terrain-reason.ts';
-import { applyRunMarks } from './run-marks.ts';
+import { applyRunAir, applyRunMarks } from './run-marks.ts';
 import { adoptShots } from './run-shots.ts';
 import { readFramePose } from '../shared/machine-space-frame.ts';
+import { knownServerText } from './server-text-copy.ts';
+import { feedbackCopy } from './feedback-copy.ts';
+import { fill } from './i18n/define.ts';
 
 export function applyRoomEvent(s: EditorState, msg: Incoming) {
   if (receivePresenceEvent(s, msg)) return;
@@ -29,6 +32,7 @@ export function applyRoomEvent(s: EditorState, msg: Incoming) {
       updateTutorial(s);
     }
     applyRunMarks(s, msg.marks);
+    applyRunAir(s, msg.air);
     adoptShots(s, msg.live);
     for (const pose of msg.live) {
       const p = s.targets.get(pose[0]);
@@ -43,8 +47,8 @@ export function applyRoomEvent(s: EditorState, msg: Incoming) {
   } else if (msg.t === 'leave') {
     s.cursors.delete(msg.id);
   } else if (msg.t === 'notice') {
-    updateFeedback('notice', localRunIssue(msg.message, s.level) ?? '');
+    updateFeedback('notice', knownServerText(msg.message, msg.code) ?? localRunIssue(msg.message, s.level) ?? '');
   } else if (msg.t === 'peers') {
-    updateFeedback('people', msg.count + ' online');
+    updateFeedback('people', fill(feedbackCopy().online, { n: msg.count }));
   }
 }

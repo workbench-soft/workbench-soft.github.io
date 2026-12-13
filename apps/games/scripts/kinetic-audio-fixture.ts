@@ -1,10 +1,9 @@
+import { workshopSocket } from './kinetic-free-workshop-fixture.ts';
 import assert from 'node:assert/strict';
 import type { Page, WebSocketRoute } from 'playwright';
 import { clearWorkshop, place } from './kinetic-smoke-helpers.ts';
 
 export async function audioFixture(page: Page) {
-  page.once('dialog', (dialog) => void dialog.accept());
-  await page.locator('#level').selectOption('-1');
   await clearWorkshop(page);
   await place(page, 'wheel', 'Motor wheel', 200, 150);
   await place(page, 'fan', 'Air blower', 450, 150);
@@ -17,7 +16,7 @@ export async function audioConnection(page: Page) {
   let blocked = false;
   let client: WebSocketRoute | undefined;
   let server: WebSocketRoute | undefined;
-  await page.routeWebSocket('**/games/ws/machine/*', (socket) => {
+  await page.routeWebSocket(workshopSocket, (socket) => {
     if (blocked) {
       socket.close({ code: 1000 });
       return;

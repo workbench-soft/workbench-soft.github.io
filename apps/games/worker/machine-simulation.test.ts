@@ -33,6 +33,7 @@ describe('Machine simulation time budget', () => {
     expect(sim.phase).toBe('timeout');
     expect(events.broadcast).toHaveBeenCalledWith({
       t: 'notice',
+      code: 'timeLimit',
       message: expect.stringContaining('Time limit reached'),
     });
     expect(events.changed).toHaveBeenCalledOnce();

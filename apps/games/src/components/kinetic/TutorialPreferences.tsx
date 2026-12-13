@@ -1,3 +1,4 @@
+import { isLang, LANG_NAMES, LANGS } from '../../shared/langs.ts';
 import type { TutorialCopy } from '../../kinetic/tutorial-copy.ts';
 import type { TutorialSession } from '../../kinetic/tutorial-session.ts';
 
@@ -19,10 +20,16 @@ export function TutorialPreferences({
           id="tutorial-language"
           value={session.language}
           disabled={busy}
-          onChange={(event) => session.setLanguage(event.currentTarget.value === 'ru' ? 'ru' : 'en')}
+          onChange={(event) => {
+            const value = event.currentTarget.value;
+            if (isLang(value)) session.setLanguage(value);
+          }}
         >
-          <option value="en">English</option>
-          <option value="ru">Русский</option>
+          {LANGS.map((lang) => (
+            <option key={lang} value={lang} lang={lang}>
+              {LANG_NAMES[lang]}
+            </option>
+          ))}
         </select>
       </label>
       <button

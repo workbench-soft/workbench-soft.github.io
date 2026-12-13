@@ -26,7 +26,7 @@ describe('starter example workshops', () => {
     for (const language of ['en', 'ru', 'de', 'fr', 'es', 'zh', 'ja', 'ko', 'nb']) {
       const copy = starterCopy(language);
       expect(Object.values(copy).every((value) => value.length > 0)).toBe(true);
-      expect(copy.learn).not.toBe(copy.blank);
+      expect(copy.learn).not.toBe(copy.gravity);
     }
   });
 });

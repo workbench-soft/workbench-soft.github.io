@@ -18,11 +18,13 @@
   border-radius: 6px;
   padding: 8px;
 }
-#room-access-panel summary {
+#room-access-panel summary,
+#recent-projects-panel summary {
   cursor: pointer;
   padding: 10px 0;
 }
-#room-access-panel :is(summary, input, select):focus-visible {
+#room-access-panel :is(summary, input, select):focus-visible,
+#recent-projects-panel summary:focus-visible {
   outline: 2px solid #a9f3ba;
   outline-offset: 2px;
 }
@@ -41,7 +43,9 @@
 }
 
 #room-access-panel button,
-#room-access-panel summary {
+#room-access-panel summary,
+#recent-projects-panel button,
+#recent-projects-panel summary {
   min-height: 44px;
 }
 #room-access-panel section > button {

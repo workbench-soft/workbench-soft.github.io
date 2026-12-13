@@ -77,12 +77,10 @@ export async function panelDesktopSmoke(page: Page, peer: Page) {
   assert.equal(await panelWidth(page, 'inspector'), 300);
   await peer.setViewportSize({ width: 1280, height: 800 });
   await paint(peer);
-  for (const [name, width] of [
-    ['library', 220],
-    ['inspector', 225],
-  ] as const) {
-    await panelExpanded(peer, name, true);
-    assert.equal(await panelWidth(peer, name), width, 'Layout preferences stay on their own browser');
-  }
+  await panelExpanded(peer, 'library', true);
+  await panelExpanded(peer, 'inspector', false);
+  assert.equal(await panelWidth(peer, 'library'), 220, 'The focused peer keeps its default library width');
+  await openPanel(peer, 'inspector');
+  assert.equal(await panelWidth(peer, 'inspector'), 225, 'The peer never inherits the owner’s panel widths');
   await peer.setViewportSize({ width: 390, height: 844 });
 }

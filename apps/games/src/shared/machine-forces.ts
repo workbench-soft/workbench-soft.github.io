@@ -8,6 +8,7 @@ import { isPowered } from './machine-signals.ts';
 import { shapedSpec } from './machine-part-shape.ts';
 import { fieldForce, fieldProfile } from './machine-field-force.ts';
 import { fieldTargets } from './machine-field-targets.ts';
+import { worldConditionsOf } from './machine-world-conditions.ts';
 
 export function configureBelts(world: World, entries: Entry[], items: Body[]) {
   if (!entries.some(({ model }) => PARTS[model.kind].belt !== undefined)) return;
@@ -29,6 +30,8 @@ export function fieldUpdater(world: World, entries: Entry[], items: Body[]) {
   const fields = entries.filter(({ model }) => PARTS[model.kind].field);
   if (!fields.length) return () => {};
   const targets = fieldTargets(world, entries);
+  // G12: a fan pushes harder in dense air and softer in thin air; a magnet doesn't care.
+  const density = worldConditionsOf(items).airDensity;
   return () => {
     for (const emitter of fields) {
       if (!isPowered(items, emitter.model)) continue;
@@ -40,11 +43,13 @@ export function fieldUpdater(world: World, entries: Entry[], items: Body[]) {
       for (const target of targets(origin, profile.range)) {
         const point = target.body.getPosition();
         const velocity = target.body.getLinearVelocity();
-        const force = fieldForce(profile, target.model.kind, point.x - origin.x, point.y - origin.y, ux, uy, {
+        const field = fieldForce(profile, target.model.kind, point.x - origin.x, point.y - origin.y, ux, uy, {
           mass: target.body.getMass(),
           speed: velocity.x * ux + velocity.y * uy,
         });
-        if (!force) continue;
+        if (!field) continue;
+        const k = profile.kind === 'fan' ? density : 1;
+        const force = { x: field.x * k, y: field.y * k };
         target.body.applyForceToCenter(force, true);
         if (Math.hypot(force.x, force.y) > target.body.getMass()) {
           recordPhysicsEvent(items, 'field', emitter.model.id, target.model.id);

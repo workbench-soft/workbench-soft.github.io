@@ -2,7 +2,7 @@ import { Raycaster, Vector2, Vector3, type Camera, type Ray } from 'three';
 import { quatFromAngle } from '../../shared/machine-space.ts';
 import { placementDraft } from '../placement-draft.ts';
 import type { EditorState } from '../state.ts';
-import { placementRefusal } from './commit.ts';
+import { createGhost } from './ghost.ts';
 import { land, pointerRay, restOn } from './ray.ts';
 import { spatialSession } from './session.ts';
 import { bounds, extents, orientedBox } from './solid.ts';
@@ -44,16 +44,13 @@ export function pickPart(s: EditorState, ray: Ray): string | null {
 /** Moves the placement ghost to the surface under the pointer, or to the grid at the current height. */
 export function updateGhost(s: EditorState, ray: Ray) {
   const session = spatialSession(s);
-  if (!s.placement) {
-    session.ghost = null;
-    return;
-  }
+  session.ghost = null;
+  if (!s.placement) return;
   const q = quatFromAngle(placementDraft(s).angle);
   const probe = { id: 'placement-preview', kind: s.placement, x: 0, y: 0, z: 0, a: 0, q };
   const surfaces = [...s.current.values()].map((part) => ({ id: part.id, ...bounds(partSolid(part)) }));
   const landing = land(ray, surfaces, session.gridY);
   if (!landing) return;
   const center = snapToGrid(restOn(landing, extents(partSolid(probe))), s.gridStep);
-  const refusal = placementRefusal(s, { ...probe, x: center[0], y: center[1], z: center[2] });
-  session.ghost = { center, q, refusal };
+  return (session.ghost = createGhost(s, center, q)) ?? undefined;
 }

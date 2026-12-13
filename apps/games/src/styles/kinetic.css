@@ -65,7 +65,6 @@
 @import './kinetic/narrow-rail.css';
 @import './kinetic/task-parts.css';
 @import './kinetic/selected-part-card.css';
-@import './kinetic/community-missions.css';
 @import './kinetic/primary-editing.css';
 @import './kinetic/task-parts-phone.css';
 @import './kinetic/offscreen.css';
@@ -73,3 +72,7 @@
 @import './kinetic/editor-cues.css';
 @import './kinetic/language.css';
 @import './kinetic/part-suggestions.css';
+@import './kinetic/menu-home-link.css';
+@import './kinetic/control-reflow.css';
+@import './kinetic/workbench-reflow.css';
+@import './kinetic/focused-header.css';

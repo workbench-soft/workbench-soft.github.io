@@ -5,17 +5,11 @@ type Props = {
   language: string;
   busy: boolean;
   onLearn: () => void;
-  onCampaign: () => void;
-  onBlank: () => void;
   onExample: (example: StarterExample) => void;
 };
-export function StarterModes({ language, busy, onLearn, onCampaign, onBlank, onExample }: Props) {
+export function StarterModes({ language, busy, onLearn, onExample }: Props) {
   const t = starterCopy(language);
-  const modes = [
-    { id: 'learn', title: t.learn, tip: t.learnTip, action: onLearn },
-    { id: 'campaign', title: t.campaign, tip: t.campaignTip, action: onCampaign },
-    { id: 'blank', title: t.blank, tip: t.blankTip, action: onBlank },
-  ];
+  const modes = [{ id: 'learn', title: t.learn, tip: t.learnTip, action: onLearn }];
   return (
     <section class="starter-modes" aria-labelledby="starter-heading">
       <h2 id="starter-heading">{t.heading}</h2>

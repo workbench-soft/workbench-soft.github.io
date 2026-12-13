@@ -1,0 +1,43 @@
+import type { StarterCopy } from '../../starter-copy.ts';
+
+export const starterAsia = {
+  zh: {
+    heading: '你想造什么？',
+    question: '用零件组装机器，运行看看效果。战役模式有明确目标。',
+    learn: '教我入门',
+    learnTip: '从球、斜坡开始，再按运行。',
+    examples: '探索现成机器',
+    gravity: '滚动的小球',
+    gravityTip: '球 + 斜坡 + 缓冲垫，观察重力。',
+    chain: '连锁反应',
+    chainTip: '斜坡 + 杠杆 + 多米诺，观察传动。',
+    circuit: '开关与电机',
+    circuitTip: '开关 + 导线 + 轮子，认识信号。',
+  },
+  ja: {
+    heading: '何を作りたい？',
+    question: '部品で機械を組み立てて動かそう。キャンペーンには目標があります。',
+    learn: '作り方を教えて',
+    learnTip: 'まず球と坂を置いて、実行してみよう。',
+    examples: '完成した機械を見る',
+    gravity: '転がる球',
+    gravityTip: '球 + 坂 + クッション。重力を観察。',
+    chain: '連鎖反応',
+    chainTip: '坂 + レバー + ドミノ。動きを追おう。',
+    circuit: 'スイッチとモーター',
+    circuitTip: 'スイッチ + 線 + 車輪。信号を学ぼう。',
+  },
+  ko: {
+    heading: '무엇을 만들고 싶나요?',
+    question: '부품으로 기계를 만들고 실행해 보세요. 캠페인에는 목표가 있어요.',
+    learn: '만드는 법 배우기',
+    learnTip: '공과 경사로를 놓고 실행해 보세요.',
+    examples: '완성된 기계 살펴보기',
+    gravity: '굴러가는 공',
+    gravityTip: '공 + 경사로 + 쿠션. 중력을 관찰하세요.',
+    chain: '연쇄 반응',
+    chainTip: '경사로 + 레버 + 도미노. 움직임을 따라가세요.',
+    circuit: '스위치와 모터',
+    circuitTip: '스위치 + 전선 + 바퀴. 신호를 배우세요.',
+  },
+} satisfies Record<'zh' | 'ja' | 'ko', StarterCopy>;

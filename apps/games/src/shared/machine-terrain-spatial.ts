@@ -16,18 +16,32 @@ const box = (center: [number, number, number], half: [number, number, number], [
   q: { x, y, z, w },
 });
 
-/** True when a part posed in a spatial mission stands inside the wall in all three axes. */
-export function spatialWallHit(piece: TerrainPiece, part: Part): boolean {
+/** The box a part fills in a spatial mission, as the editor and the server judge it. */
+export function partBox(part: Part): OrientedBox {
   const spec = shapedSpec(part);
-  const own = box(
+  return box(
     [part.x, part.y, part.z ?? 0],
     [spec.w / 2, spec.h / 2, (PARTS[part.kind].sphere ? spec.w : BODY_DEPTH) / 2],
     part.q ?? quatFromAngle(part.a),
   );
+}
+
+/** A rigidly translated group may retain internal contacts, but cannot overlap stationary bodies. */
+export function spatialGroupClear(parts: readonly Part[], moved: ReadonlyMap<string, Part>): boolean {
+  const still = parts.filter((part) => !moved.has(part.id)).map(partBox);
+  for (const part of moved.values()) {
+    const candidate = partBox(part);
+    if (still.some((other) => boxesOverlap(candidate, other, TOUCH))) return false;
+  }
+  return true;
+}
+
+/** True when a part posed in a spatial mission stands inside the wall in all three axes. */
+export function spatialWallHit(piece: TerrainPiece, part: Part): boolean {
   const wall = box(
     [piece.x, piece.y, piece.z ?? 0],
     [piece.size.w / 2, piece.size.h / 2, (piece.size.d ?? WALL_DEPTH) / 2],
     piece.q ?? quatFromAngle(piece.a ?? 0),
   );
-  return boxesOverlap(own, wall, TOUCH);
+  return boxesOverlap(partBox(part), wall, TOUCH);
 }

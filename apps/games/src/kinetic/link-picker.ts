@@ -5,6 +5,7 @@ import { el } from './dom.ts';
 import { linkOptions, validLinkSelection } from './link-model.ts';
 import { portUnavailable } from './port-authoring-availability.ts';
 import { readSaveStatus } from './save-status-state.ts';
+import { linkLabelCopy } from './link-label-copy.ts';
 
 const rendered = new WeakMap<EditorState, string>();
 
@@ -13,7 +14,7 @@ export function updateLinkPicker(s: EditorState) {
   s.selectedLink = validLinkSelection(options, s.selectedLink);
   const unavailable = portUnavailable(s, readSaveStatus(s));
   const enabled = !unavailable;
-  const reason = unavailable || (!s.selectedLink ? 'Choose a connection to remove.' : '');
+  const reason = unavailable || (!s.selectedLink ? linkLabelCopy().choose : '');
   const key = JSON.stringify([options, enabled, reason, s.selectedLink]);
   if (rendered.get(s) === key) return;
   render(

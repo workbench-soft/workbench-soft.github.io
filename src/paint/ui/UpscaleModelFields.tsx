@@ -9,6 +9,7 @@ export function UpscaleModelFields({ state, setOption }: Props) {
         Model
         <select
           id="upscaleModel"
+          aria-describedby="upscaleProcessingLocation"
           value={state.model}
           disabled={state.busy}
           onChange={(e) => setOption('model', e.target.value)}
@@ -21,6 +22,11 @@ export function UpscaleModelFields({ state, setOption }: Props) {
           </option>
         </select>
       </label>
+      <p id="upscaleProcessingLocation" className="guide" role="status">
+        {state.model === 'seedvr2'
+          ? 'Private processing: your image is sent to your configured ComfyUI instance.'
+          : 'Local processing: your image stays on this device. Model files may need to be downloaded.'}
+      </p>
       <label id="upscaleFactorField" hidden={state.model === 'seedvr2'}>
         Enlargement
         <select
