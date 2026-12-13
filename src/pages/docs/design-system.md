@@ -1,0 +1,32 @@
+---
+layout: ../../layouts/Guide.astro
+title: Workbench Soft design system
+description: How every Workbench Soft app shares one set of design rules, tokens and component choices across web, Android, iOS, TV and desktop.
+---
+
+[Documentation](/docs/) · [App catalog](/apps/)
+
+Every Workbench Soft app draws from one design system. Spacing, type, color, touch targets and component behavior come from a single source, so the apps feel related and stay accessible while each keeps its own look.
+
+## What it is made of
+
+- **Rules.** One design document sets what every screen must meet: an 8 px minimum gap between independent controls, 44 px touch targets (48 on Android), visible keyboard focus, WCAG 2.2 AA contrast, layouts that reflow for long translations and large text.
+- **Tokens.** One file in the [DTCG 2025.10 format](https://www.w3.org/community/reports/design-tokens/CG-FINAL-format-20251028/) holds every value in three layers. Primitives are raw values, such as the 4 px spacing scale and the palette. Semantic roles give them meaning, such as `layout-control-gap` or `color-accent`. Component roles are the values one component uses, such as `button-radius`.
+- **Product themes.** A product may keep its own palette as a theme that maps the same color roles. Lumiere Player uses `lumiereDark`, gold on near black. A theme passes the same contrast checks as the default light and dark themes.
+- **Decision guide.** A guide tells people and AI agents which component, container, token and size to pick, with the reason for each. Gaps grow as the relationship between two things weakens. A modal dialog is only for blocking decisions. Text takes a role, such as `body` or `title`, not a bare size.
+- **Generators.** Scripts turn the token file into CSS variables, TypeScript constants, Android resources in dp and sp, and Kotlin and Swift constants. Each output carries the source revision and a checksum.
+
+## How an app uses it
+
+1. **Sync.** A command copies the outputs its platforms need into the app's repository, under `design/vendor/wbs/`, together with a copy of the rules and the guide.
+2. **Wire.** Web pages import the CSS once at the root and pick a theme with `data-wbs-theme`. Android builds add the resources and the Kotlin constants. iOS reads the Swift constants with Dynamic Type.
+3. **Check.** Every build runs an offline check that compares the copy with its manifest. A hand edit, a missing file or a stray local token file fails the build.
+4. **Migrate.** Existing screens move to the tokens in small steps. Equal values move first, so nothing changes on screen. Visible changes come with before and after screenshots.
+
+## How it changes
+
+A change starts in the token file or the rules, not in an app. The same change must update the decision guide and this page. Apps then pick up the new revision through a sync, one small update per app, and each update must pass the app's own checks before it ships.
+
+## Where it stands
+
+Lumiere Player is the pilot. Its web and TV screens read the shared spacing and the `lumiereDark` colors, and its Android screens read the shared spacing. The rest of the catalog follows in waves: web apps first, then native apps, then sites and tools.
