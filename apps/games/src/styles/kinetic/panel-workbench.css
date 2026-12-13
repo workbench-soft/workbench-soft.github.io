@@ -52,3 +52,24 @@
     padding-inline: 8px;
   }
 }
+
+@container workbench (max-height: 330px) {
+  .studio-layout[data-layout='compact']:not([data-open-panel='none']) .tools > :not(#view-options) {
+    display: none;
+  }
+
+  .studio-layout[data-layout='compact']:not([data-open-panel='none']) .objective {
+    --objective-top: 8px;
+    width: min(264px, calc(100% - 72px));
+  }
+}
+
+@container workbench (max-height: 220px) {
+  .studio-layout[data-layout='compact']:not([data-open-panel='none']) .transport-mode {
+    display: none;
+  }
+
+  .studio-layout[data-layout='compact']:not([data-open-panel='none']) .transport {
+    bottom: 4px;
+  }
+}

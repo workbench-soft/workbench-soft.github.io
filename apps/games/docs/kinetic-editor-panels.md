@@ -35,10 +35,10 @@ commit when its pointer is released.
 
 ### Compact layouts
 
-At 850 CSS pixels or narrower, one panel or neither panel is open. The regular
-compact presentation is a bottom sheet; short landscape views place it beside
-the workbench. Very short, narrow views prioritize the panel's form, Close and
-simulation controls. The canvas remains visible in the surrounding area.
+At 850 CSS pixels or narrower, one panel or neither panel is open. Panels use a
+side column when the workspace is at least 600 pixels wide. On narrower screens
+the panel docks below the canvas. Both placements reserve room for the canvas,
+including when the catalog expands or the on-screen keyboard opens.
 
 Close a sheet with Back to mechanism, its toggle, Escape, Android Back or a
 downward swipe of at least 60 px on its grip. The swipe must be

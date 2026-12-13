@@ -5,7 +5,8 @@ The features of <https://workbench-soft.com>. The Memories site and the Langflip
 ## Kinetic mobile workshop
 
 Collapse mission goals to keep the title and progress in view. Parts opens in a
-short panel with search and available parts. Choose a tile, then tap the board
+docked panel with search and available parts. The canvas stays visible with
+Parts or Inspector open. Choose a tile, then tap the board
 to place it. Tap a highlighted connection endpoint or choose among nearby
 endpoints in Inspector. A two-finger camera gesture cancels an unfinished move.
 

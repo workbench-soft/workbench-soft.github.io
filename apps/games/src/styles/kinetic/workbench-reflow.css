@@ -44,7 +44,7 @@
     display: none;
   }
 
-  .objective {
+  .studio-layout[data-open-panel='none'] .objective {
     --objective-top: 64px;
   }
 
