@@ -44,10 +44,12 @@ describe('spatial rooms on the Durable Object (S3D06)', () => {
     };
     const events: RunSwitchEvent[] = [{ tick: 5, partId: 'switch', on: true }];
     const live = createRun(record.design);
+    const applied: boolean[] = [];
     for (let tick = 0; tick < 30; tick++) {
-      if (tick === 5) expect(applySwitchEvent(live, events[0])).toBe(true);
+      if (tick === 5) applied.push(applySwitchEvent(live, events[0]));
       advanceRun(live, record.design, -1);
     }
+    expect(applied).toEqual([true]);
     const position = { runId: crypto.randomUUID(), tick: 30, elapsedMs: 500 };
     const saved = await serializeRun(record, position, events);
     const restored = await restoreSavedRun(saved!, record);
