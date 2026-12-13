@@ -6,24 +6,24 @@ name: Launch and navigate to Guess the drawing
     clearState: true
 - runFlow:
     when:
-      visible: "Ask App Not to Track"
+      visible: 'Ask App Not to Track'
     commands:
-      - tapOn: "Ask App Not to Track"
+      - tapOn: 'Ask App Not to Track'
 - runFlow:
     when:
-      visible: "Do not consent"
+      visible: 'Do not consent'
     commands:
-      - tapOn: "Do not consent"
+      - tapOn: 'Do not consent'
 - extendedWaitUntil:
-    visible: "Create a room"
+    visible: 'Create a room'
     timeout: 45000
 - tapOn:
-    text: "Guess the drawing"
+    text: 'Guess the drawing'
     index: 0
 - extendedWaitUntil:
-    visible: "Play Guess the drawing"
+    visible: 'Play Guess the drawing'
     timeout: 20000
-- tapOn: "Workbench Games"
+- tapOn: 'Workbench Games'
 - extendedWaitUntil:
-    visible: "Create a room"
+    visible: 'Create a room'
     timeout: 20000
