@@ -38,6 +38,8 @@ export async function walled3dSmoke(page: Page) {
     puzzle.level.title,
   );
   await page.locator('#spatial-view').selectOption('top');
+  const goals = page.locator('#toggle-objective');
+  if ((await goals.getAttribute('aria-expanded')) === 'true') await goals.click();
   await openPanel(page, 'library');
   await page.locator('[data-kind="' + fan.kind + '"]').press('Enter');
   await closePanels(page);

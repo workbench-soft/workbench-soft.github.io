@@ -28,26 +28,6 @@ export function SimulationTransport({ model, onAction, run, onStep, onSpeed, onT
       </output>
       <div class="transport-main" aria-busy={run.pending}>
         <button
-          id="play"
-          class="primary"
-          disabled={!model.play && !run.pending}
-          aria-disabled={!model.play || undefined}
-          title={model.blockedReason}
-          aria-label={model.playLabel}
-          onClick={() => onAction('play')}
-        >
-          ▶ <span class="run-caption">{model.playLabel}</span>
-        </button>
-        <button
-          id="pause"
-          aria-label={t.pause}
-          disabled={!model.pause && !run.pending}
-          aria-disabled={!model.pause || undefined}
-          onClick={() => onAction('pause')}
-        >
-          Ⅱ
-        </button>
-        <button
           id="reset"
           aria-label={t.reset}
           title={t.reset}
@@ -60,6 +40,17 @@ export function SimulationTransport({ model, onAction, run, onStep, onSpeed, onT
           </span>
         </button>
         <button
+          id="play"
+          class="primary"
+          disabled={!model.play && !run.pending}
+          aria-disabled={!model.play || undefined}
+          title={model.blockedReason}
+          aria-label={model.playLabel}
+          onClick={() => onAction('play')}
+        >
+          ▶ <span class="run-caption">{model.playLabel}</span>
+        </button>
+        <button
           id="step"
           disabled={!run.step && !run.pending}
           aria-disabled={!run.step || undefined}
@@ -70,6 +61,15 @@ export function SimulationTransport({ model, onAction, run, onStep, onSpeed, onT
           {t.step}
         </button>
         <RunOptions model={run} onSpeed={onSpeed} onTiming={onTiming} />
+        <button
+          id="pause"
+          aria-label={t.pause}
+          disabled={!model.pause && !run.pending}
+          aria-disabled={!model.pause || undefined}
+          onClick={() => onAction('pause')}
+        >
+          Ⅱ
+        </button>
       </div>
     </>
   );

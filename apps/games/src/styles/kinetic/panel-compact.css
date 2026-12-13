@@ -1,5 +1,5 @@
 .studio-layout[data-layout='compact'] {
-  --panel-notice-band: 44px;
+  --panel-notice-band: 52px;
   --compact-dock-height: 0px;
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: minmax(0, 1fr) auto var(--compact-dock-height) var(--panel-rail);
@@ -75,7 +75,7 @@
   bottom: var(--transport-clearance, 72px);
   width: max-content;
   max-width: calc(100% - 24px);
-  max-height: var(--panel-notice-band);
+  max-height: calc(var(--panel-notice-band) - 8px);
   overscroll-behavior: contain;
   z-index: 6;
 }
