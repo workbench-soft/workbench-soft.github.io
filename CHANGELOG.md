@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Lumiere Mac downloads** use the Android release date version for the same source.
+
 - Kinetic: collapse mission goals, browse parts in a compact phone panel, and choose compatible connection endpoints by touch.
 
 - Paint: retain recovery protection when the connection that supplied a reopened project closes before adoption.

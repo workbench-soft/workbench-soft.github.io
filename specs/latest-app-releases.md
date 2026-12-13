@@ -31,3 +31,7 @@ The Actions reports that CI uploads use a separate storage pool. Release retenti
 ### 2026-12-11 Retry after a publication event
 
 The Windows release event can appear before its uploaded files are visible in the release list. The workflow checks the list again before falling back to the hourly schedule.
+
+## Lumiere desktop date versions
+
+Lumiere's Mac workflow receives the Android release date version and the source commit. It checks that the commit is on Lumiere's main branch. Calendar builds stamp and publish using the scripts from that verified source. Older queued builds can still use the pinned legacy publisher. The DMG and the signed update archive use the same displayed version as Windows.
