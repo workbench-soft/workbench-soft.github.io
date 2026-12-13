@@ -43,7 +43,7 @@ jobs:
           test "$(git rev-parse HEAD)" = "$KINETIC_EXPECTED_SHA"
           printf 'sha=%s\n' "$KINETIC_EXPECTED_SHA" >> "$GITHUB_OUTPUT"
           printf '## Kinetic production campaign smoke\n\nRelease commit: %s\n' "$KINETIC_EXPECTED_SHA" >> "$GITHUB_STEP_SUMMARY"
-      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78
+      - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92
         with:
           working_directory: apps/games
       - run: mise x -- pnpm install --frozen-lockfile
