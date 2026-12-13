@@ -55,7 +55,9 @@ export function SimulationTransport({ model, onAction, run, onStep, onSpeed, onT
           aria-disabled={!model.reset || undefined}
           onClick={() => onAction('reset')}
         >
-          ↶
+          <span class="restart-icon" aria-hidden="true">
+            ⟳
+          </span>
         </button>
         <button
           id="step"
