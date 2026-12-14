@@ -1,0 +1,77 @@
+# Paint P26 — Professional raster and portrait retouching
+
+Status: **open**. This is a required extension of P05, P07, P08 and P20–P24 in the [delivery register](paint-delivery-spec.md), not a claim of shipped functionality. Implement in the existing editor, with separately mergeable workstreams.
+
+## Baseline and architecture
+
+The React palette in `src/paint/ui/tool-palette-items.ts` already exposes Clone Stamp and Inpaint. The engine has clone sampling, a local inpaint donor/solver, dirty regions, raster transactions and typed drawing gesture routing. Reuse these contracts where appropriate; do not present Inpaint as an instant healing brush or Hand (pan) as Smudge.
+
+New kernels must operate on bounded RGBA patches, with immutable sampling inputs per dab where needed, premultiplied-alpha-aware interpolation and deterministic falloff. Integrate through the typed editor/engine and existing raster edit, selection, undo, recovery and collaboration contracts. Preserve the compiled editor and any still-supported standalone runtime. No new service, face upload or AI dependency is required for manual retouching.
+
+## R01 — Smudge (Finger)
+
+- Add a Smudge tool, distinct from Hand (viewport navigation) and Blur.
+- Pick up colors beneath the initial brush and drag/mix them along the stroke. The initial press without movement must not paint or introduce a foreground color.
+- Provide Size, Strength and Feather; default to moderate strength and a soft edge. At zero strength the image must remain byte-identical.
+- Resample irregular pointer movement into consistent steps. Continuous strokes must carry pigment, blend naturally with encountered pixels and respect transparent edges and selection masks.
+- Verify a two-color boundary, soft falloff, low/high strength, fast/slow sampling, transparent layers and exact undo/redo.
+
+## R02 — Liquify / Push (double-chin and contour correction)
+
+- Add an interactive Push deformation brush that moves image content in the drag direction, with radial smooth falloff and bilinear sampling. Do not approximate it with painting, blur or clone.
+- Size, Strength and Feather must be adjustable. Use a displacement/warp preview sampled from stable source pixels; avoid repeated destructive resampling of the same preview.
+- Provide Push, Pucker, Bloat and Reconstruct modes, with Push first. Reconstruct must locally reduce the pending displacement, not paint a replacement color. Expose Apply and Cancel for a multi-stroke warp session and retain before/after preview.
+- A broad soft brush must let the person move the lower jaw/neck contour toward the desired shape and refine the edge manually. No automatic body or face alteration is enabled by default.
+- Preserve pixels outside the deformation region and avoid seams, holes, hard edges and accidental changes to the opposite layer.
+- Test grid deformation, transparent boundaries, edge clipping, zero strength, identity reconstruction, cancellation and natural portrait contour correction without distorting distant background.
+
+## R03 — Spot Healing (blemishes)
+
+- One tap or short stroke must remove a small blemish using nearby source pixels without requiring a source anchor or prompt.
+- Reuse or adapt the local donor/repair engine for a small masked region; match local tone and texture, feather the boundary and keep neighboring structures intact.
+- Provide Size and Strength, with optional Feather. No network call, model download or permission prompt for this local tool.
+- Test synthetic defects on textured and smooth skin, high-contrast boundaries, image edges, transparency, and clustered dabs. Compare boundary continuity and unchanged outside pixels.
+
+## R04 — Healing Brush (wrinkles and larger defects)
+
+- Provide an explicit sample anchor via Alt/Option-click and a discoverable touch-accessible Set source control, borrowing the Clone Stamp anchor interaction.
+- Transfer texture from the source while matching destination tone and color; unlike Clone Stamp, avoid copying donor illumination wholesale. A low-strength pass must reduce rather than erase natural wrinkles.
+- Support Size, Strength, Feather and aligned sampling. The source indicator must follow the current offset. Keep Clone Stamp available as the exact-copy alternative.
+- Verify tone/texture preservation on gradients, fine lines, edges and realistic licensed portrait fixtures. Anchor selection must not alter document history.
+
+## R05 — Skin smoothing and Dodge/Burn
+
+- Add an edge-aware smoothing brush with tunable Size, Strength and Feather. Preserve facial features, edges and pores at normal strength; avoid a uniform Gaussian-blur result.
+- Add Dodge and Burn modes with local exposure strength, soft falloff and optional tonal range (shadows, midtones, highlights). Preserve hue as far as practical and avoid clipping.
+- Test preservation of high-contrast edges, tonal limits, transparent pixels and gentle reduction of shadows or skin irregularities.
+- All actions remain manual and optional. Do not assume that a wrinkle, blemish or facial shape needs changing.
+
+## R06 — Tool palette and accessibility
+
+- Add one Retouch group to the existing palette: Smudge, Liquify, Spot Healing, Healing Brush, Clone Stamp, Smoothing and Dodge/Burn. Move rather than duplicate the existing Clone Stamp entry. Keep Inpaint separately discoverable.
+- Use the canonical [Workbench Soft design foundation](https://github.com/workbench-soft/agent-skills-private/blob/main/DESIGN.md), component catalog, token source and decision guide at the actual implementation revision. Prefer existing accessible icon buttons and inline tool settings; compose a bounded popover/sheet only for secondary modes.
+- Use accessible names, distinct selected/focus/disabled states and localized hints. Keep independent controls separated by the canonical control-gap token; use canonical minimum touch targets. Do not add a routine fullscreen modal on mobile.
+- Show a brush outline at document scale while maintaining a discernible cursor at every zoom. On touch, support one-finger strokes, pinch/pan navigation and source selection without Alt.
+- Preserve Hand/Space panning, existing shortcuts, right-click behavior, keyboard focus, and tool settings independently as appropriate. Check for shortcut conflicts rather than overwriting existing commands.
+- Validate narrow portrait and landscape, keyboard navigation, touch, pen and applicable WCAG 2.2 AA. Verify rendered gaps, targets and contrast, not CSS alone.
+
+## R07 — Shared raster, history and persistence
+
+- Retouch raster layers without flattening unrelated layers; honor active-layer locks, permissions and selection. Handle editable text conversion through the existing explicit raster-edit rules.
+- One completed ordinary stroke creates one undo entry; a committed Liquify session creates one entry. No-op, canceled or rejected edits create none. Undo/redo restores exact before/after pixels, including alpha.
+- Provide a safe optional duplicate-layer workflow and support save/reopen, recovery and export without silently changing unrelated data.
+- For shared documents, commit deterministic bounded patches using the authorized raster transaction path. Resolve conflicting updates through the existing protocol; never overwrite newer peer edits or bypass permissions. Verify offline replay, two-client equality and local-origin undo. If a shared mode cannot safely support a tool yet, explicitly disable it with a reason and record the parity gap until repaired.
+
+## R08 — Quality, performance and release
+
+- Add focused kernel, gesture, UI, runtime and integration regression tests. Include licensed portrait fixtures plus synthetic gradients, lines, checkerboards and transparency. Keep unrelated tests intact.
+- Measure interactive stroke latency, dirty-region bounds and memory on an 8 MP photo and long editing session, including a reference mobile device; use existing P20 budgets. Avoid full-document allocation or pixel readback per pointer event.
+- Independently assess real before/after examples for edge preservation, texture retention, absence of seams, clipping or halos, and practical manual double-chin/wrinkle/blemish workflows.
+- Each R01–R07 slice gets its own scoped implementation PR where safe. Check fresh main and existing ownership, merge ready work under canonical rules, then verify main Checks/AutoHeal, browser matrix and actual production revision.
+- Update the feature docs, architecture, guides, all site locale catalogs and applicable parity evidence as each tool actually ships. Do not advertise planned capabilities as released. Record remaining physical-device, shared-mode and production gaps explicitly.
+
+## Acceptance sequence
+
+R01 and R03 can proceed independently; R02, R04 and R05 build on bounded sampling and existing raster contracts. R06 and R07 apply to every shipped slice, not a cleanup deferred to the end. R08 closes final acceptance only after every requested tool works in the released editor.
+
+Implementation and production verification remain **open** for all R01–R08 at specification creation.

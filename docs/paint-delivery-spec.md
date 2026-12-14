@@ -1,6 +1,6 @@
 # Paint complete delivery specification and acceptance register
 
-Companion to [Paint architecture](paint-architecture.md) and [collaboration issue #331](https://github.com/workbench-soft/workbench-soft.github.io/issues/331). All three apply; this register expands rather than replaces the existing requirements. Continue the existing editor, not a second application. IDs are stable for independent implementation sessions. P0 and P1 are both required for final acceptance; priority is sequencing, not optional scope. P25 adds mandatory professional automatic/manual color correction; its current status is partial (the historical checkpoint table is unchanged). Existing functions are to be tested and repaired only where gaps exist.
+Companion to [Paint architecture](paint-architecture.md) and [collaboration issue #331](https://github.com/workbench-soft/workbench-soft.github.io/issues/331). All three apply; this register expands rather than replaces the existing requirements. Continue the existing editor, not a second application. IDs are stable for independent implementation sessions. P0 and P1 are both required for final acceptance; priority is sequencing, not optional scope. P25 adds mandatory professional automatic/manual color correction; its current status is partial (the historical checkpoint table is unchanged). Existing functions are to be tested and repaired only where gaps exist. P26 adds required professional raster and portrait retouching; all implementation remains open in the [P26 specification](paint-retouch.md).
 
 ## Evidence and status rules
 
@@ -527,6 +527,7 @@ Start P03/P04 and P11 contracts independently, coordinating shared files; P01/P0
 6. **Integrate collaboration end to end** (P14/P15/P16/P17/P18): share/join and consent UI, awareness, actual Canvas commits, shared layer/transform/AI operations, local-only undo, offline queues/reconnect and conflict recovery. Verify all clients closed, server restart and fresh-device restoration; no silent unsupported edits.
 7. **Audit existing editing and AI capabilities** (P05–P10/P20/P21/P22): close functional gaps, actual model/provider tests, large-image budgets, resource leaks, WCAG/manual and device/browser tests. Begin measurement early; perform final verification against the integrated version.
    7a. **Deliver professional color correction** (P25/P03/P04/P06/P07/P10/P16/P17/P18/P20–P22): build the shared parameter/rendering contract, non-destructive manual panel, image-aware Auto and transparent before/after parameter changes; then close project, collaboration, performance, accessibility and real-image quality gates. This required workstream may proceed in parallel with step 7 and must pass before step 8.
+   7b. **Deliver professional retouching** (P26/P05/P07/P08/P20–P24): complete [R01–R08](paint-retouch.md), including local Smudge, Liquify, blemish and wrinkle healing, UX, exact history and shared parity before final acceptance.
 8. **Production and independent acceptance** (P23/P24): green required workflows, backend/site deployment with correct auth/storage, final two-device and offline acceptance, independent requirement-by-requirement review, release and rollback docs. No P0 or P1 requirement is optional.
 
 Each workstream should use scoped PRs with requirement IDs, tests and current evidence. Maintain a single authoritative specification; update status when merged and separately when production acceptance is verified. No requirement may be silently dropped. New implementation choices must preserve the existing architecture and be justified by measured benefits, security and maintainability.
@@ -538,3 +539,7 @@ Preserve ruler backing buffers while panning and zooming, skip unchanged frames,
 ### P03/P04 — Typed text placement
 
 The text placement command owns lazy settings reads, blank-content focus and validation, metadata and layer-name construction, capacity admission and success feedback. The editor adapter keeps canvas creation and the existing layer transaction, which owns selection cleanup, shared reservations and history. A refused transaction must not clear the existing selection or announce success. Direct command and standalone runtime parity tests accompany the migration; browser/device acceptance remains separate.
+
+### P26 — Professional raster and portrait retouching (P1; open)
+
+Required workstreams R01–R08 and acceptance gates: [Paint retouch specification](paint-retouch.md). No implementation or production evidence is claimed at specification creation.
