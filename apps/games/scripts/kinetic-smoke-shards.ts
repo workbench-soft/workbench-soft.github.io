@@ -44,6 +44,9 @@ export const smokeShards: Record<string, Shard> = {
     });
   },
   async authoring(browser, origin) {
+    // Run entry coverage first so unrelated editor failures cannot mask menu regressions.
+    await responsiveMainMenu(browser, origin);
+    await mainMenuSmoke(browser, origin);
     await withSmokePages(browser, origin, async (a) => {
       await historySmoke(a);
       await fragmentSmoke(a);
@@ -51,8 +54,6 @@ export const smokeShards: Record<string, Shard> = {
       await arrangeSmoke(a);
     });
     await savedGroupsSmoke(browser, origin);
-    await responsiveMainMenu(browser, origin);
-    await mainMenuSmoke(browser, origin);
     await campaignSessionSmoke(browser, origin);
   },
   async catalogue(browser, origin) {
