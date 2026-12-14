@@ -31,8 +31,19 @@ export async function mobileBoardTarget(page: Page, point: Point, label: string)
 
 async function movePoints(page: Page, part: Part) {
   const from = await groupPoint(page, part);
-  const to = { x: from.x + 28, y: from.y + 16 };
   await mobileBoardTarget(page, from, 'The moved part remains reachable after returning to Edit');
+  // A visible notice or HUD control is not a valid drop surface. Keep a real
+  // distance from its edge because native touch coordinates can be rounded.
+  const candidates = [16, -16, 0].flatMap((dy) =>
+    [28, -28].map((dx) => ({ x: Math.round(from.x + dx), y: Math.round(from.y + dy) })),
+  );
+  const to = await page.evaluate((points) => {
+    const margin = [-3, 0, 3];
+    return points.find(({ x, y }) =>
+      margin.every((dx) => margin.every((dy) => document.elementFromPoint(x + dx, y + dy)?.id === 'board')),
+    );
+  }, candidates);
+  assert.ok(to, 'A movement destination remains reachable outside the HUD');
   await mobileBoardTarget(page, to, 'The movement destination is reachable');
   return { from, to };
 }
@@ -78,6 +89,8 @@ export async function moveAfterRun(page: Page, watch: HistoryWatch, baseline: Bl
           await dispatchTouch(session, 'touchEnd');
         })
       : dragGroup(page, from, to);
-  await historyCommit(page, [watch], move, undefined, 'edit');
+  const moved = await historyCommit(page, [watch], move, undefined, 'edit');
+  const after = moved.after.design.parts.find((part) => part.id === relay.id);
+  assert.ok(after && Math.hypot(after.x - relay.x, after.y - relay.y) > 10, 'The saved relay actually moves');
   await historyCommit(page, [watch], () => page.locator('#history-undo').click(), baseline, 'history-undo');
 }
