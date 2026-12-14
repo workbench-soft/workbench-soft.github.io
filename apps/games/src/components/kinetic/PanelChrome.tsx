@@ -36,7 +36,7 @@ export function PanelHeader({ id, actions, compact = false }: Pick<Props, 'id' |
         aria-label={fill(compact ? t.backClose : t.closeNamed, { name: panelName(id) })}
         onClick={() => actions?.close(id)}
       >
-        {compact ? t.back : t.close}
+        {compact && id === 'library' ? <span aria-hidden="true">×</span> : compact ? t.back : t.close}
       </button>
     </div>
   );
