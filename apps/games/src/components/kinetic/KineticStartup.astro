@@ -1,24 +1,15 @@
 ---
 import { startupCopy } from '../../kinetic/startup-copy.ts';
+import { gearGuide, gearOutline } from '../../kinetic/startup-gear.ts';
 import '../../styles/kinetic/startup.css';
 import '../../styles/kinetic/startup-machine.css';
 
 const t = startupCopy('en');
 const gears = [
-  { x: 76, teeth: 16, pitch: 48, spin: 'large' },
-  { x: 160, teeth: 12, pitch: 36, spin: 'small' },
+  { x: 76, teeth: 24, pitch: 48, spin: 'large' },
+  { x: 160, teeth: 18, pitch: 36, spin: 'small' },
 ];
 
-// The two pitch circles touch; one tooth of the first enters a gap of the second.
-function outline(teeth: number, pitch: number) {
-  return Array.from({ length: teeth }, (_, tooth) =>
-    [-0.5, -0.26, 0.26, 0.5].map((offset, corner) => {
-      const angle = ((tooth + offset) * Math.PI * 2) / teeth;
-      const radius = pitch + (corner === 0 || corner === 3 ? -4 : 4);
-      return `${(Math.cos(angle) * radius).toFixed(2)},${(Math.sin(angle) * radius).toFixed(2)}`;
-    }),
-  ).flat().join(' ');
-}
 ---
 <section class="kinetic-startup" data-kinetic-startup>
   <div class="kinetic-startup-content">
@@ -30,15 +21,16 @@ function outline(teeth: number, pitch: number) {
         </linearGradient>
       </defs>
       <rect class="startup-plate" x="8" y="8" width="220" height="128" rx="16" />
-      <path class="startup-guide" d="M20 72H216M76 20V124M160 20V124" />
       {[[20, 20], [216, 20], [20, 124], [216, 124]].map(([x, y]) => (
         <circle class="startup-rivet" cx={x} cy={y} r="3" />
       ))}
+      {gears.map(({ x, pitch, spin }) => (
+        <path class="startup-guide" transform={`translate(${x} 72)`} d={gearGuide(pitch + 8, spin === 'large' ? 0 : Math.PI)} />
+      ))}
       {gears.map(({ x, teeth, pitch, spin }) => (
         <g transform={`translate(${x} 72)`}>
-          <circle class="startup-guide" r={pitch + 8} />
           <g class:list={['startup-gear', 'startup-gear-' + spin]}>
-            <polygon class="startup-gear-body" points={outline(teeth, pitch)} />
+            <polygon class="startup-gear-body" points={gearOutline(teeth).map((point) => point.join(',')).join(' ')} />
             <circle class="startup-gear-rim" r={pitch - 10} />
             {[0, 90, 180, 270].map((angle) => (
               <path class="startup-spoke" transform={`rotate(${angle})`} d={`M-5 -10 L-8 -${pitch - 14} H8 L5 -10 Z`} />
