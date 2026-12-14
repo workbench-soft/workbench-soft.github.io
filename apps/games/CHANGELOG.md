@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Kinetic: Ctrl-click the compass or choose Reset orientation in the 3D view menu to straighten the camera without changing zoom or pan.
+
 - Kinetic browser acceptance follows the compact mission rail, catalogue expansion and phase-dependent playback button while retaining stock and viewer permission assertions.
 
 - Kinetic spatial placement ghosts match the actual seated pose and current room, inventory and collision validation.

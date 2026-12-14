@@ -41,7 +41,9 @@ back to English for these controls.
 
 Enable 3D, then open the existing More view controls menu (⋯). Choose Rotate
 left/right or Tilt up/down to change the local camera by a small step. The four
-options are available only in 3D and are translated into English and Russian.
+options are available only in 3D and are localized. Reset orientation returns
+the camera to zero yaw, pitch and roll without changing zoom or pan. Ctrl-click
+the compass for the same action.
 They work through the native menu with keyboard, touch or mouse, even when
 canvas shortcuts are disabled. Each step stops camera inertia, keeps the
 current zoom and never edits the mechanism. The camera preference is saved

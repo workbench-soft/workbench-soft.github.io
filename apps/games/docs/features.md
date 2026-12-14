@@ -121,9 +121,9 @@ Spec: [Party games](../../../specs/party-games.md).
 
 - **Where:** enable 3D, then open More view controls (⋯).
 - **Appearance:** wood, metal, rubber, glass and foam use distinct surface finishes; crates show panel seams and bracing. All quality tiers retain these cues. The 2D fallback uses matching material shading across the whole catalogue and crate seams; highlights follow the actual stretched size. Part colours, labels and physics are unchanged.
-- **Behavior:** rotate left/right or tilt up/down in bounded steps using the native menu with keyboard, touch or mouse.
+- **Behavior:** rotate left/right or tilt up/down in bounded steps. Reset orientation in the same menu or Ctrl-click the compass to face the editing plane.
 - **Safety:** camera actions are local, preserve zoom and do not edit or broadcast the shared blueprint.
-- **Access:** English and Russian labels; no extra toolbar buttons or canvas shortcut requirement.
+- **Access:** localized labels; no extra toolbar buttons or canvas shortcut requirement.
 
 Guide: [camera controls](kinetic-inspector.md).
 Spec: [U03](../../../specs/kinetic-studio/04-experience.md).

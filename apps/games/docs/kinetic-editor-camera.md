@@ -133,7 +133,9 @@ W10/PRG-S08. Browser emulation does not replace W13/W15 device acceptance.
 
 ## Shared orientation
 
-Click the compass to toggle 3D. Hold and drag the compass or the middle mouse
+Click the compass to toggle 3D. Ctrl-click or choose Reset orientation in the
+3D View menu to face the editing plane without changing zoom or pan.
+Hold and drag the compass or the middle mouse
 button to rotate. You can also hold **Alt** (**Option** on Mac) and drag the
 canvas. Alt/Option-click selects a single group member.
 Dragging into 3D keeps the new camera angle, and releasing ends rotation

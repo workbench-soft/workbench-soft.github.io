@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Kinetic: reset camera orientation with Ctrl-click or the 3D view menu.
+
 - Kinetic: full-width part details preserve catalogue positions and scroll; mechanical previews repeat, with pause and restart.
 
 - **Paint recovery test** Wait for the blank canvas before releasing the size prompts in the standalone editor.
