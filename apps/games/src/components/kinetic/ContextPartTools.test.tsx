@@ -12,11 +12,14 @@ describe('context part tools', () => {
     render(
       h(ContextPartTools, {
         model: { count: 1, showRotate: true, rotate: false, delete: false },
-        position: { left: 8, top: 8, cols: 5 },
+        position: { left: 12.5, top: 80, cols: 5 },
         onAction,
       }),
       document.body,
     );
+    const toolbar = document.getElementById('context-part-tools')!;
+    expect(toolbar.style.left).toBe('12.5px');
+    expect(toolbar.style.top).toBe('80px');
     const buttons = [...document.querySelectorAll<HTMLButtonElement>('#context-part-tools button')];
     expect(buttons).toHaveLength(5);
     expect(buttons.every((b) => !!b.getAttribute('aria-label'))).toBe(true);

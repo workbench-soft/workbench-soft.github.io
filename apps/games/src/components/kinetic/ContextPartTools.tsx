@@ -42,8 +42,8 @@ export function ContextPartTools({ model, position, suppressed, onAction }: Prop
       data-suppressed={suppressed || undefined}
       lang={t.lang}
       style={{
-        left: position?.left,
-        top: position?.top,
+        left: position ? position.left + 'px' : undefined,
+        top: position ? position.top + 'px' : undefined,
         gridTemplateColumns:
           'repeat(' + (position?.cols ?? actions.length) + ', var(--wbs-component-button-android-minimum))',
       }}

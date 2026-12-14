@@ -69,3 +69,15 @@
     outline-color: Highlight;
   }
 }
+
+@container studio (max-width: 380px) {
+  .part-suggestions:has(> button:only-of-type) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .part-suggestions > button:only-of-type {
+    font-size: var(--wbs-typography-caption-size);
+    line-height: 1.25;
+    padding-inline: var(--wbs-spacing-xs);
+  }
+}
