@@ -2,7 +2,7 @@
 import { paintFeatheredSegment } from './brush-feather.js';
 import { strokeRegion, unionRegion } from './dirty-region.js';
 export function beginMaskGesture(mask, scratch, bounds, point, mode, corner, width) {
-  const original = document.createElement('canvas');
+  const original = mask.ownerDocument.createElement('canvas');
   original.width = mask.width;
   original.height = mask.height;
   original.getContext('2d').drawImage(mask, 0, 0);
