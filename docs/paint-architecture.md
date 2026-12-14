@@ -20,6 +20,14 @@ unchanged. Successful replacements use the new Recent identity and preserve the
 previous document and its undo history, subject to the existing history budget.
 For multiple files the first replacement sets the canvas; the rest are layers.
 
+## Tilt Shift
+
+The sidebar opens a layer-bound editor session. Canvas 2D previews the result
+at a bounded resolution. Three separable box passes approximate Gaussian blur
+on premultiplied pixels. A gradient keeps a sharp band and a source-atop draw
+preserves alpha. Apply prepares the next composite before replacing the layer
+canvas and recording the previous pixels in history.
+
 ## Library adoption and candidates
 
 | Area                     | Library                                                                                     | Adoption criterion                                                                                                                                   |
