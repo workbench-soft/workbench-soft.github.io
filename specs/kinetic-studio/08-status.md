@@ -1330,42 +1330,17 @@ historical solver execution.
 User guide and reproduction commands:
 [Generator V2](../../apps/games/docs/kinetic-generator-v2.md).
 
-## W05 — Curated campaign runtime verified; C02 playtests pending
+## W05 — Curated campaign shipped; C02 independent playtests pending
 
-[PR #779](https://github.com/workbench-soft/workbench-soft.github.io/pull/779)
-merged after all required checks passed on final PR head
-`e73b4807339bd1c5fe0eb360eb341f7976ccda1c`. The curated campaign runtime is
-shipped and verified on production at merged commit
-`ca67b41327b5b9d72c35120c9dfac9ccc7efd5f4` (2026-12-04 AEDT).
+The initial W05 campaign runtime shipped in [PR #779](https://github.com/workbench-soft/workbench-soft.github.io/pull/779) and was production-verified on ca67b41327b5b9d72c35120c9dfac9ccc7efd5f4 (2026-12-04 AEDT). That release selected 115 missions in ten chapters, including 60 new authored challenges; its exact CI, deployment and live evidence remains recorded below as the historical W05 baseline.
 
-The W05 implementation selects 115 missions in ten chapters, including 60
-new physical, electrical, hybrid and master challenges. All 133 previously
-published authored IDs and mission-rule hashes are preserved from the
-integrated main baseline, including W04's strengthened logic bypass rules.
-Repeated catalogue examples and exact-route copies remain accessible under their old
-IDs but are not used to inflate the curated count.
+The current curated campaign has expanded beyond that initial W05 baseline: the live main-branch guide lists **156 selected missions across 13 chapters**. Later W17/W18 and spatial-3D campaign additions contribute to that expanded catalogue; they must not be attributed to the original 115-mission W05 release. The current campaign chapter and mission membership is defined by apps/games/src/shared/machine-curated-campaign.ts and documented in [the player guide](../../apps/games/docs/kinetic-campaign.md). The first Gravity & Motion mission (-165) also received a focused correctness and feedback fix in [#2034](https://github.com/workbench-soft/workbench-soft.github.io/pull/2034) and [#2036](https://github.com/workbench-soft/workbench-soft.github.io/pull/2036): two distinct physical ramp contacts and receiver entry are required, and the UI reports the actual failed conditions. Those PR descriptions record that their own final-source production verification was still outstanding; do not infer deployment from merge alone.
 
-The selected content has versioned chapter metadata, concept fingerprints,
-author-estimated difficulty/time, staged hints, alternatives and bypass notes.
-Fingerprints ignore text, coordinates, mirroring, identity spelling and
-definition ordering; content review additionally removed two semantic
-duplicates that a structural fingerprint alone could not identify.
-Every selected user component has independent ±4 px / ±0.03 rad authoritative
-perturbation checks. New regression cases reject direct belt backdrive,
-early signal shortcuts, wrong material and incorrectly ordered arrivals.
+The original W05 content remains versioned with concept fingerprints, staged hints, alternatives and forbidden shortcuts. Public level data excludes reference recipes, enforced by import-graph and emitted-asset build gates. The original 115-mission acceptance evidence remains valid for that release only; it does not prove acceptance of later chapter additions or later source changes.
 
-C05 adds a searchable/filterable chapter browser, generated seed access,
-saved-workshop navigation, recommendations, progressive hints, server-run
-observation receipts, version-aware device attempts/best-part counts, replay
-and durable design checkpoints. These device observations do not grant
-personal server credit or replace W10/PRG profile integration. Final curated
-hint text is fetched only after explicit reveal. Public level data excludes
-reference recipes, with import-graph and emitted-asset build gates.
+### Historical W05 release evidence
 
-### Verified W05 release evidence
-
-The combined application suite passed **249 test files / 1,779 tests**.
-Final PR checks, deployment and live acceptance succeeded:
+The initial W05 combined application suite passed **249 test files / 1,779 tests**. Final PR checks, deployment and live acceptance succeeded:
 
 | Gate                               | Successful evidence                                                                                                                         |
 | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -1375,35 +1350,18 @@ Final PR checks, deployment and live acceptance succeeded:
 | Production Games deployment        | [47283767215 / deploy 144875839382](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47283767215/job/144875839382)   |
 | Live campaign acceptance           | [47283987125 / campaign 144876104046](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47283987125/job/144876104046) |
 
-The successful Games deployment built the merged commit above and published
-Cloudflare `workbench-games` version `de28c288-47bb-4259-b827-e1262c84302a`.
-The [saved production report](evidence/w05-production-ca67b413.json) records
-that exact expected and checked-out SHA, and verifies the uncached live build
-marker both before and after the campaign flow. It confirms **193 authored
-missions and 115 curated missions**, including the 133 preserved published
-missions plus 60 new authored challenges. Exact final hints passed for
-**Remember a passing visitor** (`-136`), **Continuous downhill handoff**
-(`-165`) and **Two stage belt delivery** (`-193`).
+The successful Games deployment built the original merged commit and published Cloudflare workbench-games version de28c288-47bb-4259-b827-e1262c84302a. The [saved production report](evidence/w05-production-ca67b413.json) records the exact expected and checked-out SHA and verifies the uncached live build marker before and after the campaign flow. It confirms **193 authored missions and 115 curated missions** for that release. Exact final hints passed for **Remember a passing visitor** (-136), **Continuous downhill handoff** (-165) and **Two stage belt delivery** (-193).
 
-Fresh desktop and emulated mobile clients passed chapter discovery and
-navigation, filtering, progressive hints and failed-request retry, authoritative
-victory, replay, recorded attempts, saved checkpoints, accessibility and layout
-checks. The [production artifact](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47283987125/artifacts/15817401280)
-retains the JSON report and desktop/mobile screenshots.
+Fresh desktop and emulated mobile clients passed chapter discovery and navigation, filtering, progressive hints and failed-request retry, authoritative victory, replay, recorded attempts, saved checkpoints, accessibility and layout checks for that initial release. The [production artifact](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47283987125/artifacts/15817401280) retains the JSON report and desktop/mobile screenshots.
 
-W05 / #383 remains **PARTIAL only for independent C02 human playtesting**:
-at least five participants unfamiliar with implementation per chapter,
-with completion, attempts, hint usage and dropout evidence, and at least
-**80% unaided tutorial completion**. Runtime, CI, deployment and production
-smoke gates are complete. Automated clients do not satisfy this human gate;
-no independent participant results are claimed. The playtest report rejects
-absent, duplicate or mixed-release evidence and keeps incomplete acceptance
-explicit.
+### Remaining C02 human acceptance
 
-User guide and release notes:
-[kinetic-campaign.md](../../apps/games/docs/kinetic-campaign.md).
-Playtest procedure and evidence format:
-[kinetic-campaign-playtest.md](../../apps/games/docs/kinetic-campaign-playtest.md).
+W05 / [#383](https://github.com/workbench-soft/workbench-soft.github.io/issues/383) remains **PARTIAL**. The current playtest protocol and reporter evaluate every mission in every current curated chapter: at least five implementation-unfamiliar participants per chapter, at least five independent observations per selected mission, completion/attempt/hint/dropout evidence, and at least **80% unaided completion of Foundation/tutorial missions**. With the current 156-mission / 13-chapter catalogue, the protocol must be run against one exact deployed SHA; mixed-release sessions, duplicate participant/chapter records and simulated participants do not count. The machine report intentionally remains non-ready until every coverage and tutorial threshold passes.
+
+No real independent participant results are present in the repository evidence inspected for this continuation. Automated solver, browser and synthetic clients do not satisfy C02. Difficulty/time labels remain author estimates until the participant results are reviewed. The playtest protocol is [kinetic-campaign-playtest.md](../../apps/games/docs/kinetic-campaign-playtest.md); its report command is pnpm report:kinetic-playtest /absolute/path/to/anonymous-session-records.json from apps/games.
+
+User guide: [kinetic-campaign.md](../../apps/games/docs/kinetic-campaign.md).
+Playtest procedure and evidence format: [kinetic-campaign-playtest.md](../../apps/games/docs/kinetic-campaign-playtest.md).
 
 ## W10 — Local projects and portable progress
 
