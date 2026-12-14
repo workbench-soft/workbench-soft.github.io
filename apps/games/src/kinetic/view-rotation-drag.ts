@@ -1,5 +1,6 @@
 import type { EditorState } from './state.ts';
 import { rotateOrbit } from './orientation.ts';
+import { resetOrbit } from './orbit-step.ts';
 import { enableScene } from './scene-control.ts';
 import { fit, hit, world } from './viewport.ts';
 import { inspector } from './inspector.ts';
@@ -53,7 +54,10 @@ export function completeRotationPress(s: EditorState, drag: RotationDrag | null,
   if (!drag || drag.source === 'middle' || drag.moved || Math.hypot(e.clientX - drag.x, e.clientY - drag.y) >= 4)
     return;
   const target = s.board.ownerDocument.elementFromPoint(e.clientX, e.clientY);
-  if (drag.source === 'control' && target?.closest('#orbit')) setOrbitProjection(s, !s.orbit, true);
+  if (drag.source === 'control' && target?.closest('#orbit')) {
+    if (e.ctrlKey) resetOrbit(s);
+    else setOrbitProjection(s, !s.orbit, true);
+  }
   if (drag.source !== 'modifier' || target !== s.board || !s.connected || s.placement || pointerTool(s) !== 'select')
     return;
   const { x, y } = world(s, e);

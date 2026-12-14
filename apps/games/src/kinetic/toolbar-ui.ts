@@ -13,7 +13,7 @@ import { resetView, zoom } from './viewport.ts';
 import { cancelPointers } from './pointer-edit.ts';
 import { fitWorkbench } from './fit-workbench.ts';
 import { compassMount } from './orbit-indicator.ts';
-import { isOrbitStep, stepOrbit } from './orbit-step.ts';
+import { isOrbitStep, resetOrbit, stepOrbit } from './orbit-step.ts';
 import { outsideCount } from './offscreen-state.ts';
 
 const rendered = new WeakMap<EditorState, string>();
@@ -23,6 +23,7 @@ function viewAction(s: EditorState, action: ViewAction) {
   cancelPointers(s, selectionEditCopy().moveBeforeView);
   if (action === 'select' || action === 'pan') setTool(s, action);
   else if (isOrbitStep(action)) stepOrbit(s, action);
+  else if (action === 'reset-orientation') resetOrbit(s);
   else if (action === 'zoom-in') zoom(s, 1.25);
   else if (action === 'zoom-out') zoom(s, 0.8);
   else if (action === 'zoom-reset' || action === 'fit-selection') {
