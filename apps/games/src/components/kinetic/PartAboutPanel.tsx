@@ -30,11 +30,14 @@ export function PartAboutPanel({ kind, trigger, onClose, children }: Props) {
       library && host?.id === 'part-about-overlay'
         ? Array.from(library.children).filter((el) => el !== host && !el.hasAttribute('inert'))
         : [];
-    close.current?.focus({ preventScroll: true });
     for (const sibling of siblings) sibling.setAttribute('inert', '');
+    close.current?.focus({ preventScroll: true });
     const escape = (event: KeyboardEvent) => {
-      if (event.key !== 'Escape' || !node.contains(document.activeElement)) return;
+      if (event.key !== 'Escape' || library?.hidden) return;
+      const active = document.activeElement;
+      if (!node.contains(active) && !library?.contains(active) && active !== document.body) return;
       event.preventDefault();
+      event.stopImmediatePropagation();
       onClose();
     };
     const observer = library

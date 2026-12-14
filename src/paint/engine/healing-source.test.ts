@@ -13,7 +13,8 @@ describe('Paint healing source admission', () => {
     const original = target.data.slice();
     expect(applyHealingRasterDab(target, source, { ...dab, strength: 0 }, { x: 0, y: 0 })).toBeNull();
     expect(applyHealingRasterDab(target, source, dab, { x: 1000, y: 1000 })).toBeNull();
-    expect(applyHealingRasterDab(target, testRaster(() => [200, 20, 30, 0]), dab, { x: 0, y: 0 })).toBeNull();
+    const transparent = testRaster(() => [200, 20, 30, 0]);
+    expect(applyHealingRasterDab(target, transparent, dab, { x: 0, y: 0 })).toBeNull();
     expect(target.writes).toBe(0);
     expect(target.data).toEqual(original);
   });
