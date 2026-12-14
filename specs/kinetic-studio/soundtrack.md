@@ -13,7 +13,7 @@ The main menu and workshop have distinct playlists. The two takes of a song belo
 
 ## How it works
 
-SongFactory prepares the supplied stereo masters with its restoration, cleanup and streaming mastering stages. The CDN serves versioned AAC files and a playlist manifest. Kinetic loads music on demand after a user gesture. Music uses gain ramps for entry, mute, return and track changes. On reload the browser may require a new gesture. The existing generated workshop phrase remains available if the recordings cannot play.
+SongFactory prepares the supplied stereo masters with its restoration, cleanup and streaming mastering stages. The instrumental recordings skip vocal separation. The CDN serves versioned AAC files and a playlist manifest. Kinetic loads music on demand after a user gesture. Music uses gain ramps for entry, mute, return and track changes. On reload the browser may require a new gesture. The existing generated workshop phrase remains available if the recordings cannot play.
 
 ## Limits
 

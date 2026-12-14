@@ -23,7 +23,7 @@ const features: Arch['features'] = {
   'Kinetic first-run choices':
     'The starter opens guided practice, campaign or a private editable workshop; explicit project links bypass it. Failed workshop creation preserves the previous design.',
   'Kinetic sound mixer':
-    'The local audio state separates master, effects and music gain, and releases active sounds on pause, reset, disconnect and background transitions.',
+    'The menu and workshop have separate rotating playlists. Use the note button or slider to mute or adjust music from either screen.',
   'Kinetic friction clutches':
     'The physics engine caps the transmitted torque per belt at the clutch shaft; overload permits slip and disengagement removes the coupling.',
   'Kinetic mechanical parts':

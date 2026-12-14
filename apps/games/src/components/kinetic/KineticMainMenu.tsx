@@ -12,6 +12,7 @@ import { MenuChallenges } from './MenuChallenges.tsx';
 import { LanguageSettings } from './LanguageSettings.tsx';
 import { KineticPrivacyLink } from './KineticPrivacyLink.tsx';
 import { useMenuNavigation } from '../../kinetic/menu-navigation.ts';
+import { navigateWithSoundtrack } from '../../kinetic/soundtrack-control.ts';
 
 export function KineticMainMenu({ editor }: { editor: URL }) {
   const t = menuCopy();
@@ -38,14 +39,14 @@ export function KineticMainMenu({ editor }: { editor: URL }) {
     setBusy(true);
     setFailed(false);
     try {
-      location.assign(await action());
+      navigateWithSoundtrack(await action());
     } catch {
       setFailed(true);
       setBusy(false);
       pending.current = false;
     }
   };
-  const open = (destination: MenuDestination) => location.assign(menuEditorUrl(editor, destination));
+  const open = (destination: MenuDestination) => navigateWithSoundtrack(menuEditorUrl(editor, destination));
   const select = (mode: MenuMode) => {
     setFailed(false);
     if (mode === 'workshop') void launch(() => launchMenuWorkshop(editor));
@@ -90,7 +91,7 @@ export function KineticMainMenu({ editor }: { editor: URL }) {
           lang={kineticLang()}
           onChange={(lang) => {
             saveLanguage(lang);
-            location.assign(languageUrl(location.href, lang));
+            navigateWithSoundtrack(languageUrl(location.href, lang));
           }}
         />
       )}

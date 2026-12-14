@@ -166,7 +166,11 @@ The Sound inspector provides local master, effects and music levels, a quiet
 preview and Retry. Audio starts muted and requires a gesture after reload;
 pause, reset, disconnect and background transitions release active sounds.
 
+The main menu and workshop rotate distinct soundtracks with fades. Both provide
+a note button and music slider without opening settings.
+
 Guide: [sound](../apps/games/docs/kinetic-audio.md).
+Spec: [Kinetic soundtrack](../specs/kinetic-studio/soundtrack.md).
 Spec: [Kinetic experience](../specs/kinetic-studio/04-experience.md).
 
 ## Kinetic friction clutches

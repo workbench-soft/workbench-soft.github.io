@@ -9,6 +9,7 @@ export class SoundPlayback {
   private eligible = false;
   private current?: SoundRuntime;
   private queuedPreview = false;
+  private recordedMusic = false;
 
   constructor(
     private readonly levels: SoundPreferences,
@@ -31,6 +32,12 @@ export class SoundPlayback {
       (this.levels.effects > 0 || this.levels.music > 0)
     );
   }
+  setRecordedMusic(playing: boolean) {
+    if (this.recordedMusic === playing) return;
+    this.recordedMusic = playing;
+    this.apply();
+  }
+
   get engine() {
     return this.activation.engine;
   }
@@ -69,7 +76,7 @@ export class SoundPlayback {
     if (!allowed || this.levels.master <= 0 || this.levels.effects <= 0) this.queuedPreview = false;
     if (!allowed && this.activation.state === 'loading') return this.activation.cancel();
     if (allowed && engine) {
-      engine.setLevels(this.levels);
+      engine.setLevels(this.recordedMusic ? { ...this.levels, music: 0 } : this.levels);
       engine.setRunning(this.conditions.running);
       if (wake) engine.wake();
     } else engine?.silence();

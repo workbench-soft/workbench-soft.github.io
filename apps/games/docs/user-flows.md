@@ -12,18 +12,14 @@ Example workshops are copied into new rooms. A failed room request keeps the cur
 
 ## Set Kinetic sound
 
-1. Open the inspector and turn Sound on.
-2. Set Master and Effects to a comfortable level. Use Preview sound to check them while editing or paused.
-3. Raise Music to hear the optional phrase during runs.
-4. Run the machine. Collisions, powered devices and signal changes produce bounded feedback.
-5. Pause or reset to stop loops and music. Turn Sound off to mute while keeping the levels.
-6. Reload to restore the settings. Sound waits for a pointer or keyboard gesture before playback.
-7. If sound is interrupted or cannot start, use Retry. The workshop remains usable.
+1. Press the note button in the menu or workshop to turn on music. Use the slider beside it to change the volume.
+2. Open a project to hear the workshop playlist fade in. Starting or pausing the machine keeps the workshop music playing.
+3. Open Sound in the inspector to set Master and Effects. Use Preview sound to hear those levels while editing or paused.
+4. Press the note button again to mute music. Press it once more to restore the previous music level.
+5. Reload to restore the settings. A gesture can be required before the browser plays audio.
 
-Disconnecting or leaving the tab silences audio. A separate browser keeps
-its own mixer levels. If browser storage is unavailable, the mixer reports
-that settings apply for the current session. See [sound](kinetic-audio.md)
-for controls and limits.
+When sound effects fail to start, use Retry in the inspector. See the
+[sound guide](kinetic-audio.md) for browser and offline behaviour.
 
 ## Control a Kinetic friction clutch
 
