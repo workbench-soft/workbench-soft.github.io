@@ -14,7 +14,7 @@ export async function startKinetic(load: () => Promise<void>) {
   applyDocumentLang(t.lang);
   status.textContent = t.loading;
   retry.textContent = t.reload;
-  retry.onclick = () => location.reload();
+  retry.addEventListener('click', () => location.reload(), { once: true });
 
   const showFailure = () => {
     if (!root.isConnected) return;
