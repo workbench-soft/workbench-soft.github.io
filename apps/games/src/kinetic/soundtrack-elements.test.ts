@@ -44,17 +44,20 @@ describe('Soundtrack controls', () => {
       expect(volume.getAttribute('aria-orientation')).toBe('vertical');
       expect([volume.min, volume.max, volume.step]).toEqual(['0', '100', '5']);
       expect(volume.getAttribute('aria-label')).toBe(copy.music);
+      volume.value = '35';
       let muted = 0;
       toggle.addEventListener('click', () => muted++);
       trigger.click();
       expect(panel.hidden).toBe(false);
       expect(trigger.getAttribute('aria-expanded')).toBe('true');
       expect(muted).toBe(0);
+      expect(volume.value).toBe('35');
       toggle.click();
       expect(muted).toBe(1);
       expect(panel.hidden).toBe(false);
       trigger.click();
       expect(panel.hidden).toBe(true);
+      expect(volume.value).toBe('35');
     } finally {
       dispose();
     }

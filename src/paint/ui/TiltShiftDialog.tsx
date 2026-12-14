@@ -1,11 +1,12 @@
 import { useRef, useState } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
 import type { TiltShiftSession } from '../editor/tilt-shift-port';
-import { paintTiltShift, tiltShiftFields, type TiltShiftSettings } from '../engine/tilt-shift';
+import { tiltShiftFields, type TiltShiftSettings } from '../engine/tilt-shift';
 import { correctionCopy } from './color-correction-copy';
 import { tiltShiftCopy } from './tilt-shift-copy';
 import { CorrectionField } from './CorrectionField';
 import { TiltShiftPreview } from './TiltShiftPreview';
+import { applyTiltShift } from './apply-tilt-shift';
 
 const keys = Object.keys(tiltShiftFields) as (keyof TiltShiftSettings)[];
 const defaults = Object.fromEntries(keys.map((key) => [key, tiltShiftFields[key].initial])) as TiltShiftSettings;
@@ -34,10 +35,7 @@ export function TiltShiftDialog({
     setBusy(true);
     setError(false);
     try {
-      await new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
-      const canvas = document.createElement('canvas');
-      paintTiltShift(canvas, session.source, session.source, settings, () => document.createElement('canvas'));
-      await session.apply(canvas);
+      await applyTiltShift(session, settings);
       close();
     } catch {
       setError(true);
