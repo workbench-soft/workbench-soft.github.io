@@ -41,3 +41,6 @@ export const runtimeFiles = Object.keys(runtimeIntegrity);
 export const runtimeBase = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/';
 export const modelHeaders = { 'X-Paint-Model-Cache': '1' };
 export const modelLabels = { photo: 'Photo (x4plus)', video: 'AnimeVideo v3', general: 'General v3' };
+export function modelCacheKey(origin, model) {
+  return origin + '/paint/model-cache/' + model.hash + '.onnx';
+}

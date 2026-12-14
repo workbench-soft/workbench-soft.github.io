@@ -39,5 +39,6 @@ it('ships the exact standalone editor bundle without a runtime import waterfall'
   ]);
   expect(built.inputs.some((path) => /(?:^|\/)yjs(?:\/|@)/.test(path))).toBe(false);
   expect(built.inputs.some((path) => /(?:^|\/)engine\/file-drop(?:-policy|-dialog)?\.ts$/.test(path))).toBe(false);
+  expect(built.inputs.some((path) => /(?:^|\/)engine\/model-store\.ts$/.test(path))).toBe(false);
   expect(gzipSync(built.code).byteLength).toBeLessThan(90_000);
 });
