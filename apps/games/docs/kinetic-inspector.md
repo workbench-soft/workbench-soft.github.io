@@ -195,3 +195,7 @@ speed labels, camera controls and preview instructions. Russian numeric
 readouts use a decimal comma without changing range values, speed values,
 fixed ticks or camera behavior. The part inspector and saved-replay library
 still retain their English labels until their separate localization pass.
+
+## Compact selection toolbar
+
+In a compact planar workshop, tap a part to reveal nearby rotate, delete and property actions. The toolbar stays outside the selected part, its handles and the visible HUD; close it or tap empty space to dismiss it. Edits still use the shared selection and revision checks, and properties open the existing inspector. If there is no free space, use the Inspector button. True spatial workshops retain the existing inspector.
