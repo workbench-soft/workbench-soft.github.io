@@ -102,8 +102,9 @@ its cached server checkpoint and histories remain unchanged. Reconnect
 then admits the latest canonical state through the existing handoff.
 Export both copies before discarding if their historical contents matter.
 
-Resize admission, real multi-device acceptance and production
-enablement remain gated.
+Resize admission and the existing Upscale integration are implemented
+behind the experimental flags; see the [resize contract](../specs/paint-shared-v3-resize.md).
+Physical multi-device acceptance and production enablement remain gated.
 Focused browser tests exercise the actual dialogs with a presentation
 fixture (including mobile, keyboard, focus and axe). Coordinator tests
 use controlled service fixtures.
@@ -121,5 +122,12 @@ contexts. The owner then compacts the raster into a checkpoint, the editor recon
 the retained version after a new correction. After all clients close and
 the Worker restarts, a fresh viewer in an independent 390 × 844 touch
 context sees the restored pixels and recipe. Tapping color correction
-shows the explicit view-only message. Both V3 gates are enabled only in the test fixture. Physical
-multi-device testing, V3 resize and production rollout remain open.
+shows the explicit view-only message. The suite also exercises the real Upscale action using deterministic model
+output, retains and restores the editable original, and recovers a rejected
+resize after the original writer's request is interrupted and another peer
+commits a change. The test requires byte-identical request replay, a real
+service rejection proof, independent original/candidate project downloads,
+explicit candidate-only discard, unchanged peer pixels and fresh viewer
+recovery after restart. This is collaboration evidence, not AI inference or
+physical-device quality evidence. Both V3 gates are enabled only in the
+test fixture. Physical multi-device testing and production rollout remain open.
