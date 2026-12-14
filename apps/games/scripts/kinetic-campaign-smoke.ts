@@ -8,6 +8,7 @@ import {
   campaignFailureEvidence,
   campaignFilterLabels,
   campaignScreenshot,
+  checkpointNavigationSmoke,
   openCampaignExplorer,
   selectGravityCampaign,
 } from './kinetic-campaign-smoke-support.ts';
@@ -59,10 +60,7 @@ async function checkCampaign(a: Page, b: Page, hintRequests: string[]) {
   await dialog.getByRole('tab', { name: 'Custom', exact: true }).click();
   await dialog.getByRole('button', { name: 'Current workshop', exact: true }).waitFor();
   await dialog.getByRole('button', { name: 'Open saved blueprints' }).click();
-  await a
-    .locator('#blueprint-backups-panel')
-    .getByText('Checkpoint · Against gravity · 2 parts', { exact: true })
-    .waitFor();
+  await checkpointNavigationSmoke(a);
   await open(b);
   const mobile = b.getByRole('dialog');
   await campaignFilterLabels(mobile);
