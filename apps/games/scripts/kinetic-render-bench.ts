@@ -34,7 +34,9 @@ const port = typeof address === 'object' && address ? address.port : 0;
 
 if (deviceHost) {
   console.log(`Open http://${deviceHost}:${port}/scripts/kinetic-render-bench.html on the physical device.`);
-  console.log(`Source SHA: ${source.sha}. Run the device capture in kinetic-render-quality.md; Ctrl+C closes the listener.`);
+  console.log(
+    `Source SHA: ${source.sha}. Run the device capture in kinetic-render-quality.md; Ctrl+C closes the listener.`,
+  );
 } else {
   const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
   try {
@@ -69,13 +71,15 @@ if (deviceHost) {
     for (const [label, root] of roots) {
       const results: unknown[] = [];
       for (let repeat = 0; repeat < repeats; repeat++) {
-        results.push(await page.evaluate(
-          ([moduleRoot, parts, frameCount]) =>
-            (
-              window as unknown as { kineticBench: (r: string, n: number, frames: number) => Promise<unknown> }
-            ).kineticBench(moduleRoot as string, parts as number, frameCount as number),
-          [root, count, frames] as const,
-        ));
+        results.push(
+          await page.evaluate(
+            ([moduleRoot, parts, frameCount]) =>
+              (
+                window as unknown as { kineticBench: (r: string, n: number, frames: number) => Promise<unknown> }
+              ).kineticBench(moduleRoot as string, parts as number, frameCount as number),
+            [root, count, frames] as const,
+          ),
+        );
       }
       report[label] = results[0];
       if (repeats > 1) report[`${label}AdditionalRepeats`] = results.slice(1);
