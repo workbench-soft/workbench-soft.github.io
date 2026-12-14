@@ -9,7 +9,6 @@ const legacy: Readonly<Record<string, number>> = {
   'inpaint-preview.ts': 5,
   'layer-list.ts': 6,
   'native-recent-rows.ts': 4,
-  'recent-list.ts': 2,
 };
 
 export const ambientCompilerOptions = {

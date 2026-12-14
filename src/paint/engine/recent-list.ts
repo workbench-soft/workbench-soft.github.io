@@ -28,13 +28,13 @@ export function createRecentList(
       return;
     }
     const before = currentList();
-    const active = document.activeElement as HTMLElement;
+    const active = owner!.activeElement as HTMLElement;
     const focus = before?.contains(active) ? active.dataset : null;
     port.update(visible, hasMore);
     if (!reactOwned) renderNativeRows(list!, visible, rendered);
     rendered = visible;
     const after = currentList();
-    if (focus && after && !after.contains(document.activeElement)) {
+    if (focus && after && !after.contains(owner!.activeElement)) {
       const buttons = [...after.querySelectorAll('button')];
       const match = buttons.find(
         (button) => button.dataset.project === focus.project && button.dataset.action === focus.action,
