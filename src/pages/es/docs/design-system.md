@@ -20,7 +20,7 @@ Las aplicaciones de Workbench Soft comparten reglas de espaciado, tipografía, c
 
 1. Sincroniza las reglas, la guía y los archivos necesarios en `design/vendor/wbs/`.
 2. Importa el CSS en la raíz y elige el tema con `data-wbs-theme`. Android incorpora los recursos y Kotlin. iOS usa Swift con Dynamic Type.
-3. Comprueba los archivos sin conexión con el manifiesto. Una edición manual, un archivo ausente o un token local adicional detiene la compilación.
+3. Comprueba los archivos sin conexión con el manifiesto. Una edición manual, un archivo ausente o un token local adicional detiene la compilación. Una segunda comprobación falla si un archivo gana un color crudo, como un código hex, en lugar de un rol de color; los archivos antiguos solo pueden perder los suyos.
 4. Migra las pantallas poco a poco. Primero transfiere los valores idénticos y compara capturas para cada cambio visible.
 
 ## Cambios y adopción
