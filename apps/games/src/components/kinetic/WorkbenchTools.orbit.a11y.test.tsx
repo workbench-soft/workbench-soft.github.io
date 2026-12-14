@@ -50,6 +50,15 @@ describe('Orbit actions in 3D (en-US)', () => {
     expect(document.activeElement).toBe(menu());
   });
 
+  it('resets orientation through the menu without changing mode', () => {
+    expect(menu().querySelector('[value="reset-orientation"]')?.textContent).toBe('Reset orientation');
+    menu().value = 'reset-orientation';
+    menu().dispatchEvent(new Event('change', { bubbles: true }));
+    expect(action).toHaveBeenLastCalledWith('reset-orientation');
+    expect(menu().value).toBe('');
+    expect(document.activeElement).toBe(menu());
+  });
+
   it('is accessible', async () => {
     await expect(document.body).toBeAccessible();
   });

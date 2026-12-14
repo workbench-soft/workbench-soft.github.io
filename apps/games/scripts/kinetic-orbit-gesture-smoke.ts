@@ -83,6 +83,17 @@ export async function orbitGestureSmoke(page: Page) {
   await waitForRotation(afterKeyboard);
   assert.equal(await cursor(), 'default');
 
+  await compass.click({ modifiers: ['Control'] });
+  await page.waitForFunction((key) => {
+    const camera = JSON.parse(localStorage.getItem(key) ?? '{}');
+    return camera.orbit && camera.yaw === 0 && camera.pitch === 0 && !camera.roll;
+  }, VIEW_KEY);
+  assert.equal(await compass.getAttribute('aria-pressed'), 'true');
+  await view.selectOption('orbit-left');
+  await waitForRotation(0);
+  await view.selectOption('reset-orientation');
+  await page.waitForFunction((key) => JSON.parse(localStorage.getItem(key) ?? '{}').yaw === 0, VIEW_KEY);
+
   await view.selectOption('orbit');
   await view.selectOption('reset-view');
 }
