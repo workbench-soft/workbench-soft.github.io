@@ -49,7 +49,10 @@ export async function cableCatalogueSmoke(desktop: Page, mobile: Page) {
     await desktop.locator('#level').selectOption(String(authoredId(slot)));
     await Promise.all(
       [desktop, mobile].map((page) =>
-        page.waitForFunction((title) => document.getElementById('objective-title')?.textContent === title, puzzle.level.title),
+        page.waitForFunction(
+          (title) => document.getElementById('objective-title')?.textContent === title,
+          puzzle.level.title,
+        ),
       ),
     );
     await Promise.all([waitForPhase(desktop, 'EDIT'), waitForPhase(mobile, 'EDIT')]);
