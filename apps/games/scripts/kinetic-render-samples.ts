@@ -4,7 +4,7 @@ const round = (value: number) => Math.round(value * 100) / 100;
 export function renderSampleStats(samples: readonly number[]) {
   if (!samples.length || samples.some((value) => !Number.isFinite(value) || value < 0))
     throw new Error('Invalid render samples');
-  const sorted = [...samples].sort((a, b) => a - b);
+  const sorted = samples.toSorted((a, b) => a - b);
   return {
     medianMs: round(sorted[Math.floor(sorted.length / 2)]!),
     p95Ms: round(sorted[Math.floor(sorted.length * 0.95)]!),
