@@ -1403,7 +1403,7 @@
           },
           {
             "name": "Panel buttons",
-            "text": "Compact controls leave more of the film visible. Secondary actions sit in …, with saved pins and button order. Down moves through wrapped rows and hides controls from the bottom row."
+            "text": "Compact controls leave more of the film visible. Secondary actions sit in …, with saved pins and button order. Down moves through wrapped rows and hides controls from the bottom row. The popup opens next to its button and closes with X, Back/Escape or a click or tap outside. It lists only actions absent from the toolbar; pinning a button removes it from the popup, and unpinning returns it."
           },
           {
             "name": "Sponsor skip",

@@ -17,7 +17,7 @@ const features: Arch['features'] = {
   'Touch on a phone':
     'A gesture layer over the video turns taps and drags into skips, scrubs, brightness and volume. The TV remote passes over that layer.',
   'Panel buttons':
-    'The picked set stays in the player preferences on the device. The player builds its button row from that set, and libVLC scales the picture.',
+    'The picked set stays in the player preferences on the device. The player builds its button row from that set, and libVLC scales the picture. Android filters the saved panel selection; the shared webOS and desktop page filters the controls mounted in the toolbar. The popup is anchored to its trigger and dismisses without activating underlying controls.',
   'Sponsor skip':
     'The player reads the SponsorBlock chapters in the file, or asks the SponsorBlock API by a hash of the video ID. libVLC then jumps over each segment.',
   'Phone speaker':

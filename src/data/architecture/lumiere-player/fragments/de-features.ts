@@ -17,7 +17,7 @@ const features: Arch['features'] = {
   'Touch on a phone':
     'Eine Gestenebene über dem Video macht aus Tippen und Wischen Sprünge, Suchen, Helligkeit und Lautstärke. Die TV-Fernbedienung übergeht diese Ebene.',
   'Panel buttons':
-    'Die gewählte Auswahl bleibt in den Player-Einstellungen auf dem Gerät. Der Player baut daraus seine Tastenreihe, und libVLC skaliert das Bild.',
+    'Die gewählte Auswahl bleibt in den Player-Einstellungen auf dem Gerät. Der Player baut daraus seine Tastenreihe, und libVLC skaliert das Bild. Android filtert die gespeicherte Tastenauswahl; die gemeinsame webOS- und Desktop-Seite filtert die tatsächlich eingebundenen Steuerelemente. Das Menü öffnet sich an seiner Taste und schließt, ohne darunterliegende Aktionen auszulösen.',
   'Sponsor skip':
     'Der Player liest die SponsorBlock-Kapitel in der Datei oder fragt die SponsorBlock-API über einen Hash der Video-ID. libVLC springt dann über jedes Segment.',
   'Phone speaker':
