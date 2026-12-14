@@ -7,10 +7,10 @@ export type DownloadBlobPorts = {
 
 export function downloadBlob(blob: Blob, name: string, ports: DownloadBlobPorts) {
   const url = ports.createObjectUrl(blob);
-  const link = ports.createAnchor();
-  link.href = url;
-  link.download = name;
   try {
+    const link = ports.createAnchor();
+    link.href = url;
+    link.download = name;
     link.click();
   } finally {
     ports.schedule(() => ports.revokeObjectUrl(url), 1000);
