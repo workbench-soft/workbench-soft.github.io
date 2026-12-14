@@ -3,6 +3,12 @@
 Status: implementation and acceptance in progress. This feature extends the mandatory
 [Paint delivery specification](../docs/paint-delivery-spec.md), especially P25.6–P25.10.
 
+## One-pager
+
+Color correction opens at the top of the properties sidebar. A fresh draft
+shows the original and automatic result side by side. Apply saves the
+editable settings. Reopening a saved adjustment keeps its values.
+
 ## User contract
 
 - A raster layer MAY hold an ordered stack of up to eight editable color corrections.
@@ -220,3 +226,16 @@ available. Keep the check bounded by the existing sample count.
   change shadows; the browser regression must check the ready shadow
   sample and exact full-frame Apply parity even when the highlight matches
   the previous preview.
+
+## Changes
+
+### 2026-12-14 Compare an automatic correction on opening
+
+- **Why** Flat photos needed a stronger correction and a second click to see it.
+- **Open** Show loading, then run cancellable Auto on a fresh target. Show the
+  result at 50%, or show the existing error and allow a retry. Keep edits and duplicates intact.
+- **Adjust** Measure tone spread and color intensity in the selected pixels.
+  Increase muted colors and temper excessive saturation. Check proposed settings
+  against sampled channel boundaries. Respect locks and manual edits.
+- **Verify** Cover the panel, rendered scenes and worker validation. Update
+  the panel guide, feature list and changelog with the implementation.

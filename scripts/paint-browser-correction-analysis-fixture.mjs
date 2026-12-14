@@ -72,6 +72,8 @@ export async function openCorrectionAnalysisFixture(
     await page.locator('#colorCorrection').click();
     const dialog = page.getByRole('dialog', { name: 'Color correction' });
     await dialog.waitFor();
+    await dialog.locator('summary').filter({ hasText: 'Last Auto changes' }).waitFor();
+    await dialog.getByRole('button', { name: 'Reset all', exact: true }).click();
     if (axe) await page.addScriptTag({ path: axe });
     return {
       page,

@@ -20,7 +20,12 @@ export function CorrectionAutoControls({ model, copy }: Props) {
           <p className="guide">
             {model.auto.reasons.map((reason) => copy[reason === 'exposure' ? 'evReason' : reason]).join(' · ')}
           </p>
-          <CorrectionChanges title={copy.autoChanges} changes={model.auto.changes} copy={copy} expanded />
+          <CorrectionChanges
+            title={copy.autoChanges}
+            changes={model.auto.changes}
+            copy={copy}
+            expanded={model.auto.changes.length > 0 && model.auto.changes.length <= 2}
+          />
         </div>
       )}
     </div>

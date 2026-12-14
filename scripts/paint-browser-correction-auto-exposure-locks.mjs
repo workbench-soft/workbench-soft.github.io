@@ -30,6 +30,8 @@ async function runScenario(browser, url, mode, { shade, before, after, ev }) {
     await page.locator('#colorCorrection').click();
     const dialog = page.getByRole('dialog', { name: 'Color correction' });
     await dialog.waitFor();
+    await dialog.locator('summary').filter({ hasText: 'Last Auto changes' }).waitFor();
+    await dialog.getByRole('button', { name: 'Reset all', exact: true }).click();
     await observeAutoWorker(page, mode);
     const contrast = dialog.getByRole('spinbutton', { name: 'Contrast — Value', exact: true });
     const lock = dialog.getByRole('checkbox', { name: 'Keep during Auto: Contrast', exact: true });
