@@ -3,6 +3,8 @@ import type { Arch } from '../../types';
 const features: Arch['features'] = {
   'Direct folder browsing and playback':
     'USB folders open through the Android file system, and libVLC browses the SMB shares. The saved NAS list stays on the device, out of Android backup. The reversible tree update stores a separate snapshot of expanded folder IDs and focus in device preferences (Android) or local storage (webOS and desktop). It restores only those branches and guards pending playback-driven reveals. If the target is absent from a cached tree, its listing is refreshed once. The iPhone Music screen derives a temporary Playing row from the active queue without changing the library.',
+  'List item context menus':
+    "Android and the shared webOS/desktop page build actions from the selected row identity, not the active player item. Playback, properties and supported copy, queue and favorite actions stay tied to that row. Only desktop uses the native service to reveal the selected file in Explorer or Finder.",
   Resume:
     'The player saves each position to SQLite every 5 seconds and on exit. The file list reads the same table for the bar under each file.',
   'Subtitles and audio':
