@@ -1233,7 +1233,7 @@
   "campaign.-165.twist": "Joins deux pentes sans lancer la bille au-delà de la deuxième surface.",
   "campaign.-165.hints.0": "Une bille qui roule a besoin d’un parcours continu en descente.",
   "campaign.-165.hints.1": "Fais correspondre les directions des pentes et fais se chevaucher leurs extrémités utiles sans marche.",
-  "campaign.-165.alternatives.0": "Les positions et les angles des deux rampes peuvent varier indépendamment dans la fenêtre testée.",
+  "campaign.-165.alternatives.0": "Tout placement autorisé compte si la bille touche les deux rampes et atteint la zone cible.",
   "campaign.-165.forbidden.0": "Sauter l’un ou l’autre contact de rampe ne permet pas de terminer la livraison.",
   "campaign.-166.title": "Rouler puis s’arrêter",
   "campaign.-166.twist": "Utilise une pente pour gagner du mouvement, puis supprime ce mouvement dans une courte baie d’atterrissage.",

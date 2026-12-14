@@ -1233,7 +1233,7 @@
   "campaign.-165.twist": "Sett sammen to skråninger uten å skyte kulen forbi den andre flaten.",
   "campaign.-165.hints.0": "En rullende kule trenger en sammenhengende vei nedover.",
   "campaign.-165.hints.1": "Tilpass skråningenes retninger og la de brukbare endene overlappe uten trinn.",
-  "campaign.-165.alternatives.0": "Både posisjon og vinkel på rampene kan variere uavhengig av hverandre innenfor det testede vinduet.",
+  "campaign.-165.alternatives.0": "Alle gyldige plasseringer teller hvis ballen berører begge rampene og når målet.",
   "campaign.-165.forbidden.0": "Å hoppe over en av rampekontaktene kan ikke fullføre leveringen.",
   "campaign.-166.title": "Rull, og hvil så",
   "campaign.-166.twist": "Bruk en skråning til å få fart, og fjern så farten i en kort landingsplass.",
