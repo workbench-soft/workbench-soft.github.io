@@ -14,7 +14,7 @@ import { roomV3Rollout } from '../src/paint/collaboration/room-v3-rollout.ts';
 
 const sendPresence = installAuthorizedSockets();
 window.paintAuthorized = {
-  async install(origin, enableV3 = false) {
+  async install(origin, enableV3 = false, automatic = false) {
     await uninstallSharedRooms(document);
     const rollout = roomV3Rollout({
       PUBLIC_PAINT_ENABLE_V3: enableV3 ? 'true' : 'false',
@@ -28,7 +28,7 @@ window.paintAuthorized = {
           api: createRoomApi({ origin }),
           ...(rollout ? { v3: { ...rollout, origin } } : {}),
         }),
-      automatic: false,
+      automatic,
     });
   },
   controls: () => getSharedRoomControls(document).getSnapshot()?.getSnapshot(),

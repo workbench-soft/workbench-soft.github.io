@@ -4,6 +4,7 @@ import { joinRoom, roomInvite, shareRoom, waitRoomPixels, waitRoomSaved } from '
 import { browserDiagnostics } from './paint-browser-diagnostics.mjs';
 import { verifyV2DefaultInV3Harness, versionedHarness } from './paint-browser-versioned-harness.mjs';
 import { verifyLostV3Correction } from './paint-browser-v3-lost-correction.mjs';
+import { verifyV3AutomaticStartup } from './paint-browser-v3-auto-startup.mjs';
 import { verifyV3OfflineRaster } from './paint-browser-v3-offline-raster.mjs';
 import { verifyV3Resize } from './paint-browser-v3-resize.mjs';
 import { verifyRejectedV3Resize } from './paint-browser-v3-rejected-resize.mjs';
