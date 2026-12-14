@@ -9,6 +9,7 @@
 - **Skip for now:** Moves to the next mission and marks the skipped one; a later win clears the mark.
 - **Parts:** Open the catalogue from the upper-left toolbar. On compact campaign layouts, a vertically scrolling strip of illustrated parts and remaining stock opens to the left of the canvas. The separate information action and explicit catalogue expansion keep descriptions and filters available. Free workshop and expanded catalogue layouts retain their existing docks.
 - **Placement:** Missions and free workshops select each newly placed part so you can move or rotate it straight away. Free workshops offer an optional repeat mode.
+- **Connect parts:** The rail names the part-connection tool explicitly and omits it when the mission has no available connectors. Inspector retains precise port controls.
 - **Results:** A labelled strip shows whether the mission is complete or still unsolved. Wins add a brief sparkle when motion is enabled. The win panel shows stars, parts, time and a personal best. A timed-out run shows goal progress and offers a retry.
 - **Android and iOS:** Back closes the open dialog first, and returning to the app refreshes campaign progress.
 
