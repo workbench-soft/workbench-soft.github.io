@@ -28,7 +28,7 @@ const features: Arch['features'] = {
   'Music library':
     'WorkManager 작업이 폴더를 하나씩 돌며 libVLC로 태그를 읽습니다. 노래는 기기의 SQLite에 들어가고 Android 백업에서 빠집니다.',
   'Music player':
-    'Media3 세션이 libVLC로 노래를 영상 없이 재생합니다. 알림과 잠금 화면 조작을 그리고 플레이어 바는 화면마다 이를 따릅니다.',
+    'Media3 세션이 libVLC로 노래를 영상 없이 재생합니다. 알림과 잠금 화면 조작을 그리고 플레이어 바는 화면마다 이를 따릅니다. Android는 오디오 포커스와 녹음 메타데이터를 결합하며 음성이나 앱 식별 정보는 수집하지 않습니다. 공유 호출어 감지기와 같은 16 kHz 모노 형식의 음성 인식은 오디오 포커스에 의존합니다.',
   'MusicBrainz and YouTube':
     'MusicBrainz가 노래, 아티스트, 앨범 이름을 줍니다. yt-dlp는 Chaquopy를 통해 Python에서 돌며 YouTube에서 소리를 가져옵니다. GitHub APK 전용입니다.',
   Audiobooks:

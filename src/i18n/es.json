@@ -2009,7 +2009,7 @@
             ],
             [
               "Reproductor de música",
-              "Artistas y Canciones están en la pantalla de inicio junto a las unidades. La barra del reproductor sigue en cada pantalla menos el vídeo, con ruta de navegación y orden por artista. Las pistas en directo se omiten, activado por defecto."
+              "Artistas y Canciones están en la pantalla de inicio junto a las unidades. La barra del reproductor sigue en cada pantalla menos el vídeo, con ruta de navegación y orden por artista. Las pistas en directo se omiten, activado por defecto. En Android, la música se pausa al detectar una grabación del micrófono y se reanuda cuando terminan la grabación y la pérdida temporal del foco de audio, salvo que la hayas pausado tú."
             ],
             [
               "MusicBrainz y YouTube",

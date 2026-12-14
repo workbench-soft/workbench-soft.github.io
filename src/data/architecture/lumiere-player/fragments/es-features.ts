@@ -28,7 +28,7 @@ const features: Arch['features'] = {
   'Music library':
     'Una tarea de WorkManager recorre cada carpeta y lee las etiquetas con libVLC. Las canciones van a SQLite en el dispositivo, fuera de la copia de Android.',
   'Music player':
-    'Una sesión de Media3 reproduce las canciones con libVLC sin vídeo. Dibuja la notificación y la pantalla de bloqueo, y la barra la sigue en cada pantalla.',
+    'Una sesión de Media3 reproduce las canciones con libVLC sin vídeo. Dibuja la notificación y la pantalla de bloqueo, y la barra la sigue en cada pantalla. Android combina el foco de audio y los metadatos de grabación, sin acceder al audio ni a la identidad de las aplicaciones. El reconocimiento en el formato mono de 16 kHz del detector compartido de palabras de activación depende del foco de audio.',
   'MusicBrainz and YouTube':
     'MusicBrainz nombra las canciones, los artistas y los álbumes. yt-dlp corre en Python con Chaquopy y toma el sonido de YouTube, en el APK de GitHub.',
   Audiobooks:

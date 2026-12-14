@@ -38,6 +38,8 @@ Media rows display color-coded extension badges, for example MP3 or MKV, alongsi
 
 On Android, Google TV, Windows and macOS, opening a media file from another app queues accessible same-type files in that folder and begins with the chosen file. If Android grants only one file, Lumiere plays that file. LG webOS does not support external Open with.
 
-On Android, switching apps or locking the screen no longer automatically pauses video. Explicit pause and exit work normally. Android may still terminate the activity under memory pressure; music and audiobooks retain their existing audio-focus behavior.
+On Android, switching apps or locking the screen no longer automatically pauses video. Explicit pause and exit work normally. Android may still terminate the activity under memory pressure.
+
+On Android, music and audiobooks pause during detected microphone capture. They resume only when recording and transient audio focus loss end, unless you paused or stopped playback. Recognition using the shared wake listener’s 16 kHz mono format relies on audio focus. No audio samples or recording-app identities are collected.
 
 In the next release, locating the current song refreshes an outdated file list when necessary. On iPhone, the Music screen also shows an opened song outside the library and can jump to it without restarting playback.

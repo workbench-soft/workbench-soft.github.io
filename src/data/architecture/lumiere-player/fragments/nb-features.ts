@@ -28,7 +28,7 @@ const features: Arch['features'] = {
   'Music library':
     'En WorkManager-jobb går gjennom hver mappe og leser taggene med libVLC. Sangene havner i SQLite på enheten, utenfor Android-sikkerhetskopien.',
   'Music player':
-    'En Media3-økt spiller sangene med libVLC uten video. Den tegner varselet og låseskjermen, og spillerlinjen følger den på hver skjerm.',
+    'En Media3-økt spiller sangene med libVLC uten video. Den tegner varselet og låseskjermen, og spillerlinjen følger den på hver skjerm. Android kombinerer lydfokus og opptaksmetadata, ikke lyd eller appidentitet. Talegjenkjenning med samme 16 kHz mono-format som den delte vekkeordlytteren er avhengig av lydfokus.',
   'MusicBrainz and YouTube':
     'MusicBrainz navngir sangene, artistene og albumene. yt-dlp kjører i Python gjennom Chaquopy og henter lyden fra YouTube, i APK-en fra GitHub.',
   Audiobooks:
