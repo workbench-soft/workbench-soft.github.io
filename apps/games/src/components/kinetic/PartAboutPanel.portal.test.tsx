@@ -16,8 +16,8 @@ describe('Part About portal keyboard ownership', () => {
     grid.append(opener, mount);
     library.append(grid, overlay);
     document.body.append(library);
-    const onClose = vi.fn();
-    const outer = vi.fn();
+    const onClose = vi.fn<() => void>();
+    const outer = vi.fn<(event: KeyboardEvent) => void>();
     document.addEventListener('keydown', outer);
     try {
       opener.focus();
