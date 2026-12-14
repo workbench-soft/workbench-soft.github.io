@@ -10,7 +10,8 @@ import type { Point } from './types.js';
 export function updateCloneIndicator(hover: Point | null, panning: boolean) {
   const { cloneCursor: cursor, cloneAnchor: anchor } = surfaces;
   const g = input.gesture;
-  const active = input.tool === 'clone';
+  const active = ['clone', 'healing'].includes(input.tool);
+  const source = input.tool === 'healing' ? input.healingSource : input.source;
   const picking = active && (input.sampling || (input.altHeld && input.altReturnTool === null)) && !g;
   ui.toolPalettePort?.update(input.tool, picking);
   if (ui.cloneButton?.isConnected && ui.cloneButton.dataset.sampling !== String(picking))
@@ -20,15 +21,15 @@ export function updateCloneIndicator(hover: Point | null, panning: boolean) {
     input.clonePointer && (active || (input.tool === 'inpaint' && advancedValue('inpaintMaskMode') !== 'move'))
       ? point(input.clonePointer)
       : null;
-  const brush = g && (g.kind === 'clone' || g.kind === 'inpaintBrush') ? g : null;
+  const brush = g && (g.kind === 'clone' || g.kind === 'healing' || g.kind === 'inpaintBrush') ? g : null;
   const p = raw && brush ? brush.last : (hover ?? raw);
   const inside = p && p.x >= 0 && p.y >= 0 && p.x < surfaces.image.width && p.y < surfaces.image.height;
   cursor.hidden = !inside || panning || !!hover;
-  anchor.hidden = !active || !input.source;
+  anchor.hidden = !active || !source;
   const diameter = brush ? brush.width : value('size');
   if (p && !cursor.hidden) placeCloneIndicator(cursor, p, diameter);
-  if (!anchor.hidden && input.source) {
-    const sample = p && g?.kind === 'clone' && g.offset ? { x: p.x + g.offset.x, y: p.y + g.offset.y } : input.source;
+  if (!anchor.hidden && source) {
+    const sample = p && ['clone', 'healing'].includes(g?.kind ?? '') && g.offset ? { x: p.x + g.offset.x, y: p.y + g.offset.y } : source;
     placeCloneIndicator(anchor, sample, diameter);
   }
 }

@@ -46,7 +46,11 @@ export function beginEditorGesture<E extends GestureStartInput, Target, Axis>(
   if (route === 'sample') {
     ports.sample(point);
     ports.guide();
-    ports.say('Clone source set. Drag to copy from the sampled area.');
+    ports.say(
+      state.tool === 'healing'
+        ? 'Healing source set. Drag to heal from the sampled texture.'
+        : 'Clone source set. Drag to copy from the sampled area.',
+    );
     ports.overlay();
     return;
   }
@@ -63,7 +67,9 @@ export function beginEditorGesture<E extends GestureStartInput, Target, Axis>(
   if (route === 'missing-source' || route === 'locked') {
     ports.say(
       route === 'missing-source'
-        ? 'Alt/Option + click or use Set anchor to choose the clone source first.'
+        ? state.tool === 'healing'
+          ? 'Alt/Option + click or use Set source to choose the healing source first.'
+          : 'Alt/Option + click or use Set anchor to choose the clone source first.'
         : 'Select a visible, unlocked layer to edit.',
     );
     return;

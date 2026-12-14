@@ -17,10 +17,10 @@ export function gestureStartRoute(state: StartState) {
   if (state.handle && state.button === 0) return 'resize';
   if (tool === 'fill' || tool === 'eyedropper') return 'point';
   if (tool === 'text') return 'text';
-  if (tool === 'clone' && state.sampling) return 'sample';
+  if (['clone', 'healing'].includes(tool) && state.sampling) return 'sample';
   if (tool === 'transform') return 'transform';
   if (tool === 'smart' || tool === 'wand') return tool;
-  if (tool === 'clone' && !state.hasSource) return 'missing-source';
+  if (['clone', 'healing'].includes(tool) && !state.hasSource) return 'missing-source';
   if (!state.isSelection && !state.canEdit()) return 'locked';
   return 'drawing';
 }

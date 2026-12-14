@@ -15,7 +15,7 @@ import { allowSharedTool } from './shared-access.js';
 import { cancelAi } from './inpaint-dialog.js';
 import { activeLayer } from './document-state.js';
 import { renderOverlay } from './selection-preview.js';
-import { canvasLabel, toolStatus } from '../../../public/paint/modules/tool-presentation.js';
+import { canvasLabel, toolStatus } from '../engine/tool-presentation.js';
 
 export function sampleSharedPresence(point: Point | null) {
   if (input.touches.size > 1) return shared.sharedPresence?.clear();

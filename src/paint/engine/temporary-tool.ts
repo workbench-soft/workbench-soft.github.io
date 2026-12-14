@@ -17,7 +17,7 @@ export type TemporaryToolPorts = {
 
 export function temporaryToolTransition(state: TemporaryToolState): TemporaryToolTransition | null {
   if (state.gesture || state.touches) return null;
-  if (state.returnTool === null && ['clone', 'inpaint'].includes(state.tool)) return null;
+  if (state.returnTool === null && ['clone', 'healing', 'inpaint'].includes(state.tool)) return null;
   if (state.altHeld && state.returnTool === null)
     return {
       tool: state.tool === 'transform' ? state.lastNonMoveTool : 'transform',

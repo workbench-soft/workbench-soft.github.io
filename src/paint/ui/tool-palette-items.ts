@@ -23,7 +23,7 @@ import {
   Sun,
   Moon,
 } from 'lucide-react';
-import { toolShortcuts } from '../../../public/paint/modules/tool-presentation.js';
+import { toolShortcuts } from '../engine/tool-presentation.js';
 
 const SmartSelect = createLucideIcon('SmartSelect', [
   [

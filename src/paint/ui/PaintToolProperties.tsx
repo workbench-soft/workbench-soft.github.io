@@ -1,7 +1,7 @@
 import { InitialPropertyAction } from './PropertyAction';
 import { InitialAdvancedSetting } from './AdvancedSetting';
 import type { PropertyPanelControls } from './property-panel-types';
-import { colorSetting, toggleSettings } from '../../../public/paint/modules/tool-settings.js';
+import { colorSetting, toggleSettings } from '../engine/tool-settings.js';
 import { PaintRangeField } from './PaintRangeField';
 import { PaintSmartControls } from './PaintSmartControls';
 import { PaintTextOptions } from './PaintTextOptions';

@@ -2,7 +2,7 @@ import { awaitPaintPort } from '../../../public/paint/modules/paint-port-registr
 import { describe, expect, it, vi } from 'vitest';
 import { publishToolPalette } from '../engine/tool-palette-port.js';
 import { toolGroups, toolShortcut } from './tool-palette-items';
-import { toolNames } from '../../../public/paint/modules/tool-presentation.js';
+import { toolNames } from '../engine/tool-presentation.js';
 
 describe('Paint tool palette', () => {
   it('has a unique entry for every existing tool and its shortcut', () => {
