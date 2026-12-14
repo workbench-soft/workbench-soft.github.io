@@ -35,6 +35,14 @@ describe('Paint retouch stroke sampling', () => {
     expect(stroke.move({ x: 8, y: 0 })).toBeNull();
   });
 
+  it('ignores no-op dabs while preserving changed dirty regions', () => {
+    const stroke = createRetouchStroke({ x: 0, y: 0 }, 16, (point) =>
+      point.x < 8 ? null : { x: Math.floor(point.x), y: 0, w: 1, h: 1 },
+    );
+    expect(stroke.initialRegion).toBeNull();
+    expect(stroke.move({ x: 12, y: 0 })).toEqual({ x: 8, y: 0, w: 5, h: 1 });
+  });
+
   it('identifies only the raster retouch tools', () => {
     for (const tool of ['smudge', 'spotHealing', 'healing', 'smoothing', 'dodge', 'burn'])
       expect(isRetouchKind(tool)).toBe(true);
