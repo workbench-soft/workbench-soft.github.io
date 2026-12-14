@@ -29,7 +29,7 @@ export function PartAboutPanel({ kind, trigger, onClose, children }: Props) {
     const inerted: HTMLElement[] = [];
     if (library && host?.id === 'part-about-overlay') {
       for (let branch: HTMLElement | null = host; branch && branch !== library; branch = branch.parentElement) {
-        const parent = branch.parentElement;
+        const parent: HTMLElement | null = branch.parentElement;
         if (!parent) break;
         for (const sibling of parent.children) {
           if (sibling === branch || sibling.hasAttribute('inert')) continue;
@@ -55,7 +55,8 @@ export function PartAboutPanel({ kind, trigger, onClose, children }: Props) {
     if (library && observer) observer.observe(library, { attributes: true, attributeFilter: ['hidden'] });
     document.addEventListener('keydown', escape, true);
     return () => {
-      const returnFocus = restoreFocus || node.contains(document.activeElement) || document.activeElement === document.body;
+      const returnFocus =
+        restoreFocus || node.contains(document.activeElement) || document.activeElement === document.body;
       observer?.disconnect();
       document.removeEventListener('keydown', escape, true);
       for (const sibling of inerted) sibling.removeAttribute('inert');
