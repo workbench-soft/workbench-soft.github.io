@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Kinetic CI shares test modules between files to reduce repeated setup while keeping the full suite.
+
 - Kinetic: local missions can be reset with confirmation and undone in History.
 
 - Kinetic: reset camera orientation with Ctrl-click or the 3D view menu.
