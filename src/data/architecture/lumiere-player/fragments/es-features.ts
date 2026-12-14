@@ -2,7 +2,7 @@ import type { Arch } from '../../types';
 
 const features: Arch['features'] = {
   'Direct folder browsing and playback':
-    'Las carpetas USB se abren con el sistema de archivos de Android, y libVLC recorre las carpetas SMB. La lista de NAS se queda en el dispositivo, fuera de la copia de Android.',
+    'Las carpetas USB se abren con el sistema de archivos de Android, y libVLC recorre las carpetas SMB. La lista de NAS se queda en el dispositivo, fuera de la copia de Android. La actualización del árbol guarda una copia independiente de los identificadores de las carpetas abiertas y el foco en las preferencias (Android) o el almacenamiento local (webOS y escritorio). Solo restaura esas ramas e ignora las solicitudes automáticas obsoletas.',
   Resume:
     'El reproductor guarda cada posición en SQLite cada 5 segundos y al salir. La lista de archivos lee la misma tabla para la barra bajo cada archivo.',
   'Subtitles and audio':
