@@ -13,6 +13,13 @@ same membership retains that participant's history. Other participants see and
 use their own history. Edits made before a compatible room version started
 recording history are not reconstructed.
 
+## Local mission reset
+
+Confirm **Reset mission** at the bottom right of a local mission. The previous
+design is saved as a revision and Undo restores it exactly. Later edits leave
+the earlier design in Local projects' saved revisions. Undo does not restore
+the camera. The operation does not clear earned campaign progress.
+
 ## Controls
 
 Undo and Redo are available in the bottom editor bar and in the Inspector's

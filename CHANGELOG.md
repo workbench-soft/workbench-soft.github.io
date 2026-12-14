@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Kinetic: local missions can be reset with confirmation and undone in History.
+
 - Kinetic: reset camera orientation with Ctrl-click or the 3D view menu.
 
 - Kinetic: full-width part details preserve catalogue positions and scroll; mechanical previews repeat, with pause and restart.

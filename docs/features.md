@@ -2,6 +2,14 @@
 
 The features of <https://workbench-soft.com>. The Memories site and the Langflip page have their own folders.
 
+## Kinetic local mission reset
+
+Reset mission in the bottom-right corner restores the starting design and
+camera after confirmation. Undo restores the saved design, not the camera.
+Earned campaign progress stays intact.
+
+Spec: [Mission reset](../specs/kinetic-mission-reset.md).
+
 ## Kinetic mobile workshop
 
 Collapse mission goals to keep the title and progress in view. Parts opens in a

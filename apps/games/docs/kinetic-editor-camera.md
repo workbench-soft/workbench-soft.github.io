@@ -9,6 +9,10 @@ link creation and edit acceptance remain server-authoritative.
 
 ### Camera and touch
 
+- **Reset mission** is separate from **Reset view** and simulation reset.
+  Confirming a local mission reset restores its authored design and starting
+  view. Undo restores only the design.
+
 - **Fit** frames the edited mechanism and mission targets. During and after a
   simulation it uses the authored starting positions, so fallen or displaced
   parts do not pull the camera away. **More view controls** offers **Fit

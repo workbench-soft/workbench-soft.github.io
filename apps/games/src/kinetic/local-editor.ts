@@ -16,6 +16,7 @@ import { consumeFallbackNotice } from './room-offline-fallback.ts';
 import { onAppForeground } from './app-lifecycle.ts';
 import { localProjectCopy } from './local-project-copy.ts';
 import { localStatus } from './local-status.ts';
+import { finishMissionReset } from './mission-reset-view.ts';
 
 export async function startLocalEditor(s: EditorState, id?: string) {
   localStatus(localProjectCopy().opening);
@@ -42,7 +43,6 @@ export async function startLocalEditor(s: EditorState, id?: string) {
     inspector(s);
   }
 }
-
 async function attachLocalEditor(s: EditorState, initial: LocalDraft) {
   const { createLocalSimulation } = await import('./local-simulation.ts');
   const simulation = createLocalSimulation(s);
@@ -58,6 +58,7 @@ async function attachLocalEditor(s: EditorState, initial: LocalDraft) {
   const controller = new LocalDraftController(initial, openLocalDrafts, {
     apply,
     committed: (draft, command) => {
+      if (command.t === 'reset-mission') finishMissionReset(s);
       if (settleLocalGroupCopies(s, draft, command)) inspector(s);
     },
     status: (status) => showSaveStatus(s, status),
