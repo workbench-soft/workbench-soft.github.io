@@ -36,7 +36,8 @@ export async function decodeProject<L extends Layer>(
     recovery,
     validateProject: (project) => validateProject(project, limits),
     validateLayer: (layer) => validateLayer(layer, blendModes, recovery),
-    validateSource: (source, width, height) => validateRasterSource(source as Candidate, width, height, recovery, limits.maxPixels),
+    validateSource: (source, width, height) =>
+      validateRasterSource(source as Candidate, width, height, recovery, limits.maxPixels),
     validateImages: async (layer, width, height) => {
       await validate(layer.png, width, height);
       const source = layer.originalRaster;
@@ -49,7 +50,13 @@ export async function decodeProject<L extends Layer>(
       await drawProjectPng(png, width, height, () => canvas, retained === true);
     },
     restoreSource: (item, source, width, height) =>
-      restoreRasterSource(item, source as Stored | undefined, width, height, { cache, pixels, recovery, newLayer, maxPixels: limits.maxPixels }),
+      restoreRasterSource(item, source as Stored | undefined, width, height, {
+        cache,
+        pixels,
+        recovery,
+        newLayer,
+        maxPixels: limits.maxPixels,
+      }),
     metadata: layerMetadata,
   });
 }

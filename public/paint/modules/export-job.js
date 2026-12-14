@@ -45,7 +45,10 @@ export function createExportJob({ image, makeCanvas, maxPixels, say, saveBlob })
       if (active) return { status: 'cancelled' };
       const { w, h, mime } = options;
       if (!validExportSize(w, h, maxPixels))
-        return { status: 'error', message: 'Choose up to ' + rasterLimitText(maxPixels).replace(' px ', ' pixels ') + '.' };
+        return {
+          status: 'error',
+          message: 'Choose up to ' + rasterLimitText(maxPixels).replace(' px ', ' pixels ') + '.',
+        };
       try {
         const filename = exportFilename(name, mime);
         const prepared = prepareExport(image, options, makeCanvas);

@@ -25,7 +25,13 @@ export async function decodeProject(p, { limits, blendModes, recovery, newLayer,
       await drawProjectPng(png, width, height, () => canvas, retained === true);
     },
     restoreSource: (item, source, width, height) =>
-      restoreRasterSource(item, source, width, height, { cache, pixels, recovery, newLayer, maxPixels: limits.maxPixels }),
+      restoreRasterSource(item, source, width, height, {
+        cache,
+        pixels,
+        recovery,
+        newLayer,
+        maxPixels: limits.maxPixels,
+      }),
     metadata: layerMetadata,
   });
 }

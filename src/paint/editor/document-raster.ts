@@ -68,7 +68,10 @@ export function layerRoom() {
   const largeLocal =
     !shared.sharedEditor?.active && (width * height > standardRasterPixels || retained > model.maxLayerPixels);
   const budget = largeLocal ? localPhotoLayerPixels : model.maxLayerPixels;
-  if (!hasLayerRoom(model.layers.length, width, height, model.maxLayers, budget) || retained + width * height > budget) {
+  if (
+    !hasLayerRoom(model.layers.length, width, height, model.maxLayers, budget) ||
+    retained + width * height > budget
+  ) {
     say('Layer limit reached for this canvas size.');
     return false;
   }

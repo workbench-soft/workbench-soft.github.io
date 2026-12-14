@@ -6,8 +6,7 @@ function jpegSize(bytes) {
   assert.equal(bytes.readUInt16BE(0), 0xffd8);
   for (let offset = 2; offset + 9 < bytes.length && bytes[offset] === 255;) {
     const marker = bytes[offset + 1];
-    if ([0xc0, 0xc1, 0xc2].includes(marker))
-      return [bytes.readUInt16BE(offset + 7), bytes.readUInt16BE(offset + 5)];
+    if ([0xc0, 0xc1, 0xc2].includes(marker)) return [bytes.readUInt16BE(offset + 7), bytes.readUInt16BE(offset + 5)];
     offset += 2 + bytes.readUInt16BE(offset + 2);
   }
   throw Error('JPEG size marker missing.');
@@ -36,9 +35,9 @@ async function dropD850(page) {
       }
     });
     observer.observe(region, { attributes: true });
-    document.getElementById('image').dispatchEvent(
-      new DragEvent('drop', { bubbles: true, cancelable: true, dataTransfer: transfer }),
-    );
+    document
+      .getElementById('image')
+      .dispatchEvent(new DragEvent('drop', { bubbles: true, cancelable: true, dataTransfer: transfer }));
   });
 }
 
