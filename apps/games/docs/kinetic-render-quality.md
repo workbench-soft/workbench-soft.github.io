@@ -67,6 +67,18 @@ not a physical-device baseline. Mean delivered FPS at fit/close zoom was
 samples for comparison; a successful evidence job does not mean the mobile
 frame-time budget was met. The three-repetition CI matrix needs its own run.
 
+The existing Chromium mobile-UX smoke also repeats the local first-campaign
+scenario in three fresh browser contexts. It records the observed final menu
+tap to ready/saved/paint checkpoint, valid touch move to verified saved pose,
+and warm reload to ready/saved/paint checkpoint. The job log's
+`KUX09_FIRST_CAMPAIGN_PROFILE` contains raw samples, median/p95, mission and
+part counts, revision, viewport, DPR, and browser Event Timing (entries at
+least 16 ms where supported) and Long Tasks for the editor and reopened
+documents. These timings include driver/polling overhead and use the local
+Worker with local projects; they are not visual response latency, INP,
+production cold start on 4G, or physical-phone FPS. Existing movement, history
+and simulation assertions remain required on every repeat.
+
 For a physical-device GPU diagnostic, use a clean checkout on a trusted
 private LAN and run from `apps/games`:
 `node scripts/kinetic-render-bench.ts --device-host <host-private-IPv4>`.

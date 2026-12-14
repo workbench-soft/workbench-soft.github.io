@@ -5,13 +5,16 @@ import { mobileUxLayout } from './kinetic-mobile-ux-layout.ts';
 import { mobileUxEditLoop } from './kinetic-mobile-ux-edit-loop.ts';
 import { firstCampaignTouch } from './kinetic-first-campaign-touch.ts';
 import { firstCampaignLocalTouch } from './kinetic-first-campaign-local.ts';
+import { logCampaignProfiles } from './kinetic-first-campaign-profile.ts';
 import { watchHistory } from './kinetic-history-observer.ts';
 import { historyReady, historySaved } from './kinetic-history-support.ts';
 
 export async function mobileUxSmoke(browser: Browser, origin: string) {
   if (browser.browserType().name() === 'chromium') {
     await firstCampaignTouch(browser, origin);
-    await firstCampaignLocalTouch(browser, origin);
+    const samples = [];
+    for (let repeat = 0; repeat < 3; repeat++) samples.push(await firstCampaignLocalTouch(browser, origin));
+    logCampaignProfiles(browser, samples);
   }
   for (const [width, height] of [
     [320, 568],

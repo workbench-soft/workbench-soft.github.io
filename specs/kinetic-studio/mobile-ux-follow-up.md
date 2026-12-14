@@ -231,6 +231,10 @@ render/readback, отдельными интервалами RAF, повторн
 для 240 деталей сохранены (один повтор, SwiftShader, 4× CPU throttle,
 `9b388078b153779105b671ec6748abb9b86cb0e6`). CI запускает три
 повтора на 30/100/240 деталях; новый результат ещё не получен.
+В существующем Chromium mobile-ux smoke трижды повторяется local-сценарий
+первой миссии: launch-to-ready, touch move-to-confirmed-save, warm reload,
+сырые Event Timing и Long Tasks. Это наблюдаемые driver timings, не
+физический input-to-visible/INP или 4G startup; результат CI ещё не получен.
 Физические профили, before/after, production gameplay и оптимизации по
 измеренным причинам остаются OPEN.
 

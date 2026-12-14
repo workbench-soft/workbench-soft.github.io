@@ -6,21 +6,25 @@ import { localReady, localSaved } from './kinetic-local-project-support.ts';
 import { openPanel, paint } from './kinetic-panel-smoke-support.ts';
 import { localRunDraft } from './kinetic-run-storage-support.ts';
 import { verifyLocalCampaignRun } from './kinetic-first-campaign-local-run.ts';
+import { installCampaignProfile } from './kinetic-first-campaign-profile.ts';
 
 export async function firstCampaignLocalTouch(browser: Browser, origin: string) {
   const { first, level, kind } = firstCampaignFixture();
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
   try {
     await context.addInitScript(() => Object.defineProperty(navigator, 'onLine', { get: () => false }));
+    await installCampaignProfile(context);
     const page = await context.newPage(),
       errors: string[] = [];
     let sockets = 0;
     page.on('pageerror', (error) => errors.push(error.message));
     page.on('websocket', () => sockets++);
-    await launchFirstCampaign(page, origin);
+    const launchStarted = await launchFirstCampaign(page, origin);
     await page.waitForURL((url) => url.searchParams.has('draft'));
     await localReady(page);
     await localSaved(page);
+    await paint(page);
+    const launchToReadyObservedMs = performance.now() - launchStarted;
     const initial = await localRunDraft(page);
     assert.equal(initial.backup.level, first.id);
     await openPanel(page, 'library');
@@ -66,6 +70,7 @@ export async function firstCampaignLocalTouch(browser: Browser, origin: string) 
     await touchDrag(page, at, target, true);
     await paint(page);
     assert.deepEqual(await localRunDraft(page), placed, 'Cancelled movement does not save');
+    const moveStarted = performance.now();
     await touchDrag(page, at, target, false, async () => {
       assert.deepEqual(await localRunDraft(page), placed, 'Movement is only a preview until release');
     });
@@ -75,9 +80,18 @@ export async function firstCampaignLocalTouch(browser: Browser, origin: string) 
     const saved = moved.backup.design.parts.find((item) => item.id === part.id);
     assert.ok(saved && Math.hypot(saved.x - part.x, saved.y - part.y) > 10);
     assert.equal(moved.backup.design.parts.length, placed.backup.design.parts.length);
-    await verifyLocalCampaignRun(page, moved);
+    const moveToSavedObservedMs = performance.now() - moveStarted;
+    const reopen = await verifyLocalCampaignRun(page, moved);
     assert.equal(sockets, 0);
     assert.deepEqual(errors, []);
+    return {
+      missionId: first.id,
+      initialParts: initial.backup.design.parts.length,
+      finalParts: moved.backup.design.parts.length,
+      launchToReadyObservedMs,
+      moveToSavedObservedMs,
+      ...reopen,
+    };
   } finally {
     await context.close();
   }
