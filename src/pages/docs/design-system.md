@@ -29,6 +29,21 @@ The next step is a shared component catalog for actions, inputs, menus, dialogs,
 
 Components will use the existing semantic tokens for spacing, color, type, shape and motion. Native controls may look appropriate to their platform while preserving the same interaction contract. Planned components are not yet available on every platform.
 
+## Visual language and screen patterns
+
+The visual language defines how every product creates hierarchy: a clear primary task, consistent alignment, meaningful spacing, readable type, purposeful color and predictable motion. Product themes may look different, but they keep the same semantic roles and accessibility requirements. Interfaces must also work with long translations, right-to-left text, large system text and reduced motion.
+
+Shared screen patterns describe how components work together:
+
+- **Navigation and overview:** make the current location and next useful action clear.
+- **Search, forms and tables:** preserve context, labels, filters and entered data during errors or updates.
+- **Editors:** keep the canvas or work surface primary; tools and inspectors stay compact and dismissible.
+- **Media players:** make playback the primary action, keep seek and volume understandable, and move secondary controls into discoverable surfaces rather than crowding the player.
+- **Settings and onboarding:** explain consequences, teach in context and preserve a safe route back.
+- **Feedback:** distinguish empty data, loading, errors and success, with recovery that does not discard work.
+
+These are shared contracts, not a requirement that every app look identical. Product-specific patterns may compose them while retaining the same interaction, responsive and accessibility guarantees.
+
 ## How it changes
 
 A change starts in the token file or the rules, not in an app. The same change must update the decision guide and this page. Apps then pick up the new revision through a sync, one small update per app, and each update must pass the app's own checks before it ships. Updates will use immutable source revisions, compatibility notes and reproducible snapshots. A rollback will restore a previous verified snapshot rather than edit generated files by hand.
