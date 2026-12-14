@@ -23,9 +23,15 @@ Every Workbench Soft app draws from one design system. Spacing, type, color, tou
 3. **Check.** Every build runs an offline check that compares the copy with its manifest. A hand edit, a missing file or a stray local token file fails the build. A second check fails when a file gains a raw color, such as a hex code, instead of a color role; old files may only lose theirs. Data colors and brand art, such as one color per file type or a logo gradient, may be listed as exceptions with a written reason.
 4. **Migrate.** Existing screens move to the tokens in small steps. Equal values move first, so nothing changes on screen. Visible changes come with before and after screenshots.
 
+## Shared component roadmap
+
+The next step is a shared component catalog for actions, inputs, menus, dialogs, navigation and feedback. Each component will describe its parts, variants, visual states, keyboard and touch behavior, and the platforms on which it has been tested. An icon button, for example, will keep its full touch target and accessible name even when its label is not visible. A routine editor panel will keep the canvas usable instead of hiding the work.
+
+Components will use the existing semantic tokens for spacing, color, type, shape and motion. Native controls may look appropriate to their platform while preserving the same interaction contract. Planned components are not yet available on every platform.
+
 ## How it changes
 
-A change starts in the token file or the rules, not in an app. The same change must update the decision guide and this page. Apps then pick up the new revision through a sync, one small update per app, and each update must pass the app's own checks before it ships.
+A change starts in the token file or the rules, not in an app. The same change must update the decision guide and this page. Apps then pick up the new revision through a sync, one small update per app, and each update must pass the app's own checks before it ships. Updates will use immutable source revisions, compatibility notes and reproducible snapshots. A rollback will restore a previous verified snapshot rather than edit generated files by hand.
 
 ## Where it stands
 
