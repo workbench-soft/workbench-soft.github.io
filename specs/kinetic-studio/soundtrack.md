@@ -26,3 +26,9 @@ A closed tab or suspended audio device can stop audio before the page completes 
 - Prepare and publish the 48 supplied takes.
 - Add the soundtrack and quick controls to the main menu and workshop.
 - Update the sound guide and verify playback, transitions and volume persistence.
+
+### 2026-12-14 Prepare a quieter ambient batch
+
+- [Suno prompt pack](suno-prompts.md) defines 10 candidate background compositions.
+- The prompts use dark industrial ambient, smooth sub-bass and sparse or absent percussion.
+- The current CDN playlists remain unchanged until final masters are selected and published.
