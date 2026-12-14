@@ -1,6 +1,7 @@
 ## Kinetic landing, campaign map and results
 
 - **Landing:** The start dialog opens with what Kinetic is, a runnable ball-and-dominoes preview, and four ways in: Continue, Campaign, Sandbox and Play together.
+- **Startup:** A centered pair of meshing gears shows that Kinetic is loading on the web and in the mobile apps. Reduced motion keeps the gears still. A failed or stalled start offers a reload.
 - **Continue:** Reopens the newest work from this device: the saved local draft, else the last other online workshop, else the current build.
 - **One chooser:** Below the landing, the start dialog offers only Show me how and three working examples, so each way in appears once.
 - **Campaign map:** Thirteen illustrated chapters show solved missions, stars, difficulty range and minutes. The first unfinished chapter is marked Recommended, and every chapter stays open.

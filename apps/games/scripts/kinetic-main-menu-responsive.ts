@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict';
 import type { Browser } from 'playwright';
+import { startupSmoke } from './kinetic-startup-smoke.ts';
 import { accessibilitySmoke } from './kinetic-smoke-accessibility.ts';
 
 export async function responsiveMainMenu(browser: Browser, origin: string) {
+  await startupSmoke(browser, origin);
   for (const viewport of [
     { width: 1280, height: 800 },
     { width: 768, height: 1024 },
@@ -18,6 +20,7 @@ export async function responsiveMainMenu(browser: Browser, origin: string) {
       await page.goto(origin + '/games/kinetic/?lang=en');
       const modes = page.locator('.menu-mode');
       await modes.first().waitFor();
+      assert.equal(await page.locator('[data-kinetic-startup]').count(), 0);
       assert.equal(await modes.count(), 4);
       assert.equal(await page.locator('canvas, #editor-layout').count(), 0);
       await accessibilitySmoke([page]);
