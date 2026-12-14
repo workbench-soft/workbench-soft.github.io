@@ -44,7 +44,7 @@ export const smokeShards: Record<string, Shard> = {
     });
   },
   async authoring(browser, origin) {
-    // Startup and menu checks run first so longer editor suites cannot mask entry regressions.
+    // Run startup and responsive-menu coverage first; longer editor suites follow.
     await responsiveMainMenu(browser, origin);
     await mainMenuSmoke(browser, origin);
     await withSmokePages(browser, origin, async (a) => {
