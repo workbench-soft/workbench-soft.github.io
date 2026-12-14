@@ -1,7 +1,5 @@
-import { afterEach, expect, it, vi } from 'vitest';
+import { expect, it } from 'vitest';
 import { setup } from './manual-guides-fixture';
-
-afterEach(() => vi.unstubAllGlobals());
 
 it('deduplicates rounded coordinates and avoids unchanged render writes', () => {
   const { nodes, guides, view } = setup();
