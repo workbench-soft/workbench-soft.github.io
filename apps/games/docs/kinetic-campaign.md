@@ -307,3 +307,13 @@ responses (including WebSocket upgrades), normal denials and returned error
 responses are preserved, and no operation is retried at this boundary.
 The category is diagnostic, not proof of service recovery. Production smoke
 must still verify the actual room transport before the incident is closed.
+
+### Competitive room edit recovery
+
+A competitor's versioned edit commits only against their own current world
+revision. The same atomic write records its fingerprint and acknowledged
+revision beside the world and mode state. The last 32 command IDs retain
+receipts across restart; exact retries return the original acknowledgement,
+modified IDs or stale revisions are rejected and the current world is sent
+back. Legacy ID-only journals cannot prove an exact retry and trigger resync.
+Neither a rejection nor a replay writes a second world revision.
