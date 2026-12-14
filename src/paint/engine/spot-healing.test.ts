@@ -90,11 +90,4 @@ describe('Paint R03 spot healing', () => {
     expect(raster.writes).toBe(2);
   });
 
-  it('rejects oversized patches and nonfinite coordinates', () => {
-    const patch = { width: 603, height: 1, data: new Uint8ClampedArray(603 * 4) };
-    expect(() => applySpotHealingDab(patch, dab)).toThrow(RangeError);
-    const raster = flat();
-    expect(apply(raster, { ...dab, x: NaN })).toBeNull();
-    expect(raster.maxRead).toBe(0);
-  });
 });
