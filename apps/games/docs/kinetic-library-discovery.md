@@ -88,3 +88,11 @@ Unit tests cover all actual-kind metadata, synonym/material/purpose queries, nor
 `libraryDiscoverySmoke` creates independent desktop/mobile browser contexts and a disposable room. It covers native keyboard discovery, unavailable inspection, mutually exclusive availability filters, authoritative stock exhaustion reaching the peer, retained tile nodes and selected kind, disclosure state, scroll/focus preservation, persisted favorites/recent, native touch placement, minimum desktop panel width, six standard viewports, 320px reflow and 390×360 short-sheet controls. Axe checks run with the library open, and forced-colors evidence is captured separately. Existing drag/drop and placement acceptance remain in the main browser suite.
 
 The main CI and deployed W07 browser runners invoke the new scenario. Screenshots use `w07-library-*.png`; performance output is printed as labelled JSON. Final acceptance includes actual screenshot review and the measured baseline/candidate comparison, not only unit or type-check success.
+
+The compact workshop starts with the quick parts view. Expand the catalogue
+using the panel header before exercising full collection controls; collapse it
+again to confirm secondary options are hidden without losing the collection.
+An explicitly expanded catalogue remains expanded after a wide-to-compact
+resize, preserving the selected kind, search, tile identity and open details.
+The desktop disclosure remains covered independently. See KUX10 in the
+[mobile UX follow-up](../../../specs/kinetic-studio/mobile-ux-follow-up.md).
