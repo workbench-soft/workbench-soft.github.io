@@ -58,3 +58,26 @@
   color: var(--wbs-color-on-accent);
   background: var(--wbs-color-accent);
 }
+
+#context-part-tools-dock:not(:empty) {
+  flex: 0 0 100%;
+  min-width: 0;
+}
+
+#context-part-tools[data-docked='true'] {
+  position: static;
+  width: max-content;
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+#context-part-tools[data-suppressed='true'] {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+@container studio (max-width: 300px) {
+  #context-part-tools[data-docked='true'] {
+    grid-template-columns: repeat(3, var(--wbs-component-button-minimum)) !important;
+  }
+}

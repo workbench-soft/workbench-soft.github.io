@@ -10,6 +10,9 @@ import { replayIsOpen } from './replay-presence.ts';
 
 export type ContextToolAction = 'rotate-left' | 'rotate-right' | 'delete' | 'properties' | 'close';
 
+export const contextGesture = (s: EditorState) =>
+  s.activePointer !== null || !!s.touch.points.size || !!s.drag || !!s.pan || !!s.turning;
+
 export function contextToolModel(s: EditorState) {
   if (
     !s.connected ||
@@ -17,11 +20,7 @@ export function contextToolModel(s: EditorState) {
     s.running ||
     s.tool !== 'select' ||
     s.placement ||
-    s.activePointer !== null ||
-    s.touch.points.size ||
-    s.drag ||
-    s.pan ||
-    s.turning ||
+    contextGesture(s) ||
     replayIsOpen(s) ||
     contextToolsDismissed(s)
   )

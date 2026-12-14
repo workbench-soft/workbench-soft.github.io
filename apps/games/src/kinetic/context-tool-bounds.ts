@@ -30,8 +30,7 @@ export function projectedPartBounds(s: EditorState, part: Part): Rectangle {
   };
 }
 
-const handle = (x: number, y: number, radius: number) =>
-  outset({ left: x, right: x, top: y, bottom: y }, radius);
+const handle = (x: number, y: number, radius: number) => outset({ left: x, right: x, top: y, bottom: y }, radius);
 
 export function selectedContextBounds(s: EditorState, area: Rectangle) {
   const parts = selectionIds(s).flatMap((id) => {
@@ -39,12 +38,15 @@ export function selectedContextBounds(s: EditorState, area: Rectangle) {
     return p ? [projectedPartBounds(s, p)] : [];
   });
   if (!parts.some((p) => overlaps(p, area))) return;
-  const anchor = outset({
-    left: Math.min(...parts.map((p) => p.left)),
-    right: Math.max(...parts.map((p) => p.right)),
-    top: Math.min(...parts.map((p) => p.top)),
-    bottom: Math.max(...parts.map((p) => p.bottom)),
-  }, ROTATION_TARGET_RADIUS);
+  const anchor = outset(
+    {
+      left: Math.min(...parts.map((p) => p.left)),
+      right: Math.max(...parts.map((p) => p.right)),
+      top: Math.min(...parts.map((p) => p.top)),
+      bottom: Math.max(...parts.map((p) => p.bottom)),
+    },
+    ROTATION_TARGET_RADIUS,
+  );
   const rotation = rotationHandle(s);
   const handles = stretchHandles(s).map((p) => handle(p.x, p.y, STRETCH_TARGET_RADIUS));
   if (rotation) handles.push(handle(rotation.x, rotation.y, ROTATION_TARGET_RADIUS));
@@ -52,8 +54,15 @@ export function selectedContextBounds(s: EditorState, area: Rectangle) {
 }
 
 export const contextBlockers = [
-  '.editor-panel', '.canvas-top', '.transport', '.objective', '#notice',
-  '#victory-panel > *', '#starter-hint-panel > *', '#empty-board-hint-panel > *', '#run-outcome-panel > *',
+  '.editor-panel',
+  '.canvas-top',
+  '.transport',
+  '.objective',
+  '#notice',
+  '#victory-panel > *',
+  '#starter-hint-panel > *',
+  '#empty-board-hint-panel > *',
+  '#run-outcome-panel > *',
 ].join(', ');
 
 export function contextBlockerBounds(s: EditorState) {
@@ -62,7 +71,12 @@ export function contextBlockerBounds(s: EditorState) {
     .filter((node) => node.getClientRects().length && getComputedStyle(node).visibility !== 'hidden')
     .map((node) => {
       const r = node.getBoundingClientRect();
-      return { left: r.left - board.left, right: r.right - board.left, top: r.top - board.top, bottom: r.bottom - board.top };
+      return {
+        left: r.left - board.left,
+        right: r.right - board.left,
+        top: r.top - board.top,
+        bottom: r.bottom - board.top,
+      };
     })
     .filter((r) => r.left < r.right && r.top < r.bottom);
 }
