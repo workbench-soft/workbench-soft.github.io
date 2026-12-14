@@ -35,6 +35,7 @@
   }
 
   .panel-controls:has(#quick-cancel-place) #quick-placement {
+    min-width: calc(44px + 8px + 44px);
     max-width: none;
   }
 }
