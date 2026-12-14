@@ -1,9 +1,9 @@
 import { clamp, linearToSrgb8, luminance, smoothstep, srgbToLinear } from './color-correction-space.js';
 import type { DirtyRegion } from './dirty-region.js';
+import { retouchFootprint, type RetouchBrush, type RetouchPatch, type RetouchSelection } from './retouch-footprint.js';
 
 type Tone = 'all' | 'shadows' | 'midtones' | 'highlights';
-type Patch = { width: number; height: number; data: Uint8ClampedArray };
-type Dab = { x: number; y: number; size: number; ev: number; feather: number; tone: Tone };
+type Dab = RetouchBrush & { ev: number; tone: Tone };
 
 function tonalWeight(value: number, tone: Tone) {
   const aboveShadows = smoothstep(0.05, 0.35, value);
@@ -15,43 +15,13 @@ function tonalWeight(value: number, tone: Tone) {
 
 // The caller supplies a clipped, straight-RGBA brush patch and optional selection alpha.
 // Coordinates and the returned changed bounds are relative to that patch.
-export function applyExposureDab(
-  patch: Patch,
-  dab: Dab,
-  selection?: Uint8Array | Uint8ClampedArray,
-): DirtyRegion | null {
-  const { width, height, data } = patch;
-  const { x, y, size, ev, feather, tone } = dab;
-  if (
-    !Number.isInteger(width) ||
-    !Number.isInteger(height) ||
-    width < 1 ||
-    height < 1 ||
-    width > 202 ||
-    height > 202 ||
-    data.length !== width * height * 4 ||
-    (selection && selection.length !== width * height)
-  )
-    throw new RangeError('Invalid exposure brush patch.');
-  if (
-    !Number.isFinite(x) ||
-    !Number.isFinite(y) ||
-    !Number.isFinite(ev) ||
-    !Number.isFinite(size) ||
-    !Number.isFinite(feather) ||
-    !ev ||
-    size <= 0
-  )
-    return null;
-
-  const radius = Math.min(200, size) / 2;
-  const inner = Math.max(0, radius * (1 - clamp(feather, 0, 1)) - 0.5);
-  const outer = radius + 0.5;
+export function applyExposureDab(patch: RetouchPatch, dab: Dab, selection?: RetouchSelection): DirtyRegion | null {
+  const { width, data } = patch;
+  const { ev, tone } = dab;
+  const footprint = retouchFootprint(patch, dab, selection);
+  if (!footprint || !Number.isFinite(ev) || !ev) return null;
   const exposure = clamp(ev, -1, 1);
-  const left = Math.max(0, Math.floor(x - outer));
-  const top = Math.max(0, Math.floor(y - outer));
-  const right = Math.min(width, Math.ceil(x + outer));
-  const bottom = Math.min(height, Math.ceil(y + outer));
+  const { left, top, right, bottom } = footprint;
   let minX = right,
     minY = bottom,
     maxX = -1,
@@ -62,7 +32,7 @@ export function applyExposureDab(
       const i = pixel * 4;
       const coverage = selection ? selection[pixel] / 255 : 1;
       if (!data[i + 3] || !coverage) continue;
-      const brush = 1 - smoothstep(inner, outer, Math.hypot(col + 0.5 - x, row + 0.5 - y));
+      const brush = footprint.weight(col, row);
       if (!brush) continue;
       const red = srgbToLinear[data[i]];
       const green = srgbToLinear[data[i + 1]];
