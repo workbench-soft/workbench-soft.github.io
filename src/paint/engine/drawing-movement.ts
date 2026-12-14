@@ -1,5 +1,6 @@
 import { strokeRegion, unionRegion } from './dirty-region.js';
 import type { DirtyRegion } from './dirty-region.js';
+import { isRetouchKind } from './retouch-stroke.js';
 
 type Point = { x: number; y: number };
 type Event = { clientX: number; clientY: number; shiftKey: boolean; ctrlKey: boolean; metaKey: boolean };
@@ -23,7 +24,7 @@ type Ports<G> = {
   geometry(start: Point, end: Point, square: boolean, centered: boolean, box: boolean): { from: Point; to: Point };
   drawShape(gesture: G, point: Point): void;
   cloneLine(start: Point, end: Point, gesture: G): void;
-  freehandStroke(start: Point, end: Point, gesture: G, pressure: number): void;
+  freehandStroke(start: Point, end: Point, gesture: G, pressure: number): DirtyRegion | null | void;
   paint(gesture: G): void;
   refreshIndicators(): void;
 };
@@ -54,12 +55,23 @@ export function moveDrawingGesture<G extends Gesture>(
     if (g.kind === 'lasso') g.points.push(p);
   } else if (ports.isShape(g.kind)) {
     ports.drawShape(g, p);
-  } else {
+  } else if (g.kind === 'clone') {
     const region = strokeRegion(g.last, p, g.width, ports.width, ports.height);
     g.dirtyRegion = unionRegion(g.dirtyRegion, region);
     g.commitRegion = unionRegion(g.commitRegion, region);
-    if (g.kind === 'clone') ports.cloneLine(g.last, p, g);
-    else ports.freehandStroke(g.last, p, g, pressure);
+    ports.cloneLine(g.last, p, g);
+  } else {
+    const changed = ports.freehandStroke(g.last, p, g, pressure);
+    if (isRetouchKind(g.kind)) {
+      if (changed) {
+        g.dirtyRegion = unionRegion(g.dirtyRegion, changed);
+        g.commitRegion = unionRegion(g.commitRegion, changed);
+      }
+    } else {
+      const region = strokeRegion(g.last, p, g.width, ports.width, ports.height);
+      g.dirtyRegion = unionRegion(g.dirtyRegion, region);
+      g.commitRegion = unionRegion(g.commitRegion, region);
+    }
   }
   g.last = p;
   if (!deferPreview) ports.paint(g);

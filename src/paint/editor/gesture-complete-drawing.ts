@@ -14,10 +14,20 @@ import { finishDrawingGesture } from '../engine/gesture-finalization.js';
 import { selectionPath } from '../engine/drawing-paths.js';
 import { gestureCommitRegion } from '../engine/drawing-gesture.js';
 import { publishRasterGesture } from './shared-raster-gesture.js';
+import { isRetouchKind } from '../engine/retouch-stroke.js';
+import { unionRegion } from '../engine/dirty-region.js';
+import { renderDocument } from './document-raster.js';
 
 export function completeDrawGesture(g: EditorGesture, cancel: boolean) {
   if (!isDrawingGesture(g)) return;
-  finishDrawingGesture(g, cancel, input.selections.has(g.kind), {
+  if (!cancel && isRetouchKind(g.kind)) {
+    const region = g.retouch?.finish() ?? null;
+    if (region) {
+      g.commitRegion = unionRegion(g.commitRegion, region);
+      renderDocument(region);
+    }
+  }
+  finishDrawingGesture(g, cancel || (isRetouchKind(g.kind) && !g.commitRegion), input.selections.has(g.kind), {
     applySelection(g) {
       applySelection(
         (c) => {

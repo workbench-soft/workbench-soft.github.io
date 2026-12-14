@@ -38,6 +38,7 @@ export function startDrawing(p: Point, e: PointerEvent, axis: Axis | null, mode:
       color: toolValue('color'),
       opacity: value('opacity') / 100,
       feather: value(input.tool === 'brush' ? 'brushFeather' : 'feather') / 100,
+      strength: value('retouchStrength') / 100,
       filled: toolValue('filled'),
     },
     {
@@ -58,6 +59,10 @@ export function startDrawing(p: Point, e: PointerEvent, axis: Axis | null, mode:
       },
       clearText: () => clearEditableText(activeLayer(), replaceActive),
       clearLayer,
+      captureHealing() {
+        if (!input.source) throw new Error('Choose a healing source before drawing.');
+        return input.source;
+      },
       captureClone() {
         if (!input.source) throw new Error('Choose a clone source before drawing.');
         surfaces.sc.clearRect(0, 0, surfaces.snapshot.width, surfaces.snapshot.height);

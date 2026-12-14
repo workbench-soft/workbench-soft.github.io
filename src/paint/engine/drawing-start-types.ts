@@ -1,0 +1,52 @@
+import type { DirtyRegion } from './dirty-region.js';
+
+export type Point = { x: number; y: number };
+export type Axis = { origin: Point; angle: number | null };
+export type Input = { pointerId: number; pointerType: string; pressure: number; type?: string };
+export type Settings = {
+  size: number;
+  color: string;
+  opacity: number;
+  feather: number;
+  strength?: number;
+  filled: boolean;
+};
+export type Gesture<C, S, K extends string = string> = {
+  kind: K;
+  pressure: number;
+  axis: Axis | null;
+  start: Point;
+  last: Point;
+  points: Point[];
+  mode: string;
+  width: number;
+  color: string;
+  opacity: number;
+  feather: number;
+  strength: number;
+  filled: boolean;
+  pointerId: number;
+  documentBefore?: S;
+  before?: C;
+  offset?: Point;
+  commitRegion?: DirtyRegion;
+};
+export type Ports<C, S, K extends string = string> = {
+  width: number;
+  height: number;
+  isSelection(kind: string): boolean;
+  isShape(kind: string): boolean;
+  setGesture(gesture: Gesture<C, S, K>): void;
+  capture(pointerId: number): void;
+  refreshSelection(): void;
+  prepareEdit(): S;
+  sourceCanvas(state: S): C;
+  clearText(): void;
+  clearLayer(): void;
+  captureClone(): Point;
+  captureHealing?(): Point;
+  refreshClone(): void;
+  cloneDab(point: Point, gesture: Gesture<C, S, K>): void;
+  freehandStroke(start: Point, end: Point, gesture: Gesture<C, S, K>): DirtyRegion | null | void;
+  composite(source: C, erase: boolean, opacity: number, region: DirtyRegion): void;
+};

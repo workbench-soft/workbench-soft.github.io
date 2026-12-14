@@ -7,6 +7,7 @@ import { refreshCloneIndicators } from './pointer-indicators.js';
 import { renderDrawingPreview } from '../engine/gesture-preview.js';
 import { previewMaskStroke } from '../engine/inpaint-mask.js';
 import { isDrawingGesture } from './gesture-kind.js';
+import { isRetouchKind } from '../engine/retouch-stroke.js';
 import type { EditorGesture } from './types.js';
 
 export function paintGesture(gesture: EditorGesture) {
@@ -16,6 +17,11 @@ export function paintGesture(gesture: EditorGesture) {
     return;
   }
   if (!isDrawingGesture(gesture)) return;
+  if (isRetouchKind(gesture.kind)) {
+    renderOverlay();
+    refreshCloneIndicators();
+    return;
+  }
   renderDrawingPreview(gesture, {
     zoom: view.zoom,
     overlay: surfaces.oc,
