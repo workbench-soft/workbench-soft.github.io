@@ -22,6 +22,8 @@ Smart selection is color-based, not semantic object recognition. Existing raster
 
 Use the layer stack to select the active layer, change its order, hide or lock it, adjust opacity and choose blending. Undo and redo restore editing history. Save a layered project when you want to reopen it and continue editing; an ordinary image export flattens the visible result.
 
+Drop image files directly onto the drawing area. Choose **New layer** to keep your current artwork or **Replace all** to open the dropped image at its own dimensions. A blank white or transparent single-layer canvas opens the image immediately without asking. Cancel leaves the artwork unchanged. Each successful image drop adds an Undo/Redo step. A full replacement starts a new Recent project with the dropped filename and retains the previous artwork in history. With several images, Replace all opens the first and adds the others as layers. Shared rooms accept one image at a time as a new layer, subject to editing permissions.
+
 ## Color correction
 
 In a local project, choose **Active layer / selection** (the default) or
