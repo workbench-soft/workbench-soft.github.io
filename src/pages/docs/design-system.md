@@ -44,6 +44,12 @@ Shared screen patterns describe how components work together:
 
 These are shared contracts, not a requirement that every app look identical. Product-specific patterns may compose them while retaining the same interaction, responsive and accessibility guarantees.
 
+## Design review and evidence
+
+Design reviews compare the same real task before and after a change, at the same platform, viewport, theme, locale and text scale. Reviews consider task clarity, hierarchy, token and component reuse, readable density, interaction states, responsive behavior, accessibility, motion and product identity.
+
+Findings are prioritized by their impact: a blocked task or critical accessibility failure is a blocker; a major obstruction or lost work is high; repeatable friction is medium; localized polish is low. A screenshot alone does not prove that an interaction works. Verified changes need exact-revision visual evidence, relevant tests and a successful real-flow check. A review does not average away a failed accessibility or responsive dimension.
+
 ## How it changes
 
 A change starts in the token file or the rules, not in an app. The same change must update the decision guide and this page. Apps then pick up the new revision through a sync, one small update per app, and each update must pass the app's own checks before it ships. Updates will use immutable source revisions, compatibility notes and reproducible snapshots. A rollback will restore a previous verified snapshot rather than edit generated files by hand.
