@@ -22,14 +22,18 @@ describe('Part About portal keyboard ownership', () => {
     library.append(header, panelBody, overlay);
     document.body.append(library, outside);
     const onClose = vi.fn<() => void>();
-    const outer = vi.fn<(event: KeyboardEvent) => void>();
-    document.addEventListener('keydown', outer);
+    const windowListener = vi.fn<(event: KeyboardEvent) => void>();
+    const documentListener = vi.fn<(event: KeyboardEvent) => void>(() => {
+      library.hidden = true;
+    });
     try {
       opener.focus();
       act(() => {
         render(h(PartAboutPanel, { kind: 'ball', trigger: { current: opener }, onClose, children: 'Details' }), mount);
       });
       const close = overlay.querySelector<HTMLButtonElement>('button')!;
+      window.addEventListener('keydown', windowListener, true);
+      document.addEventListener('keydown', documentListener);
       expect(document.activeElement).toBe(close);
       expect(header.hasAttribute('inert')).toBe(true);
       expect(panelBody.hasAttribute('inert')).toBe(true);
@@ -42,13 +46,16 @@ describe('Part About portal keyboard ownership', () => {
       });
       expect(event.defaultPrevented).toBe(true);
       expect(onClose).toHaveBeenCalledOnce();
-      expect(outer).not.toHaveBeenCalled();
+      expect(windowListener).not.toHaveBeenCalled();
+      expect(documentListener).not.toHaveBeenCalled();
+      expect(library.hidden).toBe(false);
       act(() => render(null, mount));
       expect(header.hasAttribute('inert')).toBe(false);
       expect(panelBody.hasAttribute('inert')).toBe(false);
       expect(document.activeElement).toBe(opener);
     } finally {
-      document.removeEventListener('keydown', outer);
+      window.removeEventListener('keydown', windowListener, true);
+      document.removeEventListener('keydown', documentListener);
       act(() => render(null, mount));
       library.remove();
       outside.remove();
