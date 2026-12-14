@@ -283,3 +283,27 @@ KUX07 / KUX05 — у плавающей панели координаты зад
 После Reset проверять касанием деталь и конечную точку переноса.
 
 KUX05 — на 844×390 после размещения проверяются и касание реле, и доступность Play.
+
+### KUX07 — browser evidence, 2026-12-14 AEDT
+
+В main смержены также [#2025](https://github.com/workbench-soft/workbench-soft.github.io/pull/2025),
+[#2030](https://github.com/workbench-soft/workbench-soft.github.io/pull/2030),
+[#2033](https://github.com/workbench-soft/workbench-soft.github.io/pull/2033):
+контекстные действия закрываются при смене инструмента, короткие уведомления
+не блокируют поле, редкие команды камеры не перекрывают цели миссии.
+
+На ревизиях `73859f6c381164bd4a9480ec41d5753a9cf2b9e0` и
+`c8567be6af9ccd3149a459668d8b7d6316106d16` прошёл полный mobile-ux:
+[первый прогон](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49249410444/job/151515419791),
+[повторный прогон](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49250269722/job/151518280631).
+На 320×568, 390×844 и 768×1024 контекстные действия в одном ряду,
+на 844×390 — в двух; измеренный минимальный интервал 8 CSS px.
+1280×800 сохраняет Desktop Inspector. Проверки поворота, удаления,
+свойств, отмены действия и сохранения выделения входят в сценарий.
+Скриншоты сохранены в artifact 16733576219 повторного прогона;
+визуальная проверка этих файлов вручную не подтверждена.
+
+Статус: browser mobile-ux PASS; не считать полной приёмкой. Отдельный
+[authoring job](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49249410444/job/151515419139)
+зафиксировал сбой маршрута Tab к Undo в desktop rail. Проверки на физических
+устройствах, итоговый Games deploy и production остаются открытыми.
