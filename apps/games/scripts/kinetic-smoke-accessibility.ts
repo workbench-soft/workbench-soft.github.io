@@ -18,7 +18,10 @@ export async function accessibilitySmoke(pages: Page[]) {
     const disclosure = page.locator('#rejected-edits-panel > details > summary');
     if (await disclosure.isVisible()) {
       const bounds = await disclosure.boundingBox();
-      assert.ok(bounds && bounds.width >= 44 && bounds.height >= 44, 'Rejected edit disclosure has a full touch target');
+      assert.ok(
+        bounds && bounds.width >= 44 && bounds.height >= 44,
+        'Rejected edit disclosure has a full touch target',
+      );
     }
     assert.ok(
       await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
