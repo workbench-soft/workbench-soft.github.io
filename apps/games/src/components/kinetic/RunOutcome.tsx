@@ -1,8 +1,10 @@
 import type { RunOutcome as Model, runOutcomeCopy } from '../../kinetic/run-outcome-model.ts';
+import { MissionAttemptStatus } from './MissionAttemptStatus.tsx';
 
 type Props = {
   model: Model | undefined;
   copy: ReturnType<typeof runOutcomeCopy>;
+  mission?: boolean;
   onFix: () => void;
   onRetry: () => void;
   onHint: () => void;
@@ -17,13 +19,17 @@ const statusText = (copy: Props['copy'], status: string) =>
         ? copy.fixed
         : '';
 
-export function RunOutcome({ model, copy, onFix, onRetry, onHint }: Props) {
+export function RunOutcome({ model, copy, mission, onFix, onRetry, onHint }: Props) {
   const status = model ? statusText(copy, model.status) : '';
   return (
     <div class="run-outcome-wrap">
       {model?.kind === 'timeout' && (
         <section class="run-outcome" lang={copy.lang} aria-labelledby="run-outcome-title">
-          <h2 id="run-outcome-title">{copy.title}</h2>
+          {mission ? (
+            <MissionAttemptStatus won={false} id="run-outcome-title" />
+          ) : (
+            <h2 id="run-outcome-title">{copy.title}</h2>
+          )}
           <p>{copy.body}</p>
           {model.total > 0 && (
             <p class="run-outcome-progress">

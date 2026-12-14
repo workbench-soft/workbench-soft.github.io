@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Kinetic: find Parts at the top left and see clear success or timeout feedback after a mission attempt.
+
 - The design system guide is available from the documentation index in all supported languages.
 
 - **Lumiere Mac downloads** use the Android release date version for the same source.

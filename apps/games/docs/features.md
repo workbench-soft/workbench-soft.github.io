@@ -6,7 +6,8 @@
 - **Campaign map:** Thirteen illustrated chapters show solved missions, stars, difficulty range and minutes. The first unfinished chapter is marked Recommended, and every chapter stays open.
 - **Stars:** Solve a mission (1), use at most two hints (2), and use no more parts than its par (3). Stars stay on this device.
 - **Skip for now:** Moves to the next mission and marks the skipped one; a later win clears the mark.
-- **Results:** The win panel shows stars, parts, time, a personal best, and Replay, Next mission, Back to the campaign map and Invite.
+- **Parts:** Open the catalogue from the upper-left toolbar. The library opens on the left when there is room and in a compact sheet on narrow phones.
+- **Results:** A labelled strip shows whether the mission is complete or still unsolved. Wins add a brief sparkle when motion is enabled. The win panel shows stars, parts, time and a personal best. A timed-out run shows goal progress and offers a retry.
 - **Android and iOS:** Back closes the open dialog first, and returning to the app refreshes campaign progress.
 
 Guide: [Kinetic campaign](kinetic-campaign.md).

@@ -45,6 +45,7 @@ export function EditorLayout({ model = initial, actions, simpleInspector, locale
       data-resizing={model.resizing ?? 'none'}
       data-swiping={model.swiping ?? 'none'}
     >
+      <PanelControls model={model} actions={actions} />
       <aside
         id="library-panel"
         class="library editor-panel"
@@ -69,7 +70,6 @@ export function EditorLayout({ model = initial, actions, simpleInspector, locale
         <Inspector simple={simpleInspector} locale={locale} />
       </aside>
       <PartSuggestionsMount />
-      <PanelControls model={model} actions={actions} />
     </div>
   );
 }
