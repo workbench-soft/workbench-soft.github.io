@@ -46,7 +46,10 @@ export async function libraryLayoutSmoke(page: Page) {
     for (const control of [search, ball, about, page.getByRole('button', { name: 'Favorite Brass ball', exact: true })])
       await libraryTarget(page, control);
     assert.equal(await page.locator('#part-purpose-ball').isVisible(), true);
-    if (width <= 850) await visibleControl(page, page.locator('#close-library'));
+    if (width <= 850) {
+      assert.equal(await page.locator('#expand-library').getAttribute('aria-expanded'), 'true');
+      await visibleControl(page, page.locator('#close-library'));
+    }
     await visibleControl(page, page.locator('#play'));
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     const ids = await page.locator('[id]').evaluateAll((nodes) => nodes.map((node) => node.id));
