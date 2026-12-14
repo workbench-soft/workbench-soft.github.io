@@ -83,3 +83,7 @@ The TypeScript raster kernel carries a bounded brush footprint, mixes using prem
 ### R02 implementation checkpoint — 2026-12-14
 
 The TypeScript Liquify kernel composes a sparse inverse displacement field for Push, Pucker, Bloat and Reconstruct. Preview rendering samples an immutable original through bounded 64-pixel tiles with a 16-tile cache and premultiplied-alpha interpolation. Full-strength reconstruction can release empty field tiles and restore exact original bytes. Focused tests cover identity, cumulative mapping, falloff, opposite radial modes, selection, edge clipping, reconstruction and alpha. Kernel only: interactive session routing, settings, history, runtime parity, portrait quality, performance and production acceptance remain open.
+
+### R05 exposure kernel checkpoint — 2026-12-14
+
+The Dodge/Burn kernel applies signed exposure with a radial feather, selection coverage, and optional shadow, midtone or highlight weighting. It processes clipped patches up to 202 × 202, preserves alpha and transparent bytes, and caps a shared linear RGB gain at the brightest channel's headroom. It reports exact changed bounds and leaves unchanged dabs out of the transaction. Tests cover both exposure directions, hue and highlight protection, soft selection, tonal targeting and no-op behavior. The palette, stroke routing, history, skin smoothing and device acceptance remain open.
