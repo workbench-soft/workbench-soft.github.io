@@ -1,6 +1,7 @@
 import type { MachinePhase } from '../shared/machine-phase.ts';
 import type { FramePose } from '../shared/machine-space-frame.ts';
 import type { Body, Blueprint } from '../shared/machine.ts';
+import type { DeliveryCheck } from '../shared/machine-delivery-checks.ts';
 import type { Participant } from '../shared/machine-participant.ts';
 import type { EditAck, EditReject } from '../shared/machine-edit-envelope.ts';
 import type { HistoryView } from '../shared/machine-history-command.ts';
@@ -44,12 +45,14 @@ export type Incoming =
       level: number;
       won: boolean;
       progress?: number[];
+      deliveryChecks?: readonly DeliveryCheck[];
       signals?: string[];
     }
   | {
       t: 'frame';
       live: Pose[];
       progress?: number[];
+      deliveryChecks?: readonly DeliveryCheck[];
       signals?: string[];
       impact?: number;
       audio?: MachineSoundFrame;
@@ -73,6 +76,7 @@ export type Incoming =
       phase: MachinePhase;
       won: boolean;
       progress: number[];
+      deliveryChecks?: readonly DeliveryCheck[];
       signals: string[];
     }
   | { t: 'cursor'; id: string; x: number; y: number }

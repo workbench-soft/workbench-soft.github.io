@@ -4,6 +4,7 @@ import type { SavedRun } from '../src/shared/machine-run-checkpoint.ts';
 import { activeSignals } from '../src/shared/machine-signals.ts';
 import { RunFrames, runFrameIdentity } from './machine-run-frames.ts';
 import { completedGoals } from '../src/shared/machine-objectives.ts';
+import { deliveryChecks } from '../src/shared/machine-delivery-checks.ts';
 import { RunClock } from './machine-run-clock.ts';
 import { RunMetrics } from './machine-run-metrics.ts';
 import type { RunHooks } from './machine-run-hooks.ts';
@@ -30,7 +31,12 @@ export class MachineSimulation {
     return simulationPhase(this);
   }
   get outcome() {
-    return { won: this.won, progress: completedGoals(this.live), signals: activeSignals(this.live) };
+    return {
+      won: this.won,
+      progress: completedGoals(this.live),
+      signals: activeSignals(this.live),
+      deliveryChecks: deliveryChecks(this.live),
+    };
   }
 
   reset(design: Blueprint) {
