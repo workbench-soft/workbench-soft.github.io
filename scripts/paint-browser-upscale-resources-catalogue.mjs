@@ -41,7 +41,7 @@ async function buildFixture() {
       {
         name: 'upscale-resource-fixture-catalogue',
         setup(build) {
-          build.onLoad({ filter: /[\\/]src[\\/]paint[\\/]engine[\\/]model-config\\.ts$/ }, () => {
+          build.onLoad({ filter: /[\\/]src[\\/]paint[\\/]engine[\\/]model-config\.ts$/ }, () => {
             substitutions++;
             return { contents: sourceCatalogue, loader: 'ts' };
           });
