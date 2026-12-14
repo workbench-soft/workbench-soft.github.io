@@ -1233,7 +1233,7 @@
   "campaign.-165.twist": "Verbinde zwei Gefälle, ohne die Kugel über die zweite Fläche hinauszuschleudern.",
   "campaign.-165.hints.0": "Eine rollende Kugel braucht eine durchgehende Strecke bergab.",
   "campaign.-165.hints.1": "Passe die Gefällerichtungen an und lass ihre nutzbaren Enden ohne Stufe überlappen.",
-  "campaign.-165.alternatives.0": "Sowohl Positionen als auch Winkel der Rampen können im getesteten Fenster unabhängig variieren.",
+  "campaign.-165.alternatives.0": "Jede zulässige Platzierung zählt, wenn die Kugel beide Rampen berührt und das Ziel erreicht.",
   "campaign.-165.forbidden.0": "Wird einer der beiden Rampenkontakte übersprungen, kann die Lieferung nicht abgeschlossen werden.",
   "campaign.-166.title": "Rollen, dann ruhen",
   "campaign.-166.twist": "Nutze ein Gefälle, um Bewegung zu gewinnen, und nimm diese Bewegung dann in einer kurzen Landebucht wieder weg.",

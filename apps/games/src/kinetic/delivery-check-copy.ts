@@ -19,6 +19,10 @@ const copy = defineCopy(
 
 export function deliveryCheckText(check: DeliveryCheck, locale?: string) {
   const t = copy(locale);
-  const contacts = fill(t.contact, { part: partName(check.kind, t.lang), done: check.contacted, total: check.required });
+  const contacts = fill(t.contact, {
+    part: partName(check.kind, t.lang),
+    done: check.contacted,
+    total: check.required,
+  });
   return contacts + ' · ' + (check.receiver ? t.inside : t.outside);
 }

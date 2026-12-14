@@ -1233,7 +1233,7 @@
   "campaign.-165.twist": "Join two slopes without launching the ball past the second surface.",
   "campaign.-165.hints.0": "A rolling ball needs a continuous downhill route.",
   "campaign.-165.hints.1": "Match the slope directions and overlap their usable ends without a step.",
-  "campaign.-165.alternatives.0": "Both ramp positions and angles can vary independently within the tested window.",
+  "campaign.-165.alternatives.0": "Any legal placement counts if both ramps are touched and the receiver is reached.",
   "campaign.-165.forbidden.0": "Skipping either ramp contact cannot complete the delivery.",
   "campaign.-166.title": "Roll then rest",
   "campaign.-166.twist": "Use a slope to gain motion, then remove that motion inside a short landing bay.",
