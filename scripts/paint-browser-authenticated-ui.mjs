@@ -8,7 +8,7 @@ export async function authorizedPage(context, url, content, serviceOrigin, error
   await page.goto(url);
   await page.locator('#layerList .layer-row').waitFor();
   await page.addScriptTag({ content });
-  await page.evaluate(([origin, v3]) => window.paintAuthorized.install(origin, v3, auto), [serviceOrigin, enableV3, automatic]);
+  await page.evaluate(([origin, v3, auto]) => window.paintAuthorized.install(origin, v3, auto), [serviceOrigin, enableV3, automatic]);
   await page.getByRole('button', { name: 'Share', exact: true }).waitFor();
   return page;
 }

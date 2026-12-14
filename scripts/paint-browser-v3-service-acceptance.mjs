@@ -16,8 +16,9 @@ export async function verifyV3ServiceBrowser(browser, url) {
     url,
     true,
   );
-  let phase = 'startup';
+  let phase = 'V3 startup recovery';
   try {
+    await verifyV3AutomaticStartup(client, serviceOrigin, content);
     phase = 'V3-compatible editor creates V2 by default';
     await verifyV2DefaultInV3Harness(client);
     let owner = await client();
