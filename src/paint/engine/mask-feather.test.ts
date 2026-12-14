@@ -10,12 +10,14 @@ it('uses the mask owner document for blur probes and result canvases', () => {
       data: new Uint8ClampedArray([0, 0, 0, x === 4 ? 128 : 64]),
     })),
   } as unknown as CanvasRenderingContext2D;
-  const canvases = Array.from({ length: 3 }, () => ({
+  const createCanvas = () => ({
     width: 0,
     height: 0,
     getContext: vi.fn(() => context),
-  }) as unknown as HTMLCanvasElement);
-  const [source, probe, result] = canvases;
+  }) as unknown as HTMLCanvasElement;
+  const source = createCanvas();
+  const probe = createCanvas();
+  const result = createCanvas();
   const ownerDocument = {
     createElement: vi.fn()
       .mockReturnValueOnce(source)
