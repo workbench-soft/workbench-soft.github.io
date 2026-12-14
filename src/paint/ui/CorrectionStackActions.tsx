@@ -14,6 +14,7 @@ type Props = {
 };
 
 export function CorrectionStackActions({ copy, session, disabled, dirty, onOpen, onRemove, onReorder, onBake }: Props) {
+  if (!session.count) return null;
   const inactive = disabled || dirty;
   const existing = session.index < session.count;
   return (

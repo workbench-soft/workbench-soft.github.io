@@ -23,7 +23,7 @@ export function CorrectionTargetSelector({
         value={target}
         disabled={disabled}
         onChange={(event) => onChange(event.currentTarget.value === 'composition' ? 'composition' : 'layer')}
-        style={{ width: '100%', minWidth: 0 }}
+        style={{ width: '100%', minWidth: 0, minHeight: 44 }}
       >
         <option value="layer">{labels.layer}</option>
         <option value="composition">{labels.composition}</option>

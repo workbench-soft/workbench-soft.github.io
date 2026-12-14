@@ -20,6 +20,8 @@ async function runLockedAuto(browser, url, mode) {
     await page.locator('#colorCorrection').click();
     const dialog = page.getByRole('dialog', { name: 'Color correction' });
     await dialog.waitFor();
+    await dialog.locator('summary').filter({ hasText: 'Last Auto changes' }).waitFor();
+    await dialog.getByRole('button', { name: 'Reset all', exact: true }).click();
     await observeAutoWorker(page, mode);
     const exposure = dialog.getByRole('spinbutton', { name: 'Exposure (EV) — Value', exact: true });
     const lock = dialog.getByRole('checkbox', { name: 'Keep during Auto: Exposure (EV)', exact: true });
