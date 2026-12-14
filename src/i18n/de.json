@@ -985,7 +985,10 @@
             ],
             ["Start bei der Anmeldung", "Schaltet sich beim ersten Start ein, mit einem Schalter im Menü des Symbols."],
             ["Einstellungsdatei", "Ausgenommene Apps und Wörter, die bleiben, in einer TOML-Datei."],
-            ["Ein Wort fortsetzen", "An ein Wort angehängte Buchstaben gelten als Fortsetzung des Wortes in seiner Sprache. Unter Windows wird es auch wiederhergestellt, wenn ein dynamischer Editor das Eingabefeld während der Eingabe neu aufbaut; der Text vor dem Cursor bestätigt es."],
+            [
+              "Ein Wort fortsetzen",
+              "An ein Wort angehängte Buchstaben gelten als Fortsetzung des Wortes in seiner Sprache. Unter Windows wird es auch wiederhergestellt, wenn ein dynamischer Editor das Eingabefeld während der Eingabe neu aufbaut; der Text vor dem Cursor bestätigt es."
+            ],
             [
               "Das App-Symbol",
               "Ein dunkelblaues А und Я auf Hologrammfolie, an der exe, den Verknüpfungen und in den Einstellungen."
