@@ -9,7 +9,7 @@ import { partsPanelCopy } from './parts-panel-copy.ts';
 
 type Props = {
   kind: Kind;
-  trigger: RefObject<HTMLButtonElement>;
+  trigger: RefObject<HTMLButtonElement | null>;
   onClose: () => void;
   children: ComponentChildren;
 };
@@ -26,9 +26,10 @@ export function PartAboutPanel({ kind, trigger, onClose, children }: Props) {
     if (!node) return;
     const library = node.closest<HTMLElement>('#library-panel');
     const host = node.parentElement;
-    const siblings = library && host?.id === 'part-about-overlay'
-      ? Array.from(library.children).filter((el) => el !== host && !el.hasAttribute('inert'))
-      : [];
+    const siblings =
+      library && host?.id === 'part-about-overlay'
+        ? Array.from(library.children).filter((el) => el !== host && !el.hasAttribute('inert'))
+        : [];
     close.current?.focus({ preventScroll: true });
     for (const sibling of siblings) sibling.setAttribute('inert', '');
     const escape = (event: KeyboardEvent) => {
@@ -36,9 +37,11 @@ export function PartAboutPanel({ kind, trigger, onClose, children }: Props) {
       event.preventDefault();
       onClose();
     };
-    const observer = library ? new MutationObserver(() => {
-      if (library.hidden) onClose();
-    }) : undefined;
+    const observer = library
+      ? new MutationObserver(() => {
+          if (library.hidden) onClose();
+        })
+      : undefined;
     if (library && observer) observer.observe(library, { attributes: true, attributeFilter: ['hidden'] });
     document.addEventListener('keydown', escape, true);
     return () => {
@@ -53,11 +56,19 @@ export function PartAboutPanel({ kind, trigger, onClose, children }: Props) {
     };
   }, [onClose, trigger]);
   const content = (
-    <section ref={panel} class="part-about-panel" id={'part-about-' + kind} aria-labelledby={'part-about-title-' + kind} lang={t.lang}>
+    <section
+      ref={panel}
+      class="part-about-panel"
+      id={'part-about-' + kind}
+      aria-labelledby={'part-about-title-' + kind}
+      lang={t.lang}
+    >
       <header class="part-about-header">
         <PartIcon kind={kind} />
         <h2 id={'part-about-title-' + kind}>{name}</h2>
-        <button ref={close} type="button" aria-label={fill(t.closeNamed, { name })} title={t.close} onClick={onClose}><span aria-hidden="true">×</span></button>
+        <button ref={close} type="button" aria-label={fill(t.closeNamed, { name })} title={t.close} onClick={onClose}>
+          <span aria-hidden="true">×</span>
+        </button>
       </header>
       <div class="part-about-scroll">
         <div class="part-about-content">{children}</div>

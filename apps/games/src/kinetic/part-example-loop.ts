@@ -8,11 +8,16 @@ export const EXAMPLE_CYCLE_TICKS = EXAMPLE_TICKS + 30;
 export const EXAMPLE_STEP_MS = STEP * 1000;
 
 function viewBox(parts: readonly Part[]): string {
-  let left = Infinity, right = -Infinity, top = Infinity, bottom = -Infinity;
+  let left = Infinity,
+    right = -Infinity,
+    top = Infinity,
+    bottom = -Infinity;
   for (const part of parts) {
     const { w, h } = shapedSpec(part);
-    const c = Math.abs(Math.cos(part.a)), s = Math.abs(Math.sin(part.a));
-    const x = (w * c + h * s) / 2, y = (w * s + h * c) / 2;
+    const c = Math.abs(Math.cos(part.a)),
+      s = Math.abs(Math.sin(part.a));
+    const x = (w * c + h * s) / 2,
+      y = (w * s + h * c) / 2;
     left = Math.min(left, part.x - x);
     right = Math.max(right, part.x + x);
     top = Math.min(top, part.y - y);
@@ -20,7 +25,7 @@ function viewBox(parts: readonly Part[]): string {
   }
   const width = Math.max(200, right - left + 48);
   const height = Math.max(150, bottom - top + 48);
-  return [((left + right) - width) / 2, ((top + bottom) - height) / 2, width, height].join(' ');
+  return [(left + right - width) / 2, (top + bottom - height) / 2, width, height].join(' ');
 }
 
 /** Cache one deterministic run, including its final hold; subsequent cycles need no physics. */

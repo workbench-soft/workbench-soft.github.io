@@ -14,7 +14,10 @@ export function PartWorksWith({ kind }: { kind: Kind }) {
       {kinds.length ? (
         <ul>
           {kinds.map((other) => (
-            <li key={other}><PartIcon kind={other} /><span>{partName(other)}</span></li>
+            <li key={other}>
+              <PartIcon kind={other} />
+              <span>{partName(other)}</span>
+            </li>
           ))}
         </ul>
       ) : (
