@@ -12,9 +12,8 @@ const flat = () => testRaster((x, y) => (near(x, y) ? blemish : skin));
 function apply(raster: ReturnType<typeof testRaster>, settings = dab, mask?: ReturnType<typeof testRaster>) {
   return applyRetouchRasterDab(raster, settings, spotHealingContext(settings.size), applySpotHealingDab, mask);
 }
-function error(actual: Uint8ClampedArray, expected: Uint8ClampedArray) {
-  return actual.reduce((sum, value, index) => sum + Math.abs(value - expected[index]), 0);
-}
+const error = (actual: Uint8ClampedArray, expected: Uint8ClampedArray) =>
+  actual.reduce((sum, value, index) => sum + Math.abs(value - expected[index]), 0);
 
 describe('Paint R03 spot healing', () => {
   it('removes a blemish with one dab and reports exact changed bounds', () => {
@@ -47,10 +46,9 @@ describe('Paint R03 spot healing', () => {
   });
 
   it('preserves alpha and applies partial selection and strength', () => {
-    const raster = testRaster((x, y) => {
-      if (x < 32) return [90, 10, 20, 0];
-      return near(x, y) ? [212, 50, 65, 160] : [182, 140, 115, 160];
-    });
+    const raster = testRaster((x, y) =>
+      x < 32 ? [90, 10, 20, 0] : near(x, y) ? [212, 50, 65, 160] : [182, 140, 115, 160],
+    );
     const original = raster.data.slice();
     const mask = testRaster((_, y) => [0, 0, 0, y === 16 ? 128 : 0]);
     apply(raster, { ...dab, strength: 0.5 }, mask);

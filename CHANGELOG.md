@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Paint formats Spot Healing regression tests so the shared Pages lint gate passes.
+
 - Kinetic startup keeps its reload handler at module scope so the shared lint gate passes.
 
 - In Paint, drag the divider on the photo to compare both halves. Auto balances shadows against bright backgrounds and adjusts unlocked light and color controls together.
