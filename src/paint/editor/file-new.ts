@@ -7,15 +7,18 @@ import { renderDocument } from './document-raster.js';
 import { renderLayers } from './layer-presentation.js';
 import { startRecent } from './recovery-lifecycle.js';
 import { say } from './tool-settings.js';
-import { createBlankImage } from '../engine/new-image.js';
-import { requestEditorForm, canvasForm } from '../../../public/paint/modules/editor-forms.js';
 
 export async function newImage() {
   if (blockSharedChange()) return;
-  return createBlankImage({
+  const generation = model.documentRevisions.generation;
+  const path = '/paint/modules/new-image.js';
+  const commands: typeof import('../engine/new-image.js') | null = await import(path).catch(() => null);
+  if (generation !== model.documentRevisions.generation || blockSharedChange()) return;
+  if (!commands) return say('Could not open the new image dialog.');
+  return commands.createBlankImage({
     busy: () => Boolean(input.gesture || model.loadingProject),
     generation: () => model.documentRevisions.generation,
-    request: () => requestEditorForm(document, canvasForm(model.maxPixels)),
+    request: () => commands.requestBlankImage(document, model.maxPixels),
     maxPixels: model.maxPixels,
     confirmDiscard: recovery.confirmDiscard,
     create(w, h, name) {

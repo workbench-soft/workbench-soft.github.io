@@ -1,3 +1,5 @@
+import { canvasForm, requestEditorForm } from './editor-forms.js';
+
 type Ports = {
   busy(): boolean;
   generation(): unknown;
@@ -34,4 +36,8 @@ export async function createBlankImage(ports: Ports) {
   ports.create(width, height, 'Untitled ' + width + ' × ' + height);
   // The Recent view reports list errors independently of local durability.
   void ports.refreshRecent().catch(() => {});
+}
+
+export function requestBlankImage(target: EventTarget, maxPixels: number) {
+  return requestEditorForm(target, canvasForm(maxPixels));
 }
