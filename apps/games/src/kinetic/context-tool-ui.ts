@@ -48,7 +48,12 @@ export function updateContextTools(s: EditorState, spatial?: SpatialOptions) {
   const stayDocked = previous?.host === dock && previous.selection === selection;
   const position =
     !stayDocked && geometry
-      ? contextPosition(area, geometry.anchor, [...geometry.handles, ...contextBlockerBounds(s)], model.showRotate ? 5 : 3)
+      ? contextPosition(
+          area,
+          geometry.anchor,
+          [...geometry.handles, ...contextBlockerBounds(s)],
+          model.showRotate ? 5 : 3,
+        )
       : undefined;
   const host = position ? overlay : dock;
   const expected = selectionActionContext(s);
