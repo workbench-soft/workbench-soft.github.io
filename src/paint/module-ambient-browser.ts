@@ -8,7 +8,6 @@ const legacy: Readonly<Record<string, number>> = {
   'file-drop-dialog.ts': 9,
   'inpaint-preview.ts': 5,
   'layer-list.ts': 6,
-  'native-recent-rows.ts': 4,
 };
 
 export const ambientCompilerOptions = {
