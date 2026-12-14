@@ -6,6 +6,9 @@
   .tools button {
     padding-inline: 5px;
   }
+  .studio-layout[data-layout='compact'] .tools > :is(#pan, #zoom-out, #zoom-in) {
+    display: none;
+  }
 }
 @media (forced-colors: active) {
   .panel-controls .history-buttons svg,

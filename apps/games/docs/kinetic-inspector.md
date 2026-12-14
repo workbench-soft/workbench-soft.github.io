@@ -205,3 +205,5 @@ At 320 CSS pixels the five docked actions fit in one row. A single connection su
 In short landscape workspaces with the side panels closed, simulation controls sit on the right. Feedback appears on the left so the centre of the board stays available for selection.
 
 Short feedback remains visible and accessible but does not intercept board gestures. Notices that need scrolling remain touch-scrollable and keyboard-focusable.
+
+On compact boards up to 500 CSS pixels, Pan and zoom steps remain available from More view controls instead of wrapping a second toolbar row over mission goals.
