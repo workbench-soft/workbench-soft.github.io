@@ -1,5 +1,5 @@
 .parts {
-  /* Equal part buttons; About rows grow independently. */
+  /* Equal part buttons; About controls never expand the tile. */
   grid-auto-rows: 1fr auto;
 }
 .part-tile {
@@ -7,7 +7,7 @@
   grid-row: span 2;
   grid-template-rows: subgrid;
   min-width: 0;
-  gap: 3px;
+  gap: var(--wbs-spacing-xs);
 }
 .part-tile[hidden] {
   display: none;

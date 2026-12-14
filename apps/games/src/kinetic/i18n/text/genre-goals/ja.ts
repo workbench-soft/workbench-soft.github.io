@@ -48,6 +48,8 @@ export default {
   },
   worksWith: '組み合わせ',
   example: '例',
+  pause: '例を一時停止',
+  resume: '例を再開',
   replay: '例をもう一度再生',
   noPairs: '単体でも、どの部品とも使えます。',
 } satisfies typeof en;

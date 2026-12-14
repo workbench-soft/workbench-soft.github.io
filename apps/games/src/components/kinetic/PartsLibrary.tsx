@@ -9,14 +9,17 @@ export class PartsLibrary extends Component {
   render() {
     const t = partsPanelCopy();
     return (
-      <div class="panel-body">
-        <div id="parts-library" class="library-content"></div>
-        <div class="connect" lang={t.lang}>
-          <span class="eyebrow">{t.connectStep}</span>
-          <div id="link-tool-panel"></div>
-          <p>{t.connectHelp}</p>
+      <>
+        <div class="panel-body">
+          <div id="parts-library" class="library-content"></div>
+          <div class="connect" lang={t.lang}>
+            <span class="eyebrow">{t.connectStep}</span>
+            <div id="link-tool-panel"></div>
+            <p>{t.connectHelp}</p>
+          </div>
         </div>
-      </div>
+        <div id="part-about-overlay"></div>
+      </>
     );
   }
 }

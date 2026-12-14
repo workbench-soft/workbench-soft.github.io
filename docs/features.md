@@ -69,7 +69,7 @@ Spec: [Genre parity](../specs/kinetic-studio/16-genre-parity.md).
 ## Kinetic genre goals and works-with cards
 
 Missions ask to light, pop, blast, fill, reach, launch, hit, protect, balance,
-break or cut. Library cards show which parts work together.
+break or cut. Library cards show which parts work together in a full-width detail view with looping, pausable previews.
 
 Guide: [Kinetic genre parts](../apps/games/docs/kinetic-genre-parts.md).
 Spec: [Genre parity](../specs/kinetic-studio/16-genre-parity.md).

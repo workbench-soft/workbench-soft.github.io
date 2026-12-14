@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Kinetic: full-width part details preserve catalogue positions and scroll; mechanical previews repeat, with pause and restart.
+
 - **Paint tests** Check manual preview rendering after canceling the opening analysis.
 
 - **Paint** Open Color correction at the top of the right sidebar to compare the original with an automatic edit. Paint adjusts contrast and can raise or lower saturation. Apply saves the editable result.

@@ -48,6 +48,8 @@ export default {
   },
   worksWith: 'С чем работает',
   example: 'Пример',
+  pause: 'Приостановить пример',
+  resume: 'Продолжить пример',
   replay: 'Показать пример ещё раз',
   noPairs: 'Работает сама по себе и с любой деталью.',
 } satisfies typeof en;

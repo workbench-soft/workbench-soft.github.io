@@ -1,8 +1,11 @@
+import { useCallback, useRef, useState } from 'preact/hooks';
 import type { Kind } from '../../shared/machine.ts';
 import { partDetail, partName } from '../../kinetic/part-name.ts';
 import { materialName } from '../../kinetic/part-terms-copy.ts';
 import { libraryMetadata } from '../../kinetic/library-metadata.ts';
 import { PartWorksWith } from './PartWorksWith.tsx';
+import { PartExample } from './PartExample.tsx';
+import { PartAboutPanel } from './PartAboutPanel.tsx';
 import { fill } from '../../kinetic/i18n/define.ts';
 import { partsPanelCopy } from './parts-panel-copy.ts';
 
@@ -19,12 +22,17 @@ export function PartLibraryInfo({ kind, favorite = false, onFavorite, compact = 
   const purpose = partDetail(kind) ?? english;
   const name = partName(kind);
   const t = partsPanelCopy();
-  const star = (
+  const [open, setOpen] = useState(false);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const close = useCallback(() => setOpen(false), []);
+  const star = (inPanel = false) => (
     <button
       class="part-favorite"
       type="button"
       aria-label={fill(t.favorite, { name })}
       aria-pressed={favorite}
+      aria-hidden={!inPanel && open ? true : undefined}
+      tabIndex={!inPanel && open ? -1 : undefined}
       onClick={() => onFavorite?.(kind)}
     >
       {favorite ? '★' : '☆'}
@@ -33,27 +41,43 @@ export function PartLibraryInfo({ kind, favorite = false, onFavorite, compact = 
   const description = (
     <>
       <p id={'part-purpose-' + kind}>{purpose}</p>
-      <p id={'part-material-' + kind}>
-        {fill(t.material, { material: material ? materialName(material) : t.unspecified })}
-      </p>
-      <p id={'part-size-' + kind}>{dimensions}</p>
+      <div class="part-about-specs">
+        <p id={'part-material-' + kind}>{fill(t.material, { material: material ? materialName(material) : t.unspecified })}</p>
+        <p id={'part-size-' + kind}>{dimensions}</p>
+      </div>
+    </>
+  );
+  const detail = () => (
+    <>
+      <PartExample key={kind} kind={kind} />
+      {description}
       <PartWorksWith kind={kind} />
     </>
   );
-  if (descriptionOnly)
-    return (
-      <div class="part-info" lang={t.lang}>
-        {description}
-      </div>
-    );
+  if (descriptionOnly) return <div class="part-about-content" lang={t.lang}>{detail()}</div>;
   return (
     <div class="part-info" lang={t.lang}>
-      <details>
-        <summary aria-label={fill(t.aboutNamed, { name })}>{t.about}</summary>
-        {description}
-        {compact && star}
-      </details>
-      {!compact && star}
+      <div class="part-info-controls">
+        <button
+          ref={trigger}
+          class="part-about-trigger"
+          type="button"
+          aria-label={fill(t.aboutNamed, { name })}
+          aria-expanded={open}
+          aria-controls={open ? 'part-about-' + kind : undefined}
+          onClick={() => setOpen(true)}
+        >
+          {t.about}
+        </button>
+        {!compact && star()}
+      </div>
+      {!open && <div hidden>{description}</div>}
+      {open && (
+        <PartAboutPanel kind={kind} trigger={trigger} onClose={close}>
+          {detail()}
+          {onFavorite && star(true)}
+        </PartAboutPanel>
+      )}
     </div>
   );
 }
