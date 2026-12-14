@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Kinetic: confirm Reset mission to restore the starting design and camera; Undo restores the previous design.
+
 - Kinetic: Ctrl-click the compass or choose Reset orientation in the 3D view menu to straighten the camera without changing zoom or pan.
 
 - Kinetic browser acceptance follows the compact mission rail, catalogue expansion and phase-dependent playback button while retaining stock and viewer permission assertions.

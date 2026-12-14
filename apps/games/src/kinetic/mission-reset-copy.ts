@@ -4,7 +4,7 @@ export const missionResetCopy = defineCopy(
   'mission.reset',
   {
     label: 'Reset mission',
-    confirm: 'Restore the mission\'s starting design and camera? You can undo the design reset in History.',
+    confirm: "Restore the mission's starting design and camera? You can undo the design reset in History.",
     done: 'Mission reset. The previous design is in History.',
     ready: 'Undo the latest mission reset.',
     undone: 'Mission reset undone.',
@@ -32,7 +32,8 @@ export const missionResetCopy = defineCopy(
     },
     fr: {
       label: 'Réinitialiser la mission',
-      confirm: 'Restaurer la configuration et la vue initiales ? Vous pouvez annuler la réinitialisation de la configuration dans l’historique.',
+      confirm:
+        'Restaurer la configuration et la vue initiales ? Vous pouvez annuler la réinitialisation de la configuration dans l’historique.',
       done: 'Mission réinitialisée. La configuration précédente est dans l’historique.',
       ready: 'Annuler la dernière réinitialisation de la mission.',
       undone: 'Réinitialisation de la mission annulée.',

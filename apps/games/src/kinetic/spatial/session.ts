@@ -5,7 +5,13 @@ import type { Refusal } from './overlap.ts';
 import type { Solid } from './solid.ts';
 import type { SpatialGroupDrag } from './group-drag.ts';
 import type { Axis, Quat, Vec3 } from './types.ts';
-import { decodeSpatialView, encodeSpatialView, SPATIAL_VIEW_KEY, DEFAULT_SPATIAL_VIEW, type SavedSpatialView } from './view-store.ts';
+import {
+  decodeSpatialView,
+  encodeSpatialView,
+  SPATIAL_VIEW_KEY,
+  DEFAULT_SPATIAL_VIEW,
+  type SavedSpatialView,
+} from './view-store.ts';
 
 /** Floor of a spatial mission: the bottom edge of the planar board, so migrated designs stand on it. */
 export const FLOOR_Y = 620;
