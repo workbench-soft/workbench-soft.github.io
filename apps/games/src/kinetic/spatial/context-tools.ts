@@ -44,8 +44,7 @@ function geometry(s: EditorState, camera: Camera, solids: Solid[], knob: { x: nu
     ROTATION_TARGET_RADIUS,
   );
   const handles = [{ left: 0, right: 80, top: s.height - 80, bottom: s.height }];
-  if (knob)
-    handles.push(outset({ left: knob.x, right: knob.x, top: knob.y, bottom: knob.y }, HANDLE_RADIUS + 4));
+  if (knob) handles.push(outset({ left: knob.x, right: knob.x, top: knob.y, bottom: knob.y }, HANDLE_RADIUS + 4));
   return { anchor, handles };
 }
 
@@ -66,7 +65,7 @@ export function updateSpatialContextTools(
 ) {
   const session = spatialSession(s);
   updateContextTools(s, {
-    geometry: geometry(s, camera, solids, knob),
+    geometry: s.selected && !s.running ? geometry(s, camera, solids, knob) : undefined,
     blocked: () => !!session.drag || !!session.fingers.size,
     rotate: (direction) => rotate(s, direction),
   });
