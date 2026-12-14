@@ -9,7 +9,7 @@
       "A rolling ball needs a continuous downhill route.",
       "Match the slope directions and overlap their usable ends without a step."
     ],
-    "alternatives": ["Any ramp positions and angles count if the ball contacts both distinct ramps and reaches the receiver."],
+    "alternatives": ["Any legal placement counts if both ramps are touched and the receiver is reached."],
     "forbidden": ["Skipping either ramp contact cannot complete the delivery."],
     "perturbation": {
       "position": 4,
