@@ -4,11 +4,7 @@ import type { InpaintDialogPort, InpaintMode } from '../ui/inpaint-dialog-types'
 type DialogTarget = EventTarget & Pick<Document, 'getElementById'>;
 type Show = Parameters<InpaintDialogPort['register']>[0];
 type PopoverModule = {
-  showInpaintPopover: (
-    dialog: HTMLDialogElement,
-    handle: HTMLElement,
-    anchor: { x: number; y: number },
-  ) => void;
+  showInpaintPopover: (dialog: HTMLDialogElement, handle: HTMLElement, anchor: { x: number; y: number }) => void;
 };
 type PopoverLoader = () => Promise<PopoverModule>;
 
@@ -35,7 +31,9 @@ export function createInpaintDialogPort(
           .then(({ showInpaintPopover }) => {
             if (request !== popoverRequest || native !== target) return;
             popoverPending = false;
-            showInpaintPopover(target, title, next.anchor);
+            // The request and native identity guards also protect the title:
+            // React registration clears both native and title together.
+            showInpaintPopover(target, title!, next.anchor);
           })
           .catch(() => {
             if (request !== popoverRequest || native !== target) return;
