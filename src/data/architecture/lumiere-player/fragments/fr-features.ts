@@ -70,7 +70,7 @@ const features: Arch['features'] = {
   'Four home destinations and a content filter':
     'La destination et le filtre de média sont des états indépendants. Le parcours des dossiers conserve les fichiers correspondants et leurs parents ; le filtre limite aussi Tout lire et la lecture aléatoire.',
   'Headset seeking':
-    'La règle de déplacement transforme les commandes reçues en pas courts ou accélérés, arrête la répétition au relâchement et enregistre le pas fixe. Le mode Auto et les pas de 5, 10 ou 30 secondes se règlent directement dans « Autres actions ».',
+    'Suivant/Précédent Bluetooth déplacent aussi la lecture en musique ; les boutons à l’écran changent toujours de morceau. La règle de déplacement transforme les commandes reçues en pas courts ou accélérés, arrête la répétition au relâchement et enregistre le pas fixe. Le mode Auto et les pas de 5, 10 ou 30 secondes se règlent directement dans « Autres actions ».',
 };
 
 export default features;
