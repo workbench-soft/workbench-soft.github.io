@@ -57,3 +57,17 @@
     overflow: hidden;
   }
 }
+
+.step-icon {
+  display: none;
+}
+
+@container workbench (max-width: 500px) {
+  .step-caption {
+    display: none;
+  }
+  .step-icon {
+    display: inline-block;
+    vertical-align: middle;
+  }
+}

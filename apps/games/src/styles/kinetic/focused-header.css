@@ -43,7 +43,8 @@ body.kinetic-focused > header {
     display: inline;
     font-size: 20px;
   }
-  .kinetic-focused .expanded-help-label {
+  .kinetic-focused .expanded-help-label,
+  .kinetic-focused .session #status[data-connected='true'] {
     position: absolute;
     width: 1px;
     height: 1px;

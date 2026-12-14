@@ -1,7 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { changeFeedback, initialFeedback } from './feedback-model.ts';
+import { changeFeedback, connectedFeedback, initialFeedback } from './feedback-model.ts';
 
 describe('Workshop feedback', () => {
+  it('classifies only successful connections as quiet header status', () => {
+    expect(connectedFeedback('Connected')).toBe(true);
+    expect(connectedFeedback('Reconnecting…')).toBe(false);
+    expect(connectedFeedback('Membership unavailable')).toBe(false);
+  });
+
   it('keeps independent notice and connection state', () => {
     const connected = changeFeedback(initialFeedback, 'status', 'Connected');
     const peers = changeFeedback(connected, 'people', '2 online');
