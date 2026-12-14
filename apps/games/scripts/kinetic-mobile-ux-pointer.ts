@@ -6,7 +6,7 @@ import { dragGroup, groupPoint } from './kinetic-group-support.ts';
 import { historyState, type HistoryWatch } from './kinetic-history-observer.ts';
 import { historyCommit } from './kinetic-history-support.ts';
 import { paint } from './kinetic-panel-smoke-support.ts';
-import { clearDropPoint } from './kinetic-mobile-ux-drop-point.ts';
+import { boardHit, clearDropPoint, firstBoardPoint } from './kinetic-mobile-ux-drop-point.ts';
 
 type Point = { x: number; y: number };
 
@@ -19,14 +19,7 @@ export async function resetMobileView(page: Page) {
 }
 
 export async function mobileBoardTarget(page: Page, point: Point, label: string) {
-  const hit = await page.evaluate(({ x, y }) => {
-    const node = document.elementFromPoint(x, y);
-    return {
-      id: node?.id,
-      bounds: node?.getBoundingClientRect().toJSON(),
-      text: node?.textContent?.trim(),
-    };
-  }, point);
+  const hit = await page.evaluate(boardHit, point);
   assert.equal(hit.id, 'board', label + ': ' + JSON.stringify({ point, hit }));
 }
 
@@ -55,10 +48,7 @@ async function interruptWithPinch(page: Page, watch: HistoryWatch, baseline: Blu
     { x: from.x - 54, y: from.y - 20 },
     { x: from.x - 54, y: from.y + 20 },
   ];
-  const second = await page.evaluate(
-    (points) => points.find(({ x, y }) => document.elementFromPoint(x, y)?.id === 'board'),
-    candidates,
-  );
+  const second = await page.evaluate(firstBoardPoint, candidates);
   assert.ok(second, 'A second finger can reach the board');
   await withCameraTouch(page, async (session) => {
     await dispatchTouch(session, 'touchStart', [{ ...from, id: 1 }]);
@@ -80,14 +70,14 @@ export async function moveAfterRun(page: Page, watch: HistoryWatch, baseline: Bl
     await resetMobileView(page);
     ({ from, to } = await movePoints(page, relay));
   }
-  const move = () =>
-    nativeTouch
-      ? withCameraTouch(page, async (session) => {
-          await dispatchTouch(session, 'touchStart', [{ ...from, id: 3 }]);
-          await dispatchTouch(session, 'touchMove', [{ ...to, id: 3 }]);
-          await dispatchTouch(session, 'touchEnd');
-        })
-      : dragGroup(page, from, to);
+  const move = async () => {
+    if (!nativeTouch) return dragGroup(page, from, to);
+    await withCameraTouch(page, async (session) => {
+      await dispatchTouch(session, 'touchStart', [{ ...from, id: 3 }]);
+      await dispatchTouch(session, 'touchMove', [{ ...to, id: 3 }]);
+      await dispatchTouch(session, 'touchEnd');
+    });
+  };
   const moved = await historyCommit(page, [watch], move, undefined, 'edit');
   const after = moved.after.design.parts.find((part) => part.id === relay.id);
   assert.ok(after && Math.hypot(after.x - relay.x, after.y - relay.y) > 10, 'The saved relay actually moves');
