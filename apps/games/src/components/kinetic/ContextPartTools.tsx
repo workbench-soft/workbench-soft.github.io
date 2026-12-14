@@ -53,6 +53,7 @@ export function ContextPartTools({ model, position, suppressed, onAction }: Prop
           id={'part-context-' + id}
           class={id === 'delete' ? 'context-danger' : undefined}
           aria-label={label}
+          title={label}
           aria-disabled={!enabled || suppressed || undefined}
           tabIndex={suppressed ? -1 : undefined}
           type="button"
