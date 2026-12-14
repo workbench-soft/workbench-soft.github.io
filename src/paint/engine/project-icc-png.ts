@@ -29,7 +29,7 @@ export async function prepareImportedProjectPng(file: Blob, image: HTMLImageElem
     return;
   }
   if (file.size >= maxSourceBytes || !(await hasSupportedContainerIcc(file))) return;
-  const canvas = document.createElement('canvas');
+  const canvas = image.ownerDocument.createElement('canvas');
   canvas.width = width;
   canvas.height = height;
   try {
