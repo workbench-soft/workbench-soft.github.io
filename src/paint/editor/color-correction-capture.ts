@@ -8,9 +8,8 @@ import { surfaces } from './state-surfaces.js';
 import { loadCorrectionRenderer, currentCorrectionRenderer } from './color-correction-renderer.js';
 import type { CorrectionOpenOptions } from '../ui/color-correction-panel-types.js';
 
-export async function captureCorrectionTarget(options: CorrectionOpenOptions = {}) {
+export function captureLayerRevision() {
   const layer = activeLayer();
-  const sharedCorrection = captureSharedCorrection({ kind: 'layer', layerId: layer.layerKey });
   const revision = model.documentRevisions.revision;
   const generation = model.documentRevisions.generation;
   const rasterVersion = input.smartImageVersion;
@@ -18,7 +17,6 @@ export async function captureCorrectionTarget(options: CorrectionOpenOptions = {
   const selected = input.selected;
   const source = layer.canvas;
   function assertCurrent() {
-    sharedCorrection?.assertCurrent();
     if (
       correctionUnavailable() ||
       model.documentRevisions.generation !== generation ||
@@ -32,10 +30,21 @@ export async function captureCorrectionTarget(options: CorrectionOpenOptions = {
     )
       throw new Error('Correction target changed.');
   }
+  return { layer, assertCurrent };
+}
+
+export async function captureCorrectionTarget(options: CorrectionOpenOptions = {}) {
+  const { layer, assertCurrent: assertLayer } = captureLayerRevision();
+  const selectionEnabled = input.selected;
+  const sharedCorrection = captureSharedCorrection({ kind: 'layer', layerId: layer.layerKey });
+  function assertCurrent() {
+    sharedCorrection?.assertCurrent();
+    assertLayer();
+  }
   await loadCorrectionRenderer();
   assertCurrent();
   const renderer = currentCorrectionRenderer();
-  const selectionMask = selected
+  const selectionMask = selectionEnabled
     ? () => {
         const bounds = input.selectionBounds;
         if (!bounds) throw new Error('Correction selection disappeared.');

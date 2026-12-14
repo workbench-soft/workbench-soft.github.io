@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { TiltShiftSession } from '../editor/tilt-shift-port';
-import type { TiltShiftSettings } from '../engine/tilt-shift';
+import { paintTiltShift, tiltShiftSize, type TiltShiftSettings } from '../engine/tilt-shift';
 import type { CorrectionCopy } from './color-correction-copy';
 
 export function TiltShiftPreview({
@@ -20,7 +20,10 @@ export function TiltShiftPreview({
     const id = requestAnimationFrame(() => {
       if (!canvas.current) return;
       try {
-        session.preview(canvas.current, settings);
+        const source = session.source;
+        paintTiltShift(canvas.current, source, tiltShiftSize(source.width, source.height, 480), settings, () =>
+          document.createElement('canvas'),
+        );
         setFrame({ settings, failed: false });
         setReady(settings);
       } catch {
