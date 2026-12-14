@@ -8,7 +8,7 @@ export function pickPartAt(parts: Iterable<Part>, x: number, y: number, scale: n
   const tolerance = touch ? 0 : 5 / scale;
   let nearest: Part | undefined;
   let bestDistance = TOUCH_RADIUS / scale;
-  for (const part of [...parts].reverse()) {
+  for (const part of [...parts].toReversed()) {
     const { w, h, round } = shapedSpec(part);
     const dx = x - part.x;
     const dy = y - part.y;
