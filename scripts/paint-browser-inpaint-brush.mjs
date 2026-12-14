@@ -28,6 +28,7 @@ export async function verifyInpaintBrush(browser, url, axe) {
       await page.mouse.up();
     }
     await drag(at(150, 150), at(250, 150));
+    await page.locator('#aiDialog').waitFor({ state: 'visible', timeout: 5000 });
     assert.ok(await page.locator('#aiDialog').isVisible(), 'floating prompt appears after stroke');
     assert.equal(await page.locator('#aiDialog').evaluate((el) => el.matches(':modal')), false);
     if (process.env.PAINT_BROWSER_DIST === '1') {
