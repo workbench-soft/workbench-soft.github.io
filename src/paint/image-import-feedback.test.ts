@@ -32,7 +32,10 @@ describe('Paint import feedback', () => {
 
   it('keeps the generated feedback module synchronized', () => {
     const source = readFileSync(new URL('./engine/image-import-feedback.ts', import.meta.url), 'utf8');
-    const runtime = readFileSync(new URL('../../public/paint/modules/image-import-feedback.js', import.meta.url), 'utf8');
+    const runtime = readFileSync(
+      new URL('../../public/paint/modules/image-import-feedback.js', import.meta.url),
+      'utf8',
+    );
     const compilerOptions = { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext, removeComments: true };
     const compile = (input: string) => ts.transpileModule(input, { compilerOptions }).outputText;
     expect(compile(runtime)).toBe(compile(source));
