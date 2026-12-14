@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { observeAutoWorker } from './paint-browser-correction-auto-probe.mjs';
 import { installPreviewProbe } from './paint-browser-correction-preview-probe.mjs';
 
 export async function openCorrectionAnalysisFixture(
@@ -69,11 +70,15 @@ export async function openCorrectionAnalysisFixture(
     });
     await page.waitForFunction(() => document.querySelector('#status').textContent === 'Layered project opened.');
     if (install) await install(page);
+    const worker = await page.evaluateHandle(() => window.Worker);
+    await observeAutoWorker(page, 'hold');
     await page.locator('#colorCorrection').click();
     const dialog = page.getByRole('dialog', { name: 'Color correction' });
-    await dialog.waitFor();
-    await dialog.locator('summary').filter({ hasText: 'Last Auto changes' }).waitFor();
-    await dialog.getByRole('button', { name: 'Reset all', exact: true }).click();
+    await dialog.getByRole('button', { name: 'Cancel Auto analysis', exact: true }).click();
+    await page.evaluate((original) => {
+      window.Worker = original;
+    }, worker);
+    await worker.dispose();
     if (axe) await page.addScriptTag({ path: axe });
     return {
       page,
