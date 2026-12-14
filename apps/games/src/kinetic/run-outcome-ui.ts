@@ -3,6 +3,7 @@ import { RunOutcome } from '../components/kinetic/RunOutcome.tsx';
 import { getLevel } from '../shared/machine-levels.ts';
 import type { EditorState } from './state.ts';
 import { runOutcomeCopy, runOutcomeModel, type RetryState } from './run-outcome-model.ts';
+import { announceMissionAttempt } from './mission-attempt-announcement.ts';
 
 type Controls = { canControl: boolean; reset: () => void; play: () => void };
 type Retry = { state: RetryState; playing?: boolean; timer?: ReturnType<typeof setTimeout> };
@@ -51,23 +52,25 @@ function advanceRetry(s: EditorState, retry: Retry, controls: Controls) {
 export function updateRunOutcome(s: EditorState, controls: Controls) {
   const retry = retryOf(s);
   advanceRetry(s, retry, controls);
-  const goals = getLevel(s.level)?.goals ?? [];
+  const mission = getLevel(s.level);
+  announceMissionAttempt(mission && s.connected ? s.phase : 'edit');
   const model = runOutcomeModel({
     connected: s.connected,
     phase: s.phase,
     canControl: controls.canControl,
     done: s.goalProgress.length,
-    total: goals.length,
+    total: mission?.goals.length ?? 0,
     hasHint: typeof document !== 'undefined' && !!document.getElementById('mission-hint'),
     retry: retry.state,
   });
-  const key = JSON.stringify(model ?? null);
+  const key = JSON.stringify([s.level, model ?? null]);
   const mount = document.getElementById('run-outcome-panel');
   if (!mount || rendered.get(s) === key) return;
   rendered.set(s, key);
   render(
     h(RunOutcome, {
       model,
+      mission: !!mission,
       copy: runOutcomeCopy(),
       onFix: () => {
         controls.reset();

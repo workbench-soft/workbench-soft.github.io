@@ -1,13 +1,4 @@
-.studio-layout {
-  grid-template-rows: minmax(0, 1fr) auto var(--panel-rail);
-}
-.studio-layout[data-layout='wide'] > .panel-controls {
-  grid-row: 3;
-}
 /* The rail overlays the canvas, so showing it never resizes the board. */
-.studio-layout > .workbench {
-  grid-row: 1 / 3;
-}
 #notice-panel {
   position: absolute;
   inset: 0;
@@ -19,7 +10,7 @@
 }
 #part-suggestions {
   grid-column: 3;
-  grid-row: 2;
+  grid-row: 3;
   min-width: 0;
   max-height: min(108px, 27cqh);
   overflow: auto;

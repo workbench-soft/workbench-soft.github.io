@@ -46,6 +46,7 @@ export async function runWinningSmoke(a: Page, b: Page, watches: RunWatch[], fau
     () => faults.dropped && watches.every((watch) => runView(watch).phase === 'victory'),
     'One Step durably wins while its ACK is lost',
   );
+  await a.locator('#victory [data-result="won"]').filter({ hasText: 'Mission complete' }).waitFor();
   const original = faults.original!;
   assert.equal(original.op.t, 'step');
   assert.deepEqual(original.op, { t: 'step', expectedTick: fixture.winningTick - 1 });

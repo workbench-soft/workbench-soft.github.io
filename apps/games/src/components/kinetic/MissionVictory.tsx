@@ -3,6 +3,7 @@ import { fill } from '../../kinetic/i18n/define.ts';
 import { resultCopy } from '../../kinetic/result-copy.ts';
 import { MissionStarsLine } from './MissionStarsLine.tsx';
 import { useMissionRecord } from './use-mission-record.ts';
+import { MissionAttemptStatus } from './MissionAttemptStatus.tsx';
 
 type Props = {
   model: VictoryModel | null;
@@ -21,14 +22,8 @@ export function MissionVictory({ model, onNext, onReplay, onMap, mapLabel, onInv
   const result = record?.bestResult;
   return (
     <section class="victory" id="victory" aria-label={t.complete}>
-      <output>
-        <span class="victory-icon" aria-hidden="true">
-          ✦
-        </span>
-        <span class="eyebrow">{t.complete}</span>
-        <strong>{t.headline}</strong>
-        <span>{model.title}</span>
-      </output>
+      <MissionAttemptStatus won />
+      <strong>{model.title}</strong>
       <p>{t.shared}</p>
       {model.par !== undefined && <MissionStarsLine solved par={model.par} record={record} />}
       {result && (

@@ -39,6 +39,9 @@ async function mobileBuild(browser: Browser, origin: string, locale: string) {
     await connected(page);
     await page.locator('#starter-dismiss').tap();
     await historySaved(page);
+    const parts = await page.locator('#toggle-library').boundingBox();
+    const board = await page.locator('#board').boundingBox();
+    assert.ok(parts && board && parts.x < board.x + 24 && parts.y + parts.height <= board.y);
     const start = performance.now();
     const shortcut = page.locator('#quick-starter-part');
     await shortcut.waitFor();

@@ -48,6 +48,10 @@ solving one later clears the tag. The win panel shows the stars earned, the
 best parts and time, a personal-best flag, and **Replay**, **Next mission**,
 **Back to the campaign map** and **Invite**.
 
+Open **Parts** at the upper left to add to your design. After a run,
+**Mission complete** means all goals were met. **Not solved yet** means time
+ran out. Check the goal count, then fix your design or retry.
+
 ## Hints, progress and replay
 
 Hints reveal one step at a time: the concept, a direction or placement strategy,
