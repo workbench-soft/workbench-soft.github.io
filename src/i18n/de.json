@@ -947,6 +947,10 @@
             [
               "Gespeicherte Gruppen in Kinetic",
               "Gruppiere ausgewählte Bauteile per Rechtsklick oder löse ihre Gruppierung auf. Verschiebe die Gruppe gemeinsam oder bearbeite ein Bauteil einzeln. Gruppen bleiben beim Speichern erhalten."
+            ],
+            [
+              "Kinetic: 3D-Modelle und Bewegung",
+              "Jedes Katalogteil erhält ein 3D-Modell aus dem Teile-Register; die zugängliche 2D-Ansicht bleibt abgestimmt. Auto, Low, Medium und High gleichen Detailgrad und GPU-Last aus. Nuten, Schraubenköpfe, Anschlussstifte, Achsen und feste Hebelstützen machen den Mechanismus verständlich; Förderband und Hamster bewegen sich nur während des Laufs."
             ]
           ]
         }

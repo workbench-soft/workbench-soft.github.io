@@ -1978,6 +1978,10 @@
           {
             "name": "Kinetic saved part groups",
             "text": "Right-click selected parts to group or ungroup them. Move the group together or edit one member at a time. Groups stay with the saved workshop."
+          },
+          {
+              "name": "Kinetic 3D models and motion",
+              "text": "Every catalogue part gets a registry-driven 3D model, with the accessible 2D view kept in sync. Auto, Low, Medium and High balance detail and GPU cost. Grooves, bolts, terminal posts, axles and fixed lever stands explain how mechanisms work; belts and the hamster move only while a run plays."
           }
         ]
       }

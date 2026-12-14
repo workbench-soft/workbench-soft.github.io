@@ -25,6 +25,23 @@ export function paintFasteners(g: CanvasRenderingContext2D, p: Part, shaped: Par
   g.restore();
 }
 
+/** The lever support stays fixed in world axes while the arm rotates. */
+export function paintLeverMount(g: CanvasRenderingContext2D, p: Part) {
+  if (familyOf(p.kind) !== 'lever') return;
+  const offset = PARTS[p.kind].pivotOffset ?? 0;
+  g.save();
+  g.rotate(-p.a);
+  g.fillStyle = '#243b50';
+  g.beginPath();
+  g.moveTo(offset - 3, 0);
+  g.lineTo(offset + 3, 0);
+  g.lineTo(offset + 10, 20);
+  g.lineTo(offset - 10, 20);
+  g.fill();
+  g.fillRect(offset - 13, 18, 26, 4);
+  g.restore();
+}
+
 /** A motor wheel has a visible tyre and three rotating spokes; arms retain their old mark. */
 export function paintMotorMark(g: CanvasRenderingContext2D, p: Part, spec: PartSpec) {
   if (spec.motor === undefined) return;

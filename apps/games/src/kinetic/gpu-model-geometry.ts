@@ -3,9 +3,8 @@ import { PARTS, type Kind } from '../shared/machine.ts';
 import { compoundGeometry } from './gpu-compound-geometry.ts';
 import { cageGeometry } from './gpu-hamster.ts';
 import { familyOf } from './gpu-model-family.ts';
-import { bevelledBlock, bolts, chamferedDisc, merge, stadium } from './gpu-model-shapes.ts';
+import { bevelledBlock, chamferedDisc, stadium } from './gpu-model-shapes.ts';
 import { groovedPulley, tyredWheel } from './gpu-model-rims.ts';
-import { modelFasteners } from './model-fasteners.ts';
 import { qualityProfile, type RenderTier } from './scene-quality.ts';
 
 export const BODY_DEPTH = 15;
@@ -24,9 +23,8 @@ function farGeometry(kind: Kind): BufferGeometry {
   return new BoxGeometry(spec.w, spec.h, BODY_DEPTH);
 }
 
-function slab(w: number, h: number, tier: RenderTier, fasteners: readonly [number, number][] = []) {
-  const body = bevelledBlock(w, h, BODY_DEPTH, bevelSegments[tier]);
-  return fasteners.length ? merge([body, ...bolts(fasteners, BODY_DEPTH / 2)]) : body;
+function slab(w: number, h: number, tier: RenderTier) {
+  return bevelledBlock(w, h, BODY_DEPTH, bevelSegments[tier]);
 }
 
 function nearGeometry(kind: Kind, tier: RenderTier): BufferGeometry {
@@ -56,20 +54,16 @@ function nearGeometry(kind: Kind, tier: RenderTier): BufferGeometry {
       // Planks and the X brace come from the crate detail mesh in gpu-crate-detail.ts.
       return bevelledBlock(w, h, BODY_DEPTH, bevelSegments[tier]);
     case 'domino':
-      return merge([
-        bevelledBlock(w, h, BODY_DEPTH, bevelSegments[tier]),
-        new BoxGeometry(w * 0.6, 1.5, 1).translate(0, 0, BODY_DEPTH / 2 + 0.5),
-      ]);
+      return bevelledBlock(w, h, BODY_DEPTH, bevelSegments[tier]);
     case 'track':
-      return slab(w, h, tier, modelFasteners(kind));
+      return slab(w, h, tier);
     case 'wall':
-      return slab(w, h, tier, modelFasteners(kind));
+      return slab(w, h, tier);
     case 'arm':
     case 'lever':
       return slab(w, h, tier);
     case 'circuit':
-      // Two terminal posts show where wires attach.
-      return slab(w, h, tier, modelFasteners(kind));
+      return slab(w, h, tier);
     default:
       return slab(w, h, tier);
   }
