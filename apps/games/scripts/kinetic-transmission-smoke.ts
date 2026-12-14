@@ -6,6 +6,8 @@ export async function transmissionSmoke(a: Page, b: Page) {
   a.once('dialog', (dialog) => void dialog.accept());
   await a.locator('#level').selectOption('-19');
   await b.waitForFunction(() => document.getElementById('objective-title')?.textContent === 'Reverse the rotation');
+  const toggle = a.locator('#toggle-objective');
+  if ((await toggle.getAttribute('aria-expanded')) === 'false') await toggle.click();
   const hint = a.locator('#mission-hint');
   await hint.locator('summary').click();
   assert.equal(await hint.evaluate((node) => (node as HTMLDetailsElement).open), true);
