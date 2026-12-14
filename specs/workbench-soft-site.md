@@ -668,3 +668,8 @@ The studio needed one public site for its apps and their installers.
 - **What** the "Check" step of `/docs/design-system/` now explains the raw
   color ratchet in all 9 languages: a file may not gain a hex code or other
   raw color, and old files may only lose theirs.
+
+## 2026-12-14 Design system page: domain exceptions
+
+- **What** the "Check" step now says that data colors and brand art may be
+  listed as raw color exceptions with a written reason, in all 9 languages.
