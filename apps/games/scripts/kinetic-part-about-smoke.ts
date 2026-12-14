@@ -11,9 +11,13 @@ export async function partAboutLayout(page: Page, width: number, height: number)
   });
   // Take the baseline after keyboard focus has settled its scroll position.
   await about.focus();
-  const grid = page.locator('#library-panel .panel-body');
-  const scroll = await grid.evaluate((node) => node.scrollTop);
-  const before = await about.boundingBox();
+  await paint(page);
+  const geometry = () =>
+    about.evaluate((node) => {
+      const { x, y, width, height } = node.getBoundingClientRect();
+      return { box: { x, y, width, height }, scroll: node.closest('.panel-body')?.scrollTop };
+    });
+  const before = await geometry();
   await page.keyboard.press('Enter');
   const detail = page.locator('.part-about-panel');
   await detail.waitFor({ state: 'visible' });
@@ -35,8 +39,9 @@ export async function partAboutLayout(page: Page, width: number, height: number)
   await page.keyboard.press('Escape');
   await detail.waitFor({ state: 'detached' });
   assert.equal(await page.locator('#library-panel').isVisible(), true, 'Escape closes only the details');
-  assert.deepEqual(await about.boundingBox(), before, 'Opening details does not move the tile');
-  assert.equal(await grid.evaluate((node) => node.scrollTop), scroll, 'Closing details preserves scroll');
+  const after = await geometry();
+  assert.deepEqual(after.box, before.box, 'Opening details does not move the tile');
+  assert.equal(after.scroll, before.scroll, 'Closing details preserves scroll');
   assert.equal(await about.evaluate((node) => node === document.activeElement), true);
 }
 
