@@ -102,6 +102,14 @@ off-screen, locked, viewer, multi-select, pending edit и одновременн
 `viewport-touch-resize.ts`, `placement-action.ts`, `part-hit.ts`,
 `MissionPartRail.tsx`, `kinetic-mobile-ux-edit-loop.ts`.
 
+Первый срез KUX08: начальная привязка ghost к касанию, завершение переноса
+по координатам отпускания и отмена захваченного touch над панелью.
+Добавлен отдельный Chromium E2E `kinetic-first-campaign-touch.ts` в
+существующий shard `mobile-ux`: вход из главного меню, первая миссия из
+fixture, описание без правки, drag/release, отмена, сохранение, reload и
+Undo/Redo. Доказательства исполнения CI, локального режима, оставшихся
+сценариев и физического устройства остаются OPEN.
+
 ## 4. KUX09 — Производительность на реальном мобильном устройстве (P0)
 
 Сначала снять baseline, затем профилировать. Использовать бюджеты
