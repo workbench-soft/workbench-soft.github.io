@@ -25,7 +25,7 @@ export function gearOutline(teeth: number): [number, number][] {
     return [
       ...radii.map((radius) => polar(radius, center - halfAngle(radius))),
       polar(tip, center),
-      ...radii.slice().reverse().map((radius) => polar(radius, center + halfAngle(radius))),
+      ...radii.toReversed().map((radius) => polar(radius, center + halfAngle(radius))),
       ...[1, 2, 3].map((index) => polar(root, center + rootAngle + ((step - 2 * rootAngle) * index) / 4)),
     ];
   }).flat();
