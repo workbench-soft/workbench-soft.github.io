@@ -7,6 +7,7 @@ import { historyCommit, historyReady } from './kinetic-history-support.ts';
 import { openPanel, paint } from './kinetic-panel-smoke-support.ts';
 import { firstCampaignResizedMove } from './kinetic-first-campaign-resize.ts';
 import { firstCampaignLostCapture } from './kinetic-first-campaign-capture.ts';
+import { firstCampaignNetwork } from './kinetic-first-campaign-network.ts';
 
 export async function firstCampaignTouch(browser: Browser, origin: string) {
   const { first, level, kind } = firstCampaignFixture();
@@ -76,6 +77,8 @@ export async function firstCampaignTouch(browser: Browser, origin: string) {
     await historyCommit(page, [reload], () => page.locator('#history-redo').tap(), moved.after.design, 'history-redo');
     assert.deepEqual(errors, []);
     console.log('KUX08 first campaign native touch placement, cancellation, movement, reload and history');
+    await firstCampaignNetwork(page, saved, historyState(reload));
+    assert.deepEqual(errors, []);
   } finally {
     await context.close();
   }
