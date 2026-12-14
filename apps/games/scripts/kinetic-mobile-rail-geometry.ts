@@ -7,9 +7,11 @@ export async function assertVerticalPartsRail(page: Page, originalWidth: number)
   assert.ok(board && panel && panel.x + panel.width <= board.x + 1, 'Parts is docked to the left');
   assert.ok(panel.width <= originalWidth * 0.4 + 1, 'Quick parts retains most of the canvas width');
   const rail = page.locator('.mission-part-rail-list');
-  const items = await rail.locator('.mission-part-choice').evaluateAll((nodes) =>
-    nodes.map((node) => ({ x: node.getBoundingClientRect().x, y: node.getBoundingClientRect().y })),
-  );
+  const items = await rail
+    .locator('.mission-part-choice')
+    .evaluateAll((nodes) =>
+      nodes.map((node) => ({ x: node.getBoundingClientRect().x, y: node.getBoundingClientRect().y })),
+    );
   assert.ok(items.length > 0, 'The rail contains parts');
   assert.ok(items.every((item, index) => !index || (item.x === items[0].x && item.y > items[index - 1].y)));
   const scroll = page.locator('#library-panel .panel-body');
