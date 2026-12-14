@@ -17,7 +17,7 @@ const features: Arch['features'] = {
   'Touch on a phone':
     'Une couche de gestes sur la vidéo change les touchers et les glissés en sauts, recherche, luminosité et volume. La télécommande de la TV passe par-dessus cette couche.',
   'Panel buttons':
-    'Le choix reste dans les préférences du lecteur sur l’appareil. Le lecteur construit sa rangée de boutons à partir de ce choix, et libVLC met l’image à l’échelle.',
+    'Le choix reste dans les préférences du lecteur sur l’appareil. Le lecteur construit sa rangée de boutons à partir de ce choix, et libVLC met l’image à l’échelle. Android filtre la sélection enregistrée ; la page commune webOS et ordinateur filtre les commandes présentes dans la barre. Le menu est ancré à son bouton et se ferme sans déclencher les commandes sous-jacentes.',
   'Sponsor skip':
     'Le lecteur lit les chapitres SponsorBlock du fichier, ou interroge l’API SponsorBlock par un hachage de l’ID vidéo. libVLC saute ensuite chaque segment.',
   'Phone speaker':
