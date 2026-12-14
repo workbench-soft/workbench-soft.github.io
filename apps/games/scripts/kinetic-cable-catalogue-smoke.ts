@@ -47,10 +47,12 @@ export async function cableCatalogueSmoke(desktop: Page, mobile: Page) {
     assert.ok(slot >= 0, 'Registered public mechanical lesson');
     desktop.once('dialog', (dialog) => void dialog.accept());
     await desktop.locator('#level').selectOption(String(authoredId(slot)));
-    await mobile.waitForFunction(
-      (title) => document.getElementById('objective-title')?.textContent === title,
-      puzzle.level.title,
+    await Promise.all(
+      [desktop, mobile].map((page) =>
+        page.waitForFunction((title) => document.getElementById('objective-title')?.textContent === title, puzzle.level.title),
+      ),
     );
+    await Promise.all([waitForPhase(desktop, 'EDIT'), waitForPhase(mobile, 'EDIT')]);
     const placed = new Map<string, string>();
     for (const part of puzzle.solution) placed.set(part.id, await placeCablePart(desktop, part));
     let ropes = 0;
@@ -73,7 +75,7 @@ export async function cableCatalogueSmoke(desktop: Page, mobile: Page) {
     await victory(mobile);
     await counts(mobile, ropes, wires);
     await desktop.locator('#reset').press('Enter');
-    await waitForPhase(mobile, 'EDIT');
+    await Promise.all([waitForPhase(desktop, 'EDIT'), waitForPhase(mobile, 'EDIT')]);
     await counts(mobile, ropes, wires);
     assert.equal(
       await mobile.locator('#goal-progress').textContent(),
