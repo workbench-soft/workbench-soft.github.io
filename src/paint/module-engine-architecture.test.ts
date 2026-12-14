@@ -51,7 +51,7 @@ describe('Paint engine architecture', () => {
       };
       visit(file);
     }
-    expect([...found].sort()).toEqual([...allowed].sort());
+    expect([...found]).toEqual([]);
   });
 
   it('recognizes runtime imports and excludes type-only and lazy imports', () => {
