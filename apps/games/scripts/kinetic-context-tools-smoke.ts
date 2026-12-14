@@ -17,13 +17,34 @@ export async function contextToolsSmoke(page: Page, watch: HistoryWatch, touch: 
     return;
   }
   await toolbar.waitFor({ state: 'visible' });
+  const boxes: { x: number; y: number; width: number; height: number }[] = [];
+  let minimumGap = Infinity;
   for (const id of ['rotate-left', 'rotate-right', 'delete', 'properties', 'close']) {
     const button = page.locator('#part-context-' + id);
     await visibleControl(page, button);
     const bounds = await button.boundingBox();
     assert.ok(bounds && bounds.width >= 44 && bounds.height >= 44, 'Context buttons retain their touch targets');
     assert.ok(await button.getAttribute('aria-label'));
+    for (const previous of boxes) {
+      const gap = Math.max(
+        bounds.x - previous.x - previous.width,
+        previous.x - bounds.x - bounds.width,
+        bounds.y - previous.y - previous.height,
+        previous.y - bounds.y - bounds.height,
+      );
+      minimumGap = Math.min(minimumGap, gap);
+      // Measure actual edges, including wrapped rows, allowing subpixel rounding.
+      assert.ok(gap >= 7.99, `Context controls need an 8px gap; observed ${gap}px at ${id}`);
+    }
+    boxes.push(bounds);
   }
+  const viewport = page.viewportSize();
+  assert.ok(viewport);
+  console.log(`Context controls ${viewport.width}×${viewport.height}: minimum rendered gap ${minimumGap}px`);
+  if (process.env.KINETIC_SCREENSHOT_DIR)
+    await page.screenshot({
+      path: process.env.KINETIC_SCREENSHOT_DIR + `/w07-kux-context-${viewport.width}x${viewport.height}.png`,
+    });
   const turn = await historyCommit(
     page,
     [watch],
