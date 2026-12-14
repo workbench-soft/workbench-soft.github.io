@@ -1,5 +1,8 @@
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
+import type { Part } from '../src/shared/machine.ts';
+import { groupPoint } from './kinetic-group-support.ts';
+import { resetMobileView } from './kinetic-mobile-ux-pointer.ts';
 import { CAMPAIGN_SERIES } from '../src/shared/machine-campaign-series.ts';
 import { getLevel } from '../src/shared/machine-levels.ts';
 import { dispatchTouch, withCameraTouch } from './kinetic-camera-support.ts';
@@ -7,6 +10,15 @@ import { dispatchTouch, withCameraTouch } from './kinetic-camera-support.ts';
 type Point = { x: number; y: number };
 export async function boardTarget(page: Page, point: Point) {
   assert.equal(await page.evaluate(({ x, y }) => document.elementFromPoint(x, y)?.id, point), 'board');
+}
+
+export async function firstCampaignMovePoints(page: Page, part: Part, offset = { x: 32, y: 28 }) {
+  await resetMobileView(page);
+  const from = await groupPoint(page, part);
+  const to = { x: from.x + offset.x, y: from.y + offset.y };
+  await boardTarget(page, from);
+  await boardTarget(page, to);
+  return { from, to };
 }
 
 export async function touchDrag(
