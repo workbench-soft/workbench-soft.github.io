@@ -44,7 +44,7 @@ export function ContextPartTools({ model, position, suppressed, onAction }: Prop
       style={{
         left: position?.left,
         top: position?.top,
-        gridTemplateColumns: 'repeat(' + (position?.cols ?? actions.length) + ', var(--wbs-component-button-minimum))',
+        gridTemplateColumns: 'repeat(' + (position?.cols ?? actions.length) + ', var(--wbs-component-button-android-minimum))',
       }}
     >
       {actions.map(({ id, label, enabled }) => (
