@@ -18,9 +18,9 @@
   color: var(--wbs-color-text);
 }
 .part-about-header {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  flex-wrap: wrap;
   gap: var(--wbs-layout-control-gap);
   padding: var(--wbs-layout-panel-padding-minimum);
   border-bottom: var(--wbs-border-default) solid var(--wbs-color-border);
@@ -28,10 +28,12 @@
 }
 .part-about-header svg {
   width: var(--wbs-spacing-2xl);
-  flex: none;
+  grid-column: 1;
+  grid-row: 1;
 }
 .part-about-header h2 {
-  flex: 1;
+  grid-column: 1 / -1;
+  grid-row: 2;
   min-width: 0;
   margin: 0;
   font-size: var(--wbs-typography-heading-small-size);
@@ -39,8 +41,13 @@
   overflow-wrap: anywhere;
 }
 .part-about-header button {
-  min-height: var(--wbs-size-control-minimum);
-  min-width: var(--wbs-size-control-minimum);
+  grid-column: 2;
+  grid-row: 1;
+  width: var(--wbs-size-control-minimum);
+  height: var(--wbs-size-control-minimum);
+  padding: 0;
+  font-size: var(--wbs-typography-heading-size);
+  line-height: 1;
 }
 .part-about-scroll {
   flex: 1;
