@@ -27,7 +27,7 @@ const features: Arch['features'] = {
   'Music library':
     'WorkManager のジョブが各フォルダを回り、libVLC でタグを読みます。曲は端末の SQLite に入り、Android のバックアップには入りません。',
   'Music player':
-    'Media3 のセッションが libVLC で曲を映像なしで再生します。通知とロック画面の操作を描き、プレーヤーバーは各画面でそれに従います。',
+    'Media3 のセッションが libVLC で曲を映像なしで再生します。通知とロック画面の操作を描き、プレーヤーバーは各画面でそれに従います。 Android はオーディオフォーカスと録音のメタデータを組み合わせ、音声やアプリの識別情報は取得しません。共有ウェイクワード検出器と同じ 16 kHz モノラル形式の音声認識はオーディオフォーカスに依存します。',
   'MusicBrainz and YouTube':
     'MusicBrainz が曲、アーティスト、アルバムの名前を出します。yt-dlp は Chaquopy 経由の Python で動き、YouTube から音を取ります。GitHub 版 APK のみです。',
   Audiobooks:

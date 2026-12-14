@@ -1423,7 +1423,7 @@
           },
           {
             "name": "Music player",
-            "text": "Artists and Songs sit on the home screen beside the drives. The player bar stays on each screen but video, with breadcrumbs and artist sort. Live tracks are skipped, on by default."
+            "text": "Artists and Songs sit on the home screen beside the drives. The player bar stays on each screen but video, with breadcrumbs and artist sort. Live tracks are skipped, on by default. On Android, music pauses during detected microphone capture and resumes after capture and transient audio focus loss clear, unless you paused it yourself."
           },
           {
             "name": "MusicBrainz and YouTube",

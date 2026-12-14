@@ -1887,7 +1887,7 @@
             ["Musikkbibliotek", "Mapper på mobilen, USB og NAS i ett bibliotek, skannet i bakgrunnen."],
             [
               "Musikkspiller",
-              "Artister og Sanger ligger på startskjermen ved siden av stasjonene. Spillerlinjen blir på hver skjerm unntatt video, med brødsmuler og sortering etter artist. Livespor hoppes over, på som standard."
+              "Artister og Sanger ligger på startskjermen ved siden av stasjonene. Spillerlinjen blir på hver skjerm unntatt video, med brødsmuler og sortering etter artist. Livespor hoppes over, på som standard. På Android pauses musikken når mikrofonopptak registreres, og fortsetter når opptaket og det midlertidige tapet av lydfokus er over, med mindre du selv har satt den på pause."
             ],
             [
               "MusicBrainz og YouTube",

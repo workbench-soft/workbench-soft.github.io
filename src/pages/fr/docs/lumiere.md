@@ -30,6 +30,8 @@ En cas de distorsion tandis que l’image avance, essayez Audio → Resync audio
 
 Les badges colorés MP3, MKV, etc. complètent jaquettes et indicateurs sur Android et l’interface commune ordinateur/webOS. Android, Google TV, Windows et macOS ajoutent les fichiers accessibles du même type au dossier lors d’une ouverture externe, à partir du fichier choisi. Si Android n’autorise qu’un fichier, seul celui-ci est lu. LG webOS ne prend pas en charge l’ouverture externe.
 
-Sous Android, changer d’application ou verrouiller l’écran ne met plus automatiquement la vidéo en pause. Pause et sortie restent normales ; l’OS peut terminer l’activité faute de mémoire. Musique et livres audio conservent leur comportement audio.
+Sous Android, changer d’application ou verrouiller l’écran ne met plus automatiquement la vidéo en pause. Pause et sortie restent normales ; l’OS peut terminer l’activité faute de mémoire.
+
+Sur Android, la musique et les livres audio se mettent en pause lorsqu’une capture du microphone est détectée. La lecture reprend après la fin de la capture et de la perte temporaire de focus audio, sauf si vous l’avez mise en pause ou arrêtée. La reconnaissance utilisant le format mono à 16 kHz du détecteur partagé de mots d’activation dépend du focus audio. Aucun échantillon audio ni identité des applications qui enregistrent n’est recueilli.
 
 Dans la prochaine version, la recherche du morceau en cours actualise la liste des fichiers si nécessaire. Sur iPhone, l’écran Musique affiche aussi un morceau ouvert hors de la bibliothèque et permet de le retrouver sans relancer la lecture.

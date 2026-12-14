@@ -2063,7 +2063,7 @@
             ],
             [
               "Lecteur de musique",
-              "Artistes et Titres sont sur l’écran d’accueil, à côté des disques. La barre du lecteur reste sur chaque écran sauf la vidéo, avec un fil d’Ariane et un tri par artiste. Les titres live sont ignorés, par défaut."
+              "Artistes et Titres sont sur l’écran d’accueil, à côté des disques. La barre du lecteur reste sur chaque écran sauf la vidéo, avec un fil d’Ariane et un tri par artiste. Les titres live sont ignorés, par défaut. Sur Android, la musique se met en pause lorsqu’une capture du microphone est détectée et reprend après la fin de la capture et de la perte temporaire de focus audio, sauf si vous l’avez mise en pause."
             ],
             [
               "MusicBrainz et YouTube",

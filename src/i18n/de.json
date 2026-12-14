@@ -2027,7 +2027,7 @@
             ["Musikbibliothek", "Ordner auf Handy, USB und NAS in einer Mediathek, im Hintergrund durchsucht."],
             [
               "Musikplayer",
-              "Künstler und Songs liegen auf dem Startbildschirm neben den Laufwerken. Die Player-Leiste bleibt auf jedem Bildschirm außer Video, mit Brotkrumen und Sortierung nach Künstler. Live-Titel werden übersprungen, standardmäßig an."
+              "Künstler und Songs liegen auf dem Startbildschirm neben den Laufwerken. Die Player-Leiste bleibt auf jedem Bildschirm außer Video, mit Brotkrumen und Sortierung nach Künstler. Live-Titel werden übersprungen, standardmäßig an. Unter Android pausiert Musik bei erkannter Mikrofonaufnahme und wird erst nach Ende der Aufnahme und des vorübergehenden Audiofokusverlusts fortgesetzt, sofern du sie nicht selbst pausiert hast."
             ],
             [
               "MusicBrainz und YouTube",
