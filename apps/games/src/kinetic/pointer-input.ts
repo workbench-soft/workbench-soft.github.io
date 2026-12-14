@@ -4,7 +4,7 @@ import { world, zoom } from './viewport.ts';
 import { bindPointerMove } from './pointer-move.ts';
 import { bindLibraryDrop } from './library-drop-input.ts';
 import { editAtPointer, finish, cancelPointers } from './pointer-edit.ts';
-import { beginTouch, deferTouchTap, endTouch } from './pointer-touch.ts';
+import { beginTouch, bindBoardTouchDefaults, deferTouchTap, endTouch } from './pointer-touch.ts';
 import { updatePlacement } from './placement-ui.ts';
 import { canEditScene } from './scene-edit-guard.ts';
 import { placementContext } from './placement-context.ts';
@@ -23,6 +23,7 @@ function releasePlacement(s: EditorState, e: PointerEvent, context: string) {
 }
 
 export function bindPointers(s: EditorState, shortcutsEnabled = () => true) {
+  bindBoardTouchDefaults(s.board);
   const right = rightClickGesture();
   let pendingPlacement: string | undefined;
   const endPointer = (e: PointerEvent, commit: boolean) => {

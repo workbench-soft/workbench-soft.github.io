@@ -113,6 +113,11 @@ Undo/Redo ([#1997](https://github.com/workbench-soft/workbench-soft.github.io/pu
 проверяет отсутствие записи до release, отмену и повтор после отпускания над
 панелью, перемещение, Run/Pause/Resume/Reset и reload без room socket.
 Это не проверка офлайн-доставки ресурсов или физического устройства.
+В отдельном Chromium reproduction быстрый drag по canvas с
+`touch-action: none` подавлял следующий native click (0/12); отмена только
+cancelable legacy touchmove на canvas сохранила pointer events и дала 12/12
+одиночных активаций. Исправление ограничено плоским canvas, сценарий
+первого Play tap после сохранённого переноса остаётся обязательным без retry.
 Исполнение CI, оставшиеся прерывания, каталог и мобильная приёмка — OPEN.
 
 ## 4. KUX09 — Производительность на реальном мобильном устройстве (P0)

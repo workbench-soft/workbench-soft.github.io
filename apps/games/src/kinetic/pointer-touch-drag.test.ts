@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { endTouch } from './pointer-touch.ts';
+import { bindBoardTouchDefaults, endTouch } from './pointer-touch.ts';
 import { finishPartDrag, movePartDrag } from './part-drag.ts';
 import { groupState } from './group-test-support.ts';
 import { selectOnly } from './selection-state.ts';
@@ -55,5 +55,19 @@ describe('Captured touch drag release', () => {
     release(s, false);
     expect(s.send).not.toHaveBeenCalled();
     expect(s.current.get('a')).toEqual(s.design.parts[0]);
+  });
+});
+
+describe('Canvas touch defaults', () => {
+  it('cancels only cancelable legacy movement on the board, not control taps or pointer events', () => {
+    const board = new EventTarget() as HTMLCanvasElement;
+    const control = new EventTarget();
+    bindBoardTouchDefaults(board);
+    expect(board.dispatchEvent(new Event('touchmove', { cancelable: true }))).toBe(false);
+    expect(board.dispatchEvent(new Event('touchmove'))).toBe(true);
+    expect(board.dispatchEvent(new Event('pointermove', { cancelable: true }))).toBe(true);
+    expect(board.dispatchEvent(new Event('touchend', { cancelable: true }))).toBe(true);
+    expect(control.dispatchEvent(new Event('touchmove', { cancelable: true }))).toBe(true);
+    expect(control.dispatchEvent(new Event('click', { cancelable: true }))).toBe(true);
   });
 });
