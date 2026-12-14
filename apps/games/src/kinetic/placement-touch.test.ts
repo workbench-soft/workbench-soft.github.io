@@ -7,6 +7,7 @@ import type { EditorState } from './state.ts';
 
 vi.mock('./pointer-edit.ts', () => ({ editAtPointer: vi.fn<() => void>(), finish: vi.fn<() => void>() }));
 vi.mock('./feedback-ui.ts', () => ({ updateFeedback: vi.fn<() => void>() }));
+vi.mock('./placement-ui.ts', () => ({ updatePlacement: vi.fn<() => void>() }));
 const event = { pointerId: 7, pointerType: 'touch', clientX: 350, clientY: 220 } as PointerEvent;
 const begin = (s: EditorState) => {
   beginTouch(s, event);
@@ -25,6 +26,7 @@ describe('Touch placement context', () => {
     const s = tapState();
     begin(s);
     expect(editAtPointer).not.toHaveBeenCalled();
+    expect(s.ghost).toEqual({ x: event.clientX, y: event.clientY });
     endTouch(s, event, true);
     expect(editAtPointer).toHaveBeenCalledExactlyOnceWith(s, event);
     begin(s);
@@ -63,6 +65,8 @@ describe('Touch placement context', () => {
     begin(s);
     endTouch(s, event, true);
     expect(editAtPointer).not.toHaveBeenCalled();
+    expect(s.placement).toBe('ramp');
+    expect(s.ghost).toBeNull();
   });
   it('does not place during a two-finger gesture', () => {
     const s = tapState();

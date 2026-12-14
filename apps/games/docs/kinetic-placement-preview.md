@@ -119,3 +119,11 @@ Keep adding the same type in the free-workshop library enables repeat mode
 for the current editor session. Guided practice retains its lesson behavior.
 A failed placement leaves the preview available to retry. A newer draft or
 selection takes precedence over an earlier confirmation.
+
+On touch, the preview anchors to the finger from the initial contact. Releasing
+on the canvas uses the actual final contact, even if no final move event was
+delivered. Releasing over a control or outside the canvas cancels a captured
+single-part move; a placement retains its draft and inventory for retry.
+The KUX08 first-campaign browser scenario exercises the public campaign menu,
+compact part rail, native touch, durable room state, reload and Undo/Redo.
+Execution and physical-device evidence remain separate from test coverage.

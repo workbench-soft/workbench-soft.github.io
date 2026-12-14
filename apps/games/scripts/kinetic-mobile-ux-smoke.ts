@@ -2,10 +2,12 @@ import assert from 'node:assert/strict';
 import type { Browser } from 'playwright';
 import { mobileUxLayout } from './kinetic-mobile-ux-layout.ts';
 import { mobileUxEditLoop } from './kinetic-mobile-ux-edit-loop.ts';
+import { firstCampaignTouch } from './kinetic-first-campaign-touch.ts';
 import { watchHistory } from './kinetic-history-observer.ts';
 import { historyReady, historySaved } from './kinetic-history-support.ts';
 
 export async function mobileUxSmoke(browser: Browser, origin: string) {
+  if (browser.browserType().name() === 'chromium') await firstCampaignTouch(browser, origin);
   for (const [width, height] of [
     [320, 568],
     [390, 844],
