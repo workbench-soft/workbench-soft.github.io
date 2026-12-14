@@ -77,6 +77,14 @@ same connection can be created using native selections without the canvas.
 After choosing a source, a check in a circle marks a part that can connect
 directly; a diamond marks a destination requiring a precise port choice.
 The notice explains these symbols and counts the distinct compatible parts.
+
+The workbench also suggests compatible next parts for a confirmed selection.
+Place a **Motor wheel**, choose **Add Small pulley**, then choose **Connect
+belt to Motor wheel**. The suggested pulley is placed apart from the wheel
+so there is room for the belt. Select **Run** to see the belt transfer
+rotation. Part suggestions respect mission stock and connector allowances.
+The suggestion remains visible while dragging the selected part, and its
+buttons take effect only after the drag ends.
 The Fit all control closes an overlapping compact sheet and frames the scene
 after the canvas settles. Entering canvas connection mode also reframes an
 offscreen mechanism, including mission goal markers and labels, or a scene
@@ -94,7 +102,7 @@ rendering when the snapshot and editing state are unchanged. Canvas, physics,
 
 Favorites and recent parts persist locally. Native About disclosures provide
 purpose and honest material descriptions for touch and keyboard users;
-default dimensions remain visible on each tile. Existing click, keyboard,
+default dimensions are shown in About to keep the illustrated tile compact. Existing click, keyboard,
 touch and drag-and-drop placement retain their server checks.
 
 The library implements the discovery portion of U02/E01. The placement
@@ -115,8 +123,7 @@ confirmation, cancellation and angle behavior.
 The task inventory summary and illustrated part tiles take priority over
 catalogue metadata. The redundant unfiltered result count is announced
 without taking visible space; filtered results and empty-state messages
-remain visible. On narrow panels the preview height is reduced without
-removing the part name, stock count or dimensions.
+remain visible. On narrow panels the preview height is reduced while keeping the part name and stock count visible. About shows dimensions.
 
 On portrait phones the task sheet uses more of the available height and
 compact horizontal part cards put the picture beside the name and stock.
