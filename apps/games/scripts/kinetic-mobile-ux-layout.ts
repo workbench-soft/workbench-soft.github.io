@@ -26,6 +26,7 @@ export async function mobileUxLayout(page: Page, width: number, height: number) 
   await visibleControl(page, goals);
   assert.equal(await goals.getAttribute('aria-expanded'), String(width > 850));
   if (width <= 850) await goals.click();
+  await page.getByText('Immediate relay', { exact: true }).and(page.locator('#objective-title')).waitFor();
   const hint = page.locator('#mission-hint');
   await hint.locator('summary').click();
   await goals.click();

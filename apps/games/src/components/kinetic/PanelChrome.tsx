@@ -5,6 +5,7 @@ import type { PanelId } from '../../kinetic/panel-model.ts';
 import type { PanelController } from '../../kinetic/panel-controller.ts';
 import { PlacementRailMount } from './PlacementRailMount.tsx';
 import { HistoryMount } from './HistoryMount.tsx';
+import { MissionAttemptMount } from './MissionAttemptMount.tsx';
 import { fill } from '../../kinetic/i18n/define.ts';
 import { partsPanelCopy } from './parts-panel-copy.ts';
 export { panelStyle } from './panel-style.ts';
@@ -80,7 +81,7 @@ export function PanelControls({ model, actions }: Omit<Props, 'id'>) {
       <HistoryMount />
       <PanelToggle id="inspector" model={model} actions={actions} />
       <PlacementRailMount />
-      <output id="mission-attempt-announcement" aria-live="polite" aria-atomic="true"></output>
+      <MissionAttemptMount />
     </nav>
   );
 }

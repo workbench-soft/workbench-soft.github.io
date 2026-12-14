@@ -5,6 +5,10 @@
   font-weight: 700;
 }
 
+#mission-attempt-mount {
+  display: contents;
+}
+
 #mission-attempt-announcement:not(:empty) {
   flex: 1 0 100%;
   box-sizing: border-box;
