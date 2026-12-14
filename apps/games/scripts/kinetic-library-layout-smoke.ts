@@ -6,6 +6,7 @@ import { accessibilitySmoke } from './kinetic-smoke-accessibility.ts';
 import { selectedPartPalette } from './kinetic-a11y-selected-palette.ts';
 import { basicCollectionSmoke } from './kinetic-library-basic-smoke.ts';
 import { partAboutLayout, partAboutMotion } from './kinetic-part-about-smoke.ts';
+import { libraryTabSmoke } from './kinetic-library-tab-smoke.ts';
 
 export async function libraryLayoutSmoke(page: Page) {
   await openPanel(page, 'library');
@@ -69,27 +70,7 @@ export async function libraryLayoutSmoke(page: Page) {
   await partAboutMotion(page);
   await libraryShot(page, 'minimum-panel-width');
   await accessibilitySmoke([page]);
-  await search.focus();
-  for (const name of ['Part category', 'Part collection', 'Available only']) {
-    await page.keyboard.press('Tab');
-    assert.equal(
-      await page.getByLabel(name, { exact: true }).evaluate((node) => node === document.activeElement),
-      true,
-    );
-  }
-  await page.keyboard.press('Tab');
-  assert.equal(await page.locator('#repeat-placement').evaluate((node) => node === document.activeElement), true);
-  for (const control of [
-    page.getByRole('button', { name: 'Expand all', exact: true }),
-    page.getByRole('button', { name: 'Collapse all', exact: true }),
-    page.locator('.library-category[data-family="balls"] > summary'),
-    ball,
-  ]) {
-    await page.keyboard.press('Tab');
-    assert.equal(await control.evaluate((node) => node === document.activeElement), true);
-  }
-  await page.keyboard.press('Tab');
-  assert.equal(await about.evaluate((node) => node === document.activeElement), true);
+  await libraryTabSmoke(page, search, ball, about);
   for (const colorScheme of ['light', 'dark'] as const) {
     await page.emulateMedia({ forcedColors: 'active', reducedMotion: 'reduce', colorScheme });
     console.log('Selected library palette: ' + JSON.stringify(await selectedPartPalette(page)));
