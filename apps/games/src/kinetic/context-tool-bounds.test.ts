@@ -18,9 +18,7 @@ describe('KUX07 visible control blockers', () => {
     document.body.innerHTML = '<output id="notice">Placement was not applied.</output>';
     const notice = document.getElementById('notice')!;
     bounds(notice, new DOMRect(10, 480, 300, 64));
-    expect(contextBlockerBounds(groupState())).toEqual([
-      { left: 10, top: 480, right: 310, bottom: 544 },
-    ]);
+    expect(contextBlockerBounds(groupState())).toEqual([{ left: 10, top: 480, right: 310, bottom: 544 }]);
   });
 
   it('reserves an overflowing view button as well as the HUD and drops nested duplicates', () => {
