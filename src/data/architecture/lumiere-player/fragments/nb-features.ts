@@ -52,9 +52,9 @@ const features: Arch['features'] = {
   'Windows and Mac app':
     'Electron kjører webOS-siden og Node-tjenesten uendret. Siden lastes fra sin egen lumiere://-opprinnelse, og tjenesten viser hjemmemappen og diskene i stedet for USB-pinner.',
   'Windows notification area':
-    "Windows-skrivebordsappen lar avspillingen fortsette når vinduet lukkes. Ikonet i systemstatusfeltet slår avspillingen av eller på, og menyen åpner vinduet eller avslutter appen.",
+    'Windows-skrivebordsappen lar avspillingen fortsette når vinduet lukkes. Ikonet i systemstatusfeltet slår avspillingen av eller på, og menyen åpner vinduet eller avslutter appen.',
   'iPhone app':
-    "iOS 17+-klienten er en innebygd SwiftUI- og AVFoundation-app. Den bruker sikkerhetsomfangede bokmerker for mapper, lagrer lokale avspillingsposisjoner, støtter lyd på låseskjermen og har lokaliserte talekommandoer samt valgfri Hey Lumi.",
+    'iOS 17+-klienten er en innebygd SwiftUI- og AVFoundation-app. Den bruker sikkerhetsomfangede bokmerker for mapper, lagrer lokale avspillingsposisjoner, støtter lyd på låseskjermen og har lokaliserte talekommandoer samt valgfri Hey Lumi.',
   'Continue Watching':
     'Begge appene bygger radene fra de lagrede posisjonene, nyeste øverst, opptil 20. En posisjon på 95 % teller som sett, og en sett episode viker for den neste.',
   'Film look':
