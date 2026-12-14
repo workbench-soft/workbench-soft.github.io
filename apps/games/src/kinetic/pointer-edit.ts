@@ -60,7 +60,7 @@ export function editAtPointer(s: EditorState, e: PointerEvent) {
       inspector(s);
     }
   } else {
-    const item = hit(s, point.x, point.y);
+    const item = hit(s, point.x, point.y, e.pointerType === 'touch');
     if (!item) {
       if (e.pointerType === 'touch') {
         s.pan = { x: e.clientX - s.ox, y: e.clientY - s.oy };

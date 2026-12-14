@@ -49,13 +49,14 @@ Clicking or tapping a part tile arms placement, closes the compact library and
 focuses the canvas. Native library dragstart keeps the panel and source tile
 open so HTML drag/drop can finish. Choosing a tile alone does not place a part.
 
-On a phone, Parts opens with search and the mission's stock. In a free workshop,
-the compact list includes familiar, recent and favorite parts. Use the plus
-button in the panel header to expand the catalog and open its filters. After
-choosing a part, tap the board to place it or use the × button to cancel.
+On a phone in a mission, Parts opens with a horizontal row of part icons and
+remaining counts; a separate information button reveals the description. In a
+free workshop, the compact list includes familiar, recent and favorite parts.
+Expand the catalog explicitly for search and filters. After choosing a part,
+tap or drag on the board and release to place it, or use the × button to cancel.
 
-On compact screens, goals start collapsed on a fresh device. The goals header
-keeps the mission title and progress visible. Its arrow
+On compact screens, goals start collapsed on a fresh device. On a narrow board,
+the collapsed header shows progress without repeating the mission title. Its arrow
 toggles a scrolling description, hints and checkpoints, and the device remembers
 this choice. A tap on a visible compatible connection endpoint uses that
 endpoint. When several endpoints are near the tap, choose one in Inspector.

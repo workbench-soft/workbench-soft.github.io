@@ -64,15 +64,26 @@ describe('Touch placement context', () => {
     endTouch(s, event, true);
     expect(editAtPointer).not.toHaveBeenCalled();
   });
-  it('does not place during a two-finger gesture or after a moved tap', () => {
+  it('does not place during a two-finger gesture', () => {
     const s = tapState();
     begin(s);
     beginTouch(s, { ...event, pointerId: 8, clientX: 400 } as PointerEvent);
     endTouch(s, event, true);
     expect(editAtPointer).not.toHaveBeenCalled();
-    const moved = tapState();
-    begin(moved);
-    endTouch(moved, { ...event, clientX: 390 } as PointerEvent, true);
+  });
+  it('places a dragged preview at the final single-finger position', () => {
+    const s = tapState();
+    begin(s);
+    const release = { ...event, clientX: 390, clientY: 260 } as PointerEvent;
+    endTouch(s, release, true);
+    expect(editAtPointer).toHaveBeenCalledExactlyOnceWith(s, release);
+  });
+  it('does not create a link from a moved touch', () => {
+    const s = tapState();
+    armPlacement(s, null);
+    s.tool = 'link';
+    begin(s);
+    endTouch(s, { ...event, clientX: 390 } as PointerEvent, true);
     expect(editAtPointer).not.toHaveBeenCalled();
   });
 });
