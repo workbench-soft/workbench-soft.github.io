@@ -1,0 +1,30 @@
+name: Paint published photo smoke
+# Local-only browser tests; this does not use the quota-controlled shared-room sweep.
+on:
+  workflow_call:
+    inputs:
+      release:
+        required: true
+        type: string
+permissions:
+  contents: read
+
+jobs:
+  photo:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ inputs.release }}
+          persist-credentials: false
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78
+      - name: Install pinned browser
+        run: |
+          npm install --prefix "$RUNNER_TEMP/paint-browser" --no-audit --no-fund playwright@1.51.1
+          "$RUNNER_TEMP/paint-browser/node_modules/.bin/playwright" install chromium
+      - name: Verify actual published D850-size photo import
+        env:
+          PAINT_BROWSER_TOOLS: ${{ runner.temp }}/paint-browser
+          PAINT_EXPECTED_RELEASE: ${{ inputs.release }}
+        run: node scripts/paint-photo-production.mjs
