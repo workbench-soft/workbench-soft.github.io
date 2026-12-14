@@ -131,3 +131,10 @@ the offline flag emulated, IndexedDB, invalid release and retry, cancellation,
 commit, run controls and reload without a room socket. It checks that an
 unfinished gesture does not save. Offline asset delivery and physical-device
 evidence remain separate from test coverage.
+
+The planar canvas owns movement through Pointer Events. It prevents the
+legacy cancelable touchmove default on the canvas only, so Chromium does not
+discard the next native control click after a drag. Pointer movement, release
+and cancellation still use the existing edit pipeline; controls retain
+native click, keyboard and accessibility activation. The first-campaign local
+test requires the first Play tap to enter Running without retry or reload.
