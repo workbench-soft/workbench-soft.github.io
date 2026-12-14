@@ -7,12 +7,12 @@ import { firstModuleCycle, localModule } from './module-cycle-check';
 import { editorSourceEvaluationTests, evaluatesEditorSource } from './module-source-evaluation';
 
 const root = new URL('../../', import.meta.url);
+const enginePaths = () =>
+  new Set(paintBudgetPaths().filter((path) => path.startsWith('src/paint/engine/') && path.endsWith('.ts')));
 
 describe('Paint engine architecture', () => {
   it('keeps eager canonical engine dependencies acyclic and outside React/editor adapters', () => {
-    const paths = new Set(
-      paintBudgetPaths().filter((path) => path.startsWith('src/paint/engine/') && path.endsWith('.ts')),
-    );
+    const paths = enginePaths();
     const graph = new Map<string, string[]>();
     const violations: string[] = [];
     for (const path of paths) {
@@ -33,8 +33,8 @@ describe('Paint engine architecture', () => {
   it('keeps ambient browser globals out of engine modules outside pending adapters', () => {
     const allowed = new Set(['src/paint/engine/inpaint-popover.ts', 'src/paint/engine/recent-dialog.ts']);
     const found = new Set<string>();
-    for (const path of paths) {
-      if (/\\.(?:test|spec)\\.ts$/.test(path)) continue;
+    for (const path of enginePaths()) {
+      if (/\.(?:test|spec)\.ts$/.test(path)) continue;
       const source = readFileSync(new URL(path, root), 'utf8');
       const file = ts.createSourceFile(path, source, ts.ScriptTarget.Latest, true);
       const visit = (node: ts.Node) => {

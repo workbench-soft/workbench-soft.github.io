@@ -2,11 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { createInpaintDialogPort } from './inpaint-dialog-port.js';
 
 type PopoverModule = {
-  showInpaintPopover: (
-    dialog: HTMLDialogElement,
-    handle: HTMLElement,
-    anchor: { x: number; y: number },
-  ) => void;
+  showInpaintPopover: (dialog: HTMLDialogElement, handle: HTMLElement, anchor: { x: number; y: number }) => void;
 };
 
 function deferred<T>() {
