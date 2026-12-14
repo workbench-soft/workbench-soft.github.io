@@ -1997,7 +1997,10 @@
             ],
             ["Fortsetzen", "Jede Datei merkt sich die Stelle, die Liste zeigt den Fortschritt."],
             ["Untertitel und Ton", "Eingebettete Spuren und Dateien im selben Ordner, auch Kyrillisch."],
-            ["Steuerung", "10 oder 30 Sekunden springen, Tempo ändern, Zufall und Wiederholen. Shuffle, Wiederholung und Wiedergabegeschwindigkeit bleiben nach einem Neustart erhalten; auch die lokale Player-Lautstärke wird getrennt von der Systemlautstärke gespeichert."],
+            [
+              "Steuerung",
+              "10 oder 30 Sekunden springen, Tempo ändern, Zufall und Wiederholen. Shuffle, Wiederholung und Wiedergabegeschwindigkeit bleiben nach einem Neustart erhalten; auch die lokale Player-Lautstärke wird getrennt von der Systemlautstärke gespeichert."
+            ],
             ["Updates", "Findet neue Releases auf GitHub beim Start oder unter Updates."],
             ["Werbung", "Ein Banner auf dem Startbildschirm, mit einmaliger Freischaltung im Play-Build."],
             ["Sprachen", "In 9 Sprachen, nach der Sprache von Telefon oder Browser."],

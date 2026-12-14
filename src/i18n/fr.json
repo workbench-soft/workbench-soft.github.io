@@ -2027,7 +2027,10 @@
             ],
             ["Reprise", "Chaque fichier garde sa position, et la liste montre où vous en êtes."],
             ["Sous-titres et audio", "Pistes intégrées et fichiers du même dossier, cyrillique compris."],
-            ["Commandes", "Sauter de 10 ou 30 secondes, changer la vitesse, aléatoire et répétition. Les réglages de lecture aléatoire, de répétition et de vitesse sont conservés après redémarrage ; le volume local du lecteur est également mémorisé séparément du volume système."],
+            [
+              "Commandes",
+              "Sauter de 10 ou 30 secondes, changer la vitesse, aléatoire et répétition. Les réglages de lecture aléatoire, de répétition et de vitesse sont conservés après redémarrage ; le volume local du lecteur est également mémorisé séparément du volume système."
+            ],
             ["Mises à jour", "Trouve les nouvelles versions sur GitHub au lancement ou dans Mises à jour."],
             ["Publicité", "Une bannière sur l'accueil, avec un déblocage unique dans la version Play."],
             ["Langues", "En 9 langues, selon le téléphone ou le navigateur."],
