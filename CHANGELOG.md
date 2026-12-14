@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Kinetic soundtrack** The main menu and workshop play separate playlists with smooth transitions. Mute or change the music volume directly from either view.
+
 - Kinetic selects each part after placement so you can move or rotate it immediately. Free workshops still offer repeat placement.
 
 - Kinetic: find Parts at the top left and see clear success or timeout feedback after a mission attempt.

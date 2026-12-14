@@ -23,7 +23,7 @@ const features: Arch['features'] = {
   'Kinetic first-run choices':
     'Der Start öffnet Übungen, Kampagne oder eine private bearbeitbare Werkstatt. Projektlinks umgehen die Auswahl; eine fehlgeschlagene Erstellung bewahrt den vorherigen Entwurf.',
   'Kinetic sound mixer':
-    'Der lokale Tonzustand trennt Gesamtlautstärke, Effekte und Musik. Pause, Reset, Trennung und Hintergrundwechsel beenden aktive Töne.',
+    'Menü und Werkstatt spielen unterschiedliche Wiedergabelisten. Über die Notentaste oder den Regler lässt sich die Musik auf beiden Seiten stummschalten oder einstellen.',
   'Kinetic friction clutches':
     'Die Physik begrenzt das übertragene Drehmoment pro Riemen an der Kupplungswelle. Überlast erlaubt Schlupf, Auskuppeln entfernt die Kopplung.',
   'Kinetic mechanical parts':

@@ -922,7 +922,7 @@
             ],
             [
               "Mezclador de sonido de Kinetic",
-              "Ajusta por separado el volumen general, los efectos y la música, con una vista previa discreta y reintento de audio. El sonido empieza silenciado, espera un gesto y es local para cada jugador."
+              "El menú y el taller tienen listas de reproducción distintas. En ambos puedes silenciar la música con la nota o ajustar el volumen con el control deslizante."
             ],
             [
               "Embragues de fricción de Kinetic",
