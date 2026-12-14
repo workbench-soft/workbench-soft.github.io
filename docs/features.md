@@ -197,6 +197,8 @@ The Agent Skills project panel explains eight hourly ChatGPT audit directions, f
 
 Spec: [workbench-soft-site](../specs/workbench-soft-site.md).
 
+Paint V3 rollout contract: [paint-shared-v3-rollout](../specs/paint-shared-v3-rollout.md).
+
 ## Hero
 
 - **What it does** names the studio and what it builds, with a button that starts an email and counts of projects, features, lines of code and platforms.

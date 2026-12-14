@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Paint shared-room staging restores the most recently active V3 membership on startup; explicit leave disables automatic reopening and recoverable live-resume failures open the exact cached projection read-only. V3 creation and production reservation remain gated.
+
 - Paint's upscale browser fixture now substitutes the canonical TypeScript model catalogue as well as its generated browser asset, matching the standalone bundler's source-resolution rule.
 
 - Paint retouch strokes skip no-op dabs and use the engine's moderate default strength until R06 adds its control.
