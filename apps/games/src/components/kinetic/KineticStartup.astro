@@ -42,7 +42,9 @@ const gears = [
       ))}
     </svg>
     <h1>KINETIC</h1>
-    <p role="status" data-startup-status>{t.loading}</p>
-    <button type="button" data-startup-retry hidden>{t.reload}</button>
+    <div class="kinetic-startup-message" data-startup-message>
+      <p role="status" data-startup-status>{t.loading}</p>
+      <button type="button" data-startup-retry hidden>{t.reload}</button>
+    </div>
   </div>
 </section>

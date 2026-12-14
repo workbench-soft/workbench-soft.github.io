@@ -40,7 +40,10 @@ export function mountSoundtrack(mode: SoundtrackMode, anchor: HTMLElement, sound
     toggle.dataset.muted = String(!enabled);
     toggle.setAttribute('aria-pressed', String(enabled));
     volume.value = String(preferences.music);
-    volume.setAttribute('aria-valuetext', preferences.music === 0 ? workbenchControlsCopy().mutedValue : volume.value + '%');
+    volume.setAttribute(
+      'aria-valuetext',
+      preferences.music === 0 ? workbenchControlsCopy().mutedValue : volume.value + '%',
+    );
   };
   const setMusic = (next: number) => {
     if (next === 0 && preferences.music > 0) {

@@ -12,7 +12,8 @@ describe('Kinetic startup', () => {
     vi.useFakeTimers();
     localStorage.setItem('wg-lang', 'ru');
     document.body.innerHTML =
-      '<section data-kinetic-startup><p data-startup-status></p><button data-startup-retry hidden></button></section>';
+      '<section data-kinetic-startup><div data-startup-message><p data-startup-status></p>' +
+      '<button data-startup-retry hidden></button></div></section>';
   });
   afterEach(() => {
     vi.restoreAllMocks();
