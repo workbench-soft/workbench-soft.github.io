@@ -12,7 +12,7 @@ function edges(points: Point[], degrees: number, x: number, left: boolean): Edge
   ]);
   return rotated
     .map((point, index): Edge => [point, rotated[(index + 1) % rotated.length]!])
-    .filter(([a, b]) => left ? Math.max(a[0], b[0]) >= 43 : Math.min(a[0], b[0]) <= 53);
+    .filter(([a, b]) => (left ? Math.max(a[0], b[0]) >= 43 : Math.min(a[0], b[0]) <= 53));
 }
 
 function cross(a: Point, b: Point, c: Point) {

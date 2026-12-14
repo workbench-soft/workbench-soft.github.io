@@ -51,8 +51,7 @@ describe('Smudge stroke', () => {
   it('preserves unselected pixels while using the actual underlying colors', () => {
     const mask = testRaster((_, y) => [0, 0, 0, y < 16 ? 0 : 255]);
     const raster = paint(testRaster(), [end], mask);
-    for (let y = 0; y < 16; y++)
-      for (let x = 0; x < width; x++) expect(raster.at(x, y)).toEqual(colors(x));
+    for (let y = 0; y < 16; y++) for (let x = 0; x < width; x++) expect(raster.at(x, y)).toEqual(colors(x));
     expect(raster.at(30, 16)[0]).toBeGreaterThan(0);
   });
 

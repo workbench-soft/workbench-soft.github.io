@@ -20,17 +20,23 @@ export async function startupSmoke(browser: Browser, origin: string) {
         assert.ok(bounds.x >= 16 && bounds.x + bounds.width <= viewport.width - 16);
         assert.equal(await page.getByRole('status').textContent(), 'Starting Kinetic…');
         assert.equal(await page.locator('[data-startup-retry]').isVisible(), false);
-        const animations = await page
-          .locator('.startup-gear')
-          .evaluateAll((gears) => gears.map((gear) => {
+        const animations = await page.locator('.startup-gear').evaluateAll((gears) =>
+          gears.map((gear) => {
             const style = getComputedStyle(gear);
             return [style.animationName, style.animationDuration, style.animationIterationCount];
-          }));
+          }),
+        );
         assert.deepEqual(
           animations,
           reducedMotion === 'reduce'
-            ? [['none', '0s', '1'], ['none', '0s', '1']]
-            : [['kinetic-startup-drive', '4.8s', 'infinite'], ['kinetic-startup-driven', '3.6s', 'infinite']],
+            ? [
+                ['none', '0s', '1'],
+                ['none', '0s', '1'],
+              ]
+            : [
+                ['kinetic-startup-drive', '4.8s', 'infinite'],
+                ['kinetic-startup-driven', '3.6s', 'infinite'],
+              ],
         );
       }
     } finally {
