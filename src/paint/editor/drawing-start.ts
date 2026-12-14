@@ -38,7 +38,6 @@ export function startDrawing(p: Point, e: PointerEvent, axis: Axis | null, mode:
       color: toolValue('color'),
       opacity: value('opacity') / 100,
       feather: value(input.tool === 'brush' ? 'brushFeather' : 'feather') / 100,
-      strength: value('retouchStrength') / 100,
       filled: toolValue('filled'),
     },
     {

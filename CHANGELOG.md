@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Paint retouch strokes skip no-op dabs and use the engine's moderate default strength until R06 adds its control.
+
 - Kinetic startup keeps its reload handler at module scope so the shared lint gate passes.
 
 - In Paint, drag the divider on the photo to compare both halves. Auto balances shadows against bright backgrounds and adjusts unlocked light and color controls together.

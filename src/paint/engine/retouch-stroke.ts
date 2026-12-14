@@ -33,7 +33,8 @@ export function createRetouchStroke(start: RetouchPoint, size: number, apply: Re
     while (length - walked + 1e-9 >= remaining) {
       walked = Math.min(length, walked + remaining);
       lastDab = { x: last.x + (dx * walked) / length, y: last.y + (dy * walked) / length };
-      dirty = unionRegion(dirty, apply(lastDab));
+      const region = apply(lastDab);
+      if (region) dirty = unionRegion(dirty, region);
       remaining = spacing;
     }
     remaining -= length - walked;
