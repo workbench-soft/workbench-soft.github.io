@@ -6,7 +6,8 @@ const invalid = /[^A-Za-z0-9+/]/;
 function dataHeader(value: string, maxBytes: number) {
   if (!value.startsWith(prefix)) throw Error('Invalid project PNG data.');
   const length = value.length - prefix.length;
-  if (length > Math.ceil(maxBytes / 3) * 4) throw Error('Project PNG exceeds the ' + maxBytes / (1024 * 1024) + ' MiB limit.');
+  if (length > Math.ceil(maxBytes / 3) * 4)
+    throw Error('Project PNG exceeds the ' + maxBytes / (1024 * 1024) + ' MiB limit.');
   if (length < 44 || length % 4) throw Error('Invalid project PNG data.');
   const padding = value.endsWith('==') ? 2 : value.endsWith('=') ? 1 : 0;
   const bytes = (length / 4) * 3 - padding;
