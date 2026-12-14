@@ -29,12 +29,11 @@ export function countAmbientBrowserAccesses(file: ts.SourceFile, checker: ts.Typ
   let count = 0;
   const visit = (node: ts.Node) => {
     if (
-      ts.isPropertyAccessExpression(node) &&
-      ts.isIdentifier(node.expression) &&
-      ['document', 'window'].includes(node.expression.text) &&
-      !checker.getSymbolAtLocation(node.expression)?.declarations?.some((decl) => decl.getSourceFile() === file)
-    )
-      count++;
+      ts.isIdentifier(node) &&
+      ['document', 'window'].includes(node.text) &&
+      !(ts.isPropertyAccessExpression(node.parent) && node.parent.name === node) &&
+      !checker.getSymbolAtLocation(node)?.declarations?.some((decl) => decl.getSourceFile() === file)
+    ) count++;
     ts.forEachChild(node, visit);
   };
   visit(file);
