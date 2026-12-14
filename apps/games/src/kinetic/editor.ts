@@ -1,3 +1,4 @@
+import { bindContextTools } from './context-tool-ui.ts';
 import { bindEditorDismissal } from './editor-dismissal.ts';
 import { el } from './dom.ts';
 import { EditorState } from './state.ts';
@@ -53,6 +54,7 @@ export function start() {
   bindSound(state);
   bindPointers(state, bindShortcuts(state));
   bindEditorDismissal(state);
+  bindContextTools(state);
   bindStarterHint(state);
   inspector(state);
   bindTutorial(state, firstVisit);

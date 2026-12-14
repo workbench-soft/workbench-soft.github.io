@@ -242,3 +242,7 @@ Workbench Soft Design Foundation. Срез для планирования:
 
 Эта спецификация задаёт работы и критерии, но не заявляет о реализации,
 текущем FPS или подтверждённой доступности на физическом устройстве.
+
+### KUX07 — implementation slice
+
+Compact planar workshops now use an anchored selection toolbar with localized rotate, delete, properties and close controls, canonical WBS tokens, existing selection/revision checks and durable edit commands. No safe geometry means the existing inspector remains available; true spatial docking, device testing and full release acceptance remain open.

@@ -1,3 +1,4 @@
+import { dismissContextTools, restoreContextTools } from './context-tool-state.ts';
 import { partEditCopy } from './part-edit-copy.ts';
 import { canEditScene } from './scene-edit-guard.ts';
 import type { EditorState } from './state.ts';
@@ -62,12 +63,14 @@ export function editAtPointer(s: EditorState, e: PointerEvent) {
   } else {
     const item = hit(s, point.x, point.y, e.pointerType === 'touch');
     if (!item) {
+      dismissContextTools(s);
       if (e.pointerType === 'touch') {
         s.pan = { x: e.clientX - s.ox, y: e.clientY - s.oy };
         updateToolCursor(s);
       } else if (editable) beginMarquee(s, e);
       return;
     }
+    restoreContextTools(s);
     if (e.shiftKey || selectionCount(s) > 1) s.firstLink = '';
     if (e.shiftKey) {
       toggleSelection(s, item.id);
