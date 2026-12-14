@@ -33,6 +33,7 @@ export async function mobileUxEditLoop(page: Page, watch: HistoryWatch, touch: b
   await historyCommit(page, [watch], () => page.locator('#apply-pose').click(), undefined, 'edit');
   await closePanels(page);
 
+  assert.equal(await page.locator('#quick-connect').textContent(), 'Connect parts');
   await page.locator('#quick-connect').click();
   assert.equal(await page.locator('#quick-connect').getAttribute('data-connecting'), 'true');
   await resetMobileView(page);

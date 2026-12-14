@@ -43,6 +43,7 @@ export async function firstCampaignTouch(browser: Browser, origin: string) {
     const part = placed.after.design.parts.find((item) => !start.design.parts.some((base) => base.id === item.id));
     assert.ok(part && part.kind === kind);
     await page.locator('#quick-cancel-place').waitFor({ state: 'detached' });
+    assert.equal(await page.locator('#quick-connect').count(), 0, 'Connector-free mission omits the rail action');
     await paint(page);
     const at = await groupPoint(page, part);
     const target = { x: at.x + 32, y: at.y + 28 };
