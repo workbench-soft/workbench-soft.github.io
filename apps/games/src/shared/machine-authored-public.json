@@ -8117,33 +8117,13 @@
         "id": "challenge-ball",
         "x": 395,
         "y": 277,
-        "viaIds": ["role-entry", "role-exit"]
+        "via": ["ramp", "ramp"]
       }
     ],
     "budget": 2,
     "inventory": {
       "ramp": 2
-    },
-    "evidenceRoles": [
-      {
-        "id": "role-entry",
-        "kind": "ramp",
-        "zone": {
-          "x": 220,
-          "y": 220,
-          "radius": 45
-        }
-      },
-      {
-        "id": "role-exit",
-        "kind": "ramp",
-        "zone": {
-          "x": 348,
-          "y": 282,
-          "radius": 45
-        }
-      }
-    ]
+    }
   },
   {
     "title": "Roll then rest",

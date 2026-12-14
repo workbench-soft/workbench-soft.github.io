@@ -52,6 +52,12 @@ Open **Parts** at the upper left to add to your design. After a run,
 **Mission complete** means all goals were met. **Not solved yet** means time
 ran out. Check the goal count, then fix your design or retry.
 
+In the first Gravity & Motion mission, both distinct ramps must physically
+contact the brass ball and its centre must enter the receiver during the run.
+The ramps can be placed at any legal position and angle; there is no hidden
+reference-placement radius. Repeating contact with one ramp never satisfies
+the two-ramp requirement.
+
 ## Hints, progress and replay
 
 Hints reveal one step at a time: the concept, a direction or placement strategy,

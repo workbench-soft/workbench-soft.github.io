@@ -22,6 +22,7 @@ type Recipe = {
   parts: Part[];
   goals: Goal[];
   solution: Part[];
+  bindRoles?: false;
   links?: ReferenceWire[];
   limits?: Pick<Level, 'wires' | 'transmissions' | 'ropes' | 'springs' | 'completion'>;
 };
@@ -40,11 +41,14 @@ export function physical(metadata: CuratedMetadata, recipe: Recipe): CuratedMiss
       goals: recipe.goals,
       budget: recipe.solution.length,
       inventory,
-      evidenceRoles: recipe.solution.map((part) => ({
-        id: part.id.replace('solution-', 'role-'),
-        kind: part.kind,
-        ...(inventory[part.kind]! > 1 ? { zone: { x: part.x, y: part.y, radius: 45 } } : {}),
-      })),
+      evidenceRoles:
+        recipe.bindRoles === false
+          ? undefined
+          : recipe.solution.map((part) => ({
+              id: part.id.replace('solution-', 'role-'),
+              kind: part.kind,
+              ...(inventory[part.kind]! > 1 ? { zone: { x: part.x, y: part.y, radius: 45 } } : {}),
+            })),
       ...recipe.limits,
     },
     solution: recipe.solution,
