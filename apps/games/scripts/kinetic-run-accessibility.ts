@@ -21,7 +21,12 @@ export async function runAccessibility(a: Page, b: Page) {
       return box.top >= 0 && box.bottom <= height + 1 && box.width <= width + 1;
     }, viewport);
     await runOptions(page);
-    for (const id of ['step', 'run-speed', 'play', 'pause', 'reset']) {
+    const compact = viewport.width <= 850;
+    const running = (await page.locator('#mode').textContent()) === 'RUNNING';
+    const primary = compact && running ? 'pause' : 'play';
+    assert.equal(await page.locator('#play, #pause').count(), compact ? 1 : 2);
+    const controls = ['step', 'run-speed', primary, 'reset', ...(compact ? [] : ['pause'])];
+    for (const id of controls) {
       const control = page.locator('#' + id);
       await visibleControl(page, control);
       const box = await control.boundingBox();
@@ -32,7 +37,7 @@ export async function runAccessibility(a: Page, b: Page) {
       await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
       'Controls cause no horizontal page overflow',
     );
-    await page.locator('#play').focus();
+    await page.locator('#' + primary).focus();
     await page.keyboard.press('Tab');
     assert.equal(
       await page.locator('#step').evaluate((node) => node === document.activeElement),

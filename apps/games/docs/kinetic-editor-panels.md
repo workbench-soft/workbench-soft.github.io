@@ -63,8 +63,10 @@ endpoint. When several endpoints are near the tap, choose one in Inspector.
 Drag on an empty area to pan. A second finger takes control of the camera
 without saving the interrupted move. The focused phone header retains successful
 connection status for assistive technology without duplicating it visually.
-On narrow boards, Step has an accessible icon and the preview uses a check or
-cross rather than a technical readout. Dimensions and angle remain in Inspector.
+On compact layouts, one accessible primary button runs, pauses or resumes the
+simulation in place; Step and Reset remain independent. On narrow boards, Step
+has an accessible icon and the preview uses a check or cross rather than a
+technical readout. Dimensions and angle remain in Inspector.
 
 ### Preferences, state and focus
 

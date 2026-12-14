@@ -50,6 +50,11 @@ export async function mobileUxEditLoop(page: Page, watch: HistoryWatch, touch: b
   ]) {
     await page.locator('#' + control).click();
     await page.waitForFunction((expected) => document.getElementById('mode')?.textContent === expected, phase);
+    if (touch) {
+      assert.equal(await page.locator('#play, #pause').count(), 1);
+      const action = phase === 'RUNNING' ? '#pause' : '#play';
+      assert.equal(await page.locator(action).isVisible(), true);
+    }
     await historySaved(page);
   }
   assert.deepEqual(historyState(watch).design, baseline, 'Run, Pause and Edit retain the saved blueprint');
