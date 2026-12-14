@@ -14,7 +14,6 @@ import type { RoundView } from '../shared/machine-room-round.ts';
 import type { ResumeReceipts } from '../shared/machine-resume.ts';
 import type { PresenceBroadcast } from '../shared/machine-presence.ts';
 import type { FireMark } from '../shared/machine-fire-state.ts';
-type Pose = FramePose;
 export type Incoming =
   | ResumeReceipts
   | {
@@ -50,7 +49,7 @@ export type Incoming =
     }
   | {
       t: 'frame';
-      live: Pose[];
+      live: FramePose[];
       progress?: number[];
       deliveryChecks?: readonly DeliveryCheck[];
       signals?: string[];
