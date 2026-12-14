@@ -1504,6 +1504,10 @@
           {
             "name": "Headset seeking",
             "text": "Bluetooth Next and Previous switch tracks in music and seek in films and audiobooks. Auto seeks 5 seconds per tap and accelerates supported holds. Choose Auto, 5, 10 or 30 seconds directly in More actions."
+          },
+          {
+            "name": "List item context menus",
+            "text": "Open More actions on a media row, or use right-click, touch hold or Shift+F10. Play uses the row’s normal playback action. Properties shows the selected file’s location, and Copy file path is available where supported. Music rows add queue and like actions; folder rows keep Play all and Shuffle, and recent entries can be removed from history without deleting the file. On Windows and macOS, Show in file manager opens the selected file in Explorer or Finder."
           }
         ]
       }

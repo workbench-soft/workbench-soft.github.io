@@ -2138,6 +2138,10 @@
             [
               "Recherche dans le média avec un casque",
               "Les commandes Bluetooth Suivant et Précédent changent de piste en musique et déplacent la lecture dans les films et les livres audio. En mode Auto, un appui fait un saut de 5 secondes. Le saut augmente si l’appareil transmet un appui prolongé. Le mode Auto et les pas de 5, 10 ou 30 secondes se règlent directement dans « Autres actions »."
+            ],
+            [
+              "Menus contextuels des éléments multimédias",
+              "Ouvrez Plus d’actions sur une ligne multimédia, ou utilisez le clic droit, un appui long ou Maj+F10. Lire reprend la même action que la ligne. Propriétés affiche l’emplacement du fichier sélectionné ; Copier le chemin est proposé lorsque la plateforme le permet. Les lignes musicales proposent la file d’attente et les favoris ; les dossiers conservent Tout lire et Lecture aléatoire, et les éléments récents peuvent être retirés de l’historique sans supprimer le fichier. Sous Windows et macOS, Afficher dans le gestionnaire de fichiers ouvre le fichier sélectionné dans l’Explorateur ou le Finder."
             ]
           ]
         }

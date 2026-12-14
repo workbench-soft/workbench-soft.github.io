@@ -1959,6 +1959,10 @@
             [
               "Spoling med hodesett",
               "Neste og Forrige via Bluetooth bytter spor i musikk og spoler i filmer og lydbøker. Auto spoler 5 sekunder per trykk og øker trinnet når enheten støtter hold. Velg Auto, 5, 10 eller 30 sekunder direkte under «Flere handlinger»."
+            ],
+            [
+              "Kontekstmenyer for medieelementer",
+              "Åpne Flere handlinger på en medierad, eller bruk høyreklikk, langt trykk eller Shift+F10. Spill av bruker samme handling som raden. Egenskaper viser plasseringen til den valgte filen, og Kopier filbane er tilgjengelig der plattformen støtter det. Musikkrader tilbyr kø- og lik-handlinger; mapper beholder Spill av alle og Bland, og nylige elementer kan fjernes fra historikken uten å slette filen. På Windows og macOS åpner Vis i filbehandler den valgte filen i Explorer eller Finder."
             ]
           ]
         }
