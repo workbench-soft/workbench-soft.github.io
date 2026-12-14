@@ -5,8 +5,7 @@ export const colors = (x: number): RGBA => (x < 24 ? [255, 0, 0, 255] : [0, 0, 2
 
 export function testRaster(pixel: (x: number, y: number) => RGBA = colors) {
   const data = new Uint8ClampedArray(width * height * 4);
-  for (let y = 0; y < height; y++)
-    for (let x = 0; x < width; x++) data.set(pixel(x, y), (y * width + x) * 4);
+  for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) data.set(pixel(x, y), (y * width + x) * 4);
   let writes = 0;
   let maxRead = 0;
   return {
