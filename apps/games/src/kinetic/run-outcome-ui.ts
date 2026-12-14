@@ -1,13 +1,11 @@
 import { h, render } from 'preact';
 import { RunOutcome } from '../components/kinetic/RunOutcome.tsx';
-import { getLevel } from '../shared/machine-levels.ts';
 import type { EditorState } from './state.ts';
 import { runOutcomeCopy, runOutcomeModel, type RetryState } from './run-outcome-model.ts';
-import { attemptReturn, cancelAttemptReturn, dismissAttemptDetails } from './attempt-return.ts';
-import { runEndReason, clearRunEnd } from './run-end-state.ts';
-import { localRunIssue } from './terrain-reason.ts';
-import { objectiveRows } from './objective-model.ts';
-import { announceMissionAttempt } from './mission-attempt-announcement.ts';
+import { cancelAttemptReturn, dismissAttemptDetails } from './attempt-return.ts';
+import { runOutcomeContext, openHint } from './run-outcome-context.ts';
+
+export { openHint } from './run-outcome-context.ts';
 
 type Controls = { canControl: boolean; reset: () => void; play: () => void };
 type Retry = { state: RetryState; playing?: boolean; timer?: ReturnType<typeof setTimeout> };
@@ -28,14 +26,6 @@ function settle(s: EditorState, retry: Retry, state: RetryState, controls: Contr
   updateRunOutcome(s, controls);
 }
 
-export function openHint() {
-  const hint = document.getElementById('mission-hint');
-  if (!(hint instanceof HTMLDetailsElement)) return;
-  for (let node: HTMLElement | null = hint; node; node = node.parentElement)
-    if (node instanceof HTMLDetailsElement) node.open = true;
-  hint.querySelector('summary')?.focus({ preventScroll: false });
-}
-
 // A Retry the person asked for finishes by itself: reset, then run once the edit phase returns.
 function advanceRetry(s: EditorState, retry: Retry, controls: Controls) {
   if (retry.state === 'retrying' && s.phase === 'edit' && !retry.playing) {
@@ -49,24 +39,13 @@ function advanceRetry(s: EditorState, retry: Retry, controls: Controls) {
   }
   if (retry.state === 'retrying' && s.phase === 'running') settle(s, retry, 'idle', controls);
   // The reset reply arrives later, so feedback clears only once a new run starts.
-  if ((retry.state === 'fixed' || retry.state === 'failed') && s.phase === 'running')
-    settle(s, retry, 'idle', controls);
+  if ((retry.state === 'fixed' || retry.state === 'failed') && s.phase === 'running') settle(s, retry, 'idle', controls);
 }
 
 export function updateRunOutcome(s: EditorState, controls: Controls) {
   const retry = retryOf(s);
   advanceRetry(s, retry, controls);
-  const mission = getLevel(s.level);
-  const end = runEndReason(s);
-  const attempt = attemptReturn(s, controls, !!s.localSend || s.member?.role === 'owner', end);
-  if (s.phase === 'running' && !attempt) clearRunEnd(s);
-  const progress = attempt?.progress ?? s.goalProgress;
-  const phase = attempt || end ? 'timeout' : s.phase;
-  const reason = localRunIssue(attempt?.reason ?? end, s.level);
-  const unmet = mission && phase === 'timeout'
-    ? objectiveRows(mission, progress, false).filter((row) => !row.done).map((row) => row.label)
-    : [];
-  announceMissionAttempt(mission && s.connected ? phase : 'edit');
+  const { mission, attempt, progress, phase, reason, unmet } = runOutcomeContext(s, controls);
   const model = runOutcomeModel({
     connected: s.connected,
     phase: attempt?.dismissed && s.phase === 'edit' ? 'edit' : phase,
