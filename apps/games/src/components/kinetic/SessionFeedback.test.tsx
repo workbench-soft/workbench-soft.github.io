@@ -14,7 +14,7 @@ describe('Workbench notice interaction', () => {
   it('only captures pointer input when text needs scrolling', () => {
     let height = 40;
     let contentHeight = 40;
-    let resize = () => {};
+    let resize: () => void = vi.fn<() => void>();
     const disconnect = vi.fn<() => void>();
     vi.stubGlobal(
       'ResizeObserver',
