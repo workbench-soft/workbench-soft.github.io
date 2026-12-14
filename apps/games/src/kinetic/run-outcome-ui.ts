@@ -39,7 +39,8 @@ function advanceRetry(s: EditorState, retry: Retry, controls: Controls) {
   }
   if (retry.state === 'retrying' && s.phase === 'running') settle(s, retry, 'idle', controls);
   // The reset reply arrives later, so feedback clears only once a new run starts.
-  if ((retry.state === 'fixed' || retry.state === 'failed') && s.phase === 'running') settle(s, retry, 'idle', controls);
+  if ((retry.state === 'fixed' || retry.state === 'failed') && s.phase === 'running')
+    settle(s, retry, 'idle', controls);
 }
 
 export function updateRunOutcome(s: EditorState, controls: Controls) {

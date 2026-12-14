@@ -12,8 +12,7 @@ export function fitMissionOnEntry(
   compact = typeof window !== 'undefined' && window.innerWidth <= PANEL_BREAKPOINT,
   region?: Rectangle,
 ) {
-  if (!s.connected || s.width <= 1 || s.height <= 1 || s.phase !== 'edit' || entered.get(s) === s.level)
-    return false;
+  if (!s.connected || s.width <= 1 || s.height <= 1 || s.phase !== 'edit' || entered.get(s) === s.level) return false;
   entered.set(s, s.level);
   if (!compact || s.level === -1 || s.design.space === 'spatial') return false;
   const bounds = workbenchBounds(s, false, false);

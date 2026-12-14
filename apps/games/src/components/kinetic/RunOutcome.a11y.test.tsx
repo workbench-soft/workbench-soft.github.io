@@ -29,10 +29,11 @@ describe('Accessible run outcome', () => {
   });
 
   it('preserves separate objectives that have the same localized label', () => {
-    render(
-      <RunOutcome model={timeout} copy={de} unmet={[{ index: 0, label: 'Goal' }, { index: 2, label: 'Goal' }]} {...h} />,
-      document.body,
-    );
+    const unmet = [
+      { index: 0, label: 'Goal' },
+      { index: 2, label: 'Goal' },
+    ];
+    render(<RunOutcome model={timeout} copy={de} unmet={unmet} {...h} />, document.body);
     expect([...document.querySelectorAll('li')].map((item) => item.textContent)).toEqual(['Goal', 'Goal']);
   });
 
