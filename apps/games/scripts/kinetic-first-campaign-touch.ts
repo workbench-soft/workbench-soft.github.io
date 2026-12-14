@@ -9,14 +9,21 @@ import { historyCommit, historyReady } from './kinetic-history-support.ts';
 import { openPanel, paint } from './kinetic-panel-smoke-support.ts';
 
 type Point = { x: number; y: number };
-async function boardTarget(page: Page, point: Point) {
+export async function boardTarget(page: Page, point: Point) {
   assert.equal(await page.evaluate(({ x, y }) => document.elementFromPoint(x, y)?.id, point), 'board');
 }
 
-async function touchDrag(page: Page, from: Point, to: Point, cancel = false) {
+export async function touchDrag(
+  page: Page,
+  from: Point,
+  to: Point,
+  cancel = false,
+  beforeRelease?: () => Promise<void>,
+) {
   await withCameraTouch(page, async (session) => {
     await dispatchTouch(session, 'touchStart', [{ ...from, id: 1 }]);
     await dispatchTouch(session, 'touchMove', [{ ...to, id: 1 }]);
+    await beforeRelease?.();
     await dispatchTouch(session, cancel ? 'touchCancel' : 'touchEnd');
   });
 }

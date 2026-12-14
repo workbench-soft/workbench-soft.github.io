@@ -107,8 +107,13 @@ off-screen, locked, viewer, multi-select, pending edit и одновременн
 Добавлен отдельный Chromium E2E `kinetic-first-campaign-touch.ts` в
 существующий shard `mobile-ux`: вход из главного меню, первая миссия из
 fixture, описание без правки, drag/release, отмена, сохранение, reload и
-Undo/Redo. Доказательства исполнения CI, локального режима, оставшихся
-сценариев и физического устройства остаются OPEN.
+Undo/Redo ([#1997](https://github.com/workbench-soft/workbench-soft.github.io/pull/1997), `af17086a`).
+Отдельный сценарий `kinetic-first-campaign-local.ts` использует обычный
+маршрут локальной кампании при эмуляции признака offline, настоящий IndexedDB,
+проверяет отсутствие записи до release, отмену и повтор после отпускания над
+панелью, перемещение, Run/Pause/Resume/Reset и reload без room socket.
+Это не проверка офлайн-доставки ресурсов или физического устройства.
+Исполнение CI, оставшиеся прерывания, каталог и мобильная приёмка — OPEN.
 
 ## 4. KUX09 — Производительность на реальном мобильном устройстве (P0)
 

@@ -126,4 +126,8 @@ delivered. Releasing over a control or outside the canvas cancels a captured
 single-part move; a placement retains its draft and inventory for retry.
 The KUX08 first-campaign browser scenario exercises the public campaign menu,
 compact part rail, native touch, durable room state, reload and Undo/Redo.
-Execution and physical-device evidence remain separate from test coverage.
+A separate local scenario exercises the actual local campaign route with
+the offline flag emulated, IndexedDB, invalid release and retry, cancellation,
+commit, run controls and reload without a room socket. It checks that an
+unfinished gesture does not save. Offline asset delivery and physical-device
+evidence remain separate from test coverage.
