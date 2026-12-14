@@ -9,7 +9,7 @@ export function renderNativePropertyPresentation(
   const $ = (id: string) => target.getElementById(id)!;
   if (state.name !== previous.name) $('toolName').textContent = state.name;
   if (state.guide !== previous.guide) $('toolGuide').textContent = state.guide;
-  if (state.tool !== previous.tool) $('cloneState').hidden = state.tool !== 'clone';
+  if (state.tool !== previous.tool) $('cloneState').hidden = !['clone', 'healing'].includes(state.tool);
   if (state.cloneMessage !== previous.cloneMessage) $('cloneState').textContent = state.cloneMessage;
   if (state.smartProgress !== previous.smartProgress) $('smartProgress').textContent = state.smartProgress;
   if (state.hidden !== previous.hidden) {

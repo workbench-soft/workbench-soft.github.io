@@ -18,6 +18,7 @@ export function PaintToolProperties({ controls }: { controls?: PropertyPanelCont
         )}
       </label>
       <PaintRangeField id="size" controls={controls} />
+      <PaintRangeField id="retouchStrength" hidden controls={controls} />
       <PaintRangeField id="opacity" controls={controls} />
       <PaintTextOptions controls={controls} />
       <label id="selectionModeOption" hidden={controls?.hidden.selectionModeOption ?? true}>

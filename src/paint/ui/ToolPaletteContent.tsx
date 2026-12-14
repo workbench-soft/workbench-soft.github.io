@@ -18,7 +18,7 @@ export function ToolPaletteButton({ item, active, sampling = false, run }: Butto
       id={upscale ? 'upscale' : item.id === 'inpaint' ? 'aiInpaint' : undefined}
       data-tool={upscale ? undefined : item.id}
       data-paint-react={run ? '' : undefined}
-      data-sampling={item.id === 'clone' ? String(sampling) : undefined}
+      data-sampling={['clone', 'healing'].includes(item.id) ? String(sampling) : undefined}
       aria-pressed={upscale ? undefined : active}
       aria-label={item.title}
       aria-keyshortcuts={shortcut}

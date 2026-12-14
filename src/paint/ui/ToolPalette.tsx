@@ -9,7 +9,7 @@ type Props = { port: ToolPalettePort; store: StoreApi<ToolPaletteState> };
 
 const ToolButton = memo(function ToolButton({ item, port, store }: Props & { item: ToolItem }) {
   const active = useStore(store, (state) => state.active === item.id);
-  const sampling = useStore(store, (state) => item.id === 'clone' && state.sampling);
+  const sampling = useStore(store, (state) => ['clone', 'healing'].includes(item.id) && state.sampling);
   return (
     <ToolPaletteButton
       item={item}

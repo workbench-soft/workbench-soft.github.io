@@ -19,6 +19,9 @@ import {
   Stamp,
   Type,
   WandSparkles,
+  Waves,
+  Sun,
+  Moon,
 } from 'lucide-react';
 import { toolShortcuts } from '../../../public/paint/modules/tool-presentation.js';
 
@@ -39,6 +42,18 @@ export const toolGroups = [
     items: [{ id: 'transform', label: 'Move', title: 'Move, resize and rotate layer · V', icon: Move }],
   },
   {
+    name: 'Retouch',
+    items: [
+      { id: 'smudge', label: 'Smudge', title: 'Smudge (Finger) · S', icon: Waves },
+      { id: 'spotHealing', label: 'Spot heal', title: 'Spot healing · J', icon: Sparkles },
+      { id: 'healing', label: 'Healing', title: 'Healing brush · Y · Alt/Option + click or Set source', icon: Brush },
+      { id: 'clone', label: 'Clone stamp', title: 'Clone stamp · C · Alt/Option + click or Set anchor', icon: Stamp },
+      { id: 'smoothing', label: 'Skin smooth', title: 'Skin smoothing · U', icon: CircleDashed },
+      { id: 'dodge', label: 'Dodge', title: 'Dodge · D', icon: Sun },
+      { id: 'burn', label: 'Burn', title: 'Burn · F', icon: Moon },
+    ],
+  },
+  {
     name: 'Drawing',
     items: [
       { id: 'brush', label: 'Brush', title: 'Brush · B', icon: Brush },
@@ -46,7 +61,6 @@ export const toolGroups = [
       { id: 'eraser', label: 'Eraser', title: 'Eraser · E', icon: Eraser },
       { id: 'fill', label: 'Fill', title: 'Fill · G', icon: PaintBucket },
       { id: 'eyedropper', label: 'Eyedropper', title: 'Eyedropper · O', icon: Pipette },
-      { id: 'clone', label: 'Clone stamp', title: 'Clone stamp (C) · Alt/Option + click or Set anchor', icon: Stamp },
       { id: 'text', label: 'Text', title: 'Text · T', icon: Type },
     ],
   },

@@ -11,6 +11,9 @@ describe('Paint tool palette', () => {
     expect(ids.filter((id) => id !== 'upscale').sort()).toEqual(Object.keys(toolNames).sort());
     expect(toolShortcut('brush')).toBe('B');
     expect(toolShortcut('inpaint')).toBe('I');
+    expect(toolShortcut('smudge')).toBe('S');
+    expect(toolShortcut('spotHealing')).toBe('J');
+    expect(toolShortcut('healing')).toBe('Y');
     expect(toolShortcut('rect')).toBeUndefined();
   });
 

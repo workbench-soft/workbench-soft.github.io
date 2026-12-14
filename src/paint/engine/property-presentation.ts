@@ -7,8 +7,10 @@ type PresentationKey = keyof PropertyPresentationState;
 
 export function toolOptionVisibility(tool: string, selection: boolean) {
   const drawing = !selection && !['wand', 'hand', 'smart', 'transform', 'eyedropper'].includes(tool);
+  const retouch = ['smudge', 'spotHealing', 'healing', 'smoothing', 'dodge', 'burn'].includes(tool);
   return {
-    colorOption: !drawing || ['clone', 'eraser', 'inpaint'].includes(tool),
+    colorOption: !drawing || ['clone', 'eraser', 'inpaint'].includes(tool) || retouch,
+    retouchStrengthOption: !retouch,
     sizeOption: !drawing || tool === 'fill',
     opacityOption: !drawing || tool === 'inpaint',
     inpaintOptions: tool !== 'inpaint',

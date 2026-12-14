@@ -2,6 +2,7 @@ import type { ToolSettingsState } from '../ui/tool-settings-types';
 
 export const rangeSettings = [
   { id: 'size', label: 'Size', min: 1, max: 200, initial: 16, suffix: ' px' },
+  { id: 'retouchStrength', label: 'Strength', min: 0, max: 100, initial: 50, suffix: '%' },
   { id: 'opacity', label: 'Opacity', min: 1, max: 100, initial: 100, suffix: '%' },
   { id: 'brushFeather', label: 'Feather', min: 0, max: 100, initial: 0, suffix: '%' },
   { id: 'feather', label: 'Feather', min: 0, max: 100, initial: 50, suffix: '%' },
