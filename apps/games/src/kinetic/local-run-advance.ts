@@ -32,7 +32,8 @@ export function advanceLocalRun(run: LocalRun, milliseconds: number) {
   }
   const level = getLevel(run.draft.backup.level);
   const failure =
-    terrainFailureCode(level, run.live) ?? passiveRunEnd(run.live, run.draft.backup.design, level, run.tick);
+    terrainFailureCode(level, run.live) ??
+    (level && passiveRunEnd(run.live, run.draft.backup.design, level, run.tick));
   if (failure) {
     run.phase = 'paused';
     run.terrainNotice = failure;

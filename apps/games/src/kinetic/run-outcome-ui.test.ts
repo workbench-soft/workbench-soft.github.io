@@ -13,7 +13,7 @@ function editor(phase: EditorState['phase']) {
 
 beforeEach(() => {
   vi.useFakeTimers();
-  document.body.innerHTML = '<div id="run-outcome-panel"></div><output id="mission-attempt-announcement"></output>';
+  document.body.innerHTML = '<div id="run-outcome-panel"></div><div id="mission-attempt-mount"></div>';
 });
 afterEach(() => {
   render(null, document.getElementById('run-outcome-panel')!);
@@ -25,9 +25,8 @@ describe('Run outcome controls', () => {
     const s = editor('timeout');
     s.level = 0;
     const controls = { canControl: true, reset: vi.fn<() => void>(), play: vi.fn<() => void>() };
-    const announcement = document.getElementById('mission-attempt-announcement');
-
     updateRunOutcome(s, controls);
+    const announcement = document.getElementById('mission-attempt-announcement');
     expect(document.querySelector('[data-result="failed"]')?.textContent).toContain('Not solved yet');
     expect(announcement?.textContent).toBe('Not solved yet');
     s.phase = 'running';

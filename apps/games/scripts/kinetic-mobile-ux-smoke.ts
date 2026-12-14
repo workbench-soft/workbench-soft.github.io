@@ -24,7 +24,10 @@ export async function mobileUxSmoke(browser: Browser, origin: string) {
       await historyReady(page, watch);
       page.once('dialog', (dialog) => void dialog.accept());
       await page.locator('#level').selectOption('-60');
-      await page.getByText('Immediate relay', { exact: true }).and(page.locator('#objective-title')).waitFor();
+      await page.getByText('Immediate relay', { exact: true }).and(page.locator('#objective-title')).waitFor({
+        state: 'attached',
+      });
+      await page.locator('#goal-progress').waitFor();
       await historySaved(page);
       await mobileUxLayout(page, width, height);
       if (process.env.KINETIC_SCREENSHOT_DIR)
