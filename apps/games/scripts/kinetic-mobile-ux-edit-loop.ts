@@ -22,6 +22,12 @@ export async function mobileUxEditLoop(page: Page, watch: HistoryWatch, touch: b
     else await page.keyboard.press('Escape');
   }
   await resetMobileView(page);
+  if (page.viewportSize()?.width === 320) {
+    const rail = await page.locator('.panel-controls').boundingBox();
+    const connect = await page.locator('#quick-connect').boundingBox();
+    assert.ok(rail && rail.height <= 54, 'The connector action keeps the narrow rail on one row');
+    assert.ok(connect && connect.width >= 44 && connect.height >= 44, 'The connector action retains its touch target');
+  }
   const selected = await groupPoint(page, relay);
   await mobileBoardTarget(page, selected, 'Placed relay receives selection input');
   await visibleControl(page, page.locator('#play'));

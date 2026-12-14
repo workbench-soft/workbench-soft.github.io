@@ -27,11 +27,12 @@
 }
 
 .panel-controls[data-narrow='true'] > #quick-connection {
-  flex: 0 0 auto;
-  max-width: none;
+  flex: 0 1 80px;
+  max-width: 80px;
 }
 .panel-controls[data-narrow='true'] #quick-connect {
-  width: auto;
-  padding-inline: 6px;
-  overflow-wrap: normal;
+  width: 100%;
+  padding-inline: 4px;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
