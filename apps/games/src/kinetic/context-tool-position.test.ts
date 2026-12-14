@@ -16,6 +16,13 @@ describe('part context geometry', () => {
     expect(overlaps(r, transport)).toBe(false);
   });
 
+  it('keeps context actions clear of a blocking status notice', () => {
+    const notice = { left: 0, right: 320, top: 490, bottom: 568 };
+    const p = contextPosition(area, anchor, [notice], 5)!;
+    const r = { left: p.left, top: p.top, right: p.left + p.width, bottom: p.top + p.height };
+    expect(overlaps(r, notice)).toBe(false);
+  });
+
   it('wraps into two rows when a narrow column cannot fit five buttons', () => {
     const p = contextPosition({ ...area, right: 220 }, anchor, [], 5);
     expect(p?.cols).toBe(3);
