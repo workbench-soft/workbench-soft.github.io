@@ -1499,7 +1499,7 @@
           },
           {
             "name": "Four home destinations and a content filter",
-            "text": "Recent / Continue, Liked, Devices and Library stay visible. Filter each independently by films, series, cartoons, music or audiobooks; Back from a home root returns to Recent."
+            "text": "Recent / Continue, Liked, Devices and Library stay visible. Filter each independently by films, series, cartoons, music or audiobooks; Back from a home root returns to Recent. The destination and content-type selectors are separate outlined controls with visible space between them."
           },
           {
             "name": "Headset seeking",
