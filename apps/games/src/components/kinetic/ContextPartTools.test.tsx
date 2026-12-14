@@ -1,13 +1,14 @@
 // @vitest-environment jsdom
 import { h, render } from 'preact';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import type { ContextToolAction } from '../../kinetic/context-tool-model.ts';
 import { ContextPartTools } from './ContextPartTools.tsx';
 
 afterEach(() => render(null, document.body));
 
 describe('context part tools', () => {
   it('names every action and never invokes blocked edits', () => {
-    const onAction = vi.fn();
+    const onAction = vi.fn<(action: ContextToolAction) => void>();
     render(h(ContextPartTools, {
       model: { count: 1, showRotate: true, rotate: false, delete: false },
       position: { left: 8, top: 8, cols: 5 },
