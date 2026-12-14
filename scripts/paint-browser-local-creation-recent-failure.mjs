@@ -18,6 +18,8 @@ async function createBlank(page) {
     page.on('dialog', prompt);
     try {
       await page.locator('#new').click();
+      // The New command loads its form after the click returns.
+      await page.waitForFunction(() => document.querySelector('#image').width === 32);
     } finally {
       page.off('dialog', prompt);
     }
