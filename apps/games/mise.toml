@@ -8,7 +8,7 @@ run = "pnpm dev"
 
 [tasks.check]
 description = "Lint, typecheck and test"
-run = "pnpm lint && pnpm typecheck && pnpm test"
+run = "node ../../design/vendor/wbs/verify.mjs && pnpm lint && pnpm typecheck && pnpm test"
 
 [tasks.build]
 description = "Build the static site into dist/"
