@@ -1,4 +1,5 @@
 // Generated from src/paint/engine/project-raster-cache.ts. Do not edit directly.
+import { standardRasterPixels } from './raster-limits.js';
 import { validateProjectRaster } from './project-raster-admission.js';
 const operations = new WeakMap();
 export function createProjectRasterAdmission(validate = validateProjectRaster) {
@@ -14,11 +15,13 @@ export function createProjectRasterAdmission(validate = validateProjectRaster) {
     return entry.pending;
   };
 }
-export function projectRasterAdmission(operation) {
-  let validate = operations.get(operation);
+export function projectRasterAdmission(operation, maxPixels = standardRasterPixels) {
+  let limits = operations.get(operation);
+  if (!limits) operations.set(operation, (limits = new Map()));
+  let validate = limits.get(maxPixels);
   if (!validate) {
-    validate = createProjectRasterAdmission();
-    operations.set(operation, validate);
+    validate = createProjectRasterAdmission((png, w, h) => validateProjectRaster(png, w, h, maxPixels));
+    limits.set(maxPixels, validate);
   }
   return validate;
 }

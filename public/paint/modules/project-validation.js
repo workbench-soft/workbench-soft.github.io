@@ -1,4 +1,5 @@
 // Generated from src/paint/engine/project-validation.ts. Do not edit directly.
+import { validRasterSize } from './raster-limits.js';
 export function projectHeader(width, height, layers, activeId) {
   return {
     format: 'workbench-paint',
@@ -14,13 +15,7 @@ export function validateProject(p, limits) {
   if (
     p.format !== 'workbench-paint' ||
     p.version !== 1 ||
-    !Number.isInteger(w) ||
-    !Number.isInteger(h) ||
-    w < 1 ||
-    h < 1 ||
-    w > 8192 ||
-    h > 8192 ||
-    w * h > limits.maxPixels ||
+    !validRasterSize(w, h, limits.maxPixels) ||
     !Array.isArray(layers) ||
     layers.length < 1 ||
     layers.length > limits.maxLayers ||

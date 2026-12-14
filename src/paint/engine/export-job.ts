@@ -1,3 +1,4 @@
+import { rasterLimitText } from './raster-limits.js';
 import { validExportSize, exportFilename, prepareExport } from './export-image.js';
 
 type Options = Parameters<typeof prepareExport>[1];
@@ -63,7 +64,7 @@ export function createExportJob({ image, makeCanvas, maxPixels, say, saveBlob }:
       if (active) return { status: 'cancelled' };
       const { w, h, mime } = options;
       if (!validExportSize(w, h, maxPixels))
-        return { status: 'error', message: 'Choose up to 8 megapixels and 8192 pixels per side.' };
+        return { status: 'error', message: 'Choose up to ' + rasterLimitText(maxPixels).replace(' px ', ' pixels ') + '.' };
       try {
         const filename = exportFilename(name, mime);
         // Capture the exact submitted pixels even while a cancelled encoder finishes.

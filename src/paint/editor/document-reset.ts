@@ -35,7 +35,7 @@ export function remember(before: DocumentSnapshot, edit?: DocumentV2Edit) {
   refreshDirtyState();
 }
 
-export function resetCanvas(w: number, h: number) {
+export function resetCanvas(w: number, h: number, prepared?: HTMLCanvasElement) {
   resetDocument(w, h, {
     resetRecovery() {
       recovery.autosave.reset();
@@ -49,7 +49,9 @@ export function resetCanvas(w: number, h: number) {
     resetOpacity: model.opacityTransaction.reset,
     createBackground() {
       model.compositionCorrection = undefined;
-      model.layers = [newLayer('Background')];
+      const layer = newLayer('Background', prepared ? 1 : w, prepared ? 1 : h);
+      if (prepared) layer.canvas = prepared;
+      model.layers = [layer];
       model.activeId = model.layers[0].id;
       bindActive();
     },

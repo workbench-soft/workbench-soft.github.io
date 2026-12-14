@@ -13,7 +13,7 @@ export function ExportSizeFields({ values, change, scale }: Props) {
               id={key === 'width' ? 'exportWidth' : 'exportHeight'}
               type="number"
               min={1}
-              max={8192}
+              max={16384}
               required
               value={values[key]}
               onChange={(e) => change(key, e.target.value)}

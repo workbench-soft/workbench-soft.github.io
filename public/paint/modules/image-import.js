@@ -1,16 +1,9 @@
 // Generated from src/paint/engine/image-import.ts. Do not edit directly.
 import { fitImportedLayer, canRetainImportedSource } from './import-geometry.js';
 import { beginImageImportFeedback, waitForImportPaint } from './image-import-feedback.js';
-export async function prepareImportArchive(file, image) {
-  if (!/^image\/(png|jpeg|webp)$/.test(file.type)) return;
-  try {
-    const path = '/paint/modules/project-icc-png.js';
-    const module = await import(path);
-    return await module.prepareImportedProjectPng(file, image);
-  } catch {
-    return undefined;
-  }
-}
+import { validRasterSize, rasterLimitText } from './raster-limits.js';
+import { importCanvasContext } from './import-canvas.js';
+export { prepareImportArchive } from './image-import-archive.js';
 export async function importImageFile(file, asLayer, ports) {
   if (!file || !file.type.startsWith('image/') || ports.busy()) return;
   const generation = ports.generation();
@@ -31,8 +24,8 @@ export async function importImageFile(file, asLayer, ports) {
     }
     const w = img.naturalWidth;
     const h = img.naturalHeight;
-    if (w * h > ports.maxPixels || w > 8192 || h > 8192) {
-      ports.say('Image too large. Maximum 8 megapixels and 8192 px per side.');
+    if (!validRasterSize(w, h, ports.maxPixels)) {
+      ports.say('Image too large. Maximum ' + rasterLimitText(ports.maxPixels) + '.');
       return;
     }
     if (!current()) return;
@@ -55,15 +48,18 @@ export async function importImageFile(file, asLayer, ports) {
           const sourceCanvas = ports.makeCanvas();
           sourceCanvas.width = w;
           sourceCanvas.height = h;
-          sourceCanvas.getContext('2d').drawImage(img, 0, 0);
-          const bounds = ports.pixelBounds(sourceCanvas) ?? (keepTaggedSource ? { x: 0, y: 0, w, h } : null);
+          importCanvasContext(sourceCanvas).drawImage(img, 0, 0);
+          const bounds =
+            file.type === 'image/jpeg'
+              ? { x: 0, y: 0, w, h }
+              : (ports.pixelBounds(sourceCanvas) ?? (keepTaggedSource ? { x: 0, y: 0, w, h } : null));
           if (bounds) {
             ports.archive?.(sourceCanvas);
             original = { canvas: sourceCanvas, bounds, matrix: [scale, 0, 0, scale, x, y] };
           }
         }
       }
-      canvas.getContext('2d').drawImage(img, x, y, w * scale, h * scale);
+      importCanvasContext(canvas).drawImage(img, x, y, w * scale, h * scale);
       if (sameSize) ports.archive?.(canvas);
       ports.addLayer(canvas, file.name || 'Imported image', original);
       return;
@@ -72,6 +68,8 @@ export async function importImageFile(file, asLayer, ports) {
     if (!current()) return;
     ports.replaceDocument(img, w, h, file.name);
     ports.say('Image opened locally.');
+  } catch (error) {
+    ports.say(error instanceof Error ? error.message : 'Could not open that image.');
   } finally {
     finish();
     if (url !== undefined) ports.revokeUrl(url);

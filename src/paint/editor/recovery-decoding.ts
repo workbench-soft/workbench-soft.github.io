@@ -1,4 +1,5 @@
 import { model } from './state-model.js';
+import { localPhotoPixels, localPhotoLayerPixels } from '../engine/raster-limits.js';
 import { recovery } from './state-recovery.js';
 import { surfaces } from './state-surfaces.js';
 import { newLayer } from './document-capture.js';
@@ -18,9 +19,9 @@ export async function decodeRecoveryState(
   if (hasEnabledCorrection(prepared.compositionCorrection) || prepared.corrections.some(hasEnabledCorrection))
     await loadCorrectionRenderer();
   const decoded: DocumentSnapshot = await decodeProjectState(prepared.project, draftId, pixels, {
-    maxPixels: model.maxPixels,
+    maxPixels: localPhotoPixels,
     maxLayers: model.maxLayers,
-    maxLayerPixels: model.maxLayerPixels,
+    maxLayerPixels: localPhotoLayerPixels,
     blendModes: recovery.blendModes,
     newLayer,
     resizeHistory: model.resizeHistory,

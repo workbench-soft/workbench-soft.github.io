@@ -1,7 +1,8 @@
+import { validRasterSize } from './raster-limits.js';
 const extensions: Record<string, string> = { 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp' };
 
 export function validExportSize(w: number, h: number, maxPixels: number) {
-  return Number.isInteger(w) && Number.isInteger(h) && w >= 1 && h >= 1 && w <= 8192 && h <= 8192 && w * h <= maxPixels;
+  return validRasterSize(w, h, maxPixels);
 }
 
 export function exportFilename(name: string, mime: string) {

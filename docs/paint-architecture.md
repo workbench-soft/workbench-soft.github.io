@@ -27,8 +27,11 @@ previous document and its undo history, subject to the existing history budget.
 For multiple files the first replacement sets the canvas; the rest are layers.
 The import module owns a single in-flight image operation and shows an accessible,
 nonmodal indeterminate progress bar while decoding, archiving and applying it.
-The existing canvas editing limit remains in place until the bounded, full-resolution
-[tiled large-image pipeline](../specs/paint-large-image-import.md) is implemented and verified.
+Local photo import uses a 50 MP limit, up to 16384 pixels per side, and a
+bounded 100 MP layer budget. The full-resolution raster is staged before
+replacement. Local recovery and export use the same size admission; shared
+projects retain their existing limits. The larger
+[tiled large-image pipeline](../specs/paint-large-image-import.md) remains a separate requirement.
 
 ## Tilt Shift
 
