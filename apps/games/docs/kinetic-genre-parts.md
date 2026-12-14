@@ -35,7 +35,7 @@ What the W18 parts do in the workshop. Spec: [16 Genre parity](../../../specs/ki
 
 Open **About** on a library card. The **Works with** list names the parts it
 meets in campaign missions, and a short example runs the part in a small scene.
-Reduced motion shows the last frame of the example.
+The About card uses the full library panel without moving the parts grid. The example loops automatically, with pause, resume and restart controls. Reduced motion shows the last frame of the example.
 
 ## Pipes, containers, special balls and fragile targets (G04)
 

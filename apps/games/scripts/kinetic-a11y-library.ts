@@ -28,11 +28,13 @@ export async function nativeLibraryChecks(page: Page, label: string, targets: Re
   await nativeTabTo(page, about);
   targets.ballAbout = await accessibleTarget(page, about, 44);
   await page.keyboard.press('Enter');
-  assert.equal(await page.locator(about).evaluate((node) => (node.parentElement as HTMLDetailsElement).open), true);
+  assert.equal(await page.locator(about).getAttribute('aria-expanded'), 'true');
   const expanded = await page.locator('#library-panel').ariaSnapshot();
   assert.match(expanded, /Material:/);
   assert.match(expanded, /44 × 44 px/);
-  await page.keyboard.press('Enter');
+  await auditAccessibility(page, label + '-part-about');
+  await page.keyboard.press('Escape');
+  assert.equal(await page.locator(about).evaluate((node) => node === document.activeElement), true);
   await nativeTabTo(page, '[aria-label="Favorite Brass ball"]');
   targets.ballFavorite = await accessibleTarget(page, '[aria-label="Favorite Brass ball"]', 44);
   await nativeTabTo(page, '#parts-search', true);
@@ -46,4 +48,5 @@ export async function nativeLibraryChecks(page: Page, label: string, targets: Re
   assert.equal(await pulleySize.isVisible(), true);
   assert.match(await pulleySize.innerText(), /128 × 128 px/);
   await accessibilityShot(page, label + '-long-library-name');
+  await page.keyboard.press('Escape');
 }

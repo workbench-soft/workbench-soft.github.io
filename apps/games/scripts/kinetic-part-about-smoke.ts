@@ -1,0 +1,53 @@
+import assert from 'node:assert/strict';
+import type { Page } from 'playwright';
+import { libraryShot } from './kinetic-library-browser-support.ts';
+
+export async function partAboutLayout(page: Page, width: number, height: number) {
+  const about = page.getByLabel('About Brass ball', { exact: true });
+  await about.scrollIntoViewIfNeeded();
+  const grid = page.locator('#library-panel .panel-body');
+  const scroll = await grid.evaluate((node) => node.scrollTop);
+  const before = await about.boundingBox();
+  await about.press('Enter');
+  const detail = page.locator('.part-about-panel');
+  await detail.waitFor({ state: 'visible' });
+  const [panel, card] = await Promise.all([page.locator('#library-panel').boundingBox(), detail.boundingBox()]);
+  assert.ok(panel && card && Math.abs(panel.width - card.width) <= 2, 'Details fill the panel');
+  assert.equal(await detail.locator('.part-about-scroll').evaluate((node) => node.scrollWidth <= node.clientWidth), true);
+  const preview = await detail.locator('.part-example > svg').boundingBox();
+  assert.ok(preview && card && preview.x >= card.x && preview.x + preview.width <= card.x + card.width + 1);
+  assert.equal(await page.locator('#part-purpose-ball').isVisible(), true);
+  await libraryShot(page, `part-about-${width}x${height}`);
+  await page.keyboard.press('Escape');
+  await detail.waitFor({ state: 'detached' });
+  assert.deepEqual(await about.boundingBox(), before, 'Opening details does not move the tile');
+  assert.equal(await grid.evaluate((node) => node.scrollTop), scroll, 'Closing details preserves scroll');
+  assert.equal(await about.evaluate((node) => node === document.activeElement), true);
+}
+
+export async function partAboutMotion(page: Page) {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.getByLabel('About Brass ball', { exact: true }).press('Enter');
+  const scene = page.locator('.part-example > svg');
+  const pose = () => scene.locator('g[transform]').first().getAttribute('transform');
+  const replay = page.getByRole('button', { name: 'Play the example again', exact: true });
+  await replay.click();
+  const first = await pose();
+  await page.waitForFunction((start) => document.querySelector('.part-example > svg g[transform]')?.getAttribute('transform') !== start, first);
+  const pause = page.getByRole('button', { name: 'Pause example', exact: true });
+  await pause.click();
+  const paused = await pose();
+  await page.waitForTimeout(250);
+  assert.equal(await pose(), paused);
+  await page.getByRole('button', { name: 'Resume example', exact: true }).click();
+  await page.waitForFunction((start) => document.querySelector('.part-example > svg g[transform]')?.getAttribute('transform') !== start, paused);
+  // A restarted scene must still be moving after its original three-second cycle.
+  await replay.click();
+  await page.waitForTimeout(3300);
+  const second = await pose();
+  await page.waitForFunction((start) => document.querySelector('.part-example > svg g[transform]')?.getAttribute('transform') !== start, second);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await pause.waitFor({ state: 'detached' });
+  await page.keyboard.press('Escape');
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+}

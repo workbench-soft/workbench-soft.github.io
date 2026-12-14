@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Kinetic: full-width part details preserve catalogue positions and scroll; mechanical previews repeat, with pause and restart.
+
 - **Paint recovery test** Wait for the blank canvas before releasing the size prompts in the standalone editor.
 
 - **Paint tests** Check manual preview rendering after canceling the opening analysis.

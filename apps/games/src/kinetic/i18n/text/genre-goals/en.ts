@@ -46,6 +46,8 @@ export default {
   },
   worksWith: 'Works with',
   example: 'Example',
+  pause: 'Pause example',
+  resume: 'Resume example',
   replay: 'Play the example again',
   noPairs: 'Use it on its own or with any part.',
 };

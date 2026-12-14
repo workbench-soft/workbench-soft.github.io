@@ -39,7 +39,7 @@ Spec: [Genre parity](../../../specs/kinetic-studio/16-genre-parity.md).
 
 Missions can ask to light, pop, blast, fill, reach, launch, hit, protect,
 balance, break or cut, with hold times and start ticks. Library cards list the
-parts each part works with and play a short example.
+parts each part works with in a separate full-width detail view and play a looping, pausable example.
 
 Guide: [Kinetic genre parts](kinetic-genre-parts.md).
 Spec: [Genre parity](../../../specs/kinetic-studio/16-genre-parity.md).

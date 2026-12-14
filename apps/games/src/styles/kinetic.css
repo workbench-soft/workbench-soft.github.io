@@ -21,6 +21,8 @@
 @import './kinetic/campaign.css';
 @import './kinetic/library-preferences.css';
 @import './kinetic/library-discovery.css';
+@import './kinetic/part-about.css';
+@import './kinetic/part-example.css';
 @import './kinetic/library-accordion.css';
 @import './kinetic/library-compact.css';
 @import './kinetic/library-entry.css';
