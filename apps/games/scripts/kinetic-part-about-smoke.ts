@@ -5,6 +5,9 @@ import { libraryShot } from './kinetic-library-browser-support.ts';
 export async function partAboutLayout(page: Page, width: number, height: number) {
   const about = page.getByLabel('About Brass ball', { exact: true });
   await about.scrollIntoViewIfNeeded();
+  await page.locator('#library-panel').evaluate(async (node) => {
+    await Promise.all(node.getAnimations().map((animation) => animation.finished.catch(() => undefined)));
+  });
   const grid = page.locator('#library-panel .panel-body');
   const scroll = await grid.evaluate((node) => node.scrollTop);
   const before = await about.boundingBox();
