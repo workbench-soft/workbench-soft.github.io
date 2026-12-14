@@ -1,0 +1,31 @@
+// Generated from src/paint/engine/healing-raster-dab.ts. Do not edit directly.
+import { applyHealingBrushDab, healingBrushHalo } from './healing-brush.js';
+import { applyRetouchRasterDab } from './retouch-raster-dab.js';
+export function applyHealingRasterDab(raster, source, dab, offset, mask) {
+  if (![offset.x, offset.y, dab.strength].every(Number.isFinite) || dab.strength <= 0) return null;
+  const dx = Math.round(offset.x);
+  const dy = Math.round(offset.y);
+  return applyRetouchRasterDab(
+    raster,
+    dab,
+    healingBrushHalo,
+    (patch, local, selection) => {
+      const left = Math.round(dab.x - local.x) + dx;
+      const top = Math.round(dab.y - local.y) + dy;
+      const x = Math.max(0, left);
+      const y = Math.max(0, top);
+      const w = Math.min(source.canvas.width, left + patch.width) - x;
+      const h = Math.min(source.canvas.height, top + patch.height) - y;
+      if (w <= 0 || h <= 0) return null;
+      const pixels = source.getImageData(x, y, w, h).data;
+      const data = new Uint8ClampedArray(patch.data.length);
+      for (let row = 0; row < h; row++) {
+        const target = ((row + y - top) * patch.width + x - left) * 4;
+        data.set(pixels.subarray(row * w * 4, (row + 1) * w * 4), target);
+      }
+      const donor = { width: patch.width, height: patch.height, data };
+      return applyHealingBrushDab(patch, donor, local, selection);
+    },
+    mask,
+  );
+}
