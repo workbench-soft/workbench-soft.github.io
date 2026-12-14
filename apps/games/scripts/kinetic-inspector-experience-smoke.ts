@@ -45,7 +45,7 @@ async function phoneStock(page: Page) {
     const choice = await accessibleTarget(page, '.mission-part-choice[data-kind="' + kind + '"]', 44);
     const aboutSelector = '.mission-part-rail-item:has([data-kind="' + kind + '"]) .mission-part-about';
     const info = await accessibleTarget(page, aboutSelector, 44);
-    assert.ok(info.y - choice.y - choice.height >= 7.99, 'Separate vertical touch controls retain their 8px gap');
+    assert.ok(info.y - choice.y - choice.height >= 7.99, 'Vertical touch controls retain their 8px gap');
     assert.equal(await first.locator('svg').isVisible(), true);
     assert.match((await first.locator('[data-stock]').textContent()) ?? '', /^[1-9]\d*$/);
     await accessibleTarget(page, '#close-library', 44);
