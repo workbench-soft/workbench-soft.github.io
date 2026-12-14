@@ -1,6 +1,7 @@
 import type { TransportAction, transportModel } from '../../kinetic/transport-model.ts';
 import type { runControlModel } from '../../kinetic/run-control-model.ts';
 import type { RunSpeed } from '../../shared/machine-run-control-command.ts';
+import { compactLibrary } from '../../kinetic/library-presentation.ts';
 import { RunOptions } from './RunOptions.tsx';
 import { workbenchControlsCopy } from './workbench-controls-copy.ts';
 
@@ -15,6 +16,9 @@ type Props = {
 
 export function SimulationTransport({ model, onAction, run, onStep, onSpeed, onTiming }: Props) {
   const t = workbenchControlsCopy();
+  const compact = compactLibrary.value;
+  const action = compact && model.phase === 'running' ? 'pause' : 'play';
+  const actionLabel = action === 'pause' ? t.pause : model.playLabel;
   const label = model.blockedReason ? `${model.label}. ${model.blockedReason}` : model.label;
   return (
     <>
@@ -40,15 +44,16 @@ export function SimulationTransport({ model, onAction, run, onStep, onSpeed, onT
           </span>
         </button>
         <button
-          id="play"
+          id={action}
           class="primary"
-          disabled={!model.play && !run.pending}
-          aria-disabled={!model.play || undefined}
-          title={model.blockedReason}
-          aria-label={model.playLabel}
-          onClick={() => onAction('play')}
+          disabled={!model[action] && !run.pending}
+          aria-disabled={!model[action] || undefined}
+          title={model.blockedReason || actionLabel}
+          aria-label={actionLabel}
+          onClick={() => model[action] && onAction(action)}
         >
-          ▶ <span class="run-caption">{model.playLabel}</span>
+          <span aria-hidden="true">{action === 'pause' ? 'Ⅱ' : '▶'}</span>
+          {!compact && <span class="run-caption">{model.playLabel}</span>}
         </button>
         <button
           id="step"
@@ -75,15 +80,17 @@ export function SimulationTransport({ model, onAction, run, onStep, onSpeed, onT
           </svg>
         </button>
         <RunOptions model={run} onSpeed={onSpeed} onTiming={onTiming} />
-        <button
-          id="pause"
-          aria-label={t.pause}
-          disabled={!model.pause && !run.pending}
-          aria-disabled={!model.pause || undefined}
-          onClick={() => onAction('pause')}
-        >
-          Ⅱ
-        </button>
+        {!compact && (
+          <button
+            id="pause"
+            aria-label={t.pause}
+            disabled={!model.pause && !run.pending}
+            aria-disabled={!model.pause || undefined}
+            onClick={() => model.pause && onAction('pause')}
+          >
+            Ⅱ
+          </button>
+        )}
       </div>
     </>
   );
