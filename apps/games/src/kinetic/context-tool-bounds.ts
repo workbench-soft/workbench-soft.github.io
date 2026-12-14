@@ -30,6 +30,9 @@ export function projectedPartBounds(s: EditorState, part: Part): Rectangle {
   };
 }
 
+const handle = (x: number, y: number, radius: number) =>
+  outset({ left: x, right: x, top: y, bottom: y }, radius);
+
 export function selectedContextBounds(s: EditorState, area: Rectangle) {
   const parts = selectionIds(s).flatMap((id) => {
     const p = s.current.get(id);
@@ -42,8 +45,6 @@ export function selectedContextBounds(s: EditorState, area: Rectangle) {
     top: Math.min(...parts.map((p) => p.top)),
     bottom: Math.max(...parts.map((p) => p.bottom)),
   }, ROTATION_TARGET_RADIUS);
-  const handle = (x: number, y: number, radius: number) =>
-    outset({ left: x, right: x, top: y, bottom: y }, radius);
   const rotation = rotationHandle(s);
   const handles = stretchHandles(s).map((p) => handle(p.x, p.y, STRETCH_TARGET_RADIUS));
   if (rotation) handles.push(handle(rotation.x, rotation.y, ROTATION_TARGET_RADIUS));
