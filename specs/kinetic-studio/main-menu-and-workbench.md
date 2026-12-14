@@ -95,3 +95,10 @@ menu never starts the editor, simulation or a socket. The legacy menu address
 remains an alias. Both paths use the same menu component. The canonical cached
 HTML supports both menu and local-draft routes without changing the offline
 worker's scope or adding an extra network redirect.
+
+### 2026-12-14 Mechanical startup screen
+
+- Render a shared, centered Kinetic startup component in the initial HTML of both menu routes and explicit workshop routes. Use a custom pair of meshing gears with opposite rotation and a matching tooth-speed ratio, a quiet branded wordmark and a localized loading status.
+- Use only SVG and CSS for the artwork. Use the shared canvas, accent, muted text, typography and spacing tokens. Respect reduced motion and forced colors. Do not add assets, animation libraries, physics, timers for animation or a minimum display duration.
+- Keep the startup screen until the actual menu or workshop shell takes over. The existing room and storage status continues after the workshop mounts. A rejected startup import or a 30-second wait exposes a localized reload action instead of an endless animation.
+- Verify the initial HTML before scripts execute, narrow and wide centering, reduced motion, status and failure recovery, and removal when the menu mounts. Preserve explicit workshop routing and offline shell behavior.
