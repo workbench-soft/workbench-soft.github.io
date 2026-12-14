@@ -26,9 +26,15 @@ export function benchOptions() {
   const references = flag('--references');
   const deviceHost = flag('--device-host');
   if (
-    !Number.isInteger(count) || count < 1 || count > 240 ||
-    !Number.isInteger(frames) || frames < 20 || frames > 120 ||
-    !Number.isInteger(repeats) || repeats < 1 || repeats > 10
+    !Number.isInteger(count) ||
+    count < 1 ||
+    count > 240 ||
+    !Number.isInteger(frames) ||
+    frames < 20 ||
+    frames > 120 ||
+    !Number.isInteger(repeats) ||
+    repeats < 1 ||
+    repeats > 10
   )
     throw new Error('Invalid part, frame or repeat count');
   if (process.argv.includes('--device-host') && (!deviceHost || !privateDeviceHost(deviceHost)))

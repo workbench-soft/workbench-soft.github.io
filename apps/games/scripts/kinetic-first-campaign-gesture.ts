@@ -1,0 +1,44 @@
+import assert from 'node:assert/strict';
+import type { Page } from 'playwright';
+import { CAMPAIGN_SERIES } from '../src/shared/machine-campaign-series.ts';
+import { getLevel } from '../src/shared/machine-levels.ts';
+import { dispatchTouch, withCameraTouch } from './kinetic-camera-support.ts';
+
+type Point = { x: number; y: number };
+export async function boardTarget(page: Page, point: Point) {
+  assert.equal(await page.evaluate(({ x, y }) => document.elementFromPoint(x, y)?.id, point), 'board');
+}
+
+export async function touchDrag(
+  page: Page,
+  from: Point,
+  to: Point,
+  cancel = false,
+  beforeRelease?: () => Promise<void>,
+) {
+  await withCameraTouch(page, async (session) => {
+    await dispatchTouch(session, 'touchStart', [{ ...from, id: 1 }]);
+    await dispatchTouch(session, 'touchMove', [{ ...to, id: 1 }]);
+    await beforeRelease?.();
+    await dispatchTouch(session, cancel ? 'touchCancel' : 'touchEnd');
+  });
+}
+
+export function firstCampaignFixture() {
+  const series = CAMPAIGN_SERIES[0],
+    first = series?.missions[0];
+  assert.ok(series && first);
+  const level = getLevel(first.id);
+  assert.ok(level && level.inventory && level.parts[0] && level.goals[0]);
+  const kind = Object.entries(level.inventory).find(([, count]) => count > 0)?.[0];
+  assert.ok(kind);
+  return { first, series, level, kind };
+}
+
+export async function launchFirstCampaign(page: Page, origin: string) {
+  const { series, first } = firstCampaignFixture();
+  await page.goto(origin + '/games/kinetic/?lang=en');
+  await page.locator('[data-menu-mode="campaigns"]').tap();
+  await page.locator('[data-campaign-series="' + series.id + '"]').tap();
+  await page.locator('[data-campaign-path-next="' + first.id + '"]').tap();
+}
