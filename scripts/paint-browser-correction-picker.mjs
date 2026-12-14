@@ -1,3 +1,4 @@
+import { observeAutoWorker } from './paint-browser-correction-auto-probe.mjs';
 import assert from 'node:assert/strict';
 import { openCorrectionAnalysisFixture } from './paint-browser-correction-analysis-fixture.mjs';
 
@@ -47,8 +48,9 @@ export async function verifyCorrectionPicker(browser, url, axe) {
     await audit('Pointer neutral-gray sampling');
     await page.keyboard.press('Escape');
     await dialog.waitFor({ state: 'hidden' });
+    await observeAutoWorker(page, 'hold');
     await page.locator('#colorCorrection').click();
-    await dialog.waitFor();
+    await dialog.getByRole('button', { name: 'Cancel Auto analysis', exact: true }).click();
     assert.deepEqual(await read(), original, 'Cancel must discard the picker draft');
     console.log('White balance: keyboard/pointer sampling, rejected samples and cancellation passed');
   } finally {
