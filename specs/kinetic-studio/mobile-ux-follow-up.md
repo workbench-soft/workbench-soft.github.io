@@ -282,6 +282,13 @@ KUX10: переход из кампании к сохранённым черте
       точное положение/поворот через доступные контролы). Улучшать только
       обнаруженные пробелы; не дублировать имеющийся Inspector.
 
+### KUX11 — automated acceptance slice (PARTIAL, 2026-12-14)
+
+- Browser geometry evidence on `2fba439b`: mobile-ux shard in run `49335580276` passed. At 320×568 the shared panel had two rows with the context toolbar docked in one row; at 390×844 and 768×1024 the panel and floating toolbar each had one row; at 844×390 the panel had one row and the floating toolbar two. Every measured context-button gap was 8px; context actions retained 48px targets and accessible names. The smoke checks combined `#panel-controls` rows whenever context actions are docked.
+- `kinetic-mobile-ux-edit-loop.ts` exercises tap-to-place without dragging across the compact viewport matrix. Existing `placement-preview.test.ts`, `feedback-model.test.ts`, `save-status.test.ts` and `delivery-check-feedback.test.tsx` cover placement rejection reasons, connection state, pending/confirmed saves and simulation delivery outcomes.
+- The context-positioner already treats `#notice` as a blocker; regression tests now assert that visible placement/recovery notices are collected as blockers and that the context toolbar avoids them.
+- These are automated checks, not evidence of comfortable one-hand reach on a physical phone or clear copy to a new player. Physical Android/iOS, assistive technology, independent playtest, status-copy usability review and full KUX10 acceptance remain OPEN; KUX11 stays PARTIAL.
+
 ## 7. Дизайн и работа агентов
 
 Норматив — [DESIGN.md](https://github.com/workbench-soft/agent-skills-private/blob/main/DESIGN.md)
