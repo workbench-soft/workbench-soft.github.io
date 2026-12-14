@@ -24,7 +24,7 @@ type Ports<G> = {
   geometry(start: Point, end: Point, square: boolean, centered: boolean, box: boolean): { from: Point; to: Point };
   drawShape(gesture: G, point: Point): void;
   cloneLine(start: Point, end: Point, gesture: G): void;
-  freehandStroke(start: Point, end: Point, gesture: G, pressure: number): DirtyRegion | null | undefined;
+  freehandStroke(start: Point, end: Point, gesture: G, pressure: number): DirtyRegion | null | void;
   paint(gesture: G): void;
   refreshIndicators(): void;
 };

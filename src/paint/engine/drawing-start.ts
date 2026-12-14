@@ -24,7 +24,7 @@ export function beginDrawingGesture<C, S, K extends string = string>(
     color: settings.color,
     opacity: settings.opacity,
     feather: settings.feather,
-    strength: settings.strength,
+    strength: settings.strength ?? 0.5,
     filled: settings.filled,
     pointerId: e.pointerId,
   };
@@ -45,7 +45,8 @@ export function beginDrawingGesture<C, S, K extends string = string>(
     ports.cloneDab(p, g);
   } else {
     if (kind === 'healing') {
-      const source = ports.captureHealing();
+      const source = ports.captureHealing?.();
+      if (!source) throw new Error('Choose a healing source before drawing.');
       g.offset = { x: source.x - p.x, y: source.y - p.y };
     }
     if (!ports.isShape(kind)) {

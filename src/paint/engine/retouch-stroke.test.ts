@@ -4,7 +4,7 @@ import { createRetouchStroke, isRetouchKind } from './retouch-stroke.js';
 function draw(points: { x: number; y: number }[]) {
   const dabs: number[] = [];
   const stroke = createRetouchStroke({ x: 0, y: 0 }, 16, (point) => {
-    dabs.push(point.x);
+    dabs.push(Math.round(point.x * 1000) / 1000);
     return { x: Math.floor(point.x), y: 0, w: 1, h: 1 };
   });
   for (const point of points) stroke.move(point);

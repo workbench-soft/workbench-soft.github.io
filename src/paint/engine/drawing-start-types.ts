@@ -8,7 +8,7 @@ export type Settings = {
   color: string;
   opacity: number;
   feather: number;
-  strength: number;
+  strength?: number;
   filled: boolean;
 };
 export type Gesture<C, S, K extends string = string> = {
@@ -44,9 +44,9 @@ export type Ports<C, S, K extends string = string> = {
   clearText(): void;
   clearLayer(): void;
   captureClone(): Point;
-  captureHealing(): Point;
+  captureHealing?(): Point;
   refreshClone(): void;
   cloneDab(point: Point, gesture: Gesture<C, S, K>): void;
-  freehandStroke(start: Point, end: Point, gesture: Gesture<C, S, K>): DirtyRegion | null | undefined;
+  freehandStroke(start: Point, end: Point, gesture: Gesture<C, S, K>): DirtyRegion | null | void;
   composite(source: C, erase: boolean, opacity: number, region: DirtyRegion): void;
 };
