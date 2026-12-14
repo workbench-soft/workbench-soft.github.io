@@ -15,6 +15,7 @@ afterEach(() => {
 function fixture(pointerType = 'mouse') {
   const s = placementState();
   const board = Object.assign(new EventTarget(), s.board);
+  Object.assign(board, { ownerDocument: { elementFromPoint: () => board } });
   const window = new EventTarget();
   vi.stubGlobal('window', window);
   Object.assign(s, { board });
@@ -25,7 +26,7 @@ function fixture(pointerType = 'mouse') {
 }
 
 describe('Cancellable canvas placement', () => {
-  it.each(['mouse', 'pen'])('places once at the completed %s release position', (pointerType) => {
+  it.each(['mouse', 'pen', 'touch'])('places once at the completed %s release position', (pointerType) => {
     const { s, pointer } = fixture(pointerType);
     pointer('pointerdown');
     expect(s.send).not.toHaveBeenCalled();
