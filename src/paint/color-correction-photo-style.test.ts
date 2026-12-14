@@ -78,3 +78,21 @@ it('matches whole-image rendering across the seam of two stacked filters', () =>
   const tile = renderCorrectionRecordTile(pixels.slice(area.y * stride, (area.y + area.h) * stride), records, area);
   expect(tile.slice((16 - area.y) * stride, (20 - area.y) * stride)).toEqual(full.slice(16 * stride, 20 * stride));
 });
+
+it('balances backlit daylight and keeps night dark', () => {
+  const sample = (sky: number) => {
+    const input = pixels.slice();
+    for (let i = 0; i < input.length; i += 4) {
+      const n = (i * 13) % 55;
+      const v = i < input.length / 5 ? sky + n : 25 + n;
+      input.set([v + 4, v, v - 9], i);
+    }
+    return autoPanelCorrection({ ...source, pixels: input }, defaultAdvancedCorrection(), new Set(), 1).proposed;
+  };
+  const day = sample(193);
+  expect(day.advanced.photo?.scene).toBe(0);
+  expect(day.values.highlights).toBeLessThan(0);
+  expect(day.values.shadows).toBeGreaterThan(0);
+  expect(Object.values(day.values).filter(Boolean).length).toBeGreaterThanOrEqual(7);
+  expect(sample(78).advanced.photo?.scene).toBe(4);
+});

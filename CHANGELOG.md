@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- In Paint, drag the divider on the photo to compare both halves. Auto balances shadows against bright backgrounds and adjusts unlocked light and color controls together.
+
 - Paint now compares three strengths for each of five photo styles. Adjust the result from 0% to 200% and save it with the project.
 
 - Kinetic: local missions can be reset with confirmation and undone in History.

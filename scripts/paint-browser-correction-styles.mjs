@@ -30,7 +30,17 @@ export async function verifyPhotoStyles(browser, url) {
     const style = dialog.getByRole('combobox', { name: 'Photo style' });
     await dialog.locator('[role=status] summary').first().waitFor();
     assert.equal(await style.inputValue(), '1');
-    assert.equal(await dialog.getByRole('slider', { name: 'Before/after split' }).inputValue(), '50');
+    const split = dialog.getByRole('slider', { name: 'Before/after split' });
+    assert.equal(await split.inputValue(), '50');
+    const box = await dialog.locator('canvas').first().boundingBox();
+    const y = box.y + box.height / 2;
+    await page.mouse.move(box.x + box.width / 2, y);
+    await page.mouse.down();
+    await page.mouse.move(box.x + box.width * 0.75, y, { steps: 4 });
+    await page.mouse.up();
+    assert.equal(await split.inputValue(), '75');
+    await split.press('ArrowLeft');
+    assert.equal(await split.inputValue(), '74');
     await action('After').click();
     const preview = () => canvas('canvas[aria-label="Layer preview: Before / After"]');
     const results = new Set();

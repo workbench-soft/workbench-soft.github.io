@@ -1,3 +1,4 @@
+import { photoReasons } from '../engine/color-correction-photo-tuning';
 import type { AdvancedCorrectionSettings, CorrectionRecipe } from '../engine/color-correction-advanced-types';
 import type { CorrectionKey } from '../engine/color-correction-schema';
 import { basicCorrection, upgradeCorrection } from '../engine/color-correction-recipe';
@@ -25,14 +26,11 @@ export function autoPanelCorrection(
   const result = proposeAutoCorrection(source.pixels, basicCorrection(current), locked, source.mask);
   const proposed = upgradeCorrection({ ...current, values: result.proposed.values });
   if (mode !== undefined) {
-    const choice =
-      mode === -1 ? undefined : choosePhotoStyle(source, proposed, result.metrics, mode, locked.has('saturation'));
+    const choice = mode === -1 ? undefined : choosePhotoStyle(source, proposed, result.metrics, mode, locked);
     if (choice) {
       proposed.advanced.photo = choice.photo;
-      proposed.values.saturation = choice.saturation;
-      result.reasons = result.reasons.filter((reason) => reason !== 'saturation' && reason !== 'already-balanced');
-      if (!locked.has('saturation') && choice.saturation) result.reasons.push('saturation');
-      if (!result.reasons.length) result.reasons.push('photoStyle');
+      proposed.values = choice.values;
+      result.reasons = photoReasons(choice.values, locked);
     } else delete proposed.advanced.photo;
   }
   const reasons = result.reasons;

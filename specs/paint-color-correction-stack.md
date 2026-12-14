@@ -252,3 +252,13 @@ available. Keep the check bounded by the existing sample count.
   Premium HDR maps tones from one image within the existing sRGB output.
 - **Check** Test tile seams, recipe round trips, preview and export. Update the panel
   guide and feature list. Keep prior projects readable.
+
+### 2026-12-14 Backlit daylight and direct comparison
+
+- Drag the labeled split across the actual photo with mouse, touch or keyboard.
+  Keep Before and After shortcuts and an accessible centered starting point.
+- Distinguish shadowed subjects under a bright sky from low-key images.
+  Compare coordinated changes to unlocked light and color controls. Preserve
+  black depth, neutral objects and bright detail. Keep individual edits visible.
+- Verify against a shaded foreground, a night scene and a portrait. Check
+  pointer positions in a letterboxed preview and saved image parity.
