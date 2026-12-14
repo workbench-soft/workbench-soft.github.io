@@ -1,4 +1,5 @@
 import '../styles/kinetic/soundtrack.css';
+import { workbenchControlsCopy } from '../components/kinetic/workbench-controls-copy.ts';
 import type { SoundEffects } from './sound.ts';
 import type { SoundtrackMode } from './soundtrack-manifest.ts';
 import { SoundtrackPlayer } from './soundtrack-player.ts';
@@ -28,9 +29,9 @@ export function mountSoundtrack(mode: SoundtrackMode, anchor: HTMLElement, sound
   const preferences = settings.values;
   const controller = new SoundtrackPlayer(mode, (playing) => sound?.setRecordedMusic(playing));
   player = controller;
-  const { toggle, volume } = soundtrackControls(anchor);
   const lifetime = new AbortController();
   const { signal } = lifetime;
+  const { toggle, volume } = soundtrackControls(anchor, signal);
 
   let last = lastMusicLevel();
   const refresh = () => {
@@ -39,8 +40,13 @@ export function mountSoundtrack(mode: SoundtrackMode, anchor: HTMLElement, sound
     toggle.dataset.muted = String(!enabled);
     toggle.setAttribute('aria-pressed', String(enabled));
     volume.value = String(preferences.music);
+    volume.setAttribute('aria-valuetext', preferences.music === 0 ? workbenchControlsCopy().mutedValue : volume.value + '%');
   };
   const setMusic = (next: number) => {
+    if (next === 0 && preferences.music > 0) {
+      last = preferences.music;
+      rememberMusicLevel(last);
+    }
     settings.setMusic(next);
     refresh();
     controller.unlock();
@@ -49,8 +55,6 @@ export function mountSoundtrack(mode: SoundtrackMode, anchor: HTMLElement, sound
     'click',
     () => {
       if (toggle.dataset.muted === 'true') return setMusic(preferences.music || last);
-      last = preferences.music;
-      rememberMusicLevel(last);
       setMusic(0);
     },
     { signal },
