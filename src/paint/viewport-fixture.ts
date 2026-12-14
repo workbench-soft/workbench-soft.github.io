@@ -56,6 +56,7 @@ export function setup(reducedMotion = true) {
             points: [],
             mode: 'add',
             pressure: 1,
+            strength: 1,
             width: 4,
             color: '#000000',
             opacity: 1,
