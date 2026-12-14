@@ -42,6 +42,10 @@ export function editDraft(draft: LocalDraft, command: Command, now: number): Loc
     backup.level = command.level;
     backup.design = command.level === -1 ? seed() : levelBlueprint(command.level);
     delete backup.mission;
+  } else if (command.t === 'reset-mission' && backup.level !== -1) {
+    const initial = levelBlueprint(backup.level);
+    if ((initial.space ?? 'planar') !== (backup.design.space ?? 'planar')) return;
+    backup.design = initial;
   } else if (!applyEdit(backup.design, backup.level, command)) {
     return;
   }
