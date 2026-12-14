@@ -8,7 +8,7 @@ import { mechanismDetail } from './mechanism-detail.ts';
 import { sphereGlint, surfaceFill } from './surface-paint.ts';
 import { isSelected } from './selection-state.ts';
 import { paintFireDetail } from './fire-detail.ts';
-import { paintFasteners, paintMotorMark } from './reference-detail.ts';
+import { paintFasteners, paintLeverMount, paintMotorMark } from './reference-detail.ts';
 
 export function shape(s: PartRenderContext, p: Part, alpha = 1) {
   const d = shapedSpec(p);
@@ -31,6 +31,7 @@ export function shape(s: PartRenderContext, p: Part, alpha = 1) {
       s.g.restore();
     }
   }
+  paintLeverMount(s.g, p);
   s.g.fillStyle = surfaceFill(s.g, p, d);
   s.g.strokeStyle = '#0c1420';
   s.g.lineWidth = 2;

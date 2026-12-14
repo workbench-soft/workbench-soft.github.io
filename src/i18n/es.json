@@ -935,6 +935,10 @@
             [
               "Grupos guardados en Kinetic",
               "Haz clic derecho sobre las piezas seleccionadas para agruparlas o desagruparlas. Mueve el grupo entero o edita una pieza por separado. Los grupos se guardan con el taller."
+            ],
+            [
+              "Modelos 3D y movimiento de Kinetic",
+              "Cada pieza del catálogo recibe un modelo 3D basado en el registro y mantiene una vista 2D accesible y coherente. Auto, Low, Medium y High equilibran detalle y carga de GPU. Ranuras, tornillos, terminales, ejes y soportes fijos de palanca explican cada mecanismo; la cinta y el hámster solo se mueven durante la simulación."
             ]
           ]
         }

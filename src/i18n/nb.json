@@ -876,6 +876,10 @@
             [
               "Lagrede delegrupper i Kinetic",
               "Høyreklikk på valgte deler for å gruppere dem eller løse opp gruppen. Flytt gruppen samlet eller rediger én del om gangen. Gruppene lagres med verkstedet."
+            ],
+            [
+              "3D-modeller og bevegelse i Kinetic",
+              "Hver katalogdel får en registerstyrt 3D-modell, med en tilgjengelig 2D-visning som følger med. Auto, Low, Medium og High balanserer detaljnivå og GPU-belastning. Spor, bolter, terminaler, aksler og faste vippestøtter gjør mekanismene forståelige; beltet og hamsteren beveger seg bare mens simuleringen kjører."
             ]
           ]
         }

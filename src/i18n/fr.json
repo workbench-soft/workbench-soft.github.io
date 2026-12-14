@@ -959,6 +959,10 @@
             [
               "Groupes enregistrés dans Kinetic",
               "Faites un clic droit sur les pièces sélectionnées pour les grouper ou les dégrouper. Déplacez le groupe ou modifiez une pièce à la fois. Les groupes sont enregistrés avec l’atelier."
+            ],
+            [
+              "Modèles 3D et mouvement de Kinetic",
+              "Chaque pièce du catalogue reçoit un modèle 3D issu du registre, avec une vue 2D accessible et cohérente. Auto, Low, Medium et High équilibrent le niveau de détail et la charge GPU. Rainures, boulons, bornes, axes et supports fixes des leviers rendent les mécanismes lisibles ; le tapis et le hamster ne bougent que pendant la simulation."
             ]
           ]
         }
