@@ -8,6 +8,18 @@ import { updatePlacement } from './placement-ui.ts';
 import { placementTextCopy } from './placement-text-copy.ts';
 import { movePartDrag } from './part-drag.ts';
 
+// Pointer Events own canvas gestures. Cancel the legacy movement default so
+// Chromium does not swallow the first native control click after a canvas drag.
+export function bindBoardTouchDefaults(board: HTMLCanvasElement) {
+  board.addEventListener(
+    'touchmove',
+    (event) => {
+      if (event.cancelable) event.preventDefault();
+    },
+    { passive: false },
+  );
+}
+
 const placements = new WeakMap<EditorState, { pointer: number; context: string }>();
 
 function point(s: EditorState, e: PointerEvent) {
