@@ -12,6 +12,8 @@
 - KUX07 — PARTIAL. Контекстная панель и компактный док реализованы. Проверки на физических устройствах остаются открытыми.
 - KUX08 — PARTIAL: [#1997](https://github.com/workbench-soft/workbench-soft.github.io/pull/1997), реальная первая миссия в shared и отдельный local сценарий; текущий deploy, прерывания и физические устройства OPEN.
 
+- KUX09 — PARTIAL: [#1996](https://github.com/workbench-soft/workbench-soft.github.io/pull/1996), [Render Quality 49236903722](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49236903722), [raw headless evidence](../../apps/games/docs/evidence/kinetic-kux09-render-9b388078.json); трёхкратный CI matrix и физические профили ещё требуют подтверждения.
+
 ## 1. Основные пакеты W01–W15
 
 - [W01 / #379](https://github.com/workbench-soft/workbench-soft.github.io/issues/379) — PARTIAL P0: hardening, timing, capacity, telemetry, CI. Code: #1529 server events, #1593 benchmark baselines, #1712 browser reports and Copy diagnostics, alert thresholds and drift test (2026-12-11). Open: production log queries, dashboard, retention, real-device and WAN measurements, rollback rehearsal. PR #364 закрывает только бюджет запуска.

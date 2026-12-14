@@ -225,8 +225,14 @@ headless smoke доказательством комфортного FPS.
 Подготовка измерений: существующий GPU benchmark расширен сырыми выборками
 render/readback, отдельными интервалами RAF, повторными измерениями и
 режимом запуска на физическом устройстве. [Протокол KUX09](../../apps/games/docs/kinetic-render-quality.md#kux09-comparable-device-frame-evidence).
-Это диагностический инструмент, не замер production gameplay. Физические
-профили, before/after и оптимизации по измеренным причинам остаются OPEN.
+Это диагностический инструмент, не замер production gameplay.
+[Run 49236903722](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49236903722)
+прошёл 75 тестов и проверку GPU lifecycle; [сырые данные](../../apps/games/docs/evidence/kinetic-kux09-render-9b388078.json)
+для 240 деталей сохранены (один повтор, SwiftShader, 4× CPU throttle,
+`9b388078b153779105b671ec6748abb9b86cb0e6`). CI запускает три
+повтора на 30/100/240 деталях; новый результат ещё не получен.
+Физические профили, before/after, production gameplay и оптимизации по
+измеренным причинам остаются OPEN.
 
 ## 5. KUX10 — Реальная приёмка и публикация (P0)
 

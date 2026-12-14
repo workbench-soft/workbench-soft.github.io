@@ -30,9 +30,12 @@ Low and Medium spend fewer vertices on basic spheres and round bodies and reduce
 The **Kinetic render quality** main workflow captures the actual ten art-bible
 models in Canvas and Low/Medium/High WebGL front views, plus a High orbit
 view. Each front cell must differ from its empty background before its caption
-is drawn. It also measures 240 parts at fit and close zoom (60 sampled frames
-per tier after warm-up), without opening a room or needing a Worker. Download
-the run's `kinetic-render-<sha>` artifact for PNGs, pixel counts and timings.
+is drawn. It also measures 30, 100 and 240 parts at fit and close zoom
+(three repetitions of 60 sampled frames per tier after warm-up), without
+opening a room or needing a Worker. Download the run's
+`kinetic-render-<sha>` artifact for PNGs, pixel counts and timings. The
+240-part report retains `timings.json`; smaller scenes use `timings-30.json`
+and `timings-100.json`. The raw reports are also printed to the job log.
 
 To reproduce locally from `apps/games`:
 `node scripts/kinetic-render-bench.ts --parts 240 --frames 60 --references ./render-evidence --out ./render-evidence/timings.json`.
@@ -53,6 +56,16 @@ and headless software-renderer mode are explicit.
 For the headless comparison, run the existing command for each of 30,
 100 and 240 parts with `--frames 60 --repeats 3 --out <file>`.
 Do not mix these software-renderer samples with device results.
+
+Historical diagnostic baseline: [run 49236903722](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49236903722)
+passed 75 focused tests and the GPU lifecycle checks on source
+`9b388078b153779105b671ec6748abb9b86cb0e6`. Its
+[raw 240-part report](evidence/kinetic-kux09-render-9b388078.json) is a single
+repetition on headless Chromium 159 with SwiftShader and 4× CPU throttling,
+not a physical-device baseline. Mean delivered FPS at fit/close zoom was
+11.25/15.13 (Low), 9.47/10.00 (Medium) and 4.97/4.59 (High). Keep these
+samples for comparison; a successful evidence job does not mean the mobile
+frame-time budget was met. The three-repetition CI matrix needs its own run.
 
 For a physical-device GPU diagnostic, use a clean checkout on a trusted
 private LAN and run from `apps/games`:
