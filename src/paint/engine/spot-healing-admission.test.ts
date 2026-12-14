@@ -12,7 +12,7 @@ describe('Paint R03 spot healing admission', () => {
       expect(apply(raster, { ...dab, strength: 0 })).toBeNull();
       expect(apply(raster, dab, testRaster(() => [0, 0, 0, 0]))).toBeNull();
       expect(raster.writes).toBe(0);
-      expect(raster.data).toEqual(flat().data);
+      expect(raster.data).toEqual(testRaster(() => skin).data);
       const tiny = { width: 1, height: 1, data: new Uint8ClampedArray(skin) };
       expect(applySpotHealingDab(tiny, { ...dab, x: 0.5, y: 0.5 })).toBeNull();
     },
