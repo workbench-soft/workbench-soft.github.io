@@ -184,3 +184,13 @@ selection, invalid placement and first tutorial step. Native browser, keyboard,
 forced-colour and reduced-motion checks remain independent. Review any mounted
 UI tests still outside this frontend inventory before asserting complete
 coverage or WCAG conformance.
+
+## Rejected edit disclosure target (KUX10)
+
+The native disclosure for rejected edits uses the canonical minimum control size,
+with the larger coarse-pointer target and a visible keyboard focus outline.
+The collaboration browser audit retains its WCAG 2.2 AA axe assertions and
+checks the rendered disclosure dimensions when visible. A prior failure is
+recorded in [collaboration job 151494043412](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49243056301/job/151494043412).
+This change requires fresh browser evidence; physical Android/iOS and screen
+reader acceptance remain open under [KUX10](../../../specs/kinetic-studio/mobile-ux-follow-up.md).
