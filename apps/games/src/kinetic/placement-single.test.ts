@@ -19,21 +19,22 @@ function pending(s: EditorState) {
 }
 
 describe('Single placement adoption', () => {
-  it('disarms only a confirmed single placement and keeps the placed part selected', () => {
+  it.each([-1, 0])('disarms confirmed default placement at level %d and keeps the placed part selected', (level) => {
     const s = placementState();
-    setRepeatPlacement(s, false);
+    s.level = level;
+    Object.assign(s.board, { dataset: { tool: 'place' } });
     const edit = pending(s);
     settlePlacement(s, edit, true);
     expect(selectionIds(s)).toEqual([part.id]);
     expect(s.placement).toBeNull();
     expect(s.ghost).toBeNull();
+    expect(s.board.dataset.tool).toBe('select');
     expect(updateFeedback).toHaveBeenCalledWith('notice', expect.stringContaining('Drag to move'));
     expect(s.send).not.toHaveBeenCalled();
   });
 
   it('preserves repeat mode when chosen before acknowledgement', () => {
     const s = placementState();
-    setRepeatPlacement(s, false);
     const edit = pending(s);
     setRepeatPlacement(s, true);
     settlePlacement(s, edit, true);
@@ -43,14 +44,12 @@ describe('Single placement adoption', () => {
 
   it('does not disarm a newer preview or a rejected placement', () => {
     const s = placementState();
-    setRepeatPlacement(s, false);
     const edit = pending(s);
     armPlacement(s, 'ball');
     settlePlacement(s, edit, true);
     expect(s.placement).toBe('ball');
     expect(selectionIds(s)).toEqual(['a', 'b']);
     const retry = placementState();
-    setRepeatPlacement(retry, false);
     settlePlacement(retry, pending(retry), false);
     expect(retry.placement).toBe('ramp');
   });

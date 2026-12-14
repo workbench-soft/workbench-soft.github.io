@@ -9,6 +9,7 @@ import { basicCollectionSmoke } from './kinetic-library-basic-smoke.ts';
 export async function libraryLayoutSmoke(page: Page) {
   await openPanel(page, 'library');
   await basicCollectionSmoke(page, false, true);
+  await page.locator('#repeat-placement').check();
   const search = page.locator('#parts-search');
   await search.fill('brass');
   const ball = page.locator('[data-kind="ball"]');

@@ -11,6 +11,7 @@ import { repeatPlacement } from './placement-mode.ts';
 import { updateFeedback } from './feedback-ui.ts';
 import { rememberSuggestedSource } from './part-suggestion-state.ts';
 import { inspector } from './inspector.ts';
+import { updateToolCursor } from './tool-cursor.ts';
 
 type Pending = {
   part: Part;
@@ -66,6 +67,7 @@ export function settlePlacement(s: EditorState, edit: object, accepted: boolean)
     if (entry.single || (!entry.repeat && !repeatPlacement(s))) {
       armPlacement(s, null);
       s.ghost = null;
+      updateToolCursor(s);
       finished = true;
     }
     rememberSuggestedSource(s, part.id);

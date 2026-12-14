@@ -34,11 +34,10 @@ actual part geometry. Basic parts keeps search visible and groups category,
 collection, availability and repeat placement in Filters and placement options,
 closed initially. Full collections keep their options visible. The same controls
 retain their identity when searching or changing scope.
-Basic parts can be selected in any free workshop. Mission and lesson
-collections keep their existing restrictions and behavior. A newly chosen
-blank workshop places one part at a time, then selects it for moving.
-Use Keep adding the same type for repeated placement; existing workshops
-and lessons default to repeat. This preference is local to the editor session.
+Basic parts can be selected in any free workshop. After placement is confirmed
+in a mission or free workshop, the new part is selected for moving or rotating.
+Use Keep adding the same type in a free workshop to repeat placement for the
+current editor session. Guided practice retains its lesson behavior.
 The first blank workshop also suggests Ball and then Ramp in the placement
 rail. These shortcuts choose a part for normal placement; they do not add
 anything automatically. The Ramp shortcut previews a suitable position below

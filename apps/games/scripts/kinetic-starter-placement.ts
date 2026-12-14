@@ -59,6 +59,10 @@ export async function starterDragPlaced(page: Page, watch: HistoryWatch) {
   const moved = move.after.design.parts.find((part) => part.id === ramp.id);
   assert.ok(moved && moved.y < ramp.y - 10, 'Dragging the placed ramp moves the same object');
   assert.equal(move.after.design.parts.length, 2, 'Dragging must not place a second ramp');
+  const turn = await historyCommit(page, [watch], () => page.locator('#board').press('r'));
+  const rotated = turn.after.design.parts.find((part) => part.id === ramp.id);
+  assert.ok(rotated && rotated.a !== moved.a, 'The turn shortcut rotates the placed ramp');
+  assert.equal(turn.after.design.parts.length, 2);
 }
 
 export async function starterRepeatPlacement(page: Page, watch: HistoryWatch) {
