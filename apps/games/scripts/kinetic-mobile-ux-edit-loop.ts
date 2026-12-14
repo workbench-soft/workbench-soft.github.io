@@ -8,7 +8,7 @@ import { dispatchTouch, withCameraTouch } from './kinetic-camera-support.ts';
 
 export async function mobileUxEditLoop(page: Page, watch: HistoryWatch, touch: boolean) {
   const tap = async (x: number, y: number) => (touch ? page.touchscreen.tap(x, y) : page.mouse.click(x, y));
-  await page.locator('button.part[data-kind="relay"]').click();
+  await page.locator('button[data-kind="relay"]').click();
   if (touch) await panelExpanded(page, 'library', false);
   await page.locator('#view-options').selectOption('reset-view');
   const placement = await groupPoint(page, { x: 380, y: 175 });

@@ -1,0 +1,93 @@
+/* The first mobile mission view is one compact stock strip, not a catalogue. */
+.quick-place-icon {
+  display: none;
+}
+.studio-layout[data-layout='compact'] .quick-place-label {
+  display: none;
+}
+.studio-layout[data-layout='compact'] .quick-place-icon {
+  display: inline;
+  font-size: 24px;
+  line-height: 1;
+}
+.studio-layout[data-layout='compact'] .panel-controls > :is(#toggle-library, #toggle-inspector) {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  min-width: 44px;
+  max-width: 44px;
+  padding: 0;
+}
+.studio-layout[data-layout='compact'] .panel-controls :is(#quick-place, #quick-starter-part) {
+  min-width: 44px;
+  max-width: 44px;
+  padding: 4px;
+}
+.studio-layout[data-layout='compact'][data-dock='bottom'][data-open-panel='library']:has(.mission-part-rail) {
+  --compact-dock-height: min(116px, calc((100% - var(--panel-rail)) * 0.4));
+}
+.studio-layout[data-layout='compact'][data-dock='bottom'][data-open-panel='library']:has(#mission-part-detail) {
+  --compact-dock-height: min(252px, calc((100% - var(--panel-rail)) * 0.44));
+}
+.mission-part-rail-list {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 100%;
+  min-inline-size: 0;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  border: 0;
+  margin: 0;
+  padding: 2px;
+}
+.mission-part-rail-item {
+  display: flex;
+  flex: none;
+  gap: 8px;
+  align-items: center;
+}
+.mission-part-choice,
+.mission-part-about {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 4px;
+}
+.mission-part-choice {
+  gap: 4px;
+}
+.mission-part-choice svg {
+  width: 32px;
+  height: 32px;
+}
+.mission-part-choice small {
+  font-variant-numeric: tabular-nums;
+  color: #c6fbd1;
+  font-weight: 700;
+}
+.mission-part-about {
+  font-size: 20px;
+}
+.mission-part-choice[aria-pressed='true'],
+.mission-part-about[aria-expanded='true'] {
+  border-color: #a9f3ba;
+  color: #c6fbd1;
+}
+#mission-part-detail {
+  margin-top: 8px;
+  padding: 8px;
+  border: 1px solid #61768a;
+  border-radius: 8px;
+}
+.studio-layout[data-layout='compact'][data-library-expanded='false'] #library-panel #mission-part-detail .part-info {
+  display: block;
+}
+@media (forced-colors: active) {
+  .mission-part-choice[aria-pressed='true'],
+  .mission-part-about[aria-expanded='true'] {
+    border-color: Highlight;
+  }
+}

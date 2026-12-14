@@ -49,7 +49,8 @@ export function updateQuickPlacement(s: EditorState, model: PlacementModel, cont
                 if (placeAtCentre(s, context, model.suggested)) s.board.focus({ preventScroll: true });
               },
             },
-            copy.place,
+            h('span', { class: 'quick-place-label' }, copy.place),
+            h('span', { class: 'quick-place-icon', 'aria-hidden': true }, '＋'),
           ),
           h(
             'button',

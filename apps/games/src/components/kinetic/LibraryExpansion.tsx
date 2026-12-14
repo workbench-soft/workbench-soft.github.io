@@ -11,7 +11,7 @@ export function LibraryExpansion() {
       lang={t.lang}
       aria-label={t.findOrFilter}
       aria-expanded={expanded}
-      aria-controls="library-options"
+      aria-controls="parts-library"
       onClick={() => {
         expandedLibrary.value = !expanded;
       }}

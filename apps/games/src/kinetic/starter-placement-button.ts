@@ -34,6 +34,7 @@ export function starterButton(s: EditorState, next: NonNullable<ReturnType<typeo
         s.board.focus({ preventScroll: true });
       },
     },
-    '＋ ' + copy[next.kind],
+    h('span', { class: 'quick-place-label' }, '＋ ' + copy[next.kind]),
+    h('span', { class: 'quick-place-icon', 'aria-hidden': true }, '＋'),
   );
 }
