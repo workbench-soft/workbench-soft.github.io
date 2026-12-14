@@ -30,7 +30,7 @@ export function EditorLayout({ model = initial, actions, simpleInspector, locale
   const dock = model.canvasWidth >= 600 ? 'side' : model.height !== null && model.height <= 320 ? 'short' : 'bottom';
   useLayoutEffect(() => {
     compactLibrary.value = model.compact;
-    if (!model.compact) expandedLibrary.value = false;
+    // Preserve the explicitly expanded catalogue through desktop/compact reflow.
   }, [model.compact]);
   return (
     <div
