@@ -60,6 +60,7 @@ export const rasterModules = [
   'raster-limits',
   'import-canvas',
   'image-import-archive',
+  'jpeg-import-admission',
   'image-import-feedback',
   'image-import',
   'shortcut-reference',

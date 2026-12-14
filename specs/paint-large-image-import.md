@@ -8,6 +8,15 @@ Shared projects retain their existing admission limits. Real browser import,
 edit, export and recovery evidence is required before release claims.
 The 100 MP and 500 MP targets require additional bounded-memory work.
 
+JPEG frame dimensions are checked before native decoding when a recognized
+header is available. Unrecognized headers remain subject to native decoding and
+post-decode admission. The portrait picker and landscape drop regressions run
+in standalone, web and offline Chromium; the existing quota-controlled live
+production suite exercises the same scenarios on Chromium. The portrait test
+holds decode to verify loader reflow at 320, 390, 768 and 1280 CSS pixels,
+reduced-motion text feedback, and tool interaction while loading. This is not
+a claim of bounded main-thread raster work during the final canvas commit.
+
 ## Larger tiled-engine contract (100–500 MP)
 
 - Accept supported image files with positive, integral dimensions and at most
