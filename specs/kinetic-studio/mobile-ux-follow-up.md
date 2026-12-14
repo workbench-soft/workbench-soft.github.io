@@ -139,6 +139,12 @@ headless smoke доказательством комфортного FPS.
   профиль и следующий шаг. Не снижать пороги или исключать неудобные
   fixtures ради зелёного CI.
 
+Подготовка измерений: существующий GPU benchmark расширен сырыми выборками
+render/readback, отдельными интервалами RAF, повторными измерениями и
+режимом запуска на физическом устройстве. [Протокол KUX09](../../apps/games/docs/kinetic-render-quality.md#kux09-comparable-device-frame-evidence).
+Это диагностический инструмент, не замер production gameplay. Физические
+профили, before/after и оптимизации по измеренным причинам остаются OPEN.
+
 ## 5. KUX10 — Реальная приёмка и публикация (P0)
 
 - [ ] Свежие mobile-ux, editor, authoring, collaboration и применимые

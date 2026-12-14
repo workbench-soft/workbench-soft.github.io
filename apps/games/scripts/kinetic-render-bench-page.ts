@@ -4,11 +4,17 @@ import { PARTS, type Kind, type Part } from '../src/shared/machine.ts';
 import { captureReferenceSheets } from './kinetic-render-reference-page.ts';
 import { checkSceneLifecycle } from './kinetic-render-lifecycle.ts';
 import type { RenderQuality } from '../src/kinetic/scene-quality.ts';
+import { frameCadenceStats, renderSampleStats } from './kinetic-render-samples.ts';
 
 type SceneModule = typeof import('../src/kinetic/scene.ts');
-type Stats = { tier: RenderQuality; zoom: string; frames: number; medianMs: number; p95Ms: number; maxMs: number };
+type Stats = ReturnType<typeof renderSampleStats> & {
+  tier: RenderQuality;
+  zoom: string;
+  frames: number;
+  cadence: ReturnType<typeof frameCadenceStats>;
+};
 
-const round = (value: number) => Math.round(value * 100) / 100;
+const nextFrame = () => new Promise<number>(requestAnimationFrame);
 
 function fixture(count: number): Part[] {
   const kinds = Object.keys(PARTS) as Kind[];
@@ -32,6 +38,7 @@ async function measure(module: SceneModule, tier: RenderQuality, zoom: 'fit' | '
   let lost = false;
   const scene = new module.WorkshopScene(document.body, () => (lost = true), tier);
   const times: number[] = [];
+  const intervals: number[] = [];
   try {
     scene.setVisible(true);
     const gl = scene.canvas.getContext('webgl2');
@@ -39,26 +46,30 @@ async function measure(module: SceneModule, tier: RenderQuality, zoom: 'fit' | '
     const pixel = new Uint8Array(4);
     const parts = fixture(count);
     const camera = view(zoom);
+    let previousFrame = await nextFrame();
     for (let frame = 0; frame < 20 + frames; frame++) {
       for (const [i, part] of parts.entries()) part.a = Math.sin(frame / 9 + i) * 0.4;
       const start = performance.now();
       scene.render(parts, camera, true, start);
       gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel);
-      if (frame >= 20) times.push(performance.now() - start);
-      await new Promise(requestAnimationFrame);
+      const renderMs = performance.now() - start;
+      const next = await nextFrame();
+      if (frame >= 20) {
+        times.push(renderMs);
+        intervals.push(next - previousFrame);
+      }
+      previousFrame = next;
     }
     if (lost || gl.isContextLost() || gl.getError() !== gl.NO_ERROR) throw new Error('WebGL benchmark failed');
   } finally {
     scene.dispose();
   }
-  times.sort((a, b) => a - b);
   const stats: Stats = {
     tier,
     zoom,
     frames: times.length,
-    medianMs: round(times[Math.floor(times.length / 2)]!),
-    p95Ms: round(times[Math.floor(times.length * 0.95)]!),
-    maxMs: round(times.at(-1)!),
+    ...renderSampleStats(times),
+    cadence: frameCadenceStats(intervals),
   };
   return stats;
 }

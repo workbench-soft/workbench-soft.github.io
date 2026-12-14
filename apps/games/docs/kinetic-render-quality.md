@@ -39,6 +39,66 @@ To reproduce locally from `apps/games`:
 These are headless software-renderer samples, not proof of physical GPU FPS or
 manual art-bible approval. The full browser and accessibility checks remain.
 
+### KUX09: comparable device frame evidence
+
+The existing GPU benchmark preserves its render/read-back median and p95,
+adds chronological render samples and separately records requestAnimationFrame
+intervals, their p95 and mean delivered FPS. The latter includes frame
+scheduling and the diagnostic's synchronous GPU read-back; it is **not**
+production gameplay FPS. With `--repeats 3`, the first sample retains the
+existing report key and subsequent samples are in `changeAdditionalRepeats`
+(or `baselineAdditionalRepeats`). Source checkout SHA, dirty state, browser
+and headless software-renderer mode are explicit.
+
+For the headless comparison, run the existing command for each of 30,
+100 and 240 parts with `--frames 60 --repeats 3 --out <file>`.
+Do not mix these software-renderer samples with device results.
+
+For a physical-device GPU diagnostic, use a clean checkout on a trusted
+private LAN and run from `apps/games`:
+`node scripts/kinetic-render-bench.ts --device-host <host-private-IPv4>`.
+Open the printed URL on the phone; the browser uses its own viewport, DPR,
+GPU and scheduler without Playwright, SwiftShader or CPU throttling.
+The listener exposes development source on that LAN; close it with Ctrl+C
+after capture and never expose it to an untrusted network.
+
+In Chrome remote debugging or Safari Web Inspector, keep the device
+foregrounded and execute the following on the benchmark page. Replace the
+metadata values with actual measurements, or explicitly state unavailable.
+Save the returned JSON, not just a screenshot of the summary.
+
+```js
+const evidence = {
+  environment: 'physical-device',
+  sourceSha: 'SHA printed by the host',
+  model: 'exact device model',
+  soc: 'SoC',
+  os: 'OS and version',
+  browser: navigator.userAgent,
+  refreshHz: 'display refresh rate',
+  thermalStateBefore: 'observed state',
+  network: 'network profile',
+  viewport: [innerWidth, innerHeight],
+  dpr: devicePixelRatio,
+  scene: 'catalogue-order-v1',
+  samples: [],
+};
+for (const parts of [30, 100, 240])
+  for (let repeat = 1; repeat <= 3; repeat++)
+    evidence.samples.push({ parts, repeat, results: await window.kineticBench('', parts, 60) });
+evidence.thermalStateAfter = 'observed state';
+JSON.stringify(evidence, null, 2);
+```
+
+Repeat before and after on the same device, browser, viewport and quality
+tier; record any throttling or overheating separately. The benchmark uses a
+synthetic 3D fixture, not the first mission. KUX09 also requires actual
+production 2D cold/warm startup, touch-to-visible response, INP, 30-part
+drag/zoom, 100/240-part gameplay, long-session memory/idle and resume traces,
+as well as existing physics/network and soak gates. Those physical runs
+remain open until raw evidence with exact release SHA exists. Do not change
+gameplay based on a synthetic diagnostic alone.
+
 Dynamic instance buffers reserve the existing part-budget capacity, but after
 the first allocation only upload the active matrix and colour prefixes.
 One active body uses 76 bytes of update data rather than its full reserved
