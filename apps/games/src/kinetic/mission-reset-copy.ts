@@ -78,7 +78,8 @@ export const missionResetCopy = defineCopy(
     },
     nb: {
       label: 'Tilbakestill oppdrag',
-      confirm: 'Gjenopprette oppdragets opprinnelige oppsett og visning? Du kan angre endringen av oppsettet i historikken.',
+      confirm:
+        'Gjenopprette oppdragets opprinnelige oppsett og visning? Du kan angre endringen av oppsettet i historikken.',
       done: 'Oppdraget er tilbakestilt. Forrige oppsett er lagret i historikken.',
       ready: 'Angre siste tilbakestilling av oppdraget.',
       undone: 'Tilbakestilling av oppdraget er angret.',
