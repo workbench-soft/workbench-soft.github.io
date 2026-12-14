@@ -33,6 +33,7 @@ export const rasterModules = [
   'smudge-dab',
   'smudge-stroke',
   'retouch-stroke',
+  'retouch-session',
   'retouch-footprint',
   'retouch-raster-dab',
   'spot-healing-score',

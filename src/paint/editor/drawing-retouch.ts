@@ -1,62 +1,45 @@
-import { applyHealingRasterDab } from '../engine/healing-raster-dab.js';
-import { applyRetouchRasterDab } from '../engine/retouch-raster-dab.js';
-import { applySpotHealingDab, spotHealingContext } from '../engine/spot-healing.js';
-import { applySmoothingDab } from '../engine/retouch-smoothing.js';
-import { applyExposureDab } from '../engine/retouch-exposure.js';
-import { createSmudgeStroke } from '../engine/smudge-stroke.js';
-import {
-  createRetouchStroke,
-  isRetouchKind,
-  type RetouchPoint,
-  type RetouchSession,
-} from '../engine/retouch-stroke.js';
+import { isRetouchKind, type RetouchPoint } from '../engine/retouch-stroke.js';
+import { createCorrectionLoader } from '../engine/color-correction-loader.js';
 import type { DrawingGesture } from './gesture-types.js';
 import { input } from './state-input.js';
 import { model } from './state-model.js';
 import { surfaces } from './state-surfaces.js';
+import { say } from './tool-settings.js';
 
-function createSession(g: DrawingGesture, start: RetouchPoint): RetouchSession {
-  const mask = input.selected ? surfaces.mc : undefined;
-  const brush = (point: RetouchPoint) => ({
-    x: point.x,
-    y: point.y,
-    size: g.width,
-    feather: g.feather,
-    strength: g.strength,
-  });
-  if (g.kind === 'smudge') return createSmudgeStroke(model.ctx, start, brush(start), mask);
-  if (g.kind === 'healing') {
-    const source = g.before?.getContext('2d', { willReadFrequently: true });
-    if (!source || !g.offset) throw new Error('Choose a healing source before drawing.');
-    return createRetouchStroke(start, g.width, (point) =>
-      applyHealingRasterDab(model.ctx, source, brush(point), g.offset!, mask),
-    );
-  }
-  if (g.kind === 'spotHealing')
-    return createRetouchStroke(start, g.width, (point) =>
-      applyRetouchRasterDab(model.ctx, brush(point), spotHealingContext(g.width), applySpotHealingDab, mask),
-    );
-  if (g.kind === 'smoothing')
-    return createRetouchStroke(start, g.width, (point) =>
-      applyRetouchRasterDab(model.ctx, brush(point), 1, applySmoothingDab, mask),
-    );
-  if (g.kind === 'dodge' || g.kind === 'burn')
-    return createRetouchStroke(start, g.width, (point) =>
-      applyRetouchRasterDab(
-        model.ctx,
-        { ...brush(point), ev: g.strength * (g.kind === 'dodge' ? 0.6 : -0.6), tone: 'all' },
-        0,
-        applyExposureDab,
-        mask,
-      ),
-    );
-  throw new Error('Unknown Paint retouch tool: ' + g.kind);
+type Runtime = typeof import('../engine/retouch-session.js');
+let runtime: Runtime | undefined;
+let pending = false;
+let attempt = 0;
+const loader = createCorrectionLoader<Runtime>(() => {
+  const url = new URL('./modules/retouch-session.js', import.meta.url);
+  if (attempt++) url.searchParams.set('retry', String(attempt));
+  return import(url.href);
+});
+
+// Do not start a gesture or mutate history before the selected tool is ready.
+export function prepareRetouchTool(kind: string) {
+  if (!isRetouchKind(kind) || runtime) return true;
+  if (pending) return false;
+  pending = true;
+  say('Loading retouch tools…');
+  void loader.load().then(
+    (loaded) => {
+      runtime = loaded;
+      pending = false;
+      if (isRetouchKind(input.tool)) say('Retouch tools ready.');
+    },
+    () => {
+      pending = false;
+      if (isRetouchKind(input.tool)) say('Could not load retouch tools. Select a retouch tool to retry.');
+    },
+  );
+  return false;
 }
 
 export function applyRetouchStroke(g: DrawingGesture, from: RetouchPoint, to: RetouchPoint) {
-  if (!isRetouchKind(g.kind)) return null;
+  if (!isRetouchKind(g.kind) || !runtime) return null;
   if (!g.retouch) {
-    g.retouch = createSession(g, from);
+    g.retouch = runtime.createRetouchSession(g, from, model.ctx, input.selected ? surfaces.mc : undefined);
     return g.retouch.initialRegion ?? null;
   }
   return g.retouch.move(to);

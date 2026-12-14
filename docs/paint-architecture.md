@@ -9,6 +9,10 @@ Prefer established, maintained libraries and browser standards to bespoke infras
 - Transformers.js handles local object segmentation; ONNX Runtime Web handles neural upscaling. Keep heavy inference in workers and preserve transferable buffers, caching and cancellation.
 - Vitest, TypeScript, Oxlint and Oxfmt are the existing quality toolchain. Prefer direct module imports in tests over extracting code from HTML strings.
 
+## Lazy retouch tools
+
+The retouch session is loaded from a same-origin module only when a retouch tool is selected. The editor reports loading or failure and does not begin a stroke or history transaction until the module is ready. Local repair and the seam algorithm remain outside the initial editor bundle; the 90,000-byte gzip gate and existing import exclusions remain unchanged.
+
 ## Canvas file drop
 
 The viewport owns file drag-and-drop; the importer retains its image decoding,
