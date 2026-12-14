@@ -20,7 +20,7 @@ async function buildFixture() {
       {
         name: 'deterministic-browser-model-catalogue',
         setup(build) {
-          build.onLoad({ filter: /[\\/]public[\\/]paint[\\/]modules[\\/]model-config\.js$/ }, () => {
+          build.onLoad({ filter: /[\\/]src[\\/]paint[\\/]engine[\\/]model-config\.ts$/ }, () => {
             substitutions++;
             return { contents: catalogue, loader: 'js' };
           });
