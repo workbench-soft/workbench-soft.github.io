@@ -21,6 +21,8 @@ export async function responsiveMainMenu(browser: Browser, origin: string) {
       const modes = page.locator('.menu-mode');
       await modes.first().waitFor();
       assert.equal(await page.locator('[data-kinetic-startup]').count(), 0);
+      assert.equal(await page.locator('h1').count(), 1, 'Only the active menu heading remains');
+      assert.equal(await page.getByText('KINETIC', { exact: true }).count(), 1, 'No orphan startup wordmark');
       assert.equal(await modes.count(), 4);
       assert.equal(await page.locator('canvas, #editor-layout').count(), 0);
       await accessibilitySmoke([page]);

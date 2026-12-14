@@ -12,7 +12,15 @@ export async function mountMainMenu() {
   if (!root?.dataset.editor) return;
   const editor = new URL(root.dataset.editor, location.origin);
   editor.searchParams.set('lang', lang);
-  render(h(KineticMainMenu, { editor }), root);
+  // Mount into an empty root rather than reconciling the static Astro startup markup.
+  const startup = Array.from(root.childNodes);
+  root.replaceChildren();
+  try {
+    render(h(KineticMainMenu, { editor }), root);
+  } catch (error) {
+    root.replaceChildren(...startup);
+    throw error;
+  }
   mountSoundtrack('menu', document.body);
   void bindNativeShell();
 }
