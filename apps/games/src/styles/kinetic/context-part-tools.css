@@ -1,7 +1,8 @@
 #context-part-tools-panel {
   position: absolute;
   inset: 0;
-  z-index: 3;
+  /* The canvas layer is below the persistent HUD, even during a layout transition. */
+  z-index: 1;
   pointer-events: none;
 }
 

@@ -17,6 +17,8 @@ export async function contextToolsSmoke(page: Page, watch: HistoryWatch, touch: 
     return;
   }
   await toolbar.waitFor({ state: 'visible' });
+  await visibleControl(page, page.locator('#select'));
+  await visibleControl(page, page.locator('#view-options'));
   const boxes: { x: number; y: number; width: number; height: number }[] = [];
   let minimumGap = Infinity;
   for (const id of ['rotate-left', 'rotate-right', 'delete', 'properties', 'close']) {

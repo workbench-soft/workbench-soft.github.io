@@ -56,8 +56,11 @@ export function selectedContextBounds(s: EditorState, area: Rectangle) {
 export const contextBlockers = [
   '.editor-panel',
   '.canvas-top',
+  '.canvas-top :is(button, select, input, summary, a)',
   '.transport',
+  '.transport :is(button, select, input)',
   '.objective',
+  '.objective :is(button, select, input, summary, a)',
   '#notice',
   '#victory-panel > *',
   '#starter-hint-panel > *',
@@ -67,7 +70,7 @@ export const contextBlockers = [
 
 export function contextBlockerBounds(s: EditorState) {
   const board = s.board.getBoundingClientRect();
-  return [...document.querySelectorAll(contextBlockers)]
+  const rects = [...document.querySelectorAll(contextBlockers)]
     .filter((node) => node.getClientRects().length && getComputedStyle(node).visibility !== 'hidden')
     .map((node) => {
       const r = node.getBoundingClientRect();
@@ -79,4 +82,15 @@ export function contextBlockerBounds(s: EditorState) {
       };
     })
     .filter((r) => r.left < r.right && r.top < r.bottom);
+  // Include overflowing controls but avoid duplicate/nested candidates in the placement solver.
+  return rects.filter((r, index) => !rects.some((other, i) => i !== index && containsBlock(other, r, i < index)));
+}
+
+function containsBlock(outer: Rectangle, inner: Rectangle, earlier: boolean) {
+  const contains =
+    outer.left <= inner.left && outer.right >= inner.right && outer.top <= inner.top && outer.bottom >= inner.bottom;
+  return (
+    contains &&
+    (earlier || outer.left < inner.left || outer.right > inner.right || outer.top < inner.top || outer.bottom > inner.bottom)
+  );
 }
