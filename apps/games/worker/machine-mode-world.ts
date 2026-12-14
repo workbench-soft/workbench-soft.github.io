@@ -60,9 +60,7 @@ export async function worldEdit(
   }
   const rev = world.rev + 1;
   const journal =
-    commandId && fingerprint
-      ? appendWorldReceipt(world.commands, world.receipts, { commandId, fingerprint, rev })
-      : {};
+    commandId && fingerprint ? appendWorldReceipt(world.commands, world.receipts, { commandId, fingerprint, rev }) : {};
   const next: ModeWorld = { ...world, ...journal, design, rev };
   const state = {
     ...runtime.state,
