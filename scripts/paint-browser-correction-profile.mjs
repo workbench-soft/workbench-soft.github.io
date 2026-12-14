@@ -52,6 +52,7 @@ export async function verifyTaggedProfileCorrection(browser, url) {
     const exposure = dialog.getByRole('spinbutton', { name: 'Exposure (EV) — Value', exact: true });
     await exposure.fill('0.5');
     await exposure.blur();
+    await dialog.getByRole('button', { name: 'After', exact: true }).click();
     const preview = await waitForPreview(page, original);
     fixture.assertProfileAlpha(preview);
     await dialog.getByRole('button', { name: 'Apply', exact: true }).click();
