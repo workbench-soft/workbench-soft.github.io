@@ -26,7 +26,13 @@ export async function localGroupSnapshot(page: Page) {
 
 export async function placeLocalGear(page: Page, kind: string, name: string, x: number) {
   await openPanel(page, 'library');
-  await page.locator('[data-kind="' + kind + '"]').click();
+  const part = page.locator('[data-kind="' + kind + '"]');
+  if (!(await part.isVisible())) {
+    const expand = page.locator('#expand-library[aria-expanded="false"]');
+    if (await expand.isVisible()) await expand.click();
+    if (!(await part.isVisible())) await page.getByLabel('Part collection', { exact: true }).selectOption('all');
+  }
+  await part.click();
   await openPanel(page, 'inspector');
   await page.locator('#place-center').click();
   await localSaved(page);

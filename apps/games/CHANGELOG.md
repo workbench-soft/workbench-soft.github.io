@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Kinetic browser acceptance follows the compact mission rail, catalogue expansion and phase-dependent playback button while retaining stock and viewer permission assertions.
+
 - Kinetic spatial placement ghosts match the actual seated pose and current room, inventory and collision validation.
 
 - Kinetic aligns spatial cutaways with the actual front, top and side projections.
