@@ -8,7 +8,8 @@ const features: Arch['features'] = {
   Resume: '播放器每 5 秒和退出时把位置存进 SQLite。文件列表读取同一张表，显示每个文件下方的进度条。',
   'Subtitles and audio':
     'libVLC 列出内嵌音轨和同一文件夹里的字幕文件。文本字幕先按 UTF-8 读取，不行再按 Windows-1251 读取。',
-  Controls: '播放器在 libVLC 里控制跳转和速度。队列模块负责播放顺序、随机和重复。 Android 将音乐的随机播放、重复和音频速度保存在 SharedPreferences 中；有声书队列会临时关闭随机播放和重复，但不会覆盖已保存的音乐模式。iOS 将随机播放、重复和有声书速度保存在 UserDefaults 中；webOS 和桌面版将模式、速度和本地音量保存在 localStorage 中。播放器本地音量与系统音量分开保存。',
+  Controls:
+    '播放器在 libVLC 里控制跳转和速度。队列模块负责播放顺序、随机和重复。 Android 将音乐的随机播放、重复和音频速度保存在 SharedPreferences 中；有声书队列会临时关闭随机播放和重复，但不会覆盖已保存的音乐模式。iOS 将随机播放、重复和有声书速度保存在 UserDefaults 中；webOS 和桌面版将模式、速度和本地音量保存在 localStorage 中。播放器本地音量与系统音量分开保存。',
   Updates: '启动时 APK 读取 GitHub 上最新的发布版本，并下载更新的 APK。随后 Android 安装程序请用户确认。',
   Ads: 'AdMob 在 Google 的同意表单之后于手机上显示横幅。一项检查在购买去广告或 Pro 后隐藏它，电视上不显示广告。',
   Languages: 'Android 字符串资源保存 9 种语言。AppCompat 的语言接口应用设置里的选择或设备语言。',

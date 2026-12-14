@@ -1973,7 +1973,10 @@
             ],
             ["Reanudar", "Cada archivo recuerda su posición y la lista muestra cuánto se vio."],
             ["Subtítulos y audio", "Pistas incrustadas y archivos de la misma carpeta, cirílico incluido."],
-            ["Controles", "Saltar 10 o 30 segundos, cambiar velocidad, aleatorio y repetir. Los ajustes de aleatorio, repetición y velocidad de reproducción se conservan tras reiniciar; el volumen local del reproductor también se recuerda por separado del volumen del sistema."],
+            [
+              "Controles",
+              "Saltar 10 o 30 segundos, cambiar velocidad, aleatorio y repetir. Los ajustes de aleatorio, repetición y velocidad de reproducción se conservan tras reiniciar; el volumen local del reproductor también se recuerda por separado del volumen del sistema."
+            ],
             ["Actualizaciones", "Encuentra versiones nuevas en GitHub al abrir o en Actualizaciones."],
             ["Anuncios", "Un banner en el inicio, con un desbloqueo único en la versión de Play."],
             ["Idiomas", "En 9 idiomas, según el teléfono o el navegador."],

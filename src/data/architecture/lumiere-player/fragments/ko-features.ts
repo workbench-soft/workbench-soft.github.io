@@ -9,7 +9,8 @@ const features: Arch['features'] = {
     '플레이어는 5초마다 그리고 종료할 때 위치를 SQLite에 저장합니다. 파일 목록은 같은 표를 읽어 파일 아래에 막대를 보여 줍니다.',
   'Subtitles and audio':
     'libVLC가 내장 트랙과 폴더 안의 자막 파일을 나열합니다. 텍스트 자막은 UTF-8로 읽고 안 되면 Windows-1251로 읽습니다.',
-  Controls: '플레이어가 libVLC의 건너뛰기와 속도를 조절합니다. 대기열 모듈이 재생 순서, 셔플, 반복을 맡습니다. Android는 음악 셔플, 반복, 오디오 속도를 SharedPreferences에 저장합니다. 오디오북 대기열은 저장된 음악 모드를 덮어쓰지 않고 셔플과 반복을 일시적으로 끕니다. iOS는 셔플, 반복, 책 속도를 UserDefaults에 저장하고 webOS와 데스크톱은 모드, 속도, 로컬 볼륨을 localStorage에 저장합니다. 플레이어 로컬 볼륨은 시스템 볼륨과 별도로 관리됩니다.',
+  Controls:
+    '플레이어가 libVLC의 건너뛰기와 속도를 조절합니다. 대기열 모듈이 재생 순서, 셔플, 반복을 맡습니다. Android는 음악 셔플, 반복, 오디오 속도를 SharedPreferences에 저장합니다. 오디오북 대기열은 저장된 음악 모드를 덮어쓰지 않고 셔플과 반복을 일시적으로 끕니다. iOS는 셔플, 반복, 책 속도를 UserDefaults에 저장하고 webOS와 데스크톱은 모드, 속도, 로컬 볼륨을 localStorage에 저장합니다. 플레이어 로컬 볼륨은 시스템 볼륨과 별도로 관리됩니다.',
   Updates:
     '시작할 때 APK가 GitHub의 최신 릴리스를 읽고 새 APK를 내려받습니다. 그다음 Android 설치 프로그램이 확인을 묻습니다.',
   Ads: 'AdMob은 Google 동의 양식 뒤에 휴대폰에 배너를 보여 줍니다. 광고 제거나 Pro를 사면 검사 하나가 배너를 숨기고, TV에는 광고가 없습니다.',
