@@ -20,7 +20,7 @@ Workbench Soft-appene deler regler for avstand, typografi, farger, trykkflater o
 
 1. Synkroniser regler, veiledning og nødvendige filer til `design/vendor/wbs/`.
 2. Importer CSS ved roten på nett og velg tema med `data-wbs-theme`. Android bruker ressurser og Kotlin. iOS bruker Swift med Dynamic Type.
-3. Kontroller filene mot manifestet uten nett under bygging. Håndredigerte eller manglende filer og ekstra lokale tokener stopper bygget.
+3. Kontroller filene mot manifestet uten nett under bygging. Håndredigerte eller manglende filer og ekstra lokale tokener stopper bygget. En andre kontroll stopper bygget når en fil får en rå farge, som en hex-kode, i stedet for en fargerolle; gamle filer kan bare få færre.
 4. Flytt skjermene trinnvis. Start med verdier som allerede er like. Kontroller synlige endringer med før- og etterbilder.
 
 ## Endringer og utrulling

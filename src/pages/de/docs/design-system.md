@@ -20,7 +20,7 @@ Die Apps von Workbench Soft verwenden dieselben Regeln für Abstände, Typografi
 
 1. Regeln, Leitfaden und benötigte Dateien nach `design/vendor/wbs/` synchronisieren.
 2. CSS im Web einmal zentral einbinden und das Theme über `data-wbs-theme` wählen. Android bindet Ressourcen und Kotlin ein. iOS nutzt Swift mit Dynamic Type.
-3. Beim Build die Dateien offline gegen das Manifest prüfen. Lokale Änderungen, fehlende Dateien und zusätzliche lokale Tokens stoppen den Build.
+3. Beim Build die Dateien offline gegen das Manifest prüfen. Lokale Änderungen, fehlende Dateien und zusätzliche lokale Tokens stoppen den Build. Eine zweite Prüfung stoppt den Build, wenn eine Datei einen rohen Farbwert wie einen Hex-Code statt einer Farbrolle bekommt; alte Dateien dürfen ihre nur abbauen.
 4. Ansichten schrittweise umstellen. Zuerst kommen identische Werte, sichtbare Änderungen werden mit Vorher-nachher-Bildern geprüft.
 
 ## Änderungen und Einführung

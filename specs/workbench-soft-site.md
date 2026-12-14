@@ -662,3 +662,9 @@ The studio needed one public site for its apps and their installers.
 - The design system guide belongs to the documentation index for each locale.
 - The guide MUST use the same localized routes and language picker as the app guides. The app catalog MUST continue to link each app guide from its project.
 - The site checks MUST cover index links and locale parity for both the design system guide and the app guides.
+
+## 2026-12-14 Design system page: raw color check
+
+- **What** the "Check" step of `/docs/design-system/` now explains the raw
+  color ratchet in all 9 languages: a file may not gain a hex code or other
+  raw color, and old files may only lose theirs.

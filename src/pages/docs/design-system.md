@@ -20,7 +20,7 @@ Every Workbench Soft app draws from one design system. Spacing, type, color, tou
 
 1. **Sync.** A command copies the outputs its platforms need into the app's repository, under `design/vendor/wbs/`, together with a copy of the rules and the guide.
 2. **Wire.** Web pages import the CSS once at the root and pick a theme with `data-wbs-theme`. Android builds add the resources and the Kotlin constants. iOS reads the Swift constants with Dynamic Type.
-3. **Check.** Every build runs an offline check that compares the copy with its manifest. A hand edit, a missing file or a stray local token file fails the build.
+3. **Check.** Every build runs an offline check that compares the copy with its manifest. A hand edit, a missing file or a stray local token file fails the build. A second check fails when a file gains a raw color, such as a hex code, instead of a color role; old files may only lose theirs.
 4. **Migrate.** Existing screens move to the tokens in small steps. Equal values move first, so nothing changes on screen. Visible changes come with before and after screenshots.
 
 ## How it changes
