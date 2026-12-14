@@ -37,7 +37,7 @@ Shared screen patterns describe how components work together:
 
 - **Navigation and overview:** make the current location and next useful action clear.
 - **Search, forms and tables:** preserve context, labels, filters and entered data during errors or updates.
-- **Editors:** keep the canvas or work surface primary; tools and inspectors stay compact and dismissible.
+- **Editors:** keep the canvas or work surface primary; tools and inspectors stay compact and dismissible. Reversible destructive edits should be immediately undoable rather than blocked by routine confirmation dialogs.
 - **Media players:** make playback the primary action, keep seek and volume understandable, and move secondary controls into discoverable surfaces rather than crowding the player.
 - **Settings and onboarding:** explain consequences, teach in context and preserve a safe route back.
 - **Feedback:** distinguish empty data, loading, errors and success, with recovery that does not discard work.
