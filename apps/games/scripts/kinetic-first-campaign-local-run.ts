@@ -13,8 +13,25 @@ export async function verifyLocalCampaignRun(page: Page, moved: Awaited<ReturnTy
     ['reset', 'EDIT'],
   ] as const) {
     await runIdle(page);
-    await page.locator('#' + id).tap();
-    await waitForPhase(page, phase);
+    console.log(`KUX10 local transport: ${id} -> ${phase}`);
+    try {
+      await page.locator('#' + id).tap();
+      await waitForPhase(page, phase);
+    } catch (error) {
+      const state = await page
+        .evaluate(() => ({
+          mode: document.getElementById('mode')?.textContent,
+          reason: document.getElementById('mode')?.getAttribute('title'),
+          saveStatus: document.getElementById('save-status')?.getAttribute('data-status'),
+          notice: document.getElementById('notice-panel')?.textContent,
+          visibility: document.visibilityState,
+          busy: document.querySelector('.transport-main')?.getAttribute('aria-busy'),
+        }))
+        .catch(() => undefined);
+      console.error('KUX10 local transport failure', { action: id, expected: phase, state });
+      await runShot(page, 'kux10-local-transport-failure-' + id).catch(() => undefined);
+      throw error;
+    }
     await localSaved(page);
     assert.deepEqual(await localRunDraft(page), moved, 'Simulation control preserves the saved design');
   }
