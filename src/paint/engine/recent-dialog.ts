@@ -8,6 +8,7 @@ type Show = Parameters<RecentDialogPort['register']>[0];
 // Native fallback and React/Radix share the same busy guard and actions.
 export function attachRecentDialog({ dialog, trigger, close, canDismiss, onShow, subscribe = () => () => {} }: Opts) {
   const owner = dialog?.ownerDocument || trigger!.ownerDocument;
+  const ownerWindow = owner.defaultView;
   const nativeEvents = new AbortController();
   const listen = <K extends keyof HTMLElementEventMap>(type: K, listener: (event: HTMLElementEventMap[K]) => void) =>
     dialog?.addEventListener(type, listener, { signal: nativeEvents.signal });
@@ -76,7 +77,7 @@ export function attachRecentDialog({ dialog, trigger, close, canDismiss, onShow,
     const { left, right, top, bottom } = dialog!.getBoundingClientRect();
     if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) requestClose();
   });
-  if (dialog) window.addEventListener('resize', position);
+  if (dialog) ownerWindow?.addEventListener('resize', position);
 
   function publish(target: EventTarget, rows: RecentDialogPort['rows'], claim: () => void) {
     const register = (show: Show) => {
@@ -84,7 +85,7 @@ export function attachRecentDialog({ dialog, trigger, close, canDismiss, onShow,
       view = show;
       claim();
       syncTrigger();
-      window.removeEventListener('resize', position);
+      ownerWindow?.removeEventListener('resize', position);
       nativeEvents.abort();
       if (close) close.onclick = null;
       close = null;

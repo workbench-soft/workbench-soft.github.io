@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { attachInpaintDrag, showInpaintPopover } from '../engine/inpaint-popover.js';
 
 function nativeNodes() {
@@ -9,7 +9,10 @@ function nativeNodes() {
       this[key] = '';
     },
   };
+  const viewport = Object.assign(new EventTarget(), { innerWidth: 800, innerHeight: 600 });
+  const ownerDocument = { defaultView: viewport, documentElement: { clientWidth: 800, clientHeight: 600 } };
   const dialog = Object.assign(new EventTarget(), {
+    ownerDocument,
     style,
     getBoundingClientRect: () => ({
       width: 200,
@@ -21,18 +24,14 @@ function nativeNodes() {
     show: vi.fn(),
   });
   const handle = Object.assign(new EventTarget(), { setPointerCapture: vi.fn() });
-  return { dialog, handle };
+  return { dialog, handle, viewport };
 }
 
 const pointer = (type: string, props: object) => Object.assign(new Event(type, { cancelable: true }), props);
 
-afterEach(() => vi.unstubAllGlobals());
-
 describe('Paint floating Inpaint dialog', () => {
   it('clamps placement and drag, ignores other pointers and releases all listeners', () => {
-    const viewport = Object.assign(new EventTarget(), { innerWidth: 800, innerHeight: 600 });
-    vi.stubGlobal('window', viewport);
-    const { dialog, handle } = nativeNodes();
+    const { dialog, handle, viewport } = nativeNodes();
     const dispose = attachInpaintDrag(dialog as unknown as HTMLElement, handle as unknown as HTMLElement, {
       x: 900,
       y: -100,
@@ -59,7 +58,6 @@ describe('Paint floating Inpaint dialog', () => {
   });
 
   it('removes the floating class and drag styles on close', () => {
-    vi.stubGlobal('window', Object.assign(new EventTarget(), { innerWidth: 800, innerHeight: 600 }));
     const { dialog, handle } = nativeNodes();
     showInpaintPopover(dialog as unknown as HTMLDialogElement, handle as unknown as HTMLElement, { x: 12, y: 34 });
     expect(dialog.classList.add).toHaveBeenCalledExactlyOnceWith('inpaint-floating');

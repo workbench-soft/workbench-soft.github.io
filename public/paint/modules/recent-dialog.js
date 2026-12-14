@@ -4,6 +4,7 @@ import { positionRecentDialog } from './recent-dialog-position.js';
 export { positionRecentDialog } from './recent-dialog-position.js';
 export function attachRecentDialog({ dialog, trigger, close, canDismiss, onShow, subscribe = () => () => {} }) {
   const owner = dialog?.ownerDocument || trigger.ownerDocument;
+  const ownerWindow = owner.defaultView;
   const nativeEvents = new AbortController();
   const listen = (type, listener) => dialog?.addEventListener(type, listener, { signal: nativeEvents.signal });
   let view = null;
@@ -71,14 +72,14 @@ export function attachRecentDialog({ dialog, trigger, close, canDismiss, onShow,
     const { left, right, top, bottom } = dialog.getBoundingClientRect();
     if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) requestClose();
   });
-  if (dialog) window.addEventListener('resize', position);
+  if (dialog) ownerWindow?.addEventListener('resize', position);
   function publish(target, rows, claim) {
     const register = (show) => {
       if (view || dialog?.open) return false;
       view = show;
       claim();
       syncTrigger();
-      window.removeEventListener('resize', position);
+      ownerWindow?.removeEventListener('resize', position);
       nativeEvents.abort();
       if (close) close.onclick = null;
       close = null;
