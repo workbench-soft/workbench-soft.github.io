@@ -74,5 +74,24 @@
 }
 #rejected-edits-panel summary,
 #rejected-edits-panel button {
-  min-height: 44px;
+  box-sizing: border-box;
+  min-block-size: var(--wbs-size-control-minimum);
+  min-inline-size: var(--wbs-size-control-minimum);
+}
+#rejected-edits-panel summary {
+  display: list-item;
+  width: 100%;
+  padding-block: var(--wbs-layout-panel-padding-minimum);
+  line-height: var(--wbs-typography-label-line-height);
+  cursor: pointer;
+}
+#rejected-edits-panel summary:focus-visible {
+  outline: var(--wbs-border-focus) solid var(--wbs-color-focus);
+  outline-offset: var(--wbs-border-focus);
+}
+@media (pointer: coarse) {
+  #rejected-edits-panel :is(summary, button) {
+    min-block-size: var(--wbs-size-android-touch-minimum);
+    min-inline-size: var(--wbs-size-android-touch-minimum);
+  }
 }
