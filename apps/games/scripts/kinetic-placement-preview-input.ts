@@ -46,9 +46,12 @@ export async function placementInputSmoke(a: Page, b: Page, watches: HistoryWatc
   await closePanels(b);
   const touchPoint = await visiblePlacementPoint(b);
   await placedAction(b, [watches[1], watches[0]], () => b.touchscreen.tap(touchPoint.x, touchPoint.y), 'ramp', 45);
+  await previewKind(b, 'ramp', '45');
+  await closePanels(b);
+  const heldPoint = await visiblePlacementPoint(b);
   const before = watches[1].commands.length;
   await withCameraTouch(b, async (session) => {
-    await dispatchTouch(session, 'touchStart', [{ id: 7, x: touchPoint.x, y: touchPoint.y }]);
+    await dispatchTouch(session, 'touchStart', [{ id: 7, x: heldPoint.x, y: heldPoint.y }]);
     await paint(b);
     assert.equal(watches[1].commands.length, before, 'Native touch waits until release before placement');
     await previewKind(a, 'ball', '0');

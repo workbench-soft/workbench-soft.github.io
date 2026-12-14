@@ -22,12 +22,12 @@ export async function basicCollectionSmoke(page: Page, startsBasic: boolean, tou
     await activateOptions();
   }
   await libraryTarget(page, page.locator('label[for="repeat-placement"]'));
-  assert.equal(await repeat.isChecked(), !startsBasic);
+  assert.equal(await repeat.isChecked(), false);
   if (touch) {
     await repeat.tap();
-    assert.equal(await repeat.isChecked(), startsBasic);
+    assert.equal(await repeat.isChecked(), true);
     await repeat.tap();
-    assert.equal(await repeat.isChecked(), !startsBasic);
+    assert.equal(await repeat.isChecked(), false);
   }
   if (startsBasic) await activateOptions();
   else await activate();

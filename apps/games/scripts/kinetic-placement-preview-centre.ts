@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
 import type { HistoryWatch } from './kinetic-history-observer.ts';
-import { closePanels, openPanel, paint } from './kinetic-panel-smoke-support.ts';
+import { closePanels, paint } from './kinetic-panel-smoke-support.ts';
 import { placedAction, previewKind, placementShot } from './kinetic-placement-preview-support.ts';
 
 export async function visiblePlacementPoint(page: Page) {
@@ -41,12 +41,15 @@ export async function placementCentreSmoke(page: Page, watches: HistoryWatch[]) 
     await paint(page);
     const point = await visiblePlacementPoint(page);
     const first = await placedAction(page, watches, () => page.locator('#board').press('Enter'), 'ramp', 90);
-    const second = await placedAction(page, watches, () => page.mouse.click(point.x, point.y), 'ramp', 90);
+    await previewKind(page, 'ramp', '90');
+    const next = await visiblePlacementPoint(page);
+    assert.deepEqual(next, point, 'Rearming the same part preserves the clear scene centre');
+    const second = await placedAction(page, watches, () => page.mouse.click(next.x, next.y), 'ramp', 90);
     assert.ok(
       Math.hypot(first.x - second.x, first.y - second.y) < 0.01,
       'Keyboard and visible-centre pointer poses agree',
     );
-    await openPanel(page, 'inspector');
+    await previewKind(page, 'ramp', '90');
     await page.locator('#placement-angle').scrollIntoViewIfNeeded();
     await placementShot(page, orbit ? '3d-angle' : '2d-angle');
   }

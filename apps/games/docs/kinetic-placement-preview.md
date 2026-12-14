@@ -113,8 +113,9 @@ visibility, centre-button access, focus return, axe and an unchanged design
 and edit-command count. Its angle and centre screenshots use the existing
 accessibility artifact and require the same actual visual review.
 
-In a newly chosen blank workshop, confirmed placement returns to selection so
-the user can immediately drag the new object or move it with the arrow keys.
-Keep adding the same type in the free-workshop library enables repeat mode.
-The mode is session-local; a failed edit or a changed preview never clears a
-newer placement intent.
+In missions and free workshops, confirmed placement returns to selection.
+Drag the new part, move it with the arrow keys, or press R to rotate it.
+Keep adding the same type in the free-workshop library enables repeat mode
+for the current editor session. Guided practice retains its lesson behavior.
+A failed placement leaves the preview available to retry. A newer draft or
+selection takes precedence over an earlier confirmation.
