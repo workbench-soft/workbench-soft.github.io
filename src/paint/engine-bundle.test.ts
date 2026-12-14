@@ -28,7 +28,9 @@ it('ships the exact standalone editor bundle without a runtime import waterfall'
   expect(built.inputs.filter((path) => /(?:^|\/)inpaint-(?:generation|transport|seam)\.[jt]s$/.test(path))).toEqual([]);
   expect(built.inputs.some((path) => /(?:^|\/)repair-worker\.[jt]s$/.test(path))).toBe(false);
   expect(
-    built.inputs.filter((path) => /(?:^|\/)(?:retouch-session|spot-healing|healing-brush|smudge-dab)\.[jt]s$/.test(path)),
+    built.inputs.filter((path) =>
+      /(?:^|\/)(?:retouch-session|spot-healing|healing-brush|smudge-dab)\.[jt]s$/.test(path),
+    ),
   ).toEqual([]);
   // The editor shares blend constants; room and transport code must stay lazy.
   expect(built.inputs.filter((path) => /(?:^|\/)collaboration\//.test(path))).toEqual([
