@@ -1,6 +1,5 @@
 // Generated from src/paint/engine/image-import-feedback.ts. Do not edit directly.
 let active = false;
-
 export function beginImageImportFeedback(root = globalThis.document) {
   if (active) return;
   active = true;
@@ -20,7 +19,6 @@ export function beginImageImportFeedback(root = globalThis.document) {
     region?.removeAttribute('data-loading');
   };
 }
-
 export async function waitForImportPaint() {
   if (globalThis.document?.visibilityState !== 'visible' || typeof requestAnimationFrame !== 'function') return;
   await new Promise((resolve) => {

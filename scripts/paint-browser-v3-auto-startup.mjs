@@ -40,9 +40,11 @@ export async function verifyV3AutomaticStartup(client, serviceOrigin, content) {
 
     await page.evaluate(() => window.paintAuthorized.invoke('collaboration-status', 'leave'));
     await page.waitForFunction(() => window.paintAuthorized.controls()?.mode === 'local');
-    const inactive = await page.evaluate(async (id) =>
-      (await window.paintAuthorized.invoke('shared-room-controls', 'recoveries')).find((item) => item.id === id),
-    membership.id);
+    const inactive = await page.evaluate(
+      async (id) =>
+        (await window.paintAuthorized.invoke('shared-room-controls', 'recoveries')).find((item) => item.id === id),
+      membership.id,
+    );
     assert.equal(inactive.active, false);
     let serviceRequests = 0;
     const observe = (request) => {

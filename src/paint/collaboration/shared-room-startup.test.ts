@@ -4,7 +4,12 @@ import { startSharedRooms } from './shared-room-startup';
 import type { SharedRecovery, SharedRoomControlsPort } from './shared-room-types';
 
 const recovery = (id: string, updatedAt: number, extra: Partial<SharedRecovery> = {}): SharedRecovery => ({
-  id, projectName: 'Paint', pendingOperations: 0, active: true, updatedAt, ...extra,
+  id,
+  projectName: 'Paint',
+  pendingOperations: 0,
+  active: true,
+  updatedAt,
+  ...extra,
 });
 
 function controls(records: readonly SharedRecovery[]) {
@@ -14,7 +19,10 @@ function controls(records: readonly SharedRecovery[]) {
   const join = vi.fn(async () => {});
   return {
     port: { recoveries, resume, recover, join } as unknown as SharedRoomControlsPort,
-    recoveries, resume, recover, join,
+    recoveries,
+    resume,
+    recover,
+    join,
   };
 }
 
