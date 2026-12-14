@@ -30,8 +30,8 @@
 }
 
 @container studio (max-width: 380px) {
-  .studio-layout[data-layout='compact'] {
-    --transport-clearance: 72px;
+  .studio-layout[data-layout='compact'] > .workbench {
+    --transport-clearance: 77px;
   }
 
   .panel-controls:has(#quick-cancel-place) #quick-placement {

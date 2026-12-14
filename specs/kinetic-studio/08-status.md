@@ -8,6 +8,8 @@ VERIFIED относится только к указанному vertical slice.
 
 ## KUX01–KUX06 — мобильный редактор (PARTIAL)
 
+- KUX07 — исправлены координаты панели и перекрытие детали на 320×568. Локально проверены перенос после Reset и кнопки поворота в Chromium. Ручная приёмка остаётся открытой.
+
 - [#1966](https://github.com/workbench-soft/workbench-soft.github.io/pull/1966)
   добавляет отдельные области для панелей, сворачиваемые цели и соединение
   деталей касанием. [#1967](https://github.com/workbench-soft/workbench-soft.github.io/pull/1967)
