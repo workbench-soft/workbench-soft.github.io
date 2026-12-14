@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { Locator, Page } from 'playwright';
+import { accessibleTarget } from './kinetic-a11y-focus.ts';
+import { paint } from './kinetic-panel-smoke-support.ts';
 
 export async function openCampaignExplorer(dialog: Locator) {
   const toggle = dialog.getByRole('button', { name: 'Explore all levels and settings', exact: true });
@@ -39,4 +41,15 @@ export async function selectGravityCampaign(dialog: Locator) {
   await next.waitFor();
   assert.equal(await dialog.getByRole('tablist').count(), 0, 'Campaign opens without filters');
   assert.equal(await next.isEnabled(), true);
+}
+
+export async function checkpointNavigationSmoke(page: Page) {
+  await page
+    .locator('#blueprint-backups-panel')
+    .getByText('Checkpoint · Against gravity · 2 parts', { exact: true })
+    .waitFor();
+  const selector = '#blueprint-backups-panel > details > summary';
+  await paint(page);
+  assert.equal(await page.locator(selector).evaluate((node) => node === document.activeElement), true);
+  await accessibleTarget(page, selector, 44);
 }
