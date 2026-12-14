@@ -115,6 +115,8 @@ Existing code: `collaboration-raster.js` and `collaboration-region.js` generate/
 - Measure interaction latency and memory on representative large images before replacing a hot path. Avoid unnecessary framework migrations.
 - Keep application-specific state and domain logic separate from library adapters. Add behavioral regression tests and require the existing checks and build to pass.
 
+The editor bundle resolves registered standalone engine modules to their canonical TypeScript implementations, so static imports cannot duplicate code or module-scoped state. Lazy standalone URLs and generated-module parity checks remain unchanged.
+
 ## Module size and organization
 
 - Aim for at most 100 lines per handwritten source module, grouped by one responsibility. Prefer direct imports, pure functions and explicit dependencies.
