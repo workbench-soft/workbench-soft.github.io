@@ -72,7 +72,7 @@ const features: Arch['features'] = {
   'Lumiere as the default player':
     'Sur Android, OpenActivity reçoit chaque fichier vidéo ou audio et passe le droit de lecture au lecteur. Sur ordinateur, l’installateur enregistre les types, puis la page prend le fichier une fois via /luna/opened et le lit depuis son dossier.',
   'Four home destinations and a content filter':
-    'La destination et le filtre de média sont des états indépendants. Le parcours des dossiers conserve les fichiers correspondants et leurs parents ; le filtre limite aussi Tout lire et la lecture aléatoire.',
+    'La destination et le filtre de média sont des états indépendants. Le parcours des dossiers conserve les fichiers correspondants et leurs parents ; le filtre limite aussi Tout lire et la lecture aléatoire. Les sélecteurs de destination et de type de média sont des commandes distinctes, bordées et séparées de 8 unités ; le focus reste distinct de la sélection.',
   'Headset seeking':
     'Suivant/Précédent Bluetooth déplacent aussi la lecture en musique ; les boutons à l’écran changent toujours de morceau. La règle de déplacement transforme les commandes reçues en pas courts ou accélérés, arrête la répétition au relâchement et enregistre le pas fixe. Le mode Auto et les pas de 5, 10 ou 30 secondes se règlent directement dans « Autres actions ».',
 };
