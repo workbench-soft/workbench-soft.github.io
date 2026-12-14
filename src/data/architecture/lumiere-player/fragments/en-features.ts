@@ -2,7 +2,7 @@ import type { Arch } from '../../types';
 
 const features: Arch['features'] = {
   'Direct folder browsing and playback':
-    'USB folders open through the Android file system, and libVLC browses the SMB shares. The saved NAS list stays on the device, out of Android backup.',
+    'USB folders open through the Android file system, and libVLC browses the SMB shares. The saved NAS list stays on the device, out of Android backup. The reversible tree update stores a separate snapshot of expanded folder IDs and focus in device preferences (Android) or local storage (webOS and desktop). It restores only those branches and guards pending playback-driven reveals.',
   Resume:
     'The player saves each position to SQLite every 5 seconds and on exit. The file list reads the same table for the bar under each file.',
   'Subtitles and audio':

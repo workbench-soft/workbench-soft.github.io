@@ -2,7 +2,7 @@ import type { Arch } from '../../types';
 
 const features: Arch['features'] = {
   'Direct folder browsing and playback':
-    'Les dossiers USB s’ouvrent par le système de fichiers d’Android, et libVLC parcourt les partages SMB. La liste des NAS reste sur l’appareil, hors de la sauvegarde Android.',
+    'Les dossiers USB s’ouvrent par le système de fichiers d’Android, et libVLC parcourt les partages SMB. La liste des NAS reste sur l’appareil, hors de la sauvegarde Android. La mise à jour de l’arborescence conserve séparément les identifiants des dossiers ouverts et le focus dans les préférences (Android) ou le stockage local (webOS et ordinateur). Elle restaure uniquement ces branches et ignore les demandes d’ouverture obsolètes liées à la lecture.',
   Resume:
     'Le lecteur enregistre chaque position dans SQLite par intervalles de 5 secondes et à la sortie. La liste des fichiers lit la même table pour la barre sous chaque fichier.',
   'Subtitles and audio':

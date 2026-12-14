@@ -2,7 +2,7 @@ import type { Arch } from '../../types';
 
 const features: Arch['features'] = {
   'Direct folder browsing and playback':
-    'USB 폴더는 Android 파일 시스템으로 열고 SMB 공유는 libVLC가 탐색합니다. 저장된 NAS 목록은 기기에 남고 Android 백업에서 빠집니다.',
+    'USB 폴더는 Android 파일 시스템으로 열고 SMB 공유는 libVLC가 탐색합니다. 저장된 NAS 목록은 기기에 남고 Android 백업에서 빠집니다. 트리 업데이트는 펼친 폴더 ID와 포커스를 Android 환경설정 또는 webOS 및 데스크톱 로컬 저장소에 별도 스냅샷으로 보관합니다. 해당 분기만 복원하고 재생으로 인한 오래된 펼치기 요청은 무시합니다.',
   Resume:
     '플레이어는 5초마다 그리고 종료할 때 위치를 SQLite에 저장합니다. 파일 목록은 같은 표를 읽어 파일 아래에 막대를 보여 줍니다.',
   'Subtitles and audio':
