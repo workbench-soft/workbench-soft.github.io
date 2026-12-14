@@ -6,6 +6,7 @@ import { historyState, watchHistory } from './kinetic-history-observer.ts';
 import { historyCommit, historyReady } from './kinetic-history-support.ts';
 import { openPanel, paint } from './kinetic-panel-smoke-support.ts';
 import { firstCampaignResizedMove } from './kinetic-first-campaign-resize.ts';
+import { firstCampaignLostCapture } from './kinetic-first-campaign-capture.ts';
 
 export async function firstCampaignTouch(browser: Browser, origin: string) {
   const { first, level, kind } = firstCampaignFixture();
@@ -62,6 +63,7 @@ export async function firstCampaignTouch(browser: Browser, origin: string) {
     assert.equal(historyState(watch).rev, placed.after.rev, 'An interrupted move creates no revision');
     assert.deepEqual(historyState(watch).design, placed.after.design);
     assert.deepEqual(historyState(watch).history, placed.after.history, 'No phantom Undo entry');
+    await firstCampaignLostCapture(page, watch, placed.after, at, target);
     const moved = await firstCampaignResizedMove(page, watch, part, placed.after);
     const saved = moved.after.design.parts.find((item) => item.id === part.id);
     assert.ok(saved && Math.hypot(saved.x - part.x, saved.y - part.y) > 10);
