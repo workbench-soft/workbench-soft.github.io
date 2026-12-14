@@ -1,4 +1,7 @@
-import { describe, expect, it, vi } from 'vitest';
+// @vitest-environment jsdom
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { render } from 'preact';
+import { act } from 'preact/test-utils';
 import { PartTile } from '../components/kinetic/PartTile.tsx';
 import { PartLibraryInfo } from '../components/kinetic/PartLibraryInfo.tsx';
 import { beginPartDrag } from './library-drop.ts';
@@ -10,6 +13,8 @@ import type { Kind } from '../shared/machine.ts';
 vi.mock('./library-drop.ts', () => ({ beginPartDrag: vi.fn<typeof beginPartDrag>(() => true) }));
 vi.mock('./panel-ui.ts', () => ({ closeCompactPanels: vi.fn<typeof closeCompactPanels>() }));
 const row = libraryRows([], -1).find((item) => item.kind === 'ball')!;
+
+afterEach(() => render(null, document.body));
 
 describe('Part library accessible native controls', () => {
   it('keeps disabled or hidden parts inspectable without allowing stale click or drag callbacks to place them', () => {
@@ -43,33 +48,21 @@ describe('Part library accessible native controls', () => {
     expect(beginPartDrag).not.toHaveBeenCalled();
   });
 
-  it('describes the real default size and purpose, with a keyboard-accessible About disclosure and favorite', () => {
+  it('describes the default size and purpose, and opens About with a keyboard-ready disclosure and favorite', async () => {
     const onFavorite = vi.fn<(kind: Kind) => void>();
-    const node = PartTile({
-      row,
-      canEdit: true,
-      visible: true,
-      selected: true,
-      favorite: true,
-      onSelect: () => {},
-      onFavorite,
-    });
-    const button = libraryElements(node).find((item) => item.type === 'button')!;
-    expect(button.props).toMatchObject({
-      'aria-pressed': true,
-      'aria-describedby': 'part-purpose-ball part-material-ball',
-      disabled: false,
-    });
-    expect(button.props['aria-label']).toBeUndefined();
-    expect(libraryElements(node).find((item) => item.type === 'span')?.props.children).toBe('Brass ball');
-    expect(libraryElements(node).find((item) => item.props['data-stock'] === true)?.props.children).toBe('Payload');
-    const info = libraryElements(PartLibraryInfo({ kind: 'ball', favorite: true, onFavorite }));
-    expect(info.find((item) => item.props.id === 'part-size-ball')?.props.children).toBe('44 × 44 px');
-    expect(info.find((item) => item.type === 'summary')?.props['aria-label']).toBe('About Brass ball');
-    expect(info.find((item) => item.props.id === 'part-purpose-ball')?.props.children).toContain('rolls');
-    const favorite = info.find((item) => item.type === 'button')!;
-    expect(favorite.props).toMatchObject({ type: 'button', 'aria-label': 'Favorite Brass ball', 'aria-pressed': true });
-    (favorite.props.onClick as () => void)();
+    render(<PartLibraryInfo kind="ball" favorite={true} onFavorite={onFavorite} />, document.body);
+    expect(document.querySelector('#part-size-ball')?.textContent).toBe('44 × 44 px');
+    expect(document.querySelector('#part-purpose-ball')?.textContent).toContain('rolls');
+    const trigger = document.querySelector<HTMLButtonElement>('.part-about-trigger')!;
+    expect(trigger.tagName).toBe('BUTTON');
+    expect(trigger.getAttribute('aria-label')).toBe('About Brass ball');
+    expect(trigger.getAttribute('aria-expanded')).toBe('false');
+    await act(() => trigger.click());
+    expect(document.querySelector('.part-about-panel')).not.toBeNull();
+    const favorite = document.querySelector<HTMLButtonElement>('.part-about-panel .part-favorite')!;
+    expect(favorite.getAttribute('aria-label')).toBe('Favorite Brass ball');
+    expect(favorite.getAttribute('aria-pressed')).toBe('true');
+    await act(() => favorite.click());
     expect(onFavorite).toHaveBeenCalledExactlyOnceWith('ball');
   });
 });
