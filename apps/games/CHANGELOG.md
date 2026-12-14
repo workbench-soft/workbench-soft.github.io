@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Kinetic part-details browser geometry waits for the compact panel to settle and prevents keyboard focus from scrolling the page.
+
 - Kinetic mobile acceptance measures both the shared compact control rail and docked context actions, enforcing a two-row maximum; status notices remain collision blockers for context tools.
 
 - Kinetic library browser geometry waits for panel transitions to finish before comparing a part tile's position.
