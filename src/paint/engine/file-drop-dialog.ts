@@ -38,9 +38,10 @@ function nativeDropChoice(count: number, complete: (mode: DropMode | null) => vo
     'close',
     () => {
       dialog.remove();
-      const target = trigger instanceof HTMLElement && trigger.isConnected && trigger !== document.body
-        ? trigger
-        : document.getElementById('stage');
+      const target =
+        trigger instanceof HTMLElement && trigger.isConnected && trigger !== document.body
+          ? trigger
+          : document.getElementById('stage');
       target?.focus({ preventScroll: true });
       complete(choice);
     },

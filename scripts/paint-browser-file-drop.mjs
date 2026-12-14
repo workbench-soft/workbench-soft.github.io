@@ -3,20 +3,23 @@ import { pixel } from './paint-browser-move.mjs';
 
 async function drop(page, name, color, width, height) {
   assert.equal(
-    await page.evaluate(async ({ name, color, width, height }) => {
-      const canvas = document.createElement('canvas');
-      canvas.width = width;
-      canvas.height = height;
-      const context = canvas.getContext('2d');
-      context.fillStyle = color;
-      context.fillRect(0, 0, width, height);
-      const png = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
-      const dataTransfer = new DataTransfer();
-      dataTransfer.items.add(new File([png], name, { type: 'image/png' }));
-      const event = new DragEvent('drop', { bubbles: true, cancelable: true, dataTransfer });
-      document.getElementById('image').dispatchEvent(event);
-      return event.defaultPrevented;
-    }, { name, color, width, height }),
+    await page.evaluate(
+      async ({ name, color, width, height }) => {
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const context = canvas.getContext('2d');
+        context.fillStyle = color;
+        context.fillRect(0, 0, width, height);
+        const png = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
+        const dataTransfer = new DataTransfer();
+        dataTransfer.items.add(new File([png], name, { type: 'image/png' }));
+        const event = new DragEvent('drop', { bubbles: true, cancelable: true, dataTransfer });
+        document.getElementById('image').dispatchEvent(event);
+        return event.defaultPrevented;
+      },
+      { name, color, width, height },
+    ),
     true,
   );
 }

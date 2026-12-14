@@ -12,15 +12,24 @@ export async function dropImages(files: File[]) {
   if (pending) return;
   pending = true;
   const version = () =>
-    [model.documentRevisions.generation, model.documentRevisions.revision, Boolean(shared.sharedEditor?.active)] as const;
+    [
+      model.documentRevisions.generation,
+      model.documentRevisions.revision,
+      Boolean(shared.sharedEditor?.active),
+    ] as const;
   const before = version();
   try {
     const path = '/paint/modules/file-drop.js';
     const module: typeof import('../engine/file-drop.js') = await import(path);
     await module.importDroppedFiles(files, before, {
       version,
-      busy: () => Boolean(input.gesture || model.loadingProject || shared.sharedHold || shared.sharedDocumentEdits.pending),
-      blank: () => [model.layers, Boolean(model.compositionCorrection), (canvas) => Boolean(surfaces.rasterTransforms.record(canvas))],
+      busy: () =>
+        Boolean(input.gesture || model.loadingProject || shared.sharedHold || shared.sharedDocumentEdits.pending),
+      blank: () => [
+        model.layers,
+        Boolean(model.compositionCorrection),
+        (canvas) => Boolean(surfaces.rasterTransforms.record(canvas)),
+      ],
       settleOpacity,
       openFile,
       say,
