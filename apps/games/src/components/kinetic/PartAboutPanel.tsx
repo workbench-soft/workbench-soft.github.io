@@ -2,6 +2,7 @@ import type { ComponentChildren, RefObject } from 'preact';
 import { createPortal } from 'preact/compat';
 import { useLayoutEffect, useRef } from 'preact/hooks';
 import type { Kind } from '../../shared/machine.ts';
+import { restorePanelFocus } from '../../kinetic/panel-focus.ts';
 import { partName } from '../../kinetic/part-name.ts';
 import { fill } from '../../kinetic/i18n/define.ts';
 import { PartIcon } from './PartIcon.tsx';
@@ -62,7 +63,7 @@ export function PartAboutPanel({ kind, trigger, onClose, children }: Props) {
       for (const sibling of inerted) sibling.removeAttribute('inert');
       if (returnFocus && opener?.isConnected && !library?.hidden) {
         const target = opener.closest('[hidden]') ? library?.querySelector<HTMLElement>('#parts-search') : opener;
-        target?.focus({ preventScroll: true });
+        if (target) restorePanelFocus(target);
       }
     };
   }, [onClose, trigger]);
