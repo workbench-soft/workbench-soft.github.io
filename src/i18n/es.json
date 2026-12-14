@@ -2084,6 +2084,10 @@
             [
               "Desplazamiento con auriculares",
               "Siguiente y Anterior por Bluetooth cambian de pista en música y avanzan o retroceden en películas y audiolibros. Auto desplaza 5 segundos por pulsación y acelera si el dispositivo detecta una pulsación larga. Elige Auto, 5, 10 o 30 segundos directamente en «Más acciones»."
+            ],
+            [
+              "Menús contextuales de elementos multimedia",
+              "Abre Más acciones en una fila multimedia o usa el clic derecho, una pulsación larga o Mayús+F10. Reproducir utiliza la misma acción que la fila. Propiedades muestra la ubicación del archivo seleccionado y Copiar ruta está disponible cuando la plataforma lo admite. Las filas de música ofrecen acciones de cola y favoritos; las carpetas conservan Reproducir todo y Aleatorio, y los elementos recientes pueden quitarse del historial sin borrar el archivo. En Windows y macOS, Mostrar en el administrador de archivos abre el archivo seleccionado en el Explorador o Finder."
             ]
           ]
         }
