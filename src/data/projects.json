@@ -2186,7 +2186,7 @@
           },
           {
             "name": "Go on with a word",
-            "text": "Letters typed onto a word count as the rest of that word, in its language."
+            "text": "Letters typed onto a word count as the rest of that word, in its language. On Windows, Langflip also recovers it if a dynamic editor rebuilds its input while you type, confirming it against the text before the caret."
           },
           {
             "name": "The app icon",
