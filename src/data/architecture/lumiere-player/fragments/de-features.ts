@@ -2,7 +2,7 @@ import type { Arch } from '../../types';
 
 const features: Arch['features'] = {
   'Direct folder browsing and playback':
-    'USB-Ordner öffnen sich über das Dateisystem von Android, und libVLC durchsucht die SMB-Freigaben. Die gespeicherte NAS-Liste bleibt auf dem Gerät und außerhalb der Android-Sicherung. Die Baumaktualisierung speichert die IDs geöffneter Ordner und den Fokus getrennt in den Geräteeinstellungen (Android) oder im lokalen Speicher (webOS und Desktop). Nur diese Zweige werden wieder geöffnet; veraltete automatische Öffnungsvorgänge werden ignoriert.',
+    'USB-Ordner öffnen sich über das Dateisystem von Android, und libVLC durchsucht die SMB-Freigaben. Die gespeicherte NAS-Liste bleibt auf dem Gerät und außerhalb der Android-Sicherung. Die Baumaktualisierung speichert die IDs geöffneter Ordner und den Fokus getrennt in den Geräteeinstellungen (Android) oder im lokalen Speicher (webOS und Desktop). Nur diese Zweige werden wieder geöffnet; veraltete automatische Öffnungsvorgänge werden ignoriert. Fehlt das Ziel im zwischengespeicherten Baum, wird die Liste einmal aktualisiert. Die iPhone-Musikansicht erstellt eine temporäre Zeile aus der aktiven Warteschlange, ohne die Mediathek zu verändern.',
   Resume:
     'Der Player speichert jede Position im Abstand von 5 Sekunden und beim Beenden in SQLite. Die Dateiliste liest dieselbe Tabelle für den Balken unter jeder Datei.',
   'Subtitles and audio':

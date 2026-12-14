@@ -1849,7 +1849,7 @@
           "features": [
             [
               "Mapper og avspilling med en gang",
-              "Åpner rett i et mappetre fra telefonen, USB-pinner og NAS, og spiller en fil uten oppsett eller skanning. Filen som spilles, forblir markert mens du blar. Når du åpner en fil fra Utforsker eller Finder, åpnes mappene og listen ruller til filen. Spilles nå i musikkfeltet går tilbake til gjeldende sang. Når en annen sang starter, åpnes mappene og listen ruller til sangen. Pause og fortsett beholder rulleposisjonen. I neste versjon kan du skjule mappetreet ned til kildene i Innstillinger og gjenopprette tidligere åpne mapper, også etter omstart. Avspillingen fortsetter; automatisk åpning ved sangbytte settes på pause frem til gjenoppretting."
+              "Åpner rett i et mappetre fra telefonen, USB-pinner og NAS, og spiller en fil uten oppsett eller skanning. Filen som spilles, forblir markert mens du blar. Når du åpner en fil fra Utforsker eller Finder, åpnes mappene og listen ruller til filen. Spilles nå i musikkfeltet går tilbake til gjeldende sang. Når en annen sang starter, åpnes mappene og listen ruller til sangen. Pause og fortsett beholder rulleposisjonen. I neste versjon kan du skjule mappetreet ned til kildene i Innstillinger og gjenopprette tidligere åpne mapper, også etter omstart. Avspillingen fortsetter; automatisk åpning ved sangbytte settes på pause frem til gjenoppretting. I neste versjon oppdateres en utdatert filliste ved behov når du finner sangen som spilles. På iPhone viser musikkvisningen også en åpnet sang utenfor biblioteket og lar deg gå til den uten å starte avspillingen på nytt."
             ],
             [
               "Valgfritt bibliotek og NAS-søk",
