@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { STARTUP_TIMEOUT, startKinetic } from './startup.ts';
+import { STARTUP_TIMEOUT, startKinetic } from '../pages/kinetic-startup.ts';
 import { startupCopy } from './startup-copy.ts';
 
 const screen = () => document.querySelector<HTMLElement>('[data-kinetic-startup]')!;
