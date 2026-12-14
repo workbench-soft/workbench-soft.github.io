@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Paint now compares three strengths for each of five photo styles. Adjust the result from 0% to 200% and save it with the project.
+
 - Kinetic: local missions can be reset with confirmation and undone in History.
 
 - Kinetic: reset camera orientation with Ctrl-click or the 3D view menu.

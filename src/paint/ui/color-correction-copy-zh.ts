@@ -1,15 +1,14 @@
 import type { CorrectionCopy } from './color-correction-copy-en';
 
+import { styleCopy } from './color-correction-style-copy';
 export const zh = {
+  ...styleCopy.zh,
   title: '色彩校正',
   description: '调整所选图层而不修改其原始像素。',
   auto: '专业自动色彩校正',
   cancelAuto: '取消自动分析',
   autoWorking: '正在分析原始预览…',
   autoCancelled: '自动分析已取消。未应用自动调整。',
-  before: '之前',
-  after: '之后',
-  split: '前后对比分割',
   apply: '应用',
   cancel: '取消',
   reset: '全部重置',

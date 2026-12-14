@@ -15,7 +15,9 @@ export type Levels = {
 };
 export type HslAdjustment = { hue: number; saturation: number; luminance: number };
 export type GradeWheel = HslAdjustment;
+export type PhotoStyle = { mode: number; amount: number; scene: number };
 export type AdvancedControls = {
+  photo?: PhotoStyle;
   curves: Record<CurveChannel, CurvePoint[]>;
   levels: Levels;
   mixer: Record<(typeof colorBands)[number], HslAdjustment>;

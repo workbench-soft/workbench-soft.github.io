@@ -1,15 +1,14 @@
 import type { CorrectionCopy } from './color-correction-copy-en';
 
+import { styleCopy } from './color-correction-style-copy';
 export const nb = {
+  ...styleCopy.nb,
   title: 'Fargekorrigering',
   description: 'Juster valgt lag uten å endre originalpikslene.',
   auto: 'Profesjonell automatisk fargekorrigering',
   cancelAuto: 'Avbryt automatisk analyse',
   autoWorking: 'Analyserer originalvisningen…',
   autoCancelled: 'Automatisk analyse avbrutt. Ingen automatiske endringer ble brukt.',
-  before: 'Før',
-  after: 'Etter',
-  split: 'Før/etter-deling',
   apply: 'Bruk',
   cancel: 'Avbryt',
   reset: 'Nullstill alt',

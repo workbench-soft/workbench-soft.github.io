@@ -1,3 +1,4 @@
+import { paddedRegion, photoMargin } from './color-correction-photo-region.js';
 import { createCorrectionDisplayPreparer } from './color-correction-display-prep.js';
 import { correctionRegion, correctionTilePixels, renderCorrectionLayers } from './color-correction-layer-render.js';
 import { renderCorrectionRecordTile } from './color-correction-stack-render.js';
@@ -31,11 +32,22 @@ function drawTile(
   region: DirtyRegion,
   records: readonly CorrectionRecord[],
 ) {
-  renderCorrectionLayers(display, size, layers, makeCanvas, region);
+  const pad = photoMargin(records);
+  const area = paddedRegion(region, size, pad);
+  let ctx = display;
+  if (pad) {
+    const scratch = makeCanvas();
+    scratch.width = area.w;
+    scratch.height = area.h;
+    ctx = scratch.getContext('2d')!;
+    ctx.translate(-area.x, -area.y);
+  }
+  renderCorrectionLayers(ctx, size, layers, makeCanvas, area);
   if (!records.length) return;
-  const tile = display.getImageData(region.x, region.y, region.w, region.h);
-  tile.data.set(renderCorrectionRecordTile(tile.data, records, region));
-  display.putImageData(tile, region.x, region.y);
+  const tile = ctx.getImageData(pad ? 0 : area.x, pad ? 0 : area.y, area.w, area.h);
+  tile.data.set(renderCorrectionRecordTile(tile.data, records, area));
+  if (pad) display.putImageData(tile, area.x, area.y, region.x - area.x, region.y - area.y, region.w, region.h);
+  else display.putImageData(tile, area.x, area.y);
 }
 
 // Live redraw always starts from the original layers, never the adjusted display.

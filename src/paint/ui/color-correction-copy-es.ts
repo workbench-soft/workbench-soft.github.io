@@ -1,15 +1,14 @@
 import type { CorrectionCopy } from './color-correction-copy-en';
 
+import { styleCopy } from './color-correction-style-copy';
 export const es = {
+  ...styleCopy.es,
   title: 'Corrección de color',
   description: 'Ajusta la capa seleccionada sin modificar los píxeles originales.',
   auto: 'Corrección de color automática profesional',
   cancelAuto: 'Cancelar análisis automático',
   autoWorking: 'Analizando la vista previa original…',
   autoCancelled: 'Análisis automático cancelado. No se aplicaron cambios automáticos.',
-  before: 'Antes',
-  after: 'Después',
-  split: 'División antes/después',
   apply: 'Aplicar',
   cancel: 'Cancelar',
   reset: 'Restablecer todo',

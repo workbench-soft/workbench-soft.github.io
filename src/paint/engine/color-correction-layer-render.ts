@@ -1,3 +1,4 @@
+import { paddedRegion, photoMargin } from './color-correction-photo-region.js';
 import { renderLayersToCanvas } from './layer-compositor.js';
 import { createCorrectionDisplayPreparer } from './color-correction-display-prep.js';
 import { correctionRecords } from './color-correction-stack-ops.js';
@@ -52,14 +53,13 @@ function drawCorrected(
   scratch.height = rows;
   const ctx = scratch.getContext('2d');
   if (!ctx) throw new Error('Correction canvas unavailable.');
-  let output = new Uint8ClampedArray(w * rows * 4);
+  const pad = photoMargin(records);
   for (let offset = 0; offset < h; offset += rows) {
     const count = Math.min(rows, h - offset);
-    const tile = source.getImageData(x, y + offset, w, count);
-    if (output.length !== tile.data.length) output = new Uint8ClampedArray(tile.data.length);
-    renderCorrectionRecordTile(tile.data, records, { x, y: y + offset, w, h: count }, output);
-    tile.data.set(output);
-    ctx.putImageData(tile, 0, 0);
+    const area = paddedRegion({ x, y: y + offset, w, h: count }, layer.canvas, pad);
+    const tile = source.getImageData(area.x, area.y, area.w, area.h);
+    tile.data.set(renderCorrectionRecordTile(tile.data, records, area));
+    ctx.putImageData(tile, area.x - x, area.y - y - offset);
     display.drawImage(scratch, 0, 0, w, count, x, y + offset, w, count);
   }
 }

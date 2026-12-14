@@ -19,6 +19,9 @@ export function detailedCorrectionChanges(previous: CorrectionRecipe, next: Corr
   for (const key of correctionKeys) add(key, before.values[key], after.values[key]);
   const a = before.advanced,
     b = after.advanced;
+  add('photoStyle', (a.photo?.mode ?? -1) + 1, (b.photo?.mode ?? -1) + 1);
+  add('photoEffect', Math.round((a.photo?.amount ?? 0) * 100), Math.round((b.photo?.amount ?? 0) * 100));
+  add('photoScene', (a.photo?.scene ?? -1) + 1, (b.photo?.scene ?? -1) + 1);
   for (const key of ['inputBlack', 'inputWhite', 'gamma', 'outputBlack', 'outputWhite'] as const)
     add('levels.' + key, a.levels[key], b.levels[key]);
   for (const channel of curveChannels) {
