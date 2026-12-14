@@ -56,6 +56,7 @@ export const rasterModules = [
   'mask-input-start',
   'drawing-movement',
   'point-tool',
+  'image-import-feedback',
   'image-import',
   'shortcut-reference',
   'text-metadata',

@@ -1,5 +1,5 @@
 import { fitImportedLayer, canRetainImportedSource } from './import-geometry.js';
-
+import { beginImageImportFeedback, waitForImportPaint } from './image-import-feedback.js';
 export async function prepareImportArchive(file: Blob, image: HTMLImageElement) {
   if (!/^image\/(png|jpeg|webp)$/.test(file.type)) return;
   try {
@@ -11,7 +11,6 @@ export async function prepareImportArchive(file: Blob, image: HTMLImageElement) 
     return undefined;
   }
 }
-
 type Bounds = { x: number; y: number; w: number; h: number };
 type Original = { canvas: HTMLCanvasElement; bounds: Bounds; matrix: [number, number, number, number, number, number] };
 type Ports = {
@@ -33,13 +32,17 @@ type Ports = {
   replaceDocument(image: HTMLImageElement, width: number, height: number, name: string): void;
   say(message: string): void;
 };
-
 export async function importImageFile(file: File | null | undefined, asLayer: boolean, ports: Ports) {
   if (!file || !file.type.startsWith('image/') || ports.busy()) return;
   const generation = ports.generation();
   const current = () => !ports.busy() && generation === ports.generation();
-  const url = ports.createUrl(file);
+  const finish = beginImageImportFeedback();
+  if (!finish) return ports.say('An image is already loading.');
+  let url: string | undefined;
   try {
+    url = ports.createUrl(file);
+    await waitForImportPaint();
+    if (!current()) return;
     let img;
     try {
       img = await ports.load(url);
@@ -91,6 +94,7 @@ export async function importImageFile(file: File | null | undefined, asLayer: bo
     ports.replaceDocument(img, w, h, file.name);
     ports.say('Image opened locally.');
   } finally {
-    ports.revokeUrl(url);
+    finish();
+    if (url !== undefined) ports.revokeUrl(url);
   }
 }

@@ -1,5 +1,6 @@
 // Generated from src/paint/engine/image-import.ts. Do not edit directly.
 import { fitImportedLayer, canRetainImportedSource } from './import-geometry.js';
+import { beginImageImportFeedback, waitForImportPaint } from './image-import-feedback.js';
 export async function prepareImportArchive(file, image) {
   if (!/^image\/(png|jpeg|webp)$/.test(file.type)) return;
   try {
@@ -14,8 +15,13 @@ export async function importImageFile(file, asLayer, ports) {
   if (!file || !file.type.startsWith('image/') || ports.busy()) return;
   const generation = ports.generation();
   const current = () => !ports.busy() && generation === ports.generation();
-  const url = ports.createUrl(file);
+  const finish = beginImageImportFeedback();
+  if (!finish) return ports.say('An image is already loading.');
+  let url;
   try {
+    url = ports.createUrl(file);
+    await waitForImportPaint();
+    if (!current()) return;
     let img;
     try {
       img = await ports.load(url);
@@ -67,6 +73,7 @@ export async function importImageFile(file, asLayer, ports) {
     ports.replaceDocument(img, w, h, file.name);
     ports.say('Image opened locally.');
   } finally {
-    ports.revokeUrl(url);
+    finish();
+    if (url !== undefined) ports.revokeUrl(url);
   }
 }

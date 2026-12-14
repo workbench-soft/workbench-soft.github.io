@@ -31,6 +31,10 @@ export function PaintViewportSurface() {
         </div>
       </div>
       <div id="axisCursor" className="clone-indicator" aria-hidden="true" hidden />
+      <div id="imageImportFeedback">
+        <span id="imageImportMessage" role="status" />
+        <progress id="imageImportProgress" aria-label="Image import progress" hidden />
+      </div>
     </div>
   );
 }
