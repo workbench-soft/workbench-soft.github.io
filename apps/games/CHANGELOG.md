@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Kinetic mobile acceptance measures both the shared compact control rail and docked context actions, enforcing a two-row maximum.
+
 - Kinetic library browser geometry waits for panel transitions to finish before comparing a part tile's position.
 
 - Kinetic: confirm Reset mission to restore the starting design and camera; Undo restores the previous design.
