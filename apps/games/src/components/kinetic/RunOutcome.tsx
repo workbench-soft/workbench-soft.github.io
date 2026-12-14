@@ -5,6 +5,8 @@ type Props = {
   model: Model | undefined;
   copy: ReturnType<typeof runOutcomeCopy>;
   mission?: boolean;
+  unmet?: readonly string[];
+  editing?: boolean;
   onFix: () => void;
   onRetry: () => void;
   onHint: () => void;
@@ -19,7 +21,7 @@ const statusText = (copy: Props['copy'], status: string) =>
         ? copy.fixed
         : '';
 
-export function RunOutcome({ model, copy, mission, onFix, onRetry, onHint }: Props) {
+export function RunOutcome({ model, copy, mission, unmet, editing, onFix, onRetry, onHint }: Props) {
   const status = model ? statusText(copy, model.status) : '';
   return (
     <div class="run-outcome-wrap">
@@ -36,6 +38,8 @@ export function RunOutcome({ model, copy, mission, onFix, onRetry, onHint }: Pro
               {copy.progress.replace('{done}', String(model.done)).replace('{total}', String(model.total))}
             </p>
           )}
+          {!!unmet?.length && <ul>{unmet.map((label, index) => <li key={index}>{label}</li>)}</ul>}
+          {editing && <p>{copy.fixed}</p>}
           {model.viewer ? (
             <p>{copy.viewer}</p>
           ) : (

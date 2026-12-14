@@ -79,6 +79,7 @@ export function PanelControls({ model, actions }: Omit<Props, 'id'>) {
       <HistoryMount />
       <PanelToggle id="inspector" model={model} actions={actions} />
       <PlacementRailMount />
+      <output id="mission-attempt-announcement" aria-live="polite" aria-atomic="true"></output>
     </nav>
   );
 }

@@ -20,7 +20,6 @@ export class Workbench extends Component {
           <div id="starter-hint-panel"></div>
           <div id="empty-board-hint-panel"></div>
           <div id="run-outcome-panel"></div>
-          <output id="mission-attempt-announcement" aria-live="polite" aria-atomic="true"></output>
           <fieldset id="transport-panel" class="transport" aria-label={t.controls}></fieldset>
         </div>
         <canvas id="board" tabIndex={0} aria-label={t.canvas} aria-describedby="keyboard-help"></canvas>

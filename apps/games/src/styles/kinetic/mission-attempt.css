@@ -1,5 +1,5 @@
 .mission-attempt {
-  --attempt-tone: var(--wbs-color-warning, #ffdc9b);
+  --attempt-tone: var(--wbs-color-danger, #ffb5b5);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -17,12 +17,60 @@
   overflow-wrap: anywhere;
 }
 
-#mission-attempt-announcement {
+#toggle-library {
+  background: #244b61;
+  border-color: #8bd4ff;
+  color: #f5fbff;
+  font-weight: 700;
+}
+
+#mission-attempt-announcement:not(:empty) {
+  flex: 1 0 100%;
+  box-sizing: border-box;
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid currentColor;
+  font-weight: 700;
+  text-align: center;
+  background: #192b3d;
+  color: #ffb5b5;
+}
+
+#mission-attempt-announcement[data-attempt='won'] {
+  color: #a9f3ba;
+}
+
+#mission-attempt-announcement:empty {
   position: absolute;
   width: 1px;
   height: 1px;
   overflow: hidden;
   clip-path: inset(50%);
+}
+
+.studio-layout:has(#mission-attempt-announcement[data-attempt]) .workbench::after {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  content: '';
+  pointer-events: none;
+  border: 3px solid #ff9292;
+  box-shadow: inset 0 0 24px #ff454555;
+}
+
+.studio-layout:has(#mission-attempt-announcement[data-attempt='won']) .workbench::after {
+  border-color: #a9f3ba;
+  box-shadow: inset 0 0 32px #82eb8d66;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .studio-layout:has(#mission-attempt-announcement[data-attempt]) .workbench::after {
+    animation: attempt-pulse 750ms ease-in-out 2;
+  }
+}
+
+@keyframes attempt-pulse {
+  50% { opacity: 0.35; }
 }
 
 .mission-attempt[data-result='won'] {
@@ -42,7 +90,7 @@
     content: '✦';
     opacity: 0;
     pointer-events: none;
-    animation: mission-sparkle 320ms ease-out;
+    animation: mission-sparkle 850ms ease-out 2;
   }
 
   .mission-attempt-icon::before {
@@ -69,6 +117,7 @@
 }
 
 @media (forced-colors: active) {
+  #mission-attempt-announcement:not(:empty),
   .mission-attempt {
     background: Canvas;
     color: CanvasText;
