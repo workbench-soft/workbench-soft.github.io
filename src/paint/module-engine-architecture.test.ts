@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import ts from 'typescript';
+import { ambientBrowserViolations } from './module-ambient-browser';
 import { describe, expect, it } from 'vitest';
 import { paintBudgetPaths } from './module-budget-paths';
 import { runtimeImports } from './module-runtime-imports';
@@ -30,25 +30,8 @@ describe('Paint engine architecture', () => {
     expect(firstModuleCycle(graph)).toBeNull();
   });
 
-  it('keeps ambient browser globals out of engine modules outside pending adapters', () => {
-    const allowed = new Set(['src/paint/engine/inpaint-popover.ts', 'src/paint/engine/recent-dialog.ts']);
-    const found = new Set<string>();
-    for (const path of enginePaths()) {
-      if (/\.(?:test|spec)\.ts$/.test(path)) continue;
-      const source = readFileSync(new URL(path, root), 'utf8');
-      const file = ts.createSourceFile(path, source, ts.ScriptTarget.Latest, true);
-      const visit = (node: ts.Node) => {
-        if (
-          ts.isPropertyAccessExpression(node) &&
-          ts.isIdentifier(node.expression) &&
-          (node.expression.text === 'document' || node.expression.text === 'window')
-        )
-          found.add(path);
-        ts.forEachChild(node, visit);
-      };
-      visit(file);
-    }
-    expect([...found].filter((path) => !allowed.has(path))).toEqual([]);
+  it('prevents growth in legacy ambient browser accesses and requires a shrinking baseline', () => {
+    expect(ambientBrowserViolations(root, [...enginePaths()])).toEqual([]);
   });
 
   it('recognizes runtime imports and excludes type-only and lazy imports', () => {
