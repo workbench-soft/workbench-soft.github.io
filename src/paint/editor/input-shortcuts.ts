@@ -12,10 +12,11 @@ import { openFile } from './file-import.js';
 import { dropImages } from './file-drop.js';
 import { editorDialogIsOpen } from './keyboard-target.js';
 
-export function toggleCloneSampling() {
+export function toggleSourceSampling() {
   input.sampling = !input.sampling;
   updateGuide();
-  say(input.sampling ? 'Click or tap the image to set the clone anchor.' : 'Anchor selection cancelled.');
+  const source = input.tool === 'healing' ? 'healing source' : 'clone anchor';
+  say(input.sampling ? 'Click or tap the image to set the ' + source + '.' : 'Source selection cancelled.');
 }
 
 export function changeSmartMethod(method: string) {

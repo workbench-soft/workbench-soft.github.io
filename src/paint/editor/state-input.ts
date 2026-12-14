@@ -14,6 +14,7 @@ class InputState {
   selectionVersion = 0;
   declare selectionBounds: Bounds | null;
   declare source: Point | null;
+  healingSource: Point | null = null;
   declare sampling: boolean;
   declare altHeld: boolean;
   declare shiftHeld: boolean;

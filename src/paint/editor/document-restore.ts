@@ -17,6 +17,7 @@ import type { DocumentSnapshot } from './types.js';
 
 export function resetCloneState() {
   input.source = null;
+  input.healingSource = null;
   input.sampling = false;
 }
 

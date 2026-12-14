@@ -1,6 +1,7 @@
 import { registerPaintPort } from './paint-port-registry.js';
 import { toolNames, toolGuide } from './tool-presentation.js';
 import { modifierHints } from './modifier-hints.js';
+import { toolSourceMessage } from './retouch-tool-presentation.js';
 import type { PropertyPresentationPort, PropertyPresentationState } from './property-presentation-types.js';
 
 type PresentationKey = keyof PropertyPresentationState;
@@ -66,11 +67,7 @@ export function createPropertyPresentation(
       sampling: boolean,
       source: { x: number; y: number } | null,
     ) {
-      const cloneMessage = sampling
-        ? 'Sampling mode · click the source on the image'
-        : source
-          ? 'Source set · drag to clone, or sample again'
-          : 'No source yet · sample a point first';
+      const cloneMessage = toolSourceMessage(tool, sampling, source);
       if (state.tool === tool) return update({ cloneMessage });
       update({
         tool,

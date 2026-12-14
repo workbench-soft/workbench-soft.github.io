@@ -36,8 +36,9 @@ export function start(e: PointerEvent) {
       loading: model.loadingProject,
       tool: input.tool,
       space: input.space,
-      sampling: input.sampling || (input.tool === 'clone' && input.altHeld && input.altReturnTool === null),
-      hasSource: Boolean(input.source),
+      sampling:
+        input.sampling || (['clone', 'healing'].includes(input.tool) && input.altHeld && input.altReturnTool === null),
+      hasSource: Boolean(input.tool === 'healing' ? input.healingSource : input.source),
       isSelection: input.selections.has(input.tool),
     }),
     settle: settleOpacity,
@@ -73,7 +74,8 @@ export function start(e: PointerEvent) {
     pointTool: applyPointTool,
     text: placeText,
     sample(point) {
-      input.source = point;
+      if (input.tool === 'healing') input.healingSource = point;
+      else input.source = point;
       input.sampling = false;
     },
     guide: updateGuide,

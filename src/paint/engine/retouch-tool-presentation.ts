@@ -21,3 +21,9 @@ export const retouchToolStatus: Record<string, string> = {
   dodge: 'Drag to brighten local pixels.',
   burn: 'Drag to darken local pixels.',
 };
+
+export function toolSourceMessage(tool: string, sampling: boolean, source: { x: number; y: number } | null) {
+  const name = tool === 'healing' ? 'healing source' : 'clone source';
+  const action = tool === 'healing' ? 'heal' : 'clone';
+  return sampling ? 'Sampling mode · click to set the ' + name : source ? 'Source set · drag to ' + action + ', or sample again' : 'No ' + name + ' yet · sample a point first';
+}

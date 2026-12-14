@@ -24,7 +24,7 @@ export function sampleSharedPresence(point: Point | null) {
     tool: input.tool,
     drawing: Boolean(
       input.gesture &&
-      ['brush', 'pencil', 'eraser', 'clone', 'inpaintBrush', 'rect', 'ellipse', 'line', 'arrow'].includes(
+      ['brush', 'pencil', 'eraser', 'clone', 'smudge', 'spotHealing', 'healing', 'smoothing', 'dodge', 'burn', 'inpaintBrush', 'rect', 'ellipse', 'line', 'arrow'].includes(
         input.gesture.kind,
       ),
     ),
@@ -43,10 +43,13 @@ export function updateGuide() {
     ui.altKey,
     ui.commandKey,
     input.sampling,
-    input.source,
+    input.tool === 'healing' ? input.healingSource : input.source,
   );
   refreshModifierHints();
-  setPropertyButton('sample', { label: input.sampling ? 'Cancel anchor' : 'Set anchor', pressed: input.sampling });
+  setPropertyButton('sample', {
+    label: input.sampling ? 'Cancel source' : input.tool === 'healing' ? 'Set source' : 'Set anchor',
+    pressed: input.sampling,
+  });
   setPropertyButton('centerMoveLayer', { hidden: input.tool !== 'transform' });
   setAdvancedField('smartX', { max: String(surfaces.image.width - 1) });
   setAdvancedField('smartY', { max: String(surfaces.image.height - 1) });
@@ -86,7 +89,7 @@ export function choose(t: string, temporary = false, announce = true): boolean {
   if (ui.cloneButton?.isConnected)
     for (const b of document.querySelectorAll<HTMLElement>('[data-tool]'))
       b.setAttribute('aria-pressed', String(b.dataset.tool === t));
-  setPropertyButton('sample', { hidden: t !== 'clone' });
+  setPropertyButton('sample', { hidden: !['clone', 'healing'].includes(t) });
   if (announce) say(toolStatus(t, input.selections.has(t), input.shapes.has(t)));
   updateGuide();
   renderOverlay();
