@@ -8,10 +8,12 @@ export async function partAboutLayout(page: Page, width: number, height: number)
   await page.locator('#library-panel').evaluate(async (node) => {
     await Promise.all(node.getAnimations().map((animation) => animation.finished.catch(() => undefined)));
   });
+  // Take the baseline after keyboard focus has settled its scroll position.
+  await about.focus();
   const grid = page.locator('#library-panel .panel-body');
   const scroll = await grid.evaluate((node) => node.scrollTop);
   const before = await about.boundingBox();
-  await about.press('Enter');
+  await page.keyboard.press('Enter');
   const detail = page.locator('.part-about-panel');
   await detail.waitFor({ state: 'visible' });
   assert.equal(
