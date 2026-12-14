@@ -5,6 +5,7 @@ import { groupPoint } from './kinetic-group-support.ts';
 import { historyState, watchHistory } from './kinetic-history-observer.ts';
 import { historyCommit, historyReady } from './kinetic-history-support.ts';
 import { openPanel, paint } from './kinetic-panel-smoke-support.ts';
+import { firstCampaignResizedMove } from './kinetic-first-campaign-resize.ts';
 
 export async function firstCampaignTouch(browser: Browser, origin: string) {
   const { first, level, kind } = firstCampaignFixture();
@@ -61,9 +62,7 @@ export async function firstCampaignTouch(browser: Browser, origin: string) {
     assert.equal(historyState(watch).rev, placed.after.rev, 'An interrupted move creates no revision');
     assert.deepEqual(historyState(watch).design, placed.after.design);
     assert.deepEqual(historyState(watch).history, placed.after.history, 'No phantom Undo entry');
-    await boardTarget(page, at);
-    await boardTarget(page, target);
-    const moved = await historyCommit(page, [watch], () => touchDrag(page, at, target), undefined, 'edit');
+    const moved = await firstCampaignResizedMove(page, watch, part, placed.after);
     const saved = moved.after.design.parts.find((item) => item.id === part.id);
     assert.ok(saved && Math.hypot(saved.x - part.x, saved.y - part.y) > 10);
     assert.equal(moved.after.design.parts.length, placed.after.design.parts.length);
