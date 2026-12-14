@@ -42,14 +42,16 @@ export async function mobileUxLayout(page: Page, width: number, height: number) 
   await openPanel(page, 'library');
   if (width > 850) await page.locator('#library-options > summary').click();
   await assertDocked(page, 'library');
-  for (const id of ['parts-search', 'play', 'close-library']) await visibleControl(page, page.locator('#' + id));
+  for (const id of ['play', 'close-library']) await visibleControl(page, page.locator('#' + id));
   const sheet = await page.locator('#library-panel').boundingBox();
   assert.ok(sheet);
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Page fits the viewport');
   if (width <= 850) {
     const search = page.locator('#parts-search');
-    const first = page.locator('button.part:not([hidden]):not(:disabled)').first();
+    const first = page.locator('button.mission-part-choice:not(:disabled)').first();
     await visibleControl(page, first);
+    assert.equal(await search.isVisible(), false);
+    assert.match((await first.locator('[data-stock]').textContent()) ?? '', /^\d+$/);
     if (width < 600 && width < height)
       assert.ok(sheet.height <= board.height * 0.4 + 1, 'Parts starts within 40% of the canvas height');
     const after = await boardSamples(page);
@@ -61,7 +63,7 @@ export async function mobileUxLayout(page: Page, width: number, height: number) 
     assert.equal(await expand.getAttribute('aria-expanded'), 'true');
     await page.getByRole('combobox', { name: 'Part collection' }).waitFor();
     await assertDocked(page, 'library');
-    await expand.click();
+    await visibleControl(page, search);
     await search.fill('relay');
     await page.keyboard.press('Escape');
     await panelExpanded(page, 'library', false);
@@ -79,6 +81,7 @@ export async function mobileUxLayout(page: Page, width: number, height: number) 
       await page.setViewportSize({ width, height });
       await paint(page);
     }
+    await expand.click();
     await openPanel(page, 'inspector', false);
     await panelExpanded(page, 'library', false);
     await assertDocked(page, 'inspector');

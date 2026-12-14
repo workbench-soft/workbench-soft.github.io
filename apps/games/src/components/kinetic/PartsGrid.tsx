@@ -4,6 +4,7 @@ import { defaultLibraryFilter, libraryMatcher, type LibraryRow } from '../../kin
 import { LibraryEntry } from './LibraryEntry.tsx';
 import { MissionPartsSummary, MissionEditReason } from './MissionPartsSummary.tsx';
 import { LibraryTiles } from './LibraryTiles.tsx';
+import { MissionPartRail } from './MissionPartRail.tsx';
 import { LibraryFilters } from './LibraryFilters.tsx';
 import { LessonPartsNotice } from './LessonPartsNotice.tsx';
 import { BasicPartsNotice } from './BasicPartsNotice.tsx';
@@ -28,8 +29,7 @@ type Props = {
 };
 
 export function PartsGrid(props: Props) {
-  const { room, sandbox = false, preferBasics = false, rows, selected, canEdit, onSelect } = props;
-  const reason = props.reason ?? '';
+  const { room, sandbox = false, preferBasics = false, rows, selected, canEdit, onSelect, reason = '' } = props;
   const { preferences, remember, favorite } = usePartPreferences(onSelect);
   const { filter, setFilter, scope, setScope, guided, switchBasics } = useLessonLibrary(room, sandbox, preferBasics);
   const compact = compactLibrary.value;
@@ -41,20 +41,19 @@ export function PartsGrid(props: Props) {
   const visible = rows.filter((row) => matches(row) && (allowedKinds ?? quickKinds)?.has(row.kind) !== false);
   const ordered = collectionOrder(rows, quick && scope === 'all' ? 'recent' : scope, preferences);
   const unavailable = rows.filter((row) => !row.allowed).length;
-  const visibleKinds = new Set(visible.map((row) => row.kind));
-  const mission = !sandbox;
   const filtered = taskPartsFiltered(filter, scope);
   const grouped = sandbox && scope === 'all' && !quick;
   const t = partsPanelCopy();
-  const resultClass = mission && visible.length && !filtered ? 'library-results-quiet' : 'library-results';
+  const resultClass = !sandbox && visible.length && !filtered ? 'library-results-quiet' : 'library-results';
   function reset() {
     setScope('all');
     setFilter(defaultLibraryFilter);
   }
+  if (!sandbox && quick) return <MissionPartRail {...props} rows={ordered} onSelect={remember} reason={reason} />;
   return (
     <>
-      {!quick && mission && <MissionPartsSummary rows={rows} filter={filter} scope={scope} onReset={reset} />}
-      {!quick && !mission && <LibraryEntry reason={reason} />}
+      {!quick && !sandbox && <MissionPartsSummary rows={rows} filter={filter} scope={scope} onReset={reset} />}
+      {!quick && sandbox && <LibraryEntry reason={reason} />}
       {!quick && sandbox && scope !== 'lesson' && (
         <BasicPartsNotice active={scope === 'basics'} total={rows.length} onSwitch={switchBasics} />
       )}
@@ -64,7 +63,7 @@ export function PartsGrid(props: Props) {
         hasUnavailable={unavailable > 0}
         hasLesson={!!guided}
         hasBasics={sandbox}
-        compactOptions={mission && !compact}
+        compactOptions={!sandbox && !compact}
         mobileCatalogue={compact ? !quick : undefined}
         onFilter={setFilter}
         onScope={setScope}
@@ -77,11 +76,11 @@ export function PartsGrid(props: Props) {
           ? `${countText(t.lang, visible.length, t.matching)} ${grouped ? t.orderGrouped : t.order}`
           : collectionEmpty(scope, preferences)}
       </output>
-      {mission && <MissionEditReason reason={reason} />}
+      {!sandbox && <MissionEditReason reason={reason} />}
       <LibraryTiles
         rows={ordered}
-        visibleKinds={visibleKinds}
-        compact={mission || quick}
+        visibleKinds={new Set(visible.map((row) => row.kind))}
+        compact={!sandbox || quick}
         grouped={grouped}
         revealKey={filtered ? JSON.stringify(filter) : ''}
         selected={selected}
@@ -90,7 +89,7 @@ export function PartsGrid(props: Props) {
         onSelect={remember}
         onFavorite={favorite}
       />
-      {unavailable > 0 && !filter.showUnavailable && (!mission || filtered) && (
+      {unavailable > 0 && !filter.showUnavailable && (sandbox || filtered) && (
         <p class="library-availability-help" lang={t.lang}>
           {countText(t.lang, unavailable, t.notSupplied)}
         </p>

@@ -1,5 +1,6 @@
 import { LibraryExpansion } from './LibraryExpansion.tsx';
 import { PanelGrip } from './PanelGrip.tsx';
+import { PanelToggle, panelName } from './PanelToggle.tsx';
 import type { PanelId } from '../../kinetic/panel-model.ts';
 import type { PanelController } from '../../kinetic/panel-controller.ts';
 import { PlacementRailMount } from './PlacementRailMount.tsx';
@@ -14,7 +15,7 @@ export type PanelActions = {
   resizeKey: (id: PanelId, event: KeyboardEvent) => void;
   swipe: (id: PanelId, event: PointerEvent) => void;
 };
-export const panelName = (id: PanelId) => (id === 'library' ? partsPanelCopy().parts : partsPanelCopy().inspector);
+export { panelName } from './PanelToggle.tsx';
 type Props = { id: PanelId; model: PanelController['model']; actions?: PanelActions };
 
 export function PanelHeader({ id, actions, compact = false }: Pick<Props, 'id' | 'actions'> & { compact?: boolean }) {
@@ -81,21 +82,5 @@ export function PanelControls({ model, actions }: Omit<Props, 'id'>) {
       <PlacementRailMount />
       <output id="mission-attempt-announcement" aria-live="polite" aria-atomic="true"></output>
     </nav>
-  );
-}
-
-function PanelToggle({ id, model, actions }: Props) {
-  return (
-    <button
-      key={id}
-      id={'toggle-' + id}
-      type="button"
-      aria-controls={id + '-panel'}
-      aria-expanded={model.visible[id]}
-      onClick={() => actions?.toggle(id)}
-    >
-      {id === 'library' && <span aria-hidden="true">＋ </span>}
-      {panelName(id)}
-    </button>
   );
 }

@@ -74,7 +74,9 @@ export async function libraryMissionSmoke(page: Page) {
 export async function libraryUnavailableTouch(page: Page) {
   await openPanel(page, 'library');
   const reveal = page.getByRole('checkbox', { name: 'Show unavailable parts', exact: true });
-  if ((await page.locator('#library-options').getAttribute('open')) === null)
+  if (await page.locator('#expand-library[aria-expanded="false"]').isVisible())
+    await page.locator('#expand-library').tap();
+  if (await page.locator('#library-options > summary').isVisible())
     await page.locator('#library-options > summary').tap();
   await libraryTarget(page, reveal.locator('..'));
   await reveal.locator('..').tap();
