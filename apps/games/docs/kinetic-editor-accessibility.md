@@ -194,3 +194,11 @@ checks the rendered disclosure dimensions when visible. A prior failure is
 recorded in [collaboration job 151494043412](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49243056301/job/151494043412).
 This change requires fresh browser evidence; physical Android/iOS and screen
 reader acceptance remain open under [KUX10](../../../specs/kinetic-studio/mobile-ux-follow-up.md).
+
+The campaign's saved-blueprint action now aligns the disclosure heading, not
+the potentially tall expanded contents, and focuses that heading without a
+second native scroll. Rejected edits and saved blueprints have separate
+canonical section spacing and native disclosure target sizing. The campaign
+test retains checkpoint content checks and requires the focused heading to
+be unobscured. The full axe gate is unchanged; target-size failures preserve
+the actual scroll ancestors, hit stacks and a failure screenshot.
