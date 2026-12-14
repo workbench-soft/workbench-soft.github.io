@@ -5,7 +5,8 @@ import { fitCamera, sceneBounds, resizeCamera, manualZoomScale } from './viewpor
 import { workbenchBounds } from './workbench-bounds.ts';
 import { bindViewStorage, restoreView } from './view-storage.ts';
 import { updatePlacement } from './placement-ui.ts';
-import { shapedSpec } from '../shared/machine-part-shape.ts';
+import { pickPartAt } from './part-hit.ts';
+import { fitMissionOnEntry } from './mission-entry-fit.ts';
 
 export function fit(s: EditorState, selection = false) {
   const bounds = workbenchBounds(s, selection);
@@ -40,17 +41,8 @@ export function world(s: EditorState, e: { clientX: number; clientY: number }) {
   const p = unproject(x - 480, y - 310, s.yaw, s.pitch, s.roll);
   return { x: p.x + 480, y: p.y + 310 };
 }
-export function hit(s: EditorState, x: number, y: number) {
-  return [...s.current.values()].toReversed().find((p) => {
-    const d = shapedSpec(p);
-    const dx = x - p.x;
-    const dy = y - p.y;
-    const c = Math.cos(p.a);
-    const sine = Math.sin(p.a);
-    return d.round
-      ? Math.hypot(dx, dy) < d.w / 2 + 5 / s.scale
-      : Math.abs(dx * c + dy * sine) < d.w / 2 + 5 / s.scale && Math.abs(-dx * sine + dy * c) < d.h / 2 + 5 / s.scale;
-  });
+export function hit(s: EditorState, x: number, y: number, touch = false) {
+  return pickPartAt(s.current.values(), x, y, s.scale, touch && !s.orbit);
 }
 
 export function bindViewport(s: EditorState) {
@@ -69,6 +61,7 @@ export function bindViewport(s: EditorState) {
       resetView(s);
       restoreView(s);
     }
+    fitMissionOnEntry(s);
     if (s.placement) updatePlacement(s);
     s.invalidate();
   }).observe(s.board);

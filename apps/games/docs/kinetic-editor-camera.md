@@ -17,10 +17,13 @@ link creation and edit acceptance remain server-authoritative.
 - Fit includes rotated part bounds and the 3D rendering envelope. It can go
   below 0.15× to fit wide scenes on small canvases. Zooming in from a fitted
   overview starts at the displayed scale and caps at 3×.
+- On a narrow planar mission, the camera fits the mechanism and mission targets
+  once on entry. Later snapshots preserve manual zoom. Planar touch selection
+  prefers actual geometry before the nearest part in an expanded finger target.
 - Two fingers pan and zoom around their midpoint in both 2D and 3D. One finger
-  still moves a part or drags the view with Pan active. Touch placement
-  and connection taps commit on release, so a second finger cannot accidentally
-  add a part or create a link.
+  moves a part or pans empty space. In placement mode, tap or drag the preview
+  and release on the board. Connections still require a tap. A second finger
+  cancels pending placement or movement without adding a part or link.
 - A second finger cancels an in-progress part move before moving the camera.
   Additional fingers remain part of that gesture until lifted. A remaining
   finger never turns into an accidental edit.
@@ -30,9 +33,10 @@ link creation and edit acceptance remain server-authoritative.
 - The part suggestion rail overlays the bottom of the canvas and lifts the
   run controls and notice above it, so showing or hiding it never resizes the
   board, moves the camera or cancels a move.
-- Resizing preserves the scene point under the viewport centre. View/tool
-  changes, resizing, Escape, pointer cancellation, lost capture, focus loss and
-  disconnection cancel an active move. Remote changes cancel conflicting moves
+- Resizing preserves the scene point under the viewport centre when idle. A
+  height-only resize during a captured single-finger move or placement keeps the
+  origin stable. View/tool changes, width changes, Escape, pointer cancellation,
+  lost capture, focus loss and disconnection cancel an active move. Remote changes cancel conflicting moves
   with feedback. A move refused by the durable outbox restores its authoritative
   pose instead of leaving an unsaved local position on screen.
 

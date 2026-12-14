@@ -23,6 +23,7 @@ import { leaveSceneEditing } from './run-phase-ui.ts';
 import { inspectionState } from './inspection-state.ts';
 import { rememberPolicy } from './room-policy-state.ts';
 import { rememberRecords } from './room-records-state.ts';
+import { fitMissionOnEntry } from './mission-entry-fit.ts';
 
 export function applyState(s: EditorState, msg: Extract<Incoming, { t: 'state' }>) {
   if (!runSnapshotFollows(s, msg)) return;
@@ -75,4 +76,5 @@ export function applyState(s: EditorState, msg: Extract<Incoming, { t: 'state' }
   if (!group) restorePartDrag(s, oldDrag, replaced);
   updateFeedback('people', fill(feedbackCopy().online, { n: msg.count }));
   inspector(s);
+  fitMissionOnEntry(s);
 }

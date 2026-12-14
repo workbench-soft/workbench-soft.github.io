@@ -31,7 +31,7 @@ export function MissionGoalDisclosure({ title, progress, children }: Props) {
   };
   const t = missionCopy();
   return (
-    <div class="objective" id="objective">
+    <div class="objective" id="objective" data-collapsed={collapsed}>
       <div class="objective-header">
         <div>
           <strong id="objective-title">{title}</strong>

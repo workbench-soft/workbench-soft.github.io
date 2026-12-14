@@ -9,7 +9,7 @@ export function resizeEditorViewport(s: EditorState, width: number, height: numb
   // Keep the origin stable for the captured finger; orientation changes still cancel.
   const keep =
     width === s.width &&
-    !!s.drag &&
+    (!!s.drag || (!!s.placement && s.tool === 'select' && !s.pan)) &&
     s.activePointer !== null &&
     s.touch.points.size === 1 &&
     s.touch.points.has(s.activePointer) &&
