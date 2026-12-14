@@ -2,7 +2,10 @@ import assert from 'node:assert/strict';
 import type { Browser } from 'playwright';
 
 export async function startupSmoke(browser: Browser, origin: string) {
-  for (const viewport of [{ width: 1280, height: 800 }, { width: 320, height: 640 }]) {
+  for (const viewport of [
+    { width: 1280, height: 800 },
+    { width: 320, height: 640 },
+  ]) {
     const reducedMotion = viewport.width === 320 ? 'reduce' : 'no-preference';
     const context = await browser.newContext({ viewport, javaScriptEnabled: false, reducedMotion });
     try {
@@ -17,12 +20,13 @@ export async function startupSmoke(browser: Browser, origin: string) {
         assert.ok(bounds.x >= 16 && bounds.x + bounds.width <= viewport.width - 16);
         assert.equal(await page.getByRole('status').textContent(), 'Starting Kinetic…');
         assert.equal(await page.locator('[data-startup-retry]').isVisible(), false);
-        const animations = await page.locator('.startup-gear').evaluateAll((gears) =>
-          gears.map((gear) => getComputedStyle(gear).animationName),
+        const animations = await page
+          .locator('.startup-gear')
+          .evaluateAll((gears) => gears.map((gear) => getComputedStyle(gear).animationName));
+        assert.deepEqual(
+          animations,
+          reducedMotion === 'reduce' ? ['none', 'none'] : ['kinetic-startup-drive', 'kinetic-startup-driven'],
         );
-        assert.deepEqual(animations, reducedMotion === 'reduce'
-          ? ['none', 'none']
-          : ['kinetic-startup-drive', 'kinetic-startup-driven']);
       }
     } finally {
       await context.close();

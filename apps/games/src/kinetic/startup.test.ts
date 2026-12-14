@@ -11,7 +11,8 @@ describe('Kinetic startup', () => {
   beforeEach(() => {
     vi.useFakeTimers();
     localStorage.setItem('wg-lang', 'ru');
-    document.body.innerHTML = '<section data-kinetic-startup><p data-startup-status></p><button data-startup-retry hidden></button></section>';
+    document.body.innerHTML =
+      '<section data-kinetic-startup><p data-startup-status></p><button data-startup-retry hidden></button></section>';
   });
   afterEach(() => {
     vi.restoreAllMocks();
@@ -35,7 +36,9 @@ describe('Kinetic startup', () => {
 
   it('offers recovery on a rejected startup import', async () => {
     vi.spyOn(console, 'error').mockImplementation(() => {});
-    await startKinetic(async () => { throw new Error('offline'); });
+    await startKinetic(async () => {
+      throw new Error('offline');
+    });
     expect(status()).toBe(startupCopy('ru').failed);
     expect(retry().hidden).toBe(false);
     expect(retry().textContent).toBe(startupCopy('ru').reload);
@@ -44,7 +47,12 @@ describe('Kinetic startup', () => {
 
   it('stops the animation after the timeout but accepts a late handoff', async () => {
     let complete!: () => void;
-    const pending = startKinetic(() => new Promise<void>((resolve) => { complete = resolve; }));
+    const pending = startKinetic(
+      () =>
+        new Promise<void>((resolve) => {
+          complete = resolve;
+        }),
+    );
     await vi.advanceTimersByTimeAsync(STARTUP_TIMEOUT);
     expect(retry().hidden).toBe(false);
     expect(screen().dataset.failed).toBe('true');
