@@ -43,7 +43,6 @@ export async function startLocalEditor(s: EditorState, id?: string) {
     inspector(s);
   }
 }
-
 async function attachLocalEditor(s: EditorState, initial: LocalDraft) {
   const { createLocalSimulation } = await import('./local-simulation.ts');
   const simulation = createLocalSimulation(s);
