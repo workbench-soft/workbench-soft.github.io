@@ -19,6 +19,12 @@ VERIFIED относится только к указанному vertical slice.
   Parts и Inspector. Ручная приёмка на Android и iOS и тест с новым игроком
   остаются открытыми.
 
+### 2026-12-14 AEDT — продолжение KUX (PARTIAL)
+
+- [#1982](https://github.com/workbench-soft/workbench-soft.github.io/pull/1982), [#1984](https://github.com/workbench-soft/workbench-soft.github.io/pull/1984), [#1987](https://github.com/workbench-soft/workbench-soft.github.io/pull/1987), [#1992](https://github.com/workbench-soft/workbench-soft.github.io/pull/1992) и [#1993](https://github.com/workbench-soft/workbench-soft.github.io/pull/1993) смержены: компактный ряд деталей, direct placement, захват и кадрирование, упрощённый HUD, общий Run/Pause и раскрытие подсказок.
+- [Games 49220804417](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49220804417) — проверки и deploy successful на `255732ab780e4b4966d15cda7b7741bee6d31f37`. [Mobile UX](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49220804401/job/151421754703) прошёл; другие browser shards (editor/authoring/collaboration) и [Firefox/WebKit](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49220804395) на том историческом срезе не прошли. Перепроверять новые результаты; свежая live-проверка и отдельное доказательство AutoHeal здесь не получены.
+- [KUX07–KUX11](mobile-ux-follow-up.md) — OPEN. Срез исходников `d586704a1229fe531133389a4f170d7acb6ee519`. Контекстные действия на поле, специальная регрессия первой миссии, реальный mobile performance, физические устройства, независимые playtests и приёмка последнего deploy остаются открытыми. Новая спецификация не является реализацией.
+
 ## W12 / P04, C04 — бюджеты соединений в custom missions (2026-12-11 AEDT)
 
 - [#1730](https://github.com/workbench-soft/workbench-soft.github.io/pull/1730): черновик принимает мастерскую с соединениями, хранит
