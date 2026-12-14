@@ -6,7 +6,9 @@ import { FrameSender, type FrameIdentity } from './machine-frame-sender.ts';
 import { fireMarks } from '../src/shared/machine-fire-state.ts';
 import { blowingParts } from '../src/shared/machine-air-marks.ts';
 
-type Outcome = { won: boolean; progress: number[]; signals: string[] };
+import type { DeliveryCheck } from '../src/shared/machine-delivery-checks.ts';
+
+type Outcome = { won: boolean; progress: number[]; signals: string[]; deliveryChecks?: readonly DeliveryCheck[] };
 export function runFrameIdentity(clock: RunTimebase, controlRev: number): FrameIdentity {
   return { runId: clock.runId, tick: clock.tick, controlRev, elapsedMs: clock.elapsedMs };
 }

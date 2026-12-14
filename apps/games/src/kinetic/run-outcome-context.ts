@@ -5,6 +5,8 @@ import { runEndReason, clearRunEnd } from './run-end-state.ts';
 import { localRunIssue } from './terrain-reason.ts';
 import { objectiveRows } from './objective-model.ts';
 import { announceMissionAttempt } from './mission-attempt-announcement.ts';
+import { currentDeliveryChecks } from './delivery-check-state.ts';
+import { deliveryCheckText } from './delivery-check-copy.ts';
 
 type Controls = { canControl: boolean; reset: () => void };
 
@@ -31,13 +33,17 @@ export function runOutcomeContext(s: EditorState, controls: Controls) {
   const attempt = attemptReturn(s, controls, !!s.localSend || s.member?.role === 'owner', end);
   if (s.phase === 'running' && !attempt) clearRunEnd(s);
   const progress = attempt?.progress ?? s.goalProgress;
+  const checks = attempt?.deliveryChecks ?? currentDeliveryChecks(s);
   const phase = attempt || end ? 'timeout' : s.phase;
   const reason = localRunIssue(attempt?.reason ?? end, s.level);
   const unmet =
     mission && phase === 'timeout'
       ? objectiveRows(mission, progress, false)
           .filter((row) => !row.done)
-          .map(({ index, label }) => ({ index, label }))
+          .map(({ index, label }) => {
+            const check = checks.find((item) => item.index === index);
+            return { index, label: check ? label + ' — ' + deliveryCheckText(check) : label };
+          })
       : [];
   announceMissionAttempt(mission && s.connected ? phase : 'edit');
   return { mission, attempt, progress, phase, reason, unmet };

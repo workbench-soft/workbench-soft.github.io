@@ -16,7 +16,7 @@ export function applyRunEvent(s: EditorState, msg: Extract<Incoming, { t: 'run-s
   s.won = msg.won;
   s.runControl = readRunControl(msg);
   s.signals = new Set(msg.signals);
-  updateGoalProgress(s, msg.progress);
+  updateGoalProgress(s, msg.progress, msg.deliveryChecks);
   syncRunOutbox(s);
   inspector(s);
   return true;

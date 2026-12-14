@@ -1,8 +1,11 @@
 import type { EditorState } from './state.ts';
+import type { DeliveryCheck } from '../shared/machine-delivery-checks.ts';
+import { currentDeliveryChecks } from './delivery-check-state.ts';
 
 type Controls = { canControl: boolean; reset: () => void };
 type Attempt = {
   level: number;
+  deliveryChecks: readonly DeliveryCheck[];
   progress: number[];
   controls: Controls;
   timer?: ReturnType<typeof setTimeout>;
@@ -23,7 +26,14 @@ export function attemptReturn(s: EditorState, controls: Controls, enabled: boole
   }
   if (s.connected && enabled && terminal) {
     if (!attempt) {
-      attempt = { level: s.level, progress: [...s.goalProgress], controls, sent: false, reason };
+      attempt = {
+        level: s.level,
+        progress: [...s.goalProgress],
+        deliveryChecks: [...currentDeliveryChecks(s)],
+        controls,
+        sent: false,
+        reason,
+      };
       attempts.set(s, attempt);
     }
     attempt.controls = controls;

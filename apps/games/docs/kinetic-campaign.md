@@ -56,7 +56,9 @@ In the first Gravity & Motion mission, both distinct ramps must physically
 contact the brass ball and its centre must enter the receiver during the run.
 The ramps can be placed at any legal position and angle; there is no hidden
 reference-placement radius. Repeating contact with one ramp never satisfies
-the two-ramp requirement.
+the two-ramp requirement. During a run the compact goal header reports the
+number of distinct ramps contacted and whether the ball is in the receiver.
+The failure summary preserves the actual checks after returning to editing.
 
 ## Hints, progress and replay
 
