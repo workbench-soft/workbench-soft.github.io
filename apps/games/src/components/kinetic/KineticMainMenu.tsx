@@ -1,6 +1,7 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
+import { useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { menuCopy } from '../../kinetic/menu-copy.ts';
-import { loadMenuData, type MenuData, type MenuDestination } from '../../kinetic/menu-data.ts';
+import type { MenuDestination } from '../../kinetic/menu-data.ts';
+import { useMenuData } from '../../kinetic/menu-data-hook.ts';
 import { launchMenuLesson, launchMenuMission, launchMenuWorkshop, menuEditorUrl } from '../../kinetic/menu-launch.ts';
 import { languageUrl, saveLanguage } from '../../kinetic/language-control.ts';
 import { kineticLang } from '../../kinetic/i18n/lang.ts';
@@ -17,19 +18,10 @@ import { navigateWithSoundtrack } from '../../kinetic/soundtrack-control.ts';
 export function KineticMainMenu({ editor }: { editor: URL }) {
   const t = menuCopy();
   const [section, setSection] = useMenuNavigation();
-  const [data, setData] = useState<MenuData>();
+  const data = useMenuData();
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
   const pending = useRef(false);
-  useEffect(() => {
-    let active = true;
-    void loadMenuData().then((value) => {
-      if (active) setData(value);
-    });
-    return () => {
-      active = false;
-    };
-  }, []);
   useLayoutEffect(() => {
     document.getElementById('menu-heading')?.focus();
   }, [section]);
