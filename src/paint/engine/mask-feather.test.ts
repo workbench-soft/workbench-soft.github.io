@@ -18,11 +18,13 @@ it('uses the mask owner document for blur probes and result canvases', () => {
   const source = createCanvas();
   const probe = createCanvas();
   const result = createCanvas();
+  const secondResult = createCanvas();
   const ownerDocument = {
     createElement: vi.fn()
       .mockReturnValueOnce(source)
       .mockReturnValueOnce(probe)
-      .mockReturnValueOnce(result),
+      .mockReturnValueOnce(result)
+      .mockReturnValueOnce(secondResult),
   } as unknown as Document;
   const mask = {
     width: 9,
@@ -31,6 +33,7 @@ it('uses the mask owner document for blur probes and result canvases', () => {
   } as HTMLCanvasElement;
 
   expect(featherMask(mask, 2)).toBe(result);
-  expect(ownerDocument.createElement).toHaveBeenCalledTimes(3);
+  expect(featherMask(mask, 3)).toBe(secondResult);
+  expect(ownerDocument.createElement).toHaveBeenCalledTimes(4);
   expect(context.drawImage).toHaveBeenCalledWith(mask, 0, 0);
 });
