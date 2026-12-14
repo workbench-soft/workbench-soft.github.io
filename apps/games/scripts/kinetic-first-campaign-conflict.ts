@@ -4,7 +4,13 @@ import type { Part } from '../src/shared/machine.ts';
 import { firstCampaignMovePoints, touchDrag } from './kinetic-first-campaign-gesture.ts';
 import { joinFreeWorkshop } from './kinetic-free-workshop-fixture.ts';
 import { historyNudge } from './kinetic-history-fixture.ts';
-import { historyPeers, historyState, historyView, watchHistory, type HistoryWatch } from './kinetic-history-observer.ts';
+import {
+  historyPeers,
+  historyState,
+  historyView,
+  watchHistory,
+  type HistoryWatch,
+} from './kinetic-history-observer.ts';
 import { historyCommit, historyReady } from './kinetic-history-support.ts';
 import type { CampaignMoveFaults } from './kinetic-first-campaign-move-route.ts';
 import { until } from './kinetic-smoke-helpers.ts';
@@ -61,7 +67,11 @@ export async function firstCampaignConflict(page: Page, watch: HistoryWatch, fau
       undefined,
       'edit',
     );
-    assert.notEqual(moved.command.commandId, held.command.commandId, 'Fresh touch is a new command, not a silent replay');
+    assert.notEqual(
+      moved.command.commandId,
+      held.command.commandId,
+      'Fresh touch is a new command, not a silent replay',
+    );
     assert.equal(moved.command.expectedRev, foreign.after.rev);
     const saved = moved.after.design.parts.find((item) => item.id === part.id);
     assert.ok(saved && Math.hypot(saved.x - current.x, saved.y - current.y) > 10);
