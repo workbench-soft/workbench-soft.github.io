@@ -1,10 +1,12 @@
-import type { FeedbackState } from '../../kinetic/feedback-model.ts';
+import { connectedFeedback, type FeedbackState } from '../../kinetic/feedback-model.ts';
 import { sessionPanelCopy } from './session-panel-copy.ts';
 
 export function SessionFeedback({ status, people }: Pick<FeedbackState, 'status' | 'people'>) {
   return (
     <>
-      <output id="status">{status}</output>
+      <output id="status" data-connected={connectedFeedback(status)}>
+        {status}
+      </output>
       <span id="people">{people}</span>
     </>
   );

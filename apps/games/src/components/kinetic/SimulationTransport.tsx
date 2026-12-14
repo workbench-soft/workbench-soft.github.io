@@ -58,7 +58,21 @@ export function SimulationTransport({ model, onAction, run, onStep, onSpeed, onT
           aria-label={t.stepAria}
           onClick={() => run.step && onStep()}
         >
-          {t.step}
+          <span class="step-caption">{t.step}</span>
+          <svg
+            class="step-icon"
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="m6 5 10 7-10 7V5Zm13 0v14" />
+          </svg>
         </button>
         <RunOptions model={run} onSpeed={onSpeed} onTiming={onTiming} />
         <button
