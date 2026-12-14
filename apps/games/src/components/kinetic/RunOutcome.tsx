@@ -28,7 +28,7 @@ export function RunOutcome({ model, copy, mission, unmet, reason, editing, onFix
     <div class="run-outcome-wrap">
       {model?.kind === 'timeout' && (
         <section class="run-outcome" lang={copy.lang} aria-labelledby="run-outcome-title">
-          {mission ? (
+          {mission || reason ? (
             <MissionAttemptStatus won={false} id="run-outcome-title" />
           ) : (
             <h2 id="run-outcome-title">{copy.title}</h2>
@@ -39,7 +39,11 @@ export function RunOutcome({ model, copy, mission, unmet, reason, editing, onFix
               {copy.progress.replace('{done}', String(model.done)).replace('{total}', String(model.total))}
             </p>
           )}
-          {!!unmet?.length && <ul>{unmet.map((label, index) => <li key={index}>{label}</li>)}</ul>}
+          {!!unmet?.length && (
+            <ul>
+              {unmet.map((label, index) => <li key={index}>{label}</li>)}
+            </ul>
+          )}
           {editing && <p>{copy.fixed}</p>}
           {model.viewer ? (
             <p>{copy.viewer}</p>

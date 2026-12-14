@@ -20,6 +20,18 @@ describe('Automatic return to editing', () => {
     expect(attemptReturn(s, controls, true)).toBeUndefined();
   });
 
+  it('returns a proven stopped run, unlike a manual pause', () => {
+    vi.useFakeTimers();
+    const s = { connected: true, phase: 'paused', level: 0, goalProgress: [] } as unknown as EditorState;
+    const controls = { canControl: true, reset: vi.fn() };
+    expect(attemptReturn(s, controls, true)).toBeUndefined();
+    attemptReturn(s, controls, true, 'run-settled');
+    vi.advanceTimersByTime(1400);
+    expect(controls.reset).toHaveBeenCalledOnce();
+    s.phase = 'edit';
+    expect(attemptReturn(s, controls, true)?.reason).toBe('run-settled');
+  });
+
   it('does not reset a win, manual pause, viewer or manually handled timeout', () => {
     vi.useFakeTimers();
     const s = { connected: true, phase: 'timeout', level: 0, goalProgress: [] } as unknown as EditorState;

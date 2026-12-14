@@ -3,7 +3,7 @@ import { RunOutcome } from '../components/kinetic/RunOutcome.tsx';
 import { getLevel } from '../shared/machine-levels.ts';
 import type { EditorState } from './state.ts';
 import { runOutcomeCopy, runOutcomeModel, type RetryState } from './run-outcome-model.ts';
-import { attemptReturn, cancelAttemptReturn } from './attempt-return.ts';
+import { attemptReturn, cancelAttemptReturn, dismissAttemptDetails } from './attempt-return.ts';
 import { runEndReason, clearRunEnd } from './run-end-state.ts';
 import { localRunIssue } from './terrain-reason.ts';
 import { objectiveRows } from './objective-model.ts';
@@ -69,7 +69,7 @@ export function updateRunOutcome(s: EditorState, controls: Controls) {
   announceMissionAttempt(mission && s.connected ? phase : 'edit');
   const model = runOutcomeModel({
     connected: s.connected,
-    phase,
+    phase: attempt?.dismissed && s.phase === 'edit' ? 'edit' : phase,
     canControl: controls.canControl,
     done: progress.length,
     total: mission?.goals.length ?? 0,
@@ -91,6 +91,7 @@ export function updateRunOutcome(s: EditorState, controls: Controls) {
       onFix: () => {
         cancelAttemptReturn(s);
         if (s.phase !== 'edit') controls.reset();
+        else dismissAttemptDetails(s);
         s.board.focus({ preventScroll: true });
         settle(s, retry, 'fixed', controls);
         retry.timer = setTimeout(() => retry.state === 'fixed' && settle(s, retry, 'idle', controls), 6_000);

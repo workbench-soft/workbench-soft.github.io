@@ -8,6 +8,7 @@ type Attempt = {
   timer?: ReturnType<typeof setTimeout>;
   sent: boolean;
   reason?: string;
+  dismissed?: boolean;
 };
 const attempts = new WeakMap<EditorState, Attempt>();
 
@@ -30,8 +31,11 @@ export function attemptReturn(s: EditorState, controls: Controls, enabled: boole
       const current = attempt;
       current.timer = setTimeout(() => {
         current.timer = undefined;
-        if (attempts.get(s) !== current || !s.connected || (s.phase !== 'timeout' && !(s.phase === 'paused' && current.reason)) || s.level !== current.level ||
-          !current.controls.canControl || current.sent) return;
+        const stillEnded = s.phase === 'timeout' || (s.phase === 'paused' && !!current.reason);
+        if (
+          attempts.get(s) !== current || !s.connected || !stillEnded ||
+          s.level !== current.level || !current.controls.canControl || current.sent
+        ) return;
         current.sent = true;
         current.controls.reset();
       }, 1400);
@@ -46,4 +50,9 @@ export function cancelAttemptReturn(s: EditorState) {
   clearTimeout(attempt.timer);
   attempt.timer = undefined;
   attempt.sent = true;
+}
+
+export function dismissAttemptDetails(s: EditorState) {
+  const attempt = attempts.get(s);
+  if (attempt) attempt.dismissed = true;
 }
