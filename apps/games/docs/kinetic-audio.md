@@ -7,8 +7,10 @@ edit clicks, signals and victory. Music controls the soundtrack. New browsers st
 the current Master and Effects levels. It is unavailable when either
 channel is at 0%, sound is off or playback cannot start.
 
-Use the note button and the music slider in the main menu or the workshop header.
-The button remembers the last audible music level. Turning on music from the
+Open the note button in the main menu or workshop header to reveal the vertical
+music slider and a separate mute toggle underneath. Click the note again, click
+outside or press Escape to close the panel. Opening it does not change music.
+The mute toggle remembers the last audible music level. Turning on music from the
 quick control also enables the sound mixer if it was off. Pause and reset keep
 the workshop soundtrack playing. The menu and workshop each rotate their own
 recordings from the Cloudflare CDN. The browser starts music after interaction.
