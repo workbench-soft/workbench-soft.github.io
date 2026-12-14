@@ -72,7 +72,7 @@ const features: Arch['features'] = {
   'Lumiere as the default player':
     'OpenActivity on Android takes each video and music file and passes the read grant to the player. On the desktop the installer registers the types, and the page takes the file once from /luna/opened and plays it from its own folder.',
   'Four home destinations and a content filter':
-    'Destination and media-type filter are independent state. Device folder traversal keeps matching files and their ancestor folders, and the filter also scopes Play all and Shuffle all.',
+    'Destination and media-type filter are independent state. Device folder traversal keeps matching files and their ancestor folders, and the filter also scopes Play all and Shuffle all. The destination and content-type selectors are separate outlined controls with an 8-unit gap; focus remains distinct from selection.',
   'Headset seeking':
     'Next/Previous seek within music, audiobooks and films; on-screen song controls still change tracks. The shared seek policy maps delivered directional media commands to short or accelerating steps, stops repeating on release and keeps the fixed preference in settings. Choose Auto, 5, 10 or 30 seconds directly in More actions.',
 };
