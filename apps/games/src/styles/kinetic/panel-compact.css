@@ -2,7 +2,7 @@
   --panel-notice-band: 52px;
   --compact-dock-height: 0px;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: var(--panel-rail) minmax(0, 1fr) auto var(--compact-dock-height);
+  grid-template-rows: auto minmax(0, 1fr) auto var(--compact-dock-height);
 }
 
 .studio-layout[data-layout='compact'][data-open-panel='library'] {
