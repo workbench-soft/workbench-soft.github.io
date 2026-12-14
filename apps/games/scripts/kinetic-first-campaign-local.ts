@@ -92,7 +92,8 @@ export async function firstCampaignLocalTouch(browser: Browser, origin: string) 
     await localSaved(page);
     assert.deepEqual(await localRunDraft(page), moved, 'Reload preserves the moved local part');
     await runShot(page, 'kux08-first-campaign-local');
-    assert.equal(sockets, 0); assert.deepEqual(errors, []);
+    assert.equal(sockets, 0);
+    assert.deepEqual(errors, []);
   } finally {
     await context.close();
   }
