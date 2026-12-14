@@ -22,10 +22,15 @@ export async function startupSmoke(browser: Browser, origin: string) {
         assert.equal(await page.locator('[data-startup-retry]').isVisible(), false);
         const animations = await page
           .locator('.startup-gear')
-          .evaluateAll((gears) => gears.map((gear) => getComputedStyle(gear).animationName));
+          .evaluateAll((gears) => gears.map((gear) => {
+            const style = getComputedStyle(gear);
+            return [style.animationName, style.animationDuration, style.animationIterationCount];
+          }));
         assert.deepEqual(
           animations,
-          reducedMotion === 'reduce' ? ['none', 'none'] : ['kinetic-startup-drive', 'kinetic-startup-driven'],
+          reducedMotion === 'reduce'
+            ? [['none', '0s', '1'], ['none', '0s', '1']]
+            : [['kinetic-startup-drive', '4.8s', 'infinite'], ['kinetic-startup-driven', '3.6s', 'infinite']],
         );
       }
     } finally {
