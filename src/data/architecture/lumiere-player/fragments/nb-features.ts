@@ -2,7 +2,7 @@ import type { Arch } from '../../types';
 
 const features: Arch['features'] = {
   'Direct folder browsing and playback':
-    'USB-mapper åpnes gjennom filsystemet i Android, og libVLC blar i SMB-delingene. Den lagrede NAS-listen blir på enheten, utenfor Android-sikkerhetskopien. Treoppdateringen lagrer et eget øyeblikksbilde av åpne mappe-ID-er og fokus i enhetsinnstillingene (Android) eller lokal lagring (webOS og datamaskin). Bare disse grenene gjenåpnes, og utdaterte automatiske åpninger ignoreres.',
+    'USB-mapper åpnes gjennom filsystemet i Android, og libVLC blar i SMB-delingene. Den lagrede NAS-listen blir på enheten, utenfor Android-sikkerhetskopien. Treoppdateringen lagrer et eget øyeblikksbilde av åpne mappe-ID-er og fokus i enhetsinnstillingene (Android) eller lokal lagring (webOS og datamaskin). Bare disse grenene gjenåpnes, og utdaterte automatiske åpninger ignoreres. Hvis målet mangler i det bufrede treet, oppdateres listen én gang. Musikkvisningen på iPhone oppretter en midlertidig rad fra den aktive køen uten å endre biblioteket.',
   Resume:
     'Spilleren lagrer hver posisjon i SQLite hvert 5. sekund og ved avslutning. Fillisten leser samme tabell for linjen under hver fil.',
   'Subtitles and audio':
