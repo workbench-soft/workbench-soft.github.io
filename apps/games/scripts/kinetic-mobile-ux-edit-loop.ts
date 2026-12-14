@@ -3,7 +3,7 @@ import type { Page } from 'playwright';
 import { historyState, type HistoryWatch } from './kinetic-history-observer.ts';
 import { historyCommit, historySaved } from './kinetic-history-support.ts';
 import { groupPoint } from './kinetic-group-support.ts';
-import { closePanels, openPanel, panelExpanded } from './kinetic-panel-smoke-support.ts';
+import { closePanels, openPanel, panelExpanded, visibleControl } from './kinetic-panel-smoke-support.ts';
 import { mobileBoardTarget, moveAfterRun, resetMobileView } from './kinetic-mobile-ux-pointer.ts';
 
 export async function mobileUxEditLoop(page: Page, watch: HistoryWatch, touch: boolean) {
@@ -24,6 +24,7 @@ export async function mobileUxEditLoop(page: Page, watch: HistoryWatch, touch: b
   await resetMobileView(page);
   const selected = await groupPoint(page, relay);
   await mobileBoardTarget(page, selected, 'Placed relay receives selection input');
+  await visibleControl(page, page.locator('#play'));
   await tap(selected.x, selected.y);
   await openPanel(page, 'inspector');
   assert.equal(await page.locator('#part-picker').inputValue(), relay.id);
