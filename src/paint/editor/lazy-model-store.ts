@@ -2,7 +2,10 @@ import { createCorrectionLoader } from '../engine/color-correction-loader.js';
 import { modelCacheKey } from '../engine/model-config.js';
 
 type Store = ReturnType<typeof import('../engine/model-store.js').createModelStore>;
-type EditorStore = Pick<Store, 'modelKey' | 'openModelCache' | 'detectModelStorage' | 'getModelBytes' | 'getRuntimeFiles'>;
+type EditorStore = Pick<
+  Store,
+  'modelKey' | 'openModelCache' | 'detectModelStorage' | 'getModelBytes' | 'getRuntimeFiles'
+>;
 
 // The cache key is synchronous; all heavyweight storage operations are already asynchronous.
 export function createLazyModelStore(origin: string, importer: () => Promise<EditorStore>): EditorStore {
