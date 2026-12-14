@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { digest, draw } from './paint-browser-collaboration-utils.mjs';
-import { waitRoomPixels, waitRoomSaved } from './paint-browser-authenticated-ui.mjs';
+import { waitRoomSaved } from './paint-browser-authenticated-ui.mjs';
+import { waitRoomPixels } from './paint-browser-authenticated-pixels.mjs';
 
 export async function verifyAuthorizedOffline({ owner, editor, service, serviceOrigin, content }) {
   await service.stop();
