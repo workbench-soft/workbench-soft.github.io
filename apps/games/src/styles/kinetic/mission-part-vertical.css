@@ -11,7 +11,8 @@
   > .workbench {
   grid-column: 2;
 }
-.studio-layout[data-layout='compact'][data-open-panel='library'] > #library-panel:has(.mission-part-rail):not(:has(#mission-part-detail)) {
+.studio-layout[data-layout='compact'][data-open-panel='library']
+  > #library-panel:has(.mission-part-rail):not(:has(#mission-part-detail)) {
   grid-column: 1;
   grid-row: 2 / 4;
   border-block-start: 0;
@@ -49,6 +50,15 @@
   padding: var(--wbs-spacing-xs);
   width: var(--wbs-size-android-touch-minimum);
   min-height: var(--wbs-size-android-touch-minimum);
+  font-size: var(--wbs-size-icon-large);
+}
+.studio-layout[data-layout='compact'] #library-panel:has(.mission-part-rail):not(:has(#mission-part-detail))
+  #close-library {
+  font-size: 0;
+}
+.studio-layout[data-layout='compact'] #library-panel:has(.mission-part-rail):not(:has(#mission-part-detail))
+  #close-library::before {
+  content: '×';
   font-size: var(--wbs-size-icon-large);
 }
 .studio-layout[data-layout='compact'] #library-panel:has(.mission-part-rail):not(:has(#mission-part-detail)) .panel-body {
