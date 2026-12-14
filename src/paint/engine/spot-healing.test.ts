@@ -26,8 +26,7 @@ describe('Paint R03 spot healing', () => {
 
   it('preserves a sharp boundary on a textured, clipped donor search', () => {
     const pattern = (x: number, y: number): RGBA => {
-      const texture = (y % 3) * 12;
-      return x < 32 ? [50 + texture, 65, 80, 255] : [180 + texture, 140, 115, 255];
+      return x < 32 ? [50 + (y % 3) * 12, 65, 80, 255] : [180 + (y % 3) * 12, 140, 115, 255];
     };
     const raster = testRaster((x, y) => (near(x, y) ? blemish : pattern(x, y)));
     const clean = testRaster(pattern);
