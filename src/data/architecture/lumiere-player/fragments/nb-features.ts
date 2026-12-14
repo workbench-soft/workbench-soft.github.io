@@ -17,7 +17,7 @@ const features: Arch['features'] = {
   'Touch on a phone':
     'Et lag for bevegelser over videoen gjør trykk og dra til hopp, søk, lysstyrke og volum. Fjernkontrollen på TV-en går forbi dette laget.',
   'Panel buttons':
-    'Det valgte settet ligger i spillerinnstillingene på enheten. Spilleren bygger knapperaden fra det, og libVLC skalerer bildet.',
+    'Det valgte settet ligger i spillerinnstillingene på enheten. Spilleren bygger knapperaden fra det, og libVLC skalerer bildet. Android filtrerer det lagrede knappevalget; den felles webOS- og skrivebordssiden filtrerer kontrollene som er plassert på verktøylinjen. Menyen åpnes ved utløseren og lukkes uten å aktivere underliggende kontroller.',
   'Sponsor skip':
     'Spilleren leser SponsorBlock-kapitlene i filen, eller spør SponsorBlock-API-et med en hash av video-ID-en. libVLC hopper så over hvert segment.',
   'Phone speaker':

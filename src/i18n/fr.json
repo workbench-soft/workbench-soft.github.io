@@ -2037,7 +2037,7 @@
             ],
             [
               "Boutons du lecteur",
-              "Les commandes compactes laissent plus de place au film. Les actions secondaires sont dans …, avec les boutons épinglés et leur ordre enregistrés. Bas passe à la rangée suivante et masque le panneau depuis la dernière rangée."
+              "Les commandes compactes laissent plus de place au film. Les actions secondaires sont dans …, avec les boutons épinglés et leur ordre enregistrés. Bas passe à la rangée suivante et masque le panneau depuis la dernière rangée. Le menu s’ouvre près de son bouton et se ferme avec X, Retour/Échap ou un clic ou appui extérieur. Seules les actions absentes de la barre y figurent. Épingler un bouton le retire du menu, le désépingler l’y remet."
             ],
             [
               "Ignorer les sponsors",

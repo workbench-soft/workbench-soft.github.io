@@ -6,6 +6,10 @@ description: Browse series and seasons, resume audiobooks and recognize file typ
 
 [App catalog](/apps/) · [Lumiere project](/#lumiere-player)
 
+## Playback controls and More actions
+
+On Android, Google TV, LG webOS, Windows and macOS, open … beside the playback controls. The popup contains only actions not already in the toolbar, including when the toolbar scrolls. Close it with X, Back/Escape or a click or tap outside. Where the panel can be customized, Choose player buttons moves controls between the toolbar and popup; fixed audiobook seek buttons are not repeated.
+
 ## Series and Continue Watching
 
 Open Series and select a show or season to browse its episodes; selecting a folder does not start playback. Continue Watching groups history by show and opens its last watched season, including after its last episode finishes. Choose an episode explicitly to start or resume it. Android and Google TV open the indexed season list, or the actual folder for recognized direct-play episodes. LG webOS and desktop open the season folder. Older Android document-provider history with no recorded parent may not be resolvable.

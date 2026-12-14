@@ -6,6 +6,10 @@ description: Séries, livres audio, recherche de position et formats sur télép
 
 [Catalogue](/apps/) · [Lumiere](/fr/#lumiere-player)
 
+## Commandes de lecture et autres actions
+
+Sur Android, Google TV, LG webOS, Windows et macOS, ouvrez … près des commandes de lecture. Le menu ne montre que les actions absentes de la barre, même si celle-ci défile. Fermez-le avec X, Retour/Échap ou un clic ou appui extérieur. Quand la barre est personnalisable, la sélection des boutons déplace les actions entre barre et menu ; les commandes fixes de recherche dans un livre audio ne sont pas répétées.
+
 ## Séries et reprise
 
 Ouvrez une série ou une saison pour parcourir ses épisodes ; un dossier ne lance pas la lecture. La reprise regroupe l’historique par série et ouvre la dernière saison regardée, même après le dernier épisode. Sélectionnez un épisode explicitement. Android/Google TV ouvre la saison indexée ou le dossier reconnu des épisodes lus directement ; webOS et ordinateur ouvrent le dossier. Un ancien historique Android sans dossier parent peut être irrésolvable. Films et livres audio reprennent normalement. X et confirmation retirent un élément et réinitialisent sa position.
