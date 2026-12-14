@@ -10,7 +10,7 @@ const features: Arch['features'] = {
   'Subtitles and audio':
     'libVLC viser de innebygde sporene og undertekstfilene i mappen. Tekstundertekster leses som UTF-8, ellers som Windows-1251.',
   Controls:
-    'Spilleren styrer hoppene og farten i libVLC. En kømodul holder rekkefølgen, tilfeldig avspilling og gjentakelse.',
+    'Spilleren styrer hoppene og farten i libVLC. En kømodul holder rekkefølgen, tilfeldig avspilling og gjentakelse. Android lagrer musikkens shuffle, gjentakelse og lydhastighet i SharedPreferences; lydbokkøer slår midlertidig av shuffle og gjentakelse uten å overskrive lagrede musikkmoduser. iOS lagrer shuffle, gjentakelse og bokhastighet i UserDefaults; webOS og skrivebord lagrer moduser, hastighet og lokalt volum i localStorage. Spillerens lokale volum er atskilt fra systemvolumet.',
   Updates:
     'Ved oppstart leser APK-en den nyeste utgivelsen på GitHub og laster ned en nyere APK. Android-installasjonen ber så om bekreftelse.',
   Ads: 'AdMob viser banneret på telefonen etter samtykkeskjemaet fra Google. Én sjekk skjuler det etter kjøp av Fjern reklame eller Pro, og TV-en viser ikke reklame.',

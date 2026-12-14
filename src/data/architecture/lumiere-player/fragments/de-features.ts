@@ -10,7 +10,7 @@ const features: Arch['features'] = {
   'Subtitles and audio':
     'libVLC listet die eingebetteten Spuren und die Untertiteldateien im Ordner. Text-Untertitel gelten als UTF-8 und sonst als Windows-1251.',
   Controls:
-    'Der Player steuert in libVLC die Sprünge und das Tempo. Ein Warteschlangen-Modul hält Reihenfolge, Zufall und Wiederholung.',
+    'Der Player steuert in libVLC die Sprünge und das Tempo. Ein Warteschlangen-Modul hält Reihenfolge, Zufall und Wiederholung. Android speichert Zufall, Wiederholung und Audiotempo in SharedPreferences; Hörbuchwarteschlangen schalten Zufall und Wiederholung vorübergehend aus, ohne die gespeicherten Musikeinstellungen zu überschreiben. iOS speichert Zufall, Wiederholung und Hörbuchtempo in UserDefaults; webOS und Desktop speichern Modi, Tempo und lokale Lautstärke in localStorage. Die lokale Player-Lautstärke ist von der Systemlautstärke getrennt.',
   Updates:
     'Beim Start liest die APK das neueste Release auf GitHub und lädt eine neuere APK. Der Android-Installer fragt dann nach der Bestätigung.',
   Ads: 'AdMob zeigt das Banner auf dem Handy nach Googles Einwilligungsformular. Eine Prüfung blendet es nach dem Kauf von Werbung entfernen oder Pro aus, und ein TV zeigt keins.',
