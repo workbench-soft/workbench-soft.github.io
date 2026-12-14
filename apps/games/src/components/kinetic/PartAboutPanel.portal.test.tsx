@@ -30,7 +30,9 @@ describe('Part About portal keyboard ownership', () => {
       if (focus === 'body') close.blur();
       const target = focus === 'body' ? document.body : close;
       const event = new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true });
-      act(() => target.dispatchEvent(event));
+      act(() => {
+        target.dispatchEvent(event);
+      });
       expect(event.defaultPrevented).toBe(true);
       expect(onClose).toHaveBeenCalledOnce();
       expect(outer).not.toHaveBeenCalled();
