@@ -60,3 +60,24 @@ canvas {
   inset: 0;
   pointer-events: none;
 }
+#imageImportFeedback {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 8;
+  pointer-events: none;
+}
+#imageImportFeedback[data-loading] {
+  display: grid;
+  gap: 4px;
+  padding: 8px;
+  background: var(--panel);
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+@media (prefers-reduced-motion: reduce) {
+  #imageImportProgress {
+    display: none;
+  }
+}

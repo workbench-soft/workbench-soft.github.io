@@ -19,6 +19,10 @@ only, subject to existing permissions. Cancel and failed decoding leave history
 unchanged. Successful replacements use the new Recent identity and preserve the
 previous document and its undo history, subject to the existing history budget.
 For multiple files the first replacement sets the canvas; the rest are layers.
+The import module owns a single in-flight image operation and shows an accessible,
+nonmodal indeterminate progress bar while decoding, archiving and applying it.
+The existing canvas editing limit remains in place until the bounded, full-resolution
+[tiled large-image pipeline](../specs/paint-large-image-import.md) is implemented and verified.
 
 ## Tilt Shift
 
