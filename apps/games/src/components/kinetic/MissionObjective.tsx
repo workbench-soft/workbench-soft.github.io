@@ -28,11 +28,13 @@ type Props = {
   onSkip?: () => boolean;
 };
 
+const emptyChecks: readonly DeliveryCheck[] = [];
+
 export function MissionObjective({
   level,
   mission,
   progress,
-  checks = [],
+  checks = emptyChecks,
   won,
   canReplay,
   onReplay,
