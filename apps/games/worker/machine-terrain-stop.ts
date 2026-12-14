@@ -1,3 +1,5 @@
+import { passiveRunEnd } from '../src/shared/machine-passive-run-end.ts';
+import type { Blueprint } from '../src/shared/machine.ts';
 import { getLevel } from '../src/shared/machine-levels.ts';
 import { terrainFailureCode } from '../src/shared/machine-terrain-failure-code.ts';
 import type { MachineSimulation } from './machine-simulation.ts';
@@ -18,6 +20,12 @@ export function stopOnTerrainFailure(sim: MachineSimulation, level: number, hook
 }
 
 // After a batch of steps: the timeout ends the run, or a terrain failure does.
-export function stopAfterSteps(sim: MachineSimulation, level: number, hooks: RunHooks): boolean {
-  return (sim.clock.expired && stopFinishedRun(sim, hooks)) || stopOnTerrainFailure(sim, level, hooks);
+export function stopAfterSteps(sim: MachineSimulation, level: number, hooks: RunHooks, design?: Blueprint): boolean {
+  if ((sim.clock.expired && stopFinishedRun(sim, hooks)) || stopOnTerrainFailure(sim, level, hooks)) return true;
+  const code = design && passiveRunEnd(sim.live, design, getLevel(level), sim.clock.tick);
+  if (!code) return false;
+  sim.stop();
+  hooks.broadcast({ t: 'notice', message: code });
+  hooks.changed();
+  return true;
 }

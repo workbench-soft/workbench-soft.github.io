@@ -1,3 +1,4 @@
+import { rememberRunEnd, clearRunEnd } from './run-end-state.ts';
 import { completedGoals } from '../shared/machine-objectives.ts';
 import { updateGoalProgress } from './goal-progress.ts';
 import { updateSignalStatus } from './signal-status.ts';
@@ -29,6 +30,8 @@ export function showLocalRun(s: EditorState, run: LocalRun, committed = false) {
   s.phase = run.phase;
   s.won = won;
   s.runControl = run.runId ? { runId: run.runId, switchRevision: run.events.length } : undefined;
+  if (run.phase === 'paused') rememberRunEnd(s, run.terrainNotice);
+  else clearRunEnd(s);
   Object.assign(runClient(s), {
     capabilities: RUN_CAPABILITIES,
     view: {

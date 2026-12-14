@@ -80,7 +80,7 @@ export class MachineSimulation {
       hooks.victory();
       return;
     }
-    if (stopAfterSteps(this, level, hooks)) return;
+    if (stopAfterSteps(this, level, hooks, design)) return;
     if (++this.frameCallbacks % RUN_FRAME_CALLBACKS === 0) {
       const identity = runFrameIdentity(this.clock, this.controlRev);
       this.frames.send(this.live, this.outcome, identity, hooks.broadcast, hooks.frameBudget?.());

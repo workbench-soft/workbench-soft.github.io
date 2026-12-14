@@ -7,20 +7,22 @@ type Attempt = {
   controls: Controls;
   timer?: ReturnType<typeof setTimeout>;
   sent: boolean;
+  reason?: string;
 };
 const attempts = new WeakMap<EditorState, Attempt>();
 
 // Keep the final goal evidence after reset, but never reset a win or a manual pause.
-export function attemptReturn(s: EditorState, controls: Controls, enabled: boolean) {
+export function attemptReturn(s: EditorState, controls: Controls, enabled: boolean, reason?: string) {
   let attempt = attempts.get(s);
-  if (!s.connected || !enabled || attempt?.level !== s.level || !['timeout', 'edit'].includes(s.phase)) {
+  const terminal = s.phase === 'timeout' || (s.phase === 'paused' && !!reason);
+  if (!s.connected || !enabled || attempt?.level !== s.level || (!terminal && s.phase !== 'edit')) {
     clearTimeout(attempt?.timer);
     attempts.delete(s);
     attempt = undefined;
   }
-  if (s.connected && enabled && s.phase === 'timeout') {
+  if (s.connected && enabled && terminal) {
     if (!attempt) {
-      attempt = { level: s.level, progress: [...s.goalProgress], controls, sent: false };
+      attempt = { level: s.level, progress: [...s.goalProgress], controls, sent: false, reason };
       attempts.set(s, attempt);
     }
     attempt.controls = controls;
@@ -28,7 +30,7 @@ export function attemptReturn(s: EditorState, controls: Controls, enabled: boole
       const current = attempt;
       current.timer = setTimeout(() => {
         current.timer = undefined;
-        if (attempts.get(s) !== current || !s.connected || s.phase !== 'timeout' || s.level !== current.level ||
+        if (attempts.get(s) !== current || !s.connected || (s.phase !== 'timeout' && !(s.phase === 'paused' && current.reason)) || s.level !== current.level ||
           !current.controls.canControl || current.sent) return;
         current.sent = true;
         current.controls.reset();

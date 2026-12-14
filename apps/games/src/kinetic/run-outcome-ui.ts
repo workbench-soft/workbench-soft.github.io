@@ -4,6 +4,8 @@ import { getLevel } from '../shared/machine-levels.ts';
 import type { EditorState } from './state.ts';
 import { runOutcomeCopy, runOutcomeModel, type RetryState } from './run-outcome-model.ts';
 import { attemptReturn, cancelAttemptReturn } from './attempt-return.ts';
+import { runEndReason, clearRunEnd } from './run-end-state.ts';
+import { localRunIssue } from './terrain-reason.ts';
 import { objectiveRows } from './objective-model.ts';
 import { announceMissionAttempt } from './mission-attempt-announcement.ts';
 
@@ -55,9 +57,12 @@ export function updateRunOutcome(s: EditorState, controls: Controls) {
   const retry = retryOf(s);
   advanceRetry(s, retry, controls);
   const mission = getLevel(s.level);
-  const attempt = attemptReturn(s, controls, !!s.localSend || s.member?.role === 'owner');
+  const end = runEndReason(s);
+  const attempt = attemptReturn(s, controls, !!s.localSend || s.member?.role === 'owner', end);
+  if (s.phase === 'running' && !attempt) clearRunEnd(s);
   const progress = attempt?.progress ?? s.goalProgress;
-  const phase = attempt ? 'timeout' : s.phase;
+  const phase = attempt || end ? 'timeout' : s.phase;
+  const reason = localRunIssue(attempt?.reason ?? end, s.level);
   const unmet = mission && phase === 'timeout'
     ? objectiveRows(mission, progress, false).filter((row) => !row.done).map((row) => row.label)
     : [];
@@ -71,7 +76,7 @@ export function updateRunOutcome(s: EditorState, controls: Controls) {
     hasHint: typeof document !== 'undefined' && !!document.getElementById('mission-hint'),
     retry: retry.state,
   });
-  const key = JSON.stringify([s.level, model ?? null, unmet, s.phase]);
+  const key = JSON.stringify([s.level, model ?? null, unmet, s.phase, reason]);
   const mount = document.getElementById('run-outcome-panel');
   if (!mount || rendered.get(s) === key) return;
   rendered.set(s, key);
@@ -81,6 +86,7 @@ export function updateRunOutcome(s: EditorState, controls: Controls) {
       mission: !!mission,
       copy: runOutcomeCopy(),
       unmet,
+      reason,
       editing: s.phase === 'edit',
       onFix: () => {
         cancelAttemptReturn(s);
