@@ -28,11 +28,7 @@ export function validWorldReceipts(commands: unknown, receipts: unknown, rev: nu
   }
 }
 
-export function appendWorldReceipt(
-  commands: string[] = [],
-  receipts: EditReceipt[] = [],
-  receipt: EditReceipt,
-) {
+export function appendWorldReceipt(commands: string[] = [], receipts: EditReceipt[] = [], receipt: EditReceipt) {
   const ids = [...commands, receipt.commandId].slice(-WORLD_RECEIPT_LIMIT);
   return {
     commands: ids,

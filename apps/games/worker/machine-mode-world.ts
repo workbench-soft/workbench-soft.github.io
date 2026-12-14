@@ -1,23 +1,15 @@
 import { applyEdit, type Command } from '../src/shared/machine-commands.ts';
-import { EDIT_COMMAND, editFingerprint, parseEditEnvelope, type EditReject } from '../src/shared/machine-edit-envelope.ts';
+import { EDIT_COMMAND, editFingerprint, parseEditEnvelope } from '../src/shared/machine-edit-envelope.ts';
 import { isHistoryType } from '../src/shared/machine-history-command.ts';
 import { updateCompetitor } from '../src/shared/machine-mode-competition.ts';
 import type { ModeContext } from './machine-mode-context.ts';
 import { socketsOf } from './machine-mode-context.ts';
 import { saveMode, type ModeRuntime, type ModeWorld } from './machine-mode-store.ts';
 import { modeNotice, worldSnapshot } from './machine-mode-publish.ts';
-
 import { appendWorldReceipt } from './machine-mode-world-receipts.ts';
 
-function reject(
-  ctx: ModeContext,
-  ws: WebSocket,
-  commandId: string | undefined,
-  rev: number,
-  code: string,
-  reason: EditReject['reason'] = 'invalid',
-) {
-  if (commandId) ctx.peers.send({ t: 'edit-reject', commandId, rev, reason }, ws);
+function reject(ctx: ModeContext, ws: WebSocket, commandId: string | undefined, rev: number, code: string) {
+  if (commandId) ctx.peers.send({ t: 'edit-reject', commandId, rev, reason: 'invalid' }, ws);
   modeNotice(ctx, ws, code);
 }
 
@@ -70,7 +62,7 @@ export async function worldEdit(
   const journal =
     commandId && fingerprint
       ? appendWorldReceipt(world.commands, world.receipts, { commandId, fingerprint, rev })
-      : { commands: world.commands, receipts: world.receipts };
+      : { ...(world.commands ? { commands: world.commands } : {}), ...(world.receipts ? { receipts: world.receipts } : {}) };
   const next: ModeWorld = { design, rev, ...journal };
   const state = {
     ...runtime.state,
