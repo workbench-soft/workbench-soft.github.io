@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import { digest, draw } from './paint-browser-collaboration-utils.mjs';
 import { drag } from './paint-browser-move.mjs';
-import { joinRoom, roomInvite, waitRoomPixels } from './paint-browser-authenticated-ui.mjs';
+import { joinRoom, roomInvite } from './paint-browser-authenticated-ui.mjs';
+import { waitRoomPixels } from './paint-browser-authenticated-pixels.mjs';
 import { verifyCachedExport } from './paint-browser-authenticated-export.mjs';
 
 export async function verifyAuthorizedViewer(page) {

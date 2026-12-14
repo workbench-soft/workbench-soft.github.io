@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { digest, draw } from './paint-browser-collaboration-utils.mjs';
-import { joinRoom, roomInvite, shareRoom, waitRoomPixels, waitRoomSaved } from './paint-browser-authenticated-ui.mjs';
+import { joinRoom, roomInvite, shareRoom, waitRoomSaved } from './paint-browser-authenticated-ui.mjs';
+import { waitRoomPixels } from './paint-browser-authenticated-pixels.mjs';
 import { verifyAuthorizedOffline } from './paint-browser-authenticated-offline.mjs';
 import { verifyConcurrentOfflineStrokes } from './paint-browser-authenticated-peer-offline.mjs';
 import { verifyAuthorizedRevocation, verifyAuthorizedViewer } from './paint-browser-authenticated-access.mjs';
