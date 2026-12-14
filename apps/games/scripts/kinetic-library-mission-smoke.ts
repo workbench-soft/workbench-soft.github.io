@@ -40,6 +40,7 @@ export async function libraryMissionSmoke(page: Page) {
   assert.equal(await favorite.getAttribute('aria-pressed'), 'true');
   await librarySelected(page, 'hamster');
   await libraryShot(page, 'mission-unavailable-details');
+  await page.getByRole('button', { name: 'Close Wooden crate', exact: true }).press('Enter');
   for (const [query, kind] of [
     ['cog', 'gearSmall'],
     ['tether', 'ropeAnchor'],
@@ -89,7 +90,7 @@ export async function libraryUnavailableTouch(page: Page) {
   await about.tap();
   await page.locator('#part-purpose-ball').waitFor({ state: 'visible' });
   await libraryShot(page, 'mission-unavailable-touch');
-  await about.tap();
+  await page.getByRole('button', { name: 'Close Brass ball', exact: true }).tap();
   await reveal.locator('..').tap();
   assert.equal(await reveal.isChecked(), false);
 }

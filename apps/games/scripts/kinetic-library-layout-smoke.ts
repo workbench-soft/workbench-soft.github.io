@@ -5,6 +5,7 @@ import { librarySelected, libraryShot, libraryTarget } from './kinetic-library-b
 import { accessibilitySmoke } from './kinetic-smoke-accessibility.ts';
 import { selectedPartPalette } from './kinetic-a11y-selected-palette.ts';
 import { basicCollectionSmoke } from './kinetic-library-basic-smoke.ts';
+import { partAboutLayout, partAboutMotion } from './kinetic-part-about-smoke.ts';
 
 export async function libraryLayoutSmoke(page: Page) {
   await openPanel(page, 'library');
@@ -23,7 +24,6 @@ export async function libraryLayoutSmoke(page: Page) {
   await page.locator('#save-status[data-status="saved"]').waitFor({ state: 'attached' });
   await openPanel(page, 'library');
   const about = page.getByLabel('About Brass ball', { exact: true });
-  await about.tap();
   const searchNode = await search.elementHandle();
   const partNode = await ball.elementHandle();
   for (const [width, height] of [
@@ -43,9 +43,9 @@ export async function libraryLayoutSmoke(page: Page) {
     assert.equal(await search.inputValue(), 'brass');
     assert.equal(await search.evaluate((node, prior) => node === prior, searchNode), true);
     assert.equal(await ball.evaluate((node, prior) => node === prior, partNode), true);
-    for (const control of [search, ball, about, page.getByRole('button', { name: 'Favorite Brass ball', exact: true })])
+    for (const control of [search, ball, about])
       await libraryTarget(page, control);
-    assert.equal(await page.locator('#part-purpose-ball').isVisible(), true);
+    await partAboutLayout(page, width, height);
     if (width <= 850) {
       assert.equal(await page.locator('#expand-library').getAttribute('aria-expanded'), 'true');
       await visibleControl(page, page.locator('#close-library'));
@@ -63,8 +63,10 @@ export async function libraryLayoutSmoke(page: Page) {
   await paint(page);
   await openPanel(page, 'library');
   await page.locator('#library-resizer').press('Home');
-  for (const control of [ball, about, page.getByRole('button', { name: 'Favorite Brass ball', exact: true })])
+  for (const control of [ball, about])
     await libraryTarget(page, control);
+  await partAboutLayout(page, 1280, 800);
+  await partAboutMotion(page);
   await libraryShot(page, 'minimum-panel-width');
   await accessibilitySmoke([page]);
   await search.focus();
