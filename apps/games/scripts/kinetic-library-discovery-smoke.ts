@@ -27,22 +27,27 @@ export async function libraryDiscoverySmoke(source: Page) {
     await connected(b);
     await openPanel(b, 'library');
     assert.equal(await b.locator('#parts-search').isVisible(), false);
-    assert.equal(await b.locator('#library-results').getAttribute('class'), 'library-results-quiet');
-    const firstPart = b.locator('.mission-parts .part:visible:not(:disabled)').first();
+    assert.equal(await b.locator('#library-results').count(), 0, 'Quick mission rail omits catalogue results');
+    const firstPart = b.locator('.mission-part-rail .mission-part-choice:visible:not(:disabled)').first();
     await visibleControl(b, firstPart);
     assert.equal(await firstPart.locator('svg').isVisible(), true);
     await libraryShot(b, 'mission-parts-first-mobile');
     await b.locator('#close-library').click();
     await libraryMissionSmoke(a);
     const inventory = await libraryInventoryProfile(a, 'hamster');
+    await openPanel(b, 'library');
     await b.waitForFunction(
-      () => document.querySelector('[data-kind="hamster"] [data-stock]')?.textContent === '0 left',
+      () => document.querySelector('.mission-part-rail [data-kind="hamster"] [data-stock]')?.textContent === '0',
     );
+    assert.equal(await b.locator('.mission-part-rail [data-kind="hamster"]').isDisabled(), true);
     for (const page of [a, b]) {
       await openPanel(page, 'library');
+      const expand = page.locator('#expand-library[aria-expanded="false"]');
+      if (await expand.isVisible()) await expand.click();
       assert.equal(await page.locator('[data-kind="hamster"]').isDisabled(), true);
-      if ((await page.locator('#library-options').getAttribute('open')) === null)
-        await page.locator('#library-options > summary').click();
+      const summary = page.locator('#library-options > summary');
+      if ((await page.locator('#library-options').getAttribute('open')) === null && (await summary.isVisible()))
+        await summary.click();
       await page.getByRole('checkbox', { name: 'Available only', exact: true }).check();
       await page.locator('[data-kind="hamster"]').waitFor({ state: 'hidden' });
       await page.getByRole('checkbox', { name: 'Available only', exact: true }).uncheck();

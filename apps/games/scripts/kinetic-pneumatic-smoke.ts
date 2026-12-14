@@ -39,8 +39,10 @@ export async function pneumaticSmoke(a: Page, b: Page, checkAccelerated3D = true
     await b.goto(await a.getByLabel('Invitation link').inputValue());
     await connected(b);
     await selectPart(b, source);
-    for (const id of ['part-setting', 'play', 'pause', 'reset', 'connect-selected', 'delete'])
+    for (const id of ['part-setting', 'play', 'reset', 'connect-selected', 'delete'])
       assert.equal(await b.locator('#' + id).isDisabled(), true, 'Viewer cannot use ' + id);
+    // Compact transport renders the pause button only while running.
+    if (await b.locator('#pause').count()) assert.equal(await b.locator('#pause').isDisabled(), true);
     if (checkAccelerated3D) {
       for (const page of [a, b]) {
         if ((await page.locator('#orbit').getAttribute('aria-pressed')) !== 'true') {
@@ -55,6 +57,7 @@ export async function pneumaticSmoke(a: Page, b: Page, checkAccelerated3D = true
     await selectPart(b, piston);
     await a.locator('#play').click();
     await Promise.all([waitForPhase(a, 'RUNNING'), waitForPhase(b, 'RUNNING')]);
+    assert.equal(await b.locator('#pause').isDisabled(), true, 'Viewer cannot pause a running simulation');
     await pressure(b, 0);
     await switchTo(a, true);
     await pressure(b, 120);
