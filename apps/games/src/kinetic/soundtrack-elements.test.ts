@@ -12,10 +12,18 @@ function mount() {
   const { toggle, volume } = soundtrackControls(anchor, lifetime.signal);
   const trigger = anchor.querySelector<HTMLButtonElement>('button[aria-expanded]')!;
   const panel = anchor.querySelector<HTMLDivElement>('.soundtrack-panel')!;
-  return { anchor, existing, toggle, volume, trigger, panel, dispose: () => {
-    lifetime.abort();
-    anchor.remove();
-  } };
+  return {
+    anchor,
+    existing,
+    toggle,
+    volume,
+    trigger,
+    panel,
+    dispose: () => {
+      lifetime.abort();
+      anchor.remove();
+    },
+  };
 }
 
 describe('Soundtrack controls', () => {
