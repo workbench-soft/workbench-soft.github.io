@@ -7,11 +7,13 @@ export async function partAboutLayout(page: Page, width: number, height: number)
   const about = page.getByLabel('About Brass ball', { exact: true });
   await about.scrollIntoViewIfNeeded();
   await page.locator('#library-panel').evaluate(async (node) => {
+    await new Promise(requestAnimationFrame);
     await Promise.all(node.getAnimations().map((animation) => animation.finished.catch(() => undefined)));
+    await new Promise(requestAnimationFrame);
   });
-  // Take the baseline after keyboard focus has settled its scroll position.
-  await about.focus();
+  await about.evaluate((node) => (node as HTMLElement).focus({ preventScroll: true }));
   await paint(page);
+  const viewportScroll = await page.evaluate(() => ({ x: window.scrollX, y: window.scrollY }));
   const geometry = () =>
     about.evaluate((node) => {
       const { x, y, width: boxWidth, height: boxHeight } = node.getBoundingClientRect();
@@ -42,6 +44,11 @@ export async function partAboutLayout(page: Page, width: number, height: number)
   const after = await geometry();
   assert.deepEqual(after.box, before.box, 'Opening details does not move the tile');
   assert.equal(after.scroll, before.scroll, 'Closing details preserves scroll');
+  assert.deepEqual(
+    await page.evaluate(() => ({ x: window.scrollX, y: window.scrollY })),
+    viewportScroll,
+    'Closing details preserves page scroll',
+  );
   assert.equal(await about.evaluate((node) => node === document.activeElement), true);
 }
 
