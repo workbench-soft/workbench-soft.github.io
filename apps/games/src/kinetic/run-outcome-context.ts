@@ -8,12 +8,21 @@ import { announceMissionAttempt } from './mission-attempt-announcement.ts';
 
 type Controls = { canControl: boolean; reset: () => void };
 
-export function openHint() {
-  const hint = document.getElementById('mission-hint');
-  if (!(hint instanceof HTMLDetailsElement)) return;
+function focusHint(hint: HTMLDetailsElement) {
+  if (!hint.isConnected) return;
   for (let node: HTMLElement | null = hint; node; node = node.parentElement)
     if (node instanceof HTMLDetailsElement) node.open = true;
   hint.querySelector('summary')?.focus({ preventScroll: false });
+}
+
+export function openHint() {
+  const hint = document.getElementById('mission-hint');
+  if (!(hint instanceof HTMLDetailsElement)) return;
+  const toggle = document.getElementById('toggle-objective');
+  if (toggle?.getAttribute('aria-expanded') === 'false') {
+    toggle.click();
+    requestAnimationFrame(() => focusHint(hint));
+  } else focusHint(hint);
 }
 
 export function runOutcomeContext(s: EditorState, controls: Controls) {
