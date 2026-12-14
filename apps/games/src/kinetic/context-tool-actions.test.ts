@@ -68,6 +68,16 @@ describe('KUX07 context action dispatch', () => {
     expect(performSelectionAction).toHaveBeenCalledExactlyOnceWith(s, 'delete', fresh);
   });
 
+  it('rechecks the active tool after the deletion confirmation', () => {
+    const s = state();
+    vi.spyOn(window, 'confirm').mockImplementation(() => {
+      s.tool = 'link';
+      return true;
+    });
+    performContextTool(s, 'delete', selectionActionContext(s));
+    expect(performSelectionAction).not.toHaveBeenCalled();
+  });
+
   it('does not focus a closed inspector after a quick Back', () => {
     vi.useFakeTimers();
     document.body.innerHTML = `<button id="other">Other</button><section id="inspector-panel" hidden>
