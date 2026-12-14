@@ -25,9 +25,8 @@ describe('Paint R03 spot healing', () => {
   });
 
   it('preserves a sharp boundary on a textured, clipped donor search', () => {
-    const pattern = (x: number, y: number): RGBA => {
-      return x < 32 ? [50 + (y % 3) * 12, 65, 80, 255] : [180 + (y % 3) * 12, 140, 115, 255];
-    };
+    const pattern = (x: number, y: number): RGBA =>
+      x < 32 ? [50 + (y % 3) * 12, 65, 80, 255] : [180 + (y % 3) * 12, 140, 115, 255];
     const raster = testRaster((x, y) => (near(x, y) ? blemish : pattern(x, y)));
     const clean = testRaster(pattern);
     const before = error(raster.data, clean.data);
@@ -75,7 +74,8 @@ describe('Paint R03 spot healing', () => {
     expect(apply(testRaster(() => skin))).toBeNull();
     const raster = flat();
     expect(apply(raster, { ...dab, strength: 0 })).toBeNull();
-    expect(apply(raster, dab, testRaster(() => [0, 0, 0, 0]))).toBeNull();
+    const emptyMask = testRaster(() => [0, 0, 0, 0]);
+    expect(apply(raster, dab, emptyMask)).toBeNull();
     expect(raster.writes).toBe(0);
     expect(raster.data).toEqual(flat().data);
     const tiny = { width: 1, height: 1, data: new Uint8ClampedArray(skin) };
