@@ -26,7 +26,7 @@ export function CorrectionPreview({
   comparison: { settings: AdvancedCorrectionSettings; enabled: boolean };
   copy: CorrectionCopy;
 }) {
-  const [splitState, setSplitState] = useState({ comparison, value: 0 });
+  const [splitState, setSplitState] = useState({ comparison, value: 50 });
   const split = splitState.comparison === comparison ? splitState.value : 0;
   const setSplit = (value: number) => setSplitState({ comparison, value });
   const [painted, setPainted] = useState<PaintedFrame>();

@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import type { CorrectionKey } from '../engine/color-correction-schema';
 import type { AutoReason } from '../engine/color-correction-auto';
 import type { DetailedCorrectionChange } from '../engine/color-correction-detailed-changes';
@@ -24,15 +24,19 @@ export function useColorCorrectionPanel(session: ColorCorrectionPanelSession) {
     job.cancel();
     setSettings(upgradeCorrection(next));
   }
-  function runAuto() {
+  function runAuto(opening = false) {
     if (job.cancel()) return;
     const activeSettings = settings.strength === 0 ? { ...settings, strength: 100 } : settings;
     job.run({ source, settings: activeSettings, locked: [...locked] }, (result) => {
-      setComparison({ settings, enabled: true });
+      if (!opening) setComparison({ settings, enabled: true });
       setSettings(result.proposed);
       setAuto({ changes: detailedCorrectionChanges(settings, result.proposed), reasons: result.reasons });
     });
   }
+  // Each captured session mounts a new panel. Keep saved and duplicated recipes intact.
+  useEffect(() => {
+    if (session.count === 0 && session.mode === 'edit') runAuto(true);
+  }, []);
   return {
     source,
     settings,
@@ -48,7 +52,7 @@ export function useColorCorrectionPanel(session: ColorCorrectionPanelSession) {
     autoError: job.status === 'error',
     cancelAuto: job.cancel,
     edit,
-    runAuto,
+    runAuto: () => runAuto(),
     reset() {
       job.clear();
       setComparison({ settings, enabled: true });

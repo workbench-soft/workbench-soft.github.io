@@ -18,6 +18,8 @@ export async function verifyAutoPhotograph(page, sharp, output, fixture) {
   assert.deepEqual(before, await rgba(input), name + ' imported pixels');
   await page.locator('#colorCorrection').click();
   await waitPreview();
+  await dialog.locator('summary').filter({ hasText: 'Last Auto changes' }).waitFor();
+  await action('Reset all').click();
   const initial = await fields();
   await action('Before').click();
   await action('Professional auto color correction').click();
@@ -52,6 +54,7 @@ export async function verifyAutoPhotograph(page, sharp, output, fixture) {
     assert.ok(changes.length > 0, name + ' visible editable control changes');
     await open(project);
     await page.locator('#colorCorrection').click();
+    await action('Reset all').click();
     for (const [label, value] of changes) {
       await control(label).fill(value);
       await control(label).blur();
