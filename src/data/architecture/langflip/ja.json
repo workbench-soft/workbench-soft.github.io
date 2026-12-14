@@ -103,7 +103,7 @@
     "Switch the layout with a double click": "Windows では、Langflip が前にあったウィンドウを呼び戻し、配列の切り替えを頼みます。Mac では入力ソースを切り替えます。",
     "Start at login": "Windows では Run キーの項目が Langflip を起動し、タスク スケジューラのタスクが予備になります。Mac では起動エージェントが担います。",
     "Settings file": "アプリのデータフォルダの TOML ファイルが、スイッチ、除外アプリ、残す単語、メニューの言語を持ちます。Langflip は次にウィンドウが変わったときに読み直します。",
-    "Go on with a word": "Windows では、クリックや入力欄の移動のあとに UI Automation がカーソル前の単語を読みます。中核は新しい文字をその単語の続きとして判断します。",
+    "Go on with a word": "Windows では、クリックや入力欄の移動のあとに UI Automation がカーソル前の単語を読みます。中核は新しい文字をその単語の続きとして判断します。入力中に動的なエディターが入力欄を再構築した場合も、カーソル前のテキストで確認して単語を復元します。",
     "The app icon": "アイコンの元は 1 つの SVG です。ビルドが exe に書き込み、インストールスクリプトがショートカットに付けます。",
     "Install on Windows": "スクリプトが Cargo で exe をビルドし、ユーザーのプログラムフォルダに置きます。管理者権限なしでショートカットと設定のアプリ項目を加えます。",
     "Tray menu": "tray-icon が Windows と macOS で同じメニューを描きます。rust-i18n がシステムの言語か選んだ言語で、9 言語の文を出します。",

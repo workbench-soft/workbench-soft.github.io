@@ -911,7 +911,7 @@
             ["Bytt med dobbeltklikk", "Et dobbeltklikk på ikonet bytter oppsettet for vinduet i forgrunnen."],
             ["Start ved pålogging", "Slås på ved første oppstart, med en bryter i menyen i systemfeltet."],
             ["Innstillingsfil", "Utelatte apper og ord som skal beholdes, i én TOML-fil."],
-            ["Fortsett et ord", "Bokstaver lagt til et ord teller som resten av ordet, på dets språk."],
+            ["Fortsett et ord", "Bokstaver som legges til et ord, regnes som fortsettelsen av ordet på dets språk. På Windows gjenopprettes det også hvis en dynamisk editor bygger opp feltet på nytt mens du skriver; teksten foran markøren bekrefter det."],
             ["Appikonet", "En marineblå А og Я på et hologramkort, på exe-filen, snarveiene og i Innstillinger."],
             ["Installer på Windows", "Et dobbeltklikk på Langflip.cmd bygger og installerer for brukeren."],
             ["Systemstatusfeltmeny", "Et høyreklikk på ikonet åpner menyen."],

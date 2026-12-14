@@ -103,7 +103,7 @@
     "Switch the layout with a double click": "Unter Windows holt Langflip das vorige Fenster zurück und bittet es um den Layoutwechsel. Auf dem Mac wechselt es die Eingabequelle.",
     "Start at login": "Unter Windows startet ein Eintrag im Run-Schlüssel Langflip, und eine Aufgabe in der Aufgabenplanung sichert ihn ab. Auf dem Mac erledigt das ein Launch Agent.",
     "Settings file": "Eine TOML-Datei im App-Datenordner hält den Schalter, die ausgenommenen Apps, die behaltenen Wörter und die Menüsprache. Langflip liest sie beim nächsten Fensterwechsel neu.",
-    "Go on with a word": "Unter Windows liest UI Automation nach einem Klick oder Feldwechsel das Wort vor dem Cursor. Der Kern wertet neue Buchstaben als Rest dieses Worts.",
+    "Go on with a word": "Unter Windows liest UI Automation nach einem Klick oder Feldwechsel das Wort vor dem Cursor. Der Kern wertet neue Buchstaben als Rest dieses Worts. Es stellt das Wort auch wieder her, wenn ein dynamischer Editor während der Eingabe sein Feld neu aufbaut, und bestätigt es anhand des Textes vor dem Cursor.",
     "The app icon": "Ein einziges SVG ist die Quelle des Symbols. Der Build schreibt es in die exe, und das Installationsskript setzt es auf die Verknüpfungen.",
     "Install on Windows": "Das Skript baut die exe mit Cargo und kopiert sie in den Programmordner des Nutzers. Verknüpfungen und Eintrag in den Einstellungen kommen ohne Adminrechte dazu.",
     "Tray menu": "tray-icon zeichnet dasselbe Menü unter Windows und macOS. rust-i18n liefert den Text in 9 Sprachen, nach Systemsprache oder Auswahl.",

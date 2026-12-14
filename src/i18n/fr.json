@@ -997,7 +997,7 @@
               "S’active au premier lancement, avec un interrupteur dans le menu de l’icône."
             ],
             ["Fichier de réglages", "Apps exclues et mots à garder, dans un seul fichier TOML."],
-            ["Continuer un mot", "Les lettres ajoutées comptent comme la suite du mot, dans sa langue."],
+            ["Continuer un mot", "Les lettres ajoutées à un mot comptent comme sa suite, dans sa langue. Sous Windows, le mot est aussi récupéré si un éditeur dynamique recrée le champ pendant la saisie ; le texte avant le curseur le confirme."],
             [
               "L'icône",
               "Un А et un Я bleu marine sur une carte holographique, sur l'exe, les raccourcis et les Paramètres."
