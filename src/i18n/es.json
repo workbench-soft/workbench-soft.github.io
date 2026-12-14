@@ -970,7 +970,7 @@
             ["Cambiar con doble clic", "Un doble clic en el icono cambia la distribución de la ventana activa."],
             ["Inicio al entrar", "Se activa en el primer arranque, con un interruptor en el menú de la bandeja."],
             ["Archivo de ajustes", "Apps excluidas y palabras que se mantienen, en un solo archivo TOML."],
-            ["Seguir una palabra", "Las letras añadidas cuentan como el resto de la palabra, en su idioma."],
+            ["Seguir una palabra", "Las letras añadidas a una palabra cuentan como continuación en su idioma. En Windows también se recupera si un editor dinámico reconstruye el campo mientras escribes; el texto anterior al cursor lo confirma."],
             ["El icono", "Una А y una Я azul marino sobre una tarjeta holográfica, en el exe, los accesos y Ajustes."],
             ["Instalar en Windows", "Un doble clic en Langflip.cmd lo compila e instala para el usuario."],
             ["Menú de la bandeja", "Un clic derecho en el icono abre el menú."],
