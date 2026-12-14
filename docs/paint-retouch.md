@@ -79,3 +79,7 @@ Implementation and production verification remain **open** for all R01–R08 at 
 ### R01 implementation checkpoint — 2026-12-14
 
 The TypeScript raster kernel carries a bounded brush footprint, mixes using premultiplied alpha, applies selection coverage to destination writes, and samples by accumulated path length. The first press only samples; zero strength and repeated stationary events are no-ops. Focused tests cover boundary transfer, feather, event density, alpha, masks, clipped reads and final short movement. The kernel is not yet wired into the editor: gesture routing, settings, history, generated runtime parity, browser/mobile verification and shared document acceptance remain open. No user-visible feature is advertised as released.
+
+### R02 implementation checkpoint — 2026-12-14
+
+The TypeScript Liquify kernel composes a sparse inverse displacement field for Push, Pucker, Bloat and Reconstruct. Preview rendering samples an immutable original through bounded 64-pixel tiles with a 16-tile cache and premultiplied-alpha interpolation. Full-strength reconstruction can release empty field tiles and restore exact original bytes. Focused tests cover identity, cumulative mapping, falloff, opposite radial modes, selection, edge clipping, reconstruction and alpha. Kernel only: interactive session routing, settings, history, runtime parity, portrait quality, performance and production acceptance remain open.
