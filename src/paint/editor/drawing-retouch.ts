@@ -4,7 +4,12 @@ import { applySpotHealingDab, spotHealingContext } from '../engine/spot-healing.
 import { applySmoothingDab } from '../engine/retouch-smoothing.js';
 import { applyExposureDab } from '../engine/retouch-exposure.js';
 import { createSmudgeStroke } from '../engine/smudge-stroke.js';
-import { createRetouchStroke, isRetouchKind, type RetouchPoint, type RetouchSession } from '../engine/retouch-stroke.js';
+import {
+  createRetouchStroke,
+  isRetouchKind,
+  type RetouchPoint,
+  type RetouchSession,
+} from '../engine/retouch-stroke.js';
 import type { DrawingGesture } from './gesture-types.js';
 import { input } from './state-input.js';
 import { model } from './state-model.js';
@@ -13,7 +18,11 @@ import { surfaces } from './state-surfaces.js';
 function createSession(g: DrawingGesture, start: RetouchPoint): RetouchSession {
   const mask = input.selected ? surfaces.mc : undefined;
   const brush = (point: RetouchPoint) => ({
-    x: point.x, y: point.y, size: g.width, feather: g.feather, strength: g.strength,
+    x: point.x,
+    y: point.y,
+    size: g.width,
+    feather: g.feather,
+    strength: g.strength,
   });
   if (g.kind === 'smudge') return createSmudgeStroke(model.ctx, start, brush(start), mask);
   if (g.kind === 'healing') {

@@ -7,8 +7,20 @@ import type { Axis, Bounds, Point, DocumentSnapshot } from './types.js';
 import type { RetouchSession } from '../engine/retouch-stroke.js';
 
 export type DrawingKind =
-  | 'brush' | 'pencil' | 'eraser' | 'clone' | 'rect' | 'ellipse' | 'line' | 'arrow'
-  | 'smudge' | 'spotHealing' | 'healing' | 'smoothing' | 'dodge' | 'burn';
+  | 'brush'
+  | 'pencil'
+  | 'eraser'
+  | 'clone'
+  | 'rect'
+  | 'ellipse'
+  | 'line'
+  | 'arrow'
+  | 'smudge'
+  | 'spotHealing'
+  | 'healing'
+  | 'smoothing'
+  | 'dodge'
+  | 'burn';
 export type SelectionKind = 'rectSelect' | 'ellipseSelect' | 'lasso';
 export type GestureTracking = {
   pointerId?: number;
