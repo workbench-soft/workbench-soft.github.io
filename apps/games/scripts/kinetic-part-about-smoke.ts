@@ -14,8 +14,8 @@ export async function partAboutLayout(page: Page, width: number, height: number)
   await paint(page);
   const geometry = () =>
     about.evaluate((node) => {
-      const { x, y, width, height } = node.getBoundingClientRect();
-      return { box: { x, y, width, height }, scroll: node.closest('.panel-body')?.scrollTop };
+      const { x, y, width: boxWidth, height: boxHeight } = node.getBoundingClientRect();
+      return { box: { x, y, width: boxWidth, height: boxHeight }, scroll: node.closest('.panel-body')?.scrollTop };
     });
   const before = await geometry();
   await page.keyboard.press('Enter');
