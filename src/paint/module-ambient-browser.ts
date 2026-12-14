@@ -42,7 +42,7 @@ export function countAmbientBrowserAccesses(file: ts.SourceFile, checker: ts.Typ
 
 export function ambientBrowserViolations(root: URL, paths: string[]) {
   const prefix = 'src/paint/engine/';
-  const engine = paths.filter((path) => !/\\.(?:test|spec)\\.ts$/.test(path));
+  const engine = paths.filter((path) => !/\.(?:test|spec)\.ts$/.test(path));
   const names = engine.map((path) => fileURLToPath(new URL(path, root)));
   const program = ts.createProgram(names, ambientCompilerOptions);
   const checker = program.getTypeChecker();
