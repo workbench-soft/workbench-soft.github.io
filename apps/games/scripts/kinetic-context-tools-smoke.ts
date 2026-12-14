@@ -40,7 +40,11 @@ export async function contextToolsSmoke(page: Page, watch: HistoryWatch, touch: 
   }
   const viewport = page.viewportSize();
   assert.ok(viewport);
-  console.log(`Context controls ${viewport.width}×${viewport.height}: minimum rendered gap ${minimumGap}px`);
+  const rows = new Set(boxes.map(({ y }) => Math.round(y))).size;
+  assert.ok(rows <= 2, `Context controls must fit in at most two rows; observed ${rows}`);
+  console.log(
+    `Context controls ${viewport.width}×${viewport.height}: ${rows} row(s), minimum rendered gap ${minimumGap}px`,
+  );
   if (process.env.KINETIC_SCREENSHOT_DIR)
     await page.screenshot({
       path: process.env.KINETIC_SCREENSHOT_DIR + `/w07-kux-context-${viewport.width}x${viewport.height}.png`,
