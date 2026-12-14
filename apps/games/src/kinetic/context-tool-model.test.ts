@@ -49,3 +49,4 @@ describe('KUX07 permission and gesture state', () => {
     expect(contextToolModel(s)).toBeNull();
   });
 }
+});
