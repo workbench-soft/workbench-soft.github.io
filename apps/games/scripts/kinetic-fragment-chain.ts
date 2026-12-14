@@ -1,19 +1,11 @@
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
-import type { Blueprint } from '../src/shared/machine.ts';
 import { historyState, type HistoryWatch } from './kinetic-history-observer.ts';
 import { historyCommit } from './kinetic-history-support.ts';
 import { fragmentInsert, fragmentTimings } from './kinetic-fragment-support.ts';
 import { fragmentKeyboardLast, fragmentKeyboardLink, fragmentTab } from './kinetic-fragment-keyboard-support.ts';
 
-export function normalizedChain(design: Blueprint) {
-  const first = design.parts[0];
-  const ids = new Map(design.parts.map((part, index) => [part.id, index]));
-  return {
-    parts: design.parts.map((part, id) => ({ ...part, id, x: part.x - first.x, y: part.y - first.y })),
-    links: design.links.map((link, id) => ({ ...link, id, from: ids.get(link.from), to: ids.get(link.to) })),
-  };
-}
+export { normalizedChain } from './kinetic-fragment-normalize.ts';
 
 export async function buildFragmentChain(page: Page, watches: HistoryWatch[], count: number, keyboard: boolean) {
   assert.equal(historyState(watches[0]).design.parts.length, 0);
