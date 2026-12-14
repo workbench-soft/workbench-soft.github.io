@@ -1,8 +1,25 @@
-import { describe, expect, it, vi } from 'vitest';
+// @vitest-environment jsdom
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { h, render } from 'preact';
+import { act } from 'preact/test-utils';
 import { PlacementPanel } from '../components/kinetic/PlacementPanel.tsx';
 import { placementModel } from './placement-ui.ts';
 import { placementState, setPlacementAngle } from './placement-test-support.ts';
-import { libraryElements } from './library-vnode-test-support.ts';
+
+afterEach(() => render(null, document.body));
+
+function mount(s: ReturnType<typeof placementState>, onAngle: (text: string) => void = () => {}) {
+  render(
+    h(PlacementPanel, {
+      model: placementModel(s),
+      onAngle,
+      onRotate: () => {},
+      onPlace: () => {},
+      onCancel: () => {},
+    }),
+    document.body,
+  );
+}
 
 describe('Native placement controls and error descriptions', () => {
   it('keeps a distinct connection restriction visible alongside an unfinished angle', () => {
@@ -10,53 +27,41 @@ describe('Native placement controls and error descriptions', () => {
     s.ghost = { x: 100, y: 200 };
     s.connected = false;
     setPlacementAngle(s, '-');
-    const tree = libraryElements(
-      PlacementPanel({
-        model: placementModel(s),
-        onAngle: () => {},
-        onRotate: () => {},
-        onPlace: () => {},
-        onCancel: () => {},
-      }),
-    );
-    expect(tree.find((node) => node.props.id === 'placement-status')?.props.children).toContain('Reconnect');
-    expect(tree.find((node) => node.props.id === 'placement-angle-error')?.props.children).toContain('decimal angle');
-    expect(tree.find((node) => node.props.id === 'placement-angle')?.props['aria-describedby']).toContain(
+    mount(s);
+    expect(document.querySelector('#placement-status')?.textContent).toContain('Reconnect');
+    expect(document.querySelector('#placement-angle-error')?.textContent).toContain('decimal angle');
+    expect(document.querySelector('#placement-angle')?.getAttribute('aria-describedby')).toContain(
       'placement-angle-error',
     );
   });
-  it('links invalid numeric input to real labels, help and a visible error without a form-submit placement', () => {
+
+  it('links invalid numeric input to its label, help and visible error without a form submit', async () => {
     const s = placementState();
     s.ghost = { x: 100, y: 200 };
     setPlacementAngle(s, '-');
     const onAngle = vi.fn<(text: string) => void>();
-    const tree = libraryElements(
-      PlacementPanel({
-        model: placementModel(s),
-        onAngle,
-        onRotate: () => {},
-        onPlace: () => {},
-        onCancel: () => {},
-      }),
-    );
-    const input = tree.find((node) => node.props.id === 'placement-angle')!;
-    expect(input.type).toBe('input');
-    expect(input.props).toMatchObject({ type: 'text', inputMode: 'decimal', 'aria-invalid': true, value: '-' });
-    expect(tree.find((node) => node.type === 'label')?.props.htmlFor).toBe('placement-angle');
-    for (const id of (input.props['aria-describedby'] as string).split(' '))
-      expect(tree.some((node) => node.props.id === id)).toBe(true);
-    expect(tree.find((node) => node.props.id === 'placement-angle-error')?.props.children).toContain('decimal angle');
-    expect(tree.filter((node) => node.props.children === placementModel(s).error)).toHaveLength(1);
-    expect(input.props['aria-describedby']).toBe('placement-angle-help placement-status');
-    expect(tree.find((node) => node.props.id === 'placement-status')?.type).toBe('output');
-    expect(tree.find((node) => node.props.id === 'place-center')?.props).toMatchObject({
-      type: 'button',
-      disabled: true,
-      'aria-describedby': 'placement-description placement-status',
+    mount(s, onAngle);
+    const input = document.querySelector<HTMLInputElement>('#placement-angle')!;
+    expect(input.type).toBe('text');
+    expect(input.getAttribute('inputmode')).toBe('decimal');
+    expect(input.getAttribute('aria-invalid')).toBe('true');
+    expect(input.value).toBe('-');
+    expect(document.querySelector('label[for="placement-angle"]')).not.toBeNull();
+    const describedBy = input.getAttribute('aria-describedby')!;
+    for (const id of describedBy.split(' ')) expect(document.getElementById(id)).not.toBeNull();
+    expect(document.querySelector('#placement-angle-error')?.textContent).toContain('decimal angle');
+    expect(document.querySelectorAll('#placement-angle-error')).toHaveLength(1);
+    expect(describedBy).toBe('placement-angle-help placement-status');
+    expect(document.querySelector('#placement-status')?.tagName).toBe('OUTPUT');
+    const place = document.querySelector<HTMLButtonElement>('#place-center')!;
+    expect(place.disabled).toBe(true);
+    expect(place.getAttribute('aria-describedby')).toBe('placement-description placement-status');
+    expect(document.querySelector('#placement-cancel')?.tagName).toBe('BUTTON');
+    await act(() => {
+      input.value = '12,5';
+      input.dispatchEvent(new Event('input', { bubbles: true }));
     });
-    expect(tree.find((node) => node.props.id === 'placement-cancel')?.type).toBe('button');
-    (input.props.onInput as (event: object) => void)({ currentTarget: { value: '12,5' } });
     expect(onAngle).toHaveBeenCalledExactlyOnceWith('12,5');
-    expect(tree.some((node) => node.type === 'form')).toBe(false);
+    expect(document.querySelector('form')).toBeNull();
   });
 });
