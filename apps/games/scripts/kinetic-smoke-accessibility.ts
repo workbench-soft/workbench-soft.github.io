@@ -51,15 +51,13 @@ async function rejectedTargetEvidence(page: Page) {
         scrollHeight: parent.scrollHeight,
       });
     }
-    const hits = [rect.top + 2, rect.top + rect.height / 2, rect.bottom - 2].map((y) => ({
-      y,
-      stack: document.elementsFromPoint(rect.left + rect.width / 2, y).slice(0, 6).map((hit) => ({
-        id: hit.id,
-        tag: hit.tagName,
-        className: hit.className,
-      })),
-    }));
-    return { viewport: [innerWidth, innerHeight], active: document.activeElement?.id, bounds: rect.toJSON(), ancestors, hits };
+    const hits = [rect.top + 2, rect.top + rect.height / 2, rect.bottom - 2].map((y) => {
+      const stack = document.elementsFromPoint(rect.left + rect.width / 2, y).slice(0, 6);
+      return { y, stack: stack.map((hit) => ({ id: hit.id, tag: hit.tagName, className: hit.className })) };
+    });
+    const viewport = [innerWidth, innerHeight];
+    const active = document.activeElement?.id;
+    return { viewport, active, bounds: rect.toJSON(), ancestors, hits };
   });
   console.error('KUX10 rejected edit target evidence', JSON.stringify(evidence));
   const directory = process.env.KINETIC_SCREENSHOT_DIR;
