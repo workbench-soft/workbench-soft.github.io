@@ -4,6 +4,8 @@ import { startupCopy } from './startup-copy.ts';
 
 export const STARTUP_TIMEOUT = 30_000;
 
+const reload = () => location.reload();
+
 /** The static screen stays until the real menu or workshop replaces it. */
 export async function startKinetic(load: () => Promise<void>) {
   const root = document.querySelector<HTMLElement>('[data-kinetic-startup]');
@@ -12,7 +14,6 @@ export async function startKinetic(load: () => Promise<void>) {
 
   const t = startupCopy();
   applyDocumentLang(t.lang);
-  const reload = () => location.reload();
   const show = (failed: boolean) =>
     render(
       h(
