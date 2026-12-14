@@ -17,6 +17,7 @@ export type AutoReason =
   | 'white-balance'
   | 'subtle-vibrance'
   | (typeof photoKeys)[number]
+  | 'photoStyle'
   | 'already-balanced';
 
 export function proposeAutoCorrection(

@@ -24,10 +24,12 @@ export function useColorCorrectionPanel(session: ColorCorrectionPanelSession) {
     job.cancel();
     setSettings(upgradeCorrection(next));
   }
-  function runAuto(opening = false) {
+  const [mode, setMode] = useState(baseline.advanced.photo?.mode ?? (session.count ? -1 : 1));
+  function runAuto(opening = false, selected = mode) {
     if (job.cancel()) return;
     const activeSettings = settings.strength === 0 ? { ...settings, strength: 100 } : settings;
-    job.run({ source, settings: activeSettings, locked: [...locked] }, (result) => {
+    job.run({ source, mode: selected, settings: activeSettings, locked: [...locked] }, (result) => {
+      setMode(selected);
       if (!opening) setComparison({ settings, enabled: true });
       setSettings(result.proposed);
       setAuto({ changes: detailedCorrectionChanges(settings, result.proposed), reasons: result.reasons });
@@ -52,9 +54,12 @@ export function useColorCorrectionPanel(session: ColorCorrectionPanelSession) {
     autoError: job.status === 'error',
     cancelAuto: job.cancel,
     edit,
+    mode,
+    selectMode: (next: number) => runAuto(true, next),
     runAuto: () => runAuto(),
     reset() {
       job.clear();
+      setMode(-1);
       setComparison({ settings, enabled: true });
       setSettings(defaultAdvancedCorrection());
       setAuto(null);

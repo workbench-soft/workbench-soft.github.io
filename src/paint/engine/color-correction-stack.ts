@@ -31,7 +31,7 @@ export function validateCorrectionStack(value: unknown, size?: { width: number; 
     throw new TypeError('Unsupported color correction stack.');
   if (!value.records.length || value.records.length > maxCorrectionRecords)
     throw new RangeError('Invalid correction stack length.');
-  const records = value.records.map((record) => validateCorrectionRecord(record, size));
+  const records = Array.from(value.records, (record: unknown) => validateCorrectionRecord(record, size));
   if (new Set(records.map((record) => record.id)).size !== records.length)
     throw new TypeError('Duplicate correction record identity.');
   return { version: 3, records };

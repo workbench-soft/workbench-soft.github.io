@@ -17,7 +17,25 @@ shows exact signed before/after differences independently of later manual
 changes. Color correction sits first in the properties sidebar. Opening an
 uncorrected target starts Auto with the original on the left and the editable
 result on the right. Saved settings and duplicates keep their values.
-The split starts at 50%. Canceling the opening analysis keeps the original preview for manual edits. A discarded eyedropper sample stays discarded when the panel opens again. Longer summaries collapse to keep the photo visible.
+The split starts at 50%.
+
+Professional compares three intensities on the captured preview. It weighs
+brightness, contrast, color, edges and newly clipped channels. Color distribution,
+texture and the position of warm tones suggest a scene. This estimate can
+mistake objects for skin or dark rooms for night. Simple graphics can keep
+only the basic adjustments. Pick Natural for a lighter touch, Vivid for richer
+colors or Cinematic for cool shadows and warm highlights. Premium HDR compresses
+tones in a single image for sRGB output. It cannot recover missing detail.
+
+Changing style recalculates unlocked basic values from the source. Basic
+adjustments turns off the local filter. Strength ranges from 0% (original)
+through 100% (suggestion) to 200% (double the linear light difference).
+Use the clipping indicators at high strength. Saved recipes retain the selected
+filter and its intensity. Each active filter reads three extra pixels around
+tiles for detail, smoothing and local contrast. Masks and transparency weight
+those samples.
+
+Canceling the opening analysis keeps the original preview for manual edits. A discarded eyedropper sample stays discarded when the panel opens again. Longer summaries collapse to keep the photo visible.
 Running Auto again shows the full result. Choose After to compare the whole preview with the exported PNG. Explicit Auto at strength
 zero restores 100% strength and reports that change; nonzero strength is preserved.
 Auto can recover dark foreground shadows when a bright background prevents

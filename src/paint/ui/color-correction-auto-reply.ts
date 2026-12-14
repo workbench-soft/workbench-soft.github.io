@@ -15,6 +15,7 @@ const autoReasons: readonly AutoReason[] = [
   'white-balance',
   'subtle-vibrance',
   ...photoKeys,
+  'photoStyle',
   'already-balanced',
 ];
 
@@ -35,6 +36,12 @@ export function admitAutoReply(work: AutoWork, value: unknown): AutoResult | nul
     const before = upgradeCorrection(work.settings);
     const proposed = upgradeCorrection(value.proposed);
     const locked = new Set(work.locked);
+    if (work.mode !== undefined) {
+      const style = proposed.advanced.photo;
+      if (style && style.mode !== work.mode) return null;
+      if (style) before.advanced.photo = style;
+      else delete before.advanced.photo;
+    }
     if (
       before.strength !== proposed.strength ||
       JSON.stringify(before.advanced) !== JSON.stringify(proposed.advanced) ||
@@ -65,7 +72,7 @@ export function admitAutoReply(work: AutoWork, value: unknown): AutoResult | nul
       (locked.has('exposure') && !highlightChanged && reasons.includes('highlight-headroom'))
     )
       return null;
-    return { proposed, reasons, changes: detailedCorrectionChanges(before, proposed) };
+    return { proposed, reasons, changes: detailedCorrectionChanges(work.settings, proposed) };
   } catch {
     return null;
   }

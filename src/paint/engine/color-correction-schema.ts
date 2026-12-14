@@ -41,32 +41,24 @@ export function correctionFields(value: unknown, keys: readonly string[]): value
   );
 }
 
-export function validateCorrection(value: unknown): CorrectionSettings {
-  if (!plainCorrectionObject(value) || value.version !== 1 || !plainCorrectionObject(value.values)) {
-    throw new TypeError('Invalid correction version or structure.');
-  }
-  if (!correctionFields(value, ['version', 'strength', 'values'])) {
-    throw new TypeError('Invalid correction fields.');
-  }
-  const strength = value.strength;
-  if (typeof strength !== 'number' || !Number.isFinite(strength) || strength < 0 || strength > 100) {
-    throw new RangeError('Invalid correction strength.');
-  }
-  if (!correctionFields(value.values, correctionKeys)) {
-    throw new TypeError('Invalid correction fields.');
-  }
-  const values = {} as CorrectionValues;
-  for (const key of correctionKeys) {
-    const setting = value.values[key];
-    const [low, high] = correctionRange(key);
-    if (typeof setting !== 'number' || !Number.isFinite(setting) || setting < low || setting > high) {
-      throw new RangeError('Invalid correction value: ' + key);
-    }
-    values[key] = setting;
-  }
-  return { version: 1, strength, values };
+export function correctionNumber(value: unknown, low: number, high: number): number {
+  if (typeof value !== 'number' || !Number.isFinite(value) || value < low || value > high)
+    throw new RangeError('Invalid correction value.');
+  return value;
 }
 
+export function correctionBasics(value: unknown, version: 1 | 2) {
+  const keys = ['version', 'strength', 'values'];
+  if (version === 2) keys.push('advanced');
+  if (!correctionFields(value, keys) || value.version !== version || !correctionFields(value.values, correctionKeys))
+    throw new TypeError('Invalid correction fields.');
+  const values = {} as CorrectionValues;
+  for (const key of correctionKeys) values[key] = correctionNumber(value.values[key], ...correctionRange(key));
+  return { strength: correctionNumber(value.strength, 0, version * 100), values };
+}
+export function validateCorrection(value: unknown): CorrectionSettings {
+  return { version: 1, ...correctionBasics(value, 1) };
+}
 export function isNeutralCorrection(settings: CorrectionSettings) {
   return settings.strength === 0 || correctionKeys.every((key) => settings.values[key] === 0);
 }
