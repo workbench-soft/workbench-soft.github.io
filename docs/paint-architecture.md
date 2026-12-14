@@ -117,6 +117,8 @@ Existing code: `collaboration-raster.js` and `collaboration-region.js` generate/
 
 The editor bundle resolves registered standalone engine modules to their canonical TypeScript implementations, so static imports cannot duplicate code or module-scoped state. Lazy standalone URLs and generated-module parity checks remain unchanged.
 
+The editor retains synchronous model cache keys but loads model storage only on the first asynchronous model operation. Concurrent requests share the load and a failed import can be retried.
+
 ## Module size and organization
 
 - Aim for at most 100 lines per handwritten source module, grouped by one responsibility. Prefer direct imports, pure functions and explicit dependencies.
