@@ -5,68 +5,26 @@ import { surfaces } from './state-surfaces.js';
 import { settleOpacity } from './document-raster.js';
 import { openFile } from './file-import.js';
 import { say } from './tool-settings.js';
-import { requestDropMode } from './file-drop-dialog.js';
-import { blankPixels, chooseDropMode, dropAsLayer } from './file-drop-policy.js';
 
 let pending = false;
 
-function busy() {
-  return Boolean(input.gesture || model.loadingProject || shared.sharedHold || shared.sharedDocumentEdits.pending);
-}
-
-function isBlankDocument() {
-  const [layer] = model.layers;
-  if (
-    model.layers.length !== 1 ||
-    !layer.visible ||
-    layer.locked ||
-    layer.opacity !== 1 ||
-    layer.blend !== 'source-over' ||
-    layer.text ||
-    layer.objectLayer ||
-    layer.colorCorrection ||
-    model.compositionCorrection ||
-    surfaces.rasterTransforms.record(layer.canvas)
-  )
-    return false;
-  const { width, height } = layer.canvas;
-  const ctx = layer.canvas.getContext('2d');
-  if (!ctx || !width || !height) return false;
-  try {
-    const transparent = ctx.getImageData(0, 0, 1, 1).data[3] === 0;
-    for (let y = 0; y < height; y += 128) {
-      if (!blankPixels(ctx.getImageData(0, y, width, Math.min(128, height - y)).data, transparent)) return false;
-    }
-    return true;
-  } catch {
-    return false;
-  }
-}
-
 export async function dropImages(files: File[]) {
-  if (pending || busy() || !files.length) return;
-  if (files.some((file) => !file.type.startsWith('image/'))) return say('Drop image files only.');
-  const sharedActive = Boolean(shared.sharedEditor?.active);
-  if (sharedActive && files.length > 1) return say('Drop one image at a time in shared projects.');
+  if (pending) return;
   pending = true;
+  const version = () =>
+    [model.documentRevisions.generation, model.documentRevisions.revision, Boolean(shared.sharedEditor?.active)] as const;
+  const before = version();
   try {
-    settleOpacity();
-    const generation = model.documentRevisions.generation;
-    const revision = model.documentRevisions.revision;
-    const mode = await chooseDropMode(!sharedActive && isBlankDocument(), sharedActive, () =>
-      requestDropMode(files.length),
-    );
-    if (
-      !mode ||
-      busy() ||
-      generation !== model.documentRevisions.generation ||
-      revision !== model.documentRevisions.revision ||
-      sharedActive !== Boolean(shared.sharedEditor?.active)
-    )
-      return;
-    for (const [index, file] of files.entries()) {
-      if (busy() || !(await openFile(file, dropAsLayer(mode, index), true))) break;
-    }
+    const path = '/paint/modules/file-drop.js';
+    const module: typeof import('../engine/file-drop.js') = await import(path);
+    await module.importDroppedFiles(files, before, {
+      version,
+      busy: () => Boolean(input.gesture || model.loadingProject || shared.sharedHold || shared.sharedDocumentEdits.pending),
+      blank: () => [model.layers, Boolean(model.compositionCorrection), (canvas) => Boolean(surfaces.rasterTransforms.record(canvas))],
+      settleOpacity,
+      openFile,
+      say,
+    });
   } catch {
     say('Could not import the dropped image.');
   } finally {

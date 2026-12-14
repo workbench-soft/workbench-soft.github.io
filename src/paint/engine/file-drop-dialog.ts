@@ -1,4 +1,4 @@
-import { requestPaintView } from '../engine/paint-port-registry.js';
+import { requestPaintView } from './paint-port-registry.js';
 import type { DropMode } from './file-drop-policy.js';
 
 function nativeDropChoice(count: number, complete: (mode: DropMode | null) => void) {

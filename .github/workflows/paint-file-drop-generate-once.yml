@@ -22,27 +22,31 @@ jobs:
       - name: Format the changed source
         run: |
           mise x -- pnpm exec oxfmt \
-            src/paint/editor/file-drop-dialog.ts src/paint/editor/file-drop-policy.ts \
+            src/paint/engine/file-drop-dialog.ts src/paint/engine/file-drop-policy.ts src/paint/engine/file-drop.ts \
             src/paint/editor/file-drop.ts src/paint/editor/file-import.ts \
             src/paint/editor/file-new.ts src/paint/editor/file-replace.ts \
             src/paint/editor/input-shortcuts.ts src/paint/file-drop.test.ts \
             src/paint/ui/DropImageDialog.tsx src/paint/ui/mount-editor-dialogs.tsx \
-            scripts/paint-browser-file-drop.mjs scripts/paint-browser-check.mjs
+            scripts/paint-browser-file-drop.mjs scripts/paint-browser-check.mjs \
+            scripts/paint-engine-input-modules.mjs src/paint/engine-bundle.test.ts src/paint/engine-helper-parity.test.ts
       - name: Regenerate the canonical editor bundle
         run: mise x -- pnpm paint:engine
       - name: Check exact bundle and focused policy
-        run: mise x -- pnpm exec vitest run src/paint/engine-bundle.test.ts src/paint/file-drop.test.ts
+        run: mise x -- pnpm exec vitest run src/paint/engine-bundle.test.ts src/paint/file-drop.test.ts src/paint/engine-helper-parity.test.ts src/paint/engine-source-coverage.test.ts
+      - name: Check strict editor types
+        run: mise x -- pnpm exec tsc -p tsconfig.paint-editor.json
       - name: Commit generated output and source formatting to the feature branch
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add -- public/paint/editor-engine.js \
-            src/paint/editor/file-drop-dialog.ts src/paint/editor/file-drop-policy.ts \
+          git add -- public/paint/editor-engine.js public/paint/modules/file-drop*.js \
+            src/paint/engine/file-drop-dialog.ts src/paint/engine/file-drop-policy.ts src/paint/engine/file-drop.ts \
             src/paint/editor/file-drop.ts src/paint/editor/file-import.ts \
             src/paint/editor/file-new.ts src/paint/editor/file-replace.ts \
             src/paint/editor/input-shortcuts.ts src/paint/file-drop.test.ts \
             src/paint/ui/DropImageDialog.tsx src/paint/ui/mount-editor-dialogs.tsx \
-            scripts/paint-browser-file-drop.mjs scripts/paint-browser-check.mjs
+            scripts/paint-browser-file-drop.mjs scripts/paint-browser-check.mjs \
+            scripts/paint-engine-input-modules.mjs src/paint/engine-bundle.test.ts src/paint/engine-helper-parity.test.ts
           git diff --exit-code
           if git diff --cached --quiet; then exit 0; fi
           git config user.name 'github-actions[bot]'

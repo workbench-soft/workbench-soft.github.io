@@ -1,7 +1,7 @@
 import { registerPaintPort } from '../../../public/paint/modules/paint-port-registry.js';
 import * as Dialog from '@radix-ui/react-dialog';
 import { useEffect, useRef, useState } from 'react';
-import type { DropChoiceRequest, DropMode } from '../editor/file-drop-policy';
+import type { DropChoiceRequest, DropMode } from '../engine/file-drop-policy';
 
 export function DropImageDialog() {
   const [request, setRequest] = useState<DropChoiceRequest | null>(null);

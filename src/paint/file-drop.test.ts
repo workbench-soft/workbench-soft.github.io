@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { blankPixels, chooseDropMode, dropAsLayer, type DropMode } from './editor/file-drop-policy';
+import { blankPixels, chooseDropMode, dropAsLayer, type DropMode } from './engine/file-drop-policy';
 
 describe('canvas image drop', () => {
   it('recognizes transparent or white blank pixels without treating mixed or colored pixels as blank', () => {
