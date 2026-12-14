@@ -1,4 +1,5 @@
 ---
+import KineticStartup from '../components/kinetic/KineticStartup.astro';
 import { asset } from '../site/routes.ts';
 import '../styles/kinetic.css';
 import '../styles/kinetic/main-menu.css';
@@ -6,7 +7,7 @@ import '../styles/kinetic/menu-details.css';
 import '../styles/kinetic/menu-phone.css';
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en" data-wbs-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -15,11 +16,14 @@ import '../styles/kinetic/menu-phone.css';
   </head>
   <body class="kinetic-menu-page">
     <main id="kinetic-main-menu" data-editor={asset('/kinetic/')}>
-      <h1>KINETIC</h1>
+      <KineticStartup />
     </main>
     <script>
-      import { mountMainMenu } from '../kinetic/mount-main-menu.ts';
-      await mountMainMenu();
+      import { startKinetic } from '../kinetic/startup.ts';
+      await startKinetic(async () => {
+        const { mountMainMenu } = await import('../kinetic/mount-main-menu.ts');
+        await mountMainMenu();
+      });
     </script>
   </body>
 </html>

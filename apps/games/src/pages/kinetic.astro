@@ -1,4 +1,5 @@
 ---
+import KineticStartup from '../components/kinetic/KineticStartup.astro';
 import { EditorLayout } from '../components/kinetic/EditorLayout.tsx';
 import { asset } from '../site/routes.ts';
 import '../styles/kinetic.css';
@@ -33,7 +34,7 @@ const image = new URL(asset('/kinetic-share.png'), Astro.site).href;
     <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body class="kinetic-menu-page">
-    <main id="kinetic-main-menu" data-editor={asset('/kinetic/')}><h1>KINETIC</h1></main>
+    <main id="kinetic-main-menu" data-editor={asset('/kinetic/')}><KineticStartup /></main>
     <template id="kinetic-workshop-template">
     <header>
       <a id="kinetic-home" class="brand" href={asset('/kinetic/')}>
@@ -49,14 +50,17 @@ const image = new URL(asset('/kinetic-share.png'), Astro.site).href;
     </template>
     <script>
       import { opensWorkshop } from '../kinetic/entry-route.ts';
-      if (opensWorkshop(new URL(location.href))) {
-        const { mountWorkshop } = await import('../kinetic/mount-workshop.ts');
-        await mountWorkshop();
-      } else {
-        document.getElementById('kinetic-workshop-template')?.remove();
-        const { mountMainMenu } = await import('../kinetic/mount-main-menu.ts');
-        await mountMainMenu();
-      }
+      import { startKinetic } from '../kinetic/startup.ts';
+      await startKinetic(async () => {
+        if (opensWorkshop(new URL(location.href))) {
+          const { mountWorkshop } = await import('../kinetic/mount-workshop.ts');
+          await mountWorkshop();
+        } else {
+          document.getElementById('kinetic-workshop-template')?.remove();
+          const { mountMainMenu } = await import('../kinetic/mount-main-menu.ts');
+          await mountMainMenu();
+        }
+      });
     </script>
   </body>
 </html>
