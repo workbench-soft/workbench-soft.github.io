@@ -1857,7 +1857,7 @@
             ],
             ["Fortsett", "Hver fil husker posisjonen, og listen viser hvor langt du kom."],
             ["Undertekster og lyd", "Innebygde spor og filer i samme mappe, kyrillisk også."],
-            ["Kontroller", "Hopp 10 eller 30 sekunder, endre fart, tilfeldig og gjenta."],
+            ["Kontroller", "Hopp 10 eller 30 sekunder, endre fart, tilfeldig og gjenta. Innstillingene for tilfeldig rekkefølge, gjentakelse og avspillingshastighet beholdes etter omstart; spillerens lokale volum huskes også separat fra systemvolumet."],
             ["Oppdateringer", "Finner nye utgivelser på GitHub ved oppstart eller under Oppdateringer."],
             ["Reklame", "Et banner på startskjermen, med en engangs opplåsing i Play-bygget."],
             ["Språk", "På 9 språk, etter telefonen eller nettleseren."],
