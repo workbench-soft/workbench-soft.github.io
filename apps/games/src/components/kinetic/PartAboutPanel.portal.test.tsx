@@ -5,17 +5,22 @@ import { describe, expect, it, vi } from 'vitest';
 import { PartAboutPanel } from './PartAboutPanel.tsx';
 
 describe('Part About portal keyboard ownership', () => {
-  it.each(['dialog', 'body'] as const)('consumes Escape with %s focus and restores the opener', (focus) => {
+  it.each(['dialog', 'body', 'outside'] as const)('consumes Escape with %s focus and restores the opener', (focus) => {
     const library = document.createElement('aside');
     library.id = 'library-panel';
+    const header = document.createElement('div');
+    const panelBody = document.createElement('div');
     const grid = document.createElement('div');
     const opener = document.createElement('button');
     const mount = document.createElement('div');
     const overlay = document.createElement('div');
+    const outside = document.createElement('button');
     overlay.id = 'part-about-overlay';
+    outside.textContent = 'Canvas';
     grid.append(opener, mount);
-    library.append(grid, overlay);
-    document.body.append(library);
+    panelBody.append(grid);
+    library.append(header, panelBody, overlay);
+    document.body.append(library, outside);
     const onClose = vi.fn<() => void>();
     const outer = vi.fn<(event: KeyboardEvent) => void>();
     document.addEventListener('keydown', outer);
@@ -26,9 +31,11 @@ describe('Part About portal keyboard ownership', () => {
       });
       const close = overlay.querySelector<HTMLButtonElement>('button')!;
       expect(document.activeElement).toBe(close);
-      expect(grid.hasAttribute('inert')).toBe(true);
+      expect(header.hasAttribute('inert')).toBe(true);
+      expect(panelBody.hasAttribute('inert')).toBe(true);
       if (focus === 'body') close.blur();
-      const target = focus === 'body' ? document.body : close;
+      if (focus === 'outside') outside.focus();
+      const target = focus === 'body' ? document.body : focus === 'outside' ? outside : close;
       const event = new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true });
       act(() => {
         target.dispatchEvent(event);
@@ -37,12 +44,14 @@ describe('Part About portal keyboard ownership', () => {
       expect(onClose).toHaveBeenCalledOnce();
       expect(outer).not.toHaveBeenCalled();
       act(() => render(null, mount));
-      expect(grid.hasAttribute('inert')).toBe(false);
+      expect(header.hasAttribute('inert')).toBe(false);
+      expect(panelBody.hasAttribute('inert')).toBe(false);
       expect(document.activeElement).toBe(opener);
     } finally {
       document.removeEventListener('keydown', outer);
       act(() => render(null, mount));
       library.remove();
+      outside.remove();
     }
   });
 });

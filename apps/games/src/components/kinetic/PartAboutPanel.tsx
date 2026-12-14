@@ -26,18 +26,25 @@ export function PartAboutPanel({ kind, trigger, onClose, children }: Props) {
     if (!node) return;
     const library = node.closest<HTMLElement>('#library-panel');
     const host = node.parentElement;
-    const siblings =
-      library && host?.id === 'part-about-overlay'
-        ? Array.from(library.children).filter((el) => el !== host && !el.hasAttribute('inert'))
-        : [];
-    for (const sibling of siblings) sibling.setAttribute('inert', '');
+    const inerted: HTMLElement[] = [];
+    if (library && host?.id === 'part-about-overlay') {
+      for (let branch: HTMLElement | null = host; branch && branch !== library; branch = branch.parentElement) {
+        const parent = branch.parentElement;
+        if (!parent) break;
+        for (const sibling of parent.children) {
+          if (sibling === branch || sibling.hasAttribute('inert')) continue;
+          sibling.setAttribute('inert', '');
+          inerted.push(sibling as HTMLElement);
+        }
+      }
+    }
     close.current?.focus({ preventScroll: true });
+    let restoreFocus = false;
     const escape = (event: KeyboardEvent) => {
       if (event.key !== 'Escape' || library?.hidden) return;
-      const active = document.activeElement;
-      if (!node.contains(active) && !library?.contains(active) && active !== document.body) return;
       event.preventDefault();
       event.stopImmediatePropagation();
+      restoreFocus = true;
       onClose();
     };
     const observer = library
@@ -48,10 +55,10 @@ export function PartAboutPanel({ kind, trigger, onClose, children }: Props) {
     if (library && observer) observer.observe(library, { attributes: true, attributeFilter: ['hidden'] });
     document.addEventListener('keydown', escape, true);
     return () => {
-      const returnFocus = node.contains(document.activeElement) || document.activeElement === document.body;
+      const returnFocus = restoreFocus || node.contains(document.activeElement) || document.activeElement === document.body;
       observer?.disconnect();
       document.removeEventListener('keydown', escape, true);
-      for (const sibling of siblings) sibling.removeAttribute('inert');
+      for (const sibling of inerted) sibling.removeAttribute('inert');
       if (returnFocus && opener?.isConnected && !library?.hidden) {
         const target = opener.closest('[hidden]') ? library?.querySelector<HTMLElement>('#parts-search') : opener;
         target?.focus({ preventScroll: true });

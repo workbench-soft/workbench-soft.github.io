@@ -42,6 +42,7 @@ export async function audioLifecycle(page: Page, connection: Connection) {
   await page.waitForFunction(() => window.kineticAudioProbe.contexts.every((context) => context.state === 'suspended'));
   await page.locator('#sound').click();
   await audioVoices(page, 4);
+  const beforeRecovery = await audioSnapshot(page);
   connection.disconnect();
   await page.waitForFunction(() => document.getElementById('status')?.textContent !== 'Connected');
   await audioVoices(page, 0);
@@ -49,7 +50,9 @@ export async function audioLifecycle(page: Page, connection: Connection) {
   connection.reconnect();
   await connected(page);
   await audioVoices(page, 4);
-  assert.equal((await audioSnapshot(page)).contexts, 1, 'Recovery reuses the existing audio context');
+  const afterRecovery = await audioSnapshot(page);
+  assert.equal(afterRecovery.contexts, beforeRecovery.contexts, 'Recovery reuses existing audio contexts');
+  assert.equal(afterRecovery.closed, beforeRecovery.closed, 'Recovery does not close an existing audio context');
   await closePanels(page);
   await page.locator('#reset').click();
   await audioVoices(page, 0);
