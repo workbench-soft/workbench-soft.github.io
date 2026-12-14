@@ -42,7 +42,9 @@ export function PartLibraryInfo({ kind, favorite = false, onFavorite, compact = 
     <>
       <p id={'part-purpose-' + kind}>{purpose}</p>
       <div class="part-about-specs">
-        <p id={'part-material-' + kind}>{fill(t.material, { material: material ? materialName(material) : t.unspecified })}</p>
+        <p id={'part-material-' + kind}>
+          {fill(t.material, { material: material ? materialName(material) : t.unspecified })}
+        </p>
         <p id={'part-size-' + kind}>{dimensions}</p>
       </div>
     </>
@@ -54,7 +56,12 @@ export function PartLibraryInfo({ kind, favorite = false, onFavorite, compact = 
       <PartWorksWith kind={kind} />
     </>
   );
-  if (descriptionOnly) return <div class="part-about-content" lang={t.lang}>{detail()}</div>;
+  if (descriptionOnly)
+    return (
+      <div class="part-about-content" lang={t.lang}>
+        {detail()}
+      </div>
+    );
   return (
     <div class="part-info" lang={t.lang}>
       <div class="part-info-controls">

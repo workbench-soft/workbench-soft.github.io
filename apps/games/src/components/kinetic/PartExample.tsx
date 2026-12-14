@@ -9,7 +9,9 @@ function shape(part: Part) {
   const transform = 'translate(' + part.x + ' ' + part.y + ') rotate(' + (part.a * 180) / Math.PI + ')';
   return (
     <g key={part.id} transform={transform}>
-      {spec.fixtures ? <CompoundPartIcon boxes={spec.fixtures} color={spec.color} toy={spec.toy} /> : spec.round ? (
+      {spec.fixtures ? (
+        <CompoundPartIcon boxes={spec.fixtures} color={spec.color} toy={spec.toy} />
+      ) : spec.round ? (
         <>
           <ellipse rx={spec.w / 2} ry={spec.h / 2} fill={spec.color} />
           <ellipse cx={-spec.w / 7} cy={-spec.h / 6} rx={spec.w / 7} ry={spec.h / 10} fill="white" opacity="0.25" />
@@ -33,10 +35,17 @@ export function PartExample({ kind }: { kind: Kind }) {
       </svg>
       {!example.reduced && (
         <div class="part-example-actions">
-          <button type="button" aria-label={example.paused ? t.resume : t.pause} title={example.paused ? t.resume : t.pause} onClick={example.toggle}>
+          <button
+            type="button"
+            aria-label={example.paused ? t.resume : t.pause}
+            title={example.paused ? t.resume : t.pause}
+            onClick={example.toggle}
+          >
             <span aria-hidden="true">{example.paused ? '▶' : 'Ⅱ'}</span>
           </button>
-          <button type="button" aria-label={t.replay} title={t.replay} onClick={example.replay}><span aria-hidden="true">↻</span></button>
+          <button type="button" aria-label={t.replay} title={t.replay} onClick={example.replay}>
+            <span aria-hidden="true">↻</span>
+          </button>
         </div>
       )}
     </figure>

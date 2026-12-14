@@ -13,7 +13,10 @@ export async function partAboutLayout(page: Page, width: number, height: number)
   await detail.waitFor({ state: 'visible' });
   const [panel, card] = await Promise.all([page.locator('#library-panel').boundingBox(), detail.boundingBox()]);
   assert.ok(panel && card && Math.abs(panel.width - card.width) <= 2, 'Details fill the panel');
-  assert.equal(await detail.locator('.part-about-scroll').evaluate((node) => node.scrollWidth <= node.clientWidth), true);
+  assert.equal(
+    await detail.locator('.part-about-scroll').evaluate((node) => node.scrollWidth <= node.clientWidth),
+    true,
+  );
   const preview = await detail.locator('.part-example > svg').boundingBox();
   assert.ok(preview && card && preview.x >= card.x && preview.x + preview.width <= card.x + card.width + 1);
   assert.equal(await page.locator('#part-purpose-ball').isVisible(), true);
@@ -33,19 +36,28 @@ export async function partAboutMotion(page: Page) {
   const replay = page.getByRole('button', { name: 'Play the example again', exact: true });
   await replay.click();
   const first = await pose();
-  await page.waitForFunction((start) => document.querySelector('.part-example > svg g[transform]')?.getAttribute('transform') !== start, first);
+  await page.waitForFunction(
+    (start) => document.querySelector('.part-example > svg g[transform]')?.getAttribute('transform') !== start,
+    first,
+  );
   const pause = page.getByRole('button', { name: 'Pause example', exact: true });
   await pause.click();
   const paused = await pose();
   await page.waitForTimeout(250);
   assert.equal(await pose(), paused);
   await page.getByRole('button', { name: 'Resume example', exact: true }).click();
-  await page.waitForFunction((start) => document.querySelector('.part-example > svg g[transform]')?.getAttribute('transform') !== start, paused);
+  await page.waitForFunction(
+    (start) => document.querySelector('.part-example > svg g[transform]')?.getAttribute('transform') !== start,
+    paused,
+  );
   // A restarted scene must still be moving after its original three-second cycle.
   await replay.click();
   await page.waitForTimeout(3300);
   const second = await pose();
-  await page.waitForFunction((start) => document.querySelector('.part-example > svg g[transform]')?.getAttribute('transform') !== start, second);
+  await page.waitForFunction(
+    (start) => document.querySelector('.part-example > svg g[transform]')?.getAttribute('transform') !== start,
+    second,
+  );
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await pause.waitFor({ state: 'detached' });
   await page.keyboard.press('Escape');

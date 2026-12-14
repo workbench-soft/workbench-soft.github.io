@@ -15,9 +15,12 @@ describe('Part library information', () => {
   it('opens on its own surface, supports Escape and restores focus', async () => {
     render(
       <aside id="library-panel">
-        <div class="panel-body"><PartLibraryInfo kind="cushion" /></div>
+        <div class="panel-body">
+          <PartLibraryInfo kind="cushion" />
+        </div>
         <div id="part-about-overlay" />
-      </aside>, document.body,
+      </aside>,
+      document.body,
     );
     const trigger = document.querySelector<HTMLButtonElement>('.part-about-trigger')!;
     await act(() => trigger.click());
@@ -26,7 +29,9 @@ describe('Part library information', () => {
     expect(document.activeElement?.getAttribute('aria-label')).toContain('Close');
     expect(document.querySelectorAll('#part-purpose-cushion')).toHaveLength(1);
     await expect(document.body).toBeAccessible();
-    await act(() => document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })));
+    await act(() => {
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    });
     expect(document.querySelector('.part-about-panel')).toBeNull();
     expect(document.querySelector('.panel-body')?.hasAttribute('inert')).toBe(false);
     expect(document.activeElement).toBe(trigger);

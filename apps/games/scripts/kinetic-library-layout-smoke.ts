@@ -44,8 +44,7 @@ export async function libraryLayoutSmoke(page: Page) {
     assert.equal(await search.inputValue(), 'brass');
     assert.equal(await search.evaluate((node, prior) => node === prior, searchNode), true);
     assert.equal(await ball.evaluate((node, prior) => node === prior, partNode), true);
-    for (const control of [search, ball, about])
-      await libraryTarget(page, control);
+    for (const control of [search, ball, about]) await libraryTarget(page, control);
     await partAboutLayout(page, width, height);
     if (width <= 850) {
       assert.equal(await page.locator('#expand-library').getAttribute('aria-expanded'), 'true');
@@ -64,8 +63,7 @@ export async function libraryLayoutSmoke(page: Page) {
   await paint(page);
   await openPanel(page, 'library');
   await page.locator('#library-resizer').press('Home');
-  for (const control of [ball, about])
-    await libraryTarget(page, control);
+  for (const control of [ball, about]) await libraryTarget(page, control);
   await partAboutLayout(page, 1280, 800);
   await partAboutMotion(page);
   await libraryShot(page, 'minimum-panel-width');

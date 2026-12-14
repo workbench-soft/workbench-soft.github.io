@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { Kind } from '../shared/machine.ts';
 import { EXAMPLE_CYCLE_TICKS, EXAMPLE_STEP_MS, EXAMPLE_TICKS, partExampleLoop } from './part-example-loop.ts';
 
-const motion = () => typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion: reduce)') : undefined;
+const motion = () => (typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion: reduce)') : undefined);
 
 export function usePartExample(kind: Kind) {
   const loop = useMemo(() => partExampleLoop(kind), [kind]);
@@ -22,9 +22,12 @@ export function usePartExample(kind: Kind) {
   useEffect(() => {
     const update = () => setPageVisible(!document.hidden);
     document.addEventListener('visibilitychange', update);
-    const observer = typeof IntersectionObserver === 'undefined' ? undefined : new IntersectionObserver(([entry]) => {
-      setVisible(entry?.isIntersecting ?? false);
-    });
+    const observer =
+      typeof IntersectionObserver === 'undefined'
+        ? undefined
+        : new IntersectionObserver(([entry]) => {
+            setVisible(entry?.isIntersecting ?? false);
+          });
     if (element.current) observer?.observe(element.current);
     return () => {
       document.removeEventListener('visibilitychange', update);
@@ -37,7 +40,9 @@ export function usePartExample(kind: Kind) {
   }, [loop, reduced]);
   useEffect(() => {
     if (paused || reduced || !visible || !pageVisible || typeof requestAnimationFrame !== 'function') return;
-    let handle = 0, previous: number | undefined, elapsed = 0;
+    let handle = 0,
+      previous: number | undefined,
+      elapsed = 0;
     const advance = (now: number) => {
       if (previous !== undefined) elapsed += Math.min(now - previous, 100);
       previous = now;

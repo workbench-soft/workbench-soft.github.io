@@ -28,9 +28,9 @@ export async function libraryProfile(page: Page) {
   const expanded = await page
     .locator('.part-info details[open] > summary:visible')
     .evaluateAll((nodes) => nodes.map((node) => node.getAttribute('aria-label') ?? '').filter(Boolean));
-  const openCard = await page.locator('.part-about-trigger[aria-expanded="true"]').evaluateAll((nodes) =>
-    nodes[0]?.getAttribute('aria-label') ?? '',
-  );
+  const openCard = await page
+    .locator('.part-about-trigger[aria-expanded="true"]')
+    .evaluateAll((nodes) => nodes[0]?.getAttribute('aria-label') ?? '');
   const rows = await page.locator('.part-tile').count();
   const samples: { query: string; inputToPaintMs: number; visible: number }[] = [];
   const nodes = await page.locator('#parts-library').evaluate((root) => root.querySelectorAll('*').length);
