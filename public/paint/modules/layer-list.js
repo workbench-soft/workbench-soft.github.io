@@ -1,6 +1,6 @@
 // Generated from src/paint/engine/layer-list.ts. Do not edit directly.
-function button(label, action) {
-  return Object.assign(document.createElement('button'), { type: 'button', textContent: label, onclick: action });
+function button(ownerDocument, label, action) {
+  return Object.assign(ownerDocument.createElement('button'), { type: 'button', textContent: label, onclick: action });
 }
 function describe(node, label, pressed) {
   node.title = label;
@@ -8,10 +8,11 @@ function describe(node, label, pressed) {
   node.setAttribute('aria-pressed', String(pressed));
 }
 export function createLayerList(list, actions) {
+  const ownerDocument = list.ownerDocument;
   const rows = new Map();
   let dragged = null;
   function create(id) {
-    const row = document.createElement('div');
+    const row = ownerDocument.createElement('div');
     row.className = 'layer-row';
     row.setAttribute('role', 'listitem');
     row.draggable = true;
@@ -39,23 +40,23 @@ export function createLayerList(list, actions) {
       delete row.dataset.drop;
       actions.move(from, id);
     };
-    const visibility = button('', () => actions.toggle(id, 'visible'));
-    const lock = button('', () => actions.toggle(id, 'locked'));
-    const name = button('', () => actions.select(id));
+    const visibility = button(ownerDocument, '', () => actions.toggle(id, 'visible'));
+    const lock = button(ownerDocument, '', () => actions.toggle(id, 'locked'));
+    const name = button(ownerDocument, '', () => actions.select(id));
     name.className = 'layer-select';
     name.ondblclick = () => actions.rename(id);
-    const thumbnail = document.createElement('canvas');
+    const thumbnail = ownerDocument.createElement('canvas');
     thumbnail.width = 36;
     thumbnail.height = 30;
     thumbnail.className = 'layer-thumb';
     thumbnail.setAttribute('aria-hidden', 'true');
-    const label = document.createElement('span');
+    const label = ownerDocument.createElement('span');
     name.append(thumbnail, label);
     row.append(visibility, name, lock);
     return { row, visibility, lock, name, thumbnail, label, canvas: null };
   }
   return function render(layers, activeId, refreshActive = false) {
-    const focused = document.activeElement;
+    const focused = ownerDocument.activeElement;
     const restoreFocus = list.contains(focused);
     const ids = new Set(layers.map((item) => item.id));
     for (const [id, entry] of rows) {
@@ -90,7 +91,7 @@ export function createLayerList(list, actions) {
       if (row !== cursor) list.insertBefore(row, cursor);
       cursor = row.nextSibling;
     }
-    if (restoreFocus && document.activeElement !== focused) {
+    if (restoreFocus && ownerDocument.activeElement !== focused) {
       (list.contains(focused) ? focused : rows.get(activeId)?.name)?.focus({ preventScroll: true });
     }
   };
