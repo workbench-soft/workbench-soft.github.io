@@ -53,7 +53,9 @@ describe('KUX07 context action dispatch', () => {
   it('does not dispatch deletion after cancellation or a change during confirmation', () => {
     const s = state();
     const expected = selectionActionContext(s);
-    const confirm = vi.spyOn(window, 'confirm').mockReturnValueOnce(false).mockImplementationOnce(() => {
+    const confirm = vi.spyOn(window, 'confirm');
+    confirm.mockReturnValueOnce(false);
+    confirm.mockImplementationOnce(() => {
       selectOnly(s, 'c');
       return true;
     });
@@ -68,9 +70,8 @@ describe('KUX07 context action dispatch', () => {
 
   it('does not focus a closed inspector after a quick Back', () => {
     vi.useFakeTimers();
-    document.body.innerHTML =
-      '<button id="other">Other</button><section id="inspector-panel" hidden>' +
-      '<h2 id="inspector-title" tabindex="-1">Inspector</h2></section>';
+    document.body.innerHTML = `<button id="other">Other</button><section id="inspector-panel" hidden>
+      <h2 id="inspector-title" tabindex="-1">Inspector</h2></section>`;
     const s = state();
     const other = document.getElementById('other')!;
     other.focus();
