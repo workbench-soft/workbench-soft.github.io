@@ -3,6 +3,10 @@ import { RunOutcome } from '../components/kinetic/RunOutcome.tsx';
 import { getLevel } from '../shared/machine-levels.ts';
 import type { EditorState } from './state.ts';
 import { runOutcomeCopy, runOutcomeModel, type RetryState } from './run-outcome-model.ts';
+import { attemptReturn, cancelAttemptReturn, dismissAttemptDetails } from './attempt-return.ts';
+import { runEndReason, clearRunEnd } from './run-end-state.ts';
+import { localRunIssue } from './terrain-reason.ts';
+import { objectiveRows } from './objective-model.ts';
 import { announceMissionAttempt } from './mission-attempt-announcement.ts';
 
 type Controls = { canControl: boolean; reset: () => void; play: () => void };
@@ -53,17 +57,26 @@ export function updateRunOutcome(s: EditorState, controls: Controls) {
   const retry = retryOf(s);
   advanceRetry(s, retry, controls);
   const mission = getLevel(s.level);
-  announceMissionAttempt(mission && s.connected ? s.phase : 'edit');
+  const end = runEndReason(s);
+  const attempt = attemptReturn(s, controls, !!s.localSend || s.member?.role === 'owner', end);
+  if (s.phase === 'running' && !attempt) clearRunEnd(s);
+  const progress = attempt?.progress ?? s.goalProgress;
+  const phase = attempt || end ? 'timeout' : s.phase;
+  const reason = localRunIssue(attempt?.reason ?? end, s.level);
+  const unmet = mission && phase === 'timeout'
+    ? objectiveRows(mission, progress, false).filter((row) => !row.done).map((row) => row.label)
+    : [];
+  announceMissionAttempt(mission && s.connected ? phase : 'edit');
   const model = runOutcomeModel({
     connected: s.connected,
-    phase: s.phase,
+    phase: attempt?.dismissed && s.phase === 'edit' ? 'edit' : phase,
     canControl: controls.canControl,
-    done: s.goalProgress.length,
+    done: progress.length,
     total: mission?.goals.length ?? 0,
     hasHint: typeof document !== 'undefined' && !!document.getElementById('mission-hint'),
     retry: retry.state,
   });
-  const key = JSON.stringify([s.level, model ?? null]);
+  const key = JSON.stringify([s.level, model ?? null, unmet, s.phase, reason]);
   const mount = document.getElementById('run-outcome-panel');
   if (!mount || rendered.get(s) === key) return;
   rendered.set(s, key);
@@ -72,13 +85,23 @@ export function updateRunOutcome(s: EditorState, controls: Controls) {
       model,
       mission: !!mission,
       copy: runOutcomeCopy(),
+      unmet,
+      reason,
+      editing: s.phase === 'edit',
       onFix: () => {
-        controls.reset();
+        cancelAttemptReturn(s);
+        if (s.phase !== 'edit') controls.reset();
+        else dismissAttemptDetails(s);
         s.board.focus({ preventScroll: true });
         settle(s, retry, 'fixed', controls);
         retry.timer = setTimeout(() => retry.state === 'fixed' && settle(s, retry, 'idle', controls), 6_000);
       },
       onRetry: () => {
+        cancelAttemptReturn(s);
+        if (s.phase === 'edit') {
+          controls.play();
+          return;
+        }
         clearTimeout(retry.timer);
         retry.state = 'retrying';
         retry.timer = setTimeout(() => {

@@ -19,10 +19,10 @@ describe('Local placement preference', () => {
     expect(repeatPlacement(a)).toBe(false);
   });
 
-  it('suspends workshop repeat mode in missions and preserves guided practice', () => {
+  it('uses single placement in guided practice and suspends repeat mode in missions', () => {
     const s = { room: 'practice', level: -1 };
     tutorialLibrary.value = { room: s.room, kinds: ['beam'] };
-    expect(repeatPlacement(s)).toBe(true);
+    expect(repeatPlacement(s)).toBe(false);
     tutorialLibrary.value = undefined;
     expect(repeatPlacement(s)).toBe(false);
     setRepeatPlacement(s, true);

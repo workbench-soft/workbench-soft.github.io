@@ -1,5 +1,7 @@
+@import './mission-attempt-feedback.css';
+
 .mission-attempt {
-  --attempt-tone: var(--wbs-color-warning, #ffdc9b);
+  --attempt-tone: var(--wbs-color-danger, #ffb5b5);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -15,14 +17,6 @@
   font-weight: 700;
   text-align: center;
   overflow-wrap: anywhere;
-}
-
-#mission-attempt-announcement {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
 }
 
 .mission-attempt[data-result='won'] {
@@ -42,7 +36,7 @@
     content: '✦';
     opacity: 0;
     pointer-events: none;
-    animation: mission-sparkle 320ms ease-out;
+    animation: mission-sparkle 850ms ease-out 2;
   }
 
   .mission-attempt-icon::before {
@@ -69,6 +63,7 @@
 }
 
 @media (forced-colors: active) {
+  #mission-attempt-announcement:not(:empty),
   .mission-attempt {
     background: Canvas;
     color: CanvasText;

@@ -84,3 +84,7 @@ export function adoptSpatialWorld(items: Body[], simulation: SpatialSimulation) 
   simulations.get(items)?.world.free();
   simulations.set(items, simulation);
 }
+
+export function spatialSleeping(items: Body[]): boolean {
+  return simulations.get(items)?.entries.every(({ body }) => !body.isDynamic() || body.isSleeping()) ?? false;
+}

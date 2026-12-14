@@ -1,3 +1,4 @@
+import { rememberRunEnd } from './run-end-state.ts';
 import type { EditorState } from './state.ts';
 import type { Incoming } from './protocol.ts';
 import { updateFeedback } from './feedback-ui.ts';
@@ -47,6 +48,7 @@ export function applyRoomEvent(s: EditorState, msg: Incoming) {
   } else if (msg.t === 'leave') {
     s.cursors.delete(msg.id);
   } else if (msg.t === 'notice') {
+    if (s.phase === 'running') rememberRunEnd(s, msg.message);
     updateFeedback('notice', knownServerText(msg.message, msg.code) ?? localRunIssue(msg.message, s.level) ?? '');
   } else if (msg.t === 'peers') {
     updateFeedback('people', fill(feedbackCopy().online, { n: msg.count }));
