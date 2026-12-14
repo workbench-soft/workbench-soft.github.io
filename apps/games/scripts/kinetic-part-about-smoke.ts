@@ -11,6 +11,11 @@ export async function partAboutLayout(page: Page, width: number, height: number)
   await about.press('Enter');
   const detail = page.locator('.part-about-panel');
   await detail.waitFor({ state: 'visible' });
+  assert.equal(
+    await detail.locator('.part-about-header button').evaluate((node) => node === document.activeElement),
+    true,
+    'Opening details moves focus into the overlay',
+  );
   const [panel, card] = await Promise.all([page.locator('#library-panel').boundingBox(), detail.boundingBox()]);
   assert.ok(panel && card && Math.abs(panel.width - card.width) <= 2, 'Details fill the panel');
   assert.equal(

@@ -41,7 +41,7 @@ export function PartAboutPanel({ kind, trigger, onClose, children }: Props) {
     close.current?.focus({ preventScroll: true });
     let restoreFocus = false;
     const escape = (event: KeyboardEvent) => {
-      if (event.key !== 'Escape' || library?.hidden) return;
+      if (event.key !== 'Escape' || document.querySelector('dialog[open]')) return;
       event.preventDefault();
       event.stopImmediatePropagation();
       restoreFocus = true;
@@ -53,12 +53,12 @@ export function PartAboutPanel({ kind, trigger, onClose, children }: Props) {
         })
       : undefined;
     if (library && observer) observer.observe(library, { attributes: true, attributeFilter: ['hidden'] });
-    document.addEventListener('keydown', escape, true);
+    window.addEventListener('keydown', escape, true);
     return () => {
       const returnFocus =
         restoreFocus || node.contains(document.activeElement) || document.activeElement === document.body;
       observer?.disconnect();
-      document.removeEventListener('keydown', escape, true);
+      window.removeEventListener('keydown', escape, true);
       for (const sibling of inerted) sibling.removeAttribute('inert');
       if (returnFocus && opener?.isConnected && !library?.hidden) {
         const target = opener.closest('[hidden]') ? library?.querySelector<HTMLElement>('#parts-search') : opener;
