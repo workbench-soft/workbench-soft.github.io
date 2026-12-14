@@ -2088,6 +2088,14 @@
             [
               "Menús contextuales de elementos multimedia",
               "Abre Más acciones en una fila multimedia o usa el clic derecho, una pulsación larga o Mayús+F10. Reproducir utiliza la misma acción que la fila. Propiedades muestra la ubicación del archivo seleccionado y Copiar ruta está disponible cuando la plataforma lo admite. Las filas de música ofrecen acciones de cola y favoritos; las carpetas conservan Reproducir todo y Aleatorio, y los elementos recientes pueden quitarse del historial sin borrar el archivo. En Windows y macOS, Mostrar en el administrador de archivos abre el archivo seleccionado en el Explorador o Finder."
+            ],
+            [
+              "Área de notificación de Windows",
+              "El icono de Lumiere permanece en el área de notificación de Windows cuando se cierra la ventana, por lo que la reproducción continúa. Al hacer clic se alterna la reproducción; el menú permite volver a abrir la ventana o salir de la aplicación. Si Windows oculta el icono en el área de iconos adicionales, arrástralo junto al reloj."
+            ],
+            [
+              "Aplicación para iPhone",
+              "Lumiere funciona en iPhone con iOS 17 o posterior. Sus pestañas Películas, Música y Audiolibros muestran archivos locales de la carpeta de la app en Archivos y de las carpetas añadidas desde Archivos. La reproducción recupera la posición guardada, ofrece controles en la pantalla bloqueada e incluye comandos de voz y Hey Lumi opcional; Pro mantiene la voz activa tras siete días gratuitos."
             ]
           ]
         }

@@ -40,6 +40,10 @@ const features: Arch['features'] = {
     'NasFind 在电视所在的 /24 网络中逐个探测 445 端口，并通过 NetBIOS 获取每台设备的名称。登录后由 libVLC 列出共享文件夹，媒体库文件夹把每个文件夹的类型存入 SharedPreferences。',
   'Windows and Mac app':
     'Electron 原样运行 webOS 页面及其 Node 服务。页面从自己的 lumiere:// 源加载，服务用主文件夹和磁盘代替 U 盘。',
+  'Windows notification area':
+    "Windows 桌面应用在关闭窗口后仍会继续播放。通知区域图标可切换播放状态，其菜单可重新打开窗口或退出应用。",
+  'iPhone app':
+    "iOS 17+ 客户端采用 SwiftUI 和 AVFoundation 原生实现。它使用带安全作用域的文件夹书签、保存本地播放进度，支持锁屏音频、本地化语音命令以及可选启用的 Hey Lumi。",
   'Continue Watching':
     '两个应用都用保存的播放位置生成列表，最新的在前，最多 20 行。进度达到 95% 视为看完，看完的一集由下一集替代。',
   'Film look':

@@ -2142,6 +2142,14 @@
             [
               "Menus contextuels des éléments multimédias",
               "Ouvrez Plus d’actions sur une ligne multimédia, ou utilisez le clic droit, un appui long ou Maj+F10. Lire reprend la même action que la ligne. Propriétés affiche l’emplacement du fichier sélectionné ; Copier le chemin est proposé lorsque la plateforme le permet. Les lignes musicales proposent la file d’attente et les favoris ; les dossiers conservent Tout lire et Lecture aléatoire, et les éléments récents peuvent être retirés de l’historique sans supprimer le fichier. Sous Windows et macOS, Afficher dans le gestionnaire de fichiers ouvre le fichier sélectionné dans l’Explorateur ou le Finder."
+            ],
+            [
+              "Zone de notification Windows",
+              "L’icône Lumiere reste dans la zone de notification Windows lorsque la fenêtre est fermée, afin que la lecture continue. Un clic bascule la lecture ; son menu permet de rouvrir la fenêtre ou de quitter l’application. Si Windows place l’icône dans la zone des icônes masquées, faites-la glisser près de l’horloge."
+            ],
+            [
+              "Application iPhone",
+              "Lumiere fonctionne sur iPhone avec iOS 17 ou version ultérieure. Les onglets Films, Musique et Livres audio parcourent les médias locaux du dossier de l’app dans Fichiers et des dossiers ajoutés depuis Fichiers. La lecture reprend à la position enregistrée, avec commandes sur l’écran verrouillé, commandes vocales et Hey Lumi en option ; Pro maintient la voix après sept jours gratuits."
             ]
           ]
         }

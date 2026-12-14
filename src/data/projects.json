@@ -1508,6 +1508,14 @@
           {
             "name": "List item context menus",
             "text": "Open More actions on a media row, or use right-click, touch hold or Shift+F10. Play uses the row’s normal playback action. Properties shows the selected file’s location, and Copy file path is available where supported. Music rows add queue and like actions; folder rows keep Play all and Shuffle, and recent entries can be removed from history without deleting the file. On Windows and macOS, Show in file manager opens the selected file in Explorer or Finder."
+          },
+          {
+            "name": "Windows notification area",
+            "text": "The Lumiere icon stays in the Windows notification area when the window closes, so playback continues. Clicking the icon toggles playback; its menu reopens the window or quits the app. If Windows hides the icon in the overflow, drag it beside the clock."
+          },
+          {
+            "name": "iPhone app",
+            "text": "Lumiere runs on iPhone with iOS 17 or newer. Its Films, Music and Audiobooks tabs browse local media in the app’s Files folder and folders added through Files. Playback resumes saved positions, supports lock-screen controls, and includes voice commands and opt-in Hey Lumi; Pro keeps voice enabled after seven free days."
           }
         ]
       }
