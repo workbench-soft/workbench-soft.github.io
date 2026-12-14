@@ -33,9 +33,14 @@ export function attemptReturn(s: EditorState, controls: Controls, enabled: boole
         current.timer = undefined;
         const stillEnded = s.phase === 'timeout' || (s.phase === 'paused' && !!current.reason);
         if (
-          attempts.get(s) !== current || !s.connected || !stillEnded ||
-          s.level !== current.level || !current.controls.canControl || current.sent
-        ) return;
+          attempts.get(s) !== current ||
+          !s.connected ||
+          !stillEnded ||
+          s.level !== current.level ||
+          !current.controls.canControl ||
+          current.sent
+        )
+          return;
         current.sent = true;
         current.controls.reset();
       }, 1400);

@@ -11,14 +11,20 @@ describe('Passive machine completion', () => {
     live[0]!.vy = 100;
     expect(passiveRunEnd(live, design, undefined, 60)).toBeUndefined();
     expect(passiveRunEnd(live, design, undefined, 120)).toBe(RUN_FALLEN);
-    expect(passiveRunEnd(live, {
-      ...design, parts: [...design.parts, { id: 'motor', kind: 'wheel', x: 0, y: 50, a: 0 }],
-    }, undefined, 120)).toBeUndefined();
+    expect(
+      passiveRunEnd(
+        live,
+        { ...design, parts: [...design.parts, { id: 'motor', kind: 'wheel', x: 0, y: 50, a: 0 }] },
+        undefined,
+        120,
+      ),
+    ).toBeUndefined();
   });
   it('recognizes an actually sleeping ball on a platform', () => {
-    const supported: Blueprint = { ...design, parts: [
-      ...design.parts, { id: 'platform', kind: 'beam', x: 0, y: 60, a: 0 },
-    ] };
+    const supported: Blueprint = {
+      ...design,
+      parts: [...design.parts, { id: 'platform', kind: 'beam', x: 0, y: 60, a: 0 }],
+    };
     const live = bodies(supported);
     for (let tick = 0; tick < 600; tick++) advanceRun(live, supported, -1);
     expect(passiveRunEnd(live, supported, undefined, 600)).toBe(RUN_SETTLED);

@@ -17,9 +17,7 @@ export function pickPartAt(parts: Iterable<Part>, x: number, y: number, scale: n
     const localX = Math.abs(dx * c + dy * sine);
     const localY = Math.abs(-dx * sine + dy * c);
     const radius = Math.hypot(dx, dy);
-    const exact = round
-      ? radius < w / 2 + tolerance
-      : localX < w / 2 + tolerance && localY < h / 2 + tolerance;
+    const exact = round ? radius < w / 2 + tolerance : localX < w / 2 + tolerance && localY < h / 2 + tolerance;
     if (exact) return part;
     if (!touch) continue;
     const distance = round

@@ -4,8 +4,11 @@ import { HAZARD_NOTICE, GATE_PREFIX } from '../shared/machine-terrain-failure-co
 const ends = new WeakMap<EditorState, { level: number; runId?: string; code: string }>();
 
 export function rememberRunEnd(s: EditorState, code: string | undefined) {
-  if (!code || !(code === 'run-settled' || code === 'run-fallen' ||
-    code === HAZARD_NOTICE || code.startsWith(GATE_PREFIX))) return;
+  if (
+    !code ||
+    !(code === 'run-settled' || code === 'run-fallen' || code === HAZARD_NOTICE || code.startsWith(GATE_PREFIX))
+  )
+    return;
   ends.set(s, { level: s.level, runId: s.runControl?.runId, code });
 }
 
