@@ -33,10 +33,10 @@ export async function verifySoakExports(page, rows, sampleMemory) {
   const repetitions = 12;
   try {
     await openExport(page);
-    await page.locator('#exportWidth').fill('4001');
-    await page.locator('#exportHeight').fill('2000');
+    await page.locator('#exportWidth').fill('10001');
+    await page.locator('#exportHeight').fill('5000');
     await page.locator('#exportConfirm').click();
-    await page.getByRole('alert').filter({ hasText: 'Choose up to 8 megapixels' }).waitFor();
+    await page.getByRole('alert').filter({ hasText: 'Choose up to 50 megapixels' }).waitFor();
     assert.equal(downloads, 0, 'Oversized request cannot download');
     for (let i = 0; i < repetitions; i++) {
       if (i) await openExport(page);
