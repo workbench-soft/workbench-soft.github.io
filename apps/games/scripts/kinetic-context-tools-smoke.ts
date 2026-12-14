@@ -44,12 +44,15 @@ export async function contextToolsSmoke(page: Page, watch: HistoryWatch, touch: 
   assert.ok(viewport);
   const rows = new Set(boxes.map(({ y }) => Math.round(y))).size;
   assert.ok(rows <= 2, `Context controls must fit in at most two rows; observed ${rows}`);
-  const panelButtons = await page.locator('#panel-controls button:visible').evaluateAll((nodes) =>
-    nodes.map((node) => Math.round(node.getBoundingClientRect().y)),
-  );
+  const panelButtons = await page
+    .locator('#panel-controls button:visible')
+    .evaluateAll((nodes) => nodes.map((node) => Math.round(node.getBoundingClientRect().y)));
   const panelRows = new Set(panelButtons).size;
   const docked = (await toolbar.getAttribute('data-docked')) === 'true';
-  assert.ok(panelRows <= 2, `Common compact controls must fit in at most two rows; observed ${panelRows}`);
+  assert.ok(
+    panelRows <= 2,
+    `Common compact controls must fit in at most two rows; observed ${panelRows}`,
+  );
   console.log(
     `Compact controls ${viewport.width}×${viewport.height}: panel ${panelRows} row(s), context ${rows}, docked ${docked}, gap ${minimumGap}px`,
   );

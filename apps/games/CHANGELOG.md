@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Kinetic mobile acceptance measures both the shared compact control rail and docked context actions, enforcing a two-row maximum.
+- Kinetic mobile acceptance measures both the shared compact control rail and docked context actions, enforcing a two-row maximum. The browser geometry smoke is formatter-clean.
 
 - Kinetic library browser geometry waits for panel transitions to finish before comparing a part tile's position.
 
