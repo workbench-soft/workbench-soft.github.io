@@ -4,6 +4,8 @@ import { localReady, localSaved } from './kinetic-local-project-support.ts';
 import { localRunDraft } from './kinetic-run-storage-support.ts';
 import { runIdle, runShot } from './kinetic-run-support.ts';
 import { waitForPhase } from './kinetic-smoke-helpers.ts';
+import { paint } from './kinetic-panel-smoke-support.ts';
+import { readCampaignProfile } from './kinetic-first-campaign-profile.ts';
 
 export async function verifyLocalCampaignRun(page: Page, moved: Awaited<ReturnType<typeof localRunDraft>>) {
   for (const [id, phase] of [
@@ -36,9 +38,15 @@ export async function verifyLocalCampaignRun(page: Page, moved: Awaited<ReturnTy
     assert.deepEqual(await localRunDraft(page), moved, 'Simulation control preserves the saved design');
   }
   await runIdle(page);
+  const editingDocument = await readCampaignProfile(page);
+  const reloadStarted = performance.now();
   await page.reload();
   await localReady(page);
   await localSaved(page);
+  await paint(page);
   assert.deepEqual(await localRunDraft(page), moved, 'Reload preserves the moved local part');
+  const reloadToReadyObservedMs = performance.now() - reloadStarted;
+  const reopenedDocument = await readCampaignProfile(page);
   await runShot(page, 'kux08-first-campaign-local');
+  return { reloadToReadyObservedMs, editingDocument, reopenedDocument };
 }

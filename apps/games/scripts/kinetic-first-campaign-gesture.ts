@@ -52,5 +52,7 @@ export async function launchFirstCampaign(page: Page, origin: string) {
   await page.goto(origin + '/games/kinetic/?lang=en');
   await page.locator('[data-menu-mode="campaigns"]').tap();
   await page.locator('[data-campaign-series="' + series.id + '"]').tap();
+  const launchStarted = performance.now();
   await page.locator('[data-campaign-path-next="' + first.id + '"]').tap();
+  return launchStarted;
 }
