@@ -7,6 +7,12 @@ drive ports and suspension points. The scene preview shows compatible endpoints,
 the proposed direction and the actual connection geometry. Text reports distance,
 range, capacity and actionable rejection reasons.
 
+The workbench rail offers **Connect parts** when at least two parts exist and
+connector allowance remains. Connector-free missions and exhausted allowances
+leave the rail clear. An active connection mode retains Cancel; Undo or a new
+mission restores the action when allowance returns. Precise ports and reasons
+remain in Inspector.
+
 ## Authority and persistence
 
 `partPorts`, `makeConnection` and `resolveLinkPorts` remain the authority. The UI
