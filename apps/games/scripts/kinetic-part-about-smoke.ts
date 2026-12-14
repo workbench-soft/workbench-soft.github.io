@@ -23,6 +23,7 @@ export async function partAboutLayout(page: Page, width: number, height: number)
   await libraryShot(page, `part-about-${width}x${height}`);
   await page.keyboard.press('Escape');
   await detail.waitFor({ state: 'detached' });
+  assert.equal(await page.locator('#library-panel').isVisible(), true, 'Escape closes only the details');
   assert.deepEqual(await about.boundingBox(), before, 'Opening details does not move the tile');
   assert.equal(await grid.evaluate((node) => node.scrollTop), scroll, 'Closing details preserves scroll');
   assert.equal(await about.evaluate((node) => node === document.activeElement), true);
