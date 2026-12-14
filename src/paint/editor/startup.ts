@@ -6,6 +6,7 @@ import { renderDocument } from './document-raster.js';
 import { renderLayers } from './layer-presentation.js';
 import { choose } from './tool-palette.js';
 import { initRecovery } from './recovery-lifecycle.js';
+import { showPhotoDropZone } from './photo-drop-zone.js';
 
 export function initializeStartup() {
   resetCanvas(960, 600);
@@ -14,5 +15,6 @@ export function initializeStartup() {
   renderDocument();
   renderLayers(true);
   choose('brush');
+  showPhotoDropZone(true);
   recovery.recoveryStartup = initRecovery();
 }

@@ -15,6 +15,8 @@ The retouch session is loaded from a same-origin module only when a retouch tool
 
 ## Canvas file drop
 
+Both editor shells use the same native viewport adapter for the visible photo import affordance. The editor shows it after explicit blank-document creation and hides it on canvas interaction or layer rendering. Drag feedback never intercepts pointer or drop events; the existing importer retains permission, replacement, layer and history decisions. Paint CSS consumes the vendored canonical web tokens during generation.
+
 The viewport owns file drag-and-drop; the importer retains its image decoding,
 size and layer-memory validation. A nonempty local document uses the shared
 Radix dialog styles to choose layer import or replacement; a plain white or
