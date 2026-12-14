@@ -12,7 +12,7 @@ export const PHYSICAL_01 = physical(
       'Match the slope directions and overlap their usable ends without a step.',
       'Place the ramp at (220, 220) at 26 degrees. Place the ramp at (348, 282) at 26 degrees. Run the machine.',
     ],
-    alternatives: ['Any ramp positions and angles count if the ball contacts both distinct ramps and reaches the receiver.'],
+    alternatives: ['Any legal placement counts if both ramps are touched and the receiver is reached.'],
     forbidden: ['Skipping either ramp contact cannot complete the delivery.'],
     perturbation: { position: 4, angle: 0.03 },
   },
