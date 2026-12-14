@@ -1,3 +1,4 @@
+import { restoreContextTools } from '../context-tool-state.ts';
 import { inspector } from '../inspector.ts';
 import { selectCanvasPart } from '../saved-group-selection.ts';
 import { locked } from '../../shared/machine-levels.ts';
@@ -59,6 +60,7 @@ export function beginPress(s: EditorState, runtime: SpatialRuntime, e: PointerEv
     inspector(s);
     return view(session.view === 'perspective' && !e.altKey ? 'orbit' : 'pan');
   }
+  restoreContextTools(s);
   if (e.shiftKey) {
     toggleSelection(s, id);
     inspector(s);

@@ -9,11 +9,14 @@ afterEach(() => render(null, document.body));
 describe('context part tools', () => {
   it('names every action and never invokes blocked edits', () => {
     const onAction = vi.fn<(action: ContextToolAction) => void>();
-    render(h(ContextPartTools, {
-      model: { count: 1, showRotate: true, rotate: false, delete: false },
-      position: { left: 8, top: 8, cols: 5 },
-      onAction,
-    }), document.body);
+    render(
+      h(ContextPartTools, {
+        model: { count: 1, showRotate: true, rotate: false, delete: false },
+        position: { left: 8, top: 8, cols: 5 },
+        onAction,
+      }),
+      document.body,
+    );
     const buttons = [...document.querySelectorAll<HTMLButtonElement>('#context-part-tools button')];
     expect(buttons).toHaveLength(5);
     expect(buttons.every((b) => !!b.getAttribute('aria-label'))).toBe(true);

@@ -1,3 +1,4 @@
+import { updateSpatialContextTools } from './context-tools.ts';
 import { canEditScene } from '../scene-edit-guard.ts';
 import { enableScene } from '../scene-control.ts';
 import type { EditorState } from '../state.ts';
@@ -93,6 +94,7 @@ export function drawSpatial(s: EditorState, runtime: SpatialRuntime, now: number
     const top = toScreen(camera, [selected.center[0], bounds(selected).min[1], selected.center[2]], s.width, s.height);
     if (top.visible) runtime.knob = paintHeightHandle(s.g, top);
   }
+  updateSpatialContextTools(s, camera, solids, runtime.knob);
   const fading = !reducedMotion && [...session.fading.values()].some((start) => now - start < CUT_FADE_MS);
   if (s.running || fading || refused || pulsing) s.invalidate();
 }

@@ -1,3 +1,4 @@
+import { ContextDockMount } from './ContextDockMount.tsx';
 import { LibraryExpansion } from './LibraryExpansion.tsx';
 import { PanelGrip } from './PanelGrip.tsx';
 import { PanelToggle, panelName } from './PanelToggle.tsx';
@@ -82,6 +83,7 @@ export function PanelControls({ model, actions }: Omit<Props, 'id'>) {
       <PanelToggle id="inspector" model={model} actions={actions} />
       <PlacementRailMount />
       <MissionAttemptMount />
+      <ContextDockMount />
     </nav>
   );
 }

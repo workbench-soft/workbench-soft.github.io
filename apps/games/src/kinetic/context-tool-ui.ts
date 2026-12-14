@@ -1,40 +1,67 @@
 import { h, render } from 'preact';
 import { ContextPartTools } from '../components/kinetic/ContextPartTools.tsx';
 import type { EditorState } from './state.ts';
-import { contextToolModel } from './context-tool-model.ts';
+import { contextGesture, contextToolModel } from './context-tool-model.ts';
 import { contextPosition } from './context-tool-position.ts';
 import { contextBlockerBounds, selectedContextBounds } from './context-tool-bounds.ts';
 import { selectionActionContext } from './selection-action-context.ts';
+import { selectionVersion } from './selection-state.ts';
 import { performContextTool } from './context-tool-actions.ts';
 
-const keys = new WeakMap<EditorState, string>();
+type Props = Parameters<typeof ContextPartTools>[0];
+type Mount = { host: HTMLElement; key: string; props: Props; selection: number };
+type Geometry = NonNullable<ReturnType<typeof selectedContextBounds>>;
+type SpatialOptions = { geometry?: Geometry; blocked: () => boolean; rotate: (direction: number) => void };
+const mounts = new WeakMap<EditorState, Mount>();
 
-export function clearContextTools(s: EditorState) {
-  if (!keys.has(s)) return;
-  keys.delete(s);
-  const host = document.getElementById('context-part-tools-panel');
-  if (!host) return;
-  if (host.contains(document.activeElement)) s.board.focus({ preventScroll: true });
-  render(null, host);
+export function clearContextTools(s: EditorState, preserveDock = false) {
+  const last = mounts.get(s);
+  if (!last) return;
+  if (last.host.contains(document.activeElement)) s.board.focus({ preventScroll: true });
+  // Keep the dock's height through an active gesture so resize cannot cancel the pointer.
+  if (preserveDock && last.props.position === null) {
+    if (!last.props.suppressed) {
+      last.props = { ...last.props, suppressed: true };
+      last.key = '';
+      render(h(ContextPartTools, last.props), last.host);
+    }
+    return;
+  }
+  mounts.delete(s);
+  render(null, last.host);
 }
 
-export function updateContextTools(s: EditorState) {
+export function updateContextTools(s: EditorState, spatial?: SpatialOptions) {
   const shell = s.board.closest<HTMLElement>('.studio-layout');
-  const host = document.getElementById('context-part-tools-panel');
-  if (!host || shell?.dataset.layout !== 'compact' || shell.dataset.openPanel !== 'none')
+  const overlay = document.getElementById('context-part-tools-panel');
+  const dock = document.getElementById('context-part-tools-dock');
+  if (!overlay || !dock || shell?.dataset.layout !== 'compact' || shell.dataset.openPanel !== 'none')
     return clearContextTools(s);
+  if (contextGesture(s) || spatial?.blocked()) return clearContextTools(s, true);
   const model = contextToolModel(s);
   if (!model) return clearContextTools(s);
   const area = { left: 0, top: 0, right: s.width, bottom: s.height };
-  const geometry = selectedContextBounds(s, area);
-  if (!geometry) return clearContextTools(s);
-  const position = contextPosition(area, geometry.anchor, [...geometry.handles, ...contextBlockerBounds(s)], model.showRotate ? 5 : 3);
-  if (!position) return clearContextTools(s);
+  const geometry = spatial ? spatial.geometry : selectedContextBounds(s, area);
+  const previous = mounts.get(s);
+  const selection = selectionVersion(s);
+  // Stay docked for this selection; changing the board height must not oscillate the placement.
+  const stayDocked = previous?.host === dock && previous.selection === selection;
+  const position =
+    !stayDocked && geometry
+      ? contextPosition(area, geometry.anchor, [...geometry.handles, ...contextBlockerBounds(s)], model.showRotate ? 5 : 3)
+      : undefined;
+  const host = position ? overlay : dock;
   const expected = selectionActionContext(s);
   const key = JSON.stringify([model, position, expected]);
-  if (keys.get(s) === key) return;
-  keys.set(s, key);
-  render(h(ContextPartTools, { model, position, onAction: (action) => performContextTool(s, action, expected) }), host);
+  if (previous?.host === host && previous.key === key) return;
+  if (previous && previous.host !== host) clearContextTools(s);
+  const props: Props = {
+    model,
+    position: position ?? null,
+    onAction: (action) => performContextTool(s, action, expected, spatial?.blocked, spatial?.rotate),
+  };
+  mounts.set(s, { host, key, props, selection });
+  render(h(ContextPartTools, props), host);
 }
 
 export function bindContextTools(s: EditorState) {
@@ -43,6 +70,12 @@ export function bindContextTools(s: EditorState) {
   if (layout) observer.observe(layout, { attributes: true, attributeFilter: ['data-layout', 'data-open-panel'] });
   for (const id of ['objective-panel', 'transport-panel', 'notice-panel', 'starter-hint-panel', 'run-outcome-panel']) {
     const panel = document.getElementById(id);
-    if (panel) observer.observe(panel, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'aria-expanded'] });
+    if (panel)
+      observer.observe(panel, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: ['hidden', 'aria-expanded'],
+      });
   }
 }

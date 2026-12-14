@@ -5,7 +5,8 @@ import type { ContextToolAction, ContextToolModel } from '../../kinetic/context-
 
 type Props = {
   model: ContextToolModel;
-  position: { left: number; top: number; cols: number };
+  position: { left: number; top: number; cols: number } | null;
+  suppressed?: boolean;
   onAction: (action: ContextToolAction) => void;
 };
 
@@ -17,7 +18,7 @@ const icons: Record<ContextToolAction, string> = {
   close: 'm6 6 12 12M18 6 6 18',
 };
 
-export function ContextPartTools({ model, position, onAction }: Props) {
+export function ContextPartTools({ model, position, suppressed, onAction }: Props) {
   const t = selectionPanelCopy();
   const e = editToolsCopy();
   const p = partsPanelCopy();
@@ -35,12 +36,15 @@ export function ContextPartTools({ model, position, onAction }: Props) {
   return (
     <fieldset
       id="context-part-tools"
-      aria-label={t.title}
+      aria-label={t.tools}
+      aria-hidden={suppressed || undefined}
+      data-docked={!position || undefined}
+      data-suppressed={suppressed || undefined}
       lang={t.lang}
       style={{
-        left: position.left,
-        top: position.top,
-        gridTemplateColumns: 'repeat(' + position.cols + ', var(--wbs-component-button-minimum))',
+        left: position?.left,
+        top: position?.top,
+        gridTemplateColumns: 'repeat(' + (position?.cols ?? actions.length) + ', var(--wbs-component-button-minimum))',
       }}
     >
       {actions.map(({ id, label, enabled }) => (
@@ -49,11 +53,20 @@ export function ContextPartTools({ model, position, onAction }: Props) {
           id={'part-context-' + id}
           class={id === 'delete' ? 'context-danger' : undefined}
           aria-label={label}
-          aria-disabled={!enabled || undefined}
+          aria-disabled={!enabled || suppressed || undefined}
+          tabIndex={suppressed ? -1 : undefined}
           type="button"
-          onClick={() => enabled && onAction(id)}
+          onClick={() => enabled && !suppressed && onAction(id)}
         >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
             <path d={icons[id]} />
           </svg>
         </button>
