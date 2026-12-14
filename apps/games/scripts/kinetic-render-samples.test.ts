@@ -24,10 +24,10 @@ describe('render benchmark samples', () => {
   });
 
   it('rejects empty, invalid and zero-duration cadence samples', () => {
-    expect(() => renderSampleStats([])).toThrow();
-    expect(() => renderSampleStats([NaN])).toThrow();
-    expect(() => renderSampleStats([-1])).toThrow();
-    expect(() => frameCadenceStats([16, 0])).toThrow();
+    expect(() => renderSampleStats([])).toThrow('Invalid render samples');
+    expect(() => renderSampleStats([NaN])).toThrow('Invalid render samples');
+    expect(() => renderSampleStats([-1])).toThrow('Invalid render samples');
+    expect(() => frameCadenceStats([16, 0])).toThrow('Invalid frame cadence');
     expect(renderSampleStats([0]).p95Ms).toBe(0);
   });
 });
