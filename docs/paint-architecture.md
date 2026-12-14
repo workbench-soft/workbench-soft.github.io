@@ -9,6 +9,17 @@ Prefer established, maintained libraries and browser standards to bespoke infras
 - Transformers.js handles local object segmentation; ONNX Runtime Web handles neural upscaling. Keep heavy inference in workers and preserve transferable buffers, caching and cancellation.
 - Vitest, TypeScript, Oxlint and Oxfmt are the existing quality toolchain. Prefer direct module imports in tests over extracting code from HTML strings.
 
+## Canvas file drop
+
+The viewport owns file drag-and-drop; the importer retains its image decoding,
+size and layer-memory validation. A nonempty local document uses the shared
+Radix dialog styles to choose layer import or replacement; a plain white or
+transparent single layer bypasses the choice. Shared rooms accept layer imports
+only, subject to existing permissions. Cancel and failed decoding leave history
+unchanged. Successful replacements use the new Recent identity and preserve the
+previous document and its undo history, subject to the existing history budget.
+For multiple files the first replacement sets the canvas; the rest are layers.
+
 ## Library adoption and candidates
 
 | Area                     | Library                                                                                     | Adoption criterion                                                                                                                                   |

@@ -3,6 +3,7 @@ import { flushSync } from 'react-dom';
 import { createRoot } from 'react-dom/client';
 import { EditorFormDialog } from './EditorFormDialog';
 import { RenameLayerDialog } from './RenameLayerDialog';
+import { DropImageDialog } from './DropImageDialog';
 
 export function installEditorDialogs() {
   if (document.querySelector('[data-paint-dialog-root="editor"]')) return;
@@ -15,6 +16,7 @@ export function installEditorDialogs() {
       <>
         <EditorFormDialog />
         <RenameLayerDialog />
+        <DropImageDialog />
       </>,
     ),
   );

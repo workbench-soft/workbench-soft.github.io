@@ -242,6 +242,8 @@ Spec: [workbench-soft-site](../specs/workbench-soft-site.md).
 
 ## Tools menu and Paint Studio
 
+Drop image files onto the drawing area to choose **New layer** or **Replace all**. A blank, single-layer white or transparent canvas is replaced directly. Each successful import is undoable; replacing creates a new Recent project with the original filename and preserves the previous artwork in history. Shared projects allow single-image layer imports only. See the [Paint guide](../src/pages/docs/paint.md#work-with-layers).
+
 Shared Paint room reconnection retains persisted, completed raster strokes while offline, merges remote changes with the local Yjs outbox, and starts a new connection when an older state request is cancelled. See [offline stroke recovery](../specs/paint-offline-strokes.md). End-to-end physical-device acceptance remains open.
 The authenticated local-service browser test derives the exact combined raster from disjoint offline and online peer edits before reconnecting. Both clients must match that independent digest after reconnecting, with durable acknowledgement and an empty persisted outbox.
 
