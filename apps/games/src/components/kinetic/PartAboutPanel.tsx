@@ -46,7 +46,10 @@ export function PartAboutPanel({ kind, trigger, onClose, children }: Props) {
       observer?.disconnect();
       document.removeEventListener('keydown', escape, true);
       for (const sibling of siblings) sibling.removeAttribute('inert');
-      if (returnFocus && opener?.isConnected && !library?.hidden) opener.focus({ preventScroll: true });
+      if (returnFocus && opener?.isConnected && !library?.hidden) {
+        const target = opener.closest('[hidden]') ? library?.querySelector<HTMLElement>('#parts-search') : opener;
+        target?.focus({ preventScroll: true });
+      }
     };
   }, [onClose, trigger]);
   const content = (
@@ -54,7 +57,7 @@ export function PartAboutPanel({ kind, trigger, onClose, children }: Props) {
       <header class="part-about-header">
         <PartIcon kind={kind} />
         <h2 id={'part-about-title-' + kind}>{name}</h2>
-        <button ref={close} type="button" aria-label={fill(t.closeNamed, { name })} onClick={onClose}>{t.close}</button>
+        <button ref={close} type="button" aria-label={fill(t.closeNamed, { name })} title={t.close} onClick={onClose}><span aria-hidden="true">×</span></button>
       </header>
       <div class="part-about-scroll">
         <div class="part-about-content">{children}</div>

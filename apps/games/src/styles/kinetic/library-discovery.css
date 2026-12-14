@@ -41,7 +41,7 @@
   outline-offset: -2px;
 }
 .part-info-controls .part-favorite {
-  flex: none;
+  flex: 1 0 var(--wbs-size-control-minimum);
   width: var(--wbs-size-control-minimum);
   min-height: var(--wbs-size-control-minimum);
   padding: var(--wbs-spacing-xs);
