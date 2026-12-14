@@ -2,7 +2,7 @@ import { tokens } from '../../../../design/vendor/wbs/tokens.ts';
 import type { Rectangle } from './visible-scene-centre.ts';
 
 const gap = tokens.layout.controlGap;
-const size = tokens.component.button.minimum;
+const size = tokens.component.button.androidMinimum;
 const inset = tokens.layout.panelPaddingMinimum + tokens.border.default;
 
 export function overlaps(a: Rectangle, b: Rectangle) {

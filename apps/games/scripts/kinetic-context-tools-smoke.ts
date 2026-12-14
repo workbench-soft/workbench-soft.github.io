@@ -23,7 +23,7 @@ export async function contextToolsSmoke(page: Page, watch: HistoryWatch, touch: 
     const button = page.locator('#part-context-' + id);
     await visibleControl(page, button);
     const bounds = await button.boundingBox();
-    assert.ok(bounds && bounds.width >= 44 && bounds.height >= 44, 'Context buttons retain their touch targets');
+    assert.ok(bounds && bounds.width >= 48 && bounds.height >= 48, 'Context buttons retain Android touch targets');
     assert.ok(await button.getAttribute('aria-label'));
     for (const previous of boxes) {
       const gap = Math.max(
