@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Paint's upscale browser fixture now substitutes the canonical TypeScript model catalogue as well as its generated browser asset, matching the standalone bundler's source-resolution rule.
+
 - Paint retouch strokes skip no-op dabs and use the engine's moderate default strength until R06 adds its control.
 
 - Kinetic startup keeps its reload handler at module scope so the shared lint gate passes.
