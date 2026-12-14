@@ -28,9 +28,9 @@ export async function placeLocalGear(page: Page, kind: string, name: string, x: 
   await openPanel(page, 'library');
   const part = page.locator('[data-kind="' + kind + '"]');
   if (!(await part.isVisible())) {
-    const expand = page.locator('#expand-library[aria-expanded="false"]');
-    if (await expand.isVisible()) await expand.click();
-    if (!(await part.isVisible())) await page.getByLabel('Part collection', { exact: true }).selectOption('all');
+    // Search reveals non-recent parts even in the compact workshop catalogue.
+    await page.locator('#parts-search').fill(kind);
+    await part.waitFor({ state: 'visible' });
   }
   await part.click();
   await openPanel(page, 'inspector');
