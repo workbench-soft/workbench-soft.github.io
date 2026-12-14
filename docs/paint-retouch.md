@@ -75,3 +75,7 @@ New kernels must operate on bounded RGBA patches, with immutable sampling inputs
 R01 and R03 can proceed independently; R02, R04 and R05 build on bounded sampling and existing raster contracts. R06 and R07 apply to every shipped slice, not a cleanup deferred to the end. R08 closes final acceptance only after every requested tool works in the released editor.
 
 Implementation and production verification remain **open** for all R01–R08 at specification creation.
+
+### R01 implementation checkpoint — 2026-12-14
+
+The TypeScript raster kernel carries a bounded brush footprint, mixes using premultiplied alpha, applies selection coverage to destination writes, and samples by accumulated path length. The first press only samples; zero strength and repeated stationary events are no-ops. Focused tests cover boundary transfer, feather, event density, alpha, masks, clipped reads and final short movement. The kernel is not yet wired into the editor: gesture routing, settings, history, generated runtime parity, browser/mobile verification and shared document acceptance remain open. No user-visible feature is advertised as released.
