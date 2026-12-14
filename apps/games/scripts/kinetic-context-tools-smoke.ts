@@ -1,0 +1,55 @@
+import assert from 'node:assert/strict';
+import type { Page } from 'playwright';
+import { historyState, type HistoryWatch } from './kinetic-history-observer.ts';
+import { historyCommit } from './kinetic-history-support.ts';
+import { closePanels, openPanel, panelExpanded, visibleControl } from './kinetic-panel-smoke-support.ts';
+
+export async function contextToolsSmoke(page: Page, watch: HistoryWatch, touch: boolean) {
+  const baseline = historyState(watch).design;
+  const relay = baseline.parts.find((p) => p.kind === 'relay');
+  assert.ok(relay);
+  await openPanel(page, 'inspector');
+  await page.locator('#part-picker').selectOption(relay.id);
+  await closePanels(page);
+  const toolbar = page.locator('#context-part-tools');
+  if (!touch) {
+    assert.equal(await toolbar.count(), 0, 'Desktop retains its inspector');
+    return;
+  }
+  await toolbar.waitFor({ state: 'visible' });
+  for (const id of ['rotate-left', 'rotate-right', 'delete', 'properties', 'close']) {
+    const button = page.locator('#part-context-' + id);
+    await visibleControl(page, button);
+    const bounds = await button.boundingBox();
+    assert.ok(bounds && bounds.width >= 44 && bounds.height >= 44, 'Context buttons retain their touch targets');
+    assert.ok(await button.getAttribute('aria-label'));
+  }
+  const turn = await historyCommit(
+    page,
+    [watch],
+    () => page.locator('#part-context-rotate-right').click(),
+    undefined,
+    'edit',
+  );
+  const rotated = turn.after.design.parts.find((part) => part.id === relay.id);
+  assert.ok(rotated && Math.abs(rotated.a - relay.a - Math.PI / 12) < 0.00001);
+  await historyCommit(page, [watch], () => page.locator('#history-undo').click(), baseline, 'history-undo');
+  await page.locator('#part-context-properties').click();
+  await panelExpanded(page, 'inspector', true);
+  assert.equal(await page.locator('#part-picker').inputValue(), relay.id);
+  await closePanels(page);
+  await toolbar.waitFor({ state: 'visible' });
+  page.once('dialog', (dialog) => void dialog.dismiss());
+  await page.locator('#part-context-delete').click();
+  assert.deepEqual(historyState(watch).design, baseline);
+  page.once('dialog', (dialog) => void dialog.accept());
+  const deleted = await historyCommit(
+    page,
+    [watch],
+    () => page.locator('#part-context-delete').click(),
+    undefined,
+    'delete-parts',
+  );
+  assert.ok(!deleted.after.design.parts.some((part) => part.id === relay.id));
+  await historyCommit(page, [watch], () => page.locator('#history-undo').click(), baseline, 'history-undo');
+}

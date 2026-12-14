@@ -278,3 +278,7 @@ Spec: [party-games](../../../specs/party-games.md).
 
 Guide: [off-screen view, run outcome and endpoint snap](kinetic-editor-completion.md).
 Spec: [U03, U04, P03](../../../specs/kinetic-studio/04-experience.md).
+
+## Kinetic compact selection controls
+
+On compact planar and spatial layouts, selecting a part reveals rotate, delete and inspector actions beside it or in a dock outside the canvas. The controls hide during gestures and simulation, use the existing guarded edit pipeline, and preserve Undo/Redo. Device and production acceptance are tracked in [KUX07](../../../specs/kinetic-studio/mobile-ux-follow-up.md#2-kux07--контекстные-действия-выделенной-детали-p0).
