@@ -203,3 +203,5 @@ In compact planar and spatial workshops, tap a part to reveal nearby rotate, del
 At 320 CSS pixels the five docked actions fit in one row. A single connection suggestion shares a row with its description to leave room for moving the selected part after Reset.
 
 In short landscape workspaces with the side panels closed, simulation controls sit on the right. Feedback appears on the left so the centre of the board stays available for selection.
+
+Short feedback remains visible and accessible but does not intercept board gestures. Notices that need scrolling remain touch-scrollable and keyboard-focusable.
