@@ -10,7 +10,7 @@ const features: Arch['features'] = {
   'Subtitles and audio':
     'libVLC liste les pistes intégrées et les fichiers de sous-titres du dossier. Les sous-titres texte se lisent en UTF-8, sinon en Windows-1251.',
   Controls:
-    'Le lecteur pilote les sauts et la vitesse dans libVLC. Un module de file garde l’ordre, l’aléatoire et la répétition.',
+    'Le lecteur pilote les sauts et la vitesse dans libVLC. Un module de file garde l’ordre, l’aléatoire et la répétition. Android enregistre l’aléatoire, la répétition et la vitesse audio dans SharedPreferences ; les files de livres désactivent temporairement l’aléatoire et la répétition sans écraser les modes musicaux enregistrés. iOS enregistre l’aléatoire, la répétition et la vitesse des livres dans UserDefaults ; webOS et ordinateur enregistrent les modes, la vitesse et le volume local dans localStorage. Le volume local du lecteur est distinct du volume système.',
   Updates:
     'Au lancement, l’APK lit la dernière version sur GitHub et télécharge un APK plus récent. L’installateur Android demande ensuite de confirmer.',
   Ads: 'AdMob montre la bannière sur le téléphone après le formulaire de consentement de Google. Un seul test la masque après un achat Pro ou Supprimer les pubs, et la TV n’en montre pas.',

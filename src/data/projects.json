@@ -1383,7 +1383,7 @@
           },
           {
             "name": "Controls",
-            "text": "Skip 10 or 30 seconds, change speed, shuffle and repeat."
+            "text": "Skip 10 or 30 seconds, change speed, shuffle and repeat. Playback mode and speed choices persist across restarts, and the local player volume is remembered separately from system volume."
           },
           {
             "name": "Updates",
