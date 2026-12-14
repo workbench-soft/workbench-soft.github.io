@@ -6,7 +6,6 @@ import { fileURLToPath } from 'node:url';
 // when its adapter is migrated. Local model parameters are not browser globals.
 const legacy: Readonly<Record<string, number>> = {
   'file-drop-dialog.ts': 9,
-  'inpaint-mask.ts': 1,
   'inpaint-preview.ts': 5,
   'layer-list.ts': 6,
   'mask-feather.ts': 3,
