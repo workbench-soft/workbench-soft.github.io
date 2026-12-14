@@ -30,7 +30,7 @@ it('creates layer rows, controls and thumbnails in the list owner document', () 
     move: vi.fn(),
   } as unknown as LayerActions;
   const render = createLayerList(list, actions);
-  const canvas = { width: 1, height: 1 } as HTMLCanvasElement;
+  const canvas = { width: 36, height: 30 } as HTMLCanvasElement;
 
   render([{ id: 1, name: 'Background', visible: true, locked: false, canvas }], 1);
 
