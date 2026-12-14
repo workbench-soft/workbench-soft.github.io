@@ -53,7 +53,10 @@ async function interruptWithPinch(page: Page, watch: HistoryWatch, baseline: Blu
   await withCameraTouch(page, async (session) => {
     await dispatchTouch(session, 'touchStart', [{ ...from, id: 1 }]);
     await dispatchTouch(session, 'touchMove', [{ ...to, id: 1 }]);
-    await dispatchTouch(session, 'touchStart', [{ ...to, id: 1 }, { ...second, id: 2 }]);
+    await dispatchTouch(session, 'touchStart', [
+      { ...to, id: 1 },
+      { ...second, id: 2 },
+    ]);
     await dispatchTouch(session, 'touchEnd');
   });
   await paint(page);
