@@ -8,3 +8,16 @@ export function clearDropPoint(points: Point[]) {
     return margin.every((dx) => margin.every((dy) => onBoard(dx, dy)));
   });
 }
+
+export function boardHit({ x, y }: Point) {
+  const node = document.elementFromPoint(x, y);
+  return {
+    id: node?.id,
+    bounds: node?.getBoundingClientRect().toJSON(),
+    text: node?.textContent?.trim(),
+  };
+}
+
+export function firstBoardPoint(points: Point[]) {
+  return points.find(({ x, y }) => document.elementFromPoint(x, y)?.id === 'board');
+}
