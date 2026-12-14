@@ -16,6 +16,9 @@
   overflow-wrap: anywhere;
   max-height: max(44px, calc(100% - 152px));
   overflow: auto;
+  pointer-events: none;
+}
+#notice[data-scrollable='true'] {
   pointer-events: auto;
 }
 #notice:focus-visible {

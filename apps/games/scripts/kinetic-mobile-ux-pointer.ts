@@ -56,10 +56,9 @@ async function interruptWithPinch(page: Page, watch: HistoryWatch, baseline: Blu
     { x: from.x - 54, y: from.y - 20 },
     { x: from.x - 54, y: from.y + 20 },
   ];
-  const second = await page.evaluate(
-    (points) => points.find(({ x, y }) => document.elementFromPoint(x, y)?.id === 'board'),
-    candidates,
-  );
+  const second = await page.evaluate((points) => {
+    return points.find(({ x, y }) => document.elementFromPoint(x, y)?.id === 'board');
+  }, candidates);
   assert.ok(second, 'A second finger can reach the board');
   await withCameraTouch(page, async (session) => {
     await dispatchTouch(session, 'touchStart', [{ ...from, id: 1 }]);
