@@ -29,12 +29,7 @@ function unchanged(watch: HistoryWatch, before: HistorySnapshot, count: number) 
   assert.deepEqual(actual.history, before.history);
 }
 
-export async function firstCampaignResizedMove(
-  page: Page,
-  watch: HistoryWatch,
-  part: Part,
-  before: HistorySnapshot,
-) {
+export async function firstCampaignResizedMove(page: Page, watch: HistoryWatch, part: Part, before: HistorySnapshot) {
   const viewport = page.viewportSize();
   assert.ok(viewport);
   const count = watch.commands.length;
@@ -46,7 +41,9 @@ export async function firstCampaignResizedMove(
     await page.setViewportSize({ ...viewport, width: viewport.width + 48 });
     await paint(page);
     assert.notEqual((await boardSize(page)).width, size.width, 'The board width actually changes');
-    await page.locator('#notice').getByText('Move cancelled because the workbench resized.', { exact: true }).waitFor();
+    await page.waitForFunction(() => {
+      return document.getElementById('notice')?.textContent === 'Move cancelled because the workbench resized.';
+    });
     unchanged(watch, before, count);
   });
   await paint(page);
