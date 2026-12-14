@@ -28,7 +28,7 @@ export function runOutcomeContext(s: EditorState, controls: Controls) {
     mission && phase === 'timeout'
       ? objectiveRows(mission, progress, false)
           .filter((row) => !row.done)
-          .map((row) => row.label)
+          .map(({ index, label }) => ({ index, label }))
       : [];
   announceMissionAttempt(mission && s.connected ? phase : 'edit');
   return { mission, attempt, progress, phase, reason, unmet };
