@@ -1,0 +1,70 @@
+name: Paint W09 V3 startup recovery verification
+on:
+  push:
+    branches: ['paint/w09-v3-startup-recovery']
+    paths: ['.github/workflows/paint-w09-v3-startup-verify.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: workbench-soft/ci/actions/setup@f1ac7108e19f1ccb1fa73caa538583f640e625b6
+      - name: Format authored Paint sources and documentation, then regenerate bundles
+        run: |
+          mapfile -t paths < <(git diff --name-only b4b9dfe003068d54674fa76cfbd456f08536b1d7 HEAD -- src/paint/collaboration scripts docs/paint-shared-correction-membership.md docs/paint-shared-correction-editor.md docs/paint-delivery-spec.md docs/features.md CHANGELOG.md specs/paint-shared-v3-rollout.md)
+          mise x -- pnpm exec oxfmt "${paths[@]}"
+          mise x -- pnpm paint:engine
+      - name: Emit exact formatted source and generated Paint artifacts
+        run: |
+          node --input-type=module <<'NODE'
+          import { execFileSync } from 'node:child_process';
+          import { readFileSync } from 'node:fs';
+          const paths = execFileSync('git', ['diff', '--name-only'], { encoding: 'utf8' }).trim().split('\n');
+          for (const path of paths) {
+            if (!/^(src\/paint\/collaboration\/|scripts\/paint-browser-(?:authenticated-fixture|authenticated-ui|versioned-harness|v3-auto-startup|v3-service-acceptance)\.mjs$|docs\/paint-shared-correction-(?:membership|editor)\.md$|docs\/paint-delivery-spec\.md$|docs\/features\.md$|CHANGELOG\.md$|specs\/paint-shared-v3-rollout\.md$|public\/paint\/)/.test(path)) continue;
+            const data = readFileSync(path);
+            const sha = execFileSync('git', ['hash-object', path], { encoding: 'utf8' }).trim();
+            const chunks = data.toString('base64').match(/.{1,3000}/g) || [];
+            console.log('PAINT_FILE ' + path + ' ' + sha + ' ' + chunks.length);
+            chunks.forEach((part, i) => console.log('PAINT_CHUNK ' + path + ' ' + i + ' ' + part));
+          }
+          NODE
+      - name: Check editor types, lint and focused collaboration tests
+        run: |
+          mise x -- pnpm exec tsc -p tsconfig.paint-editor.json
+          mise x -- pnpm exec oxlint --deny-warnings
+          mise x -- pnpm exec vitest run src/paint/collaboration/shared-room-startup.test.ts src/paint/collaboration/room-v3-coordinator.test.ts
+      - name: Build standalone React editor
+        run: mise x -- pnpm paint:build
+      - name: Install pinned browser runner
+        run: |
+          npm install --prefix "$RUNNER_TEMP/paint-browser" --no-audit --no-fund playwright@1.51.1
+          "$RUNNER_TEMP/paint-browser/node_modules/.bin/playwright" install chromium
+      - name: Verify actual V3 Worker startup, recovery and explicit leave
+        env:
+          PAINT_BROWSER_TOOLS: ${{ runner.temp }}/paint-browser
+          PAINT_BROWSER_DIST: '1'
+          PAINT_BROWSER_ROOT: dist-paint
+        run: |
+          node --input-type=module <<'NODE'
+          import { createRequire } from 'node:module';
+          import { join } from 'node:path';
+          import { startPaintServer } from './scripts/paint-browser-server.mjs';
+          import { verifyV3ServiceBrowser } from './scripts/paint-browser-v3-service-acceptance.mjs';
+          const require = createRequire(join(process.env.PAINT_BROWSER_TOOLS, 'package.json'));
+          const { chromium } = require('playwright');
+          const { server, url } = await startPaintServer();
+          const browser = await chromium.launch({ headless: true });
+          try {
+            await verifyV3ServiceBrowser(browser, url);
+          } finally {
+            await browser.close();
+            server.close();
+          }
+          NODE
