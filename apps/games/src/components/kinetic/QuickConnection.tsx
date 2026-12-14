@@ -16,7 +16,7 @@ export function QuickConnection({ model, onAction }: Props) {
       title={model.reason || (model.active ? copy.cancelLabel : copy.connectLabel)}
       onClick={(event) => onAction(event.detail === 0)}
     >
-      {model.active ? copy.cancel : copy.connect}
+      {model.active ? copy.cancel : copy.connectLabel}
     </button>
   );
 }
