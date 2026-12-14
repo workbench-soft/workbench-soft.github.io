@@ -12,6 +12,6 @@ export function playlist(data: unknown, mode: SoundtrackMode): string[] {
 
 export async function loadPlaylist(mode: SoundtrackMode, signal: AbortSignal) {
   const result = await fetch(base + 'playlist.json', { signal });
-  if (!result.ok) throw new Error('Soundtrack unavailable');
+  if (!result.ok) throw new Error('soundtrack-unavailable');
   return playlist(await result.json(), mode).map((name) => base + name);
 }

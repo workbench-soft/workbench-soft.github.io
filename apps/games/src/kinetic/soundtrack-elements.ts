@@ -1,21 +1,21 @@
+import { createRef, Fragment, h, render } from 'preact';
 import { workbenchControlsCopy } from '../components/kinetic/workbench-controls-copy.ts';
 
 export function soundtrackControls(anchor: HTMLElement) {
   const { music, soundtrack } = workbenchControlsCopy();
   const controls = document.createElement('div');
   controls.className = 'soundtrack-control';
-  const toggle = document.createElement('button');
-  toggle.type = 'button';
-  toggle.textContent = '♪';
-  toggle.setAttribute('aria-label', soundtrack);
-  toggle.title = soundtrack;
-  const volume = document.createElement('input');
-  volume.type = 'range';
-  volume.min = '0';
-  volume.max = '100';
-  volume.step = '5';
-  volume.setAttribute('aria-label', music);
-  controls.append(toggle, volume);
+  const toggle = createRef<HTMLButtonElement>();
+  const volume = createRef<HTMLInputElement>();
+  render(
+    h(
+      Fragment,
+      null,
+      h('button', { type: 'button', ref: toggle, 'aria-label': soundtrack, title: soundtrack }, '♪'),
+      h('input', { type: 'range', ref: volume, min: '0', max: '100', step: '5', 'aria-label': music }),
+    ),
+    controls,
+  );
   anchor.prepend(controls);
-  return { toggle, volume };
+  return { toggle: toggle.current!, volume: volume.current! };
 }
