@@ -14,7 +14,7 @@ it('counts ambient browser globals but excludes local bindings and property name
       'export const bareDocument = document;',
       'export const bareWindow = window;',
       'export const members = ({ document: 1, window: 2 }).document;',
-    ].join('\\n'),
+    ].join('\n'),
     ts.ScriptTarget.ESNext,
     true,
   );
