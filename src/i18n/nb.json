@@ -1963,6 +1963,14 @@
             [
               "Kontekstmenyer for medieelementer",
               "Åpne Flere handlinger på en medierad, eller bruk høyreklikk, langt trykk eller Shift+F10. Spill av bruker samme handling som raden. Egenskaper viser plasseringen til den valgte filen, og Kopier filbane er tilgjengelig der plattformen støtter det. Musikkrader tilbyr kø- og lik-handlinger; mapper beholder Spill av alle og Bland, og nylige elementer kan fjernes fra historikken uten å slette filen. På Windows og macOS åpner Vis i filbehandler den valgte filen i Explorer eller Finder."
+            ],
+            [
+              "Windows-systemstatusfeltet",
+              "Lumiere-ikonet blir værende i Windows-systemstatusfeltet når vinduet lukkes, slik at avspillingen fortsetter. Klikk på ikonet for å slå avspillingen av eller på; menyen åpner vinduet igjen eller avslutter appen. Hvis Windows skjuler ikonet i området for skjulte ikoner, kan du dra det ved siden av klokken."
+            ],
+            [
+              "iPhone-app",
+              "Lumiere kjører på iPhone med iOS 17 eller nyere. Film-, Musikk- og Lydbok-fanene viser lokale medier i appens mappe i Filer og i mapper som er lagt til fra Filer. Avspillingen fortsetter fra lagret posisjon, med kontroller på låseskjermen, talekommandoer og valgfri Hey Lumi. Pro beholder talefunksjonene etter sju gratisdager."
             ]
           ]
         }

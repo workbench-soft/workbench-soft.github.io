@@ -51,6 +51,10 @@ const features: Arch['features'] = {
     'NasFind klopft im /24-Netz des Fernsehers an Port 445 und fragt per NetBIOS nach jedem Namen. Nach der Anmeldung listet libVLC die Freigaben, und die Mediathek-Ordner speichern die Art jedes Ordners in SharedPreferences.',
   'Windows and Mac app':
     'Electron führt die webOS-Seite und ihren Node-Dienst unverändert aus. Die Seite lädt von ihrem eigenen Ursprung lumiere://, und der Dienst zeigt den persönlichen Ordner und die Laufwerke statt USB-Sticks.',
+  'Windows notification area':
+    "Die Windows-Desktop-App lässt die Wiedergabe weiterlaufen, wenn ihr Fenster geschlossen wird. Das Symbol im Infobereich schaltet die Wiedergabe um; sein Menü öffnet das Fenster oder beendet die App.",
+  'iPhone app':
+    "Der iOS-17+-Client ist nativ mit SwiftUI und AVFoundation implementiert. Er verwendet Sicherheits-Lesezeichen für Ordner, speichert lokale Wiedergabepositionen, unterstützt Audiowiedergabe auf dem Sperrbildschirm und bietet lokalisierte Sprachbefehle sowie optionales Hey Lumi.",
   'Continue Watching':
     'Beide Apps bauen die Zeilen aus den gespeicherten Positionen, die neuesten oben, bis zu 20. Ab 95 % gilt eine Position als gesehen, und nach einer gesehenen Folge kommt die nächste.',
   'Film look':

@@ -51,6 +51,10 @@ const features: Arch['features'] = {
     'NasFind llama al puerto 445 en toda la red /24 del televisor y pide cada nombre por NetBIOS. Tras el acceso, libVLC lista las carpetas compartidas, y las carpetas de la biblioteca guardan el tipo de cada carpeta en SharedPreferences.',
   'Windows and Mac app':
     'Electron ejecuta la página webOS y su servicio Node sin cambios. La página carga desde su propio origen lumiere://, y el servicio lista la carpeta personal y los discos en lugar de las memorias USB.',
+  'Windows notification area':
+    "La aplicación de escritorio para Windows mantiene la reproducción cuando se cierra su ventana. El icono del área de notificación alterna la reproducción y su menú abre la ventana o cierra la aplicación.",
+  'iPhone app':
+    "El cliente para iOS 17 o posterior es nativo, con SwiftUI y AVFoundation. Usa marcadores de seguridad para las carpetas, guarda las posiciones de reproducción local, admite audio en la pantalla bloqueada e incluye comandos de voz traducidos y Hey Lumi opcional.",
   'Continue Watching':
     'Las dos apps arman las filas con las posiciones guardadas, las más recientes arriba, hasta 20. Una posición al 95 % cuenta como vista, y un episodio visto deja paso al siguiente.',
   'Film look':
