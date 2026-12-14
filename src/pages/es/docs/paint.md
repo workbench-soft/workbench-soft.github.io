@@ -18,6 +18,10 @@ Usa rectángulo, elipse, varita mágica o selección inteligente de primer plano
 
 Elige capa activa, orden, visibilidad, bloqueo, opacidad y mezcla. Deshacer y rehacer restauran el historial. Guardar proyecto conserva capas, exportar aplana el resultado visible. Desplaza desde el espacio vacío, con Espacio o botón central. La rueda amplía alrededor del puntero o desplaza según el ajuste. Ajustar, tamaño real, gesto de dos dedos y flechas de la herramienta Mano modifican la vista, no la resolución.
 
+## Efecto miniatura
+
+Selecciona una capa ráster visible y desbloqueada en un proyecto local. Abre **Efecto miniatura** en la barra lateral. Ajusta el desenfoque y la franja nítida en la vista previa. Borra la selección antes de abrir el efecto.
+
 ## Corrección de color automática
 
 Abre la corrección de color y elige **Corrección de color automática profesional**. Auto muestra los valores propuestos y puede conservar la exposición para mantener una iluminación intencionalmente clara u oscura. Compara el antes y el después y ajusta los valores antes de aplicarlos.

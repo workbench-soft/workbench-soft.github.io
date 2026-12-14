@@ -24,6 +24,10 @@ Use the layer stack to select the active layer, change its order, hide or lock i
 
 Drop image files directly onto the drawing area. Choose **New layer** to keep your current artwork or **Replace all** to open the dropped image at its own dimensions. A blank white or transparent single-layer canvas opens the image immediately without asking. Cancel leaves the artwork unchanged. Each successful image drop adds an Undo/Redo step. A full replacement starts a new Recent project with the dropped filename and retains the previous artwork in history. With several images, Replace all opens the first and adds the others as layers. Shared rooms accept one image at a time as a new layer, subject to editing permissions.
 
+## Tilt Shift
+
+Select a visible, unlocked raster layer in a local project. Open **Tilt Shift** in the sidebar and adjust the blur and the sharp band in the preview. Choose **Apply** to update the layer. **Undo** restores the previous pixels. Clear any active selection before opening the effect.
+
 ## Color correction
 
 In a local project, choose **Active layer / selection** (the default) or

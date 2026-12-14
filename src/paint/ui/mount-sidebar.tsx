@@ -4,6 +4,7 @@ import { createStore } from 'zustand/vanilla';
 import { connectPaintPorts } from './paint-grouped-port-lifecycle';
 import { PropertyPanel, type PropertyPanelPorts } from './PropertyPanel';
 import { ColorCorrectionEntry } from './ColorCorrectionEntry';
+import { TiltShiftEntry } from './TiltShiftEntry';
 import { SidebarLayers } from './SidebarLayers';
 import { bindSidebarLayers } from './sidebar-layer-store';
 import type { LayerPort } from './layer-types';
@@ -36,6 +37,7 @@ function mount(ports: Ports) {
     root.render(
       <>
         <ColorCorrectionEntry />
+        <TiltShiftEntry />
         <PropertyPanel ports={ports} stores={stores} modifierHost={modifierHost} />
         <SidebarLayers
           list={ports.list}
