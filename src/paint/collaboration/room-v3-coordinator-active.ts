@@ -1,4 +1,5 @@
 import { SharedRoomFailure } from './room-api';
+import { membershipStorage } from './room-v3-membership-context';
 import { attachV3Recovery } from './room-v3-recovery-editor';
 import { attachV3RetainedEditor, type RetainedV3Artwork } from './room-v3-retained-editor';
 import { activeV3State } from './room-v3-active-state';
@@ -27,9 +28,15 @@ export function createV3CoordinatorActive(context: ActiveV3Context) {
     };
     const onLeave = async () => {
       if (identity !== token) return;
+      const record = active?.record;
       identity = undefined;
       active = null;
-      await context.left();
+      try {
+        if (record)
+          await membershipStorage(() => context.storage.save({ ...record, active: false, updatedAt: Date.now() }));
+      } finally {
+        await context.left();
+      }
     };
     return { guard, onLeave };
   }
@@ -40,6 +47,10 @@ export function createV3CoordinatorActive(context: ActiveV3Context) {
       try {
         life.guard();
         active = room;
+        const record = { ...room.record, active: true, updatedAt: Date.now() };
+        await membershipStorage(() => context.storage.save(record));
+        life.guard();
+        active = { ...room, record };
       } catch (error) {
         await room.leave();
         throw error;

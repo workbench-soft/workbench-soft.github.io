@@ -11,7 +11,10 @@ async function mapRasters(project, transform) {
       layers.push(layer);
       continue;
     }
-    const next = { ...layer, png: await transform(layer.png, projectPngByteLimit(project.width, project.height)) };
+    const next = {
+      ...layer,
+      png: await transform(layer.png, projectPngByteLimit(project.width, project.height)),
+    };
     if (isRecord(layer.originalRaster)) {
       const source = layer.originalRaster;
       const limit = projectPngByteLimit(source.width ?? project.width, source.height ?? project.height);

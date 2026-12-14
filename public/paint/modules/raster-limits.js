@@ -2,11 +2,9 @@
 export const standardRasterPixels = 8_000_000;
 export const localPhotoPixels = 50_000_000;
 export const localPhotoLayerPixels = 100_000_000;
-
 export function rasterSideLimit(maxPixels) {
   return maxPixels > standardRasterPixels ? 16384 : 8192;
 }
-
 export function validRasterSize(width, height, maxPixels) {
   const side = rasterSideLimit(maxPixels);
   return (
@@ -19,11 +17,9 @@ export function validRasterSize(width, height, maxPixels) {
     width * height <= maxPixels
   );
 }
-
 export function rasterLimitText(maxPixels) {
   return `${maxPixels / 1_000_000} megapixels and ${rasterSideLimit(maxPixels)} px per side`;
 }
-
 export function projectPngByteLimit(width, height) {
   if (
     typeof width === 'number' &&
@@ -34,7 +30,6 @@ export function projectPngByteLimit(width, height) {
     return 256 * 1024 * 1024;
   return 64 * 1024 * 1024;
 }
-
 export function recoveryRasterByteBudget(maxPixels) {
   return (maxPixels > standardRasterPixels ? 768 : 384) * 1024 * 1024;
 }

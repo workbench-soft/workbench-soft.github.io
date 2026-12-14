@@ -1,8 +1,6 @@
 // Generated from src/paint/engine/jpeg-import-admission.ts. Do not edit directly.
 import { rasterLimitText, validRasterSize } from './raster-limits.js';
-
 const frameMarkers = new Set([0xc0, 0xc1, 0xc2, 0xc3, 0xc5, 0xc6, 0xc7, 0xc9, 0xca, 0xcb, 0xcd, 0xce, 0xcf]);
-
 export async function readJpegSize(file) {
   const signature = new DataView(await file.slice(0, 2).arrayBuffer());
   if (signature.byteLength !== 2 || signature.getUint16(0) !== 0xffd8) return;
@@ -28,7 +26,6 @@ export async function readJpegSize(file) {
     offset += 2 + length;
   }
 }
-
 export async function assertJpegImportSize(file, maxPixels) {
   const size = await readJpegSize(file);
   if (size && !validRasterSize(size.width, size.height, maxPixels))

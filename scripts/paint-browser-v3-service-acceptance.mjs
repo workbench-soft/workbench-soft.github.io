@@ -4,6 +4,7 @@ import { joinRoom, roomInvite, shareRoom, waitRoomPixels, waitRoomSaved } from '
 import { browserDiagnostics } from './paint-browser-diagnostics.mjs';
 import { verifyV2DefaultInV3Harness, versionedHarness } from './paint-browser-versioned-harness.mjs';
 import { verifyLostV3Correction } from './paint-browser-v3-lost-correction.mjs';
+import { verifyV3AutomaticStartup } from './paint-browser-v3-auto-startup.mjs';
 import { verifyV3OfflineRaster } from './paint-browser-v3-offline-raster.mjs';
 import { verifyV3Resize } from './paint-browser-v3-resize.mjs';
 import { verifyRejectedV3Resize } from './paint-browser-v3-rejected-resize.mjs';
@@ -15,8 +16,9 @@ export async function verifyV3ServiceBrowser(browser, url) {
     url,
     true,
   );
-  let phase = 'startup';
+  let phase = 'V3 startup recovery';
   try {
+    await verifyV3AutomaticStartup(client, serviceOrigin, content);
     phase = 'V3-compatible editor creates V2 by default';
     await verifyV2DefaultInV3Harness(client);
     let owner = await client();
