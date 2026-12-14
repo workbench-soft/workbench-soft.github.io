@@ -6,6 +6,7 @@ import { startOfflineProxy } from './paint-browser-offline.mjs';
 import { bootstrapPaintPage } from './paint-browser-bootstrap.mjs';
 import { verifyPaintShell } from './paint-browser-shell.mjs';
 import { verifyRecentClipboard } from './paint-browser-recent-clipboard.mjs';
+import { verifyFileDrop } from './paint-browser-file-drop.mjs';
 import { createPaintAudit } from './paint-browser-quality-audit.mjs';
 import { verifyPaintFunctionalChecks } from './paint-browser-functional-checks.mjs';
 import { verifyPaintInteractionChecks } from './paint-browser-interaction-checks.mjs';
@@ -25,6 +26,7 @@ try {
   const { page, errors } = await bootstrapPaintPage(browser, url);
   await verifyPaintShell(page);
   await verifyRecentClipboard(browser, url);
+  await verifyFileDrop(browser, url);
   const audit = await createPaintAudit(page, axe);
   await verifyPaintFunctionalChecks({ browser, url, page, axe, audit });
   await verifyPaintInteractionChecks(page, audit);

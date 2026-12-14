@@ -59,7 +59,7 @@ export function DropImageDialog() {
             <button type="button" onClick={() => finish('replace')}>
               Replace all
             </button>
-            <button type="button" onClick={() => finish('layer')}>
+            <button className="primary" type="button" onClick={() => finish('layer')}>
               {multiple ? 'New layers' : 'New layer'}
             </button>
           </div>

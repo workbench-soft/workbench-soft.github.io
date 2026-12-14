@@ -5,8 +5,8 @@ import { surfaces } from './state-surfaces.js';
 import { settleOpacity } from './document-raster.js';
 import { openFile } from './file-import.js';
 import { say } from './tool-settings.js';
-import { requestPaintView } from '../engine/paint-port-registry.js';
-import { blankPixels, chooseDropMode, dropAsLayer, type DropMode } from './file-drop-policy.js';
+import { requestDropMode } from './file-drop-dialog.js';
+import { blankPixels, chooseDropMode, dropAsLayer } from './file-drop-policy.js';
 
 let pending = false;
 
@@ -41,14 +41,6 @@ function isBlankDocument() {
   } catch {
     return false;
   }
-}
-
-function requestDropMode(count: number): Promise<DropMode | null> {
-  return new Promise((complete) => {
-    if (requestPaintView(document, 'drop-image', { count, complete })) return;
-    const answer = prompt('Import dropped image: enter 1 for New layer, 2 for Replace all.', '1');
-    complete(answer === '1' ? 'layer' : answer === '2' ? 'replace' : null);
-  });
 }
 
 export async function dropImages(files: File[]) {
