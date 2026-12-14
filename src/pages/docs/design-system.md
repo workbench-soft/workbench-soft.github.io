@@ -44,6 +44,10 @@ Shared screen patterns describe how components work together:
 
 These are shared contracts, not a requirement that every app look identical. Product-specific patterns may compose them while retaining the same interaction, responsive and accessibility guarantees.
 
+## Themes and product identity
+
+Products may keep a distinct brand palette, but it must map the same semantic roles: canvas, surfaces, text, borders, accent, focus and status. Themes cannot change shared control sizes, spacing, typography roles, focus geometry or interaction behavior. Each theme is checked for contrast across real component states, not just color swatches. System appearance and platform high-contrast settings remain respected, and switching themes must not discard the current task.
+
 ## Design review and evidence
 
 Design reviews compare the same real task before and after a change, at the same platform, viewport, theme, locale and text scale. Reviews consider task clarity, hierarchy, token and component reuse, readable density, interaction states, responsive behavior, accessibility, motion and product identity.
