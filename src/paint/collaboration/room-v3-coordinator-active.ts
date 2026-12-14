@@ -40,14 +40,14 @@ export function createV3CoordinatorActive(context: ActiveV3Context) {
     };
     return { guard, onLeave };
   }
-  async function attach(open: (life: ActiveV3Lifetime) => Promise<ActiveV3Room>) {
+  async function attach(open: (life: ActiveV3Lifetime) => Promise<ActiveV3Room>, preserveActivity = false) {
     const life = lifetime();
     try {
       const room = await open(life);
       try {
         life.guard();
         active = room;
-        const record = { ...room.record, active: true, updatedAt: Date.now() };
+        const record = preserveActivity ? room.record : { ...room.record, active: true, updatedAt: Date.now() };
         await membershipStorage(() => context.storage.save(record));
         life.guard();
         active = { ...room, record };
@@ -76,16 +76,19 @@ export function createV3CoordinatorActive(context: ActiveV3Context) {
         return { record, documentVersion: 3, session: null, leave: connection.leave };
       }),
     viewRetained: (record: V3Membership, artwork: RetainedV3Artwork) =>
-      attach(async (life) => {
-        const connection = await attachV3RetainedEditor(context, artwork, life);
-        return {
-          record,
-          documentVersion: 3,
-          session: null,
-          retainedEpoch: artwork.state.epoch,
-          leave: connection.leave,
-        };
-      }),
+      attach(
+        async (life) => {
+          const connection = await attachV3RetainedEditor(context, artwork, life);
+          return {
+            record,
+            documentVersion: 3,
+            session: null,
+            retainedEpoch: artwork.state.epoch,
+            leave: connection.leave,
+          };
+        },
+        !artwork.replacementDraft && record.active === true,
+      ),
     state: () => activeV3State(active, context.settings.enableGenerations),
     dispose: () => active?.leave(),
   };
