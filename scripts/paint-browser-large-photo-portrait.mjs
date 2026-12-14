@@ -45,7 +45,9 @@ export async function verifyLargePortraitPhoto(browser, url) {
     await page.locator('#layerList .layer-row').first().waitFor();
     const jpeg = await portraitJpeg(page);
     await holdImageDecode(page);
-    await page.locator('#file').setInputFiles({ name: 'nikon-d850-portrait.jpg', mimeType: 'image/jpeg', buffer: jpeg });
+    await page
+      .locator('#file')
+      .setInputFiles({ name: 'nikon-d850-portrait.jpg', mimeType: 'image/jpeg', buffer: jpeg });
     await page.waitForFunction(() => typeof window.releasePaintPhotoDecode === 'function');
     const progress = page.getByRole('progressbar', { name: 'Image import progress' });
     await progress.waitFor();
