@@ -1,24 +1,13 @@
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
 import type { Part } from '../src/shared/machine.ts';
-import { boardTarget, touchDrag } from './kinetic-first-campaign-gesture.ts';
-import { groupPoint } from './kinetic-group-support.ts';
+import { boardTarget, firstCampaignMovePoints, touchDrag } from './kinetic-first-campaign-gesture.ts';
 import { historyState, type HistorySnapshot, type HistoryWatch } from './kinetic-history-observer.ts';
 import { historyCommit } from './kinetic-history-support.ts';
-import { resetMobileView } from './kinetic-mobile-ux-pointer.ts';
 import { paint } from './kinetic-panel-smoke-support.ts';
 
 async function boardSize(page: Page) {
   return page.locator('#board').evaluate((board) => ({ width: board.clientWidth, height: board.clientHeight }));
-}
-
-async function targets(page: Page, part: Part) {
-  await resetMobileView(page);
-  const from = await groupPoint(page, part);
-  const to = { x: from.x + 32, y: from.y + 28 };
-  await boardTarget(page, from);
-  await boardTarget(page, to);
-  return { from, to };
 }
 
 function unchanged(watch: HistoryWatch, before: HistorySnapshot, count: number) {
@@ -33,7 +22,7 @@ export async function firstCampaignResizedMove(page: Page, watch: HistoryWatch, 
   const viewport = page.viewportSize();
   assert.ok(viewport);
   const count = watch.commands.length;
-  const widthMove = await targets(page, part);
+  const widthMove = await firstCampaignMovePoints(page, part);
   await touchDrag(page, widthMove.from, widthMove.to, false, async () => {
     await paint(page);
     const size = await boardSize(page);
@@ -50,7 +39,7 @@ export async function firstCampaignResizedMove(page: Page, watch: HistoryWatch, 
   unchanged(watch, before, count);
   await page.setViewportSize(viewport);
 
-  const heightMove = await targets(page, part);
+  const heightMove = await firstCampaignMovePoints(page, part);
   const moved = await historyCommit(
     page,
     [watch],
