@@ -91,6 +91,10 @@ function containsBlock(outer: Rectangle, inner: Rectangle, earlier: boolean) {
     outer.left <= inner.left && outer.right >= inner.right && outer.top <= inner.top && outer.bottom >= inner.bottom;
   return (
     contains &&
-    (earlier || outer.left < inner.left || outer.right > inner.right || outer.top < inner.top || outer.bottom > inner.bottom)
+    (earlier ||
+      outer.left < inner.left ||
+      outer.right > inner.right ||
+      outer.top < inner.top ||
+      outer.bottom > inner.bottom)
   );
 }
