@@ -27,6 +27,7 @@ Production: <https://games.workbench-soft.com/games/kinetic/>.
 - [15. Челленджи со стенами, нишами и лункой](kinetic-studio/15-walled-challenges.md): CH01–CH07, пакет W17, P1.
 - [16. Полный набор жанра](kinetic-studio/16-genre-parity.md): G01–G14, пакет W18, P1.
 - [Мобильный UX и свободное игровое поле](kinetic-studio/mobile-ux.md): KUX01–KUX06, P0, приоритет владельца от 2026-12-13.
+- [Завершение мобильного игрового опыта](kinetic-studio/mobile-ux-follow-up.md): KUX07–KUX11, продолжение KUX01–KUX06 от 2026-12-14.
 
 Обозначения: P0 — блокер полноценного production-релиза; P1 — обязательная
 функция целевого продукта; P2 — дальнейшее развитие после v1, не обещать
