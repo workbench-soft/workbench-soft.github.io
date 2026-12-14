@@ -11,7 +11,6 @@ const legacy: Readonly<Record<string, number>> = {
   'layer-list.ts': 6,
   'mask-feather.ts': 3,
   'native-recent-rows.ts': 4,
-  'project-icc-png.ts': 1,
   'recent-list.ts': 2,
   'shortcut-reference.ts': 5,
   'upscale-model-view.ts': 3,
