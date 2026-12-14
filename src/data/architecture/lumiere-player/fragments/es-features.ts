@@ -72,7 +72,7 @@ const features: Arch['features'] = {
   'Lumiere as the default player':
     'OpenActivity en Android recibe cada archivo de vídeo y de música y pasa el permiso de lectura al reproductor. En el escritorio el instalador registra los tipos, y la página toma el archivo una vez desde /luna/opened y lo reproduce desde su carpeta.',
   'Four home destinations and a content filter':
-    'El destino y el filtro de tipo de medio son estados independientes. El recorrido de carpetas conserva los archivos coincidentes y sus carpetas superiores; el filtro también limita Reproducir todo y Aleatorio.',
+    'El destino y el filtro de tipo de medio son estados independientes. El recorrido de carpetas conserva los archivos coincidentes y sus carpetas superiores; el filtro también limita Reproducir todo y Aleatorio. Los selectores de destino y tipo de contenido son controles independientes con borde y 8 unidades de separación; el foco se distingue de la selección.',
   'Headset seeking':
     'Siguiente/Anterior por Bluetooth también desplazan la reproducción en música; los botones de pantalla siguen cambiando de pista. La política compartida convierte las órdenes recibidas en pasos cortos o acelerados, detiene la repetición al soltar y guarda el paso fijo en los ajustes. Elige Auto, 5, 10 o 30 segundos directamente en «Más acciones».',
 };

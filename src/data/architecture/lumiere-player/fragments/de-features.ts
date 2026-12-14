@@ -72,7 +72,7 @@ const features: Arch['features'] = {
   'Lumiere as the default player':
     'OpenActivity auf Android nimmt jede Video- und Musikdatei an und gibt die Leseberechtigung an den Player weiter. Auf dem Desktop registriert das Installationsprogramm die Typen, und die Seite holt die Datei einmal über /luna/opened und spielt sie aus ihrem Ordner.',
   'Four home destinations and a content filter':
-    'Startbereich und Medientypfilter sind unabhängige Zustände. Die Ordnersuche behält passende Dateien und deren übergeordnete Ordner; der Filter gilt auch für Alle abspielen und Zufallswiedergabe.',
+    'Startbereich und Medientypfilter sind unabhängige Zustände. Die Ordnersuche behält passende Dateien und deren übergeordnete Ordner; der Filter gilt auch für Alle abspielen und Zufallswiedergabe. Ziel- und Medientypauswahl sind getrennte, umrandete Steuerelemente mit 8 logischen Einheiten Abstand; der Fokus bleibt von der Auswahl unterscheidbar.',
   'Headset seeking':
     'Bluetooth Weiter/Zurück spulen auch in Musik; die Bildschirmtasten wechseln weiterhin Titel. Die gemeinsame Spulregel wandelt gelieferte Richtungsbefehle in kurze oder beschleunigte Schritte um, stoppt beim Loslassen und speichert die feste Schrittweite. Automatik sowie 5, 10 oder 30 Sekunden stehen direkt unter „Weitere Aktionen“ zur Auswahl.',
 };
