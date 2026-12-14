@@ -76,16 +76,19 @@ export function createV3CoordinatorActive(context: ActiveV3Context) {
         return { record, documentVersion: 3, session: null, leave: connection.leave };
       }),
     viewRetained: (record: V3Membership, artwork: RetainedV3Artwork) =>
-      attach(async (life) => {
-        const connection = await attachV3RetainedEditor(context, artwork, life);
-        return {
-          record,
-          documentVersion: 3,
-          session: null,
-          retainedEpoch: artwork.state.epoch,
-          leave: connection.leave,
-        };
-      }, !artwork.replacementDraft && record.active === true),
+      attach(
+        async (life) => {
+          const connection = await attachV3RetainedEditor(context, artwork, life);
+          return {
+            record,
+            documentVersion: 3,
+            session: null,
+            retainedEpoch: artwork.state.epoch,
+            leave: connection.leave,
+          };
+        },
+        !artwork.replacementDraft && record.active === true,
+      ),
     state: () => activeV3State(active, context.settings.enableGenerations),
     dispose: () => active?.leave(),
   };
