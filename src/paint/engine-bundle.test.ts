@@ -26,7 +26,7 @@ it('ships the exact standalone editor bundle without a runtime import waterfall'
     expect(built.contributingInputs).toContain('src/paint/engine/' + module + '.ts');
     expect(built.contributingInputs).not.toContain('public/paint/modules/' + module + '.js');
   }
-  expect(built.inputs.filter((path) => /(?:^|\/)inpaint-(?:generation|transport|seam)\.[jt]s$/.test(path))).toEqual([]);
+  expect(built.inputs.filter((path) => /(?:^|\/)inpaint-(?:generation|transport|seam|popover)\.[jt]s$/.test(path))).toEqual([]);
   expect(built.inputs.some((path) => /(?:^|\/)repair-worker\.[jt]s$/.test(path))).toBe(false);
   expect(
     built.inputs.filter((path) =>
