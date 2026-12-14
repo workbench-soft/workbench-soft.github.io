@@ -50,7 +50,7 @@ const image = new URL(asset('/kinetic-share.png'), Astro.site).href;
     </template>
     <script>
       import { opensWorkshop } from '../kinetic/entry-route.ts';
-      import { startKinetic } from '../kinetic/startup.ts';
+      import { startKinetic } from './kinetic-startup.ts';
       await startKinetic(async () => {
         if (opensWorkshop(new URL(location.href))) {
           const { mountWorkshop } = await import('../kinetic/mount-workshop.ts');
