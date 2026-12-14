@@ -1,3 +1,5 @@
+import { tunePhoto } from './color-correction-photo-tuning.js';
+import type { CorrectionKey } from './color-correction-schema.js';
 import { clamp } from './color-correction-space.js';
 import type { ColorScopeInput } from './color-correction-scope-types.js';
 import type { AdvancedCorrectionSettings } from './color-correction-advanced-types.js';
@@ -47,7 +49,7 @@ export function choosePhotoStyle(
   settings: AdvancedCorrectionSettings,
   m: CorrectionMetrics,
   mode: number,
-  locked: boolean,
+  locked: ReadonlySet<CorrectionKey>,
 ) {
   const { photo, scene } = classify(source, m);
   if (m.count < 64 || (!photo && mode === 1) || m.high - m.low < 0.02) return;
@@ -60,17 +62,19 @@ export function choosePhotoStyle(
   for (const fraction of [0.45, 0.72, 1]) {
     const candidate = { mode, scene, amount: Math.round(limit * fraction * 100) / 100 };
     const saturation =
-      locked || m.meanChroma < 0.008 ? base : Math.round(clamp(base + shift * candidate.amount, -32, 30));
+      locked.has('saturation') || m.meanChroma < 0.008
+        ? base
+        : Math.round(clamp(base + shift * candidate.amount, -32, 30));
     const recipe = {
       ...settings,
-      values: { ...settings.values, saturation },
+      values: tunePhoto(settings.values, m, locked, scene, candidate.amount, saturation),
       advanced: { ...settings.advanced, photo: candidate },
     };
     const pixels = renderColorCorrection(source.pixels, recipe, source.mask, undefined, source.width);
     const cost = score(source, pixels, scene, mode) + 0.012 * (1 - fraction);
     if (cost < best) {
       best = cost;
-      choice = { photo: candidate, saturation };
+      choice = { photo: candidate, values: recipe.values };
     }
   }
   return choice;

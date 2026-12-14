@@ -17,7 +17,15 @@ shows exact signed before/after differences independently of later manual
 changes. Color correction sits first in the properties sidebar. Opening an
 uncorrected target starts Auto with the original on the left and the editable
 result on the right. Saved settings and duplicates keep their values.
-The split starts at 50%.
+Drag the divider on the photo with a mouse or touch. It starts at 50%.
+Use the arrow keys for fine adjustment, double-click the image to center it,
+or press the Before and After labels at the top to see either view in full.
+The labels and line stay outside the image pixels and exports.
+
+For a bright sky over a shaded foreground, Auto considers the brightest tenth
+along with the median. It evaluates exposure, midtone lift and contrast together
+with shadow and highlight recovery, compensating at the black and white points.
+A neutral sample can guide small temperature and tint adjustments.
 
 Professional compares three intensities on the captured preview. It weighs
 brightness, contrast, color, edges and newly clipped channels. Color distribution,

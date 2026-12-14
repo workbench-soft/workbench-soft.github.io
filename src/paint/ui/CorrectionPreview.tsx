@@ -1,3 +1,4 @@
+import { CorrectionDivider } from './CorrectionDivider';
 import { useLayoutEffect, useRef, useState } from 'react';
 import type { AdvancedCorrectionSettings } from '../engine/color-correction-advanced-types';
 import type { ColorScopeInput } from '../engine/color-correction-scope-types';
@@ -50,32 +51,26 @@ export function CorrectionPreview({
   }, [source, before, after, split]);
   return (
     <section aria-label={copy.preview} style={{ display: 'grid', gap: 8, minWidth: 0, alignContent: 'start' }}>
-      <canvas
-        ref={canvas}
-        role="img"
-        aria-busy={updating}
-        aria-label={copy.preview + ': ' + copy.before + ' / ' + copy.after}
-        style={{ width: '100%', maxHeight: '40vh', objectFit: 'contain', background: '#202020', borderRadius: 8 }}
-      />
-      <div style={{ display: 'flex', gap: 8 }}>
-        <button type="button" aria-pressed={split === 100} onClick={() => setSplit(100)}>
-          {copy.before}
-        </button>
-        <button type="button" aria-pressed={split === 0} onClick={() => setSplit(0)}>
-          {copy.after}
-        </button>
+      <div
+        style={{ display: 'grid', placeItems: 'center', background: '#202020', borderRadius: 8, overflow: 'hidden' }}
+      >
+        <div
+          style={{
+            position: 'relative',
+            width: 'min(100%, ' + (40 * source.width) / source.height + 'vh)',
+            minWidth: 0,
+          }}
+        >
+          <canvas
+            ref={canvas}
+            role="img"
+            aria-busy={updating}
+            aria-label={copy.preview + ': ' + copy.before + ' / ' + copy.after}
+            style={{ width: '100%', height: 'auto', display: 'block' }}
+          />
+          <CorrectionDivider copy={copy} split={split} setSplit={setSplit} />
+        </div>
       </div>
-      <label>
-        {copy.split}
-        <input
-          type="range"
-          min={0}
-          max={100}
-          value={split}
-          onChange={(event) => setSplit(event.currentTarget.valueAsNumber)}
-          style={{ width: '100%' }}
-        />
-      </label>
       {updating && <p role="status">{copy.previewWorking}</p>}
       {failed && <p role="alert">{copy.previewError}</p>}
     </section>

@@ -26,7 +26,8 @@ export function classify({ pixels, mask, width }: ColorScopeInput, m: Correction
   });
   const photo = texture > m.count * 0.035 && bins.filter((v) => v > m.count * 0.006).length >= 7;
   if (face > m.count * 0.014 && face > skin * 0.15) return { photo, scene: 1 };
-  if (m.median < 0.065 && (sky < m.count * 0.32 || m.high < 0.12)) return { photo, scene: 4 };
+  if (m.median < 0.14 && m.high > 0.32) return { photo, scene: sky > m.count * 0.16 ? 2 : 0 };
+  if (m.median < 0.065 && m.high < 0.32 && (sky < m.count * 0.32 || m.high < 0.12)) return { photo, scene: 4 };
   if (sky > m.count * 0.32) return { photo, scene: 2 };
   if (food > m.count * 0.24) return { photo, scene: 3 };
   return { photo, scene: skin > m.count * 0.12 ? 1 : 0 };
