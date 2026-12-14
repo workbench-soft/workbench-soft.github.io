@@ -38,32 +38,35 @@ export function featherCoverage(data: Uint8ClampedArray, width: number, height: 
   for (let i = 0; i < count; i++) data[i * 4 + 3] = Math.round((data[i * 4 + 3] * a[i]) / 255);
 }
 
-let nativeBlur: boolean | undefined;
-function hasNativeBlur() {
-  if (nativeBlur !== undefined) return nativeBlur;
-  const source = document.createElement('canvas');
+const nativeBlur = new WeakMap<Document, boolean>();
+function hasNativeBlur(ownerDocument: Document) {
+  const cached = nativeBlur.get(ownerDocument);
+  if (cached !== undefined) return cached;
+  const source = ownerDocument.createElement('canvas');
   source.width = source.height = 9;
   source.getContext('2d')!.fillRect(4, 4, 1, 1);
-  const probe = document.createElement('canvas');
+  const probe = ownerDocument.createElement('canvas');
   probe.width = probe.height = 9;
   const ctx = probe.getContext('2d')!;
   ctx.filter = 'blur(1px)';
   ctx.drawImage(source, 0, 0);
   const center = ctx.getImageData(4, 4, 1, 1).data[3];
   const neighbour = ctx.getImageData(5, 4, 1, 1).data[3];
-  nativeBlur = center > 0 && center < 255 && neighbour > 0;
-  return nativeBlur;
+  const supported = center > 0 && center < 255 && neighbour > 0;
+  nativeBlur.set(ownerDocument, supported);
+  return supported;
 }
 
 // Intersect blurred coverage with the original operand; never expand the selection.
 export function featherMask(mask: HTMLCanvasElement, radius: number) {
   if (radius <= 0) return mask;
-  const result = document.createElement('canvas');
+  const ownerDocument = mask.ownerDocument;
+  const result = ownerDocument.createElement('canvas');
   result.width = mask.width;
   result.height = mask.height;
   const ctx = result.getContext('2d')!;
-  if (hasNativeBlur()) {
-    ctx.filter = `blur(${radius}px)`;
+  if (hasNativeBlur(ownerDocument)) {
+    ctx.filter = 'blur(' + radius + 'px)';
     ctx.drawImage(mask, 0, 0);
     ctx.filter = 'none';
     ctx.globalCompositeOperation = 'destination-in';
