@@ -11,6 +11,18 @@ import { say } from './tool-settings.js';
 import { createExportController } from '../../../public/paint/modules/export-controller.js';
 import { downloadBlob } from '../../../public/paint/modules/download-blob.js';
 
+function saveBlob(blob: Blob, name: string) {
+  const ownerDocument = surfaces.image.ownerDocument;
+  const view = ownerDocument.defaultView;
+  if (!view) throw new Error('The export document is not attached to a browser window.');
+  downloadBlob(blob, name, {
+    createObjectUrl: (value) => view.URL.createObjectURL(value),
+    createAnchor: () => ownerDocument.createElement('a'),
+    schedule: (callback, delay) => view.setTimeout(callback, delay),
+    revokeObjectUrl: (url) => view.URL.revokeObjectURL(url),
+  });
+}
+
 export function initializeExport() {
   ui.exporter = createExportController({
     $,
@@ -25,7 +37,7 @@ export function initializeExport() {
       refreshCloneIndicators();
     },
     say,
-    saveBlob: downloadBlob,
+    saveBlob,
   });
   ui.download = ui.exporter.open;
 }
