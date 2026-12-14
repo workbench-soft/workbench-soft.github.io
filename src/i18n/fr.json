@@ -31,7 +31,7 @@
     "tools": {
       "title": "Outils en ligne gratuits",
       "intro": "Des outils pratiques de Workbench Soft dans votre navigateur. Aucune installation nécessaire.",
-      "paintDescription": "Dessinez et retouchez vos images avec des pinceaux, des formes, des sélections, une baguette magique et un tampon de duplication à bords doux. Vos images restent sur votre appareil.",
+      "paintDescription": "Dessinez et retouchez vos images avec des pinceaux, des formes, des sélections, une baguette magique et un tampon de duplication à bords doux. Vos images restent sur votre appareil. Les commandes de la fenêtre flottante facultative ne se chargent qu'à la demande.",
       "openPaint": "Ouvrir Paint"
     },
     "hero": {

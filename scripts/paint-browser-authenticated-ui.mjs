@@ -85,3 +85,5 @@ export async function joinRoom(page, invitation, name) {
   await dialog.waitFor({ state: 'hidden' });
   await waitRoomSaved(page);
 }
+
+export { waitRoomPixels } from './paint-browser-authenticated-pixels.mjs';

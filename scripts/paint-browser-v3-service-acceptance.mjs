@@ -1,7 +1,6 @@
 import assert from 'node:assert/strict';
 import { digest, draw } from './paint-browser-collaboration-utils.mjs';
-import { joinRoom, roomInvite, shareRoom, waitRoomSaved } from './paint-browser-authenticated-ui.mjs';
-import { waitRoomPixels } from './paint-browser-authenticated-pixels.mjs';
+import { joinRoom, roomInvite, shareRoom, waitRoomPixels, waitRoomSaved } from './paint-browser-authenticated-ui.mjs';
 import { browserDiagnostics } from './paint-browser-diagnostics.mjs';
 import { verifyV2DefaultInV3Harness, versionedHarness } from './paint-browser-versioned-harness.mjs';
 import { verifyLostV3Correction } from './paint-browser-v3-lost-correction.mjs';

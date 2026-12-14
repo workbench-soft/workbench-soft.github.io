@@ -98,4 +98,4 @@ Generate a before/after preview of the selected region first. Apply to commit th
 
 Open the local Paint Studio launcher, select the region on an editable layer and open AI fill. Describe the replacement and submit. The tool sends cropped image context and a selection mask to the configured AI service, blends the generated result only inside the selected pixels, and records one undoable edit. Cancel if you no longer want the result; an old request cannot overwrite a changed document.
 
-This feature needs an authenticated local runner with available quota. The public hosted editor does not have that runner access. Ordinary drawing and editing do not need AI. Avoid sending confidential images to the generation service without permission.
+This feature needs an authenticated local runner with available quota. The public hosted editor does not have that runner access. Ordinary drawing and editing do not need AI. Avoid sending confidential images to the generation service without permission. The native floating-dialog fallback loads its drag adapter only when opened; if that optional module is unavailable, the dialog falls back to the native modal.
