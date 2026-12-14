@@ -100,10 +100,11 @@ The editor supplies a derived inventory snapshot, and the adapter skips
 rendering when the snapshot and editing state are unchanged. Canvas, physics,
 3D rendering and WebSocket transport remain independent of Preact.
 
-Favorites and recent parts persist locally. Native About disclosures provide
-purpose and honest material descriptions for touch and keyboard users;
-default dimensions are shown in About to keep the illustrated tile compact. Existing click, keyboard,
-touch and drag-and-drop placement retain their server checks.
+Favorites and recent parts persist locally. About opens part details for
+touch and keyboard users, including the part's purpose, material and default
+dimensions. Closing About returns focus to its button and preserves the
+catalogue scroll position. Click, keyboard, touch and drag-and-drop placement
+retain their server checks.
 
 The library implements the discovery portion of U02/E01. The placement
 preview adds native angle controls, transformed ghosts and placement at the

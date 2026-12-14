@@ -1,6 +1,17 @@
 import { panelFocusScroll } from './panel-focus-scroll.ts';
 
-export function revealPanelFocus(target: HTMLElement) {
+const restoringFocus = new WeakSet<HTMLElement>();
+
+export function restorePanelFocus(target: HTMLElement) {
+  restoringFocus.add(target);
+  try {
+    target.focus({ preventScroll: true });
+  } finally {
+    restoringFocus.delete(target);
+  }
+}
+
+export function revealPanelFocus(target: HTMLElement, clearance = 8) {
   const panel = target.closest<HTMLElement>('.panel-body');
   if (!panel || panel === target) return;
   const group = target.closest<HTMLElement>('.inspector-group');
@@ -14,6 +25,7 @@ export function revealPanelFocus(target: HTMLElement) {
       { top, bottom: bounds.bottom },
       group.scrollTop,
       group.scrollHeight - group.clientHeight,
+      clearance,
     );
   }
   const current = panel.scrollTop;
@@ -22,6 +34,7 @@ export function revealPanelFocus(target: HTMLElement) {
     panel.getBoundingClientRect(),
     current,
     panel.scrollHeight - panel.clientHeight,
+    clearance,
   );
   if (next !== current) panel.scrollTop = next;
 }
@@ -30,8 +43,9 @@ export function bindPanelFocus(root: HTMLElement) {
   const controller = new AbortController();
   let frame = 0;
   let target: HTMLElement | undefined;
+  let clearance = 8;
   const reveal = () => {
-    if (target && document.activeElement === target && root.contains(target)) revealPanelFocus(target);
+    if (target && document.activeElement === target && root.contains(target)) revealPanelFocus(target, clearance);
   };
   const observer = new ResizeObserver(reveal);
   const release = () => {
@@ -46,6 +60,7 @@ export function bindPanelFocus(root: HTMLElement) {
     const panel = candidate.closest<HTMLElement>('.panel-body');
     if (!panel || panel === candidate) return;
     target = candidate;
+    clearance = restoringFocus.has(candidate) ? 0 : 8;
     observer.observe(panel);
     observer.observe(target);
     const body = candidate.closest('.inspector-group-body');

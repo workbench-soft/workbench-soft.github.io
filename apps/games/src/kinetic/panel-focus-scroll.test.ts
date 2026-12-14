@@ -26,6 +26,11 @@ describe('Focused controls inside short panel viewports', () => {
     expect(panelFocusScroll(bounds(180, 44), viewport, 100, 500)).toBe(132);
     expect(panelFocusScroll(bounds(120, 44), viewport, 100, 500)).toBe(100);
   });
+  it('preserves an already visible restored target and reveals it if clipped', () => {
+    const viewport = bounds(100, 100);
+    expect(panelFocusScroll(bounds(156, 44), viewport, 538, 700, 0)).toBe(538);
+    expect(panelFocusScroll(bounds(159, 44), viewport, 538, 700, 0)).toBe(541);
+  });
   it('preserves fractional geometry without a second adjustment', () => {
     const target = bounds(93.89453125, 50),
       viewport = bounds(93.89453125, 56.25);
