@@ -4,7 +4,7 @@ const features: Arch['features'] = {
   'Direct folder browsing and playback':
     'U 盘文件夹通过 Android 文件系统打开，SMB 共享由 libVLC 浏览。保存的 NAS 列表留在设备上，不进入 Android 备份。 树更新将已展开的文件夹 ID 和焦点作为独立快照保存在 Android 设备偏好设置或 webOS、桌面端的本地存储中。恢复时仅展开这些分支，并忽略过期的播放触发展开请求。 如果缓存的文件树中缺少目标文件，则刷新一次列表。iPhone 音乐页面根据当前播放队列生成临时播放行，不修改资料库。',
   'List item context menus':
-    "Android 和 webOS/桌面共用页面根据所选行的标识构建操作菜单，而不是根据当前播放项。播放、属性以及受支持的复制路径、队列和收藏操作都绑定到该行。只有桌面版使用系统服务在 Explorer 或 Finder 中定位所选文件。",
+    'Android 和 webOS/桌面共用页面根据所选行的标识构建操作菜单，而不是根据当前播放项。播放、属性以及受支持的复制路径、队列和收藏操作都绑定到该行。只有桌面版使用系统服务在 Explorer 或 Finder 中定位所选文件。',
   Resume: '播放器每 5 秒和退出时把位置存进 SQLite。文件列表读取同一张表，显示每个文件下方的进度条。',
   'Subtitles and audio':
     'libVLC 列出内嵌音轨和同一文件夹里的字幕文件。文本字幕先按 UTF-8 读取，不行再按 Windows-1251 读取。',
