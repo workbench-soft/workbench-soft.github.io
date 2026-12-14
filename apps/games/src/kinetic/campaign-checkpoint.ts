@@ -13,8 +13,9 @@ export function openCampaignCheckpoints() {
   if (!details) return;
   revealPanel('inspector');
   openContainingDetails(details);
-  details.scrollIntoView({ block: 'center' });
-  details.querySelector('summary')?.focus();
+  const summary = details.querySelector('summary');
+  summary?.scrollIntoView({ block: 'start', inline: 'nearest' });
+  summary?.focus({ preventScroll: true });
 }
 
 function checkpointName(title?: string) {
