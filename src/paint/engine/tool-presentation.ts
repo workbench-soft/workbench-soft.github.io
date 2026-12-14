@@ -1,4 +1,7 @@
+import { retouchToolGuides, retouchToolNames, retouchToolShortcuts, retouchToolStatus } from './retouch-tool-presentation.js';
+
 export const toolNames: Record<string, string> = {
+  ...retouchToolNames,
   brush: 'Brush',
   inpaint: 'Inpaint',
   pencil: 'Pencil',
@@ -21,6 +24,7 @@ export const toolNames: Record<string, string> = {
 };
 
 export const toolShortcuts: Record<string, string> = {
+  ...retouchToolShortcuts,
   b: 'brush',
   i: 'inpaint',
   p: 'pencil',
@@ -38,6 +42,7 @@ export const toolShortcuts: Record<string, string> = {
 };
 
 const guides: Record<string, string> = {
+  ...retouchToolGuides,
   fill: 'Click to fill matching pixels on the active layer. Adjust tolerance, contiguous mode and opacity.',
   eyedropper: 'Click a visible color to sample it from the composited image.',
   inpaint:
@@ -66,6 +71,7 @@ export function toolStatus(tool: string, selection: boolean, shape: boolean) {
   if (tool === 'fill' || tool === 'eyedropper') return guides[tool];
   if (tool === 'inpaint') return 'Paint the area to regenerate. Adjust mask mode and feather in the properties.';
   if (tool === 'clone') return 'Set an anchor with Alt/Option + click or Set anchor, then paint to copy pixels.';
+  if (retouchToolStatus[tool]) return retouchToolStatus[tool];
   if (tool === 'transform') return 'Click or drag a layer. Turn off Auto-select to keep the current layer.';
   if (tool === 'smart') return 'Click an object to select it. Fast mode needs no model download.';
   if (tool === 'wand') return 'Click a color to select similar pixels.';

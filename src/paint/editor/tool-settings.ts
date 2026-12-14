@@ -1,7 +1,7 @@
 import { input } from './state-input.js';
 import { model } from './state-model.js';
 import { ui } from './state-ui.js';
-import { initialToolState } from '../../../public/paint/modules/tool-settings.js';
+import { initialToolState } from '../engine/tool-settings.js';
 import type { ToolBooleanKey, ToolTextKey, ToolNumberKey, ToolSettingKey } from './setting-types';
 
 export function toolValue(id: ToolBooleanKey): boolean;

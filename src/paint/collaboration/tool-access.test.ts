@@ -21,10 +21,13 @@ describe('Shared Paint tool access', () => {
   });
 
   it('enables only connected raster operations for editors and owners', () => {
-    const supported = ['brush', 'pencil', 'eraser', 'rect', 'ellipse', 'line', 'arrow', 'fill'];
+    const supported = [
+      'brush', 'pencil', 'eraser', 'rect', 'ellipse', 'line', 'arrow', 'fill',
+      'smudge', 'spotHealing', 'healing', 'smoothing', 'dodge', 'burn',
+    ];
     for (const role of ['owner', 'editor'] as const) {
       for (const tool of supported) expect(sharedToolAccess(tool, role, true).allowed).toBe(true);
-      for (const tool of ['clone', 'text', 'transform', 'inpaint', 'upscale', 'smart', 'rectSelect'])
+      for (const tool of ['clone', 'text', 'transform', 'inpaint', 'upscale', 'smart', 'rectSelect', 'liquify'])
         expect(sharedToolAccess(tool, role, true).allowed).toBe(false);
     }
     for (const tool of supported)

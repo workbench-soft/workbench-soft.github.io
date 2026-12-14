@@ -2,7 +2,7 @@ import { awaitPaintPort } from '../../../public/paint/modules/paint-port-registr
 import { describe, expect, it, vi } from 'vitest';
 import { publishToolPalette } from '../engine/tool-palette-port.js';
 import { toolGroups, toolShortcut } from './tool-palette-items';
-import { toolNames } from '../../../public/paint/modules/tool-presentation.js';
+import { toolNames } from '../engine/tool-presentation.js';
 
 describe('Paint tool palette', () => {
   it('has a unique entry for every existing tool and its shortcut', () => {
@@ -11,6 +11,9 @@ describe('Paint tool palette', () => {
     expect(ids.filter((id) => id !== 'upscale').sort()).toEqual(Object.keys(toolNames).sort());
     expect(toolShortcut('brush')).toBe('B');
     expect(toolShortcut('inpaint')).toBe('I');
+    expect(toolShortcut('smudge')).toBe('S');
+    expect(toolShortcut('spotHealing')).toBe('J');
+    expect(toolShortcut('healing')).toBe('Y');
     expect(toolShortcut('rect')).toBeUndefined();
   });
 

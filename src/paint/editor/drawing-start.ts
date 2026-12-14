@@ -59,8 +59,8 @@ export function startDrawing(p: Point, e: PointerEvent, axis: Axis | null, mode:
       clearText: () => clearEditableText(activeLayer(), replaceActive),
       clearLayer,
       captureHealing() {
-        if (!input.source) throw new Error('Choose a healing source before drawing.');
-        return input.source;
+        if (!input.healingSource) throw new Error('Choose a healing source before drawing.');
+        return input.healingSource;
       },
       captureClone() {
         if (!input.source) throw new Error('Choose a clone source before drawing.');

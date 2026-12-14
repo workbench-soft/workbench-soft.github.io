@@ -1,6 +1,9 @@
-import { toolNames } from '../../../public/paint/modules/tool-presentation.js';
+import { toolNames } from '../engine/tool-presentation.js';
 
-export const sharedRasterTools = new Set(['brush', 'pencil', 'eraser', 'rect', 'ellipse', 'line', 'arrow', 'fill']);
+export const sharedRasterTools = new Set([
+  'brush', 'pencil', 'eraser', 'rect', 'ellipse', 'line', 'arrow', 'fill',
+  'smudge', 'spotHealing', 'healing', 'smoothing', 'dodge', 'burn',
+]);
 
 // Only an attached Canvas/Yjs binding may enable raster tools. Structural edits
 // remain gated until their own shared operation and conflict contracts exist.

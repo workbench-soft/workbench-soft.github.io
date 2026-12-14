@@ -30,7 +30,7 @@ export function setAltHeld(held: boolean) {
   input.altHeld = held;
   syncTemporaryTool();
   refreshModifierHints();
-  if (input.tool === 'clone' && !input.gesture) refreshCloneIndicators(false);
+  if (['clone', 'healing'].includes(input.tool) && !input.gesture) refreshCloneIndicators(false);
 }
 
 export function scheduleHoverRefresh() {
@@ -45,7 +45,7 @@ export function trackClonePointer(e: PointerEvent) {
   input.clonePointer = e.pointerType === 'touch' ? null : { clientX: e.clientX, clientY: e.clientY };
   syncModifiers(e);
   if (!input.gesture && e.pointerType !== 'touch') sampleSharedPresence(point(e));
-  if (!input.gesture && (['clone', 'inpaint'].includes(input.tool) || input.shiftHeld || input.hoverLock.axis))
+  if (!input.gesture && (['clone', 'healing', 'inpaint'].includes(input.tool) || input.shiftHeld || input.hoverLock.axis))
     scheduleHoverRefresh();
 }
 

@@ -1,7 +1,7 @@
 import { InitialPropertyAction } from './PropertyAction';
 import { InitialAdvancedSetting } from './AdvancedSetting';
 import type { PropertyPanelControls } from './property-panel-types';
-import { colorSetting, toggleSettings } from '../../../public/paint/modules/tool-settings.js';
+import { colorSetting, toggleSettings } from '../engine/tool-settings.js';
 import { PaintRangeField } from './PaintRangeField';
 import { PaintSmartControls } from './PaintSmartControls';
 import { PaintTextOptions } from './PaintTextOptions';
@@ -18,6 +18,7 @@ export function PaintToolProperties({ controls }: { controls?: PropertyPanelCont
         )}
       </label>
       <PaintRangeField id="size" controls={controls} />
+      <PaintRangeField id="retouchStrength" hidden controls={controls} />
       <PaintRangeField id="opacity" controls={controls} />
       <PaintTextOptions controls={controls} />
       <label id="selectionModeOption" hidden={controls?.hidden.selectionModeOption ?? true}>

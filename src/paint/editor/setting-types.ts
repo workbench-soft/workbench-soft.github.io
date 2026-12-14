@@ -1,5 +1,5 @@
 export type ToolBooleanKey = 'contiguous' | 'filled';
-export type ToolNumberKey = 'size' | 'opacity' | 'brushFeather' | 'feather' | 'tolerance' | 'inpaintFeather';
+export type ToolNumberKey = 'size' | 'opacity' | 'retouchStrength' | 'brushFeather' | 'feather' | 'tolerance' | 'inpaintFeather';
 export type ToolTextKey = ToolNumberKey | 'color';
 export type ToolSettingKey = ToolTextKey | ToolBooleanKey;
 export type AdvancedBooleanKey =

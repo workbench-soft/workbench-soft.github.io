@@ -1,4 +1,4 @@
-import { rangeSettings } from '../../../public/paint/modules/tool-settings.js';
+import { rangeSettings } from '../engine/tool-settings.js';
 import type { PropertyPanelControls } from './property-panel-types';
 
 type Props = { id: string; hidden?: boolean; option?: boolean; controls?: PropertyPanelControls };
