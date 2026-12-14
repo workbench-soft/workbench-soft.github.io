@@ -5,7 +5,7 @@ Status: implementation and acceptance in progress. This feature extends the mand
 
 ## One-pager
 
-Color correction opens at the top of the properties sidebar. A fresh draft
+Professional is the default photo style. Choose Natural, Vivid, Cinematic or Premium HDR and adjust strength from 0 to 200%. Color correction opens at the top of the properties sidebar. A fresh draft
 shows the original and automatic result side by side. Apply saves the
 editable settings. Reopening a saved adjustment keeps its values.
 
@@ -239,3 +239,16 @@ available. Keep the check bounded by the existing sample count.
   against sampled channel boundaries. Respect locks and manual edits.
 - **Verify** Cover the panel, rendered scenes and worker validation. Update
   the panel guide, feature list and changelog with the implementation.
+
+### 2026-12-14 Adaptive photo styles
+
+- **Why** A single global adjustment can leave a hazy view flat or amplify noise in shadows.
+- **Flow** Open a fresh target for Professional. Pick a style to rerun analysis on the source.
+  Watch the progress indicator and compare the halves. Adjust strength, cancel or apply.
+- **Analysis** Compare bounded candidates using measured exposure, color and detail.
+  Use scene cues for portraits, landscapes, food and night. Protect warm skin tones.
+- **Render** Combine local tone compression, contrast, haze reduction, curves, selective
+  color, noise reduction and edge sharpening. Keep masks, locks and manual tools.
+  Premium HDR maps tones from one image within the existing sRGB output.
+- **Check** Test tile seams, recipe round trips, preview and export. Update the panel
+  guide and feature list. Keep prior projects readable.
