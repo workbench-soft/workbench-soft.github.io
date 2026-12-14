@@ -18,11 +18,13 @@ import { sampleSharedPresence } from './tool-palette.js';
 import { beginDrawingGesture } from '../engine/drawing-start.js';
 import { clearEditableText } from '../engine/text-lifecycle.js';
 import { prepareRasterGesture } from './shared-raster-gesture.js';
+import { prepareRetouchTool } from './drawing-retouch.js';
 
 export function startDrawing(p: Point, e: PointerEvent, axis: Axis | null, mode: string) {
   const kind = input.tool;
   if (!isDrawingKind(kind)) return;
   if (shared.sharedDocumentEdits.pending || !allowSharedTool(input.tool)) return;
+  if (!prepareRetouchTool(kind)) return;
   const selection = input.selections.has(input.tool);
   if (!selection && objectRasterEdit() && !beginSharedEdit()) return;
   const prepare = selection ? prepareEdit : prepareRasterGesture();
