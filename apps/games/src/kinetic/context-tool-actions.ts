@@ -42,7 +42,8 @@ export function performContextTool(
       model.delete &&
       window.confirm(selectionPanelCopy().deleteNote) &&
       !blocked?.() &&
-      selectionUnchanged(s, expected)
+      selectionUnchanged(s, expected) &&
+      contextToolModel(s)?.delete
     )
       void performSelectionAction(s, 'delete', expected);
   } else if (model.showRotate && model.rotate) {

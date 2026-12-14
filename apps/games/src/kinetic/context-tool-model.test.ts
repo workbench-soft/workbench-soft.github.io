@@ -41,6 +41,11 @@ describe('KUX07 permission and gesture state', () => {
     s.placement = 'ball';
     expect(contextToolModel(s)).toBeNull();
     s.placement = null;
+    s.tool = 'link';
+    expect(contextToolModel(s)).toBeNull();
+    s.tool = 'pan';
+    expect(contextToolModel(s)).toBeNull();
+    s.tool = 'select';
     dismissContextTools(s);
     expect(contextToolModel(s)).toBeNull();
     restoreContextTools(s);
