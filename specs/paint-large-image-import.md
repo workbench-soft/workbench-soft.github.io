@@ -17,6 +17,11 @@ holds decode to verify loader reflow at 320, 390, 768 and 1280 CSS pixels,
 reduced-motion text feedback, and tool interaction while loading. This is not
 a claim of bounded main-thread raster work during the final canvas commit.
 
+The Pages deployment also runs a local-only D850 photo smoke on affected
+published revisions. Both scenarios use the actual public editor, validate its
+release marker and engine digest on each navigation, and block network writes.
+This check does not create shared rooms or consume their service write quota.
+
 ## Larger tiled-engine contract (100–500 MP)
 
 - Accept supported image files with positive, integral dimensions and at most

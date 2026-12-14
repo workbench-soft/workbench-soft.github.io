@@ -55,6 +55,7 @@ jobs:
       contents: read
     outputs:
       run: ${{ steps.affected.outputs.run }}
+      paint_photo: ${{ steps.paint-photo.outputs.run }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -68,6 +69,12 @@ jobs:
         with:
           since: checks
           product: site
+      - id: paint-photo
+        if: github.event_name == 'push'
+        env:
+          BASE: ${{ steps.affected.outputs.base }}
+          ALL: ${{ steps.affected.outputs.all }}
+        run: bash scripts/paint-photo-affected.sh
 
   checks:
     needs: affected
@@ -207,6 +214,8 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      published: ${{ steps.deployment.outcome }}
     steps:
       - id: head
         env:
@@ -227,3 +236,10 @@ jobs:
           for id in $(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" --jq ".artifacts[] | select(.name == \"github-pages\") | .id"); do
             gh api -X DELETE "repos/$GITHUB_REPOSITORY/actions/artifacts/$id"
           done
+
+  paint-photo-smoke:
+    needs: [affected, deploy]
+    if: needs.deploy.outputs.published == 'success' && needs.affected.outputs.paint_photo != 'false'
+    uses: ./.github/workflows/paint-photo-production.yml
+    with:
+      release: ${{ github.sha }}
