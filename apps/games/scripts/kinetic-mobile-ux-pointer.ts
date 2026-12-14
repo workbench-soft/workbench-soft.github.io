@@ -6,6 +6,7 @@ import { dragGroup, groupPoint } from './kinetic-group-support.ts';
 import { historyState, type HistoryWatch } from './kinetic-history-observer.ts';
 import { historyCommit } from './kinetic-history-support.ts';
 import { paint } from './kinetic-panel-smoke-support.ts';
+import { clearDropPoint } from './kinetic-mobile-ux-drop-point.ts';
 
 type Point = { x: number; y: number };
 
@@ -36,14 +37,11 @@ async function movePoints(page: Page, part: Part) {
   // distance from its edge because native touch coordinates can be rounded.
   const candidates: Point[] = [];
   for (const dy of [16, -16, 0]) {
-    for (const dx of [28, -28]) candidates.push({ x: Math.round(from.x + dx), y: Math.round(from.y + dy) });
+    for (const dx of [28, -28]) {
+      candidates.push({ x: Math.round(from.x + dx), y: Math.round(from.y + dy) });
+    }
   }
-  const to = await page.evaluate((points) => {
-    const margin = [-3, 0, 3];
-    return points.find(({ x, y }) => {
-      return margin.every((dx) => margin.every((dy) => document.elementFromPoint(x + dx, y + dy)?.id === 'board'));
-    });
-  }, candidates);
+  const to = await page.evaluate(clearDropPoint, candidates);
   assert.ok(to, 'A movement destination remains reachable outside the HUD');
   await mobileBoardTarget(page, to, 'The movement destination is reachable');
   return { from, to };
