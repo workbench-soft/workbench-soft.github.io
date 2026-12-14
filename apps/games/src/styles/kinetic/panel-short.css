@@ -17,3 +17,8 @@
   max-height: 24px;
   padding-block: 2px;
 }
+
+.studio-layout[data-dock='short'] #clipboard-text {
+  height: 64px;
+  min-height: 44px;
+}
