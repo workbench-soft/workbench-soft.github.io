@@ -9,8 +9,18 @@ const blemish = [212, 50, 65, 255] as const;
 const dab = { x: 32.5, y: 16.5, size: 10, feather: 0.4, strength: 1 };
 const near = (x: number, y: number, cx = 32, cy = 16) => Math.hypot(x - cx, y - cy) <= 2;
 const flat = () => testRaster((x, y) => (near(x, y) ? blemish : skin));
-function apply(raster: ReturnType<typeof testRaster>, settings = dab, mask?: ReturnType<typeof testRaster>) {
-  return applyRetouchRasterDab(raster, settings, spotHealingContext(settings.size), applySpotHealingDab, mask);
+function apply(
+  raster: ReturnType<typeof testRaster>,
+  settings = dab,
+  mask?: ReturnType<typeof testRaster>,
+) {
+  return applyRetouchRasterDab(
+    raster,
+    settings,
+    spotHealingContext(settings.size),
+    applySpotHealingDab,
+    mask,
+  );
 }
 const error = (actual: Uint8ClampedArray, expected: Uint8ClampedArray) =>
   actual.reduce((sum, value, index) => sum + Math.abs(value - expected[index]), 0);
@@ -68,7 +78,9 @@ describe('Paint R03 spot healing', () => {
     expect(raster.at(0, 0)).toEqual(skin);
   });
 
-  it('does not write for clean skin, zero strength, empty selection or no surrounding pixels', () => {
+  it(
+    'does not write for clean skin, zero strength, empty selection or no surrounding pixels',
+    () => {
     expect(apply(testRaster(() => skin))).toBeNull();
     const raster = flat();
     expect(apply(raster, { ...dab, strength: 0 })).toBeNull();
@@ -77,10 +89,13 @@ describe('Paint R03 spot healing', () => {
     expect(raster.data).toEqual(flat().data);
     const tiny = { width: 1, height: 1, data: new Uint8ClampedArray(skin) };
     expect(applySpotHealingDab(tiny, { ...dab, x: 0.5, y: 0.5 })).toBeNull();
-  });
+    },
+  );
 
   it('does not copy another blemish into the target while repairing a cluster', () => {
-    const raster = testRaster((x, y) => (near(x, y, 20, 16) || near(x, y, 34, 16) ? blemish : skin));
+    const raster = testRaster((x, y) =>
+      near(x, y, 20, 16) || near(x, y, 34, 16) ? blemish : skin,
+    );
     apply(raster, { ...dab, x: 20.5 });
     apply(raster, { ...dab, x: 34.5 });
     expect(raster.data).toEqual(testRaster(() => skin).data);
