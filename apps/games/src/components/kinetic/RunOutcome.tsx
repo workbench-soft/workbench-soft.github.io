@@ -5,7 +5,7 @@ type Props = {
   model: Model | undefined;
   copy: ReturnType<typeof runOutcomeCopy>;
   mission?: boolean;
-  unmet?: readonly string[];
+  unmet?: readonly { index: number; label: string }[];
   reason?: string;
   editing?: boolean;
   onFix: () => void;
@@ -41,7 +41,9 @@ export function RunOutcome({ model, copy, mission, unmet, reason, editing, onFix
           )}
           {!!unmet?.length && (
             <ul>
-              {unmet.map((label, index) => <li key={index}>{label}</li>)}
+              {unmet.map((goal) => (
+                <li key={goal.index}>{goal.label}</li>
+              ))}
             </ul>
           )}
           {editing && <p>{copy.fixed}</p>}
