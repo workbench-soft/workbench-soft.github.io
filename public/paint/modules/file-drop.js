@@ -10,7 +10,7 @@ export async function importDroppedFiles(files, before, ports) {
   ports.settleOpacity();
   const version = ports.version();
   const mode = await chooseDropMode(!shared && isBlankDocument(...ports.blank()), shared, () =>
-    requestDropMode(files.length),
+    requestDropMode(files.length, ports.ownerDocument),
   );
   if (!mode || !current(version)) return;
   for (const [index, file] of files.entries()) {
