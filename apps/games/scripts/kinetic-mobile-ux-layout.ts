@@ -53,8 +53,17 @@ export async function mobileUxLayout(page: Page, width: number, height: number) 
     await visibleControl(page, first);
     assert.equal(await search.isVisible(), false);
     assert.match((await first.locator('[data-stock]').textContent()) ?? '', /^\d+$/);
-    if (width < 600 && width < height)
-      assert.ok(sheet.height <= board.height * 0.4 + 1, 'Parts starts within 40% of the canvas height');
+    const dockedBoard = await page.locator('#board').boundingBox();
+    assert.ok(dockedBoard && sheet.x + sheet.width <= dockedBoard.x + 1, 'Parts is docked to the left');
+    assert.ok(sheet.width <= board.width * 0.4 + 1, 'Quick parts retains most of the canvas width');
+    const rail = page.locator('.mission-part-rail-list');
+    const items = await rail.locator('.mission-part-choice').evaluateAll((nodes) =>
+      nodes.map((node) => ({ x: node.getBoundingClientRect().x, y: node.getBoundingClientRect().y })),
+    );
+    assert.ok(items.every((item, index) => !index || (item.x === items[0].x && item.y > items[index - 1].y)));
+    const scroll = page.locator('#library-panel .panel-body');
+    assert.equal(await scroll.evaluate((node) => getComputedStyle(node).overflowY), 'auto');
+    assert.ok(await scroll.evaluate((node) => node.scrollWidth <= node.clientWidth));
     const after = await boardSamples(page);
     if (width < 600 && width < height)
       assert.ok(after >= before / 2, `${width}×${height}: ${after}/${before} of the canvas receives input`);
