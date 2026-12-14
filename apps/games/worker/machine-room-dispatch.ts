@@ -14,7 +14,7 @@ import { publishMode } from './machine-mode-publish.ts';
 import { handleRoundCommand, ROUND_COMMANDS } from './machine-mode-round-handler.ts';
 import { handlePlayCommand } from './machine-mode-play-handler.ts';
 import { gateRoomCommand } from './machine-mode-gate.ts';
-import { reconcileMode } from './machine-mode-reconcile.ts';
+import { leaveWorlds, reconcileMode } from './machine-mode-reconcile.ts';
 import { resumeAttempts } from './machine-mode-attempts.ts';
 
 export type RoomModes = ModeContext & {
@@ -55,6 +55,9 @@ export async function dispatchRoomMessage(modes: RoomModes, ws: WebSocket, msg: 
   const { session, peers, inspection } = modes;
   if (await inspection.handle(session, peers, ws, msg)) return;
   const runtime = await runtimeOf(modes);
+  // A saved result can outlive an interrupted return to the shared room.
+  // Repair that revision before a rematch can discard the old world metadata.
+  await leaveWorlds(modes, runtime);
   resumeAttempts(modes, runtime);
   const mode = parseModeCommand(msg);
   if (mode) {

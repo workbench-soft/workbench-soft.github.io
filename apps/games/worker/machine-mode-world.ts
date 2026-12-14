@@ -62,8 +62,8 @@ export async function worldEdit(
   const journal =
     commandId && fingerprint
       ? appendWorldReceipt(world.commands, world.receipts, { commandId, fingerprint, rev })
-      : { ...(world.commands ? { commands: world.commands } : {}), ...(world.receipts ? { receipts: world.receipts } : {}) };
-  const next: ModeWorld = { design, rev, ...journal };
+      : {};
+  const next: ModeWorld = { ...world, ...journal, design, rev };
   const state = {
     ...runtime.state,
     competition: updateCompetitor(competition, actor, (c) => ({ ...c, worldRev: next.rev })),
