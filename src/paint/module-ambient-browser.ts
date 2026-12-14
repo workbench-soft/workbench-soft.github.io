@@ -10,7 +10,6 @@ const legacy: Readonly<Record<string, number>> = {
   'layer-list.ts': 6,
   'native-recent-rows.ts': 4,
   'recent-list.ts': 2,
-  'upscale-model-view.ts': 3,
 };
 
 export const ambientCompilerOptions = {
