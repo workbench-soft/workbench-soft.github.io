@@ -9,6 +9,7 @@ import { addLayer } from './layer-commands.js';
 import { preserveDropRecent, replaceImportedDocument } from './file-replace.js';
 import { say } from './tool-settings.js';
 import { countRetainedLayerPixels } from '../engine/document-model.js';
+import { localPhotoPixels, localPhotoLayerPixels } from '../engine/raster-limits.js';
 import { pixelBounds } from '../engine/pixel-bounds.js';
 import { retainedPngs } from '../engine/project-retained-png.js';
 import type { prepareImportArchive } from '../engine/image-import.js';
@@ -57,8 +58,8 @@ export async function openFile(file: File | undefined, asLayer = false, fromDrop
       if (!shared.sharedEditor?.active) retainedPng = await importer.prepareImportArchive(file, image);
       return image;
     },
-    maxPixels: model.maxPixels,
-    maxLayerPixels: model.maxLayerPixels,
+    maxPixels: sharedActive ? model.maxPixels : localPhotoPixels,
+    maxLayerPixels: sharedActive ? model.maxLayerPixels : localPhotoLayerPixels,
     documentSize: () => ({ width: surfaces.image.width, height: surfaces.image.height }),
     makeCanvas,
     currentLayerPixels: () => countRetainedLayerPixels(model.layers, surfaces.rasterTransforms.retained),

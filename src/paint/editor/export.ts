@@ -1,5 +1,6 @@
 import { input } from './state-input.js';
 import { model } from './state-model.js';
+import { localPhotoPixels } from '../engine/raster-limits.js';
 import { surfaces } from './state-surfaces.js';
 import { ui } from './state-ui.js';
 import { $ } from './dom.js';
@@ -16,7 +17,7 @@ export function initializeExport() {
     eventTarget: document,
     image: surfaces.image,
     makeCanvas,
-    maxPixels: model.maxPixels,
+    maxPixels: localPhotoPixels,
     busy: () => Boolean(input.gesture || model.loadingProject),
     beforeOpen() {
       input.clonePointer = null;

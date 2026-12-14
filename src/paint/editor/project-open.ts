@@ -28,6 +28,7 @@ export async function openProject(file: File | null, draftId: string | null = nu
     },
     load: async (file, id) => {
       const loaded = await loadProjectHistory(file, id, {
+        maxFileBytes: 512 * 1024 * 1024,
         readDraft: async (id) => {
           const record = await recoveryRequest('readonly', (store) => store.get(id));
           return record ? { ...record, project: record.project } : record;

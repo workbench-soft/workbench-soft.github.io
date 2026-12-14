@@ -1,4 +1,5 @@
 // Generated from src/paint/engine/native-export-view.ts. Do not edit directly.
+import { rasterLimitText } from './raster-limits.js';
 import { validExportSize } from './export-image.js';
 import { bindExportFields } from './export-fields.js';
 export function createNativeExportView($, image, job, maxPixels) {
@@ -35,7 +36,7 @@ export function createNativeExportView($, image, job, maxPixels) {
     const options = fields.read();
     error.textContent = '';
     if (!validExportSize(options.w, options.h, maxPixels)) {
-      error.textContent = 'Choose up to 8 megapixels and 8192 pixels per side.';
+      error.textContent = 'Choose up to ' + rasterLimitText(maxPixels).replace(' px ', ' pixels ') + '.';
       $('exportWidth').focus();
       return;
     }

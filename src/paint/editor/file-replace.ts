@@ -2,8 +2,8 @@ import { model } from './state-model.js';
 import { recovery } from './state-recovery.js';
 import { documentState, markSaved } from './document-capture.js';
 import { remember, resetCanvas } from './document-reset.js';
-import { renderDocument } from './document-raster.js';
-import { renderLayers } from './layer-presentation.js';
+import { makeCanvas } from './surfaces.js';
+import { importCanvasContext } from '../engine/import-canvas.js';
 import { startRecent } from './recovery-lifecycle.js';
 import { say } from './tool-settings.js';
 import { retainedPngs } from '../engine/project-retained-png.js';
@@ -32,11 +32,17 @@ export function replaceImportedDocument(
 ) {
   const before = keepHistory ? documentState() : null;
   const past = keepHistory ? model.history.past.slice() : [];
-  resetCanvas(width, height);
-  model.ctx.drawImage(image, 0, 0);
-  if (retainedPng) retainedPngs.set(model.ctx.canvas, retainedPng);
-  renderDocument();
-  renderLayers(true);
+  const canvas = makeCanvas();
+  canvas.width = width;
+  canvas.height = height;
+  try {
+    importCanvasContext(canvas).drawImage(image, 0, 0);
+  } catch (error) {
+    canvas.width = canvas.height = 0;
+    throw error;
+  }
+  if (retainedPng) retainedPngs.set(canvas, retainedPng);
+  resetCanvas(width, height, canvas);
   startRecent(name);
   if (before) {
     model.history.replace(past, []);

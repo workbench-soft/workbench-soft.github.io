@@ -1,9 +1,14 @@
-# Paint: full-resolution image import up to 500 megapixels
+# Paint: full-resolution large-photo import
 
-Status: required; full-resolution large-image editing is not implemented yet.
-The import feedback slice does not raise the existing Canvas 2D admission limit.
+Priority: Nikon D850 full-size JPEG (8256 × 5504, 45,441,024 pixels), in
+portrait and landscape. The first local Canvas 2D increment permits up to
+50,000,000 pixels and 16,384 pixels per side on capable browsers. It retains
+full-resolution pixels, not a scaled preview. Raw NEF decoding is separate.
+Shared projects retain their existing admission limits. Real browser import,
+edit, export and recovery evidence is required before release claims.
+The 100 MP and 500 MP targets require additional bounded-memory work.
 
-## Contract
+## Larger tiled-engine contract (100–500 MP)
 
 - Accept supported image files with positive, integral dimensions and at most
   500,000,000 pixels, inclusive, in portrait, landscape, square and very narrow
@@ -52,7 +57,7 @@ The import feedback slice does not raise the existing Canvas 2D admission limit.
    corresponding feature gates. Update the public catalogs and guides when
    the verified capability actually ships.
 
-## Acceptance
+## Acceptance for the larger tiled engine
 
 - Real PNG/JPEG/WebP fixtures as supported by their format: 8 MP, 24 MP, 48 MP,
   100 MP, 200 MP, 500 MP; 25,000 × 20,000, 20,000 × 25,000 and long panoramas.
