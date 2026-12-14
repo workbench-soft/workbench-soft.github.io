@@ -7,6 +7,7 @@ import { renderDocument } from './document-raster.js';
 import { renderLayers } from './layer-presentation.js';
 import { startRecent } from './recovery-lifecycle.js';
 import { say } from './tool-settings.js';
+import { showPhotoDropZone } from './photo-drop-zone.js';
 
 export async function newImage() {
   if (blockSharedChange()) return;
@@ -28,6 +29,7 @@ export async function newImage() {
       renderDocument();
       renderLayers(true);
       startRecent(name);
+      showPhotoDropZone(true);
     },
     refreshRecent: recovery.refreshRecoveryDrafts,
     say,
