@@ -9,6 +9,7 @@ import { verifyRecentClipboard } from './paint-browser-recent-clipboard.mjs';
 import { verifyPhotoDropZone } from './paint-browser-drop-zone.mjs';
 import { verifyFileDrop } from './paint-browser-file-drop.mjs';
 import { verifyLargePhoto } from './paint-browser-large-photo.mjs';
+import { verifyLargePortraitPhoto } from './paint-browser-large-photo-portrait.mjs';
 import { createPaintAudit } from './paint-browser-quality-audit.mjs';
 import { verifyPaintFunctionalChecks } from './paint-browser-functional-checks.mjs';
 import { verifyPaintInteractionChecks } from './paint-browser-interaction-checks.mjs';
@@ -30,6 +31,7 @@ try {
   await verifyRecentClipboard(browser, url);
   await verifyFileDrop(browser, url);
   await verifyLargePhoto(browser, url);
+  await verifyLargePortraitPhoto(browser, url);
   await verifyPhotoDropZone(browser, url);
   const audit = await createPaintAudit(page, axe);
   await verifyPaintFunctionalChecks({ browser, url, page, axe, audit });

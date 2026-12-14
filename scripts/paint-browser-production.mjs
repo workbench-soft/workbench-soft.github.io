@@ -8,6 +8,8 @@ import { verifySelectionMask } from './paint-browser-selection-mask.mjs';
 import { verifyFillAndEyedropper } from './paint-browser-fill.mjs';
 import { verifyMoveTool } from './paint-browser-move.mjs';
 import { verifyRecoveryIdentity } from './paint-browser-recovery-identity.mjs';
+import { verifyLargePhoto } from './paint-browser-large-photo.mjs';
+import { verifyLargePortraitPhoto } from './paint-browser-large-photo-portrait.mjs';
 import { observePaintNavigation, paintEngineDigest } from './paint-release-navigation.mjs';
 import { verifyPaintServiceRelease } from './paint-release-service.mjs';
 
@@ -54,6 +56,7 @@ try {
     verifyFillAndEyedropper,
     verifyMoveTool,
     verifyRecoveryIdentity,
+    ...(engine === 'chromium' ? [verifyLargePhoto, verifyLargePortraitPhoto] : []),
   ]) {
     try {
       await check(observedBrowser, url);

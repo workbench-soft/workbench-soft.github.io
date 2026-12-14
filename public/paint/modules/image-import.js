@@ -3,6 +3,7 @@ import { fitImportedLayer, canRetainImportedSource } from './import-geometry.js'
 import { beginImageImportFeedback, waitForImportPaint } from './image-import-feedback.js';
 import { validRasterSize, rasterLimitText } from './raster-limits.js';
 import { importCanvasContext } from './import-canvas.js';
+import { assertJpegImportSize } from './jpeg-import-admission.js';
 export { prepareImportArchive } from './image-import-archive.js';
 export async function importImageFile(file, asLayer, ports) {
   if (!file || !file.type.startsWith('image/') || ports.busy()) return;
@@ -14,6 +15,8 @@ export async function importImageFile(file, asLayer, ports) {
   try {
     url = ports.createUrl(file);
     await waitForImportPaint();
+    if (!current()) return;
+    if (file.type === 'image/jpeg') await assertJpegImportSize(file, ports.maxPixels);
     if (!current()) return;
     let img;
     try {
