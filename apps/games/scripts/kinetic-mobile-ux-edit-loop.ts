@@ -5,6 +5,7 @@ import { historyCommit, historySaved } from './kinetic-history-support.ts';
 import { groupPoint } from './kinetic-group-support.ts';
 import { closePanels, openPanel, panelExpanded, visibleControl } from './kinetic-panel-smoke-support.ts';
 import { mobileBoardTarget, moveAfterRun, resetMobileView } from './kinetic-mobile-ux-pointer.ts';
+import { narrowConnectorRail } from './kinetic-narrow-connector-rail.ts';
 
 export async function mobileUxEditLoop(page: Page, watch: HistoryWatch, touch: boolean) {
   const tap = async (x: number, y: number) => (touch ? page.touchscreen.tap(x, y) : page.mouse.click(x, y));
@@ -23,10 +24,7 @@ export async function mobileUxEditLoop(page: Page, watch: HistoryWatch, touch: b
   }
   await resetMobileView(page);
   if (page.viewportSize()?.width === 320) {
-    const rail = await page.locator('.panel-controls').boundingBox();
-    const connect = await page.locator('#quick-connect').boundingBox();
-    assert.ok(rail && rail.height <= 54, 'The connector action keeps the narrow rail on one row');
-    assert.ok(connect && connect.width >= 44 && connect.height >= 44, 'The connector action retains its touch target');
+    await narrowConnectorRail(page);
   }
   const selected = await groupPoint(page, relay);
   await mobileBoardTarget(page, selected, 'Placed relay receives selection input');
