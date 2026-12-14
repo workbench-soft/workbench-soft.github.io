@@ -35,8 +35,8 @@ function rulerFixture() {
 
 export function setup() {
   const nodes: ReturnType<typeof guideNode>[] = [];
-  vi.stubGlobal('document', { createElement: guideNode });
   const stage = {
+    ownerDocument: { createElement: guideNode },
     append: (node: ReturnType<typeof guideNode>) => nodes.push(node),
     getBoundingClientRect: () => ({ left: 10, top: 10 }),
   };
