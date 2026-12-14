@@ -55,7 +55,7 @@ export function featherMask(mask, radius) {
   result.height = mask.height;
   const ctx = result.getContext('2d');
   if (hasNativeBlur(ownerDocument)) {
-    ctx.filter = \`blur(\${radius}px)\`;
+    ctx.filter = 'blur(' + radius + 'px)';
     ctx.drawImage(mask, 0, 0);
     ctx.filter = 'none';
     ctx.globalCompositeOperation = 'destination-in';
