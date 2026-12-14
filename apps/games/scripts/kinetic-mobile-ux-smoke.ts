@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import type { Browser } from 'playwright';
+import { contextToolsSmoke } from './kinetic-context-tools-smoke.ts';
 import { mobileUxLayout } from './kinetic-mobile-ux-layout.ts';
 import { mobileUxEditLoop } from './kinetic-mobile-ux-edit-loop.ts';
 import { firstCampaignTouch } from './kinetic-first-campaign-touch.ts';
@@ -39,6 +40,7 @@ export async function mobileUxSmoke(browser: Browser, origin: string) {
       if (process.env.KINETIC_SCREENSHOT_DIR)
         await page.screenshot({ path: process.env.KINETIC_SCREENSHOT_DIR + `/w07-kux-parts-${width}x${height}.png` });
       await mobileUxEditLoop(page, watch, touch);
+      await contextToolsSmoke(page, watch, touch);
       await page.reload();
       await page.waitForFunction(
         () => document.getElementById('toggle-objective')?.getAttribute('aria-expanded') === 'false',

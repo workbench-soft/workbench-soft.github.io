@@ -245,4 +245,4 @@ Workbench Soft Design Foundation. Срез для планирования:
 
 ### KUX07 — implementation slice
 
-Compact planar workshops now use an anchored selection toolbar with localized rotate, delete, properties and close controls, canonical WBS tokens, existing selection/revision checks and durable edit commands. No safe geometry means the existing inspector remains available; true spatial docking, device testing and full release acceptance remain open.
+Компактные плоские и пространственные мастерские используют контекстную панель с поворотом, удалением, свойствами и закрытием. Действия проходят через общую проверку выделения, ревизии и сохранения; в 3D используется существующая проверка пространственной позы. При отсутствии места или выходе детали за экран панель переносится в док вне поля. Во время жеста док сохраняет размеры, но скрывает команды. Статус: реализация в main (#2002, #2005), полная приёмка на физических устройствах и production остаётся открытой.
