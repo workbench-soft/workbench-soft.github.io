@@ -26,6 +26,9 @@ export function performContextTool(
     revealPanel('inspector');
     requestAnimationFrame(() => {
       if (!selectionUnchanged(s, expected)) return;
+      // A quick Back or a different panel must not hand focus to a hidden inspector.
+      const inspector = document.getElementById('inspector-panel');
+      if (!inspector || inspector.hidden || inspector.closest('[hidden]')) return;
       const target =
         document.querySelector<HTMLElement>('#precise-panel > details > summary') ??
         document.getElementById('inspector-title');
@@ -35,7 +38,12 @@ export function performContextTool(
       revealPanelFocus(target);
     });
   } else if (action === 'delete') {
-    if (model.delete && window.confirm(selectionPanelCopy().deleteNote))
+    if (
+      model.delete &&
+      window.confirm(selectionPanelCopy().deleteNote) &&
+      !blocked?.() &&
+      selectionUnchanged(s, expected)
+    )
       void performSelectionAction(s, 'delete', expected);
   } else if (model.showRotate && model.rotate) {
     if (rotate) rotate(action === 'rotate-left' ? -1 : 1);

@@ -7,7 +7,7 @@ import { ContextPartTools } from './ContextPartTools.tsx';
 afterEach(() => render(null, document.body));
 
 describe('context part tools', () => {
-  it('names every action and never invokes blocked edits', () => {
+  it('names every action and never invokes blocked edits', async () => {
     const onAction = vi.fn<(action: ContextToolAction) => void>();
     render(
       h(ContextPartTools, {
@@ -25,5 +25,27 @@ describe('context part tools', () => {
     expect(onAction).not.toHaveBeenCalled();
     document.getElementById('part-context-properties')?.click();
     expect(onAction).toHaveBeenCalledWith('properties');
+    await expect(document.body).toBeAccessible();
+  });
+
+  it('removes a suppressed dock from the accessibility tree and keyboard sequence', () => {
+    const onAction = vi.fn<(action: ContextToolAction) => void>();
+    render(
+      h(ContextPartTools, {
+        model: { count: 1, showRotate: true, rotate: true, delete: true },
+        position: null,
+        suppressed: true,
+        onAction,
+      }),
+      document.body,
+    );
+    const toolbar = document.getElementById('context-part-tools')!;
+    expect(toolbar.getAttribute('aria-hidden')).toBe('true');
+    for (const button of toolbar.querySelectorAll('button')) {
+      expect(button.tabIndex).toBe(-1);
+      expect(button.getAttribute('aria-disabled')).toBe('true');
+      button.click();
+    }
+    expect(onAction).not.toHaveBeenCalled();
   });
 });
