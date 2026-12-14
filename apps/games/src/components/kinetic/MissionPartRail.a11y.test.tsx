@@ -18,9 +18,9 @@ describe('Mobile mission part rail', () => {
     render(
       <MissionPartRail
         rows={[
-          { kind: 'ball', allowed: true, available: 2 },
-          { kind: 'ramp', allowed: true, available: 0 },
-          { kind: 'beam', allowed: false, available: 0 },
+          { kind: 'ball', allowed: true, available: 2, label: '2 left' },
+          { kind: 'ramp', allowed: true, available: 0, label: '0 left' },
+          { kind: 'beam', allowed: false, available: 0, label: 'Not in this mission' },
         ]}
         selected={null}
         canEdit
