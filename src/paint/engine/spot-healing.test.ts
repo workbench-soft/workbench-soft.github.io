@@ -89,5 +89,4 @@ describe('Paint R03 spot healing', () => {
     expect(raster.data).toEqual(testRaster(() => skin).data);
     expect(raster.writes).toBe(2);
   });
-
 });
