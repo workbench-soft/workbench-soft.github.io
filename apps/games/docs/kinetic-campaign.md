@@ -317,3 +317,8 @@ receipts across restart; exact retries return the original acknowledgement,
 modified IDs or stale revisions are rejected and the current world is sent
 back. Legacy ID-only journals cannot prove an exact retry and trigger resync.
 Neither a rejection nor a replay writes a second world revision.
+When competition results commit, the shared room revision must outrank
+all current competitors' world revisions. If returning to the shared room
+fails after the result is saved, the next command repairs that revision
+before a rematch can discard the finished round. The repair publishes the
+shared snapshot and is idempotent; no extra repair write follows recovery.
