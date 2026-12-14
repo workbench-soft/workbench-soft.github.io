@@ -11,6 +11,7 @@ export type Goal = {
   id: string;
   x: number;
   y: number;
+  /** Repeated identical delivery kinds require distinct contacted player parts. */
   via?: Kind | readonly Kind[];
   viaIds?: readonly string[];
   evidence?: GoalEvidence;

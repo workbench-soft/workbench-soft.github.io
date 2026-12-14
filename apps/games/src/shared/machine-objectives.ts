@@ -9,11 +9,18 @@ import { bindGoalEvidence, bindRouteIds, resolveEvidenceRoles } from './machine-
 import { getLevel } from './machine-levels.ts';
 import { genreGoalMet } from './machine-genre-goals.ts';
 import { holeReached, terrainGoalReady } from './machine-hole-goal.ts';
+import { deliveryCheck, rememberDeliveryChecks, type DeliveryCheck } from './machine-delivery-checks.ts';
 
 type Contacted = (id: string, kind: Kind | readonly Kind[]) => boolean;
 const progress = new WeakMap<Part[], Set<number>>();
 
-function matches(goal: Goal, parts: Part[], contacted: Contacted, roles?: ReadonlyMap<string, string>) {
+function matches(
+  goal: Goal,
+  parts: Part[],
+  contacted: Contacted,
+  roles?: ReadonlyMap<string, string>,
+  check?: DeliveryCheck,
+) {
   if (!validGoalTolerance(goal)) return false;
   const genre = genreGoalMet(goal, parts, contacted);
   if (genre !== undefined) return genre;
@@ -21,7 +28,11 @@ function matches(goal: Goal, parts: Part[], contacted: Contacted, roles?: Readon
   if (
     !p ||
     (goal.via &&
-      !(goal.kind === 'spin' ? drivenThrough(parts as Body[], goal.id, goal.via) : contacted(goal.id, goal.via)))
+      !(goal.kind === 'spin'
+        ? drivenThrough(parts as Body[], goal.id, goal.via)
+        : check
+          ? check.contacted === check.required
+          : contacted(goal.id, goal.via)))
   )
     return false;
   if (goal.viaIds !== undefined) {
@@ -47,6 +58,7 @@ function matches(goal: Goal, parts: Part[], contacted: Contacted, roles?: Readon
       goal.spin !== undefined && body.spin !== undefined && body.spin * Math.sign(goal.spin) >= Math.abs(goal.spin)
     );
   if (goal.kind === 'topple') return Math.abs(Math.sin(p.a)) > 0.8;
+  if (check) return check.receiver;
   const tolerance = deliveryTolerance(goal);
   return Math.abs(p.x - goal.x) <= tolerance.x && Math.abs(p.y - goal.y) <= tolerance.y;
 }
@@ -64,9 +76,13 @@ export function evaluateLevelGoals(level: Level, parts: Part[], contacted: Conta
   const done = (accumulate && progress.get(parts)) || new Set<number>();
   if (level.evidenceRoles !== undefined && !roles) {
     progress.delete(parts);
+    rememberDeliveryChecks(parts, []);
     return false;
   }
+  const checks: DeliveryCheck[] = [];
   for (const [i, goal] of level.goals.entries()) {
+    const check = deliveryCheck(goal, parts, i);
+    if (check) checks.push(check);
     const evidence = goal.evidence && bindGoalEvidence(goal.evidence, roles);
     if (goal.evidence !== undefined && (!evidence || !hasPhysicsEvidence(parts as Body[], evidence))) {
       // A later forbidden event or truncated trace invalidates even a previously accumulated goal.
@@ -75,9 +91,10 @@ export function evaluateLevelGoals(level: Level, parts: Part[], contacted: Conta
     }
     const settled = goal.kind !== 'hole' || holeReached(goal, i, parts);
     if (!terrainGoalReady(level, parts, goal)) done.delete(i);
-    else if (settled && matches(goal, parts, contacted, roles)) done.add(i);
+    else if (settled && matches(goal, parts, contacted, roles, check)) done.add(i);
   }
   progress.set(parts, done);
+  rememberDeliveryChecks(parts, checks);
   return done.size === level.goals.length;
 }
 
