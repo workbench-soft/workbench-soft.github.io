@@ -14,8 +14,11 @@ and a graph; levels, eight HSL bands and four grading zones expose numeric
 equivalents. Auto uses the actual captured original preview, changes ordinary
 settings, preserves locked basic values and advanced manual adjustments, and
 shows exact signed before/after differences independently of later manual
-changes. Auto is above the preview and manual tools, opens its result summary,
-and returns the comparison to After on completion. Explicit Auto at strength
+changes. Color correction sits first in the properties sidebar. Opening an
+uncorrected target starts Auto with the original on the left and the editable
+result on the right. Saved settings and duplicates keep their values.
+The split starts at 50%. Longer summaries collapse to keep the photo visible.
+Running Auto again shows the full result. Explicit Auto at strength
 zero restores 100% strength and reports that change; nonzero strength is preserved.
 Auto can recover dark foreground shadows when a bright background prevents
 positive global exposure; it uses the existing bounded shadow control and

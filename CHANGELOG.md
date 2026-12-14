@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Paint** Open Color correction at the top of the right sidebar to compare the original with an automatic edit. Paint adjusts contrast and can raise or lower saturation. Apply saves the editable result.
+
 - **Kinetic soundtrack** The main menu and workshop play separate playlists with smooth transitions. Mute or change the music volume directly from either view.
 
 - Kinetic selects each part after placement so you can move or rotate it immediately. Free workshops still offer repeat placement.

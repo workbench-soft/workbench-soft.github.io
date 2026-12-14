@@ -35,8 +35,8 @@ function mount(ports: Ports) {
   flushSync(() =>
     root.render(
       <>
-        <PropertyPanel ports={ports} stores={stores} modifierHost={modifierHost} />
         <ColorCorrectionEntry />
+        <PropertyPanel ports={ports} stores={stores} modifierHost={modifierHost} />
         <SidebarLayers
           list={ports.list}
           controls={ports.controls}
