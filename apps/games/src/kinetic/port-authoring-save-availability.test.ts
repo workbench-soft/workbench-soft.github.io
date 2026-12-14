@@ -42,6 +42,7 @@ it('refreshes port actions and removal after edit storage changes without a scen
     member: { role: 'editor' },
     revision: { rev: 1, editProtocol: 1 },
     send: vi.fn<EditorState['send']>(() => true),
+    invalidate: vi.fn<EditorState['invalidate']>(),
   } as unknown as EditorState;
   showSaveStatus(s, 'saved');
   updateConnectionControls(s);
@@ -67,4 +68,5 @@ it('refreshes port actions and removal after edit storage changes without a scen
   expect(props<ComponentProps<typeof ConnectionPicker>>(ConnectionPicker)).toMatchObject({ enabled: true, reason: '' });
   remove.onRemove();
   expect(s.send).toHaveBeenCalledExactlyOnceWith({ t: 'unlink', id: 'link' });
+  expect(s.invalidate).toHaveBeenCalledTimes(5);
 });
