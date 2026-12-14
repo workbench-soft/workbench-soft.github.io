@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
+import { paint } from './kinetic-panel-smoke-support.ts';
 import { libraryShot } from './kinetic-library-browser-support.ts';
 
 export async function partAboutLayout(page: Page, width: number, height: number) {
@@ -53,10 +54,13 @@ export async function partAboutMotion(page: Page) {
   );
   const pause = page.getByRole('button', { name: 'Pause example', exact: true });
   await pause.click();
+  const resume = page.getByRole('button', { name: 'Resume example', exact: true });
+  await resume.waitFor();
+  await paint(page);
   const paused = await pose();
   await page.waitForTimeout(250);
   assert.equal(await pose(), paused);
-  await page.getByRole('button', { name: 'Resume example', exact: true }).click();
+  await resume.click();
   await page.waitForFunction(
     (start) => document.querySelector('.part-example > svg g[transform]')?.getAttribute('transform') !== start,
     paused,
