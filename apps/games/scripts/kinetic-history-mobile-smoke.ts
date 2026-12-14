@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
+import { nativeTabTo } from './kinetic-a11y-focus.ts';
 import { selectGroup } from './kinetic-group-support.ts';
 import { assertNoticeClear, closePanels, openPanel, paint, visibleControl } from './kinetic-panel-smoke-support.ts';
 import { historyState, type HistoryWatch } from './kinetic-history-observer.ts';
@@ -41,12 +42,11 @@ export async function historyMobileSmoke(page: Page, watches: HistoryWatch[], id
     await rail(page);
     if (width === 1280) {
       await page.locator('#board').focus();
-      let reached = false;
-      for (let step = 0; step < 8 && !reached; step++) {
-        await page.keyboard.press('Tab');
-        reached = await page.locator('#history-undo').evaluate((node) => node === document.activeElement);
-      }
-      assert.equal(reached, true, 'Native Tab reaches Undo in the public rail');
+      await nativeTabTo(page, '#history-undo');
+      // The rail is ordered Parts, Undo, Redo, Inspector; a disabled Redo is skipped.
+      await page.locator('#toggle-library').focus();
+      await page.keyboard.press('Tab');
+      assert.equal(await page.locator('#history-undo').evaluate((node) => node === document.activeElement), true);
     }
     await openPanel(page, 'inspector');
     await page.locator('#inspector-history-undo').scrollIntoViewIfNeeded();
