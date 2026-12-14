@@ -11,7 +11,7 @@ const features: Arch['features'] = {
   Ads: 'AdMob 在 Google 的同意表单之后于手机上显示横幅。一项检查在购买去广告或 Pro 后隐藏它，电视上不显示广告。',
   Languages: 'Android 字符串资源保存 9 种语言。AppCompat 的语言接口应用设置里的选择或设备语言。',
   'Touch on a phone': '视频上方的手势层把轻点和拖动变成跳转、拖动进度、亮度和音量。电视遥控器不会聚焦到这一层。',
-  'Panel buttons': '选好的按钮存在设备上的播放器设置里。播放器按这组设置排出按钮，libVLC 负责缩放画面。',
+  'Panel buttons': '选好的按钮存在设备上的播放器设置里。播放器按这组设置排出按钮，libVLC 负责缩放画面。 Android 根据已保存的按钮选择进行筛选，webOS 与桌面的共用页面根据工具栏中实际放置的控件进行筛选。菜单在触发按钮旁打开，关闭时不会触发下方的控件。',
   'Sponsor skip':
     '播放器读取文件里的 SponsorBlock 章节，或用视频 ID 的哈希查询 SponsorBlock API。随后 libVLC 跳过每个片段。',
   'Phone speaker': '一条指定内置扬声器的静音音轨把 libVLC 的声音一起带过去。每秒一次的检查把没声音的蓝牙切回扬声器。',
