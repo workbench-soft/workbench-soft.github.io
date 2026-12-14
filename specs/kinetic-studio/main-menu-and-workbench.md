@@ -109,3 +109,9 @@ worker's scope or adding an extra network redirect.
 - Omit the entire rail action when fewer than two parts exist, placement is armed, or the mission has no remaining connector allowance. Use the same connection-budget rule as the editor; unrestricted workshops retain the tool.
 - Keep Cancel available in an active connection mode, including when the allowance becomes exhausted. Keep transient edit guards and precise Inspector controls unchanged. Undo or a new mission restores the rail action when allowance returns.
 - Verify zero-budget and exhausted missions, an unrestricted workshop, the active cancellation path, and visible labels in every supported language. Check the first campaign and connector-enabled workshop in the existing mobile browser suite.
+
+### 2026-12-14 Startup gear mesh and guide clearance
+
+- Replace the decorative trapezoid teeth with sampled 20-degree involute flanks, shared tooth pitch, root clearance and backlash. Use 24 and 18 teeth with the existing pitch radii and opposite speed ratio. Keep the reduced-motion rest pose in mesh.
+- Draw two dotted guide arcs behind the gears. Leave the facing sector open on both rings, with no crossing dotted lines or dots inside the teeth.
+- Test the complete repeating tooth cycle for outline clearance and verify both continuous animations, their speed ratio and reduced motion in the existing browser smoke. Preserve the startup layout, loading copy and handoff.
