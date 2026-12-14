@@ -18,6 +18,8 @@ Usa rectángulo, elipse, varita mágica o selección inteligente de primer plano
 
 Elige capa activa, orden, visibilidad, bloqueo, opacidad y mezcla. Deshacer y rehacer restauran el historial. Guardar proyecto conserva capas, exportar aplana el resultado visible. Desplaza desde el espacio vacío, con Espacio o botón central. La rueda amplía alrededor del puntero o desplaza según el ajuste. Ajustar, tamaño real, gesto de dos dedos y flechas de la herramienta Mano modifican la vista, no la resolución.
 
+Al abrir una foto aparece un indicador de carga. El editor local abre imágenes con su resolución original de hasta 50 megapíxeles y 16 384 píxeles por lado si el navegador dispone de memoria suficiente, incluidos los JPEG de la Nikon D850 (8256 × 5504). El formato Nikon RAW (NEF) no es compatible; las salas compartidas mantienen sus límites anteriores.
+
 ## Efecto miniatura
 
 Selecciona una capa ráster visible y desbloqueada en un proyecto local. Abre **Efecto miniatura** en la barra lateral. Ajusta el desenfoque y la franja nítida en la vista previa. Borra la selección antes de abrir el efecto.

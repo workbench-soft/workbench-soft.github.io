@@ -18,6 +18,8 @@ Rechteck, Ellipse, Zauberstab und intelligente Vorder-/Hintergrundauswahl isolie
 
 Aktive Ebene wählen, Reihenfolge, Sichtbarkeit, Sperre, Deckkraft und Mischmodus ändern. Rückgängig/Wiederholen nutzt den Verlauf. Ein Projekt erhält die Ebenen, ein Bildexport fasst die sichtbaren Ebenen zusammen. Mit leerem Arbeitsbereich, Leertaste oder mittlerer Maustaste verschieben. Das Rad zoomt um den Zeiger oder verschiebt je nach Einstellung. Anpassen, tatsächliche Größe, Zwei-Finger-Geste und Pfeiltasten im Handwerkzeug ändern nur die Ansicht.
 
+Beim Öffnen eines Fotos wird der Ladefortschritt angezeigt. Der lokale Editor öffnet Bilder in Originalauflösung bis 50 Megapixel und 16 384 Pixel pro Seite, sofern der Browser über genügend Speicher verfügt, einschließlich JPEGs der Nikon D850 (8256 × 5504). Nikon RAW (NEF) wird nicht unterstützt; für gemeinsame Räume gelten weiterhin die bisherigen Größenlimits.
+
 ## Tilt-Shift
 
 Wähle eine sichtbare, entsperrte Rasterebene in einem lokalen Projekt. Öffne **Tilt-Shift** in der Seitenleiste. Stelle die Unschärfe und den scharfen Streifen in der Vorschau ein. Hebe eine aktive Auswahl vorher auf.

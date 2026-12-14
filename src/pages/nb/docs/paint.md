@@ -18,6 +18,8 @@ Bruk rektangel, ellipse, tryllestav eller fargebasert smart forgrunns-/bakgrunns
 
 Velg aktivt lag, rekkefølge, synlighet, lås, opasitet og blandingsmodus. Angre og gjør om bruker redigeringshistorikken. Prosjektlagring bevarer lagene; bildeeksport flater ut det synlige resultatet. Flytt fra tomt område, med mellomromstasten eller midtre museknapp. Hjulet zoomer rundt pekeren eller flytter etter innstillingen. Tilpass, faktisk størrelse, klyp med to fingre og piltaster i håndverktøyet endrer bare visningen.
 
+En lasteindikator vises når et bilde åpnes. Den lokale redigereren åpner bilder i original oppløsning opptil 50 megapiksler og 16 384 piksler per side når nettleseren har nok minne, inkludert JPEG-filer i full størrelse fra Nikon D850 (8256 × 5504). Nikon RAW (NEF) støttes ikke; delte rom beholder de tidligere størrelsesgrensene.
+
 ## Miniatyreffekt
 
 Velg et synlig, ulåst rasterlag i et lokalt prosjekt. Åpne **Miniatyreffekt** i sidepanelet. Juster uskarpheten og det skarpe feltet i forhåndsvisningen. Fjern en aktiv markering før du åpner effekten.

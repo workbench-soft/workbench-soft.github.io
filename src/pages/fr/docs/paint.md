@@ -18,6 +18,8 @@ Utilisez rectangle, ellipse, baguette magique ou sélection intelligente du prem
 
 Choisissez le calque actif, son ordre, sa visibilité, son verrouillage, son opacité et son mode de fusion. Annulation et rétablissement restaurent l’historique. Le projet conserve les calques ; l’export aplatit le rendu visible. Déplacez la toile depuis la zone vide, avec Espace ou le bouton central. La molette zoome autour du pointeur ou déplace selon le réglage. Ajustement, taille réelle, pincement à deux doigts et flèches de l’outil Main modifient la vue, pas la résolution.
 
+Un indicateur de chargement s’affiche à l’ouverture d’une photo. L’éditeur local ouvre les images dans leur résolution d’origine jusqu’à 50 mégapixels et 16 384 pixels par côté si le navigateur dispose de suffisamment de mémoire, y compris les JPEG du Nikon D850 (8256 × 5504). Le format Nikon RAW (NEF) n’est pas pris en charge ; les limites des espaces partagés restent inchangées.
+
 ## Effet miniature
 
 Sélectionnez un calque matriciel visible et déverrouillé dans un projet local. Ouvrez **Effet miniature** dans la barre latérale. Réglez le flou et la bande nette dans la prévisualisation. Désélectionnez la zone avant de lancer le réglage.
