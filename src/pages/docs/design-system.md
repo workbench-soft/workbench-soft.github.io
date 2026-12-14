@@ -27,7 +27,7 @@ Every Workbench Soft app draws from one design system. Spacing, type, color, tou
 
 The next step is a shared component catalog for actions, inputs, menus, dialogs, navigation and feedback. Each component will describe its parts, variants, visual states, keyboard and touch behavior, and the platforms on which it has been tested. An icon button, for example, will keep its full touch target and accessible name even when its label is not visible. A routine editor panel will keep the canvas usable instead of hiding the work.
 
-Components will use the existing semantic tokens for spacing, color, type, shape and motion. Native controls may look appropriate to their platform while preserving the same interaction contract. Planned components are not yet available on every platform.
+Components will use the existing semantic tokens for spacing, color, type, shape and motion. Native controls may look appropriate to their platform while preserving the same interaction contract. Planned components are not yet available on every platform. A generated catalog will show each component and variant by platform, with separate planned, implemented and verified states. Verified entries link to the exact implementation revision, tests and visual/accessibility evidence; a written contract alone does not make a component available.
 
 ## Visual language and screen patterns
 
