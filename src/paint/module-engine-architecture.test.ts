@@ -31,10 +31,7 @@ describe('Paint engine architecture', () => {
   });
 
   it('keeps ambient browser globals out of engine modules outside pending adapters', () => {
-    const allowed = new Set([
-      'src/paint/engine/inpaint-popover.ts',
-      'src/paint/engine/recent-dialog.ts',
-    ]);
+    const allowed = new Set(['src/paint/engine/inpaint-popover.ts', 'src/paint/engine/recent-dialog.ts']);
     const found = new Set<string>();
     for (const path of paths) {
       if (/\\.(?:test|spec)\\.ts$/.test(path)) continue;

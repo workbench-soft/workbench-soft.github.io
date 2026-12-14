@@ -31,7 +31,7 @@
     "tools": {
       "title": "Herramientas gratuitas en línea",
       "intro": "Herramientas de Workbench Soft para el navegador. No requieren instalación.",
-      "paintDescription": "Dibuja y retoca imágenes con pinceles, formas, selecciones, varita mágica y tampón de clonar con bordes suaves. Tus imágenes permanecen en tu dispositivo.",
+      "paintDescription": "Dibuja y retoca imágenes con pinceles, formas, selecciones, varita mágica y tampón de clonar con bordes suaves. Tus imágenes permanecen en tu dispositivo. Los controles del cuadro flotante opcional solo se cargan cuando se necesitan.",
       "openPaint": "Abrir Paint"
     },
     "hero": {

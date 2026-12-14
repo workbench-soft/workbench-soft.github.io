@@ -8,7 +8,8 @@ export function attachInpaintDrag(dialog: HTMLElement, handle: HTMLElement, anch
   const place = (x: number, y: number) => {
     const box = dialog.getBoundingClientRect();
     dialog.style.left = Math.max(8, Math.min((ownerWindow?.innerWidth ?? root.clientWidth) - box.width - 8, x)) + 'px';
-    dialog.style.top = Math.max(8, Math.min((ownerWindow?.innerHeight ?? root.clientHeight) - box.height - 8, y)) + 'px';
+    dialog.style.top =
+      Math.max(8, Math.min((ownerWindow?.innerHeight ?? root.clientHeight) - box.height - 8, y)) + 'px';
   };
   place(anchor.x, anchor.y);
   let drag: Drag | null = null;

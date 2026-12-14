@@ -20,7 +20,12 @@ it('preserves axis orientation, visible guides and equal-gap labels', () => {
   const canvas: ReturnType<typeof element>[] = [];
   const lines: ReturnType<typeof element>[] = [];
   const ownerDocument = { createElement: element, defaultView: { devicePixelRatio: 2 } };
-  const viewport = { ownerDocument, append: (...nodes: typeof canvas) => canvas.push(...nodes), clientWidth: 800, clientHeight: 600 };
+  const viewport = {
+    ownerDocument,
+    append: (...nodes: typeof canvas) => canvas.push(...nodes),
+    clientWidth: 800,
+    clientHeight: 600,
+  };
   const stage = { ownerDocument, append: (node: ReturnType<typeof element>) => lines.push(node) };
   const overlay = createAlignmentOverlay(viewport as unknown as HTMLElement, stage as unknown as HTMLElement);
   expect(overlay.rulerElements).toEqual({ x: canvas[1], y: canvas[0] });
