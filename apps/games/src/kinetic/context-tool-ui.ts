@@ -73,7 +73,18 @@ export function bindContextTools(s: EditorState) {
   const observer = new MutationObserver(() => s.invalidate());
   const layout = s.board.closest('.studio-layout');
   if (layout) observer.observe(layout, { attributes: true, attributeFilter: ['data-layout', 'data-open-panel'] });
-  for (const id of ['objective-panel', 'transport-panel', 'notice-panel', 'starter-hint-panel', 'run-outcome-panel']) {
+  const resize = new ResizeObserver(() => s.invalidate());
+  for (const node of document.querySelectorAll('.canvas-top, #view-tools, #transport-panel')) resize.observe(node);
+  for (const id of [
+    'view-tools',
+    'objective-panel',
+    'transport-panel',
+    'notice-panel',
+    'starter-hint-panel',
+    'empty-board-hint-panel',
+    'victory-panel',
+    'run-outcome-panel',
+  ]) {
     const panel = document.getElementById(id);
     if (panel)
       observer.observe(panel, {
