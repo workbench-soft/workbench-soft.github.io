@@ -36,7 +36,7 @@ is a full page menu, not a modal over a running editor.
    Mission inventory is enforced by the same authoritative edit rules online
    and locally. A free workshop has access to every supported kind.
 3. The visible editing rail keeps Add parts, direct placement, selection,
-   Undo/Redo, Connect when relevant, and Run/Reset easy to reach. Display
+   Undo/Redo, Connect parts when relevant, and Run/Reset easy to reach. Display
    the current mission goal compactly. Do not duplicate controls unnecessarily.
 4. Inspector starts collapsed on a focused fresh session. One clearly named
    button opens it. Present named sections for construction, connections,
@@ -102,3 +102,10 @@ worker's scope or adding an extra network redirect.
 - Use only SVG and CSS for the artwork. Use the shared canvas, accent, muted text, typography and spacing tokens. Respect reduced motion and forced colors. Do not add assets, animation libraries, physics, timers for animation or a minimum display duration.
 - Keep the startup screen until the actual menu or workshop shell takes over. The existing room and storage status continues after the workshop mounts. A rejected startup import or a 30-second wait exposes a localized reload action instead of an endless animation.
 - Verify the initial HTML before scripts execute, narrow and wide centering, reduced motion, status and failure recovery, and removal when the menu mounts. Preserve explicit workshop routing and offline shell behavior.
+
+### 2026-12-14 Contextual part connections
+
+- Show the rail action as a localized, explicit "Connect parts" label. It starts a mechanical or signal connection, not a room connection.
+- Omit the entire rail action when fewer than two parts exist, placement is armed, or the mission has no remaining connector allowance. Use the same connection-budget rule as the editor; unrestricted workshops retain the tool.
+- Keep Cancel available in an active connection mode, including when the allowance becomes exhausted. Keep transient edit guards and precise Inspector controls unchanged. Undo or a new mission restores the rail action when allowance returns.
+- Verify zero-budget and exhausted missions, an unrestricted workshop, the active cancellation path, and visible labels in every supported language. Check the first campaign and connector-enabled workshop in the existing mobile browser suite.
