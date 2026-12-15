@@ -9,19 +9,7 @@ import { setAltHeld } from './temporary-tools.js';
 import { refreshCloneIndicators } from './pointer-indicators.js';
 import { say } from './tool-settings.js';
 import { createExportController } from '../../../public/paint/modules/export-controller.js';
-import { downloadBlob } from '../../../public/paint/modules/download-blob.js';
-
-function saveBlob(blob: Blob, name: string) {
-  const ownerDocument = surfaces.image.ownerDocument;
-  const view = ownerDocument.defaultView;
-  if (!view) throw new Error('The export document is not attached to a browser window.');
-  downloadBlob(blob, name, {
-    createObjectUrl: (value) => view.URL.createObjectURL(value),
-    createAnchor: () => ownerDocument.createElement('a'),
-    schedule: (callback, delay) => view.setTimeout(callback, delay),
-    revokeObjectUrl: (url) => view.URL.revokeObjectURL(url),
-  });
-}
+import { downloadBlob } from './download-blob.js';
 
 export function initializeExport() {
   ui.exporter = createExportController({
@@ -37,9 +25,9 @@ export function initializeExport() {
       refreshCloneIndicators();
     },
     say,
-    saveBlob,
+    saveBlob: (blob, name) => downloadBlob(blob, name, surfaces.image.ownerDocument),
     loadRgbaPng: (): Promise<typeof import('../engine/export-rgba-png.js')> =>
-      import(new URL('./modules/export-rgba-png.js', surfaces.image.ownerDocument.baseURI).href),
+      import(new URL('./modules/export-rgba-png.js', import.meta.url).href),
   });
   ui.download = ui.exporter.open;
 }
