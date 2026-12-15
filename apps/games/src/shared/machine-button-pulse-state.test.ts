@@ -27,7 +27,7 @@ describe('Pulse countdown state', () => {
     const live: Body[] = [];
     pressPulseButton(live, 'button');
     for (const invalid of [-1, 7, 1.5, NaN]) {
-      assert.throws(() => restorePulseButton(live, 'button', invalid), /Invalid pulse button countdown/);
+      assert.throws(() => restorePulseButton(live, 'button', invalid), /invalid-pulse-button-countdown/);
       assert.equal(remainingPulseTicks(live, 'button'), 6);
     }
   });
