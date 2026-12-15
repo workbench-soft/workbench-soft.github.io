@@ -46,6 +46,9 @@ export function createLiquifyPreviewInput(ports: Ports) {
     stroke.move(points.filter((point): point is NonNullable<typeof point> => point !== null));
   }
   return {
+    ownsPointer(id: number) {
+      return stroke.active === id || touches.has(id);
+    },
     down,
     move,
     finish: stroke.finish,
