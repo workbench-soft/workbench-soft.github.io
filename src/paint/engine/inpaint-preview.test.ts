@@ -52,28 +52,24 @@ it('renders and clears the Inpaint preview through its owner document', async ()
     createElement: vi.fn(() => canvas),
     getElementById: vi.fn(() => dialog),
   } as unknown as Document;
-  const original = new FakeImageData(
-    new Uint8ClampedArray([1, 2, 3, 255]),
-    1,
-    1,
-  ) as unknown as ImageData;
-  const resultPixels = new FakeImageData(
-    new Uint8ClampedArray([4, 5, 6, 255]),
-    1,
-    1,
-  ) as unknown as ImageData;
+  const original = new FakeImageData(new Uint8ClampedArray([1, 2, 3, 255]), 1, 1) as unknown as ImageData;
+  const resultPixels = new FakeImageData(new Uint8ClampedArray([4, 5, 6, 255]), 1, 1) as unknown as ImageData;
   const previews: { apply(): void }[] = [];
   const updates: Array<{ status: string; hasPreview: boolean }> = [];
-  const pending = reviewInpaint({
-    original,
-    result: resultPixels,
-    bounds: { left: 0, top: 0, width: 1, height: 1 },
-    signal: new AbortController().signal,
-    ownerDocument,
-  }, 'en', (value, status) => {
-    if (value) previews.push(value);
-    updates.push({ status, hasPreview: Boolean(value) });
-  });
+  const pending = reviewInpaint(
+    {
+      original,
+      result: resultPixels,
+      bounds: { left: 0, top: 0, width: 1, height: 1 },
+      signal: new AbortController().signal,
+      ownerDocument,
+    },
+    'en',
+    (value, status) => {
+      if (value) previews.push(value);
+      updates.push({ status, hasPreview: Boolean(value) });
+    },
+  );
 
   expect(ownerDocument.createElement).toHaveBeenCalledWith('canvas');
   expect(ownerDocument.getElementById).toHaveBeenCalledWith('aiDialog');

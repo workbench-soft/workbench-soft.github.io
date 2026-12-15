@@ -48,12 +48,9 @@ it('falls back to browser encoding if the optional PNG encoder cannot load', asy
   const loadRgbaPng = vi.fn(async () => {
     throw new Error('encoder unavailable');
   });
-  const prepared = prepareExport(
-    {} as CanvasImageSource,
-    options,
-    makeCanvas,
-    { loadRgbaPng: loadRgbaPng as unknown as () => Promise<typeof import('./export-rgba-png.js')> },
-  );
+  const prepared = prepareExport({} as CanvasImageSource, options, makeCanvas, {
+    loadRgbaPng: loadRgbaPng as unknown as () => Promise<typeof import('./export-rgba-png.js')>,
+  });
   expect(await prepared.encode()).toBe(blob);
   expect(canvas.toBlob).toHaveBeenCalledOnce();
 });

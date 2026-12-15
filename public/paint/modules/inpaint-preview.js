@@ -33,10 +33,7 @@ function renderNativePreview(ownerDocument, preview) {
       label.textContent = '';
     }
   }
-  if (
-    preview &&
-    (ownerDocument.activeElement === ownerDocument.body || dialog.contains(ownerDocument.activeElement))
-  ) {
+  if (preview && (ownerDocument.activeElement === ownerDocument.body || dialog.contains(ownerDocument.activeElement))) {
     dialog.querySelector('#aiGenerate')?.focus({ preventScroll: true });
   }
 }
