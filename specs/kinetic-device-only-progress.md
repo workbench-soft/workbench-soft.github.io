@@ -90,3 +90,13 @@ Scope reconciliation only: no parent issue is closed and no new runtime or
 production acceptance is claimed. Continue using the existing package IDs,
 [task register](kinetic-studio/11-task-register.md) and
 [release evidence](kinetic-studio/08-status.md).
+
+### W12 / S02 - bounded local mission decoding
+
+The shared JSON reader now rejects input whose UTF-16 length already exceeds
+256 KiB before allocating a UTF-8 buffer. Inputs within that preliminary
+bound still receive the exact UTF-8 byte check; author drafts, player
+challenges and saved attempts keep their existing error codes and formats.
+The regression tests cover the exact byte boundary for ASCII, multibyte
+and supplementary characters, the early rejection path and malformed JSON.
+Full Games CI and deployed acceptance remain separate gates.
