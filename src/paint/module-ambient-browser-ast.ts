@@ -10,9 +10,7 @@ export function globalBrowserProperty(node: ts.Identifier) {
   if (!parent) return null;
   if (ts.isPropertyAccessExpression(parent) && parent.expression === node) return parent.name.text;
   const argument =
-    ts.isElementAccessExpression(parent) && parent.expression === node
-      ? parent.argumentExpression
-      : null;
+    ts.isElementAccessExpression(parent) && parent.expression === node ? parent.argumentExpression : null;
   return argument && ts.isStringLiteral(argument) ? argument.text : null;
 }
 
@@ -58,9 +56,6 @@ export function globalThisDestructuredProperties(
   if (!global && (!symbol || !aliases.has(symbol))) return 0;
   return declaration.name.elements.filter((element) => {
     const property = element.propertyName ?? element.name;
-    return (
-      (ts.isIdentifier(property) || ts.isStringLiteral(property)) &&
-      ['document', 'window'].includes(property.text)
-    );
+    return (ts.isIdentifier(property) || ts.isStringLiteral(property)) && ['document', 'window'].includes(property.text);
   }).length;
 }
