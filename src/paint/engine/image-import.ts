@@ -14,7 +14,7 @@ type Ports = {
   load(url: string): Promise<HTMLImageElement>;
   maxPixels: number;
   maxLayerPixels: number;
-  documentSize(): { width: number; height: number };
+  documentSize(): { width: number; height: number; ownerDocument: Document | null };
   makeCanvas(): HTMLCanvasElement;
   keepSource?(): boolean;
   archive?(canvas: HTMLCanvasElement): void;
@@ -29,12 +29,13 @@ export async function importImageFile(file: File | null | undefined, asLayer: bo
   if (!file || !file.type.startsWith('image/') || ports.busy()) return;
   const generation = ports.generation();
   const current = () => !ports.busy() && generation === ports.generation();
-  const finish = beginImageImportFeedback();
+  const documentSize = ports.documentSize();
+  const finish = beginImageImportFeedback(documentSize.ownerDocument);
   if (!finish) return ports.say('An image is already loading.');
   let url: string | undefined;
   try {
     url = ports.createUrl(file);
-    await waitForImportPaint();
+    await waitForImportPaint(documentSize.ownerDocument);
     if (!current()) return;
     if (file.type === 'image/jpeg') await assertJpegImportSize(file, ports.maxPixels);
     if (!current()) return;
@@ -45,15 +46,14 @@ export async function importImageFile(file: File | null | undefined, asLayer: bo
       ports.say('Could not open that image.');
       return;
     }
-    const w = img.naturalWidth;
-    const h = img.naturalHeight;
+    const w = img.naturalWidth, h = img.naturalHeight;
     if (!validRasterSize(w, h, ports.maxPixels)) {
       ports.say('Image too large. Maximum ' + rasterLimitText(ports.maxPixels) + '.');
       return;
     }
     if (!current()) return;
     if (asLayer) {
-      const { width, height } = ports.documentSize();
+      const { width, height } = documentSize;
       const canvas = ports.makeCanvas();
       canvas.width = width;
       canvas.height = height;

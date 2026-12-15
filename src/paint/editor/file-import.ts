@@ -60,7 +60,11 @@ export async function openFile(file: File | undefined, asLayer = false, fromDrop
     },
     maxPixels: sharedActive ? model.maxPixels : localPhotoPixels,
     maxLayerPixels: sharedActive ? model.maxLayerPixels : localPhotoLayerPixels,
-    documentSize: () => ({ width: surfaces.image.width, height: surfaces.image.height }),
+    documentSize: () => ({
+      width: surfaces.image.width,
+      height: surfaces.image.height,
+      ownerDocument: surfaces.stage.ownerDocument,
+    }),
     makeCanvas,
     currentLayerPixels: () => countRetainedLayerPixels(model.layers, surfaces.rasterTransforms.retained),
     keepSource: () => Boolean(retainedPng),

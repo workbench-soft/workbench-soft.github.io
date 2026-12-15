@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import ts from 'typescript';
 import { describe, expect, it, vi } from 'vitest';
-import { beginImageImportFeedback } from './engine/image-import-feedback';
+import { beginImageImportFeedback, waitForImportPaint } from './engine/image-import-feedback';
 
 describe('Paint import feedback', () => {
   it('shows an indeterminate named progress region and releases it once', () => {
@@ -28,6 +28,40 @@ describe('Paint import feedback', () => {
     expect(progress.hidden).toBe(false);
     next();
     expect(progress.hidden).toBe(true);
+  });
+
+  it('uses the owning window for animation and timer work', async () => {
+    let frame!: FrameRequestCallback;
+    const timers: (() => void)[] = [];
+    const view = {
+      requestAnimationFrame: vi.fn((callback: FrameRequestCallback) => {
+        frame = callback;
+        return 1;
+      }),
+      cancelAnimationFrame: vi.fn(),
+      setTimeout: vi.fn((callback: TimerHandler) => {
+        timers.push(callback as () => void);
+        return timers.length;
+      }),
+      clearTimeout: vi.fn(),
+    } as unknown as Window;
+    const ownerDocument = { visibilityState: 'visible', defaultView: view } as Document;
+    const pending = waitForImportPaint(ownerDocument);
+    frame(0);
+    expect(timers).toHaveLength(2);
+    timers[1]?.();
+    await pending;
+    expect(view.clearTimeout).toHaveBeenCalledWith(1);
+  });
+
+  it('skips animation for hidden documents and missing owner windows', async () => {
+    const requestAnimationFrame = vi.fn();
+    await waitForImportPaint({
+      visibilityState: 'hidden',
+      defaultView: { requestAnimationFrame } as unknown as Window,
+    } as Document);
+    await waitForImportPaint({ visibilityState: 'visible', defaultView: null } as Document);
+    expect(requestAnimationFrame).not.toHaveBeenCalled();
   });
 
   it('keeps the generated feedback module synchronized', () => {
