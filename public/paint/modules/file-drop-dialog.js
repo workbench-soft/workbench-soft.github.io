@@ -1,25 +1,26 @@
 // Generated from src/paint/engine/file-drop-dialog.ts. Do not edit directly.
 import { requestPaintView } from './paint-port-registry.js';
-function nativeDropChoice(count, complete) {
-  const trigger = document.activeElement;
-  const dialog = document.createElement('dialog');
+function nativeDropChoice(ownerDocument, count, complete) {
+  const view = ownerDocument.defaultView;
+  const trigger = ownerDocument.activeElement;
+  const dialog = ownerDocument.createElement('dialog');
   dialog.dataset.paintModal = '';
   dialog.setAttribute('aria-labelledby', 'paint-drop-title');
   dialog.setAttribute('aria-describedby', 'paint-drop-description');
-  const title = document.createElement('h2');
+  const title = ownerDocument.createElement('h2');
   title.id = 'paint-drop-title';
   title.textContent = count > 1 ? 'Import dropped images' : 'Import dropped image';
-  const description = document.createElement('p');
+  const description = ownerDocument.createElement('p');
   description.id = 'paint-drop-description';
   description.className = 'guide';
   description.textContent =
     'Add to the current artwork or replace it. Undo restores the previous artwork.' +
     (count > 1 ? ' When replacing, the first image sets the canvas and the rest become layers.' : '');
-  const actions = document.createElement('div');
+  const actions = ownerDocument.createElement('div');
   actions.className = 'dialog-actions';
   let choice = null;
   function button(label, mode) {
-    const control = document.createElement('button');
+    const control = ownerDocument.createElement('button');
     control.type = 'button';
     control.textContent = label;
     if (mode === 'layer') control.className = 'primary';
@@ -38,19 +39,24 @@ function nativeDropChoice(count, complete) {
     () => {
       dialog.remove();
       const target =
-        trigger instanceof HTMLElement && trigger.isConnected && trigger !== document.body
+        view &&
+        trigger instanceof view.HTMLElement &&
+        trigger.isConnected &&
+        trigger !== ownerDocument.body
           ? trigger
-          : document.getElementById('stage');
+          : ownerDocument.getElementById('stage');
       target?.focus({ preventScroll: true });
       complete(choice);
     },
     { once: true },
   );
-  document.body.append(dialog);
+  ownerDocument.body.append(dialog);
   dialog.showModal();
 }
-export function requestDropMode(count) {
+export function requestDropMode(count, ownerDocument) {
   return new Promise((complete) => {
-    if (!requestPaintView(document, 'drop-image', { count, complete })) nativeDropChoice(count, complete);
+    if (!requestPaintView(ownerDocument, 'drop-image', { count, complete })) {
+      nativeDropChoice(ownerDocument, count, complete);
+    }
   });
 }

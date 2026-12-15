@@ -9,6 +9,7 @@ type Ports = {
   settleOpacity(): void;
   openFile(file: File, asLayer: boolean, fromDrop: boolean): Promise<boolean>;
   say(message: string): void;
+  ownerDocument: Document;
 };
 
 export async function importDroppedFiles(files: File[], before: Version, ports: Ports) {
@@ -20,7 +21,7 @@ export async function importDroppedFiles(files: File[], before: Version, ports: 
   ports.settleOpacity();
   const version = ports.version();
   const mode = await chooseDropMode(!shared && isBlankDocument(...ports.blank()), shared, () =>
-    requestDropMode(files.length),
+    requestDropMode(files.length, ports.ownerDocument),
   );
   if (!mode || !current(version)) return;
   for (const [index, file] of files.entries()) {

@@ -31,6 +31,7 @@ export async function dropImages(files: File[]) {
         (canvas) => Boolean(surfaces.rasterTransforms.record(canvas)),
       ],
       settleOpacity,
+      ownerDocument: surfaces.stage.ownerDocument,
       openFile,
       say,
     });
