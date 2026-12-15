@@ -18,7 +18,8 @@ export function paintPlacementPreview(s: EditorState) {
   const definition = PARTS[part.kind];
   const color = valid ? '#a9f3ba' : '#ffd39b';
   const description = placementDescription(s);
-  shape(s, part, valid ? 0.55 : 0.35);
+  // An occupied spot shows only the refusal outline, not a penetrating solid body.
+  if (!preview.blocker) shape(s, part, valid ? 0.55 : 0.35);
   s.g.save();
   s.g.translate(part.x, part.y);
   s.g.rotate(part.a);

@@ -1,3 +1,6 @@
+import { explainRefusal } from './commit.ts';
+import { groupRefusal } from './overlap.ts';
+import { BUILD_SPACE, partSolid, sceneSolids } from './solids.ts';
 import type { Part } from '../../shared/machine.ts';
 import { selectedBases } from '../group-translation.ts';
 import { groupActionCopy } from '../group-action-copy.ts';
@@ -60,7 +63,17 @@ export function previewSpatialGroup(s: EditorState, drag: MoveDrag, next: Part):
   }
   const [x, y, z] = centerOf(next);
   const [bx, by, bz] = centerOf(drag.base);
-  group.delta = [x - bx, y - by, z - bz];
+  const delta: Vec3 = [x - bx, y - by, z - bz];
+  const found = groupRefusal(
+    group.bases.map((part) => partSolid(translatedPart(part, delta))),
+    sceneSolids(s),
+    BUILD_SPACE,
+  );
+  if (found) {
+    explainRefusal(s, found);
+    return true;
+  }
+  group.delta = delta;
   return true;
 }
 

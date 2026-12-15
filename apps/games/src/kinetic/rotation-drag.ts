@@ -1,3 +1,4 @@
+import { canPreviewPlanar } from './planar-placement-guard.ts';
 import { editNoticeCopy } from './edit-notice-copy.ts';
 import type { EditorState } from './state.ts';
 import { isPart } from '../shared/machine.ts';
@@ -51,9 +52,11 @@ export function moveRotationDrag(s: EditorState, point: { x: number; y: number }
   const next = Math.atan2(point.y - drag.centre.y, point.x - drag.centre.x);
   drag.total = Math.max(-2 * Math.PI, Math.min(2 * Math.PI, drag.total + arrangeAngle(next - drag.last)));
   drag.last = next;
-  drag.angle = snap ? Math.round(drag.total / ROTATION_STEP) * ROTATION_STEP : drag.total;
-  const preview = arrangedParts(drag.bases, { t: 'rotate', angle: drag.angle });
-  drag.valid = preview.every(isPart);
+  const angle = snap ? Math.round(drag.total / ROTATION_STEP) * ROTATION_STEP : drag.total;
+  const preview = arrangedParts(drag.bases, { t: 'rotate', angle });
+  drag.valid = preview.every(isPart) && canPreviewPlanar(s, preview);
+  if (!drag.valid) return true;
+  drag.angle = angle;
   for (const part of preview) s.current.set(part.id, part);
   return true;
 }

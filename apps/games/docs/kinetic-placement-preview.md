@@ -50,9 +50,13 @@ position. Existing grid and mechanical snapping apply to the chosen pose.
 
 The preview uses existing part-schema, inventory and world-position rules.
 It checks raw coordinates before snapping; an out-of-bounds point is not
-silently clamped into the workshop. Existing valid overlaps remain allowed.
-This slice adds no collision prohibition, resized part geometry or new
-physical limits. The room remains the final authority.
+silently clamped into the workshop. Occupied positions reject new planar
+placement and show an unfilled refusal outline. Existing single and rigid-group
+drag, rotation and stretch previews retain the last accepted pose rather than
+rendering a penetrating body. Contact, non-solid sensors and designed gear/rack
+engagement remain legal. Spatial drag previews use the existing spatial solid
+admission rules. This is editor admission; existing room and run validation
+remain independent.
 
 Mutation requires Edit phase, an editing participant or local project,
 connection, supported room editing and idle durable storage. Saving, pending,

@@ -1,3 +1,4 @@
+import { canPreviewPlanar } from './planar-placement-guard.ts';
 import type { EditorState } from './state.ts';
 import { isPart, type Part } from '../shared/machine.ts';
 import { partLength, snapSize } from '../shared/machine-part-shape.ts';
@@ -49,7 +50,7 @@ export function moveStretchDrag(s: EditorState, point: Point) {
     return true;
   }
   const next = stretchedPart(drag.base, drag.anchor, drag.dir, point);
-  if (!isPart(next)) return true;
+  if (!isPart(next) || !canPreviewPlanar(s, [next])) return true;
   if (next.size !== drag.size) updateFeedback('notice', fill(shapeCopy().resized, { length: next.size ?? 0 }));
   drag.size = next.size ?? drag.size;
   s.current.set(next.id, next);
@@ -62,7 +63,11 @@ export function finishStretchDrag(s: EditorState, commit: boolean) {
   drags.delete(s);
   const preview = s.current.get(drag.base.id);
   const changed = commit && preview && preview.size !== undefined && preview.size !== partLength(drag.base);
-  const sent = changed && canEditScene(s) && s.send({ t: 'edit', part: { ...preview }, base: drag.base });
+  const sent =
+    changed &&
+    canEditScene(s) &&
+    canPreviewPlanar(s, [preview]) &&
+    s.send({ t: 'edit', part: { ...preview }, base: drag.base });
   if (!sent) {
     const pose = s.targets.get(drag.base.id) ?? s.design.parts.find((part) => part.id === drag.base.id);
     if (pose) s.current.set(drag.base.id, { ...pose });
