@@ -83,10 +83,6 @@ export async function waitSoakPhase(page: Page, expectedPhase: string) {
   assert.deepEqual(result, [null, null]);
 }
 
-export function commandSoak(page: Page, command: 'play' | 'pause') {
-  return page.evaluate((messageType) => (window as SoakWindow).kineticSoak![0].socket.send(JSON.stringify({ t: messageType })), command);
-}
-
 export function soakEvidence(page: Page) {
   return page.evaluate(() =>
     (window as SoakWindow).kineticSoak!.map(({ frames, started, finished, runId, failure }) => ({
