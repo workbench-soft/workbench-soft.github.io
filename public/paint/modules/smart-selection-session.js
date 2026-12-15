@@ -3,8 +3,7 @@ import { dispatchSmartReply, smartPromptGeometry, unreadableSmartReply } from '.
 import { createSmartWorkerSession } from './smart-worker-session.js';
 export function createSmartSelectionSession(ports) {
   const workers = createSmartWorkerSession(ports.worker);
-  let timer = null;
-  let active = null;
+  let timer = null, active = null;
   function clearTimer() {
     if (timer !== null) ports.clearTimer(timer);
     timer = null;
