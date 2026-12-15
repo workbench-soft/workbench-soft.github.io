@@ -7,6 +7,7 @@ import type { V3 } from '../machine-tunnel-frame.ts';
 import { compileStrokeMesh } from './stroke-mesh.ts';
 import type { SpatialStroke } from './stroke-types.ts';
 import { meshInFrame } from './stroke-volume-frame.ts';
+import { contactTree, treeSelfContact } from './stroke-contact-tree.ts';
 
 export type StrokePlacement = Readonly<{ stroke: unknown; origin: V3; pose: Quat }>;
 type Budget = ReturnType<typeof admitStrokes>;
@@ -17,6 +18,7 @@ export type StrokePlacementResult =
   | { ok: false; reason: 'budget'; budget: BudgetFailure }
   | { ok: false; reason: 'geometry'; index: number }
   | { ok: false; reason: 'world-bounds'; index: number }
+  | { ok: false; reason: 'self-contact'; index: number }
   | { ok: false; reason: 'terrain-wall'; index: number; terrainId: string };
 
 function validFrame({ origin, pose }: StrokePlacement): boolean {
@@ -62,6 +64,8 @@ export function validateStrokePlacements(
     if (!withinWorld(placement.origin) || !worldVertices.every(withinWorld)) {
       return { ok: false, reason: 'world-bounds', index };
     }
+    if (treeSelfContact(contactTree(worldVertices, compiled.mesh.indices)))
+      return { ok: false, reason: 'self-contact', index };
     const terrainId = firstStrokeTerrainContact(compiled.mesh, placement.origin, pose, terrain);
     if (terrainId) return { ok: false, reason: 'terrain-wall', index, terrainId };
   }

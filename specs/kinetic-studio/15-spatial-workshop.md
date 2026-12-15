@@ -216,3 +216,9 @@ Selecting an unlocked spatial part exposes labeled X, Y and Z translation handle
 - **Contract:** reuse the swept-mesh contact tree to detect contact between triangles that share no vertex index. Search each subtree and cross its children, preserving the existing inter-mesh contact behavior.
 - **Scope:** ordinary neighboring faces can share edges or vertices without being self-contact. This is a geometry query, not full self-intersection admission; adjacent-face foldover and placement tolerance remain separate.
 - **Checks:** cover connected neighboring faces, distinct coincident vertices, crossing triangles, separated depth and a crossing between different tree branches.
+
+### 2026-12-16 Self-contact in stroke placement admission (package B)
+
+- **Contract:** after aggregate budget and world-frame checks, query the compiled world-space surface for nonadjacent self-contact. Return the rejected stroke index and preserve all prior budget and frame failure precedence. The blueprint remains unchanged.
+- **Scope:** do not reject ordinary shared topology, and do not change the editor, saved format or authoritative command dispatch. Adjacent-face foldover and inter-part contact policy remain separate.
+- **Checks:** compile real beam and chute surfaces, including an intersecting return path and the same projected path with a depth offset. Verify the corresponding placement result and index.
