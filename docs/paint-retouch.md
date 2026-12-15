@@ -101,3 +101,15 @@ The anchored Healing Brush kernel transfers donor texture and estimates a robust
 ### R06/R07 implementation checkpoint — 2026-12-14
 
 The editor now routes Smudge, Spot Healing, Healing Brush, Skin Smoothing, Dodge and Burn through bounded local raster sessions on the active layer. Each session uses the original document snapshot for healing, respects the active selection, tracks actual changed pixel bounds and commits one undo/shared-raster transaction per completed stroke. Click-only spot healing works; short pointer paths flush their final dab; zero-change retouch strokes restore the original copy-on-write layer and create no history entry. Liquify remains a separate multi-stroke Apply/Cancel session and is not yet exposed. Palette, keyboard shortcuts, source selection, settings and shared-raster permission integration are the next slice; browser, mobile and production acceptance remain open.
+
+### R08 no-op raster readback optimisation — 2026-12-15
+
+A manually selected zero-strength, negative-strength or non-finite-strength
+retouch dab MUST NOT read the active raster or selection mask, allocate a
+source patch, write pixels, or record a dirty region. This applies to the
+shared bounded adapter for Spot Healing, Smoothing and Dodge/Burn, without
+changing the current healing-source or Smudge contracts. Existing finite
+positive-strength dabs MUST retain their image and selection behavior.
+Tests MUST exercise both active and selected rasters, exact byte identity,
+closed sessions and the generated standalone module parity. This is an
+adapter efficiency slice, not complete P26 editor or device acceptance.
