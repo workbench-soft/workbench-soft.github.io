@@ -13,14 +13,25 @@ const allowances = new Map<string, StrokeAllowance>([
   ['chute', { profile: chute, count: 2, materialUnits: 10000 }],
 ]);
 const wall: TerrainPiece = {
-  id: 'wall', shape: 'box', x: 50, y: 0, size: { w: 12, h: 20, d: 20 }, material: 'stone',
+  id: 'wall',
+  shape: 'box',
+  x: 50,
+  y: 0,
+  size: { w: 12, h: 20, d: 20 },
+  material: 'stone',
 };
 function placement(profile = 'beam'): StrokePlacement {
   return {
-    stroke: { version: 1, profile, nodes: [
-      { x: 0, y: 0, z: 0, roll: 0 }, { x: 100, y: 0, z: 0, roll: 0 },
-    ] },
-    origin: [0, 0, 0], pose: identity,
+    stroke: {
+      version: 1,
+      profile,
+      nodes: [
+        { x: 0, y: 0, z: 0, roll: 0 },
+        { x: 100, y: 0, z: 0, roll: 0 },
+      ],
+    },
+    origin: [0, 0, 0],
+    pose: identity,
   };
 }
 
@@ -41,7 +52,12 @@ describe('complete spatial stroke placement admission', () => {
   });
   it('does not treat the open centre of a U-channel as a collision', () => {
     const opening: TerrainPiece = {
-      id: 'opening-test', shape: 'box', x: 50, y: -10, size: { w: 4, h: 4, d: 4 }, material: 'stone',
+      id: 'opening-test',
+      shape: 'box',
+      x: 50,
+      y: -10,
+      size: { w: 4, h: 4, d: 4 },
+      material: 'stone',
     };
     assert.equal(validateStrokePlacements(0, [placement('chute')], allowances, [opening]).ok, true);
   });
@@ -51,7 +67,9 @@ describe('complete spatial stroke placement admission', () => {
   });
   it('uses the independent world poses of the stroke and authored wall', () => {
     const rotated: StrokePlacement = {
-      ...placement(), origin: [50, 50, 0], pose: quatFromAngle(Math.PI / 2),
+      ...placement(),
+      origin: [50, 50, 0],
+      pose: quatFromAngle(Math.PI / 2),
     };
     const result = validateStrokePlacements(0, [rotated], allowances, [{ ...wall, x: 50, y: 100 }]);
     assert.equal(result.ok, false);

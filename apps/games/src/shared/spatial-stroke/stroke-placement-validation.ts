@@ -23,7 +23,11 @@ export function validateStrokePlacements(
   allowances: ReadonlyMap<string, StrokeAllowance>,
   terrain: readonly TerrainPiece[],
 ): StrokePlacementResult {
-  const budget = admitStrokes(ordinaryParts, placements.map(({ stroke }) => stroke), allowances);
+  const budget = admitStrokes(
+    ordinaryParts,
+    placements.map(({ stroke }) => stroke),
+    allowances,
+  );
   if (!budget.ok) return { ok: false, reason: 'budget', budget };
   for (const [index, placement] of placements.entries()) {
     const stroke = placement.stroke as SpatialStroke;
@@ -35,5 +39,4 @@ export function validateStrokePlacements(
     if (terrainId) return { ok: false, reason: 'terrain-wall', index, terrainId };
   }
   return { ok: true, usage: budget.usage };
-
 }
