@@ -950,7 +950,7 @@
             ],
             [
               "2D- und 3D-Welten in Kinetic",
-              "Wähle eine eigene 2D- oder 3D-Werkstatt. Missions- und Kampagnenabzeichen zeigen den Physikmodus; In die Tiefe enthält nur räumliche Missionen. Ziehe am X-, Y- oder Z-Griff eines gewählten 3D-Teils, um es entlang einer Achse zu bewegen."
+              "Wähle eine eigene 2D- oder 3D-Werkstatt. Missions- und Kampagnenabzeichen zeigen den Physikmodus; In die Tiefe enthält nur räumliche Missionen. Ziehe am X-, Y- oder Z-Griff eines gewählten 3D-Teils, um es entlang einer Achse zu bewegen. Verbinde in 3D feste oder einstellbare Zeitrelais; Simulationsstände speichern die verbleibende Wartezeit."
             ]
           ]
         }
