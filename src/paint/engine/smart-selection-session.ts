@@ -21,6 +21,7 @@ export function createSmartSelectionSession<Timer>(ports: SmartSessionPorts<Time
     workers.reset();
   }
   function start(point: SmartPoint, w: number, h: number, method: string, result: SmartResult) {
+    if (active !== null) reset();
     const id = ports.nextRequest();
     const { version, layerId } = ports.read();
     const key = version + ':' + layerId;
