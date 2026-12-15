@@ -19,7 +19,6 @@ export function sampleInpaintPreview(source: ImageData, bounds: Bounds) {
   }
   return { data, width, height };
 }
-
 function encode(canvas: HTMLCanvasElement, pixels: ImageData, bounds: Bounds) {
   const sample = sampleInpaintPreview(pixels, bounds);
   canvas.width = sample.width;
@@ -29,7 +28,6 @@ function encode(canvas: HTMLCanvasElement, pixels: ImageData, bounds: Bounds) {
   ctx.putImageData(new ImageData(sample.data, sample.width, sample.height), 0, 0);
   return canvas.toDataURL();
 }
-
 function renderNativePreview(ownerDocument: Document, preview: InpaintPreview | null) {
   const view = ownerDocument.defaultView;
   const dialog = ownerDocument.getElementById('aiDialog');
