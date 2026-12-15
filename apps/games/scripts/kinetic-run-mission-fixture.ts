@@ -5,7 +5,6 @@ import { CURATED_PHYSICAL_MISSIONS } from '../src/shared/machine-curated-physica
 import { advanceRun, createRun } from '../src/shared/machine-run-lifecycle.ts';
 import { MAX_RUN_TICKS } from '../src/shared/machine-checkpoint.ts';
 import { fragmentPlace } from './kinetic-fragment-fixture-support.ts';
-import { historyCommit } from './kinetic-history-support.ts';
 import { runState, type RunWatch } from './kinetic-run-observer.ts';
 import { runIdle } from './kinetic-run-support.ts';
 import { until } from './kinetic-smoke-helpers.ts';
@@ -21,9 +20,7 @@ export async function runMissionFixture(page: Page, watches: RunWatch[]) {
     'Every peer enters the real curated mission',
   );
   for (const part of mission.solution) {
-    await fragmentPlace(page, watches, part.kind, part.x, part.y);
-    await page.locator('#precise-angle').fill(String((part.a * 180) / Math.PI));
-    await historyCommit(page, watches, () => page.locator('#apply-pose').click(), undefined, 'edit');
+    await fragmentPlace(page, watches, part.kind, part.x, part.y, part.a);
   }
   const design = runState(watches[0]).design,
     live = createRun(design);
