@@ -302,6 +302,14 @@ KUX10: переход из кампании к сохранённым черте
   independent C02 first-mission playtest and final screenshot review remain
   open. No checkbox is closed solely by the earlier automated pass.
 
+Visual review of all ten images in
+[artifact 16848202595](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49473594390/artifacts/16848202595)
+on `1aa5686e` found a clipped lower context toolbar row at 844×390
+(`w07-kux-context-844x390.png`), despite the centre-hit test passing.
+Include the suggestion rail in measured context blockers, invalidate on rail
+resize and assert whole-toolbar clearance. Fresh visual evidence is required;
+this does not close physical or independent playtest acceptance.
+
 ## 6. KUX11 — Дополнительная эргономика (P1)
 
 Брать после KUX07–KUX10 и только при подтверждённой необходимости
