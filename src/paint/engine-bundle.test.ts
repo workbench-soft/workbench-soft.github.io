@@ -8,12 +8,6 @@ it('ships the exact standalone editor bundle without a runtime import waterfall'
   expect(await readFile(engineOutput, 'utf8')).toBe(built.code);
   expect(built.imports).toEqual([]);
   expect(built.inputs.filter((path) => path.startsWith('public/paint/modules/'))).toEqual([]);
-  expect(built.contributingInputs).toContain('src/paint/editor/liquify-port.ts');
-  expect(built.contributingInputs).toContain('src/paint/editor/liquify-local-session.ts');
-  expect(built.contributingInputs).toContain('src/paint/editor/liquify-runtime-loader.ts');
-  expect(built.inputs.filter((path) => /(?:^|\/)liquify-(?:raster-session|layer-transaction)\.ts$/.test(path))).toEqual(
-    [],
-  );
   // Standalone generated modules remain available, but must not duplicate canonical document and raster code in this bundle.
   for (const module of [
     'flood-fill',

@@ -1,13 +1,5 @@
 # Paint P26 — Professional raster and portrait retouching
 
-## One-pager
-
-- **Problem** Manual contour correction needs stable, non-destructive warping, but the Liquify session is still hidden from the editor's normal tools.
-- **Fix** Keep the local multi-stroke warp behind a lazy editor port until the accessible inspector and recovery flow are accepted.
-- **How** The editor registers a local opener after startup; consumers can wait before or after registration while raster and transaction modules stay demand-loaded.
-- **Risks** No visible palette entry ships here; actual editor history/recovery, keyboard and localized controls, mobile/shared acceptance and production verification remain open.
-- **Next** Verify the compiled editor bundle, then wire the production inspector, keyboard brush positioning and actual history/recovery.
-
 Status: **open**. This is a required extension of P05, P07, P08 and P20–P24 in the [delivery register](paint-delivery-spec.md), not a claim of shipped functionality. Implement in the existing editor, with separately mergeable workstreams.
 
 ## Baseline and architecture
@@ -168,9 +160,8 @@ Liquify modules, including retry of a prepared preview. Browser canvas byte
 fidelity, actual history/recovery, lazy runtime loading, port registration,
 compiled editor regeneration and the R02.4 controls remain open. Do not expose
 this adapter as a shipped tool. Plan: R02.3 in the prior merged continuation
-(#2363); the source editor opener is registered through the lazy
-`liquify-session` port in R02.4a. Compiled editor parity and actual
-history/recovery acceptance remain open before enabling the palette item.
+(#2363); next bind the adapter through a lazy editor port and exercise the
+actual editor entry point before enabling the palette item.
 
 ### R02.3 runtime loading checkpoint
 
@@ -182,10 +173,9 @@ preview. Shared admission remains disabled before any module request. The
 five focused runtime scenarios exercised demand loading, coalescing, retry,
 invalid exports and stale admission before allocation. The prior local
 binding (#2393) passed main Pages checks, build, deploy and photo smoke
-(run 49584954852); the opener is now registered as an internal editor port by
-R02.4a, but no palette item or production inspector consumes it. R02.3 stays
-partial until compiled editor parity and actual history/recovery tests pass.
-R02.4 and R02.5 remain open.
+(run 49584954852); the new loader is not yet registered or deployed as a
+user-facing tool. R02.3 stays partial until compiled editor parity and actual
+history/recovery tests pass. R02.4 and R02.5 remain open.
 
 ### R02.4 / R07 canceled gesture checkpoint
 
@@ -198,8 +188,7 @@ without a history entry. This supports the existing navigation requirement:
 when a second touch starts navigation or pointer capture is lost, the future
 editor input binding must discard the active stroke instead of finishing it.
 The full session Cancel still restores the original, and Apply keeps finished
-strokes. Actual pointer/touch integration and editor recovery remain open; port
-registration is tracked in R02.4a below.
+strokes. Port registration and actual pointer/touch integration remain open.
 
 ### R02.5 / R07 / R08 Canvas history checkpoint
 
@@ -229,8 +218,7 @@ Eight focused scenarios passed locally using the exact test bodies under
 Node's test runner and the verified generated raster runtime. This includes
 byte-exact retention of a completed pen stroke after canceling a second stroke.
 The typed controller and tests are implemented; real DOM capture, navigation,
-keyboard access, controls and compiled editor parity remain open. The opener
-port is registered in R02.4a, but no user-facing tool consumes it yet.
+keyboard access, controls, registration and compiled editor parity remain open.
 The adapter adds no visual components or token roles; its future consumer must
 follow the canonical design contract at the integration revision.
 
@@ -250,9 +238,9 @@ The browser harness exercises real Chromium mouse capture, movement outside
 the canvas, pointer release, unexpected capture loss, two-touch handoff and
 disposal. Local Chromium checks used the transpiled adapter; the pinned
 esbuild harness remains a main CI gate. The navigation callback is a host
-contract, not implemented zoom/pan UI. Controls, keyboard access, actual
-viewport navigation, compiled editor parity and full editor recovery remain
-open. The opener is registered in R02.4a; the tool is not yet user-facing.
+contract, not implemented zoom/pan UI. Editor port registration, controls,
+keyboard access, actual viewport navigation, compiled editor parity and full
+editor recovery remain open. The tool is not yet user-facing.
 
 ### R02.4 mounted preview and navigation checkpoint
 
@@ -273,9 +261,9 @@ on pinch, zoom changes without changing backing dimensions, portrait fit
 preserves preview bytes, and disposal preserves the raster. The browser
 harness now covers this flow with the canonical pinned build in main CI.
 Local execution used the transpiled adapter and verified generated raster
-modules. Keyboard controls, accessible UI, compiled editor parity, actual editor
-history/recovery and physical acceptance remain open. The local opener is
-registered in R02.4a, but no palette item is exposed. No public availability claim or new design token is introduced.
+modules. Keyboard controls, accessible UI, editor port registration, compiled
+editor parity, actual editor history/recovery and physical acceptance remain
+open. No public availability claim or new design token is introduced.
 
 ### R02.4 mounted session controls checkpoint
 
@@ -299,24 +287,5 @@ mode switching and Cancel. The browser harness uses the pinned build and
 actual raster/transaction kernels; the fixture models document publication.
 Local tests used the available compiler and verified generated raster modules.
 The production inspector, localized controls, keyboard brush positioning,
-compiled editor parity and editor recovery remain open. The local opener is
-registered in R02.4a without exposing a palette item. The test controls are
-not shipped UI and no new visual token is introduced.
-
-### R02.4a lazy editor port registration checkpoint — 2026-12-16
-
-The editor entry point registers `openLocalLiquify` on the `liquify-session`
-port after startup and existing tool ports. A consumer can await registration
-before startup or read the port after startup; disposing the registration
-removes only the same opener. Registration does not open a preview, mutate a
-layer or fetch raster modules. The existing runtime loader still requests
-same-origin raster and transaction modules only when the opener is invoked.
-The compiled bundle guard now requires the port and local opener to be present,
-keeps the raster-session and layer-transaction modules out of the initial
-bundle, and retains the existing 90,000-byte gzip limit.
-
-State: **partial** until the regenerated editor bundle matches the source and
-the main build, browser, service, endurance and production gates pass. The
-production inspector, localized controls, keyboard brush placement, actual
-editor undo/redo and recovery, shared-mode admission and physical acceptance
-remain open. No palette item or public availability claim is added.
+port registration, compiled editor parity and editor recovery remain open.
+The test controls are not shipped UI and no new visual token is introduced.
