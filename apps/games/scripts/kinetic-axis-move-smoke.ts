@@ -6,7 +6,7 @@ import { localRunDraft } from './kinetic-run-storage-support.ts';
 
 type Axis = 'x' | 'y' | 'z';
 type Point = { x: number; y: number };
-type PaintWindow = Window & { kineticAxisPaint: Map<string, Point> };
+type PaintWindow = Window & { kineticAxisPaint?: Map<string, Point> };
 
 // Observe the actual painted handle labels, not the application's hit-test geometry.
 export async function observeAxisPaint(context: BrowserContext) {
@@ -33,11 +33,12 @@ async function dragAxis(page: Page, axis: Axis) {
   await page.locator('#spatial-view').selectOption(axis === 'z' ? 'top' : 'front');
   await paint(page);
   const label = axis.toUpperCase();
-  await page.waitForFunction((name) => (window as PaintWindow).kineticAxisPaint.has(name), label);
+  await page.waitForFunction((name) => (window as PaintWindow).kineticAxisPaint?.has(name), label);
   const point = await page.evaluate((name) => {
     const board = document.getElementById('board')!;
     const bounds = board.getBoundingClientRect();
-    const handle = (window as PaintWindow).kineticAxisPaint.get(name)!;
+    const handle = (window as PaintWindow).kineticAxisPaint?.get(name);
+    if (!handle) throw new Error('Missing painted axis handle: ' + name);
     const x = bounds.left + handle.x;
     const y = bounds.top + handle.y;
     return { x, y, hit: document.elementFromPoint(x, y) === board };
