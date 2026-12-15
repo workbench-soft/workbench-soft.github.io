@@ -150,6 +150,14 @@
 
 **Первая интеграционная отсечка — выпуск шара из воронки и его остановка в лунке в уровне 1.** До неё полезно параллельно делать контракты деталей и прототипы формы следующих уровней. Тиражировать готовые уровни следует после проверки редактора и физики в этой задаче. Вторая отсечка — «Карман мельника»: она проверяет, что ниша подсказывает место для реального рабочего привода и что игрок понимает подключение.
 
+### SW-C01: World-coordinate stroke draft (package C)
+
+- **State:** planned. Depends on the version 1 stroke shape in §8. Baseline: `a20363dc`.
+- **Contract:** keep draft nodes and the work-plane anchor in world physics coordinates. Plane changes pass through the latest node and leave existing nodes unchanged. A draft can contain unfinished geometry. Append, move, roll and remove the last node without mutating the previous draft. New nodes inherit the previous roll.
+- **Commit shape:** convert the first node to the placement origin and subtract it from all nodes. Use the identity quaternion for a new world-aligned stroke. Return no candidate for an incomplete or malformed stroke. The mesh compiler and placement admission still decide whether the shape is buildable.
+- **Paths:** `apps/games/src/kinetic/spatial/stroke-draft.ts` and `stroke-draft.test.ts` beside it. Test four noncoplanar nodes, plane changes, first-node rebasing, depth and roll edits, deletion, invalid input and the 64-node bound.
+- **Next:** connect explicit plane picking and the draft preview; then submit one atomic validated edit. UI controls, history, persistence and release acceptance remain open.
+
 ### Проверки для исполнителей
 
 В `apps/games` выполнить `pnpm test` с фильтром затронутых модулей, `pnpm typecheck` и `pnpm test:kinetic-browser`. После изменения каталога выполнить `pnpm generate:kinetic-missions`, проверить diff, затем `pnpm build`. Для каждой новой задачи запускать `verifyReference` с целой сборкой, пустым полем, удалением каждой существенной детали и смещением на ±4 px по каждой свободной оси. Привязка может поглощать смещение. Если запасная деталь не нужна для победы, это отмечают в эталоне. Записать ревизию, ID миссии, вариант чертежа, первый такт расхождения, исход и допустимое окно. Отдельно проверить старый набор W17 и планарные сохранения.
