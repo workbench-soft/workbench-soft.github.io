@@ -434,7 +434,6 @@ The lyric Issues card separates errors from warnings, groups findings by categor
 
 Spec: [Song catalog](https://github.com/workbench-soft/songfactory/blob/main/specs/song-catalog.md).
 
-
 ## Kinetic spatial workshop
 
 The true 3D workshop supports drawing supported parts across XY, XZ and YZ work planes, surface/socket picking, depth and exact-coordinate controls, and a preview that shares geometry with the physical collider. A stroke commits as one undoable operation; camera orbit preserves its draft. The spatial signal set includes the server-authoritative six-tick Pulse button, SET/RESET latch, timers and snapshot recovery for in-progress signals. Unsupported catalogue parts remain unavailable in spatial mode.

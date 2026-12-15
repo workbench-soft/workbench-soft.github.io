@@ -287,7 +287,6 @@ Selecting an unlocked spatial part exposes labeled X, Y and Z translation handle
 - **Scope:** do not reject ordinary shared topology, and do not change the editor, saved format or authoritative command dispatch. Adjacent-face foldover and inter-part contact policy remain separate.
 - **Checks:** compile real beam and chute surfaces, including an intersecting return path and the same projected path with a depth offset. Verify the corresponding placement result and index.
 
-
 ## Implementation evidence · 2026-12-15
 
 The following spatial-workshop slices are merged in this repository: work-plane stroke picking and world-coordinate drafts (#2359, #2356), deterministic spatial timer clock and snapshot recovery (#2357, #2361), preview geometry and atomic draft validation (#2362, #2364), SET/RESET latch and Pulse button (#2368, #2377), stroke mesh contacts (#2350) and exact authored-terrain surface picking (#2381). These are implementation records, not a claim that every spatial catalogue part or device-only acceptance gate is complete. Touch, accessibility, mobile performance and human campaign playtests remain separate acceptance work.
