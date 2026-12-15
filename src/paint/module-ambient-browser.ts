@@ -1,5 +1,11 @@
 import ts from 'typescript';
 import { fileURLToPath } from 'node:url';
+import {
+  globalBrowserProperty,
+  globalThisAliases,
+  globalThisDestructuredProperties,
+  isLocal,
+} from './module-ambient-browser-ast';
 
 // Canonical engine modules must not depend on ambient browser globals.
 // Browser adapters must pass their owning document and window explicitly.
@@ -11,43 +17,6 @@ export const ambientCompilerOptions = {
   types: [],
   target: ts.ScriptTarget.ESNext,
 };
-
-function isLocal(node: ts.Identifier, file: ts.SourceFile, checker: ts.TypeChecker) {
-  const declarations = checker.getSymbolAtLocation(node)?.declarations ?? [];
-  return declarations.some((decl) => decl.getSourceFile() === file);
-}
-
-function globalBrowserProperty(node: ts.Identifier) {
-  const parent = node.parent;
-  if (ts.isPropertyAccessExpression(parent) && parent.expression === node) return parent.name.text;
-  const argument =
-    ts.isElementAccessExpression(parent) && parent.expression === node
-      ? parent.argumentExpression
-      : null;
-  return argument && ts.isStringLiteral(argument) ? argument.text : null;
-}
-function globalThisAliases(file: ts.SourceFile, checker: ts.TypeChecker) {
-  const aliases = new Set<ts.Symbol>();
-  const visit = (node: ts.Node) => {
-    if (
-      ts.isVariableDeclaration(node) &&
-      ts.isIdentifier(node.name) &&
-      node.initializer &&
-      ts.isIdentifier(node.initializer)
-    ) {
-      const source = node.initializer;
-      const symbol = checker.getSymbolAtLocation(source);
-      const global = source.text === 'globalThis' && !isLocal(source, file, checker);
-      if (global || (symbol && aliases.has(symbol))) {
-        const target = checker.getSymbolAtLocation(node.name);
-        if (target) aliases.add(target);
-      }
-    }
-    ts.forEachChild(node, visit);
-  };
-  visit(file);
-  return aliases;
-}
 
 export function countAmbientBrowserAccesses(file: ts.SourceFile, checker: ts.TypeChecker) {
   const aliases = globalThisAliases(file, checker);
@@ -61,12 +30,14 @@ export function countAmbientBrowserAccesses(file: ts.SourceFile, checker: ts.Typ
         const direct =
           !local &&
           ['document', 'window'].includes(node.text) &&
-          !(ts.isPropertyAccessExpression(node.parent) && node.parent.name === node);
+          !(ts.isPropertyAccessExpression(node.parent) && node.parent.name === node) &&
+          !(ts.isBindingElement(node.parent) && node.parent.propertyName === node);
         const property = !local && node.text === 'globalThis' ? globalBrowserProperty(node) : null;
         const throughGlobal = property !== null && ['document', 'window'].includes(property);
         const throughAlias =
           alias && ['document', 'window'].includes(globalBrowserProperty(node) || '');
         if (direct || throughGlobal || throughAlias) count++;
+        count += globalThisDestructuredProperties(node, aliases, file, checker);
       }
     }
     ts.forEachChild(node, visit);
