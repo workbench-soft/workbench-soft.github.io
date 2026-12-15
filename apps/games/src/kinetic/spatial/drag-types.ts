@@ -17,4 +17,3 @@ export type Drag =
   | { mode: 'turn'; pointer: number; base: Part; axis: Axis; angle: number; moved: boolean }
   | { mode: 'orbit'; pointer: number; x: number; y: number }
   | { mode: 'pan'; pointer: number; x: number; y: number };
-

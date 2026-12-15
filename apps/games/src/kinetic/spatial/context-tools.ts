@@ -28,7 +28,13 @@ function projected(s: EditorState, camera: Camera, solid: Solid) {
   };
 }
 
-function geometry(s: EditorState, camera: Camera, solids: Solid[], knob: { x: number; y: number } | null, moves: readonly MoveHandle[]) {
+function geometry(
+  s: EditorState,
+  camera: Camera,
+  solids: Solid[],
+  knob: { x: number; y: number } | null,
+  moves: readonly MoveHandle[],
+) {
   const selected = new Set(selectionIds(s));
   const regions = solids.filter((p) => selected.has(p.id)).map((p) => projected(s, camera, p));
   if (!regions.length || regions.some((p) => !p)) return;
@@ -46,7 +52,8 @@ function geometry(s: EditorState, camera: Camera, solids: Solid[], knob: { x: nu
   );
   const handles = [{ left: 0, right: 80, top: s.height - 80, bottom: s.height }];
   if (knob) handles.push(outset({ left: knob.x, right: knob.x, top: knob.y, bottom: knob.y }, HANDLE_RADIUS + 4));
-  for (const move of moves) handles.push(outset({ left: move.x, right: move.x, top: move.y, bottom: move.y }, MOVE_HANDLE_RADIUS));
+  for (const move of moves)
+    handles.push(outset({ left: move.x, right: move.x, top: move.y, bottom: move.y }, MOVE_HANDLE_RADIUS));
   return { anchor, handles };
 }
 
