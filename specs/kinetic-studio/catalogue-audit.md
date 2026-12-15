@@ -344,7 +344,6 @@ G06 later adds `banana`, `monkeyBike`, `curtain` and `lizard` to the same
 category, in 3 more families: monkey bike, curtain and lizard. Authored
 missions −380 to −382 use them.
 
-
 ## Current source audit (2026-12-15)
 
 The latest recorded W13 inventory contains **306 stable part kinds**. The current

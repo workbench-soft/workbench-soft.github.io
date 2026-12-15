@@ -2621,7 +2621,6 @@ on `b4faabe9` passed every check and deployed Worker version
 **Unverified:** physical-device checks of the Android and iOS builds without
 the secure storage plugin.
 
-
 ## W03 source audit and release acceptance (2026-12-15)
 
 **W03 remains PARTIAL.** M03/M04 implementation and source coverage are in main. Live-room and physical-device acceptance remain open.
