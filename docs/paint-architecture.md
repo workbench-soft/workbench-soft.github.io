@@ -13,7 +13,7 @@ Prefer established, maintained libraries and browser standards to bespoke infras
 
 The retouch session is loaded from a same-origin module only when a retouch tool is selected. The editor reports loading or failure and does not begin a stroke or history transaction until the module is ready. Local repair and the seam algorithm remain outside the initial editor bundle; the 90,000-byte gzip gate and existing import exclusions remain unchanged.
 
-Liquify's multi-dab session retains the immutable source separately from the preview sink. It updates the displacement field across dabs, remembers touched tiles, supports reversible Before/After and Cancel, and emits only byte-changed before/after tile pairs for one enclosing history transaction. The engine session is not yet connected to editor gestures, controls or history.
+Liquify's multi-dab session retains the immutable source separately from the preview sink. It updates the displacement field across dabs, remembers touched tiles, supports reversible Before/After and Cancel, and emits only byte-changed before/after tile pairs for one enclosing history transaction. Its stroke input reuses distance-based retouch sampling, with per-dab displacement and final-segment flushing before comparison or Apply. The engine session is not yet connected to editor events, controls or history.
 
 ## Canvas file drop
 
