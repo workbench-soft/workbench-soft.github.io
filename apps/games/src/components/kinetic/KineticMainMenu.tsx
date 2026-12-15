@@ -27,8 +27,7 @@ export function KineticMainMenu({ editor }: { editor: URL }) {
     const previous = previousSection.current;
     if (previous === section) return;
     previousSection.current = section;
-    const target =
-      section === 'home' ? `button[data-menu-mode="${previous}"]` : '#menu-back';
+    const target = section === 'home' ? `button[data-menu-mode="${previous}"]` : '#menu-back';
     document.querySelector<HTMLButtonElement>(target)?.focus();
   }, [section]);
   const launch = async (action: () => Promise<URL>) => {
@@ -60,9 +59,7 @@ export function KineticMainMenu({ editor }: { editor: URL }) {
           {'‹ ' + t.home}
         </button>
       )}
-      <h1 id="menu-heading">
-        {section === 'home' ? 'KINETIC' : t[section]}
-      </h1>
+      <h1 id="menu-heading">{section === 'home' ? 'KINETIC' : t[section]}</h1>
       {failed && <p role="alert">{t.failed}</p>}
       {busy && <output>{t.opening}</output>}
       {section === 'home' && (

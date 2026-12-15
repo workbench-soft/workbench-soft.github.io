@@ -25,10 +25,14 @@ export async function responsiveMainMenu(browser: Browser, origin: string) {
       assert.equal(await page.getByText('KINETIC', { exact: true }).count(), 1, 'No orphan startup wordmark');
       const heading = page.locator('#menu-heading');
       assert.equal(await heading.getAttribute('tabindex'), null);
-      assert.equal(await heading.evaluate((node) => {
-        (node as HTMLElement).focus();
-        return node === document.activeElement;
-      }), false, 'The home wordmark cannot receive focus');
+      assert.equal(
+        await heading.evaluate((node) => {
+          (node as HTMLElement).focus();
+          return node === document.activeElement;
+        }),
+        false,
+        'The home wordmark cannot receive focus',
+      );
       await heading.click();
       await page.keyboard.press('Tab');
       assert.equal(await page.locator(':focus').getAttribute('data-menu-mode'), 'campaigns');
