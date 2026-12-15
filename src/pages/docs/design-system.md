@@ -42,6 +42,8 @@ Shared screen patterns describe how components work together:
 - **Settings and onboarding:** explain consequences, teach in context and preserve a safe route back.
 - **Feedback:** distinguish empty data, loading, errors and success, with recovery that does not discard work.
 
+Persistent action toolbars and media/editor control clusters use one row where possible and no more than two rows at supported sizes. On narrow screens or with large text, occasional actions move into a named, accessible overflow menu, while essential actions and dismissal remain reachable. Targets and spacing do not shrink to fit. Reviews measure actual rows, gaps and hit areas at layout boundaries and check that every command remains available with supported input methods.
+
 These are shared contracts, not a requirement that every app look identical. Product-specific patterns may compose them while retaining the same interaction, responsive and accessibility guarantees.
 
 ## Themes and product identity
