@@ -4,7 +4,9 @@
 
 The internal `shared/spatial-stroke/` compiler is independent of Rapier, Three.js and the editor. It validates a versioned local path with 2 to 64 nodes, rounds corners with tangent arcs of radius twice the outer profile width and computes exact straight plus arc length. Material length rounds upward once to 1/16 px. The centreline approximation has a 0.25 px chord tolerance. Profile frames use parallel transport and shortest-angle roll interpolation, with bounded curvature and twist steps. Both paths are capped at 2048 segments before allocation.
 
-The compiler has no production caller yet. Adding a stroke to a saved part requires profile authorization, world-space swept-volume validation, shared render and collider geometry, history and protocol support. The existing planar and spatial blueprint formats remain unchanged. See the [spatial workshop spec](../../../specs/kinetic-studio/15-spatial-workshop.md).
+The mesh compiler sweeps a rectangular beam or open U-channel. It creates one indexed surface in local physics coordinates and rejects triangles that collapse at Float32 precision. Three.js reflects Y and reverses winding; the static Rapier collider uses the same triangle indices and converts px to metres.
+
+The adapters have no production callers yet. Saved strokes require profile authorization, world-space swept-volume validation, budgets, history, protocol and editor integration. The existing planar and spatial blueprint formats remain unchanged. See the [spatial workshop spec](../../../specs/kinetic-studio/15-spatial-workshop.md).
 
 ## Kinetic world selection
 
