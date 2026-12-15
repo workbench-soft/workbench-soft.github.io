@@ -7,6 +7,7 @@ import type { V3 } from '../machine-tunnel-frame.ts';
 import { compileStrokeMesh } from './stroke-mesh.ts';
 import type { SpatialStroke } from './stroke-types.ts';
 import { meshInFrame } from './stroke-volume-frame.ts';
+import { firstStrokeMeshContact } from './stroke-mesh-contact.ts';
 
 export type StrokePlacement = Readonly<{ stroke: unknown; origin: V3; pose: Quat }>;
 type Budget = ReturnType<typeof admitStrokes>;
@@ -17,7 +18,8 @@ export type StrokePlacementResult =
   | { ok: false; reason: 'budget'; budget: BudgetFailure }
   | { ok: false; reason: 'geometry'; index: number }
   | { ok: false; reason: 'world-bounds'; index: number }
-  | { ok: false; reason: 'terrain-wall'; index: number; terrainId: string };
+  | { ok: false; reason: 'terrain-wall'; index: number; terrainId: string }
+  | { ok: false; reason: 'stroke-contact'; index: number; otherIndex: number };
 
 function validFrame({ origin, pose }: StrokePlacement): boolean {
   return (
@@ -50,6 +52,7 @@ export function validateStrokePlacements(
     allowances,
   );
   if (!budget.ok) return { ok: false, reason: 'budget', budget };
+  const meshes: { points: V3[]; indices: Uint32Array }[] = [];
   for (const [index, placement] of placements.entries()) {
     if (!validFrame(placement)) return { ok: false, reason: 'geometry', index };
     const pose = normalQuat(placement.pose);
@@ -64,6 +67,9 @@ export function validateStrokePlacements(
     }
     const terrainId = firstStrokeTerrainContact(compiled.mesh, placement.origin, pose, terrain);
     if (terrainId) return { ok: false, reason: 'terrain-wall', index, terrainId };
+    meshes.push({ points: worldVertices, indices: compiled.mesh.indices });
   }
+  const contact = firstStrokeMeshContact(meshes);
+  if (contact) return { ok: false, reason: 'stroke-contact', ...contact };
   return { ok: true, usage: budget.usage };
 }
