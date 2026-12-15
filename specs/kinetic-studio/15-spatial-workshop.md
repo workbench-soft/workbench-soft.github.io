@@ -165,6 +165,13 @@
 - **Paths:** `apps/games/src/kinetic/spatial/stroke-plane-pick.ts` and its colocated test. A pointer adapter can pass the existing `pointerRay` result directly. Test all axes, snapping, plane switches, ray misses, invalid values and immutable append.
 - **Next:** connect surface and socket choice, render the draft preview and wire pointer and keyboard events. No live control, save-format or placement-policy change in this slice.
 
+### SW-C03: Shared stroke draft geometry preview (package C)
+
+- **State:** implemented in [#2362](https://github.com/workbench-soft/workbench-soft.github.io/pull/2362). Depends on SW-C01 and SW-C02. Baseline: `d15ae2b8`. Pinned Oxfmt and Oxlint passed on both code files; five isolated Node tests passed. Full Vitest, main build and production remain unverified.
+- **Contract:** compile the current draft or a temporary appended pointer node with the existing swept-mesh compiler. Resolve the profile only from the level allowance map. Return incomplete, invalid with the original compiler reason, or compiled geometry and placement. Reuse the compiler's exact length and segments; do not spend stock or mutate the draft.
+- **Paths:** `apps/games/src/kinetic/spatial/stroke-draft-preview.ts` and its colocated test. Test the preview/committed mesh parity, a nonplanar path, incomplete and unauthorized drafts, compiler failures and rejected pointer nodes.
+- **Limits:** compiled geometry is not placement approval. World bounds, self-contact, terrain, aggregate stock and socket policy still belong to admission. The render adapter, pointer wiring and authoritative commit remain separate.
+
 ### Проверки для исполнителей
 
 В `apps/games` выполнить `pnpm test` с фильтром затронутых модулей, `pnpm typecheck` и `pnpm test:kinetic-browser`. После изменения каталога выполнить `pnpm generate:kinetic-missions`, проверить diff, затем `pnpm build`. Для каждой новой задачи запускать `verifyReference` с целой сборкой, пустым полем, удалением каждой существенной детали и смещением на ±4 px по каждой свободной оси. Привязка может поглощать смещение. Если запасная деталь не нужна для победы, это отмечают в эталоне. Записать ревизию, ID миссии, вариант чертежа, первый такт расхождения, исход и допустимое окно. Отдельно проверить старый набор W17 и планарные сохранения.
