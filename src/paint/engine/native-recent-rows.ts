@@ -1,12 +1,6 @@
 import type { RecentAction, RecentEntry } from '../ui/recent-projects-types.js';
 
-function action(
-  ownerDocument: Document,
-  id: string,
-  type: Parameters<RecentAction>[0],
-  name: string,
-  label: string,
-) {
+function action(ownerDocument: Document, id: string, type: Parameters<RecentAction>[0], name: string, label: string) {
   const button = ownerDocument.createElement('button');
   button.type = 'button';
   button.dataset.project = id;
