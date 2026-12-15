@@ -15,7 +15,14 @@ it('reads focus from the recent list owner document', () => {
     setEnabled: vi.fn(),
     reset: vi.fn(),
   } as unknown as RecoveryView;
-  const list = createRecentList(null, null, null, vi.fn(async () => {}), recovery, ownerDocument);
+  const list = createRecentList(
+    null,
+    null,
+    null,
+    vi.fn(async () => {}),
+    recovery,
+    ownerDocument,
+  );
 
   list.update([{ id: 'project', name: 'Project', updated: 1 }]);
 
