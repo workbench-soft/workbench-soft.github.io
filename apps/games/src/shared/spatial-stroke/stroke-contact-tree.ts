@@ -3,7 +3,7 @@ import { CONTACT_EPSILON, trianglesContact, type Triangle } from './stroke-trian
 
 type MutableV3 = [number, number, number];
 export type ContactBounds = { min: V3; max: V3 };
-type Face = { triangle: Triangle; bounds: ContactBounds };
+type Face = { triangle: Triangle; bounds: ContactBounds; vertices: readonly [number, number, number] };
 export type ContactTree = { bounds: ContactBounds } & (
   | { faces: readonly Face[] }
   | { left: ContactTree; right: ContactTree }
@@ -35,8 +35,9 @@ function build(faces: Face[]): ContactTree {
 export function contactTree(points: readonly V3[], indices: Uint32Array): ContactTree {
   const faces: Face[] = [];
   for (let i = 0; i < indices.length; i += 3) {
-    const triangle: Triangle = [points[indices[i]], points[indices[i + 1]], points[indices[i + 2]]];
-    faces.push({ triangle, bounds: boundsOf(triangle) });
+    const vertices: Face['vertices'] = [indices[i], indices[i + 1], indices[i + 2]];
+    const triangle: Triangle = [points[vertices[0]], points[vertices[1]], points[vertices[2]]];
+    faces.push({ triangle, bounds: boundsOf(triangle), vertices });
   }
   return build(faces);
 }
@@ -48,14 +49,37 @@ export function boundsContact(a: ContactBounds, b: ContactBounds): boolean {
   return true;
 }
 
-export function treesContact(a: ContactTree, b: ContactTree): boolean {
+export function treesContact(
+  a: ContactTree,
+  b: ContactTree,
+  testPair: (a: Face, b: Face) => boolean = () => true,
+): boolean {
   if (!boundsContact(a.bounds, b.bounds)) return false;
-  if ('left' in a) return treesContact(a.left, b) || treesContact(a.right, b);
-  if ('left' in b) return treesContact(a, b.left) || treesContact(a, b.right);
+  if ('left' in a) return treesContact(a.left, b, testPair) || treesContact(a.right, b, testPair);
+  if ('left' in b) return treesContact(a, b.left, testPair) || treesContact(a, b.right, testPair);
   for (const face of a.faces) {
     for (const other of b.faces) {
-      if (boundsContact(face.bounds, other.bounds) && trianglesContact(face.triangle, other.triangle)) return true;
+      if (
+        testPair(face, other) &&
+        boundsContact(face.bounds, other.bounds) &&
+        trianglesContact(face.triangle, other.triangle)
+      )
+        return true;
     }
   }
   return false;
+}
+
+function nonAdjacent(a: Face, b: Face): boolean {
+  return a.vertices.every((vertex) => !b.vertices.includes(vertex));
+}
+
+/** Detect contact between disjoint-index faces; adjacent foldover needs a separate query. */
+export function treeSelfContact(tree: ContactTree): boolean {
+  if ('left' in tree) {
+    return (
+      treeSelfContact(tree.left) || treeSelfContact(tree.right) || treesContact(tree.left, tree.right, nonAdjacent)
+    );
+  }
+  return treesContact(tree, tree, nonAdjacent);
 }
