@@ -21,7 +21,9 @@ function globalBrowserProperty(node: ts.Identifier) {
   const parent = node.parent;
   if (ts.isPropertyAccessExpression(parent) && parent.expression === node) return parent.name.text;
   const argument =
-    ts.isElementAccessExpression(parent) && parent.expression === node ? parent.argumentExpression : null;
+    ts.isElementAccessExpression(parent) && parent.expression === node
+      ? parent.argumentExpression
+      : null;
   return argument && ts.isStringLiteral(argument) ? argument.text : null;
 }
 function globalThisAliases(file: ts.SourceFile, checker: ts.TypeChecker) {
