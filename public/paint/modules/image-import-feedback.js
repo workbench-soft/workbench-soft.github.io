@@ -1,6 +1,6 @@
 // Generated from src/paint/engine/image-import-feedback.ts. Do not edit directly.
 let active = false;
-export function beginImageImportFeedback(root = globalThis.document) {
+export function beginImageImportFeedback(root) {
   if (active) return;
   active = true;
   const region = root?.getElementById('imageImportFeedback');
@@ -18,17 +18,19 @@ export function beginImageImportFeedback(root = globalThis.document) {
     if (message) message.textContent = '';
     region?.removeAttribute('data-loading');
   };
-}
-export async function waitForImportPaint() {
-  if (globalThis.document?.visibilityState !== 'visible' || typeof requestAnimationFrame !== 'function') return;
+};
+export async function waitForImportPaint(ownerDocument) {
+  const view = ownerDocument?.defaultView;
+  if (ownerDocument?.visibilityState !== 'visible' || !view) return;
   await new Promise((resolve) => {
-    const frame = requestAnimationFrame(() => {
-      clearTimeout(fallback);
-      setTimeout(resolve, 0);
-    });
-    const fallback = setTimeout(() => {
-      cancelAnimationFrame(frame);
+    let frame = 0;
+    const fallback = view.setTimeout(() => {
+      view.cancelAnimationFrame(frame);
       resolve();
     }, 100);
+    frame = view.requestAnimationFrame(() => {
+      view.clearTimeout(fallback);
+      view.setTimeout(resolve, 0);
+    });
   });
 }
