@@ -529,7 +529,7 @@
             ],
             [
               "Installation und offline",
-              "Eine PWA, die im Querformat als Vollbild öffnet. Das Android-APK aktualisiert sich selbst."
+              "Eine PWA im Vollbild mit Liedtexten im Hochformat und Spielen im Querformat. Die Android-APK aktualisiert sich selbst."
             ],
             [
               "iPhone-App",
@@ -538,7 +538,7 @@
             ["Bildschirmaufbau", "Das Griffbrett füllt den Bildschirm, die Panels schweben über den Ecken."],
             [
               "Wiedergabepanel",
-              "Spielt das Geladene, geht es schrittweise durch, mischt Songs und speichert sie. Das Akkordfeld zeigt über jedem Akkord ein Griffbild. Ein ?song=-Link oder eine andere App wie Lumiere Player öffnet einen Song. Tippe auf die Lautstärketaste, um einen vertikalen Regler mit Stummschaltung und Schließen zu öffnen."
+              "Spielt das Geladene, geht es schrittweise durch, mischt Songs und speichert sie. Das Akkordfeld zeigt über jedem Akkord ein Griffbild. Ein ?song=-Link oder eine andere App wie Lumiere Player öffnet einen Song. Tippe auf die Lautstärketaste, um einen vertikalen Regler mit Stummschaltung und Schließen zu öffnen. Wechsle mit einem Tipp zwischen einer aufgeräumten Hochformat-Textansicht mit synchronisierten Akkorden und den wichtigsten Wiedergabesteuerungen und der vollständigen Querformatansicht, ohne den Song neu zu starten."
             ],
             ["Easy- und Pro-Modus", "Easy spielt nur die Akkorde eines Songs, damit Anfänger mitschlagen."],
             ["Song-Links", "Ein Menü sucht den offenen Song auf Seiten für Akkorde, Tabs, Videos und Texte."],

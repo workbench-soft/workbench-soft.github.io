@@ -491,7 +491,7 @@
             ],
             [
               "Installasjon og uten nett",
-              "En PWA som åpnes i fullskjerm i liggende format. Android-APK-en oppdaterer seg selv."
+              "En PWA i fullskjerm med stående sangtekst og liggende spillmodus. Android-APK-en oppdaterer seg selv."
             ],
             [
               "iPhone-app",
@@ -500,7 +500,7 @@
             ["Skjermoppsett", "Gripebrettet fyller skjermen, og panelene flyter over hjørnene."],
             [
               "Avspillingspanel",
-              "Spiller det som er lastet, går steg for steg, stokker sanger og lagrer dem. Akkordpanelet viser et grepsdiagram over hver akkord. En ?song=-lenke, eller en annen app som Lumiere Player, åpner en sang. Trykk på volumknappen for å åpne en loddrett glidebryter med demping og lukkeknapp."
+              "Spiller det som er lastet, går steg for steg, stokker sanger og lagrer dem. Akkordpanelet viser et grepsdiagram over hver akkord. En ?song=-lenke, eller en annen app som Lumiere Player, åpner en sang. Trykk på volumknappen for å åpne en loddrett glidebryter med demping og lukkeknapp. Bytt med ett trykk mellom en ryddig stående tekstvisning med synkroniserte akkorder og de viktigste avspillingskontrollene, og den komplette liggende visningen, uten å starte sangen på nytt."
             ],
             ["Easy- og Pro-modus", "Easy spiller bare akkordene, så en nybegynner kan klimpre med."],
             ["Sanglenker", "Én meny søker etter den åpne sangen på sider for akkorder, tabs, video og tekst."],

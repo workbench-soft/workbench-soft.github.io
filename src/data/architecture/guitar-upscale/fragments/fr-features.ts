@@ -50,7 +50,7 @@ const features: Arch['features'] = {
   'Screen layout':
     'Des composants React flottent au-dessus du canevas du manche en plein écran. Un réglage place les accords à gauche ou à droite.',
   'Play panel':
-    'Un lecteur parcourt la ligne de notes sur l’horloge du Worker et envoie chaque note au bus. Le panneau d’accords prend ses doigtés aux workers de recherche. Le contrôle de volume React partagé ouvre un panneau MUI ancré au bouton ; le curseur et la coupure du son modifient le volume de lecture dans Redux.',
+    'Un lecteur parcourt la ligne de notes sur l’horloge du Worker et envoie chaque note au bus. Le panneau d’accords prend ses doigtés aux workers de recherche. Le contrôle de volume React partagé ouvre un panneau MUI ancré au bouton ; le curseur et la coupure du son modifient le volume de lecture dans Redux. Un état React temporaire masque les diagrammes et les commandes secondaires en portrait sans modifier la chanson. Les plugins Capacitor demandent la rotation native ; le verrouillage web dépend du navigateur.',
   'Easy and Pro mode':
     'Un filtre du lecteur ne garde que les accords quand Easy est actif. Un morceau sans accords joue en entier.',
   'Song links':

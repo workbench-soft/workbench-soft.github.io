@@ -529,7 +529,7 @@
             ],
             [
               "Instalación y sin conexión",
-              "Una PWA que abre a pantalla completa en horizontal. El APK de Android se actualiza solo."
+              "Una PWA a pantalla completa con letras en vertical y modo de interpretación en horizontal. El APK de Android se actualiza solo."
             ],
             [
               "App para iPhone",
@@ -538,7 +538,7 @@
             ["Distribución", "El mástil ocupa toda la pantalla y los paneles flotan en sus esquinas."],
             [
               "Panel de reproducción",
-              "Toca lo cargado, avanza paso a paso, mezcla canciones y las guarda. El panel de acordes muestra un diagrama de digitación sobre cada acorde. Un enlace ?song=, u otra app como Lumiere Player, abre una canción. Toca el botón de volumen para abrir un control deslizante vertical con opciones para silenciar y cerrar."
+              "Toca lo cargado, avanza paso a paso, mezcla canciones y las guarda. El panel de acordes muestra un diagrama de digitación sobre cada acorde. Un enlace ?song=, u otra app como Lumiere Player, abre una canción. Toca el botón de volumen para abrir un control deslizante vertical con opciones para silenciar y cerrar. Cambia con un toque entre una vista vertical de letras con acordes sincronizados y los controles de reproducción esenciales, y la interfaz horizontal completa, sin reiniciar la canción."
             ],
             ["Modos Easy y Pro", "Easy toca solo los acordes de la canción para que un principiante rasguee."],
             ["Enlaces de la canción", "Un menú busca la canción abierta en sitios de acordes, tabs, vídeo y letras."],

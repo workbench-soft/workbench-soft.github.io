@@ -50,7 +50,7 @@ const features: Arch['features'] = {
   'Screen layout':
     'React-Komponenten schweben über der Canvas des Griffbretts im Vollbild. Eine Einstellung setzt die Akkorde nach links oder rechts.',
   'Play panel':
-    'Ein Player geht im Takt des Workers durch die Notenspur und schickt jede Note auf den Bus. Das Akkordpanel holt seine Griffe von den Workern der Griffsuche. Die gemeinsame React-Lautstärkeregelung öffnet ein verankertes MUI-Popover; Regler und Stummschaltung ändern die Wiedergabelautstärke in Redux.',
+    'Ein Player geht im Takt des Workers durch die Notenspur und schickt jede Note auf den Bus. Das Akkordpanel holt seine Griffe von den Workern der Griffsuche. Die gemeinsame React-Lautstärkeregelung öffnet ein verankertes MUI-Popover; Regler und Stummschaltung ändern die Wiedergabelautstärke in Redux. Ein temporärer React-Layoutzustand blendet Griffdiagramme und zusätzliche Wiedergabesteuerungen im Hochformat aus, ohne den Songzustand zu ändern. Capacitor-Plugins fordern die native Ausrichtung an; im Web hängt die Sperre vom Browser ab.',
   'Easy and Pro mode':
     'Ein Filter im Player lässt bei Easy nur die Akkordereignisse durch. Ein Song ohne Akkorde spielt ganz.',
   'Song links':
