@@ -33,9 +33,7 @@ export function prepareModels(ids: readonly string[]) {
 }
 
 export function removeCachedModel(id: string) {
-  return removeModelOnDemand(id, models.modelCatalogue, models.modelOperations, models.modelStoragePorts, () =>
-    import(new URL('./modules/model-removal.js', import.meta.url).href),
-  );
+  return removeModelOnDemand(id, models.modelCatalogue, models.modelOperations, models.modelStoragePorts);
 }
 
 export function initializeModelManager() {
