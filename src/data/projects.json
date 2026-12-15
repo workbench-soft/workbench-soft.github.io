@@ -240,7 +240,7 @@
           },
           {
             "name": "Duplicates on the NAS",
-            "text": "Pairs with the same capture time and size, side by side, to drop the extra copy."
+            "text": "Pairs with the same capture time and size, side by side, to drop the extra copy. Each pair shows both full paths. The kept file is marked green and the copy to delete red, in both the list and the full-size viewer."
           },
           {
             "name": "Updates",
