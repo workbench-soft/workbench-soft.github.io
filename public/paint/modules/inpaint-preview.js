@@ -28,7 +28,7 @@ function encode(canvas, pixels, bounds) {
 function renderNativePreview(ownerDocument, preview) {
   const view = ownerDocument.defaultView;
   const dialog = ownerDocument.getElementById('aiDialog');
-  if (!view || !(dialog instanceof view.HTMLDialogElement)) return;
+  if (!view || !view.HTMLDialogElement || !(dialog instanceof view.HTMLDialogElement)) return;
   const panel = dialog.querySelector('#aiPreview');
   if (!panel) throw new Error('The preview is unavailable. Reload Paint and try again.');
   panel.hidden = !preview;
@@ -47,8 +47,12 @@ function renderNativePreview(ownerDocument, preview) {
       label.textContent = '';
     }
   }
-  if (preview && (ownerDocument.activeElement === ownerDocument.body || dialog.contains(ownerDocument.activeElement)))
+  if (
+    preview &&
+    (ownerDocument.activeElement === ownerDocument.body || dialog.contains(ownerDocument.activeElement))
+  ) {
     dialog.querySelector('#aiGenerate')?.focus({ preventScroll: true });
+  }
 }
 export function reviewInpaint(input, locale, update) {
   if (input.signal.aborted) return Promise.resolve(false);
