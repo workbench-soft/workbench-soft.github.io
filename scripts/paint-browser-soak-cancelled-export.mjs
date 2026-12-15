@@ -12,10 +12,9 @@ export async function verifyCancelledExports(page) {
     const canvases = [];
     const saved = [];
     const messages = [];
-    const gate = Promise.withResolvers();
-    const started = Promise.withResolvers();
-    let encoderCalls = 0;
-    let pending = 0;
+    const [gate, started] = [Promise.withResolvers(), Promise.withResolvers()];
+    let encoderCalls = 0,
+      pending = 0;
     let peakPending = 0;
     let peakBytes = 0;
     const bytes = () => canvases.reduce((sum, canvas) => sum + canvas.width * canvas.height * 4, 0);
@@ -46,6 +45,7 @@ export async function verifyCancelledExports(page) {
       image: source,
       makeCanvas,
       maxPixels: 8_000_000,
+      loadRgbaPng: () => import('/paint/modules/export-rgba-png.js'),
       say: (message) => messages.push(message),
       saveBlob: (blob, name) => saved.push({ blob, name }),
     });
