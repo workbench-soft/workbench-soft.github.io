@@ -37,3 +37,8 @@ Appbytte eller skjermlås på Android pauser ikke video automatisk. Eksplisitt p
 På Android pauses musikk og lydbøker når mikrofonopptak registreres. Avspillingen fortsetter når opptaket og det midlertidige tapet av lydfokus er over, med mindre du har pauset eller stoppet den. Talegjenkjenning med samme 16 kHz mono-format som den delte vekkeordlytteren er avhengig av lydfokus. Ingen lydprøver eller identiteter til opptaksapper samles inn.
 
 I neste versjon oppdateres en utdatert filliste ved behov når du finner sangen som spilles. På iPhone viser musikkvisningen også en åpnet sang utenfor biblioteket og lar deg gå til den uten å starte avspillingen på nytt.
+
+
+## Omslag bak kapitlene i lydboken
+
+Når en bok har et omslag, vises det svakt bak kapittellisten. Bildet ligger fast når du bytter kapittel, får ikke fokus og skjules hvis det ikke kan lastes inn. Bøker uten omslag beholder den vanlige bakgrunnen. Tilgjengelig på Android, Google TV, LG webOS og skrivebord.
