@@ -20,6 +20,8 @@ El libro actual tiene una tarjeta grande para reanudar. Ábrelo para ver capítu
 
 La línea de tiempo del capítulo permite buscar solo dentro del capítulo actual; la barra del libro muestra únicamente el progreso total. webOS puede estimar duraciones de capítulos desconocidas. Los controles etiquetados saltan 5, 10 o 30 segundos hacia atrás o adelante, o cambian entre capítulos y libros. Cambiar de capítulo o libro pide confirmación; los saltos de tiempo son inmediatos.
 
+## Búsqueda temporal sin alterar la imagen principal
+
 Arrastra la barra o usa el mando. La película permanece a tamaño completo en su fotograma original; una vista previa independiente muestra el destino donde se admite. LG webOS muestra el tiempo objetivo para evitar un segundo decodificador nativo. Al terminar se realiza un solo salto y se restaura el estado anterior de reproducción o pausa.
 
 ## Sonido LG webOS
