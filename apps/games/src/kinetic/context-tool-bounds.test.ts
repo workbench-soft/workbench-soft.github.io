@@ -21,6 +21,15 @@ describe('KUX07 visible control blockers', () => {
     expect(contextBlockerBounds(groupState())).toEqual([{ left: 10, top: 480, right: 310, bottom: 544 }]);
   });
 
+  it('reserves the visible suggestion rail without shrinking the canvas', () => {
+    document.body.innerHTML = '<div id="part-suggestions"><button>Connect</button></div>';
+    const rail = document.getElementById('part-suggestions')!;
+    bounds(rail, new DOMRect(0, 335, 844, 55));
+    expect(contextBlockerBounds(groupState())).toEqual([{ left: 0, top: 335, right: 844, bottom: 390 }]);
+    rail.style.visibility = 'hidden';
+    expect(contextBlockerBounds(groupState())).toEqual([]);
+  });
+
   it('reserves an overflowing view button as well as the HUD and drops nested duplicates', () => {
     document.body.innerHTML = '<div class="canvas-top"><button id="select"></button><button id="pan"></button></div>';
     bounds(document.querySelector('.canvas-top')!, new DOMRect(10, 10, 300, 44));
