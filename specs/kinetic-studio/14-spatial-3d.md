@@ -526,3 +526,17 @@ Status: planned, 2026-12-10. Пакет W16, задачи S3D01–S3D08, при�
   во время прогона, проверка реальной силы вентилятора и восстановление
   связанного снимка. Таймеры, регистры, кнопки, моторы и удалённые
   датчики остаются отдельными срезами; CI и production не подтверждены.
+
+### 2026-12-16 Spatial timer clock (S3D03)
+
+- **Contract:** count consecutive high simulation ticks, using the planar
+  relay's delay semantics, including zero delay and immediate reset on low.
+- **State:** keep the remaining ticks for each pending or active relay.
+  Encode the sorted timer rows as little-endian uint16 values: zero for
+  absent, one for active, and remaining ticks plus one for pending. Reject
+  incompatible lengths and values beyond the configured delay.
+- **Scope:** pure clock and snapshot codec first. The spatial updater,
+  snapshot envelope, catalogue and engine version change together in a
+  dependent slice; the live palette and published capabilities stay unchanged.
+- **Checks:** verify exact activation ticks, low-input cancellation, zero
+  delay, independent timers, copied snapshot restore and malformed rows.
