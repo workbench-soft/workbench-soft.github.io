@@ -46,6 +46,8 @@ Persistent action toolbars and media/editor control clusters use one row where p
 
 These are shared contracts, not a requirement that every app look identical. Product-specific patterns may compose them while retaining the same interaction, responsive and accessibility guarantees.
 
+Shared UI uses the Lucide icon family and its semantic icon names wherever a matching glyph exists. Native symbols remain appropriate for OS-integrated controls when platform conventions require them. Icon glyphs use the 16, 20 and 24 px size roles; the full 44 px (48 px on Android) interaction target remains separate. Emoji and arbitrary text characters are not substitutes for interface icons.
+
 ## Responsive layout and containers
 
 Layouts adapt to the space a component actually has, not just the name of the device. A panel inside a narrow sidebar responds to the sidebar width, while the app shell responds to the available window. Layouts change when their content no longer fits comfortably; fixed phone, tablet and desktop breakpoints are not a substitute for that decision.
