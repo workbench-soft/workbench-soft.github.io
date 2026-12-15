@@ -405,3 +405,16 @@ KUX05 — на 844×390 после размещения проверяются �
 [authoring job](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49249410444/job/151515419139)
 зафиксировал сбой маршрута Tab к Undo в desktop rail. Проверки на физических
 устройствах, итоговый Games deploy и production остаются открытыми.
+
+### KUX08 — first-campaign second-pointer cancellation regression (2026-12-15)
+
+The existing Chromium touch E2E MUST additionally start a native captured
+touch drag on a placed part in the **actual first campaign mission**, then
+introduce a second finger over a reachable board target and release both
+fingers. The action MUST remain cancelled: zero extra server edit commands,
+no blueprint/revision changes, no new Undo entry and no stock consumed.
+It MUST retain the ordinary single-finger movement, reload and Undo/Redo
+acceptance immediately afterward. The scenario SHOULD use the existing
+Playwright CDP touch helper and board hit-testing rather than synthetic
+pointer events. This is an automated first-campaign coverage slice, not
+physical multitouch or independent acceptance.
