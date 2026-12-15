@@ -14,7 +14,7 @@ jobs:
         with:
           persist-credentials: false
       - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78
-      - name: Generate exact public Paint assets
+      - name: Generate exact public Paint assets with shared removal loader
         run: |
           mise x -- pnpm install --frozen-lockfile
           mise x -- pnpm exec oxfmt src/paint/engine/smart-selection-session.ts src/paint/engine/layer-list.ts src/paint/editor/export.ts src/paint/engine-bundle.test.ts src/paint/editor/model-manager.ts src/paint/editor/upscale-dialog.ts src/paint/editor/model-removal-action.ts src/paint/engine/model-removal.ts src/paint/model-removal-on-demand.test.ts docs/paint-editor-endurance.md
