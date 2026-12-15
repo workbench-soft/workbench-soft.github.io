@@ -44,7 +44,7 @@ type Ports<L, S extends ProjectDocument<L>> = {
   complete(gemini: boolean): void;
 };
 
-export async function runInpaint<L, S extends Document<L>>(options: Options, ports: Ports<L, S>) {
+export async function runInpaint<L, S extends ProjectDocument<L>>(options: Options, ports: Ports<L, S>) {
   if (ports.busy() || options.disabled) return;
   if (!ports.hasSelection()) {
     ports.status('Paint a mask first.');
