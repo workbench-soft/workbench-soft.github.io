@@ -12,3 +12,14 @@ and touch only its containing 64-pixel commit tile. The regression also covers
 clipped canvas edges, reconstruction and an empty field. This is an internal
 kernel/session optimisation; it does not expose Liquify in the palette or
 claim portrait, physical-device or production acceptance.
+
+## Raster session adapter
+
+The editor-facing adapter MUST use separate source and preview rasters with
+matching dimensions. The caller MUST initialize the preview from the original
+and keep the source and selection immutable until Apply or Cancel. Preview
+writes MUST use exact dirty bounds and straight RGBA. Selection alpha MUST be
+read through a 32-tile cache of clipped 64-pixel tiles, not one canvas read per
+pixel or a full-document allocation. A zero-strength dab MUST read no tiles.
+Cancel and Before MUST restore original preview pixels; source and mask remain
+unchanged. The editor event, history and permission integration remains open.
