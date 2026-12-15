@@ -1,4 +1,5 @@
 import type { V3 } from '../machine-tunnel-frame.ts';
+import { selfContactPair } from './stroke-adjacent-contact.ts';
 import { CONTACT_EPSILON, trianglesContact, type Triangle } from './stroke-triangle-contact.ts';
 
 type MutableV3 = [number, number, number];
@@ -49,6 +50,10 @@ export function boundsContact(a: ContactBounds, b: ContactBounds): boolean {
   return true;
 }
 
+function facesContact(a: Face, b: Face, testPair: (a: Face, b: Face) => boolean): boolean {
+  return boundsContact(a.bounds, b.bounds) && testPair(a, b) && trianglesContact(a.triangle, b.triangle);
+}
+
 export function treesContact(
   a: ContactTree,
   b: ContactTree,
@@ -59,27 +64,24 @@ export function treesContact(
   if ('left' in b) return treesContact(a, b.left, testPair) || treesContact(a, b.right, testPair);
   for (const face of a.faces) {
     for (const other of b.faces) {
-      if (
-        testPair(face, other) &&
-        boundsContact(face.bounds, other.bounds) &&
-        trianglesContact(face.triangle, other.triangle)
-      )
-        return true;
+      if (facesContact(face, other, testPair)) return true;
     }
   }
   return false;
 }
 
-function nonAdjacent(a: Face, b: Face): boolean {
-  return a.vertices.every((vertex) => !b.vertices.includes(vertex));
-}
-
-/** Detect contact between disjoint-index faces; adjacent foldover needs a separate query. */
+/** Detect intersections outside the permitted shared indexed topology. */
 export function treeSelfContact(tree: ContactTree): boolean {
   if ('left' in tree) {
     return (
-      treeSelfContact(tree.left) || treeSelfContact(tree.right) || treesContact(tree.left, tree.right, nonAdjacent)
+      treeSelfContact(tree.left) || treeSelfContact(tree.right) || treesContact(tree.left, tree.right, selfContactPair)
     );
   }
-  return treesContact(tree, tree, nonAdjacent);
+  // Each unordered pair in a leaf only needs one comparison.
+  for (let i = 0; i < tree.faces.length; i++) {
+    for (let j = i + 1; j < tree.faces.length; j++) {
+      if (facesContact(tree.faces[i], tree.faces[j], selfContactPair)) return true;
+    }
+  }
+  return false;
 }
