@@ -71,7 +71,7 @@ const arch: Arch = {
     performance: [
       'Null lukkerforsinkelse utløser ved berøring, så bildet beholder øyeblikket for trykket.',
       'Et vanlig bilde ber om et område på 60 bilder, så autoeksponeringen holder lukkeren på 1/60 s eller kortere.',
-      'Portrettuskarpheten tegnes på et lag på 2048 px, og Enhance og Mini kjører som GPU-pass.',
+      'Portrett bruker et lag på 2048 piksler. Mini beholder full oppløsning i det skarpe feltet.',
       'En ring holder de siste 5 bildene til det sammenslåtte bildet og de siste 8 råbildene til fremkallingen i Rust.',
     ],
     operations: [
@@ -101,7 +101,7 @@ const arch: Arch = {
       'En bildestrøm samler 3 sekunder med bilder tatt på frihånd og retter dem inn. Blandingen bruker det skarpeste bildet der scenen sto stille.',
     Portrait:
       'ML Kit finner motivet i fokuspunktet, og en dybdemodell gir avstandene. OpenCV tegner så uskarpheten etter dybde på telefonen.',
-    Mini: 'En GPU-uskarphet ligger over det skarpe bildet gjennom en gradientmaske, med sterkere farger. Ett GPU-filter gir samme utseende i forhåndsvisning og video.',
+    Mini: 'På Android justerer dybden uskarpheten utenfor feltet. Forhåndsvisning og video bruker samme GPU-filter.',
     Macro:
       'Appen velger bakobjektivet som fokuserer nærmest og regner ut bildebredden. En fokusstabel i OpenCV slår sammen 6 til 10 bilder til ett skarpt bilde.',
     Panorama:

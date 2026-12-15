@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Describe the sharp strip and gradual blur in Shuttrix Mini photos and videos.
+
 - Document local and planned API commit formatting, scoped lint and AutoHeal in the Workspace guide and index in all nine languages.
 
 - Paint service releases retry transient public-health failures with a bounded budget and report observed release identities without accepting a stale revision.

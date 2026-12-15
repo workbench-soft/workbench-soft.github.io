@@ -1601,7 +1601,10 @@
               "Retrato",
               "Lo que tocas queda nítido, cerca o a 10 m, persona u objeto. El resto se suaviza y un deslizador ajusta el desenfoque."
             ],
-            ["Mini", "Un efecto maqueta tilt shift en fotos y vídeos, con el desenfoque ya en la vista previa."],
+            [
+              "Mini",
+              "Toca la imagen para situar la franja nítida en la foto o el vídeo. El desenfoque aumenta poco a poco por encima y por debajo para crear un efecto maqueta."
+            ],
             [
               "Macro",
               "Un insecto o una gota a 2 o 3 cm, tan grande como lo permite el teléfono, con el ancho del encuadre en mm."

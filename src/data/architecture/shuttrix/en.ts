@@ -68,7 +68,7 @@ const arch: Arch = {
     performance: [
       'Zero shutter lag fires on touch down, so the shot keeps the moment of the press.',
       'A plain photo asks for a 60 frame range, so auto exposure keeps the shutter at 1/60 s or faster.',
-      'The Portrait blur renders on a 2048 px layer, and Enhance and Mini run as GPU passes.',
+      'Portrait uses a 2048 px layer. Mini keeps the strip at full resolution.',
       'A ring holds the last 5 frames for the merged photo and the last 8 raw frames for the Rust develop step.',
     ],
     operations: [
@@ -98,7 +98,7 @@ const arch: Arch = {
       'A frame stream gathers 3 seconds of frames held in the hand and aligns them. The blend keeps the sharpest frame where the scene held still.',
     Portrait:
       'ML Kit finds the subject at the focus spot, and a depth model gives the distances. OpenCV then renders the blur by depth on the phone.',
-    Mini: 'A GPU blur sits over the sharp photo through a gradient mask, with stronger colour. One GPU filter draws the same look on the preview and the video.',
+    Mini: 'Depth adjusts the blur outside the sharp strip on Android. Preview and video share a GPU filter.',
     Macro:
       'The app picks the back lens that focuses closest and works out the frame width. An OpenCV focus stack merges 6 to 10 frames into one sharp photo.',
     Panorama:

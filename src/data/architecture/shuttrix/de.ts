@@ -74,7 +74,7 @@ const arch: Arch = {
     performance: [
       'Zero Shutter Lag löst beim Antippen aus, daher hält die Aufnahme den Moment des Drucks fest.',
       'Ein einfaches Foto verlangt einen Bereich von 60 Bildern, daher hält die Belichtungsautomatik 1/60 s oder kürzer.',
-      'Die Porträt-Unschärfe wird auf einer 2048-px-Ebene gerechnet, und Enhance und Mini laufen als GPU-Durchgänge.',
+      'Porträt nutzt eine Ebene mit 2048 Pixeln. Mini erhält die volle Auflösung im scharfen Streifen.',
       'Ein Ring hält die letzten 5 Bilder für das verschmolzene Foto und die letzten 8 Rohbilder für die Rust-Entwicklung.',
     ],
     operations: [
@@ -104,7 +104,7 @@ const arch: Arch = {
       'Ein Bildstream sammelt 3 Sekunden Bilder aus der Hand und richtet sie aus. Die Mischung nimmt das schärfste Bild, wo die Szene still stand.',
     Portrait:
       'ML Kit findet das Motiv am Fokuspunkt, und ein Tiefenmodell liefert die Abstände. OpenCV rendert dann die Unschärfe nach Tiefe auf dem Handy.',
-    Mini: 'Eine GPU-Unschärfe liegt über dem scharfen Foto, getrennt durch eine Verlaufsmaske und mit kräftigeren Farben. Ein GPU-Filter zeigt denselben Look in Vorschau und Video.',
+    Mini: 'Unter Android beeinflusst die Tiefe die Unschärfe außerhalb des Streifens. Vorschau und Video nutzen denselben GPU-Filter.',
     Macro:
       'Die App wählt das hintere Objektiv mit der kürzesten Naheinstellung und berechnet die Bildbreite. Ein Fokusstapel in OpenCV verbindet 6 bis 10 Bilder zu einem scharfen Foto.',
     Panorama:
