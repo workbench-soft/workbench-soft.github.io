@@ -160,7 +160,7 @@
 
 ### SW-C02: Explicit working-plane picking (package C)
 
-- **State:** planned. Depends on SW-C01. Baseline: `72c82f2`.
+- **State:** implemented in [#2359](https://github.com/workbench-soft/workbench-soft.github.io/pull/2359). Depends on SW-C01. Baseline: `72c82f2`. Pinned Oxfmt and Oxlint passed on both code files; five isolated Node tests passed. Full Vitest, main build and production remain unverified.
 - **Contract:** intersect a forward physics-frame ray with the selected XY, XZ or YZ plane through the draft anchor. Reject a parallel, coplanar, behind-camera or nonfinite ray instead of silently changing planes. Snap the two in-plane coordinates with the existing grid helper; preserve the fixed coordinate exactly.
 - **Paths:** `apps/games/src/kinetic/spatial/stroke-plane-pick.ts` and its colocated test. A pointer adapter can pass the existing `pointerRay` result directly. Test all axes, snapping, plane switches, ray misses, invalid values and immutable append.
 - **Next:** connect surface and socket choice, render the draft preview and wire pointer and keyboard events. No live control, save-format or placement-policy change in this slice.
