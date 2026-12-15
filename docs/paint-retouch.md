@@ -189,3 +189,15 @@ when a second touch starts navigation or pointer capture is lost, the future
 editor input binding must discard the active stroke instead of finishing it.
 The full session Cancel still restores the original, and Apply keeps finished
 strokes. Port registration and actual pointer/touch integration remain open.
+
+### R02.5 / R07 / R08 Canvas history checkpoint
+
+The browser quality harness now exercises the standalone Liquify raster,
+transaction and history modules on a 193 × 97 Canvas 2D image with partial
+alpha and a selection crossing tile boundaries. It checks exact source and
+unselected pixels, discarded strokes, Before/After, one history entry,
+Undo/Redo and Cancel. An isolated local Chromium evaluation of the same
+assertions and verified module bodies passed. Local HTTP navigation was
+blocked by browser policy; the integrated browser harness remains a CI gate.
+The test models the editor commit callback and does not replace actual editor
+port, recovery, cross-browser, shared-room or portrait acceptance.
