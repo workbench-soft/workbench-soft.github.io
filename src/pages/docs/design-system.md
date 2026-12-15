@@ -42,7 +42,7 @@ The documentation is designed as one reference for both people and AI agents. It
 
 For example, use a semantic control-gap role between independent controls rather than choosing an arbitrary margin. Use a segmented control for related persistent choices, not a row of unrelated commands; its keyboard, focus and selection behavior must remain available when labels wrap.
 
-The token inventory generator and component metadata catalog exist in source. Validation against the upstream DSDS schema, source-derived component documentation, generated website pages, interactive previews and automatic publication are still outstanding. This overview is not yet the generated catalog.
+The token inventory generator, component metadata catalog and source-owned component export discovery exist. The documentation source now includes a check against the immutable [DSDS 0.21.2 schema](https://designsystemdocspec.org/v0.21.2/dsds.bundled.schema.json), plus a check that each token entry references the correct DTCG path and type without duplicating its value. Successful schema validation alone does not verify the UI or platform support. Component DSDS generation, full API extraction, generated website pages, interactive previews and automatic publication remain outstanding. This overview is not yet the generated catalog.
 
 ## Visual language and screen patterns
 

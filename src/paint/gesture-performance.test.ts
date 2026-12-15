@@ -60,7 +60,8 @@ describe('Paint gesture frame scheduling', () => {
 
 describe('Paint accessible input', () => {
   it('exposes canvas instructions and unambiguous selection tool names', () => {
-    expect(html).toContain('aria-describedby="canvasHelp toolGuide"');
+    expect(html).toContain('aria-describedby="canvasHelp toolGuide photoDropHint"');
+    expect(html).toContain('id="photoDropHint"');
     expect(html).toContain('id="canvasHelp"');
     expect(html).toContain('aria-label="Rectangle selection · M"');
     expect(html).toContain('aria-label="Ellipse selection"');

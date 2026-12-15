@@ -1,0 +1,23 @@
+/* Shared source for the standalone and Astro shell chrome. The drawing engine owns drag feedback. */
+#viewport {
+  outline: var(--wbs-border-default) dashed var(--wbs-color-border);
+  outline-offset: calc(-1 * var(--wbs-border-default));
+}
+
+#photoDropHint {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--wbs-spacing-xs);
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--wbs-color-text);
+  font-size: var(--wbs-typography-label-size);
+  line-height: var(--wbs-typography-label-line-height);
+}
+
+#photoDropHint svg {
+  flex: none;
+  width: var(--wbs-size-icon-small);
+  height: var(--wbs-size-icon-small);
+  color: var(--wbs-color-accent);
+}
