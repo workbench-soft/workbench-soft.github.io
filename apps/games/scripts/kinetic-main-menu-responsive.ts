@@ -23,6 +23,16 @@ export async function responsiveMainMenu(browser: Browser, origin: string) {
       assert.equal(await page.locator('[data-kinetic-startup]').count(), 0);
       assert.equal(await page.locator('h1').count(), 1, 'Only the active menu heading remains');
       assert.equal(await page.getByText('KINETIC', { exact: true }).count(), 1, 'No orphan startup wordmark');
+      const heading = page.locator('#menu-heading');
+      assert.equal(await heading.getAttribute('tabindex'), null);
+      assert.equal(await heading.evaluate((node) => {
+        (node as HTMLElement).focus();
+        return node === document.activeElement;
+      }), false, 'The home wordmark cannot receive focus');
+      await heading.click();
+      await page.keyboard.press('Tab');
+      assert.equal(await page.locator(':focus').getAttribute('data-menu-mode'), 'campaigns');
+      assert.equal(await page.locator(':focus-visible').count(), 1, 'Keyboard focus remains visible');
       assert.equal(await modes.count(), 4);
       assert.equal(await page.locator('canvas, #editor-layout').count(), 0);
       await accessibilitySmoke([page]);
@@ -36,14 +46,26 @@ export async function responsiveMainMenu(browser: Browser, origin: string) {
       }
       await page.locator('[data-menu-mode="lessons"]').click();
       await page.locator('.starter-example-grid').waitFor();
+      assert.equal(await page.locator(':focus').getAttribute('id'), 'menu-back');
       await accessibilitySmoke([page]);
       await page.goBack();
       await modes.first().waitFor();
+      assert.equal(await page.locator(':focus').getAttribute('data-menu-mode'), 'lessons');
       await page.locator('[data-menu-mode="campaigns"]').click();
-      await page.locator('[data-campaign-series="gravity"]').waitFor();
+      const gravity = page.locator('[data-campaign-series="gravity"]');
+      await gravity.waitFor();
+      assert.equal(await page.locator('#campaign-list-title').getAttribute('tabindex'), null);
+      assert.equal(await page.locator(':focus').getAttribute('id'), 'menu-back');
       await accessibilitySmoke([page]);
+      await gravity.click();
+      await page.locator('#campaign-back-to-list').waitFor();
+      assert.equal(await page.locator(':focus').getAttribute('id'), 'campaign-back-to-list');
+      await page.locator('#campaign-back-to-list').click();
+      await gravity.waitFor();
+      assert.equal(await page.locator(':focus').getAttribute('data-campaign-series'), 'gravity');
       await page.reload();
-      await page.locator('[data-campaign-series="gravity"]').waitFor();
+      await gravity.waitFor();
+      assert.equal(await page.locator('h1:focus, h3:focus').count(), 0);
       assert.deepEqual(sockets, [], 'Browsing menus never opens a room socket');
     } finally {
       await context.close();

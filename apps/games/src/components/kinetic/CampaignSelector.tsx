@@ -21,9 +21,7 @@ export function CampaignSelector({ completed, started, onSelect }: Props) {
   const trophies = fill(t.trophies, { done: earnedCount, total: rows.length });
   return (
     <section class="campaign-selector" aria-labelledby="campaign-list-title">
-      <h3 id="campaign-list-title" tabIndex={-1}>
-        {t.choose}
-      </h3>
+      <h3 id="campaign-list-title">{t.choose}</h3>
       <p class="campaign-trophy-count" data-campaign-trophies={earnedCount}>
         <span aria-hidden="true">🏆</span>
         {trophies}

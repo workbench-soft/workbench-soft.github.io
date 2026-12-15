@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Kinetic: keep menu and campaign headings out of keyboard focus and restore focus to the selected action when returning.
+
 - Kinetic part details wait for the panel transition and prevent keyboard focus from scrolling the page.
 
 - Kinetic mobile acceptance measures both the shared compact control rail and docked context actions, enforcing a two-row maximum; status notices remain collision blockers for context tools.

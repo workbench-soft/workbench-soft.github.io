@@ -1,5 +1,6 @@
-import { useLayoutEffect, useState } from 'preact/hooks';
-import { CAMPAIGN_SERIES, type CampaignSeriesId } from '../../shared/machine-campaign-series.ts';
+import { useState } from 'preact/hooks';
+import { useCampaignSelection } from './use-campaign-selection.ts';
+import { CAMPAIGN_SERIES } from '../../shared/machine-campaign-series.ts';
 import { campaignNotebookCopy } from '../../kinetic/campaign-notebook-copy.ts';
 import { startedCampaigns } from '../../kinetic/campaign-session.ts';
 import { campaignPathCopy } from './campaign-path-copy.ts';
@@ -15,15 +16,12 @@ type Props = CampaignBrowserProps & { close: () => void };
 export function CampaignBrowserContent(props: Props) {
   const path = campaignPathCopy();
   const copy = campaignSeriesCopy();
-  const [selected, setSelected] = useState<CampaignSeriesId>();
+  const [selected, setSelected] = useCampaignSelection();
   const [explore, setExplore] = useState(false);
   const { pending, failed, play } = useCampaignLaunch(props);
   const series = CAMPAIGN_SERIES.find((entry) => entry.id === selected);
   const completed = new Set(props.completed);
   const started = startedCampaigns(props.room, props.current);
-  useLayoutEffect(() => {
-    document.getElementById(selected ? 'campaign-back-to-list' : 'campaign-list-title')?.focus();
-  }, [selected, props.progressState]);
 
   const choose = (id: number) => {
     if (!props.connected || pending) return;

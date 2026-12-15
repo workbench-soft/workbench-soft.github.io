@@ -22,8 +22,14 @@ export function KineticMainMenu({ editor }: { editor: URL }) {
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
   const pending = useRef(false);
+  const previousSection = useRef(section);
   useLayoutEffect(() => {
-    document.getElementById('menu-heading')?.focus();
+    const previous = previousSection.current;
+    if (previous === section) return;
+    previousSection.current = section;
+    const target =
+      section === 'home' ? `button[data-menu-mode="${previous}"]` : '#menu-back';
+    document.querySelector<HTMLButtonElement>(target)?.focus();
   }, [section]);
   const launch = async (action: () => Promise<URL>) => {
     if (pending.current) return;
@@ -50,11 +56,11 @@ export function KineticMainMenu({ editor }: { editor: URL }) {
   return (
     <div class="main-menu" lang={t.lang}>
       {section !== 'home' && (
-        <button type="button" disabled={busy} onClick={() => setSection('home')}>
+        <button id="menu-back" type="button" disabled={busy} onClick={() => setSection('home')}>
           {'‹ ' + t.home}
         </button>
       )}
-      <h1 id="menu-heading" tabIndex={-1}>
+      <h1 id="menu-heading">
         {section === 'home' ? 'KINETIC' : t[section]}
       </h1>
       {failed && <p role="alert">{t.failed}</p>}
