@@ -55,7 +55,8 @@ describe('spatial catalogue registry (S3D03)', () => {
     expect(spatialSupport(conveyor)).toEqual({ state: 'planned', reason: 'surface' });
     expect(spatialSupport('sensor')).toEqual({ state: 'ready' });
     expect(spatialSupport('andGate')).toEqual({ state: 'ready' });
-    expect(spatialSupport('timer')).toEqual({ state: 'planned', reason: 'signal' });
+    expect(spatialSupport('timer')).toEqual({ state: 'ready' });
+    expect(spatialSupport('tickRegister')).toEqual({ state: 'planned', reason: 'signal' });
     for (const sensor of ['contactSensor', 'limitSwitch', 'pressureSwitch'] as const)
       expect(spatialSupport(sensor)).toEqual({ state: 'ready' });
   });

@@ -3,6 +3,7 @@
 - **World type:** Campaigns, chapters and individual missions display 2D, 3D or a mixed 2D / 3D label. The editor header shows the actual saved world type, not the camera angle. Into the Depth is an independent, entirely spatial campaign.
 - **Separate sandboxes:** Main menu → Free workshop 2D or Free workshop 3D opens an empty world of the chosen physics type. Each is a new saved project; camera rotation cannot convert one into the other.
 - **Spatial editing:** Select an unlocked 3D part and drag its labeled X, Y or Z handle to move only that coordinate. Orbit or switch projection if an axis points directly at the camera. Grid snapping, overlap validation, keyboard and precise coordinate fields remain available.
+- **Spatial timers:** The 3D Power catalogue includes the existing fixed delays, adjustable timer and zero-delay relay. Wire them as in 2D; the output stays low until the configured delay has elapsed and resets when the input turns off. Paused spatial snapshots preserve the remaining ticks. Other unsupported mechanisms stay marked as planned.
 
 - **Landing:** The start dialog opens with what Kinetic is, a runnable ball-and-dominoes preview, and four ways in: Continue, Campaign, Sandbox and Play together.
 - **Startup:** A centered pair of meshing gears shows that Kinetic is loading on the web and in the mobile apps. Reduced motion keeps the gears still. A failed or stalled start offers a reload.

@@ -8,6 +8,10 @@ The mesh compiler sweeps a rectangular beam or open U-channel. It creates one in
 
 The adapters have no production callers yet. The admission helper recompiles proposed strokes with level-owned profile dimensions, verifies each profile's count and integer material allowance, and caps total parts, nodes and generated segments. Live dispatch still requires world-space swept-volume validation, history, protocol and editor integration. The existing planar and spatial blueprint formats remain unchanged. See the [spatial workshop spec](../../../specs/kinetic-studio/15-spatial-workshop.md).
 
+## Kinetic spatial timers
+
+The spatial signal updater uses the same topological graph and fixed-step delay semantics as Planck. A per-run countdown map feeds the existing inspector; snapshot envelope v3 encodes each timer's remaining ticks in ID order and rejects contradictions with signal flags before restoring the solver. `SPATIAL_ENGINE` v5 retires older spatial checkpoints without changing the planar replay identity. See [W16](../../../specs/kinetic-studio/14-spatial-3d.md).
+
 ## Kinetic world selection
 
 Mission and campaign labels use authored level `space` metadata; classic and generated levels are planar. The active header reads the saved blueprint, independent of camera orientation. The menu creates a separate empty planar or spatial blueprint through the existing private-fork or local-draft path. Portable backups retain version 1, while the fork request uses the design schema version (1 for planar and 2 for spatial). Existing saves and mission IDs are unchanged. Native mission selects group stable option titles by 2D or 3D. Spatial translation handles project the pointer ray onto a single world axis, then pass the candidate through existing snap, collision validation, group translation and undo. The browser and Capacitor wrappers share these controls.

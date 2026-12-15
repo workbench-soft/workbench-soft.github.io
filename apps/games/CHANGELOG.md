@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Kinetic: enable fixed and adjustable delay relays in 3D workshops; restore their remaining simulation ticks with spatial snapshots.
+
 - Kinetic internal: validate spatial stroke poses and the complete swept profile against world bounds before terrain contact checks.
 
 - Kinetic internal: validate authorized spatial stroke profiles and aggregate material, part, node and tessellation budgets before editor integration.
