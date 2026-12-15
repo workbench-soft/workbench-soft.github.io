@@ -95,6 +95,21 @@ Kinetic in `apps/games` supports named local projects with revision recovery and
 Prepared local projects reopen and run offline with the shared physics engine.
 The [local project guide](apps/games/docs/kinetic-local-projects.md) explains saving, transfer, recovery and retention.
 
+## Browser E2E
+
+After `mise x -- pnpm install --frozen-lockfile`, run `mise run e2e` to build
+Astro once and check the app directory and runner setup pages in Chromium.
+Use `mise run e2e -- discovery` or `mise run e2e -- runners` to select one suite,
+as the two existing browser workflows do. The task checks its command routing
+and loopback server first, then installs the existing pinned Playwright and axe
+versions into a disposable directory. Reports and screenshots remain in
+`artifacts/` (or `RUNNER_SCREENSHOTS` for the runner screenshots).
+
+The runner health and clipboard failures use synthetic responses. The tests
+never execute the displayed install commands or enroll a runner. The assembled
+Pages artifact, Paint, Kinetic, native apps and production smoke checks have
+separate verification workflows. Fleet task: `E2E-SITE-01`.
+
 ## Langflip
 
 The page sits in [langflip/](langflip/) and is served at <https://workbench-soft.com/langflip/>. Its download link opens the [Langflip releases](https://github.com/workbench-soft/workbench-soft.github.io/releases?q=langflip&expanded=true), where the Langflip CI publishes `Langflip-<version>-windows-x64.exe`.

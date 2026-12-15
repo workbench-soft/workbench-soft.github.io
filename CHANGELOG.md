@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- CI: run the existing site discovery and runner browser journeys through `mise run e2e`, with a portable loopback server and harness tests.
+
 - **Kinetic soundtrack:** Each of the five campaigns rotates its own selection of the 48 existing recordings; changing campaigns fades to the next playlist.
 - Describe the sharp strip and gradual blur in Shuttrix Mini photos and videos.
 - Paint keeps its file-drop area identifiable with a dashed viewport outline and a persistent status-bar hint, even after editing, importing or restoring a project.
