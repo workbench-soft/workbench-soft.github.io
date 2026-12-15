@@ -42,6 +42,7 @@ export function fixture() {
       ({ data, width, height }) as ImageData,
   };
   const ports = {
+    ownerDocument: {} as Document,
     busy: () => Boolean(controller),
     hasSelection: vi.fn(() => true),
     request: {

@@ -43,6 +43,7 @@ export async function runInpaint(options, ports) {
       result: patch,
       bounds: region.bounds,
       signal: request.signal,
+      ownerDocument: ports.ownerDocument,
     });
     if (!accepted || !request.current()) return;
     assertInpaintTarget(

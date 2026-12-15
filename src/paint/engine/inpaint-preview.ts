@@ -30,9 +30,10 @@ function encode(canvas: HTMLCanvasElement, pixels: ImageData, bounds: Bounds) {
   return canvas.toDataURL();
 }
 
-function renderNativePreview(preview: InpaintPreview | null) {
-  const dialog = document.getElementById('aiDialog');
-  if (!(dialog instanceof HTMLDialogElement)) return;
+function renderNativePreview(ownerDocument: Document, preview: InpaintPreview | null) {
+  const view = ownerDocument.defaultView;
+  const dialog = ownerDocument.getElementById('aiDialog');
+  if (!view || !view.HTMLDialogElement || !(dialog instanceof view.HTMLDialogElement)) return;
   const panel = dialog.querySelector<HTMLElement>('#aiPreview');
   if (!panel) throw new Error('The preview is unavailable. Reload Paint and try again.');
   panel.hidden = !preview;
@@ -51,8 +52,12 @@ function renderNativePreview(preview: InpaintPreview | null) {
       label.textContent = '';
     }
   }
-  if (preview && (document.activeElement === document.body || dialog.contains(document.activeElement)))
+  if (
+    preview &&
+    (ownerDocument.activeElement === ownerDocument.body || dialog.contains(ownerDocument.activeElement))
+  ) {
     dialog.querySelector<HTMLElement>('#aiGenerate')?.focus({ preventScroll: true });
+  }
 }
 
 export function reviewInpaint(
@@ -61,7 +66,7 @@ export function reviewInpaint(
   update: (preview: InpaintPreview | null, status: string) => void,
 ): Promise<boolean> {
   if (input.signal.aborted) return Promise.resolve(false);
-  const canvas = document.createElement('canvas');
+  const canvas = input.ownerDocument.createElement('canvas');
   const { width, height } = input.bounds;
   const before = encode(canvas, input.original, input.bounds);
   const after = encode(canvas, input.result, { left: 0, top: 0, width, height });
@@ -74,7 +79,7 @@ export function reviewInpaint(
       input.signal.removeEventListener('abort', cancel);
       try {
         update(null, '');
-        renderNativePreview(null);
+        renderNativePreview(input.ownerDocument, null);
         resolve(accepted && !input.signal.aborted);
       } catch (error) {
         reject(error);
@@ -87,7 +92,7 @@ export function reviewInpaint(
     try {
       const preview = { before, after, labels, apply: () => finish(true) };
       update(preview, labels.review);
-      renderNativePreview(preview);
+      renderNativePreview(input.ownerDocument, preview);
     } catch (error) {
       settled = true;
       input.signal.removeEventListener('abort', cancel);
