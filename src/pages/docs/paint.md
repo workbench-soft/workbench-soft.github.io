@@ -18,6 +18,12 @@ Select a rectangle or ellipse, or use the magic wand and smart foreground/backgr
 
 Smart selection is color-based, not semantic object recognition. Existing raster lettering is still pixels: use a new editable text layer for typing. Automatic OCR and custom-font identification are not available.
 
+## Smart selection and keyboard shortcuts
+
+Smart selection can recognize an object or select foreground pixels. After a successful selection, Paint activates Move automatically so you can drag the result straight away. An existing unlocked object layer is selected and made movable; a locked object stays selected with an instruction to unlock it first.
+
+The **?** button at the lower-right opens a non-modal shortcut reference above the editor. It lists tool keys, editing commands, canvas navigation and selection modifiers, plus the current tool's modifier hints. Escape closes it and returns focus to the help button; clicking elsewhere dismisses it. The reference stays separate from the properties panel so it does not consume workspace height.
+
 ## Work with layers
 
 Use the layer stack to select the active layer, change its order, hide or lock it, adjust opacity and choose blending. Undo and redo restore editing history. Save a layered project when you want to reopen it and continue editing; an ordinary image export flattens the visible result.
