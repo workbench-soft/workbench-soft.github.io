@@ -26,7 +26,8 @@ export async function importImageFile(file, asLayer, ports) {
       ports.say('Could not open that image.');
       return;
     }
-    const w = img.naturalWidth, h = img.naturalHeight;
+    const w = img.naturalWidth,
+      h = img.naturalHeight;
     if (!validRasterSize(w, h, ports.maxPixels)) {
       ports.say('Image too large. Maximum ' + rasterLimitText(ports.maxPixels) + '.');
       return;

@@ -20,9 +20,7 @@ export function beginImageImportFeedback(root: Pick<Document, 'getElementById'> 
   };
 }
 
-export async function waitForImportPaint(
-  ownerDocument: Pick<Document, 'visibilityState' | 'defaultView'> | null,
-) {
+export async function waitForImportPaint(ownerDocument: Pick<Document, 'visibilityState' | 'defaultView'> | null) {
   const view = ownerDocument?.defaultView;
   if (ownerDocument?.visibilityState !== 'visible' || !view) return;
   await new Promise<void>((resolve) => {
