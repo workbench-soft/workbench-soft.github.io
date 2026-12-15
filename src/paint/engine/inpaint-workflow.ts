@@ -25,9 +25,11 @@ export type InpaintReview = {
   result: ImageData;
   bounds: { left: number; top: number; width: number; height: number };
   signal: AbortSignal;
+  ownerDocument: Document;
 };
 type Ports<L, S extends Document<L>> = {
   busy(): boolean;
+  ownerDocument: Document;
   hasSelection(): boolean;
   request: Parameters<typeof createInpaintRequest>[0];
   status(message: string): void;
@@ -83,6 +85,7 @@ export async function runInpaint<L, S extends Document<L>>(options: Options, por
       result: patch,
       bounds: region.bounds,
       signal: request.signal,
+      ownerDocument: ports.ownerDocument,
     });
     if (!accepted || !request.current()) return;
     assertInpaintTarget(
