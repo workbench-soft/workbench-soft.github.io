@@ -23,10 +23,28 @@ thresholds need measured baselines before becoming portable regression limits.
 
 This complements the existing input-to-composite and large-history tests.
 Forty-eight strokes are a bounded repeated-edit regression, not an hours-long
-physical-device test. Larger layered or transformed projects, maximum export
-limits beyond the canvas, GPU memory, long sessions, and manual acceptance
+physical-device test. Larger layered or transformed projects, physical-device maximum export,
+GPU memory, long sessions, and manual acceptance
 remain required under P20/P22. No performance or release acceptance is claimed
 until the workflow actually runs and its measurements are reviewed.
+
+## Maximum ordinary PNG export
+
+The 50 MP ordinary export boundary is separate from the 8 MP editable canvas
+and 24 MP neural upscale limits. After the twelve 8 MP exports and settled
+memory observation, the offline endurance gate downloads a 10,000 × 5,000 PNG
+from the same recovered 48-stroke project. It checks the PNG signature and
+exact dimensions, one additional download, all 48 scaled stroke/background
+sample pairs, and unchanged source pixels, layers and Undo/Redo. The existing
+50,005,000-pixel rejection remains required. The report records maximum-export
+driver duration, compressed bytes and post-GC memory immediately before and
+after the download, before any independent PNG decoding. These point-in-time
+measurements do not establish peak memory or physical-device limits.
+
+The [earlier local experiment](https://github.com/workbench-soft/workbench-soft.github.io/issues/1481#issuecomment-7711586109)
+passed at 50 MP on Linux Chromium 134.0.6998.35 in 1,410 ms (360,311 bytes).
+That observation was not hosted CI evidence; the permanent regression must
+pass on main before its acceptance can be recorded.
 
 ## Full-resolution color scopes
 
