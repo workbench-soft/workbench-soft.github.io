@@ -684,7 +684,6 @@ The studio needed one public site for its apps and their installers.
 - **Verification** retain guide routes and locale parity; check the actual
   published page after the Pages deployment.
 
-
 ### 2026-12-15 Workspace local scoped lint status
 
 - **What** update the Workspace guide in all nine languages to describe the current local scoped lint adapters: Ruff for Python, Oxlint for eligible JavaScript and TypeScript, ShellCheck for explicitly listed shell paths, and markdownlint-cli2 for staged Markdown when pinned and declared in the repository lint task.
