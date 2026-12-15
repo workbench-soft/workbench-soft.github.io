@@ -28,31 +28,24 @@ function globalBrowserProperty(node: ts.Identifier) {
 }
 function globalThisAliases(file: ts.SourceFile, checker: ts.TypeChecker) {
   const aliases = new Set<ts.Symbol>();
-  let changed = true;
-  while (changed) {
-    changed = false;
-    const visit = (node: ts.Node) => {
-      if (
-        ts.isVariableDeclaration(node) &&
-        ts.isIdentifier(node.name) &&
-        node.initializer &&
-        ts.isIdentifier(node.initializer)
-      ) {
-        const source = node.initializer;
-        const symbol = checker.getSymbolAtLocation(source);
-        const global = source.text === 'globalThis' && !isLocal(source, file, checker);
-        if (global || (symbol && aliases.has(symbol))) {
-          const target = checker.getSymbolAtLocation(node.name);
-          if (target && !aliases.has(target)) {
-            aliases.add(target);
-            changed = true;
-          }
-        }
+  const visit = (node: ts.Node) => {
+    if (
+      ts.isVariableDeclaration(node) &&
+      ts.isIdentifier(node.name) &&
+      node.initializer &&
+      ts.isIdentifier(node.initializer)
+    ) {
+      const source = node.initializer;
+      const symbol = checker.getSymbolAtLocation(source);
+      const global = source.text === 'globalThis' && !isLocal(source, file, checker);
+      if (global || (symbol && aliases.has(symbol))) {
+        const target = checker.getSymbolAtLocation(node.name);
+        if (target) aliases.add(target);
       }
-      ts.forEachChild(node, visit);
-    };
-    visit(file);
-  }
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(file);
   return aliases;
 }
 
