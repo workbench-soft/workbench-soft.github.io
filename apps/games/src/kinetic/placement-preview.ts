@@ -30,7 +30,15 @@ export function placementPreview(s: EditorState, point: PlacementPoint, status?:
   if (!draft.kind) return { reason: baseReason, valid: false };
   const finite = Number.isFinite(point.x) && Number.isFinite(point.y);
   const inside = finite && Math.abs(point.x) <= WORLD && Math.abs(point.y) <= WORLD;
-  const raw: Part = { id: 'placement-preview', kind: draft.kind, ...point, a: point.q ? 0 : draft.angle };
+  const raw: Part = {
+    id: 'placement-preview',
+    kind: draft.kind,
+    x: point.x,
+    y: point.y,
+    ...(point.z === undefined ? {} : { z: point.z }),
+    ...(point.q === undefined ? {} : { q: point.q }),
+    a: point.q ? 0 : draft.angle,
+  };
   // Spatial callers already snap their landing in all three axes.
   const snap = inside && !point.q ? placementSnap(s, raw) : point;
   const level = getLevel(s.level);
