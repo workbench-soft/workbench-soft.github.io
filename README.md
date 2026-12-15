@@ -71,8 +71,8 @@ git config core.hooksPath .githooks   # once per clone: lint runs before each pu
 mise run dev
 ```
 
-- **Check** `mise run check` type checks the pages and scripts.
-- **Test** `mise run test` checks that each language catalog holds the same keys, projects and features as English. It also checks that each project has its architecture in [src/data/architecture/](src/data/architecture/) in every language, with a line for each feature.
+- **Check** `mise run check` runs Astro checks and the strict Paint model-cache and editor TypeScript checks.
+- **Test** `mise run test` runs Vitest under `src/`, including catalog and architecture parity, canonical links, accessibility and Paint regressions. It does not run the separate Games or Edge test suites or browser E2E checks.
 - **Build** `mise run build` writes `dist/`. `mise run preview` serves it.
 - **Deploy** a push to `main` runs [pages.yml](.github/workflows/pages.yml). It builds the site and publishes it. A pull request runs the same build and skips the publish.
 - **Deploy from the PC** `CI=1 mise run deploy` starts `pages.yml` on `main` and waits for the run. The task stops when `HEAD` isn't `origin/main`, so run it after `git checkout --detach origin/main`.
