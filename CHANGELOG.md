@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Document local and planned API commit formatting, scoped lint and AutoHeal in the Workspace guide and index in all nine languages.
+
 - Paint service releases retry transient public-health failures with a bounded budget and report observed release identities without accepting a stale revision.
 
 - Kinetic W03 now records the 306-kind, 142-family catalogue audit, merged mechanical slices and the remaining live-room and physical-device acceptance.
