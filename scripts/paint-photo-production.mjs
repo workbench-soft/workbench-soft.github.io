@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
+import { verifyPhotoDropZone } from './paint-browser-drop-zone.mjs';
 import { verifyLargePhoto } from './paint-browser-large-photo.mjs';
 import { verifyLargePortraitPhoto } from './paint-browser-large-photo-portrait.mjs';
 import { observePaintNavigation, paintEngineDigest } from './paint-release-navigation.mjs';
@@ -16,7 +17,7 @@ const browser = await chromium.launch({ headless: true });
 const observed = {
   async newPage(options) {
     const page = await browser.newPage({ ...options, serviceWorkers: 'block' });
-    // The two scenarios are entirely local. Do not send writes to any live service.
+    // All scenarios are entirely local. Do not send writes to any live service.
     await page.route('**/*', (route) =>
       ['GET', 'HEAD'].includes(route.request().method()) ? route.continue() : route.abort(),
     );
@@ -24,10 +25,11 @@ const observed = {
   },
 };
 try {
+  await verifyPhotoDropZone(observed, url);
   await verifyLargePhoto(observed, url);
   await verifyLargePortraitPhoto(observed, url);
   console.log(JSON.stringify({ release, engineSha256: expected, chromium: browser.version() }));
-  console.log('Production D850-size JPEG import, editing, recovery, export and responsive loading passed');
+  console.log('Production drop cue, D850-size JPEG import, editing, recovery, export and responsive loading passed');
 } finally {
   await browser.close();
 }
