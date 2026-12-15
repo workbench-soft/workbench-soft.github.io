@@ -36,7 +36,6 @@ Settings → Google accounts opens the shared-browser sign-in flow. Refresh the 
 
 **Check all** rechecks missing or outdated reports, newest songs first. It resumes after a stop or restart, skips completed songs, and records discovered, eligible, skipped, reviewed, failed and stale counts. A signed-out account stops only its worker; unfinished songs remain available to other workers.
 
-
 ## Catalogue patterns and the writer's avoid list
 
 Patterns counts repeated words, opening lines, titles and phrases, and songs more than 60% alike without AI. Saved bilingual checks add rhyme pairs shared by at least three songs in one language, motifs, moods and the ten songs with the lowest combined review scores. Count again refreshes the report. New drafts and lyric fixes receive an avoid list of up to 40 overused words, rhymes and phrases for that language. Older songs must be checked again before contributing rhyme, motif, mood or score data.
