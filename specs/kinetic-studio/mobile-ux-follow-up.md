@@ -418,3 +418,21 @@ acceptance immediately afterward. The scenario SHOULD use the existing
 Playwright CDP touch helper and board hit-testing rather than synthetic
 pointer events. This is an automated first-campaign coverage slice, not
 physical multitouch or independent acceptance.
+
+### KUX08 — first-campaign multitouch regression verified (2026-12-15)
+
+[PR #2294](https://github.com/workbench-soft/workbench-soft.github.io/pull/2294)
+merged to main as `fd8c5e5c3a1ecab347faa7e102c5ac81aa3e3893`.
+The [Kinetic mobile-ux browser shard](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49508999134/job/152418507300)
+passed a native second-finger interruption on the real first campaign
+fixture. Its log confirms no new edit command, revision, blueprint or Undo
+entry, followed by successful lost-capture, orientation/height resize,
+normal touch movement, reload, history, disconnect and rejected-command cases.
+
+The [complete Kinetic browser matrix](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49508999134),
+[Firefox/WebKit W04](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49508999131),
+[Games Checks and Worker deployment](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49508999073)
+and [Pages](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49508999051)
+all passed for that source SHA. This MUST be treated as a verified **automated
+KUX08 interruption slice**, not as physical iOS/Android multitouch acceptance,
+independent first-user testing or completion of the remaining KUX07–KUX10 gates.
