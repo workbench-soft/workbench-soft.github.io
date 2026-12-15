@@ -1,0 +1,27 @@
+# Kinetic spatial workshop
+
+Build machines in a true 3D workspace. Choose **Free workshop 3D**; existing 2D projects and missions keep their planar physics.
+
+## Draw a spatial stroke
+
+1. Choose a supported part such as a chute or beam and select its work plane: XY, XZ or YZ.
+2. Place the first point on a visible surface, socket or explicit plane. Add points to draw the path. You can change plane through the last point, adjust depth, enter exact coordinates or snap the end to a socket.
+3. The preview uses the same centreline, profile, rounding and end caps as the physical collider. Invalid sharp bends, self-intersections and insufficient radii are highlighted before commit.
+4. Press Enter or **Done** to commit the complete stroke as one undoable action. Backspace removes the last draft point; Escape cancels the draft. Undo restores the previous design and its material allowance.
+5. Orbiting the camera during a draft preserves the placed points. Top, front and side projections help align the design; the physical world remains 3D.
+
+## Spatial signals
+
+The Pulse button sends a server-accepted HIGH signal for six simulation ticks (0.1 seconds), then returns LOW. During Pause, a press is queued and its duration starts on resume. Reset clears pending pulses. A SET/RESET latch can retain a pulse effect after the button returns LOW. Supported spatial timers and snapshots preserve in-progress signal state across recovery.
+
+The inspector shows the shared server-confirmed output; it does not activate a control optimistically. Shared switches and buttons have a per-run command limit. Stale run revisions and storage failures are rejected.
+
+## Limits
+
+Not every catalogue part has a spatial collider yet. The spatial catalogue only exposes supported parts; unsupported mechanisms remain planned or available only in 2D. Automated geometry and physics checks do not replace touch, accessibility and human mission playtests.
+
+## Implementation references
+
+- [Spatial 3D model and physics](../../../specs/kinetic-studio/14-spatial-3d.md)
+- [Spatial workshop specification](../../../specs/kinetic-studio/15-spatial-workshop.md)
+- [Pulse button](kinetic-pulse-button.md)

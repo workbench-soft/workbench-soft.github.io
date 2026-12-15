@@ -433,3 +433,11 @@ The internal Songfactory catalog can draft a new song from an idea or short stor
 The lyric Issues card separates errors from warnings, groups findings by category, supports Russian and English, preserves the editing draft and keyboard focus while filtering, and selects the exact words from Go to line. Check all resumes interrupted runs, rechecks missing or outdated review reports newest first, and saves per-run counts. Older reports without bilingual data are identified rather than silently translated.
 
 Spec: [Song catalog](https://github.com/workbench-soft/songfactory/blob/main/specs/song-catalog.md).
+
+
+## Kinetic spatial workshop
+
+The true 3D workshop supports drawing supported parts across XY, XZ and YZ work planes, surface/socket picking, depth and exact-coordinate controls, and a preview that shares geometry with the physical collider. A stroke commits as one undoable operation; camera orbit preserves its draft. The spatial signal set includes the server-authoritative six-tick Pulse button, SET/RESET latch, timers and snapshot recovery for in-progress signals. Unsupported catalogue parts remain unavailable in spatial mode.
+
+Guide: [Kinetic spatial workshop](../apps/games/docs/kinetic-spatial-workshop.md).
+Spec: [Spatial workshop](../specs/kinetic-studio/15-spatial-workshop.md).
