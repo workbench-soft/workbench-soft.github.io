@@ -172,6 +172,13 @@
 - **Paths:** `apps/games/src/kinetic/spatial/stroke-draft-preview.ts` and its colocated test. Test the preview/committed mesh parity, a nonplanar path, incomplete and unauthorized drafts, compiler failures and rejected pointer nodes.
 - **Limits:** compiled geometry is not placement approval. World bounds, self-contact, terrain, aggregate stock and socket policy still belong to admission. The render adapter, pointer wiring and authoritative commit remain separate.
 
+### SW-C04: Atomic stroke draft proposal (package C)
+
+- **State:** planned. Depends on SW-C01 and package B placement admission.
+- **Contract:** turn an explicit finish action into a complete proposed placement array. Append a new stroke or replace an existing index. Reject incomplete drafts and invalid replacement indices. Validate all proposed placements through shared admission before returning a candidate and recalculated usage.
+- **Paths:** `apps/games/src/kinetic/spatial/stroke-draft-commit.ts` and its colocated test. Cover creation, replacement at exhausted count, aggregate material, terrain rejection, incomplete or invalid drafts and immutable inputs.
+- **Limits:** only a pre-submit proposal. Part IDs, revisions, permissions, inter-stroke tolerance and sockets still require the authoritative command pipeline. No live UI, save format or history change.
+
 ### Проверки для исполнителей
 
 В `apps/games` выполнить `pnpm test` с фильтром затронутых модулей, `pnpm typecheck` и `pnpm test:kinetic-browser`. После изменения каталога выполнить `pnpm generate:kinetic-missions`, проверить diff, затем `pnpm build`. Для каждой новой задачи запускать `verifyReference` с целой сборкой, пустым полем, удалением каждой существенной детали и смещением на ±4 px по каждой свободной оси. Привязка может поглощать смещение. Если запасная деталь не нужна для победы, это отмечают в эталоне. Записать ревизию, ID миссии, вариант чертежа, первый такт расхождения, исход и допустимое окно. Отдельно проверить старый набор W17 и планарные сохранения.
