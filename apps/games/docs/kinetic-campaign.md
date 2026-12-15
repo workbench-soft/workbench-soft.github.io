@@ -8,7 +8,7 @@ including catalogue examples and earlier mission versions.
 
 ## World type
 
-The main menu offers separate **Free workshop 2D** and **Free workshop 3D** entries. Mission cards and campaign routes show the real physics mode; mixed routes show 2D / 3D. Choose **Into the Depth** for six spatial missions without planar levels. The editor header keeps the mode visible independently of camera rotation. In 3D, choose a projection or drag in perspective; use the height handle, Shift + wheel or Page Up / Page Down for height and the Inspector for exact XYZ coordinates.
+The main menu offers separate **Free workshop 2D** and **Free workshop 3D** entries. Mission cards and campaign routes show the real physics mode; mixed routes show 2D / 3D. Choose **Into the Depth** for six spatial missions without planar levels. The editor header keeps the mode visible independently of camera rotation. In 3D, select a movable part and drag a labeled X, Y or Z handle to move it along that world axis. An axis facing the camera is omitted; orbit or choose another projection. Body dragging, the height handle, Shift + wheel, Page Up / Page Down and exact XYZ coordinates in the Inspector remain available.
 
 ## Chapters
 
