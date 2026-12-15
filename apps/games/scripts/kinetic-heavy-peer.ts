@@ -4,8 +4,8 @@ import type { Page } from 'playwright';
 import type { Capture, SoakWindow } from './kinetic-heavy-types.ts';
 
 export async function openSoakSockets(page: Page, endpoint: string, participant: string) {
-  await page.evaluate((path) => {
-    const url = new URL(path, location.href);
+  await page.evaluate((socketPath) => {
+    const url = new URL(socketPath, location.href);
     url.protocol = 'ws:';
     url.searchParams.set('frameAck', '1');
     const captures: Capture[] = [];
@@ -57,11 +57,11 @@ export async function openSoakSockets(page: Page, endpoint: string, participant:
 export async function waitSoakPhase(page: Page, expectedPhase: string) {
   try {
     await page.waitForFunction(
-      (phase) => {
+      (targetPhase) => {
         const peers = (window as SoakWindow).kineticSoak ?? [];
         return (
           peers.some((p) => p.failure) ||
-          (peers.length === 2 && peers.every((p) => p.phase === phase && p.parts === 240))
+          (peers.length === 2 && peers.every((p) => p.phase === targetPhase && p.parts === 240))
         );
       },
       expectedPhase,
@@ -84,7 +84,7 @@ export async function waitSoakPhase(page: Page, expectedPhase: string) {
 }
 
 export function commandSoak(page: Page, command: 'play' | 'pause') {
-  return page.evaluate((t) => (window as SoakWindow).kineticSoak![0].socket.send(JSON.stringify({ t })), command);
+  return page.evaluate((messageType) => (window as SoakWindow).kineticSoak![0].socket.send(JSON.stringify({ t: messageType })), command);
 }
 
 export function soakEvidence(page: Page) {
