@@ -1,5 +1,5 @@
 // Generated from src/paint/engine/inpaint-preview-sampling.ts. Do not edit directly.
-export function sampleInpaintPreview(source: ImageData, bounds: InpaintPreviewBounds) {
+export function sampleInpaintPreview(source, bounds) {
   const scale = Math.min(1, 384 / Math.max(bounds.width, bounds.height));
   const width = Math.max(1, Math.round(bounds.width * scale));
   const height = Math.max(1, Math.round(bounds.height * scale));
