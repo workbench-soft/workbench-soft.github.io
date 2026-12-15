@@ -171,3 +171,10 @@
 ### Direct world-axis editing
 
 Selecting an unlocked spatial part exposes labeled X, Y and Z translation handles. Dragging one changes only its world coordinate and preserves the existing grid snap, group-move, collision validation and undo path. An axis viewed head-on is omitted; orbit or change projection to expose it. Body drag, height knob, rotation rings, keyboard and numeric inspector remain available.
+
+### 2026-12-15 Shared stroke geometry (package A)
+
+- **Why:** player-drawn tracks need the same centreline and profile in the editor and Rapier.
+- **Plan:** add an isolated `shared/spatial-stroke/` compiler. Validate version, profile identifier, node count, finite local coordinates and the local origin. Compute tangent circular fillets, exact length and a bounded sequence of samples. Transport an orthonormal profile frame and interpolate roll along the rounded path.
+- **Safety:** reject zero-length links, reversals, overlapping fillet trims and excess tessellation before producing geometry. Keep the existing `Part` schema unchanged until the compiler is connected to render, collision and command validation together. Profile membership, swept-volume intersection, full blueprint budgets, editing and mission integration remain subsequent work.
+- **Checks:** focused tests cover noncoplanar nodes, curve length, sagitta, roll, invalid input and limits. Existing missions and public capabilities remain unchanged in this internal slice.
