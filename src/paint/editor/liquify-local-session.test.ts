@@ -17,6 +17,9 @@ const ports = vi.hoisted(() => ({
   shared: { sharedEditor: { active: false } },
   surfaces: { mc: undefined as unknown, layerBounds: { get: vi.fn() } },
 }));
+vi.mock('./liquify-runtime-loader.js', async () => ({
+  loadLiquifyRuntime: (await import('./liquify-local-session-fixture.js')).loadTestRuntime,
+}));
 vi.mock('../engine/raster-surface.js', () => ({ copyRasterSurface: ports.copy }));
 vi.mock('./color-correction-availability.js', () => ({ correctionUnavailable: ports.unavailable }));
 vi.mock('./document-state.js', () => ({ activeLayer: ports.active }));
@@ -48,7 +51,7 @@ beforeEach(() => {
 
 it('commits one selected-layer preview through the existing history port', async () => {
   ports.input.selected = true;
-  const edit = openLocalLiquify().session!;
+  const edit = (await openLocalLiquify()).session!;
   expect(edit.dab(brush)).toEqual({ x: 96, y: 48, w: 1, h: 1 });
   expect(fixture.source.data).toEqual(fixture.original);
   edit.setBefore(true);
@@ -63,14 +66,14 @@ it('commits one selected-layer preview through the existing history port', async
 });
 
 it('disposes an unchanged preview without publication', async () => {
-  const blank = openLocalLiquify().session!;
+  const blank = (await openLocalLiquify()).session!;
   expect(await blank.apply()).toBe(false);
   expect(blank.preview.width).toBe(0);
   expect(ports.commit).not.toHaveBeenCalled();
 });
 
-it('disposes a canceled preview without publication', () => {
-  const cancelled = openLocalLiquify().session!;
+it('disposes a canceled preview without publication', async () => {
+  const cancelled = (await openLocalLiquify()).session!;
   cancelled.dab(brush);
   expect(cancelled.cancel()).toBe(true);
   expect(cancelled.preview.width).toBe(0);
@@ -78,14 +81,19 @@ it('disposes a canceled preview without publication', () => {
 });
 
 it('rejects stale targets and shared or unavailable layers', async () => {
-  const edit = openLocalLiquify().session!;
+  const edit = (await openLocalLiquify()).session!;
   ports.shared.sharedEditor.active = true;
   expect(() => edit.dab(brush)).toThrow('Liquify target changed.');
   await expect(edit.apply()).rejects.toThrow('Liquify target changed.');
   expect(edit.preview.width).toBe(0);
-  expect(openLocalLiquify().reason).toBe('sharedUnsupported');
+  expect((await openLocalLiquify()).reason).toBe('sharedUnsupported');
   ports.shared.sharedEditor.active = false;
+  const opening = openLocalLiquify();
+  ports.model.opacityTransaction.pending = true;
+  await expect(opening).rejects.toThrow('Liquify target changed.');
+  expect(ports.copy).toHaveBeenCalledTimes(1);
+  ports.model.opacityTransaction.pending = false;
   ports.unavailable.mockReturnValue('lockedHidden');
-  expect(openLocalLiquify().reason).toBe('lockedHidden');
+  expect((await openLocalLiquify()).reason).toBe('lockedHidden');
   expect(ports.commit).not.toHaveBeenCalled();
 });

@@ -1,5 +1,4 @@
-import { createLiquifyLayerTransaction } from '../engine/liquify-layer-transaction.js';
-import { createLiquifyRasterSession } from '../engine/liquify-raster-session.js';
+import { loadLiquifyRuntime } from './liquify-runtime-loader.js';
 import { copyRasterSurface } from '../engine/raster-surface.js';
 import { correctionUnavailable } from './color-correction-availability.js';
 import { captureLayerRevision } from './color-correction-capture.js';
@@ -16,7 +15,7 @@ import { makeCanvas } from './surfaces.js';
 
 // The consumer reads the detached preview without resizing or editing it.
 // Once Apply succeeds, the document and its history own that canvas.
-export function openLocalLiquify() {
+export async function openLocalLiquify() {
   if (shared.sharedEditor?.active) return { reason: 'sharedUnsupported' as const };
   const reason = correctionUnavailable();
   if (reason) return { reason };
@@ -28,6 +27,8 @@ export function openLocalLiquify() {
     assertLayer();
     if (activeLayer().text) throw new Error('Liquify target changed.');
   }
+  assertCurrent();
+  const { createLiquifyRasterSession, createLiquifyLayerTransaction } = await loadLiquifyRuntime();
   assertCurrent();
   const { canvas: preview, context } = copyRasterSurface(
     makeCanvas,
@@ -90,4 +91,4 @@ export function openLocalLiquify() {
   }
 }
 
-export type LocalLiquifySession = NonNullable<ReturnType<typeof openLocalLiquify>['session']>;
+export type LocalLiquifySession = NonNullable<Awaited<ReturnType<typeof openLocalLiquify>>['session']>;

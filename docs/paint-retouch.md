@@ -162,3 +162,17 @@ compiled editor regeneration and the R02.4 controls remain open. Do not expose
 this adapter as a shipped tool. Plan: R02.3 in the prior merged continuation
 (#2363); next bind the adapter through a lazy editor port and exercise the
 actual editor entry point before enabling the palette item.
+
+### R02.3 runtime loading checkpoint
+
+The local adapter now loads the generated Liquify raster session and layer
+transaction only when opened. Concurrent loads share one promise; failed
+entry fetches can retry with new URLs, and incompatible exports are rejected.
+The captured target is revalidated after loading and before allocating the
+preview. Shared admission remains disabled before any module request. The
+five focused runtime scenarios exercised demand loading, coalescing, retry,
+invalid exports and stale admission before allocation. The prior local
+binding (#2393) passed main Pages checks, build, deploy and photo smoke
+(run 49584954852); the new loader is not yet registered or deployed as a
+user-facing tool. R02.3 stays partial until compiled editor parity and actual
+history/recovery tests pass. R02.4 and R02.5 remain open.
