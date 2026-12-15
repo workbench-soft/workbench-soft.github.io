@@ -4,10 +4,7 @@ import { clearMask } from './selection-state.js';
 import { say } from './tool-settings.js';
 import { surfaces } from './state-surfaces.js';
 
-export function createInpaintResultPorts(): Pick<
-  InpaintPorts,
-  'ownerDocument' | 'review' | 'complete'
-> {
+export function createInpaintResultPorts(): Pick<InpaintPorts, 'ownerDocument' | 'review' | 'complete'> {
   const ownerDocument = surfaces.stage.ownerDocument;
   return {
     ownerDocument,
