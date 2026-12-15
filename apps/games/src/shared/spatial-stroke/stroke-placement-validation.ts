@@ -1,5 +1,5 @@
 import { admitStrokes, type StrokeAllowance } from './stroke-admission.ts';
-import { firstStrokeTerrainContact } from './stroke-terrain-contact.ts';
+import { firstStrokeTerrainObstruction } from './stroke-terrain-contact.ts';
 import type { TerrainPiece } from '../machine-terrain-types.ts';
 import { normalQuat, SPATIAL_DEPTH, type Quat } from '../machine-space.ts';
 import { WORLD } from '../machine.ts';
@@ -66,7 +66,7 @@ export function validateStrokePlacements(
     }
     if (treeSelfContact(contactTree(worldVertices, compiled.mesh.indices)))
       return { ok: false, reason: 'self-contact', index };
-    const terrainId = firstStrokeTerrainContact(compiled.mesh, placement.origin, pose, terrain);
+    const terrainId = firstStrokeTerrainObstruction(compiled.mesh, placement.origin, pose, terrain);
     if (terrainId) return { ok: false, reason: 'terrain-wall', index, terrainId };
   }
   return { ok: true, usage: budget.usage };

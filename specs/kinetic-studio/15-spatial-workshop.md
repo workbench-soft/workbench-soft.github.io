@@ -188,7 +188,7 @@
 
 ### SW-B01: Box support placement tolerance (package B)
 
-- **State:** planned. Depends on the existing swept-mesh and terrain admission contracts.
+- **State:** implemented in [#2373](https://github.com/workbench-soft/workbench-soft.github.io/pull/2373). Pinned Oxfmt and Oxlint passed on all three changed TypeScript files. Five isolated Node regression tests passed against the exact mesh, placement and box-contact modules. Full Vitest, build and production remain unverified.
 - **Contract:** retain the exact contact query for physical geometry. At placement admission only, allow a stroke to touch or enter the outer 0.5 px of a rectangular terrain solid. Test the actual swept mesh against the box interior beyond that tolerance, using the authored world pose. Retain strict contact checks for boxes too thin to have a positive interior after the inset.
 - **Paths:** `apps/games/src/shared/spatial-stroke/stroke-terrain-contact.ts`, `stroke-placement-validation.ts` and `stroke-placement-tolerance.test.ts`. Verify exact contact, 0.5 px and deeper penetration, rotated supports, fully buried boxes, thin barriers and the unchanged strict geometry query.
 - **Limits:** no collider or clearance change. Ramps, curved walls, socket exceptions and inter-stroke penetration require separate policy work; the existing strict prism queries remain active. No live UI or saved-format change.
