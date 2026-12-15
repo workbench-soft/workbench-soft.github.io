@@ -16,6 +16,7 @@ import { verifyPaintInteractionChecks } from './paint-browser-interaction-checks
 import { verifyViewportMotion } from './paint-browser-viewport.mjs';
 import { verifyOfflineColdRestart } from './paint-browser-offline-cold-restart.mjs';
 import { verifyLiquifyRasterHistory } from './paint-browser-liquify.mjs';
+import { verifyLiquifyPreviewDom } from './paint-browser-liquify-dom.mjs';
 
 const require = createRequire(join(process.env.PAINT_BROWSER_TOOLS, 'package.json'));
 const { chromium } = require('playwright');
@@ -30,6 +31,7 @@ try {
   const { page, errors } = await bootstrapPaintPage(browser, url);
   await verifyPaintShell(page);
   await verifyLiquifyRasterHistory(page);
+  await verifyLiquifyPreviewDom(browser);
   await verifyRecentClipboard(browser, url);
   await verifyFileDrop(browser, url);
   await verifyLargePhoto(browser, url);

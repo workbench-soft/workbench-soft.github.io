@@ -221,3 +221,23 @@ The typed controller and tests are implemented; real DOM capture, navigation,
 keyboard access, controls, registration and compiled editor parity remain open.
 The adapter adds no visual components or token roles; its future consumer must
 follow the canonical design contract at the integration revision.
+
+### R02.4 native preview event binding checkpoint
+
+The dedicated preview canvas can bind the typed input controller through
+`src/paint/ui/liquify-preview-dom.ts`. The host supplies its painted geometry,
+brush settings, session, `touch-action: none` and navigation callback. The
+binding captures the active pointer, consumes claimed pointer movement and
+termination at document scope, hands current touch coordinates to navigation,
+and cancels on capture loss, blur or document hiding. Disposal removes all
+listeners, cancels queued work and clears touch ownership. The host must
+finish the gesture before comparison or Apply and dispose before removing
+the preview. No raster copy or new UI chrome is introduced by this binding.
+
+The browser harness exercises real Chromium mouse capture, movement outside
+the canvas, pointer release, unexpected capture loss, two-touch handoff and
+disposal. Local Chromium checks used the transpiled adapter; the pinned
+esbuild harness remains a main CI gate. The navigation callback is a host
+contract, not implemented zoom/pan UI. Editor port registration, controls,
+keyboard access, actual viewport navigation, compiled editor parity and full
+editor recovery remain open. The tool is not yet user-facing.
