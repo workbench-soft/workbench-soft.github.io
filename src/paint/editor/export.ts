@@ -11,11 +11,10 @@ import { say } from './tool-settings.js';
 import { createExportController } from '../../../public/paint/modules/export-controller.js';
 import { saveBlobForDocument } from './download-blob.js';
 
-
 export function initializeExport() {
   ui.exporter = createExportController({
     $,
-    eventTarget: document,
+    eventTarget: surfaces.stage.ownerDocument,
     image: surfaces.image,
     makeCanvas,
     maxPixels: localPhotoPixels,
