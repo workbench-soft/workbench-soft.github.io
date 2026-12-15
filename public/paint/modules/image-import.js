@@ -9,12 +9,13 @@ export async function importImageFile(file, asLayer, ports) {
   if (!file || !file.type.startsWith('image/') || ports.busy()) return;
   const generation = ports.generation();
   const current = () => !ports.busy() && generation === ports.generation();
-  const finish = beginImageImportFeedback();
+  const documentSize = ports.documentSize();
+  const finish = beginImageImportFeedback(documentSize.ownerDocument);
   if (!finish) return ports.say('An image is already loading.');
   let url;
   try {
     url = ports.createUrl(file);
-    await waitForImportPaint();
+    await waitForImportPaint(documentSize.ownerDocument);
     if (!current()) return;
     if (file.type === 'image/jpeg') await assertJpegImportSize(file, ports.maxPixels);
     if (!current()) return;
@@ -33,7 +34,7 @@ export async function importImageFile(file, asLayer, ports) {
     }
     if (!current()) return;
     if (asLayer) {
-      const { width, height } = ports.documentSize();
+      const { width, height } = documentSize;
       const canvas = ports.makeCanvas();
       canvas.width = width;
       canvas.height = height;
