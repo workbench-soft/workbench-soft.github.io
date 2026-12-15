@@ -13,23 +13,44 @@ export const ambientCompilerOptions = {
 };
 
 function isLocal(node: ts.Identifier, file: ts.SourceFile, checker: ts.TypeChecker) {
-  return checker.getSymbolAtLocation(node)?.declarations?.some((decl) => decl.getSourceFile() === file);
+  const declarations = checker.getSymbolAtLocation(node)?.declarations ?? [];
+  return declarations.some((decl) => decl.getSourceFile() === file);
 }
 
 function globalBrowserProperty(node: ts.Identifier) {
   const parent = node.parent;
   if (ts.isPropertyAccessExpression(parent) && parent.expression === node) return parent.name.text;
-  if (
-    ts.isElementAccessExpression(parent) &&
-    parent.expression === node &&
-    parent.argumentExpression &&
-    ts.isStringLiteral(parent.argumentExpression)
-  )
-    return parent.argumentExpression.text;
-  return null;
+  const argument =
+    ts.isElementAccessExpression(parent) && parent.expression === node
+      ? parent.argumentExpression
+      : null;
+  return argument && ts.isStringLiteral(argument) ? argument.text : null;
+}
+function globalThisAliases(file: ts.SourceFile, checker: ts.TypeChecker) {
+  const aliases = new Set<ts.Symbol>();
+  const visit = (node: ts.Node) => {
+    if (
+      ts.isVariableDeclaration(node) &&
+      ts.isIdentifier(node.name) &&
+      node.initializer &&
+      ts.isIdentifier(node.initializer)
+    ) {
+      const source = node.initializer;
+      const symbol = checker.getSymbolAtLocation(source);
+      const global = source.text === 'globalThis' && !isLocal(source, file, checker);
+      if (global || (symbol && aliases.has(symbol))) {
+        const target = checker.getSymbolAtLocation(node.name);
+        if (target) aliases.add(target);
+      }
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(file);
+  return aliases;
 }
 
 export function countAmbientBrowserAccesses(file: ts.SourceFile, checker: ts.TypeChecker) {
+  const aliases = globalThisAliases(file, checker);
   let count = 0;
   const visit = (node: ts.Node) => {
     if (ts.isIdentifier(node) && !isLocal(node, file, checker)) {
@@ -37,8 +58,13 @@ export function countAmbientBrowserAccesses(file: ts.SourceFile, checker: ts.Typ
         ['document', 'window'].includes(node.text) &&
         !(ts.isPropertyAccessExpression(node.parent) && node.parent.name === node);
       const property = node.text === 'globalThis' ? globalBrowserProperty(node) : null;
+      const symbol = checker.getSymbolAtLocation(node);
       const throughGlobal = property !== null && ['document', 'window'].includes(property);
-      if (direct || throughGlobal) count++;
+      const throughAlias =
+        !!symbol &&
+        aliases.has(symbol) &&
+        ['document', 'window'].includes(globalBrowserProperty(node) || '');
+      if (direct || throughGlobal || throughAlias) count++;
     }
     ts.forEachChild(node, visit);
   };
@@ -58,7 +84,9 @@ export function ambientBrowserViolations(root: URL, paths: string[]) {
     return count === limit ? [] : [path + ': ' + count + ' direct accesses; baseline ' + limit];
   });
   for (const name of Object.keys(legacy)) {
-    if (!engine.includes(prefix + name)) violations.push('Remove obsolete ambient access baseline: ' + name);
+    if (!engine.includes(prefix + name)) {
+      violations.push('Remove obsolete ambient access baseline: ' + name);
+    }
   }
   return violations;
 }

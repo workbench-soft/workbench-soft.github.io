@@ -15,9 +15,13 @@ it('counts ambient browser globals but excludes local bindings and property name
       'export const bareWindow = window;',
       'export const globalDocument = () => globalThis.document;',
       'export const globalWindow = () => globalThis.window;',
+      'const globals = globalThis;',
+      'const nestedGlobals = globals;',
+      'export const aliasDocument = () => globals.document;',
+      'export const chainedWindow = () => nestedGlobals["window"];',
       `export const bracketDocument = () => globalThis['document'];`,
       `export const bracketWindow = () => globalThis['window'];`,
-      'export function localGlobalThis(globalThis: { document: number }) { return globalThis.document; }',
+      'export function localGlobalThis(globalThis) { return globalThis.document; }',
       'export const members = ({ document: 1, window: 2 }).document;',
     ].join('\n'),
     ts.ScriptTarget.ESNext,
@@ -26,5 +30,5 @@ it('counts ambient browser globals but excludes local bindings and property name
   const host = ts.createCompilerHost(ambientCompilerOptions);
   host.getSourceFile = (path) => (path === name ? source : undefined);
   const program = ts.createProgram([name], ambientCompilerOptions, host);
-  expect(countAmbientBrowserAccesses(source, program.getTypeChecker())).toBe(8);
+  expect(countAmbientBrowserAccesses(source, program.getTypeChecker())).toBe(10);
 });
