@@ -19,7 +19,7 @@ to do next.
 
 1. A first visit opens the landing. The player presses Run preview and watches a ball roll down a ramp into dominoes.
 2. Continue opens the last room or local project. It shows only when one exists.
-3. Campaign opens the map. Sandbox opens a blank workshop. Play together opens a private workshop and its invitation controls.
+3. Campaign opens the map. Main menu offers separate blank 2D and 3D workshops, and badges identify mission and campaign physics modes. Into the Depth is an independent all-3D campaign. Play together opens a private workshop and its invitation controls.
 4. On the map the player picks a chapter, or presses Continue for the last mission played.
 5. Skip for now marks the mission as skipped and opens the next one. The map keeps it playable with a Skipped status.
 6. A win shows stars and run metrics. Next, Replay, Campaign map and Invite a friend follow.

@@ -1978,6 +1978,10 @@
           {
             "name": "Kinetic saved part groups",
             "text": "Right-click selected parts to group or ungroup them. Move the group together or edit one member at a time. Groups stay with the saved workshop."
+          },
+          {
+            "name": "Kinetic 2D and 3D worlds",
+            "text": "Choose a separate 2D or 3D sandbox. Mission and campaign badges identify the physics mode; Into the Depth contains only spatial missions."
           }
         ]
       }

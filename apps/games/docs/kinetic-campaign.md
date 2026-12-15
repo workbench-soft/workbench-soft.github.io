@@ -6,6 +6,10 @@ difficulty or concept, and filter completed or unfinished missions. The original
 mission selector remains available for every published authored mission,
 including catalogue examples and earlier mission versions.
 
+## World type
+
+The main menu offers separate **Free workshop 2D** and **Free workshop 3D** entries. Mission cards and campaign routes show the real physics mode; mixed routes show 2D / 3D. Choose **Into the Depth** for six spatial missions without planar levels. The editor header keeps the mode visible independently of camera rotation. In 3D, choose a projection or drag in perspective; use the height handle, Shift + wheel or Page Up / Page Down for height and the Inspector for exact XYZ coordinates.
+
 ## Chapters
 
 | Chapter           | Missions | Main idea                                                           |
