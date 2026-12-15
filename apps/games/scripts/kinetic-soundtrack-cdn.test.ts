@@ -30,6 +30,22 @@ describe('Production campaign soundtrack CDN', () => {
     await expect(verifySoundtrackCdn(fetcher)).rejects.toThrow('48 recordings');
   });
 
+  it('rejects incomplete pairs before probing tracks even with 48 recordings', async () => {
+    const names = [...tracks.slice(0, 47), 'unpaired-v2.abcdef123456.m4a'];
+    const fetcher = vi.fn<typeof fetch>().mockResolvedValue(manifest(names));
+    await expect(verifySoundtrackCdn(fetcher)).rejects.toThrow();
+    expect(fetcher).toHaveBeenCalledTimes(1);
+  });
+
+  it('rejects recordings without cross-origin access even if the manifest is public', async () => {
+    const fetcher = vi
+      .fn<typeof fetch>()
+      .mockImplementation(async (input) =>
+        String(input).endsWith('playlist.json') ? manifest() : new Response('x', { status: 206 }),
+      );
+    await expect(verifySoundtrackCdn(fetcher)).rejects.toThrow('Soundtrack CORS');
+  });
+
   it('rejects inaccessible cross-origin music', async () => {
     const fetcher = vi.fn<typeof fetch>().mockResolvedValue(new Response('{}'));
     await expect(verifySoundtrackCdn(fetcher)).rejects.toThrow('Soundtrack CORS');
