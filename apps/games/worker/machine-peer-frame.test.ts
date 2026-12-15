@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import type { Peer } from './machine-peer-access.ts';
+import { activePeer, type Peer } from './machine-peer-access.ts';
 import { acceptFrameAck, sendPeerMessage } from './machine-peer-frame.ts';
 import { MAX_UNACKED_FRAMES } from './machine-frame-window.ts';
 
@@ -29,7 +29,7 @@ describe('Kinetic frame acknowledgement window', () => {
     const legacy = socket(false);
     const frame = JSON.stringify({ t: 'frame', live: [] });
     for (let count = 1; count <= 40; count++) {
-      sendPeerMessage(stalled.ws, frame, true);
+      if (activePeer(stalled.ws)) sendPeerMessage(stalled.ws, frame, true);
       sendPeerMessage(healthy.ws, frame, true);
       sendPeerMessage(legacy.ws, frame, true);
       if (count % 4 === 0) acceptFrameAck(healthy.ws, healthy.state(), { count });
