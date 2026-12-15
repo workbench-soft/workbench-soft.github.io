@@ -1,5 +1,9 @@
 type Bounds = { x: number; y: number; w: number; h: number };
-export type Original = { canvas: HTMLCanvasElement; bounds: Bounds; matrix: [number, number, number, number, number, number] };
+export type Original = {
+  canvas: HTMLCanvasElement;
+  bounds: Bounds;
+  matrix: [number, number, number, number, number, number];
+};
 export type Ports = {
   busy(): boolean;
   generation(): unknown;
