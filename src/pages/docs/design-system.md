@@ -56,6 +56,14 @@ Editors keep the canvas primary and collapse secondary panels before they squeez
 
 Each screen has a clear scroll owner. Nested panels scroll only when they are genuinely independent, and sticky controls never cover the focused field or essential content. Responsive reviews check 320, 390, 768 and 1280 CSS px where supported, plus intermediate widths, fit boundaries, large text, translations, RTL, orientation, keyboard and safe-area states. A single desktop screenshot does not prove that a layout works.
 
+## Motion and feedback
+
+Motion communicates what changed, where it came from and what the person can do next. Small control-state changes use the shortest transitions; menus and bounded panels use a slightly longer transition; larger context changes remain brief. Motion never delays an action or hides its result.
+
+Loading feedback reflects real work: determinate progress is used only when progress can be measured, while unknown-duration work uses an honest busy state. Existing content stays visible when it is safe to do so, and errors that need action remain available until resolved.
+
+Reduced-motion settings remove nonessential movement without removing state changes, focus, progress or confirmation. Transitions can be interrupted by new input, and the latest user action always wins. Interface motion avoids decorative loops, surprise bounce and layout shifts.
+
 ## Themes and product identity
 
 Products may keep a distinct brand palette, but it must map the same semantic roles: canvas, surfaces, text, borders, accent, focus and status. Themes cannot change shared control sizes, spacing, typography roles, focus geometry or interaction behavior. Each theme is checked for contrast across real component states, not just color swatches. System appearance and platform high-contrast settings remain respected, and switching themes must not discard the current task.
