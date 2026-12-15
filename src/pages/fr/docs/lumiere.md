@@ -37,3 +37,8 @@ Sous Android, changer d’application ou verrouiller l’écran ne met plus auto
 Sur Android, la musique et les livres audio se mettent en pause lorsqu’une capture du microphone est détectée. La lecture reprend après la fin de la capture et de la perte temporaire de focus audio, sauf si vous l’avez mise en pause ou arrêtée. La reconnaissance utilisant le format mono à 16 kHz du détecteur partagé de mots d’activation dépend du focus audio. Aucun échantillon audio ni identité des applications qui enregistrent n’est recueilli.
 
 Dans la prochaine version, la recherche du morceau en cours actualise la liste des fichiers si nécessaire. Sur iPhone, l’écran Musique affiche aussi un morceau ouvert hors de la bibliothèque et permet de le retrouver sans relancer la lecture.
+
+
+## Fond de couverture des chapitres audio
+
+Lorsqu’un livre possède une couverture, la liste des chapitres l’affiche en arrière-plan, avec une faible opacité. L’image reste fixe lors du changement de chapitre, ne reçoit pas le focus et disparaît si son chargement échoue. Sans couverture, l’arrière-plan habituel reste affiché. Disponible sur Android, Google TV, LG webOS et ordinateur.

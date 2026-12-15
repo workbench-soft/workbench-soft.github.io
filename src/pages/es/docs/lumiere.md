@@ -37,3 +37,8 @@ Cambiar aplicaciones o bloquear Android ya no pausa el vídeo automáticamente. 
 En Android, la música y los audiolibros se pausan al detectar una grabación del micrófono. Se reanudan cuando terminan la grabación y la pérdida temporal del foco de audio, salvo que hayas pausado o detenido la reproducción. El reconocimiento que usa el formato mono de 16 kHz del detector compartido de palabras de activación depende del foco de audio. No se recopilan muestras de audio ni identidades de las aplicaciones que graban.
 
 En la próxima versión, localizar la canción actual actualiza la lista de archivos si está desfasada. En iPhone, la pantalla Música también muestra una canción abierta fuera de la biblioteca y permite localizarla sin reiniciar la reproducción.
+
+
+## Fondo de portada de los capítulos del audiolibro
+
+Si el libro tiene portada, la lista de capítulos la muestra como fondo tenue detrás de las filas. La imagen permanece fija al cambiar de capítulo, no recibe el foco y se oculta si no se puede cargar. Si no hay portada, se mantiene el fondo habitual. Disponible en Android, Google TV, LG webOS y escritorio.

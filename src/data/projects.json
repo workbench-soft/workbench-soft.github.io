@@ -1496,7 +1496,7 @@
           },
           {
             "name": "Controls",
-            "text": "The audiobook player has labelled 5, 10 and 30 second seek controls, separate chapter Previous/Next buttons and previous/next book actions. Chapter and book changes require confirmation; time jumps are immediate. Playback speed, shuffle, repeat and local player volume persist separately from system volume."
+            "text": "The audiobook player has labelled 5, 10 and 30 second seek controls, separate chapter Previous/Next buttons and previous/next book actions. Chapter and book changes require confirmation; time jumps are immediate. Playback speed, shuffle, repeat and local player volume persist separately from system volume. Audiobook chapter lists also show the book cover faintly behind the rows, fixed while chapters change and hidden when artwork is unavailable."
           },
           {
             "name": "Updates",

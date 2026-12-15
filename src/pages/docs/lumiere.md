@@ -43,3 +43,8 @@ On Android, switching apps or locking the screen no longer automatically pauses 
 On Android, music and audiobooks pause during detected microphone capture. They resume only when recording and transient audio focus loss end, unless you paused or stopped playback. Recognition using the shared wake listener’s 16 kHz mono format relies on audio focus. No audio samples or recording-app identities are collected.
 
 In the next release, locating the current song refreshes an outdated file list when necessary. On iPhone, the Music screen also shows an opened song outside the library and can jump to it without restarting playback.
+
+
+## Audiobook chapter backdrop
+
+When a book has cover artwork, the chapter list displays it as a faint background behind the rows. The image stays fixed while you move between chapters, does not receive focus and is hidden if it cannot be loaded. A book without artwork keeps the normal background. The same behavior is available on Android, Google TV, LG webOS and desktop.
