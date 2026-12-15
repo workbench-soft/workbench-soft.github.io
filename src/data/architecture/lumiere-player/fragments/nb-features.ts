@@ -32,7 +32,7 @@ const features: Arch['features'] = {
   'MusicBrainz and YouTube':
     'MusicBrainz navngir sangene, artistene og albumene. yt-dlp kjører i Python gjennom Chaquopy og henter lyden fra YouTube, i APK-en fra GitHub.',
   Audiobooks:
-    'Skanningen grupperer lydfiler til bøker ut fra OPF-metadata, tagger og mappenavn. Android BookScreen og den delte webOS-/skrivebordsspilleren viser omslag, kapittelliste og samlet fremdrift. Innebygde kapittelmarkører brukes når de finnes; ellers er hver lydfil et kapittel. Kapittellinjen søker bare innenfor gjeldende kapittel; fremdriften for hele boka er skrivebeskyttet. Bytte til forrige/neste kapittel eller bok krever bekreftelse, og lagrede posisjoner gjenopptas.',
+    'Skanningen grupperer lydfiler til bøker ut fra OPF-metadata, tagger og mappenavn. Android BookScreen og den delte webOS-/skrivebordsspilleren viser omslag, kapittelliste og samlet fremdrift. Innebygde kapittelmarkører brukes når de finnes; ellers er hver lydfil et kapittel. Kapittellinjen søker bare innenfor gjeldende kapittel; fremdriften for hele boka er skrivebeskyttet. Bytte til forrige/neste kapittel eller bok krever bekreftelse, og lagrede posisjoner gjenopptas. På Android og Google TV oppdaterer kapittelmarkører som oppdages sent listen uten å starte avspillingen på nytt. På Android, Google TV, webOS og skrivebord spoles ikke boka tilbake når den eneste gjeldende kapittelraden velges.',
   'Video library':
     'Skanningen lagrer bare stien til hver video i SQLite. En tolker leser serie, sesong og episode fra navnene, og Wikidata legger til andre navn. Telefonen leser og skriver filmdataene til LG-TV-en i en fil ved siden av filmene på NAS-en, over SMB med smbj.',
   'Find tabs':

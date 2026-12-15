@@ -18,7 +18,7 @@ Standalone films and audiobooks retain their normal resume behavior. To remove a
 
 ## Audiobook controls
 
-Open Audiobooks. The current book appears as a larger resume card. Open a book to see its chapters. Embedded chapter markers are used when available; otherwise the audio files are chapters. Select a chapter to start at its beginning.
+Open Audiobooks. The current book appears as a larger resume card. Open a book to see its chapters. Embedded chapter markers are used when available; otherwise the audio files are chapters. Select a chapter from the list to start at its beginning. On Android and Google TV, late chapter markers update the list without restarting playback. On Android, Google TV, webOS and desktop, selecting the only current chapter row does not rewind the book.
 
 The chapter timeline seeks only within the current chapter; the whole-book bar shows read-only progress. On webOS, unknown chapter lengths may be estimated. Labelled controls jump backward or forward by 5, 10 or 30 seconds, or move between chapters and books. Chapter and book changes request confirmation; time jumps are immediate.
 

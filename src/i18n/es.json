@@ -2017,7 +2017,7 @@
             ],
             [
               "Audiolibros",
-              "Cada libro se abre en un reproductor dedicado con portada, lista de capítulos y progreso total. Se usan las marcas integradas si existen; si no, cada archivo de audio es un capítulo. La línea de tiempo del capítulo solo permite buscar dentro del capítulo actual; la barra del libro solo muestra el progreso total. Cambiar de capítulo o libro pide confirmación; la reproducción continúa desde la posición guardada."
+              "Cada libro se abre en un reproductor dedicado con portada, lista de capítulos y progreso total. Se usan las marcas integradas si existen; si no, cada archivo de audio es un capítulo. La línea de tiempo del capítulo solo permite buscar dentro del capítulo actual; la barra del libro solo muestra el progreso total. Cambiar de capítulo o libro pide confirmación; la reproducción continúa desde la posición guardada. En Android y Google TV, las marcas de capítulo detectadas con retraso actualizan la lista sin reiniciar la reproducción. En Android, Google TV, webOS y escritorio, seleccionar la única fila del capítulo actual no rebobina el libro."
             ],
             [
               "Videoteca",

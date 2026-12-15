@@ -2035,7 +2035,7 @@
             ],
             [
               "Hörbücher",
-              "Jedes Buch öffnet in einem eigenen Player mit Cover, Kapitelliste und Gesamtfortschritt. Eingebettete Kapitelmarken werden verwendet, sonst gilt jede Audiodatei als Kapitel. Die Kapitelleiste springt nur innerhalb des aktuellen Kapitels; die Buchleiste zeigt nur den Gesamtfortschritt. Kapitel- und Buchwechsel erfordern Bestätigung; die Wiedergabe setzt an der gespeicherten Stelle fort."
+              "Jedes Buch öffnet in einem eigenen Player mit Cover, Kapitelliste und Gesamtfortschritt. Eingebettete Kapitelmarken werden verwendet, sonst gilt jede Audiodatei als Kapitel. Die Kapitelleiste springt nur innerhalb des aktuellen Kapitels; die Buchleiste zeigt nur den Gesamtfortschritt. Kapitel- und Buchwechsel erfordern Bestätigung; die Wiedergabe setzt an der gespeicherten Stelle fort. Auf Android und Google TV aktualisieren verspätet erkannte Kapitelmarken die Liste ohne Neustart der Wiedergabe. Auf Android, Google TV, webOS und dem Desktop spult die Auswahl der einzigen aktuellen Kapitelzeile das Buch nicht zurück."
             ],
             [
               "Videothek",

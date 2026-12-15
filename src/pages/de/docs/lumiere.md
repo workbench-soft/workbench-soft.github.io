@@ -16,7 +16,7 @@ Serie oder Staffel öffnen, um Folgen zu sehen; ein Ordner startet keine Wiederg
 
 ## Hörbücher
 
-Das aktuelle Buch erscheint als große Fortsetzungskarte. Kapitelmarken werden verwendet, sonst die Audiodateien. Kapitelwahl beginnt am Kapitelanfang.
+Das aktuelle Buch erscheint als große Fortsetzungskarte. Kapitelmarken werden verwendet, sonst die Audiodateien. Die Kapitelwahl startet am Kapitelanfang. Auf Android und Google TV aktualisieren verspätet erkannte Kapitelmarken die Liste ohne Neustart der Wiedergabe. Auf Android, Google TV, webOS und dem Desktop spult die Auswahl der einzigen aktuellen Kapitelzeile das Buch nicht zurück.
 
 Die Kapitel-Zeitleiste lässt sich nur innerhalb des aktuellen Kapitels verschieben; die Buchleiste zeigt nur den Gesamtfortschritt. webOS kann unbekannte Kapitellängen schätzen. Beschriftete Tasten springen 5, 10 oder 30 Sekunden zurück oder vor oder wechseln zwischen Kapiteln und Büchern. Kapitel- und Buchwechsel erfordern Bestätigung; Zeitsprünge nicht.
 

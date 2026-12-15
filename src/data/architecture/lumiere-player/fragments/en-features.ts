@@ -32,7 +32,7 @@ const features: Arch['features'] = {
   'MusicBrainz and YouTube':
     'MusicBrainz names the songs, artists and albums. yt-dlp runs in Python through Chaquopy and plays their sound from YouTube, in the GitHub APK.',
   Audiobooks:
-    'The scan groups audio files into books using OPF metadata, tags and folder names. Android BookScreen and the shared webOS/desktop book player show the cover, chapter list and whole-book progress. Embedded chapter markers are used when available; otherwise each audio file is a chapter. The chapter timeline seeks only within the current chapter; the whole-book progress indicator is read-only. Previous/next chapter and book actions require confirmation, and saved positions resume.',
+    'The scan groups audio files into books using OPF metadata, tags and folder names. Android BookScreen and the shared webOS/desktop book player show the cover, chapter list and whole-book progress. Embedded chapter markers are used when available; otherwise each audio file is a chapter. The chapter timeline seeks only within the current chapter; the whole-book progress indicator is read-only. Previous/next chapter and book actions require confirmation, and saved positions resume. On Android and Google TV, late chapter markers update the list without restarting playback. On Android, Google TV, webOS and desktop, the single current chapter row does not rewind the book when selected.',
   'Video library':
     'The scan keeps only the path of each video in SQLite. A parser reads the show, season and episode from the names, and Wikidata adds their other names. The phone reads and writes the film facts of the LG TV in a file beside the films on the NAS, over SMB with smbj.',
   'Find tabs':
