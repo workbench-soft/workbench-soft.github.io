@@ -11,7 +11,8 @@ function describe(node: HTMLButtonElement, label: string, pressed: boolean) {
 }
 
 export function createLayerList(list: HTMLElement, actions: LayerActions) {
-  const ownerDocument = list.ownerDocument, rows = new Map<number, ReturnType<typeof create>>();
+  const ownerDocument = list.ownerDocument,
+    rows = new Map<number, ReturnType<typeof create>>();
   let dragged: number | null = null;
   function create(id: number) {
     const row = ownerDocument.createElement('div');
