@@ -18,10 +18,15 @@ export function globalBrowserProperty(node: ts.Identifier) {
 export function globalThisAliases(file: ts.SourceFile, checker: ts.TypeChecker) {
   const aliases = new Set<ts.Symbol>();
   const visit = (node: ts.Node) => {
-    if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name) && ts.isIdentifier(node.initializer)) {
+    if (
+      ts.isVariableDeclaration(node) &&
+      ts.isIdentifier(node.name) &&
+      ts.isIdentifier(node.initializer)
+    ) {
       const source = node.initializer;
       const symbol = checker.getSymbolAtLocation(source);
-      if ((source.text === 'globalThis' && !isLocal(source, file, checker)) || (symbol && aliases.has(symbol))) {
+      const global = source.text === 'globalThis' && !isLocal(source, file, checker);
+      if (global || (symbol && aliases.has(symbol))) {
         const target = checker.getSymbolAtLocation(node.name);
         if (target) aliases.add(target);
       }
