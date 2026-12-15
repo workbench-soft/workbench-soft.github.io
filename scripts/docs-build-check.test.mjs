@@ -5,12 +5,10 @@ import { dirname, join } from 'node:path';
 import test from 'node:test';
 import { checkGuideBuild, checkGuidePage, guideUrl, languages } from './docs-build-check.mjs';
 
-const languageLinks = (slug) => languages.map((lang) =>
-  `<a href="${guideUrl(lang, slug)}">${lang}</a>`).join('');
+const languageLinks = (slug) => languages.map((lang) => `<a href="${guideUrl(lang, slug)}">${lang}</a>`).join('');
 
 function fixturePage(lang, slug, includeIndex = false) {
-  return `<html><body>${languageLinks(slug)}${includeIndex ?
-    `<a href="${guideUrl(lang, 'paint')}">Paint</a>` : ''}
+  return `<html><body>${languageLinks(slug)}${includeIndex ? `<a href="${guideUrl(lang, 'paint')}">Paint</a>` : ''}
     <a href="#first">First</a><a href="#second">Second</a>
     <h2 id="first">First</h2><h2 id="second">Second</h2>
     <img src="/_astro/example.png" alt="Example"></body></html>`;
@@ -25,8 +23,7 @@ test('verifies all built localized guides and flags missing pages and image asse
     writeFileSync(join(source, 'docs/paint.md'), '# Paint');
     for (const lang of languages) {
       for (const slug of ['index', 'paint']) {
-        const file = join(dist, lang === 'en' ? '' : lang, 'docs',
-          slug === 'index' ? '' : slug, 'index.html');
+        const file = join(dist, lang === 'en' ? '' : lang, 'docs', slug === 'index' ? '' : slug, 'index.html');
         mkdirSync(dirname(file), { recursive: true });
         writeFileSync(file, fixturePage(lang, slug, slug === 'index'));
       }
@@ -46,7 +43,8 @@ test('verifies all built localized guides and flags missing pages and image asse
 });
 
 test('detects broken language and section links', () => {
-  const html = fixturePage('en', 'paint').replace('href="/ja/docs/paint/"', 'href="/404/"')
+  const html = fixturePage('en', 'paint')
+    .replace('href="/ja/docs/paint/"', 'href="/404/"')
     .replace('href="#second"', 'href="#bad"');
   const errors = checkGuidePage(html, { lang: 'en', slug: 'paint', slugs: ['paint'], distDir: '/tmp' });
   assert.ok(errors.some((error) => error.includes('language link /ja/docs/paint/')));

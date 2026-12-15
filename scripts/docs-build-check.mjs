@@ -3,8 +3,7 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 export const languages = ['en', 'ru', 'de', 'fr', 'es', 'zh', 'ja', 'ko', 'nb'];
-export const guideUrl = (lang, slug) =>
-  `/${lang === 'en' ? '' : `${lang}/`}docs/${slug === 'index' ? '' : `${slug}/`}`;
+export const guideUrl = (lang, slug) => `/${lang === 'en' ? '' : `${lang}/`}docs/${slug === 'index' ? '' : `${slug}/`}`;
 
 export function checkGuidePage(html, { lang, slug, slugs, distDir }) {
   const errors = [];
@@ -41,8 +40,7 @@ export function checkGuideBuild(sourceDir = 'src/pages', distDir = 'dist') {
   const errors = [];
   for (const lang of languages) {
     for (const slug of ['index', ...slugs]) {
-      const file = join(distDir, lang === 'en' ? '' : lang, 'docs',
-        slug === 'index' ? '' : slug, 'index.html');
+      const file = join(distDir, lang === 'en' ? '' : lang, 'docs', slug === 'index' ? '' : slug, 'index.html');
       if (!existsSync(file)) {
         errors.push(`missing page ${guideUrl(lang, slug)}`);
         continue;
