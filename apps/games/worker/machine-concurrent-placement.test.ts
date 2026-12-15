@@ -12,9 +12,9 @@ import {
 import { MachineRoomSession } from './machine-room-session.ts';
 import { RoomQueue } from './machine-room-queue.ts';
 
-function placement(session: MachineRoomSession, id: string) {
+function placement(session: MachineRoomSession, id: string, x = 100) {
   return {
-    ...historyEnvelope(session, { t: 'put', part: { id, kind: 'ball', x: 100, y: 100, a: 0 } }),
+    ...historyEnvelope(session, { t: 'put', part: { id, kind: 'ball', x, y: 100, a: 0 } }),
     allowConcurrentPlacement: true as const,
   };
 }
@@ -24,7 +24,7 @@ describe('Kinetic free co-op concurrent placement', () => {
     const { session, storage } = await historyRoom();
     const queue = new RoomQueue();
     const a = placement(session, 'concurrent-a');
-    const b = placement(session, 'concurrent-b');
+    const b = placement(session, 'concurrent-b', 180);
     const strict = { ...placement(session, 'strict-c'), allowConcurrentPlacement: undefined };
     const results = await Promise.all([
       queue.run(() => session.versionedEdit(a, HISTORY_ACTOR)),
