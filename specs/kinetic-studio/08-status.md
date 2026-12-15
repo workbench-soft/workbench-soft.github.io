@@ -1212,9 +1212,28 @@ Further confirmed main merges and deployments:
   Main Games / Pages: 47244056713 / 47244056611.
 - #749: smoke architecture regression fixed; main Games / Pages
   47243148322 / 47243148375.
-- #757: gameplay-rule-bound checkpoints and replay engine v29;
+- #757: checkpoints bind gameplay rules and replay-engine identity;
   merge `4f380f160e934df6473c8ec02778f4972e94d57c`.
-  Main Games / Pages: 47244435285 / 47244435057.
+  Main Games / Pages: 47244435285 / 47244435057. Current engine:
+  `kinetic-planck-1.5.1-replay-v37-distinct-route-contacts`.
+
+Further W02 merges and cumulative main evidence (2026-12-14):
+
+- #740: mission revision and solver identity across campaign namespaces;
+  main Games 47246171814 and Pages 47246171874 passed.
+- #760: exact-route revisions for historical challenges; main Games
+  47245945189 and Pages 47245945161 passed.
+- #761: exact-ID revisions for powered and circuit missions; main Games
+  47246482614 and Pages 47246482615 passed.
+- #762: exact routes for nine mechanical and logic missions; main Games
+  47581319009 and Pages 47581319043 passed.
+- #1569/#1585: durable `room-round-v1` record and W09 room-policy alignment.
+  Main Games 48700664627, Pages 48700664795, W04 browser engines
+  48700664622, private mission acceptance 48700664677 and deploy
+  149701403142 passed on commit `d172190f`.
+- #2213: append-only exact-route revisions for the remaining uniquely
+  resolvable legacy goals; adds 56 revisions and leaves four ambiguous
+  missions unchanged. Main verification is pending.
 
 Acceptance and ownership boundaries:
 
@@ -1231,33 +1250,41 @@ Acceptance and ownership boundaries:
   #657 passed CI and is advisory for committed geometry.
   Finite-state/force and collision-exemption regressions remain ongoing
   requirements as W03/W04 extend the catalogue.
-- C04: current authored corpus verified twice through the authoritative
-  solver; first 100 published seeds in each of the three legacy
-  generated namespaces verified with strict regression coverage. Stable seed ranges and authored IDs preserved.
-  Versioned failure recipes include bounded episode traces. Exact
-  ID/port evidence supports ordered routes, duration and forbidden
-  events. Named SET/RESET recipes and single-instance editable roles
-  now have authoritative acceptance tests using player UUIDs; roles
-  also resolve in exact contact/powered routes. V3 low-input evidence
-  and installed intermediate rotor paths are verified. Multiple same-kind
-  editable roles bind to distinct initial placement zones (#731). Measured directed rotational power
-  is available for gear/belt axle evidence with isolated V4 diagnostics;
+- C04: the current authored corpus uses the authoritative solver; the first
+  100 seeds in each legacy generated namespace have strict regression
+  coverage. W06 separately verifies the V2 corpus. Stable seed ranges and
+  authored IDs stay intact. Versioned failure recipes include bounded traces.
+  Exact ID/port evidence supports ordered routes, duration and forbidden
+  events. Named SET/RESET recipes and single-instance roles have authoritative
+  acceptance tests with player UUIDs. Same-kind roles bind to distinct initial
+  zones (#729/#731). Directed rotational power supports gear/belt axle evidence;
   linear power measurement is not implemented.
-  Legacy kind-based goals still exist. Their migration
-  must preserve historical mission behavior and completion credit.
-  Server generated level selection and private fork require reference
-  verification (#715). Remaining offline/publication paths and V2 generator
-  integration require W06/W12.
-  Bounded alternative search and custom authoring validation remain
-  dependent on W06/W12.
-- W09/W10: parameter signatures, edit envelopes, room/backup schemas
-  and checkpoint compatibility share validation and tested roundtrips.
-  Checkpoints bind gameplay rules and engine version (#757); incompatible
-  paused runs restart with the saved blueprint retained. Historical solver
-  execution is not implemented. Durable progress integration remains open.
-- Production: the cumulative workflow runs above passed; manual
-  production/device acceptance and final cumulative deployment
-  remain unverified.
+  Legacy kind-only goals remain on their historical IDs to preserve behavior
+  and credit. #760–#762 append exact-route revisions. PR #2213 adds 56 more
+  revisions where each route maps to one locked part or one inventory-limited
+  editable role. Four cases remain ambiguous: `-5` The twins, `-165`
+  Continuous downhill handoff, `-314` Steel chain bead workshop and `-315`
+  Iron chain bead workshop. Their role assignments require explicit initial
+  placement zones and a verified reference. The new variants retain the
+  original solutions and join the all-authored reference corpus.
+  Server-generated level selection and private forks require reference
+  verification (#715). Offline/publication paths and V2 generator integration
+  belong to W06/W12. Bounded alternative search and custom authoring validation
+  remain with W06/W12.
+- W09/W10: parameter signatures, edit envelopes, room/backup schemas and
+  checkpoint compatibility share validation and tested roundtrips. #740
+  persists mission revision and solver identity in room and personal credits
+  across campaign namespaces. #1569/#1585 persist `room-round-v1` and align
+  it with W09 room policy. #757 binds checkpoints to gameplay rules and the
+  replay engine. Incompatible paused runs restart with the saved blueprint
+  retained. Historical solver execution remains unimplemented; old credits
+  stay preserved as historical rather than being reverified.
+- Production: main commit `d172190f` deployed successfully through Games
+  48700664627 / deploy 149701403142; Pages 48700664795 passed. This release
+  contains #740, #760–#762 and #1569/#1585. PR #2213 still needs its own
+  main checks, deployment and live source-marker verification. The latest
+  browser catalogue failure 48700664701 timed out in the W18 depth smoke;
+  it does not fail the Games deployment.
 
 W02 remains PARTIAL. Do not close #380 until the open normative criteria
 and relevant integration/production acceptance are verified.
