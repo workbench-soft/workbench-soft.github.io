@@ -1262,7 +1262,8 @@ Acceptance and ownership boundaries:
   Legacy kind-only goals remain on their historical IDs to preserve behavior
   and credit. #760–#762 append exact-route revisions. PR #2213 adds 56 more
   revisions where each route maps to one locked part or one inventory-limited
-  editable role. Four cases remain ambiguous: `-5` The twins, `-165`
+  editable role. Three pneumatic missions already use explicit event evidence
+  and role bindings. Four cases remain ambiguous: `-5` The twins, `-165`
   Continuous downhill handoff, `-314` Steel chain bead workshop and `-315`
   Iron chain bead workshop. Their role assignments require explicit initial
   placement zones and a verified reference. The new variants retain the
