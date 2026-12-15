@@ -16,7 +16,7 @@ Serie oder Staffel öffnen, um Folgen zu sehen; ein Ordner startet keine Wiederg
 
 ## Hörbücher
 
-Das aktuelle Buch erscheint als große Fortsetzungskarte. Kapitelmarken werden verwendet, sonst die Audiodateien. Kapitelwahl beginnt am Kapitelanfang. Buch- und Kapitelzeitleisten sind unabhängig; webOS kann unbekannte Längen schätzen. Gepaarte Tasten springen 10/30 Sekunden oder zwischen Kapiteln/Büchern. Kapitel- und Buchwechsel erfordern Bestätigung; Zeitsprünge nicht.
+Die Kapitel-Zeitleiste lässt sich nur innerhalb des aktuellen Kapitels verschieben; die Buchleiste zeigt nur den Gesamtfortschritt. webOS kann unbekannte Kapitellängen schätzen. Beschriftete Tasten springen 5, 10 oder 30 Sekunden zurück oder vor oder wechseln zwischen Kapiteln und Büchern. Kapitel- und Buchwechsel erfordern Bestätigung; Zeitsprünge nicht.
 
 ## Suchlauf mit unverändertem Hauptbild
 
