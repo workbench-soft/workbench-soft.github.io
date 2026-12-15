@@ -179,6 +179,13 @@
 - **Paths:** `apps/games/src/kinetic/spatial/stroke-draft-commit.ts` and its colocated test. Cover creation, replacement at exhausted count, aggregate material, terrain rejection, incomplete or invalid drafts and immutable inputs.
 - **Limits:** only a pre-submit proposal. Part IDs, revisions, permissions, inter-stroke tolerance and sockets still require the authoritative command pipeline. No live UI, save format or history change.
 
+### SW-C05: Reopen a posed stroke for editing (package C)
+
+- **State:** implemented in [#2367](https://github.com/workbench-soft/workbench-soft.github.io/pull/2367). Depends on SW-C01, SW-C03 and SW-C04. Baseline: `69f2b7f7`. Pinned Oxfmt and Oxlint passed on all three code files. Nine isolated Node tests passed against the actual geometry and pose modules (five new, four existing). Full Vitest, main build and production remain unverified.
+- **Contract:** reopen a version 1 placement as world-space draft nodes, retaining its original local frame and roll. With no edits, serialize the exact original pose, origin and local nodes. Plane changes cannot alter the shape. A roll-only edit preserves local coordinates; moving the first node rebases all other nodes without moving them in world space.
+- **Paths:** `apps/games/src/kinetic/spatial/stroke-draft.ts`, `stroke-draft-frame.ts` and `stroke-draft-frame.test.ts`. Test nontrivial rotation, exact mesh round-trip, node and origin edits, roll-only edits, immutable input and malformed frames. New drafts keep their existing identity-pose contract.
+- **Limits:** internal draft math only; the shared compiler and placement admission still judge buildability. Live controls, history, persistence and release acceptance remain separate.
+
 ### Проверки для исполнителей
 
 В `apps/games` выполнить `pnpm test` с фильтром затронутых модулей, `pnpm typecheck` и `pnpm test:kinetic-browser`. После изменения каталога выполнить `pnpm generate:kinetic-missions`, проверить diff, затем `pnpm build`. Для каждой новой задачи запускать `verifyReference` с целой сборкой, пустым полем, удалением каждой существенной детали и смещением на ±4 px по каждой свободной оси. Привязка может поглощать смещение. Если запасная деталь не нужна для победы, это отмечают в эталоне. Записать ревизию, ID миссии, вариант чертежа, первый такт расхождения, исход и допустимое окно. Отдельно проверить старый набор W17 и планарные сохранения.

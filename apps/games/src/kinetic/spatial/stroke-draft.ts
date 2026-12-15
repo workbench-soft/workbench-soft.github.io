@@ -7,12 +7,14 @@ import {
   type SpatialStroke,
   type StrokeNode,
 } from '../../shared/spatial-stroke/stroke-types.ts';
+import { draftLocalNodes, type StrokeDraftFrame } from './stroke-draft-frame.ts';
 
 export type StrokePlane = 'xy' | 'xz' | 'yz';
 export type StrokeDraft = Readonly<{
   profile: string;
   nodes: readonly StrokeNode[];
   plane: Readonly<{ axes: StrokePlane; anchor: V3 }>;
+  frame?: StrokeDraftFrame;
 }>;
 export type StrokeDraftPlacement = { stroke: SpatialStroke; origin: V3; pose: Quat };
 
@@ -57,7 +59,7 @@ export function removeLastStrokeNode(draft: StrokeDraft): StrokeDraft {
   return draft.nodes.length ? { ...draft, nodes: draft.nodes.slice(0, -1) } : draft;
 }
 
-/** Produce a world-aligned local stroke. Geometry, inventory and terrain still require admission. */
+/** Preserve the local frame of an existing stroke; new drafts use the world axes. */
 export function strokeDraftPlacement(draft: StrokeDraft): StrokeDraftPlacement | undefined {
   const first = draft.nodes[0];
   if (!first) return undefined;
@@ -65,8 +67,8 @@ export function strokeDraftPlacement(draft: StrokeDraft): StrokeDraftPlacement |
   const stroke: SpatialStroke = {
     version: 1,
     profile: draft.profile,
-    nodes: draft.nodes.map(({ x, y, z, roll }) => nodeAt([x - origin[0], y - origin[1], z - origin[2]], roll)),
+    nodes: draftLocalNodes(draft, origin),
   };
   if (!isSpatialStroke(stroke)) return undefined;
-  return { stroke, origin, pose: [0, 0, 0, 1] };
+  return { stroke, origin, pose: draft.frame ? [...draft.frame.pose] : [0, 0, 0, 1] };
 }
