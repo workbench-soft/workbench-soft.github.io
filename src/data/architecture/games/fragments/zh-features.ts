@@ -17,6 +17,8 @@ const features: Arch['features'] = {
   'Kinetic friction clutches': '物理引擎限制离合器轴处每条皮带传递的扭矩；超载允许打滑，脱开时移除耦合。',
   'Kinetic mechanical parts': 'Planck 的碰撞形状确定通道开口，原生关节限制弹簧缓冲器的行程。',
   'Kinetic saved part groups': '蓝图会保存零件、连接和组成员。对组的修改会记入共享房间的编辑历史。',
+  'Kinetic 2D and 3D worlds':
+    '菜单创建所选空间的蓝图。徽标读取任务数据或当前蓝图，房间复制接口使用相应的蓝图架构版本。',
 };
 
 export default features;

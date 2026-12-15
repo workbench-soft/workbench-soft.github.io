@@ -28,6 +28,8 @@ const features: Arch['features'] = {
   'Kinetic mechanical parts': 'Planck의 충돌 형상이 통로의 틈을 정의하고, 관절이 완충판의 이동 범위를 제한합니다.',
   'Kinetic saved part groups':
     '설계도에는 부품과 연결 정보, 그룹 구성이 함께 저장됩니다. 그룹 변경은 공유 방의 편집 기록에 남습니다.',
+  'Kinetic 2D and 3D worlds':
+    '메뉴는 선택한 공간의 설계도를 생성합니다. 배지는 미션 데이터 또는 현재 설계도를 읽고 방 복제 API는 해당 스키마 버전을 사용합니다.',
 };
 
 export default features;

@@ -28,6 +28,8 @@ const features: Arch['features'] = {
   'Kinetic mechanical parts': '通路の開口部には Planck の衝突形状を使い、ジョイントでバンパーの可動範囲を制限します。',
   'Kinetic saved part groups':
     '設計図には部品と接続に加えて、グループの構成も保存されます。グループの変更は共有ルームの履歴に残ります。',
+  'Kinetic 2D and 3D worlds':
+    'メニューは選択した空間の設計図を作成します。バッジはミッションデータまたは現在の設計図を読み取り、ルーム複製APIは対応するスキーマを使います。',
 };
 
 export default features;
