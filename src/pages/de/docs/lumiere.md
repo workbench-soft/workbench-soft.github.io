@@ -16,9 +16,9 @@ Serie oder Staffel öffnen, um Folgen zu sehen; ein Ordner startet keine Wiederg
 
 ## Hörbücher
 
-Die Kapitel-Zeitleiste lässt sich nur innerhalb des aktuellen Kapitels verschieben; die Buchleiste zeigt nur den Gesamtfortschritt. webOS kann unbekannte Kapitellängen schätzen. Beschriftete Tasten springen 5, 10 oder 30 Sekunden zurück oder vor oder wechseln zwischen Kapiteln und Büchern. Kapitel- und Buchwechsel erfordern Bestätigung; Zeitsprünge nicht.
+Das aktuelle Buch erscheint als große Fortsetzungskarte. Kapitelmarken werden verwendet, sonst die Audiodateien. Kapitelwahl beginnt am Kapitelanfang.
 
-## Suchlauf mit unverändertem Hauptbild
+Die Kapitel-Zeitleiste lässt sich nur innerhalb des aktuellen Kapitels verschieben; die Buchleiste zeigt nur den Gesamtfortschritt. webOS kann unbekannte Kapitellängen schätzen. Beschriftete Tasten springen 5, 10 oder 30 Sekunden zurück oder vor oder wechseln zwischen Kapiteln und Büchern. Kapitel- und Buchwechsel erfordern Bestätigung; Zeitsprünge nicht.
 
 Zeitleiste oder Fernbedienung verwenden. Das Hauptvideo bleibt groß am ursprünglichen Bild stehen, während eine separate Vorschau das Zielbild anzeigt, sofern unterstützt. LG webOS zeigt wegen der Decoder-Beschränkung nur die Zielzeit. Am Ende erfolgt ein einzelner Sprung mit Wiederherstellung des vorherigen Wiedergabezustands.
 

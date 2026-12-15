@@ -18,9 +18,9 @@ Standalone films and audiobooks retain their normal resume behavior. To remove a
 
 ## Audiobook controls
 
-The chapter timeline seeks only within the current chapter; the whole-book bar shows read-only progress. On webOS, unknown chapter lengths may be estimated. Labelled controls jump backward or forward by 5, 10 or 30 seconds, or move between chapters and books. Chapter and book changes request confirmation; time jumps are immediate.
+Open Audiobooks. The current book appears as a larger resume card. Open a book to see its chapters. Embedded chapter markers are used when available; otherwise the audio files are chapters. Select a chapter to start at its beginning.
 
-The book and chapter timelines are independent: use the book bar to seek across the entire book, and the chapter bar to move within the current chapter. On webOS unknown chapter lengths may be estimated. The paired controls jump backward or forward by 10 or 30 seconds, or move between chapters and books. Chapter and book changes request confirmation; time jumps are immediate.
+The chapter timeline seeks only within the current chapter; the whole-book bar shows read-only progress. On webOS, unknown chapter lengths may be estimated. Labelled controls jump backward or forward by 5, 10 or 30 seconds, or move between chapters and books. Chapter and book changes request confirmation; time jumps are immediate.
 
 ## Scrub without interrupting the main picture
 

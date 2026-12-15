@@ -16,9 +16,9 @@ Ouvrez une série ou une saison pour parcourir ses épisodes ; un dossier ne lan
 
 ## Livres audio
 
-La barre de chapitre permet de se déplacer uniquement dans le chapitre courant ; la barre du livre affiche seulement la progression totale. webOS peut estimer les durées de chapitre inconnues. Les commandes libellées reculent ou avancent de 5, 10 ou 30 secondes, ou passent d’un chapitre/livre à l’autre. Les changements de chapitre ou de livre demandent confirmation ; les sauts temporels sont immédiats.
+Le livre courant apparaît dans une grande carte de reprise. Ouvrez-le pour ses chapitres : repères intégrés si disponibles, sinon fichiers. Choisir un chapitre lance son début.
 
-## Recherche de position
+La barre de chapitre permet de se déplacer uniquement dans le chapitre courant ; la barre du livre affiche seulement la progression totale. webOS peut estimer les durées de chapitre inconnues. Les commandes libellées reculent ou avancent de 5, 10 ou 30 secondes, ou passent d’un chapitre/livre à l’autre. Les changements de chapitre ou de livre demandent confirmation ; les sauts temporels sont immédiats.
 
 Glissez sur la barre ou utilisez la télécommande. L’image principale reste en taille normale sur sa position initiale ; un aperçu séparé montre la cible si possible. LG webOS affiche l’heure cible plutôt que de solliciter un deuxième décodeur natif. Relâcher effectue un seul saut et restaure l’état lecture/pause précédent.
 

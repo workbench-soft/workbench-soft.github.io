@@ -16,9 +16,9 @@ På Android, Google TV, LG webOS, Windows og macOS åpner du … ved avspillings
 
 ## Lydbøker
 
-Kapittellinjen kan bare søkes innenfor gjeldende kapittel; boklinjen viser bare samlet fremdrift. webOS kan anslå ukjente kapittellengder. Merkede knapper hopper 5, 10 eller 30 sekunder bakover eller fremover, eller går mellom kapitler og bøker. Bytte av kapittel eller bok krever bekreftelse; tidshopp skjer umiddelbart.
+Gjeldende bok vises som et stort fortsettelseskort. Åpne boken for kapitler: innebygde markører brukes hvis tilgjengelig, ellers filer. Kapittelvalg starter fra begynnelsen.
 
-## Spoling med uendret hovedbilde
+Kapittellinjen kan bare søkes innenfor gjeldende kapittel; boklinjen viser bare samlet fremdrift. webOS kan anslå ukjente kapittellengder. Merkede knapper hopper 5, 10 eller 30 sekunder bakover eller fremover, eller går mellom kapitler og bøker. Bytte av kapittel eller bok krever bekreftelse; tidshopp skjer umiddelbart.
 
 Dra tidslinjen eller bruk fjernkontrollen. Hovedfilmen forblir i full størrelse på originalbildet mens en separat forhåndsvisning viser målet der det støttes. LG webOS viser måltiden på grunn av dekoderbegrensninger. Avslutt bevegelsen for ett hopp og gjenopprett forrige avspillings- eller pausetilstand.
 
