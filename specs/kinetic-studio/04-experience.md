@@ -78,6 +78,8 @@ item недоступен и на сервере, а не только визу�
   pose до обновления preview: при коллизии остаётся предыдущий допустимый pose.
   Для жёсткой группы операция атомарна. Сенсоры без коллизий, оси-гвозди
   и рассчитанное зацепление шестерён/реек сохраняют существующую механику.
+  Клавиатурные шаги, точные координаты и параметры формы также не должны
+  создавать пересечение твёрдых деталей.
 - Rotation handle, keyboard increments, numeric position/rotation,
   configurable grid snap, snap to endpoints/gear spacing, align,
   distribute, duplicate, copy/paste, delete, undo/redo.

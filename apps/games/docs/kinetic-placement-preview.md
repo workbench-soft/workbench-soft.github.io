@@ -56,8 +56,9 @@ drag, rotation and stretch previews retain the last accepted pose rather than
 rendering a penetrating body. Contact, non-solid sensors, nail pivots (which
 become sensor fixtures in the physics engine), and designed gear/rack engagement
 remain legal. Spatial drag previews use the existing spatial solid
-admission rules. This is editor admission; existing room and run validation
-remain independent.
+admission rules. Keyboard steps, precise coordinate edits and numerical shape
+settings use the same solid-body admission check before sending an edit.
+This is editor admission; existing room and run validation remain independent.
 
 Mutation requires Edit phase, an editing participant or local project,
 connection, supported room editing and idle durable storage. Saving, pending,
