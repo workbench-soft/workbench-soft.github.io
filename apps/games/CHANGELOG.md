@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Kinetic internal: validate spatial stroke poses and the complete swept profile against world bounds before terrain contact checks.
+
 - Kinetic internal: validate authorized spatial stroke profiles and aggregate material, part, node and tessellation budgets before editor integration.
 
 - Kinetic internal: compile swept beam and open chute surfaces shared by Three.js and Rapier, with geometry and prototype physics tests. The live editor is unchanged.
