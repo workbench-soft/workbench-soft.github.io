@@ -62,9 +62,7 @@ export function openUpscale() {
 }
 
 export function deleteUpscaleRuntime() {
-  return removeRuntimeOnDemand(models.modelCatalogue, models.modelOperations, models.modelStoragePorts, () =>
-    import(new URL('./modules/model-removal.js', import.meta.url).href),
-  );
+  return removeRuntimeOnDemand(models.modelCatalogue, models.modelOperations, models.modelStoragePorts);
 }
 
 export function compareUpscale() {
