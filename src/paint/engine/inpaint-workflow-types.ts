@@ -10,8 +10,13 @@ export type InpaintOptions = {
   geminiAvailable: boolean;
   local: boolean;
 };
-export type InpaintProjectDocument<L> = { activeId: number; layers: readonly L[]; width: number; height: number };
-export type InpaintInpaintSnapshot<S> = {
+export type InpaintProjectDocument<L> = {
+  activeId: number;
+  layers: readonly L[];
+  width: number;
+  height: number;
+};
+export type InpaintSnapshot<S> = {
   state: S;
   pixels: ImageData;
   selection: ImageData;
@@ -33,7 +38,7 @@ export type InpaintPorts<L, S extends InpaintProjectDocument<L>> = {
   request: Parameters<typeof createInpaintRequest>[0];
   status(message: string): void;
   settle(): void;
-  snapshot(): Snapshot<S>;
+  snapshot(): InpaintSnapshot<S>;
   target(): Parameters<typeof assertInpaintTarget<L>>[1];
   context(): CanvasRenderingContext2D;
   generate: typeof generateInpaintRegion;
