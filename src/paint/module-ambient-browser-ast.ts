@@ -7,6 +7,7 @@ export function isLocal(node: ts.Identifier, file: ts.SourceFile, checker: ts.Ty
 
 export function globalBrowserProperty(node: ts.Identifier) {
   const parent = node.parent;
+  if (!parent) return null;
   if (ts.isPropertyAccessExpression(parent) && parent.expression === node) return parent.name.text;
   const argument =
     ts.isElementAccessExpression(parent) && parent.expression === node
@@ -21,6 +22,7 @@ export function globalThisAliases(file: ts.SourceFile, checker: ts.TypeChecker) 
     if (
       ts.isVariableDeclaration(node) &&
       ts.isIdentifier(node.name) &&
+      node.initializer &&
       ts.isIdentifier(node.initializer)
     ) {
       const source = node.initializer;
@@ -45,6 +47,7 @@ export function globalThisDestructuredProperties(
 ) {
   const declaration = node.parent;
   if (
+    !declaration ||
     !ts.isVariableDeclaration(declaration) ||
     declaration.initializer !== node ||
     !ts.isObjectBindingPattern(declaration.name)
