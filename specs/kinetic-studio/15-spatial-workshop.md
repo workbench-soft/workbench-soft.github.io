@@ -152,7 +152,7 @@
 
 ### SW-C01: World-coordinate stroke draft (package C)
 
-- **State:** planned. Depends on the version 1 stroke shape in §8. Baseline: `a20363dc`.
+- **State:** implemented in [#2356](https://github.com/workbench-soft/workbench-soft.github.io/pull/2356). Depends on the version 1 stroke shape in §8. Baseline: `a20363dc`. Pinned Oxfmt and Oxlint passed on both code files; four isolated Node tests passed. Full Vitest, build, main checks and production remain unverified.
 - **Contract:** keep draft nodes and the work-plane anchor in world physics coordinates. Plane changes pass through the latest node and leave existing nodes unchanged. A draft can contain unfinished geometry. Append, move, roll and remove the last node without mutating the previous draft. New nodes inherit the previous roll.
 - **Commit shape:** convert the first node to the placement origin and subtract it from all nodes. Use the identity quaternion for a new world-aligned stroke. Return no candidate for an incomplete or malformed stroke. The mesh compiler and placement admission still decide whether the shape is buildable.
 - **Paths:** `apps/games/src/kinetic/spatial/stroke-draft.ts` and `stroke-draft.test.ts` beside it. Test four noncoplanar nodes, plane changes, first-node rebasing, depth and roll edits, deletion, invalid input and the 64-node bound.
