@@ -74,7 +74,8 @@ export function bindContextTools(s: EditorState) {
   const layout = s.board.closest('.studio-layout');
   if (layout) observer.observe(layout, { attributes: true, attributeFilter: ['data-layout', 'data-open-panel'] });
   const resize = new ResizeObserver(() => s.invalidate());
-  for (const node of document.querySelectorAll('.canvas-top, #view-tools, #transport-panel')) resize.observe(node);
+  for (const node of document.querySelectorAll('.canvas-top, #view-tools, #transport-panel, #part-suggestions'))
+    resize.observe(node);
   for (const id of [
     'view-tools',
     'objective-panel',
