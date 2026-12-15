@@ -43,7 +43,7 @@ async function leaveWorlds(ctx: ModeContext, runtime: ModeRuntime) {
   );
   const record = ctx.session.record;
   if (record.rev > top) return false;
-  if (top >= Number.MAX_SAFE_INTEGER) throw Error('World revision exhausted');
+  if (top >= Number.MAX_SAFE_INTEGER) throw Error('world-revision-exhausted');
   await ctx.session.resetTo({ ...record, rev: top + 1 });
   ctx.sendState?.();
   return true;

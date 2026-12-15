@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { LANGS } from '../langs.ts';
-import { AUTHORED } from '../machine-authored.ts';
+import { authoredLevelAt } from '../machine-authored-public.ts';
 import type { CuratedMission } from '../machine-curated-types.ts';
 import { WALLED3D_FINAL } from './builder.ts';
 import { WALLED3D_MISSIONS } from './missions.ts';
@@ -27,10 +27,11 @@ function variants(mission: CuratedMission) {
 }
 
 describe('W17 CH05 spatial missions of chapter 11', () => {
-  it('appends eight spatial chapter 11 missions after every earlier ID', () => {
+  it('retains the eight published spatial chapter 11 IDs as later missions append', () => {
     const ids = WALLED3D_MISSIONS.map(idOf);
-    const last = AUTHORED.length - 1;
-    expect(ids).toEqual(ids.map((_, index) => idOf({ level: AUTHORED[last - 7 + index].level } as CuratedMission)));
+    // These exact IDs were already published before the later legacy route revisions.
+    expect(ids).toEqual([-399, -400, -401, -402, -403, -404, -405, -406]);
+    expect(ids.map((id) => authoredLevelAt(id)?.title)).toEqual(WALLED3D_MISSIONS.map(({ level }) => level.title));
     for (const { metadata, level } of WALLED3D_MISSIONS) {
       expect([metadata.chapter, level.space]).toEqual([11, 'spatial']);
     }
