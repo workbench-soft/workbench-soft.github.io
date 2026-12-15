@@ -1,3 +1,4 @@
+import { samplePulseButton } from '../machine-button-pulse.ts';
 import { signalReadRecorder } from '../machine-signal-evidence.ts';
 import { registerSignalInspection } from '../machine-signal-inspection.ts';
 import { activeInputs, orderedSignalNodes } from '../machine-signal-order.ts';
@@ -28,7 +29,13 @@ export function spatialSignalUpdater(entries: SpatialEntry[], items: Body[], lin
       const id = node.entry.model.id;
       observeReads(id, active);
       const sources =
-        node.kind === 'setReset' ? spatialSetResetSources(id, node.namedInputs, active) : activeInputs(node, active);
+        node.kind === 'button'
+          ? samplePulseButton(items, id)
+            ? []
+            : undefined
+          : node.kind === 'setReset'
+            ? spatialSetResetSources(id, node.namedInputs, active)
+            : activeInputs(node, active);
       const on = node.kind === 'timer' ? tickTimer(clock, timerDefinition(node.entry.model), !!sources) : !!sources;
       if (on && sources) {
         provenance.set(id, sources);
