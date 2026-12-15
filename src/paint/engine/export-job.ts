@@ -1,5 +1,5 @@
 import { rasterLimitText } from './raster-limits.js';
-import { validExportSize, exportFilename, prepareExport } from './export-image.js';
+import { validExportSize, exportFilename, prepareExport, type ExportImagePorts } from './export-image.js';
 
 type Options = Parameters<typeof prepareExport>[1];
 type Ports = {
@@ -8,6 +8,7 @@ type Ports = {
   maxPixels: number;
   say: (message: string) => void;
   saveBlob: (blob: Blob, name: string) => void;
+  loadRgbaPng?: ExportImagePorts['loadRgbaPng'];
 };
 export type ExportResult = { status: 'saved' | 'cancelled' } | { status: 'error'; message: string };
 type Job = {
@@ -22,7 +23,7 @@ const failed = (error: unknown): ExportResult => ({
   message: error instanceof Error ? error.message : 'Could not export image.',
 });
 
-export function createExportJob({ image, makeCanvas, maxPixels, say, saveBlob }: Ports) {
+export function createExportJob({ image, makeCanvas, maxPixels, say, saveBlob, loadRgbaPng }: Ports) {
   let active: Job | null = null;
   let running = false;
   let queued: Job | null = null;
@@ -71,7 +72,7 @@ export function createExportJob({ image, makeCanvas, maxPixels, say, saveBlob }:
       try {
         const filename = exportFilename(name, mime);
         // Capture the exact submitted pixels even while a cancelled encoder finishes.
-        const prepared = prepareExport(image, options, makeCanvas);
+        const prepared = prepareExport(image, options, makeCanvas, { loadRgbaPng });
         return new Promise<ExportResult>((resolve) => {
           const job = { filename, w, h, prepared, resolve };
           active = job;
