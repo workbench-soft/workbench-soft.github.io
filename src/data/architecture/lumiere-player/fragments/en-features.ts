@@ -10,7 +10,7 @@ const features: Arch['features'] = {
   'Subtitles and audio':
     'libVLC lists the embedded tracks and the subtitle files in the folder. Text subtitles read as UTF-8, or as Windows-1251 when they are not.',
   Controls:
-    'The player drives libVLC for the skips and the speed. A queue module keeps the play order, shuffle and repeat. Android saves music shuffle, repeat and audio speed in SharedPreferences; audiobook queues temporarily turn shuffle and repeat off without overwriting saved music modes. iOS stores shuffle, repeat and book speed in UserDefaults; webOS and desktop store modes, speed and local volume in localStorage. Local player volume is separate from system volume.',
+    'The audiobook player has labelled ±5/10/30 s seek controls, separate chapter Previous/Next buttons and previous/next book actions. Chapter and book changes ask for confirmation; time jumps are immediate. Android bounds time seeks to the current chapter and keeps whole-book progress read-only; the shared webOS/desktop player uses the same chapter and book navigation.',
   Updates:
     'At launch the APK reads the newest release on GitHub and downloads a newer APK. The Android installer then asks the person to confirm.',
   Ads: 'AdMob shows the banner on a phone after Google’s consent form. One check hides it after a Remove ads or Pro purchase, and a TV shows none.',
@@ -32,7 +32,7 @@ const features: Arch['features'] = {
   'MusicBrainz and YouTube':
     'MusicBrainz names the songs, artists and albums. yt-dlp runs in Python through Chaquopy and plays their sound from YouTube, in the GitHub APK.',
   Audiobooks:
-    'A scan groups the audio files into books from the OPF file, the tags and the folder names. Wikidata names the author, and SQLite keeps the place in each book.',
+    'The scan groups audio files into books using OPF metadata, tags and folder names. Android BookScreen and the shared webOS/desktop book player show the cover, chapter list and whole-book progress. Embedded chapter markers are used when available; otherwise each audio file is a chapter. The chapter timeline seeks only within the current chapter; the whole-book progress indicator is read-only. Previous/next chapter and book actions require confirmation, and saved positions resume.',
   'Video library':
     'The scan keeps only the path of each video in SQLite. A parser reads the show, season and episode from the names, and Wikidata adds their other names. The phone reads and writes the film facts of the LG TV in a file beside the films on the NAS, over SMB with smbj.',
   'Find tabs':

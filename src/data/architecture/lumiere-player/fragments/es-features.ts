@@ -10,7 +10,7 @@ const features: Arch['features'] = {
   'Subtitles and audio':
     'libVLC lista las pistas integradas y los archivos de subtítulos de la carpeta. Los subtítulos de texto se leen como UTF-8, si no como Windows-1251.',
   Controls:
-    'El reproductor maneja en libVLC los saltos y la velocidad. Un módulo de cola guarda el orden, el aleatorio y la repetición. Android guarda el aleatorio, la repetición y la velocidad de audio en SharedPreferences; las colas de audiolibros desactivan temporalmente el aleatorio y la repetición sin sobrescribir los modos de música guardados. iOS guarda el aleatorio, la repetición y la velocidad de los libros en UserDefaults; webOS y escritorio guardan los modos, la velocidad y el volumen local en localStorage. El volumen local del reproductor es independiente del volumen del sistema.',
+    'El reproductor de audiolibros ofrece saltos etiquetados de ±5/10/30 s, botones separados de capítulo anterior/siguiente y acciones de libro anterior/siguiente. Cambiar de capítulo o libro pide confirmación; los saltos de tiempo son inmediatos. Android limita los saltos al capítulo actual y mantiene el progreso del libro completo en solo lectura; el reproductor compartido de webOS/escritorio usa la misma navegación.',
   Updates:
     'Al abrir, el APK lee la última versión en GitHub y baja un APK más nuevo. El instalador de Android pide luego la confirmación.',
   Ads: 'AdMob muestra el banner en el móvil tras el formulario de consentimiento de Google. Una sola comprobación lo oculta tras una compra Pro o Quitar anuncios, y la TV no muestra anuncios.',
@@ -32,7 +32,7 @@ const features: Arch['features'] = {
   'MusicBrainz and YouTube':
     'MusicBrainz nombra las canciones, los artistas y los álbumes. yt-dlp corre en Python con Chaquopy y toma el sonido de YouTube, en el APK de GitHub.',
   Audiobooks:
-    'Un escaneo agrupa los archivos de audio en libros según el archivo OPF, las etiquetas y los nombres de carpeta. Wikidata nombra al autor, y SQLite guarda el punto de cada libro.',
+    'El escaneo agrupa archivos de audio en libros mediante metadatos OPF, etiquetas y nombres de carpeta. BookScreen en Android y el reproductor compartido de webOS/escritorio muestran portada, lista de capítulos y progreso total. Se usan marcas integradas si existen; si no, cada archivo de audio es un capítulo. La línea de tiempo solo busca dentro del capítulo actual; el progreso del libro completo es de solo lectura. Las acciones de capítulo y libro anterior/siguiente requieren confirmación y se reanudan las posiciones guardadas.',
   'Video library':
     'El escaneo guarda solo la ruta de cada vídeo en SQLite. Un analizador lee la serie, la temporada y el episodio de los nombres, y Wikidata suma sus otros nombres. El teléfono lee y escribe los datos de películas del televisor LG en un archivo junto a las películas en el NAS, por SMB con smbj.',
   'Find tabs':
