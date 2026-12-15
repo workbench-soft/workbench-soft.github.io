@@ -43,10 +43,12 @@ export async function placeLocalGear(page: Page, kind: string, name: string, x: 
   const precise = page.locator('#precise-panel details');
   if ((await precise.getAttribute('open')) === null) await precise.locator('summary').click();
   await page.locator('#precise-x').fill(String(x));
-  await page.locator('#precise-y').fill('300');
+  // Put the gear row above the existing starter mechanism.
+  await page.locator('#precise-y').fill('100');
   await page.locator('#apply-pose').click();
   await localSaved(page);
   await page.waitForFunction((expected) => Number(document.getElementById('pos-x')?.textContent) === expected, x);
+  assert.equal(Number(await page.locator('#pos-y').textContent()), 100);
   return id;
 }
 
