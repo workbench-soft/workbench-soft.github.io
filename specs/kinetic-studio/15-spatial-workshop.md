@@ -193,6 +193,13 @@
 - **Paths:** `apps/games/src/shared/spatial-stroke/stroke-terrain-contact.ts`, `stroke-placement-validation.ts` and `stroke-placement-tolerance.test.ts`. Verify exact contact, 0.5 px and deeper penetration, rotated supports, fully buried boxes, thin barriers and the unchanged strict geometry query.
 - **Limits:** no collider or clearance change. Ramps, curved walls, socket exceptions and inter-stroke penetration require separate policy work; the existing strict prism queries remain active. No live UI or saved-format change.
 
+### SW-B02: Convex support placement tolerance (package B)
+
+- **State:** implemented in [#2375](https://github.com/workbench-soft/workbench-soft.github.io/pull/2375). Pinned Oxfmt and Oxlint passed on all three changed TypeScript files. Nine isolated Node regression tests passed (four new and five SW-B01). Full Vitest, build and production remain unverified.
+- **Contract:** apply the same 0.5 px placement inset to a single convex ramp or authored polygon in its local frame. Move its unit face planes inward, and use a verified interior point of the resulting core for containment checks. Retain exact contact if the core is empty or too thin.
+- **Paths:** `apps/games/src/shared/spatial-stroke/stroke-prism-overlap.ts`, `stroke-terrain-contact.ts` and `stroke-prism-tolerance.test.ts`. Test sloping support contact, depth tolerance, reversed polygon winding, buried and thin barriers, and an arc-sector seam.
+- **Limits:** strict geometry queries and physical colliders remain unchanged. Composed arc sectors keep exact contact to avoid opening artificial seams. Socket and inter-stroke contact policy, live editor and persistence remain separate.
+
 ### Проверки для исполнителей
 
 В `apps/games` выполнить `pnpm test` с фильтром затронутых модулей, `pnpm typecheck` и `pnpm test:kinetic-browser`. После изменения каталога выполнить `pnpm generate:kinetic-missions`, проверить diff, затем `pnpm build`. Для каждой новой задачи запускать `verifyReference` с целой сборкой, пустым полем, удалением каждой существенной детали и смещением на ±4 px по каждой свободной оси. Привязка может поглощать смещение. Если запасная деталь не нужна для победы, это отмечают в эталоне. Записать ревизию, ID миссии, вариант чертежа, первый такт расхождения, исход и допустимое окно. Отдельно проверить старый набор W17 и планарные сохранения.

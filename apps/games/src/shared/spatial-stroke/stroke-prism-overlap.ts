@@ -51,9 +51,27 @@ function clip(points: readonly V3[], plane: Plane): V3[] {
   return inside;
 }
 
-/** Contact-inclusive query against one convex, nondegenerate extruded outline. */
-export function strokePrismOverlap(mesh: StrokeMesh, origin: V3, pose: Quat, prism: StrokePrism): boolean {
-  const { centre, planes } = prismPlanes(prism.outline, prism.halfDepth);
+/** Clip the outline against inward unit planes to find a positive-volume core. */
+function insetPrism(prism: StrokePrism, inset: number) {
+  const solid = prismPlanes(prism.outline, prism.halfDepth);
+  if (!(inset > 0) || prism.halfDepth <= inset) return solid;
+  const planes = solid.planes.map(({ normal, offset }) => ({ normal, offset: offset - inset }));
+  let polygon = prism.outline.map(([x, y]): V3 => [x, y, 0]);
+  for (const plane of planes.slice(2)) {
+    polygon = clip(polygon, plane);
+    if (!polygon.length) return solid;
+  }
+  const centre = scale(
+    polygon.reduce((sum, point) => add(sum, point), [0, 0, 0] as V3),
+    1 / polygon.length,
+  );
+  // A collapsed or too thin core must not erase the authored barrier.
+  return planes.some(({ normal, offset }) => dot(normal, centre) >= offset - EPSILON) ? solid : { centre, planes };
+}
+
+/** Exact contact by default; placement may inset a single convex solid, not a composed arc. */
+export function strokePrismOverlap(mesh: StrokeMesh, origin: V3, pose: Quat, prism: StrokePrism, inset = 0): boolean {
+  const { centre, planes } = insetPrism(prism, inset);
   const points = meshInFrame(mesh, origin, pose, prism.origin, prism.pose);
   if (planes.some((plane) => points.every((point) => distance(point, plane) > 0))) return false;
   for (let i = 0; i < mesh.indices.length; i += 3) {

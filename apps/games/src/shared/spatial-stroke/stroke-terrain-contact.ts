@@ -8,14 +8,14 @@ import { strokePrismOverlap } from './stroke-prism-overlap.ts';
 
 // Placement uses the existing 0.5 px touch allowance, not a physics clearance.
 // The numerical margin makes the exact tolerance boundary nonblocking.
-const BOX_TOUCH_INSET = 0.5 + 1e-6;
+const PLACEMENT_TOUCH_INSET = 0.5 + 1e-6;
 
 function firstTerrainHit(
   mesh: StrokeMesh,
   origin: V3,
   pose: Quat,
   terrain: readonly TerrainPiece[],
-  boxInset: number,
+  touchInset: number,
 ): string | undefined {
   for (const piece of terrain) {
     const [x, y, z, w] = piece.q ?? quatFromAngle(piece.a ?? 0);
@@ -24,7 +24,7 @@ function firstTerrainHit(
     if (piece.shape === 'box') {
       const half = [piece.size.w / 2, piece.size.h / 2, halfDepth];
       // Keep thin barriers solid rather than erasing them with a placement inset.
-      const inset = Math.min(...half) > boxInset ? boxInset : 0;
+      const inset = Math.min(...half) > touchInset ? touchInset : 0;
       const box = {
         center: { x: centre[0], y: centre[1], z: centre[2] },
         half: { x: half[0] - inset, y: half[1] - inset, z: half[2] - inset },
@@ -32,11 +32,18 @@ function firstTerrainHit(
       };
       if (strokeBoxOverlap(mesh, origin, pose, box)) return piece.id;
     } else {
-      // A quarter-ring is six distinct prisms, not its bounding box or a convex hull of the ring.
+      // Insetting individual quarter-ring sectors would open gaps at their shared faces.
+      const prismInset = piece.shape === 'arc' ? 0 : touchInset;
       const outlines = terrainPolygons({ ...piece, x: 0, y: 0, a: 0 });
       if (
         outlines.some((outline) =>
-          strokePrismOverlap(mesh, origin, pose, { origin: centre, pose: [x, y, z, w], outline, halfDepth }),
+          strokePrismOverlap(
+            mesh,
+            origin,
+            pose,
+            { origin: centre, pose: [x, y, z, w], outline, halfDepth },
+            prismInset,
+          ),
         )
       )
         return piece.id;
@@ -55,12 +62,12 @@ export function firstStrokeTerrainContact(
   return firstTerrainHit(mesh, origin, pose, terrain, 0);
 }
 
-/** Placement policy: ignore shallow box-face contact without changing the physical solid. */
+/** Placement policy: ignore shallow contact with single convex solids without changing the physical solid. */
 export function firstStrokeTerrainObstruction(
   mesh: StrokeMesh,
   origin: V3,
   pose: Quat,
   terrain: readonly TerrainPiece[],
 ): string | undefined {
-  return firstTerrainHit(mesh, origin, pose, terrain, BOX_TOUCH_INSET);
+  return firstTerrainHit(mesh, origin, pose, terrain, PLACEMENT_TOUCH_INSET);
 }
