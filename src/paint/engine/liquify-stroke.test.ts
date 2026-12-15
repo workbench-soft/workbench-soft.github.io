@@ -9,10 +9,13 @@ const start = { x: 64.5, y: 48.5 };
 
 function record(points: number[]) {
   const seen: LiquifyDab[] = [];
-  const input = createLiquifyStrokeInput((dab) => {
-    seen.push(dab);
-    return null;
-  }, () => true);
+  const input = createLiquifyStrokeInput(
+    (dab) => {
+      seen.push(dab);
+      return null;
+    },
+    () => true,
+  );
   input.begin(start, brush);
   for (const x of points) input.move({ x, y: start.y });
   input.finish();
@@ -31,10 +34,13 @@ describe('Liquify pointer stroke input', () => {
   it('captures stroke settings, discards pending movement and rejects unavailable input', () => {
     let available = true;
     const seen: LiquifyDab[] = [];
-    const input = createLiquifyStrokeInput((dab) => {
-      seen.push(dab);
-      return { x: 0, y: 0, w: 1, h: 1 };
-    }, () => available);
+    const input = createLiquifyStrokeInput(
+      (dab) => {
+        seen.push(dab);
+        return { x: 0, y: 0, w: 1, h: 1 };
+      },
+      () => available,
+    );
     const settings: LiquifyBrush = { ...brush, mode: 'pucker' };
     input.begin(start, settings);
     settings.mode = 'bloat';
