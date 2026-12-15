@@ -115,3 +115,9 @@ worker's scope or adding an extra network redirect.
 - Replace the decorative trapezoid teeth with sampled 20-degree involute flanks, shared tooth pitch, root clearance and backlash. Use 24 and 18 teeth with the existing pitch radii and opposite speed ratio. Keep the reduced-motion rest pose in mesh.
 - Draw two dotted guide arcs behind the gears. Leave the facing sector open on both rings, with no crossing dotted lines or dots inside the teeth.
 - Test the complete repeating tooth cycle for outline clearance and verify both continuous animations, their speed ratio and reduced motion in the existing browser smoke. Preserve the startup layout, loading copy and handoff.
+
+### 2026-12-15 Menu keyboard focus
+
+- Keep the home wordmark, page headings, campaign headings and decorative artwork non-focusable. Initial menu loads and campaign progress refreshes must not steal focus.
+- When a menu section opens, focus its Back control. When returning, restore focus to the corresponding home mode. Apply the same pattern to campaign paths in the main menu and the workshop campaign browser.
+- Keep native keyboard focus indicators and tab navigation on actionable controls. Test initial entry, direct links, keyboard navigation, browser Back, campaign return and responsive menu layouts.
