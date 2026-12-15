@@ -1,4 +1,5 @@
 // Generated from src/paint/engine/liquify-field.ts. Do not edit directly.
+import { createLiquifyFieldJournal } from './liquify-field-journal.js';
 const tileSize = 64;
 const clamp = (value, max) => Math.max(0, Math.min(max, value));
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -8,6 +9,7 @@ export function createLiquifyField(width, height) {
   }
   const columns = Math.ceil(width / tileSize);
   const tiles = new Map();
+  const journal = createLiquifyFieldJournal(tiles, width, height, tileSize);
   const tileKey = (x, y) => Math.floor(y / tileSize) * columns + Math.floor(x / tileSize);
   const index = (x, y) => ((y % tileSize) * tileSize + (x % tileSize)) * 2;
   function get(x, y) {
@@ -25,14 +27,14 @@ export function createLiquifyField(width, height) {
     const dx = Math.fround(Math.abs(vector.x) < 1e-6 ? 0 : vector.x);
     const dy = Math.fround(Math.abs(vector.y) < 1e-6 ? 0 : vector.y);
     let tile = tiles.get(key);
+    const oldX = tile?.values[i] ?? 0;
+    const oldY = tile?.values[i + 1] ?? 0;
+    if (oldX === dx && oldY === dy) return false;
+    journal.capture(key, tile);
     if (!tile) {
-      if (!dx && !dy) return false;
       tile = { values: new Float32Array(tileSize * tileSize * 2), count: 0 };
       tiles.set(key, tile);
     }
-    const oldX = tile.values[i];
-    const oldY = tile.values[i + 1];
-    if (oldX === dx && oldY === dy) return false;
     if (!oldX && !oldY) tile.count++;
     if (!dx && !dy) tile.count--;
     tile.values[i] = dx;
@@ -64,6 +66,7 @@ export function createLiquifyField(width, height) {
     get,
     set,
     sourceAt,
+    journal,
     get tileCount() {
       return tiles.size;
     },
