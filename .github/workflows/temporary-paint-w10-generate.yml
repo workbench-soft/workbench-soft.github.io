@@ -1,0 +1,41 @@
+name: Paint W10 exact generated assets
+on:
+  push:
+    branches: [paint/w10-source-budget-repair]
+    paths: ['.github/workflows/temporary-paint-w10-generate.yml']
+permissions:
+  contents: read
+jobs:
+  generate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78
+      - name: Generate exact public Paint assets
+        run: |
+          mise x -- pnpm install --frozen-lockfile
+          mise x -- pnpm paint:engine
+      - name: Record changed generated assets and hashes
+        run: |
+          python3 - <<'PY'
+          import base64, gzip, pathlib, subprocess
+          paths = subprocess.check_output(['git', 'diff', '--name-only', '--', 'public/paint/'], text=True).splitlines()
+          for name in paths:
+              data = pathlib.Path(name).read_bytes()
+              digest = subprocess.check_output(['git', 'hash-object', name], text=True).strip()
+              print(f'W10_FILE {name} {digest} {len(data)}')
+              encoded = base64.b64encode(data).decode('ascii')
+              for offset in range(0, len(encoded), 6000):
+                  print('W10_DATA ' + encoded[offset:offset+6000])
+              print('W10_END')
+          engine = pathlib.Path('public/paint/editor-engine.js').read_bytes()
+          print('W10_GZIP', len(gzip.compress(engine, mtime=0)))
+          print('W10_FILES', len(paths))
+          PY
+      - name: Verify source and generated asset boundaries
+        run: |
+          mise x -- pnpm exec oxfmt --check src/paint/engine/smart-selection-session.ts src/paint/engine/layer-list.ts
+          mise x -- pnpm exec vitest run src/paint/module-boundaries.test.ts src/paint/engine-bundle.test.ts src/paint/smart-selection-messageerror.test.ts
