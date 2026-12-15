@@ -3,10 +3,25 @@ import { groupActionPlan, groupActionUnavailable, type GroupAction } from './gro
 import { readSaveStatus } from './save-status-state.ts';
 import { updateFeedback } from './feedback-ui.ts';
 import { setTool } from './inspector.ts';
-import { isDuplicateParts } from '../shared/machine-group-actions.ts';
+import { isDuplicateParts, type DuplicateParts } from '../shared/machine-group-actions.ts';
+import { clearCopyParts } from '../shared/machine-copy-placement.ts';
 import { rememberGroupCopies } from './group-action-result.ts';
 import { rememberLocalGroupCopies } from './local-group-result.ts';
 import { groupActionCopy } from './group-action-copy.ts';
+import { editNoticesCopy } from './edit-notices-copy.ts';
+
+function clearGroupCopy(s: EditorState, command: DuplicateParts): DuplicateParts | undefined {
+  const parts = command.bases.map((base, index) => ({
+    ...base,
+    id: command.ids[index],
+    x: base.x + command.dx,
+    y: base.y + command.dy,
+  }));
+  const placed = clearCopyParts(s.design, parts);
+  if (!placed) return;
+  if (placed === parts) return command;
+  return { ...command, dx: placed[0].x - command.bases[0].x, dy: placed[0].y - command.bases[0].y };
+}
 
 export function performGroupAction(s: EditorState, action: GroupAction): boolean {
   const reason = groupActionUnavailable(s, readSaveStatus(s));
@@ -20,10 +35,15 @@ export function performGroupAction(s: EditorState, action: GroupAction): boolean
     updateFeedback('notice', plan.reason);
     return false;
   }
-  if (!s.send(plan.command)) return false;
-  if (isDuplicateParts(plan.command)) {
-    if (s.localSend) rememberLocalGroupCopies(s, plan.command);
-    else rememberGroupCopies(s, plan.command);
+  const command = isDuplicateParts(plan.command) ? clearGroupCopy(s, plan.command) : plan.command;
+  if (!command) {
+    updateFeedback('notice', editNoticesCopy().noFit);
+    return false;
+  }
+  if (!s.send(command)) return false;
+  if (isDuplicateParts(command)) {
+    if (s.localSend) rememberLocalGroupCopies(s, command);
+    else rememberGroupCopies(s, command);
   }
   const t = groupActionCopy();
   updateFeedback(
