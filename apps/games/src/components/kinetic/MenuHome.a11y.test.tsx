@@ -18,15 +18,21 @@ describe('Main menu without saved work', () => {
     document.querySelector<HTMLButtonElement>('.menu-mode')?.click();
   });
 
-  it('offers four clear modes without an editor or Continue', () => {
+  it('offers five clear modes without an editor or Continue', () => {
     const modes = Array.from(
       document.querySelectorAll<HTMLButtonElement>('.menu-mode'),
       (button) => button.dataset.menuMode,
     );
-    expect(modes).toEqual(['campaigns', 'workshop', 'lessons', 'challenges']);
+    expect(modes).toEqual(['campaigns', 'workshop', 'workshop3d', 'lessons', 'challenges']);
     expect(document.querySelector('.menu-continue')).toBeNull();
     expect(document.querySelector('canvas, #editor-layout')).toBeNull();
     expect(select).toHaveBeenCalledWith('campaigns');
+    for (const [mode, label] of [['workshop', '2D'], ['workshop3d', '3D']] as const) {
+      const button = document.querySelector<HTMLButtonElement>(`[data-menu-mode="${mode}"]`)!;
+      expect(button.textContent).toContain(label);
+      button.click();
+      expect(select).toHaveBeenLastCalledWith(mode);
+    }
   });
 
   it('is accessible', async () => {

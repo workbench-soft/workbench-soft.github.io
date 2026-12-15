@@ -1,4 +1,4 @@
-import type { BlueprintBackup } from '../shared/machine-blueprint-backup.ts';
+import { blueprintForkPayload, type BlueprintBackup } from '../shared/machine-blueprint-backup.ts';
 import { isParticipant } from '../shared/machine-participant.ts';
 import { roomEndpoint, privateRoom } from './room-address.ts';
 import { privateRoomLimitCopy } from './private-room-limit-copy.ts';
@@ -31,8 +31,7 @@ export function createPrivateRoom() {
 }
 
 export function forkPrivateRoom(backup: BlueprintBackup) {
-  const { schemaVersion, catalogVersion, level, design } = backup;
-  return createOwnedRoom('fork', { schemaVersion, catalogVersion, level, design });
+  return createOwnedRoom('fork', blueprintForkPayload(backup));
 }
 
 export async function createInvitation(room: string, role: 'editor' | 'viewer') {

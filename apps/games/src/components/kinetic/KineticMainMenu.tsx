@@ -47,7 +47,8 @@ export function KineticMainMenu({ editor }: { editor: URL }) {
   const open = (destination: MenuDestination) => navigateWithSoundtrack(menuEditorUrl(editor, destination));
   const select = (mode: MenuMode) => {
     setFailed(false);
-    if (mode === 'workshop') void launch(() => launchMenuWorkshop(editor));
+    if (mode === 'workshop' || mode === 'workshop3d')
+      void launch(() => launchMenuWorkshop(editor, undefined, mode === 'workshop3d' ? 'spatial' : 'planar'));
     else setSection(mode);
   };
   const choose = (level: number) => {

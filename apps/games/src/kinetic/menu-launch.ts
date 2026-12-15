@@ -1,3 +1,5 @@
+import type { Space } from '../shared/machine-space.ts';
+import { dimensionOf } from './mission-dimension.ts';
 import { campaignSeriesFor } from '../shared/machine-campaign-series.ts';
 import { levelBlueprint } from '../shared/machine-levels.ts';
 import type { BlueprintBackup } from '../shared/machine-blueprint-backup.ts';
@@ -10,7 +12,7 @@ import { forkPrivateRoom } from './private-room-api.ts';
 import { missionTitle } from './mission-level-text.ts';
 import { menuCopy } from './menu-copy.ts';
 import type { MenuData, MenuDestination } from './menu-data.ts';
-import { starterBlueprint, type StarterExample } from './starter-examples.ts';
+import { blankWorkshopBackup, starterBlueprint, type StarterExample } from './starter-examples.ts';
 import { tutorialSandbox } from './tutorial-sandbox.ts';
 import { newTutorial } from './tutorial-model.ts';
 import { saveTutorialProgress } from './tutorial-browser-storage.ts';
@@ -64,10 +66,10 @@ export async function launchMenuMission(editor: URL, level: number, data: MenuDa
   return menuEditorUrl(editor, destination);
 }
 
-export async function launchMenuWorkshop(editor: URL, example?: StarterExample) {
+export async function launchMenuWorkshop(editor: URL, example?: StarterExample, space: Space = 'planar') {
   const backup = example
     ? starterBlueprint(example)
-    : { ...starterBlueprint('gravity'), name: menuCopy().workshop, design: { parts: [], links: [] } };
+    : blankWorkshopBackup(menuCopy().workshop + ' ' + dimensionOf({ space }), space);
   const destination = await createWorkshop(backup);
   return menuEditorUrl(editor, destination, example && destination.kind === 'room' ? 'sample-' + example : '');
 }
