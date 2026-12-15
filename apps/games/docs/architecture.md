@@ -1,5 +1,11 @@
 # Architecture
 
+## Kinetic spatial stroke compiler
+
+The internal `shared/spatial-stroke/` compiler is independent of Rapier, Three.js and the editor. It validates a versioned local path with 2 to 64 nodes, rounds corners with tangent arcs of radius twice the outer profile width and computes exact straight plus arc length. Material length rounds upward once to 1/16 px. The centreline approximation has a 0.25 px chord tolerance. Profile frames use parallel transport and shortest-angle roll interpolation, with bounded curvature and twist steps. Both paths are capped at 2048 segments before allocation.
+
+The compiler has no production caller yet. Adding a stroke to a saved part requires profile authorization, world-space swept-volume validation, shared render and collider geometry, history and protocol support. The existing planar and spatial blueprint formats remain unchanged. See the [spatial workshop spec](../../../specs/kinetic-studio/15-spatial-workshop.md).
+
 ## Kinetic world selection
 
 Mission and campaign labels use authored level `space` metadata; classic and generated levels are planar. The active header reads the saved blueprint, independent of camera orientation. The menu creates a separate empty planar or spatial blueprint through the existing private-fork or local-draft path. Portable backups retain version 1, while the fork request uses the design schema version (1 for planar and 2 for spatial). Existing saves and mission IDs are unchanged. Native mission selects group stable option titles by 2D or 3D. Spatial translation handles project the pointer ray onto a single world axis, then pass the candidate through existing snap, collision validation, group translation and undo. The browser and Capacitor wrappers share these controls.
