@@ -8,7 +8,15 @@ export function appendExactLegacyVariants(puzzles: readonly Authored[]): Authore
   const titles = new Set(puzzles.map(({ level }) => level.title));
   return puzzles.flatMap((puzzle) => {
     const title = puzzle.level.title;
-    if (title.endsWith(SUFFIX) || titles.has(title + SUFFIX)) return [];
+    if (
+      title.endsWith(SUFFIX) ||
+      titles.has(title + SUFFIX) ||
+      puzzle.level.evidenceRoles !== undefined ||
+      !puzzle.level.goals.some(
+        (goal) => goal.via !== undefined && goal.viaIds === undefined && goal.evidence === undefined,
+      )
+    )
+      return [];
     const variant = exactLegacyVariant(puzzle);
     if (!variant || titles.has(variant.level.title)) return [];
     titles.add(variant.level.title);
