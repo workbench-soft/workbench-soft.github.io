@@ -31,7 +31,7 @@ const features: Arch['features'] = {
   'Kinetic saved part groups':
     'Der Bauplan speichert die Gruppenzugehörigkeit zusammen mit Bauteilen und Verbindungen. Gruppenänderungen nutzen den gemeinsamen Versionsverlauf.',
   'Kinetic 2D and 3D worlds':
-    'Das Menü erstellt einen Bauplan im gewählten Raum. Abzeichen lesen Missionsdaten oder den aktiven Bauplan; die Fork-API nutzt die passende Schemaversion.',
+    'Das Menü erstellt einen Bauplan im gewählten Raum. Abzeichen lesen Missionsdaten oder den aktiven Bauplan; die Fork-API nutzt die passende Schemaversion. Die Achsgriffe projizieren den Zeigerstrahl auf eine Weltachse und nutzen die geprüfte Bewegung und Rückgängig-Funktion.',
 };
 
 export default features;
