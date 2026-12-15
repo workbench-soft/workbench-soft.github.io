@@ -3,15 +3,23 @@ import { constructionBlocker } from './machine-construction-blocker.ts';
 import { shapedSpec } from './machine-part-shape.ts';
 
 const DIRECTIONS = [
-  [1, 0], [0, 1], [-1, 0], [0, -1],
-  [1, 1], [-1, 1], [-1, -1], [1, -1],
+  [1, 0],
+  [0, 1],
+  [-1, 0],
+  [0, -1],
+  [1, 1],
+  [-1, 1],
+  [-1, -1],
+  [1, -1],
 ] as const;
 
 function copySpan(parts: readonly Part[]) {
-  const radius = Math.max(...parts.map((part) => {
-    const spec = shapedSpec(part);
-    return Math.hypot(spec.w, spec.h) / 2;
-  }));
+  const radius = Math.max(
+    ...parts.map((part) => {
+      const spec = shapedSpec(part);
+      return Math.hypot(spec.w, spec.h) / 2;
+    }),
+  );
   return Math.max(
     24,
     Math.ceil(Math.max(...parts.map((part) => part.x)) - Math.min(...parts.map((part) => part.x)) + radius * 2) + 12,
@@ -22,8 +30,7 @@ function copySpan(parts: readonly Part[]) {
 /** Candidate parts already have fresh IDs. Never mutate a scene or deform a copied fragment. */
 export function clearCopyParts(design: Blueprint, parts: Part[]): Part[] | undefined {
   if (!parts.length || parts.some((part) => constructionBlocker({ ...design, parts }, [part]))) return;
-  const clear = (candidate: Part[]) =>
-    candidate.every(isPart) && !constructionBlocker(design, candidate);
+  const clear = (candidate: Part[]) => candidate.every(isPart) && !constructionBlocker(design, candidate);
   if (clear(parts)) return parts;
   const span = copySpan(parts);
   // Only on explicit Copy/Paste actions; at most sixteen alternatives, never a render loop.
