@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import { setTimeout as delay } from 'node:timers/promises';
 import type { BrowserContext, Page } from 'playwright';
 import { createSoakRoom, joinSoakMember, newSoakPage } from './kinetic-heavy-session.ts';
-import { commandSoak, openSoakSockets, soakEvidence, waitSoakPhase } from './kinetic-heavy-peer.ts';
+import { commandSoak } from './kinetic-heavy-command.ts';
+import { openSoakSockets, soakEvidence, waitSoakPhase } from './kinetic-heavy-peer.ts';
 
 export async function heavySoak(source: Page) {
   const origin = new URL(source.url());
