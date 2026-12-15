@@ -37,7 +37,12 @@ export async function responsiveMainMenu(browser: Browser, origin: string) {
       await page.keyboard.press('Tab');
       assert.equal(await page.locator(':focus').getAttribute('data-menu-mode'), 'campaigns');
       assert.equal(await page.locator(':focus-visible').count(), 1, 'Keyboard focus remains visible');
-      assert.equal(await modes.count(), 4);
+      assert.deepEqual(
+        await modes.evaluateAll((nodes) => nodes.map((node) => (node as HTMLElement).dataset.menuMode)),
+        ['campaigns', 'workshop', 'workshop3d', 'lessons', 'challenges'],
+      );
+      assert.equal(await page.locator('[data-menu-mode="workshop"] [data-space-dimension]').textContent(), '2D');
+      assert.equal(await page.locator('[data-menu-mode="workshop3d"] [data-space-dimension]').textContent(), '3D');
       assert.equal(await page.locator('canvas, #editor-layout').count(), 0);
       await accessibilitySmoke([page]);
       const sizes = await modes.evaluateAll((nodes) =>
@@ -46,7 +51,7 @@ export async function responsiveMainMenu(browser: Browser, origin: string) {
       assert.ok(sizes.every(({ width, height }) => width >= 44 && height >= 44));
       if (viewport.width < 400) {
         const last = await modes.last().boundingBox();
-        assert.ok(last && last.y + last.height <= viewport.height, 'All four fresh menu modes fit the phone');
+        assert.ok(last && last.y + last.height <= viewport.height, 'All five fresh menu modes fit the phone');
       }
       await page.locator('[data-menu-mode="lessons"]').click();
       await page.locator('.starter-example-grid').waitFor();

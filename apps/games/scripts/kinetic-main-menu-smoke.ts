@@ -1,9 +1,11 @@
 import assert from 'node:assert/strict';
 import type { Browser } from 'playwright';
+import { sandboxSpaceSmoke } from './kinetic-space-sandbox-smoke.ts';
 import { connected } from './kinetic-smoke-helpers.ts';
 import { openPanel } from './kinetic-panel-smoke-support.ts';
 
 export async function mainMenuSmoke(browser: Browser, origin: string) {
+  await sandboxSpaceSmoke(browser, origin);
   const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
   try {
     const page = await context.newPage();
@@ -12,7 +14,7 @@ export async function mainMenuSmoke(browser: Browser, origin: string) {
     await page.goto(origin + '/games/kinetic/');
     await page.locator('[data-menu-mode="campaigns"]').waitFor();
     assert.equal(await page.locator('#editor-layout, #board').count(), 0, 'Main menu has no mounted editor');
-    assert.equal(await page.locator('.menu-mode').count(), 4);
+    assert.equal(await page.locator('.menu-mode').count(), 5);
     assert.equal(await page.locator('.menu-continue').count(), 0);
     await page.locator('[data-menu-mode="workshop"]').click();
     await page.waitForURL((url) => url.searchParams.get('room')?.startsWith('p-') === true);
