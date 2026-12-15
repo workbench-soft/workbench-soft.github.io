@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
 import type { Blueprint } from '../src/shared/machine.ts';
+import { constructionBlocker } from '../src/shared/machine-construction-blocker.ts';
 import { selectGroup } from './kinetic-group-support.ts';
 import { connected } from './kinetic-smoke-helpers.ts';
 import { newLocalProject, localReady } from './kinetic-local-project-support.ts';
@@ -53,7 +54,10 @@ export async function fragmentLocalSmoke(source: Page, fragment: Blueprint) {
     await settled(page, 'Duplicated 8 parts');
     const duplicate = await exportedLocalFragment(page);
     const added = { parts: duplicate.parts.slice(8), links: duplicate.links.slice(pasted.links.length) };
-    assert.deepEqual(assertFragmentClone(pasted, added, pasted), { dx: 24, dy: 24 });
+    const { dx, dy } = assertFragmentClone(pasted, added, pasted);
+    assert.ok(Math.hypot(dx, dy) > 0, 'Duplicate uses a nonzero rigid translation');
+    assert.equal(constructionBlocker(pasted, added.parts), undefined, 'Duplicate clears the original mechanism');
+    assert.deepEqual(duplicate, { parts: [...pasted.parts, ...added.parts], links: [...pasted.links, ...added.links] });
     await fragmentSelection(
       page,
       added.parts.map((part) => part.id),
@@ -71,6 +75,7 @@ export async function fragmentLocalSmoke(source: Page, fragment: Blueprint) {
     await settled(page, 'Pasted 8 parts');
     const final = await exportedLocalFragment(page);
     assertFragmentClone(pasted, { parts: final.parts.slice(8), links: final.links.slice(pasted.links.length) }, pasted);
+    assert.equal(constructionBlocker(pasted, final.parts.slice(8)), undefined, 'Paste clears the original mechanism');
     await page.reload();
     await localReady(page);
     await saved(page);
