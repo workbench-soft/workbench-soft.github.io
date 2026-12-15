@@ -207,6 +207,13 @@
 - **Paths:** `apps/games/src/shared/spatial-stroke/stroke-adjacent-contact.ts`, `stroke-contact-tree.ts` and `stroke-adjacent-contact.test.ts`. Cover coplanar and noncoplanar neighboring faces, shared-vertex crossings, duplicate faces, and ordinary straight, rounded and rolled beam/chute meshes.
 - **Limits:** this extends the existing self-contact admission only. Inter-stroke penetration, socket exceptions, live drawing and saved part integration remain open. No physical collider, public UI or save-format change.
 
+### SW-C06: Exact authored terrain surface picking (package C)
+
+- **State:** implemented in [#2381](https://github.com/workbench-soft/workbench-soft.github.io/pull/2381). Pinned Oxfmt and Oxlint passed on all four changed TypeScript files. Six new and twenty-five existing isolated Node tests passed. Full project Vitest, main build and production remain unverified.
+- **Contract:** prepare pickable terrain planes once from the same box, ramp, polygon and arc outlines as placement. Return one forward world-space surface hit per authored piece, sorted nearest first, including its ID, point, outward normal and distance. Transform rays into the authored pose. Merge the ray intervals of an arc's sectors so internal seams are not pickable. Reject nonfinite and zero-direction rays.
+- **Paths:** `apps/games/src/shared/spatial-stroke/stroke-prism-overlap.ts`, `stroke-prism-ray.ts`, `apps/games/src/kinetic/spatial/stroke-terrain-pick.ts` and its colocated test. Test ordered depth hits, ramp slopes, rotated boxes, hollow arcs, rays starting inside an arc, and invalid or missing hits.
+- **Limits:** return all hits for explicit surface selection without choosing a hidden target or moving the point onto a grid. The caller supplies visible/pickable terrain. Socket and part picking, controls, preview and command integration remain open. No live UI or collider change.
+
 ### Проверки для исполнителей
 
 В `apps/games` выполнить `pnpm test` с фильтром затронутых модулей, `pnpm typecheck` и `pnpm test:kinetic-browser`. После изменения каталога выполнить `pnpm generate:kinetic-missions`, проверить diff, затем `pnpm build`. Для каждой новой задачи запускать `verifyReference` с целой сборкой, пустым полем, удалением каждой существенной детали и смещением на ±4 px по каждой свободной оси. Привязка может поглощать смещение. Если запасная деталь не нужна для победы, это отмечают в эталоне. Записать ревизию, ID миссии, вариант чертежа, первый такт расхождения, исход и допустимое окно. Отдельно проверить старый набор W17 и планарные сохранения.

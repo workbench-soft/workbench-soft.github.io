@@ -6,6 +6,8 @@
 
 - Kinetic internal: reject folded stroke faces that overlap beyond shared mesh topology, without rejecting ordinary connected beam and chute faces.
 
+- Kinetic internal: prepare exact authored terrain ray hits with ordered surface choices, outward normals and seamless arc sectors for spatial stroke drawing.
+
 - Kinetic internal: apply stroke placement tolerance to convex ramps and polygon supports without opening artificial arc seams.
 
 - Kinetic internal: accept shallow contact with rectangular supports during stroke placement while preserving exact physical geometry and thin barriers.
