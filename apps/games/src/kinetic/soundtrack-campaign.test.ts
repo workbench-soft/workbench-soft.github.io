@@ -19,7 +19,7 @@ describe('Campaign soundtrack allocation', () => {
     const manifest = { menu: tracks.slice(0, 12), workshop: tracks.slice(12) };
     const lists = modes.map((mode) => playlist(manifest, mode));
     expect(lists.map((list) => list.length)).toEqual([10, 10, 10, 10, 8]);
-    expect(lists.flat().sort()).toEqual([...tracks].sort());
+    expect(lists.flat().toSorted()).toEqual([...tracks].toSorted());
     for (const list of lists) {
       const count = list.length / 2;
       for (let index = 0; index < count; index++) {
@@ -33,13 +33,13 @@ describe('Campaign soundtrack allocation', () => {
 
   it('is stable under reorder and rejects duplicates and invalid recordings', () => {
     const manifest = { menu: tracks.slice(0, 12), workshop: tracks.slice(12) };
-    const reordered = { menu: [null, '../bad.m4a', ...tracks].reverse(), workshop: [...tracks].reverse() };
+    const reordered = { menu: [null, '../bad.m4a', ...tracks].toReversed(), workshop: [...tracks].toReversed() };
     for (const mode of modes) expect(playlist(reordered, mode)).toEqual(playlist(manifest, mode));
   });
 
   it('handles unavailable or smaller manifests without sharing campaign tracks', () => {
     expect(modes.flatMap((mode) => playlist(null, mode))).toEqual([]);
     const manifest = { menu: tracks.slice(0, 3), workshop: [tracks[0]] };
-    expect(modes.flatMap((mode) => playlist(manifest, mode)).sort()).toEqual(tracks.slice(0, 3).sort());
+    expect(modes.flatMap((mode) => playlist(manifest, mode)).toSorted()).toEqual(tracks.slice(0, 3).toSorted());
   });
 });
