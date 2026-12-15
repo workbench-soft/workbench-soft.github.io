@@ -12,16 +12,34 @@ export const ambientCompilerOptions = {
   target: ts.ScriptTarget.ESNext,
 };
 
+function isLocal(node: ts.Identifier, file: ts.SourceFile, checker: ts.TypeChecker) {
+  return checker.getSymbolAtLocation(node)?.declarations?.some((decl) => decl.getSourceFile() === file);
+}
+
+function globalBrowserProperty(node: ts.Identifier) {
+  const parent = node.parent;
+  if (ts.isPropertyAccessExpression(parent) && parent.expression === node) return parent.name.text;
+  if (
+    ts.isElementAccessExpression(parent) &&
+    parent.expression === node &&
+    parent.argumentExpression &&
+    ts.isStringLiteral(parent.argumentExpression)
+  )
+    return parent.argumentExpression.text;
+  return null;
+}
+
 export function countAmbientBrowserAccesses(file: ts.SourceFile, checker: ts.TypeChecker) {
   let count = 0;
   const visit = (node: ts.Node) => {
-    if (
-      ts.isIdentifier(node) &&
-      ['document', 'window'].includes(node.text) &&
-      !(ts.isPropertyAccessExpression(node.parent) && node.parent.name === node) &&
-      !checker.getSymbolAtLocation(node)?.declarations?.some((decl) => decl.getSourceFile() === file)
-    )
-      count++;
+    if (ts.isIdentifier(node) && !isLocal(node, file, checker)) {
+      const direct =
+        ['document', 'window'].includes(node.text) &&
+        !(ts.isPropertyAccessExpression(node.parent) && node.parent.name === node);
+      const property = node.text === 'globalThis' ? globalBrowserProperty(node) : null;
+      const throughGlobal = property !== null && ['document', 'window'].includes(property);
+      if (direct || throughGlobal) count++;
+    }
     ts.forEachChild(node, visit);
   };
   visit(file);
