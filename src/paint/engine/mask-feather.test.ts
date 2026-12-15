@@ -23,9 +23,9 @@ it('uses the mask owner document for blur probes and result canvases', () => {
   const ownerDocument = {
     createElement: vi
       .fn()
+      .mockReturnValueOnce(result)
       .mockReturnValueOnce(source)
       .mockReturnValueOnce(probe)
-      .mockReturnValueOnce(result)
       .mockReturnValueOnce(secondResult),
   } as unknown as Document;
   const mask = {

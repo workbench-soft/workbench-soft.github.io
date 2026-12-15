@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { smartSessionFixture } from './smart-selection-fixture';
 
 describe('Paint smart selection ownership', () => {
-  it('ignores superseded callbacks even when the worker is reused', () => {
+  it('ignores superseded callbacks after retiring an in-flight worker', () => {
     const f = smartSessionFixture();
     f.start();
     const oldError = f.workers[0].onerror!;
@@ -10,7 +10,9 @@ describe('Paint smart selection ownership', () => {
     f.start();
     oldError({ message: 'old failure', preventDefault: vi.fn() });
     oldReply({ data: { id: 1, phase: 'encoding' } } as MessageEvent);
-    expect(f.workers[0].terminate).not.toHaveBeenCalled();
+    expect(f.workers).toHaveLength(2);
+    expect(f.workers[0].terminate).toHaveBeenCalledOnce();
+    expect(f.workers[1].terminate).not.toHaveBeenCalled();
     expect(f.ports.finish).not.toHaveBeenCalled();
     expect(f.ports.progress.mock.calls).toEqual([['Identifying object…'], ['Identifying object…']]);
     f.reply({ id: 2, w: 64, h: 32, mask: new Uint8Array(64 * 32) });
