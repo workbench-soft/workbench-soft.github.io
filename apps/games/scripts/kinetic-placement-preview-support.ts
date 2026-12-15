@@ -57,5 +57,5 @@ export async function removePlacementProbe(page: Page, watches: HistoryWatch[], 
   await page.locator('#board').press('Escape');
   await openPanel(page, 'inspector');
   await selectPart(page, id);
-  await historyCommit(page, watches, () => page.locator('#delete').click(), undefined, 'delete');
+  await historyCommit(page, watches, () => page.locator('#delete').click(), undefined, 'delete-parts');
 }
