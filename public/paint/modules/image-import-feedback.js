@@ -18,7 +18,7 @@ export function beginImageImportFeedback(root) {
     if (message) message.textContent = '';
     region?.removeAttribute('data-loading');
   };
-};
+}
 export async function waitForImportPaint(ownerDocument) {
   const view = ownerDocument?.defaultView;
   if (ownerDocument?.visibilityState !== 'visible' || !view) return;
