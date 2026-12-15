@@ -53,18 +53,20 @@ export function countAmbientBrowserAccesses(file: ts.SourceFile, checker: ts.Typ
   const aliases = globalThisAliases(file, checker);
   let count = 0;
   const visit = (node: ts.Node) => {
-    if (ts.isIdentifier(node) && !isLocal(node, file, checker)) {
-      const direct =
-        ['document', 'window'].includes(node.text) &&
-        !(ts.isPropertyAccessExpression(node.parent) && node.parent.name === node);
-      const property = node.text === 'globalThis' ? globalBrowserProperty(node) : null;
+    if (ts.isIdentifier(node)) {
+      const local = isLocal(node, file, checker);
       const symbol = checker.getSymbolAtLocation(node);
-      const throughGlobal = property !== null && ['document', 'window'].includes(property);
-      const throughAlias =
-        !!symbol &&
-        aliases.has(symbol) &&
-        ['document', 'window'].includes(globalBrowserProperty(node) || '');
-      if (direct || throughGlobal || throughAlias) count++;
+      const alias = !!symbol && aliases.has(symbol);
+      if (!local || alias) {
+        const direct =
+          !local &&
+          ['document', 'window'].includes(node.text) &&
+          !(ts.isPropertyAccessExpression(node.parent) && node.parent.name === node);
+        const property = !local && node.text === 'globalThis' ? globalBrowserProperty(node) : null;
+        const throughGlobal = property !== null && ['document', 'window'].includes(property);
+        const throughAlias = alias && ['document', 'window'].includes(globalBrowserProperty(node) || '');
+        if (direct || throughGlobal || throughAlias) count++;
+      }
     }
     ts.forEachChild(node, visit);
   };
