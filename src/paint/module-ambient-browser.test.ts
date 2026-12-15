@@ -15,6 +15,7 @@ it('counts ambient browser globals but excludes local bindings and property name
       'export const bareWindow = window;',
       'export const globalDocument = () => globalThis.document;',
       'export const globalWindow = () => globalThis.window;',
+      'let uninitialized;',
       'const globals = globalThis;',
       'const nestedGlobals = globals;',
       'const { document: extractedDocument } = globalThis;',
