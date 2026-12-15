@@ -80,7 +80,7 @@ const arch: Arch = {
     performance: [
       'El retardo cero del obturador dispara al tocar, así que la toma conserva el instante de la pulsación.',
       'Una foto simple pide un rango de 60 fotogramas, así que la exposición automática mantiene 1/60 s o menos.',
-      'El desenfoque del Retrato se renderiza en una capa de 2048 px, y Enhance y Mini van como pasadas de GPU.',
+      'Retrato usa una capa de 2048 píxeles. Mini conserva la resolución original en la franja nítida.',
       'Un anillo guarda los últimos 5 fotogramas para la foto fusionada y los últimos 8 fotogramas raw para el revelado en Rust.',
     ],
     operations: [
@@ -110,7 +110,7 @@ const arch: Arch = {
       'Un flujo de fotogramas reúne 3 segundos tomados a pulso y los alinea. La mezcla usa el fotograma más nítido donde la escena quedó quieta.',
     Portrait:
       'ML Kit halla el sujeto en el punto de enfoque, y un modelo de profundidad da las distancias. Luego OpenCV dibuja el desenfoque según la profundidad en el teléfono.',
-    Mini: 'Un desenfoque por GPU cubre la foto nítida a través de una máscara en degradado, con color más intenso. Un solo filtro GPU da el mismo aspecto a la vista previa y al vídeo.',
+    Mini: 'En Android la profundidad ajusta el desenfoque fuera de la franja. La vista previa y el vídeo comparten un filtro de GPU.',
     Macro:
       'La app elige el objetivo trasero que enfoca más cerca y calcula el ancho del encuadre. Un apilado de enfoque en OpenCV une de 6 a 10 fotogramas en una foto nítida.',
     Panorama:

@@ -1625,7 +1625,10 @@
               "Porträt",
               "Was du antippst, bleibt scharf, nah oder 10 m entfernt, Person oder Ding. Der Rest wird weich, ein Regler stellt die Unschärfe ein."
             ],
-            ["Mini", "Ein Tilt-Shift-Spielzeuglook in Fotos und Videos, mit der Unschärfe schon in der Live-Vorschau."],
+            [
+              "Mini",
+              "Tippe auf das Bild, um den scharfen Streifen im Foto oder Video zu platzieren. Darüber und darunter wird das Bild für den Miniatureffekt allmählich unscharf."
+            ],
             [
               "Makro",
               "Ein Käfer oder ein Tropfen aus 2 bis 3 cm, so groß wie das Telefon es zulässt, mit der Bildbreite in mm."

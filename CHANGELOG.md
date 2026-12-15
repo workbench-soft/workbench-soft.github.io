@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Describe the sharp strip and gradual blur in Shuttrix Mini photos and videos.
 - Paint keeps its file-drop area identifiable with a dashed viewport outline and a persistent status-bar hint, even after editing, importing or restoring a project.
 
 - Document local and planned API commit formatting, scoped lint and AutoHeal in the Workspace guide and index in all nine languages.

@@ -1655,7 +1655,10 @@
               "Portrait",
               "Ce que vous touchez reste net, proche ou à 10 m, personne ou objet. Le reste devient doux, un curseur règle le flou."
             ],
-            ["Mini", "Un effet maquette tilt shift en photo et en vidéo, avec le flou dans l’aperçu en direct."],
+            [
+              "Mini",
+              "Touchez la photo ou la vidéo pour placer la bande nette. Le flou augmente progressivement au-dessus et au-dessous pour donner un effet maquette."
+            ],
             [
               "Macro",
               "Un insecte ou une goutte à 2 ou 3 cm, aussi grand que le téléphone le permet, avec la largeur du cadre en mm."

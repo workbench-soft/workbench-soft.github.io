@@ -77,7 +77,7 @@ const arch: Arch = {
     performance: [
       'Le zéro retard d’obturateur se déclenche au toucher, donc la prise garde l’instant de l’appui.',
       'Une photo simple demande une plage de 60 images, donc l’exposition auto garde 1/60 s ou plus court.',
-      'Le flou du Portrait se rend sur une couche de 2048 px, et Enhance et Mini passent par le GPU.',
+      'Portrait utilise un calque de 2048 pixels. Mini conserve la pleine résolution dans la bande nette.',
       'Un anneau garde les 5 dernières images pour la photo fusionnée et les 8 dernières images brutes pour le développement en Rust.',
     ],
     operations: [
@@ -107,7 +107,7 @@ const arch: Arch = {
       'Un flux d’images réunit 3 secondes d’images prises à main levée et les aligne. Le mélange garde l’image la plus nette là où la scène n’a pas bougé.',
     Portrait:
       'ML Kit trouve le sujet au point de mise au point, et un modèle de profondeur donne les distances. OpenCV rend ensuite le flou selon la profondeur sur le téléphone.',
-    Mini: 'Un flou GPU recouvre la photo nette à travers un masque en dégradé, avec des couleurs plus fortes. Un seul filtre GPU donne le même rendu à l’aperçu et à la vidéo.',
+    Mini: 'Sur Android, la profondeur règle le flou hors de la bande nette. Un même filtre GPU traite l’aperçu et la vidéo.',
     Macro:
       'L’app choisit l’objectif arrière qui fait la mise au point au plus près et calcule la largeur du cadre. Une pile de mise au point OpenCV fond 6 à 10 images en une photo nette.',
     Panorama:
