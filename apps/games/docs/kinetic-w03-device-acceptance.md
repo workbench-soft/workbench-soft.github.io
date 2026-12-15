@@ -21,7 +21,7 @@ placed parts and connections are still there.
 | Size-sorting gate (−317)                                                       | Marble sizing slot at (480, 300) and padded cargo basket at (515, 420). Confirm the glass marble settles in the basket and the bowling ball rests in the jaws.                                  |
 
 The [mechanical connections guide](kinetic-mechanical-joints.md) covers
-joint types and compatible endpoints. The [release ledger](../../../specs/kinetic-studio/08-status.md#2026-12-15--w03-source-audit-and-release-acceptance)
+joint types and compatible endpoints. The [release ledger](../../../specs/kinetic-studio/08-status.md#w03-source-audit-and-release-acceptance-2026-12-15)
 records the browser and deployment evidence for these lessons.
 
 ## Quota-guarded production smoke

@@ -378,4 +378,4 @@ also requires zero variant, family and category shortfalls, with
 The 306-kind inventory is recorded in the W13 data entry in
 [08-status](08-status.md#2026-12-12--w13--a01-u01u04-accessibility-and-9-languages-391).
 The current W03 source and release state is in the
-[W03 acceptance entry](08-status.md#2026-12-15--w03-source-audit-and-release-acceptance).
+[W03 acceptance entry](08-status.md#w03-source-audit-and-release-acceptance-2026-12-15).

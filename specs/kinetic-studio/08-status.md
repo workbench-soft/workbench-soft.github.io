@@ -2622,7 +2622,7 @@ on `b4faabe9` passed every check and deployed Worker version
 the secure storage plugin.
 
 
-## 2026-12-15 - W03 source audit and release acceptance
+## W03 source audit and release acceptance (2026-12-15)
 
 **W03 remains PARTIAL.** M03/M04 implementation and source coverage are in main. Live-room and physical-device acceptance remain open.
 
