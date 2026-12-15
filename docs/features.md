@@ -418,3 +418,8 @@ shot, glove or hammer touches counts as hit for mission goals.
 
 Spec: [Kinetic mechanisms](../specs/kinetic-studio/02-mechanisms.md),
 [genre parity G01, G02, G03 and G12](../specs/kinetic-studio/16-genre-parity.md).
+
+## Paint P26 retouch stroke efficiency
+
+A retouch brush set to zero strength leaves pixels and selection unchanged without reading a raster patch. Spot Healing, Smoothing and Dodge/Burn reuse the same bounded adapter; this does not represent final P26 device acceptance.
+
