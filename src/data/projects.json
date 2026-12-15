@@ -692,7 +692,7 @@
           },
           {
             "name": "Install and offline",
-            "text": "A PWA that opens full screen in landscape. The Android APK updates itself."
+            "text": "A PWA that opens full screen and supports portrait lyrics and landscape playing. The Android APK updates itself."
           },
           {
             "name": "iPhone app",
@@ -704,7 +704,7 @@
           },
           {
             "name": "Play panel",
-            "text": "Plays what is loaded, steps through it, shuffles songs and saves them. Swipe left on the current chord panel for the next chord, or right for the previous chord on a touch screen. The chord panel shows a fingering diagram above each chord. A ?song= link, or another app such as Lumiere Player, opens a song. Tap the volume button to open a vertical slider with mute and close controls."
+            "text": "Plays what is loaded, steps through it, shuffles songs and saves them. Swipe left on the current chord panel for the next chord, or right for the previous chord on a touch screen. The chord panel shows a fingering diagram above each chord. A ?song= link, or another app such as Lumiere Player, opens a song. Tap the volume button to open a vertical slider with mute and close controls. Switch between a clean portrait lyrics view with synchronized chord names and essential playback controls, and the full landscape interface, without restarting the song."
           },
           {
             "name": "Easy and Pro mode",

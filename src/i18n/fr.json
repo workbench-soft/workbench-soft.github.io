@@ -538,7 +538,7 @@
             ],
             [
               "Installation et hors ligne",
-              "Une PWA qui s’ouvre en plein écran en paysage. L’APK Android se met à jour seul."
+              "Une PWA en plein écran avec paroles en portrait et jeu en paysage. L'APK Android se met à jour automatiquement."
             ],
             [
               "App iPhone",
@@ -547,7 +547,7 @@
             ["Disposition", "Le manche prend tout l'écran, et les panneaux flottent sur ses coins."],
             [
               "Panneau de lecture",
-              "Joue ce qui est chargé, avance pas à pas, mélange les morceaux et les enregistre. Le panneau d’accords montre un diagramme de doigté au-dessus de chaque accord. Un lien ?song=, ou une autre app comme Lumiere Player, ouvre une chanson. Touchez le bouton de volume pour ouvrir un curseur vertical avec des commandes de coupure du son et de fermeture."
+              "Joue ce qui est chargé, avance pas à pas, mélange les morceaux et les enregistre. Le panneau d’accords montre un diagramme de doigté au-dessus de chaque accord. Un lien ?song=, ou une autre app comme Lumiere Player, ouvre une chanson. Touchez le bouton de volume pour ouvrir un curseur vertical avec des commandes de coupure du son et de fermeture. Passez en un geste des paroles en mode portrait, avec accords synchronisés et commandes de lecture essentielles, à l'interface complète en paysage, sans redémarrer la chanson."
             ],
             ["Modes Easy et Pro", "Easy ne joue que les accords, pour qu'un débutant gratte avec."],
             [
