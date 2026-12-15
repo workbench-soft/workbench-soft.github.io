@@ -1,7 +1,12 @@
 import assert from 'node:assert/strict';
 import type { Browser } from 'playwright';
-import { boardTarget, firstCampaignFixture, launchFirstCampaign, touchDrag } from './kinetic-first-campaign-gesture.ts';
-import { groupPoint } from './kinetic-group-support.ts';
+import {
+  firstCampaignFixture,
+  firstCampaignMovePoints,
+  firstCampaignPlacementPoints,
+  launchFirstCampaign,
+  touchDrag,
+} from './kinetic-first-campaign-gesture.ts';
 import { localReady, localSaved } from './kinetic-local-project-support.ts';
 import { openPanel, paint } from './kinetic-panel-smoke-support.ts';
 import { localRunDraft } from './kinetic-run-storage-support.ts';
@@ -32,14 +37,10 @@ export async function firstCampaignLocalTouch(browser: Browser, origin: string) 
     const choice = page.locator('.mission-part-choice[data-kind="' + kind + '"]');
     assert.ok(Number(await choice.locator('[data-stock]').textContent()) > 0);
     await choice.tap();
-    await page.locator('#view-options').selectOption('reset-view');
-    await paint(page);
     const ball = level.parts[0],
       goal = level.goals[0];
-    const to = await groupPoint(page, { x: (ball.x + goal.x) / 2, y: (ball.y + goal.y) / 2 });
-    const from = { x: to.x + 24, y: to.y + 22 };
-    await boardTarget(page, from);
-    await boardTarget(page, to);
+    const point = { x: (ball.x + goal.x) / 2, y: (ball.y + goal.y) / 2 };
+    const { from } = await firstCampaignPlacementPoints(page, point);
     const control = await page.locator('#toggle-library').boundingBox();
     assert.ok(control);
     await touchDrag(page, from, { x: control.x + control.width / 2, y: control.y + control.height / 2 });
@@ -50,7 +51,9 @@ export async function firstCampaignLocalTouch(browser: Browser, origin: string) 
       .getByText('Move the preview inside the workshop bounds before placing.', { exact: true })
       .first()
       .waitFor();
-    await touchDrag(page, from, to, false, async () => {
+    // The rejected drop can change the notice/layout; reframe before a fresh gesture.
+    const placement = await firstCampaignPlacementPoints(page, point);
+    await touchDrag(page, placement.from, placement.to, false, async () => {
       assert.deepEqual(await localRunDraft(page), initial, 'Preview movement does not save');
     });
     const placed = await localCommit(page, initial.revision + 1, 'placement');
@@ -60,17 +63,13 @@ export async function firstCampaignLocalTouch(browser: Browser, origin: string) 
     );
     assert.ok(part && part.kind === kind);
     await page.locator('#quick-cancel-place').waitFor({ state: 'detached' });
-    await page.locator('#view-options').selectOption('reset-view');
-    await paint(page);
-    const at = await groupPoint(page, part);
-    const target = { x: at.x + 32, y: at.y + 28 };
-    await boardTarget(page, at);
-    await boardTarget(page, target);
+    const { from: at, to: target } = await firstCampaignMovePoints(page, part);
     await touchDrag(page, at, target, true);
     await paint(page);
     assert.deepEqual(await localRunDraft(page), placed, 'Cancelled movement does not save');
     const moveStarted = performance.now();
-    await touchDrag(page, at, target, false, async () => {
+    const move = await firstCampaignMovePoints(page, part);
+    await touchDrag(page, move.from, move.to, false, async () => {
       assert.deepEqual(await localRunDraft(page), placed, 'Movement is only a preview until release');
     });
     const moved = await localCommit(page, placed.revision + 1, 'movement');
