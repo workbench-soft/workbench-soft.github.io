@@ -139,3 +139,26 @@ acceptance gates pass.
 - R02.5 / R07 / R08 — Pending: verify shared parity or explicit unavailable state,
   representative portrait quality, mobile performance, browser matrix and
   production revision. Do not advertise Liquify as available before integration.
+
+### R02.3 / R07 local layer binding checkpoint
+
+The local editor adapter `src/paint/editor/liquify-local-session.ts` now opens
+an isolated preview using the existing layer copy and guarded history commit
+contracts. It settles pending opacity before capture, validates the active
+layer, document and selection revisions on input and Apply, and passes the
+current selection context to bounded mask sampling. Shared projects and
+editable text are rejected; the existing correction availability rules also
+reject selections on layers with color corrections. The preview is released
+on Cancel or an unchanged result before publication; after a publication
+attempt, it is left to document/history ownership or garbage collection to
+avoid clearing a canvas that a history snapshot might retain.
+
+State: **partial**. Focused tests cover selected pixels, Before/After, one
+commit, no-op/Cancel disposal and stale/shared/locked targets. Five isolated
+runtime scenarios passed with mocked editor ports and the actual generated
+Liquify modules, including retry of a prepared preview. Browser canvas byte
+fidelity, actual history/recovery, lazy runtime loading, port registration,
+compiled editor regeneration and the R02.4 controls remain open. Do not expose
+this adapter as a shipped tool. Plan: R02.3 in the prior merged continuation
+(#2363); next bind the adapter through a lazy editor port and exercise the
+actual editor entry point before enabling the palette item.
