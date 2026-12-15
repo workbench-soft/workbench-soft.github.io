@@ -259,6 +259,7 @@ Merged [#812](https://github.com/workbench-soft/workbench-soft.github.io/pull/81
 - P04.2: Canvas pixels, pointer-rate data, gestures and worker buffers stay outside React. Zustand owns UI/session state; Yjs owns durable shared state. No second durable source of truth.
 - P04.3: Validate boundary inputs, async cancellation, errors and resource cleanup. Maintain shared drawing-core geometry rather than duplicating Farnear logic.
 - P04.3: A Smart Selection message-deserialization failure must clear its own timeout, release its worker and show retry guidance without affecting a replacement request.
+- P04.3 implementation: an in-flight Smart Selection worker is retired before a replacement request is admitted, so a delayed `messageerror` from the superseded worker cannot cancel the replacement. The active deserialization-failure path clears its timer, terminates its worker and announces retry guidance. Direct regressions cover both paths and preserve successful worker reuse after a completed request.
 
 ### P05 — Drawing tools and raster quality (P1; partial, audit and repair)
 
