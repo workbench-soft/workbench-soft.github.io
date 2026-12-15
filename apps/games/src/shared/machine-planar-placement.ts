@@ -1,6 +1,7 @@
 import { PARTS, type Part } from './machine.ts';
 import { sensorFixture } from './machine-body-contract.ts';
 import { collisionOverlap } from './machine-collision-overlap.ts';
+import { joinedRampEnds } from './machine-ramp-joint.ts';
 import { transmissionType, validSpacing } from './machine-transmission-rules.ts';
 
 /** Nails become sensors in nailUpdater and intentionally occupy their pivoted part. */
@@ -19,7 +20,7 @@ export function planarBlocker(moving: readonly Part[], scene: readonly Part[]): 
       // Teeth and racks need their designed engagement before a link can be made.
       const transmission = transmissionType(part, other);
       if ((transmission === 'gear' || transmission === 'rack') && validSpacing(part, other)) continue;
-      if (collisionOverlap(part, other)) return other;
+      if (collisionOverlap(part, other) && !joinedRampEnds(part, other)) return other;
     }
   }
   return undefined;
