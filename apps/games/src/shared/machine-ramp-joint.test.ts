@@ -7,18 +7,28 @@ import { joinedRampEnds } from './machine-ramp-joint.ts';
 
 const [a, b] = PHYSICAL_01.solution;
 
-function expectSeam(first: Part, second: Part) {
-  expect(joinedRampEnds(first, second)).toBe(true);
-  expect(joinedRampEnds(second, first)).toBe(true);
-  expect(planarBlocker([first], [second, ...PHYSICAL_01.level.parts])).toBeUndefined();
-  expect(planarBlocker([second], [first, ...PHYSICAL_01.level.parts])).toBeUndefined();
-  expect(overlappingParts({ parts: [first, second, ...PHYSICAL_01.level.parts], links: [] })).toEqual([]);
+function seamEvidence(first: Part, second: Part) {
+  return {
+    forward: joinedRampEnds(first, second),
+    reverse: joinedRampEnds(second, first),
+    firstBlocker: planarBlocker([first], [second, ...PHYSICAL_01.level.parts]),
+    secondBlocker: planarBlocker([second], [first, ...PHYSICAL_01.level.parts]),
+    overlaps: overlappingParts({ parts: [first, second, ...PHYSICAL_01.level.parts], links: [] }),
+  };
 }
+
+const clearSeam = {
+  forward: true,
+  reverse: true,
+  firstBlocker: undefined,
+  secondBlocker: undefined,
+  overlaps: [],
+};
 
 describe('Static ramp end seams', () => {
   it('admits the authored continuous downhill handoff in either placement order', () => {
-    expectSeam(a, b);
-    expectSeam(a, { ...b, a: b.a + Math.PI });
+    expect(seamEvidence(a, b)).toEqual(clearSeam);
+    expect(seamEvidence(a, { ...b, a: b.a + Math.PI })).toEqual(clearSeam);
   });
 
   it('admits each independently perturbed reference ramp', () => {
@@ -31,8 +41,8 @@ describe('Static ramp end seams', () => {
       ['a', angle],
       ['a', -angle],
     ] as const) {
-      expectSeam({ ...a, [key]: a[key] + delta }, b);
-      expectSeam(a, { ...b, [key]: b[key] + delta });
+      expect(seamEvidence({ ...a, [key]: a[key] + delta }, b)).toEqual(clearSeam);
+      expect(seamEvidence(a, { ...b, [key]: b[key] + delta })).toEqual(clearSeam);
     }
   });
 
