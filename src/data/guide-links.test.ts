@@ -15,7 +15,7 @@ it('links app guides from their projects and every guide from the documentation 
     const link = guideLinkFor(id);
     return link ? [link.href] : [];
   });
-  const siteGuides = ['/docs/design-system/'];
+  const siteGuides = ['/docs/design-system/', '/docs/kinetic-spatial-workshop/'];
   const publishedLinks = [...links, ...siteGuides];
   expect(publishedLinks.sort()).toEqual(files.map((name) => `/docs/${name.slice(0, -3)}/`).sort());
   for (const href of publishedLinks) expect(index).toContain(`(${href})`);

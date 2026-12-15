@@ -14,5 +14,6 @@ description: Practical guides to Workbench Soft apps and tools.
 - [Songfactory](/docs/songfactory/) — local takes, production filters and the artwork studio.
 - [Workspace tools](/docs/workspace/) — local Paint and print workflows. Commit formatting and lint rollout.
 - [Design system](/docs/design-system/): how every app shares one set of rules, tokens and component choices.
+- [Kinetic spatial workshop](/docs/kinetic-spatial-workshop/) — draw supported parts across 3D work planes and use spatial signal devices.
 
 See also the [app catalog](/apps/) and [online tools](/tools/). These guides describe merged features; an installed version may need updating.

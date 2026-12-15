@@ -14,5 +14,6 @@ description: Praktiske veiledninger for Workbench Soft-apper og verktøy.
 - [Songfactory – katalog og omslag](/nb/docs/songfactory/) — Lytt til lokale opptak, følg produksjonstrinn og administrer omslagsversjoner.
 - [Workspace-verktøy – lokal Paint og utskrift](/nb/docs/workspace/) — Start lokal editor og bruk separate prøve- og batchutskrifter på Windows. Innføring av formatering og lint for commits.
 - [Designsystemet til Workbench Soft](/nb/docs/design-system/). Felles regler, designtokener og komponenter for Workbench Soft.
+- [Kinetics romlige verksted](/nb/docs/kinetic-spatial-workshop/) — tegn deler på 3D-arbeidsplan og bruk romlige signalenheter.
 
 Se også [appkatalogen](/apps/) og [nettverktøyene](/nb/tools/). Veiledningene beskriver innførte funksjoner; installerte apper kan trenge oppdatering.

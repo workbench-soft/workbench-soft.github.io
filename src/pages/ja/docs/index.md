@@ -14,5 +14,6 @@ description: Workbench Soft のアプリとツールの実用ガイド。
 - [Songfactory — カタログとアートワーク](/ja/docs/songfactory/) — ローカルテイク、制作段階、カバー画像の版管理。
 - [Workspace ツール — ローカル Paint と印刷](/ja/docs/workspace/) — Windows でローカルエディター、試し刷り、一括印刷を使用。 コミットの整形と lint の導入計画。
 - [Workbench Soft デザインシステム](/ja/docs/design-system/)。Workbench Soft のアプリで使う共通ルール、トークン、コンポーネント。
+- [Kinetic 空間ワークショップ](/ja/docs/kinetic-spatial-workshop/) — 3D作業平面で部品を描き、空間信号デバイスを使う。
 
 [アプリ一覧](/apps/)と[オンラインツール](/ja/tools/)もご覧ください。統合済みの機能を説明しており、アプリの更新が必要な場合があります。
