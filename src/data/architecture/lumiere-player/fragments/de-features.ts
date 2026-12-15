@@ -10,7 +10,7 @@ const features: Arch['features'] = {
   'Subtitles and audio':
     'libVLC listet die eingebetteten Spuren und die Untertiteldateien im Ordner. Text-Untertitel gelten als UTF-8 und sonst als Windows-1251.',
   Controls:
-    'Der Player steuert in libVLC die Sprünge und das Tempo. Ein Warteschlangen-Modul hält Reihenfolge, Zufall und Wiederholung. Android speichert Zufall, Wiederholung und Audiotempo in SharedPreferences; Hörbuchwarteschlangen schalten Zufall und Wiederholung vorübergehend aus, ohne die gespeicherten Musikeinstellungen zu überschreiben. iOS speichert Zufall, Wiederholung und Hörbuchtempo in UserDefaults; webOS und Desktop speichern Modi, Tempo und lokale Lautstärke in localStorage. Die lokale Player-Lautstärke ist von der Systemlautstärke getrennt.',
+    'Der Player steuert Sprünge und Tempo in libVLC; ein Warteschlangen-Modul hält Reihenfolge, Zufall und Wiederholung. Der Hörbuchplayer bietet beschriftete Sprünge von ±5/10/30 s, separate Zurück/Weiter-Kapitel-Tasten und Aktionen für das vorherige/nächste Buch. Kapitel- und Buchwechsel erfordern Bestätigung; Zeitsprünge erfolgen sofort. Android begrenzt Zeitsprünge auf das aktuelle Kapitel und zeigt den Gesamtfortschritt schreibgeschützt; der gemeinsame webOS-/Desktop-Player nutzt dieselbe Kapitel- und Buchnavigation. Android speichert Zufall, Wiederholung und Audiotempo in SharedPreferences; Hörbuchwarteschlangen schalten Zufall und Wiederholung vorübergehend aus, ohne gespeicherte Musikeinstellungen zu überschreiben. iOS speichert Zufall, Wiederholung und Hörbuchtempo in UserDefaults; webOS und Desktop speichern Modi, Tempo und lokale Lautstärke in localStorage. Die lokale Player-Lautstärke ist von der Systemlautstärke getrennt.',
   Updates:
     'Beim Start liest die APK das neueste Release auf GitHub und lädt eine neuere APK. Der Android-Installer fragt dann nach der Bestätigung.',
   Ads: 'AdMob zeigt das Banner auf dem Handy nach Googles Einwilligungsformular. Eine Prüfung blendet es nach dem Kauf von Werbung entfernen oder Pro aus, und ein TV zeigt keins.',
@@ -32,7 +32,7 @@ const features: Arch['features'] = {
   'MusicBrainz and YouTube':
     'MusicBrainz nennt Songs, Künstler und Alben. yt-dlp läuft in Python über Chaquopy und holt den Ton von YouTube, im APK von GitHub.',
   Audiobooks:
-    'Ein Scan fasst die Audiodateien zu Büchern zusammen, nach OPF-Datei, Tags und Ordnernamen. Wikidata nennt den Autor, und SQLite hält die Stelle in jedem Buch.',
+    'Der Scan gruppiert Audiodateien anhand von OPF-Metadaten, Tags und Ordnernamen zu Büchern. Android BookScreen und der gemeinsame webOS-/Desktop-Buchplayer zeigen Cover, Kapitelliste und Gesamtfortschritt. Eingebettete Kapitelmarken werden verwendet, sonst gilt jede Audiodatei als Kapitel. Die Kapitelleiste springt nur innerhalb des aktuellen Kapitels; die Gesamtanzeige ist schreibgeschützt. Wechsel zum vorherigen/nächsten Kapitel oder Buch erfordern Bestätigung; gespeicherte Positionen werden fortgesetzt.',
   'Video library':
     'Der Scan speichert nur den Pfad jedes Videos in SQLite. Ein Parser liest Serie, Staffel und Folge aus den Namen, und Wikidata ergänzt weitere Namen. Das Handy liest und schreibt die Filmdaten des LG-Fernsehers in einer Datei neben den Filmen auf dem NAS, über SMB mit smbj.',
   'Find tabs':

@@ -16,7 +16,9 @@ På Android, Google TV, LG webOS, Windows og macOS åpner du … ved avspillings
 
 ## Lydbøker
 
-Gjeldende bok vises som et stort fortsettelseskort. Åpne boken for kapitler: innebygde markører brukes hvis tilgjengelig, ellers filer. Kapittelvalg starter fra begynnelsen. Bok- og kapittellinjene er uavhengige; webOS kan anslå ukjente lengder. Parvise knapper hopper 10/30 sekunder eller mellom kapitler og bøker. Kapittel- og bokbytte krever bekreftelse; tidshopp er umiddelbare.
+Gjeldende bok vises som et stort fortsettelseskort. Åpne boken for kapitler: innebygde markører brukes hvis tilgjengelig, ellers filer. Kapittelvalg starter fra begynnelsen.
+
+Kapittellinjen kan bare søkes innenfor gjeldende kapittel; boklinjen viser bare samlet fremdrift. webOS kan anslå ukjente kapittellengder. Merkede knapper hopper 5, 10 eller 30 sekunder bakover eller fremover, eller går mellom kapitler og bøker. Bytte av kapittel eller bok krever bekreftelse; tidshopp skjer umiddelbart.
 
 ## Spoling med uendret hovedbilde
 

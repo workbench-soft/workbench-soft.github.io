@@ -2032,7 +2032,7 @@
             ["Sous-titres et audio", "Pistes intégrées et fichiers du même dossier, cyrillique compris."],
             [
               "Commandes",
-              "Sauter de 10 ou 30 secondes, changer la vitesse, aléatoire et répétition. Les réglages de lecture aléatoire, de répétition et de vitesse sont conservés après redémarrage ; le volume local du lecteur est également mémorisé séparément du volume système."
+              "Des boutons libellés de saut de 5, 10 et 30 secondes sont distincts de la navigation entre chapitres et livres. Le passage au chapitre ou au livre précédent/suivant demande confirmation ; les sauts temporels sont immédiats. La vitesse, le mode aléatoire, la répétition et le volume local du lecteur sont mémorisés séparément du volume système."
             ],
             ["Mises à jour", "Trouve les nouvelles versions sur GitHub au lancement ou dans Mises à jour."],
             ["Publicité", "Une bannière sur l'accueil, avec un déblocage unique dans la version Play."],
@@ -2071,7 +2071,7 @@
             ],
             [
               "Livres audio",
-              "Les dossiers de livres par auteur, chacun avec sa couverture et sa progression. Un livre reprend là où il s'est arrêté, un peu avant après une pause. Après un saut par erreur, le chapitre reprend au même endroit."
+              "Chaque livre s’ouvre dans un lecteur dédié avec sa couverture, sa liste de chapitres et sa progression totale. Les marqueurs intégrés sont utilisés s’ils existent ; sinon, chaque fichier audio constitue un chapitre. La barre du chapitre permet de se déplacer uniquement dans le chapitre courant ; la barre du livre affiche seulement la progression totale. Les changements de chapitre ou de livre demandent confirmation ; la lecture reprend à la position enregistrée."
             ],
             [
               "Vidéothèque",

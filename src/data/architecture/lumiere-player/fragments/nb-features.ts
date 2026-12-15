@@ -10,7 +10,7 @@ const features: Arch['features'] = {
   'Subtitles and audio':
     'libVLC viser de innebygde sporene og undertekstfilene i mappen. Tekstundertekster leses som UTF-8, ellers som Windows-1251.',
   Controls:
-    'Spilleren styrer hoppene og farten i libVLC. En kømodul holder rekkefølgen, tilfeldig avspilling og gjentakelse. Android lagrer musikkens shuffle, gjentakelse og lydhastighet i SharedPreferences; lydbokkøer slår midlertidig av shuffle og gjentakelse uten å overskrive lagrede musikkmoduser. iOS lagrer shuffle, gjentakelse og bokhastighet i UserDefaults; webOS og skrivebord lagrer moduser, hastighet og lokalt volum i localStorage. Spillerens lokale volum er atskilt fra systemvolumet.',
+    'Spilleren styrer hopp og fart i libVLC; en kømodul holder rekkefølge, tilfeldig avspilling og gjentakelse. Den egne lydbokspilleren har merkede hopp på ±5/10/30 sekunder, egne knapper for forrige/neste kapittel og handlinger for forrige/neste bok. Bytte av kapittel eller bok krever bekreftelse; tidshopp skjer umiddelbart. Android holder søk innenfor gjeldende kapittel og viser fremdriften for hele boka som skrivebeskyttet; den delte webOS-/skrivebordsspilleren bruker samme navigasjon. Android lagrer musikkens shuffle, gjentakelse og lydhastighet i SharedPreferences; lydbokkøer slår midlertidig av shuffle og gjentakelse uten å overskrive lagrede musikkmoduser. iOS lagrer shuffle, gjentakelse og bokhastighet i UserDefaults; webOS og skrivebord lagrer moduser, hastighet og lokalt volum i localStorage. Spillerens lokale volum er atskilt fra systemvolumet.',
   Updates:
     'Ved oppstart leser APK-en den nyeste utgivelsen på GitHub og laster ned en nyere APK. Android-installasjonen ber så om bekreftelse.',
   Ads: 'AdMob viser banneret på telefonen etter samtykkeskjemaet fra Google. Én sjekk skjuler det etter kjøp av Fjern reklame eller Pro, og TV-en viser ikke reklame.',
@@ -32,7 +32,7 @@ const features: Arch['features'] = {
   'MusicBrainz and YouTube':
     'MusicBrainz navngir sangene, artistene og albumene. yt-dlp kjører i Python gjennom Chaquopy og henter lyden fra YouTube, i APK-en fra GitHub.',
   Audiobooks:
-    'En skanning samler lydfilene i bøker etter OPF-filen, taggene og mappenavnene. Wikidata navngir forfatteren, og SQLite holder stedet i hver bok.',
+    'Skanningen grupperer lydfiler til bøker ut fra OPF-metadata, tagger og mappenavn. Android BookScreen og den delte webOS-/skrivebordsspilleren viser omslag, kapittelliste og samlet fremdrift. Innebygde kapittelmarkører brukes når de finnes; ellers er hver lydfil et kapittel. Kapittellinjen søker bare innenfor gjeldende kapittel; fremdriften for hele boka er skrivebeskyttet. Bytte til forrige/neste kapittel eller bok krever bekreftelse, og lagrede posisjoner gjenopptas.',
   'Video library':
     'Skanningen lagrer bare stien til hver video i SQLite. En tolker leser serie, sesong og episode fra navnene, og Wikidata legger til andre navn. Telefonen leser og skriver filmdataene til LG-TV-en i en fil ved siden av filmene på NAS-en, over SMB med smbj.',
   'Find tabs':

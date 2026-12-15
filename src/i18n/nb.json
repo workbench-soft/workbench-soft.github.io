@@ -1862,7 +1862,7 @@
             ["Undertekster og lyd", "Innebygde spor og filer i samme mappe, kyrillisk også."],
             [
               "Kontroller",
-              "Hopp 10 eller 30 sekunder, endre fart, tilfeldig og gjenta. Innstillingene for tilfeldig rekkefølge, gjentakelse og avspillingshastighet beholdes etter omstart; spillerens lokale volum huskes også separat fra systemvolumet."
+              "Merkede hoppknapper på 5, 10 og 30 sekunder er adskilt fra kapittel- og boknavigasjon. Bytte til forrige/neste kapittel eller bok krever bekreftelse; tidshopp skjer med en gang. Avspillingshastighet, tilfeldig rekkefølge, gjentakelse og lokalt spillervolum lagres separat fra systemvolumet."
             ],
             ["Oppdateringer", "Finner nye utgivelser på GitHub ved oppstart eller under Oppdateringer."],
             ["Reklame", "Et banner på startskjermen, med en engangs opplåsing i Play-bygget."],
@@ -1895,7 +1895,7 @@
             ],
             [
               "Lydbøker",
-              "Bokmapper etter forfatter, hver bok med omslag og fremdrift. En bok fortsetter der den stoppet, litt tidligere etter en pause. Etter et feil hopp fortsetter kapittelet på samme sted."
+              "Hver bok åpnes i en egen spiller med omslag, kapittelliste og samlet fremdrift. Innebygde kapittelmarkører brukes når de finnes; ellers er hver lydfil et kapittel. Kapittellinjen søker bare innenfor gjeldende kapittel; boklinjen viser bare samlet fremdrift. Bytte av kapittel eller bok krever bekreftelse; avspillingen fortsetter fra lagret posisjon."
             ],
             [
               "Videobibliotek",

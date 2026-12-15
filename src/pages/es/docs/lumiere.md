@@ -16,7 +16,9 @@ Abre una serie o temporada para ver episodios; la carpeta no inicia reproducció
 
 ## Audiolibros
 
-El libro actual tiene una tarjeta grande para reanudar. Ábrelo para ver capítulos: marcas integradas si existen, archivos en caso contrario. Elegir un capítulo lo inicia desde el principio. Las barras de libro y capítulo son independientes; webOS puede estimar duraciones desconocidas. Los controles emparejados avanzan/retroceden 10 o 30 segundos o cambian capítulo/libro. Cambiar capítulo/libro pide confirmación, saltar tiempo no.
+El libro actual tiene una tarjeta grande para reanudar. Ábrelo para ver capítulos: marcas integradas si existen, archivos en caso contrario. Elegir un capítulo lo inicia desde el principio.
+
+La línea de tiempo del capítulo permite buscar solo dentro del capítulo actual; la barra del libro muestra únicamente el progreso total. webOS puede estimar duraciones de capítulos desconocidas. Los controles etiquetados saltan 5, 10 o 30 segundos hacia atrás o adelante, o cambian entre capítulos y libros. Cambiar de capítulo o libro pide confirmación; los saltos de tiempo son inmediatos.
 
 ## Búsqueda temporal sin alterar la imagen principal
 

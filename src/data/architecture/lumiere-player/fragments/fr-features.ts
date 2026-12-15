@@ -10,7 +10,7 @@ const features: Arch['features'] = {
   'Subtitles and audio':
     'libVLC liste les pistes intégrées et les fichiers de sous-titres du dossier. Les sous-titres texte se lisent en UTF-8, sinon en Windows-1251.',
   Controls:
-    'Le lecteur pilote les sauts et la vitesse dans libVLC. Un module de file garde l’ordre, l’aléatoire et la répétition. Android enregistre l’aléatoire, la répétition et la vitesse audio dans SharedPreferences ; les files de livres désactivent temporairement l’aléatoire et la répétition sans écraser les modes musicaux enregistrés. iOS enregistre l’aléatoire, la répétition et la vitesse des livres dans UserDefaults ; webOS et ordinateur enregistrent les modes, la vitesse et le volume local dans localStorage. Le volume local du lecteur est distinct du volume système.',
+    'Le lecteur pilote les sauts et la vitesse dans libVLC ; un module de file conserve l’ordre, l’aléatoire et la répétition. Le lecteur de livres audio propose des sauts libellés de ±5/10/30 s, des boutons distincts de chapitre précédent/suivant et des actions livre précédent/suivant. Les changements de chapitre ou de livre demandent confirmation ; les sauts temporels sont immédiats. Android limite les sauts au chapitre courant et garde la progression du livre entier en lecture seule ; le lecteur partagé webOS/ordinateur utilise la même navigation. Android enregistre l’aléatoire, la répétition et la vitesse audio dans SharedPreferences ; les files de livres désactivent temporairement l’aléatoire et la répétition sans écraser les modes musicaux enregistrés. iOS enregistre l’aléatoire, la répétition et la vitesse des livres dans UserDefaults ; webOS et ordinateur enregistrent les modes, la vitesse et le volume local dans localStorage. Le volume local du lecteur est distinct du volume système.',
   Updates:
     'Au lancement, l’APK lit la dernière version sur GitHub et télécharge un APK plus récent. L’installateur Android demande ensuite de confirmer.',
   Ads: 'AdMob montre la bannière sur le téléphone après le formulaire de consentement de Google. Un seul test la masque après un achat Pro ou Supprimer les pubs, et la TV n’en montre pas.',
@@ -32,7 +32,7 @@ const features: Arch['features'] = {
   'MusicBrainz and YouTube':
     'MusicBrainz nomme les titres, les artistes et les albums. yt-dlp tourne en Python via Chaquopy et prend le son sur YouTube, dans l’APK de GitHub.',
   Audiobooks:
-    'Une analyse regroupe les fichiers audio en livres selon le fichier OPF, les tags et les noms de dossiers. Wikidata nomme l’auteur, et SQLite garde la position dans chaque livre.',
+    'L’analyse regroupe les fichiers audio en livres à partir des métadonnées OPF, des tags et des noms de dossiers. BookScreen sur Android et le lecteur de livre partagé webOS/ordinateur affichent la couverture, la liste des chapitres et la progression totale. Les marqueurs intégrés sont utilisés si disponibles ; sinon chaque fichier audio constitue un chapitre. La barre du chapitre ne cherche que dans le chapitre courant ; la progression du livre entier est en lecture seule. Les changements de chapitre ou de livre précédent/suivant demandent confirmation ; les positions enregistrées sont reprises.',
   'Video library':
     'L’analyse garde seulement le chemin de chaque vidéo dans SQLite. Un analyseur lit la série, la saison et l’épisode dans les noms, et Wikidata ajoute leurs autres noms. Le téléphone lit et écrit les fiches de films du téléviseur LG dans un fichier à côté des films sur le NAS, en SMB avec smbj.',
   'Find tabs':

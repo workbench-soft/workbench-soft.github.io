@@ -1383,7 +1383,7 @@
           },
           {
             "name": "Controls",
-            "text": "Skip 10 or 30 seconds, change speed, shuffle and repeat. Playback mode and speed choices persist across restarts, and the local player volume is remembered separately from system volume."
+            "text": "The audiobook player has labelled 5, 10 and 30 second seek controls, separate chapter Previous/Next buttons and previous/next book actions. Chapter and book changes require confirmation; time jumps are immediate. Playback speed, shuffle, repeat and local player volume persist separately from system volume."
           },
           {
             "name": "Updates",
@@ -1431,7 +1431,7 @@
           },
           {
             "name": "Audiobooks",
-            "text": "Book folders by author, each book with its cover and progress. A book starts where it stopped, a little earlier after a pause. A wrong skip back to a chapter goes on where it left off."
+            "text": "Each book opens in a dedicated player with its cover, chapter list and whole-book progress. Embedded chapter markers are used when available; otherwise each audio file is a chapter. The chapter timeline seeks within the current chapter; the whole-book bar is read-only progress. Previous/next chapter and book changes require confirmation, and playback resumes from the saved place."
           },
           {
             "name": "Video library",
