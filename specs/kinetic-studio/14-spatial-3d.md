@@ -573,3 +573,11 @@ Status: planned, 2026-12-10. Пакет W16, задачи S3D01–S3D08, при�
 - **Implementation:** S3D03-SR01 uses a pure named-input evaluator, the spatial catalogue and the existing saved active/provenance flags. No planar change or new snapshot bytes.
 - **Evidence:** two isolated Node logic tests pass, covering all eight input/held combinations and missing ports. Oxfmt 0.80.0 and Oxlint 1.95.0 pass on the seven changed TypeScript files. Rapier restore, full project tests and production verification remain pending main Checks.
 - **Docs:** existing features, architecture, changelog and nine site locale descriptions and architecture fragments updated; register reconciliation follows merge. The rest of W16 remains open.
+
+### 2026-12-16 Spatial pulse button (S3D03-PB01)
+
+- **Depends on:** S3D03 signal graph, snapshot v3 and existing authoritative press journal; baseline `452a24de0ab8a3cc20dce8c2193f3340ccc2702d`.
+- **Contract:** enable the existing Power pulse button in spatial worlds. Each accepted press supplies exactly six HIGH samples starting on the next step; another press restarts six ticks. Pause consumes no samples; reset creates a fresh LOW run.
+- **State:** the shared pulse map remains the sole countdown. The existing per-part switch byte stores 0–6 remaining ticks for button parts only, with validation before restoring the world. The active flag can legitimately differ from the remaining count at a command boundary. No new envelope bytes; engine v7 separates old spatial checkpoints.
+- **Acceptance:** test independent runs, repeated press, expiry, pending and mid-pulse snapshot restore, invalid bytes and downstream NOT output. The existing inspector and authoritative command validation are reused without new UI, strings or tokens. Planar pulse behavior is unchanged.
+- **Continuation:** planned; implement the clock access, codec and spatial updater atomically, with the existing guide, catalogue and nine site descriptions updated. Local pure checks and production acceptance are distinct.
