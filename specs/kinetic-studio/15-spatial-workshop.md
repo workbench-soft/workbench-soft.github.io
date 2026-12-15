@@ -186,6 +186,13 @@
 - **Paths:** `apps/games/src/kinetic/spatial/stroke-draft.ts`, `stroke-draft-frame.ts` and `stroke-draft-frame.test.ts`. Test nontrivial rotation, exact mesh round-trip, node and origin edits, roll-only edits, immutable input and malformed frames. New drafts keep their existing identity-pose contract.
 - **Limits:** internal draft math only; the shared compiler and placement admission still judge buildability. Live controls, history, persistence and release acceptance remain separate.
 
+### SW-B01: Box support placement tolerance (package B)
+
+- **State:** implemented in [#2373](https://github.com/workbench-soft/workbench-soft.github.io/pull/2373). Pinned Oxfmt and Oxlint passed on all three changed TypeScript files. Five isolated Node regression tests passed against the exact mesh, placement and box-contact modules. Full Vitest, build and production remain unverified.
+- **Contract:** retain the exact contact query for physical geometry. At placement admission only, allow a stroke to touch or enter the outer 0.5 px of a rectangular terrain solid. Test the actual swept mesh against the box interior beyond that tolerance, using the authored world pose. Retain strict contact checks for boxes too thin to have a positive interior after the inset.
+- **Paths:** `apps/games/src/shared/spatial-stroke/stroke-terrain-contact.ts`, `stroke-placement-validation.ts` and `stroke-placement-tolerance.test.ts`. Verify exact contact, 0.5 px and deeper penetration, rotated supports, fully buried boxes, thin barriers and the unchanged strict geometry query.
+- **Limits:** no collider or clearance change. Ramps, curved walls, socket exceptions and inter-stroke penetration require separate policy work; the existing strict prism queries remain active. No live UI or saved-format change.
+
 ### Проверки для исполнителей
 
 В `apps/games` выполнить `pnpm test` с фильтром затронутых модулей, `pnpm typecheck` и `pnpm test:kinetic-browser`. После изменения каталога выполнить `pnpm generate:kinetic-missions`, проверить diff, затем `pnpm build`. Для каждой новой задачи запускать `verifyReference` с целой сборкой, пустым полем, удалением каждой существенной детали и смещением на ±4 px по каждой свободной оси. Привязка может поглощать смещение. Если запасная деталь не нужна для победы, это отмечают в эталоне. Записать ревизию, ID миссии, вариант чертежа, первый такт расхождения, исход и допустимое окно. Отдельно проверить старый набор W17 и планарные сохранения.

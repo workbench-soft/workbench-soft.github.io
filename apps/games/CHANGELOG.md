@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Kinetic internal: accept shallow contact with rectangular supports during stroke placement while preserving exact physical geometry and thin barriers.
+
 - Kinetic: enable the named-port SET/RESET latch in spatial worlds, retaining output and provenance across restored simulations.
 
 - Kinetic: enable fixed and adjustable delay relays in 3D workshops; restore their remaining simulation ticks with spatial snapshots.
