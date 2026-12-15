@@ -65,6 +65,7 @@ export function mountLiquifyPreview(host: HTMLElement, canvas: HTMLCanvasElement
     },
     finish: binding.finish,
     discard: binding.discard,
+    reset: binding.reset,
     fit() {
       if (disposed) return;
       binding.finish();

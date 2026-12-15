@@ -264,3 +264,28 @@ Local execution used the transpiled adapter and verified generated raster
 modules. Keyboard controls, accessible UI, editor port registration, compiled
 editor parity, actual editor history/recovery and physical acceptance remain
 open. No public availability claim or new design token is introduced.
+
+### R02.4 mounted session controls checkpoint
+
+The mounted preview now owns brush settings, comparison and transaction
+lifetime through `mountLiquifySession`. Defaults are Push, 64 image pixels,
+50% strength and 75% feather. Settings are validated against the kernel's
+bounds and support all four modes. Changing settings, comparison or Apply
+finishes pending strokes and resets pointer ownership; Before prevents
+painting. Apply disables duplicate publication and Cancel until it settles.
+A prepared commit failure retains the preview for retry without enabling
+more edits. A stroke or comparison error disables further editing and Apply
+until the session is canceled, avoiding publication of an inconsistent raster.
+Unmount detaches the canvas; an in-flight publication retains ownership until
+it settles, and a failed prepared transaction is then canceled. A completed
+or unchanged commit detaches without clearing document-owned pixels.
+
+Six focused lifecycle test bodies and the real local Chromium session
+scenario passed. Native test controls exercised keyboard activation of
+Before/After and Apply, exact comparison pixels, a failed commit and retry,
+mode switching and Cancel. The browser harness uses the pinned build and
+actual raster/transaction kernels; the fixture models document publication.
+Local tests used the available compiler and verified generated raster modules.
+The production inspector, localized controls, keyboard brush positioning,
+port registration, compiled editor parity and editor recovery remain open.
+The test controls are not shipped UI and no new visual token is introduced.

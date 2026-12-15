@@ -18,6 +18,7 @@ import { verifyOfflineColdRestart } from './paint-browser-offline-cold-restart.m
 import { verifyLiquifyRasterHistory } from './paint-browser-liquify.mjs';
 import { verifyLiquifyPreviewDom } from './paint-browser-liquify-dom.mjs';
 import { verifyLiquifyMountedPreview } from './paint-browser-liquify-mount.mjs';
+import { verifyLiquifyMountedSession } from './paint-browser-liquify-session.mjs';
 
 const require = createRequire(join(process.env.PAINT_BROWSER_TOOLS, 'package.json'));
 const { chromium } = require('playwright');
@@ -34,6 +35,7 @@ try {
   await verifyLiquifyRasterHistory(page);
   await verifyLiquifyPreviewDom(browser);
   await verifyLiquifyMountedPreview(browser);
+  await verifyLiquifyMountedSession(browser);
   await verifyRecentClipboard(browser, url);
   await verifyFileDrop(browser, url);
   await verifyLargePhoto(browser, url);
