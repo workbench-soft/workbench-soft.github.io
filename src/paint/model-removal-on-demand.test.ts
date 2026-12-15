@@ -1,6 +1,6 @@
 import { expect, it, vi } from 'vitest';
-import { removeModelOnDemand } from './editor/model-removal-action';
-import { removeModelAssets } from './engine/model-removal';
+import { removeModelOnDemand, removeRuntimeOnDemand } from './editor/model-removal-action';
+import { removeModelAssets, removeRuntimeAssets } from './engine/model-removal';
 import { modelCatalogue, modelFixture } from './model-lifecycle-fixture';
 import { deferred } from './upscale-workflow-fixture';
 
@@ -42,5 +42,22 @@ it('reports a lazy loader failure and releases ownership for a successful retry'
   });
   expect(f.cache.delete.mock.calls).toEqual([['/models/photo-hash']]);
   expect(f.events.update).toHaveBeenCalledWith({ downloadStatus: 'Photo removed from this device.' });
+  expect(f.events.current()).toBeNull();
+});
+
+it('guards runtime deletion while loading and preserves model cache keys', async () => {
+  const f = modelFixture();
+  const loading = deferred<{ removeRuntimeAssets: typeof removeRuntimeAssets }>();
+  const load = vi.fn(() => loading.promise);
+  const pending = removeRuntimeOnDemand(modelCatalogue, f.operations, f.ports, load);
+  expect(f.events.current()).not.toBeNull();
+  f.events.current()!.abort();
+  loading.resolve({ removeRuntimeAssets });
+  await pending;
+  expect(f.cache.delete).not.toHaveBeenCalled();
+  expect(f.events.update).toHaveBeenCalledWith({ downloadStatus: 'Runtime removal cancelled.' });
+
+  await removeRuntimeOnDemand(modelCatalogue, f.operations, f.ports, async () => ({ removeRuntimeAssets }));
+  expect(f.cache.delete.mock.calls).toEqual([['/runtime/runtime.mjs'], ['/runtime/runtime.wasm']]);
   expect(f.events.current()).toBeNull();
 });
