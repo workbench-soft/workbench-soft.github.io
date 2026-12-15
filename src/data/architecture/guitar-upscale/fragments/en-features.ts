@@ -28,7 +28,7 @@ const features: Arch['features'] = {
   'Tab view':
     'A layout module turns the notes of one track into frets on strings. Konva draws the bars and follows the shared playhead.',
   'Chord sheet':
-    'The Worker fetches the words from chord and lyrics sites, since they block browser calls. The app moves their chords to the song key and times each line to the song.',
+    'The Worker fetches the words from chord and lyrics sites, since they block browser calls. The app moves their chords to the song key and times each line to the song. For known studio recordings, the server checks artist, title, album, duration and timestamps before the usual search. The client refreshes old automatic lyrics but preserves personal edits.',
   'Song upload':
     'Readers turn Guitar Pro and MIDI files into notes in the browser. An audio file searches the song sites by name, or ONNX models hear its chords on the device.',
   'Find a song online':
