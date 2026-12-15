@@ -64,7 +64,8 @@ Spatial drag previews use the existing spatial solid
 admission rules. Keyboard steps, precise coordinate edits and numerical shape
 settings use the same solid-body admission check before sending an edit.
 Single-part and group Duplicate and clipboard Paste keep a clear requested position. If
-occupied, a bounded search tries nearby translations of the entire copy;
+occupied, a bounded search tries a compact translation before larger offsets of the entire copy;
+this avoids unnecessary growth of repeated duplicate chains toward the world boundary;
 relative positions, turns, depth and links are unchanged. An internally
 intersecting fragment, or a copy without a clear candidate, is refused before
 sending a command. The room also checks `put` commands with
