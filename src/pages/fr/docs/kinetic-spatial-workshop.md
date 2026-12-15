@@ -1,7 +1,7 @@
 ---
 layout: ../../../layouts/Guide.astro
-title: "Atelier spatial Kinetic"
-description: "Construisez et testez des machines dans un véritable espace 3D avec plans de travail, tracés spatiaux et dispositifs de signal."
+title: 'Atelier spatial Kinetic'
+description: 'Construisez et testez des machines dans un véritable espace 3D avec plans de travail, tracés spatiaux et dispositifs de signal.'
 ---
 
 Choisissez **Free workshop 3D** pour construire dans un véritable monde spatial. Les projets 2D conservent leur physique plane.

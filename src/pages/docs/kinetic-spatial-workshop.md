@@ -1,7 +1,7 @@
 ---
 layout: ../../layouts/Guide.astro
-title: "Kinetic spatial workshop"
-description: "Draw and test machines in a true 3D workspace with work planes, spatial strokes and signal devices."
+title: 'Kinetic spatial workshop'
+description: 'Draw and test machines in a true 3D workspace with work planes, spatial strokes and signal devices.'
 ---
 
 Choose **Free workshop 3D** to build in a true spatial world. Existing 2D projects keep their planar physics.

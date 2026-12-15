@@ -1,7 +1,7 @@
 ---
 layout: ../../../layouts/Guide.astro
-title: "Kinetic – räumliche Werkstatt"
-description: "Baue und teste Maschinen in einem echten 3D-Arbeitsraum mit Arbeitsebenen, räumlichen Strichen und Signalgeräten."
+title: 'Kinetic – räumliche Werkstatt'
+description: 'Baue und teste Maschinen in einem echten 3D-Arbeitsraum mit Arbeitsebenen, räumlichen Strichen und Signalgeräten.'
 ---
 
 Wähle **Free workshop 3D**, um in einer echten räumlichen Welt zu bauen. Bestehende 2D-Projekte behalten ihre planare Physik.

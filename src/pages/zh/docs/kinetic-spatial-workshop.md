@@ -1,7 +1,7 @@
 ---
 layout: ../../../layouts/Guide.astro
-title: "Kinetic 空间工作坊"
-description: "在真正的 3D 工作区中绘制和测试机器，使用工作平面、空间笔划和信号装置。"
+title: 'Kinetic 空间工作坊'
+description: '在真正的 3D 工作区中绘制和测试机器，使用工作平面、空间笔划和信号装置。'
 ---
 
 选择 **Free workshop 3D**，在真正的空间世界中建造。已有 2D 项目仍使用平面物理。
