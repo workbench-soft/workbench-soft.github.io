@@ -20,6 +20,8 @@
 
 - Kinetic internal: prepare atomic stroke creation and replacement proposals with shared placement admission and recalculated aggregate usage. The live editor is unchanged.
 
+- Kinetic internal: reopen posed spatial strokes as editable world nodes while preserving the local frame, roll and exact unedited geometry. The live editor is unchanged.
+
 - Kinetic: keep menu and campaign headings out of keyboard focus and restore focus to the selected action when returning.
 
 - Kinetic part details wait for the panel transition and prevent keyboard focus from scrolling the page.

@@ -181,7 +181,7 @@
 
 ### SW-C05: Reopen a posed stroke for editing (package C)
 
-- **State:** planned. Depends on SW-C01, SW-C03 and SW-C04. Baseline: `69f2b7f7`.
+- **State:** implemented in [#2367](https://github.com/workbench-soft/workbench-soft.github.io/pull/2367). Depends on SW-C01, SW-C03 and SW-C04. Baseline: `69f2b7f7`. Pinned Oxfmt and Oxlint passed on all three code files. Nine isolated Node tests passed against the actual geometry and pose modules (five new, four existing). Full Vitest, main build and production remain unverified.
 - **Contract:** reopen a version 1 placement as world-space draft nodes, retaining its original local frame and roll. With no edits, serialize the exact original pose, origin and local nodes. Plane changes cannot alter the shape. A roll-only edit preserves local coordinates; moving the first node rebases all other nodes without moving them in world space.
 - **Paths:** `apps/games/src/kinetic/spatial/stroke-draft.ts`, `stroke-draft-frame.ts` and `stroke-draft-frame.test.ts`. Test nontrivial rotation, exact mesh round-trip, node and origin edits, roll-only edits, immutable input and malformed frames. New drafts keep their existing identity-pose contract.
 - **Limits:** internal draft math only; the shared compiler and placement admission still judge buildability. Live controls, history, persistence and release acceptance remain separate.
