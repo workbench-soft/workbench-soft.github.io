@@ -10,6 +10,7 @@ describe('W02 append-only exact legacy revisions', () => {
       AUTHORED.filter(({ level }) => level.title.endsWith(suffix)).map((puzzle) => [puzzle.level.title, puzzle]),
     );
     const unresolved: number[] = [];
+    const unexpectedVariants: string[] = [];
     for (const [index, puzzle] of AUTHORED.entries()) {
       if (
         puzzle.level.title.endsWith(suffix) ||
@@ -21,7 +22,7 @@ describe('W02 append-only exact legacy revisions', () => {
         continue;
       const variant = exactLegacyVariant(puzzle);
       if (!variant) {
-        expect(variants.has(puzzle.level.title + suffix)).toBe(false);
+        if (variants.has(puzzle.level.title + suffix)) unexpectedVariants.push(puzzle.level.title + suffix);
         unresolved.push(authoredId(index));
         continue;
       }
@@ -31,6 +32,7 @@ describe('W02 append-only exact legacy revisions', () => {
       expect(variant.solutionEvents).toEqual(puzzle.solutionEvents);
     }
     expect(unresolved).toEqual([-5, -165, -314, -315]);
+    expect(unexpectedVariants).toEqual([]);
     for (const title of ['Air-powered delivery', 'Valve-controlled lift', 'High-pressure supply']) {
       expect(AUTHORED.find((puzzle) => puzzle.level.title === title)?.level.goals[0].evidence).toBeDefined();
     }
