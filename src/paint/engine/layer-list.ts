@@ -3,7 +3,6 @@ type LayerInput = Pick<LayerRowState, 'id' | 'name' | 'visible' | 'locked' | 'ca
 function button(ownerDocument: Document, label: string, action: () => void) {
   return Object.assign(ownerDocument.createElement('button'), { type: 'button', textContent: label, onclick: action });
 }
-
 function describe(node: HTMLButtonElement, label: string, pressed: boolean) {
   node.title = label;
   node.setAttribute('aria-label', label);
@@ -11,8 +10,8 @@ function describe(node: HTMLButtonElement, label: string, pressed: boolean) {
 }
 
 export function createLayerList(list: HTMLElement, actions: LayerActions) {
-  const ownerDocument = list.ownerDocument,
-    rows = new Map<number, ReturnType<typeof create>>();
+  const ownerDocument = list.ownerDocument;
+  const rows = new Map<number, ReturnType<typeof create>>();
   let dragged: number | null = null;
   function create(id: number) {
     const row = ownerDocument.createElement('div');
