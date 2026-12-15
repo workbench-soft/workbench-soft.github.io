@@ -1,20 +1,45 @@
 import { setTimeout as delay } from 'node:timers/promises';
-const expected = process.env.PAINT_EXPECTED_RELEASE;
-if (!/^[a-f0-9]{40}$/.test(expected ?? '')) throw new Error('Expected Paint release SHA is missing.');
-for (let attempt = 0; attempt < 12; attempt++) {
+
+const isRelease = (value) => typeof value === 'string' && value.length === 40 && /^[a-f0-9]{40}$/.test(value);
+
+async function probe(expected, request) {
+  let response;
   try {
-    const response = await fetch('https://paint-sync.workbench-soft.com/health', {
+    response = await request('https://paint-sync.workbench-soft.com/health', {
       cache: 'no-store',
+      redirect: 'error',
       signal: AbortSignal.timeout(5000),
     });
-    const health = await response.json();
-    if (response.ok && health.v === 1 && health.service === 'paint' && health.release === expected) {
-      console.log('Published Paint service reports the exact checked release.');
-      process.exit(0);
-    }
   } catch {
-    /* DNS and certificate provisioning may still be completing. */
+    return 'health request failed';
   }
-  await delay(2500);
+  if (!response.ok) return `HTTP ${response.status}`;
+  let health;
+  try {
+    health = await response.json();
+  } catch {
+    return 'invalid health JSON';
+  }
+  if (health?.v !== 1 || health.service !== 'paint') return 'invalid health schema';
+  if (health.release === expected) return null;
+  return `unexpected release ${isRelease(health.release) ? health.release : '(unrecognized)'}`;
 }
-throw new Error('The published Paint service does not report the checked release. Deployment is not verified.');
+
+export async function verifyPaintRelease({ expected, request = fetch, pause = delay, attempts = 24 }) {
+  if (!isRelease(expected)) throw new Error('Expected Paint release SHA is missing.');
+  const outcomes = new Set();
+  for (let attempt = 0; attempt < attempts; attempt++) {
+    const outcome = await probe(expected, request);
+    if (outcome === null) return;
+    outcomes.add(outcome);
+    if (attempt + 1 < attempts) await pause(2500);
+  }
+  throw new Error(
+    `Paint service deployment is not verified. Expected ${expected}; observed: ${[...outcomes].join(', ')}.`,
+  );
+}
+
+if (import.meta.main) {
+  await verifyPaintRelease({ expected: process.env.PAINT_EXPECTED_RELEASE });
+  console.log('Published Paint service reports the exact checked release.');
+}
