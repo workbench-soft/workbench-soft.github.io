@@ -23,3 +23,15 @@ read through a 32-tile cache of clipped 64-pixel tiles, not one canvas read per
 pixel or a full-document allocation. A zero-strength dab MUST read no tiles.
 Cancel and Before MUST restore original preview pixels; source and mask remain
 unchanged. The editor event, history and permission integration remains open.
+
+## Guarded layer transaction
+
+The editor-facing transaction MUST validate the captured layer, selection and
+document revision before editing or Apply. A detached preview MUST be published
+through one guarded commit callback, with the final guard checked immediately
+before publication. Unchanged and canceled sessions MUST NOT publish. While
+Apply is pending, editing, duplicate Apply and Cancel MUST be rejected. A
+failed commit MAY retry the same prepared preview only if the captured target
+is still current; it MUST NOT accept further strokes or publish stale pixels.
+Cancel MUST discard the detached preview, including after a failed commit.
+This controller does not register the editor port or expose UI yet.
