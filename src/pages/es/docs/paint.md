@@ -14,12 +14,6 @@ Abre una imagen o un lienzo vacío. Elige pincel, lápiz, borrador, línea, rect
 
 Usa rectángulo, elipse, varita mágica o selección inteligente de primer plano/fondo por color. Reemplaza, añade o resta; con la varita, Shift añade y Alt resta. Extrae píxeles seleccionados a otra capa, muévelos y redimensiona con los tiradores de esquina. Shift conserva proporciones; Ctrl/Command escala desde el centro. La selección no reconoce objetos semánticamente. El texto rasterizado sigue siendo píxeles; crea una capa de texto para escribir. No hay OCR ni identificación automática de tipografías.
 
-## Selección inteligente y atajos de teclado
-
-La selección inteligente puede reconocer un objeto o seleccionar los píxeles del primer plano. Tras una selección correcta, Paint activa Move automáticamente para que puedas arrastrar el resultado directamente. Se selecciona y habilita el movimiento de una capa de objeto existente que no esté bloqueada; si está bloqueada, permanece seleccionada y se indica que primero hay que desbloquearla.
-
-El botón **?** de la esquina inferior derecha abre sobre el editor una ayuda no modal de atajos. Enumera teclas de herramientas, comandos de edición, navegación del lienzo, modificadores de selección y las indicaciones de la herramienta actual. Escape la cierra y devuelve el foco al botón de ayuda; pulsar fuera también la cierra. La ayuda está separada del panel de propiedades y no reduce el espacio de trabajo.
-
 ## Capas y navegación
 
 Elige capa activa, orden, visibilidad, bloqueo, opacidad y mezcla. Deshacer y rehacer restauran el historial. Guardar proyecto conserva capas, exportar aplana el resultado visible. Desplaza desde el espacio vacío, con Espacio o botón central. La rueda amplía alrededor del puntero o desplaza según el ajuste. Ajustar, tamaño real, gesto de dos dedos y flechas de la herramienta Mano modifican la vista, no la resolución.

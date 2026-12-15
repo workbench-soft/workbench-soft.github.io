@@ -14,12 +14,6 @@ description: Tegn, retusjer, rediger lag og forbedre bilder lokalt med KI.
 
 Bruk rektangel, ellipse, tryllestav eller fargebasert smart forgrunns-/bakgrunnsmarkering. Erstatt, legg til eller trekk fra; med tryllestaven legger Shift til og Alt trekker fra. Løft valgte piksler til et eget lag, flytt dem eller dra hjørnehåndtakene for å endre størrelse. Shift beholder proporsjonene, Ctrl/Command skalerer fra sentrum. Smart markering er ikke semantisk objektgjenkjenning. Rastertekst er fortsatt piksler; opprett et tekstlag for å skrive. OCR og automatisk skrifttypegjenkjenning støttes ikke.
 
-## Smart markering og hurtigtaster
-
-Smart markering kan gjenkjenne et objekt eller velge piksler i forgrunnen. Etter et vellykket valg aktiverer Paint Move automatisk, slik at du kan dra resultatet med en gang. Et eksisterende ulåst objektlag velges og kan flyttes; et låst objekt forblir valgt og ber deg låse det opp først.
-
-**?**-knappen nederst til høyre åpner en ikke-modal oversikt over hurtigtaster over redigeringsflaten. Den viser verktøytaster, redigeringskommandoer, lerretsnavigering, markeringsmodifikatorer og hint for gjeldende verktøy. Escape lukker oversikten og gir fokus tilbake til hjelpeknappen; et klikk utenfor lukker den også. Oversikten ligger utenfor egenskapspanelet og bruker ikke av arbeidsområdets høyde.
-
 ## Lag og visning
 
 Velg aktivt lag, rekkefølge, synlighet, lås, opasitet og blandingsmodus. Angre og gjør om bruker redigeringshistorikken. Prosjektlagring bevarer lagene; bildeeksport flater ut det synlige resultatet. Flytt fra tomt område, med mellomromstasten eller midtre museknapp. Hjulet zoomer rundt pekeren eller flytter etter innstillingen. Tilpass, faktisk størrelse, klyp med to fingre og piltaster i håndverktøyet endrer bare visningen.
