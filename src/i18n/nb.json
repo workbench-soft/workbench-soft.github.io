@@ -468,7 +468,7 @@
             ["Tabulaturvisning", "Et spor som tabulatur i Guitar Pro-stil, med en spillemarkør som følger sangen."],
             [
               "Akkordark",
-              "Akkordnavn i takter som lyser opp med sangen. Lim inn tekst med akkorder, så stiller den seg etter sangen."
+              "Akkordnavn i takter som lyser opp med sangen. Lim inn tekst med akkorder, så stiller den seg etter sangen. For kjente studioinnspillinger prioriteres tilgjengelige tidsmerkede sangtekster; akkordene som vises, følger tabulaturen som spilles."
             ],
             [
               "Last opp sanger",
