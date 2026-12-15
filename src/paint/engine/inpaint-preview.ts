@@ -1,5 +1,6 @@
 import type { InpaintPreview } from '../ui/inpaint-dialog-types';
 import { sampleInpaintPreview } from './inpaint-preview-sampling.js';
+export { sampleInpaintPreview };
 import { inpaintPreviewLabels } from './inpaint-preview-labels.js';
 
 export type InpaintReview = {
