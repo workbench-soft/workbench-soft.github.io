@@ -12,6 +12,8 @@
 
 - Kinetic internal: preserve world-coordinate stroke drafts across work-plane changes and node edits. The live editor is unchanged.
 
+- Kinetic internal: pick and snap spatial stroke nodes on explicit working planes without changing their fixed coordinate. The live editor is unchanged.
+
 - Kinetic: keep menu and campaign headings out of keyboard focus and restore focus to the selected action when returning.
 
 - Kinetic part details wait for the panel transition and prevent keyboard focus from scrolling the page.
