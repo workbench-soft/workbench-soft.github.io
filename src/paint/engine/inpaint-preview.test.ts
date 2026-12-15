@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import ts from 'typescript';
 import { afterEach, expect, it, vi } from 'vitest';
 import { reviewInpaint } from './inpaint-preview.js';
 
@@ -60,7 +62,7 @@ it('renders and clears the Inpaint preview through its owner document', async ()
     1,
     1,
   ) as unknown as ImageData;
-  let preview: { apply(): void } | null = null;
+  const previews: { apply(): void }[] = [];
   const updates: Array<{ status: string; hasPreview: boolean }> = [];
   const pending = reviewInpaint({
     original,
@@ -69,7 +71,7 @@ it('renders and clears the Inpaint preview through its owner document', async ()
     signal: new AbortController().signal,
     ownerDocument,
   }, 'en', (value, status) => {
-    if (value) preview = value;
+    if (value) previews.push(value);
     updates.push({ status, hasPreview: Boolean(value) });
   });
 
@@ -79,11 +81,19 @@ it('renders and clears the Inpaint preview through its owner document', async ()
   expect(beforeImage.src).toBe('data:image/png;base64,preview');
   expect(afterImage.src).toBe('data:image/png;base64,preview');
   expect(applyButton.focus).toHaveBeenCalledOnce();
-  preview?.apply();
+  previews[0]?.apply();
 
   await expect(pending).resolves.toBe(true);
   expect(panel.hidden).toBe(true);
   expect(beforeImage.removeAttribute).toHaveBeenCalledWith('src');
   expect(afterImage.removeAttribute).toHaveBeenCalledWith('src');
   expect(updates.at(-1)).toEqual({ status: '', hasPreview: false });
+});
+
+it('keeps the standalone Inpaint review runtime synchronized with TypeScript', () => {
+  const source = readFileSync(new URL('./inpaint-preview.ts', import.meta.url), 'utf8');
+  const runtime = readFileSync(new URL('../../../public/paint/modules/inpaint-preview.js', import.meta.url), 'utf8');
+  const compilerOptions = { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext, removeComments: true };
+  const compile = (input: string) => ts.transpileModule(input, { compilerOptions }).outputText;
+  expect(compile(runtime)).toBe(compile(source));
 });

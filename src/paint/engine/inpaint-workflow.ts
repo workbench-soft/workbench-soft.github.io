@@ -3,6 +3,7 @@ import { samePixels } from './pixel-blending.js';
 import { prepareInpaintRegion, renderInpaintPatch } from './inpaint-region.js';
 import type { generateInpaintRegion } from './inpaint-generation.js';
 import type { InpaintGenerationPorts } from './inpaint-generation-types.js';
+import type { InpaintReview } from './inpaint-preview.js';
 type Options = {
   mode: string;
   prompt: string;
@@ -19,13 +20,6 @@ type Snapshot<S> = {
   source: CanvasImageSource;
   mask: CanvasImageSource;
   coverage: Uint8ClampedArray;
-};
-export type InpaintReview = {
-  original: ImageData;
-  result: ImageData;
-  bounds: { left: number; top: number; width: number; height: number };
-  signal: AbortSignal;
-  ownerDocument: Document;
 };
 type Ports<L, S extends ProjectDocument<L>> = {
   busy(): boolean;
