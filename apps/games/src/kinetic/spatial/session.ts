@@ -1,3 +1,4 @@
+import type { AxisDrag } from './axis-drag.ts';
 import type { Part } from '../../shared/machine.ts';
 import { browserStorage } from '../library-preferences.ts';
 import type { EditorState } from '../state.ts';
@@ -25,7 +26,7 @@ export type Ghost = {
   context: string;
 };
 export type Drag =
-  | { mode: 'move'; pointer: number; base: Part; grab: Vec3; moved: boolean; group?: SpatialGroupDrag }
+  | { mode: 'move'; pointer: number; base: Part; grab: Vec3; moved: boolean; group?: SpatialGroupDrag; axisDrag?: AxisDrag }
   | { mode: 'height'; pointer: number; base: Part; y: number; moved: boolean; group?: SpatialGroupDrag }
   | { mode: 'turn'; pointer: number; base: Part; axis: Axis; angle: number; moved: boolean }
   | { mode: 'orbit'; pointer: number; x: number; y: number }

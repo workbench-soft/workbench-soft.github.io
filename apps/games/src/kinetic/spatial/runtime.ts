@@ -4,6 +4,7 @@ import type { EditorState } from '../state.ts';
 import { SeeThrough } from './see-through.ts';
 import { spatialSession } from './session.ts';
 import { SpatialStage } from './stage.ts';
+import type { MoveHandle } from './move-handles.ts';
 import type { SpatialView } from './types.ts';
 import { aimCamera, makeCamera, type Frame } from './views.ts';
 
@@ -15,6 +16,7 @@ export class SpatialRuntime {
   private built?: { scene: Scene; stage: SpatialStage; seeThrough: SeeThrough; unregister: () => void };
   /** Where the height knob was drawn this frame, for the pointer handler. */
   knob: { x: number; y: number } | null = null;
+  moveHandles: MoveHandle[] = [];
 
   camera(view: SpatialView): Camera {
     let camera = this.cameras.get(view);
@@ -54,6 +56,7 @@ export class SpatialRuntime {
     if (!built) return;
     this.built = undefined;
     this.knob = null;
+    this.moveHandles = [];
     built.unregister();
     built.seeThrough.dispose();
     built.stage.dispose();
@@ -63,5 +66,6 @@ export class SpatialRuntime {
     this.built?.stage.hide();
     this.built?.seeThrough.draw([]);
     this.knob = null;
+    this.moveHandles = [];
   }
 }

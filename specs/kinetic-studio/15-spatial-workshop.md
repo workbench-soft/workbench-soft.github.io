@@ -167,3 +167,7 @@
 ### Как автор добавляет следующий челлендж
 
 Сначала вылепить место и сформулировать одно наблюдаемое действие. Затем собрать машину из доступных игроку деталей и записать успешную попытку. Убрать ключевые узлы в палитру, зафиксировать окружение и ещё раз пройти задачу с пустой сборки. Попробовать прямой обход, сброс сверху, действие из чужой глубины и срабатывание цели посторонним предметом. Если простая плоская схема стабильно решает задачу, менять форму поля или расположение портов. Если рабочим остаётся только одно положение с точностью до пикселя, расширить допуск установки, просвет или приёмник. Сохранить удачный и неудачный прогоны вместе с уровнем.
+
+### Direct world-axis editing
+
+Selecting an unlocked spatial part exposes labeled X, Y and Z translation handles. Dragging one changes only its world coordinate and preserves the existing grid snap, group-move, collision validation and undo path. An axis viewed head-on is omitted; orbit or change projection to expose it. Body drag, height knob, rotation rings, keyboard and numeric inspector remain available.
