@@ -2002,7 +2002,7 @@
             ["Untertitel und Ton", "Eingebettete Spuren und Dateien im selben Ordner, auch Kyrillisch."],
             [
               "Steuerung",
-              "10 oder 30 Sekunden springen, Tempo ändern, Zufall und Wiederholen. Shuffle, Wiederholung und Wiedergabegeschwindigkeit bleiben nach einem Neustart erhalten; auch die lokale Player-Lautstärke wird getrennt von der Systemlautstärke gespeichert."
+              "Beschriftete Sprungtasten für 5, 10 und 30 Sekunden sind von der Kapitel- und Buchnavigation getrennt. Wechsel zum vorherigen/nächsten Kapitel oder Buch erfordern eine Bestätigung; Zeitsprünge erfolgen sofort. Wiedergabegeschwindigkeit, Zufall, Wiederholung und lokale Player-Lautstärke bleiben getrennt von der Systemlautstärke gespeichert."
             ],
             ["Updates", "Findet neue Releases auf GitHub beim Start oder unter Updates."],
             ["Werbung", "Ein Banner auf dem Startbildschirm, mit einmaliger Freischaltung im Play-Build."],
@@ -2035,7 +2035,7 @@
             ],
             [
               "Hörbücher",
-              "Buchordner nach Autor, jedes Buch mit Cover und Fortschritt. Ein Buch geht dort weiter, wo es stoppte, nach einer Pause etwas früher. Nach einem falschen Sprung geht ein Kapitel an derselben Stelle weiter."
+              "Jedes Buch öffnet in einem eigenen Player mit Cover, Kapitelliste und Gesamtfortschritt. Eingebettete Kapitelmarken werden verwendet, sonst gilt jede Audiodatei als Kapitel. Die Kapitelleiste springt nur innerhalb des aktuellen Kapitels; die Buchleiste zeigt nur den Gesamtfortschritt. Kapitel- und Buchwechsel erfordern Bestätigung; die Wiedergabe setzt an der gespeicherten Stelle fort."
             ],
             [
               "Videothek",

@@ -1978,7 +1978,7 @@
             ["Subtítulos y audio", "Pistas incrustadas y archivos de la misma carpeta, cirílico incluido."],
             [
               "Controles",
-              "Saltar 10 o 30 segundos, cambiar velocidad, aleatorio y repetir. Los ajustes de aleatorio, repetición y velocidad de reproducción se conservan tras reiniciar; el volumen local del reproductor también se recuerda por separado del volumen del sistema."
+              "Los botones etiquetados de salto de 5, 10 y 30 segundos son independientes de la navegación por capítulos y libros. Cambiar al capítulo o libro anterior/siguiente pide confirmación; los saltos de tiempo son inmediatos. La velocidad, el aleatorio, la repetición y el volumen local del reproductor se guardan por separado del volumen del sistema."
             ],
             ["Actualizaciones", "Encuentra versiones nuevas en GitHub al abrir o en Actualizaciones."],
             ["Anuncios", "Un banner en el inicio, con un desbloqueo único en la versión de Play."],
@@ -2017,7 +2017,7 @@
             ],
             [
               "Audiolibros",
-              "Carpetas de libros por autor, cada uno con su portada y su progreso. Un libro sigue donde se quedó, un poco antes tras una pausa. Tras un salto por error, el capítulo sigue en el mismo punto."
+              "Cada libro se abre en un reproductor dedicado con portada, lista de capítulos y progreso total. Se usan las marcas integradas si existen; si no, cada archivo de audio es un capítulo. La línea de tiempo del capítulo solo permite buscar dentro del capítulo actual; la barra del libro solo muestra el progreso total. Cambiar de capítulo o libro pide confirmación; la reproducción continúa desde la posición guardada."
             ],
             [
               "Videoteca",
