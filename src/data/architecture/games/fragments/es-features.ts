@@ -30,6 +30,8 @@ const features: Arch['features'] = {
     'Las formas de colisión de Planck definen las aberturas y las juntas limitan el recorrido de los topes.',
   'Kinetic saved part groups':
     'El plano guarda los grupos junto a las piezas y conexiones. Los cambios se registran en el historial de la sala compartida.',
+  'Kinetic 2D and 3D worlds':
+    'El menú crea un plano con el espacio elegido. Las insignias leen los datos de misión o el plano activo; la API de copia usa la versión de esquema correspondiente.',
 };
 
 export default features;

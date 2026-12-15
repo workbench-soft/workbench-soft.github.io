@@ -1,3 +1,4 @@
+import { SpaceBadge } from './SpaceBadge.tsx';
 import { useState } from 'preact/hooks';
 import { campaignLevelId, campaignMax, type CampaignKind } from '../../kinetic/campaign-navigation.ts';
 import { campaignBrowserCopy } from './campaign-browser-copy.ts';
@@ -20,7 +21,9 @@ export function GeneratedCampaign({ connected, onChoose }: Props) {
         if (connected) onChoose(id);
       }}
     >
-      <p>{t.seedIntro}</p>
+      <p class="dimension-title">
+        <SpaceBadge dimension="2D" /> {t.seedIntro}
+      </p>
       <label>
         <span id="campaign-generated-series-label">{t.generatedSeries}</span>
         <select

@@ -947,6 +947,10 @@
             [
               "Gespeicherte Gruppen in Kinetic",
               "Gruppiere ausgewählte Bauteile per Rechtsklick oder löse ihre Gruppierung auf. Verschiebe die Gruppe gemeinsam oder bearbeite ein Bauteil einzeln. Gruppen bleiben beim Speichern erhalten."
+            ],
+            [
+              "2D- und 3D-Welten in Kinetic",
+              "Wähle eine eigene 2D- oder 3D-Werkstatt. Missions- und Kampagnenabzeichen zeigen den Physikmodus; In die Tiefe enthält nur räumliche Missionen."
             ]
           ]
         }

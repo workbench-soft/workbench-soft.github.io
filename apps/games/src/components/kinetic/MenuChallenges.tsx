@@ -1,3 +1,4 @@
+import { SpaceBadge } from './SpaceBadge.tsx';
 import { LEVELS } from '../../shared/machine-levels.ts';
 import { optionTitle } from '../../kinetic/mission-level-text.ts';
 import { missionMenuCopy } from '../../kinetic/mission-menu-copy.ts';
@@ -17,7 +18,7 @@ export function MenuChallenges({ connected, onChoose }: Props) {
         <div class="campaign-actions">
           {LEVELS.map((level, id) => (
             <button key={level.title} type="button" disabled={!connected} onClick={() => onChoose(id)}>
-              {optionTitle(id, level.title)}
+              <SpaceBadge dimension="2D" /> {optionTitle(id, level.title)}
             </button>
           ))}
         </div>

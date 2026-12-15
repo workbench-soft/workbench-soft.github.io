@@ -935,6 +935,10 @@
             [
               "Grupos guardados en Kinetic",
               "Haz clic derecho sobre las piezas seleccionadas para agruparlas o desagruparlas. Mueve el grupo entero o edita una pieza por separado. Los grupos se guardan con el taller."
+            ],
+            [
+              "Mundos 2D y 3D de Kinetic",
+              "Elige un taller 2D o 3D independiente. Las insignias indican la física de las misiones y campañas; Hacia el fondo solo contiene misiones espaciales."
             ]
           ]
         }

@@ -876,6 +876,10 @@
             [
               "Lagrede delegrupper i Kinetic",
               "Høyreklikk på valgte deler for å gruppere dem eller løse opp gruppen. Flytt gruppen samlet eller rediger én del om gangen. Gruppene lagres med verkstedet."
+            ],
+            [
+              "2D- og 3D-verdener i Kinetic",
+              "Velg et eget 2D- eller 3D-verksted. Merker viser fysikkmodusen for oppdrag og kampanjer; Inn i dybden består bare av romlige oppdrag."
             ]
           ]
         }

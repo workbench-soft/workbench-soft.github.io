@@ -30,6 +30,8 @@ const features: Arch['features'] = {
     'Kollisjonsformene i Planck definerer åpningene, og leddene begrenser bevegelsen til fjærbufferne.',
   'Kinetic saved part groups':
     'Tegningen lagrer gruppene sammen med deler og koblinger. Gruppeendringer inngår i historikken i det delte rommet.',
+  'Kinetic 2D and 3D worlds':
+    'Menyen oppretter en tegning i valgt romtype. Merkene leser oppdragsdata eller aktiv tegning; kopierings-API-et bruker riktig skjemaversjon.',
 };
 
 export default features;

@@ -1,0 +1,31 @@
+.space-badge {
+  display: inline-block;
+  flex: none;
+  width: fit-content;
+  padding: 0 var(--wbs-spacing-sm);
+  border: var(--wbs-border-default) solid var(--wbs-color-border);
+  border-radius: var(--wbs-radius-pill);
+  background: var(--wbs-color-surface);
+  color: var(--wbs-color-text);
+  font-size: var(--wbs-typography-caption-size);
+  line-height: var(--wbs-typography-caption-line-height);
+  font-weight: var(--wbs-weight-semibold);
+  white-space: nowrap;
+}
+.space-badge[data-space-dimension='3D'] {
+  border-color: var(--wbs-color-accent);
+  background: var(--wbs-color-accent);
+  color: var(--wbs-color-on-accent);
+}
+.dimension-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--wbs-spacing-sm);
+}
+.current-mission-label {
+  display: flex;
+  align-items: center;
+  gap: var(--wbs-spacing-sm);
+  min-width: 0;
+}

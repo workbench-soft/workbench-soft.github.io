@@ -1,5 +1,9 @@
 # Architecture
 
+## Kinetic world selection
+
+Mission and campaign labels use authored level `space` metadata; classic and generated levels are planar. The active header reads the saved blueprint, independent of camera orientation. The menu creates a separate empty planar or spatial blueprint through the existing private-fork or local-draft path. Portable backups retain version 1, while the fork request uses the design schema version (1 for planar and 2 for spatial). Existing saves and mission IDs are unchanged.
+
 ## Kinetic audio
 
 Contact observers collect the strongest 3 fresh material impacts without

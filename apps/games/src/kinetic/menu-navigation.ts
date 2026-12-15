@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'preact/hooks';
 import type { MenuMode } from '../components/kinetic/MenuHome.tsx';
 
-export type MenuSection = MenuMode | 'home';
+export type MenuSection = Exclude<MenuMode, 'workshop' | 'workshop3d'> | 'home';
 const sections = new Set<MenuSection>(['campaigns', 'lessons', 'challenges', 'projects', 'settings']);
 
 export function menuSection(hash: string): MenuSection {

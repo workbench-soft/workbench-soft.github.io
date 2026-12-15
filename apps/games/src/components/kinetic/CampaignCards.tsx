@@ -1,3 +1,5 @@
+import { campaignDimension, missionDimension } from '../../kinetic/mission-dimension.ts';
+import { SpaceBadge } from './SpaceBadge.tsx';
 import { CAMPAIGN_CHAPTERS, CURATED_CAMPAIGN } from '../../shared/machine-curated-campaign.ts';
 import type { CampaignMission } from '../../shared/machine-curated-types.ts';
 import type { CampaignRecord } from '../../kinetic/campaign-notebook.ts';
@@ -29,7 +31,9 @@ export function CampaignCards({ missions, completed, records, skips, current, co
         const all = CURATED_CAMPAIGN.filter((mission) => mission.chapter === chapter.id);
         return (
           <section key={chapter.id} aria-labelledby={'campaign-chapter-' + chapter.id}>
-            <h3 id={'campaign-chapter-' + chapter.id}>{chapterCopy(chapter.id).title}</h3>
+            <h3 id={'campaign-chapter-' + chapter.id} class="dimension-title">
+              {chapterCopy(chapter.id).title} <SpaceBadge dimension={campaignDimension(all)} />
+            </h3>
             <p>
               {chapterCopy(chapter.id).description}{' '}
               <span>
@@ -44,7 +48,9 @@ export function CampaignCards({ missions, completed, records, skips, current, co
                 const record = records.find((entry) => entry.level === mission.id);
                 return (
                   <article key={mission.id} class="campaign-card" data-campaign-card={mission.id}>
-                    <h4>{campaignMissionText(mission).title}</h4>
+                    <h4 class="dimension-title">
+                      {campaignMissionText(mission).title} <SpaceBadge dimension={missionDimension(mission.id)} />
+                    </h4>
                     <p>{campaignMissionText(mission).twist}</p>
                     <p class="campaign-meta">
                       {difficultyName(t, mission.difficulty)} · {fill(t.minutes, { minutes: mission.estimateMinutes })}

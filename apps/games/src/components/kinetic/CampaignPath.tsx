@@ -1,3 +1,5 @@
+import { campaignDimension, missionDimension } from '../../kinetic/mission-dimension.ts';
+import { SpaceBadge } from './SpaceBadge.tsx';
 import { seriesRecommended, seriesProgress, type CampaignSeries } from '../../shared/machine-campaign-series.ts';
 import { campaignMissionText } from '../../kinetic/mission-campaign-text.ts';
 import { fill } from '../../kinetic/i18n/define.ts';
@@ -31,14 +33,18 @@ export function CampaignPath({ series, current, connected, completed, started, o
   const levelTitle = (number: number, title: string) => fill(t.level, { number }) + ' · ' + title;
   return (
     <div class="campaign-path">
-      <h3 id="campaign-selected-title">{campaignSeriesNames()[series.id]}</h3>
+      <h3 id="campaign-selected-title" class="dimension-title">
+        {campaignSeriesNames()[series.id]} <SpaceBadge dimension={campaignDimension(series.missions)} />
+      </h3>
       <div class="campaign-path-progress">
         <strong>{fill(c.complete, { done, total })}</strong>
         <progress aria-label={map.progress} max={total} value={done} />
       </div>
       {next ? (
         <section class="campaign-path-next" aria-labelledby="campaign-path-title">
-          <span class="campaign-path-eyebrow">{t.next}</span>
+          <span class="dimension-title campaign-path-eyebrow">
+            {t.next} <SpaceBadge dimension={missionDimension(next.id)} />
+          </span>
           <h4 id="campaign-path-title">{levelTitle(nextNumber, campaignMissionText(next).title)}</h4>
           <p>{campaignMissionText(next).twist}</p>
           <button
@@ -70,7 +76,9 @@ export function CampaignPath({ series, current, connected, completed, started, o
                 <li key={mission.id} data-campaign-path-completed={mission.id}>
                   <div>
                     <span class="campaign-path-completed">{'✓ ' + c.completed}</span>
-                    <strong>{levelTitle(number, title)}</strong>
+                    <strong class="dimension-title">
+                      {levelTitle(number, title)} <SpaceBadge dimension={missionDimension(mission.id)} />
+                    </strong>
                   </div>
                   <button
                     type="button"

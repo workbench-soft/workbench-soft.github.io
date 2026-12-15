@@ -1,3 +1,4 @@
+import { spaceFields, type Space } from '../shared/machine-space.ts';
 import { seed, type Blueprint } from '../shared/machine.ts';
 import type { BlueprintBackup } from '../shared/machine-blueprint-backup.ts';
 
@@ -33,5 +34,16 @@ export function starterBlueprint(example: StarterExample, now = Date.now()): Blu
     savedAt: now,
     level: -1,
     design: structuredClone(designs[example]),
+  };
+}
+
+export function blankWorkshopBackup(name: string, space: Space, now = Date.now()): BlueprintBackup {
+  return {
+    schemaVersion: 1,
+    catalogVersion: 1,
+    name,
+    savedAt: now,
+    level: -1,
+    design: { parts: [], links: [], ...spaceFields(space) },
   };
 }
