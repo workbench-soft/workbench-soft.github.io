@@ -27,7 +27,12 @@ describe('Spatial resource lifetime', () => {
     const runtime = new SpatialRuntime();
     const scene = new Scene();
     const { stage, releases } = populate(runtime, scene);
-    expect(releases.size).toBe(15);
+    // The refusal outline owns one additional geometry and material.
+    expect(releases.size).toBe(17);
+    const children = [...scene.children];
+    stage.update(620, solid, { solid, refused: true }, true);
+    stage.update(620, solid, { solid, refused: false }, true);
+    expect(scene.children).toEqual(children);
     runtime.hide();
     expect(runtime.parts(scene).stage).toBe(stage);
     expect([...releases.values()]).toEqual(Array(releases.size).fill(0));
