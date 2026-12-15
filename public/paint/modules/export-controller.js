@@ -11,9 +11,10 @@ export function createExportController({
   beforeOpen,
   say,
   saveBlob,
+  loadRgbaPng,
   eventTarget = null,
 }) {
-  const job = createExportJob({ image, makeCanvas, maxPixels, say, saveBlob });
+  const job = createExportJob({ image, makeCanvas, maxPixels, say, saveBlob, loadRgbaPng });
   let native = $('exportDialog') ? createNativeExportView($, image, job, maxPixels) : null;
   let waitingForView = !native && Boolean(eventTarget);
   let pendingOpen = false;

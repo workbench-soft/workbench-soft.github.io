@@ -5,7 +5,7 @@ const failed = (error) => ({
   status: 'error',
   message: error instanceof Error ? error.message : 'Could not export image.',
 });
-export function createExportJob({ image, makeCanvas, maxPixels, say, saveBlob }) {
+export function createExportJob({ image, makeCanvas, maxPixels, say, saveBlob, loadRgbaPng }) {
   let active = null;
   let running = false;
   let queued = null;
@@ -51,7 +51,7 @@ export function createExportJob({ image, makeCanvas, maxPixels, say, saveBlob })
         };
       try {
         const filename = exportFilename(name, mime);
-        const prepared = prepareExport(image, options, makeCanvas);
+        const prepared = prepareExport(image, options, makeCanvas, { loadRgbaPng });
         return new Promise((resolve) => {
           const job = { filename, w, h, prepared, resolve };
           active = job;

@@ -17,6 +17,10 @@ export function exportFilename(name: string, mime: string) {
   return base + '.' + extension;
 }
 
+export type ExportImagePorts = {
+  loadRgbaPng?: () => Promise<typeof import('./export-rgba-png.js')>;
+};
+
 type ExportOptions = {
   w: number;
   h: number;
@@ -26,7 +30,12 @@ type ExportOptions = {
   quality: number;
 };
 
-export function prepareExport(image: CanvasImageSource, options: ExportOptions, makeCanvas: () => HTMLCanvasElement) {
+export function prepareExport(
+  image: CanvasImageSource,
+  options: ExportOptions,
+  makeCanvas: () => HTMLCanvasElement,
+  ports: ExportImagePorts = {},
+) {
   const { w, h, mime, transparent, background, quality } = options;
   const canvas = makeCanvas();
   const dispose = () => {
@@ -47,9 +56,8 @@ export function prepareExport(image: CanvasImageSource, options: ExportOptions, 
       dispose,
       async encode() {
         try {
-          if (mime === 'image/png' && transparent && typeof window !== 'undefined') {
-            const path = '/paint/modules/export-rgba-png.js';
-            const encoder: typeof import('./export-rgba-png.js') | null = await import(path).catch(() => null);
+          if (mime === 'image/png' && transparent && ports.loadRgbaPng) {
+            const encoder = await ports.loadRgbaPng().catch(() => null);
             const png = await encoder?.encodeRgbaPng(context, w, h);
             if (png) return png;
           }
@@ -71,6 +79,7 @@ export async function encodeExport(
   image: CanvasImageSource,
   options: ExportOptions,
   makeCanvas: () => HTMLCanvasElement,
+  ports: ExportImagePorts = {},
 ) {
-  return prepareExport(image, options, makeCanvas).encode();
+  return prepareExport(image, options, makeCanvas, ports).encode();
 }
