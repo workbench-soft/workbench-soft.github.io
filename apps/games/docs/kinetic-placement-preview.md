@@ -101,8 +101,10 @@ transformed overlays. All source, test and acceptance modules stay at most
 `kinetic-placement-preview-smoke.ts` runs in both hosted browser quality and
 exact-source deployed W07 acceptance. It uses native public controls and
 observes real command/receipt/state traffic in a fresh disposable room. Its
-2D/3D test compares keyboard placement with a pointer at an independently
-measured clear DOM region. It also exercises native drag/touch, held-request
+2D/3D test checks that an occupied pointer target refuses placement without
+sending a command, removes the probe through a durable delete, and compares
+keyboard and pointer placement at the same now-clear DOM region. Mouse,
+native drag and touch probes are removed before reusing their placement area. It also exercises native drag/touch, held-request
 confirmation, a newer angle during saving, an actual held speed command with
 placement refusal and recovery, peer-revision touch cancellation,
 running/paused guards, eight viewport sizes, minimum panel width, axe and

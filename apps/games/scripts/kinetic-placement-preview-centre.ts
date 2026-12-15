@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
-import type { HistoryWatch } from './kinetic-history-observer.ts';
+import { historyState, type HistoryWatch } from './kinetic-history-observer.ts';
 import { closePanels, paint } from './kinetic-panel-smoke-support.ts';
-import { placedAction, previewKind, placementShot } from './kinetic-placement-preview-support.ts';
+import { placedAction, previewKind, placementShot, removePlacementProbe } from './kinetic-placement-preview-support.ts';
 
 export async function visiblePlacementPoint(page: Page) {
   const point = await page.evaluate(() => {
@@ -44,7 +44,18 @@ export async function placementCentreSmoke(page: Page, watches: HistoryWatch[]) 
     await previewKind(page, 'ramp', '90');
     const next = await visiblePlacementPoint(page);
     assert.deepEqual(next, point, 'Rearming the same part preserves the clear scene centre');
-    const second = await placedAction(page, watches, () => page.mouse.click(next.x, next.y), 'ramp', 90);
+    const before = historyState(watches[0]);
+    const commands = watches[0].commands.length;
+    await page.mouse.click(next.x, next.y);
+    await paint(page);
+    assert.match((await page.locator('#placement-status').textContent()) ?? '', /Overlaps/);
+    assert.equal(watches[0].commands.length, commands, 'Occupied pointer placement sends no edit');
+    assert.deepEqual(historyState(watches[0]).design, before.design);
+    await removePlacementProbe(page, watches, first.id);
+    await previewKind(page, 'ramp', '90');
+    const free = await visiblePlacementPoint(page);
+    assert.deepEqual(free, point);
+    const second = await placedAction(page, watches, () => page.mouse.click(free.x, free.y), 'ramp', 90);
     assert.ok(
       Math.hypot(first.x - second.x, first.y - second.y) < 0.01,
       'Keyboard and visible-centre pointer poses agree',
@@ -52,6 +63,7 @@ export async function placementCentreSmoke(page: Page, watches: HistoryWatch[]) 
     await previewKind(page, 'ramp', '90');
     await page.locator('#placement-angle').scrollIntoViewIfNeeded();
     await placementShot(page, orbit ? '3d-angle' : '2d-angle');
+    await removePlacementProbe(page, watches, second.id);
   }
   await page.locator('#orbit').click();
   await page.locator('#view-options').selectOption('reset-view');
