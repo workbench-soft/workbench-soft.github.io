@@ -34,9 +34,9 @@ export function MissionSelector({ level, connected, space, onChoose }: Props) {
           (['2D', '3D'] as const satisfies readonly Dimension[]).flatMap((dimension) => {
             const options = group.options.filter(({ id }) => missionDimension(id) === dimension);
             if (!options.length) return [];
-            const label = group.label + ' · ' + dimension;
+            const groupLabel = group.label + ' · ' + dimension;
             return [
-              <optgroup key={label} label={label}>
+              <optgroup key={groupLabel} label={groupLabel}>
                 {options.map(({ id, label }) => (
                   <option key={id} value={String(id)} data-space-dimension={dimension}>
                     {optionTitle(id, label)}
