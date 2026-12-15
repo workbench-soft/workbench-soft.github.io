@@ -25,3 +25,14 @@ In Catalog Settings choose Claude Code (default), the signed-in OpenAI Codex CLI
 ## Account selection
 
 Settings → Google accounts opens the shared-browser sign-in flow. Refresh the list, select a linked account and choose Gemini or Flow. Disconnect removes the local link. Explicit generation stops when the selected account is unavailable or disconnected rather than silently switching identity. This requires the compatible authenticated generation service; no accounts are linked automatically.
+
+
+## Songwriting and lyric review
+
+**New song** starts from an idea or short story, with a language, rhyme, rhythm and structure, notes, and an optional existing song as a reference for its language, sections and meaning. The writer creates a draft without copying the reference lyrics. The draft includes a title, lyrics, a review and a suggested sound. Write again creates another draft.
+
+**Style library** lets you choose the sound of another catalog song, a saved named style, or a new style drafted from the lyrics. Saved styles show their usage and songs. Creating a song saves it as a draft; it does not spend Suno credits until you explicitly choose Make new takes.
+
+**Lyric review** groups findings by category and severity. Errors and warnings have distinct labels and marks; the card can filter by either, keeps the editing draft and keyboard focus, and Go to line selects the exact words. Russian and English explanations can be switched. Older reports without bilingual data remain identified as older rather than being presented as translated.
+
+**Check all** rechecks missing or outdated reports, newest songs first. It resumes after a stop or restart, skips completed songs, and records discovered, eligible, skipped, reviewed, failed and stale counts. A signed-out account stops only its worker; unfinished songs remain available to other workers.
