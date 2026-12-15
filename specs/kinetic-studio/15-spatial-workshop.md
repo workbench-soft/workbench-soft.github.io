@@ -174,7 +174,7 @@
 
 ### SW-C04: Atomic stroke draft proposal (package C)
 
-- **State:** planned. Depends on SW-C01 and package B placement admission.
+- **State:** implemented in [#2364](https://github.com/workbench-soft/workbench-soft.github.io/pull/2364). Depends on SW-C01 and package B placement admission. Pinned Oxfmt and Oxlint passed on both TypeScript files. Five isolated Node tests passed using the shared admission and box-contact code; full Vitest, typecheck, build and production remain unverified.
 - **Contract:** turn an explicit finish action into a complete proposed placement array. Append a new stroke or replace an existing index. Reject incomplete drafts and invalid replacement indices. Validate all proposed placements through shared admission before returning a candidate and recalculated usage.
 - **Paths:** `apps/games/src/kinetic/spatial/stroke-draft-commit.ts` and its colocated test. Cover creation, replacement at exhausted count, aggregate material, terrain rejection, incomplete or invalid drafts and immutable inputs.
 - **Limits:** only a pre-submit proposal. Part IDs, revisions, permissions, inter-stroke tolerance and sockets still require the authoritative command pipeline. No live UI, save format or history change.
