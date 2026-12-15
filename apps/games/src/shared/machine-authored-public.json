@@ -171,10 +171,7 @@
         "x": 604,
         "y": 400,
         "kind": "deliver",
-        "via": [
-          "hamster",
-          "beam"
-        ]
+        "via": ["hamster", "beam"]
       }
     ],
     "inventory": {
@@ -488,10 +485,7 @@
         "x": 460,
         "y": 255,
         "kind": "deliver",
-        "via": [
-          "timer",
-          "switchedMagnet"
-        ]
+        "via": ["timer", "switchedMagnet"]
       }
     ],
     "inventory": {
@@ -548,10 +542,7 @@
         "x": 535,
         "y": 265,
         "kind": "deliver",
-        "via": [
-          "andGate",
-          "switchedBelt"
-        ]
+        "via": ["andGate", "switchedBelt"]
       }
     ],
     "inventory": {
@@ -608,10 +599,7 @@
         "x": 510,
         "y": 240,
         "kind": "deliver",
-        "via": [
-          "orGate",
-          "switchedFan"
-        ]
+        "via": ["orGate", "switchedFan"]
       }
     ],
     "inventory": {
@@ -787,10 +775,7 @@
         "x": 560,
         "y": 300,
         "spin": -1.8,
-        "via": [
-          "sensor",
-          "switchedGear"
-        ]
+        "via": ["sensor", "switchedGear"]
       }
     ],
     "inventory": {
@@ -848,10 +833,7 @@
         "x": 720,
         "y": 300,
         "spin": -3.8,
-        "via": [
-          "andGate",
-          "switchedPulley"
-        ]
+        "via": ["andGate", "switchedPulley"]
       }
     ],
     "inventory": {
@@ -896,10 +878,7 @@
         "x": 608,
         "y": 300,
         "spin": 1.8,
-        "via": [
-          "timer",
-          "switchedGear"
-        ]
+        "via": ["timer", "switchedGear"]
       }
     ],
     "inventory": {
@@ -1277,10 +1256,7 @@
         "x": 574,
         "y": 344,
         "kind": "deliver",
-        "via": [
-          "sensor",
-          "switchedHamster"
-        ]
+        "via": ["sensor", "switchedHamster"]
       }
     ],
     "inventory": {
@@ -1322,10 +1298,7 @@
         "x": 574,
         "y": 344,
         "kind": "deliver",
-        "via": [
-          "timerFast",
-          "switchedHamster"
-        ]
+        "via": ["timerFast", "switchedHamster"]
       }
     ],
     "inventory": {
@@ -1559,10 +1532,7 @@
         "x": 470,
         "y": 195,
         "kind": "deliver",
-        "via": [
-          "sensor",
-          "switchedSteelMagnet"
-        ]
+        "via": ["sensor", "switchedSteelMagnet"]
       }
     ],
     "inventory": {
@@ -1604,10 +1574,7 @@
         "x": 500,
         "y": 180,
         "kind": "deliver",
-        "via": [
-          "sensor",
-          "switchedNarrowFan"
-        ]
+        "via": ["sensor", "switchedNarrowFan"]
       }
     ],
     "inventory": {
@@ -1676,10 +1643,7 @@
         "x": 574,
         "y": 344,
         "kind": "deliver",
-        "via": [
-          "adjustableTimer",
-          "switchedHamster"
-        ]
+        "via": ["adjustableTimer", "switchedHamster"]
       }
     ],
     "inventory": {
@@ -1722,10 +1686,7 @@
         "x": 574,
         "y": 344,
         "kind": "deliver",
-        "via": [
-          "toggleLatch",
-          "switchedHamster"
-        ]
+        "via": ["toggleLatch", "switchedHamster"]
       }
     ],
     "inventory": {
@@ -1754,10 +1715,7 @@
         "x": 574,
         "y": 344,
         "kind": "deliver",
-        "via": [
-          "manualSwitch",
-          "switchedHamster"
-        ]
+        "via": ["manualSwitch", "switchedHamster"]
       }
     ],
     "inventory": {
@@ -4128,10 +4086,7 @@
         "x": 604,
         "y": 400,
         "kind": "deliver",
-        "via": [
-          "hamster",
-          "beam"
-        ],
+        "via": ["hamster", "beam"],
         "viaIds": [
           "role-hamster",
           "role-beam"
@@ -4515,10 +4470,7 @@
         "x": 470,
         "y": 195,
         "kind": "deliver",
-        "via": [
-          "sensor",
-          "switchedSteelMagnet"
-        ],
+        "via": ["sensor", "switchedSteelMagnet"],
         "viaIds": [
           "challenge-sensor",
           "role-switchedSteelMagnet"
@@ -4570,10 +4522,7 @@
         "x": 500,
         "y": 180,
         "kind": "deliver",
-        "via": [
-          "sensor",
-          "switchedNarrowFan"
-        ],
+        "via": ["sensor", "switchedNarrowFan"],
         "viaIds": [
           "challenge-sensor",
           "role-switchedNarrowFan"
@@ -4625,10 +4574,7 @@
         "x": 574,
         "y": 344,
         "kind": "deliver",
-        "via": [
-          "sensor",
-          "switchedHamster"
-        ],
+        "via": ["sensor", "switchedHamster"],
         "viaIds": [
           "challenge-sensor",
           "role-switchedHamster"
@@ -4680,10 +4626,7 @@
         "x": 574,
         "y": 344,
         "kind": "deliver",
-        "via": [
-          "timerFast",
-          "switchedHamster"
-        ],
+        "via": ["timerFast", "switchedHamster"],
         "viaIds": [
           "role-timerFast",
           "role-switchedHamster"
@@ -4836,10 +4779,7 @@
         "x": 460,
         "y": 255,
         "kind": "deliver",
-        "via": [
-          "timer",
-          "switchedMagnet"
-        ],
+        "via": ["timer", "switchedMagnet"],
         "viaIds": [
           "role-timer",
           "role-switchedMagnet"
@@ -4897,10 +4837,7 @@
         "x": 560,
         "y": 300,
         "spin": -1.8,
-        "via": [
-          "sensor",
-          "switchedGear"
-        ],
+        "via": ["sensor", "switchedGear"],
         "viaIds": [
           "challenge-sensor",
           "role-switchedGear"
@@ -4968,10 +4905,7 @@
         "x": 720,
         "y": 300,
         "spin": -3.8,
-        "via": [
-          "andGate",
-          "switchedPulley"
-        ],
+        "via": ["andGate", "switchedPulley"],
         "viaIds": [
           "role-andGate",
           "role-switchedPulley"
@@ -5030,10 +4964,7 @@
         "x": 608,
         "y": 300,
         "spin": 1.8,
-        "via": [
-          "timer",
-          "switchedGear"
-        ],
+        "via": ["timer", "switchedGear"],
         "viaIds": [
           "role-timer",
           "role-switchedGear"
@@ -5574,10 +5505,7 @@
         "kind": "deliver",
         "x": 520,
         "y": 265,
-        "via": [
-          "sensor",
-          "switchedNarrowFan"
-        ],
+        "via": ["sensor", "switchedNarrowFan"],
         "motion": "up"
       }
     ],
@@ -8372,10 +8300,7 @@
         "id": "challenge-ball",
         "x": 395,
         "y": 277,
-        "via": [
-          "ramp",
-          "ramp"
-        ]
+        "via": ["ramp", "ramp"]
       }
     ],
     "budget": 2,
@@ -10445,10 +10370,7 @@
         "x": 535,
         "y": 265,
         "kind": "deliver",
-        "via": [
-          "andGate",
-          "switchedBelt"
-        ],
+        "via": ["andGate", "switchedBelt"],
         "viaIds": [
           "role-andGate",
           "role-switchedBelt"
@@ -10519,10 +10441,7 @@
         "x": 510,
         "y": 240,
         "kind": "deliver",
-        "via": [
-          "orGate",
-          "switchedFan"
-        ],
+        "via": ["orGate", "switchedFan"],
         "viaIds": [
           "role-orGate",
           "role-switchedFan"
@@ -14569,10 +14488,7 @@
         "x": 574,
         "y": 344,
         "kind": "deliver",
-        "via": [
-          "manualSwitch",
-          "switchedWheel"
-        ]
+        "via": ["manualSwitch", "switchedWheel"]
       }
     ],
     "inventory": {
@@ -22091,10 +22007,7 @@
         "x": 574,
         "y": 344,
         "kind": "deliver",
-        "via": [
-          "adjustableTimer",
-          "switchedHamster"
-        ],
+        "via": ["adjustableTimer", "switchedHamster"],
         "viaIds": [
           "role-adjustableTimer",
           "role-switchedHamster"
@@ -22151,10 +22064,7 @@
         "x": 574,
         "y": 344,
         "kind": "deliver",
-        "via": [
-          "toggleLatch",
-          "switchedHamster"
-        ],
+        "via": ["toggleLatch", "switchedHamster"],
         "viaIds": [
           "role-toggleLatch",
           "role-switchedHamster"
@@ -22197,10 +22107,7 @@
         "x": 574,
         "y": 344,
         "kind": "deliver",
-        "via": [
-          "manualSwitch",
-          "switchedHamster"
-        ],
+        "via": ["manualSwitch", "switchedHamster"],
         "viaIds": [
           "role-manualSwitch",
           "role-switchedHamster"
@@ -22257,10 +22164,7 @@
         "kind": "deliver",
         "x": 520,
         "y": 265,
-        "via": [
-          "sensor",
-          "switchedNarrowFan"
-        ],
+        "via": ["sensor", "switchedNarrowFan"],
         "motion": "up",
         "viaIds": [
           "challenge-sensor",
@@ -23732,10 +23636,7 @@
         "x": 574,
         "y": 344,
         "kind": "deliver",
-        "via": [
-          "manualSwitch",
-          "switchedWheel"
-        ],
+        "via": ["manualSwitch", "switchedWheel"],
         "viaIds": [
           "challenge-switch",
           "role-switchedWheel"
