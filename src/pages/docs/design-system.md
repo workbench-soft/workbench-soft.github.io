@@ -27,7 +27,7 @@ Every Workbench Soft app draws from one design system. Spacing, type, color, tou
 
 The shared web library, `@workbench-soft/web-ui`, adapts shadcn/ui source components to Workbench Soft design tokens. It uses native HTML where native behavior is sufficient and Radix primitives where focus management and other complex interactions require them. Consumer apps use a versioned package rather than separate copies of the components.
 
-Version 0.4.0 was published after the main package checks passed. It includes Button, IconButton, a focused-task Dialog, single- and multiple-choice SegmentedControl, and TextField for single-line, multiline, search and password input. Package publication does not prove that these components have been adopted in every app or verified on every platform.
+Version 0.4.2 was published after the main package checks passed. It includes Button, IconButton, a focused-task Dialog, single- and multiple-choice SegmentedControl, and TextField for single-line, multiline, search and password input. Package publication does not prove that these components have been adopted in every app or verified on every platform.
 
 The next input components are Checkbox, RadioGroup, Switch and Select. Menus, other overlays, navigation, feedback and composed screen patterns remain part of the rollout. Native platform adapters share the interaction and token contracts but require their own acceptance evidence.
 
@@ -42,7 +42,7 @@ The documentation is designed as one reference for both people and AI agents. It
 
 For example, use a semantic control-gap role between independent controls rather than choosing an arbitrary margin. Use a segmented control for related persistent choices, not a row of unrelated commands; its keyboard, focus and selection behavior must remain available when labels wrap.
 
-The token inventory generator, component metadata catalog and source-owned component export discovery exist. The documentation source now includes a check against the immutable [DSDS 0.21.2 schema](https://designsystemdocspec.org/v0.21.2/dsds.bundled.schema.json), plus a check that each token entry references the correct DTCG path and type without duplicating its value. Successful schema validation alone does not verify the UI or platform support. Component DSDS generation, full API extraction, generated website pages, interactive previews and automatic publication remain outstanding. This overview is not yet the generated catalog.
+The token inventory generator, component metadata catalog and source-owned component export discovery exist. The documentation source now includes a check against the immutable [DSDS 0.21.2 schema](https://designsystemdocspec.org/v0.21.2/dsds.bundled.schema.json), plus a check that each token entry references the correct DTCG path and type without duplicating its value. Successful schema validation alone does not verify the UI or platform support. The shared React library's source now derives exact TypeScript signatures and supporting declaration context from its compiled public types, and rejects missing or undocumented exports. These facts are an intermediate inventory, not yet rendered API pages. Component DSDS generation, the reviewed public projection, generated website pages, interactive previews and automatic publication remain outstanding. This overview is not yet the generated catalog.
 
 ## Visual language and screen patterns
 
