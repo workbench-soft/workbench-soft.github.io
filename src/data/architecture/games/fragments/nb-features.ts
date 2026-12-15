@@ -23,7 +23,7 @@ const features: Arch['features'] = {
   'Kinetic first-run choices':
     'Oppstartsvalget åpner øving, kampanje eller et privat redigerbart verksted. Direkte lenker hopper over valget; mislykket opprettelse bevarer forrige design.',
   'Kinetic sound mixer':
-    'Menyen og verkstedet har ulike spillelister. På begge skjermene kan du dempe musikken med noteknappen eller justere volumet med glidebryteren.',
+    'Hver av de fem kampanjene har sin egen spilleliste fra 48 innspillinger. Menyen og det frie verkstedet beholder spillelistene sine. Noteknappen og glidebryteren demper eller justerer musikken.',
   'Kinetic friction clutches':
     'Fysikkmotoren begrenser overført dreiemoment per rem ved koblingsakselen. Overbelastning tillater sluring, og frakobling fjerner koblingen.',
   'Kinetic mechanical parts':
