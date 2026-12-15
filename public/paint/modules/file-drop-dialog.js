@@ -39,10 +39,7 @@ function nativeDropChoice(ownerDocument, count, complete) {
     () => {
       dialog.remove();
       const target =
-        view &&
-        trigger instanceof view.HTMLElement &&
-        trigger.isConnected &&
-        trigger !== ownerDocument.body
+        view && trigger instanceof view.HTMLElement && trigger.isConnected && trigger !== ownerDocument.body
           ? trigger
           : ownerDocument.getElementById('stage');
       target?.focus({ preventScroll: true });
