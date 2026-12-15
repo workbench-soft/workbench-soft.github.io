@@ -1,7 +1,7 @@
 import type { InpaintPreview } from '../ui/inpaint-dialog-types';
 import { sampleInpaintPreview } from './inpaint-preview-sampling.js';
-export { sampleInpaintPreview };
 import { inpaintPreviewLabels } from './inpaint-preview-labels.js';
+export { sampleInpaintPreview };
 
 export type InpaintReview = {
   original: ImageData;
