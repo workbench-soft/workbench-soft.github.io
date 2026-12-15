@@ -21,7 +21,7 @@ describe('Production campaign soundtrack CDN', () => {
     });
     const result = await verifySoundtrackCdn(fetcher);
     expect(result.recordings).toBe(48);
-    expect(result.campaigns.map(({ tracks }) => tracks.length)).toEqual([10, 10, 10, 10, 8]);
+    expect(result.campaigns.map(({ tracks: campaignTracks }) => campaignTracks.length)).toEqual([10, 10, 10, 10, 8]);
     expect(fetcher).toHaveBeenCalledTimes(6);
   });
 

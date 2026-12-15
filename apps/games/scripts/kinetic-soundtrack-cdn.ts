@@ -24,6 +24,8 @@ function verifyResponse(response: Response, path: string) {
   assert.ok(cors === '*' || cors === origin, 'Soundtrack CORS: ' + path);
 }
 
+const compositionKey = (name: string) => name.replace(/-v[12]\.[a-f0-9]{12}\.m4a$/, '');
+
 export async function verifySoundtrackCdn(fetcher: typeof fetch = fetch) {
   const manifest = await request(fetcher, 'playlist.json');
   verifyResponse(manifest, 'playlist.json');
@@ -34,10 +36,9 @@ export async function verifySoundtrackCdn(fetcher: typeof fetch = fetch) {
   assert.deepEqual(campaigns.flatMap(({ tracks }) => tracks).toSorted(), source.toSorted());
   for (const { tracks } of campaigns) {
     assert.ok(tracks.length >= 2, 'Each campaign has its own score');
-    const key = (name: string) => name.replace(/-v[12]\.[a-f0-9]{12}\.m4a$/, '');
     assert.deepEqual(
-      tracks.filter((name) => name.includes('-v1.')).map(key),
-      tracks.filter((name) => name.includes('-v2.')).map(key),
+      tracks.filter((name) => name.includes('-v1.')).map(compositionKey),
+      tracks.filter((name) => name.includes('-v2.')).map(compositionKey),
     );
   }
   await Promise.all(
