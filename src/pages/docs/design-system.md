@@ -82,6 +82,14 @@ Rendering updates only the affected region where practical. Images and media res
 
 Performance is measured on representative supported hardware, including a constrained device, with realistic data and longer sessions. Reviews record input response, frame stability, long tasks, memory growth and layout movement. Each product sets its own startup and network budgets; a fast-looking loading animation is not evidence of a fast result.
 
+## Typography and content density
+
+Text uses semantic roles for captions, labels, body copy, headings and display content. Each role keeps its size and line height as text scales; interfaces do not shrink type to fit a dense screen. Fonts must support the languages a product ships, with reliable fallbacks for missing glyphs.
+
+Comfortable density is the default. Compact layouts are reserved for genuinely dense data and save space through structure, filters and progressive disclosure, not smaller text, controls or hit targets. Spacious layouts may use larger gaps for reading and focus. Density changes do not alter the meaning or accessibility of a component.
+
+Long-form content stays at a readable line length, numeric values align for comparison, and essential labels wrap instead of disappearing behind ellipses. Reviews include large text, long translations and right-to-left layouts.
+
 ## Themes and product identity
 
 Products may keep a distinct brand palette, but it must map the same semantic roles: canvas, surfaces, text, borders, accent, focus and status. Themes cannot change shared control sizes, spacing, typography roles, focus geometry or interaction behavior. Each theme is checked for contrast across real component states, not just color swatches. System appearance and platform high-contrast settings remain respected, and switching themes must not discard the current task.
