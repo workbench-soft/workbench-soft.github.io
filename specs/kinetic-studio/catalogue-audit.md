@@ -351,21 +351,21 @@ family registry contains **142 unique behavior families**. The original M03
 matrix remains 212; the executable extended matrix includes W18 categories and
 totals 246.
 
-| Family source | Families |
-| --- | ---: |
-| Core mechanisms | 33 |
-| Goals | 10 |
-| Linear | 8 |
-| Passive | 19 |
-| Signals | 37 |
-| Toys | 5 |
-| W18 fire | 8 |
-| W18 launchers | 4 |
-| W18 light | 4 |
-| W18 surprises | 5 |
-| W18 air | 2 |
-| W18 animals | 7 |
-| **Total** | **142** |
+| Family source   | Families |
+| --------------- | -------: |
+| Core mechanisms |       33 |
+| Goals           |       10 |
+| Linear          |        8 |
+| Passive         |       19 |
+| Signals         |       37 |
+| Toys            |        5 |
+| W18 fire        |        8 |
+| W18 launchers   |        4 |
+| W18 light       |        4 |
+| W18 surprises   |        5 |
+| W18 air         |        2 |
+| W18 animals     |        7 |
+| **Total**       |  **142** |
 
 The source counts come from `kinetic-catalogue-families.ts` and its imported
 family modules. The current `kinetic-catalogue-audit.test.ts` checks that every
