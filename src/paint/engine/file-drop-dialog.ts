@@ -1,11 +1,7 @@
 import { requestPaintView } from './paint-port-registry.js';
 import type { DropMode } from './file-drop-policy.js';
 
-function nativeDropChoice(
-  ownerDocument: Document,
-  count: number,
-  complete: (mode: DropMode | null) => void,
-) {
+function nativeDropChoice(ownerDocument: Document, count: number, complete: (mode: DropMode | null) => void) {
   const view = ownerDocument.defaultView;
   const trigger = ownerDocument.activeElement;
   const dialog = ownerDocument.createElement('dialog');
@@ -44,10 +40,7 @@ function nativeDropChoice(
     () => {
       dialog.remove();
       const target =
-        view &&
-        trigger instanceof view.HTMLElement &&
-        trigger.isConnected &&
-        trigger !== ownerDocument.body
+        view && trigger instanceof view.HTMLElement && trigger.isConnected && trigger !== ownerDocument.body
           ? trigger
           : ownerDocument.getElementById('stage');
       target?.focus({ preventScroll: true });
