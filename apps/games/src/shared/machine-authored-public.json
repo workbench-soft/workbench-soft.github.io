@@ -1745,9 +1745,7 @@
         "x": 480,
         "y": 324,
         "maxSpeed": 35,
-        "viaIds": [
-          "role-cushion"
-        ]
+        "viaIds": ["role-cushion"]
       }
     ],
     "inventory": {
@@ -1781,9 +1779,7 @@
         "x": 480,
         "y": 308,
         "maxSpeed": 35,
-        "viaIds": [
-          "role-cushion"
-        ]
+        "viaIds": ["role-cushion"]
       }
     ],
     "inventory": {
@@ -1817,9 +1813,7 @@
         "x": 480,
         "y": 319,
         "maxSpeed": 35,
-        "viaIds": [
-          "role-cushion"
-        ]
+        "viaIds": ["role-cushion"]
       }
     ],
     "inventory": {
@@ -1853,9 +1847,7 @@
         "x": 480,
         "y": 324,
         "maxSpeed": 35,
-        "viaIds": [
-          "role-cushion"
-        ]
+        "viaIds": ["role-cushion"]
       }
     ],
     "inventory": {
@@ -1889,9 +1881,7 @@
         "x": 480,
         "y": 307,
         "maxSpeed": 35,
-        "viaIds": [
-          "role-cushion"
-        ]
+        "viaIds": ["role-cushion"]
       }
     ],
     "inventory": {
@@ -2695,9 +2685,7 @@
         "x": 480,
         "y": 318,
         "maxSpeed": 35,
-        "viaIds": [
-          "role-support"
-        ]
+        "viaIds": ["role-support"]
       }
     ],
     "inventory": {
@@ -2731,9 +2719,7 @@
         "x": 480,
         "y": 318,
         "maxSpeed": 35,
-        "viaIds": [
-          "role-support"
-        ]
+        "viaIds": ["role-support"]
       }
     ],
     "inventory": {
@@ -2767,9 +2753,7 @@
         "x": 480,
         "y": 318,
         "maxSpeed": 35,
-        "viaIds": [
-          "role-support"
-        ]
+        "viaIds": ["role-support"]
       }
     ],
     "inventory": {
@@ -2803,9 +2787,7 @@
         "x": 480,
         "y": 318,
         "maxSpeed": 35,
-        "viaIds": [
-          "role-support"
-        ]
+        "viaIds": ["role-support"]
       }
     ],
     "inventory": {
@@ -2839,9 +2821,7 @@
         "x": 480,
         "y": 318,
         "maxSpeed": 35,
-        "viaIds": [
-          "role-support"
-        ]
+        "viaIds": ["role-support"]
       }
     ],
     "inventory": {
@@ -2875,9 +2855,7 @@
         "x": 480,
         "y": 315,
         "maxSpeed": 35,
-        "viaIds": [
-          "role-support"
-        ]
+        "viaIds": ["role-support"]
       }
     ],
     "inventory": {
@@ -2911,9 +2889,7 @@
         "x": 480,
         "y": 312,
         "maxSpeed": 35,
-        "viaIds": [
-          "role-support"
-        ]
+        "viaIds": ["role-support"]
       }
     ],
     "inventory": {
@@ -2947,9 +2923,7 @@
         "x": 480,
         "y": 303.5,
         "maxSpeed": 35,
-        "viaIds": [
-          "role-support"
-        ]
+        "viaIds": ["role-support"]
       }
     ],
     "inventory": {
@@ -2983,9 +2957,7 @@
         "x": 536,
         "y": 300,
         "spin": -1,
-        "viaIds": [
-          "role-drive"
-        ]
+        "viaIds": ["role-drive"]
       }
     ],
     "inventory": {
@@ -3020,9 +2992,7 @@
         "x": 680,
         "y": 300,
         "spin": 1,
-        "viaIds": [
-          "role-drive"
-        ]
+        "viaIds": ["role-drive"]
       }
     ],
     "inventory": {
@@ -3057,9 +3027,7 @@
         "x": 680,
         "y": 300,
         "spin": -1,
-        "viaIds": [
-          "role-drive"
-        ]
+        "viaIds": ["role-drive"]
       }
     ],
     "inventory": {
@@ -3400,9 +3368,7 @@
         "kind": "deliver",
         "x": 480,
         "y": 220,
-        "viaIds": [
-          "role-arm"
-        ]
+        "viaIds": ["role-arm"]
       }
     ],
     "inventory": {
@@ -3435,9 +3401,7 @@
         "kind": "deliver",
         "x": 480,
         "y": 220,
-        "viaIds": [
-          "role-arm"
-        ]
+        "viaIds": ["role-arm"]
       }
     ],
     "inventory": {
@@ -3471,9 +3435,7 @@
         "x": 480,
         "y": 292,
         "maxSpeed": 35,
-        "viaIds": [
-          "role-cushion"
-        ]
+        "viaIds": ["role-cushion"]
       }
     ],
     "inventory": {
@@ -3507,9 +3469,7 @@
         "x": 480,
         "y": 311,
         "maxSpeed": 35,
-        "viaIds": [
-          "role-cushion"
-        ]
+        "viaIds": ["role-cushion"]
       }
     ],
     "inventory": {
@@ -3543,9 +3503,7 @@
         "x": 480,
         "y": 175,
         "motion": "up",
-        "viaIds": [
-          "role-trampoline"
-        ]
+        "viaIds": ["role-trampoline"]
       }
     ],
     "inventory": {
@@ -3578,9 +3536,7 @@
         "kind": "deliver",
         "x": 425,
         "y": 265,
-        "viaIds": [
-          "role-belt"
-        ]
+        "viaIds": ["role-belt"]
       }
     ],
     "inventory": {
@@ -3613,9 +3569,7 @@
         "kind": "deliver",
         "x": 480,
         "y": 240,
-        "viaIds": [
-          "role-rotor"
-        ]
+        "viaIds": ["role-rotor"]
       }
     ],
     "inventory": {
@@ -3648,9 +3602,7 @@
         "kind": "deliver",
         "x": 480,
         "y": 269,
-        "viaIds": [
-          "role-rotor"
-        ]
+        "viaIds": ["role-rotor"]
       }
     ],
     "inventory": {
@@ -3683,9 +3635,7 @@
         "kind": "deliver",
         "x": 480,
         "y": 240,
-        "viaIds": [
-          "role-rotor"
-        ]
+        "viaIds": ["role-rotor"]
       }
     ],
     "inventory": {
@@ -3718,9 +3668,7 @@
         "kind": "deliver",
         "x": 480,
         "y": 251,
-        "viaIds": [
-          "role-rotor"
-        ]
+        "viaIds": ["role-rotor"]
       }
     ],
     "inventory": {
@@ -3753,9 +3701,7 @@
         "kind": "deliver",
         "x": 480,
         "y": 223,
-        "viaIds": [
-          "role-rotor"
-        ]
+        "viaIds": ["role-rotor"]
       }
     ],
     "inventory": {
@@ -3788,9 +3734,7 @@
         "kind": "deliver",
         "x": 480,
         "y": 269,
-        "viaIds": [
-          "role-rotor"
-        ]
+        "viaIds": ["role-rotor"]
       }
     ],
     "inventory": {
@@ -3823,9 +3767,7 @@
         "kind": "deliver",
         "x": 480,
         "y": 268,
-        "viaIds": [
-          "role-rotor"
-        ]
+        "viaIds": ["role-rotor"]
       }
     ],
     "inventory": {
@@ -3862,9 +3804,7 @@
           "x": 65,
           "y": 35
         },
-        "viaIds": [
-          "role-rotor"
-        ]
+        "viaIds": ["role-rotor"]
       }
     ],
     "inventory": {
@@ -3898,9 +3838,7 @@
         "x": 480,
         "y": 361,
         "maxSpeed": 35,
-        "viaIds": [
-          "role-carriage"
-        ]
+        "viaIds": ["role-carriage"]
       }
     ],
     "inventory": {
@@ -3989,9 +3927,7 @@
         "kind": "deliver",
         "via": "trampoline",
         "motion": "up",
-        "viaIds": [
-          "role-left"
-        ]
+        "viaIds": ["role-left"]
       },
       {
         "id": "challenge-ball-b",
@@ -4000,9 +3936,7 @@
         "kind": "deliver",
         "via": "trampoline",
         "motion": "up",
-        "viaIds": [
-          "role-right"
-        ]
+        "viaIds": ["role-right"]
       }
     ],
     "inventory": {
@@ -4051,9 +3985,7 @@
         "kind": "deliver",
         "via": "cushion",
         "maxSpeed": 35,
-        "viaIds": [
-          "role-cushion"
-        ]
+        "viaIds": ["role-cushion"]
       }
     ],
     "inventory": {
@@ -4087,10 +4019,7 @@
         "y": 400,
         "kind": "deliver",
         "via": ["hamster", "beam"],
-        "viaIds": [
-          "role-hamster",
-          "role-beam"
-        ]
+        "viaIds": ["role-hamster", "role-beam"]
       }
     ],
     "inventory": {
@@ -4143,9 +4072,7 @@
         "x": 550,
         "y": 270,
         "via": "ball",
-        "viaIds": [
-          "challenge-ball"
-        ]
+        "viaIds": ["challenge-ball"]
       }
     ],
     "inventory": {
@@ -4181,9 +4108,7 @@
         "kind": "deliver",
         "via": "trampoline",
         "motion": "up",
-        "viaIds": [
-          "role-trampoline"
-        ]
+        "viaIds": ["role-trampoline"]
       },
       {
         "id": "challenge-ball-b",
@@ -4192,9 +4117,7 @@
         "kind": "deliver",
         "via": "cushion",
         "maxSpeed": 35,
-        "viaIds": [
-          "role-cushion"
-        ]
+        "viaIds": ["role-cushion"]
       }
     ],
     "inventory": {
@@ -4234,9 +4157,7 @@
         "y": 265,
         "kind": "deliver",
         "via": "conveyor",
-        "viaIds": [
-          "role-conveyor"
-        ]
+        "viaIds": ["role-conveyor"]
       }
     ],
     "inventory": {
@@ -4270,9 +4191,7 @@
         "y": 215,
         "kind": "deliver",
         "via": "magnet",
-        "viaIds": [
-          "role-magnet"
-        ]
+        "viaIds": ["role-magnet"]
       }
     ],
     "inventory": {
@@ -4306,9 +4225,7 @@
         "y": 240,
         "kind": "deliver",
         "via": "fan",
-        "viaIds": [
-          "role-fan"
-        ]
+        "viaIds": ["role-fan"]
       }
     ],
     "inventory": {
@@ -4342,9 +4259,7 @@
         "y": 393,
         "kind": "deliver",
         "via": "lever",
-        "viaIds": [
-          "role-lever"
-        ]
+        "viaIds": ["role-lever"]
       }
     ],
     "inventory": {
@@ -4385,9 +4300,7 @@
         "y": 195,
         "kind": "deliver",
         "via": "steelMagnet",
-        "viaIds": [
-          "role-steelMagnet"
-        ]
+        "viaIds": ["role-steelMagnet"]
       }
     ],
     "inventory": {
@@ -4421,9 +4334,7 @@
         "y": 180,
         "kind": "deliver",
         "via": "narrowFan",
-        "viaIds": [
-          "role-narrowFan"
-        ]
+        "viaIds": ["role-narrowFan"]
       }
     ],
     "inventory": {
@@ -4471,10 +4382,7 @@
         "y": 195,
         "kind": "deliver",
         "via": ["sensor", "switchedSteelMagnet"],
-        "viaIds": [
-          "challenge-sensor",
-          "role-switchedSteelMagnet"
-        ]
+        "viaIds": ["challenge-sensor", "role-switchedSteelMagnet"]
       }
     ],
     "inventory": {
@@ -4523,10 +4431,7 @@
         "y": 180,
         "kind": "deliver",
         "via": ["sensor", "switchedNarrowFan"],
-        "viaIds": [
-          "challenge-sensor",
-          "role-switchedNarrowFan"
-        ]
+        "viaIds": ["challenge-sensor", "role-switchedNarrowFan"]
       }
     ],
     "inventory": {
@@ -4575,10 +4480,7 @@
         "y": 344,
         "kind": "deliver",
         "via": ["sensor", "switchedHamster"],
-        "viaIds": [
-          "challenge-sensor",
-          "role-switchedHamster"
-        ]
+        "viaIds": ["challenge-sensor", "role-switchedHamster"]
       }
     ],
     "inventory": {
@@ -4627,10 +4529,7 @@
         "y": 344,
         "kind": "deliver",
         "via": ["timerFast", "switchedHamster"],
-        "viaIds": [
-          "role-timerFast",
-          "role-switchedHamster"
-        ]
+        "viaIds": ["role-timerFast", "role-switchedHamster"]
       }
     ],
     "inventory": {
@@ -4684,9 +4583,7 @@
         "y": 240,
         "kind": "deliver",
         "via": "switchedFan",
-        "viaIds": [
-          "role-switchedFan"
-        ]
+        "viaIds": ["role-switchedFan"]
       }
     ],
     "inventory": {
@@ -4728,9 +4625,7 @@
         "y": 265,
         "kind": "deliver",
         "via": "switchedBelt",
-        "viaIds": [
-          "role-switchedBelt"
-        ]
+        "viaIds": ["role-switchedBelt"]
       }
     ],
     "inventory": {
@@ -4780,10 +4675,7 @@
         "y": 255,
         "kind": "deliver",
         "via": ["timer", "switchedMagnet"],
-        "viaIds": [
-          "role-timer",
-          "role-switchedMagnet"
-        ]
+        "viaIds": ["role-timer", "role-switchedMagnet"]
       }
     ],
     "inventory": {
@@ -4838,10 +4730,7 @@
         "y": 300,
         "spin": -1.8,
         "via": ["sensor", "switchedGear"],
-        "viaIds": [
-          "challenge-sensor",
-          "role-switchedGear"
-        ]
+        "viaIds": ["challenge-sensor", "role-switchedGear"]
       }
     ],
     "inventory": {
@@ -4906,10 +4795,7 @@
         "y": 300,
         "spin": -3.8,
         "via": ["andGate", "switchedPulley"],
-        "viaIds": [
-          "role-andGate",
-          "role-switchedPulley"
-        ]
+        "viaIds": ["role-andGate", "role-switchedPulley"]
       }
     ],
     "inventory": {
@@ -4965,10 +4851,7 @@
         "y": 300,
         "spin": 1.8,
         "via": ["timer", "switchedGear"],
-        "viaIds": [
-          "role-timer",
-          "role-switchedGear"
-        ]
+        "viaIds": ["role-timer", "role-switchedGear"]
       }
     ],
     "inventory": {
@@ -5050,9 +4933,7 @@
         "x": 480,
         "y": 294,
         "maxSpeed": 5,
-        "viaIds": [
-          "challenge-crate"
-        ],
+        "viaIds": ["challenge-crate"],
         "evidence": {
           "schemaVersion": 1,
           "sequence": [
@@ -5211,9 +5092,7 @@
           "x": 20,
           "y": 25
         },
-        "viaIds": [
-          "role-field"
-        ],
+        "viaIds": ["role-field"],
         "evidence": {
           "schemaVersion": 1,
           "sequence": [
@@ -5260,9 +5139,7 @@
           "x": 20,
           "y": 25
         },
-        "viaIds": [
-          "role-field"
-        ],
+        "viaIds": ["role-field"],
         "evidence": {
           "schemaVersion": 1,
           "sequence": [
@@ -5323,11 +5200,7 @@
           "x": 20,
           "y": 25
         },
-        "viaIds": [
-          "challenge-sensor",
-          "role-timer",
-          "role-field"
-        ],
+        "viaIds": ["challenge-sensor", "role-timer", "role-field"],
         "evidence": {
           "schemaVersion": 1,
           "sequence": [
@@ -5402,11 +5275,7 @@
           "x": 20,
           "y": 25
         },
-        "viaIds": [
-          "challenge-sensor",
-          "role-timer",
-          "role-field"
-        ],
+        "viaIds": ["challenge-sensor", "role-timer", "role-field"],
         "evidence": {
           "schemaVersion": 1,
           "sequence": [
@@ -5730,11 +5599,7 @@
         "kind": "deliver",
         "x": 574,
         "y": 344,
-        "via": [
-          "manualButton",
-          "toggleLatch",
-          "switchedHamster"
-        ]
+        "via": ["manualButton", "toggleLatch", "switchedHamster"]
       }
     ],
     "inventory": {
@@ -7011,10 +6876,7 @@
         "x": 760,
         "y": 300,
         "spin": -3.8,
-        "viaIds": [
-          "role-delay",
-          "role-drive"
-        ],
+        "viaIds": ["role-delay", "role-drive"],
         "evidence": {
           "schemaVersion": 1,
           "sequence": [
@@ -7086,11 +6948,7 @@
         "x": 680,
         "y": 300,
         "spin": -1.8,
-        "viaIds": [
-          "role-counter",
-          "role-both",
-          "role-drive"
-        ],
+        "viaIds": ["role-counter", "role-both", "role-drive"],
         "evidence": {
           "schemaVersion": 1,
           "sequence": [
@@ -7159,11 +7017,7 @@
         "x": 688,
         "y": 300,
         "spin": 1.8,
-        "viaIds": [
-          "role-invert",
-          "role-drive",
-          "role-idler"
-        ],
+        "viaIds": ["role-invert", "role-drive", "role-idler"],
         "evidence": {
           "schemaVersion": 1,
           "sequence": [
@@ -7232,11 +7086,7 @@
         "x": 800,
         "y": 300,
         "spin": -3.8,
-        "viaIds": [
-          "role-counter",
-          "role-pulse",
-          "role-drive"
-        ],
+        "viaIds": ["role-counter", "role-pulse", "role-drive"],
         "evidence": {
           "schemaVersion": 1,
           "sequence": [
@@ -7320,10 +7170,7 @@
         "x": 760,
         "y": 400,
         "spin": -3.8,
-        "viaIds": [
-          "challenge-motor",
-          "role-clutch"
-        ],
+        "viaIds": ["challenge-motor", "role-clutch"],
         "evidence": {
           "schemaVersion": 1,
           "sequence": [
@@ -7398,10 +7245,7 @@
         "kind": "deliver",
         "x": 574,
         "y": 344,
-        "viaIds": [
-          "role-memory",
-          "role-hamster"
-        ],
+        "viaIds": ["role-memory", "role-hamster"],
         "evidence": {
           "schemaVersion": 1,
           "sequence": [
@@ -7484,10 +7328,7 @@
         "kind": "deliver",
         "x": 535,
         "y": 265,
-        "viaIds": [
-          "role-memory",
-          "role-belt"
-        ],
+        "viaIds": ["role-memory", "role-belt"],
         "evidence": {
           "schemaVersion": 1,
           "sequence": [
@@ -7578,11 +7419,7 @@
         "kind": "deliver",
         "x": 460,
         "y": 255,
-        "viaIds": [
-          "role-both",
-          "role-delay",
-          "role-magnet"
-        ],
+        "viaIds": ["role-both", "role-delay", "role-magnet"],
         "evidence": {
           "schemaVersion": 1,
           "sequence": [
@@ -7659,11 +7496,7 @@
         "x": 850,
         "y": 330,
         "spin": -3.8,
-        "viaIds": [
-          "role-counter",
-          "role-delay",
-          "role-drive"
-        ],
+        "viaIds": ["role-counter", "role-delay", "role-drive"],
         "evidence": {
           "schemaVersion": 1,
           "sequence": [
@@ -7974,10 +7807,7 @@
         "x": 520,
         "y": 400,
         "spin": -3.8,
-        "viaIds": [
-          "role-memory",
-          "role-belt-drive"
-        ],
+        "viaIds": ["role-memory", "role-belt-drive"],
         "evidence": {
           "schemaVersion": 1,
           "sequence": [
@@ -8000,11 +7830,7 @@
         "x": 778,
         "y": 400,
         "spin": 1.8,
-        "viaIds": [
-          "role-inverse",
-          "role-gear-drive",
-          "role-idler"
-        ],
+        "viaIds": ["role-inverse", "role-gear-drive", "role-idler"],
         "evidence": {
           "schemaVersion": 1,
           "sequence": [
@@ -8102,11 +7928,7 @@
         "kind": "deliver",
         "x": 535,
         "y": 265,
-        "viaIds": [
-          "role-memory",
-          "role-delay",
-          "role-belt"
-        ],
+        "viaIds": ["role-memory", "role-delay", "role-belt"],
         "evidence": {
           "schemaVersion": 1,
           "sequence": [
@@ -8203,12 +8025,7 @@
         "x": 850,
         "y": 330,
         "spin": -1.4,
-        "viaIds": [
-          "role-counter",
-          "role-delay",
-          "role-register",
-          "role-drive"
-        ],
+        "viaIds": ["role-counter", "role-delay", "role-register", "role-drive"],
         "evidence": {
           "schemaVersion": 1,
           "sequence": [
@@ -8328,10 +8145,7 @@
         "id": "challenge-ball",
         "x": 620,
         "y": 366,
-        "viaIds": [
-          "role-slope",
-          "role-catch"
-        ],
+        "viaIds": ["role-slope", "role-catch"],
         "maxSpeed": 35,
         "evidence": {
           "schemaVersion": 1,
@@ -8491,10 +8305,7 @@
         "id": "challenge-ball",
         "x": 720,
         "y": 416,
-        "viaIds": [
-          "role-bank",
-          "role-catch"
-        ],
+        "viaIds": ["role-bank", "role-catch"],
         "maxSpeed": 35,
         "evidence": {
           "schemaVersion": 1,
@@ -8582,9 +8393,7 @@
         "id": "challenge-ball",
         "x": 480,
         "y": 180,
-        "viaIds": [
-          "role-bounce"
-        ],
+        "viaIds": ["role-bounce"],
         "motion": "up"
       },
       {
@@ -8592,9 +8401,7 @@
         "id": "challenge-ball",
         "x": 480,
         "y": 290,
-        "viaIds": [
-          "role-bounce"
-        ],
+        "viaIds": ["role-bounce"],
         "evidence": {
           "schemaVersion": 1,
           "sequence": [
@@ -8653,9 +8460,7 @@
         "id": "challenge-first",
         "x": 455,
         "y": 180,
-        "viaIds": [
-          "role-bounce"
-        ],
+        "viaIds": ["role-bounce"],
         "motion": "up"
       },
       {
@@ -8663,9 +8468,7 @@
         "id": "challenge-second",
         "x": 505,
         "y": 180,
-        "viaIds": [
-          "role-bounce"
-        ],
+        "viaIds": ["role-bounce"],
         "motion": "up",
         "evidence": {
           "schemaVersion": 1,
@@ -8718,10 +8521,7 @@
         "id": "challenge-ball",
         "x": 620,
         "y": 240,
-        "viaIds": [
-          "role-bounce",
-          "role-shelf"
-        ],
+        "viaIds": ["role-bounce", "role-shelf"],
         "maxSpeed": 45
       }
     ],
@@ -8766,10 +8566,7 @@
         "id": "challenge-ball",
         "x": 570,
         "y": 466,
-        "viaIds": [
-          "role-lever",
-          "role-catch"
-        ],
+        "viaIds": ["role-lever", "role-catch"],
         "maxSpeed": 35
       }
     ],
@@ -8821,9 +8618,7 @@
         "id": "challenge-ball",
         "x": 600,
         "y": 240,
-        "viaIds": [
-          "role-seesaw"
-        ],
+        "viaIds": ["role-seesaw"],
         "motion": "up",
         "evidence": {
           "schemaVersion": 1,
@@ -8880,10 +8675,7 @@
         "id": "challenge-ball",
         "x": 560,
         "y": 330,
-        "viaIds": [
-          "role-pusher",
-          "role-catch"
-        ],
+        "viaIds": ["role-pusher", "role-catch"],
         "maxSpeed": 45,
         "evidence": {
           "schemaVersion": 1,
@@ -8957,9 +8749,7 @@
         "id": "challenge-ball",
         "x": 480,
         "y": 160,
-        "viaIds": [
-          "role-lift"
-        ],
+        "viaIds": ["role-lift"],
         "motion": "up",
         "evidence": {
           "schemaVersion": 1,
@@ -9063,10 +8853,7 @@
         "id": "challenge-ball",
         "x": 650,
         "y": 396,
-        "viaIds": [
-          "role-wheel",
-          "role-catch"
-        ],
+        "viaIds": ["role-wheel", "role-catch"],
         "maxSpeed": 35,
         "evidence": {
           "schemaVersion": 1,
@@ -9209,10 +8996,7 @@
         "id": "challenge-ball",
         "x": 650,
         "y": 396,
-        "viaIds": [
-          "role-wheel",
-          "role-catch"
-        ],
+        "viaIds": ["role-wheel", "role-catch"],
         "maxSpeed": 35,
         "evidence": {
           "schemaVersion": 1,
@@ -9293,11 +9077,7 @@
         "id": "challenge-ball",
         "x": 760,
         "y": 490,
-        "viaIds": [
-          "role-wheel",
-          "role-track",
-          "role-catch"
-        ],
+        "viaIds": ["role-wheel", "role-track", "role-catch"],
         "maxSpeed": 60,
         "evidence": {
           "schemaVersion": 1,
@@ -9383,18 +9163,14 @@
         "id": "challenge-first",
         "x": 374,
         "y": 344,
-        "viaIds": [
-          "role-first"
-        ]
+        "viaIds": ["role-first"]
       },
       {
         "kind": "deliver",
         "id": "challenge-second",
         "x": 774,
         "y": 344,
-        "viaIds": [
-          "role-second"
-        ],
+        "viaIds": ["role-second"],
         "evidence": {
           "schemaVersion": 1,
           "sequence": [
@@ -9459,9 +9235,7 @@
         "id": "challenge-crate",
         "x": 520,
         "y": 240,
-        "viaIds": [
-          "role-belt"
-        ],
+        "viaIds": ["role-belt"],
         "motion": "up"
       }
     ],
@@ -9496,10 +9270,7 @@
         "id": "challenge-crate",
         "x": 640,
         "y": 364,
-        "viaIds": [
-          "role-belt",
-          "role-catch"
-        ],
+        "viaIds": ["role-belt", "role-catch"],
         "maxSpeed": 35
       }
     ],
@@ -9539,10 +9310,7 @@
         "id": "challenge-crate",
         "x": 600,
         "y": 360,
-        "viaIds": [
-          "role-first",
-          "role-second"
-        ]
+        "viaIds": ["role-first", "role-second"]
       }
     ],
     "budget": 2,
@@ -9591,10 +9359,7 @@
         "id": "challenge-metal",
         "x": 730,
         "y": 501,
-        "viaIds": [
-          "role-magnet",
-          "role-catch"
-        ],
+        "viaIds": ["role-magnet", "role-catch"],
         "maxSpeed": 35,
         "evidence": {
           "schemaVersion": 1,
@@ -9682,10 +9447,7 @@
         "id": "challenge-ball",
         "x": 620,
         "y": 396,
-        "viaIds": [
-          "role-fan",
-          "role-catch"
-        ],
+        "viaIds": ["role-fan", "role-catch"],
         "maxSpeed": 35,
         "evidence": {
           "schemaVersion": 1,
@@ -9766,18 +9528,14 @@
         "id": "challenge-metal",
         "x": 505,
         "y": 215,
-        "viaIds": [
-          "role-magnet"
-        ]
+        "viaIds": ["role-magnet"]
       },
       {
         "kind": "deliver",
         "id": "challenge-brass",
         "x": 400,
         "y": 466,
-        "viaIds": [
-          "role-catch"
-        ],
+        "viaIds": ["role-catch"],
         "maxSpeed": 35
       }
     ],
@@ -9832,9 +9590,7 @@
         "id": "challenge-weight",
         "x": 432,
         "y": 392,
-        "viaIds": [
-          "role-catch"
-        ],
+        "viaIds": ["role-catch"],
         "maxSpeed": 35
       }
     ],
@@ -9876,9 +9632,7 @@
         "id": "challenge-ball",
         "x": 470,
         "y": 280,
-        "viaIds": [
-          "role-catch"
-        ],
+        "viaIds": ["role-catch"],
         "maxSpeed": 50,
         "tolerance": {
           "x": 65,
@@ -10084,10 +9838,7 @@
         "x": 700,
         "y": 300,
         "spin": -5.8,
-        "viaIds": [
-          "challenge-drive",
-          "role-idler"
-        ],
+        "viaIds": ["challenge-drive", "role-idler"],
         "evidence": {
           "schemaVersion": 1,
           "sequence": [
@@ -10201,10 +9952,7 @@
         "x": 700,
         "y": 300,
         "spin": 1.25,
-        "viaIds": [
-          "challenge-drive",
-          "role-clutch"
-        ],
+        "viaIds": ["challenge-drive", "role-clutch"],
         "evidence": {
           "schemaVersion": 1,
           "sequence": [
@@ -10275,10 +10023,7 @@
         "x": 700,
         "y": 300,
         "spin": -2.6,
-        "viaIds": [
-          "challenge-drive",
-          "role-clutch"
-        ],
+        "viaIds": ["challenge-drive", "role-clutch"],
         "evidence": {
           "schemaVersion": 1,
           "sequence": [
@@ -10371,10 +10116,7 @@
         "y": 265,
         "kind": "deliver",
         "via": ["andGate", "switchedBelt"],
-        "viaIds": [
-          "role-andGate",
-          "role-switchedBelt"
-        ]
+        "viaIds": ["role-andGate", "role-switchedBelt"]
       }
     ],
     "inventory": {
@@ -10442,10 +10184,7 @@
         "y": 240,
         "kind": "deliver",
         "via": ["orGate", "switchedFan"],
-        "viaIds": [
-          "role-orGate",
-          "role-switchedFan"
-        ]
+        "viaIds": ["role-orGate", "role-switchedFan"]
       }
     ],
     "inventory": {
@@ -10486,9 +10225,7 @@
         "y": 300,
         "spin": -2.7,
         "via": "gearTorqueHeavy",
-        "viaIds": [
-          "role-gearTorqueHeavy"
-        ]
+        "viaIds": ["role-gearTorqueHeavy"]
       }
     ],
     "inventory": {
@@ -10524,9 +10261,7 @@
         "y": 300,
         "spin": 2.7,
         "via": "pulleyTorqueHeavy",
-        "viaIds": [
-          "role-pulleyTorqueHeavy"
-        ]
+        "viaIds": ["role-pulleyTorqueHeavy"]
       }
     ],
     "inventory": {
@@ -10568,9 +10303,7 @@
         "y": 300,
         "kind": "deliver",
         "via": "linearPusher",
-        "viaIds": [
-          "role-linearPusher"
-        ]
+        "viaIds": ["role-linearPusher"]
       }
     ],
     "inventory": {
@@ -10605,9 +10338,7 @@
         "kind": "deliver",
         "via": "liftingCarriage",
         "motion": "up",
-        "viaIds": [
-          "role-liftingCarriage"
-        ]
+        "viaIds": ["role-liftingCarriage"]
       }
     ],
     "inventory": {
@@ -10641,9 +10372,7 @@
         "y": 220,
         "kind": "deliver",
         "via": "offsetLever",
-        "viaIds": [
-          "role-offsetLever"
-        ]
+        "viaIds": ["role-offsetLever"]
       }
     ],
     "inventory": {
@@ -10684,9 +10413,7 @@
         "y": 220,
         "kind": "deliver",
         "via": "offsetLever",
-        "viaIds": [
-          "role-offsetLever"
-        ]
+        "viaIds": ["role-offsetLever"]
       },
       {
         "id": "challenge-ball-b",
@@ -10694,9 +10421,7 @@
         "y": 220,
         "kind": "deliver",
         "via": "reverseOffsetLever",
-        "viaIds": [
-          "role-reverseOffsetLever"
-        ]
+        "viaIds": ["role-reverseOffsetLever"]
       }
     ],
     "inventory": {
@@ -10750,9 +10475,7 @@
         "y": 300,
         "spin": 3.6,
         "via": "pulleyTorqueHeavy",
-        "viaIds": [
-          "challenge-drive"
-        ]
+        "viaIds": ["challenge-drive"]
       }
     ],
     "inventory": {
@@ -10782,9 +10505,7 @@
         "x": 480,
         "y": 316,
         "maxSpeed": 35,
-        "viaIds": [
-          "role-cushion"
-        ]
+        "viaIds": ["role-cushion"]
       }
     ],
     "inventory": {
@@ -10818,9 +10539,7 @@
         "x": 480,
         "y": 314,
         "maxSpeed": 35,
-        "viaIds": [
-          "role-cushion"
-        ]
+        "viaIds": ["role-cushion"]
       }
     ],
     "inventory": {
@@ -10854,9 +10573,7 @@
         "x": 575,
         "y": 318,
         "maxSpeed": 35,
-        "viaIds": [
-          "role-support"
-        ]
+        "viaIds": ["role-support"]
       }
     ],
     "inventory": {
@@ -10890,9 +10607,7 @@
         "x": 480,
         "y": 322,
         "maxSpeed": 35,
-        "viaIds": [
-          "role-support"
-        ]
+        "viaIds": ["role-support"]
       }
     ],
     "inventory": {
@@ -10926,9 +10641,7 @@
         "x": 480,
         "y": 318,
         "maxSpeed": 35,
-        "viaIds": [
-          "role-support"
-        ]
+        "viaIds": ["role-support"]
       }
     ],
     "inventory": {
@@ -10962,9 +10675,7 @@
         "x": 480,
         "y": 318,
         "maxSpeed": 35,
-        "viaIds": [
-          "role-support"
-        ]
+        "viaIds": ["role-support"]
       }
     ],
     "inventory": {
@@ -11051,9 +10762,7 @@
         "x": 480,
         "y": 319,
         "maxSpeed": 35,
-        "viaIds": [
-          "role-cushion"
-        ]
+        "viaIds": ["role-cushion"]
       }
     ],
     "inventory": {
@@ -11087,9 +10796,7 @@
         "x": 480,
         "y": 312,
         "maxSpeed": 35,
-        "viaIds": [
-          "role-cushion"
-        ]
+        "viaIds": ["role-cushion"]
       }
     ],
     "inventory": {
@@ -11123,9 +10830,7 @@
         "x": 480,
         "y": 305.61865860463865,
         "maxSpeed": 35,
-        "viaIds": [
-          "role-cushion"
-        ]
+        "viaIds": ["role-cushion"]
       }
     ],
     "inventory": {
@@ -11159,9 +10864,7 @@
         "x": 480,
         "y": 296.52332325579835,
         "maxSpeed": 35,
-        "viaIds": [
-          "role-cushion"
-        ]
+        "viaIds": ["role-cushion"]
       }
     ],
     "inventory": {
@@ -11195,9 +10898,7 @@
         "x": 480,
         "y": 321,
         "maxSpeed": 35,
-        "viaIds": [
-          "role-cushion"
-        ]
+        "viaIds": ["role-cushion"]
       }
     ],
     "inventory": {
@@ -11231,9 +10932,7 @@
         "x": 480,
         "y": 321,
         "maxSpeed": 35,
-        "viaIds": [
-          "role-cushion"
-        ]
+        "viaIds": ["role-cushion"]
       }
     ],
     "inventory": {
@@ -11267,9 +10966,7 @@
         "x": 480,
         "y": 326,
         "maxSpeed": 35,
-        "viaIds": [
-          "role-cushion"
-        ]
+        "viaIds": ["role-cushion"]
       }
     ],
     "inventory": {
@@ -11303,9 +11000,7 @@
         "x": 480,
         "y": 306,
         "maxSpeed": 35,
-        "viaIds": [
-          "role-cushion"
-        ]
+        "viaIds": ["role-cushion"]
       }
     ],
     "inventory": {
@@ -11342,9 +11037,7 @@
           "x": 30,
           "y": 24
         },
-        "viaIds": [
-          "role-guide"
-        ],
+        "viaIds": ["role-guide"],
         "maxSpeed": 35
       }
     ],
@@ -11382,9 +11075,7 @@
           "x": 30,
           "y": 24
         },
-        "viaIds": [
-          "role-guide"
-        ],
+        "viaIds": ["role-guide"],
         "maxSpeed": 35
       }
     ],
@@ -11422,9 +11113,7 @@
           "x": 30,
           "y": 24
         },
-        "viaIds": [
-          "role-guide"
-        ],
+        "viaIds": ["role-guide"],
         "maxSpeed": 35
       }
     ],
@@ -11462,9 +11151,7 @@
           "x": 30,
           "y": 24
         },
-        "viaIds": [
-          "role-guide"
-        ],
+        "viaIds": ["role-guide"],
         "maxSpeed": 35
       }
     ],
@@ -11502,9 +11189,7 @@
           "x": 30,
           "y": 24
         },
-        "viaIds": [
-          "role-guide"
-        ]
+        "viaIds": ["role-guide"]
       }
     ],
     "inventory": {
@@ -11541,9 +11226,7 @@
           "x": 30,
           "y": 24
         },
-        "viaIds": [
-          "role-guide"
-        ]
+        "viaIds": ["role-guide"]
       }
     ],
     "inventory": {
@@ -11580,9 +11263,7 @@
           "x": 30,
           "y": 24
         },
-        "viaIds": [
-          "role-guide"
-        ]
+        "viaIds": ["role-guide"]
       }
     ],
     "inventory": {
@@ -11619,9 +11300,7 @@
           "x": 30,
           "y": 24
         },
-        "viaIds": [
-          "role-guide"
-        ]
+        "viaIds": ["role-guide"]
       }
     ],
     "inventory": {
@@ -11658,9 +11337,7 @@
           "x": 30,
           "y": 24
         },
-        "viaIds": [
-          "role-guide"
-        ]
+        "viaIds": ["role-guide"]
       }
     ],
     "inventory": {
@@ -11697,9 +11374,7 @@
           "x": 30,
           "y": 24
         },
-        "viaIds": [
-          "role-guide"
-        ]
+        "viaIds": ["role-guide"]
       }
     ],
     "inventory": {
@@ -11736,9 +11411,7 @@
           "x": 30,
           "y": 24
         },
-        "viaIds": [
-          "role-guide"
-        ]
+        "viaIds": ["role-guide"]
       }
     ],
     "inventory": {
@@ -11775,9 +11448,7 @@
           "x": 30,
           "y": 24
         },
-        "viaIds": [
-          "role-guide"
-        ]
+        "viaIds": ["role-guide"]
       }
     ],
     "inventory": {
@@ -11814,9 +11485,7 @@
           "x": 30,
           "y": 24
         },
-        "viaIds": [
-          "role-guide"
-        ],
+        "viaIds": ["role-guide"],
         "maxSpeed": 35
       }
     ],
@@ -11854,9 +11523,7 @@
           "x": 30,
           "y": 24
         },
-        "viaIds": [
-          "role-guide"
-        ],
+        "viaIds": ["role-guide"],
         "maxSpeed": 35
       }
     ],
@@ -11894,9 +11561,7 @@
           "x": 30,
           "y": 24
         },
-        "viaIds": [
-          "role-guide"
-        ],
+        "viaIds": ["role-guide"],
         "maxSpeed": 35
       }
     ],
@@ -11934,9 +11599,7 @@
           "x": 30,
           "y": 24
         },
-        "viaIds": [
-          "role-guide"
-        ],
+        "viaIds": ["role-guide"],
         "maxSpeed": 35
       }
     ],
@@ -11971,9 +11634,7 @@
         "x": 480,
         "y": 319,
         "maxSpeed": 35,
-        "viaIds": [
-          "role-support"
-        ]
+        "viaIds": ["role-support"]
       }
     ],
     "inventory": {
@@ -12007,9 +11668,7 @@
         "x": 480,
         "y": 316,
         "maxSpeed": 35,
-        "viaIds": [
-          "role-support"
-        ]
+        "viaIds": ["role-support"]
       }
     ],
     "inventory": {
@@ -12043,9 +11702,7 @@
         "x": 480,
         "y": 276,
         "maxSpeed": 35,
-        "viaIds": [
-          "role-support"
-        ]
+        "viaIds": ["role-support"]
       }
     ],
     "inventory": {
@@ -12079,9 +11736,7 @@
         "x": 480,
         "y": 315,
         "maxSpeed": 35,
-        "viaIds": [
-          "role-support"
-        ]
+        "viaIds": ["role-support"]
       }
     ],
     "inventory": {
@@ -12115,9 +11770,7 @@
         "x": 480,
         "y": 318,
         "maxSpeed": 35,
-        "viaIds": [
-          "role-support"
-        ]
+        "viaIds": ["role-support"]
       }
     ],
     "inventory": {
@@ -12151,9 +11804,7 @@
         "x": 480,
         "y": 317,
         "maxSpeed": 35,
-        "viaIds": [
-          "role-support"
-        ]
+        "viaIds": ["role-support"]
       }
     ],
     "inventory": {
@@ -12187,9 +11838,7 @@
         "x": 480,
         "y": 317,
         "maxSpeed": 35,
-        "viaIds": [
-          "role-support"
-        ]
+        "viaIds": ["role-support"]
       }
     ],
     "inventory": {
@@ -12222,9 +11871,7 @@
         "kind": "deliver",
         "x": 480,
         "y": 268,
-        "viaIds": [
-          "role-axle"
-        ]
+        "viaIds": ["role-axle"]
       }
     ],
     "inventory": {
@@ -12257,9 +11904,7 @@
         "kind": "deliver",
         "x": 480,
         "y": 268,
-        "viaIds": [
-          "role-axle"
-        ]
+        "viaIds": ["role-axle"]
       }
     ],
     "inventory": {
@@ -12292,9 +11937,7 @@
         "kind": "deliver",
         "x": 480,
         "y": 268,
-        "viaIds": [
-          "role-axle"
-        ]
+        "viaIds": ["role-axle"]
       }
     ],
     "inventory": {
@@ -12327,9 +11970,7 @@
         "kind": "deliver",
         "x": 480,
         "y": 268,
-        "viaIds": [
-          "role-axle"
-        ]
+        "viaIds": ["role-axle"]
       }
     ],
     "inventory": {
@@ -12362,9 +12003,7 @@
         "kind": "deliver",
         "x": 480,
         "y": 268,
-        "viaIds": [
-          "role-axle"
-        ]
+        "viaIds": ["role-axle"]
       }
     ],
     "inventory": {
@@ -12397,9 +12036,7 @@
         "kind": "deliver",
         "x": 480,
         "y": 268,
-        "viaIds": [
-          "role-axle"
-        ]
+        "viaIds": ["role-axle"]
       }
     ],
     "inventory": {
@@ -12432,9 +12069,7 @@
         "kind": "deliver",
         "x": 480,
         "y": 268,
-        "viaIds": [
-          "role-axle"
-        ]
+        "viaIds": ["role-axle"]
       }
     ],
     "inventory": {
@@ -12467,9 +12102,7 @@
         "kind": "deliver",
         "x": 480,
         "y": 268,
-        "viaIds": [
-          "role-axle"
-        ]
+        "viaIds": ["role-axle"]
       }
     ],
     "inventory": {
@@ -12502,9 +12135,7 @@
         "kind": "deliver",
         "x": 480,
         "y": 268,
-        "viaIds": [
-          "role-axle"
-        ]
+        "viaIds": ["role-axle"]
       }
     ],
     "inventory": {
@@ -12537,9 +12168,7 @@
         "kind": "deliver",
         "x": 480,
         "y": 268,
-        "viaIds": [
-          "role-axle"
-        ]
+        "viaIds": ["role-axle"]
       }
     ],
     "inventory": {
@@ -12572,9 +12201,7 @@
         "kind": "deliver",
         "x": 480,
         "y": 268,
-        "viaIds": [
-          "role-axle"
-        ]
+        "viaIds": ["role-axle"]
       }
     ],
     "inventory": {
@@ -12607,9 +12234,7 @@
         "kind": "deliver",
         "x": 480,
         "y": 268,
-        "viaIds": [
-          "role-axle"
-        ]
+        "viaIds": ["role-axle"]
       }
     ],
     "inventory": {
@@ -15882,18 +15507,14 @@
         "x": 470,
         "y": 210,
         "a": -0.7,
-        "accepts": [
-          "ramp"
-        ]
+        "accepts": ["ramp"]
       },
       {
         "id": "slot-lower",
         "x": 490,
         "y": 340,
         "a": 0.7,
-        "accepts": [
-          "ramp"
-        ]
+        "accepts": ["ramp"]
       }
     ],
     "terrain": [
@@ -16053,9 +15674,7 @@
             "side": "right",
             "depth": 30,
             "width": 150,
-            "accepts": [
-              "ramp"
-            ],
+            "accepts": ["ramp"],
             "a": -0.35
           }
         ]
@@ -16133,18 +15752,14 @@
         "x": 490,
         "y": 340,
         "a": 0.7,
-        "accepts": [
-          "ramp"
-        ]
+        "accepts": ["ramp"]
       },
       {
         "id": "slot-pit",
         "x": 685,
         "y": 548,
         "a": 0,
-        "accepts": [
-          "beam"
-        ]
+        "accepts": ["beam"]
       }
     ],
     "terrain": [
@@ -17856,12 +17471,7 @@
         "y": 240.6,
         "z": 0,
         "a": 0,
-        "q": [
-          0,
-          0,
-          0.13052619222005157,
-          0.9914448613738104
-        ]
+        "q": [0, 0, 0.13052619222005157, 0.9914448613738104]
       }
     ],
     "goals": [
@@ -17994,12 +17604,7 @@
         "y": 240.6,
         "z": 0,
         "a": 0,
-        "q": [
-          0,
-          0,
-          0.13052619222005157,
-          0.9914448613738104
-        ]
+        "q": [0, 0, 0.13052619222005157, 0.9914448613738104]
       }
     ],
     "goals": [
@@ -20847,18 +20452,14 @@
             "at": 540,
             "side": "left",
             "depth": 50,
-            "accepts": [
-              "fan"
-            ],
+            "accepts": ["fan"],
             "a": 0.5
           },
           {
             "at": 908,
             "side": "left",
             "depth": 50,
-            "accepts": [
-              "fan"
-            ],
+            "accepts": ["fan"],
             "a": 0.5
           }
         ]
@@ -21042,9 +20643,7 @@
           "h": 160,
           "d": 360
         },
-        "accepts": [
-          "ramp"
-        ]
+        "accepts": ["ramp"]
       },
       {
         "id": "spikes",
@@ -21246,12 +20845,7 @@
         "y": 180.6,
         "z": 0,
         "a": 0,
-        "q": [
-          0,
-          0,
-          0.13052619222005157,
-          0.9914448613738104
-        ]
+        "q": [0, 0, 0.13052619222005157, 0.9914448613738104]
       }
     ],
     "goals": [
@@ -21885,9 +21479,7 @@
         "y": 344,
         "kind": "deliver",
         "via": "hamster",
-        "viaIds": [
-          "role-hamster"
-        ]
+        "viaIds": ["role-hamster"]
       }
     ],
     "inventory": {
@@ -21922,9 +21514,7 @@
         "kind": "deliver",
         "via": "trampoline",
         "motion": "up",
-        "viaIds": [
-          "role-trampoline"
-        ]
+        "viaIds": ["role-trampoline"]
       }
     ],
     "inventory": {
@@ -21958,9 +21548,7 @@
         "y": 220,
         "kind": "deliver",
         "via": "bumper",
-        "viaIds": [
-          "role-bumper"
-        ]
+        "viaIds": ["role-bumper"]
       }
     ],
     "inventory": {
@@ -22008,10 +21596,7 @@
         "y": 344,
         "kind": "deliver",
         "via": ["adjustableTimer", "switchedHamster"],
-        "viaIds": [
-          "role-adjustableTimer",
-          "role-switchedHamster"
-        ]
+        "viaIds": ["role-adjustableTimer", "role-switchedHamster"]
       }
     ],
     "inventory": {
@@ -22065,10 +21650,7 @@
         "y": 344,
         "kind": "deliver",
         "via": ["toggleLatch", "switchedHamster"],
-        "viaIds": [
-          "role-toggleLatch",
-          "role-switchedHamster"
-        ]
+        "viaIds": ["role-toggleLatch", "role-switchedHamster"]
       }
     ],
     "inventory": {
@@ -22108,10 +21690,7 @@
         "y": 344,
         "kind": "deliver",
         "via": ["manualSwitch", "switchedHamster"],
-        "viaIds": [
-          "role-manualSwitch",
-          "role-switchedHamster"
-        ]
+        "viaIds": ["role-manualSwitch", "role-switchedHamster"]
       }
     ],
     "inventory": {
@@ -22166,10 +21745,7 @@
         "y": 265,
         "via": ["sensor", "switchedNarrowFan"],
         "motion": "up",
-        "viaIds": [
-          "challenge-sensor",
-          "role-switchedNarrowFan"
-        ]
+        "viaIds": ["challenge-sensor", "role-switchedNarrowFan"]
       }
     ],
     "inventory": {
@@ -22203,16 +21779,8 @@
         "kind": "deliver",
         "x": 574,
         "y": 344,
-        "via": [
-          "manualButton",
-          "toggleLatch",
-          "switchedHamster"
-        ],
-        "viaIds": [
-          "role-manualButton",
-          "role-toggleLatch",
-          "role-switchedHamster"
-        ]
+        "via": ["manualButton", "toggleLatch", "switchedHamster"],
+        "viaIds": ["role-manualButton", "role-toggleLatch", "role-switchedHamster"]
       }
     ],
     "inventory": {
@@ -22271,9 +21839,7 @@
         "x": 550,
         "y": 270,
         "via": "bowling",
-        "viaIds": [
-          "challenge-ball"
-        ]
+        "viaIds": ["challenge-ball"]
       }
     ],
     "inventory": {
@@ -22315,9 +21881,7 @@
         "x": 550,
         "y": 270,
         "via": "bowling",
-        "viaIds": [
-          "challenge-ball"
-        ]
+        "viaIds": ["challenge-ball"]
       }
     ],
     "inventory": {
@@ -22359,9 +21923,7 @@
         "x": 550,
         "y": 270,
         "via": "bowling",
-        "viaIds": [
-          "challenge-ball"
-        ]
+        "viaIds": ["challenge-ball"]
       }
     ],
     "inventory": {
@@ -22403,9 +21965,7 @@
         "x": 550,
         "y": 270,
         "via": "bowling",
-        "viaIds": [
-          "challenge-ball"
-        ]
+        "viaIds": ["challenge-ball"]
       }
     ],
     "inventory": {
@@ -22447,9 +22007,7 @@
         "x": 550,
         "y": 270,
         "via": "bowling",
-        "viaIds": [
-          "challenge-ball"
-        ]
+        "viaIds": ["challenge-ball"]
       }
     ],
     "inventory": {
@@ -22491,9 +22049,7 @@
         "x": 550,
         "y": 270,
         "via": "bowling",
-        "viaIds": [
-          "challenge-ball"
-        ]
+        "viaIds": ["challenge-ball"]
       }
     ],
     "inventory": {
@@ -22521,9 +22077,7 @@
         "y": 175,
         "kind": "deliver",
         "via": "precisionJet",
-        "viaIds": [
-          "role-precisionJet"
-        ]
+        "viaIds": ["role-precisionJet"]
       }
     ],
     "inventory": {
@@ -22557,9 +22111,7 @@
         "y": 145,
         "kind": "deliver",
         "via": "gentleFan",
-        "viaIds": [
-          "role-gentleFan"
-        ]
+        "viaIds": ["role-gentleFan"]
       }
     ],
     "inventory": {
@@ -22600,9 +22152,7 @@
         "y": 175,
         "kind": "deliver",
         "via": "mixedMetalRepeller",
-        "viaIds": [
-          "role-mixedMetalRepeller"
-        ]
+        "viaIds": ["role-mixedMetalRepeller"]
       },
       {
         "id": "challenge-iron",
@@ -22610,9 +22160,7 @@
         "y": 189,
         "kind": "deliver",
         "via": "mixedMetalRepeller",
-        "viaIds": [
-          "role-mixedMetalRepeller"
-        ]
+        "viaIds": ["role-mixedMetalRepeller"]
       }
     ],
     "inventory": {
@@ -22654,9 +22202,7 @@
         "y": 300,
         "kind": "deliver",
         "via": "cyclingPusher",
-        "viaIds": [
-          "role-cyclingPusher"
-        ]
+        "viaIds": ["role-cyclingPusher"]
       }
     ],
     "inventory": {
@@ -22691,9 +22237,7 @@
         "kind": "deliver",
         "via": "cyclingLift",
         "motion": "up",
-        "viaIds": [
-          "role-cyclingLift"
-        ]
+        "viaIds": ["role-cyclingLift"]
       }
     ],
     "inventory": {
@@ -22735,9 +22279,7 @@
         "kind": "deliver",
         "via": "camFollower",
         "motion": "up",
-        "viaIds": [
-          "challenge-follower"
-        ]
+        "viaIds": ["challenge-follower"]
       }
     ],
     "inventory": {
@@ -22773,9 +22315,7 @@
         "kind": "deliver",
         "via": "camFollower",
         "motion": "up",
-        "viaIds": [
-          "role-camFollower"
-        ]
+        "viaIds": ["role-camFollower"]
       }
     ],
     "inventory": {
@@ -22809,9 +22349,7 @@
         "y": 276,
         "kind": "deliver",
         "via": "compactConveyor",
-        "viaIds": [
-          "role-compactConveyor"
-        ]
+        "viaIds": ["role-compactConveyor"]
       }
     ],
     "inventory": {
@@ -22846,9 +22384,7 @@
         "kind": "deliver",
         "via": "marbleBasket",
         "maxSpeed": 30,
-        "viaIds": [
-          "role-marbleBasket"
-        ]
+        "viaIds": ["role-marbleBasket"]
       }
     ],
     "inventory": {
@@ -22883,9 +22419,7 @@
         "kind": "deliver",
         "via": "paddedBasket",
         "maxSpeed": 30,
-        "viaIds": [
-          "role-paddedBasket"
-        ]
+        "viaIds": ["role-paddedBasket"]
       }
     ],
     "inventory": {
@@ -22920,9 +22454,7 @@
         "kind": "deliver",
         "via": "wideBasket",
         "maxSpeed": 30,
-        "viaIds": [
-          "role-wideBasket"
-        ]
+        "viaIds": ["role-wideBasket"]
       }
     ],
     "inventory": {
@@ -22956,9 +22488,7 @@
         "y": 378,
         "kind": "deliver",
         "via": "marbleSizer",
-        "viaIds": [
-          "role-marbleSizer"
-        ]
+        "viaIds": ["role-marbleSizer"]
       }
     ],
     "inventory": {
@@ -22992,9 +22522,7 @@
         "y": 378,
         "kind": "deliver",
         "via": "squareSizer",
-        "viaIds": [
-          "role-squareSizer"
-        ]
+        "viaIds": ["role-squareSizer"]
       }
     ],
     "inventory": {
@@ -23029,9 +22557,7 @@
         "kind": "deliver",
         "via": "finishBell",
         "motion": "up",
-        "viaIds": [
-          "role-finishBell"
-        ]
+        "viaIds": ["role-finishBell"]
       }
     ],
     "inventory": {
@@ -23066,9 +22592,7 @@
         "kind": "deliver",
         "via": "finishGong",
         "motion": "up",
-        "viaIds": [
-          "role-finishGong"
-        ]
+        "viaIds": ["role-finishGong"]
       }
     ],
     "inventory": {
@@ -23103,9 +22627,7 @@
         "kind": "deliver",
         "via": "squeakPad",
         "motion": "up",
-        "viaIds": [
-          "role-squeakPad"
-        ]
+        "viaIds": ["role-squeakPad"]
       }
     ],
     "inventory": {
@@ -23146,9 +22668,7 @@
         "y": 312,
         "kind": "deliver",
         "via": "toyRoadster",
-        "viaIds": [
-          "role-toyRoadster"
-        ]
+        "viaIds": ["role-toyRoadster"]
       }
     ],
     "inventory": {
@@ -23189,9 +22709,7 @@
         "y": 312,
         "kind": "deliver",
         "via": "toyHauler",
-        "viaIds": [
-          "role-toyHauler"
-        ]
+        "viaIds": ["role-toyHauler"]
       }
     ],
     "inventory": {
@@ -23232,9 +22750,7 @@
         "y": 312,
         "kind": "deliver",
         "via": "toyReverseCart",
-        "viaIds": [
-          "role-toyReverseCart"
-        ]
+        "viaIds": ["role-toyReverseCart"]
       }
     ],
     "inventory": {
@@ -23275,9 +22791,7 @@
         "y": 312,
         "kind": "deliver",
         "via": "sprintWindup",
-        "viaIds": [
-          "role-sprintWindup"
-        ]
+        "viaIds": ["role-sprintWindup"]
       }
     ],
     "inventory": {
@@ -23318,9 +22832,7 @@
         "y": 312,
         "kind": "deliver",
         "via": "touringWindup",
-        "viaIds": [
-          "role-touringWindup"
-        ]
+        "viaIds": ["role-touringWindup"]
       }
     ],
     "inventory": {
@@ -23361,9 +22873,7 @@
         "y": 312,
         "kind": "deliver",
         "via": "cargoWindup",
-        "viaIds": [
-          "role-cargoWindup"
-        ]
+        "viaIds": ["role-cargoWindup"]
       }
     ],
     "inventory": {
@@ -23411,9 +22921,7 @@
         "y": 312,
         "kind": "deliver",
         "via": "baitMouse",
-        "viaIds": [
-          "role-baitMouse"
-        ]
+        "viaIds": ["role-baitMouse"]
       }
     ],
     "inventory": {
@@ -23461,9 +22969,7 @@
         "y": 312,
         "kind": "deliver",
         "via": "scoutMouse",
-        "viaIds": [
-          "role-scoutMouse"
-        ]
+        "viaIds": ["role-scoutMouse"]
       }
     ],
     "inventory": {
@@ -23505,9 +23011,7 @@
         "kind": "deliver",
         "via": "springJumper",
         "motion": "up",
-        "viaIds": [
-          "role-springJumper"
-        ]
+        "viaIds": ["role-springJumper"]
       }
     ],
     "inventory": {
@@ -23549,9 +23053,7 @@
         "kind": "deliver",
         "via": "cargoJumper",
         "motion": "up",
-        "viaIds": [
-          "role-cargoJumper"
-        ]
+        "viaIds": ["role-cargoJumper"]
       }
     ],
     "inventory": {
@@ -23599,9 +23101,7 @@
         "y": 312,
         "kind": "deliver",
         "via": "baitMouse",
-        "viaIds": [
-          "challenge-mouse"
-        ]
+        "viaIds": ["challenge-mouse"]
       }
     ],
     "inventory": {
@@ -23637,10 +23137,7 @@
         "y": 344,
         "kind": "deliver",
         "via": ["manualSwitch", "switchedWheel"],
-        "viaIds": [
-          "challenge-switch",
-          "role-switchedWheel"
-        ]
+        "viaIds": ["challenge-switch", "role-switchedWheel"]
       }
     ],
     "inventory": {
@@ -23683,9 +23180,7 @@
         "y": 200,
         "motion": "up",
         "via": "gentleFan",
-        "viaIds": [
-          "role-gentleFan"
-        ]
+        "viaIds": ["role-gentleFan"]
       }
     ],
     "inventory": {
@@ -23748,9 +23243,7 @@
         "x": 640,
         "y": 389,
         "via": "dynamite",
-        "viaIds": [
-          "role-dynamite"
-        ]
+        "viaIds": ["role-dynamite"]
       }
     ],
     "inventory": {
@@ -23820,9 +23313,7 @@
         "x": 640,
         "y": 394,
         "via": "dynamite",
-        "viaIds": [
-          "role-dynamite"
-        ]
+        "viaIds": ["role-dynamite"]
       }
     ],
     "inventory": {
@@ -23908,9 +23399,7 @@
         "y": 140,
         "motion": "up",
         "via": "powderKeg",
-        "viaIds": [
-          "role-powderKeg"
-        ]
+        "viaIds": ["role-powderKeg"]
       }
     ],
     "inventory": {
@@ -23993,9 +23482,7 @@
         "via": "cannonball",
         "x": 500,
         "y": 433,
-        "viaIds": [
-          "challenge-ball"
-        ]
+        "viaIds": ["challenge-ball"]
       }
     ],
     "inventory": {
@@ -24065,9 +23552,7 @@
         "via": "beachBall",
         "x": 500,
         "y": 421,
-        "viaIds": [
-          "challenge-bird"
-        ]
+        "viaIds": ["challenge-bird"]
       }
     ],
     "inventory": {
@@ -24131,9 +23616,7 @@
         "via": "ball",
         "x": 540,
         "y": 433,
-        "viaIds": [
-          "challenge-ball"
-        ]
+        "viaIds": ["challenge-ball"]
       }
     ],
     "inventory": {
@@ -24175,9 +23658,7 @@
         "via": "ball",
         "x": 524,
         "y": 430,
-        "viaIds": [
-          "challenge-ball"
-        ]
+        "viaIds": ["challenge-ball"]
       }
     ],
     "inventory": {
@@ -24240,9 +23721,7 @@
         "via": "ball",
         "x": 620,
         "y": 433,
-        "viaIds": [
-          "challenge-ball"
-        ]
+        "viaIds": ["challenge-ball"]
       }
     ],
     "inventory": {
@@ -24306,9 +23785,7 @@
         "via": "ball",
         "x": 600,
         "y": 433,
-        "viaIds": [
-          "challenge-ball"
-        ]
+        "viaIds": ["challenge-ball"]
       }
     ],
     "inventory": {
@@ -24373,9 +23850,7 @@
         "via": "ball",
         "x": 570,
         "y": 433,
-        "viaIds": [
-          "challenge-ball"
-        ]
+        "viaIds": ["challenge-ball"]
       }
     ],
     "inventory": {
@@ -24425,9 +23900,7 @@
         "via": "ball",
         "x": 610,
         "y": 433,
-        "viaIds": [
-          "challenge-ball"
-        ]
+        "viaIds": ["challenge-ball"]
       }
     ],
     "inventory": {
@@ -24498,9 +23971,7 @@
         "x": 640,
         "y": 394,
         "via": "dynamite",
-        "viaIds": [
-          "role-dynamite"
-        ]
+        "viaIds": ["role-dynamite"]
       }
     ],
     "budget": 2,
@@ -24573,9 +24044,7 @@
         "x": 765,
         "y": 389,
         "via": "dynamite",
-        "viaIds": [
-          "role-dynamite"
-        ]
+        "viaIds": ["role-dynamite"]
       }
     ],
     "budget": 2,
