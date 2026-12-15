@@ -44,10 +44,7 @@ function renderNativePreview(ownerDocument: Document, preview: InpaintPreview | 
       label.textContent = '';
     }
   }
-  if (
-    preview &&
-    (ownerDocument.activeElement === ownerDocument.body || dialog.contains(ownerDocument.activeElement))
-  ) {
+  if (preview && (ownerDocument.activeElement === ownerDocument.body || dialog.contains(ownerDocument.activeElement))) {
     dialog.querySelector<HTMLElement>('#aiGenerate')?.focus({ preventScroll: true });
   }
 }
