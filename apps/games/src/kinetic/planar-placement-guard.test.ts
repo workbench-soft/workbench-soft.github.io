@@ -20,6 +20,14 @@ describe('Construction collision admission', () => {
     expect(planarBlocker([ball('moving', 15, 0)], [beam])).toBe(beam);
   });
 
+  it('allows the authored nail pivot inside a plank in either placement order', () => {
+    const plank: Part = { id: 'plank', kind: 'plank', x: 400, y: 250, a: 0 };
+    const nail: Part = { id: 'nail', kind: 'nail', x: 340, y: 250, a: 0 };
+    expect(planarBlocker([nail], [plank])).toBeUndefined();
+    expect(planarBlocker([plank], [nail])).toBeUndefined();
+    expect(planarBlocker([ball('moving', 400, 250)], [plank, nail])).toBe(plank);
+  });
+
   it('leaves a dragged part at its previous valid pose and permits movement away', () => {
     const s = groupState();
     const base = ball('a', 0, 0);

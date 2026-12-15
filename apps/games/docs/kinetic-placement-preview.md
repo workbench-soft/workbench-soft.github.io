@@ -53,8 +53,9 @@ It checks raw coordinates before snapping; an out-of-bounds point is not
 silently clamped into the workshop. Occupied positions reject new planar
 placement and show an unfilled refusal outline. Existing single and rigid-group
 drag, rotation and stretch previews retain the last accepted pose rather than
-rendering a penetrating body. Contact, non-solid sensors and designed gear/rack
-engagement remain legal. Spatial drag previews use the existing spatial solid
+rendering a penetrating body. Contact, non-solid sensors, nail pivots (which
+become sensor fixtures in the physics engine), and designed gear/rack engagement
+remain legal. Spatial drag previews use the existing spatial solid
 admission rules. This is editor admission; existing room and run validation
 remain independent.
 
