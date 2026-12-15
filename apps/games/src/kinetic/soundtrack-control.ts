@@ -1,6 +1,7 @@
 import '../styles/kinetic/soundtrack.css';
 import { workbenchControlsCopy } from '../components/kinetic/workbench-controls-copy.ts';
 import type { SoundEffects } from './sound.ts';
+import { campaignSeriesFor } from '../shared/machine-campaign-series.ts';
 import type { SoundtrackMode } from './soundtrack-manifest.ts';
 import { SoundtrackPlayer } from './soundtrack-player.ts';
 import { soundtrackControls } from './soundtrack-elements.ts';
@@ -9,6 +10,11 @@ import { lastMusicLevel, rememberMusicLevel, soundtrackPreferences } from './sou
 
 let player: SoundtrackPlayer | undefined;
 let navigating = false;
+
+export function selectWorkshopSoundtrack(level: number) {
+  const series = campaignSeriesFor(level);
+  player?.setMode(series ? `campaign:${series.id}` : 'workshop');
+}
 
 export function navigateWithSoundtrack(url: string | URL) {
   if (!delaySoundtrackNavigation(url)) location.assign(url);

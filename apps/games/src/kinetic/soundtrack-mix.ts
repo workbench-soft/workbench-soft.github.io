@@ -68,5 +68,19 @@ export function scheduleTrack(
     { once: true },
   );
   voice.start(at);
-  return { end, fade };
+  const fadeOut = () => {
+    const now = context.currentTime;
+    if (now >= end) return;
+    if (now < at) {
+      voice.stop(now);
+      return;
+    }
+    const volume = Math.max(0, Math.min(1, (now - at) / fade, (end - now) / fade));
+    const stop = Math.min(end, now + CONTROL_FADE);
+    level.gain.cancelScheduledValues(now);
+    level.gain.setValueAtTime(volume, now);
+    level.gain.linearRampToValueAtTime(0, stop);
+    voice.stop(stop);
+  };
+  return { end, fade, fadeOut };
 }
