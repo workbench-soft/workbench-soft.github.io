@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Kinetic: enable the named-port SET/RESET latch in spatial worlds, retaining output and provenance across restored simulations.
+
 - Kinetic: enable fixed and adjustable delay relays in 3D workshops; restore their remaining simulation ticks with spatial snapshots.
 
 - Kinetic internal: validate spatial stroke poses and the complete swept profile against world bounds before terrain contact checks.

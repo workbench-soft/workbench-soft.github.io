@@ -5,6 +5,7 @@ import { PARTS, type Body, type Link } from '../machine.ts';
 import type { SpatialEntry } from './spatial-body.ts';
 import { spatialSupport } from './spatial-catalog.ts';
 import { spatialSensorState } from './spatial-sensor-state.ts';
+import { spatialSetResetSources } from './spatial-set-reset.ts';
 import { tickTimer } from './spatial-timer-clock.ts';
 import { spatialTimerClock, timerDefinition } from './spatial-timer-state.ts';
 
@@ -26,7 +27,8 @@ export function spatialSignalUpdater(entries: SpatialEntry[], items: Body[], lin
     for (const node of nodes) {
       const id = node.entry.model.id;
       observeReads(id, active);
-      const sources = activeInputs(node, active);
+      const sources =
+        node.kind === 'setReset' ? spatialSetResetSources(id, node.namedInputs, active) : activeInputs(node, active);
       const on = node.kind === 'timer' ? tickTimer(clock, timerDefinition(node.entry.model), !!sources) : !!sources;
       if (on && sources) {
         provenance.set(id, sources);

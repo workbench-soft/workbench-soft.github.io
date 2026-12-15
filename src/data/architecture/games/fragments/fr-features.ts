@@ -31,7 +31,7 @@ const features: Arch['features'] = {
   'Kinetic saved part groups':
     'Le plan stocke les groupes avec les pièces et les connexions. Les changements de groupes figurent dans l’historique de la salle partagée.',
   'Kinetic 2D and 3D worlds':
-    'Le menu crée un plan dans l’espace choisi. Les badges lisent les données de mission ou le plan actif ; l’API de copie utilise la version de schéma correspondante. Les poignées projettent le rayon du pointeur sur un axe du monde et réutilisent le déplacement validé et son annulation. Un compte à rebours à pas fixes pilote les relais spatiaux ; le format d’instantané v3 restaure les pas restants.',
+    'Le menu crée un plan dans l’espace choisi. Les badges lisent les données de mission ou le plan actif ; l’API de copie utilise la version de schéma correspondante. Les poignées projettent le rayon du pointeur sur un axe du monde et réutilisent le déplacement validé et son annulation. Un compte à rebours à pas fixes pilote les relais spatiaux ; le format d’instantané v3 restaure les pas restants. La bascule SET/RESET réutilise le drapeau actif enregistré et la provenance SET.',
 };
 
 export default features;

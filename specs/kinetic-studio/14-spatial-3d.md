@@ -562,3 +562,14 @@ Status: planned, 2026-12-10. Пакет W16, задачи S3D01–S3D08, при�
 - **Verified:** [Games](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49558545485) passed Checks, build, deploy and Verify deployed Kinetic HTTP; [spatial determinism](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49558545634) and [benchmark](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49558545679) passed on that revision.
 - **Documentation:** reconcile the existing 2D/3D world feature description and architecture in all nine site locales. Site publication and feature-check remain to be verified separately.
 - **Remaining:** S3D03 register, button, other stateful devices, motors and remote sensors; broader W16 acceptance and the spatial workshop are not complete.
+
+### 2026-12-16 Spatial SET/RESET latch (S3D03-SR01)
+
+- **Depends on:** S3D03 signal graph and snapshot v3, including #2361. Baseline: `69f2b7f7fa7e01aae73bf3bbeabbc399edb2c1e0`.
+- **Contract:** enable the existing named-port SET/RESET latch in the spatial catalogue. It starts low, sets on high SET, holds when both inputs are low, resets on high RESET (including simultaneous high), and fails low if either input is disconnected.
+- **State:** use the live active flag as the held bit and the named SET source as provenance. Both already travel in snapshot v3; avoid a second latch state or a new envelope. Bump only `SPATIAL_ENGINE` to v6 to retire incompatible spatial checkpoints.
+- **Acceptance:** exercise exact truth table, missing ports, hold after copied and rewound snapshots, provenance, downstream signal and reset on a fresh run. Existing planar logic is unchanged. Reuse the existing localized Power catalogue and named wire controls; no new UI or tokens.
+- **Continuation:** planned, then implement and test in an isolated PR. Browser/device and production acceptance are distinct from pure logic checks.
+- **Implementation:** S3D03-SR01 uses a pure named-input evaluator, the spatial catalogue and the existing saved active/provenance flags. No planar change or new snapshot bytes.
+- **Evidence:** two isolated Node logic tests pass, covering all eight input/held combinations and missing ports. Oxfmt 0.80.0 and Oxlint 1.95.0 pass on the seven changed TypeScript files. Rapier restore, full project tests and production verification remain pending main Checks.
+- **Docs:** existing features, architecture, changelog and nine site locale descriptions and architecture fragments updated; register reconciliation follows merge. The rest of W16 remains open.
