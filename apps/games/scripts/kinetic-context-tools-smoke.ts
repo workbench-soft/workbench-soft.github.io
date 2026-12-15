@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
 import { historyState, type HistoryWatch } from './kinetic-history-observer.ts';
 import { historyCommit } from './kinetic-history-support.ts';
-import { closePanels, openPanel, panelExpanded, visibleControl } from './kinetic-panel-smoke-support.ts';
+import { closePanels, openPanel, paint, panelExpanded, visibleControl } from './kinetic-panel-smoke-support.ts';
 
 export async function contextToolsSmoke(page: Page, watch: HistoryWatch, touch: boolean) {
   const baseline = historyState(watch).design;
@@ -17,6 +17,12 @@ export async function contextToolsSmoke(page: Page, watch: HistoryWatch, touch: 
     return;
   }
   await toolbar.waitFor({ state: 'visible' });
+  const suggestions = page.locator('#part-suggestions > .part-suggestions');
+  await suggestions.waitFor({ state: 'visible' });
+  await paint(page);
+  const tools = await toolbar.boundingBox();
+  const rail = await suggestions.boundingBox();
+  assert.ok(tools && rail && tools.y + tools.height <= rail.y - 7.99, 'All context actions clear the suggestion rail');
   await visibleControl(page, page.locator('#select'));
   await visibleControl(page, page.locator('#view-options'));
   const boxes: { x: number; y: number; width: number; height: number }[] = [];
