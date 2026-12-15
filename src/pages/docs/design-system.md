@@ -46,6 +46,16 @@ Persistent action toolbars and media/editor control clusters use one row where p
 
 These are shared contracts, not a requirement that every app look identical. Product-specific patterns may compose them while retaining the same interaction, responsive and accessibility guarantees.
 
+## Responsive layout and containers
+
+Layouts adapt to the space a component actually has, not just the name of the device. A panel inside a narrow sidebar responds to the sidebar width, while the app shell responds to the available window. Layouts change when their content no longer fits comfortably; fixed phone, tablet and desktop breakpoints are not a substitute for that decision.
+
+Pages keep a consistent content frame with at least 16 px of inline space, usually 24 px and up to 32 px on wider layouts. Reading content stays at a comfortable line length instead of stretching across a desktop screen. Cards and dashboards add columns only while each item remains readable. Forms stay in one column unless short, related fields benefit from sitting together.
+
+Editors keep the canvas primary and collapse secondary panels before they squeeze the work area. Media keeps its intended proportions, and full-bleed visuals do not push controls into unsafe screen edges. Safe areas, browser controls and the on-screen keyboard are part of the available layout space.
+
+Each screen has a clear scroll owner. Nested panels scroll only when they are genuinely independent, and sticky controls never cover the focused field or essential content. Responsive reviews check 320, 390, 768 and 1280 CSS px where supported, plus intermediate widths, fit boundaries, large text, translations, RTL, orientation, keyboard and safe-area states. A single desktop screenshot does not prove that a layout works.
+
 ## Themes and product identity
 
 Products may keep a distinct brand palette, but it must map the same semantic roles: canvas, surfaces, text, borders, accent, focus and status. Themes cannot change shared control sizes, spacing, typography roles, focus geometry or interaction behavior. Each theme is checked for contrast across real component states, not just color swatches. System appearance and platform high-contrast settings remain respected, and switching themes must not discard the current task.
