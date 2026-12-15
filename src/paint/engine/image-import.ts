@@ -3,28 +3,8 @@ import { beginImageImportFeedback, waitForImportPaint } from './image-import-fee
 import { validRasterSize, rasterLimitText } from './raster-limits.js';
 import { importCanvasContext } from './import-canvas.js';
 import { assertJpegImportSize } from './jpeg-import-admission.js';
+import type { Original, Ports } from './image-import-types.js';
 export { prepareImportArchive } from './image-import-archive.js';
-type Bounds = { x: number; y: number; w: number; h: number };
-type Original = { canvas: HTMLCanvasElement; bounds: Bounds; matrix: [number, number, number, number, number, number] };
-type Ports = {
-  busy(): boolean;
-  generation(): unknown;
-  createUrl(file: File): string;
-  revokeUrl(url: string): void;
-  load(url: string): Promise<HTMLImageElement>;
-  maxPixels: number;
-  maxLayerPixels: number;
-  documentSize(): { width: number; height: number; ownerDocument: Document | null };
-  makeCanvas(): HTMLCanvasElement;
-  keepSource?(): boolean;
-  archive?(canvas: HTMLCanvasElement): void;
-  currentLayerPixels(): number;
-  pixelBounds(canvas: HTMLCanvasElement): Bounds | null;
-  addLayer(canvas: HTMLCanvasElement, name: string, original: Original | null): void;
-  confirmDiscard(message: string): Promise<boolean>;
-  replaceDocument(image: HTMLImageElement, width: number, height: number, name: string): void;
-  say(message: string): void;
-};
 export async function importImageFile(file: File | null | undefined, asLayer: boolean, ports: Ports) {
   if (!file || !file.type.startsWith('image/') || ports.busy()) return;
   const generation = ports.generation();
