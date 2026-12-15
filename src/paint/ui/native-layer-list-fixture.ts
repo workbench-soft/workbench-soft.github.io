@@ -6,6 +6,9 @@ export function nativeLayerFixture() {
     parent: Node | null = null;
     dataset: Record<string, string> = {};
     attrs: Record<string, string> = {};
+    get ownerDocument() {
+      return document;
+    }
     width = 100;
     height = 50;
     context = { drawImage: vi.fn(), clearRect: vi.fn() };
