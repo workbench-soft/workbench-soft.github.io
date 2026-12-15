@@ -72,6 +72,9 @@ sending a command. The room also checks `put` commands with
 `allowConcurrentPlacement` against its current geometry, whether the source
 revision matches or is stale. An occupied position creates no revision or
 write; an already accepted command still returns its original receipt.
+The shared `translate-parts` rule also refuses penetrating planar group
+translations before mutating the design, just as spatial translation already
+does. This covers room and local-project commands before terrain socket seating.
 Other authoritative edit paths and run validation remain independent.
 
 Mutation requires Edit phase, an editing participant or local project,
