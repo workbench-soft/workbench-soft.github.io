@@ -31,7 +31,7 @@ const features: Arch['features'] = {
   'Kinetic saved part groups':
     'Blueprints store group membership alongside parts and connections. Group edits use the same saved revisions and Undo and Redo as other shared edits.',
   'Kinetic 2D and 3D worlds':
-    'The menu creates a blueprint with the chosen space. Badges read mission metadata or the active blueprint; the fork API uses the matching design schema version. Axis handles project the pointer ray onto one world axis and reuse validated move and undo.',
+    'The menu creates a blueprint with the chosen space. Badges read mission metadata or the active blueprint; the fork API uses the matching design schema version. Axis handles project the pointer ray onto one world axis and reuse validated move and undo. A fixed-step countdown drives spatial delay relays; snapshot v3 restores the remaining ticks.',
 };
 
 export default features;

@@ -555,3 +555,10 @@ Status: planned, 2026-12-10. Пакет W16, задачи S3D01–S3D08, при�
 - **UI:** reuse the existing Power catalogue, wire interaction and localized
   inspector states; no new UI component or string. Other planned signal
   devices stay unavailable in spatial worlds.
+
+### 2026-12-16 Spatial timer delivery evidence (S3D03)
+
+- **Implementation:** [#2357](https://github.com/workbench-soft/workbench-soft.github.io/pull/2357) and [#2361](https://github.com/workbench-soft/workbench-soft.github.io/pull/2361) merged; engine v5 at `b0ca50fa2839599edaee18c1a3fb31a8560e75f9`.
+- **Verified:** [Games](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49558545485) passed Checks, build, deploy and Verify deployed Kinetic HTTP; [spatial determinism](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49558545634) and [benchmark](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49558545679) passed on that revision.
+- **Documentation:** reconcile the existing 2D/3D world feature description and architecture in all nine site locales. Site publication and feature-check remain to be verified separately.
+- **Remaining:** S3D03 register, button, other stateful devices, motors and remote sensors; broader W16 acceptance and the spatial workshop are not complete.

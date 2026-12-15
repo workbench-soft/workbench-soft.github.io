@@ -31,7 +31,7 @@ const features: Arch['features'] = {
   'Kinetic saved part groups':
     'Tegningen lagrer gruppene sammen med deler og koblinger. Gruppeendringer inngår i historikken i det delte rommet.',
   'Kinetic 2D and 3D worlds':
-    'Menyen oppretter en tegning i valgt romtype. Merkene leser oppdragsdata eller aktiv tegning; kopierings-API-et bruker riktig skjemaversjon. Aksehåndtakene projiserer pekerstrålen på én verdensakse og gjenbruker validert flytting og angre.',
+    'Menyen oppretter en tegning i valgt romtype. Merkene leser oppdragsdata eller aktiv tegning; kopierings-API-et bruker riktig skjemaversjon. Aksehåndtakene projiserer pekerstrålen på én verdensakse og gjenbruker validert flytting og angre. En nedtelling med faste simuleringstrinn styrer romlige tidsreleer; øyeblikksbilde v3 gjenoppretter gjenværende trinn.',
 };
 
 export default features;
