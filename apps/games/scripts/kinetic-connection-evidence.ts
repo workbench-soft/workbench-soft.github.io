@@ -6,6 +6,7 @@ const membership = (request: Request) => new URL(request.url()).pathname.endsWit
 async function membershipFailure(reply: Response) {
   const headers = reply.headers();
   const correlation = headers['cf-ray'];
+  const roomFailure = headers['x-kinetic-room-failure'];
   const length = Number(headers['content-length']);
   const bounded = Number.isSafeInteger(length) && length > 0 && length <= 65_536;
   const body = bounded && !headers['content-encoding'] ? await reply.text().catch(() => '') : '';
@@ -13,6 +14,9 @@ async function membershipFailure(reply: Response) {
   const code = /\berror(?:\s+code)?\s*[:#]?\s*(10(?:15|19|27|33)|110[12])\b/i.exec(body.slice(0, 65_536))?.[1];
   return {
     status: reply.status(),
+    roomFailure: /^(spending-cap|storage-full|storage-timeout|storage-load|account-load|quota|overloaded|retryable|type-error|reference-error|unexpected)$/.test(roomFailure ?? '')
+      ? roomFailure
+      : null,
     providerCode: code ?? null,
     ray: correlation && /^[a-f0-9]{16,32}-[A-Z]{3}$/.test(correlation) ? correlation : null,
   };
