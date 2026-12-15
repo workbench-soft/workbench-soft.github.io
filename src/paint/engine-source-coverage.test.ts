@@ -42,7 +42,7 @@ it('imports React-owned UI contracts as types only', () => {
       (item): item is ts.ImportDeclaration =>
         ts.isImportDeclaration(item) &&
         ts.isStringLiteral(item.moduleSpecifier) &&
-        /(?:^|\\/)ui\\//.test(item.moduleSpecifier.text),
+        item.moduleSpecifier.text.includes('/ui/'),
     );
     expect(uiImports.filter((item) => !item.importClause?.isTypeOnly), name).toEqual([]);
   }
