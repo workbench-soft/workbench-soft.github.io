@@ -33,3 +33,8 @@ Settings → Google accounts abre el inicio de sesión en el navegador compartid
 **Revisión de letras** agrupa hallazgos por categoría y gravedad. Errores y avisos tienen etiquetas y marcas distintas. Los filtros conservan el borrador y el foco del teclado; Go to line selecciona las palabras exactas. Las explicaciones cambian entre ruso e inglés. Los informes antiguos sin datos bilingües se identifican como antiguos.
 
 **Check all** vuelve a revisar informes ausentes o desactualizados, empezando por las canciones más recientes. Tras detenerse o reiniciarse, continúa donde quedó y omite las canciones terminadas. Cada ejecución registra canciones descubiertas, aptas, omitidas, revisadas, fallidas y obsoletas. Si una cuenta cierra sesión, solo se detiene su trabajador; los demás pueden continuar.
+
+
+## Patrones del catálogo y lista de términos que evitar
+
+Patterns cuenta sin IA palabras, comienzos de versos, títulos y frases repetidos, además de canciones con más de un 60 % de similitud. Las revisiones bilingües guardadas añaden pares de rima presentes en al menos tres canciones de un idioma, motivos, estados de ánimo y las diez canciones con menor puntuación total. Count again actualiza el informe. Los nuevos borradores y correcciones reciben una lista de hasta 40 palabras, rimas y frases sobreutilizados. Las canciones antiguas deben revisarse otra vez para aportar datos a las estadísticas.

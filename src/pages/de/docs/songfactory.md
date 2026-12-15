@@ -33,3 +33,8 @@ Settings → Google accounts öffnet die Anmeldung im gemeinsamen Browser. Liste
 **Textprüfung** gruppiert Befunde nach Kategorie und Schweregrad. Fehler und Warnungen haben getrennte Kennzeichnungen und Markierungen. Filter erhalten Entwurf und Tastaturfokus; Go to line markiert die genauen Wörter. Erklärungen lassen sich zwischen Russisch und Englisch umschalten. Ältere Berichte ohne zweisprachige Daten werden als solche gekennzeichnet.
 
 **Check all** prüft fehlende oder veraltete Berichte erneut, neueste Songs zuerst. Nach Stopp oder Neustart wird fortgesetzt, fertige Songs werden übersprungen und jeder Lauf speichert Zahlen zu gefundenen, geeigneten, übersprungenen, geprüften, fehlgeschlagenen und veralteten Songs. Ein abgemeldetes Konto stoppt nur seinen eigenen Worker; andere Worker können fortfahren.
+
+
+## Katalogmuster und Vermeidungsliste
+
+Patterns zählt ohne KI wiederholte Wörter, Anfangszeilen, Titel und Phrasen sowie Songs mit mehr als 60 % Ähnlichkeit. Gespeicherte zweisprachige Prüfungen ergänzen Reimpaare aus mindestens drei Songs derselben Sprache, Motive, Stimmungen und die zehn Songs mit der niedrigsten Gesamtbewertung. Count again aktualisiert den Bericht. Neue Entwürfe und Textkorrekturen erhalten eine Liste mit bis zu 40 überstrapazierten Wörtern, Reimen und Phrasen der jeweiligen Sprache. Ältere Songs müssen erneut geprüft werden, damit ihre Reime, Motive, Stimmungen und Bewertungen einfließen.

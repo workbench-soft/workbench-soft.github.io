@@ -33,3 +33,8 @@ Settings → Google accounts åpner innlogging i felles nettleser. Oppdater list
 **Tekstgjennomgang** grupperer funn etter kategori og alvorlighetsgrad. Feil og advarsler har egne etiketter og markeringer. Filtrene beholder utkastet og tastaturfokuset; Go to line velger de nøyaktige ordene. Forklaringer kan byttes mellom russisk og engelsk. Eldre rapporter uten tospråklige data merkes tydelig som eldre.
 
 **Check all** kontrollerer manglende eller utdaterte rapporter på nytt, nyeste sanger først. Etter stopp eller omstart fortsetter jobben og hopper over ferdige sanger. Hver kjøring lagrer antall oppdagede, kvalifiserte, hoppede over, gjennomgåtte, mislykkede og utdaterte sanger. En utlogget konto stopper bare sin egen worker; andre kan fortsette.
+
+
+## Katalogmønstre og unngålisten
+
+Patterns teller uten KI gjentatte ord, åpningslinjer, titler og fraser, samt sanger som er mer enn 60 % like. Lagrede tospråklige gjennomganger legger til rimpar brukt i minst tre sanger på ett språk, motiver, stemninger og de ti sangene med lavest samlet poengsum. Count again oppdaterer rapporten. Nye utkast og tekstforbedringer får en liste med opptil 40 overbrukte ord, rim og fraser som bør unngås. Eldre sanger må gjennomgås på nytt for å bidra til statistikken.
