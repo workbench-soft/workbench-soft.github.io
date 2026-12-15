@@ -2,6 +2,7 @@ type GuideProject = { id: string; name: string; shots: number[] };
 type Guide = { slug: string; id: string; screenshots?: Omit<GuideProject, 'id'> };
 
 const guides: readonly Guide[] = [
+  { slug: 'kinetic-spatial-workshop', id: 'kinetic' },
   { slug: 'guitarup-tuner', id: 'guitar-upscale', screenshots: { name: 'GuitarUp', shots: [0, 1] } },
   { slug: 'lumiere', id: 'lumiere-player', screenshots: { name: 'Lumiere Player', shots: [0, 1, 2, 3] } },
   { slug: 'farnear', id: 'farnear', screenshots: { name: 'Farnear', shots: [1, 2] } },

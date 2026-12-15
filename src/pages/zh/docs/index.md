@@ -14,5 +14,6 @@ description: Workbench Soft 应用与工具的实用指南。
 - [Songfactory — 目录与封面](/zh/docs/songfactory/) — 试听本地版本，跟踪制作阶段，管理封面版本。
 - [Workspace 工具 — 本地 Paint 与打印](/zh/docs/workspace/) — Windows 本地编辑器、试印与批量打印。 提交格式化与 lint 的实施计划。
 - [Workbench Soft 设计系统](/zh/docs/design-system/)。Workbench Soft 应用共用的规则、令牌和组件。
+- [Kinetic 空间工作坊](/zh/docs/kinetic-spatial-workshop/) — 在 3D 工作平面绘制部件并使用空间信号装置。
 
 参阅[应用目录](/apps/)和[在线工具](/zh/tools/)。本指南介绍已合并功能，已安装版本可能需要更新。
