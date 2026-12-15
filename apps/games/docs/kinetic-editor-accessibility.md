@@ -202,3 +202,12 @@ canonical section spacing and native disclosure target sizing. The campaign
 test retains checkpoint content checks and requires the focused heading to
 be unobscured. The full axe gate is unchanged; target-size failures preserve
 the actual scroll ancestors, hit stacks and a failure screenshot.
+
+## Context toolbar clearance (KUX10)
+
+The part suggestion rail is a measured blocker for the anchored context
+toolbar. Resizing the suggestion rail invalidates placement without resizing
+the canvas. When the toolbar cannot fit above the rail, the existing compact
+dock is used; the canonical target sizes, spacing and two-row limit stay.
+The mobile browser regression checks the whole toolbar against the visible
+suggestion rail before capturing evidence, not only button centre hit tests.
