@@ -5,7 +5,7 @@ export type DownloadBlobPorts = {
   revokeObjectUrl: (url: string) => void;
 };
 
-export function downloadBlob(blob: Blob, name: string, ports: DownloadBlobPorts) {
+export function downloadBlob(blob: Blob, name: string, ports: Readonly<DownloadBlobPorts>) {
   const url = ports.createObjectUrl(blob);
   try {
     const link = ports.createAnchor();
