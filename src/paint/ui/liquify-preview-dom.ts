@@ -8,7 +8,7 @@ type Ports = Omit<
   navigate(points: readonly TouchPoint[]): void;
 };
 
-export function bindLiquifyPreviewDom(canvas: HTMLCanvasElement, ports: Ports) {
+export function bindLiquifyPreviewDom(canvas: HTMLCanvasElement, ports: Ports, surface: HTMLElement = canvas) {
   const document = canvas.ownerDocument,
     window = document.defaultView;
   if (!window) throw new Error('Liquify preview requires a window.');
@@ -75,7 +75,7 @@ export function bindLiquifyPreviewDom(canvas: HTMLCanvasElement, ports: Ports) {
     touches.clear();
     publishNavigation();
   }
-  canvas.addEventListener('pointerdown', down, options);
+  surface.addEventListener('pointerdown', down, options);
   canvas.addEventListener('lostpointercapture', lost, options);
   document.addEventListener('pointermove', move, options);
   document.addEventListener('pointerup', end, options);

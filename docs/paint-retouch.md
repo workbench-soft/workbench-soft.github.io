@@ -241,3 +241,26 @@ esbuild harness remains a main CI gate. The navigation callback is a host
 contract, not implemented zoom/pan UI. Editor port registration, controls,
 keyboard access, actual viewport navigation, compiled editor parity and full
 editor recovery remain open. The tool is not yet user-facing.
+
+### R02.4 mounted preview and navigation checkpoint
+
+The detached Liquify raster can now be mounted into a dedicated clipped
+viewport through `mountLiquifyPreview`. The adapter uses the actual preview
+canvas, not a second backing raster. It reuses Paint's viewport geometry for
+fit, constrained zoom and pan, preserves the image center on manual-zoom
+resize, and rebases touch navigation when finger membership changes. A touch
+in the viewport outside the painted rectangle can join a pinch without
+painting. Resize cancels active input; disposal disconnects the observer and
+listeners, detaches the canvas and restores its previous inline style without
+clearing pixels that the document or history may own. The host owns viewport
+layout, accessible naming, controls and session lifetime.
+
+Three geometry regression tests and a real local Chromium mounted-canvas
+scenario passed: a completed stroke survives cancellation of a second stroke
+on pinch, zoom changes without changing backing dimensions, portrait fit
+preserves preview bytes, and disposal preserves the raster. The browser
+harness now covers this flow with the canonical pinned build in main CI.
+Local execution used the transpiled adapter and verified generated raster
+modules. Keyboard controls, accessible UI, editor port registration, compiled
+editor parity, actual editor history/recovery and physical acceptance remain
+open. No public availability claim or new design token is introduced.
