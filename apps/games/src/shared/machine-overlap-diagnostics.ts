@@ -1,6 +1,7 @@
 import type { Blueprint } from './machine.ts';
 import { nonSolidPlacement } from './machine-planar-placement.ts';
 import { collisionOverlap } from './machine-collision-overlap.ts';
+import { joinedRampEnds } from './machine-ramp-joint.ts';
 import { isTransmission, transmissionType, validSpacing } from './machine-transmission-rules.ts';
 
 export const OVERLAP_DIAGNOSTIC_VERSION = 1;
@@ -20,7 +21,7 @@ export function overlappingParts(design: Blueprint): string[] {
   for (const [index, a] of parts.entries()) {
     for (let j = index + 1; j < parts.length; j++) {
       const b = parts[j];
-      if (intentional.has(pairKey(a.id, b.id)) || !collisionOverlap(a, b)) continue;
+      if (intentional.has(pairKey(a.id, b.id)) || joinedRampEnds(a, b) || !collisionOverlap(a, b)) continue;
       ids.add(a.id);
       ids.add(b.id);
     }
