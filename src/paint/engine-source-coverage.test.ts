@@ -26,7 +26,10 @@ it('keeps canonical engine modules independent of React packages', () => {
       .map((item) => item.moduleSpecifier)
       .filter(ts.isStringLiteral)
       .map((item) => item.text);
-    expect(dependencies.filter((item) => /^(react|react-dom)(\/|$)/.test(item)), name).toEqual([]);
+    expect(
+      dependencies.filter((item) => /^(react|react-dom)(\/|$)/.test(item)),
+      name,
+    ).toEqual([]);
   }
 });
 
@@ -44,6 +47,9 @@ it('imports React-owned UI contracts as types only', () => {
         ts.isStringLiteral(item.moduleSpecifier) &&
         item.moduleSpecifier.text.includes('/ui/'),
     );
-    expect(uiImports.filter((item) => !item.importClause?.isTypeOnly), name).toEqual([]);
+    expect(
+      uiImports.filter((item) => !item.importClause?.isTypeOnly),
+      name,
+    ).toEqual([]);
   }
 });
