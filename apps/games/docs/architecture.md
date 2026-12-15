@@ -14,6 +14,8 @@ The spatial signal updater uses the same topological graph and fixed-step delay 
 
 The spatial SET/RESET latch reuses the saved active flag and SET provenance in snapshot v3. Named RESET wins over SET and retained output; missing inputs fail low. Spatial engine v6 retires older checkpoints without changing the planar engine or the snapshot envelope.
 
+Spatial pulse buttons reuse the authoritative press journal and shared six-tick countdown. The snapshot v3 per-part switch byte stores 0–6 remaining samples for button parts; validation rejects out-of-range values before world restoration. Engine v7 distinguishes older spatial checkpoints. The saved active flag reflects the previous sample, so a queued press or the final high sample need not match the countdown.
+
 ## Kinetic world selection
 
 Mission and campaign labels use authored level `space` metadata; classic and generated levels are planar. The active header reads the saved blueprint, independent of camera orientation. The menu creates a separate empty planar or spatial blueprint through the existing private-fork or local-draft path. Portable backups retain version 1, while the fork request uses the design schema version (1 for planar and 2 for spatial). Existing saves and mission IDs are unchanged. Native mission selects group stable option titles by 2D or 3D. Spatial translation handles project the pointer ray onto a single world axis, then pass the candidate through existing snap, collision validation, group translation and undo. The browser and Capacitor wrappers share these controls.

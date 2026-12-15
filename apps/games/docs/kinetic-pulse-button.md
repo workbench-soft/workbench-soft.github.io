@@ -4,6 +4,11 @@ The **Pulse button** sends a short electrical pulse when pressed. It
 stays HIGH for exactly six simulation ticks (0.1 seconds), then returns
 LOW automatically. Another press starts a fresh six-tick pulse.
 
+In Free workshop 3D, the same Power card and inspector work with supported
+spatial signal devices such as NOT, delay relays and the SET/RESET latch.
+Spatial snapshots preserve queued and in-progress pulses. Other mechanisms
+may still be marked as planned in the 3D catalogue.
+
 ## Use the button
 
 1. Add a Pulse button from Power and connect its OUT port to a switched

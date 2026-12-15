@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Kinetic: enable six-tick pulse buttons in 3D workshops with queued and in-progress pulse snapshot recovery.
+
 - Kinetic internal: reject folded stroke faces that overlap beyond shared mesh topology, without rejecting ordinary connected beam and chute faces.
 
 - Kinetic internal: apply stroke placement tolerance to convex ramps and polygon supports without opening artificial arc seams.
