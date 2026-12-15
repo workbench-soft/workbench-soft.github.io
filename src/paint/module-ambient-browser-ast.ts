@@ -56,6 +56,8 @@ export function globalThisDestructuredProperties(
   if (!global && (!symbol || !aliases.has(symbol))) return 0;
   return declaration.name.elements.filter((element) => {
     const property = element.propertyName ?? element.name;
-    return (ts.isIdentifier(property) || ts.isStringLiteral(property)) && ['document', 'window'].includes(property.text);
+    return (
+      (ts.isIdentifier(property) || ts.isStringLiteral(property)) && ['document', 'window'].includes(property.text)
+    );
   }).length;
 }
