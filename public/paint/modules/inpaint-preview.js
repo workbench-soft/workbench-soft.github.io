@@ -1,6 +1,6 @@
 // Generated from src/paint/engine/inpaint-preview.ts. Do not edit directly.
-import { inpaintPreviewLabels } from './inpaint-preview-labels.js';
 import { sampleInpaintPreview } from './inpaint-preview-sampling.js';
+import { inpaintPreviewLabels } from './inpaint-preview-labels.js';
 export { sampleInpaintPreview };
 function encode(canvas, pixels, bounds) {
   const sample = sampleInpaintPreview(pixels, bounds);
