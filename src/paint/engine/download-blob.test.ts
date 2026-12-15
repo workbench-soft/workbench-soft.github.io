@@ -29,8 +29,15 @@ it('uses the supplied browser ports and releases its URL after the delay', () =>
 
 it('schedules URL cleanup when anchor creation or click fails', () => {
   for (const createAnchor of [
-    () => { throw new Error('blocked creation'); },
-    () => ({ click: () => { throw new Error('blocked click'); } }) as HTMLAnchorElement,
+    () => {
+      throw new Error('blocked creation');
+    },
+    () =>
+      ({
+        click: () => {
+          throw new Error('blocked click');
+        },
+      }) as HTMLAnchorElement,
   ]) {
     const schedule = vi.fn();
     const revokeObjectUrl = vi.fn();
