@@ -15,6 +15,8 @@ export const guideProject: Record<string, GuideProject> = Object.fromEntries(
   guides.flatMap(({ slug, id, screenshots }) => (screenshots ? [[slug, { id, ...screenshots }] as const] : [])),
 );
 
+export const guideSlugs = guides.map(({ slug }) => slug);
+
 export function guideSlugFor(id: string): string | undefined {
   return guides.find((guide) => guide.id === id)?.slug;
 }

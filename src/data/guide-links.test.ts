@@ -4,6 +4,8 @@ import { locales, pathOf, tags } from '../i18n/locales';
 import { projects } from './projects';
 import { guideLinkFor } from './guide-links';
 import { guideProject } from './guide-content';
+import { guideSlugs } from './guide-catalog';
+import { GET as getAiIndex } from '../pages/llms.txt';
 
 it('links app guides from their projects and every guide from the documentation index', () => {
   const files = readdirSync('src/pages/docs').filter((name) => name.endsWith('.md') && name !== 'index.md');
@@ -53,5 +55,15 @@ it('publishes the same guide set and index in every supported language', () => {
     for (const file of english.filter((file) => file !== 'index.md')) {
       expect(index).toContain(`(${pathOf(lang)}docs/${file.slice(0, -3)}/)`);
     }
+  }
+});
+
+it('lists every guide and localized entry point in the AI site index', async () => {
+  const index = await getAiIndex().text();
+  for (const slug of [...guideSlugs, 'design-system']) {
+    expect(index).toContain(`https://workbench-soft.com/docs/${slug}/`);
+  }
+  for (const lang of locales) {
+    expect(index).toContain(`https://workbench-soft.com${pathOf(lang)}docs/`);
   }
 });
