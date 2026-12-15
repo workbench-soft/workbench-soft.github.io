@@ -1,9 +1,8 @@
 import ts from 'typescript';
 import { fileURLToPath } from 'node:url';
 
-// Existing direct global accesses confirmed in main 0e3d359f. Migrated
-// owner-document adapters have no allowance; every remaining count must shrink
-// when its adapter is migrated. Local model parameters are not browser globals.
+// Canonical engine modules must not depend on ambient browser globals.
+// Browser adapters must pass their owning document and window explicitly.
 const legacy: Readonly<Record<string, number>> = {};
 
 export const ambientCompilerOptions = {
