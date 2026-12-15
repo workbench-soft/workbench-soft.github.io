@@ -1,6 +1,8 @@
 // Generated from src/paint/engine/retouch-raster-dab.ts. Do not edit directly.
 export function applyRetouchRasterDab(raster, dab, halo, apply, mask) {
   if (![dab.x, dab.y, dab.size, dab.feather, halo].every(Number.isFinite) || dab.size <= 0) return null;
+  if ('strength' in dab && (typeof dab.strength !== 'number' || !Number.isFinite(dab.strength) || dab.strength <= 0))
+    return null;
   const size = Math.min(200, dab.size);
   const pad = size / 2 + 0.5 + Math.max(0, Math.min(200, Math.ceil(halo)));
   const { width, height } = raster.canvas;

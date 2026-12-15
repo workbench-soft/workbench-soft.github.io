@@ -14,6 +14,8 @@ export function applyRetouchRasterDab<P extends RetouchPatch, T extends RetouchB
   mask?: SmudgeMask,
 ): DirtyRegion | null {
   if (![dab.x, dab.y, dab.size, dab.feather, halo].every(Number.isFinite) || dab.size <= 0) return null;
+  if ('strength' in dab && (typeof dab.strength !== 'number' || !Number.isFinite(dab.strength) || dab.strength <= 0))
+    return null;
   const size = Math.min(200, dab.size);
   const pad = size / 2 + 0.5 + Math.max(0, Math.min(200, Math.ceil(halo)));
   const { width, height } = raster.canvas;
