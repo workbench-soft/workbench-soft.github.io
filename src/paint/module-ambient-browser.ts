@@ -64,7 +64,8 @@ export function countAmbientBrowserAccesses(file: ts.SourceFile, checker: ts.Typ
           !(ts.isPropertyAccessExpression(node.parent) && node.parent.name === node);
         const property = !local && node.text === 'globalThis' ? globalBrowserProperty(node) : null;
         const throughGlobal = property !== null && ['document', 'window'].includes(property);
-        const throughAlias = alias && ['document', 'window'].includes(globalBrowserProperty(node) || '');
+        const throughAlias =
+          alias && ['document', 'window'].includes(globalBrowserProperty(node) || '');
         if (direct || throughGlobal || throughAlias) count++;
       }
     }
