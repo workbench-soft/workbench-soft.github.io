@@ -6,7 +6,7 @@ import { getLevel } from '../src/shared/machine-levels.ts';
 import { snapToSocket } from '../src/shared/machine-terrain-placement.ts';
 import { constructionBlocker } from '../src/shared/machine-construction-blocker.ts';
 
-/** Recheck a rebased placement against bodies accepted since its source revision. */
+/** Recheck a concurrent-capable placement against the current authoritative bodies. */
 export function concurrentPlacementBlocked(record: RoomRecord, edit: Command): boolean {
   if (edit.t !== 'put' || !isPart(edit.part)) return false;
   const { design, level } = record;
