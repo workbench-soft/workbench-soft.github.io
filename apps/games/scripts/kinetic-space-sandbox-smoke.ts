@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import type { Browser, Page } from 'playwright';
+import { observeAxisPaint, spatialAxisSmoke } from './kinetic-axis-move-smoke.ts';
 import { connected } from './kinetic-smoke-helpers.ts';
 import { localReady, localSaved } from './kinetic-local-project-support.ts';
 import { localRunDraft } from './kinetic-run-storage-support.ts';
@@ -24,7 +25,10 @@ export async function sandboxSpaceSmoke(browser: Browser, origin: string) {
   for (const offline of [false, true]) {
     const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
     try {
-      if (offline) await context.addInitScript(() => Object.defineProperty(navigator, 'onLine', { get: () => false }));
+      if (offline) {
+        await context.addInitScript(() => Object.defineProperty(navigator, 'onLine', { get: () => false }));
+        await observeAxisPaint(context);
+      }
       const page = await context.newPage();
       const errors: string[] = [];
       page.on('pageerror', (error) => errors.push(error.message));
@@ -41,6 +45,7 @@ export async function sandboxSpaceSmoke(browser: Browser, origin: string) {
         await assertSpace(page, dimension, offline);
         await page.reload();
         await assertSpace(page, dimension, offline);
+        if (offline && dimension === '3D') await spatialAxisSmoke(page);
       }
       assert.notEqual(ids[0], ids[1], 'The sandboxes have independent persistent worlds');
       assert.deepEqual(errors, []);
