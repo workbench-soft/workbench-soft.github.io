@@ -2,6 +2,7 @@
 import { render } from 'preact';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { MissionSelector } from './MissionSelector.tsx';
+import { CAMPAIGN_SERIES } from '../../shared/machine-campaign-series.ts';
 
 const onChoose = vi.fn<(level: number) => void>();
 
@@ -36,6 +37,9 @@ describe('Mission picker without sandbox in its choices', () => {
 
   it('omits sandbox from mission choices', () => {
     expect(document.querySelector('option[value="-1"]')).toBeNull();
+    expect(document.querySelector('option[value="0"]')?.textContent).toContain('2D');
+    const spatial = CAMPAIGN_SERIES.find(({ id }) => id === 'depth')!.missions[0]!.id;
+    expect(document.querySelector(`option[value="${spatial}"]`)?.textContent).toContain('3D');
   });
 
   it('is accessible', async () => {

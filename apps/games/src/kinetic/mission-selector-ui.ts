@@ -1,3 +1,5 @@
+import { SpaceBadge } from '../components/kinetic/SpaceBadge.tsx';
+import { dimensionOf } from './mission-dimension.ts';
 import { h, render } from 'preact';
 import { MissionSelector } from '../components/kinetic/MissionSelector.tsx';
 import { chooseLevel } from './actions.ts';
@@ -16,17 +18,27 @@ export function updateMissionSelector(s: EditorState) {
     const tutorial = readTutorialProgress();
     const t = menuCopy();
     const title = missionTitle(s.level) ?? (tutorial?.active && tutorial.room === s.room ? t.lessons : t.workshop);
-    if (rendered.get(s) !== title) {
-      render(h('span', { id: 'current-mission', title }, title), el('mission-selector'));
-      rendered.set(s, title);
+    const dimension = dimensionOf(s.design);
+    const key = dimension + ':' + title;
+    if (rendered.get(s) !== key) {
+      render(
+        h(
+          'span',
+          { class: 'current-mission-label' },
+          h(SpaceBadge, { dimension }),
+          h('span', { id: 'current-mission', title }, title),
+        ),
+        el('mission-selector'),
+      );
+      rendered.set(s, key);
     }
     return;
   }
   const connected = s.connected && s.member?.role !== 'viewer' && !runBlocked(s) && policyPermits(s, 'mission');
-  const key = s.level + ':' + connected;
+  const key = s.level + ':' + connected + ':' + dimensionOf(s.design);
   if (rendered.get(s) === key) return;
   render(
-    h(MissionSelector, { level: s.level, connected, onChoose: (level) => chooseLevel(s, level) }),
+    h(MissionSelector, { level: s.level, connected, space: s.design.space, onChoose: (level) => chooseLevel(s, level) }),
     el('mission-selector'),
   );
   rendered.set(s, key);

@@ -1,3 +1,5 @@
+import { campaignDimension } from '../../kinetic/mission-dimension.ts';
+import { SpaceBadge } from './SpaceBadge.tsx';
 import { CAMPAIGN_SERIES, seriesProgress, type CampaignSeriesId } from '../../shared/machine-campaign-series.ts';
 import { fill } from '../../kinetic/i18n/define.ts';
 import { mapCopy } from '../../kinetic/map-copy.ts';
@@ -16,7 +18,11 @@ export function CampaignSelector({ completed, started, onSelect }: Props) {
   const names = campaignSeriesNames();
   const c = campaignBrowserCopy();
   const map = mapCopy();
-  const rows = CAMPAIGN_SERIES.map((series) => ({ id: series.id, ...seriesProgress(series, completed) }));
+  const rows = CAMPAIGN_SERIES.map((series) => ({
+    id: series.id,
+    dimension: campaignDimension(series.missions),
+    ...seriesProgress(series, completed),
+  }));
   const earnedCount = rows.filter((row) => row.earned).length;
   const trophies = fill(t.trophies, { done: earnedCount, total: rows.length });
   return (
@@ -28,10 +34,12 @@ export function CampaignSelector({ completed, started, onSelect }: Props) {
       </p>
       <p class="campaign-device-label">{c.device}</p>
       <ul class="campaign-series-list">
-        {rows.map(({ id, done, total, earned }) => (
+        {rows.map(({ id, dimension, done, total, earned }) => (
           <li key={id}>
             <button type="button" class="campaign-series-card" data-campaign-series={id} onClick={() => onSelect(id)}>
-              <strong>{names[id]}</strong>
+              <strong class="dimension-title">
+                {names[id]} <SpaceBadge dimension={dimension} />
+              </strong>
               <span>{fill(c.complete, { done, total })}</span>
               <span class="campaign-series-meter" aria-hidden="true">
                 <span style={{ width: (100 * done) / total + '%' }} />
