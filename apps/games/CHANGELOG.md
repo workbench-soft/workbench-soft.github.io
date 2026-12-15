@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Kinetic: enable six-tick pulse buttons in 3D workshops with queued and in-progress pulse snapshot recovery.
+
 - Kinetic internal: apply stroke placement tolerance to convex ramps and polygon supports without opening artificial arc seams.
 
 - Kinetic internal: accept shallow contact with rectangular supports during stroke placement while preserving exact physical geometry and thin barriers.

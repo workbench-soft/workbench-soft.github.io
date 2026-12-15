@@ -1981,7 +1981,7 @@
           },
           {
             "name": "Kinetic 2D and 3D worlds",
-            "text": "Choose a separate 2D or 3D sandbox. Mission and campaign badges identify the physics mode; Into the Depth contains only spatial missions. Drag the X, Y or Z handle on a selected 3D part to move it along one axis. Wire fixed or adjustable delay relays in 3D; simulation snapshots preserve the countdown. SET/RESET latches hold the set output until reset."
+            "text": "Choose a separate 2D or 3D sandbox. Mission and campaign badges identify the physics mode; Into the Depth contains only spatial missions. Drag the X, Y or Z handle on a selected 3D part to move it along one axis. Wire fixed or adjustable delay relays in 3D; simulation snapshots preserve the countdown. SET/RESET latches hold the set output until reset. A pulse button emits six high ticks per press and preserves queued pulses in snapshots."
           }
         ]
       }

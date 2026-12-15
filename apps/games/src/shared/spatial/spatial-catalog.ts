@@ -43,7 +43,8 @@ const READY_LINKS = new Set<Link['type']>([undefined, 'weld', 'rope', 'wire']);
 export function spatialSupport(kind: Kind): SpatialSupport {
   const spec = PARTS[kind];
   const contact = spec.signal === 'sensor' && !!spec.sensorMode && spec.rockAngle === undefined && !spec.remoteSensor;
-  const circuit = isLogicGate(spec.signal) || spec.signal === 'manual' || spec.signal === 'setReset';
+  const circuit =
+    isLogicGate(spec.signal) || spec.signal === 'manual' || spec.signal === 'setReset' || spec.signal === 'button';
   const field = kind === 'switchedFan' || kind === 'switchedMagnet';
   const timer = spec.signal === 'timer';
   const supportedSignal = kind === 'sensor' || contact || circuit || field || timer;
