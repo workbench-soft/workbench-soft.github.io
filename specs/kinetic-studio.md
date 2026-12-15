@@ -23,6 +23,7 @@ Production: <https://games.workbench-soft.com/games/kinetic/>.
 - [09. Полная спецификация игровых режимов multiplayer](kinetic-studio/09-multiplayer-modes.md) — N05–N08, обязательные P1.
 - [10. Сохранение прогресса, восстановление и оставшиеся работы](kinetic-studio/10-persistent-progress.md) — PRG01–PRG05, обязательный P0 для всех режимов.
 - [11. Единый реестр задач и параллельных сессий](kinetic-studio/11-task-register.md) — все 25 issues, зависимости и текущий статус.
+- [Актуальная граница: прогресс на устройстве](kinetic-device-only-progress.md) — решение владельца от 2026-12-12 имеет приоритет над прежними требованиями P04/P05, W10/W12 и PRG-S03/S06/S07/S10. Профили, публичная публикация, новые ссылки на опубликованные миссии и community выведены из scope; приватные комнаты, локальные миссии, прогресс и восстановление остаются обязательными.
 - [14. Объёмный 3D-режим](kinetic-studio/14-spatial-3d.md): S3D01–S3D08, пакет W16, P1.
 - [15. Челленджи со стенами, нишами и лункой](kinetic-studio/15-walled-challenges.md): CH01–CH07, пакет W17, P1.
 - [16. Полный набор жанра](kinetic-studio/16-genre-parity.md): G01–G14, пакет W18, P1.
