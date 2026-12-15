@@ -13,7 +13,7 @@ import { createModelInventory } from '../engine/model-inventory-controller.js';
 import { createModelOperations } from '../engine/model-operation.js';
 import { persistModels } from '../engine/model-persistence.js';
 import { downloadModels } from '../engine/model-download.js';
-import { removeModel } from '../engine/model-removal.js';
+import { removeModelOnDemand } from './model-removal-action.js';
 
 export function modelAction(row: UpscaleModelRow) {
   if (models.modelDownload || upscale.upscaleJobs.busy()) return;
@@ -33,7 +33,9 @@ export function prepareModels(ids: readonly string[]) {
 }
 
 export function removeCachedModel(id: string) {
-  return removeModel(id, models.modelCatalogue, models.modelOperations, models.modelStoragePorts);
+  return removeModelOnDemand(id, models.modelCatalogue, models.modelOperations, models.modelStoragePorts, () =>
+    import(new URL('./modules/model-removal.js', import.meta.url).href),
+  );
 }
 
 export function initializeModelManager() {
