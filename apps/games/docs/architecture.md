@@ -6,7 +6,7 @@ The internal `shared/spatial-stroke/` compiler is independent of Rapier, Three.j
 
 The mesh compiler sweeps a rectangular beam or open U-channel. It creates one indexed surface in local physics coordinates and rejects triangles that collapse at Float32 precision. Three.js reflects Y and reverses winding; the static Rapier collider uses the same triangle indices and converts px to metres.
 
-The adapters have no production callers yet. Saved strokes require profile authorization, world-space swept-volume validation, budgets, history, protocol and editor integration. The existing planar and spatial blueprint formats remain unchanged. See the [spatial workshop spec](../../../specs/kinetic-studio/15-spatial-workshop.md).
+The adapters have no production callers yet. The admission helper recompiles proposed strokes with level-owned profile dimensions, verifies each profile's count and integer material allowance, and caps total parts, nodes and generated segments. Live dispatch still requires world-space swept-volume validation, history, protocol and editor integration. The existing planar and spatial blueprint formats remain unchanged. See the [spatial workshop spec](../../../specs/kinetic-studio/15-spatial-workshop.md).
 
 ## Kinetic world selection
 
