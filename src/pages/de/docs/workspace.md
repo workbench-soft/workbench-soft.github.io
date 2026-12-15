@@ -14,8 +14,26 @@ Print Test sendet und erfasst einen Probedruck. Print Rest sendet verbleibende E
 
 ## Commit-Qualität: Formatierung und Lint
 
-Lokale Git-Commits verwenden bereits einen gemeinsamen Pre-Commit-Hook für vorgemerkte Dateien mit der im Repository festgelegten Formatter-Version und Konfiguration. Commits über die GitHub-API oder die Website lösen diesen Hook nicht aus.
+Der gemeinsame lokale Hook formatiert vorgemerkte Dateien und führt danach
+gezielte Lint-Prüfungen aus, sofern das Repository den jeweiligen Adapter
+pinnt und in seiner Lint-Aufgabe nennt: Ruff für Python, Oxlint für geeignete
+JavaScript- und TypeScript-Dateien, ShellCheck für Shell-Dateien, die in der
+mise-Lint-Aufgabe ausdrücklich aufgeführt sind, und markdownlint-cli2 für
+vorgemerkte `.md`- und `.mdx`-Dateien, wenn das Tool gepinnt und in dieser
+Aufgabe deklariert ist. Geprüft werden nur exakte Pfade; automatische
+Lint-Korrekturen werden nicht angewendet und die Laufzeit ist begrenzt.
+Bei gemischten Web- und Markdown-Änderungen laufen beide passenden Prüfungen.
+Nicht unterstützte Adapter bleiben in den Main Checks.
 
-Geplant ist eine gemeinsame API-Commit-Operation, die geänderte Dateien vor dem Commit formatiert. Derselbe Auslöser soll geeignete Lint-Regeln ausführen, nur freigegebene sichere Korrekturen anwenden und danach erneut formatieren und prüfen. Weitere Befunde gehen an den bearbeitenden Agenten. Unbeteiligte Dateien und vollständige Projektprüfungen bleiben außen vor.
+Ein Executor in einem vertrauenswürdigen Checkout ermöglicht Cloud-Agenten
+mit genehmigter Shell dieselben Formatierungs- und Lint-Werkzeuge für exakte
+Pfade. Er darf nur mit vertrauenswürdiger Repository-Konfiguration verwendet
+werden. Sitzungen mit reinem Connector-Zugriff können lokale Werkzeuge nicht
+ausführen.
 
-Main Checks und AutoHeal bleiben die Absicherung für direkte API- oder Web-Änderungen und nicht verfügbare Werkzeuge. Vollständiger Lint, Tests und Freigabeprüfungen bleiben auf main, ohne zusätzliche Wartezeit auf optionales PR-CI. Der lokale Formatierungshook existiert; Cloud-Integration, dateibezogener Lint und die Abdeckung aller Clients sind noch in Arbeit.
+Commits über GitHub-API und Website umgehen den lokalen Hook weiterhin.
+Eine serverseitige API-Commit-Operation ist noch nicht verfügbar. Main Checks
+und AutoHeal bleiben die Absicherung für direkte API- oder Web-Änderungen,
+nicht unterstützte Adapter und nicht verfügbare Werkzeuge. Vollständiger
+Projekt-Lint, Tests und Release-Gates bleiben auf main; die Abdeckung aller
+Repositories und die AutoHeal-Parität werden noch ausgerollt.

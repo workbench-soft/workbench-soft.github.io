@@ -16,8 +16,20 @@ A submitted job is not proof that the printer finished. Check the physical print
 
 ## Commit quality: formatting and lint
 
-Local Git commits already use a shared pre-commit hook on staged files, with the formatter version and configuration pinned by each repository. GitHub API and web commits do not run this hook.
+The shared local hook formats staged files, then runs scoped lint where the
+repository pins and declares the adapter: Ruff for Python, Oxlint for eligible
+JavaScript and TypeScript, ShellCheck for shell paths explicitly listed in
+the mise lint task, and markdownlint-cli2 for staged `.md` and `.mdx` files
+when it is pinned and declared in that task. It passes exact paths, applies
+no automatic lint fixes and uses a bounded timeout. Mixed web and Markdown
+changes run both relevant checks. Unsupported adapters remain on main Checks.
 
-The rollout adds a shared API commit operation that formats changed files before writing the commit. The same trigger will run applicable pinned lint rules, apply only approved safe fixes, and format and check again. Other diagnostics go to the authoring agent. Unrelated files and full-project checks are outside this fast path.
+A trusted checkout-based executor lets cloud agents with an approved shell
+run the same exact-path format and lint tools. Use it only with trusted
+repository configuration. Connector-only sessions cannot execute local tools.
 
-Main Checks and AutoHeal remain the fallback for direct API or web edits and unavailable tools. Full lint, tests and release gates remain on main, with no new optional PR CI wait. The local formatting hook exists; cloud integration, scoped lint and coverage across all clients are still being implemented.
+GitHub API and web commits still bypass the local hook. A server-side API
+commit operation is not available yet. Main Checks and AutoHeal remain the
+fallback for direct API or web edits, unsupported adapters and unavailable
+tools. Full project lint, tests and release gates remain on main; fleet
+coverage and AutoHeal parity are still being rolled out.

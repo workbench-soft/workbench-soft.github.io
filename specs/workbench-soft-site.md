@@ -683,3 +683,18 @@ The studio needed one public site for its apps and their installers.
   lint coverage. Publish no private source or infrastructure details.
 - **Verification** retain guide routes and locale parity; check the actual
   published page after the Pages deployment.
+
+
+### 2026-12-15 Workspace local scoped lint status
+
+- **What** update the Workspace guide in all nine languages to describe the current local scoped lint adapters: Ruff for Python, Oxlint for eligible JavaScript and TypeScript, ShellCheck for explicitly listed shell paths, and markdownlint-cli2 for staged Markdown when pinned and declared in the repository lint task.
+- **Cloud** document the trusted checkout executor for cloud agents with an approved shell, and state that connector-only sessions cannot execute local tools.
+- **Limits** GitHub API and web commits still bypass the local hook. A server-side API commit operation is not available. Main Checks and AutoHeal remain the fallback; full project checks stay on main. Fleet coverage and AutoHeal parity remain in rollout.
+- **Verification** compare the nine localized guide sections and routes, run the existing Pages build and verify the published guide after deployment. A local feature-check is unverified in this connector-only session.
+
+### 2026-12-15 Workspace guide: current local lint adapters
+
+- **Content** describe the current local staged adapters in all nine languages: Ruff, Oxlint, ShellCheck and conditional Markdownlint. State the pin and task requirements and the exact-path, diagnostics-only behavior.
+- **Cloud** document the trusted checkout executor for agents with an approved shell. Explain that connector-only sessions cannot execute local tools.
+- **Limits** direct GitHub API and web commits still bypass the local hook; a server-side API commit operation is not available. Main Checks and AutoHeal remain the fallback, with full project checks on main.
+- **Acceptance** preserve localized routes and guide links. Verify the Pages deployment and published guide. Manual locale comparison is not a substitute for the local feature-check.

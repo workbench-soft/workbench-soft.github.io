@@ -14,8 +14,26 @@ Print Test envoie et enregistre une épreuve. Print Rest envoie les exemplaires 
 
 ## Qualité des commits : formatage et lint
 
-Les commits Git locaux utilisent déjà un hook pre-commit commun pour les fichiers indexés, avec la version et la configuration du formateur fixées dans chaque dépôt. Les commits via l’API GitHub ou le site ne déclenchent pas ce hook.
+Le hook local commun formate les fichiers indexés, puis lance un lint ciblé
+lorsque le dépôt épingle l'adaptateur et le déclare dans sa tâche lint : Ruff
+pour Python, Oxlint pour les fichiers JavaScript et TypeScript pris en charge,
+ShellCheck pour les fichiers shell explicitement listés dans la tâche lint
+mise, et markdownlint-cli2 pour les fichiers `.md` et `.mdx` indexés si
+l'outil est épinglé et déclaré dans cette tâche. Seuls les chemins exacts
+sont vérifiés ; aucune correction automatique du lint n'est appliquée et la
+durée est limitée. Les changements mixtes web et Markdown exécutent les deux
+contrôles pertinents. Les adaptateurs non pris en charge restent dans Main Checks.
 
-Le déploiement prévoit une opération commune de commit via API qui formate les fichiers modifiés avant le commit. Le même déclencheur exécutera les règles de lint adaptées, appliquera uniquement les corrections sûres autorisées, puis relancera le formatage et les vérifications. Les autres diagnostics reviennent à l’agent auteur. Pas de modification des fichiers sans rapport ni de vérification complète avant chaque commit.
+Un exécuteur dans un checkout de confiance permet aux agents cloud disposant
+d'un shell autorisé d'utiliser les mêmes outils de formatage et de lint sur
+des chemins exacts. Il ne doit être utilisé qu'avec une configuration de
+dépôt fiable. Les sessions disposant uniquement d'un connecteur ne peuvent
+pas exécuter d'outils locaux.
 
-Main Checks et AutoHeal restent le filet de sécurité pour les modifications directes via API ou web et les outils indisponibles. Le lint complet, les tests et les conditions de publication restent sur main, sans attente supplémentaire du CI facultatif des PR. Le hook local existe ; l’intégration cloud, le lint ciblé et la couverture de tous les clients sont encore en cours.
+Les commits via l'API GitHub et le site contournent toujours le hook local.
+Aucune opération serveur de commit via API n'est disponible pour le moment.
+Main Checks et AutoHeal restent le filet de sécurité pour les modifications
+directes via API ou web, les adaptateurs non pris en charge et les outils
+indisponibles. Le lint complet du projet, les tests et les conditions de
+publication restent sur main ; la couverture de tous les dépôts et la parité
+AutoHeal sont encore en cours de déploiement.
