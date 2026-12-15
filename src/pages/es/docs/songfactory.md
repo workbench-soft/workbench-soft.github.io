@@ -23,3 +23,14 @@ En Catalog Settings elige Claude Code (predeterminado), OpenAI Codex CLI con ses
 ## Cuentas
 
 Settings → Google accounts abre el inicio de sesión en el navegador compartido. Actualiza, elige una cuenta vinculada y Gemini o Flow. Disconnect elimina el vínculo local. Si la cuenta no está disponible, la generación explícita se detiene en vez de cambiar de identidad. Requiere servicio compatible autenticado; no se vinculan cuentas automáticamente.
+
+
+## Composición y revisión de letras
+
+**Nueva canción** parte de una idea o un relato breve. Se puede indicar idioma, rima, ritmo, estructura, notas y una canción de referencia opcional. Su idioma, secciones y significado orientan la escritura, pero no se copian sus letras. El borrador incluye título, letra, revisión y sonido sugerido. Write again crea otro borrador.
+
+**Biblioteca de estilos** permite usar el sonido de otra canción del catálogo, un estilo guardado con nombre o uno nuevo propuesto a partir de la letra. Los estilos guardados muestran su uso y canciones asociadas. La canción se guarda como borrador; los créditos de Suno solo se consumen al pulsar Make new takes.
+
+**Revisión de letras** agrupa hallazgos por categoría y gravedad. Errores y avisos tienen etiquetas y marcas distintas. Los filtros conservan el borrador y el foco del teclado; Go to line selecciona las palabras exactas. Las explicaciones cambian entre ruso e inglés. Los informes antiguos sin datos bilingües se identifican como antiguos.
+
+**Check all** vuelve a revisar informes ausentes o desactualizados, empezando por las canciones más recientes. Tras detenerse o reiniciarse, continúa donde quedó y omite las canciones terminadas. Cada ejecución registra canciones descubiertas, aptas, omitidas, revisadas, fallidas y obsoletas. Si una cuenta cierra sesión, solo se detiene su trabajador; los demás pueden continuar.

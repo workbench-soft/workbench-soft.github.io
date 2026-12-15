@@ -23,3 +23,14 @@ Velg Claude Code (standard), innlogget OpenAI Codex CLI eller OpenRouter i Catal
 ## Kontoer
 
 Settings → Google accounts åpner innlogging i felles nettleser. Oppdater listen, velg tilkoblet konto og Gemini eller Flow. Disconnect fjerner lokal kobling. Hvis kontoen er utilgjengelig, stopper eksplisitt generering i stedet for å bytte identitet. Krever kompatibel autentisert tjeneste; kontoer kobles ikke automatisk.
+
+
+## Låtskriving og tekstgjennomgang
+
+**Ny sang** starter med en idé eller kort historie. Du kan angi språk, rim, rytme, struktur, notater og en valgfri referansesang. Språk, deler og mening i referansen veileder skrivingen, men teksten kopieres ikke. Utkastet inneholder tittel, tekst, gjennomgang og foreslått lyd. Write again lager et nytt utkast.
+
+**Stilbiblioteket** lar deg velge lyden fra en annen katalogsang, en lagret navngitt stil eller en ny stil laget fra teksten. Lagrede stiler viser bruk og tilknyttede sanger. Sangen lagres som et utkast; Suno-kreditter brukes først når du uttrykkelig velger Make new takes.
+
+**Tekstgjennomgang** grupperer funn etter kategori og alvorlighetsgrad. Feil og advarsler har egne etiketter og markeringer. Filtrene beholder utkastet og tastaturfokuset; Go to line velger de nøyaktige ordene. Forklaringer kan byttes mellom russisk og engelsk. Eldre rapporter uten tospråklige data merkes tydelig som eldre.
+
+**Check all** kontrollerer manglende eller utdaterte rapporter på nytt, nyeste sanger først. Etter stopp eller omstart fortsetter jobben og hopper over ferdige sanger. Hver kjøring lagrer antall oppdagede, kvalifiserte, hoppede over, gjennomgåtte, mislykkede og utdaterte sanger. En utlogget konto stopper bare sin egen worker; andre kan fortsette.
