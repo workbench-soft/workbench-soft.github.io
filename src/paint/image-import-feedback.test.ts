@@ -48,7 +48,8 @@ describe('Paint import feedback', () => {
     const ownerDocument = { visibilityState: 'visible', defaultView: view } as Document;
     const pending = waitForImportPaint(ownerDocument);
     frame(0);
-    timers[1]();
+    expect(timers).toHaveLength(2);
+    timers[1]?.();
     await pending;
     expect(view.clearTimeout).toHaveBeenCalledWith(1);
   });
