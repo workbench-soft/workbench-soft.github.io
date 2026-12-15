@@ -27,7 +27,10 @@ describe('Main menu without saved work', () => {
     expect(document.querySelector('.menu-continue')).toBeNull();
     expect(document.querySelector('canvas, #editor-layout')).toBeNull();
     expect(select).toHaveBeenCalledWith('campaigns');
-    for (const [mode, label] of [['workshop', '2D'], ['workshop3d', '3D']] as const) {
+    for (const [mode, label] of [
+      ['workshop', '2D'],
+      ['workshop3d', '3D'],
+    ] as const) {
       const button = document.querySelector<HTMLButtonElement>(`[data-menu-mode="${mode}"]`)!;
       expect(button.textContent).toContain(label);
       button.click();
