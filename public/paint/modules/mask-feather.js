@@ -32,7 +32,7 @@ export function featherCoverage(data, width, height, radius) {
 const nativeBlur = new WeakMap();
 function hasNativeBlur(ownerDocument) {
   const cached = nativeBlur.get(ownerDocument);
-  if (cached !== void 0) return cached;
+  if (cached !== undefined) return cached;
   const source = ownerDocument.createElement('canvas');
   source.width = source.height = 9;
   source.getContext('2d').fillRect(4, 4, 1, 1);

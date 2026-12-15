@@ -4,7 +4,8 @@ import type { downloadModelAssets } from '../engine/model-download.js';
 type Download = typeof downloadModelAssets;
 type DownloadModule = Pick<typeof import('../engine/model-download.js'), 'downloadModelAssets'>;
 
-const loadDownload = (): Promise<DownloadModule> => import(new URL('./modules/model-download.js', import.meta.url).href);
+const loadDownload = (): Promise<DownloadModule> =>
+  import(new URL('./modules/model-download.js', import.meta.url).href);
 
 export function downloadModelsOnDemand(
   ids: Parameters<Download>[0],
