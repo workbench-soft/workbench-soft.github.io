@@ -8,7 +8,7 @@ it('creates, clicks and revokes downloads through the supplied owner document', 
   let cleanup: (() => void) | undefined;
   const ownerDocument = {
     defaultView: {
-      URL: { createObjectURL: createObjectUrl, revokeObjectURL },
+      URL: { createObjectURL: createObjectUrl, revokeObjectURL: revokeObjectUrl },
       setTimeout: (callback: () => void, delay: number) => {
         expect(delay).toBe(1000);
         cleanup = callback;
