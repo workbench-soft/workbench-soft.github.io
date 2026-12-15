@@ -176,3 +176,16 @@ binding (#2393) passed main Pages checks, build, deploy and photo smoke
 (run 49584954852); the new loader is not yet registered or deployed as a
 user-facing tool. R02.3 stays partial until compiled editor parity and actual
 history/recovery tests pass. R02.4 and R02.5 remain open.
+
+### R02.4 / R07 canceled gesture checkpoint
+
+A canceled pointer stroke now restores the displacement tiles to their state
+at the beginning of that stroke. Finished strokes remain in the detached
+preview. The field journal copies an existing tile only on its first changed
+entry, records absence for newly allocated tiles, and restores clipped tiles
+without a full-raster snapshot. A stationary radial press can be canceled
+without a history entry. This supports the existing navigation requirement:
+when a second touch starts navigation or pointer capture is lost, the future
+editor input binding must discard the active stroke instead of finishing it.
+The full session Cancel still restores the original, and Apply keeps finished
+strokes. Port registration and actual pointer/touch integration remain open.

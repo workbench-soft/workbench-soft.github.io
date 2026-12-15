@@ -22,7 +22,13 @@ export function createLiquifySession(
   const touched = new Map<string, DirtyRegion>();
   let before = false;
   let closed = false;
-  const stroke = createLiquifyStrokeInput(dab, () => !closed && !before);
+  const stroke = createLiquifyStrokeInput(dab, () => !closed && !before, {
+    begin: field.journal.begin,
+    finish: field.journal.finish,
+    discard() {
+      for (const region of field.journal.discard()) writePreview({ region, data: warped(region) });
+    },
+  });
 
   function remember(region: DirtyRegion) {
     for (let y = Math.floor(region.y / tileSize) * tileSize; y < region.y + region.h; y += tileSize) {
@@ -55,6 +61,7 @@ export function createLiquifySession(
 
   function cancel() {
     if (closed) return;
+    field.journal.finish();
     stroke.discard();
     setBefore(true);
     closed = true;

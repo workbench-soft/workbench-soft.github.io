@@ -4,13 +4,27 @@ import { createRetouchStroke, type RetouchPoint, type RetouchSession } from './r
 
 export type LiquifyBrush = Omit<LiquifyDab, 'center' | 'delta'>;
 
-export function createLiquifyStrokeInput(apply: (dab: LiquifyDab) => DirtyRegion | null, available: () => boolean) {
+type Checkpoint = { begin(): void; finish(): void; discard(): void };
+
+export function createLiquifyStrokeInput(
+  apply: (dab: LiquifyDab) => DirtyRegion | null,
+  available: () => boolean,
+  checkpoint?: Checkpoint,
+) {
   let current: RetouchSession | null = null;
 
   function finish() {
     const stroke = current;
     current = null;
-    return stroke?.finish() ?? null;
+    if (!stroke) return null;
+    try {
+      const region = stroke.finish();
+      checkpoint?.finish();
+      return region;
+    } catch (error) {
+      checkpoint?.discard();
+      throw error;
+    }
   }
 
   function begin(start: RetouchPoint, brush: LiquifyBrush) {
@@ -18,11 +32,17 @@ export function createLiquifyStrokeInput(apply: (dab: LiquifyDab) => DirtyRegion
     const prior = finish();
     const settings = { ...brush };
     let previous = { ...start };
-    current = createRetouchStroke(start, settings.size, (center) => {
-      const delta = { x: center.x - previous.x, y: center.y - previous.y };
-      previous = center;
-      return apply({ ...settings, center, delta });
-    });
+    checkpoint?.begin();
+    try {
+      current = createRetouchStroke(start, settings.size, (center) => {
+        const delta = { x: center.x - previous.x, y: center.y - previous.y };
+        previous = center;
+        return apply({ ...settings, center, delta });
+      });
+    } catch (error) {
+      checkpoint?.discard();
+      throw error;
+    }
     const region = current.initialRegion;
     return region ? unionRegion(prior, region) : prior;
   }
@@ -35,6 +55,7 @@ export function createLiquifyStrokeInput(apply: (dab: LiquifyDab) => DirtyRegion
     finish,
     discard() {
       current = null;
+      checkpoint?.discard();
     },
   };
 }

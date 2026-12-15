@@ -44,6 +44,7 @@ export const rasterModules = [
   'healing-raster-dab',
   'retouch-smoothing',
   'retouch-exposure',
+  'liquify-field-journal',
   'liquify-field',
   'liquify-dab',
   'liquify-render',
