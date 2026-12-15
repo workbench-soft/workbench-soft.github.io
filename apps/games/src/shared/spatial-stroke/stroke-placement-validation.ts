@@ -1,7 +1,7 @@
 import { admitStrokes, type StrokeAllowance } from './stroke-admission.ts';
 import { firstStrokeTerrainContact } from './stroke-terrain-contact.ts';
 import type { TerrainPiece } from '../machine-terrain-types.ts';
-import { isQuat, normalQuat, SPATIAL_DEPTH, type Quat } from '../machine-space.ts';
+import { normalQuat, SPATIAL_DEPTH, type Quat } from '../machine-space.ts';
 import { WORLD } from '../machine.ts';
 import type { V3 } from '../machine-tunnel-frame.ts';
 import { compileStrokeMesh } from './stroke-mesh.ts';
@@ -16,17 +16,20 @@ export type StrokePlacementResult =
   | { ok: true; usage: Extract<Budget, { ok: true }>['usage'] }
   | { ok: false; reason: 'budget'; budget: BudgetFailure }
   | { ok: false; reason: 'geometry'; index: number }
-  | { ok: false; reason: 'pose'; index: number }
   | { ok: false; reason: 'world-bounds'; index: number }
   | { ok: false; reason: 'terrain-wall'; index: number; terrainId: string };
 
-function finiteOrigin(origin: V3): boolean {
+function validFrame({ origin, pose }: StrokePlacement): boolean {
   return (
     Array.isArray(origin) &&
     origin.length === 3 &&
     Number.isFinite(origin[0]) &&
     Number.isFinite(origin[1]) &&
-    Number.isFinite(origin[2])
+    Number.isFinite(origin[2]) &&
+    Array.isArray(pose) &&
+    pose.length === 4 &&
+    pose.every((n) => Number.isFinite(n)) &&
+    Math.abs(Math.hypot(...pose) - 1) <= 1e-6
   );
 }
 
@@ -48,7 +51,7 @@ export function validateStrokePlacements(
   );
   if (!budget.ok) return { ok: false, reason: 'budget', budget };
   for (const [index, placement] of placements.entries()) {
-    if (!finiteOrigin(placement.origin) || !isQuat(placement.pose)) return { ok: false, reason: 'pose', index };
+    if (!validFrame(placement)) return { ok: false, reason: 'geometry', index };
     const pose = normalQuat(placement.pose);
     const stroke = placement.stroke as SpatialStroke;
     const allowance = allowances.get(stroke.profile);

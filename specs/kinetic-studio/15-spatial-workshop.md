@@ -201,6 +201,6 @@ Selecting an unlocked spatial part exposes labeled X, Y and Z translation handle
 ### 2026-12-16 Stroke pose and world bounds (package B)
 
 - **Why:** a malformed pose or a swept profile extending beyond the supported world must not pass placement admission.
-- **Contract:** reject non-finite origins and invalid quaternions. Normalize accepted quaternion drift using the existing spatial pose rules. Check the origin and every transformed mesh vertex against WORLD and SPATIAL_DEPTH before terrain contacts.
-- **Checks:** cover invalid poses, rotated profiles, all three world axes, a valid placement near the boundary, and the rejected stroke index. Preserve budget precedence and do not mutate the proposed placements.
+- **Contract:** retain strict unit-quaternion and finite-origin checks from #2346, including its geometry rejection reason. Normalize accepted rounding drift. Check the origin and every transformed mesh vertex against WORLD and SPATIAL_DEPTH before terrain contacts.
+- **Checks:** retain existing invalid-pose coverage and test rotated profiles, all three world axes, a valid placement near the boundary, and the rejected stroke index. Preserve budget precedence and do not mutate the proposed placements.
 - **Scope:** this is a pre-commit geometry check; live editor, save format and authoritative commands remain unchanged.

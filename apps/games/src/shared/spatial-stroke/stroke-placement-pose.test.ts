@@ -24,24 +24,7 @@ function check(placement: StrokePlacement, terrain: TerrainPiece[] = []) {
   return validateStrokePlacements(0, [placement], allowances, terrain);
 }
 
-describe('spatial stroke placement pose and world bounds', () => {
-  it('rejects non-finite origins and invalid quaternions', () => {
-    for (const origin of [
-      [NaN, 0, 0],
-      [0, Infinity, 0],
-      [0, 0, -Infinity],
-    ] as const) {
-      assert.deepEqual(check({ ...base, origin }, [wall]), { ok: false, reason: 'pose', index: 0 });
-    }
-    for (const pose of [
-      [0, 0, 0, 0],
-      [0, NaN, 0, 1],
-      [0, 0, 0, 3],
-    ] as Quat[]) {
-      assert.deepEqual(check({ ...base, pose }, [wall]), { ok: false, reason: 'pose', index: 0 });
-    }
-  });
-
+describe('spatial stroke placement world bounds', () => {
   it('tests the entire swept profile, not only the origin', () => {
     for (const origin of [
       [WORLD - 50, 0, 0],
@@ -62,7 +45,7 @@ describe('spatial stroke placement pose and world bounds', () => {
   });
 
   it('normalizes accepted pose drift before testing authored terrain', () => {
-    const pose: Quat = [0, 0, 1, 1];
+    const pose: Quat = [0, 0, Math.SQRT1_2, Math.SQRT1_2 + 1e-7];
     const turnedWall = { ...wall, x: 0, y: 50 };
     assert.deepEqual(check({ ...base, pose }, [turnedWall]), {
       ok: false,
@@ -70,7 +53,7 @@ describe('spatial stroke placement pose and world bounds', () => {
       index: 0,
       terrainId: 'wall',
     });
-    assert.deepEqual(pose, [0, 0, 1, 1]);
+    assert.deepEqual(pose, [0, 0, Math.SQRT1_2, Math.SQRT1_2 + 1e-7]);
   });
 
   it('identifies the rejected stroke in a multi-placement edit', () => {
