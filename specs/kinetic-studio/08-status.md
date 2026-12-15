@@ -2620,3 +2620,38 @@ on `b4faabe9` passed every check and deployed Worker version
 
 **Unverified:** physical-device checks of the Android and iOS builds without
 the secure storage plugin.
+
+
+## 2026-12-15 - W03 source audit and release acceptance
+
+**W03 remains PARTIAL.** M03/M04 implementation and source coverage are in main. Live-room and physical-device acceptance remain open.
+
+### M03 catalogue
+
+The latest recorded source inventory contains 306 part kinds. The current family registry maps 142 behavior families across the core, goal, linear, passive, signal, toy and W18 categories. The original M03 matrix totals 212; the extended audit totals 246.
+
+`apps/games/scripts/kinetic-catalogue-audit.test.ts` checks the 200-kind, 60-family and category minimums. It also checks that each registered kind belongs to exactly one family, with no duplicate, unknown or unassigned kinds. The test pins the extended matrix target at 246.
+
+### M04 mechanical slices
+
+- **Rack drive:** #600 preserves W04 settings and adds the rack transmission.
+- **Rigid joints:** #755 adds fixed and powered WeldJoint brackets, saved links and two lessons.
+- **Reversible winch:** #774 adds bounded payout and retrieval training.
+- **Friction clutch:** #797 adds torque-limited slip and overload training.
+- **Cable and spring breadth:** #1502 adds 2:1 and 3:1 lifting ratios and preloaded springs; #1533 adds pull-only slack pulleys; #1538 adds releasable spring catapults; #1555 adds articulated chain beads.
+- **Cable safety:** #1619 bounds payout under a jammed load and tests all three hoist ratios.
+
+### Verified browser and release evidence
+
+- **Cable lessons:** #1618 passes all six cable lessons in the local-Worker Chromium browser suite.
+- **Exact release:** #1635 records all eight W03 lessons winning and restoring victory in the deployed single-player app at `f84103fa`.
+- **Cross-engine:** #1641 records all eight lessons in Firefox and WebKit. Mobile Chromium reports zero axe violations in Edit and Victory for both combined lessons.
+- **Independent browser gate:** #1643 moves the W03 shelf and eight mechanical lessons into their own catalogue shard.
+
+### Remaining acceptance
+
+- **Production room:** `.github/workflows/kinetic-w03-production.yml` verifies a successful Games deployment by its `deployment_run_id`, then calls the shared live quota guard before opening rooms. The daily `kinetic-production-sweep.yml` dispatches the suite when the quota permits. A successful W03 production-room run is still unrecorded.
+- **Physical devices:** Android Chrome and iOS Safari placement, connection, 2D/3D, Run, Reset and overlay checks remain pending.
+- **Assistive technology:** TalkBack, VoiceOver, desktop screen-reader navigation, visible keyboard focus and the two-device reconnect/reset scenario remain manual checks. Follow `apps/games/docs/kinetic-w03-device-acceptance.md`.
+
+The earlier December 10 gap list is historical. This entry supersedes its open M03 category, slack-pulley, catapult and chain items.
