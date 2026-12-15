@@ -74,7 +74,7 @@ const features: Arch['features'] = {
   'Four home destinations and a content filter':
     'Hovedvisning og medietypefilter er uavhengige tilstander. Gjennomgang av enhetsmapper beholder treff og deres overordnede mapper; filteret gjelder også Spill alle og Tilfeldig avspilling. Velgerne for visning og medietype er separate, innrammede kontroller med 8 enheters avstand; fokus skilles fra valget.',
   'Headset seeking':
-    'Neste/Forrige via Bluetooth spoler også i musikk; skjermknappene bytter fortsatt spor. Den felles spoleregelen gjør mottatte retningskommandoer om til korte eller akselererende trinn, stopper gjentakelse ved slipp og lagrer fast trinnlengde i innstillingene. Velg Auto, 5, 10 eller 30 sekunder direkte under «Flere handlinger».',
+    'Neste og Forrige via Bluetooth eller systemet bytter sang én gang per trykk i musikk og spoler i lydbøker og filmer. Spol frem og tilbake spoler alltid. Den felles spoleregelen gjør mottatte retningskommandoer om til korte eller akselererende trinn, stopper gjentakelse ved slipp og lagrer fast trinnlengde i innstillingene. Velg Auto, 5, 10 eller 30 sekunder direkte under «Flere handlinger».',
 };
 
 export default features;
