@@ -959,6 +959,10 @@
             [
               "Groupes enregistrés dans Kinetic",
               "Faites un clic droit sur les pièces sélectionnées pour les grouper ou les dégrouper. Déplacez le groupe ou modifiez une pièce à la fois. Les groupes sont enregistrés avec l’atelier."
+            ],
+            [
+              "Mondes 2D et 3D de Kinetic",
+              "Choisissez un atelier 2D ou 3D séparé. Les badges indiquent la physique des missions et campagnes ; Dans la profondeur ne contient que des missions spatiales."
             ]
           ]
         }
