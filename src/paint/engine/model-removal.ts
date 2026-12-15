@@ -31,15 +31,20 @@ export function removeModel(id: string, catalogue: ModelCatalogue, operations: M
   );
 }
 
-export function removeRuntime(catalogue: ModelCatalogue, operations: ModelOperations, ports: ModelStoragePorts) {
-  return operations.run({ cancelled: 'Runtime removal cancelled.' }, async (task) => {
-    await ports.refresh();
+export async function removeRuntimeAssets(catalogue: ModelCatalogue, ports: ModelStoragePorts, task: Task) {
+  if (!task.current()) return;
+  await ports.refresh();
+  if (!task.current()) return;
+  const cache = await ports.cache();
+  for (const file of catalogue.runtimeFiles) {
     if (!task.current()) return;
-    const cache = await ports.cache();
-    for (const file of catalogue.runtimeFiles) {
-      if (!task.current()) return;
-      await cache?.delete(catalogue.runtimeKey(file));
-    }
-    task.update({ downloadStatus: 'Neural runtime removed. Models are retained.' });
-  });
+    await cache?.delete(catalogue.runtimeKey(file));
+  }
+  task.update({ downloadStatus: 'Neural runtime removed. Models are retained.' });
+}
+
+export function removeRuntime(catalogue: ModelCatalogue, operations: ModelOperations, ports: ModelStoragePorts) {
+  return operations.run({ cancelled: 'Runtime removal cancelled.' }, (task) =>
+    removeRuntimeAssets(catalogue, ports, task),
+  );
 }
