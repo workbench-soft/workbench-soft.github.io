@@ -4,7 +4,7 @@ type BaseMode = 'menu' | 'workshop';
 type CampaignMode = `campaign:${CampaignSeriesId}`;
 export type SoundtrackMode = BaseMode | CampaignMode;
 
-const base = 'https://skyaltar-art.workbench-soft.com/kinetic/soundtrack/v1/';
+export const soundtrackBase = 'https://skyaltar-art.workbench-soft.com/kinetic/soundtrack/v1/';
 const trackName = /^[a-z0-9-]+-v[12]\.[a-f0-9]{12}\.m4a$/;
 const campaignModes: readonly CampaignMode[] = [
   'campaign:gravity',
@@ -40,7 +40,7 @@ export function playlist(data: unknown, mode: SoundtrackMode): string[] {
 }
 
 export async function loadPlaylist(mode: SoundtrackMode, signal: AbortSignal) {
-  const result = await fetch(base + 'playlist.json', { signal });
+  const result = await fetch(soundtrackBase + 'playlist.json', { signal });
   if (!result.ok) throw new Error('soundtrack-unavailable');
-  return playlist(await result.json(), mode).map((name) => base + name);
+  return playlist(await result.json(), mode).map((name) => soundtrackBase + name);
 }
