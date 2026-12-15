@@ -204,3 +204,9 @@ Selecting an unlocked spatial part exposes labeled X, Y and Z translation handle
 - **Contract:** retain strict unit-quaternion and finite-origin checks from #2346, including its geometry rejection reason. Normalize accepted rounding drift. Check the origin and every transformed mesh vertex against WORLD and SPATIAL_DEPTH before terrain contacts.
 - **Checks:** retain existing invalid-pose coverage and test rotated profiles, all three world axes, a valid placement near the boundary, and the rejected stroke index. Preserve budget precedence and do not mutate the proposed placements.
 - **Scope:** this is a pre-commit geometry check; live editor, save format and authoritative commands remain unchanged.
+
+### 2026-12-16 Stroke-to-stroke contact (package B)
+
+- **Contract:** compare the actual closed, posed meshes of the admitted strokes. Use a bounded triangle hierarchy for broad-phase rejection, triangle separating axes (including coplanar faces), and containment when surfaces do not cross. A chute's open centre remains free space.
+- **Safety:** reject the first contact pair in the proposed order, returning both indices without mutating usage or poses. This conservative, contact-inclusive prototype does not yet implement the 0.5 px support/socket tolerance or self-intersection policy; it remains outside live editor and Worker dispatch.
+- **Checks:** exercise crossing strokes, distinct depths, coplanar contact, full containment, open channels and world rotation. No saved-format, public feature or simulation changes.
