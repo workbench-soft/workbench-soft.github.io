@@ -67,8 +67,11 @@ Single-part and group Duplicate and clipboard Paste keep a clear requested posit
 occupied, a bounded search tries nearby translations of the entire copy;
 relative positions, turns, depth and links are unchanged. An internally
 intersecting fragment, or a copy without a clear candidate, is refused before
-sending a command. This is editor admission; existing room and run validation
-remain independent.
+sending a command. The room also checks `put` commands with
+`allowConcurrentPlacement` against its current geometry, whether the source
+revision matches or is stale. An occupied position creates no revision or
+write; an already accepted command still returns its original receipt.
+Other authoritative edit paths and run validation remain independent.
 
 Mutation requires Edit phase, an editing participant or local project,
 connection, supported room editing and idle durable storage. Saving, pending,

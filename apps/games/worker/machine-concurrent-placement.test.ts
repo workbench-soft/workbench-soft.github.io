@@ -48,13 +48,16 @@ describe('Kinetic free co-op concurrent placement', () => {
     const { session } = await historyRoom();
     await session.transport({ t: 'level', level: 0 }, historyHooks);
     for (let i = 1; i < partBudget(0); i++) {
-      expect(await session.versionedEdit(placement(session, 'filled-' + i), HISTORY_ACTOR)).toMatchObject({
+      expect(
+        await session.versionedEdit(placement(session, 'filled-' + i, -1000 + i * 80), HISTORY_ACTOR),
+      ).toMatchObject({
         t: 'edit-ack',
       });
     }
-    const last = placement(session, 'last-slot');
-    const other = placement(session, 'too-many');
-    const duplicate = placement(session, 'last-slot');
+    const lastX = -1000 + partBudget(0) * 80;
+    const last = placement(session, 'last-slot', lastX);
+    const other = placement(session, 'too-many', lastX + 80);
+    const duplicate = placement(session, 'last-slot', lastX);
     expect(await session.versionedEdit(last, HISTORY_ACTOR)).toMatchObject({ t: 'edit-ack' });
     expect(await session.versionedEdit(duplicate, HISTORY_PEER)).toMatchObject({ reason: 'conflict' });
     expect(await session.versionedEdit(other, HISTORY_PEER)).toMatchObject({ reason: 'conflict' });

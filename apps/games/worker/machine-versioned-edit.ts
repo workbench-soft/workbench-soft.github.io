@@ -50,7 +50,8 @@ export async function versionedRoomEdit(
   )
     return reject('conflict');
   if (wasRunning || session.sim.running) return reject('invalid');
-  if (concurrent && concurrentPlacementBlocked(session.record, envelope.edit)) return reject('conflict');
+  if (envelope.allowConcurrentPlacement && concurrentPlacementBlocked(session.record, envelope.edit))
+    return reject(concurrent ? 'conflict' : 'invalid');
   const op = isOperation(envelope.edit.t) ? { op: envelope.edit.t } : {};
   const receipt = {
     commandId,
