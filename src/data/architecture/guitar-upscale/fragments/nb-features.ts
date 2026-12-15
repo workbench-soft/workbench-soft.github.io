@@ -50,7 +50,7 @@ const features: Arch['features'] = {
   'Screen layout':
     'React-komponenter svever over lerretet med gripebrettet i fullskjerm. En innstilling legger akkordene til venstre eller høyre.',
   'Play panel':
-    'En spiller går gjennom tonelinjen på klokken i Worker og sender hver tone til bussen. Akkordpanelet henter grepene sine fra workerne som søker etter grep.',
+    'En spiller går gjennom tonelinjen på klokken i Worker og sender hver tone til bussen. Akkordpanelet henter grepene sine fra workerne som søker etter grep. Den felles volumkontrollen i React åpner en MUI-popover ved knappen; glidebryteren og demping oppdaterer avspillingsvolumet i Redux.',
   'Easy and Pro mode':
     'Et filter i spilleren beholder bare akkordene mens Easy er på. En sang uten akkorder spilles hel.',
   'Song links':
