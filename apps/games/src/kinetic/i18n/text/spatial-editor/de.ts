@@ -11,7 +11,8 @@ const de: SpatialEditorText = {
   },
   fields: { x: 'X', y: 'Y', z: 'Z (Tiefe)', yaw: 'Gieren', pitch: 'Nicken', roll: 'Rollen' },
   fieldErrors: { number: 'Geben Sie eine Zahl ein.', range: 'Geben Sie einen Wert von {min} bis {max} ein.' },
-  heightHandle: 'Ziehe X, Y oder Z am gewählten Teil, um es entlang einer Achse zu bewegen. Umschalt + Mausrad ändert die Höhe.',
+  heightHandle:
+    'Ziehe X, Y oder Z am gewählten Teil, um es entlang einer Achse zu bewegen. Umschalt + Mausrad ändert die Höhe.',
   depthCut: 'Tiefenschnitt',
   describe: '{name}: Höhe {height}, Tiefe {depth}, Richtung: {direction}.',
   upright: 'senkrecht nach oben oder unten',
