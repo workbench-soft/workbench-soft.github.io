@@ -21,6 +21,7 @@ describe('W02 append-only exact legacy revisions', () => {
         continue;
       const variant = exactLegacyVariant(puzzle);
       if (!variant) {
+        expect(variants.has(puzzle.level.title + suffix)).toBe(false);
         unresolved.push(authoredId(index));
         continue;
       }
