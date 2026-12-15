@@ -16,7 +16,7 @@ export function remainingPulseTicks(items: Body[], id: string): number {
 /** Restore the remaining samples, including a press queued before the next tick. */
 export function restorePulseButton(items: Body[], id: string, ticks: number) {
   if (!Number.isInteger(ticks) || ticks < 0 || ticks > BUTTON_PULSE_TICKS) {
-    throw Error('Invalid pulse button countdown');
+    throw Error('invalid-pulse-button-countdown');
   }
   if (!ticks) {
     pulses.get(items)?.delete(id);
