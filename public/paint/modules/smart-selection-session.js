@@ -21,6 +21,7 @@ export function createSmartSelectionSession(ports) {
     workers.reset();
   }
   function start(point, w, h, method, result) {
+    if (active !== null) reset();
     const id = ports.nextRequest();
     const { version, layerId } = ports.read();
     const key = version + ':' + layerId;
