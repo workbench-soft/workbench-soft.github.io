@@ -23,7 +23,7 @@ const features: Arch['features'] = {
   'Kinetic first-run choices':
     'El inicio abre la práctica, la campaña o un taller privado editable. Los enlaces directos omiten la selección y un error de creación conserva el diseño anterior.',
   'Kinetic sound mixer':
-    'El menú y el taller tienen listas de reproducción distintas. En ambos puedes silenciar la música con la nota o ajustar el volumen con el control deslizante.',
+    'Cada una de las cinco campañas tiene su propia lista de reproducción a partir de 48 grabaciones. El menú y el taller libre conservan sus listas. Usa la nota musical o el control deslizante para silenciar o ajustar la música.',
   'Kinetic friction clutches':
     'El motor físico limita el par transmitido por cada correa en el eje del embrague; la sobrecarga permite el deslizamiento y el desacoplamiento elimina la unión.',
   'Kinetic mechanical parts':
