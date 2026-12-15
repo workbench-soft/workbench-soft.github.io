@@ -148,7 +148,8 @@ Spec: [P04](../../../specs/kinetic-studio/01-product.md).
 ## Kinetic sound mixer
 
 - **Behavior:** local master/effects/music levels control material impacts,
-  powered-device loops, brief edit/signal feedback and optional original music.
+  powered-device loops, brief edit/signal feedback and recorded music.
+  Each authored campaign rotates its own share of the 48 soundtrack recordings.
 - **Where:** Sound in the Kinetic inspector, with keyboard and touch sliders,
   a quiet preview and explicit Retry, in shared rooms and local/offline projects.
 - **Feedback:** playback and saved-settings messages are separate. Unavailable,

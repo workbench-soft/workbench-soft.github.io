@@ -13,10 +13,10 @@ Example workshops are copied into new rooms. A failed room request keeps the cur
 
 ## Set Kinetic sound
 
-1. Press the note button in the menu or workshop to turn on music. Use the slider beside it to change the volume.
-2. Open a project to hear the workshop playlist fade in. Starting or pausing the machine keeps the workshop music playing.
+1. Open the note button in the menu or workshop to reveal the music slider and mute toggle.
+2. Open an authored campaign to hear its own rotating playlist. Free workshops retain their existing playlist. Moving between missions in one campaign keeps the music playing; switching campaigns fades into the new playlist.
 3. Open Sound in the inspector to set Master and Effects. Use Preview sound to hear those levels while editing or paused.
-4. Press the note button again to mute music. Press it once more to restore the previous music level.
+4. Use the mute toggle to silence music or restore the previous music level.
 5. Reload to restore the settings. A gesture can be required before the browser plays audio.
 
 When sound effects fail to start, use Retry in the inspector. See the
