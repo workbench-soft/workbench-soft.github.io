@@ -30,7 +30,7 @@
         "features": [
           {
             "name": "Coffee guide",
-            "text": "Cappuccino with chocolate and latte hearts, tulips and leaves, for 1 or 2 cups. Painted steps, timers and saved ticks guide each drink. Cup angle and jug height appear on pour steps. Circle and heart steps have muted loop videos; the other 33 scenes have pictures."
+            "text": "Cappuccino with chocolate and latte hearts, tulips and leaves, for 1 or 2 cups. Painted steps, timers and saved ticks guide each drink. Cup angle and jug height appear on pour steps. Circle and heart steps have muted loop videos; the other 33 scenes have pictures. On native devices, each timer gives at most one haptic signal per start: success when the target window is first observed, or a warning if a delayed update skips past it. The web guide keeps its visual and accessible phase status."
           },
           {
             "name": "Releases and updates",
