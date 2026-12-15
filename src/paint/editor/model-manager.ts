@@ -12,7 +12,7 @@ import { upscaleModels, modelLabels, runtimeFiles, modelHeaders } from '../../..
 import { createModelInventory } from '../engine/model-inventory-controller.js';
 import { createModelOperations } from '../engine/model-operation.js';
 import { persistModels } from '../engine/model-persistence.js';
-import { downloadModels } from '../engine/model-download.js';
+import { downloadModelsOnDemand } from './model-download-action.js';
 import { removeModelOnDemand } from './model-removal-action.js';
 
 export function modelAction(row: UpscaleModelRow) {
@@ -29,7 +29,7 @@ export function requestModelPersistence() {
 }
 
 export function prepareModels(ids: readonly string[]) {
-  return downloadModels(ids, models.modelCatalogue, models.modelOperations, models.modelStoragePorts);
+  return downloadModelsOnDemand(ids, models.modelCatalogue, models.modelOperations, models.modelStoragePorts);
 }
 
 export function removeCachedModel(id: string) {
