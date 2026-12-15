@@ -422,4 +422,3 @@ Spec: [Kinetic mechanisms](../specs/kinetic-studio/02-mechanisms.md),
 ## Paint P26 retouch stroke efficiency
 
 A retouch brush set to zero strength leaves pixels and selection unchanged without reading a raster patch. Spot Healing, Smoothing and Dodge/Burn reuse the same bounded adapter; this does not represent final P26 device acceptance.
-
