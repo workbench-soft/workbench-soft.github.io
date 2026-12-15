@@ -673,3 +673,13 @@ The studio needed one public site for its apps and their installers.
 
 - **What** the "Check" step now says that data colors and brand art may be
   listed as raw color exceptions with a written reason, in all 9 languages.
+
+### 2026-12-15 Workspace commit quality guide
+
+- **What** the workspace guide and documentation index in all nine languages
+  describe local formatting, the planned API commit trigger, scoped lint,
+  safe fixes and main Checks/AutoHeal fallback.
+- **Status** distinguish existing local formatting from planned cloud and
+  lint coverage. Publish no private source or infrastructure details.
+- **Verification** retain guide routes and locale parity; check the actual
+  published page after the Pages deployment.
