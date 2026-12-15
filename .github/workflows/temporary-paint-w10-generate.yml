@@ -17,7 +17,7 @@ jobs:
       - name: Generate exact public Paint assets
         run: |
           mise x -- pnpm install --frozen-lockfile
-          mise x -- pnpm exec oxfmt src/paint/engine/smart-selection-session.ts src/paint/engine/layer-list.ts src/paint/editor/export.ts src/paint/engine-bundle.test.ts src/paint/editor/model-manager.ts src/paint/editor/model-removal-action.ts src/paint/engine/model-removal.ts src/paint/model-removal-on-demand.test.ts docs/paint-editor-endurance.md
+          mise x -- pnpm exec oxfmt src/paint/engine/smart-selection-session.ts src/paint/engine/layer-list.ts src/paint/editor/export.ts src/paint/engine-bundle.test.ts src/paint/editor/model-manager.ts src/paint/editor/upscale-dialog.ts src/paint/editor/model-removal-action.ts src/paint/engine/model-removal.ts src/paint/model-removal-on-demand.test.ts docs/paint-editor-endurance.md
           mise x -- pnpm paint:engine
       - name: Record changed generated assets and hashes
         run: |
@@ -40,5 +40,5 @@ jobs:
         run: mise x -- node --input-type=module -e "import {readFileSync} from 'node:fs'; import {gzipSync} from 'node:zlib'; console.log('W10_NODE_GZIP',gzipSync(readFileSync('public/paint/editor-engine.js')).length)"
       - name: Verify source and generated asset boundaries
         run: |
-          mise x -- pnpm exec oxfmt --check src/paint/engine/smart-selection-session.ts src/paint/engine/layer-list.ts src/paint/editor/export.ts src/paint/engine-bundle.test.ts src/paint/editor/model-manager.ts src/paint/editor/model-removal-action.ts src/paint/engine/model-removal.ts src/paint/model-removal-on-demand.test.ts docs/paint-editor-endurance.md
+          mise x -- pnpm exec oxfmt --check src/paint/engine/smart-selection-session.ts src/paint/engine/layer-list.ts src/paint/editor/export.ts src/paint/engine-bundle.test.ts src/paint/editor/model-manager.ts src/paint/editor/upscale-dialog.ts src/paint/editor/model-removal-action.ts src/paint/engine/model-removal.ts src/paint/model-removal-on-demand.test.ts docs/paint-editor-endurance.md
           mise x -- pnpm exec vitest run src/paint/module-boundaries.test.ts src/paint/engine-bundle.test.ts src/paint/smart-selection-messageerror.test.ts src/paint/model-removal-on-demand.test.ts src/paint/model-operations.test.ts src/paint/editor/download-blob.test.ts src/paint/engine/export-image.test.ts src/paint/engine/export-job.test.ts
