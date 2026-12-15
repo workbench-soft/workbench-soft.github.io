@@ -14,8 +14,24 @@ Print Test sender og registrerer prøveutskrift. Print Rest sender resterende ko
 
 ## Commit-kvalitet: formatering og lint
 
-Lokale Git-commits bruker allerede en felles pre-commit-hook for klargjorte filer med formatterversjon og konfigurasjon fastsatt i hvert repo. Commits via GitHub API eller nettsiden kjører ikke denne hooken.
+Den felles lokale hooken formaterer klargjorte filer og kjører deretter
+avgrenset lint når repoet låser adapteren og oppfører den i lint-oppgaven:
+Ruff for Python, Oxlint for støttede JavaScript- og TypeScript-filer,
+ShellCheck for shell-filer som er uttrykkelig oppført i mise-lint-oppgaven,
+og markdownlint-cli2 for klargjorte `.md`- og `.mdx`-filer når verktøyet
+er låst og deklarert der. Bare nøyaktige filbaner kontrolleres, automatiske
+lint-rettinger brukes ikke, og kjøretiden er begrenset. Blandede web- og
+Markdown-endringer kjører begge relevante kontroller. Adaptere som ikke
+støttes, blir i Main Checks.
 
-En felles API-commit-operasjon skal formatere endrede filer før commit. Samme utløser skal kjøre aktuelle lint-regler, bruke bare godkjente sikre rettelser og deretter formatere og kontrollere på nytt. Andre funn sendes til agenten som skrev koden. Urelaterte filer endres ikke, og hele prosjektet kontrolleres ikke før hver commit.
+En executor i en betrodd checkout lar skyagenter med godkjent shell kjøre de
+samme formaterings- og lint-verktøyene for nøyaktige filbaner. Den må bare
+brukes med betrodd repo-konfigurasjon. Økter som bare har en connector, kan
+ikke kjøre lokale verktøy.
 
-Main Checks og AutoHeal er fortsatt sikkerhetsnettet ved direkte API- eller nettendringer og utilgjengelige verktøy. Full lint, tester og publiseringskrav beholdes på main, uten venting på valgfri PR-CI. Den lokale formateringshooken finnes; skyintegrasjon, filavgrenset lint og dekning av alle klienter er under innføring.
+Commits via GitHub API eller nettsiden omgår fortsatt den lokale hooken.
+Det finnes ennå ingen serverbasert API-operasjon for å opprette commits.
+Main Checks og AutoHeal er fortsatt sikkerhetsnettet for direkte API- eller
+webendringer, adaptere som ikke støttes og verktøy som ikke er tilgjengelige.
+Full prosjekt-lint, tester og publiseringskrav forblir på main; dekning av
+alle repoer og AutoHeal-paritet rulles fortsatt ut.

@@ -14,8 +14,26 @@ Print Test envía y registra una prueba. Print Rest envía las copias pendientes
 
 ## Calidad de los commits: formato y lint
 
-Los commits locales de Git ya usan un hook pre-commit común para los archivos preparados, con la versión y configuración del formateador fijadas en cada repositorio. Los commits mediante la API de GitHub o la web no ejecutan ese hook.
+El hook local compartido formatea los archivos preparados y después ejecuta
+lint acotado cuando el repositorio fija el adaptador y lo declara en su tarea
+lint: Ruff para Python, Oxlint para archivos compatibles de JavaScript y
+TypeScript, ShellCheck para los archivos shell enumerados explícitamente en
+la tarea lint de mise y markdownlint-cli2 para archivos `.md` y `.mdx`
+preparados si la herramienta está fijada y declarada en esa tarea. Solo
+comprueba rutas exactas, no aplica correcciones automáticas de lint y usa un
+límite de tiempo. Los cambios mixtos de web y Markdown ejecutan ambas
+comprobaciones pertinentes. Los adaptadores no compatibles permanecen en Main Checks.
 
-Se está incorporando una operación común de commit mediante API que formatea los archivos modificados antes del commit. El mismo disparador ejecutará las reglas de lint aplicables, usará solo correcciones seguras autorizadas y volverá a formatear y comprobar. Los demás diagnósticos se devuelven al agente autor. No se modifican archivos ajenos ni se verifica todo el proyecto antes de cada commit.
+Un ejecutor basado en un checkout de confianza permite que los agentes en la
+nube con una shell autorizada usen las mismas herramientas de formato y lint
+para rutas exactas. Solo debe usarse con configuración de repositorio de
+confianza. Las sesiones que solo tienen un conector no pueden ejecutar
+herramientas locales.
 
-Main Checks y AutoHeal siguen siendo la protección para cambios directos mediante API o web y herramientas no disponibles. El lint completo, las pruebas y las condiciones de publicación permanecen en main, sin espera por CI opcional de PR. El hook local existe; la integración cloud, el lint acotado y la cobertura de todos los clientes siguen en desarrollo.
+Los commits mediante la API de GitHub o la web siguen omitiendo el hook local.
+Todavía no hay una operación de servidor para crear commits mediante API.
+Main Checks y AutoHeal siguen siendo la protección para cambios directos por
+API o web, adaptadores no compatibles y herramientas no disponibles. El lint
+completo del proyecto, las pruebas y las condiciones de publicación permanecen
+en main; la cobertura de todos los repositorios y la paridad con AutoHeal
+siguen desplegándose.

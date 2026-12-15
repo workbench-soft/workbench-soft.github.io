@@ -14,8 +14,19 @@ Print Test 提交并记录试印；Print Rest 提交已记录试印的剩余份�
 
 ## 提交质量：格式化与 lint
 
-本地 Git 提交已使用共享 pre-commit hook，按各仓库固定的格式化工具版本和配置处理暂存文件。通过 GitHub API 或网页提交不会触发该 hook。
+共享本地 hook 会先格式化暂存文件，然后仅在仓库固定相应适配器并在
+lint 任务中声明时运行范围受限的 lint：Python 使用 Ruff，符合条件的
+JavaScript/TypeScript 使用 Oxlint，mise lint 任务明确列出的 shell
+文件使用 ShellCheck；若 markdownlint-cli2 已固定并在该任务中声明，
+则检查暂存的 `.md` 和 `.mdx` 文件。检查只传入精确路径，不应用
+lint 自动修复，并设置执行时限。web 与 Markdown 同时变更时会运行
+两项适用检查。尚不支持的适配器仍由 main Checks 检查。
 
-计划提供统一的 API 提交操作，在写入提交前格式化变更文件。同一触发机制还将运行适用的 lint 规则，仅应用获准的安全修复，然后再次格式化和检查。其他诊断交给编写代码的代理。不修改无关文件，也不在每次提交前执行全项目检查。
+可信 checkout 执行器允许拥有授权 shell 的云端代理对精确路径运行
+相同的格式化和 lint 工具。只能在可信的仓库配置下使用。仅有连接器
+权限的会话无法执行本地工具。
 
-Main Checks 和 AutoHeal 仍为直接 API 或网页修改以及工具不可用的情况提供保障。完整 lint、测试和发布门槛保留在 main，不增加等待可选 PR CI 的步骤。本地格式化 hook 已存在；云端集成、限定文件范围的 lint 及所有客户端覆盖仍在实施中。
+通过 GitHub API 或网页创建的提交仍会绕过本地 hook。目前尚无服务端
+API 提交操作。Main Checks 和 AutoHeal 仍负责保护直接 API/网页修改、
+不支持的适配器以及不可用的工具。完整项目 lint、测试和发布门槛仍
+保留在 main；所有仓库的覆盖和 AutoHeal 一致性仍在逐步部署。
