@@ -24,7 +24,6 @@ In Catalog Settings Claude Code (Standard), angemeldetes OpenAI Codex CLI oder O
 
 Settings → Google accounts öffnet die Anmeldung im gemeinsamen Browser. Liste aktualisieren, verbundenes Konto und Gemini oder Flow auswählen. Disconnect entfernt die lokale Verbindung. Bei nicht verfügbarem Konto stoppt die explizite Generierung statt die Identität zu wechseln. Ein kompatibler authentifizierter Dienst ist erforderlich; Konten werden nicht automatisch verbunden.
 
-
 ## Songwriting und Textprüfung
 
 **Neuer Song** beginnt mit einer Idee oder Kurzgeschichte. Sprache, Reim, Rhythmus, Struktur, Notizen und optional ein Referenzsong können angegeben werden. Dessen Sprache, Abschnitte und Bedeutung dienen als Orientierung; der Originaltext wird nicht kopiert. Der Entwurf enthält Titel, Text, Prüfergebnis und einen Klangvorschlag. Write again erstellt einen neuen Entwurf.

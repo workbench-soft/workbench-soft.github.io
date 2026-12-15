@@ -24,7 +24,6 @@ En Catalog Settings elige Claude Code (predeterminado), OpenAI Codex CLI con ses
 
 Settings → Google accounts abre el inicio de sesión en el navegador compartido. Actualiza, elige una cuenta vinculada y Gemini o Flow. Disconnect elimina el vínculo local. Si la cuenta no está disponible, la generación explícita se detiene en vez de cambiar de identidad. Requiere servicio compatible autenticado; no se vinculan cuentas automáticamente.
 
-
 ## Composición y revisión de letras
 
 **Nueva canción** parte de una idea o un relato breve. Se puede indicar idioma, rima, ritmo, estructura, notas y una canción de referencia opcional. Su idioma, secciones y significado orientan la escritura, pero no se copian sus letras. El borrador incluye título, letra, revisión y sonido sugerido. Write again crea otro borrador.

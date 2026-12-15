@@ -24,7 +24,6 @@ Velg Claude Code (standard), innlogget OpenAI Codex CLI eller OpenRouter i Catal
 
 Settings → Google accounts åpner innlogging i felles nettleser. Oppdater listen, velg tilkoblet konto og Gemini eller Flow. Disconnect fjerner lokal kobling. Hvis kontoen er utilgjengelig, stopper eksplisitt generering i stedet for å bytte identitet. Krever kompatibel autentisert tjeneste; kontoer kobles ikke automatisk.
 
-
 ## Låtskriving og tekstgjennomgang
 
 **Ny sang** starter med en idé eller kort historie. Du kan angi språk, rim, rytme, struktur, notater og en valgfri referansesang. Språk, deler og mening i referansen veileder skrivingen, men teksten kopieres ikke. Utkastet inneholder tittel, tekst, gjennomgang og foreslått lyd. Write again lager et nytt utkast.

@@ -426,7 +426,6 @@ Spec: [Kinetic mechanisms](../specs/kinetic-studio/02-mechanisms.md),
 
 A retouch brush set to zero strength leaves pixels and selection unchanged without reading a raster patch. Spot Healing, Smoothing and Dodge/Burn reuse the same bounded adapter; this does not represent final P26 device acceptance.
 
-
 ## Songfactory catalog authoring
 
 The internal Songfactory catalog can draft a new song from an idea or short story, optionally guided by a reference song without copying its lyrics. A style picker can use another catalog song, a saved named style or an AI-suggested style. Draft creation does not spend Suno credits; generating takes remains an explicit action.
