@@ -60,7 +60,7 @@ it('renders and clears the Inpaint preview through its owner document', async ()
     1,
     1,
   ) as unknown as ImageData;
-  let preview: { apply(): void } | null = null;
+  const previews: { apply(): void }[] = [];
   const updates: Array<{ status: string; hasPreview: boolean }> = [];
   const pending = reviewInpaint({
     original,
@@ -69,7 +69,7 @@ it('renders and clears the Inpaint preview through its owner document', async ()
     signal: new AbortController().signal,
     ownerDocument,
   }, 'en', (value, status) => {
-    if (value) preview = value;
+    if (value) previews.push(value);
     updates.push({ status, hasPreview: Boolean(value) });
   });
 
@@ -79,7 +79,7 @@ it('renders and clears the Inpaint preview through its owner document', async ()
   expect(beforeImage.src).toBe('data:image/png;base64,preview');
   expect(afterImage.src).toBe('data:image/png;base64,preview');
   expect(applyButton.focus).toHaveBeenCalledOnce();
-  preview?.apply();
+  previews[0]?.apply();
 
   await expect(pending).resolves.toBe(true);
   expect(panel.hidden).toBe(true);
