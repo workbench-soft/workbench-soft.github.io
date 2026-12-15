@@ -195,7 +195,7 @@
 
 ### SW-B02: Convex support placement tolerance (package B)
 
-- **State:** planned. Depends on SW-B01 and the strict prism contact query.
+- **State:** implemented in [#2375](https://github.com/workbench-soft/workbench-soft.github.io/pull/2375). Pinned Oxfmt and Oxlint passed on all three changed TypeScript files. Nine isolated Node regression tests passed (four new and five SW-B01). Full Vitest, build and production remain unverified.
 - **Contract:** apply the same 0.5 px placement inset to a single convex ramp or authored polygon in its local frame. Move its unit face planes inward, and use a verified interior point of the resulting core for containment checks. Retain exact contact if the core is empty or too thin.
 - **Paths:** `apps/games/src/shared/spatial-stroke/stroke-prism-overlap.ts`, `stroke-terrain-contact.ts` and `stroke-prism-tolerance.test.ts`. Test sloping support contact, depth tolerance, reversed polygon winding, buried and thin barriers, and an arc-sector seam.
 - **Limits:** strict geometry queries and physical colliders remain unchanged. Composed arc sectors keep exact contact to avoid opening artificial seams. Socket and inter-stroke contact policy, live editor and persistence remain separate.

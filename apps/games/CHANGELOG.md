@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Kinetic internal: apply stroke placement tolerance to convex ramps and polygon supports without opening artificial arc seams.
+
 - Kinetic internal: accept shallow contact with rectangular supports during stroke placement while preserving exact physical geometry and thin barriers.
 
 - Kinetic: enable the named-port SET/RESET latch in spatial worlds, retaining output and provenance across restored simulations.
