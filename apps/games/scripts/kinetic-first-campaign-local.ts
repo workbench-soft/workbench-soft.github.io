@@ -7,6 +7,7 @@ import { openPanel, paint } from './kinetic-panel-smoke-support.ts';
 import { localRunDraft } from './kinetic-run-storage-support.ts';
 import { verifyLocalCampaignRun } from './kinetic-first-campaign-local-run.ts';
 import { installCampaignProfile } from './kinetic-first-campaign-profile.ts';
+import { localCommit } from './kinetic-local-commit-support.ts';
 
 export async function firstCampaignLocalTouch(browser: Browser, origin: string) {
   const { first, level, kind } = firstCampaignFixture();
@@ -52,9 +53,7 @@ export async function firstCampaignLocalTouch(browser: Browser, origin: string) 
     await touchDrag(page, from, to, false, async () => {
       assert.deepEqual(await localRunDraft(page), initial, 'Preview movement does not save');
     });
-    await localSaved(page);
-    const placed = await localRunDraft(page);
-    assert.equal(placed.revision, initial.revision + 1);
+    const placed = await localCommit(page, initial.revision + 1, 'placement');
     assert.equal(placed.backup.design.parts.length, initial.backup.design.parts.length + 1);
     const part = placed.backup.design.parts.find(
       (item) => !initial.backup.design.parts.some((old) => old.id === item.id),
@@ -74,9 +73,7 @@ export async function firstCampaignLocalTouch(browser: Browser, origin: string) 
     await touchDrag(page, at, target, false, async () => {
       assert.deepEqual(await localRunDraft(page), placed, 'Movement is only a preview until release');
     });
-    await localSaved(page);
-    const moved = await localRunDraft(page);
-    assert.equal(moved.revision, placed.revision + 1);
+    const moved = await localCommit(page, placed.revision + 1, 'movement');
     const saved = moved.backup.design.parts.find((item) => item.id === part.id);
     assert.ok(saved && Math.hypot(saved.x - part.x, saved.y - part.y) > 10);
     assert.equal(moved.backup.design.parts.length, placed.backup.design.parts.length);
