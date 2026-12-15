@@ -5,7 +5,6 @@ import { fileURLToPath } from 'node:url';
 // owner-document adapters have no allowance; every remaining count must shrink
 // when its adapter is migrated. Local model parameters are not browser globals.
 const legacy: Readonly<Record<string, number>> = {
-  'inpaint-preview.ts': 5,
 };
 
 export const ambientCompilerOptions = {
