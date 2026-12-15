@@ -1,7 +1,8 @@
 import type { Quat } from '../machine-space.ts';
-import { add, cross, dot, length, mulQuat, sub, turn, type V3 } from '../machine-tunnel-frame.ts';
+import { cross, dot, length, sub, type V3 } from '../machine-tunnel-frame.ts';
 import type { OrientedBox } from '../spatial/oriented-overlap.ts';
 import type { StrokeMesh } from './stroke-mesh.ts';
+import { meshEnclosesPoint, meshInFrame } from './stroke-volume-frame.ts';
 
 type Triangle = readonly [V3, V3, V3];
 const AXES: readonly V3[] = [
@@ -39,12 +40,6 @@ function triangleHitsBox(triangle: Triangle, half: V3): boolean {
   return true;
 }
 
-/** Signed solid angle at the box centre; a closed outward mesh encloses 4 pi steradians. */
-function solidAngle([a, b, c]: Triangle): number {
-  const [la, lb, lc] = [length(a), length(b), length(c)];
-  return 2 * Math.atan2(dot(a, cross(b, c)), la * lb * lc + dot(a, b) * lc + dot(b, c) * la + dot(c, a) * lb);
-}
-
 /**
  * Contact-inclusive overlap with a closed compiled stroke, in physics coordinates.
  * Inputs have unit quaternions and positive box extents. The caller applies placement tolerance.
@@ -52,22 +47,13 @@ function solidAngle([a, b, c]: Triangle): number {
  */
 export function strokeBoxOverlap(mesh: StrokeMesh, origin: V3, pose: Quat, box: OrientedBox): boolean {
   const { x, y, z, w } = box.q;
-  const inverse: Quat = [-x, -y, -z, w];
-  const rotation = mulQuat(inverse, pose);
-  const offset = turn(inverse, sub(origin, [box.center.x, box.center.y, box.center.z]));
   const half: V3 = [box.half.x, box.half.y, box.half.z];
-  const points: V3[] = [];
-  for (let i = 0; i < mesh.vertices.length; i += 3) {
-    const point: V3 = [mesh.vertices[i], mesh.vertices[i + 1], mesh.vertices[i + 2]];
-    points.push(add(offset, turn(rotation, point)));
-  }
+  const points = meshInFrame(mesh, origin, pose, [box.center.x, box.center.y, box.center.z], [x, y, z, w]);
   if (AXES.some((axis) => separated(points, axis, half))) return false;
-  let winding = 0;
   for (let i = 0; i < mesh.indices.length; i += 3) {
     const triangle: Triangle = [points[mesh.indices[i]], points[mesh.indices[i + 1]], points[mesh.indices[i + 2]]];
     if (triangleHitsBox(triangle, half)) return true;
-    winding += solidAngle(triangle);
   }
   // No surface crosses the box, but its whole volume may be buried inside the stroke.
-  return Math.abs(winding) > 2 * Math.PI;
+  return meshEnclosesPoint(points, mesh.indices, [0, 0, 0]);
 }
