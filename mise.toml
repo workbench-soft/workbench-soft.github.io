@@ -34,7 +34,7 @@ run = "pnpm format"
 
 [tasks.test]
 description = "Check that each language catalog matches English"
-run = "pnpm test"
+run = ["pnpm test", "node --test scripts/docs-build-check.test.mjs"]
 
 [tasks.e2e]
 description = "Build the site and run discovery and runner page browser journeys"
