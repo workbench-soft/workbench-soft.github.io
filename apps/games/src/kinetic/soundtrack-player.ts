@@ -1,25 +1,31 @@
 import type { SoundtrackMode } from './soundtrack-manifest.ts';
-import { CONTROL_FADE, scheduleTrack, SoundtrackMix } from './soundtrack-mix.ts';
+import { CONTROL_FADE, SoundtrackMix } from './soundtrack-mix.ts';
 import { SoundtrackQueue } from './soundtrack-queue.ts';
+import { SoundtrackTracks } from './soundtrack-tracks.ts';
 import { closeSoundContext } from './sound-runtime.ts';
-
-type Track = ReturnType<typeof scheduleTrack>;
 
 export class SoundtrackPlayer {
   private mix?: SoundtrackMix;
-  private current?: Track;
   private pending = false;
-  private readonly queue: SoundtrackQueue;
+  private queue: SoundtrackQueue;
+  private readonly tracks: SoundtrackTracks;
   private volume = 0;
   private foreground = true;
   private leaving = false;
   private clock?: ReturnType<typeof setInterval>;
 
-  constructor(
-    mode: SoundtrackMode,
-    private readonly onPlaying: (playing: boolean) => void,
-  ) {
+  constructor(mode: SoundtrackMode, onPlaying: (playing: boolean) => void) {
     this.queue = new SoundtrackQueue(mode);
+    this.tracks = new SoundtrackTracks(onPlaying);
+  }
+
+  setMode(mode: SoundtrackMode) {
+    if (mode === this.queue.mode || this.queue.request.signal.aborted) return;
+    this.queue.request.abort();
+    this.queue = new SoundtrackQueue(mode);
+    this.pending = false;
+    this.tracks.fadeOut();
+    this.pump();
   }
 
   unlock() {
@@ -46,7 +52,7 @@ export class SoundtrackPlayer {
   }
 
   fadeForNavigation() {
-    if (!this.current || !this.volume || !this.foreground || this.leaving) return;
+    if (!this.tracks.playing || !this.volume || !this.foreground || this.leaving) return;
     this.leaving = true;
     this.sync();
     return CONTROL_FADE * 1000;
@@ -64,31 +70,24 @@ export class SoundtrackPlayer {
     if (!context || context.state !== 'running' || !this.volume || !this.foreground || this.leaving) return;
     this.mix?.set(this.volume);
     this.clock ??= setInterval(() => this.pump(), 500);
-    if (this.pending || (this.current && this.current.end - context.currentTime > 20)) return;
+    if (this.pending || !this.tracks.needsNext(context.currentTime)) return;
+    const queue = this.queue;
     this.pending = true;
     const settled = () => {
+      if (this.queue !== queue) return;
       this.pending = false;
-      if (!this.current) {
+      if (!this.tracks.playing) {
         clearInterval(this.clock);
         this.clock = undefined;
       }
     };
-    void this.enqueue(context).then(settled, settled);
+    void this.enqueue(context, queue).then(settled, settled);
   }
 
-  private async enqueue(context: AudioContext) {
-    const buffer = await this.queue.next(context);
-    if (!buffer || this.queue.request.signal.aborted) return;
-    const previous = this.current;
-    const at = Math.max(context.currentTime + 0.03, previous ? previous.end - previous.fade : 0);
-    const track = scheduleTrack(context, this.mix!.gain, buffer, at, () => {
-      if (this.current === track) {
-        this.current = undefined;
-        this.onPlaying(false);
-      }
-    });
-    this.current = track;
-    if (!previous) this.onPlaying(true);
+  private async enqueue(context: AudioContext, queue: SoundtrackQueue) {
+    const buffer = await queue.next(context);
+    if (!buffer || queue.request.signal.aborted || this.queue !== queue) return;
+    this.tracks.schedule(context, this.mix!.gain, buffer);
   }
 
   dispose() {

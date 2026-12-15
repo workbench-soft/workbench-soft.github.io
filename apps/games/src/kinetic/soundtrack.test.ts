@@ -39,6 +39,7 @@ describe('Kinetic soundtrack', () => {
     const level = gain();
     const voice = {
       start: vi.fn<AudioBufferSourceNode['start']>(),
+      stop: vi.fn<AudioBufferSourceNode['stop']>(),
       connect: vi.fn<() => typeof level>(() => level),
       addEventListener: vi.fn<AudioBufferSourceNode['addEventListener']>(),
     };
@@ -56,5 +57,19 @@ describe('Kinetic soundtrack', () => {
     ]);
     scheduleTrack(context, output, buffer, track.end - track.fade);
     expect(voice.start.mock.calls).toEqual([[4], [6]]);
+  });
+
+  it('cancels a queued future track before it starts when the campaign changes', () => {
+    const level = gain();
+    const voice = {
+      start: vi.fn<AudioBufferSourceNode['start']>(),
+      stop: vi.fn<AudioBufferSourceNode['stop']>(),
+      connect: vi.fn<() => typeof level>(() => level),
+      addEventListener: vi.fn<AudioBufferSourceNode['addEventListener']>(),
+    };
+    const context = { currentTime: 2, createGain: () => level, createBufferSource: () => voice };
+    const track = scheduleTrack(context as unknown as AudioContext, gain() as unknown as GainNode, { duration: 10 } as AudioBuffer, 5);
+    track.fadeOut();
+    expect(voice.stop).toHaveBeenCalledWith(2);
   });
 });

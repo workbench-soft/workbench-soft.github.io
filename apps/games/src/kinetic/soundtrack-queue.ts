@@ -5,7 +5,7 @@ export class SoundtrackQueue {
   private index = 0;
   readonly request = new AbortController();
 
-  constructor(private readonly mode: SoundtrackMode) {}
+  constructor(readonly mode: SoundtrackMode) {}
 
   async next(context: AudioContext) {
     const { signal } = this.request;

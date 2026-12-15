@@ -28,7 +28,11 @@ Muted effects skip audio selectors while still draining old contacts. A
 music-only run supplies an empty fresh frame to the same engine lifecycle.
 
 No sound preference or synthesized audio enters room storage or the protocol.
-The CDN soundtrack uses an independent gain ramp and plays one playlist per view.
+The CDN soundtrack uses an independent gain ramp. The accepted mission level
+selects one of five authored campaign playlists; other workshops and the menu
+keep their original lists. Composition pairs from the existing 48 recordings
+are allocated deterministically without overlap between campaigns. Switching
+campaigns aborts the previous queue and fades or cancels its active voices.
 It shares the device-local music and master levels. During playback the workshop
 mutes its synthesized score, which remains available when recordings cannot play.
 The additive observations leave old clients, saves and deterministic replay

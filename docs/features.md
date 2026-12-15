@@ -175,8 +175,11 @@ The Sound inspector provides local master, effects and music levels, a quiet
 preview and Retry. Audio starts muted and requires a gesture after reload;
 pause, reset, disconnect and background transitions release active sounds.
 
-The main menu and workshop rotate distinct soundtracks with fades. Both provide
-a note button and music slider without opening settings.
+Each of the five authored campaigns rotates its own selection of the 48
+soundtrack recordings, without overlap between campaigns. The main menu and
+free workshop retain their playlists. Music continues within a campaign and
+fades when the player changes campaigns. The note button and music slider
+remain available without opening settings.
 
 Guide: [sound](../apps/games/docs/kinetic-audio.md).
 Spec: [Kinetic soundtrack](../specs/kinetic-studio/soundtrack.md).

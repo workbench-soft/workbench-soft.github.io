@@ -12,8 +12,13 @@ music slider and a separate mute toggle underneath. Click the note again, click
 outside or press Escape to close the panel. Opening it does not change music.
 The mute toggle remembers the last audible music level. Turning on music from the
 quick control also enables the sound mixer if it was off. Pause and reset keep
-the workshop soundtrack playing. The menu and workshop each rotate their own
-recordings from the Cloudflare CDN. The browser starts music after interaction.
+the workshop soundtrack playing. Each authored campaign rotates its own share
+of the 48 recordings, with both takes of a composition assigned together.
+The five campaign playlists contain 10, 10, 10, 10 and 8 recordings when all
+24 pairs are available. The menu, free workshop and generated missions retain
+their existing playlists. Switching campaigns fades the old voices and loads
+the next list; moving within a campaign does not restart music. The recordings
+come from the Cloudflare CDN, and the browser starts music after interaction.
 When a recording is unavailable during a workshop run, the original quiet phrase
 can play locally.
 
