@@ -13,8 +13,10 @@ const flat = () => testRaster(() => [100, 120, 140, 255]);
 describe('Paint P26 zero-strength retouch session', () => {
   it('avoids every pixel read, selection read and write for inactive strengths', () => {
     const kinds = [
-      (raster: ReturnType<typeof flat>, mask: ReturnType<typeof testRaster>, strength: number) =>
-        applyRetouchRasterDab(raster, { ...settings, strength, ev: strength, tone: 'all' }, 0, applyExposureDab, mask),
+      (raster: ReturnType<typeof flat>, mask: ReturnType<typeof testRaster>, strength: number) => {
+        const exposure = { ...settings, strength, ev: strength, tone: 'all' as const };
+        return applyRetouchRasterDab(raster, exposure, 0, applyExposureDab, mask);
+      },
       (raster: ReturnType<typeof flat>, mask: ReturnType<typeof testRaster>, strength: number) =>
         applyRetouchRasterDab(raster, { ...settings, strength }, 1, applySmoothingDab, mask),
       (raster: ReturnType<typeof flat>, mask: ReturnType<typeof testRaster>, strength: number) =>
