@@ -3,8 +3,7 @@ import { createSmartWorkerSession } from './smart-worker-session.js';
 import type { SmartPoint, SmartResult, SmartSessionPorts, SmartWorker } from './smart-selection-session-types.js';
 export function createSmartSelectionSession<Timer>(ports: SmartSessionPorts<Timer>) {
   const workers = createSmartWorkerSession(ports.worker);
-  let timer: Timer | null = null;
-  let active: number | null = null;
+  let timer: Timer | null = null, active: number | null = null;
   function clearTimer() {
     if (timer !== null) ports.clearTimer(timer);
     timer = null;
