@@ -37,9 +37,14 @@ describe('Mission picker without sandbox in its choices', () => {
 
   it('omits sandbox from mission choices', () => {
     expect(document.querySelector('option[value="-1"]')).toBeNull();
-    expect(document.querySelector('option[value="0"]')?.textContent).toContain('2D');
+    const planar = document.querySelector('option[value="0"]');
+    expect(planar?.getAttribute('data-space-dimension')).toBe('2D');
+    expect(planar?.closest('optgroup')?.label).toContain('2D');
     const spatial = CAMPAIGN_SERIES.find(({ id }) => id === 'depth')!.missions[0]!.id;
-    expect(document.querySelector(`option[value="${spatial}"]`)?.textContent).toContain('3D');
+    const option = document.querySelector(`option[value="${spatial}"]`);
+    expect(option?.getAttribute('data-space-dimension')).toBe('3D');
+    expect(option?.closest('optgroup')?.label).toContain('3D');
+    expect(option?.textContent).not.toContain('3D ·');
   });
 
   it('is accessible', async () => {

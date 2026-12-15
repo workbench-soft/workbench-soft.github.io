@@ -1,4 +1,4 @@
-import { dimensionOf, missionDimension } from '../../kinetic/mission-dimension.ts';
+import { dimensionOf, missionDimension, type Dimension } from '../../kinetic/mission-dimension.ts';
 import type { Space } from '../../shared/machine-space.ts';
 import { currentMissionOption, missionGroups } from '../../kinetic/mission-options.ts';
 import { missionCopy } from './mission-copy.ts';
@@ -12,7 +12,7 @@ export function MissionSelector({ level, connected, space, onChoose }: Props) {
   return (
     <>
       <label htmlFor="level" lang={t.lang}>
-        {t.pickerLabel}
+        {t.pickerLabel} · {dimensionOf({ space })}
       </label>
       <select
         id="level"
@@ -30,19 +30,28 @@ export function MissionSelector({ level, connected, space, onChoose }: Props) {
             {dimensionOf({ space })} · {t.freeWorkshop}
           </option>
         )}
-        {missionGroups().map((group) => (
-          <optgroup key={group.label} label={group.label}>
-            {group.options.map(({ id, label }) => (
-              <option key={id} value={String(id)}>
-                {missionDimension(id)} · {optionTitle(id, label)}
-              </option>
-            ))}
-          </optgroup>
-        ))}
+        {missionGroups().flatMap((group) =>
+          (['2D', '3D'] as const satisfies readonly Dimension[]).flatMap((dimension) => {
+            const options = group.options.filter(({ id }) => missionDimension(id) === dimension);
+            if (!options.length) return [];
+            const label = group.label + ' · ' + dimension;
+            return [
+              <optgroup key={label} label={label}>
+                {options.map(({ id, label }) => (
+                  <option key={id} value={String(id)} data-space-dimension={dimension}>
+                    {optionTitle(id, label)}
+                  </option>
+                ))}
+              </optgroup>,
+            ];
+          }),
+        )}
         {current && (
-          <option key={current.id} value={String(current.id)} data-generated="true">
-            {missionDimension(current.id)} · {current.label}
-          </option>
+          <optgroup label={missionDimension(current.id)}>
+            <option key={current.id} value={String(current.id)} data-generated="true">
+              {current.label}
+            </option>
+          </optgroup>
         )}
       </select>
     </>
