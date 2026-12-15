@@ -13,6 +13,8 @@ Prefer established, maintained libraries and browser standards to bespoke infras
 
 The retouch session is loaded from a same-origin module only when a retouch tool is selected. The editor reports loading or failure and does not begin a stroke or history transaction until the module is ready. Local repair and the seam algorithm remain outside the initial editor bundle; the 90,000-byte gzip gate and existing import exclusions remain unchanged.
 
+Liquify's multi-dab session retains the immutable source separately from the preview sink. It updates the displacement field across dabs, remembers touched tiles, supports reversible Before/After and Cancel, and emits only byte-changed before/after tile pairs for one enclosing history transaction. The engine session is not yet connected to editor gestures, controls or history.
+
 ## Canvas file drop
 
 Both editor shells use the same native viewport adapter for the visible photo import affordance. The editor shows it after explicit blank-document creation and hides it on canvas interaction or layer rendering. Drag feedback never intercepts pointer or drop events; the existing importer retains permission, replacement, layer and history decisions. Paint CSS consumes the vendored canonical web tokens during generation.
