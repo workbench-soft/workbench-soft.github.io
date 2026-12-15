@@ -274,6 +274,34 @@ KUX10: переход из кампании к сохранённым черте
 нарушении target-size дополнительно фиксируются clipping ancestors,
 точки hit-test и скриншот. Полная приёмка остаётся OPEN.
 
+### KUX10 — browser matrix and release blockers, 2026-12-15
+
+- Revision `92e3b1f5fc2e9b159fe64953509802dce6ba7b82`:
+  [all five Chromium shards](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49434389965)
+  and [Firefox/WebKit](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49434389838)
+  passed. Authoring and collaboration, including the existing axe gate,
+  are green on that revision; this is not proof for a later source.
+- Main [Games 49472322030](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49472322030)
+  failed on `99177696`: 6140 passed, 4 failed, 1 skipped; deployment skipped.
+  [#2279](https://github.com/workbench-soft/workbench-soft.github.io/pull/2279)
+  pins the previously published spatial IDs and fixes an internal error code.
+  [#2280](https://github.com/workbench-soft/workbench-soft.github.io/pull/2280)
+  adds 168 missing keys per language to all nine mission catalogues, using
+  identical original briefs and hints plus localized exact-route titles.
+  Existing translations and tests are retained.
+- New acceptance source `1aa5686e63a3d2aad8266f0fbc561b8a53fd078b`:
+  [Games](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49473594333),
+  [browser matrix](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49473594390)
+  and [Firefox/WebKit](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49473594374)
+  were started; final results and exact release marker are not yet verified.
+  Earlier successful [Games deploy](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49258890466/job/151550091272)
+  verified HTTP release `270dcd47712687301abb6ed6741472f805aaf324`.
+  No standalone AutoHeal workflow is present in this repository; external
+  AutoHeal execution evidence is not available in the connected GitHub view.
+- Physical Android/iOS, TalkBack/VoiceOver, real-device measurements,
+  independent C02 first-mission playtest and final screenshot review remain
+  open. No checkbox is closed solely by the earlier automated pass.
+
 ## 6. KUX11 — Дополнительная эргономика (P1)
 
 Брать после KUX07–KUX10 и только при подтверждённой необходимости
