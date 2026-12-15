@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import ts from 'typescript';
 import { afterEach, expect, it, vi } from 'vitest';
 import { reviewInpaint } from './inpaint-preview.js';
 
@@ -86,4 +88,12 @@ it('renders and clears the Inpaint preview through its owner document', async ()
   expect(beforeImage.removeAttribute).toHaveBeenCalledWith('src');
   expect(afterImage.removeAttribute).toHaveBeenCalledWith('src');
   expect(updates.at(-1)).toEqual({ status: '', hasPreview: false });
+});
+
+it('keeps the standalone Inpaint review runtime synchronized with TypeScript', () => {
+  const source = readFileSync(new URL('./inpaint-preview.ts', import.meta.url), 'utf8');
+  const runtime = readFileSync(new URL('../../../public/paint/modules/inpaint-preview.js', import.meta.url), 'utf8');
+  const compilerOptions = { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext, removeComments: true };
+  const compile = (input: string) => ts.transpileModule(input, { compilerOptions }).outputText;
+  expect(compile(runtime)).toBe(compile(source));
 });
