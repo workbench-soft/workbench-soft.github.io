@@ -39,6 +39,7 @@ export async function verifySoundtrackCdn(fetcher: typeof fetch = fetch) {
     assert.deepEqual(
       tracks.filter((name) => name.includes('-v1.')).map(compositionKey),
       tracks.filter((name) => name.includes('-v2.')).map(compositionKey),
+      'Soundtrack takes do not form complete pairs',
     );
   }
   await Promise.all(
