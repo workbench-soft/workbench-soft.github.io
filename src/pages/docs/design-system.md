@@ -29,7 +29,7 @@ The shared web library, `@workbench-soft/web-ui`, adapts shadcn/ui source compon
 
 Version 0.4.3 was published after the main package checks passed, with an immutable package archive, manifest and SHA-256 checksum. It includes Button, IconButton, a focused-task Dialog, single- and multiple-choice SegmentedControl, and TextField for single-line, multiline, search and password input. Package publication does not prove that these components have been adopted in every app or verified on every platform.
 
-The Checkbox contract now defines binary and mixed (select-all) variants, including the full label target, Space activation and accessible checked or mixed states. Its implementations are still planned on all seven platform families. RadioGroup, Switch and Select remain upcoming input components. Menus, other overlays, navigation, feedback and composed screen patterns remain part of the rollout. Native platform adapters share the interaction and token contracts but require their own acceptance evidence.
+The Checkbox contract defines binary and mixed (select-all) variants, including the full label target, Space activation and accessible checked or mixed states. Both variants now have React source implementations using native HTML checkboxes. Package publication and rendered acceptance are not yet verified; the other six platform families remain planned. RadioGroup, Switch and Select remain upcoming input components. Menus, other overlays, navigation, feedback and composed screen patterns remain part of the rollout. Native platform adapters share the interaction and token contracts but require their own acceptance evidence.
 
 ## Documentation from source
 
