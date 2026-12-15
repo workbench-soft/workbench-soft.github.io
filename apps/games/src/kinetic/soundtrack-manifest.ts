@@ -22,7 +22,7 @@ function sourcePlaylist(data: unknown, mode: BaseMode): string[] {
 }
 
 function campaignPlaylist(data: unknown, mode: CampaignMode): string[] {
-  const names = [...new Set([...sourcePlaylist(data, 'menu'), ...sourcePlaylist(data, 'workshop')])].sort();
+  const names = [...new Set([...sourcePlaylist(data, 'menu'), ...sourcePlaylist(data, 'workshop')])].toSorted();
   const compositions = new Map<string, string[]>();
   for (const name of names) {
     const key = name.replace(/-v[12]\.[a-f0-9]{12}\.m4a$/, '');
