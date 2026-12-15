@@ -18,13 +18,17 @@ describe('Paint Smart Selection message failures', () => {
     expect(f.ports.pixels).toHaveBeenCalledTimes(2);
   });
 
-  it('ignores the saved message error callback from a superseded request', () => {
+  it('isolates a saved message error callback from a superseded worker', () => {
     const f = smartSessionFixture();
     f.start();
-    const oldError = f.workers[0].onmessageerror!;
+    const oldWorker = f.workers[0];
+    const oldError = oldWorker.onmessageerror!;
     f.start();
+    expect(f.workers).toHaveLength(2);
+    expect(oldWorker.terminate).toHaveBeenCalledOnce();
+    expect(oldWorker.onmessageerror).toBeNull();
     oldError();
-    expect(f.workers[0].terminate).not.toHaveBeenCalled();
+    expect(f.workers[1].terminate).not.toHaveBeenCalled();
     expect(f.ports.finish).not.toHaveBeenCalled();
     expect(f.ports.pending).toHaveBeenLastCalledWith(true);
     f.reply({ id: 2, w: 64, h: 32, mask: new Uint8Array(64 * 32) });
@@ -43,15 +47,18 @@ describe('Paint Smart Selection message failures', () => {
     expect(f.timers.size).toBe(1);
   });
 
-  it('rejects a malformed owned reply while preserving a replacement from an older reply', () => {
+  it('ignores malformed stale replies and rejects malformed replacement replies', () => {
     const f = smartSessionFixture();
     f.start();
+    const oldWorker = f.workers[0];
+    const oldReply = oldWorker.onmessage!;
     f.start();
-    f.reply({ id: 1, error: false });
-    expect(f.workers[0].terminate).not.toHaveBeenCalled();
+    oldReply({ data: { id: 1, error: false } } as MessageEvent<unknown>);
+    expect(oldWorker.terminate).toHaveBeenCalledOnce();
+    expect(f.workers[1].terminate).not.toHaveBeenCalled();
     expect(f.timers.size).toBe(1);
     f.reply({ id: 2, error: false });
-    expect(f.workers[0].terminate).toHaveBeenCalledOnce();
+    expect(f.workers[1].terminate).toHaveBeenCalledOnce();
     expect(f.timers.size).toBe(0);
     expect(f.ports.pending).toHaveBeenLastCalledWith(false);
     expect(f.ports.say).toHaveBeenLastCalledWith(expect.stringContaining('Could not read the recognition result.'));
