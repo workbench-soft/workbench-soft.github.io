@@ -37,7 +37,7 @@ const PLANNED: readonly (readonly [keyof PartSpec, PlannedReason])[] = [
   ['runner', 'device'],
   ['compliant', 'device'],
 ];
-/** Physical joints and the shared combinational signal graph. */
+/** Physical joints and the shared signal graph. */
 const READY_LINKS = new Set<Link['type']>([undefined, 'weld', 'rope', 'wire']);
 
 export function spatialSupport(kind: Kind): SpatialSupport {
@@ -45,9 +45,11 @@ export function spatialSupport(kind: Kind): SpatialSupport {
   const contact = spec.signal === 'sensor' && !!spec.sensorMode && spec.rockAngle === undefined && !spec.remoteSensor;
   const circuit = isLogicGate(spec.signal) || spec.signal === 'manual';
   const field = kind === 'switchedFan' || kind === 'switchedMagnet';
-  const supportedSignal = kind === 'sensor' || contact || circuit || field;
+  const timer = spec.signal === 'timer';
+  const supportedSignal = kind === 'sensor' || contact || circuit || field || timer;
   const planned = PLANNED.find(([key]) => {
     if (supportedSignal && (key === 'signal' || key === 'sensorMode')) return false;
+    if (timer && key === 'timerTicks') return false;
     return spec[key] !== undefined && spec[key] !== false;
   });
   return planned ? { state: 'planned', reason: planned[1] } : { state: 'ready' };

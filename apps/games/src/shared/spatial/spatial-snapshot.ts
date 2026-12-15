@@ -6,6 +6,7 @@ import { spatialTerrainObserver } from './spatial-terrain-observer.ts';
 import { packSpatialSnapshot, unpackSpatialSnapshot } from './spatial-snapshot-format.ts';
 import { restoreSensorFlags } from './spatial-sensor-state.ts';
 import { restoreSignalExtras } from './spatial-signal-snapshot.ts';
+import { restoreSpatialTimerClock } from './spatial-timer-state.ts';
 
 /** Full solver state, contacts, warm starts and sensor state included. */
 export function takeSpatialSnapshot(items: Body[]): Uint8Array {
@@ -14,7 +15,7 @@ export function takeSpatialSnapshot(items: Body[]): Uint8Array {
 
 /** Restores a snapshot into the run that took it and writes the restored pose back to the models. */
 export function restoreSpatialSnapshot(items: Body[], bytes: Uint8Array, links: Link[] = []) {
-  const { solver, flags, extras } = unpackSpatialSnapshot(items, bytes);
+  const { solver, flags, extras, clock } = unpackSpatialSnapshot(items, bytes);
   const R = rapier();
   const previous = spatialSimulation(items, links);
   const world = R.World.restoreSnapshot(solver);
@@ -22,6 +23,7 @@ export function restoreSpatialSnapshot(items: Body[], bytes: Uint8Array, links: 
   const entries = previous.entries.map(({ model, body }) => ({ model, body: world.getRigidBody(body.handle) }));
   restoreSensorFlags(items, flags);
   restoreSignalExtras(items, extras);
+  restoreSpatialTimerClock(items, clock);
   adoptSpatialWorld(items, {
     world,
     entries,

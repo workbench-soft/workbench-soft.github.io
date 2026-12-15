@@ -540,3 +540,18 @@ Status: planned, 2026-12-10. Пакет W16, задачи S3D01–S3D08, при�
   dependent slice; the live palette and published capabilities stay unchanged.
 - **Checks:** verify exact activation ticks, low-input cancellation, zero
   delay, independent timers, copied snapshot restore and malformed rows.
+
+### 2026-12-16 Spatial timer integration (S3D03)
+
+- **Contract:** connect the clock from #2357 to the existing signal graph.
+  Enable fixed delays, the adjustable timer and the zero-delay relay in
+  spatial worlds, preserving the planar signal order and low-input reset.
+- **Snapshot:** envelope v3 adds sorted timer rows after signal extras.
+  Reject invalid rows and contradictions with active flags before adopting
+  solver state. Restore countdowns and inspection before the next tick.
+  Raise `SPATIAL_ENGINE` to v5; planar replay identity is unchanged.
+- **Checks:** exact delays, low-input cancellation, countdown inspection,
+  copied and rewound Rapier snapshots, corrupt rows and old format rejection.
+- **UI:** reuse the existing Power catalogue, wire interaction and localized
+  inspector states; no new UI component or string. Other planned signal
+  devices stay unavailable in spatial worlds.
