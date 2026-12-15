@@ -171,7 +171,10 @@
         "x": 604,
         "y": 400,
         "kind": "deliver",
-        "via": ["hamster", "beam"]
+        "via": [
+          "hamster",
+          "beam"
+        ]
       }
     ],
     "inventory": {
@@ -485,7 +488,10 @@
         "x": 460,
         "y": 255,
         "kind": "deliver",
-        "via": ["timer", "switchedMagnet"]
+        "via": [
+          "timer",
+          "switchedMagnet"
+        ]
       }
     ],
     "inventory": {
@@ -542,7 +548,10 @@
         "x": 535,
         "y": 265,
         "kind": "deliver",
-        "via": ["andGate", "switchedBelt"]
+        "via": [
+          "andGate",
+          "switchedBelt"
+        ]
       }
     ],
     "inventory": {
@@ -599,7 +608,10 @@
         "x": 510,
         "y": 240,
         "kind": "deliver",
-        "via": ["orGate", "switchedFan"]
+        "via": [
+          "orGate",
+          "switchedFan"
+        ]
       }
     ],
     "inventory": {
@@ -775,7 +787,10 @@
         "x": 560,
         "y": 300,
         "spin": -1.8,
-        "via": ["sensor", "switchedGear"]
+        "via": [
+          "sensor",
+          "switchedGear"
+        ]
       }
     ],
     "inventory": {
@@ -833,7 +848,10 @@
         "x": 720,
         "y": 300,
         "spin": -3.8,
-        "via": ["andGate", "switchedPulley"]
+        "via": [
+          "andGate",
+          "switchedPulley"
+        ]
       }
     ],
     "inventory": {
@@ -878,7 +896,10 @@
         "x": 608,
         "y": 300,
         "spin": 1.8,
-        "via": ["timer", "switchedGear"]
+        "via": [
+          "timer",
+          "switchedGear"
+        ]
       }
     ],
     "inventory": {
@@ -1256,7 +1277,10 @@
         "x": 574,
         "y": 344,
         "kind": "deliver",
-        "via": ["sensor", "switchedHamster"]
+        "via": [
+          "sensor",
+          "switchedHamster"
+        ]
       }
     ],
     "inventory": {
@@ -1298,7 +1322,10 @@
         "x": 574,
         "y": 344,
         "kind": "deliver",
-        "via": ["timerFast", "switchedHamster"]
+        "via": [
+          "timerFast",
+          "switchedHamster"
+        ]
       }
     ],
     "inventory": {
@@ -1532,7 +1559,10 @@
         "x": 470,
         "y": 195,
         "kind": "deliver",
-        "via": ["sensor", "switchedSteelMagnet"]
+        "via": [
+          "sensor",
+          "switchedSteelMagnet"
+        ]
       }
     ],
     "inventory": {
@@ -1574,7 +1604,10 @@
         "x": 500,
         "y": 180,
         "kind": "deliver",
-        "via": ["sensor", "switchedNarrowFan"]
+        "via": [
+          "sensor",
+          "switchedNarrowFan"
+        ]
       }
     ],
     "inventory": {
@@ -1643,7 +1676,10 @@
         "x": 574,
         "y": 344,
         "kind": "deliver",
-        "via": ["adjustableTimer", "switchedHamster"]
+        "via": [
+          "adjustableTimer",
+          "switchedHamster"
+        ]
       }
     ],
     "inventory": {
@@ -1686,7 +1722,10 @@
         "x": 574,
         "y": 344,
         "kind": "deliver",
-        "via": ["toggleLatch", "switchedHamster"]
+        "via": [
+          "toggleLatch",
+          "switchedHamster"
+        ]
       }
     ],
     "inventory": {
@@ -1715,7 +1754,10 @@
         "x": 574,
         "y": 344,
         "kind": "deliver",
-        "via": ["manualSwitch", "switchedHamster"]
+        "via": [
+          "manualSwitch",
+          "switchedHamster"
+        ]
       }
     ],
     "inventory": {
@@ -1745,7 +1787,9 @@
         "x": 480,
         "y": 324,
         "maxSpeed": 35,
-        "viaIds": ["role-cushion"]
+        "viaIds": [
+          "role-cushion"
+        ]
       }
     ],
     "inventory": {
@@ -1779,7 +1823,9 @@
         "x": 480,
         "y": 308,
         "maxSpeed": 35,
-        "viaIds": ["role-cushion"]
+        "viaIds": [
+          "role-cushion"
+        ]
       }
     ],
     "inventory": {
@@ -1813,7 +1859,9 @@
         "x": 480,
         "y": 319,
         "maxSpeed": 35,
-        "viaIds": ["role-cushion"]
+        "viaIds": [
+          "role-cushion"
+        ]
       }
     ],
     "inventory": {
@@ -1847,7 +1895,9 @@
         "x": 480,
         "y": 324,
         "maxSpeed": 35,
-        "viaIds": ["role-cushion"]
+        "viaIds": [
+          "role-cushion"
+        ]
       }
     ],
     "inventory": {
@@ -1881,7 +1931,9 @@
         "x": 480,
         "y": 307,
         "maxSpeed": 35,
-        "viaIds": ["role-cushion"]
+        "viaIds": [
+          "role-cushion"
+        ]
       }
     ],
     "inventory": {
@@ -2685,7 +2737,9 @@
         "x": 480,
         "y": 318,
         "maxSpeed": 35,
-        "viaIds": ["role-support"]
+        "viaIds": [
+          "role-support"
+        ]
       }
     ],
     "inventory": {
@@ -2719,7 +2773,9 @@
         "x": 480,
         "y": 318,
         "maxSpeed": 35,
-        "viaIds": ["role-support"]
+        "viaIds": [
+          "role-support"
+        ]
       }
     ],
     "inventory": {
@@ -2753,7 +2809,9 @@
         "x": 480,
         "y": 318,
         "maxSpeed": 35,
-        "viaIds": ["role-support"]
+        "viaIds": [
+          "role-support"
+        ]
       }
     ],
     "inventory": {
@@ -2787,7 +2845,9 @@
         "x": 480,
         "y": 318,
         "maxSpeed": 35,
-        "viaIds": ["role-support"]
+        "viaIds": [
+          "role-support"
+        ]
       }
     ],
     "inventory": {
@@ -2821,7 +2881,9 @@
         "x": 480,
         "y": 318,
         "maxSpeed": 35,
-        "viaIds": ["role-support"]
+        "viaIds": [
+          "role-support"
+        ]
       }
     ],
     "inventory": {
@@ -2855,7 +2917,9 @@
         "x": 480,
         "y": 315,
         "maxSpeed": 35,
-        "viaIds": ["role-support"]
+        "viaIds": [
+          "role-support"
+        ]
       }
     ],
     "inventory": {
@@ -2889,7 +2953,9 @@
         "x": 480,
         "y": 312,
         "maxSpeed": 35,
-        "viaIds": ["role-support"]
+        "viaIds": [
+          "role-support"
+        ]
       }
     ],
     "inventory": {
@@ -2923,7 +2989,9 @@
         "x": 480,
         "y": 303.5,
         "maxSpeed": 35,
-        "viaIds": ["role-support"]
+        "viaIds": [
+          "role-support"
+        ]
       }
     ],
     "inventory": {
@@ -2957,7 +3025,9 @@
         "x": 536,
         "y": 300,
         "spin": -1,
-        "viaIds": ["role-drive"]
+        "viaIds": [
+          "role-drive"
+        ]
       }
     ],
     "inventory": {
@@ -2992,7 +3062,9 @@
         "x": 680,
         "y": 300,
         "spin": 1,
-        "viaIds": ["role-drive"]
+        "viaIds": [
+          "role-drive"
+        ]
       }
     ],
     "inventory": {
@@ -3027,7 +3099,9 @@
         "x": 680,
         "y": 300,
         "spin": -1,
-        "viaIds": ["role-drive"]
+        "viaIds": [
+          "role-drive"
+        ]
       }
     ],
     "inventory": {
@@ -3368,7 +3442,9 @@
         "kind": "deliver",
         "x": 480,
         "y": 220,
-        "viaIds": ["role-arm"]
+        "viaIds": [
+          "role-arm"
+        ]
       }
     ],
     "inventory": {
@@ -3401,7 +3477,9 @@
         "kind": "deliver",
         "x": 480,
         "y": 220,
-        "viaIds": ["role-arm"]
+        "viaIds": [
+          "role-arm"
+        ]
       }
     ],
     "inventory": {
@@ -3435,7 +3513,9 @@
         "x": 480,
         "y": 292,
         "maxSpeed": 35,
-        "viaIds": ["role-cushion"]
+        "viaIds": [
+          "role-cushion"
+        ]
       }
     ],
     "inventory": {
@@ -3469,7 +3549,9 @@
         "x": 480,
         "y": 311,
         "maxSpeed": 35,
-        "viaIds": ["role-cushion"]
+        "viaIds": [
+          "role-cushion"
+        ]
       }
     ],
     "inventory": {
@@ -3503,7 +3585,9 @@
         "x": 480,
         "y": 175,
         "motion": "up",
-        "viaIds": ["role-trampoline"]
+        "viaIds": [
+          "role-trampoline"
+        ]
       }
     ],
     "inventory": {
@@ -3536,7 +3620,9 @@
         "kind": "deliver",
         "x": 425,
         "y": 265,
-        "viaIds": ["role-belt"]
+        "viaIds": [
+          "role-belt"
+        ]
       }
     ],
     "inventory": {
@@ -3569,7 +3655,9 @@
         "kind": "deliver",
         "x": 480,
         "y": 240,
-        "viaIds": ["role-rotor"]
+        "viaIds": [
+          "role-rotor"
+        ]
       }
     ],
     "inventory": {
@@ -3602,7 +3690,9 @@
         "kind": "deliver",
         "x": 480,
         "y": 269,
-        "viaIds": ["role-rotor"]
+        "viaIds": [
+          "role-rotor"
+        ]
       }
     ],
     "inventory": {
@@ -3635,7 +3725,9 @@
         "kind": "deliver",
         "x": 480,
         "y": 240,
-        "viaIds": ["role-rotor"]
+        "viaIds": [
+          "role-rotor"
+        ]
       }
     ],
     "inventory": {
@@ -3668,7 +3760,9 @@
         "kind": "deliver",
         "x": 480,
         "y": 251,
-        "viaIds": ["role-rotor"]
+        "viaIds": [
+          "role-rotor"
+        ]
       }
     ],
     "inventory": {
@@ -3701,7 +3795,9 @@
         "kind": "deliver",
         "x": 480,
         "y": 223,
-        "viaIds": ["role-rotor"]
+        "viaIds": [
+          "role-rotor"
+        ]
       }
     ],
     "inventory": {
@@ -3734,7 +3830,9 @@
         "kind": "deliver",
         "x": 480,
         "y": 269,
-        "viaIds": ["role-rotor"]
+        "viaIds": [
+          "role-rotor"
+        ]
       }
     ],
     "inventory": {
@@ -3767,7 +3865,9 @@
         "kind": "deliver",
         "x": 480,
         "y": 268,
-        "viaIds": ["role-rotor"]
+        "viaIds": [
+          "role-rotor"
+        ]
       }
     ],
     "inventory": {
@@ -3804,7 +3904,9 @@
           "x": 65,
           "y": 35
         },
-        "viaIds": ["role-rotor"]
+        "viaIds": [
+          "role-rotor"
+        ]
       }
     ],
     "inventory": {
@@ -3838,7 +3940,9 @@
         "x": 480,
         "y": 361,
         "maxSpeed": 35,
-        "viaIds": ["role-carriage"]
+        "viaIds": [
+          "role-carriage"
+        ]
       }
     ],
     "inventory": {
@@ -3927,7 +4031,9 @@
         "kind": "deliver",
         "via": "trampoline",
         "motion": "up",
-        "viaIds": ["role-left"]
+        "viaIds": [
+          "role-left"
+        ]
       },
       {
         "id": "challenge-ball-b",
@@ -3936,7 +4042,9 @@
         "kind": "deliver",
         "via": "trampoline",
         "motion": "up",
-        "viaIds": ["role-right"]
+        "viaIds": [
+          "role-right"
+        ]
       }
     ],
     "inventory": {
@@ -3985,7 +4093,9 @@
         "kind": "deliver",
         "via": "cushion",
         "maxSpeed": 35,
-        "viaIds": ["role-cushion"]
+        "viaIds": [
+          "role-cushion"
+        ]
       }
     ],
     "inventory": {
@@ -4018,8 +4128,14 @@
         "x": 604,
         "y": 400,
         "kind": "deliver",
-        "via": ["hamster", "beam"],
-        "viaIds": ["role-hamster", "role-beam"]
+        "via": [
+          "hamster",
+          "beam"
+        ],
+        "viaIds": [
+          "role-hamster",
+          "role-beam"
+        ]
       }
     ],
     "inventory": {
@@ -4072,7 +4188,9 @@
         "x": 550,
         "y": 270,
         "via": "ball",
-        "viaIds": ["challenge-ball"]
+        "viaIds": [
+          "challenge-ball"
+        ]
       }
     ],
     "inventory": {
@@ -4108,7 +4226,9 @@
         "kind": "deliver",
         "via": "trampoline",
         "motion": "up",
-        "viaIds": ["role-trampoline"]
+        "viaIds": [
+          "role-trampoline"
+        ]
       },
       {
         "id": "challenge-ball-b",
@@ -4117,7 +4237,9 @@
         "kind": "deliver",
         "via": "cushion",
         "maxSpeed": 35,
-        "viaIds": ["role-cushion"]
+        "viaIds": [
+          "role-cushion"
+        ]
       }
     ],
     "inventory": {
@@ -4157,7 +4279,9 @@
         "y": 265,
         "kind": "deliver",
         "via": "conveyor",
-        "viaIds": ["role-conveyor"]
+        "viaIds": [
+          "role-conveyor"
+        ]
       }
     ],
     "inventory": {
@@ -4191,7 +4315,9 @@
         "y": 215,
         "kind": "deliver",
         "via": "magnet",
-        "viaIds": ["role-magnet"]
+        "viaIds": [
+          "role-magnet"
+        ]
       }
     ],
     "inventory": {
@@ -4225,7 +4351,9 @@
         "y": 240,
         "kind": "deliver",
         "via": "fan",
-        "viaIds": ["role-fan"]
+        "viaIds": [
+          "role-fan"
+        ]
       }
     ],
     "inventory": {
@@ -4259,7 +4387,9 @@
         "y": 393,
         "kind": "deliver",
         "via": "lever",
-        "viaIds": ["role-lever"]
+        "viaIds": [
+          "role-lever"
+        ]
       }
     ],
     "inventory": {
@@ -4300,7 +4430,9 @@
         "y": 195,
         "kind": "deliver",
         "via": "steelMagnet",
-        "viaIds": ["role-steelMagnet"]
+        "viaIds": [
+          "role-steelMagnet"
+        ]
       }
     ],
     "inventory": {
@@ -4334,7 +4466,9 @@
         "y": 180,
         "kind": "deliver",
         "via": "narrowFan",
-        "viaIds": ["role-narrowFan"]
+        "viaIds": [
+          "role-narrowFan"
+        ]
       }
     ],
     "inventory": {
@@ -4381,8 +4515,14 @@
         "x": 470,
         "y": 195,
         "kind": "deliver",
-        "via": ["sensor", "switchedSteelMagnet"],
-        "viaIds": ["challenge-sensor", "role-switchedSteelMagnet"]
+        "via": [
+          "sensor",
+          "switchedSteelMagnet"
+        ],
+        "viaIds": [
+          "challenge-sensor",
+          "role-switchedSteelMagnet"
+        ]
       }
     ],
     "inventory": {
@@ -4430,8 +4570,14 @@
         "x": 500,
         "y": 180,
         "kind": "deliver",
-        "via": ["sensor", "switchedNarrowFan"],
-        "viaIds": ["challenge-sensor", "role-switchedNarrowFan"]
+        "via": [
+          "sensor",
+          "switchedNarrowFan"
+        ],
+        "viaIds": [
+          "challenge-sensor",
+          "role-switchedNarrowFan"
+        ]
       }
     ],
     "inventory": {
@@ -4479,8 +4625,14 @@
         "x": 574,
         "y": 344,
         "kind": "deliver",
-        "via": ["sensor", "switchedHamster"],
-        "viaIds": ["challenge-sensor", "role-switchedHamster"]
+        "via": [
+          "sensor",
+          "switchedHamster"
+        ],
+        "viaIds": [
+          "challenge-sensor",
+          "role-switchedHamster"
+        ]
       }
     ],
     "inventory": {
@@ -4528,8 +4680,14 @@
         "x": 574,
         "y": 344,
         "kind": "deliver",
-        "via": ["timerFast", "switchedHamster"],
-        "viaIds": ["role-timerFast", "role-switchedHamster"]
+        "via": [
+          "timerFast",
+          "switchedHamster"
+        ],
+        "viaIds": [
+          "role-timerFast",
+          "role-switchedHamster"
+        ]
       }
     ],
     "inventory": {
@@ -4583,7 +4741,9 @@
         "y": 240,
         "kind": "deliver",
         "via": "switchedFan",
-        "viaIds": ["role-switchedFan"]
+        "viaIds": [
+          "role-switchedFan"
+        ]
       }
     ],
     "inventory": {
@@ -4625,7 +4785,9 @@
         "y": 265,
         "kind": "deliver",
         "via": "switchedBelt",
-        "viaIds": ["role-switchedBelt"]
+        "viaIds": [
+          "role-switchedBelt"
+        ]
       }
     ],
     "inventory": {
@@ -4674,8 +4836,14 @@
         "x": 460,
         "y": 255,
         "kind": "deliver",
-        "via": ["timer", "switchedMagnet"],
-        "viaIds": ["role-timer", "role-switchedMagnet"]
+        "via": [
+          "timer",
+          "switchedMagnet"
+        ],
+        "viaIds": [
+          "role-timer",
+          "role-switchedMagnet"
+        ]
       }
     ],
     "inventory": {
@@ -4729,8 +4897,14 @@
         "x": 560,
         "y": 300,
         "spin": -1.8,
-        "via": ["sensor", "switchedGear"],
-        "viaIds": ["challenge-sensor", "role-switchedGear"]
+        "via": [
+          "sensor",
+          "switchedGear"
+        ],
+        "viaIds": [
+          "challenge-sensor",
+          "role-switchedGear"
+        ]
       }
     ],
     "inventory": {
@@ -4794,8 +4968,14 @@
         "x": 720,
         "y": 300,
         "spin": -3.8,
-        "via": ["andGate", "switchedPulley"],
-        "viaIds": ["role-andGate", "role-switchedPulley"]
+        "via": [
+          "andGate",
+          "switchedPulley"
+        ],
+        "viaIds": [
+          "role-andGate",
+          "role-switchedPulley"
+        ]
       }
     ],
     "inventory": {
@@ -4850,8 +5030,14 @@
         "x": 608,
         "y": 300,
         "spin": 1.8,
-        "via": ["timer", "switchedGear"],
-        "viaIds": ["role-timer", "role-switchedGear"]
+        "via": [
+          "timer",
+          "switchedGear"
+        ],
+        "viaIds": [
+          "role-timer",
+          "role-switchedGear"
+        ]
       }
     ],
     "inventory": {
@@ -4933,7 +5119,9 @@
         "x": 480,
         "y": 294,
         "maxSpeed": 5,
-        "viaIds": ["challenge-crate"],
+        "viaIds": [
+          "challenge-crate"
+        ],
         "evidence": {
           "schemaVersion": 1,
           "sequence": [
@@ -5092,7 +5280,9 @@
           "x": 20,
           "y": 25
         },
-        "viaIds": ["role-field"],
+        "viaIds": [
+          "role-field"
+        ],
         "evidence": {
           "schemaVersion": 1,
           "sequence": [
@@ -5139,7 +5329,9 @@
           "x": 20,
           "y": 25
         },
-        "viaIds": ["role-field"],
+        "viaIds": [
+          "role-field"
+        ],
         "evidence": {
           "schemaVersion": 1,
           "sequence": [
@@ -5200,7 +5392,11 @@
           "x": 20,
           "y": 25
         },
-        "viaIds": ["challenge-sensor", "role-timer", "role-field"],
+        "viaIds": [
+          "challenge-sensor",
+          "role-timer",
+          "role-field"
+        ],
         "evidence": {
           "schemaVersion": 1,
           "sequence": [
@@ -5275,7 +5471,11 @@
           "x": 20,
           "y": 25
         },
-        "viaIds": ["challenge-sensor", "role-timer", "role-field"],
+        "viaIds": [
+          "challenge-sensor",
+          "role-timer",
+          "role-field"
+        ],
         "evidence": {
           "schemaVersion": 1,
           "sequence": [
@@ -5374,7 +5574,10 @@
         "kind": "deliver",
         "x": 520,
         "y": 265,
-        "via": ["sensor", "switchedNarrowFan"],
+        "via": [
+          "sensor",
+          "switchedNarrowFan"
+        ],
         "motion": "up"
       }
     ],
@@ -5599,7 +5802,11 @@
         "kind": "deliver",
         "x": 574,
         "y": 344,
-        "via": ["manualButton", "toggleLatch", "switchedHamster"]
+        "via": [
+          "manualButton",
+          "toggleLatch",
+          "switchedHamster"
+        ]
       }
     ],
     "inventory": {
@@ -6876,7 +7083,10 @@
         "x": 760,
         "y": 300,
         "spin": -3.8,
-        "viaIds": ["role-delay", "role-drive"],
+        "viaIds": [
+          "role-delay",
+          "role-drive"
+        ],
         "evidence": {
           "schemaVersion": 1,
           "sequence": [
@@ -6948,7 +7158,11 @@
         "x": 680,
         "y": 300,
         "spin": -1.8,
-        "viaIds": ["role-counter", "role-both", "role-drive"],
+        "viaIds": [
+          "role-counter",
+          "role-both",
+          "role-drive"
+        ],
         "evidence": {
           "schemaVersion": 1,
           "sequence": [
@@ -7017,7 +7231,11 @@
         "x": 688,
         "y": 300,
         "spin": 1.8,
-        "viaIds": ["role-invert", "role-drive", "role-idler"],
+        "viaIds": [
+          "role-invert",
+          "role-drive",
+          "role-idler"
+        ],
         "evidence": {
           "schemaVersion": 1,
           "sequence": [
@@ -7086,7 +7304,11 @@
         "x": 800,
         "y": 300,
         "spin": -3.8,
-        "viaIds": ["role-counter", "role-pulse", "role-drive"],
+        "viaIds": [
+          "role-counter",
+          "role-pulse",
+          "role-drive"
+        ],
         "evidence": {
           "schemaVersion": 1,
           "sequence": [
@@ -7170,7 +7392,10 @@
         "x": 760,
         "y": 400,
         "spin": -3.8,
-        "viaIds": ["challenge-motor", "role-clutch"],
+        "viaIds": [
+          "challenge-motor",
+          "role-clutch"
+        ],
         "evidence": {
           "schemaVersion": 1,
           "sequence": [
@@ -7245,7 +7470,10 @@
         "kind": "deliver",
         "x": 574,
         "y": 344,
-        "viaIds": ["role-memory", "role-hamster"],
+        "viaIds": [
+          "role-memory",
+          "role-hamster"
+        ],
         "evidence": {
           "schemaVersion": 1,
           "sequence": [
@@ -7328,7 +7556,10 @@
         "kind": "deliver",
         "x": 535,
         "y": 265,
-        "viaIds": ["role-memory", "role-belt"],
+        "viaIds": [
+          "role-memory",
+          "role-belt"
+        ],
         "evidence": {
           "schemaVersion": 1,
           "sequence": [
@@ -7419,7 +7650,11 @@
         "kind": "deliver",
         "x": 460,
         "y": 255,
-        "viaIds": ["role-both", "role-delay", "role-magnet"],
+        "viaIds": [
+          "role-both",
+          "role-delay",
+          "role-magnet"
+        ],
         "evidence": {
           "schemaVersion": 1,
           "sequence": [
@@ -7496,7 +7731,11 @@
         "x": 850,
         "y": 330,
         "spin": -3.8,
-        "viaIds": ["role-counter", "role-delay", "role-drive"],
+        "viaIds": [
+          "role-counter",
+          "role-delay",
+          "role-drive"
+        ],
         "evidence": {
           "schemaVersion": 1,
           "sequence": [
@@ -7807,7 +8046,10 @@
         "x": 520,
         "y": 400,
         "spin": -3.8,
-        "viaIds": ["role-memory", "role-belt-drive"],
+        "viaIds": [
+          "role-memory",
+          "role-belt-drive"
+        ],
         "evidence": {
           "schemaVersion": 1,
           "sequence": [
@@ -7830,7 +8072,11 @@
         "x": 778,
         "y": 400,
         "spin": 1.8,
-        "viaIds": ["role-inverse", "role-gear-drive", "role-idler"],
+        "viaIds": [
+          "role-inverse",
+          "role-gear-drive",
+          "role-idler"
+        ],
         "evidence": {
           "schemaVersion": 1,
           "sequence": [
@@ -7928,7 +8174,11 @@
         "kind": "deliver",
         "x": 535,
         "y": 265,
-        "viaIds": ["role-memory", "role-delay", "role-belt"],
+        "viaIds": [
+          "role-memory",
+          "role-delay",
+          "role-belt"
+        ],
         "evidence": {
           "schemaVersion": 1,
           "sequence": [
@@ -8025,7 +8275,12 @@
         "x": 850,
         "y": 330,
         "spin": -1.4,
-        "viaIds": ["role-counter", "role-delay", "role-register", "role-drive"],
+        "viaIds": [
+          "role-counter",
+          "role-delay",
+          "role-register",
+          "role-drive"
+        ],
         "evidence": {
           "schemaVersion": 1,
           "sequence": [
@@ -8117,7 +8372,10 @@
         "id": "challenge-ball",
         "x": 395,
         "y": 277,
-        "via": ["ramp", "ramp"]
+        "via": [
+          "ramp",
+          "ramp"
+        ]
       }
     ],
     "budget": 2,
@@ -8145,7 +8403,10 @@
         "id": "challenge-ball",
         "x": 620,
         "y": 366,
-        "viaIds": ["role-slope", "role-catch"],
+        "viaIds": [
+          "role-slope",
+          "role-catch"
+        ],
         "maxSpeed": 35,
         "evidence": {
           "schemaVersion": 1,
@@ -8305,7 +8566,10 @@
         "id": "challenge-ball",
         "x": 720,
         "y": 416,
-        "viaIds": ["role-bank", "role-catch"],
+        "viaIds": [
+          "role-bank",
+          "role-catch"
+        ],
         "maxSpeed": 35,
         "evidence": {
           "schemaVersion": 1,
@@ -8393,7 +8657,9 @@
         "id": "challenge-ball",
         "x": 480,
         "y": 180,
-        "viaIds": ["role-bounce"],
+        "viaIds": [
+          "role-bounce"
+        ],
         "motion": "up"
       },
       {
@@ -8401,7 +8667,9 @@
         "id": "challenge-ball",
         "x": 480,
         "y": 290,
-        "viaIds": ["role-bounce"],
+        "viaIds": [
+          "role-bounce"
+        ],
         "evidence": {
           "schemaVersion": 1,
           "sequence": [
@@ -8460,7 +8728,9 @@
         "id": "challenge-first",
         "x": 455,
         "y": 180,
-        "viaIds": ["role-bounce"],
+        "viaIds": [
+          "role-bounce"
+        ],
         "motion": "up"
       },
       {
@@ -8468,7 +8738,9 @@
         "id": "challenge-second",
         "x": 505,
         "y": 180,
-        "viaIds": ["role-bounce"],
+        "viaIds": [
+          "role-bounce"
+        ],
         "motion": "up",
         "evidence": {
           "schemaVersion": 1,
@@ -8521,7 +8793,10 @@
         "id": "challenge-ball",
         "x": 620,
         "y": 240,
-        "viaIds": ["role-bounce", "role-shelf"],
+        "viaIds": [
+          "role-bounce",
+          "role-shelf"
+        ],
         "maxSpeed": 45
       }
     ],
@@ -8566,7 +8841,10 @@
         "id": "challenge-ball",
         "x": 570,
         "y": 466,
-        "viaIds": ["role-lever", "role-catch"],
+        "viaIds": [
+          "role-lever",
+          "role-catch"
+        ],
         "maxSpeed": 35
       }
     ],
@@ -8618,7 +8896,9 @@
         "id": "challenge-ball",
         "x": 600,
         "y": 240,
-        "viaIds": ["role-seesaw"],
+        "viaIds": [
+          "role-seesaw"
+        ],
         "motion": "up",
         "evidence": {
           "schemaVersion": 1,
@@ -8675,7 +8955,10 @@
         "id": "challenge-ball",
         "x": 560,
         "y": 330,
-        "viaIds": ["role-pusher", "role-catch"],
+        "viaIds": [
+          "role-pusher",
+          "role-catch"
+        ],
         "maxSpeed": 45,
         "evidence": {
           "schemaVersion": 1,
@@ -8749,7 +9032,9 @@
         "id": "challenge-ball",
         "x": 480,
         "y": 160,
-        "viaIds": ["role-lift"],
+        "viaIds": [
+          "role-lift"
+        ],
         "motion": "up",
         "evidence": {
           "schemaVersion": 1,
@@ -8853,7 +9138,10 @@
         "id": "challenge-ball",
         "x": 650,
         "y": 396,
-        "viaIds": ["role-wheel", "role-catch"],
+        "viaIds": [
+          "role-wheel",
+          "role-catch"
+        ],
         "maxSpeed": 35,
         "evidence": {
           "schemaVersion": 1,
@@ -8996,7 +9284,10 @@
         "id": "challenge-ball",
         "x": 650,
         "y": 396,
-        "viaIds": ["role-wheel", "role-catch"],
+        "viaIds": [
+          "role-wheel",
+          "role-catch"
+        ],
         "maxSpeed": 35,
         "evidence": {
           "schemaVersion": 1,
@@ -9077,7 +9368,11 @@
         "id": "challenge-ball",
         "x": 760,
         "y": 490,
-        "viaIds": ["role-wheel", "role-track", "role-catch"],
+        "viaIds": [
+          "role-wheel",
+          "role-track",
+          "role-catch"
+        ],
         "maxSpeed": 60,
         "evidence": {
           "schemaVersion": 1,
@@ -9163,14 +9458,18 @@
         "id": "challenge-first",
         "x": 374,
         "y": 344,
-        "viaIds": ["role-first"]
+        "viaIds": [
+          "role-first"
+        ]
       },
       {
         "kind": "deliver",
         "id": "challenge-second",
         "x": 774,
         "y": 344,
-        "viaIds": ["role-second"],
+        "viaIds": [
+          "role-second"
+        ],
         "evidence": {
           "schemaVersion": 1,
           "sequence": [
@@ -9235,7 +9534,9 @@
         "id": "challenge-crate",
         "x": 520,
         "y": 240,
-        "viaIds": ["role-belt"],
+        "viaIds": [
+          "role-belt"
+        ],
         "motion": "up"
       }
     ],
@@ -9270,7 +9571,10 @@
         "id": "challenge-crate",
         "x": 640,
         "y": 364,
-        "viaIds": ["role-belt", "role-catch"],
+        "viaIds": [
+          "role-belt",
+          "role-catch"
+        ],
         "maxSpeed": 35
       }
     ],
@@ -9310,7 +9614,10 @@
         "id": "challenge-crate",
         "x": 600,
         "y": 360,
-        "viaIds": ["role-first", "role-second"]
+        "viaIds": [
+          "role-first",
+          "role-second"
+        ]
       }
     ],
     "budget": 2,
@@ -9359,7 +9666,10 @@
         "id": "challenge-metal",
         "x": 730,
         "y": 501,
-        "viaIds": ["role-magnet", "role-catch"],
+        "viaIds": [
+          "role-magnet",
+          "role-catch"
+        ],
         "maxSpeed": 35,
         "evidence": {
           "schemaVersion": 1,
@@ -9447,7 +9757,10 @@
         "id": "challenge-ball",
         "x": 620,
         "y": 396,
-        "viaIds": ["role-fan", "role-catch"],
+        "viaIds": [
+          "role-fan",
+          "role-catch"
+        ],
         "maxSpeed": 35,
         "evidence": {
           "schemaVersion": 1,
@@ -9528,14 +9841,18 @@
         "id": "challenge-metal",
         "x": 505,
         "y": 215,
-        "viaIds": ["role-magnet"]
+        "viaIds": [
+          "role-magnet"
+        ]
       },
       {
         "kind": "deliver",
         "id": "challenge-brass",
         "x": 400,
         "y": 466,
-        "viaIds": ["role-catch"],
+        "viaIds": [
+          "role-catch"
+        ],
         "maxSpeed": 35
       }
     ],
@@ -9590,7 +9907,9 @@
         "id": "challenge-weight",
         "x": 432,
         "y": 392,
-        "viaIds": ["role-catch"],
+        "viaIds": [
+          "role-catch"
+        ],
         "maxSpeed": 35
       }
     ],
@@ -9632,7 +9951,9 @@
         "id": "challenge-ball",
         "x": 470,
         "y": 280,
-        "viaIds": ["role-catch"],
+        "viaIds": [
+          "role-catch"
+        ],
         "maxSpeed": 50,
         "tolerance": {
           "x": 65,
@@ -9838,7 +10159,10 @@
         "x": 700,
         "y": 300,
         "spin": -5.8,
-        "viaIds": ["challenge-drive", "role-idler"],
+        "viaIds": [
+          "challenge-drive",
+          "role-idler"
+        ],
         "evidence": {
           "schemaVersion": 1,
           "sequence": [
@@ -9952,7 +10276,10 @@
         "x": 700,
         "y": 300,
         "spin": 1.25,
-        "viaIds": ["challenge-drive", "role-clutch"],
+        "viaIds": [
+          "challenge-drive",
+          "role-clutch"
+        ],
         "evidence": {
           "schemaVersion": 1,
           "sequence": [
@@ -10023,7 +10350,10 @@
         "x": 700,
         "y": 300,
         "spin": -2.6,
-        "viaIds": ["challenge-drive", "role-clutch"],
+        "viaIds": [
+          "challenge-drive",
+          "role-clutch"
+        ],
         "evidence": {
           "schemaVersion": 1,
           "sequence": [
@@ -10115,8 +10445,14 @@
         "x": 535,
         "y": 265,
         "kind": "deliver",
-        "via": ["andGate", "switchedBelt"],
-        "viaIds": ["role-andGate", "role-switchedBelt"]
+        "via": [
+          "andGate",
+          "switchedBelt"
+        ],
+        "viaIds": [
+          "role-andGate",
+          "role-switchedBelt"
+        ]
       }
     ],
     "inventory": {
@@ -10183,8 +10519,14 @@
         "x": 510,
         "y": 240,
         "kind": "deliver",
-        "via": ["orGate", "switchedFan"],
-        "viaIds": ["role-orGate", "role-switchedFan"]
+        "via": [
+          "orGate",
+          "switchedFan"
+        ],
+        "viaIds": [
+          "role-orGate",
+          "role-switchedFan"
+        ]
       }
     ],
     "inventory": {
@@ -10225,7 +10567,9 @@
         "y": 300,
         "spin": -2.7,
         "via": "gearTorqueHeavy",
-        "viaIds": ["role-gearTorqueHeavy"]
+        "viaIds": [
+          "role-gearTorqueHeavy"
+        ]
       }
     ],
     "inventory": {
@@ -10261,7 +10605,9 @@
         "y": 300,
         "spin": 2.7,
         "via": "pulleyTorqueHeavy",
-        "viaIds": ["role-pulleyTorqueHeavy"]
+        "viaIds": [
+          "role-pulleyTorqueHeavy"
+        ]
       }
     ],
     "inventory": {
@@ -10303,7 +10649,9 @@
         "y": 300,
         "kind": "deliver",
         "via": "linearPusher",
-        "viaIds": ["role-linearPusher"]
+        "viaIds": [
+          "role-linearPusher"
+        ]
       }
     ],
     "inventory": {
@@ -10338,7 +10686,9 @@
         "kind": "deliver",
         "via": "liftingCarriage",
         "motion": "up",
-        "viaIds": ["role-liftingCarriage"]
+        "viaIds": [
+          "role-liftingCarriage"
+        ]
       }
     ],
     "inventory": {
@@ -10372,7 +10722,9 @@
         "y": 220,
         "kind": "deliver",
         "via": "offsetLever",
-        "viaIds": ["role-offsetLever"]
+        "viaIds": [
+          "role-offsetLever"
+        ]
       }
     ],
     "inventory": {
@@ -10413,7 +10765,9 @@
         "y": 220,
         "kind": "deliver",
         "via": "offsetLever",
-        "viaIds": ["role-offsetLever"]
+        "viaIds": [
+          "role-offsetLever"
+        ]
       },
       {
         "id": "challenge-ball-b",
@@ -10421,7 +10775,9 @@
         "y": 220,
         "kind": "deliver",
         "via": "reverseOffsetLever",
-        "viaIds": ["role-reverseOffsetLever"]
+        "viaIds": [
+          "role-reverseOffsetLever"
+        ]
       }
     ],
     "inventory": {
@@ -10475,7 +10831,9 @@
         "y": 300,
         "spin": 3.6,
         "via": "pulleyTorqueHeavy",
-        "viaIds": ["challenge-drive"]
+        "viaIds": [
+          "challenge-drive"
+        ]
       }
     ],
     "inventory": {
@@ -10505,7 +10863,9 @@
         "x": 480,
         "y": 316,
         "maxSpeed": 35,
-        "viaIds": ["role-cushion"]
+        "viaIds": [
+          "role-cushion"
+        ]
       }
     ],
     "inventory": {
@@ -10539,7 +10899,9 @@
         "x": 480,
         "y": 314,
         "maxSpeed": 35,
-        "viaIds": ["role-cushion"]
+        "viaIds": [
+          "role-cushion"
+        ]
       }
     ],
     "inventory": {
@@ -10573,7 +10935,9 @@
         "x": 575,
         "y": 318,
         "maxSpeed": 35,
-        "viaIds": ["role-support"]
+        "viaIds": [
+          "role-support"
+        ]
       }
     ],
     "inventory": {
@@ -10607,7 +10971,9 @@
         "x": 480,
         "y": 322,
         "maxSpeed": 35,
-        "viaIds": ["role-support"]
+        "viaIds": [
+          "role-support"
+        ]
       }
     ],
     "inventory": {
@@ -10641,7 +11007,9 @@
         "x": 480,
         "y": 318,
         "maxSpeed": 35,
-        "viaIds": ["role-support"]
+        "viaIds": [
+          "role-support"
+        ]
       }
     ],
     "inventory": {
@@ -10675,7 +11043,9 @@
         "x": 480,
         "y": 318,
         "maxSpeed": 35,
-        "viaIds": ["role-support"]
+        "viaIds": [
+          "role-support"
+        ]
       }
     ],
     "inventory": {
@@ -10762,7 +11132,9 @@
         "x": 480,
         "y": 319,
         "maxSpeed": 35,
-        "viaIds": ["role-cushion"]
+        "viaIds": [
+          "role-cushion"
+        ]
       }
     ],
     "inventory": {
@@ -10796,7 +11168,9 @@
         "x": 480,
         "y": 312,
         "maxSpeed": 35,
-        "viaIds": ["role-cushion"]
+        "viaIds": [
+          "role-cushion"
+        ]
       }
     ],
     "inventory": {
@@ -10830,7 +11204,9 @@
         "x": 480,
         "y": 305.61865860463865,
         "maxSpeed": 35,
-        "viaIds": ["role-cushion"]
+        "viaIds": [
+          "role-cushion"
+        ]
       }
     ],
     "inventory": {
@@ -10864,7 +11240,9 @@
         "x": 480,
         "y": 296.52332325579835,
         "maxSpeed": 35,
-        "viaIds": ["role-cushion"]
+        "viaIds": [
+          "role-cushion"
+        ]
       }
     ],
     "inventory": {
@@ -10898,7 +11276,9 @@
         "x": 480,
         "y": 321,
         "maxSpeed": 35,
-        "viaIds": ["role-cushion"]
+        "viaIds": [
+          "role-cushion"
+        ]
       }
     ],
     "inventory": {
@@ -10932,7 +11312,9 @@
         "x": 480,
         "y": 321,
         "maxSpeed": 35,
-        "viaIds": ["role-cushion"]
+        "viaIds": [
+          "role-cushion"
+        ]
       }
     ],
     "inventory": {
@@ -10966,7 +11348,9 @@
         "x": 480,
         "y": 326,
         "maxSpeed": 35,
-        "viaIds": ["role-cushion"]
+        "viaIds": [
+          "role-cushion"
+        ]
       }
     ],
     "inventory": {
@@ -11000,7 +11384,9 @@
         "x": 480,
         "y": 306,
         "maxSpeed": 35,
-        "viaIds": ["role-cushion"]
+        "viaIds": [
+          "role-cushion"
+        ]
       }
     ],
     "inventory": {
@@ -11037,7 +11423,9 @@
           "x": 30,
           "y": 24
         },
-        "viaIds": ["role-guide"],
+        "viaIds": [
+          "role-guide"
+        ],
         "maxSpeed": 35
       }
     ],
@@ -11075,7 +11463,9 @@
           "x": 30,
           "y": 24
         },
-        "viaIds": ["role-guide"],
+        "viaIds": [
+          "role-guide"
+        ],
         "maxSpeed": 35
       }
     ],
@@ -11113,7 +11503,9 @@
           "x": 30,
           "y": 24
         },
-        "viaIds": ["role-guide"],
+        "viaIds": [
+          "role-guide"
+        ],
         "maxSpeed": 35
       }
     ],
@@ -11151,7 +11543,9 @@
           "x": 30,
           "y": 24
         },
-        "viaIds": ["role-guide"],
+        "viaIds": [
+          "role-guide"
+        ],
         "maxSpeed": 35
       }
     ],
@@ -11189,7 +11583,9 @@
           "x": 30,
           "y": 24
         },
-        "viaIds": ["role-guide"]
+        "viaIds": [
+          "role-guide"
+        ]
       }
     ],
     "inventory": {
@@ -11226,7 +11622,9 @@
           "x": 30,
           "y": 24
         },
-        "viaIds": ["role-guide"]
+        "viaIds": [
+          "role-guide"
+        ]
       }
     ],
     "inventory": {
@@ -11263,7 +11661,9 @@
           "x": 30,
           "y": 24
         },
-        "viaIds": ["role-guide"]
+        "viaIds": [
+          "role-guide"
+        ]
       }
     ],
     "inventory": {
@@ -11300,7 +11700,9 @@
           "x": 30,
           "y": 24
         },
-        "viaIds": ["role-guide"]
+        "viaIds": [
+          "role-guide"
+        ]
       }
     ],
     "inventory": {
@@ -11337,7 +11739,9 @@
           "x": 30,
           "y": 24
         },
-        "viaIds": ["role-guide"]
+        "viaIds": [
+          "role-guide"
+        ]
       }
     ],
     "inventory": {
@@ -11374,7 +11778,9 @@
           "x": 30,
           "y": 24
         },
-        "viaIds": ["role-guide"]
+        "viaIds": [
+          "role-guide"
+        ]
       }
     ],
     "inventory": {
@@ -11411,7 +11817,9 @@
           "x": 30,
           "y": 24
         },
-        "viaIds": ["role-guide"]
+        "viaIds": [
+          "role-guide"
+        ]
       }
     ],
     "inventory": {
@@ -11448,7 +11856,9 @@
           "x": 30,
           "y": 24
         },
-        "viaIds": ["role-guide"]
+        "viaIds": [
+          "role-guide"
+        ]
       }
     ],
     "inventory": {
@@ -11485,7 +11895,9 @@
           "x": 30,
           "y": 24
         },
-        "viaIds": ["role-guide"],
+        "viaIds": [
+          "role-guide"
+        ],
         "maxSpeed": 35
       }
     ],
@@ -11523,7 +11935,9 @@
           "x": 30,
           "y": 24
         },
-        "viaIds": ["role-guide"],
+        "viaIds": [
+          "role-guide"
+        ],
         "maxSpeed": 35
       }
     ],
@@ -11561,7 +11975,9 @@
           "x": 30,
           "y": 24
         },
-        "viaIds": ["role-guide"],
+        "viaIds": [
+          "role-guide"
+        ],
         "maxSpeed": 35
       }
     ],
@@ -11599,7 +12015,9 @@
           "x": 30,
           "y": 24
         },
-        "viaIds": ["role-guide"],
+        "viaIds": [
+          "role-guide"
+        ],
         "maxSpeed": 35
       }
     ],
@@ -11634,7 +12052,9 @@
         "x": 480,
         "y": 319,
         "maxSpeed": 35,
-        "viaIds": ["role-support"]
+        "viaIds": [
+          "role-support"
+        ]
       }
     ],
     "inventory": {
@@ -11668,7 +12088,9 @@
         "x": 480,
         "y": 316,
         "maxSpeed": 35,
-        "viaIds": ["role-support"]
+        "viaIds": [
+          "role-support"
+        ]
       }
     ],
     "inventory": {
@@ -11702,7 +12124,9 @@
         "x": 480,
         "y": 276,
         "maxSpeed": 35,
-        "viaIds": ["role-support"]
+        "viaIds": [
+          "role-support"
+        ]
       }
     ],
     "inventory": {
@@ -11736,7 +12160,9 @@
         "x": 480,
         "y": 315,
         "maxSpeed": 35,
-        "viaIds": ["role-support"]
+        "viaIds": [
+          "role-support"
+        ]
       }
     ],
     "inventory": {
@@ -11770,7 +12196,9 @@
         "x": 480,
         "y": 318,
         "maxSpeed": 35,
-        "viaIds": ["role-support"]
+        "viaIds": [
+          "role-support"
+        ]
       }
     ],
     "inventory": {
@@ -11804,7 +12232,9 @@
         "x": 480,
         "y": 317,
         "maxSpeed": 35,
-        "viaIds": ["role-support"]
+        "viaIds": [
+          "role-support"
+        ]
       }
     ],
     "inventory": {
@@ -11838,7 +12268,9 @@
         "x": 480,
         "y": 317,
         "maxSpeed": 35,
-        "viaIds": ["role-support"]
+        "viaIds": [
+          "role-support"
+        ]
       }
     ],
     "inventory": {
@@ -11871,7 +12303,9 @@
         "kind": "deliver",
         "x": 480,
         "y": 268,
-        "viaIds": ["role-axle"]
+        "viaIds": [
+          "role-axle"
+        ]
       }
     ],
     "inventory": {
@@ -11904,7 +12338,9 @@
         "kind": "deliver",
         "x": 480,
         "y": 268,
-        "viaIds": ["role-axle"]
+        "viaIds": [
+          "role-axle"
+        ]
       }
     ],
     "inventory": {
@@ -11937,7 +12373,9 @@
         "kind": "deliver",
         "x": 480,
         "y": 268,
-        "viaIds": ["role-axle"]
+        "viaIds": [
+          "role-axle"
+        ]
       }
     ],
     "inventory": {
@@ -11970,7 +12408,9 @@
         "kind": "deliver",
         "x": 480,
         "y": 268,
-        "viaIds": ["role-axle"]
+        "viaIds": [
+          "role-axle"
+        ]
       }
     ],
     "inventory": {
@@ -12003,7 +12443,9 @@
         "kind": "deliver",
         "x": 480,
         "y": 268,
-        "viaIds": ["role-axle"]
+        "viaIds": [
+          "role-axle"
+        ]
       }
     ],
     "inventory": {
@@ -12036,7 +12478,9 @@
         "kind": "deliver",
         "x": 480,
         "y": 268,
-        "viaIds": ["role-axle"]
+        "viaIds": [
+          "role-axle"
+        ]
       }
     ],
     "inventory": {
@@ -12069,7 +12513,9 @@
         "kind": "deliver",
         "x": 480,
         "y": 268,
-        "viaIds": ["role-axle"]
+        "viaIds": [
+          "role-axle"
+        ]
       }
     ],
     "inventory": {
@@ -12102,7 +12548,9 @@
         "kind": "deliver",
         "x": 480,
         "y": 268,
-        "viaIds": ["role-axle"]
+        "viaIds": [
+          "role-axle"
+        ]
       }
     ],
     "inventory": {
@@ -12135,7 +12583,9 @@
         "kind": "deliver",
         "x": 480,
         "y": 268,
-        "viaIds": ["role-axle"]
+        "viaIds": [
+          "role-axle"
+        ]
       }
     ],
     "inventory": {
@@ -12168,7 +12618,9 @@
         "kind": "deliver",
         "x": 480,
         "y": 268,
-        "viaIds": ["role-axle"]
+        "viaIds": [
+          "role-axle"
+        ]
       }
     ],
     "inventory": {
@@ -12201,7 +12653,9 @@
         "kind": "deliver",
         "x": 480,
         "y": 268,
-        "viaIds": ["role-axle"]
+        "viaIds": [
+          "role-axle"
+        ]
       }
     ],
     "inventory": {
@@ -12234,7 +12688,9 @@
         "kind": "deliver",
         "x": 480,
         "y": 268,
-        "viaIds": ["role-axle"]
+        "viaIds": [
+          "role-axle"
+        ]
       }
     ],
     "inventory": {
@@ -14113,7 +14569,10 @@
         "x": 574,
         "y": 344,
         "kind": "deliver",
-        "via": ["manualSwitch", "switchedWheel"]
+        "via": [
+          "manualSwitch",
+          "switchedWheel"
+        ]
       }
     ],
     "inventory": {
@@ -15507,14 +15966,18 @@
         "x": 470,
         "y": 210,
         "a": -0.7,
-        "accepts": ["ramp"]
+        "accepts": [
+          "ramp"
+        ]
       },
       {
         "id": "slot-lower",
         "x": 490,
         "y": 340,
         "a": 0.7,
-        "accepts": ["ramp"]
+        "accepts": [
+          "ramp"
+        ]
       }
     ],
     "terrain": [
@@ -15674,7 +16137,9 @@
             "side": "right",
             "depth": 30,
             "width": 150,
-            "accepts": ["ramp"],
+            "accepts": [
+              "ramp"
+            ],
             "a": -0.35
           }
         ]
@@ -15752,14 +16217,18 @@
         "x": 490,
         "y": 340,
         "a": 0.7,
-        "accepts": ["ramp"]
+        "accepts": [
+          "ramp"
+        ]
       },
       {
         "id": "slot-pit",
         "x": 685,
         "y": 548,
         "a": 0,
-        "accepts": ["beam"]
+        "accepts": [
+          "beam"
+        ]
       }
     ],
     "terrain": [
@@ -17471,7 +17940,12 @@
         "y": 240.6,
         "z": 0,
         "a": 0,
-        "q": [0, 0, 0.13052619222005157, 0.9914448613738104]
+        "q": [
+          0,
+          0,
+          0.13052619222005157,
+          0.9914448613738104
+        ]
       }
     ],
     "goals": [
@@ -17604,7 +18078,12 @@
         "y": 240.6,
         "z": 0,
         "a": 0,
-        "q": [0, 0, 0.13052619222005157, 0.9914448613738104]
+        "q": [
+          0,
+          0,
+          0.13052619222005157,
+          0.9914448613738104
+        ]
       }
     ],
     "goals": [
@@ -20452,14 +20931,18 @@
             "at": 540,
             "side": "left",
             "depth": 50,
-            "accepts": ["fan"],
+            "accepts": [
+              "fan"
+            ],
             "a": 0.5
           },
           {
             "at": 908,
             "side": "left",
             "depth": 50,
-            "accepts": ["fan"],
+            "accepts": [
+              "fan"
+            ],
             "a": 0.5
           }
         ]
@@ -20643,7 +21126,9 @@
           "h": 160,
           "d": 360
         },
-        "accepts": ["ramp"]
+        "accepts": [
+          "ramp"
+        ]
       },
       {
         "id": "spikes",
@@ -20845,7 +21330,12 @@
         "y": 180.6,
         "z": 0,
         "a": 0,
-        "q": [0, 0, 0.13052619222005157, 0.9914448613738104]
+        "q": [
+          0,
+          0,
+          0.13052619222005157,
+          0.9914448613738104
+        ]
       }
     ],
     "goals": [
@@ -21456,6 +21946,2747 @@
           "h": 80,
           "d": 22
         }
+      }
+    ]
+  },
+  {
+    "title": "Hamster express — exact route",
+    "description": "Use one spinning hamster wheel to redirect the falling brass ball to the receiver on the right. Direct delivery does not count.",
+    "hint": "A moving curved surface can add sideways motion.",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 520,
+        "y": 110,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "x": 574,
+        "y": 344,
+        "kind": "deliver",
+        "via": "hamster",
+        "viaIds": [
+          "role-hamster"
+        ]
+      }
+    ],
+    "inventory": {
+      "hamster": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-hamster",
+        "kind": "hamster"
+      }
+    ]
+  },
+  {
+    "title": "Against gravity — exact route",
+    "description": "Send the ball back UP through the target. It must bounce off your trampoline first.",
+    "hint": "The receiver needs the ball to travel upward.",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 480,
+        "y": 100,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "x": 480,
+        "y": 175,
+        "kind": "deliver",
+        "via": "trampoline",
+        "motion": "up",
+        "viaIds": [
+          "role-trampoline"
+        ]
+      }
+    ],
+    "inventory": {
+      "trampoline": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-trampoline",
+        "kind": "trampoline"
+      }
+    ]
+  },
+  {
+    "title": "Bank shot — exact route",
+    "description": "Use the bouncer like a billiards cushion. The ball must strike it and enter the side receiver.",
+    "hint": "The angle of a reflecting face changes the exit direction.",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 480,
+        "y": 110,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "x": 562,
+        "y": 220,
+        "kind": "deliver",
+        "via": "bumper",
+        "viaIds": [
+          "role-bumper"
+        ]
+      }
+    ],
+    "inventory": {
+      "bumper": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-bumper",
+        "kind": "bumper"
+      }
+    ]
+  },
+  {
+    "title": "Set your delay — exact route",
+    "description": "Use an adjustable timer between the optical trigger and the hamster wheel.",
+    "hint": "The timer setting is part of the design.",
+    "parts": [
+      {
+        "id": "challenge-trigger",
+        "kind": "ball",
+        "x": 170,
+        "y": 80,
+        "a": 0
+      },
+      {
+        "id": "challenge-sensor",
+        "kind": "sensor",
+        "x": 170,
+        "y": 115,
+        "a": 0
+      },
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 520,
+        "y": 110,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "x": 574,
+        "y": 344,
+        "kind": "deliver",
+        "via": [
+          "adjustableTimer",
+          "switchedHamster"
+        ],
+        "viaIds": [
+          "role-adjustableTimer",
+          "role-switchedHamster"
+        ]
+      }
+    ],
+    "inventory": {
+      "adjustableTimer": 1,
+      "switchedHamster": 1
+    },
+    "budget": 2,
+    "wires": 2,
+    "evidenceRoles": [
+      {
+        "id": "role-adjustableTimer",
+        "kind": "adjustableTimer"
+      },
+      {
+        "id": "role-switchedHamster",
+        "kind": "switchedHamster"
+      }
+    ]
+  },
+  {
+    "title": "Remember the trigger — exact route",
+    "description": "The optical sensor must change the latch state and start the hamster wheel.",
+    "hint": "Memory can preserve a brief permission.",
+    "parts": [
+      {
+        "id": "challenge-trigger",
+        "kind": "ball",
+        "x": 170,
+        "y": 80,
+        "a": 0
+      },
+      {
+        "id": "challenge-sensor",
+        "kind": "sensor",
+        "x": 170,
+        "y": 115,
+        "a": 0
+      },
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 520,
+        "y": 110,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "x": 574,
+        "y": 344,
+        "kind": "deliver",
+        "via": [
+          "toggleLatch",
+          "switchedHamster"
+        ],
+        "viaIds": [
+          "role-toggleLatch",
+          "role-switchedHamster"
+        ]
+      }
+    ],
+    "inventory": {
+      "toggleLatch": 1,
+      "switchedHamster": 1
+    },
+    "budget": 2,
+    "wires": 2,
+    "evidenceRoles": [
+      {
+        "id": "role-toggleLatch",
+        "kind": "toggleLatch"
+      },
+      {
+        "id": "role-switchedHamster",
+        "kind": "switchedHamster"
+      }
+    ]
+  },
+  {
+    "title": "Manual permission — exact route",
+    "description": "Set a manual switch ON to power the hamster wheel and deliver the ball.",
+    "hint": "A connected switch still has to be on.",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 520,
+        "y": 110,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "x": 574,
+        "y": 344,
+        "kind": "deliver",
+        "via": [
+          "manualSwitch",
+          "switchedHamster"
+        ],
+        "viaIds": [
+          "role-manualSwitch",
+          "role-switchedHamster"
+        ]
+      }
+    ],
+    "inventory": {
+      "manualSwitch": 1,
+      "switchedHamster": 1
+    },
+    "budget": 2,
+    "wires": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-manualSwitch",
+        "kind": "manualSwitch"
+      },
+      {
+        "id": "role-switchedHamster",
+        "kind": "switchedHamster"
+      }
+    ]
+  },
+  {
+    "title": "Airborne permission — exact route",
+    "description": "Use the falling trigger to start an air stream and steer the rising balloon into the side receiver.",
+    "hint": "Place a switched narrow blower at (300, 280), pointing right. Connect the optical sensor to it.",
+    "parts": [
+      {
+        "id": "challenge-trigger",
+        "kind": "ball",
+        "x": 170,
+        "y": 80,
+        "a": 0
+      },
+      {
+        "id": "challenge-sensor",
+        "kind": "sensor",
+        "x": 170,
+        "y": 115,
+        "a": 0
+      },
+      {
+        "id": "challenge-ball",
+        "kind": "balloon",
+        "x": 400,
+        "y": 300,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "deliver",
+        "x": 520,
+        "y": 265,
+        "via": [
+          "sensor",
+          "switchedNarrowFan"
+        ],
+        "motion": "up",
+        "viaIds": [
+          "challenge-sensor",
+          "role-switchedNarrowFan"
+        ]
+      }
+    ],
+    "inventory": {
+      "switchedNarrowFan": 1
+    },
+    "budget": 1,
+    "wires": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-switchedNarrowFan",
+        "kind": "switchedNarrowFan"
+      }
+    ]
+  },
+  {
+    "title": "Remember a press — exact route",
+    "description": "Use a short button press to latch the hamster wheel on and deliver the falling ball.",
+    "hint": "Connect Pulse button → Toggle latch → Triggered hamster wheel at (480, 300). Run, then press the button.",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 520,
+        "y": 110,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "deliver",
+        "x": 574,
+        "y": 344,
+        "via": [
+          "manualButton",
+          "toggleLatch",
+          "switchedHamster"
+        ],
+        "viaIds": [
+          "role-manualButton",
+          "role-toggleLatch",
+          "role-switchedHamster"
+        ]
+      }
+    ],
+    "inventory": {
+      "manualButton": 1,
+      "toggleLatch": 1,
+      "switchedHamster": 1
+    },
+    "budget": 3,
+    "wires": 2,
+    "evidenceRoles": [
+      {
+        "id": "role-manualButton",
+        "kind": "manualButton"
+      },
+      {
+        "id": "role-toggleLatch",
+        "kind": "toggleLatch"
+      },
+      {
+        "id": "role-switchedHamster",
+        "kind": "switchedHamster"
+      }
+    ]
+  },
+  {
+    "title": "Mini domino workshop — exact route",
+    "description": "Guide the bowling ball into the tile so it tips over.",
+    "hint": "Use a ramp to move the ball sideways. The low domino needs a lower ramp.",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "bowling",
+        "x": 380,
+        "y": 80,
+        "a": 0
+      },
+      {
+        "id": "challenge-tile",
+        "kind": "miniDomino",
+        "x": 550,
+        "y": 280,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor",
+        "kind": "beam",
+        "x": 550,
+        "y": 310,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-tile",
+        "kind": "topple",
+        "x": 550,
+        "y": 270,
+        "via": "bowling",
+        "viaIds": [
+          "challenge-ball"
+        ]
+      }
+    ],
+    "inventory": {
+      "ramp": 1
+    },
+    "budget": 1
+  },
+  {
+    "title": "Narrow domino workshop — exact route",
+    "description": "Guide the bowling ball into the tile so it tips over.",
+    "hint": "Use a ramp to move the ball sideways. The low domino needs a lower ramp.",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "bowling",
+        "x": 380,
+        "y": 80,
+        "a": 0
+      },
+      {
+        "id": "challenge-tile",
+        "kind": "narrowDomino",
+        "x": 550,
+        "y": 268,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor",
+        "kind": "beam",
+        "x": 550,
+        "y": 310,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-tile",
+        "kind": "topple",
+        "x": 550,
+        "y": 270,
+        "via": "bowling",
+        "viaIds": [
+          "challenge-ball"
+        ]
+      }
+    ],
+    "inventory": {
+      "ramp": 1
+    },
+    "budget": 1
+  },
+  {
+    "title": "Wide-base domino workshop — exact route",
+    "description": "Guide the bowling ball into the tile so it tips over.",
+    "hint": "Use a ramp to move the ball sideways. The low domino needs a lower ramp.",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "bowling",
+        "x": 380,
+        "y": 80,
+        "a": 0
+      },
+      {
+        "id": "challenge-tile",
+        "kind": "broadDomino",
+        "x": 550,
+        "y": 269,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor",
+        "kind": "beam",
+        "x": 550,
+        "y": 310,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-tile",
+        "kind": "topple",
+        "x": 550,
+        "y": 270,
+        "via": "bowling",
+        "viaIds": [
+          "challenge-ball"
+        ]
+      }
+    ],
+    "inventory": {
+      "ramp": 1
+    },
+    "budget": 1
+  },
+  {
+    "title": "Low domino workshop — exact route",
+    "description": "Guide the bowling ball into the tile so it tips over.",
+    "hint": "Use a ramp to move the ball sideways. The low domino needs a lower ramp.",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "bowling",
+        "x": 380,
+        "y": 80,
+        "a": 0
+      },
+      {
+        "id": "challenge-tile",
+        "kind": "lowDomino",
+        "x": 550,
+        "y": 282.5,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor",
+        "kind": "beam",
+        "x": 550,
+        "y": 310,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-tile",
+        "kind": "topple",
+        "x": 550,
+        "y": 270,
+        "via": "bowling",
+        "viaIds": [
+          "challenge-ball"
+        ]
+      }
+    ],
+    "inventory": {
+      "ramp": 1
+    },
+    "budget": 1
+  },
+  {
+    "title": "High-grip domino workshop — exact route",
+    "description": "Guide the bowling ball into the tile so it tips over.",
+    "hint": "Use a ramp to move the ball sideways. The low domino needs a lower ramp.",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "bowling",
+        "x": 380,
+        "y": 80,
+        "a": 0
+      },
+      {
+        "id": "challenge-tile",
+        "kind": "gripDomino",
+        "x": 550,
+        "y": 267,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor",
+        "kind": "beam",
+        "x": 550,
+        "y": 310,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-tile",
+        "kind": "topple",
+        "x": 550,
+        "y": 270,
+        "via": "bowling",
+        "viaIds": [
+          "challenge-ball"
+        ]
+      }
+    ],
+    "inventory": {
+      "ramp": 1
+    },
+    "budget": 1
+  },
+  {
+    "title": "Weighted domino workshop — exact route",
+    "description": "Guide the bowling ball into the tile so it tips over.",
+    "hint": "Use a ramp to move the ball sideways. The low domino needs a lower ramp.",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "bowling",
+        "x": 380,
+        "y": 80,
+        "a": 0
+      },
+      {
+        "id": "challenge-tile",
+        "kind": "leadDomino",
+        "x": 550,
+        "y": 262,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor",
+        "kind": "beam",
+        "x": 550,
+        "y": 310,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-tile",
+        "kind": "topple",
+        "x": 550,
+        "y": 270,
+        "via": "bowling",
+        "viaIds": [
+          "challenge-ball"
+        ]
+      }
+    ],
+    "inventory": {
+      "ramp": 1
+    },
+    "budget": 1
+  },
+  {
+    "title": "Precision air jet workshop — exact route",
+    "description": "Guide the falling brass ball sideways with the narrow jet.",
+    "hint": "Put the jet to the left of the ball. Aim it directly at the ball.",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 410,
+        "y": 130,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "x": 510,
+        "y": 175,
+        "kind": "deliver",
+        "via": "precisionJet",
+        "viaIds": [
+          "role-precisionJet"
+        ]
+      }
+    ],
+    "inventory": {
+      "precisionJet": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-precisionJet",
+        "kind": "precisionJet"
+      }
+    ]
+  },
+  {
+    "title": "Gentle blower workshop — exact route",
+    "description": "Nudge the light cork ball toward the receiver using the short, broad airflow.",
+    "hint": "Place the blower close to the jumping-off point.",
+    "parts": [
+      {
+        "id": "challenge-cork",
+        "kind": "cork",
+        "x": 410,
+        "y": 130,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-cork",
+        "x": 458,
+        "y": 145,
+        "kind": "deliver",
+        "via": "gentleFan",
+        "viaIds": [
+          "role-gentleFan"
+        ]
+      }
+    ],
+    "inventory": {
+      "gentleFan": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-gentleFan",
+        "kind": "gentleFan"
+      }
+    ]
+  },
+  {
+    "title": "Mixed-metal repeller workshop — exact route",
+    "description": "Repel the steel bearing and iron weight into separate receivers.",
+    "hint": "Place the repeller between the two falling loads.",
+    "parts": [
+      {
+        "id": "challenge-steel",
+        "kind": "steel",
+        "x": 385,
+        "y": 125,
+        "a": 0
+      },
+      {
+        "id": "challenge-iron",
+        "kind": "weight",
+        "x": 535,
+        "y": 125,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-steel",
+        "x": 316,
+        "y": 175,
+        "kind": "deliver",
+        "via": "mixedMetalRepeller",
+        "viaIds": [
+          "role-mixedMetalRepeller"
+        ]
+      },
+      {
+        "id": "challenge-iron",
+        "x": 593,
+        "y": 189,
+        "kind": "deliver",
+        "via": "mixedMetalRepeller",
+        "viaIds": [
+          "role-mixedMetalRepeller"
+        ]
+      }
+    ],
+    "inventory": {
+      "mixedMetalRepeller": 1
+    },
+    "budget": 1,
+    "completion": "accumulate",
+    "evidenceRoles": [
+      {
+        "id": "role-mixedMetalRepeller",
+        "kind": "mixedMetalRepeller"
+      }
+    ]
+  },
+  {
+    "title": "Cycling pusher workshop — exact route",
+    "description": "Push the ball across the track before the pusher returns.",
+    "hint": "Put the cycling pusher to the left of the ball.",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 350,
+        "y": 300,
+        "a": 0
+      },
+      {
+        "id": "challenge-track",
+        "kind": "longBeam",
+        "x": 400,
+        "y": 333,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "x": 423,
+        "y": 300,
+        "kind": "deliver",
+        "via": "cyclingPusher",
+        "viaIds": [
+          "role-cyclingPusher"
+        ]
+      }
+    ],
+    "inventory": {
+      "cyclingPusher": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-cyclingPusher",
+        "kind": "cyclingPusher"
+      }
+    ]
+  },
+  {
+    "title": "Cycling lift workshop — exact route",
+    "description": "Lift the ball into the receiver on the upward travel.",
+    "hint": "Place the lift below the ball, pointing upward.",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 480,
+        "y": 260,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "x": 480,
+        "y": 180,
+        "kind": "deliver",
+        "via": "cyclingLift",
+        "motion": "up",
+        "viaIds": [
+          "role-cyclingLift"
+        ]
+      }
+    ],
+    "inventory": {
+      "cyclingLift": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-cyclingLift",
+        "kind": "cyclingLift"
+      }
+    ]
+  },
+  {
+    "title": "Lobed cam workshop — exact route",
+    "description": "Raise the follower and the ball by turning the cam under the slider.",
+    "hint": "Place the cam beneath the free-moving follower.",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 480,
+        "y": 275,
+        "a": 0
+      },
+      {
+        "id": "challenge-follower",
+        "kind": "camFollower",
+        "x": 480,
+        "y": 323,
+        "a": -1.5707963267948966
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "x": 480,
+        "y": 268,
+        "kind": "deliver",
+        "via": "camFollower",
+        "motion": "up",
+        "viaIds": [
+          "challenge-follower"
+        ]
+      }
+    ],
+    "inventory": {
+      "camDrive": 1
+    },
+    "budget": 1
+  },
+  {
+    "title": "Cam follower workshop — exact route",
+    "description": "Use a guided follower to turn the motion of the cam into a lift.",
+    "hint": "Place the follower between the cam and the ball, pointing up.",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 480,
+        "y": 275,
+        "a": 0
+      },
+      {
+        "id": "challenge-cam",
+        "kind": "camDrive",
+        "x": 480,
+        "y": 365,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "x": 480,
+        "y": 268,
+        "kind": "deliver",
+        "via": "camFollower",
+        "motion": "up",
+        "viaIds": [
+          "role-camFollower"
+        ]
+      }
+    ],
+    "inventory": {
+      "camFollower": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-camFollower",
+        "kind": "camFollower"
+      }
+    ]
+  },
+  {
+    "title": "Compact conveyor workshop — exact route",
+    "description": "Catch the falling ball and carry it toward the receiver using the short belt.",
+    "hint": "Place the conveyor under the ball with room for it to roll off the right edge.",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 455,
+        "y": 115,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "x": 511,
+        "y": 276,
+        "kind": "deliver",
+        "via": "compactConveyor",
+        "viaIds": [
+          "role-compactConveyor"
+        ]
+      }
+    ],
+    "inventory": {
+      "compactConveyor": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-compactConveyor",
+        "kind": "compactConveyor"
+      }
+    ]
+  },
+  {
+    "title": "Marble basket workshop — exact route",
+    "description": "Place the basket under the falling cargo and settle it inside.",
+    "hint": "Align the open centre with the load.",
+    "parts": [
+      {
+        "id": "challenge-cargo",
+        "kind": "marble",
+        "x": 480,
+        "y": 115,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-cargo",
+        "x": 480,
+        "y": 296.5,
+        "kind": "deliver",
+        "via": "marbleBasket",
+        "maxSpeed": 30,
+        "viaIds": [
+          "role-marbleBasket"
+        ]
+      }
+    ],
+    "inventory": {
+      "marbleBasket": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-marbleBasket",
+        "kind": "marbleBasket"
+      }
+    ]
+  },
+  {
+    "title": "Padded cargo basket workshop — exact route",
+    "description": "Place the basket under the falling cargo and settle it inside.",
+    "hint": "Align the open centre with the load.",
+    "parts": [
+      {
+        "id": "challenge-cargo",
+        "kind": "ball",
+        "x": 480,
+        "y": 115,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-cargo",
+        "x": 480,
+        "y": 296,
+        "kind": "deliver",
+        "via": "paddedBasket",
+        "maxSpeed": 30,
+        "viaIds": [
+          "role-paddedBasket"
+        ]
+      }
+    ],
+    "inventory": {
+      "paddedBasket": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-paddedBasket",
+        "kind": "paddedBasket"
+      }
+    ]
+  },
+  {
+    "title": "Wide cargo container workshop — exact route",
+    "description": "Place the basket under the falling cargo and settle it inside.",
+    "hint": "Align the open centre with the load.",
+    "parts": [
+      {
+        "id": "challenge-cargo",
+        "kind": "crate",
+        "x": 480,
+        "y": 115,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-cargo",
+        "x": 480,
+        "y": 305,
+        "kind": "deliver",
+        "via": "wideBasket",
+        "maxSpeed": 30,
+        "viaIds": [
+          "role-wideBasket"
+        ]
+      }
+    ],
+    "inventory": {
+      "wideBasket": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-wideBasket",
+        "kind": "wideBasket"
+      }
+    ]
+  },
+  {
+    "title": "Marble sizing slot workshop — exact route",
+    "description": "Guide the falling cargo into the receiver below the sizing slot.",
+    "hint": "Place the opening just to the side of the incoming cargo.",
+    "parts": [
+      {
+        "id": "challenge-cargo",
+        "kind": "marble",
+        "x": 511,
+        "y": 115,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-cargo",
+        "x": 480,
+        "y": 378,
+        "kind": "deliver",
+        "via": "marbleSizer",
+        "viaIds": [
+          "role-marbleSizer"
+        ]
+      }
+    ],
+    "inventory": {
+      "marbleSizer": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-marbleSizer",
+        "kind": "marbleSizer"
+      }
+    ]
+  },
+  {
+    "title": "Crate sizing slot workshop — exact route",
+    "description": "Guide the falling cargo into the receiver below the sizing slot.",
+    "hint": "Place the opening just to the side of the incoming cargo.",
+    "parts": [
+      {
+        "id": "challenge-cargo",
+        "kind": "ball",
+        "x": 522,
+        "y": 115,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-cargo",
+        "x": 480,
+        "y": 378,
+        "kind": "deliver",
+        "via": "squareSizer",
+        "viaIds": [
+          "role-squareSizer"
+        ]
+      }
+    ],
+    "inventory": {
+      "squareSizer": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-squareSizer",
+        "kind": "squareSizer"
+      }
+    ]
+  },
+  {
+    "title": "Finish bell workshop — exact route",
+    "description": "Strike the sounding part with the ball and send it back above the target.",
+    "hint": "Place the part directly under the ball. Enable Effects in Sound to hear the strike.",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 480,
+        "y": 95,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "x": 480,
+        "y": 248,
+        "kind": "deliver",
+        "via": "finishBell",
+        "motion": "up",
+        "viaIds": [
+          "role-finishBell"
+        ]
+      }
+    ],
+    "inventory": {
+      "finishBell": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-finishBell",
+        "kind": "finishBell"
+      }
+    ]
+  },
+  {
+    "title": "Finish gong workshop — exact route",
+    "description": "Strike the sounding part with the ball and send it back above the target.",
+    "hint": "Place the part directly under the ball. Enable Effects in Sound to hear the strike.",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 480,
+        "y": 95,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "x": 480,
+        "y": 226,
+        "kind": "deliver",
+        "via": "finishGong",
+        "motion": "up",
+        "viaIds": [
+          "role-finishGong"
+        ]
+      }
+    ],
+    "inventory": {
+      "finishGong": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-finishGong",
+        "kind": "finishGong"
+      }
+    ]
+  },
+  {
+    "title": "Squeak pad workshop — exact route",
+    "description": "Strike the sounding part with the ball and send it back above the target.",
+    "hint": "Place the part directly under the ball. Enable Effects in Sound to hear the strike.",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 480,
+        "y": 95,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "x": 480,
+        "y": 260,
+        "kind": "deliver",
+        "via": "squeakPad",
+        "motion": "up",
+        "viaIds": [
+          "role-squeakPad"
+        ]
+      }
+    ],
+    "inventory": {
+      "squeakPad": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-squeakPad",
+        "kind": "squeakPad"
+      }
+    ]
+  },
+  {
+    "title": "Toy roadster workshop — exact route",
+    "description": "Use the moving toy to push the marble along the track.",
+    "hint": "Place the toy behind the marble so its driving direction points toward the target.",
+    "parts": [
+      {
+        "id": "challenge-track",
+        "kind": "longBeam",
+        "x": 480,
+        "y": 335,
+        "a": 0
+      },
+      {
+        "id": "challenge-cargo",
+        "kind": "marble",
+        "x": 480,
+        "y": 307,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-cargo",
+        "x": 524,
+        "y": 312,
+        "kind": "deliver",
+        "via": "toyRoadster",
+        "viaIds": [
+          "role-toyRoadster"
+        ]
+      }
+    ],
+    "inventory": {
+      "toyRoadster": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-toyRoadster",
+        "kind": "toyRoadster"
+      }
+    ]
+  },
+  {
+    "title": "Toy hauler workshop — exact route",
+    "description": "Use the moving toy to push the marble along the track.",
+    "hint": "Place the toy behind the marble so its driving direction points toward the target.",
+    "parts": [
+      {
+        "id": "challenge-track",
+        "kind": "longBeam",
+        "x": 480,
+        "y": 335,
+        "a": 0
+      },
+      {
+        "id": "challenge-cargo",
+        "kind": "marble",
+        "x": 480,
+        "y": 307,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-cargo",
+        "x": 524,
+        "y": 312,
+        "kind": "deliver",
+        "via": "toyHauler",
+        "viaIds": [
+          "role-toyHauler"
+        ]
+      }
+    ],
+    "inventory": {
+      "toyHauler": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-toyHauler",
+        "kind": "toyHauler"
+      }
+    ]
+  },
+  {
+    "title": "Reverse toy cart workshop — exact route",
+    "description": "Use the moving toy to push the marble along the track.",
+    "hint": "Place the toy behind the marble so its driving direction points toward the target.",
+    "parts": [
+      {
+        "id": "challenge-track",
+        "kind": "longBeam",
+        "x": 480,
+        "y": 335,
+        "a": 0
+      },
+      {
+        "id": "challenge-cargo",
+        "kind": "marble",
+        "x": 480,
+        "y": 307,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-cargo",
+        "x": 436,
+        "y": 312,
+        "kind": "deliver",
+        "via": "toyReverseCart",
+        "viaIds": [
+          "role-toyReverseCart"
+        ]
+      }
+    ],
+    "inventory": {
+      "toyReverseCart": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-toyReverseCart",
+        "kind": "toyReverseCart"
+      }
+    ]
+  },
+  {
+    "title": "Wind-up sprinter workshop — exact route",
+    "description": "Use the moving toy to push the marble along the track.",
+    "hint": "Place the toy behind the marble so its driving direction points toward the target.",
+    "parts": [
+      {
+        "id": "challenge-track",
+        "kind": "longBeam",
+        "x": 480,
+        "y": 335,
+        "a": 0
+      },
+      {
+        "id": "challenge-cargo",
+        "kind": "marble",
+        "x": 480,
+        "y": 307,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-cargo",
+        "x": 524,
+        "y": 312,
+        "kind": "deliver",
+        "via": "sprintWindup",
+        "viaIds": [
+          "role-sprintWindup"
+        ]
+      }
+    ],
+    "inventory": {
+      "sprintWindup": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-sprintWindup",
+        "kind": "sprintWindup"
+      }
+    ]
+  },
+  {
+    "title": "Wind-up tourer workshop — exact route",
+    "description": "Use the moving toy to push the marble along the track.",
+    "hint": "Place the toy behind the marble so its driving direction points toward the target.",
+    "parts": [
+      {
+        "id": "challenge-track",
+        "kind": "longBeam",
+        "x": 480,
+        "y": 335,
+        "a": 0
+      },
+      {
+        "id": "challenge-cargo",
+        "kind": "marble",
+        "x": 480,
+        "y": 307,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-cargo",
+        "x": 524,
+        "y": 312,
+        "kind": "deliver",
+        "via": "touringWindup",
+        "viaIds": [
+          "role-touringWindup"
+        ]
+      }
+    ],
+    "inventory": {
+      "touringWindup": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-touringWindup",
+        "kind": "touringWindup"
+      }
+    ]
+  },
+  {
+    "title": "Wind-up hauler workshop — exact route",
+    "description": "Use the moving toy to push the marble along the track.",
+    "hint": "Place the toy behind the marble so its driving direction points toward the target.",
+    "parts": [
+      {
+        "id": "challenge-track",
+        "kind": "longBeam",
+        "x": 480,
+        "y": 335,
+        "a": 0
+      },
+      {
+        "id": "challenge-cargo",
+        "kind": "marble",
+        "x": 480,
+        "y": 307,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-cargo",
+        "x": 524,
+        "y": 312,
+        "kind": "deliver",
+        "via": "cargoWindup",
+        "viaIds": [
+          "role-cargoWindup"
+        ]
+      }
+    ],
+    "inventory": {
+      "cargoWindup": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-cargoWindup",
+        "kind": "cargoWindup"
+      }
+    ]
+  },
+  {
+    "title": "Toy mouse workshop — exact route",
+    "description": "Use the moving toy to push the marble along the track.",
+    "hint": "Place the toy behind the marble so its driving direction points toward the target.",
+    "parts": [
+      {
+        "id": "challenge-track",
+        "kind": "longBeam",
+        "x": 480,
+        "y": 335,
+        "a": 0
+      },
+      {
+        "id": "challenge-cargo",
+        "kind": "marble",
+        "x": 480,
+        "y": 307,
+        "a": 0
+      },
+      {
+        "id": "challenge-bait",
+        "kind": "toyCheese",
+        "x": 555,
+        "y": 306,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-cargo",
+        "x": 524,
+        "y": 312,
+        "kind": "deliver",
+        "via": "baitMouse",
+        "viaIds": [
+          "role-baitMouse"
+        ]
+      }
+    ],
+    "inventory": {
+      "baitMouse": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-baitMouse",
+        "kind": "baitMouse"
+      }
+    ]
+  },
+  {
+    "title": "Scout mouse workshop — exact route",
+    "description": "Use the moving toy to push the marble along the track.",
+    "hint": "Place the toy behind the marble so its driving direction points toward the target.",
+    "parts": [
+      {
+        "id": "challenge-track",
+        "kind": "longBeam",
+        "x": 480,
+        "y": 335,
+        "a": 0
+      },
+      {
+        "id": "challenge-cargo",
+        "kind": "marble",
+        "x": 480,
+        "y": 307,
+        "a": 0
+      },
+      {
+        "id": "challenge-bait",
+        "kind": "toyCheese",
+        "x": 555,
+        "y": 306,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-cargo",
+        "x": 524,
+        "y": 312,
+        "kind": "deliver",
+        "via": "scoutMouse",
+        "viaIds": [
+          "role-scoutMouse"
+        ]
+      }
+    ],
+    "inventory": {
+      "scoutMouse": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-scoutMouse",
+        "kind": "scoutMouse"
+      }
+    ]
+  },
+  {
+    "title": "Spring jumper workshop — exact route",
+    "description": "Use the spring toy to push the brass ball upward from the support.",
+    "hint": "Place the jumper below the ball and above the support.",
+    "parts": [
+      {
+        "id": "challenge-track",
+        "kind": "longBeam",
+        "x": 480,
+        "y": 335,
+        "a": 0
+      },
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 480,
+        "y": 254,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "x": 480,
+        "y": 270,
+        "kind": "deliver",
+        "via": "springJumper",
+        "motion": "up",
+        "viaIds": [
+          "role-springJumper"
+        ]
+      }
+    ],
+    "inventory": {
+      "springJumper": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-springJumper",
+        "kind": "springJumper"
+      }
+    ]
+  },
+  {
+    "title": "Heavy spring jumper workshop — exact route",
+    "description": "Use the spring toy to push the brass ball upward from the support.",
+    "hint": "Place the jumper below the ball and above the support.",
+    "parts": [
+      {
+        "id": "challenge-track",
+        "kind": "longBeam",
+        "x": 480,
+        "y": 335,
+        "a": 0
+      },
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 480,
+        "y": 254,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "x": 480,
+        "y": 226,
+        "kind": "deliver",
+        "via": "cargoJumper",
+        "motion": "up",
+        "viaIds": [
+          "role-cargoJumper"
+        ]
+      }
+    ],
+    "inventory": {
+      "cargoJumper": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-cargoJumper",
+        "kind": "cargoJumper"
+      }
+    ]
+  },
+  {
+    "title": "Toy cheese workshop — exact route",
+    "description": "Prompt the mouse to push the marble by placing bait ahead of it.",
+    "hint": "Place the cheese beyond the marble and inside the mouse’s reach.",
+    "parts": [
+      {
+        "id": "challenge-track",
+        "kind": "longBeam",
+        "x": 480,
+        "y": 335,
+        "a": 0
+      },
+      {
+        "id": "challenge-mouse",
+        "kind": "baitMouse",
+        "x": 418,
+        "y": 300,
+        "a": 0
+      },
+      {
+        "id": "challenge-cargo",
+        "kind": "marble",
+        "x": 480,
+        "y": 307,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-cargo",
+        "x": 524,
+        "y": 312,
+        "kind": "deliver",
+        "via": "baitMouse",
+        "viaIds": [
+          "challenge-mouse"
+        ]
+      }
+    ],
+    "inventory": {
+      "toyCheese": 1
+    },
+    "budget": 1
+  },
+  {
+    "title": "Switched wheel launch — exact route",
+    "description": "Turn on a motor wheel with the manual switch and launch the falling ball to the right.",
+    "hint": "Place the switched motor wheel at (480, 300) under the ball and wire the switch to it.",
+    "parts": [
+      {
+        "id": "challenge-switch",
+        "kind": "manualSwitch",
+        "x": 270,
+        "y": 90,
+        "a": 0,
+        "switchOn": true
+      },
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 520,
+        "y": 110,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "x": 574,
+        "y": 344,
+        "kind": "deliver",
+        "via": [
+          "manualSwitch",
+          "switchedWheel"
+        ],
+        "viaIds": [
+          "challenge-switch",
+          "role-switchedWheel"
+        ]
+      }
+    ],
+    "inventory": {
+      "switchedWheel": 1
+    },
+    "budget": 1,
+    "wires": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-switchedWheel",
+        "kind": "switchedWheel"
+      }
+    ]
+  },
+  {
+    "title": "Light-gravity lift — exact route",
+    "description": "Gravity here is 0.3 g. Lift the rubber ball into the upper receiver with air alone.",
+    "hint": "Place the gentle blower under the ball at (480, 392), pointing up.",
+    "parts": [
+      {
+        "id": "challenge-floor",
+        "kind": "longBeam",
+        "x": 480,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-ball",
+        "kind": "rubber",
+        "x": 480,
+        "y": 380,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "deliver",
+        "x": 480,
+        "y": 200,
+        "motion": "up",
+        "via": "gentleFan",
+        "viaIds": [
+          "role-gentleFan"
+        ]
+      }
+    ],
+    "inventory": {
+      "gentleFan": 1
+    },
+    "budget": 1,
+    "gravity": 0.3,
+    "evidenceRoles": [
+      {
+        "id": "role-gentleFan",
+        "kind": "gentleFan"
+      }
+    ]
+  },
+  {
+    "title": "Fuse to the plank wall — exact route",
+    "description": "A plank wall keeps the ball from the receiver. Carry the candle flame to dynamite and let the blast do the rest.",
+    "hint": "Lay the fuse from the candle at (275, 408), then set the dynamite at its end at (378, 402).",
+    "parts": [
+      {
+        "id": "challenge-floor-0",
+        "kind": "longBeam",
+        "x": 420,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-1",
+        "kind": "longBeam",
+        "x": 650,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-candle",
+        "kind": "candle",
+        "x": 190,
+        "y": 398,
+        "a": 0
+      },
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 423,
+        "y": 389,
+        "a": 0
+      },
+      {
+        "id": "challenge-wall",
+        "kind": "plankWall",
+        "x": 454,
+        "y": 351,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "deliver",
+        "x": 640,
+        "y": 389,
+        "via": "dynamite",
+        "viaIds": [
+          "role-dynamite"
+        ]
+      }
+    ],
+    "inventory": {
+      "fuse": 1,
+      "dynamite": 1
+    },
+    "budget": 2,
+    "evidenceRoles": [
+      {
+        "id": "role-dynamite",
+        "kind": "dynamite"
+      }
+    ]
+  },
+  {
+    "title": "Plunger detonator — exact route",
+    "description": "A brick panel holds the steel ball on the slope. Let the falling weight press a detonator wired to dynamite.",
+    "hint": "Put the detonator under the weight at (150, 400), the dynamite beside the panel at (491, 402), and wire them.",
+    "parts": [
+      {
+        "id": "challenge-slope",
+        "kind": "longBeam",
+        "x": 330,
+        "y": 405,
+        "a": 0.12
+      },
+      {
+        "id": "challenge-floor-0",
+        "kind": "longBeam",
+        "x": 560,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-1",
+        "kind": "longBeam",
+        "x": 790,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-weight",
+        "kind": "ball",
+        "x": 150,
+        "y": 100,
+        "a": 0
+      },
+      {
+        "id": "challenge-ball",
+        "kind": "steel",
+        "x": 427,
+        "y": 390,
+        "a": 0
+      },
+      {
+        "id": "challenge-wall",
+        "kind": "brickPanel",
+        "x": 456,
+        "y": 351,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "deliver",
+        "x": 640,
+        "y": 394,
+        "via": "dynamite",
+        "viaIds": [
+          "role-dynamite"
+        ]
+      }
+    ],
+    "inventory": {
+      "detonator": 1,
+      "dynamite": 1
+    },
+    "budget": 2,
+    "wires": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-dynamite",
+        "kind": "dynamite"
+      }
+    ]
+  },
+  {
+    "title": "Spark relay — exact route",
+    "description": "A weight will strike the flint. Turn its spark into a blast that lights the toy rocket and sends it to the high receiver.",
+    "hint": "Place the powder keg between the flint and the rocket at (390, 385), close enough for the spark.",
+    "parts": [
+      {
+        "id": "challenge-floor-0",
+        "kind": "longBeam",
+        "x": 190,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-1",
+        "kind": "longBeam",
+        "x": 420,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-2",
+        "kind": "longBeam",
+        "x": 650,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-weight",
+        "kind": "steel",
+        "x": 330,
+        "y": 100,
+        "a": 0
+      },
+      {
+        "id": "challenge-flint",
+        "kind": "flint",
+        "x": 330,
+        "y": 400,
+        "a": 0
+      },
+      {
+        "id": "challenge-match",
+        "kind": "match",
+        "x": 280,
+        "y": 407,
+        "a": 0
+      },
+      {
+        "id": "challenge-nitro",
+        "kind": "nitro",
+        "x": 230,
+        "y": 394,
+        "a": 0
+      },
+      {
+        "id": "challenge-rocket",
+        "kind": "rocket",
+        "x": 600,
+        "y": 382,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-rocket",
+        "kind": "deliver",
+        "x": 820,
+        "y": 140,
+        "motion": "up",
+        "via": "powderKeg",
+        "viaIds": [
+          "role-powderKeg"
+        ]
+      }
+    ],
+    "inventory": {
+      "powderKeg": 1
+    },
+    "budget": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-powderKeg",
+        "kind": "powderKeg"
+      }
+    ]
+  },
+  {
+    "title": "Round the bend — exact route",
+    "description": "Guide the cannonball from the ramp into the basket.",
+    "hint": "Put the elbow pipe at the end of the straight pipe. The cannonball turns down through the ring.",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "cannonball",
+        "x": 72,
+        "y": 160,
+        "a": 0
+      },
+      {
+        "id": "challenge-slope",
+        "kind": "beam",
+        "x": 110,
+        "y": 230,
+        "a": 0.45
+      },
+      {
+        "id": "challenge-run",
+        "kind": "beam",
+        "x": 200,
+        "y": 274,
+        "a": 0
+      },
+      {
+        "id": "challenge-pipe",
+        "kind": "pipeStraight",
+        "x": 350,
+        "y": 246,
+        "a": 0
+      },
+      {
+        "id": "challenge-ring",
+        "kind": "hoopRing",
+        "x": 500,
+        "y": 360,
+        "a": 0
+      },
+      {
+        "id": "challenge-basket",
+        "kind": "basket",
+        "x": 500,
+        "y": 433,
+        "a": 0
+      },
+      {
+        "id": "challenge-decoy",
+        "kind": "goalBox",
+        "x": 720,
+        "y": 430,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor",
+        "kind": "longBeam",
+        "x": 500,
+        "y": 470,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-basket",
+        "kind": "fill",
+        "via": "cannonball",
+        "x": 500,
+        "y": 433,
+        "viaIds": [
+          "challenge-ball"
+        ]
+      }
+    ],
+    "inventory": {
+      "pipeElbow": 1
+    },
+    "budget": 1
+  },
+  {
+    "title": "Rush hour — exact route",
+    "description": "Free the beach ball from the cage and catch it in a bucket.",
+    "hint": "Place the switch, turn it on and wire it to the trapdoor.",
+    "parts": [
+      {
+        "id": "challenge-iron",
+        "kind": "ironBall",
+        "x": 480,
+        "y": 96,
+        "a": 0
+      },
+      {
+        "id": "challenge-door",
+        "kind": "trapdoor",
+        "x": 480,
+        "y": 128,
+        "a": 0
+      },
+      {
+        "id": "challenge-cage",
+        "kind": "birdCage",
+        "x": 500,
+        "y": 280,
+        "a": 0
+      },
+      {
+        "id": "challenge-bird",
+        "kind": "beachBall",
+        "x": 500,
+        "y": 280,
+        "a": 0
+      },
+      {
+        "id": "challenge-pellet",
+        "kind": "pellet",
+        "x": 520,
+        "y": 300,
+        "a": 0
+      },
+      {
+        "id": "challenge-bucket",
+        "kind": "ropeBucket",
+        "x": 500,
+        "y": 421,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor",
+        "kind": "longBeam",
+        "x": 500,
+        "y": 470,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-bucket",
+        "kind": "fill",
+        "via": "beachBall",
+        "x": 500,
+        "y": 421,
+        "viaIds": [
+          "challenge-bird"
+        ]
+      }
+    ],
+    "inventory": {
+      "manualSwitch": 1
+    },
+    "budget": 1,
+    "wires": 1
+  },
+  {
+    "title": "Hang it on a nail — exact route",
+    "description": "Tip the ball off the plank into the basket.",
+    "hint": "Put the nail near the left end of the plank. The long side drops onto the peg and the ball rolls off.",
+    "parts": [
+      {
+        "id": "challenge-plank",
+        "kind": "plank",
+        "x": 400,
+        "y": 250,
+        "a": 0
+      },
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 440,
+        "y": 221,
+        "a": 0
+      },
+      {
+        "id": "challenge-stop",
+        "kind": "peg",
+        "x": 450,
+        "y": 310,
+        "a": 0
+      },
+      {
+        "id": "challenge-basket",
+        "kind": "basket",
+        "x": 540,
+        "y": 433,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor",
+        "kind": "longBeam",
+        "x": 380,
+        "y": 470,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-2",
+        "kind": "longBeam",
+        "x": 610,
+        "y": 470,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-basket",
+        "kind": "fill",
+        "via": "ball",
+        "x": 540,
+        "y": 433,
+        "viaIds": [
+          "challenge-ball"
+        ]
+      }
+    ],
+    "inventory": {
+      "nail": 1
+    },
+    "budget": 1
+  },
+  {
+    "title": "Free spin — exact route",
+    "description": "Nail the wheel so the falling ball glances off it into the box.",
+    "hint": "Put the nail at the centre of the loose wheel. It spins instead of falling.",
+    "parts": [
+      {
+        "id": "challenge-wheel",
+        "kind": "looseWheel",
+        "x": 400,
+        "y": 260,
+        "a": 0
+      },
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 445,
+        "y": 120,
+        "a": 0
+      },
+      {
+        "id": "challenge-box",
+        "kind": "goalBox",
+        "x": 524,
+        "y": 430,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-box",
+        "kind": "fill",
+        "via": "ball",
+        "x": 524,
+        "y": 430,
+        "viaIds": [
+          "challenge-ball"
+        ]
+      }
+    ],
+    "inventory": {
+      "nail": 1
+    },
+    "budget": 1
+  },
+  {
+    "title": "Hanging bridge — exact route",
+    "description": "Hold the plank up so the ball rolls down into the basket.",
+    "hint": "Nail the left end of the plank, then tie the rope anchor to its right end.",
+    "parts": [
+      {
+        "id": "challenge-plank",
+        "kind": "plank",
+        "x": 400,
+        "y": 300,
+        "a": 0
+      },
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 330,
+        "y": 271,
+        "a": 0
+      },
+      {
+        "id": "challenge-anchor",
+        "kind": "ropeAnchor",
+        "x": 500,
+        "y": 220,
+        "a": 0
+      },
+      {
+        "id": "challenge-basket",
+        "kind": "basket",
+        "x": 620,
+        "y": 433,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor",
+        "kind": "longBeam",
+        "x": 380,
+        "y": 470,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-2",
+        "kind": "longBeam",
+        "x": 610,
+        "y": 470,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-basket",
+        "kind": "fill",
+        "via": "ball",
+        "x": 620,
+        "y": 433,
+        "viaIds": [
+          "challenge-ball"
+        ]
+      }
+    ],
+    "inventory": {
+      "nail": 1
+    },
+    "budget": 1,
+    "ropes": 1
+  },
+  {
+    "title": "Snip — exact route",
+    "description": "Swing the ball on a rope and drop it into the basket.",
+    "hint": "Tie the anchor to the ball. Put the scissors on the rope and wire the sensor to them.",
+    "parts": [
+      {
+        "id": "challenge-anchor",
+        "kind": "ropeAnchor",
+        "x": 420,
+        "y": 120,
+        "a": 0
+      },
+      {
+        "id": "challenge-ledge",
+        "kind": "shortBeam",
+        "x": 290,
+        "y": 160,
+        "a": 0.3
+      },
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 300,
+        "y": 132,
+        "a": 0
+      },
+      {
+        "id": "challenge-eye",
+        "kind": "sensor",
+        "x": 512,
+        "y": 212,
+        "a": 0
+      },
+      {
+        "id": "challenge-basket",
+        "kind": "basket",
+        "x": 600,
+        "y": 433,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor",
+        "kind": "longBeam",
+        "x": 400,
+        "y": 470,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-basket",
+        "kind": "fill",
+        "via": "ball",
+        "x": 600,
+        "y": 433,
+        "viaIds": [
+          "challenge-ball"
+        ]
+      }
+    ],
+    "inventory": {
+      "scissors": 1
+    },
+    "budget": 1,
+    "ropes": 1,
+    "wires": 1
+  },
+  {
+    "title": "Three turns — exact route",
+    "description": "Toss the ball over the wall into the basket.",
+    "hint": "Put the delay box under the ball and belt it to the motor pulley.",
+    "parts": [
+      {
+        "id": "challenge-motor",
+        "kind": "pulleyDrive",
+        "x": 250,
+        "y": 400,
+        "a": 0
+      },
+      {
+        "id": "challenge-shelf",
+        "kind": "shortBeam",
+        "x": 420,
+        "y": 388,
+        "a": 0
+      },
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 420,
+        "y": 360,
+        "a": 0
+      },
+      {
+        "id": "challenge-wall",
+        "kind": "wall",
+        "x": 500,
+        "y": 400,
+        "a": 0
+      },
+      {
+        "id": "challenge-basket",
+        "kind": "basket",
+        "x": 570,
+        "y": 433,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor",
+        "kind": "longBeam",
+        "x": 400,
+        "y": 470,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-basket",
+        "kind": "fill",
+        "via": "ball",
+        "x": 570,
+        "y": 433,
+        "viaIds": [
+          "challenge-ball"
+        ]
+      }
+    ],
+    "inventory": {
+      "delayBox": 1
+    },
+    "budget": 1,
+    "transmissions": 1
+  },
+  {
+    "title": "Wind it up — exact route",
+    "description": "Push the ball off the shelf into the basket.",
+    "hint": "Put the wind-up toy on the shelf, left of the ball.",
+    "parts": [
+      {
+        "id": "challenge-shelf",
+        "kind": "longBeam",
+        "x": 400,
+        "y": 300,
+        "a": 0
+      },
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 470,
+        "y": 272,
+        "a": 0
+      },
+      {
+        "id": "challenge-basket",
+        "kind": "basket",
+        "x": 610,
+        "y": 433,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor",
+        "kind": "longBeam",
+        "x": 420,
+        "y": 470,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-basket",
+        "kind": "fill",
+        "via": "ball",
+        "x": 610,
+        "y": 433,
+        "viaIds": [
+          "challenge-ball"
+        ]
+      }
+    ],
+    "inventory": {
+      "windupToy": 1
+    },
+    "budget": 1
+  },
+  {
+    "title": "Torch and blast — exact route",
+    "description": "A steel ball waits behind a brick panel, and a weight is about to fall at the far left. Free the ball.",
+    "hint": "A light sensor sends a signal while light reaches it, and a flashlight switches on when pressed.",
+    "difficulty": "Apprentice",
+    "parts": [
+      {
+        "id": "challenge-weight",
+        "kind": "steel",
+        "x": 60,
+        "y": 100,
+        "a": 0
+      },
+      {
+        "id": "challenge-eye",
+        "kind": "lightSensor",
+        "x": 180,
+        "y": 375,
+        "a": 0
+      },
+      {
+        "id": "challenge-slope",
+        "kind": "longBeam",
+        "x": 330,
+        "y": 405,
+        "a": 0.12
+      },
+      {
+        "id": "challenge-ball",
+        "kind": "steel",
+        "x": 427,
+        "y": 390,
+        "a": 0
+      },
+      {
+        "id": "challenge-wall",
+        "kind": "brickPanel",
+        "x": 456,
+        "y": 351,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-0",
+        "kind": "longBeam",
+        "x": 560,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-1",
+        "kind": "longBeam",
+        "x": 790,
+        "y": 420,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "deliver",
+        "x": 640,
+        "y": 394,
+        "via": "dynamite",
+        "viaIds": [
+          "role-dynamite"
+        ]
+      }
+    ],
+    "budget": 2,
+    "inventory": {
+      "flashlight": 1,
+      "dynamite": 1
+    },
+    "terrainVersion": 1,
+    "wires": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-dynamite",
+        "kind": "dynamite"
+      }
+    ]
+  },
+  {
+    "title": "Sunlit fuse — exact route",
+    "description": "Sunlight falls from a window onto a fuse, and a plank wall holds a steel ball. Free the ball with the sun alone.",
+    "hint": "A magnifier gathers sunlight into one hot spot that can light a fuse.",
+    "difficulty": "Inventor",
+    "parts": [
+      {
+        "id": "challenge-sun",
+        "kind": "sunWindow",
+        "x": 400,
+        "y": 40,
+        "a": 0
+      },
+      {
+        "id": "challenge-fuse",
+        "kind": "fuse",
+        "x": 400,
+        "y": 408,
+        "a": 0
+      },
+      {
+        "id": "challenge-ball",
+        "kind": "steel",
+        "x": 548,
+        "y": 389,
+        "a": 0
+      },
+      {
+        "id": "challenge-wall",
+        "kind": "plankWall",
+        "x": 579,
+        "y": 351,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-0",
+        "kind": "longBeam",
+        "x": 545,
+        "y": 420,
+        "a": 0
+      },
+      {
+        "id": "challenge-floor-1",
+        "kind": "longBeam",
+        "x": 775,
+        "y": 420,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "deliver",
+        "x": 765,
+        "y": 389,
+        "via": "dynamite",
+        "viaIds": [
+          "role-dynamite"
+        ]
+      }
+    ],
+    "budget": 2,
+    "inventory": {
+      "magnifier": 1,
+      "dynamite": 1
+    },
+    "terrainVersion": 1,
+    "evidenceRoles": [
+      {
+        "id": "role-dynamite",
+        "kind": "dynamite"
       }
     ]
   }
