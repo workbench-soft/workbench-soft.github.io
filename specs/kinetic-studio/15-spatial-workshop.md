@@ -178,3 +178,9 @@ Selecting an unlocked spatial part exposes labeled X, Y and Z translation handle
 - **Plan:** add an isolated `shared/spatial-stroke/` compiler. Validate version, profile identifier, node count, finite local coordinates and the local origin. Compute tangent circular fillets, exact length and a bounded sequence of samples. Transport an orthonormal profile frame and interpolate roll along the rounded path.
 - **Safety:** reject zero-length links, reversals, overlapping fillet trims and excess tessellation before producing geometry. Keep the existing `Part` schema unchanged until the compiler is connected to render, collision and command validation together. Profile membership, swept-volume intersection, full blueprint budgets, editing and mission integration remain subsequent work.
 - **Checks:** focused tests cover noncoplanar nodes, curve length, sagitta, roll, invalid input and limits. Existing missions and public capabilities remain unchanged in this internal slice.
+
+### 2026-12-15 Swept profile prototype (packages A/D)
+
+- **Plan:** compile the existing centreline and profile frames into one indexed, closed surface. Support a rectangular beam and an open U-channel with a solid floor and two rims. Reject invalid dimensions and triangles that collapse at Float32 precision.
+- **Consumers:** create a Three.js geometry by reflecting Y and reversing triangle winding. Create a static Rapier triangle-mesh collider from the same vertices and indices after converting pixels to metres. Use internal-edge correction for the collider.
+- **Checks:** verify closed manifold edges, signed volume, open channel geometry, render/physics coordinate parity and a Rapier ball on a straight and diagonal chute. Keep both adapters outside live part dispatch until full swept-volume, storage and editor contracts are ready. No new drawing control is exposed by this slice.
