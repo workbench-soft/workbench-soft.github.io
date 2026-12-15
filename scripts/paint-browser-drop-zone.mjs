@@ -1,5 +1,21 @@
 import assert from 'node:assert/strict';
 
+async function assertPersistentDropCue(page) {
+  const cue = page.locator('#photoDropHint');
+  await cue.waitFor();
+  const viewport = page.locator('#viewport');
+  const bounds = await cue.boundingBox();
+  const canvas = await viewport.boundingBox();
+  const size = page.viewportSize();
+  assert.ok(bounds && canvas && size, 'Drop cue and drawing viewport have visible bounds');
+  assert.ok(bounds.y >= canvas.y + canvas.height - 1, 'Persistent cue does not cover the artwork');
+  assert.ok(bounds.x >= 0 && bounds.x + bounds.width <= size.width + 1);
+  assert.ok(bounds.y + bounds.height <= size.height + 1);
+  assert.equal(await viewport.evaluate((element) => getComputedStyle(element).outlineStyle), 'dashed');
+  assert.equal(await cue.textContent().then((text) => text.trim()), 'Drop images onto canvas');
+  assert.ok((await page.locator('#stage').getAttribute('aria-describedby')).split(' ').includes('photoDropHint'));
+}
+
 export async function verifyPhotoDropZone(browser, url) {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
   const errors = [];
@@ -8,6 +24,7 @@ export async function verifyPhotoDropZone(browser, url) {
     await page.goto(url);
     const button = page.getByRole('button', { name: 'Drop images here or choose a photo' });
     await button.waitFor();
+    await assertPersistentDropCue(page);
     const bounds = await button.boundingBox();
     assert.ok(bounds && bounds.height >= 44 && bounds.width >= 44 && bounds.x >= 0 && bounds.x + bounds.width <= 390);
     const viewport = page.locator('#viewport');
@@ -44,6 +61,7 @@ export async function verifyPhotoDropZone(browser, url) {
     await file.setFiles({ name: 'picker-photo.png', mimeType: 'image/png', buffer: Buffer.from(png, 'base64') });
     await page.waitForFunction(() => document.getElementById('image').width === 32);
     await button.waitFor({ state: 'hidden' });
+    await assertPersistentDropCue(page);
     assert.deepEqual(errors, []);
   } finally {
     await page.close();
@@ -55,6 +73,7 @@ export async function verifyPhotoDropZone(browser, url) {
     await button.waitFor();
     await drawing.locator('#stage').click({ position: { x: 30, y: 30 } });
     await button.waitFor({ state: 'hidden' });
+    await assertPersistentDropCue(drawing);
   } finally {
     await drawing.close();
   }

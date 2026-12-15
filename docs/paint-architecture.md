@@ -17,7 +17,7 @@ Liquify's multi-dab session retains the immutable source separately from the pre
 
 ## Canvas file drop
 
-Both editor shells use the same native viewport adapter for the visible photo import affordance. The editor shows it after explicit blank-document creation and hides it on canvas interaction or layer rendering. Drag feedback never intercepts pointer or drop events; the existing importer retains permission, replacement, layer and history decisions. Paint CSS consumes the vendored canonical web tokens during generation.
+Both editor shells use the same native viewport adapter for the visible photo import affordance. The editor shows its clickable picker after explicit blank-document creation and hides it on canvas interaction or layer rendering. A static, noninteractive status-bar cue and a dashed viewport outline persist independently of layer rendering, recovery and React status-bar remounts. Both shells load the same source-owned shell stylesheet and associate the cue with the keyboard-focusable stage. Drag feedback never intercepts pointer or drop events; the existing importer retains permission, replacement, layer and history decisions. Paint CSS consumes the vendored canonical web tokens during generation.
 
 The viewport owns file drag-and-drop; the importer retains its image decoding,
 size and layer-memory validation. A nonempty local document uses the shared
