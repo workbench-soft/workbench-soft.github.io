@@ -27,7 +27,9 @@ describe('Campaign selection and trophies', () => {
     expect(cards[1]?.textContent).toContain('Continue');
     expect(cards[2]?.textContent).toContain('Start mission');
     expect(document.querySelector('[data-campaign-series="depth"] [data-space-dimension]')?.textContent).toBe('3D');
-    expect(document.querySelector('[data-campaign-series="gravity"] [data-space-dimension]')?.textContent).toBe('2D / 3D');
+    expect(document.querySelector('[data-campaign-series="gravity"] [data-space-dimension]')?.textContent).toBe(
+      '2D / 3D',
+    );
     expect(select.mock.calls.map(([id]) => id)).toEqual(CAMPAIGN_SERIES.map((series) => series.id));
   });
 

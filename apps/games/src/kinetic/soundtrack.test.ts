@@ -68,7 +68,12 @@ describe('Kinetic soundtrack', () => {
       addEventListener: vi.fn<AudioBufferSourceNode['addEventListener']>(),
     };
     const context = { currentTime: 2, createGain: () => level, createBufferSource: () => voice };
-    const track = scheduleTrack(context as unknown as AudioContext, gain() as unknown as GainNode, { duration: 10 } as AudioBuffer, 5);
+    const track = scheduleTrack(
+      context as unknown as AudioContext,
+      gain() as unknown as GainNode,
+      { duration: 10 } as AudioBuffer,
+      5,
+    );
     track.fadeOut();
     expect(voice.stop).toHaveBeenCalledWith(2);
   });

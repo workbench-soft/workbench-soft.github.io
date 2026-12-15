@@ -78,7 +78,9 @@ export function CampaignMap(props: Props) {
               <span class="campaign-map-number" aria-hidden="true">
                 {number}
               </span>
-              <strong aria-hidden="true">{title} <SpaceBadge dimension={row.dimension} /></strong>
+              <strong aria-hidden="true">
+                {title} <SpaceBadge dimension={row.dimension} />
+              </strong>
               <small aria-hidden="true">
                 {difficultyRange(t, row.easiest, row.hardest)} · {fill(t.minutes, { minutes: row.minutes })}
               </small>

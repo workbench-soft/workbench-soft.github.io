@@ -38,7 +38,12 @@ export function updateMissionSelector(s: EditorState) {
   const key = s.level + ':' + connected + ':' + dimensionOf(s.design);
   if (rendered.get(s) === key) return;
   render(
-    h(MissionSelector, { level: s.level, connected, space: s.design.space, onChoose: (level) => chooseLevel(s, level) }),
+    h(MissionSelector, {
+      level: s.level,
+      connected,
+      space: s.design.space,
+      onChoose: (level) => chooseLevel(s, level),
+    }),
     el('mission-selector'),
   );
   rendered.set(s, key);
