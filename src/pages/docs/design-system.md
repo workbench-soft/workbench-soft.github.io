@@ -27,9 +27,9 @@ Every Workbench Soft app draws from one design system. Spacing, type, color, tou
 
 The shared web library, `@workbench-soft/web-ui`, adapts shadcn/ui source components to Workbench Soft design tokens. It uses native HTML where native behavior is sufficient and Radix primitives where focus management and other complex interactions require them. Consumer apps use a versioned package rather than separate copies of the components.
 
-Version 0.4.2 was published after the main package checks passed. It includes Button, IconButton, a focused-task Dialog, single- and multiple-choice SegmentedControl, and TextField for single-line, multiline, search and password input. Package publication does not prove that these components have been adopted in every app or verified on every platform.
+Version 0.4.3 was published after the main package checks passed, with an immutable package archive, manifest and SHA-256 checksum. It includes Button, IconButton, a focused-task Dialog, single- and multiple-choice SegmentedControl, and TextField for single-line, multiline, search and password input. Package publication does not prove that these components have been adopted in every app or verified on every platform.
 
-The next input components are Checkbox, RadioGroup, Switch and Select. Menus, other overlays, navigation, feedback and composed screen patterns remain part of the rollout. Native platform adapters share the interaction and token contracts but require their own acceptance evidence.
+The Checkbox contract now defines binary and mixed (select-all) variants, including the full label target, Space activation and accessible checked or mixed states. Its implementations are still planned on all seven platform families. RadioGroup, Switch and Select remain upcoming input components. Menus, other overlays, navigation, feedback and composed screen patterns remain part of the rollout. Native platform adapters share the interaction and token contracts but require their own acceptance evidence.
 
 ## Documentation from source
 
