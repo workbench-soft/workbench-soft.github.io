@@ -13,16 +13,18 @@ const flat = () => testRaster(() => [100, 120, 140, 255]);
 describe('Paint P26 zero-strength retouch session', () => {
   it('avoids every pixel read, selection read and write for inactive strengths', () => {
     const kinds = [
-      { halo: 0, apply: applyExposureDab, exposure: true },
-      { halo: 1, apply: applySmoothingDab, exposure: false },
-      { halo: spotHealingContext(settings.size), apply: applySpotHealingDab, exposure: false },
-    ] as const;
-    for (const kind of kinds) {
+      (raster: ReturnType<typeof flat>, mask: ReturnType<typeof testRaster>, strength: number) =>
+        applyRetouchRasterDab(raster, { ...settings, strength, ev: strength, tone: 'all' }, 0, applyExposureDab, mask),
+      (raster: ReturnType<typeof flat>, mask: ReturnType<typeof testRaster>, strength: number) =>
+        applyRetouchRasterDab(raster, { ...settings, strength }, 1, applySmoothingDab, mask),
+      (raster: ReturnType<typeof flat>, mask: ReturnType<typeof testRaster>, strength: number) =>
+        applyRetouchRasterDab(raster, { ...settings, strength }, spotHealingContext(settings.size), applySpotHealingDab, mask),
+    ];
+    for (const invoke of kinds) {
       for (const strength of [0, -0.2, NaN]) {
         const raster = flat(), mask = testRaster(() => [0, 0, 0, 255]);
         const original = raster.data.slice();
-        const dab = { ...settings, strength, ...(kind.exposure ? { ev: strength } : {}) };
-        expect(applyRetouchRasterDab(raster, dab, kind.halo, kind.apply, mask)).toBeNull();
+        expect(invoke(raster, mask, strength)).toBeNull();
         expect(raster.maxRead).toBe(0);
         expect(mask.maxRead).toBe(0);
         expect(raster.writes).toBe(0);
