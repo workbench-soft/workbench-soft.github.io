@@ -28,7 +28,7 @@ export function initializeUpscaleResult() {
   upscale.upscaleResultExport = createUpscaleResultExport({
     result: () => upscale.upscaleResultView.getSnapshot().result,
     encode: (canvas) => new Promise((resolve) => canvas.toBlob(resolve, 'image/png')),
-    download: downloadBlob,
+    download: (blob, name) => saveBlobForDocument(surfaces.image.ownerDocument, blob, name),
     status: (status) => upscale.upscaleFeedback.update({ status }),
   });
   shared.sharedUpscale = null;
