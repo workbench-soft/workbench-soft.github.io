@@ -69,8 +69,7 @@ export function restoreGroupDrag(s: EditorState, replaced: boolean): boolean {
   if (!group) return false;
   if (!replaced && groupMoveAvailable(s) && unchangedBases(s, group.bases) && canPreviewPlanar(s, groupParts(group))) {
     preview(s, group);
-  }
-  else {
+  } else {
     drags.delete(s);
     s.drag = null;
     updateFeedback('notice', groupActionCopy().moveCancelled);

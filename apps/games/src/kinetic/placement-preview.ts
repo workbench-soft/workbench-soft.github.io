@@ -41,7 +41,10 @@ export function placementPreview(s: EditorState, point: PlacementPoint, status?:
   const near = terrain === 'terrain-socket-kind' ? nearbySocket(level!, part)?.accepts : undefined;
   const blocker = bounds || point.q ? undefined : planarBlocker([part], s.design.parts);
   const reason =
-    baseReason || bounds || (terrain ? placementText(terrain, s.level, near) : '') || (blocker ? overlapNotice(blocker) : '');
+    baseReason ||
+    bounds ||
+    (terrain ? placementText(terrain, s.level, near) : '') ||
+    (blocker ? overlapNotice(blocker) : '');
   // `seated` marks a part that took a niche pose; a spatial placement keeps that pose.
   const seated = part !== free;
   return { part, snap: { ...snap, x: part.x, y: part.y }, reason, valid: !reason, finite, terrain, seated, blocker };

@@ -64,7 +64,10 @@ export function finishStretchDrag(s: EditorState, commit: boolean) {
   const preview = s.current.get(drag.base.id);
   const changed = commit && preview && preview.size !== undefined && preview.size !== partLength(drag.base);
   const sent =
-    changed && canEditScene(s) && canPreviewPlanar(s, [preview]) && s.send({ t: 'edit', part: { ...preview }, base: drag.base });
+    changed &&
+    canEditScene(s) &&
+    canPreviewPlanar(s, [preview]) &&
+    s.send({ t: 'edit', part: { ...preview }, base: drag.base });
   if (!sent) {
     const pose = s.targets.get(drag.base.id) ?? s.design.parts.find((part) => part.id === drag.base.id);
     if (pose) s.current.set(drag.base.id, { ...pose });
