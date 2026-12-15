@@ -18,11 +18,18 @@ describe('Paint P26 zero-strength retouch session', () => {
       (raster: ReturnType<typeof flat>, mask: ReturnType<typeof testRaster>, strength: number) =>
         applyRetouchRasterDab(raster, { ...settings, strength }, 1, applySmoothingDab, mask),
       (raster: ReturnType<typeof flat>, mask: ReturnType<typeof testRaster>, strength: number) =>
-        applyRetouchRasterDab(raster, { ...settings, strength }, spotHealingContext(settings.size), applySpotHealingDab, mask),
+        applyRetouchRasterDab(
+          raster,
+          { ...settings, strength },
+          spotHealingContext(settings.size),
+          applySpotHealingDab,
+          mask,
+        ),
     ];
     for (const invoke of kinds) {
       for (const strength of [0, -0.2, NaN]) {
-        const raster = flat(), mask = testRaster(() => [0, 0, 0, 255]);
+        const raster = flat(),
+          mask = testRaster(() => [0, 0, 0, 255]);
         const original = raster.data.slice();
         expect(invoke(raster, mask, strength)).toBeNull();
         expect(raster.maxRead).toBe(0);
