@@ -43,17 +43,16 @@ describe('complete spatial stroke placement admission', () => {
     const opening: TerrainPiece = {
       id: 'opening-test', shape: 'box', x: 50, y: -10, size: { w: 4, h: 4, d: 4 }, material: 'stone',
     };
-    const result = validateStrokePlacements(0, [placement('chute')], allowances, [opening]);
-    assert.equal(result.ok, true);
+    assert.equal(validateStrokePlacements(0, [placement('chute')], allowances, [opening]).ok, true);
   });
   it('reports the first colliding stroke in the proposed set', () => {
     const result = validateStrokePlacements(0, [placement(), placement()], allowances, [wall]);
     assert.deepEqual(result, { ok: false, reason: 'terrain-wall', index: 0, terrainId: 'wall' });
   });
   it('uses the independent world poses of the stroke and authored wall', () => {
-    const rotated = placement();
-    rotated.origin = [50, 50, 0];
-    rotated.pose = quatFromAngle(Math.PI / 2);
+    const rotated: StrokePlacement = {
+      ...placement(), origin: [50, 50, 0], pose: quatFromAngle(Math.PI / 2),
+    };
     const result = validateStrokePlacements(0, [rotated], allowances, [{ ...wall, x: 50, y: 100 }]);
     assert.equal(result.ok, false);
     if (!result.ok) assert.equal(result.reason, 'terrain-wall');
