@@ -13,7 +13,10 @@ describe('W02 append-only exact legacy revisions', () => {
     for (const [index, puzzle] of AUTHORED.entries()) {
       if (
         puzzle.level.title.endsWith(suffix) ||
-        !puzzle.level.goals.some((goal) => goal.via !== undefined && goal.viaIds === undefined)
+        puzzle.level.evidenceRoles !== undefined ||
+        !puzzle.level.goals.some(
+          (goal) => goal.via !== undefined && goal.viaIds === undefined && goal.evidence === undefined,
+        )
       )
         continue;
       const variant = exactLegacyVariant(puzzle);
@@ -27,5 +30,8 @@ describe('W02 append-only exact legacy revisions', () => {
       expect(variant.solutionEvents).toEqual(puzzle.solutionEvents);
     }
     expect(unresolved).toEqual([-5, -165, -314, -315]);
+    for (const title of ['Air-powered delivery', 'Valve-controlled lift', 'High-pressure supply']) {
+      expect(AUTHORED.find((puzzle) => puzzle.level.title === title)?.level.goals[0].evidence).toBeDefined();
+    }
   });
 });
