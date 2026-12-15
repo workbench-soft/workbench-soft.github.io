@@ -36,7 +36,7 @@ describe('Readable placement ghost', () => {
   it('keeps the complete caption between a mobile toolbar and sheet, hiding it if no readable space remains', () => {
     const { s, drawing } = fixture();
     armPlacement(s, 'ball');
-    s.ghost = { x: 195, y: 108 };
+    s.ghost = { x: 215, y: 108 };
     vi.mocked(visibleSceneRegion).mockReturnValue({ left: 0, top: 64, right: 390, bottom: 154 });
     paintPlacementPreview(s);
     const [left, top, width, height] = drawing.fillRect.mock.calls[0];

@@ -36,6 +36,13 @@ describe('Atomic spatial group pointer preview', () => {
     expect([...spatialPreviewParts(s)]).toEqual([...s.current.values()]);
   });
 
+  it('keeps the last valid depth when a member would penetrate another part', () => {
+    const { s, drag } = dragging();
+    s.design.parts.push({ id: 'obstacle', kind: 'crate', x: drag.base.x, y: drag.base.y, z: 200, a: 0 });
+    previewSpatialGroup(s, drag, { ...drag.base, z: 200 });
+    expect([...spatialPreviewParts(s)][0].z).toBe(48);
+  });
+
   it('cancels without restoring an old pose over a peer update', () => {
     const { s } = dragging();
     const changed = { ...s.design.parts[0], z: 300 };

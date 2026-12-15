@@ -35,9 +35,12 @@ describe('Shared placement preview pose', () => {
     expect(preview).toMatchObject({ valid: false, part: { x: WORLD + 1 }, reason: expect.stringContaining('bounds') });
     expect(placementPreview(s, { x: NaN, y: 10 }, 'saved')).toMatchObject({ valid: false, finite: false });
   });
-  it('allows legal overlap and world-edge centres just as the existing put admission does', () => {
+  it('refuses physical overlap while preserving legal world-edge centres', () => {
     const s = placementState();
-    expect(placementPreview(s, s.design.parts[0], 'saved').valid).toBe(true);
+    expect(placementPreview(s, s.design.parts[0], 'saved')).toMatchObject({
+      valid: false,
+      reason: expect.stringContaining('Overlaps'),
+    });
     expect(placementPreview(s, { x: -WORLD, y: WORLD }, 'saved').valid).toBe(true);
   });
   it('shows stock exhaustion and invalid draft input before submitting', () => {

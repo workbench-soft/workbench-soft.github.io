@@ -21,7 +21,7 @@ function fixture(onBoard: boolean) {
 }
 
 function release(s: ReturnType<typeof fixture>, commit = true) {
-  const event = { pointerId: 1, pointerType: 'touch', clientX: 180, clientY: 170 } as PointerEvent;
+  const event = { pointerId: 1, pointerType: 'touch', clientX: 40, clientY: 170 } as PointerEvent;
   const consumed = endTouch(s, event, commit);
   finishPartDrag(s, commit && !consumed, 'Move cancelled.');
 }
@@ -30,19 +30,19 @@ describe('Captured touch drag release', () => {
   it('commits the final release position, even without a final move event', () => {
     const s = fixture(true);
     const base = s.design.parts[0];
-    movePartDrag(s, { x: 140, y: 150 });
-    s.touch.move(1, { x: 140, y: 150 });
+    movePartDrag(s, { x: 60, y: 150 });
+    s.touch.move(1, { x: 60, y: 150 });
     release(s);
     expect(s.send).toHaveBeenCalledExactlyOnceWith({
       t: 'edit',
       base,
-      part: { ...base, x: 180, y: 170 },
+      part: { ...base, x: 40, y: 170 },
     });
   });
 
   it.each([false, true])('restores the saved part when capture ends over a control (commit=%s)', (commit) => {
     const s = fixture(false);
-    movePartDrag(s, { x: 140, y: 150 });
+    movePartDrag(s, { x: 60, y: 150 });
     release(s, commit);
     expect(s.send).not.toHaveBeenCalled();
     expect(s.current.get('a')).toEqual(s.design.parts[0]);
@@ -51,7 +51,7 @@ describe('Captured touch drag release', () => {
 
   it('does not save an interrupted drag even if the contact is still inside the canvas', () => {
     const s = fixture(true);
-    movePartDrag(s, { x: 140, y: 150 });
+    movePartDrag(s, { x: 60, y: 150 });
     release(s, false);
     expect(s.send).not.toHaveBeenCalled();
     expect(s.current.get('a')).toEqual(s.design.parts[0]);

@@ -1,3 +1,5 @@
+import { planarBlocker } from '../shared/machine-planar-placement.ts';
+import { overlapNotice } from './planar-placement-guard.ts';
 import { PARTS, WORLD, isPart, type Part } from '../shared/machine.ts';
 import { partName } from './part-name.ts';
 import { placementTextCopy } from './placement-text-copy.ts';
@@ -37,10 +39,12 @@ export function placementPreview(s: EditorState, point: PlacementPoint, status?:
   const bounds = !inside || !isPart(part) ? placementTextCopy().outside : '';
   const terrain = bounds || !hasPlacementRules(level) ? undefined : placementIssue(level!, part, s.design.parts);
   const near = terrain === 'terrain-socket-kind' ? nearbySocket(level!, part)?.accepts : undefined;
-  const reason = baseReason || bounds || (terrain ? placementText(terrain, s.level, near) : '');
+  const blocker = bounds || point.q ? undefined : planarBlocker([part], s.design.parts);
+  const reason =
+    baseReason || bounds || (terrain ? placementText(terrain, s.level, near) : '') || (blocker ? overlapNotice(blocker) : '');
   // `seated` marks a part that took a niche pose; a spatial placement keeps that pose.
   const seated = part !== free;
-  return { part, snap: { ...snap, x: part.x, y: part.y }, reason, valid: !reason, finite, terrain, seated };
+  return { part, snap: { ...snap, x: part.x, y: part.y }, reason, valid: !reason, finite, terrain, seated, blocker };
 }
 
 export function placementDescription(s: Pick<EditorState, 'placement'>) {
