@@ -38,7 +38,8 @@ export function initializeExport() {
     },
     say,
     saveBlob,
-    loadRgbaPng: () => import('../engine/export-rgba-png.js'),
+    loadRgbaPng: (): Promise<typeof import('../engine/export-rgba-png.js')> =>
+      import(new URL('./modules/export-rgba-png.js', surfaces.image.ownerDocument.baseURI).href),
   });
   ui.download = ui.exporter.open;
 }
