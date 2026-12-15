@@ -10,6 +10,8 @@
 
 - Kinetic internal: add a bounded spatial stroke compiler with exact rounded path length, transported profile frames and focused geometry tests. Drawing controls and saved parts are unchanged.
 
+- Kinetic internal: preserve world-coordinate stroke drafts across work-plane changes and node edits. The live editor is unchanged.
+
 - Kinetic: keep menu and campaign headings out of keyboard focus and restore focus to the selected action when returning.
 
 - Kinetic part details wait for the panel transition and prevent keyboard focus from scrolling the page.
