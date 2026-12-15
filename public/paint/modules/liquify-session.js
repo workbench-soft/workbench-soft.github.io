@@ -2,6 +2,7 @@
 import { applyLiquifyDab } from './liquify-dab.js';
 import { createLiquifyField } from './liquify-field.js';
 import { createLiquifyRenderer } from './liquify-render.js';
+import { createLiquifyStrokeInput } from './liquify-stroke.js';
 const tileSize = 64;
 export function createLiquifySession(source, writePreview, mask) {
   const { width, height } = source.canvas;
@@ -10,6 +11,7 @@ export function createLiquifySession(source, writePreview, mask) {
   const touched = new Map();
   let before = false;
   let closed = false;
+  const stroke = createLiquifyStrokeInput(dab, () => !closed && !before);
   function remember(region) {
     for (let y = Math.floor(region.y / tileSize) * tileSize; y < region.y + region.h; y += tileSize) {
       for (let x = Math.floor(region.x / tileSize) * tileSize; x < region.x + region.w; x += tileSize) {
@@ -29,6 +31,7 @@ export function createLiquifySession(source, writePreview, mask) {
   }
   function setBefore(show) {
     if (closed || show === before) return;
+    stroke.finish();
     for (const region of touched.values()) {
       writePreview({ region, data: show ? original(region) : warped(region) });
     }
@@ -36,12 +39,14 @@ export function createLiquifySession(source, writePreview, mask) {
   }
   function cancel() {
     if (closed) return;
+    stroke.discard();
     setBefore(true);
     closed = true;
     touched.clear();
   }
   function apply(collect) {
     if (closed) return 0;
+    stroke.finish();
     setBefore(false);
     let count = 0;
     if (field.tileCount) {
@@ -57,5 +62,5 @@ export function createLiquifySession(source, writePreview, mask) {
     touched.clear();
     return count;
   }
-  return { dab, setBefore, cancel, apply };
+  return { dab, stroke, setBefore, cancel, apply };
 }

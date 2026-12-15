@@ -1,6 +1,7 @@
 import { applyLiquifyDab, type LiquifyDab } from './liquify-dab.js';
 import { createLiquifyField } from './liquify-field.js';
 import { createLiquifyRenderer } from './liquify-render.js';
+import { createLiquifyStrokeInput } from './liquify-stroke.js';
 import type { DirtyRegion } from './dirty-region.js';
 
 type Source = Parameters<typeof createLiquifyRenderer>[0];
@@ -21,6 +22,7 @@ export function createLiquifySession(
   const touched = new Map<string, DirtyRegion>();
   let before = false;
   let closed = false;
+  const stroke = createLiquifyStrokeInput(dab, () => !closed && !before);
 
   function remember(region: DirtyRegion) {
     for (let y = Math.floor(region.y / tileSize) * tileSize; y < region.y + region.h; y += tileSize) {
@@ -44,6 +46,7 @@ export function createLiquifySession(
 
   function setBefore(show: boolean) {
     if (closed || show === before) return;
+    stroke.finish();
     for (const region of touched.values()) {
       writePreview({ region, data: show ? original(region) : warped(region) });
     }
@@ -52,6 +55,7 @@ export function createLiquifySession(
 
   function cancel() {
     if (closed) return;
+    stroke.discard();
     setBefore(true);
     closed = true;
     touched.clear();
@@ -59,6 +63,7 @@ export function createLiquifySession(
 
   function apply(collect: (patch: LiquifyCommitPatch) => void) {
     if (closed) return 0;
+    stroke.finish();
     setBefore(false);
     let count = 0;
     // A nonempty field can still leave a flat-color image byte-identical.
@@ -76,5 +81,5 @@ export function createLiquifySession(
     return count;
   }
 
-  return { dab, setBefore, cancel, apply };
+  return { dab, stroke, setBefore, cancel, apply };
 }
