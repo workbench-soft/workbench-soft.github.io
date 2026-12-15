@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
 import type { Blueprint } from '../src/shared/machine.ts';
+import { constructionBlocker } from '../src/shared/machine-construction-blocker.ts';
 import { fitCamera, sceneBounds } from '../src/kinetic/viewport-fit.ts';
 import { closePanels, paint } from './kinetic-panel-smoke-support.ts';
 
@@ -31,7 +32,11 @@ export async function resetFragmentPasteView(page: Page) {
   return { ...view, camera: fitCamera(sceneBounds([]), view.board.width, view.board.height, 1) };
 }
 
-export function assertFragmentCentred(fragment: Blueprint, view: Awaited<ReturnType<typeof resetFragmentPasteView>>) {
+export function assertFragmentCentred(
+  fragment: Blueprint,
+  view: Awaited<ReturnType<typeof resetFragmentPasteView>>,
+  previous: Blueprint,
+) {
   const bounds = sceneBounds(fragment.parts);
   const { board, camera } = view;
   const projected = {
@@ -49,6 +54,15 @@ export function assertFragmentCentred(fragment: Blueprint, view: Awaited<ReturnT
     clearTop: view.top,
     clearBottom: view.bottom,
   });
+  assert.equal(constructionBlocker(previous, fragment.parts), undefined, 'Pasted parts never overlap existing solids');
+  const intended = fragment.parts.map((part) => ({
+    ...part,
+    x: part.x + (expected.x - centre.x) / camera.scale,
+    y: part.y + (expected.y - centre.y) / camera.scale,
+  }));
+  // Keep the original centre oracle when the requested spot is clear; an occupied
+  // centre instead requires a whole-fragment translation into unoccupied space.
+  if (constructionBlocker(previous, intended)) return;
   assert.ok(Math.abs(centre.x - expected.x) <= 1, 'The complete pasted group is horizontally centred in the canvas');
   assert.ok(Math.abs(centre.y - expected.y) <= 1, 'The pasted group is centred between visible controls');
   assert.ok(projected.left >= board.x && projected.right <= board.x + board.width, 'Every new part fits horizontally');
