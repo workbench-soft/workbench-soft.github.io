@@ -15,7 +15,7 @@ function fixture() {
     load: vi.fn(async () => image),
     maxPixels: 100000,
     maxLayerPixels: 100000,
-    documentSize: () => ({ width: 100, height: 100 }),
+    documentSize: () => ({ width: 100, height: 100, ownerDocument: null }),
     makeCanvas: vi.fn(() => ({ width: 0, height: 0, getContext: () => context }) as unknown as HTMLCanvasElement),
     currentLayerPixels: () => 0,
     pixelBounds: () => ({ x: 0, y: 0, w: 200, h: 100 }),
