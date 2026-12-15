@@ -48,8 +48,7 @@ describe('Kinetic frame acknowledgement window', () => {
     const peer = socket(true);
     const frame = JSON.stringify({ t: 'frame', live: [] });
     for (let i = 0; i < 8; i++) sendPeerMessage(peer.ws, frame, true);
-    for (const count of [9, 0, 1.5, NaN, Infinity, '8', undefined])
-      acceptFrameAck(peer.ws, peer.state(), { count });
+    for (const count of [9, 0, 1.5, NaN, Infinity, '8', undefined]) acceptFrameAck(peer.ws, peer.state(), { count });
     expect(peer.state().frameWindow?.acknowledged).toBe(0);
     acceptFrameAck(peer.ws, peer.state(), { count: 8 });
     expect(peer.state().frameWindow?.acknowledged).toBe(8);
