@@ -11,12 +11,13 @@ it('uses the supplied browser ports and releases its URL after the delay', () =>
     release = callback;
   });
   const revokeObjectUrl = vi.fn();
-  downloadBlob(blob, 'portrait.png', {
+  const ports = Object.freeze({
     createObjectUrl,
     createAnchor: vi.fn(() => link),
     schedule,
     revokeObjectUrl,
   });
+  downloadBlob(blob, 'portrait.png', ports);
   expect(createObjectUrl).toHaveBeenCalledWith(blob);
   expect(link.href).toBe('blob:paint');
   expect(link.download).toBe('portrait.png');
