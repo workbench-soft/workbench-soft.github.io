@@ -37,7 +37,7 @@ it('schedules URL cleanup when anchor creation or click fails', () => {
         click: () => {
           throw new Error('blocked click');
         },
-      }) as HTMLAnchorElement,
+      }) as unknown as HTMLAnchorElement,
   ]) {
     const schedule = vi.fn();
     const revokeObjectUrl = vi.fn();
