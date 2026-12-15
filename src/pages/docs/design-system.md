@@ -72,6 +72,14 @@ Disabled and read-only are different. Disabled controls cannot be activated. Rea
 
 State must be understandable beyond color alone. Focus remains visible, errors are associated with their fields, busy and progress states are announced once, and overlays return focus to a sensible control when dismissed.
 
+## Runtime performance
+
+The interface acknowledges direct input promptly, even when the complete action needs network or background work. A busy state appears while the operation continues, and progress is shown only when it reflects measurable work. Animation and scrolling stay responsive on the devices the product supports.
+
+Rendering updates only the affected region where practical. Images and media reserve their space before loading, large collections use virtualization when measurement shows it is needed, and hidden canvases or decorative animations stop doing unnecessary work.
+
+Performance is measured on representative supported hardware, including a constrained device, with realistic data and longer sessions. Reviews record input response, frame stability, long tasks, memory growth and layout movement. Each product sets its own startup and network budgets; a fast-looking loading animation is not evidence of a fast result.
+
 ## Themes and product identity
 
 Products may keep a distinct brand palette, but it must map the same semantic roles: canvas, surfaces, text, borders, accent, focus and status. Themes cannot change shared control sizes, spacing, typography roles, focus geometry or interaction behavior. Each theme is checked for contrast across real component states, not just color swatches. System appearance and platform high-contrast settings remain respected, and switching themes must not discard the current task.
