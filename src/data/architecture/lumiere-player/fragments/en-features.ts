@@ -74,7 +74,7 @@ const features: Arch['features'] = {
   'Four home destinations and a content filter':
     'Destination and media-type filter are independent state. Device folder traversal keeps matching files and their ancestor folders, and the filter also scopes Play all and Shuffle all. The destination and content-type selectors are separate outlined controls with an 8-unit gap; focus remains distinct from selection.',
   'Headset seeking':
-    'Next/Previous seek within music, audiobooks and films; on-screen song controls still change tracks. The shared seek policy maps delivered directional media commands to short or accelerating steps, stops repeating on release and keeps the fixed preference in settings. Choose Auto, 5, 10 or 30 seconds directly in More actions.',
+    'Bluetooth and system Next/Previous switch songs once per press during music, and seek within the current audiobook or film. Explicit Fast Forward/Rewind always seek. The shared seek policy maps delivered directional media commands to short or accelerating steps, stops repeating on release and keeps the fixed preference in settings. Choose Auto, 5, 10 or 30 seconds directly in More actions.',
 };
 
 export default features;

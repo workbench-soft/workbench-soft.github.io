@@ -1503,7 +1503,7 @@
           },
           {
             "name": "Headset seeking",
-            "text": "Bluetooth Next seeks forward and Previous backward in music, audiobooks and films; on-screen song navigation stays separate. Auto seeks 5 seconds per tap and accelerates supported holds. Choose Auto, 5, 10 or 30 seconds directly in More actions."
+            "text": "Bluetooth and system Next/Previous switch songs once per press during music, and seek within the current audiobook or film. Explicit Fast Forward/Rewind always seek. Auto seeks 5 seconds per tap and accelerates supported holds. Choose Auto, 5, 10 or 30 seconds directly in More actions."
           },
           {
             "name": "List item context menus",

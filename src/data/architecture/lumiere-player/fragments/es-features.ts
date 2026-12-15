@@ -74,7 +74,7 @@ const features: Arch['features'] = {
   'Four home destinations and a content filter':
     'El destino y el filtro de tipo de medio son estados independientes. El recorrido de carpetas conserva los archivos coincidentes y sus carpetas superiores; el filtro también limita Reproducir todo y Aleatorio. Los selectores de destino y tipo de contenido son controles independientes con borde y 8 unidades de separación; el foco se distingue de la selección.',
   'Headset seeking':
-    'Siguiente/Anterior por Bluetooth también desplazan la reproducción en música; los botones de pantalla siguen cambiando de pista. La política compartida convierte las órdenes recibidas en pasos cortos o acelerados, detiene la repetición al soltar y guarda el paso fijo en los ajustes. Elige Auto, 5, 10 o 30 segundos directamente en «Más acciones».',
+    'Siguiente y Anterior por Bluetooth o desde el sistema cambian de canción una vez por pulsación en música y desplazan la reproducción en audiolibros y películas. Avance rápido y Rebobinar siempre desplazan la reproducción. La política compartida convierte las órdenes recibidas en pasos cortos o acelerados, detiene la repetición al soltar y guarda el paso fijo en los ajustes. Elige Auto, 5, 10 o 30 segundos directamente en «Más acciones».',
 };
 
 export default features;
