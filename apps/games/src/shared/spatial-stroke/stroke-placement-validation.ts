@@ -1,10 +1,12 @@
 import { admitStrokes, type StrokeAllowance } from './stroke-admission.ts';
 import { firstStrokeTerrainContact } from './stroke-terrain-contact.ts';
 import type { TerrainPiece } from '../machine-terrain-types.ts';
-import { normalQuat, type Quat } from '../machine-space.ts';
+import { normalQuat, SPATIAL_DEPTH, type Quat } from '../machine-space.ts';
+import { WORLD } from '../machine.ts';
 import type { V3 } from '../machine-tunnel-frame.ts';
 import { compileStrokeMesh } from './stroke-mesh.ts';
 import type { SpatialStroke } from './stroke-types.ts';
+import { meshInFrame } from './stroke-volume-frame.ts';
 
 export type StrokePlacement = Readonly<{ stroke: unknown; origin: V3; pose: Quat }>;
 type Budget = ReturnType<typeof admitStrokes>;
@@ -14,6 +16,7 @@ export type StrokePlacementResult =
   | { ok: true; usage: Extract<Budget, { ok: true }>['usage'] }
   | { ok: false; reason: 'budget'; budget: BudgetFailure }
   | { ok: false; reason: 'geometry'; index: number }
+  | { ok: false; reason: 'world-bounds'; index: number }
   | { ok: false; reason: 'terrain-wall'; index: number; terrainId: string };
 
 function validFrame({ origin, pose }: StrokePlacement): boolean {
@@ -28,6 +31,10 @@ function validFrame({ origin, pose }: StrokePlacement): boolean {
     pose.every((n) => Number.isFinite(n)) &&
     Math.abs(Math.hypot(...pose) - 1) <= 1e-6
   );
+}
+
+function withinWorld([x, y, z]: V3): boolean {
+  return Math.abs(x) <= WORLD && Math.abs(y) <= WORLD && Math.abs(z) <= SPATIAL_DEPTH;
 }
 
 /** Validate the complete proposed stroke set before a caller commits a blueprint. */
@@ -45,12 +52,17 @@ export function validateStrokePlacements(
   if (!budget.ok) return { ok: false, reason: 'budget', budget };
   for (const [index, placement] of placements.entries()) {
     if (!validFrame(placement)) return { ok: false, reason: 'geometry', index };
+    const pose = normalQuat(placement.pose);
     const stroke = placement.stroke as SpatialStroke;
     const allowance = allowances.get(stroke.profile);
     if (!allowance) return { ok: false, reason: 'geometry', index };
     const compiled = compileStrokeMesh(stroke, allowance.profile);
     if (!compiled.ok) return { ok: false, reason: 'geometry', index };
-    const terrainId = firstStrokeTerrainContact(compiled.mesh, placement.origin, normalQuat(placement.pose), terrain);
+    const worldVertices = meshInFrame(compiled.mesh, placement.origin, pose, [0, 0, 0], [0, 0, 0, 1]);
+    if (!withinWorld(placement.origin) || !worldVertices.every(withinWorld)) {
+      return { ok: false, reason: 'world-bounds', index };
+    }
+    const terrainId = firstStrokeTerrainContact(compiled.mesh, placement.origin, pose, terrain);
     if (terrainId) return { ok: false, reason: 'terrain-wall', index, terrainId };
   }
   return { ok: true, usage: budget.usage };
