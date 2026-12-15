@@ -197,3 +197,10 @@ Selecting an unlocked spatial part exposes labeled X, Y and Z translation handle
 - **Coordinates:** each placement supplies a world origin and unit quaternion. Terrain uses its own world pose and the same extruded box, ramp, convex-polygon and quarter-ring sectors as spatial physics. A hit returns the stroke index and authored terrain ID; budget failures retain the original admission reason.
 - **Safety:** no inventory is decremented and no blueprint is mutated. This is a pure pre-commit contract, not yet wired into the Worker command, persistence, undo or UI paths. Existing Part and saved-blueprint formats remain unchanged.
 - **Checks:** verify clear placement, wall crossing, open U-channel clearance, aggregate-limit precedence, multiple proposed strokes and independent world poses. Remaining package B work includes stroke-to-stroke intersections and integration into the authoritative command pipeline.
+
+### 2026-12-16 Stroke pose and world bounds (package B)
+
+- **Why:** a malformed pose or a swept profile extending beyond the supported world must not pass placement admission.
+- **Contract:** reject non-finite origins and invalid quaternions. Normalize accepted quaternion drift using the existing spatial pose rules. Check the origin and every transformed mesh vertex against WORLD and SPATIAL_DEPTH before terrain contacts.
+- **Checks:** cover invalid poses, rotated profiles, all three world axes, a valid placement near the boundary, and the rejected stroke index. Preserve budget precedence and do not mutate the proposed placements.
+- **Scope:** this is a pre-commit geometry check; live editor, save format and authoritative commands remain unchanged.
