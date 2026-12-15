@@ -24,7 +24,6 @@ export function createSmartSelectionSession(ports) {
     if (active !== null) reset();
     const id = ports.nextRequest();
     const { version, layerId } = ports.read();
-    const key = version + ':' + layerId;
     const { pw, ph, x, y } = smartPromptGeometry(point, w, h);
     active = id;
     let worker = null;
@@ -82,7 +81,7 @@ export function createSmartSelectionSession(ports) {
       ports.pending(true);
       ports.progress('Identifying object…');
       ports.say(method === 'ai' ? 'Identifying object with local AI…' : 'Finding object and nearby strokes…');
-      workers.send({ id, key, w: pw, h: ph, x, y, method }, () => ports.pixels(pw, ph));
+      workers.send({ id, key: version + ':' + layerId, w: pw, h: ph, x, y, method }, () => ports.pixels(pw, ph));
     } catch (error) {
       failed(error instanceof Error ? error.message : 'Could not start object recognition.');
     }

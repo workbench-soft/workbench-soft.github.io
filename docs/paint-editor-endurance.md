@@ -43,8 +43,16 @@ measurements do not establish peak memory or physical-device limits.
 
 The [earlier local experiment](https://github.com/workbench-soft/workbench-soft.github.io/issues/1481#issuecomment-7711586109)
 passed at 50 MP on Linux Chromium 134.0.6998.35 in 1,410 ms (360,311 bytes).
-That observation was not hosted CI evidence; the permanent regression must
-pass on main before its acceptance can be recorded.
+Main endurance [49437904482](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49437904482)
+passed the permanent maximum export and all other workload checks at
+`b8228dc9a252b3d655dbdb2d120e3f88ccce6c62`. The 50 MP PNG took 1,621 ms
+(360,311 bytes). Observed post-GC process PSS immediately before and after
+was 761,447,424 and 746,341,376 bytes, before verification decoding. The
+cancellation workload also passed with two encoder calls, one executing
+encoder and zero retained application-owned canvas bytes. This is a
+controlled Linux browser result, not physical-device acceptance.
+The optional exact-alpha encoder stays lazy in the editor adapter; keep it
+outside the startup bundle while preserving the typed export loader.
 
 ## Full-resolution color scopes
 
@@ -115,3 +123,7 @@ The exact optimized editor output at `76a647e6d475ef499d2450d09cac65f2e9c66eb8` 
 ## Repeated rotation and scale endurance
 
 A separate fresh offline React context opens the same two-layer 8 MP fixture. The real keyboard path rotates it clockwise eight times by 15 degrees, then counterclockwise eight times, followed by four alternating 10-pixel width and height increases. An independent closed-form matrix oracle checks durable history and predicts exact opaque red, blue and white interior pixels, skipping only a conservative three-source-pixel interpolation boundary. Each step hashes the complete 128×128 affected region, checks distant background and requires a changed image. After every eight commands, inspect the latest durable checkpoint, three retained undo states, stable layer keys, six unique rasters and original/background sharing. Record driver timings, cropped and full native draw counts and post-GC memory. Non-display full draws include transformed source rendering as well as any copies, so do not label them redundant copies. Reload the saved document, verify exact region hashes for all three Undo/Redo states, then shrink the width by 10 pixels from the recovered original source and confirm its matrix and durability. This is a baseline for general affine rendering optimization, not an assertion of bounded affine draw regions, full-canvas pixel equality, or physical-device performance. Hosted results remain pending.
+
+### Defer optional model operations and exact PNG encoding
+
+Keep the startup bundle strictly below 90,000 gzip bytes. Load the exact-alpha PNG encoder and neural model download/removal implementation only when requested. Use the shared owner-document download adapter. Hold the existing model operation guard before loading optional modules, request persistence synchronously for downloads, and skip storage mutations when the operation loses ownership or is cancelled during loading. The new on-demand tests cover cancellation, concurrent requests, load failure and retry, sequential model download and removal of runtime keys without deleting model keys. The generated standalone modules remain available; exact generated parity and the original startup size gate are unchanged.

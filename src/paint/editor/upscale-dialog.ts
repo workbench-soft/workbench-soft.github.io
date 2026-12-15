@@ -14,7 +14,7 @@ import { refreshModelManager } from './model-manager.js';
 import { refreshSeedVR2 } from './upscale-seed.js';
 import { upscaleOptionsState } from '../engine/upscale-options.js';
 import { upscaleModels } from '../../../public/paint/modules/model-config.js';
-import { removeRuntime } from '../engine/model-removal.js';
+import { removeRuntimeOnDemand } from './model-removal-action.js';
 
 export function upscaleOptions() {
   if (upscale.upscaleJobs.busy() || models.modelDownload) return;
@@ -62,7 +62,7 @@ export function openUpscale() {
 }
 
 export function deleteUpscaleRuntime() {
-  return removeRuntime(models.modelCatalogue, models.modelOperations, models.modelStoragePorts);
+  return removeRuntimeOnDemand(models.modelCatalogue, models.modelOperations, models.modelStoragePorts);
 }
 
 export function compareUpscale() {
