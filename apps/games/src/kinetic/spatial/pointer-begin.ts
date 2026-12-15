@@ -32,7 +32,7 @@ export function beginPress(s: EditorState, runtime: SpatialRuntime, e: PointerEv
   const r = s.board.getBoundingClientRect();
   const knob = runtime.knob;
   if (editable && !s.placement && selected && !locked(selected.id) && !e.shiftKey) {
-    const handle = hitMoveHandle(runtime.moveHandles, e.clientX - r.left, e.clientY - r.top);
+    const handle = hitMoveHandle(runtime.moveHandles ?? [], e.clientX - r.left, e.clientY - r.top);
     if (handle) {
       const start = axisParameter(centerOf(selected), handle.axis, rayAt(s, camera, e));
       if (start === null) return null;

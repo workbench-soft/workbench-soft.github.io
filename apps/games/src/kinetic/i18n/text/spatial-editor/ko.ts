@@ -11,7 +11,7 @@ const ko: SpatialEditorText = {
   },
   fields: { x: 'X', y: 'Y', z: 'Z(깊이)', yaw: '요', pitch: '피치', roll: '롤' },
   fieldErrors: { number: '숫자를 입력하세요.', range: '{min}에서 {max} 사이의 값을 입력하세요.' },
-  heightHandle: '높이: 위아래로 드래그하세요. Shift를 누른 채 마우스 휠을 돌려도 됩니다.',
+  heightHandle: '선택한 부품의 X, Y 또는 Z를 드래그하면 한 축을 따라 이동합니다. Shift + 휠로 높이를 바꿉니다.',
   depthCut: '깊이 단면',
   describe: '{name}: 높이 {height}, 깊이 {depth}, {direction} 방향.',
   upright: '수직 위 또는 아래',

@@ -1,5 +1,4 @@
-import { locked } from '../../shared/machine-levels.ts';
-import { moveHandles, paintMoveHandles } from './move-handles.ts';
+import { paintSelectionHandles } from './selection-handles.ts';
 import { updateSpatialContextTools } from './context-tools.ts';
 import { canEditScene } from '../scene-edit-guard.ts';
 import { enableScene } from '../scene-control.ts';
@@ -11,7 +10,7 @@ import { paintSpatialCircuitLabels } from './circuit-labels.ts';
 import { paintSpatialGoals } from './goal-markers.ts';
 import { paintSpatialBeams } from './light-beams.ts';
 import { spatialPreviewParts } from './group-drag.ts';
-import { paintHeightHandle, paintTriad, toScreen } from './overlay-2d.ts';
+import { paintTriad } from './overlay-2d.ts';
 import type { SpatialRuntime } from './runtime.ts';
 import { FLOOR_Y, spatialSession } from './session.ts';
 import { bounds, type Solid } from './solid.ts';
@@ -91,14 +90,7 @@ export function drawSpatial(s: EditorState, runtime: SpatialRuntime, now: number
   paintSpatialGoals(s, camera);
   const pulsing = paintSpatialPulses(s, camera, now, reducedMotion);
   paintTriad(s.g, camera, s.height);
-  runtime.knob = null;
-  runtime.moveHandles = [];
-  if (selected && editable && !s.placement && !locked(selected.id)) {
-    const top = toScreen(camera, [selected.center[0], bounds(selected).min[1], selected.center[2]], s.width, s.height);
-    if (top.visible) runtime.knob = paintHeightHandle(s.g, top);
-    runtime.moveHandles = moveHandles(camera, selected.center, s.width, s.height, runtime.knob);
-    paintMoveHandles(s.g, runtime.moveHandles);
-  }
+  paintSelectionHandles(s, runtime, camera, selected, editable);
   updateSpatialContextTools(s, camera, solids, runtime.knob, runtime.moveHandles);
   const fading = !reducedMotion && [...session.fading.values()].some((start) => now - start < CUT_FADE_MS);
   if (s.running || fading || refused || pulsing) s.invalidate();

@@ -29,7 +29,7 @@ const en = {
     roll: 'Roll',
   } satisfies Record<PoseField, string>,
   fieldErrors: { number: 'Type a number.', range: 'Type a value from {min} to {max}.' },
-  heightHandle: 'Height: drag up or down. Shift with the mouse wheel works too.',
+  heightHandle: 'Drag X, Y or Z on a selected part to move along one axis. Shift + wheel changes height.',
   depthCut: 'Depth cut',
   describe: '{name}: height {height}, depth {depth}, facing {direction}.',
   upright: 'pointing straight up or down',

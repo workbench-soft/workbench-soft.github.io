@@ -11,7 +11,7 @@ const zh: SpatialEditorText = {
   },
   fields: { x: 'X', y: 'Y', z: 'Z（深度）', yaw: '偏航', pitch: '俯仰', roll: '横滚' },
   fieldErrors: { number: '请输入数字。', range: '请输入 {min} 到 {max} 之间的值。' },
-  heightHandle: '高度：向上或向下拖动。按住 Shift 滚动鼠标滚轮也可以。',
+  heightHandle: '拖动选中零件的 X、Y 或 Z 手柄即可沿单轴移动。Shift + 滚轮调整高度。',
   depthCut: '深度剖切',
   describe: '{name}：高度 {height}，深度 {depth}，朝向{direction}。',
   upright: '竖直向上或向下',
