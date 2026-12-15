@@ -33,7 +33,12 @@ export function saveProject() {
         ),
         model.compositionCorrection,
       ),
-    download: (contents) => downloadBlob(new Blob([contents], { type: 'application/json' }), 'artwork.paint.json'),
+    download: (contents) =>
+      saveBlobForDocument(
+        surfaces.image.ownerDocument,
+        new Blob([contents], { type: 'application/json' }),
+        'artwork.paint.json',
+      ),
     markSaved,
     say,
   });
