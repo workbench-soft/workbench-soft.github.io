@@ -13,6 +13,7 @@ import { performArrangement } from './arrange-actions.ts';
 import { localRoom } from './local-route.ts';
 import { policyBlock } from './room-policy-state.ts';
 import { workshopActionsCopy } from './workshop-actions-copy.ts';
+import { constructionNotice } from './planar-placement-guard.ts';
 
 const bound = (v: number) => Math.max(-WORLD, Math.min(WORLD, v));
 
@@ -25,6 +26,8 @@ function sendPoseStep(s: EditorState, base: Part, part: Part) {
     updateFeedback('notice', workshopActionsCopy().poseLimit);
     return;
   }
+  const blocked = constructionNotice(s, [part]);
+  if (blocked) return updateFeedback('notice', blocked);
   s.send({ t: 'edit', base, part });
 }
 
