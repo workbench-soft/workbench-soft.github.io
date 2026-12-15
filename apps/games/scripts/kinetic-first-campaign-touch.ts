@@ -7,6 +7,7 @@ import { historyCommit, historyReady } from './kinetic-history-support.ts';
 import { openPanel, paint } from './kinetic-panel-smoke-support.ts';
 import { firstCampaignResizedMove } from './kinetic-first-campaign-resize.ts';
 import { firstCampaignLostCapture } from './kinetic-first-campaign-capture.ts';
+import { firstCampaignSecondFinger } from './kinetic-first-campaign-pinch.ts';
 import { firstCampaignNetwork } from './kinetic-first-campaign-network.ts';
 
 export async function firstCampaignTouch(browser: Browser, origin: string) {
@@ -54,6 +55,7 @@ export async function firstCampaignTouch(browser: Browser, origin: string) {
     await paint(page);
     assert.equal(watch.commands.length, commandCount);
     assert.deepEqual(historyState(watch).design, placed.after.design);
+    await firstCampaignSecondFinger(page, watch, placed.after, at, target);
     const panel = page.locator('#toggle-library');
     const control = await panel.boundingBox();
     assert.ok(control && (await panel.getAttribute('aria-expanded')) === 'false');
