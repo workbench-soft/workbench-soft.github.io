@@ -6,6 +6,7 @@ import { selectionActionContext } from './selection-action-context.ts';
 import { rememberSaveStatus } from './save-status-state.ts';
 import { setTool } from './inspector.ts';
 import { planGroupAction, type DuplicateParts } from '../shared/machine-group-actions.ts';
+import { constructionBlocker } from '../shared/machine-construction-blocker.ts';
 
 vi.mock('./inspector.ts', () => ({ setTool: vi.fn<typeof setTool>(), inspector: vi.fn<() => void>() }));
 vi.mock('./feedback-ui.ts', () => ({ updateFeedback: vi.fn<() => void>() }));
@@ -24,9 +25,10 @@ describe('Atomic selection dispatch', () => {
     const parts = planned.parts.slice(before.parts.length),
       links = planned.links.slice(before.links.length);
     expect(parts.map((part) => [part.kind, part.x, part.y, part.a, part.driveSpeed])).toEqual([
-      ['gearDrive', 124, 124, 0.25, 3],
-      ['gearSmall', 180, 124, -0.25, undefined],
+      ['gearDrive', 100 + edit.dx, 100 + edit.dy, 0.25, 3],
+      ['gearSmall', 156 + edit.dx, 100 + edit.dy, -0.25, undefined],
     ]);
+    expect(constructionBlocker(before, parts)).toBeUndefined();
     expect(new Set([...parts, ...links].map((item) => item.id)).size).toBe(3);
     expect(links).toEqual([{ ...before.links[0], id: expect.any(String), from: parts[0].id, to: parts[1].id }]);
     expect(s.design).toEqual(before);

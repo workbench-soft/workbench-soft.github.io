@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import type { Page } from 'playwright';
 import type { Blueprint } from '../src/shared/machine.ts';
+import { constructionBlocker } from '../src/shared/machine-construction-blocker.ts';
 import { parseBackup } from '../src/shared/machine-blueprint-backup.ts';
 import { localSaved, openLocalProjects } from './kinetic-local-project-support.ts';
 import { openPanel, selectPart } from './kinetic-panel-smoke-support.ts';
@@ -28,7 +29,6 @@ export async function placeLocalGear(page: Page, kind: string, name: string, x: 
   await openPanel(page, 'library');
   const part = page.locator('[data-kind="' + kind + '"]');
   if (!(await part.isVisible())) {
-    // Search reveals non-recent parts even in the compact workshop catalogue.
     await page.locator('#parts-search').fill(kind);
     await part.waitFor({ state: 'visible' });
   }
@@ -55,17 +55,17 @@ export async function placeLocalGear(page: Page, kind: string, name: string, x: 
 export function assertLocalGroupCopy(before: Blueprint, after: Blueprint, ids: string[], selected: string[]) {
   const bases = before.parts.filter((part) => ids.includes(part.id));
   const copies = after.parts.slice(before.parts.length);
-  assert.equal(copies.length, bases.length);
   assert.deepEqual(after.parts.slice(0, before.parts.length), before.parts);
   assert.deepEqual(selected.toSorted(), copies.map((part) => part.id).toSorted());
   const mapping = new Map(bases.map((base, i) => [base.id, copies[i].id]));
-  const fresh = new Set(before.parts.map((part) => part.id));
-  for (const [i, base] of bases.entries()) {
-    const copy = copies[i];
-    assert.ok(!fresh.has(copy.id), 'Every copied part has a fresh ID');
-    fresh.add(copy.id);
-    assert.deepEqual(copy, { ...base, id: copy.id, x: base.x + 24, y: base.y + 24 });
-  }
+  const [dx, dy] = [copies[0].x - bases[0].x, copies[0].y - bases[0].y];
+  assert.ok(Math.hypot(dx, dy) > 0);
+  assert.equal(constructionBlocker(before, copies), undefined);
+  assert.equal(new Set(after.parts.map((part) => part.id)).size, after.parts.length);
+  assert.deepEqual(
+    copies,
+    bases.map((base, i) => ({ ...base, id: copies[i].id, x: base.x + dx, y: base.y + dy })),
+  );
   const internal = before.links.filter((link) => ids.includes(link.from) && ids.includes(link.to));
   const links = after.links.slice(before.links.length);
   assert.deepEqual(after.links.slice(0, before.links.length), before.links);
