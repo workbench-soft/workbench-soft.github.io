@@ -201,3 +201,23 @@ assertions and verified module bodies passed. Local HTTP navigation was
 blocked by browser policy; the integrated browser harness remains a CI gate.
 The test models the editor commit callback and does not replace actual editor
 port, recovery, cross-browser, shared-room or portrait acceptance.
+
+### R02.4 preview input checkpoint
+
+The preview input controller projects pointer samples from the displayed image
+rectangle into source pixels, rejects presses in letterboxing, clips captured
+movement, and batches all coalesced samples through the existing gesture queue.
+Pointer-up flushes the terminal sample before finishing. Only the active pointer
+can paint; a second touch discards the active stroke and returns navigation
+ownership, while a palm touch does not interrupt a pen stroke. Unexpected
+capture loss, unavailable input and raster errors discard queued work and
+release ownership. The host must forward pointer termination, reset on unmount,
+finish before comparison or Apply, and handle the navigation and error results.
+
+Eight focused scenarios passed locally using the exact test bodies under
+Node's test runner and the verified generated raster runtime. This includes
+byte-exact retention of a completed pen stroke after canceling a second stroke.
+The typed controller and tests are implemented; real DOM capture, navigation,
+keyboard access, controls, registration and compiled editor parity remain open.
+The adapter adds no visual components or token roles; its future consumer must
+follow the canonical design contract at the integration revision.
