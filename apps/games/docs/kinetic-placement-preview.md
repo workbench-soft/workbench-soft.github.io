@@ -63,7 +63,12 @@ remain blocked. Pre-run overlap diagnostics use the same exception.
 Spatial drag previews use the existing spatial solid
 admission rules. Keyboard steps, precise coordinate edits and numerical shape
 settings use the same solid-body admission check before sending an edit.
-This is editor admission; existing room and run validation remain independent.
+Single-part Duplicate and clipboard Paste keep a clear requested position. If
+occupied, a bounded search tries nearby translations of the entire copy;
+relative positions, turns, depth and links are unchanged. An internally
+intersecting fragment, or a copy without a clear candidate, is refused before
+sending a command. This is editor admission; existing room and run validation
+remain independent.
 
 Mutation requires Edit phase, an editing participant or local project,
 connection, supported room editing and idle durable storage. Saving, pending,

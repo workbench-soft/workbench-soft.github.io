@@ -14,6 +14,8 @@ import { localRoom } from './local-route.ts';
 import { policyBlock } from './room-policy-state.ts';
 import { workshopActionsCopy } from './workshop-actions-copy.ts';
 import { constructionNotice } from './planar-placement-guard.ts';
+import { clearCopyParts } from '../shared/machine-copy-placement.ts';
+import { editNoticesCopy } from './edit-notices-copy.ts';
 
 const bound = (v: number) => Math.max(-WORLD, Math.min(WORLD, v));
 
@@ -57,7 +59,9 @@ export function duplicate(s: EditorState) {
   if (selectionCount(s) > 1) return void performGroupAction(s, 'duplicate');
   const p = s.design.parts.find((item) => item.id === s.selected);
   if (p && !locked(p.id) && canEditScene(s) && canAddPart(s.design.parts, s.level, p.kind)) {
-    const part = { ...p, id: crypto.randomUUID(), x: p.x + 24, y: p.y + 24 };
+    const copies = clearCopyParts(s.design, [{ ...p, id: crypto.randomUUID(), x: p.x + 24, y: p.y + 24 }]);
+    const part = copies?.[0];
+    if (!part) return updateFeedback('notice', editNoticesCopy().noFit);
     if (s.send({ t: 'put', part })) selectOnly(s, part.id);
   }
 }
