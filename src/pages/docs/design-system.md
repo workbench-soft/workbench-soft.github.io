@@ -64,6 +64,14 @@ Loading feedback reflects real work: determinate progress is used only when prog
 
 Reduced-motion settings remove nonessential movement without removing state changes, focus, progress or confirmation. Transitions can be interrupted by new input, and the latest user action always wins. Interface motion avoids decorative loops, surprise bounce and layout shifts.
 
+## Component states
+
+A control's state is made from independent dimensions. Focus, selection, hover, press, disabled, busy and validation can coexist when their meanings differ. A selected control can still receive keyboard focus; an invalid field keeps its error message when focused; a busy action prevents duplicate activation without losing its name or focus.
+
+Disabled and read-only are different. Disabled controls cannot be activated. Read-only values remain available to inspect, focus and copy. Pressed is temporary feedback during activation; selected is a persistent choice. Empty content, loading, an operation error and success are different outcomes and each provides the right next step.
+
+State must be understandable beyond color alone. Focus remains visible, errors are associated with their fields, busy and progress states are announced once, and overlays return focus to a sensible control when dismissed.
+
 ## Themes and product identity
 
 Products may keep a distinct brand palette, but it must map the same semantic roles: canvas, surfaces, text, borders, accent, focus and status. Themes cannot change shared control sizes, spacing, typography roles, focus geometry or interaction behavior. Each theme is checked for contrast across real component states, not just color swatches. System appearance and platform high-contrast settings remain respected, and switching themes must not discard the current task.
