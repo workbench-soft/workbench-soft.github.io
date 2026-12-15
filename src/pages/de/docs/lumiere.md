@@ -38,6 +38,7 @@ Unter Android pausieren Musik und Hörbücher bei erkannter Mikrofonaufnahme. Si
 
 In der nächsten Version aktualisiert die Suche nach dem aktuellen Titel bei Bedarf eine veraltete Dateiliste. Auf dem iPhone zeigt die Musikansicht auch einen geöffneten Titel außerhalb der Mediathek und springt ohne Neustart der Wiedergabe zu ihm.
 
+
 ## Cover-Hintergrund der Hörbuchkapitel
 
 Wenn ein Buch ein Cover hat, erscheint es blass hinter den Kapiteln. Das Bild bleibt beim Wechsel zwischen Kapiteln stehen, erhält keinen Fokus und wird ausgeblendet, wenn es nicht geladen werden kann. Ohne Cover bleibt der normale Hintergrund. Verfügbar auf Android, Google TV, LG webOS und Desktop.

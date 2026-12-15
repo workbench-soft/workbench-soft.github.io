@@ -44,6 +44,7 @@ On Android, music and audiobooks pause during detected microphone capture. They 
 
 In the next release, locating the current song refreshes an outdated file list when necessary. On iPhone, the Music screen also shows an opened song outside the library and can jump to it without restarting playback.
 
+
 ## Audiobook chapter backdrop
 
 When a book has cover artwork, the chapter list displays it as a faint background behind the rows. The image stays fixed while you move between chapters, does not receive focus and is hidden if it cannot be loaded. A book without artwork keeps the normal background. The same behavior is available on Android, Google TV, LG webOS and desktop.

@@ -14,12 +14,6 @@ description: Zeichnen, retuschieren, Ebenen bearbeiten und Bilder lokal mit KI v
 
 Rechteck, Ellipse, Zauberstab und intelligente Vorder-/Hintergrundauswahl isolieren Pixel anhand ihrer Farbe. Ersetzen, Hinzufügen oder Abziehen ändert die Auswahl; beim Zauberstab fügt Shift hinzu und Alt zieht ab. Ausgewählte Pixel auf eine separate Ebene heben, verschieben oder an Eckgriffen skalieren. Shift erhält die Proportionen, Ctrl/Command skaliert um die Mitte. Die Auswahl erkennt keine semantischen Objekte. Rastertext bleibt ein Pixelbild; zum Tippen eine Textebene erstellen. OCR und automatische Schrifterkennung fehlen.
 
-## Intelligente Auswahl und Tastenkürzel
-
-Die intelligente Auswahl erkennt ein Objekt oder wählt Vordergrundpixel aus. Nach erfolgreicher Auswahl aktiviert Paint automatisch Move, damit Sie das Ergebnis sofort ziehen können. Eine vorhandene entsperrte Objektebene wird ausgewählt und verschiebbar; ein gesperrtes Objekt bleibt ausgewählt und fordert zuerst zum Entsperren auf.
-
-Die Schaltfläche **?** unten rechts öffnet oberhalb des Editors eine nichtmodale Tastenkürzel-Referenz. Sie listet Werkzeugtasten, Bearbeitungsbefehle, Leinwandnavigation, Auswahlmodifikatoren und die Hinweise des aktuellen Werkzeugs. Escape schließt sie und gibt den Fokus an die Hilfeschaltfläche zurück; ein Klick außerhalb schließt sie ebenfalls. Die Referenz steht getrennt vom Eigenschaftenbereich und verbraucht keinen Platz im Arbeitsbereich.
-
 ## Ebenen und Ansicht
 
 Aktive Ebene wählen, Reihenfolge, Sichtbarkeit, Sperre, Deckkraft und Mischmodus ändern. Rückgängig/Wiederholen nutzt den Verlauf. Ein Projekt erhält die Ebenen, ein Bildexport fasst die sichtbaren Ebenen zusammen. Mit leerem Arbeitsbereich, Leertaste oder mittlerer Maustaste verschieben. Das Rad zoomt um den Zeiger oder verschiebt je nach Einstellung. Anpassen, tatsächliche Größe, Zwei-Finger-Geste und Pfeiltasten im Handwerkzeug ändern nur die Ansicht.
