@@ -59,12 +59,21 @@ export function applyLiquifyDab(
       staged[i + 1] = source.y - py;
     }
   }
-  let changed = false;
+  let minX = x + w,
+    minY = y + h,
+    maxX = -1,
+    maxY = -1;
   for (let row = 0; row < h; row++) {
     for (let col = 0; col < w; col++) {
       const i = (row * w + col) * 2;
-      if (field.set(x + col, y + row, { x: staged[i], y: staged[i + 1] })) changed = true;
+      const px = x + col;
+      const py = y + row;
+      if (!field.set(px, py, { x: staged[i], y: staged[i + 1] })) continue;
+      minX = Math.min(minX, px);
+      minY = Math.min(minY, py);
+      maxX = Math.max(maxX, px);
+      maxY = Math.max(maxY, py);
     }
   }
-  return changed ? { x, y, w, h } : null;
+  return maxX < 0 ? null : { x: minX, y: minY, w: maxX - minX + 1, h: maxY - minY + 1 };
 }
