@@ -26,7 +26,6 @@ In Catalog Settings choose Claude Code (default), the signed-in OpenAI Codex CLI
 
 Settings → Google accounts opens the shared-browser sign-in flow. Refresh the list, select a linked account and choose Gemini or Flow. Disconnect removes the local link. Explicit generation stops when the selected account is unavailable or disconnected rather than silently switching identity. This requires the compatible authenticated generation service; no accounts are linked automatically.
 
-
 ## Songwriting and lyric review
 
 **New song** starts from an idea or short story, with a language, rhyme, rhythm and structure, notes, and an optional existing song as a reference for its language, sections and meaning. The writer creates a draft without copying the reference lyrics. The draft includes a title, lyrics, a review and a suggested sound. Write again creates another draft.

@@ -698,7 +698,6 @@ The studio needed one public site for its apps and their installers.
 - **Limits** direct GitHub API and web commits still bypass the local hook; a server-side API commit operation is not available. Main Checks and AutoHeal remain the fallback, with full project checks on main.
 - **Acceptance** preserve localized routes and guide links. Verify the Pages deployment and published guide. Manual locale comparison is not a substitute for the local feature-check.
 
-
 ### 2026-12-15 Songfactory catalog documentation parity
 
 - **Why** Songfactory main now includes new-song drafting, a reusable style library, bilingual categorized lyric review and resumable Check all runs. The public project panel, architecture records and localized user guides described only the earlier catalog.

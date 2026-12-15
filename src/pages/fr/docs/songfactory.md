@@ -24,7 +24,6 @@ Dans Catalog Settings, choisissez Claude Code (défaut), OpenAI Codex CLI connec
 
 Settings → Google accounts lance la connexion dans le navigateur partagé. Actualisez, choisissez un compte lié et Gemini ou Flow. Disconnect supprime le lien local. Si le compte est indisponible, la génération explicite s’arrête plutôt que de changer d’identité. Un service compatible et authentifié est nécessaire ; aucun compte n’est lié automatiquement.
 
-
 ## Écriture et vérification des paroles
 
 **Nouvelle chanson** part d’une idée ou d’une courte histoire. On peut préciser la langue, les rimes, le rythme, la structure, des notes et une chanson de référence facultative. Sa langue, ses sections et son sens guident l’écriture, sans copier ses paroles. Le brouillon contient un titre, les paroles, une vérification et une suggestion sonore. Write again crée un autre brouillon.
