@@ -200,6 +200,13 @@
 - **Paths:** `apps/games/src/shared/spatial-stroke/stroke-prism-overlap.ts`, `stroke-terrain-contact.ts` and `stroke-prism-tolerance.test.ts`. Test sloping support contact, depth tolerance, reversed polygon winding, buried and thin barriers, and an arc-sector seam.
 - **Limits:** strict geometry queries and physical colliders remain unchanged. Composed arc sectors keep exact contact to avoid opening artificial seams. Socket and inter-stroke contact policy, live editor and persistence remain separate.
 
+### SW-B03: Adjacent stroke surface foldover (package B)
+
+- **State:** implemented in [#2379](https://github.com/workbench-soft/workbench-soft.github.io/pull/2379). Pinned Oxfmt and Oxlint passed on all three changed TypeScript files. Six new and nineteen existing isolated Node regression tests passed. Full project Vitest, main build and production remain unverified.
+- **Contract:** allow neighboring mesh faces to meet only at their shared indexed edge or vertex. Detect overlap beyond a shared edge when the two faces fold onto the same plane and side. Detect overlap beyond a shared vertex by intersecting the two angular sectors at that vertex. Keep the existing disjoint-index contact checks and reject duplicate faces. Use a small angular tolerance for floating-point calculations, not the 0.5 px placement allowance.
+- **Paths:** `apps/games/src/shared/spatial-stroke/stroke-adjacent-contact.ts`, `stroke-contact-tree.ts` and `stroke-adjacent-contact.test.ts`. Cover coplanar and noncoplanar neighboring faces, shared-vertex crossings, duplicate faces, and ordinary straight, rounded and rolled beam/chute meshes.
+- **Limits:** this extends the existing self-contact admission only. Inter-stroke penetration, socket exceptions, live drawing and saved part integration remain open. No physical collider, public UI or save-format change.
+
 ### Проверки для исполнителей
 
 В `apps/games` выполнить `pnpm test` с фильтром затронутых модулей, `pnpm typecheck` и `pnpm test:kinetic-browser`. После изменения каталога выполнить `pnpm generate:kinetic-missions`, проверить diff, затем `pnpm build`. Для каждой новой задачи запускать `verifyReference` с целой сборкой, пустым полем, удалением каждой существенной детали и смещением на ±4 px по каждой свободной оси. Привязка может поглощать смещение. Если запасная деталь не нужна для победы, это отмечают в эталоне. Записать ревизию, ID миссии, вариант чертежа, первый такт расхождения, исход и допустимое окно. Отдельно проверить старый набор W17 и планарные сохранения.
