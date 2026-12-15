@@ -34,4 +34,17 @@ describe('Collision-free copy placement', () => {
   it('refuses to reproduce an already penetrating fragment even in an empty scene', () => {
     expect(clearCopyParts(scene([]), [ball('a', 0), ball('b', 5)])).toBeUndefined();
   });
+
+  it('fits 100 successive collision-free duplicates from the normal editor centre', () => {
+    const design = scene([ball('ball-0', 480, 270)]);
+    for (let i = 1; i < 100; i++) {
+      const previous = design.parts.at(-1)!;
+      const placed = clearCopyParts(design, [ball(`ball-${i}`, previous.x + 24, previous.y + 24)]);
+      expect(placed).toHaveLength(1);
+      const copy = placed![0];
+      for (const part of design.parts) expect(Math.hypot(copy.x - part.x, copy.y - part.y)).toBeGreaterThanOrEqual(43);
+      design.parts.push(copy);
+    }
+    expect(design.parts).toHaveLength(100);
+  });
 });

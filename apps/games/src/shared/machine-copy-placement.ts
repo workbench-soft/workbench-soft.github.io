@@ -33,10 +33,10 @@ export function clearCopyParts(design: Blueprint, parts: Part[]): Part[] | undef
   const clear = (candidate: Part[]) => candidate.every(isPart) && !constructionBlocker(design, candidate);
   if (clear(parts)) return parts;
   const span = copySpan(parts);
-  // Only on explicit Copy/Paste actions; at most sixteen alternatives, never a render loop.
-  for (const ring of [1, 2]) {
+  // Try a compact translation before larger escapes; only on explicit Copy/Paste actions.
+  for (const distance of [Math.max(16, Math.ceil(span / 4)), span, span * 2]) {
     for (const [dx, dy] of DIRECTIONS) {
-      const candidate = parts.map((part) => ({ ...part, x: part.x + dx * span * ring, y: part.y + dy * span * ring }));
+      const candidate = parts.map((part) => ({ ...part, x: part.x + dx * distance, y: part.y + dy * distance }));
       if (clear(candidate)) return candidate;
     }
   }
