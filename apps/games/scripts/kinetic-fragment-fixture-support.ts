@@ -19,7 +19,14 @@ export async function emptyFragmentWorkshop(page: Page, watches: HistoryWatch[])
   await page.locator('#mechanical-snap').uncheck();
 }
 
-export async function fragmentPlace(page: Page, watches: HistoryWatch[], kind: Kind, x: number, y: number) {
+export async function fragmentPlace(
+  page: Page,
+  watches: HistoryWatch[],
+  kind: Kind,
+  x: number,
+  y: number,
+  angle?: number,
+) {
   await historySaved(page);
   await openPanel(page, 'library');
   const tile = page.locator('[data-kind="' + kind + '"]');
@@ -37,13 +44,16 @@ export async function fragmentPlace(page: Page, watches: HistoryWatch[], kind: K
   if ((await precise.getAttribute('open')) === null) await precise.locator('summary').click();
   await page.locator('#precise-x').fill(String(x));
   await page.locator('#precise-y').fill(String(y));
+  const degrees = angle === undefined ? undefined : (angle * 180) / Math.PI;
+  if (degrees !== undefined) await page.locator('#precise-angle').fill(String(degrees));
+  const a = degrees === undefined ? part.a : (degrees * Math.PI) / 180;
   await historyCommit(
     page,
     watches,
     () => page.locator('#apply-pose').click(),
     {
       ...placed.after.design,
-      parts: placed.after.design.parts.map((item) => (item.id === part.id ? { ...item, x, y } : item)),
+      parts: placed.after.design.parts.map((item) => (item.id === part.id ? { ...item, x, y, a } : item)),
     },
     'edit',
   );
