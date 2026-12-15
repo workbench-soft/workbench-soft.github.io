@@ -29,3 +29,21 @@ it('keeps canonical engine modules independent of React packages', () => {
     expect(dependencies.filter((item) => /^(react|react-dom)(\/|$)/.test(item)), name).toEqual([]);
   }
 });
+
+it('imports React-owned UI contracts as types only', () => {
+  for (const name of paintEngineModules) {
+    const source = ts.createSourceFile(
+      name + '.ts',
+      readFileSync(new URL('./engine/' + name + '.ts', import.meta.url), 'utf8'),
+      ts.ScriptTarget.ESNext,
+      true,
+    );
+    const uiImports = source.statements.filter(
+      (item): item is ts.ImportDeclaration =>
+        ts.isImportDeclaration(item) &&
+        ts.isStringLiteral(item.moduleSpecifier) &&
+        /(?:^|\\/)ui\\//.test(item.moduleSpecifier.text),
+    );
+    expect(uiImports.filter((item) => !item.importClause?.isTypeOnly), name).toEqual([]);
+  }
+});
