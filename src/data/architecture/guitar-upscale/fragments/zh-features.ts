@@ -37,7 +37,7 @@ const features: Arch['features'] = {
   'iPhone app':
     'Capacitor 把同一份静态构建打包进带 Swift 插件的 iOS 项目。StoreKit 负责购买，AdMob 在跟踪询问之后显示广告。',
   'Screen layout': 'React 组件浮在全屏指板画布之上。一项设置把和弦放到左边或右边。',
-  'Play panel': '播放器按 Worker 时钟走过音符时间线，把每个音符送上总线。和弦面板从指法搜索的 worker 取得指法。',
+  'Play panel': '播放器按 Worker 时钟走过音符时间线，把每个音符送上总线。和弦面板从指法搜索的 worker 取得指法。 共享的 React 音量控件打开依附于按钮的 MUI 浮层；滑块和静音操作更新 Redux 中的播放音量。',
   'Easy and Pro mode': '开启 Easy 时播放器里的过滤器只保留和弦事件。没有和弦的歌曲完整播放。',
   'Song links': '菜单用歌曲名在每个网站上拼出搜索地址。网站在新标签页或 Android 浏览器中打开。',
   'Built-in songs admin':

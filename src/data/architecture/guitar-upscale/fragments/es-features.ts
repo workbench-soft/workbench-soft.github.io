@@ -50,7 +50,7 @@ const features: Arch['features'] = {
   'Screen layout':
     'Los componentes de React flotan sobre el lienzo del mástil a pantalla completa. Un ajuste pone los acordes a la izquierda o a la derecha.',
   'Play panel':
-    'Un reproductor recorre la línea de notas con el reloj del Worker y manda cada nota al bus. El panel de acordes toma sus posiciones de los workers de búsqueda.',
+    'Un reproductor recorre la línea de notas con el reloj del Worker y manda cada nota al bus. El panel de acordes toma sus posiciones de los workers de búsqueda. El control de volumen compartido de React abre un panel emergente de MUI anclado al botón; el deslizador y el silencio actualizan el volumen de reproducción en Redux.',
   'Easy and Pro mode':
     'Un filtro del reproductor deja solo los acordes mientras Easy está activo. Una canción sin acordes suena entera.',
   'Song links':

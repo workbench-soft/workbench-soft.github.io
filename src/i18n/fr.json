@@ -547,7 +547,7 @@
             ["Disposition", "Le manche prend tout l'écran, et les panneaux flottent sur ses coins."],
             [
               "Panneau de lecture",
-              "Joue ce qui est chargé, avance pas à pas, mélange les morceaux et les enregistre. Le panneau d’accords montre un diagramme de doigté au-dessus de chaque accord. Un lien ?song=, ou une autre app comme Lumiere Player, ouvre une chanson."
+              "Joue ce qui est chargé, avance pas à pas, mélange les morceaux et les enregistre. Le panneau d’accords montre un diagramme de doigté au-dessus de chaque accord. Un lien ?song=, ou une autre app comme Lumiere Player, ouvre une chanson. Touchez le bouton de volume pour ouvrir un curseur vertical avec des commandes de coupure du son et de fermeture."
             ],
             ["Modes Easy et Pro", "Easy ne joue que les accords, pour qu'un débutant gratte avec."],
             [
