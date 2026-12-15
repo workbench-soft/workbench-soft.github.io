@@ -113,3 +113,29 @@ positive-strength dabs MUST retain their image and selection behavior.
 Tests MUST exercise both active and selected rasters, exact byte identity,
 closed sessions and the generated standalone module parity. This is an
 adapter efficiency slice, not complete P26 editor or device acceptance.
+
+### R02/R07/R08 Liquify continuation — 2026-12-16 (AEDT)
+
+The [Liquify implementation contract](paint-liquify-dirty-bounds.md) and the
+[workspace progress register](https://github.com/workbench-soft/workspace/blob/main/docs/spec-registry/paint.md)
+record the following slices. R02, R07 and R08 remain open until their complete
+acceptance gates pass.
+
+- R02.1 — Implemented and merged: exact changed bounds and bounded raster/selection
+  adapter ([#2351](https://github.com/workbench-soft/workbench-soft.github.io/pull/2351),
+  [#2354](https://github.com/workbench-soft/workbench-soft.github.io/pull/2354)).
+- R02.2 / R07 — Implemented and merged: guarded detached preview transaction
+  ([#2360](https://github.com/workbench-soft/workbench-soft.github.io/pull/2360),
+  `51e86359193438c7b6c854f653744f49926f00db`). Focused checks exercise cancel,
+  no-op, one commit, stale targets and retry. Paint service and large canvas
+  endurance passed; full browser and publication verification remain open.
+- R02.3 / R07 — Pending: connect the transaction to active-layer identity,
+  selection, document revision, permissions and existing history, using the
+  editor's guarded layer commit contract. Regenerate the compiled editor and
+  test exact undo/redo, rejected commits, layer changes and recovery.
+- R02.4 / R06 — Pending: connect pointer/pen/touch strokes, the four modes,
+  size/strength/feather, comparison and Apply/Cancel controls. Preserve existing
+  navigation and accessibility; coordinate with the retouch palette PR.
+- R02.5 / R07 / R08 — Pending: verify shared parity or explicit unavailable state,
+  representative portrait quality, mobile performance, browser matrix and
+  production revision. Do not advertise Liquify as available before integration.
