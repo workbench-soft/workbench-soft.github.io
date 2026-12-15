@@ -13,7 +13,7 @@ describe('Kinetic N01 authoritative convergence', () => {
       const commands = actors(size).map((actor, i) => ({
         actor,
         envelope: {
-          ...historyEnvelope(session, { t: 'put', part: ball('p' + i, 60 + i * 30) }),
+          ...historyEnvelope(session, { t: 'put', part: ball('p' + i, 60 + i * 60) }),
           allowConcurrentPlacement: true as const,
         },
       }));
