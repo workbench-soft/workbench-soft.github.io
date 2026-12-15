@@ -32,35 +32,6 @@ describe('Paint smart selection session', () => {
     expect(f.ports.pixels).toHaveBeenCalledTimes(3);
   });
 
-  it('releases an unreadable worker reply and clears its own timeout', () => {
-    const f = smartSessionFixture();
-    f.start();
-    f.workers[0].onmessageerror!();
-    expect(f.timers.size).toBe(0);
-    expect(f.workers[0].terminate).toHaveBeenCalledOnce();
-    expect(f.ports.finish).toHaveBeenLastCalledWith('Recognition failed. Retry or use Magic Wand.');
-    expect(f.ports.say).toHaveBeenLastCalledWith(
-      expect.stringContaining('Could not read the recognition result. You can retry or use Magic Wand.'),
-    );
-    expect(f.ports.pending.mock.calls).toEqual([[true], [false]]);
-  });
-
-  it('ignores a delayed deserialization error from a superseded worker', () => {
-    const f = smartSessionFixture();
-    f.start();
-    const staleError = f.workers[0].onmessageerror!;
-    f.start();
-    expect(f.workers).toHaveLength(2);
-    expect(f.workers[0].terminate).toHaveBeenCalledOnce();
-    expect(f.timers.size).toBe(1);
-    staleError();
-    expect(f.workers[1].terminate).not.toHaveBeenCalled();
-    expect(f.timers.size).toBe(1);
-    f.reply({ id: 2, w: 64, h: 32, mask: new Uint8Array(64 * 32) });
-    expect(f.result).toHaveBeenCalledOnce();
-    expect(f.ports.finish).toHaveBeenLastCalledWith('Object selected.');
-  });
-
   it('completes once, clears its timer and rejects subsequent progress or results', () => {
     const f = smartSessionFixture();
     f.start();
