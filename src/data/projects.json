@@ -667,7 +667,7 @@
           },
           {
             "name": "Tuner",
-            "text": "Listens through the microphone, with a dial that grows with the window."
+            "text": "Listens through the microphone, with a dial that grows with the window. The same tuner is built into GuitarUp and is also available as the separate full-screen GuitarUp Tuner app on iPhone and Android."
           },
           {
             "name": "Chords",
@@ -715,7 +715,7 @@
           },
           {
             "name": "Song upload",
-            "text": "Guitar Pro and MIDI files join your song list. An MP3 finds its song online, with the chords."
+            "text": "Guitar Pro and MIDI files join your song list. MIDI files with changing tempo maps preserve note timing when imported by normalizing to a duration-weighted average playback tempo. An MP3 finds its song online, with the chords."
           },
           {
             "name": "Find a song online",
