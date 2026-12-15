@@ -209,7 +209,7 @@
 
 ### SW-C06: Exact authored terrain surface picking (package C)
 
-- **State:** planned. Depends on SW-C02 and the shared authored terrain extrusion geometry.
+- **State:** implemented in [#2381](https://github.com/workbench-soft/workbench-soft.github.io/pull/2381). Pinned Oxfmt and Oxlint passed on all four changed TypeScript files. Six new and twenty-five existing isolated Node tests passed. Full project Vitest, main build and production remain unverified.
 - **Contract:** prepare pickable terrain planes once from the same box, ramp, polygon and arc outlines as placement. Return one forward world-space surface hit per authored piece, sorted nearest first, including its ID, point, outward normal and distance. Transform rays into the authored pose. Merge the ray intervals of an arc's sectors so internal seams are not pickable. Reject nonfinite and zero-direction rays.
 - **Paths:** `apps/games/src/shared/spatial-stroke/stroke-prism-overlap.ts`, `stroke-prism-ray.ts`, `apps/games/src/kinetic/spatial/stroke-terrain-pick.ts` and its colocated test. Test ordered depth hits, ramp slopes, rotated boxes, hollow arcs, rays starting inside an arc, and invalid or missing hits.
 - **Limits:** return all hits for explicit surface selection without choosing a hidden target or moving the point onto a grid. The caller supplies visible/pickable terrain. Socket and part picking, controls, preview and command integration remain open. No live UI or collider change.

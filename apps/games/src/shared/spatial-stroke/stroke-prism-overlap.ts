@@ -4,17 +4,17 @@ import { add, dot, scale, sub, type V3 } from '../machine-tunnel-frame.ts';
 import type { StrokeMesh } from './stroke-mesh.ts';
 import { meshEnclosesPoint, meshInFrame } from './stroke-volume-frame.ts';
 
-type Plane = { normal: V3; offset: number };
+export type PrismPlane = { normal: V3; offset: number };
 export type StrokePrism = { origin: V3; pose: Quat; outline: Polygon; halfDepth: number };
 const EPSILON = 1e-7;
 
-function prismPlanes(outline: Polygon, halfDepth: number) {
+export function prismPlanes(outline: Polygon, halfDepth: number) {
   const centre: V3 = [
     outline.reduce((sum, p) => sum + p[0], 0) / outline.length,
     outline.reduce((sum, p) => sum + p[1], 0) / outline.length,
     0,
   ];
-  const planes: Plane[] = [
+  const planes: PrismPlane[] = [
     { normal: [0, 0, 1], offset: halfDepth },
     { normal: [0, 0, -1], offset: halfDepth },
   ];
@@ -33,9 +33,9 @@ function prismPlanes(outline: Polygon, halfDepth: number) {
   return { centre, planes };
 }
 
-const distance = (point: V3, plane: Plane) => dot(point, plane.normal) - plane.offset - EPSILON;
+const distance = (point: V3, plane: PrismPlane) => dot(point, plane.normal) - plane.offset - EPSILON;
 
-function clip(points: readonly V3[], plane: Plane): V3[] {
+function clip(points: readonly V3[], plane: PrismPlane): V3[] {
   const inside: V3[] = [];
   let previous = points[points.length - 1];
   let before = distance(previous, plane);
