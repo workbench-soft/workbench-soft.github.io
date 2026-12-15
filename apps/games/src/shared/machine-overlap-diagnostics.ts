@@ -1,5 +1,5 @@
-import { PARTS, type Blueprint } from './machine.ts';
-import { sensorFixture } from './machine-body-contract.ts';
+import type { Blueprint } from './machine.ts';
+import { nonSolidPlacement } from './machine-planar-placement.ts';
 import { collisionOverlap } from './machine-collision-overlap.ts';
 import { isTransmission, transmissionType, validSpacing } from './machine-transmission-rules.ts';
 
@@ -7,7 +7,7 @@ export const OVERLAP_DIAGNOSTIC_VERSION = 1;
 const pairKey = (a: string, b: string) => (a < b ? a + ':' + b : b + ':' + a);
 
 export function overlappingParts(design: Blueprint): string[] {
-  const parts = design.parts.filter((part) => !sensorFixture(PARTS[part.kind]));
+  const parts = design.parts.filter((part) => !nonSolidPlacement(part));
   const byId = new Map(parts.map((part) => [part.id, part]));
   const intentional = new Set<string>();
   for (const link of design.links) {
