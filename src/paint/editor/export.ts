@@ -38,6 +38,7 @@ export function initializeExport() {
     },
     say,
     saveBlob,
+    loadRgbaPng: () => import('../engine/export-rgba-png.js'),
   });
   ui.download = ui.exporter.open;
 }
