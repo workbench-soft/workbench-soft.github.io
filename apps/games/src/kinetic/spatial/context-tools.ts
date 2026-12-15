@@ -9,6 +9,7 @@ import { applySpatialPose } from './pose-submit.ts';
 import { STEP_DEGREES, turn } from './rotation.ts';
 import { spatialSession } from './session.ts';
 import { toScreen, HANDLE_RADIUS } from './overlay-2d.ts';
+import { MOVE_HANDLE_RADIUS, type MoveHandle } from './move-handles.ts';
 import { bounds, type Solid } from './solid.ts';
 
 function projected(s: EditorState, camera: Camera, solid: Solid) {
@@ -27,7 +28,7 @@ function projected(s: EditorState, camera: Camera, solid: Solid) {
   };
 }
 
-function geometry(s: EditorState, camera: Camera, solids: Solid[], knob: { x: number; y: number } | null) {
+function geometry(s: EditorState, camera: Camera, solids: Solid[], knob: { x: number; y: number } | null, moves: readonly MoveHandle[]) {
   const selected = new Set(selectionIds(s));
   const regions = solids.filter((p) => selected.has(p.id)).map((p) => projected(s, camera, p));
   if (!regions.length || regions.some((p) => !p)) return;
@@ -45,6 +46,7 @@ function geometry(s: EditorState, camera: Camera, solids: Solid[], knob: { x: nu
   );
   const handles = [{ left: 0, right: 80, top: s.height - 80, bottom: s.height }];
   if (knob) handles.push(outset({ left: knob.x, right: knob.x, top: knob.y, bottom: knob.y }, HANDLE_RADIUS + 4));
+  for (const move of moves) handles.push(outset({ left: move.x, right: move.x, top: move.y, bottom: move.y }, MOVE_HANDLE_RADIUS));
   return { anchor, handles };
 }
 
@@ -62,10 +64,11 @@ export function updateSpatialContextTools(
   camera: Camera,
   solids: Solid[],
   knob: { x: number; y: number } | null,
+  moves: readonly MoveHandle[] = [],
 ) {
   const session = spatialSession(s);
   updateContextTools(s, {
-    geometry: s.selected && !s.running ? geometry(s, camera, solids, knob) : undefined,
+    geometry: s.selected && !s.running ? geometry(s, camera, solids, knob, moves) : undefined,
     blocked: () => !!session.drag || !!session.fingers.size,
     rotate: (direction) => rotate(s, direction),
   });

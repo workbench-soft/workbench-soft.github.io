@@ -11,7 +11,7 @@ const ja: SpatialEditorText = {
   },
   fields: { x: 'X', y: 'Y', z: 'Z（奥行き）', yaw: 'ヨー', pitch: 'ピッチ', roll: 'ロール' },
   fieldErrors: { number: '数値を入力してください。', range: '{min}から{max}までの値を入力してください。' },
-  heightHandle: '高さ：上下にドラッグします。Shift を押しながらマウスホイールでも変えられます。',
+  heightHandle: '選択した部品の X、Y、Z をドラッグすると1軸に沿って移動します。Shift + ホイールで高さを変更できます。',
   depthCut: '奥行きの断面',
   describe: '{name}：高さ {height}、奥行き {depth}、向き {direction}。',
   upright: '真上または真下',

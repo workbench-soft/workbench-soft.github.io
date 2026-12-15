@@ -1,10 +1,10 @@
-import type { Part } from '../../shared/machine.ts';
+import type { Drag } from './drag-types.ts';
+export type { Drag } from './drag-types.ts';
 import { browserStorage } from '../library-preferences.ts';
 import type { EditorState } from '../state.ts';
 import type { Refusal } from './overlap.ts';
 import type { Solid } from './solid.ts';
-import type { SpatialGroupDrag } from './group-drag.ts';
-import type { Axis, Quat, Vec3 } from './types.ts';
+import type { Quat, Vec3 } from './types.ts';
 import {
   decodeSpatialView,
   encodeSpatialView,
@@ -24,13 +24,6 @@ export type Ghost = {
   refusal: Refusal | null;
   context: string;
 };
-export type Drag =
-  | { mode: 'move'; pointer: number; base: Part; grab: Vec3; moved: boolean; group?: SpatialGroupDrag }
-  | { mode: 'height'; pointer: number; base: Part; y: number; moved: boolean; group?: SpatialGroupDrag }
-  | { mode: 'turn'; pointer: number; base: Part; axis: Axis; angle: number; moved: boolean }
-  | { mode: 'orbit'; pointer: number; x: number; y: number }
-  | { mode: 'pan'; pointer: number; x: number; y: number };
-
 /** Editor state of a spatial mission that the planar `EditorState` has no field for. */
 export type SpatialSession = SavedSpatialView & {
   target: [number, number, number];

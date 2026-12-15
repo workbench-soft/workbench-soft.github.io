@@ -11,7 +11,7 @@ const nb: SpatialEditorText = {
   },
   fields: { x: 'X', y: 'Y', z: 'Z (dybde)', yaw: 'Giring', pitch: 'Stamping', roll: 'Rulling' },
   fieldErrors: { number: 'Skriv inn et tall.', range: 'Skriv inn en verdi fra {min} til {max}.' },
-  heightHandle: 'Høyde: dra opp eller ned. Musehjulet med Shift virker også.',
+  heightHandle: 'Dra X, Y eller Z på valgt del for å flytte langs én akse. Shift + musehjul endrer høyden.',
   depthCut: 'Dybdesnitt',
   describe: '{name}: høyde {height}, dybde {depth}, retning: {direction}.',
   upright: 'rett opp eller ned',
