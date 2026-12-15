@@ -35,3 +35,14 @@ failed commit MAY retry the same prepared preview only if the captured target
 is still current; it MUST NOT accept further strokes or publish stale pixels.
 Cancel MUST discard the detached preview, including after a failed commit.
 This controller does not register the editor port or expose UI yet.
+
+## Local editor binding
+
+The local adapter reuses the captured revision and guarded layer commit from
+the correction editor. It settles opacity before capture, rejects shared and
+editable text layers, and reads the selection only under the captured selection
+revision. The detached canvas is read-only to the consumer. It MUST NOT be
+resized after a publication attempt; the document or history might own it.
+Unpublished no-op and canceled previews release their backing raster. The
+adapter is not registered in the editor startup bundle yet. Actual browser
+pixel fidelity, history/recovery and shared permissions remain acceptance gaps.
