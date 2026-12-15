@@ -11,7 +11,7 @@ type Options = {
   geminiAvailable: boolean;
   local: boolean;
 };
-type Document<L> = { activeId: number; layers: readonly L[]; width: number; height: number };
+type ProjectDocument<L> = { activeId: number; layers: readonly L[]; width: number; height: number };
 type Snapshot<S> = {
   state: S;
   pixels: ImageData;
@@ -27,7 +27,7 @@ export type InpaintReview = {
   signal: AbortSignal;
   ownerDocument: Document;
 };
-type Ports<L, S extends Document<L>> = {
+type Ports<L, S extends ProjectDocument<L>> = {
   busy(): boolean;
   ownerDocument: Document;
   hasSelection(): boolean;
