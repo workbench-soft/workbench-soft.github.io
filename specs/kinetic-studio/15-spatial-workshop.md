@@ -167,7 +167,7 @@
 
 ### SW-C03: Shared stroke draft geometry preview (package C)
 
-- **State:** planned. Depends on SW-C01 and SW-C02. Baseline: `d15ae2b8`.
+- **State:** implemented in [#2362](https://github.com/workbench-soft/workbench-soft.github.io/pull/2362). Depends on SW-C01 and SW-C02. Baseline: `d15ae2b8`. Pinned Oxfmt and Oxlint passed on both code files; five isolated Node tests passed. Full Vitest, main build and production remain unverified.
 - **Contract:** compile the current draft or a temporary appended pointer node with the existing swept-mesh compiler. Resolve the profile only from the level allowance map. Return incomplete, invalid with the original compiler reason, or compiled geometry and placement. Reuse the compiler's exact length and segments; do not spend stock or mutate the draft.
 - **Paths:** `apps/games/src/kinetic/spatial/stroke-draft-preview.ts` and its colocated test. Test the preview/committed mesh parity, a nonplanar path, incomplete and unauthorized drafts, compiler failures and rejected pointer nodes.
 - **Limits:** compiled geometry is not placement approval. World bounds, self-contact, terrain, aggregate stock and socket policy still belong to admission. The render adapter, pointer wiring and authoritative commit remain separate.
