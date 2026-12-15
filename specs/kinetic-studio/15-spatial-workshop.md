@@ -158,6 +158,13 @@
 - **Paths:** `apps/games/src/kinetic/spatial/stroke-draft.ts` and `stroke-draft.test.ts` beside it. Test four noncoplanar nodes, plane changes, first-node rebasing, depth and roll edits, deletion, invalid input and the 64-node bound.
 - **Next:** connect explicit plane picking and the draft preview; then submit one atomic validated edit. UI controls, history, persistence and release acceptance remain open.
 
+### SW-C02: Explicit working-plane picking (package C)
+
+- **State:** planned. Depends on SW-C01. Baseline: `72c82f2`.
+- **Contract:** intersect a forward physics-frame ray with the selected XY, XZ or YZ plane through the draft anchor. Reject a parallel, coplanar, behind-camera or nonfinite ray instead of silently changing planes. Snap the two in-plane coordinates with the existing grid helper; preserve the fixed coordinate exactly.
+- **Paths:** `apps/games/src/kinetic/spatial/stroke-plane-pick.ts` and its colocated test. A pointer adapter can pass the existing `pointerRay` result directly. Test all axes, snapping, plane switches, ray misses, invalid values and immutable append.
+- **Next:** connect surface and socket choice, render the draft preview and wire pointer and keyboard events. No live control, save-format or placement-policy change in this slice.
+
 ### Проверки для исполнителей
 
 В `apps/games` выполнить `pnpm test` с фильтром затронутых модулей, `pnpm typecheck` и `pnpm test:kinetic-browser`. После изменения каталога выполнить `pnpm generate:kinetic-missions`, проверить diff, затем `pnpm build`. Для каждой новой задачи запускать `verifyReference` с целой сборкой, пустым полем, удалением каждой существенной детали и смещением на ±4 px по каждой свободной оси. Привязка может поглощать смещение. Если запасная деталь не нужна для победы, это отмечают в эталоне. Записать ревизию, ID миссии, вариант чертежа, первый такт расхождения, исход и допустимое окно. Отдельно проверить старый набор W17 и планарные сохранения.
