@@ -2071,7 +2071,7 @@
             ],
             [
               "Livres audio",
-              "Chaque livre s’ouvre dans un lecteur dédié avec sa couverture, sa liste de chapitres et sa progression totale. Les marqueurs intégrés sont utilisés s’ils existent ; sinon, chaque fichier audio constitue un chapitre. La barre du chapitre permet de se déplacer uniquement dans le chapitre courant ; la barre du livre affiche seulement la progression totale. Les changements de chapitre ou de livre demandent confirmation ; la lecture reprend à la position enregistrée."
+              "Chaque livre s’ouvre dans un lecteur dédié avec sa couverture, sa liste de chapitres et sa progression totale. Les marqueurs intégrés sont utilisés s’ils existent ; sinon, chaque fichier audio constitue un chapitre. La barre du chapitre permet de se déplacer uniquement dans le chapitre courant ; la barre du livre affiche seulement la progression totale. Les changements de chapitre ou de livre demandent confirmation ; la lecture reprend à la position enregistrée. Sur Android et Google TV, les marqueurs détectés tardivement mettent à jour la liste sans relancer la lecture. Sur Android, Google TV, webOS et ordinateur, sélectionner l’unique ligne du chapitre courant ne ramène pas le livre au début."
             ],
             [
               "Vidéothèque",

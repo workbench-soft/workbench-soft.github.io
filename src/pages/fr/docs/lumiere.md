@@ -16,7 +16,7 @@ Ouvrez une série ou une saison pour parcourir ses épisodes ; un dossier ne lan
 
 ## Livres audio
 
-Le livre courant apparaît dans une grande carte de reprise. Ouvrez-le pour ses chapitres : repères intégrés si disponibles, sinon fichiers. Choisir un chapitre lance son début.
+Le livre courant apparaît dans une grande carte de reprise. Ouvrez-le pour ses chapitres : repères intégrés si disponibles, sinon fichiers. Choisir un chapitre lance son début. Sur Android et Google TV, les marqueurs détectés tardivement mettent à jour la liste sans relancer la lecture. Sur Android, Google TV, webOS et ordinateur, sélectionner l’unique ligne du chapitre courant ne ramène pas le livre au début.
 
 La barre de chapitre permet de se déplacer uniquement dans le chapitre courant ; la barre du livre affiche seulement la progression totale. webOS peut estimer les durées de chapitre inconnues. Les commandes libellées reculent ou avancent de 5, 10 ou 30 secondes, ou passent d’un chapitre/livre à l’autre. Les changements de chapitre ou de livre demandent confirmation ; les sauts temporels sont immédiats.
 

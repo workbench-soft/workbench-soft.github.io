@@ -16,7 +16,7 @@ Abre una serie o temporada para ver episodios; la carpeta no inicia reproducció
 
 ## Audiolibros
 
-El libro actual tiene una tarjeta grande para reanudar. Ábrelo para ver capítulos: marcas integradas si existen, archivos en caso contrario. Elegir un capítulo lo inicia desde el principio.
+El libro actual tiene una tarjeta grande para reanudar. Ábrelo para ver capítulos: marcas integradas si existen, archivos en caso contrario. Elegir un capítulo lo inicia desde el principio. En Android y Google TV, las marcas detectadas con retraso actualizan la lista sin reiniciar la reproducción. En Android, Google TV, webOS y escritorio, seleccionar la única fila del capítulo actual no rebobina el libro.
 
 La línea de tiempo del capítulo permite buscar solo dentro del capítulo actual; la barra del libro muestra únicamente el progreso total. webOS puede estimar duraciones de capítulos desconocidas. Los controles etiquetados saltan 5, 10 o 30 segundos hacia atrás o adelante, o cambian entre capítulos y libros. Cambiar de capítulo o libro pide confirmación; los saltos de tiempo son inmediatos.
 

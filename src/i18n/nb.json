@@ -1895,7 +1895,7 @@
             ],
             [
               "Lydbøker",
-              "Hver bok åpnes i en egen spiller med omslag, kapittelliste og samlet fremdrift. Innebygde kapittelmarkører brukes når de finnes; ellers er hver lydfil et kapittel. Kapittellinjen søker bare innenfor gjeldende kapittel; boklinjen viser bare samlet fremdrift. Bytte av kapittel eller bok krever bekreftelse; avspillingen fortsetter fra lagret posisjon."
+              "Hver bok åpnes i en egen spiller med omslag, kapittelliste og samlet fremdrift. Innebygde kapittelmarkører brukes når de finnes; ellers er hver lydfil et kapittel. Kapittellinjen søker bare innenfor gjeldende kapittel; boklinjen viser bare samlet fremdrift. Bytte av kapittel eller bok krever bekreftelse; avspillingen fortsetter fra lagret posisjon. På Android og Google TV oppdaterer kapittelmarkører som oppdages sent listen uten å starte avspillingen på nytt. På Android, Google TV, webOS og skrivebord spoles ikke boka tilbake når den eneste gjeldende kapittelraden velges."
             ],
             [
               "Videobibliotek",

@@ -26,7 +26,7 @@ const features: Arch['features'] = {
   'MusicBrainz and YouTube':
     'MusicBrainz 提供歌曲、歌手和专辑的名称。yt-dlp 通过 Chaquopy 在 Python 中运行，从 YouTube 取声音，仅限 GitHub APK。',
   Audiobooks:
-    '扫描根据 OPF 元数据、标签和文件夹名将音频文件归为书籍。Android 专用 BookScreen 和 webOS/桌面版共享书籍播放器会显示封面、章节列表和全书进度。有内嵌章节标记时优先使用，否则每个音频文件作为一章。章节时间轴只能在当前章节内定位；全书进度显示为只读。切换到上一章/下一章或上一本/下一本书需要确认，并从保存的位置继续播放。',
+    '扫描根据 OPF 元数据、标签和文件夹名将音频文件归为书籍。Android 专用 BookScreen 和 webOS/桌面版共享书籍播放器会显示封面、章节列表和全书进度。有内嵌章节标记时优先使用，否则每个音频文件作为一章。章节时间轴只能在当前章节内定位；全书进度显示为只读。切换到上一章/下一章或上一本/下一本书需要确认，并从保存的位置继续播放。 在 Android 和 Google TV 上，较晚检测到的章节标记会更新列表，而无需重新开始播放。在 Android、Google TV、webOS 和桌面版上，选择当前唯一的章节行不会使书籍回到开头。',
   'Video library':
     '扫描只把每个视频的路径存进 SQLite。解析器从名称里读出剧集、季和集数，Wikidata 补充其他名称。手机通过 smbj 用 SMB 读写 LG 电视放在 NAS 电影旁的电影信息文件。',
   'Find tabs': '播放栏把带歌手和歌名的 Android 链接发给 Guitar Upscale。只有 Android 找到这个应用时按钮才会出现。',
