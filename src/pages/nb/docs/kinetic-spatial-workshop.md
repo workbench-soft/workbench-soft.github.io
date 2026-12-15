@@ -1,7 +1,7 @@
 ---
 layout: ../../../layouts/Guide.astro
-title: "Kinetics romlige verksted"
-description: "Bygg og test maskiner i et ekte 3D-arbeidsområde med arbeidsplan, romlige streker og signalenheter."
+title: 'Kinetics romlige verksted'
+description: 'Bygg og test maskiner i et ekte 3D-arbeidsområde med arbeidsplan, romlige streker og signalenheter.'
 ---
 
 Velg **Free workshop 3D** for å bygge i en ekte romlig verden. Eksisterende 2D-prosjekter beholder planarfysikken.

@@ -1,7 +1,7 @@
 ---
 layout: ../../../layouts/Guide.astro
-title: "Kinetic 공간 워크숍"
-description: "작업 평면, 공간 스트로크, 신호 장치를 사용해 실제 3D 작업 공간에서 기계를 만들고 테스트합니다."
+title: 'Kinetic 공간 워크숍'
+description: '작업 평면, 공간 스트로크, 신호 장치를 사용해 실제 3D 작업 공간에서 기계를 만들고 테스트합니다.'
 ---
 
 실제 공간 세계에서 만들려면 **Free workshop 3D**를 선택합니다. 기존 2D 프로젝트는 평면 물리를 유지합니다.

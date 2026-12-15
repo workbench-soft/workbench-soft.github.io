@@ -1,7 +1,7 @@
 ---
 layout: ../../../layouts/Guide.astro
-title: "Taller espacial de Kinetic"
-description: "Construye y prueba máquinas en un espacio 3D real con planos de trabajo, trazos espaciales y dispositivos de señal."
+title: 'Taller espacial de Kinetic'
+description: 'Construye y prueba máquinas en un espacio 3D real con planos de trabajo, trazos espaciales y dispositivos de señal.'
 ---
 
 Elige **Free workshop 3D** para construir en un mundo espacial real. Los proyectos 2D conservan su física plana.
