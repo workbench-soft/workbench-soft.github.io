@@ -46,3 +46,23 @@ resized after a publication attempt; the document or history might own it.
 Unpublished no-op and canceled previews release their backing raster. The
 adapter is not registered in the editor startup bundle yet. Actual browser
 pixel fidelity, history/recovery and shared permissions remain acceptance gaps.
+
+## R02.4a — Lazy editor port adapter
+
+- **State:** source adapter and regression tests implemented; startup wiring is
+  a separate slice. PR [#2404](https://github.com/workbench-soft/workbench-soft.github.io/pull/2404).
+- **Contract:** `registerLiquifyPort(target, open)` accepts the typed local
+  session opener and registers it in the existing editor port registry as
+  `liquify-session`. Registration never invokes the opener. Waiting and late
+  consumers receive the same opener; disposal cannot remove a newer opener.
+- **Evidence:** two isolated Node test bodies pass against the canonical port
+  registry. Scoped Oxfmt 0.80.0 and Oxlint 1.95.0 pass on the TypeScript files.
+  Pinned Vitest, full project type checking and main acceptance remain unverified.
+- **Next:** R02.4b registers the opener at editor startup and regenerates the
+  checked-in bundle with esbuild 0.28.2. The exact package is not in the local
+  cache, the registry lookup failed with EAI_AGAIN, and upstream CI/Publish
+  runs offer no downloadable build artifacts. Keep the existing bundle and
+  parity test unchanged until the generated output can be verified.
+- **Remaining:** localized inspector, keyboard brush positioning, actual
+  editor Undo/Redo and recovery, shared-mode admission and physical acceptance.
+  No palette entry or public availability claim is added.
