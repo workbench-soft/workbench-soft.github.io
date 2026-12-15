@@ -12,6 +12,16 @@ export async function boardTarget(page: Page, point: Point) {
   assert.equal(await page.evaluate(({ x, y }) => document.elementFromPoint(x, y)?.id, point), 'board');
 }
 
+/** Panel and notice changes may resize the canvas between touch gestures. */
+export async function firstCampaignPlacementPoints(page: Page, point: Point) {
+  await resetMobileView(page);
+  const to = await groupPoint(page, point);
+  const from = { x: to.x + 24, y: to.y + 22 };
+  await boardTarget(page, from);
+  await boardTarget(page, to);
+  return { from, to };
+}
+
 export async function firstCampaignMovePoints(page: Page, part: Part, offset = { x: 32, y: 28 }) {
   await resetMobileView(page);
   const from = await groupPoint(page, part);
