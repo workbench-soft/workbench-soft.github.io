@@ -19,10 +19,13 @@ export async function savedGroupsSmoke(browser: Browser, origin: string) {
     await newLocalProject(page, 'Saved groups');
     const motor = await placeLocalGear(page, 'gearDrive', 'Motor gear', 400);
     const gear = await placeLocalGear(page, 'gearSmall', 'Small gear', 456);
+    const before = await localGroupSnapshot(page);
+    const motorPart = before.design.parts.find(({ id }) => id === motor);
+    assert.ok(motorPart);
     await selectGroup(page, [motor, gear]);
     await resetGroupView(page);
 
-    const point = await groupPoint(page, { x: 400, y: 300 });
+    const point = await groupPoint(page, motorPart);
     const menu = page.locator('#group-context-menu');
     await page.mouse.move(point.x, point.y);
     await page.mouse.down({ button: 'right' });
