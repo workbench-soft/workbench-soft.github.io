@@ -425,3 +425,12 @@ Spec: [Kinetic mechanisms](../specs/kinetic-studio/02-mechanisms.md),
 ## Paint P26 retouch stroke efficiency
 
 A retouch brush set to zero strength leaves pixels and selection unchanged without reading a raster patch. Spot Healing, Smoothing and Dodge/Burn reuse the same bounded adapter; this does not represent final P26 device acceptance.
+
+
+## Songfactory catalog authoring
+
+The internal Songfactory catalog can draft a new song from an idea or short story, optionally guided by a reference song without copying its lyrics. A style picker can use another catalog song, a saved named style or an AI-suggested style. Draft creation does not spend Suno credits; generating takes remains an explicit action.
+
+The lyric Issues card separates errors from warnings, groups findings by category, supports Russian and English, preserves the editing draft and keyboard focus while filtering, and selects the exact words from Go to line. Check all resumes interrupted runs, rechecks missing or outdated review reports newest first, and saves per-run counts. Older reports without bilingual data are identified rather than silently translated.
+
+Spec: [Song catalog](https://github.com/workbench-soft/songfactory/blob/main/specs/song-catalog.md).

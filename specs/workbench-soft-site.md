@@ -697,3 +697,11 @@ The studio needed one public site for its apps and their installers.
 - **Cloud** document the trusted checkout executor for agents with an approved shell. Explain that connector-only sessions cannot execute local tools.
 - **Limits** direct GitHub API and web commits still bypass the local hook; a server-side API commit operation is not available. Main Checks and AutoHeal remain the fallback, with full project checks on main.
 - **Acceptance** preserve localized routes and guide links. Verify the Pages deployment and published guide. Manual locale comparison is not a substitute for the local feature-check.
+
+
+### 2026-12-15 Songfactory catalog documentation parity
+
+- **Why** Songfactory main now includes new-song drafting, a reusable style library, bilingual categorized lyric review and resumable Check all runs. The public project panel, architecture records and localized user guides described only the earlier catalog.
+- **Changes** update the Song catalog feature in the project catalog and all nine architecture records; add the same user-facing flow and limits to all nine Markdown guides; add a site feature entry with the canonical Songfactory spec link.
+- **Limits** Songfactory is an internal studio tool. Public copy describes user-visible workflows only and excludes account-pool, browser-profile and internal automation details.
+- **Verification** the Pages build, localized route/link check, catalog parity, lint and production publication must pass on the merged revision.
