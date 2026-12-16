@@ -1,7 +1,8 @@
 import type { Collider, PhysicsHooks, Vector, World } from '@dimforge/rapier3d-deterministic-compat';
-import { PARTS, STEP } from '../machine.ts';
+import { PARTS, STEP, type Body, type Link } from '../machine.ts';
 import { rapier } from './rapier-load.ts';
 import type { SpatialEntry } from './spatial-body.ts';
+import { spatialTransmissionSolver } from './spatial-transmission.ts';
 import { rotate } from './spatial-pose.ts';
 
 const dot = (a: Vector, b: Vector) => a.x * b.x + a.y * b.y + a.z * b.z;
@@ -27,9 +28,10 @@ function allowsContact(guide: ReturnType<typeof pose>, cargo: Cargo) {
   return !!contact && dot(contact.normal1, up) >= 0.5;
 }
 
-export function spatialSolver(world: World, entries: SpatialEntry[]) {
+export function spatialSolver(world: World, entries: SpatialEntry[], items: Body[], links: Link[], validate = true) {
   const R = rapier();
   const events = new R.EventQueue(true);
+  const { installed, meshes, project } = spatialTransmissionSolver(entries, items, links, validate);
   const guides = new Map<number, ReturnType<typeof pose>>();
   for (const { model, body } of entries) {
     if (!PARTS[model.kind].oneWay) continue;
@@ -38,24 +40,28 @@ export function spatialSolver(world: World, entries: SpatialEntry[]) {
       guides.set(collider.handle, pose(collider));
     }
   }
-  if (!guides.size) return { events, solve: () => world.step(events) };
+
   const cargo = new Map<number, Cargo>();
   const hooks: PhysicsHooks = {
-    filterContactPair(a, b) {
+    filterContactPair(a, b, bodyA, bodyB) {
+      if (meshes.get(bodyA)?.has(bodyB) || meshes.get(bodyB)?.has(bodyA)) return null;
       const guide = guides.get(a) ?? guides.get(b);
+      if (!guide) return R.SolverFlags.COMPUTE_IMPULSE;
       const target = cargo.get(guides.has(a) ? b : a);
-      return guide && target && allowsContact(guide, target) ? R.SolverFlags.COMPUTE_IMPULSE : null;
+      return target && allowsContact(guide, target) ? R.SolverFlags.COMPUTE_IMPULSE : null;
     },
     filterIntersectionPair: () => true,
   };
   const solve = () => {
     cargo.clear();
     // The hook runs inside the solver's WASM borrow. Cache world data before calling world.step.
-    world.forEachCollider((collider) => {
-      const body = collider.parent();
-      if (body?.isDynamic()) cargo.set(collider.handle, { ...pose(collider), velocity: body.linvel() });
-    });
-    world.step(events, hooks);
+    if (guides.size)
+      world.forEachCollider((collider) => {
+        const body = collider.parent();
+        if (body?.isDynamic()) cargo.set(collider.handle, { ...pose(collider), velocity: body.linvel() });
+      });
+    world.step(events, guides.size || meshes.size ? hooks : undefined);
+    if (installed.length) project();
   };
-  return { events, solve };
+  return { events, solve, transmissionLinks: installed };
 }

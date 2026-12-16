@@ -1,4 +1,4 @@
-import type { EventQueue, RigidBody, World } from '@dimforge/rapier3d-deterministic-compat';
+import type { RigidBody, World } from '@dimforge/rapier3d-deterministic-compat';
 import { startContactHistory } from '../machine-contacts.ts';
 import { shapedSpec } from '../machine-part-shape.ts';
 import { PPM } from '../machine-physics-bodies.ts';
@@ -21,11 +21,9 @@ export { spatialUpdater } from './spatial-updater.ts';
 /** Same pull as the planar world at normal gravity: 560 px/s² down the screen's y axis. */
 export const SPATIAL_GRAVITY = GRAVITY_PX / PPM;
 /** `colliders` maps a collider handle to its part; handles survive a snapshot restore. */
-export type SpatialSimulation = {
+export type SpatialSimulation = ReturnType<typeof spatialSolver> & {
   world: World;
   entries: SpatialEntry[];
-  events: EventQueue;
-  solve: () => void;
   colliders: Map<number, Body>;
   links: Link[];
   /** Work before each solver step: signals, fan and magnet forces, then G10 light. */
@@ -62,7 +60,7 @@ export function createSpatialWorld(items: Body[], links: Link[] = []): SpatialSi
   const update = spatialUpdater(world, entries, items, colliders, links);
   const observe = spatialTerrainObserver(world, entries, items, doors, colliders);
   const driveConveyors = spatialConveyorUpdater(world, entries, items);
-  const solver = spatialSolver(world, entries);
+  const solver = spatialSolver(world, entries, items, links);
   return { world, entries, ...solver, colliders, links, update, driveConveyors, doors, observe };
 }
 

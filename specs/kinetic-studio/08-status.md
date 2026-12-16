@@ -2393,6 +2393,16 @@ the Durable Object write quota.
   [Pages](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49568821923) ·
   [Games](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49635145892) ·
   [браузеры](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49635145170)
+- Конвейеры, регистр, управляющие схемы с памятью и односторонняя полка
+  воспроизводятся в Node, workerd и трёх браузерных движках.
+  [Конвейеры](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49825590597) ·
+  [регистр](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49826232092) ·
+  [схемы](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49827357816) ·
+  [полка](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49829352362)
+- На `6300f497` production HTTP подтвердил выкладку оптических устройств и
+  моторных шестерён и шкивов. [Games](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49917723704) ·
+  [оптика](https://github.com/workbench-soft/workbench-soft.github.io/pull/2502) ·
+  [роторы](https://github.com/workbench-soft/workbench-soft.github.io/pull/2505)
 - S3D03 и S3D08 открыты. Список оставшихся механизмов, история замеров,
   протокол физического теста и критерии закрытия W16 собраны в
   [разделе 14](14-spatial-3d.md#чек-лист-реализации-и-приёмки).

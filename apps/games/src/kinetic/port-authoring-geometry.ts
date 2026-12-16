@@ -1,4 +1,4 @@
-import { PARTS, type Part } from '../shared/machine.ts';
+import { PARTS, type Part, type Space } from '../shared/machine.ts';
 import { hoistPort, isHoist } from '../shared/machine-hoist-rules.ts';
 import { MAX_BELT_LENGTH, transmissionType } from '../shared/machine-transmission-rules.ts';
 import { rackPose } from '../shared/machine-rack-rules.ts';
@@ -14,7 +14,7 @@ export function portPoint(part: Part, port: PortId | '') {
   return port === 'hoistLeft' || port === 'hoistRight' ? hoistPort(part, port) : { x: part.x, y: part.y };
 }
 
-export function portRange(a: Part, b: Part, aPort: PortId | '' = '', bPort: PortId | '' = '') {
+export function portRange(a: Part, b: Part, aPort: PortId | '' = '', bPort: PortId | '' = '', space?: Space) {
   const copy = portLabelsCopy();
   const hoist = isHoist(a) ? a : isHoist(b) ? b : undefined;
   if (hoist) {
@@ -28,8 +28,9 @@ export function portRange(a: Part, b: Part, aPort: PortId | '' = '', bPort: Port
       rule: fill(copy.hoistRange, { port: portName(side) }),
     };
   }
-  const distance = Math.hypot(a.x - b.x, a.y - b.y);
   const type = transmissionType(a, b);
+  const dz = type && space === 'spatial' ? (a.z ?? 0) - (b.z ?? 0) : 0;
+  const distance = dz ? Math.hypot(a.x - b.x, a.y - b.y, dz) : Math.hypot(a.x - b.x, a.y - b.y);
   const sum = (PARTS[a.kind].w + PARTS[b.kind].w) / 2;
   if (type === 'gear')
     return { distance, rule: fill(copy.gearRange, { min: portDistance(sum - 5), max: portDistance(sum + 5) }) };

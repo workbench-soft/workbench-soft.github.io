@@ -14,7 +14,7 @@ export function overlappingParts(design: Blueprint): string[] {
   for (const link of design.links) {
     const a = byId.get(link.from);
     const b = byId.get(link.to);
-    if (a && b && isTransmission(link) && transmissionType(a, b) === link.type && validSpacing(a, b))
+    if (a && b && isTransmission(link) && transmissionType(a, b) === link.type && validSpacing(a, b, design.space))
       intentional.add(pairKey(a.id, b.id));
   }
   const ids = new Set<string>();

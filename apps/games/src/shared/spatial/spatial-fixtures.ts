@@ -3,6 +3,7 @@ import { normalQuat, type Quat } from '../machine-space.ts';
 import { stepSpatial } from './spatial-world.ts';
 import { positionHash, restoreSpatialSnapshot, takeSpatialSnapshot } from './spatial-snapshot.ts';
 import { poweredRotorFixture, POWERED_ROTOR_CHECKPOINTS } from './spatial-powered-rotor-fixture.ts';
+import { transmissionFixture } from './spatial-transmission-fixture.ts';
 
 /** Ticks where every platform must report the same position hash (1 s, 10 s, 60 s). */
 export const DETERMINISM_TICKS = [60, 600, 3600] as const;
@@ -91,5 +92,6 @@ export function determinismReport(): Record<string, string[]> {
       links: [],
     }),
     'fixture-powered-rotors': fixtureHashes(poweredRotorFixture, POWERED_ROTOR_CHECKPOINTS),
+    'fixture-transmissions': fixtureHashes(transmissionFixture, POWERED_ROTOR_CHECKPOINTS),
   };
 }

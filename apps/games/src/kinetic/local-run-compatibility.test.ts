@@ -25,6 +25,24 @@ describe('stored project mission compatibility', () => {
     const backup = { ...project(), mission: await currentMissionProgressIdentity(1) };
     expect(await localRunCompatibility(backup)).toBeUndefined();
   });
+  it('allows a portable spatial backup with a valid transmission at a different depth', async () => {
+    const q = [0, Math.SQRT1_2, 0, Math.SQRT1_2];
+    const backup = decodeBackup({
+      ...project(),
+      level: -1,
+      design: {
+        space: 'spatial',
+        parts: [
+          { id: 'drive', kind: 'gearDrive', x: 400, y: 400, z: 0, a: 0, q },
+          { id: 'idler', kind: 'gearLarge', x: 400, y: 400, z: 80, a: 0, q },
+        ],
+        links: [{ id: 'mesh', type: 'gear', from: 'drive', to: 'idler', length: 80 }],
+      },
+    });
+    expect(await localRunCompatibility(backup)).toBeUndefined();
+    backup.design.parts[1].x += 10;
+    expect(await localRunCompatibility(backup)).toMatch(/connection rules/);
+  });
   it('blocks known historical rules while leaving the saved design untouched', async () => {
     const identity = (await currentMissionProgressIdentity(1))!;
     const backup = { ...project(), mission: { ...identity, missionRevision: '0'.repeat(64) } };

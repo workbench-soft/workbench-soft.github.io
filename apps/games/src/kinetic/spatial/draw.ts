@@ -16,6 +16,7 @@ import { FLOOR_Y, spatialSession } from './session.ts';
 import { bounds, type Solid } from './solid.ts';
 import { partSolid } from './solids.ts';
 import { runningFocus, spatialTerrainView } from './terrain-cut.ts';
+import { paintSpatialTransmissions } from './transmission-overlay.ts';
 import type { SpatialView } from './types.ts';
 
 const AXIS: Record<Exclude<SpatialView, 'perspective'>, { axis: 0 | 1 | 2; sign: 1 | -1 }> = {
@@ -85,6 +86,7 @@ export function drawSpatial(s: EditorState, runtime: SpatialRuntime, now: number
   };
   const skip = new Set([...cut, ...hidden]);
   s.scene.render(parts, view, s.running, now, { camera, skip });
+  paintSpatialTransmissions(s, camera, parts, skip);
   paintSpatialCircuitLabels(s, camera, parts, solids, skip, view.terrainCut?.ids);
   paintSpatialBeams(s, camera);
   paintSpatialGoals(s, camera);
