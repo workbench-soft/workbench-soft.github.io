@@ -1298,6 +1298,16 @@ Acceptance and ownership boundaries:
   CI and release evidence must still be checked; the four historically
   ambiguous missions and historical solver support remain open.
 
+- W02-C04-DOWNHILL (2026-12-16): append a separate exact-route
+  revision of legacy `Continuous downhill handoff` (-165). Two distinct
+  ramp roles bind to nonoverlapping initial placement zones and the ordered
+  route; the published original mission, recipe, ID, campaign membership
+  and historical credits remain intact. The public catalogue is append-only
+  and the new test covers role ambiguity, invalid placements and an
+  authoritative reference run. This is pending exact-source main CI,
+  production release and live smoke. Three further historical ambiguous
+  missions remain (-5, -314, -315); historical solver replay is still open.
+
 W02 remains PARTIAL. Do not close #380 until the open normative criteria
 and relevant integration/production acceptance are verified.
 
