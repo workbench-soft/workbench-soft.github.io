@@ -36,11 +36,7 @@
     },
     "hero": {
       "status": "Ouvert aux projets clients",
-      "lines": [
-        "Nous concevons,",
-        "créons et livrons",
-        "des logiciels."
-      ],
+      "lines": ["Nous concevons,", "créons et livrons", "des logiciels."],
       "lead": "Workbench Soft est un studio indépendant. Il crée des apps pour Android, iPhone, le web, Windows et macOS, et mène chacune de la première spécification jusqu’au store, aux résultats de recherche et aux mises à jour qui suivent.",
       "start": "Lancer un projet",
       "work": "Voir les réalisations",
@@ -178,9 +174,7 @@
     "baristep": {
       "tagline": "Un café digne d’un barista, étape par étape.",
       "lede": "Maîtrisez l’espresso et le latte art grâce aux illustrations, minuteurs, angles de tasse et vidéos de versement pour une ou deux tasses.",
-      "links": [
-        "Téléchargements"
-      ],
+      "links": ["Téléchargements"],
       "groups": [
         {
           "features": [
@@ -207,10 +201,7 @@
     "memories": {
       "tagline": "Redécouvrez vos souvenirs sans renoncer à votre vie privée.",
       "lede": "Retrouvez chaque jour les photos de votre NAS, recherchez des personnes et le contenu des images, explorez les voyages sur une carte, retouchez et partagez des albums. Les originaux restent chez vous.",
-      "links": [
-        "Ouvrir le site",
-        "App Store"
-      ],
+      "links": ["Ouvrir le site", "App Store"],
       "groups": [
         {
           "features": [
@@ -270,14 +261,8 @@
               "Visionneuse",
               "Photos et vidéos en plein écran, avec un balayage vers la suivante. Les vidéos se lisent directement depuis le NAS."
             ],
-            [
-              "Connexion au NAS",
-              "L’app trouve le NAS sur le Wi-Fi. Une connexion ouvre le dossier photos en WebDAV."
-            ],
-            [
-              "Loin de chez soi",
-              "Une deuxième adresse via Tailscale atteint le NAS sans l’ouvrir à internet."
-            ],
+            ["Connexion au NAS", "L’app trouve le NAS sur le Wi-Fi. Une connexion ouvre le dossier photos en WebDAV."],
+            ["Loin de chez soi", "Une deuxième adresse via Tailscale atteint le NAS sans l’ouvrir à internet."],
             [
               "Progression de la synchro",
               "Une bannière indique ce que contiennent le téléphone et l’index du NAS, ce qui tourne et ce qui suit."
@@ -294,14 +279,8 @@
               "Changer de téléphone",
               "Le nouveau téléphone reprend l’index de l’ancien, au lieu d’une première synchro qui prend des heures."
             ],
-            [
-              "Langue",
-              "L’app suit la langue du téléphone. Android 13 et plus la règlent par app."
-            ],
-            [
-              "Clair et sombre",
-              "Suit le téléphone, ou un choix fixe dans les réglages."
-            ],
+            ["Langue", "L’app suit la langue du téléphone. Android 13 et plus la règlent par app."],
+            ["Clair et sombre", "Suit le téléphone, ou un choix fixe dans les réglages."],
             [
               "Retirer les pubs",
               "Un achat unique sur Google Play masque les pubs sur chaque téléphone avec le même compte Google."
@@ -314,10 +293,7 @@
               "Tri sur ordinateur",
               "L'app de bureau range un dossier dans les mêmes dossiers par année, lieu et jours que le téléphone."
             ],
-            [
-              "Archives",
-              "Chaque année et chaque mois avec le nombre de photos. Un appui ouvre tout le mois."
-            ],
+            ["Archives", "Chaque année et chaque mois avec le nombre de photos. Un appui ouvre tout le mois."],
             [
               "Liste des voyages et carte des lieux",
               "L’archive liste les voyages à l’étranger et les road trips, et place chaque photo GPS sur une carte, par année."
@@ -342,38 +318,20 @@
               "Page d'avancement de l'index",
               "Une page sur le NAS montre où en sont la détection des visages et l'indexeur."
             ],
-            [
-              "Albums sur une personne",
-              "L'album d'un enfant s'ouvre comme un carnet, un chapitre par année d'âge."
-            ],
-            [
-              "Tourner une photo",
-              "Une photo couchée est redressée dans le fichier sur le NAS."
-            ],
+            ["Albums sur une personne", "L'album d'un enfant s'ouvre comme un carnet, un chapitre par année d'âge."],
+            ["Tourner une photo", "Une photo couchée est redressée dans le fichier sur le NAS."],
             [
               "Modifier une photo",
               "Memories et Shuttrix partagent le recadrage, la rotation, le dessin et les légendes. Sur Android, Enregistrer remplace le JPEG, PNG ou WebP ; Enregistrer une copie garde la source. Le navigateur télécharge une copie."
             ],
-            [
-              "Dessiner une image",
-              "Le pinceau d'Aujourd'hui ouvre une feuille vierge avec tous les outils."
-            ],
+            ["Dessiner une image", "Le pinceau d'Aujourd'hui ouvre une feuille vierge avec tous les outils."],
             [
               "Photos du téléphone",
               "Les photos du téléphone apparaissent dans chaque grille, et Ranger les envoie au NAS."
             ],
-            [
-              "Réglages",
-              "Une ligne par section avec sa valeur : rappels, galerie, NAS, maison."
-            ],
-            [
-              "Doublons sur le NAS",
-              "Les paires de même heure et même taille, côte à côte, pour jeter la copie."
-            ],
-            [
-              "Mises à jour",
-              "La version hors store trouve, télécharge et installe sa nouvelle version."
-            ],
+            ["Réglages", "Une ligne par section avec sa valeur : rappels, galerie, NAS, maison."],
+            ["Doublons sur le NAS", "Les paires de même heure et même taille, côte à côte, pour jeter la copie."],
+            ["Mises à jour", "La version hors store trouve, télécharge et installe sa nouvelle version."],
             [
               "Lumière, flou et polices",
               "Exposition de −6 à +6 EV, teinte, ombres et hautes lumières. Flou de fond elliptique et effet de bascule avec zone nette réglable. Polices avec ou sans empattement et à chasse fixe. Les réglages de prise de vue sont exclus."
@@ -397,10 +355,7 @@
     "spotthecam": {
       "tagline": "Entendez les alertes radar sans sortir votre téléphone de votre poche.",
       "lede": "Sur Android, après activation des alertes en arrière-plan, les radars et limitations sont annoncés même écran verrouillé, sans ouvrir l’app avant chaque trajet. Carte officielle d’Australie et de Nouvelle-Zélande, guidage vocal et journal de trajets.",
-      "links": [
-        "spotthecam.com",
-        "App Store"
-      ],
+      "links": ["spotthecam.com", "App Store"],
       "groups": [
         {
           "title": "Sur la carte, dans tout navigateur",
@@ -409,18 +364,9 @@
               "Limites en direct",
               "Chaque radar affiche la limite du moment. En zone scolaire, le chiffre suit les horaires de la zone."
             ],
-            [
-              "Recherche par quartier",
-              "Tapez un quartier, et la carte vole vers ses radars."
-            ],
-            [
-              "Types de radars",
-              "Un appui ne garde que les types utiles. Le navigateur retient le choix."
-            ],
-            [
-              "Me suivre",
-              "La carte vous suit et tourne selon votre cap. Noms de rues et panneaux restent droits."
-            ],
+            ["Recherche par quartier", "Tapez un quartier, et la carte vole vers ses radars."],
+            ["Types de radars", "Un appui ne garde que les types utiles. Le navigateur retient le choix."],
+            ["Me suivre", "La carte vous suit et tourne selon votre cap. Noms de rues et panneaux restent droits."],
             [
               "Détails du radar",
               "Un repère ouvre le type, l’adresse, la limite actuelle et un lien vers la source officielle."
@@ -429,14 +375,8 @@
               "Hors ligne",
               "La liste des radars et chaque zone de carte ouverte restent sur l’appareil. Elle s’installe comme une app."
             ],
-            [
-              "Carte claire et sombre",
-              "Auto suit l’appareil, ou choisissez dans le menu de l’engrenage."
-            ],
-            [
-              "Langues",
-              "La carte et l'app Android en 9 langues."
-            ],
+            ["Carte claire et sombre", "Auto suit l’appareil, ou choisissez dans le menu de l’engrenage."],
+            ["Langues", "La carte et l'app Android en 9 langues."],
             [
               "Pages du site et pub",
               "Pages À propos, Comment, Types, Sources et Conditions, une page par caméra, une bannière sous la carte."
@@ -466,10 +406,7 @@
               "Au-dessus de la limite",
               "« Vous roulez à 72. Ralentissez. » Près des radars seulement, ou sur toute route."
             ],
-            [
-              "Zones scolaires",
-              "La limite suit les horaires de la zone et le calendrier scolaire de la NSW."
-            ],
+            ["Zones scolaires", "La limite suit les horaires de la zone et le calendrier scolaire de la NSW."],
             [
               "Alertes fortes",
               "Volume maximal sur le haut-parleur du téléphone, même en silencieux ou avec le Bluetooth. Chaque partie a son interrupteur."
@@ -478,10 +415,7 @@
               "Discret sur la musique",
               "Pendant la musique ou un podcast, la voix se tait, n’annonce que les vrais radars ou annonce tout. Les emplacements de radars ont leur propre interrupteur."
             ],
-            [
-              "Voix de l’auteur",
-              "Une voix Pro enregistrée avec la propre voix du créateur de l’app."
-            ],
+            ["Voix de l’auteur", "Une voix Pro enregistrée avec la propre voix du créateur de l’app."],
             [
               "Les rues avec la voix choisie",
               "Avec Maisie, Ava ou Andrew, les noms de rue et leur limite passent aussi avec cette voix. Les enregistrements viennent de spotthecam.com, et une rue sans enregistrement passe avec la voix du téléphone."
@@ -502,10 +436,7 @@
               "Partager un trajet",
               "Un lien montre le parcours dans tout navigateur. Arrêter le partage le supprime du serveur."
             ],
-            [
-              "Distance",
-              "De grands chiffres donnent les km du trajet en cours et le total du jour."
-            ],
+            ["Distance", "De grands chiffres donnent les km du trajet en cours et le total du jour."],
             [
               "Guidage pas à pas",
               "L’ordre le plus rapide entre les arrêts, virages annoncés à 500 m et 200 m, selon le trafic du jour. Un mauvais virage donne un nouvel itinéraire."
@@ -518,14 +449,8 @@
               "Hey Spot",
               "« Hey Spot, go to Bondi Beach, Manly and back. » Un modèle hors ligne sur le téléphone entend les mots d’activation."
             ],
-            [
-              "Hey Spot, je suis dans quelle rue ?",
-              "L’app annonce la rue et sa limite."
-            ],
-            [
-              "Écran allumé",
-              "La carte reste allumée sur le tableau de bord tant que l’app est ouverte."
-            ],
+            ["Hey Spot, je suis dans quelle rue ?", "L’app annonce la rue et sa limite."],
+            ["Écran allumé", "La carte reste allumée sur le tableau de bord tant que l’app est ouverte."],
             [
               "Mise à jour auto",
               "L’APK cherche une version plus récente sur GitHub, avec la taille, la progression et un bouton d’annulation."
@@ -550,32 +475,21 @@
     "guitar-upscale": {
       "tagline": "Dites le titre d’un morceau et jouez avec ses tablatures, accords et paroles.",
       "lede": "La recherche vocale charge automatiquement les tablatures, accords et paroles synchronisées disponibles. Jouez d’un instrument virtuel, explorez gammes et doigtés, accordez votre guitare, créez des boucles multipistes et exportez en MIDI.",
-      "links": [
-        "guitar-upscale.com"
-      ],
+      "links": ["guitar-upscale.com"],
       "groups": [
         {
           "features": [
-            [
-              "Manche",
-              "Le manche remplit l’écran, marque les notes de la gamme et joue chaque note touchée."
-            ],
+            ["Manche", "Le manche remplit l’écran, marque les notes de la gamme et joue chaque note touchée."],
             [
               "Gamme, accordage et capodastre",
               "Un bouton nomme la tonalité et le mode, et ouvre le choix de la gamme, de l’accordage et du capodastre."
             ],
-            [
-              "Accordeur",
-              "Écoute par le micro, avec un cadran qui grandit avec la fenêtre."
-            ],
+            ["Accordeur", "Écoute par le micro, avec un cadran qui grandit avec la fenêtre."],
             [
               "Accords de la tonalité",
               "Un accord par note de la gamme, par exemple Em F#dim G Am Bm C D pour mi mineur."
             ],
-            [
-              "Rythmique",
-              "Un accord tenu joue un motif en rythme avec l’horloge. Les motifs sont modifiables."
-            ],
+            ["Rythmique", "Un accord tenu joue un motif en rythme avec l’horloge. Les motifs sont modifiables."],
             [
               "Liste de morceaux",
               "Morceaux intégrés et les vôtres. Ceux qui vont avec la gamme actuelle s’affichent en vert."
@@ -584,18 +498,12 @@
               "Recherche vocale",
               "Dites un titre. Les mots remplissent la recherche, et une carte lance le résultat après 4 s, sauf si vous en choisissez un autre ou annulez."
             ],
-            [
-              "Hey Guitar",
-              "« Hey Guitar, play Metallica One. » L’app répond « Listening » et le joue."
-            ],
+            ["Hey Guitar", "« Hey Guitar, play Metallica One. » L’app répond « Listening » et le joue."],
             [
               "Enregistrement MIDI",
               "Enregistre les notes et accords que vous jouez. Les notes jouées par l’app restent hors de la prise. Touchez le bouton de guitare dédié près des commandes de lecture pour enregistrer une vraie guitare via le microphone et reconnaître les accords à l’arrêt."
             ],
-            [
-              "Looper",
-              "De courtes boucles sur plusieurs canaux jouent ensemble."
-            ],
+            ["Looper", "De courtes boucles sur plusieurs canaux jouent ensemble."],
             [
               "Quantification",
               "Une durée de 1/1 à 1/64 règle la grille, l’enregistrement et le looper, comme dans Cubase."
@@ -604,10 +512,7 @@
               "Piano roll",
               "Dessinez, déplacez, étirez, copiez et effacez des notes. La règle marque couplet, refrain, pont et solo."
             ],
-            [
-              "Vue tablature",
-              "Une piste en tablature façon Guitar Pro, avec une tête de lecture qui suit le morceau."
-            ],
+            ["Vue tablature", "Une piste en tablature façon Guitar Pro, avec une tête de lecture qui suit le morceau."],
             [
               "Grille d’accords",
               "Les noms d’accords dans des mesures qui s’allument avec la chanson. Collez des paroles avec accords, et elles se calent sur la chanson. Pour les enregistrements studio identifiés, les paroles horodatées disponibles sont prioritaires ; les accords suivent la tablature en cours de lecture."
@@ -620,22 +525,13 @@
               "Trouver un morceau en ligne",
               "Cherche sur 4 sites de morceaux à la fois. Un morceau Songsterr devient un fichier Guitar Pro."
             ],
-            [
-              "Détection d’accords et de gammes",
-              "Jouez, et l’app nomme l’accord ou la gamme qu’elle entend."
-            ],
-            [
-              "Instruments",
-              "Instruments séparés pour la mélodie et les accords : sitar, banjo, koto, cordes et plus."
-            ],
+            ["Détection d’accords et de gammes", "Jouez, et l’app nomme l’accord ou la gamme qu’elle entend."],
+            ["Instruments", "Instruments séparés pour la mélodie et les accords : sitar, banjo, koto, cordes et plus."],
             [
               "Effets",
               "Réverbération et délai, chacun avec son interrupteur et ses curseurs. Le son change pendant qu’un curseur bouge."
             ],
-            [
-              "Export MIDI",
-              "Les fichiers se téléchargent, ou partent par le menu de partage."
-            ],
+            ["Export MIDI", "Les fichiers se téléchargent, ou partent par le menu de partage."],
             [
               "Guitar Upscale Pro",
               "Un achat Google Play ouvre l’enregistrement, le looper, l’import et la recherche de morceaux et les habillages sur Android, et retire les publicités. Sur le Web, toutes les fonctions sont ouvertes."
@@ -648,42 +544,21 @@
               "App iPhone",
               "La même app sur iPhone, avec les achats via l'App Store. Elle arrive sur l'App Store dès qu'un compte Apple existe."
             ],
-            [
-              "Disposition",
-              "Le manche prend tout l'écran, et les panneaux flottent sur ses coins."
-            ],
+            ["Disposition", "Le manche prend tout l'écran, et les panneaux flottent sur ses coins."],
             [
               "Panneau de lecture",
               "Joue ce qui est chargé, avance pas à pas, mélange les morceaux et les enregistre. Le panneau d’accords montre un diagramme de doigté au-dessus de chaque accord. Un lien ?song=, ou une autre app comme Lumiere Player, ouvre une chanson. Touchez le bouton de volume pour ouvrir un curseur vertical avec des commandes de coupure du son et de fermeture. Passez des paroles en portrait aux diagrammes d’accords en paysage sans redémarrer la chanson. En paysage, les commandes essentielles restent visibles et les autres sont accessibles d’un geste. Choisissez Rotation auto dans les paroles en plein écran pour suivre l’orientation de l’écran, y compris à l’envers si elle est prise en charge."
             ],
-            [
-              "Modes Easy et Pro",
-              "Easy ne joue que les accords, pour qu'un débutant gratte avec."
-            ],
+            ["Modes Easy et Pro", "Easy ne joue que les accords, pour qu'un débutant gratte avec."],
             [
               "Liens du morceau",
               "Un menu cherche le morceau ouvert sur des sites d'accords, de tabs, de vidéos et de paroles."
             ],
-            [
-              "Gestion des morceaux",
-              "Le propriétaire ajoute et retire les morceaux intégrés sur une page d'admin."
-            ],
-            [
-              "Réglages",
-              "La roue ouvre un tiroir, et chaque valeur survit au rechargement."
-            ],
-            [
-              "Mises à jour Android",
-              "L'APK de GitHub installe sa version plus récente. Play met à jour la sienne."
-            ],
-            [
-              "Publicité",
-              "Des pubs jusqu'à l'achat de Remove ads. Le téléphone du développeur s'en passe."
-            ],
-            [
-              "Langues",
-              "Les écrans suivent le téléphone ou le navigateur, et les leçons existent en 10 langues."
-            ],
+            ["Gestion des morceaux", "Le propriétaire ajoute et retire les morceaux intégrés sur une page d'admin."],
+            ["Réglages", "La roue ouvre un tiroir, et chaque valeur survit au rechargement."],
+            ["Mises à jour Android", "L'APK de GitHub installe sa version plus récente. Play met à jour la sienne."],
+            ["Publicité", "Des pubs jusqu'à l'achat de Remove ads. Le téléphone du développeur s'en passe."],
+            ["Langues", "Les écrans suivent le téléphone ou le navigateur, et les leçons existent en 10 langues."],
             [
               "Relancer le téléchargement des sons",
               "Relancez le téléchargement des sons sans recharger la page. Fermer le message n’interrompt pas un téléchargement ; le texte d’aide et les liens gardent leurs actions habituelles."
@@ -695,10 +570,7 @@
     "tickalot": {
       "tagline": "Faites les courses, préparez vos bagages et planifiez ensemble, sans compte.",
       "lede": "Partagez une liste par lien et cochez en temps réel. Dictez les courses, comparez les prix de Coles et Woolworths, suivez l’ordre des rayons et préparez vos voyages.",
-      "links": [
-        "tickalot.web.app",
-        "App Store"
-      ],
+      "links": ["tickalot.web.app", "App Store"],
       "groups": [
         {
           "features": [
@@ -714,10 +586,7 @@
               "Taper ou dicter plusieurs éléments",
               "« Croissants 2 paquets de 3, œufs bio » devient 2 éléments avec quantités. Anglais et russe."
             ],
-            [
-              "Images",
-              "L’app choisit un emoji d’après le nom de chaque élément. Un appui ajoute une photo."
-            ],
+            ["Images", "L’app choisit un emoji d’après le nom de chaque élément. Un appui ajoute une photo."],
             [
               "Rayons du magasin",
               "Choisissez le magasin dans OpenStreetMap et tapez un rayon une fois. La liste suit ensuite votre parcours."
@@ -726,26 +595,11 @@
               "Rayons partagés",
               "Les rayons saisis par un client se remplissent pour chaque personne qui choisit le même magasin."
             ],
-            [
-              "Prix Coles et Woolworths",
-              "Un prix unitaire sous chaque élément, le magasin le moins cher en vert."
-            ],
-            [
-              "Bagages pour un voyage",
-              "Chaque voyage commence par une copie de votre liste de bagages habituelle."
-            ],
-            [
-              "À voir",
-              "Des lieux tirés de Wikipédia, répartis sur les jours du voyage."
-            ],
-            [
-              "Listes terminées",
-              "Une liste finie se range d’elle-même, sans ménage à la main."
-            ],
-            [
-              "Clair et sombre",
-              "Suit le téléphone, ou un choix fixe."
-            ],
+            ["Prix Coles et Woolworths", "Un prix unitaire sous chaque élément, le magasin le moins cher en vert."],
+            ["Bagages pour un voyage", "Chaque voyage commence par une copie de votre liste de bagages habituelle."],
+            ["À voir", "Des lieux tirés de Wikipédia, répartis sur les jours du voyage."],
+            ["Listes terminées", "Une liste finie se range d’elle-même, sans ménage à la main."],
+            ["Clair et sombre", "Suit le téléphone, ou un choix fixe."],
             [
               "Mises à jour",
               "L’APK propose une version plus récente avec sa taille et un avertissement en données mobiles."
@@ -758,30 +612,15 @@
               "Tick-a-Lot Pro",
               "Un achat Google Play ouvre les bagages, les choses à voir, l’ordre du magasin et les prix, et masque les publicités. Avant l’achat, gratuitement : 3 prix par liste, 1 visite dans l’ordre du magasin et 1 liste de chaque type."
             ],
-            [
-              "Les courses de la semaine à deux",
-              "L'un prépare la liste, l'autre la coche en rentrant."
-            ],
-            [
-              "Morceaux à apprendre",
-              "Une liste de morceaux à la guitare, les plus voulus d'abord."
-            ],
+            ["Les courses de la semaine à deux", "L'un prépare la liste, l'autre la coche en rentrant."],
+            ["Morceaux à apprendre", "Une liste de morceaux à la guitare, les plus voulus d'abord."],
             [
               "Modifier et supprimer",
               "Chaque champ s'enregistre seul, un appui coche, et une suppression propose Annuler."
             ],
-            [
-              "Langues",
-              "Une liste partagée s'ouvre dans la langue du téléphone qui l'ouvre."
-            ],
-            [
-              "Tick-a-Lot dans la recherche",
-              "Des guides et une page d'accueil mènent de la recherche à l'app."
-            ],
-            [
-              "Licences open source",
-              "Les réglages listent chaque paquet de l’app sous le texte de sa licence."
-            ],
+            ["Langues", "Une liste partagée s'ouvre dans la langue du téléphone qui l'ouvre."],
+            ["Tick-a-Lot dans la recherche", "Des guides et une page d'accueil mènent de la recherche à l'app."],
+            ["Licences open source", "Les réglages listent chaque paquet de l’app sous le texte de sa licence."],
             [
               "Listes longues",
               "Sur Android, un curseur vert au bord droit mène une liste de 80 articles à n’importe quel point. Il s’efface 1,5 seconde après l’arrêt."
@@ -797,10 +636,7 @@
     "keeppad": {
       "tagline": "Capturez une idée sans déverrouiller votre téléphone.",
       "lede": "Sur Android, dites « Hey Keep » pour dicter écran éteint. Enregistrez malgré les pauses, classez automatiquement vos notes et partagez-les ou envoyez-les à Memories.",
-      "links": [
-        "keeppad.com",
-        "App Store"
-      ],
+      "links": ["keeppad.com", "App Store"],
       "groups": [
         {
           "features": [
@@ -816,14 +652,8 @@
               "Stop et continuer",
               "« Stop » termine la note aussitôt. « Hey Keep, continue » complète la note la plus récente."
             ],
-            [
-              "Enregistrer avec le bouton",
-              "Les mots s’affichent à l’écran pendant que vous parlez."
-            ],
-            [
-              "Enregistrements",
-              "Sur Android 13 et plus et sur iPhone, une note garde son son."
-            ],
+            ["Enregistrer avec le bouton", "Les mots s’affichent à l’écran pendant que vous parlez."],
+            ["Enregistrements", "Sur Android 13 et plus et sur iPhone, une note garde son son."],
             [
               "Groupes",
               "À faire, Courses, Idées, Travail et plus. L’IA sur l’appareil choisit le groupe sur les téléphones qui l’ont."
@@ -840,26 +670,11 @@
               "Envoyer vers d’autres apps",
               "Les nouvelles notes partent vers Obsidian, Notion, Todoist, Google Docs ou OneNote."
             ],
-            [
-              "Site web",
-              "Les notes partagées s’ouvrent dans un navigateur, à côté des guides et des politiques."
-            ],
-            [
-              "Mise à jour dans l’app",
-              "L’APK trouve une version plus récente, la télécharge et ouvre l’installateur."
-            ],
-            [
-              "Clair et sombre",
-              "Suit le téléphone, ou un choix fixe."
-            ],
-            [
-              "Publicité",
-              "Une bannière sur l'accueil, après accord en Europe."
-            ],
-            [
-              "Retirer la pub",
-              "Un achat unique masque la bannière sur chaque téléphone du compte."
-            ],
+            ["Site web", "Les notes partagées s’ouvrent dans un navigateur, à côté des guides et des politiques."],
+            ["Mise à jour dans l’app", "L’APK trouve une version plus récente, la télécharge et ouvre l’installateur."],
+            ["Clair et sombre", "Suit le téléphone, ou un choix fixe."],
+            ["Publicité", "Une bannière sur l'accueil, après accord en Europe."],
+            ["Retirer la pub", "Un achat unique masque la bannière sur chaque téléphone du compte."],
             [
               "Son fort par le haut-parleur",
               "Les réponses et les enregistrements passent par le haut-parleur du téléphone à plein volume. Les réglages activent le Bluetooth ou le volume du téléphone."
@@ -895,10 +710,7 @@
     "servohop": {
       "tagline": "Trouvez du carburant moins cher et des bornes électriques dans toute l’Australie.",
       "lede": "Comparez les prix officiels sur une carte, consultez leur historique, créez des alertes et trouvez des bornes de recharge à proximité. Gratuit, sans compte.",
-      "links": [
-        "servohop.com",
-        "App Store"
-      ],
+      "links": ["servohop.com", "App Store"],
       "groups": [
         {
           "features": [
@@ -906,10 +718,7 @@
               "Prix sur la carte",
               "Repères verts pour le tiers le moins cher, jaunes pour le milieu et rouges pour le plus cher. Des ondes colorées partent du prix le plus bas comme un séisme. Un prix qu’un flux n’envoie plus quitte la carte après 3 jours."
             ],
-            [
-              "Votre position sur la carte",
-              "Un point bleu vous situe, avec une flèche qui tourne avec la boussole."
-            ],
+            ["Votre position sur la carte", "Un point bleu vous situe, avec une flèche qui tourne avec la boussole."],
             [
               "Liste des stations",
               "Les stations visibles, les moins chères d’abord, avec enseigne, quartier et heure du dernier changement de prix. Elle signale quand les prix d’un État sont en retard. Sans connexion, elle garde la dernière zone avec ses prix et Réessayer."
@@ -922,18 +731,12 @@
               "Alerte de prix",
               "Enregistrez une station et un carburant avec votre prix. Le téléphone vous prévient quand le prix passe en dessous, ou à son plus bas en 30 jours. Une alerte est gratuite."
             ],
-            [
-              "Relevés des conducteurs",
-              "Là où l’État ne publie rien, les conducteurs envoient le prix affiché."
-            ],
+            ["Relevés des conducteurs", "Là où l’État ne publie rien, les conducteurs envoient le prix affiché."],
             [
               "Bornes de recharge",
               "Réseau, prises et puissance maximale. Les conducteurs signalent le prix au kWh, et l’app garde son historique."
             ],
-            [
-              "Pages pour la recherche",
-              "Une page par État, quartier et station, avec données structurées et sitemap."
-            ],
+            ["Pages pour la recherche", "Une page par État, quartier et station, avec données structurées et sitemap."],
             [
               "Textes et guides du site",
               "La page d’accueil explique la carte en mots, et des guides expliquent les prix, le dispositif de chaque État, les carburants et la recharge."
@@ -942,10 +745,7 @@
               "Mise à jour auto",
               "L’APK vérifie GitHub au lancement et à chaque retour, et montre le téléchargement dans l’en-tête."
             ],
-            [
-              "Retirer les pubs",
-              "Un achat unique sur Google Play, restauré sur un nouveau téléphone."
-            ],
+            ["Retirer les pubs", "Un achat unique sur Google Play, restauré sur un nouveau téléphone."],
             [
               "ServoHop Pro",
               "Un achat masque les publicités et ouvre le graphique sur 365 jours, Hey Servo et une alerte de prix pour chaque station. Chacun marche d’abord gratuitement dans une limite."
@@ -958,22 +758,13 @@
               "Hey Servo",
               "Dites « Hey Servo, go to the nearest charger » et Google Maps lance le guidage. 7 jours gratuits, puis inclus dans Pro. Android uniquement."
             ],
-            [
-              "Panneau carburant",
-              "Choisir essence, diesel, gaz ou bornes, AC lente ou DC rapide."
-            ],
-            [
-              "Publicité",
-              "Une bannière sous la liste : AdMob dans l'app, AdSense sur le site."
-            ],
+            ["Panneau carburant", "Choisir essence, diesel, gaz ou bornes, AC lente ou DC rapide."],
+            ["Publicité", "Une bannière sous la liste : AdMob dans l'app, AdSense sur le site."],
             [
               "App Store",
               "L'app pour iPhone et iPad passe par l'App Store, en Australie seulement, car les prix viennent des données des États australiens. La fiche existe en 9 langues."
             ],
-            [
-              "Langues",
-              "Les écrans existent en 9 langues et suivent le téléphone ou le navigateur."
-            ],
+            ["Langues", "Les écrans existent en 9 langues et suivent le téléphone ou le navigateur."],
             [
               "Les liens ouvrent l’app",
               "Un lien servohop.com vers une station, un quartier, un État ou l’accueil ouvre l’app Android sur cet écran."
@@ -1026,10 +817,7 @@
               "Chercher les tablatures dans Guitar Upscale",
               "Avec Guitar Upscale sur le téléphone, un bouton guitare sur la carte ouvre les tablatures de la chanson, comme dans Lumiere."
             ],
-            [
-              "Langues",
-              "Les écrans et la voix en 9 langues, selon la langue du téléphone."
-            ],
+            ["Langues", "Les écrans et la voix en 9 langues, selon la langue du téléphone."],
             [
               "Widget d’écran d’accueil",
               "Ajoutez le widget depuis le lanceur Android. Un toucher ouvre la reconnaissance et demande l’accès au micro si nécessaire. Le widget n’enregistre pas et ne lance pas de requêtes périodiques en arrière-plan."
@@ -1054,9 +842,7 @@
     "consdr": {
       "tagline": "Quelle solution coûte le moins cher : novated lease, crédit auto ou paiement comptant ?",
       "lede": "Comparez le coût total en Australie, taxes, FBT, dépenses et intérêts perdus compris. Explorez les durées et partagez un calcul transparent avec ses sources.",
-      "links": [
-        "consdr.com"
-      ],
+      "links": ["consdr.com"],
       "groups": [
         {
           "features": [
@@ -1084,14 +870,8 @@
               "Intérêts du compte",
               "L’argent grossit chaque mois sur un compte offset ou un compte épargne, pour une comparaison juste."
             ],
-            [
-              "Emprunt immobilier",
-              "Combien une banque prêterait en moins tant que la voiture est remboursée."
-            ],
-            [
-              "Calcul et sources",
-              "Chaque étape du calcul, avec une source pour chaque chiffre fixe."
-            ],
+            ["Emprunt immobilier", "Combien une banque prêterait en moins tant que la voiture est remboursée."],
+            ["Calcul et sources", "Chaque étape du calcul, avec une source pour chaque chiffre fixe."],
             [
               "Questions fréquentes",
               "Réponses sur le leasing, l’exonération des électriques, les valeurs résiduelles et les prêts immobiliers."
@@ -1100,22 +880,10 @@
               "Guides",
               "Des pages simples sur le novated lease, le FBT, la valeur résiduelle et les droits de timbre, avec des chiffres tirés des mêmes règles."
             ],
-            [
-              "Saisies gardées",
-              "Un rechargement garde vos champs. Réinitialiser les vide."
-            ],
-            [
-              "Hors ligne",
-              "Le calculateur s’ouvre sans réseau après la première visite."
-            ],
-            [
-              "Thème de couleur",
-              "Auto, clair ou sombre."
-            ],
-            [
-              "Retirer les pubs",
-              "Un achat unique dans l’app Android."
-            ],
+            ["Saisies gardées", "Un rechargement garde vos champs. Réinitialiser les vide."],
+            ["Hors ligne", "Le calculateur s’ouvre sans réseau après la première visite."],
+            ["Thème de couleur", "Auto, clair ou sombre."],
+            ["Retirer les pubs", "Un achat unique dans l’app Android."],
             [
               "Quelle durée de leasing coûte le moins",
               "La même voiture sur 1 à 5 ans, la durée la moins chère marquée."
@@ -1124,14 +892,8 @@
               "Si vous quittez votre emploi",
               "Une date de départ donne le montant de rachat et quatre façons de sortir du leasing, chacune avec ce que vous payez et la perte."
             ],
-            [
-              "Langue",
-              "Le calculateur en 9 langues, les montants en dollars australiens."
-            ],
-            [
-              "Publicité",
-              "Des blocs AdSense sur le site et une bannière AdMob dans l'app Android."
-            ],
+            ["Langue", "Le calculateur en 9 langues, les montants en dollars australiens."],
+            ["Publicité", "Des blocs AdSense sur le site et une bannière AdMob dans l'app Android."],
             [
               "Pas de pub sur le téléphone du développeur",
               "Chaque version masque la bannière sur un téléphone avec la clé du développeur."
@@ -1155,56 +917,29 @@
     "games": {
       "tagline": "Des jeux de société pour amis et famille, sans inscription.",
       "lede": "Partagez un lien de salle et dessinez, devinez ou donnez des indices sur téléphone et navigateur. Un mode enfants est inclus. Construisez ensemble des réactions en chaîne dans Kinetic Studio.",
-      "links": [
-        "Tous les jeux",
-        "Devine le dessin",
-        "Téléphone dessiné",
-        "Duel d'indices",
-        "Kinetic Studio"
-      ],
+      "links": ["Tous les jeux", "Devine le dessin", "Téléphone dessiné", "Duel d'indices", "Kinetic Studio"],
       "groups": [
         {
           "features": [
-            [
-              "Salons par lien",
-              "Un lien réunit de 2 à 12 amis dans le même salon."
-            ],
+            ["Salons par lien", "Un lien réunit de 2 à 12 amis dans le même salon."],
             [
               "Mode enfants",
               "Un enfant qui ne sait pas lire joue aussi : toucher un animal pour entrer, toucher une image pour deviner, entendre chaque mot lu à voix haute."
             ],
-            [
-              "Devine le dessin",
-              "Dessine un mot, devine les dessins des autres, marque des points."
-            ],
+            ["Devine le dessin", "Dessine un mot, devine les dessins des autres, marque des points."],
             [
               "Téléphone dessiné",
               "Une phrase devient des dessins puis revient, et l'album montre comment elle a changé."
             ],
-            [
-              "Duel d'indices",
-              "Un jeu de mots en équipes où chaque indice est public et où voler rapporte."
-            ],
+            ["Duel d'indices", "Un jeu de mots en équipes où chaque indice est public et où voler rapporte."],
             [
               "Outils de dessin",
               "Crayon, gomme, remplissage, ligne, rectangle, cercle, 20 couleurs, 4 tailles et annulation, avec de grandes couleurs pour les petits doigts."
             ],
-            [
-              "Langues",
-              "Les pages et les salons sont en anglais et en russe."
-            ],
-            [
-              "Publicité",
-              "Les jeux restent gratuits, avec une bannière sur les pages, le salon et les résultats."
-            ],
-            [
-              "Apps Android et iOS",
-              "Les mêmes jeux dans une app installée."
-            ],
-            [
-              "Look de fête",
-              "Une lueur de soirée, ou des pastels bonbon en mode clair, avec une couleur par jeu."
-            ],
+            ["Langues", "Les pages et les salons sont en anglais et en russe."],
+            ["Publicité", "Les jeux restent gratuits, avec une bannière sur les pages, le salon et les résultats."],
+            ["Apps Android et iOS", "Les mêmes jeux dans une app installée."],
+            ["Look de fête", "Une lueur de soirée, ou des pastels bonbon en mode clair, avec une couleur par jeu."],
             [
               "Choix au premier lancement de Kinetic",
               "Commencez par un exercice guidé, la campagne, un atelier vide ou un exemple modifiable. L’aide rouvre le choix ; les liens de projet et d’invitation s’ouvrent directement."
@@ -1236,9 +971,7 @@
     "langflip": {
       "tagline": "Ne retapez plus vos mots à cause d’un mauvais clavier.",
       "lede": "Corrigez automatiquement les mots anglais et russes et changez de disposition. Annulez les corrections, excluez des applications et champs, le tout hors ligne.",
-      "links": [
-        "Télécharger"
-      ],
+      "links": ["Télécharger"],
       "groups": [
         {
           "features": [
@@ -1250,18 +983,9 @@
               "Mots courts",
               "Les mots de moins de 4 lettres changent sur Espace, Entrée ou Tab, seulement si l’autre disposition donne un vrai mot."
             ],
-            [
-              "Chiffres gardés",
-              "ьз3 devient mp3."
-            ],
-            [
-              "Annuler une correction",
-              "Pause juste après une correction rend le mot et le retient."
-            ],
-            [
-              "Convertir à la main",
-              "Maj+Pause convertit le dernier mot dans l’autre disposition."
-            ],
+            ["Chiffres gardés", "ьз3 devient mp3."],
+            ["Annuler une correction", "Pause juste après une correction rend le mot et le retient."],
+            ["Convertir à la main", "Maj+Pause convertit le dernier mot dans l’autre disposition."],
             [
               "Apps et champs ignorés",
               "Champs de mot de passe, fenêtres admin et toute app des réglages restent intacts."
@@ -1270,22 +994,13 @@
               "Disposition sur l’icône",
               "La zone de notification affiche EN ou RU pour la fenêtre active, sur l’icône et dans l’info-bulle."
             ],
-            [
-              "Pause d’un clic",
-              "Un clic sur l’icône coupe la correction, et l’icône devient grise."
-            ],
-            [
-              "Changer d’un double clic",
-              "Un double clic sur l’icône change la disposition de la fenêtre active."
-            ],
+            ["Pause d’un clic", "Un clic sur l’icône coupe la correction, et l’icône devient grise."],
+            ["Changer d’un double clic", "Un double clic sur l’icône change la disposition de la fenêtre active."],
             [
               "Lancement à l’ouverture de session",
               "S’active au premier lancement, avec un interrupteur dans le menu de l’icône."
             ],
-            [
-              "Fichier de réglages",
-              "Apps exclues et mots à garder, dans un seul fichier TOML."
-            ],
+            ["Fichier de réglages", "Apps exclues et mots à garder, dans un seul fichier TOML."],
             [
               "Continuer un mot",
               "Les lettres ajoutées à un mot comptent comme sa suite, dans sa langue. Sous Windows, le mot est aussi récupéré si un éditeur dynamique recrée le champ pendant la saisie ; le texte avant le curseur le confirme."
@@ -1294,26 +1009,14 @@
               "L'icône",
               "Un А et un Я bleu marine sur une carte holographique, sur l'exe, les raccourcis et les Paramètres."
             ],
-            [
-              "Installer sous Windows",
-              "Un double clic sur Langflip.cmd le compile et l'installe pour l'utilisateur."
-            ],
-            [
-              "Menu de la barre",
-              "Un clic droit sur l'icône ouvre le menu."
-            ],
-            [
-              "Journal des décisions",
-              "Un fichier journal dit ce que Langflip a décidé pour chaque mot, et pourquoi."
-            ],
+            ["Installer sous Windows", "Un double clic sur Langflip.cmd le compile et l'installe pour l'utilisateur."],
+            ["Menu de la barre", "Un clic droit sur l'icône ouvre le menu."],
+            ["Journal des décisions", "Un fichier journal dit ce que Langflip a décidé pour chaque mot, et pourquoi."],
             [
               "Mise à jour depuis GitHub",
               "Cherche une nouvelle version une fois par jour et se met à jour en un clic."
             ],
-            [
-              "Accueil au premier lancement",
-              "Une fenêtre donne les touches et montre où se trouve l’icône."
-            ],
+            ["Accueil au premier lancement", "Une fenêtre donne les touches et montre où se trouve l’icône."],
             [
               "Fenêtre des exceptions",
               "Modifiez les mots à laisser tels quels ou à corriger systématiquement. Collez plusieurs mots, enregistrez les deux listes ou annulez sans modifier les réglages."
@@ -1325,52 +1028,23 @@
     "media-organizer": {
       "tagline": "Organisez des années de photos et vidéos dispersées.",
       "lede": "Triez par date de prise de vue et lieu, même hors ligne. Vérifiez les déplacements prévus, annulez-les et utilisez la structure de dossiers de Memories.",
-      "links": [
-        "Installer"
-      ],
+      "links": ["Installer"],
       "groups": [
         {
           "features": [
-            [
-              "Analyse",
-              "Liste chaque fichier du dossier choisi pendant qu’elle le parcourt."
-            ],
-            [
-              "Dates de prise",
-              "Un ExifTool intégré lit la date, l’appareil et le GPS de chaque photo et vidéo."
-            ],
-            [
-              "Lieux hors ligne",
-              "Le GPS devient un dossier de lieu sans réseau."
-            ],
-            [
-              "Plan d’abord",
-              "L’app montre le nouveau dossier et le nom de chaque fichier avant tout déplacement."
-            ],
-            [
-              "Déplacements",
-              "Les fichiers confirmés se déplacent, avec pause, reprise et nettoyage."
-            ],
-            [
-              "Historique, annuler et rétablir",
-              "Chaque passage va dans un journal et se rejoue dans les deux sens."
-            ],
-            [
-              "Réglages",
-              "Dossier de destination, renommer seulement, grouper par lieu et lieu du domicile."
-            ],
-            [
-              "Tableau des fichiers",
-              "Lignes avec statuts, filtres, une carte des lieux et une barre d’état."
-            ],
+            ["Analyse", "Liste chaque fichier du dossier choisi pendant qu’elle le parcourt."],
+            ["Dates de prise", "Un ExifTool intégré lit la date, l’appareil et le GPS de chaque photo et vidéo."],
+            ["Lieux hors ligne", "Le GPS devient un dossier de lieu sans réseau."],
+            ["Plan d’abord", "L’app montre le nouveau dossier et le nom de chaque fichier avant tout déplacement."],
+            ["Déplacements", "Les fichiers confirmés se déplacent, avec pause, reprise et nettoyage."],
+            ["Historique, annuler et rétablir", "Chaque passage va dans un journal et se rejoue dans les deux sens."],
+            ["Réglages", "Dossier de destination, renommer seulement, grouper par lieu et lieu du domicile."],
+            ["Tableau des fichiers", "Lignes avec statuts, filtres, une carte des lieux et une barre d’état."],
             [
               "Mise à jour auto",
               "Vérifie au lancement et au retour, montre le téléchargement, puis propose de redémarrer."
             ],
-            [
-              "Installation en une commande",
-              "Une ligne PowerShell installe la dernière version, sans droits admin."
-            ]
+            ["Installation en une commande", "Une ligne PowerShell installe la dernière version, sans droits admin."]
           ]
         }
       ]
@@ -1382,26 +1056,14 @@
       "groups": [
         {
           "features": [
-            [
-              "Style d’écriture",
-              "Un texte simple et court dans chaque réponse, commit et doc, sans le ton IA."
-            ],
-            [
-              "Revue de code",
-              "Une revue sur checklist, chaque remarque vérifiée dans le code."
-            ],
+            ["Style d’écriture", "Un texte simple et court dans chaque réponse, commit et doc, sans le ton IA."],
+            ["Revue de code", "Une revue sur checklist, chaque remarque vérifiée dans le code."],
             [
               "Angles de revue",
               "Un sous-agent par angle, comme la sécurité ou les performances. Seules les trouvailles prouvées reviennent."
             ],
-            [
-              "Pull requests",
-              "Descriptions de PR courtes avec schémas des parcours, et un commit par fil de revue."
-            ],
-            [
-              "Commentaires de revue",
-              "Chaque fil de revue reçoit un commit et une réponse avec son SHA."
-            ],
+            ["Pull requests", "Descriptions de PR courtes avec schémas des parcours, et un commit par fil de revue."],
+            ["Commentaires de revue", "Chaque fil de revue reçoit un commit et une réponse avec son SHA."],
             [
               "Du ticket au merge",
               "Lit un ticket, le réalise dans son propre worktree, ouvre la PR et fait avancer le ticket."
@@ -1414,102 +1076,51 @@
               "Spécification d’abord",
               "Chaque fonction commence par une spécification dans le dépôt, et le travail la suit."
             ],
-            [
-              "Une page",
-              "D’abord le texte complet, puis un résumé d’un écran en tête."
-            ],
-            [
-              "Commandes via mise",
-              "Chaque commande passe par mise, avec les versions que fixe le dépôt."
-            ],
-            [
-              "Traductions",
-              "Chaque texte sort dans toutes les langues de l’app, dans le même changement."
-            ],
-            [
-              "Worktrees",
-              "Chaque changement a sa propre copie de travail, nettoyée après la fusion."
-            ],
+            ["Une page", "D’abord le texte complet, puis un résumé d’un écran en tête."],
+            ["Commandes via mise", "Chaque commande passe par mise, avec les versions que fixe le dépôt."],
+            ["Traductions", "Chaque texte sort dans toutes les langues de l’app, dans le même changement."],
+            ["Worktrees", "Chaque changement a sa propre copie de travail, nettoyée après la fusion."],
             [
               "JavaScript rapide",
               "Moins d’allers-retours et un bundle plus léger, avec la règle et le coût de chaque trouvaille."
             ],
-            [
-              "Architecture",
-              "La plus petite structure en couches pour l’app, avec ses règles vérifiées en CI."
-            ],
-            [
-              "Monorepos",
-              "Apps et paquets dans un seul dépôt, avec des outils fixés et un seul schéma d’API."
-            ],
+            ["Architecture", "La plus petite structure en couches pour l’app, avec ses règles vérifiées en CI."],
+            ["Monorepos", "Apps et paquets dans un seul dépôt, avec des outils fixés et un seul schéma d’API."],
             [
               "Remise à zéro de l’historique",
               "Réduit l’historique à un nouveau commit initial, et garde un bundle en sauvegarde."
             ],
-            [
-              "Réécrire un dépôt",
-              "Nouveaux noms, dossiers et docs, pour le même comportement."
-            ],
+            ["Réécrire un dépôt", "Nouveaux noms, dossiers et docs, pour le même comportement."],
             [
               "Aide sur un site",
               "Ouvre chaque écran dans votre Chrome, remplit les champs connus et s'arrête à la connexion ou au paiement."
             ],
-            [
-              "Exécutions bloquées",
-              "Trouve l'outil qui tient un port ou un fichier, l'arrête et relance l'étape."
-            ],
-            [
-              "Référencement",
-              "Search Console, Bing, un plan du site et des statistiques pour un site."
-            ],
+            ["Exécutions bloquées", "Trouve l'outil qui tient un port ou un fichier, l'arrête et relance l'étape."],
+            ["Référencement", "Search Console, Bing, un plan du site et des statistiques pour un site."],
             [
               "Publicités",
               "AdSense et AdMob, avec des pubs de test dans les builds de debug et le message de consentement."
             ],
-            [
-              "Publication sur Google Play",
-              "Un bundle signé avec un nouveau code de version, publié en test interne."
-            ],
-            [
-              "Lancement en une fois",
-              "Référencement, publicités et publication sur Google Play, dans cet ordre."
-            ],
+            ["Publication sur Google Play", "Un bundle signé avec un nouveau code de version, publié en test interne."],
+            ["Lancement en une fois", "Référencement, publicités et publication sur Google Play, dans cet ordre."],
             [
               "Marketing",
               "Les premiers utilisateurs selon un budget : le message, un calendrier de lancement et les posts."
             ],
-            [
-              "Mises à jour dans l’app",
-              "Mise à jour auto pour les apps hors store, retirée du build Play."
-            ],
-            [
-              "Noms et domaines",
-              "Vérifie un nom auprès des domaines, du registre des entreprises et des marques."
-            ],
+            ["Mises à jour dans l’app", "Mise à jour auto pour les apps hors store, retirée du build Play."],
+            ["Noms et domaines", "Vérifie un nom auprès des domaines, du registre des entreprises et des marques."],
             [
               "Risques juridiques",
               "Analyse les licences, les SDK de données et les règles des stores, et corrige les points sans risque."
             ],
-            [
-              "Icônes d'app",
-              "10 icônes dans des styles adaptés, un choix dans le chat, puis toutes les tailles."
-            ],
-            [
-              "Captures de démo",
-              "Données de démo, captures et courtes vidéos pour le README."
-            ],
-            [
-              "Médias des stores",
-              "Les mêmes captures, vidéo et icône sur Google Play, le site et les installeurs."
-            ],
+            ["Icônes d'app", "10 icônes dans des styles adaptés, un choix dans le chat, puis toutes les tailles."],
+            ["Captures de démo", "Données de démo, captures et courtes vidéos pour le README."],
+            ["Médias des stores", "Les mêmes captures, vidéo et icône sur Google Play, le site et les installeurs."],
             [
               "Parcours complet d'une version",
               "Installe la dernière version, parcourt chaque flux principal et rend compte par flux."
             ],
-            [
-              "Voix",
-              "Joue chaque voix de synthèse vocale, pour qu’une personne en choisisse une."
-            ],
+            ["Voix", "Joue chaque voix de synthèse vocale, pour qu’une personne en choisisse une."],
             [
               "Commentaires Reddit",
               "Trouve les fils auxquels le dépôt peut répondre, rédige une réponse et la tape dans Chrome. La personne appuie sur Commenter."
@@ -1518,18 +1129,12 @@
               "Voix en fin de tour",
               "Une courte phrase dite à voix haute indique que l'agent a fini, attend ou demande."
             ],
-            [
-              "Installation",
-              "Un seul clone relié à chaque agent de la machine. Une modification les atteint tous."
-            ],
+            ["Installation", "Un seul clone relié à chaque agent de la machine. Une modification les atteint tous."],
             [
               "Hooks de l'agent",
               "L'heure dans chaque requête, des blocages du navigateur intégré et de l'archivage, les serveurs MCP copiés dans Codex et Kimi."
             ],
-            [
-              "Versions",
-              "Chaque push sur main qui passe les contrôles devient une version datée avec ses notes."
-            ],
+            ["Versions", "Chaque push sur main qui passe les contrôles devient une version datée avec ses notes."],
             [
               "Barres de progression",
               "Un long tour de Claude Code affiche chaque minute des barres texte pour le script, l’étape et toute la tâche, avec les minutes restantes."
@@ -1561,22 +1166,10 @@
       "groups": [
         {
           "features": [
-            [
-              "Préparation du Mac",
-              "Outils Homebrew, mise, le shell et la config git en un passage."
-            ],
-            [
-              "Préparation de Windows",
-              "Les mêmes outils via winget. Un deuxième passage saute ce qui est en place."
-            ],
-            [
-              "Runner auto-hébergé",
-              "La machine exécute les jobs CI des dépôts de l’organisation."
-            ],
-            [
-              "Bouton de démarrage",
-              "Un double clic lance la dernière version de la CI."
-            ],
+            ["Préparation du Mac", "Outils Homebrew, mise, le shell et la config git en un passage."],
+            ["Préparation de Windows", "Les mêmes outils via winget. Un deuxième passage saute ce qui est en place."],
+            ["Runner auto-hébergé", "La machine exécute les jobs CI des dépôts de l’organisation."],
+            ["Bouton de démarrage", "Un double clic lance la dernière version de la CI."],
             [
               "Page d’état de la CI",
               "Une page locale montre le runner et les tâches d’un coup d’œil, avec une barre de progression par release et la raison de chaque annulation."
@@ -1593,10 +1186,7 @@
               "Releases",
               "Lancer la release d’une app sur la CI, construire des APK Android depuis le dernier main et les installer sur un téléphone branché. Install Dev ouvre aussi ses réglages développeur. Un nettoyage supprime, après confirmation, les vieux artefacts Actions et releases APK."
             ],
-            [
-              "Se met à jour seul",
-              "Le PC installe chaque version quelques minutes après la fusion."
-            ],
+            ["Se met à jour seul", "Le PC installe chaque version quelques minutes après la fusion."],
             [
               "Sites",
               "Deploy site lance le workflow de déploiement de chaque dépôt de l'organisation qui a un site, sur main. La page trouve le workflow seule."
@@ -1616,18 +1206,9 @@
       "groups": [
         {
           "features": [
-            [
-              "Portfolio",
-              "Des galeries par type de séance, avec une vue plein écran et le balayage."
-            ],
-            [
-              "Réservation",
-              "Choisir une séance, un jour et une heure libre. Les heures dorées portent un soleil."
-            ],
-            [
-              "Questions",
-              "Un court formulaire pour qui n’est pas prêt à réserver, avec réponse par e-mail."
-            ],
+            ["Portfolio", "Des galeries par type de séance, avec une vue plein écran et le balayage."],
+            ["Réservation", "Choisir une séance, un jour et une heure libre. Les heures dorées portent un soleil."],
+            ["Questions", "Un court formulaire pour qui n’est pas prêt à réserver, avec réponse par e-mail."],
             [
               "Administration",
               "Connexion par lien e-mail, envoi et retouche des photos, confirmation des réservations, horaires et formules."
@@ -1667,9 +1248,7 @@
     "aspirationstyle": {
       "tagline": "Site portfolio et de commande pour une architecte d’intérieur.",
       "lede": "Le site de Maria Shilova, architecte d’intérieur. Les visiteurs parcourent ses intérieurs et commandent un projet, et Maria gère les galeries et dessine des intérieurs avec l’IA dans son propre espace admin.",
-      "links": [
-        "aspirationstyle.ru"
-      ],
+      "links": ["aspirationstyle.ru"],
       "groups": [
         {
           "features": [
@@ -1681,10 +1260,7 @@
               "Commander un projet",
               "Un formulaire sur l’accueil, chaque galerie et Contacts envoie la demande à Maria par e-mail."
             ],
-            [
-              "Admin",
-              "Maria se connecte avec un code reçu par e-mail et ajoute galeries, photos et textes."
-            ],
+            ["Admin", "Maria se connecte avec un code reçu par e-mail et ajoute galeries, photos et textes."],
             [
               "Polices",
               "Elle choisit la police des titres et du texte parmi 10 polices libres avec le cyrillique, ou importe la sienne."
@@ -1787,18 +1363,12 @@
               "Liste des apps",
               "Une carte par APK publié, rapproché des apps installées, mises à jour en tête. Un projet du studio sans APK reçoit un lien Ouvrir."
             ],
-            [
-              "Liste enregistrée hors ligne",
-              "La dernière liste de releases s’affiche quand GitHub est injoignable."
-            ],
+            ["Liste enregistrée hors ligne", "La dernière liste de releases s’affiche quand GitHub est injoignable."],
             [
               "Configuration de Shizuku",
               "Ouvre Google Play ou Shizuku pour chaque étape manquante, puis lance la mise à jour."
             ],
-            [
-              "Notes de version",
-              "Chaque carte montre les notes de version, ou les commits depuis la dernière release."
-            ]
+            ["Notes de version", "Chaque carte montre les notes de version, ou les commits depuis la dernière release."]
           ]
         }
       ]
@@ -1814,18 +1384,12 @@
               "Étape d’installation",
               "Installe les outils qu’un dépôt fixe dans mise, puis ses paquets depuis le lockfile."
             ],
-            [
-              "Détails Dependabot",
-              "Garde le type de mise à jour de chaque PR Dependabot pour le job de merge."
-            ],
+            ["Détails Dependabot", "Garde le type de mise à jour de chaque PR Dependabot pour le job de merge."],
             [
               "Merge auto",
               "Fusionne une PR Dependabot dès son ouverture, puis les vérifications tournent sur main. Une mise à jour majeure attend une personne."
             ],
-            [
-              "Versions",
-              "Chaque push sur main qui passe les contrôles devient une version datée avec ses notes."
-            ],
+            ["Versions", "Chaque push sur main qui passe les contrôles devient une version datée avec ses notes."],
             [
               "Contrôle iOS et build simulateur",
               "Liste chaque partie Android seule sans plan iOS, et construit l’app pour le simulateur iPhone avec des captures de ses parcours de test."
@@ -1845,34 +1409,19 @@
       "groups": [
         {
           "features": [
-            [
-              "git a",
-              "Liste chaque alias avec ce qu’il fait."
-            ],
-            [
-              "git sb",
-              "Choisit une branche par recherche floue et passe dans son worktree."
-            ],
-            [
-              "git db",
-              "Choisit les branches à supprimer par recherche floue."
-            ],
+            ["git a", "Liste chaque alias avec ce qu’il fait."],
+            ["git sb", "Choisit une branche par recherche floue et passe dans son worktree."],
+            ["git db", "Choisit les branches à supprimer par recherche floue."],
             [
               "Installateurs prudents",
               "Ils demandent avant chaque changement et sauvegardent chaque fichier qu’ils modifient."
             ],
-            [
-              "Hook de lint",
-              "Chaque commit dans le dépôt lance le lint."
-            ],
+            ["Hook de lint", "Chaque commit dans le dépôt lance le lint."],
             [
               "Revenir à la branche par défaut",
               "git m récupère et fait un reset dur vers la branche par défaut du remote."
             ],
-            [
-              "Versions",
-              "Chaque push sur main qui passe les contrôles devient une version datée avec ses notes."
-            ]
+            ["Versions", "Chaque push sur main qui passe les contrôles devient une version datée avec ses notes."]
           ]
         }
       ]
@@ -1884,34 +1433,16 @@
       "groups": [
         {
           "features": [
-            [
-              "Revues et commentaires",
-              "Chaque revue et commentaire sur vos PR ouvertes, en moins de 3 minutes."
-            ],
-            [
-              "Demandes de revue",
-              "Une notification quand quelqu’un vous demande nommément une revue."
-            ],
-            [
-              "Rafales de commentaires",
-              "Plus de 4 nouveaux commentaires sur une PR arrivent en 1 notification."
-            ],
+            ["Revues et commentaires", "Chaque revue et commentaire sur vos PR ouvertes, en moins de 3 minutes."],
+            ["Demandes de revue", "Une notification quand quelqu’un vous demande nommément une revue."],
+            ["Rafales de commentaires", "Plus de 4 nouveaux commentaires sur une PR arrivent en 1 notification."],
             [
               "Premier passage silencieux",
               "Le premier passage enregistre les 3 derniers jours sans en afficher aucun."
             ],
-            [
-              "Filtre des bots",
-              "Les commentaires de bots restent muets, sauf si vous les activez."
-            ],
-            [
-              "État et test",
-              "Une option affiche l’état, une autre envoie une notification de test."
-            ],
-            [
-              "Versions",
-              "Chaque push sur main qui passe les contrôles devient une version datée avec ses notes."
-            ]
+            ["Filtre des bots", "Les commentaires de bots restent muets, sauf si vous les activez."],
+            ["État et test", "Une option affiche l’état, une autre envoie une notification de test."],
+            ["Versions", "Chaque push sur main qui passe les contrôles devient une version datée avec ses notes."]
           ]
         }
       ]
@@ -1931,18 +1462,9 @@
               "Barre de progression",
               "Compte les fichiers trouvés, puis se remplit avec 12 sur 40 téléchargés et les échecs."
             ],
-            [
-              "Un seul zip",
-              "Le HTML en direct et chaque script, style, image et police, rangés comme sur le serveur."
-            ],
-            [
-              "Sources d'origine",
-              "Chaque source map avec son code rend les fichiers .ts, .tsx ou .vue."
-            ],
-            [
-              "Langues",
-              "La fenêtre suit la langue de Chrome."
-            ]
+            ["Un seul zip", "Le HTML en direct et chaque script, style, image et police, rangés comme sur le serveur."],
+            ["Sources d'origine", "Chaque source map avec son code rend les fichiers .ts, .tsx ou .vue."],
+            ["Langues", "La fenêtre suit la langue de Chrome."]
           ]
         }
       ]
@@ -1950,36 +1472,16 @@
     "open-in-remote-repo": {
       "tagline": "Une extension VS Code qui ouvre un fichier sur GitHub, GitLab ou Bitbucket.",
       "lede": "Un fork de Open in GitHub de Stanislav Sysoev. Il ouvre ou copie le lien vers le fichier, son blame ou son historique, avec les lignes choisies marquées.",
-      "links": [
-        "Marketplace"
-      ],
+      "links": ["Marketplace"],
       "groups": [
         {
           "features": [
-            [
-              "Fichier, blame et historique",
-              "Ouvre chacun sur l’hôte distant, avec les lignes choisies."
-            ],
-            [
-              "Copier un lien",
-              "Les mêmes liens vont dans le presse-papiers, avec un avis qui montre l’URL."
-            ],
-            [
-              "Depuis l’explorateur",
-              "Un clic droit sur un fichier ou un dossier ouvre ou copie son lien."
-            ],
-            [
-              "Main ou master d’abord",
-              "Les liens pointent vers une branche qui contient déjà le fichier."
-            ],
-            [
-              "Hôtes et URL personnalisées",
-              "GitHub, serveurs GitHub, GitLab, Bitbucket et Bitbucket Server."
-            ],
-            [
-              "Langues",
-              "Commandes, réglages et messages suivent la langue d'affichage de VS Code."
-            ]
+            ["Fichier, blame et historique", "Ouvre chacun sur l’hôte distant, avec les lignes choisies."],
+            ["Copier un lien", "Les mêmes liens vont dans le presse-papiers, avec un avis qui montre l’URL."],
+            ["Depuis l’explorateur", "Un clic droit sur un fichier ou un dossier ouvre ou copie son lien."],
+            ["Main ou master d’abord", "Les liens pointent vers une branche qui contient déjà le fichier."],
+            ["Hôtes et URL personnalisées", "GitHub, serveurs GitHub, GitLab, Bitbucket et Bitbucket Server."],
+            ["Langues", "Commandes, réglages et messages suivent la langue d'affichage de VS Code."]
           ]
         }
       ]
@@ -1992,14 +1494,8 @@
         {
           "title": "Sur chaque page",
           "features": [
-            [
-              "Demander à Archon",
-              "Une commande dite ou tapée choisit l’outil et ouvre son onglet."
-            ],
-            [
-              "Bande des tâches",
-              "Chaque tâche en cours, avec le temps écoulé et le temps restant."
-            ]
+            ["Demander à Archon", "Une commande dite ou tapée choisit l’outil et ouvre son onglet."],
+            ["Bande des tâches", "Chaque tâche en cours, avec le temps écoulé et le temps restant."]
           ]
         },
         {
@@ -2009,47 +1505,20 @@
               "Installer Lumiere sur plusieurs appareils",
               "Un raccourci Windows met à jour le PC, les téléviseurs LG et les appareils Android connectés. Il affiche ensuite le résultat pour chaque plateforme."
             ],
-            [
-              "Apps",
-              "Installer, mettre à jour et ouvrir chaque app sur le téléphone, la TV ou le PC."
-            ],
-            [
-              "Pubs sur ce téléphone",
-              "Cache les pubs ou montre des pubs de test, dans toutes les apps ou une seule."
-            ],
-            [
-              "À faire",
-              "Les points ouverts de chaque TODO.md partent vers un agent en un clic."
-            ],
-            [
-              "Sessions",
-              "Les sessions d’agent arrêtées trop tôt reprennent d’une case cochée."
-            ]
+            ["Apps", "Installer, mettre à jour et ouvrir chaque app sur le téléphone, la TV ou le PC."],
+            ["Pubs sur ce téléphone", "Cache les pubs ou montre des pubs de test, dans toutes les apps ou une seule."],
+            ["À faire", "Les points ouverts de chaque TODO.md partent vers un agent en un clic."],
+            ["Sessions", "Les sessions d’agent arrêtées trop tôt reprennent d’une case cochée."]
           ]
         },
         {
           "title": "Dépôts",
           "features": [
-            [
-              "Agents",
-              "Cochez des dépôts, choisissez une tâche comme un audit, chacun reçoit une console."
-            ],
-            [
-              "Docs",
-              "Le README, les docs et les specs de chaque dépôt, avec les schémas dessinés."
-            ],
-            [
-              "Règles",
-              "Les règles que lit chaque agent, et les manques de chaque dépôt."
-            ],
-            [
-              "Branches",
-              "Chaque branche et worktree, à garder, fusionner ou supprimer."
-            ],
-            [
-              "Paquets",
-              "Chaque paquet avec sa dernière version, mis à jour par un agent."
-            ],
+            ["Agents", "Cochez des dépôts, choisissez une tâche comme un audit, chacun reçoit une console."],
+            ["Docs", "Le README, les docs et les specs de chaque dépôt, avec les schémas dessinés."],
+            ["Règles", "Les règles que lit chaque agent, et les manques de chaque dépôt."],
+            ["Branches", "Chaque branche et worktree, à garder, fusionner ou supprimer."],
+            ["Paquets", "Chaque paquet avec sa dernière version, mis à jour par un agent."],
             [
               "Contexte des agents",
               "Vérifie les règles et skills du dépôt choisi sans modifier les réglages des agents."
@@ -2059,10 +1528,7 @@
         {
           "title": "Services",
           "features": [
-            [
-              "CI, Reddit et Memories",
-              "Les pages de la CI, de Reddit Desk et de l’indexeur du NAS en onglets."
-            ],
+            ["CI, Reddit et Memories", "Les pages de la CI, de Reddit Desk et de l’indexeur du NAS en onglets."],
             [
               "Chansons",
               "La chaîne de songfactory en tuiles : activez-les, réglez-les, lancez-en une seule ou faites toute une vidéo à partir d'un thème."
@@ -2072,35 +1538,20 @@
         {
           "title": "Réglages",
           "features": [
-            [
-              "Voix",
-              "Choisit la voix de chaque agent."
-            ],
-            [
-              "Clés",
-              "L’âge de chaque secret de CI, et son renouvellement par un agent."
-            ]
+            ["Voix", "Choisit la voix de chaque agent."],
+            ["Clés", "L’âge de chaque secret de CI, et son renouvellement par un agent."]
           ]
         },
         {
           "title": "Le PC",
           "features": [
-            [
-              "Archon sur le téléphone",
-              "Archon sur le tailnet, ouvert sur le téléphone comme une app."
-            ],
-            [
-              "Restaurer un PC",
-              "Un script remet les clones, les règles, les hooks et les outils sur un nouveau PC."
-            ],
+            ["Archon sur le téléphone", "Archon sur le tailnet, ouvert sur le téléphone comme une app."],
+            ["Restaurer un PC", "Un script remet les clones, les règles, les hooks et les outils sur un nouveau PC."],
             [
               "Déplacer l’espace de travail",
               "Déplace chaque clone dans un nouveau dossier et corrige chaque endroit qui nomme l’ancien."
             ],
-            [
-              "Synchroniser les dépôts",
-              "Clone les dépôts manquants et met à jour les autres, 8 à la fois."
-            ]
+            ["Synchroniser les dépôts", "Clone les dépôts manquants et met à jour les autres, 8 à la fois."]
           ]
         }
       ]
@@ -2120,10 +1571,7 @@
               "CI et releases pour chaque dépôt",
               "Vérifie que chaque dépôt a Checks et Release, et ajoute ceux qui manquent. Une release se construit à côté de Checks et sort une fois qu’ils passent."
             ],
-            [
-              "Renouveler les secrets",
-              "Renouvelle les secrets de CI et les clés, app par app."
-            ],
+            ["Renouveler les secrets", "Renouvelle les secrets de CI et les clés, app par app."],
             [
               "Règles de travail",
               "L’installateur fournit les règles privées et le catalogue de skills aux agents locaux, dont OpenCode."
@@ -2132,10 +1580,7 @@
               "Passerelle MCP",
               "Un serveur passerelle remplace les serveurs Google Play, GitHub, AdMob, AdSense et Reddit, et une session voit 7 outils au lieu de 238."
             ],
-            [
-              "Releases",
-              "Une release datée pour chaque push vert sur main."
-            ],
+            ["Releases", "Une release datée pour chaque push vert sur main."],
             [
               "File des fonctionnalités",
               "Les sessions sur une même app se relaient sur les fichiers partagés, puis une seule version sort."
@@ -2159,14 +1604,8 @@
               "Bibliothèque d’exemple",
               "42 photos et 2 vidéos de 2015 à 2025, certaines avec des repères sur la carte."
             ],
-            [
-              "Connexion",
-              "Un identifiant de relecteur, comme le demande un vrai NAS."
-            ],
-            [
-              "Envois et tri",
-              "Envois et déplacements marchent, une tâche de nuit les efface."
-            ]
+            ["Connexion", "Un identifiant de relecteur, comme le demande un vrai NAS."],
+            ["Envois et tri", "Envois et déplacements marchent, une tâche de nuit les efface."]
           ]
         }
       ]
@@ -2178,30 +1617,15 @@
       "groups": [
         {
           "features": [
-            [
-              "Zone de notification",
-              "L’app attend dans la zone de notification. Un clic ouvre la galerie."
-            ],
-            [
-              "Rappel quotidien",
-              "Une fois par jour, une notification vous appelle vers les photos du jour."
-            ],
+            ["Zone de notification", "L’app attend dans la zone de notification. Un clic ouvre la galerie."],
+            ["Rappel quotidien", "Une fois par jour, une notification vous appelle vers les photos du jour."],
             [
               "Galerie par période",
               "Choisissez un jour ou une plage d’années, et les photos se chargent au défilement."
             ],
-            [
-              "Fenêtre photo",
-              "Une photo en grand, la suivante et la précédente à une touche."
-            ],
-            [
-              "Détails et carte",
-              "Les infos de l’appareil et le lieu sur une carte."
-            ],
-            [
-              "Envoyer",
-              "Les photos choisies partent en une action."
-            ]
+            ["Fenêtre photo", "Une photo en grand, la suivante et la précédente à une touche."],
+            ["Détails et carte", "Les infos de l’appareil et le lieu sur une carte."],
+            ["Envoyer", "Les photos choisies partent en une action."]
           ]
         }
       ]
@@ -2209,9 +1633,7 @@
     "shuttrix": {
       "tagline": "Transformez votre téléphone en appareil photo créatif à réglages manuels.",
       "lede": "Photographiez les étoiles, la Lune, les portraits, les macros et les poses longues. Réglez facilement la mise au point, les ISO, l’obturateur et la balance des blancs, capturez en RAW et retouchez vos photos.",
-      "links": [
-        "App Store"
-      ],
+      "links": ["App Store"],
       "groups": [
         {
           "features": [
@@ -2223,10 +1645,7 @@
               "Mode simple",
               "Des pastilles d'objectif sur un curseur de zoom, puis Lumière, Chaleur et Couleur. Les modes sont en haut, et le déclencheur reste seul sous le pouce."
             ],
-            [
-              "Nuit",
-              "Le téléphone compose la photo à partir de plusieurs images pendant qu'une barre avance."
-            ],
+            ["Nuit", "Le téléphone compose la photo à partir de plusieurs images pendant qu'une barre avance."],
             [
               "Astro",
               "Le ciel nocturne à main levée : étoiles nettes, Voie lactée et ciel sombre au lieu de gris ou orange."
@@ -2235,10 +1654,7 @@
               "Lune",
               "Zoom 10x et exposition pour la Lune : les mers et les cratères apparaissent, pas une tache blanche."
             ],
-            [
-              "Pose longue",
-              "Floute ce qui bouge : eau soyeuse, traînées de phares, foule qui s'efface."
-            ],
+            ["Pose longue", "Floute ce qui bouge : eau soyeuse, traînées de phares, foule qui s'efface."],
             [
               "Portrait",
               "Ce que vous touchez reste net, proche ou à 10 m, personne ou objet. Le reste devient doux, un curseur règle le flou."
@@ -2251,18 +1667,9 @@
               "Macro",
               "Un insecte ou une goutte à 2 ou 3 cm, aussi grand que le téléphone le permet, avec la largeur du cadre en mm."
             ],
-            [
-              "Panorama",
-              "Une photo large d'un lent pivot, assemblée sur le téléphone."
-            ],
-            [
-              "Ralenti",
-              "Une vidéo à 120 ou 240 images par seconde, lue au ralenti."
-            ],
-            [
-              "Accéléré",
-              "Une image chaque demi-seconde, lue 15 fois plus vite : nuages, couchers de soleil, foules."
-            ],
+            ["Panorama", "Une photo large d'un lent pivot, assemblée sur le téléphone."],
+            ["Ralenti", "Une vidéo à 120 ou 240 images par seconde, lue au ralenti."],
+            ["Accéléré", "Une image chaque demi-seconde, lue 15 fois plus vite : nuages, couchers de soleil, foules."],
             [
               "Objectifs",
               "Une pastille par objectif du téléphone, sur une seule échelle de zoom. En selfie, le zoom s'ajuste aux personnes du cadre."
@@ -2275,10 +1682,7 @@
               "Focus peaking",
               "De fines lignes vertes marquent les bords nets de l’aperçu. Les photos et les vidéos restent sans elles."
             ],
-            [
-              "Balance des blancs",
-              "Auto, préréglages ou kelvins sur une molette."
-            ],
+            ["Balance des blancs", "Auto, préréglages ou kelvins sur une molette."],
             [
               "Exposition",
               "ISO et temps de pose automatiques ou manuels. Lumière et EV utilisent toute la plage de correction de la caméra. Auto assombrit davantage les scènes sombres."
@@ -2287,22 +1691,13 @@
               "Réglage auto",
               "Un bouton du mode simple, ou un toucher sur l’aperçu, règle Lumière, Chaleur et Couleur pour la scène."
             ],
-            [
-              "Couleur",
-              "Une seule saturation pour la molette COLOR et le curseur Couleur."
-            ],
+            ["Couleur", "Une seule saturation pour la molette COLOR et le curseur Couleur."],
             [
               "Photo, vidéo et flash",
               "Photo déclenche au toucher sans attente supplémentaire de mise au point ni rafale ultérieure. Flash, RAW et repli matériel peuvent capturer plus tard. Maintenir lance une vidéo."
             ],
-            [
-              "Lieu et réglages",
-              "Chaque prise garde où et comment elle a été faite, en balises EXIF."
-            ],
-            [
-              "Taille des photos et vidéos",
-              "Les réglages choisissent la taille des photos et des vidéos."
-            ],
+            ["Lieu et réglages", "Chaque prise garde où et comment elle a été faite, en balises EXIF."],
+            ["Taille des photos et vidéos", "Les réglages choisissent la taille des photos et des vidéos."],
             [
               "Format photo et originaux",
               "WebP, JPEG, PNG ou RAW + JPEG, plus, au choix, l’original de l’appareil et une copie avec la seule couleur."
@@ -2319,14 +1714,8 @@
               "Photo raw",
               "Construit la photo à partir des images brutes du capteur jusqu’à l’appui, avec moins de bruit et plus de détails. Une pièce devant une fenêtre lumineuse reste claire. Activé par défaut."
             ],
-            [
-              "Codes QR",
-              "Un code dans l'aperçu reçoit un cadre et une pastille pour l'ouvrir."
-            ],
-            [
-              "Horloge",
-              "L’heure en haut à gauche, à la place de l’horloge du téléphone, loin des commandes."
-            ],
+            ["Codes QR", "Un code dans l'aperçu reçoit un cadre et une pastille pour l'ouvrir."],
+            ["Horloge", "L’heure en haut à gauche, à la place de l’horloge du téléphone, loin des commandes."],
             [
               "Galerie",
               "Partager ensemble les photos et vidéos sélectionnées. La miniature de la caméra se recharge après une suppression dans la galerie."
@@ -2335,30 +1724,18 @@
               "Plus",
               "Chaque mode Plus donne 3 prises gratuites : Astro, Lune, Pose longue, Macro, Mini, Mini vidéo, Ralenti et Accéléré. L’appareil affiche combien il en reste, et une prise gratuite reste dans la galerie. Un achat ouvre chaque mode sans limite et masque les publicités."
             ],
-            [
-              "Publicités",
-              "Une bannière sous la grille de la galerie. Un achat unique la retire."
-            ],
+            ["Publicités", "Une bannière sous la grille de la galerie. Un achat unique la retire."],
             [
               "Retoucher les photos",
               "L’éditeur partagé de Memories et Shuttrix recadre, pivote, dessine et ajoute des légendes. Enregistrer remplace le fichier, Enregistrer une copie écrit un nouveau JPEG."
             ],
-            [
-              "Démarrage rapide",
-              "Deux appuis sur le bouton marche ouvrent Shuttrix, même sur l'écran verrouillé."
-            ],
-            [
-              "Mises à jour",
-              "Un build hors store récupère sa nouvelle version sur GitHub."
-            ],
+            ["Démarrage rapide", "Deux appuis sur le bouton marche ouvrent Shuttrix, même sur l'écran verrouillé."],
+            ["Mises à jour", "Un build hors store récupère sa nouvelle version sur GitHub."],
             [
               "Rapports de bug",
               "Les réglages envoient le journal récent avec une note. Après un plantage, le démarrage suivant envoie le journal de ce moment."
             ],
-            [
-              "Langues",
-              "En 9 langues, selon le téléphone ou le navigateur."
-            ],
+            ["Langues", "En 9 langues, selon le téléphone ou le navigateur."],
             [
               "Lumière, flou et polices",
               "Exposition de −6 à +6 EV, teinte, ombres et hautes lumières. Flou de fond elliptique et effet de bascule avec zone nette réglable. Polices avec ou sans empattement et à chasse fixe. Les réglages de prise de vue sont exclus."
@@ -2374,10 +1751,7 @@
     "farnear": {
       "tagline": "Plus qu’un appel vidéo : passez du temps ensemble.",
       "lede": "Invitez vos proches par lien sans compte. Dessinez sur un tableau partagé, regardez des vidéos, échangez photos et documents, jouez ou donnez un cours.",
-      "links": [
-        "farnear.workbench-soft.com",
-        "App Store"
-      ],
+      "links": ["farnear.workbench-soft.com", "App Store"],
       "groups": [
         {
           "features": [
@@ -2389,10 +1763,7 @@
               "Appels par lien",
               "Un lien est la salle. La personne qui crée l’appel rejoint tout de suite. Les invités choisissent le micro, la caméra et la sortie audio."
             ],
-            [
-              "Reprendre un appel coupé",
-              "Un appel coupé réessaie 3 fois, puis propose Réessayer."
-            ],
+            ["Reprendre un appel coupé", "Un appel coupé réessaie 3 fois, puis propose Réessayer."],
             [
               "Revenir à l'appel",
               "Vous avez changé d'application ? Le lien reconnecte sans bouton, et l'accueil affiche « Revenir à l'appel »."
@@ -2453,14 +1824,8 @@
               "App iPhone",
               "La même app sur iPhone, avec les achats par l’App Store et la feuille de partage de l’iPhone. Elle est sur l’App Store."
             ],
-            [
-              "Langues",
-              "En 9 langues, selon le téléphone ou le navigateur."
-            ],
-            [
-              "Icône de l’app",
-              "Un portail téléphone en néon, sur Android et sur le web."
-            ],
+            ["Langues", "En 9 langues, selon le téléphone ou le navigateur."],
+            ["Icône de l’app", "Un portail téléphone en néon, sur Android et sur le web."],
             [
               "Scène d’appel",
               "L’appel remplit la fenêtre. Une tuile est grande, les autres sont dans une bande. Un appui épingle une tuile en grand. Les détails des appareils d’un autre participant permettent de changer son micro ou sa caméra."
@@ -2533,10 +1898,7 @@
               "Messages pendant l’appel",
               "Un bouton Messages envoie de courtes lignes qui arrivent même quand la vidéo ne passe pas."
             ],
-            [
-              "Bulles d’aide des boutons",
-              "Chaque bouton à icône affiche son nom au survol ou après un appui long."
-            ],
+            ["Bulles d’aide des boutons", "Chaque bouton à icône affiche son nom au survol ou après un appui long."],
             [
               "Fermer Farnear et retirer ses autorisations",
               "Un bouton marche-arrêt termine l’appel et la sonnerie. Dès Android 13, l’app retire aussi ses accès à la caméra, au micro et aux notifications."
@@ -2556,11 +1918,7 @@
     "skyaltar": {
       "tagline": "Découvrez le ciel à travers les cultures anciennes.",
       "lede": "Pointez votre téléphone vers le ciel pour identifier étoiles, planètes et constellations. Explorez leurs légendes et des thèmes illustrés accompagnés de musique d’ambiance.",
-      "links": [
-        "Ouvrir le ciel",
-        "Guide d’astrologie",
-        "App Store"
-      ],
+      "links": ["Ouvrir le ciel", "Guide d’astrologie", "App Store"],
       "groups": [
         {
           "features": [
@@ -2584,18 +1942,12 @@
               "Musique d’ambiance",
               "Chaque culture a son morceau calme, joué sur ses instruments anciens, et la Grèce la chanson « Sky Altar » de Lyrienne. Coupez la musique, ou jouez vos fichiers ou un dossier entier."
             ],
-            [
-              "Publicités et retrait",
-              "Les pubs restent hors du ciel. Un achat unique de $2.99 les retire."
-            ],
+            ["Publicités et retrait", "Les pubs restent hors du ciel. Un achat unique de $2.99 les retire."],
             [
               "Sky Altar Pro",
               "Un achat de 4,99 A$ ouvre 18 cultures de plus, votre propre musique, et chaque conseil d’Aujourd’hui et Compatibilité dans Vos étoiles. Les publicités disparaissent. Sans Pro, une culture Pro est gratuite chaque nuit, Aujourd’hui montre son premier conseil, et Compatibilité s’ouvre pour 3 couples."
             ],
-            [
-              "Langues de l’app",
-              "Les écrans et les noms des constellations en 9 langues."
-            ],
+            ["Langues de l’app", "Les écrans et les noms des constellations en 9 langues."],
             [
               "Mises à jour depuis GitHub",
               "L’app Android trouve une nouvelle version et l’installe. Les réglages ont « Rechercher des mises à jour »."
@@ -2627,64 +1979,23 @@
     "memoire": {
       "tagline": "Retenez durablement du vocabulaire en quelques minutes par jour.",
       "lede": "Apprenez l’anglais ou le russe par répétition espacée, avec images, audio et conversation. Ajoutez vos mots et synchronisez vos progrès.",
-      "links": [
-        "App Store"
-      ],
+      "links": ["App Store"],
       "groups": [
         {
           "features": [
-            [
-              "Séries de mots",
-              "De courtes séries : les mots à revoir d'abord, les nouveaux entre eux."
-            ],
-            [
-              "Façons de demander",
-              "Une carte demande le sens, le mot, ce qu'on a entendu ou l'orthographe."
-            ],
-            [
-              "Ajouter un mot",
-              "Tapez un mot et recevez des cartes avec traductions et exemples."
-            ],
-            [
-              "Images",
-              "Une carte montre la photo de l'article Wikipédia du mot."
-            ],
-            [
-              "Mots intégrés",
-              "Environ 8 000 mots anglais avec niveaux CECR et traductions russes."
-            ],
-            [
-              "Test de niveau",
-              "Jusqu'à 6 manches de oui ou non sur des mots vrais et inventés fixent le niveau."
-            ],
-            [
-              "Thèmes",
-              "14 thèmes comme l'informatique, le voyage, la cuisine et les mots d'enfants."
-            ],
-            [
-              "Rappels",
-              "Des notifications locales aux heures choisies, seulement s'il reste des mots."
-            ],
-            [
-              "Mes mots",
-              "Une liste de cartes avec recherche, étoiles et suppression."
-            ],
-            [
-              "Apparence et langue",
-              "Thèmes clair et sombre, et les écrans en 9 langues."
-            ],
-            [
-              "Pratique orale",
-              "Un chat sur une scène comme un café ou un entretien, au niveau de l'élève."
-            ],
-            [
-              "Synchro entre appareils",
-              "Les mêmes cartes sur téléphone, tablette et navigateur, liées par un code."
-            ],
-            [
-              "Widget d'accueil",
-              "Le nombre de mots en attente et un mot avec son sens."
-            ],
+            ["Séries de mots", "De courtes séries : les mots à revoir d'abord, les nouveaux entre eux."],
+            ["Façons de demander", "Une carte demande le sens, le mot, ce qu'on a entendu ou l'orthographe."],
+            ["Ajouter un mot", "Tapez un mot et recevez des cartes avec traductions et exemples."],
+            ["Images", "Une carte montre la photo de l'article Wikipédia du mot."],
+            ["Mots intégrés", "Environ 8 000 mots anglais avec niveaux CECR et traductions russes."],
+            ["Test de niveau", "Jusqu'à 6 manches de oui ou non sur des mots vrais et inventés fixent le niveau."],
+            ["Thèmes", "14 thèmes comme l'informatique, le voyage, la cuisine et les mots d'enfants."],
+            ["Rappels", "Des notifications locales aux heures choisies, seulement s'il reste des mots."],
+            ["Mes mots", "Une liste de cartes avec recherche, étoiles et suppression."],
+            ["Apparence et langue", "Thèmes clair et sombre, et les écrans en 9 langues."],
+            ["Pratique orale", "Un chat sur une scène comme un café ou un entretien, au niveau de l'élève."],
+            ["Synchro entre appareils", "Les mêmes cartes sur téléphone, tablette et navigateur, liées par un code."],
+            ["Widget d'accueil", "Le nombre de mots en attente et un mot avec son sens."],
             [
               "Publicités et suppression",
               "Une bannière et une pub plein écran sur Android. Un achat unique les retire. Une puce Retirer les pubs se trouve au-dessus de la bannière."
@@ -2724,30 +2035,15 @@
               "Bibliothèque facultative et recherche du NAS",
               "Trouve le NAS sur le réseau, il ne reste que l’identifiant, et permet de cocher ses partages. Les dossiers de films, séries, dessins animés, musique et livres audio sont facultatifs et alimentent la recherche."
             ],
-            [
-              "Reprise",
-              "Chaque fichier garde sa position, et la liste montre où vous en êtes."
-            ],
-            [
-              "Sous-titres et audio",
-              "Pistes intégrées et fichiers du même dossier, cyrillique compris."
-            ],
+            ["Reprise", "Chaque fichier garde sa position, et la liste montre où vous en êtes."],
+            ["Sous-titres et audio", "Pistes intégrées et fichiers du même dossier, cyrillique compris."],
             [
               "Commandes",
               "Des boutons libellés de saut de 5, 10 et 30 secondes sont distincts de la navigation entre chapitres et livres. Le passage au chapitre ou au livre précédent/suivant demande confirmation ; les sauts temporels sont immédiats. La vitesse, le mode aléatoire, la répétition et le volume local du lecteur sont mémorisés séparément du volume système."
             ],
-            [
-              "Mises à jour",
-              "Trouve les nouvelles versions sur GitHub au lancement ou dans Mises à jour."
-            ],
-            [
-              "Publicité",
-              "Une bannière sur l'accueil, avec un déblocage unique dans la version Play."
-            ],
-            [
-              "Langues",
-              "En 9 langues, selon le téléphone ou le navigateur."
-            ],
+            ["Mises à jour", "Trouve les nouvelles versions sur GitHub au lancement ou dans Mises à jour."],
+            ["Publicité", "Une bannière sur l'accueil, avec un déblocage unique dans la version Play."],
+            ["Langues", "En 9 langues, selon le téléphone ou le navigateur."],
             [
               "Tactile sur téléphone",
               "Touchez pour le panneau, double touche sur un côté pour sauter, glissez pour avancer, balayez pour la luminosité et le volume, et un verrou tactile."
@@ -2875,44 +2171,21 @@
     "property-trends": {
       "tagline": "Trouvez des quartiers abordables et suivez l’évolution des prix immobiliers.",
       "lede": "Comparez les prix de vente et loyers sur une carte d’Australie, filtrez par budget et type de bien, consultez les historiques et ouvrez les annonces.",
-      "links": [
-        "Ouvrir la carte"
-      ],
+      "links": ["Ouvrir la carte"],
       "groups": [
         {
           "features": [
-            [
-              "Carte des prix",
-              "Chaque banlieue colorée selon son prix de vente médian."
-            ],
-            [
-              "Filtres",
-              "Le type de bien et la période de la carte."
-            ],
-            [
-              "Annonces sur realestate.com.au",
-              "Des boutons ouvrent la même recherche sur realestate.com.au."
-            ],
-            [
-              "Fiche et historique",
-              "La médiane d'une banlieue, le nombre de ventes et un graphique sur les années."
-            ],
-            [
-              "Recherche",
-              "Trouve une banlieue par nom ou code postal et y emmène la carte."
-            ],
-            [
-              "Langues",
-              "En 9 langues, selon le téléphone ou le navigateur."
-            ],
+            ["Carte des prix", "Chaque banlieue colorée selon son prix de vente médian."],
+            ["Filtres", "Le type de bien et la période de la carte."],
+            ["Annonces sur realestate.com.au", "Des boutons ouvrent la même recherche sur realestate.com.au."],
+            ["Fiche et historique", "La médiane d'une banlieue, le nombre de ventes et un graphique sur les années."],
+            ["Recherche", "Trouve une banlieue par nom ou code postal et y emmène la carte."],
+            ["Langues", "En 9 langues, selon le téléphone ou le navigateur."],
             [
               "Loyers",
               "Chaque code postal de NSW, VIC, QLD, SA et TAS coloré selon le loyer hebdomadaire médian des nouveaux baux."
             ],
-            [
-              "Installer depuis le navigateur",
-              "La version web s'installe comme une app avec son icône."
-            ],
+            ["Installer depuis le navigateur", "La version web s'installe comme une app avec son icône."],
             [
               "Publicités et suppression",
               "Une bannière AdMob sous la carte sur Android. Un achat unique de 2,99 A$ la retire. Le site web n’affiche aucune publicité."
@@ -2932,10 +2205,7 @@
     "neurohop": {
       "tagline": "Des jeux neuropsychologiques pour les enfants de 2 à 12 ans, avec des consignes pas à pas.",
       "lede": "Une bibliothèque de jeux pour les parents et les spécialistes. Choisissez l’âge, le bloc cérébral selon Luria et l’objectif, comme l’attention ou la maîtrise de soi, et obtenez des jeux avec les étapes, le but et des façons de les rendre plus faciles ou plus difficiles.",
-      "links": [
-        "neurohop.workbench-soft.com",
-        "Politique de confidentialité"
-      ],
+      "links": ["neurohop.workbench-soft.com", "Politique de confidentialité"],
       "groups": [
         {
           "features": [
@@ -2947,18 +2217,12 @@
               "Page du jeu",
               "Chaque jeu en sections : âge, description, but, matériel, étapes, plus facile, plus difficile, variantes et conseils. Chaque jeu a son propre lien. Les textes des jeux sont en russe, les écrans en 9 langues."
             ],
-            [
-              "Jeux premium",
-              "Une carte premium affiche un cadenas. L’abonnement Workbench ouvre le jeu complet."
-            ],
+            ["Jeux premium", "Une carte premium affiche un cadenas. L’abonnement Workbench ouvre le jeu complet."],
             [
               "Jeu gratuit de la semaine",
               "Chaque semaine, un jeu premium s’ouvre sans connexion ni abonnement. Sa carte indique « Gratuit cette semaine », et sa page donne le jour où le suivant s’ouvre."
             ],
-            [
-              "Publicité",
-              "Des bannières AdMob dans l’appli et AdSense sur le site. L’abonnement les masque."
-            ],
+            ["Publicité", "Des bannières AdMob dans l’appli et AdSense sur le site. L’abonnement les masque."],
             [
               "Réglages et forfait Workbench",
               "Connexion Google, la langue, le forfait avec Acheter et Restaurer sur Android, les choix de confidentialité des pubs et Supprimer le compte."
@@ -2986,10 +2250,7 @@
     "tripforge": {
       "tagline": "Transformez quelques mots en itinéraire de voyage chiffré.",
       "lede": "Indiquez destinations, dates et voyageurs. Explorez vols, itinéraire, hôtels, voiture et dates moins chères, puis envoyez les lieux à Tick-a-Lot.",
-      "links": [
-        "tripforge.workbench-soft.com",
-        "App Store"
-      ],
+      "links": ["tripforge.workbench-soft.com", "App Store"],
       "groups": [
         {
           "features": [
@@ -3001,18 +2262,9 @@
               "Vols",
               "Les allers-retours les moins chers autour de la date, un calendrier des prix et des liens vers Aviasales et Google Flights."
             ],
-            [
-              "Lieux",
-              "Les incontournables et les coins secrets de chaque ville, filtrés par centres d’intérêt."
-            ],
-            [
-              "Vers Tickalot",
-              "Un appui envoie le voyage dans Tick-a-Lot, en liste de lieux et liste de bagages."
-            ],
-            [
-              "Réglages",
-              "La langue de l’app : celle du téléphone, ou l’une des 9."
-            ],
+            ["Lieux", "Les incontournables et les coins secrets de chaque ville, filtrés par centres d’intérêt."],
+            ["Vers Tickalot", "Un appui envoie le voyage dans Tick-a-Lot, en liste de lieux et liste de bagages."],
+            ["Réglages", "La langue de l’app : celle du téléphone, ou l’une des 9."],
             [
               "Publicités",
               "Une bannière et une publicité plein écran sur Android. Un achat unique Retirer les pubs les masque."
@@ -3025,10 +2277,7 @@
               "Pages du site pour la recherche",
               "Une page d’accueil par langue avec le formulaire, son titre, son aperçu et des données pour les moteurs, chacune dans le plan du site."
             ],
-            [
-              "Mode sombre",
-              "L’app et le site suivent le thème du téléphone ou du navigateur."
-            ],
+            ["Mode sombre", "L’app et le site suivent le thème du téléphone ou du navigateur."],
             [
               "Récupération des recherches et voyages enregistrés",
               "Une recherche en échec ne consomme pas le quota quotidien. Réessayez ou quittez pour libérer la réservation. La suppression d’un voyage demande confirmation ; un échec de stockage le conserve."
@@ -3044,18 +2293,9 @@
       "groups": [
         {
           "features": [
-            [
-              "Choix du dépôt",
-              "Une liste de chaque dossier git sous la racine."
-            ],
-            [
-              "Subreddits",
-              "Claude lit le dépôt et remplit les subs qui lui vont."
-            ],
-            [
-              "Trouver des fils",
-              "Claude Code trouve les fils auxquels le dépôt répond et rédige un commentaire."
-            ],
+            ["Choix du dépôt", "Une liste de chaque dossier git sous la racine."],
+            ["Subreddits", "Claude lit le dépôt et remplit les subs qui lui vont."],
+            ["Trouver des fils", "Claude Code trouve les fils auxquels le dépôt répond et rédige un commentaire."],
             [
               "Journal",
               "Une barre en bas note chaque clic, chaque étape et chaque ligne de Claude, avec l’heure et le résultat."
@@ -3072,58 +2312,22 @@
               "Exécutions et erreurs",
               "Chaque exécution montre son étape, une barre et le temps restant. Une erreur propose sa solution sous forme de bouton."
             ],
-            [
-              "Raccourcis",
-              "Chaque action principale a son raccourci, comme Ctrl+Entrée pour le bouton principal."
-            ],
-            [
-              "Ouvrir dans Chrome",
-              "Chrome ouvre le fil avec le commentaire saisi, prêt à publier."
-            ],
-            [
-              "Le publier pour moi",
-              "L'app tape le commentaire dans sa propre fenêtre Chrome et appuie sur Save."
-            ],
-            [
-              "Onglet publications",
-              "Rédige des posts sur les dépôts choisis dans les subs qui conviennent."
-            ],
-            [
-              "Captures et vidéos",
-              "Chaque post liste les médias du dossier de captures du dépôt."
-            ],
-            [
-              "Ouvrir un post",
-              "Chrome ouvre la page de publication du sub avec le post rempli."
-            ],
-            [
-              "Risque de ban",
-              "Une ligne évalue le prochain post, et chaque carte son sub."
-            ],
-            [
-              "Post pour testeurs",
-              "Un post qui cherche des testeurs pour une app Android d'une liste."
-            ],
-            [
-              "Dans Archon",
-              "L'onglet Reddit d'Archon affiche cette fenêtre dans un cadre."
-            ],
-            [
-              "Aide",
-              "Le bouton ? explique l’app, les raccourcis, le risque de ban et la configuration."
-            ],
+            ["Raccourcis", "Chaque action principale a son raccourci, comme Ctrl+Entrée pour le bouton principal."],
+            ["Ouvrir dans Chrome", "Chrome ouvre le fil avec le commentaire saisi, prêt à publier."],
+            ["Le publier pour moi", "L'app tape le commentaire dans sa propre fenêtre Chrome et appuie sur Save."],
+            ["Onglet publications", "Rédige des posts sur les dépôts choisis dans les subs qui conviennent."],
+            ["Captures et vidéos", "Chaque post liste les médias du dossier de captures du dépôt."],
+            ["Ouvrir un post", "Chrome ouvre la page de publication du sub avec le post rempli."],
+            ["Risque de ban", "Une ligne évalue le prochain post, et chaque carte son sub."],
+            ["Post pour testeurs", "Un post qui cherche des testeurs pour une app Android d'une liste."],
+            ["Dans Archon", "L'onglet Reddit d'Archon affiche cette fenêtre dans un cadre."],
+            ["Aide", "Le bouton ? explique l’app, les raccourcis, le risque de ban et la configuration."],
             [
               "Mises à jour",
               "L’app se met à jour seule depuis GitHub. Au démarrage et une fois par jour, elle propose Mettre à jour ou Plus tard, et n’installe que des builds signés."
             ],
-            [
-              "Langue",
-              "Les réglages ont une liste : la langue du système ou l'une des 9."
-            ],
-            [
-              "Liste des faits",
-              "Chaque fil publié ou ignoré, avec sa date."
-            ]
+            ["Langue", "Les réglages ont une liste : la langue du système ou l'une des 9."],
+            ["Liste des faits", "Chaque fil publié ou ignoré, avec sa date."]
           ]
         }
       ]
@@ -3159,14 +2363,8 @@
               "Une vidéo par chanson",
               "Créer une vidéo en boucle par chanson et, au choix, une vidéo réunissant les chansons."
             ],
-            [
-              "Installer et vérifier",
-              "Un script installe les outils, et un contrôle les vérifie."
-            ],
-            [
-              "Longue vidéo d'une playlist",
-              "Les chansons d'un dossier s'enchaînent en fondu sur un clip en boucle."
-            ],
+            ["Installer et vérifier", "Un script installe les outils, et un contrôle les vérifie."],
+            ["Longue vidéo d'une playlist", "Les chansons d'un dossier s'enchaînent en fondu sur un clip en boucle."],
             [
               "Nettoyage des artefacts IA",
               "Le build retire le souffle, l’éclat métallique et le grondement des chansons et garde les originaux."
@@ -3175,26 +2373,14 @@
               "Améliorer une chanson",
               "Une commande nettoie n’importe quelle chanson, rend la bande coupée par un encodeur avec perte et montre les deux spectrogrammes."
             ],
-            [
-              "Boucle sans raccord",
-              "Le clip joue à l'endroit puis à l'envers, et le saut de la fin disparaît."
-            ],
+            ["Boucle sans raccord", "Le clip joue à l'endroit puis à l'envers, et le saut de la fin disparaît."],
             [
               "Chapitres et miniature",
               "La description liste chaque chanson avec son début, et une miniature est créée."
             ],
-            [
-              "Mise en ligne planifiée",
-              "Une commande publie avec le label IA et une heure de sortie."
-            ],
-            [
-              "Texte de Claude",
-              "Claude écrit le titre et la description YouTube à partir des chansons."
-            ],
-            [
-              "Fond par ComfyUI",
-              "Un prompt dans le fichier du thème fait dessiner le fond par ComfyUI."
-            ],
+            ["Mise en ligne planifiée", "Une commande publie avec le label IA et une heure de sortie."],
+            ["Texte de Claude", "Claude écrit le titre et la description YouTube à partir des chansons."],
+            ["Fond par ComfyUI", "Un prompt dans le fichier du thème fait dessiner le fond par ComfyUI."],
             [
               "Vidéo ComfyStack et images du robot",
               "La tuile des clips anime la couverture avec LTX 2.3 dans un ComfyUI local, cale les lèvres sur chaque chanson, ferme la boucle avec Wan 2.2 et passe en 1080p avec SeedVR2. Sans couverture, un robot en dessine une sur Gemini, Google Flow, Krea ou SeaArt."
@@ -3230,10 +2416,7 @@
               "Tri par thème",
               "Les fichiers vont dans des dossiers par thème selon des règles, le reste dans un dossier de repli."
             ],
-            [
-              "Boîte mensuelle",
-              "Les éléments de Téléchargements de plus de 30 jours vont dans un dossier par mois."
-            ],
+            ["Boîte mensuelle", "Les éléments de Téléchargements de plus de 30 jours vont dans un dossier par mois."],
             [
               "Plans, déplacements et annulation",
               "Un essai à blanc écrit un plan modifiable, chaque déplacement va dans un journal, et l’annulation remet tout en place."
