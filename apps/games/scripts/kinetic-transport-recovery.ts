@@ -12,7 +12,11 @@ export async function transportGesture(page: Page, action: Action) {
   await closePanels(page);
   if (action === 'level') {
     page.once('dialog', (dialog) => void dialog.accept());
-    await page.locator('#level').selectOption('0');
+    await page.locator('#campaign-open').click();
+    const campaign = page.getByRole('dialog');
+    await campaign.getByRole('button', { name: 'Explore all levels and settings', exact: true }).click();
+    await campaign.getByLabel('Search campaign', { exact: true }).fill('Hamster express');
+    await campaign.locator('[data-campaign-mission="-2"]').click();
   } else await page.locator('#' + action).click();
 }
 
