@@ -18,6 +18,8 @@ Open **Power** and place a conveyor beneath a ball or crate. Rotate it so the ar
 
 The Pulse button sends a server-accepted HIGH signal for six simulation ticks (0.1 seconds), then returns LOW. During Pause, a press is queued and its duration starts on resume. Reset clears pending pulses. A SET/RESET latch can retain a pulse effect after the button returns LOW. Supported spatial timers and snapshots preserve in-progress signal state across recovery.
 
+The tick register starts LOW, samples its input after the circuit is evaluated, and publishes that value on the next tick. Place one in a feedback path to give the loop a one-tick delay. Snapshots preserve the next sample while the inspector shows the current output.
+
 The inspector shows the shared server-confirmed output; it does not activate a control optimistically. Shared switches and buttons have a per-run command limit. Stale run revisions and storage failures are rejected.
 
 ## Limits

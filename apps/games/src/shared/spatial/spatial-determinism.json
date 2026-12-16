@@ -1,5 +1,5 @@
 {
-  "engine": "kinetic-rapier3d-deterministic-0.21.0-v8",
+  "engine": "kinetic-rapier3d-deterministic-0.21.0-v9",
   "ticks": [60, 600, 3600],
   "hashes": {
     "fixture-0": ["965de355", "80a82cec", "b9d5d874"],
