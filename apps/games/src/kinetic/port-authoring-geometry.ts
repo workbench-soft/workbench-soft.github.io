@@ -1,9 +1,10 @@
-import { PARTS, type Part, type Space } from '../shared/machine.ts';
+import { PARTS, type Part } from '../shared/machine.ts';
 import { hoistPort, isHoist } from '../shared/machine-hoist-rules.ts';
 import { MAX_BELT_LENGTH, transmissionType } from '../shared/machine-transmission-rules.ts';
 import { rackPose } from '../shared/machine-rack-rules.ts';
 import { MAX_HOSE_LENGTH } from '../shared/machine-pneumatic-profile.ts';
 import { isRopeAnchor } from '../shared/machine-rope-rules.ts';
+import type { Space } from '../shared/machine-space.ts';
 import { wireDirection } from '../shared/machine-wires.ts';
 import { portDistance, portName } from './port-authoring-labels.ts';
 import { fill } from './i18n/define.ts';
