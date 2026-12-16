@@ -7,6 +7,7 @@ import { compileTunnel } from '../src/shared/machine-tunnel.ts';
 import { WALLED3D_MISSIONS } from '../src/shared/walled3d/missions.ts';
 import { closePanels, openPanel, paint, selectPart } from './kinetic-panel-smoke-support.ts';
 import { waitForPhase } from './kinetic-smoke-helpers.ts';
+import { openAuthoredMission } from './kinetic-authored-room-fixture.ts';
 
 const partIds = (page: Page) =>
   page
@@ -31,8 +32,7 @@ export async function walled3dSmoke(page: Page) {
   const socket = compileTunnel(puzzle.level.tunnels![0], true).sockets[0];
   const slot = AUTHORED.indexOf(puzzle);
   assert.ok(slot >= 0 && puzzle.level.space === 'spatial' && socket, 'Registered spatial tunnel mission with a niche');
-  page.once('dialog', (dialog) => void dialog.accept());
-  await page.locator('#level').selectOption(String(authoredId(slot)));
+  await openAuthoredMission(page, authoredId(slot), puzzle.level.title);
   await page.waitForFunction(
     (title) => document.getElementById('objective-title')?.textContent === title,
     puzzle.level.title,
