@@ -255,7 +255,7 @@
             ],
             [
               "Trier sur le NAS",
-              "Les fichiers choisis sur le NAS reçoivent leur nom et leur dossier datés, sur le NAS et dans l’index à la fois."
+              "Les fichiers choisis sur le NAS reçoivent leur nom et leur dossier datés, sur le NAS et dans l’index à la fois. Pendant le tri, la carte indique les dossiers traités. Dans la vérification, l’ancien chemin est rouge et le nouveau vert."
             ],
             [
               "Visionneuse",
