@@ -1318,6 +1318,10 @@ Acceptance and ownership boundaries:
   require verification. Historical solver execution and final W02 acceptance
   remain open.
 
+- W02/C04 regression coverage checks the separate authored revisions
+  -463 through -465 against their source recipes and exact role contracts.
+  The generic revision rule continues to reject ambiguous routes.
+
 W02 remains PARTIAL. Do not close #380 until the open normative criteria
 and relevant integration/production acceptance are verified.
 

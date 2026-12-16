@@ -1,8 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { AUTHORED, authoredId } from './machine-authored.ts';
+import { AUTHORED, authoredAt, authoredId } from './machine-authored.ts';
 import { exactLegacyVariant } from './machine-legacy-exact-variant.ts';
 
 const suffix = ' — exact route';
+const explicitRevisions = new Map([
+  [-165, -463],
+  [-314, -464],
+  [-315, -465],
+]);
 
 describe('W02 append-only exact legacy revisions', () => {
   it('covers every uniquely resolvable legacy route and records explicit exceptions', () => {
@@ -22,8 +27,10 @@ describe('W02 append-only exact legacy revisions', () => {
         continue;
       const variant = exactLegacyVariant(puzzle);
       if (!variant) {
-        if (variants.has(puzzle.level.title + suffix)) unexpectedVariants.push(puzzle.level.title + suffix);
-        unresolved.push(authoredId(index));
+        const id = authoredId(index);
+        if (!explicitRevisions.has(id) && variants.has(puzzle.level.title + suffix))
+          unexpectedVariants.push(puzzle.level.title + suffix);
+        unresolved.push(id);
         continue;
       }
       expect(variants.get(variant.level.title)).toEqual(variant);
@@ -36,5 +43,15 @@ describe('W02 append-only exact legacy revisions', () => {
     for (const title of ['Air-powered delivery', 'Valve-controlled lift', 'High-pressure supply']) {
       expect(AUTHORED.find((puzzle) => puzzle.level.title === title)?.level.goals[0].evidence).toBeDefined();
     }
+  });
+
+  it.each([...explicitRevisions])('relates ambiguous route %i to its authored revision %i', (sourceId, exactId) => {
+    const source = authoredAt(sourceId)!;
+    const exact = authoredAt(exactId)!;
+    expect(exact.level.title).toBe(source.level.title + suffix);
+    expect(exact.level.evidenceRoles?.length).toBeGreaterThan(0);
+    expect(exact.solution).toEqual(source.solution);
+    expect(exact.solutionWires).toEqual(source.solutionWires);
+    expect(exact.solutionEvents).toEqual(source.solutionEvents);
   });
 });
