@@ -249,7 +249,7 @@
             ],
             [
               "Ordenar en el NAS",
-              "Los archivos elegidos del NAS reciben su nombre y carpeta por fecha, en el NAS y en el índice a la vez. Mientras se ordenan, la tarjeta muestra las carpetas en proceso. En la revisión, la ruta anterior aparece en rojo y la nueva en verde."
+              "Los archivos elegidos del NAS reciben su nombre y carpeta por fecha, en el NAS y en el índice a la vez. Mientras se ordenan, la tarjeta muestra las carpetas en proceso. En la revisión, la ruta anterior aparece en rojo y la nueva en verde. Al ordenar un mes, las carpetas 2025/5 y 2025/05, por ejemplo, se unifican en 2025/05."
             ],
             [
               "Visor",

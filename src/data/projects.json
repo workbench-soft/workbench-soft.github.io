@@ -113,7 +113,7 @@
           },
           {
             "name": "Sort picked photos on the NAS",
-            "text": "Picked NAS files get their dated name and folder, on the NAS and in the index at once. The review shows old paths in red and new paths in green. While sorting, the Organize card names the source folders."
+            "text": "Picked NAS files get their dated name and folder, on the NAS and in the index at once. The review shows old paths in red and new paths in green. While sorting, the Organize card names the source folders. Sorting a month combines folders such as 2025/5 and 2025/05 under 2025/05."
           },
           {
             "name": "Viewer",

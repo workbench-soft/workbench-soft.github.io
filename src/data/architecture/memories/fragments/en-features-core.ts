@@ -25,7 +25,7 @@ const core: Arch['features'] = {
   'Import from Google Photos':
     'The Google Photos Picker API shows only the items the person picks. The app downloads them into the camera folder, and the upload takes them on.',
   'Sort picked photos on the NAS':
-    'The Rust folder rules plan a new folder and name per file. A WebDAV MOVE puts it there, and the phone index follows at once. The review shows old paths in red and new paths in green. While it runs, the Organize header names the source folders.',
+    'The Rust folder rules plan a new folder and name per file. A WebDAV MOVE puts it there, and the phone index follows at once. The review shows old paths in red and new paths in green. While it runs, the Organize header names the source folders. Sorting a month combines folders such as 2025/5 and 2025/05 under 2025/05.',
   Viewer:
     'expo-image shows the full photo over the cached thumbnail. expo-video streams videos from the NAS with range requests.',
   'Connect to the NAS':

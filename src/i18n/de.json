@@ -252,7 +252,7 @@
             ],
             [
               "Auf dem NAS sortieren",
-              "Gewählte NAS-Dateien bekommen Datumsnamen und Ordner, auf dem NAS und im Index zugleich. Während des Sortierens zeigt die Karte die bearbeiteten Ordner. In der Prüfung ist der alte Pfad rot und der neue grün."
+              "Gewählte NAS-Dateien bekommen Datumsnamen und Ordner, auf dem NAS und im Index zugleich. Während des Sortierens zeigt die Karte die bearbeiteten Ordner. In der Prüfung ist der alte Pfad rot und der neue grün. Beim Sortieren eines Monats werden Ordner wie 2025/5 und 2025/05 unter 2025/05 zusammengeführt."
             ],
             ["Betrachter", "Fotos und Videos im Vollbild, mit Wischen zum nächsten. Videos laufen direkt vom NAS."],
             [
