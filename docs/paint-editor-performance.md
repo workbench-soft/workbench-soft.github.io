@@ -1,5 +1,15 @@
 # Paint editor startup performance
 
+## P20 native Upscale views
+
+The fallback model list and result preview load on the first native Upscale
+update. Their views share one lazy entry. React renders the same state with
+its existing components. With the pinned esbuild and Node 24.24.0, the
+startup bundle decreased from 89,908 to 89,602 gzip bytes. The local bundle
+measurement leaves the existing 90,000-byte check in place.
+
+## Editor bundle baseline
+
 Measured on **2026-12-05, Australia/Sydney**, against local source revision `c50118619dac39f113695b596cf5b58f0aa49cf2`. This compares the saved pre-extraction editor adapter with the generated bundle, using the **same final static shell and runtime helpers**. It is a local browser measurement, not a PR, deployment or production-performance claim.
 
 Across 15 fresh browser contexts per variant, median editor readiness changed from **275.3 ms to 72.0 ms**. Startup JavaScript requests changed from **215 to 1**, and decoded JavaScript decreased by **48.0%**. All 30 samples initialized without errors and accepted a real brush stroke immediately after measurement.
