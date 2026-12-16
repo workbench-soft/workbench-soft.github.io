@@ -660,7 +660,7 @@
           },
           {
             "name": "Chord sheet",
-            "text": "Chord names in bars that light up with the song. Paste words with chords, and they line up with the song. When a matching studio recording is known, available timed lyrics take priority; the displayed chords follow the playing tab."
+            "text": "Chord names in bars that light up with the song. Paste words with chords, and they line up with the song. When a matching studio recording is known, available timed lyrics take priority; the displayed chords follow the playing tab. In fingerstyle tabs, the upper guitar melody can guide where each change falls on a sung syllable."
           },
           {
             "name": "Song upload",

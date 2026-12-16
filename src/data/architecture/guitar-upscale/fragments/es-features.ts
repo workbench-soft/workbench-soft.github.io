@@ -28,7 +28,7 @@ const features: Arch['features'] = {
   'Tab view':
     'Un módulo de diseño pasa las notas de una pista a trastes sobre cuerdas. Konva dibuja los compases y sigue el cabezal común.',
   'Chord sheet':
-    'El Worker trae las letras de sitios de acordes y de letras, pues bloquean las llamadas del navegador. La app pasa sus acordes al tono de la canción y cuadra cada línea en el tiempo. Para grabaciones de estudio conocidas, el servidor comprueba artista, título, álbum, duración y marcas de tiempo antes de la búsqueda habitual. El cliente actualiza las letras obtenidas anteriormente de forma automática y conserva las ediciones personales.',
+    'El Worker trae las letras de sitios de acordes y de letras, pues bloquean las llamadas del navegador. La app pasa sus acordes al tono de la canción y cuadra cada línea en el tiempo. Para grabaciones de estudio conocidas, el servidor comprueba artista, título, álbum, duración y marcas de tiempo antes de la búsqueda habitual. El cliente actualiza las letras obtenidas anteriormente de forma automática y conserva las ediciones personales. En las tablaturas de fingerstyle, la melodía aguda de la guitarra puede situar cada cambio en la sílaba cantada.',
   'Song upload':
     'Unos lectores pasan los archivos Guitar Pro y MIDI a notas en el navegador. Un archivo de audio busca su canción por el nombre, o unos modelos ONNX oyen sus acordes en el dispositivo.',
   'Find a song online':

@@ -28,7 +28,7 @@ const features: Arch['features'] = {
   'Tab view':
     'Un module de mise en page change les notes d’une piste en cases sur des cordes. Konva dessine les mesures et suit la tête de lecture commune.',
   'Chord sheet':
-    'Le Worker cherche les paroles sur des sites d’accords et de paroles, car ils bloquent les appels du navigateur. L’app transpose leurs accords dans la tonalité et cale chaque ligne sur le morceau. Pour les enregistrements studio identifiés, le serveur vérifie artiste, titre, album, durée et horodatages avant la recherche habituelle. Le client actualise les anciennes paroles récupérées automatiquement et conserve les modifications personnelles.',
+    'Le Worker cherche les paroles sur des sites d’accords et de paroles, car ils bloquent les appels du navigateur. L’app transpose leurs accords dans la tonalité et cale chaque ligne sur le morceau. Pour les enregistrements studio identifiés, le serveur vérifie artiste, titre, album, durée et horodatages avant la recherche habituelle. Le client actualise les anciennes paroles récupérées automatiquement et conserve les modifications personnelles. Dans les tablatures fingerstyle, la mélodie aiguë de la guitare peut indiquer sur quelle syllabe chantée placer chaque changement.',
   'Song upload':
     'Des lecteurs changent les fichiers Guitar Pro et MIDI en notes dans le navigateur. Un fichier audio cherche son morceau par son nom, ou des modèles ONNX entendent ses accords sur l’appareil.',
   'Find a song online':
