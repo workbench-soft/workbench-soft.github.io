@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Kinetic: enable switched hamster and motor wheels, narrow blowers and more switched magnets and repellers in 3D.
+
 - Kinetic: run the clock and five stateful circuit devices in 3D with snapshot recovery.
 
 - Kinetic: use tick registers and one-tick electrical feedback in 3D workshops, including snapshot recovery.

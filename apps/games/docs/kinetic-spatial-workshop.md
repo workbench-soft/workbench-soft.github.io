@@ -22,6 +22,8 @@ The tick register starts LOW, samples its input after the circuit is evaluated, 
 
 The 3D Power catalog also has a periodic clock, rising-edge detector, pulse generator, toggle latch, three-edge counter and debounce circuit. Timing pauses with the simulation and resumes from the snapshot.
 
+You can wire supported blowers, magnets, repellers and motor wheels in the 3D workshop. The motor rotates around its own axle, including when the part is tilted.
+
 The inspector shows the shared server-confirmed output; it does not activate a control optimistically. Shared switches and buttons have a per-run command limit. Stale run revisions and storage failures are rejected.
 
 ## Limits
