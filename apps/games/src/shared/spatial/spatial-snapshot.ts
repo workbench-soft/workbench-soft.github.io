@@ -7,6 +7,7 @@ import { spatialUpdater } from './spatial-updater.ts';
 import { spatialTerrainObserver } from './spatial-terrain-observer.ts';
 import { packSpatialSnapshot, unpackSpatialSnapshot } from './spatial-snapshot-format.ts';
 import { restoreSpatialStatefulRun } from './spatial-stateful-state.ts';
+import { restoreLightReceiverIndicators } from './spatial-light-receivers.ts';
 import { restoreSensorFlags } from './spatial-sensor-state.ts';
 import { restoreSignalExtras } from './spatial-signal-snapshot.ts';
 import { restoreSpatialTimerClock } from './spatial-timer-state.ts';
@@ -25,6 +26,7 @@ export function restoreSpatialSnapshot(items: Body[], bytes: Uint8Array, links: 
   world.timestep = STEP;
   const entries = previous.entries.map(({ model, body }) => ({ model, body: world.getRigidBody(body.handle) }));
   restoreSensorFlags(items, flags);
+  restoreLightReceiverIndicators(items);
   restoreSignalExtras(items, extras);
   restoreSpatialTimerClock(items, clock);
   restoreSpatialStatefulRun(items, memory);

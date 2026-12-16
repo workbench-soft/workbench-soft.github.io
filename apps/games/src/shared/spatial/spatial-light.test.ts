@@ -6,6 +6,7 @@ import { chooseCompatRapier } from './rapier-compat.ts';
 import { rapierCast, spatialPose } from './spatial-light.ts';
 import { traceSpatialLight } from './spatial-light-trace.ts';
 import { traceSpatialScene } from './spatial-light-scene.ts';
+import { restoreSpatialSnapshot, takeSpatialSnapshot } from './spatial-snapshot.ts';
 import { spatialSimulation, stepSpatial } from './spatial-world.ts';
 
 beforeAll(() => {
@@ -55,6 +56,19 @@ describe('G10 light in the spatial world (#1637)', () => {
     const items = run([torch, at('ball', 'steel', 300, 150)], 120);
     expect(items.find((item) => item.id === 'torch')!.switchOn).toBe(true);
     expect(run([torch], 120)[0]!.switchOn).toBeFalsy();
+  });
+
+  it('rewinds a flashlight that was lit after the checkpoint', () => {
+    const live = run([at('torch', 'flashlight', 100, 300), at('eye', 'lightSensor', 300, 300)], 2);
+    const dark = takeSpatialSnapshot(live);
+    live[0].switchOn = true;
+    stepSpatial(live);
+    expect(hasState(live, 'eye', 'on')).toBe(true);
+    restoreSpatialSnapshot(live, dark);
+    expect(live[0].switchOn).toBeUndefined();
+    expect(hasState(live, 'eye', 'on')).toBe(false);
+    stepSpatial(live);
+    expect(hasState(live, 'eye', 'on')).toBe(false);
   });
 
   it('reflects a beam out of the plane from a mirror turned in depth', () => {
