@@ -17,7 +17,9 @@ export async function startPaintServer({ instrumentWorker, port = 0 } = {}) {
     const path = new URL(req.url, 'http://localhost').pathname;
     const route =
       routes[path] ??
-      (built && /^\/_astro\/[A-Za-z0-9_.-]+\.js$/.test(path) ? [root + path, 'text/javascript'] : null) ??
+      (built && /^\/_astro\/[A-Za-z0-9_.-]+\.(?:js|css)$/.test(path)
+        ? [root + path, path.endsWith('.css') ? 'text/css' : 'text/javascript']
+        : null) ??
       (/^\/paint\/styles\/[a-z0-9-]+\.css$/.test(path) ? [root + path, 'text/css'] : null) ??
       (/^\/paint\/(?:modules\/|vendor\/idb\/)?[a-z0-9-]+\.js$/.test(path) ? [root + path, 'text/javascript'] : null);
     if (!route) {
