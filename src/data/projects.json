@@ -704,7 +704,7 @@
           },
           {
             "name": "Play panel",
-            "text": "Plays what is loaded, steps through it, shuffles songs and saves them. Swipe left on the current chord panel for the next chord, or right for the previous chord on a touch screen. The chord panel shows a fingering diagram above each chord. A ?song= link, or another app such as Lumiere Player, opens a song. Tap the volume button to open a vertical slider with mute and close controls. Switch between portrait lyrics and landscape chord diagrams without restarting the song. Landscape keeps the essential playback buttons visible, with more controls one tap away. Choose Auto rotate in fullscreen lyrics to follow the screen orientation, including upside down where supported."
+            "text": "Plays what is loaded, steps through it, shuffles songs and saves them. Swipe left on the current chord panel for the next chord, or right for the previous chord on a touch screen. The chord panel shows a fingering diagram above each chord. A ?song= link, or another app such as Lumiere Player, opens a song. Tap the volume button to open a vertical slider with mute and close controls. Switch between portrait lyrics and landscape chord diagrams without restarting the song. Landscape keeps the essential playback buttons visible, with more controls one tap away. Choose Auto rotate in fullscreen lyrics to follow the screen orientation, including upside down where supported. Hold the orientation button in fullscreen lyrics to choose Auto rotate, Landscape or Portrait."
           },
           {
             "name": "Easy and Pro mode",
