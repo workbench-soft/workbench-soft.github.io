@@ -4,6 +4,8 @@ This architecture MUST govern [the rollout specification](../specs/design-founda
 
 ## Architecture
 
+Product theme and brand adaptation MUST follow the [theme contract](../specs/design-theme-and-branding.md), including complete role maps, rendered contrast and cross-platform verification.
+
 - The system MUST separate primitive values, semantic roles, component roles and product patterns. Product code MUST consume semantic or component roles, not raw palette values or arbitrary dimensions.
 - The canonical token source MUST use the [DTCG 2025.10 format](https://www.w3.org/community/reports/design-tokens/CG-FINAL-format-20251028/) with typed values, aliases and explicit theme modes. Compatibility exports MUST be generated; the old untyped editable format MUST NOT return.
 - Platform packages MUST be generated deterministically from that source. Each release MUST contain an immutable version, source SHA, schema version, generated artifact checksums and migration notes. Builds MUST work offline after dependency resolution.
@@ -27,7 +29,13 @@ Each platform adapter MUST resolve aliases and theme modes from the same version
 
 ## Components and patterns
 
-- Each shared component MUST define purpose, anatomy, named variants, states, keyboard/touch/remote behavior, accessibility, token dependencies and usage guidance. Agents MUST choose an existing component and variant before inventing a local equivalent.
+Shared asset admission, versioning, deprecation and retirement MUST follow the [design governance contract](../specs/design-governance-lifecycle.md).
+
+The component and pattern catalog MUST follow the [catalog schema and generation contract](../specs/design-catalog-schema.md). Metadata is canonical in `design/catalog/`; generated indexes MUST travel with the immutable token snapshot.
+
+The normative visual and composition contract lives in [visual-language](../specs/design-visual-language.md); type roles and density profiles live in [typography-and-density](../specs/design-typography-density.md); motion timing and feedback live in [motion-and-feedback](../specs/design-motion-and-feedback.md); responsive containers and grid behavior live in [responsive-layout](../specs/design-responsive-layout.md); UI responsiveness and resource budgets live in [runtime-performance](../specs/design-runtime-performance.md); reusable screen-level composition lives in [interface-patterns](../specs/design-interface-patterns.md). These contracts MUST remain above product-specific composition and below the shared token/component contracts.
+
+- Each shared component MUST define purpose, anatomy, named variants, states, keyboard/touch/remote behavior, accessibility, token dependencies and usage guidance. State combinations MUST follow the [component state model](../specs/design-component-state-model.md). Agents MUST choose an existing component and variant before inventing a local equivalent.
 - Platform implementations MUST share the behavioral contract, not necessarily source code. Native controls SHOULD supply platform accessibility where suitable; web primitives SHOULD build on proven accessible primitives rather than duplicate focus, ARIA and keyboard handling.
 - Each component MUST keep machine-readable metadata and examples alongside its implementation. A generated searchable component catalog MUST expose available components, variants, examples, token roles and platform support; CI MUST fail on missing or stale metadata.
 - Product patterns MUST compose primitives (forms, toolbars, panels, dialogs, empty states, navigation, lists, media controls and editor overlays). A catalog MUST distinguish shared patterns from domain-specific features.
@@ -58,6 +66,8 @@ Each repository MUST keep its managed pointers synchronized from the canonical p
 - The consumer CI gate MUST enforce the same contract even if a person or agent ignores these pointers.
 
 ## Delivery and ratchet
+
+Every visual review MUST follow the [design review protocol](../specs/design-review-protocol.md), including exact-revision evidence and the severity rubric.
 
 - A shared design validation entry point MUST check source schema, alias resolution, semantic coverage, contrast, deterministic generation and version drift. Every applicable repo MUST run a stack-aware check in its existing main CI and publication gate.
 - Consumer checks MUST reject new raw UI values, noncanonical token sources, handwritten generated resources, unknown semantic roles, unauthorized overrides and missing component metadata. Existing debt MUST have a reviewed baseline that can only shrink; the baseline MUST NOT hide a new violation.
