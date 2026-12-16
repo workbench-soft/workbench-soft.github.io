@@ -3,6 +3,7 @@ import type { Body, Link } from '../machine.ts';
 import { rapier } from './rapier-load.ts';
 import type { SpatialEntry } from './spatial-body.ts';
 import { spatialFieldUpdater } from './spatial-fields.ts';
+import { spatialPoweredMotorUpdater } from './spatial-powered-motors.ts';
 import { spatialLightUpdater } from './spatial-light.ts';
 import { spatialSignalUpdater } from './spatial-signals.ts';
 
@@ -15,10 +16,12 @@ export function spatialUpdater(
   links: Link[],
 ) {
   const signals = spatialSignalUpdater(entries, items, links);
+  const motors = spatialPoweredMotorUpdater(entries, items);
   const fields = spatialFieldUpdater(entries, items);
   const light = spatialLightUpdater(rapier(), world, entries, items, colliders);
   return () => {
     signals();
+    motors();
     fields();
     light();
   };

@@ -1,6 +1,7 @@
 import { collisionProxy } from '../machine-body-contract.ts';
 import type { PartSpec } from '../machine-materials.ts';
 import { isStatefulSignal } from '../machine-stateful-kinds.ts';
+import { fieldProfile } from '../machine-field-force.ts';
 import { isLogicGate } from '../machine-logic-gates.ts';
 import { PARTS, type Blueprint, type Kind, type Link } from '../machine.ts';
 
@@ -50,7 +51,10 @@ export function spatialSupport(kind: Kind): SpatialSupport {
     spec.signal === 'setReset' ||
     spec.signal === 'button' ||
     spec.signal === 'register';
-  const actuator = kind === 'switchedFan' || kind === 'switchedMagnet' || kind === 'switchedBelt';
+  const actuator =
+    kind === 'switchedBelt' ||
+    (spec.signal === 'actuator' &&
+      (fieldProfile(kind) !== undefined || (spec.motor !== undefined && !spec.transmission)));
   const timer = spec.signal === 'timer';
   const supportedSignal = kind === 'sensor' || contact || circuit || actuator || timer;
   const planned = PLANNED.find(([key]) => {
