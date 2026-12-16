@@ -1,3 +1,4 @@
+import type { Space } from './machine-space.ts';
 import type { Link, Part } from './machine.ts';
 import { restoreHistoryLink } from './machine-history-link.ts';
 
@@ -9,9 +10,10 @@ export function validStoredConnection(
   level: number,
   link: Link,
   parts: readonly Part[],
+  space?: Space,
 ): boolean {
   if (!a || !b) return false;
-  const admitted = restoreHistoryLink(link, a, b, links, level, parts);
+  const admitted = restoreHistoryLink(link, a, b, links, level, parts, space);
   return (
     !!admitted &&
     admitted.type === link.type &&

@@ -24,6 +24,10 @@ After circuit evaluation, Rapier ray casts update the receivers for the next tic
 
 The anchored Rapier revolute joint of a signal-controlled gear or pulley uses the configured speed and torque. A low signal sets the motor’s torque limit to zero and leaves the joint free to turn. Recovery rebinds the same joint handle in the restored solver. [W16](../../../specs/kinetic-studio/14-spatial-3d.md)
 
+## Kinetic spatial transmissions
+
+The editor and simulator share the three-dimensional spacing and axle checks. Rapier filters contact only within directly meshed gear pairs. After each solver tick, each acyclic component projects angular speeds onto the radius ratios and transfers the reaction torque. The same graph is rebuilt on snapshot recovery from the saved links. The canvas projects gear lines and open-belt tangents from the current part poses. [W16](../../../specs/kinetic-studio/14-spatial-3d.md)
+
 ## Kinetic spatial powered motors
 
 After evaluating wires, the spatial updater sets the angular velocity of each switched kinematic motor along its local axle. An unpowered motor has zero angular velocity. Supported switched fields reuse the same signal and material checks as the existing spatial fan and magnet. [W16](../../../specs/kinetic-studio/14-spatial-3d.md)

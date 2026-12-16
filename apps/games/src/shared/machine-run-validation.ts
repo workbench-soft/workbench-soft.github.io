@@ -59,7 +59,8 @@ export function mechanicalRunIssue(design: Blueprint, level: number): string | u
     const a = parts.get(link.from);
     const b = parts.get(link.to);
     if (isTransmission(link)) {
-      if (!a || !b || transmissionType(a, b) !== link.type || !validSpacing(a, b)) return RUN_ISSUE.repairTransmission;
+      if (!a || !b || transmissionType(a, b) !== link.type || !validSpacing(a, b, design.space))
+        return RUN_ISSUE.repairTransmission;
       if (link.type === 'rack' && rackOccupied(a, b, drives)) return RUN_ISSUE.onePinion;
       if (closesTransmissionCycle(link.from, link.to, drives)) return RUN_ISSUE.cyclicTransmission;
       drives.push(link);

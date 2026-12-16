@@ -43,7 +43,7 @@ export function applyInsertFragment(design: Blueprint, level: number, value: unk
   for (const link of fragment.links) {
     const a = byId.get(link.from)!,
       b = byId.get(link.to)!;
-    if (!validStoredConnection(a, b, links, level, link, parts)) return false;
+    if (!validStoredConnection(a, b, links, level, link, parts, design.space)) return false;
     links.push(copyLink(link));
   }
   const groups = [...(design.groups ?? []), ...(fragment.groups ?? []).map(copyPartGroup)];

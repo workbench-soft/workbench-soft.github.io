@@ -36,7 +36,7 @@ export function applyHistoryPatch(design: Blueprint, level: number, patch: Histo
   for (const { value } of desiredLinks.toSorted((a, b) => a.index - b.index)) {
     const a = byId.get(value.from),
       b = byId.get(value.to);
-    const next = a && b && restoreHistoryLink(value, a, b, links, level, parts);
+    const next = a && b && restoreHistoryLink(value, a, b, links, level, parts, design.space);
     if (
       !next ||
       next.type !== value.type ||

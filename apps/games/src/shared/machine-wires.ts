@@ -1,3 +1,4 @@
+import type { Space } from './machine-space.ts';
 import { chooseWireRole, validNamedPort } from './machine-wire-roles.ts';
 import { closesCombinationalCycle } from './machine-circuit-validation.ts';
 import { LIMIT, PARTS, type Link, type Part } from './machine.ts';
@@ -43,6 +44,7 @@ export function makeConnection(
   id: string,
   parts: readonly Part[] = [a, b],
   targetPort?: Link['targetPort'],
+  space?: Space,
 ): Link | undefined {
   if (!validNamedPort('wire', targetPort) || a.id === b.id || !canConnect(links, level)) return undefined;
   const feedbackPair = a.kind === 'tickRegister' || b.kind === 'tickRegister';
@@ -61,9 +63,9 @@ export function makeConnection(
   const direction = wireDirection(a, b);
   if (isHoist(a) || isHoist(b)) return makeHoistLink(a, b, links, ropeBudget(level), id);
   if (!direction && (isRopeAnchor(a) || isRopeAnchor(b))) return makeRope(a, b, links, ropeBudget(level), id);
-  if (PARTS[a.kind].rack || PARTS[b.kind].rack) return transmissionLink(a, b, links, level, id);
+  if (PARTS[a.kind].rack || PARTS[b.kind].rack) return transmissionLink(a, b, links, level, id, space);
   if (transmissionType(a, b) || (PARTS[a.kind].transmission && PARTS[b.kind].transmission))
-    return transmissionLink(a, b, links, level, id);
+    return transmissionLink(a, b, links, level, id, space);
   if (direction) {
     if (links.filter((l) => l.type === 'wire').length >= wireBudget(level)) return undefined;
     const [from, to] = direction;

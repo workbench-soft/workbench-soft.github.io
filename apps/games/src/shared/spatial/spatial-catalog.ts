@@ -2,6 +2,7 @@ import { collisionProxy } from '../machine-body-contract.ts';
 import type { PartSpec } from '../machine-materials.ts';
 import { isStatefulSignal } from '../machine-stateful-kinds.ts';
 import { fieldProfile } from '../machine-field-force.ts';
+import { transmissionType, validSpacing } from '../machine-transmission-rules.ts';
 import { isLogicGate } from '../machine-logic-gates.ts';
 import { PARTS, type Blueprint, type Kind, type Link } from '../machine.ts';
 
@@ -38,7 +39,7 @@ const PLANNED: readonly (readonly [keyof PartSpec, PlannedReason])[] = [
   ['compliant', 'device'],
 ];
 /** Physical joints and the shared signal graph. */
-const READY_LINKS = new Set<Link['type']>([undefined, 'weld', 'rope', 'wire']);
+const READY_LINKS = new Set<Link['type']>([undefined, 'weld', 'rope', 'wire', 'gear', 'belt']);
 
 export function spatialSupport(kind: Kind): SpatialSupport {
   const spec = PARTS[kind];
@@ -83,6 +84,13 @@ export function spatialDesignIssue(design: Blueprint): SpatialIssue | undefined 
     const support = spatialSupport(part.kind);
     if (support.state === 'planned') return { part: part.id, reason: support.reason };
   }
-  const link = design.links.find((item) => !READY_LINKS.has(item.type));
+  const parts = new Map(design.parts.map((part) => [part.id, part]));
+  const link = design.links.find((item) => {
+    if (!READY_LINKS.has(item.type)) return true;
+    if (item.type !== 'gear' && item.type !== 'belt') return false;
+    const a = parts.get(item.from);
+    const b = parts.get(item.to);
+    return !a || !b || transmissionType(a, b) !== item.type || !validSpacing(a, b, 'spatial');
+  });
   return link && { link: link.id, reason: 'link' };
 }

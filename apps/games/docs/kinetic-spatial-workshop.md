@@ -30,6 +30,10 @@ Wire a switch to the laser in **Power** and aim the beam at a light sensor or so
 
 A switched gear or pulley uses the same wires. A high signal powers its axle. When the signal drops, the wheel coasts.
 
+## Transfer rotation between axles
+
+Place two gears or two pulleys with parallel axles and align their faces in the same plane. Mesh gears at their outer edges or leave a gap between pulleys. In **Connections**, select the two axle ports and connect them. The preview follows the parts in depth. Gear pairs reverse the direction of rotation. An open belt turns both pulleys in the same direction, with the larger pulley turning more slowly.
+
 The inspector shows the shared server-confirmed output; it does not activate a control optimistically. Shared switches and buttons have a per-run command limit. Stale run revisions and storage failures are rejected.
 
 ## Limits

@@ -36,7 +36,7 @@ export function portCandidate(
     [a, b],
     [b, a],
   ]) {
-    const link = makeConnection(start, end, design.links, level, 'port-preview', design.parts, role);
+    const link = makeConnection(start, end, design.links, level, 'port-preview', design.parts, role, design.space);
     if (!link) continue;
     const ports = resolveLinkPorts(link, parts);
     if (!ports) continue;

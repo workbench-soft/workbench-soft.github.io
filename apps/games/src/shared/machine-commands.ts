@@ -82,7 +82,7 @@ function applyRawEdit(design: Blueprint, level: number, msg: Command, makeId: ()
   } else if (msg.t === 'link') {
     const a = parts.find((p) => p.id === msg.from);
     const b = parts.find((p) => p.id === msg.to);
-    const link = a && b ? makeConnection(a, b, links, level, makeId(), parts, msg.targetPort) : undefined;
+    const link = a && b ? makeConnection(a, b, links, level, makeId(), parts, msg.targetPort, design.space) : undefined;
     if (link) {
       links.push(link);
       changed = true;

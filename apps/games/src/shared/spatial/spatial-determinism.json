@@ -1,5 +1,5 @@
 {
-  "engine": "kinetic-rapier3d-deterministic-0.21.0-v14",
+  "engine": "kinetic-rapier3d-deterministic-0.21.0-v15",
   "ticks": [60, 600, 3600],
   "hashes": {
     "fixture-0": ["965de355", "80a82cec", "b9d5d874"],
@@ -24,6 +24,7 @@
     "fixture-19": ["0e38cfcf", "e0319089", "dd9b1ce2"],
     "fixture-clock": ["046fc431", "abc7e8a2", "3b2ff9af"],
     "fixture-conveyor": ["90a1b9da", "91f3b94c", "f72ed647"],
-    "fixture-powered-rotors": ["e9555c62", "a9fc030e", "813f9988"]
+    "fixture-powered-rotors": ["e9555c62", "a9fc030e", "813f9988"],
+    "fixture-transmissions": ["7c5b38fc", "bb969da2", "4257c36d"]
   }
 }

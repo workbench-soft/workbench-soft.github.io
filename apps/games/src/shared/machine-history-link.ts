@@ -1,3 +1,4 @@
+import type { Space } from './machine-space.ts';
 import { LIMIT, type Link, type Part } from './machine.ts';
 import { makeConnection } from './machine-wires.ts';
 import { makeRope } from './machine-rope-rules.ts';
@@ -6,10 +7,18 @@ import { makeSpringLink } from './machine-spring-rules.ts';
 import { makeWeldLink } from './machine-weld-rules.ts';
 import { ropeBudget, springBudget, weldBudget } from './machine-inventory.ts';
 
-export function restoreHistoryLink(link: Link, a: Part, b: Part, links: Link[], level: number, parts: readonly Part[]) {
+export function restoreHistoryLink(
+  link: Link,
+  a: Part,
+  b: Part,
+  links: Link[],
+  level: number,
+  parts: readonly Part[],
+  space?: Space,
+) {
   const savedMechanical =
     link.type === undefined || link.type === 'rope' || link.type === 'weld' || isHoistType(link.type);
-  if (!savedMechanical) return makeConnection(a, b, links, level, link.id, parts, link.targetPort);
+  if (!savedMechanical) return makeConnection(a, b, links, level, link.id, parts, link.targetPort, space);
   if (
     link.targetPort !== undefined ||
     links.length >= LIMIT ||

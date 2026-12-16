@@ -38,7 +38,7 @@ export function restoreSpatialSnapshot(items: Body[], bytes: Uint8Array, links: 
   adoptSpatialWorld(items, {
     world,
     entries,
-    ...spatialSolver(world, entries),
+    ...spatialSolver(world, entries, items, previous.transmissionLinks, false),
     colliders: previous.colliders,
     links: previous.links,
     update: spatialUpdater(world, entries, items, previous.colliders, previous.links),

@@ -30,7 +30,8 @@ export function portAuthoringModel(
     source = sourcePort(s);
   const targets = first ? compatiblePortTargets(s) : [];
   const candidate = first && part && portCandidate(s.design, s.level, first.id, part.id, source, chosen);
-  const range = first && part && first.id !== part.id ? portRange(first, part, source, chosen) : undefined;
+  const range =
+    first && part && first.id !== part.id ? portRange(first, part, source, chosen, s.design.space) : undefined;
   const direction = candidate
     ? portName(candidate.ports.from.portId) + portDirection(candidate.link) + portName(candidate.ports.to.portId) + '. '
     : '';
