@@ -4,7 +4,9 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { updateMissionSelector } from './mission-selector-ui.ts';
 import type { EditorState } from './state.ts';
 
-vi.mock('./mission-level-text.ts', () => ({ missionTitle: (level: number) => level === -1 ? undefined : 'Level 1' }));
+vi.mock('./mission-level-text.ts', () => ({
+  missionTitle: (level: number) => (level === -1 ? undefined : 'Level 1'),
+}));
 vi.mock('./tutorial-browser-storage.ts', () => ({ readTutorialProgress: () => undefined }));
 vi.mock('./dom.ts', () => ({ el: () => document.getElementById('mission-selector')! }));
 
