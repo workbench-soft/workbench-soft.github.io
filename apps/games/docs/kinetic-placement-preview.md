@@ -154,8 +154,10 @@ compact part rail, native touch, durable room state, reload and Undo/Redo.
 A separate local scenario exercises the actual local campaign route with
 the offline flag emulated, IndexedDB, invalid release and retry, cancellation,
 commit, run controls and reload without a room socket. It checks that an
-unfinished gesture does not save. Offline asset delivery and physical-device
-evidence remain separate from test coverage.
+unfinished gesture does not save. After the timing samples, Chromium freezes
+the running page and restores it. The test checks that the app pauses once,
+reopens the same checkpoint after reload and resumes without changing the
+saved design. Offline asset delivery and physical devices need separate tests.
 
 The planar canvas owns movement through Pointer Events. It prevents the
 legacy cancelable touchmove default on the canvas only, so Chromium does not

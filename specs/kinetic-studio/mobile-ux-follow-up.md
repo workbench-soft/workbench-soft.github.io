@@ -436,3 +436,13 @@ and [Pages](https://github.com/workbench-soft/workbench-soft.github.io/actions/r
 all passed for that source SHA. This MUST be treated as a verified **automated
 KUX08 interruption slice**, not as physical iOS/Android multitouch acceptance,
 independent first-user testing or completion of the remaining KUX07–KUX10 gates.
+
+### KUX08 — возврат в локальную миссию
+
+- [x] После запуска симуляции заморозить страницу Chromium и вернуть её
+      в активное состояние. Проверить паузу, сохранённый чертёж и контрольную
+      точку в IndexedDB. После перезагрузки продолжить ту же попытку и
+      вернуться к редактированию без новой ревизии чертежа.
+
+Сценарий прошёл в Chromium на локальной сборке и на опубликованной версии
+`b1c1c379ec9ecb25cf0e01630f12b04c3f94a202`. Проверка на физических устройствах остаётся открытой.
