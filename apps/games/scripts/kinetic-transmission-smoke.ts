@@ -1,10 +1,11 @@
 import { selectPart } from './kinetic-panel-smoke-support.ts';
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
+import { chooseCuratedMission } from './kinetic-choose-curated-mission.ts';
 
 export async function transmissionSmoke(a: Page, b: Page) {
   a.once('dialog', (dialog) => void dialog.accept());
-  await a.locator('#level').selectOption('-19');
+  await chooseCuratedMission(a, -19);
   await b.waitForFunction(() => document.getElementById('objective-title')?.textContent === 'Reverse the rotation');
   const toggle = a.locator('#toggle-objective');
   if ((await toggle.getAttribute('aria-expanded')) === 'false') await toggle.click();
@@ -74,6 +75,6 @@ export async function transmissionSmoke(a: Page, b: Page) {
   await next.click();
   await a.locator('#victory').waitFor({ state: 'hidden' });
   await b.locator('#victory').waitFor({ state: 'hidden' });
-  await b.waitForFunction(() => (document.getElementById('level') as HTMLSelectElement).value === '-20');
+  await b.waitForFunction(() => document.getElementById('objective-title')?.textContent === 'Across the gap');
   assert.match((await b.locator('#campaign-progress').textContent()) ?? '', new RegExp(shared[0]));
 }
