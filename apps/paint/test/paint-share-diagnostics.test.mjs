@@ -27,18 +27,15 @@ test('retains the original timeout while reporting safe Share state', async () =
       return { allTextContents: async () => ['The project could not be shared.'] };
     },
   };
-  await assert.rejects(
-    waitForShareCompletion(page, dialog, ['POST', 'PUT']),
-    (error) => {
-      assert.equal(error.cause, timeout);
-      assert.match(error.message, /"busy":"true"/);
-      assert.match(error.message, /"pendingOperations":1/);
-      assert.match(error.message, /"writes":\["POST","PUT"\]/);
-      assert.match(error.message, /The project could not be shared/);
-      assert.doesNotMatch(error.message, /https:\/\/|Bearer|invite=/);
-      return true;
-    },
-  );
+  await assert.rejects(waitForShareCompletion(page, dialog, ['POST', 'PUT']), (error) => {
+    assert.equal(error.cause, timeout);
+    assert.match(error.message, /"busy":"true"/);
+    assert.match(error.message, /"pendingOperations":1/);
+    assert.match(error.message, /"writes":\["POST","PUT"\]/);
+    assert.match(error.message, /The project could not be shared/);
+    assert.doesNotMatch(error.message, /https:\/\/|Bearer|invite=/);
+    return true;
+  });
 });
 
 test('falls back when instrumentation is unavailable, without hiding failure', async () => {

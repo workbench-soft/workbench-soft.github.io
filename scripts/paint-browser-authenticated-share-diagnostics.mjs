@@ -17,10 +17,12 @@ export async function waitForShareCompletion(page, dialog, writes) {
       })
       .catch(() => null);
     const busy = await dialog.getAttribute('aria-busy').catch(() => null);
-    const alerts = await dialog.getByRole('alert').allTextContents().catch(() => []);
-    throw new Error(
-      'Authenticated Paint share did not settle: ' + JSON.stringify({ busy, status, writes, alerts }),
-      { cause },
-    );
+    const alerts = await dialog
+      .getByRole('alert')
+      .allTextContents()
+      .catch(() => []);
+    throw new Error('Authenticated Paint share did not settle: ' + JSON.stringify({ busy, status, writes, alerts }), {
+      cause,
+    });
   }
 }
