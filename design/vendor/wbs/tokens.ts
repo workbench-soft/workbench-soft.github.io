@@ -130,6 +130,20 @@ export const tokens = {
       "success": "#A9F3BA",
       "warning": "#FFDC9B",
       "danger": "#FFADB5"
+    },
+    "paintDark": {
+      "canvas": "#141310",
+      "surface": "#201E1B",
+      "raised": "#2A2722",
+      "text": "#F7F1E6",
+      "muted": "#B9B1A4",
+      "border": "#817461",
+      "accent": "#E5C88B",
+      "onAccent": "#211B11",
+      "focus": "#F7F1E6",
+      "success": "#A9F3BA",
+      "warning": "#FFDC9B",
+      "danger": "#FFADB5"
     }
   },
   "component": {

@@ -134,3 +134,19 @@
   --wbs-color-danger: #FFADB5;
 }
 
+[data-wbs-theme="paint-dark"] {
+  color-scheme: dark;
+  --wbs-color-canvas: #141310;
+  --wbs-color-surface: #201E1B;
+  --wbs-color-raised: #2A2722;
+  --wbs-color-text: #F7F1E6;
+  --wbs-color-muted: #B9B1A4;
+  --wbs-color-border: #817461;
+  --wbs-color-accent: #E5C88B;
+  --wbs-color-on-accent: #211B11;
+  --wbs-color-focus: #F7F1E6;
+  --wbs-color-success: #A9F3BA;
+  --wbs-color-warning: #FFDC9B;
+  --wbs-color-danger: #FFADB5;
+}
+
