@@ -1,3 +1,4 @@
+import type { UnitImpulseJoint } from '@dimforge/rapier3d-deterministic-compat';
 import { STEP, type Body, type Link } from '../machine.ts';
 import { rapier } from './rapier-load.ts';
 import { adoptSpatialWorld, spatialSimulation, writeBack } from './spatial-world.ts';
@@ -24,7 +25,11 @@ export function restoreSpatialSnapshot(items: Body[], bytes: Uint8Array, links: 
   const previous = spatialSimulation(items, links);
   const world = R.World.restoreSnapshot(solver);
   world.timestep = STEP;
-  const entries = previous.entries.map(({ model, body }) => ({ model, body: world.getRigidBody(body.handle) }));
+  const entries = previous.entries.map(({ model, body, rotor }) => ({
+    model,
+    body: world.getRigidBody(body.handle),
+    rotor: rotor ? (world.getImpulseJoint(rotor.handle) as UnitImpulseJoint) : undefined,
+  }));
   restoreSensorFlags(items, flags);
   restoreLightReceiverIndicators(items);
   restoreSignalExtras(items, extras);

@@ -52,6 +52,8 @@ export function spatialSupport(kind: Kind): SpatialSupport {
     spec.signal === 'register';
   const actuator =
     kind === 'switchedBelt' ||
+    kind === 'switchedGear' ||
+    kind === 'switchedPulley' ||
     spec.light?.mode === 'laser' ||
     (spec.signal === 'actuator' &&
       (fieldProfile(kind) !== undefined || (spec.motor !== undefined && !spec.transmission)));

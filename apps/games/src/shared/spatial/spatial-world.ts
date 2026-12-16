@@ -52,9 +52,9 @@ export function createSpatialWorld(items: Body[], links: Link[] = []): SpatialSi
     const body = world.createRigidBody(bodyDesc(R, model, spec));
     for (const desc of spatialColliders(R, model.kind, spec))
       colliders.set(world.createCollider(desc, body).handle, model);
-    connectSpatialMechanism(R, world, body, model, spec);
+    const rotor = connectSpatialMechanism(R, world, body, model, spec);
     bodies.set(model.id, body);
-    return { model, body };
+    return { model, body, rotor };
   });
   connectSpatialLinks(R, world, bodies, items, links);
   const doors = createSpatialTerrain(R, world, items);

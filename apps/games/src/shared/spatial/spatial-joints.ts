@@ -27,12 +27,23 @@ function drive(R: RapierApi, joint: UnitImpulseJoint, speed: number, force: numb
   joint.setMotorMaxForce(force);
 }
 
+export function spatialDriveTorque(model: Body, spec: PartSpec) {
+  return model.driveTorque ?? spec.driveTorque ?? ROTOR_TORQUE;
+}
+
 function rotor(m: Mechanism) {
   const { R, world, body, model, spec } = m;
-  const joint = world.createImpulseJoint(R.JointData.revolute(ORIGIN, ORIGIN, DEPTH_AXIS), axle(m, ORIGIN), body, true);
-  if (spec.drive === undefined || spec.signal === 'actuator') return;
-  const torque = model.driveTorque ?? spec.driveTorque ?? ROTOR_TORQUE;
-  drive(R, joint as UnitImpulseJoint, model.driveSpeed ?? spec.drive, torque);
+  const joint = world.createImpulseJoint(
+    R.JointData.revolute(ORIGIN, ORIGIN, DEPTH_AXIS),
+    axle(m, ORIGIN),
+    body,
+    true,
+  ) as UnitImpulseJoint;
+  if (spec.drive === undefined) return joint;
+  const torque = spatialDriveTorque(model, spec);
+  drive(R, joint, model.driveSpeed ?? spec.drive, torque);
+  if (spec.signal === 'actuator') joint.setMotorMaxForce(0);
+  return joint;
 }
 
 function pivot(m: Mechanism) {
