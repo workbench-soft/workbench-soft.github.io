@@ -20,6 +20,8 @@ The Pulse button sends a server-accepted HIGH signal for six simulation ticks (0
 
 The tick register starts LOW, samples its input after the circuit is evaluated, and publishes that value on the next tick. Place one in a feedback path to give the loop a one-tick delay. Snapshots preserve the next sample while the inspector shows the current output.
 
+The 3D Power catalog also has a periodic clock, rising-edge detector, pulse generator, toggle latch, three-edge counter and debounce circuit. Timing pauses with the simulation and resumes from the snapshot.
+
 The inspector shows the shared server-confirmed output; it does not activate a control optimistically. Shared switches and buttons have a per-run command limit. Stale run revisions and storage failures are rejected.
 
 ## Limits

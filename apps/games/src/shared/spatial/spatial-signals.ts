@@ -1,3 +1,5 @@
+import { isStatefulSignal } from '../machine-stateful-kinds.ts';
+import { statefulEvaluator } from '../machine-stateful-signals.ts';
 import { tickRegisters } from '../machine-register.ts';
 import { samplePulseButton } from '../machine-button-pulse.ts';
 import { signalReadRecorder } from '../machine-signal-evidence.ts';
@@ -7,6 +9,7 @@ import { PARTS, type Body, type Link } from '../machine.ts';
 import type { SpatialEntry } from './spatial-body.ts';
 import { spatialSupport } from './spatial-catalog.ts';
 import { spatialRegisterSamples } from './spatial-register-state.ts';
+import { spatialStatefulRun } from './spatial-stateful-state.ts';
 import { spatialSensorState } from './spatial-sensor-state.ts';
 import { spatialSetResetSources } from './spatial-set-reset.ts';
 import { tickTimer } from './spatial-timer-clock.ts';
@@ -24,10 +27,13 @@ export function spatialSignalUpdater(entries: SpatialEntry[], items: Body[], lin
   const { active, history, provenance } = spatialSensorState(items);
   const observeReads = signalReadRecorder(items, nodes);
   const clock = spatialTimerClock(items);
+  const run = spatialStatefulRun(items);
+  const evaluate = statefulEvaluator(run.memory);
   const registers = tickRegisters(nodes, spatialRegisterSamples(items));
   // The spatial clock stores remaining ticks directly, so the inspection epoch is zero.
   registerSignalInspection(items, () => ({ tick: 0, pending: clock }));
   return () => {
+    const tick = ++run.tick;
     for (const node of nodes) {
       const id = node.entry.model.id;
       if (node.kind !== 'register') observeReads(id, active);
@@ -40,7 +46,9 @@ export function spatialSignalUpdater(entries: SpatialEntry[], items: Body[], lin
             ? spatialSetResetSources(id, node.namedInputs, active)
             : node.kind === 'register'
               ? registers.output(id)
-              : activeInputs(node, active);
+              : isStatefulSignal(node.kind)
+                ? evaluate(node.kind, id, node.inputs, active, tick, PARTS[node.entry.model.kind].countTarget)
+                : activeInputs(node, active);
       const on = node.kind === 'timer' ? tickTimer(clock, timerDefinition(node.entry.model), !!sources) : !!sources;
       if (on && sources) {
         provenance.set(id, sources);

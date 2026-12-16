@@ -1,7 +1,7 @@
 import type { Body } from './machine.ts';
 import type { StatefulSignal } from './machine-stateful-kinds.ts';
 
-type Memory = {
+export type SignalMemory = {
   previous: boolean;
   streak: number;
   until: number;
@@ -9,11 +9,10 @@ type Memory = {
   on: boolean;
 };
 
-const initial = (): Memory => ({ previous: false, streak: 0, until: 0, count: 0, on: false });
+const initial = (): SignalMemory => ({ previous: false, streak: 0, until: 0, count: 0, on: false });
 
 // One evaluator per physical world; state is reconstructed by deterministic fixed-step replay.
-export function statefulEvaluator() {
-  const states = new Map<string, Memory>();
+export function statefulEvaluator(states = new Map<string, SignalMemory>()) {
   return (
     kind: StatefulSignal,
     id: string,
