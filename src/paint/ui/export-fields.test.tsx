@@ -8,6 +8,8 @@ const noop = () => {};
 describe('React export field presentation', () => {
   it('only renders controls that apply to the selected format', () => {
     const png = renderToStaticMarkup(<ExportFields values={initialExportValues} change={noop} scale={noop} />);
+    expect(png).toContain('class="wbs-checkbox"');
+    expect(png).toMatch(/<input[^>]*id="exportTransparent"[^>]*checked=""/);
     expect(png).not.toContain('id="exportQuality"');
     expect(png).not.toContain('id="exportBackground"');
     expect(png).not.toContain('data-scale=');
@@ -15,6 +17,7 @@ describe('React export field presentation', () => {
     const jpeg = renderToStaticMarkup(
       <ExportFields values={{ ...initialExportValues, mime: 'image/jpeg' }} change={noop} scale={noop} />,
     );
+    expect(jpeg).toMatch(/<input[^>]*id="exportTransparent"[^>]*disabled=""/);
     expect(jpeg).toContain('id="exportQuality"');
     expect(jpeg).toContain('id="exportBackground"');
     expect(jpeg).not.toContain('id="exportQualityOption"');

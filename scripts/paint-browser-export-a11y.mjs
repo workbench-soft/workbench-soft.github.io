@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { createPaintAudit } from './paint-browser-quality-audit.mjs';
+import { verifyTransparencyFocus, verifyTransparencyTarget } from './paint-browser-export-checkbox.mjs';
 
 async function withExportDialog(browser, url, axe, run) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
@@ -28,13 +29,14 @@ async function verifyQuality(dialog) {
 }
 
 async function verifyOpaqueBackground(dialog, audit, format) {
-  const transparency = dialog.getByRole('checkbox', { name: 'Preserve transparency' });
+  const { transparency, label } = await verifyTransparencyTarget(dialog);
   assert.equal(await transparency.isChecked(), true);
   await transparency.press('Space');
   assert.equal(await transparency.isChecked(), false);
+  await verifyTransparencyFocus(label);
   await dialog.getByLabel('Background', { exact: true }).waitFor();
   await audit(format + ' opaque export');
-  await transparency.press('Space');
+  await label.click();
   assert.equal(await transparency.isChecked(), true);
   assert.equal(await dialog.locator('#exportBackground').count(), 0);
   await audit(format + ' transparent export restored');
@@ -52,6 +54,7 @@ async function verifyLargeTextPresets(browser, url) {
       element.dir = 'rtl';
     });
     assert.ok(await dialog.evaluate((element) => element.scrollWidth <= element.clientWidth + 1));
+    await verifyTransparencyTarget(dialog);
     const presets = dialog.locator('.presets button');
     assert.equal(await presets.count(), 3);
     const targets = await presets.evaluateAll((buttons) =>
