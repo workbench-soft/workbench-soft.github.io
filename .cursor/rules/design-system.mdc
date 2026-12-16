@@ -1,0 +1,6 @@
+---
+description: Workbench Soft design-system rules and tools for the studio and games
+alwaysApply: true
+---
+
+Agents MUST load the design-system instructions in @AGENTS.md before UI work.

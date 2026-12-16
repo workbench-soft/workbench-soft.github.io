@@ -5,3 +5,5 @@
 - **Safety:** Never bypass GitHub-enforced required checks, required reviews, branch protection or security rules; report the exact blocker if merge is rejected.
 - **Verify afterward:** After merge, inspect main CI, AutoHeal, build, accessibility, real behavior and release; promptly merge fixes for failures.
 - **Publication:** Mandatory security, signing and production release gates remain binding. Never claim completion or deployment without evidence.
+
+- **Design tooling:** Before planning or editing UI, you MUST follow the design-system section of [AGENTS.md](../AGENTS.md), including its design-tools skill and snapshot verification.
