@@ -67,6 +67,12 @@ errors reach the person through stable codes mapped to catalogue keys.
 
 ## Changes
 
+### 2026-12-16 Localize the three exact-route mission revisions (W02/C04, W13)
+
+The ramp handoff and two chain workshops have titles in all 9 languages.
+Their descriptions and hints reuse the translations for the same source text
+in the original missions. The chain recipe invariant uses a diagnostic code.
+
 ### Release checks for guest recovery and edit history
 
 - Personal progress sync, owner recovery and invitation management use the
