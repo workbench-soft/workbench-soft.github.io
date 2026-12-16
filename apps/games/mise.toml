@@ -8,11 +8,17 @@ run = "pnpm dev"
 
 [tasks.check]
 description = "Lint, typecheck and test"
-run = "node ../../design/vendor/wbs/verify.mjs && pnpm lint && pnpm typecheck && pnpm test"
+run = "pnpm lint && pnpm typecheck && pnpm test"
+depends = ["design-check"]
+
+[tasks.design-check]
+description = "Check the shared design snapshot and Kinetic CSS baseline"
+run = "mise -C ../.. run design-check"
 
 [tasks.build]
 description = "Build the static site into dist/"
 run = "pnpm build"
+depends = ["design-check"]
 
 [tasks.preview]
 description = "Build, then serve dist/ and the Worker together on port 8787"
