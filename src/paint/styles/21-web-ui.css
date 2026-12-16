@@ -12,3 +12,9 @@
 .paint-export-dialog .wbs-checkbox input.wbs-checkbox-input:focus-visible {
   outline: none;
 }
+
+/* Preserve the English MIME name at the start of a long option in mirrored layouts. */
+.paint-export-dialog #exportFormat.wbs-select-input {
+  direction: ltr;
+  text-overflow: ellipsis;
+}

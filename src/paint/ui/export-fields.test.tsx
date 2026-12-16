@@ -6,6 +6,23 @@ import { initialExportValues } from './export-values';
 const noop = () => {};
 
 describe('React export field presentation', () => {
+  it('renders the native shared format picker with all existing controlled choices', () => {
+    for (const mime of ['image/png', 'image/jpeg', 'image/webp']) {
+      const markup = renderToStaticMarkup(
+        <ExportFields values={{ ...initialExportValues, mime }} change={noop} scale={noop} />,
+      );
+      expect(markup).toContain('data-variant="native-select"');
+      expect(markup).toContain('<label for="exportFormat" class="wbs-field-label">Format</label>');
+      const select = markup.match(/<select id="exportFormat"[^>]*>[\s\S]*?<\/select>/)?.[0];
+      expect(select).toContain('class="wbs-select-input"');
+      expect(select).toContain('<option value="" disabled="">Choose format</option>');
+      for (const option of ['image/png', 'image/jpeg', 'image/webp']) {
+        expect(select).toContain('<option value="' + option + '"' + (option === mime ? ' selected=""' : '') + '>');
+      }
+      expect(select).not.toContain('aria-invalid');
+    }
+  });
+
   it('renders the controlled aspect-ratio lock as a shared binary checkbox', () => {
     for (const lock of [true, false]) {
       const markup = renderToStaticMarkup(

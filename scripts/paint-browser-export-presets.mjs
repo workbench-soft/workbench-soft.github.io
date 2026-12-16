@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { verifyCheckboxTarget } from './paint-browser-export-checkbox.mjs';
+import { verifyFormatTarget } from './paint-browser-export-select.mjs';
 
 export async function verifyLargeTextPresets(browser, url) {
   const page = await browser.newPage({ viewport: { width: 320, height: 640 } });
@@ -15,6 +16,11 @@ export async function verifyLargeTextPresets(browser, url) {
       for (const button of element.querySelectorAll('.presets button')) button.style.letterSpacing = '2px';
     });
     assert.ok(await dialog.evaluate((element) => element.scrollWidth <= element.clientWidth + 1));
+    const format = await verifyFormatTarget(dialog, true);
+    await format.selectOption('image/jpeg');
+    assert.equal(await format.inputValue(), 'image/jpeg');
+    assert.ok(await dialog.evaluate((element) => element.scrollWidth <= element.clientWidth + 1));
+    await format.selectOption('image/png');
     await verifyCheckboxTarget(dialog, 'Preserve aspect ratio');
     await verifyCheckboxTarget(dialog, 'Preserve transparency');
     const presets = dialog.locator('.presets button');
