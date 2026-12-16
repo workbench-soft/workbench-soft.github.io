@@ -113,8 +113,6 @@ jobs:
           codesign --display --verbose=4 "$app" 2>&1 | grep '^Authority=Developer ID Application:'
           xcrun stapler validate "$app"
           grep -Fx 'url: https://github.com/workbench-soft/workbench-soft.github.io/releases/download/lumiere-desktop-mac-latest' "$app/Contents/Resources/app-update.yml"
-      # A build that crashes at start stops here, before it reaches the release.
-      - run: mise run launch-check release/mac-universal/Lumiere.app/Contents/MacOS/Lumiere
       # Pin the publisher separately so queued older app commits also publish safely.
       - name: Check out the verified desktop publisher
         if: env.CALENDAR_VERSION != '1'
@@ -136,3 +134,37 @@ jobs:
           else
             node .release-publisher/desktop/scripts/publish.ts mac
           fi
+
+  packaged-launch:
+    name: Diagnose launch of the published Mac app
+    needs: build
+    permissions:
+      contents: read
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: workbench-soft/lumiere-player
+          ref: ${{ env.SOURCE_SHA }}
+          token: ${{ secrets.CODE_STATS_TOKEN }}
+          persist-credentials: false
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
+        with:
+          cache: false
+          working_directory: desktop
+          install_args: node pnpm
+      - run: mise run install-deps
+      - name: Open the Mac app from its published DMG
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          volume=$(mktemp -d "$RUNNER_TEMP/lumiere-launch.XXXXXX")
+          mount="$volume/mount"
+          dmg="LumierePlayer-$VERSION-mac.dmg"
+          tag="lumiere-desktop-v$VERSION"
+          mkdir "$mount"
+          gh release download "$tag" --repo "$GITHUB_REPOSITORY" --pattern "$dmg" --dir "$volume"
+          hdiutil attach "$volume/$dmg" -readonly -nobrowse -mountpoint "$mount"
+          trap 'hdiutil detach "$mount"' EXIT
+          mise run launch-check "$mount/Lumiere.app/Contents/MacOS/Lumiere"
