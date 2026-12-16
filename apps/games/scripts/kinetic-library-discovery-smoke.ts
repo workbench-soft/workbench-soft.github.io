@@ -55,11 +55,12 @@ export async function libraryDiscoverySmoke(source: Page) {
     }
     await libraryShot(a, 'mission-exhausted');
     await libraryUnavailableTouch(b);
-    const level = await a.locator('#level').inputValue();
+    const mission = await a.locator('#current-mission').textContent();
+    assert.ok(mission, 'The current mission stays labelled');
     await a.locator('#save-status[data-status="saved"]').waitFor({ state: 'attached' });
     for (const page of [a, b]) {
-      assert.equal(await page.locator('#free-workshop, #level option[value="-1"]').count(), 0);
-      assert.equal(await page.locator('#level').inputValue(), level);
+      assert.equal(await page.locator('#free-workshop, #level').count(), 0);
+      assert.equal(await page.locator('#current-mission').textContent(), mission);
       await page.locator('#save-status[data-status="saved"]').waitFor({ state: 'attached' });
       await page.locator('#kinetic-home').click();
       await page.locator('[data-menu-mode="workshop"]').click();
