@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { chooseCuratedMission } from './kinetic-choose-curated-mission.ts';
 import type { Page } from 'playwright';
 import { until } from './kinetic-smoke-helpers.ts';
 import { paint, selectPart } from './kinetic-panel-smoke-support.ts';
@@ -60,7 +61,7 @@ export async function historyPhaseSmoke(a: Page, b: Page, watches: HistoryWatch[
 export async function historyMissionSmoke(a: Page, b: Page, watches: HistoryWatch[]) {
   console.log('History missions: replacing a mission clears both authors undo and redo stacks');
   a.once('dialog', (dialog) => void dialog.accept());
-  await a.locator('#level').selectOption('-19');
+  await chooseCuratedMission(a, -19);
   await until(() => watches.every((watch) => historyState(watch).level === -19), 'Both peers enter the new mission');
   for (const [index, page] of [a, b].entries()) {
     const view = historyView(watches[index]);

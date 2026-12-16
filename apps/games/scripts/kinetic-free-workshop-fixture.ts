@@ -16,10 +16,8 @@ export async function openFreeWorkshop(page: Page, base = page.url()) {
   await page.locator('#objective').waitFor({ state: 'detached' });
 }
 
-// Same-room mission transitions are intentionally absent from the focused menu layout.
-// Exercise the supported direct-room editor for tests of native level-change receipts,
-// undo/redo invalidation and delayed Paste cancellation; retain the private room and
-// normal invitation/authorization flow. The default helper still tests focused workshops.
+// Legacy direct-room layout still supports campaign testing, not an editor level picker.
+// Keep the original private room and normal invitation/authorization flow.
 export async function openMissionTransitionWorkshop(page: Page, base = page.url()) {
   await openFreeWorkshop(page, base);
   const url = new URL(page.url());
@@ -27,8 +25,8 @@ export async function openMissionTransitionWorkshop(page: Page, base = page.url(
   assert.equal((await page.goto(url.href))?.status(), 200);
   await connected(page);
   await page.locator('#save-status[data-status="saved"]').waitFor({ state: 'attached' });
-  await page.locator('#level').waitFor({ state: 'visible' });
-  assert.equal(await page.locator('#level').inputValue(), '-1');
+  await page.locator('#current-mission').waitFor({ state: 'visible' });
+  assert.equal(await page.locator('#level, #free-workshop').count(), 0);
 }
 
 export async function joinFreeWorkshop(owner: Page, peer: Page) {
