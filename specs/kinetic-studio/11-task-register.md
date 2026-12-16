@@ -15,7 +15,7 @@
 
 - KUX09 — PARTIAL: [#1996](https://github.com/workbench-soft/workbench-soft.github.io/pull/1996), [Render Quality 49236903722](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49236903722), [raw headless evidence](../../apps/games/docs/evidence/kinetic-kux09-render-9b388078.json); трёхкратный CI matrix и физические профили ещё требуют подтверждения.
 
-- KUX10 — PARTIAL: full Chromium/Firefox/WebKit matrix passed on `92e3b1f5`; #2279/#2280 merged to address Games release blockers. Exact-source final CI, deploy, real devices and independent C02 playtest remain OPEN. [Evidence](mobile-ux-follow-up.md#kux10--browser-matrix-and-release-blockers-2026-12-15).
+- KUX10 — PARTIAL: exact-source Chromium/Firefox/WebKit, Games checks and production HTTP passed on `9300b471`. The local Worker passed 2/4/12 sockets. Physical devices, independent C02 playtest, assistive technology, real-device measurements, final screenshot review, live load/recovery and external AutoHeal evidence remain OPEN. [Evidence](mobile-ux-follow-up.md#kux10--automated-release-gate-2026-12-16).
 
 ## 1. Основные пакеты W01–W15
 
