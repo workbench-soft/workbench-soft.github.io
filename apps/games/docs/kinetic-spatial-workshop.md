@@ -26,6 +26,8 @@ The 3D Power catalog also has a periodic clock, rising-edge detector, pulse gene
 
 You can wire supported blowers, magnets, repellers and motor wheels in the 3D workshop. The motor rotates around its own axle, including when the part is tilted.
 
+Wire a switch to the laser in **Power** and aim the beam at a light sensor or solar panel. A mirror can redirect the beam into depth. Connect the receiver to the next part in the circuit.
+
 The inspector shows the shared server-confirmed output; it does not activate a control optimistically. Shared switches and buttons have a per-run command limit. Stale run revisions and storage failures are rejected.
 
 ## Limits

@@ -52,13 +52,15 @@ export function spatialSupport(kind: Kind): SpatialSupport {
     spec.signal === 'register';
   const actuator =
     kind === 'switchedBelt' ||
+    spec.light?.mode === 'laser' ||
     (spec.signal === 'actuator' &&
       (fieldProfile(kind) !== undefined || (spec.motor !== undefined && !spec.transmission)));
   const timer = spec.signal === 'timer';
-  const supportedSignal = kind === 'sensor' || contact || circuit || actuator || timer;
+  const supportedSignal = kind === 'sensor' || contact || circuit || actuator || timer || spec.light?.mode === 'sensor';
   const planned = PLANNED.find(([key]) => {
     if (supportedSignal && (key === 'signal' || key === 'sensorMode')) return false;
     if (timer && key === 'timerTicks') return false;
+    if (spec.light?.mode === 'sensor' && key === 'remoteSensor') return false;
     return spec[key] !== undefined && spec[key] !== false;
   });
   return planned ? { state: 'planned', reason: planned[1] } : { state: 'ready' };
