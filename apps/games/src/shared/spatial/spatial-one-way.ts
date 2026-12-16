@@ -31,7 +31,7 @@ function allowsContact(guide: ReturnType<typeof pose>, cargo: Cargo) {
 export function spatialSolver(world: World, entries: SpatialEntry[], items: Body[], links: Link[], validate = true) {
   const R = rapier();
   const events = new R.EventQueue(true);
-  const { installed, meshes, project } = spatialTransmissionSolver(entries, items, links, validate);
+  const { installed, meshes, update, project } = spatialTransmissionSolver(entries, items, links, validate);
   const guides = new Map<number, ReturnType<typeof pose>>();
   for (const { model, body } of entries) {
     if (!PARTS[model.kind].oneWay) continue;
@@ -60,6 +60,7 @@ export function spatialSolver(world: World, entries: SpatialEntry[], items: Body
         const body = collider.parent();
         if (body?.isDynamic()) cargo.set(collider.handle, { ...pose(collider), velocity: body.linvel() });
       });
+    update();
     world.step(events, guides.size || meshes.size ? hooks : undefined);
     if (installed.length) project();
   };

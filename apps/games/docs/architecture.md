@@ -26,7 +26,7 @@ The anchored Rapier revolute joint of a signal-controlled gear or pulley uses th
 
 ## Kinetic spatial transmissions
 
-The editor and simulator share the three-dimensional spacing and axle checks. Rapier filters contact only within directly meshed gear pairs. After each solver tick, each acyclic component projects angular speeds onto the radius ratios and transfers the reaction torque. The same graph is rebuilt on snapshot recovery from the saved links. The canvas projects gear lines and open-belt tangents from the current part poses. [W16](../../../specs/kinetic-studio/14-spatial-3d.md)
+The editor and simulator share the three-dimensional spacing and axle checks. Rapier filters contact only within directly meshed gear pairs. After each solver tick, each acyclic component projects angular speeds onto the radius ratios and transfers the reaction torque. Signal-controlled clutches join or split the rigid components. Friction clutches couple these components with a capped impulse per belt, using the inertia and ratio of the attached axles. The solver rebuilds the active graph from the saved links and signal flags on snapshot recovery. The canvas projects gear lines and open-belt tangents from the current part poses. [W16](../../../specs/kinetic-studio/14-spatial-3d.md)
 
 ## Kinetic spatial powered motors
 
