@@ -1,9 +1,17 @@
 /* Export size presets wrap before they exceed the bounded dialog. */
 #exportDialog .presets {
   flex-wrap: wrap;
+  align-items: stretch;
   gap: var(--wbs-layout-control-gap);
 }
 #exportDialog .presets button {
-  flex: 1 1 auto;
+  flex: 1 1 0;
+  min-inline-size: max(var(--wbs-size-control-minimum), min(3em, calc((100% - var(--wbs-layout-control-gap)) * 0.34)));
   min-block-size: var(--wbs-size-control-minimum);
+  padding-inline: var(--wbs-spacing-xs);
+  overflow-wrap: anywhere;
+}
+/* Original is longer than the percentage presets; keep the first two in one row even with larger glyphs. */
+#exportDialog .presets button:nth-child(2) {
+  min-inline-size: max(var(--wbs-size-control-minimum), min(5em, calc((100% - var(--wbs-layout-control-gap)) * 0.64)));
 }
