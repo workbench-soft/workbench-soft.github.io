@@ -1288,6 +1288,16 @@ Acceptance and ownership boundaries:
   browser catalogue failure 48700664701 timed out in the W18 depth smoke;
   it does not fail the Games deployment.
 
+- W02-C04-ZONES (2026-12-16): focused regression assertions for the
+  already-published `Two independent bounce paths` exact-route mission.
+  The tests pin historical mission -5, public/private role parity, distinct
+  left/right initial bindings after movement, rejection of missing or
+  duplicate-zone placements, and authoritative reference victory. This
+  does not add another mission or change published IDs, rules or credits.
+  Formatter/linter execution was unavailable in this session. Exact-source
+  CI and release evidence must still be checked; the four historically
+  ambiguous missions and historical solver support remain open.
+
 W02 remains PARTIAL. Do not close #380 until the open normative criteria
 and relevant integration/production acceptance are verified.
 
