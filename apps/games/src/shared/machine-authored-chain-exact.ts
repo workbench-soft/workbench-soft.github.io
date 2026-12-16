@@ -4,7 +4,7 @@ import type { Authored } from './machine-puzzle-builder.ts';
 // Four distinct initial bead placements keep the historic chain solution intact.
 function exactChain(puzzle: Authored): Authored {
   const next = structuredClone(puzzle);
-  if (next.solution.length !== 4) throw Error('Expected four reference chain beads');
+  if (next.solution.length !== 4) throw Error('invalid-reference-chain-size');
   next.level.title += ' — exact route';
   next.level.goals[0].viaIds = ['role-chain-4'];
   next.level.evidenceRoles = next.solution.map((part, index) => ({
