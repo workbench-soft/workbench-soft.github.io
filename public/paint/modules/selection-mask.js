@@ -4,14 +4,17 @@ export function selectionFeatherRadius(value) {
 }
 export function compositeSelection(mask, context, draw, mode, radius, makeCanvas, feather) {
   context.save();
-  if (mode === 'replace') context.clearRect(0, 0, mask.width, mask.height);
-  context.globalCompositeOperation = mode === 'subtract' ? 'destination-out' : 'source-over';
-  if (radius > 0) {
-    const operand = makeCanvas();
-    operand.width = mask.width;
-    operand.height = mask.height;
-    draw(operand.getContext('2d'));
-    context.drawImage(feather(operand, radius), 0, 0);
-  } else draw(context);
-  context.restore();
+  try {
+    if (mode === 'replace') context.clearRect(0, 0, mask.width, mask.height);
+    context.globalCompositeOperation = mode === 'subtract' ? 'destination-out' : 'source-over';
+    if (radius > 0) {
+      const operand = makeCanvas();
+      operand.width = mask.width;
+      operand.height = mask.height;
+      draw(operand.getContext('2d'));
+      context.drawImage(feather(operand, radius), 0, 0);
+    } else draw(context);
+  } finally {
+    context.restore();
+  }
 }
