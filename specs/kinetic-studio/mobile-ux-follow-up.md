@@ -310,6 +310,39 @@ Include the suggestion rail in measured context blockers, invalidate on rail
 resize and assert whole-toolbar clearance. Fresh visual evidence is required;
 this does not close physical or independent playtest acceptance.
 
+### KUX10 — automated release gate, 2026-12-16
+
+**Verified scope:** main revision `9300b47151aa047ee86c4f0fd19076cbf9408083`. KUX10 and W15 remain PARTIAL.
+
+- **Browser matrix:** [local Worker Chromium](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49927766406)
+  passed all five shards (mobile-ux, editor, authoring, catalogue and collaboration).
+  [Firefox and WebKit](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49927766389)
+  passed the W04 cross-engine checks.
+- **Regression recovery:** [#2519](https://github.com/workbench-soft/workbench-soft.github.io/pull/2519),
+  [#2520](https://github.com/workbench-soft/workbench-soft.github.io/pull/2520),
+  [#2521](https://github.com/workbench-soft/workbench-soft.github.io/pull/2521),
+  [#2523](https://github.com/workbench-soft/workbench-soft.github.io/pull/2523)
+  and [#2525](https://github.com/workbench-soft/workbench-soft.github.io/pull/2525)
+  restored the current mission and inspector fixtures without dropping the scenario assertions.
+  The [catalogue job](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49927766406/job/153882978874)
+  passed both chain lessons (-314 and -315, four ropes each) after the earlier timeout.
+  The [collaboration job](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49927766406/job/153882979392)
+  verified 2/4/12 sockets, stalled-client isolation, legacy compatibility, reconnect,
+  private recovery and viewer isolation against the local Worker. This is not a production load test.
+- **Games checks:** [run 49927768355](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49927768355)
+  passed site lint, Edge and Games checks. [Games check](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49927768355/job/153883377866)
+  recorded 1028 test files passed and 6393 tests passed, 1 skipped.
+- **Production:** [deploy job](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49927768355/job/153883377979)
+  built and deployed Games to Cloudflare (version `e2e3aded-1c2e-455c-a4e9-72119631c736`).
+  The remote HTTP smoke returned release `9300b47151aa047ee86c4f0fd19076cbf9408083` at
+  `https://games.workbench-soft.com`, matching the browser and Games checks.
+  This deploy verification did not open live rooms.
+- **Remaining gates:** AutoHeal is external and its execution is not visible in GitHub.
+  Physical Android/iOS, assistive technology, real-device measurements,
+  independent C02 first-mission playtest, final screenshot review (including
+  the 844×390 toolbar) and production 2/4/12 load/recovery remain open.
+  Recheck the automated gate after relevant runtime changes; do not close KUX10 or W15.
+
 ## 6. KUX11 — Дополнительная эргономика (P1)
 
 Брать после KUX07–KUX10 и только при подтверждённой необходимости
