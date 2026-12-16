@@ -129,10 +129,10 @@ acceptance gates pass.
   `51e86359193438c7b6c854f653744f49926f00db`). Focused checks exercise cancel,
   no-op, one commit, stale targets and retry. Paint service and large canvas
   endurance passed; full browser and publication verification remain open.
-- R02.3 / R07 — Pending: connect the transaction to active-layer identity,
-  selection, document revision, permissions and existing history, using the
-  editor's guarded layer commit contract. Regenerate the compiled editor and
-  test exact undo/redo, rejected commits, layer changes and recovery.
+- R02.3 / R07 — The compiled local editor uses the guarded layer commit
+  contract. The browser regression checks exact Undo/Redo and recovery after
+  a real Apply. Actual editor rejection and layer-change cases and shared
+  admission remain open.
 - R02.4 / R06 — Pending: connect pointer/pen/touch strokes, the four modes,
   size/strength/feather, comparison and Apply/Cancel controls. Preserve existing
   navigation and accessibility; coordinate with the retouch palette PR.

@@ -20,6 +20,7 @@ import { verifyLiquifyPreviewDom } from './paint-browser-liquify-dom.mjs';
 import { verifyLiquifyMountedPreview } from './paint-browser-liquify-mount.mjs';
 import { verifyLiquifyMountedSession } from './paint-browser-liquify-session.mjs';
 import { verifyLiquifyEditorPort } from './paint-browser-liquify-port.mjs';
+import { verifyLiquifyEditorHistory } from './paint-browser-liquify-editor-history.mjs';
 
 const require = createRequire(join(process.env.PAINT_BROWSER_TOOLS, 'package.json'));
 const { chromium } = require('playwright');
@@ -34,6 +35,7 @@ try {
   const { page, errors } = await bootstrapPaintPage(browser, url);
   await verifyPaintShell(page);
   await verifyLiquifyEditorPort(page);
+  await verifyLiquifyEditorHistory(browser, url);
   await verifyLiquifyRasterHistory(page);
   await verifyLiquifyPreviewDom(browser);
   await verifyLiquifyMountedPreview(browser);
