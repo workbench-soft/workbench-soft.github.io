@@ -24059,5 +24059,54 @@
         "kind": "dynamite"
       }
     ]
+  },
+  {
+    "title": "Continuous downhill handoff — exact route",
+    "description": "Guide the brass ball across both ramps in order and into the lower receiver. Neither ramp may be skipped.",
+    "hint": "A rolling ball needs a continuous downhill route.",
+    "difficulty": "Foundation",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 210,
+        "y": 132,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "kind": "deliver",
+        "id": "challenge-ball",
+        "x": 395,
+        "y": 277,
+        "via": ["ramp", "ramp"],
+        "viaIds": ["role-entry", "role-exit"]
+      }
+    ],
+    "budget": 2,
+    "inventory": {
+      "ramp": 2
+    },
+    "evidenceRoles": [
+      {
+        "id": "role-entry",
+        "kind": "ramp",
+        "zone": {
+          "x": 220,
+          "y": 220,
+          "radius": 45
+        }
+      },
+      {
+        "id": "role-exit",
+        "kind": "ramp",
+        "zone": {
+          "x": 348,
+          "y": 282,
+          "radius": 45
+        }
+      }
+    ]
   }
 ]
