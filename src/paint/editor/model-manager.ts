@@ -1,13 +1,10 @@
+import { withNativeUpscaleView } from './upscale-native-view.js';
 import type { UpscaleModelRow, UpscaleModelState } from '../ui/upscale-dialog-types';
 import { models } from './state-models.js';
 import { upscale } from './state-upscale.js';
 import { $ } from './dom.js';
 import { upscaleOptions } from './upscale-dialog.js';
-import {
-  createUpscaleModelView,
-  renderNativeUpscaleModels,
-  modelDownloadFeedback,
-} from '../../../public/paint/modules/upscale-model-view.js';
+import { createUpscaleModelView, modelDownloadFeedback } from '../../../public/paint/modules/upscale-model-view.js';
 import { upscaleModels, modelLabels, runtimeFiles, modelHeaders } from '../../../public/paint/modules/model-config.js';
 import { createModelInventory } from '../engine/model-inventory-controller.js';
 import { createModelOperations } from '../engine/model-operation.js';
@@ -37,9 +34,13 @@ export function removeCachedModel(id: string) {
 }
 
 export function initializeModelManager() {
-  models.modelView = createUpscaleModelView((state: UpscaleModelState, previous?: UpscaleModelState) => {
-    if (upscale.nativeUpscaleDialog && !upscale.upscaleDialog.isReactOwned())
-      renderNativeUpscaleModels($, state, modelAction, previous);
+  let rendered: UpscaleModelState | undefined;
+  models.modelView = createUpscaleModelView((state) => {
+    withNativeUpscaleView(({ renderNativeUpscaleModels }) => {
+      if (models.modelView.getSnapshot() !== state) return;
+      renderNativeUpscaleModels($, state, modelAction, rendered);
+      rendered = state;
+    });
   });
   models.modelCatalogue = {
     models: upscaleModels,

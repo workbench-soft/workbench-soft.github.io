@@ -3,7 +3,7 @@ import { shared } from './state-shared.js';
 import { upscale } from './state-upscale.js';
 import { $ } from './dom.js';
 import { refreshModelManager } from './model-manager.js';
-import { renderNativeUpscaleResult } from '../../../public/paint/modules/upscale-result-view.js';
+import { withNativeUpscaleView } from './upscale-native-view.js';
 import { createUpscaleResultView } from '../engine/upscale-result-state.js';
 import { createUpscaleResultExport } from '../engine/upscale-result-export.js';
 import { downloadBlob } from './download-blob.js';
@@ -23,7 +23,9 @@ export function discardUpscaleResult() {
 
 export function initializeUpscaleResult() {
   upscale.upscaleResultView = createUpscaleResultView<HTMLCanvasElement>((state) => {
-    if (upscale.nativeUpscaleDialog && !upscale.upscaleDialog.isReactOwned()) renderNativeUpscaleResult($, state);
+    withNativeUpscaleView(({ renderNativeUpscaleResult }) => {
+      if (upscale.upscaleResultView.getSnapshot() === state) renderNativeUpscaleResult($, state);
+    });
   });
   upscale.upscaleResultExport = createUpscaleResultExport({
     result: () => upscale.upscaleResultView.getSnapshot().result,
