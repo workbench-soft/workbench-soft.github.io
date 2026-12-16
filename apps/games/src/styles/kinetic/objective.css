@@ -22,7 +22,7 @@
   align-items: center;
   justify-content: space-between;
   flex: none;
-  gap: 8px;
+  gap: var(--wbs-layout-control-gap);
   padding: 4px 8px 4px 12px;
 }
 
@@ -38,8 +38,8 @@
 }
 
 #toggle-objective {
-  min-width: 44px;
-  min-height: 44px;
+  min-width: var(--wbs-size-control-minimum);
+  min-height: var(--wbs-size-control-minimum);
 }
 
 #objective-details {
@@ -60,7 +60,7 @@
 }
 
 #objective-details summary {
-  min-height: 44px;
+  min-height: var(--wbs-size-control-minimum);
   align-content: center;
   cursor: pointer;
 }
@@ -72,7 +72,7 @@
 }
 
 #objective-details button {
-  min-height: 44px;
+  min-height: var(--wbs-size-control-minimum);
   max-width: 100%;
 }
 
@@ -83,7 +83,7 @@
 
 .campaign-run-actions {
   display: grid;
-  gap: 8px;
+  gap: var(--wbs-layout-control-gap);
   margin-block: 12px;
 }
 
