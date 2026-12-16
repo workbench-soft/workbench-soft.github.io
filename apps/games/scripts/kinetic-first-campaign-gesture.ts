@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
+import { decodeView, VIEW_KEY } from '../src/kinetic/view-preferences.ts';
 import type { Part } from '../src/shared/machine.ts';
 import { groupPoint } from './kinetic-group-support.ts';
 import { resetMobileView } from './kinetic-mobile-ux-pointer.ts';
@@ -65,4 +66,31 @@ export async function launchFirstCampaign(page: Page, origin: string) {
   const launchStarted = performance.now();
   await page.locator('[data-campaign-path-next="' + first.id + '"]').tap();
   return launchStarted;
+}
+
+const pair = (left: number, right: number, y: number) => [
+  { id: 1, x: left, y },
+  { id: 2, x: right, y },
+];
+
+// Pan and zoom together on the 390×844 local campaign board.
+export async function pinchCampaignView(page: Page) {
+  await withCameraTouch(page, async (session) => {
+    await dispatchTouch(session, 'touchStart', pair(140, 210, 360));
+    await dispatchTouch(session, 'touchMove', pair(130, 270, 390));
+    await dispatchTouch(session, 'touchEnd');
+  });
+}
+
+export async function savedCamera(page: Page, runId?: string) {
+  await page.waitForFunction(
+    ({ key, id }) => {
+      const raw = localStorage.getItem(key);
+      return raw && JSON.parse(raw).runId === id;
+    },
+    { key: VIEW_KEY, id: runId },
+  );
+  const view = decodeView(await page.evaluate((key) => localStorage.getItem(key), VIEW_KEY));
+  assert.ok(view);
+  return { x: view.x, y: view.y, scale: view.scale };
 }
