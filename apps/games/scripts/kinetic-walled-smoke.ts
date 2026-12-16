@@ -5,6 +5,7 @@ import { WALLED_MISSIONS } from '../src/shared/walled/missions.ts';
 import { groupPoint, resetGroupView } from './kinetic-group-support.ts';
 import { openPanel, paint, selectPart } from './kinetic-panel-smoke-support.ts';
 import { waitForPhase } from './kinetic-smoke-helpers.ts';
+import { openAuthoredMission } from './kinetic-authored-room-fixture.ts';
 
 const partIds = (page: Page) =>
   page
@@ -19,8 +20,7 @@ export async function walledSmoke(page: Page) {
   const [ramp] = puzzle.solution;
   const slot = AUTHORED.indexOf(puzzle);
   assert.ok(slot >= 0 && puzzle.level.tunnels?.[0]?.niches?.length, 'Registered tunnel mission with a niche');
-  page.once('dialog', (dialog) => void dialog.accept());
-  await page.locator('#level').selectOption(String(authoredId(slot)));
+  await openAuthoredMission(page, authoredId(slot), puzzle.level.title);
   await page.waitForFunction(
     (title) => document.getElementById('objective-title')?.textContent === title,
     puzzle.level.title,
