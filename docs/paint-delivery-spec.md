@@ -1,6 +1,58 @@
 # Paint complete delivery specification and acceptance register
 
-Companion to [Paint architecture](paint-architecture.md) and [collaboration issue #331](https://github.com/workbench-soft/workbench-soft.github.io/issues/331). All three apply; this register expands rather than replaces the existing requirements. Continue the existing editor, not a second application. IDs are stable for independent implementation sessions. P0 and P1 are both required for final acceptance; priority is sequencing, not optional scope. P25 adds mandatory professional automatic/manual color correction; its current status is partial (the historical checkpoint table is unchanged). Existing functions are to be tested and repaired only where gaps exist. P26 adds required professional raster and portrait retouching; all implementation remains open in the [P26 specification](paint-retouch.md).
+Companion to [Paint architecture](paint-architecture.md) and [collaboration issue #331](https://github.com/workbench-soft/workbench-soft.github.io/issues/331). All three apply; this register expands rather than replaces the existing requirements. Continue the existing editor, not a second application. IDs are stable for independent implementation sessions. P0 and P1 are both required for final acceptance; priority is sequencing, not optional scope. P25 adds mandatory professional automatic/manual color correction; its current status is partial (the historical checkpoint table is unchanged). Existing functions are to be tested and repaired only where gaps exist. P26 adds required professional raster and portrait retouching; implementation is partial and acceptance remains open in the [P26 specification](paint-retouch.md).
+
+## One-pager and current continuation
+
+The goal is one Paint editor for the published site and offline installations,
+with reliable raster editing, color correction, retouching and authenticated
+collaboration. Final acceptance covers both P0 and P1 on a recorded site and
+room-service release pair. The [Paint package register](https://github.com/workbench-soft/workspace/blob/main/docs/spec-registry/paint.md)
+owns queue state and links each package issue. The [final acceptance gate](paint-final-acceptance.md)
+owns the integrated evidence and release decision.
+
+Reviewed baseline on 2026-12-16: main `a29c3333b631e544b9004b44028dc851feae06e0`.
+W07 is closed with retained photographic evidence. W01–W06 and W08–W13 remain
+open, as do R01–R08. The historical checkpoints below retain the scope of the
+runs they cite. Use these continuation points for the current queue.
+
+- **W01 / P01–P04:** Continue from the React shell and typed command evidence.
+  Verify direct ownership of remaining UI state and actions, compiled artifact
+  parity, and interaction regressions before retiring fallback paths under W02.
+- **W02 / P02/P19:** Run the compiled build on physical Windows before and
+  after a disconnected cold restart. Record project recovery, import/export,
+  keyboard interaction and model-cache behavior before removing the fallback.
+- **W03/W04 / P05–P07/P10:** Verify exact raster, mask and layer behavior in
+  the compiled editor, then check project reopen and interrupted recovery.
+  [#2448](https://github.com/workbench-soft/workbench-soft.github.io/pull/2448)
+  restores the mask canvas state on failure and
+  [#2453](https://github.com/workbench-soft/workbench-soft.github.io/pull/2453)
+  regenerates the editor. [#2456](https://github.com/workbench-soft/workbench-soft.github.io/pull/2456)
+  repairs the Canvas test fixture after the
+  [Pages failure on #2453](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49809089632).
+- **W05/W06 / P08/P09:** Capture real authorized Gemini results and licensed
+  repair evidence. Run the specified upscale models on reference hardware and
+  record quality, resource limits and failure recovery.
+- **W08/W09 / P11–P18/P25:** Finish physical color fidelity and accessibility
+  checks, then verify durable v3 recovery on two independently authenticated
+  physical devices in staging before public v3 activation. Verify live
+  conflict handling, author-local history, reconnect and fresh-device reopen.
+- **P26 / R01–R08:** Start with R02.4b after the merged lazy port adapter
+  [#2404](https://github.com/workbench-soft/workbench-soft.github.io/pull/2404).
+  Register the opener at editor startup, regenerate the bundle with the
+  pinned esbuild, and exercise the actual entry point. Then finish the
+  localized inspector, keyboard brush placement and editor recovery. R06
+  palette work is tracked in
+  [#2114](https://github.com/workbench-soft/workbench-soft.github.io/pull/2114)
+  and [#2245](https://github.com/workbench-soft/workbench-soft.github.io/issues/2245).
+  The PR conflicts with main and its follow-up calls for browser interaction
+  and localization work before acceptance. Keep R07/R08 shared, portrait,
+  physical-device and production evidence open.
+- **W10–W13 / P20–P24:** Record device measurements and complete the manual
+  accessibility and browser/device matrices. For W13, record the Pages and
+  Worker deployment run IDs, both live release revisions, engine digest and
+  independent acceptance result. Close W13 after every required P0 and P1
+  result is verified for the candidate.
 
 ## Evidence and status rules
 
@@ -563,6 +615,9 @@ Preserve ruler backing buffers while panning and zooming, skip unchanged frames,
 
 The text placement command owns lazy settings reads, blank-content focus and validation, metadata and layer-name construction, capacity admission and success feedback. The editor adapter keeps canvas creation and the existing layer transaction, which owns selection cleanup, shared reservations and history. A refused transaction must not clear the existing selection or announce success. Direct command and standalone runtime parity tests accompany the migration; browser/device acceptance remains separate.
 
-### P26 — Professional raster and portrait retouching (P1; open)
+### P26 — Professional raster and portrait retouching (P1; partial)
 
-Required workstreams R01–R08 and acceptance gates: [Paint retouch specification](paint-retouch.md). No implementation or production evidence is claimed at specification creation.
+The [Paint retouch specification](paint-retouch.md) defines R01–R08.
+The [Liquify implementation contract](paint-liquify-dirty-bounds.md#r024a--lazy-editor-port-adapter)
+records the merged port adapter and pending startup registration. R08 and
+the integrated release decision remain open.
