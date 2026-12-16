@@ -2,7 +2,15 @@ import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
 import { decodePersonalCredit } from '../src/kinetic/personal-credit-client.ts';
 import { roomEndpoint } from '../src/kinetic/room-address.ts';
+import { v2Seed } from '../src/shared/machine-v2-id.ts';
 import { openPanel } from './kinetic-panel-smoke-support.ts';
+
+export function waitForV2Mission(page: Page, level: number) {
+  return page.waitForFunction(
+    (prefix) => document.getElementById('current-mission')?.textContent?.startsWith(prefix),
+    'V2 · ' + v2Seed(level) + ' / ',
+  );
+}
 
 export async function v2Saved(page: Page) {
   await openPanel(page, 'inspector');
