@@ -32,6 +32,7 @@ const features: Arch['features'] = {
   Effects: '每件乐器接入一条带卷积混响和反馈延迟的 Web Audio 总线。拖动滑块会实时改变总线而无需重新载入乐器。',
   'MIDI export':
     'midi-writer-js 库把载入的音符写成 MIDI 文件。一个 Guitar Pro 写入器把同样的音符存成 Guitar Pro 文件。',
+  'Free and Pro': '内置歌曲、歌词和六线谱以及调音器均可免费使用。网页版提供全部功能。',
   'Guitar Upscale Pro':
     '每份构建都带有每项功能。Android 应用会隐藏 Pro 功能，直到手机上的 Google Play Billing 报告购买。',
   'Install and offline': 'Service worker 缓存页面、代码和歌曲供离线使用。Android 应用在 APK 里带着静态构建和音色。',

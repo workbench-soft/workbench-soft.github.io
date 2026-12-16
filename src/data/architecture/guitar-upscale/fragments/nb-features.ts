@@ -41,6 +41,8 @@ const features: Arch['features'] = {
     'Hvert instrument går inn i en Web Audio-buss med konvolusjonsklang og delay med tilbakekobling. En glidebryter endrer bussen direkte uten å laste instrumentet på nytt.',
   'MIDI export':
     'Biblioteket midi-writer-js skriver de lastede tonene til en MIDI-fil. En Guitar Pro-skriver lagrer de samme tonene som en Guitar Pro-fil.',
+  'Free and Pro':
+    'Spill innebygde sanger, les sangtekster og tabulatur og bruk stemmeapparatet gratis. Nettappen gir tilgang til alle funksjonene.',
   'Guitar Upscale Pro':
     'Hvert bygg har hver funksjon med. Android-appen skjuler Pro-funksjonene til Google Play Billing på telefonen melder kjøpet.',
   'Install and offline':

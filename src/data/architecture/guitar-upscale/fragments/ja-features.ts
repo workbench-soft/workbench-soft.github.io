@@ -38,6 +38,7 @@ const features: Arch['features'] = {
     '各楽器はたたみ込みリバーブとフィードバックディレイを持つ Web Audio のバスに入ります。スライダーは楽器を読み直さずにバスをその場で変えます。',
   'MIDI export':
     'midi-writer-js ライブラリが読み込んだ音を MIDI ファイルに書きます。Guitar Pro の書き出し器が同じ音を Guitar Pro ファイルに保存します。',
+  'Free and Pro': '内蔵曲の演奏、歌詞やタブ譜の表示、チューナーは無料です。ウェブ版ではすべての機能が使えます。',
   'Guitar Upscale Pro':
     '各ビルドには各機能が入っています。Android アプリは端末の Google Play Billing が購入を伝えるまで Pro の機能を隠します。',
   'Install and offline':

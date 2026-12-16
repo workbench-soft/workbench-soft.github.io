@@ -41,6 +41,8 @@ const features: Arch['features'] = {
     'Cada instrumento entra en un bus de Web Audio con reverb de convolución y delay con realimentación. Un deslizador cambia el bus en vivo sin recargar el instrumento.',
   'MIDI export':
     'La biblioteca midi-writer-js escribe las notas cargadas en un archivo MIDI. Un módulo de Guitar Pro guarda las mismas notas en un archivo Guitar Pro.',
+  'Free and Pro':
+    'Toca las canciones incluidas, lee letras y tablaturas y usa el afinador gratis. La aplicación web ofrece todas las funciones.',
   'Guitar Upscale Pro':
     'Cada build lleva cada función. La app de Android oculta las funciones Pro hasta que Google Play Billing en el teléfono confirma la compra.',
   'Install and offline':
