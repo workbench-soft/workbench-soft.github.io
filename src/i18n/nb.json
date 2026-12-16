@@ -461,7 +461,10 @@
               "Si et sangnavn. Ordene fyller søket, og et kort spiller treffet etter 4 s, med mindre du velger et annet eller avbryter."
             ],
             ["Hey Guitar", "«Hey Guitar, play Metallica One.» Appen svarer «Listening» og spiller den."],
-            ["MIDI-opptak", "Tar opp tonene og akkordene du spiller. Toner appen spiller av, holdes utenfor opptaket."],
+            [
+              "MIDI-opptak",
+              "Tar opp tonene og akkordene du spiller. Toner appen spiller av, holdes utenfor opptaket. Trykk på den egne gitarknappen ved avspillingskontrollene for å ta opp en ekte gitar via mikrofonen og gjenkjenne akkordene når du stopper opptaket."
+            ],
             ["Looper", "Korte looper på flere kanaler spiller sammen."],
             ["Kvantisering", "Én lengde fra 1/1 til 1/64 setter rutenettet, opptaket og looperen, som i Cubase."],
             ["Piano roll", "Tegn, flytt, strekk, kopier og slett toner. Linjalen markerer vers, refreng, bro og solo."],
@@ -500,7 +503,7 @@
             ["Skjermoppsett", "Gripebrettet fyller skjermen, og panelene flyter over hjørnene."],
             [
               "Avspillingspanel",
-              "Spiller det som er lastet, går steg for steg, stokker sanger og lagrer dem. Akkordpanelet viser et grepsdiagram over hver akkord. En ?song=-lenke, eller en annen app som Lumiere Player, åpner en sang. Trykk på volumknappen for å åpne en loddrett glidebryter med demping og lukkeknapp. Bytt mellom sangtekst i stående visning og akkorddiagrammer i liggende visning uten å starte sangen på nytt. De viktigste knappene er synlige i liggende visning, og de andre er ett trykk unna."
+              "Spiller det som er lastet, går steg for steg, stokker sanger og lagrer dem. Akkordpanelet viser et grepsdiagram over hver akkord. En ?song=-lenke, eller en annen app som Lumiere Player, åpner en sang. Trykk på volumknappen for å åpne en loddrett glidebryter med demping og lukkeknapp. Bytt mellom sangtekst i stående visning og akkorddiagrammer i liggende visning uten å starte sangen på nytt. De viktigste knappene er synlige i liggende visning, og de andre er ett trykk unna. Velg Autorotasjon i sangtekst i fullskjerm for å følge skjermretningen, også opp ned der det støttes."
             ],
             ["Easy- og Pro-modus", "Easy spiller bare akkordene, så en nybegynner kan klimpre med."],
             ["Sanglenker", "Én meny søker etter den åpne sangen på sider for akkorder, tabs, video og tekst."],

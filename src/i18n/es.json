@@ -492,7 +492,7 @@
             ["Hey Guitar", "«Hey Guitar, play Metallica One». La app responde «Listening» y la toca."],
             [
               "Grabación MIDI",
-              "Graba las notas y acordes que tocas. Las notas que reproduce la app quedan fuera de la toma."
+              "Graba las notas y acordes que tocas. Las notas que reproduce la app quedan fuera de la toma. Toca el botón de guitarra junto a los controles de reproducción para grabar una guitarra real a través del micrófono y reconocer los acordes al detener la grabación."
             ],
             ["Looper", "Loops cortos en varios canales suenan a la vez."],
             ["Cuantización", "Una duración de 1/1 a 1/64 fija la rejilla, la grabación y el looper, como en Cubase."],
@@ -538,7 +538,7 @@
             ["Distribución", "El mástil ocupa toda la pantalla y los paneles flotan en sus esquinas."],
             [
               "Panel de reproducción",
-              "Toca lo cargado, avanza paso a paso, mezcla canciones y las guarda. El panel de acordes muestra un diagrama de digitación sobre cada acorde. Un enlace ?song=, u otra app como Lumiere Player, abre una canción. Toca el botón de volumen para abrir un control deslizante vertical con opciones para silenciar y cerrar. Cambia entre las letras en vertical y los diagramas de acordes en horizontal sin reiniciar la canción. En horizontal se muestran los controles esenciales y hay un botón para ver los demás."
+              "Toca lo cargado, avanza paso a paso, mezcla canciones y las guarda. El panel de acordes muestra un diagrama de digitación sobre cada acorde. Un enlace ?song=, u otra app como Lumiere Player, abre una canción. Toca el botón de volumen para abrir un control deslizante vertical con opciones para silenciar y cerrar. Cambia entre las letras en vertical y los diagramas de acordes en horizontal sin reiniciar la canción. En horizontal se muestran los controles esenciales y hay un botón para ver los demás. Elige Giro automático en las letras a pantalla completa para seguir la orientación de la pantalla, incluso boca abajo cuando sea compatible."
             ],
             ["Modos Easy y Pro", "Easy toca solo los acordes de la canción para que un principiante rasguee."],
             ["Enlaces de la canción", "Un menú busca la canción abierta en sitios de acordes, tabs, vídeo y letras."],

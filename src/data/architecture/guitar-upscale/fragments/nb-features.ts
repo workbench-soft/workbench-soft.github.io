@@ -18,7 +18,7 @@ const features: Arch['features'] = {
   'Hey Guitar':
     'På Android hører en nøkkelordmodell fra sherpa-onnx hentet fra KeepPad frasen uten nett. I nettleseren lytter talefunksjonen mens siden er åpen.',
   'MIDI recording':
-    'En opptaker lytter på bussen og lagrer hver tone etter klokkens tick. Toner appen spiller selv har et merke, så opptaket hopper over dem.',
+    'En opptaker lytter på bussen og lagrer hver tone etter klokkens tick. Toner appen spiller selv har et merke, så opptaket hopper over dem. Den egne gitarknappen starter den eksisterende akkordopptaksflyten via mikrofonen direkte.',
   Looper:
     'Hver av opptil 8 kanaler tar opp fra bussen på klokken i Worker. Loopene rundes av til hele takter og spiller i takt.',
   Quantize:
@@ -50,7 +50,7 @@ const features: Arch['features'] = {
   'Screen layout':
     'React-komponenter svever over lerretet med gripebrettet i fullskjerm. En innstilling legger akkordene til venstre eller høyre.',
   'Play panel':
-    'En spiller går gjennom tonelinjen på klokken i Worker og sender hver tone til bussen. Akkordpanelet henter grepene sine fra workerne som søker etter grep. Den felles volumkontrollen i React åpner en MUI-popover ved knappen; glidebryteren og demping oppdaterer avspillingsvolumet i Redux. En midlertidig React-tilstand skjuler grepdiagrammer og ekstra avspillingskontroller i stående visning uten å endre sangtilstanden. Native Capacitor-programtillegg ber om skjermretning; på nettet avhenger låsing av nettleseren. I liggende fullskjerm vises ekstra kontroller ved behov, mens den samme avspillingskontrolleren forblir aktiv.',
+    'En spiller går gjennom tonelinjen på klokken i Worker og sender hver tone til bussen. Akkordpanelet henter grepene sine fra workerne som søker etter grep. Den felles volumkontrollen i React åpner en MUI-popover ved knappen; glidebryteren og demping oppdaterer avspillingsvolumet i Redux. En midlertidig React-tilstand skjuler grepdiagrammer og ekstra avspillingskontroller i stående visning uten å endre sangtilstanden. Native Capacitor-programtillegg ber om skjermretning; på nettet avhenger låsing av nettleseren. I liggende fullskjerm vises ekstra kontroller ved behov, mens den samme avspillingskontrolleren forblir aktiv. Autorotasjon tillater alle støttede sensorretninger og følger visningsområdet for å velge stående eller liggende layout.',
   'Easy and Pro mode':
     'Et filter i spilleren beholder bare akkordene mens Easy er på. En sang uten akkorder spilles hel.',
   'Song links':

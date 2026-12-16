@@ -18,7 +18,7 @@ const features: Arch['features'] = {
   'Hey Guitar':
     'Sur Android un modèle de mots clés sherpa-onnx venu de KeepPad entend la phrase hors ligne. Dans le navigateur le service vocal écoute tant que la page reste ouverte.',
   'MIDI recording':
-    'Un enregistreur écoute le bus et range chaque note par tick d’horloge. Les notes jouées par l’app portent une marque, donc la prise les saute.',
+    'Un enregistreur écoute le bus et range chaque note par tick d’horloge. Les notes jouées par l’app portent une marque, donc la prise les saute. Le bouton de guitare dédié lance directement le parcours existant d’enregistrement des accords par microphone.',
   Looper:
     'Chacun des 8 canaux enregistre depuis le bus sur l’horloge du Worker. Les boucles s’arrondissent à des mesures entières et jouent en mesure.',
   Quantize:
@@ -50,7 +50,7 @@ const features: Arch['features'] = {
   'Screen layout':
     'Des composants React flottent au-dessus du canevas du manche en plein écran. Un réglage place les accords à gauche ou à droite.',
   'Play panel':
-    'Un lecteur parcourt la ligne de notes sur l’horloge du Worker et envoie chaque note au bus. Le panneau d’accords prend ses doigtés aux workers de recherche. Le contrôle de volume React partagé ouvre un panneau MUI ancré au bouton ; le curseur et la coupure du son modifient le volume de lecture dans Redux. Un état React temporaire masque les diagrammes et les commandes secondaires en portrait sans modifier la chanson. Les plugins Capacitor demandent la rotation native ; le verrouillage web dépend du navigateur. En plein écran paysage, les commandes secondaires s’affichent à la demande et le même contrôleur de lecture reste actif.',
+    'Un lecteur parcourt la ligne de notes sur l’horloge du Worker et envoie chaque note au bus. Le panneau d’accords prend ses doigtés aux workers de recherche. Le contrôle de volume React partagé ouvre un panneau MUI ancré au bouton ; le curseur et la coupure du son modifient le volume de lecture dans Redux. Un état React temporaire masque les diagrammes et les commandes secondaires en portrait sans modifier la chanson. Les plugins Capacitor demandent la rotation native ; le verrouillage web dépend du navigateur. En plein écran paysage, les commandes secondaires s’affichent à la demande et le même contrôleur de lecture reste actif. Rotation auto autorise toutes les orientations prises en charge par le capteur et suit la zone d’affichage pour choisir la disposition portrait ou paysage.',
   'Easy and Pro mode':
     'Un filtre du lecteur ne garde que les accords quand Easy est actif. Un morceau sans accords joue en entier.',
   'Song links':
