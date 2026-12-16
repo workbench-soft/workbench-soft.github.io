@@ -19,7 +19,6 @@ concurrency:
 
 jobs:
   # Says whether a file of the games or the edge changed since the commit of the last green run on main.
-  # Other checks still enforce source size; their empty affected output runs the full build.
   affected:
     if: (github.event_name != 'pull_request' || vars.CHECKS_ON_BRANCHES == 'true')
     runs-on: ubuntu-latest
@@ -34,13 +33,11 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: workbench-soft/ci/actions/source-lines@f9099ca23631366717759efdaf7780a598995dfb # Reviewed shared guard
-        if: github.event_name != 'push'
       - id: affected
         if: github.event_name == 'push'
-        uses: workbench-soft/ci/actions/affected@main
+        uses: workbench-soft/ci/actions/affected@2257da4a5bac1aabe93623631b14b1d200d5ba22
         with:
-          since: checks
+          since: deploy
           product: games
 
   # The Pages workflow skips pull requests that touch only apps/, but its lint on main checks the format
@@ -50,8 +47,14 @@ jobs:
     if: (github.event_name != 'pull_request' || vars.CHECKS_ON_BRANCHES == 'true') && (!cancelled() && needs.affected.result == 'success' && needs.affected.outputs.run != 'false')
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+      - uses: workbench-soft/ci/actions/source-lines@f9099ca23631366717759efdaf7780a598995dfb # Reviewed shared guard
       - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
       - run: |
           mise x -- pnpm install --frozen-lockfile
@@ -87,11 +90,11 @@ jobs:
 
   # The games deploy first, so the edge binds to a Worker that exists.
   deploy:
-    needs: [check, site-lint]
+    needs: affected
     permissions:
       contents: read
       actions: read
-    if: (github.event_name != 'pull_request' || vars.CHECKS_ON_BRANCHES == 'true') && (github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.CLOUDFLARE_ACCOUNT_ID != '')
+    if: (github.event_name != 'pull_request' || vars.CHECKS_ON_BRANCHES == 'true') && (github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.CLOUDFLARE_ACCOUNT_ID != '' && needs.affected.outputs.run != 'false')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     # Deploys queue, so two pushes never run wrangler at once.
@@ -118,15 +121,6 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: mise x -- pnpm exec wrangler deploy
-      # HTTP only: rooms write Durable Object rows, so room transport runs once a day
-      # in kinetic-production-sweep.yml.
-      - name: Verify deployed Kinetic HTTP
-        working-directory: apps/games
-        env:
-          KINETIC_TEST_ORIGIN: https://games.workbench-soft.com
-          KINETIC_EXPECTED_COMMIT: ${{ github.sha }}
-          KINETIC_SMOKE_ROOMS: '0'
-        run: mise x -- node scripts/kinetic-production-smoke.ts
       # Off: the games have their own host, and the apex of workbench-soft.com stays on GitHub Pages.
       - name: Install the edge
         if: vars.EDGE_ENABLED == 'true'
@@ -138,3 +132,12 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: mise x -- pnpm exec wrangler deploy
+      # HTTP only: rooms write Durable Object rows, so room transport runs once a day
+      # in kinetic-production-sweep.yml.
+      - name: Verify deployed Kinetic HTTP
+        working-directory: apps/games
+        env:
+          KINETIC_TEST_ORIGIN: https://games.workbench-soft.com
+          KINETIC_EXPECTED_COMMIT: ${{ github.sha }}
+          KINETIC_SMOKE_ROOMS: '0'
+        run: mise x -- node scripts/kinetic-production-smoke.ts

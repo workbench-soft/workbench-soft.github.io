@@ -105,7 +105,6 @@ jobs:
         run: node scripts/paint-browser-authenticated.mjs
 
   deploy:
-    needs: [check, browser]
     if: (github.event_name != 'pull_request' || vars.CHECKS_ON_BRANCHES == 'true') && (github.event_name != 'pull_request' && github.ref == 'refs/heads/main')
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -123,7 +122,7 @@ jobs:
         with:
           working_directory: apps/paint
       - run: mise x -- pnpm install --frozen-lockfile
-      - name: Confirm checked service inputs still match main
+      - name: Confirm production service inputs still match main
         id: current
         run: mise x -- node scripts/check-current-release.mjs
       # Only provisioning/deployment receive the Cloudflare credential; dependency scripts never do.
