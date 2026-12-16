@@ -42,9 +42,10 @@ export async function privateUiSmoke(page: Page) {
     for (const id of ['place-center', 'move-right', 'rotate-left', 'duplicate', 'delete', 'link', 'connect-selected']) {
       assert.equal(await guest.locator('#' + id).isDisabled(), true, id);
     }
-    for (const id of ['play', 'pause', 'reset', 'level', 'apply-pose']) {
+    for (const id of ['play', 'pause', 'reset', 'apply-pose']) {
       assert.equal(await guest.locator('#' + id).isDisabled(), true, id);
     }
+    assert.equal(await guest.locator('#mission-jump button[type="submit"]').isDisabled(), true);
     for (const id of ['history-undo', 'history-redo', 'inspector-history-undo', 'inspector-history-redo'])
       assert.equal(await guest.locator('#' + id).isDisabled(), true, id);
     assert.equal(await guest.locator('#paste-selection').isDisabled(), true, 'Viewer cannot paste a fragment');
