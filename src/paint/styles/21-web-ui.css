@@ -1,0 +1,14 @@
+/* Keep legacy modal label and input rules from overriding the shared Checkbox. */
+.paint-export-dialog label.wbs-checkbox {
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--wbs-layout-control-gap);
+}
+.paint-export-dialog .wbs-checkbox input.wbs-checkbox-input {
+  inline-size: var(--wbs-size-icon-small);
+  block-size: var(--wbs-size-icon-small);
+}
+.paint-export-dialog .wbs-checkbox input.wbs-checkbox-input:focus-visible {
+  outline: none;
+}
