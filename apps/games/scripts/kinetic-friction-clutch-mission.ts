@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import type { Page } from 'playwright';
 import { AUTHORED, authoredId } from '../src/shared/machine-authored.ts';
 import { FRICTION_CLUTCH_MISSIONS } from '../src/shared/machine-authored-friction-clutch.ts';
+import { openCableMission } from './kinetic-cable-room-fixture.ts';
 import { clutchConnection } from './kinetic-friction-clutch-setup.ts';
 import { connected, place } from './kinetic-smoke-helpers.ts';
 
@@ -11,8 +12,7 @@ export async function clutchMissionSmoke(a: Page, b: Page) {
     const position = AUTHORED.indexOf(puzzle);
     assert.ok(position >= 0, 'The teaching mission is registered in the published catalogue');
     const id = authoredId(position);
-    a.once('dialog', (dialog) => void dialog.accept());
-    await a.locator('#level').selectOption(String(id));
+    await openCableMission(a, b, id, puzzle.level.title);
     await b.waitForFunction(
       (title) => document.getElementById('objective-title')?.textContent === title,
       puzzle.level.title,
