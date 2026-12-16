@@ -15,7 +15,6 @@ export type SpatialIssue = { part: string; reason: PlannedReason } | { link: str
 
 // Each key names a planar mechanism the spatial world doesn't simulate yet.
 const PLANNED: readonly (readonly [keyof PartSpec, PlannedReason])[] = [
-  ['oneWay', 'surface'],
   ['buoyancy', 'fluid'],
   ['pneumatic', 'fluid'],
   ['winch', 'winch'],

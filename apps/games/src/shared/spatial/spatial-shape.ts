@@ -47,6 +47,7 @@ export function spatialColliders(R: RapierApi, kind: Kind, spec: PartSpec): Coll
       .setFrictionCombineRule(spec.belt === undefined ? R.CoefficientCombineRule.Average : R.CoefficientCombineRule.Min)
       .setRestitution(restitution)
       .setSensor(sensorFixture(spec))
+      .setActiveHooks(spec.oneWay ? R.ActiveHooks.FILTER_CONTACT_PAIRS : R.ActiveHooks.NONE)
       .setActiveEvents(R.ActiveEvents.CONTACT_FORCE_EVENTS)
       .setContactForceEventThreshold(CONTACT_FORCE),
   );
