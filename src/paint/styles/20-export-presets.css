@@ -1,0 +1,9 @@
+/* Export size presets wrap before they exceed the bounded dialog. */
+#exportDialog .presets {
+  flex-wrap: wrap;
+  gap: var(--wbs-layout-control-gap);
+}
+#exportDialog .presets button {
+  flex: 1 1 auto;
+  min-block-size: var(--wbs-size-control-minimum);
+}
