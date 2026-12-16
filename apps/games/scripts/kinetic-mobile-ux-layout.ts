@@ -92,4 +92,7 @@ export async function mobileUxLayout(page: Page, width: number, height: number) 
     await openPanel(page, 'inspector', false);
     await assertDocked(page, 'inspector');
   }
+  // The dock must not wrap More underneath the fixed objective disclosure.
+  await paint(page);
+  await visibleControl(page, page.locator('#view-options'));
 }
