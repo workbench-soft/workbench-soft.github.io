@@ -71,6 +71,15 @@ export function determinismReport(): Record<string, string[]> {
     ...Object.fromEntries(
       Array.from({ length: FIXTURE_COUNT }, (_, n) => [`fixture-${n}`, fixtureHashes(spatialFixture(n))]),
     ),
+    'fixture-clock': fixtureHashes({
+      space: 'spatial',
+      parts: [
+        { id: 'clock', kind: 'clock', x: 120, y: 120, z: 60, a: 0 },
+        { id: 'belt', kind: 'switchedBelt', x: 400, y: 400, z: 60, a: 0 },
+        { id: 'ball', kind: 'ball', x: 400, y: 365, z: 60, a: 0 },
+      ],
+      links: [{ id: 'power', from: 'clock', to: 'belt', type: 'wire', length: 0 }],
+    }),
     'fixture-conveyor': fixtureHashes({
       space: 'spatial',
       parts: [

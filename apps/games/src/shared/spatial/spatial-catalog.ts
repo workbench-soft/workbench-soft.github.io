@@ -1,5 +1,6 @@
 import { collisionProxy } from '../machine-body-contract.ts';
 import type { PartSpec } from '../machine-materials.ts';
+import { isStatefulSignal } from '../machine-stateful-kinds.ts';
 import { isLogicGate } from '../machine-logic-gates.ts';
 import { PARTS, type Blueprint, type Kind, type Link } from '../machine.ts';
 
@@ -44,6 +45,7 @@ export function spatialSupport(kind: Kind): SpatialSupport {
   const contact = spec.signal === 'sensor' && !!spec.sensorMode && spec.rockAngle === undefined && !spec.remoteSensor;
   const circuit =
     isLogicGate(spec.signal) ||
+    isStatefulSignal(spec.signal) ||
     spec.signal === 'manual' ||
     spec.signal === 'setReset' ||
     spec.signal === 'button' ||

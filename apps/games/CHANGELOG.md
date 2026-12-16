@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Kinetic: run the clock and five stateful circuit devices in 3D with snapshot recovery.
+
 - Kinetic: use tick registers and one-tick electrical feedback in 3D workshops, including snapshot recovery.
 
 - Kinetic: use standard, reverse, compact and signal-controlled conveyors in 3D workshops.

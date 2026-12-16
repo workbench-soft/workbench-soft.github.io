@@ -12,6 +12,10 @@ The adapters have no production callers yet. The admission helper recompiles pro
 
 Rapier supplies the solved normal load at each contact. Conveyor contact traction uses the catalogue friction and moves around the belt’s local depth axis. A switched belt has a stationary surface while its input is low. The snapshot retains the rigid body state; the contact drive has no extra state to serialize. [W16](../../../specs/kinetic-studio/14-spatial-3d.md)
 
+## Kinetic spatial signal memory
+
+Planck and Rapier share the clock and stateful signal evaluator. Spatial snapshot v4 preserves the clock phase and the bounded state of each circuit device in ID order, including an active pulse’s remaining ticks. Engine v10 retires earlier spatial checkpoints. [W16](../../../specs/kinetic-studio/14-spatial-3d.md)
+
 ## Kinetic spatial tick register
 
 Planck and Rapier share the register sampler. Each register presents its saved value during graph evaluation and samples its next input after evaluation. Snapshot v3 stores the pending bit in the per-part control byte, alongside the visible output and its provenance. [W16](../../../specs/kinetic-studio/14-spatial-3d.md)
