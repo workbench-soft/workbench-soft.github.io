@@ -43,7 +43,8 @@ export function spatialColliders(R: RapierApi, kind: Kind, spec: PartSpec): Coll
   return outline(R, spec).map((desc) =>
     desc
       .setDensity(density * scale)
-      .setFriction(friction)
+      .setFriction(spec.belt === undefined ? friction : 0)
+      .setFrictionCombineRule(spec.belt === undefined ? R.CoefficientCombineRule.Average : R.CoefficientCombineRule.Min)
       .setRestitution(restitution)
       .setSensor(sensorFixture(spec))
       .setActiveEvents(R.ActiveEvents.CONTACT_FORCE_EVENTS)

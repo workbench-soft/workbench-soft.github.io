@@ -8,6 +8,10 @@ The mesh compiler sweeps a rectangular beam or open U-channel. It creates one in
 
 The adapters have no production callers yet. The admission helper recompiles proposed strokes with level-owned profile dimensions, verifies each profile's count and integer material allowance, and caps total parts, nodes and generated segments. Live dispatch still requires world-space swept-volume validation, history, protocol and editor integration. The existing planar and spatial blueprint formats remain unchanged. See the [spatial workshop spec](../../../specs/kinetic-studio/15-spatial-workshop.md).
 
+## Kinetic spatial conveyors
+
+Rapier supplies the solved normal load at each contact. Conveyor contact traction uses the catalogue friction and moves around the belt’s local depth axis. A switched belt has a stationary surface while its input is low. The snapshot retains the rigid body state; the contact drive has no extra state to serialize. [W16](../../../specs/kinetic-studio/14-spatial-3d.md)
+
 ## Kinetic spatial timers
 
 The spatial signal updater uses the same topological graph and fixed-step delay semantics as Planck. A per-run countdown map feeds the existing inspector; snapshot envelope v3 encodes each timer's remaining ticks in ID order and rejects contradictions with signal flags before restoring the solver. `SPATIAL_ENGINE` v5 retires older spatial checkpoints without changing the planar replay identity. See [W16](../../../specs/kinetic-studio/14-spatial-3d.md).

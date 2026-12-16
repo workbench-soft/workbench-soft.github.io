@@ -13,7 +13,6 @@ export type SpatialIssue = { part: string; reason: PlannedReason } | { link: str
 
 // Each key names a planar mechanism the spatial world doesn't simulate yet.
 const PLANNED: readonly (readonly [keyof PartSpec, PlannedReason])[] = [
-  ['belt', 'surface'],
   ['oneWay', 'surface'],
   ['buoyancy', 'fluid'],
   ['pneumatic', 'fluid'],
@@ -45,9 +44,9 @@ export function spatialSupport(kind: Kind): SpatialSupport {
   const contact = spec.signal === 'sensor' && !!spec.sensorMode && spec.rockAngle === undefined && !spec.remoteSensor;
   const circuit =
     isLogicGate(spec.signal) || spec.signal === 'manual' || spec.signal === 'setReset' || spec.signal === 'button';
-  const field = kind === 'switchedFan' || kind === 'switchedMagnet';
+  const actuator = kind === 'switchedFan' || kind === 'switchedMagnet' || kind === 'switchedBelt';
   const timer = spec.signal === 'timer';
-  const supportedSignal = kind === 'sensor' || contact || circuit || field || timer;
+  const supportedSignal = kind === 'sensor' || contact || circuit || actuator || timer;
   const planned = PLANNED.find(([key]) => {
     if (supportedSignal && (key === 'signal' || key === 'sensorMode')) return false;
     if (timer && key === 'timerTicks') return false;
