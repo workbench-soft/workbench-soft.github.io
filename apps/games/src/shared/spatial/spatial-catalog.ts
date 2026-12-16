@@ -43,7 +43,11 @@ export function spatialSupport(kind: Kind): SpatialSupport {
   const spec = PARTS[kind];
   const contact = spec.signal === 'sensor' && !!spec.sensorMode && spec.rockAngle === undefined && !spec.remoteSensor;
   const circuit =
-    isLogicGate(spec.signal) || spec.signal === 'manual' || spec.signal === 'setReset' || spec.signal === 'button';
+    isLogicGate(spec.signal) ||
+    spec.signal === 'manual' ||
+    spec.signal === 'setReset' ||
+    spec.signal === 'button' ||
+    spec.signal === 'register';
   const actuator = kind === 'switchedFan' || kind === 'switchedMagnet' || kind === 'switchedBelt';
   const timer = spec.signal === 'timer';
   const supportedSignal = kind === 'sensor' || contact || circuit || actuator || timer;

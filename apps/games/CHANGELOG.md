@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Kinetic: use tick registers and one-tick electrical feedback in 3D workshops, including snapshot recovery.
+
 - Kinetic: use standard, reverse, compact and signal-controlled conveyors in 3D workshops.
 
 - Kinetic: enable six-tick pulse buttons in 3D workshops with queued and in-progress pulse snapshot recovery.

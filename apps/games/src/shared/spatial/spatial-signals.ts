@@ -1,3 +1,4 @@
+import { tickRegisters } from '../machine-register.ts';
 import { samplePulseButton } from '../machine-button-pulse.ts';
 import { signalReadRecorder } from '../machine-signal-evidence.ts';
 import { registerSignalInspection } from '../machine-signal-inspection.ts';
@@ -5,6 +6,7 @@ import { activeInputs, orderedSignalNodes } from '../machine-signal-order.ts';
 import { PARTS, type Body, type Link } from '../machine.ts';
 import type { SpatialEntry } from './spatial-body.ts';
 import { spatialSupport } from './spatial-catalog.ts';
+import { spatialRegisterSamples } from './spatial-register-state.ts';
 import { spatialSensorState } from './spatial-sensor-state.ts';
 import { spatialSetResetSources } from './spatial-set-reset.ts';
 import { tickTimer } from './spatial-timer-clock.ts';
@@ -22,12 +24,13 @@ export function spatialSignalUpdater(entries: SpatialEntry[], items: Body[], lin
   const { active, history, provenance } = spatialSensorState(items);
   const observeReads = signalReadRecorder(items, nodes);
   const clock = spatialTimerClock(items);
+  const registers = tickRegisters(nodes, spatialRegisterSamples(items));
   // The spatial clock stores remaining ticks directly, so the inspection epoch is zero.
   registerSignalInspection(items, () => ({ tick: 0, pending: clock }));
   return () => {
     for (const node of nodes) {
       const id = node.entry.model.id;
-      observeReads(id, active);
+      if (node.kind !== 'register') observeReads(id, active);
       const sources =
         node.kind === 'button'
           ? samplePulseButton(items, id)
@@ -35,7 +38,9 @@ export function spatialSignalUpdater(entries: SpatialEntry[], items: Body[], lin
             : undefined
           : node.kind === 'setReset'
             ? spatialSetResetSources(id, node.namedInputs, active)
-            : activeInputs(node, active);
+            : node.kind === 'register'
+              ? registers.output(id)
+              : activeInputs(node, active);
       const on = node.kind === 'timer' ? tickTimer(clock, timerDefinition(node.entry.model), !!sources) : !!sources;
       if (on && sources) {
         provenance.set(id, sources);
@@ -46,5 +51,6 @@ export function spatialSignalUpdater(entries: SpatialEntry[], items: Body[], lin
         active.delete(id);
       }
     }
+    registers.sample(active, observeReads);
   };
 }
