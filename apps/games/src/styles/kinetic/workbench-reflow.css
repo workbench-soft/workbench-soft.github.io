@@ -74,3 +74,17 @@
     vertical-align: middle;
   }
 }
+
+/* A docked panel can leave less space than the phone viewport suggests. Keep
+   Fit all and More together; every hidden view action remains in More. */
+@container workbench (max-width: 260px) {
+  .studio-layout[data-layout='compact']:not([data-open-panel='none']) .tools > :not(#zoom-reset, #view-options) {
+    display: none;
+  }
+}
+
+@container workbench (max-width: 220px) {
+  .studio-layout[data-layout='compact']:not([data-open-panel='none']) .tools > :not(#view-options) {
+    display: none;
+  }
+}
