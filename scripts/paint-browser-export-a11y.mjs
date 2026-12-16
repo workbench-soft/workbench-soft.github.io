@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { createPaintAudit } from './paint-browser-quality-audit.mjs';
-import { verifyTransparencyFocus, verifyTransparencyTarget } from './paint-browser-export-checkbox.mjs';
+import { verifyCheckboxFocus, verifyCheckboxTarget } from './paint-browser-export-checkbox.mjs';
+import { verifyAspectRatio } from './paint-browser-export-aspect.mjs';
 import { verifyLargeTextPresets } from './paint-browser-export-presets.mjs';
 
 async function withExportDialog(browser, url, axe, run) {
@@ -30,11 +31,11 @@ async function verifyQuality(dialog) {
 }
 
 async function verifyOpaqueBackground(dialog, audit, format) {
-  const { transparency, label } = await verifyTransparencyTarget(dialog);
+  const { checkbox: transparency, label } = await verifyCheckboxTarget(dialog, 'Preserve transparency');
   assert.equal(await transparency.isChecked(), true);
   await transparency.press('Space');
   assert.equal(await transparency.isChecked(), false);
-  await verifyTransparencyFocus(label);
+  await verifyCheckboxFocus(label);
   await dialog.getByLabel('Background', { exact: true }).waitFor();
   await audit(format + ' opaque export');
   await label.click();
@@ -48,6 +49,7 @@ export async function verifyExportFormatAccessibility(browser, url, axe) {
   await withExportDialog(browser, url, axe, async (dialog, audit) => {
     assert.equal(await dialog.getByRole('combobox', { name: 'Format' }).inputValue(), 'image/png');
     assert.equal(await dialog.locator('#exportQuality').count(), 0);
+    await verifyAspectRatio(dialog, audit);
     await verifyOpaqueBackground(dialog, audit, 'PNG');
   });
   await withExportDialog(browser, url, axe, async (dialog, audit) => {
