@@ -18,7 +18,7 @@ const features: Arch['features'] = {
   'Hey Guitar':
     'En Android un modelo de palabras clave de sherpa-onnx tomado de KeepPad oye la frase sin conexión. En el navegador escucha el servicio de voz mientras la página sigue abierta.',
   'MIDI recording':
-    'Un grabador escucha el bus de eventos y guarda cada nota por tick de reloj. Las notas de la propia app llevan una marca, así que la toma las salta.',
+    'Un grabador escucha el bus de eventos y guarda cada nota por tick de reloj. Las notas de la propia app llevan una marca, así que la toma las salta. El botón de guitarra inicia directamente el flujo existente de grabación de acordes por micrófono.',
   Looper:
     'Cada uno de los 8 canales graba desde el bus con el reloj del Worker. Los loops se redondean a compases enteros y suenan a tempo.',
   Quantize:
@@ -50,7 +50,7 @@ const features: Arch['features'] = {
   'Screen layout':
     'Los componentes de React flotan sobre el lienzo del mástil a pantalla completa. Un ajuste pone los acordes a la izquierda o a la derecha.',
   'Play panel':
-    'Un reproductor recorre la línea de notas con el reloj del Worker y manda cada nota al bus. El panel de acordes toma sus posiciones de los workers de búsqueda. El control de volumen compartido de React abre un panel emergente de MUI anclado al botón; el deslizador y el silencio actualizan el volumen de reproducción en Redux. Un estado temporal de React oculta los diagramas y controles secundarios en vertical sin cambiar el estado de la canción. Los plugins nativos de Capacitor solicitan la orientación; en la web depende del navegador. En horizontal y a pantalla completa, los controles secundarios se muestran a petición y se conserva el mismo controlador de reproducción.',
+    'Un reproductor recorre la línea de notas con el reloj del Worker y manda cada nota al bus. El panel de acordes toma sus posiciones de los workers de búsqueda. El control de volumen compartido de React abre un panel emergente de MUI anclado al botón; el deslizador y el silencio actualizan el volumen de reproducción en Redux. Un estado temporal de React oculta los diagramas y controles secundarios en vertical sin cambiar el estado de la canción. Los plugins nativos de Capacitor solicitan la orientación; en la web depende del navegador. En horizontal y a pantalla completa, los controles secundarios se muestran a petición y se conserva el mismo controlador de reproducción. Giro automático permite todas las orientaciones compatibles del sensor y sigue el área de visualización para elegir el diseño vertical u horizontal.',
   'Easy and Pro mode':
     'Un filtro del reproductor deja solo los acordes mientras Easy está activo. Una canción sin acordes suena entera.',
   'Song links':

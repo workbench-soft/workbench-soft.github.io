@@ -18,7 +18,7 @@ const features: Arch['features'] = {
   'Hey Guitar':
     'Unter Android hört ein Schlüsselwortmodell von sherpa-onnx aus KeepPad die Phrase offline. Im Browser hört der Sprachdienst des Browsers zu, solange die Seite offen ist.',
   'MIDI recording':
-    'Ein Rekorder hört den Event-Bus ab und legt jede Note nach Tick ab. Noten der App tragen eine Marke, also überspringt die Aufnahme sie.',
+    'Ein Rekorder hört den Event-Bus ab und legt jede Note nach Tick ab. Noten der App tragen eine Marke, also überspringt die Aufnahme sie. Die separate Gitarrentaste startet direkt die vorhandene Akkordaufnahme über das Mikrofon.',
   Looper:
     'Jeder der bis zu 8 Kanäle nimmt im Takt des Workers vom Event-Bus auf. Loops runden auf ganze Takte und spielen im Takt.',
   Quantize:
@@ -50,7 +50,7 @@ const features: Arch['features'] = {
   'Screen layout':
     'React-Komponenten schweben über der Canvas des Griffbretts im Vollbild. Eine Einstellung setzt die Akkorde nach links oder rechts.',
   'Play panel':
-    'Ein Player geht im Takt des Workers durch die Notenspur und schickt jede Note auf den Bus. Das Akkordpanel holt seine Griffe von den Workern der Griffsuche. Die gemeinsame React-Lautstärkeregelung öffnet ein verankertes MUI-Popover; Regler und Stummschaltung ändern die Wiedergabelautstärke in Redux. Ein temporärer React-Layoutzustand blendet Griffdiagramme und zusätzliche Wiedergabesteuerungen im Hochformat aus, ohne den Songzustand zu ändern. Capacitor-Plugins fordern die native Ausrichtung an; im Web hängt die Sperre vom Browser ab. Im Querformat blendet die Vollbildansicht weitere Bedienelemente bei Bedarf ein und verwendet dieselbe Wiedergabesteuerung weiter.',
+    'Ein Player geht im Takt des Workers durch die Notenspur und schickt jede Note auf den Bus. Das Akkordpanel holt seine Griffe von den Workern der Griffsuche. Die gemeinsame React-Lautstärkeregelung öffnet ein verankertes MUI-Popover; Regler und Stummschaltung ändern die Wiedergabelautstärke in Redux. Ein temporärer React-Layoutzustand blendet Griffdiagramme und zusätzliche Wiedergabesteuerungen im Hochformat aus, ohne den Songzustand zu ändern. Capacitor-Plugins fordern die native Ausrichtung an; im Web hängt die Sperre vom Browser ab. Im Querformat blendet die Vollbildansicht weitere Bedienelemente bei Bedarf ein und verwendet dieselbe Wiedergabesteuerung weiter. Automatisch drehen erlaubt alle unterstützten Sensorausrichtungen und wählt anhand des Anzeigebereichs das Hoch- oder Querformat-Layout.',
   'Easy and Pro mode':
     'Ein Filter im Player lässt bei Easy nur die Akkordereignisse durch. Ein Song ohne Akkorde spielt ganz.',
   'Song links':

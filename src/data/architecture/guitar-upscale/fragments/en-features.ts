@@ -18,7 +18,7 @@ const features: Arch['features'] = {
   'Hey Guitar':
     'On Android a sherpa-onnx keyword model from KeepPad hears the phrase offline. In the browser the browser speech service listens while the page is open.',
   'MIDI recording':
-    'A recorder listens to the event bus and files each note by clock tick. Notes the app plays carry a mark, so the take skips them.',
+    'A recorder listens to the event bus and files each note by clock tick. Notes the app plays carry a mark, so the take skips them. The dedicated guitar button starts the existing microphone chord recording workflow directly.',
   Looper:
     'Each of up to 8 channels records from the event bus on the Worker clock. Loops round to whole bars and play in time.',
   Quantize:
@@ -50,7 +50,7 @@ const features: Arch['features'] = {
   'Screen layout':
     'React components float over the full screen fretboard canvas. A setting moves the chords to the left or the right side.',
   'Play panel':
-    'A player steps through the note timeline on the Worker clock and sends each note to the bus. The chord panel takes its grips from the chord shape workers. The shared React volume control opens an anchored MUI popover; its slider and mute action update the playback volume in Redux. A transient React layout flag hides grip diagrams and secondary transport controls in portrait while preserving the shared song state. Native Capacitor plugins request orientation; web locking is best-effort. In fullscreen landscape, the player reveals secondary controls on demand and keeps the same playback controller mounted.',
+    'A player steps through the note timeline on the Worker clock and sends each note to the bus. The chord panel takes its grips from the chord shape workers. The shared React volume control opens an anchored MUI popover; its slider and mute action update the playback volume in Redux. A transient React layout flag hides grip diagrams and secondary transport controls in portrait while preserving the shared song state. Native Capacitor plugins request orientation; web locking is best-effort. In fullscreen landscape, the player reveals secondary controls on demand and keeps the same playback controller mounted. Auto rotate requests all sensor orientations where supported and follows the viewport to select the portrait or landscape layout.',
   'Easy and Pro mode':
     'A filter in the player keeps only the chord events while Easy is on. A song without chords plays whole.',
   'Song links':
