@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
+import { pinchCampaignView, savedCamera } from './kinetic-first-campaign-gesture.ts';
 import { localReady, localSaved } from './kinetic-local-project-support.ts';
 import { localRunDraft, localRunRecord } from './kinetic-run-storage-support.ts';
 import { runIdle, runShot } from './kinetic-run-support.ts';
@@ -60,6 +61,9 @@ async function verifyBackgroundResume(page: Page, moved: Awaited<ReturnType<type
   await waitForPhase(page, 'RUNNING');
   await localSaved(page);
   const running = await localRunRecord(page);
+  assert.ok(running.checkpoint?.runId);
+  await pinchCampaignView(page);
+  const camera = await savedCamera(page, running.checkpoint.runId);
   const session = await page.context().newCDPSession(page);
   try {
     await session.send('Page.setWebLifecycleState', { state: 'frozen' });
@@ -87,5 +91,6 @@ async function verifyBackgroundResume(page: Page, moved: Awaited<ReturnType<type
   await waitForPhase(page, 'EDIT');
   await localSaved(page);
   assert.deepEqual(await localRunDraft(page), moved, 'Background, resume and reset preserve the blueprint');
+  assert.deepEqual(await savedCamera(page), camera, 'Returning to Edit preserves the pinched camera');
   console.log('KUX08 local campaign freeze, paused reload, resume and reset');
 }

@@ -3,6 +3,7 @@ import { MAX_VIEW_SCALE, MIN_VIEW_SCALE } from './viewport-fit.ts';
 
 export type SavedView = {
   schemaVersion: 1;
+  runId?: string;
   x: number;
   y: number;
   scale: number;

@@ -11,6 +11,7 @@ import { localRunStatus, type LocalSimulationContext } from './local-simulation-
 import { advanceLocalSimulation } from './local-simulation-driver.ts';
 import { dispatchLocalSimulation } from './local-simulation-transaction.ts';
 import { registerLocalInspection, refreshLocalInspection } from './inspection-local.ts';
+import { restoreRunView } from './view-storage.ts';
 import { onAppBackground } from './app-lifecycle.ts';
 
 export function createLocalSimulation(s: EditorState) {
@@ -71,6 +72,7 @@ export function createLocalSimulation(s: EditorState) {
       context.unavailable = blocked;
       context.persisted = await captureLocalRun(current, 0);
       if (context.generation !== generation || disposed) return;
+      if (generation === 1 && current.runId && current.phase === 'paused') restoreRunView(s, current.runId);
       if (notice) updateFeedback('notice', notice);
       context.busy = false;
       localRunStatus(context, blocked ? 'unsupported' : 'idle', blocked);

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Kinetic keeps the camera position and zoom when reopening a paused local attempt.
+
 - Kinetic displays the current mission name and 2D/3D indicator instead of a destructive mission picker in every editor layout; choose a different mission through the main menu.
 - Kinetic: wire lasers, light sensors and solar panels in 3D, with receiver and flashlight snapshot recovery.
 
