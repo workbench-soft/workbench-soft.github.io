@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { createPaintAudit } from './paint-browser-quality-audit.mjs';
 import { verifyCheckboxFocus, verifyCheckboxTarget } from './paint-browser-export-checkbox.mjs';
 import { verifyAspectRatio } from './paint-browser-export-aspect.mjs';
+import { verifyFormatKeyboard } from './paint-browser-export-select.mjs';
 import { verifyLargeTextPresets } from './paint-browser-export-presets.mjs';
 
 async function withExportDialog(browser, url, axe, run) {
@@ -49,6 +50,7 @@ export async function verifyExportFormatAccessibility(browser, url, axe) {
   await withExportDialog(browser, url, axe, async (dialog, audit) => {
     assert.equal(await dialog.getByRole('combobox', { name: 'Format' }).inputValue(), 'image/png');
     assert.equal(await dialog.locator('#exportQuality').count(), 0);
+    await verifyFormatKeyboard(dialog, audit);
     await verifyAspectRatio(dialog, audit);
     await verifyOpaqueBackground(dialog, audit, 'PNG');
   });
