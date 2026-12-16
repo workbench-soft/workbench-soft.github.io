@@ -1,4 +1,5 @@
-import { PARTS, type Part, type Space } from '../shared/machine.ts';
+import { PARTS, type Part } from '../shared/machine.ts';
+import type { Space } from '../shared/machine-space.ts';
 import { hoistPort, isHoist } from '../shared/machine-hoist-rules.ts';
 import { MAX_BELT_LENGTH, transmissionType } from '../shared/machine-transmission-rules.ts';
 import { rackPose } from '../shared/machine-rack-rules.ts';
