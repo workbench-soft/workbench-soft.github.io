@@ -1,7 +1,8 @@
 import { bodies, type Blueprint, type Body, type Kind, type Part } from '../machine.ts';
 import { normalQuat, type Quat } from '../machine-space.ts';
 import { stepSpatial } from './spatial-world.ts';
-import { positionHash } from './spatial-snapshot.ts';
+import { positionHash, restoreSpatialSnapshot, takeSpatialSnapshot } from './spatial-snapshot.ts';
+import { poweredRotorFixture, POWERED_ROTOR_CHECKPOINTS } from './spatial-powered-rotor-fixture.ts';
 
 /** Ticks where every platform must report the same position hash (1 s, 10 s, 60 s). */
 export const DETERMINISM_TICKS = [60, 600, 3600] as const;
@@ -55,11 +56,12 @@ export function spatialFixture(n: number): Blueprint {
 }
 
 /** Steps one fixture and returns its position hash at each determinism tick. */
-export function fixtureHashes(design: Blueprint): string[] {
+export function fixtureHashes(design: Blueprint, checkpoints: readonly number[] = []): string[] {
   const live: Body[] = bodies(design);
   const hashes: string[] = [];
   for (let tick = 1; tick <= DETERMINISM_TICKS.at(-1)!; tick++) {
     stepSpatial(live, design.links);
+    if (checkpoints.includes(tick)) restoreSpatialSnapshot(live, takeSpatialSnapshot(live), design.links);
     if ((DETERMINISM_TICKS as readonly number[]).includes(tick)) hashes.push(positionHash(live));
   }
   return hashes;
@@ -88,5 +90,6 @@ export function determinismReport(): Record<string, string[]> {
       ],
       links: [],
     }),
+    'fixture-powered-rotors': fixtureHashes(poweredRotorFixture, POWERED_ROTOR_CHECKPOINTS),
   };
 }

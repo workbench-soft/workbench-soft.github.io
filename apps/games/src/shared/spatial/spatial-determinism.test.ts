@@ -4,7 +4,8 @@ import { isBlueprint } from '../machine-blueprint-schema.ts';
 import { bodies } from '../machine.ts';
 import { loadRapier } from './rapier-load.ts';
 import { chooseCompatRapier } from './rapier-compat.ts';
-import { determinismReport, FIXTURE_COUNT, spatialFixture } from './spatial-fixtures.ts';
+import { determinismReport, FIXTURE_COUNT, fixtureHashes, spatialFixture } from './spatial-fixtures.ts';
+import { poweredRotorFixture, POWERED_ROTOR_CHECKPOINTS } from './spatial-powered-rotor-fixture.ts';
 import { positionHash, restoreSpatialSnapshot, takeSpatialSnapshot } from './spatial-snapshot.ts';
 import { stepSpatial } from './spatial-world.ts';
 
@@ -23,6 +24,11 @@ describe('spatial Rapier world (S3D02)', () => {
   it('reproduces the recorded position hashes at ticks 60, 600 and 3600', () => {
     expect(determinismReport()).toEqual(golden.hashes);
   }, 120_000);
+
+  it('preserves powered rotor poses after checkpoints during drive and coasting', () => {
+    expect(isBlueprint(poweredRotorFixture)).toBe(true);
+    expect(fixtureHashes(poweredRotorFixture, POWERED_ROTOR_CHECKPOINTS)).toEqual(fixtureHashes(poweredRotorFixture));
+  });
 
   it('gives the same result whatever the order of the parts array', () => {
     const design = spatialFixture(3);

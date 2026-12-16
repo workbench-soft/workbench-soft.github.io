@@ -23,6 +23,7 @@
     "fixture-18": ["b73a5945", "7febbe83", "fb13c368"],
     "fixture-19": ["0e38cfcf", "e0319089", "dd9b1ce2"],
     "fixture-clock": ["046fc431", "abc7e8a2", "3b2ff9af"],
-    "fixture-conveyor": ["90a1b9da", "91f3b94c", "f72ed647"]
+    "fixture-conveyor": ["90a1b9da", "91f3b94c", "f72ed647"],
+    "fixture-powered-rotors": ["e9555c62", "a9fc030e", "813f9988"]
   }
 }
