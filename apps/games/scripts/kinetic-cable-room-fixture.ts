@@ -6,12 +6,17 @@ import { connected } from './kinetic-smoke-helpers.ts';
 
 export async function openCableMission(owner: Page, peer: Page, level: number, title: string) {
   const payload = blueprintForkPayload({
-    schemaVersion: 1, catalogVersion: 1, name: title.slice(0, 80),
-    savedAt: Date.now(), level, design: levelBlueprint(level),
+    schemaVersion: 1,
+    catalogVersion: 1,
+    name: title.slice(0, 80),
+    savedAt: Date.now(),
+    level,
+    design: levelBlueprint(level),
   });
   const created = await owner.evaluate(async (data) => {
     const response = await fetch('/games/ws/machine-private/fork', {
-      method: 'POST', body: JSON.stringify(data),
+      method: 'POST',
+      body: JSON.stringify(data),
     });
     return { status: response.status, room: (await response.json()).room as string };
   }, payload);
