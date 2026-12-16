@@ -70,5 +70,15 @@ pixel fidelity, history/recovery and shared permissions remain acceptance gaps.
   registry before any Liquify module request. The opener returns a detached
   preview of the active local raster. Applying it without a stroke closes the
   session and releases the preview without committing a change.
-- **Remaining:** localized inspector, keyboard brush positioning, actual
-  editor Undo/Redo and recovery, shared-mode admission and physical acceptance.
+
+## R02.3 / R07 — Local editor history and recovery
+
+The browser regression opens a two-color project through the file input and
+applies a Push stroke through the compiled editor port. It compares the
+complete preview and document rasters, checks that one Undo reverses Apply,
+and verifies exact Redo. After the matching undo history reaches IndexedDB,
+the editor reloads the project and repeats the exact pixel checks through
+the normal Undo and Redo controls.
+
+The localized inspector, keyboard brush positioning, shared-mode admission
+and physical acceptance remain open.
