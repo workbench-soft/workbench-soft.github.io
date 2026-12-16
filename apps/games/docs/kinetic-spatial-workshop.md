@@ -10,6 +10,8 @@ Build machines in a true 3D workspace. Choose **Free workshop 3D**; existing 2D 
 4. Press Enter or **Done** to commit the complete stroke as one undoable action. Backspace removes the last draft point; Escape cancels the draft. Undo restores the previous design and its material allowance.
 5. Orbiting the camera during a draft preserves the placed points. Top, front and side projections help align the design; the physical world remains 3D.
 
+Place a one-way shelf with its marked side facing the cargo that should land on it. A load approaching the reverse side can pass through.
+
 ## Carry cargo with a conveyor
 
 Open **Power** and place a conveyor beneath a ball or crate. Rotate it so the arrows point along the intended route. Use a reverse conveyor to send cargo back or a compact conveyor in a narrow space. Connect a signal to a switched conveyor to start its moving surface.

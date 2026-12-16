@@ -7,6 +7,7 @@ import { STEP, type Body, type Link } from '../machine.ts';
 import { rapier } from './rapier-load.ts';
 import { bodyDesc, writeBack, type SpatialEntry } from './spatial-body.ts';
 import { spatialConveyorUpdater } from './spatial-conveyors.ts';
+import { spatialSolver } from './spatial-one-way.ts';
 import { recordSpatialContacts } from './spatial-contacts.ts';
 import { spatialUpdater } from './spatial-updater.ts';
 import { connectSpatialMechanism } from './spatial-joints.ts';
@@ -24,6 +25,7 @@ export type SpatialSimulation = {
   world: World;
   entries: SpatialEntry[];
   events: EventQueue;
+  solve: () => void;
   colliders: Map<number, Body>;
   links: Link[];
   /** Work before each solver step: signals, fan and magnet forces, then G10 light. */
@@ -60,7 +62,8 @@ export function createSpatialWorld(items: Body[], links: Link[] = []): SpatialSi
   const update = spatialUpdater(world, entries, items, colliders, links);
   const observe = spatialTerrainObserver(world, entries, items, doors, colliders);
   const driveConveyors = spatialConveyorUpdater(world, entries, items);
-  return { world, entries, events: new R.EventQueue(true), colliders, links, update, driveConveyors, doors, observe };
+  const solver = spatialSolver(world, entries);
+  return { world, entries, ...solver, colliders, links, update, driveConveyors, doors, observe };
 }
 
 export function spatialSimulation(items: Body[], links: Link[] = []): SpatialSimulation {
@@ -76,7 +79,7 @@ export function spatialSimulation(items: Body[], links: Link[] = []): SpatialSim
 export function stepSpatial(items: Body[], links: Link[] = []) {
   const simulation = spatialSimulation(items, links);
   simulation.update();
-  simulation.world.step(simulation.events);
+  simulation.solve();
   simulation.driveConveyors();
   for (const entry of simulation.entries) writeBack(entry);
   recordSpatialContacts(items, simulation);

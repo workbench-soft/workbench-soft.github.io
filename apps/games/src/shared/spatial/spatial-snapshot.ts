@@ -1,6 +1,7 @@
 import { STEP, type Body, type Link } from '../machine.ts';
 import { rapier } from './rapier-load.ts';
 import { adoptSpatialWorld, spatialSimulation, writeBack } from './spatial-world.ts';
+import { spatialSolver } from './spatial-one-way.ts';
 import { spatialConveyorUpdater } from './spatial-conveyors.ts';
 import { spatialUpdater } from './spatial-updater.ts';
 import { spatialTerrainObserver } from './spatial-terrain-observer.ts';
@@ -30,7 +31,7 @@ export function restoreSpatialSnapshot(items: Body[], bytes: Uint8Array, links: 
   adoptSpatialWorld(items, {
     world,
     entries,
-    events: new R.EventQueue(true),
+    ...spatialSolver(world, entries),
     colliders: previous.colliders,
     links: previous.links,
     update: spatialUpdater(world, entries, items, previous.colliders, previous.links),

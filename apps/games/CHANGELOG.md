@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Kinetic: use rotated one-way shelves in 3D with the same face rule after snapshot recovery.
+
 - Kinetic: enable switched hamster and motor wheels, narrow blowers and more switched magnets and repellers in 3D.
 
 - Kinetic: run the clock and five stateful circuit devices in 3D with snapshot recovery.
