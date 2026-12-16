@@ -1,41 +1,36 @@
 import { expect, it, vi } from 'vitest';
 import { createLiquifyRuntimeLoader } from './liquify-runtime-loader.js';
 
-const raster = { createLiquifyRasterSession() {} };
-const transaction = { createLiquifyLayerTransaction() {} };
-const runtime = (url: URL) => (url.pathname.endsWith('liquify-raster-session.js') ? raster : transaction);
+const runtime = { createLiquifyPreviewSession() {} };
 
-it('loads both runtime modules only on demand and coalesces concurrent opens', async () => {
-  const importer = vi.fn(async (url: URL) => runtime(url));
+it('loads the runtime only on demand and coalesces concurrent opens', async () => {
+  const importer = vi.fn(async (_url: URL) => runtime);
   const loader = createLiquifyRuntimeLoader(importer);
   expect(importer).not.toHaveBeenCalled();
   const first = loader.load();
   expect(loader.load()).toBe(first);
-  expect(await first).toEqual({ ...raster, ...transaction });
-  expect(await loader.load()).toEqual({ ...raster, ...transaction });
-  expect(importer).toHaveBeenCalledTimes(2);
-  expect(importer.mock.calls.map(([url]) => url.pathname.split('/').at(-1))).toEqual([
-    'liquify-raster-session.js',
-    'liquify-layer-transaction.js',
-  ]);
+  expect(await first).toBe(runtime);
+  expect(await loader.load()).toBe(runtime);
+  expect(importer).toHaveBeenCalledTimes(1);
+  expect(importer.mock.calls[0]?.[0].pathname).toMatch(/\/liquify-preview-session\.js$/);
 });
 
 it('retries a failed entry fetch with a fresh URL without retaining the failure', async () => {
   const importer = vi.fn(async (url: URL) => {
     if (!url.searchParams.has('retry')) throw new Error('Offline');
-    return runtime(url);
+    return runtime;
   });
   const loader = createLiquifyRuntimeLoader(importer);
   await expect(loader.load()).rejects.toThrow('Offline');
-  expect(await loader.load()).toEqual({ ...raster, ...transaction });
-  expect(importer.mock.calls.map(([url]) => url.searchParams.get('retry'))).toEqual([null, null, '1', '1']);
+  expect(await loader.load()).toBe(runtime);
+  expect(importer.mock.calls.map(([url]) => url.searchParams.get('retry'))).toEqual([null, '1']);
 });
 
 it('rejects an incompatible runtime instead of caching it as usable', async () => {
   let valid = false;
-  const importer = vi.fn(async (url: URL) => (valid ? runtime(url) : {}));
+  const importer = vi.fn(async () => (valid ? runtime : {}));
   const loader = createLiquifyRuntimeLoader(importer);
   await expect(loader.load()).rejects.toThrow('Liquify runtime is unavailable.');
   valid = true;
-  expect(await loader.load()).toEqual({ ...raster, ...transaction });
+  expect(await loader.load()).toBe(runtime);
 });

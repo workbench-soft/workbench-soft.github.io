@@ -31,9 +31,6 @@ export function localLiquifyFixture() {
   return { source, original, data, canvas, context, mask, layer: { id: 1, canvas: source.canvas, text: null } };
 }
 
-export async function loadTestRuntime() {
-  return {
-    ...(await import('../engine/liquify-raster-session.js')),
-    ...(await import('../engine/liquify-layer-transaction.js')),
-  };
+export function loadTestRuntime() {
+  return import('../engine/liquify-preview-session.js');
 }

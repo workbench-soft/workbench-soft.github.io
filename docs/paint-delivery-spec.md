@@ -37,11 +37,10 @@ runs they cite. Use these continuation points for the current queue.
   checks, then verify durable v3 recovery on two independently authenticated
   physical devices in staging before public v3 activation. Verify live
   conflict handling, author-local history, reconnect and fresh-device reopen.
-- **P26 / R01–R08:** Start with R02.4b after the merged lazy port adapter
-  [#2404](https://github.com/workbench-soft/workbench-soft.github.io/pull/2404).
-  Register the opener at editor startup, regenerate the bundle with the
-  pinned esbuild, and exercise the actual entry point. Then finish the
-  localized inspector, keyboard brush placement and editor recovery. R06
+- **P26 / R01–R08:** R02.4b wires the lazy opener into the compiled editor
+  entry point. The browser check covers lazy loading and untouched Apply.
+  Continue with the localized inspector, keyboard brush placement and editor
+  recovery. R06
   palette work is tracked in
   [#2114](https://github.com/workbench-soft/workbench-soft.github.io/pull/2114)
   and [#2245](https://github.com/workbench-soft/workbench-soft.github.io/issues/2245).

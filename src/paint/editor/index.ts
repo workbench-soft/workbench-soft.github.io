@@ -45,6 +45,8 @@ import { initializePublishProperties } from './publish-properties.js';
 import { initializePublishViewport } from './publish-viewport.js';
 import { initializeSharedInstall } from './shared-install.js';
 import { initializeSharedSource } from './shared-source.js';
+import { registerLiquifyPort } from './liquify-port.js';
+import { openLocalLiquify } from './liquify-local-session.js';
 
 initializeProperties();
 initializeSurfaces();
@@ -93,3 +95,4 @@ initializePublishProperties();
 initializePublishViewport();
 initializeSharedInstall();
 initializeSharedSource();
+registerLiquifyPort(document, openLocalLiquify);

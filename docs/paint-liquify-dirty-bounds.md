@@ -58,11 +58,17 @@ pixel fidelity, history/recovery and shared permissions remain acceptance gaps.
 - **Evidence:** two isolated Node test bodies pass against the canonical port
   registry. Scoped Oxfmt 0.80.0 and Oxlint 1.95.0 pass on the TypeScript files.
   Pinned Vitest, full project type checking and main acceptance remain unverified.
-- **Next:** R02.4b registers the opener at editor startup and regenerates the
-  checked-in bundle with esbuild 0.28.2. The exact package is not in the local
-  cache, the registry lookup failed with EAI_AGAIN, and upstream CI/Publish
-  runs offer no downloadable build artifacts. Keep the existing bundle and
-  parity test unchanged until the generated output can be verified.
+
+## R02.4b — Editor startup registration
+
+- **Contract:** The standalone and React-enhanced editor entry point registers
+  `openLocalLiquify` on the document. The first open loads the preview session
+  along with its raster and layer transaction modules. Preview ownership stays
+  in the lazy module. The checked-in bundle is generated with esbuild 0.28.2
+  and retains the 90,000-byte gzip budget.
+- **Browser check:** The editor bootstrap exposes the port through the shared
+  registry before any Liquify module request. The opener returns a detached
+  preview of the active local raster. Applying it without a stroke closes the
+  session and releases the preview without committing a change.
 - **Remaining:** localized inspector, keyboard brush positioning, actual
   editor Undo/Redo and recovery, shared-mode admission and physical acceptance.
-  No palette entry or public availability claim is added.
