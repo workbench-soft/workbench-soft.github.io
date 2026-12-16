@@ -1308,6 +1308,16 @@ Acceptance and ownership boundaries:
   production release and live smoke. Three further historical ambiguous
   missions remain (-5, -314, -315); historical solver replay is still open.
 
+- W02-C04-CHAIN (2026-12-16): append two exact-route revisions
+  of the existing steel/iron chain bead workshops (-314/-315). Each revision
+  binds four player chain beads to separate nonoverlapping initial zones
+  and requires the terminal bead for the domino goal. The original missions,
+  IDs, links, reference recipes and earned credits are unchanged. The
+  append-only public manifest and authoritative positive/negative tests
+  are included. Main CI, real-solver results, publication and live smoke
+  require verification. Historical solver execution and final W02 acceptance
+  remain open.
+
 W02 remains PARTIAL. Do not close #380 until the open normative criteria
 and relevant integration/production acceptance are verified.
 
