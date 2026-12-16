@@ -27,6 +27,19 @@ run = "pnpm astro preview"
 [tasks.lint]
 description = "Lint the home page, the workflows and the hook, and check the format of the whole repo"
 run = ["markdownlint-cli2", "actionlint", "shellcheck .githooks/pre-push", "pnpm lint", "pnpm format:check"]
+depends = ["design-check"]
+
+[tasks.design-check]
+description = "Verify the vendored design snapshot and Kinetic CSS raw-color baseline"
+run = ["node design/vendor/wbs/verify.mjs", "node design/vendor/wbs/raw-values.mjs"]
+
+[tasks.design-sync]
+description = "Sync the web snapshot from an approved clean design checkout"
+usage = '''
+arg "<source>" help="Path to the canonical repository checkout"
+arg "<sha>" help="Approved full source commit SHA"
+'''
+run = 'node "{{usage.source}}/design/sync.mjs" . web "{{usage.sha}}"'
 
 [tasks.format]
 description = "Format the whole repo with oxfmt"
