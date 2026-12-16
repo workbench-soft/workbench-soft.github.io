@@ -244,7 +244,10 @@
               "Importer fra Google Foto",
               "Velg bilder i Google Foto, så laster appen dem ned til DCIM, og derfra går de til NAS-en."
             ],
-            ["Sorter på NAS-en", "Valgte NAS-filer får dato i navn og mappe, på NAS-en og i indeksen samtidig. Mens sorteringen går, viser kortet mappene som behandles. I gjennomgangen vises gammel bane i rødt og ny bane i grønt."],
+            [
+              "Sorter på NAS-en",
+              "Valgte NAS-filer får dato i navn og mappe, på NAS-en og i indeksen samtidig. Mens sorteringen går, viser kortet mappene som behandles. I gjennomgangen vises gammel bane i rødt og ny bane i grønt."
+            ],
             ["Visning", "Bilder og videoer i fullskjerm, med sveip til neste. Videoer spilles rett fra NAS-en."],
             ["Koble til NAS-en", "Appen finner NAS-en på Wi-Fi. Én pålogging åpner bildemappen over WebDAV."],
             ["Borte fra hjemmet", "En andre adresse gjennom Tailscale når NAS-en uten å åpne den mot internett."],
