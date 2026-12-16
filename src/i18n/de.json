@@ -244,7 +244,7 @@
             ],
             [
               "Ordnen",
-              "Schrittkarten sortieren die Fotos auf dem Handy, verschieben sie in Datumsordner auf dem NAS und machen das Handy frei."
+              "Schrittkarten sortieren die Fotos auf dem Handy, verschieben sie in Datumsordner auf dem NAS und machen das Handy frei. Unter Android zeigen die Karten für Sortierung und Übertragung den aktuellen Schritt, die Dateianzahl und das Ergebnis. Vor der Übertragung wird das Handy erneut geprüft."
             ],
             [
               "Import aus Google Fotos",

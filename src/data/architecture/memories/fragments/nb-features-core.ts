@@ -21,7 +21,7 @@ const core: Arch['features'] = {
   'Memories in the browser':
     'En Node-server på NAS-en leverer nettversjonen og sender WebDAV videre på samme adresse. Tailscale Serve holder den inne i tailnettet.',
   Organize:
-    'Hvert kort kjører én jobb: kamerasorteringen, opplastingen eller frigjøringen. Mappereglene i Rust planlegger mappe og navn før en fil flyttes.',
+    'Hvert kort kjører én jobb: kamerasorteringen, opplastingen eller frigjøringen. Mappereglene i Rust planlegger mappe og navn før en fil flyttes. På Android hindrer en felles skrivekø at sortering og overføring endrer de samme filene samtidig. Kortene viser målt fremdrift for trinnet eller en ubestemt indikator, og beholder resultatet.',
   'Import from Google Photos':
     'Picker API i Google Foto viser bare det personen velger. Appen laster dem ned til kameramappen, og opplastingen tar dem videre.',
   'Sort picked photos on the NAS':

@@ -105,7 +105,7 @@
           },
           {
             "name": "Organize",
-            "text": "Step cards sort the photos on the phone, move them to dated folders on the NAS and free up the phone."
+            "text": "Step cards sort the photos on the phone, move them to dated folders on the NAS and free up the phone. On Android, the sort and transfer cards show the active step, file count and final result, with a fresh phone scan before transfer."
           },
           {
             "name": "Import from Google Photos",

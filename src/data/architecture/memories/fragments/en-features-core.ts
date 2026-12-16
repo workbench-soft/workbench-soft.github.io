@@ -21,7 +21,7 @@ const core: Arch['features'] = {
   'Memories in the browser':
     'A Node server on the NAS serves the web build and passes WebDAV on the same address. Tailscale Serve keeps it inside the tailnet.',
   Organize:
-    'Each card runs one job: the camera sort, the upload or the free up. The Rust folder rules plan each folder and name before a file moves.',
+    'Each card runs one job: the camera sort, the upload or the free up. The Rust folder rules plan each folder and name before a file moves. On Android, a shared phone writer queue prevents sorting and transfer from changing the same files simultaneously. Each card shows counted stage progress or an indeterminate indicator, and keeps the outcome.',
   'Import from Google Photos':
     'The Google Photos Picker API shows only the items the person picks. The app downloads them into the camera folder, and the upload takes them on.',
   'Sort picked photos on the NAS':

@@ -238,7 +238,7 @@
             ],
             [
               "Rydd",
-              "Trinnkort sorterer bildene på mobilen, flytter dem til daterte mapper på NAS-en og frigjør plass på mobilen."
+              "Trinnkort sorterer bildene på mobilen, flytter dem til daterte mapper på NAS-en og frigjør plass på mobilen. På Android viser sorterings- og overføringskortene gjeldende trinn, antall filer og resultatet. Telefonen skannes på nytt før overføring."
             ],
             [
               "Importer fra Google Foto",

@@ -247,7 +247,7 @@
             ],
             [
               "Ranger",
-              "Des cartes étape par étape trient les photos du téléphone, les déplacent dans des dossiers datés sur le NAS et libèrent le téléphone."
+              "Des cartes étape par étape trient les photos du téléphone, les déplacent dans des dossiers datés sur le NAS et libèrent le téléphone. Sur Android, les cartes de tri et de transfert affichent l’étape en cours, le nombre de fichiers et le résultat. Le téléphone est vérifié à nouveau avant le transfert."
             ],
             [
               "Import depuis Google Photos",
