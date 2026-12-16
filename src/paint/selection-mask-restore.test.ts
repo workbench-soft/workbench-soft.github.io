@@ -15,7 +15,7 @@ it('restores canvas state after drawing or feathering fails', () => {
     width: 0,
     height: 0,
     getContext: () => ({}) as CanvasRenderingContext2D,
-  } as HTMLCanvasElement;
+  } as unknown as HTMLCanvasElement;
   const draw = vi.fn(() => {
     throw new Error('Draw failed');
   });
