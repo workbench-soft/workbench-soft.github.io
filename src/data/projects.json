@@ -1407,7 +1407,7 @@
           },
           {
             "name": "Panel buttons",
-            "text": "Compact controls leave more of the film visible. Secondary actions sit in …, with saved pins and button order. Down moves through wrapped rows and hides controls from the bottom row. The popup opens next to its button and closes with X, Back/Escape or a click or tap outside. It lists only actions absent from the toolbar; pinning a button removes it from the popup, and unpinning returns it."
+            "text": "Compact controls leave more of the film visible. Secondary actions sit in …, with saved pins and button order. Down moves through wrapped rows and hides controls from the bottom row. The popup opens next to its button and closes with X, Back/Escape or a click or tap outside. It lists only actions absent from the toolbar; pinning a button removes it from the popup, and unpinning returns it. While the film controls are hidden, press the remote’s OK button or Enter to pause or resume. The on-screen Back button appears with the paused controls. Use it or the remote’s Back button to return to the list."
           },
           {
             "name": "Sponsor skip",

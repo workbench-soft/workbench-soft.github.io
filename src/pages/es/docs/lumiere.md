@@ -10,6 +10,8 @@ description: Series, audiolibros, búsqueda temporal y formatos en móvil, orden
 
 En Android, Google TV, LG webOS, Windows y macOS, abre … junto a los controles de reproducción. El menú solo muestra acciones que no están en la barra, incluso si esta se desplaza. Ciérralo con X, Atrás/Escape o pulsando fuera. Cuando la barra es personalizable, la selección de botones mueve acciones entre la barra y el menú; los saltos fijos de audiolibros no se repiten.
 
+Con los controles de la película ocultos, pulsa OK en el mando o Intro para pausar o reanudar. El botón Atrás aparece en los controles al pausar. Úsalo o pulsa Atrás en el mando para volver a la lista.
+
 ## Series y continuar viendo
 
 Abre una serie o temporada para ver episodios; la carpeta no inicia reproducción. Continuar agrupa el historial por serie y abre la última temporada vista, incluso tras acabar el último episodio. Elige un episodio explícitamente. Android/Google TV abre la temporada indexada o la carpeta reconocida de episodios reproducidos directamente; webOS y escritorio abren la carpeta. El historial antiguo de Android sin carpeta padre puede no resolverse. Películas y audiolibros reanudan normalmente. X y confirmación eliminan una entrada y reinician la posición guardada.

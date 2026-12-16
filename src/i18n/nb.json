@@ -1890,7 +1890,7 @@
             ],
             [
               "Spillerknapper",
-              "Kompakte knapper gir mer plass til filmen. Ekstra handlinger ligger under …, og festede knapper og rekkefølgen lagres. Ned går til neste rad og skjuler panelet fra nederste rad. Menyen åpnes ved knappen sin og lukkes med X, Tilbake/Escape eller et klikk eller trykk utenfor. Den viser bare handlinger som mangler på verktøylinjen. Festing fjerner en handling fra menyen; løsne knappen for å få den tilbake."
+              "Kompakte knapper gir mer plass til filmen. Ekstra handlinger ligger under …, og festede knapper og rekkefølgen lagres. Ned går til neste rad og skjuler panelet fra nederste rad. Menyen åpnes ved knappen sin og lukkes med X, Tilbake/Escape eller et klikk eller trykk utenfor. Den viser bare handlinger som mangler på verktøylinjen. Festing fjerner en handling fra menyen; løsne knappen for å få den tilbake. Når filmkontrollene er skjult, kan du trykke OK på fjernkontrollen eller Enter for å sette filmen på pause eller fortsette. Tilbake-knappen vises sammen med kontrollene når filmen er satt på pause. Bruk den eller Tilbake på fjernkontrollen for å gå til listen."
             ],
             ["Hopp over sponsorer", "Videoer lagret med yt-dlp hopper over SponsorBlock-sponsordelene."],
             [

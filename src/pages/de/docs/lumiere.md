@@ -10,6 +10,8 @@ description: Serien, Hörbücher, Suchlauf und Dateitypen auf Smartphone, Comput
 
 Auf Android, Google TV, LG webOS, Windows und macOS öffnet … das Menü neben den Wiedergabetasten. Es zeigt nur Aktionen, die nicht in der Leiste vorhanden sind, auch wenn die Leiste scrollt. X, Zurück/Escape oder ein Klick bzw. Tipp außerhalb schließen es. Wo die Leiste anpassbar ist, verschiebt die Tastenauswahl Aktionen zwischen Leiste und Menü. Feste Hörbuch-Sprungtasten werden nicht wiederholt.
 
+Sind die Filmsteuerungen ausgeblendet, hält OK auf der Fernbedienung oder die Eingabetaste den Film an oder setzt ihn fort. Die Schaltfläche Zurück erscheint bei pausierter Wiedergabe. Sie und die Zurück-Taste der Fernbedienung führen zur Liste.
+
 ## Serien und Weiterschauen
 
 Serie oder Staffel öffnen, um Folgen zu sehen; ein Ordner startet keine Wiedergabe. Weiterschauen gruppiert den Verlauf nach Serie und öffnet die zuletzt gesehene Staffel auch nach der letzten Folge. Die Folge ausdrücklich wählen. Android/Google TV öffnet die indizierte Staffel oder den erkannten Ordner direkt abgespielter Folgen, webOS/Desktop den Staffelordner. Alte Android-Dokumentverläufe ohne Elternzuordnung sind eventuell nicht auflösbar. Filme und Hörbücher werden wie gewohnt fortgesetzt. X entfernt einen Eintrag nach Bestätigung und setzt seine Position zurück.

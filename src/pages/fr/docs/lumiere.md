@@ -10,6 +10,8 @@ description: Séries, livres audio, recherche de position et formats sur télép
 
 Sur Android, Google TV, LG webOS, Windows et macOS, ouvrez … près des commandes de lecture. Le menu ne montre que les actions absentes de la barre, même si celle-ci défile. Fermez-le avec X, Retour/Échap ou un clic ou appui extérieur. Quand la barre est personnalisable, la sélection des boutons déplace les actions entre barre et menu ; les commandes fixes de recherche dans un livre audio ne sont pas répétées.
 
+Lorsque les commandes du film sont masquées, appuyez sur OK sur la télécommande ou sur Entrée pour mettre en pause ou reprendre la lecture. Le bouton Retour apparaît dans les commandes en pause. Ce bouton et la touche Retour de la télécommande ramènent à la liste.
+
 ## Séries et reprise
 
 Ouvrez une série ou une saison pour parcourir ses épisodes ; un dossier ne lance pas la lecture. La reprise regroupe l’historique par série et ouvre la dernière saison regardée, même après le dernier épisode. Sélectionnez un épisode explicitement. Android/Google TV ouvre la saison indexée ou le dossier reconnu des épisodes lus directement ; webOS et ordinateur ouvrent le dossier. Un ancien historique Android sans dossier parent peut être irrésolvable. Films et livres audio reprennent normalement. X et confirmation retirent un élément et réinitialisent sa position.
