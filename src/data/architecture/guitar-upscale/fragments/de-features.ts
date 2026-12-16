@@ -28,7 +28,7 @@ const features: Arch['features'] = {
   'Tab view':
     'Ein Layoutmodul macht aus den Noten einer Spur Bünde auf Saiten. Konva zeichnet die Takte und folgt dem gemeinsamen Abspielkopf.',
   'Chord sheet':
-    'Der Worker holt die Texte von Seiten für Akkorde und Liedtexte, denn diese sperren Aufrufe aus dem Browser. Die App setzt ihre Akkorde in die Tonart des Songs und legt jede Zeile zeitlich an. Bei bekannten Studioaufnahmen prüft der Server Interpret, Titel, Album, Dauer und Zeitmarken vor der üblichen Suche. Der Client aktualisiert ältere automatisch geladene Texte und bewahrt eigene Änderungen.',
+    'Der Worker holt die Texte von Seiten für Akkorde und Liedtexte, denn diese sperren Aufrufe aus dem Browser. Die App setzt ihre Akkorde in die Tonart des Songs und legt jede Zeile zeitlich an. Bei bekannten Studioaufnahmen prüft der Server Interpret, Titel, Album, Dauer und Zeitmarken vor der üblichen Suche. Der Client aktualisiert ältere automatisch geladene Texte und bewahrt eigene Änderungen. Bei Fingerstyle-Tabulaturen kann die obere Gitarrenmelodie zeigen, auf welcher gesungenen Silbe der Akkord wechselt.',
   'Song upload':
     'Leser machen aus Guitar Pro und MIDI-Dateien Noten im Browser. Eine Audiodatei sucht ihren Song auf den Songseiten, oder ONNX-Modelle hören die Akkorde auf dem Gerät.',
   'Find a song online':

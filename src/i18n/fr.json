@@ -515,7 +515,7 @@
             ["Vue tablature", "Une piste en tablature façon Guitar Pro, avec une tête de lecture qui suit le morceau."],
             [
               "Grille d’accords",
-              "Les noms d’accords dans des mesures qui s’allument avec la chanson. Collez des paroles avec accords, et elles se calent sur la chanson. Pour les enregistrements studio identifiés, les paroles horodatées disponibles sont prioritaires ; les accords suivent la tablature en cours de lecture."
+              "Les noms d’accords dans des mesures qui s’allument avec la chanson. Collez des paroles avec accords, et elles se calent sur la chanson. Pour les enregistrements studio identifiés, les paroles horodatées disponibles sont prioritaires ; les accords suivent la tablature en cours de lecture. Dans les tablatures fingerstyle, la mélodie aiguë de la guitare peut indiquer sur quelle syllabe chantée placer chaque changement."
             ],
             [
               "Import de morceaux",

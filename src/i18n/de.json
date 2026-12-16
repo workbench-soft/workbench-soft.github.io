@@ -506,7 +506,7 @@
             ],
             [
               "Akkordblatt",
-              "Akkordnamen in Takten, die mit dem Song aufleuchten. Text mit Akkorden einfügen, und er richtet sich am Song aus. Bei bekannten Studioaufnahmen haben verfügbare Liedtexte mit Zeitmarken Vorrang; die angezeigten Akkorde folgen der gespielten Tabulatur."
+              "Akkordnamen in Takten, die mit dem Song aufleuchten. Text mit Akkorden einfügen, und er richtet sich am Song aus. Bei bekannten Studioaufnahmen haben verfügbare Liedtexte mit Zeitmarken Vorrang; die angezeigten Akkorde folgen der gespielten Tabulatur. Bei Fingerstyle-Tabulaturen kann die obere Gitarrenmelodie zeigen, auf welcher gesungenen Silbe der Akkord wechselt."
             ],
             [
               "Songs hochladen",

@@ -28,7 +28,7 @@ const features: Arch['features'] = {
   'Tab view':
     'En layoutmodul gjør tonene i ett spor om til bånd på strenger. Konva tegner taktene og følger den delte spilleposisjonen.',
   'Chord sheet':
-    'Worker henter tekstene fra sider for akkorder og tekster fordi de stenger kall fra nettleseren. Appen flytter akkordene til sangens toneart og legger hver linje på riktig tid. For kjente studioinnspillinger kontrollerer serveren artist, tittel, album, varighet og tidsmerker før det vanlige søket. Klienten oppdaterer eldre automatisk hentede tekster og beholder egne endringer.',
+    'Worker henter tekstene fra sider for akkorder og tekster fordi de stenger kall fra nettleseren. Appen flytter akkordene til sangens toneart og legger hver linje på riktig tid. For kjente studioinnspillinger kontrollerer serveren artist, tittel, album, varighet og tidsmerker før det vanlige søket. Klienten oppdaterer eldre automatisk hentede tekster og beholder egne endringer. I fingerstyle-tabulatur kan gitarens øvre melodistemme vise hvilken sunget stavelse hvert akkordskifte faller på.',
   'Song upload':
     'Lesere gjør Guitar Pro-filer og MIDI-filer om til toner i nettleseren. En lydfil søker etter sangen sin på navnet, eller ONNX-modeller hører akkordene på enheten.',
   'Find a song online':
