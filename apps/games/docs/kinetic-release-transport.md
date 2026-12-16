@@ -75,10 +75,11 @@ before generating the offline asset manifest, and serves that entry with
 revalidation required. Hashed assets retain immutable caching.
 The production smoke requires the canonical HTML to match the release
 marker and verifies every distinct compiled JavaScript reference.
-The verifier gives a temporary HTTP 503 on the marker or an entry page
-the same 30-second propagation window as an older release stamp.
-Persistent errors, mismatched releases and missing or invalid assets
-fail the gate. The checks use canonical URLs.
+The verifier allows 30 seconds for a temporary HTTP 503 on the marker and
+30 seconds for each entry page and its compiled scripts to become available.
+An HTTP 404 or 503 on a script referenced by the matching stamped page uses
+the remainder of that page’s window. Persistent errors, mismatched releases
+and invalid assets fail the gate. The checks use canonical URLs.
 
 ## Authenticated N05 recovery
 

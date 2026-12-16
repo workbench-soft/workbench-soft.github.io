@@ -10,10 +10,14 @@ function request(origin: URL, path: string) {
   });
 }
 
-// Cloudflare may briefly return 503 while a newly uploaded release propagates.
-async function requestPublishedPage(origin: URL, path: string, deadline: number): Promise<Response> {
+async function requestPublished(
+  origin: URL,
+  path: string,
+  deadline: number,
+  retryStatuses: readonly number[] = [503],
+): Promise<Response> {
   let response = await request(origin, path);
-  while (response.status === 503 && Date.now() + 1000 < deadline) {
+  while (retryStatuses.includes(response.status) && Date.now() + 1000 < deadline) {
     await delay(1000);
     response = await request(origin, path);
   }
@@ -24,7 +28,7 @@ export async function verifyRelease(origin: URL, expected?: string) {
   if (expected) assert.match(expected, /^[a-f0-9]{40}$/);
   const deadline = Date.now() + 30000;
   for (;;) {
-    const marker = await requestPublishedPage(origin, '/games/kinetic/release.json', deadline);
+    const marker = await requestPublished(origin, '/games/kinetic/release.json', deadline);
     assert.ok(marker.ok, 'Kinetic release marker HTTP ' + marker.status);
     const release = (await marker.json()) as { schemaVersion?: number; commit?: string | null };
     assert.equal(release.schemaVersion, 1);
@@ -34,11 +38,10 @@ export async function verifyRelease(origin: URL, expected?: string) {
   }
 }
 
-async function releaseHtml(origin: URL, release: string | null, path: string, waitMs: number) {
+async function releaseHtml(origin: URL, release: string | null, path: string, deadline: number) {
   const expected = kineticReleaseMeta(release);
-  const deadline = Date.now() + waitMs;
   for (;;) {
-    const page = await requestPublishedPage(origin, path, deadline);
+    const page = await requestPublished(origin, path, deadline);
     assert.ok(page.ok, 'Kinetic page HTTP ' + page.status + ': ' + path);
     assert.match(page.headers.get('content-type') ?? '', /text\/html/i);
     const html = await page.text();
@@ -52,11 +55,12 @@ async function releaseHtml(origin: URL, release: string | null, path: string, wa
 }
 
 export async function verifyAssets(origin: URL, release: string | null, path = '/games/kinetic/', waitMs = 0) {
-  const html = await releaseHtml(origin, release, path, waitMs);
+  const deadline = Date.now() + waitMs;
+  const html = await releaseHtml(origin, release, path, deadline);
   const assets = [...new Set(html.match(/\/games\/_astro\/[\w.-]+\.js(?=["'\s])/gi) ?? [])];
   assert.ok(assets.length, 'Page references a compiled JavaScript asset');
   for (const asset of assets) {
-    const script = await request(origin, asset);
+    const script = await requestPublished(origin, asset, deadline, [404, 503]);
     assert.ok(script.ok, 'Compiled JavaScript HTTP ' + script.status + ': ' + asset);
     assert.match(script.headers.get('content-type') ?? '', /(?:java|ecma)script/i);
     assert.ok((await script.arrayBuffer()).byteLength > 0, 'Compiled JavaScript is nonempty');
