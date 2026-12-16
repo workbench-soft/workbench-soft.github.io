@@ -24108,5 +24108,167 @@
         }
       }
     ]
+  },
+  {
+    "title": "Steel chain bead workshop — exact route",
+    "description": "Hang a chain of beads from the anchor so its swinging end knocks over the domino.",
+    "hint": "Line up the beads to the right of the anchor, then link the anchor to the first bead and each bead to the next.",
+    "parts": [
+      {
+        "id": "challenge-anchor",
+        "kind": "ropeAnchor",
+        "x": 400,
+        "y": 100,
+        "a": 0
+      },
+      {
+        "id": "challenge-ledge",
+        "kind": "shortBeam",
+        "x": 400,
+        "y": 320,
+        "a": 0
+      },
+      {
+        "id": "challenge-tile",
+        "kind": "domino",
+        "x": 400,
+        "y": 280,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-tile",
+        "kind": "topple",
+        "x": 400,
+        "y": 280,
+        "via": "chainBead",
+        "viaIds": ["role-chain-4"]
+      }
+    ],
+    "inventory": {
+      "chainBead": 4
+    },
+    "budget": 4,
+    "ropes": 4,
+    "evidenceRoles": [
+      {
+        "id": "role-chain-1",
+        "kind": "chainBead",
+        "zone": {
+          "x": 440,
+          "y": 100,
+          "radius": 16
+        }
+      },
+      {
+        "id": "role-chain-2",
+        "kind": "chainBead",
+        "zone": {
+          "x": 480,
+          "y": 100,
+          "radius": 16
+        }
+      },
+      {
+        "id": "role-chain-3",
+        "kind": "chainBead",
+        "zone": {
+          "x": 520,
+          "y": 100,
+          "radius": 16
+        }
+      },
+      {
+        "id": "role-chain-4",
+        "kind": "chainBead",
+        "zone": {
+          "x": 560,
+          "y": 100,
+          "radius": 16
+        }
+      }
+    ]
+  },
+  {
+    "title": "Iron chain bead workshop — exact route",
+    "description": "Hang a chain of beads from the anchor so its swinging end knocks over the domino.",
+    "hint": "Line up the beads to the right of the anchor, then link the anchor to the first bead and each bead to the next.",
+    "parts": [
+      {
+        "id": "challenge-anchor",
+        "kind": "ropeAnchor",
+        "x": 400,
+        "y": 100,
+        "a": 0
+      },
+      {
+        "id": "challenge-ledge",
+        "kind": "shortBeam",
+        "x": 400,
+        "y": 320,
+        "a": 0
+      },
+      {
+        "id": "challenge-tile",
+        "kind": "dominoHeavy",
+        "x": 400,
+        "y": 285,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-tile",
+        "kind": "topple",
+        "x": 400,
+        "y": 280,
+        "via": "heavyChainLink",
+        "viaIds": ["role-chain-4"]
+      }
+    ],
+    "inventory": {
+      "heavyChainLink": 4
+    },
+    "budget": 4,
+    "ropes": 4,
+    "evidenceRoles": [
+      {
+        "id": "role-chain-1",
+        "kind": "heavyChainLink",
+        "zone": {
+          "x": 440,
+          "y": 100,
+          "radius": 16
+        }
+      },
+      {
+        "id": "role-chain-2",
+        "kind": "heavyChainLink",
+        "zone": {
+          "x": 480,
+          "y": 100,
+          "radius": 16
+        }
+      },
+      {
+        "id": "role-chain-3",
+        "kind": "heavyChainLink",
+        "zone": {
+          "x": 520,
+          "y": 100,
+          "radius": 16
+        }
+      },
+      {
+        "id": "role-chain-4",
+        "kind": "heavyChainLink",
+        "zone": {
+          "x": 560,
+          "y": 100,
+          "radius": 16
+        }
+      }
+    ]
   }
 ]
