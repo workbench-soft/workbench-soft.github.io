@@ -34,10 +34,10 @@ async function checkCampaign(a: Page, b: Page, hintRequests: string[]) {
       .evaluateAll((cards) => cards.map((card) => Number(card.getAttribute('data-campaign-card')))),
     [-3, -32],
   );
-  const original = await a.locator('#level').inputValue();
+  const original = await a.locator('#current-mission').textContent();
   a.once('dialog', (prompt) => void prompt.dismiss());
   await dialog.locator('[data-campaign-mission="-3"]').click();
-  assert.equal(await a.locator('#level').inputValue(), original, 'Cancelled mission change keeps the shared design');
+  assert.equal(await a.locator('#current-mission').textContent(), original, 'Cancelled mission change keeps the shared design');
   assert.equal(await dialog.isVisible(), true, 'Cancelling stays in the campaign');
   a.once('dialog', (prompt) => void prompt.accept());
   await dialog.locator('[data-campaign-mission="-3"]').click();
