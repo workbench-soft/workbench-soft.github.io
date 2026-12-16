@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Kinetic displays the current mission name and 2D/3D indicator instead of a destructive mission picker in every editor layout; choose a different mission through the main menu.
+
 - Kinetic: use rotated one-way shelves in 3D with the same face rule after snapshot recovery.
 
 - Kinetic: enable switched hamster and motor wheels, narrow blowers and more switched magnets and repellers in 3D.
