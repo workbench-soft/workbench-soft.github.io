@@ -211,3 +211,5 @@ Short feedback remains visible and accessible but does not intercept board gestu
 On compact boards up to 500 CSS pixels, Pan and zoom steps remain available from More view controls instead of wrapping a second toolbar row over mission goals.
 
 The narrow main action rail does not reserve space for empty placement or context mounts. The connector shares available width without shrinking below the normal touch minimum; a contextual dock, when needed, stays separate from the main action row.
+
+The mobile browser test taps the rotation, properties, deletion and Undo controls. It checks that Properties focuses the precision controls and Escape returns focus to the inspector toggle.

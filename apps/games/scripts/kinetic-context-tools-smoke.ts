@@ -70,29 +70,31 @@ export async function contextToolsSmoke(page: Page, watch: HistoryWatch, touch: 
   const turn = await historyCommit(
     page,
     [watch],
-    () => page.locator('#part-context-rotate-right').click(),
+    () => page.locator('#part-context-rotate-right').tap(),
     undefined,
     'edit',
   );
   const rotated = turn.after.design.parts.find((part) => part.id === relay.id);
   assert.ok(rotated && Math.abs(rotated.a - relay.a - Math.PI / 12) < 0.00001);
-  await historyCommit(page, [watch], () => page.locator('#history-undo').click(), baseline, 'history-undo');
-  await page.locator('#part-context-properties').click();
+  await historyCommit(page, [watch], () => page.locator('#history-undo').tap(), baseline, 'history-undo');
+  await page.locator('#part-context-properties').tap();
+  await page.locator('#precise-panel > details > summary:focus').waitFor();
   await panelExpanded(page, 'inspector', true);
   assert.equal(await page.locator('#part-picker').inputValue(), relay.id);
-  await closePanels(page);
+  await page.keyboard.press('Escape');
+  await page.locator('#toggle-inspector:focus').waitFor();
   await toolbar.waitFor({ state: 'visible' });
   page.once('dialog', (dialog) => void dialog.dismiss());
-  await page.locator('#part-context-delete').click();
+  await page.locator('#part-context-delete').tap();
   assert.deepEqual(historyState(watch).design, baseline);
   page.once('dialog', (dialog) => void dialog.accept());
   const deleted = await historyCommit(
     page,
     [watch],
-    () => page.locator('#part-context-delete').click(),
+    () => page.locator('#part-context-delete').tap(),
     undefined,
     'delete-parts',
   );
   assert.ok(!deleted.after.design.parts.some((part) => part.id === relay.id));
-  await historyCommit(page, [watch], () => page.locator('#history-undo').click(), baseline, 'history-undo');
+  await historyCommit(page, [watch], () => page.locator('#history-undo').tap(), baseline, 'history-undo');
 }
