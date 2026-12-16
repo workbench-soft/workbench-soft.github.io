@@ -34,6 +34,8 @@ A switched gear or pulley uses the same wires. A high signal powers its axle. Wh
 
 Place two gears or two pulleys with parallel axles and align their faces in the same plane. Mesh gears at their outer edges or leave a gap between pulleys. In **Connections**, select the two axle ports and connect them. The preview follows the parts in depth. Gear pairs reverse the direction of rotation. An open belt turns both pulleys in the same direction, with the larger pulley turning more slowly.
 
+Place a signal-controlled belt clutch or a light or heavy friction clutch between two open belts. Wire a switch to its signal input. A high input engages the belts, and a low or disconnected input lets the driven pulleys coast. The friction clutches slip above their torque limit, which you can adjust per belt at the clutch shaft in the sandbox inspector.
+
 The inspector shows the shared server-confirmed output; it does not activate a control optimistically. Shared switches and buttons have a per-run command limit. Stale run revisions and storage failures are rejected.
 
 ## Limits

@@ -22,7 +22,6 @@ const PLANNED: readonly (readonly [keyof PartSpec, PlannedReason])[] = [
   ['hoistRatio', 'winch'],
   ['ropeSlack', 'winch'],
   ['rack', 'drive'],
-  ['clutch', 'drive'],
   ['ratchet', 'drive'],
   ['releaseLatch', 'drive'],
   ['catapult', 'drive'],
@@ -55,6 +54,7 @@ export function spatialSupport(kind: Kind): SpatialSupport {
     kind === 'switchedBelt' ||
     kind === 'switchedGear' ||
     kind === 'switchedPulley' ||
+    spec.clutch ||
     spec.light?.mode === 'laser' ||
     (spec.signal === 'actuator' &&
       (fieldProfile(kind) !== undefined || (spec.motor !== undefined && !spec.transmission)));
