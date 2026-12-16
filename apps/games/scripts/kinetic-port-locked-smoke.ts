@@ -7,10 +7,11 @@ import { fragmentPlace } from './kinetic-fragment-fixture-support.ts';
 import { portActivate, portSelect, portShot, portStart } from './kinetic-port-support.ts';
 import { portCommit } from './kinetic-port-commit.ts';
 import { paint } from './kinetic-panel-smoke-support.ts';
+import { chooseCuratedMission } from './kinetic-choose-curated-mission.ts';
 
 export async function portLockedSmoke(page: Page, watches: HistoryWatch[]) {
   page.once('dialog', (dialog) => void dialog.accept());
-  await page.locator('#level').selectOption('-19');
+  await chooseCuratedMission(page, -19);
   await until(
     () => watches.every((watch) => historyState(watch).level === -19),
     'Both authors receive the authored gear mission',
