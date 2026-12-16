@@ -7,7 +7,7 @@ import { openPanel, selectPart } from './kinetic-panel-smoke-support.ts';
 import { placeRamp } from './kinetic-depth-placement.ts';
 import { turnTo } from './kinetic-depth-turn.ts';
 import { waitForPhase } from './kinetic-smoke-helpers.ts';
-import { openAuthoredMission } from './kinetic-authored-room-fixture.ts';
+import { openCableMission } from './kinetic-cable-room-fixture.ts';
 
 const field = (page: Page, name: string) =>
   page
@@ -24,7 +24,7 @@ export async function depthSmoke(a: Page, b: Page) {
   const [x, y, z, yaw, roll] = rampPose(ramp);
   const slot = AUTHORED.indexOf(puzzle);
   assert.ok(slot >= 0 && puzzle.level.space === 'spatial', 'Registered spatial mission');
-  await openAuthoredMission(a, authoredId(slot), puzzle.level.title);
+  await openCableMission(a, b, authoredId(slot), puzzle.level.title);
   for (const page of [a, b])
     await page.waitForFunction(
       (title) => document.getElementById('objective-title')?.textContent === title,
