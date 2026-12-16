@@ -22,7 +22,7 @@ const core: Arch['features'] = {
   'Memories in the browser':
     'Un serveur Node du NAS sert la version web et relaie WebDAV sur la même adresse. Tailscale Serve le garde dans le tailnet.',
   Organize:
-    'Chaque carte lance une tâche : le tri de l’appareil photo, l’envoi ou la libération de place. Les règles de dossiers en Rust prévoient dossier et nom avant chaque déplacement.',
+    'Chaque carte lance une tâche : le tri de l’appareil photo, l’envoi ou la libération de place. Les règles de dossiers en Rust prévoient dossier et nom avant chaque déplacement. Sur Android, une file d’écriture commune empêche le tri et le transfert de modifier les mêmes fichiers simultanément. Les cartes affichent la progression de l’étape ou un indicateur indéterminé et conservent le résultat.',
   'Import from Google Photos':
     'L’API Picker de Google Photos ne montre que les éléments choisis par la personne. L’app les télécharge dans le dossier de l’appareil photo et l’envoi les reprend.',
   'Sort picked photos on the NAS':

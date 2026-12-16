@@ -241,7 +241,7 @@
             ],
             [
               "Organizar",
-              "Tarjetas por pasos ordenan las fotos del teléfono, las mueven a carpetas por fecha en el NAS y liberan el teléfono."
+              "Tarjetas por pasos ordenan las fotos del teléfono, las mueven a carpetas por fecha en el NAS y liberan el teléfono. En Android, las tarjetas de ordenación y transferencia muestran el paso actual, el número de archivos y el resultado. El teléfono se vuelve a comprobar antes de transferir."
             ],
             [
               "Importar de Google Fotos",
