@@ -2649,7 +2649,7 @@ The latest recorded source inventory contains 306 part kinds. The current family
 
 ### Remaining acceptance
 
-- **Production room:** `.github/workflows/kinetic-w03-production.yml` verifies a successful Games deployment by its `deployment_run_id`, then calls the shared live quota guard before opening rooms. The daily `kinetic-production-sweep.yml` dispatches the suite when the quota permits. A successful W03 production-room run is still unrecorded.
+- **Production room:** VERIFIED on 2026-12-16 in [W03 production run #49765676757](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49765676757) against deployed Games SHA `b1c1c379ec9ecb25cf0e01630f12b04c3f94a202`. Deployment source verification, live quota guard (`rows=332`, `max=50000`, `run=true`) and `production-w03` all succeeded. The exact-source Playwright smoke reported real placement and keyboard connections, shared torque settings, touch clutch engagement and slip, release/coasting, reconnect/reset, 2D and accelerated 3D, both clutch and W03 mechanical lesson victories, persisted connections/victory, mobile axe scan, and matching live release markers before/after. Devices were desktop browser and mobile browser emulation, **not physical phones**. The daily sweep and quota guard remain enabled.
 - **Physical devices:** Android Chrome and iOS Safari placement, connection, 2D/3D, Run, Reset and overlay checks remain pending.
 - **Assistive technology:** TalkBack, VoiceOver, desktop screen-reader navigation, visible keyboard focus and the two-device reconnect/reset scenario remain manual checks. Follow `apps/games/docs/kinetic-w03-device-acceptance.md`.
 
