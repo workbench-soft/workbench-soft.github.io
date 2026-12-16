@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { chooseCuratedMission } from './kinetic-choose-curated-mission.ts';
 import type { Page } from 'playwright';
 import { AUTHORED, authoredId } from '../src/shared/machine-authored.ts';
 import { CURATED_PHYSICAL_MISSIONS } from '../src/shared/machine-curated-physical.ts';
@@ -14,7 +15,7 @@ export async function runMissionFixture(page: Page, watches: RunWatch[]) {
   const mission = CURATED_PHYSICAL_MISSIONS[0];
   const level = authoredId(AUTHORED.findIndex((entry) => entry.level === mission.level));
   page.once('dialog', (dialog) => void dialog.accept());
-  await page.locator('#level').selectOption(String(level));
+  await chooseCuratedMission(page, level);
   await until(
     () => watches.every((watch) => runState(watch).level === level),
     'Every peer enters the real curated mission',

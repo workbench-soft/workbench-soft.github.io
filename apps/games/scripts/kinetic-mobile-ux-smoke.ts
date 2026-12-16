@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { chooseCuratedMission } from './kinetic-choose-curated-mission.ts';
 import type { Browser } from 'playwright';
 import { contextToolsSmoke } from './kinetic-context-tools-smoke.ts';
 import { mobileUxLayout } from './kinetic-mobile-ux-layout.ts';
@@ -33,7 +34,7 @@ export async function mobileUxSmoke(browser: Browser, origin: string) {
       await page.goto(origin + '/games/kinetic/?new=1');
       await historyReady(page, watch);
       page.once('dialog', (dialog) => void dialog.accept());
-      await page.locator('#level').selectOption('-60');
+      await chooseCuratedMission(page, -60);
       await page.getByText('Immediate relay', { exact: true }).and(page.locator('#objective-title')).waitFor({
         state: 'attached',
       });
