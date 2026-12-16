@@ -2024,7 +2024,7 @@
             ],
             [
               "Player-Tasten",
-              "Kompakte Tasten lassen mehr vom Film sichtbar. Weitere Aktionen liegen unter …, angeheftete Tasten und ihre Reihenfolge bleiben gespeichert. Nach unten wechselt zur nächsten Reihe und blendet die Leiste erst aus der untersten Reihe aus. Das Menü öffnet sich neben seiner Taste und schließt mit X, Zurück/Escape oder einem Klick bzw. Tipp außerhalb. Es zeigt nur Aktionen, die nicht in der Leiste liegen. Anheften entfernt eine Aktion aus dem Menü, Lösen bringt sie zurück."
+              "Kompakte Tasten lassen mehr vom Film sichtbar. Weitere Aktionen liegen unter …, angeheftete Tasten und ihre Reihenfolge bleiben gespeichert. Nach unten wechselt zur nächsten Reihe und blendet die Leiste erst aus der untersten Reihe aus. Das Menü öffnet sich neben seiner Taste und schließt mit X, Zurück/Escape oder einem Klick bzw. Tipp außerhalb. Es zeigt nur Aktionen, die nicht in der Leiste liegen. Anheften entfernt eine Aktion aus dem Menü, Lösen bringt sie zurück. Sind die Filmsteuerungen ausgeblendet, hält OK auf der Fernbedienung oder die Eingabetaste den Film an oder setzt ihn fort. Die Schaltfläche Zurück erscheint bei pausierter Wiedergabe. Sie und die Zurück-Taste der Fernbedienung führen zur Liste."
             ],
             ["Sponsoren überspringen", "Mit yt-dlp gespeicherte Videos überspringen ihre SponsorBlock-Abschnitte."],
             [

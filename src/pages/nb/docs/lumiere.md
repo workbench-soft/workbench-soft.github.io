@@ -10,6 +10,8 @@ description: Serier, lydbøker, spoling og filtyper på mobil, PC og TV.
 
 På Android, Google TV, LG webOS, Windows og macOS åpner du … ved avspillingskontrollene. Menyen viser bare handlinger som mangler på verktøylinjen, også når linjen ruller. Lukk med X, Tilbake/Escape eller et klikk eller trykk utenfor. Der panelet kan tilpasses, flytter knappevalget handlinger mellom verktøylinjen og menyen. Faste spoleknapper for lydbøker gjentas ikke.
 
+Når filmkontrollene er skjult, kan du trykke OK på fjernkontrollen eller Enter for å sette filmen på pause eller fortsette. Tilbake-knappen vises sammen med kontrollene når filmen er satt på pause. Bruk den eller Tilbake på fjernkontrollen for å gå til listen.
+
 ## Serier og fortsett å se
 
 Åpne serie eller sesong for å se episoder; en mappe starter ikke avspilling. Historikken grupperes etter serie og åpner sist sette sesong også etter siste episode. Velg episoden uttrykkelig. Android/Google TV åpner indeksert sesong eller gjenkjent mappe for direkte avspilte episoder; LG webOS og skrivebord åpner sesongmappen. Eldre Android-dokumenthistorikk uten registrert overordnet mappe kan være uløselig. Filmer og lydbøker fortsetter som vanlig. Velg X og bekreft for å fjerne oppføringen og nullstille posisjonen.

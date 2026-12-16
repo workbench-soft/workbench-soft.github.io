@@ -19,7 +19,7 @@ const features: Arch['features'] = {
   'Touch on a phone':
     'Una capa de gestos sobre el vídeo convierte toques y arrastres en saltos, búsqueda, brillo y volumen. El mando de la TV pasa por encima de esa capa.',
   'Panel buttons':
-    'La elección se guarda en las preferencias del reproductor en el dispositivo. El reproductor arma su fila de botones con ella, y libVLC escala la imagen. Android filtra la selección guardada de botones; la página compartida de webOS y escritorio filtra los controles montados en la barra. El menú se ancla a su botón y se cierra sin activar los controles situados debajo.',
+    'La elección se guarda en las preferencias del reproductor en el dispositivo. El reproductor arma su fila de botones con ella, y libVLC escala la imagen. Android filtra la selección guardada de botones; la página compartida de webOS y escritorio filtra los controles montados en la barra. El menú se ancla a su botón y se cierra sin activar los controles situados debajo. Con los controles de la película ocultos, pulsa OK en el mando o Intro para pausar o reanudar. El botón Atrás aparece en los controles al pausar. Úsalo o pulsa Atrás en el mando para volver a la lista.',
   'Sponsor skip':
     'El reproductor lee los capítulos de SponsorBlock del archivo, o consulta la API de SponsorBlock con un hash del ID del vídeo. libVLC salta luego cada segmento.',
   'Phone speaker':
