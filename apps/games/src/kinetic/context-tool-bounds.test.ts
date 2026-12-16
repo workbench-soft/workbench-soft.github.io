@@ -21,6 +21,12 @@ describe('KUX07 visible control blockers', () => {
     expect(contextBlockerBounds(groupState())).toEqual([{ left: 10, top: 480, right: 310, bottom: 544 }]);
   });
 
+  it('keeps context actions clear of the local mission reset', () => {
+    document.body.innerHTML = '<button id="reset-mission">Reset mission</button>';
+    bounds(document.getElementById('reset-mission')!, new DOMRect(268, 692, 110, 44));
+    expect(contextBlockerBounds(groupState())).toEqual([{ left: 268, top: 692, right: 378, bottom: 736 }]);
+  });
+
   it('reserves the visible suggestion rail without shrinking the canvas', () => {
     document.body.innerHTML = '<div id="part-suggestions"><button>Connect</button></div>';
     const rail = document.getElementById('part-suggestions')!;

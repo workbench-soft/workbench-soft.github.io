@@ -5,6 +5,7 @@ import { localRunDraft, localRunRecord } from './kinetic-run-storage-support.ts'
 import { runIdle, runShot } from './kinetic-run-support.ts';
 import { waitForPhase } from './kinetic-smoke-helpers.ts';
 import { paint } from './kinetic-panel-smoke-support.ts';
+import { verifyMissionResetLayout } from './kinetic-mission-reset-layout.ts';
 import { readCampaignProfile } from './kinetic-first-campaign-profile.ts';
 
 export async function verifyLocalCampaignRun(page: Page, moved: Awaited<ReturnType<typeof localRunDraft>>) {
@@ -48,6 +49,7 @@ export async function verifyLocalCampaignRun(page: Page, moved: Awaited<ReturnTy
   const reloadToReadyObservedMs = performance.now() - reloadStarted;
   const reopenedDocument = await readCampaignProfile(page);
   await runShot(page, 'kux08-first-campaign-local');
+  await verifyMissionResetLayout(page, moved);
   await verifyBackgroundResume(page, moved);
   return { reloadToReadyObservedMs, editingDocument, reopenedDocument };
 }

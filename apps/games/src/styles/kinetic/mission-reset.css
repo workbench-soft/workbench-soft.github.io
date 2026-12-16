@@ -1,4 +1,7 @@
 .mission-reset {
+  max-width: calc(var(--reset-space) - var(--wbs-spacing-md));
+  white-space: normal;
+  overflow-wrap: anywhere;
   position: absolute;
   right: var(--wbs-spacing-md, 12px);
   bottom: var(--wbs-spacing-md, 12px);
@@ -23,8 +26,22 @@
 @container workbench (max-width: 800px) {
   .mission-reset {
     bottom: calc(var(--transport-clearance, 100px) + var(--wbs-spacing-sm, 8px));
-    max-width: calc(50% - var(--wbs-spacing-md, 12px));
-    white-space: normal;
-    overflow-wrap: anywhere;
   }
+}
+
+.workbench:has(.mission-reset) {
+  --reset-space: min(42%, 176px);
+}
+.workbench:has(.mission-reset) #notice-panel {
+  right: var(--reset-space);
+}
+@container studio (min-width: 760px) and (max-height: 400px) {
+  .studio-layout[data-dock='side'][data-open-panel='none'] .mission-reset {
+    bottom: var(--wbs-spacing-md);
+    right: 50%;
+    transform: translateX(50%);
+  }
+}
+.studio-layout[data-layout='compact'][data-open-panel='none'] .workbench:has(.mission-reset) #notice-panel {
+  --panel-notice-band: clamp(52px, 22cqh, 108px);
 }
