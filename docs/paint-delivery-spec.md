@@ -53,6 +53,16 @@ runs they cite. Use these continuation points for the current queue.
   Worker deployment run IDs, both live release revisions, engine digest and
   independent acceptance result. Close W13 after every required P0 and P1
   result is verified for the candidate.
+- **W12 / P22–P23 diagnostic (2026-12-16):**
+  [Main Paint service browser run 49828855771](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49828855771)
+  timed out awaiting the Share dialog to close; there is not yet proof of a
+  service or client regression. The scoped
+  [W12 claim](https://github.com/workbench-soft/workbench-soft.github.io/issues/1483#issuecomment-7778254711)
+  retains the strict authenticated browser gate and timeout, adding only
+  non-secret UI/session state and request-method diagnostics plus focused Node
+  tests in [PR #2481](https://github.com/workbench-soft/workbench-soft.github.io/pull/2481).
+  It neither fixes a failed upload nor closes W09, W12 or W13. Reconcile the
+  rerun and main browser check before accepting any repair.
 
 ## Evidence and status rules
 

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { waitForShareCompletion } from './paint-browser-authenticated-share-diagnostics.mjs';
 
 export async function authorizedPage(
   context,
@@ -56,11 +57,14 @@ export async function shareRoom(page, { expectedLayers = 1 } = {}) {
   assert.deepEqual(writes, [], 'Preparing and reviewing a share preview makes no service write or artwork upload');
   await dialog.getByRole('checkbox').check();
   await dialog.getByRole('button', { name: 'Upload and create' }).click();
-  await dialog.waitFor({ state: 'hidden' });
-  await waitRoomSaved(page);
-  page.off('request', observe);
-  assert.ok(writes.includes('PUT'), 'Confirmed sharing uploads private artwork through the real service');
-  assert.equal(await page.evaluate(() => window.paintAuthorized.status().role), 'owner');
+  try {
+    await waitForShareCompletion(page, dialog, writes);
+    await waitRoomSaved(page);
+    assert.ok(writes.includes('PUT'), 'Confirmed sharing uploads private artwork through the real service');
+    assert.equal(await page.evaluate(() => window.paintAuthorized.status().role), 'owner');
+  } finally {
+    page.off('request', observe);
+  }
 }
 
 export async function roomInvite(page, role) {
