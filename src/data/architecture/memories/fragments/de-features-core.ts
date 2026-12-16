@@ -26,7 +26,7 @@ const core: Arch['features'] = {
   'Import from Google Photos':
     'Die Picker API von Google Fotos zeigt nur die Einträge, die die Person wählt. Die App lädt sie in den Kameraordner, und der Upload übernimmt sie.',
   'Sort picked photos on the NAS':
-    'Die Rust-Ordnerregeln planen für jede Datei einen neuen Ordner und Namen. Ein WebDAV MOVE legt sie dort ab, und der Index auf dem Handy folgt sofort.',
+    'Die Rust-Ordnerregeln planen für jede Datei einen neuen Ordner und Namen. Ein WebDAV MOVE legt sie dort ab, und der Index auf dem Handy folgt sofort. In der Prüfung ist der alte Pfad rot und der neue grün. Während des Sortierens zeigt die Organize-Kopfzeile die Quellordner.',
   Viewer:
     'expo-image zeigt das volle Foto über dem Vorschaubild aus dem Cache. expo-video streamt Videos mit Bereichsanfragen vom NAS.',
   'Connect to the NAS':
