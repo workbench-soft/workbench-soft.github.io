@@ -18,10 +18,8 @@ describe('W02 chain bead exact endpoint revisions', () => {
       const id = authoredId(AUTHORED.indexOf(puzzle));
       expect(id).toBeLessThan(-315);
       expect(authoredLevelAt(id)?.evidenceRoles).toEqual(puzzle.level.evidenceRoles);
-      const expected = new Map(
-        puzzle.solution.map((part, i) => ['role-chain-' + (i + 1), part.id]),
-      );
-      expect(resolveEvidenceRoles(puzzle.level, [...puzzle.solution].reverse())).toEqual(expected);
+      const expected = new Map(puzzle.solution.map((part, i) => ['role-chain-' + (i + 1), part.id]));
+      expect(resolveEvidenceRoles(puzzle.level, puzzle.solution.toReversed())).toEqual(expected);
       expect(resolveEvidenceRoles(puzzle.level, puzzle.solution.slice(0, 3))).toBeUndefined();
       const duplicate = puzzle.solution.map((part) => ({ ...part }));
       duplicate[3].x = duplicate[2].x;
