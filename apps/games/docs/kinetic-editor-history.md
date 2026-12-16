@@ -15,7 +15,9 @@ recording history are not reconstructed.
 
 ## Local mission reset
 
-Confirm **Reset mission** at the bottom right of a local mission. The previous
+Choose **Reset mission** near the bottom of a local mission and confirm.
+On short landscape screens it sits between feedback and simulation controls.
+Cancelling leaves the design and its revision unchanged. The previous
 design is saved as a revision and Undo restores it exactly. Later edits leave
 the earlier design in Local projects' saved revisions. Undo does not restore
 the camera. The operation does not clear earned campaign progress.

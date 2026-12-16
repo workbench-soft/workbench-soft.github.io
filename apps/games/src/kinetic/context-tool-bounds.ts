@@ -61,7 +61,7 @@ export const contextBlockers = [
   '.transport :is(button, select, input)',
   '.objective',
   '.objective :is(button, select, input, summary, a)',
-  '#notice, #part-suggestions',
+  '#notice, #part-suggestions, #reset-mission',
   '#victory-panel > *',
   '#starter-hint-panel > *',
   '#empty-board-hint-panel > *',
