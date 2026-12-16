@@ -28,6 +28,7 @@ export async function resumeSmoke(page: Page) {
   await connected();
   assert.equal(await page.locator('#objective-title').textContent(), 'Hamster express');
   assert.notEqual(new URL(page.url()).searchParams.get('room'), room);
+  await memberSmoke(page);
   await openPanel(page, 'inspector');
   const recent = page.locator('#recent-projects-panel');
   await recent.locator('summary').click();
@@ -36,7 +37,6 @@ export async function resumeSmoke(page: Page) {
   await connected();
   assert.equal(new URL(page.url()).searchParams.get('room'), room);
   assert.equal(await page.locator('#count').textContent(), count);
-  await memberSmoke(page);
   await privateRoomSmoke(page);
   await privateUiSmoke(page);
   await outboxSmoke(page);
