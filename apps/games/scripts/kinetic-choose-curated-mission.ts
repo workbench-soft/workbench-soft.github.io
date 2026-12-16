@@ -6,9 +6,11 @@ import { CURATED_CAMPAIGN } from '../src/shared/machine-curated-campaign.ts';
 export async function chooseCuratedMission(page: Page, level: number) {
   const mission = CURATED_CAMPAIGN.find((entry) => entry.id === level);
   assert.ok(mission, 'The fixture must be a curated mission');
-  await page.locator('#campaign-open').click();
-  const dialog = page.getByRole('dialog');
-  await dialog.getByRole('button', { name: 'Explore all levels and settings', exact: true }).click();
-  await dialog.getByLabel('Search campaign', { exact: true }).fill(mission.title);
+  const dialog = page.locator('dialog.campaign-dialog');
+  if (!(await dialog.isVisible())) await page.locator('#campaign-open').click();
+  const search = dialog.getByLabel('Search campaign', { exact: true });
+  if (!(await search.isVisible()))
+    await dialog.getByRole('button', { name: 'Explore all levels and settings', exact: true }).click();
+  await search.fill(mission.title);
   await dialog.locator('[data-campaign-mission="' + level + '"]').click();
 }
