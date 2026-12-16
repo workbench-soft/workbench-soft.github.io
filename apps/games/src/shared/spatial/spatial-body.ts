@@ -1,4 +1,4 @@
-import type { RigidBody, RigidBodyDesc } from '@dimforge/rapier3d-deterministic-compat';
+import type { RigidBody, RigidBodyDesc, UnitImpulseJoint } from '@dimforge/rapier3d-deterministic-compat';
 import { bodyType } from '../machine-body-contract.ts';
 import type { PartSpec } from '../machine-materials.ts';
 import { PPM } from '../machine-physics-bodies.ts';
@@ -7,7 +7,7 @@ import type { Body } from '../machine.ts';
 import type { RapierApi } from './rapier-load.ts';
 import { rotate } from './spatial-pose.ts';
 
-export type SpatialEntry = { model: Body; body: RigidBody };
+export type SpatialEntry = { model: Body; body: RigidBody; rotor?: UnitImpulseJoint };
 
 /** The rigid body of one part, the twin of the planar `createEntries` body settings. */
 export function bodyDesc(R: RapierApi, model: Body, spec: PartSpec): RigidBodyDesc {

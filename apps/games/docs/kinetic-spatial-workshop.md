@@ -28,6 +28,8 @@ You can wire supported blowers, magnets, repellers and motor wheels in the 3D wo
 
 Wire a switch to the laser in **Power** and aim the beam at a light sensor or solar panel. A mirror can redirect the beam into depth. Connect the receiver to the next part in the circuit.
 
+A switched gear or pulley uses the same wires. A high signal powers its axle. When the signal drops, the wheel coasts.
+
 The inspector shows the shared server-confirmed output; it does not activate a control optimistically. Shared switches and buttons have a per-run command limit. Stale run revisions and storage failures are rejected.
 
 ## Limits

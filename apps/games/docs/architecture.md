@@ -20,6 +20,10 @@ Rapier supplies the solved normal load at each contact. Conveyor contact tractio
 
 After circuit evaluation, Rapier ray casts update the receivers for the next tick. Recovered snapshots restore the active light signal and receiver indicator. The per-part control byte also preserves a flashlight’s latched switch. [W16](../../../specs/kinetic-studio/14-spatial-3d.md)
 
+## Kinetic spatial powered rotors
+
+The anchored Rapier revolute joint of a signal-controlled gear or pulley uses the configured speed and torque. A low signal sets the motor’s torque limit to zero and leaves the joint free to turn. Recovery rebinds the same joint handle in the restored solver. [W16](../../../specs/kinetic-studio/14-spatial-3d.md)
+
 ## Kinetic spatial powered motors
 
 After evaluating wires, the spatial updater sets the angular velocity of each switched kinematic motor along its local axle. An unpowered motor has zero angular velocity. Supported switched fields reuse the same signal and material checks as the existing spatial fan and magnet. [W16](../../../specs/kinetic-studio/14-spatial-3d.md)
