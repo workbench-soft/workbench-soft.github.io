@@ -41,6 +41,8 @@ const features: Arch['features'] = {
     'Chaque instrument passe dans un bus Web Audio avec une réverbération à convolution et un délai à réinjection. Un curseur change le bus en direct sans recharger l’instrument.',
   'MIDI export':
     'La bibliothèque midi-writer-js écrit les notes chargées dans un fichier MIDI. Un module Guitar Pro enregistre les mêmes notes dans un fichier Guitar Pro.',
+  'Free and Pro':
+    'Jouez les morceaux intégrés, lisez les paroles et les tablatures et utilisez l’accordeur gratuitement. Toutes les fonctionnalités sont disponibles sur le web.',
   'Guitar Upscale Pro':
     'Chaque build contient chaque fonction. L’app Android cache les fonctions Pro tant que Google Play Billing sur le téléphone ne signale pas l’achat.',
   'Install and offline':

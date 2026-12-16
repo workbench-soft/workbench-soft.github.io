@@ -41,6 +41,8 @@ const features: Arch['features'] = {
     'Jedes Instrument speist einen Web-Audio-Bus mit Faltungshall und Feedback-Delay. Ein Regler ändert den Bus live ohne Neuladen des Instruments.',
   'MIDI export':
     'Die Bibliothek midi-writer-js schreibt die geladenen Noten als MIDI-Datei. Ein Guitar-Pro-Writer speichert dieselben Noten als Guitar-Pro-Datei.',
+  'Free and Pro':
+    'Spiele integrierte Songs, lies Liedtexte und Tabs und nutze das Stimmgerät kostenlos. In der Web-App sind alle Funktionen verfügbar.',
   'Guitar Upscale Pro':
     'Jeder Build enthält jede Funktion. Die Android-App verbirgt die Pro-Funktionen, bis Google Play Billing auf dem Telefon den Kauf meldet.',
   'Install and offline':

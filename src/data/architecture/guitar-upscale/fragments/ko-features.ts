@@ -38,6 +38,8 @@ const features: Arch['features'] = {
     '각 악기는 컨볼루션 리버브와 피드백 딜레이가 있는 Web Audio 버스로 들어갑니다. 슬라이더는 악기를 다시 불러오지 않고 버스를 바로 바꿉니다.',
   'MIDI export':
     'midi-writer-js 라이브러리가 불러온 음을 MIDI 파일로 씁니다. Guitar Pro 작성기가 같은 음을 Guitar Pro 파일로 저장합니다.',
+  'Free and Pro':
+    '기본 수록곡 재생, 가사와 타브 악보 보기, 튜너를 무료로 이용할 수 있습니다. 웹 앱에서는 모든 기능을 사용할 수 있습니다.',
   'Guitar Upscale Pro':
     '각 빌드에는 각 기능이 들어 있습니다. Android 앱은 휴대폰의 Google Play Billing이 구매를 알릴 때까지 Pro 기능을 숨깁니다.',
   'Install and offline':

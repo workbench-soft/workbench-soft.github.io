@@ -41,6 +41,8 @@ const features: Arch['features'] = {
     'Each instrument feeds one Web Audio bus with a convolver reverb and a feedback delay. A slider changes the bus live with no instrument reload.',
   'MIDI export':
     'The midi-writer-js library writes the loaded notes as a MIDI file. A Guitar Pro writer saves the same notes as a Guitar Pro file.',
+  'Free and Pro':
+    'Play built-in songs, read lyrics and tabs, and use the tuner for free. The web app opens every feature.',
   'Guitar Upscale Pro':
     'Each build carries every feature. The Android app hides the Pro ones until Google Play Billing on the phone reports the purchase.',
   'Install and offline':
