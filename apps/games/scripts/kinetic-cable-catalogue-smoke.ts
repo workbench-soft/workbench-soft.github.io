@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { join } from 'node:path';
 import type { Page } from 'playwright';
 import { AUTHORED, authoredId } from '../src/shared/machine-authored.ts';
+import { openCableMission } from './kinetic-cable-room-fixture.ts';
 import { CATAPULT_MISSIONS } from '../src/shared/machine-catapult-missions.ts';
 import { CHAIN_MISSIONS } from '../src/shared/machine-chain-missions.ts';
 import { COMBINED_DEVICE_MISSIONS } from '../src/shared/machine-combined-device-missions.ts';
@@ -45,8 +46,7 @@ export async function cableCatalogueSmoke(desktop: Page, mobile: Page) {
   for (const [index, puzzle] of lessons.entries()) {
     const slot = AUTHORED.indexOf(puzzle);
     assert.ok(slot >= 0, 'Registered public mechanical lesson');
-    desktop.once('dialog', (dialog) => void dialog.accept());
-    await desktop.locator('#level').selectOption(String(authoredId(slot)));
+    await openCableMission(desktop, mobile, authoredId(slot), puzzle.level.title);
     await Promise.all(
       [desktop, mobile].map((page) =>
         page.waitForFunction(
