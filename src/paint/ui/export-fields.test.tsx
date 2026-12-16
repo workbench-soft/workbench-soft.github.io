@@ -6,6 +6,22 @@ import { initialExportValues } from './export-values';
 const noop = () => {};
 
 describe('React export field presentation', () => {
+  it('renders the controlled aspect-ratio lock as a shared binary checkbox', () => {
+    for (const lock of [true, false]) {
+      const markup = renderToStaticMarkup(
+        <ExportFields values={{ ...initialExportValues, lock }} change={noop} scale={noop} />,
+      );
+      const input = markup.match(
+        /<label class="wbs-checkbox" data-variant="binary"><input[^>]*id="exportLock"[^>]*>/,
+      )?.[0];
+      expect(input).toBeDefined();
+      expect(input).toContain('aria-labelledby="exportLock-label"');
+      expect(input).not.toContain('disabled=');
+      expect(input?.includes('checked=""')).toBe(lock);
+      expect(markup).toContain('id="exportLock-label" class="wbs-checkbox-label">Preserve aspect ratio</span>');
+    }
+  });
+
   it('only renders controls that apply to the selected format', () => {
     const png = renderToStaticMarkup(<ExportFields values={initialExportValues} change={noop} scale={noop} />);
     expect(png).toContain('class="wbs-checkbox"');
