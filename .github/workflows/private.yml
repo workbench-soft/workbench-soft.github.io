@@ -47,7 +47,6 @@ jobs:
         run: mise x -- pnpm a11y:browser
 
   deploy:
-    needs: check
     if: (github.event_name != 'pull_request' || vars.CHECKS_ON_BRANCHES == 'true') && (github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.CLOUDFLARE_ACCOUNT_ID != '')
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -66,6 +65,12 @@ jobs:
           working_directory: apps/private
       - run: mise x -- pnpm install --frozen-lockfile
       # Only the wrangler step gets the token, so install scripts of the dependencies can't read it.
+      - name: Verify the current source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          current=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)
+          test "$current" = "$GITHUB_SHA" || { echo "::error::Main advanced to $current."; exit 1; }
       - name: Deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
