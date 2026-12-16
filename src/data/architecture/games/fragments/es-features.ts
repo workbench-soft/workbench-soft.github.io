@@ -31,7 +31,7 @@ const features: Arch['features'] = {
   'Kinetic saved part groups':
     'El plano guarda los grupos junto a las piezas y conexiones. Los cambios se registran en el historial de la sala compartida.',
   'Kinetic 2D and 3D worlds':
-    'El menú crea un plano con el espacio elegido. Las insignias leen los datos de misión o el plano activo; la API de copia usa la versión de esquema correspondiente. Los controles de eje proyectan el rayo del puntero sobre un eje del mundo y reutilizan el movimiento validado y la función de deshacer. Un contador por pasos fijos controla los relés espaciales; la instantánea v3 restaura los pasos restantes. El biestable SET/RESET reutiliza el indicador de actividad guardado y la procedencia SET. El pulsador almacena los pasos restantes en el byte de interruptor de la pieza.',
+    'El menú crea un plano con el espacio elegido. Las insignias leen los datos de misión o el plano activo; la API de copia usa la versión de esquema correspondiente. Los controles de eje proyectan el rayo del puntero sobre un eje del mundo y reutilizan el movimiento validado y la función de deshacer. Un contador por pasos fijos controla los relés espaciales; la instantánea v3 restaura los pasos restantes. El biestable SET/RESET reutiliza el indicador de actividad guardado y la procedencia SET. El pulsador almacena los pasos restantes en el byte de interruptor de la pieza. La carga de contacto calculada por Rapier determina la fricción sobre la superficie orientada de la cinta.',
 };
 
 export default features;

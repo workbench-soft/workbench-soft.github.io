@@ -51,8 +51,7 @@ describe('spatial catalogue registry (S3D03)', () => {
   it('marks kinds with planar-only mechanisms as planned, with a reason', () => {
     const ready = ['ball', 'crate', 'domino', 'beam', 'seesaw', 'gearDrive', 'fan', 'softSpring'] as Kind[];
     expect(ready.filter((kind) => spatialSupport(kind).state !== 'ready')).toEqual([]);
-    const conveyor = kinds.find((kind) => PARTS[kind].belt !== undefined)!;
-    expect(spatialSupport(conveyor)).toEqual({ state: 'planned', reason: 'surface' });
+    expect(spatialSupport('oneWayShelf')).toEqual({ state: 'planned', reason: 'surface' });
     expect(spatialSupport('sensor')).toEqual({ state: 'ready' });
     expect(spatialSupport('andGate')).toEqual({ state: 'ready' });
     expect(spatialSupport('timer')).toEqual({ state: 'ready' });
@@ -64,7 +63,6 @@ describe('spatial catalogue registry (S3D03)', () => {
   });
 
   it('names the first planned part or link of a design', () => {
-    const conveyor = kinds.find((kind) => PARTS[kind].belt !== undefined)!;
     const base: Blueprint = {
       space: 'spatial',
       parts: [
@@ -74,7 +72,7 @@ describe('spatial catalogue registry (S3D03)', () => {
       links: [],
     };
     expect(spatialDesignIssue(base)).toBeUndefined();
-    const parts = [...base.parts, { id: 'c', kind: conveyor, x: 0, y: 90, a: 0 }];
+    const parts = [...base.parts, { id: 'c', kind: 'oneWayShelf' as const, x: 0, y: 90, a: 0 }];
     expect(spatialDesignIssue({ ...base, parts })).toEqual({ part: 'c', reason: 'surface' });
     const links = [{ id: 'g', from: 'a', to: 'b', length: 100, type: 'gear' as const }];
     expect(spatialDesignIssue({ ...base, links })).toEqual({ link: 'g', reason: 'link' });

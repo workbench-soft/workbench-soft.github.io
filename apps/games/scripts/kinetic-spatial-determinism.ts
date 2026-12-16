@@ -1,4 +1,4 @@
-// S3D02 gate: the 20 spatial fixtures must give the recorded hashes in Node, workerd and 3 browser engines.
+// S3D02 gate: the spatial fixtures must give the recorded hashes in Node, workerd and 3 browser engines.
 // `--write` records the Node hashes as the new golden file. Prints the gzip size of the Rapier Worker bundle.
 import { execFileSync } from 'node:child_process';
 import { createServer } from 'node:http';

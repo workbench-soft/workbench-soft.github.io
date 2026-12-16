@@ -55,11 +55,11 @@ export function spatialFixture(n: number): Blueprint {
 }
 
 /** Steps one fixture and returns its position hash at each determinism tick. */
-export function fixtureHashes(n: number): string[] {
-  const live: Body[] = bodies(spatialFixture(n));
+export function fixtureHashes(design: Blueprint): string[] {
+  const live: Body[] = bodies(design);
   const hashes: string[] = [];
   for (let tick = 1; tick <= DETERMINISM_TICKS.at(-1)!; tick++) {
-    stepSpatial(live);
+    stepSpatial(live, design.links);
     if ((DETERMINISM_TICKS as readonly number[]).includes(tick)) hashes.push(positionHash(live));
   }
   return hashes;
@@ -67,5 +67,17 @@ export function fixtureHashes(n: number): string[] {
 
 /** Every fixture's hashes, keyed `fixture-<n>`: the value each platform must reproduce. */
 export function determinismReport(): Record<string, string[]> {
-  return Object.fromEntries(Array.from({ length: FIXTURE_COUNT }, (_, n) => [`fixture-${n}`, fixtureHashes(n)]));
+  return {
+    ...Object.fromEntries(
+      Array.from({ length: FIXTURE_COUNT }, (_, n) => [`fixture-${n}`, fixtureHashes(spatialFixture(n))]),
+    ),
+    'fixture-conveyor': fixtureHashes({
+      space: 'spatial',
+      parts: [
+        { id: 'belt', kind: 'conveyor', x: 400, y: 400, z: 60, a: 0, q: [0, Math.SQRT1_2, 0, Math.SQRT1_2] },
+        { id: 'ball', kind: 'ball', x: 400, y: 365, z: 60, a: 0 },
+      ],
+      links: [],
+    }),
+  };
 }

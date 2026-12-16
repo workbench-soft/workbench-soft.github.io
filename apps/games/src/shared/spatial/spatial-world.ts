@@ -6,6 +6,7 @@ import { GRAVITY_PX, worldConditionsOf } from '../machine-world-conditions.ts';
 import { STEP, type Body, type Link } from '../machine.ts';
 import { rapier } from './rapier-load.ts';
 import { bodyDesc, writeBack, type SpatialEntry } from './spatial-body.ts';
+import { spatialConveyorUpdater } from './spatial-conveyors.ts';
 import { recordSpatialContacts } from './spatial-contacts.ts';
 import { spatialUpdater } from './spatial-updater.ts';
 import { connectSpatialMechanism } from './spatial-joints.ts';
@@ -27,6 +28,7 @@ export type SpatialSimulation = {
   links: Link[];
   /** Work before each solver step: signals, fan and magnet forces, then G10 light. */
   update: () => void;
+  driveConveyors: () => void;
   doors: SpatialDoor[];
   /** Work after each step: sensors, A11 doors, gate and hazard events. */
   observe: () => void;
@@ -57,7 +59,8 @@ export function createSpatialWorld(items: Body[], links: Link[] = []): SpatialSi
   startContactHistory(items);
   const update = spatialUpdater(world, entries, items, colliders, links);
   const observe = spatialTerrainObserver(world, entries, items, doors, colliders);
-  return { world, entries, events: new R.EventQueue(true), colliders, links, update, doors, observe };
+  const driveConveyors = spatialConveyorUpdater(world, entries, items);
+  return { world, entries, events: new R.EventQueue(true), colliders, links, update, driveConveyors, doors, observe };
 }
 
 export function spatialSimulation(items: Body[], links: Link[] = []): SpatialSimulation {
@@ -74,6 +77,7 @@ export function stepSpatial(items: Body[], links: Link[] = []) {
   const simulation = spatialSimulation(items, links);
   simulation.update();
   simulation.world.step(simulation.events);
+  simulation.driveConveyors();
   for (const entry of simulation.entries) writeBack(entry);
   recordSpatialContacts(items, simulation);
   simulation.observe();
