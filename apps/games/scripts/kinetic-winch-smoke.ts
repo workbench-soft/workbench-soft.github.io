@@ -3,11 +3,11 @@ import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
 import { AUTHORED, authoredId } from '../src/shared/machine-authored.ts';
 import { REVERSIBLE_WINCH_MISSION } from '../src/shared/machine-authored-reversible-winch.ts';
+import { openCableMission } from './kinetic-cable-room-fixture.ts';
 
 export async function winchSmoke(a: Page, b: Page) {
   const id = authoredId(AUTHORED.findIndex((puzzle) => puzzle === REVERSIBLE_WINCH_MISSION));
-  a.once('dialog', (dialog) => void dialog.accept());
-  await a.locator('#level').selectOption(String(id));
+  await openCableMission(a, b, id, REVERSIBLE_WINCH_MISSION.level.title);
   await b.waitForFunction(() => document.getElementById('objective-title')?.textContent === 'Lower, then retrieve');
   await a.locator('[data-kind="reversibleWinch"]').click();
   await a.locator('#place-center').click();
