@@ -25,7 +25,7 @@ const core: Arch['features'] = {
   'Import from Google Photos':
     'Google 포토 Picker API는 사용자가 고른 항목만 보여 줍니다. 앱이 이를 카메라 폴더로 받고 업로드가 이어받습니다.',
   'Sort picked photos on the NAS':
-    'Rust 폴더 규칙이 파일마다 새 폴더와 이름을 정합니다. WebDAV MOVE로 옮기면 휴대폰 색인도 곧바로 따라갑니다. 검토 화면에서는 이전 경로를 빨간색, 새 경로를 초록색으로 표시합니다. 정리하는 동안 Organize 제목에 원본 폴더를 표시합니다.',
+    'Rust 폴더 규칙이 파일마다 새 폴더와 이름을 정합니다. WebDAV MOVE로 옮기면 휴대폰 색인도 곧바로 따라갑니다. 검토 화면에서는 이전 경로를 빨간색, 새 경로를 초록색으로 표시합니다. 정리하는 동안 Organize 제목에 원본 폴더를 표시합니다. 월별로 정리하면 2025/5와 2025/05 같은 폴더가 2025/05로 합쳐집니다.',
   Viewer: 'expo-image가 캐시한 썸네일 위에 원본 사진을 띄웁니다. expo-video가 범위 요청으로 NAS의 동영상을 재생합니다.',
   'Connect to the NAS':
     'mDNS 검색이 Wi-Fi의 기기를 나열하고 탐색이 WebDAV 포트를 찾습니다. 로그인은 휴대폰의 보안 저장소에 남습니다.',

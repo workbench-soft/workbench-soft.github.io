@@ -19,7 +19,7 @@ const core: Arch['features'] = {
   'Import from Google Photos':
     'Google 相册的 Picker API 只显示用户选中的项目。应用把它们下载到相机文件夹，再由上传接手。',
   'Sort picked photos on the NAS':
-    'Rust 文件夹规则为每个文件规划新的文件夹和名称。WebDAV MOVE 把文件放过去，手机索引随即跟上。检查页面用红色显示旧路径，用绿色显示新路径。整理过程中，Organize 标题会显示源文件夹。',
+    'Rust 文件夹规则为每个文件规划新的文件夹和名称。WebDAV MOVE 把文件放过去，手机索引随即跟上。检查页面用红色显示旧路径，用绿色显示新路径。整理过程中，Organize 标题会显示源文件夹。 整理某个月份时，2025/5 和 2025/05 之类的文件夹会合并到 2025/05。',
   Viewer: 'expo-image 在缓存的缩略图上显示完整照片。expo-video 用范围请求从 NAS 流式播放视频。',
   'Connect to the NAS': 'mDNS 搜索列出 Wi-Fi 里的设备，探测找到 WebDAV 端口。登录信息存在手机的安全存储里。',
   'Photos away from home': '启动时和每次网络变化时探测家里的地址。没有回应时，应用改用 Tailscale 地址。',

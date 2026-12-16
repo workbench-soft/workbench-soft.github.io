@@ -26,7 +26,7 @@ const core: Arch['features'] = {
   'Import from Google Photos':
     'La API Picker de Google Fotos muestra solo lo que la persona elige. La app lo descarga en la carpeta de la cámara y la subida lo recoge.',
   'Sort picked photos on the NAS':
-    'Las reglas de carpetas en Rust planean una carpeta y un nombre nuevos por archivo. Un MOVE de WebDAV lo deja allí y el índice del móvil lo sigue al momento. En la revisión, la ruta anterior aparece en rojo y la nueva en verde. Mientras se ordena, el encabezado de Organizar muestra las carpetas de origen.',
+    'Las reglas de carpetas en Rust planean una carpeta y un nombre nuevos por archivo. Un MOVE de WebDAV lo deja allí y el índice del móvil lo sigue al momento. En la revisión, la ruta anterior aparece en rojo y la nueva en verde. Mientras se ordena, el encabezado de Organizar muestra las carpetas de origen. Al ordenar un mes, las carpetas 2025/5 y 2025/05, por ejemplo, se unifican en 2025/05.',
   Viewer:
     'expo-image muestra la foto completa sobre la miniatura en caché. expo-video transmite los vídeos del NAS con peticiones de rango.',
   'Connect to the NAS':
