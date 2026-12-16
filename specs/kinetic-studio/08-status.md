@@ -2352,6 +2352,21 @@ Android/iOS resume, screen-reader and manual keyboard acceptance, and live
 production profile sync. Live room suites stay in the daily CI run because of
 the Durable Object write quota.
 
+## W16 — объёмный режим, сводка приёмки
+
+- Базовый режим опубликован. В исходниках есть отдельная 3D-мастерская,
+  кампания Into the Depth, редактор XYZ и серверный Rapier.
+- Детерминизм v7 и Pages прошли на `7d4d13fe`. Games, production HTTP и все
+  браузерные шарды прошли на более поздней ревизии `b1c1c379`, которая
+  включает этот срез. [Детерминизм](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49568821948) ·
+  [Pages](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49568821923) ·
+  [Games](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49635145892) ·
+  [браузеры](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49635145170)
+- S3D03 и S3D08 открыты. Список оставшихся механизмов, история замеров,
+  протокол физического теста и критерии закрытия W16 собраны в
+  [разделе 14](14-spatial-3d.md#чек-лист-реализации-и-приёмки).
+  Датированные записи ниже отражают проверки на момент соответствующего среза.
+
 ## 2026-12-10 — W16 / S3D01–S3D03, S3D06 spatial 3D core
 
 - **S3D01 data model** shipped in [#1636](https://github.com/workbench-soft/workbench-soft.github.io/pull/1636). `Blueprint` and `Level` carry `space`; `Part` carries `z` within ±2048 and a normalized quaternion `q`, accepted only in a spatial design. Spatial records write schema 2; planar records keep schema 1, their bytes, `partSignature` and `blueprintHash` (`machine-space.test.ts`). Old clients get close code 4426 and a 9-language update notice in a spatial room.
