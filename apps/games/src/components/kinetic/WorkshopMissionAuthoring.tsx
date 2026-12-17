@@ -1,7 +1,9 @@
 import { useRef, useState } from 'preact/hooks';
 import type { Blueprint } from '../../shared/machine.ts';
 import { customAuthoringCopy } from '../../kinetic/custom-authoring-copy.ts';
-import { CustomMissionDraftPanel } from './CustomMissionDraftPanel.tsx';
+import { lazyContent } from './lazy-content.tsx';
+
+const DraftPanel = lazyContent(async () => (await import('./CustomMissionDraftPanel.tsx')).CustomMissionDraftPanel);
 
 type Props = { enabled: boolean; snapshot: () => Blueprint };
 
@@ -23,7 +25,7 @@ export function WorkshopMissionAuthoring({ enabled, snapshot }: Props) {
         {t.create}
       </button>
       <dialog ref={dialog} class="campaign-dialog" aria-label={t.heading} onClose={() => setDesign(undefined)}>
-        {design && <CustomMissionDraftPanel design={design} onClose={() => dialog.current?.close()} />}
+        {design && <DraftPanel.Content design={design} onClose={() => dialog.current?.close()} />}
       </dialog>
     </>
   );

@@ -11,8 +11,8 @@
   the menu or the workshop starts. The source catalogues stay as they are.
 - **Risks** a language file that fails to load leaves English on screen. Search
   by a part's name in another language needs its own small file.
-- **Now** the menu takes 203 KB, inside the budget. The workshop takes 399 KB.
-- **Next** the rest of LOAD2 for the workshop. LOAD3 stops growth with a size check.
+- **Now** the menu takes 207 KB, inside the budget. The workshop takes 378 KB.
+- **Next** LOAD3 stops growth with a size check. The mission data, 77 KB, is what keeps the workshop over the budget.
 
 ## Scope and non-goals
 
@@ -113,10 +113,10 @@ Turned down:
       `part-text-copy.ts`, `library-metadata.ts`, `src/pages/kinetic*.astro`.
       Acceptance: flows 1 to 5, and no translated table in the English graph.
       Tests: plugin test, search test, build measurement, browser check in `ru`. State: verified. Evidence: #2558, [Games run 49972040313](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49972040313), live on `06ff42f2`.
-- [ ] LOAD2: the menu and the workshop load only the code they use first.
+- [x] LOAD2: the menu and the workshop load only the code they use first.
       Depends on: LOAD1. Paths: the import graph of `mount-main-menu.ts` and
       `mount-workshop.ts`. Acceptance: the budget above. Tests: build measurement,
-      browser check of the menu, a mission and a local run. State: partial. Done: the physics engine loads on demand. Left: the campaign dialog and the workshop gap.
+      browser check of the menu, a mission and a local run. State: implemented, main and deploy pending. Gap: the workshop is 78 KB over, see Changes. Evidence: #2562 and Changes.
 - [ ] LOAD3: the build fails when a screen passes its size limit. Depends on:
       LOAD2. Paths: `apps/games/scripts/`, `package.json`. Acceptance: a limit set
       below the measured size fails the build with the screen and both numbers.
@@ -127,10 +127,27 @@ Turned down:
 - Updated: 2026-12-17. Baseline: `workbench-soft/workbench-soft.github.io` at
   `2db37585`.
 - Active ownership: branch `kinetic-load-split`.
-- Next: LOAD2, load the campaign dialog content on demand.
+- Next: LOAD3. Measured sizes to set the limits from: menu 207 KB, workshop 378 KB.
 - Blockers: none.
 
 ## Changes
+
+### 2026-12-17 LOAD2, dialogs on demand
+
+| Screen   | Before   | Now      |
+| -------- | -------- | -------- |
+| Menu     | 202.6 KB | 206.7 KB |
+| Workshop | 399.4 KB | 378.0 KB |
+
+- **Dialogs** the campaign map and the mission maker load when a person opens
+  them. The campaign map also loads 3 seconds after the workshop starts.
+- **Failed load** the dialog says so in all 9 languages and offers a retry.
+- **Gap** the workshop stays 78 KB over the budget. The cause is the mission
+  data: `machine-authored-public.json` takes 50 KB and
+  `machine-curated-campaign.json` 27 KB. Mission lookups read both at once,
+  without a wait, so a lazy load needs a change in each caller.
+- **Design** `DESIGN.md` of `agent-skills-private` at `ea44b9b6`. The wait and
+  the error reuse the dialog's existing status, alert and button styles.
 
 ### 2026-12-17 LOAD2, physics on demand
 

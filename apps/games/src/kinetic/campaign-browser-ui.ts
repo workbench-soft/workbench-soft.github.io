@@ -8,6 +8,7 @@ import { chooseLevel } from './actions.ts';
 import { roomLink } from './room-address.ts';
 import { campaignRefreshQueue } from './campaign-refresh-queue.ts';
 import { el } from './dom.ts';
+import { CampaignContent } from '../components/kinetic/campaign-content.ts';
 import { roomCampaignHistory, type RoomCampaignHistory } from './room-campaign-history.ts';
 import { refreshRoomCredits } from './campaign-ui.ts';
 import { runBlocked } from './run-control-state.ts';
@@ -15,6 +16,8 @@ import type { CampaignBrowserProps } from '../components/kinetic/campaign-browse
 import { simulationAction } from './transport-ui.ts';
 import { loadCampaignBrowserData } from './campaign-browser-data.ts';
 import { playCampaignMission } from './campaign-session-launch.ts';
+
+const PRELOAD_DELAY = 3000;
 
 function mount(s: EditorState) {
   let completed: number[] = [];
@@ -78,6 +81,8 @@ function mount(s: EditorState) {
   window.addEventListener('kinetic-campaign-updated', () => void refresh());
   window.addEventListener('kinetic-room-campaign-updated', show);
   void refresh();
+  // The dialog opens without a wait once the workshop is idle.
+  setTimeout(() => void CampaignContent.load().catch(() => undefined), PRELOAD_DELAY);
   return show;
 }
 const panels = new WeakMap<EditorState, () => void>();
