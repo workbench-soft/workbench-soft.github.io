@@ -55,6 +55,36 @@ New kernels must operate on bounded RGBA patches, with immutable sampling inputs
 - Preserve Hand/Space panning, existing shortcuts, right-click behavior, keyboard focus, and tool settings independently as appropriate. Check for shortcut conflicts rather than overwriting existing commands.
 - Validate narrow portrait and landscape, keyboard navigation, touch, pen and applicable WCAG 2.2 AA. Verify rendered gaps, targets and contrast, not CSS alone.
 
+### R06 delivery plan (2026-12-17)
+
+Baseline: main `03a914a7`. The editor routes Smudge, Spot Healing, Healing
+Brush, Smoothing, Dodge and Burn strokes through `drawing-retouch.ts`, but no
+palette button, setting or hint exposes them. Shared rooms already refuse them
+through `sharedToolAccess`. [#2114](https://github.com/workbench-soft/workbench-soft.github.io/pull/2114)
+diverged from main on 2026-12-15; these slices replace it and reuse its ideas.
+
+- [ ] R06a: Retouch palette group. Depends on: none. Paths:
+      `src/paint/ui/tool-palette*`, `src/paint/ui/ToolPalette*`,
+      `public/paint/modules/tool-presentation.js` and its source.
+      Acceptance: one Retouch group holds Smudge, Spot Healing, Healing Brush,
+      Clone stamp (moved, not copied), Smoothing, Dodge and Burn. Each button
+      selects its tool, loads the retouch runtime and announces it. The new
+      names and hints ship in nine languages. No existing shortcut changes.
+      Tests: palette port test, Chromium palette scenario with axe.
+      State: planned. Evidence: none.
+- [ ] R06b: Retouch settings. Depends on: R06a. Size, Strength and Feather in
+      the property panel, per tool, with moderate defaults. Zero strength
+      leaves pixels unchanged. State: planned. Evidence: none.
+- [ ] R06c: Healing source without Alt. Depends on: R06a. A Set source button
+      and a touch flow choose the Healing Brush source; the brush outline shows
+      at document scale. State: planned. Evidence: none.
+- [ ] R06d: Acceptance and guides. Depends on: R06b, R06c. Keyboard, touch and
+      axe checks at 1280x900, 390x844 and 844x390, and a Retouch section in the
+      nine Paint guides. State: planned. Evidence: none.
+
+Liquify stays in the sidebar, where it opens its own preview. The existing
+palette labels are English only; localizing them is outside R06.
+
 ## R07 — Shared raster, history and persistence
 
 - Retouch raster layers without flattening unrelated layers; honor active-layer locks, permissions and selection. Handle editable text conversion through the existing explicit raster-edit rules.
