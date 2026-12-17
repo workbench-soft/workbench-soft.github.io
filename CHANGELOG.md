@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Paint retouch settings:** retouch tools show Size, Strength and Feather. Strength starts at 50%, and 0% leaves the image unchanged.
 - **Paint retouch tools:** the palette has a Retouch group with Smudge, Spot healing, Healing brush, Clone stamp, Smoothing, Dodge and Burn, named in nine languages. The editor now ships the color module these tools load.
 - CI: run the existing site discovery and runner browser journeys through `mise run e2e`, with a portable loopback server and harness tests.
 

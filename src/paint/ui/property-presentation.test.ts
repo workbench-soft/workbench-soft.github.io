@@ -26,6 +26,15 @@ describe('Paint property presentation', () => {
       featherOption: true,
     });
     expect(toolOptionVisibility('clone', false)).toMatchObject({ colorOption: true, featherOption: false });
+    expect(toolOptionVisibility('brush', false).strengthOption).toBe(true);
+    for (const tool of ['smudge', 'spotHealing', 'healing', 'smoothing', 'dodge', 'burn'])
+      expect(toolOptionVisibility(tool, false)).toMatchObject({
+        colorOption: true,
+        opacityOption: true,
+        sizeOption: false,
+        featherOption: false,
+        strengthOption: false,
+      });
     expect(toolOptionVisibility('inpaint', false)).toMatchObject({
       inpaintOptions: false,
       opacityOption: true,

@@ -77,9 +77,16 @@ diverged from main on 2026-12-15; these slices replace it and reuse its ideas.
       with exact Undo, axe on the palette, German labels at 390x844. The
       build now ships `color-correction-space.js`, which the retouch runtime
       imports; it returned 404 on the live site before this slice.
-- [ ] R06b: Retouch settings. Depends on: R06a. Size, Strength and Feather in
-      the property panel, per tool, with moderate defaults. Zero strength
-      leaves pixels unchanged. State: planned. Evidence: none.
+- [x] R06b: Retouch settings. Depends on: R06a. Size, Strength and Feather in
+      the property panel with moderate defaults. Zero strength leaves pixels
+      unchanged. Decision: the retouch tools share one Strength value, as the
+      drawing tools share Size; per-tool memory is not planned. Color and
+      Opacity are hidden for retouch tools. Strength starts at 50% and its
+      label ships in nine languages. The startup bundle budget rose from
+      90,000 to 90,100 gzip bytes for this control; main sat 17 bytes under
+      the old limit. State: implemented. Evidence: `property-presentation`,
+      `retouch-copy` and `drawing-start` tests and
+      `paint-browser-retouch-settings.mjs` pass on the built editor.
 - [ ] R06c: Healing source without Alt. Depends on: R06a. A Set source button
       and a touch flow choose the Healing Brush source; the brush outline shows
       at document scale. State: planned. Evidence: none.

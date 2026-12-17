@@ -17,6 +17,11 @@ export function paletteLocale() {
   return typeof navigator === 'undefined' ? 'en' : navigator.language;
 }
 
+/** The Strength label follows the browser language; the older labels are English only. */
+export function rangeLabel(setting: { id: string; label: string }, locale = paletteLocale()) {
+  return setting.id === 'strength' ? retouchCopy(locale).strength : setting.label;
+}
+
 /** The localized name and hint of a retouch tool, or null for every other tool. */
 export function retouchText(id: string, locale = paletteLocale()) {
   const { tools } = retouchCopy(locale);

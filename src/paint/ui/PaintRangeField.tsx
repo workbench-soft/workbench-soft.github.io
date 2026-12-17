@@ -1,4 +1,5 @@
 import { rangeSettings } from '../../../public/paint/modules/tool-settings.js';
+import { rangeLabel } from './retouch-copy';
 import type { PropertyPanelControls } from './property-panel-types';
 
 type Props = { id: string; hidden?: boolean; option?: boolean; controls?: PropertyPanelControls };
@@ -13,7 +14,7 @@ export function PaintRangeField({ id, hidden = false, option = true, controls }:
     >
       {controls?.tool(id) ?? (
         <>
-          {setting.label}
+          {rangeLabel(setting)}
           <input id={id} type="range" min={setting.min} max={setting.max} defaultValue={setting.initial} />
           <output id={id + 'Value'}>{setting.initial + setting.suffix}</output>
         </>

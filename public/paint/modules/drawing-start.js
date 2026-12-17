@@ -15,7 +15,7 @@ export function beginDrawingGesture(kind, p, e, axis, mode, settings, ports) {
     color: settings.color,
     opacity: settings.opacity,
     feather: settings.feather,
-    strength: settings.strength ?? 0.5,
+    strength: settings.strength,
     filled: settings.filled,
     pointerId: e.pointerId,
   };
