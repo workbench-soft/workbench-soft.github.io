@@ -127,6 +127,27 @@ Turned down:
 - **Async lookups** `getLevel` has about 60 callers in the client, the Worker
   and the tests; turning it async is a far larger change for the same bytes.
 
+## LOAD5: make the menu usable before missions download
+
+On main `d437ae05`, LOAD4 still adds about 85 KB of mission files to the
+menu's wait before its first render. The menu already knows the campaign count
+from build metadata, and reads saved projects independently.
+
+1. Start Kinetic and render the menu once its interface language is ready.
+2. Open Workshop, My projects or Settings without requesting mission files.
+3. Open Campaigns, Lessons or Challenges to load mission data and mission
+   translations. An inline status announces the wait. Keep the Back button
+   usable throughout.
+4. Show the requested section as soon as it is ready. If the download fails,
+   show the existing localized load error and Reload action in that section.
+   Reload keeps the selected section. A return to the menu keeps other routes
+   usable.
+
+Reuse the existing mission loader, menu navigation and status styles.
+Keep local project lookup independent of the mission request. Direct links to
+mission sections use the same gate. Web and native builds share this menu.
+The design snapshot is `90568fb263205b8de2da027e09df094c226bd4ab`.
+
 ## Acceptance and verification
 
 - **Budget** the menu and the workshop each load at most 300 KB of gzip JavaScript in English, or this spec states the measured gap and its cause. LOAD4 measures the free workshop; a mission adds the mission data file.
@@ -169,12 +190,19 @@ Turned down:
       main `d1e3b41a`: Games, Pages, browser quality, W04 engines, benchmark
       and V2 corpus passed; live `release.json` shows `d1e3b41a`.
 
+- [ ] LOAD5: the menu and non-mission sections work before the mission files
+      arrive. Depends on: LOAD4. Paths: `mount-main-menu.ts`,
+      `KineticMainMenu.tsx`, mission section content and main menu browser smoke.
+      Acceptance: hold or fail the mission request and verify the menu, status,
+      Back and reload recovery. Verify a localized campaign and the build budget.
+      State: planned. Evidence: none.
+
 ## Continuation
 
 - Updated: 2026-12-17. Baseline: `workbench-soft/workbench-soft.github.io` at
   `d1e3b41a`.
-- Active ownership: none.
-- Next: none. Real devices and screen readers stay unchecked.
+- Active ownership: `kinetic-load5-menu` for LOAD5.
+- Next: LOAD5. Real devices and screen readers stay unchecked.
 - Blockers: none.
 
 ## Changes
