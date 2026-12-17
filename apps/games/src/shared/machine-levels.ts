@@ -1,7 +1,7 @@
 import { LIMIT, type Blueprint, type Part } from './machine.ts';
 import { LEVELS } from './machine-classics.ts';
 import { campaignLevel, FIRST_CAMPAIGN, MAX_LEVEL } from './machine-campaign.ts';
-import { authoredLevelAt } from './machine-authored-public.ts';
+import { AUTHORED_COUNT, authoredLevelAt } from './machine-authored-public.ts';
 import { REMIX_START } from './machine-remix-builder.ts';
 import { isPowerLevel } from './machine-power-remix-builder.ts';
 import { remixMission, powerMission } from './machine-generated-public.ts';
@@ -27,7 +27,7 @@ export function getLevel(index: number): Level | undefined {
         : index >= REMIX_START
           ? remixMission(index)
           : campaignLevel(index).level;
-    cachedIndex = index;
+    if (cached) cachedIndex = index;
   }
   return cached;
 }
@@ -36,7 +36,7 @@ export function isLevel(value: unknown): value is number {
   return (
     typeof value === 'number' &&
     Number.isSafeInteger(value) &&
-    (value >= -1 ? value <= MAX_LEVEL : isV2Level(value) || isPowerLevel(value) || !!authoredLevelAt(value))
+    (value >= -1 ? value <= MAX_LEVEL : isV2Level(value) || isPowerLevel(value) || -2 - value < AUTHORED_COUNT)
   );
 }
 

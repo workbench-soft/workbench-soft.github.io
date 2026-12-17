@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
 
 /** Most gzip bytes of script each screen downloads before a person can use it. */
-export const FIRST_LOAD_LIMITS = { menu: 300_000, workshop: 385_000 } as const;
+export const FIRST_LOAD_LIMITS = { menu: 300_000, workshop: 300_000 } as const;
 const SCREENS = { menu: 'mount-main-menu', workshop: 'mount-workshop' } as const;
 export type Screen = keyof typeof SCREENS;
 

@@ -7,6 +7,7 @@ import { REMIX_START } from '../shared/machine-remix-builder.ts';
 import { isV2Level } from '../shared/machine-v2-id.ts';
 import { difficultyText, missionTemplate, missionText } from './mission-text.ts';
 import { v2LevelText } from './mission-v2-text.ts';
+import { fromList } from '../shared/machine-deferred-list.ts';
 
 export type LevelText = Pick<Level, 'title' | 'description' | 'hint' | 'difficulty'>;
 
@@ -31,10 +32,13 @@ function campaignText(level: Level): LevelText {
   };
 }
 
-const titles = AUTHORED_LEVELS.map((level) => level.title);
-const titleIndex = new Map(titles.map((title, index) => [title, index] as const).toReversed());
+const titleLookup = fromList(AUTHORED_LEVELS, () => {
+  const titles = AUTHORED_LEVELS.map((level) => level.title);
+  return { titles, index: new Map(titles.map((title, index) => [title, index] as const).toReversed()) };
+});
 
 function remixText(index: number, level: Level): LevelText {
+  const { titles, index: titleIndex } = titleLookup();
   const rest = level.title.slice(('Remix ' + (index - REMIX_START + 1) + ' / ').length);
   // A remix title joins one or two authored titles with ' + '.
   const pair = titleIndex.has(rest)
@@ -58,6 +62,7 @@ function remixText(index: number, level: Level): LevelText {
 }
 
 function powerText(index: number, level: Level): LevelText {
+  const titleIndex = titleLookup().index;
   const n = POWER_START - index + 1;
   const source = titleIndex.get(level.title.slice(('Power lab ' + n + ' / ').length));
   if (source === undefined) return level;

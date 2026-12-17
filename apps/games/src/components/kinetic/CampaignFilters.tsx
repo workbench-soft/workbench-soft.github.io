@@ -4,9 +4,12 @@ import type { CampaignFilters as Filters } from '../../kinetic/campaign-browser-
 import { campaignBrowserCopy } from './campaign-browser-copy.ts';
 import { difficultyName, mapCopy } from '../../kinetic/map-copy.ts';
 import type { MissionDifficulty } from '../../shared/machine-curated-types.ts';
+import { fromList } from '../../shared/machine-deferred-list.ts';
 
 type Props = { value: Filters; onChange: (next: Filters) => void };
-const concepts = [...new Set(CURATED_CAMPAIGN.flatMap((mission) => mission.concepts))].toSorted();
+const concepts = fromList(CURATED_CAMPAIGN, () =>
+  [...new Set(CURATED_CAMPAIGN.flatMap((mission) => mission.concepts))].toSorted(),
+);
 const difficulties: MissionDifficulty[] = ['Foundation', 'Apprentice', 'Engineer', 'Inventor', 'Master'];
 
 export function CampaignFilters({ value, onChange }: Props) {
@@ -68,7 +71,7 @@ export function CampaignFilters({ value, onChange }: Props) {
           onChange={(e) => update('concept', e.currentTarget.value)}
         >
           <option value="">{t.allConcepts}</option>
-          {concepts.map((concept) => (
+          {concepts().map((concept) => (
             <option key={concept}>{concept}</option>
           ))}
         </select>

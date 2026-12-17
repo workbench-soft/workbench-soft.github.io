@@ -7,7 +7,7 @@ import { updateGoalProgress } from './goal-progress.ts';
 import { showSaveStatus } from './save-status-ui.ts';
 import { LocalDraftController } from './local-editor-controller.ts';
 import { localProjectsChanged, setLocalController } from './local-edit-session.ts';
-import { applyLocalDraft } from './local-editor-state.ts';
+import { applyLocalDraftReady } from './mission-data-gate.ts';
 import { rememberDraft } from './local-route.ts';
 import { emitEditSettlement } from './edit-settlement.ts';
 import { settleLocalGroupCopies } from './local-group-result.ts';
@@ -49,7 +49,7 @@ async function attachLocalEditor(s: EditorState, initial: LocalDraft) {
   let ready = false;
   const apply = async (draft: LocalDraft) => {
     ready = false;
-    applyLocalDraft(s, draft);
+    await applyLocalDraftReady(s, draft);
     await simulation.reset(draft);
     ready = true;
     updateGoalProgress(s, s.goalProgress);

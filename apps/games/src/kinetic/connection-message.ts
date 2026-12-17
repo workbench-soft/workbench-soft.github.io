@@ -16,8 +16,13 @@ import { noticeDenial } from './room-policy-state.ts';
 import { receiveMode } from './mode-client.ts';
 import { receiveSnapshotMessage } from './room-snapshot-actions.ts';
 import { receiveMemberUpdate } from './room-member-update.ts';
+import { inMissionOrder } from './mission-data-gate.ts';
 
 export function receiveRoomMessage(s: EditorState, msg: Incoming, socket: WebSocket) {
+  inMissionOrder(s, msg.t === 'state' ? msg.level : undefined, () => handleRoomMessage(s, msg, socket));
+}
+
+function handleRoomMessage(s: EditorState, msg: Incoming, socket: WebSocket) {
   if (receiveReplay(s, msg, socket)) return;
   if (receiveMode(s, msg as unknown as Record<string, unknown>, socket)) return;
   noticeDenial(msg);

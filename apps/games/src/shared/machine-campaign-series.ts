@@ -1,5 +1,6 @@
 import { CURATED_CAMPAIGN } from './machine-curated-campaign.ts';
 import type { CampaignMission, ChapterId } from './machine-curated-types.ts';
+import { fromList } from './machine-deferred-list.ts';
 
 export type CampaignSeriesId = 'gravity' | 'workshop' | 'logic' | 'master' | 'depth';
 export type CampaignSeries = { id: CampaignSeriesId; missions: readonly CampaignMission[] };
@@ -13,14 +14,24 @@ const groups: readonly { id: CampaignSeriesId; chapters: readonly ChapterId[] }[
 ];
 
 /** Independent routes over the authored catalogue. Every mission belongs to exactly one route. */
-export const CAMPAIGN_SERIES: readonly CampaignSeries[] = groups.map(({ id, chapters }) => ({
-  id,
-  missions: CURATED_CAMPAIGN.filter((mission) => chapters.includes(mission.chapter)),
-}));
+export const CAMPAIGN_SERIES: readonly CampaignSeries[] = groups.map(({ id, chapters }) => {
+  const missions = fromList(CURATED_CAMPAIGN, () =>
+    CURATED_CAMPAIGN.filter((mission) => chapters.includes(mission.chapter)),
+  );
+  return {
+    id,
+    get missions() {
+      return missions();
+    },
+  };
+});
 
-const byMission = new Map(CAMPAIGN_SERIES.flatMap((series) => series.missions.map((m) => [m.id, series] as const)));
+const byMission = fromList(
+  CURATED_CAMPAIGN,
+  () => new Map(CAMPAIGN_SERIES.flatMap((series) => series.missions.map((m) => [m.id, series] as const))),
+);
 
-export const campaignSeriesFor = (level: number) => byMission.get(level);
+export const campaignSeriesFor = (level: number) => byMission().get(level);
 
 export function seriesNextMission(level: number) {
   const missions = campaignSeriesFor(level)?.missions;
