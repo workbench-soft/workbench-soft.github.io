@@ -11,8 +11,7 @@
   the menu or the workshop starts. The source catalogues stay as they are.
 - **Risks** a language file that fails to load leaves English on screen. Search
   by a part's name in another language needs its own small file.
-- **Now** the menu takes 132 KB and the workshop 296 KB, both inside the 300 KB budget. A mission adds its data, about 85 KB, when it opens.
-- **Next** verify LOAD5 on main and the published Games build. The menu now draws before the 85 KB mission download.
+- **Now** the menu takes 131.9 KB and the workshop 296.2 KB. Both are inside the 300 KB budget. The menu draws before the 85 KB mission download. LOAD5 is live on `744198fd`. Physical devices and screen readers remain unchecked.
 
 ## Scope and non-goals
 
@@ -196,21 +195,47 @@ The design snapshot is `90568fb263205b8de2da027e09df094c226bd4ab`.
       `KineticMainMenu.tsx`, mission section content and main menu browser smoke.
       Acceptance: hold or fail the mission request and verify the menu, status,
       Back and reload recovery. Verify a localized campaign and the build budget.
-      State: implemented. The local Chromium smoke held and failed the data
-      request, then recovered it through Reload with the section preserved.
-      Main checks and production verification are pending.
+      State: verified on the production web build. The local Chromium smoke
+      held and failed the data request, then recovered it through Reload with
+      the section preserved. Main and deployment evidence appears below.
       [Plan commit](https://github.com/workbench-soft/workbench-soft.github.io/commit/a539b9cb67f409f4fd42f359c7838a59ad8dc7e0)
       · [Implementation](https://github.com/workbench-soft/workbench-soft.github.io/pull/2576).
 
 ## Continuation
 
 - Updated: 2026-12-17. Baseline: `workbench-soft/workbench-soft.github.io` at
-  `d437ae05`.
-- Active ownership: [LOAD5](https://github.com/workbench-soft/workbench-soft.github.io/pull/2576).
-- Next: verify LOAD5 on main and live. Real devices and screen readers stay unchecked.
+  `744198fd`.
+- Active ownership: none.
+- Next: physical Android and iOS checks and screen-reader acceptance.
 - Blockers: none.
 
 ## Changes
+
+### 2026-12-17 LOAD5, menu startup
+
+- **Size** the production build measured 131.9 KB for the menu and 296.2 KB
+  for the free workshop. Both passed the 300 KB budget. Opening Campaigns or
+  Challenges now starts the mission download.
+- **Local browser** Chromium detected the startup block on `d437ae05` and
+  passed the held request, Russian load status, error, Back and Reload on
+  LOAD5. The responsive menu passed at 5 sizes. The local Worker smoke
+  opened 2D and 3D workshops and the campaign.
+- **Production** [Games deploy](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/50035608740/job/154244451261)
+  and [release.json](https://games.workbench-soft.com/games/kinetic/release.json)
+  identify `744198fdd6ec139640c458f55a25ed28d61429b5`. A read-only Chromium
+  check confirmed that the Russian menu and Settings requested no mission
+  chunks. Campaigns requested both chunks without opening a room socket.
+- **Site** [Pages](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/50035608795)
+  checks, build and deploy passed. The live Games page showed the updated
+  first-run description in English and Russian. The repository feature check
+  reported the same documentation gaps as the baseline.
+- **Checks** [Games](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/50035608740)
+  passed with 6,986 tests and 11 skips. The same revision passed
+  [Firefox and WebKit](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/50035608780).
+  The [Chromium run](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/50035608736)
+  contains the menu regression in the authoring job.
+  The [LocalCI workflow filter](https://github.com/workbench-soft/local-ci/blob/main/dashboard/status/workflow-names.ts)
+  excludes Games and Pages from AutoHeal Checks. No repair run was recorded.
 
 ### 2026-12-17 LOAD4, mission data on demand
 
