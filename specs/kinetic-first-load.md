@@ -164,16 +164,17 @@ Turned down:
       a mission link, a room on a mission, a local mission project and the
       campaign map open as before; a blocked data file leaves the free workshop
       working and shows the error. Tests: plugin test, gate tests, browser
-      check of those four paths and the blocked file. State: implemented.
-      Evidence: build check 296.1 KB of 300 KB; unit and browser checks in
-      the LOAD4 change entry.
+      check of those four paths and the blocked file. State: verified.
+      Evidence: [#2574](https://github.com/workbench-soft/workbench-soft.github.io/pull/2574),
+      main `d1e3b41a`: Games, Pages, browser quality, W04 engines, benchmark
+      and V2 corpus passed; live `release.json` shows `d1e3b41a`.
 
 ## Continuation
 
 - Updated: 2026-12-17. Baseline: `workbench-soft/workbench-soft.github.io` at
-  `2db37585`.
-- Active ownership: branch `kinetic-mission-data`.
-- Next: verify LOAD4 on main and live.
+  `d1e3b41a`.
+- Active ownership: none.
+- Next: none. Real devices and screen readers stay unchecked.
 - Blockers: none.
 
 ## Changes
@@ -193,6 +194,8 @@ Turned down:
   campaign map and the menu wait for the data. Room messages keep their order
   behind a held snapshot.
 - **Limit** the workshop limit drops from 385 KB to 300 KB.
+- **Live** on `d1e3b41a` the production menu draws with 156 missions and
+  loads the mission files apart from its first load.
 - **Menu** its first load fell to 132 KB, but it waits for the 85 KB data files
   before it draws, as it lists missions. This is the old wait moved, not a
   saving.
