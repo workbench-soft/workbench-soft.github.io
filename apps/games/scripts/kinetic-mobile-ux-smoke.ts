@@ -5,6 +5,7 @@ import { contextToolsSmoke } from './kinetic-context-tools-smoke.ts';
 import { mobileUxLayout } from './kinetic-mobile-ux-layout.ts';
 import { mobileUxEditLoop } from './kinetic-mobile-ux-edit-loop.ts';
 import { firstCampaignTouch } from './kinetic-first-campaign-touch.ts';
+import { firstCampaignTaps } from './kinetic-first-campaign-taps.ts';
 import { firstCampaignLocalTouch } from './kinetic-first-campaign-local.ts';
 import { logCampaignProfiles } from './kinetic-first-campaign-profile.ts';
 import { watchHistory } from './kinetic-history-observer.ts';
@@ -13,6 +14,7 @@ import { historyReady, historySaved } from './kinetic-history-support.ts';
 export async function mobileUxSmoke(browser: Browser, origin: string) {
   if (browser.browserType().name() === 'chromium') {
     await firstCampaignTouch(browser, origin);
+    await firstCampaignTaps(browser, origin);
     const samples = [];
     for (let repeat = 0; repeat < 3; repeat++) samples.push(await firstCampaignLocalTouch(browser, origin));
     logCampaignProfiles(browser, samples);
