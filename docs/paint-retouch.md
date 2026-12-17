@@ -131,8 +131,8 @@ acceptance gates pass.
   endurance passed; full browser and publication verification remain open.
 - R02.3 / R07 — The compiled local editor uses the guarded layer commit
   contract. The browser regression checks exact Undo/Redo and recovery after
-  a real Apply. Actual editor rejection and layer-change cases and shared
-  admission remain open.
+  a real Apply. The React inspector also checks a rejected Apply, one exact
+  retry, and a layer change during Apply. Shared admission remains open.
 - R02.4 / R06 — Implemented for local raster layers: the sidebar opens Liquify
   with pointer, pen, touch and keyboard strokes, the four modes, size, strength,
   soft edge, comparison, zoom, Cancel and Apply in nine languages. Evidence is in

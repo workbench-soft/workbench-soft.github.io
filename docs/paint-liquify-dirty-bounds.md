@@ -80,6 +80,13 @@ and verifies exact Redo. After the matching undo history reaches IndexedDB,
 the editor reloads the project and repeats the exact pixel checks through
 the normal Undo and Redo controls.
 
+The React browser check also rejects the first request for the Apply renderer.
+The failure leaves both layers and Undo unchanged, announces the rejection,
+and keeps the prepared preview open for retry. The retry uses a fresh module
+URL and commits exactly once. A second scenario changes the active layer
+through the editor port while Apply waits for the renderer. The stale preview
+leaves both layers and Undo unchanged, and Cancel keeps the new active layer.
+
 Shared-mode admission and physical acceptance remain open.
 
 ## R02.4 / R06: User-facing inspector plan

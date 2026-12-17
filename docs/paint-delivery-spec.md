@@ -40,8 +40,9 @@ runs they cite. Use these continuation points for the current queue.
 - **P26 / R01–R08:** R02.4b wires the lazy opener into the compiled editor
   entry point. The browser check covers lazy loading and untouched Apply.
   R02.4c and R02.4d add the keyboard brush and the localized inspector for
-  local projects. Continue with R07 shared admission, rejected and changed-layer
-  Apply cases and physical acceptance. R06
+  local projects. Browser coverage includes rejected Apply, retry, and a layer
+  change during Apply. Continue with R07 shared admission and physical
+  acceptance. R06
   palette work is tracked in
   [#2114](https://github.com/workbench-soft/workbench-soft.github.io/pull/2114)
   and [#2245](https://github.com/workbench-soft/workbench-soft.github.io/issues/2245).
@@ -628,6 +629,6 @@ The text placement command owns lazy settings reads, blank-content focus and val
 ### P26 — Professional raster and portrait retouching (P1; partial)
 
 The [Paint retouch specification](paint-retouch.md) defines R01–R08.
-The [Liquify implementation contract](paint-liquify-dirty-bounds.md#r024a--lazy-editor-port-adapter)
-records the merged port adapter and pending startup registration. R08 and
-the integrated release decision remain open.
+The [Liquify implementation contract](paint-liquify-dirty-bounds.md)
+records the local inspector, keyboard brush, and guarded Apply checks.
+R08 and the integrated release decision remain open.
