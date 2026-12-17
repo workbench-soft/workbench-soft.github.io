@@ -186,6 +186,14 @@ sequenceDiagram
 | `canvas`                  | The drawing of the current turn                              | At most every 2 seconds          |
 | `chain:N`                 | The entries of telephone story N                             | Once per entry                   |
 
+## Kinetic menu startup
+
+`mount-main-menu.ts` mounts the menu after the interface language loads.
+Campaigns and Challenges request the shared mission lists and localized mission
+text through a menu content gate. Recent rooms use their room codes while
+mission titles load. The free workshops, lessons and settings use local menu
+data. The same code runs in the web, Android and iOS builds.
+
 ## Shared page state
 
 | Resource      | Owner                                          | Guard                                         |

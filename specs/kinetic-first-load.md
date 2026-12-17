@@ -12,7 +12,7 @@
 - **Risks** a language file that fails to load leaves English on screen. Search
   by a part's name in another language needs its own small file.
 - **Now** the menu takes 132 KB and the workshop 296 KB, both inside the 300 KB budget. A mission adds its data, about 85 KB, when it opens.
-- **Next** the size check keeps both screens at 300 KB. The menu still waits for the mission data before it draws, so its real wait is about 215 KB.
+- **Next** verify LOAD5 on main and the published Games build. The menu now draws before the 85 KB mission download.
 
 ## Scope and non-goals
 
@@ -134,14 +134,15 @@ menu's wait before its first render. The menu already knows the campaign count
 from build metadata, and reads saved projects independently.
 
 1. Start Kinetic and render the menu once its interface language is ready.
-2. Open Workshop, My projects or Settings without requesting mission files.
-3. Open Campaigns, Lessons or Challenges to load mission data and mission
+2. Open Workshop, Lessons or Settings without requesting mission files.
+   My projects requests them only when a recent room needs a mission title.
+3. Open Campaigns or Challenges to load mission data and mission
    translations. An inline status announces the wait. Keep the Back button
    usable throughout.
 4. Show the requested section as soon as it is ready. If the download fails,
    show the existing localized load error and Reload action in that section.
    Reload keeps the selected section. A return to the menu keeps other routes
-   usable.
+   usable. Saved projects stay accessible while their room titles load.
 
 Reuse the existing mission loader, menu navigation and status styles.
 Keep local project lookup independent of the mission request. Direct links to
@@ -190,19 +191,23 @@ The design snapshot is `90568fb263205b8de2da027e09df094c226bd4ab`.
       main `d1e3b41a`: Games, Pages, browser quality, W04 engines, benchmark
       and V2 corpus passed; live `release.json` shows `d1e3b41a`.
 
-- [ ] LOAD5: the menu and non-mission sections work before the mission files
+- [x] LOAD5: the menu and non-mission sections work before the mission files
       arrive. Depends on: LOAD4. Paths: `mount-main-menu.ts`,
       `KineticMainMenu.tsx`, mission section content and main menu browser smoke.
       Acceptance: hold or fail the mission request and verify the menu, status,
       Back and reload recovery. Verify a localized campaign and the build budget.
-      State: planned. Evidence: none.
+      State: implemented. The local Chromium smoke held and failed the data
+      request, then recovered it through Reload with the section preserved.
+      Main checks and production verification are pending.
+      [Plan commit](https://github.com/workbench-soft/workbench-soft.github.io/commit/a539b9cb67f409f4fd42f359c7838a59ad8dc7e0)
+      · [Implementation](https://github.com/workbench-soft/workbench-soft.github.io/pull/2576).
 
 ## Continuation
 
 - Updated: 2026-12-17. Baseline: `workbench-soft/workbench-soft.github.io` at
-  `d1e3b41a`.
-- Active ownership: `kinetic-load5-menu` for LOAD5.
-- Next: LOAD5. Real devices and screen readers stay unchecked.
+  `d437ae05`.
+- Active ownership: [LOAD5](https://github.com/workbench-soft/workbench-soft.github.io/pull/2576).
+- Next: verify LOAD5 on main and live. Real devices and screen readers stay unchecked.
 - Blockers: none.
 
 ## Changes

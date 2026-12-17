@@ -1,10 +1,12 @@
 import assert from 'node:assert/strict';
 import type { Browser } from 'playwright';
+import { menuMissionLoadSmoke } from './kinetic-menu-mission-load.ts';
 import { startupSmoke } from './kinetic-startup-smoke.ts';
 import { accessibilitySmoke } from './kinetic-smoke-accessibility.ts';
 
 export async function responsiveMainMenu(browser: Browser, origin: string) {
   await startupSmoke(browser, origin);
+  await menuMissionLoadSmoke(browser, origin);
   for (const viewport of [
     { width: 1280, height: 800 },
     { width: 768, height: 1024 },

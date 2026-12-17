@@ -21,7 +21,7 @@ const features: Arch['features'] = {
   'Party look':
     'Gemeinsames CSS setzt das nächtliche Leuchten, die hellen Pastelltöne und eine Farbe pro Spiel. Die Bewegung stoppt bei der Einstellung für reduzierte Bewegung.',
   'Kinetic first-run choices':
-    'Der Start öffnet Übungen, Kampagne oder eine private bearbeitbare Werkstatt. Projektlinks umgehen die Auswahl; eine fehlgeschlagene Erstellung bewahrt den vorherigen Entwurf.',
+    'Der Start öffnet Übungen, Kampagne oder eine private bearbeitbare Werkstatt. Projektlinks umgehen die Auswahl; eine fehlgeschlagene Erstellung bewahrt den vorherigen Entwurf. Das Menü erscheint nach dem Laden der Oberflächensprache. Kampagnen und Herausforderungen fordern Missionsdaten beim Öffnen an.',
   'Kinetic sound mixer':
     'Jede der fünf Kampagnen hat eine eigene Wiedergabeliste aus insgesamt 48 Aufnahmen. Menü und freie Werkstatt behalten ihre Wiedergabelisten. Die Notentaste und der Regler steuern die Musik.',
   'Kinetic friction clutches':

@@ -21,7 +21,7 @@ const features: Arch['features'] = {
   'Party look':
     'Un CSS común pone el brillo nocturno, los pasteles claros y un color por juego. El movimiento se detiene con el ajuste de reducir movimiento.',
   'Kinetic first-run choices':
-    'El inicio abre la práctica, la campaña o un taller privado editable. Los enlaces directos omiten la selección y un error de creación conserva el diseño anterior.',
+    'El inicio abre la práctica, la campaña o un taller privado editable. Los enlaces directos omiten la selección y un error de creación conserva el diseño anterior. El menú se muestra tras cargar el idioma de la interfaz. Las campañas y los retos solicitan los datos de las misiones al abrirse.',
   'Kinetic sound mixer':
     'Cada una de las cinco campañas tiene su propia lista de reproducción a partir de 48 grabaciones. El menú y el taller libre conservan sus listas. Usa la nota musical o el control deslizante para silenciar o ajustar la música.',
   'Kinetic friction clutches':
