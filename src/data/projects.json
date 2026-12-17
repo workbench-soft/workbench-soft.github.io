@@ -632,11 +632,11 @@
           },
           {
             "name": "Voice search",
-            "text": "Say a song name. The words fill the search, and a card plays the match after 4 s unless you pick another or cancel."
+            "text": "Say a song name. The words fill the search, and a card plays the match after 2 s unless you pick another or cancel."
           },
           {
             "name": "Hey Guitar",
-            "text": "\"Hey Guitar, play Metallica One.\" The app answers \"Listening\" and plays it."
+            "text": "Say Hey Guitar, then name a song or band. Start with ‘play’ if you like. Say ‘stop’ to end listening and start the search."
           },
           {
             "name": "MIDI recording",

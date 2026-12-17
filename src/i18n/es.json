@@ -487,9 +487,12 @@
             ],
             [
               "Búsqueda por voz",
-              "Di el nombre de una canción. Las palabras llenan la búsqueda y una tarjeta pone la coincidencia a los 4 s, salvo que elijas otra o canceles."
+              "Di el nombre de una canción. Las palabras llenan la búsqueda y una tarjeta pone la coincidencia a los 2 s, salvo que elijas otra o canceles."
             ],
-            ["Hey Guitar", "«Hey Guitar, play Metallica One». La app responde «Listening» y la toca."],
+            [
+              "Hey Guitar",
+              "Di «Hey Guitar» y luego el nombre de una canción o un grupo. Puedes empezar con «play». Di «stop» para terminar de escuchar y buscar."
+            ],
             [
               "Grabación MIDI",
               "Graba las notas y acordes que tocas. Las notas que reproduce la app quedan fuera de la toma. Toca el botón de guitarra junto a los controles de reproducción para grabar una guitarra real a través del micrófono y reconocer los acordes al detener la grabación."

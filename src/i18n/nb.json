@@ -461,9 +461,12 @@
             ["Sangliste", "Innebygde sanger og dine egne. Sanger som passer skalaen nå, vises i grønt."],
             [
               "Talesøk",
-              "Si et sangnavn. Ordene fyller søket, og et kort spiller treffet etter 4 s, med mindre du velger et annet eller avbryter."
+              "Si et sangnavn. Ordene fyller søket, og et kort spiller treffet etter 2 s, med mindre du velger et annet eller avbryter."
             ],
-            ["Hey Guitar", "«Hey Guitar, play Metallica One.» Appen svarer «Listening» og spiller den."],
+            [
+              "Hey Guitar",
+              "Si «Hey Guitar» og deretter navnet på en sang eller et band. Du kan begynne med «play». Si «stop» for å avslutte opptaket og starte søket."
+            ],
             [
               "MIDI-opptak",
               "Tar opp tonene og akkordene du spiller. Toner appen spiller av, holdes utenfor opptaket. Trykk på den egne gitarknappen ved avspillingskontrollene for å ta opp en ekte gitar via mikrofonen og gjenkjenne akkordene når du stopper opptaket."

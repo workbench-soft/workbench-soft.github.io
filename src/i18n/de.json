@@ -487,9 +487,12 @@
             ["Songliste", "Eingebaute Songs und Ihre eigenen. Songs, die zur aktuellen Skala passen, erscheinen grün."],
             [
               "Sprachsuche",
-              "Sagen Sie einen Songnamen. Die Wörter füllen die Suche, und eine Karte spielt den Treffer nach 4 s, außer Sie wählen einen anderen oder brechen ab."
+              "Sagen Sie einen Songnamen. Die Wörter füllen die Suche, und eine Karte spielt den Treffer nach 2 s, außer Sie wählen einen anderen oder brechen ab."
             ],
-            ["Hey Guitar", "„Hey Guitar, play Metallica One.“ Die App antwortet „Listening“ und spielt ihn."],
+            [
+              "Hey Guitar",
+              "Sagen Sie „Hey Guitar“ und dann den Namen eines Songs oder einer Band. Sie können mit „play“ beginnen. Mit „stop“ beenden Sie die Aufnahme und starten die Suche."
+            ],
             [
               "MIDI-Aufnahme",
               "Nimmt die Töne und Akkorde auf, die Sie spielen. Töne, die die App selbst abspielt, bleiben aus der Aufnahme. Tippen Sie auf die separate Gitarrentaste bei den Wiedergabesteuerungen, um eine echte Gitarre über das Mikrofon aufzunehmen und beim Stoppen die Akkorde zu erkennen."

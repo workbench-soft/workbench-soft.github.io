@@ -11,7 +11,7 @@ const features: Arch['features'] = {
   'Voice search':
     '浏览器里由 Speech API 听写，Android 应用使用手机的语音服务。随后应用播放列表里的歌曲或去歌曲网站搜索。',
   'Hey Guitar':
-    '在 Android 上来自 KeepPad 的 sherpa-onnx 关键词模型离线识别唤醒词。在浏览器里页面打开时由浏览器的语音服务收听。',
+    '在 Android 上来自 KeepPad 的 sherpa-onnx 关键词模型离线识别唤醒词。在浏览器里页面打开时由浏览器的语音服务收听。 唤醒后，实时语音识别听到“stop”就会提交已识别的内容。',
   'MIDI recording':
     '录制器监听事件总线并按时钟 tick 记录每个音符。应用自己播放的音符带有标记，所以录音会跳过它们。专用吉他按钮直接启动现有的麦克风和弦录音流程。',
   Looper: '最多 8 个通道按 Worker 时钟从事件总线录音。循环取整到完整小节并保持同步。',

@@ -16,7 +16,7 @@ const features: Arch['features'] = {
   'Voice search':
     'I nettleseren hører Speech API ordene, og Android-appen bruker talefunksjonen på telefonen. Deretter spiller appen sangen fra listen eller søker på sangsidene.',
   'Hey Guitar':
-    'På Android hører en nøkkelordmodell fra sherpa-onnx hentet fra KeepPad frasen uten nett. I nettleseren lytter talefunksjonen mens siden er åpen.',
+    'På Android hører en nøkkelordmodell fra sherpa-onnx hentet fra KeepPad frasen uten nett. I nettleseren lytter talefunksjonen mens siden er åpen. Etter aktiveringsfrasen sender talegjenkjenningen ordene til søk når den hører «stop».',
   'MIDI recording':
     'En opptaker lytter på bussen og lagrer hver tone etter klokkens tick. Toner appen spiller selv har et merke, så opptaket hopper over dem. Den egne gitarknappen starter den eksisterende akkordopptaksflyten via mikrofonen direkte.',
   Looper:

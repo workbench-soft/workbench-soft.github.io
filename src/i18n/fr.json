@@ -496,9 +496,12 @@
             ],
             [
               "Recherche vocale",
-              "Dites un titre. Les mots remplissent la recherche, et une carte lance le résultat après 4 s, sauf si vous en choisissez un autre ou annulez."
+              "Dites un titre. Les mots remplissent la recherche, et une carte lance le résultat après 2 s, sauf si vous en choisissez un autre ou annulez."
             ],
-            ["Hey Guitar", "« Hey Guitar, play Metallica One. » L’app répond « Listening » et le joue."],
+            [
+              "Hey Guitar",
+              "Dites « Hey Guitar », puis le nom d’un morceau ou d’un groupe. Vous pouvez commencer par « play ». Dites « stop » pour arrêter l’écoute et lancer la recherche."
+            ],
             [
               "Enregistrement MIDI",
               "Enregistre les notes et accords que vous jouez. Les notes jouées par l’app restent hors de la prise. Touchez le bouton de guitare dédié près des commandes de lecture pour enregistrer une vraie guitare via le microphone et reconnaître les accords à l’arrêt."
