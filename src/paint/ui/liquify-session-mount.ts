@@ -14,18 +14,25 @@ export function mountLiquifySession(host: HTMLElement, session: LiquifyPreviewSe
       reset: () => preview.reset(),
       dispose: () => preview.dispose(),
     },
-    changed,
+    () => {
+      preview.refresh();
+      changed();
+    },
   );
   const preview = mountLiquifyPreview(host, session.preview, {
     enabled: commands.enabled,
     brush: () => commands.state.brush,
     stroke: session.stroke,
     onError: commands.report,
+    onKeyboardStroke: changed,
   });
   return {
     commands,
     get view() {
       return preview.view;
+    },
+    get keyboardStroke() {
+      return preview.keyboardStroke;
     },
     fit: preview.fit,
     zoom: preview.zoom,

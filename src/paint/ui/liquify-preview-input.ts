@@ -1,6 +1,7 @@
 import type { LiquifyBrush } from '../engine/liquify-stroke.js';
+import type { KeyboardStroke } from './liquify-keyboard-brush.js';
 import { liquifyPreviewPoint, type ClientPoint, type PreviewGeometry } from './liquify-preview-point.js';
-import { createLiquifyPreviewStroke, type PreviewStrokePorts } from './liquify-preview-stroke.js';
+import { createLiquifyPreviewStroke, keyboardPointer, type PreviewStrokePorts } from './liquify-preview-stroke.js';
 
 type Sample = ClientPoint & {
   pointerId: number;
@@ -45,7 +46,23 @@ export function createLiquifyPreviewInput(ports: Ports) {
     if (!points.at(-1)) return stroke.discard();
     stroke.move(points.filter((point): point is NonNullable<typeof point> => point !== null));
   }
+  const keyboard: KeyboardStroke = {
+    get active() {
+      return stroke.active === keyboardPointer;
+    },
+    begin: (point) => !touches.size && stroke.begin(keyboardPointer, point, ports.brush()),
+    move: (point) => {
+      if (keyboard.active) stroke.move([point]);
+    },
+    finish: () => {
+      if (keyboard.active) stroke.finish();
+    },
+    discard: () => {
+      if (keyboard.active) stroke.discard();
+    },
+  };
   return {
+    keyboard,
     ownsPointer(id: number) {
       return stroke.active === id || touches.has(id);
     },

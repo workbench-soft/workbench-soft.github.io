@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { build } from 'esbuild';
+import { verifyLiquifyKeyboardBrush } from './paint-browser-liquify-keyboard.mjs';
 import { installSessionFixture } from './paint-browser-liquify-session-fixture.mjs';
 
 export async function verifyLiquifyMountedSession(browser) {
@@ -72,6 +73,8 @@ export { createLiquifyLayerTransaction } from './src/paint/engine/liquify-layer-
       })),
       { commits: 0, detached: true, pixels: true },
     );
+    await page.evaluate(installSessionFixture);
+    await verifyLiquifyKeyboardBrush(page);
     assert.deepEqual(errors, []);
   } finally {
     await page.close();

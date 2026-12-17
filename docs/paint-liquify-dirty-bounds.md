@@ -80,5 +80,41 @@ and verifies exact Redo. After the matching undo history reaches IndexedDB,
 the editor reloads the project and repeats the exact pixel checks through
 the normal Undo and Redo controls.
 
-The localized inspector, keyboard brush positioning, shared-mode admission
+The localized inspector, shared-mode admission
 and physical acceptance remain open.
+
+## R02.4 / R06: User-facing inspector plan
+
+Baseline: main `36d1f7d4`. The compiled editor registers the lazy session
+opener, but no control opens it. The two slices below make Push, Pucker, Bloat
+and Reconstruct usable on local raster layers. Shared rooms keep the existing
+"not available" reason until the R07 admission work lands.
+
+- [x] R02.4c: Keyboard brush and outline. Depends on: R02.4b.
+      Paths: `src/paint/ui/liquify-*`. Acceptance: with the preview focused,
+      arrow keys move the brush (Shift for longer steps), Space or Enter starts
+      and ends a stroke, Escape discards the current stroke, and plus, minus and
+      zero zoom and fit. A stroke ends when focus leaves the preview. The outline
+      follows the mouse, pen, touch or keyboard brush at image scale and stays
+      visible over light and dark pixels. A brush that leaves the visible area
+      pans it back into view. Tests: focused Vitest cases and the Chromium
+      harness. State: implemented. Evidence:
+      five keyboard cases and the mounted Chromium session scenario pass locally.
+      The scenario also caught focus changes inside the page discarding a stroke;
+      only the window's own blur does that now. Main checks: pending.
+- [ ] R02.4d: Localized inspector. Depends on: R02.4c.
+      Paths: `src/paint/ui/Liquify*`, `src/paint/ui/liquify-copy*`,
+      `src/paint/ui/mount-sidebar.tsx`, the Paint guides. Acceptance: a sidebar
+      button opens the preview with mode, size, strength and feather, Before,
+      zoom, Cancel and Apply, in all nine site languages. Loading, applying,
+      failed and unavailable states are announced in text. Apply makes one undo
+      entry; Cancel makes none. The panel code loads on first use. Controls are at
+      least 44 px with an 8 px gap, and the layout reflows on a narrow portrait
+      and a short landscape screen without page-wide scrolling. Tests: catalog
+      key check, Chromium editor scenario with an axe audit. State: planned.
+      Evidence: none.
+
+Decisions: the inspector reuses the Paint dialog used by Color correction and
+Tilt Shift, since a warp session blocks document edits until Apply or Cancel.
+It has no single-key tool shortcut until the R06 palette work settles the
+shortcut map. Physical devices, portrait quality and shared rooms stay open.

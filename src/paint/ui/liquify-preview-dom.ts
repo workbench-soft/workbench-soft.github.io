@@ -80,15 +80,11 @@ export function bindLiquifyPreviewDom(canvas: HTMLCanvasElement, ports: Ports, s
   document.addEventListener('pointermove', move, options);
   document.addEventListener('pointerup', end, options);
   document.addEventListener('pointercancel', end, options);
-  window.addEventListener('blur', reset, options);
-  document.addEventListener(
-    'visibilitychange',
-    () => {
-      if (document.hidden) reset();
-    },
-    options,
-  );
+  // Capture also sees focus leaving any element inside the page.
+  window.addEventListener('blur', (event) => event.target === window && reset(), options);
+  document.addEventListener('visibilitychange', () => document.hidden && reset(), options);
   return {
+    keyboard: input.keyboard,
     finish: input.finish,
     discard: input.discard,
     reset,
