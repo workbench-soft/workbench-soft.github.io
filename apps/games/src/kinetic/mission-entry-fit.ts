@@ -22,10 +22,7 @@ export function fitMissionOnEntry(
   const bounds = workbenchBounds(s, false, false);
   if (!bounds) return false;
   const full = { left: 0, top: 0, right: s.width, bottom: s.height };
-  const candidate = region ?? (typeof document !== 'undefined' ? visibleSceneRegion(s) : full);
-  const width = candidate.right - candidate.left;
-  const height = candidate.bottom - candidate.top;
-  const area = width >= s.width / 2 && height >= s.height / 3 ? candidate : full;
+  const area = region ?? (typeof document === 'undefined' ? full : visibleSceneRegion(s, bounds));
   const { scale, ox, oy } = fitCamera(bounds, area.right - area.left, area.bottom - area.top);
   Object.assign(s, { scale, ox: ox + area.left, oy: oy + area.top, velocity: { x: 0, y: 0 } });
   s.invalidate();

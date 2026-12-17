@@ -26,6 +26,21 @@ describe('Visible placement region', () => {
       clearSceneRegion({ ...board, right: 844, bottom: 340 }, [{ left: 490, top: 0, right: 844, bottom: 340 }]),
     ).toEqual({ left: 0, top: 0, right: 490, bottom: 340 });
   });
+  it('fits the first mission between the landscape objective, playback and reset controls', () => {
+    const landscape = { left: 0, right: 844, top: 101, bottom: 390 };
+    const mission = { left: 188, top: 110, right: 445, bottom: 311 };
+    const area = clearSceneRegion(
+      landscape,
+      [
+        { left: 12, right: 832, top: 113, bottom: 167 },
+        { left: 12, right: 312, top: 175, bottom: 229 },
+        { left: 367, right: 477, top: 334, bottom: 378 },
+        { left: 587, right: 832, top: 295, bottom: 376 },
+      ],
+      mission,
+    );
+    expect(area).toEqual({ left: 312, right: 587, top: 167, bottom: 334 });
+  });
   it('ignores hidden, empty and outside elements and never moves a centre beyond the board', () => {
     expect(
       clearSceneRegion(board, [

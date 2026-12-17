@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Kinetic frames mobile missions clear of objectives, notices and reset controls on entry.
+
 - Kinetic keeps your mobile camera position when you rejoin a paused room and return to Edit.
 
 - Kinetic keeps the camera position and zoom when reopening a paused local attempt.
