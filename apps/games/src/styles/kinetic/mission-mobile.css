@@ -29,6 +29,46 @@
     overflow-y: auto;
   }
   .studio-layout[data-open-panel='none']:has(.objective) {
-    min-height: 420px;
+    min-height: 460px;
+  }
+}
+
+/* On short landscape boards the objective and view controls share the top row. */
+@container studio (min-width: 600px) and (max-height: 400px) {
+  .studio-layout[data-dock='side'][data-open-panel='none'] .workbench:has(.objective) {
+    --transport-clearance: 80px;
+    & .transport {
+      flex-direction: row;
+      gap: var(--wbs-layout-control-gap);
+    }
+    & .objective {
+      --objective-top: var(--wbs-layout-control-gap);
+      max-height: calc(100% - var(--objective-top) - var(--transport-clearance));
+    }
+    & .canvas-top {
+      top: var(--wbs-layout-control-gap);
+      justify-content: flex-end;
+    }
+    & .chip {
+      display: none;
+    }
+  }
+}
+
+@container studio (600px <= width < 760px) and (max-height: 400px) {
+  .studio-layout[data-dock='side'][data-open-panel='none'] .workbench:has(.objective) {
+    & .tools > :not(#view-options, #zoom-reset) {
+      display: none;
+    }
+    & #notice-panel {
+      left: calc(300px + var(--wbs-layout-group-gap) + var(--wbs-layout-control-gap));
+    }
+  }
+}
+
+/* Only omit the repeated title when the action dock leaves less than one hint row. */
+@container workbench (max-height: 205px) {
+  .studio-layout[data-dock='side'][data-open-panel='none'] #objective-title {
+    display: none;
   }
 }

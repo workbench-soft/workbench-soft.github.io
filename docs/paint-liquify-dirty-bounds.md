@@ -127,8 +127,11 @@ with author-local history and journal replay.
       change before Apply, and both denial reasons.
 
 The writer uses the existing room payload limits, outbox and v3 release gate.
-Authenticated two-client convergence, reconnect, portrait work and physical
-devices still need acceptance evidence before closing R02 or R07.
+Two authorized Chromium clients with independent storage verify exact Apply,
+author-local Undo and Redo through the local Worker. An interrupted Apply is
+replayed using the same request after reopening the saved project. Both
+clients converge on the exact preview pixels. Staging, portrait work and
+physical devices still need acceptance evidence before closing R02 or R07.
 
 ## R02.4 / R06: User-facing inspector plan
 
