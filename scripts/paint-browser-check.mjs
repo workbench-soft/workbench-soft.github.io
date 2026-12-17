@@ -21,6 +21,7 @@ import { verifyLiquifyMountedPreview } from './paint-browser-liquify-mount.mjs';
 import { verifyLiquifyMountedSession } from './paint-browser-liquify-session.mjs';
 import { verifyLiquifyEditorPort } from './paint-browser-liquify-port.mjs';
 import { verifyLiquifyPanel } from './paint-browser-liquify-panel.mjs';
+import { verifyLiquifyApplyGuards } from './paint-browser-liquify-apply-guards.mjs';
 import { verifyLiquifyEditorHistory } from './paint-browser-liquify-editor-history.mjs';
 
 const require = createRequire(join(process.env.PAINT_BROWSER_TOOLS, 'package.json'));
@@ -41,7 +42,10 @@ try {
   await verifyLiquifyPreviewDom(browser);
   await verifyLiquifyMountedPreview(browser);
   await verifyLiquifyMountedSession(browser);
-  if (process.env.PAINT_BROWSER_DIST === '1') await verifyLiquifyPanel(browser, url, axe);
+  if (process.env.PAINT_BROWSER_DIST === '1') {
+    await verifyLiquifyPanel(browser, url, axe);
+    await verifyLiquifyApplyGuards(browser, url);
+  }
   await verifyRecentClipboard(browser, url);
   await verifyFileDrop(browser, url);
   await verifyLargePhoto(browser, url);
