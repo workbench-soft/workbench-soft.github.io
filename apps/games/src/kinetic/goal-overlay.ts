@@ -1,9 +1,12 @@
 import type { Goal } from '../shared/machine-level-types.ts';
+import { sceneBounds } from './viewport-fit.ts';
 import type { EditorState } from './state.ts';
 import { getLevel } from '../shared/machine-levels.ts';
 import { canvasLabelCopy } from './canvas-label-copy.ts';
 import { genreGoalLabel } from './genre-goal-copy.ts';
 import { terrainCopy } from './terrain-copy.ts';
+
+const startMarker = (part: { id: string }) => part.id.startsWith('challenge-ball');
 
 /** Identical localized objective captions in the planar and spatial renderers. */
 export function goalCaption(goal: Goal, complete: boolean, locale?: string) {
@@ -29,7 +32,7 @@ export function paintGoals(s: Pick<EditorState, 'g' | 'level' | 'won' | 'goalPro
   if (mission?.inventory) {
     s.g.fillStyle = '#ffdc9b';
     s.g.font = 'bold 12px system-ui';
-    for (const source of mission.parts.filter((p) => p.id.startsWith('challenge-ball'))) {
+    for (const source of mission.parts.filter(startMarker)) {
       s.g.fillText(t.start, source.x - 30, source.y - 35);
     }
   }
@@ -50,4 +53,20 @@ export function paintGoals(s: Pick<EditorState, 'g' | 'level' | 'won' | 'goalPro
     s.g.fillText(goalCaption(goal, complete), goal.x - 30, goal.y - 36);
     s.g.restore();
   }
+}
+
+// Canvas goals have no DOM rectangles. Use the same envelope as the camera fit.
+export function goalScreenBounds(s: EditorState) {
+  const mission = getLevel(s.level);
+  if (!mission) return [];
+  const starts = mission.inventory ? mission.parts.filter(startMarker) : [];
+  return [...starts, ...mission.goals].map((goal) => {
+    const bounds = sceneBounds([], [goal], s.orbit ? s : undefined);
+    return {
+      left: s.ox + bounds.left * s.scale,
+      right: s.ox + bounds.right * s.scale,
+      top: s.oy + bounds.top * s.scale,
+      bottom: s.oy + bounds.bottom * s.scale,
+    };
+  });
 }

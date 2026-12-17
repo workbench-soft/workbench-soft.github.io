@@ -26,6 +26,8 @@ link creation and edit acceptance remain server-authoritative.
   the unobstructed area that fits the design at the largest scale, including
   the space beside the objective in landscape. Later snapshots preserve manual zoom. Planar touch selection
   prefers actual geometry before the nearest part in an expanded finger target.
+- On compact 2D boards the part toolbar avoids the start and goal markers.
+  If there is no room it docks above the board without changing zoom.
 - Two fingers pan and zoom around their midpoint in both 2D and 3D. One finger
   moves a part or pans empty space. In placement mode, tap or drag the preview
   and release on the board. Connections still require a tap. A second finger
