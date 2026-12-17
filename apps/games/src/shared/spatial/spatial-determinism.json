@@ -1,5 +1,5 @@
 {
-  "engine": "kinetic-rapier3d-deterministic-0.21.0-v16",
+  "engine": "kinetic-rapier3d-deterministic-0.21.0-v17",
   "ticks": [60, 600, 3600],
   "hashes": {
     "fixture-0": ["965de355", "80a82cec", "b9d5d874"],
@@ -26,6 +26,8 @@
     "fixture-conveyor": ["90a1b9da", "91f3b94c", "f72ed647"],
     "fixture-powered-rotors": ["e9555c62", "a9fc030e", "813f9988"],
     "fixture-transmissions": ["7c5b38fc", "bb969da2", "4257c36d"],
-    "fixture-clutches": ["9551c89d", "ba47f9a8", "4bfb4dd6"]
+    "fixture-clutches": ["9551c89d", "ba47f9a8", "4bfb4dd6"],
+    "fixture-impact-panel": ["4a919d80", "cc9dfed5", "102c9b40"],
+    "fixture-weighted-rocker": ["1ad13d44", "71e12d71", "80b906d5"]
   }
 }

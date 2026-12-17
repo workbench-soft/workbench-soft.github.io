@@ -25,10 +25,13 @@ export function restoreSpatialSnapshot(items: Body[], bytes: Uint8Array, links: 
   const previous = spatialSimulation(items, links);
   const world = R.World.restoreSnapshot(solver);
   world.timestep = STEP;
-  const entries = previous.entries.map(({ model, body, rotor }) => ({
+  const joint = (original?: UnitImpulseJoint) =>
+    original ? (world.getImpulseJoint(original.handle) as UnitImpulseJoint) : undefined;
+  const entries = previous.entries.map(({ model, body, rotor, pivot }) => ({
     model,
     body: world.getRigidBody(body.handle),
-    rotor: rotor ? (world.getImpulseJoint(rotor.handle) as UnitImpulseJoint) : undefined,
+    rotor: joint(rotor),
+    pivot: joint(pivot),
   }));
   restoreSensorFlags(items, flags);
   restoreLightReceiverIndicators(items);

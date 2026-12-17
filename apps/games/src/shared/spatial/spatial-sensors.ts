@@ -3,7 +3,7 @@ import { PARTS, type Body } from '../machine.ts';
 import type { SpatialEntry } from './spatial-body.ts';
 import { spatialSensorState } from './spatial-sensor-state.ts';
 
-/** Optical, contact, limit and pressure sensors; rockers and remote sensors stay planned. */
+/** Crossing, contact, limit and pressure sensors read collider pairs. */
 const sensing = (model: Body) => {
   const spec = PARTS[model.kind];
   return spec.signal === 'sensor' && spec.rockAngle === undefined && !spec.remoteSensor;

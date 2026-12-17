@@ -7,7 +7,7 @@ import type { Body } from '../machine.ts';
 import type { RapierApi } from './rapier-load.ts';
 import { rotate } from './spatial-pose.ts';
 
-export type SpatialEntry = { model: Body; body: RigidBody; rotor?: UnitImpulseJoint };
+export type SpatialEntry = { model: Body; body: RigidBody; rotor?: UnitImpulseJoint; pivot?: UnitImpulseJoint };
 
 /** The rigid body of one part, the twin of the planar `createEntries` body settings. */
 export function bodyDesc(R: RapierApi, model: Body, spec: PartSpec): RigidBodyDesc {
