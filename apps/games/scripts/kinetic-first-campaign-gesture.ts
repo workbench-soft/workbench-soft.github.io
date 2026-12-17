@@ -73,7 +73,7 @@ const pair = (left: number, right: number, y: number) => [
   { id: 2, x: right, y },
 ];
 
-// Pan and zoom together on the 390×844 local campaign board.
+// Pan and zoom together on the 390×844 campaign board.
 export async function pinchCampaignView(page: Page) {
   await withCameraTouch(page, async (session) => {
     await dispatchTouch(session, 'touchStart', pair(140, 210, 360));

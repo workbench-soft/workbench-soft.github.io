@@ -1,4 +1,5 @@
 import type { EditorState } from './state.ts';
+import { restoreRunView } from './view-preferences.ts';
 import { PANEL_BREAKPOINT } from './panel-model.ts';
 import { workbenchBounds } from './workbench-bounds.ts';
 import { fitCamera } from './viewport-fit.ts';
@@ -12,9 +13,12 @@ export function fitMissionOnEntry(
   compact = typeof window !== 'undefined' && window.innerWidth <= PANEL_BREAKPOINT,
   region?: Rectangle,
 ) {
-  if (!s.connected || s.width <= 1 || s.height <= 1 || s.phase !== 'edit' || entered.get(s) === s.level) return false;
+  if (!s.connected || s.width <= 1 || s.height <= 1 || entered.get(s) === s.level) return false;
+  if (s.phase !== 'edit' && !s.runControl) return false;
   entered.set(s, s.level);
   if (!compact || s.level === -1 || s.design.space === 'spatial') return false;
+  // A room can open mid-run. Frame it once now, so Edit keeps the player's camera.
+  if (s.phase !== 'edit' && s.runControl && restoreRunView(s, s.runControl.runId)) return false;
   const bounds = workbenchBounds(s, false, false);
   if (!bounds) return false;
   const full = { left: 0, top: 0, right: s.width, bottom: s.height };

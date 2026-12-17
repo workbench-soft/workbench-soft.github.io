@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Kinetic keeps your mobile camera position when you rejoin a paused room and return to Edit.
+
 - Kinetic keeps the camera position and zoom when reopening a paused local attempt.
 
 - Kinetic displays the current mission name and 2D/3D indicator instead of a destructive mission picker in every editor layout; choose a different mission through the main menu.

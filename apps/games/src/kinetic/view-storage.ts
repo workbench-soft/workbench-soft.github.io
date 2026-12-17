@@ -19,16 +19,6 @@ export function restoreView(s: EditorState) {
   updateToolbar(s);
 }
 
-// Initial mission framing runs before the local checkpoint is available.
-export function restoreRunView(s: EditorState, runId: string) {
-  try {
-    const saved = decodeView(browserStorage()?.getItem(VIEW_KEY) ?? null);
-    if (saved?.runId === runId) applyView(s, saved);
-  } catch {
-    /* Keep the fitted mission when preferences are unavailable. */
-  }
-}
-
 export function saveView(s: EditorState) {
   try {
     const value = JSON.stringify({ ...captureView(s), runId: s.runControl?.runId });

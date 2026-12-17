@@ -13,11 +13,15 @@ same membership retains that participant's history. Other participants see and
 use their own history. Edits made before a compatible room version started
 recording history are not reconstructed.
 
-## Resuming a local attempt
+## Resuming an attempt
 
 When you reopen a paused local attempt, Kinetic restores the last saved
 camera centre and zoom if the view belongs to that attempt. A new mobile
 mission still opens with its parts and goals in view.
+
+On mobile, rejoining a paused shared attempt keeps your saved view through
+the return to Edit. If you join without a matching view, Kinetic frames
+the mission once when you connect. You can then pan and zoom freely.
 
 ## Local mission reset
 
