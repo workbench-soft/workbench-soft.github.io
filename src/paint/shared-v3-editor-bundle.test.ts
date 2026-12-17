@@ -17,11 +17,13 @@ it('ships the exact optional v3 editor module outside local editor startup', asy
     'src/paint/engine/shared-v3-correction-metadata.ts',
     'src/paint/engine/shared-editor-surface-v3.ts',
     'src/paint/engine/shared-v3-raster-gestures.ts',
+    'src/paint/engine/shared-v3-liquify.ts',
     'src/paint/engine/color-correction-shared-composition.ts',
   ]) {
     expect(v3.inputs).toContain(path);
     expect(editor.inputs).not.toContain(path);
   }
   expect(v3.inputs.some((path) => /(?:^|\/)yjs(?:\/|@)/.test(path))).toBe(false);
+  expect(v3.inputs).not.toContain('src/paint/engine/liquify-shared-preview.ts');
   expect(gzipSync(v3.code).byteLength).toBeLessThan(12_000);
 });

@@ -11,26 +11,37 @@ import { model } from './state-model.js';
 import { shared } from './state-shared.js';
 import { surfaces } from './state-surfaces.js';
 import { makeCanvas } from './surfaces.js';
+import { currentV3Editor } from './shared-v3-editor-loader.js';
+import type { createLiquifyPreviewSession } from '../engine/liquify-preview-session.js';
+import type { CorrectionOpenReason } from '../ui/color-correction-panel-types.js';
+
+export type EditorLiquifySession = ReturnType<typeof createLiquifyPreviewSession>;
+type OpenResult = { session: EditorLiquifySession; reason?: never } | { session?: never; reason: CorrectionOpenReason };
 
 // The consumer reads the detached preview without resizing or editing it.
 // Once Apply succeeds, the document and its history own that canvas.
-export async function openLocalLiquify() {
-  if (shared.sharedEditor?.active) return { reason: 'sharedUnsupported' as const };
+export async function openLiquify(): Promise<OpenResult> {
+  const inRoom = Boolean(shared.sharedEditor?.active);
+  const raster = () => shared.sharedEditor.commands?.raster;
+  if (inRoom && !raster()) return { reason: 'sharedUnsupported' as const };
   const reason = correctionUnavailable();
   if (reason) return { reason };
   if (activeLayer().text) return { reason: 'lockedHidden' as const };
   settleOpacity();
   const { layer, assertCurrent: assertLayer } = captureLayerRevision();
   function assertCurrent() {
-    if (shared.sharedEditor?.active || model.opacityTransaction.pending) throw new Error('Liquify target changed.');
+    if (Boolean(shared.sharedEditor?.active) !== inRoom || model.opacityTransaction.pending)
+      throw new Error('Liquify target changed.');
     assertLayer();
     if (activeLayer().text) throw new Error('Liquify target changed.');
   }
   assertCurrent();
+  const rasters = () => [context2D(layer.canvas), input.selected ? surfaces.mc : undefined] as const;
+  if (inRoom) return currentV3Editor().openV3Liquify(raster, layer.layerKey, rasters, makeCanvas, assertCurrent);
   const { createLiquifyPreviewSession } = await loadLiquifyRuntime();
   assertCurrent();
   return {
-    session: createLiquifyPreviewSession(context2D(layer.canvas), input.selected ? surfaces.mc : undefined, {
+    session: createLiquifyPreviewSession(...rasters(), {
       makeCanvas,
       assertCurrent,
       commit: (canvas, guard) => commitLocalLayerPatch(layer, { canvas }, guard),
@@ -41,5 +52,3 @@ export async function openLocalLiquify() {
     }),
   };
 }
-
-export type LocalLiquifySession = NonNullable<Awaited<ReturnType<typeof openLocalLiquify>>['session']>;

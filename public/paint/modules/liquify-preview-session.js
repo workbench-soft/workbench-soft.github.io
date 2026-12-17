@@ -9,16 +9,21 @@ export function createLiquifyPreviewSession(source, mask, ports) {
   try {
     const transaction = createLiquifyLayerTransaction(createLiquifyRasterSession(source, context, mask), {
       assertCurrent: ports.assertCurrent,
+      collect: ports.shared?.collect,
       async commit(guard) {
+        if (ports.shared) return ports.shared.commit(guard);
         handedOff = true;
         await ports.commit(preview, guard);
       },
     });
     function releaseClosed() {
-      if (transaction.phase === 'closed' && !handedOff) preview.width = preview.height = 0;
+      if (transaction.phase !== 'closed') return;
+      ports.shared?.clear();
+      if (!handedOff) preview.width = preview.height = 0;
     }
     return {
       preview,
+      shared: Boolean(ports.shared),
       get phase() {
         return transaction.phase;
       },
@@ -28,7 +33,7 @@ export function createLiquifyPreviewSession(source, mask, ports) {
       async apply() {
         try {
           const committed = await transaction.apply();
-          if (committed) ports.onCommitted(preview);
+          if (committed && !ports.shared) ports.onCommitted(preview);
           return committed;
         } finally {
           releaseClosed();

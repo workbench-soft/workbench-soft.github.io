@@ -21,6 +21,7 @@ export const en = {
   failed: 'Could not open Liquify. Try again.',
   inputError: 'This preview can no longer be edited. Cancel and open Liquify again.',
   applyError: 'Could not apply. Your layer is unchanged. Try Apply again or cancel.',
+  sharedApplyError: 'Could not confirm Apply. Check the shared project status before continuing.',
   shared: 'Open a local project to use Liquify.',
   selection: 'Clear the selection to use Liquify on a layer with color correction.',
 };

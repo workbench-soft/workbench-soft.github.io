@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { awaitPaintPort } from '../../../public/paint/modules/paint-port-registry.js';
-import type { LocalLiquifySession } from '../editor/liquify-local-session';
+import type { EditorLiquifySession } from '../editor/liquify-local-session';
 import type { LiquifySessionPort } from '../editor/liquify-port';
 import { correctionCopy } from './color-correction-copy';
 import { liquifyCopy } from './liquify-copy';
 import type { LiquifyPanel } from './LiquifyPanel';
 
-type Opened = { session: LocalLiquifySession; Panel: typeof LiquifyPanel };
+type Opened = { session: EditorLiquifySession; Panel: typeof LiquifyPanel };
 
 export function LiquifyEntry() {
   const locale = navigator.language;

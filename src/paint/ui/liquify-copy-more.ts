@@ -23,6 +23,7 @@ export const es: LiquifyCopy = {
   failed: 'No se pudo abrir Licuar. Inténtalo de nuevo.',
   inputError: 'Esta vista previa ya no se puede editar. Cancela y abre Licuar de nuevo.',
   applyError: 'No se pudo aplicar. La capa no ha cambiado. Inténtalo de nuevo o cancela.',
+  sharedApplyError: 'No se pudo confirmar la aplicación. Revisa el estado del proyecto compartido.',
   shared: 'Abre un proyecto local para usar Licuar.',
   selection: 'Borra la selección: esta capa tiene corrección de color.',
 };
@@ -49,6 +50,7 @@ export const nb: LiquifyCopy = {
   failed: 'Kunne ikke åpne flytendegjøring. Prøv igjen.',
   inputError: 'Denne forhåndsvisningen kan ikke redigeres lenger. Avbryt og åpne flytendegjøring på nytt.',
   applyError: 'Kunne ikke bruke endringen. Laget er uendret. Prøv igjen eller avbryt.',
+  sharedApplyError: 'Kunne ikke bekrefte endringen. Sjekk statusen til det delte prosjektet.',
   shared: 'Åpne et lokalt prosjekt for å bruke flytendegjøring.',
   selection: 'Fjern markeringen: dette laget har fargekorrigering.',
 };

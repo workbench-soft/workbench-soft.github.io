@@ -15,7 +15,7 @@ export function createLiquifyLayerTransaction(session, target) {
     try {
       target.assertCurrent();
       if (!prepared) {
-        const count = current.apply(() => {});
+        const count = current.apply(target.collect ?? (() => {}));
         current = null;
         if (!count) {
           phase = 'closed';

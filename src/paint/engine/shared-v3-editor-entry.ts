@@ -5,3 +5,4 @@ export { projectV3CorrectionMetadata } from './shared-v3-correction-metadata.js'
 export { createSharedCompositionSession } from './color-correction-shared-composition.js';
 export { createVersionedShareSource } from './shared-source-versioned.js';
 export { createV3RasterGestures } from './shared-v3-raster-gestures.js';
+export { openV3Liquify } from './shared-v3-liquify.js';

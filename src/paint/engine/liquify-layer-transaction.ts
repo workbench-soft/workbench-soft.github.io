@@ -1,4 +1,4 @@
-import type { createLiquifySession } from './liquify-session.js';
+import type { createLiquifySession, LiquifyCommitPatch } from './liquify-session.js';
 import type { LiquifyDab } from './liquify-dab.js';
 import type { LiquifyBrush } from './liquify-stroke.js';
 import type { RetouchPoint } from './retouch-stroke.js';
@@ -6,6 +6,7 @@ import type { RetouchPoint } from './retouch-stroke.js';
 type Session = ReturnType<typeof createLiquifySession>;
 type Target = {
   assertCurrent(): void;
+  collect?: (patch: LiquifyCommitPatch) => void;
   commit(assertCurrent: () => void): Promise<void>;
 };
 type Phase = 'editing' | 'applying' | 'prepared' | 'closed';
@@ -30,7 +31,7 @@ export function createLiquifyLayerTransaction(session: Session, target: Target) 
     try {
       target.assertCurrent();
       if (!prepared) {
-        const count = current!.apply(() => {});
+        const count = current!.apply(target.collect ?? (() => {}));
         current = null;
         if (!count) {
           phase = 'closed';

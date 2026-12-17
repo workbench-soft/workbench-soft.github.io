@@ -53,6 +53,8 @@ export const rasterModules = [
   'liquify-raster-session',
   'liquify-layer-transaction',
   'liquify-preview-session',
+  'liquify-shared-patch',
+  'liquify-shared-preview',
   'drawing-paths',
   'layer-compositor',
   'stroke-compositor',

@@ -1,5 +1,5 @@
 import { connectRoomV3Editor } from '../src/paint/collaboration/room-v3-editor-connection';
-import { browserV3Service } from './paint-browser-v3-service';
+import { browserV3Service, type FixtureOptions } from './paint-browser-v3-service';
 import { readDocumentV3 } from '../src/paint/collaboration/document-v3-read';
 
 class FixtureSocket extends EventTarget {
@@ -16,9 +16,9 @@ class FixtureSocket extends EventTarget {
     if (this.readyState === 1) this.dispatchEvent(new MessageEvent('message', { data: JSON.stringify(value) }));
   }
 }
-export async function attach() {
+export async function attach(options?: FixtureOptions) {
   let socket: FixtureSocket | undefined;
-  const service = await browserV3Service((message) => socket?.receive(message));
+  const service = await browserV3Service((message) => socket?.receive(message), options);
   const connection = await connectRoomV3Editor({
     target: document,
     credential: service.credential,
@@ -53,6 +53,7 @@ export async function attach() {
     },
     pause: service.pause,
     resume: service.resume,
+    peerRaster: service.peerRaster,
     async leave() {
       service.resume();
       await connection.leave();

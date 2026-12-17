@@ -34,3 +34,16 @@ The conservative same-layer peer conflict rule remains. Real device
 verification, [conflict recovery](paint-shared-conflict-recovery.md) acceptance, stroke presence, generation
 transitions and the full P25 acceptance matrix remain required.
 Production V3 reservations stay disabled.
+
+## Liquify Apply
+
+The existing v3 raster writer receives a single sparse patch from the detached
+Liquify preview. The opener captures the editable raw layer and the room epoch
+and revision. Apply rechecks the captured target before committing. While the
+write is pending the visible document shows the last confirmed projection.
+The journal owns recovery and author-local Undo and Redo.
+
+The Chromium fixture covers the held reply, exact replay and history, viewer
+and locked-layer refusal, and another author's update before Apply. Legacy
+rooms retain the local-project message. Authenticated acceptance uses the
+existing staging route and device requirements.
