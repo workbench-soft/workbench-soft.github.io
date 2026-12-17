@@ -10,13 +10,11 @@ import { verifyV3Resize } from './paint-browser-v3-resize.mjs';
 import { verifyV3ServiceLiquify } from './paint-browser-v3-service-liquify.mjs';
 import { verifyRejectedV3Resize } from './paint-browser-v3-rejected-resize.mjs';
 import { editExposure, replaceV3Generation, waitV3Generation } from './paint-browser-v3-service-actions.mjs';
+import { verifyRestoredV3Viewer } from './paint-browser-v3-restored-viewer.mjs';
 
 export async function verifyV3ServiceBrowser(browser, url) {
-  const { client, contexts, errors, service, serviceOrigin, content, dispose } = await versionedHarness(
-    browser,
-    url,
-    true,
-  );
+  const harness = await versionedHarness(browser, url, true);
+  const { client, contexts, errors, serviceOrigin, content, dispose } = harness;
   let phase = 'V3 startup recovery';
   try {
     await verifyV3AutomaticStartup(client, serviceOrigin, content);
@@ -77,17 +75,7 @@ export async function verifyV3ServiceBrowser(browser, url) {
     phase = 'rejected resize after interrupted submission and competing peer edit';
     const canonical = await verifyRejectedV3Resize({ editor: peer, owner, url, content, serviceOrigin, errors });
     phase = 'fresh touch viewer after full service restart';
-    await Promise.all(contexts.splice(0).map((context) => context.close()));
-    await service.restart();
-    const viewer = await client({ viewport: { width: 390, height: 844 }, hasTouch: true, joinOnly: true });
-    await joinRoom(viewer, viewerInvitation, 'Fresh V3 viewer');
-    const fresh = await waitV3Generation(viewer, 5);
-    assert.deepEqual(fresh.entries, before.entries);
-    await waitRoomPixels(viewer, canonical);
-    await viewer.locator('#colorCorrection').tap();
-    await viewer.getByText('View only. Ask the project owner for editing access.').waitFor();
-    assert.equal(await viewer.getByRole('dialog', { name: 'Color correction' }).count(), 0);
-    assert.equal((await waitV3Generation(viewer, 5)).revision, fresh.revision);
+    await verifyRestoredV3Viewer(harness, viewerInvitation, before.entries, canonical);
     assert.deepEqual(errors, [], 'V3 collaboration has no uncaught browser errors');
     console.log(
       'V3 Paint: offline replay, correction history, checkpoint, resize, restore, rejected resize recovery and fresh viewer passed',
