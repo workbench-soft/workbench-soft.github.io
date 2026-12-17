@@ -98,6 +98,35 @@ same control opens a preview on the restored local document.
 The fixture uses a test transport. Shared Liquify writes, authenticated
 two-client parity and physical acceptance remain open.
 
+## R02.6 / R07 — Shared Liquify writes
+
+Baseline: main `9053079`. The local preview already emits changed RGBA tile
+pairs, and the v3 editor already accepts a single guarded raster operation
+with author-local history and journal replay.
+
+- [ ] **R02.6a — Prepare a sparse patch.** Depends on R02.3. Adapt the
+      detached preview transaction in `src/paint/engine/liquify-*` to prepare one
+      v3-compatible patch from the changed tiles. Reuse region patch encoding and
+      sort runs by their full-layer offsets. Compare exact RGBA bytes, keep
+      unchanged gaps out of the operation, and bound the retained run data before
+      publication. A no-op, cancellation or oversize patch produces no operation.
+      A temporary publication failure keeps the same prepared value for retry.
+      Test separated tiles, alpha, byte limits, no-op and retry, and verify the
+      generated lazy runtime. The local preview follows its existing canvas path.
+- [ ] **R02.6b — Use the v3 writer.** Depends on R02.6a. In the editor's
+      Liquify opener, capture the active raw raster and the room epoch and
+      revision through the existing v3 raster commands. Revalidate the layer,
+      selection and command owner before Apply. Send one existing raster commit
+      and let the confirmed projection and journal install the result. Keep the
+      legacy room unavailability reason. Browser tests cover a visible unlocked
+      editor layer, viewer or locked-layer refusal, exact bytes, one Undo and
+      Redo, and a peer revision change during the preview. The local path must
+      retain existing history and no-op behavior.
+
+Use the existing room payload, offline and release limits. Authenticated
+two-client convergence, reconnect, portrait work and physical-device checks
+require their existing acceptance evidence before closing R02 or R07.
+
 ## R02.4 / R06: User-facing inspector plan
 
 Baseline: main `36d1f7d4`. The compiled editor registers the lazy session
