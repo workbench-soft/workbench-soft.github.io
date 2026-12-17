@@ -10,6 +10,7 @@ export type HistorySnapshot = {
   rev: number;
   level: number;
   phase: string;
+  runId?: string;
   design: Blueprint;
   editCapabilities?: string[];
   history?: HistoryView;

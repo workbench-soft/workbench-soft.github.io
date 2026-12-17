@@ -35,6 +35,17 @@ describe('Compact mission entry framing', () => {
     level(s, 1);
     expect(fitMissionOnEntry(s, true, region)).toBe(true);
   });
+  it('frames a new participant on joining a paused mission and preserves their zoom on Edit', () => {
+    const s = fixture();
+    s.phase = 'paused';
+    s.runControl = { runId: 'attempt', switchRevision: 0 };
+    expect(fitMissionOnEntry(s, true, region)).toBe(true);
+    s.scale = 2;
+    s.phase = 'edit';
+    s.runControl = undefined;
+    expect(fitMissionOnEntry(s, true, region)).toBe(false);
+    expect(s.scale).toBe(2);
+  });
   it('waits for the measured board and skips desktop or free workshop', () => {
     const s = fixture();
     s.width = 1;

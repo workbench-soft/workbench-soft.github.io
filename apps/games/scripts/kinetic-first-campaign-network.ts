@@ -1,11 +1,22 @@
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
 import type { Part } from '../src/shared/machine.ts';
-import { firstCampaignMovePoints, touchDrag } from './kinetic-first-campaign-gesture.ts';
-import { emptyHistoryWatch, historyState, type HistorySnapshot } from './kinetic-history-observer.ts';
+import {
+  firstCampaignMovePoints,
+  pinchCampaignView,
+  savedCamera,
+  touchDrag,
+} from './kinetic-first-campaign-gesture.ts';
+import {
+  emptyHistoryWatch,
+  historyState,
+  type HistoryWatch,
+  type HistorySnapshot,
+} from './kinetic-history-observer.ts';
 import { historyCommit, historyReady } from './kinetic-history-support.ts';
 import { campaignMoveRoute } from './kinetic-first-campaign-move-route.ts';
-import { until } from './kinetic-smoke-helpers.ts';
+import { runIdle } from './kinetic-run-support.ts';
+import { until, waitForPhase } from './kinetic-smoke-helpers.ts';
 import { paint } from './kinetic-panel-smoke-support.ts';
 import { firstCampaignConflict } from './kinetic-first-campaign-conflict.ts';
 
@@ -54,4 +65,30 @@ export async function firstCampaignNetwork(page: Page, part: Part, expected: His
   assert.equal(moved.after.level, before.level);
   console.log('KUX08 first campaign disconnect during touch, reconnect and fresh move');
   await firstCampaignConflict(page, watch, faults, saved);
+}
+
+export async function sharedCampaignCamera(page: Page, watch: HistoryWatch) {
+  const edits = watch.commands.length;
+  const before = historyState(watch);
+  const action = async (button: string, phase: 'RUNNING' | 'PAUSED' | 'EDIT') => {
+    await runIdle(page);
+    await page.locator('#' + button).tap();
+    await waitForPhase(page, phase);
+  };
+  await pinchCampaignView(page);
+  await action('play', 'RUNNING');
+  await action('pause', 'PAUSED');
+  const runId = historyState(watch).runId;
+  assert.ok(runId);
+  const camera = await savedCamera(page, runId);
+  await page.reload();
+  await waitForPhase(page, 'PAUSED');
+  assert.equal(historyState(watch).runId, runId);
+  await action('play', 'RUNNING');
+  await action('reset', 'EDIT');
+  assert.deepEqual(await savedCamera(page), camera, 'Rejoining a paused room keeps the camera through Edit');
+  assert.deepEqual(historyState(watch).design, before.design);
+  assert.equal(historyState(watch).rev, before.rev + 1, 'Only Reset advances the room revision');
+  assert.equal(watch.commands.length, edits, 'Camera gestures send no edit commands');
+  console.log('KUX08 shared campaign camera survives paused reload, resume and Edit');
 }

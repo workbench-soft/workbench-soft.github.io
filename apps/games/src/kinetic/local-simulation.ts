@@ -11,7 +11,7 @@ import { localRunStatus, type LocalSimulationContext } from './local-simulation-
 import { advanceLocalSimulation } from './local-simulation-driver.ts';
 import { dispatchLocalSimulation } from './local-simulation-transaction.ts';
 import { registerLocalInspection, refreshLocalInspection } from './inspection-local.ts';
-import { restoreRunView } from './view-storage.ts';
+import { restoreRunView } from './view-preferences.ts';
 import { onAppBackground } from './app-lifecycle.ts';
 
 export function createLocalSimulation(s: EditorState) {
