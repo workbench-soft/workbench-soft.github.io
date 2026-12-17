@@ -11,6 +11,7 @@
 - Kinetic displays the current mission name and 2D/3D indicator instead of a destructive mission picker in every editor layout; choose a different mission through the main menu.
 - Kinetic: wire motor gears and pulleys in 3D, with torque limits, coasting and snapshot recovery.
 
+- Kinetic: use the impact panel and weighted rocker switch in 3D. They signal from the angle of their hinge and return under their counterweight.
 - Kinetic: wire signal-controlled clutches in 3D. Light and heavy friction clutches slip above the configured belt torque.
 - Kinetic: connect meshing gears and open belts in 3D and transfer speed and load around tilted axles. Local 3D workshops can run designs saved in the portable backup format.
 

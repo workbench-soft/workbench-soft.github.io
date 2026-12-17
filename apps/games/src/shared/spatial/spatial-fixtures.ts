@@ -5,6 +5,7 @@ import { positionHash, restoreSpatialSnapshot, takeSpatialSnapshot } from './spa
 import { poweredRotorFixture, POWERED_ROTOR_CHECKPOINTS } from './spatial-powered-rotor-fixture.ts';
 import { transmissionFixture } from './spatial-transmission-fixture.ts';
 import { clutchFixture } from './spatial-clutch-fixture.ts';
+import { rockerFixture } from './spatial-rocker-fixture.ts';
 
 /** Ticks where every platform must report the same position hash (1 s, 10 s, 60 s). */
 export const DETERMINISM_TICKS = [60, 600, 3600] as const;
@@ -22,7 +23,6 @@ function lcg(seed: number) {
 
 const tilt = (r: () => number): Quat => normalQuat([(r() - 0.5) * 0.6, (r() - 0.5) * 0.6, (r() - 0.5) * 0.8, 1]);
 
-/** Fixture `n`: a floor, tilted ramps across the depth and falling bodies above them. */
 export function spatialFixture(n: number): Blueprint {
   const r = lcg(n * 7919 + 17);
   const parts: Part[] = [];
@@ -69,7 +69,6 @@ export function fixtureHashes(design: Blueprint, checkpoints: readonly number[] 
   return hashes;
 }
 
-/** Every fixture's hashes, keyed `fixture-<n>`: the value each platform must reproduce. */
 export function determinismReport(): Record<string, string[]> {
   return {
     ...Object.fromEntries(
@@ -95,5 +94,7 @@ export function determinismReport(): Record<string, string[]> {
     'fixture-powered-rotors': fixtureHashes(poweredRotorFixture, POWERED_ROTOR_CHECKPOINTS),
     'fixture-transmissions': fixtureHashes(transmissionFixture, POWERED_ROTOR_CHECKPOINTS),
     'fixture-clutches': fixtureHashes(clutchFixture('lightFrictionClutch', 'clock'), POWERED_ROTOR_CHECKPOINTS),
+    'fixture-impact-panel': fixtureHashes(rockerFixture('impactPanel'), [55, 100]),
+    'fixture-weighted-rocker': fixtureHashes(rockerFixture('rockerSwitch'), [55, 100]),
   };
 }

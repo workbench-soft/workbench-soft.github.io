@@ -28,6 +28,8 @@ You can wire supported blowers, magnets, repellers and motor wheels in the 3D wo
 
 Wire a switch to the laser in **Power** and aim the beam at a light sensor or solar panel. A mirror can redirect the beam into depth. Connect the receiver to the next part in the circuit.
 
+Place an **Impact panel** or **Weighted rocker switch** under a falling load. Aim the long arm at the load and align their depth. The output goes high when the panel tips past its threshold and drops low when its counterweight brings it back. Wire the output to a motor or a logic input.
+
 A switched gear or pulley uses the same wires. A high signal powers its axle. When the signal drops, the wheel coasts.
 
 ## Transfer rotation between axles

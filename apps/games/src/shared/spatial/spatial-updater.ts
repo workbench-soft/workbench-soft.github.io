@@ -5,6 +5,7 @@ import type { SpatialEntry } from './spatial-body.ts';
 import { spatialFieldUpdater } from './spatial-fields.ts';
 import { spatialPoweredMotorUpdater } from './spatial-powered-motors.ts';
 import { spatialLightUpdater } from './spatial-light.ts';
+import { spatialRockers } from './spatial-rockers.ts';
 import { spatialSignalUpdater } from './spatial-signals.ts';
 
 /** Update signals before forces, matching the planar tick order. */
@@ -15,11 +16,13 @@ export function spatialUpdater(
   colliders: Map<number, Body>,
   links: Link[],
 ) {
+  const rockers = spatialRockers(entries, items);
   const signals = spatialSignalUpdater(entries, items, links);
   const motors = spatialPoweredMotorUpdater(entries, items);
   const fields = spatialFieldUpdater(entries, items);
   const light = spatialLightUpdater(rapier(), world, entries, items, colliders);
   return () => {
+    rockers();
     signals();
     motors();
     fields();

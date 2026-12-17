@@ -42,7 +42,8 @@ const READY_LINKS = new Set<Link['type']>([undefined, 'weld', 'rope', 'wire', 'g
 
 export function spatialSupport(kind: Kind): SpatialSupport {
   const spec = PARTS[kind];
-  const contact = spec.signal === 'sensor' && !!spec.sensorMode && spec.rockAngle === undefined && !spec.remoteSensor;
+  const rocker = spec.rockAngle !== undefined;
+  const contact = spec.signal === 'sensor' && !!spec.sensorMode && !spec.remoteSensor;
   const circuit =
     isLogicGate(spec.signal) ||
     isStatefulSignal(spec.signal) ||
@@ -62,6 +63,7 @@ export function spatialSupport(kind: Kind): SpatialSupport {
   const supportedSignal = kind === 'sensor' || contact || circuit || actuator || timer || spec.light?.mode === 'sensor';
   const planned = PLANNED.find(([key]) => {
     if (supportedSignal && (key === 'signal' || key === 'sensorMode')) return false;
+    if (rocker && key === 'massOffsetX') return false;
     if (timer && key === 'timerTicks') return false;
     if (spec.light?.mode === 'sensor' && key === 'remoteSensor') return false;
     return spec[key] !== undefined && spec[key] !== false;
