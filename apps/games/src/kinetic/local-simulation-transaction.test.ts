@@ -4,12 +4,26 @@ import { simulationContext, deferred, localStep } from './local-simulation-test-
 import { captureLocalRun } from './local-run-recovery.ts';
 import type { ControlledLocalRun } from './local-run-record.ts';
 import { runClient } from './run-control-state.ts';
+import { LocalRun } from './local-run.ts';
+import { localRunProject } from './local-run-test-fixture.ts';
+import { rapierLoaded } from '../shared/spatial/rapier-load.ts';
 
 vi.mock('./save-status-ui.ts', () => ({ showSaveStatus: vi.fn<() => void>() }));
 vi.mock('./feedback-ui.ts', () => ({ updateFeedback: vi.fn<() => void>() }));
 vi.mock('./run-control-availability.ts', () => ({ updateRunAvailability: vi.fn<() => void>() }));
 
 describe('local simulation commits', () => {
+  it('loads Rapier for the first Step in a local spatial project without a renderer', async () => {
+    const draft = localRunProject();
+    draft.backup.design.space = 'spatial';
+    const context = await simulationContext(new LocalRun(draft));
+    expect(rapierLoaded()).toBe(false);
+    await commitLocalSimulation(context, localStep(context.run!));
+    expect(rapierLoaded()).toBe(true);
+    expect(context.run).toMatchObject({ tick: 1, phase: 'paused' });
+    expect(context.persisted?.checkpoint?.tick).toBe(1);
+  });
+
   it('publishes an exact Step only after its checkpoint commits and blocks overlapping actions', async () => {
     const context = await simulationContext(),
       wait = deferred<ControlledLocalRun>();
