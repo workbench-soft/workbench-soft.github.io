@@ -1,6 +1,6 @@
 # Kinetic — завершение мобильного игрового опыта
 
-Статус: OPEN. Спецификация продолжения от 2026-12-14 AEDT.
+Статус: PARTIAL. Спецификация продолжения от 2026-12-14 AEDT.
 Приоритет: P0 для KUX07–KUX10, P1 для дополнительных удобств KUX11.
 Родители: [KUX01–KUX06](mobile-ux.md), W01, W07, W11 и W15
 [основного roadmap](../kinetic-studio.md). Эти ID декомпозируют оставшиеся
@@ -8,25 +8,12 @@
 
 ## 1. Исходное состояние и границы
 
-Срез исходников: `d586704a1229fe531133389a4f170d7acb6ee519`. В main уже есть компактный
-выбор деталей с остатками, раскрываемые цели, кнопки с иконками,
-однопальцевое размещение, увеличенный захват, начальное кадрирование
-плоской миссии и единая Run/Pause. Основные изменения: [#1982](https://github.com/workbench-soft/workbench-soft.github.io/pull/1982),
-[#1984](https://github.com/workbench-soft/workbench-soft.github.io/pull/1984),
-[#1987](https://github.com/workbench-soft/workbench-soft.github.io/pull/1987),
-[#1992](https://github.com/workbench-soft/workbench-soft.github.io/pull/1992)
-и [#1993](https://github.com/workbench-soft/workbench-soft.github.io/pull/1993).
-
-Подтверждённый исторический срез `255732ab780e4b4966d15cda7b7741bee6d31f37`:
-[Games 49220804417](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49220804417)
-прошёл проверки и deploy; [mobile-ux job 151421754703](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49220804401/job/151421754703)
-прошёл. В том же browser quality run не прошли editor, authoring и
-collaboration; [W04 engines 49220804395](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49220804395)
-не прошёл на Firefox и WebKit. Это исторические результаты, не утверждение
-о текущих регрессиях. Перед реализацией сверить свежие main, активные PR,
-проверки и фактическую ревизию Games в production. Не переписывать
-работающие функции. Открытый на момент сверки PR #1854 требует проверки
-пересечения и владельца перед изменением тех же файлов.
+В main реализованы выбор деталей с остатками, раскрываемые цели,
+кадрирование, сенсорное редактирование, контекстная панель и Run/Pause.
+Отметки ниже относятся к указанным сценариям. Проверки на телефонах
+и независимый игровой тест остаются открытыми.
+[История изменений, сбоев и повторных запусков](https://github.com/workbench-soft/workbench-soft.github.io/blob/fbea2def73f51e3417cb3867c6e0c0c661bc0fbe/specs/kinetic-studio/mobile-ux-follow-up.md)
+сохранена отдельно.
 
 Цель — дать человеку построить и исправить механизм на телефоне без борьбы
 с редактором. Не расширять кампанию, физику, сетевые режимы и каталог.
@@ -53,9 +40,10 @@ collaboration; [W04 engines 49220804395](https://github.com/workbench-soft/workb
       операций по действующей политике и общий command pipeline. Один жест —
       не более одной правки. Undo/Redo работают так же, как из Inspector.
       Не создавать альтернативный обработчик удаления или хранилище выделения.
-- [ ] При открытии свойств фокус переходит к нужному контролу; после
+- [x] При открытии свойств фокус переходит к нужному контролу; после
       закрытия возвращается в осмысленное место без потери выделения.
-      Клавиатурные и экранно-дикторские эквиваленты обязательны.
+      Проверить клавиатурное управление.
+- [ ] Проверить те же действия с TalkBack и VoiceOver.
 
 Точки входа: `Workbench.tsx`, `part-actions-ui.ts`,
 `part-action-model.ts`, `selection-action-model.ts`,
@@ -69,6 +57,23 @@ off-screen, locked, viewer, multi-select, pending edit и одновременн
 изменение комнаты. Ни одна команда не должна затрагивать новую деталь
 из-за устаревшего callback. Поле остаётся доступно.
 
+### KUX07 — управление касанием и фокус
+
+- [x] После установки рампы панель действий оставляет старт и приёмник
+      видимыми. Проверка сравнивает границы панели и обеих меток сцены
+      на 320×568, 390×844 и 844×390. Права, групповой выбор и прерывания
+      проверяют тесты `context-tool-model` и `context-tool-actions`.
+
+- [x] В общей комнате повернуть деталь на 15° вправо касанием и влево
+      клавишей Enter. После каждого поворота Undo восстанавливает чертёж.
+      После удаления проверить Undo → Redo → Undo вплоть до состава связей.
+      На каждое действие приходится одна команда и одна ревизия.
+
+- [x] В компактном интерфейсе проверить касания поворота, свойств, удаления
+      и отмены. При открытии свойств фокус переходит к точным настройкам,
+      после Escape возвращается на кнопку инспектора. Проверка в браузере
+      не закрывает приёмку с TalkBack и VoiceOver.
+
 ## 3. KUX08 — Первая миссия и непрерывность сенсорного редактирования (P0)
 
 - [x] Добавить отдельный E2E именно для первой миссии кампании по маршруту
@@ -78,11 +83,12 @@ off-screen, locked, viewer, multi-select, pending edit и одновременн
       и доступную деталь получать из актуального campaign fixture; не
       подменять сценарий произвольной sandbox или relay-миссией.
 - [ ] При касании выбранной для размещения детали видна привязка, при
-      перемещении она следует за пальцем без скачка; отпускание над разрешённой
+      перемещении она следует за пальцем без скачка. Проверить на телефоне.
+- [x] Отпускание над разрешённой
       точкой сохраняет ровно одну команду. Для уже добавленной детали
       отпускание сохраняет новую позу, а не только перемещает ghost.
       Проверять до/после подтверждения записи, перезагрузки и Undo/Redo.
-- [ ] Промах/недопустимое место не расходует запас; пользователь видит
+- [x] Промах/недопустимое место не расходует запас; пользователь видит
       причину и может повторить попытку без открытия каталога. Тестировать
       изменение только высоты viewport во время gesture, изменение ширины,
       второй палец, pointercancel, lost capture, выход за поле, нажатие на
@@ -93,101 +99,57 @@ off-screen, locked, viewer, multi-select, pending edit и одновременн
       целей интерфейса, уведомления и кнопок. Запас уменьшается на единицу.
       Описание не расходует запас. Отмена следующего размещения одним
       касанием сохраняет остаток, чертёж и ревизию.
-- [ ] Проверить точность захвата соседних и заблокированных деталей,
+- [x] Проверить точность захвата соседних и заблокированных деталей,
       сохранение предпочтений каталога.
-- [ ] Run/Pause/Resume, Edit/Reset и возврат из фонового режима сохраняют
+- [x] Run/Pause/Resume, Edit/Reset и возврат из фонового режима сохраняют
       проект и ожидаемую позицию камеры. Проверять локальную кампанию и
       существующую совместную комнату отдельно; не менять progression rules.
+- [ ] Повторить на телефоне с системным переключением приложений.
 
 Сценарий KUX05 остаётся дополнительным обязательным gate. Точки входа:
 `pointer-touch.ts`, `pointer-edit.ts`, `part-drag.ts`,
 `viewport-touch-resize.ts`, `placement-action.ts`, `part-hit.ts`,
 `MissionPartRail.tsx`, `kinetic-mobile-ux-edit-loop.ts`.
 
-Первый срез KUX08: начальная привязка ghost к касанию, завершение переноса
-по координатам отпускания и отмена захваченного touch над панелью.
-Добавлен отдельный Chromium E2E `kinetic-first-campaign-touch.ts` в
-существующий shard `mobile-ux`: вход из главного меню, первая миссия из
-fixture, описание без правки, drag/release, отмена, сохранение, reload и
-Undo/Redo ([#1997](https://github.com/workbench-soft/workbench-soft.github.io/pull/1997), `af17086a`).
-Отдельный сценарий `kinetic-first-campaign-local.ts` использует обычный
-маршрут локальной кампании при эмуляции признака offline, настоящий IndexedDB,
-проверяет отсутствие записи до release, отмену и повтор после отпускания над
-панелью, перемещение, Run/Pause/Resume/Reset и reload без room socket.
-Это не проверка офлайн-доставки ресурсов или физического устройства.
-В отдельном Chromium reproduction быстрый drag по canvas с
-`touch-action: none` подавлял следующий native click (0/12); отмена только
-cancelable legacy touchmove на canvas сохранила pointer events и дала 12/12
-одиночных активаций. Исправление ограничено плоским canvas, сценарий
-первого Play tap после сохранённого переноса остаётся обязательным без retry.
-Обе проверки первой миссии прошли после #2023 в
-[mobile-ux 151506276287](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49246688530/job/151506276287)
-и [mobile-ux 151506344365](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49246709859/job/151506344365):
-совместное размещение/перенос/reload/Undo/Redo и локальный Play/Pause/Resume/Reset.
-Общий shard остаётся красным на прежнем сценарии KUX05: проверка точки
-захвата после pinch и выбор исходного порта. KUX05 теперь ждёт кадры
-перестройки панели до и после Reset View, заново вычисляет координаты после
-pinch и проверяет реальные DOM hit targets перед жестами. Проверки команд,
-ревизий, сохранённого чертежа и Undo сохранены. Это проверка гипотезы
-об устаревшей геометрии теста; возможное перекрытие после стабилизации
-остаётся ошибкой, а не исключением из приёмки. Новый CI ещё не подтверждён.
+Проверки первой миссии в Chromium используют реальный IndexedDB
+для локального проекта и отдельную приватную комнату локального Worker.
+В [mobile-ux](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49966092226/job/154012745212)
+прошли перенос, сохранение после отпускания, reload, Undo/Redo, отмена
+при смене ширины, втором касании и потере захвата. При обрыве связи
+и отклонении устаревшей команды новая попытка использует актуальную ревизию.
+После переноса Play должен сработать с первого касания.
 
-На [mobile-ux 151510397899](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49247911449/job/151510397899)
-после #2026 обе проверки первой миссии снова прошли. В KUX05 начальная
-точка переноса доступна; конечную перекрывает уведомление об отмене pinch.
-Проверка выбирает одну из близких свободных точек с запасом от края
-HUD, сохраняет строгую проверку начальной точки и подтверждает изменение
-позы именно этой детали. Отдельно первая миссия теперь проверяет
-отпускание перемещаемой детали над кнопкой Parts: без открытия панели,
-команды, изменения ревизии или ложного Undo; повторный перенос обязателен.
-Это новые проверки, их прохождение на main ещё не подтверждено.
+Ближайшую деталь и повёрнутые границы проверяет `part-hit.test.ts`.
+В первой локальной миссии на четырёх компактных размерах (ru/en)
+у заблокированного шара доступны свойства, поворот и удаление запрещены,
+ревизия не меняется. Сохранение настроек проверяет
+[сценарий каталога](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49966092226/job/154012745553).
 
-На [mobile-ux 151543880755](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49257823988/job/151543880755)
-и [mobile-ux 151545353758](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49258253413/job/151545353758)
-прошёл весь shard, включая обе проверки первой миссии и KUX05 на пяти
-размерах viewport. Добавлено отдельное изменение ширины и только высоты
-во время нативного drag в первой миссии: при изменении ширины видна причина
-отмены, состояние чертежа, ревизия и история не меняются; при изменении
-высоты до release нет команды, после release ровно одна сохранённая
-правка. Reload/Undo/Redo проверяются после неё. Этот сценарий прошёл на
-[`270dcd47`, mobile-ux 151547515609](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49258890497/job/151547515609),
-вместе с KUX05 на пяти размерах viewport; Games, W04 browser engines,
-Pages и [production HTTP smoke](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49258890466/job/151550091272)
-подтвердили ту же ревизию. Остальные browser shards ещё не все зелёные.
+### KUX08 — возврат в локальную миссию
 
-В первой миссии добавлена проверка реальной потери pointer capture через
-DOM `releasePointerCapture` при нативном переносе. Наблюдается событие
-`lostpointercapture`, затем продолжается жест и выполняется release.
-Проверяются отсутствие команды, новой ревизии, изменения чертежа и
-ложного Undo, затем обязателен успешный свежий перенос. Проверка нового
-теста подтверждена на [`8e084f9b`, mobile-ux 151553413077](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49260630951/job/151553413077);
-весь KUX05 также зелёный.
+- [x] После запуска симуляции заморозить страницу Chromium и вернуть её
+      в активное состояние. Проверить паузу, сохранённый чертёж и контрольную
+      точку в IndexedDB. После перезагрузки продолжить ту же попытку и
+      вернуться к редактированию без новой ревизии чертежа.
 
-Сетевой сценарий использует ту же приватную комнату первой миссии после
-reload, без подмены ответов Worker: WebSocket закрывается во время
-удержания детали, после release проверяется возвращение того же
-участника, прежний чертёж, история, отсутствие replay и свежий перенос.
-Затем исходный edit удерживается до реальной правки второго участника.
-Worker должен отклонить устаревший edit, не менять чужую ревизию и не
-создавать Undo; новый touch отправляет новый commandId с текущей
-ревизией. Оба сетевых сценария и весь mobile-ux прошли на
-[`d71c2701`, job 151555823809](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49261344521/job/151555823809).
-На [`da58baa5`, job 151645071913](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49287244000/job/151645071913)
-сетевые сценарии снова зелёные, но новый gate KUX05 (из #2066) выявил
-лишнюю высоту узкого ряда на 320 px. Пустые placement/context mount
-больше не занимают место; flex-basis соединения использует минимальный
-токен кнопки, доступная ширина распределяется без уменьшения touch target.
-Тест проверяет прямоугольники всех пяти основных кнопок, одну строку,
-отступы 8 px, доступность соединения и отдельный контекстный dock, если
-он нужен. Новая проверка требует прохождения CI.
+- [x] В первой локальной миссии сместить и увеличить сцену двумя пальцами.
+      После заморозки, перезагрузки на паузе, продолжения и возврата
+      в редактор центр и масштаб совпадают с выбранными до паузы.
+      На `cb408aa` масштаб падал с 2,31 до 1,15. В исправленной локальной
+      сборке Chromium сохранил масштаб 2,31 и обе координаты центра.
 
-Исполнение CI, оставшиеся прерывания, каталог и мобильная приёмка — OPEN.
+Сценарий сохранения чертежа прошёл в Chromium на локальной сборке и на опубликованной версии
+`b1c1c379ec9ecb25cf0e01630f12b04c3f94a202`. Проверка на физических устройствах остаётся открытой.
 
-KUX10: браузерная проверка каталога явно раскрывает полный каталог через
-заголовок компактной панели, проверяет скрытие вторичных настроек при
-сворачивании и сохранение раскрытого состояния при смене ширины. Это
-устраняет устаревшее предположение теста о доступности полного каталога
-в быстром режиме; прохождение новой ревизии остаётся обязательным.
+### KUX08 — камера в общей комнате
+
+- [x] В первой миссии увеличить и сместить сцену двумя пальцами, запустить
+      симуляцию и перезагрузить страницу на паузе. Продолжить ту же попытку
+      и вернуться в редактор. Центр и масштаб сохраняются, чертёж не меняется.
+      Жест не отправляет команд редактирования. Только Reset повышает
+      ревизию комнаты на единицу.
+- [x] Для участника без сохранённого вида этой попытки вписать миссию
+      при подключении. Возврат в редактор сохраняет его ручной масштаб.
 
 ## 4. KUX09 — Производительность на реальном мобильном устройстве (P0)
 
@@ -224,21 +186,35 @@ headless smoke доказательством комфортного FPS.
       профиль и следующий шаг. Не снижать пороги или исключать неудобные
       fixtures ради зелёного CI.
 
-Подготовка измерений: существующий GPU benchmark расширен сырыми выборками
-render/readback, отдельными интервалами RAF, повторными измерениями и
-режимом запуска на физическом устройстве. [Протокол KUX09](../../apps/games/docs/kinetic-render-quality.md#kux09-comparable-device-frame-evidence).
-Это диагностический инструмент, не замер production gameplay.
-[Run 49236903722](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49236903722)
-прошёл 75 тестов и проверку GPU lifecycle; [сырые данные](../../apps/games/docs/evidence/kinetic-kux09-render-9b388078.json)
-для 240 деталей сохранены (один повтор, SwiftShader, 4× CPU throttle,
-`9b388078b153779105b671ec6748abb9b86cb0e6`). CI запускает три
-повтора на 30/100/240 деталях; новый результат ещё не получен.
-В существующем Chromium mobile-ux smoke трижды повторяется local-сценарий
-первой миссии: launch-to-ready, touch move-to-confirmed-save, warm reload,
-сырые Event Timing и Long Tasks. Это наблюдаемые driver timings, не
-физический input-to-visible/INP или 4G startup; результат CI ещё не получен.
-Физические профили, before/after, production gameplay и оптимизации по
-измеренным причинам остаются OPEN.
+### KUX09 — результаты CI
+
+[Исходные замеры dd3e4f35](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49921836754/job/153862235952)
+и [повтор fbea2def](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49965834685/job/154011915610)
+содержат сырые выборки. Chromium 159.0.8154.6, SwiftShader, CPU ×4,
+390×844, DPR 3, catalogue-order-v1. Для каждой пары качества и масштаба
+взята медиана трёх p95 по 60 кадров. Из 18 комбинаций две вышли за порог
+роста 10% по интервалу кадров или времени рендера с чтением буфера.
+
+| Детали, качество, вид | Интервал RAF p95, мс  | Рендер и чтение p95, мс |
+| --------------------- | --------------------- | ----------------------- |
+| 30, high, fit         | 83,4 → 100,0 (+19,9%) | 78,6 → 95,3 (+21,2%)    |
+| 100, low, fit         | 50,1 → 66,6 (+32,9%)  | 52,7 → 52,8 (+0,2%)     |
+
+В 15 из 18 режимов повторный интервал RAF превышает 33,3 мс.
+Для 240 деталей даже при low он составляет 116,7 мс в обоих видах.
+Повторить два отклонения на одном устройстве по [протоколу](../../apps/games/docs/kinetic-render-quality.md#kux09-comparable-device-frame-evidence).
+Для 100 деталей отдельно проверить планирование кадров, поскольку время
+рендера почти не изменилось. Причина по двум разным CI-запускам не установлена.
+
+[Первая миссия fbea2def](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49965834665/job/154011915786)
+в трёх свежих контекстах Chromium, медиана / p95 в мс по KUX09_FIRST_CAMPAIGN_PROFILE:
+
+- от выбора до готовности — 389,20 / 396,02;
+- от переноса до подтверждённой записи — 159,91 / 162,10;
+- от перезагрузки до готовности — 264,62 / 265,87.
+
+Замеры включают ожидание Playwright и локальный Worker. По ним нельзя
+подтвердить INP, отклик до первого видимого кадра, запуск на 4G или FPS телефона.
 
 ## 5. KUX10 — Реальная приёмка и публикация (P0)
 
@@ -276,41 +252,34 @@ KUX10: переход из кампании к сохранённым черте
 нарушении target-size дополнительно фиксируются clipping ancestors,
 точки hit-test и скриншот. Полная приёмка остаётся OPEN.
 
-### KUX10 — browser matrix and release blockers, 2026-12-15
+### KUX10 — проверенные ревизии
 
-- Revision `92e3b1f5fc2e9b159fe64953509802dce6ba7b82`:
-  [all five Chromium shards](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49434389965)
-  and [Firefox/WebKit](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49434389838)
-  passed. Authoring and collaboration, including the existing axe gate,
-  are green on that revision; this is not proof for a later source.
-- Main [Games 49472322030](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49472322030)
-  failed on `99177696`: 6140 passed, 4 failed, 1 skipped; deployment skipped.
-  [#2279](https://github.com/workbench-soft/workbench-soft.github.io/pull/2279)
-  pins the previously published spatial IDs and fixes an internal error code.
-  [#2280](https://github.com/workbench-soft/workbench-soft.github.io/pull/2280)
-  adds 168 missing keys per language to all nine mission catalogues, using
-  identical original briefs and hints plus localized exact-route titles.
-  Existing translations and tests are retained.
-- New acceptance source `1aa5686e63a3d2aad8266f0fbc561b8a53fd078b`:
-  [Games](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49473594333),
-  [browser matrix](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49473594390)
-  and [Firefox/WebKit](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49473594374)
-  were started; final results and exact release marker are not yet verified.
-  Earlier successful [Games deploy](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49258890466/job/151550091272)
-  verified HTTP release `270dcd47712687301abb6ed6741472f805aaf324`.
-  No standalone AutoHeal workflow is present in this repository; external
-  AutoHeal execution evidence is not available in the connected GitHub view.
-- Physical Android/iOS, TalkBack/VoiceOver, real-device measurements,
-  independent C02 first-mission playtest and final screenshot review remain
-  open. No checkbox is closed solely by the earlier automated pass.
-
-Visual review of all ten images in
-[artifact 16848202595](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49473594390/artifacts/16848202595)
-on `1aa5686e` found a clipped lower context toolbar row at 844×390
-(`w07-kux-context-844x390.png`), despite the centre-hit test passing.
-Include the suggestion rail in measured context blockers, invalidate on rail
-resize and assert whole-toolbar clearance. Fresh visual evidence is required;
-this does not close physical or independent playtest acceptance.
+- На `0abcd62763b7ae1e1a0e5c244f5e9c4d26684bdd` прошли все пять
+  [сценариев Chromium](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49966092226),
+  [Firefox и WebKit](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49966092143),
+  [Games и публикация](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49966092267).
+  На опубликованной ревизии проверены три касания, остаток деталей,
+  заморозка страницы, перезагрузка на паузе и возврат в редактор.
+- На `fbea2def` просмотрены снимки панели при 844×390 и размещения
+  рампы при 390×844. Старт и приёмник видны. На опубликованной версии
+  в Chromium с уменьшенным движением на ru/en при 320×568, 390×844,
+  768×1024 и 844×390 axe не нашёл нарушений в пяти состояниях
+  от начала миссии до точной настройки. Проверены правка позиции и угла
+  без перетаскивания, поворот клавиатурой и возврат фокуса.
+- После [#2549](https://github.com/workbench-soft/workbench-soft.github.io/pull/2549)
+  и [#2550](https://github.com/workbench-soft/workbench-soft.github.io/pull/2550)
+  [Games deploy](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49967712220/job/154018413037),
+  release.json и метка страницы совпали на `5d38b3c0f2021e40f6871c26417a337d65564dab`.
+  На продакшене в локальной кампании прошли три касания и отмена.
+  При 200% и 400% в Chromium проверены раскрытие целей, доступность
+  сброса и запуска, отсутствие горизонтальной прокрутки и проверка axe.
+  При уменьшении окна с 390×844 до 390×360 видны поиск и закрытие
+  каталога, фокус остался в поле поиска.
+  [Проверки браузеров этой ревизии](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49967712143)
+  учитываются отдельно от предыдущей полной матрицы.
+- Отдельного результата AutoHeal в GitHub нет. Для ручной приёмки
+  остаются физические устройства, TalkBack/VoiceOver и независимый C02.
+  Проверка нагрузки и восстановления живых комнат идёт отдельно по W15.
 
 ### KUX10 — automated release gate, 2026-12-16
 
@@ -339,27 +308,24 @@ this does not close physical or independent playtest acceptance.
   The remote HTTP smoke returned release `9300b47151aa047ee86c4f0fd19076cbf9408083` at
   `https://games.workbench-soft.com`, matching the browser and Games checks.
   This deploy verification did not open live rooms.
-- **Remaining gates:** AutoHeal is external and its execution is not visible in GitHub.
-  Physical Android/iOS, assistive technology, real-device measurements,
-  independent C02 first-mission playtest, final screenshot review (including
-  the 844×390 toolbar) and production 2/4/12 load/recovery remain open.
-  Recheck the automated gate after relevant runtime changes; do not close KUX10 or W15.
+  This historical run predates the mobile changes above.
 
 ## 6. KUX11 — Дополнительная эргономика (P1)
 
 Брать после KUX07–KUX10 и только при подтверждённой необходимости
 наблюдениями. Не раздувать интерфейс.
 
-- [ ] До двух рядов управляющих кнопок в компактном режиме, включая
+- [x] До двух рядов управляющих кнопок в компактном режиме, включая
       контекстные действия, если они находятся в общей панели. Редкие
-      команды — в явном меню. Частые действия доступны одной рукой.
+      команды — в явном меню.
       Убирать визуальные дубли, но не отключать функцию и не превращать
       основные действия в скрытые длинные жесты.
+- [ ] Проверить доступность частых действий одной рукой.
 - [ ] Проверить понятность статусов: ошибка размещения, потеря связи,
       ожидание сохранения и результат симуляции. Убирать только дубли
       успешных/технических статусов; блокирующая причина и доступное
       восстановление остаются видимыми. Сообщения не закрывают точку захвата.
-- [ ] Проверить наличие простого без-drag пути (выбор и tap-to-place,
+- [x] Проверить наличие простого без-drag пути (выбор и tap-to-place,
       точное положение/поворот через доступные контролы). Улучшать только
       обнаруженные пробелы; не дублировать имеющийся Inspector.
 
@@ -369,6 +335,12 @@ this does not close physical or independent playtest acceptance.
 - `kinetic-mobile-ux-edit-loop.ts` exercises tap-to-place without dragging across the compact viewport matrix. Existing `placement-preview.test.ts`, `feedback-model.test.ts`, `save-status.test.ts` and `delivery-check-feedback.test.tsx` cover placement rejection reasons, connection state, pending/confirmed saves and simulation delivery outcomes.
 - The context-positioner already treats `#notice` as a blocker; regression tests now assert that visible placement/recovery notices are collected as blockers and that the context toolbar avoids them.
 - These are automated checks, not evidence of comfortable one-hand reach on a physical phone or clear copy to a new player. Physical Android/iOS, assistive technology, independent playtest, status-copy usability review and full KUX10 acceptance remain OPEN; KUX11 stays PARTIAL.
+
+### KUX11 — сброс локальной миссии
+
+- [x] На 320×568, 390×844 и 844×390 проверить, что сообщение о локальном
+      сохранении, кнопка сброса миссии и управление симуляцией не перекрываются.
+      После отмены сброса чертёж и его ревизия остаются прежними.
 
 ## 7. Дизайн и работа агентов
 
@@ -403,120 +375,3 @@ Workbench Soft Design Foundation. Срез для планирования:
   Не менять unrelated behavior. Смержить готовый PR с head guard и
   соблюдением обязательных protections, не ждать optional CI.
   После merge проверить main, AutoHeal и production по канону.
-
-Эта спецификация задаёт работы и критерии, но не заявляет о реализации,
-текущем FPS или подтверждённой доступности на физическом устройстве.
-
-### KUX07 — implementation slice
-
-Компактные плоские и пространственные мастерские используют контекстную панель с поворотом, удалением, свойствами и закрытием. Действия проходят через общую проверку выделения, ревизии и сохранения; в 3D используется существующая проверка пространственной позы. При отсутствии места или выходе детали за экран панель переносится в док вне поля. Во время жеста док сохраняет размеры, но скрывает команды. Статус: реализация в main (#2002, #2005, #2013). #2013 уточняет защиту от смены выделения после подтверждения удаления и возврат фокуса при быстром закрытии Inspector. Добавлены тесты устаревших действий и доступности; полная приёмка на физических устройствах и production остаётся открытой.
-
-KUX07 / KUX05 — у плавающей панели координаты заданы в CSS-пикселях.
-На 320×568 пять кнопок помещаются в один ряд с интервалом 8 px.
-После Reset проверять касанием деталь и конечную точку переноса.
-
-KUX05 — на 844×390 после размещения проверяются и касание реле, и доступность Play.
-
-### KUX07 — browser evidence, 2026-12-14 AEDT
-
-В main смержены также [#2025](https://github.com/workbench-soft/workbench-soft.github.io/pull/2025),
-[#2030](https://github.com/workbench-soft/workbench-soft.github.io/pull/2030),
-[#2033](https://github.com/workbench-soft/workbench-soft.github.io/pull/2033):
-контекстные действия закрываются при смене инструмента, короткие уведомления
-не блокируют поле, редкие команды камеры не перекрывают цели миссии.
-
-На ревизиях `73859f6c381164bd4a9480ec41d5753a9cf2b9e0` и
-`c8567be6af9ccd3149a459668d8b7d6316106d16` прошёл полный mobile-ux:
-[первый прогон](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49249410444/job/151515419791),
-[повторный прогон](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49250269722/job/151518280631).
-На 320×568, 390×844 и 768×1024 контекстные действия в одном ряду,
-на 844×390 — в двух; измеренный минимальный интервал 8 CSS px.
-1280×800 сохраняет Desktop Inspector. Проверки поворота, удаления,
-свойств, отмены действия и сохранения выделения входят в сценарий.
-Скриншоты сохранены в artifact 16733576219 повторного прогона;
-визуальная проверка этих файлов вручную не подтверждена.
-
-Статус: browser mobile-ux PASS; не считать полной приёмкой. Отдельный
-[authoring job](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49249410444/job/151515419139)
-зафиксировал сбой маршрута Tab к Undo в desktop rail. Проверки на физических
-устройствах, итоговый Games deploy и production остаются открытыми.
-
-### KUX08 — first-campaign second-pointer cancellation regression (2026-12-15)
-
-The existing Chromium touch E2E MUST additionally start a native captured
-touch drag on a placed part in the **actual first campaign mission**, then
-introduce a second finger over a reachable board target and release both
-fingers. The action MUST remain cancelled: zero extra server edit commands,
-no blueprint/revision changes, no new Undo entry and no stock consumed.
-It MUST retain the ordinary single-finger movement, reload and Undo/Redo
-acceptance immediately afterward. The scenario SHOULD use the existing
-Playwright CDP touch helper and board hit-testing rather than synthetic
-pointer events. This is an automated first-campaign coverage slice, not
-physical multitouch or independent acceptance.
-
-### KUX08 — first-campaign multitouch regression verified (2026-12-15)
-
-[PR #2294](https://github.com/workbench-soft/workbench-soft.github.io/pull/2294)
-merged to main as `fd8c5e5c3a1ecab347faa7e102c5ac81aa3e3893`.
-The [Kinetic mobile-ux browser shard](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49508999134/job/152418507300)
-passed a native second-finger interruption on the real first campaign
-fixture. Its log confirms no new edit command, revision, blueprint or Undo
-entry, followed by successful lost-capture, orientation/height resize,
-normal touch movement, reload, history, disconnect and rejected-command cases.
-
-The [complete Kinetic browser matrix](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49508999134),
-[Firefox/WebKit W04](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49508999131),
-[Games Checks and Worker deployment](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49508999073)
-and [Pages](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49508999051)
-all passed for that source SHA. This MUST be treated as a verified **automated
-KUX08 interruption slice**, not as physical iOS/Android multitouch acceptance,
-independent first-user testing or completion of the remaining KUX07–KUX10 gates.
-
-### KUX08 — возврат в локальную миссию
-
-- [x] После запуска симуляции заморозить страницу Chromium и вернуть её
-      в активное состояние. Проверить паузу, сохранённый чертёж и контрольную
-      точку в IndexedDB. После перезагрузки продолжить ту же попытку и
-      вернуться к редактированию без новой ревизии чертежа.
-
-- [x] В первой локальной миссии сместить и увеличить сцену двумя пальцами.
-      После заморозки, перезагрузки на паузе, продолжения и возврата
-      в редактор центр и масштаб совпадают с выбранными до паузы.
-      На `cb408aa` масштаб падал с 2,31 до 1,15. В исправленной локальной
-      сборке Chromium сохранил масштаб 2,31 и обе координаты центра.
-
-Сценарий сохранения чертежа прошёл в Chromium на локальной сборке и на опубликованной версии
-`b1c1c379ec9ecb25cf0e01630f12b04c3f94a202`. Проверка на физических устройствах остаётся открытой.
-
-### KUX08 — камера в общей комнате
-
-- [x] В первой миссии увеличить и сместить сцену двумя пальцами, запустить
-      симуляцию и перезагрузить страницу на паузе. Продолжить ту же попытку
-      и вернуться в редактор. Центр и масштаб сохраняются, чертёж не меняется.
-      Жест не отправляет команд редактирования. Только Reset повышает
-      ревизию комнаты на единицу.
-- [x] Для участника без сохранённого вида этой попытки вписать миссию
-      при подключении. Возврат в редактор сохраняет его ручной масштаб.
-
-### KUX07 — управление касанием и фокус
-
-- [x] После установки рампы панель действий оставляет старт и приёмник
-      видимыми. Проверка сравнивает границы панели и обеих меток сцены
-      на 320×568, 390×844 и 844×390. Права, групповой выбор и прерывания
-      проверяют тесты `context-tool-model` и `context-tool-actions`.
-
-- [x] В общей комнате повернуть деталь на 15° вправо касанием и влево
-      клавишей Enter. После каждого поворота Undo восстанавливает чертёж.
-      После удаления проверить Undo → Redo → Undo вплоть до состава связей.
-      На каждое действие приходится одна команда и одна ревизия.
-
-- [x] В компактном интерфейсе проверить касания поворота, свойств, удаления
-      и отмены. При открытии свойств фокус переходит к точным настройкам,
-      после Escape возвращается на кнопку инспектора. Проверка в браузере
-      не закрывает приёмку с TalkBack и VoiceOver.
-
-### KUX11 — сброс локальной миссии
-
-- [x] На 320×568, 390×844 и 844×390 проверить, что сообщение о локальном
-      сохранении, кнопка сброса миссии и управление симуляцией не перекрываются.
-      После отмены сброса чертёж и его ревизия остаются прежними.
