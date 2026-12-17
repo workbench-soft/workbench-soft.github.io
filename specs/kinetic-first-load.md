@@ -12,7 +12,7 @@
 - **Risks** a language file that fails to load leaves English on screen. Search
   by a part's name in another language needs its own small file.
 - **Now** the menu takes 207 KB, inside the budget. The workshop takes 378 KB.
-- **Next** the size check stops growth. The mission data, 77 KB, is what keeps the workshop over the budget.
+- **Next** LOAD4 loads the mission data, 78 KB, when a mission, a room or the campaign map needs it. The free workshop then starts at about 280 KB.
 
 ## Scope and non-goals
 
@@ -92,10 +92,46 @@ Turned down:
 - **One file per language and screen** it saves about 40 KB for non-English
   menu visitors. It stays open as a later step if LOAD2 misses the budget.
 
+## LOAD4: mission data on demand
+
+Measured on `a4c7d32e`: the workshop loads 373 KB. The two mission data files
+take 78 KB of it (`machine-authored-public.json` 50 KB,
+`machine-curated-campaign.json` 28 KB); with the V2 generator that hangs off
+them, 93 KB. The free workshop reads none of it before a person opens a mission.
+
+- **Client build only** a Vite plugin, `scripts/kinetic-mission-data.ts`,
+  replaces the two JSON imports with lists of the same length and no entries.
+  The Worker, the tests and the scripts keep the full files.
+- **Fill in place** `src/kinetic/mission-data.ts` imports the real files on
+  demand and writes each entry into those lists, so the 25 modules that read
+  them keep their code. Lookups built from the lists at load time (the mission
+  map in `machine-curated-campaign.ts`, titles in `mission-level-text.ts`,
+  templates in `machine-generated-public.ts`, counts in the menu) build on
+  first use instead.
+- **Valid levels** the length is known at once, so `isLevel` and the record
+  decoders accept a stored mission before the entries arrive.
+- **Gates** the two places that set the room's level wait for the data first:
+  a room snapshot (`room-state.ts`, through the message queue in
+  `connection-message.ts`, which keeps message order) and a local project
+  (`local-editor-state.ts`). The campaign map waits inside its dialog. The
+  menu waits before it mounts, as it lists missions.
+- **Free workshop** starts without the data and loads it in the background 2
+  seconds after start, then refreshes the mission picker and part notes.
+- **Failure** a failed load shows "Missions could not load. Check your
+  connection." in all 9 languages and tries again on the next room message or
+  click. The free workshop keeps working.
+
+Turned down:
+
+- **A file per mission** remixes and power labs are built from the authored
+  list, and the campaign map needs every title, so most pages need the whole
+  list anyway.
+- **Async lookups** `getLevel` has about 60 callers in the client, the Worker
+  and the tests; turning it async is a far larger change for the same bytes.
+
 ## Acceptance and verification
 
-- **Budget** the menu and the workshop each load at most 300 KB of gzip
-  JavaScript in English, or this spec states the measured gap and its cause.
+- **Budget** the menu and the workshop each load at most 300 KB of gzip JavaScript in English, or this spec states the measured gap and its cause. LOAD4 measures the free workshop; a mission adds the mission data file.
 - **Language** a production build in Russian and Japanese shows no English
   where the old build showed a translation.
 - **Failure** with the language file blocked, the menu opens in English.
@@ -121,13 +157,24 @@ Turned down:
       LOAD2. Paths: `apps/games/scripts/`, `package.json`. Acceptance: a limit set
       below the measured size fails the build with the screen and both numbers.
       Tests: script test. State: verified, [Games run 49986852492](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49986852492) built with the check on `a4c7d32e` (#2568). Evidence: `scripts/kinetic-first-load-budget.ts` runs in `pnpm build`; limits menu 300 KB, workshop 385 KB; build measured 206.7 KB and 378.0 KB.
+- [ ] LOAD4: the mission data loads when a mission, a room snapshot, a local
+      project or the campaign map needs it. Depends on: LOAD3. Paths:
+      `scripts/kinetic-mission-data.ts`, `astro.config.mjs`,
+      `src/kinetic/mission-data.ts`, `connection-message.ts`,
+      `local-editor-state.ts`, the lookups named in LOAD4 above.
+      Acceptance: the workshop limit drops to 300 KB and the build passes;
+      a mission link, a room on a mission, a local mission project and the
+      campaign map open as before; a blocked data file leaves the free workshop
+      working and shows the error. Tests: plugin test, gate tests, browser
+      check of those four paths and the blocked file. State: planned.
+      Evidence: none.
 
 ## Continuation
 
 - Updated: 2026-12-17. Baseline: `workbench-soft/workbench-soft.github.io` at
   `2db37585`.
-- Active ownership: none.
-- Next: a new task to load the mission data on demand, which would bring the workshop under 300 KB. Lower the workshop limit with it.
+- Active ownership: branch `kinetic-mission-data`.
+- Next: LOAD4.
 - Blockers: none.
 
 ## Changes
