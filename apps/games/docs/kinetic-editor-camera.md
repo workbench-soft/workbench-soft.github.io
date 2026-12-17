@@ -22,7 +22,9 @@ link creation and edit acceptance remain server-authoritative.
   below 0.15× to fit wide scenes on small canvases. Zooming in from a fitted
   overview starts at the displayed scale and caps at 3×.
 - On a narrow planar mission, the camera fits the mechanism and mission targets
-  once on entry. Later snapshots preserve manual zoom. Planar touch selection
+  once on entry, after the objective and playback controls appear. It chooses
+  the unobstructed area that fits the design at the largest scale, including
+  the space beside the objective in landscape. Later snapshots preserve manual zoom. Planar touch selection
   prefers actual geometry before the nearest part in an expanded finger target.
 - Two fingers pan and zoom around their midpoint in both 2D and 3D. One finger
   moves a part or pans empty space. In placement mode, tap or drag the preview
