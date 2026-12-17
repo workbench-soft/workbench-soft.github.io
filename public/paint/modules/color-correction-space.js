@@ -1,0 +1,27 @@
+// Generated from src/paint/engine/color-correction-space.ts. Do not edit directly.
+export const srgbToLinear = Float64Array.from({ length: 256 }, (_, value) => {
+  const channel = value / 255;
+  return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+});
+function encodeSrgb8(value) {
+  const x = Math.max(0, Math.min(1, value));
+  return Math.round(255 * (x <= 0.0031308 ? x * 12.92 : 1.055 * x ** (1 / 2.4) - 0.055));
+}
+const srgbBuckets = 4096;
+const srgbBucketEdges = Uint8Array.from({ length: srgbBuckets + 1 }, (_, index) => encodeSrgb8(index / srgbBuckets));
+export function linearToSrgb8(value) {
+  if (!(value > 0 && value < 1)) return encodeSrgb8(value);
+  const index = Math.floor(value * srgbBuckets);
+  const low = srgbBucketEdges[index];
+  return low === srgbBucketEdges[index + 1] ? low : encodeSrgb8(value);
+}
+export function luminance(red, green, blue) {
+  return red * 0.2126 + green * 0.7152 + blue * 0.0722;
+}
+export function smoothstep(low, high, value) {
+  const t = Math.max(0, Math.min(1, (value - low) / (high - low)));
+  return t * t * (3 - 2 * t);
+}
+export function clamp(value, low, high) {
+  return Math.max(low, Math.min(high, value));
+}

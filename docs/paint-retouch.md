@@ -63,7 +63,7 @@ palette button, setting or hint exposes them. Shared rooms already refuse them
 through `sharedToolAccess`. [#2114](https://github.com/workbench-soft/workbench-soft.github.io/pull/2114)
 diverged from main on 2026-12-15; these slices replace it and reuse its ideas.
 
-- [ ] R06a: Retouch palette group. Depends on: none. Paths:
+- [x] R06a: Retouch palette group. Depends on: none. Paths:
       `src/paint/ui/tool-palette*`, `src/paint/ui/ToolPalette*`,
       `public/paint/modules/tool-presentation.js` and its source.
       Acceptance: one Retouch group holds Smudge, Spot Healing, Healing Brush,
@@ -71,7 +71,12 @@ diverged from main on 2026-12-15; these slices replace it and reuse its ideas.
       selects its tool, loads the retouch runtime and announces it. The new
       names and hints ship in nine languages. No existing shortcut changes.
       Tests: palette port test, Chromium palette scenario with axe.
-      State: planned. Evidence: none.
+      State: implemented. Evidence: `retouch-copy.test.ts`,
+      `engine-module-imports.test.ts` and `paint-browser-retouch-palette.mjs`
+      pass locally on the built editor: group order, selection, a Burn stroke
+      with exact Undo, axe on the palette, German labels at 390x844. The
+      build now ships `color-correction-space.js`, which the retouch runtime
+      imports; it returned 404 on the live site before this slice.
 - [ ] R06b: Retouch settings. Depends on: R06a. Size, Strength and Feather in
       the property panel, per tool, with moderate defaults. Zero strength
       leaves pixels unchanged. State: planned. Evidence: none.

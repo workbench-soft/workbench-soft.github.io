@@ -1,5 +1,6 @@
 import { Fragment, type ReactNode } from 'react';
 import { toolGroups, toolShortcut, type ToolItem } from './tool-palette-items';
+import { paletteLocale, retouchCopy, retouchText } from './retouch-copy';
 
 type ButtonProps = {
   item: ToolItem;
@@ -12,6 +13,7 @@ type ButtonProps = {
 export function ToolPaletteButton({ item, active, sampling = false, run }: ButtonProps) {
   const shortcut = toolShortcut(item.id);
   const upscale = item.id === 'upscale';
+  const [label, title] = retouchText(item.id) ?? [item.label, item.title];
   return (
     <button
       type="button"
@@ -20,13 +22,13 @@ export function ToolPaletteButton({ item, active, sampling = false, run }: Butto
       data-paint-react={run ? '' : undefined}
       data-sampling={item.id === 'clone' ? String(sampling) : undefined}
       aria-pressed={upscale ? undefined : active}
-      aria-label={item.title}
+      aria-label={title}
       aria-keyshortcuts={shortcut}
-      title={item.title}
+      title={title}
       onClick={run ? (event) => run(event.detail > 0) : undefined}
     >
       <item.icon aria-hidden="true" strokeWidth={1.6} />
-      <span>{item.label}</span>
+      <span>{label}</span>
       {shortcut && item.id !== 'inpaint' && <kbd>{shortcut}</kbd>}
     </button>
   );
@@ -35,7 +37,7 @@ export function ToolPaletteButton({ item, active, sampling = false, run }: Butto
 export function ToolPaletteContent({ renderTool }: { renderTool: (item: ToolItem) => ReactNode }) {
   return toolGroups.map((group) => (
     <Fragment key={group.name}>
-      <small>{group.name}</small>
+      <small>{group.name === 'Retouch' ? retouchCopy(paletteLocale()).group : group.name}</small>
       {group.items.map(renderTool)}
     </Fragment>
   ));
