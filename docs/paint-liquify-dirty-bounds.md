@@ -117,7 +117,11 @@ and Reconstruct usable on local raster layers. Shared rooms keep the existing
       Evidence: the editor scenario `scripts/paint-browser-liquify-panel.mjs`
       passes locally on the built site. It covers a drag, Cancel, a keyboard
       stroke, Apply, undo and the axe audit at 1280x900, 390x844 and 844x390.
-      The catalog key test passes. Main checks: pending.
+      The catalog key test passes. Merged in
+      [#2542](https://github.com/workbench-soft/workbench-soft.github.io/pull/2542).
+      Pages, [Paint browser quality](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49954788754),
+      Paint service and endurance passed on main `0fcc1ebd`. The live editor
+      served that revision, and a drag, Apply and Undo gave the expected pixels.
 
 Decisions: the inspector reuses the Paint dialog used by Color correction and
 Tilt Shift, since a warp session blocks document edits until Apply or Cancel.
