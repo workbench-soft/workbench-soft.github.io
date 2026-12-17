@@ -39,7 +39,9 @@ React Tooltip adds a short description to a labeled control. It appears on keybo
 
 React Tabs switches between sibling panels in a named region. In manual mode, arrow keys move focus and Enter or Space opens the focused panel. Use automatic activation when every panel is immediately available. Labels wrap at narrow widths, and right-to-left interfaces can set the matching arrow order. The source implementation is included in the Web UI 0.12.0 candidate.
 
-Menus, other overlays, navigation, feedback and composed screen patterns remain part of the rollout. Native platform adapters share the interaction and token contracts but require their own acceptance evidence.
+Alert is planned in four variants: info, success, warning and danger. Each keeps meaningful status text visible near the task, with a distinct icon and an optional corrective action. The alert itself is not a tab stop. Static alerts do not interrupt screen readers; dynamic messages announce politely unless the condition needs immediate attention. Availability remains planned until implementations are recorded.
+
+Menus, other overlays, navigation, remaining feedback and composed screen patterns remain part of the rollout. Native platform adapters share the interaction and token contracts but require their own acceptance evidence.
 
 ## Documentation from source
 
