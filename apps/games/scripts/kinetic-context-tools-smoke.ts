@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import type { Part } from '../src/shared/machine.ts';
 import type { Page } from 'playwright';
 import { historyState, type HistoryWatch } from './kinetic-history-observer.ts';
 import { historyCommit } from './kinetic-history-support.ts';
@@ -66,7 +67,7 @@ export async function contextToolsSmoke(page: Page, watch: HistoryWatch, touch: 
     const right = direction === 'right';
     const activate = () => (right ? button.tap() : button.press('Enter'));
     const turn = await historyCommit(page, [watch], activate, undefined, 'edit');
-    const rotated = turn.after.design.parts.find((part) => part.id === relay.id);
+    const rotated: Part | undefined = turn.after.design.parts.find((part) => part.id === relay.id);
     assert.ok(rotated && Math.abs(rotated.a - relay.a - ((right ? 1 : -1) * Math.PI) / 12) < 0.00001);
     await historyCommit(page, [watch], () => page.locator('#history-undo').tap(), baseline, 'history-undo');
   }
