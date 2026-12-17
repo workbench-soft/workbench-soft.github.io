@@ -4,7 +4,7 @@ import { resolveTerrain } from '../shared/machine-terrain-resolve.ts';
 import { rectPolygon, terrainPolygons } from '../shared/machine-terrain-geometry.ts';
 import type { Polygon } from '../shared/machine-terrain-geometry.ts';
 import type { TerrainPiece } from '../shared/machine-terrain-types.ts';
-import { doorShift } from '../shared/machine-terrain-doors.ts';
+import { doorShift } from '../shared/machine-terrain-door-shift.ts';
 import { hatchPolygons, terrainPalette } from './terrain-paint-style.ts';
 import { partName } from './part-name.ts';
 import { terrainCopy } from './terrain-copy.ts';

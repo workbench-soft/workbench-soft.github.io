@@ -1,5 +1,4 @@
 import { bodies, STEP, type Kind, type Part } from '../shared/machine.ts';
-import { step } from '../shared/machine-physics.ts';
 import { shapedSpec } from '../shared/machine-part-shape.ts';
 import { exampleScene } from './part-works-with.ts';
 
@@ -28,6 +27,13 @@ function viewBox(parts: readonly Part[]): string {
   return [(left + right - width) / 2, (top + bottom - height) / 2, width, height].join(' ');
 }
 
+let step: typeof import('../shared/machine-physics.ts').step | undefined;
+export const examplePhysicsReady = () => step !== undefined;
+/** The preview shows its first picture at once; the physics engine loads when a preview opens. */
+export async function loadExamplePhysics() {
+  ({ step } = await import('../shared/machine-physics.ts'));
+}
+
 /** Cache one deterministic run, including its final hold; subsequent cycles need no physics. */
 export function partExampleLoop(kind: Kind) {
   const initial = exampleScene(kind);
@@ -37,6 +43,7 @@ export function partExampleLoop(kind: Kind) {
     viewBox: viewBox(initial),
     at(tick: number): Part[] {
       const target = Math.min(EXAMPLE_TICKS, tick % EXAMPLE_CYCLE_TICKS);
+      if (!step) return initial;
       if (frames.length <= target) {
         live ??= bodies({ parts: initial, links: [] });
         while (frames.length <= target) {

@@ -4,7 +4,8 @@ import { reopenPrivateMission } from './machine-custom-draft-import.ts';
 import { playerChallengeFromDraft, preparePlayerChallenge } from './machine-custom-player.ts';
 import { decodePlayerChallenge } from './machine-custom-player-import.ts';
 import { createPlayerAttempt, decodePlayerAttempt } from './machine-custom-attempt-record.ts';
-import { playerDesign, runPlayerAttempt } from './machine-custom-player-attempt.ts';
+import { runPlayerAttempt } from './machine-custom-player-attempt.ts';
+import { playerDesign } from './machine-custom-player-design.ts';
 import { digest } from './machine-mission-rule-digest.ts';
 import { part } from './machine-puzzle-builder.ts';
 

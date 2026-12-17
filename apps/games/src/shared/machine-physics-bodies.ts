@@ -5,8 +5,9 @@ import { bodyType, collisionProxy, sensorFixture } from './machine-body-contract
 import { beltMotorIds } from './machine-transmission-rules.ts';
 import { checkedMaterial } from './machine-physical-parameters.ts';
 import { shapedSpec } from './machine-part-shape.ts';
+import { PPM } from './machine-physics-scale.ts';
 
-export const PPM = 40;
+export { PPM };
 export type Entry = { model: Body; body: PhysicsBody; axle?: RevoluteJoint };
 
 export function createEntries(world: World, items: Body[], links: Link[] = []): Entry[] {

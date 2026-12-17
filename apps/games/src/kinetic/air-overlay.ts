@@ -2,7 +2,7 @@ import { PARTS } from '../shared/machine.ts';
 import { heatsFrom } from '../shared/machine-air-profile.ts';
 import type { EditorState } from './state.ts';
 import { burningFor, runBlowing, runMark } from './run-marks.ts';
-import { PPM } from '../shared/machine-physics-bodies.ts';
+import { PPM } from '../shared/machine-physics-scale.ts';
 
 const TICK_MS = 1000 / 60;
 

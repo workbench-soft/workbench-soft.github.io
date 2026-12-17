@@ -1,4 +1,5 @@
-import { LIMIT, type Body, type Link } from './machine.ts';
+import { LIMIT, PARTS, type Body, type Link } from './machine.ts';
+import { isBroken } from './machine-fire-state.ts';
 
 const states = new WeakMap<Body[], Set<string>>();
 const histories = new WeakMap<Body[], Set<string>>();
@@ -55,4 +56,9 @@ export function setRemoteSignal(items: Body[], id: string, on: boolean) {
     active.add(id);
     histories.get(items)?.add(id);
   } else active.delete(id);
+}
+
+/** An actuator acts while its signal is HIGH; a charge that went off by fire has acted too (G01). */
+export function isPowered(items: Body[], model: Body) {
+  return PARTS[model.kind].signal !== 'actuator' || hasSignal(items, model.id) || isBroken(items, model.id);
 }

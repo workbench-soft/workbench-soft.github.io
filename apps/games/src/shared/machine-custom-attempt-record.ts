@@ -3,7 +3,7 @@ import { isBlueprint } from './machine-blueprint-schema.ts';
 import { isMissionRecord, matchesMissionValue } from './machine-custom-canonical.ts';
 import { parseCustomJson } from './machine-custom-json.ts';
 import type { PlayerChallenge } from './machine-custom-player.ts';
-import { playerDesign } from './machine-custom-player-attempt.ts';
+import { playerDesign } from './machine-custom-player-design.ts';
 import { decodePlayerChallenge } from './machine-custom-player-import.ts';
 import type { ReferenceWire } from './machine-puzzle-builder.ts';
 import { copyWire } from './machine-custom-connections.ts';

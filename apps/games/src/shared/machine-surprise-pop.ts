@@ -3,7 +3,7 @@ import { PARTS, type Body } from './machine.ts';
 import type { Entry } from './machine-physics-bodies.ts';
 import { hasState, markState } from './machine-part-state.ts';
 import { touching } from './machine-fire-strikes.ts';
-import { isShotId } from './machine-launcher-shots.ts';
+import { isShotId } from './machine-shot-id.ts';
 import { isBurning } from './machine-fire-state.ts';
 
 export const isBalloon = (entry: Entry) => !!PARTS[entry.model.kind].buoyancy;

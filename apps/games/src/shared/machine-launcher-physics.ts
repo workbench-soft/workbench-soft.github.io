@@ -5,7 +5,8 @@ import { hasSignal } from './machine-signal-graph.ts';
 import { fireMark } from './machine-fire-state.ts';
 import { touching } from './machine-fire-strikes.ts';
 import { markState } from './machine-part-state.ts';
-import { fireShot, isShotId, shotId, shotParent } from './machine-launcher-shots.ts';
+import { fireShot } from './machine-launcher-shots.ts';
+import { isShotId, shotId, shotParent } from './machine-shot-id.ts';
 
 // A flame at the touch-hole: a burning part, or a fuse that burned through.
 function flameAt(items: Body[], entry: Entry, other: Entry) {

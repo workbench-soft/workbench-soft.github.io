@@ -1,12 +1,14 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { Kind } from '../shared/machine.ts';
 import { EXAMPLE_CYCLE_TICKS, EXAMPLE_STEP_MS, EXAMPLE_TICKS, partExampleLoop } from './part-example-loop.ts';
+import { useExamplePhysics } from './use-example-physics.ts';
 
 const motion = () => (typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion: reduce)') : undefined);
 
 export function usePartExample(kind: Kind) {
   const loop = useMemo(() => partExampleLoop(kind), [kind]);
   const [frame, setFrame] = useState(() => loop.at(0));
+  const ready = useExamplePhysics();
   const [paused, setPaused] = useState(false);
   const [reduced, setReduced] = useState(() => motion()?.matches ?? false);
   const [visible, setVisible] = useState(true);
@@ -37,9 +39,9 @@ export function usePartExample(kind: Kind) {
   useEffect(() => {
     cursor.current = 0;
     setFrame(loop.at(reduced ? EXAMPLE_TICKS : 0));
-  }, [loop, reduced]);
+  }, [loop, reduced, ready]);
   useEffect(() => {
-    if (paused || reduced || !visible || !pageVisible || typeof requestAnimationFrame !== 'function') return;
+    if (!ready || paused || reduced || !visible || !pageVisible || typeof requestAnimationFrame !== 'function') return;
     let handle = 0,
       previous: number | undefined,
       elapsed = 0;
@@ -56,7 +58,7 @@ export function usePartExample(kind: Kind) {
     };
     handle = requestAnimationFrame(advance);
     return () => cancelAnimationFrame(handle);
-  }, [loop, paused, reduced, visible, pageVisible]);
+  }, [loop, ready, paused, reduced, visible, pageVisible]);
   const replay = () => {
     cursor.current = 0;
     setFrame(loop.at(0));

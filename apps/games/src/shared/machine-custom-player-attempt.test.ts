@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { REPLAY_ENGINE } from './machine-checkpoint.ts';
 import { parsePlayerChallenge } from './machine-custom-player-import.ts';
-import { playerDesign, runPlayerAttempt } from './machine-custom-player-attempt.ts';
+import { runPlayerAttempt } from './machine-custom-player-attempt.ts';
+import { playerDesign } from './machine-custom-player-design.ts';
 import { part } from './machine-puzzle-builder.ts';
 import type { PlayerChallenge } from './machine-custom-player.ts';
 

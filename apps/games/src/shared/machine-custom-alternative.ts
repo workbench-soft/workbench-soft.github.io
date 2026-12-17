@@ -1,5 +1,5 @@
 import { decodePlayerAttempt } from './machine-custom-attempt-record.ts';
-import { playerDesign } from './machine-custom-player-attempt.ts';
+import { playerDesign } from './machine-custom-player-design.ts';
 import { mechanicalRunIssue } from './machine-run-validation.ts';
 import { solveCustomLevel } from './machine-custom-draft-verify.ts';
 import { customSearchCandidates, supportsCustomSearch } from './machine-custom-search-candidates.ts';

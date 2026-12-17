@@ -2,13 +2,8 @@ import { Vec2, type World } from 'planck';
 import { PARTS, type Body } from './machine.ts';
 import { createEntries, PPM, type Entry } from './machine-physics-bodies.ts';
 import { markState } from './machine-part-state.ts';
+import { shotId } from './machine-shot-id.ts';
 import type { LauncherProfile } from './machine-launcher-profile.ts';
-
-const SUFFIX = '-shot';
-/** The run-only ID of a launcher's projectile, derived from its parent. */
-export const shotId = (parent: string) => parent + SUFFIX;
-export const isShotId = (id: string) => id.endsWith(SUFFIX);
-export const shotParent = (id: string) => id.slice(0, -SUFFIX.length);
 
 /** The aim of a launcher, in radians of world angle, from its inspector settings. */
 export function launchAim(model: Body, profile: LauncherProfile, angle = model.a) {
