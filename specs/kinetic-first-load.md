@@ -116,17 +116,17 @@ Turned down:
 - [x] LOAD2: the menu and the workshop load only the code they use first.
       Depends on: LOAD1. Paths: the import graph of `mount-main-menu.ts` and
       `mount-workshop.ts`. Acceptance: the budget above. Tests: build measurement,
-      browser check of the menu, a mission and a local run. State: merged, live on `91309b67`. Gap: the workshop is 78 KB over, see Changes. Evidence: #2562, #2567, [Games run 49976346341](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49976346341). Open: the collaboration browser shard timed out on `91309b67` and is being rerun.
+      browser check of the menu, a mission and a local run. State: verified, live on `91309b67`. Gap: the workshop is 78 KB over, see Changes. Evidence: #2562, #2567, [Games run 49976346341](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49976346341). The collaboration browser shard timed out once on `91309b67` and passed on rerun; #2571 made the progress smoke wait for its text.
 - [x] LOAD3: the build fails when a screen passes its size limit. Depends on:
       LOAD2. Paths: `apps/games/scripts/`, `package.json`. Acceptance: a limit set
       below the measured size fails the build with the screen and both numbers.
-      Tests: script test. State: implemented, main pending. Evidence: `scripts/kinetic-first-load-budget.ts` runs in `pnpm build`; limits menu 300 KB, workshop 385 KB; build measured 206.7 KB and 378.0 KB.
+      Tests: script test. State: verified, [Games run 49986852492](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49986852492) built with the check on `a4c7d32e` (#2568). Evidence: `scripts/kinetic-first-load-budget.ts` runs in `pnpm build`; limits menu 300 KB, workshop 385 KB; build measured 206.7 KB and 378.0 KB.
 
 ## Continuation
 
 - Updated: 2026-12-17. Baseline: `workbench-soft/workbench-soft.github.io` at
   `2db37585`.
-- Active ownership: branch `kinetic-size-check`.
+- Active ownership: none.
 - Next: a new task to load the mission data on demand, which would bring the workshop under 300 KB. Lower the workshop limit with it.
 - Blockers: none.
 
