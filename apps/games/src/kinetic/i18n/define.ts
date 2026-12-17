@@ -1,4 +1,5 @@
 import { kineticLang, type KineticLang } from './lang.ts';
+import { packText } from './packs.ts';
 
 /** English fixes the shape; every other language takes the same type, so a gap fails `tsc`. */
 export type Catalogue<T> = Record<KineticLang, T>;
@@ -21,6 +22,7 @@ export const registeredCatalogues = (): ReadonlyMap<string, Catalogue<unknown>> 
 /**
  * Registers a 9-language catalogue under a unique name and returns a resolver.
  * The resolver takes an optional locale and returns `{ lang, ...strings }`.
+ * The browser build removes `rest` and reads the language file that the page loaded.
  */
 export function defineCopy<const T extends object>(name: string, en: T, rest: Omit<Catalogue<Widen<T>>, 'en'>) {
   const catalogue = { en, ...rest } as Catalogue<Widen<T>>;
@@ -28,10 +30,15 @@ export function defineCopy<const T extends object>(name: string, en: T, rest: Om
   type Resolved = Widen<T> & { lang: KineticLang };
   // Library tiles resolve copy hundreds of times a render; each language is copied once.
   const resolved: Partial<Record<KineticLang, Resolved>> = {};
-  return (locale?: string): Resolved => {
+  const resolve = (locale?: string): Resolved => {
     const lang = kineticLang(locale);
-    return (resolved[lang] ??= Object.freeze({ lang, ...catalogue[lang] }) as Resolved);
+    if (resolved[lang]) return resolved[lang];
+    const text = catalogue[lang] ?? (packText(lang, name) as Widen<T> | undefined);
+    // Text without its language reads as English, so plural forms and `lang` stay right.
+    if (!text) return resolve('en');
+    return (resolved[lang] = Object.freeze({ lang, ...text }) as Resolved);
   };
+  return resolve;
 }
 
 /** Replaces `{name}` placeholders. Unknown names stay visible so tests catch them. */

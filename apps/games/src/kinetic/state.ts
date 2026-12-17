@@ -4,7 +4,7 @@ import type { Sample, Velocity } from './camera.ts';
 import type { WorkshopScene } from './scene.ts';
 import type { RenderQuality } from './scene-quality.ts';
 import { SoundEffects } from './sound.ts';
-import { showNotice } from './workbench-notice-copy.ts';
+import { showNotice } from './workbench-notice.ts';
 import type { GridStep } from './grid-snap.ts';
 import type { SnapshotRevision } from './revision-sync.ts';
 import { sendDurable } from './outbox-ui.ts';

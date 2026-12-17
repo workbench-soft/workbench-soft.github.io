@@ -1,7 +1,7 @@
 import type { EditorState } from './state.ts';
 import { readTutorialProgress } from './tutorial-browser-storage.ts';
 import { privateRoom } from './room-address.ts';
-import { showNotice } from './workbench-notice-copy.ts';
+import { showNotice } from './workbench-notice.ts';
 
 export function bindTutorial(s: EditorState, firstVisit: boolean) {
   const learn = location.hash === '#learn' && privateRoom(s.room);

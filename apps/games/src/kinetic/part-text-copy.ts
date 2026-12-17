@@ -1,7 +1,7 @@
 import { PARTS, type Kind } from '../shared/machine.ts';
 import { basePurposes } from './library-base-metadata.ts';
 import { defineCopy } from './i18n/define.ts';
-import { kineticLang, type KineticLang } from './i18n/lang.ts';
+import { familyParts } from './part-families.ts';
 import ru from './i18n/text/parts/ru.ts';
 import de from './i18n/text/parts/de.ts';
 import fr from './i18n/text/parts/fr.ts';
@@ -17,15 +17,16 @@ export type PartTexts = Partial<Record<Kind, PartText>>;
 
 // English stays in the shared catalogue, which the Worker also reads.
 const en: PartTexts = Object.fromEntries(
-  (Object.keys(ru) as Kind[]).map((kind) => {
-    const part = PARTS[kind];
-    return [kind, [part.name, part.detail ?? basePurposes[kind] ?? part.name]];
-  }),
+  (Object.keys(PARTS) as Kind[])
+    .filter((kind) => !familyParts.has(kind))
+    .map((kind) => {
+      const part = PARTS[kind];
+      return [kind, [part.name, part.detail ?? basePurposes[kind] ?? part.name]];
+    }),
 );
-
-const texts: Record<KineticLang, PartTexts> = { en, ru, de, fr, es, zh, ja, ko, nb };
 
 export const partTextCopy = defineCopy('kinetic.part.text', en, { ru, de, fr, es, zh, ja, ko, nb });
 
-/** Name and description of a part in the shown language; undefined while a kind waits for its batch. */
-export const partText = (kind: Kind, locale?: string): PartText | undefined => texts[kineticLang(locale)][kind];
+/** Name and description of a part in the shown language; undefined for a family with its own catalogue. */
+export const partText = (kind: Kind, locale?: string): PartText | undefined =>
+  (partTextCopy(locale) as PartTexts)[kind];

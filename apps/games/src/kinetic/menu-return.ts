@@ -3,6 +3,7 @@ import { tutorialCanLeave } from './tutorial-observation.ts';
 import { browserStorage } from './library-preferences.ts';
 import { rememberCampaignSession } from './campaign-session.ts';
 import { updateFeedback } from './feedback-ui.ts';
+import { chosenLang } from './i18n/lang.ts';
 import { menuCopy } from './menu-copy.ts';
 import { delaySoundtrackNavigation } from './soundtrack-control.ts';
 
@@ -13,7 +14,7 @@ export function bindMainMenu(s: EditorState) {
   link.title = t.home;
   link.querySelector('.kinetic-home-label')?.replaceChildren(t.home);
   const destination = new URL(link.href);
-  destination.searchParams.set('lang', t.lang);
+  destination.searchParams.set('lang', chosenLang());
   link.href = destination.href;
   link.addEventListener('click', (event) => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;

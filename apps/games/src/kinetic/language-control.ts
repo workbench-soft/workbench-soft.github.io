@@ -30,7 +30,7 @@ export function urlLanguage(search: string): Lang | undefined {
 export function bindLanguageSetting(reload = (href: string) => location.assign(href)) {
   const fromUrl = urlLanguage(location.search);
   if (fromUrl) saveLanguage(fromUrl);
-  const lang = applyDocumentLang(fromUrl ?? kineticLang());
+  const lang = applyDocumentLang(kineticLang());
   const anchor = document.getElementById('shortcut-settings');
   if (!anchor?.parentElement) return lang;
   const mount = document.createElement('div');

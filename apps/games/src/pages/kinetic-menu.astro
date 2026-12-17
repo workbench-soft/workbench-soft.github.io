@@ -19,8 +19,10 @@ import '../styles/kinetic/menu-phone.css';
       <KineticStartup />
     </main>
     <script>
+      import { loadLanguagePack } from '../kinetic/i18n/packs.ts';
       import { startKinetic } from '../kinetic/startup.ts';
       await startKinetic(async () => {
+        await loadLanguagePack();
         const { mountMainMenu } = await import('../kinetic/mount-main-menu.ts');
         await mountMainMenu();
       });

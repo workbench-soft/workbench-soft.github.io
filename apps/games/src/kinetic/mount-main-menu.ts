@@ -1,6 +1,7 @@
 import { h, render } from 'preact';
 import { KineticMainMenu } from '../components/kinetic/KineticMainMenu.tsx';
 import { bindLanguageSetting } from './language-control.ts';
+import { chosenLang } from './i18n/lang.ts';
 import { loadMissionText } from './mission-text.ts';
 import { bindNativeShell } from './native-shell.ts';
 import { mountSoundtrack } from './soundtrack-control.ts';
@@ -11,7 +12,7 @@ export async function mountMainMenu() {
   await loadMissionText(lang);
   if (!root?.dataset.editor) return;
   const editor = new URL(root.dataset.editor, location.origin);
-  editor.searchParams.set('lang', lang);
+  editor.searchParams.set('lang', chosenLang());
   // Mount into an empty root rather than reconciling the static Astro startup markup.
   const startup = Array.from(root.childNodes);
   root.replaceChildren();
