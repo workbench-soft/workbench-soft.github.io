@@ -80,3 +80,10 @@ export async function nativeClosePanel(page: Page, name: 'library' | 'inspector'
   assert.equal(await page.locator('#toggle-' + name).evaluate((node) => node === document.activeElement), true);
   await nativeTabTo(page, '#toggle-' + name);
 }
+
+export async function accessibleMissionControls(page: Page) {
+  for (const selector of ['#toggle-objective', '#reset-mission', '#play']) {
+    await page.locator(selector).scrollIntoViewIfNeeded();
+    await accessibleTarget(page, selector, 44);
+  }
+}
