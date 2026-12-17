@@ -1,4 +1,4 @@
-import { accessibleTarget } from './kinetic-a11y-focus.ts';
+import { accessibleMissionControls } from './kinetic-a11y-focus.ts';
 import assert from 'node:assert/strict';
 import type { Browser } from 'playwright';
 import { sceneBounds } from '../src/kinetic/viewport-fit.ts';
@@ -89,10 +89,7 @@ export async function firstCampaignTaps(browser: Browser, origin: string) {
         await library.tap();
         await page.setViewportSize({ width, height: 234 });
         await paint(page);
-        for (const selector of ['#toggle-objective', '#reset-mission', '#play']) {
-          await page.locator(selector).scrollIntoViewIfNeeded();
-          await accessibleTarget(page, selector, 44);
-        }
+        await accessibleMissionControls(page);
       }
       console.log('KUX08 three taps, inventory and cancellation', width, height);
     } finally {

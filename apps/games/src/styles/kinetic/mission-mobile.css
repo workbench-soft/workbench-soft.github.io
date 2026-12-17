@@ -25,10 +25,10 @@
 
 /* Keep mission controls reachable at high browser zoom. */
 @media (max-width: 599px) and (max-height: 459px) {
-  #editor-layout:has(.objective) {
+  #editor-layout:has([data-open-panel='none'] .objective) {
     overflow-y: auto;
   }
-  .studio-layout:has(.objective) {
+  .studio-layout[data-open-panel='none']:has(.objective) {
     min-height: 420px;
   }
 }
