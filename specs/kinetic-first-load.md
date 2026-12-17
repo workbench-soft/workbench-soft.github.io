@@ -1,0 +1,139 @@
+# Kinetic first load
+
+## One-pager
+
+- **Problem** a first visit to the Kinetic menu downloads 495 KB of compressed
+  scripts, and opening the workshop takes 991 KB. The budget is 300 KB.
+  About half is text in the 8 languages the person doesn't read.
+- **Fix** the page loads one language. Code that a screen doesn't need yet
+  loads when the person asks for it.
+- **How** the build moves each language into its own file and loads it before
+  the menu or the workshop starts. The source catalogues stay as they are.
+- **Risks** a language file that fails to load leaves English on screen. Search
+  by a part's name in another language needs its own small file.
+- **Next** LOAD1, then LOAD2. LOAD3 stops growth with a size check.
+
+## Scope and non-goals
+
+In scope: the JavaScript the browser downloads before the menu or the workshop
+is usable, on the web, Android and iOS builds.
+
+Out of scope: the Worker bundle, fonts, CSS, audio, the three.js and Rapier
+files (they already load on demand), and the wording of any translation.
+
+## Current behavior and baseline
+
+Measured on 2026-12-17 from a production build of `2db37585`. The script walks
+the static imports of each page entry and adds up gzip level 9 sizes.
+
+| Screen                         | Files | Gzip     |
+| ------------------------------ | ----: | -------- |
+| Startup script                 |     6 | 8.8 KB   |
+| Menu, `/games/kinetic/`        |    32 | 495.1 KB |
+| Workshop, `?new`, `?room=` etc |    45 | 990.9 KB |
+
+What fills the workshop, as gzip per module, so the parts add up to more than
+the whole:
+
+- **Text** 147 catalogues in 9 languages each. One language of all of them is
+  54 to 73 KB. Part names and descriptions alone are 99 KB.
+- **Mission texts** 46 files in 4 folders of `src/shared` keep 9 languages per
+  mission, about 90 KB.
+- **Physics** planck is 57 KB, and the menu loads it too.
+- **Mission data** `machine-authored-public.json` is 50 KB and
+  `machine-curated-campaign.json` is 27 KB. The menu loads both.
+- **Workshop panels** 137 components are 73 KB.
+
+`kinetic.astro` already picks the menu or the workshop with a dynamic import,
+and `mission-text.ts` already loads one language of mission text.
+
+Two other audit findings were rechecked on the same revision and need no work:
+
+- **First visit room** a bare address opens the menu and joins no room
+  (`entry-route.ts`, #1873 to #1882).
+- **3D projects** `local-run-compatibility.test.ts` covers a spatial backup
+  (#2305).
+
+## Target behavior and user flows
+
+1. A person with an English browser opens the menu. No translation downloads.
+2. A person with a Russian browser opens the menu. The startup message shows in
+   Russian, one Russian file loads, then the menu appears in Russian.
+3. The person picks another language in Settings. The page reloads, as today,
+   and loads that language.
+4. The language file fails to load. The app opens in English and works.
+5. A person types a part name in any of the 9 languages into the library
+   search. The part is found, as today, once the names file has loaded.
+
+## Design and decisions
+
+- **Language files** a Vite plugin in `apps/games/build/` runs on the client
+  build only. It imports every catalogue module in Node, reads
+  `registeredCatalogues()`, and writes one file per language. In each module it
+  cuts the third argument of `defineCopy`, so the bundler drops the imports of
+  the other languages.
+- **Same source** authors keep writing `defineCopy(name, en, rest)`. `tsc`, the
+  sync test, the dev server and the Worker still see all 9 languages.
+- **Loading** `i18n/packs.ts` loads the page language. The page scripts await
+  it before they import the menu or the workshop, since some modules read copy
+  while they load.
+- **Startup copy** `startup-copy.ts` keeps all 9 languages, because it shows
+  before any file loads.
+- **Mission texts** the same plugin keeps only `en` in the mission text files
+  for the client. The `walled-missions` catalogue carries the rest.
+- **Search names** a names file with all 9 languages loads on the first search.
+  Until it arrives, search uses English and the shown language.
+
+Turned down:
+
+- **Rewriting 147 catalogues into per-language loaders** about 900 files change,
+  each resolver turns async, and other sessions edit these files daily.
+- **One file per language and screen** it saves about 40 KB for non-English
+  menu visitors. It stays open as a later step if LOAD2 misses the budget.
+
+## Acceptance and verification
+
+- **Budget** the menu and the workshop each load at most 300 KB of gzip
+  JavaScript in English, or this spec states the measured gap and its cause.
+- **Language** a production build in Russian and Japanese shows no English
+  where the old build showed a translation.
+- **Failure** with the language file blocked, the menu opens in English.
+- **Accessibility** the document `lang` matches the text on screen. The
+  startup message keeps its `status` role. No visual design changes.
+- **Security and data** no stored data, room message or Worker route changes.
+- **Commands** from `apps/games`: `mise x -- pnpm typecheck`,
+  `mise x -- pnpm lint`, `mise x -- pnpm test`, `mise x -- pnpm build`.
+- **Release** the Games deploy passes, and the live page loads the new files.
+
+## Implementation checklist
+
+- [ ] LOAD1: the client loads one language. Depends on: none. Paths:
+      `apps/games/build/`, `astro.config.mjs`, `src/kinetic/i18n/`,
+      `part-text-copy.ts`, `library-metadata.ts`, `src/pages/kinetic*.astro`.
+      Acceptance: flows 1 to 5, and no translated table in the English graph.
+      Tests: plugin test, search test, build measurement, browser check in `ru`.
+      State: planned. Evidence: none.
+- [ ] LOAD2: the menu and the workshop load only the code they use first.
+      Depends on: LOAD1. Paths: the import graph of `mount-main-menu.ts` and
+      `mount-workshop.ts`. Acceptance: the budget above. Tests: build measurement,
+      browser check of the menu, a mission and a local run. State: planned.
+      Evidence: none.
+- [ ] LOAD3: the build fails when a screen passes its size limit. Depends on:
+      LOAD2. Paths: `apps/games/scripts/`, `package.json`. Acceptance: a limit set
+      below the measured size fails the build with the screen and both numbers.
+      Tests: script test. State: planned. Evidence: none.
+
+## Continuation
+
+- Updated: 2026-12-17. Baseline: `workbench-soft/workbench-soft.github.io` at
+  `2db37585`.
+- Active ownership: branch `kinetic-first-load`.
+- Next: LOAD1, the Vite plugin and `i18n/packs.ts`.
+- Blockers: none.
+
+## Changes
+
+### 2026-12-17 five-lens audit follow-up
+
+- The audit in #1854 left first load open. This spec records the new baseline
+  and the plan.

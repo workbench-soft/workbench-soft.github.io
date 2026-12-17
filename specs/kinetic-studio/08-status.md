@@ -2718,11 +2718,16 @@ The earlier December 10 gap list is historical. This entry supersedes its open M
 
 ## 2026-12-17: five-lens audit fixes (#1854)
 
-Implemented, pending main checks and deployment:
+**VERIFIED** on `2416bb28`: all nine main runs passed and [Games run 49963962300](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49963962300) deployed it.
 
 - **Rounds:** mission loads and snapshot restores are refused mid-round. Attempts on 3D missions finish. The lobby lists everyone who can edit, and results show only this round.
 - **UX:** the host can leave free cooperation. The star rule has plural forms in 9 languages. The Ready toggle keeps one name.
 - **Cost and speed:** a member-room edit writes 8 Durable Object keys instead of 11. Search re-renders only changed library tiles.
 - **Tests:** the 100-line guard scans subfolders, and six slow suites run as smaller tests.
 
-Open from the audit: `room-policy`, `room-round-v1` and `kinetic-mode-v1` each record the room mode; first-load JS is above the 300 KB budget; a first visit joins a public room before the player picks an entry.
+Open from the audit, rechecked on `2db37585`:
+
+- [ ] MODE1: `kinetic-mode-v1` is the only record of the room's game mode. Depends on: none. Today `room-policy-v1` and `room-round-v1` hold a mode too, and production only writes `free` there. Remove the unused role, turn and competitor state from `room-round-v1` and the mode registry from the policy gate. Keep writing `mode: 'free'` so an older build can still read both records. Acceptance: no code reads a game mode outside `kinetic-mode-v1`, old records load, and a stored record with an unknown mode stays read-only. Tests: room round, policy and mode suites. State: planned. Evidence: none.
+- [ ] First-load size: LOAD1 to LOAD3 in [Kinetic first load](../kinetic-first-load.md).
+
+Two findings need no work. A bare address opens the menu and joins no room (#1873 to #1882). A spatial backup passes the local run check (#2305).
