@@ -48,9 +48,7 @@
 
 - `src/shared/machine-room-policy.ts`: `RoomPolicy` record (mode, roundId,
   run/reset/mission scope, policy revision) and the `room-policy` command.
-- `src/shared/machine-mode-rules.ts`: `authorizeAction(ctx, action)` and
-  `registerModeRules(mode, rules)`. Free co-op is the default mode; N06–N08
-  register their rules from their own modules.
+- `src/shared/machine-mode-rules.ts`: `authorizeAction(ctx, action)`. It checks room access and the owner policy. The game mode and its rules live in `kinetic-mode-v1` and run before it (MODE1). A policy record with a mode other than `free` came from a newer build, so the room stays read-only.
 - `worker/machine-room-policy-store.ts`: loads and saves `room-policy-v1`.
   Legacy rooms have no key and read as free co-op with the default policy.
 - `worker/machine-room-gate.ts`: runs before every edit, run and transport

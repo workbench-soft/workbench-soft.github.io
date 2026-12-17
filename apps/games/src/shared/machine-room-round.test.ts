@@ -4,7 +4,7 @@ import { levelBlueprint } from './machine-levels.ts';
 import { room, testClock } from './machine-room-round-fixture.ts';
 import { currentRoundResult, roundCompatibility } from './machine-room-round-compat.ts';
 import { roundFromRoom } from './machine-room-round-migrate.ts';
-import { decodeRoomRound } from './machine-room-round-schema.ts';
+import { decodeRoomRound, storedRoundMode } from './machine-room-round-schema.ts';
 import { v2LevelId } from './machine-v2-id.ts';
 
 describe('Kinetic room round migration', () => {
@@ -66,10 +66,20 @@ describe('Kinetic room round migration', () => {
       { ...round, level: { ...round.level, id: 0 } },
       { ...round, migratedFrom: 'room-v0' },
       { ...round, specializations: { a: ['mechanic', 'electrician', 'operator'] } },
+      { ...round, turn: { order: ['a'], active: 'a', turnId: 't', deadline: null, remainingMs: null } },
+      { ...round, mode: 'turns' },
       null,
       [],
     ];
     for (const value of bad) expect(decodeRoomRound(value)).toBeUndefined();
+  });
+
+  it('names the mode of a stored record, old names included', async () => {
+    const round = await roundFromRoom(room(-2), testClock());
+    const { sequence, ...rest } = round;
+    expect(storedRoundMode({ ...rest, round: sequence, mode: 'free-coop' })).toBe('free');
+    expect(storedRoundMode({ ...round, mode: 'turns' })).toBe('turns');
+    expect(storedRoundMode(null)).toBeUndefined();
   });
 });
 

@@ -1,7 +1,7 @@
 import type { RoomRecord } from '../src/shared/machine-room-record.ts';
-import type { RoomRound } from '../src/shared/machine-room-round.ts';
+import { ROUND_MODE, type RoomRound } from '../src/shared/machine-room-round.ts';
 import { roundClock, roundFromRoom, type RoundClock } from '../src/shared/machine-room-round-migrate.ts';
-import { decodeRoomRound } from '../src/shared/machine-room-round-schema.ts';
+import { decodeRoomRound, storedRoundMode } from '../src/shared/machine-room-round-schema.ts';
 import { advanceRound, type RoundEvent } from '../src/shared/machine-room-round-transition.ts';
 import { isRoomPolicy, LEGACY_ROUND } from '../src/shared/machine-room-policy.ts';
 import { POLICY_KEY } from './machine-room-policy-store.ts';
@@ -29,9 +29,16 @@ export class RoomRounds {
     const policy = entries.get(POLICY_KEY);
     const roundId = isRoomPolicy(policy) ? policy.roundId : LEGACY_ROUND;
     const decoded = stored === undefined ? undefined : decodeRoomRound(stored);
+    const mode = storedRoundMode(stored);
+    if (!decoded && typeof mode === 'string' && mode !== ROUND_MODE) {
+      // A round in a mode this build lacks came from a newer build: leave it as stored.
+      console.error('kinetic-round-record-newer');
+      this.value = undefined;
+      return;
+    }
     if (decoded && decoded.level.id === record.level) {
       // A free round follows the policy round ID, so the room has one round ID.
-      const adopt = decoded.mode === 'free' && decoded.roundId !== roundId;
+      const adopt = decoded.roundId !== roundId;
       if (adopt) await storage.put({ [ROUND_KEY]: { ...decoded, roundId } });
       this.value = adopt ? { ...decoded, roundId } : decoded;
       return;
