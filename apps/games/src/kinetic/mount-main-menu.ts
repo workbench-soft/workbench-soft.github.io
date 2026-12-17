@@ -5,11 +5,13 @@ import { chosenLang } from './i18n/lang.ts';
 import { loadMissionText } from './mission-text.ts';
 import { bindNativeShell } from './native-shell.ts';
 import { mountSoundtrack } from './soundtrack-control.ts';
+import { loadMissionData } from './mission-data.ts';
 
 export async function mountMainMenu() {
   const root = document.getElementById('kinetic-main-menu');
   const lang = bindLanguageSetting();
-  await loadMissionText(lang);
+  // The menu lists missions, so it waits for them as for its language. A failure shows the startup Reload.
+  await Promise.all([loadMissionText(lang), loadMissionData()]);
   if (!root?.dataset.editor) return;
   const editor = new URL(root.dataset.editor, location.origin);
   editor.searchParams.set('lang', chosenLang());

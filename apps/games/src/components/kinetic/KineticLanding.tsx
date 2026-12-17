@@ -1,4 +1,5 @@
 import { CAMPAIGN_CHAPTERS, CURATED_CAMPAIGN } from '../../shared/machine-curated-campaign.ts';
+import { expectedLength } from '../../shared/machine-deferred-list.ts';
 import { fill } from '../../kinetic/i18n/define.ts';
 import { landingCopy } from '../../kinetic/landing-copy.ts';
 import type { LandingContinue } from '../../kinetic/landing-continue.ts';
@@ -78,4 +79,4 @@ export function KineticLanding(props: Props) {
   );
 }
 
-const counts = { missions: CURATED_CAMPAIGN.length, chapters: CAMPAIGN_CHAPTERS.length };
+const counts = { missions: expectedLength(CURATED_CAMPAIGN), chapters: CAMPAIGN_CHAPTERS.length };

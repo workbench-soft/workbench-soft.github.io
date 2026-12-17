@@ -29,3 +29,8 @@ export function updateFeedback(id: FeedbackKey, value: string) {
   if (previous.notice !== next.notice) updateNotice();
   if (previous.status !== next.status || previous.people !== next.people) updateSession();
 }
+
+/** Puts the welcome notice back while `value` is still the notice on screen. */
+export function clearNotice(value: string) {
+  if (state.notice === value) updateFeedback('notice', initialFeedback.notice);
+}

@@ -11,8 +11,8 @@
   the menu or the workshop starts. The source catalogues stay as they are.
 - **Risks** a language file that fails to load leaves English on screen. Search
   by a part's name in another language needs its own small file.
-- **Now** the menu takes 207 KB, inside the budget. The workshop takes 378 KB.
-- **Next** LOAD4 loads the mission data, 78 KB, when a mission, a room or the campaign map needs it. The free workshop then starts at about 280 KB.
+- **Now** the menu takes 132 KB and the workshop 296 KB, both inside the 300 KB budget. A mission adds its data, about 85 KB, when it opens.
+- **Next** the size check keeps both screens at 300 KB. The menu still waits for the mission data before it draws, so its real wait is about 215 KB.
 
 ## Scope and non-goals
 
@@ -115,11 +115,9 @@ them, 93 KB. The free workshop reads none of it before a person opens a mission.
   `connection-message.ts`, which keeps message order) and a local project
   (`local-editor-state.ts`). The campaign map waits inside its dialog. The
   menu waits before it mounts, as it lists missions.
-- **Free workshop** starts without the data and loads it in the background 2
-  seconds after start, then refreshes the mission picker and part notes.
-- **Failure** a failed load shows "Missions could not load. Check your
-  connection." in all 9 languages and tries again on the next room message or
-  click. The free workshop keeps working.
+- **Free workshop** starts without the data and loads it in the background 2 seconds after start, then redraws the side panels.
+- **Mission code** the V2 mission generator and the walled mission texts come in the same load, through holder modules (`machine-v2-deferred.ts`, `walled-text-holder.ts`) that the plugin points their importers at.
+- **Failure** a failed load shows "Missions could not load. Check your connection; Kinetic tries again." in all 9 languages and tries again every 3 seconds. The free workshop keeps working. In the menu a failure shows the startup screen's error and Reload.
 
 Turned down:
 
@@ -157,7 +155,7 @@ Turned down:
       LOAD2. Paths: `apps/games/scripts/`, `package.json`. Acceptance: a limit set
       below the measured size fails the build with the screen and both numbers.
       Tests: script test. State: verified, [Games run 49986852492](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49986852492) built with the check on `a4c7d32e` (#2568). Evidence: `scripts/kinetic-first-load-budget.ts` runs in `pnpm build`; limits menu 300 KB, workshop 385 KB; build measured 206.7 KB and 378.0 KB.
-- [ ] LOAD4: the mission data loads when a mission, a room snapshot, a local
+- [x] LOAD4: the mission data loads when a mission, a room snapshot, a local
       project or the campaign map needs it. Depends on: LOAD3. Paths:
       `scripts/kinetic-mission-data.ts`, `astro.config.mjs`,
       `src/kinetic/mission-data.ts`, `connection-message.ts`,
@@ -166,18 +164,47 @@ Turned down:
       a mission link, a room on a mission, a local mission project and the
       campaign map open as before; a blocked data file leaves the free workshop
       working and shows the error. Tests: plugin test, gate tests, browser
-      check of those four paths and the blocked file. State: planned.
-      Evidence: none.
+      check of those four paths and the blocked file. State: implemented.
+      Evidence: build check 296.1 KB of 300 KB; unit and browser checks in
+      the LOAD4 change entry.
 
 ## Continuation
 
 - Updated: 2026-12-17. Baseline: `workbench-soft/workbench-soft.github.io` at
   `2db37585`.
 - Active ownership: branch `kinetic-mission-data`.
-- Next: LOAD4.
+- Next: verify LOAD4 on main and live.
 - Blockers: none.
 
 ## Changes
+
+### 2026-12-17 LOAD4, mission data on demand
+
+| Screen   | Before   | Now      |
+| -------- | -------- | -------- |
+| Menu     | 206.7 KB | 131.5 KB |
+| Workshop | 373.0 KB | 296.1 KB |
+
+- **Data** the browser build ships the authored and curated mission lists
+  empty, with their length, and `src/kinetic/mission-data.ts` fills them in
+  place. Lookups built from the lists rebuild when the lists grow
+  (`machine-deferred-list.ts`).
+- **Waits** a room snapshot on a mission, a local mission project, the
+  campaign map and the menu wait for the data. Room messages keep their order
+  behind a held snapshot.
+- **Limit** the workshop limit drops from 385 KB to 300 KB.
+- **Menu** its first load fell to 132 KB, but it waits for the 85 KB data files
+  before it draws, as it lists missions. This is the old wait moved, not a
+  saving.
+- **New rooms** a new room opens on mission one, so `?new=1` and first
+  visits wait for the data before the mission shows. The menu's free workshop
+  does not.
+- **Checked** on a local Worker: the collaboration and authoring browser
+  shards pass. With the data file blocked, the free workshop opens and works,
+  a mission shows the notice and then appears 2.7 s after the file loads, and
+  the menu shows the startup error with Reload.
+- **Design** `DESIGN.md` of `agent-skills-private` at `ea44b9b6`. The
+  error reuses the workshop notice panel; no new styles.
 
 ### 2026-12-17 LOAD3, size check
 

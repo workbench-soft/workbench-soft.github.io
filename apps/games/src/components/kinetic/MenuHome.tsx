@@ -4,6 +4,7 @@ import { menuCopy } from '../../kinetic/menu-copy.ts';
 import { landingCopy } from '../../kinetic/landing-copy.ts';
 import { CAMPAIGN_SERIES } from '../../shared/machine-campaign-series.ts';
 import { CURATED_CAMPAIGN } from '../../shared/machine-curated-campaign.ts';
+import { expectedLength } from '../../shared/machine-deferred-list.ts';
 import { fill } from '../../kinetic/i18n/define.ts';
 
 export type MenuMode = 'campaigns' | 'workshop' | 'workshop3d' | 'lessons' | 'challenges' | 'projects' | 'settings';
@@ -19,7 +20,7 @@ export function MenuHome({ canContinue, busy, onContinue, onSelect }: Props) {
   const t = menuCopy();
   const landing = landingCopy();
   const space = spaceModeCopy();
-  const counts = { missions: CURATED_CAMPAIGN.length, count: CAMPAIGN_SERIES.length };
+  const counts = { missions: expectedLength(CURATED_CAMPAIGN), count: CAMPAIGN_SERIES.length };
   const modes = [
     { id: 'campaigns', icon: '⚑', title: t.campaigns, tip: fill(t.campaignTip, counts), dimension: null },
     { id: 'workshop', icon: '⚙', title: t.workshop, tip: space.planar, dimension: '2D' },
