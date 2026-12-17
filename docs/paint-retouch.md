@@ -295,3 +295,22 @@ Local tests used the available compiler and verified generated raster modules.
 The production inspector, localized controls, keyboard brush positioning,
 port registration, compiled editor parity and editor recovery remain open.
 The test controls are not shipped UI and no new visual token is introduced.
+
+### R02 / R08 8 MP Liquify endurance
+
+The large-canvas browser check now runs the released Liquify raster adapter
+against native Canvas 2D on a 4000 × 2000 synthetic raster with a soft
+selection. It runs 48 Push strokes in four batches with a 128-pixel brush.
+Source and mask reads must fit within 64 × 64 tiles. Preview patches and
+their ImageData allocations must fit within the brush footprint. The check
+compares RGBA samples inside and outside the selection and verifies exact
+restoration of the selected sample on Cancel.
+
+The disconnected build passed locally on Linux with Chromium 156. It recorded
+384 stroke moves, a largest preview write of 16,512 pixels and batch p95
+synchronous move times of 18.3–20.6 ms. Post-GC browser-process PSS was
+409 MiB with the fixture open, peaked at 427 MiB between batches and fell to
+319 MiB after disposal. The timings exclude input delivery and display
+compositing. The process samples include the browser and fixture canvases.
+Reference mobile device measurements, licensed portrait quality and full
+retouch acceptance remain open.
