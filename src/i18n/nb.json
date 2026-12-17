@@ -461,9 +461,12 @@
             ["Sangliste", "Innebygde sanger og dine egne. Sanger som passer skalaen nå, vises i grønt."],
             [
               "Talesøk",
-              "Si et sangnavn. Ordene fyller søket, og et kort spiller treffet etter 4 s, med mindre du velger et annet eller avbryter."
+              "Si et sangnavn. Ordene fyller søket, og et kort spiller treffet etter 2 s, med mindre du velger et annet eller avbryter."
             ],
-            ["Hey Guitar", "«Hey Guitar, play Metallica One.» Appen svarer «Listening» og spiller den."],
+            [
+              "Hey Guitar",
+              "Si «Hey Guitar» og deretter navnet på en sang eller et band. Du kan begynne med «play». Si «stop» for å avslutte opptaket og starte søket."
+            ],
             [
               "MIDI-opptak",
               "Tar opp tonene og akkordene du spiller. Toner appen spiller av, holdes utenfor opptaket. Trykk på den egne gitarknappen ved avspillingskontrollene for å ta opp en ekte gitar via mikrofonen og gjenkjenne akkordene når du stopper opptaket."
@@ -889,7 +892,7 @@
             ],
             [
               "2D- og 3D-verdener i Kinetic",
-              "Velg et eget 2D- eller 3D-verksted. Merker viser fysikkmodusen for oppdrag og kampanjer; Inn i dybden består bare av romlige oppdrag. Dra X-, Y- eller Z-håndtaket på en valgt 3D-del for å flytte den langs én akse. Koble tidsreleer med fast eller justerbar forsinkelse i 3D; øyeblikksbilder av simuleringen bevarer nedtellingen. SET/RESET-låser holder utgangen aktiv til den nullstilles. En pulsknapp gir seks høye trinn per trykk og bevarer ventende pulser i øyeblikksbildene. Transportbånd flytter gjenstander i 3D langs båndets retning. Taktregistre forsinker signalet med ett simuleringstrinn. Klokken og minnekretsene bruker samme faste tidstrinn i 3D. Styr støttede motorhjul og kraftfelt med signaler i 3D. Drei enveishyllen for å velge hvilken side som bærer lasten. Koble laser og optiske mottakere i 3D. Styr akslene til motordrevne tannhjul og trinser i 3D med signaler. Koble tannhjul og åpne remmer på parallelle aksler i 3D. Signalstyrte clutcher kobler inn og ut remmene. Lette og tunge friksjonsclutcher slurer ved overbelastning. Slagpaneler og vektede vippebrytere gir signal når en last vipper den lange armen i 3D."
+              "Velg et eget 2D- eller 3D-verksted. Merker viser fysikkmodusen for oppdrag og kampanjer; Inn i dybden består bare av romlige oppdrag. Dra X-, Y- eller Z-håndtaket på en valgt 3D-del for å flytte den langs én akse. Koble tidsreleer med fast eller justerbar forsinkelse i 3D; øyeblikksbilder av simuleringen bevarer nedtellingen. SET/RESET-låser holder utgangen aktiv til den nullstilles. En pulsknapp gir seks høye trinn per trykk og bevarer ventende pulser i øyeblikksbildene. Transportbånd flytter gjenstander i 3D langs båndets retning. Taktregistre forsinker signalet med ett simuleringstrinn. Klokken og minnekretsene bruker samme faste tidstrinn i 3D. Styr støttede motorhjul og kraftfelt med signaler i 3D. Drei enveishyllen for å velge hvilken side som bærer lasten. Koble laser og optiske mottakere i 3D. Styr akslene til motordrevne tannhjul og trinser i 3D med signaler. Koble tannhjul og åpne remmer på parallelle aksler i 3D. Signalstyrte clutcher kobler inn og ut remmene. Lette og tunge friksjonsclutcher slurer ved overbelastning. Slagpaneler og vektede vippebrytere gir signal når en last vipper den lange armen i 3D. En reimgenerator gir signal fra akselhastigheten i 3D og belaster reima."
             ]
           ]
         }

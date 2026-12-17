@@ -21,6 +21,7 @@ export function signalStatus(s: Pick<EditorState, 'design' | 'selected' | 'signa
   if (spec.sensorMode === 'pressure')
     return say(fill(active ? t.loadAbove : t.loadBelow, { mass: spec.sensorMass ?? 0 }));
   if (spec.rockAngle !== undefined) return say(active ? t.tipped : t.rest);
+  if (spec.runner?.mode === 'generator') return say(active ? t.high : t.low);
   if (PARTS[part.kind].sensorMode === 'limit') return say(active ? t.pressed : t.released);
   const inputs = s.design.links.filter((link) => link.type === 'wire' && link.to === part.id);
   const count = inputs.filter((link) => s.signals.has(link.from)).length;

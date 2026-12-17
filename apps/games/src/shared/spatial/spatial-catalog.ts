@@ -60,12 +60,14 @@ export function spatialSupport(kind: Kind): SpatialSupport {
     (spec.signal === 'actuator' &&
       (fieldProfile(kind) !== undefined || (spec.motor !== undefined && !spec.transmission)));
   const timer = spec.signal === 'timer';
-  const supportedSignal = kind === 'sensor' || contact || circuit || actuator || timer || spec.light?.mode === 'sensor';
+  const generator = spec.runner?.mode === 'generator';
+  const remote = spec.light?.mode === 'sensor' || generator;
+  const supportedSignal = kind === 'sensor' || contact || circuit || actuator || timer || remote;
   const planned = PLANNED.find(([key]) => {
     if (supportedSignal && (key === 'signal' || key === 'sensorMode')) return false;
     if (rocker && key === 'massOffsetX') return false;
     if (timer && key === 'timerTicks') return false;
-    if (spec.light?.mode === 'sensor' && key === 'remoteSensor') return false;
+    if ((remote && key === 'remoteSensor') || (generator && key === 'runner')) return false;
     return spec[key] !== undefined && spec[key] !== false;
   });
   return planned ? { state: 'planned', reason: planned[1] } : { state: 'ready' };

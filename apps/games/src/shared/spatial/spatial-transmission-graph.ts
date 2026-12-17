@@ -2,7 +2,7 @@ import type { RigidBody, Vector } from '@dimforge/rapier3d-deterministic-compat'
 import { PARTS, type Link } from '../machine.ts';
 import { closesTransmissionCycle, transmissionType, validSpacing } from '../machine-transmission-rules.ts';
 import type { SpatialEntry } from './spatial-body.ts';
-import { rotate } from './spatial-pose.ts';
+import { spatialRotorAxis } from './spatial-joints.ts';
 
 type Axle = { id: string; body: RigidBody; axis: Vector; width: number; switched: boolean; torque: number };
 export type Rotor = Axle & { factor: number; parent: number };
@@ -13,7 +13,7 @@ const byId = (a: { id: string }, b: { id: string }) => (a.id < b.id ? -1 : a.id 
 function attached(entry: SpatialEntry): Axle {
   const { model, body, rotor } = entry;
   const spec = PARTS[model.kind];
-  const axis = rotate(rotor!.body1().rotation(), { x: 0, y: 0, z: 1 });
+  const axis = spatialRotorAxis(rotor!);
   const torque = spec.clutchTorque === undefined ? Infinity : (model.clutchTorque ?? spec.clutchTorque);
   return { id: model.id, body, axis, width: spec.w, switched: !!spec.clutch, torque };
 }

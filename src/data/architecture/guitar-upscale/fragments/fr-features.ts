@@ -16,7 +16,7 @@ const features: Arch['features'] = {
   'Voice search':
     'Dans le navigateur la Speech API entend les mots, et l’app Android utilise le service vocal du téléphone. L’app joue ensuite le morceau de la liste ou le cherche sur les sites.',
   'Hey Guitar':
-    'Sur Android un modèle de mots clés sherpa-onnx venu de KeepPad entend la phrase hors ligne. Dans le navigateur le service vocal écoute tant que la page reste ouverte.',
+    'Sur Android un modèle de mots clés sherpa-onnx venu de KeepPad entend la phrase hors ligne. Dans le navigateur le service vocal écoute tant que la page reste ouverte. Après la phrase d’activation, la reconnaissance vocale transmet les mots dès qu’elle entend « stop ».',
   'MIDI recording':
     'Un enregistreur écoute le bus et range chaque note par tick d’horloge. Les notes jouées par l’app portent une marque, donc la prise les saute. Le bouton de guitare dédié lance directement le parcours existant d’enregistrement des accords par microphone.',
   Looper:

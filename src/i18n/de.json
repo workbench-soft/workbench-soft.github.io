@@ -487,9 +487,12 @@
             ["Songliste", "Eingebaute Songs und Ihre eigenen. Songs, die zur aktuellen Skala passen, erscheinen grün."],
             [
               "Sprachsuche",
-              "Sagen Sie einen Songnamen. Die Wörter füllen die Suche, und eine Karte spielt den Treffer nach 4 s, außer Sie wählen einen anderen oder brechen ab."
+              "Sagen Sie einen Songnamen. Die Wörter füllen die Suche, und eine Karte spielt den Treffer nach 2 s, außer Sie wählen einen anderen oder brechen ab."
             ],
-            ["Hey Guitar", "„Hey Guitar, play Metallica One.“ Die App antwortet „Listening“ und spielt ihn."],
+            [
+              "Hey Guitar",
+              "Sagen Sie „Hey Guitar“ und dann den Namen eines Songs oder einer Band. Sie können mit „play“ beginnen. Mit „stop“ beenden Sie die Aufnahme und starten die Suche."
+            ],
             [
               "MIDI-Aufnahme",
               "Nimmt die Töne und Akkorde auf, die Sie spielen. Töne, die die App selbst abspielt, bleiben aus der Aufnahme. Tippen Sie auf die separate Gitarrentaste bei den Wiedergabesteuerungen, um eine echte Gitarre über das Mikrofon aufzunehmen und beim Stoppen die Akkorde zu erkennen."
@@ -954,7 +957,7 @@
             ],
             [
               "2D- und 3D-Welten in Kinetic",
-              "Wähle eine eigene 2D- oder 3D-Werkstatt. Missions- und Kampagnenabzeichen zeigen den Physikmodus; In die Tiefe enthält nur räumliche Missionen. Ziehe am X-, Y- oder Z-Griff eines gewählten 3D-Teils, um es entlang einer Achse zu bewegen. Verbinde in 3D feste oder einstellbare Zeitrelais; Simulationsstände speichern die verbleibende Wartezeit. SET/RESET-Speicher halten den gesetzten Ausgang bis zum Rücksetzen. Ein Impulstaster liefert sechs hohe Takte pro Druck und bewahrt wartende Impulse im Simulationsstand. Förderbänder transportieren Objekte in 3D entlang ihrer Ausrichtung. Taktregister verzögern ein Signal um einen Simulationstakt. Taktgeber und Speicherschaltungen arbeiten in 3D mit demselben festen Zeitschritt. Unterstützte Motorräder und Kraftfelder lassen sich in 3D per Signal steuern. Drehe das Einwegregal, um die tragende Seite zu wählen. Laser und optische Empfänger lassen sich in 3D verdrahten. Steuere die Achsen von Motorzahnrädern und Riemenscheiben in 3D per Signal. Verbinde in 3D Zahnräder und offene Riemen auf parallelen Achsen. Signalgesteuerte Kupplungen kuppeln die Riemen ein und aus. Leichte und schwere Reibkupplungen rutschen bei Überlast durch. Stoßplatten und gewichtete Wippschalter geben ein Signal, wenn eine Last ihren langen Arm in 3D kippt."
+              "Wähle eine eigene 2D- oder 3D-Werkstatt. Missions- und Kampagnenabzeichen zeigen den Physikmodus; In die Tiefe enthält nur räumliche Missionen. Ziehe am X-, Y- oder Z-Griff eines gewählten 3D-Teils, um es entlang einer Achse zu bewegen. Verbinde in 3D feste oder einstellbare Zeitrelais; Simulationsstände speichern die verbleibende Wartezeit. SET/RESET-Speicher halten den gesetzten Ausgang bis zum Rücksetzen. Ein Impulstaster liefert sechs hohe Takte pro Druck und bewahrt wartende Impulse im Simulationsstand. Förderbänder transportieren Objekte in 3D entlang ihrer Ausrichtung. Taktregister verzögern ein Signal um einen Simulationstakt. Taktgeber und Speicherschaltungen arbeiten in 3D mit demselben festen Zeitschritt. Unterstützte Motorräder und Kraftfelder lassen sich in 3D per Signal steuern. Drehe das Einwegregal, um die tragende Seite zu wählen. Laser und optische Empfänger lassen sich in 3D verdrahten. Steuere die Achsen von Motorzahnrädern und Riemenscheiben in 3D per Signal. Verbinde in 3D Zahnräder und offene Riemen auf parallelen Achsen. Signalgesteuerte Kupplungen kuppeln die Riemen ein und aus. Leichte und schwere Reibkupplungen rutschen bei Überlast durch. Stoßplatten und gewichtete Wippschalter geben ein Signal, wenn eine Last ihren langen Arm in 3D kippt. Ein Riemengenerator erzeugt in 3D ein Signal aus der Drehzahl und belastet den Riemen."
             ]
           ]
         }

@@ -16,7 +16,7 @@ const features: Arch['features'] = {
   'Voice search':
     'The browser speech API hears the words, and the Android app uses the phone speech service. The app then plays the song from the list or searches the song sites.',
   'Hey Guitar':
-    'On Android a sherpa-onnx keyword model from KeepPad hears the phrase offline. In the browser the browser speech service listens while the page is open.',
+    'On Android a sherpa-onnx keyword model from KeepPad hears the phrase offline. In the browser the browser speech service listens while the page is open. After the wake phrase, live speech recognition can submit the words as soon as it hears ‘stop’.',
   'MIDI recording':
     'A recorder listens to the event bus and files each note by clock tick. Notes the app plays carry a mark, so the take skips them. The dedicated guitar button starts the existing microphone chord recording workflow directly.',
   Looper:
