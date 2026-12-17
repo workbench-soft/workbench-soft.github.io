@@ -87,7 +87,16 @@ URL and commits exactly once. A second scenario changes the active layer
 through the editor port while Apply waits for the renderer. The stale preview
 leaves both layers and Undo unchanged, and Cancel keeps the new active layer.
 
-Shared-mode admission and physical acceptance remain open.
+## R02.5 / R07 — Shared-room admission
+
+The v3 browser fixture attaches an editor to a shared room through the existing
+connection. Liquify asks the editor to open a local project. The preview stays
+closed, its raster module stays unloaded, and the visible pixels, room
+revision and raster operations remain unchanged. After leaving the room, the
+same control opens a preview on the restored local document.
+
+The fixture uses a test transport. Shared Liquify writes, authenticated
+two-client parity and physical acceptance remain open.
 
 ## R02.4 / R06: User-facing inspector plan
 

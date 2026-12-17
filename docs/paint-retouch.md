@@ -138,9 +138,10 @@ acceptance gates pass.
   soft edge, comparison, zoom, Cancel and Apply in nine languages. Evidence is in
   the [inspector plan](paint-liquify-dirty-bounds.md#r024--r06-user-facing-inspector-plan).
   A palette shortcut waits for the retouch palette PR.
-- R02.5 / R07 / R08 — Pending: verify shared parity or explicit unavailable state,
-  representative portrait quality, mobile performance, browser matrix and
-  production revision. Describe Liquify as a local-project tool until then.
+- R02.5 / R07 / R08 — The browser fixture confirms that a v3 editor sees the
+  local-project requirement in a shared room and can open Liquify after leaving.
+  Shared raster writes, authenticated two-client parity, representative
+  portrait quality, mobile performance and physical acceptance remain open.
 
 ### R02.3 / R07 local layer binding checkpoint
 
