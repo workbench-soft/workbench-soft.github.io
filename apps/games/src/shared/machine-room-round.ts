@@ -1,19 +1,15 @@
 import type { Blueprint } from './machine.ts';
 import type { MissionProgressIdentity } from './machine-mission-progress.ts';
-import { PLAYER_LIMIT } from './machine-mode-types.ts';
 
 // PRG01 round metadata. It is stored beside room-v1 and never replaces it.
 export const ROOM_ROUND_SCHEMA = 1;
-// Mode names match the W09 room policy, whose free mode is `free`.
-export const ROOM_MODES = ['free', 'specialized', 'turns', 'competition'] as const;
+// MODE1: the game mode lives in `kinetic-mode-v1`. This record keeps writing
+// `free` so an older build still reads it.
+export const ROUND_MODE = 'free';
 export const ROUND_STATUSES = ['lobby', 'active', 'won', 'ended'] as const;
-export const SPECIALIZATIONS = ['mechanic', 'electrician', 'operator'] as const;
-export const ROUND_PARTICIPANT_LIMIT = PLAYER_LIMIT;
 export const ROUND_SECONDS_LIMIT = 24 * 60 * 60;
 
-export type RoomMode = (typeof ROOM_MODES)[number];
 export type RoundStatus = (typeof ROUND_STATUSES)[number];
-export type Specialization = (typeof SPECIALIZATIONS)[number];
 
 export type RoundLevel = {
   id: number;
@@ -32,20 +28,10 @@ export type RoundMilestones = {
 
 export type RoundPolicy = { turnSeconds: number | null; roundSeconds: number | null };
 
-export type TurnState = {
-  order: string[];
-  active: string;
-  turnId: string;
-  deadline: number | null;
-  remainingMs: number | null;
-};
-
-export type CompetitorState = { rev: number; attempts: number; result: RoundResult | null; finished: boolean };
-
 export type RoomRound = {
   schemaVersion: typeof ROOM_ROUND_SCHEMA;
   roomId: string;
-  mode: RoomMode;
+  mode: typeof ROUND_MODE;
   roundId: string;
   sequence: number;
   status: RoundStatus;
@@ -56,9 +42,6 @@ export type RoomRound = {
   result: RoundResult | null;
   milestones: RoundMilestones;
   policy: RoundPolicy;
-  specializations?: Record<string, Specialization[]>;
-  turn?: TurnState;
-  competitors?: Record<string, CompetitorState>;
   migratedFrom?: 'room-v1';
 };
 
@@ -76,7 +59,7 @@ export function isTime(value: unknown): value is number {
 }
 
 // The public part of a round in each state frame; no roster or result data.
-export type RoundView = { mode: RoomMode; roundId: string; sequence: number; status: RoundStatus };
+export type RoundView = { mode: typeof ROUND_MODE; roundId: string; sequence: number; status: RoundStatus };
 
 export function roundView(round: RoomRound): RoundView {
   return { mode: round.mode, roundId: round.roundId, sequence: round.sequence, status: round.status };

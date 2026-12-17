@@ -4,7 +4,6 @@ import { historyEnvelope } from './machine-history-fixture.ts';
 import { restartRun } from './machine-run-control-fixture.ts';
 import { POLICY_KEY } from './machine-room-policy-store.ts';
 import { LEGACY_ROUND } from '../src/shared/machine-room-policy.ts';
-import { registerModeRules } from '../src/shared/machine-mode-rules.ts';
 
 const put = (id: string) => ({ t: 'put', part: { id, kind: 'ball', x: 120, y: 80, a: 0 } }) as const;
 
@@ -60,12 +59,9 @@ describe('Kinetic room policy gate (N04/N05)', () => {
     expect(session.record.design.parts.map(({ id }) => id)).toEqual(['ball', 'this-round']);
   });
 
-  it('runs registered mode rules after the shared checks and fails closed for unknown modes', async () => {
+  it('keeps a room read-only when a newer build stored another mode in the policy', async () => {
     const { session, storage, editor, send, last } = await policyRoom();
-    registerModeRules('test-turns', {
-      authorize: (_ctx, action) => (action.kind === 'edit' ? 'forbidden' : undefined),
-    });
-    await session.policy.replace(storage, { ...session.policy.current, rev: 1, mode: 'test-turns' });
+    await session.policy.replace(storage, { ...session.policy.current, rev: 1, mode: 'turns' });
     await send(editor, historyEnvelope(session, put('blocked')));
     expect(last(editor)).toMatchObject({ detail: 'forbidden' });
     await session.policy.replace(storage, { ...session.policy.current, rev: 2, mode: 'unknown-mode' });

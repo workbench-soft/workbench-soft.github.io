@@ -7,6 +7,7 @@ import { runHooks, runRoom } from './machine-run-control-fixture.ts';
 import { TranslationStorage } from './machine-translate-fixture.ts';
 import { roomState } from './machine-room-state.ts';
 import { LEGACY_ROUND } from '../src/shared/machine-room-policy.ts';
+import { MODE_KEY } from '../src/shared/machine-mode-types.ts';
 
 describe('Kinetic durable room rounds', () => {
   it('migrates once, then reuses the stored round', async () => {
@@ -80,7 +81,10 @@ describe('Kinetic durable room rounds', () => {
   it('maps every PRG01 field to a durable key or an owner', () => {
     expect(ROOM_DURABLE_KEYS).toContain(ROUND_KEY);
     expect(ROOM_DURABLE_KEYS.every((key) => /^room-[a-z-]+-?v1$|^room-v1$/.test(key))).toBe(true);
-    expect(pendingPrg01Fields()).toEqual(['competitorWorlds']);
+    expect(pendingPrg01Fields()).toEqual([]);
+    for (const field of ['mode', 'specializations', 'activeTurn', 'competitorSummary', 'competitorWorlds'] as const)
+      expect(PRG01_FIELDS[field]).toEqual([MODE_KEY]);
+    expect(ROOM_DURABLE_KEYS).not.toContain(MODE_KEY);
     expect(Object.keys(PRG01_FIELDS)).toHaveLength(34);
   });
 });

@@ -2,7 +2,7 @@ import { seed, type Blueprint } from './machine.ts';
 import { levelBlueprint } from './machine-levels.ts';
 import { currentMissionProgressIdentity } from './machine-mission-progress.ts';
 import type { RoomRecord } from './machine-room-record.ts';
-import { ROOM_ROUND_SCHEMA, type RoomMode, type RoomRound, type RoundLevel } from './machine-room-round.ts';
+import { ROOM_ROUND_SCHEMA, ROUND_MODE, type RoomRound, type RoundLevel } from './machine-room-round.ts';
 import { isV2Level, v2Seed } from './machine-v2-id.ts';
 
 // Injected so tests and replays get stable IDs and times.
@@ -27,7 +27,6 @@ export function levelStart(level: number): Blueprint {
 export type FreshRound = {
   roomId: string;
   sequence: number;
-  mode: RoomMode;
   roundId?: string;
   level: number;
   start: Blueprint;
@@ -37,10 +36,10 @@ export async function freshRound(input: FreshRound, clock: RoundClock): Promise<
   return {
     schemaVersion: ROOM_ROUND_SCHEMA,
     roomId: input.roomId,
-    mode: input.mode,
+    mode: ROUND_MODE,
     roundId: input.roundId ?? clock.newId(),
     sequence: input.sequence,
-    status: input.mode === 'competition' ? 'lobby' : 'active',
+    status: 'active',
     level: await roundLevel(input.level),
     start: structuredClone(input.start),
     attempts: 0,
@@ -61,6 +60,6 @@ export async function roundFromRoom(
   roundId?: string,
 ): Promise<RoomRound> {
   const start = levelStart(record.level);
-  const fresh = await freshRound({ roomId, roundId, sequence, mode: 'free', level: record.level, start }, clock);
+  const fresh = await freshRound({ roomId, roundId, sequence, level: record.level, start }, clock);
   return { ...fresh, status: record.won ? 'won' : 'active', migratedFrom: 'room-v1' };
 }
