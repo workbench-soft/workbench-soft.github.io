@@ -1,6 +1,6 @@
 import { useRef, useState } from 'preact/hooks';
 import { campaignDialogCopy } from './campaign-dialog-copy.ts';
-import { CampaignBrowserContent } from './CampaignBrowserContent.tsx';
+import { CampaignContent } from './campaign-content.ts';
 import type { CampaignBrowserProps } from './campaign-browser-props.ts';
 
 export function CampaignBrowser(props: CampaignBrowserProps) {
@@ -37,7 +37,7 @@ export function CampaignBrowser(props: CampaignBrowserProps) {
             {t.close}
           </button>
         </div>
-        {opened && <CampaignBrowserContent {...props} close={close} />}
+        {opened && <CampaignContent.Content {...props} close={close} />}
       </dialog>
     </>
   );
