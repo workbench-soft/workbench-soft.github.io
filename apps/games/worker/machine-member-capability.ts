@@ -1,9 +1,11 @@
 import { isParticipant, type Participant, type RoomRole } from '../src/shared/machine-participant.ts';
+import { PLAYER_LIMIT } from '../src/shared/machine-mode-types.ts';
 export type { Participant, RoomRole };
 export type MemberRecord = Participant & { tokenHash: string };
 
 export const MEMBER_LIMIT = 64;
-export const PARTICIPANT_LIMIT = 12;
+// Admission shares the mode state cap, so every admitted roster still validates.
+export const PARTICIPANT_LIMIT = PLAYER_LIMIT;
 const tokenPattern = /^[a-f0-9]{64}$/;
 
 function hex(bytes: Uint8Array) {

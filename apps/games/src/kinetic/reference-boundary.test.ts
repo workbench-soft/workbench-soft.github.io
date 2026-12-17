@@ -1,5 +1,4 @@
 import { readFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 
 const root = new URL('../', import.meta.url);
@@ -34,7 +33,8 @@ function graph(entries: string[]) {
     visited.add(path.href);
     pending.push(...dependencies(readFileSync(path, 'utf8')).map((next) => new URL(next, path)));
   }
-  return [...visited].map((path) => fileURLToPath(path).replace(fileURLToPath(root), ''));
+  // Slice the URL, not a file path, so Windows backslashes cannot hide a module.
+  return [...visited].map((href) => href.slice(root.href.length));
 }
 
 describe('W05 browser reference boundary', () => {

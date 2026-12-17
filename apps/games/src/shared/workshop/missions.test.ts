@@ -30,7 +30,8 @@ describe('W18 chapter 13, Workshop Classics', () => {
       expect(await won(mission, (copy) => ((copy.solution = []), (copy.solutionWires = [])))).toBe(false);
     });
 
-    it('loses with any player connection missing', async () => {
+    // Two missions have no player wires: skipped, not passed.
+    it.runIf(Boolean(mission.solutionWires?.length))('loses with any player connection missing', async () => {
       for (const link of mission.solutionWires ?? [])
         expect(
           await won(

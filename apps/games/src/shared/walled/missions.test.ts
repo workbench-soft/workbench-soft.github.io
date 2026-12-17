@@ -48,9 +48,13 @@ describe('W17 CH04 Tunnels & Niches', () => {
       expect(await outcome(mission, [])).not.toBe('won');
     });
 
-    it('loses with any player part missing or dropped on the sink', async () => {
-      for (const solution of [...short, ...onSink]) expect(await outcome(mission, solution)).not.toBe('won');
-    });
+    // A mission whose parts are all locked has no variant to drop: skipped, not passed.
+    it.runIf(short.length + onSink.length > 0)(
+      'loses with any player part missing or dropped on the sink',
+      async () => {
+        for (const solution of [...short, ...onSink]) expect(await outcome(mission, solution)).not.toBe('won');
+      },
+    );
   });
 
   it('refuses a part placed in a pipe wall', () => {

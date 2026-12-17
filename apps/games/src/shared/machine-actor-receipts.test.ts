@@ -49,7 +49,8 @@ describe('Kinetic authenticated edit receipts', () => {
     expect(ackB).toMatchObject({ t: 'edit-ack' });
     expect(await session.versionedEdit(second, actorA)).toMatchObject({ reason: 'id-reused' });
     expect(values.get(journal.MEMBER_RECEIPTS_KEY)).toHaveLength(2);
-    expect(values.get(journal.RECEIPTS_KEY)).toEqual([]);
+    // An unchanged empty legacy journal is skipped to save a row; readers treat a missing key as empty.
+    expect(values.get(journal.RECEIPTS_KEY) ?? []).toEqual([]);
     const recovered = new MachineRoomSession(adapter);
     await recovered.load();
     expect(await recovered.versionedEdit(first, actorA)).toEqual(ackA);

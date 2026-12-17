@@ -5,6 +5,7 @@ import type { ModeContext } from './machine-mode-context.ts';
 import { saveMode, type ModeRuntime } from './machine-mode-store.ts';
 import { reconcileMode } from './machine-mode-reconcile.ts';
 import { publishMode } from './machine-mode-publish.ts';
+import { prepareSpace } from '../src/shared/spatial/rapier-load.ts';
 
 // One server world simulates at a time per room; further attempts wait in a
 // durable queue. Each chunk yields so the room keeps serving players.
@@ -36,7 +37,10 @@ export async function queueAttempt(
 export function resumeAttempts(ctx: ModeContext, runtime: ModeRuntime) {
   if (active.has(runtime) || !runtime.state.competition?.pending.length) return;
   active.add(runtime);
-  void evaluateQueue(ctx, runtime).finally(() => active.delete(runtime));
+  // A failure leaves the head queued; the next message retries it.
+  void evaluateQueue(ctx, runtime)
+    .catch((error: unknown) => console.error('KINETIC_COMPETITION_EVALUATION_FAILED', error))
+    .finally(() => active.delete(runtime));
 }
 
 async function evaluateQueue(ctx: ModeContext, runtime: ModeRuntime) {
@@ -45,6 +49,8 @@ async function evaluateQueue(ctx: ModeContext, runtime: ModeRuntime) {
     const head = runtime.state.competition?.pending[0];
     const world = head && runtime.worlds.get(head.participantId);
     if (!head || !world) return;
+    // A spatial mission steps Rapier, which this room may not have loaded yet.
+    await prepareSpace(world.design);
     const job = evaluationJob(world.design, ctx.session.record.level);
     const started = performance.now();
     let result = evaluateChunk(job, EVALUATION_CHUNK_TICKS);

@@ -11,9 +11,13 @@ const page = globalThis as {
 };
 
 /** `?lang=` on the page URL, so a link or a blocked storage still picks the language. */
+let parsed: { search: string; lang: string | null } | undefined;
 function urlLang(): string | null {
   const search = page.location?.search;
-  return search === undefined ? null : new URLSearchParams(search).get('lang');
+  if (search === undefined) return null;
+  // Every copy lookup asks; the query string changes rarely, so it is parsed once per value.
+  if (parsed?.search !== search) parsed = { search, lang: new URLSearchParams(search).get('lang') };
+  return parsed.lang;
 }
 
 function savedLang(): string | null {

@@ -49,6 +49,12 @@ export async function panelMobileSmoke(page: Page) {
   await page.locator('[data-kind="ball"]').click();
   await panelExpanded(page, 'library', false);
   await visibleControl(page, page.locator('#quick-place'));
+  const lines = await page.locator('#quick-place').evaluate((node) => {
+    const range = document.createRange();
+    range.selectNodeContents(node);
+    return new Set([...range.getClientRects()].map((rect) => Math.round(rect.top))).size;
+  });
+  assert.equal(lines, 1, 'The Place label stays on one line in the mobile rail');
   assert.equal(await page.locator('#board').evaluate((node) => node === document.activeElement), true);
   assert.equal(await page.locator('#part-picker option').count(), count, 'Choosing a tile only arms placement');
 }

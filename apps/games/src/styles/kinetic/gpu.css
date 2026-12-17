@@ -23,6 +23,10 @@
 .victory {
   z-index: 3;
 }
+/* The result card outranks the transient notice, which would otherwise paint over its last button. */
+.workbench:has(.victory) > #notice-panel #notice {
+  z-index: 1;
+}
 @media (max-width: 560px) {
   .session #status {
     max-width: 52px;

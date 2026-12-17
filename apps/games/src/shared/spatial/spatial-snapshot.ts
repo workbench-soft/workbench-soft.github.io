@@ -6,6 +6,7 @@ import { spatialSolver } from './spatial-one-way.ts';
 import { spatialConveyorUpdater } from './spatial-conveyors.ts';
 import { spatialUpdater } from './spatial-updater.ts';
 import { spatialTerrainObserver } from './spatial-terrain-observer.ts';
+import { sha256Hex } from '../sha256-hex.ts';
 import { packSpatialSnapshot, unpackSpatialSnapshot } from './spatial-snapshot-format.ts';
 import { restoreSpatialStatefulRun } from './spatial-stateful-state.ts';
 import { restoreLightReceiverIndicators } from './spatial-light-receivers.ts';
@@ -54,8 +55,7 @@ export function restoreSpatialSnapshot(items: Body[], bytes: Uint8Array, links: 
 
 /** SHA-256 of a snapshot, stored with spatial replays. */
 export async function snapshotHash(bytes: Uint8Array): Promise<string> {
-  const digest = await crypto.subtle.digest('SHA-256', bytes as Uint8Array<ArrayBuffer>);
-  return Array.from(new Uint8Array(digest), (n) => n.toString(16).padStart(2, '0')).join('');
+  return sha256Hex(bytes);
 }
 
 /** FNV-1a over the float32 bits of every pose, in part ID order: equal hashes mean equal worlds. */

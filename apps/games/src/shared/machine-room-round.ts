@@ -1,5 +1,6 @@
 import type { Blueprint } from './machine.ts';
 import type { MissionProgressIdentity } from './machine-mission-progress.ts';
+import { PLAYER_LIMIT } from './machine-mode-types.ts';
 
 // PRG01 round metadata. It is stored beside room-v1 and never replaces it.
 export const ROOM_ROUND_SCHEMA = 1;
@@ -7,7 +8,7 @@ export const ROOM_ROUND_SCHEMA = 1;
 export const ROOM_MODES = ['free', 'specialized', 'turns', 'competition'] as const;
 export const ROUND_STATUSES = ['lobby', 'active', 'won', 'ended'] as const;
 export const SPECIALIZATIONS = ['mechanic', 'electrician', 'operator'] as const;
-export const ROUND_PARTICIPANT_LIMIT = 12;
+export const ROUND_PARTICIPANT_LIMIT = PLAYER_LIMIT;
 export const ROUND_SECONDS_LIMIT = 24 * 60 * 60;
 
 export type RoomMode = (typeof ROOM_MODES)[number];

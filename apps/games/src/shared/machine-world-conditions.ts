@@ -28,8 +28,6 @@ export function worldConditions(level?: ConditionFields): WorldConditions {
   return Object.freeze({ gravity: level.gravity ?? 1, airDensity: level.airDensity ?? 1 });
 }
 
-export const isDefaultWorld = (conditions: WorldConditions) => conditions.gravity === 1 && conditions.airDensity === 1;
-
 const runs = new WeakMap<Body[], WorldConditions>();
 
 /** Binds a mission's conditions to a run before its world is built, as terrain does. */

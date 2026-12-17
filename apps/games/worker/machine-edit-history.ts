@@ -11,12 +11,12 @@ import type { EditReceipt } from './machine-edit-receipts.ts';
 import { historySummary, historyHead } from './machine-history-view.ts';
 import { decodeHistory, type HistoryRecord, type HistoryOperation } from './machine-history-record.ts';
 import { boundHistory } from './machine-history-limits.ts';
+import { sha256Hex } from '../src/shared/sha256-hex.ts';
 
 export async function historyHash(record: RoomRecord): Promise<string> {
   const design: unknown[] = [record.design.parts.map(partSignature), record.design.links.map(linkSignature)];
   if (record.design.groups?.length) design.push(record.design.groups.map(groupSignature));
-  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(JSON.stringify(design)));
-  return Array.from(new Uint8Array(digest), (n) => n.toString(16).padStart(2, '0')).join('');
+  return sha256Hex(JSON.stringify(design));
 }
 
 export class RoomEditHistory {

@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef } from 'preact/hooks';
 import type { Kind } from '../../shared/machine.ts';
 import type { LibraryRow } from '../../kinetic/library-model.ts';
 import { groupLibraryRows } from '../../kinetic/library-groups.ts';
-import { PartTile } from './PartTile.tsx';
+import { MemoPartTile } from './part-tile-memo.ts';
 import { keepPartHeightsEqual } from '../../kinetic/equal-part-heights.ts';
 import { libraryCopy } from './library-copy.ts';
 
@@ -23,7 +23,7 @@ function TileGrid({ rows, visibleKinds, compact, selected, favorites, canEdit, o
   return (
     <div class={compact ? 'parts mission-parts' + (visibleKinds.size === 1 ? ' mission-parts-single' : '') : 'parts'}>
       {rows.map((row) => (
-        <PartTile
+        <MemoPartTile
           key={row.kind}
           row={row}
           compact={compact}

@@ -1,4 +1,5 @@
 import type { ResultCopy } from '../result-copy.ts';
+import { forms } from './count-text.ts';
 
 export const resultCopyB = {
   es: {
@@ -8,7 +9,7 @@ export const resultCopyB = {
     stars: '{count} de 3 estrellas',
     starSolved: 'Resuelta',
     starHints: 'Sin la pista paso a paso',
-    starParts: '{par} piezas colocadas o menos',
+    starParts: forms('Como máximo {n} pieza colocada', 'Como máximo {n} piezas colocadas'),
     skipped: 'Saltada por ahora',
     parts: 'Piezas colocadas: {parts}',
     time: 'Tiempo de ejecución: {seconds} s',
@@ -30,7 +31,7 @@ export const resultCopyB = {
     stars: '{count} av 3 stjerner',
     starSolved: 'Løst',
     starHints: 'Uten trinnvis hint',
-    starParts: '{par} plasserte deler eller færre',
+    starParts: forms('Høyst {n} plassert del', 'Høyst {n} plasserte deler'),
     skipped: 'Hoppet over foreløpig',
     parts: 'Plasserte deler: {parts}',
     time: 'Kjøretid: {seconds} s',
@@ -52,7 +53,7 @@ export const resultCopyB = {
     stars: '{count}/3 颗星',
     starSolved: '已解决',
     starHints: '未使用分步提示',
-    starParts: '放置零件不超过 {par} 个',
+    starParts: forms('放置零件不超过 {n} 个', '放置零件不超过 {n} 个'),
     skipped: '暂时跳过',
     parts: '放置零件：{parts}',
     time: '运行时间：{seconds} 秒',

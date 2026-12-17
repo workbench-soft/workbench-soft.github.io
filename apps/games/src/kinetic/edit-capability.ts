@@ -1,9 +1,4 @@
-import {
-  isPartGroupEditType,
-  PART_GROUPS_CAPABILITY,
-  REMOVE_PART_GROUP,
-  SAVE_PART_GROUP,
-} from '../shared/machine-part-groups.ts';
+import { isPartGroupEditType, PART_GROUPS_CAPABILITY } from '../shared/machine-part-groups.ts';
 import { HISTORY_CAPABILITY, isHistoryType } from '../shared/machine-history-command.ts';
 import { FRAGMENT_CAPABILITY, isFragmentType, isInsertFragment } from '../shared/machine-fragment-command.ts';
 import { GROUP_ACTIONS_CAPABILITY, isGroupActionType } from '../shared/machine-group-actions.ts';
@@ -33,30 +28,7 @@ export function isDurableEdit(edit: object): boolean {
 
 export function capabilityNotice(capability: string): string {
   const t = editNoticesCopy();
-  return capability === 'translate-parts' || capability === SPATIAL_TRANSLATE_CAPABILITY
-    ? t.moveUnavailable
-    : capability === HISTORY_CAPABILITY
-      ? t.historyUnavailable
-      : t.groupUnavailable;
-}
-export const durableEditTypes = new Set([
-  ...ordinaryEdits,
-  'translate-parts',
-  ARRANGE_PARTS,
-  SAVE_PART_GROUP,
-  REMOVE_PART_GROUP,
-  'delete-parts',
-  'duplicate-parts',
-  'insert-fragment',
-  'history-undo',
-  'history-redo',
-]);
-
-export function unavailableEdit(capability: string) {
-  const t = editNoticesCopy();
-  return capability === 'translate-parts' || capability === SPATIAL_TRANSLATE_CAPABILITY
-    ? t.moveUnavailable
-    : capability === GROUP_ACTIONS_CAPABILITY
-      ? t.groupActionsUnavailable
-      : t.historyUnavailable;
+  if (capability === 'translate-parts' || capability === SPATIAL_TRANSLATE_CAPABILITY) return t.moveUnavailable;
+  if (capability === HISTORY_CAPABILITY) return t.historyUnavailable;
+  return capability === GROUP_ACTIONS_CAPABILITY ? t.groupActionsUnavailable : t.groupUnavailable;
 }

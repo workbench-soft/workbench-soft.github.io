@@ -1,4 +1,5 @@
 import { defineCopy } from './i18n/define.ts';
+import { forms, type CountForms } from './i18n/count-text.ts';
 import { resultCopyA } from './i18n/mission-result-a.ts';
 import { resultCopyB } from './i18n/mission-result-b.ts';
 import { resultCopyC } from './i18n/mission-result-c.ts';
@@ -10,7 +11,7 @@ export type ResultCopy = {
   stars: string;
   starSolved: string;
   starHints: string;
-  starParts: string;
+  starParts: CountForms;
   skipped: string;
   parts: string;
   time: string;
@@ -33,7 +34,7 @@ const en: ResultCopy = {
   stars: '{count} of 3 stars',
   starSolved: 'Solved',
   starHints: 'Without the step by step hint',
-  starParts: '{par} placed parts or fewer',
+  starParts: forms('At most {n} placed part', 'At most {n} placed parts'),
   skipped: 'Skipped for now',
   parts: 'Parts placed: {parts}',
   time: 'Run time: {seconds} s',

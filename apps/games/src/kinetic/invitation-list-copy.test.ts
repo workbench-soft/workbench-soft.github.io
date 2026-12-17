@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { KINETIC_LANGUAGES } from './copy-locale.ts';
+import { KINETIC_LANGS as KINETIC_LANGUAGES } from './i18n/lang.ts';
 import { invitationListCopy } from './invitation-list-copy.ts';
 
 it('ships every invitation list label in all nine languages', () => {

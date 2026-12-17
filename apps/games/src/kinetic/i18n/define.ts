@@ -25,9 +25,12 @@ export const registeredCatalogues = (): ReadonlyMap<string, Catalogue<unknown>> 
 export function defineCopy<const T extends object>(name: string, en: T, rest: Omit<Catalogue<Widen<T>>, 'en'>) {
   const catalogue = { en, ...rest } as Catalogue<Widen<T>>;
   registry.set(name, catalogue);
-  return (locale?: string): Widen<T> & { lang: KineticLang } => {
+  type Resolved = Widen<T> & { lang: KineticLang };
+  // Library tiles resolve copy hundreds of times a render; each language is copied once.
+  const resolved: Partial<Record<KineticLang, Resolved>> = {};
+  return (locale?: string): Resolved => {
     const lang = kineticLang(locale);
-    return { lang, ...catalogue[lang] };
+    return (resolved[lang] ??= Object.freeze({ lang, ...catalogue[lang] }) as Resolved);
   };
 }
 

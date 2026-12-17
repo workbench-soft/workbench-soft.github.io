@@ -12,6 +12,7 @@ import {
 import { richTranslationParts } from '../../worker/machine-translate-fixture.ts';
 
 describe('Bounded persisted history', () => {
+  // 67 sequential edits and undos, each awaiting Web Crypto digests: 946 ms alone, over 5 s under suite load.
   it('retains at most 32 own steps and keeps the newest reversible sequence after restart', async () => {
     const { session, storage } = await historyRoom();
     const start = session.record.design.parts[0].x;
@@ -24,7 +25,7 @@ describe('Bounded persisted history', () => {
     for (let n = 0; n < 32; n++) expect(await historyUndo(recovered)).toMatchObject({ t: 'edit-ack' });
     expect(recovered.record.design.parts[0].x).toBe(start + 3);
     expect(historyView(recovered)).toMatchObject({ undoCount: 0, redoCount: 32 });
-  });
+  }, 20_000);
 
   it('bounds room entries independently of per-author depth', async () => {
     const { session, storage } = await historyRoom();

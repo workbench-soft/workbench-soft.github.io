@@ -2715,3 +2715,14 @@ The latest recorded source inventory contains 306 part kinds. The current family
 - **Assistive technology:** TalkBack, VoiceOver, desktop screen-reader navigation, visible keyboard focus and the two-device reconnect/reset scenario remain manual checks. Follow `apps/games/docs/kinetic-w03-device-acceptance.md`.
 
 The earlier December 10 gap list is historical. This entry supersedes its open M03 category, slack-pulley, catapult and chain items.
+
+## 2026-12-17: five-lens audit fixes (#1854)
+
+Implemented, pending main checks and deployment:
+
+- **Rounds:** mission loads and snapshot restores are refused mid-round. Attempts on 3D missions finish. The lobby lists everyone who can edit, and results show only this round.
+- **UX:** the host can leave free cooperation. The star rule has plural forms in 9 languages. The Ready toggle keeps one name.
+- **Cost and speed:** a member-room edit writes 8 Durable Object keys instead of 11. Search re-renders only changed library tiles.
+- **Tests:** the 100-line guard scans subfolders, and six slow suites run as smaller tests.
+
+Open from the audit: `room-policy`, `room-round-v1` and `kinetic-mode-v1` each record the room mode; first-load JS is above the 300 KB budget; a first visit joins a public room before the player picks an entry.
