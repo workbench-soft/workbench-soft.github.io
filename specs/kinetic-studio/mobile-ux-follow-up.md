@@ -252,6 +252,24 @@ KUX10: переход из кампании к сохранённым черте
 нарушении target-size дополнительно фиксируются clipping ancestors,
 точки hit-test и скриншот. Полная приёмка остаётся OPEN.
 
+### KUX10-MENU — Back and soundtrack controls
+
+- [ ] Give Back and the soundtrack trigger separate touch targets in the menu
+      header. On `03a914a`, the fixed trigger covers Back at 390×844 and
+      844×390. The header places its existing controls in two columns and keeps
+      the soundtrack panel anchored to its trigger. Use the 48 px touch target
+      and 8 px control gap from snapshot `90568fb263205b8de2da027e09df094c226bd4ab`.
+- **Acceptance** check 320×568, 390×844, 844×390 and desktop in the menu
+  browser smoke. Verify that both buttons fit and can be hit independently.
+  Check the open volume panel, Escape, Back and focus return at a section
+  link. Read the live Games release marker and repeat the read-only check.
+- **Paths** menu header, menu soundtrack mount and menu CSS, plus the
+  responsive menu smoke. Web and native builds share the menu. The workshop
+  soundtrack uses the existing workshop header.
+- **Continuation** baseline `03a914a`, branch `kinetic-kux10-menu-controls`.
+  Next, implement the header and run the geometry smoke. Physical device and
+  assistive technology acceptance remain with KUX10.
+
 ### KUX10 — проверенные ревизии
 
 - На `0abcd62763b7ae1e1a0e5c244f5e9c4d26684bdd` прошли все пять
