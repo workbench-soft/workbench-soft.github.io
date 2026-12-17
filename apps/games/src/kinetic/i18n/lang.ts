@@ -35,12 +35,23 @@ export function langOf(locale: string | null | undefined): KineticLang | undefin
   return isLang(code) ? code : undefined;
 }
 
+let english = false;
+/** Keeps the whole page in English after the chosen language failed to load. */
+export const showEnglish = (on = true) => {
+  english = on;
+};
+
 /**
  * The language Kinetic shows. An explicit locale wins, then the URL language,
  * the Games site choice, the browser language and finally English.
  */
 export function kineticLang(locale?: string): KineticLang {
   if (locale !== undefined) return langOf(locale) ?? 'en';
+  return english ? 'en' : chosenLang();
+}
+
+/** The person's own choice, even while the page falls back to English. Links between pages carry it. */
+export function chosenLang(): KineticLang {
   const browser = typeof navigator === 'undefined' ? undefined : navigator.language;
   return langOf(urlLang()) ?? langOf(savedLang()) ?? langOf(browser) ?? 'en';
 }

@@ -1,18 +1,9 @@
 import { PARTS, type Kind } from '../shared/machine.ts';
 import { basePurposes, knownMaterials, materialTerms } from './library-base-metadata.ts';
 import { featureTerms } from './library-feature-terms.ts';
-import { KINETIC_LANGS } from './i18n/lang.ts';
+import { libraryNormalize } from './library-normalize.ts';
 import { partName } from './part-name.ts';
 import { materialName } from './part-terms-copy.ts';
-
-export const libraryNormalize = (value: string) =>
-  value
-    .replace(/([a-z])([A-Z])/g, '$1 $2')
-    .normalize('NFKD')
-    .replace(/\p{M}/gu, '')
-    .toLowerCase()
-    .replace(/[^\p{L}\p{N}]+/gu, ' ')
-    .trim();
 
 export type LibraryMetadata = { purpose: string; dimensions: string; material?: string; searchable: string };
 
@@ -26,14 +17,14 @@ const metadata = new Map(
       [
         kind,
         part.name,
-        // Search finds a part by its name in any language, English included.
-        ...KINETIC_LANGS.map((lang) => partName(kind, lang)),
+        // The shown language. `searchNames` adds the other languages on the first search.
+        partName(kind),
         part.category,
         purpose,
         dimensions,
         material,
         materialTerms[material ?? ''],
-        ...(material ? KINETIC_LANGS.map((lang) => materialName(material, lang)) : []),
+        material && materialName(material),
         featureTerms(kind, part),
       ].join(' '),
     );

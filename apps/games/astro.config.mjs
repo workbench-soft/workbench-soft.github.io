@@ -2,6 +2,7 @@ import { defineConfig } from 'astro/config';
 import preact from '@astrojs/preact';
 import sitemap from '@astrojs/sitemap';
 import { ROUTES } from './src/site/routes.ts';
+import { kineticLanguagePacks } from './scripts/kinetic-language-packs.ts';
 
 // Keep in step with src/shared/paths.ts.
 const BASE = '/games';
@@ -40,7 +41,7 @@ export default defineConfig({
     }),
   ],
   vite: {
-    plugins: [roomLinks],
+    plugins: [roomLinks, kineticLanguagePacks()],
     // Rooms and requested final hints run in `wrangler dev` on port 8787.
     server: {
       proxy: {

@@ -1,6 +1,4 @@
 import { defineCopy } from './i18n/define.ts';
-import { updateFeedback } from './feedback-ui.ts';
-import { serverTextCopy } from './server-text-copy.ts';
 import ru from './i18n/text/workbench-notice/ru.ts';
 import de from './i18n/text/workbench-notice/de.ts';
 import fr from './i18n/text/workbench-notice/fr.ts';
@@ -30,8 +28,3 @@ export type WorkbenchNoticeText = typeof en;
 
 /** Workbench status text: send and help notices, transport labels, profile and share prompts. */
 export const workbenchNoticeCopy = defineCopy('workbench.notice', en, { ru, de, fr, es, zh, ja, ko, nb });
-
-/** Shows a workbench notice in the page language. */
-export function showNotice(key: 'connecting' | 'helpFailed' | 'viewOnly') {
-  updateFeedback('notice', key === 'viewOnly' ? serverTextCopy().viewOnly : workbenchNoticeCopy()[key]);
-}

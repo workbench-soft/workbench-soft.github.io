@@ -1,4 +1,5 @@
 import { compactLibrary, expandedLibrary, quickLibraryKinds } from '../../kinetic/library-presentation.ts';
+import { useSearchNames } from '../../kinetic/library-search-names.ts';
 import type { Kind } from '../../shared/machine.ts';
 import { defaultLibraryFilter, libraryMatcher, type LibraryRow } from '../../kinetic/library-model.ts';
 import { LibraryEntry } from './LibraryEntry.tsx';
@@ -32,12 +33,12 @@ export function PartsGrid(props: Props) {
   const { room, sandbox = false, preferBasics = false, rows, selected, canEdit, onSelect, reason = '' } = props;
   const { preferences, remember, favorite } = usePartPreferences(onSelect);
   const { filter, setFilter, scope, setScope, guided, switchBasics } = useLessonLibrary(room, sandbox, preferBasics);
+  const searching = useSearchNames(filter.query);
   const compact = compactLibrary.value;
   const quick = compact && !expandedLibrary.value;
   const allowedKinds = collectionKinds(scope, preferences, guided?.kinds);
   const matches = libraryMatcher(filter);
-  const quickKinds =
-    quick && sandbox && scope === 'all' && !filter.query.trim() ? quickLibraryKinds(preferences) : null;
+  const quickKinds = quick && sandbox && scope === 'all' && !searching ? quickLibraryKinds(preferences) : null;
   const visible = rows.filter((row) => matches(row) && (allowedKinds ?? quickKinds)?.has(row.kind) !== false);
   const ordered = collectionOrder(rows, quick && scope === 'all' ? 'recent' : scope, preferences);
   const unavailable = rows.filter((row) => !row.allowed).length;

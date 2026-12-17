@@ -25,7 +25,9 @@ import '../styles/kinetic/kinetic-notice-page.css';
     </main>
     <footer><a href="/games/kinetic/" data-kt="openStudio">Open Kinetic Studio</a></footer>
     <script>
+      import { loadLanguagePack } from '../kinetic/i18n/packs.ts';
       import { translatePage } from '../kinetic/page-chrome-copy.ts';
+      await loadLanguagePack();
       translatePage();
     </script>
   </body>

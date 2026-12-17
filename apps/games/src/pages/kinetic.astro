@@ -49,9 +49,11 @@ const image = new URL(asset('/kinetic-share.png'), Astro.site).href;
     <footer><span data-kt="footer">WORKBENCH GAMES · KINETIC STUDIO</span><span data-kt="physics">SHARED PHYSICS / 60 HZ</span></footer>
     </template>
     <script>
+      import { loadLanguagePack } from '../kinetic/i18n/packs.ts';
       import { opensWorkshop } from '../kinetic/entry-route.ts';
       import { startKinetic } from '../kinetic/startup.ts';
       await startKinetic(async () => {
+        await loadLanguagePack();
         if (opensWorkshop(new URL(location.href))) {
           const { mountWorkshop } = await import('../kinetic/mount-workshop.ts');
           await mountWorkshop();

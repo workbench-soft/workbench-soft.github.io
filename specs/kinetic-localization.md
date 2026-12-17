@@ -38,6 +38,14 @@ errors reach the person through stable codes mapped to catalogue keys.
 - `apps/games/src/kinetic/i18n/define.ts` holds `defineCopy(name, catalog)`.
   The catalogue type requires all 9 languages with English's shape. Each call
   registers the catalogue for the sync test and returns a resolver.
+- `apps/games/scripts/kinetic-language-packs.ts` is a Vite plugin for the browser
+  build. It writes one file per language and cuts the translations out of the
+  code, so a page downloads one language. `src/kinetic/i18n/packs.ts` loads that
+  file before the menu or the workshop. If it fails, the page shows English and
+  keeps the person's choice. The dev server, the tests and the Worker read the
+  full catalogues. See [Kinetic first load](kinetic-first-load.md).
+- `apps/games/src/kinetic/i18n/search-names.ts` holds part names in all 9
+  languages. The library loads it on the first search.
 - `apps/games/src/kinetic/i18n/catalog-sync.test.ts` loads every `*-copy*.ts`
   module under `src/kinetic` and `src/components/kinetic`, then checks that each
   registered catalogue has the same keys, array lengths, value kinds and

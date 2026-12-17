@@ -1,7 +1,9 @@
 import { PARTS, type Kind, type Part } from '../shared/machine.ts';
 import { getLevel } from '../shared/machine-levels.ts';
 import { inventorySnapshot } from '../shared/machine-inventory.ts';
-import { libraryMetadata, libraryNormalize } from './library-metadata.ts';
+import { libraryMetadata } from './library-metadata.ts';
+import { libraryNormalize } from './library-normalize.ts';
+import { searchNames } from './library-search-names.ts';
 import { libraryRowCopy } from './library-row-copy.ts';
 import { countText } from './i18n/count-text.ts';
 
@@ -44,11 +46,13 @@ export function libraryMatches(row: LibraryRow, filter: LibraryFilter): boolean 
 
 export function libraryMatcher(filter: LibraryFilter): (row: LibraryRow) => boolean {
   const tokens = libraryNormalize(filter.query).split(' ');
+  const names = searchNames.value;
   return (row) => {
     if ((!row.allowed && !filter.showUnavailable) || (filter.availableOnly && (!row.allowed || !row.available)))
       return false;
     if (filter.category !== 'all' && PARTS[row.kind].category !== filter.category) return false;
-    return tokens.every((token) => libraryMetadata(row.kind).searchable.includes(token));
+    const { searchable } = libraryMetadata(row.kind);
+    return tokens.every((token) => searchable.includes(token) || names[row.kind]?.includes(token));
   };
 }
 

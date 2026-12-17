@@ -11,7 +11,8 @@
   the menu or the workshop starts. The source catalogues stay as they are.
 - **Risks** a language file that fails to load leaves English on screen. Search
   by a part's name in another language needs its own small file.
-- **Next** LOAD1, then LOAD2. LOAD3 stops growth with a size check.
+- **Now** with LOAD1 the menu takes 270 KB and the workshop 459 KB.
+- **Next** LOAD2 for the workshop. LOAD3 stops growth with a size check.
 
 ## Scope and non-goals
 
@@ -67,7 +68,7 @@ Two other audit findings were rechecked on the same revision and need no work:
 
 ## Design and decisions
 
-- **Language files** a Vite plugin in `apps/games/build/` runs on the client
+- **Language files** a Vite plugin, `scripts/kinetic-language-packs.ts`, runs on the client
   build only. It imports every catalogue module in Node, reads
   `registeredCatalogues()`, and writes one file per language. In each module it
   cuts the third argument of `defineCopy`, so the bundler drops the imports of
@@ -107,12 +108,11 @@ Turned down:
 
 ## Implementation checklist
 
-- [ ] LOAD1: the client loads one language. Depends on: none. Paths:
-      `apps/games/build/`, `astro.config.mjs`, `src/kinetic/i18n/`,
+- [x] LOAD1: the client loads one language. Depends on: none. Paths:
+      `apps/games/scripts/kinetic-language-*.ts`, `astro.config.mjs`, `src/kinetic/i18n/`,
       `part-text-copy.ts`, `library-metadata.ts`, `src/pages/kinetic*.astro`.
       Acceptance: flows 1 to 5, and no translated table in the English graph.
-      Tests: plugin test, search test, build measurement, browser check in `ru`.
-      State: planned. Evidence: none.
+      Tests: plugin test, search test, build measurement, browser check in `ru`. State: implemented, main and deploy pending. Evidence: see Changes.
 - [ ] LOAD2: the menu and the workshop load only the code they use first.
       Depends on: LOAD1. Paths: the import graph of `mount-main-menu.ts` and
       `mount-workshop.ts`. Acceptance: the budget above. Tests: build measurement,
@@ -127,11 +127,27 @@ Turned down:
 
 - Updated: 2026-12-17. Baseline: `workbench-soft/workbench-soft.github.io` at
   `2db37585`.
-- Active ownership: branch `kinetic-first-load`.
-- Next: LOAD1, the Vite plugin and `i18n/packs.ts`.
+- Active ownership: branch `kinetic-language-packs`.
+- Next: LOAD2, the mission data and planck in the menu and workshop graphs.
 - Blockers: none.
 
 ## Changes
+
+### 2026-12-17 LOAD1, one language per page
+
+| Screen   | Before   | After    | Language file, other than English |
+| -------- | -------- | -------- | --------------------------------- |
+| Menu     | 495.1 KB | 269.7 KB | 58 to 73 KB                       |
+| Workshop | 990.9 KB | 458.9 KB | the same file                     |
+
+- **Same text** a browser compared the new build with a build without the
+  plugin. The menu, the workshop and the notice page showed the same text in
+  Russian, Japanese, German and English, 3,526 to 3,528 strings in the workshop.
+- **Blocked file** the menu opened in English with `lang="en"`.
+- **Search** "Короткая балка" found its part on an English page.
+- **Offline** the offline cache lists every language file and the names file.
+- **Still in 9 languages** the startup message and two plural forms, about
+  1 KB.
 
 ### 2026-12-17 five-lens audit follow-up
 

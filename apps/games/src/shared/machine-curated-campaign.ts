@@ -1,8 +1,8 @@
-import { westChapterCopy } from '../kinetic/i18n/chapters-west.ts';
+import { englishChapters } from '../kinetic/i18n/chapters-en.ts';
 import data from './machine-curated-campaign.json' with { type: 'json' };
 import type { CampaignMission } from './machine-curated-types.ts';
 
-export const CAMPAIGN_CHAPTERS = westChapterCopy.en.map(([title, description], index) => ({
+export const CAMPAIGN_CHAPTERS = englishChapters.map(([title, description], index) => ({
   id: index + 1,
   title,
   description,
