@@ -3,7 +3,15 @@ import { digest, draw } from './paint-browser-collaboration-utils.mjs';
 import { authorizedPage, waitRoomPixels } from './paint-browser-authenticated-ui.mjs';
 import { waitV3Generation } from './paint-browser-v3-service-actions.mjs';
 
-export async function verifyV3OfflineRaster({ editor, peer, url, content, serviceOrigin, errors }) {
+export async function verifyV3OfflineRaster({
+  editor,
+  peer,
+  url,
+  content,
+  serviceOrigin,
+  errors,
+  edit = (page) => draw(page, '#2b9bd0', { x: 90, y: 265 }, { x: 190, y: 300 }),
+}) {
   const before = await waitV3Generation(peer, 1);
   const raw = await digest(peer);
   const requests = [];
@@ -19,7 +27,7 @@ export async function verifyV3OfflineRaster({ editor, peer, url, content, servic
   });
 
   try {
-    await draw(editor, '#2b9bd0', { x: 90, y: 265 }, { x: 190, y: 300 });
+    const expectedPixels = await edit(editor);
     await editor.waitForFunction(() => {
       const state = window.paintAuthorized.status();
       return state?.connection === 'offline' && state.pendingOperations === 1 && !state.durable;
@@ -27,6 +35,7 @@ export async function verifyV3OfflineRaster({ editor, peer, url, content, servic
     assert.equal(requests.length, 1);
     assert.equal((await waitV3Generation(peer, 1)).revision, before.revision);
     assert.equal(await digest(peer), raw);
+    if (expectedPixels) assert.equal(await digest(editor), raw, 'Liquify keeps confirmed pixels while offline');
 
     await editor.close();
     const reopened = await authorizedPage(context, url, content, serviceOrigin, errors, 'join-only');
@@ -37,7 +46,7 @@ export async function verifyV3OfflineRaster({ editor, peer, url, content, servic
     const after = await waitV3Generation(reopened, 1);
     assert.equal(after.revision, before.revision + 1);
     assert.equal(after.operations, before.operations + 1);
-    assert.deepEqual(requests, [requests[0], requests[0]], 'The saved stroke retries the exact request once');
+    assert.deepEqual(requests, [requests[0], requests[0]], 'The saved edit retries the exact request once');
     assert.deepEqual(acknowledgements, [
       {
         v: 1,
@@ -48,7 +57,9 @@ export async function verifyV3OfflineRaster({ editor, peer, url, content, servic
         durable: true,
       },
     ]);
-    const recovered = await waitRoomPixels(peer, raw, { changed: true });
+    const recovered = expectedPixels
+      ? await waitRoomPixels(peer, expectedPixels)
+      : await waitRoomPixels(peer, raw, { changed: true });
     await waitRoomPixels(reopened, recovered);
     return reopened;
   } finally {
