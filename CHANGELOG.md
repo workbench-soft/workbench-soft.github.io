@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Paint retouch tools:** the palette has a Retouch group with Smudge, Spot healing, Healing brush, Clone stamp, Smoothing, Dodge and Burn, named in nine languages. The editor now ships the color module these tools load.
 - CI: run the existing site discovery and runner browser journeys through `mise run e2e`, with a portable loopback server and harness tests.
 
 - **Kinetic soundtrack:** Each of the five campaigns rotates its own selection of the 48 existing recordings; changing campaigns fades to the next playlist.

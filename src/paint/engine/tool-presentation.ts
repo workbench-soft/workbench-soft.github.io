@@ -18,6 +18,12 @@ export const toolNames: Record<string, string> = {
   hand: 'Hand',
   smart: 'Smart selection',
   transform: 'Move, resize and rotate',
+  smudge: 'Smudge',
+  spotHealing: 'Spot healing',
+  healing: 'Healing brush',
+  smoothing: 'Skin smoothing',
+  dodge: 'Dodge',
+  burn: 'Burn',
 };
 
 export const toolShortcuts: Record<string, string> = {

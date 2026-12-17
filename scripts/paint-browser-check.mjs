@@ -24,6 +24,7 @@ import { verifyLiquifyEditorPort } from './paint-browser-liquify-port.mjs';
 import { verifyLiquifyPanel } from './paint-browser-liquify-panel.mjs';
 import { verifyLiquifyApplyGuards } from './paint-browser-liquify-apply-guards.mjs';
 import { verifyLiquifyEditorHistory } from './paint-browser-liquify-editor-history.mjs';
+import { verifyRetouchPalette } from './paint-browser-retouch-palette.mjs';
 
 const require = createRequire(join(process.env.PAINT_BROWSER_TOOLS, 'package.json'));
 const { chromium } = require('playwright');
@@ -39,6 +40,7 @@ try {
   await verifyPaintShell(page);
   await verifyLiquifyEditorPort(page);
   await verifyLiquifyEditorHistory(browser, url);
+  await verifyRetouchPalette(browser, url, axe);
   await verifyLiquifyRasterHistory(page);
   await verifyLiquifyPreparedPatch(page);
   await verifyLiquifyPreviewDom(browser);

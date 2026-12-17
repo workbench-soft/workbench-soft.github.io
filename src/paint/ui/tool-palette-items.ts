@@ -16,10 +16,10 @@ import {
   Sparkles,
   Square,
   SquareDashed,
-  Stamp,
   Type,
   WandSparkles,
 } from 'lucide-react';
+import { retouchGroup } from './retouch-palette-items';
 import { toolShortcuts } from '../../../public/paint/modules/tool-presentation.js';
 
 const SmartSelect = createLucideIcon('SmartSelect', [
@@ -46,10 +46,10 @@ export const toolGroups = [
       { id: 'eraser', label: 'Eraser', title: 'Eraser · E', icon: Eraser },
       { id: 'fill', label: 'Fill', title: 'Fill · G', icon: PaintBucket },
       { id: 'eyedropper', label: 'Eyedropper', title: 'Eyedropper · O', icon: Pipette },
-      { id: 'clone', label: 'Clone stamp', title: 'Clone stamp (C) · Alt/Option + click or Set anchor', icon: Stamp },
       { id: 'text', label: 'Text', title: 'Text · T', icon: Type },
     ],
   },
+  retouchGroup,
   {
     name: 'Selection',
     items: [
