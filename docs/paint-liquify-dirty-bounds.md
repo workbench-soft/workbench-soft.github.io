@@ -89,14 +89,10 @@ leaves both layers and Undo unchanged, and Cancel keeps the new active layer.
 
 ## R02.5 / R07 — Shared-room admission
 
-The v3 browser fixture attaches an editor to a shared room through the existing
-connection. Liquify asks the editor to open a local project. The preview stays
-closed, its raster module stays unloaded, and the visible pixels, room
-revision and raster operations remain unchanged. After leaving the room, the
-same control opens a preview on the restored local document.
-
-The fixture uses a test transport. Shared Liquify writes, authenticated
-two-client parity and physical acceptance remain open.
+The browser regression confirms that a legacy shared room asks the editor to
+open a local project. The preview stays closed and its raster module stays
+unloaded. After returning from a shared room, the local project still opens
+Liquify on its own raster.
 
 ## R02.6 / R07 — Shared Liquify writes
 
@@ -117,7 +113,7 @@ with author-local history and journal replay.
       It verifies that retry reuses one prepared patch, that replay matches the
       preview byte for byte and that the detached canvas is released. Focused
       unit tests cover sorted offsets, alpha, unchanged gaps and the run budget.
-- [ ] **R02.6b — Use the v3 writer.** Depends on R02.6a. In the editor's
+- [x] **R02.6b — Use the v3 writer.** Depends on R02.6a. In the editor's
       Liquify opener, capture the active raw raster and the room epoch and
       revision through the existing v3 raster commands. Revalidate the layer,
       selection and command owner before Apply. Send one existing raster commit
@@ -126,10 +122,13 @@ with author-local history and journal replay.
       editor layer, viewer or locked-layer refusal, exact bytes, one Undo and
       Redo, and a peer revision change during the preview. The local path must
       retain existing history and no-op behavior.
+      The compiled Chromium editor exercised these cases with a simulated
+      v3 transport, including a held reply, exact confirmed pixels, a peer
+      change before Apply, and both denial reasons.
 
-Use the existing room payload, offline and release limits. Authenticated
-two-client convergence, reconnect, portrait work and physical-device checks
-require their existing acceptance evidence before closing R02 or R07.
+The writer uses the existing room payload limits, outbox and v3 release gate.
+Authenticated two-client convergence, reconnect, portrait work and physical
+devices still need acceptance evidence before closing R02 or R07.
 
 ## R02.4 / R06: User-facing inspector plan
 

@@ -1,13 +1,13 @@
 import { useId } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
-import type { LocalLiquifySession } from '../editor/liquify-local-session';
+import type { EditorLiquifySession } from '../editor/liquify-local-session';
 import { correctionCopy } from './color-correction-copy';
 import { liquifyCopy } from './liquify-copy';
 import { LiquifyControls } from './LiquifyControls';
 import { LiquifyStatus } from './LiquifyStatus';
 import { useLiquifySession } from './use-liquify-session';
 
-type Props = { session: LocalLiquifySession; locale: string; close: () => void; restoreFocus: () => void };
+type Props = { session: EditorLiquifySession; locale: string; close: () => void; restoreFocus: () => void };
 
 export function LiquifyPanel({ session, locale, close, restoreFocus }: Props) {
   const copy = correctionCopy(locale);
@@ -51,7 +51,14 @@ export function LiquifyPanel({ session, locale, close, restoreFocus }: Props) {
           <p id={keys} className="guide">
             {labels.keys}
           </p>
-          <LiquifyStatus state={state} busy={busy} painting={painting} applying={copy.applying} labels={labels} />
+          <LiquifyStatus
+            state={state}
+            busy={busy}
+            painting={painting}
+            applying={copy.applying}
+            applyError={session.shared ? labels.sharedApplyError : labels.applyError}
+            labels={labels}
+          />
           <div className="dialog-actions">
             <button type="button" disabled={busy} onClick={() => mounted?.commands.cancel()}>
               {copy.cancel}

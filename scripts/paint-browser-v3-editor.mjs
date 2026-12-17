@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import { build } from 'esbuild';
 import { openStackFixture } from './paint-browser-correction-stack-fixture.mjs';
 import { verifyV3RasterGestures } from './paint-browser-v3-raster.mjs';
-import { verifyLiquifyAfterLeaving, verifyLiquifyUnavailableInRoom } from './paint-browser-liquify-shared.mjs';
+import { verifyLiquifyAfterLeaving } from './paint-browser-liquify-shared.mjs';
+import { verifyV3SharedLiquify } from './paint-browser-liquify-shared-room.mjs';
 
 export async function verifyV3Editor(browser, url, axe) {
   const f = await openStackFixture(browser, url, axe);
@@ -28,7 +29,6 @@ export async function verifyV3Editor(browser, url, axe) {
         return state.revision === expected && state.phase === 'ready' && !state.busy && !state.pending;
       }, revision);
     await waitRevision(1);
-    await verifyLiquifyUnavailableInRoom(f.page, snapshot);
     const original = await f.pixel(8, 4);
     await f.open();
     await f.audit('Shared colour correction dialog');
@@ -55,6 +55,7 @@ export async function verifyV3Editor(browser, url, axe) {
     await f.page.evaluate(() => Reflect.get(window, 'paintV3Fixture').leave());
     assert.deepEqual(await f.pixel(120, 30), local, 'leaving restores local canvas');
     await verifyLiquifyAfterLeaving(f.page);
+    await verifyV3SharedLiquify(browser, url, result.outputFiles[0].text);
     console.log('P25 v3 real editor layer/composition correction, durable history and local restoration passed');
   } finally {
     await f.page.close();

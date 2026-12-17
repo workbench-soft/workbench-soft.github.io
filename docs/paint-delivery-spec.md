@@ -41,9 +41,10 @@ runs they cite. Use these continuation points for the current queue.
   entry point. The browser check covers lazy loading and untouched Apply.
   R02.4c and R02.4d add the keyboard brush and the localized inspector for
   local projects. Browser coverage includes rejected Apply, retry, and a layer
-  change during Apply. The v3 browser fixture checks the local-project
-  requirement in shared rooms. Continue with R07 shared raster writes and
-  physical acceptance. R06
+  change during Apply. R02.6 sends a guarded raster operation in the negotiated
+  v3 editor. Browser fixtures cover exact history, stale revisions and the
+  local-project requirement in legacy rooms. Continue with authenticated
+  two-client verification and physical acceptance. R06
   palette work is tracked in
   [#2114](https://github.com/workbench-soft/workbench-soft.github.io/pull/2114)
   and [#2245](https://github.com/workbench-soft/workbench-soft.github.io/issues/2245).

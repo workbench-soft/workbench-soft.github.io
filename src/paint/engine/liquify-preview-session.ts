@@ -46,6 +46,7 @@ export function createLiquifyPreviewSession(
     }
     return {
       preview,
+      shared: Boolean(ports.shared),
       get phase() {
         return transaction.phase;
       },

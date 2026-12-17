@@ -7,17 +7,25 @@ import { encodeRoomBytes, decodeRoomBytes } from '../src/paint/collaboration/roo
 import { roomAssetIdentity } from '../src/paint/collaboration/room-asset-identity';
 import { readDocumentV3 } from '../src/paint/collaboration/document-v3-read';
 import type { RoomV3State } from '../src/paint/collaboration/room-v3-state';
+import { addFixturePeerRaster } from './paint-browser-v3-peer-raster';
 
-export async function browserV3Service(publish: (message: unknown) => void) {
+export type FixtureOptions = { role?: 'editor' | 'viewer'; locked?: boolean; patterned?: boolean };
+
+export async function browserV3Service(publish: (message: unknown) => void, options: FixtureOptions = {}) {
   const credential = { room: 'a'.repeat(32), token: 'b'.repeat(64) };
-  const member = { id: v2Member, role: 'editor' as const, expiresAt: Date.now() + 3_600_000 };
+  const member = { id: v2Member, role: options.role ?? 'editor', expiresAt: Date.now() + 3_600_000 };
   const doc = v2Document(16, 8);
   initializeDocumentV3Corrections(doc);
   const bytes = new Uint8Array(16 * 8 * 4);
-  for (let i = 0; i < bytes.length; i += 4) bytes.set([80, 90, 100, 255], i);
+  for (let i = 0; i < bytes.length; i += 4) {
+    const red = options.patterned ? 40 + ((i / 4) % 16) * 10 : 80;
+    bytes.set([red, 90, 100, 255], i);
+  }
   const ref = { width: 16, height: 8, kind: 'rgba' as const };
   const { digest, contentHash } = await roomAssetIdentity(bytes, ref, 2);
-  doc.getMap<Y.Map<unknown>>(documentV2Roots.layers).get(v2Layer)!.set('asset', digest);
+  const layer = doc.getMap<Y.Map<unknown>>(documentV2Roots.layers).get(v2Layer)!;
+  layer.set('asset', digest);
+  if (options.locked) layer.set('locked', true);
   let revision = 1;
   const state = (): RoomV3State => ({
     v: 1,
@@ -73,6 +81,7 @@ export async function browserV3Service(publish: (message: unknown) => void) {
     fetch,
     requests,
     doc,
+    peerRaster: () => publish(addFixturePeerRaster(doc, ++revision)),
     pause() {
       gate = new Promise<void>((resolve) => {
         release = resolve;
