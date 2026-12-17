@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "node scripts/dev.ts",
-    "build": "node scripts/kinetic-public-missions.ts && node scripts/kinetic-curated-campaign.ts && node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\" && astro build && node scripts/finish-build.ts && node scripts/kinetic-public-assets.ts",
+    "build": "node scripts/kinetic-public-missions.ts && node scripts/kinetic-curated-campaign.ts && node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\" && astro build && node scripts/kinetic-first-load-budget.ts && node scripts/finish-build.ts && node scripts/kinetic-public-assets.ts",
     "lint": "oxlint --deny-warnings",
     "typecheck": "astro sync && tsc --noEmit && tsc --noEmit -p worker",
     "types": "wrangler types worker/worker-configuration.d.ts",
