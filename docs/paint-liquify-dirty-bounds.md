@@ -104,7 +104,7 @@ Baseline: main `9053079`. The local preview already emits changed RGBA tile
 pairs, and the v3 editor already accepts a single guarded raster operation
 with author-local history and journal replay.
 
-- [ ] **R02.6a — Prepare a sparse patch.** Depends on R02.3. Adapt the
+- [x] **R02.6a — Prepare a sparse patch.** Depends on R02.3. Adapt the
       detached preview transaction in `src/paint/engine/liquify-*` to prepare one
       v3-compatible patch from the changed tiles. Reuse region patch encoding and
       sort runs by their full-layer offsets. Compare exact RGBA bytes, keep
@@ -113,6 +113,10 @@ with author-local history and journal replay.
       A temporary publication failure keeps the same prepared value for retry.
       Test separated tiles, alpha, byte limits, no-op and retry, and verify the
       generated lazy runtime. The local preview follows its existing canvas path.
+      The Chromium regression exercises the generated shared-preview module.
+      It verifies that retry reuses one prepared patch, that replay matches the
+      preview byte for byte and that the detached canvas is released. Focused
+      unit tests cover sorted offsets, alpha, unchanged gaps and the run budget.
 - [ ] **R02.6b — Use the v3 writer.** Depends on R02.6a. In the editor's
       Liquify opener, capture the active raw raster and the room epoch and
       revision through the existing v3 raster commands. Revalidate the layer,
