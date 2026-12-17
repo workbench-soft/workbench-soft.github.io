@@ -1,3 +1,4 @@
+import { openFreeWorkshop, joinFreeWorkshop } from './kinetic-free-workshop-fixture.ts';
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
 import { emptyHistoryWatch, watchHistory } from './kinetic-history-observer.ts';
@@ -28,9 +29,9 @@ export async function arrangeRoomSmoke(source: Page) {
   const faults = await arrangeFaultRoute(a, watches[0]);
   for (const page of [a, b]) page.on('pageerror', (error) => errors.push(error.message));
   try {
-    await a.goto(new URL('/games/kinetic/?new=1', source.url()).href);
+    await openFreeWorkshop(a, source.url());
     await arrangeReady(a, watches[0]);
-    await b.goto(a.url());
+    await joinFreeWorkshop(a, b);
     await arrangeReady(b, watches[1]);
     const { ids, selected } = await arrangeFixture(a, watches);
     await arrangeBasicSmoke(a, watches, selected);

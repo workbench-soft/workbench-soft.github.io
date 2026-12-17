@@ -20,12 +20,11 @@ export async function openCompositionSession(
       target,
       makeCanvas,
     );
-  const before = target.before;
-  const session = renderer.createCompositionCorrectionSession(before, {
-    assertCurrent: target.assertCurrent,
-    prepare: (next, guard) =>
-      renderer.prepareCompositionCorrection(next.layers, next, next.compositionCorrection, makeCanvas, guard),
-    commit(previous, next, prepared) {
+  return renderer.createLocalCompositionPanelSession(
+    target,
+    locale,
+    makeCanvas,
+    (previous, next, prepared) => {
       model.compositionCorrection = next.compositionCorrection;
       try {
         publishCorrectionDisplay(prepared);
@@ -36,33 +35,6 @@ export async function openCompositionSession(
       }
       remember(previous);
     },
-  });
-  const panel: ColorCorrectionPanelSession = {
-    target: '',
-    targetKind: target.targetKind,
-    index: target.index,
-    count: target.count,
-    mode: target.mode,
-    forceDirty: target.forceDirty,
-    preview: target.preview,
-    initial: target.initial,
-    enabled: target.enabled,
-    locale,
-    async apply(settings, enabled) {
-      await session.apply(
-        renderer.applyCompositionRecord(before.compositionCorrection, before, target.index, settings, enabled),
-      );
-    },
-    async remove() {
-      await session.apply(renderer.removeCorrectionRecord(before.compositionCorrection, target.index));
-    },
-    async reorder(direction) {
-      await session.apply(renderer.reorderCorrectionRecord(before.compositionCorrection, target.index, direction));
-    },
-    ...(renderer.canBakeCorrection(before, 'composition')
-      ? { bake: () => session.bake((guard) => bakeCorrection(before, 'composition', guard)) }
-      : {}),
-    cancel: session.cancel,
-  };
-  return renderer.attachCompositionFullScopeSession(panel, target, makeCanvas);
+    (guard) => bakeCorrection(target.before, 'composition', guard),
+  );
 }

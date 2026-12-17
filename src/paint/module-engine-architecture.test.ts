@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { ambientBrowserViolations } from './module-ambient-browser';
 import { describe, expect, it } from 'vitest';
 import { paintBudgetPaths } from './module-budget-paths';
 import { runtimeImports } from './module-runtime-imports';
@@ -6,12 +7,12 @@ import { firstModuleCycle, localModule } from './module-cycle-check';
 import { editorSourceEvaluationTests, evaluatesEditorSource } from './module-source-evaluation';
 
 const root = new URL('../../', import.meta.url);
+const enginePaths = () =>
+  new Set(paintBudgetPaths().filter((path) => path.startsWith('src/paint/engine/') && path.endsWith('.ts')));
 
 describe('Paint engine architecture', () => {
   it('keeps eager canonical engine dependencies acyclic and outside React/editor adapters', () => {
-    const paths = new Set(
-      paintBudgetPaths().filter((path) => path.startsWith('src/paint/engine/') && path.endsWith('.ts')),
-    );
+    const paths = enginePaths();
     const graph = new Map<string, string[]>();
     const violations: string[] = [];
     for (const path of paths) {
@@ -27,6 +28,10 @@ describe('Paint engine architecture', () => {
     }
     expect(violations).toEqual([]);
     expect(firstModuleCycle(graph)).toBeNull();
+  });
+
+  it('prevents growth in legacy ambient browser accesses and requires a shrinking baseline', () => {
+    expect(ambientBrowserViolations(root, [...enginePaths()])).toEqual([]);
   });
 
   it('recognizes runtime imports and excludes type-only and lazy imports', () => {

@@ -55,6 +55,10 @@ const fr: ReplayLibraryText = {
       failed: 'Impossible d’ouvrir la rediffusion.',
       size: 'Les fichiers de rediffusion ne doivent pas dépasser 256 Kio.',
       invalid: 'Choisis un fichier JSON de rediffusion Kinetic valide.',
+      captureCancelled: 'Capture de la rediffusion annulée.',
+      captureTimeout: 'La capture a expiré. Reconnecte-toi et réessaie.',
+      captureInterrupted: 'Connexion interrompue. Reconnecte-toi et capture à nouveau.',
+      captureLost: 'Connexion interrompue. Capture la rediffusion à nouveau après la reconnexion.',
     },
   },
 };

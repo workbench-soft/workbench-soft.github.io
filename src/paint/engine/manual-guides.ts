@@ -9,7 +9,7 @@ export function createManualGuides(stage: HTMLElement, overlay: GuideOverlay, vi
   let rendered: string | null = null;
 
   function line(axis: Axis) {
-    const node = document.createElement('div');
+    const node = stage.ownerDocument.createElement('div');
     node.className = 'alignment-line manual-guide alignment-' + axis;
     node.setAttribute('aria-hidden', 'true');
     stage.append(node);

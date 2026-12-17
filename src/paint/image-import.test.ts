@@ -15,7 +15,7 @@ function fixture() {
     load: vi.fn(async () => image),
     maxPixels: 100000,
     maxLayerPixels: 100000,
-    documentSize: () => ({ width: 100, height: 100 }),
+    documentSize: () => ({ width: 100, height: 100, ownerDocument: null }),
     makeCanvas: vi.fn(() => ({ width: 0, height: 0, getContext: () => context }) as unknown as HTMLCanvasElement),
     currentLayerPixels: () => 0,
     pixelBounds: () => ({ x: 0, y: 0, w: 200, h: 100 }),
@@ -70,6 +70,26 @@ describe('Paint image import lifecycle', () => {
     expect(ports.say).toHaveBeenCalledWith('Not enough layer memory to preserve the original image.');
   });
 
+  it('rejects overlapping imports and releases ownership after failure', async () => {
+    const { file, ports } = fixture();
+    let reject!: (error: Error) => void;
+    ports.load.mockImplementationOnce(
+      () =>
+        new Promise((_, fail) => {
+          reject = fail;
+        }),
+    );
+    const first = importImageFile(file, false, ports);
+    await Promise.resolve();
+    await importImageFile(file, false, ports);
+    expect(ports.createUrl).toHaveBeenCalledOnce();
+    expect(ports.say).toHaveBeenCalledWith('An image is already loading.');
+    reject(new Error('decode failed'));
+    await first;
+    await importImageFile(file, false, ports);
+    expect(ports.createUrl).toHaveBeenCalledTimes(2);
+    expect(ports.replaceDocument).toHaveBeenCalledOnce();
+  });
   it('keeps the standalone runtime synchronized with TypeScript', () => {
     const source = readFileSync(new URL('./engine/image-import.ts', import.meta.url), 'utf8');
     const runtime = readFileSync(new URL('../../public/paint/modules/image-import.js', import.meta.url), 'utf8');

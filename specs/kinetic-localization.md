@@ -67,6 +67,12 @@ errors reach the person through stable codes mapped to catalogue keys.
 
 ## Changes
 
+### 2026-12-16 Localize the three exact-route mission revisions (W02/C04, W13)
+
+The ramp handoff and two chain workshops have titles in all 9 languages.
+Their descriptions and hints reuse the translations for the same source text
+in the original missions. The chain recipe invariant uses a diagnostic code.
+
 ### Release checks for guest recovery and edit history
 
 - Personal progress sync, owner recovery and invitation management use the
@@ -154,3 +160,18 @@ errors reach the person through stable codes mapped to catalogue keys.
   the client sends `lang`.
 - **Left** part names inside generated V2 placement hints follow the part
   catalogue; native-speaker review of the machine translations stays open.
+
+### 2026-12-12 Close the W13 string sweep (#391)
+
+- **Why** the last sweep of main found four replay capture errors with no
+  catalogue key, and generated V2 hints still named parts in English.
+- **Changes** `replay-studio-copy.ts` maps the four `replay-capture.ts` errors
+  in 9 languages, with `replay-capture-text.test.ts`. `mission-v2-text.ts`
+  turns each English part name in a V2 placement or wiring hint into the
+  catalogue name through `partName()`.
+- **Counted literals left (1,421)** English source data that the catalogues
+  and the Worker read (`src/shared`, 1,008), Worker text no client shows (310:
+  HTTP bodies the client replaces, invariant errors, close reasons, logs),
+  internal errors that callers catch and replace (94 in `src/kinetic`), the
+  page `<title>` and meta text, and the party room page. The ratchet keeps the
+  count from growing.

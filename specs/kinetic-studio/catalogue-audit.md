@@ -343,3 +343,38 @@ Names, library text and lessons ship in 9 languages.
 G06 later adds `banana`, `monkeyBike`, `curtain` and `lizard` to the same
 category, in 3 more families: monkey bike, curtain and lizard. Authored
 missions −380 to −382 use them.
+
+## Current source audit (2026-12-15)
+
+The latest recorded W13 inventory contains **306 stable part kinds**. The current
+family registry contains **142 unique behavior families**. The original M03
+matrix remains 212; the executable extended matrix includes W18 categories and
+totals 246.
+
+| Family source   | Families |
+| --------------- | -------: |
+| Core mechanisms |       33 |
+| Goals           |       10 |
+| Linear          |        8 |
+| Passive         |       19 |
+| Signals         |       37 |
+| Toys            |        5 |
+| W18 fire        |        8 |
+| W18 launchers   |        4 |
+| W18 light       |        4 |
+| W18 surprises   |        5 |
+| W18 air         |        2 |
+| W18 animals     |        7 |
+| **Total**       |  **142** |
+
+The source counts come from `kinetic-catalogue-families.ts` and its imported
+family modules. The current `kinetic-catalogue-audit.test.ts` checks that every
+registered kind belongs to exactly one category and family. It rejects
+duplicate families, duplicate kinds, unknown kinds and unassigned kinds. It
+also requires zero variant, family and category shortfalls, with
+`matrixTarget === 246`.
+
+The 306-kind inventory is recorded in the W13 data entry in
+[08-status](08-status.md#2026-12-12--w13--a01-u01u04-accessibility-and-9-languages-391).
+The current W03 source and release state is in the
+[W03 acceptance entry](08-status.md#w03-source-audit-and-release-acceptance-2026-12-15).

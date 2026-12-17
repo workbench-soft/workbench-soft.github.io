@@ -35,19 +35,38 @@ commit when its pointer is released.
 
 ### Compact layouts
 
-At 850 CSS pixels or narrower, one panel or neither panel is open. The regular
-compact presentation is a bottom sheet; short landscape views place it beside
-the workbench. Very short, narrow views prioritize the panel's form, Close and
-simulation controls while hiding the canvas and panel toggle rail temporarily.
+At 850 CSS pixels or narrower, one panel or neither panel is open. Panels use a
+side column when the workspace is at least 600 pixels wide. On narrower screens
+the panel docks below the canvas. Both placements reserve room for the canvas,
+including when the catalog expands or the on-screen keyboard opens.
 
-Close a sheet with Close, its toggle, Escape while focus is in the panel or its
-controls, or a downward swipe of at least 60 px on its grip. The swipe must be
+Close a sheet with Back to mechanism, its toggle, Escape, Android Back or a
+downward swipe of at least 60 px on its grip. The swipe must be
 predominantly vertical. Short or cancelled swipes restore the sheet; scrolling
 its content does not dismiss it. Reduced motion disables the sheet transition.
 
 Clicking or tapping a part tile arms placement, closes the compact library and
 focuses the canvas. Native library dragstart keeps the panel and source tile
 open so HTML drag/drop can finish. Choosing a tile alone does not place a part.
+
+On a phone in a mission, Parts opens with a horizontal row of part icons and
+remaining counts; a separate information button reveals the description. In a
+free workshop, the compact list includes familiar, recent and favorite parts.
+Expand the catalog explicitly for search and filters. After choosing a part,
+tap or drag on the board and release to place it, or use the × button to cancel.
+
+On compact screens, goals start collapsed on a fresh device. On a narrow board,
+the collapsed header shows progress without repeating the mission title. Its arrow
+toggles a scrolling description, hints and checkpoints, and the device remembers
+this choice. A tap on a visible compatible connection endpoint uses that
+endpoint. When several endpoints are near the tap, choose one in Inspector.
+Drag on an empty area to pan. A second finger takes control of the camera
+without saving the interrupted move. The focused phone header retains successful
+connection status for assistive technology without duplicating it visually.
+On compact layouts, one accessible primary button runs, pauses or resumes the
+simulation in place; Step and Reset remain independent. On narrow boards, Step
+has an accessible icon and the preview uses a check or cross rather than a
+technical readout. Dimensions and angle remain in Inspector.
 
 ### Preferences, state and focus
 

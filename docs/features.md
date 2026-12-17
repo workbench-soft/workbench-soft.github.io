@@ -2,6 +2,25 @@
 
 The features of <https://workbench-soft.com>. The Memories site and the Langflip page have their own folders.
 
+## Kinetic local mission reset
+
+Reset mission in the bottom-right corner restores the starting design and
+camera after confirmation. Undo restores the saved design, not the camera.
+Earned campaign progress stays intact.
+
+Spec: [Mission reset](../specs/kinetic-mission-reset.md).
+
+## Kinetic mobile workshop
+
+Collapse mission goals to keep the title and progress in view. Parts opens in a
+docked panel with search and available parts. The canvas stays visible with
+Parts or Inspector open. Choose a tile, then tap the board
+to place it. Tap a highlighted connection endpoint or choose among nearby
+endpoints in Inspector. A two-finger camera gesture cancels an unfinished move.
+
+Guide: [Kinetic editor panels](../apps/games/docs/kinetic-editor-panels.md).
+Spec: [Kinetic mobile UX](../specs/kinetic-studio/mobile-ux.md).
+
 ## Kinetic game modes
 
 The host of a shared room picks one of four modes. Free cooperation lets
@@ -58,7 +77,7 @@ Spec: [Genre parity](../specs/kinetic-studio/16-genre-parity.md).
 ## Kinetic genre goals and works-with cards
 
 Missions ask to light, pop, blast, fill, reach, launch, hit, protect, balance,
-break or cut. Library cards show which parts work together.
+break or cut. Library cards show which parts work together in a full-width detail view with looping, pausable previews.
 
 Guide: [Kinetic genre parts](../apps/games/docs/kinetic-genre-parts.md).
 Spec: [Genre parity](../specs/kinetic-studio/16-genre-parity.md).
@@ -95,7 +114,9 @@ Fit All frames the mechanism and mission targets, including on compact screens
 where a wide build needs an overview below 15% zoom. In 3D, material finishes
 make wood, metal, rubber, glass and foam easier to distinguish; wooden crates
 have visible panel seams and bracing. The 2D view uses matching matte and
-polished finishes, and crate previews show the same panel construction.
+polished finishes across the whole catalogue, including stretched parts, and
+crate previews show the same panel construction. Ctrl-click the compass or use
+Reset orientation in the 3D view menu to reset rotation while retaining zoom and pan.
 
 Guide: [Workbench camera](../apps/games/docs/kinetic-editor-camera.md).
 Spec: [Kinetic editor experience](../specs/kinetic-studio/04-experience.md).
@@ -132,11 +153,9 @@ Local play uses the shared physics engine and restores compatible saved runs pau
 Progress files preserve mission versions and merge personal results after a preview.
 Imported results remain unverified; room credentials and permissions stay out of exports.
 Browser storage removal can erase local data, so the interface offers export.
-A signed-in guest profile syncs personal progress between devices; it stays unverified.
+Progress stays on the device with no profile or registration; guest profiles, publication and community were removed with their data.
 Leaving the page or pausing the app saves a running local attempt and reconnects on return.
-Private workshop owners can recover owner access through their linked guest profile.
 Owners can list unused invitations and cancel one link without revoking the others.
-The Android and iOS apps keep the guest profile credential in the Keystore or Keychain.
 
 Guide: [Local projects and recovery](../apps/games/docs/kinetic-local-projects.md).
 Spec: [Kinetic persistent progress](../specs/kinetic-studio/10-persistent-progress.md).
@@ -156,7 +175,14 @@ The Sound inspector provides local master, effects and music levels, a quiet
 preview and Retry. Audio starts muted and requires a gesture after reload;
 pause, reset, disconnect and background transitions release active sounds.
 
+Each of the five authored campaigns rotates its own selection of the 48
+soundtrack recordings, without overlap between campaigns. The main menu and
+free workshop retain their playlists. Music continues within a campaign and
+fades when the player changes campaigns. The note button and music slider
+remain available without opening settings.
+
 Guide: [sound](../apps/games/docs/kinetic-audio.md).
+Spec: [Kinetic soundtrack](../specs/kinetic-studio/soundtrack.md).
 Spec: [Kinetic experience](../specs/kinetic-studio/04-experience.md).
 
 ## Kinetic friction clutches
@@ -173,6 +199,8 @@ Spec: [Kinetic mechanisms](../specs/kinetic-studio/02-mechanisms.md).
 The Agent Skills project panel explains eight hourly ChatGPT audit directions, from design and accessibility to security and quality. The tasks prioritize unfinished pull requests and specification requirements, then audit completed features. Each delivery refreshes main, reviews the updated change and verifies checks and release. Limits and unverified work remain visible.
 
 Spec: [workbench-soft-site](../specs/workbench-soft-site.md).
+
+Paint V3 rollout contract: [paint-shared-v3-rollout](../specs/paint-shared-v3-rollout.md).
 
 ## Hero
 
@@ -207,7 +235,7 @@ Spec: [workbench-soft-site](../specs/workbench-soft-site.md).
 - **Groups** the panels sit in 5 groups: apps for people, tools for developers, development for clients such as Aspiration Style, the site of Maria Shilova, internal studio tools such as Archon, and the archive. Chips show one group or all.
 - **Folding** a click on a group title folds or opens it. Internal studio tools starts folded, and a chip, an index link or a search pick opens the group of its project.
 - **Open source** a project with a public repo carries an Open source mark and a Source code link to that repo.
-- **Guides** projects with published Markdown guides link to them directly. Guides and their index are available in all nine site languages; the language picker stays on the current guide. The documentation index lists every published guide.
+- **Guides** projects with published Markdown guides link to them directly. Guides and their index are available in all nine site languages; the language picker stays on the current guide. The documentation index lists every published guide. The Workspace guide describes the existing local format hook and the planned API formatting and scoped lint rollout.
 - **Screenshots** a strip under the text scrolls sideways. A click opens the full image.
 - **Features** one line each, the name then the text, in two columns. The first 6 show, and Show all opens the rest.
 - **Source** each project lists the headings of its repo's `docs/features.md`, as a feature or a group title.
@@ -228,14 +256,22 @@ Spec: [workbench-soft-site](../specs/workbench-soft-site.md).
 
 ## Tools menu and Paint Studio
 
+The drawing viewport has a persistent dashed outline and a labeled photo-drop cue in the status bar, including when a project is open or restored. A fresh blank canvas also shows a clickable, keyboard-accessible photo drop hint, and the viewport highlights file drags without blocking the existing artwork. Drop image files onto the drawing area to choose **New layer** or **Replace all**. A blank, single-layer white or transparent canvas is replaced directly. Each successful import is undoable; replacing creates a new Recent project with the original filename and preserves the previous artwork in history. On supported desktop browsers, local photo admission allows up to 50 megapixels (16384 pixels per side), including Nikon D850 full-size JPEG files. Shared projects retain their existing limits and allow single-image layer imports only. See the [Paint guide](../src/pages/docs/paint.md#work-with-layers).
+
 Shared Paint room reconnection retains persisted, completed raster strokes while offline, merges remote changes with the local Yjs outbox, and starts a new connection when an older state request is cancelled. See [offline stroke recovery](../specs/paint-offline-strokes.md). End-to-end physical-device acceptance remains open.
 The authenticated local-service browser test derives the exact combined raster from disjoint offline and online peer edits before reconnecting. Both clients must match that independent digest after reconnecting, with durable acknowledgement and an empty persisted outbox.
 
-Development: the [professional color correction foundation](paint-color-correction-foundation.md) provides shared Auto/manual engine primitives and [advanced correction tools](paint-color-correction-advanced.md), including [scope and white-balance calculations](paint-color-correction-scopes.md) with individually validated gray-picker samples; the [React panel](paint-color-correction-panel.md) connects to [local layer correction](paint-color-correction-local.md), with cancelable worker Auto analysis, visible Auto results and automatic After preview, an always-active draft without a redundant enable switch, bounded proposals, conservative cast confidence, calibrated relative white balance, neutral-color protection, sampled channel-headroom protection for exposure, white balance and vibrance, and backlit shadow recovery, worker-rendered live comparisons with stale-frame suppression, validated worker replies with consistent coverage metrics and latest-only CPU fallback, bounded full-resolution scope accumulation, layer/selection/composition target adapters and a cancellable real-session measurement capability (canonical source integration; generated bundle verification pending), selected-area Auto/manual correction with validated feather masks, re-editable adjustments, an editable ordered adjustment stack (add, duplicate, reorder, remove), lazy full-resolution rendering and local project/history persistence. Full P25 delivery and independent acceptance remain open. The [W07 photographic review](paint-auto-photographic-review.md) records the revised Auto calibration for high-key, dark and already balanced scenes.
+Development: the [professional color correction foundation](paint-color-correction-foundation.md) provides shared Auto/manual engine primitives and [advanced correction tools](paint-color-correction-advanced.md), including [scope and white-balance calculations](paint-color-correction-scopes.md) with individually validated gray-picker samples; the [React panel](paint-color-correction-panel.md) connects to [local layer correction](paint-color-correction-local.md), with cancelable worker Auto analysis, a draggable 50% divider with Before and After labels, automatic backlit foreground recovery, five photo styles with local contrast and noise reduction, strength from 0% to 200%, automatic contrast and saturation adjustments for muted or overly vivid photos, an always-active draft without a redundant enable switch, bounded proposals, conservative cast confidence, calibrated relative white balance, neutral-color protection, sampled channel-headroom protection for exposure, white balance and vibrance, and backlit shadow recovery, worker-rendered live comparisons with stale-frame suppression, validated worker replies with consistent coverage metrics and latest-only CPU fallback, bounded full-resolution scope accumulation, layer/selection/composition target adapters and a cancellable real-session measurement capability (canonical source integration; generated bundle verification pending), selected-area Auto/manual correction with validated feather masks, re-editable adjustments, an editable ordered adjustment stack (add, duplicate, reorder, remove), lazy full-resolution rendering and local project/history persistence. Full P25 delivery and independent acceptance remain open. The [W07 photographic review](paint-auto-photographic-review.md) records the revised Auto calibration for high-key, dark and already balanced scenes.
+Paint adds an undoable Tilt Shift effect to visible, unlocked raster layers in local projects. The sidebar preview has controls for blur and the position, width and angle of the sharp band. Spec: [Paint Tilt Shift](../specs/paint-tilt-shift.md).
+
+Paint reshapes visible, unlocked raster layers in local projects with Liquify. The sidebar preview has Push, Pucker, Bloat and Reconstruct, brush size, strength and soft edge, a comparison with the original, zoom and a keyboard brush. Apply is one undo step. Shared rooms are not supported yet. Spec: [Paint Liquify](paint-liquify-dirty-bounds.md#r024--r06-user-facing-inspector-plan).
+
+Development: the [professional color correction foundation](paint-color-correction-foundation.md) provides shared Auto/manual engine primitives and [advanced correction tools](paint-color-correction-advanced.md), including [scope and white-balance calculations](paint-color-correction-scopes.md) with individually validated gray-picker samples; the [React panel](paint-color-correction-panel.md) connects to [local layer correction](paint-color-correction-local.md), with cancelable worker Auto analysis, a 50% split preview on first open at the top of the sidebar, automatic contrast and saturation adjustments for muted or overly vivid photos, an always-active draft without a redundant enable switch, bounded proposals, conservative cast confidence, calibrated relative white balance, neutral-color protection, sampled channel-headroom protection for exposure, white balance and vibrance, and backlit shadow recovery, worker-rendered live comparisons with stale-frame suppression, validated worker replies with consistent coverage metrics and latest-only CPU fallback, bounded full-resolution scope accumulation, layer/selection/composition target adapters and a cancellable real-session measurement capability (canonical source integration; generated bundle verification pending), selected-area Auto/manual correction with validated feather masks, re-editable adjustments, an editable ordered adjustment stack (add, duplicate, reorder, remove), lazy full-resolution rendering and local project/history persistence. Full P25 delivery and independent acceptance remain open. The [W07 photographic review](paint-auto-photographic-review.md) records the revised Auto calibration for high-key, dark and already balanced scenes.
 
 [Tagged image color fidelity](paint-color-correction-local.md#tagged-image-color-and-png-output) preserves ICC-tagged PNG, JPEG and still WebP sources opened as documents or imported as layers. Transparent PNG exports use the working canvas's sRGB color and alpha.
 
 The Tools menu opens Workbench Paint and the online tools directory. Paint supports brush, pencil, eraser, clone stamp, shapes, text, selections, a raster layer stack and image export. A complete [Paint Studio guide](../src/pages/docs/paint.md) explains editing, viewport controls, project files, free local inpainting, browser-based AI upscaling and private Gemini generative fill. Object lift uses bounded smooth repair without loading textured donor search. Cancel releases the current Inpaint reservation immediately, even during module loading, without canceling newer shared edits. Private Gemini discards superseded replies and lets the user retry invalid responses with the original mask and artwork. Inpaint loads generation only after capturing the selected crop and loads private seam processing before sending a Gemini request. Inpaint generates a bounded before/after comparison before applying a result; cancel or Escape leaves artwork and history unchanged. Local repair uses an exact, low-allocation path for uniform backgrounds before falling back to the existing texture and smooth reconstruction. Public guide: <https://workbench-soft.com/docs/paint/>.
+The optional floating Inpaint fallback loads its drag adapter only when requested, keeping that code out of the editor's startup bundle.
 
 The [offline cutover check](paint-react-cutover.md) verifies that a locally saved project retains its pixels and Undo and Redo after a cold browser and loopback server restart.
 
@@ -387,3 +423,22 @@ shot, glove or hammer touches counts as hit for mission goals.
 
 Spec: [Kinetic mechanisms](../specs/kinetic-studio/02-mechanisms.md),
 [genre parity G01, G02, G03 and G12](../specs/kinetic-studio/16-genre-parity.md).
+
+## Paint P26 retouch stroke efficiency
+
+A retouch brush set to zero strength leaves pixels and selection unchanged without reading a raster patch. Spot Healing, Smoothing and Dodge/Burn reuse the same bounded adapter; this does not represent final P26 device acceptance.
+
+## Songfactory catalog authoring
+
+The internal Songfactory catalog can draft a new song from an idea or short story, optionally guided by a reference song without copying its lyrics. A style picker can use another catalog song, a saved named style or an AI-suggested style. Draft creation does not spend Suno credits; generating takes remains an explicit action.
+
+The lyric Issues card separates errors from warnings, groups findings by category, supports Russian and English, preserves the editing draft and keyboard focus while filtering, and selects the exact words from Go to line. Check all resumes interrupted runs, rechecks missing or outdated review reports newest first, and saves per-run counts. Older reports without bilingual data are identified rather than silently translated.
+
+Spec: [Song catalog](https://github.com/workbench-soft/songfactory/blob/main/specs/song-catalog.md).
+
+## Kinetic spatial workshop
+
+The true 3D workshop supports drawing supported parts across XY, XZ and YZ work planes, surface/socket picking, depth and exact-coordinate controls, and a preview that shares geometry with the physical collider. A stroke commits as one undoable operation; camera orbit preserves its draft. The spatial signal set includes the server-authoritative six-tick Pulse button, SET/RESET latch, timers and snapshot recovery for in-progress signals. Unsupported catalogue parts remain unavailable in spatial mode.
+
+Guide: [Kinetic spatial workshop](../apps/games/docs/kinetic-spatial-workshop.md).
+Spec: [Spatial workshop](../specs/kinetic-studio/15-spatial-workshop.md).

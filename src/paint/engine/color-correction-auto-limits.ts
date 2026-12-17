@@ -2,15 +2,15 @@ import { correctionKeys, type CorrectionKey, type CorrectionValues } from './col
 
 export const autoLimits = {
   exposure: [-0.8, 0.8],
-  brightness: [0, 0],
-  contrast: [0, 0],
+  brightness: [-9, 16],
+  contrast: [0, 32],
   highlights: [-18, 0],
   shadows: [0, 12],
-  whites: [0, 0],
-  blacks: [0, 0],
+  whites: [-55, 20],
+  blacks: [-20, 36],
   temperature: [-45, 45],
   tint: [-40, 40],
-  saturation: [0, 0],
+  saturation: [-32, 30],
   vibrance: [0, 5],
 } as const satisfies Record<CorrectionKey, readonly [number, number]>;
 

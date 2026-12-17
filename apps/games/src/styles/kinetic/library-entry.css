@@ -12,16 +12,16 @@
   font-size: 12px;
   line-height: 1.5;
 }
-.library-entry p[hidden] {
-  display: none;
-}
-.library-entry button {
-  min-height: 44px;
-  border-color: #a9f3ba;
-}
 #toggle-library {
   border-color: #a9f3ba;
   font-weight: 750;
+}
+#toggle-library:not([aria-expanded='true']) {
+  background: #a9f3ba;
+  color: #172c20;
+}
+#toggle-library:focus-visible {
+  outline-offset: 2px;
 }
 #quick-placement:empty {
   display: none;

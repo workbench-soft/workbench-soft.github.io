@@ -29,9 +29,11 @@ export async function libraryStateSmoke(page: Page) {
   await librarySelected(page, 'ball');
   const about = page.getByLabel('About Brass ball', { exact: true });
   await about.press('Enter');
+  await page.locator('#part-purpose-ball').waitFor({ state: 'visible' });
+  await page.getByRole('button', { name: 'Close Brass ball', exact: true }).press('Enter');
+  assert.equal(await about.evaluate((node) => node === document.activeElement), true);
   await search.fill('cog');
   await search.fill('brass');
-  await page.locator('#part-purpose-ball').waitFor({ state: 'visible' });
   await search.fill('');
   await page.getByRole('button', { name: 'Expand all', exact: true }).click();
   // The bottom row of the expanded library, whichever part the catalogue ends with.

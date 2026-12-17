@@ -1,5 +1,6 @@
 import { plainCorrectionObject } from '../engine/color-correction-schema';
 import type { AutoReason } from '../engine/color-correction-auto';
+import { photoKeys } from '../engine/color-correction-auto-photo';
 import { admitAutoValues } from '../engine/color-correction-auto-limits';
 import { upgradeCorrection } from '../engine/color-correction-recipe';
 import { detailedCorrectionChanges } from '../engine/color-correction-detailed-changes';
@@ -13,6 +14,8 @@ const autoReasons: readonly AutoReason[] = [
   'highlight-headroom',
   'white-balance',
   'subtle-vibrance',
+  ...photoKeys,
+  'photoStyle',
   'already-balanced',
 ];
 
@@ -33,6 +36,12 @@ export function admitAutoReply(work: AutoWork, value: unknown): AutoResult | nul
     const before = upgradeCorrection(work.settings);
     const proposed = upgradeCorrection(value.proposed);
     const locked = new Set(work.locked);
+    if (work.mode !== undefined) {
+      const style = proposed.advanced.photo;
+      if (style && style.mode !== work.mode) return null;
+      if (style) before.advanced.photo = style;
+      else delete before.advanced.photo;
+    }
     if (
       before.strength !== proposed.strength ||
       JSON.stringify(before.advanced) !== JSON.stringify(proposed.advanced) ||
@@ -54,6 +63,7 @@ export function admitAutoReply(work: AutoWork, value: unknown): AutoResult | nul
       (!locked.has('temperature') && Math.abs(temperature) >= 2) || (!locked.has('tint') && Math.abs(tint) >= 2);
     const vibranceChanged = !locked.has('vibrance') && vibrance > 0;
     if (
+      photoKeys.some((key) => reasons.includes(key) !== (!locked.has(key) && proposed.values[key] !== 0)) ||
       reasons.includes('exposure') !== exposureChanged ||
       reasons.includes('shadow-detail') !== shadowChanged ||
       reasons.includes('white-balance') !== whiteBalanceChanged ||
@@ -62,7 +72,7 @@ export function admitAutoReply(work: AutoWork, value: unknown): AutoResult | nul
       (locked.has('exposure') && !highlightChanged && reasons.includes('highlight-headroom'))
     )
       return null;
-    return { proposed, reasons, changes: detailedCorrectionChanges(before, proposed) };
+    return { proposed, reasons, changes: detailedCorrectionChanges(work.settings, proposed) };
   } catch {
     return null;
   }

@@ -3,6 +3,7 @@ import type { LocalDraft } from './local-draft-record.ts';
 import { cancelPointers } from './pointer-edit.ts';
 import { reconcileSelection, selectOnly } from './selection-state.ts';
 import { applyLocalDraftSound } from './sound-local.ts';
+import { selectWorkshopSoundtrack } from './soundtrack-control.ts';
 
 export function applyLocalDraft(s: EditorState, draft: LocalDraft) {
   applyLocalDraftSound(s, draft);
@@ -11,6 +12,7 @@ export function applyLocalDraft(s: EditorState, draft: LocalDraft) {
   const changedLevel = s.level !== level;
   s.design = structuredClone(design);
   s.level = level;
+  if (changedLevel) selectWorkshopSoundtrack(level);
   s.revision = { rev: draft.revision, editProtocol: 0 };
   s.running = false;
   s.won = false;

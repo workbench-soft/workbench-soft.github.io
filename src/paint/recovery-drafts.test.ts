@@ -40,6 +40,32 @@ describe('Paint recovery draft storage', () => {
     await expect(writeRecoveryProject(store, { id: 'one', name: 'Drawing' })).rejects.toThrow('Storage full');
   });
 
+  it.each(['write', 'delete'] as const)(
+    'awaits the first %s request before a synchronous companion error',
+    async (mode) => {
+      let complete!: () => void;
+      const pending = new Promise<void>((resolve) => {
+        complete = resolve;
+      });
+      const request = vi
+        .fn<(value: unknown) => Promise<unknown>>()
+        .mockReturnValueOnce(pending)
+        .mockImplementationOnce(() => {
+          throw new Error('Companion request failed');
+        });
+      const store = { put: request, delete: request };
+      const operation =
+        mode === 'write'
+          ? writeRecoveryProject(store, { id: 'one', name: 'Drawing' })
+          : deleteRecoveryProject(store, 'one');
+      const rejected = expect(operation).rejects.toThrow('Companion request failed');
+      expect(request).toHaveBeenCalledTimes(1);
+      complete();
+      await rejected;
+      expect(request).toHaveBeenCalledTimes(2);
+    },
+  );
+
   it('keeps the standalone runtime synchronized with TypeScript', () => {
     const source = readFileSync(new URL('./engine/recovery-drafts.ts', import.meta.url), 'utf8');
     const runtime = readFileSync(new URL('../../public/paint/modules/recovery-drafts.js', import.meta.url), 'utf8');

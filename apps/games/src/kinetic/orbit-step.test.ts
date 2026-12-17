@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { isOrbitStep, stepOrbit, type OrbitStep } from './orbit-step.ts';
+import { isOrbitStep, resetOrbit, stepOrbit, type OrbitStep } from './orbit-step.ts';
 
 function camera(orbit = true) {
   return {
@@ -53,3 +53,13 @@ describe('Discrete camera orbit', () => {
     expect(isOrbitStep('reset-view')).toBe(false);
   });
 });
+
+for (const orbit of [true, false]) {
+  it(`resets all angles without changing zoom, pan or projection (${orbit})`, () => {
+    const s = { ...camera(orbit), yaw: 0.8, pitch: -0.4, roll: 1.2 };
+    resetOrbit(s);
+    expect(s).toMatchObject({ yaw: 0, pitch: 0, roll: 0, orbit, ox: 40, oy: 60, scale: 1.5 });
+    expect(s.velocity).toEqual({ x: 0, y: 0 });
+    expect(s.invalidate).toHaveBeenCalledOnce();
+  });
+}

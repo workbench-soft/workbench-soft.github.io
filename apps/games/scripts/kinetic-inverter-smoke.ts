@@ -1,6 +1,7 @@
 import { openPanel, selectPart } from './kinetic-panel-smoke-support.ts';
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
+import { chooseCuratedMission } from './kinetic-choose-curated-mission.ts';
 
 export async function inverterSmoke(a: Page, b: Page) {
   await openPanel(a, 'inspector');
@@ -12,7 +13,7 @@ export async function inverterSmoke(a: Page, b: Page) {
   assert.equal(await a.locator('#sound').getAttribute('aria-pressed'), 'true');
   assert.equal(await b.locator('#sound').getAttribute('aria-pressed'), 'false');
   a.once('dialog', (dialog) => void dialog.accept());
-  await a.locator('#level').selectOption('-22');
+  await chooseCuratedMission(a, -22);
   await b.waitForFunction(() => document.getElementById('objective-title')?.textContent === 'Emergency stop');
   await a.locator('[data-kind="notGate"]').click();
   await a.locator('#place-center').click();

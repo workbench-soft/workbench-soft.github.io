@@ -26,7 +26,7 @@ try {
   const b = await touch.newPage();
   const errors: string[] = [];
   for (const page of [a, b]) page.on('pageerror', (error) => errors.push(error.message));
-  await a.goto(origin + '/games/kinetic/');
+  await a.goto(origin + '/games/kinetic/?resume=1');
   await connected(a);
   await dismissFirstVisitTutorial(a);
   await b.goto(a.url());

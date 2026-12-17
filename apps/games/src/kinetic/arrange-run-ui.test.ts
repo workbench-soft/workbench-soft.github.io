@@ -4,6 +4,8 @@ import { ArrangePanel } from '../components/kinetic/ArrangePanel.tsx';
 import { arrangeState } from './arrange-test-support.ts';
 import { runClient } from './run-control-state.ts';
 import { updateRunAvailability } from './run-control-availability.ts';
+import { updateMissionSelector } from './mission-selector-ui.ts';
+import { updateCampaignJump } from './campaign-jump-ui.ts';
 import { updateLinkPicker } from './link-picker.ts';
 import { updateInspection } from './inspection-ui.ts';
 import { updateReplayControls } from './replay-ui.ts';
@@ -18,6 +20,8 @@ vi.mock('preact', async (original) => ({
 vi.mock('./dom.ts', () => ({ el: () => ({}) }));
 vi.mock('./feedback-ui.ts', () => ({ updateFeedback: vi.fn<() => void>() }));
 vi.mock('./inspector.ts', () => ({ inspector: vi.fn<() => void>() }));
+vi.mock('./mission-selector-ui.ts', () => ({ updateMissionSelector: vi.fn<() => void>() }));
+vi.mock('./campaign-jump-ui.ts', () => ({ updateCampaignJump: vi.fn<() => void>() }));
 vi.mock('./transport-ui.ts', () => ({ updateTransport: vi.fn<() => void>() }));
 vi.mock('./selection-actions-ui.ts', () => ({ updateSelectionActions: vi.fn<() => void>() }));
 vi.mock('./part-actions-ui.ts', () => ({ updatePartActions: vi.fn<() => void>() }));
@@ -37,6 +41,8 @@ describe('Arrangement simulation availability', () => {
       handle = rotationHandle(s)!;
     runClient(s).status = 'idle';
     updateRunAvailability(s);
+    expect(updateMissionSelector).toHaveBeenCalledWith(s);
+    expect(updateCampaignJump).toHaveBeenCalledWith(s);
     expect(updateLinkPicker).toHaveBeenCalledWith(s);
     expect(updateInspection).toHaveBeenCalledWith(s);
     expect(updateReplayControls).toHaveBeenCalledWith(s);

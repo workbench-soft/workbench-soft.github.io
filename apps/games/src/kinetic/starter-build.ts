@@ -3,6 +3,7 @@ import type { SaveStatus } from './save-status.ts';
 import { placementEditReason } from './placement-readiness.ts';
 import { canAddPart } from '../shared/machine-inventory.ts';
 import { repeatPlacement } from './placement-mode.ts';
+import { tutorialLibrary } from './tutorial-library.ts';
 
 const workshops = new WeakSet<EditorState>();
 const enabled = new WeakSet<EditorState>();
@@ -21,6 +22,7 @@ export function starterBuildNext(s: EditorState, status?: SaveStatus): StarterPa
     s.tool !== 'select' ||
     s.placement ||
     repeatPlacement(s) ||
+    tutorialLibrary.peek()?.room === s.room ||
     s.design.links.length
   )
     return;

@@ -103,7 +103,7 @@
     "Switch the layout with a double click": "在 Windows 上，Langflip 先把原来的前台窗口找回来，再请它切换布局。在 Mac 上它切换输入源。",
     "Start at login": "在 Windows 上，Run 注册表项启动 Langflip，任务计划程序里的任务作为备用。在 Mac 上由启动代理完成。",
     "Settings file": "应用数据文件夹里的 TOML 文件保存开关、排除的应用、保留的词和菜单语言。Langflip 在下次切换窗口时重新读取它。",
-    "Go on with a word": "在 Windows 上，点击或切换输入框后，UI Automation 读取光标前的词。核心把新字母当作这个词的后半部分来判断。",
+    "Go on with a word": "在 Windows 上，点击或切换输入框后，UI Automation 读取光标前的词。核心把新字母当作这个词的后半部分来判断。在 Windows 上，即使动态编辑器在输入时重建输入框，也会根据光标前的文本确认并恢复这个词。",
     "The app icon": "图标来自同一个 SVG。构建时把它写进 exe，安装脚本再把它放到快捷方式上。",
     "Install on Windows": "脚本用 Cargo 构建 exe，并复制到当前用户的程序文件夹。它不需要管理员权限，就能加上快捷方式和设置里的应用条目。",
     "Tray menu": "tray-icon 在 Windows 和 macOS 上画出同一个菜单。rust-i18n 按系统语言或所选语言给出 9 种语言的文本。",

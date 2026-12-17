@@ -2,7 +2,7 @@ import { Vector3, type Camera } from 'three';
 import { axisTriad } from './axes.ts';
 import { toRender, type Vec3 } from './types.ts';
 
-const AXIS_COLORS = { x: '#e5534b', y: '#57ab5a', z: '#539bf5' } as const;
+export const AXIS_COLORS = { x: '#e5534b', y: '#57ab5a', z: '#539bf5' } as const;
 /** Pixels between the top of a part and the knob of its height handle. */
 export const HANDLE_GAP = 28;
 export const HANDLE_RADIUS = 9;

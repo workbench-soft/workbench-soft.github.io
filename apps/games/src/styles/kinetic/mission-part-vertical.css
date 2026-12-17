@@ -1,0 +1,95 @@
+/* Compact mission parts use a dedicated left track, never an overlay.
+   Descriptions and the explicitly expanded catalogue retain their readable docks. */
+.studio-layout[data-layout='compact'][data-open-panel='library']:has(.mission-part-rail):not(
+    :has(#mission-part-detail)
+  ) {
+  --compact-dock-height: 0px;
+  --mission-rail-width: calc(
+    var(--wbs-size-android-touch-minimum) + 2 * var(--wbs-layout-panel-padding-minimum) + var(--wbs-spacing-lg)
+  );
+  grid-template-columns: var(--mission-rail-width) minmax(0, 1fr);
+}
+.studio-layout[data-layout='compact'][data-open-panel='library']:has(.mission-part-rail):not(:has(#mission-part-detail))
+  > .workbench {
+  grid-column: 2;
+}
+.studio-layout[data-layout='compact'][data-open-panel='library']
+  > #library-panel:has(.mission-part-rail):not(:has(#mission-part-detail)) {
+  grid-column: 1;
+  grid-row: 2 / 4;
+  border-block-start: 0;
+  border-inline-start: 0;
+  border-inline-end: var(--wbs-border-default) solid currentColor;
+}
+.studio-layout[data-layout='compact'] #library-panel:has(.mission-part-rail):not(:has(#mission-part-detail)) {
+  & > .panel-header {
+    flex-direction: column;
+    align-items: center;
+    gap: var(--wbs-layout-control-gap);
+    padding: var(--wbs-layout-panel-padding-minimum);
+  }
+  & .panel-header :is(.panel-grip, #library-title) {
+    position: absolute;
+    clip-path: inset(50%);
+    width: var(--wbs-border-default);
+    height: var(--wbs-border-default);
+    overflow: hidden;
+    padding: 0;
+  }
+  & .panel-grip {
+    display: none;
+  }
+  & .panel-header:has(#library-title:focus-visible) {
+    outline: var(--wbs-border-focus) solid currentColor;
+    outline-offset: calc(-1 * var(--wbs-border-focus));
+  }
+  & :is(#expand-library, #close-library) {
+    margin: 0;
+    padding: var(--wbs-spacing-xs);
+    width: var(--wbs-size-android-touch-minimum);
+    min-height: var(--wbs-size-android-touch-minimum);
+    font-size: var(--wbs-size-icon-large);
+  }
+  & #close-library {
+    font-size: 0;
+  }
+  & #close-library::before {
+    content: '×';
+    font-size: var(--wbs-size-icon-large);
+  }
+  & .panel-body {
+    padding: var(--wbs-layout-panel-padding-minimum);
+    overflow-x: hidden;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    touch-action: pan-y;
+  }
+}
+.studio-layout[data-layout='compact'] .mission-part-rail:not(:has(#mission-part-detail)) .mission-part-rail-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+  gap: var(--wbs-layout-group-gap);
+  overflow: visible;
+  padding: 0;
+}
+.studio-layout[data-layout='compact'] .mission-part-rail:not(:has(#mission-part-detail)) .mission-part-rail-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--wbs-layout-control-gap);
+}
+.studio-layout[data-layout='compact']
+  .mission-part-rail:not(:has(#mission-part-detail))
+  :is(.mission-part-choice, .mission-part-about) {
+  min-width: var(--wbs-size-android-touch-minimum);
+  min-height: var(--wbs-size-android-touch-minimum);
+  padding: var(--wbs-spacing-xs);
+}
+.studio-layout[data-layout='compact'] .mission-part-rail:not(:has(#mission-part-detail)) .mission-part-choice {
+  flex-direction: column;
+  gap: var(--wbs-spacing-xs);
+}
+.studio-layout[data-layout='compact'] .mission-part-rail:not(:has(#mission-part-detail)) .mission-part-choice svg {
+  width: var(--wbs-size-icon-large);
+  height: var(--wbs-size-icon-large);
+}

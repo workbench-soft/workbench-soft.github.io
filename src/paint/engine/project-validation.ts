@@ -1,3 +1,4 @@
+import { validRasterSize } from './raster-limits.js';
 type Limits = { maxPixels: number; maxLayers: number; maxLayerPixels: number };
 type ProjectCandidate = {
   format?: unknown;
@@ -31,13 +32,7 @@ export function validateProject(p: ProjectCandidate | null | undefined, limits: 
   if (
     p.format !== 'workbench-paint' ||
     p.version !== 1 ||
-    !Number.isInteger(w) ||
-    !Number.isInteger(h) ||
-    w < 1 ||
-    h < 1 ||
-    w > 8192 ||
-    h > 8192 ||
-    w * h > limits.maxPixels ||
+    !validRasterSize(w, h, limits.maxPixels) ||
     !Array.isArray(layers) ||
     layers.length < 1 ||
     layers.length > limits.maxLayers ||

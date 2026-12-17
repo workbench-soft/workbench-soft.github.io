@@ -1,0 +1,29 @@
+# Exercise the bundled Capacitor home page and a real game route without creating a remote room.
+appId: com.workbenchsoft.games
+name: Launch and navigate to Guess the drawing
+---
+- launchApp:
+    clearState: true
+- runFlow:
+    when:
+      visible: 'Ask App Not to Track'
+    commands:
+      - tapOn: 'Ask App Not to Track'
+- runFlow:
+    when:
+      visible: 'Do not consent'
+    commands:
+      - tapOn: 'Do not consent'
+- extendedWaitUntil:
+    visible: 'Create a room'
+    timeout: 45000
+- tapOn:
+    text: 'Guess the drawing'
+    index: 0
+- extendedWaitUntil:
+    visible: 'Play Guess the drawing'
+    timeout: 20000
+- tapOn: 'Workbench Games'
+- extendedWaitUntil:
+    visible: 'Create a room'
+    timeout: 20000

@@ -103,7 +103,7 @@
     "Switch the layout with a double click": "On Windows Langflip brings back the window that was in front and asks it to change layout. On a Mac it switches the input source.",
     "Start at login": "On Windows a Run key entry starts Langflip, and a Task Scheduler task backs it up. On a Mac a launch agent does the job.",
     "Settings file": "A TOML file in the app data folder holds the switch, the excluded apps, the kept words and the menu language. Langflip reads it again at the next window switch.",
-    "Go on with a word": "On Windows UI Automation reads the word before the caret after a click or a field change. The core judges the new letters as the rest of that word.",
+    "Go on with a word": "On Windows UI Automation reads the word before the caret after a click or a field change. The core judges the new letters as the rest of that word. It also recovers the word if a dynamic editor rebuilds its input while you type, confirming it against the text before the caret.",
     "The app icon": "One SVG is the source of the icon. The build writes it into the exe, and the install script puts it on the shortcuts.",
     "Install on Windows": "The script builds the exe with Cargo and copies it to the programs folder of the user. It adds the shortcuts and the Settings entry with no admin rights.",
     "Tray menu": "tray-icon draws the same menu on Windows and macOS. rust-i18n gives its text in 9 languages, from the system language or the pick.",

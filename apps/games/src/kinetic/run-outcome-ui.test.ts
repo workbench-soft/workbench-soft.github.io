@@ -13,7 +13,7 @@ function editor(phase: EditorState['phase']) {
 
 beforeEach(() => {
   vi.useFakeTimers();
-  document.body.innerHTML = '<div id="run-outcome-panel"></div>';
+  document.body.innerHTML = '<div id="run-outcome-panel"></div><div id="mission-attempt-mount"></div>';
 });
 afterEach(() => {
   render(null, document.getElementById('run-outcome-panel')!);
@@ -21,6 +21,23 @@ afterEach(() => {
 });
 
 describe('Run outcome controls', () => {
+  it('labels a timed-out mission and announces the next result from the run phase', () => {
+    const s = editor('timeout');
+    s.level = 0;
+    const controls = { canControl: true, reset: vi.fn<() => void>(), play: vi.fn<() => void>() };
+    updateRunOutcome(s, controls);
+    const announcement = document.getElementById('mission-attempt-announcement');
+    expect(document.querySelector('[data-result="failed"]')?.textContent).toContain('Not solved yet');
+    expect(announcement?.textContent).toBe('Not solved yet');
+    s.phase = 'running';
+    updateRunOutcome(s, controls);
+    expect(document.querySelector('[data-result="failed"]')).toBeNull();
+    expect(announcement?.textContent).toBe('');
+    s.phase = 'victory';
+    updateRunOutcome(s, controls);
+    expect(announcement?.textContent).toBe('Mission complete');
+  });
+
   it('Retry resets, then runs once the edit phase returns, without a second tap', () => {
     const s = editor('timeout');
     const controls = { canControl: true, reset: vi.fn<() => void>(), play: vi.fn<() => void>() };

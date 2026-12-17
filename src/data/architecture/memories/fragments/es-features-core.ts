@@ -22,11 +22,11 @@ const core: Arch['features'] = {
   'Memories in the browser':
     'Un servidor Node del NAS sirve la versión web y pasa WebDAV en la misma dirección. Tailscale Serve lo mantiene dentro del tailnet.',
   Organize:
-    'Cada tarjeta lanza una tarea: ordenar la cámara, subir o liberar espacio. Las reglas de carpetas en Rust planean carpeta y nombre antes de mover cada archivo.',
+    'Cada tarjeta lanza una tarea: ordenar la cámara, subir o liberar espacio. Las reglas de carpetas en Rust planean carpeta y nombre antes de mover cada archivo. En Android, una cola de escritura compartida evita que la ordenación y la transferencia cambien los mismos archivos a la vez. Cada tarjeta muestra el avance del paso o un indicador indeterminado y conserva el resultado.',
   'Import from Google Photos':
     'La API Picker de Google Fotos muestra solo lo que la persona elige. La app lo descarga en la carpeta de la cámara y la subida lo recoge.',
   'Sort picked photos on the NAS':
-    'Las reglas de carpetas en Rust planean una carpeta y un nombre nuevos por archivo. Un MOVE de WebDAV lo deja allí y el índice del móvil lo sigue al momento.',
+    'Las reglas de carpetas en Rust planean una carpeta y un nombre nuevos por archivo. Un MOVE de WebDAV lo deja allí y el índice del móvil lo sigue al momento. En la revisión, la ruta anterior aparece en rojo y la nueva en verde. Mientras se ordena, el encabezado de Organizar muestra las carpetas de origen. Al ordenar un mes, las carpetas 2025/5 y 2025/05, por ejemplo, se unifican en 2025/05.',
   Viewer:
     'expo-image muestra la foto completa sobre la miniatura en caché. expo-video transmite los vídeos del NAS con peticiones de rango.',
   'Connect to the NAS':

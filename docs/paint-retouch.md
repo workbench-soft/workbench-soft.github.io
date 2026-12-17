@@ -1,0 +1,293 @@
+# Paint P26 — Professional raster and portrait retouching
+
+Status: **open**. This is a required extension of P05, P07, P08 and P20–P24 in the [delivery register](paint-delivery-spec.md), not a claim of shipped functionality. Implement in the existing editor, with separately mergeable workstreams.
+
+## Baseline and architecture
+
+The React palette in `src/paint/ui/tool-palette-items.ts` already exposes Clone Stamp and Inpaint. The engine has clone sampling, a local inpaint donor/solver, dirty regions, raster transactions and typed drawing gesture routing. Reuse these contracts where appropriate; do not present Inpaint as an instant healing brush or Hand (pan) as Smudge.
+
+New kernels must operate on bounded RGBA patches, with immutable sampling inputs per dab where needed, premultiplied-alpha-aware interpolation and deterministic falloff. Integrate through the typed editor/engine and existing raster edit, selection, undo, recovery and collaboration contracts. Preserve the compiled editor and any still-supported standalone runtime. No new service, face upload or AI dependency is required for manual retouching.
+
+## R01 — Smudge (Finger)
+
+- Add a Smudge tool, distinct from Hand (viewport navigation) and Blur.
+- Pick up colors beneath the initial brush and drag/mix them along the stroke. The initial press without movement must not paint or introduce a foreground color.
+- Provide Size, Strength and Feather; default to moderate strength and a soft edge. At zero strength the image must remain byte-identical.
+- Resample irregular pointer movement into consistent steps. Continuous strokes must carry pigment, blend naturally with encountered pixels and respect transparent edges and selection masks.
+- Verify a two-color boundary, soft falloff, low/high strength, fast/slow sampling, transparent layers and exact undo/redo.
+
+## R02 — Liquify / Push (double-chin and contour correction)
+
+- Add an interactive Push deformation brush that moves image content in the drag direction, with radial smooth falloff and bilinear sampling. Do not approximate it with painting, blur or clone.
+- Size, Strength and Feather must be adjustable. Use a displacement/warp preview sampled from stable source pixels; avoid repeated destructive resampling of the same preview.
+- Provide Push, Pucker, Bloat and Reconstruct modes, with Push first. Reconstruct must locally reduce the pending displacement, not paint a replacement color. Expose Apply and Cancel for a multi-stroke warp session and retain before/after preview.
+- A broad soft brush must let the person move the lower jaw/neck contour toward the desired shape and refine the edge manually. No automatic body or face alteration is enabled by default.
+- Preserve pixels outside the deformation region and avoid seams, holes, hard edges and accidental changes to the opposite layer.
+- Test grid deformation, transparent boundaries, edge clipping, zero strength, identity reconstruction, cancellation and natural portrait contour correction without distorting distant background.
+
+## R03 — Spot Healing (blemishes)
+
+- One tap or short stroke must remove a small blemish using nearby source pixels without requiring a source anchor or prompt.
+- Reuse or adapt the local donor/repair engine for a small masked region; match local tone and texture, feather the boundary and keep neighboring structures intact.
+- Provide Size and Strength, with optional Feather. No network call, model download or permission prompt for this local tool.
+- Test synthetic defects on textured and smooth skin, high-contrast boundaries, image edges, transparency, and clustered dabs. Compare boundary continuity and unchanged outside pixels.
+
+## R04 — Healing Brush (wrinkles and larger defects)
+
+- Provide an explicit sample anchor via Alt/Option-click and a discoverable touch-accessible Set source control, borrowing the Clone Stamp anchor interaction.
+- Transfer texture from the source while matching destination tone and color; unlike Clone Stamp, avoid copying donor illumination wholesale. A low-strength pass must reduce rather than erase natural wrinkles.
+- Support Size, Strength, Feather and aligned sampling. The source indicator must follow the current offset. Keep Clone Stamp available as the exact-copy alternative.
+- Verify tone/texture preservation on gradients, fine lines, edges and realistic licensed portrait fixtures. Anchor selection must not alter document history.
+
+## R05 — Skin smoothing and Dodge/Burn
+
+- Add an edge-aware smoothing brush with tunable Size, Strength and Feather. Preserve facial features, edges and pores at normal strength; avoid a uniform Gaussian-blur result.
+- Add Dodge and Burn modes with local exposure strength, soft falloff and optional tonal range (shadows, midtones, highlights). Preserve hue as far as practical and avoid clipping.
+- Test preservation of high-contrast edges, tonal limits, transparent pixels and gentle reduction of shadows or skin irregularities.
+- All actions remain manual and optional. Do not assume that a wrinkle, blemish or facial shape needs changing.
+
+## R06 — Tool palette and accessibility
+
+- Add one Retouch group to the existing palette: Smudge, Liquify, Spot Healing, Healing Brush, Clone Stamp, Smoothing and Dodge/Burn. Move rather than duplicate the existing Clone Stamp entry. Keep Inpaint separately discoverable.
+- Use the canonical [Workbench Soft design foundation](https://github.com/workbench-soft/agent-skills-private/blob/main/DESIGN.md), component catalog, token source and decision guide at the actual implementation revision. Prefer existing accessible icon buttons and inline tool settings; compose a bounded popover/sheet only for secondary modes.
+- Use accessible names, distinct selected/focus/disabled states and localized hints. Keep independent controls separated by the canonical control-gap token; use canonical minimum touch targets. Do not add a routine fullscreen modal on mobile.
+- Show a brush outline at document scale while maintaining a discernible cursor at every zoom. On touch, support one-finger strokes, pinch/pan navigation and source selection without Alt.
+- Preserve Hand/Space panning, existing shortcuts, right-click behavior, keyboard focus, and tool settings independently as appropriate. Check for shortcut conflicts rather than overwriting existing commands.
+- Validate narrow portrait and landscape, keyboard navigation, touch, pen and applicable WCAG 2.2 AA. Verify rendered gaps, targets and contrast, not CSS alone.
+
+## R07 — Shared raster, history and persistence
+
+- Retouch raster layers without flattening unrelated layers; honor active-layer locks, permissions and selection. Handle editable text conversion through the existing explicit raster-edit rules.
+- One completed ordinary stroke creates one undo entry; a committed Liquify session creates one entry. No-op, canceled or rejected edits create none. Undo/redo restores exact before/after pixels, including alpha.
+- Provide a safe optional duplicate-layer workflow and support save/reopen, recovery and export without silently changing unrelated data.
+- For shared documents, commit deterministic bounded patches using the authorized raster transaction path. Resolve conflicting updates through the existing protocol; never overwrite newer peer edits or bypass permissions. Verify offline replay, two-client equality and local-origin undo. If a shared mode cannot safely support a tool yet, explicitly disable it with a reason and record the parity gap until repaired.
+
+## R08 — Quality, performance and release
+
+- Add focused kernel, gesture, UI, runtime and integration regression tests. Include licensed portrait fixtures plus synthetic gradients, lines, checkerboards and transparency. Keep unrelated tests intact.
+- Measure interactive stroke latency, dirty-region bounds and memory on an 8 MP photo and long editing session, including a reference mobile device; use existing P20 budgets. Avoid full-document allocation or pixel readback per pointer event.
+- Independently assess real before/after examples for edge preservation, texture retention, absence of seams, clipping or halos, and practical manual double-chin/wrinkle/blemish workflows.
+- Each R01–R07 slice gets its own scoped implementation PR where safe. Check fresh main and existing ownership, merge ready work under canonical rules, then verify main Checks/AutoHeal, browser matrix and actual production revision.
+- Update the feature docs, architecture, guides, all site locale catalogs and applicable parity evidence as each tool actually ships. Do not advertise planned capabilities as released. Record remaining physical-device, shared-mode and production gaps explicitly.
+
+## Acceptance sequence
+
+R01 and R03 can proceed independently; R02, R04 and R05 build on bounded sampling and existing raster contracts. R06 and R07 apply to every shipped slice, not a cleanup deferred to the end. R08 closes final acceptance only after every requested tool works in the released editor.
+
+Implementation and production verification remain **open** for all R01–R08 at specification creation.
+
+### R01 implementation checkpoint — 2026-12-14
+
+The TypeScript raster kernel carries a bounded brush footprint, mixes using premultiplied alpha, applies selection coverage to destination writes, and samples by accumulated path length. The first press only samples; zero strength and repeated stationary events are no-ops. Focused tests cover boundary transfer, feather, event density, alpha, masks, clipped reads and final short movement. The kernel is not yet wired into the editor: gesture routing, settings, history, generated runtime parity, browser/mobile verification and shared document acceptance remain open. No user-visible feature is advertised as released.
+
+### R02 implementation checkpoint — 2026-12-14
+
+The TypeScript Liquify kernel composes a sparse inverse displacement field for Push, Pucker, Bloat and Reconstruct. Preview rendering samples an immutable original through bounded 64-pixel tiles with a 16-tile cache and premultiplied-alpha interpolation. Full-strength reconstruction can release empty field tiles and restore exact original bytes. Focused tests cover identity, cumulative mapping, falloff, opposite radial modes, selection, edge clipping, reconstruction and alpha. A separate multi-dab session now provides reversible Before/After previews, cancellation and bounded 64-pixel before/after patches for a single future editor transaction. Fully reconstructed or byte-identical results emit no commit patches. The standalone module is registered alongside the kernels. A distance-resampled stroke input adapter now converts pointer positions to per-dab deltas, captures brush settings per stroke, and flushes the final short movement on Apply or comparison. Cancel drops pending input; the original preview remains reversible. Actual editor event routing, tool controls, history transaction integration, portrait quality, performance and production acceptance remain open.
+
+### R05 exposure kernel checkpoint — 2026-12-14
+
+The Dodge/Burn kernel applies signed exposure with a radial feather, selection coverage, and optional shadow, midtone or highlight weighting. It processes clipped patches up to 202 × 202, preserves alpha and transparent bytes, and caps a shared linear RGB gain at the brightest channel's headroom. It reports exact changed bounds and leaves unchanged dabs out of the transaction. Tests cover both exposure directions, hue and highlight protection, soft selection, tonal targeting and no-op behavior. The palette, stroke routing, history and device acceptance remain open.
+
+The smoothing kernel reuses the same brush geometry, with a one-pixel source halo. It reads each dab from one immutable patch copy, weights nearby colors by similarity and source alpha, and applies the masked strength in linear RGB. High-contrast neighbors contribute nothing. Focused tests cover edge isolation, symmetry, translucent and transparent pixels, selection and bounded patches. Portrait quality, editor integration and production acceptance remain open.
+
+### R03 implementation checkpoint — 2026-12-14
+
+The local Spot Healing kernel uses bounded brush context, the existing uniform/texture/harmonic repair solver, seam matching and a spot-specific donor search. A clipped donor ring can still match a sharp boundary, and donor outlier scoring rejects adjacent blemishes. Repair coverage is independent of feather and selection strength; destination alpha and hidden transparent bytes remain unchanged. The shared raster-dab adapter clips source reads and returns actual changed bounds for later stroke routing. Synthetic checks cover smooth and textured skin, sharp boundaries, transparency, selection, clipped edges, clustered blemishes and no-op dabs. The editor tool, short-stroke routing, history, browser performance and portrait acceptance remain open. No public availability claim is added.
+
+### R04 implementation checkpoint — 2026-12-14
+
+The anchored Healing Brush kernel transfers donor texture and estimates a robust local affine RGB illumination correction from the paired source and target rings. The second fit downweights outliers crossing the ring; degenerate one-dimensional samples remain finite. The raster adapter reads clipped aligned patches from an immutable source snapshot, retains original alpha and respects soft selection, feather and strength. Synthetic checks cover different gradients, fine texture, isolated outliers, transparent source admission, exact outside pixels and bounded source reads. Anchor UI, gesture integration, history, real portrait review and release remain open; the feature is not yet advertised publicly.
+
+### R06/R07 implementation checkpoint — 2026-12-14
+
+The editor now routes Smudge, Spot Healing, Healing Brush, Skin Smoothing, Dodge and Burn through bounded local raster sessions on the active layer. Each session uses the original document snapshot for healing, respects the active selection, tracks actual changed pixel bounds and commits one undo/shared-raster transaction per completed stroke. Click-only spot healing works; short pointer paths flush their final dab; zero-change retouch strokes restore the original copy-on-write layer and create no history entry. Liquify remains a separate multi-stroke Apply/Cancel session and is not yet exposed. Palette, keyboard shortcuts, source selection, settings and shared-raster permission integration are the next slice; browser, mobile and production acceptance remain open.
+
+### R08 no-op raster readback optimisation — 2026-12-15
+
+A manually selected zero-strength, negative-strength or non-finite-strength
+retouch dab MUST NOT read the active raster or selection mask, allocate a
+source patch, write pixels, or record a dirty region. This applies to the
+shared bounded adapter for Spot Healing, Smoothing and Dodge/Burn, without
+changing the current healing-source or Smudge contracts. Existing finite
+positive-strength dabs MUST retain their image and selection behavior.
+Tests MUST exercise both active and selected rasters, exact byte identity,
+closed sessions and the generated standalone module parity. This is an
+adapter efficiency slice, not complete P26 editor or device acceptance.
+
+### R02/R07/R08 Liquify continuation — 2026-12-16 (AEDT)
+
+The [Liquify implementation contract](paint-liquify-dirty-bounds.md) and the
+[workspace progress register](https://github.com/workbench-soft/workspace/blob/main/docs/spec-registry/paint.md)
+record the following slices. R02, R07 and R08 remain open until their complete
+acceptance gates pass.
+
+- R02.1 — Implemented and merged: exact changed bounds and bounded raster/selection
+  adapter ([#2351](https://github.com/workbench-soft/workbench-soft.github.io/pull/2351),
+  [#2354](https://github.com/workbench-soft/workbench-soft.github.io/pull/2354)).
+- R02.2 / R07 — Implemented and merged: guarded detached preview transaction
+  ([#2360](https://github.com/workbench-soft/workbench-soft.github.io/pull/2360),
+  `51e86359193438c7b6c854f653744f49926f00db`). Focused checks exercise cancel,
+  no-op, one commit, stale targets and retry. Paint service and large canvas
+  endurance passed; full browser and publication verification remain open.
+- R02.3 / R07 — The compiled local editor uses the guarded layer commit
+  contract. The browser regression checks exact Undo/Redo and recovery after
+  a real Apply. Actual editor rejection and layer-change cases and shared
+  admission remain open.
+- R02.4 / R06 — Implemented for local raster layers: the sidebar opens Liquify
+  with pointer, pen, touch and keyboard strokes, the four modes, size, strength,
+  soft edge, comparison, zoom, Cancel and Apply in nine languages. Evidence is in
+  the [inspector plan](paint-liquify-dirty-bounds.md#r024--r06-user-facing-inspector-plan).
+  A palette shortcut waits for the retouch palette PR.
+- R02.5 / R07 / R08 — Pending: verify shared parity or explicit unavailable state,
+  representative portrait quality, mobile performance, browser matrix and
+  production revision. Describe Liquify as a local-project tool until then.
+
+### R02.3 / R07 local layer binding checkpoint
+
+The local editor adapter `src/paint/editor/liquify-local-session.ts` now opens
+an isolated preview using the existing layer copy and guarded history commit
+contracts. It settles pending opacity before capture, validates the active
+layer, document and selection revisions on input and Apply, and passes the
+current selection context to bounded mask sampling. Shared projects and
+editable text are rejected; the existing correction availability rules also
+reject selections on layers with color corrections. The preview is released
+on Cancel or an unchanged result before publication; after a publication
+attempt, it is left to document/history ownership or garbage collection to
+avoid clearing a canvas that a history snapshot might retain.
+
+State: **partial**. Focused tests cover selected pixels, Before/After, one
+commit, no-op/Cancel disposal and stale/shared/locked targets. Five isolated
+runtime scenarios passed with mocked editor ports and the actual generated
+Liquify modules, including retry of a prepared preview. Browser canvas byte
+fidelity, actual history/recovery, lazy runtime loading, port registration,
+compiled editor regeneration and the R02.4 controls remain open. Do not expose
+this adapter as a shipped tool. Plan: R02.3 in the prior merged continuation
+(#2363); next bind the adapter through a lazy editor port and exercise the
+actual editor entry point before enabling the palette item.
+
+### R02.3 runtime loading checkpoint
+
+The local adapter now loads the generated Liquify raster session and layer
+transaction only when opened. Concurrent loads share one promise; failed
+entry fetches can retry with new URLs, and incompatible exports are rejected.
+The captured target is revalidated after loading and before allocating the
+preview. Shared admission remains disabled before any module request. The
+five focused runtime scenarios exercised demand loading, coalescing, retry,
+invalid exports and stale admission before allocation. The prior local
+binding (#2393) passed main Pages checks, build, deploy and photo smoke
+(run 49584954852); the new loader is not yet registered or deployed as a
+user-facing tool. R02.3 stays partial until compiled editor parity and actual
+history/recovery tests pass. R02.4 and R02.5 remain open.
+
+### R02.4 / R07 canceled gesture checkpoint
+
+A canceled pointer stroke now restores the displacement tiles to their state
+at the beginning of that stroke. Finished strokes remain in the detached
+preview. The field journal copies an existing tile only on its first changed
+entry, records absence for newly allocated tiles, and restores clipped tiles
+without a full-raster snapshot. A stationary radial press can be canceled
+without a history entry. This supports the existing navigation requirement:
+when a second touch starts navigation or pointer capture is lost, the future
+editor input binding must discard the active stroke instead of finishing it.
+The full session Cancel still restores the original, and Apply keeps finished
+strokes. Port registration and actual pointer/touch integration remain open.
+
+### R02.5 / R07 / R08 Canvas history checkpoint
+
+The browser quality harness now exercises the standalone Liquify raster,
+transaction and history modules on a 193 × 97 Canvas 2D image with partial
+alpha and a selection crossing tile boundaries. It checks exact source and
+unselected pixels, discarded strokes, Before/After, one history entry,
+Undo/Redo and Cancel. An isolated local Chromium evaluation of the same
+assertions and verified module bodies passed. Local HTTP navigation was
+blocked by browser policy; the integrated browser harness remains a CI gate.
+The test models the editor commit callback and does not replace actual editor
+port, recovery, cross-browser, shared-room or portrait acceptance.
+
+### R02.4 preview input checkpoint
+
+The preview input controller projects pointer samples from the displayed image
+rectangle into source pixels, rejects presses in letterboxing, clips captured
+movement, and batches all coalesced samples through the existing gesture queue.
+Pointer-up flushes the terminal sample before finishing. Only the active pointer
+can paint; a second touch discards the active stroke and returns navigation
+ownership, while a palm touch does not interrupt a pen stroke. Unexpected
+capture loss, unavailable input and raster errors discard queued work and
+release ownership. The host must forward pointer termination, reset on unmount,
+finish before comparison or Apply, and handle the navigation and error results.
+
+Eight focused scenarios passed locally using the exact test bodies under
+Node's test runner and the verified generated raster runtime. This includes
+byte-exact retention of a completed pen stroke after canceling a second stroke.
+The typed controller and tests are implemented; real DOM capture, navigation,
+keyboard access, controls, registration and compiled editor parity remain open.
+The adapter adds no visual components or token roles; its future consumer must
+follow the canonical design contract at the integration revision.
+
+### R02.4 native preview event binding checkpoint
+
+The dedicated preview canvas can bind the typed input controller through
+`src/paint/ui/liquify-preview-dom.ts`. The host supplies its painted geometry,
+brush settings, session, `touch-action: none` and navigation callback. The
+binding captures the active pointer, consumes claimed pointer movement and
+termination at document scope, hands current touch coordinates to navigation,
+and cancels on capture loss, blur or document hiding. Disposal removes all
+listeners, cancels queued work and clears touch ownership. The host must
+finish the gesture before comparison or Apply and dispose before removing
+the preview. No raster copy or new UI chrome is introduced by this binding.
+
+The browser harness exercises real Chromium mouse capture, movement outside
+the canvas, pointer release, unexpected capture loss, two-touch handoff and
+disposal. Local Chromium checks used the transpiled adapter; the pinned
+esbuild harness remains a main CI gate. The navigation callback is a host
+contract, not implemented zoom/pan UI. Editor port registration, controls,
+keyboard access, actual viewport navigation, compiled editor parity and full
+editor recovery remain open. The tool is not yet user-facing.
+
+### R02.4 mounted preview and navigation checkpoint
+
+The detached Liquify raster can now be mounted into a dedicated clipped
+viewport through `mountLiquifyPreview`. The adapter uses the actual preview
+canvas, not a second backing raster. It reuses Paint's viewport geometry for
+fit, constrained zoom and pan, preserves the image center on manual-zoom
+resize, and rebases touch navigation when finger membership changes. A touch
+in the viewport outside the painted rectangle can join a pinch without
+painting. Resize cancels active input; disposal disconnects the observer and
+listeners, detaches the canvas and restores its previous inline style without
+clearing pixels that the document or history may own. The host owns viewport
+layout, accessible naming, controls and session lifetime.
+
+Three geometry regression tests and a real local Chromium mounted-canvas
+scenario passed: a completed stroke survives cancellation of a second stroke
+on pinch, zoom changes without changing backing dimensions, portrait fit
+preserves preview bytes, and disposal preserves the raster. The browser
+harness now covers this flow with the canonical pinned build in main CI.
+Local execution used the transpiled adapter and verified generated raster
+modules. Keyboard controls, accessible UI, editor port registration, compiled
+editor parity, actual editor history/recovery and physical acceptance remain
+open. No public availability claim or new design token is introduced.
+
+### R02.4 mounted session controls checkpoint
+
+The mounted preview now owns brush settings, comparison and transaction
+lifetime through `mountLiquifySession`. Defaults are Push, 64 image pixels,
+50% strength and 75% feather. Settings are validated against the kernel's
+bounds and support all four modes. Changing settings, comparison or Apply
+finishes pending strokes and resets pointer ownership; Before prevents
+painting. Apply disables duplicate publication and Cancel until it settles.
+A prepared commit failure retains the preview for retry without enabling
+more edits. A stroke or comparison error disables further editing and Apply
+until the session is canceled, avoiding publication of an inconsistent raster.
+Unmount detaches the canvas; an in-flight publication retains ownership until
+it settles, and a failed prepared transaction is then canceled. A completed
+or unchanged commit detaches without clearing document-owned pixels.
+
+Six focused lifecycle test bodies and the real local Chromium session
+scenario passed. Native test controls exercised keyboard activation of
+Before/After and Apply, exact comparison pixels, a failed commit and retry,
+mode switching and Cancel. The browser harness uses the pinned build and
+actual raster/transaction kernels; the fixture models document publication.
+Local tests used the available compiler and verified generated raster modules.
+The production inspector, localized controls, keyboard brush positioning,
+port registration, compiled editor parity and editor recovery remain open.
+The test controls are not shipped UI and no new visual token is introduced.

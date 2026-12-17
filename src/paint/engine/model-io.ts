@@ -1,10 +1,10 @@
-import { modelCacheName } from './model-config.js';
+import { modelCacheKey, modelCacheName } from './model-config.js';
 import { readModelResponse } from './model-response.js';
 import type { ModelAsset, ModelIO, ModelPlatform, ModelProgress } from './model-cache-types.js';
 
 export function createModelIO(platform: ModelPlatform): ModelIO {
   function modelKey(model: Pick<ModelAsset, 'hash'>) {
-    return platform.location.origin + '/paint/model-cache/' + model.hash + '.onnx';
+    return modelCacheKey(platform.location.origin, model);
   }
   function modelUrl(model: Pick<ModelAsset, 'repo'>) {
     return 'https://huggingface.co/skillsafe-ai/' + model.repo + '/resolve/main/model.onnx';

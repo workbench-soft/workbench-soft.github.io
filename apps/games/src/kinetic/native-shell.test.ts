@@ -17,6 +17,17 @@ describe('native Back button', () => {
     expect(close).toHaveBeenCalledOnce();
   });
 
+  it('uses the guarded main-menu link instead of bypassing the save guard', () => {
+    const home = document.createElement('a');
+    home.id = 'kinetic-home';
+    home.href = '/games/kinetic-menu/';
+    const navigate = vi.fn<(event: Event) => void>((event) => event.preventDefault());
+    home.addEventListener('click', navigate);
+    document.body.append(home);
+    expect(handleBack(true)).toBe('menu');
+    expect(navigate).toHaveBeenCalledOnce();
+  });
+
   it('goes back in history when it can', () => {
     const back = vi.spyOn(history, 'back').mockImplementation(() => undefined);
     expect(handleBack(true)).toBe('back');

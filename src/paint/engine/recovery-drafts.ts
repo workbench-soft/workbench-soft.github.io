@@ -13,11 +13,13 @@ type WriteStore<P extends Project> = {
 const metadataKey = (id: string) => 'recent-meta:' + id;
 
 export async function writeRecoveryProject<P extends Project>(store: WriteStore<P>, project: P) {
-  await Promise.all([store.put(project), store.put({ id: metadataKey(project.id), name: project.name })]);
+  await store.put(project);
+  await store.put({ id: metadataKey(project.id), name: project.name });
 }
 
 export async function deleteRecoveryProject(store: Pick<WriteStore<Project>, 'delete'>, id: string) {
-  await Promise.all([store.delete(id), store.delete(metadataKey(id))]);
+  await store.delete(id);
+  await store.delete(metadataKey(id));
 }
 
 // The key-only cursor avoids cloning compressed PNG history for the recent-project list.

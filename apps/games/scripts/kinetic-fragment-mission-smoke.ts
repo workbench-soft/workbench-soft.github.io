@@ -29,7 +29,11 @@ export async function fragmentMissionSmoke(a: Page, b: Page, watches: HistoryWat
   await a.locator('#paste-selection').click();
   await clipboardHeld(a);
   b.once('dialog', (dialog) => void dialog.accept());
-  await b.locator('#level').selectOption(String(mission));
+  await b.locator('#campaign-open').click();
+  const campaign = b.getByRole('dialog');
+  await campaign.getByRole('button', { name: 'Explore all levels and settings', exact: true }).click();
+  await campaign.getByLabel('Search campaign', { exact: true }).fill('Hamster express');
+  await campaign.locator('[data-campaign-mission="-2"]').click();
   await until(
     () => watches.every((watch) => historyState(watch).level === mission),
     'The new mission replaces both room views',

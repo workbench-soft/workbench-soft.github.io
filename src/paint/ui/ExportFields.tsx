@@ -1,8 +1,15 @@
+import { Select } from '@workbench-soft/web-ui/select';
 import { ExportFormatFields } from './ExportFormatFields';
 import { ExportSizeFields } from './ExportSizeFields';
 import type { ExportFieldProps } from './export-types';
 
 type Props = ExportFieldProps & { scale: (factor: number) => void };
+
+const formatOptions = [
+  { value: 'image/png', label: 'PNG · lossless' },
+  { value: 'image/jpeg', label: 'JPEG · smaller file' },
+  { value: 'image/webp', label: 'WebP · efficient' },
+];
 
 export function ExportFields({ values, change, scale }: Props) {
   return (
@@ -17,14 +24,15 @@ export function ExportFields({ values, change, scale }: Props) {
           onChange={(e) => change('name', e.target.value)}
         />
       </label>
-      <label>
-        Format
-        <select id="exportFormat" value={values.mime} onChange={(e) => change('mime', e.target.value)}>
-          <option value="image/png">PNG · lossless</option>
-          <option value="image/jpeg">JPEG · smaller file</option>
-          <option value="image/webp">WebP · efficient</option>
-        </select>
-      </label>
+      <Select
+        id="exportFormat"
+        label="Format"
+        options={formatOptions}
+        value={values.mime}
+        placeholder="Choose format"
+        unavailableLabel="Format unavailable"
+        onValueChange={(mime) => change('mime', mime)}
+      />
       <ExportSizeFields values={values} change={change} scale={scale} />
       <ExportFormatFields values={values} change={change} />
     </>

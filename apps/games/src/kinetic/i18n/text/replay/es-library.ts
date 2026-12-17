@@ -53,6 +53,10 @@ const es: ReplayLibraryText = {
       failed: 'No se pudo abrir la repetición.',
       size: 'Los archivos de repetición no pueden superar 256 KiB.',
       invalid: 'Elige un archivo JSON de repetición de Kinetic válido.',
+      captureCancelled: 'Captura de la repetición cancelada.',
+      captureTimeout: 'La captura ha caducado. Vuelve a conectarte e inténtalo de nuevo.',
+      captureInterrupted: 'Conexión interrumpida. Vuelve a conectarte y captura de nuevo.',
+      captureLost: 'Conexión interrumpida. Vuelve a capturar la repetición tras reconectarte.',
     },
   },
 };

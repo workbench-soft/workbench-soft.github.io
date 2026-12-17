@@ -34,11 +34,10 @@ actual part geometry. Basic parts keeps search visible and groups category,
 collection, availability and repeat placement in Filters and placement options,
 closed initially. Full collections keep their options visible. The same controls
 retain their identity when searching or changing scope.
-Basic parts can be selected in any free workshop. Mission and lesson
-collections keep their existing restrictions and behavior. A newly chosen
-blank workshop places one part at a time, then selects it for moving.
-Use Keep adding the same type for repeated placement; existing workshops
-and lessons default to repeat. This preference is local to the editor session.
+Basic parts can be selected in any free workshop. After placement is confirmed
+in a mission or free workshop, the new part is selected for moving or rotating.
+Use Keep adding the same type in a free workshop to repeat placement for the
+current editor session. Guided practice retains its lesson behavior.
 The first blank workshop also suggests Ball and then Ramp in the placement
 rail. These shortcuts choose a part for normal placement; they do not add
 anything automatically. The Ramp shortcut previews a suitable position below
@@ -78,6 +77,14 @@ same connection can be created using native selections without the canvas.
 After choosing a source, a check in a circle marks a part that can connect
 directly; a diamond marks a destination requiring a precise port choice.
 The notice explains these symbols and counts the distinct compatible parts.
+
+The workbench also suggests compatible next parts for a confirmed selection.
+Place a **Motor wheel**, choose **Add Small pulley**, then choose **Connect
+belt to Motor wheel**. The suggested pulley is placed apart from the wheel
+so there is room for the belt. Select **Run** to see the belt transfer
+rotation. Part suggestions respect mission stock and connector allowances.
+The suggestion remains visible while dragging the selected part, and its
+buttons take effect only after the drag ends.
 The Fit all control closes an overlapping compact sheet and frames the scene
 after the canvas settles. Entering canvas connection mode also reframes an
 offscreen mechanism, including mission goal markers and labels, or a scene
@@ -93,10 +100,11 @@ The editor supplies a derived inventory snapshot, and the adapter skips
 rendering when the snapshot and editing state are unchanged. Canvas, physics,
 3D rendering and WebSocket transport remain independent of Preact.
 
-Favorites and recent parts persist locally. Native About disclosures provide
-purpose and honest material descriptions for touch and keyboard users;
-default dimensions remain visible on each tile. Existing click, keyboard,
-touch and drag-and-drop placement retain their server checks.
+Favorites and recent parts persist locally. About opens part details for
+touch and keyboard users, including the part's purpose, material and default
+dimensions. Closing About returns focus to its button and preserves the
+catalogue scroll position. Click, keyboard, touch and drag-and-drop placement
+retain their server checks.
 
 The library implements the discovery portion of U02/E01. The placement
 preview adds native angle controls, transformed ghosts and placement at the
@@ -116,8 +124,7 @@ confirmation, cancellation and angle behavior.
 The task inventory summary and illustrated part tiles take priority over
 catalogue metadata. The redundant unfiltered result count is announced
 without taking visible space; filtered results and empty-state messages
-remain visible. On narrow panels the preview height is reduced without
-removing the part name, stock count or dimensions.
+remain visible. On narrow panels the preview height is reduced while keeping the part name and stock count visible. About shows dimensions.
 
 On portrait phones the task sheet uses more of the available height and
 compact horizontal part cards put the picture beside the name and stock.

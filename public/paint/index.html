@@ -11,6 +11,7 @@
     <link rel="icon" type="image/svg+xml" href="./icon.svg" />
     <title>Paint — Workbench Soft</title>
     <link rel="stylesheet" href="./styles/paint.css" />
+    <link rel="stylesheet" href="./styles/photo-drop-cue.css" />
     <link rel="stylesheet" href="./styles/alignment.css" />
     <link rel="stylesheet" href="./styles/recent-dialog.css" />
   </head>
@@ -375,13 +376,13 @@
           ><span>Hand</span><kbd>H</kbd>
         </button>
       </nav>
-      <div class="viewport" id="viewport">
+      <div class="viewport" id="viewport" data-wbs-theme="dark">
         <div
           class="stage"
           id="stage"
           tabindex="0"
           aria-label="Image editing area"
-          aria-describedby="canvasHelp toolGuide"
+          aria-describedby="canvasHelp toolGuide photoDropHint"
         >
           <div class="raster-surface" id="rasterSurface">
             <canvas id="image" width="960" height="600" role="img" aria-label="Paint canvas"></canvas
@@ -407,6 +408,10 @@
           </div>
         </div>
         <div id="axisCursor" class="clone-indicator" aria-hidden="true" hidden></div>
+        <div id="imageImportFeedback">
+          <span id="imageImportMessage" role="status"></span>
+          <progress id="imageImportProgress" aria-label="Image import progress" hidden></progress>
+        </div>
       </div>
       <aside class="options" aria-label="Tool options">
         <section class="layer-panel" aria-label="Layers">
@@ -594,6 +599,22 @@
     </main>
     <footer>
       <span id="status" role="status">Images stay on your device unless you use private Gemini.</span>
+      <span id="photoDropHint" data-wbs-theme="dark">
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <rect width="18" height="18" x="3" y="3" rx="2" />
+          <circle cx="9" cy="9" r="2" />
+          <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
+        </svg>
+        <span>Drop images onto canvas</span>
+      </span>
       <span id="dimensions"></span>
       <div class="zoom-controls">
         <button id="minus" aria-label="Zoom out">−</button
@@ -656,10 +677,14 @@
       <p id="recentMessage" class="guide" role="status">Loading recent projects…</p>
       <ul id="recentList" aria-label="Recent projects"></ul>
       <button id="recentMore" hidden>Show more projects</button>
+      <p class="guide" id="recoveryGuide">
+        Local recovery stays in this browser. Pausing keeps existing projects; save a project file to keep new edits.
+      </p>
       <div class="recent-settings">
-        <label class="check"
-          ><input id="recoveryEnabled" type="checkbox" checked /> Automatically save projects locally</label
-        >
+        <label class="check">
+          <input id="recoveryEnabled" type="checkbox" aria-describedby="recoveryGuide" checked />
+          Automatically save projects locally
+        </label>
         <button id="resetOriginal" disabled>Revert to original</button>
       </div>
     </dialog>
@@ -825,8 +850,8 @@
           </select></label
         >
         <div class="export-sizes">
-          <label>Width (px) <input id="exportWidth" type="number" min="1" max="8192" required /></label>
-          <label>Height (px) <input id="exportHeight" type="number" min="1" max="8192" required /></label>
+          <label>Width (px) <input id="exportWidth" type="number" min="1" max="16384" required /></label>
+          <label>Height (px) <input id="exportHeight" type="number" min="1" max="16384" required /></label>
         </div>
         <label class="check"><input id="exportLock" type="checkbox" checked /> Preserve aspect ratio</label>
         <div class="presets">

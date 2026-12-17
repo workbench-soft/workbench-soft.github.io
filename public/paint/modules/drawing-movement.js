@@ -1,5 +1,6 @@
 // Generated from src/paint/engine/drawing-movement.ts. Do not edit directly.
 import { strokeRegion, unionRegion } from './dirty-region.js';
+import { isRetouchKind } from './retouch-stroke.js';
 export function moveDrawingGesture(g, p, e, previousEvent, pressure, deferPreview, ports) {
   const box = ['rect', 'ellipse', 'rectSelect', 'ellipseSelect'].includes(g.kind);
   if (box || ports.isShape(g.kind)) {
@@ -18,12 +19,23 @@ export function moveDrawingGesture(g, p, e, previousEvent, pressure, deferPrevie
     if (g.kind === 'lasso') g.points.push(p);
   } else if (ports.isShape(g.kind)) {
     ports.drawShape(g, p);
-  } else {
+  } else if (g.kind === 'clone') {
     const region = strokeRegion(g.last, p, g.width, ports.width, ports.height);
     g.dirtyRegion = unionRegion(g.dirtyRegion, region);
     g.commitRegion = unionRegion(g.commitRegion, region);
-    if (g.kind === 'clone') ports.cloneLine(g.last, p, g);
-    else ports.freehandStroke(g.last, p, g, pressure);
+    ports.cloneLine(g.last, p, g);
+  } else {
+    const changed = ports.freehandStroke(g.last, p, g, pressure);
+    if (isRetouchKind(g.kind)) {
+      if (changed) {
+        g.dirtyRegion = unionRegion(g.dirtyRegion, changed);
+        g.commitRegion = unionRegion(g.commitRegion, changed);
+      }
+    } else {
+      const region = strokeRegion(g.last, p, g.width, ports.width, ports.height);
+      g.dirtyRegion = unionRegion(g.dirtyRegion, region);
+      g.commitRegion = unionRegion(g.commitRegion, region);
+    }
   }
   g.last = p;
   if (!deferPreview) ports.paint(g);

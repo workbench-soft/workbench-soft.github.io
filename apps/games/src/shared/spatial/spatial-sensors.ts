@@ -1,11 +1,9 @@
 import type { Collider, RigidBody, World } from '@dimforge/rapier3d-deterministic-compat';
-import { signalState } from '../machine-signal-graph.ts';
 import { PARTS, type Body } from '../machine.ts';
 import type { SpatialEntry } from './spatial-body.ts';
+import { spatialSensorState } from './spatial-sensor-state.ts';
 
-const kept = new WeakMap<Body[], ReturnType<typeof signalState>>();
-
-/** Contact, limit and pressure sensors; rockers and remote sensors stay planned in the spatial world. */
+/** Crossing, contact, limit and pressure sensors read collider pairs. */
 const sensing = (model: Body) => {
   const spec = PARTS[model.kind];
   return spec.signal === 'sensor' && spec.rockAngle === undefined && !spec.remoteSensor;
@@ -22,10 +20,11 @@ function counts(sensor: Body, target: Body | undefined, body: RigidBody) {
 
 function touching(world: World, sensor: SpatialEntry, colliders: Map<number, Body>) {
   const bodies = new Map<number, RigidBody>();
-  const momentary = PARTS[sensor.model.kind].sensorMode === 'momentary';
+  const mode = PARTS[sensor.model.kind].sensorMode;
+  const intersection = mode === undefined || mode === 'momentary';
   for (let i = 0; i < sensor.body.numColliders(); i++) {
     const own = sensor.body.collider(i);
-    if (momentary) {
+    if (intersection) {
       world.intersectionPairsWith(own, (other: Collider) => {
         const body = other.parent();
         if (body && body.handle !== sensor.body.handle && counts(sensor.model, colliders.get(other.handle), body))
@@ -52,14 +51,15 @@ function touching(world: World, sensor: SpatialEntry, colliders: Map<number, Bod
 export function spatialSensors(world: World, entries: SpatialEntry[], items: Body[], colliders: Map<number, Body>) {
   const sensors = entries.filter(({ model }) => sensing(model));
   if (!sensors.length) return () => {};
-  // A snapshot restore keeps the signal history of the run.
-  const state = kept.get(items) ?? signalState(items);
-  kept.set(items, state);
-  const { active, history } = state;
+  const { active, history } = spatialSensorState(items);
   return () => {
     for (const sensor of sensors) {
+      const id = sensor.model.id;
+      const spec = PARTS[sensor.model.kind];
+      // Like the planar optical sensor, the first crossing latches until the run resets.
+      if (spec.sensorMode === undefined && active.has(id)) continue;
       const bodies = touching(world, sensor, colliders);
-      const threshold = PARTS[sensor.model.kind].sensorMass;
+      const threshold = spec.sensorMass;
       const mass = bodies.reduce((sum, body) => sum + body.mass(), 0);
       const on = bodies.length > 0 && (threshold === undefined || mass >= threshold);
       if (on) {

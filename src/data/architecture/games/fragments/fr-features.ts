@@ -23,13 +23,15 @@ const features: Arch['features'] = {
   'Kinetic first-run choices':
     'Le démarrage ouvre un exercice, la campagne ou un atelier privé modifiable. Les liens explicites ignorent ce choix ; un échec de création préserve le projet précédent.',
   'Kinetic sound mixer':
-    'L’état audio local sépare les gains général, effets et musique. Pause, réinitialisation, déconnexion et passage en arrière-plan arrêtent les sons actifs.',
+    'Chacune des cinq campagnes a sa propre liste de lecture parmi 48 enregistrements. Le menu et l’atelier libre conservent leurs listes. La note et le curseur permettent de couper la musique ou de régler son volume.',
   'Kinetic friction clutches':
     'Le moteur physique limite le couple transmis par chaque courroie à l’arbre d’embrayage. La surcharge permet le glissement ; le désengagement retire le couplage.',
   'Kinetic mechanical parts':
     'Les formes de collision de Planck délimitent les passages. Les articulations limitent la course des butoirs.',
   'Kinetic saved part groups':
     'Le plan stocke les groupes avec les pièces et les connexions. Les changements de groupes figurent dans l’historique de la salle partagée.',
+  'Kinetic 2D and 3D worlds':
+    'Le menu crée un plan dans l’espace choisi. Les badges lisent les données de mission ou le plan actif ; l’API de copie utilise la version de schéma correspondante. Les poignées projettent le rayon du pointeur sur un axe du monde et réutilisent le déplacement validé et son annulation. Un compte à rebours à pas fixes pilote les relais spatiaux ; le format d’instantané v3 restaure les pas restants. La bascule SET/RESET réutilise le drapeau actif enregistré et la provenance SET. Le bouton à impulsion stocke les pas restants dans l’octet de commutation de la pièce. La charge de contact calculée par Rapier détermine le frottement à la surface du convoyeur orienté. L’instantané du registre conserve le prochain échantillon et la sortie courante. L’instantané v4 restaure la phase de l’horloge et la mémoire des circuits. Les signaux commandent la vitesse angulaire des moteurs compatibles autour de leur axe local. Le filtre de contacts de Rapier suit la face marquée de la plateforme. Les rayons Rapier mettent à jour les récepteurs optiques pour le pas de circuit suivant. Les rotors commandés appliquent leur limite de couple par leur articulation rotative. Les transmissions spatiales vérifient le parallélisme et la coplanarité des axes, puis transfèrent le couple selon le rapport des rayons.',
 };
 
 export default features;

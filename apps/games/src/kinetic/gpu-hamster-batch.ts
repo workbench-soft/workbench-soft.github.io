@@ -1,6 +1,7 @@
 import { InstancedMesh, MeshStandardMaterial, Object3D, DynamicDrawUsage, type Scene } from 'three';
 import { LIMIT, type Part } from '../shared/machine.ts';
 import { hamsterGeometry } from './gpu-hamster.ts';
+import { flushInstances, writeInstanceMatrix } from './gpu-instance-upload.ts';
 import { hamsterStride } from './gpu-motion.ts';
 
 /** The upright animal: body, face features and two feet pairs that run in opposite phase. */
@@ -21,7 +22,7 @@ export class Hamsters {
     ];
     for (const mesh of this.meshes) {
       mesh.count = 0;
-      mesh.frustumCulled = false;
+      mesh.visible = false;
       mesh.instanceMatrix.setUsage(DynamicDrawUsage);
       scene.add(mesh);
     }
@@ -46,14 +47,13 @@ export class Hamsters {
     this.meshes.forEach((mesh, i) => {
       this.transform.position.set(part.x + offsets[i]![0], y + offsets[i]![1], 2);
       this.transform.updateMatrix();
-      mesh.setMatrixAt(this.count, this.transform.matrix);
+      writeInstanceMatrix(mesh, this.count, this.transform.matrix);
     });
     this.count++;
   }
   flush() {
     for (const mesh of this.meshes) {
-      mesh.count = this.count;
-      if (this.count) mesh.instanceMatrix.needsUpdate = true;
+      flushInstances(mesh, this.count);
     }
   }
   dispose() {

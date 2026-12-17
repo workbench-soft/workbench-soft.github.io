@@ -7,6 +7,7 @@ import type { EditorState } from './state.ts';
 
 vi.mock('./pointer-edit.ts', () => ({ editAtPointer: vi.fn<() => void>(), finish: vi.fn<() => void>() }));
 vi.mock('./feedback-ui.ts', () => ({ updateFeedback: vi.fn<() => void>() }));
+vi.mock('./placement-ui.ts', () => ({ updatePlacement: vi.fn<() => void>() }));
 const event = { pointerId: 7, pointerType: 'touch', clientX: 350, clientY: 220 } as PointerEvent;
 const begin = (s: EditorState) => {
   beginTouch(s, event);
@@ -14,11 +15,18 @@ const begin = (s: EditorState) => {
 };
 beforeEach(() => vi.clearAllMocks());
 
+function tapState(onBoard = true) {
+  const s = placementState();
+  Object.assign(s.board, { ownerDocument: { elementFromPoint: () => (onBoard ? s.board : null) } });
+  return s;
+}
+
 describe('Touch placement context', () => {
   it('submits a stationary tap only on release and ignores a cancelled touch', () => {
-    const s = placementState();
+    const s = tapState();
     begin(s);
     expect(editAtPointer).not.toHaveBeenCalled();
+    expect(s.ghost).toEqual({ x: event.clientX, y: event.clientY });
     endTouch(s, event, true);
     expect(editAtPointer).toHaveBeenCalledExactlyOnceWith(s, event);
     begin(s);
@@ -45,22 +53,41 @@ describe('Touch placement context', () => {
       },
     ];
     for (const change of changes) {
-      const s = placementState();
+      const s = tapState();
       begin(s);
       change(s);
       endTouch(s, event, true);
     }
     expect(editAtPointer).not.toHaveBeenCalled();
   });
-  it('does not place during a two-finger gesture or after a moved tap', () => {
-    const s = placementState();
+  it('ignores a release over a control covering the board', () => {
+    const s = tapState(false);
+    begin(s);
+    endTouch(s, event, true);
+    expect(editAtPointer).not.toHaveBeenCalled();
+    expect(s.placement).toBe('ramp');
+    expect(s.ghost).toBeNull();
+  });
+  it('does not place during a two-finger gesture', () => {
+    const s = tapState();
     begin(s);
     beginTouch(s, { ...event, pointerId: 8, clientX: 400 } as PointerEvent);
     endTouch(s, event, true);
     expect(editAtPointer).not.toHaveBeenCalled();
-    const moved = placementState();
-    begin(moved);
-    endTouch(moved, { ...event, clientX: 390 } as PointerEvent, true);
+  });
+  it('places a dragged preview at the final single-finger position', () => {
+    const s = tapState();
+    begin(s);
+    const release = { ...event, clientX: 390, clientY: 260 } as PointerEvent;
+    endTouch(s, release, true);
+    expect(editAtPointer).toHaveBeenCalledExactlyOnceWith(s, release);
+  });
+  it('does not create a link from a moved touch', () => {
+    const s = tapState();
+    armPlacement(s, null);
+    s.tool = 'link';
+    begin(s);
+    endTouch(s, { ...event, clientX: 390 } as PointerEvent, true);
     expect(editAtPointer).not.toHaveBeenCalled();
   });
 });

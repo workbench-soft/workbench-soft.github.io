@@ -40,6 +40,7 @@ export async function libraryMissionSmoke(page: Page) {
   assert.equal(await favorite.getAttribute('aria-pressed'), 'true');
   await librarySelected(page, 'hamster');
   await libraryShot(page, 'mission-unavailable-details');
+  await page.getByRole('button', { name: 'Close Wooden crate', exact: true }).press('Enter');
   for (const [query, kind] of [
     ['cog', 'gearSmall'],
     ['tether', 'ropeAnchor'],
@@ -74,7 +75,9 @@ export async function libraryMissionSmoke(page: Page) {
 export async function libraryUnavailableTouch(page: Page) {
   await openPanel(page, 'library');
   const reveal = page.getByRole('checkbox', { name: 'Show unavailable parts', exact: true });
-  if ((await page.locator('#library-options').getAttribute('open')) === null)
+  if (await page.locator('#expand-library[aria-expanded="false"]').isVisible())
+    await page.locator('#expand-library').tap();
+  if (await page.locator('#library-options > summary').isVisible())
     await page.locator('#library-options > summary').tap();
   await libraryTarget(page, reveal.locator('..'));
   await reveal.locator('..').tap();
@@ -87,7 +90,7 @@ export async function libraryUnavailableTouch(page: Page) {
   await about.tap();
   await page.locator('#part-purpose-ball').waitFor({ state: 'visible' });
   await libraryShot(page, 'mission-unavailable-touch');
-  await about.tap();
+  await page.getByRole('button', { name: 'Close Brass ball', exact: true }).tap();
   await reveal.locator('..').tap();
   assert.equal(await reveal.isChecked(), false);
 }

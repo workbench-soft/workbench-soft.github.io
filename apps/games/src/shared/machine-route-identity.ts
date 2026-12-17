@@ -1,4 +1,4 @@
-import type { Body } from './machine.ts';
+import type { Body, Kind, Part } from './machine.ts';
 
 export const ROUTE_IDENTITY_VERSION = 1;
 const ROUTE_LIMIT = 256;
@@ -35,4 +35,10 @@ export function recordRouteIds(items: Body[], targetId: string, sources: readonl
 export function contactedRouteIds(items: Body[], targetId: string, required: unknown): boolean {
   if (!validRouteIds(required)) return false;
   return orderedRoute(histories.get(items)?.get(targetId) ?? [], required);
+}
+
+/** Count distinct player components, not repeated touches of one component. */
+export function distinctRouteContacts(items: Part[], targetId: string, kind: Kind): number {
+  const route = new Set(histories.get(items as Body[])?.get(targetId) ?? []);
+  return items.filter((part) => part.kind === kind && !part.id.startsWith('challenge-') && route.has(part.id)).length;
 }

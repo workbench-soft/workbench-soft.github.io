@@ -6,6 +6,10 @@ difficulty or concept, and filter completed or unfinished missions. The original
 mission selector remains available for every published authored mission,
 including catalogue examples and earlier mission versions.
 
+## World type
+
+The main menu offers separate **Free workshop 2D** and **Free workshop 3D** entries. Mission cards and campaign routes show the real physics mode; mixed routes show 2D / 3D. Choose **Into the Depth** for six spatial missions without planar levels. The editor header keeps the mode visible independently of camera rotation. In 3D, select a movable part and drag a labeled X, Y or Z handle to move it along that world axis. An axis facing the camera is omitted; orbit or choose another projection. Body dragging, the height handle, Shift + wheel, Page Up / Page Down and exact XYZ coordinates in the Inspector remain available.
+
 ## Chapters
 
 | Chapter           | Missions | Main idea                                                           |
@@ -48,6 +52,18 @@ solving one later clears the tag. The win panel shows the stars earned, the
 best parts and time, a personal-best flag, and **Replay**, **Next mission**,
 **Back to the campaign map** and **Invite**.
 
+Open **Parts** at the upper left to add to your design. After a run,
+**Mission complete** means all goals were met. **Not solved yet** means time
+ran out. Check the goal count, then fix your design or retry.
+
+In the first Gravity & Motion mission, both distinct ramps must physically
+contact the brass ball and its centre must enter the receiver during the run.
+The ramps can be placed at any legal position and angle; there is no hidden
+reference-placement radius. Repeating contact with one ramp never satisfies
+the two-ramp requirement. During a run the compact goal header reports the
+number of distinct ramps contacted and whether the ball is in the receiver.
+The failure summary preserves the actual checks after returning to editing.
+
 ## Hints, progress and replay
 
 Hints reveal one step at a time: the concept, a direction or placement strategy,
@@ -72,7 +88,7 @@ The Generated tab includes Generator V2, with seeds 1 to 1,000,000,000 in its
 own versioned range. The published Gravity training, Remix and Power Lab series
 retain their original seed numbers, ranges and mappings. The custom tab opens
 saved workshops and existing checkpoint tools;
-publishing custom mission definitions remains the separate W12 authoring flow.
+local custom mission drafts use the separate W12 authoring flow.
 Changing a shared room's mission continues to warn that it replaces the
 blueprint for everyone.
 
@@ -175,99 +191,19 @@ and 12 peers. This is scoped recovery evidence, not the complete multiplayer
 fault-injection or account-backed synchronization acceptance matrix. See the
 [Games release run](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47989652625).
 
-## Versioned verified credits (profile foundation)
+## Versioned verified credits
 
 Room credits preserve the first known mission identity for old clients and
 additional verified versions without duplicating the completion count.
-Compatible browsers merge all earned versions into IndexedDB. Imported guest
-data remains unverified. Limits are 2,000 missions, 4,000 total version
+Compatible browsers merge all earned versions into IndexedDB. Imported data
+remains unverified. Limits are 2,000 missions, 4,000 total version
 identities and 100 versions per mission; older credits are not evicted.
-A room victory is not rolled back at credit capacity; profile merges reject
-overflow explicitly rather than acknowledging lost credits.
+A room victory is not rolled back at credit capacity.
 
-The internal profile storage adapter unions trusted room ledgers atomically,
-retains independent completions and handles idempotent retries. It is not a
-public credit-writing endpoint. The guest-profile API uses a separate
-SQLite Durable Object per profile, a random session secret in an HttpOnly,
-Secure, SameSite=Strict cookie scoped to /games/, and hashed credentials.
-An existing authorized device can issue one single-use transfer code, valid
-for ten minutes. Transfer redemption adds a device atomically; at most eight
-active devices are allowed. Creating or redeeming a profile requires an
-explicit sign-out of any existing profile. Revoking other devices invalidates
-outstanding transfer codes. Sessions expire after one year; signing out of the
-last device without another authorized device leaves the guest profile
-unrecoverable. Codes belong in request bodies, not links or backups.
-
-A private workshop owner who linked the workshop to a guest profile can recover
-owner access on a new device. Sign in to the same profile there, open the
-workshop and choose **Recover owner access on this device**, then confirm. The
-room checks the profile session and the link to the owner participant. It then
-replaces the owner key in one write and closes sockets that used the old key.
-Other owner devices recover the same way. Other profiles, unlinked owners and
-devices that already have access are refused.
-
-Owners can also open **Show unused invitations** to see each unused link's role
+Owners can open **Show unused invitations** to see each unused link's role
 and expiry, and cancel one link. The list never returns invitation tokens.
 
-These are guest-profile identity endpoints, not account-provider sign-in.
-The local/default Worker configuration keeps profiles disabled. Production
-browser profiles and erasure were activated together on release `36821dcf`
-after the isolated acceptance, ingress limits and deployment inventory checks
-passed. Custom publication and community remain gated.
-Android and iOS builds reach the same profile with a credential kept in the
-Android Keystore or iOS Keychain and sent as a bearer token over native HTTP.
-Workshop links and owner recovery stay in the browser, where rooms use member
-cookies; the app hides those controls.
-When profiles are disabled, same-origin availability reads report that state
-without accessing profile storage; writes and workshop links stay blocked.
-An explicit room-to-profile link requires both same-origin authenticated
-sessions. A room participant can link to only one profile; a conflicting
-link is refused. The room commits the earned-credit ledger and its delivery
-generation together. Durable alarms deliver snapshots in batches of four,
-with a ten-second request timeout, a one-minute interruption watchdog and
-exponential retry delays capped at 15 minutes. Remote writes merge
-idempotently, including delivery for disconnected players. Acknowledging an
-older snapshot cannot discard credit earned during the request. The room
-does not wait for remote delivery before committing a victory.
-The recovery tests include a remote commit followed by a failed local delivery
-acknowledgement write: the pre-scheduled watchdog permits a retry without
-adding another completion or losing previous profile achievements.
-The isolated profile acceptance additionally builds a real campaign mechanism
-through authenticated WebSocket clients with explicit loopback upgrade headers,
-disconnects its contributor before
-victory, checks the same versioned credit on two guest-device credentials and
-rejects credit for an idle editor and a viewer. The reconnect/replay case
-compares the saved mechanism, revision and all participant/profile ledgers
-after everyone leaves and the owner wins the same mission again. Rejoining
-is not equivalent to forcing Durable Object eviction or a Worker restart.
-A separate CI harness saves a real victory and settled profile credit, kills
-its isolated local Worker process group, starts a new process against the
-same SQLite storage and checks the exact saved design, revision, victory,
-room credit, profile link and both guest credentials. A second case uses a
-temporary local-only Worker entrypoint that returns 503 for internal profile
-credit deliveries while preserving real room storage and profile reads. It
-requires an observed failed earned-credit delivery, a pending link and an
-unchanged profile before killing the Worker. With the normal entrypoint
-restored, the same storage must deliver the exact earned credit to both
-credentials. A third case commits earned credit in the real profile object
-but loses its acknowledgement: both devices must already see the credit while
-the room still has pending delivery. After a hard restart, the normal Worker
-must settle that delivery without adding or changing any completion.
-Temporary configuration, credentials and storage are removed.
-A fourth case runs separate sandbox rooms with 2, 4 and 12 distinct
-private-workshop members connected until an active checkpoint is due, then
-kills the Worker before any deliberate client disconnect. All members must
-rejoin with their original identities and roles and agree on the restored
-paused run, revision, design, checkpoint and completion history. An editor
-must resume the same world and all clients must receive advancing frames. An isolated
-Worker subclass records the actual live positions, velocities, goals and
-signals at the committed checkpoint tick before the crash; recovery with the
-normal entrypoint must match that witness within 1e-6. Node replay differences
-are reported separately, not treated as proof of cross-runtime equivalence.
-The test measures rollback against the last sampled live frame (target
-5 seconds / 300 ticks) and requires explicit resume of that same run. These local tests never touch
-production accounts and do not substitute for native, signed-in account or
-production eviction acceptance. Focused continuation regressions reconstruct
+Focused continuation regressions reconstruct
 versioned checkpoints at four different ticks in a valid sandbox with a
 switched gear train, soft spring, contact and timed circuit, then advance each
 reconstructed branch alongside the original uninterrupted world. They compare
@@ -275,37 +211,6 @@ physical state, clock budget, constraints, signal and contact episodes and
 objective progress. A second fixture uses authored mission -62 (Two seconds
 delay) and requires the same validated winning tick after reconstruction.
 These tests check same-runtime equivalence, not every mechanism or runtime.
-
-The isolated crash matrix also measures each periodic checkpoint's logical
-storage put batches, keys and UTF-8 JSON bytes (not billed SQLite rows), the
-observed put latency and time through storage.sync(), the duration to reconnect
-all authenticated clients after Worker startup, and received frame payload bytes
-over the live sample window. Node client RSS is a harness measurement, not
-Worker memory; frame bytes omit WebSocket framing, control and uplink traffic.
-An idle active sandbox must write exactly one key in one batch per periodic
-checkpoint, regardless of whether it has 2, 4 or 12 members. Measurements use
-only disposable local storage; production billing and CPU measurements remain
-separate gates.
-
-The same restart harness cuts a validated versioned edit immediately before
-commit, and again after real storage synchronization and readback of the
-atomic design, receipt and history but before acknowledgement. Four private
-members reconnect to the same SQLite storage. The original command must
-apply exactly once, replay its receipt, reject a changed payload and stale
-cross-actor replay, retain author-local undo/redo and deny viewer edits.
-The manual-step variant interrupts the real run-control transaction before or
-after the checkpoint and receipt commit. It compares the restored paused
-world to the actual committed live witness, then retries the exact command
-and rejects stale or modified replays without advancing a second tick or
-changing the run's elapsed budget.
-The victory variant cuts the Worker before or after the real atomic victory
-transaction, while all four authenticated clients remain connected. The test
-reads back the checkpoint, campaign, contributor ledgers and pending profile
-delivery before killing the process; no client may observe a premature win.
-Recovery must preserve the exact validated outcome or resume the prior paused
-checkpoint to the same winning tick. Two profile credentials receive exactly
-one achievement, idle editors and viewers receive none, and repeating victory
-does not change either ledger.
 
 Shared room campaign storage uses the same bounded versioned credit format
 as personal ledgers. The numeric completion count remains a distinct-mission
@@ -320,25 +225,9 @@ current-solver identity is inferred, no earlier version is displaced, and
 restart does not silently add a completion missing from the original commit.
 Older readers still see the numeric completion list and first identities.
 
-The campaign map includes a guest profile panel and a separate verified-profile
-progress filter. Create or transfer a guest profile, explicitly link the current
-workshop, refresh delivered achievements, revoke other devices, and confirm
-sign-out. Codes stay in memory and request bodies, never in local backups.
-Profile results are not copied into the device ledger or shared workshop history.
-An unavailable profile clears its displayed results until refreshed.
-
-To permanently delete a guest profile, use the explicit confirmation in the
-profile panel or the [profile deletion page](https://games.workbench-soft.com/games/kinetic-profile/).
-Deletion revokes the devices and unused transfer codes and schedules bounded
-cleanup of linked workshops; it does not erase the shared workshop's earned
-credit ledger. Isolated acceptance verified two-workshop cleanup, ingress limits
-and device/transfer revocation; the production activation smoke independently
-verified revocation for a disposable profile. See the
-[custom missions and privacy guide](kinetic-custom-missions.md) and
-[release evidence](../../../specs/kinetic-studio/08-status.md).
-Account-provider integration, native identity and complete cross-device progress
-acceptance remain open. Offline data and arbitrary browser credit writes are
-never trusted as verified results.
+Campaign progress stays on the device. Room credits feed the device ledger;
+the workshop view shows shared history. Offline data and arbitrary browser
+credit writes are not trusted as verified results.
 
 ## Content and compatibility contract
 
@@ -409,7 +298,7 @@ independent human acceptance and its machine-readable evidence report.
 
 ### Live room admission failure boundary
 
-After the successful private publication activation, repeated room upgrade
+After a successful production release, repeated room upgrade
 and anonymous membership probes returned Cloudflare 1101 while the room
 runtime source remained unchanged. The independent diagnostic on
 [48026029739](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48026029739)
@@ -422,3 +311,18 @@ responses (including WebSocket upgrades), normal denials and returned error
 responses are preserved, and no operation is retried at this boundary.
 The category is diagnostic, not proof of service recovery. Production smoke
 must still verify the actual room transport before the incident is closed.
+
+### Competitive room edit recovery
+
+A competitor's versioned edit commits only against their own current world
+revision. The same atomic write records its fingerprint and acknowledged
+revision beside the world and mode state. The last 32 command IDs retain
+receipts across restart; exact retries return the original acknowledgement,
+modified IDs or stale revisions are rejected and the current world is sent
+back. Legacy ID-only journals cannot prove an exact retry and trigger resync.
+Neither a rejection nor a replay writes a second world revision.
+When competition results commit, the shared room revision must outrank
+all current competitors' world revisions. If returning to the shared room
+fails after the result is saved, the next command repairs that revision
+before a rematch can discard the finished round. The repair publishes the
+shared snapshot and is idempotent; no extra repair write follows recovery.

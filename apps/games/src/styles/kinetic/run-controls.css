@@ -9,7 +9,12 @@
 .transport-main {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
+}
+.restart-icon {
+  display: inline-block;
+  font-size: 1.25em;
+  line-height: 1;
 }
 .transport-main button[aria-disabled='true'] {
   opacity: 0.5;
@@ -78,7 +83,7 @@
     display: none;
   }
   .transport-main {
-    gap: 4px;
+    gap: 8px;
   }
 }
 @media (forced-colors: active) {

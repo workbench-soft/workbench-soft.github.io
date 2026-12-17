@@ -9,6 +9,7 @@ import { quatFromAngle } from '../machine-space.ts';
 import { PARTS, type Body, type Part } from '../machine.ts';
 import type { RapierApi } from './rapier-load.ts';
 import type { SpatialEntry } from './spatial-body.ts';
+import { spatialLightReceivers } from './spatial-light-receivers.ts';
 import { traceSpatialLight, type Cast, type SpatialPose } from './spatial-light-trace.ts';
 
 export function spatialPose(part: Part): SpatialPose {
@@ -55,10 +56,7 @@ function pressed(world: World, body: RigidBody, push: number, before: Map<number
   return hit;
 }
 
-/**
- * G10 in the spatial world: the twin of the planar `lightUpdater` for the
- * ready parts. A press latches a torch on; a focused beam ignites fuel.
- */
+/** Trace lighting and sample the receivers for the next circuit tick. */
 export function spatialLightUpdater(
   R: RapierApi,
   world: World,
@@ -78,6 +76,7 @@ export function spatialLightUpdater(
   const burnTicks = lenses.length ? Math.min(...lenses) : Infinity;
   const cast = rapierCast(R, world, colliders, new Map(entries.map(({ model, body }) => [model.id, body])));
   const models = new Map(entries.map(({ model }) => [model.id, model]));
+  const receive = spatialLightReceivers(items);
   const heat = new Map<string, number>();
   const before = new Map<number, number>();
   const loose = entries.filter(({ body }) => body.isDynamic());
@@ -89,6 +88,7 @@ export function spatialLightUpdater(
     if (torches.length) for (const { body } of loose) before.set(body.handle, speed(body));
     const poses = entries.map(({ model }) => spatialPose(model));
     const trace = traceSpatialLight(poses, cast, (part, profile) => sourceLit(items, models.get(part.id)!, profile));
+    receive(trace.hits);
     for (const [id, hit] of trace.hits) {
       if (!hit.focused || !flammable(PARTS[models.get(id)!.kind].fire)) continue;
       const ticks = (heat.get(id) ?? 0) + 1;

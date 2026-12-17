@@ -18,3 +18,8 @@ export function stepOrbit(s: Camera, action: OrbitStep) {
   s.invalidate();
   return true;
 }
+
+export function resetOrbit(s: Camera) {
+  Object.assign(s, { yaw: 0, pitch: 0, roll: 0, velocity: { x: 0, y: 0 } });
+  s.invalidate();
+}

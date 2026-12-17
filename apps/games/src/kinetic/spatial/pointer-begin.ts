@@ -1,9 +1,12 @@
+import { restoreContextTools } from '../context-tool-state.ts';
 import { inspector } from '../inspector.ts';
 import { selectCanvasPart } from '../saved-group-selection.ts';
 import { locked } from '../../shared/machine-levels.ts';
 import { canEditScene } from '../scene-edit-guard.ts';
 import { selectOnly, selectionCount, toggleSelection } from '../selection-state.ts';
 import type { EditorState } from '../state.ts';
+import { axisParameter } from './axis-drag.ts';
+import { hitMoveHandle } from './move-handles.ts';
 import { placeSpatial } from './commit.ts';
 import { centerOf, onPlane } from './drag.ts';
 import { captureSpatialGroup } from './group-drag.ts';
@@ -28,8 +31,24 @@ export function beginPress(s: EditorState, runtime: SpatialRuntime, e: PointerEv
   const selected = s.design.parts.find((part) => part.id === s.selected);
   const r = s.board.getBoundingClientRect();
   const knob = runtime.knob;
+  if (editable && !s.placement && selected && !locked(selected.id) && !e.shiftKey) {
+    const handle = hitMoveHandle(runtime.moveHandles ?? [], e.clientX - r.left, e.clientY - r.top);
+    if (handle) {
+      const start = axisParameter(centerOf(selected), handle.axis, rayAt(s, camera, e));
+      if (start === null) return null;
+      return selectedDrag(s, {
+        mode: 'move',
+        pointer,
+        base: { ...selected },
+        grab: [0, 0, 0],
+        axisDrag: { axis: handle.axis, start },
+        moved: false,
+      });
+    }
+  }
   if (
     editable &&
+    !s.placement &&
     selected &&
     !locked(selected.id) &&
     !e.shiftKey &&
@@ -48,8 +67,8 @@ export function beginPress(s: EditorState, runtime: SpatialRuntime, e: PointerEv
   }
   const ray = rayAt(s, camera, e);
   if (s.placement && editable) {
-    updateGhost(s, ray);
-    if (session.ghost) placeSpatial(s, session.ghost.center, session.ghost.q);
+    const ghost = updateGhost(s, ray);
+    if (ghost) placeSpatial(s, ghost.center, ghost.q);
     return null;
   }
   const id = pickPart(s, ray);
@@ -58,6 +77,7 @@ export function beginPress(s: EditorState, runtime: SpatialRuntime, e: PointerEv
     inspector(s);
     return view(session.view === 'perspective' && !e.altKey ? 'orbit' : 'pan');
   }
+  restoreContextTools(s);
   if (e.shiftKey) {
     toggleSelection(s, id);
     inspector(s);

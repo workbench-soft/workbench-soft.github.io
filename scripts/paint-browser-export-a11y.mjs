@@ -1,5 +1,9 @@
 import assert from 'node:assert/strict';
 import { createPaintAudit } from './paint-browser-quality-audit.mjs';
+import { verifyCheckboxFocus, verifyCheckboxTarget } from './paint-browser-export-checkbox.mjs';
+import { verifyAspectRatio } from './paint-browser-export-aspect.mjs';
+import { verifyFormatKeyboard } from './paint-browser-export-select.mjs';
+import { verifyLargeTextPresets } from './paint-browser-export-presets.mjs';
 
 async function withExportDialog(browser, url, axe, run) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
@@ -28,22 +32,26 @@ async function verifyQuality(dialog) {
 }
 
 async function verifyOpaqueBackground(dialog, audit, format) {
-  const transparency = dialog.getByRole('checkbox', { name: 'Preserve transparency' });
+  const { checkbox: transparency, label } = await verifyCheckboxTarget(dialog, 'Preserve transparency');
   assert.equal(await transparency.isChecked(), true);
   await transparency.press('Space');
   assert.equal(await transparency.isChecked(), false);
+  await verifyCheckboxFocus(label);
   await dialog.getByLabel('Background', { exact: true }).waitFor();
   await audit(format + ' opaque export');
-  await transparency.press('Space');
+  await label.click();
   assert.equal(await transparency.isChecked(), true);
   assert.equal(await dialog.locator('#exportBackground').count(), 0);
   await audit(format + ' transparent export restored');
 }
 
 export async function verifyExportFormatAccessibility(browser, url, axe) {
+  await verifyLargeTextPresets(browser, url);
   await withExportDialog(browser, url, axe, async (dialog, audit) => {
     assert.equal(await dialog.getByRole('combobox', { name: 'Format' }).inputValue(), 'image/png');
     assert.equal(await dialog.locator('#exportQuality').count(), 0);
+    await verifyFormatKeyboard(dialog, audit);
+    await verifyAspectRatio(dialog, audit);
     await verifyOpaqueBackground(dialog, audit, 'PNG');
   });
   await withExportDialog(browser, url, axe, async (dialog, audit) => {

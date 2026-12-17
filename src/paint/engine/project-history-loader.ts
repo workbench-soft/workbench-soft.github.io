@@ -1,6 +1,7 @@
 type FilePort = { size: number; text(): Promise<string> };
 type Draft<P> = { project: P; baseline?: P; undo?: P[]; redo?: P[]; name?: string };
 type Ports<P, S, I, C, K> = {
+  maxFileBytes?: number;
   readDraft(id: I): Promise<Draft<P> | null | undefined>;
   decode(project: P | undefined, draftId: I | null, pixels: Map<K, C>): Promise<S>;
 };
@@ -10,7 +11,7 @@ export async function loadProjectHistory<P, S, I, C, K = number>(
   draftId: I | null,
   ports: Ports<P, S, I, C, K>,
 ) {
-  if (file && file.size > 200 * 1024 * 1024) throw Error('Project is too large.');
+  if (file && file.size > (ports.maxFileBytes ?? 200 * 1024 * 1024)) throw Error('Project is too large.');
   const record = draftId ? await ports.readDraft(draftId) : null;
   const project: P | undefined = draftId ? record?.project : JSON.parse(await file!.text());
   const pixels = new Map<K, C>();

@@ -40,10 +40,10 @@ export async function tutorialAccessibility(browser: Browser, origin: string) {
       await tutorialShot(page, 'welcome-' + viewport.width + 'x' + viewport.height);
       await page.keyboard.press('Escape');
       await page.locator('.tutorial-preview').waitFor({ state: 'detached' });
-      for (const selector of ['#level', '#tutorial-help', '#campaign-open', '#share'])
+      for (const selector of ['#tutorial-help', '#campaign-open', '#share'])
         await visibleTutorialControl(page, selector);
       await startTutorial(page, watch);
-      for (const selector of ['#level', '#tutorial-help', '#campaign-open', '#share'])
+      for (const selector of ['#tutorial-help', '#campaign-open', '#share'])
         await visibleTutorialControl(page, selector);
       const before = structuredClone(latest(watch).design);
       const edits = watch.edits.length;

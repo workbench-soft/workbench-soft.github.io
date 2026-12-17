@@ -13,6 +13,7 @@ export function ExportDialog({ register }: { register: RegisterExportView }) {
           id="exportDialog"
           className="paint-modal-content paint-export-dialog"
           data-paint-modal=""
+          data-wbs-theme="paint-dark"
           aria-busy={state.busy}
           onCloseAutoFocus={(event) => {
             event.preventDefault();

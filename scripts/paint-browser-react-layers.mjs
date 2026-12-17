@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { drag } from './paint-browser-move.mjs';
+import { verifyLayerDrag } from './paint-browser-layer-drag.mjs';
 
 export async function verifyReactLayers(browser, url) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
@@ -45,7 +46,7 @@ export async function verifyReactLayers(browser, url) {
     await page.keyboard.press('Escape');
     assert.equal(await dialog.isVisible(), false);
     assert.equal(await active.locator('.layer-select span').textContent(), 'Ink layer');
-    // Track the real thumbnail canvases rather than component render counts.
+    await verifyLayerDrag(page, list);
     await page.evaluate(() => {
       const rows = [...document.querySelectorAll('#layerList .layer-row')];
       const original = CanvasRenderingContext2D.prototype.drawImage;
@@ -86,8 +87,7 @@ export async function verifyReactLayers(browser, url) {
     assert.ok(redraw.active > 0, 'painting refreshes the active thumbnail');
     assert.equal(redraw.others, 0, 'painting does not redraw other thumbnails');
     console.log('React layer reorder retains rows and only the edited thumbnail redraws');
-    const name = active.locator('.layer-select');
-    await name.focus();
+    await active.locator('.layer-select').focus();
     await page.locator('#layerDelete').evaluate((button) => button.click());
     assert.equal(await list.locator('.layer-row').count(), count);
     assert.equal(

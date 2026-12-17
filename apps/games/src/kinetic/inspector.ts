@@ -36,6 +36,7 @@ import { updateArrangement } from './arrange-ui.ts';
 import { updateInspection } from './inspection-ui.ts';
 import { updateReplayControls } from './replay-ui.ts';
 import { updateTutorial } from './tutorial-bridge.ts';
+import { clearContextTools } from './context-tool-ui.ts';
 
 export function inspector(s: EditorState) {
   updateHistory(s);
@@ -80,6 +81,8 @@ export function setTool(s: EditorState, next: Tool, kind: Kind | null = null, re
   cancelPointers(s);
   s.tool = next;
   const discarded = armPlacement(s, kind);
+  // Remove the previous selection's controls before the new tool can receive input.
+  if (next !== 'select' || kind) clearContextTools(s);
   updateToolCursor(s);
   if (next !== 'link' || !resumeConnection) s.firstLink = '';
   if (next === 'link') selectOnly(s, s.selected);

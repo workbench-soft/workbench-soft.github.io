@@ -20,9 +20,11 @@ export class Workbench extends Component {
           <div id="starter-hint-panel"></div>
           <div id="empty-board-hint-panel"></div>
           <div id="run-outcome-panel"></div>
+          <div id="mission-reset-panel"></div>
           <fieldset id="transport-panel" class="transport" aria-label={t.controls}></fieldset>
         </div>
         <canvas id="board" tabIndex={0} aria-label={t.canvas} aria-describedby="keyboard-help"></canvas>
+        <div id="context-part-tools-panel"></div>
         <div id="group-context-menu-panel"></div>
         <div id="notice-panel"></div>
       </section>

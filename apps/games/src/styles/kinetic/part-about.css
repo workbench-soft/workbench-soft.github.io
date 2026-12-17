@@ -1,0 +1,85 @@
+#part-about-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: var(--wbs-elevation-overlay);
+  display: flex;
+}
+#part-about-overlay:empty {
+  display: none;
+}
+.part-about-panel {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--wbs-color-surface);
+  color: var(--wbs-color-text);
+}
+.part-about-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--wbs-layout-control-gap);
+  padding: var(--wbs-layout-panel-padding-minimum);
+  border-bottom: var(--wbs-border-default) solid var(--wbs-color-border);
+  background: var(--wbs-color-raised);
+}
+.part-about-header svg {
+  width: var(--wbs-spacing-2xl);
+  grid-column: 1;
+  grid-row: 1;
+}
+.part-about-header h2 {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  min-width: 0;
+  margin: 0;
+  font-size: var(--wbs-typography-heading-small-size);
+  line-height: var(--wbs-typography-heading-small-line-height);
+  overflow-wrap: anywhere;
+}
+.part-about-header button {
+  grid-column: 2;
+  grid-row: 1;
+  width: var(--wbs-size-control-minimum);
+  height: var(--wbs-size-control-minimum);
+  padding: 0;
+  font-size: var(--wbs-typography-heading-size);
+  line-height: 1;
+}
+.part-about-scroll {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: var(--wbs-layout-panel-padding-minimum);
+}
+.part-about-content {
+  display: grid;
+  gap: var(--wbs-layout-section-gap);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.part-about-content > * {
+  min-width: 0;
+}
+.part-about-content p {
+  margin: 0;
+  font-size: var(--wbs-typography-body-size);
+  line-height: var(--wbs-typography-body-line-height);
+}
+.part-about-specs {
+  display: grid;
+  gap: var(--wbs-spacing-xs);
+  padding: var(--wbs-layout-panel-padding-minimum);
+  background: var(--wbs-color-raised);
+  border: var(--wbs-border-default) solid var(--wbs-color-border);
+  border-radius: var(--wbs-radius-control);
+}
+.part-about-specs p {
+  font-size: var(--wbs-typography-label-size);
+  line-height: var(--wbs-typography-label-line-height);
+}

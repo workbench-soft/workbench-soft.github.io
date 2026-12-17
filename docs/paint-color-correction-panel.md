@@ -14,8 +14,37 @@ and a graph; levels, eight HSL bands and four grading zones expose numeric
 equivalents. Auto uses the actual captured original preview, changes ordinary
 settings, preserves locked basic values and advanced manual adjustments, and
 shows exact signed before/after differences independently of later manual
-changes. Auto is above the preview and manual tools, opens its result summary,
-and returns the comparison to After on completion. Explicit Auto at strength
+changes. Color correction sits first in the properties sidebar. Opening an
+uncorrected target starts Auto with the original on the left and the editable
+result on the right. Saved settings and duplicates keep their values.
+Drag the divider on the photo with a mouse or touch. It starts at 50%.
+Use the arrow keys for fine adjustment, double-click the image to center it,
+or press the Before and After labels at the top to see either view in full.
+The labels and line stay outside the image pixels and exports.
+
+For a bright sky over a shaded foreground, Auto considers the brightest tenth
+along with the median. It evaluates exposure, midtone lift and contrast together
+with shadow and highlight recovery, compensating at the black and white points.
+A neutral sample can guide small temperature and tint adjustments.
+
+Professional compares three intensities on the captured preview. It weighs
+brightness, contrast, color, edges and newly clipped channels. Color distribution,
+texture and the position of warm tones suggest a scene. This estimate can
+mistake objects for skin or dark rooms for night. Simple graphics can keep
+only the basic adjustments. Pick Natural for a lighter touch, Vivid for richer
+colors or Cinematic for cool shadows and warm highlights. Premium HDR compresses
+tones in a single image for sRGB output. It cannot recover missing detail.
+
+Changing style recalculates unlocked basic values from the source. Basic
+adjustments turns off the local filter. Strength ranges from 0% (original)
+through 100% (suggestion) to 200% (double the linear light difference).
+Use the clipping indicators at high strength. Saved recipes retain the selected
+filter and its intensity. Each active filter reads three extra pixels around
+tiles for detail, smoothing and local contrast. Masks and transparency weight
+those samples.
+
+Canceling the opening analysis keeps the original preview for manual edits. A discarded eyedropper sample stays discarded when the panel opens again. Longer summaries collapse to keep the photo visible.
+Running Auto again shows the full result. Choose After to compare the whole preview with the exported PNG. Explicit Auto at strength
 zero restores 100% strength and reports that change; nonzero strength is preserved.
 Auto can recover dark foreground shadows when a bright background prevents
 positive global exposure; it uses the existing bounded shadow control and
@@ -139,10 +168,57 @@ execution evidence.
 
 Preview readiness includes canvas painting, not just a received worker
 frame. A ready preview must correspond to the actual painted source, Before
-and After buffers and split. The animation-frame paint remains scheduled;
-while it is outstanding, the canvas stays busy. A paint failure for the
+and After buffers and split. Paint runs in the layout phase of the React
+commit so the ready state does not wait for an additional animation frame.
+The canvas stays busy until the current pixels are written. A paint failure for the
 current frame reports an error instead of an endless busy state. The locked
 contrast zero-exposure browser case also checks the changed shadow sample
 before comparing the entire preview with Apply. The prior failure on job
 149055103930 preserved the 249 highlight but differed in 5696 pixels;
 the stale shadow sample was 18 instead of the applied 35.
+
+## 8 MP interactive preview benchmark
+
+Run the benchmark after `pnpm paint:build`, with Playwright 1.51.1, Chromium 134 and axe-core 4.10.3
+installed into the directory passed as `PAINT_BROWSER_TOOLS`.
+
+```sh
+PAINT_BROWSER_TOOLS=/path/to/browser-tools PAINT_BROWSER_DIST=1 PAINT_BROWSER_ROOT=dist-paint \
+  node scripts/paint-browser-correction-preview-benchmark.mjs
+```
+
+The benchmark opens a synthetic 4000×2000 project and dispatches range input events
+to the React Exposure control. It times input to matching RGBA data painted into the 512×256
+preview canvas. One phase waits for each of 24 changes to paint. A second phase sends 34 changes
+on successive animation frames, requires the final change to paint, and reports both submitted
+and painted rates. JSON includes individual matched frame timings. A dropped input does not count
+as a rendered frame. The timing ends at the Canvas write and excludes compositor presentation.
+
+Three paired runs on Linux 6.18.64, headless Chromium 134.0.6998.35 and Intel Xeon
+Platinum 8573C compared `fa513248` with layout-phase painting. Each cell reports
+the three runs in pair order. The browser ran in a shared container and the input rate varied.
+
+| Measurement                                  | Baseline            | Layout-phase painting |
+| -------------------------------------------- | ------------------- | --------------------- |
+| Isolated input-to-write p95 (ms)             | 92.8, 233.4, 118.5  | 48.5, 108.6, 82.7     |
+| Continuous input rate (per second)           | 17.02, 14.38, 16.56 | 19.24, 21.58, 16.67   |
+| Continuous matching canvas frames (of 34)    | 1, 1, 1             | 34, 14, 33            |
+| Continuous matching canvas writes per second | 0.49, 0.41, 0.47    | 19.20, 8.68, 15.89    |
+
+P25.8 remains open. Repeat on documented desktop and mobile reference devices
+and measure presentation, selection and composition previews, and full-size Apply and export.
+
+## Full-resolution sRGB encoding
+
+Preview and full-size rendering share a 4,097-byte lookup for final sRGB encoding.
+When both ends of a linear-light interval round to the same byte, encoding uses
+that byte. Intervals that cross a rounding boundary use the original transfer
+function. The regression compares exact bytes across the interval, all byte
+boundaries, the transfer-function junction and out-of-range inputs.
+
+On Linux 6.18.64 with Node 24.24.0, five alternating measured runs used a
+deterministic 8 MP mixed-alpha raster, a non-neutral basic recipe at 80% strength
+and reused output buffers. Median renderer time fell from 2,657 to 2,075 ms with
+no mask and from 2,073 to 1,625 ms with a varying 8-bit mask. All 32 million
+RGBA bytes matched the baseline in every run. These timings cover the renderer
+only. Reference-device frame rate and end-to-end latency remain open.

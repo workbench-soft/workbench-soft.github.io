@@ -39,6 +39,7 @@ export function readV3MembershipInfo(value: unknown, record: V3Membership) {
 export function requireV3Membership(record: V3Membership, origin: string) {
   if (
     record.origin !== origin ||
+    (record.active !== undefined && typeof record.active !== 'boolean') ||
     !roomUuid.test(record.id) ||
     !/^[a-f0-9]{32}$/.test(record.room) ||
     !/^[a-f0-9]{64}$/.test(record.token) ||

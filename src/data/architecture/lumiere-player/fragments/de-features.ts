@@ -2,13 +2,15 @@ import type { Arch } from '../../types';
 
 const features: Arch['features'] = {
   'Direct folder browsing and playback':
-    'USB-Ordner öffnen sich über das Dateisystem von Android, und libVLC durchsucht die SMB-Freigaben. Die gespeicherte NAS-Liste bleibt auf dem Gerät und außerhalb der Android-Sicherung.',
+    'USB-Ordner öffnen sich über das Dateisystem von Android, und libVLC durchsucht die SMB-Freigaben. Die gespeicherte NAS-Liste bleibt auf dem Gerät und außerhalb der Android-Sicherung. Die Baumaktualisierung speichert die IDs geöffneter Ordner und den Fokus getrennt in den Geräteeinstellungen (Android) oder im lokalen Speicher (webOS und Desktop). Nur diese Zweige werden wieder geöffnet; veraltete automatische Öffnungsvorgänge werden ignoriert. Fehlt das Ziel im zwischengespeicherten Baum, wird die Liste einmal aktualisiert. Die iPhone-Musikansicht erstellt eine temporäre Zeile aus der aktiven Warteschlange, ohne die Mediathek zu verändern.',
+  'List item context menus':
+    'Android und die gemeinsame webOS-/Desktop-Seite erstellen Aktionen anhand der ausgewählten Zeile, nicht anhand des gerade wiedergegebenen Elements. Wiedergabe, Eigenschaften sowie unterstützte Aktionen zum Kopieren, zur Warteschlange und zu Favoriten bleiben an diese Zeile gebunden. Nur die Desktop-App nutzt den nativen Dienst, um die ausgewählte Datei im Explorer oder Finder anzuzeigen.',
   Resume:
     'Der Player speichert jede Position im Abstand von 5 Sekunden und beim Beenden in SQLite. Die Dateiliste liest dieselbe Tabelle für den Balken unter jeder Datei.',
   'Subtitles and audio':
     'libVLC listet die eingebetteten Spuren und die Untertiteldateien im Ordner. Text-Untertitel gelten als UTF-8 und sonst als Windows-1251.',
   Controls:
-    'Der Player steuert in libVLC die Sprünge und das Tempo. Ein Warteschlangen-Modul hält Reihenfolge, Zufall und Wiederholung.',
+    'Der Player steuert Sprünge und Tempo in libVLC; ein Warteschlangen-Modul hält Reihenfolge, Zufall und Wiederholung. Der Hörbuchplayer bietet beschriftete Sprünge von ±5/10/30 s, separate Zurück/Weiter-Kapitel-Tasten und Aktionen für das vorherige/nächste Buch. Kapitel- und Buchwechsel erfordern Bestätigung; Zeitsprünge erfolgen sofort. Android begrenzt Zeitsprünge auf das aktuelle Kapitel und zeigt den Gesamtfortschritt schreibgeschützt; der gemeinsame webOS-/Desktop-Player nutzt dieselbe Kapitel- und Buchnavigation. Android speichert Zufall, Wiederholung und Audiotempo in SharedPreferences; Hörbuchwarteschlangen schalten Zufall und Wiederholung vorübergehend aus, ohne gespeicherte Musikeinstellungen zu überschreiben. iOS speichert Zufall, Wiederholung und Hörbuchtempo in UserDefaults; webOS und Desktop speichern Modi, Tempo und lokale Lautstärke in localStorage. Die lokale Player-Lautstärke ist von der Systemlautstärke getrennt.',
   Updates:
     'Beim Start liest die APK das neueste Release auf GitHub und lädt eine neuere APK. Der Android-Installer fragt dann nach der Bestätigung.',
   Ads: 'AdMob zeigt das Banner auf dem Handy nach Googles Einwilligungsformular. Eine Prüfung blendet es nach dem Kauf von Werbung entfernen oder Pro aus, und ein TV zeigt keins.',
@@ -17,7 +19,7 @@ const features: Arch['features'] = {
   'Touch on a phone':
     'Eine Gestenebene über dem Video macht aus Tippen und Wischen Sprünge, Suchen, Helligkeit und Lautstärke. Die TV-Fernbedienung übergeht diese Ebene.',
   'Panel buttons':
-    'Die gewählte Auswahl bleibt in den Player-Einstellungen auf dem Gerät. Der Player baut daraus seine Tastenreihe, und libVLC skaliert das Bild.',
+    'Die gewählte Auswahl bleibt in den Player-Einstellungen auf dem Gerät. Der Player baut daraus seine Tastenreihe, und libVLC skaliert das Bild. Android filtert die gespeicherte Tastenauswahl; die gemeinsame webOS- und Desktop-Seite filtert die tatsächlich eingebundenen Steuerelemente. Das Menü öffnet sich an seiner Taste und schließt, ohne darunterliegende Aktionen auszulösen. Sind die Filmsteuerungen ausgeblendet, hält OK auf der Fernbedienung oder die Eingabetaste den Film an oder setzt ihn fort. Die Schaltfläche Zurück erscheint bei pausierter Wiedergabe. Sie und die Zurück-Taste der Fernbedienung führen zur Liste.',
   'Sponsor skip':
     'Der Player liest die SponsorBlock-Kapitel in der Datei oder fragt die SponsorBlock-API über einen Hash der Video-ID. libVLC springt dann über jedes Segment.',
   'Phone speaker':
@@ -26,11 +28,11 @@ const features: Arch['features'] = {
   'Music library':
     'Ein WorkManager-Job geht jeden Ordner durch und liest die Tags über libVLC. Die Songs landen in SQLite auf dem Gerät und außerhalb der Android-Sicherung.',
   'Music player':
-    'Eine Media3-Sitzung spielt die Songs über libVLC ohne Video. Sie zeichnet die Benachrichtigung und den Sperrbildschirm, und die Leiste folgt ihr auf jedem Bildschirm.',
+    'Eine Media3-Sitzung spielt die Songs über libVLC ohne Video. Sie zeichnet die Benachrichtigung und den Sperrbildschirm, und die Leiste folgt ihr auf jedem Bildschirm. Android kombiniert Audiofokus und Aufnahmemetadaten, nicht Audiodaten oder App-Identitäten. Spracherkennung im gemeinsamen Aktivierungswort-Format mit 16 kHz in Mono ist auf den Audiofokus angewiesen.',
   'MusicBrainz and YouTube':
     'MusicBrainz nennt Songs, Künstler und Alben. yt-dlp läuft in Python über Chaquopy und holt den Ton von YouTube, im APK von GitHub.',
   Audiobooks:
-    'Ein Scan fasst die Audiodateien zu Büchern zusammen, nach OPF-Datei, Tags und Ordnernamen. Wikidata nennt den Autor, und SQLite hält die Stelle in jedem Buch.',
+    'Der Scan gruppiert Audiodateien anhand von OPF-Metadaten, Tags und Ordnernamen zu Büchern. Android BookScreen und der gemeinsame webOS-/Desktop-Buchplayer zeigen Cover, Kapitelliste und Gesamtfortschritt. Eingebettete Kapitelmarken werden verwendet, sonst gilt jede Audiodatei als Kapitel. Die Kapitelleiste springt nur innerhalb des aktuellen Kapitels; die Gesamtanzeige ist schreibgeschützt. Wechsel zum vorherigen/nächsten Kapitel oder Buch erfordern Bestätigung; gespeicherte Positionen werden fortgesetzt. Auf Android und Google TV aktualisieren verspätet erkannte Kapitelmarken die Liste ohne Neustart der Wiedergabe. Auf Android, Google TV, webOS und dem Desktop spult die Auswahl der einzigen aktuellen Kapitelzeile das Buch nicht zurück.',
   'Video library':
     'Der Scan speichert nur den Pfad jedes Videos in SQLite. Ein Parser liest Serie, Staffel und Folge aus den Namen, und Wikidata ergänzt weitere Namen. Das Handy liest und schreibt die Filmdaten des LG-Fernsehers in einer Datei neben den Filmen auf dem NAS, über SMB mit smbj.',
   'Find tabs':
@@ -49,6 +51,10 @@ const features: Arch['features'] = {
     'NasFind klopft im /24-Netz des Fernsehers an Port 445 und fragt per NetBIOS nach jedem Namen. Nach der Anmeldung listet libVLC die Freigaben, und die Mediathek-Ordner speichern die Art jedes Ordners in SharedPreferences.',
   'Windows and Mac app':
     'Electron führt die webOS-Seite und ihren Node-Dienst unverändert aus. Die Seite lädt von ihrem eigenen Ursprung lumiere://, und der Dienst zeigt den persönlichen Ordner und die Laufwerke statt USB-Sticks.',
+  'Windows notification area':
+    'Die Windows-Desktop-App lässt die Wiedergabe weiterlaufen, wenn ihr Fenster geschlossen wird. Das Symbol im Infobereich schaltet die Wiedergabe um; sein Menü öffnet das Fenster oder beendet die App.',
+  'iPhone app':
+    'Der iOS-17+-Client ist nativ mit SwiftUI und AVFoundation implementiert. Er verwendet Sicherheits-Lesezeichen für Ordner, speichert lokale Wiedergabepositionen, unterstützt Audiowiedergabe auf dem Sperrbildschirm und bietet lokalisierte Sprachbefehle sowie optionales Hey Lumi.',
   'Continue Watching':
     'Beide Apps bauen die Zeilen aus den gespeicherten Positionen, die neuesten oben, bis zu 20. Ab 95 % gilt eine Position als gesehen, und nach einer gesehenen Folge kommt die nächste.',
   'Film look':
@@ -66,9 +72,9 @@ const features: Arch['features'] = {
   'Lumiere as the default player':
     'OpenActivity auf Android nimmt jede Video- und Musikdatei an und gibt die Leseberechtigung an den Player weiter. Auf dem Desktop registriert das Installationsprogramm die Typen, und die Seite holt die Datei einmal über /luna/opened und spielt sie aus ihrem Ordner.',
   'Four home destinations and a content filter':
-    'Startbereich und Medientypfilter sind unabhängige Zustände. Die Ordnersuche behält passende Dateien und deren übergeordnete Ordner; der Filter gilt auch für Alle abspielen und Zufallswiedergabe.',
+    'Startbereich und Medientypfilter sind unabhängige Zustände. Die Ordnersuche behält passende Dateien und deren übergeordnete Ordner; der Filter gilt auch für Alle abspielen und Zufallswiedergabe. Ziel- und Medientypauswahl sind getrennte, umrandete Steuerelemente mit 8 logischen Einheiten Abstand; der Fokus bleibt von der Auswahl unterscheidbar.',
   'Headset seeking':
-    'Die gemeinsame Spulregel wandelt gelieferte Richtungsbefehle in kurze oder beschleunigte Schritte um, stoppt beim Loslassen und speichert die feste Schrittweite. Automatik sowie 5, 10 oder 30 Sekunden stehen direkt unter „Weitere Aktionen“ zur Auswahl.',
+    'Weiter und Zurück über Bluetooth oder das System wechseln bei Musik einmal pro Tastendruck den Titel und spulen in Hörbüchern und Filmen. Vor- und Rückspultasten spulen immer. Die gemeinsame Spulregel wandelt gelieferte Richtungsbefehle in kurze oder beschleunigte Schritte um, stoppt beim Loslassen und speichert die feste Schrittweite. Automatik sowie 5, 10 oder 30 Sekunden stehen direkt unter „Weitere Aktionen“ zur Auswahl.',
 };
 
 export default features;

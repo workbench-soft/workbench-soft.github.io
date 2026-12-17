@@ -1,3 +1,4 @@
+import { BLUEPRINT_SCHEMA_VERSION, PLANAR_SCHEMA_VERSION } from './machine-blueprint-schema.ts';
 import { copyPartGroup, groupFields } from './machine-part-groups.ts';
 import { copyLink } from './machine-wire-roles.ts';
 import { copyPart } from './machine-part-settings.ts';
@@ -57,4 +58,15 @@ export function decodeBackup(value: unknown): BlueprintBackup {
 export function parseBackup(raw: string) {
   if (new TextEncoder().encode(raw).length > BACKUP_BYTES) throw new Error('Blueprint file too large');
   return decodeBackup(JSON.parse(raw));
+}
+
+/** Portable backups have their own version; the fork endpoint expects the design schema version. */
+export function blueprintForkPayload(backup: BlueprintBackup) {
+  const { catalogVersion, level, design } = backup;
+  return {
+    schemaVersion: design.space === 'spatial' ? BLUEPRINT_SCHEMA_VERSION : PLANAR_SCHEMA_VERSION,
+    catalogVersion,
+    level,
+    design,
+  };
 }

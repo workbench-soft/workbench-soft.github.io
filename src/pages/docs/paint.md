@@ -18,9 +18,27 @@ Select a rectangle or ellipse, or use the magic wand and smart foreground/backgr
 
 Smart selection is color-based, not semantic object recognition. Existing raster lettering is still pixels: use a new editable text layer for typing. Automatic OCR and custom-font identification are not available.
 
+## Smart selection and keyboard shortcuts
+
+Smart selection can recognize an object or select foreground pixels. After a successful selection, Paint activates Move automatically so you can drag the result straight away. An existing unlocked object layer is selected and made movable; a locked object stays selected with an instruction to unlock it first.
+
+The **?** button at the lower-right opens a non-modal shortcut reference above the editor. It lists tool keys, editing commands, canvas navigation and selection modifiers, plus the current tool's modifier hints. Escape closes it and returns focus to the help button; clicking elsewhere dismisses it. The reference stays separate from the properties panel so it does not consume workspace height.
+
 ## Work with layers
 
 Use the layer stack to select the active layer, change its order, hide or lock it, adjust opacity and choose blending. Undo and redo restore editing history. Save a layered project when you want to reopen it and continue editing; an ordinary image export flattens the visible result.
+
+The dashed outline around the drawing area and **Drop images onto canvas** in the status bar identify the drop target even when a project is already open or restored. On a fresh blank canvas, **Drop images here** is also visible. Click it or press Enter to choose a photo; Escape dismisses the hint. The viewport highlights during a file drag and clears on drop or leave. Starting to draw or importing an image hides the hint. Drop image files directly onto the drawing area. Choose **New layer** to keep your current artwork or **Replace all** to open the dropped image at its own dimensions. A blank white or transparent single-layer canvas opens the image immediately without asking. Cancel leaves the artwork unchanged. Each successful image drop adds an Undo/Redo step. A full replacement starts a new Recent project with the dropped filename and retains the previous artwork in history. With several images, Replace all opens the first and adds the others as layers. Local photos can be opened at their original size up to 50 megapixels and 16384 pixels per side on capable browsers, including Nikon D850 JPEGs (8256 × 5504). An indeterminate loading indicator is shown while opening a photo. Larger photos may require more browser memory. Nikon RAW (NEF) is not supported by this import path. Shared rooms retain their existing size limits and accept one image at a time as a new layer, subject to editing permissions.
+
+## Tilt Shift
+
+Select a visible, unlocked raster layer in a local project. Open **Tilt Shift** in the sidebar and adjust the blur and the sharp band in the preview. Choose **Apply** to update the layer. **Undo** restores the previous pixels. Clear any active selection before opening the effect.
+
+## Liquify
+
+Select a visible, unlocked raster layer in a local project and open **Liquify** in the sidebar. Choose **Push**, **Pucker (shrink)**, **Bloat (enlarge)** or **Reconstruct (restore)**, set the brush size, strength and soft edge, then drag on the preview. **Show original** compares the result with the layer. **Apply** updates the layer as one undo step, and **Cancel** leaves it unchanged.
+
+With the preview focused, the arrow keys move the brush and Shift moves it further. Space starts and ends a stroke, and Escape drops it. Plus, minus and zero zoom and fit the image. Liquify does not work in shared rooms yet.
 
 ## Color correction
 
@@ -92,4 +110,4 @@ Generate a before/after preview of the selected region first. Apply to commit th
 
 Open the local Paint Studio launcher, select the region on an editable layer and open AI fill. Describe the replacement and submit. The tool sends cropped image context and a selection mask to the configured AI service, blends the generated result only inside the selected pixels, and records one undoable edit. Cancel if you no longer want the result; an old request cannot overwrite a changed document.
 
-This feature needs an authenticated local runner with available quota. The public hosted editor does not have that runner access. Ordinary drawing and editing do not need AI. Avoid sending confidential images to the generation service without permission.
+This feature needs an authenticated local runner with available quota. The public hosted editor does not have that runner access. Ordinary drawing and editing do not need AI. Avoid sending confidential images to the generation service without permission. The native floating-dialog fallback loads its drag adapter only when opened; if that optional module is unavailable, the dialog falls back to the native modal.

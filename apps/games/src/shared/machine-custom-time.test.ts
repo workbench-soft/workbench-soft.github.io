@@ -6,7 +6,6 @@ import { playerChallengeFromDraft, preparePlayerChallenge } from './machine-cust
 import { createPlayerAttempt } from './machine-custom-attempt-record.ts';
 import { runPlayerAttempt } from './machine-custom-player-attempt.ts';
 import { searchCustomAlternative } from './machine-custom-alternative.ts';
-import { remixCustomMission } from './machine-custom-remix.ts';
 import { digest } from './machine-mission-rule-digest.ts';
 import { part } from './machine-puzzle-builder.ts';
 
@@ -36,8 +35,6 @@ describe('Authored custom mission duration', () => {
     expect(decodePlayerChallenge(challenge)).toEqual(challenge);
     expect(challenge.maxTicks).toBe(300);
     expect(await digest(challenge)).not.toBe(await digest(playerChallengeFromDraft(legacy)));
-    const remix = remixCustomMission(challenge, 'a'.repeat(64), placed);
-    expect(remix.options.maxTicks).toBe(300);
   });
 
   it('enforces the same selected limit for reference, player attempt and bounded search', async () => {

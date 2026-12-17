@@ -1,61 +1,71 @@
 .studio-layout[data-layout='compact'] {
   --panel-notice-band: 52px;
-  /* The notice moves up with the suggestions rail. Keep the sheet above it. */
-  --panel-bottom-clearance: calc(
-    var(--panel-rail) + var(--transport-clearance, 72px) + var(--panel-notice-band) +
-      var(--part-suggestion-clearance, 0px)
-  );
+  --compact-dock-height: 0px;
   grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto var(--compact-dock-height);
 }
-.studio-layout[data-layout='compact'] > :is(.workbench, .panel-controls) {
+
+.studio-layout[data-layout='compact'][data-open-panel='library'] {
+  --compact-dock-height: min(320px, calc((100% - var(--panel-rail)) * 0.37));
+}
+
+.studio-layout[data-layout='compact']:is([data-library-expanded='true'], [data-open-panel='inspector']) {
+  --compact-dock-height: min(420px, calc((100% - var(--panel-rail)) * 0.44));
+}
+
+.studio-layout[data-layout='compact'] > .workbench {
   grid-column: 1;
 }
+
 .studio-layout[data-layout='compact'] > .panel-resizer {
   display: none;
 }
+
 .studio-layout[data-layout='compact'] > .editor-panel {
-  grid-column: 1 / -1;
-  grid-row: 1 / -1;
-  position: absolute;
-  left: 8px;
-  right: 8px;
-  bottom: var(--panel-bottom-clearance);
-  height: min(56%, 420px);
-  max-height: calc(100% - var(--panel-bottom-clearance) - 12px);
-  border: 1px solid #61768a;
-  border-radius: 14px 14px 8px 8px;
-  box-shadow: 0 -8px 30px #0005;
+  grid-column: 1;
+  grid-row: 4;
+  position: relative;
+  border: 0;
+  border-block-start: 1px solid #61768a;
   z-index: 4;
   transition: transform 160ms ease;
 }
+
 .studio-layout[data-layout='compact'] .panel-header {
   padding-top: 16px;
 }
-.studio-layout[data-layout='compact'] .panel-grip {
+
+.studio-layout[data-layout='compact'] .panel-header .panel-grip {
   display: block;
   position: absolute;
   top: 0;
   left: calc(50% - 32px);
   width: 64px;
   height: 20px;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
   touch-action: none;
   cursor: grab;
 }
+
 .panel-grip::after {
   content: '';
   position: absolute;
-  top: 6px;
-  left: 14px;
-  width: 36px;
+  inset: 6px 14px auto;
   height: 4px;
   background: #95adbf;
   border-radius: 4px;
 }
+
 .studio-layout[data-swiping='library'] #library-panel,
 .studio-layout[data-swiping='inspector'] #inspector-panel {
   transform: translateY(var(--panel-drag-y, 0px));
   transition: none;
 }
+
 .studio-layout[data-layout='compact'] #notice {
   bottom: var(--transport-clearance, 72px);
   width: max-content;
@@ -64,6 +74,7 @@
   overscroll-behavior: contain;
   z-index: 6;
 }
+
 @media (prefers-reduced-motion: reduce) {
   .studio-layout[data-layout='compact'] > .editor-panel {
     transition: none;

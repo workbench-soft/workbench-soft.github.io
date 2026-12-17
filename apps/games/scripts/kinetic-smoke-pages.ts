@@ -25,7 +25,7 @@ export async function withSmokePages(
     });
     const errors: string[] = [];
     for (const page of [a, b]) page.on('pageerror', (error) => errors.push(error.message));
-    await a.goto(origin + '/games/kinetic/');
+    await a.goto(origin + '/games/kinetic/?resume=1');
     await a.waitForFunction(() => document.getElementById('status')?.textContent === 'Connected');
     await dismissFirstVisitTutorial(a);
     await expandInspectorTools(a);

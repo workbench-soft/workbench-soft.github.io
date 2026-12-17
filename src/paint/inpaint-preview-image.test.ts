@@ -15,11 +15,16 @@ function setup() {
     getContext: () => ({ putImageData: vi.fn() }),
     toDataURL: vi.fn(() => 'data:image/png;base64,AA=='),
   };
-  vi.stubGlobal('document', { createElement: () => canvas, getElementById: () => null });
+  const ownerDocument = { createElement: () => canvas, getElementById: () => null } as unknown as Document;
   vi.stubGlobal('HTMLDialogElement', class {});
   vi.stubGlobal('ImageData', class {});
   const update = vi.fn<(preview: InpaintPreview | null, status: string) => void>();
-  return { controller, canvas, update, input: { original: source, result, bounds, signal: controller.signal } };
+  return {
+    controller,
+    canvas,
+    update,
+    input: { original: source, result, bounds, signal: controller.signal, ownerDocument },
+  };
 }
 
 afterEach(() => vi.unstubAllGlobals());

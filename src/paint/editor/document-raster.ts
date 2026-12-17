@@ -14,6 +14,7 @@ import { renderEditorLayers } from './color-correction-renderer.js';
 import { patchLayer } from '../engine/layer-stack.js';
 import { copyRasterSurface } from '../engine/raster-surface.js';
 import { hasLayerRoom, countRetainedLayerPixels } from '../engine/document-model.js';
+import { localPhotoLayerPixels, standardRasterPixels } from '../engine/raster-limits.js';
 import type { Bounds, Layer } from './types.js';
 
 function invalidateRasterAnalysis() {
@@ -62,17 +63,14 @@ export function prepareEdit() {
   return before;
 }
 export function layerRoom() {
+  const { width, height } = surfaces.image;
+  const retained = countRetainedLayerPixels(model.layers, surfaces.rasterTransforms.retained);
+  const largeLocal =
+    !shared.sharedEditor?.active && (width * height > standardRasterPixels || retained > model.maxLayerPixels);
+  const budget = largeLocal ? localPhotoLayerPixels : model.maxLayerPixels;
   if (
-    !hasLayerRoom(
-      model.layers.length,
-      surfaces.image.width,
-      surfaces.image.height,
-      model.maxLayers,
-      model.maxLayerPixels,
-    ) ||
-    countRetainedLayerPixels(model.layers, surfaces.rasterTransforms.retained) +
-      surfaces.image.width * surfaces.image.height >
-      model.maxLayerPixels
+    !hasLayerRoom(model.layers.length, width, height, model.maxLayers, budget) ||
+    retained + width * height > budget
   ) {
     say('Layer limit reached for this canvas size.');
     return false;

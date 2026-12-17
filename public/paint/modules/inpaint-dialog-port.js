@@ -1,14 +1,34 @@
 // Generated from src/paint/engine/inpaint-dialog-port.ts. Do not edit directly.
 import { registerPaintPort } from './paint-port-registry.js';
-import { showInpaintPopover } from './inpaint-popover.js';
-export function createInpaintDialogPort(native, title) {
+const defaultPopoverLoader = () => import(new URL('./modules/inpaint-popover.js', location.href).href);
+export function createInpaintDialogPort(native, title, loadPopover = defaultPopoverLoader) {
   let document = native?.ownerDocument;
   let view = null;
   let state = null;
+  let popoverRequest = 0;
+  let popoverPending = false;
   function show(next) {
     if (!view && native) {
-      if (next.mode === 'floating') showInpaintPopover(native, title, next.anchor);
-      else native.showModal();
+      if (next.mode === 'floating' && title) {
+        const request = ++popoverRequest;
+        const target = native;
+        popoverPending = true;
+        void loadPopover()
+          .then(({ showInpaintPopover }) => {
+            if (request !== popoverRequest || native !== target) return;
+            popoverPending = false;
+            showInpaintPopover(target, title, next.anchor);
+          })
+          .catch(() => {
+            if (request !== popoverRequest || native !== target) return;
+            popoverPending = false;
+            target.showModal();
+          });
+      } else {
+        popoverRequest++;
+        popoverPending = false;
+        native.showModal();
+      }
       return;
     }
     if (state) return;
@@ -18,7 +38,7 @@ export function createInpaintDialogPort(native, title) {
   return {
     isReactOwned: () => view !== null,
     get open() {
-      return native ? native.open : state !== null;
+      return native ? native.open || popoverPending : state !== null;
     },
     contains(target) {
       return native ? native.contains(target) : Boolean(document?.getElementById('aiDialog')?.contains(target));
@@ -30,14 +50,18 @@ export function createInpaintDialogPort(native, title) {
       show({ mode: 'floating', anchor });
     },
     close() {
-      if (native) return native.close();
+      if (native) {
+        popoverRequest++;
+        popoverPending = false;
+        return native.close();
+      }
       if (!state) return;
       state = null;
       view?.(null);
     },
     publish(target, actions, formState, releaseNative = () => {}) {
       const register = (show) => {
-        if (view || native?.open) return false;
+        if (view || native?.open || popoverPending) return false;
         document ||= target;
         view = show;
         releaseNative();

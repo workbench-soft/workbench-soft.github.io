@@ -55,6 +55,7 @@ export async function openV3CoordinatorRoom(
       member,
       revision: connection.session.status().revision ?? record.revision,
       updatedAt: Date.now(),
+      active: true,
     };
     // Only discard creation staging after a canonical checkpoint is saved.
     await membershipStorage(() => context.storage.complete(ready));

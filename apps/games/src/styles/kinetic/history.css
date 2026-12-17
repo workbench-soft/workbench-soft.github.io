@@ -3,7 +3,7 @@
 }
 .history-buttons {
   display: flex;
-  gap: 4px;
+  gap: 8px;
   margin: 0;
   padding: 0;
   border: 0;
@@ -49,7 +49,7 @@
 }
 @container studio (max-width: 380px) {
   .panel-controls {
-    gap: 4px;
+    gap: 8px;
   }
   .panel-controls > button {
     padding-inline: 6px;

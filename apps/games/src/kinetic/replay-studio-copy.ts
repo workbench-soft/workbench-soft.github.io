@@ -27,6 +27,10 @@ const en = {
     failed: 'Replay could not be opened.',
     size: 'Replay files must be at most 256 KiB.',
     invalid: 'Choose a valid Kinetic replay JSON file.',
+    captureCancelled: 'Replay capture cancelled.',
+    captureTimeout: 'Replay capture timed out. Reconnect and try again.',
+    captureInterrupted: 'Connection interrupted. Reconnect and capture again.',
+    captureLost: 'Connection interrupted. Capture the replay again after reconnecting.',
   },
 };
 type Nested = 'partCount' | 'messages';

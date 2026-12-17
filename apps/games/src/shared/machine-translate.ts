@@ -9,6 +9,7 @@ import { GROUP_ACTIONS_CAPABILITY } from './machine-group-command.ts';
 import { ARRANGE_CAPABILITY } from './machine-arrange-command.ts';
 import { SPATIAL_DEPTH, spaceOf } from './machine-space.ts';
 import { spatialGroupClear } from './machine-terrain-spatial.ts';
+import { planarBlocker } from './machine-planar-placement.ts';
 
 export const TRANSLATE_PARTS = 'translate-parts';
 export const SPATIAL_TRANSLATE_CAPABILITY = 'translate-spatial-parts';
@@ -71,7 +72,9 @@ export function applyTranslateParts(design: Blueprint, level: number, value: unk
     changed ||= next.x !== part.x || next.y !== part.y || next.z !== part.z;
     moved.set(part.id, next);
   }
-  if (!changed || (spatial && !spatialGroupClear(design.parts, moved))) return false;
+  if (!changed) return false;
+  if (spatial ? !spatialGroupClear(design.parts, moved) : planarBlocker([...moved.values()], design.parts))
+    return false;
   design.parts = design.parts.map((part) => moved.get(part.id) ?? part);
   return true;
 }

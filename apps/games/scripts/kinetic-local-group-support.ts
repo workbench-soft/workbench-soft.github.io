@@ -1,32 +1,20 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
 import type { Page } from 'playwright';
 import type { Blueprint } from '../src/shared/machine.ts';
-import { parseBackup } from '../src/shared/machine-blueprint-backup.ts';
+import { constructionBlocker } from '../src/shared/machine-construction-blocker.ts';
 import { localSaved, openLocalProjects } from './kinetic-local-project-support.ts';
 import { openPanel, selectPart } from './kinetic-panel-smoke-support.ts';
 
-export async function localGroupSnapshot(page: Page) {
-  await localSaved(page);
-  const panel = await openLocalProjects(page);
-  await panel.getByRole('button', { name: 'Refresh local projects', exact: true }).click();
-  const row = panel
-    .locator('li')
-    .filter({ has: page.getByRole('button', { name: 'Current local project', exact: true }) });
-  const download = page.waitForEvent('download');
-  await row.getByRole('button', { name: 'Export project', exact: true }).click();
-  const file = await (await download).path();
-  assert.ok(file);
-  const backup = parseBackup(await readFile(file, 'utf8'));
-  const revision = /· Revision (\d+)$/.exec((await row.locator('span').first().textContent()) ?? '');
-  assert.ok(revision, 'The public project list exposes its saved revision');
-  assert.equal(backup.projectId, new URL(page.url()).searchParams.get('draft'));
-  return { design: backup.design, rev: Number(revision[1]) };
-}
+export { localGroupSnapshot, savedLocalPart } from './kinetic-local-group-snapshot.ts';
 
 export async function placeLocalGear(page: Page, kind: string, name: string, x: number) {
   await openPanel(page, 'library');
-  await page.locator('[data-kind="' + kind + '"]').click();
+  const part = page.locator('[data-kind="' + kind + '"]');
+  if (!(await part.isVisible())) {
+    await page.locator('#parts-search').fill(kind);
+    await part.waitFor({ state: 'visible' });
+  }
+  await part.click();
   await openPanel(page, 'inspector');
   await page.locator('#place-center').click();
   await localSaved(page);
@@ -37,27 +25,29 @@ export async function placeLocalGear(page: Page, kind: string, name: string, x: 
   const precise = page.locator('#precise-panel details');
   if ((await precise.getAttribute('open')) === null) await precise.locator('summary').click();
   await page.locator('#precise-x').fill(String(x));
-  await page.locator('#precise-y').fill('300');
+  // Put the gear row above the existing starter mechanism.
+  await page.locator('#precise-y').fill('100');
   await page.locator('#apply-pose').click();
   await localSaved(page);
   await page.waitForFunction((expected) => Number(document.getElementById('pos-x')?.textContent) === expected, x);
+  assert.equal(Number(await page.locator('#pos-y').textContent()), 100);
   return id;
 }
 
 export function assertLocalGroupCopy(before: Blueprint, after: Blueprint, ids: string[], selected: string[]) {
   const bases = before.parts.filter((part) => ids.includes(part.id));
   const copies = after.parts.slice(before.parts.length);
-  assert.equal(copies.length, bases.length);
   assert.deepEqual(after.parts.slice(0, before.parts.length), before.parts);
   assert.deepEqual(selected.toSorted(), copies.map((part) => part.id).toSorted());
   const mapping = new Map(bases.map((base, i) => [base.id, copies[i].id]));
-  const fresh = new Set(before.parts.map((part) => part.id));
-  for (const [i, base] of bases.entries()) {
-    const copy = copies[i];
-    assert.ok(!fresh.has(copy.id), 'Every copied part has a fresh ID');
-    fresh.add(copy.id);
-    assert.deepEqual(copy, { ...base, id: copy.id, x: base.x + 24, y: base.y + 24 });
-  }
+  const [dx, dy] = [copies[0].x - bases[0].x, copies[0].y - bases[0].y];
+  assert.ok(Math.hypot(dx, dy) > 0);
+  assert.equal(constructionBlocker(before, copies), undefined);
+  assert.equal(new Set(after.parts.map((part) => part.id)).size, after.parts.length);
+  assert.deepEqual(
+    copies,
+    bases.map((base, i) => ({ ...base, id: copies[i].id, x: base.x + dx, y: base.y + dy })),
+  );
   const internal = before.links.filter((link) => ids.includes(link.from) && ids.includes(link.to));
   const links = after.links.slice(before.links.length);
   assert.deepEqual(after.links.slice(0, before.links.length), before.links);

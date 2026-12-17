@@ -2,14 +2,17 @@ import {
   BoxGeometry,
   BufferGeometry,
   CircleGeometry,
+  EdgesGeometry,
   GridHelper,
   Line,
   LineBasicMaterial,
+  LineSegments,
   Mesh,
   MeshBasicMaterial,
   Quaternion,
   TorusGeometry,
   Vector3,
+  type Object3D,
   type Raycaster,
   type Scene,
 } from 'three';
@@ -18,14 +21,15 @@ import type { Solid } from './solid.ts';
 import { quatToRender, toRender, type Axis } from './types.ts';
 
 const RING_COLORS: Record<Axis, string> = { x: '#e5534b', y: '#57ab5a', z: '#539bf5' };
-export const box = new BoxGeometry(1, 1, 1);
 export const translucent = (color: string, opacity: number) =>
   new MeshBasicMaterial({ color, transparent: true, opacity, depthWrite: false });
 
 /** Three.js objects the spatial editor adds to the workshop scene: floor, ghost, cues, gizmo. */
 export class SpatialStage {
+  readonly box = new BoxGeometry(1, 1, 1);
   private readonly floor = new GridHelper(16384, 256, '#4d7a99', '#2b4558');
-  private readonly ghost = new Mesh(box, translucent('#4ade80', 0.45));
+  private readonly ghost = new Mesh(this.box, translucent('#4ade80', 0.45));
+  private readonly refusal = new LineSegments(new EdgesGeometry(this.box), new LineBasicMaterial({ color: '#f87171' }));
   private readonly shadow = new Mesh(new CircleGeometry(1, 32).rotateX(-Math.PI / 2), translucent('#000000', 0.28));
   private readonly line = new Line(new BufferGeometry(), new LineBasicMaterial({ color: '#f5d76e' }));
   readonly rings = (['x', 'y', 'z'] as Axis[]).map((axis) => {
@@ -37,22 +41,31 @@ export class SpatialStage {
   });
 
   constructor(scene: Scene) {
-    scene.add(this.floor, this.ghost, this.shadow, this.line, ...this.rings);
+    scene.add(this.floor, this.ghost, this.refusal, this.shadow, this.line, ...this.rings);
+  }
+
+  dispose() {
+    this.floor.removeFromParent();
+    this.floor.dispose();
+    for (const node of [this.ghost, this.refusal, this.shadow, this.line, ...this.rings]) {
+      node.removeFromParent();
+      node.geometry.dispose();
+      node.material.dispose();
+    }
   }
 
   hide() {
-    for (const node of [this.floor, this.ghost, this.shadow, this.line, ...this.rings]) node.visible = false;
+    for (const node of [this.floor, this.ghost, this.refusal, this.shadow, this.line, ...this.rings])
+      node.visible = false;
   }
 
   /** The cue target is the ghost while placing, else the selected part; `gizmo` shows the rings. */
   update(floorY: number, focus: Solid | null, ghost: { solid: Solid; refused: boolean } | null, gizmo: boolean) {
     this.floor.visible = true;
     this.floor.position.set(0, -floorY, 0);
-    this.ghost.visible = !!ghost;
-    if (ghost) {
-      place(this.ghost, ghost.solid, 2);
-      (this.ghost.material as MeshBasicMaterial).color.set(ghost.refused ? '#f87171' : '#4ade80');
-    }
+    this.ghost.visible = !!ghost && !ghost.refused;
+    this.refusal.visible = !!ghost && ghost.refused;
+    if (ghost) place(ghost.refused ? this.refusal : this.ghost, ghost.solid, 0);
     const target = ghost?.solid ?? focus;
     const cue = target ? dropLine(target, floorY) : null;
     this.shadow.visible = this.line.visible = !!cue && cue.lift > 0;
@@ -76,7 +89,7 @@ export class SpatialStage {
   }
 }
 
-export function place(mesh: Mesh, solid: Solid, grow: number) {
+export function place(mesh: Object3D, solid: Solid, grow: number) {
   mesh.position.set(...toRender(solid.center));
   mesh.quaternion.copy(new Quaternion(...quatToRender(solid.q)));
   mesh.scale.set(solid.half[0] * 2 + grow, solid.half[1] * 2 + grow, solid.half[2] * 2 + grow);

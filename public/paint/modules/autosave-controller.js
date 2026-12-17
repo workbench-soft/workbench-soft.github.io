@@ -3,7 +3,7 @@ import { createAutosaveCheckpoint, sameAutosaveCheckpoint } from './autosave-che
 import { encodeAutosaveRecord } from './autosave-record.js';
 export function createAutosaveController(options) {
   const { read, snapshot, encode, write, onStatus, onError, onCheckpoint, onCommit } = options;
-  const checkpoint = createAutosaveCheckpoint();
+  let checkpoint = createAutosaveCheckpoint();
   let timer = null;
   let pending = null;
   let queue = Promise.resolve();
@@ -18,7 +18,7 @@ export function createAutosaveController(options) {
   };
   function enqueue(action) {
     const operation = queue.then(action);
-    queue = operation.catch(onError);
+    queue = operation.catch(() => {});
     return operation;
   }
   function schedule() {
@@ -28,23 +28,25 @@ export function createAutosaveController(options) {
     onStatus('Saving ' + context.name + ' locally…');
     timer = setTimeout(() => void flush(), 350);
   }
-  async function commit(context, state, past, next) {
+  async function commit(context, state, target) {
+    const { past, next } = context;
+    const valid = (latest = read()) =>
+      target === checkpoint && context.generation === latest.generation && latest.ready;
     try {
+      if (!valid()) return false;
       const source = context;
       const record = await encodeAutosaveRecord(source, state, past, next, encode);
       const latest = read();
-      if (context.generation !== latest.generation || !latest.enabled || !latest.ready) return false;
+      if (!valid(latest) || !latest.enabled) return false;
       await write(record);
-      if (context.generation !== read().generation) return false;
+      if (!valid()) return false;
       mark(state, past, next);
       onCommit();
-      if (read().enabled) {
-        const status = 'Saved locally: ' + context.name + '. Original and undo/redo retained.';
-        onStatus(status);
-      }
+      if (read().enabled) onStatus('Saved locally: ' + context.name + '. Original and undo/redo retained.');
       return true;
     } catch {
-      onError();
+      const latest = read();
+      if (valid(latest) && latest.enabled) onError();
       return false;
     }
   }
@@ -63,16 +65,21 @@ export function createAutosaveController(options) {
     }
     if (current()) return true;
     const state = snapshot();
-    const past = context.past.slice();
-    const next = context.next.slice();
-    pending = enqueue(() => commit(context, state, past, next));
+    const attempted = {
+      ...context,
+      revision: state.revision,
+      activeId: state.activeId,
+      past: context.past.slice(),
+      next: context.next.slice(),
+    };
+    const target = checkpoint;
+    pending = enqueue(() => commit(attempted, state, target));
     let committed;
     try {
       committed = await pending;
     } finally {
       pending = null;
-      const attempted = { ...context, revision: state.revision, activeId: state.activeId, past, next };
-      if (committed || !sameAutosaveCheckpoint(attempted, read())) schedule();
+      if (committed || target !== checkpoint || !sameAutosaveCheckpoint(attempted, read())) schedule();
     }
     return force && committed && !current() ? flush(true) : Boolean(committed);
   }
@@ -85,7 +92,7 @@ export function createAutosaveController(options) {
     enqueue,
     reset() {
       cancel();
-      checkpoint.reset();
+      checkpoint = createAutosaveCheckpoint();
     },
   };
 }

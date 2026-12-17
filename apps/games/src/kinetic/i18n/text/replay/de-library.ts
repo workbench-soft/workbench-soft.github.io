@@ -53,6 +53,10 @@ const de: ReplayLibraryText = {
       failed: 'Die Wiederholung konnte nicht geöffnet werden.',
       size: 'Wiederholungsdateien dürfen höchstens 256 KiB groß sein.',
       invalid: 'Wähle eine gültige Kinetic-Wiederholung als JSON-Datei.',
+      captureCancelled: 'Aufnahme der Wiederholung abgebrochen.',
+      captureTimeout: 'Zeitüberschreitung bei der Aufnahme. Verbinde dich neu und versuche es erneut.',
+      captureInterrupted: 'Verbindung unterbrochen. Verbinde dich neu und nimm erneut auf.',
+      captureLost: 'Verbindung unterbrochen. Nimm die Wiederholung nach dem Neuverbinden erneut auf.',
     },
   },
 };

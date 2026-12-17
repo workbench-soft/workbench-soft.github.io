@@ -1,3 +1,4 @@
+import { recoveryRasterByteBudget } from './raster-limits.js';
 import { validateProject, validateLayer, layerMetadata } from './project-format.js';
 import { reserveRecoveryPixels } from './recovery-pixel-budget.js';
 import { validateRasterSource, restoreRasterSource } from './raster-transform-storage.js';
@@ -28,26 +29,34 @@ export async function decodeProject<L extends Layer>(
   p: unknown,
   { limits, blendModes, recovery, newLayer, pixels = new Map(), cache }: DecodeOptions<L>,
 ) {
-  const validate = projectRasterAdmission(pixels);
+  const validate = projectRasterAdmission(pixels, limits.maxPixels);
   // The layer decoder validates the header, every layer and every retained source
   // before reading metadata, admitting PNGs or allocating a canvas.
   return decodeProjectLayers(p as SerializedProject, pixels, {
     recovery,
     validateProject: (project) => validateProject(project, limits),
     validateLayer: (layer) => validateLayer(layer, blendModes, recovery),
-    validateSource: (source, width, height) => validateRasterSource(source as Candidate, width, height, recovery),
+    validateSource: (source, width, height) =>
+      validateRasterSource(source as Candidate, width, height, recovery, limits.maxPixels),
     validateImages: async (layer, width, height) => {
       await validate(layer.png, width, height);
       const source = layer.originalRaster;
       if (source) await validate(source.png, source.width ?? width, source.height ?? height);
     },
-    reserve: reserveRecoveryPixels,
+    reserve: (operation, width, height) =>
+      reserveRecoveryPixels(operation, width, height, recoveryRasterByteBudget(limits.maxPixels)),
     newLayer,
     async decodeRaster(png, canvas, width, height, retained) {
       await drawProjectPng(png, width, height, () => canvas, retained === true);
     },
     restoreSource: (item, source, width, height) =>
-      restoreRasterSource(item, source as Stored | undefined, width, height, { cache, pixels, recovery, newLayer }),
+      restoreRasterSource(item, source as Stored | undefined, width, height, {
+        cache,
+        pixels,
+        recovery,
+        newLayer,
+        maxPixels: limits.maxPixels,
+      }),
     metadata: layerMetadata,
   });
 }

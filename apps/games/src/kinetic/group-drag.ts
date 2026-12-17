@@ -1,3 +1,4 @@
+import { canPreviewPlanar } from './planar-placement-guard.ts';
 import type { Part } from '../shared/machine.ts';
 import type { EditorState } from './state.ts';
 import { groupDelta, groupMoveAvailable, selectedBases, unchangedBases } from './group-translation.ts';
@@ -8,8 +9,12 @@ import { groupActionCopy } from './group-action-copy.ts';
 type GroupDrag = { bases: Part[]; dx: number; dy: number };
 const drags = new WeakMap<EditorState, GroupDrag>();
 
+function groupParts(drag: GroupDrag) {
+  return drag.bases.map((base) => ({ ...base, x: base.x + drag.dx, y: base.y + drag.dy }));
+}
+
 function preview(s: EditorState, drag: GroupDrag) {
-  for (const base of drag.bases) s.current.set(base.id, { ...base, x: base.x + drag.dx, y: base.y + drag.dy });
+  for (const part of groupParts(drag)) s.current.set(part.id, part);
 }
 
 export function beginGroupDrag(s: EditorState, id: string, point: { x: number; y: number }) {
@@ -28,7 +33,9 @@ export function moveGroupDrag(s: EditorState, point: { x: number; y: number }): 
   const { base, startX, startY } = s.drag;
   const target = { ...base, x: base.x + point.x - startX, y: base.y + point.y - startY };
   const snap = placementSnap(s, target);
-  Object.assign(group, groupDelta(group.bases, snap.x - base.x, snap.y - base.y));
+  const next = { ...group, ...groupDelta(group.bases, snap.x - base.x, snap.y - base.y) };
+  if (!canPreviewPlanar(s, groupParts(next))) return true;
+  Object.assign(group, next);
   preview(s, group);
   return true;
 }
@@ -43,6 +50,7 @@ export function finishGroupDrag(s: EditorState, commit: boolean, reason: string)
     commit &&
     groupMoveAvailable(s) &&
     unchangedBases(s, group.bases) &&
+    canPreviewPlanar(s, groupParts(group)) &&
     s.send({ t: 'translate-parts', ...group });
   if (!commit || (changed && !sent)) {
     for (const base of group.bases) {
@@ -59,8 +67,9 @@ export function finishGroupDrag(s: EditorState, commit: boolean, reason: string)
 export function restoreGroupDrag(s: EditorState, replaced: boolean): boolean {
   const group = drags.get(s);
   if (!group) return false;
-  if (!replaced && groupMoveAvailable(s) && unchangedBases(s, group.bases)) preview(s, group);
-  else {
+  if (!replaced && groupMoveAvailable(s) && unchangedBases(s, group.bases) && canPreviewPlanar(s, groupParts(group))) {
+    preview(s, group);
+  } else {
     drags.delete(s);
     s.drag = null;
     updateFeedback('notice', groupActionCopy().moveCancelled);

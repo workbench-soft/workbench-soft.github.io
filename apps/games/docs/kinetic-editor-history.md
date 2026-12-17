@@ -13,7 +13,30 @@ same membership retains that participant's history. Other participants see and
 use their own history. Edits made before a compatible room version started
 recording history are not reconstructed.
 
+## Resuming an attempt
+
+When you reopen a paused local attempt, Kinetic restores the last saved
+camera centre and zoom if the view belongs to that attempt. A new mobile
+mission still opens with its parts and goals in view.
+
+On mobile, rejoining a paused shared attempt keeps your saved view through
+the return to Edit. If you join without a matching view, Kinetic frames
+the mission once when you connect. You can then pan and zoom freely.
+
+## Local mission reset
+
+Choose **Reset mission** near the bottom of a local mission and confirm.
+On short landscape screens it sits between feedback and simulation controls.
+Cancelling leaves the design and its revision unchanged. The previous
+design is saved as a revision and Undo restores it exactly. Later edits leave
+the earlier design in Local projects' saved revisions. Undo does not restore
+the camera. The operation does not clear earned campaign progress.
+
 ## Controls
+
+In a shared room, rotating a part by 15° from the compact toolbar creates
+one history step. Undo after deletion restores the part and its links.
+Redo removes them again. Local projects use saved revisions for history.
 
 Undo and Redo are available in the bottom editor bar and in the Inspector's
 history section. The Inspector shows the next action, the retained step counts,

@@ -11,6 +11,10 @@ export class SoundEffects {
   private readonly listeners = new Set<() => void>();
   private snapshot = '';
 
+  setRecordedMusic(playing: boolean) {
+    this.playback.setRecordedMusic(playing);
+  }
+
   get enabled() {
     return this.preferences.enabled;
   }

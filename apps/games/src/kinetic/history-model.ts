@@ -3,6 +3,7 @@ import type { EditorState } from './state.ts';
 import type { SaveStatus } from './save-status.ts';
 import { supportsHistoryEdits } from './revision-sync.ts';
 import { deleteCopy } from './delete-copy.ts';
+import { missionResetCopy } from './mission-reset-copy.ts';
 import { savedGroupsCopy } from './saved-groups-copy.ts';
 import { runBlocked } from './run-control-state.ts';
 import { historyCopy } from './history-copy.ts';
@@ -57,15 +58,22 @@ function actionModel(action: HistoryAction, blocked: string, head?: HistoryHead)
   return { enabled: !blocked && !!head?.canApply, id: head?.id, label, reason };
 }
 
-export function historyModel(s: State, status?: SaveStatus, view?: HistoryView, deletionUndoId?: string) {
+export function historyModel(
+  s: State,
+  status?: SaveStatus,
+  view?: HistoryView,
+  deletionUndoId?: string,
+  resetUndo = false,
+) {
   if (s.localSend) {
     const blocked = localBlockedReason(s, status, deletionUndoId);
-    const undo = deletionUndoId ? { id: deletionUndoId, label: savedGroupsCopy().delete, canApply: true } : undefined;
+    const label = resetUndo ? missionResetCopy().label : savedGroupsCopy().delete;
+    const undo = deletionUndoId ? { id: deletionUndoId, label, canApply: true } : undefined;
     return {
       undo: actionModel('undo', blocked, undo),
       redo: actionModel('redo', deleteCopy().revisions),
       pending: status === 'local-saving',
-      status: blocked || deleteCopy().ready,
+      status: blocked || (resetUndo ? missionResetCopy().ready : deleteCopy().ready),
       undoCount: Number(!!undo),
       redoCount: 0,
     };

@@ -1,4 +1,4 @@
-import { physical, p, delivery } from './machine-curated-physical-builder.ts';
+import { physical, p } from './machine-curated-physical-builder.ts';
 
 export const PHYSICAL_01 = physical(
   {
@@ -12,7 +12,7 @@ export const PHYSICAL_01 = physical(
       'Match the slope directions and overlap their usable ends without a step.',
       'Place the ramp at (220, 220) at 26 degrees. Place the ramp at (348, 282) at 26 degrees. Run the machine.',
     ],
-    alternatives: ['Both ramp positions and angles can vary independently within the tested window.'],
+    alternatives: ['Any legal placement counts if both ramps are touched and the receiver is reached.'],
     forbidden: ['Skipping either ramp contact cannot complete the delivery.'],
     perturbation: { position: 4, angle: 0.03 },
   },
@@ -21,7 +21,8 @@ export const PHYSICAL_01 = physical(
     description:
       'Guide the brass ball across both ramps in order and into the lower receiver. Neither ramp may be skipped.',
     parts: [p('challenge-ball', 'ball', 210, 132)],
-    goals: [delivery('challenge-ball', 395, 277, ['role-entry', 'role-exit'])],
+    goals: [{ kind: 'deliver', id: 'challenge-ball', x: 395, y: 277, via: ['ramp', 'ramp'] }],
+    bindRoles: false,
     solution: [p('solution-entry', 'ramp', 220, 220, 0.45), p('solution-exit', 'ramp', 348, 282, 0.45)],
   },
 );

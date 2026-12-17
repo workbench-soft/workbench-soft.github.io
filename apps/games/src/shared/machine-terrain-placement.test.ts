@@ -1,6 +1,11 @@
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Blueprint, Part } from './machine.ts';
 import type { Level } from './machine-level-types.ts';
+import * as levels from './machine-levels.ts';
+import { applyEdit } from './machine-commands.ts';
+import { placementRejection, editPlacementCode } from './machine-terrain-edit.ts';
+import { mechanicalRunIssue } from './machine-run-validation.ts';
+import { remaining } from './machine-inventory.ts';
 
 const LEVEL: Level = {
   title: 'Niche',
@@ -30,19 +35,24 @@ const LEVEL: Level = {
   adjustable: [{ partId: 'challenge-arm', dof: 'rotate', min: -0.5, max: 0.5 }],
 };
 
-vi.mock('./machine-levels.ts', async (load) => {
-  const real = await load<typeof import('./machine-levels.ts')>();
-  return { ...real, getLevel: (index: number) => (index === 7001 ? LEVEL : real.getLevel(index)) };
+// Install the fixture after the shared command/catalogue graph has loaded.
+// A partial importActual mock can leak real level bindings through a cycle.
+const { getLevel, partBudget } = levels;
+beforeEach(() => {
+  vi.spyOn(levels, 'getLevel').mockImplementation((index) => (index === 7001 ? LEVEL : getLevel(index)));
+  vi.spyOn(levels, 'partBudget').mockImplementation((index) => (index === 7001 ? LEVEL.budget : partBudget(index)));
 });
-
-const { applyEdit } = await import('./machine-commands.ts');
-const { placementRejection, editPlacementCode } = await import('./machine-terrain-edit.ts');
-const { mechanicalRunIssue } = await import('./machine-run-validation.ts');
+afterEach(() => vi.restoreAllMocks());
 
 const design = (): Blueprint => ({ parts: LEVEL.parts.map((part) => ({ ...part })), links: [] });
 const put = (d: Blueprint, part: Part) => applyEdit(d, 7001, { t: 'put', part });
 
 describe('W17 CH02 authoritative placement', () => {
+  it('uses the fixture inventory in the authoritative command graph', () => {
+    expect(remaining(design().parts, 7001, 'bumper')).toBe(1);
+    expect(remaining(design().parts, 7001, 'beam')).toBe(2);
+  });
+
   it('refuses walls, tunnel insides and closed zones with a code', () => {
     const d = design();
     expect(put(d, { id: 'solution-a', kind: 'beam', x: 400, y: 600, a: 0 })).toBe(false);
@@ -79,9 +89,9 @@ describe('W17 CH02 authoritative placement', () => {
   it('asks for every part and the required niche before Run', () => {
     const d = design();
     expect(mechanicalRunIssue(d, 7001)).toBe('terrain-unused:3');
-    put(d, { id: 'solution-a', kind: 'beam', x: 300, y: 120, a: 0 });
-    put(d, { id: 'solution-b', kind: 'beam', x: 300, y: 480, a: 0 });
-    put(d, { id: 'solution-c', kind: 'bumper', x: 900, y: 120, a: 0 });
+    expect(put(d, { id: 'solution-a', kind: 'beam', x: 300, y: 120, a: 0 })).toBe(true);
+    expect(put(d, { id: 'solution-b', kind: 'beam', x: 300, y: 480, a: 0 })).toBe(true);
+    expect(put(d, { id: 'solution-c', kind: 'bumper', x: 900, y: 120, a: 0 })).toBe(true);
     expect(mechanicalRunIssue(d, 7001)).toBe('terrain-socket-empty');
     const bumper = d.parts.at(-1)!;
     expect(applyEdit(d, 7001, { t: 'edit', base: bumper, part: { ...bumper, x: 300, y: 350 } })).toBe(true);

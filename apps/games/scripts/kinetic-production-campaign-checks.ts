@@ -6,19 +6,21 @@ import { CURATED_CAMPAIGN } from '../src/shared/machine-curated-campaign.ts';
 import { CURATED_SOURCES } from '../src/shared/machine-curated-source.ts';
 
 export async function productionCampaignCatalogue(page: Page) {
-  const authored = await page
-    .locator('#level optgroup[label="Inventor stories · authored"] option')
-    .evaluateAll((options) =>
-      options.map((option) => ({ id: Number(option.getAttribute('value')), title: option.textContent })),
-    );
-  assert.ok(AUTHORED_LEVELS.length >= 180, 'W05 appended missions are present in the checked-out release');
+  const authored = AUTHORED_LEVELS.map((level, index) => ({ id: authoredId(index), title: level.title }));
+  assert.ok(authored.length >= 180, 'W05 appended missions are present in the checked-out release');
+  assert.equal(new Set(authored.map((entry) => entry.id)).size, authored.length, 'Authored IDs stay unique');
   assert.deepEqual(
-    authored,
-    AUTHORED_LEVELS.map((level, index) => ({ id: authoredId(index), title: level.title })),
+    CURATED_CAMPAIGN.map(({ id, title }) => ({ id, title })),
+    CURATED_CAMPAIGN.map(({ id }) => authored[-2 - id]),
+    'Visible curated missions agree with the authored source; the editor no longer has a level picker',
   );
   await page.locator('#campaign-open').click();
   const dialog = page.getByRole('dialog');
   await dialog.waitFor();
+  await dialog.locator('[data-campaign-series="gravity"]').click();
+  await dialog.locator('[data-campaign-path-next]').waitFor();
+  await dialog.locator('#campaign-back-to-list').click();
+  await dialog.getByRole('button', { name: 'Explore all levels and settings', exact: true }).click();
   await dialog.getByText(CURATED_CAMPAIGN.length + ' missions shown', { exact: true }).waitFor();
   const curated = await dialog.locator('[data-campaign-card]').evaluateAll((cards) =>
     cards.map((card) => ({

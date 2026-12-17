@@ -48,4 +48,7 @@ export const inputModules = [
   'keyboard-routing',
   'view-scheduler',
   'touch-navigation',
+  'file-drop',
+  'file-drop-policy',
+  'file-drop-dialog',
 ];

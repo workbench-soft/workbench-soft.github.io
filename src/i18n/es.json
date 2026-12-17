@@ -31,7 +31,7 @@
     "tools": {
       "title": "Herramientas gratuitas en línea",
       "intro": "Herramientas de Workbench Soft para el navegador. No requieren instalación.",
-      "paintDescription": "Dibuja y retoca imágenes con pinceles, formas, selecciones, varita mágica y tampón de clonar con bordes suaves. Tus imágenes permanecen en tu dispositivo.",
+      "paintDescription": "Dibuja y retoca imágenes con pinceles, formas, selecciones, varita mágica y tampón de clonar con bordes suaves. Tus imágenes permanecen en tu dispositivo. Los controles del cuadro flotante opcional solo se cargan cuando se necesitan. Fotos locales de hasta 50 MP, incluidos los JPEG de la Nikon D850.",
       "openPaint": "Abrir Paint"
     },
     "hero": {
@@ -241,7 +241,7 @@
             ],
             [
               "Organizar",
-              "Tarjetas por pasos ordenan las fotos del teléfono, las mueven a carpetas por fecha en el NAS y liberan el teléfono."
+              "Tarjetas por pasos ordenan las fotos del teléfono, las mueven a carpetas por fecha en el NAS y liberan el teléfono. En Android, las tarjetas de ordenación y transferencia muestran el paso actual, el número de archivos y el resultado. El teléfono se vuelve a comprobar antes de transferir."
             ],
             [
               "Importar de Google Fotos",
@@ -249,7 +249,7 @@
             ],
             [
               "Ordenar en el NAS",
-              "Los archivos elegidos del NAS reciben su nombre y carpeta por fecha, en el NAS y en el índice a la vez."
+              "Los archivos elegidos del NAS reciben su nombre y carpeta por fecha, en el NAS y en el índice a la vez. Mientras se ordenan, la tarjeta muestra las carpetas en proceso. En la revisión, la ruta anterior aparece en rojo y la nueva en verde. Al ordenar un mes, las carpetas 2025/5 y 2025/05, por ejemplo, se unifican en 2025/05."
             ],
             [
               "Visor",
@@ -492,7 +492,7 @@
             ["Hey Guitar", "«Hey Guitar, play Metallica One». La app responde «Listening» y la toca."],
             [
               "Grabación MIDI",
-              "Graba las notas y acordes que tocas. Las notas que reproduce la app quedan fuera de la toma."
+              "Graba las notas y acordes que tocas. Las notas que reproduce la app quedan fuera de la toma. Toca el botón de guitarra junto a los controles de reproducción para grabar una guitarra real a través del micrófono y reconocer los acordes al detener la grabación."
             ],
             ["Looper", "Loops cortos en varios canales suenan a la vez."],
             ["Cuantización", "Una duración de 1/1 a 1/64 fija la rejilla, la grabación y el looper, como en Cubase."],
@@ -506,7 +506,7 @@
             ],
             [
               "Hoja de acordes",
-              "Nombres de acordes en compases que se iluminan con la canción. Pega letra con acordes y se alinea con la canción."
+              "Nombres de acordes en compases que se iluminan con la canción. Pega letra con acordes y se alinea con la canción. Cuando se conoce la grabación de estudio correspondiente, se priorizan las letras con marcas de tiempo disponibles; los acordes siguen la tablatura que se reproduce. En las tablaturas de fingerstyle, la melodía aguda de la guitarra puede situar cada cambio en la sílaba cantada."
             ],
             [
               "Subir canciones",
@@ -524,12 +524,16 @@
             ],
             ["Exportar MIDI", "Los archivos se descargan, o salen por el menú de compartir."],
             [
+              "Gratis y Pro",
+              "Toca las canciones incluidas, lee letras y tablaturas y usa el afinador gratis. La aplicación web ofrece todas las funciones."
+            ],
+            [
               "Guitar Upscale Pro",
               "Una compra en Google Play desbloquea la grabación, el looper, la carga y búsqueda de canciones y los diseños en Android, y quita los anuncios. En la web están abiertas todas las funciones."
             ],
             [
               "Instalación y sin conexión",
-              "Una PWA que abre a pantalla completa en horizontal. El APK de Android se actualiza solo."
+              "Una PWA a pantalla completa con letras en vertical y modo de interpretación en horizontal. El APK de Android se actualiza solo."
             ],
             [
               "App para iPhone",
@@ -538,7 +542,7 @@
             ["Distribución", "El mástil ocupa toda la pantalla y los paneles flotan en sus esquinas."],
             [
               "Panel de reproducción",
-              "Toca lo cargado, avanza paso a paso, mezcla canciones y las guarda. El panel de acordes muestra un diagrama de digitación sobre cada acorde. Un enlace ?song=, u otra app como Lumiere Player, abre una canción."
+              "Toca lo cargado, avanza paso a paso, mezcla canciones y las guarda. El panel de acordes muestra un diagrama de digitación sobre cada acorde. Un enlace ?song=, u otra app como Lumiere Player, abre una canción. Toca el botón de volumen para abrir un control deslizante vertical con opciones para silenciar y cerrar. Cambia entre las letras en vertical y los diagramas de acordes en horizontal sin reiniciar la canción. En horizontal se muestran los controles esenciales y hay un botón para ver los demás. Elige Giro automático en las letras a pantalla completa para seguir la orientación de la pantalla, incluso boca abajo cuando sea compatible. Mantén pulsado el botón de orientación en las letras a pantalla completa para elegir Giro automático, Horizontal o Vertical."
             ],
             ["Modos Easy y Pro", "Easy toca solo los acordes de la canción para que un principiante rasguee."],
             ["Enlaces de la canción", "Un menú busca la canción abierta en sitios de acordes, tabs, vídeo y letras."],
@@ -922,7 +926,7 @@
             ],
             [
               "Mezclador de sonido de Kinetic",
-              "Ajusta por separado el volumen general, los efectos y la música, con una vista previa discreta y reintento de audio. El sonido empieza silenciado, espera un gesto y es local para cada jugador."
+              "Cada una de las cinco campañas tiene su propia lista de reproducción a partir de 48 grabaciones. El menú y el taller libre conservan sus listas. Usa la nota musical o el control deslizante para silenciar o ajustar la música."
             ],
             [
               "Embragues de fricción de Kinetic",
@@ -935,6 +939,10 @@
             [
               "Grupos guardados en Kinetic",
               "Haz clic derecho sobre las piezas seleccionadas para agruparlas o desagruparlas. Mueve el grupo entero o edita una pieza por separado. Los grupos se guardan con el taller."
+            ],
+            [
+              "Mundos 2D y 3D de Kinetic",
+              "Elige un taller 2D o 3D independiente. Las insignias indican la física de las misiones y campañas; Hacia el fondo solo contiene misiones espaciales. Arrastra el control X, Y o Z de una pieza 3D seleccionada para moverla a lo largo de un eje. Conecta relés de retardo fijo o ajustable en 3D; las instantáneas de simulación conservan la cuenta atrás. Los biestables SET/RESET mantienen la salida activada hasta el reinicio. Un pulsador emite seis pasos en nivel alto por pulsación y conserva los pulsos pendientes en las instantáneas. Las cintas transportan objetos en 3D según su orientación. Los registros retrasan la señal un paso de simulación. El reloj y los circuitos con memoria usan el mismo paso fijo en 3D. Controla las ruedas motrices y los campos compatibles en 3D mediante señales. Gira la plataforma unidireccional para elegir el lado que sostiene la carga. Conecta el láser y los receptores ópticos en 3D. Controla mediante señales los ejes de engranajes y poleas motorizados en 3D. Acopla engranajes y monta correas abiertas sobre ejes paralelos en 3D. Los embragues controlados por señales acoplan y desacoplan las correas. Los embragues de fricción ligeros y pesados patinan con sobrecarga. Los paneles de impacto y los interruptores basculantes con contrapeso emiten una señal cuando una carga inclina su brazo largo en 3D."
             ]
           ]
         }
@@ -970,7 +978,10 @@
             ["Cambiar con doble clic", "Un doble clic en el icono cambia la distribución de la ventana activa."],
             ["Inicio al entrar", "Se activa en el primer arranque, con un interruptor en el menú de la bandeja."],
             ["Archivo de ajustes", "Apps excluidas y palabras que se mantienen, en un solo archivo TOML."],
-            ["Seguir una palabra", "Las letras añadidas cuentan como el resto de la palabra, en su idioma."],
+            [
+              "Seguir una palabra",
+              "Las letras añadidas a una palabra cuentan como continuación en su idioma. En Windows también se recupera si un editor dinámico reconstruye el campo mientras escribes; el texto anterior al cursor lo confirma."
+            ],
             ["El icono", "Una А y una Я azul marino sobre una tarjeta holográfica, en el exe, los accesos y Ajustes."],
             ["Instalar en Windows", "Un doble clic en Langflip.cmd lo compila e instala para el usuario."],
             ["Menú de la bandeja", "Un clic derecho en el icono abre el menú."],
@@ -1598,7 +1609,10 @@
               "Retrato",
               "Lo que tocas queda nítido, cerca o a 10 m, persona u objeto. El resto se suaviza y un deslizador ajusta el desenfoque."
             ],
-            ["Mini", "Un efecto maqueta tilt shift en fotos y vídeos, con el desenfoque ya en la vista previa."],
+            [
+              "Mini",
+              "Toca la imagen para situar la franja nítida en la foto o el vídeo. El desenfoque aumenta poco a poco por encima y por debajo para crear un efecto maqueta."
+            ],
             [
               "Macro",
               "Un insecto o una gota a 2 o 3 cm, tan grande como lo permite el teléfono, con el ancho del encuadre en mm."
@@ -1965,7 +1979,7 @@
           "features": [
             [
               "Carpetas y reproducción al momento",
-              "Abre directamente un árbol de carpetas del teléfono, memorias USB y NAS, y reproduce un archivo sin configurar ni escanear. El archivo actual sigue resaltado mientras navegas. Al abrir un archivo desde el Explorador o Finder, despliega sus carpetas y desplaza la lista hasta el archivo. En reproducción en la barra de música vuelve a la canción actual. Cada nueva canción abre sus carpetas y desplaza la lista hasta su fila. Pausar y reanudar mantienen la posición de la lista."
+              "Abre directamente un árbol de carpetas del teléfono, memorias USB y NAS, y reproduce un archivo sin configurar ni escanear. El archivo actual sigue resaltado mientras navegas. Al abrir un archivo desde el Explorador o Finder, despliega sus carpetas y desplaza la lista hasta el archivo. En reproducción en la barra de música vuelve a la canción actual. Cada nueva canción abre sus carpetas y desplaza la lista hasta su fila. Pausar y reanudar mantienen la posición de la lista. En la próxima versión, Ajustes permite contraer el árbol hasta las fuentes y restaurar las carpetas que estaban abiertas, incluso después de reiniciar. La reproducción continúa y la apertura automática al cambiar de canción se pausa hasta la restauración. En la próxima versión, localizar la canción actual actualiza la lista de archivos si está desfasada. En iPhone, la pantalla Música también muestra una canción abierta fuera de la biblioteca y permite localizarla sin reiniciar la reproducción."
             ],
             [
               "Biblioteca opcional y búsqueda de NAS",
@@ -1973,7 +1987,10 @@
             ],
             ["Reanudar", "Cada archivo recuerda su posición y la lista muestra cuánto se vio."],
             ["Subtítulos y audio", "Pistas incrustadas y archivos de la misma carpeta, cirílico incluido."],
-            ["Controles", "Saltar 10 o 30 segundos, cambiar velocidad, aleatorio y repetir."],
+            [
+              "Controles",
+              "Los botones etiquetados de salto de 5, 10 y 30 segundos son independientes de la navegación por capítulos y libros. Cambiar al capítulo o libro anterior/siguiente pide confirmación; los saltos de tiempo son inmediatos. La velocidad, el aleatorio, la repetición y el volumen local del reproductor se guardan por separado del volumen del sistema."
+            ],
             ["Actualizaciones", "Encuentra versiones nuevas en GitHub al abrir o en Actualizaciones."],
             ["Anuncios", "Un banner en el inicio, con un desbloqueo único en la versión de Play."],
             ["Idiomas", "En 9 idiomas, según el teléfono o el navegador."],
@@ -1983,7 +2000,7 @@
             ],
             [
               "Botones del reproductor",
-              "Los controles compactos dejan más espacio para la película. Las acciones secundarias están en … y se guardan los botones fijados y su orden. Abajo pasa a la siguiente fila y oculta el panel desde la última."
+              "Los controles compactos dejan más espacio para la película. Las acciones secundarias están en … y se guardan los botones fijados y su orden. Abajo pasa a la siguiente fila y oculta el panel desde la última. El menú se abre junto a su botón y se cierra con X, Atrás/Escape o al pulsar fuera. Solo muestra acciones ausentes de la barra: fijar un botón lo retira del menú y desfijarlo lo devuelve. Con los controles de la película ocultos, pulsa OK en el mando o Intro para pausar o reanudar. El botón Atrás aparece en los controles al pausar. Úsalo o pulsa Atrás en el mando para volver a la lista."
             ],
             [
               "Omitir patrocinios",
@@ -2003,7 +2020,7 @@
             ],
             [
               "Reproductor de música",
-              "Artistas y Canciones están en la pantalla de inicio junto a las unidades. La barra del reproductor sigue en cada pantalla menos el vídeo, con ruta de navegación y orden por artista. Las pistas en directo se omiten, activado por defecto."
+              "Artistas y Canciones están en la pantalla de inicio junto a las unidades. La barra del reproductor sigue en cada pantalla menos el vídeo, con ruta de navegación y orden por artista. Las pistas en directo se omiten, activado por defecto. En Android, la música se pausa al detectar una grabación del micrófono y se reanuda cuando terminan la grabación y la pérdida temporal del foco de audio, salvo que la hayas pausado tú."
             ],
             [
               "MusicBrainz y YouTube",
@@ -2011,7 +2028,7 @@
             ],
             [
               "Audiolibros",
-              "Carpetas de libros por autor, cada uno con su portada y su progreso. Un libro sigue donde se quedó, un poco antes tras una pausa. Tras un salto por error, el capítulo sigue en el mismo punto."
+              "Cada libro se abre en un reproductor dedicado con portada, lista de capítulos y progreso total. Se usan las marcas integradas si existen; si no, cada archivo de audio es un capítulo. La línea de tiempo del capítulo solo permite buscar dentro del capítulo actual; la barra del libro solo muestra el progreso total. Cambiar de capítulo o libro pide confirmación; la reproducción continúa desde la posición guardada. En Android y Google TV, las marcas de capítulo detectadas con retraso actualizan la lista sin reiniciar la reproducción. En Android, Google TV, webOS y escritorio, seleccionar la única fila del capítulo actual no rebobina el libro."
             ],
             [
               "Videoteca",
@@ -2079,11 +2096,23 @@
             ],
             [
               "Cuatro destinos y filtro de contenido",
-              "Recientes / Continuar, Favoritos, Dispositivos y Biblioteca permanecen visibles. Filtra películas, series, dibujos, música o audiolibros independientemente del destino; Atrás desde una raíz vuelve a Recientes."
+              "Recientes / Continuar, Favoritos, Dispositivos y Biblioteca permanecen visibles. Filtra películas, series, dibujos, música o audiolibros independientemente del destino; Atrás desde una raíz vuelve a Recientes. Los selectores de destino y tipo de contenido son controles independientes con borde y espacio visible entre ellos."
             ],
             [
               "Desplazamiento con auriculares",
-              "Siguiente y Anterior por Bluetooth cambian de pista en música y avanzan o retroceden en películas y audiolibros. Auto desplaza 5 segundos por pulsación y acelera si el dispositivo detecta una pulsación larga. Elige Auto, 5, 10 o 30 segundos directamente en «Más acciones»."
+              "Siguiente y Anterior por Bluetooth o desde el sistema cambian de canción una vez por pulsación en música y desplazan la reproducción en audiolibros y películas. Avance rápido y Rebobinar siempre desplazan la reproducción. Auto desplaza 5 segundos por pulsación y acelera si el dispositivo detecta una pulsación larga. Elige Auto, 5, 10 o 30 segundos directamente en «Más acciones»."
+            ],
+            [
+              "Menús contextuales de elementos multimedia",
+              "Abre Más acciones en una fila multimedia o usa el clic derecho, una pulsación larga o Mayús+F10. Reproducir utiliza la misma acción que la fila. Propiedades muestra la ubicación del archivo seleccionado y Copiar ruta está disponible cuando la plataforma lo admite. Las filas de música ofrecen acciones de cola y favoritos; las carpetas conservan Reproducir todo y Aleatorio, y los elementos recientes pueden quitarse del historial sin borrar el archivo. En Windows y macOS, Mostrar en el administrador de archivos abre el archivo seleccionado en el Explorador o Finder."
+            ],
+            [
+              "Área de notificación de Windows",
+              "El icono de Lumiere permanece en el área de notificación de Windows cuando se cierra la ventana, por lo que la reproducción continúa. Al hacer clic se alterna la reproducción; el menú permite volver a abrir la ventana o salir de la aplicación. Si Windows oculta el icono en el área de iconos adicionales, arrástralo junto al reloj."
+            ],
+            [
+              "Aplicación para iPhone",
+              "Lumiere funciona en iPhone con iOS 17 o posterior. Sus pestañas Películas, Música y Audiolibros muestran archivos locales de la carpeta de la app en Archivos y de las carpetas añadidas desde Archivos. La reproducción recupera la posición guardada, ofrece controles en la pantalla bloqueada e incluye comandos de voz y Hey Lumi opcional; Pro mantiene la voz activa tras siete días gratuitos."
             ]
           ]
         }

@@ -1,3 +1,5 @@
+import { placementContext, placementUnchanged } from '../placement-context.ts';
+import { placeSpatial } from './commit.ts';
 import type { EditorState } from '../state.ts';
 import { isSpatial } from './mode.ts';
 import { rayAt, updateGhost } from './pick.ts';
@@ -19,15 +21,34 @@ export function bindSpatialPointers(s: EditorState, runtime: SpatialRuntime) {
     return true;
   };
   const board = s.board;
+  let tap: { pointer: number; x: number; y: number; context: string } | undefined;
+  const cancel = () => {
+    if (!isSpatial(s)) return;
+    tap = undefined;
+    spatialSession(s).fingers.clear();
+    finishSpatialPointer(s, false);
+  };
+  const placeAt = (e: PointerEvent) => {
+    if (!placementUnchanged(s, tap?.context)) return;
+    if (board.ownerDocument.elementFromPoint(e.clientX, e.clientY) !== board) return;
+    const ghost = updateGhost(s, rayAt(s, runtime.aimed(s), e));
+    if (ghost) placeSpatial(s, ghost.center, ghost.q);
+  };
   board.addEventListener(
     'pointerdown',
     (e) => {
       if (!take(e)) return;
       const session = spatialSession(s);
+      tap = undefined;
       finishSpatialPointer(s, false);
       board.setPointerCapture(e.pointerId);
       if (e.pointerType === 'touch') session.fingers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-      if (session.fingers.size < 2) session.drag = beginPress(s, runtime, e);
+      if (session.fingers.size < 2) {
+        if (e.pointerType === 'touch' && s.placement) {
+          tap = { pointer: e.pointerId, x: e.clientX, y: e.clientY, context: placementContext(s) };
+          updateGhost(s, rayAt(s, runtime.aimed(s), e));
+        } else session.drag = beginPress(s, runtime, e);
+      }
       s.invalidate();
     },
     { capture: true },
@@ -37,6 +58,7 @@ export function bindSpatialPointers(s: EditorState, runtime: SpatialRuntime) {
     (e) => {
       if (!take(e)) return;
       const session = spatialSession(s);
+      if (tap?.pointer === e.pointerId && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) > 12) tap = undefined;
       const finger = session.fingers.get(e.pointerId);
       if (finger && session.fingers.size === 2) {
         const [a, b] = [...session.fingers.values()];
@@ -59,6 +81,10 @@ export function bindSpatialPointers(s: EditorState, runtime: SpatialRuntime) {
   const end = (e: PointerEvent, commit: boolean) => {
     if (!take(e)) return;
     const session = spatialSession(s);
+    if (tap?.pointer === e.pointerId) {
+      if (commit && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) <= 12) placeAt(e);
+      tap = undefined;
+    }
     session.fingers.delete(e.pointerId);
     if (session.drag?.pointer === e.pointerId) finishSpatialPointer(s, commit);
     s.invalidate();
@@ -66,9 +92,6 @@ export function bindSpatialPointers(s: EditorState, runtime: SpatialRuntime) {
   board.addEventListener('pointerup', (e) => end(e, true), { capture: true });
   board.addEventListener('pointercancel', (e) => end(e, false), { capture: true });
   board.addEventListener('lostpointercapture', (e) => end(e, false), { capture: true });
-  window.addEventListener('blur', () => {
-    if (!isSpatial(s)) return;
-    spatialSession(s).fingers.clear();
-    finishSpatialPointer(s, false);
-  });
+  window.addEventListener('blur', cancel);
+  screen.orientation?.addEventListener('change', cancel);
 }

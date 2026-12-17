@@ -1,3 +1,5 @@
+import { bindContextTools } from './context-tool-ui.ts';
+import { bindEditorDismissal } from './editor-dismissal.ts';
 import { el } from './dom.ts';
 import { EditorState } from './state.ts';
 import { connect } from './connection.ts';
@@ -20,6 +22,7 @@ import { setupOffline } from './offline-client.ts';
 import { bindTutorial } from './tutorial-bootstrap.ts';
 import { consumeTutorialWelcome } from './tutorial-replay.ts';
 import { bindStarterHint } from './starter-hint.ts';
+import { bindMainMenu } from './menu-return.ts';
 
 export function start() {
   const board = el<HTMLCanvasElement>('board');
@@ -29,6 +32,7 @@ export function start() {
     !['room', 'draft', 'new'].some((key) => new URL(location.href).searchParams.has(key)) &&
     (consumeTutorialWelcome() || (!readLastRoom() && !lastDraft()));
   const url = resumeLocalRoute(new URL(location.href));
+  url.searchParams.delete('resume');
   const local = url.searchParams.has('draft');
   const id = draftId(url);
   const room = local ? 'local-' + (id ?? 'invalid') : roomFor(url, readLastRoom(), newRoomId);
@@ -49,9 +53,12 @@ export function start() {
   bindGridSnap(state);
   bindSound(state);
   bindPointers(state, bindShortcuts(state));
+  bindEditorDismissal(state);
+  bindContextTools(state);
   bindStarterHint(state);
   inspector(state);
   bindTutorial(state, firstVisit);
+  bindMainMenu(state);
   void setupOffline();
   if (local) void startLocalEditor(state, id);
   else {

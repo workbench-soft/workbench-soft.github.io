@@ -1,9 +1,9 @@
+import { projectPngByteLimit } from './raster-limits.js';
 import type { AutosaveRecord } from './autosave-record.js';
 
 type Draft = AutosaveRecord<unknown>;
 type Value = Record<string, unknown>;
-type Transform = (png: unknown) => Promise<unknown>;
-const maxBytes = 64 * 1024 * 1024;
+type Transform = (png: unknown, maxBytes: number) => Promise<unknown>;
 
 function isRecord(value: unknown): value is Value {
   return value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -17,9 +17,15 @@ async function mapRasters(project: unknown, transform: Transform): Promise<unkno
       layers.push(layer);
       continue;
     }
-    const next: Value = { ...layer, png: await transform(layer.png) };
-    if (isRecord(layer.originalRaster))
-      next.originalRaster = { ...layer.originalRaster, png: await transform(layer.originalRaster.png) };
+    const next: Value = {
+      ...layer,
+      png: await transform(layer.png, projectPngByteLimit(project.width, project.height)),
+    };
+    if (isRecord(layer.originalRaster)) {
+      const source = layer.originalRaster;
+      const limit = projectPngByteLimit(source.width ?? project.width, source.height ?? project.height);
+      next.originalRaster = { ...source, png: await transform(source.png, limit) };
+    }
     layers.push(next);
   }
   return { ...project, layers };
@@ -27,9 +33,9 @@ async function mapRasters(project: unknown, transform: Transform): Promise<unkno
 
 async function bufferRecord(record: Draft): Promise<Draft> {
   const buffers = new WeakMap<Blob, ArrayBuffer>();
-  const convert = async (png: unknown) => {
+  const convert = async (png: unknown, maxBytes: number) => {
     if (!(png instanceof Blob) || png.type !== 'image/png') return png;
-    if (png.size > maxBytes) throw Error('Project PNG exceeds the 64 MiB limit.');
+    if (png.size > maxBytes) throw Error('Project PNG exceeds the ' + maxBytes / (1024 * 1024) + ' MiB limit.');
     let bytes = buffers.get(png);
     if (!bytes) {
       bytes = await png.arrayBuffer();
@@ -80,9 +86,9 @@ export function restoreRecoveryRasters(project: unknown, operation: object) {
     restored.set(operation, blobs);
   }
   const cache = blobs;
-  return mapRasters(project, async (png) => {
+  return mapRasters(project, async (png, maxBytes) => {
     if (!(png instanceof ArrayBuffer)) return png;
-    if (png.byteLength > maxBytes) throw Error('Project PNG exceeds the 64 MiB limit.');
+    if (png.byteLength > maxBytes) throw Error('Project PNG exceeds the ' + maxBytes / (1024 * 1024) + ' MiB limit.');
     let blob = cache.get(png);
     if (!blob) {
       blob = new Blob([png], { type: 'image/png' });

@@ -9,6 +9,48 @@ Prefer established, maintained libraries and browser standards to bespoke infras
 - Transformers.js handles local object segmentation; ONNX Runtime Web handles neural upscaling. Keep heavy inference in workers and preserve transferable buffers, caching and cancellation.
 - Vitest, TypeScript, Oxlint and Oxfmt are the existing quality toolchain. Prefer direct module imports in tests over extracting code from HTML strings.
 
+## Lazy retouch tools
+
+The retouch session is loaded from a same-origin module only when a retouch tool is selected. The editor reports loading or failure and does not begin a stroke or history transaction until the module is ready. Local repair and the seam algorithm remain outside the initial editor bundle; the 90,000-byte gzip gate and existing import exclusions remain unchanged.
+
+Liquify's multi-dab session retains the immutable source separately from the preview sink. It updates the displacement field across dabs, remembers touched tiles, supports reversible Before/After and Cancel, and emits only byte-changed before/after tile pairs for one enclosing history transaction. Its stroke input reuses distance-based retouch sampling, with per-dab displacement and final-segment flushing before comparison or Apply. The engine session is not yet connected to editor events, controls or history.
+
+## Canvas file drop
+
+Both editor shells use the same native viewport adapter for the visible photo import affordance. The editor shows its clickable picker after explicit blank-document creation and hides it on canvas interaction or layer rendering. A static, noninteractive status-bar cue and a dashed viewport outline persist independently of layer rendering, recovery and React status-bar remounts. Both shells load the same source-owned shell stylesheet and associate the cue with the keyboard-focusable stage. Drag feedback never intercepts pointer or drop events; the existing importer retains permission, replacement, layer and history decisions. Paint CSS consumes the vendored canonical web tokens during generation.
+
+The viewport owns file drag-and-drop; the importer retains its image decoding,
+size and layer-memory validation. A nonempty local document uses the shared
+Radix dialog styles to choose layer import or replacement; a plain white or
+transparent single layer bypasses the choice. Shared rooms accept layer imports
+only, subject to existing permissions. Cancel and failed decoding leave history
+unchanged. Successful replacements use the new Recent identity and preserve the
+previous document and its undo history, subject to the existing history budget.
+For multiple files the first replacement sets the canvas; the rest are layers.
+The import module owns a single in-flight image operation and shows an accessible,
+nonmodal indeterminate progress bar while decoding, archiving and applying it.
+Local photo import uses a 50 MP limit, up to 16384 pixels per side, and a
+bounded 100 MP layer budget. The full-resolution raster is staged before
+replacement. Local recovery and export use the same size admission; shared
+projects retain their existing limits. The larger
+[tiled large-image pipeline](../specs/paint-large-image-import.md) remains a separate requirement.
+
+## Tilt Shift
+
+The sidebar opens a layer-bound editor session. Canvas 2D previews the result
+at a bounded resolution. Three separable box passes approximate Gaussian blur
+on premultiplied pixels. A gradient keeps a sharp band and a source-atop draw
+preserves alpha. Apply prepares the next composite before replacing the layer
+canvas and recording the previous pixels in history.
+
+## Liquify
+
+The sidebar button loads the panel and the raster session on first use. The
+session edits a copy of the layer, so strokes, comparison and Cancel leave the
+document alone. Apply checks that the layer, document and selection are still
+the ones it opened, then commits one history entry. The preview owns pointer
+and keyboard strokes; the panel only reads session state and sends commands.
+
 ## Library adoption and candidates
 
 | Area                     | Library                                                                                     | Adoption criterion                                                                                                                                   |
@@ -47,6 +89,7 @@ PR #396 passed [Pages](https://github.com/workbench-soft/workbench-soft.github.i
 - `src/paint/ui/`: React/TypeScript components, accessible Radix dialogs/menus, Lucide React icons and selector-based Zustand stores for UI/session state. One authoritative editor UI; eliminate the temporary DOM ports and duplicated controls once both launch modes use the same implementation.
 - `src/paint/engine/`: canonical TypeScript engine primitives, commands and lifecycles, independent of React and accessed through typed state/effect ports. `src/paint/editor/` owns typed browser adapters and domain state. `public/paint/editor-engine.js` is generated by `scripts/build-paint-engine.mjs`; `public/paint/modules/` retains generated standalone modules and compatibility helpers. Canvas pixels, pointer-rate samples, transient gestures, worker buffers and history must not live in React component state.
 - `src/paint/collaboration/`: Yjs durable document adapter, local persistence, provider/session state and room URL helpers. Zustand is not a second durable shared document. Awareness is transient, not saved artwork.
+- Canonical engine modules MUST NOT access ambient `document` or `window`, directly, through `globalThis` aliases, or by destructuring either property; browser adapters MUST pass their owning element's `ownerDocument` and `defaultView`. This keeps embedded editors and tests in the right browser context.
 - Keep one raster engine, preserve Canvas 2D and existing drawing-core algorithms. Konva/Fabric are optional only for proven object-editing benefits; do not rewrite the compositor. Keep the same local launcher experience and existing offline project formats.
 - Prefer established libraries over bespoke infrastructure; no broad rewrite, no new public CDN startup dependencies, no duplicate application.
 
@@ -82,6 +125,10 @@ Existing code: `collaboration-raster.js` and `collaboration-region.js` generate/
 - Test both the published site and the workspace local launcher. Preserve project formats, offline workflows, undo/redo and existing user-visible behavior.
 - Measure interaction latency and memory on representative large images before replacing a hot path. Avoid unnecessary framework migrations.
 - Keep application-specific state and domain logic separate from library adapters. Add behavioral regression tests and require the existing checks and build to pass.
+
+The editor bundle resolves registered standalone engine modules to their canonical TypeScript implementations, so static imports cannot duplicate code or module-scoped state. Lazy standalone URLs and generated-module parity checks remain unchanged.
+
+The editor retains synchronous model cache keys but loads model storage only on the first asynchronous model operation. Concurrent requests share the load and a failed import can be retried.
 
 ## Module size and organization
 

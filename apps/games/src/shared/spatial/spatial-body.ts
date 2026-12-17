@@ -1,12 +1,13 @@
-import type { RigidBody, RigidBodyDesc } from '@dimforge/rapier3d-deterministic-compat';
+import type { RigidBody, RigidBodyDesc, UnitImpulseJoint } from '@dimforge/rapier3d-deterministic-compat';
 import { bodyType } from '../machine-body-contract.ts';
 import type { PartSpec } from '../machine-materials.ts';
 import { PPM } from '../machine-physics-bodies.ts';
 import { quatFromAngle } from '../machine-space.ts';
 import type { Body } from '../machine.ts';
 import type { RapierApi } from './rapier-load.ts';
+import { rotate } from './spatial-pose.ts';
 
-export type SpatialEntry = { model: Body; body: RigidBody };
+export type SpatialEntry = { model: Body; body: RigidBody; rotor?: UnitImpulseJoint; pivot?: UnitImpulseJoint };
 
 /** The rigid body of one part, the twin of the planar `createEntries` body settings. */
 export function bodyDesc(R: RapierApi, model: Body, spec: PartSpec): RigidBodyDesc {
@@ -18,12 +19,13 @@ export function bodyDesc(R: RapierApi, model: Body, spec: PartSpec): RigidBodyDe
         ? R.RigidBodyDesc.kinematicVelocityBased()
         : R.RigidBodyDesc.dynamic();
   const [x, y, z, w] = model.q ?? quatFromAngle(model.a);
+  const rotation = { x, y, z, w };
   const spin = spec.signal === 'actuator' ? 0 : type === 'kinematic' ? (spec.motor ?? 0) : model.spin;
   return desc
     .setTranslation(model.x / PPM, model.y / PPM, (model.z ?? 0) / PPM)
-    .setRotation({ x, y, z, w })
+    .setRotation(rotation)
     .setLinvel(model.vx / PPM, model.vy / PPM, 0)
-    .setAngvel({ x: 0, y: 0, z: spin })
+    .setAngvel(type === 'kinematic' ? rotate(rotation, { x: 0, y: 0, z: spin }) : { x: 0, y: 0, z: spin })
     .setLinearDamping(0.06)
     .setAngularDamping(0.12)
     .setCcdEnabled(!spec.fixed);

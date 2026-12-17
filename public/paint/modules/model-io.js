@@ -1,9 +1,9 @@
 // Generated from src/paint/engine/model-io.ts. Do not edit directly.
-import { modelCacheName } from './model-config.js';
+import { modelCacheKey, modelCacheName } from './model-config.js';
 import { readModelResponse } from './model-response.js';
 export function createModelIO(platform) {
   function modelKey(model) {
-    return platform.location.origin + '/paint/model-cache/' + model.hash + '.onnx';
+    return modelCacheKey(platform.location.origin, model);
   }
   function modelUrl(model) {
     return 'https://huggingface.co/skillsafe-ai/' + model.repo + '/resolve/main/model.onnx';

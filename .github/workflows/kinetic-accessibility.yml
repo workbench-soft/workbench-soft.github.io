@@ -96,5 +96,7 @@ jobs:
         with:
           working_directory: apps/games
       - run: mise x -- pnpm install --frozen-lockfile
+      - name: Check each rendered interaction has its own accessibility test
+        run: mise x -- pnpm a11y:coverage
       - name: Check Kinetic DOM suite inventory and run tests
         run: mise x -- pnpm a11y:focused

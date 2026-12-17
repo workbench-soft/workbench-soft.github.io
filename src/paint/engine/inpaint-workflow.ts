@@ -3,6 +3,7 @@ import { samePixels } from './pixel-blending.js';
 import { prepareInpaintRegion, renderInpaintPatch } from './inpaint-region.js';
 import type { generateInpaintRegion } from './inpaint-generation.js';
 import type { InpaintGenerationPorts } from './inpaint-generation-types.js';
+import type { InpaintReview } from './inpaint-preview.js';
 type Options = {
   mode: string;
   prompt: string;
@@ -11,7 +12,7 @@ type Options = {
   geminiAvailable: boolean;
   local: boolean;
 };
-type Document<L> = { activeId: number; layers: readonly L[]; width: number; height: number };
+type ProjectDocument<L> = { activeId: number; layers: readonly L[]; width: number; height: number };
 type Snapshot<S> = {
   state: S;
   pixels: ImageData;
@@ -20,14 +21,9 @@ type Snapshot<S> = {
   mask: CanvasImageSource;
   coverage: Uint8ClampedArray;
 };
-export type InpaintReview = {
-  original: ImageData;
-  result: ImageData;
-  bounds: { left: number; top: number; width: number; height: number };
-  signal: AbortSignal;
-};
-type Ports<L, S extends Document<L>> = {
+type Ports<L, S extends ProjectDocument<L>> = {
   busy(): boolean;
+  ownerDocument: Document;
   hasSelection(): boolean;
   request: Parameters<typeof createInpaintRequest>[0];
   status(message: string): void;
@@ -42,7 +38,7 @@ type Ports<L, S extends Document<L>> = {
   complete(gemini: boolean): void;
 };
 
-export async function runInpaint<L, S extends Document<L>>(options: Options, ports: Ports<L, S>) {
+export async function runInpaint<L, S extends ProjectDocument<L>>(options: Options, ports: Ports<L, S>) {
   if (ports.busy() || options.disabled) return;
   if (!ports.hasSelection()) {
     ports.status('Paint a mask first.');
@@ -83,6 +79,7 @@ export async function runInpaint<L, S extends Document<L>>(options: Options, por
       result: patch,
       bounds: region.bounds,
       signal: request.signal,
+      ownerDocument: ports.ownerDocument,
     });
     if (!accepted || !request.current()) return;
     assertInpaintTarget(

@@ -31,7 +31,7 @@
     "tools": {
       "title": "Outils en ligne gratuits",
       "intro": "Des outils pratiques de Workbench Soft dans votre navigateur. Aucune installation nécessaire.",
-      "paintDescription": "Dessinez et retouchez vos images avec des pinceaux, des formes, des sélections, une baguette magique et un tampon de duplication à bords doux. Vos images restent sur votre appareil.",
+      "paintDescription": "Dessinez et retouchez vos images avec des pinceaux, des formes, des sélections, une baguette magique et un tampon de duplication à bords doux. Vos images restent sur votre appareil. Les commandes de la fenêtre flottante facultative ne se chargent qu'à la demande. Photos locales jusqu’à 50 Mpx, dont les JPEG du Nikon D850.",
       "openPaint": "Ouvrir Paint"
     },
     "hero": {
@@ -247,7 +247,7 @@
             ],
             [
               "Ranger",
-              "Des cartes étape par étape trient les photos du téléphone, les déplacent dans des dossiers datés sur le NAS et libèrent le téléphone."
+              "Des cartes étape par étape trient les photos du téléphone, les déplacent dans des dossiers datés sur le NAS et libèrent le téléphone. Sur Android, les cartes de tri et de transfert affichent l’étape en cours, le nombre de fichiers et le résultat. Le téléphone est vérifié à nouveau avant le transfert."
             ],
             [
               "Import depuis Google Photos",
@@ -255,7 +255,7 @@
             ],
             [
               "Trier sur le NAS",
-              "Les fichiers choisis sur le NAS reçoivent leur nom et leur dossier datés, sur le NAS et dans l’index à la fois."
+              "Les fichiers choisis sur le NAS reçoivent leur nom et leur dossier datés, sur le NAS et dans l’index à la fois. Pendant le tri, la carte indique les dossiers traités. Dans la vérification, l’ancien chemin est rouge et le nouveau vert. Le tri d’un mois regroupe les dossiers comme 2025/5 et 2025/05 dans 2025/05."
             ],
             [
               "Visionneuse",
@@ -501,7 +501,7 @@
             ["Hey Guitar", "« Hey Guitar, play Metallica One. » L’app répond « Listening » et le joue."],
             [
               "Enregistrement MIDI",
-              "Enregistre les notes et accords que vous jouez. Les notes jouées par l’app restent hors de la prise."
+              "Enregistre les notes et accords que vous jouez. Les notes jouées par l’app restent hors de la prise. Touchez le bouton de guitare dédié près des commandes de lecture pour enregistrer une vraie guitare via le microphone et reconnaître les accords à l’arrêt."
             ],
             ["Looper", "De courtes boucles sur plusieurs canaux jouent ensemble."],
             [
@@ -515,7 +515,7 @@
             ["Vue tablature", "Une piste en tablature façon Guitar Pro, avec une tête de lecture qui suit le morceau."],
             [
               "Grille d’accords",
-              "Les noms d’accords dans des mesures qui s’allument avec la chanson. Collez des paroles avec accords, et elles se calent sur la chanson."
+              "Les noms d’accords dans des mesures qui s’allument avec la chanson. Collez des paroles avec accords, et elles se calent sur la chanson. Pour les enregistrements studio identifiés, les paroles horodatées disponibles sont prioritaires ; les accords suivent la tablature en cours de lecture. Dans les tablatures fingerstyle, la mélodie aiguë de la guitare peut indiquer sur quelle syllabe chantée placer chaque changement."
             ],
             [
               "Import de morceaux",
@@ -533,12 +533,16 @@
             ],
             ["Export MIDI", "Les fichiers se téléchargent, ou partent par le menu de partage."],
             [
+              "Gratuit et Pro",
+              "Jouez les morceaux intégrés, lisez les paroles et les tablatures et utilisez l’accordeur gratuitement. Toutes les fonctionnalités sont disponibles sur le web."
+            ],
+            [
               "Guitar Upscale Pro",
               "Un achat Google Play ouvre l’enregistrement, le looper, l’import et la recherche de morceaux et les habillages sur Android, et retire les publicités. Sur le Web, toutes les fonctions sont ouvertes."
             ],
             [
               "Installation et hors ligne",
-              "Une PWA qui s’ouvre en plein écran en paysage. L’APK Android se met à jour seul."
+              "Une PWA en plein écran avec paroles en portrait et jeu en paysage. L'APK Android se met à jour automatiquement."
             ],
             [
               "App iPhone",
@@ -547,7 +551,7 @@
             ["Disposition", "Le manche prend tout l'écran, et les panneaux flottent sur ses coins."],
             [
               "Panneau de lecture",
-              "Joue ce qui est chargé, avance pas à pas, mélange les morceaux et les enregistre. Le panneau d’accords montre un diagramme de doigté au-dessus de chaque accord. Un lien ?song=, ou une autre app comme Lumiere Player, ouvre une chanson."
+              "Joue ce qui est chargé, avance pas à pas, mélange les morceaux et les enregistre. Le panneau d’accords montre un diagramme de doigté au-dessus de chaque accord. Un lien ?song=, ou une autre app comme Lumiere Player, ouvre une chanson. Touchez le bouton de volume pour ouvrir un curseur vertical avec des commandes de coupure du son et de fermeture. Passez des paroles en portrait aux diagrammes d’accords en paysage sans redémarrer la chanson. En paysage, les commandes essentielles restent visibles et les autres sont accessibles d’un geste. Choisissez Rotation auto dans les paroles en plein écran pour suivre l’orientation de l’écran, y compris à l’envers si elle est prise en charge. Dans les paroles en plein écran, maintenez le bouton d’orientation enfoncé pour choisir Rotation auto, Paysage ou Portrait."
             ],
             ["Modes Easy et Pro", "Easy ne joue que les accords, pour qu'un débutant gratte avec."],
             [
@@ -946,7 +950,7 @@
             ],
             [
               "Mixeur audio de Kinetic",
-              "Réglez séparément le volume général, les effets et la musique, avec un aperçu discret et une nouvelle tentative en cas d’erreur. Le son démarre coupé, attend un geste et reste propre à chaque joueur."
+              "Chacune des cinq campagnes a sa propre liste de lecture parmi 48 enregistrements. Le menu et l’atelier libre conservent leurs listes. La note et le curseur permettent de couper la musique ou de régler son volume."
             ],
             [
               "Embrayages à friction de Kinetic",
@@ -959,6 +963,10 @@
             [
               "Groupes enregistrés dans Kinetic",
               "Faites un clic droit sur les pièces sélectionnées pour les grouper ou les dégrouper. Déplacez le groupe ou modifiez une pièce à la fois. Les groupes sont enregistrés avec l’atelier."
+            ],
+            [
+              "Mondes 2D et 3D de Kinetic",
+              "Choisissez un atelier 2D ou 3D séparé. Les badges indiquent la physique des missions et campagnes ; Dans la profondeur ne contient que des missions spatiales. Faites glisser la poignée X, Y ou Z d’une pièce 3D sélectionnée pour la déplacer sur un axe. Reliez des relais temporisés à délai fixe ou réglable en 3D ; les instantanés de simulation conservent le compte à rebours. Les bascules SET/RESET maintiennent la sortie activée jusqu’à la réinitialisation. Un bouton à impulsion émet six pas au niveau haut par pression et conserve les impulsions en attente dans les instantanés. Les convoyeurs déplacent les objets en 3D selon leur orientation. Les registres retardent un signal d’un pas de simulation. L’horloge et les circuits à mémoire utilisent le même pas fixe en 3D. Contrôlez les roues motorisées et les champs compatibles par des signaux en 3D. Orientez la plateforme à sens unique pour choisir la face qui porte la charge. Reliez le laser et les récepteurs optiques en 3D. Commandez par signal les axes des engrenages et poulies motorisés en 3D. Engrenez des roues et reliez des poulies par une courroie ouverte sur des axes parallèles en 3D. Les embrayages commandés par signal accouplent et libèrent les courroies. Les embrayages à friction légers et lourds patinent en cas de surcharge. Les panneaux à impact et les interrupteurs à bascule lestés émettent un signal quand une charge fait basculer leur bras long en 3D."
             ]
           ]
         }
@@ -997,7 +1005,10 @@
               "S’active au premier lancement, avec un interrupteur dans le menu de l’icône."
             ],
             ["Fichier de réglages", "Apps exclues et mots à garder, dans un seul fichier TOML."],
-            ["Continuer un mot", "Les lettres ajoutées comptent comme la suite du mot, dans sa langue."],
+            [
+              "Continuer un mot",
+              "Les lettres ajoutées à un mot comptent comme sa suite, dans sa langue. Sous Windows, le mot est aussi récupéré si un éditeur dynamique recrée le champ pendant la saisie ; le texte avant le curseur le confirme."
+            ],
             [
               "L'icône",
               "Un А et un Я bleu marine sur une carte holographique, sur l'exe, les raccourcis et les Paramètres."
@@ -1652,7 +1663,10 @@
               "Portrait",
               "Ce que vous touchez reste net, proche ou à 10 m, personne ou objet. Le reste devient doux, un curseur règle le flou."
             ],
-            ["Mini", "Un effet maquette tilt shift en photo et en vidéo, avec le flou dans l’aperçu en direct."],
+            [
+              "Mini",
+              "Touchez la photo ou la vidéo pour placer la bande nette. Le flou augmente progressivement au-dessus et au-dessous pour donner un effet maquette."
+            ],
             [
               "Macro",
               "Un insecte ou une goutte à 2 ou 3 cm, aussi grand que le téléphone le permet, avec la largeur du cadre en mm."
@@ -2019,7 +2033,7 @@
           "features": [
             [
               "Dossiers et lecture directe",
-              "S’ouvre directement sur l’arbre des dossiers du téléphone, des clés USB et du NAS, et lit un fichier sans réglage ni analyse. Le fichier en cours reste surligné pendant la navigation. Un fichier ouvert depuis l’Explorateur ou le Finder déplie ses dossiers et fait défiler la liste jusqu’au fichier. En cours dans la barre de lecture ramène au morceau actuel. Chaque nouveau morceau ouvre ses dossiers et fait défiler la liste jusqu’à sa ligne. La pause et la reprise gardent la position de défilement."
+              "S’ouvre directement sur l’arbre des dossiers du téléphone, des clés USB et du NAS, et lit un fichier sans réglage ni analyse. Le fichier en cours reste surligné pendant la navigation. Un fichier ouvert depuis l’Explorateur ou le Finder déplie ses dossiers et fait défiler la liste jusqu’au fichier. En cours dans la barre de lecture ramène au morceau actuel. Chaque nouveau morceau ouvre ses dossiers et fait défiler la liste jusqu’à sa ligne. La pause et la reprise gardent la position de défilement. Dans la prochaine version, les réglages permettent de replier l’arborescence aux sources et de restaurer les dossiers précédemment ouverts, même après un redémarrage. La lecture continue ; l’ouverture automatique lors du changement de titre attend la restauration. Dans la prochaine version, la recherche du morceau en cours actualise la liste des fichiers si nécessaire. Sur iPhone, l’écran Musique affiche aussi un morceau ouvert hors de la bibliothèque et permet de le retrouver sans relancer la lecture."
             ],
             [
               "Bibliothèque facultative et recherche du NAS",
@@ -2027,7 +2041,10 @@
             ],
             ["Reprise", "Chaque fichier garde sa position, et la liste montre où vous en êtes."],
             ["Sous-titres et audio", "Pistes intégrées et fichiers du même dossier, cyrillique compris."],
-            ["Commandes", "Sauter de 10 ou 30 secondes, changer la vitesse, aléatoire et répétition."],
+            [
+              "Commandes",
+              "Des boutons libellés de saut de 5, 10 et 30 secondes sont distincts de la navigation entre chapitres et livres. Le passage au chapitre ou au livre précédent/suivant demande confirmation ; les sauts temporels sont immédiats. La vitesse, le mode aléatoire, la répétition et le volume local du lecteur sont mémorisés séparément du volume système."
+            ],
             ["Mises à jour", "Trouve les nouvelles versions sur GitHub au lancement ou dans Mises à jour."],
             ["Publicité", "Une bannière sur l'accueil, avec un déblocage unique dans la version Play."],
             ["Langues", "En 9 langues, selon le téléphone ou le navigateur."],
@@ -2037,7 +2054,7 @@
             ],
             [
               "Boutons du lecteur",
-              "Les commandes compactes laissent plus de place au film. Les actions secondaires sont dans …, avec les boutons épinglés et leur ordre enregistrés. Bas passe à la rangée suivante et masque le panneau depuis la dernière rangée."
+              "Les commandes compactes laissent plus de place au film. Les actions secondaires sont dans …, avec les boutons épinglés et leur ordre enregistrés. Bas passe à la rangée suivante et masque le panneau depuis la dernière rangée. Le menu s’ouvre près de son bouton et se ferme avec X, Retour/Échap ou un clic ou appui extérieur. Seules les actions absentes de la barre y figurent. Épingler un bouton le retire du menu, le désépingler l’y remet. Lorsque les commandes du film sont masquées, appuyez sur OK sur la télécommande ou sur Entrée pour mettre en pause ou reprendre la lecture. Le bouton Retour apparaît dans les commandes en pause. Ce bouton et la touche Retour de la télécommande ramènent à la liste."
             ],
             [
               "Ignorer les sponsors",
@@ -2057,7 +2074,7 @@
             ],
             [
               "Lecteur de musique",
-              "Artistes et Titres sont sur l’écran d’accueil, à côté des disques. La barre du lecteur reste sur chaque écran sauf la vidéo, avec un fil d’Ariane et un tri par artiste. Les titres live sont ignorés, par défaut."
+              "Artistes et Titres sont sur l’écran d’accueil, à côté des disques. La barre du lecteur reste sur chaque écran sauf la vidéo, avec un fil d’Ariane et un tri par artiste. Les titres live sont ignorés, par défaut. Sur Android, la musique se met en pause lorsqu’une capture du microphone est détectée et reprend après la fin de la capture et de la perte temporaire de focus audio, sauf si vous l’avez mise en pause."
             ],
             [
               "MusicBrainz et YouTube",
@@ -2065,7 +2082,7 @@
             ],
             [
               "Livres audio",
-              "Les dossiers de livres par auteur, chacun avec sa couverture et sa progression. Un livre reprend là où il s'est arrêté, un peu avant après une pause. Après un saut par erreur, le chapitre reprend au même endroit."
+              "Chaque livre s’ouvre dans un lecteur dédié avec sa couverture, sa liste de chapitres et sa progression totale. Les marqueurs intégrés sont utilisés s’ils existent ; sinon, chaque fichier audio constitue un chapitre. La barre du chapitre permet de se déplacer uniquement dans le chapitre courant ; la barre du livre affiche seulement la progression totale. Les changements de chapitre ou de livre demandent confirmation ; la lecture reprend à la position enregistrée. Sur Android et Google TV, les marqueurs détectés tardivement mettent à jour la liste sans relancer la lecture. Sur Android, Google TV, webOS et ordinateur, sélectionner l’unique ligne du chapitre courant ne ramène pas le livre au début."
             ],
             [
               "Vidéothèque",
@@ -2133,11 +2150,23 @@
             ],
             [
               "Quatre destinations et filtre de contenu",
-              "Récents / Reprendre, Favoris, Appareils et Bibliothèque restent visibles. Filtrez films, séries, dessins animés, musique ou livres audio indépendamment de la destination ; Retour depuis une racine ramène aux récents."
+              "Récents / Reprendre, Favoris, Appareils et Bibliothèque restent visibles. Filtrez films, séries, dessins animés, musique ou livres audio indépendamment de la destination ; Retour depuis une racine ramène aux récents. Les sélecteurs de destination et de type de contenu sont des commandes distinctes, bordées et visiblement espacées."
             ],
             [
               "Recherche dans le média avec un casque",
-              "Les commandes Bluetooth Suivant et Précédent changent de piste en musique et déplacent la lecture dans les films et les livres audio. En mode Auto, un appui fait un saut de 5 secondes. Le saut augmente si l’appareil transmet un appui prolongé. Le mode Auto et les pas de 5, 10 ou 30 secondes se règlent directement dans « Autres actions »."
+              "Suivant et Précédent via Bluetooth ou le système changent de morceau une fois par appui en musique et déplacent la lecture dans les livres audio et les films. Avance et retour rapides déplacent toujours la lecture. En mode Auto, un appui fait un saut de 5 secondes. Le saut augmente si l’appareil transmet un appui prolongé. Le mode Auto et les pas de 5, 10 ou 30 secondes se règlent directement dans « Autres actions »."
+            ],
+            [
+              "Menus contextuels des éléments multimédias",
+              "Ouvrez Plus d’actions sur une ligne multimédia, ou utilisez le clic droit, un appui long ou Maj+F10. Lire reprend la même action que la ligne. Propriétés affiche l’emplacement du fichier sélectionné ; Copier le chemin est proposé lorsque la plateforme le permet. Les lignes musicales proposent la file d’attente et les favoris ; les dossiers conservent Tout lire et Lecture aléatoire, et les éléments récents peuvent être retirés de l’historique sans supprimer le fichier. Sous Windows et macOS, Afficher dans le gestionnaire de fichiers ouvre le fichier sélectionné dans l’Explorateur ou le Finder."
+            ],
+            [
+              "Zone de notification Windows",
+              "L’icône Lumiere reste dans la zone de notification Windows lorsque la fenêtre est fermée, afin que la lecture continue. Un clic bascule la lecture ; son menu permet de rouvrir la fenêtre ou de quitter l’application. Si Windows place l’icône dans la zone des icônes masquées, faites-la glisser près de l’horloge."
+            ],
+            [
+              "Application iPhone",
+              "Lumiere fonctionne sur iPhone avec iOS 17 ou version ultérieure. Les onglets Films, Musique et Livres audio parcourent les médias locaux du dossier de l’app dans Fichiers et des dossiers ajoutés depuis Fichiers. La lecture reprend à la position enregistrée, avec commandes sur l’écran verrouillé, commandes vocales et Hey Lumi en option ; Pro maintient la voix après sept jours gratuits."
             ]
           ]
         }

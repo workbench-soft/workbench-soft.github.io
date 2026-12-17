@@ -1,0 +1,41 @@
+.part-example {
+  display: grid;
+  gap: var(--wbs-layout-control-gap);
+  min-width: 0;
+  margin: 0;
+  padding: var(--wbs-layout-panel-padding-minimum);
+  border: var(--wbs-border-default) solid var(--wbs-color-border);
+  border-radius: var(--wbs-radius-panel);
+  background: var(--wbs-color-raised);
+}
+.part-example figcaption {
+  font-size: var(--wbs-typography-label-size);
+  line-height: var(--wbs-typography-label-line-height);
+  font-weight: var(--wbs-weight-semibold);
+}
+.part-example > svg {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 5 / 4;
+  background-color: var(--wbs-color-canvas);
+  background-image: radial-gradient(var(--wbs-color-border) 0.5px, transparent 0.5px);
+  background-size: var(--wbs-spacing-md) var(--wbs-spacing-md);
+  border-radius: var(--wbs-radius-control);
+  overflow: hidden;
+}
+.part-example-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--wbs-layout-control-gap);
+}
+.part-example-actions button {
+  min-height: var(--wbs-size-control-minimum);
+  min-width: 0;
+  font-size: var(--wbs-typography-heading-small-size);
+}
+@media (forced-colors: active) {
+  .part-example > svg {
+    forced-color-adjust: none;
+  }
+}

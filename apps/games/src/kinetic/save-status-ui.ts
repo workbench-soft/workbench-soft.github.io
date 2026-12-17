@@ -36,4 +36,5 @@ export function showSaveStatus(s: EditorState, status: Status, queued = 0) {
   updateLinkPicker(s);
   updateTransport(s);
   updateTutorial(s);
+  s.invalidate();
 }

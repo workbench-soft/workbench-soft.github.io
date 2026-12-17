@@ -1,3 +1,4 @@
+import { openFreeWorkshop } from './kinetic-free-workshop-fixture.ts';
 import { selectPart } from './kinetic-panel-smoke-support.ts';
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
@@ -19,12 +20,7 @@ export async function pneumaticSmoke(a: Page, b: Page, checkAccelerated3D = true
   const originals = [a.url(), b.url()];
   const { positions, stop } = watchPositions(b);
   try {
-    await a.getByRole('button', { name: 'New private workshop' }).click();
-    await a.waitForURL((url) => url.searchParams.get('room')?.startsWith('p-') === true);
-    await connected(a);
-    a.once('dialog', (dialog) => void dialog.accept());
-    await a.locator('#level').selectOption('-1');
-    await a.waitForFunction(() => (document.getElementById('level') as HTMLSelectElement).value === '-1');
+    await openFreeWorkshop(a);
     await clearWorkshop(a);
     const supply = await place(a, 'airCompressor', 'Air compressor', 120, 220);
     assert.match((await a.locator('#part-properties').textContent()) ?? '', /120 kPa/);
@@ -43,8 +39,10 @@ export async function pneumaticSmoke(a: Page, b: Page, checkAccelerated3D = true
     await b.goto(await a.getByLabel('Invitation link').inputValue());
     await connected(b);
     await selectPart(b, source);
-    for (const id of ['part-setting', 'play', 'pause', 'reset', 'connect-selected', 'delete'])
+    for (const id of ['part-setting', 'play', 'reset', 'connect-selected', 'delete'])
       assert.equal(await b.locator('#' + id).isDisabled(), true, 'Viewer cannot use ' + id);
+    // Compact transport renders the pause button only while running.
+    if (await b.locator('#pause').count()) assert.equal(await b.locator('#pause').isDisabled(), true);
     if (checkAccelerated3D) {
       for (const page of [a, b]) {
         if ((await page.locator('#orbit').getAttribute('aria-pressed')) !== 'true') {
@@ -59,6 +57,7 @@ export async function pneumaticSmoke(a: Page, b: Page, checkAccelerated3D = true
     await selectPart(b, piston);
     await a.locator('#play').click();
     await Promise.all([waitForPhase(a, 'RUNNING'), waitForPhase(b, 'RUNNING')]);
+    assert.equal(await b.locator('#pause').isDisabled(), true, 'Viewer cannot pause a running simulation');
     await pressure(b, 0);
     await switchTo(a, true);
     await pressure(b, 120);

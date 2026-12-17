@@ -1,4 +1,5 @@
 import type { Body } from '../src/shared/machine.ts';
+import type { DeliveryCheck } from '../src/shared/machine-delivery-checks.ts';
 import { drainImpact } from '../src/shared/machine-impacts.ts';
 import { machineSoundFrame } from '../src/shared/machine-sound-frame.ts';
 import { fitSoundFrame } from '../src/shared/machine-sound-budget.ts';
@@ -14,6 +15,7 @@ type Outcome = {
   won: boolean;
   progress: number[];
   signals: string[];
+  deliveryChecks?: readonly DeliveryCheck[];
   impact?: number;
   audio?: MachineSoundFrame;
   marks?: Marks;

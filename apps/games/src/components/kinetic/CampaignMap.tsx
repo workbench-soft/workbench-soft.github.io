@@ -1,3 +1,4 @@
+import { SpaceBadge } from './SpaceBadge.tsx';
 import { srOnly } from './sr-only.ts';
 import { chapterSummaries, lastCampaignMission } from '../../kinetic/campaign-map-model.ts';
 import type { CampaignRecord } from '../../kinetic/campaign-notebook-record.ts';
@@ -71,13 +72,15 @@ export function CampaignMap(props: Props) {
               onClick={() => props.onSelect(String(row.id))}
             >
               <span class="campaign-chapter-label" style={srOnly}>
-                {fill(t.chapter, values)}
+                {fill(t.chapter, values)} · {row.dimension}
               </span>
               <ChapterArt id={row.id} />
               <span class="campaign-map-number" aria-hidden="true">
                 {number}
               </span>
-              <strong aria-hidden="true">{title}</strong>
+              <strong aria-hidden="true">
+                {title} <SpaceBadge dimension={row.dimension} />
+              </strong>
               <small aria-hidden="true">
                 {difficultyRange(t, row.easiest, row.hardest)} · {fill(t.minutes, { minutes: row.minutes })}
               </small>

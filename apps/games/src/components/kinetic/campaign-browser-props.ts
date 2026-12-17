@@ -10,11 +10,12 @@ export type CampaignBrowserProps = {
   completed: number[];
   roomHistory?: RoomCampaignHistory;
   roomConnected?: boolean;
-  profileEligible?: boolean;
   records: CampaignRecord[];
   projects: RecentProject[];
-  status: string;
-  onChoose: (id: number) => void;
+  progressState: 'loading' | 'stored' | 'partial';
+  onChoose: (id: number) => boolean;
+  onPlayCampaign: (id: number, current: () => boolean) => Promise<boolean>;
+  onReplayCurrent?: () => void;
   onOpen: (room: string) => void;
   onBackups: () => void;
   onSnapshot?: () => Blueprint | undefined;

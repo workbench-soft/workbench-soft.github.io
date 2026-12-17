@@ -8,15 +8,10 @@ import { historyCommit, historySaved } from './kinetic-history-support.ts';
 import { fragmentDelete } from './kinetic-fragment-support.ts';
 
 export async function emptyFragmentWorkshop(page: Page, watches: HistoryWatch[]) {
-  await openPanel(page, 'inspector');
-  if (historyState(watches[0]).level !== -1) {
-    page.once('dialog', (dialog) => void dialog.accept());
-    await page.locator('#level').selectOption('-1');
-    await until(
-      () => watches.every((watch) => historyState(watch).level === -1),
-      'The free workshop reaches every peer',
-    );
-  }
+  await until(
+    () => watches.every((watch) => watch.states.at(-1)?.level === -1),
+    'The free workshop reaches every peer',
+  );
   const ids = historyState(watches[0]).design.parts.map((part) => part.id);
   if (ids.length) await fragmentDelete(page, watches, ids);
   await openPanel(page, 'inspector');
@@ -24,10 +19,22 @@ export async function emptyFragmentWorkshop(page: Page, watches: HistoryWatch[])
   await page.locator('#mechanical-snap').uncheck();
 }
 
-export async function fragmentPlace(page: Page, watches: HistoryWatch[], kind: Kind, x: number, y: number) {
+export async function fragmentPlace(
+  page: Page,
+  watches: HistoryWatch[],
+  kind: Kind,
+  x: number,
+  y: number,
+  angle?: number,
+) {
   await historySaved(page);
   await openPanel(page, 'library');
-  await page.locator('[data-kind="' + kind + '"]').click();
+  const tile = page.locator('[data-kind="' + kind + '"]');
+  const expand = page.locator('#expand-library[aria-expanded="false"]');
+  if (!(await tile.isVisible()) && (await expand.isVisible())) await expand.click();
+  const collection = page.getByRole('combobox', { name: 'Part collection' });
+  if (!(await tile.isVisible()) && (await collection.isVisible())) await collection.selectOption('all');
+  await tile.click();
   await openPanel(page, 'inspector');
   const placed = await historyCommit(page, watches, () => page.locator('#place-center').click(), undefined, 'put');
   const part = placed.after.design.parts.find((item) => !placed.before.design.parts.some((old) => old.id === item.id));
@@ -37,13 +44,16 @@ export async function fragmentPlace(page: Page, watches: HistoryWatch[], kind: K
   if ((await precise.getAttribute('open')) === null) await precise.locator('summary').click();
   await page.locator('#precise-x').fill(String(x));
   await page.locator('#precise-y').fill(String(y));
+  const degrees = angle === undefined ? undefined : (angle * 180) / Math.PI;
+  if (degrees !== undefined) await page.locator('#precise-angle').fill(String(degrees));
+  const a = degrees === undefined ? part.a : (degrees * Math.PI) / 180;
   await historyCommit(
     page,
     watches,
     () => page.locator('#apply-pose').click(),
     {
       ...placed.after.design,
-      parts: placed.after.design.parts.map((item) => (item.id === part.id ? { ...item, x, y } : item)),
+      parts: placed.after.design.parts.map((item) => (item.id === part.id ? { ...item, x, y, a } : item)),
     },
     'edit',
   );

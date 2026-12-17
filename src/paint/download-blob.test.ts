@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { downloadBlob } from './engine/download-blob';
+import { downloadBlob } from './editor/download-blob';
 
 afterEach(() => {
   vi.useRealTimers();
@@ -20,11 +20,14 @@ describe('Paint download URL ownership', () => {
       }),
     };
     const createElement = vi.fn(() => link);
-    vi.stubGlobal('document', { createElement });
+    const ownerDocument = {
+      createElement,
+      defaultView: { URL, setTimeout },
+    } as unknown as Document;
     const blob = new Blob(['pixels'], { type: 'image/png' });
     const attempt = () => {
       try {
-        downloadBlob(blob, 'artwork.png');
+        downloadBlob(blob, 'artwork.png', ownerDocument);
         return undefined;
       } catch (error) {
         return (error as Error).message;

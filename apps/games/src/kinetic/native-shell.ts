@@ -11,6 +11,23 @@ export function handleBack(canGoBack: boolean, doc: Document = document) {
     else open.close();
     return 'dialog';
   }
+  const compact = doc.querySelector('.studio-layout[data-layout="compact"]');
+  const close = compact?.querySelector<HTMLButtonElement>('.editor-panel:not([hidden]) button[id^="close-"]');
+  if (close && close.getClientRects().length) {
+    close.click();
+    return 'panel';
+  }
+  if (doc.defaultView?.dispatchEvent(new Event('kinetic-cancel-edit', { cancelable: true })) === false) return 'edit';
+  const home = doc.getElementById('kinetic-home');
+  if (home instanceof HTMLAnchorElement) {
+    home.click();
+    return 'menu';
+  }
+  if (doc.getElementById('kinetic-main-menu') && location.hash) {
+    history.replaceState(null, '', location.pathname + location.search);
+    window.dispatchEvent(new Event('popstate'));
+    return 'section';
+  }
   if (canGoBack) history.back();
   else location.assign(BASE + '/');
   return canGoBack ? 'back' : 'home';

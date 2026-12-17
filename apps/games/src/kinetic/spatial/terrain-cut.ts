@@ -1,6 +1,7 @@
 import { getLevel } from '../../shared/machine-levels.ts';
 import { resolveTerrain } from '../../shared/machine-terrain-resolve.ts';
-import { cutTerrain } from '../gpu-terrain.ts';
+import type { TerrainView } from '../gpu-terrain.ts';
+import { doorPosition } from '../../shared/machine-terrain-door-pose.ts';
 import type { EditorState } from '../state.ts';
 import { CUT_OPACITY, occluders } from './depth-cues.ts';
 import type { Solid } from './solid.ts';
@@ -15,11 +16,24 @@ export function runningFocus(s: EditorState): Solid | null {
   return ball ? partSolid(ball) : null;
 }
 
-/** Walls between the eye and the focus turn see-through, like the parts the S3D05 cut skips. */
-export function cutWalls(s: EditorState, eye: Vec3, focus: Solid | null) {
-  if (!s.scene) return;
+/** Live terrain boxes shared by the cutaway and projected circuit labels. */
+export function spatialTerrainSolids(s: Pick<EditorState, 'level' | 'signals'>) {
   const level = getLevel(s.level);
-  const walls = level && focus ? resolveTerrain(level).terrain.map(wallSolid) : [];
+  if (!level) return [];
+  return resolveTerrain(level).terrain.map((piece) => {
+    const wall = wallSolid(piece);
+    if (piece.door) wall.center = doorPosition(piece, s.signals.has(piece.door.signalFrom) ? 1 : 0);
+    return wall;
+  });
+}
+
+/** The complete terrain input for one spatial frame, including the live door poses. */
+export function spatialTerrainView(
+  s: Pick<EditorState, 'level' | 'signals'>,
+  eye: Vec3,
+  focus: Solid | null,
+): TerrainView {
+  const walls = focus ? spatialTerrainSolids(s) : [];
   const ids = focus ? occluders(eye, focus.center, walls, new Set()) : [];
-  cutTerrain(s.scene.scene, new Set(ids), CUT_OPACITY);
+  return { level: s.level, signals: s.signals, terrainCut: { ids: new Set(ids), opacity: CUT_OPACITY } };
 }

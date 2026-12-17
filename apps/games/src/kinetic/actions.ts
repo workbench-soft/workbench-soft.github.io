@@ -13,6 +13,9 @@ import { performArrangement } from './arrange-actions.ts';
 import { localRoom } from './local-route.ts';
 import { policyBlock } from './room-policy-state.ts';
 import { workshopActionsCopy } from './workshop-actions-copy.ts';
+import { constructionNotice } from './planar-placement-guard.ts';
+import { clearCopyParts } from '../shared/machine-copy-placement.ts';
+import { editNoticesCopy } from './edit-notices-copy.ts';
 
 const bound = (v: number) => Math.max(-WORLD, Math.min(WORLD, v));
 
@@ -25,6 +28,8 @@ function sendPoseStep(s: EditorState, base: Part, part: Part) {
     updateFeedback('notice', workshopActionsCopy().poseLimit);
     return;
   }
+  const blocked = constructionNotice(s, [part]);
+  if (blocked) return updateFeedback('notice', blocked);
   s.send({ t: 'edit', base, part });
 }
 
@@ -54,16 +59,22 @@ export function duplicate(s: EditorState) {
   if (selectionCount(s) > 1) return void performGroupAction(s, 'duplicate');
   const p = s.design.parts.find((item) => item.id === s.selected);
   if (p && !locked(p.id) && canEditScene(s) && canAddPart(s.design.parts, s.level, p.kind)) {
-    const part = { ...p, id: crypto.randomUUID(), x: p.x + 24, y: p.y + 24 };
+    const copies = clearCopyParts(s.design, [{ ...p, id: crypto.randomUUID(), x: p.x + 24, y: p.y + 24 }]);
+    const part = copies?.[0];
+    if (!part) return updateFeedback('notice', editNoticesCopy().noFit);
     if (s.send({ t: 'put', part })) selectOnly(s, part.id);
   }
 }
 
 export function chooseLevel(s: EditorState, next: number) {
-  if (!isLevel(next) || next === s.level || s.member?.role === 'viewer') return;
+  // Start a free workshop from the main menu, never by replacing a mission.
+  if (next === -1 || !isLevel(next) || next === s.level || s.member?.role === 'viewer') return false;
   const blocked = policyBlock(s, 'mission');
-  if (blocked) return updateFeedback('notice', blocked);
+  if (blocked) {
+    updateFeedback('notice', blocked);
+    return false;
+  }
   const message = workshopActionsCopy()[localRoom(s.room) ? 'newMissionLocal' : 'newMissionShared'];
-  if (!s.connected || !confirm(message)) return;
-  s.send({ t: 'level', level: next });
+  if (!s.connected || !confirm(message)) return false;
+  return s.send({ t: 'level', level: next });
 }

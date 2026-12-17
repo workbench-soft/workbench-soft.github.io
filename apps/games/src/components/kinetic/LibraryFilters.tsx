@@ -16,6 +16,15 @@ export function LibraryFiltersView(props: ViewProps) {
   const { filter, scope, onFilter, onScope, expanded, setExpanded } = props;
   const copy = libraryOptionsCopy();
   const find = libraryCopy();
+  if (props.mobileCatalogue !== undefined)
+    return (
+      <div class="library-filter">
+        <LibrarySearch filter={filter} onFilter={onFilter} compact />
+        <div id="library-options" hidden={!props.mobileCatalogue}>
+          <LibraryOptions {...props} />
+        </div>
+      </div>
+    );
   const basic = scope === 'basics';
   const collapsible = basic || !!props.compactOptions;
   return (

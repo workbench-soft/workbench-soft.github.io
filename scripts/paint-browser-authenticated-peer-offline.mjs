@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { digest, draw } from './paint-browser-collaboration-utils.mjs';
-import { waitRoomPixels, waitRoomSaved } from './paint-browser-authenticated-ui.mjs';
+import { waitRoomSaved } from './paint-browser-authenticated-ui.mjs';
+import { waitRoomPixels } from './paint-browser-authenticated-pixels.mjs';
 import { captureStrokeRaster, expectedStrokeMerge, rasterDigest } from './paint-browser-stroke-merge.mjs';
 
 // Separate browser contexts keep the online peer connected while the editor goes offline.

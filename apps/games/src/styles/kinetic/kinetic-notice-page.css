@@ -1,0 +1,32 @@
+.kinetic-notice-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  height: auto;
+  overflow: auto;
+}
+.kinetic-notice-page > header,
+.kinetic-notice-page > footer {
+  min-height: 56px;
+}
+.kinetic-notice-page > footer {
+  margin-top: auto;
+}
+.kinetic-notice-page main {
+  width: min(640px, calc(100% - 24px));
+  max-height: none;
+  margin: 24px auto;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+.kinetic-notice-page h1 {
+  margin-top: 0;
+}
+.kinetic-notice-page a {
+  text-decoration: underline;
+}
+.kinetic-notice-page a:focus-visible {
+  outline: 2px solid #a9f3ba;
+  outline-offset: 2px;
+}

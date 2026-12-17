@@ -17,7 +17,7 @@ export function localEditorSender(
       return false;
     }
     if (simulation.dispatch(value)) return true;
-    if (s.phase !== 'edit') {
+    if (s.phase !== 'edit' && !('t' in value && value.t === 'reset-mission')) {
       updateFeedback('notice', localProjectCopy().resetFirst);
       return false;
     }

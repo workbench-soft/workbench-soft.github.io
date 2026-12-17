@@ -54,11 +54,11 @@ export function renderNativeUpscaleModels($, state, activate, previous) {
 function renderRows($, state, activate) {
   const list = $('modelCacheList');
   const rows = state.rows.map((model) => {
-    const row = document.createElement('div');
+    const row = list.ownerDocument.createElement('div');
     row.className = 'layer-actions';
-    const label = document.createElement('span');
+    const label = list.ownerDocument.createElement('span');
     label.textContent = model.label;
-    const button = document.createElement('button');
+    const button = list.ownerDocument.createElement('button');
     button.type = 'button';
     button.textContent = model.downloaded ? 'Delete' : 'Download';
     button.disabled = state.busy;

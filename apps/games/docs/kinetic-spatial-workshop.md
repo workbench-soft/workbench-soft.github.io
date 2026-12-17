@@ -1,0 +1,51 @@
+# Kinetic spatial workshop
+
+Build machines in a true 3D workspace. Choose **Free workshop 3D**; existing 2D projects and missions keep their planar physics.
+
+## Draw a spatial stroke
+
+1. Choose a supported part such as a chute or beam and select its work plane: XY, XZ or YZ.
+2. Place the first point on a visible surface, socket or explicit plane. Add points to draw the path. You can change plane through the last point, adjust depth, enter exact coordinates or snap the end to a socket.
+3. The preview uses the same centreline, profile, rounding and end caps as the physical collider. Invalid sharp bends, self-intersections and insufficient radii are highlighted before commit.
+4. Press Enter or **Done** to commit the complete stroke as one undoable action. Backspace removes the last draft point; Escape cancels the draft. Undo restores the previous design and its material allowance.
+5. Orbiting the camera during a draft preserves the placed points. Top, front and side projections help align the design; the physical world remains 3D.
+
+Place a one-way shelf with its marked side facing the cargo that should land on it. A load approaching the reverse side can pass through.
+
+## Carry cargo with a conveyor
+
+Open **Power** and place a conveyor beneath a ball or crate. Rotate it so the arrows point along the intended route. Use a reverse conveyor to send cargo back or a compact conveyor in a narrow space. Connect a signal to a switched conveyor to start its moving surface.
+
+## Spatial signals
+
+The Pulse button sends a server-accepted HIGH signal for six simulation ticks (0.1 seconds), then returns LOW. During Pause, a press is queued and its duration starts on resume. Reset clears pending pulses. A SET/RESET latch can retain a pulse effect after the button returns LOW. Supported spatial timers and snapshots preserve in-progress signal state across recovery.
+
+The tick register starts LOW, samples its input after the circuit is evaluated, and publishes that value on the next tick. Place one in a feedback path to give the loop a one-tick delay. Snapshots preserve the next sample while the inspector shows the current output.
+
+The 3D Power catalog also has a periodic clock, rising-edge detector, pulse generator, toggle latch, three-edge counter and debounce circuit. Timing pauses with the simulation and resumes from the snapshot.
+
+You can wire supported blowers, magnets, repellers and motor wheels in the 3D workshop. The motor rotates around its own axle, including when the part is tilted.
+
+Wire a switch to the laser in **Power** and aim the beam at a light sensor or solar panel. A mirror can redirect the beam into depth. Connect the receiver to the next part in the circuit.
+
+Place an **Impact panel** or **Weighted rocker switch** under a falling load. Aim the long arm at the load and align their depth. The output goes high when the panel tips past its threshold and drops low when its counterweight brings it back. Wire the output to a motor or a logic input.
+
+A switched gear or pulley uses the same wires. A high signal powers its axle. When the signal drops, the wheel coasts.
+
+## Transfer rotation between axles
+
+Place two gears or two pulleys with parallel axles and align their faces in the same plane. Mesh gears at their outer edges or leave a gap between pulleys. In **Connections**, select the two axle ports and connect them. The preview follows the parts in depth. Gear pairs reverse the direction of rotation. An open belt turns both pulleys in the same direction, with the larger pulley turning more slowly.
+
+Place a signal-controlled belt clutch or a light or heavy friction clutch between two open belts. Wire a switch to its signal input. A high input engages the belts, and a low or disconnected input lets the driven pulleys coast. The friction clutches slip above their torque limit, which you can adjust per belt at the clutch shaft in the sandbox inspector.
+
+The inspector shows the shared server-confirmed output; it does not activate a control optimistically. Shared switches and buttons have a per-run command limit. Stale run revisions and storage failures are rejected.
+
+## Limits
+
+Not every catalogue part has a spatial collider yet. The spatial catalogue only exposes supported parts; unsupported mechanisms remain planned or available only in 2D. Automated geometry and physics checks do not replace touch, accessibility and human mission playtests.
+
+## Implementation references
+
+- [Spatial 3D model and physics](../../../specs/kinetic-studio/14-spatial-3d.md)
+- [Spatial workshop specification](../../../specs/kinetic-studio/15-spatial-workshop.md)
+- [Pulse button](kinetic-pulse-button.md)

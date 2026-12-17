@@ -7,3 +7,4 @@ export { canBakeCorrection, prepareCorrectionBake } from './color-correction-bak
 export { captureLayerCorrectionPreview } from './color-correction-layer-preview.js';
 export { createLayerCorrectionPanelSession } from './color-correction-layer-panel-session.js';
 export { attachCompositionFullScopeSession } from './color-correction-scope-sessions.js';
+export { createLocalCompositionPanelSession } from './color-correction-composition-panel-session.js';

@@ -60,8 +60,9 @@
   overflow-wrap: anywhere;
 }
 
-#rejected-edits-panel {
+#rejected-edits-panel:not(:empty) {
   min-width: 0;
+  margin-block-end: var(--wbs-layout-section-gap);
 }
 #rejected-edits-panel textarea {
   width: 100%;
@@ -72,7 +73,27 @@
   font: inherit;
   resize: vertical;
 }
-#rejected-edits-panel summary,
+:is(#rejected-edits-panel, #blueprint-backups-panel) > details > summary,
 #rejected-edits-panel button {
-  min-height: 44px;
+  box-sizing: border-box;
+  min-block-size: var(--wbs-size-control-minimum);
+  min-inline-size: var(--wbs-size-control-minimum);
+}
+:is(#rejected-edits-panel, #blueprint-backups-panel) > details > summary {
+  display: list-item;
+  width: 100%;
+  padding-block: var(--wbs-layout-panel-padding-minimum);
+  line-height: var(--wbs-typography-label-line-height);
+  cursor: pointer;
+}
+:is(#rejected-edits-panel, #blueprint-backups-panel) > details > summary:focus-visible {
+  outline: var(--wbs-border-focus) solid var(--wbs-color-focus);
+  outline-offset: var(--wbs-border-focus);
+}
+@media (pointer: coarse) {
+  :is(#rejected-edits-panel, #blueprint-backups-panel) > details > summary,
+  #rejected-edits-panel button {
+    min-block-size: var(--wbs-size-android-touch-minimum);
+    min-inline-size: var(--wbs-size-android-touch-minimum);
+  }
 }

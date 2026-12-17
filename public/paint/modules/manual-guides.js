@@ -4,7 +4,7 @@ export function createManualGuides(stage, overlay, view) {
   let preview = null;
   let rendered = null;
   function line(axis) {
-    const node = document.createElement('div');
+    const node = stage.ownerDocument.createElement('div');
     node.className = 'alignment-line manual-guide alignment-' + axis;
     node.setAttribute('aria-hidden', 'true');
     stage.append(node);

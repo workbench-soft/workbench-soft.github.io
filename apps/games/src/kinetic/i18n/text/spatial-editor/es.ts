@@ -11,7 +11,7 @@ const es: SpatialEditorText = {
   },
   fields: { x: 'X', y: 'Y', z: 'Z (profundidad)', yaw: 'Guiñada', pitch: 'Cabeceo', roll: 'Alabeo' },
   fieldErrors: { number: 'Escribe un número.', range: 'Escribe un valor de {min} a {max}.' },
-  heightHandle: 'Altura: arrastra hacia arriba o abajo. La rueda del ratón con Mayús también funciona.',
+  heightHandle: 'Arrastra X, Y o Z en la pieza seleccionada para moverla en un eje. Mayús + rueda cambia la altura.',
   depthCut: 'Corte en profundidad',
   describe: '{name}: altura {height}, profundidad {depth}, orientación: {direction}.',
   upright: 'en vertical, hacia arriba o abajo',

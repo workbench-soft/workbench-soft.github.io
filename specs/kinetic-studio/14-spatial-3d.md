@@ -1,38 +1,36 @@
 # 14 Объёмный 3D-режим: размещение и физика в пространстве (W16)
 
-Status: planned, 2026-12-10. Пакет W16, задачи S3D01–S3D08, приоритет P1.
-Решение владельца проекта от 2026-12-10 снимает оговорку раздела 1 индекса
-«физика v1 остаётся планарной»: игра получает настоящий объёмный режим.
-
 ## One-pager
 
-- **Цель** в 3D-режиме детали стоят в любой точке пространства, а шарики,
-  домино и грузы катятся, падают и сталкиваются в трёх измерениях.
-- **Два вида мира** у каждой миссии, комнаты и проекта есть `space`:
-  `planar` (сегодняшняя 2D-физика Planck) или `spatial` (новая 3D-физика).
-  Старые миссии, сохранения и реплеи остаются на Planck без изменений.
-- **Движок** Rapier 3D в детерминированной сборке
-  `@dimforge/rapier3d-deterministic-compat` 0.21.0, Apache-2.0, бесплатно.
-  Один и тот же код считает мир в браузере, в Node и в Worker.
-- **Редактор** размещение по поверхностям с высотой, гизмо поворота по трём
-  осям, ортогональные виды спереди, сверху и сбоку, разрез стен.
-- **Порядок** S3D01 модель данных, S3D02 движок и детерминизм, S3D03
-  коллайдеры каталога, S3D04 редактор, S3D05 видимость, S3D06 сеть,
-  S3D07 миссии-обучалки, S3D08 приёмка.
-- **Открыто** размер Worker с Rapier против лимита Cloudflare, бюджет шага
-  на телефоне, ручная приёмка управления на touch и экранных дикторах.
+- **Задача** игрок строит машину в трёх измерениях, а шар катится и
+  сталкивается с деталями на разной глубине. Тип мира сохраняется в проекте.
+- **В игре** есть отдельные мастерские 2D и 3D, шесть уроков Into the Depth,
+  редактор XYZ и серверная физика Rapier. Планарные миры используют Planck.
+- **Состояние W16** базовый режим опубликован. У части механизмов ещё нет
+  объёмной реализации. Полная приёмка S3D08 открыта.
+- **Следующий шаг** закрыть оставшиеся пробелы первого набора S3D03 и собрать результаты
+  приёмки для планарных реплеев, сцены на 240 деталей и реальных устройств.
+- **Границы** сервер остаётся авторитетным и укладывается в бесплатный план.
+  Рисование дорожек и новая серия миссий описаны в пространственной мастерской.
 
 ## Что это даёт игроку
 
-Сейчас 3D-вид показывает ту же плоскую сцену под углом. В объёмном режиме
-игрок строит машину в комнате, а не на листе: ставит жёлоб, который уходит
-от камеры, спиральный спуск, развилку влево и вправо, домино буквой Г.
+В 3D-виде планарной миссии камера показывает плоскую сцену под углом.
+В объёмном мире игрок ставит жёлоб в глубину комнаты, строит спиральный
+спуск и ведёт шар по развилке влево или вправо.
 Шарик катится по наклонной плоскости по диагонали, падает с края и
 попадает в лунку, которая стоит в глубине сцены.
 
 2D остаётся равноценным режимом для планарных миссий. Для объёмных миссий
 2D заменяют ортогональные проекции (спереди, сверху, сбоку): в них удобно
 выравнивать детали, но физика всегда объёмная.
+
+В главном меню «Свободная мастерская 2D» и «Свободная мастерская 3D»
+создают пустой проект выбранного типа. Кампания Into the Depth открывает
+только объёмные уроки. Метка миссии и заголовок редактора показывают тип
+мира из данных. Смена вида меняет положение камеры и сохраняет тип мира.
+Рисование дорожек и серия «Машины внутри стен» имеют свои критерии в
+[спецификации пространственной мастерской](15-spatial-workshop.md).
 
 ## Сценарии
 
@@ -175,6 +173,200 @@ Status: planned, 2026-12-10. Пакет W16, задачи S3D01–S3D08, при�
   в `spatial` означает новую версию миссии с новым ID ревизии.
 - Генератор V2 (C03) работает только с планарными мирами до отдельной
   задачи.
+
+## Чек-лист реализации и приёмки
+
+W16 · P1 · [задача #1629](https://github.com/workbench-soft/workbench-soft.github.io/issues/1629).
+Срез исходников `4dd96ab36d1896056c1e5197916c5922e7d649b8`. Галочка
+означает, что приведено доказательство для указанного пакета.
+Сквозную приёмку режима ведёт S3D08.
+
+- [x] **S3D01 — формат и совместимость.** Проверка `machine-space.test.ts`
+      покрывает схему 2, `z` и нормализованный `q`, а также сохранение схемы 1
+      и планарных хешей. Старый клиент объёмной комнаты получает код 4426.
+      [#1636](https://github.com/workbench-soft/workbench-soft.github.io/pull/1636)
+- [x] **S3D02 — движок и детерминизм.** После S3D01. Rapier 0.21.0 работает
+      в браузере и Node через ленивый compat-модуль, в Worker через импорт
+      `.wasm`. Двадцать фикстур сверяют хеши на тиках 60, 600 и 3600.
+      [#1660](https://github.com/workbench-soft/workbench-soft.github.io/pull/1660) ·
+      [матрица v7](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49568821948)
+- [ ] **S3D03 — рабочий первый набор и паритет каталога.** После S3D02.
+      `apps/games/src/shared/spatial/spatial-catalog.ts` определяет допуск деталей
+      и связей. Работают коллайдеры, контактные датчики и оптическая защёлка,
+      провода, переключатели, комбинационная логика, таймеры, SET/RESET и
+      импульсная кнопка. Правила v7 хранят состояние в снимке формата 3.
+      Конвейеры работают в срезе S3D03-CON01. Тактовый регистр работает в срезе S3D03-REG01. Удалённые датчики и часть исполнительных
+      механизмов ещё `planned`. Общий аудит каталога включает все текущие виды
+      и связи, поскольку исходная цель в 229 видов относится к раннему срезу.
+      [#1665](https://github.com/workbench-soft/workbench-soft.github.io/pull/1665) ·
+      [#2361](https://github.com/workbench-soft/workbench-soft.github.io/pull/2361) ·
+      [#2368](https://github.com/workbench-soft/workbench-soft.github.io/pull/2368) ·
+      [#2377](https://github.com/workbench-soft/workbench-soft.github.io/pull/2377)
+- [x] **S3D04 — редактор XYZ.** После S3D01 и на доступных формах S3D03.
+      Луч размещения, виды, поворот, инспектор, буфер, перенос групп мышью и
+      клавиатурой. Сервер проверяет всю группу по её базовым позам. Отказ
+      возвращает подтверждённую позу и показывает причину. Ручной touch и
+      дикторы входят в S3D08.
+      [#1651](https://github.com/workbench-soft/workbench-soft.github.io/pull/1651) ·
+      [#1656](https://github.com/workbench-soft/workbench-soft.github.io/pull/1656) ·
+      [#1755](https://github.com/workbench-soft/workbench-soft.github.io/pull/1755) ·
+      [#1759](https://github.com/workbench-soft/workbench-soft.github.io/pull/1759) ·
+      [#1761](https://github.com/workbench-soft/workbench-soft.github.io/pull/1761) ·
+      [#2307](https://github.com/workbench-soft/workbench-soft.github.io/pull/2307)
+- [x] **S3D05 — видимость.** После S3D04. Линия и тень, оси, разрез с
+      ползунком в ортогональных видах и режим reduced motion реализованы.
+      Живые стены учитываются в разрезе. Ручная приёмка входит в S3D08.
+      [#1651](https://github.com/workbench-soft/workbench-soft.github.io/pull/1651) ·
+      [#1718](https://github.com/workbench-soft/workbench-soft.github.io/pull/1718)
+- [x] **S3D06 — сервер и восстановление.** После S3D01 и S3D02.
+      `worker/machine-spatial-room.test.ts` проверяет хеш после восстановления.
+      Кадры несут глубину и кватернион. Замер S3D06 зафиксировал Worker 1.78 MB
+      gzip из 3 MB и 42.5 KB/s на клиента при 60 движущихся телах и 12 клиентах.
+      Повтор замера на принимаемой ревизии входит в S3D08.
+      [#1678](https://github.com/workbench-soft/workbench-soft.github.io/pull/1678) ·
+      [замеры S3D06](08-status.md#2026-12-10--w16--s3d01s3d03-s3d06-spatial-3d-core)
+- [x] **S3D07 — шесть объёмных уроков.** После доступных срезов S3D03–S3D06.
+      Into the Depth использует две рампы для поворота буквой Г. Набор миссий
+      покрывает эталоны, возмущения и тексты на девяти языках. Сценарий
+      `kinetic-depth-smoke.ts` проверяет запуск и попадание в лунку.
+      [#1690](https://github.com/workbench-soft/workbench-soft.github.io/pull/1690) ·
+      [#2305](https://github.com/workbench-soft/workbench-soft.github.io/pull/2305) ·
+      [шард catalogue](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49635145170)
+- [ ] **S3D08 — полный выпуск W16.** Собрать результаты по каждому критерию
+      ниже на одной принимаемой ревизии и сверить production. Задача остаётся
+      открытой, пока отсутствуют обязательные результаты.
+
+### Оставшиеся срезы S3D03
+
+- [x] **S3D03-CON01 — конвейер.** Обычный, компактный, обратный и
+      управляемый конвейеры доступны в Power. Движение ленты следует её
+      пространственному повороту, обратному направлению и зеркалу.
+      Rapier задаёт нагрузку в контакте, а трение передаёт тягу только пока
+      тела соприкасаются. При LOW управляемая лента останавливается.
+      Восстановление продолжает прогон с тем же хешем поз. Эталон с поворотом
+      в глубину добавлен к прежним 20 фикстурам. Проверки нового прогона
+      и выкладки фиксируются после merge. Движок v8, формат снимка прежний.
+- [x] **S3D03-REG01 — тактовый регистр.** После графа сигналов и снимков
+      v3. По контракту `machine-register.ts` выход на первом тике LOW. После
+      вычисления графа регистр считывает единственный вход. Его значение и
+      источник поступают на выход на следующем тике. Отсутствующий или LOW
+      вход даёт LOW на следующем тике. Проверить обратную связь через NOT,
+      независимость от порядка деталей, Reset и восстановление уже считанного
+      входа до следующего тика. Обновить идентичность объёмного реплея при
+      несовместимом изменении семантики. В движке v9 один байт на деталь
+      по-прежнему хранит управляющее состояние. У регистра это ожидающий
+      бит, который восстанавливается отдельно от текущего выхода.
+- [x] **S3D03-SIG01 — сигналы с памятью.** После таймеров и графа S3D03.
+      Включить генератор тактов, детектор фронта, формирователь импульса,
+      T-защёлку, счётчик и подавитель дребезга. Переиспользовать вычисление
+      Planck. Снимок должен хранить фазу и состояние по детали и валидировать
+      их перед восстановлением. Проверить все границы времени, вход LOW,
+      Reset, восстановление на промежуточном тике и отсутствие изменений
+      в исходных планарных эталонах. Движок v10 и формат снимка v4. Эталон
+      конвейера под сигналом тактового генератора дополняет матрицу.
+- [x] **S3D03-ACT01 — управляемые кинематические моторы и поля.** После
+      графа сигналов S3D03. Тяга поддерживаемого излучателя зависит от HIGH.
+      Кинематический мотор при HIGH вращает деталь вокруг её локальной оси
+      Z, при LOW останавливается. Проверить вращение на наклонной оси,
+      двигатель без провода и продолжение после снимка. Движок v11. Моторные шарниры
+      трансмиссии требуют отдельной приёмки под нагрузкой.
+- [x] **S3D03-SURF01 — односторонняя полка.** Полка удерживает груз со
+      стороны отмеченной поверхности и пропускает с обратной. Проверять в
+      локальной системе координат полки, включая поворот в глубину. Сравнить
+      с Planck, покрыть проход, покой на полке и восстановление после снимка.
+- [x] **S3D03-REMOTE01 — оптические приёмники.** После трассировки лучей
+      G10 и графа сигналов S3D03. Подключить лазер с электрическим входом,
+      оптический датчик и солнечную панель. Проверить включение, выключение,
+      блокировку стеной, промах по глубине, отражение и продолжение после
+      снимка. Цикл световой обратной связи должен занимать физический такт.
+- [x] **S3D03-ACT02 — управляемые роторы передачи.** После S3D03-ACT01.
+      Связать питание моторной шестерни и шкива с мотором их шарнира.
+      При LOW мотор освобождает ось. При HIGH применяются скорость и предел
+      момента из детали. Проверить включение, выбег и повторное подключение
+      к восстанавливаемому шарниру. Движок v14.
+- [x] **S3D03-LNK01 — зубчатая передача и открытый ремень.** После
+      S3D03-ACT02. Принимать только совместимые параллельные оси и совпадающие рабочие
+      плоскости передачи. Пара шестерён вращается в противоположных
+      направлениях, открытый ремень передаёт вращение в том же направлении.
+      Передаточное отношение задают радиусы. Передача должна отдавать
+      реакцию ведущей оси и сохранять порядок, нагрузку и результат снимка.
+      Проверить соединение двух деталей, цепь с двумя связями, отказ
+      несовместимого поворота, выключение двигателя и восстановление.
+      Движок v15. Сохранённая связь восстанавливает граф без новых полей снимка.
+- [x] **S3D03-LNK02 — сцепления трансмиссии.**
+      Обычное, лёгкое и тяжёлое сцепления доступны в 3D с прежним входом
+      сигнала и общей проверкой расположения ремней. Низкий сигнал размыкает
+      ремни. При высоком сигнале фрикционные сцепления ограничивают момент
+      на каждом ремне по настройке вала и проскальзывают при перегрузке.
+      Снимок восстанавливает активные связи по сигналам. Тесты проверяют
+      монтаж по глубине, передачу с допустимой нагрузкой, накат, перегрузку
+      и повторное включение после восстановления. Эталон S3D08 включает
+      фрикционную передачу с тактовым генератором.
+      [Реализация #2531](https://github.com/workbench-soft/workbench-soft.github.io/pull/2531)
+      вошла в `f451599e`. [Детерминизм](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49934193775)
+      прошёл на пяти движках. [Выкладка Games](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49934193649/job/153905722925)
+      и [публичный маркер](https://games.workbench-soft.com/games/kinetic/release.json)
+      подтвердили эту ревизию. Chromium на 1280 × 800 и 390 × 844 загрузил 3D-сцену
+      из резервной копии, переключил сцепление и восстановил состояние после
+      перезагрузки локального проекта.
+- [ ] **S3D03-SEN01 — ударная панель и взвешенный выключатель. Реализация v17, приёмка после мержа.**
+      Срез датчиков первого набора после S3D03-LNK02. Перенести
+      `impactPanel` и `rockerSwitch` с их противовесом, упором и порогом
+      из каталога. Сэмплировать знаковый угол относительно исходной позы
+      шарнира перед вычислением проводов, как в 2D. HIGH длится, пока
+      локальный поворот не опустится ниже порога. Карточки, провод и
+      обозначение состояния берутся из существующей библиотеки.
+      Приёмка: падающий груз на глубине наклонённой панели включает
+      каждую деталь и подключённый выход, груз с теми же x/y вне её
+      глубины оставляет выход LOW. После ухода груза противовес возвращает
+      панель и снимает HIGH. Копия снимка под нагрузкой продолжает ту же
+      последовательность. Проверить сохранённый планарный сценарий,
+      общий набор детерминизма и опубликованную 3D-мастерскую.
+      Опора Rapier хранит исходную ориентацию, а при восстановлении
+      решатель заново привязывает шарнир. Схема снимка прежняя.
+- [ ] **S3D03 — остальные устройства и связи.** Инвентаризировать признаки
+      `planned` в реестре и список разрешённых связей. Завести отдельный срез
+      на каждую семью с указанием её места в первом наборе или полном паритете.
+      Для удалённых датчиков проверить срабатывание на нужной глубине и отказ
+      на другой. Для приводов проверить реакцию на питание, остановку и
+      восстановление. Для остальных механик нужны физический эталон и тест
+      допусков до открытия карточки или связи. Планарные реплеи остаются
+      контрольной выборкой для каждого среза.
+
+### Протокол S3D08
+
+| Критерий                 | Как проверить                                                                                                                                                                                                                                                                                                                   | Доказательство для закрытия                                                                                                                                     |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Планарная совместимость  | Прогнать все 115+ исходных планарных миссий по эталонам до W16, сверить хеши реплеев и исходы. Проверить чтение старой записи и повторное сохранение в схеме 1.                                                                                                                                                                 | Ревизия эталона, число миссий, отчёт по несовпадениям и команда запуска.                                                                                        |
+| Объёмный движок и сеть   | Из `apps/games` запустить `mise run kinetic-spatial-determinism` и `mise run kinetic-spatial-budget`. Сверить хеши после рестарта активной комнаты. Записать gzip Worker, CPU, расход запросов и строк Durable Objects и трафик при 12 клиентах.                                                                                | Измерения против бесплатных лимитов и сверка на той же ревизии. Исторический замер S3D06 охватывает до 120 движущихся тел для CPU и 60 для трафика.             |
+| Сцена на 240 деталей     | Зафиксировать сцену, браузер и устройство. После прогрева записать время шага физики и частоту кадров во время одного и того же прогона. Указать p99 и максимум шага, частоту и пропуски кадров.                                                                                                                                | Шаг не дольше 4 ms на телефоне среднего класса. 60 fps на настольном компьютере и 30 fps на телефоне. Сценарий, длительность и сырые замеры приложены к отчёту. |
+| Управление и доступность | Пройти диагональный скат мышью, клавиатурой и касанием. Разместить рампу по глубине, повернуть, запустить и дождаться попадания в лунку. На реальном телефоне также проверить орбиту двумя пальцами, щипок, разрез и отмену жеста. С NVDA, VoiceOver и TalkBack проверить фокус, объявление позы, отказа и ожидания сохранения. | Браузерный шард и отдельные ручные записи с устройством, ОС, браузером, версией диктора и результатом каждого шага.                                             |
+| Публикация               | Сверить принимаемый SHA с Games build, deploy и публичным HTTP. Проверить вход в 3D-мастерскую и первый объёмный урок. Зафиксировать ссылку на проверку main и результат AutoHeal, если он запускался.                                                                                                                          | Живая версия, связанная с принимаемой ревизией, и все обязательные результаты в [08-status](08-status.md).                                                      |
+
+#### Автоматический сценарий S3D08: управляемые роторы
+
+Один тактовый генератор питает наклонённую шестерню и шкив. Прогон
+восстанавливает снимок на тактах 15 и 45, пока привод включён и пока роторы
+вращаются по инерции. Хеши поз на тактах 60, 600 и 3600 сравниваются с
+непрерывным прогоном. Их проверяет общий набор детерминизма в Node,
+workerd, Chromium, Firefox и WebKit.
+
+### Продолжение
+
+- Рабочая очередь и актуальное владение срезами указаны в
+  [реестре задач](11-task-register.md) и [#1629](https://github.com/workbench-soft/workbench-soft.github.io/issues/1629).
+  Следующий запланированный срез — S3D03-SEN01. Подготовка приёмочных прогонов S3D08 может идти независимо.
+- На `b1c1c379` прошли Games с выкладкой и проверкой HTTP, benchmark и все
+  пять браузерных шардов. Эта ревизия включает v7 и импульсную кнопку.
+  На `361d1019` проверки Games и edge прошли, но выкладка Games была
+  пропущена после сбоя установки в site-lint.
+  [Games](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49635145892) ·
+  [benchmark](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49635145332) ·
+  [браузеры](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49635145170) ·
+  [следующий Games](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49655592153)
+- Открыты полный отчёт по 115+ планарным реплеям на принимаемой ревизии,
+  физический замер сцены на 240 деталей и ручные проверки touch и дикторов.
+  Браузерное касание и замеры Node покрывают свои сценарии.
 
 ## Changes
 
@@ -491,3 +683,96 @@ Status: planned, 2026-12-10. Пакет W16, задачи S3D01–S3D08, при�
   не воспроизводятся под изменёнными правилами датчиков; планарные
   хеши сохранены. Добавлена проверка продолжения после снимка Rapier.
   CI, браузерная и ручная приёмка ещё не подтверждены.
+
+### 2026-12-12 Оптическая защёлка и снимки сигналов (S3D03)
+
+- Оптический датчик разрешён в объёмной библиотеке: пересечение
+  сенсорного коллайдера движущимся телом запоминается до сброса
+  прогона, как в планарном мире. Другая глубина не даёт сигнала.
+- Снимок Rapier получает версионированный заголовок: два бита
+  активного и исторического сигнала на деталь в порядке ID.
+  Откат очищает будущие активации, а перенос снимка в новый прогон
+  с тем же дизайном восстанавливает защёлку и историю. Снимок
+  по-прежнему включает исходные байты физического движка.
+- `SPATIAL_ENGINE` v3 отделяет прежние объёмные чекпоинты от
+  нового поведения; планарная версия не меняется.
+- Добавлены тесты защёлки, глубины, сброса, переноса и отката
+  снимка, отказа повреждённого заголовка. CI и production ещё
+  не подтверждены. Провода, логика и удалённые датчики остаются planned.
+
+### 2026-12-13 Комбинационная логика в объёме (S3D03)
+
+- Провода, ручной переключатель и AND, OR, NOT, XOR, NAND, NOR
+  работают по тому же топологическому порядку и таблицам истинности,
+  что в Planck. Объёмные датчики опрашиваются после физики, а
+  сигналы вычисляются перед следующим шагом и воздействием полей.
+- Управляемые вентилятор и магнит получают питание через провода;
+  для остальных исполнителей флаг planned остаётся. Чтение высоких
+  и низких входов записывается тем же регистратором доказательств.
+- Снимок v2 хранит живые положения ручных переключателей и до
+  двух источников сигнала для каждого узла, кроме прежних флагов
+  активности/истории. Для нового прогона со связями передаётся
+  исходный список связей. `SPATIAL_ENGINE` v4; планарный движок
+  и порядок вычисления не меняются.
+- Добавлены таблицы истинности, физическое пересечение, переключение
+  во время прогона, проверка реальной силы вентилятора и восстановление
+  связанного снимка. Таймеры, регистры, кнопки, моторы и удалённые
+  датчики остаются отдельными срезами; CI и production не подтверждены.
+
+### 2026-12-16 Spatial timer clock (S3D03)
+
+- **Contract:** count consecutive high simulation ticks, using the planar
+  relay's delay semantics, including zero delay and immediate reset on low.
+- **State:** keep the remaining ticks for each pending or active relay.
+  Encode the sorted timer rows as little-endian uint16 values: zero for
+  absent, one for active, and remaining ticks plus one for pending. Reject
+  incompatible lengths and values beyond the configured delay.
+- **Scope:** pure clock and snapshot codec first. The spatial updater,
+  snapshot envelope, catalogue and engine version change together in a
+  dependent slice; the live palette and published capabilities stay unchanged.
+- **Checks:** verify exact activation ticks, low-input cancellation, zero
+  delay, independent timers, copied snapshot restore and malformed rows.
+
+### 2026-12-16 Spatial timer integration (S3D03)
+
+- **Contract:** connect the clock from #2357 to the existing signal graph.
+  Enable fixed delays, the adjustable timer and the zero-delay relay in
+  spatial worlds, preserving the planar signal order and low-input reset.
+- **Snapshot:** envelope v3 adds sorted timer rows after signal extras.
+  Reject invalid rows and contradictions with active flags before adopting
+  solver state. Restore countdowns and inspection before the next tick.
+  Raise `SPATIAL_ENGINE` to v5; planar replay identity is unchanged.
+- **Checks:** exact delays, low-input cancellation, countdown inspection,
+  copied and rewound Rapier snapshots, corrupt rows and old format rejection.
+- **UI:** reuse the existing Power catalogue, wire interaction and localized
+  inspector states; no new UI component or string. Other planned signal
+  devices stay unavailable in spatial worlds.
+
+### 2026-12-16 Spatial timer delivery evidence (S3D03)
+
+- **Implementation:** [#2357](https://github.com/workbench-soft/workbench-soft.github.io/pull/2357) and [#2361](https://github.com/workbench-soft/workbench-soft.github.io/pull/2361) merged; engine v5 at `b0ca50fa2839599edaee18c1a3fb31a8560e75f9`.
+- **Verified:** [Games](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49558545485) passed Checks, build, deploy and Verify deployed Kinetic HTTP; [spatial determinism](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49558545634) and [benchmark](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49558545679) passed on that revision.
+- **Documentation:** reconcile the existing 2D/3D world feature description and architecture in all nine site locales. Site publication and feature-check remain to be verified separately.
+- **Remaining:** S3D03 register, button, other stateful devices, motors and remote sensors; broader W16 acceptance and the spatial workshop are not complete.
+
+### 2026-12-16 Spatial SET/RESET latch (S3D03-SR01)
+
+- **Depends on:** S3D03 signal graph and snapshot v3, including #2361. Baseline: `69f2b7f7fa7e01aae73bf3bbeabbc399edb2c1e0`.
+- **Contract:** enable the existing named-port SET/RESET latch in the spatial catalogue. It starts low, sets on high SET, holds when both inputs are low, resets on high RESET (including simultaneous high), and fails low if either input is disconnected.
+- **State:** use the live active flag as the held bit and the named SET source as provenance. Both already travel in snapshot v3; avoid a second latch state or a new envelope. Bump only `SPATIAL_ENGINE` to v6 to retire incompatible spatial checkpoints.
+- **Acceptance:** exercise exact truth table, missing ports, hold after copied and rewound snapshots, provenance, downstream signal and reset on a fresh run. Existing planar logic is unchanged. Reuse the existing localized Power catalogue and named wire controls; no new UI or tokens.
+- **Continuation:** planned, then implement and test in an isolated PR. Browser/device and production acceptance are distinct from pure logic checks.
+- **Implementation:** S3D03-SR01 uses a pure named-input evaluator, the spatial catalogue and the existing saved active/provenance flags. No planar change or new snapshot bytes.
+- **Evidence:** two isolated Node logic tests pass, covering all eight input/held combinations and missing ports. Oxfmt 0.80.0 and Oxlint 1.95.0 pass on the seven changed TypeScript files. Rapier restore, full project tests and production verification remain pending main Checks.
+- **Docs:** existing features, architecture, changelog and nine site locale descriptions and architecture fragments updated; register reconciliation follows merge. The rest of W16 remains open.
+
+### 2026-12-16 Spatial pulse button (S3D03-PB01)
+
+- **Depends on:** S3D03 signal graph, snapshot v3 and existing authoritative press journal; baseline `452a24de0ab8a3cc20dce8c2193f3340ccc2702d`.
+- **Contract:** enable the existing Power pulse button in spatial worlds. Each accepted press supplies exactly six HIGH samples starting on the next step; another press restarts six ticks. Pause consumes no samples; reset creates a fresh LOW run.
+- **State:** the shared pulse map remains the sole countdown. The existing per-part switch byte stores 0–6 remaining ticks for button parts only, with validation before restoring the world. The active flag can legitimately differ from the remaining count at a command boundary. No new envelope bytes; engine v7 separates old spatial checkpoints.
+- **Acceptance:** test independent runs, repeated press, expiry, pending and mid-pulse snapshot restore, invalid bytes and downstream NOT output. The existing inspector and authoritative command validation are reused without new UI, strings or tokens. Planar pulse behavior is unchanged.
+- **Continuation:** planned; implement the clock access, codec and spatial updater atomically, with the existing guide, catalogue and nine site descriptions updated. Local pure checks and production acceptance are distinct.
+- **Implementation:** S3D03-PB01 (#2377) enables the existing pulse button card, shared press countdown and snapshot v3 switch byte for button rows. Engine v7 changes only spatial replay identity.
+- **Evidence:** two isolated Node tests pass for independent, rewound and invalid countdowns; all eight changed TypeScript files pass pinned Oxfmt 0.80.0 and Oxlint 1.95.0, with idempotent format and matching Git blob hashes. Added Rapier integration cases for queued, mid-pulse and final-high snapshots, repeated press and malformed rows. Full Rapier/project CI and publication are pending.
+- **Docs:** existing feature, architecture, pulse-button guide, changelog and nine site descriptions updated; register reconciliation follows merge. W16 remains open.

@@ -45,7 +45,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [collaboration, editor, authoring, catalogue]
+        shard: [collaboration, editor, authoring, catalogue, mobile-ux]
     defaults:
       run: { working-directory: apps/games }
     steps:
@@ -78,7 +78,7 @@ jobs:
         if: matrix.shard == 'collaboration'
         run: ls "$RUNNER_TEMP"/kinetic-browser-screenshots/kinetic-audio-*.png "$RUNNER_TEMP"/kinetic-browser-screenshots/w11-tutorial-*.png > /dev/null
       - name: Preserve browser acceptance evidence
-        if: failure()
+        if: failure() || (success() && matrix.shard == 'mobile-ux')
         continue-on-error: true
         uses: ./.github/actions/kinetic-browser-evidence
         with:

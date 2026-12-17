@@ -6,6 +6,7 @@ import { PPM } from '../machine-physics-bodies.ts';
 import type { Kind } from '../machine.ts';
 import type { RapierApi } from './rapier-load.ts';
 import { spatialDepth } from './spatial-catalog.ts';
+import { IDENTITY } from './spatial-pose.ts';
 
 // The planar world counts a contact once its normal impulse passes 0.01 N s per 1/60 s step.
 export const CONTACT_FORCE = 0.6;
@@ -36,16 +37,34 @@ function outline(R: RapierApi, spec: PartSpec): ColliderDesc[] {
   );
 }
 
+// Shift the centre of the rocker box towards its short arm, keeping mass and centroidal inertia.
+function setMass(desc: ColliderDesc, spec: PartSpec, density: number) {
+  if (spec.rockAngle === undefined || spec.massOffsetX === undefined)
+    return desc.setDensity(density * areaPerVolume(spec));
+  const w = spec.w / PPM;
+  const h = spec.h / PPM;
+  const d = spatialDepth(spec) / PPM;
+  const mass = density * w * h;
+  return desc.setMassProperties(
+    mass,
+    { x: spec.massOffsetX / PPM, y: 0, z: 0 },
+    { x: (mass * (h * h + d * d)) / 12, y: (mass * (w * w + d * d)) / 12, z: (mass * (w * w + h * h)) / 12 },
+    IDENTITY,
+  );
+}
+
 /** Colliders for one part, shaped by its own length and mirror, with its catalogue material. */
 export function spatialColliders(R: RapierApi, kind: Kind, spec: PartSpec): ColliderDesc[] {
   const { density, friction, restitution } = checkedMaterial(kind, spec);
-  const scale = areaPerVolume(spec);
   return outline(R, spec).map((desc) =>
-    desc
-      .setDensity(density * scale)
-      .setFriction(friction)
+    setMass(desc, spec, density)
+      .setFriction(spec.belt === undefined ? friction : 0)
+      .setFrictionCombineRule(spec.belt === undefined ? R.CoefficientCombineRule.Average : R.CoefficientCombineRule.Min)
       .setRestitution(restitution)
       .setSensor(sensorFixture(spec))
+      .setActiveHooks(
+        spec.oneWay || spec.transmission === 'gear' ? R.ActiveHooks.FILTER_CONTACT_PAIRS : R.ActiveHooks.NONE,
+      )
       .setActiveEvents(R.ActiveEvents.CONTACT_FORCE_EVENTS)
       .setContactForceEventThreshold(CONTACT_FORCE),
   );

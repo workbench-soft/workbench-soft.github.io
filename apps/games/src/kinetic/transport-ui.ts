@@ -18,6 +18,7 @@ import { updateRunOutcome } from './run-outcome-ui.ts';
 import { isReconnecting, reconnectingLabel } from './reconnecting-copy.ts';
 import { gatedRun, gatedTransport } from './transport-policy.ts';
 import { localRunIssue } from './terrain-reason.ts';
+import { updateMissionReset } from './mission-reset-ui.ts';
 
 const rendered = new WeakMap<EditorState, string>();
 
@@ -39,6 +40,7 @@ export function simulationAction(s: EditorState, action: TransportAction) {
 }
 
 export function updateTransport(s: EditorState) {
+  updateMissionReset(s);
   const model = modelFor(s);
   const run = gatedRun(
     s,

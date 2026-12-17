@@ -1,4 +1,6 @@
+import { rememberRunEnd, clearRunEnd } from './run-end-state.ts';
 import { completedGoals } from '../shared/machine-objectives.ts';
+import { deliveryChecks } from '../shared/machine-delivery-checks.ts';
 import { updateGoalProgress } from './goal-progress.ts';
 import { updateSignalStatus } from './signal-status.ts';
 import { observeCampaign } from './campaign-notebook.ts';
@@ -29,6 +31,8 @@ export function showLocalRun(s: EditorState, run: LocalRun, committed = false) {
   s.phase = run.phase;
   s.won = won;
   s.runControl = run.runId ? { runId: run.runId, switchRevision: run.events.length } : undefined;
+  if (run.phase === 'paused') rememberRunEnd(s, run.terrainNotice);
+  else clearRunEnd(s);
   Object.assign(runClient(s), {
     capabilities: RUN_CAPABILITIES,
     view: {
@@ -42,7 +46,7 @@ export function showLocalRun(s: EditorState, run: LocalRun, committed = false) {
     pose: { runId: run.runId, controlRev: run.controlRev, tick: run.tick },
   });
   s.signals = new Set(signals);
-  updateGoalProgress(s, completedGoals(run.live));
+  updateGoalProgress(s, completedGoals(run.live), deliveryChecks(run.live));
   s.current.clear();
   s.targets.clear();
   for (const part of run.live) {

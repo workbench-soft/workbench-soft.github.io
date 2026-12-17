@@ -88,3 +88,7 @@ export function step(items: Body[], links: Link[]) {
   }
   tickPhysics(items, simulation);
 }
+
+export function planarSleeping(items: Body[]): boolean {
+  return simulations.get(items)?.entries.every(({ body }) => !body.isDynamic() || !body.isAwake()) ?? false;
+}

@@ -3,9 +3,12 @@ import type { EditorState } from './state.ts';
 import { SoundSettings } from '../components/kinetic/SoundSettings.tsx';
 import { el } from './dom.ts';
 import { bindSoundLifecycle } from './sound-lifecycle.ts';
+import { mountSoundtrack } from './soundtrack-control.ts';
 
 export function bindSound(s: EditorState) {
   const mount = el('sound-panel');
+  const header = document.querySelector<HTMLElement>('header .session');
+  if (header) mountSoundtrack('workshop', header, s.sound);
   const update = () => {
     const retryFocused = document.activeElement?.id === 'sound-retry';
     render(

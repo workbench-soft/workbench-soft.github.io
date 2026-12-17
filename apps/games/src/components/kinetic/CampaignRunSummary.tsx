@@ -63,17 +63,19 @@ export function CampaignRunSummary({ level, won, canReplay, onReplay, onCheckpoi
       {failed && <p>{t.unavailable}</p>}
       {record?.bestResult && <CampaignResultMetrics result={record.bestResult} />}
       <p>{t.retry}</p>
-      {won && (
-        <button type="button" disabled={!canReplay} onClick={onReplay}>
-          {t.replay}
+      <div class="campaign-run-actions">
+        {won && (
+          <button type="button" disabled={!canReplay} onClick={onReplay}>
+            {t.replay}
+          </button>
+        )}
+        <button type="button" disabled={!canReplay || saving} onClick={() => void save()}>
+          {t.save}
         </button>
-      )}
-      <button type="button" disabled={!canReplay || saving} onClick={() => void save()}>
-        {t.save}
-      </button>
-      <button type="button" onClick={onOpenCheckpoints}>
-        {t.open}
-      </button>
+        <button type="button" onClick={onOpenCheckpoints}>
+          {t.open}
+        </button>
+      </div>
       <output aria-live="polite">{message}</output>
     </details>
   );

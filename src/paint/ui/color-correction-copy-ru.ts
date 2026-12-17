@@ -1,15 +1,14 @@
 import type { CorrectionCopy } from './color-correction-copy-en';
 
+import { styleCopy } from './color-correction-style-copy';
 export const ru = {
+  ...styleCopy.ru,
   title: 'Цветокоррекция',
   description: 'Настройте выбранный слой без изменения исходных пикселей.',
   auto: 'Профессиональная автоцветокоррекция',
   cancelAuto: 'Отменить автоанализ',
   autoWorking: 'Анализируем исходный предпросмотр…',
   autoCancelled: 'Автоанализ отменён. Автоматические изменения не применены.',
-  before: 'До',
-  after: 'После',
-  split: 'Разделение до/после',
   apply: 'Применить',
   cancel: 'Отмена',
   reset: 'Сбросить всё',

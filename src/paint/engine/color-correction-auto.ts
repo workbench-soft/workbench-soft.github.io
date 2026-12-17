@@ -1,8 +1,9 @@
+import { refinePhoto, photoKeys } from './color-correction-auto-photo.js';
 import { correctionKeys, defaultCorrection, validateCorrection } from './color-correction-schema.js';
 import type { CorrectionKey, CorrectionSettings } from './color-correction-schema.js';
 import { measureColorCorrection } from './color-correction-measure.js';
 import { autoWhiteBalance, guardAutoBalance } from './color-correction-auto-balance.js';
-import { autoVibrance } from './color-correction-auto-vibrance.js';
+import { autoVibrance, wantsVibrance } from './color-correction-auto-vibrance.js';
 import { autoExposure, guardLockedExposure } from './color-correction-auto-exposure.js';
 import { autoLimits } from './color-correction-auto-limits.js';
 import { clamp } from './color-correction-space.js';
@@ -15,6 +16,8 @@ export type AutoReason =
   | 'highlight-headroom'
   | 'white-balance'
   | 'subtle-vibrance'
+  | (typeof photoKeys)[number]
+  | 'photoStyle'
   | 'already-balanced';
 
 export function proposeAutoCorrection(
@@ -76,14 +79,7 @@ export function proposeAutoCorrection(
       Object.assign(proposed.values, balance);
       if (balance.temperature || balance.tint) reasons.push('white-balance');
     }
-    if (
-      !locked.has('vibrance') &&
-      !reasons.includes('white-balance') &&
-      metrics.neutralCount < metrics.count * 0.5 &&
-      metrics.meanChroma > 0.025 &&
-      metrics.meanChroma < 0.13 &&
-      metrics.high - metrics.low > 0.15
-    ) {
+    if (!locked.has('vibrance') && !reasons.includes('white-balance') && wantsVibrance(metrics)) {
       const renderValues = { ...proposed.values };
       for (const key of locked) renderValues[key] = before.values[key];
       proposed.values.vibrance = autoVibrance(source, mask, renderValues);
@@ -91,6 +87,10 @@ export function proposeAutoCorrection(
     }
   }
   for (const key of correctionKeys) if (locked.has(key)) proposed.values[key] = before.values[key];
+  if (!reasons.includes('insufficient-data') && !reasons.includes('preserve-low-key')) {
+    refinePhoto(source, mask, proposed.values, locked, metrics);
+    for (const key of photoKeys) if (!locked.has(key) && proposed.values[key]) reasons.push(key);
+  }
   if (!reasons.length) reasons.push('already-balanced');
   return { proposed, before, metrics, reasons };
 }

@@ -9,7 +9,7 @@
       "A rolling ball needs a continuous downhill route.",
       "Match the slope directions and overlap their usable ends without a step."
     ],
-    "alternatives": ["Both ramp positions and angles can vary independently within the tested window."],
+    "alternatives": ["Any legal placement counts if both ramps are touched and the receiver is reached."],
     "forbidden": ["Skipping either ramp contact cannot complete the delivery."],
     "perturbation": {
       "position": 4,
@@ -18,7 +18,7 @@
     "id": -165,
     "version": 1,
     "title": "Continuous downhill handoff",
-    "fingerprint": "56fd003681cc0c101ecd569c3fb04be778ceaa83bdbd6486d4833cd6421756fd",
+    "fingerprint": "26728ab440d38d55a53968caadca287047bfcdb872b8f2616685cb58ca9ebd5f",
     "par": 2
   },
   {

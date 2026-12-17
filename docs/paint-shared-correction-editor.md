@@ -18,6 +18,15 @@ unavailable. [Guarded raster gestures](paint-shared-raster-gestures.md)
 use the same durable journal and combined author-local history.
 Local selection, navigation and eyedropper tools are retained.
 
+Startup recovery now considers the combined V2/V3 membership list and restores
+only its most recently active entry. Explicit leave marks a V3 membership
+inactive. A live resume replays the existing journal unchanged; rejected,
+expired, pending-generation or recoverable network failures open the exact
+cached projection as a read-only editor instead. A pending generation candidate
+is not automatically retried. V2 resume/rejected-copy behavior and invitation
+priority remain unchanged, and all V3 creation and Worker reservation gates
+remain disabled in production.
+
 The optional editor capability is loaded on demand from
 `shared-v3-editor.js`. It contains no Yjs runtime and is not part of
 local startup. Layer preview and panel-session preparation also use

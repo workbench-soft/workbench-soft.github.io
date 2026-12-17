@@ -12,9 +12,9 @@ import {
 import { MachineRoomSession } from './machine-room-session.ts';
 import { RoomQueue } from './machine-room-queue.ts';
 
-function placement(session: MachineRoomSession, id: string) {
+function placement(session: MachineRoomSession, id: string, x = 100) {
   return {
-    ...historyEnvelope(session, { t: 'put', part: { id, kind: 'ball', x: 100, y: 100, a: 0 } }),
+    ...historyEnvelope(session, { t: 'put', part: { id, kind: 'ball', x, y: 100, a: 0 } }),
     allowConcurrentPlacement: true as const,
   };
 }
@@ -24,7 +24,7 @@ describe('Kinetic free co-op concurrent placement', () => {
     const { session, storage } = await historyRoom();
     const queue = new RoomQueue();
     const a = placement(session, 'concurrent-a');
-    const b = placement(session, 'concurrent-b');
+    const b = placement(session, 'concurrent-b', 180);
     const strict = { ...placement(session, 'strict-c'), allowConcurrentPlacement: undefined };
     const results = await Promise.all([
       queue.run(() => session.versionedEdit(a, HISTORY_ACTOR)),
@@ -48,13 +48,16 @@ describe('Kinetic free co-op concurrent placement', () => {
     const { session } = await historyRoom();
     await session.transport({ t: 'level', level: 0 }, historyHooks);
     for (let i = 1; i < partBudget(0); i++) {
-      expect(await session.versionedEdit(placement(session, 'filled-' + i), HISTORY_ACTOR)).toMatchObject({
+      expect(
+        await session.versionedEdit(placement(session, 'filled-' + i, -1000 + i * 80), HISTORY_ACTOR),
+      ).toMatchObject({
         t: 'edit-ack',
       });
     }
-    const last = placement(session, 'last-slot');
-    const other = placement(session, 'too-many');
-    const duplicate = placement(session, 'last-slot');
+    const lastX = -1000 + partBudget(0) * 80;
+    const last = placement(session, 'last-slot', lastX);
+    const other = placement(session, 'too-many', lastX + 80);
+    const duplicate = placement(session, 'last-slot', lastX);
     expect(await session.versionedEdit(last, HISTORY_ACTOR)).toMatchObject({ t: 'edit-ack' });
     expect(await session.versionedEdit(duplicate, HISTORY_PEER)).toMatchObject({ reason: 'conflict' });
     expect(await session.versionedEdit(other, HISTORY_PEER)).toMatchObject({ reason: 'conflict' });

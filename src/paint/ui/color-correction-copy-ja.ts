@@ -1,15 +1,14 @@
 import type { CorrectionCopy } from './color-correction-copy-en';
 
+import { styleCopy } from './color-correction-style-copy';
 export const ja = {
+  ...styleCopy.ja,
   title: 'カラー補正',
   description: '元のピクセルを変更せず、選択したレイヤーを調整します。',
   auto: 'プロ向け自動カラー補正',
   cancelAuto: '自動分析をキャンセル',
   autoWorking: '元のプレビューを分析中…',
   autoCancelled: '自動分析をキャンセルしました。自動調整は適用されていません。',
-  before: '補正前',
-  after: '補正後',
-  split: '補正前後の分割',
   apply: '適用',
   cancel: 'キャンセル',
   reset: 'すべてリセット',

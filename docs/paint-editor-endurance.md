@@ -23,10 +23,36 @@ thresholds need measured baselines before becoming portable regression limits.
 
 This complements the existing input-to-composite and large-history tests.
 Forty-eight strokes are a bounded repeated-edit regression, not an hours-long
-physical-device test. Larger layered or transformed projects, maximum export
-limits beyond the canvas, GPU memory, long sessions, and manual acceptance
+physical-device test. Larger layered or transformed projects, physical-device maximum export,
+GPU memory, long sessions, and manual acceptance
 remain required under P20/P22. No performance or release acceptance is claimed
 until the workflow actually runs and its measurements are reviewed.
+
+## Maximum ordinary PNG export
+
+The 50 MP ordinary export boundary is separate from the 8 MP editable canvas
+and 24 MP neural upscale limits. After the twelve 8 MP exports and settled
+memory observation, the offline endurance gate downloads a 10,000 × 5,000 PNG
+from the same recovered 48-stroke project. It checks the PNG signature and
+exact dimensions, one additional download, all 48 scaled stroke/background
+sample pairs, and unchanged source pixels, layers and Undo/Redo. The existing
+50,005,000-pixel rejection remains required. The report records maximum-export
+driver duration, compressed bytes and post-GC memory immediately before and
+after the download, before any independent PNG decoding. These point-in-time
+measurements do not establish peak memory or physical-device limits.
+
+The [earlier local experiment](https://github.com/workbench-soft/workbench-soft.github.io/issues/1481#issuecomment-7711586109)
+passed at 50 MP on Linux Chromium 134.0.6998.35 in 1,410 ms (360,311 bytes).
+Main endurance [49437904482](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49437904482)
+passed the permanent maximum export and all other workload checks at
+`b8228dc9a252b3d655dbdb2d120e3f88ccce6c62`. The 50 MP PNG took 1,621 ms
+(360,311 bytes). Observed post-GC process PSS immediately before and after
+was 761,447,424 and 746,341,376 bytes, before verification decoding. The
+cancellation workload also passed with two encoder calls, one executing
+encoder and zero retained application-owned canvas bytes. This is a
+controlled Linux browser result, not physical-device acceptance.
+The optional exact-alpha encoder stays lazy in the editor adapter; keep it
+outside the startup bundle while preserving the typed export loader.
 
 ## Full-resolution color scopes
 
@@ -97,3 +123,7 @@ The exact optimized editor output at `76a647e6d475ef499d2450d09cac65f2e9c66eb8` 
 ## Repeated rotation and scale endurance
 
 A separate fresh offline React context opens the same two-layer 8 MP fixture. The real keyboard path rotates it clockwise eight times by 15 degrees, then counterclockwise eight times, followed by four alternating 10-pixel width and height increases. An independent closed-form matrix oracle checks durable history and predicts exact opaque red, blue and white interior pixels, skipping only a conservative three-source-pixel interpolation boundary. Each step hashes the complete 128×128 affected region, checks distant background and requires a changed image. After every eight commands, inspect the latest durable checkpoint, three retained undo states, stable layer keys, six unique rasters and original/background sharing. Record driver timings, cropped and full native draw counts and post-GC memory. Non-display full draws include transformed source rendering as well as any copies, so do not label them redundant copies. Reload the saved document, verify exact region hashes for all three Undo/Redo states, then shrink the width by 10 pixels from the recovered original source and confirm its matrix and durability. This is a baseline for general affine rendering optimization, not an assertion of bounded affine draw regions, full-canvas pixel equality, or physical-device performance. Hosted results remain pending.
+
+### Defer optional model operations and exact PNG encoding
+
+Keep the startup bundle strictly below 90,000 gzip bytes. Load the exact-alpha PNG encoder and neural model download/removal implementation only when requested. Use the shared owner-document download adapter. Hold the existing model operation guard before loading optional modules, request persistence synchronously for downloads, and skip storage mutations when the operation loses ownership or is cancelled during loading. The new on-demand tests cover cancellation, concurrent requests, load failure and retry, sequential model download and removal of runtime keys without deleting model keys. The generated standalone modules remain available; exact generated parity and the original startup size gate are unchanged.

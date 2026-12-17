@@ -37,7 +37,7 @@ export async function libraryDomStress(source: Page) {
         template.innerHTML = html[index % html.length];
         const tile = template.content.firstElementChild as HTMLElement;
         for (const node of [tile, ...tile.querySelectorAll<HTMLElement>('*')]) {
-          node.hidden = false;
+          if (node === tile || node.classList.contains('part')) node.hidden = false;
           if (node instanceof HTMLDetailsElement) node.open = false;
           if (node.id) node.id = 'replica-' + index + '-' + node.id;
           for (const attribute of ['aria-describedby', 'aria-labelledby', 'for']) {

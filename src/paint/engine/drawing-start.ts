@@ -1,54 +1,7 @@
 import { strokePressure } from './stroke-pressure.js';
 import { strokeRegion } from './dirty-region.js';
-import type { DirtyRegion } from './dirty-region.js';
-
-type Point = { x: number; y: number };
-type Axis = { origin: Point; angle: number | null };
-type Input = { pointerId: number; pointerType: string; pressure: number; type?: string };
-type Settings = {
-  size: number;
-  color: string;
-  opacity: number;
-  feather: number;
-  filled: boolean;
-};
-type Gesture<C, S, K extends string = string> = {
-  kind: K;
-  pressure: number;
-  axis: Axis | null;
-  start: Point;
-  last: Point;
-  points: Point[];
-  mode: string;
-  width: number;
-  color: string;
-  opacity: number;
-  feather: number;
-  filled: boolean;
-  pointerId: number;
-  documentBefore?: S;
-  before?: C;
-  offset?: Point;
-  commitRegion?: DirtyRegion;
-};
-type Ports<C, S, K extends string = string> = {
-  width: number;
-  height: number;
-  isSelection(kind: string): boolean;
-  isShape(kind: string): boolean;
-  setGesture(gesture: Gesture<C, S, K>): void;
-  capture(pointerId: number): void;
-  refreshSelection(): void;
-  prepareEdit(): S;
-  sourceCanvas(state: S): C;
-  clearText(): void;
-  clearLayer(): void;
-  captureClone(): Point;
-  refreshClone(): void;
-  cloneDab(point: Point, gesture: Gesture<C, S, K>): void;
-  freehandStroke(start: Point, end: Point, gesture: Gesture<C, S, K>): void;
-  composite(source: C, erase: boolean, opacity: number, region: DirtyRegion): void;
-};
+import { isRetouchKind } from './retouch-stroke.js';
+import type { Gesture, Input, Point, Axis, Settings, Ports } from './drawing-start-types.js';
 
 export function beginDrawingGesture<C, S, K extends string = string>(
   kind: K,
@@ -71,6 +24,7 @@ export function beginDrawingGesture<C, S, K extends string = string>(
     color: settings.color,
     opacity: settings.opacity,
     feather: settings.feather,
+    strength: settings.strength ?? 0.5,
     filled: settings.filled,
     pointerId: e.pointerId,
   };
@@ -89,7 +43,20 @@ export function beginDrawingGesture<C, S, K extends string = string>(
     g.offset = { x: source.x - p.x, y: source.y - p.y };
     ports.refreshClone();
     ports.cloneDab(p, g);
-  } else if (!ports.isShape(kind)) ports.freehandStroke(p, p, g);
+  } else {
+    if (kind === 'healing') {
+      const source = ports.captureHealing?.();
+      if (!source) throw new Error('Choose a healing source before drawing.');
+      g.offset = { x: source.x - p.x, y: source.y - p.y };
+    }
+    if (!ports.isShape(kind)) {
+      const changed = ports.freehandStroke(p, p, g);
+      if (isRetouchKind(kind)) {
+        g.commitRegion = changed ?? undefined;
+        return;
+      }
+    }
+  }
   g.commitRegion = strokeRegion(p, p, g.width, ports.width, ports.height);
   ports.composite(g.before, kind === 'eraser', g.opacity, g.commitRegion);
 }

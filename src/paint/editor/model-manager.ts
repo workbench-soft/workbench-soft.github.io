@@ -1,19 +1,16 @@
+import { withNativeUpscaleView } from './upscale-native-view.js';
 import type { UpscaleModelRow, UpscaleModelState } from '../ui/upscale-dialog-types';
 import { models } from './state-models.js';
 import { upscale } from './state-upscale.js';
 import { $ } from './dom.js';
 import { upscaleOptions } from './upscale-dialog.js';
-import {
-  createUpscaleModelView,
-  renderNativeUpscaleModels,
-  modelDownloadFeedback,
-} from '../../../public/paint/modules/upscale-model-view.js';
+import { createUpscaleModelView, modelDownloadFeedback } from '../../../public/paint/modules/upscale-model-view.js';
 import { upscaleModels, modelLabels, runtimeFiles, modelHeaders } from '../../../public/paint/modules/model-config.js';
 import { createModelInventory } from '../engine/model-inventory-controller.js';
 import { createModelOperations } from '../engine/model-operation.js';
 import { persistModels } from '../engine/model-persistence.js';
-import { downloadModels } from '../engine/model-download.js';
-import { removeModel } from '../engine/model-removal.js';
+import { downloadModelsOnDemand } from './model-download-action.js';
+import { removeModelOnDemand } from './model-removal-action.js';
 
 export function modelAction(row: UpscaleModelRow) {
   if (models.modelDownload || upscale.upscaleJobs.busy()) return;
@@ -29,17 +26,21 @@ export function requestModelPersistence() {
 }
 
 export function prepareModels(ids: readonly string[]) {
-  return downloadModels(ids, models.modelCatalogue, models.modelOperations, models.modelStoragePorts);
+  return downloadModelsOnDemand(ids, models.modelCatalogue, models.modelOperations, models.modelStoragePorts);
 }
 
 export function removeCachedModel(id: string) {
-  return removeModel(id, models.modelCatalogue, models.modelOperations, models.modelStoragePorts);
+  return removeModelOnDemand(id, models.modelCatalogue, models.modelOperations, models.modelStoragePorts);
 }
 
 export function initializeModelManager() {
-  models.modelView = createUpscaleModelView((state: UpscaleModelState, previous?: UpscaleModelState) => {
-    if (upscale.nativeUpscaleDialog && !upscale.upscaleDialog.isReactOwned())
-      renderNativeUpscaleModels($, state, modelAction, previous);
+  let rendered: UpscaleModelState | undefined;
+  models.modelView = createUpscaleModelView((state) => {
+    withNativeUpscaleView(({ renderNativeUpscaleModels }) => {
+      if (models.modelView.getSnapshot() !== state) return;
+      renderNativeUpscaleModels($, state, modelAction, rendered);
+      rendered = state;
+    });
   });
   models.modelCatalogue = {
     models: upscaleModels,

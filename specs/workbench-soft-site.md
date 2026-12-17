@@ -642,3 +642,65 @@ The studio needed one public site for its apps and their installers.
     each of the 9 languages, and its Web platform links there.
 - **Limits** the first visit loads CanvasKit, about 7 MB, before the sky
   shows.
+- **Hidden folders** the first live sky stayed blank: Expo puts its fonts
+  under `assets/node_modules/.pnpm/`, and the Pages artifact dropped each dot
+  folder, so the fonts 404ed. `upload-pages-artifact` now runs with
+  `include-hidden-files: true`, which also serves
+  `public/.well-known/security.txt` for the first time.
+
+## 2026-12-13 Design system page
+
+- **What** `/docs/design-system/` explains the shared design system: rules,
+  tokens, product themes, the decision guide, generators, how an app syncs,
+  wires and checks it, how it changes, and where the rollout stands. The
+  docs index links it.
+- **Kept in step** the design rules in `agent-skills-private` require each
+  change to the design system to update this page in the same change set.
+
+### 2026-12-14 Design system guide in every language
+
+- The design system guide belongs to the documentation index for each locale.
+- The guide MUST use the same localized routes and language picker as the app guides. The app catalog MUST continue to link each app guide from its project.
+- The site checks MUST cover index links and locale parity for both the design system guide and the app guides.
+
+## 2026-12-14 Design system page: raw color check
+
+- **What** the "Check" step of `/docs/design-system/` now explains the raw
+  color ratchet in all 9 languages: a file may not gain a hex code or other
+  raw color, and old files may only lose theirs.
+
+## 2026-12-14 Design system page: domain exceptions
+
+- **What** the "Check" step now says that data colors and brand art may be
+  listed as raw color exceptions with a written reason, in all 9 languages.
+
+### 2026-12-15 Workspace commit quality guide
+
+- **What** the workspace guide and documentation index in all nine languages
+  describe local formatting, the planned API commit trigger, scoped lint,
+  safe fixes and main Checks/AutoHeal fallback.
+- **Status** distinguish existing local formatting from planned cloud and
+  lint coverage. Publish no private source or infrastructure details.
+- **Verification** retain guide routes and locale parity; check the actual
+  published page after the Pages deployment.
+
+### 2026-12-15 Workspace local scoped lint status
+
+- **What** update the Workspace guide in all nine languages to describe the current local scoped lint adapters: Ruff for Python, Oxlint for eligible JavaScript and TypeScript, ShellCheck for explicitly listed shell paths, and markdownlint-cli2 for staged Markdown when pinned and declared in the repository lint task.
+- **Cloud** document the trusted checkout executor for cloud agents with an approved shell, and state that connector-only sessions cannot execute local tools.
+- **Limits** GitHub API and web commits still bypass the local hook. A server-side API commit operation is not available. Main Checks and AutoHeal remain the fallback; full project checks stay on main. Fleet coverage and AutoHeal parity remain in rollout.
+- **Verification** compare the nine localized guide sections and routes, run the existing Pages build and verify the published guide after deployment. A local feature-check is unverified in this connector-only session.
+
+### 2026-12-15 Workspace guide: current local lint adapters
+
+- **Content** describe the current local staged adapters in all nine languages: Ruff, Oxlint, ShellCheck and conditional Markdownlint. State the pin and task requirements and the exact-path, diagnostics-only behavior.
+- **Cloud** document the trusted checkout executor for agents with an approved shell. Explain that connector-only sessions cannot execute local tools.
+- **Limits** direct GitHub API and web commits still bypass the local hook; a server-side API commit operation is not available. Main Checks and AutoHeal remain the fallback, with full project checks on main.
+- **Acceptance** preserve localized routes and guide links. Verify the Pages deployment and published guide. Manual locale comparison is not a substitute for the local feature-check.
+
+### 2026-12-15 Songfactory catalog documentation parity
+
+- **Why** Songfactory main now includes new-song drafting, a reusable style library, bilingual categorized lyric review and resumable Check all runs. The public project panel, architecture records and localized user guides described only the earlier catalog.
+- **Changes** update the Song catalog feature in the project catalog and all nine architecture records; add the same user-facing flow and limits to all nine Markdown guides; add a site feature entry with the canonical Songfactory spec link.
+- **Limits** Songfactory is an internal studio tool. Public copy describes user-visible workflows only and excludes account-pool, browser-profile and internal automation details.
+- **Verification** the Pages build, localized route/link check, catalog parity, lint and production publication must pass on the merged revision.

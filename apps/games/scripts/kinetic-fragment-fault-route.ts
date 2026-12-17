@@ -1,3 +1,4 @@
+import { workshopSocket } from './kinetic-free-workshop-fixture.ts';
 import type { Page } from 'playwright';
 import { recordHistory, type HistoryCommand, type HistoryWatch } from './kinetic-history-observer.ts';
 
@@ -20,7 +21,7 @@ export async function fragmentFaultRoute(page: Page, watch: HistoryWatch) {
     dropped: false,
     holdInsert: false,
   };
-  await page.routeWebSocket('**/games/ws/machine/*', async (socket) => {
+  await page.routeWebSocket(workshopSocket, async (socket) => {
     if (faults.offline) return socket.close({ code: 1012, reason: 'Fragment outage acceptance' });
     const server = socket.connectToServer();
     faults.disconnect = () => socket.close({ code: 1012, reason: 'Fragment outage acceptance' });

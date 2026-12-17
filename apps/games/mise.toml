@@ -9,10 +9,16 @@ run = "pnpm dev"
 [tasks.check]
 description = "Lint, typecheck and test"
 run = "pnpm lint && pnpm typecheck && pnpm test"
+depends = ["design-check"]
+
+[tasks.design-check]
+description = "Check the shared design snapshot and Kinetic CSS baseline"
+run = "mise -C ../.. run design-check"
 
 [tasks.build]
 description = "Build the static site into dist/"
 run = "pnpm build"
+depends = ["design-check"]
 
 [tasks.preview]
 description = "Build, then serve dist/ and the Worker together on port 8787"
@@ -20,7 +26,7 @@ run = "pnpm build && pnpm exec wrangler dev --port 8787"
 
 [tasks.deploy]
 description = "Build and deploy to Cloudflare"
-run = "pnpm build && node scripts/kinetic-profile-deploy.ts"
+run = "pnpm build && pnpm exec wrangler deploy"
 
 [tasks."app:android"]
 description = "Build the pages, copy them into the Android app and open Android Studio"

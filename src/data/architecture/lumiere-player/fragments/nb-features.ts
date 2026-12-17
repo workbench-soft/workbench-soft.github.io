@@ -2,13 +2,15 @@ import type { Arch } from '../../types';
 
 const features: Arch['features'] = {
   'Direct folder browsing and playback':
-    'USB-mapper åpnes gjennom filsystemet i Android, og libVLC blar i SMB-delingene. Den lagrede NAS-listen blir på enheten, utenfor Android-sikkerhetskopien.',
+    'USB-mapper åpnes gjennom filsystemet i Android, og libVLC blar i SMB-delingene. Den lagrede NAS-listen blir på enheten, utenfor Android-sikkerhetskopien. Treoppdateringen lagrer et eget øyeblikksbilde av åpne mappe-ID-er og fokus i enhetsinnstillingene (Android) eller lokal lagring (webOS og datamaskin). Bare disse grenene gjenåpnes, og utdaterte automatiske åpninger ignoreres. Hvis målet mangler i det bufrede treet, oppdateres listen én gang. Musikkvisningen på iPhone oppretter en midlertidig rad fra den aktive køen uten å endre biblioteket.',
+  'List item context menus':
+    'Android og den delte webOS-/skrivebordssiden bygger handlingene fra identiteten til den valgte raden, ikke fra elementet som spilles av. Avspilling, egenskaper og støttede handlinger for kopiering, kø og favoritter forblir knyttet til raden. Bare skrivebordsappen bruker den innebygde tjenesten til å vise den valgte filen i Explorer eller Finder.',
   Resume:
     'Spilleren lagrer hver posisjon i SQLite hvert 5. sekund og ved avslutning. Fillisten leser samme tabell for linjen under hver fil.',
   'Subtitles and audio':
     'libVLC viser de innebygde sporene og undertekstfilene i mappen. Tekstundertekster leses som UTF-8, ellers som Windows-1251.',
   Controls:
-    'Spilleren styrer hoppene og farten i libVLC. En kømodul holder rekkefølgen, tilfeldig avspilling og gjentakelse.',
+    'Spilleren styrer hopp og fart i libVLC; en kømodul holder rekkefølge, tilfeldig avspilling og gjentakelse. Den egne lydbokspilleren har merkede hopp på ±5/10/30 sekunder, egne knapper for forrige/neste kapittel og handlinger for forrige/neste bok. Bytte av kapittel eller bok krever bekreftelse; tidshopp skjer umiddelbart. Android holder søk innenfor gjeldende kapittel og viser fremdriften for hele boka som skrivebeskyttet; den delte webOS-/skrivebordsspilleren bruker samme navigasjon. Android lagrer musikkens shuffle, gjentakelse og lydhastighet i SharedPreferences; lydbokkøer slår midlertidig av shuffle og gjentakelse uten å overskrive lagrede musikkmoduser. iOS lagrer shuffle, gjentakelse og bokhastighet i UserDefaults; webOS og skrivebord lagrer moduser, hastighet og lokalt volum i localStorage. Spillerens lokale volum er atskilt fra systemvolumet.',
   Updates:
     'Ved oppstart leser APK-en den nyeste utgivelsen på GitHub og laster ned en nyere APK. Android-installasjonen ber så om bekreftelse.',
   Ads: 'AdMob viser banneret på telefonen etter samtykkeskjemaet fra Google. Én sjekk skjuler det etter kjøp av Fjern reklame eller Pro, og TV-en viser ikke reklame.',
@@ -17,7 +19,7 @@ const features: Arch['features'] = {
   'Touch on a phone':
     'Et lag for bevegelser over videoen gjør trykk og dra til hopp, søk, lysstyrke og volum. Fjernkontrollen på TV-en går forbi dette laget.',
   'Panel buttons':
-    'Det valgte settet ligger i spillerinnstillingene på enheten. Spilleren bygger knapperaden fra det, og libVLC skalerer bildet.',
+    'Det valgte settet ligger i spillerinnstillingene på enheten. Spilleren bygger knapperaden fra det, og libVLC skalerer bildet. Android filtrerer det lagrede knappevalget; den felles webOS- og skrivebordssiden filtrerer kontrollene som er plassert på verktøylinjen. Menyen åpnes ved utløseren og lukkes uten å aktivere underliggende kontroller. Når filmkontrollene er skjult, kan du trykke OK på fjernkontrollen eller Enter for å sette filmen på pause eller fortsette. Tilbake-knappen vises sammen med kontrollene når filmen er satt på pause. Bruk den eller Tilbake på fjernkontrollen for å gå til listen.',
   'Sponsor skip':
     'Spilleren leser SponsorBlock-kapitlene i filen, eller spør SponsorBlock-API-et med en hash av video-ID-en. libVLC hopper så over hvert segment.',
   'Phone speaker':
@@ -26,11 +28,11 @@ const features: Arch['features'] = {
   'Music library':
     'En WorkManager-jobb går gjennom hver mappe og leser taggene med libVLC. Sangene havner i SQLite på enheten, utenfor Android-sikkerhetskopien.',
   'Music player':
-    'En Media3-økt spiller sangene med libVLC uten video. Den tegner varselet og låseskjermen, og spillerlinjen følger den på hver skjerm.',
+    'En Media3-økt spiller sangene med libVLC uten video. Den tegner varselet og låseskjermen, og spillerlinjen følger den på hver skjerm. Android kombinerer lydfokus og opptaksmetadata, ikke lyd eller appidentitet. Talegjenkjenning med samme 16 kHz mono-format som den delte vekkeordlytteren er avhengig av lydfokus.',
   'MusicBrainz and YouTube':
     'MusicBrainz navngir sangene, artistene og albumene. yt-dlp kjører i Python gjennom Chaquopy og henter lyden fra YouTube, i APK-en fra GitHub.',
   Audiobooks:
-    'En skanning samler lydfilene i bøker etter OPF-filen, taggene og mappenavnene. Wikidata navngir forfatteren, og SQLite holder stedet i hver bok.',
+    'Skanningen grupperer lydfiler til bøker ut fra OPF-metadata, tagger og mappenavn. Android BookScreen og den delte webOS-/skrivebordsspilleren viser omslag, kapittelliste og samlet fremdrift. Innebygde kapittelmarkører brukes når de finnes; ellers er hver lydfil et kapittel. Kapittellinjen søker bare innenfor gjeldende kapittel; fremdriften for hele boka er skrivebeskyttet. Bytte til forrige/neste kapittel eller bok krever bekreftelse, og lagrede posisjoner gjenopptas. På Android og Google TV oppdaterer kapittelmarkører som oppdages sent listen uten å starte avspillingen på nytt. På Android, Google TV, webOS og skrivebord spoles ikke boka tilbake når den eneste gjeldende kapittelraden velges.',
   'Video library':
     'Skanningen lagrer bare stien til hver video i SQLite. En tolker leser serie, sesong og episode fra navnene, og Wikidata legger til andre navn. Telefonen leser og skriver filmdataene til LG-TV-en i en fil ved siden av filmene på NAS-en, over SMB med smbj.',
   'Find tabs':
@@ -49,6 +51,10 @@ const features: Arch['features'] = {
     'NasFind banker på port 445 over hele TV-ens /24-nett og spør NetBIOS om hvert navn. Etter innloggingen lister libVLC de delte mappene, og biblioteksmappene lagrer typen til hver mappe i SharedPreferences.',
   'Windows and Mac app':
     'Electron kjører webOS-siden og Node-tjenesten uendret. Siden lastes fra sin egen lumiere://-opprinnelse, og tjenesten viser hjemmemappen og diskene i stedet for USB-pinner.',
+  'Windows notification area':
+    'Windows-skrivebordsappen lar avspillingen fortsette når vinduet lukkes. Ikonet i systemstatusfeltet slår avspillingen av eller på, og menyen åpner vinduet eller avslutter appen.',
+  'iPhone app':
+    'iOS 17+-klienten er en innebygd SwiftUI- og AVFoundation-app. Den bruker sikkerhetsomfangede bokmerker for mapper, lagrer lokale avspillingsposisjoner, støtter lyd på låseskjermen og har lokaliserte talekommandoer samt valgfri Hey Lumi.',
   'Continue Watching':
     'Begge appene bygger radene fra de lagrede posisjonene, nyeste øverst, opptil 20. En posisjon på 95 % teller som sett, og en sett episode viker for den neste.',
   'Film look':
@@ -66,9 +72,9 @@ const features: Arch['features'] = {
   'Lumiere as the default player':
     'OpenActivity på Android tar imot hver video- og musikkfil og gir lesetillatelsen videre til spilleren. På datamaskinen registrerer installasjonsprogrammet typene, og siden henter filen én gang fra /luna/opened og spiller den fra mappen dens.',
   'Four home destinations and a content filter':
-    'Hovedvisning og medietypefilter er uavhengige tilstander. Gjennomgang av enhetsmapper beholder treff og deres overordnede mapper; filteret gjelder også Spill alle og Tilfeldig avspilling.',
+    'Hovedvisning og medietypefilter er uavhengige tilstander. Gjennomgang av enhetsmapper beholder treff og deres overordnede mapper; filteret gjelder også Spill alle og Tilfeldig avspilling. Velgerne for visning og medietype er separate, innrammede kontroller med 8 enheters avstand; fokus skilles fra valget.',
   'Headset seeking':
-    'Den felles spoleregelen gjør mottatte retningskommandoer om til korte eller akselererende trinn, stopper gjentakelse ved slipp og lagrer fast trinnlengde i innstillingene. Velg Auto, 5, 10 eller 30 sekunder direkte under «Flere handlinger».',
+    'Neste og Forrige via Bluetooth eller systemet bytter sang én gang per trykk i musikk og spoler i lydbøker og filmer. Spol frem og tilbake spoler alltid. Den felles spoleregelen gjør mottatte retningskommandoer om til korte eller akselererende trinn, stopper gjentakelse ved slipp og lagrer fast trinnlengde i innstillingene. Velg Auto, 5, 10 eller 30 sekunder direkte under «Flere handlinger».',
 };
 
 export default features;

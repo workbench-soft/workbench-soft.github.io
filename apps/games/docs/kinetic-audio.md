@@ -2,11 +2,25 @@
 
 Open **Inspector → Sound** to enable sound and adjust the mixer.
 Master controls the full output. Effects controls collisions, device loops,
-edit clicks, signals and victory. Music controls an optional quiet phrase
-during a run. New browsers start muted with music at 0%.
+edit clicks, signals and victory. Music controls the soundtrack. New browsers start muted with music at 0%.
 **Preview sound** plays a quiet rising cue while editing or paused, using
 the current Master and Effects levels. It is unavailable when either
 channel is at 0%, sound is off or playback cannot start.
+
+Open the note button in the main menu or workshop header to reveal the vertical
+music slider and a separate mute toggle underneath. Click the note again, click
+outside or press Escape to close the panel. Opening it does not change music.
+The mute toggle remembers the last audible music level. Turning on music from the
+quick control also enables the sound mixer if it was off. Pause and reset keep
+the workshop soundtrack playing. Each authored campaign rotates its own share
+of the 48 recordings, with both takes of a composition assigned together.
+The five campaign playlists contain 10, 10, 10, 10 and 8 recordings when all
+24 pairs are available. The menu, free workshop and generated missions retain
+their existing playlists. Switching campaigns fades the old voices and loads
+the next list; moving within a campaign does not restart music. The recordings
+come from the Cloudflare CDN, and the browser starts music after interaction.
+When a recording is unavailable during a workshop run, the original quiet phrase
+can play locally.
 
 ## Saved settings
 
@@ -41,8 +55,8 @@ The simulation, goal labels and signal status work with sound off.
 - **Feedback:** committed room or local edits click, signal changes pulse, and a new
   victory plays a short rising phrase. Reconnecting to an existing result
   does not replay the victory.
-- **Music:** an original generated phrase plays only while running and its
-  channel is above 0%. It uses no downloaded recording or external asset.
+- **Music:** songs fade in and out. The outgoing song overlaps its replacement
+  when the next recording is ready. The menu and workshop use different playlists.
 
 The sound palette groups catalogue parts by audible material. For a contact
 between different materials, the dynamic participant supplies the timbre.
@@ -55,8 +69,8 @@ quiet. Local audio does not open a room connection.
 
 ## Pause and leave
 
-Pause, reset, victory and timeout fade the device loops and music.
-Mute, disconnect and hiding the document silence the output and suspend it.
+Pause, reset, victory and timeout fade the device loops and the local fallback phrase.
+Mute and hiding the document fade the soundtrack before it pauses. Changing views fades the outgoing page and brings in the destination playlist once the browser allows playback. Disconnecting still silences workshop effects.
 Returning can restore an already unlocked context; if the browser blocks
 resume, the mixer offers Retry. Fresh frames supply scene sounds. Old
 impacts, interrupted voices and stale device observations are discarded.

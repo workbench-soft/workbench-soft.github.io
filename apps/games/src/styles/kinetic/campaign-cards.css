@@ -45,14 +45,6 @@
 .campaign-recommendation button {
   margin: 8px 0 0 8px;
 }
-#mission-hint button,
-.campaign-run-summary button {
-  pointer-events: auto;
-  width: 100%;
-  margin-top: 8px;
-  min-height: 36px;
-  font-size: 0.9rem;
-}
 #mission-hint ol {
   padding-left: 20px;
   margin: 8px 0;
@@ -63,25 +55,12 @@
 #mission-hint output {
   display: block;
 }
-.objective:has(details[open]) {
-  max-height: min(70vh, 560px);
-  overflow-y: auto;
-  pointer-events: auto;
-}
 .campaign-run-summary p + p {
   margin-top: 8px;
 }
 @media (max-width: 560px) {
   .campaign-recommendation button {
     margin-left: 0;
-  }
-  .objective:has(details[open]) {
-    max-width: min(300px, calc(100vw - 40px));
-  }
-  #mission-hint p,
-  #mission-hint li,
-  .campaign-run-summary p {
-    font-size: 12px;
   }
 }
 .objective-requirements ul,

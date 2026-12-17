@@ -1,3 +1,5 @@
+import { DOWNHILL_EXACT } from './machine-authored-downhill-exact.ts';
+import { CHAIN_EXACT } from './machine-authored-chain-exact.ts';
 import { TAIL_MISSIONS } from './machine-authored-tail.ts';
 import { TOY_MISSIONS } from './machine-toy-missions.ts';
 import { GOAL_PART_MISSIONS } from './machine-goal-part-missions.ts';
@@ -7,6 +9,7 @@ import { FIELD_VARIANT_MISSIONS } from './machine-field-variant-missions.ts';
 import { IMPACT_TRIGGER_MISSIONS } from './machine-impact-trigger-missions.ts';
 import { PIVOT_ROTOR_MISSIONS } from './machine-pivot-rotor-missions.ts';
 import type { Authored } from './machine-puzzle-builder.ts';
+import { appendExactLegacyVariants as exactLegacy } from './machine-authored-exact-remainder.ts';
 import { STARTER_MISSIONS } from './machine-authored-starter.ts';
 import { HYBRID } from './machine-authored-hybrid.ts';
 import { INVERTER } from './machine-authored-inverter.ts';
@@ -43,7 +46,7 @@ import { PAYLOAD_VARIANTS } from './machine-payload-variants.ts';
 import { releaseLatchMission } from './machine-authored-release-latch.ts';
 
 // Stable negative IDs distinguish authored puzzles from existing procedural room saves.
-export const AUTHORED = [
+const AUTHORED_BASE = [
   ...STARTER_MISSIONS,
   ...ADVANCED,
   ...POWERED,
@@ -90,5 +93,6 @@ export const AUTHORED = [
   ...TOY_MISSIONS,
   ...TAIL_MISSIONS,
 ] as const;
+export const AUTHORED = [...AUTHORED_BASE, ...exactLegacy(AUTHORED_BASE), DOWNHILL_EXACT, ...CHAIN_EXACT] as const;
 export const authoredId = (index: number) => -2 - index;
 export const authoredAt = (id: number): Authored | undefined => AUTHORED[-2 - id];

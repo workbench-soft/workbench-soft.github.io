@@ -1,14 +1,25 @@
 import assert from 'node:assert/strict';
-import { waitForBrowser } from './paint-browser-wait.mjs';
+import { waitForShareCompletion } from './paint-browser-authenticated-share-diagnostics.mjs';
 
-export async function authorizedPage(context, url, content, serviceOrigin, errors, enableV3 = false) {
+export async function authorizedPage(
+  context,
+  url,
+  content,
+  serviceOrigin,
+  errors,
+  enableV3 = false,
+  automatic = false,
+) {
   const page = await context.newPage();
   page.setDefaultTimeout(20000);
   page.on('pageerror', (error) => errors.push(error.message));
   await page.goto(url);
   await page.locator('#layerList .layer-row').waitFor();
   await page.addScriptTag({ content });
-  await page.evaluate(([origin, v3]) => window.paintAuthorized.install(origin, v3), [serviceOrigin, enableV3]);
+  await page.evaluate(
+    ([origin, v3, auto]) => window.paintAuthorized.install(origin, v3, auto),
+    [serviceOrigin, enableV3, automatic],
+  );
   await page.getByRole('button', { name: 'Share', exact: true }).waitFor();
   return page;
 }
@@ -30,21 +41,6 @@ export async function waitRoomSaved(page) {
   );
 }
 
-export async function waitRoomPixels(page, expected, { changed = false } = {}) {
-  return waitForBrowser(
-    page,
-    async ({ expected, changed }) => {
-      const canvas = document.querySelector('#image');
-      const pixels = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data;
-      const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', pixels));
-      const digest = Array.from(hash, (byte) => byte.toString(16).padStart(2, '0')).join('');
-      return (changed ? digest !== expected : digest === expected) && digest;
-    },
-    { expected, changed },
-    { label: changed ? 'Rendered peer pixels changed' : 'Exact rendered peer pixels' },
-  );
-}
-
 export async function shareRoom(page, { expectedLayers = 1 } = {}) {
   const writes = [];
   const observe = (request) => {
@@ -61,11 +57,14 @@ export async function shareRoom(page, { expectedLayers = 1 } = {}) {
   assert.deepEqual(writes, [], 'Preparing and reviewing a share preview makes no service write or artwork upload');
   await dialog.getByRole('checkbox').check();
   await dialog.getByRole('button', { name: 'Upload and create' }).click();
-  await dialog.waitFor({ state: 'hidden' });
-  await waitRoomSaved(page);
-  page.off('request', observe);
-  assert.ok(writes.includes('PUT'), 'Confirmed sharing uploads private artwork through the real service');
-  assert.equal(await page.evaluate(() => window.paintAuthorized.status().role), 'owner');
+  try {
+    await waitForShareCompletion(page, dialog, writes);
+    await waitRoomSaved(page);
+    assert.ok(writes.includes('PUT'), 'Confirmed sharing uploads private artwork through the real service');
+    assert.equal(await page.evaluate(() => window.paintAuthorized.status().role), 'owner');
+  } finally {
+    page.off('request', observe);
+  }
 }
 
 export async function roomInvite(page, role) {
@@ -90,3 +89,5 @@ export async function joinRoom(page, invitation, name) {
   await dialog.waitFor({ state: 'hidden' });
   await waitRoomSaved(page);
 }
+
+export { waitRoomPixels } from './paint-browser-authenticated-pixels.mjs';

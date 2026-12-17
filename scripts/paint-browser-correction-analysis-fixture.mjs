@@ -1,7 +1,16 @@
 import assert from 'node:assert/strict';
+import { observeAutoWorker } from './paint-browser-correction-auto-probe.mjs';
 import { installPreviewProbe } from './paint-browser-correction-preview-probe.mjs';
 
-export async function openCorrectionAnalysisFixture(browser, url, axe, fallback = false, previewMode, install) {
+export async function openCorrectionAnalysisFixture(
+  browser,
+  url,
+  axe,
+  fallback = false,
+  previewMode,
+  install,
+  size = { width: 100, height: 60 },
+) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, locale: 'en-US' });
   try {
     await page.addInitScript((fallback) => {
@@ -23,23 +32,24 @@ export async function openCorrectionAnalysisFixture(browser, url, axe, fallback 
     if (previewMode) await installPreviewProbe(page, previewMode);
     await page.goto(url);
     await page.waitForFunction(() => document.querySelector('#layerList .layer-row'));
-    const fixture = await page.evaluate(() => {
+    const fixture = await page.evaluate(({ width, height }) => {
       const canvas = document.createElement('canvas');
-      canvas.width = 100;
-      canvas.height = 60;
+      canvas.width = width;
+      canvas.height = height;
       const ctx = canvas.getContext('2d');
       ctx.fillStyle = 'rgb(140,130,120)';
-      ctx.fillRect(0, 0, 100, 60);
+      ctx.fillRect(0, 0, width, height);
       ctx.fillStyle = '#fff';
-      ctx.fillRect(0, 0, 10, 60);
-      ctx.clearRect(10, 0, 10, 60);
+      const band = width / 10;
+      ctx.fillRect(0, 0, band, height);
+      ctx.clearRect(band, 0, band, height);
       ctx.fillStyle = 'rgb(220,40,90)';
-      ctx.fillRect(20, 0, 10, 60);
+      ctx.fillRect(2 * band, 0, band, height);
       return {
         format: 'workbench-paint',
         version: 1,
-        width: 100,
-        height: 60,
+        width,
+        height,
         active: 0,
         layers: [
           {
@@ -52,7 +62,7 @@ export async function openCorrectionAnalysisFixture(browser, url, axe, fallback 
           },
         ],
       };
-    });
+    }, size);
     await page.locator('#projectFile').setInputFiles({
       name: 'analysis.paint.json',
       mimeType: 'application/json',
@@ -60,9 +70,15 @@ export async function openCorrectionAnalysisFixture(browser, url, axe, fallback 
     });
     await page.waitForFunction(() => document.querySelector('#status').textContent === 'Layered project opened.');
     if (install) await install(page);
+    const worker = await page.evaluateHandle(() => window.Worker);
+    await observeAutoWorker(page, 'hold');
     await page.locator('#colorCorrection').click();
     const dialog = page.getByRole('dialog', { name: 'Color correction' });
-    await dialog.waitFor();
+    await dialog.getByRole('button', { name: 'Cancel Auto analysis', exact: true }).click();
+    await page.evaluate((original) => {
+      window.Worker = original;
+    }, worker);
+    await worker.dispose();
     if (axe) await page.addScriptTag({ path: axe });
     return {
       page,

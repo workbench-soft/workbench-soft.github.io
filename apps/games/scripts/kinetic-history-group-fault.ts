@@ -1,3 +1,4 @@
+import { workshopSocket } from './kinetic-free-workshop-fixture.ts';
 import type { Page } from 'playwright';
 import { recordHistory, type HistoryCommand, type HistoryWatch } from './kinetic-history-observer.ts';
 
@@ -7,7 +8,7 @@ export async function groupCopyFault(page: Page, watch: HistoryWatch) {
     dropped: false,
     resumeRequests: 0,
   };
-  await page.routeWebSocket('**/games/ws/machine/*', (socket) => {
+  await page.routeWebSocket(workshopSocket, (socket) => {
     const server = socket.connectToServer();
     socket.onMessage((message) => {
       const value = JSON.parse(String(message));

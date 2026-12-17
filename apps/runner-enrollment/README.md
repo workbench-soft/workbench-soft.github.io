@@ -64,6 +64,22 @@ response is sent. A lost response requires a fresh enrollment. Confirmation
 accepts `{runnerId,runnerName}` and returns `{status:'pending'}` or `{status:'online'}`.
 It remains available for 15 minutes after credential delivery and supports retries.
 
+Lite runner promotion uses the same bearer proof and a JSON body containing
+exactly `{phase,runnerId,runnerName}` with the original confirmed runner identity.
+
+1. Send `phase:'prepare'` until the server returns `200 {status:'ready'}`.
+   The first prepare removes the `lite` label, sets `upgrading`, and returns
+   `202 {status:'busy'}`. Later prepares return `202` while the runner is busy
+   or offline.
+2. Once ready, finish installing the full toolchains on the same computer.
+3. Send `phase:'complete'`. Retry on `202 {status:'busy'}`; success is
+   `200 {status:'full'}`. Repeating completion after success is idempotent.
+
+A missing promotion record returns `404`; a mismatched bearer or runner identity
+returns `403`. Completing before preparation or missing native runner labels
+returns `409`. If GitHub fails to apply the expected labels, the service returns
+`503` instead of recording a successful promotion.
+
 ## Trust boundary
 
 See [SECURITY.md](SECURITY.md). Ordinary GitHub organization membership cannot

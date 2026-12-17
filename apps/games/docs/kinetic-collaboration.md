@@ -77,6 +77,9 @@ keeps each until the room's durable answer and the matching snapshot arrive.
 - **What queues** moving, rotating, deleting, placing by drop, connecting and
   disconnecting single parts MAY queue behind an edit in flight. Group, history,
   fragment and placement actions still wait for the queue to empty.
+- **Concurrent placement** independent placements can share a source revision,
+  but a second placement that would overlap an already accepted solid is
+  refused as a conflict; it consumes no inventory, revision or receipt.
 - **Rebase** a queued edit expects the revision right after its predecessor.
   When the predecessor lands at exactly that revision, the next edit keeps it;
   otherwise the room answers a conflict.

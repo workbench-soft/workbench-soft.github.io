@@ -1,6 +1,7 @@
 import type { Camera } from 'three';
 import type { EditorState } from '../state.ts';
-import { commitPose } from './commit.ts';
+import { commitPose, explainRefusal, placementRefusal } from './commit.ts';
+import { isPart } from '../../shared/machine.ts';
 import { centerOf, liftedPart, movedPart, panTarget, turnedPart } from './drag.ts';
 import { finishSpatialGroup, previewSpatialGroup } from './group-drag.ts';
 import { toScreen } from './overlay-2d.ts';
@@ -30,9 +31,15 @@ export function moveSpatialPointer(s: EditorState, drag: Drag, camera: Camera, e
       : drag.mode === 'height'
         ? liftedPart(s, drag, e.clientY)
         : turnedPart(drag, { x: centre.x + r.left, y: centre.y + r.top }, e);
-  if (!next) return;
-  drag.moved = true;
-  if (drag.mode === 'turn' || !previewSpatialGroup(s, drag, next)) s.current.set(next.id, next);
+  if (!next || !isPart(next)) return;
+  if (drag.mode !== 'turn' && previewSpatialGroup(s, drag, next)) {
+    drag.moved = true;
+  } else {
+    const found = placementRefusal(s, next);
+    if (found) return explainRefusal(s, found);
+    drag.moved = true;
+    s.current.set(next.id, next);
+  }
   s.invalidate();
 }
 

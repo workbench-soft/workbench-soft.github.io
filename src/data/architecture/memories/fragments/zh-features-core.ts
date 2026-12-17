@@ -14,11 +14,12 @@ const core: Arch['features'] = {
     '应用通过 WebDAV 在 NAS 上写入相册文件。NAS 上的 Node 服务器经 Tailscale Funnel 展示它，预览图由 sharp 生成。',
   'Memories in the browser':
     'NAS 上的 Node 服务器提供网页版，并在同一地址转发 WebDAV。Tailscale Serve 让它只在 tailnet 内可见。',
-  Organize: '每张卡片运行一项任务：整理相机照片、上传或释放空间。文件移动前，Rust 文件夹规则先规划文件夹和名称。',
+  Organize:
+    '每张卡片运行一项任务：整理相机照片、上传或释放空间。文件移动前，Rust 文件夹规则先规划文件夹和名称。 在 Android 上，共用的写入队列防止整理和传输同时修改同一文件。卡片显示各步骤的实际文件进度或不确定进度指示，并保留结果。',
   'Import from Google Photos':
     'Google 相册的 Picker API 只显示用户选中的项目。应用把它们下载到相机文件夹，再由上传接手。',
   'Sort picked photos on the NAS':
-    'Rust 文件夹规则为每个文件规划新的文件夹和名称。WebDAV MOVE 把文件放过去，手机索引随即跟上。',
+    'Rust 文件夹规则为每个文件规划新的文件夹和名称。WebDAV MOVE 把文件放过去，手机索引随即跟上。检查页面用红色显示旧路径，用绿色显示新路径。整理过程中，Organize 标题会显示源文件夹。 整理某个月份时，2025/5 和 2025/05 之类的文件夹会合并到 2025/05。',
   Viewer: 'expo-image 在缓存的缩略图上显示完整照片。expo-video 用范围请求从 NAS 流式播放视频。',
   'Connect to the NAS': 'mDNS 搜索列出 Wi-Fi 里的设备，探测找到 WebDAV 端口。登录信息存在手机的安全存储里。',
   'Photos away from home': '启动时和每次网络变化时探测家里的地址。没有回应时，应用改用 Tailscale 地址。',

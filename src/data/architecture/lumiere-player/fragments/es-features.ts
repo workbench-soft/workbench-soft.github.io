@@ -2,13 +2,15 @@ import type { Arch } from '../../types';
 
 const features: Arch['features'] = {
   'Direct folder browsing and playback':
-    'Las carpetas USB se abren con el sistema de archivos de Android, y libVLC recorre las carpetas SMB. La lista de NAS se queda en el dispositivo, fuera de la copia de Android.',
+    'Las carpetas USB se abren con el sistema de archivos de Android, y libVLC recorre las carpetas SMB. La lista de NAS se queda en el dispositivo, fuera de la copia de Android. La actualización del árbol guarda una copia independiente de los identificadores de las carpetas abiertas y el foco en las preferencias (Android) o el almacenamiento local (webOS y escritorio). Solo restaura esas ramas e ignora las solicitudes automáticas obsoletas. Si el destino no aparece en el árbol en caché, se actualiza la lista una vez. La pantalla Música de iPhone crea una fila temporal a partir de la cola activa sin modificar la biblioteca.',
+  'List item context menus':
+    'Android y la página compartida de webOS/escritorio crean las acciones a partir de la identidad de la fila seleccionada, no del elemento que se está reproduciendo. La reproducción, las propiedades y las acciones compatibles de copiar, cola y favoritos permanecen vinculadas a esa fila. Solo la versión de escritorio usa el servicio nativo para mostrar el archivo seleccionado en el Explorador o Finder.',
   Resume:
     'El reproductor guarda cada posición en SQLite cada 5 segundos y al salir. La lista de archivos lee la misma tabla para la barra bajo cada archivo.',
   'Subtitles and audio':
     'libVLC lista las pistas integradas y los archivos de subtítulos de la carpeta. Los subtítulos de texto se leen como UTF-8, si no como Windows-1251.',
   Controls:
-    'El reproductor maneja en libVLC los saltos y la velocidad. Un módulo de cola guarda el orden, el aleatorio y la repetición.',
+    'El reproductor maneja en libVLC los saltos y la velocidad; un módulo de cola guarda el orden, el aleatorio y la repetición. El reproductor de audiolibros ofrece saltos etiquetados de ±5/10/30 s, botones separados de capítulo anterior/siguiente y acciones de libro anterior/siguiente. Cambiar de capítulo o libro pide confirmación; los saltos de tiempo son inmediatos. Android limita los saltos al capítulo actual y mantiene el progreso del libro completo en solo lectura; el reproductor compartido de webOS/escritorio usa la misma navegación. Android guarda el aleatorio, la repetición y la velocidad de audio en SharedPreferences; las colas de audiolibros desactivan temporalmente el aleatorio y la repetición sin sobrescribir los modos de música guardados. iOS guarda el aleatorio, la repetición y la velocidad de los libros en UserDefaults; webOS y escritorio guardan los modos, la velocidad y el volumen local en localStorage. El volumen local del reproductor es independiente del volumen del sistema.',
   Updates:
     'Al abrir, el APK lee la última versión en GitHub y baja un APK más nuevo. El instalador de Android pide luego la confirmación.',
   Ads: 'AdMob muestra el banner en el móvil tras el formulario de consentimiento de Google. Una sola comprobación lo oculta tras una compra Pro o Quitar anuncios, y la TV no muestra anuncios.',
@@ -17,7 +19,7 @@ const features: Arch['features'] = {
   'Touch on a phone':
     'Una capa de gestos sobre el vídeo convierte toques y arrastres en saltos, búsqueda, brillo y volumen. El mando de la TV pasa por encima de esa capa.',
   'Panel buttons':
-    'La elección se guarda en las preferencias del reproductor en el dispositivo. El reproductor arma su fila de botones con ella, y libVLC escala la imagen.',
+    'La elección se guarda en las preferencias del reproductor en el dispositivo. El reproductor arma su fila de botones con ella, y libVLC escala la imagen. Android filtra la selección guardada de botones; la página compartida de webOS y escritorio filtra los controles montados en la barra. El menú se ancla a su botón y se cierra sin activar los controles situados debajo. Con los controles de la película ocultos, pulsa OK en el mando o Intro para pausar o reanudar. El botón Atrás aparece en los controles al pausar. Úsalo o pulsa Atrás en el mando para volver a la lista.',
   'Sponsor skip':
     'El reproductor lee los capítulos de SponsorBlock del archivo, o consulta la API de SponsorBlock con un hash del ID del vídeo. libVLC salta luego cada segmento.',
   'Phone speaker':
@@ -26,11 +28,11 @@ const features: Arch['features'] = {
   'Music library':
     'Una tarea de WorkManager recorre cada carpeta y lee las etiquetas con libVLC. Las canciones van a SQLite en el dispositivo, fuera de la copia de Android.',
   'Music player':
-    'Una sesión de Media3 reproduce las canciones con libVLC sin vídeo. Dibuja la notificación y la pantalla de bloqueo, y la barra la sigue en cada pantalla.',
+    'Una sesión de Media3 reproduce las canciones con libVLC sin vídeo. Dibuja la notificación y la pantalla de bloqueo, y la barra la sigue en cada pantalla. Android combina el foco de audio y los metadatos de grabación, sin acceder al audio ni a la identidad de las aplicaciones. El reconocimiento en el formato mono de 16 kHz del detector compartido de palabras de activación depende del foco de audio.',
   'MusicBrainz and YouTube':
     'MusicBrainz nombra las canciones, los artistas y los álbumes. yt-dlp corre en Python con Chaquopy y toma el sonido de YouTube, en el APK de GitHub.',
   Audiobooks:
-    'Un escaneo agrupa los archivos de audio en libros según el archivo OPF, las etiquetas y los nombres de carpeta. Wikidata nombra al autor, y SQLite guarda el punto de cada libro.',
+    'El escaneo agrupa archivos de audio en libros mediante metadatos OPF, etiquetas y nombres de carpeta. BookScreen en Android y el reproductor compartido de webOS/escritorio muestran portada, lista de capítulos y progreso total. Se usan marcas integradas si existen; si no, cada archivo de audio es un capítulo. La línea de tiempo solo busca dentro del capítulo actual; el progreso del libro completo es de solo lectura. Las acciones de capítulo y libro anterior/siguiente requieren confirmación y se reanudan las posiciones guardadas. En Android y Google TV, las marcas de capítulo detectadas con retraso actualizan la lista sin reiniciar la reproducción. En Android, Google TV, webOS y escritorio, seleccionar la única fila del capítulo actual no rebobina el libro.',
   'Video library':
     'El escaneo guarda solo la ruta de cada vídeo en SQLite. Un analizador lee la serie, la temporada y el episodio de los nombres, y Wikidata suma sus otros nombres. El teléfono lee y escribe los datos de películas del televisor LG en un archivo junto a las películas en el NAS, por SMB con smbj.',
   'Find tabs':
@@ -49,6 +51,10 @@ const features: Arch['features'] = {
     'NasFind llama al puerto 445 en toda la red /24 del televisor y pide cada nombre por NetBIOS. Tras el acceso, libVLC lista las carpetas compartidas, y las carpetas de la biblioteca guardan el tipo de cada carpeta en SharedPreferences.',
   'Windows and Mac app':
     'Electron ejecuta la página webOS y su servicio Node sin cambios. La página carga desde su propio origen lumiere://, y el servicio lista la carpeta personal y los discos en lugar de las memorias USB.',
+  'Windows notification area':
+    'La aplicación de escritorio para Windows mantiene la reproducción cuando se cierra su ventana. El icono del área de notificación alterna la reproducción y su menú abre la ventana o cierra la aplicación.',
+  'iPhone app':
+    'El cliente para iOS 17 o posterior es nativo, con SwiftUI y AVFoundation. Usa marcadores de seguridad para las carpetas, guarda las posiciones de reproducción local, admite audio en la pantalla bloqueada e incluye comandos de voz traducidos y Hey Lumi opcional.',
   'Continue Watching':
     'Las dos apps arman las filas con las posiciones guardadas, las más recientes arriba, hasta 20. Una posición al 95 % cuenta como vista, y un episodio visto deja paso al siguiente.',
   'Film look':
@@ -66,9 +72,9 @@ const features: Arch['features'] = {
   'Lumiere as the default player':
     'OpenActivity en Android recibe cada archivo de vídeo y de música y pasa el permiso de lectura al reproductor. En el escritorio el instalador registra los tipos, y la página toma el archivo una vez desde /luna/opened y lo reproduce desde su carpeta.',
   'Four home destinations and a content filter':
-    'El destino y el filtro de tipo de medio son estados independientes. El recorrido de carpetas conserva los archivos coincidentes y sus carpetas superiores; el filtro también limita Reproducir todo y Aleatorio.',
+    'El destino y el filtro de tipo de medio son estados independientes. El recorrido de carpetas conserva los archivos coincidentes y sus carpetas superiores; el filtro también limita Reproducir todo y Aleatorio. Los selectores de destino y tipo de contenido son controles independientes con borde y 8 unidades de separación; el foco se distingue de la selección.',
   'Headset seeking':
-    'La política compartida convierte las órdenes recibidas en pasos cortos o acelerados, detiene la repetición al soltar y guarda el paso fijo en los ajustes. Elige Auto, 5, 10 o 30 segundos directamente en «Más acciones».',
+    'Siguiente y Anterior por Bluetooth o desde el sistema cambian de canción una vez por pulsación en música y desplazan la reproducción en audiolibros y películas. Avance rápido y Rebobinar siempre desplazan la reproducción. La política compartida convierte las órdenes recibidas en pasos cortos o acelerados, detiene la repetición al soltar y guarda el paso fijo en los ajustes. Elige Auto, 5, 10 o 30 segundos directamente en «Más acciones».',
 };
 
 export default features;

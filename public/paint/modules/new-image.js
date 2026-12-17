@@ -1,4 +1,5 @@
 // Generated from src/paint/engine/new-image.ts. Do not edit directly.
+import { canvasForm, requestEditorForm } from './editor-forms.js';
 export async function createBlankImage(ports) {
   if (ports.busy()) return;
   const generation = ports.generation();
@@ -22,5 +23,8 @@ export async function createBlankImage(ports) {
   if (!(await ports.confirmDiscard('Create a blank image? Unsaved changes will be lost.'))) return;
   if (!current()) return;
   ports.create(width, height, 'Untitled ' + width + ' × ' + height);
-  void ports.refreshRecent().catch(ports.recoveryError);
+  void ports.refreshRecent().catch(() => {});
+}
+export function requestBlankImage(target, maxPixels) {
+  return requestEditorForm(target, canvasForm(maxPixels));
 }

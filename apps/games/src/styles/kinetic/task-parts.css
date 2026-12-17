@@ -34,14 +34,6 @@
   color: #c6fbd1;
   font-weight: 750;
 }
-.mission-parts .part-info summary {
-  margin-right: 0;
-}
-.mission-parts .part-info .part-favorite {
-  position: static;
-  width: 100%;
-  margin-top: 3px;
-}
 .mission-parts-reason {
   margin: 4px 0 8px;
   color: #ffdcaa;

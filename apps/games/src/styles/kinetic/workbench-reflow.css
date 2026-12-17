@@ -1,0 +1,90 @@
+@container workbench (max-width: 500px) {
+  .tools {
+    gap: 8px;
+    padding: 3px;
+  }
+  .tools button {
+    padding-inline: 5px;
+  }
+  .studio-layout[data-layout='compact'] .tools > :is(#pan, #zoom-out, #zoom-in) {
+    display: none;
+  }
+}
+@media (forced-colors: active) {
+  .panel-controls .history-buttons svg,
+  #share svg {
+    stroke: ButtonText;
+  }
+}
+
+#quick-placement:not(:empty) {
+  display: flex;
+  gap: 8px;
+}
+
+.panel-controls #quick-cancel-place {
+  display: none;
+}
+
+.studio-layout[data-layout='compact'] .panel-controls #quick-cancel-place {
+  display: inline-block;
+  min-width: 44px;
+  padding-inline: 8px;
+}
+
+@container studio (max-width: 380px) {
+  .studio-layout[data-layout='compact'] > .workbench {
+    --transport-clearance: 77px;
+  }
+
+  .panel-controls:has(#quick-cancel-place) #quick-placement {
+    min-width: calc(44px + 8px + 44px);
+    max-width: none;
+  }
+}
+
+@container workbench (max-width: 375px) {
+  .tools > :is(#pan, #zoom-out, #zoom-in) {
+    display: none;
+  }
+
+  .studio-layout[data-open-panel='none'] .objective {
+    --objective-top: 64px;
+  }
+
+  .transport-mode {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+}
+
+.step-icon {
+  display: none;
+}
+
+@container workbench (max-width: 500px) {
+  .step-caption {
+    display: none;
+  }
+  .step-icon {
+    display: inline-block;
+    vertical-align: middle;
+  }
+}
+
+/* A docked panel can leave less space than the phone viewport suggests. Keep
+   Fit all and More together; every hidden view action remains in More. */
+@container workbench (max-width: 260px) {
+  .studio-layout[data-layout='compact']:not([data-open-panel='none']) .tools > :not(#zoom-reset, #view-options) {
+    display: none;
+  }
+}
+
+@container workbench (max-width: 220px) {
+  .studio-layout[data-layout='compact']:not([data-open-panel='none']) .tools > :not(#view-options) {
+    display: none;
+  }
+}

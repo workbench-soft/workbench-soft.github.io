@@ -18,7 +18,7 @@ const features: Arch['features'] = {
   'Hey Guitar':
     'Sur Android un modèle de mots clés sherpa-onnx venu de KeepPad entend la phrase hors ligne. Dans le navigateur le service vocal écoute tant que la page reste ouverte.',
   'MIDI recording':
-    'Un enregistreur écoute le bus et range chaque note par tick d’horloge. Les notes jouées par l’app portent une marque, donc la prise les saute.',
+    'Un enregistreur écoute le bus et range chaque note par tick d’horloge. Les notes jouées par l’app portent une marque, donc la prise les saute. Le bouton de guitare dédié lance directement le parcours existant d’enregistrement des accords par microphone.',
   Looper:
     'Chacun des 8 canaux enregistre depuis le bus sur l’horloge du Worker. Les boucles s’arrondissent à des mesures entières et jouent en mesure.',
   Quantize:
@@ -28,7 +28,7 @@ const features: Arch['features'] = {
   'Tab view':
     'Un module de mise en page change les notes d’une piste en cases sur des cordes. Konva dessine les mesures et suit la tête de lecture commune.',
   'Chord sheet':
-    'Le Worker cherche les paroles sur des sites d’accords et de paroles, car ils bloquent les appels du navigateur. L’app transpose leurs accords dans la tonalité et cale chaque ligne sur le morceau.',
+    'Le Worker cherche les paroles sur des sites d’accords et de paroles, car ils bloquent les appels du navigateur. L’app transpose leurs accords dans la tonalité et cale chaque ligne sur le morceau. Pour les enregistrements studio identifiés, le serveur vérifie artiste, titre, album, durée et horodatages avant la recherche habituelle. Le client actualise les anciennes paroles récupérées automatiquement et conserve les modifications personnelles. Dans les tablatures fingerstyle, la mélodie aiguë de la guitare peut indiquer sur quelle syllabe chantée placer chaque changement.',
   'Song upload':
     'Des lecteurs changent les fichiers Guitar Pro et MIDI en notes dans le navigateur. Un fichier audio cherche son morceau par son nom, ou des modèles ONNX entendent ses accords sur l’appareil.',
   'Find a song online':
@@ -41,6 +41,8 @@ const features: Arch['features'] = {
     'Chaque instrument passe dans un bus Web Audio avec une réverbération à convolution et un délai à réinjection. Un curseur change le bus en direct sans recharger l’instrument.',
   'MIDI export':
     'La bibliothèque midi-writer-js écrit les notes chargées dans un fichier MIDI. Un module Guitar Pro enregistre les mêmes notes dans un fichier Guitar Pro.',
+  'Free and Pro':
+    'Jouez les morceaux intégrés, lisez les paroles et les tablatures et utilisez l’accordeur gratuitement. Toutes les fonctionnalités sont disponibles sur le web.',
   'Guitar Upscale Pro':
     'Chaque build contient chaque fonction. L’app Android cache les fonctions Pro tant que Google Play Billing sur le téléphone ne signale pas l’achat.',
   'Install and offline':
@@ -50,7 +52,7 @@ const features: Arch['features'] = {
   'Screen layout':
     'Des composants React flottent au-dessus du canevas du manche en plein écran. Un réglage place les accords à gauche ou à droite.',
   'Play panel':
-    'Un lecteur parcourt la ligne de notes sur l’horloge du Worker et envoie chaque note au bus. Le panneau d’accords prend ses doigtés aux workers de recherche.',
+    'Un lecteur parcourt la ligne de notes sur l’horloge du Worker et envoie chaque note au bus. Le panneau d’accords prend ses doigtés aux workers de recherche. Le contrôle de volume React partagé ouvre un panneau MUI ancré au bouton ; le curseur et la coupure du son modifient le volume de lecture dans Redux. Un état React temporaire masque les diagrammes et les commandes secondaires en portrait sans modifier la chanson. Les plugins Capacitor demandent la rotation native ; le verrouillage web dépend du navigateur. En plein écran paysage, les commandes secondaires s’affichent à la demande et le même contrôleur de lecture reste actif. Rotation auto autorise toutes les orientations prises en charge par le capteur et suit la zone d’affichage pour choisir la disposition portrait ou paysage. Dans les paroles en plein écran, maintenez le bouton d’orientation enfoncé pour choisir Rotation auto, Paysage ou Portrait.',
   'Easy and Pro mode':
     'Un filtre du lecteur ne garde que les accords quand Easy est actif. Un morceau sans accords joue en entier.',
   'Song links':

@@ -50,15 +50,20 @@ export async function starterDragPlaced(page: Page, watch: HistoryWatch) {
     async () => {
       await page.mouse.move(point.x, point.y);
       await page.mouse.down();
-      await page.mouse.move(point.x, point.y - 48, { steps: 6 });
+      // Move away from the starter ball; moving into it must now be rejected.
+      await page.mouse.move(point.x, point.y + 48, { steps: 6 });
       await page.mouse.up();
     },
     undefined,
     'edit',
   );
   const moved = move.after.design.parts.find((part) => part.id === ramp.id);
-  assert.ok(moved && moved.y < ramp.y - 10, 'Dragging the placed ramp moves the same object');
+  assert.ok(moved && moved.y > ramp.y + 10, 'Dragging the placed ramp moves the same object');
   assert.equal(move.after.design.parts.length, 2, 'Dragging must not place a second ramp');
+  const turn = await historyCommit(page, [watch], () => page.locator('#board').press('r'));
+  const rotated = turn.after.design.parts.find((part) => part.id === ramp.id);
+  assert.ok(rotated && rotated.a !== moved.a, 'The turn shortcut rotates the placed ramp');
+  assert.equal(turn.after.design.parts.length, 2);
 }
 
 export async function starterRepeatPlacement(page: Page, watch: HistoryWatch) {

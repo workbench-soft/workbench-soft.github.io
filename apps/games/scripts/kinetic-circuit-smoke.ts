@@ -1,22 +1,22 @@
 import { selectPart } from './kinetic-panel-smoke-support.ts';
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
+import { chooseCuratedMission } from './kinetic-choose-curated-mission.ts';
 
 export async function circuitSmoke(a: Page, b: Page) {
-  const selector = a.locator('#level');
-  const original = await selector.inputValue();
+  const original = await a.locator('#current-mission').textContent();
   a.once('dialog', (dialog) => void dialog.dismiss());
-  await selector.selectOption('-14');
-  assert.equal(await selector.inputValue(), original);
-  assert.equal(await b.locator('#level').inputValue(), original);
+  await chooseCuratedMission(a, -45);
+  assert.equal(await a.locator('#current-mission').textContent(), original);
+  assert.equal(await b.locator('#current-mission').textContent(), original);
   a.once('dialog', (dialog) => void dialog.accept());
-  await selector.selectOption('-14');
-  await b.waitForFunction(() => document.getElementById('objective-title')?.textContent === 'Light the wind');
+  await chooseCuratedMission(a, -45);
+  await b.waitForFunction(() => document.getElementById('objective-title')?.textContent === 'Air on demand');
   await a.locator('#link').click();
   assert.equal(await a.locator('#link').getAttribute('aria-pressed'), 'true');
   await a.locator('#board').press('v');
   assert.equal(await a.locator('#link').getAttribute('aria-pressed'), 'false');
-  await a.locator('[data-kind="switchedFan"]').click();
+  await a.locator('[data-kind="switchedNarrowFan"]').click();
   await a.locator('#place-center').click();
   await a.waitForFunction(() => document.getElementById('count')?.textContent === '1 / 1');
   await a.locator('#save-status[data-status="saved"]').waitFor({ state: 'attached' });
@@ -46,17 +46,19 @@ export async function circuitSmoke(a: Page, b: Page) {
   await a.waitForFunction(() => document.getElementById('wire-count')?.textContent === '0 / 1');
   await selectPart(b, '');
   await b.locator('#signal-state').waitFor({ state: 'hidden' });
+  await a.locator('#campaign-kind').selectOption('power');
+  await a.locator('#mission-number').fill('76');
   a.once('dialog', (dialog) => void dialog.accept());
-  await a.locator('#level').selectOption('-1000000000075');
+  await a.locator('#mission-jump button[type="submit"]').click();
   await b.waitForFunction(() => document.getElementById('objective-title')?.textContent?.startsWith('Power lab 76 /'));
   await a.locator('#campaign-kind').selectOption('power');
   await a.locator('#mission-number').fill('101');
   a.once('dialog', (dialog) => void dialog.accept());
   await a.locator('#mission-jump button[type="submit"]').click();
   await b.waitForFunction(() => document.getElementById('objective-title')?.textContent?.startsWith('Power lab 101 /'));
-  await a.waitForFunction(() => (document.getElementById('level') as HTMLSelectElement).value === '-1000000000100');
-  assert.equal(await a.locator('#level option[data-generated]').count(), 1);
-  assert.equal(await b.locator('#level option[data-generated]').count(), 1);
+  await a.waitForFunction(() => document.getElementById('current-mission')?.textContent?.startsWith('Power lab 101 /'));
+  assert.equal(await a.locator('#level').count(), 0);
+  assert.equal(await b.locator('#level').count(), 0);
   const series = a.locator('#campaign-kind');
   const number = a.locator('#mission-number');
   await series.selectOption('training');
@@ -73,8 +75,8 @@ export async function circuitSmoke(a: Page, b: Page) {
   await a.waitForFunction(() => document.getElementById('mode')?.textContent === 'EDIT');
   a.once('dialog', (dialog) => void dialog.accept());
   await a.locator('#mission-jump button[type="submit"]').click();
-  await b.waitForFunction(() => (document.getElementById('level') as HTMLSelectElement).value === '44');
-  await a.waitForFunction(() => (document.getElementById('level') as HTMLSelectElement).value === '44');
-  assert.equal(await a.locator('#level option[data-generated]').count(), 0);
-  assert.equal(await b.locator('#level option[data-generated]').count(), 0);
+  for (const page of [a, b]) {
+    await page.waitForFunction(() => document.getElementById('current-mission')?.textContent?.includes('42'));
+    assert.equal(await page.locator('#level').count(), 0);
+  }
 }

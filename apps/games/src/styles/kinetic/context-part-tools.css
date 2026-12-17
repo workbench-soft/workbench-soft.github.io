@@ -1,0 +1,84 @@
+#context-part-tools-panel {
+  position: absolute;
+  inset: 0;
+  /* The canvas layer is below the persistent HUD, even during a layout transition. */
+  z-index: 1;
+  pointer-events: none;
+}
+
+#context-part-tools {
+  position: absolute;
+  display: grid;
+  min-inline-size: 0;
+  margin: 0;
+  gap: var(--wbs-layout-control-gap);
+  padding: var(--wbs-layout-panel-padding-minimum);
+  border: var(--wbs-border-default) solid var(--wbs-color-border);
+  border-radius: var(--wbs-component-panel-radius);
+  background: var(--wbs-color-raised);
+  color: var(--wbs-color-text);
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+
+#context-part-tools button {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: var(--wbs-component-button-android-minimum);
+  height: var(--wbs-component-button-android-minimum);
+  min-width: 0;
+  min-height: 0;
+  padding: var(--wbs-spacing-none);
+  border: var(--wbs-border-default) solid var(--wbs-color-border);
+  border-radius: var(--wbs-component-button-radius);
+  background: var(--wbs-color-surface);
+  color: var(--wbs-color-text);
+}
+
+#context-part-tools svg {
+  width: var(--wbs-size-icon-large);
+  height: var(--wbs-size-icon-large);
+}
+
+#context-part-tools button.context-danger {
+  color: var(--wbs-color-danger);
+}
+
+#context-part-tools button[aria-disabled='true'] {
+  color: var(--wbs-color-muted);
+  opacity: 0.55;
+}
+
+#context-part-tools button:focus-visible {
+  outline: var(--wbs-border-focus) solid var(--wbs-color-focus);
+  outline-offset: -3px;
+}
+
+#context-part-tools button:active:not([aria-disabled='true']) {
+  color: var(--wbs-color-on-accent);
+  background: var(--wbs-color-accent);
+}
+
+#context-part-tools-dock:not(:empty) {
+  flex: 0 0 100%;
+  min-width: 0;
+}
+
+#context-part-tools[data-docked='true'] {
+  position: static;
+  width: max-content;
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+#context-part-tools[data-suppressed='true'] {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+@container studio (max-width: 313px) {
+  #context-part-tools[data-docked='true'] {
+    grid-template-columns: repeat(3, var(--wbs-component-button-android-minimum)) !important;
+  }
+}

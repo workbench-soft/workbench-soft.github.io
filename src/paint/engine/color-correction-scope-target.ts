@@ -1,3 +1,4 @@
+import { detailRadius } from './color-correction-photo-filter.js';
 import { renderColorCorrection } from './color-correction-raster.js';
 import { validateCorrectionRecipe } from './color-correction-recipe.js';
 import { measureColorScopeRows } from './color-correction-scope-rows.js';
@@ -22,7 +23,12 @@ export function checkedScopeTargetSize({ width, height }: { width: number; heigh
 }
 
 // Apply exactly the selected record's draft, not later adjustments or a prior preview.
-export function measureDraftScopeRows(size: { width: number; height: number }, reader: RowReader, view: ScopeDraft) {
+export function measureDraftScopeRows(
+  size: { width: number; height: number },
+  reader: RowReader,
+  view: ScopeDraft,
+  padding = 0,
+) {
   reader.assertCurrent();
   const settings = validateCorrectionRecipe(view.settings);
   const enabled = view.enabled;
@@ -30,9 +36,23 @@ export function measureDraftScopeRows(size: { width: number; height: number }, r
   return measureColorScopeRows(size, {
     ...reader,
     async readRows(firstRow, rowCount) {
-      const strip = await reader.readRows(firstRow, rowCount);
+      const pad = padding + (enabled && settings.version === 2 && settings.advanced.photo?.amount ? detailRadius : 0);
+      const start = Math.max(0, firstRow - pad);
+      const strip = await reader.readRows(start, Math.min(size.height, firstRow + rowCount + pad) - start);
       reader.assertCurrent();
-      return enabled ? { ...strip, pixels: renderColorCorrection(strip.pixels, settings, strip.mask) } : strip;
+      const pixels = enabled
+        ? renderColorCorrection(strip.pixels, settings, strip.mask, undefined, size.width)
+        : strip.pixels;
+      if (!pad) return { ...strip, pixels };
+      const offset = (firstRow - start) * size.width,
+        end = offset + rowCount * size.width;
+      return {
+        firstRow,
+        width: size.width,
+        height: rowCount,
+        pixels: pixels.subarray(offset * 4, end * 4),
+        ...(strip.mask ? { mask: strip.mask.subarray(offset, end) } : {}),
+      };
     },
   });
 }

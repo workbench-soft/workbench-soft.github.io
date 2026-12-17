@@ -1,0 +1,78 @@
+.compact-help-label {
+  display: none;
+}
+body.kinetic-focused > header {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+.kinetic-focused #mission-selector {
+  min-width: 0;
+  flex: 1;
+}
+#current-mission {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 700;
+}
+.kinetic-focused #campaign-browser-panel:empty {
+  display: none;
+}
+@media (max-width: 560px) {
+  body.kinetic-focused > header {
+    grid-template-rows: 44px;
+    gap: 4px;
+    padding: 4px;
+  }
+  body.kinetic-focused > header > .mission {
+    grid-row: 1;
+    grid-column: 2;
+  }
+  body.kinetic-focused > header > .session {
+    grid-row: 1;
+    grid-column: 3;
+  }
+  .kinetic-focused #tutorial-help {
+    position: relative;
+    width: 44px;
+    padding: 0;
+  }
+  .kinetic-focused .compact-help-label {
+    display: inline;
+    font-size: 20px;
+  }
+  .kinetic-focused .expanded-help-label,
+  .kinetic-focused .session #status[data-connected='true'] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .kinetic-focused .session #status {
+    max-width: 68px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+@media (max-width: 850px) and (min-height: 401px) {
+  body.kinetic-focused {
+    grid-template-rows: 56px minmax(0, 1fr);
+  }
+  body.kinetic-focused:has(#tutorial-guide) {
+    grid-template-rows: 56px auto minmax(0, 1fr);
+  }
+}
+@media (max-height: 400px) and (max-width: 560px) {
+  body.kinetic-focused > header {
+    padding-block: 2px;
+  }
+}
+.main-menu details > summary {
+  cursor: pointer;
+  min-height: 44px;
+  align-content: center;
+}

@@ -45,6 +45,14 @@ describe('Local panel preferences', () => {
     });
   });
 
+  it('starts focused sessions with parts visible and inspector collapsed without overriding a saved layout', () => {
+    const defaults = readPanelPreferences(undefined, true);
+    expect(defaults.library.collapsed).toBe(false);
+    expect(defaults.inspector.collapsed).toBe(true);
+    const saved = JSON.stringify({ version: 1, ...defaultPanelPreferences() });
+    expect(readPanelPreferences({ getItem: () => saved }, true)).toEqual(defaultPanelPreferences());
+  });
+
   it('keeps controls usable with missing, blocked or full storage', () => {
     const unavailable = {
       getItem: () => {

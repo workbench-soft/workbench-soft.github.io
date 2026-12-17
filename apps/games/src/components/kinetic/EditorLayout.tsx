@@ -1,3 +1,5 @@
+import { useLayoutEffect } from 'preact/hooks';
+import { compactLibrary, expandedLibrary } from '../../kinetic/library-presentation.ts';
 import { PartSuggestionsMount } from './PartSuggestions.tsx';
 import { PartsLibrary } from './PartsLibrary.tsx';
 import { Inspector } from './Inspector.tsx';
@@ -24,17 +26,26 @@ const initial = {
 };
 
 export function EditorLayout({ model = initial, actions, simpleInspector, locale }: Props) {
+  const expanded = expandedLibrary.value;
+  const dock = model.canvasWidth >= 600 ? 'side' : model.height !== null && model.height <= 320 ? 'short' : 'bottom';
+  useLayoutEffect(() => {
+    compactLibrary.value = model.compact;
+    // Preserve the explicitly expanded catalogue through desktop/compact reflow.
+  }, [model.compact]);
   return (
     <div
       class="studio-layout"
       style={panelStyle(model)}
       data-layout={model.compact ? 'compact' : 'wide'}
+      data-dock={model.compact ? dock : undefined}
       data-open-panel={model.mobilePanel ?? 'none'}
       data-library-open={model.visible.library}
+      data-library-expanded={model.compact && expanded}
       data-inspector-open={model.visible.inspector}
       data-resizing={model.resizing ?? 'none'}
       data-swiping={model.swiping ?? 'none'}
     >
+      <PanelControls model={model} actions={actions} />
       <aside
         id="library-panel"
         class="library editor-panel"
@@ -59,7 +70,6 @@ export function EditorLayout({ model = initial, actions, simpleInspector, locale
         <Inspector simple={simpleInspector} locale={locale} />
       </aside>
       <PartSuggestionsMount />
-      <PanelControls model={model} actions={actions} />
     </div>
   );
 }

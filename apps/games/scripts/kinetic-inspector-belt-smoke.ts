@@ -1,3 +1,4 @@
+import { openFreeWorkshop } from './kinetic-free-workshop-fixture.ts';
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
 import { historyCommit, historyReverse, historySaved } from './kinetic-history-support.ts';
@@ -9,6 +10,7 @@ import { accessibleTarget } from './kinetic-a11y-focus.ts';
 import { libraryShot } from './kinetic-library-browser-support.ts';
 
 export async function mobileBeltExperience(page: Page, watch: HistoryWatch) {
+  await openFreeWorkshop(page);
   await emptyFragmentWorkshop(page, [watch]);
   const from = await fragmentPlace(page, [watch], 'pulleyDrive', 380, 300);
   const to = await fragmentPlace(page, [watch], 'pulleySmall', 540, 300);

@@ -9,7 +9,7 @@ export async function historyPeerSmoke(a: Page, b: Page, watches: HistoryWatch[]
   const [wa, wb] = watches;
   console.log('History peers: each author reverses only their edit while unrelated peer edits survive');
   const original = historyState(wa).design;
-  const aMove = await historyNudge(a, watches, ids[0], 'right');
+  const aMove = await historyNudge(a, watches, ids[0], 'left');
   const bMove = await historyNudge(b, [wb, wa], ids[2], 'down');
   assert.equal(historyView(wa).undo?.id, aMove.command.commandId);
   assert.equal(historyView(wb).undo?.id, bMove.command.commandId);
@@ -31,7 +31,7 @@ export async function historyPeerSmoke(a: Page, b: Page, watches: HistoryWatch[]
 
   console.log('History peers: overlapping foreign changes permanently block stale history, including ABA');
   const authored = await historyNudge(a, watches, ids[0], 'down');
-  const foreign = await historyNudge(b, [wb, wa], ids[0], 'right');
+  const foreign = await historyNudge(b, [wb, wa], ids[0], 'left');
   assert.equal(historyView(wa).undo?.id, authored.command.commandId);
   assert.equal(historyView(wa).undo?.canApply, false);
   assert.equal(historyView(wa).undo?.reason, 'changed');
@@ -46,7 +46,7 @@ export async function historyPeerSmoke(a: Page, b: Page, watches: HistoryWatch[]
     'Blocked undo emits no command',
   );
   assert.deepEqual(historyState(wa).design, foreign.after.design, 'The foreign edit is not overwritten');
-  await historyNudge(b, [wb, wa], ids[0], 'left');
+  await historyNudge(b, [wb, wa], ids[0], 'right');
   assert.deepEqual(historyState(wa).design, authored.after.design, 'The peer restores the same visible pose');
   assert.equal(historyView(wa).undo?.canApply, false, 'Restoring equal values cannot resurrect stale history');
   await historyUi(a, wa);

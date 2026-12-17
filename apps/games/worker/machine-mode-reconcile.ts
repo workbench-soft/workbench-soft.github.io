@@ -35,19 +35,27 @@ export function reconciled(ctx: ModeContext, state: ModeState, now: number): Mod
 // After a competition the shared room must outrank every world revision so
 // each client returns from its own world to the room view.
 async function leaveWorlds(ctx: ModeContext, runtime: ModeRuntime) {
-  const top = Math.max(0, ...[...runtime.worlds.values()].map((world) => world.rev));
+  const { state, worlds } = runtime;
+  if (state.mode !== 'competition' || state.phase !== 'finished' || !state.competition) return false;
+  const top = Math.max(
+    0,
+    ...state.competition.competitors.map((c) => Math.max(c.worldRev, worlds.get(c.participantId)?.rev ?? 0)),
+  );
   const record = ctx.session.record;
-  if (record.rev <= top) await ctx.session.resetTo({ ...record, rev: top + 1 });
+  if (record.rev > top) return false;
+  if (top >= Number.MAX_SAFE_INTEGER) throw Error('world-revision-exhausted');
+  await ctx.session.resetTo({ ...record, rev: top + 1 });
+  ctx.sendState?.();
+  return true;
 }
 
 export async function reconcileMode(ctx: ModeContext, runtime?: ModeRuntime): Promise<boolean> {
   const current = runtime ?? (await runtimeOf(ctx));
   const before = current.state;
   const next = reconciled(ctx, before, nowOf(ctx));
-  if (next === before) return false;
-  await saveMode(current, ctx.storage, next);
-  if (before.phase === 'playing' && next.phase === 'finished' && next.mode === 'competition')
-    await leaveWorlds(ctx, current);
+  if (next !== before) await saveMode(current, ctx.storage, next);
+  const restored = await leaveWorlds(ctx, current);
+  if (next === before && !restored) return false;
   await publishMode(ctx);
   return true;
 }

@@ -1,6 +1,6 @@
 // Generated from src/paint/engine/project-history-loader.ts. Do not edit directly.
 export async function loadProjectHistory(file, draftId, ports) {
-  if (file && file.size > 200 * 1024 * 1024) throw Error('Project is too large.');
+  if (file && file.size > (ports.maxFileBytes ?? 200 * 1024 * 1024)) throw Error('Project is too large.');
   const record = draftId ? await ports.readDraft(draftId) : null;
   const project = draftId ? record?.project : JSON.parse(await file.text());
   const pixels = new Map();

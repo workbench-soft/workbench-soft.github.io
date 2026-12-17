@@ -52,7 +52,7 @@ try {
       if (new URL(request.url()).pathname === '/api/kinetic/campaign-hint') hintRequests.push(request.url());
     });
   }
-  await a.goto(origin + '/games/kinetic/');
+  await a.goto(origin + '/games/kinetic/?resume=1');
   await a.waitForFunction(() => document.getElementById('status')?.textContent === 'Connected');
   await dismissFirstVisitTutorial(a);
   assert.ok(new URL(a.url()).searchParams.get('room'), 'A fresh isolated public workshop was created');

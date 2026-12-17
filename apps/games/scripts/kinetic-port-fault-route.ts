@@ -1,3 +1,4 @@
+import { workshopSocket } from './kinetic-free-workshop-fixture.ts';
 import type { Page } from 'playwright';
 import { recordHistory, type HistoryCommand, type HistoryWatch } from './kinetic-history-observer.ts';
 
@@ -14,7 +15,7 @@ export type PortFaults = {
 
 export async function portFaultRoute(page: Page, watch: HistoryWatch) {
   const faults: PortFaults = { unsupported: false, offline: false, hold: false, dropAck: false, dropped: false };
-  await page.routeWebSocket('**/games/ws/machine/*', async (socket) => {
+  await page.routeWebSocket(workshopSocket, async (socket) => {
     if (faults.offline) return socket.close({ code: 1012, reason: 'Port outage acceptance' });
     const server = socket.connectToServer();
     faults.disconnect = () => socket.close({ code: 1012, reason: 'Port outage acceptance' });

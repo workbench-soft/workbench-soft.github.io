@@ -81,6 +81,6 @@ describe('Kinetic durable room rounds', () => {
     expect(ROOM_DURABLE_KEYS).toContain(ROUND_KEY);
     expect(ROOM_DURABLE_KEYS.every((key) => /^room-[a-z-]+-?v1$|^room-v1$/.test(key))).toBe(true);
     expect(pendingPrg01Fields()).toEqual(['competitorWorlds']);
-    expect(Object.keys(PRG01_FIELDS)).toHaveLength(35);
+    expect(Object.keys(PRG01_FIELDS)).toHaveLength(34);
   });
 });

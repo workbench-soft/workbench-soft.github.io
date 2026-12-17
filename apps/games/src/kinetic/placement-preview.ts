@@ -1,3 +1,5 @@
+import { planarBlocker } from '../shared/machine-planar-placement.ts';
+import { overlapNotice } from './planar-placement-guard.ts';
 import { PARTS, WORLD, isPart, type Part } from '../shared/machine.ts';
 import { partName } from './part-name.ts';
 import { placementTextCopy } from './placement-text-copy.ts';
@@ -28,18 +30,32 @@ export function placementPreview(s: EditorState, point: PlacementPoint, status?:
   if (!draft.kind) return { reason: baseReason, valid: false };
   const finite = Number.isFinite(point.x) && Number.isFinite(point.y);
   const inside = finite && Math.abs(point.x) <= WORLD && Math.abs(point.y) <= WORLD;
-  const raw: Part = { id: 'placement-preview', kind: draft.kind, ...point, a: draft.angle };
-  const snap = inside ? placementSnap(s, raw) : point;
+  const raw: Part = {
+    id: 'placement-preview',
+    kind: draft.kind,
+    x: point.x,
+    y: point.y,
+    ...(point.z === undefined ? {} : { z: point.z }),
+    ...(point.q === undefined ? {} : { q: point.q }),
+    a: point.q ? 0 : draft.angle,
+  };
+  // Spatial callers already snap their landing in all three axes.
+  const snap = inside && !point.q ? placementSnap(s, raw) : point;
   const level = getLevel(s.level);
   const free = { ...raw, x: snap.x, y: snap.y };
   const part = hasPlacementRules(level) ? snapToSocket(level!, free, s.design.parts) : free;
   const bounds = !inside || !isPart(part) ? placementTextCopy().outside : '';
   const terrain = bounds || !hasPlacementRules(level) ? undefined : placementIssue(level!, part, s.design.parts);
   const near = terrain === 'terrain-socket-kind' ? nearbySocket(level!, part)?.accepts : undefined;
-  const reason = baseReason || bounds || (terrain ? placementText(terrain, s.level, near) : '');
+  const blocker = bounds || point.q ? undefined : planarBlocker([part], s.design.parts);
+  const reason =
+    baseReason ||
+    bounds ||
+    (terrain ? placementText(terrain, s.level, near) : '') ||
+    (blocker ? overlapNotice(blocker) : '');
   // `seated` marks a part that took a niche pose; a spatial placement keeps that pose.
   const seated = part !== free;
-  return { part, snap: { ...snap, x: part.x, y: part.y }, reason, valid: !reason, finite, terrain, seated };
+  return { part, snap: { ...snap, x: part.x, y: part.y }, reason, valid: !reason, finite, terrain, seated, blocker };
 }
 
 export function placementDescription(s: Pick<EditorState, 'placement'>) {

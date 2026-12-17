@@ -31,7 +31,7 @@
     "tools": {
       "title": "Gratis nettverktøy",
       "intro": "Nyttige nettleserverktøy fra Workbench Soft. Ingen installasjon nødvendig.",
-      "paintDescription": "Tegn og retusjer bilder med pensler, former, markeringer, tryllestav og klonestempel med myke kanter. Bildene blir på enheten din.",
+      "paintDescription": "Tegn og retusjer bilder med pensler, former, markeringer, tryllestav og klonestempel med myke kanter. Bildene blir på enheten din. Valgfrie kontroller for det flytende dialogvinduet lastes bare ved behov. Lokale bilder opptil 50 MP, inkludert JPEG-filer fra Nikon D850.",
       "openPaint": "Åpne Paint"
     },
     "hero": {
@@ -238,13 +238,16 @@
             ],
             [
               "Rydd",
-              "Trinnkort sorterer bildene på mobilen, flytter dem til daterte mapper på NAS-en og frigjør plass på mobilen."
+              "Trinnkort sorterer bildene på mobilen, flytter dem til daterte mapper på NAS-en og frigjør plass på mobilen. På Android viser sorterings- og overføringskortene gjeldende trinn, antall filer og resultatet. Telefonen skannes på nytt før overføring."
             ],
             [
               "Importer fra Google Foto",
               "Velg bilder i Google Foto, så laster appen dem ned til DCIM, og derfra går de til NAS-en."
             ],
-            ["Sorter på NAS-en", "Valgte NAS-filer får dato i navn og mappe, på NAS-en og i indeksen samtidig."],
+            [
+              "Sorter på NAS-en",
+              "Valgte NAS-filer får dato i navn og mappe, på NAS-en og i indeksen samtidig. Mens sorteringen går, viser kortet mappene som behandles. I gjennomgangen vises gammel bane i rødt og ny bane i grønt. Når du sorterer en måned, samles mapper som 2025/5 og 2025/05 i 2025/05."
+            ],
             ["Visning", "Bilder og videoer i fullskjerm, med sveip til neste. Videoer spilles rett fra NAS-en."],
             ["Koble til NAS-en", "Appen finner NAS-en på Wi-Fi. Én pålogging åpner bildemappen over WebDAV."],
             ["Borte fra hjemmet", "En andre adresse gjennom Tailscale når NAS-en uten å åpne den mot internett."],
@@ -461,14 +464,17 @@
               "Si et sangnavn. Ordene fyller søket, og et kort spiller treffet etter 4 s, med mindre du velger et annet eller avbryter."
             ],
             ["Hey Guitar", "«Hey Guitar, play Metallica One.» Appen svarer «Listening» og spiller den."],
-            ["MIDI-opptak", "Tar opp tonene og akkordene du spiller. Toner appen spiller av, holdes utenfor opptaket."],
+            [
+              "MIDI-opptak",
+              "Tar opp tonene og akkordene du spiller. Toner appen spiller av, holdes utenfor opptaket. Trykk på den egne gitarknappen ved avspillingskontrollene for å ta opp en ekte gitar via mikrofonen og gjenkjenne akkordene når du stopper opptaket."
+            ],
             ["Looper", "Korte looper på flere kanaler spiller sammen."],
             ["Kvantisering", "Én lengde fra 1/1 til 1/64 setter rutenettet, opptaket og looperen, som i Cubase."],
             ["Piano roll", "Tegn, flytt, strekk, kopier og slett toner. Linjalen markerer vers, refreng, bro og solo."],
             ["Tabulaturvisning", "Et spor som tabulatur i Guitar Pro-stil, med en spillemarkør som følger sangen."],
             [
               "Akkordark",
-              "Akkordnavn i takter som lyser opp med sangen. Lim inn tekst med akkorder, så stiller den seg etter sangen."
+              "Akkordnavn i takter som lyser opp med sangen. Lim inn tekst med akkorder, så stiller den seg etter sangen. For kjente studioinnspillinger prioriteres tilgjengelige tidsmerkede sangtekster; akkordene som vises, følger tabulaturen som spilles. I fingerstyle-tabulatur kan gitarens øvre melodistemme vise hvilken sunget stavelse hvert akkordskifte faller på."
             ],
             [
               "Last opp sanger",
@@ -486,12 +492,16 @@
             ],
             ["MIDI-eksport", "Filer lastes ned, eller sendes ut gjennom delingsmenyen."],
             [
+              "Gratis og Pro",
+              "Spill innebygde sanger, les sangtekster og tabulatur og bruk stemmeapparatet gratis. Nettappen gir tilgang til alle funksjonene."
+            ],
+            [
               "Guitar Upscale Pro",
               "Ett kjøp på Google Play åpner opptak, looper, sangopplasting og søk og temaer på Android, og fjerner reklame. På nettet er alle funksjoner åpne."
             ],
             [
               "Installasjon og uten nett",
-              "En PWA som åpnes i fullskjerm i liggende format. Android-APK-en oppdaterer seg selv."
+              "En PWA i fullskjerm med stående sangtekst og liggende spillmodus. Android-APK-en oppdaterer seg selv."
             ],
             [
               "iPhone-app",
@@ -500,7 +510,7 @@
             ["Skjermoppsett", "Gripebrettet fyller skjermen, og panelene flyter over hjørnene."],
             [
               "Avspillingspanel",
-              "Spiller det som er lastet, går steg for steg, stokker sanger og lagrer dem. Akkordpanelet viser et grepsdiagram over hver akkord. En ?song=-lenke, eller en annen app som Lumiere Player, åpner en sang."
+              "Spiller det som er lastet, går steg for steg, stokker sanger og lagrer dem. Akkordpanelet viser et grepsdiagram over hver akkord. En ?song=-lenke, eller en annen app som Lumiere Player, åpner en sang. Trykk på volumknappen for å åpne en loddrett glidebryter med demping og lukkeknapp. Bytt mellom sangtekst i stående visning og akkorddiagrammer i liggende visning uten å starte sangen på nytt. De viktigste knappene er synlige i liggende visning, og de andre er ett trykk unna. Velg Autorotasjon i sangtekst i fullskjerm for å følge skjermretningen, også opp ned der det støttes. Hold inne retningsknappen i sangtekst i fullskjerm for å velge Autorotasjon, Liggende eller Stående."
             ],
             ["Easy- og Pro-modus", "Easy spiller bare akkordene, så en nybegynner kan klimpre med."],
             ["Sanglenker", "Én meny søker etter den åpne sangen på sider for akkorder, tabs, video og tekst."],
@@ -863,7 +873,7 @@
             ],
             [
               "Lydmikser i Kinetic",
-              "Juster hovedvolum, effekter og musikk separat, med en stille forhåndsvisning og nytt lydforsøk. Lyden starter dempet, venter på en handling og er lokal for hver spiller."
+              "Hver av de fem kampanjene har sin egen spilleliste fra 48 innspillinger. Menyen og det frie verkstedet beholder spillelistene sine. Noteknappen og glidebryteren demper eller justerer musikken."
             ],
             [
               "Friksjonskoblinger i Kinetic",
@@ -876,6 +886,10 @@
             [
               "Lagrede delegrupper i Kinetic",
               "Høyreklikk på valgte deler for å gruppere dem eller løse opp gruppen. Flytt gruppen samlet eller rediger én del om gangen. Gruppene lagres med verkstedet."
+            ],
+            [
+              "2D- og 3D-verdener i Kinetic",
+              "Velg et eget 2D- eller 3D-verksted. Merker viser fysikkmodusen for oppdrag og kampanjer; Inn i dybden består bare av romlige oppdrag. Dra X-, Y- eller Z-håndtaket på en valgt 3D-del for å flytte den langs én akse. Koble tidsreleer med fast eller justerbar forsinkelse i 3D; øyeblikksbilder av simuleringen bevarer nedtellingen. SET/RESET-låser holder utgangen aktiv til den nullstilles. En pulsknapp gir seks høye trinn per trykk og bevarer ventende pulser i øyeblikksbildene. Transportbånd flytter gjenstander i 3D langs båndets retning. Taktregistre forsinker signalet med ett simuleringstrinn. Klokken og minnekretsene bruker samme faste tidstrinn i 3D. Styr støttede motorhjul og kraftfelt med signaler i 3D. Drei enveishyllen for å velge hvilken side som bærer lasten. Koble laser og optiske mottakere i 3D. Styr akslene til motordrevne tannhjul og trinser i 3D med signaler. Koble tannhjul og åpne remmer på parallelle aksler i 3D. Signalstyrte clutcher kobler inn og ut remmene. Lette og tunge friksjonsclutcher slurer ved overbelastning. Slagpaneler og vektede vippebrytere gir signal når en last vipper den lange armen i 3D."
             ]
           ]
         }
@@ -911,7 +925,10 @@
             ["Bytt med dobbeltklikk", "Et dobbeltklikk på ikonet bytter oppsettet for vinduet i forgrunnen."],
             ["Start ved pålogging", "Slås på ved første oppstart, med en bryter i menyen i systemfeltet."],
             ["Innstillingsfil", "Utelatte apper og ord som skal beholdes, i én TOML-fil."],
-            ["Fortsett et ord", "Bokstaver lagt til et ord teller som resten av ordet, på dets språk."],
+            [
+              "Fortsett et ord",
+              "Bokstaver som legges til et ord, regnes som fortsettelsen av ordet på dets språk. På Windows gjenopprettes det også hvis en dynamisk editor bygger opp feltet på nytt mens du skriver; teksten foran markøren bekrefter det."
+            ],
             ["Appikonet", "En marineblå А og Я på et hologramkort, på exe-filen, snarveiene og i Innstillinger."],
             ["Installer på Windows", "Et dobbeltklikk på Langflip.cmd bygger og installerer for brukeren."],
             ["Systemstatusfeltmeny", "Et høyreklikk på ikonet åpner menyen."],
@@ -1503,7 +1520,10 @@
               "Portrett",
               "Det du trykker på blir skarpt, nært eller 10 m unna, person eller ting. Resten blir mykt, og en glidebryter setter uskarpheten."
             ],
-            ["Mini", "Et tilt shift-lekeuttrykk i bilder og video, med uskarpheten synlig i forhåndsvisningen."],
+            [
+              "Mini",
+              "Trykk for å plassere et skarpt felt på tvers av bildet eller videoen. Over og under feltet blir bildet gradvis mer uskarpt og ser ut som en miniatyr."
+            ],
             ["Makro", "En bille eller en dråpe fra 2 til 3 cm, så stor som telefonen tillater, med bildebredden i mm."],
             ["Panorama", "Et bredt bilde fra en langsom vending, satt sammen på telefonen."],
             ["Sakte film", "En video i 120 eller 240 bilder i sekundet som spilles av langsomt."],
@@ -1849,7 +1869,7 @@
           "features": [
             [
               "Mapper og avspilling med en gang",
-              "Åpner rett i et mappetre fra telefonen, USB-pinner og NAS, og spiller en fil uten oppsett eller skanning. Filen som spilles, forblir markert mens du blar. Når du åpner en fil fra Utforsker eller Finder, åpnes mappene og listen ruller til filen. Spilles nå i musikkfeltet går tilbake til gjeldende sang. Når en annen sang starter, åpnes mappene og listen ruller til sangen. Pause og fortsett beholder rulleposisjonen."
+              "Åpner rett i et mappetre fra telefonen, USB-pinner og NAS, og spiller en fil uten oppsett eller skanning. Filen som spilles, forblir markert mens du blar. Når du åpner en fil fra Utforsker eller Finder, åpnes mappene og listen ruller til filen. Spilles nå i musikkfeltet går tilbake til gjeldende sang. Når en annen sang starter, åpnes mappene og listen ruller til sangen. Pause og fortsett beholder rulleposisjonen. I neste versjon kan du skjule mappetreet ned til kildene i Innstillinger og gjenopprette tidligere åpne mapper, også etter omstart. Avspillingen fortsetter; automatisk åpning ved sangbytte settes på pause frem til gjenoppretting. I neste versjon oppdateres en utdatert filliste ved behov når du finner sangen som spilles. På iPhone viser musikkvisningen også en åpnet sang utenfor biblioteket og lar deg gå til den uten å starte avspillingen på nytt."
             ],
             [
               "Valgfritt bibliotek og NAS-søk",
@@ -1857,7 +1877,10 @@
             ],
             ["Fortsett", "Hver fil husker posisjonen, og listen viser hvor langt du kom."],
             ["Undertekster og lyd", "Innebygde spor og filer i samme mappe, kyrillisk også."],
-            ["Kontroller", "Hopp 10 eller 30 sekunder, endre fart, tilfeldig og gjenta."],
+            [
+              "Kontroller",
+              "Merkede hoppknapper på 5, 10 og 30 sekunder er adskilt fra kapittel- og boknavigasjon. Bytte til forrige/neste kapittel eller bok krever bekreftelse; tidshopp skjer med en gang. Avspillingshastighet, tilfeldig rekkefølge, gjentakelse og lokalt spillervolum lagres separat fra systemvolumet."
+            ],
             ["Oppdateringer", "Finner nye utgivelser på GitHub ved oppstart eller under Oppdateringer."],
             ["Reklame", "Et banner på startskjermen, med en engangs opplåsing i Play-bygget."],
             ["Språk", "På 9 språk, etter telefonen eller nettleseren."],
@@ -1867,7 +1890,7 @@
             ],
             [
               "Spillerknapper",
-              "Kompakte knapper gir mer plass til filmen. Ekstra handlinger ligger under …, og festede knapper og rekkefølgen lagres. Ned går til neste rad og skjuler panelet fra nederste rad."
+              "Kompakte knapper gir mer plass til filmen. Ekstra handlinger ligger under …, og festede knapper og rekkefølgen lagres. Ned går til neste rad og skjuler panelet fra nederste rad. Menyen åpnes ved knappen sin og lukkes med X, Tilbake/Escape eller et klikk eller trykk utenfor. Den viser bare handlinger som mangler på verktøylinjen. Festing fjerner en handling fra menyen; løsne knappen for å få den tilbake. Når filmkontrollene er skjult, kan du trykke OK på fjernkontrollen eller Enter for å sette filmen på pause eller fortsette. Tilbake-knappen vises sammen med kontrollene når filmen er satt på pause. Bruk den eller Tilbake på fjernkontrollen for å gå til listen."
             ],
             ["Hopp over sponsorer", "Videoer lagret med yt-dlp hopper over SponsorBlock-sponsordelene."],
             [
@@ -1881,7 +1904,7 @@
             ["Musikkbibliotek", "Mapper på mobilen, USB og NAS i ett bibliotek, skannet i bakgrunnen."],
             [
               "Musikkspiller",
-              "Artister og Sanger ligger på startskjermen ved siden av stasjonene. Spillerlinjen blir på hver skjerm unntatt video, med brødsmuler og sortering etter artist. Livespor hoppes over, på som standard."
+              "Artister og Sanger ligger på startskjermen ved siden av stasjonene. Spillerlinjen blir på hver skjerm unntatt video, med brødsmuler og sortering etter artist. Livespor hoppes over, på som standard. På Android pauses musikken når mikrofonopptak registreres, og fortsetter når opptaket og det midlertidige tapet av lydfokus er over, med mindre du selv har satt den på pause."
             ],
             [
               "MusicBrainz og YouTube",
@@ -1889,7 +1912,7 @@
             ],
             [
               "Lydbøker",
-              "Bokmapper etter forfatter, hver bok med omslag og fremdrift. En bok fortsetter der den stoppet, litt tidligere etter en pause. Etter et feil hopp fortsetter kapittelet på samme sted."
+              "Hver bok åpnes i en egen spiller med omslag, kapittelliste og samlet fremdrift. Innebygde kapittelmarkører brukes når de finnes; ellers er hver lydfil et kapittel. Kapittellinjen søker bare innenfor gjeldende kapittel; boklinjen viser bare samlet fremdrift. Bytte av kapittel eller bok krever bekreftelse; avspillingen fortsetter fra lagret posisjon. På Android og Google TV oppdaterer kapittelmarkører som oppdages sent listen uten å starte avspillingen på nytt. På Android, Google TV, webOS og skrivebord spoles ikke boka tilbake når den eneste gjeldende kapittelraden velges."
             ],
             [
               "Videobibliotek",
@@ -1954,11 +1977,23 @@
             ],
             [
               "Fire hovedvisninger og innholdsfilter",
-              "Nylig / Fortsett, Likte, Enheter og Bibliotek er alltid synlige. Filtrer filmer, serier, tegnefilmer, musikk eller lydbøker uavhengig av visningen; Tilbake fra en hovedvisning går til Nylig."
+              "Nylig / Fortsett, Likte, Enheter og Bibliotek er alltid synlige. Filtrer filmer, serier, tegnefilmer, musikk eller lydbøker uavhengig av visningen; Tilbake fra en hovedvisning går til Nylig. Velgerne for visning og innholdstype er separate, innrammede kontroller med tydelig avstand mellom seg."
             ],
             [
               "Spoling med hodesett",
-              "Neste og Forrige via Bluetooth bytter spor i musikk og spoler i filmer og lydbøker. Auto spoler 5 sekunder per trykk og øker trinnet når enheten støtter hold. Velg Auto, 5, 10 eller 30 sekunder direkte under «Flere handlinger»."
+              "Neste og Forrige via Bluetooth eller systemet bytter sang én gang per trykk i musikk og spoler i lydbøker og filmer. Spol frem og tilbake spoler alltid. Auto spoler 5 sekunder per trykk og øker trinnet når enheten støtter hold. Velg Auto, 5, 10 eller 30 sekunder direkte under «Flere handlinger»."
+            ],
+            [
+              "Kontekstmenyer for medieelementer",
+              "Åpne Flere handlinger på en medierad, eller bruk høyreklikk, langt trykk eller Shift+F10. Spill av bruker samme handling som raden. Egenskaper viser plasseringen til den valgte filen, og Kopier filbane er tilgjengelig der plattformen støtter det. Musikkrader tilbyr kø- og lik-handlinger; mapper beholder Spill av alle og Bland, og nylige elementer kan fjernes fra historikken uten å slette filen. På Windows og macOS åpner Vis i filbehandler den valgte filen i Explorer eller Finder."
+            ],
+            [
+              "Windows-systemstatusfeltet",
+              "Lumiere-ikonet blir værende i Windows-systemstatusfeltet når vinduet lukkes, slik at avspillingen fortsetter. Klikk på ikonet for å slå avspillingen av eller på; menyen åpner vinduet igjen eller avslutter appen. Hvis Windows skjuler ikonet i området for skjulte ikoner, kan du dra det ved siden av klokken."
+            ],
+            [
+              "iPhone-app",
+              "Lumiere kjører på iPhone med iOS 17 eller nyere. Film-, Musikk- og Lydbok-fanene viser lokale medier i appens mappe i Filer og i mapper som er lagt til fra Filer. Avspillingen fortsetter fra lagret posisjon, med kontroller på låseskjermen, talekommandoer og valgfri Hey Lumi. Pro beholder talefunksjonene etter sju gratisdager."
             ]
           ]
         }

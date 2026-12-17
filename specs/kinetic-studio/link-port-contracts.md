@@ -4,7 +4,9 @@ The v1 endpoint projection derives stable `{ partId, portId }` references
 from existing blueprint links without adding persisted fields.
 
 - Wire: signal-out to signal-in.
-- Gear or belt: axle to axle.
+- Gear or belt: axle to axle. The Motor wheel exposes a belt axle and can drive
+  a compatible separated pulley when connected. An unlinked Motor wheel
+  retains its existing independent rotation.
 - Rope: rope-anchor to rope-load.
 - Hoist: hoistLeft or hoistRight to rope-load.
 - Spring: spring-anchor for dedicated suspension anchors, spring for

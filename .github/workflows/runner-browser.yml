@@ -7,6 +7,8 @@ on:
       - 'src/layouts/Base.astro'
       - 'src/styles/**'
       - 'scripts/runner-browser-*.mjs'
+      - 'scripts/site-e2e*.mjs'
+      - 'mise.toml'
       - '.github/workflows/runner-browser.yml'
   push:
     branches: [main]
@@ -16,6 +18,8 @@ on:
       - 'src/layouts/Base.astro'
       - 'src/styles/**'
       - 'scripts/runner-browser-*.mjs'
+      - 'scripts/site-e2e*.mjs'
+      - 'mise.toml'
       - '.github/workflows/runner-browser.yml'
   workflow_dispatch:
 permissions:
@@ -36,16 +40,10 @@ jobs:
       - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78
       - run: mise x -- pnpm install --frozen-lockfile
       - uses: ./.github/actions/astro-assets
-      - run: mise x -- pnpm build
-      - name: Install browser test tools
-        run: |
-          npm install --prefix "$RUNNER_TEMP/runner-browser" --no-audit --no-fund playwright@1.51.1 axe-core@4.10.3
-          "$RUNNER_TEMP/runner-browser/node_modules/.bin/playwright" install --only-shell chromium
-      - name: Check the published runner page
+      - name: Check the built runner page
         env:
-          RUNNER_BROWSER_TOOLS: ${{ runner.temp }}/runner-browser
           RUNNER_SCREENSHOTS: ${{ runner.temp }}/runner-screenshots
-        run: node scripts/runner-browser-check.mjs
+        run: mise run e2e -- runners
       - name: Require the evidence files
         run: ls "$RUNNER_TEMP"/runner-screenshots/*.png > /dev/null
       - name: Preserve desktop and mobile views

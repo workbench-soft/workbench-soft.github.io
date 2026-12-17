@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { mkdir } from 'node:fs/promises';
 import type { Locator, Page } from 'playwright';
-import { openPanel, visibleControl } from './kinetic-panel-smoke-support.ts';
+import { openPanel, selectPart, visibleControl } from './kinetic-panel-smoke-support.ts';
 import { historyCommit } from './kinetic-history-support.ts';
 import type { HistoryWatch } from './kinetic-history-observer.ts';
 
@@ -50,4 +50,12 @@ export async function placementShot(page: Page, name: string) {
   await mkdir(directory, { recursive: true });
   await page.waitForTimeout(350);
   await page.screenshot({ path: directory + '/w07-placement-preview-' + name + '.png' });
+}
+
+/** Remove the probe after an independent placement check, observing its durable receipt. */
+export async function removePlacementProbe(page: Page, watches: HistoryWatch[], id: string) {
+  await page.locator('#board').press('Escape');
+  await openPanel(page, 'inspector');
+  await selectPart(page, id);
+  await historyCommit(page, watches, () => page.locator('#delete').click(), undefined, 'delete-parts');
 }

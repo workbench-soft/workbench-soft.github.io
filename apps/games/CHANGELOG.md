@@ -2,6 +2,115 @@
 
 ## Unreleased
 
+- Kinetic frames mobile missions clear of objectives, notices and reset controls on entry.
+
+- Kinetic keeps your mobile camera position when you rejoin a paused room and return to Edit.
+
+- Kinetic keeps the camera position and zoom when reopening a paused local attempt.
+
+- Kinetic displays the current mission name and 2D/3D indicator instead of a destructive mission picker in every editor layout; choose a different mission through the main menu.
+- Kinetic: wire motor gears and pulleys in 3D, with torque limits, coasting and snapshot recovery.
+
+- Kinetic: use the impact panel and weighted rocker switch in 3D. They signal from the angle of their hinge and return under their counterweight.
+- Kinetic: wire signal-controlled clutches in 3D. Light and heavy friction clutches slip above the configured belt torque.
+- Kinetic: connect meshing gears and open belts in 3D and transfer speed and load around tilted axles. Local 3D workshops can run designs saved in the portable backup format.
+
+- Kinetic: wire lasers, light sensors and solar panels in 3D, with receiver and flashlight snapshot recovery.
+
+- Kinetic: use rotated one-way shelves in 3D with the same face rule after snapshot recovery.
+
+- Kinetic: enable switched hamster and motor wheels, narrow blowers and more switched magnets and repellers in 3D.
+
+- Kinetic: run the clock and five stateful circuit devices in 3D with snapshot recovery.
+
+- Kinetic: use tick registers and one-tick electrical feedback in 3D workshops, including snapshot recovery.
+
+- Kinetic: use standard, reverse, compact and signal-controlled conveyors in 3D workshops.
+
+- Kinetic: enable six-tick pulse buttons in 3D workshops with queued and in-progress pulse snapshot recovery.
+
+- Kinetic internal: reject folded stroke faces that overlap beyond shared mesh topology, without rejecting ordinary connected beam and chute faces.
+
+- Kinetic internal: prepare exact authored terrain ray hits with ordered surface choices, outward normals and seamless arc sectors for spatial stroke drawing.
+
+- Kinetic internal: apply stroke placement tolerance to convex ramps and polygon supports without opening artificial arc seams.
+
+- Kinetic internal: accept shallow contact with rectangular supports during stroke placement while preserving exact physical geometry and thin barriers.
+
+- Kinetic: enable the named-port SET/RESET latch in spatial worlds, retaining output and provenance across restored simulations.
+
+- Kinetic: enable fixed and adjustable delay relays in 3D workshops; restore their remaining simulation ticks with spatial snapshots.
+
+- Kinetic internal: validate spatial stroke poses and the complete swept profile against world bounds before terrain contact checks.
+
+- Kinetic internal: validate authorized spatial stroke profiles and aggregate material, part, node and tessellation budgets before editor integration.
+
+- Kinetic internal: compile swept beam and open chute surfaces shared by Three.js and Rapier, with geometry and prototype physics tests. The live editor is unchanged.
+
+- Kinetic internal: add a bounded spatial stroke compiler with exact rounded path length, transported profile frames and focused geometry tests. Drawing controls and saved parts are unchanged.
+
+- Kinetic internal: preserve world-coordinate stroke drafts across work-plane changes and node edits. The live editor is unchanged.
+
+- Kinetic internal: pick and snap spatial stroke nodes on explicit working planes without changing their fixed coordinate. The live editor is unchanged.
+
+- Kinetic internal: compile draft previews with the same level-owned stroke profile and swept mesh as the future committed part. The live editor is unchanged.
+
+- Kinetic internal: prepare atomic stroke creation and replacement proposals with shared placement admission and recalculated aggregate usage. The live editor is unchanged.
+
+- Kinetic internal: reopen posed spatial strokes as editable world nodes while preserving the local frame, roll and exact unedited geometry. The live editor is unchanged.
+
+- Kinetic: keep menu and campaign headings out of keyboard focus and restore focus to the selected action when returning.
+
+- Kinetic part details wait for the panel transition and prevent keyboard focus from scrolling the page.
+
+- Kinetic mobile acceptance measures both the shared compact control rail and docked context actions, enforcing a two-row maximum; status notices remain collision blockers for context tools.
+
+- Kinetic library browser geometry waits for panel transitions to finish before comparing a part tile's position.
+
+- Kinetic: confirm Reset mission to restore the starting design and camera; Undo restores the previous design.
+
+- Kinetic: Ctrl-click the compass or choose Reset orientation in the 3D view menu to straighten the camera without changing zoom or pan.
+
+- Kinetic browser acceptance follows the compact mission rail, catalogue expansion and phase-dependent playback button while retaining stock and viewer permission assertions.
+
+- Kinetic spatial placement ghosts match the actual seated pose and current room, inventory and collision validation.
+
+- Kinetic aligns spatial cutaways with the actual front, top and side projections.
+
+- Kinetic shows readable circuit marks in spatial views, respecting depth cuts and opaque occluders.
+
+- Kinetic retains indexed procedural model vertices to reduce GPU geometry memory without removing visual detail.
+
+- Kinetic skips unchanged instance matrix and tint uploads and redundant bounding-sphere updates.
+
+- Kinetic spatial missions show depth-aware placement and connection confirmation pulses, respecting reduced motion.
+
+- Kinetic releases spatial grid, gizmo, preview and cutaway resources with the workshop scene.
+
+- Kinetic spatial placement no longer reuses a stale ghost after a missed ray or changed placement draft.
+
+- Kinetic spatial missions show localized, depth-aware goal markers with a distinct completion check.
+
+- Kinetic keeps the planar shadow sheet out of spatial missions while retaining High-tier terrain shadows.
+
+- Kinetic spatial missions render their terrain, live doors and cutaway walls together in the same frame.
+
+- Kinetic releases WebGL contexts and cached terrain resources when a 3D scene is disposed, without triggering an intentional-loss notice.
+
+- Kinetic shows correctly directed arrows on resized and mirrored conveyor belts and keeps spatial belt motion consistent with planar 3D.
+
+- Kinetic 3D uses actual stretched and shortened part dimensions to select model detail at each zoom.
+
+- Kinetic Canvas adds shared fasteners, three-spoke motor wheels and outlined circuit labels for 2D/3D visual consistency.
+
+- Kinetic 3D skips off-screen instance batches using refreshed bounds, while keeping their physics and shadow casting intact.
+
+- Kinetic 3D uploads only active instance data instead of each batch's full reserved buffer during animation.
+
+- Kinetic library part buttons keep their 44 px height in very short layouts, such as 400% browser zoom, while grouped families share one tile height.
+- Kinetic uses the same catalogue material classes in 2D and 3D, including named variants; shading follows the actual length of stretched parts.
+
+- Kinetic opens Free Workshop from the main menu instead of replacing a mission from the parts library or mission picker. Mission stock stays focused on the current task.
 - Kinetic 3D orbit drag turns the board with the hand: a drag left pushes the left edge away instead of bringing it closer.
 - The Games deploy log names the deploy check that failed, such as a missing Worker binding or the HTTP status of the Worker settings request. Tool and network errors still show only their kind and code.
 - Kinetic spatial pose fields go back to the room's pose when the editor refuses an edit, so a field shows where the part really stands.

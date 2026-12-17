@@ -1,22 +1,29 @@
-import type { Part } from '../../shared/machine.ts';
+import type { Drag } from './drag-types.ts';
+export type { Drag } from './drag-types.ts';
 import { browserStorage } from '../library-preferences.ts';
 import type { EditorState } from '../state.ts';
 import type { Refusal } from './overlap.ts';
-import type { SpatialGroupDrag } from './group-drag.ts';
-import type { Axis, Quat, Vec3 } from './types.ts';
-import { decodeSpatialView, encodeSpatialView, SPATIAL_VIEW_KEY, type SavedSpatialView } from './view-store.ts';
+import type { Solid } from './solid.ts';
+import type { Quat, Vec3 } from './types.ts';
+import {
+  decodeSpatialView,
+  encodeSpatialView,
+  SPATIAL_VIEW_KEY,
+  DEFAULT_SPATIAL_VIEW,
+  type SavedSpatialView,
+} from './view-store.ts';
 
 /** Floor of a spatial mission: the bottom edge of the planar board, so migrated designs stand on it. */
 export const FLOOR_Y = 620;
 
-export type Ghost = { center: Vec3; q: Quat; refusal: Refusal | null };
-export type Drag =
-  | { mode: 'move'; pointer: number; base: Part; grab: Vec3; moved: boolean; group?: SpatialGroupDrag }
-  | { mode: 'height'; pointer: number; base: Part; y: number; moved: boolean; group?: SpatialGroupDrag }
-  | { mode: 'turn'; pointer: number; base: Part; axis: Axis; angle: number; moved: boolean }
-  | { mode: 'orbit'; pointer: number; x: number; y: number }
-  | { mode: 'pan'; pointer: number; x: number; y: number };
-
+export type Ghost = {
+  center: Vec3;
+  q: Quat;
+  solid: Solid;
+  reason: string;
+  refusal: Refusal | null;
+  context: string;
+};
 /** Editor state of a spatial mission that the planar `EditorState` has no field for. */
 export type SpatialSession = SavedSpatialView & {
   target: [number, number, number];
@@ -63,4 +70,19 @@ export function saveSpatialView(session: SpatialSession) {
   } catch {
     /* The view stays for this visit only. */
   }
+}
+
+export function resetSpatialView(s: EditorState) {
+  const session = spatialSession(s);
+  Object.assign(session, DEFAULT_SPATIAL_VIEW, {
+    target: [480, FLOOR_Y - 120, 0],
+    scale: 0.8,
+    gridY: FLOOR_Y,
+    ghost: null,
+    drag: null,
+    refusal: null,
+  });
+  session.fingers.clear();
+  session.fading.clear();
+  saveSpatialView(session);
 }

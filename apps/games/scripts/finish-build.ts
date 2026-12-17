@@ -11,7 +11,7 @@ import { builtScriptPolicy } from './kinetic-script-policy.ts';
 const releaseCommit = process.env.GITHUB_SHA ?? null;
 if (releaseCommit !== null && !/^[a-f0-9]{40}$/.test(releaseCommit)) throw Error('Invalid release commit');
 writeFileSync('dist/games/kinetic/release.json', JSON.stringify({ schemaVersion: 1, commit: releaseCommit }) + '\n');
-for (const page of ['kinetic', 'kinetic-profile', 'kinetic-shared']) {
+for (const page of ['kinetic', 'kinetic-profile']) {
   const path = 'dist/games/' + page + '/index.html';
   writeFileSync(path, markKineticRelease(readFileSync(path, 'utf8'), releaseCommit));
 }

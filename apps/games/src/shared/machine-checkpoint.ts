@@ -10,7 +10,7 @@ import { SPATIAL_ENGINE } from './spatial/rapier-load.ts';
 import { sha256Hex } from './sha256-hex.ts';
 
 // Bump on any change to physics, catalog, objectives, or fixed-step semantics.
-export const REPLAY_ENGINE = 'kinetic-planck-1.5.1-replay-v36-w03-hoist-travel';
+export const REPLAY_ENGINE = 'kinetic-planck-1.5.1-replay-v37-distinct-route-contacts';
 export const RUN_BUDGET_MS = 120_000;
 export const MAX_RUN_TICKS = 7200;
 

@@ -2,6 +2,9 @@ import assert from 'node:assert/strict';
 import { autoProbe, observeAutoWorker } from './paint-browser-correction-auto-probe.mjs';
 
 export async function verifyAutoProposal(page, dialog, exposure) {
+  await dialog.locator('summary').filter({ hasText: 'Last Auto changes' }).waitFor();
+  assert.equal(await dialog.getByRole('slider', { name: 'Before/after split' }).inputValue(), '50');
+  assert.ok(Number(await exposure.inputValue()) > 0);
   await observeAutoWorker(page);
   assert.equal(await dialog.getByRole('checkbox', { name: 'Enable correction', exact: true }).count(), 0);
   const strength = dialog.getByRole('spinbutton', { name: 'Strength — Value', exact: true });
@@ -14,6 +17,7 @@ export async function verifyAutoProposal(page, dialog, exposure) {
     .locator(selector)
     .evaluate((canvas) => Array.from(canvas.getContext('2d').getImageData(100, 20, 1, 1).data));
   await dialog.getByRole('button', { name: 'Professional auto color correction', exact: true }).click();
+  await dialog.getByRole('button', { name: 'Professional auto color correction', exact: true }).waitFor();
   await dialog.locator('summary').filter({ hasText: 'Last Auto changes' }).waitFor();
   assert.ok(Number(await exposure.inputValue()) > 0);
   assert.equal(await strength.inputValue(), '100');
@@ -62,7 +66,8 @@ export async function verifyBacklitAuto(page, dialog, open) {
   await page.waitForFunction(() => document.querySelector('#image')?.width === 400);
   const before = await read('#image');
   await page.locator('#colorCorrection').click();
-  await dialog.getByRole('button', { name: 'Professional auto color correction', exact: true }).click();
+  await dialog.getByRole('button', { name: 'After', exact: true }).click();
+  await dialog.getByRole('button', { name: 'Professional auto color correction', exact: true }).waitFor();
   await dialog.locator('summary').filter({ hasText: 'Last Auto changes' }).waitFor();
   assert.equal(await dialog.getByRole('spinbutton', { name: 'Exposure (EV) — Value', exact: true }).inputValue(), '0');
   const shadows = dialog.getByRole('spinbutton', { name: 'Shadows — Value', exact: true });

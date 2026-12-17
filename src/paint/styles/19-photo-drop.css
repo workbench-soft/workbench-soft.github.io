@@ -1,0 +1,68 @@
+#photoDropZone {
+  position: absolute;
+  z-index: 8;
+  inset-inline: 0;
+  bottom: var(--wbs-layout-region-gap);
+  margin-inline: auto;
+  width: max-content;
+  max-width: calc(100% - var(--wbs-spacing-2xl));
+  min-height: var(--wbs-size-control-minimum);
+  padding: var(--wbs-spacing-md) var(--wbs-spacing-lg);
+  border: var(--wbs-border-default) dashed var(--wbs-color-border);
+  border-radius: var(--wbs-radius-panel);
+  background: var(--wbs-color-raised);
+  color: var(--wbs-color-text);
+  display: flex;
+  align-items: center;
+  gap: var(--wbs-layout-control-gap);
+  text-align: start;
+  white-space: normal;
+}
+#photoDropZone svg {
+  flex: none;
+  width: var(--wbs-size-icon-large);
+  height: var(--wbs-size-icon-large);
+  color: var(--wbs-color-accent);
+}
+#photoDropZone span {
+  display: grid;
+  gap: var(--wbs-spacing-xs);
+}
+#photoDropZone strong {
+  font-size: var(--wbs-typography-label-size);
+  line-height: var(--wbs-typography-label-line-height);
+  font-weight: var(--wbs-weight-semibold);
+}
+#photoDropZone small {
+  color: var(--wbs-color-muted);
+  font-size: var(--wbs-typography-caption-size);
+  line-height: var(--wbs-typography-caption-line-height);
+}
+#photoDropZone:hover,
+#photoDropZone:focus-visible {
+  border-color: var(--wbs-color-accent);
+  outline: var(--wbs-border-focus) solid var(--wbs-color-focus);
+  outline-offset: var(--wbs-spacing-xs);
+}
+#photoDropFeedback {
+  position: absolute;
+  z-index: 9;
+  inset: var(--wbs-spacing-sm);
+  display: grid;
+  place-items: center;
+  padding: var(--wbs-layout-panel-padding);
+  pointer-events: none;
+  border: var(--wbs-border-focus) dashed var(--wbs-color-accent);
+  border-radius: var(--wbs-radius-panel);
+  background: color-mix(in srgb, var(--wbs-color-surface) 92%, transparent);
+  color: var(--wbs-color-text);
+  font-size: var(--wbs-typography-heading-small-size);
+  line-height: var(--wbs-typography-heading-small-line-height);
+  font-weight: var(--wbs-weight-semibold);
+  text-align: center;
+}
+#photoDropZone[hidden],
+#photoDropFeedback[hidden],
+#imageImportFeedback[data-loading] ~ #photoDropZone {
+  display: none;
+}

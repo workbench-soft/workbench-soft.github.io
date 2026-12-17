@@ -1,19 +1,11 @@
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
-import type { Blueprint } from '../src/shared/machine.ts';
 import { historyState, type HistoryWatch } from './kinetic-history-observer.ts';
 import { historyCommit } from './kinetic-history-support.ts';
 import { fragmentInsert, fragmentTimings } from './kinetic-fragment-support.ts';
 import { fragmentKeyboardLast, fragmentKeyboardLink, fragmentTab } from './kinetic-fragment-keyboard-support.ts';
 
-export function normalizedChain(design: Blueprint) {
-  const first = design.parts[0];
-  const ids = new Map(design.parts.map((part, index) => [part.id, index]));
-  return {
-    parts: design.parts.map((part, id) => ({ ...part, id, x: part.x - first.x, y: part.y - first.y })),
-    links: design.links.map((link, id) => ({ ...link, id, from: ids.get(link.from), to: ids.get(link.to) })),
-  };
-}
+export { normalizedChain } from './kinetic-fragment-normalize.ts';
 
 export async function buildFragmentChain(page: Page, watches: HistoryWatch[], count: number, keyboard: boolean) {
   assert.equal(historyState(watches[0]).design.parts.length, 0);
@@ -54,8 +46,10 @@ export async function buildFragmentChain(page: Page, watches: HistoryWatch[], co
     const inserted = await fragmentInsert(page, watches, { parts: [previous], links: [] }, () =>
       keyboard ? page.keyboard.press('ControlOrMeta+d') : page.locator('#duplicate').tap(),
     );
-    assert.equal(inserted.fragment.parts[0].x, previous.x + 24, 'Duplicate applies the exact horizontal offset');
-    assert.equal(inserted.fragment.parts[0].y, previous.y + 24, 'Duplicate applies the exact vertical offset');
+    const copy = inserted.fragment.parts[0];
+    // A brass ball is 44 px across; allow only the one-pixel contact tolerance.
+    for (const existing of inserted.before.design.parts)
+      assert.ok(Math.hypot(copy.x - existing.x, copy.y - existing.y) >= 43 - 1e-9, 'Duplicate leaves every ball clear');
     await historyCommit(
       page,
       watches,
@@ -75,9 +69,11 @@ export async function buildFragmentChain(page: Page, watches: HistoryWatch[], co
   assert.equal(result.parts.length, count);
   assert.equal(result.links.length, count - 1);
   for (const [index, link] of result.links.entries()) {
-    assert.equal(link.from, result.parts[index + 1].id);
-    assert.equal(link.to, result.parts[index].id);
-    assert.ok(Math.abs(link.length - Math.hypot(24, 24)) < 1e-9);
+    const a = result.parts[index + 1],
+      b = result.parts[index];
+    assert.equal(link.from, a.id);
+    assert.equal(link.to, b.id);
+    assert.ok(Math.abs(link.length - Math.hypot(a.x - b.x, a.y - b.y)) < 1e-9);
   }
   fragmentTimings.push({
     operation: keyboard ? 'keyboard-construction' : 'touch-construction',

@@ -24,6 +24,16 @@ describe('W02 M02 pre-run collision diagnostics', () => {
     expect(collisionOverlap(beam, part('b', 'ball', 15, 0))).toBe(true);
   });
 
+  it('exempts noncolliding nail pivots without allowing two solid parts to penetrate', () => {
+    const plank = part('plank', 'plank', 400, 250);
+    const nail = part('nail', 'nail', 340, 250);
+    expect(overlappingParts({ parts: [plank, nail], links: [] })).toEqual([]);
+    expect(overlappingParts({ parts: [plank, nail, part('beam', 'beam', 400, 250)], links: [] })).toEqual([
+      'plank',
+      'beam',
+    ]);
+  });
+
   it('exempts noncolliding sensors and valid linked rotor spacing only', () => {
     const design: Blueprint = {
       parts: [

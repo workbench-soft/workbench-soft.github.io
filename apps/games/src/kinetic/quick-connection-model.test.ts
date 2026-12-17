@@ -24,6 +24,30 @@ describe('Quick connection readiness', () => {
     expect(quickConnectionModel(s, 'saved').visible).toBe(false);
   });
 
+  it.each([-165, -166])('omits the rail in connector-free mission %s', (level) => {
+    const s = state();
+    s.level = level;
+    s.design.links = [];
+    expect(quickConnectionModel(s, 'saved')).toEqual({ visible: false, active: false, reason: '' });
+    s.level = -1;
+    expect(quickConnectionModel(s, 'saved').visible).toBe(true);
+  });
+
+  it('omits exhausted connector allowances and restores the action when one is freed', () => {
+    const s = state();
+    s.level = -60;
+    s.design.links = [
+      { id: 'first', from: 'a', to: 'b', length: 0, type: 'wire' },
+      { id: 'second', from: 'a', to: 'c', length: 0, type: 'wire' },
+    ];
+    expect(quickConnectionModel(s, 'saved')).toEqual({ visible: false, active: false, reason: '' });
+    s.tool = 'link';
+    expect(quickConnectionModel(s, 'saved')).toEqual({ visible: true, active: true, reason: '' });
+    s.tool = 'select';
+    s.design.links.pop();
+    expect(quickConnectionModel(s, 'saved').visible).toBe(true);
+  });
+
   it('uses the current save, role and simulation guards before entering the tool', () => {
     const s = state();
     expect(quickConnectionModel(s, 'saving').reason).toContain('pending edit');
@@ -48,7 +72,7 @@ describe('Quick connection readiness', () => {
   it.each(['en', 'ru', 'de', 'fr', 'es', 'zh', 'ja', 'ko', 'nb'])('labels the rail in %s', (locale) => {
     const copy = quickConnectionCopy(locale);
     expect(copy.lang).toBe(locale);
-    expect(copy.connect).not.toBe(copy.cancel);
+    expect(copy.connectLabel).not.toBe(copy.cancel);
     expect(copy.connectLabel).toBeTruthy();
     expect(copy.cancelLabel).toBeTruthy();
   });

@@ -8,7 +8,7 @@ import { recoveryError, recoveryRequest, recoveryStatus } from './project-save.j
 import { createAutosaveController } from '../engine/autosave-controller.js';
 import { encodeCompositionProject } from '../engine/color-correction-composition-project.js';
 import { versionCorrectionProject } from '../engine/color-correction-project.js';
-import { createProjectEncoder } from '../../../public/paint/modules/project-encoding.js';
+import { createProjectEncoder } from '../engine/project-encoding.js';
 import { encodeRecoveryRaster } from '../engine/recovery-encoder.js';
 import { createRecoveryWriter } from '../engine/recovery-raster-storage.js';
 import { writeRecoveryProject } from '../engine/recovery-drafts.js';

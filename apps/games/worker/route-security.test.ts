@@ -2,7 +2,6 @@ import { describe, expect, it, vi } from 'vitest';
 
 vi.mock('./room-object.ts', () => ({ RoomObject: vi.fn<() => void>() }));
 vi.mock('./machine-room.ts', () => ({ MachineRoom: vi.fn<() => void>() }));
-vi.mock('./machine-profile-object.ts', () => ({ MachineProfile: vi.fn<() => void>() }));
 
 type Handler = { fetch: (request: Request, env: unknown) => Promise<Response> };
 const { default: worker } = (await import('./index.ts')) as unknown as { default: Handler };
@@ -20,13 +19,13 @@ function namespace() {
 }
 
 async function send(path: string, init: { method?: string; origin?: string | null; upgrade?: boolean } = {}) {
-  const env = { ROOMS: namespace(), MACHINES: namespace(), PROFILES: namespace(), ASSETS: namespace() };
+  const env = { ROOMS: namespace(), MACHINES: namespace(), ASSETS: namespace() };
   const headers = new Headers();
   if (init.origin !== null) headers.set('Origin', init.origin ?? SITE);
   if (init.upgrade) headers.set('Upgrade', 'websocket');
   const response = await worker.fetch(new Request(SITE + path, { method: init.method ?? 'GET', headers }), env);
   const reached = env.ROOMS.fetch.mock.calls.length + env.MACHINES.fetch.mock.calls.length;
-  return { status: response.status, reached: reached + env.PROFILES.fetch.mock.calls.length, env };
+  return { status: response.status, reached, env };
 }
 
 const evil = 'https://evil.example';
@@ -53,8 +52,6 @@ const denied: [string, string, Parameters<typeof send>[1], number][] = [
     403,
   ],
   ['private unknown action', `/games/ws/machine-private/${ROOM}/delete`, { method: 'POST' }, 404],
-  ['disabled profile API', '/games/profile/kinetic/create', { method: 'POST' }, 404],
-  ['disabled room profile link', `/games/ws/machine/${ROOM}/profile-link`, { method: 'POST' }, 404],
 ];
 
 describe('Route security matrix', () => {

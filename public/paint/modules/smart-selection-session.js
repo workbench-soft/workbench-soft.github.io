@@ -3,8 +3,8 @@ import { dispatchSmartReply, smartPromptGeometry, unreadableSmartReply } from '.
 import { createSmartWorkerSession } from './smart-worker-session.js';
 export function createSmartSelectionSession(ports) {
   const workers = createSmartWorkerSession(ports.worker);
-  let timer = null;
-  let active = null;
+  let timer = null,
+    active = null;
   function clearTimer() {
     if (timer !== null) ports.clearTimer(timer);
     timer = null;
@@ -21,9 +21,9 @@ export function createSmartSelectionSession(ports) {
     workers.reset();
   }
   function start(point, w, h, method, result) {
+    if (active !== null) reset();
     const id = ports.nextRequest();
     const { version, layerId } = ports.read();
-    const key = version + ':' + layerId;
     const { pw, ph, x, y } = smartPromptGeometry(point, w, h);
     active = id;
     let worker = null;
@@ -81,7 +81,7 @@ export function createSmartSelectionSession(ports) {
       ports.pending(true);
       ports.progress('Identifying object…');
       ports.say(method === 'ai' ? 'Identifying object with local AI…' : 'Finding object and nearby strokes…');
-      workers.send({ id, key, w: pw, h: ph, x, y, method }, () => ports.pixels(pw, ph));
+      workers.send({ id, key: version + ':' + layerId, w: pw, h: ph, x, y, method }, () => ports.pixels(pw, ph));
     } catch (error) {
       failed(error instanceof Error ? error.message : 'Could not start object recognition.');
     }

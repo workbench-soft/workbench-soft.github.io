@@ -28,14 +28,23 @@ join removes the raw invitation secret from the local membership.
 Version negotiation cannot accidentally redeem a legacy invitation in
 the v3 flow or a v3 invitation in the legacy flow.
 
-Saved v3 memberships can be listed, resumed, opened as a read-only
-cached projection and forgotten through the existing room controls.
-Recovery can reconstruct the exact pending draft from its original base,
-or use the canonical checkpoint. It does not connect to the Worker.
-Expired cached membership metadata is accepted only for this local
-read-only path, not for live session admission. Cache and journal
-identities include service origin, room and member. Local deletion
-does not revoke remote membership.
+Saved V3 memberships can be listed, resumed, opened as a read-only cached
+projection and forgotten through the existing room controls. Startup chooses
+the most recently active V2 or V3 membership for the configured service origin.
+V3 records without the activity marker remain eligible for one backward-
+compatible restore; an explicit Leave persists an inactive marker and prevents
+automatic reopening. URL invitations take precedence over saved rooms.
+
+A healthy V3 membership resumes online through the existing exact request,
+receipt and outbox reconciliation. If a saved rejection, expiry, pending
+generation draft or recoverable network/access/generation/commit failure is
+present, startup opens the exact cached projection read-only instead. A pending
+generation candidate is kept separate from its original base and is never
+automatically retried or discarded. Recovery does not connect to the Worker.
+Expired cached membership metadata is accepted only for this local read-only
+path, not for live session admission. Cache and journal identities include
+service origin, room and member. Local deletion does not revoke remote
+membership.
 
 ## Verification
 
@@ -54,7 +63,8 @@ multi-browser acceptance.
 
 [Transient presence](paint-shared-correction-presence.md) reuses the authenticated
 room channel. Combine raster and correction history and synchronized raster tools;
-complete stroke previews, generation transitions and conflict presentation. Automatic
-startup recovery remains on the legacy path; v3 recovery is explicit.
-Test independent browsers and physical devices against the live service.
+complete stroke previews, generation transitions and conflict presentation.
+The V3 startup path now restores the newest active membership and falls back
+to read-only local recovery when a live resume cannot safely complete. Test
+independent browsers and physical devices against the live service.
 Do not enable production reservations until those gates pass.

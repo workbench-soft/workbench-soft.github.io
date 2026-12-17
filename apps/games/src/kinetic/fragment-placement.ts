@@ -7,6 +7,7 @@ import { rememberSelectionAction } from './selection-action-confirmation.ts';
 import { selectionFeedback } from './selection-action-feedback.ts';
 import type { EditorState } from './state.ts';
 import { editNoticesCopy } from './edit-notices-copy.ts';
+import { clearCopyParts } from '../shared/machine-copy-placement.ts';
 
 export function fragmentOffset(fragment: ClipboardFragment, centre: { x: number; y: number }) {
   const bounds = sceneBounds(fragment.design.parts);
@@ -26,7 +27,12 @@ export function insertSelection(
     selectionFeedback(s, editNoticesCopy().outside);
     return false;
   }
-  const edit: InsertFragment = { t: 'insert-fragment', fragment };
+  const parts = clearCopyParts(s.design, fragment.parts);
+  if (!parts) {
+    selectionFeedback(s, editNoticesCopy().noFit);
+    return false;
+  }
+  const edit: InsertFragment = { t: 'insert-fragment', fragment: { ...fragment, parts } };
   if (!applyInsertFragment(structuredClone(s.design), s.level, edit)) {
     selectionFeedback(s, editNoticesCopy().noFit);
     return false;

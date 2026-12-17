@@ -1,3 +1,4 @@
+import { validRasterSize, standardRasterPixels, projectPngByteLimit } from './raster-limits.js';
 import { readProjectRasterHeader, validateProjectRasterData } from './project-raster-envelope.js';
 const bitDepths: Readonly<Record<number, readonly number[]>> = {
   0: [1, 2, 4, 8, 16],
@@ -9,18 +10,14 @@ const bitDepths: Readonly<Record<number, readonly number[]>> = {
 
 // Admission only: the browser decoder still validates the remaining chunks and pixels.
 // IHDR format and CRC follow https://www.w3.org/TR/png/.
-export async function validateProjectRaster(png: string | Blob, width: number, height: number): Promise<void> {
-  if (
-    !Number.isSafeInteger(width) ||
-    !Number.isSafeInteger(height) ||
-    width < 1 ||
-    height < 1 ||
-    width > 8192 ||
-    height > 8192 ||
-    width * height > 8_000_000
-  )
-    throw Error('Invalid project PNG dimensions.');
-  const bytes = await readProjectRasterHeader(png);
+export async function validateProjectRaster(
+  png: string | Blob,
+  width: number,
+  height: number,
+  maxPixels = standardRasterPixels,
+): Promise<void> {
+  if (!validRasterSize(width, height, maxPixels)) throw Error('Invalid project PNG dimensions.');
+  const bytes = await readProjectRasterHeader(png, projectPngByteLimit(width, height));
   if (bytes.length !== 33 || [137, 80, 78, 71, 13, 10, 26, 10].some((byte, i) => bytes[i] !== byte))
     throw Error('Invalid project PNG header.');
   const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);

@@ -61,7 +61,8 @@ describe('N08 competition through the room', () => {
   it('applies a replayed command once, hides rival worlds and keeps late joiners watching', async () => {
     const room = await competition(2);
     const [a, b] = room.clients;
-    const envelope = { t: EDIT_COMMAND, v: EDIT_PROTOCOL, commandId: crypto.randomUUID(), expectedRev: 0 };
+    const expectedRev = (await room.state()).competition!.competitors[0].worldRev;
+    const envelope = { t: EDIT_COMMAND, v: EDIT_PROTOCOL, commandId: crypto.randomUUID(), expectedRev };
     const edit = { ...envelope, edit: { t: 'put', part: solution[0] } };
     await room.send(a, edit);
     await room.send(a, edit);

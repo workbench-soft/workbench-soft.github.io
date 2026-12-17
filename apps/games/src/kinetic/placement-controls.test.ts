@@ -1,3 +1,5 @@
+// @vitest-environment jsdom
+import { h, render } from 'preact';
 import { describe, expect, it, vi } from 'vitest';
 import { PlacementPanel } from '../components/kinetic/PlacementPanel.tsx';
 import { placementModel } from './placement-ui.ts';
@@ -55,8 +57,25 @@ describe('Native placement controls and error descriptions', () => {
       'aria-describedby': 'placement-description placement-status',
     });
     expect(tree.find((node) => node.props.id === 'placement-cancel')?.type).toBe('button');
-    (input.props.onInput as (event: object) => void)({ currentTarget: { value: '12,5' } });
-    expect(onAngle).toHaveBeenCalledExactlyOnceWith('12,5');
+    const root = document.createElement('div');
+    try {
+      render(
+        h(PlacementPanel, {
+          model: placementModel(s),
+          onAngle,
+          onRotate: () => {},
+          onPlace: () => {},
+          onCancel: () => {},
+        }),
+        root,
+      );
+      const field = root.querySelector<HTMLInputElement>('#placement-angle')!;
+      field.value = '12,5';
+      field.dispatchEvent(new Event('input', { bubbles: true }));
+      expect(onAngle).toHaveBeenCalledExactlyOnceWith('12,5');
+    } finally {
+      render(null, root);
+    }
     expect(tree.some((node) => node.type === 'form')).toBe(false);
   });
 });

@@ -4,6 +4,16 @@ import { verifyModelCache } from './paint-browser-model-cache.mjs';
 import { verifyRecentBusySettings } from './paint-browser-recent-busy-settings.mjs';
 import { verifyRecentDeletionFailure } from './paint-browser-recent-delete-failure.mjs';
 import { verifyRecentRefreshFailure } from './paint-browser-recent-refresh-failure.mjs';
+import { verifyStartupRecoveryFailure } from './paint-browser-startup-recovery.mjs';
+import { verifyRecoveryBlobFallback } from './paint-browser-recovery-blob-fallback.mjs';
+import { verifyRecentRemovalFocus } from './paint-browser-recent-removal-focus.mjs';
+import { verifyRecoveryQuota } from './paint-browser-recovery-quota.mjs';
+import { verifyRecoveryPause } from './paint-browser-recovery-pause.mjs';
+import { verifyLocalCreationRecentFailure } from './paint-browser-local-creation-recent-failure.mjs';
+import { verifyPausedAutosaveFailure } from './paint-browser-paused-autosave-failure.mjs';
+import { verifyRecentStorageUnavailable } from './paint-browser-recent-storage-unavailable.mjs';
+import { verifyRecoveryConnectionClose } from './paint-browser-recovery-connection-close.mjs';
+import { verifyRecoveryReadClose } from './paint-browser-recovery-read-close.mjs';
 
 export async function verifyRecovery(page) {
   const result = await page.evaluate(async () => {
@@ -56,5 +66,15 @@ export async function verifyRecovery(page) {
   await verifyRecentDeletionFailure(page.context().browser(), page.url());
   await verifyLegacyRecovery(page.context().browser(), page.url());
   await verifyRecentRefreshFailure(page.context().browser(), page.url());
+  await verifyStartupRecoveryFailure(page.context().browser(), page.url());
+  await verifyRecoveryBlobFallback(page.context().browser(), page.url());
+  await verifyRecentRemovalFocus(page.context().browser(), page.url());
+  await verifyRecoveryQuota(page.context().browser(), page.url());
+  await verifyRecoveryPause(page.context().browser(), page.url());
+  await verifyLocalCreationRecentFailure(page.context().browser(), page.url());
+  await verifyPausedAutosaveFailure(page.context().browser(), page.url());
+  await verifyRecentStorageUnavailable(page.context().browser(), page.url());
+  await verifyRecoveryConnectionClose(page.context().browser(), page.url());
+  await verifyRecoveryReadClose(page.context().browser(), page.url());
   if (process.env.PAINT_BROWSER_DIST === '1') await verifyRecentBusySettings(page.context().browser(), page.url());
 }

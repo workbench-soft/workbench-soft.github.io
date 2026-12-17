@@ -60,14 +60,21 @@ export function ColorCorrectionEntry() {
     requestAnimationFrame(() => button.current?.focus({ preventScroll: true }));
   }
   return (
-    <section aria-label={copy.title} style={{ display: 'grid', gap: 6, padding: '8px 0' }}>
+    <section aria-label={copy.title} style={{ display: 'grid', gap: 8, padding: '8px 0' }}>
       <CorrectionTargetSelector
         locale={navigator.language}
         target={target}
         disabled={!port || loading}
         onChange={setTarget}
       />
-      <button ref={button} id="colorCorrection" type="button" disabled={!port || loading} onClick={() => void open()}>
+      <button
+        ref={button}
+        id="colorCorrection"
+        style={{ minHeight: 44 }}
+        type="button"
+        disabled={!port || loading}
+        onClick={() => void open()}
+      >
         {copy.title}
       </button>
       {loading && <p role="status">{copy.loading}</p>}

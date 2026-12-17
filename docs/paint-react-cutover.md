@@ -181,6 +181,33 @@ private-provider browser regressions check the association, local no-upload guid
 private crop/context upload guidance before generation. The private provider is simulated;
 actual inference and physical assistive-technology acceptance remain separate.
 
+The operation status (`#aiStatus`) and method guide (`#aiModeGuide`) are distinct live
+regions. The mask-refinement regression selects the operation status by identity and role,
+retaining the preview-discard, exact artwork/history and axe assertions. This repairs the
+[main browser failure](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48976805285/job/150640122108)
+caused by the previous single-status assumption; hosted rerun evidence remains pending.
+
+### Layer drag feedback (P01/P07/P21)
+
+The React layer list tracks a single highlighted drop target. Cancelling a
+reorder, returning to the source, or completing a drop clears the target;
+movement between children of the same row retains its feedback. The compiled
+browser regression checks these transitions, unchanged order after cancellation,
+and successful reordering with Undo. Existing layer buttons remain available
+for keyboard operation. Native fallback is unchanged; hosted results and
+physical touch/stylus acceptance remain separate.
+
+### Recent keyboard focus after deletion (P01/P21)
+
+In the compiled editor the focused row can unmount after the engine has
+published the updated list. Restore focus at that row's React layout cleanup:
+prefer the next project's Open action, then the previous one, then Close if
+the list is empty. Cancellation keeps the existing focused button; closing
+Recent returns focus to its toolbar trigger. The browser regression uses
+keyboard confirmation, cancellation and sequential deletion through the final
+row in all three editor modes. Native fallback is unchanged; hosted and
+physical assistive-technology verification remain separate.
+
 ## Physical Windows acceptance
 
 Use a disposable test image/project; do not clear the browser profile, IndexedDB or existing model cache. On the actual Windows device, start PowerShell in the workspace root. With internet connected, launch the normal Paint shortcut or run:

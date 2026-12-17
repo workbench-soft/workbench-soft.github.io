@@ -3,8 +3,8 @@ import { createSmartWorkerSession } from './smart-worker-session.js';
 import type { SmartPoint, SmartResult, SmartSessionPorts, SmartWorker } from './smart-selection-session-types.js';
 export function createSmartSelectionSession<Timer>(ports: SmartSessionPorts<Timer>) {
   const workers = createSmartWorkerSession(ports.worker);
-  let timer: Timer | null = null;
-  let active: number | null = null;
+  let timer: Timer | null = null,
+    active: number | null = null;
   function clearTimer() {
     if (timer !== null) ports.clearTimer(timer);
     timer = null;
@@ -21,9 +21,9 @@ export function createSmartSelectionSession<Timer>(ports: SmartSessionPorts<Time
     workers.reset();
   }
   function start(point: SmartPoint, w: number, h: number, method: string, result: SmartResult) {
+    if (active !== null) reset();
     const id = ports.nextRequest();
     const { version, layerId } = ports.read();
-    const key = version + ':' + layerId;
     const { pw, ph, x, y } = smartPromptGeometry(point, w, h);
     active = id;
     let worker: SmartWorker | null = null;
@@ -81,7 +81,7 @@ export function createSmartSelectionSession<Timer>(ports: SmartSessionPorts<Time
       ports.pending(true);
       ports.progress('Identifying object…');
       ports.say(method === 'ai' ? 'Identifying object with local AI…' : 'Finding object and nearby strokes…');
-      workers.send({ id, key, w: pw, h: ph, x, y, method }, () => ports.pixels(pw, ph));
+      workers.send({ id, key: version + ':' + layerId, w: pw, h: ph, x, y, method }, () => ports.pixels(pw, ph));
     } catch (error) {
       failed(error instanceof Error ? error.message : 'Could not start object recognition.');
     }

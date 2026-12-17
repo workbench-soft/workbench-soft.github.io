@@ -41,7 +41,9 @@ back to English for these controls.
 
 Enable 3D, then open the existing More view controls menu (⋯). Choose Rotate
 left/right or Tilt up/down to change the local camera by a small step. The four
-options are available only in 3D and are translated into English and Russian.
+options are available only in 3D and are localized. Reset orientation returns
+the camera to zero yaw, pitch and roll without changing zoom or pan. Ctrl-click
+the compass for the same action.
 They work through the native menu with keyboard, touch or mouse, even when
 canvas shortcuts are disabled. Each step stops camera inertia, keeps the
 current zoom and never edits the mechanism. The camera preference is saved
@@ -195,3 +197,19 @@ speed labels, camera controls and preview instructions. Russian numeric
 readouts use a decimal comma without changing range values, speed values,
 fixed ticks or camera behavior. The part inspector and saved-replay library
 still retain their English labels until their separate localization pass.
+
+## Compact selection toolbar
+
+In compact planar and spatial workshops, tap a part to reveal nearby rotate, delete and property actions. The toolbar uses 48 px minimum touch targets, keeps the shared 8 px control gap, and avoids the selected part, its handles and the visible HUD; close it or tap empty space to dismiss it. If there is no free space or the selection is off-screen, the same controls move to a dock outside the board. During a gesture, dock controls are hidden without changing the board size. Choosing placement, connection or pan removes the contextual controls before the new tool can receive input. Rotation and deletion reuse the existing guarded commands; properties open the existing inspector. Escape or the close button dismisses the toolbar without changing selection. Confirm deletion before sending a guarded command; a changed selection or revision invalidates the confirmation. Closing the inspector before deferred focus completes does not steal focus. In a spatial view the step turns about the view's X, Y or Z axis using the existing validated pose editor. Desktop retains the existing inspector.
+
+At 320 CSS pixels the five docked actions fit in one row. A single connection suggestion shares a row with its description to leave room for moving the selected part after Reset.
+
+In short landscape workspaces with the side panels closed, simulation controls sit on the right. Feedback appears on the left so the centre of the board stays available for selection.
+
+Short feedback remains visible and accessible but does not intercept board gestures. Notices that need scrolling remain touch-scrollable and keyboard-focusable.
+
+On compact boards up to 500 CSS pixels, Pan and zoom steps remain available from More view controls instead of wrapping a second toolbar row over mission goals.
+
+The narrow main action rail does not reserve space for empty placement or context mounts. The connector shares available width without shrinking below the normal touch minimum; a contextual dock, when needed, stays separate from the main action row.
+
+The mobile browser test taps the rotation, properties, deletion and Undo controls. It checks that Properties focuses the precision controls and Escape returns focus to the inspector toggle.

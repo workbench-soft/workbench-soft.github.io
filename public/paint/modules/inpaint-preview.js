@@ -1,21 +1,7 @@
 // Generated from src/paint/engine/inpaint-preview.ts. Do not edit directly.
+import { sampleInpaintPreview } from './inpaint-preview-sampling.js';
 import { inpaintPreviewLabels } from './inpaint-preview-labels.js';
-export function sampleInpaintPreview(source, bounds) {
-  const scale = Math.min(1, 384 / Math.max(bounds.width, bounds.height));
-  const width = Math.max(1, Math.round(bounds.width * scale));
-  const height = Math.max(1, Math.round(bounds.height * scale));
-  const data = new Uint8ClampedArray(width * height * 4);
-  for (let y = 0; y < height; y++) {
-    const row = bounds.top + Math.floor(((y + 0.5) * bounds.height) / height);
-    for (let x = 0; x < width; x++) {
-      const column = bounds.left + Math.floor(((x + 0.5) * bounds.width) / width);
-      const from = (row * source.width + column) * 4;
-      const to = (y * width + x) * 4;
-      for (let channel = 0; channel < 4; channel++) data[to + channel] = source.data[from + channel];
-    }
-  }
-  return { data, width, height };
-}
+export { sampleInpaintPreview };
 function encode(canvas, pixels, bounds) {
   const sample = sampleInpaintPreview(pixels, bounds);
   canvas.width = sample.width;
@@ -25,9 +11,10 @@ function encode(canvas, pixels, bounds) {
   ctx.putImageData(new ImageData(sample.data, sample.width, sample.height), 0, 0);
   return canvas.toDataURL();
 }
-function renderNativePreview(preview) {
-  const dialog = document.getElementById('aiDialog');
-  if (!(dialog instanceof HTMLDialogElement)) return;
+function renderNativePreview(ownerDocument, preview) {
+  const view = ownerDocument.defaultView;
+  const dialog = ownerDocument.getElementById('aiDialog');
+  if (!view || !view.HTMLDialogElement || !(dialog instanceof view.HTMLDialogElement)) return;
   const panel = dialog.querySelector('#aiPreview');
   if (!panel) throw new Error('The preview is unavailable. Reload Paint and try again.');
   panel.hidden = !preview;
@@ -46,12 +33,13 @@ function renderNativePreview(preview) {
       label.textContent = '';
     }
   }
-  if (preview && (document.activeElement === document.body || dialog.contains(document.activeElement)))
+  if (preview && (ownerDocument.activeElement === ownerDocument.body || dialog.contains(ownerDocument.activeElement))) {
     dialog.querySelector('#aiGenerate')?.focus({ preventScroll: true });
+  }
 }
 export function reviewInpaint(input, locale, update) {
   if (input.signal.aborted) return Promise.resolve(false);
-  const canvas = document.createElement('canvas');
+  const canvas = input.ownerDocument.createElement('canvas');
   const { width, height } = input.bounds;
   const before = encode(canvas, input.original, input.bounds);
   const after = encode(canvas, input.result, { left: 0, top: 0, width, height });
@@ -64,7 +52,7 @@ export function reviewInpaint(input, locale, update) {
       input.signal.removeEventListener('abort', cancel);
       try {
         update(null, '');
-        renderNativePreview(null);
+        renderNativePreview(input.ownerDocument, null);
         resolve(accepted && !input.signal.aborted);
       } catch (error) {
         reject(error);
@@ -77,7 +65,7 @@ export function reviewInpaint(input, locale, update) {
     try {
       const preview = { before, after, labels, apply: () => finish(true) };
       update(preview, labels.review);
-      renderNativePreview(preview);
+      renderNativePreview(input.ownerDocument, preview);
     } catch (error) {
       settled = true;
       input.signal.removeEventListener('abort', cancel);

@@ -1,10 +1,15 @@
 name: Games iOS
 
 # Builds the games app for the iPhone simulator and launches it. With upload on, a build that launched goes
-# to App Store Connect. It runs by hand, since an upload makes a new App Store build each time.
+# to App Store Connect. Uploads remain manual; changes to the smoke flows also run without upload.
 # The repo is public, so both jobs run on GitHub's own runners: the PC runner group serves private repos only.
 # A public repo pays no macOS minutes.
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'apps/games/e2e/maestro/**'
+      - '.github/workflows/games-ios.yml'
   workflow_dispatch:
     inputs:
       upload:
@@ -16,7 +21,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ inputs.upload && 'upload' || 'smoke' }}
   cancel-in-progress: true
 
 jobs:
@@ -28,7 +33,7 @@ jobs:
       # The Capacitor template names its project and scheme App.
       workspace: ios/App/App.xcodeproj
       scheme: App
-      upload: ${{ inputs.upload }}
+      upload: ${{ inputs.upload || false }}
       runner: '["ubuntu-latest"]'
       ios_runner: '["macos-latest"]'
       # The first App Store version record carries 1.0.

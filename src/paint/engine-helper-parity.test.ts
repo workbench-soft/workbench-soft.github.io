@@ -4,7 +4,18 @@ import { describe, expect, it } from 'vitest';
 import { equalGap } from './engine/equal-gap';
 import { flood } from './engine/flood-fill';
 
-const modules = ['flood-fill', 'paint-fill', 'history-budget', 'equal-gap', 'smart-snap', 'selection-move', 'inpaint'];
+const modules = [
+  'flood-fill',
+  'paint-fill',
+  'history-budget',
+  'equal-gap',
+  'smart-snap',
+  'selection-move',
+  'inpaint',
+  'file-drop',
+  'file-drop-policy',
+  'file-drop-dialog',
+];
 
 describe('Paint canonical raster and geometry helpers', () => {
   it.each(modules)('keeps %s synchronized with canonical TypeScript', (name) => {

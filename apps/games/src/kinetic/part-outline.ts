@@ -13,7 +13,8 @@ export function partOutline(graphics: CanvasRenderingContext2D, spec: PartSpec) 
   } else if (spec.round) {
     graphics.arc(0, 0, spec.w / 2, 0, Math.PI * 2);
   } else {
-    graphics.roundRect(-spec.w / 2, -spec.h / 2, spec.w, spec.h, 3);
+    const radius = spec.belt !== undefined ? Math.min(spec.w, spec.h) / 2 : 3;
+    graphics.roundRect(-spec.w / 2, -spec.h / 2, spec.w, spec.h, radius);
   }
 }
 

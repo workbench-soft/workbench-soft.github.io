@@ -23,13 +23,15 @@ const features: Arch['features'] = {
   'Kinetic first-run choices':
     'The starter opens guided practice, campaign or a private editable workshop; explicit project links bypass it. Failed workshop creation preserves the previous design.',
   'Kinetic sound mixer':
-    'The local audio state separates master, effects and music gain, and releases active sounds on pause, reset, disconnect and background transitions.',
+    'Each of the five campaigns has its own rotating playlist from 48 recordings. The menu and free workshop retain their playlists. Use the note button or slider to mute or adjust music.',
   'Kinetic friction clutches':
     'The physics engine caps the transmitted torque per belt at the clutch shaft; overload permits slip and disengagement removes the coupling.',
   'Kinetic mechanical parts':
     'Planck fixtures define the passage openings, and native joints keep spring bumper travel bounded.',
   'Kinetic saved part groups':
     'Blueprints store group membership alongside parts and connections. Group edits use the same saved revisions and Undo and Redo as other shared edits.',
+  'Kinetic 2D and 3D worlds':
+    'The menu creates a blueprint with the chosen space. Badges read mission metadata or the active blueprint; the fork API uses the matching design schema version. Axis handles project the pointer ray onto one world axis and reuse validated move and undo. A fixed-step countdown drives spatial delay relays; snapshot v3 restores the remaining ticks. A SET/RESET latch reuses the saved active flag and SET provenance. A pulse button stores its remaining samples in the per-part switch byte. Solved Rapier contacts supply the normal load for friction along the oriented conveyor surface. The tick-register snapshot stores its pending sample alongside its current output. Snapshot v4 restores the clock phase and the stateful circuit memory. Electrical signals drive the angular velocity of supported kinematic motors around their local axle. The Rapier contact filter follows the marked shelf face. Rapier ray casts update optical receivers for the next circuit tick. Switched transmission rotors apply their torque limit through their revolute joint. Spatial transmission links check coplanar parallel axles and transfer torque at the ratio set by the radii.',
 };
 
 export default features;

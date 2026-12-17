@@ -1,3 +1,4 @@
+import { openFreeWorkshop, joinFreeWorkshop } from './kinetic-free-workshop-fixture.ts';
 import assert from 'node:assert/strict';
 import { mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -33,12 +34,10 @@ export async function panelSmoke(source: Page, peer: Page) {
   }
   try {
     console.log('Panels: fresh desktop/mobile contexts and disposable workshop');
-    assert.equal((await a.goto(new URL('/games/kinetic/?new=1', source.url()).href))?.status(), 200);
+    await openFreeWorkshop(a, source.url());
     await connected(a);
-    await b.goto(a.url());
+    await joinFreeWorkshop(a, b);
     await connected(b);
-    a.once('dialog', (dialog) => void dialog.accept());
-    await a.locator('#level').selectOption('-1');
     await clearWorkshop(a);
     const part = await place(a, 'gearDrive', 'Motor gear', 400, 300);
     await partCount(b, 1);

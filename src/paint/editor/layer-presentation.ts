@@ -12,6 +12,7 @@ import { refreshTransformFrame, renderOverlay } from './selection-preview.js';
 import { refreshSelectionActions } from './selection-state.js';
 import { canMergeCorrectedLayers } from '../engine/color-correction-layer.js';
 import { canMergeDown } from '../../../public/paint/modules/layer-operations.js';
+import { showPhotoDropZone } from './photo-drop-zone.js';
 
 export function layerControlState() {
   const item = activeLayer();
@@ -44,6 +45,7 @@ export function refreshLayerControls() {
 }
 
 export function renderLayers(refreshActive = false) {
+  showPhotoDropZone(false);
   if (refreshActive) surfaces.layerBounds.invalidate(activeLayer().canvas);
   ui.renderLayerList?.(model.layers, model.activeId, refreshActive);
   ui.layerPort.update(model.layers, model.activeId, refreshActive, sharedLayerAccess(true).allowed);

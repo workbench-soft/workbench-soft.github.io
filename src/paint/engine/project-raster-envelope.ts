@@ -1,16 +1,17 @@
 const prefix = 'data:image/png;base64,';
-const maxBytes = 64 * 1024 * 1024;
+const defaultMaxBytes = 64 * 1024 * 1024;
 const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
 const invalid = /[^A-Za-z0-9+/]/;
 
-function dataHeader(value: string) {
+function dataHeader(value: string, maxBytes: number) {
   if (!value.startsWith(prefix)) throw Error('Invalid project PNG data.');
   const length = value.length - prefix.length;
-  if (length > Math.ceil(maxBytes / 3) * 4) throw Error('Project PNG exceeds the 64 MiB limit.');
+  if (length > Math.ceil(maxBytes / 3) * 4)
+    throw Error('Project PNG exceeds the ' + maxBytes / (1024 * 1024) + ' MiB limit.');
   if (length < 44 || length % 4) throw Error('Invalid project PNG data.');
   const padding = value.endsWith('==') ? 2 : value.endsWith('=') ? 1 : 0;
   const bytes = (length / 4) * 3 - padding;
-  if (bytes > maxBytes) throw Error('Project PNG exceeds the 64 MiB limit.');
+  if (bytes > maxBytes) throw Error('Project PNG exceeds the ' + maxBytes / (1024 * 1024) + ' MiB limit.');
   if (bytes < 33) throw Error('Invalid project PNG header.');
   if (invalid.test(value.slice(-4, padding ? -padding : undefined))) throw Error('Invalid project PNG data.');
   if (padding && alphabet.indexOf(value[value.length - padding - 1]) % (padding === 2 ? 16 : 4))
@@ -20,10 +21,10 @@ function dataHeader(value: string) {
   return Uint8Array.from(atob(header), (byte) => byte.charCodeAt(0));
 }
 
-export async function readProjectRasterHeader(png: string | Blob) {
-  if (typeof png === 'string') return dataHeader(png);
+export async function readProjectRasterHeader(png: string | Blob, maxBytes = defaultMaxBytes) {
+  if (typeof png === 'string') return dataHeader(png, maxBytes);
   if (!(png instanceof Blob) || png.type !== 'image/png') throw Error('Invalid project PNG data.');
-  if (png.size > maxBytes) throw Error('Project PNG exceeds the 64 MiB limit.');
+  if (png.size > maxBytes) throw Error('Project PNG exceeds the ' + maxBytes / (1024 * 1024) + ' MiB limit.');
   if (png.size < 33) throw Error('Invalid project PNG header.');
   return new Uint8Array(await png.slice(0, 33).arrayBuffer());
 }

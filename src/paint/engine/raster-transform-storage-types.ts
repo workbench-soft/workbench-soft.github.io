@@ -28,5 +28,6 @@ export type Restore = {
   cache?: Pick<Cache<HTMLCanvasElement>, 'restore'> | null;
   pixels: Map<number, HTMLCanvasElement>;
   recovery: boolean;
+  maxPixels?: number;
   newLayer(name: string, width: number, height: number): { canvas: HTMLCanvasElement };
 };

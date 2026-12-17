@@ -27,7 +27,7 @@ export async function fragmentClipboardSmoke(a: Page, b: Page, watches: HistoryW
   const pasted = await fragmentInsert(b, [watches[1], watches[0]], source, () =>
     b.locator('#board').press('ControlOrMeta+v'),
   );
-  assertFragmentCentred(pasted.fragment, placement);
+  assertFragmentCentred(pasted.fragment, placement, pasted.before.design);
   await paint(b);
   await fragmentShot(b, 'native-clipboard-paste');
   await historyReverse(b, [watches[1], watches[0]], 'undo', pasted.before.design);

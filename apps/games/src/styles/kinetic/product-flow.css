@@ -77,22 +77,6 @@
   color: #f2d27a;
   font-weight: 700;
 }
-.run-outcome {
-  position: absolute;
-  z-index: 3;
-  left: 50%;
-  bottom: 16px;
-  transform: translateX(-50%);
-  width: min(360px, 90%);
-  padding: 12px 16px;
-  border: 1px solid #f2d27a;
-  border-radius: 12px;
-  background: #192a37;
-  color: #eef6fb;
-}
-.run-outcome p {
-  margin: 6px 0 0;
-}
 @media (forced-colors: active) {
   .chapter-art :is(.art-beam, .art-path) {
     stroke: CanvasText;

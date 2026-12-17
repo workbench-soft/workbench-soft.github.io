@@ -58,3 +58,19 @@ Do not infer production acceptance for the Chromium source from the
 separate transport deployment. Full native zoom, physical-device and
 assistive-technology acceptance, and other parent requirements retain
 their existing scope in the [specification ledger](../../../specs/kinetic-studio/08-status.md).
+
+## Free Workshop and Continue follow-up
+
+Free Workshop starts from Home and creates a private room. Fixtures for
+multiple browser contexts issue an editor invitation for each fresh peer.
+Fault fixtures match both public and private workshop sockets. The backup
+restore waits for a different room ID, and the local project test resumes
+through Continue on Home. The focused desktop peer starts with the
+inspector collapsed and measures its own widths after opening it.
+
+Local Chromium on a disposable Worker passed the live switch and
+transport fault scenarios, private-room backup restore, mechanical
+snapping, local project resume, and the full panel and group scenarios.
+[Firefox and WebKit acceptance](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48979527271)
+also passed after the workshop fixture migration. These checks do not
+establish device acceptance or production rollout of the cumulative changes.

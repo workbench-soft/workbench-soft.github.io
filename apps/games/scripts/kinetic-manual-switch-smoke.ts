@@ -1,5 +1,7 @@
+import { openFreeWorkshop, joinFreeWorkshop } from './kinetic-free-workshop-fixture.ts';
 import { openPanel, selectPart } from './kinetic-panel-smoke-support.ts';
 import assert from 'node:assert/strict';
+import { connected } from './kinetic-smoke-helpers.ts';
 import type { Page } from 'playwright';
 
 function waitForSetting(page: Page, value: string) {
@@ -27,9 +29,9 @@ async function place(page: Page, kind: string, name: string) {
 }
 
 export async function manualSwitchSmoke(a: Page, b: Page) {
-  a.once('dialog', (dialog) => void dialog.accept());
-  await a.locator('#level').selectOption('-1');
-  await b.waitForFunction(() => (document.getElementById('level') as HTMLSelectElement).value === '-1');
+  await openFreeWorkshop(a);
+  await joinFreeWorkshop(a, b);
+  await connected(b);
   const source = await place(a, 'manualSwitch', 'Manual switch');
   const motor = await place(a, 'switchedWheel', 'Switched motor wheel');
   await selectPart(a, source);

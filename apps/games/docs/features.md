@@ -1,12 +1,34 @@
 ## Kinetic landing, campaign map and results
 
+- **World type:** Campaigns, chapters and individual missions display 2D, 3D or a mixed 2D / 3D label. The editor header shows the actual saved world type, not the camera angle. Into the Depth is an independent, entirely spatial campaign.
+- **Separate sandboxes:** Main menu → Free workshop 2D or Free workshop 3D opens an empty world of the chosen physics type. Each is a new saved project; camera rotation cannot convert one into the other.
+- **Spatial one-way shelf:** Place a shelf from Structure and turn its marked side toward incoming cargo. Loads can pass through the reverse side. In 3D, the marked face follows the full part rotation. [W16](../../../specs/kinetic-studio/14-spatial-3d.md)
+- **Spatial conveyors:** Open Power in a 3D workshop to place a standard, reverse, compact or switched conveyor. Rotate the belt to carry cargo into depth. Wire the switched conveyor to drive it only while its input is high. [W16](../../../specs/kinetic-studio/14-spatial-3d.md)
+- **Spatial editing:** Select an unlocked 3D part and drag its labeled X, Y or Z handle to move only that coordinate. Orbit or switch projection if an axis points directly at the camera. Grid snapping, overlap validation, keyboard and precise coordinate fields remain available.
+- **Spatial timers:** The 3D Power catalogue includes the existing fixed delays, adjustable timer and zero-delay relay. Wire them as in 2D; the output stays low until the configured delay has elapsed and resets when the input turns off. Paused spatial snapshots preserve the remaining ticks. Other unsupported mechanisms stay marked as planned.
+- **Spatial signal memory:** Power includes the clock, edge detector, pulse generator, toggle latch, counter and debounce circuit in 3D. Their timing follows simulation ticks and continues from a restored snapshot. [W16](../../../specs/kinetic-studio/14-spatial-3d.md)
+- **Spatial signal-powered parts:** Wire the hamster wheel, motor wheel, narrow blower or supported magnet and repeller from the 3D Power catalogue. The input controls movement or field force. Tilt a motor to aim its axle in space. [W16](../../../specs/kinetic-studio/14-spatial-3d.md)
+- **Spatial optical signals:** Wire a powered laser to a switch and aim it at a light sensor or solar panel in the 3D workshop. Walls block the beam, mirrors reflect it into depth, and the receiver supplies a signal on the next simulation tick. [W16](../../../specs/kinetic-studio/14-spatial-3d.md)
+- **Spatial powered rotors:** Wire the motor gear or motor pulley in a 3D workshop. A high signal drives its axle with the configured torque. The axle coasts when the signal drops. [W16](../../../specs/kinetic-studio/14-spatial-3d.md)
+- **Spatial rocker sensors:** The impact panel and weighted rocker switch send a signal when a load tips their long arm in 3D. The counterweight clears the signal as the panel returns. [W16](../../../specs/kinetic-studio/14-spatial-3d.md)
+- **Spatial transmissions:** Connect two gears or two pulleys on parallel axles in the same plane. Meshing gears turn in opposite directions. An open belt turns both pulleys in the same direction. Wire a clutch to engage or release its belts. Light and heavy friction clutches slip above their adjustable torque limit. [W16](../../../specs/kinetic-studio/14-spatial-3d.md)
+- **Spatial latch:** Wire the existing SET/RESET latch in the 3D Power catalogue. A high SET holds the output high until RESET; simultaneous inputs reset it, and an unconnected port keeps it low. Simulation snapshots retain its state.
+- **Spatial tick register:** Connect one signal to the tick register in Power. Its output starts low and then shows the previous tick’s input. This one-tick delay lets a circuit feed back through a wire without forming an instantaneous loop. [W16](../../../specs/kinetic-studio/14-spatial-3d.md)
+- **Spatial pulse button:** Select the Pulse button from Power, connect its OUT port and press it during Run or Pause. The output lasts six simulation ticks; another press restarts it. Snapshots preserve queued and remaining ticks.
+
 - **Landing:** The start dialog opens with what Kinetic is, a runnable ball-and-dominoes preview, and four ways in: Continue, Campaign, Sandbox and Play together.
+- **Startup:** A centered pair of meshing gears shows that Kinetic is loading on the web and in the mobile apps. Reduced motion keeps the gears still. A failed or stalled start offers a reload.
+- **Keyboard navigation:** Static menu and campaign headings do not receive focus. Opening a menu section or campaign focuses its Back button; returning restores focus to the selected mode or campaign.
 - **Continue:** Reopens the newest work from this device: the saved local draft, else the last other online workshop, else the current build.
 - **One chooser:** Below the landing, the start dialog offers only Show me how and three working examples, so each way in appears once.
 - **Campaign map:** Thirteen illustrated chapters show solved missions, stars, difficulty range and minutes. The first unfinished chapter is marked Recommended, and every chapter stays open.
 - **Stars:** Solve a mission (1), use at most two hints (2), and use no more parts than its par (3). Stars stay on this device.
 - **Skip for now:** Moves to the next mission and marks the skipped one; a later win clears the mark.
-- **Results:** The win panel shows stars, parts, time, a personal best, and Replay, Next mission, Back to the campaign map and Invite.
+- **Parts:** Open the catalogue from the upper-left toolbar. On compact campaign layouts, a vertically scrolling strip of illustrated parts and remaining stock opens to the left of the canvas. The separate information action and explicit catalogue expansion keep descriptions and filters available. Free workshop and expanded catalogue layouts retain their existing docks.
+- **Placement:** Missions and free workshops select each newly placed part so you can move or rotate it straight away. Free workshops offer an optional repeat mode. Occupied placements are refused, quick placement looks for a clear nearby position, and dragging retains the last valid pose. Contact, shallow aligned ramp-end seams and supported mechanical connections remain possible.
+- **Reset mission:** Confirm in the bottom-right corner of a local mission to restore its starting design and camera. Undo restores the previous design without changing the camera.
+- **Connect parts:** The rail names the part-connection tool explicitly and omits it when the mission has no available connectors. Inspector retains precise port controls.
+- **Results:** A labelled strip shows whether the mission is complete or still unsolved. Wins add a brief sparkle when motion is enabled. The win panel shows stars, parts, time and a personal best. A timed-out run shows goal progress and offers a retry.
 - **Android and iOS:** Back closes the open dialog first, and returning to the app refreshes campaign progress.
 
 Guide: [Kinetic campaign](kinetic-campaign.md).
@@ -35,7 +57,7 @@ Spec: [Genre parity](../../../specs/kinetic-studio/16-genre-parity.md).
 
 Missions can ask to light, pop, blast, fill, reach, launch, hit, protect,
 balance, break or cut, with hold times and start ticks. Library cards list the
-parts each part works with and play a short example.
+parts each part works with in a separate full-width detail view and play a looping, pausable example.
 
 Guide: [Kinetic genre parts](kinetic-genre-parts.md).
 Spec: [Genre parity](../../../specs/kinetic-studio/16-genre-parity.md).
@@ -116,10 +138,10 @@ Spec: [Party games](../../../specs/party-games.md).
 ## Kinetic 3D camera without dragging
 
 - **Where:** enable 3D, then open More view controls (⋯).
-- **Appearance:** wood, metal, rubber, glass and foam use distinct surface finishes; crates show panel seams and bracing. All quality tiers retain these cues. The 2D fallback uses matching material shading and crate seams. Part colours, labels and physics are unchanged.
-- **Behavior:** rotate left/right or tilt up/down in bounded steps using the native menu with keyboard, touch or mouse.
+- **Appearance:** wood, metal, rubber, glass and foam use distinct surface finishes; crates show panel seams and bracing. All quality tiers retain these cues. The 2D fallback uses matching material shading across the whole catalogue and crate seams; highlights follow the actual stretched size. Part colours, labels and physics are unchanged.
+- **Behavior:** rotate left/right or tilt up/down in bounded steps. Reset orientation in the same menu or Ctrl-click the compass to face the editing plane.
 - **Safety:** camera actions are local, preserve zoom and do not edit or broadcast the shared blueprint.
-- **Access:** English and Russian labels; no extra toolbar buttons or canvas shortcut requirement.
+- **Access:** localized labels; no extra toolbar buttons or canvas shortcut requirement.
 
 Guide: [camera controls](kinetic-inspector.md).
 Spec: [U03](../../../specs/kinetic-studio/04-experience.md).
@@ -142,7 +164,8 @@ Spec: [P04](../../../specs/kinetic-studio/01-product.md).
 ## Kinetic sound mixer
 
 - **Behavior:** local master/effects/music levels control material impacts,
-  powered-device loops, brief edit/signal feedback and optional original music.
+  powered-device loops, brief edit/signal feedback and recorded music.
+  Each authored campaign rotates its own share of the 48 soundtrack recordings.
 - **Where:** Sound in the Kinetic inspector, with keyboard and touch sliders,
   a quiet preview and explicit Retry, in shared rooms and local/offline projects.
 - **Feedback:** playback and saved-settings messages are separate. Unavailable,
@@ -276,3 +299,7 @@ Spec: [party-games](../../../specs/party-games.md).
 
 Guide: [off-screen view, run outcome and endpoint snap](kinetic-editor-completion.md).
 Spec: [U03, U04, P03](../../../specs/kinetic-studio/04-experience.md).
+
+## Kinetic compact selection controls
+
+On compact planar and spatial layouts, selecting a part reveals rotate, delete and inspector actions beside it or in a dock outside the canvas. The controls hide during gestures and simulation, use the existing guarded edit pipeline, and preserve Undo/Redo. Device and production acceptance are tracked in [KUX07](../../../specs/kinetic-studio/mobile-ux-follow-up.md#2-kux07--контекстные-действия-выделенной-детали-p0).

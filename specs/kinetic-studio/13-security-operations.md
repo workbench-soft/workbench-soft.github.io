@@ -1,5 +1,8 @@
 # 13 — W14 security, abuse limits and operations
 
+Guest profiles, publication and community were removed on 2026-12-12 with
+their `MachineProfile` storage ([spec](../kinetic-device-only-progress.md)).
+
 Status: PARTIAL. Parent [#392](https://github.com/workbench-soft/workbench-soft.github.io/issues/392),
 recovery gates [#408](https://github.com/workbench-soft/workbench-soft.github.io/issues/408).
 Normative requirements: S02 in [05-collaboration](05-collaboration.md), Q02 and
@@ -10,16 +13,15 @@ the inventory of every entry point with its control, and the security runbook.
 
 ## One-pager
 
-- **Assets** room designs and runs, private room access, member and profile
-  credentials, earned credits, community listings and the account-wide
-  Cloudflare Free quota (100,000 Durable Object rows written a day).
+- **Assets** room designs and runs, private room access, member
+  credentials, earned credits and the account-wide Cloudflare Free quota (100,000 Durable Object rows written a day).
 - **Biggest risk** budget abuse, not data theft: on 2026-12-04 to 12-08 test
   traffic alone spent the daily write quota and every room failed until
   00:00 UTC.
 - **Controls** every route checks method, Origin and a capability before it
   reaches a Durable Object; every socket message passes a size limit, a
-  schema parser and a per-socket budget; profile routes and room creation
-  pass ingress rate limits keyed by an HMAC of the source network.
+  schema parser and a per-socket budget; private room creation passes an
+  ingress rate limit keyed by an HMAC of the source network.
 - **New in W14** a per-socket budget for invalid messages, a per-room daily
   budget for periodic checkpoint writes, property-based fuzz tests for each
   protocol and payload parser, a route security matrix test, frame and
@@ -29,18 +31,16 @@ the inventory of every entry point with its control, and the security runbook.
 
 ## Assets and actors
 
-| Asset                       | Where it lives                                    | Harm if lost or forged           |
-| --------------------------- | ------------------------------------------------- | -------------------------------- |
-| Room design, run, history   | `MachineRoom` SQLite storage                      | Work lost, griefing              |
-| Private room access         | Member cookie, invitations                        | Private blueprint disclosed      |
-| Profile credential          | `MachineProfile`, `HttpOnly` cookie               | Credits or listings taken over   |
-| Earned credits and victory  | Room ledger, profile delivery records             | Forged progress                  |
-| Community listings, reports | `MachineProfile` community storage                | Abuse content, report flooding   |
-| Daily write quota           | Cloudflare account, shared by every Worker        | Every room fails until 00:00 UTC |
-| Admission secret            | Worker secret `PROFILE_CREATION_ADMISSION_SECRET` | Source quota bypass              |
+| Asset                      | Where it lives                                    | Harm if lost or forged           |
+| -------------------------- | ------------------------------------------------- | -------------------------------- |
+| Room design, run, history  | `MachineRoom` SQLite storage                      | Work lost, griefing              |
+| Private room access        | Member cookie, invitations                        | Private blueprint disclosed      |
+| Earned credits and victory | Room ledger                                       | Forged progress                  |
+| Daily write quota          | Cloudflare account, shared by every Worker        | Every room fails until 00:00 UTC |
+| Admission secret           | Worker secret `PROFILE_CREATION_ADMISSION_SECRET` | Source quota bypass              |
 
-Actors: an anonymous visitor, a room viewer, editor and owner, a profile
-holder, a moderator, a scripted client (bot, CI, agent), and a network
+Actors: an anonymous visitor, a room viewer, editor and owner, a scripted
+client (bot, CI, agent), and a network
 attacker. No actor holds a server role; the Worker trusts no client claim of
 victory, role, revision, credit or identity.
 
@@ -48,7 +48,7 @@ victory, role, revision, credit or identity.
 
 1. **Browser or app to Worker** HTTPS and WSS only, through Cloudflare. The
    Worker sees `Origin`, `Cookie` and `CF-Connecting-IP`.
-2. **Worker to Durable Object** the Worker resolves a room or profile object
+2. **Worker to Durable Object** the Worker resolves a room object
    only after the route, method and Origin checks pass.
 3. **Durable Object to storage** each object owns its storage; writes are
    atomic multi-key puts, so a failure leaves the last committed state.
@@ -60,20 +60,17 @@ victory, role, revision, credit or identity.
 Every row is covered by `worker/route-security.test.ts`, which drives the
 default fetch handler and fails if a denied request reaches a Durable Object.
 
-| Route                                            | Method     | Gate before the object                                  | Capability in the object                       |
-| ------------------------------------------------ | ---------- | ------------------------------------------------------- | ---------------------------------------------- |
-| `/games/ws/<CODE>` (legacy rooms)                | WS upgrade | 6-char code, `Upgrade`, `sameSite`                      | Player token per socket                        |
-| `/games/ws/machine/<24 hex>`                     | WS upgrade | `Upgrade`, `sameSite`                                   | Member cookie or anonymous viewer              |
-| `/games/ws/machine/<id>/membership`, `/credits`  | POST       | `sameSite`                                              | Same-origin POST, member cookie, caps          |
-| `/games/ws/machine/<id>/profile-link`, `-unlink` | POST       | Feature flag, profile ingress limit, exact Origin       | Member cookie plus profile cookie              |
-| `/games/ws/machine-private/create`, `/fork`      | POST       | Source limit, exact Origin; random 96-bit room id       | Bootstrap issues the owner credential          |
-| `/games/ws/machine-private/<id>`                 | WS upgrade | Exact Origin, `Upgrade`                                 | Member cookie required, revocation checked     |
-| `/games/ws/machine-private/<id>/<action>`        | POST       | Exact Origin, POST only                                 | Owner for invite, roster, revoke; invite token |
-| `/games/profile/kinetic/<action>`                | POST       | Feature flags, exact Origin, source and location limits | Profile cookie; creation admission secret      |
-| Community and custom-mission actions             | POST       | Feature flags, profile ingress limit                    | Profile cookie, moderator readiness            |
-| `/api/kinetic/campaign-hint`                     | GET        | Fixed answers only, no storage                          | None needed                                    |
-| `/games/r/<CODE>`                                | GET        | Code check, canonical redirect                          | Static page only                               |
-| Everything else                                  | GET        | Static assets                                           | None                                           |
+| Route                                           | Method     | Gate before the object                            | Capability in the object                       |
+| ----------------------------------------------- | ---------- | ------------------------------------------------- | ---------------------------------------------- |
+| `/games/ws/<CODE>` (legacy rooms)               | WS upgrade | 6-char code, `Upgrade`, `sameSite`                | Player token per socket                        |
+| `/games/ws/machine/<24 hex>`                    | WS upgrade | `Upgrade`, `sameSite`                             | Member cookie or anonymous viewer              |
+| `/games/ws/machine/<id>/membership`, `/credits` | POST       | `sameSite`                                        | Same-origin POST, member cookie, caps          |
+| `/games/ws/machine-private/create`, `/fork`     | POST       | Source limit, exact Origin; random 96-bit room id | Bootstrap issues the owner credential          |
+| `/games/ws/machine-private/<id>`                | WS upgrade | Exact Origin, `Upgrade`                           | Member cookie required, revocation checked     |
+| `/games/ws/machine-private/<id>/<action>`       | POST       | Exact Origin, POST only                           | Owner for invite, roster, revoke; invite token |
+| `/api/kinetic/campaign-hint`                    | GET        | Fixed answers only, no storage                    | None needed                                    |
+| `/games/r/<CODE>`                               | GET        | Code check, canonical redirect                    | Static page only                               |
+| Everything else                                 | GET        | Static assets                                     | None                                           |
 
 `sameSite` admits a missing Origin for native apps and the app origins
 `localhost` and `127.0.0.1`; an Origin of `null` is refused. Membership and
@@ -115,7 +112,6 @@ charges its budget. A message passes in this order:
 | Malformed or fuzzed messages     | Typed parsers return nothing; invalid budget closes the socket | `machine-protocol-fuzz`, `machine-peer-junk`     |
 | Rate abuse on one socket         | Edit, cursor, read and invalid buckets                         | `machine-peer-quota`, `machine-peer-junk`        |
 | Reconnect storm                  | Socket caps 2 per member, 12 per room; jittered client backoff | `machine-member-socket`, transport admission     |
-| Profile and community abuse      | Source and location ingress limits, report window 10 min       | `machine-profile-ingress`, report admission      |
 | Room creation flood              | 20 creations and forks a minute per source network             | `machine-room-ingress`                           |
 | Write quota exhaustion           | Live tests in CI once a day, write guard, checkpoint budget    | `machine-checkpoint-budget`, guard tests         |
 | Clickjacking of room pages       | `X-Frame-Options: SAMEORIGIN`, `frame-ancestors 'self'`        | `kinetic-static-headers` test                    |
@@ -124,21 +120,18 @@ charges its budget. A message passes in this order:
 
 ## Limits and quotas
 
-| Limit                           | Value                                     | Module                                  |
-| ------------------------------- | ----------------------------------------- | --------------------------------------- |
-| Ordinary and bulk message bytes | 4,096 and 131,072                         | `machine-peer-message.ts`               |
-| Edit burst and refill           | 8 tokens, 1 per 35 ms                     | `machine-rate-limit.ts`                 |
-| Invalid messages per socket     | 32 burst, 4 a second, then close 1008     | `machine-peer-junk.ts`                  |
-| Sockets                         | 2 per member, 12 per room                 | `machine-member-capability.ts`          |
-| Members and participants        | 64 members, 12 participants               | `machine-member-capability.ts`          |
-| Pending invitations             | 32, each alive 24 hours                   | `machine-private-invites.ts`            |
-| Edit history                    | 32 per author, 128 per room, 512 KiB      | `machine-history-limits.ts`             |
-| Edit receipts                   | 128                                       | `machine-edit-receipts.ts`              |
-| Periodic checkpoints            | Every 4 s for 450 a UTC day, then 30 s    | `machine-checkpoint-budget.ts`          |
-| Profile ingress                 | 120 a minute per source, 600 per location | `wrangler.jsonc` rate limits            |
-| Private room creation and forks | 20 a minute per source network, then 429  | `machine-room-ingress.ts`               |
-| Custom mission submission       | One per 30 s per profile                  | `machine-custom-owner-quota.ts`         |
-| Community report window         | 10 minutes                                | `machine-community-report-admission.ts` |
+| Limit                           | Value                                    | Module                         |
+| ------------------------------- | ---------------------------------------- | ------------------------------ |
+| Ordinary and bulk message bytes | 4,096 and 131,072                        | `machine-peer-message.ts`      |
+| Edit burst and refill           | 8 tokens, 1 per 35 ms                    | `machine-rate-limit.ts`        |
+| Invalid messages per socket     | 32 burst, 4 a second, then close 1008    | `machine-peer-junk.ts`         |
+| Sockets                         | 2 per member, 12 per room                | `machine-member-capability.ts` |
+| Members and participants        | 64 members, 12 participants              | `machine-member-capability.ts` |
+| Pending invitations             | 32, each alive 24 hours                  | `machine-private-invites.ts`   |
+| Edit history                    | 32 per author, 128 per room, 512 KiB     | `machine-history-limits.ts`    |
+| Edit receipts                   | 128                                      | `machine-edit-receipts.ts`     |
+| Periodic checkpoints            | Every 4 s for 450 a UTC day, then 30 s   | `machine-checkpoint-budget.ts` |
+| Private room creation and forks | 20 a minute per source network, then 429 | `machine-room-ingress.ts`      |
 
 ## Retention and privacy
 
@@ -146,11 +139,8 @@ charges its budget. A message passes in this order:
 - **Machine rooms** kept while their link is shared; a room has no automatic
   expiry, so a returning group keeps its work. Default chosen in W14; a
   deletion would itself spend write quota.
-- **Profiles** erasure deletes the profile, its sessions, community records
-  and room links in bounded batches; see the profile erasure entries in
-  [08-status](08-status.md).
-- **Community** listings retire on their deadline; reports keep a bounded
-  window.
+- **Profiles** removed on 2026-12-12; wrangler migration `v4` deleted the
+  `MachineProfile` class with every profile, session and community record.
 - **Local projects** 64 projects in IndexedDB on the device.
 - **Telemetry** Workers Observability keeps logs for its plan period. Logs
   hold counts, codes and room ids of public rooms; no tokens, cookies,
@@ -173,13 +163,12 @@ charges its budget. A message passes in this order:
 4. **After 00:00 UTC** check one admission with the room diagnostic
    workflow, once.
 
-### Abuse on a room or profile route
+### Abuse on a room route
 
 1. **Measure** Workers Observability for status 429 and 1008 closes by
    route; no personal data leaves the dashboard.
-2. **Tighten** lower a `ratelimits` value or turn off a feature flag in
-   `kinetic-profile-production.json`, then deploy through the Games
-   workflow. Flags fail closed.
+2. **Tighten** lower a `ratelimits` value in `wrangler.jsonc`, then deploy
+   through the Games workflow.
 3. **Rotate** if the admission secret may have leaked, rotate it through
    `rotate-secrets`; source keys change with it.
 

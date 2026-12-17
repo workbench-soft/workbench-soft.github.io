@@ -1,8 +1,8 @@
 name: Lumiere desktop for Mac
 
-# Builds the Lumiere Mac dmg from the private lumiere-player repo and adds it to its desktop release.
+# Builds Lumiere for Mac and publishes its DMG and optional signed update channel.
 # The repo is public, so the macOS runner spends no Actions minutes. lumiere-player's
-# desktop-release.yml starts it after each push to main, and specs/desktop.md there has the plan.
+# desktop-release.yml starts it after the matching Android release is published.
 on:
   repository_dispatch:
     types: [lumiere-desktop-mac]
@@ -12,7 +12,7 @@ on:
         description: lumiere-player commit to build
         required: true
       version:
-        description: Version, such as 0.1.2
+        description: Android release version, such as 2026.12.13.4
         required: true
 
 permissions:
@@ -42,8 +42,107 @@ jobs:
         working-directory: .
         run: |
           [[ "$SOURCE_SHA" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::sha must be a full commit"; exit 1; }
-          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::version must be x.y.z"; exit 1; }
+          if [[ "$VERSION" =~ ^[0-9]{4}\.[0-9]{2}\.[0-9]{2}\.[1-9][0-9]*$ ]]; then
+            echo "CALENDAR_VERSION=1" >> "$GITHUB_ENV"
+          elif [[ ! "$VERSION" =~ ^0\.1\.[0-9]+$ ]]; then
+            echo "::error::Expected an Android date version or a legacy desktop version."
+            exit 1
+          fi
       # CODE_STATS_TOKEN reads every workbench-soft repo and writes none, so the source stays private.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: workbench-soft/lumiere-player
+          ref: main
+          fetch-depth: 0
+          token: ${{ secrets.CODE_STATS_TOKEN }}
+          persist-credentials: false
+      - name: Verify the private source revision
+        working-directory: .
+        run: |
+          git merge-base --is-ancestor "$SOURCE_SHA" HEAD
+          if [[ "$CALENDAR_VERSION" == "1" ]]; then
+            [[ "$(git rev-parse --verify "refs/tags/v$VERSION^{commit}")" == "$SOURCE_SHA" ]]
+          fi
+          git checkout --detach "$SOURCE_SHA"
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
+        with:
+          cache: false
+          working_directory: desktop
+          install_args: node pnpm
+      - run: mise run install-deps
+      - name: Stamp the version
+        run: |
+          if [[ "$CALENDAR_VERSION" == "1" ]]; then
+            mise x -- node scripts/stamp-version.ts "$VERSION"
+          else
+            node -e 'const fs=require("node:fs"); const p=JSON.parse(fs.readFileSync("package.json","utf8")); p.version=process.argv[1]; fs.writeFileSync("package.json", JSON.stringify(p,null,2)+"\n");' "$VERSION"
+          fi
+      - name: Select the signed update build
+        env:
+          SIGNED_UPDATES: ${{ vars.LUMIERE_MAC_SIGNED_UPDATES }}
+        run: |
+          if [[ "$SIGNED_UPDATES" == "true" && -f scripts/release/channel.ts ]]; then
+            echo 'VITE_LUMIERE_MAC_UPDATES=1' >> "$GITHUB_ENV"
+          fi
+      - run: mise run build
+      - name: Package the Mac app
+        if: env.VITE_LUMIERE_MAC_UPDATES != '1'
+        run: |
+          echo '::notice::The Mac DMG uses an ad hoc signature. Developer ID releases enable automatic updates.'
+          mise x -- pnpm package -c.mac.identity=-
+      - name: Package and verify signed releases
+        if: env.VITE_LUMIERE_MAC_UPDATES == '1'
+        env:
+          CSC_LINK: ${{ secrets.MAC_DEVELOPER_ID_P12_BASE64 }}
+          CSC_KEY_PASSWORD: ${{ secrets.MAC_DEVELOPER_ID_PASSWORD }}
+          ASC_API_KEY_P8: ${{ secrets.ASC_API_KEY_P8 }}
+          APPLE_API_KEY_ID: ${{ secrets.ASC_API_KEY_ID }}
+          APPLE_API_ISSUER: ${{ secrets.ASC_API_ISSUER_ID }}
+        run: |
+          for name in CSC_LINK CSC_KEY_PASSWORD ASC_API_KEY_P8 APPLE_API_KEY_ID APPLE_API_ISSUER; do
+            [[ -n "${!name}" ]] || { echo "::error::Missing signing or notarization setting: $name"; exit 1; }
+          done
+          key_dir=$(mktemp -d "$RUNNER_TEMP/lumiere-notary-XXXXXX")
+          trap 'rm -f "$APPLE_API_KEY"; rmdir "$key_dir"' EXIT
+          export APPLE_API_KEY="$key_dir/AuthKey_${APPLE_API_KEY_ID}.p8"
+          (umask 077; printf '%s\n' "$ASC_API_KEY_P8" > "$APPLE_API_KEY")
+          unset ASC_API_KEY_P8
+          mise x -- pnpm package --mac dmg zip --universal -c.forceCodeSigning=true
+          app=release/mac-universal/Lumiere.app
+          codesign --verify --deep --strict "$app"
+          codesign --display --verbose=4 "$app" 2>&1 | grep '^Authority=Developer ID Application:'
+          xcrun stapler validate "$app"
+          grep -Fx 'url: https://github.com/workbench-soft/workbench-soft.github.io/releases/download/lumiere-desktop-mac-latest' "$app/Contents/Resources/app-update.yml"
+      # Pin the publisher separately so queued older app commits also publish safely.
+      - name: Check out the verified desktop publisher
+        if: env.CALENDAR_VERSION != '1'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: workbench-soft/lumiere-player
+          ref: 534b5c76f58cf569651c35bf7fd05e37e64d93f3 # lumiere-player#587
+          token: ${{ secrets.CODE_STATS_TOKEN }}
+          path: desktop/.release-publisher
+          sparse-checkout: desktop/scripts
+          persist-credentials: false
+
+      - name: Publish to GitHub Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [[ "$CALENDAR_VERSION" == "1" ]]; then
+            mise x -- node scripts/publish.ts mac
+          else
+            node .release-publisher/desktop/scripts/publish.ts mac
+          fi
+
+  packaged-launch:
+    name: Diagnose launch of the published Mac app
+    needs: build
+    permissions:
+      contents: read
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: workbench-soft/lumiere-player
@@ -56,22 +155,16 @@ jobs:
           working_directory: desktop
           install_args: node pnpm
       - run: mise run install-deps
-      - name: Stamp the version
-        run: node -e 'const fs=require("node:fs"); const p=JSON.parse(fs.readFileSync("package.json","utf8")); p.version=process.argv[1]; fs.writeFileSync("package.json", JSON.stringify(p,null,2)+"\n");' "$VERSION"
-      - run: mise run package
-      # A build that crashes at start stops here, before it reaches the release.
-      - run: mise run launch-check release/mac-universal/Lumiere.app/Contents/MacOS/Lumiere
-      # Pin the publisher separately so queued older app commits also publish safely.
-      - name: Check out the verified desktop publisher
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          repository: workbench-soft/lumiere-player
-          ref: 8ee59d54ccfc42347fc2add40771376d376b3998 # lumiere-player#427
-          token: ${{ secrets.CODE_STATS_TOKEN }}
-          path: .release-publisher
-          sparse-checkout: desktop/scripts
-          persist-credentials: false
-      - name: Publish to GitHub Releases
+      - name: Open the Mac app from its published DMG
         env:
           GH_TOKEN: ${{ github.token }}
-        run: node ../.release-publisher/desktop/scripts/publish.ts mac
+        run: |
+          volume=$(mktemp -d "$RUNNER_TEMP/lumiere-launch.XXXXXX")
+          mount="$volume/mount"
+          dmg="LumierePlayer-$VERSION-mac.dmg"
+          tag="lumiere-desktop-v$VERSION"
+          mkdir "$mount"
+          gh release download "$tag" --repo "$GITHUB_REPOSITORY" --pattern "$dmg" --dir "$volume"
+          hdiutil attach "$volume/$dmg" -readonly -nobrowse -mountpoint "$mount"
+          trap 'hdiutil detach "$mount"' EXIT
+          mise run launch-check "$mount/Lumiere.app/Contents/MacOS/Lumiere"

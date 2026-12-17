@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 import { verifyRelease, verifyReleasePages } from './kinetic-release-http.ts';
-import { verifyProfileAvailability } from './kinetic-release-profile.ts';
 import { openPeer, until, type SmokePeer } from './kinetic-release-peer.ts';
 import { multiPeerRecovery } from './kinetic-n05-recovery-smoke.ts';
 import { probeRoomAdmission, probeRoomUpgrade } from './kinetic-release-upgrade.ts';
 import { requireLiveRunner } from './kinetic-live-guard.ts';
+import { verifySoundtrackCdn } from './kinetic-soundtrack-cdn.ts';
 
 const origin = new URL(process.env.KINETIC_TEST_ORIGIN ?? 'http://127.0.0.1:8787');
 assert.ok(
@@ -16,13 +16,11 @@ assert.equal(origin.href, origin.origin + '/');
 const expected = process.env.KINETIC_EXPECTED_COMMIT;
 const release = await verifyRelease(origin, expected);
 await verifyReleasePages(origin, release);
-const profileAvailability = await verifyProfileAvailability(origin);
 // Each deploy checks HTTP only. Rooms write Durable Object rows, so they run in the daily sweep.
 if (process.env.KINETIC_SMOKE_ROOMS === '0') {
-  console.info(
-    'KINETIC_RELEASE_SMOKE',
-    JSON.stringify({ origin: origin.origin, release, http: true, profileAvailability }),
-  );
+  if (origin.origin === 'https://games.workbench-soft.com')
+    console.info('KINETIC_SOUNDTRACK_CDN', JSON.stringify(await verifySoundtrackCdn()));
+  console.info('KINETIC_RELEASE_SMOKE', JSON.stringify({ origin: origin.origin, release, http: true }));
   process.exit(0);
 }
 requireLiveRunner(origin.origin);
@@ -81,8 +79,7 @@ try {
       release,
       http: true,
       asset: true,
-      profileDeletionPage: true,
-      profileAvailability,
+      profileNoticePage: true,
       sockets: 2,
       resume: true,
       recoveryCounts,

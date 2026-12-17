@@ -10,15 +10,15 @@ export async function newSoakPage(context: BrowserContext, origin: string) {
 
 async function post(page: Page, endpoint: string, payload: unknown) {
   return page.evaluate(
-    async ({ path, body }) => {
-      const response = await fetch(path, {
+    async ({ requestPath, requestBody }) => {
+      const response = await fetch(requestPath, {
         method: 'POST',
-        body: JSON.stringify(body),
+        body: JSON.stringify(requestBody),
         signal: AbortSignal.timeout(10000),
       });
       return { status: response.status, data: response.ok ? await response.json() : null };
     },
-    { path: endpoint, body: payload },
+    { requestPath: endpoint, requestBody: payload },
   );
 }
 

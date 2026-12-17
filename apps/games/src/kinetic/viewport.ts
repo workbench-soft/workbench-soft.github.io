@@ -1,12 +1,12 @@
-import { workbenchNoticeCopy } from './workbench-notice-copy.ts';
 import type { EditorState } from './state.ts';
 import { unproject } from './camera.ts';
-import { cancelPointers } from './pointer-edit.ts';
+import { resizeEditorViewport } from './viewport-touch-resize.ts';
 import { fitCamera, sceneBounds, resizeCamera, manualZoomScale } from './viewport-fit.ts';
 import { workbenchBounds } from './workbench-bounds.ts';
 import { bindViewStorage, restoreView } from './view-storage.ts';
 import { updatePlacement } from './placement-ui.ts';
-import { shapedSpec } from '../shared/machine-part-shape.ts';
+import { pickPartAt } from './part-hit.ts';
+import { fitMissionOnEntry } from './mission-entry-fit.ts';
 
 export function fit(s: EditorState, selection = false) {
   const bounds = workbenchBounds(s, selection);
@@ -41,17 +41,8 @@ export function world(s: EditorState, e: { clientX: number; clientY: number }) {
   const p = unproject(x - 480, y - 310, s.yaw, s.pitch, s.roll);
   return { x: p.x + 480, y: p.y + 310 };
 }
-export function hit(s: EditorState, x: number, y: number) {
-  return [...s.current.values()].toReversed().find((p) => {
-    const d = shapedSpec(p);
-    const dx = x - p.x;
-    const dy = y - p.y;
-    const c = Math.cos(p.a);
-    const sine = Math.sin(p.a);
-    return d.round
-      ? Math.hypot(dx, dy) < d.w / 2 + 5 / s.scale
-      : Math.abs(dx * c + dy * sine) < d.w / 2 + 5 / s.scale && Math.abs(-dx * sine + dy * c) < d.h / 2 + 5 / s.scale;
-  });
+export function hit(s: EditorState, x: number, y: number, touch = false) {
+  return pickPartAt(s.current.values(), x, y, s.scale, touch && !s.orbit);
 }
 
 export function bindViewport(s: EditorState) {
@@ -60,8 +51,8 @@ export function bindViewport(s: EditorState) {
   new ResizeObserver(() => {
     const width = Math.max(1, s.board.clientWidth);
     const height = Math.max(1, s.board.clientHeight);
-    if (!initial && (width !== s.width || height !== s.height)) cancelPointers(s, workbenchNoticeCopy().moveResized);
-    Object.assign(s, resizeCamera(s, width, height), { width, height });
+    if (initial) Object.assign(s, resizeCamera(s, width, height), { width, height });
+    else resizeEditorViewport(s, width, height);
     const dpr = Math.min(2, devicePixelRatio || 1, Math.sqrt(6_000_000 / (s.width * s.height)));
     s.board.width = Math.round(s.width * dpr);
     s.board.height = Math.round(s.height * dpr);
@@ -70,6 +61,7 @@ export function bindViewport(s: EditorState) {
       resetView(s);
       restoreView(s);
     }
+    fitMissionOnEntry(s);
     if (s.placement) updatePlacement(s);
     s.invalidate();
   }).observe(s.board);

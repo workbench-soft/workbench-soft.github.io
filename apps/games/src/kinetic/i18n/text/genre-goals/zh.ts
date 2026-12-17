@@ -48,6 +48,8 @@ export default {
   },
   worksWith: '搭配零件',
   example: '示例',
+  pause: '暂停示例',
+  resume: '继续示例',
   replay: '重播示例',
   noPairs: '可单独使用，也可配合任何零件。',
 } satisfies typeof en;

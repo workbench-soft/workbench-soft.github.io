@@ -12,14 +12,15 @@ const features: Arch['features'] = {
     '浏览器里由 Speech API 听写，Android 应用使用手机的语音服务。随后应用播放列表里的歌曲或去歌曲网站搜索。',
   'Hey Guitar':
     '在 Android 上来自 KeepPad 的 sherpa-onnx 关键词模型离线识别唤醒词。在浏览器里页面打开时由浏览器的语音服务收听。',
-  'MIDI recording': '录制器监听事件总线并按时钟 tick 记录每个音符。应用自己播放的音符带有标记，所以录音会跳过它们。',
+  'MIDI recording':
+    '录制器监听事件总线并按时钟 tick 记录每个音符。应用自己播放的音符带有标记，所以录音会跳过它们。专用吉他按钮直接启动现有的麦克风和弦录音流程。',
   Looper: '最多 8 个通道按 Worker 时钟从事件总线录音。循环取整到完整小节并保持同步。',
   Quantize: '设置里的一个时值决定钢琴卷帘的网格。录制器在音符进来时就把它放到网格上。',
   'Piano roll':
     '钢琴卷帘直接编辑共享的音符时间线，每条音轨都能撤销。Konva 画出音符，文件没有段落标记时由一个 worker 推测段落。',
   'Tab view': '一个排版模块把一条音轨的音符变成弦上的品位。Konva 画出小节并跟随共享的播放头。',
   'Chord sheet':
-    '由于和弦和歌词网站拦截浏览器请求，Worker 代为取回歌词。应用把其中的和弦移到歌曲的调上，并按时间对齐每一行。',
+    '由于和弦和歌词网站拦截浏览器请求，Worker 代为取回歌词。应用把其中的和弦移到歌曲的调上，并按时间对齐每一行。 对于已确定的录音室版本，服务器会在常规搜索前核对艺人、曲名、专辑、时长和时间戳。客户端更新旧的自动获取歌词，同时保留用户编辑。 在指弹吉他谱中，可用高声部旋律将和弦变化对齐到演唱的音节。',
   'Song upload':
     '读取器在浏览器里把 Guitar Pro 和 MIDI 文件变成音符。音频文件按名称去歌曲网站查找，或由 ONNX 模型在设备上听出和弦。',
   'Find a song online':
@@ -31,13 +32,15 @@ const features: Arch['features'] = {
   Effects: '每件乐器接入一条带卷积混响和反馈延迟的 Web Audio 总线。拖动滑块会实时改变总线而无需重新载入乐器。',
   'MIDI export':
     'midi-writer-js 库把载入的音符写成 MIDI 文件。一个 Guitar Pro 写入器把同样的音符存成 Guitar Pro 文件。',
+  'Free and Pro': '内置歌曲、歌词和六线谱以及调音器均可免费使用。网页版提供全部功能。',
   'Guitar Upscale Pro':
     '每份构建都带有每项功能。Android 应用会隐藏 Pro 功能，直到手机上的 Google Play Billing 报告购买。',
   'Install and offline': 'Service worker 缓存页面、代码和歌曲供离线使用。Android 应用在 APK 里带着静态构建和音色。',
   'iPhone app':
     'Capacitor 把同一份静态构建打包进带 Swift 插件的 iOS 项目。StoreKit 负责购买，AdMob 在跟踪询问之后显示广告。',
   'Screen layout': 'React 组件浮在全屏指板画布之上。一项设置把和弦放到左边或右边。',
-  'Play panel': '播放器按 Worker 时钟走过音符时间线，把每个音符送上总线。和弦面板从指法搜索的 worker 取得指法。',
+  'Play panel':
+    '播放器按 Worker 时钟走过音符时间线，把每个音符送上总线。和弦面板从指法搜索的 worker 取得指法。 共享的 React 音量控件打开依附于按钮的 MUI 浮层；滑块和静音操作更新 Redux 中的播放音量。 临时 React 布局状态在竖屏时隐藏指法图和次要播放控件，同时保留歌曲状态。原生 Capacitor 插件请求屏幕方向；网页端锁定方向取决于浏览器支持。 横屏全屏时可按需显示次要控件，播放控制器始终保持挂载。自动旋转允许所有受支持的传感器方向，并根据视口选择竖屏或横屏布局。在全屏歌词中长按方向按钮，可选择自动旋转、横屏或竖屏。',
   'Easy and Pro mode': '开启 Easy 时播放器里的过滤器只保留和弦事件。没有和弦的歌曲完整播放。',
   'Song links': '菜单用歌曲名在每个网站上拼出搜索地址。网站在新标签页或 Android 浏览器中打开。',
   'Built-in songs admin':

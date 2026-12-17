@@ -1,3 +1,4 @@
+import { joinFreeWorkshop } from './kinetic-free-workshop-fixture.ts';
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
 import { connected, until } from './kinetic-smoke-helpers.ts';
@@ -21,7 +22,7 @@ export async function portNetworkSmoke(source: Page, peers: HistoryWatch[], ids:
   page.on('pageerror', (error) => errors.push(error.message));
   faults.unsupported = true;
   try {
-    await page.goto(source.url());
+    await joinFreeWorkshop(source, page);
     await connected(page);
     await until(() => watch.states.length > 0, 'The unsupported-protocol participant receives a scene');
     await selectPart(page, ids.third);

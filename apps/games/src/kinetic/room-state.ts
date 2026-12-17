@@ -23,6 +23,8 @@ import { leaveSceneEditing } from './run-phase-ui.ts';
 import { inspectionState } from './inspection-state.ts';
 import { rememberPolicy } from './room-policy-state.ts';
 import { rememberRecords } from './room-records-state.ts';
+import { fitMissionOnEntry } from './mission-entry-fit.ts';
+import { selectWorkshopSoundtrack } from './soundtrack-control.ts';
 
 export function applyState(s: EditorState, msg: Extract<Incoming, { t: 'state' }>) {
   if (!runSnapshotFollows(s, msg)) return;
@@ -52,10 +54,11 @@ export function applyState(s: EditorState, msg: Extract<Incoming, { t: 'state' }
   }
   if (replaced || s.phase !== 'edit') finishMarquee(s, false);
   s.level = msg.level;
+  if (replaced) selectWorkshopSoundtrack(s.level);
   s.won = msg.won;
   s.signals = new Set(msg.signals ?? []);
   if (s.firstLink && !s.design.parts.some((p) => p.id === s.firstLink)) s.firstLink = '';
-  updateGoalProgress(s, msg.progress);
+  updateGoalProgress(s, msg.progress, msg.deliveryChecks);
   updateCampaign(s, msg.roomCompleted, reconnected);
   observeCampaign(s);
   updateRecentProjects(s, reconnected);
@@ -75,4 +78,5 @@ export function applyState(s: EditorState, msg: Extract<Incoming, { t: 'state' }
   if (!group) restorePartDrag(s, oldDrag, replaced);
   updateFeedback('people', fill(feedbackCopy().online, { n: msg.count }));
   inspector(s);
+  fitMissionOnEntry(s);
 }

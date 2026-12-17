@@ -1,3 +1,4 @@
+import { workshopSocket } from './kinetic-free-workshop-fixture.ts';
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
 import type { HistoryCommand } from './kinetic-history-observer.ts';
@@ -13,7 +14,7 @@ export type PlacementHold = {
 
 export async function placementHoldRoute(page: Page, watch: RunWatch) {
   const hold: PlacementHold = { enabled: false, runEnabled: false };
-  await page.routeWebSocket('**/games/ws/machine/*', (socket) => {
+  await page.routeWebSocket(workshopSocket, (socket) => {
     const server = socket.connectToServer();
     socket.onMessage((message) => {
       const value = JSON.parse(String(message));

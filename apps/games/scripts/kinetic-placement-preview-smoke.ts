@@ -1,3 +1,4 @@
+import { openFreeWorkshop, joinFreeWorkshop } from './kinetic-free-workshop-fixture.ts';
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
 import { connected } from './kinetic-smoke-helpers.ts';
@@ -25,12 +26,10 @@ export async function placementPreviewSmoke(source: Page) {
   const errors: string[] = [];
   for (const page of [a, b]) page.on('pageerror', (error) => errors.push(error.message));
   try {
-    assert.equal((await a.goto(new URL('/games/kinetic/?new=1', source.url()).href))?.status(), 200);
+    await openFreeWorkshop(a, source.url());
     await historyReady(a, watches[0]);
-    await b.goto(a.url());
+    await joinFreeWorkshop(a, b);
     await historyReady(b, watches[1]);
-    a.once('dialog', (dialog) => void dialog.accept());
-    await a.locator('#level').selectOption('-1');
     for (const page of [a, b]) {
       await connected(page);
       await page.locator('#objective').waitFor({ state: 'detached' });

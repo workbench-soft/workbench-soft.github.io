@@ -1,0 +1,67 @@
+import { useId } from 'react';
+import * as Dialog from '@radix-ui/react-dialog';
+import type { LocalLiquifySession } from '../editor/liquify-local-session';
+import { correctionCopy } from './color-correction-copy';
+import { liquifyCopy } from './liquify-copy';
+import { LiquifyControls } from './LiquifyControls';
+import { LiquifyStatus } from './LiquifyStatus';
+import { useLiquifySession } from './use-liquify-session';
+
+type Props = { session: LocalLiquifySession; locale: string; close: () => void; restoreFocus: () => void };
+
+export function LiquifyPanel({ session, locale, close, restoreFocus }: Props) {
+  const copy = correctionCopy(locale);
+  const labels = liquifyCopy(locale);
+  const keys = useId();
+  const liquify = useLiquifySession(session, close);
+  const { mounted, state, busy, painting } = liquify;
+  return (
+    <Dialog.Root open onOpenChange={(open) => !open && !busy && mounted?.commands.cancel()}>
+      <Dialog.Portal>
+        <Dialog.Overlay className="paint-modal-overlay" />
+        <Dialog.Content
+          className="paint-modal-content liquify-dialog"
+          data-paint-modal=""
+          data-wbs-theme="paint-dark"
+          onCloseAutoFocus={(event) => {
+            event.preventDefault();
+            restoreFocus();
+          }}
+          onEscapeKeyDown={(event) => {
+            // The first Escape drops an unfinished keyboard stroke. The next one closes.
+            if (busy || painting) event.preventDefault();
+          }}
+          onPointerDownOutside={(event) => event.preventDefault()}
+        >
+          <Dialog.Title>{labels.title}</Dialog.Title>
+          <Dialog.Description className="guide">{labels.description}</Dialog.Description>
+          <div className="liquify-layout">
+            <div
+              ref={liquify.viewport}
+              className="liquify-viewport"
+              role="application"
+              aria-label={labels.canvas}
+              aria-describedby={keys}
+              tabIndex={0}
+            />
+            {mounted && state && (
+              <LiquifyControls mounted={mounted} state={state} busy={busy} copy={copy} labels={labels} />
+            )}
+          </div>
+          <p id={keys} className="guide">
+            {labels.keys}
+          </p>
+          <LiquifyStatus state={state} busy={busy} painting={painting} applying={copy.applying} labels={labels} />
+          <div className="dialog-actions">
+            <button type="button" disabled={busy} onClick={() => mounted?.commands.cancel()}>
+              {copy.cancel}
+            </button>
+            <button type="button" disabled={busy || !state?.canApply} onClick={liquify.apply}>
+              {copy.apply}
+            </button>
+          </div>
+        </Dialog.Content>
+      </Dialog.Portal>
+    </Dialog.Root>
+  );
+}

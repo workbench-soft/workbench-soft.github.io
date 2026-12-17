@@ -1,4 +1,5 @@
 // Generated from src/paint/engine/project-raster-admission.ts. Do not edit directly.
+import { validRasterSize, standardRasterPixels, projectPngByteLimit } from './raster-limits.js';
 import { readProjectRasterHeader, validateProjectRasterData } from './project-raster-envelope.js';
 const bitDepths = {
   0: [1, 2, 4, 8, 16],
@@ -7,18 +8,9 @@ const bitDepths = {
   4: [8, 16],
   6: [8, 16],
 };
-export async function validateProjectRaster(png, width, height) {
-  if (
-    !Number.isSafeInteger(width) ||
-    !Number.isSafeInteger(height) ||
-    width < 1 ||
-    height < 1 ||
-    width > 8192 ||
-    height > 8192 ||
-    width * height > 8_000_000
-  )
-    throw Error('Invalid project PNG dimensions.');
-  const bytes = await readProjectRasterHeader(png);
+export async function validateProjectRaster(png, width, height, maxPixels = standardRasterPixels) {
+  if (!validRasterSize(width, height, maxPixels)) throw Error('Invalid project PNG dimensions.');
+  const bytes = await readProjectRasterHeader(png, projectPngByteLimit(width, height));
   if (bytes.length !== 33 || [137, 80, 78, 71, 13, 10, 26, 10].some((byte, i) => bytes[i] !== byte))
     throw Error('Invalid project PNG header.');
   const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);

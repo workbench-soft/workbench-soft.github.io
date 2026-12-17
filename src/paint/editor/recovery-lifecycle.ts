@@ -32,30 +32,38 @@ export function startRecent(name: string | null | undefined) {
   });
 }
 
-export async function initRecovery() {
-  return initializeRecovery({
-    preference: () => localStorage.getItem('paint-local-recovery'),
-    generation: () => model.documentRevisions.generation,
-    setEnabled: (enabled) => recovery.recoveryView.update({ enabled }),
-    openDatabase: (unavailable) => openRecoveryDatabase(unavailable),
-    setDatabase(database) {
-      recovery.recoveryDb = database;
+export function initRecovery(reconnect = false) {
+  return initializeRecovery(
+    {
+      preference: () => localStorage.getItem('paint-local-recovery'),
+      generation: () => model.documentRevisions.generation,
+      setEnabled: (enabled) => recovery.recoveryView.update({ enabled }),
+      openDatabase: (unavailable) => openRecoveryDatabase(unavailable),
+      setDatabase(database) {
+        recovery.recoveryDb = database;
+      },
+      setReady(ready) {
+        recovery.recoveryReady = ready;
+        if (!ready) {
+          recovery.recoveryDb = undefined;
+          recovery.autosave.reset();
+          refreshDirtyState();
+        }
+      },
+      refreshRecent: recovery.refreshRecoveryDrafts,
+      previousId: () => sessionStorage.getItem('paint-recent-project'),
+      state: () => ({
+        hasOriginal: Boolean(recovery.originalState),
+        busy: Boolean(input.gesture || model.loadingProject || shared.sharedEditor?.active),
+      }),
+      hasRecent: recovery.recentPanel.has,
+      openRecent: (id) => openProject(null, id),
+      status: (message) => recoveryStatus(message, true),
+      schedule: recovery.scheduleRecovery,
+      error: recoveryError,
     },
-    setReady(ready) {
-      recovery.recoveryReady = ready;
-    },
-    refreshRecent: recovery.refreshRecoveryDrafts,
-    previousId: () => sessionStorage.getItem('paint-recent-project'),
-    state: () => ({
-      hasOriginal: Boolean(recovery.originalState),
-      busy: Boolean(input.gesture || model.loadingProject || shared.sharedEditor?.active),
-    }),
-    hasRecent: recovery.recentPanel.has,
-    openRecent: (id) => openProject(null, id),
-    status: recoveryStatus,
-    schedule: recovery.scheduleRecovery,
-    error: recoveryError,
-  });
+    reconnect,
+  );
 }
 
 export function setRecoveryEnabled(enabled: boolean) {

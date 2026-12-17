@@ -9,6 +9,7 @@ import { canEditScene } from './scene-edit-guard.ts';
 import { selectionCount } from './selection-state.ts';
 import { partSettingParameters } from './part-setting-parameters.ts';
 import { settingError, UNCHANGED_SETTING } from './part-setting-value.ts';
+import { constructionNotice } from './planar-placement-guard.ts';
 
 export const editablePartSetting = (s: EditorState, part: Part) =>
   canEditScene(s) && selectionCount(s) <= 1 && !locked(part.id);
@@ -40,5 +41,9 @@ export function applyPartSetting(
       ? mirrored(current)
       : { ...current, [available.key]: available.kind === 'boolean' ? value === 1 : value };
   if (!validPartSettings(next)) return partEditCopy().reviewSettings;
+  if (available.key === 'size' || available.key === 'flip') {
+    const blocked = constructionNotice(s, [next]);
+    if (blocked) return blocked;
+  }
   return s.send({ t: 'edit', part: next, base: current }) ? partEditCopy().settingSent : partEditCopy().settingNotSent;
 }

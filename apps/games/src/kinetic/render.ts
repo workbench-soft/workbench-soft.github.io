@@ -15,7 +15,8 @@ import { replayIsOpen } from './replay-presence.ts';
 import { paintOffscreen } from './offscreen-overlay.ts';
 import { notePulses, paintPulses } from './motion-pulse.ts';
 import { presenceFrame } from './presence-sync.ts';
-import { spatialController } from './spatial/mode.ts';
+import { isSpatial, spatialController } from './spatial/mode.ts';
+import { clearContextTools, updateContextTools } from './context-tool-ui.ts';
 
 export function draw(s: EditorState, now: number) {
   s.frameRequest = null;
@@ -37,6 +38,8 @@ export function draw(s: EditorState, now: number) {
   s.dirty = false;
   const spatial = spatialController(s);
   if (spatial) return spatial.draw(s, now, reducedMotion);
+  if (isSpatial(s)) clearContextTools(s);
+  else updateContextTools(s);
   updateOrbitIndicator(s);
   s.g.setTransform(s.board.width / s.width, 0, 0, s.board.height / s.height, 0, 0);
   const accelerated = s.orbit && s.scene !== null;

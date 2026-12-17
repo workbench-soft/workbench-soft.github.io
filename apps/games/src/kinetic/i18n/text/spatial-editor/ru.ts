@@ -11,7 +11,7 @@ const ru: SpatialEditorText = {
   },
   fields: { x: 'X', y: 'Y', z: 'Z (глубина)', yaw: 'Рыскание', pitch: 'Тангаж', roll: 'Крен' },
   fieldErrors: { number: 'Введите число.', range: 'Введите значение от {min} до {max}.' },
-  heightHandle: 'Высота: тяните вверх или вниз. Также работает колесо мыши с Shift.',
+  heightHandle: 'Тяните X, Y или Z на выбранной детали для движения по одной оси. Shift + колесо меняет высоту.',
   depthCut: 'Срез по глубине',
   describe: '{name}: высота {height}, глубина {depth}, направление: {direction}.',
   upright: 'вертикально вверх или вниз',

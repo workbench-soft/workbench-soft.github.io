@@ -16,10 +16,10 @@ export const backup = () =>
     design: { parts: [], links: [] },
   });
 export const part = { id: 'local-ball', kind: 'ball' as const, x: 100, y: 200, a: 0 };
-export async function setup() {
+export async function setup(initial = backup()) {
   const factory = new IDBFactory();
   const db = await openLocalDrafts(factory);
-  const draft = await db.create(backup());
+  const draft = await db.create(initial);
   const hooks = {
     apply: vi.fn<(draft: LocalDraft) => void>(),
     status: vi.fn<(status: SaveStatus) => void>(),

@@ -31,16 +31,4 @@ export function tyredWheel(radius: number, depth: number, radial: number) {
   return revolve([[0, -d + 2], [radius - d - 2, -d + 2], ...tread, [radius - d - 2, d - 2], [0, d - 2]], radial);
 }
 
-/** Two fastener points 9 px in from both ends of a slab, along its long axis. */
-export function endPoints(length: number, axis: 'x' | 'y'): [number, number][] {
-  const end = length / 2 - 9;
-  return axis === 'x'
-    ? [
-        [-end, 0],
-        [end, 0],
-      ]
-    : [
-        [0, end],
-        [0, -end],
-      ];
-}
+export { endPoints } from './model-fasteners.ts';

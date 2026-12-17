@@ -44,6 +44,7 @@ describe('Atomic part translation', () => {
     }
     const design: Blueprint = { parts: translationParts(4), links: [] };
     const untouched = design.parts[3];
+    untouched.x += 80;
     expect(applyEdit(design, -1, translation(design.parts.slice(0, 3)))).toBe(true);
     expect(design.parts[3]).toBe(untouched);
   });

@@ -1,4 +1,7 @@
 import { cableCatalogueSmoke } from './kinetic-cable-catalogue-smoke.ts';
+import { campaignSessionSmoke } from './kinetic-campaign-session-smoke.ts';
+import { mainMenuSmoke } from './kinetic-main-menu-smoke.ts';
+import { responsiveMainMenu } from './kinetic-main-menu-responsive.ts';
 import type { Browser } from 'playwright';
 import { cameraSmoke } from './kinetic-camera-smoke.ts';
 import { mechanicalSnapSmoke } from './kinetic-mechanical-snap-smoke.ts';
@@ -17,6 +20,7 @@ import { withSmokePages } from './kinetic-smoke-pages.ts';
 import { savedGroupsSmoke } from './kinetic-saved-groups-smoke.ts';
 import { collaborationShard } from './kinetic-smoke-collaboration.ts';
 import { walledSmoke } from './kinetic-walled-smoke.ts';
+import { mobileUxSmoke } from './kinetic-mobile-ux-smoke.ts';
 import { depthSmoke } from './kinetic-depth-smoke.ts';
 import { walled3dSmoke } from './kinetic-walled3d-smoke.ts';
 
@@ -26,6 +30,7 @@ type Shard = (browser: Browser, origin: string) => Promise<void>;
 // keeps the checks that share one room; the other shards open disposable rooms.
 export const smokeShards: Record<string, Shard> = {
   collaboration: collaborationShard,
+  'mobile-ux': mobileUxSmoke,
   async editor(browser, origin) {
     await withSmokePages(browser, origin, async (a, b) => {
       await traceReplaySmoke(a);
@@ -39,6 +44,9 @@ export const smokeShards: Record<string, Shard> = {
     });
   },
   async authoring(browser, origin) {
+    // Run startup and responsive-menu coverage first; longer editor suites follow.
+    await responsiveMainMenu(browser, origin);
+    await mainMenuSmoke(browser, origin);
     await withSmokePages(browser, origin, async (a) => {
       await historySmoke(a);
       await fragmentSmoke(a);
@@ -46,6 +54,7 @@ export const smokeShards: Record<string, Shard> = {
       await arrangeSmoke(a);
     });
     await savedGroupsSmoke(browser, origin);
+    await campaignSessionSmoke(browser, origin);
   },
   async catalogue(browser, origin) {
     await withSmokePages(browser, origin, async (a, b) => {

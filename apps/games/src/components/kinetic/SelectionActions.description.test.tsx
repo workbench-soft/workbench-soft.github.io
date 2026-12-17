@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { render } from 'preact';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { SelectionActions } from './SelectionActions.tsx';
 import type { SelectionActionModel } from '../../kinetic/selection-action-model.ts';
 
@@ -21,7 +21,7 @@ const clipboard = { busy: false, text: '', open: false, message: '', version: 0 
 const noop = () => undefined;
 
 describe('Selection action descriptions', () => {
-  it('describe each action from text outside the collapsed action details', () => {
+  beforeEach(() => {
     render(
       <SelectionActions
         model={model}
@@ -33,8 +33,11 @@ describe('Selection action descriptions', () => {
       />,
       document.body,
     );
+  });
+
+  it('describe each action from text outside the collapsed action details', () => {
     for (const id of ['copy-selection', 'paste-selection', 'duplicate', 'delete']) {
-      const ids = document.getElementById(id)!.getAttribute('aria-describedby')!.split(' ');
+      const ids = String(document.getElementById(id)!.getAttribute('aria-describedby')).split(' ');
       for (const ref of ids) {
         const note = document.getElementById(ref);
         // Chromium computes an empty description from content of a closed details element.
@@ -46,5 +49,9 @@ describe('Selection action descriptions', () => {
         });
       }
     }
+  });
+
+  it('is accessible', async () => {
+    await expect(document.body).toBeAccessible();
   });
 });

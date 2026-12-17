@@ -9,6 +9,7 @@ import { coversEditRevisions, matchReceipt, type EditReceipt } from './machine-e
 import type { MachineRoomSession } from './machine-room-session.ts';
 import { editPlacementCode } from '../src/shared/machine-terrain-edit.ts';
 import { isOperation } from '../src/shared/machine-room-records.ts';
+import { concurrentPlacementBlocked } from './machine-concurrent-placement.ts';
 
 export async function versionedRoomEdit(
   session: MachineRoomSession,
@@ -49,6 +50,8 @@ export async function versionedRoomEdit(
   )
     return reject('conflict');
   if (wasRunning || session.sim.running) return reject('invalid');
+  if (envelope.allowConcurrentPlacement && concurrentPlacementBlocked(session.record, envelope.edit))
+    return reject(concurrent ? 'conflict' : 'invalid');
   const op = isOperation(envelope.edit.t) ? { op: envelope.edit.t } : {};
   const receipt = {
     commandId,

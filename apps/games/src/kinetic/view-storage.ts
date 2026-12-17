@@ -19,16 +19,20 @@ export function restoreView(s: EditorState) {
   updateToolbar(s);
 }
 
+export function saveView(s: EditorState) {
+  try {
+    const value = JSON.stringify({ ...captureView(s), runId: s.runControl?.runId });
+    if (decodeView(value)) browserStorage()?.setItem(VIEW_KEY, value);
+  } catch {
+    /* Local project saving has a separate error status. */
+  }
+}
+
 export function bindViewStorage(s: EditorState) {
   let timer: ReturnType<typeof setTimeout> | undefined;
   const save = () => {
     clearTimeout(timer);
-    try {
-      const value = JSON.stringify(captureView(s));
-      if (decodeView(value)) browserStorage()?.setItem(VIEW_KEY, value);
-    } catch {
-      /* Local project saving has a separate error status. */
-    }
+    saveView(s);
   };
   const schedule = () => {
     clearTimeout(timer);

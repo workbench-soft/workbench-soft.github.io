@@ -15,6 +15,7 @@ import { allowSharedTool } from './shared-access.js';
 import { cancelAi } from './inpaint-dialog.js';
 import { activeLayer } from './document-state.js';
 import { renderOverlay } from './selection-preview.js';
+import { prepareRetouchTool } from './drawing-retouch.js';
 import { canvasLabel, toolStatus } from '../../../public/paint/modules/tool-presentation.js';
 
 export function sampleSharedPresence(point: Point | null) {
@@ -88,6 +89,7 @@ export function choose(t: string, temporary = false, announce = true): boolean {
       b.setAttribute('aria-pressed', String(b.dataset.tool === t));
   setPropertyButton('sample', { hidden: t !== 'clone' });
   if (announce) say(toolStatus(t, input.selections.has(t), input.shapes.has(t)));
+  prepareRetouchTool(t);
   updateGuide();
   renderOverlay();
   if (shared.sharedPresence) sampleSharedPresence(shared.sharedPresence.port.getLocal().cursor);

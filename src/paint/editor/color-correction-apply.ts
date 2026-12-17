@@ -11,18 +11,27 @@ import { remember } from './document-reset.js';
 import { renderLayers } from './layer-presentation.js';
 import type { captureCorrectionTarget } from './color-correction-capture.js';
 
+import type { Layer } from './types.js';
+
 type Target = Awaited<ReturnType<typeof captureCorrectionTarget>>;
 
 async function commitCorrection(target: Target, correction: LayerColorCorrection | undefined) {
   target.assertCurrent();
   if (!layerCorrectionChanged(target.layer.colorCorrection, correction)) return;
   if (target.sharedCorrection) return target.sharedCorrection.apply(correction);
+  return commitLocalLayerPatch(target.layer, { colorCorrection: correction }, target.assertCurrent);
+}
+
+export async function commitLocalLayerPatch(
+  layer: Pick<Layer, 'id'>,
+  patch: Partial<Layer>,
+  assertCurrent: () => void,
+) {
+  assertCurrent();
   await loadCorrectionRenderer();
-  target.assertCurrent();
+  assertCurrent();
   const before = documentState();
-  const layers = model.layers.map((layer) =>
-    layer.id === target.layer.id ? { ...layer, colorCorrection: correction } : layer,
-  );
+  const layers = model.layers.map((item) => (item.id === layer.id ? { ...item, ...patch } : item));
   const renderer = currentCorrectionRenderer();
   const prepared = before.compositionCorrection
     ? await renderer.prepareCompositionCorrection(
@@ -30,10 +39,10 @@ async function commitCorrection(target: Target, correction: LayerColorCorrection
         surfaces.image,
         before.compositionCorrection,
         makeCanvas,
-        target.assertCurrent,
+        assertCurrent,
       )
-    : await renderer.prepareCorrectionDisplay(layers, surfaces.image, makeCanvas, target.assertCurrent);
-  target.assertCurrent();
+    : await renderer.prepareCorrectionDisplay(layers, surfaces.image, makeCanvas, assertCurrent);
+  assertCurrent();
   model.layers = layers;
   try {
     bindActive();
@@ -43,6 +52,8 @@ async function commitCorrection(target: Target, correction: LayerColorCorrection
     bindActive();
     renderDocument();
     throw error;
+  } finally {
+    prepared.width = prepared.height = 0;
   }
   remember(before);
   renderLayers();

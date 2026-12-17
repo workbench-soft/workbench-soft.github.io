@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { drag } from './paint-browser-move.mjs';
+import { verifyCorruptRecoveryHistory } from './paint-browser-corrupt-recovery-history.mjs';
 import { verifyProjectAdmissionFeedback } from './paint-browser-project-admission-feedback.mjs';
 import {
   invalidAdmissionProjects,
@@ -72,6 +73,7 @@ export async function verifyProjectRasterAdmission(browser, url) {
         true,
       );
     }
+    await verifyCorruptRecoveryHistory(page, fixture, before);
     await page.locator('#undo').click();
     assert.deepEqual(await readAdmissionPixels(page), pixels[0], 'Undo retains the original checkpoint');
     for (const expected of pixels.slice(1)) {

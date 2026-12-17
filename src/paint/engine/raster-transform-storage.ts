@@ -1,3 +1,4 @@
+import { recoveryRasterByteBudget, standardRasterPixels } from './raster-limits.js';
 import { reserveRecoveryPixels } from './recovery-pixel-budget.js';
 import { projectRasterAdmission } from './project-raster-cache.js';
 import { drawProjectPng, retainedPngs } from './project-retained-png.js';
@@ -45,15 +46,15 @@ export async function restoreRasterSource(
   height: number,
   options: Restore,
 ) {
-  const { cache, pixels, recovery, newLayer } = options;
+  const { cache, pixels, recovery, newLayer, maxPixels = standardRasterPixels } = options;
   if (!source || !cache) return;
   width = source.width ?? width;
   height = source.height ?? height;
   const key = recovery && Number.isInteger(source.pixelId) ? source.pixelId! : null;
   let canvas = key === null ? null : pixels.get(key);
   if (!canvas) {
-    await projectRasterAdmission(pixels)(source.png, width, height);
-    reserveRecoveryPixels(pixels, width, height);
+    await projectRasterAdmission(pixels, maxPixels)(source.png, width, height);
+    reserveRecoveryPixels(pixels, width, height, recoveryRasterByteBudget(maxPixels));
     canvas = await drawProjectPng(
       source.png,
       width,

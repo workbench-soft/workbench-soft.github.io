@@ -1,13 +1,13 @@
 // Render the stable DOM surface once. The engine owns canvas buffers, transforms and pointer events.
 export function PaintViewportSurface() {
   return (
-    <div className="viewport" id="viewport" data-paint-shell="viewport">
+    <div className="viewport" id="viewport" data-paint-shell="viewport" data-wbs-theme="dark">
       <div
         className="stage"
         id="stage"
         tabIndex={0}
         aria-label="Image editing area"
-        aria-describedby="canvasHelp toolGuide"
+        aria-describedby="canvasHelp toolGuide photoDropHint"
       >
         <div className="raster-surface" id="rasterSurface">
           <canvas id="image" width={960} height={600} role="img" aria-label="Paint canvas" />
@@ -31,6 +31,10 @@ export function PaintViewportSurface() {
         </div>
       </div>
       <div id="axisCursor" className="clone-indicator" aria-hidden="true" hidden />
+      <div id="imageImportFeedback">
+        <span id="imageImportMessage" role="status" />
+        <progress id="imageImportProgress" aria-label="Image import progress" hidden />
+      </div>
     </div>
   );
 }

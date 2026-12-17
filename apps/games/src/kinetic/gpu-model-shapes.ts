@@ -8,22 +8,29 @@ import {
   type BufferGeometry,
 } from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
+
+/** Retain attribute seams and triangle order when removing duplicate vertices. */
+function indexedGeometry(geometry: BufferGeometry) {
+  if (geometry.index) return geometry;
+  const indexed = mergeVertices(geometry, 0.000001);
+  geometry.dispose();
+  return indexed;
+}
 
 /** Procedural toy-workshop shapes. Every body stays inside its part footprint and depth. */
 export function merge(pieces: BufferGeometry[]) {
-  // Keep shared vertices when every piece is indexed; mixed inputs must all drop their index.
-  const indexed = pieces.every((piece) => piece.index);
-  const geometry = mergeGeometries(
-    indexed ? pieces : pieces.map((piece) => (piece.index ? piece.toNonIndexed() : piece)),
-  );
-  for (const piece of pieces) piece.dispose();
-  return geometry;
+  const indexed = pieces.map(indexedGeometry);
+  try {
+    return mergeGeometries(indexed);
+  } finally {
+    for (const piece of indexed) piece.dispose();
+  }
 }
 
 export function bevelledBlock(w: number, h: number, depth: number, segments: number) {
   const radius = Math.min(3, Math.min(w, h, depth) / 4);
-  return new RoundedBoxGeometry(w, h, depth, segments, radius);
+  return indexedGeometry(new RoundedBoxGeometry(w, h, depth, segments, radius));
 }
 
 /** A disc revolved around the view axis; `profile` gives [radius, z] pairs from back to front. */

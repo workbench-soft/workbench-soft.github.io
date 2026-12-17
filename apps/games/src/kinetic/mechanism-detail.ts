@@ -1,4 +1,5 @@
 import { PARTS, type Part } from '../shared/machine.ts';
+import { shapedSpec } from '../shared/machine-part-shape.ts';
 import { circuitLabel } from '../shared/machine-circuit-label.ts';
 import { paintHamster } from './hamster-detail.ts';
 import { paintFieldRange } from './field-range.ts';
@@ -9,6 +10,7 @@ import { paintPneumatic } from './pneumatic-detail.ts';
 import { paintPivot } from './pivot-detail.ts';
 import { canvasLabelCopy } from './canvas-label-copy.ts';
 import { paintBeltRuns } from './belt-detail.ts';
+import { paintCircuitLabel } from './accelerated-labels.ts';
 
 export function mechanismDetail(g: CanvasRenderingContext2D, p: Part, selected: boolean) {
   if (p.kind === 'hamster' || p.kind === 'switchedHamster') {
@@ -26,10 +28,7 @@ export function mechanismDetail(g: CanvasRenderingContext2D, p: Part, selected: 
   } else if (d.buoyancy) {
     paintBalloon(g, d.w / 2);
   } else if (label) {
-    g.font = 'bold 13px system-ui';
-    g.textAlign = 'center';
-    g.textBaseline = 'middle';
-    g.fillText(label, 0, 0);
+    paintCircuitLabel(g, label);
   } else if (d.signal === 'sensor' && d.rockAngle === undefined) {
     g.setLineDash(d.sensorMode ? [] : [4, 3]);
     g.beginPath();
@@ -50,7 +49,8 @@ export function mechanismDetail(g: CanvasRenderingContext2D, p: Part, selected: 
     g.lineTo(6, 4);
     g.stroke();
   } else if (d.belt !== undefined) {
-    paintBeltRuns(g, d.w, d.h, d.belt);
+    const shaped = shapedSpec(p);
+    paintBeltRuns(g, shaped.w, shaped.h, shaped.belt ?? d.belt);
   } else if (p.kind === 'liftingBlock' || d.hoistRatio || d.winch || d.spring) {
     for (const x of d.winch || d.spring ? [0] : [-48, 48]) {
       g.beginPath();

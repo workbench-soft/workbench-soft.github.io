@@ -18,6 +18,7 @@ export type V3Membership = RoomCredential & {
   invitation?: string;
   invitationKey?: string;
   updatedAt: number;
+  active?: boolean;
 };
 export type V3MembershipStorage = {
   create: (record: V3Membership, assets: readonly StoredRoomAsset[]) => Promise<void>;

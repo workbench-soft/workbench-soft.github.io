@@ -1,0 +1,43 @@
+.kinetic-startup {
+  display: grid;
+  place-items: center;
+  min-block-size: 100dvh;
+  padding: var(--wbs-layout-region-gap);
+  color: var(--wbs-color-text);
+  background: var(--wbs-color-canvas);
+  text-align: center;
+}
+.kinetic-startup-content,
+.kinetic-startup-message {
+  display: grid;
+  justify-items: center;
+  gap: var(--wbs-layout-group-gap);
+  max-inline-size: 100%;
+}
+.kinetic-startup-machine {
+  display: block;
+  inline-size: min(236px, 100%);
+  block-size: auto;
+  margin-block-end: var(--wbs-spacing-sm);
+}
+.kinetic-startup h1 {
+  margin: 0;
+  color: var(--wbs-color-accent);
+  font-size: var(--wbs-typography-display-size);
+  line-height: var(--wbs-typography-display-line-height);
+  font-weight: var(--wbs-weight-bold);
+  letter-spacing: 0.14em;
+  overflow-wrap: anywhere;
+}
+.kinetic-startup p {
+  margin: 0;
+  color: var(--wbs-color-muted);
+  font-size: var(--wbs-typography-body-size);
+  line-height: var(--wbs-typography-body-line-height);
+}
+.kinetic-startup [hidden] {
+  display: none;
+}
+.kinetic-startup button {
+  min-block-size: var(--wbs-size-control-minimum);
+}

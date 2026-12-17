@@ -6,6 +6,34 @@
 evidence и незакрытыми критериями. Статусы PARTIAL, OPEN, VERIFIED;
 VERIFIED относится только к указанному vertical slice.
 
+## KUX01–KUX06 — мобильный редактор (PARTIAL)
+
+- KUX03 — на 320×568 стартовый шар виден под заголовком целей. На 844×390 приёмник свободен от кнопки сброса. KUX08 проверяет размещение за три касания и отмену без расхода запаса. Проверено в Chromium на первой локальной миссии.
+- KUX07 — исправлены координаты панели и перекрытие детали на 320×568. Браузерный сценарий проверяет перенос после Reset, оба направления поворота и повтор удаления после Undo. Ручная приёмка остаётся открытой.
+
+- [#1966](https://github.com/workbench-soft/workbench-soft.github.io/pull/1966)
+  добавляет отдельные области для панелей, сворачиваемые цели и соединение
+  деталей касанием. [#1967](https://github.com/workbench-soft/workbench-soft.github.io/pull/1967)
+  уточняет обработку жеста и сохраняет доступ к полю на узком экране.
+- [#1968](https://github.com/workbench-soft/workbench-soft.github.io/pull/1968)
+  меняет значок перезапуска и начинает показ целей на телефоне с компактной шапки.
+- [Chromium mobile-ux](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49105233014)
+  прошёл на пяти размерах. Локальная проверка Axe на 390×844 прошла для
+  Parts и Inspector. Ручная приёмка на Android и iOS и тест с новым игроком
+  остаются открытыми.
+
+### 2026-12-14 AEDT — продолжение KUX (PARTIAL)
+
+- [#1982](https://github.com/workbench-soft/workbench-soft.github.io/pull/1982), [#1984](https://github.com/workbench-soft/workbench-soft.github.io/pull/1984), [#1987](https://github.com/workbench-soft/workbench-soft.github.io/pull/1987), [#1992](https://github.com/workbench-soft/workbench-soft.github.io/pull/1992) и [#1993](https://github.com/workbench-soft/workbench-soft.github.io/pull/1993) смержены: компактный ряд деталей, direct placement, захват и кадрирование, упрощённый HUD, общий Run/Pause и раскрытие подсказок.
+- [Games 49220804417](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49220804417) — проверки и deploy successful на `255732ab780e4b4966d15cda7b7741bee6d31f37`. [Mobile UX](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49220804401/job/151421754703) прошёл; другие browser shards (editor/authoring/collaboration) и [Firefox/WebKit](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49220804395) на том историческом срезе не прошли. Перепроверять новые результаты; свежая live-проверка и отдельное доказательство AutoHeal здесь не получены.
+- KUX07 — PARTIAL: [#2002](https://github.com/workbench-soft/workbench-soft.github.io/pull/2002)/[#2005](https://github.com/workbench-soft/workbench-soft.github.io/pull/2005) реализуют контекстные действия и пространственные позы; [#2009](https://github.com/workbench-soft/workbench-soft.github.io/pull/2009), [#2010](https://github.com/workbench-soft/workbench-soft.github.io/pull/2010), [#2011](https://github.com/workbench-soft/workbench-soft.github.io/pull/2011) и [#2149](https://github.com/workbench-soft/workbench-soft.github.io/pull/2149) добавляют browser geometry evidence. Приёмка на физических устройствах остаётся открытой.
+- KUX09 — PARTIAL: [#1996](https://github.com/workbench-soft/workbench-soft.github.io/pull/1996) и [Render Quality 49236903722](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49236903722) — 75 тестов, GPU lifecycle и [сырой headless baseline](../../apps/games/docs/evidence/kinetic-kux09-render-9b388078.json) на `9b388078` (240 деталей, один повтор). CI расширен до трёх повторов на 30/100/240 деталях; новый результат, физические before/after Android/iPhone, startup/input и длительные измерения остаются открытыми.
+- KUX10 — PARTIAL: the historical 2026-12-15 release blockers are preserved in the linked evidence. On `9300b471`, all five Chromium shards, Firefox/WebKit, Games checks and exact-source production HTTP passed. Local collaboration covers 2/4/12 sockets. Physical Android/iOS, assistive technology, independent C02 playtest, final screenshot review, real-device measurements, live load/recovery and external AutoHeal evidence remain OPEN. See [KUX10 evidence](mobile-ux-follow-up.md#kux10--automated-release-gate-2026-12-16).
+- KUX11 — PARTIAL: в локальной миссии Chromium проверены зазор от 8 px между сообщением, сбросом миссии и управлением симуляцией на 320×568, 390×844 и 844×390 и отмена сброса без изменения чертежа.
+- KUX11 — PARTIAL: лимит рядов компактной панели и контекстных действий, цели 48px, gaps 8px, tap-to-place, тексты сохранения/соединения/результата и collision с status notice покрыты browser/unit tests. Управление одной рукой на физическом телефоне и проверка понятности сообщений новым игроком остаются открытыми; см. [KUX11 evidence](mobile-ux-follow-up.md#kux11--automated-acceptance-slice-partial-2026-12-14).
+
+- KUX08 — PARTIAL: [#1997](https://github.com/workbench-soft/workbench-soft.github.io/pull/1997), `af17086a`, исправляет старт и завершение touch/drag, добавляет E2E первой миссии; добавлен отдельный локальный сценарий. Первый Games run 49236908207 failed; browser run отменён новым main. [#1999](https://github.com/workbench-soft/workbench-soft.github.io/pull/1999) устраняет независимые lint-ошибки рендера. В [#2294](https://github.com/workbench-soft/workbench-soft.github.io/pull/2294) проверены прерывания жестов. На опубликованной версии `b1c1c379` локальная первая миссия прошла заморозку страницы Chromium, восстановление попытки из IndexedDB и сброс без изменения чертежа. Браузерные тесты проверяют центр и масштаб после перезагрузки на паузе локально и в общей комнате. Физическая приёмка остаётся открытой.
+
 ## W12 / P04, C04 — бюджеты соединений в custom missions (2026-12-11 AEDT)
 
 - [#1730](https://github.com/workbench-soft/workbench-soft.github.io/pull/1730): черновик принимает мастерскую с соединениями, хранит
@@ -1186,9 +1214,28 @@ Further confirmed main merges and deployments:
   Main Games / Pages: 47244056713 / 47244056611.
 - #749: smoke architecture regression fixed; main Games / Pages
   47243148322 / 47243148375.
-- #757: gameplay-rule-bound checkpoints and replay engine v29;
+- #757: checkpoints bind gameplay rules and replay-engine identity;
   merge `4f380f160e934df6473c8ec02778f4972e94d57c`.
-  Main Games / Pages: 47244435285 / 47244435057.
+  Main Games / Pages: 47244435285 / 47244435057. Current engine:
+  `kinetic-planck-1.5.1-replay-v37-distinct-route-contacts`.
+
+Further W02 merges and cumulative main evidence (2026-12-14):
+
+- #740: mission revision and solver identity across campaign namespaces;
+  main Games 47246171814 and Pages 47246171874 passed.
+- #760: exact-route revisions for historical challenges; main Games
+  47245945189 and Pages 47245945161 passed.
+- #761: exact-ID revisions for powered and circuit missions; main Games
+  47246482614 and Pages 47246482615 passed.
+- #762: exact routes for nine mechanical and logic missions; main Games
+  47581319009 and Pages 47581319043 passed.
+- #1569/#1585: durable `room-round-v1` record and W09 room-policy alignment.
+  Main Games 48700664627, Pages 48700664795, W04 browser engines
+  48700664622, private mission acceptance 48700664677 and deploy
+  149701403142 passed on commit `d172190f`.
+- #2213: append-only exact-route revisions for the remaining uniquely
+  resolvable legacy goals; adds 56 revisions and leaves four ambiguous
+  missions unchanged. Main verification is pending.
 
 Acceptance and ownership boundaries:
 
@@ -1205,33 +1252,76 @@ Acceptance and ownership boundaries:
   #657 passed CI and is advisory for committed geometry.
   Finite-state/force and collision-exemption regressions remain ongoing
   requirements as W03/W04 extend the catalogue.
-- C04: current authored corpus verified twice through the authoritative
-  solver; first 100 published seeds in each of the three legacy
-  generated namespaces verified with strict regression coverage. Stable seed ranges and authored IDs preserved.
-  Versioned failure recipes include bounded episode traces. Exact
-  ID/port evidence supports ordered routes, duration and forbidden
-  events. Named SET/RESET recipes and single-instance editable roles
-  now have authoritative acceptance tests using player UUIDs; roles
-  also resolve in exact contact/powered routes. V3 low-input evidence
-  and installed intermediate rotor paths are verified. Multiple same-kind
-  editable roles bind to distinct initial placement zones (#731). Measured directed rotational power
-  is available for gear/belt axle evidence with isolated V4 diagnostics;
+- C04: the current authored corpus uses the authoritative solver; the first
+  100 seeds in each legacy generated namespace have strict regression
+  coverage. W06 separately verifies the V2 corpus. Stable seed ranges and
+  authored IDs stay intact. Versioned failure recipes include bounded traces.
+  Exact ID/port evidence supports ordered routes, duration and forbidden
+  events. Named SET/RESET recipes and single-instance roles have authoritative
+  acceptance tests with player UUIDs. Same-kind roles bind to distinct initial
+  zones (#729/#731). Directed rotational power supports gear/belt axle evidence;
   linear power measurement is not implemented.
-  Legacy kind-based goals still exist. Their migration
-  must preserve historical mission behavior and completion credit.
-  Server generated level selection and private fork require reference
-  verification (#715). Remaining offline/publication paths and V2 generator
-  integration require W06/W12.
-  Bounded alternative search and custom authoring validation remain
-  dependent on W06/W12.
-- W09/W10: parameter signatures, edit envelopes, room/backup schemas
-  and checkpoint compatibility share validation and tested roundtrips.
-  Checkpoints bind gameplay rules and engine version (#757); incompatible
-  paused runs restart with the saved blueprint retained. Historical solver
-  execution is not implemented. Durable progress integration remains open.
-- Production: the cumulative workflow runs above passed; manual
-  production/device acceptance and final cumulative deployment
-  remain unverified.
+  Legacy kind-only goals remain on their historical IDs to preserve behavior
+  and credit. #760–#762 append exact-route revisions. PR #2213 adds 56 more
+  revisions where each route maps to one locked part or one inventory-limited
+  editable role. Three pneumatic missions already use explicit event evidence
+  and role bindings. Four cases remain ambiguous: `-5` The twins, `-165`
+  Continuous downhill handoff, `-314` Steel chain bead workshop and `-315`
+  Iron chain bead workshop. Their role assignments require explicit initial
+  placement zones and a verified reference. The new variants retain the
+  original solutions and join the all-authored reference corpus.
+  Server-generated level selection and private forks require reference
+  verification (#715). Offline/publication paths and V2 generator integration
+  belong to W06/W12. Bounded alternative search and custom authoring validation
+  remain with W06/W12.
+- W09/W10: parameter signatures, edit envelopes, room/backup schemas and
+  checkpoint compatibility share validation and tested roundtrips. #740
+  persists mission revision and solver identity in room and personal credits
+  across campaign namespaces. #1569/#1585 persist `room-round-v1` and align
+  it with W09 room policy. #757 binds checkpoints to gameplay rules and the
+  replay engine. Incompatible paused runs restart with the saved blueprint
+  retained. Historical solver execution remains unimplemented; old credits
+  stay preserved as historical rather than being reverified.
+- Production: main commit `d172190f` deployed successfully through Games
+  48700664627 / deploy 149701403142; Pages 48700664795 passed. This release
+  contains #740, #760–#762 and #1569/#1585. PR #2213 still needs its own
+  main checks, deployment and live source-marker verification. The latest
+  browser catalogue failure 48700664701 timed out in the W18 depth smoke;
+  it does not fail the Games deployment.
+
+- W02-C04-ZONES (2026-12-16): focused regression assertions for the
+  already-published `Two independent bounce paths` exact-route mission.
+  The tests pin historical mission -5, public/private role parity, distinct
+  left/right initial bindings after movement, rejection of missing or
+  duplicate-zone placements, and authoritative reference victory. This
+  does not add another mission or change published IDs, rules or credits.
+  Formatter/linter execution was unavailable in this session. Exact-source
+  CI and release evidence must still be checked; the four historically
+  ambiguous missions and historical solver support remain open.
+
+- W02-C04-DOWNHILL (2026-12-16): append a separate exact-route
+  revision of legacy `Continuous downhill handoff` (-165). Two distinct
+  ramp roles bind to nonoverlapping initial placement zones and the ordered
+  route; the published original mission, recipe, ID, campaign membership
+  and historical credits remain intact. The public catalogue is append-only
+  and the new test covers role ambiguity, invalid placements and an
+  authoritative reference run. This is pending exact-source main CI,
+  production release and live smoke. Three further historical ambiguous
+  missions remain (-5, -314, -315); historical solver replay is still open.
+
+- W02-C04-CHAIN (2026-12-16): append two exact-route revisions
+  of the existing steel/iron chain bead workshops (-314/-315). Each revision
+  binds four player chain beads to separate nonoverlapping initial zones
+  and requires the terminal bead for the domino goal. The original missions,
+  IDs, links, reference recipes and earned credits are unchanged. The
+  append-only public manifest and authoritative positive/negative tests
+  are included. Main CI, real-solver results, publication and live smoke
+  require verification. Historical solver execution and final W02 acceptance
+  remain open.
+
+- W02/C04 regression coverage checks the separate authored revisions
+  -463 through -465 against their source recipes and exact role contracts.
+  The generic revision rule continues to reject ambiguous routes.
 
 W02 remains PARTIAL. Do not close #380 until the open normative criteria
 and relevant integration/production acceptance are verified.
@@ -1304,42 +1394,17 @@ historical solver execution.
 User guide and reproduction commands:
 [Generator V2](../../apps/games/docs/kinetic-generator-v2.md).
 
-## W05 — Curated campaign runtime verified; C02 playtests pending
+## W05 — Curated campaign shipped; C02 independent playtests pending
 
-[PR #779](https://github.com/workbench-soft/workbench-soft.github.io/pull/779)
-merged after all required checks passed on final PR head
-`e73b4807339bd1c5fe0eb360eb341f7976ccda1c`. The curated campaign runtime is
-shipped and verified on production at merged commit
-`ca67b41327b5b9d72c35120c9dfac9ccc7efd5f4` (2026-12-04 AEDT).
+The initial W05 campaign runtime shipped in [PR #779](https://github.com/workbench-soft/workbench-soft.github.io/pull/779) and was production-verified on ca67b41327b5b9d72c35120c9dfac9ccc7efd5f4 (2026-12-04 AEDT). That release selected 115 missions in ten chapters, including 60 new authored challenges; its exact CI, deployment and live evidence remains recorded below as the historical W05 baseline.
 
-The W05 implementation selects 115 missions in ten chapters, including 60
-new physical, electrical, hybrid and master challenges. All 133 previously
-published authored IDs and mission-rule hashes are preserved from the
-integrated main baseline, including W04's strengthened logic bypass rules.
-Repeated catalogue examples and exact-route copies remain accessible under their old
-IDs but are not used to inflate the curated count.
+The current curated campaign has expanded beyond that initial W05 baseline: the live main-branch guide lists **156 selected missions across 13 chapters**. Later W17/W18 and spatial-3D campaign additions contribute to that expanded catalogue; they must not be attributed to the original 115-mission W05 release. The current campaign chapter and mission membership is defined by apps/games/src/shared/machine-curated-campaign.ts and documented in [the player guide](../../apps/games/docs/kinetic-campaign.md). The first Gravity & Motion mission (-165) also received a focused correctness and feedback fix in [#2034](https://github.com/workbench-soft/workbench-soft.github.io/pull/2034) and [#2036](https://github.com/workbench-soft/workbench-soft.github.io/pull/2036): two distinct physical ramp contacts and receiver entry are required, and the UI reports the actual failed conditions. Those PR descriptions record that their own final-source production verification was still outstanding; do not infer deployment from merge alone.
 
-The selected content has versioned chapter metadata, concept fingerprints,
-author-estimated difficulty/time, staged hints, alternatives and bypass notes.
-Fingerprints ignore text, coordinates, mirroring, identity spelling and
-definition ordering; content review additionally removed two semantic
-duplicates that a structural fingerprint alone could not identify.
-Every selected user component has independent ±4 px / ±0.03 rad authoritative
-perturbation checks. New regression cases reject direct belt backdrive,
-early signal shortcuts, wrong material and incorrectly ordered arrivals.
+The original W05 content remains versioned with concept fingerprints, staged hints, alternatives and forbidden shortcuts. Public level data excludes reference recipes, enforced by import-graph and emitted-asset build gates. The original 115-mission acceptance evidence remains valid for that release only; it does not prove acceptance of later chapter additions or later source changes.
 
-C05 adds a searchable/filterable chapter browser, generated seed access,
-saved-workshop navigation, recommendations, progressive hints, server-run
-observation receipts, version-aware device attempts/best-part counts, replay
-and durable design checkpoints. These device observations do not grant
-personal server credit or replace W10/PRG profile integration. Final curated
-hint text is fetched only after explicit reveal. Public level data excludes
-reference recipes, with import-graph and emitted-asset build gates.
+### Historical W05 release evidence
 
-### Verified W05 release evidence
-
-The combined application suite passed **249 test files / 1,779 tests**.
-Final PR checks, deployment and live acceptance succeeded:
+The initial W05 combined application suite passed **249 test files / 1,779 tests**. Final PR checks, deployment and live acceptance succeeded:
 
 | Gate                               | Successful evidence                                                                                                                         |
 | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -1349,35 +1414,18 @@ Final PR checks, deployment and live acceptance succeeded:
 | Production Games deployment        | [47283767215 / deploy 144875839382](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47283767215/job/144875839382)   |
 | Live campaign acceptance           | [47283987125 / campaign 144876104046](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47283987125/job/144876104046) |
 
-The successful Games deployment built the merged commit above and published
-Cloudflare `workbench-games` version `de28c288-47bb-4259-b827-e1262c84302a`.
-The [saved production report](evidence/w05-production-ca67b413.json) records
-that exact expected and checked-out SHA, and verifies the uncached live build
-marker both before and after the campaign flow. It confirms **193 authored
-missions and 115 curated missions**, including the 133 preserved published
-missions plus 60 new authored challenges. Exact final hints passed for
-**Remember a passing visitor** (`-136`), **Continuous downhill handoff**
-(`-165`) and **Two stage belt delivery** (`-193`).
+The successful Games deployment built the original merged commit and published Cloudflare workbench-games version de28c288-47bb-4259-b827-e1262c84302a. The [saved production report](evidence/w05-production-ca67b413.json) records the exact expected and checked-out SHA and verifies the uncached live build marker before and after the campaign flow. It confirms **193 authored missions and 115 curated missions** for that release. Exact final hints passed for **Remember a passing visitor** (-136), **Continuous downhill handoff** (-165) and **Two stage belt delivery** (-193).
 
-Fresh desktop and emulated mobile clients passed chapter discovery and
-navigation, filtering, progressive hints and failed-request retry, authoritative
-victory, replay, recorded attempts, saved checkpoints, accessibility and layout
-checks. The [production artifact](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47283987125/artifacts/15817401280)
-retains the JSON report and desktop/mobile screenshots.
+Fresh desktop and emulated mobile clients passed chapter discovery and navigation, filtering, progressive hints and failed-request retry, authoritative victory, replay, recorded attempts, saved checkpoints, accessibility and layout checks for that initial release. The [production artifact](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/47283987125/artifacts/15817401280) retains the JSON report and desktop/mobile screenshots.
 
-W05 / #383 remains **PARTIAL only for independent C02 human playtesting**:
-at least five participants unfamiliar with implementation per chapter,
-with completion, attempts, hint usage and dropout evidence, and at least
-**80% unaided tutorial completion**. Runtime, CI, deployment and production
-smoke gates are complete. Automated clients do not satisfy this human gate;
-no independent participant results are claimed. The playtest report rejects
-absent, duplicate or mixed-release evidence and keeps incomplete acceptance
-explicit.
+### Remaining C02 human acceptance
 
-User guide and release notes:
-[kinetic-campaign.md](../../apps/games/docs/kinetic-campaign.md).
-Playtest procedure and evidence format:
-[kinetic-campaign-playtest.md](../../apps/games/docs/kinetic-campaign-playtest.md).
+W05 / [#383](https://github.com/workbench-soft/workbench-soft.github.io/issues/383) remains **PARTIAL**. The current playtest protocol and reporter evaluate every mission in every current curated chapter: at least five implementation-unfamiliar participants per chapter, at least five independent observations per selected mission, completion/attempt/hint/dropout evidence, and at least **80% unaided completion of Foundation/tutorial missions**. With the current 156-mission / 13-chapter catalogue, the protocol must be run against one exact deployed SHA; mixed-release sessions, duplicate participant/chapter records and simulated participants do not count. The machine report intentionally remains non-ready until every coverage and tutorial threshold passes.
+
+No real independent participant results are present in the repository evidence inspected for this continuation. Automated solver, browser and synthetic clients do not satisfy C02. Difficulty/time labels remain author estimates until the participant results are reviewed. The playtest protocol is [kinetic-campaign-playtest.md](../../apps/games/docs/kinetic-campaign-playtest.md); its report command is pnpm report:kinetic-playtest /absolute/path/to/anonymous-session-records.json from apps/games.
+
+User guide: [kinetic-campaign.md](../../apps/games/docs/kinetic-campaign.md).
+Playtest procedure and evidence format: [kinetic-campaign-playtest.md](../../apps/games/docs/kinetic-campaign-playtest.md).
 
 ## W10 — Local projects and portable progress
 
@@ -1501,7 +1549,7 @@ superseded by #800.
 | W10   | PARTIAL  | Authenticated profile/account sync, device/native lifecycle and remaining PRG acceptance         |
 | W11   | PARTIAL  | Guided practice verified; P01 study, landing, map, progression and platform parity               |
 | W12   | OPEN     | Authoring, validation, publish/fork, moderation                                                  |
-| W13   | PARTIAL  | EN/RU, manual WCAG, screen reader, real-device parity                                            |
+| W13   | PARTIAL  | Coding done; native-speaker review, screen readers and real-device parity                        |
 | W14   | PARTIAL  | Auth/capability, abuse, fuzz, security/operations                                                |
 | W15   | OPEN     | Независимый полный acceptance, stress, rollback, live smoke                                      |
 
@@ -2340,6 +2388,31 @@ Android/iOS resume, screen-reader and manual keyboard acceptance, and live
 production profile sync. Live room suites stay in the daily CI run because of
 the Durable Object write quota.
 
+## W16 — объёмный режим, сводка приёмки
+
+- Базовый режим опубликован. В исходниках есть отдельная 3D-мастерская,
+  кампания Into the Depth, редактор XYZ и серверный Rapier.
+- Детерминизм v7 и Pages прошли на `7d4d13fe`. Games, production HTTP и все
+  браузерные шарды прошли на более поздней ревизии `b1c1c379`, которая
+  включает этот срез. [Детерминизм](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49568821948) ·
+  [Pages](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49568821923) ·
+  [Games](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49635145892) ·
+  [браузеры](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49635145170)
+- Конвейеры, регистр, управляющие схемы с памятью и односторонняя полка
+  воспроизводятся в Node, workerd и трёх браузерных движках.
+  [Конвейеры](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49825590597) ·
+  [регистр](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49826232092) ·
+  [схемы](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49827357816) ·
+  [полка](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49829352362)
+- На `6300f497` production HTTP подтвердил выкладку оптических устройств и
+  моторных шестерён и шкивов. [Games](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49917723704) ·
+  [оптика](https://github.com/workbench-soft/workbench-soft.github.io/pull/2502) ·
+  [роторы](https://github.com/workbench-soft/workbench-soft.github.io/pull/2505)
+- S3D03 и S3D08 открыты. Список оставшихся механизмов, история замеров,
+  протокол физического теста и критерии закрытия W16 собраны в
+  [разделе 14](14-spatial-3d.md#чек-лист-реализации-и-приёмки).
+  Датированные записи ниже отражают проверки на момент соответствующего среза.
+
 ## 2026-12-10 — W16 / S3D01–S3D03, S3D06 spatial 3D core
 
 - **S3D01 data model** shipped in [#1636](https://github.com/workbench-soft/workbench-soft.github.io/pull/1636). `Blueprint` and `Level` carry `space`; `Part` carries `z` within ±2048 and a normalized quaternion `q`, accepted only in a spatial design. Spatial records write schema 2; planar records keep schema 1, their bytes, `partSignature` and `blueprintHash` (`machine-space.test.ts`). Old clients get close code 4426 and a 9-language update notice in a spatial room.
@@ -2541,3 +2614,115 @@ passed site-lint, check (edge), check (games) and deploy.
 
 **Unverified:** physical-device and manual accessibility checks, and live
 community activation, which waits for the owner switch.
+
+## 2026-12-12 — W13 / A01, U01–U04 accessibility and 9 languages (#391)
+
+Every Kinetic string a person sees now ships in en, ru, de, fr, es, zh, ja, ko
+and nb, including server, run-issue and replay errors. About 60 W13 PRs merged
+from 2026-12-10 to 2026-12-12; the full list is on
+[#391](https://github.com/workbench-soft/workbench-soft.github.io/issues/391).
+
+- **Guards:** [#1531](https://github.com/workbench-soft/workbench-soft.github.io/pull/1531)
+  adds `defineCopy`, `catalog-sync.test.ts` (shape, placeholders, plural
+  arity, leftover English in every language) and the literal ratchet
+  `literal-ratchet.test.ts`. A new or changed string fails until all 9
+  languages ship. `part-text-copy.test.ts`, `part-terms-copy.test.ts` and
+  `mission-text.test.ts` do the same for part, setting and mission data.
+- **Picker:** [#1573](https://github.com/workbench-soft/workbench-soft.github.io/pull/1573)
+  adds the Language setting (`?lang=`, `wg-lang`, `<html lang>`), each option
+  marked with its own `lang`.
+- **Editor and components:** copy modules, editor modules and components in
+  groups g1–g6 (for example #1597, #1739, #1792, #1600, #1823, #1594, #1831,
+  #1741, #1798, #1599, #1838, #1802, #1842). The three Kinetic pages swap
+  their chrome through `page-chrome-copy.ts`.
+- **Server text:** [#1776](https://github.com/workbench-soft/workbench-soft.github.io/pull/1776),
+  [#1782](https://github.com/workbench-soft/workbench-soft.github.io/pull/1782) and
+  [#1791](https://github.com/workbench-soft/workbench-soft.github.io/pull/1791)
+  send codes beside the English Worker text; `server-text-copy.ts` and
+  `run-issue-copy.ts` map 37 server codes and 30 run issues on the client.
+- **Data:** 306 part kinds, 13 settings and 11 materials (#1774–#1830);
+  1,663 mission strings per language (#1841, #1845, #1850), with the Worker
+  serving curated construction hints in the client's language.
+- **Last sweep:** [#1853](https://github.com/workbench-soft/workbench-soft.github.io/pull/1853)
+  maps the replay capture errors and localizes part names in V2 hints.
+- **Literal count:** 2,337 counted literals at the start, 1,421 now. The rest
+  is English source data the catalogues and Worker read, Worker text no client
+  shows, caught internal errors and page meta; `specs/kinetic-localization.md`
+  breaks it down. The ratchet stops it from growing.
+- **Bugs fixed on the way:** `ArrangeRotation` cleared its draft only on the
+  English result; `CanvasConnectionAction` hard-coded `lang="en"`.
+- **WCAG automation:** `a11y:coverage` (`wbs-a11y check dom src/components/kinetic`) failed on 60 test files and 3 newer ones; #1855–#1858, #1877, #1878 and this PR give each rendered interaction its own `describe`, `beforeEach` and awaited axe test, and the Kinetic editor accessibility workflow now runs the gate. Logic-only suites moved to `src/kinetic`.
+- **Main repairs from W13:** #1797 (101-line Worker file), #1846 (optional
+  sensor mass in `signal-model.ts`), #1851 (de-DE starter smoke waited for the
+  English `RUNNING`).
+
+Evidence: Games checks and the Pages deploy passed on `7c15b073` (all string groups merged) and `c07a5002` (accessibility batches); main Games passed again on `2991f44c`.
+
+**Unverified:** native-speaker review of all 8 translations (machine and
+agent written), NVDA, VoiceOver and TalkBack spoken navigation and live
+announcements, Windows high-contrast themes on real hardware, and touch
+parity on physical phones and tablets. No screen was checked by a person in a
+second language.
+
+## 2026-12-12 — guest profiles, publication and community deleted
+
+[#1883](https://github.com/workbench-soft/workbench-soft.github.io/pull/1883)
+deleted the profile, publication, share link and community code.
+[#1884](https://github.com/workbench-soft/workbench-soft.github.io/pull/1884)
+restored a copy key that #1882 removed, which had blocked every deploy.
+[Games run 48974273568](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48974273568)
+on `b4faabe9` passed every check and deployed Worker version
+`5fd46563-c001-4549-81c3-15fd65c4e082`.
+
+- **Data:** the deploy has no `PROFILES` binding, so migration `v4` deleted
+  the `MachineProfile` class with every stored profile.
+- **Live:** `/games/kinetic-profile/` shows the removal notice,
+  `/games/kinetic-shared/` answers 404, and the profile API is gone.
+
+**Unverified:** physical-device checks of the Android and iOS builds without
+the secure storage plugin.
+
+## W03 source audit and release acceptance (2026-12-15)
+
+**W03 remains PARTIAL.** M03/M04 implementation and source coverage are in main. Live-room and physical-device acceptance remain open.
+
+### M03 catalogue
+
+The latest recorded source inventory contains 306 part kinds. The current family registry maps 142 behavior families across the core, goal, linear, passive, signal, toy and W18 categories. The original M03 matrix totals 212; the extended audit totals 246.
+
+`apps/games/scripts/kinetic-catalogue-audit.test.ts` checks the 200-kind, 60-family and category minimums. It also checks that each registered kind belongs to exactly one family, with no duplicate, unknown or unassigned kinds. The test pins the extended matrix target at 246.
+
+### M04 mechanical slices
+
+- **Rack drive:** #600 preserves W04 settings and adds the rack transmission.
+- **Rigid joints:** #755 adds fixed and powered WeldJoint brackets, saved links and two lessons.
+- **Reversible winch:** #774 adds bounded payout and retrieval training.
+- **Friction clutch:** #797 adds torque-limited slip and overload training.
+- **Cable and spring breadth:** #1502 adds 2:1 and 3:1 lifting ratios and preloaded springs; #1533 adds pull-only slack pulleys; #1538 adds releasable spring catapults; #1555 adds articulated chain beads.
+- **Cable safety:** #1619 bounds payout under a jammed load and tests all three hoist ratios.
+
+### Verified browser and release evidence
+
+- **Cable lessons:** #1618 passes all six cable lessons in the local-Worker Chromium browser suite.
+- **Exact release:** #1635 records all eight W03 lessons winning and restoring victory in the deployed single-player app at `f84103fa`.
+- **Cross-engine:** #1641 records all eight lessons in Firefox and WebKit. Mobile Chromium reports zero axe violations in Edit and Victory for both combined lessons.
+- **Independent browser gate:** #1643 moves the W03 shelf and eight mechanical lessons into their own catalogue shard.
+
+### Remaining acceptance
+
+- **Production room:** VERIFIED on 2026-12-16 in [W03 production run #49765676757](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49765676757) against deployed Games SHA `b1c1c379ec9ecb25cf0e01630f12b04c3f94a202`. Deployment source verification, live quota guard (`rows=332`, `max=50000`, `run=true`) and `production-w03` all succeeded. The exact-source Playwright smoke reported real placement and keyboard connections, shared torque settings, touch clutch engagement and slip, release/coasting, reconnect/reset, 2D and accelerated 3D, both clutch and W03 mechanical lesson victories, persisted connections/victory, mobile axe scan, and matching live release markers before/after. Devices were desktop browser and mobile browser emulation, **not physical phones**. The daily sweep and quota guard remain enabled.
+- **Physical devices:** Android Chrome and iOS Safari placement, connection, 2D/3D, Run, Reset and overlay checks remain pending.
+- **Assistive technology:** TalkBack, VoiceOver, desktop screen-reader navigation, visible keyboard focus and the two-device reconnect/reset scenario remain manual checks. Follow `apps/games/docs/kinetic-w03-device-acceptance.md`.
+
+The earlier December 10 gap list is historical. This entry supersedes its open M03 category, slack-pulley, catapult and chain items.
+
+## 2026-12-17: five-lens audit fixes (#1854)
+
+Implemented, pending main checks and deployment:
+
+- **Rounds:** mission loads and snapshot restores are refused mid-round. Attempts on 3D missions finish. The lobby lists everyone who can edit, and results show only this round.
+- **UX:** the host can leave free cooperation. The star rule has plural forms in 9 languages. The Ready toggle keeps one name.
+- **Cost and speed:** a member-room edit writes 8 Durable Object keys instead of 11. Search re-renders only changed library tiles.
+- **Tests:** the 100-line guard scans subfolders, and six slow suites run as smaller tests.
+
+Open from the audit: `room-policy`, `room-round-v1` and `kinetic-mode-v1` each record the room mode; first-load JS is above the 300 KB budget; a first visit joins a public room before the player picks an entry.

@@ -1,5 +1,61 @@
 # Architecture
 
+## Kinetic spatial stroke compiler
+
+The internal `shared/spatial-stroke/` compiler is independent of Rapier, Three.js and the editor. It validates a versioned local path with 2 to 64 nodes, rounds corners with tangent arcs of radius twice the outer profile width and computes exact straight plus arc length. Material length rounds upward once to 1/16 px. The centreline approximation has a 0.25 px chord tolerance. Profile frames use parallel transport and shortest-angle roll interpolation, with bounded curvature and twist steps. Both paths are capped at 2048 segments before allocation.
+
+The mesh compiler sweeps a rectangular beam or open U-channel. It creates one indexed surface in local physics coordinates and rejects triangles that collapse at Float32 precision. Three.js reflects Y and reverses winding; the static Rapier collider uses the same triangle indices and converts px to metres.
+
+The adapters have no production callers yet. The admission helper recompiles proposed strokes with level-owned profile dimensions, verifies each profile's count and integer material allowance, and caps total parts, nodes and generated segments. Live dispatch still requires world-space swept-volume validation, history, protocol and editor integration. The existing planar and spatial blueprint formats remain unchanged. See the [spatial workshop spec](../../../specs/kinetic-studio/15-spatial-workshop.md).
+
+## Kinetic spatial one-way shelf
+
+A Rapier contact filter compares the surface normal to the shelf’s marked face in world coordinates. Bodies moving out of that face stay clear, and the restored solver reinstalls the same filter. [W16](../../../specs/kinetic-studio/14-spatial-3d.md)
+
+## Kinetic spatial conveyors
+
+Rapier supplies the solved normal load at each contact. Conveyor contact traction uses the catalogue friction and moves around the belt’s local depth axis. A switched belt has a stationary surface while its input is low. The snapshot retains the rigid body state; the contact drive has no extra state to serialize. [W16](../../../specs/kinetic-studio/14-spatial-3d.md)
+
+## Kinetic spatial optical signals
+
+After circuit evaluation, Rapier ray casts update the receivers for the next tick. Recovered snapshots restore the active light signal and receiver indicator. The per-part control byte also preserves a flashlight’s latched switch. [W16](../../../specs/kinetic-studio/14-spatial-3d.md)
+
+## Kinetic spatial powered rotors
+
+The anchored Rapier revolute joint of a signal-controlled gear or pulley uses the configured speed and torque. A low signal sets the motor’s torque limit to zero and leaves the joint free to turn. Recovery rebinds the same joint handle in the restored solver. [W16](../../../specs/kinetic-studio/14-spatial-3d.md)
+
+## Kinetic spatial rocker sensors
+
+Spatial rocker sensors use a cuboid collider with the catalogue’s shifted centre of mass. The signal phase measures signed hinge rotation relative to the fixed Rapier mount. Snapshot recovery rebinds that hinge and restores the active signal flags before the next tick. [W16](../../../specs/kinetic-studio/14-spatial-3d.md)
+
+## Kinetic spatial transmissions
+
+The editor and simulator share the three-dimensional spacing and axle checks. Rapier filters contact only within directly meshed gear pairs. After each solver tick, each acyclic component projects angular speeds onto the radius ratios and transfers the reaction torque. Signal-controlled clutches join or split the rigid components. Friction clutches couple these components with a capped impulse per belt, using the inertia and ratio of the attached axles. The solver rebuilds the active graph from the saved links and signal flags on snapshot recovery. The canvas projects gear lines and open-belt tangents from the current part poses. [W16](../../../specs/kinetic-studio/14-spatial-3d.md)
+
+## Kinetic spatial powered motors
+
+After evaluating wires, the spatial updater sets the angular velocity of each switched kinematic motor along its local axle. An unpowered motor has zero angular velocity. Supported switched fields reuse the same signal and material checks as the existing spatial fan and magnet. [W16](../../../specs/kinetic-studio/14-spatial-3d.md)
+
+## Kinetic spatial signal memory
+
+Planck and Rapier share the clock and stateful signal evaluator. Spatial snapshot v4 preserves the clock phase and the bounded state of each circuit device in ID order, including an active pulse’s remaining ticks. Engine v10 retires earlier spatial checkpoints. [W16](../../../specs/kinetic-studio/14-spatial-3d.md)
+
+## Kinetic spatial tick register
+
+Planck and Rapier share the register sampler. Each register presents its saved value during graph evaluation and samples its next input after evaluation. Snapshot v3 stores the pending bit in the per-part control byte, alongside the visible output and its provenance. [W16](../../../specs/kinetic-studio/14-spatial-3d.md)
+
+## Kinetic spatial timers
+
+The spatial signal updater uses the same topological graph and fixed-step delay semantics as Planck. A per-run countdown map feeds the existing inspector; snapshot envelope v3 encodes each timer's remaining ticks in ID order and rejects contradictions with signal flags before restoring the solver. `SPATIAL_ENGINE` v5 retires older spatial checkpoints without changing the planar replay identity. See [W16](../../../specs/kinetic-studio/14-spatial-3d.md).
+
+The spatial SET/RESET latch reuses the saved active flag and SET provenance in snapshot v3. Named RESET wins over SET and retained output; missing inputs fail low. Spatial engine v6 retires older checkpoints without changing the planar engine or the snapshot envelope.
+
+Spatial pulse buttons reuse the authoritative press journal and shared six-tick countdown. The snapshot v3 per-part switch byte stores 0–6 remaining samples for button parts; validation rejects out-of-range values before world restoration. Engine v7 distinguishes older spatial checkpoints. The saved active flag reflects the previous sample, so a queued press or the final high sample need not match the countdown.
+
+## Kinetic world selection
+
+Mission and campaign labels use authored level `space` metadata; classic and generated levels are planar. The active header reads the saved blueprint, independent of camera orientation. The menu creates a separate empty planar or spatial blueprint through the existing private-fork or local-draft path. Portable backups retain version 1, while the fork request uses the design schema version (1 for planar and 2 for spatial). Existing saves and mission IDs are unchanged. Native mission selects group stable option titles by 2D or 3D. Spatial translation handles project the pointer ray onto a single world axis, then pass the candidate through existing snap, collision validation, group translation and undo. The browser and Capacitor wrappers share these controls.
+
 ## Kinetic audio
 
 Contact observers collect the strongest 3 fresh material impacts without
@@ -28,6 +84,13 @@ Muted effects skip audio selectors while still draining old contacts. A
 music-only run supplies an empty fresh frame to the same engine lifecycle.
 
 No sound preference or synthesized audio enters room storage or the protocol.
+The CDN soundtrack uses an independent gain ramp. The accepted mission level
+selects one of five authored campaign playlists; other workshops and the menu
+keep their original lists. Composition pairs from the existing 48 recordings
+are allocated deterministically without overlap between campaigns. Switching
+campaigns aborts the previous queue and fades or cancels its active voices.
+It shares the device-local music and master levels. During playback the workshop
+mutes its synthesized score, which remains available when recordings cannot play.
 The additive observations leave old clients, saves and deterministic replay
 compatible. [Audio guidance](kinetic-audio.md) records controls, budgets
 and the remaining physical-device acceptance.

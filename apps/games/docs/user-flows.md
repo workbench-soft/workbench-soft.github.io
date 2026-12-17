@@ -2,7 +2,8 @@
 
 1. Open Kinetic for the first time. The chooser explains that machines are made from parts and can be run.
 2. Choose **Show me how** for one-action-at-a-time practice, or **Play the campaign** for a clear level goal.
-3. Choose **Build freely** for a blank private workshop with no win condition. Select **Add parts**, then a part and its position on the scene (or Place at centre).
+   On a compact campaign screen, tap **Parts** to open the narrow left strip, scroll the part icons and remaining stock, then select a part and place it on the canvas. Use its information action for details or expand the catalogue for filters.
+3. From the main menu choose **Free workshop 2D** or **Free workshop 3D** for a blank private workshop with no win condition. The header confirms the actual physics mode. For an all-3D campaign choose **Into the Depth**. Select **Add parts**, then a part and its position on the scene (or Place at centre). In 3D, select the placed part and drag its X, Y or Z handle; the other two coordinates stay fixed. Change projection if an axis is hidden.
 4. Alternatively choose a working example. Run it, pause it, reset it, then move or reconnect its parts.
 5. Reopen the chooser with **Help**. Existing room, invitation and saved-project links bypass onboarding.
 
@@ -12,18 +13,14 @@ Example workshops are copied into new rooms. A failed room request keeps the cur
 
 ## Set Kinetic sound
 
-1. Open the inspector and turn Sound on.
-2. Set Master and Effects to a comfortable level. Use Preview sound to check them while editing or paused.
-3. Raise Music to hear the optional phrase during runs.
-4. Run the machine. Collisions, powered devices and signal changes produce bounded feedback.
-5. Pause or reset to stop loops and music. Turn Sound off to mute while keeping the levels.
-6. Reload to restore the settings. Sound waits for a pointer or keyboard gesture before playback.
-7. If sound is interrupted or cannot start, use Retry. The workshop remains usable.
+1. Open the note button in the menu or workshop to reveal the music slider and mute toggle.
+2. Open an authored campaign to hear its own rotating playlist. Free workshops retain their existing playlist. Moving between missions in one campaign keeps the music playing; switching campaigns fades into the new playlist.
+3. Open Sound in the inspector to set Master and Effects. Use Preview sound to hear those levels while editing or paused.
+4. Use the mute toggle to silence music or restore the previous music level.
+5. Reload to restore the settings. A gesture can be required before the browser plays audio.
 
-Disconnecting or leaving the tab silences audio. A separate browser keeps
-its own mixer levels. If browser storage is unavailable, the mixer reports
-that settings apply for the current session. See [sound](kinetic-audio.md)
-for controls and limits.
+When sound effects fail to start, use Retry in the inspector. See the
+[sound guide](kinetic-audio.md) for browser and offline behaviour.
 
 ## Control a Kinetic friction clutch
 

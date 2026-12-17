@@ -1,0 +1,50 @@
+---
+import { startupCopy } from '../../kinetic/startup-copy.ts';
+import { gearGuide, gearOutline } from '../../kinetic/startup-gear.ts';
+import '../../styles/kinetic/startup.css';
+import '../../styles/kinetic/startup-machine.css';
+
+const t = startupCopy('en');
+const gears = [
+  { x: 76, teeth: 24, pitch: 48, spin: 'large' },
+  { x: 160, teeth: 18, pitch: 36, spin: 'small' },
+];
+
+---
+<section class="kinetic-startup" data-kinetic-startup>
+  <div class="kinetic-startup-content">
+    <svg class="kinetic-startup-machine" viewBox="0 0 236 144" width="236" height="144" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="kinetic-startup-metal" x1="0" x2="1" y1="0" y2="1">
+          <stop offset="0" stop-color="var(--wbs-color-raised)" />
+          <stop offset="1" stop-color="var(--wbs-color-surface)" />
+        </linearGradient>
+      </defs>
+      <rect class="startup-plate" x="8" y="8" width="220" height="128" rx="16" />
+      {[[20, 20], [216, 20], [20, 124], [216, 124]].map(([x, y]) => (
+        <circle class="startup-rivet" cx={x} cy={y} r="3" />
+      ))}
+      {gears.map(({ x, pitch, spin }) => (
+        <path class="startup-guide" transform={`translate(${x} 72)`} d={gearGuide(pitch + 8, spin === 'large' ? 0 : Math.PI)} />
+      ))}
+      {gears.map(({ x, teeth, pitch, spin }) => (
+        <g transform={`translate(${x} 72)`}>
+          <g class:list={['startup-gear', 'startup-gear-' + spin]}>
+            <polygon class="startup-gear-body" points={gearOutline(teeth).map((point) => point.join(',')).join(' ')} />
+            <circle class="startup-gear-rim" r={pitch - 10} />
+            {[0, 90, 180, 270].map((angle) => (
+              <path class="startup-spoke" transform={`rotate(${angle})`} d={`M-5 -10 L-8 -${pitch - 14} H8 L5 -10 Z`} />
+            ))}
+            <circle class="startup-hub" r="12" />
+            <circle class="startup-bearing" r="6" />
+          </g>
+        </g>
+      ))}
+    </svg>
+    <h1>KINETIC</h1>
+    <div class="kinetic-startup-message" data-startup-message>
+      <p role="status" data-startup-status>{t.loading}</p>
+      <button type="button" data-startup-retry hidden>{t.reload}</button>
+    </div>
+  </div>
+</section>

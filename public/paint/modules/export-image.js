@@ -1,7 +1,8 @@
 // Generated from src/paint/engine/export-image.ts. Do not edit directly.
+import { validRasterSize } from './raster-limits.js';
 const extensions = { 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp' };
 export function validExportSize(w, h, maxPixels) {
-  return Number.isInteger(w) && Number.isInteger(h) && w >= 1 && h >= 1 && w <= 8192 && h <= 8192 && w * h <= maxPixels;
+  return validRasterSize(w, h, maxPixels);
 }
 export function exportFilename(name, mime) {
   const extension = extensions[mime];
@@ -14,7 +15,7 @@ export function exportFilename(name, mime) {
       .trim() || 'paint';
   return base + '.' + extension;
 }
-export function prepareExport(image, options, makeCanvas) {
+export function prepareExport(image, options, makeCanvas, ports = {}) {
   const { w, h, mime, transparent, background, quality } = options;
   const canvas = makeCanvas();
   const dispose = () => {
@@ -35,9 +36,8 @@ export function prepareExport(image, options, makeCanvas) {
       dispose,
       async encode() {
         try {
-          if (mime === 'image/png' && transparent && typeof window !== 'undefined') {
-            const path = '/paint/modules/export-rgba-png.js';
-            const encoder = await import(path).catch(() => null);
+          if (mime === 'image/png' && transparent && ports.loadRgbaPng) {
+            const encoder = await ports.loadRgbaPng().catch(() => null);
             const png = await encoder?.encodeRgbaPng(context, w, h);
             if (png) return png;
           }
@@ -54,6 +54,6 @@ export function prepareExport(image, options, makeCanvas) {
     throw error;
   }
 }
-export async function encodeExport(image, options, makeCanvas) {
-  return prepareExport(image, options, makeCanvas).encode();
+export async function encodeExport(image, options, makeCanvas, ports = {}) {
+  return prepareExport(image, options, makeCanvas, ports).encode();
 }

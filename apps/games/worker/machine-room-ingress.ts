@@ -1,4 +1,4 @@
-import { ingressSource } from './machine-profile-creation-source.ts';
+import { ingressSource } from './machine-ingress-source.ts';
 
 type Limiter = { limit(input: { key: string }): Promise<{ success: boolean }> };
 export type RoomIngressEnv = { ROOM_CREATE_LIMIT?: Limiter; PROFILE_CREATION_ADMISSION_SECRET?: string };

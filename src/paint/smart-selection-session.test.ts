@@ -12,6 +12,7 @@ describe('Paint smart selection session', () => {
       { id: 1, key: '7:2', w: 1024, h: 512, x: 1023, y: 511, method: 'ai', rgba },
       [rgba.buffer],
     );
+    f.reply({ id: 1, w: 1024, h: 512, mask: new Uint8Array(1024 * 512) });
     f.session.start(point, 2000, 1000, 'ai', f.result);
     expect(f.ports.worker).toHaveBeenCalledOnce();
     expect(f.ports.pixels).toHaveBeenCalledOnce();

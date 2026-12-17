@@ -2,7 +2,6 @@ import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { readPrivateBody } from './machine-private-body.ts';
 import { readForkBody } from './machine-fork-body.ts';
-import { readCustomOwnerBody } from './machine-custom-owner-body.ts';
 
 // Stream setup dominates here, so even the nightly run stays at a few hundred cases.
 const numRuns = Math.min(
@@ -57,12 +56,11 @@ describe('Request body reader fuzz', () => {
     );
   });
 
-  it('fork and custom mission bodies settle for any bytes', async () => {
+  it('fork bodies settle for any bytes', async () => {
     expect.hasAssertions();
     await fc.assert(
       fc.asyncProperty(chunks, async (parts) => {
         await settles(() => readForkBody(request([...parts])));
-        await settles(() => readCustomOwnerBody(request([...parts])));
       }),
       { numRuns },
     );

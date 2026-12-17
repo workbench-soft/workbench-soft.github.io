@@ -64,3 +64,16 @@ The browser audit does not replace screen-reader checks on physical platforms. T
   establish complete WCAG conformance.
 - **Delivery** keep tests, spec and changelog together, respect the immutable
   shared 0.2.1 package release, and verify main CI and deployed behavior.
+
+### 2026-12-12 Run the interaction coverage gate in CI (W13, #391)
+
+- **Why** `a11y:coverage` existed but failed on 63 component test files, so
+  CI ran only `a11y:focused` and new suites could skip their axe check.
+- **Changes** each rendered interaction now sits in its own `describe` with a
+  `beforeEach` and one awaited `toBeAccessible()` test (#1855–#1858, #1877,
+  #1878 and the three newest suites). Logic-only suites moved to
+  `src/kinetic`. `dom-test-support.ts` holds read-only setup queries.
+- **Gate** the Kinetic editor accessibility workflow runs `a11y:coverage`
+  before `a11y:focused`.
+- **Limit** a pass still doesn't establish full WCAG 2.2 AA conformance or
+  replace NVDA, VoiceOver and TalkBack checks.

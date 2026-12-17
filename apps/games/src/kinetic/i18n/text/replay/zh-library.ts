@@ -52,6 +52,10 @@ const zh: ReplayLibraryText = {
       failed: '无法打开回放。',
       size: '回放文件不能超过 256 KiB。',
       invalid: '请选择有效的 Kinetic 回放 JSON 文件。',
+      captureCancelled: '已取消录制回放。',
+      captureTimeout: '回放录制超时。请重新连接后再试。',
+      captureInterrupted: '连接已中断。请重新连接后再次录制。',
+      captureLost: '连接已中断。重新连接后请再次录制回放。',
     },
   },
 };

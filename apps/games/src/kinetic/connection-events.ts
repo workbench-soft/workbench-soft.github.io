@@ -1,3 +1,4 @@
+import { rememberRunEnd } from './run-end-state.ts';
 import type { EditorState } from './state.ts';
 import type { Incoming } from './protocol.ts';
 import { updateFeedback } from './feedback-ui.ts';
@@ -22,7 +23,7 @@ export function applyRoomEvent(s: EditorState, msg: Incoming) {
   if (receivePresenceEvent(s, msg)) return;
   if (msg.t === 'frame') {
     if (!acceptFrameSequence(s, msg) || !acceptRunFrame(s, msg)) return;
-    updateGoalProgress(s, msg.progress);
+    updateGoalProgress(s, msg.progress, msg.deliveryChecks);
     const signals = msg.signals ?? [];
     const changed = signals.length !== s.signals.size || signals.some((id) => !s.signals.has(id));
     s.sound.frame(readSoundFrame(msg.audio), msg.impact, changed);
@@ -47,6 +48,7 @@ export function applyRoomEvent(s: EditorState, msg: Incoming) {
   } else if (msg.t === 'leave') {
     s.cursors.delete(msg.id);
   } else if (msg.t === 'notice') {
+    if (s.phase === 'running') rememberRunEnd(s, msg.message);
     updateFeedback('notice', knownServerText(msg.message, msg.code) ?? localRunIssue(msg.message, s.level) ?? '');
   } else if (msg.t === 'peers') {
     updateFeedback('people', fill(feedbackCopy().online, { n: msg.count }));

@@ -44,14 +44,14 @@ export function renderShortcutReference(host, toolNames, toolShortcuts) {
   if (host.childElementCount) return;
   const groups = [['Tools', toolRows(toolNames, toolShortcuts)], ...fixedGroups];
   for (const [title, rows] of groups) {
-    const heading = document.createElement('h3');
+    const heading = host.ownerDocument.createElement('h3');
     heading.textContent = title;
-    const list = document.createElement('dl');
+    const list = host.ownerDocument.createElement('dl');
     for (const [key, label] of rows) {
-      const name = document.createElement('dt');
+      const name = host.ownerDocument.createElement('dt');
       name.textContent = label;
-      const value = document.createElement('dd');
-      const kbd = document.createElement('kbd');
+      const value = host.ownerDocument.createElement('dd');
+      const kbd = host.ownerDocument.createElement('kbd');
       kbd.textContent = key;
       value.append(kbd);
       list.append(name, value);

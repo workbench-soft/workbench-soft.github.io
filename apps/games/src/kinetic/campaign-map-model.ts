@@ -1,3 +1,4 @@
+import { campaignDimension, type CampaignDimension } from './mission-dimension.ts';
 import { CAMPAIGN_CHAPTERS, CURATED_CAMPAIGN, curatedMission } from '../shared/machine-curated-campaign.ts';
 import type { MissionDifficulty } from '../shared/machine-curated-types.ts';
 import type { CampaignRecord } from './campaign-notebook-record.ts';
@@ -15,6 +16,7 @@ export type ChapterStatus = 'complete' | 'progress' | 'recommended' | 'open';
 export type ChapterSummary = {
   id: number;
   total: number;
+  dimension: CampaignDimension;
   done: number;
   skipped: number;
   stars: number;
@@ -49,6 +51,7 @@ export function chapterSummaries({ completed, records, skips }: Progress): Chapt
     return {
       id: chapter.id,
       total: missions.length,
+      dimension: campaignDimension(missions),
       done,
       skipped: setAside,
       stars,

@@ -28,10 +28,14 @@ export async function libraryProfile(page: Page) {
   const expanded = await page
     .locator('.part-info details[open] > summary:visible')
     .evaluateAll((nodes) => nodes.map((node) => node.getAttribute('aria-label') ?? '').filter(Boolean));
+  const openCard = await page
+    .locator('.part-about-trigger[aria-expanded="true"]')
+    .evaluateAll((nodes) => nodes[0]?.getAttribute('aria-label') ?? '');
   const rows = await page.locator('.part-tile').count();
   const samples: { query: string; inputToPaintMs: number; visible: number }[] = [];
   const nodes = await page.locator('#parts-library').evaluate((root) => root.querySelectorAll('*').length);
   try {
+    if (openCard) await page.locator('.part-about-header button').click();
     for (const name of expanded) await page.getByLabel(name, { exact: true }).click();
     for (const query of Array.from({ length: 3 }, () => [
       'm',
@@ -55,7 +59,8 @@ export async function libraryProfile(page: Page) {
       const summary = page.getByLabel(name, { exact: true });
       if ((await summary.locator('..').getAttribute('open')) === null) await summary.click();
     }
-    await search.focus();
+    if (openCard) await page.getByLabel(openCard, { exact: true }).click();
+    else await search.focus();
     await paint(page);
   }
   const times = samples.map((sample) => sample.inputToPaintMs).toSorted((a, b) => a - b);

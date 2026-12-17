@@ -1,6 +1,7 @@
 import { Plane, Vector3, type Camera, type Ray } from 'three';
 import type { Part } from '../../shared/machine.ts';
 import type { EditorState } from '../state.ts';
+import { axisMovedPart } from './axis-drag.ts';
 import { turn } from './rotation.ts';
 import { spatialSession, type Drag } from './session.ts';
 import { snapToGrid } from './snap.ts';
@@ -29,6 +30,7 @@ export function onPlane(view: SpatialView, base: Part, ray: Ray): Vec3 | null {
 
 /** Pose under a move drag: only the view's own axes change, snapped to the grid. */
 export function movedPart(s: EditorState, drag: Extract<Drag, { mode: 'move' }>, ray: Ray): Part | null {
+  if (drag.axisDrag) return axisMovedPart(drag.base, drag.axisDrag, ray, s.gridStep);
   const { view } = spatialSession(s);
   const point = onPlane(view, drag.base, ray);
   if (!point) return null;

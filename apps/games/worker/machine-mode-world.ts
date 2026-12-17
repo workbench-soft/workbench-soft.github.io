@@ -1,13 +1,12 @@
 import { applyEdit, type Command } from '../src/shared/machine-commands.ts';
-import { EDIT_COMMAND, parseEditEnvelope } from '../src/shared/machine-edit-envelope.ts';
+import { EDIT_COMMAND, editFingerprint, parseEditEnvelope } from '../src/shared/machine-edit-envelope.ts';
 import { isHistoryType } from '../src/shared/machine-history-command.ts';
 import { updateCompetitor } from '../src/shared/machine-mode-competition.ts';
 import type { ModeContext } from './machine-mode-context.ts';
 import { socketsOf } from './machine-mode-context.ts';
 import { saveMode, type ModeRuntime, type ModeWorld } from './machine-mode-store.ts';
 import { modeNotice, worldSnapshot } from './machine-mode-publish.ts';
-
-const REMEMBERED_COMMANDS = 32;
+import { appendWorldReceipt } from './machine-mode-world-receipts.ts';
 
 function reject(ctx: ModeContext, ws: WebSocket, commandId: string | undefined, rev: number, code: string) {
   if (commandId) ctx.peers.send({ t: 'edit-reject', commandId, rev, reason: 'invalid' }, ws);
@@ -37,9 +36,19 @@ export async function worldEdit(
   const competition = runtime.state.competition;
   const entry = competition?.competitors.find((c) => c.participantId === actor);
   if (!world || !competition || !entry) return reject(ctx, ws, commandId, 0, 'not-player');
-  if (commandId && world.commands?.includes(commandId)) {
-    ctx.peers.send({ t: 'edit-ack', commandId, rev: world.rev }, ws);
-    return;
+  const fingerprint = envelope && (await editFingerprint(envelope));
+  if (envelope) {
+    const prior = world.receipts?.find((receipt) => receipt.commandId === envelope.commandId);
+    if (prior && prior.fingerprint === fingerprint) {
+      ctx.peers.send({ t: 'edit-ack', commandId, rev: prior.rev }, ws);
+      sendWorld(ctx, runtime, actor, world);
+      return;
+    }
+    if (prior || world.commands?.includes(envelope.commandId) || envelope.expectedRev !== world.rev) {
+      ctx.peers.send({ t: 'edit-reject', commandId, rev: world.rev, reason: prior ? 'id-reused' : 'conflict' }, ws);
+      sendWorld(ctx, runtime, actor, world);
+      return;
+    }
   }
   if (isHistoryType(edit.t)) return reject(ctx, ws, commandId, world.rev, 'history-blocked');
   if (entry.status !== 'building') return reject(ctx, ws, commandId, world.rev, 'queued');
@@ -49,8 +58,10 @@ export async function worldEdit(
     sendWorld(ctx, runtime, actor, world);
     return;
   }
-  const commands = commandId ? [...(world.commands ?? []), commandId].slice(-REMEMBERED_COMMANDS) : world.commands;
-  const next: ModeWorld = { design, rev: world.rev + 1, ...(commands ? { commands } : {}) };
+  const rev = world.rev + 1;
+  const journal =
+    commandId && fingerprint ? appendWorldReceipt(world.commands, world.receipts, { commandId, fingerprint, rev }) : {};
+  const next: ModeWorld = { ...world, ...journal, design, rev };
   const state = {
     ...runtime.state,
     competition: updateCompetitor(competition, actor, (c) => ({ ...c, worldRev: next.rev })),

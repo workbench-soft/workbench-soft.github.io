@@ -1,3 +1,4 @@
+import { joinFreeWorkshop } from './kinetic-free-workshop-fixture.ts';
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
 import { until } from './kinetic-smoke-helpers.ts';
@@ -18,7 +19,7 @@ export async function historyConflictSmoke(a: Page, b: Page, peers: HistoryWatch
   const errors: string[] = [];
   guest.on('pageerror', (error) => errors.push(error.message));
   try {
-    assert.equal((await guest.goto(a.url()))?.status(), 200);
+    await joinFreeWorkshop(a, guest);
     await historyReady(guest, watch);
     const own = await historyNudge(guest, [watch, ...peers], ids[2], 'right');
     const head = historyView(watch).undo;

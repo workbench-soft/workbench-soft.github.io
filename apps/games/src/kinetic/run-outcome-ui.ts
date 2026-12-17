@@ -1,8 +1,11 @@
 import { h, render } from 'preact';
 import { RunOutcome } from '../components/kinetic/RunOutcome.tsx';
-import { getLevel } from '../shared/machine-levels.ts';
 import type { EditorState } from './state.ts';
 import { runOutcomeCopy, runOutcomeModel, type RetryState } from './run-outcome-model.ts';
+import { cancelAttemptReturn, dismissAttemptDetails } from './attempt-return.ts';
+import { runOutcomeContext, openHint } from './run-outcome-context.ts';
+
+export { openHint } from './run-outcome-context.ts';
 
 type Controls = { canControl: boolean; reset: () => void; play: () => void };
 type Retry = { state: RetryState; playing?: boolean; timer?: ReturnType<typeof setTimeout> };
@@ -21,14 +24,6 @@ function settle(s: EditorState, retry: Retry, state: RetryState, controls: Contr
   retry.state = state;
   retry.timer = undefined;
   updateRunOutcome(s, controls);
-}
-
-export function openHint() {
-  const hint = document.getElementById('mission-hint');
-  if (!(hint instanceof HTMLDetailsElement)) return;
-  for (let node: HTMLElement | null = hint; node; node = node.parentElement)
-    if (node instanceof HTMLDetailsElement) node.open = true;
-  hint.querySelector('summary')?.focus({ preventScroll: false });
 }
 
 // A Retry the person asked for finishes by itself: reset, then run once the edit phase returns.
@@ -51,31 +46,42 @@ function advanceRetry(s: EditorState, retry: Retry, controls: Controls) {
 export function updateRunOutcome(s: EditorState, controls: Controls) {
   const retry = retryOf(s);
   advanceRetry(s, retry, controls);
-  const goals = getLevel(s.level)?.goals ?? [];
+  const { mission, attempt, progress, phase, reason, unmet } = runOutcomeContext(s, controls);
   const model = runOutcomeModel({
     connected: s.connected,
-    phase: s.phase,
+    phase: attempt?.dismissed && s.phase === 'edit' ? 'edit' : phase,
     canControl: controls.canControl,
-    done: s.goalProgress.length,
-    total: goals.length,
+    done: progress.length,
+    total: mission?.goals.length ?? 0,
     hasHint: typeof document !== 'undefined' && !!document.getElementById('mission-hint'),
     retry: retry.state,
   });
-  const key = JSON.stringify(model ?? null);
+  const key = JSON.stringify([s.level, model ?? null, unmet, s.phase, reason]);
   const mount = document.getElementById('run-outcome-panel');
   if (!mount || rendered.get(s) === key) return;
   rendered.set(s, key);
   render(
     h(RunOutcome, {
       model,
+      mission: !!mission,
       copy: runOutcomeCopy(),
+      unmet,
+      reason,
+      editing: s.phase === 'edit',
       onFix: () => {
-        controls.reset();
+        cancelAttemptReturn(s);
+        if (s.phase !== 'edit') controls.reset();
+        else dismissAttemptDetails(s);
         s.board.focus({ preventScroll: true });
         settle(s, retry, 'fixed', controls);
         retry.timer = setTimeout(() => retry.state === 'fixed' && settle(s, retry, 'idle', controls), 6_000);
       },
       onRetry: () => {
+        cancelAttemptReturn(s);
+        if (s.phase === 'edit') {
+          controls.play();
+          return;
+        }
         clearTimeout(retry.timer);
         retry.state = 'retrying';
         retry.timer = setTimeout(() => {

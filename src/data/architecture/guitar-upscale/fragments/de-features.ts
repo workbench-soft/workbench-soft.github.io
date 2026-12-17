@@ -18,7 +18,7 @@ const features: Arch['features'] = {
   'Hey Guitar':
     'Unter Android hört ein Schlüsselwortmodell von sherpa-onnx aus KeepPad die Phrase offline. Im Browser hört der Sprachdienst des Browsers zu, solange die Seite offen ist.',
   'MIDI recording':
-    'Ein Rekorder hört den Event-Bus ab und legt jede Note nach Tick ab. Noten der App tragen eine Marke, also überspringt die Aufnahme sie.',
+    'Ein Rekorder hört den Event-Bus ab und legt jede Note nach Tick ab. Noten der App tragen eine Marke, also überspringt die Aufnahme sie. Die separate Gitarrentaste startet direkt die vorhandene Akkordaufnahme über das Mikrofon.',
   Looper:
     'Jeder der bis zu 8 Kanäle nimmt im Takt des Workers vom Event-Bus auf. Loops runden auf ganze Takte und spielen im Takt.',
   Quantize:
@@ -28,7 +28,7 @@ const features: Arch['features'] = {
   'Tab view':
     'Ein Layoutmodul macht aus den Noten einer Spur Bünde auf Saiten. Konva zeichnet die Takte und folgt dem gemeinsamen Abspielkopf.',
   'Chord sheet':
-    'Der Worker holt die Texte von Seiten für Akkorde und Liedtexte, denn diese sperren Aufrufe aus dem Browser. Die App setzt ihre Akkorde in die Tonart des Songs und legt jede Zeile zeitlich an.',
+    'Der Worker holt die Texte von Seiten für Akkorde und Liedtexte, denn diese sperren Aufrufe aus dem Browser. Die App setzt ihre Akkorde in die Tonart des Songs und legt jede Zeile zeitlich an. Bei bekannten Studioaufnahmen prüft der Server Interpret, Titel, Album, Dauer und Zeitmarken vor der üblichen Suche. Der Client aktualisiert ältere automatisch geladene Texte und bewahrt eigene Änderungen. Bei Fingerstyle-Tabulaturen kann die obere Gitarrenmelodie zeigen, auf welcher gesungenen Silbe der Akkord wechselt.',
   'Song upload':
     'Leser machen aus Guitar Pro und MIDI-Dateien Noten im Browser. Eine Audiodatei sucht ihren Song auf den Songseiten, oder ONNX-Modelle hören die Akkorde auf dem Gerät.',
   'Find a song online':
@@ -41,6 +41,8 @@ const features: Arch['features'] = {
     'Jedes Instrument speist einen Web-Audio-Bus mit Faltungshall und Feedback-Delay. Ein Regler ändert den Bus live ohne Neuladen des Instruments.',
   'MIDI export':
     'Die Bibliothek midi-writer-js schreibt die geladenen Noten als MIDI-Datei. Ein Guitar-Pro-Writer speichert dieselben Noten als Guitar-Pro-Datei.',
+  'Free and Pro':
+    'Spiele integrierte Songs, lies Liedtexte und Tabs und nutze das Stimmgerät kostenlos. In der Web-App sind alle Funktionen verfügbar.',
   'Guitar Upscale Pro':
     'Jeder Build enthält jede Funktion. Die Android-App verbirgt die Pro-Funktionen, bis Google Play Billing auf dem Telefon den Kauf meldet.',
   'Install and offline':
@@ -50,7 +52,7 @@ const features: Arch['features'] = {
   'Screen layout':
     'React-Komponenten schweben über der Canvas des Griffbretts im Vollbild. Eine Einstellung setzt die Akkorde nach links oder rechts.',
   'Play panel':
-    'Ein Player geht im Takt des Workers durch die Notenspur und schickt jede Note auf den Bus. Das Akkordpanel holt seine Griffe von den Workern der Griffsuche.',
+    'Ein Player geht im Takt des Workers durch die Notenspur und schickt jede Note auf den Bus. Das Akkordpanel holt seine Griffe von den Workern der Griffsuche. Die gemeinsame React-Lautstärkeregelung öffnet ein verankertes MUI-Popover; Regler und Stummschaltung ändern die Wiedergabelautstärke in Redux. Ein temporärer React-Layoutzustand blendet Griffdiagramme und zusätzliche Wiedergabesteuerungen im Hochformat aus, ohne den Songzustand zu ändern. Capacitor-Plugins fordern die native Ausrichtung an; im Web hängt die Sperre vom Browser ab. Im Querformat blendet die Vollbildansicht weitere Bedienelemente bei Bedarf ein und verwendet dieselbe Wiedergabesteuerung weiter. Automatisch drehen erlaubt alle unterstützten Sensorausrichtungen und wählt anhand des Anzeigebereichs das Hoch- oder Querformat-Layout. Halte im Vollbild mit Liedtext die Ausrichtungstaste gedrückt, um Automatisch drehen, Querformat oder Hochformat zu wählen.',
   'Easy and Pro mode':
     'Ein Filter im Player lässt bei Easy nur die Akkordereignisse durch. Ein Song ohne Akkorde spielt ganz.',
   'Song links':

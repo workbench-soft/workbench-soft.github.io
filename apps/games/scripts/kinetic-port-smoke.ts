@@ -1,3 +1,4 @@
+import { openMissionTransitionWorkshop, joinFreeWorkshop } from './kinetic-free-workshop-fixture.ts';
 import assert from 'node:assert/strict';
 import { mkdir } from 'node:fs/promises';
 import type { Page } from 'playwright';
@@ -38,9 +39,9 @@ export async function portSmoke(source: Page) {
   }
   try {
     if (process.env.KINETIC_SCREENSHOT_DIR) await mkdir(process.env.KINETIC_SCREENSHOT_DIR, { recursive: true });
-    assert.equal((await a.goto(origin + '/games/kinetic/?new=1'))?.status(), 200);
+    await openMissionTransitionWorkshop(a, origin);
     await historyReady(a, watches[0]);
-    assert.equal((await b.goto(a.url()))?.status(), 200);
+    await joinFreeWorkshop(a, b);
     await historyReady(b, watches[1]);
     const ids = await portFixture(a, watches);
     await canvasConnectionSmoke(a, watches, ids);

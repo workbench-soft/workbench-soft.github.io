@@ -7,18 +7,18 @@
     font-size: 10px;
     padding: 5px;
   }
-  .objective {
-    top: 58px;
-    max-width: 175px;
-    padding: 7px 9px;
-  }
-  .objective strong {
-    font-size: 12px;
-  }
-  .objective p {
-    font-size: 10px;
-  }
   #status {
+    display: none;
+  }
+}
+
+/* Compact goals reuse the existing disclosure without repeating the mission title. */
+@container workbench (max-width: 500px) {
+  .objective[data-collapsed='true'] {
+    width: fit-content;
+    max-width: min(264px, calc(100% - 16px));
+  }
+  .objective[data-collapsed='true'] #objective-title {
     display: none;
   }
 }

@@ -14,9 +14,27 @@ Abre una imagen o un lienzo vacío. Elige pincel, lápiz, borrador, línea, rect
 
 Usa rectángulo, elipse, varita mágica o selección inteligente de primer plano/fondo por color. Reemplaza, añade o resta; con la varita, Shift añade y Alt resta. Extrae píxeles seleccionados a otra capa, muévelos y redimensiona con los tiradores de esquina. Shift conserva proporciones; Ctrl/Command escala desde el centro. La selección no reconoce objetos semánticamente. El texto rasterizado sigue siendo píxeles; crea una capa de texto para escribir. No hay OCR ni identificación automática de tipografías.
 
+## Selección inteligente y atajos de teclado
+
+La selección inteligente puede reconocer un objeto o seleccionar los píxeles del primer plano. Tras una selección correcta, Paint activa Move automáticamente para que puedas arrastrar el resultado directamente. Se selecciona y habilita el movimiento de una capa de objeto existente que no esté bloqueada; si está bloqueada, permanece seleccionada y se indica que primero hay que desbloquearla.
+
+El botón **?** de la esquina inferior derecha abre sobre el editor una ayuda no modal de atajos. Enumera teclas de herramientas, comandos de edición, navegación del lienzo, modificadores de selección y las indicaciones de la herramienta actual. Escape la cierra y devuelve el foco al botón de ayuda; pulsar fuera también la cierra. La ayuda está separada del panel de propiedades y no reduce el espacio de trabajo.
+
 ## Capas y navegación
 
 Elige capa activa, orden, visibilidad, bloqueo, opacidad y mezcla. Deshacer y rehacer restauran el historial. Guardar proyecto conserva capas, exportar aplana el resultado visible. Desplaza desde el espacio vacío, con Espacio o botón central. La rueda amplía alrededor del puntero o desplaza según el ajuste. Ajustar, tamaño real, gesto de dos dedos y flechas de la herramienta Mano modifican la vista, no la resolución.
+
+Al abrir una foto aparece un indicador de carga. El editor local abre imágenes con su resolución original de hasta 50 megapíxeles y 16 384 píxeles por lado si el navegador dispone de memoria suficiente, incluidos los JPEG de la Nikon D850 (8256 × 5504). El formato Nikon RAW (NEF) no es compatible; las salas compartidas mantienen sus límites anteriores.
+
+## Efecto miniatura
+
+Selecciona una capa ráster visible y desbloqueada en un proyecto local. Abre **Efecto miniatura** en la barra lateral. Ajusta el desenfoque y la franja nítida en la vista previa. Borra la selección antes de abrir el efecto.
+
+## Licuar
+
+Selecciona una capa rasterizada visible y desbloqueada en un proyecto local y abre **Licuar** en la barra lateral. Elige **Empujar**, **Contraer**, **Inflar** o **Restaurar**, ajusta el tamaño, la intensidad y el borde del pincel y arrastra sobre la vista previa. **Mostrar original** compara el resultado con la capa. **Aplicar** cambia la capa en un solo paso que puedes deshacer y **Cancelar** la deja igual.
+
+Con el foco en la vista previa, las flechas mueven el pincel y con Mayús avanza más. Espacio inicia y termina un trazo, Escape lo descarta. Más, menos y cero cambian el zoom y ajustan la imagen. Licuar todavía no funciona en salas compartidas.
 
 ## Corrección de color automática
 

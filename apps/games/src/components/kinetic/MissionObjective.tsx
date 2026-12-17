@@ -1,3 +1,4 @@
+import { MissionGoalDisclosure } from './MissionGoalDisclosure.tsx';
 import { ObjectiveRequirements } from './ObjectiveRequirements.tsx';
 import { MissionHints } from './MissionHints.tsx';
 import { CampaignRunSummary } from './CampaignRunSummary.tsx';
@@ -11,11 +12,14 @@ import { walledCopy } from '../../kinetic/walled-copy.ts';
 import { fill } from '../../kinetic/i18n/define.ts';
 import { missionCopy } from './mission-copy.ts';
 import { levelText } from '../../kinetic/mission-level-text.ts';
+import type { DeliveryCheck } from '../../shared/machine-delivery-checks.ts';
+import { deliveryCheckText } from '../../kinetic/delivery-check-copy.ts';
 
 type Props = {
   level: number;
   mission?: Level;
   progress: readonly number[];
+  checks?: readonly DeliveryCheck[];
   won: boolean;
   canReplay: boolean;
   onReplay: () => void;
@@ -24,10 +28,13 @@ type Props = {
   onSkip?: () => boolean;
 };
 
+const emptyChecks: readonly DeliveryCheck[] = [];
+
 export function MissionObjective({
   level,
   mission,
   progress,
+  checks = emptyChecks,
   won,
   canReplay,
   onReplay,
@@ -42,12 +49,12 @@ export function MissionObjective({
   const own = walledCopy(mission.title);
   const text = levelText(level, mission);
   const t = missionCopy();
+  const summary =
+    !won && rows.length === 1 && checks.length === 1
+      ? deliveryCheckText(checks[0], t.lang)
+      : fill(t.progress, { done, total: rows.length });
   return (
-    <div class="objective" id="objective">
-      <span class="eyebrow" lang={t.lang}>
-        {t.objective}
-      </span>
-      <strong id="objective-title">{own?.title ?? text.title}</strong>
+    <MissionGoalDisclosure title={own?.title ?? text.title} progress={summary}>
       <p id="objective-copy">{own?.description ?? text.description}</p>
       <TerrainSummary mission={mission} level={level} />
       {world && (
@@ -55,9 +62,6 @@ export function MissionObjective({
           {world.label}: {world.text}
         </p>
       )}
-      <output id="goal-progress" lang={t.lang}>
-        {fill(t.progress, { done, total: rows.length })}
-      </output>
       {rows.length > 0 && (
         <details key={'goals-' + level} lang={t.lang}>
           <summary>{t.details}</summary>
@@ -66,6 +70,10 @@ export function MissionObjective({
             {rows.map((row) => (
               <li key={row.index}>
                 {row.label}: {row.done ? t.complete : t.pending}
+                {rows.length > 1 &&
+                  checks
+                    .filter((check) => check.index === row.index)
+                    .map((check) => <p key={check.index}>{deliveryCheckText(check, t.lang)}</p>)}
                 <ObjectiveRequirements requirements={row.requirements} />
               </li>
             ))}
@@ -87,6 +95,6 @@ export function MissionObjective({
           onOpenCheckpoints={onOpenCheckpoints}
         />
       )}
-    </div>
+    </MissionGoalDisclosure>
   );
 }

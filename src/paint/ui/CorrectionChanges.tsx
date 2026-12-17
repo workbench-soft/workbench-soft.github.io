@@ -1,3 +1,4 @@
+import { styles, scenes } from './color-correction-style-copy';
 import type { DetailedCorrectionChange } from '../engine/color-correction-detailed-changes';
 import type { CorrectionCopy, CorrectionLabel } from './color-correction-copy';
 
@@ -36,7 +37,15 @@ export function CorrectionChanges({
             <div key={change.key}>
               <dt>{label(copy, change.key)}</dt>
               <dd style={{ marginInlineStart: 0, overflowWrap: 'anywhere', fontVariantNumeric: 'tabular-nums' }}>
-                {change.kind === 'number' ? (
+                {change.kind === 'number' && change.key === 'photoStyle' ? (
+                  copy[styles[change.to]]
+                ) : change.kind === 'number' && change.key === 'photoScene' ? (
+                  change.to ? (
+                    copy[scenes[change.to - 1]]
+                  ) : (
+                    copy.none
+                  )
+                ) : change.kind === 'number' ? (
                   <>
                     {copy.before}: {change.from} · {copy.after}: {change.to} ({signed(change.delta)})
                   </>

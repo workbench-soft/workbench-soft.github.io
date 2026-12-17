@@ -1,0 +1,28 @@
+.part-works-with h3 {
+  margin: 0 0 var(--wbs-layout-control-gap);
+  font-size: var(--wbs-typography-body-size);
+  line-height: var(--wbs-typography-body-line-height);
+}
+.part-works-with ul {
+  display: grid;
+  gap: var(--wbs-spacing-xs);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.part-works-with li {
+  display: flex;
+  align-items: center;
+  gap: var(--wbs-layout-control-gap);
+  padding: var(--wbs-spacing-xs) var(--wbs-spacing-sm);
+  background: var(--wbs-color-raised);
+  border-radius: var(--wbs-radius-control);
+}
+.part-works-with li svg {
+  flex: none;
+  width: var(--wbs-spacing-2xl);
+}
+.part-works-with li span {
+  min-width: 0;
+  font-size: var(--wbs-typography-label-size);
+}

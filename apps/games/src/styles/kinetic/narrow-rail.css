@@ -1,6 +1,10 @@
 /* Keep every action inside the fixed-height rail, including a resized desktop canvas. */
 .panel-controls[data-narrow='true'] {
-  gap: 4px;
+  gap: 8px;
+}
+/* Empty islands must not reserve a touch target or a flex gap. */
+.panel-controls[data-narrow='true'] > :is(#quick-placement, #context-part-tools-dock):empty {
+  display: none;
 }
 /* German "Bauteilbibliothek" wraps to three lines at 320px; 1.1 keeps them inside the 52px rail. */
 .panel-controls[data-narrow='true'] button {
@@ -27,11 +31,12 @@
 }
 
 .panel-controls[data-narrow='true'] > #quick-connection {
-  flex: 0 0 auto;
-  max-width: none;
+  flex: 1 1 var(--wbs-component-button-minimum);
+  max-width: 80px;
 }
 .panel-controls[data-narrow='true'] #quick-connect {
-  width: auto;
-  padding-inline: 6px;
-  overflow-wrap: normal;
+  width: 100%;
+  padding-inline: 4px;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }

@@ -1,13 +1,12 @@
+import { styleCopy } from './color-correction-style-copy';
 export const en = {
+  ...styleCopy.en,
   title: 'Color correction',
   description: 'Adjust the selected layer without changing its source pixels.',
   auto: 'Professional auto color correction',
   cancelAuto: 'Cancel Auto analysis',
   autoWorking: 'Analyzing original preview…',
   autoCancelled: 'Auto analysis canceled. No automatic changes were applied.',
-  before: 'Before',
-  after: 'After',
-  split: 'Before/after split',
   apply: 'Apply',
   cancel: 'Cancel',
   reset: 'Reset all',

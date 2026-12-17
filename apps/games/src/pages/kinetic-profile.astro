@@ -1,12 +1,9 @@
 ---
-import { GuestProfileDeletionPage } from '../components/kinetic/GuestProfileDeletionPage.tsx';
 import { CONTACT } from '../site/info.ts';
 import '../styles/kinetic/base.css';
 import '../styles/kinetic/controls.css';
 import '../styles/kinetic/campaign-browser.css';
-import '../styles/kinetic/campaign-browser-controls.css';
-import '../styles/kinetic/custom-shared.css';
-import '../styles/kinetic/profile-deletion-page.css';
+import '../styles/kinetic/kinetic-notice-page.css';
 ---
 <!doctype html>
 <html lang="en">
@@ -15,18 +12,15 @@ import '../styles/kinetic/profile-deletion-page.css';
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="referrer" content="no-referrer" />
     <meta name="theme-color" content="#111923" />
-    <title>Delete guest profile — Kinetic Studio | Workbench Games</title>
+    <title>Guest profiles removed — Kinetic Studio | Workbench Games</title>
   </head>
-  <body class="kinetic-shared-page">
+  <body class="kinetic-notice-page">
     <header><a class="brand" href="/games/">WORKBENCH GAMES</a></header>
-    <main class="campaign-dialog shared-mission-card profile-deletion-page">
-      <h1 data-kt="profileTitle">Delete your Kinetic guest profile</h1>
-      <p data-kt="profileIntro">Request permanent deletion of your profile and its associated data without opening a workshop or installing the app.</p>
-      <p data-kt="profileDevice">Use a device already connected to your profile, or enter a one-time transfer code from an authorized device.</p>
-      <GuestProfileDeletionPage client:only="preact" />
-      <noscript>Enable JavaScript to request deletion, or use the contact option below.</noscript>
-      <h2 data-kt="lostAccess">Lost access to all devices?</h2>
-      <p><span data-kt="contact">Contact</span> <a href={`mailto:${CONTACT}`}>{CONTACT}</a><span data-kt="contactHelp"> for help requesting removal. Never send a session cookie or transfer code by email.</span></p>
+    <main class="campaign-dialog">
+      <h1 data-kt="profileTitle">Kinetic no longer has guest profiles</h1>
+      <p data-kt="profileIntro">All guest profiles and their data were deleted from our servers. Kinetic keeps your progress only in this browser or app.</p>
+      <p data-kt="profileDevice">To remove that progress, clear the site data in your browser or uninstall the app.</p>
+      <p><span data-kt="contact">Contact</span> <a href={`mailto:${CONTACT}`}>{CONTACT}</a><span data-kt="contactHelp"> with any questions.</span></p>
       <a class="kinetic-privacy-link" href="/games/privacy/" data-kt="privacy">Workbench Games privacy policy</a>
     </main>
     <footer><a href="/games/kinetic/" data-kt="openStudio">Open Kinetic Studio</a></footer>

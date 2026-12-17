@@ -8,6 +8,7 @@ import {
 import type { Command } from '../shared/machine-commands.ts';
 import type { LocalRun } from './local-run.ts';
 import { getLevel } from '../shared/machine-levels.ts';
+import { passiveRunEnd } from '../shared/machine-passive-run-end.ts';
 import { terrainFailureCode } from '../shared/machine-terrain-failure-code.ts';
 
 export function advanceLocalRun(run: LocalRun, milliseconds: number) {
@@ -29,7 +30,9 @@ export function advanceLocalRun(run: LocalRun, milliseconds: number) {
       return;
     }
   }
-  const failure = terrainFailureCode(getLevel(run.draft.backup.level), run.live);
+  const level = getLevel(run.draft.backup.level);
+  const failure =
+    terrainFailureCode(level, run.live) ?? (level && passiveRunEnd(run.live, run.draft.backup.design, level, run.tick));
   if (failure) {
     run.phase = 'paused';
     run.terrainNotice = failure;

@@ -1,3 +1,4 @@
+import { dismissContextTools, restoreContextTools } from './context-tool-state.ts';
 import { partEditCopy } from './part-edit-copy.ts';
 import { canEditScene } from './scene-edit-guard.ts';
 import type { EditorState } from './state.ts';
@@ -16,6 +17,7 @@ import { beginRotationDrag } from './rotation-drag.ts';
 import { finishRotationDrag } from './rotation-finish.ts';
 import { beginStretchDrag, finishStretchDrag } from './part-stretch-drag.ts';
 import { selectOnly, selectionCount, toggleSelection } from './selection-state.ts';
+import { touchConnect } from './touch-connection.ts';
 import { selectCanvasPart } from './saved-group-selection.ts';
 
 export function finish(s: EditorState, commit: boolean, reason = partEditCopy().moveCancelled) {
@@ -51,6 +53,7 @@ export function editAtPointer(s: EditorState, e: PointerEvent) {
   const point = world(s, e);
   if (editable && s.placement) place(s, point.x, point.y);
   else if (editable && s.tool === 'link') {
+    if (e.pointerType === 'touch' && touchConnect(s, point)) return;
     const item = hit(s, point.x, point.y);
     if (item) {
       selectOnly(s, item.id);
@@ -58,8 +61,16 @@ export function editAtPointer(s: EditorState, e: PointerEvent) {
       inspector(s);
     }
   } else {
-    const item = hit(s, point.x, point.y);
-    if (!item) return editable ? beginMarquee(s, e) : undefined;
+    const item = hit(s, point.x, point.y, e.pointerType === 'touch');
+    if (!item) {
+      dismissContextTools(s);
+      if (e.pointerType === 'touch') {
+        s.pan = { x: e.clientX - s.ox, y: e.clientY - s.oy };
+        updateToolCursor(s);
+      } else if (editable) beginMarquee(s, e);
+      return;
+    }
+    restoreContextTools(s);
     if (e.shiftKey || selectionCount(s) > 1) s.firstLink = '';
     if (e.shiftKey) {
       toggleSelection(s, item.id);

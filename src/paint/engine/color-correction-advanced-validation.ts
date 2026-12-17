@@ -1,4 +1,4 @@
-import { correctionFields } from './color-correction-schema.js';
+import { correctionNumber as number, correctionFields } from './color-correction-schema.js';
 import { colorBands, curveChannels, gradeZones } from './color-correction-advanced-types.js';
 import type { AdvancedControls, CurvePoint, HslAdjustment, Levels } from './color-correction-advanced-types.js';
 
@@ -7,20 +7,14 @@ function record(value: unknown, keys: readonly string[]): Record<string, unknown
   return value;
 }
 
-function number(value: unknown, low: number, high: number): number {
-  if (typeof value !== 'number' || !Number.isFinite(value) || value < low || value > high)
-    throw new RangeError('Invalid correction value.');
-  return value;
-}
-
 function curve(value: unknown): CurvePoint[] {
-  if (!Array.isArray(value) || value.length < 2 || value.length > 32) throw new RangeError('Invalid curve length.');
+  if (!Array.isArray(value) || value.length < 2 || value.length > 32) throw new RangeError('Invalid correction curve.');
   const points = Array.from(value, (item: unknown) => {
     const point = record(item, ['x', 'y']);
     return { x: number(point.x, 0, 1), y: number(point.y, 0, 1) };
   });
-  if (points[0].x !== 0 || points[points.length - 1].x !== 1) throw new RangeError('Invalid curve endpoints.');
-  if (points.some((point, i) => i > 0 && point.x <= points[i - 1].x)) throw new RangeError('Invalid curve order.');
+  if (points[0].x !== 0 || points[points.length - 1].x !== 1) throw new RangeError('Invalid correction curve.');
+  if (points.some((point, i) => i > 0 && point.x <= points[i - 1].x)) throw new RangeError('Invalid correction curve.');
   return points;
 }
 
@@ -55,8 +49,18 @@ function mapFields<K extends string, T>(value: unknown, keys: readonly K[], pars
 }
 
 export function validateAdvancedControls(value: unknown): AdvancedControls {
-  const item = record(value, ['curves', 'levels', 'mixer', 'grading', 'balance', 'blending']);
+  const keys = ['curves', 'levels', 'mixer', 'grading', 'balance', 'blending'];
+  const styled = Object.hasOwn(value ?? {}, 'photo');
+  if (styled) keys.push('photo');
+  const item = record(value, keys);
+  let photo;
+  if (styled) {
+    const p = record(item.photo, ['mode', 'amount', 'scene']);
+    if (!Number.isInteger(p.mode) || !Number.isInteger(p.scene)) throw new RangeError('Invalid correction value.');
+    photo = { mode: number(p.mode, 0, 4), amount: number(p.amount, 0, 1), scene: number(p.scene, 0, 4) };
+  }
   return {
+    ...(photo ? { photo } : {}),
     curves: mapFields(item.curves, curveChannels, curve),
     levels: levels(item.levels),
     mixer: mapFields(item.mixer, colorBands, (entry) => hsl(entry, false)),

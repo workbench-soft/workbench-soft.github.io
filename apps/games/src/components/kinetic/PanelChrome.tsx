@@ -1,11 +1,15 @@
+import { ContextDockMount } from './ContextDockMount.tsx';
+import { LibraryExpansion } from './LibraryExpansion.tsx';
+import { PanelGrip } from './PanelGrip.tsx';
+import { PanelToggle, panelName } from './PanelToggle.tsx';
 import type { PanelId } from '../../kinetic/panel-model.ts';
 import type { PanelController } from '../../kinetic/panel-controller.ts';
 import { PlacementRailMount } from './PlacementRailMount.tsx';
 import { HistoryMount } from './HistoryMount.tsx';
+import { MissionAttemptMount } from './MissionAttemptMount.tsx';
 import { fill } from '../../kinetic/i18n/define.ts';
 import { partsPanelCopy } from './parts-panel-copy.ts';
 export { panelStyle } from './panel-style.ts';
-
 export type PanelActions = {
   toggle: (id: PanelId) => void;
   close: (id: PanelId) => void;
@@ -13,7 +17,7 @@ export type PanelActions = {
   resizeKey: (id: PanelId, event: KeyboardEvent) => void;
   swipe: (id: PanelId, event: PointerEvent) => void;
 };
-export const panelName = (id: PanelId) => (id === 'library' ? partsPanelCopy().parts : partsPanelCopy().inspector);
+export { panelName } from './PanelToggle.tsx';
 type Props = { id: PanelId; model: PanelController['model']; actions?: PanelActions };
 
 export function PanelHeader({ id, actions, compact = false }: Pick<Props, 'id' | 'actions'> & { compact?: boolean }) {
@@ -21,10 +25,11 @@ export function PanelHeader({ id, actions, compact = false }: Pick<Props, 'id' |
   const t = partsPanelCopy();
   return (
     <div class="panel-header" lang={t.lang}>
-      <div class="panel-grip" aria-hidden="true" onPointerDown={(e) => actions?.swipe(id, e)} />
+      <PanelGrip onSwipe={(event) => actions?.swipe(id, event)} />
       <Heading id={id + '-title'} tabIndex={-1}>
         {id === 'library' ? t.library : t.inspector}
       </Heading>
+      {compact && id === 'library' && <LibraryExpansion />}
       <button
         id={'close-' + id}
         type="button"
@@ -73,21 +78,12 @@ export function PanelControls({ model, actions }: Omit<Props, 'id'>) {
       data-narrow={model.canvasWidth <= 380}
       aria-label={partsPanelCopy().panels}
     >
+      <PanelToggle id="library" model={model} actions={actions} />
       <HistoryMount />
-      {(['library', 'inspector'] as const).map((id) => (
-        <button
-          key={id}
-          id={'toggle-' + id}
-          type="button"
-          aria-controls={id + '-panel'}
-          aria-expanded={model.visible[id]}
-          onClick={() => actions?.toggle(id)}
-        >
-          {id === 'library' && <span aria-hidden="true">＋ </span>}
-          {panelName(id)}
-        </button>
-      ))}
+      <PanelToggle id="inspector" model={model} actions={actions} />
       <PlacementRailMount />
+      <MissionAttemptMount />
+      <ContextDockMount />
     </nav>
   );
 }

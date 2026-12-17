@@ -1,3 +1,4 @@
+import { joinFreeWorkshop } from './kinetic-free-workshop-fixture.ts';
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
 import { connected, until } from './kinetic-smoke-helpers.ts';
@@ -20,7 +21,7 @@ export async function historyNetworkSmoke(source: Page, peers: HistoryWatch[], b
   guest.on('pageerror', (error) => errors.push(error.message));
   faults.unsupported = true;
   try {
-    assert.equal((await guest.goto(source.url()))?.status(), 200);
+    await joinFreeWorkshop(source, guest);
     await connected(guest);
     await until(() => !!watch.states.at(-1)?.history, 'Unsupported-capability peer receives ordinary room state');
     await historySaved(guest);

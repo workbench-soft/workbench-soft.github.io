@@ -14,9 +14,27 @@ Ouvrez une image ou une toile vide. Choisissez pinceau, crayon, gomme, ligne, re
 
 Utilisez rectangle, ellipse, baguette magique ou sélection intelligente du premier plan/arrière-plan par couleur. Remplacez, ajoutez ou soustrayez la sélection ; Shift ajoute et Alt soustrait avec la baguette. Extrayez les pixels sur un calque séparé, déplacez-les ou redimensionnez-les par les poignées. Shift conserve les proportions ; Ctrl/Command redimensionne autour du centre. La sélection n’est pas une reconnaissance sémantique. Le texte raster reste constitué de pixels ; créez un calque de texte pour saisir des caractères. Pas d’OCR ni d’identification automatique de police.
 
+## Sélection intelligente et raccourcis clavier
+
+La sélection intelligente peut reconnaître un objet ou sélectionner les pixels du premier plan. Après une sélection réussie, Paint active automatiquement Move pour permettre de déplacer immédiatement le résultat. Un calque d’objet existant et déverrouillé est sélectionné et rendu déplaçable ; un objet verrouillé reste sélectionné avec une invitation à le déverrouiller.
+
+Le bouton **?** en bas à droite ouvre au-dessus de l’éditeur une aide non modale des raccourcis. Elle répertorie les touches des outils, les commandes d’édition, la navigation sur la toile, les modificateurs de sélection et les indications de l’outil actif. Échap la ferme et rend le focus au bouton d’aide ; un clic à l’extérieur la ferme aussi. Cette aide est séparée du panneau des propriétés et ne réduit pas l’espace de travail.
+
 ## Calques et navigation
 
 Choisissez le calque actif, son ordre, sa visibilité, son verrouillage, son opacité et son mode de fusion. Annulation et rétablissement restaurent l’historique. Le projet conserve les calques ; l’export aplatit le rendu visible. Déplacez la toile depuis la zone vide, avec Espace ou le bouton central. La molette zoome autour du pointeur ou déplace selon le réglage. Ajustement, taille réelle, pincement à deux doigts et flèches de l’outil Main modifient la vue, pas la résolution.
+
+Un indicateur de chargement s’affiche à l’ouverture d’une photo. L’éditeur local ouvre les images dans leur résolution d’origine jusqu’à 50 mégapixels et 16 384 pixels par côté si le navigateur dispose de suffisamment de mémoire, y compris les JPEG du Nikon D850 (8256 × 5504). Le format Nikon RAW (NEF) n’est pas pris en charge ; les limites des espaces partagés restent inchangées.
+
+## Effet miniature
+
+Sélectionnez un calque matriciel visible et déverrouillé dans un projet local. Ouvrez **Effet miniature** dans la barre latérale. Réglez le flou et la bande nette dans la prévisualisation. Désélectionnez la zone avant de lancer le réglage.
+
+## Fluidité
+
+Sélectionnez un calque matriciel visible et déverrouillé dans un projet local, puis ouvrez **Fluidité** dans la barre latérale. Choisissez **Pousser**, **Contracter**, **Dilater** ou **Restaurer**, réglez la taille, l’intensité et le contour du pinceau, puis faites glisser sur l’aperçu. **Afficher l’original** compare le résultat avec le calque. **Appliquer** modifie le calque en une seule étape annulable et **Annuler** le laisse intact.
+
+Quand l’aperçu a le focus, les flèches déplacent le pinceau et Maj l’éloigne davantage. Espace commence et termine un trait, Échap l’annule. Plus, moins et zéro règlent le zoom et ajustent l’image. Fluidité ne fonctionne pas encore dans les salons partagés.
 
 ## Correction automatique des couleurs
 

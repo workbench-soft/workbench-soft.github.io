@@ -71,8 +71,9 @@ export async function handleRoundCommand(ctx: ModeContext, runtime: ModeRuntime,
       worlds[c.participantId] = { design: structuredClone(ctx.session.record.design), rev: c.worldRev };
   }
   if (result !== before) await saveMode(runtime, ctx.storage, result, worlds);
-  if (before.phase === 'playing' && result.phase === 'finished' && result.mode === 'competition')
-    await leaveWorlds(ctx, runtime);
+  const restored = await leaveWorlds(ctx, runtime);
+  if (!restored && cmd.t === 'mode-sync' && result.mode === 'competition' && result.phase === 'finished')
+    ctx.sendState?.(ws);
   if (cmd.t === 'mode-sync' && result === before) await publishMode(ctx, ws);
   else await publishMode(ctx);
 }

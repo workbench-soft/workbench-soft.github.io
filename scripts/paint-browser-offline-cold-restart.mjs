@@ -74,6 +74,11 @@ export async function verifyOfflineColdRestart(chromium) {
         () => document.querySelector('#status').textContent === 'Recent project opened with its edit history.',
       );
       assert.equal(await recentId(page), checkpoint.id, 'Recent reopens the original durable identity');
+      await page.locator('#photoDropHint').waitFor();
+      assert.equal(
+        await page.locator('#viewport').evaluate((element) => getComputedStyle(element).outlineStyle),
+        'dashed',
+      );
       assert.deepEqual(await readAdmissionPixels(page), checkpoint.before, 'checkpoint pixels survive restart');
       await page.locator('#redo').click();
       assert.deepEqual(await readAdmissionPixels(page), checkpoint.later, 'Redo restores the second stroke');

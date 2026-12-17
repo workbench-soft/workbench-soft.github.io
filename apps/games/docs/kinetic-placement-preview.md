@@ -50,9 +50,32 @@ position. Existing grid and mechanical snapping apply to the chosen pose.
 
 The preview uses existing part-schema, inventory and world-position rules.
 It checks raw coordinates before snapping; an out-of-bounds point is not
-silently clamped into the workshop. Existing valid overlaps remain allowed.
-This slice adds no collision prohibition, resized part geometry or new
-physical limits. The room remains the final authority.
+silently clamped into the workshop. Occupied positions reject new planar
+placement and show an unfilled refusal outline. Existing single and rigid-group
+drag, rotation and stretch previews retain the last accepted pose rather than
+rendering a penetrating body. Contact, non-solid sensors, nail pivots (which
+become sensor fixtures in the physics engine), and designed gear/rack engagement
+remain legal. Nearly parallel static ramp ends may also form a shallow seam:
+longitudinal overlap is limited to the smaller thickness or one quarter of
+either length, and facing ends must align within half the smaller thickness
+transversely. Side crossings, coincident ramps and other solid penetrations
+remain blocked. Pre-run overlap diagnostics use the same exception.
+Spatial drag previews use the existing spatial solid
+admission rules. Keyboard steps, precise coordinate edits and numerical shape
+settings use the same solid-body admission check before sending an edit.
+Single-part and group Duplicate and clipboard Paste keep a clear requested position. If
+occupied, a bounded search tries a compact translation before larger offsets of the entire copy;
+this avoids unnecessary growth of repeated duplicate chains toward the world boundary;
+relative positions, turns, depth and links are unchanged. An internally
+intersecting fragment, or a copy without a clear candidate, is refused before
+sending a command. The room also checks `put` commands with
+`allowConcurrentPlacement` against its current geometry, whether the source
+revision matches or is stale. An occupied position creates no revision or
+write; an already accepted command still returns its original receipt.
+The shared `translate-parts` rule also refuses penetrating planar group
+translations before mutating the design, just as spatial translation already
+does. This covers room and local-project commands before terrain socket seating.
+Other authoritative edit paths and run validation remain independent.
 
 Mutation requires Edit phase, an editing participant or local project,
 connection, supported room editing and idle durable storage. Saving, pending,
@@ -97,8 +120,10 @@ transformed overlays. All source, test and acceptance modules stay at most
 `kinetic-placement-preview-smoke.ts` runs in both hosted browser quality and
 exact-source deployed W07 acceptance. It uses native public controls and
 observes real command/receipt/state traffic in a fresh disposable room. Its
-2D/3D test compares keyboard placement with a pointer at an independently
-measured clear DOM region. It also exercises native drag/touch, held-request
+2D/3D test checks that an occupied pointer target refuses placement without
+sending a command, removes the probe through a durable delete, and compares
+keyboard and pointer placement at the same now-clear DOM region. Mouse,
+native drag and touch probes are removed before reusing their placement area. It also exercises native drag/touch, held-request
 confirmation, a newer angle during saving, an actual held speed command with
 placement refusal and recovery, peer-revision touch cancellation,
 running/paused guards, eight viewport sizes, minimum panel width, axe and
@@ -113,8 +138,35 @@ visibility, centre-button access, focus return, axe and an unchanged design
 and edit-command count. Its angle and centre screenshots use the existing
 accessibility artifact and require the same actual visual review.
 
-In a newly chosen blank workshop, confirmed placement returns to selection so
-the user can immediately drag the new object or move it with the arrow keys.
-Keep adding the same type in the free-workshop library enables repeat mode.
-The mode is session-local; a failed edit or a changed preview never clears a
-newer placement intent.
+In missions and free workshops, confirmed placement returns to selection.
+Drag the new part, move it with the arrow keys, or press R to rotate it.
+Keep adding the same type in the free-workshop library enables repeat mode
+for the current editor session. Guided practice retains its lesson behavior.
+A failed placement leaves the preview available to retry. A newer draft or
+selection takes precedence over an earlier confirmation.
+
+On touch, the preview anchors to the finger from the initial contact. Releasing
+on the canvas uses the actual final contact, even if no final move event was
+delivered. Releasing over a control or outside the canvas cancels a captured
+single-part move; a placement retains its draft and inventory for retry.
+The KUX08 first-campaign browser scenario exercises the public campaign menu,
+compact part rail, native touch, durable room state, reload and Undo/Redo.
+On 320×568 and 844×390, the local test uses the initial view. It taps Parts,
+the available ramp and the board. It checks the scene against the controls,
+one saved edit and one unit of stock consumed. Cancelling the next preview
+keeps the remaining stock and the saved revision.
+
+A separate local scenario exercises the actual local campaign route with
+the offline flag emulated, IndexedDB, invalid release and retry, cancellation,
+commit, run controls and reload without a room socket. It checks that an
+unfinished gesture does not save. After the timing samples, Chromium freezes
+the running page and restores it. The test checks that the app pauses once,
+reopens the same checkpoint after reload and resumes without changing the
+saved design. Offline asset delivery and physical devices need separate tests.
+
+The planar canvas owns movement through Pointer Events. It prevents the
+legacy cancelable touchmove default on the canvas only, so Chromium does not
+discard the next native control click after a drag. Pointer movement, release
+and cancellation still use the existing edit pipeline; controls retain
+native click, keyboard and accessibility activation. The first-campaign local
+test requires the first Play tap to enter Running without retry or reload.

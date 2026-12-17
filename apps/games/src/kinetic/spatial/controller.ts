@@ -29,7 +29,9 @@ export function createController(s: EditorState): SpatialController {
       if (!shown) return;
       shown = false;
       finishSpatialPointer(state, false);
-      spatialSession(state).fingers.clear();
+      const session = spatialSession(state);
+      session.fingers.clear();
+      session.ghost = null;
       runtime.hide();
       syncSpatialViewMenu(state, false);
     },

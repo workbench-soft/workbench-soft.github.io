@@ -1,3 +1,4 @@
+import { workshopSocket } from './kinetic-free-workshop-fixture.ts';
 import type { Page } from 'playwright';
 import { recordTrace, type TraceWatch } from './kinetic-trace-observer.ts';
 
@@ -8,7 +9,7 @@ export type TraceFaults = {
 };
 export async function traceRoute(page: Page, watch: TraceWatch) {
   const faults: TraceFaults = { holdRequest: false, holdResponse: false };
-  await page.routeWebSocket(/\/games\/ws\/machine(?:-private)?\/[^/?]+(?:\?.*)?$/, (socket) => {
+  await page.routeWebSocket(workshopSocket, (socket) => {
     const server = socket.connectToServer();
     socket.onMessage((message) => {
       recordTrace(watch, 'sent', message);

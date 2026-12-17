@@ -37,7 +37,10 @@ export function projectOpeningFixture() {
     replaceHistory: effect('history'),
     setName: effect('name'),
     setDraftId: effect('draft'),
-    checkpoint: effect('checkpoint'),
+    checkpoint: vi.fn((..._args: unknown[]) => {
+      calls.push('checkpoint');
+      return true;
+    }),
     status: effect('status'),
     enableReset: effect('enableReset'),
     markSaved: effect('saved'),

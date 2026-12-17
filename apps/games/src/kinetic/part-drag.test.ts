@@ -18,20 +18,20 @@ describe('Authoritative single-part drag', () => {
   it('preserves unrelated snapshots and sends one edit with the original base', () => {
     const s = fixture();
     s.gridStep = 24;
-    movePartDrag(s, { x: 125, y: 114 });
+    movePartDrag(s, { x: 77, y: 114 });
     const previous = s.current.get('a')!;
     const base = { ...s.design.parts[0] };
     s.design.parts[2].x += 10;
     s.current.set('a', { ...base });
     restorePartDrag(s, previous, false);
-    expect(s.current.get('a')).toEqual({ ...base, x: 120, y: 120 });
+    expect(s.current.get('a')).toEqual({ ...base, x: 72, y: 120 });
     finishPartDrag(s, true, 'cancelled');
-    expect(s.send).toHaveBeenCalledExactlyOnceWith({ t: 'edit', base, part: { ...base, x: 120, y: 120 } });
+    expect(s.send).toHaveBeenCalledExactlyOnceWith({ t: 'edit', base, part: { ...base, x: 72, y: 120 } });
   });
 
   it('does not send after remote parameter changes, and restores the newest part', () => {
     const s = fixture();
-    movePartDrag(s, { x: 140, y: 150 });
+    movePartDrag(s, { x: 60, y: 150 });
     s.design.parts[0].driveSpeed = 4;
     finishPartDrag(s, true, 'cancelled');
     expect(s.send).not.toHaveBeenCalled();
@@ -41,7 +41,7 @@ describe('Authoritative single-part drag', () => {
 
   it('never resurrects a remotely deleted part', () => {
     const s = fixture();
-    movePartDrag(s, { x: 140, y: 150 });
+    movePartDrag(s, { x: 60, y: 150 });
     s.design.parts.shift();
     finishPartDrag(s, true, 'cancelled');
     expect(s.send).not.toHaveBeenCalled();
@@ -52,7 +52,7 @@ describe('Authoritative single-part drag', () => {
     'cancels a preview after %s without replacing authoritative live state',
     (reason) => {
       const s = fixture();
-      movePartDrag(s, { x: 140, y: 150 });
+      movePartDrag(s, { x: 60, y: 150 });
       const preview = s.current.get('a');
       s.current.set('a', { ...s.design.parts[0] });
       if (reason === 'selection') selectOnly(s, 'b');
@@ -70,7 +70,7 @@ describe('Authoritative single-part drag', () => {
     const s = fixture(false);
     movePartDrag(s, { x: NaN, y: Infinity });
     expect(s.current.get('a')).toEqual(s.design.parts[0]);
-    movePartDrag(s, { x: 140, y: 150 });
+    movePartDrag(s, { x: 60, y: 150 });
     finishPartDrag(s, true, 'cancelled');
     expect(s.send).toHaveBeenCalledOnce();
     expect(s.current.get('a')).toEqual(s.design.parts[0]);

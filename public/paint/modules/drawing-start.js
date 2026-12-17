@@ -1,6 +1,7 @@
 // Generated from src/paint/engine/drawing-start.ts. Do not edit directly.
 import { strokePressure } from './stroke-pressure.js';
 import { strokeRegion } from './dirty-region.js';
+import { isRetouchKind } from './retouch-stroke.js';
 export function beginDrawingGesture(kind, p, e, axis, mode, settings, ports) {
   const g = {
     kind,
@@ -14,6 +15,7 @@ export function beginDrawingGesture(kind, p, e, axis, mode, settings, ports) {
     color: settings.color,
     opacity: settings.opacity,
     feather: settings.feather,
+    strength: settings.strength ?? 0.5,
     filled: settings.filled,
     pointerId: e.pointerId,
   };
@@ -32,7 +34,20 @@ export function beginDrawingGesture(kind, p, e, axis, mode, settings, ports) {
     g.offset = { x: source.x - p.x, y: source.y - p.y };
     ports.refreshClone();
     ports.cloneDab(p, g);
-  } else if (!ports.isShape(kind)) ports.freehandStroke(p, p, g);
+  } else {
+    if (kind === 'healing') {
+      const source = ports.captureHealing?.();
+      if (!source) throw new Error('Choose a healing source before drawing.');
+      g.offset = { x: source.x - p.x, y: source.y - p.y };
+    }
+    if (!ports.isShape(kind)) {
+      const changed = ports.freehandStroke(p, p, g);
+      if (isRetouchKind(kind)) {
+        g.commitRegion = changed ?? undefined;
+        return;
+      }
+    }
+  }
   g.commitRegion = strokeRegion(p, p, g.width, ports.width, ports.height);
   ports.composite(g.before, kind === 'eraser', g.opacity, g.commitRegion);
 }

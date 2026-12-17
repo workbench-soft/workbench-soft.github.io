@@ -35,14 +35,16 @@ async function seedProjects(page) {
   });
 }
 
-async function abortNextRecentRefresh(page) {
+export async function abortNextRecentRefresh(page) {
   await page.evaluate(() => {
+    window.paintRecentRefreshAborted = false;
     const open = IDBIndex.prototype.openKeyCursor;
     IDBIndex.prototype.openKeyCursor = function (...args) {
       const request = open.apply(this, args);
       const tx = this.objectStore.transaction;
       if (tx.db.name === 'workbench-paint-recovery' && this.objectStore.name === 'drafts' && this.name === 'updated') {
         IDBIndex.prototype.openKeyCursor = open;
+        tx.addEventListener('abort', () => (window.paintRecentRefreshAborted = true), { once: true });
         request.addEventListener('success', () => tx.abort(), { once: true });
       }
       return request;

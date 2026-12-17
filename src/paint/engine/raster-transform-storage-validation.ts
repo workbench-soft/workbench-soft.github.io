@@ -1,6 +1,13 @@
+import { validRasterSize, standardRasterPixels } from './raster-limits.js';
 import type { Candidate } from './raster-transform-storage-types.js';
 
-export function validateRasterSource(source: Candidate, width: number, height: number, recovery: boolean) {
+export function validateRasterSource(
+  source: Candidate,
+  width: number,
+  height: number,
+  recovery: boolean,
+  maxPixels = standardRasterPixels,
+) {
   if (source === undefined) return;
   const b = source?.bounds;
   const sw = source?.width === undefined ? width : source.width;
@@ -9,13 +16,7 @@ export function validateRasterSource(source: Candidate, width: number, height: n
   const png = source?.png;
   if (
     !b ||
-    !Number.isSafeInteger(sw) ||
-    !Number.isSafeInteger(sh) ||
-    sw < 1 ||
-    sh < 1 ||
-    sw > 8192 ||
-    sh > 8192 ||
-    sw * sh > 8000000 ||
+    !validRasterSize(sw, sh, maxPixels) ||
     (source.width === undefined) !== (source.height === undefined) ||
     ![b.x, b.y, b.w, b.h].every(Number.isFinite) ||
     b.x < 0 ||

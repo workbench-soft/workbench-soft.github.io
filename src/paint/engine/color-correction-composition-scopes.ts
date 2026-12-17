@@ -1,3 +1,4 @@
+import { photoMargin } from './color-correction-photo-region.js';
 import { renderCorrectionLayers } from './color-correction-layer-render.js';
 import { validateLayerCorrection } from './color-correction-layer.js';
 import { validateCompositionStack } from './color-correction-composition-stack.js';
@@ -59,6 +60,7 @@ export async function measureCompositionColorScopes(target: CompositionScopeTarg
         },
       },
       view,
+      photoMargin(preceding),
     );
   } finally {
     if (stripCanvas) stripCanvas.width = stripCanvas.height = 0;

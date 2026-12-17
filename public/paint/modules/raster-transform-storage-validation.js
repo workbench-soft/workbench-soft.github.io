@@ -1,5 +1,6 @@
 // Generated from src/paint/engine/raster-transform-storage-validation.ts. Do not edit directly.
-export function validateRasterSource(source, width, height, recovery) {
+import { validRasterSize, standardRasterPixels } from './raster-limits.js';
+export function validateRasterSource(source, width, height, recovery, maxPixels = standardRasterPixels) {
   if (source === undefined) return;
   const b = source?.bounds;
   const sw = source?.width === undefined ? width : source.width;
@@ -8,13 +9,7 @@ export function validateRasterSource(source, width, height, recovery) {
   const png = source?.png;
   if (
     !b ||
-    !Number.isSafeInteger(sw) ||
-    !Number.isSafeInteger(sh) ||
-    sw < 1 ||
-    sh < 1 ||
-    sw > 8192 ||
-    sh > 8192 ||
-    sw * sh > 8000000 ||
+    !validRasterSize(sw, sh, maxPixels) ||
     (source.width === undefined) !== (source.height === undefined) ||
     ![b.x, b.y, b.w, b.h].every(Number.isFinite) ||
     b.x < 0 ||

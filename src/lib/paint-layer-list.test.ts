@@ -46,14 +46,14 @@ describe('Paint layer panel', () => {
         };
       }
     }
-    vi.stubGlobal('document', {
+    const ownerDocument = {
       createElement: () => new ElementMock(),
       get activeElement() {
         return focusState.current;
       },
-    });
+    };
     try {
-      const list = new ElementMock();
+      const list = Object.assign(new ElementMock(), { ownerDocument });
       const render = createLayerList(list as unknown as HTMLElement, {
         busy: () => false,
         toggle: vi.fn(),

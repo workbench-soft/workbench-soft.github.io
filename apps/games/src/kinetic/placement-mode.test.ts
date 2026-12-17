@@ -8,27 +8,28 @@ afterEach(() => {
 });
 
 describe('Local placement preference', () => {
-  it('defaults to repeating in existing projects and does not share choices across editors', () => {
+  it('places one at a time by default and keeps repeat choices local to each workshop editor', () => {
     const a = { room: 'same-room', level: -1 };
     const b = { ...a };
-    expect(repeatPlacement(a)).toBe(true);
-    setRepeatPlacement(a, false);
     expect(repeatPlacement(a)).toBe(false);
-    expect(repeatPlacement(b)).toBe(true);
     setRepeatPlacement(a, true);
     expect(repeatPlacement(a)).toBe(true);
+    expect(repeatPlacement(b)).toBe(false);
+    setRepeatPlacement(a, false);
+    expect(repeatPlacement(a)).toBe(false);
   });
 
-  it('keeps campaign and guided practice placement behavior unchanged', () => {
+  it('uses single placement in guided practice and suspends repeat mode in missions', () => {
     const s = { room: 'practice', level: -1 };
-    setRepeatPlacement(s, false);
     tutorialLibrary.value = { room: s.room, kinds: ['beam'] };
-    expect(repeatPlacement(s)).toBe(true);
-    tutorialLibrary.value = undefined;
-    s.level = 0;
-    expect(repeatPlacement(s)).toBe(true);
-    s.level = -1;
     expect(repeatPlacement(s)).toBe(false);
+    tutorialLibrary.value = undefined;
+    expect(repeatPlacement(s)).toBe(false);
+    setRepeatPlacement(s, true);
+    s.level = 0;
+    expect(repeatPlacement(s)).toBe(false);
+    s.level = -1;
+    expect(repeatPlacement(s)).toBe(true);
   });
 
   it.each(['en', 'ru', 'de', 'fr', 'es', 'zh', 'ja', 'ko', 'nb'])('labels repeat mode in %s', (locale) => {

@@ -18,7 +18,7 @@ const features: Arch['features'] = {
   'Hey Guitar':
     'En Android un modelo de palabras clave de sherpa-onnx tomado de KeepPad oye la frase sin conexión. En el navegador escucha el servicio de voz mientras la página sigue abierta.',
   'MIDI recording':
-    'Un grabador escucha el bus de eventos y guarda cada nota por tick de reloj. Las notas de la propia app llevan una marca, así que la toma las salta.',
+    'Un grabador escucha el bus de eventos y guarda cada nota por tick de reloj. Las notas de la propia app llevan una marca, así que la toma las salta. El botón de guitarra inicia directamente el flujo existente de grabación de acordes por micrófono.',
   Looper:
     'Cada uno de los 8 canales graba desde el bus con el reloj del Worker. Los loops se redondean a compases enteros y suenan a tempo.',
   Quantize:
@@ -28,7 +28,7 @@ const features: Arch['features'] = {
   'Tab view':
     'Un módulo de diseño pasa las notas de una pista a trastes sobre cuerdas. Konva dibuja los compases y sigue el cabezal común.',
   'Chord sheet':
-    'El Worker trae las letras de sitios de acordes y de letras, pues bloquean las llamadas del navegador. La app pasa sus acordes al tono de la canción y cuadra cada línea en el tiempo.',
+    'El Worker trae las letras de sitios de acordes y de letras, pues bloquean las llamadas del navegador. La app pasa sus acordes al tono de la canción y cuadra cada línea en el tiempo. Para grabaciones de estudio conocidas, el servidor comprueba artista, título, álbum, duración y marcas de tiempo antes de la búsqueda habitual. El cliente actualiza las letras obtenidas anteriormente de forma automática y conserva las ediciones personales. En las tablaturas de fingerstyle, la melodía aguda de la guitarra puede situar cada cambio en la sílaba cantada.',
   'Song upload':
     'Unos lectores pasan los archivos Guitar Pro y MIDI a notas en el navegador. Un archivo de audio busca su canción por el nombre, o unos modelos ONNX oyen sus acordes en el dispositivo.',
   'Find a song online':
@@ -41,6 +41,8 @@ const features: Arch['features'] = {
     'Cada instrumento entra en un bus de Web Audio con reverb de convolución y delay con realimentación. Un deslizador cambia el bus en vivo sin recargar el instrumento.',
   'MIDI export':
     'La biblioteca midi-writer-js escribe las notas cargadas en un archivo MIDI. Un módulo de Guitar Pro guarda las mismas notas en un archivo Guitar Pro.',
+  'Free and Pro':
+    'Toca las canciones incluidas, lee letras y tablaturas y usa el afinador gratis. La aplicación web ofrece todas las funciones.',
   'Guitar Upscale Pro':
     'Cada build lleva cada función. La app de Android oculta las funciones Pro hasta que Google Play Billing en el teléfono confirma la compra.',
   'Install and offline':
@@ -50,7 +52,7 @@ const features: Arch['features'] = {
   'Screen layout':
     'Los componentes de React flotan sobre el lienzo del mástil a pantalla completa. Un ajuste pone los acordes a la izquierda o a la derecha.',
   'Play panel':
-    'Un reproductor recorre la línea de notas con el reloj del Worker y manda cada nota al bus. El panel de acordes toma sus posiciones de los workers de búsqueda.',
+    'Un reproductor recorre la línea de notas con el reloj del Worker y manda cada nota al bus. El panel de acordes toma sus posiciones de los workers de búsqueda. El control de volumen compartido de React abre un panel emergente de MUI anclado al botón; el deslizador y el silencio actualizan el volumen de reproducción en Redux. Un estado temporal de React oculta los diagramas y controles secundarios en vertical sin cambiar el estado de la canción. Los plugins nativos de Capacitor solicitan la orientación; en la web depende del navegador. En horizontal y a pantalla completa, los controles secundarios se muestran a petición y se conserva el mismo controlador de reproducción. Giro automático permite todas las orientaciones compatibles del sensor y sigue el área de visualización para elegir el diseño vertical u horizontal. Mantén pulsado el botón de orientación en las letras a pantalla completa para elegir Giro automático, Horizontal o Vertical.',
   'Easy and Pro mode':
     'Un filtro del reproductor deja solo los acordes mientras Easy está activo. Una canción sin acordes suena entera.',
   'Song links':

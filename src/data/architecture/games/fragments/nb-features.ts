@@ -23,13 +23,15 @@ const features: Arch['features'] = {
   'Kinetic first-run choices':
     'Oppstartsvalget åpner øving, kampanje eller et privat redigerbart verksted. Direkte lenker hopper over valget; mislykket opprettelse bevarer forrige design.',
   'Kinetic sound mixer':
-    'Den lokale lydtilstanden skiller hovedvolum, effekter og musikk. Pause, tilbakestilling, frakobling og overgang til bakgrunnen frigjør aktive lyder.',
+    'Hver av de fem kampanjene har sin egen spilleliste fra 48 innspillinger. Menyen og det frie verkstedet beholder spillelistene sine. Noteknappen og glidebryteren demper eller justerer musikken.',
   'Kinetic friction clutches':
     'Fysikkmotoren begrenser overført dreiemoment per rem ved koblingsakselen. Overbelastning tillater sluring, og frakobling fjerner koblingen.',
   'Kinetic mechanical parts':
     'Kollisjonsformene i Planck definerer åpningene, og leddene begrenser bevegelsen til fjærbufferne.',
   'Kinetic saved part groups':
     'Tegningen lagrer gruppene sammen med deler og koblinger. Gruppeendringer inngår i historikken i det delte rommet.',
+  'Kinetic 2D and 3D worlds':
+    'Menyen oppretter en tegning i valgt romtype. Merkene leser oppdragsdata eller aktiv tegning; kopierings-API-et bruker riktig skjemaversjon. Aksehåndtakene projiserer pekerstrålen på én verdensakse og gjenbruker validert flytting og angre. En nedtelling med faste simuleringstrinn styrer romlige tidsreleer; øyeblikksbilde v3 gjenoppretter gjenværende trinn. SET/RESET-låsen gjenbruker det lagrede aktivitetsflagget og SET-kilden. Pulsknappen lagrer gjenværende trinn i delens bryterbyte. Kontaktlasten fra Rapier bestemmer friksjonen på den orienterte båndflaten. Øyeblikksbildet lagrer registerets neste verdi sammen med den gjeldende utgangen. Øyeblikksbilde v4 gjenoppretter klokkefasen og kretsminnet. Signaler styrer vinkelhastigheten til støttede motorer rundt deres lokale aksel. Kontaktfilteret i Rapier følger den merkede hylleflaten. Stråler fra Rapier oppdaterer de optiske mottakerne for neste kretstrinn. Signalstyrte rotorer bruker dreiemomentgrensen i rotasjonsleddet. Romlige overføringer kontrollerer at akslene er parallelle og i samme plan, og overfører dreiemoment etter forholdet mellom radiene.',
 };
 
 export default features;

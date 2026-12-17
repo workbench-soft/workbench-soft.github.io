@@ -1,0 +1,72 @@
+@import './mission-attempt-feedback.css';
+
+.mission-attempt {
+  --attempt-tone: var(--wbs-color-danger, #ffb5b5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 0 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--attempt-tone);
+  border-radius: 8px;
+  background: var(--wbs-color-raised, #192b3d);
+  color: var(--attempt-tone);
+  font-size: 1rem;
+  line-height: 1.43;
+  font-weight: 700;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.mission-attempt[data-result='won'] {
+  --attempt-tone: var(--wbs-color-success, #a9f3ba);
+}
+
+.mission-attempt-icon {
+  position: relative;
+  flex: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mission-attempt[data-result='won'] .mission-attempt-icon::before,
+  .mission-attempt[data-result='won'] .mission-attempt-icon::after {
+    position: absolute;
+    inset: 0;
+    content: '✦';
+    opacity: 0;
+    pointer-events: none;
+    animation: mission-sparkle 850ms ease-out 2;
+  }
+
+  .mission-attempt-icon::before {
+    --sparkle-x: -1rem;
+  }
+
+  .mission-attempt-icon::after {
+    --sparkle-x: 1rem;
+  }
+}
+
+@keyframes mission-sparkle {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--sparkle-x), -0.75rem) scale(0.75);
+  }
+}
+
+@media (forced-colors: active) {
+  #mission-attempt-announcement:not(:empty),
+  .mission-attempt {
+    background: Canvas;
+    color: CanvasText;
+    border-color: CanvasText;
+  }
+}

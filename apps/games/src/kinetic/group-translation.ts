@@ -7,6 +7,7 @@ import { supportsGroupEdits } from './revision-sync.ts';
 import { updateFeedback } from './feedback-ui.ts';
 import { canEditScene } from './scene-edit-guard.ts';
 import { groupActionCopy } from './group-action-copy.ts';
+import { constructionNotice } from './planar-placement-guard.ts';
 
 type GroupState = SelectionState &
   Pick<EditorState, 'design' | 'connected' | 'running' | 'member'> &
@@ -48,5 +49,11 @@ export function translateSelection(s: EditorState, dx: number, dy: number): bool
   const bases = selectedBases(s);
   const delta = groupDelta(bases, dx, dy);
   if (!delta.dx && !delta.dy) return false;
+  const moving = bases.map((part) => ({ ...part, x: part.x + delta.dx, y: part.y + delta.dy }));
+  const blocked = constructionNotice(s, moving);
+  if (blocked) {
+    updateFeedback('notice', blocked);
+    return false;
+  }
   return s.send({ t: 'translate-parts', bases, ...delta });
 }

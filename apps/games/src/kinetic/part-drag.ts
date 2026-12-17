@@ -1,3 +1,4 @@
+import { canPreviewPlanar } from './planar-placement-guard.ts';
 import { partEditCopy } from './part-edit-copy.ts';
 import { canEditScene } from './scene-edit-guard.ts';
 import type { EditorState } from './state.ts';
@@ -32,7 +33,8 @@ export function movePartDrag(s: EditorState, point: { x: number; y: number }) {
   if (!part) return;
   const target = { x: s.drag.x + point.x - s.drag.startX, y: s.drag.y + point.y - s.drag.startY };
   const snap = placementSnap(s, { ...part, ...target });
-  Object.assign(part, { x: snap.x, y: snap.y });
+  const next = { ...part, x: snap.x, y: snap.y };
+  if (isPart(next) && canPreviewPlanar(s, [next])) Object.assign(part, { x: next.x, y: next.y });
 }
 
 function restoreBase(s: EditorState, id: string, base: Part | null | undefined) {
@@ -58,7 +60,11 @@ export function finishPartDrag(s: EditorState, commit: boolean, reason: string) 
     updateFeedback('notice', partEditCopy().moveBounds);
     return;
   }
-  if (samePose(drag.base, next) || !s.send({ t: 'edit', base: drag.base, part: next })) {
+  if (
+    !canPreviewPlanar(s, [next]) ||
+    samePose(drag.base, next) ||
+    !s.send({ t: 'edit', base: drag.base, part: next })
+  ) {
     restoreBase(s, drag.id, base);
     return;
   }
@@ -70,7 +76,13 @@ export function finishPartDrag(s: EditorState, commit: boolean, reason: string) 
 // Full snapshots already replaced the preview; cancellation must not restore stale poses.
 export function restorePartDrag(s: EditorState, previous: Part | undefined | null, replaced: boolean) {
   if (!s.drag) return;
-  if (!replaced && previous?.id === s.drag.id && isPart(previous) && canContinue(s, currentBase(s))) {
+  if (
+    !replaced &&
+    previous?.id === s.drag.id &&
+    isPart(previous) &&
+    canContinue(s, currentBase(s)) &&
+    canPreviewPlanar(s, [previous])
+  ) {
     s.current.set(previous.id, previous);
     return;
   }

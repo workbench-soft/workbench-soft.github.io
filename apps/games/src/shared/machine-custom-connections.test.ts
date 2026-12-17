@@ -6,8 +6,7 @@ import { playerChallengeFromDraft } from './machine-custom-player.ts';
 import { decodePlayerChallenge } from './machine-custom-player-import.ts';
 import { runPlayerAttempt } from './machine-custom-player-attempt.ts';
 import { createPlayerAttempt, decodePlayerAttempt } from './machine-custom-attempt-record.ts';
-import { remixCustomMission } from './machine-custom-remix.ts';
-import { connectionUse, customLinks } from './machine-custom-connections.ts';
+import { customLinks } from './machine-custom-connections.ts';
 import { part } from './machine-puzzle-builder.ts';
 import type { Link } from './machine.ts';
 
@@ -85,11 +84,7 @@ describe('W12 custom mission connection budgets', () => {
     expect(Object.keys(createPlayerAttempt(challenge, []))).toEqual(['schemaVersion', 'kind', 'challenge', 'placed']);
   });
 
-  it('carries connections into a private remix and counts each kind', () => {
-    const challenge = playerChallengeFromDraft(createCustomDraft(design(), options));
-    const remix = remixCustomMission(challenge, 'a'.repeat(64), [mount], [weldWire]);
-    expect(connectionUse(remix.design.links)).toEqual({ welds: 1 });
-    expect(createCustomDraft(remix.design, remix.options).solutionWires).toEqual([['solution-2', 'challenge-1']]);
+  it('rejects a connection over the budget', () => {
     expect(() => customLinks(design().parts, [['mount', 'plank']], {})).toThrow('custom-objective:connectionBudget');
   });
 });

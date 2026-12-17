@@ -1,3 +1,4 @@
+import { photoMargin } from './color-correction-photo-region.js';
 import { correctionMaskTile } from './color-correction-mask-tiles.js';
 import { renderCorrectionRecordTile } from './color-correction-stack-render.js';
 import { validateCorrectionStack, type CorrectionRecord } from './color-correction-stack.js';
@@ -44,5 +45,6 @@ export async function measureLayerColorScopes(target: LayerScopeTarget, view: Sc
       },
     },
     view,
+    photoMargin(preceding),
   );
 }

@@ -21,7 +21,7 @@
         "features": [
           {
             "name": "Coffee guide",
-            "text": "Cappuccino with chocolate and latte hearts, tulips and leaves, for 1 or 2 cups. Painted steps, timers and saved ticks guide each drink. Cup angle and jug height appear on pour steps. Circle and heart steps have muted loop videos; the other 33 scenes have pictures."
+            "text": "Cappuccino with chocolate and latte hearts, tulips and leaves, for 1 or 2 cups. Painted steps, timers and saved ticks guide each drink. Cup angle and jug height appear on pour steps. Circle and heart steps have muted loop videos; the other 33 scenes have pictures. On native devices, each timer gives at most one haptic signal per start: success when the target window is first observed, or a warning if a delayed update skips past it. The web guide keeps its visual and accessible phase status."
           },
           {
             "name": "Releases and updates",
@@ -105,7 +105,7 @@
           },
           {
             "name": "Organize",
-            "text": "Step cards sort the photos on the phone, move them to dated folders on the NAS and free up the phone."
+            "text": "Step cards sort the photos on the phone, move them to dated folders on the NAS and free up the phone. On Android, the sort and transfer cards show the active step, file count and final result, with a fresh phone scan before transfer."
           },
           {
             "name": "Import from Google Photos",
@@ -113,7 +113,7 @@
           },
           {
             "name": "Sort picked photos on the NAS",
-            "text": "Picked NAS files get their dated name and folder, on the NAS and in the index at once."
+            "text": "Picked NAS files get their dated name and folder, on the NAS and in the index at once. The review shows old paths in red and new paths in green. While sorting, the Organize card names the source folders. Sorting a month combines folders such as 2025/5 and 2025/05 under 2025/05."
           },
           {
             "name": "Viewer",
@@ -217,7 +217,7 @@
           },
           {
             "name": "Duplicates on the NAS",
-            "text": "Pairs with the same capture time and size, side by side, to drop the extra copy."
+            "text": "Pairs with the same capture time and size, side by side, to drop the extra copy. Each pair shows both full paths. The kept file is marked green and the copy to delete red, in both the list and the full-size viewer."
           },
           {
             "name": "Updates",
@@ -460,7 +460,7 @@
           },
           {
             "name": "Mini",
-            "text": "A tilt shift toy look in photos and videos, with the blur in the live preview."
+            "text": "Tap to place a sharp strip across a photo or video. The picture gradually softens above and below it for a miniature effect."
           },
           {
             "name": "Macro",
@@ -616,7 +616,7 @@
           },
           {
             "name": "Tuner",
-            "text": "Listens through the microphone, with a dial that grows with the window."
+            "text": "Listens through the microphone, with a dial that grows with the window. The same tuner is built into GuitarUp and is also available as the separate full-screen GuitarUp Tuner app on iPhone and Android."
           },
           {
             "name": "Chords",
@@ -640,7 +640,7 @@
           },
           {
             "name": "MIDI recording",
-            "text": "Records the notes and chords you play. Notes the app plays back stay out of the take."
+            "text": "Records the notes and chords you play. Notes the app plays back stay out of the take. Tap the dedicated guitar button near the playback controls to record a real guitar through the microphone and recognize chords when you stop."
           },
           {
             "name": "Looper",
@@ -660,11 +660,11 @@
           },
           {
             "name": "Chord sheet",
-            "text": "Chord names in bars that light up with the song. Paste words with chords, and they line up with the song."
+            "text": "Chord names in bars that light up with the song. Paste words with chords, and they line up with the song. When a matching studio recording is known, available timed lyrics take priority; the displayed chords follow the playing tab. In fingerstyle tabs, the upper guitar melody can guide where each change falls on a sung syllable."
           },
           {
             "name": "Song upload",
-            "text": "Guitar Pro and MIDI files join your song list. An MP3 finds its song online, with the chords."
+            "text": "Guitar Pro and MIDI files join your song list. MIDI files with changing tempo maps preserve note timing when imported by normalizing to a duration-weighted average playback tempo. An MP3 finds its song online, with the chords."
           },
           {
             "name": "Find a song online",
@@ -687,12 +687,16 @@
             "text": "Files download, or go out through the share sheet."
           },
           {
+            "name": "Free and Pro",
+            "text": "Play built-in songs, read lyrics and tabs, and use the tuner for free. The web app opens every feature."
+          },
+          {
             "name": "Guitar Upscale Pro",
             "text": "One Google Play purchase unlocks recording, the looper, song upload and search, and skins in the Android app, and removes ads. Every feature is open on the web."
           },
           {
             "name": "Install and offline",
-            "text": "A PWA that opens full screen in landscape. The Android APK updates itself."
+            "text": "A PWA that opens full screen and supports portrait lyrics and landscape playing. The Android APK updates itself."
           },
           {
             "name": "iPhone app",
@@ -704,7 +708,7 @@
           },
           {
             "name": "Play panel",
-            "text": "Plays what is loaded, steps through it, shuffles songs and saves them. Swipe left on the current chord panel for the next chord, or right for the previous chord on a touch screen. The chord panel shows a fingering diagram above each chord. A ?song= link, or another app such as Lumiere Player, opens a song."
+            "text": "Plays what is loaded, steps through it, shuffles songs and saves them. Swipe left on the current chord panel for the next chord, or right for the previous chord on a touch screen. The chord panel shows a fingering diagram above each chord. A ?song= link, or another app such as Lumiere Player, opens a song. Tap the volume button to open a vertical slider with mute and close controls. Switch between portrait lyrics and landscape chord diagrams without restarting the song. Landscape keeps the essential playback buttons visible, with more controls one tap away. Choose Auto rotate in fullscreen lyrics to follow the screen orientation, including upside down where supported. Hold the orientation button in fullscreen lyrics to choose Auto rotate, Landscape or Portrait."
           },
           {
             "name": "Easy and Pro mode",
@@ -1367,7 +1371,7 @@
         "features": [
           {
             "name": "Direct folder browsing and playback",
-            "text": "Opens straight into a tree of the phone, USB and NAS folders, and plays a file with no setup or scan. The current file stays highlighted as you browse. Opening a file from Explorer or Finder expands its folders and scrolls to it. Playing in the music bar returns to the current song. Each different song starting opens its folders and scrolls to its row. Pause and resume keep the scroll position."
+            "text": "Opens straight into a tree of the phone, USB and NAS folders, and plays a file with no setup or scan. The current file stays highlighted as you browse. Opening a file from Explorer or Finder expands its folders and scrolls to it. Playing in the music bar returns to the current song. Each different song starting opens its folders and scrolls to its row. Pause and resume keep the scroll position. In the next release, Settings can collapse the file tree to its source roots and restore the previously expanded folders, even after a restart. Playback continues; automatic song reveals are paused until restoration. In the next release, locating the current song refreshes an outdated file list when necessary. On iPhone, the Music screen also shows an opened song outside the library and can jump to it without restarting playback."
           },
           {
             "name": "Optional library setup and NAS finder",
@@ -1383,7 +1387,7 @@
           },
           {
             "name": "Controls",
-            "text": "Skip 10 or 30 seconds, change speed, shuffle and repeat."
+            "text": "The audiobook player has labelled 5, 10 and 30 second seek controls, separate chapter Previous/Next buttons and previous/next book actions. Chapter and book changes require confirmation; time jumps are immediate. Playback speed, shuffle, repeat and local player volume persist separately from system volume. Audiobook chapter lists also show the book cover faintly behind the rows, fixed while chapters change and hidden when artwork is unavailable."
           },
           {
             "name": "Updates",
@@ -1403,7 +1407,7 @@
           },
           {
             "name": "Panel buttons",
-            "text": "Compact controls leave more of the film visible. Secondary actions sit in …, with saved pins and button order. Down moves through wrapped rows and hides controls from the bottom row."
+            "text": "Compact controls leave more of the film visible. Secondary actions sit in …, with saved pins and button order. Down moves through wrapped rows and hides controls from the bottom row. The popup opens next to its button and closes with X, Back/Escape or a click or tap outside. It lists only actions absent from the toolbar; pinning a button removes it from the popup, and unpinning returns it. While the film controls are hidden, press the remote’s OK button or Enter to pause or resume. The on-screen Back button appears with the paused controls. Use it or the remote’s Back button to return to the list."
           },
           {
             "name": "Sponsor skip",
@@ -1423,7 +1427,7 @@
           },
           {
             "name": "Music player",
-            "text": "Artists and Songs sit on the home screen beside the drives. The player bar stays on each screen but video, with breadcrumbs and artist sort. Live tracks are skipped, on by default."
+            "text": "Artists and Songs sit on the home screen beside the drives. The player bar stays on each screen but video, with breadcrumbs and artist sort. Live tracks are skipped, on by default. On Android, music pauses during detected microphone capture and resumes after capture and transient audio focus loss clear, unless you paused it yourself."
           },
           {
             "name": "MusicBrainz and YouTube",
@@ -1431,7 +1435,7 @@
           },
           {
             "name": "Audiobooks",
-            "text": "Book folders by author, each book with its cover and progress. A book starts where it stopped, a little earlier after a pause. A wrong skip back to a chapter goes on where it left off."
+            "text": "Each book opens in a dedicated player with its cover, chapter list and whole-book progress. Embedded chapter markers are used when available; otherwise each audio file is a chapter. The chapter timeline seeks within the current chapter; the whole-book bar is read-only progress. Previous/next chapter and book changes require confirmation, and playback resumes from the saved place. On Android and Google TV, late chapter markers update the list without restarting playback. On Android, Google TV, webOS and desktop, the single current chapter row does not rewind the book when selected."
           },
           {
             "name": "Video library",
@@ -1499,11 +1503,23 @@
           },
           {
             "name": "Four home destinations and a content filter",
-            "text": "Recent / Continue, Liked, Devices and Library stay visible. Filter each independently by films, series, cartoons, music or audiobooks; Back from a home root returns to Recent."
+            "text": "Recent / Continue, Liked, Devices and Library stay visible. Filter each independently by films, series, cartoons, music or audiobooks; Back from a home root returns to Recent. The destination and content-type selectors are separate outlined controls with visible space between them."
           },
           {
             "name": "Headset seeking",
-            "text": "Bluetooth Next and Previous switch tracks in music and seek in films and audiobooks. Auto seeks 5 seconds per tap and accelerates supported holds. Choose Auto, 5, 10 or 30 seconds directly in More actions."
+            "text": "Bluetooth and system Next/Previous switch songs once per press during music, and seek within the current audiobook or film. Explicit Fast Forward/Rewind always seek. Auto seeks 5 seconds per tap and accelerates supported holds. Choose Auto, 5, 10 or 30 seconds directly in More actions."
+          },
+          {
+            "name": "List item context menus",
+            "text": "Open More actions on a media row, or use right-click, touch hold or Shift+F10. Play uses the row’s normal playback action. Properties shows the selected file’s location, and Copy file path is available where supported. Music rows add queue and like actions; folder rows keep Play all and Shuffle, and recent entries can be removed from history without deleting the file. On Windows and macOS, Show in file manager opens the selected file in Explorer or Finder."
+          },
+          {
+            "name": "Windows notification area",
+            "text": "The Lumiere icon stays in the Windows notification area when the window closes, so playback continues. Clicking the icon toggles playback; its menu reopens the window or quits the app. If Windows hides the icon in the overflow, drag it beside the clock."
+          },
+          {
+            "name": "iPhone app",
+            "text": "Lumiere runs on iPhone with iOS 17 or newer. Its Films, Music and Audiobooks tabs browse local media in the app’s Files folder and folders added through Files. Playback resumes saved positions, supports lock-screen controls, and includes voice commands and opt-in Hey Lumi; Pro keeps voice enabled after seven free days."
           }
         ]
       }
@@ -1953,7 +1969,7 @@
           },
           {
             "name": "Kinetic sound mixer",
-            "text": "Adjust master, effects and music levels independently, with a quiet preview and audio retry. Sound starts muted, waits for a gesture and remains local to each player."
+            "text": "Each of the five campaigns has its own rotating playlist from 48 recordings. The menu and free workshop retain their playlists. Use the note button or slider to mute or adjust music."
           },
           {
             "name": "Kinetic friction clutches",
@@ -1966,6 +1982,10 @@
           {
             "name": "Kinetic saved part groups",
             "text": "Right-click selected parts to group or ungroup them. Move the group together or edit one member at a time. Groups stay with the saved workshop."
+          },
+          {
+            "name": "Kinetic 2D and 3D worlds",
+            "text": "Choose a separate 2D or 3D sandbox. Mission and campaign badges identify the physics mode; Into the Depth contains only spatial missions. Drag the X, Y or Z handle on a selected 3D part to move it along one axis. Wire fixed or adjustable delay relays in 3D; simulation snapshots preserve the countdown. SET/RESET latches hold the set output until reset. A pulse button emits six high ticks per press and preserves queued pulses in snapshots. Conveyors carry cargo in 3D and follow the rotation of the belt. Tick registers delay a signal by one simulation tick. Clock and memory circuits use the same fixed-step timing in 3D. Wire supported motor wheels and fields to control them in 3D. Rotate a one-way shelf to choose the side that supports cargo. Wire a laser and optical receivers in 3D. Wire spatial motor gears and pulleys to drive their axles. Mesh gears and connect open belts on parallel axles in 3D. Signal-controlled clutches engage and release belts. Light and heavy friction clutches slip under overload. Impact panels and weighted rocker switches signal when a load tips their long arm in 3D."
           }
         ]
       }
@@ -2174,7 +2194,7 @@
           },
           {
             "name": "Go on with a word",
-            "text": "Letters typed onto a word count as the rest of that word, in its language."
+            "text": "Letters typed onto a word count as the rest of that word, in its language. On Windows, Langflip also recovers it if a dynamic editor rebuilds its input while you type, confirming it against the text before the caret."
           },
           {
             "name": "The app icon",
@@ -3147,7 +3167,7 @@
           },
           {
             "name": "Song catalog",
-            "text": "Each Suno song is a folder with its takes, lyrics and cover. One player plays any take. A song page shows its steps Takes, Lyrics, Art and video and Release, with the next one marked. Jobs show their steps and the time left. MP3 Upscaler is embedded in Takes: batch restoration and cleanup, mastering, reference matching, steady tempo, progress and Stop, with FLAC and MP3 exports and an A/B player."
+            "text": "Each Suno song is a folder with its takes, lyrics and cover. One player plays any take. A song page shows its steps Takes, Lyrics, Art and video and Release, with the next one marked. Jobs show their steps and the time left. MP3 Upscaler is embedded in Takes: batch restoration and cleanup, mastering, reference matching, steady tempo, progress and Stop, with FLAC and MP3 exports and an A/B player. New song drafts can start from an idea and optional reference, then use a saved or AI-suggested style. The lyric review groups bilingual findings by category and severity and jumps to exact lines. Check all resumes interrupted runs and rechecks missing or outdated reports. Patterns also counts repeated words, openings, titles, phrases and songs over 60% alike without AI; saved bilingual reviews add overused rhymes, motifs, moods and the ten lowest-scored songs. New drafts and fixes receive a language-specific avoid list of up to 40 overused words, rhymes and phrases."
           },
           {
             "name": "Albums and the refrain mix video",

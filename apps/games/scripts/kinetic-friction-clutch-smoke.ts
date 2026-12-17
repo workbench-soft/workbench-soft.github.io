@@ -1,3 +1,4 @@
+import { openMissionTransitionWorkshop, joinFreeWorkshop } from './kinetic-free-workshop-fixture.ts';
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
 import { selectPart } from './kinetic-panel-smoke-support.ts';
@@ -11,9 +12,9 @@ export async function frictionClutchSmoke(a: Page, b: Page) {
   const originals = [a.url(), b.url()];
   const watch = watchClutch(b);
   try {
-    await a.goto(new URL('/games/kinetic/?new=1', a.url()).toString());
+    await openMissionTransitionWorkshop(a, a.url());
     await connected(a);
-    await b.goto(a.url());
+    await joinFreeWorkshop(a, b);
     await connected(b);
     const { drive, clutch, receiver, source } = await clutchFixture(a, b);
     await selectPart(a, clutch);

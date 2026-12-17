@@ -18,7 +18,7 @@ const features: Arch['features'] = {
   'Hey Guitar':
     'On Android a sherpa-onnx keyword model from KeepPad hears the phrase offline. In the browser the browser speech service listens while the page is open.',
   'MIDI recording':
-    'A recorder listens to the event bus and files each note by clock tick. Notes the app plays carry a mark, so the take skips them.',
+    'A recorder listens to the event bus and files each note by clock tick. Notes the app plays carry a mark, so the take skips them. The dedicated guitar button starts the existing microphone chord recording workflow directly.',
   Looper:
     'Each of up to 8 channels records from the event bus on the Worker clock. Loops round to whole bars and play in time.',
   Quantize:
@@ -28,7 +28,7 @@ const features: Arch['features'] = {
   'Tab view':
     'A layout module turns the notes of one track into frets on strings. Konva draws the bars and follows the shared playhead.',
   'Chord sheet':
-    'The Worker fetches the words from chord and lyrics sites, since they block browser calls. The app moves their chords to the song key and times each line to the song.',
+    'The Worker fetches the words from chord and lyrics sites, since they block browser calls. The app moves their chords to the song key and times each line to the song. For known studio recordings, the server checks artist, title, album, duration and timestamps before the usual search. The client refreshes old automatic lyrics but preserves personal edits. In fingerstyle tabs, the upper guitar melody can guide where each change falls on a sung syllable.',
   'Song upload':
     'Readers turn Guitar Pro and MIDI files into notes in the browser. An audio file searches the song sites by name, or ONNX models hear its chords on the device.',
   'Find a song online':
@@ -41,6 +41,8 @@ const features: Arch['features'] = {
     'Each instrument feeds one Web Audio bus with a convolver reverb and a feedback delay. A slider changes the bus live with no instrument reload.',
   'MIDI export':
     'The midi-writer-js library writes the loaded notes as a MIDI file. A Guitar Pro writer saves the same notes as a Guitar Pro file.',
+  'Free and Pro':
+    'Play built-in songs, read lyrics and tabs, and use the tuner for free. The web app opens every feature.',
   'Guitar Upscale Pro':
     'Each build carries every feature. The Android app hides the Pro ones until Google Play Billing on the phone reports the purchase.',
   'Install and offline':
@@ -50,7 +52,7 @@ const features: Arch['features'] = {
   'Screen layout':
     'React components float over the full screen fretboard canvas. A setting moves the chords to the left or the right side.',
   'Play panel':
-    'A player steps through the note timeline on the Worker clock and sends each note to the bus. The chord panel takes its grips from the chord shape workers.',
+    'A player steps through the note timeline on the Worker clock and sends each note to the bus. The chord panel takes its grips from the chord shape workers. The shared React volume control opens an anchored MUI popover; its slider and mute action update the playback volume in Redux. A transient React layout flag hides grip diagrams and secondary transport controls in portrait while preserving the shared song state. Native Capacitor plugins request orientation; web locking is best-effort. In fullscreen landscape, the player reveals secondary controls on demand and keeps the same playback controller mounted. Auto rotate requests all sensor orientations where supported and follows the viewport to select the portrait or landscape layout. Hold the orientation button in fullscreen lyrics to choose Auto rotate, Landscape or Portrait.',
   'Easy and Pro mode':
     'A filter in the player keeps only the chord events while Easy is on. A song without chords plays whole.',
   'Song links':

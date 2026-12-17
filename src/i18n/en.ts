@@ -34,7 +34,7 @@ export const en = {
     title: 'Free online tools',
     intro: 'Useful browser tools from Workbench Soft. No installation required.',
     paintDescription:
-      'Draw and retouch images with brushes, shapes, selections, a magic wand and a feathered clone stamp. Your images stay on your device.',
+      'Draw and retouch images with brushes, shapes, selections, a magic wand and a feathered clone stamp. Your images stay on your device. Optional floating-dialog controls load only when needed. Local photos up to 50 MP, including Nikon D850 JPEGs.',
     openPaint: 'Open Paint',
   },
   hero: {

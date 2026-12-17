@@ -5,7 +5,7 @@ import type { SignalNode } from './machine-signal-order.ts';
 
 // Observe the connected inputs actually available to a node at evaluation time.
 // This is not a claim that every high input caused its output to become high.
-export function signalReadRecorder(items: Body[], nodes: SignalNode[]) {
+export function signalReadRecorder(items: Body[], nodes: SignalNode<{ model: Body }>[]) {
   const inputs = new Map<string, { source: Body; port: 'signal-in' | 'set' | 'reset' }[]>();
   for (const { entry, inputs: sources, namedInputs } of nodes) {
     if (!signalInputCapacity(entry.model.kind)) continue;

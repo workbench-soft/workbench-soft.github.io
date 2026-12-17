@@ -6,6 +6,7 @@ import { selectionCount } from './selection-state.ts';
 import { parsePose, poseSnapshot, type PoseValues, type PoseChanges } from './precise-model.ts';
 import { preciseCopy } from './precise-copy.ts';
 import type { SaveStatus } from './save-status.ts';
+import { constructionNotice } from './planar-placement-guard.ts';
 
 type State = Pick<
   EditorState,
@@ -40,5 +41,7 @@ export function applyPrecisePose(
   const next = parsePose(part, values, changes);
   if (!next) return copy.invalid;
   if (samePose(part, next)) return copy.unchanged;
+  const blocked = constructionNotice(s, [next], locale);
+  if (blocked) return blocked;
   return s.send({ t: 'edit', base: part, part: next }) ? copy.sent : copy.notSent;
 }

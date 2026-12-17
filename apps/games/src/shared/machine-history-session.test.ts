@@ -3,13 +3,17 @@ import type { Command } from './machine-commands.ts';
 import { HISTORY_KEY } from '../../worker/machine-history-record.ts';
 import { MEMBER_RECEIPTS_KEY } from '../../worker/machine-edit-receipts.ts';
 import { historyRoom, historyDo, historyUndo, historyRedo, historyView } from '../../worker/machine-history-fixture.ts';
-import { richTranslationParts } from '../../worker/machine-translate-fixture.ts';
+import { richTranslationParts, translationParts } from '../../worker/machine-translate-fixture.ts';
 
 describe('Authoritative undo/redo', () => {
   it.each(['put', 'edit', 'delete', 'link', 'unlink', 'disconnect', 'translate-parts'])(
     'reverses %s atomically and redoes the same IDs, settings, links and order',
     async (operation) => {
-      const { session, storage } = await historyRoom();
+      const parts = translationParts().map((part, index) => ({ ...part, x: 100 + index * 80 }));
+      const { session, storage } = await historyRoom({
+        parts,
+        links: [{ id: 'spring', from: parts[0].id, to: parts[1].id, length: 80 }],
+      });
       const before = structuredClone(session.record.design),
         part = before.parts[0];
       const commands: Record<string, Command> = {

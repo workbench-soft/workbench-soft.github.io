@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import type { Browser } from 'playwright';
 import { deleteSmoke } from './kinetic-delete-smoke.ts';
 import { expectGroup, groupPoint, resetGroupView, selectGroup } from './kinetic-group-support.ts';
-import { localGroupSnapshot, placeLocalGear } from './kinetic-local-group-support.ts';
+import { localGroupSnapshot, placeLocalGear, savedLocalPart } from './kinetic-local-group-support.ts';
 import { localReady, localSaved, newLocalProject } from './kinetic-local-project-support.ts';
 import { closePanels, openPanel } from './kinetic-panel-smoke-support.ts';
 
@@ -19,10 +19,11 @@ export async function savedGroupsSmoke(browser: Browser, origin: string) {
     await newLocalProject(page, 'Saved groups');
     const motor = await placeLocalGear(page, 'gearDrive', 'Motor gear', 400);
     const gear = await placeLocalGear(page, 'gearSmall', 'Small gear', 456);
+    const motorPart = await savedLocalPart(page, motor);
     await selectGroup(page, [motor, gear]);
     await resetGroupView(page);
 
-    const point = await groupPoint(page, { x: 400, y: 300 });
+    const point = await groupPoint(page, motorPart);
     const menu = page.locator('#group-context-menu');
     await page.mouse.move(point.x, point.y);
     await page.mouse.down({ button: 'right' });

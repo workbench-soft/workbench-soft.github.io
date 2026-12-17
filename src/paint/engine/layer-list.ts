@@ -1,9 +1,8 @@
 import type { LayerActions, LayerRowState } from '../ui/layer-types';
 type LayerInput = Pick<LayerRowState, 'id' | 'name' | 'visible' | 'locked' | 'canvas'>;
-function button(label: string, action: () => void) {
-  return Object.assign(document.createElement('button'), { type: 'button', textContent: label, onclick: action });
+function button(ownerDocument: Document, label: string, action: () => void) {
+  return Object.assign(ownerDocument.createElement('button'), { type: 'button', textContent: label, onclick: action });
 }
-
 function describe(node: HTMLButtonElement, label: string, pressed: boolean) {
   node.title = label;
   node.setAttribute('aria-label', label);
@@ -11,10 +10,11 @@ function describe(node: HTMLButtonElement, label: string, pressed: boolean) {
 }
 
 export function createLayerList(list: HTMLElement, actions: LayerActions) {
+  const ownerDocument = list.ownerDocument;
   const rows = new Map<number, ReturnType<typeof create>>();
   let dragged: number | null = null;
   function create(id: number) {
-    const row = document.createElement('div');
+    const row = ownerDocument.createElement('div');
     row.className = 'layer-row';
     row.setAttribute('role', 'listitem');
     row.draggable = true;
@@ -42,23 +42,23 @@ export function createLayerList(list: HTMLElement, actions: LayerActions) {
       delete row.dataset.drop;
       actions.move(from, id);
     };
-    const visibility = button('', () => actions.toggle(id, 'visible'));
-    const lock = button('', () => actions.toggle(id, 'locked'));
-    const name = button('', () => actions.select(id));
+    const visibility = button(ownerDocument, '', () => actions.toggle(id, 'visible'));
+    const lock = button(ownerDocument, '', () => actions.toggle(id, 'locked'));
+    const name = button(ownerDocument, '', () => actions.select(id));
     name.className = 'layer-select';
     name.ondblclick = () => actions.rename(id);
-    const thumbnail = document.createElement('canvas');
+    const thumbnail = ownerDocument.createElement('canvas');
     thumbnail.width = 36;
     thumbnail.height = 30;
     thumbnail.className = 'layer-thumb';
     thumbnail.setAttribute('aria-hidden', 'true');
-    const label = document.createElement('span');
+    const label = ownerDocument.createElement('span');
     name.append(thumbnail, label);
     row.append(visibility, name, lock);
     return { row, visibility, lock, name, thumbnail, label, canvas: null as HTMLCanvasElement | null };
   }
   return function render(layers: readonly LayerInput[], activeId: number, refreshActive = false) {
-    const focused = document.activeElement;
+    const focused = ownerDocument.activeElement;
     const restoreFocus = list.contains(focused);
     const ids = new Set(layers.map((item) => item.id));
     for (const [id, entry] of rows) {
@@ -93,7 +93,7 @@ export function createLayerList(list: HTMLElement, actions: LayerActions) {
       if (row !== cursor) list.insertBefore(row, cursor);
       cursor = row.nextSibling;
     }
-    if (restoreFocus && document.activeElement !== focused) {
+    if (restoreFocus && ownerDocument.activeElement !== focused) {
       (list.contains(focused) ? (focused as HTMLElement) : rows.get(activeId)?.name)?.focus({ preventScroll: true });
     }
   };

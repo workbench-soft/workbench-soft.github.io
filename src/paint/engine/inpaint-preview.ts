@@ -1,24 +1,16 @@
 import type { InpaintPreview } from '../ui/inpaint-dialog-types';
-import type { InpaintReview } from './inpaint-workflow';
-type Bounds = InpaintReview['bounds'];
+import { sampleInpaintPreview } from './inpaint-preview-sampling.js';
 import { inpaintPreviewLabels } from './inpaint-preview-labels.js';
+export { sampleInpaintPreview };
 
-export function sampleInpaintPreview(source: ImageData, bounds: Bounds) {
-  const scale = Math.min(1, 384 / Math.max(bounds.width, bounds.height));
-  const width = Math.max(1, Math.round(bounds.width * scale));
-  const height = Math.max(1, Math.round(bounds.height * scale));
-  const data = new Uint8ClampedArray(width * height * 4);
-  for (let y = 0; y < height; y++) {
-    const row = bounds.top + Math.floor(((y + 0.5) * bounds.height) / height);
-    for (let x = 0; x < width; x++) {
-      const column = bounds.left + Math.floor(((x + 0.5) * bounds.width) / width);
-      const from = (row * source.width + column) * 4;
-      const to = (y * width + x) * 4;
-      for (let channel = 0; channel < 4; channel++) data[to + channel] = source.data[from + channel];
-    }
-  }
-  return { data, width, height };
-}
+export type InpaintReview = {
+  original: ImageData;
+  result: ImageData;
+  bounds: { left: number; top: number; width: number; height: number };
+  signal: AbortSignal;
+  ownerDocument: Document;
+};
+type Bounds = InpaintReview['bounds'];
 
 function encode(canvas: HTMLCanvasElement, pixels: ImageData, bounds: Bounds) {
   const sample = sampleInpaintPreview(pixels, bounds);
@@ -30,9 +22,10 @@ function encode(canvas: HTMLCanvasElement, pixels: ImageData, bounds: Bounds) {
   return canvas.toDataURL();
 }
 
-function renderNativePreview(preview: InpaintPreview | null) {
-  const dialog = document.getElementById('aiDialog');
-  if (!(dialog instanceof HTMLDialogElement)) return;
+function renderNativePreview(ownerDocument: Document, preview: InpaintPreview | null) {
+  const view = ownerDocument.defaultView;
+  const dialog = ownerDocument.getElementById('aiDialog');
+  if (!view || !view.HTMLDialogElement || !(dialog instanceof view.HTMLDialogElement)) return;
   const panel = dialog.querySelector<HTMLElement>('#aiPreview');
   if (!panel) throw new Error('The preview is unavailable. Reload Paint and try again.');
   panel.hidden = !preview;
@@ -51,8 +44,9 @@ function renderNativePreview(preview: InpaintPreview | null) {
       label.textContent = '';
     }
   }
-  if (preview && (document.activeElement === document.body || dialog.contains(document.activeElement)))
+  if (preview && (ownerDocument.activeElement === ownerDocument.body || dialog.contains(ownerDocument.activeElement))) {
     dialog.querySelector<HTMLElement>('#aiGenerate')?.focus({ preventScroll: true });
+  }
 }
 
 export function reviewInpaint(
@@ -61,7 +55,7 @@ export function reviewInpaint(
   update: (preview: InpaintPreview | null, status: string) => void,
 ): Promise<boolean> {
   if (input.signal.aborted) return Promise.resolve(false);
-  const canvas = document.createElement('canvas');
+  const canvas = input.ownerDocument.createElement('canvas');
   const { width, height } = input.bounds;
   const before = encode(canvas, input.original, input.bounds);
   const after = encode(canvas, input.result, { left: 0, top: 0, width, height });
@@ -74,7 +68,7 @@ export function reviewInpaint(
       input.signal.removeEventListener('abort', cancel);
       try {
         update(null, '');
-        renderNativePreview(null);
+        renderNativePreview(input.ownerDocument, null);
         resolve(accepted && !input.signal.aborted);
       } catch (error) {
         reject(error);
@@ -87,7 +81,7 @@ export function reviewInpaint(
     try {
       const preview = { before, after, labels, apply: () => finish(true) };
       update(preview, labels.review);
-      renderNativePreview(preview);
+      renderNativePreview(input.ownerDocument, preview);
     } catch (error) {
       settled = true;
       input.signal.removeEventListener('abort', cancel);

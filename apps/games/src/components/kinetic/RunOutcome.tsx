@@ -1,8 +1,13 @@
 import type { RunOutcome as Model, runOutcomeCopy } from '../../kinetic/run-outcome-model.ts';
+import { MissionAttemptStatus } from './MissionAttemptStatus.tsx';
 
 type Props = {
   model: Model | undefined;
   copy: ReturnType<typeof runOutcomeCopy>;
+  mission?: boolean;
+  unmet?: readonly { index: number; label: string }[];
+  reason?: string;
+  editing?: boolean;
   onFix: () => void;
   onRetry: () => void;
   onHint: () => void;
@@ -17,19 +22,31 @@ const statusText = (copy: Props['copy'], status: string) =>
         ? copy.fixed
         : '';
 
-export function RunOutcome({ model, copy, onFix, onRetry, onHint }: Props) {
+export function RunOutcome({ model, copy, mission, unmet, reason, editing, onFix, onRetry, onHint }: Props) {
   const status = model ? statusText(copy, model.status) : '';
   return (
     <div class="run-outcome-wrap">
       {model?.kind === 'timeout' && (
         <section class="run-outcome" lang={copy.lang} aria-labelledby="run-outcome-title">
-          <h2 id="run-outcome-title">{copy.title}</h2>
-          <p>{copy.body}</p>
+          {mission || reason ? (
+            <MissionAttemptStatus won={false} id="run-outcome-title" />
+          ) : (
+            <h2 id="run-outcome-title">{copy.title}</h2>
+          )}
+          <p>{reason ?? copy.body}</p>
           {model.total > 0 && (
             <p class="run-outcome-progress">
               {copy.progress.replace('{done}', String(model.done)).replace('{total}', String(model.total))}
             </p>
           )}
+          {!!unmet?.length && (
+            <ul>
+              {unmet.map((goal) => (
+                <li key={goal.index}>{goal.label}</li>
+              ))}
+            </ul>
+          )}
+          {editing && <p>{copy.fixed}</p>}
           {model.viewer ? (
             <p>{copy.viewer}</p>
           ) : (

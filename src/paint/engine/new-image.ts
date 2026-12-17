@@ -1,3 +1,5 @@
+import { canvasForm, requestEditorForm } from './editor-forms.js';
+
 type Ports = {
   busy(): boolean;
   generation(): unknown;
@@ -6,7 +8,6 @@ type Ports = {
   confirmDiscard(message: string): Promise<boolean>;
   create(width: number, height: number, name: string): void;
   refreshRecent(): Promise<unknown>;
-  recoveryError(): void;
   say(message: string): void;
 };
 
@@ -33,5 +34,10 @@ export async function createBlankImage(ports: Ports) {
   if (!(await ports.confirmDiscard('Create a blank image? Unsaved changes will be lost.'))) return;
   if (!current()) return;
   ports.create(width, height, 'Untitled ' + width + ' × ' + height);
-  void ports.refreshRecent().catch(ports.recoveryError);
+  // The Recent view reports list errors independently of local durability.
+  void ports.refreshRecent().catch(() => {});
+}
+
+export function requestBlankImage(target: EventTarget, maxPixels: number) {
+  return requestEditorForm(target, canvasForm(maxPixels));
 }

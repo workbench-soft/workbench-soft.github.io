@@ -1,10 +1,11 @@
 // Generated from src/paint/engine/export-job.ts. Do not edit directly.
+import { rasterLimitText } from './raster-limits.js';
 import { validExportSize, exportFilename, prepareExport } from './export-image.js';
 const failed = (error) => ({
   status: 'error',
   message: error instanceof Error ? error.message : 'Could not export image.',
 });
-export function createExportJob({ image, makeCanvas, maxPixels, say, saveBlob }) {
+export function createExportJob({ image, makeCanvas, maxPixels, say, saveBlob, loadRgbaPng }) {
   let active = null;
   let running = false;
   let queued = null;
@@ -44,10 +45,13 @@ export function createExportJob({ image, makeCanvas, maxPixels, say, saveBlob })
       if (active) return { status: 'cancelled' };
       const { w, h, mime } = options;
       if (!validExportSize(w, h, maxPixels))
-        return { status: 'error', message: 'Choose up to 8 megapixels and 8192 pixels per side.' };
+        return {
+          status: 'error',
+          message: 'Choose up to ' + rasterLimitText(maxPixels).replace(' px ', ' pixels ') + '.',
+        };
       try {
         const filename = exportFilename(name, mime);
-        const prepared = prepareExport(image, options, makeCanvas);
+        const prepared = prepareExport(image, options, makeCanvas, { loadRgbaPng });
         return new Promise((resolve) => {
           const job = { filename, w, h, prepared, resolve };
           active = job;

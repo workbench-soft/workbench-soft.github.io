@@ -6,6 +6,7 @@ import { simulationAction } from './transport-ui.ts';
 import { chooseLevel } from './actions.ts';
 import { el } from './dom.ts';
 import { unskipMission } from './campaign-skips.ts';
+import { menuCopy } from './menu-copy.ts';
 
 const rendered = new WeakMap<EditorState, string>();
 const click = (id: string) => document.getElementById(id)?.click();
@@ -24,7 +25,8 @@ export function updateVictory(s: EditorState) {
         const current = victoryModel(s);
         if (current?.canAdvance && current.next === level) chooseLevel(s, level);
       },
-      onMap: () => click('campaign-open'),
+      onMap: () => click(document.body.classList.contains('kinetic-focused') ? 'kinetic-home' : 'campaign-open'),
+      mapLabel: document.body.classList.contains('kinetic-focused') ? menuCopy().home : undefined,
       onInvite: () => canInvite() && click('share'),
     }),
     el('victory-panel'),

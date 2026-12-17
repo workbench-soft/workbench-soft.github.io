@@ -4,8 +4,10 @@ import { joinRoom, roomInvite, shareRoom, waitRoomPixels, waitRoomSaved } from '
 import { browserDiagnostics } from './paint-browser-diagnostics.mjs';
 import { verifyV2DefaultInV3Harness, versionedHarness } from './paint-browser-versioned-harness.mjs';
 import { verifyLostV3Correction } from './paint-browser-v3-lost-correction.mjs';
+import { verifyV3AutomaticStartup } from './paint-browser-v3-auto-startup.mjs';
 import { verifyV3OfflineRaster } from './paint-browser-v3-offline-raster.mjs';
 import { verifyV3Resize } from './paint-browser-v3-resize.mjs';
+import { verifyRejectedV3Resize } from './paint-browser-v3-rejected-resize.mjs';
 import { editExposure, replaceV3Generation, waitV3Generation } from './paint-browser-v3-service-actions.mjs';
 
 export async function verifyV3ServiceBrowser(browser, url) {
@@ -14,8 +16,9 @@ export async function verifyV3ServiceBrowser(browser, url) {
     url,
     true,
   );
-  let phase = 'startup';
+  let phase = 'V3 startup recovery';
   try {
+    await verifyV3AutomaticStartup(client, serviceOrigin, content);
     phase = 'V3-compatible editor creates V2 by default';
     await verifyV2DefaultInV3Harness(client);
     let owner = await client();
@@ -26,7 +29,6 @@ export async function verifyV3ServiceBrowser(browser, url) {
     let peer = await client({ joinOnly: true, testUpscale: true });
     await joinRoom(peer, editorInvitation, 'Independent editor');
     await waitV3Generation(peer, 1);
-
     phase = 'offline raster journal replay after saved project reopen';
     peer = await verifyV3OfflineRaster({ editor: peer, peer: owner, url, content, serviceOrigin, errors });
     phase = 'real raster and editable correction commits';
@@ -45,7 +47,6 @@ export async function verifyV3ServiceBrowser(browser, url) {
     assert.equal(before.entries[0][1].author, before.memberId);
     assert.equal(before.entries[0][1].stack.records[0].recipe.values.exposure, 0.5);
     assert.equal(await peer.locator('#undo').isDisabled(), true, 'Peer cannot undo the owner’s correction');
-
     phase = 'owner checkpoint and peer reopen';
     await replaceV3Generation(owner, 'Save a checkpoint', 'Save checkpoint and reset undo history');
     const checkpoint = await waitV3Generation(owner, 2);
@@ -57,7 +58,6 @@ export async function verifyV3ServiceBrowser(browser, url) {
     await peer.getByRole('button', { name: 'Reconnect', exact: true }).click();
     await waitV3Generation(peer, 2);
     await waitRoomPixels(peer, corrected);
-
     phase = 'editor restores retained correction';
     await editExposure(owner, 0.9);
     const changed = await digest(owner);
@@ -71,6 +71,8 @@ export async function verifyV3ServiceBrowser(browser, url) {
 
     phase = 'editor resizes and owner restores the editable original';
     await verifyV3Resize(peer, owner, corrected);
+    phase = 'rejected resize after interrupted submission and competing peer edit';
+    const canonical = await verifyRejectedV3Resize({ editor: peer, owner, url, content, serviceOrigin, errors });
     phase = 'fresh touch viewer after full service restart';
     await Promise.all(contexts.splice(0).map((context) => context.close()));
     await service.restart();
@@ -78,14 +80,14 @@ export async function verifyV3ServiceBrowser(browser, url) {
     await joinRoom(viewer, viewerInvitation, 'Fresh V3 viewer');
     const fresh = await waitV3Generation(viewer, 5);
     assert.deepEqual(fresh.entries, before.entries);
-    await waitRoomPixels(viewer, corrected);
+    await waitRoomPixels(viewer, canonical);
     await viewer.locator('#colorCorrection').tap();
     await viewer.getByText('View only. Ask the project owner for editing access.').waitFor();
     assert.equal(await viewer.getByRole('dialog', { name: 'Color correction' }).count(), 0);
     assert.equal((await waitV3Generation(viewer, 5)).revision, fresh.revision);
     assert.deepEqual(errors, [], 'V3 collaboration has no uncaught browser errors');
     console.log(
-      'V3 Paint: offline raster replay, correction history, checkpoint, resize, restore, and fresh viewer after service restart passed',
+      'V3 Paint: offline replay, correction history, checkpoint, resize, restore, rejected resize recovery and fresh viewer passed',
     );
   } catch (error) {
     const diagnostics = await browserDiagnostics(contexts);

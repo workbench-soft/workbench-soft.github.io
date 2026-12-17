@@ -9,6 +9,7 @@ import { requiredElement } from './dom.js';
 import { advancedValue } from './properties.js';
 import { wheelNavigation } from './viewport-navigation.js';
 import { openFile } from './file-import.js';
+import { initializePhotoDropZone } from './photo-drop-zone.js';
 import { editorDialogIsOpen } from './keyboard-target.js';
 
 export function toggleCloneSampling() {
@@ -42,12 +43,7 @@ export function initializeInputShortcuts() {
     },
     { passive: false },
   );
-  surfaces.viewport.addEventListener('dragover', (e) => e.preventDefault());
-  surfaces.viewport.addEventListener('drop', (e) => {
-    e.preventDefault();
-    const file = e.dataTransfer?.files[0];
-    if (file) openFile(file, true);
-  });
+  initializePhotoDropZone(() => !ui.exporter.isOpen() && !inpaint.aiDialog.open && !editorDialogIsOpen());
   document.addEventListener('paste', (e) => {
     if (
       ui.exporter.isOpen() ||

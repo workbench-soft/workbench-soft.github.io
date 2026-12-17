@@ -51,7 +51,7 @@ export function CorrectionBasicControls({ settings, edit, copy, locked, setLock 
         label={copy.strength}
         value={settings.strength}
         min={0}
-        max={100}
+        max={200}
         step={1}
         copy={copy}
         onChange={(strength) => edit({ ...settings, strength })}

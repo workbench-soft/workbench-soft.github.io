@@ -1,4 +1,5 @@
 import { Object3D, type InstancedMesh } from 'three';
+import { writeInstanceMatrix } from './gpu-instance-upload.ts';
 
 const transform = new Object3D();
 
@@ -22,5 +23,5 @@ export function placeInstance(
   transform.rotation.set(0, 0, angle);
   transform.scale.set(sx, sy, sz);
   transform.updateMatrix();
-  m.setMatrixAt(i, transform.matrix);
+  writeInstanceMatrix(m, i, transform.matrix);
 }

@@ -1,0 +1,79 @@
+name: Kinetic render quality
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'apps/games/src/kinetic/gpu-*.ts'
+      - 'apps/games/src/kinetic/scene*.ts'
+      - 'apps/games/src/kinetic/spatial/terrain-cut*.ts'
+      - 'apps/games/src/kinetic/spatial/depth-cues.ts'
+      - 'apps/games/src/kinetic/spatial/cutaway-projection.test.ts'
+      - 'apps/games/src/kinetic/spatial/draw.ts'
+      - 'apps/games/src/kinetic/spatial/goal-markers*.ts'
+      - 'apps/games/src/kinetic/spatial/circuit-label*.ts'
+      - 'apps/games/src/kinetic/spatial/feedback-pulses*.ts'
+      - 'apps/games/src/kinetic/motion-pulse*.ts'
+      - 'apps/games/src/kinetic/spatial/ghost*.ts'
+      - 'apps/games/src/kinetic/spatial/placement-candidate*.ts'
+      - 'apps/games/src/kinetic/placement-preview*.ts'
+      - 'apps/games/src/kinetic/spatial/pick.ts'
+      - 'apps/games/src/kinetic/spatial/pointer-begin.ts'
+      - 'apps/games/src/kinetic/spatial/session.ts'
+      - 'apps/games/src/kinetic/spatial/runtime*.ts'
+      - 'apps/games/src/kinetic/spatial/stage.ts'
+      - 'apps/games/src/kinetic/spatial/see-through.ts'
+      - 'apps/games/src/kinetic/spatial/controller.ts'
+      - 'apps/games/src/kinetic/goal-overlay.ts'
+      - 'apps/games/src/kinetic/shape.ts'
+      - 'apps/games/src/kinetic/belt-detail*.ts'
+      - 'apps/games/src/kinetic/part-outline.ts'
+      - 'apps/games/src/kinetic/model-fasteners.ts'
+      - 'apps/games/src/kinetic/reference-detail*.ts'
+      - 'apps/games/src/kinetic/accelerated-labels.ts'
+      - 'apps/games/src/kinetic/mechanism-detail.ts'
+      - 'apps/games/src/kinetic/surface-paint.ts'
+      - 'apps/games/scripts/kinetic-render-*'
+      - '.github/workflows/kinetic-render-quality.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref_name }}
+  cancel-in-progress: true
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: apps/games
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78
+        with:
+          working_directory: apps/games
+      - run: mise x -- pnpm install --frozen-lockfile
+      - run: mise x -- pnpm exec playwright install --with-deps chromium
+      - name: Check reference and instance rendering regressions
+        run: |
+          mise x -- pnpm exec vitest run scripts/kinetic-render-reference.test.ts scripts/kinetic-render-samples.test.ts scripts/kinetic-render-bench-options.test.ts src/kinetic/gpu-instance-upload.test.ts src/kinetic/gpu-instance-stability.test.ts src/kinetic/gpu-indexed-model.test.ts src/kinetic/gpu-instance-culling.test.ts src/kinetic/reference-detail.test.ts src/kinetic/gpu-shaped-lod.test.ts src/kinetic/belt-detail.test.ts src/kinetic/gpu-belt-pose.test.ts src/kinetic/gpu-terrain.test.ts src/kinetic/spatial/terrain-cut.test.ts src/kinetic/spatial/cutaway-projection.test.ts src/kinetic/gpu-lighting.test.ts src/kinetic/spatial/goal-markers.test.ts src/kinetic/spatial/circuit-labels.test.ts src/kinetic/spatial/ghost.test.ts src/kinetic/spatial/placement-candidate.test.ts src/kinetic/placement-preview.test.ts src/kinetic/spatial/runtime.test.ts src/kinetic/spatial/feedback-pulses.test.ts src/kinetic/motion-pulse.test.ts src/kinetic/motion-pulse-cancel.test.ts
+      - name: Capture models and repeat the 30, 100 and 240 part scenes
+        run: |
+          mkdir -p "$RUNNER_TEMP/kinetic-render"
+          for count in 30 100; do
+            mise x -- node scripts/kinetic-render-bench.ts --parts "$count" --frames 60 --repeats 3 --out "$RUNNER_TEMP/kinetic-render/timings-$count.json"
+            test -s "$RUNNER_TEMP/kinetic-render/timings-$count.json"
+          done
+          mise x -- node scripts/kinetic-render-bench.ts --parts 240 --frames 60 --repeats 3 --references "$RUNNER_TEMP/kinetic-render" --out "$RUNNER_TEMP/kinetic-render/timings.json"
+          test -s "$RUNNER_TEMP/kinetic-render/timings.json"
+      - name: Preserve visual and timing evidence
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: kinetic-render-${{ github.sha }}
+          path: ${{ runner.temp }}/kinetic-render/
+          retention-days: 3
+          if-no-files-found: warn

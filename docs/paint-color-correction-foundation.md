@@ -90,8 +90,12 @@ shadow recovery. Intentional low-key scenes and locked shadows remain protected.
 
 The Auto producer and asynchronous reply admission share one explicit basic
 control limit table: exposure ±0.8 EV in tenths, shadows 0–12, highlights
-−18–0, temperature ±45, tint ±40, and vibrance either 0 or 5. The remaining
-unlocked basic values must be neutral. Locked manual controls retain their
+−18–0, temperature ±45, tint ±40, and vibrance either 0 or 5. Brightness ranges from −9 to 16,
+contrast from 0 to 32, blacks from −20 to 36, whites from −55 to 20 and
+saturation from −32 to 30. Auto measures color spread and the share of vivid
+pixels in the target. It limits boosts on warm tones and skips flat fills.
+It tests progressively smaller adjustments for clipping and checks the
+combined changes against the full preview before accepting them. Locked manual controls retain their
 valid original values, even outside these narrower Auto ranges. Locks are
 checked before generating shadow, highlight and vibrance rationale.
 

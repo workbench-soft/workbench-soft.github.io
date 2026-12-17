@@ -1,3 +1,5 @@
+import type { Space } from './machine-space.ts';
+import { spatialTransmissionSpan } from './machine-spatial-transmission.ts';
 import { PARTS, type Link, type Part } from './machine.ts';
 import { transmissionBudget } from './machine-inventory.ts';
 import { rackPair, rackSpacing, rackOccupied } from './machine-rack-rules.ts';
@@ -11,10 +13,14 @@ export function transmissionType(a: Part, b: Part) {
 /** The longest belt, between pulley centres, in world px. */
 export const MAX_BELT_LENGTH = 480;
 
-export function validSpacing(a: Part, b: Part) {
+const centerSpan = (a: Part, b: Part, space?: Space) =>
+  space === 'spatial' ? spatialTransmissionSpan(a, b) : Math.hypot(a.x - b.x, a.y - b.y);
+
+export function validSpacing(a: Part, b: Part, space?: Space) {
   const kind = transmissionType(a, b);
-  if (kind === 'rack') return rackSpacing(a, b);
-  const distance = Math.hypot(a.x - b.x, a.y - b.y);
+  if (kind === 'rack') return space !== 'spatial' && rackSpacing(a, b);
+  const distance = centerSpan(a, b, space);
+  if (distance === undefined) return false;
   const sum = (PARTS[a.kind].w + PARTS[b.kind].w) / 2;
   return kind === 'gear'
     ? Math.abs(distance - sum) <= 5
@@ -57,11 +63,18 @@ export function closesTransmissionCycle(from: string, to: string, links: Link[])
   return false;
 }
 
-export function transmissionLink(a: Part, b: Part, links: Link[], level: number, id: string): Link | undefined {
+export function transmissionLink(
+  a: Part,
+  b: Part,
+  links: Link[],
+  level: number,
+  id: string,
+  space?: Space,
+): Link | undefined {
   const type = transmissionType(a, b);
-  if (!type || !validSpacing(a, b) || links.filter(isTransmission).length >= transmissionBudget(level))
+  if (!type || !validSpacing(a, b, space) || links.filter(isTransmission).length >= transmissionBudget(level))
     return undefined;
   if (type === 'rack' && rackOccupied(a, b, links)) return undefined;
   if (closesTransmissionCycle(a.id, b.id, links)) return undefined;
-  return { id, from: a.id, to: b.id, length: Math.hypot(a.x - b.x, a.y - b.y), type };
+  return { id, from: a.id, to: b.id, length: centerSpan(a, b, space)!, type };
 }

@@ -15,6 +15,7 @@ export type ModeContext = {
   peers: ModePeers;
   storage: RoomStorage;
   now?: () => number;
+  sendState?: (target?: WebSocket) => void;
   // Runs room work in the room's single queue (evaluation results, wake-ups).
   enqueue?: (work: () => Promise<void>) => Promise<void>;
 };

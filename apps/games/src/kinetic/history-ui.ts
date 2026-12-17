@@ -14,7 +14,13 @@ import { updateRoomRecords } from './room-records-ui.ts';
 
 const rendered = new WeakMap<EditorState, string>();
 const modelFor = (s: EditorState) =>
-  historyModel(s, readSaveStatus(s), readHistoryView(s), localController(s)?.deletionUndoId);
+  historyModel(
+    s,
+    readSaveStatus(s),
+    readHistoryView(s),
+    localController(s)?.deletionUndoId,
+    localController(s)?.missionResetUndo,
+  );
 
 export function performHistoryAction(s: EditorState, action: HistoryAction, expectedId?: string) {
   const entry = modelFor(s)[action];

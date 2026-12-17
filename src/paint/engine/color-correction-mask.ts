@@ -45,13 +45,9 @@ export function validateCorrectionMask(value: unknown, size?: Size): CorrectionM
     !/^[A-Za-z0-9+/]*={0,2}$/.test(data)
   )
     throw new TypeError('Invalid correction mask encoding.');
-  let decoded: string;
-  try {
-    decoded = atob(data);
-  } catch {
-    throw new TypeError('Invalid correction mask base64.');
-  }
-  if (decoded.length !== pixels) throw new RangeError('Incorrect correction mask pixel count.');
+  // With the alphabet and encoded length checked, padding fixes the decoded byte count.
+  const padding = data.endsWith('==') ? 2 : data.endsWith('=') ? 1 : 0;
+  if ((data.length / 4) * 3 - padding !== pixels) throw new RangeError('Invalid correction mask encoding.');
   return Object.freeze(value as CorrectionMask);
 }
 

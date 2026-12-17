@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
 import type { Authored } from '../src/shared/machine-puzzle-builder.ts';
 import { placeV2Part } from './kinetic-v2-place-smoke.ts';
-import { v2Credits, v2Saved } from './kinetic-v2-smoke-sync.ts';
+import { v2Credits, v2Saved, waitForV2Mission } from './kinetic-v2-smoke-sync.ts';
 import { v2Step } from './kinetic-v2-smoke-evidence.ts';
 
 // The recipe stays in the Node test runner. Every edit uses the real player UI.
@@ -59,7 +59,7 @@ export async function v2ReferenceSmoke(a: Page, b: Page, puzzle: Authored, level
   await v2Credits([a], () => a.reload());
   await a.waitForFunction(() => document.getElementById('status')?.textContent === 'Connected');
   for (const page of [a, b]) {
-    assert.equal(await page.locator('#level').inputValue(), String(level));
+    await waitForV2Mission(page, level);
     assert.equal(await page.locator('#count').textContent(), puzzle.solution.length + ' / ' + puzzle.level.budget);
     assert.equal(await page.locator('#victory').isVisible(), false);
   }

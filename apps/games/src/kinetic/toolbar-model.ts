@@ -28,6 +28,7 @@ export type ViewAction =
   | 'pan'
   | 'orbit'
   | OrbitStep
+  | 'reset-orientation'
   | 'zoom-in'
   | 'zoom-out'
   | 'zoom-reset'

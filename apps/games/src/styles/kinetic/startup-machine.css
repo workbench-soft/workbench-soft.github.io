@@ -1,0 +1,76 @@
+.startup-plate {
+  fill: var(--wbs-color-surface);
+  stroke: var(--wbs-color-border);
+}
+.startup-guide {
+  fill: none;
+  stroke: var(--wbs-color-border);
+  stroke-dasharray: 1 5;
+  stroke-linecap: round;
+  opacity: 0.5;
+}
+.startup-rivet,
+.startup-bearing {
+  fill: var(--wbs-color-canvas);
+  stroke: var(--wbs-color-accent);
+}
+.startup-gear-body {
+  fill: url(#kinetic-startup-metal);
+  stroke: var(--wbs-color-accent);
+  stroke-width: 0.65;
+  stroke-linejoin: round;
+}
+.startup-gear-rim,
+.startup-spoke {
+  fill: var(--wbs-color-surface);
+  stroke: var(--wbs-color-border);
+}
+.startup-hub {
+  fill: var(--wbs-color-raised);
+  stroke: var(--wbs-color-accent);
+  stroke-width: 2;
+}
+.startup-gear {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.startup-gear-large {
+  animation: kinetic-startup-drive 4.8s linear infinite;
+}
+.startup-gear-small {
+  transform: rotate(10deg);
+  animation: kinetic-startup-driven 3.6s linear infinite;
+}
+@keyframes kinetic-startup-drive {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes kinetic-startup-driven {
+  to {
+    transform: rotate(-350deg);
+  }
+}
+[data-kinetic-startup][data-failed] .startup-gear {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .startup-gear {
+    animation: none;
+  }
+}
+@media (forced-colors: active) {
+  .startup-plate,
+  .startup-gear-body,
+  .startup-hub,
+  .startup-spoke,
+  .startup-gear-rim {
+    fill: Canvas;
+    stroke: CanvasText;
+  }
+  .startup-rivet,
+  .startup-bearing,
+  .startup-guide {
+    stroke: CanvasText;
+  }
+}

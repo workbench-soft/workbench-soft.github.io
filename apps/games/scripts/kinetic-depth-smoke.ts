@@ -3,32 +3,11 @@ import type { Page } from 'playwright';
 import { AUTHORED, authoredId } from '../src/shared/machine-authored.ts';
 import { rampPose } from '../src/shared/spatial-missions/geometry.ts';
 import { SPATIAL_MISSIONS } from '../src/shared/spatial-missions/missions.ts';
-import { closePanels, openPanel, paint, selectPart } from './kinetic-panel-smoke-support.ts';
+import { openPanel, selectPart } from './kinetic-panel-smoke-support.ts';
+import { placeRamp } from './kinetic-depth-placement.ts';
 import { turnTo } from './kinetic-depth-turn.ts';
 import { waitForPhase } from './kinetic-smoke-helpers.ts';
-
-const partIds = (page: Page) =>
-  page
-    .locator('#part-picker option')
-    .evaluateAll((options) => options.map((option) => (option as HTMLOptionElement).value));
-
-// Picks the library ramp and presses the board centre, with the mouse or a finger.
-async function placeRamp(page: Page, kind: string, touch: boolean) {
-  const before = await partIds(page);
-  await openPanel(page, 'library');
-  const tile = page.locator('[data-kind="' + kind + '"]');
-  await (touch ? tile.tap() : tile.click());
-  await closePanels(page);
-  await paint(page);
-  const box = await page.locator('#board').boundingBox();
-  assert.ok(box);
-  const centre = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
-  await (touch ? page.touchscreen.tap(centre.x, centre.y) : page.mouse.click(centre.x, centre.y));
-  await page.waitForFunction((old) => document.querySelectorAll('#part-picker option').length > old, before.length);
-  const id = (await partIds(page)).find((candidate) => !before.includes(candidate));
-  assert.ok(id, 'The pressed ramp joins the scene');
-  return id;
-}
+import { openCableMission } from './kinetic-cable-room-fixture.ts';
 
 const field = (page: Page, name: string) =>
   page
@@ -45,8 +24,7 @@ export async function depthSmoke(a: Page, b: Page) {
   const [x, y, z, yaw, roll] = rampPose(ramp);
   const slot = AUTHORED.indexOf(puzzle);
   assert.ok(slot >= 0 && puzzle.level.space === 'spatial', 'Registered spatial mission');
-  a.once('dialog', (dialog) => void dialog.accept());
-  await a.locator('#level').selectOption(String(authoredId(slot)));
+  await openCableMission(a, b, authoredId(slot), puzzle.level.title);
   for (const page of [a, b])
     await page.waitForFunction(
       (title) => document.getElementById('objective-title')?.textContent === title,
@@ -58,12 +36,9 @@ export async function depthSmoke(a: Page, b: Page) {
   await b.locator('#delete').tap();
   await a.waitForFunction((gone) => !document.querySelector(`#part-picker option[value="${gone}"]`), tried);
   const id = await placeRamp(a, ramp.kind, false);
-  // Leave placement, so the turn keys reach the placed ramp and not the library choice.
   await openPanel(a, 'inspector');
-  const cancel = a.locator('#placement-cancel');
-  if (await cancel.isVisible()) await cancel.click();
-  await cancel.waitFor({ state: 'hidden' });
-  await selectPart(a, id);
+  await a.locator('.placement-panel[data-preview-state="idle"]').waitFor({ state: 'attached' });
+  assert.equal(await a.locator('#part-picker').inputValue(), id, 'The newly placed ramp is ready for depth editing');
   const typed: [string, number][] = [
     ['y', y],
     ['z', z],

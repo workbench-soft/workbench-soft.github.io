@@ -1,3 +1,4 @@
+import { openFreeWorkshop } from './kinetic-free-workshop-fixture.ts';
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { chromium } from 'playwright';
@@ -27,9 +28,7 @@ try {
   await page.locator('#save-status[data-status="saved"]').waitFor({ state: 'attached' });
   const inventory = await libraryInventoryProfile(page, 'hamster');
   await page.locator('#save-status[data-status="saved"]').waitFor({ state: 'attached' });
-  page.once('dialog', (dialog) => void dialog.accept());
-  await page.locator('#level').selectOption('-1');
-  await page.locator('#objective').waitFor({ state: 'detached' });
+  await openFreeWorkshop(page);
   const actual = await libraryProfile(page);
   const synthetic = await libraryDomStress(page);
   console.log(JSON.stringify({ origin, release, browser: browser.version(), actual, inventory, synthetic }, null, 2));

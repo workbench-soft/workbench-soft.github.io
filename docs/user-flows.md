@@ -25,6 +25,14 @@ Project imports create separate copies. Progress imports merge personal history 
 Imported progress does not grant verified online credit.
 See the [local project guide](../apps/games/docs/kinetic-local-projects.md) for quota and damaged-data recovery.
 
+## Paint opens a floating Inpaint fallback
+
+1. Open Paint and request the floating Inpaint dialog.
+2. If the native fallback owns the dialog, Paint loads its drag and positioning adapter on demand.
+3. If the user closes the dialog before the adapter resolves, the pending callback is invalidated and cannot reopen it.
+4. If the optional adapter cannot load, Paint opens the same dialog as a native modal.
+5. The normal modal path remains synchronous and does not load the optional drag adapter.
+
 ## A visitor reads the page in their language
 
 1. A search result or a link opens the page in one of the 9 languages.

@@ -8,6 +8,7 @@ import { fill } from './i18n/define.ts';
 import { countText } from './i18n/count-text.ts';
 import { partName } from './part-name.ts';
 import { terrainCopy } from './terrain-copy.ts';
+import { runEndCopy } from './run-end-copy.ts';
 import { knownRunIssue } from './run-issue-copy.ts';
 
 const KEYS = {
@@ -39,6 +40,8 @@ export function placementText(code: PlacementCode, levelIndex: number, kinds?: r
 // Run issues and notices arrive as stable codes or known English; other text passes through.
 export function localRunIssue(issue: string | undefined, levelIndex: number, locale?: string) {
   if (!issue) return issue;
+  if (issue === 'run-settled') return runEndCopy(locale).settled;
+  if (issue === 'run-fallen') return runEndCopy(locale).fallen;
   const copy = terrainCopy(locale);
   if (issue.startsWith(UNUSED_PREFIX))
     return countText(copy.lang, copy.unused, Number(issue.slice(UNUSED_PREFIX.length)));

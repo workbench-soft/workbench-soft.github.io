@@ -1,9 +1,10 @@
+import { fitCamera, type Bounds } from './viewport-fit.ts';
 import { unproject } from './camera.ts';
 import type { EditorState } from './state.ts';
 
 export type Rectangle = { left: number; top: number; right: number; bottom: number };
 
-export function clearSceneRegion(board: Rectangle, blockers: readonly Rectangle[]) {
+export function clearSceneRegion(board: Rectangle, blockers: readonly Rectangle[], mission?: Bounds) {
   // Native DOMRect coordinates are inherited accessors, so object spread loses them.
   let regions = [{ left: board.left, top: board.top, right: board.right, bottom: board.bottom }];
   for (const block of blockers) {
@@ -16,29 +17,33 @@ export function clearSceneRegion(board: Rectangle, blockers: readonly Rectangle[
       return [
         { ...region, bottom: top },
         { ...region, top: bottom },
-        { left: region.left, right: left, top, bottom },
-        { left: right, right: region.right, top, bottom },
+        mission ? { ...region, right: left } : { left: region.left, right: left, top, bottom },
+        mission ? { ...region, left: right } : { left: right, right: region.right, top, bottom },
       ].filter((item) => item.right > item.left && item.bottom > item.top);
     });
   }
-  return (
-    regions.toSorted((a, b) => (b.right - b.left) * (b.bottom - b.top) - (a.right - a.left) * (a.bottom - a.top))[0] ??
-    board
-  );
+  // A wide but shallow strip can be unusable for a tall mission.
+  const size = (area: Rectangle) => {
+    const width = area.right - area.left,
+      height = area.bottom - area.top;
+    return mission ? fitCamera(mission, width, height).scale : width * height;
+  };
+  return regions.reduce((best, area) => (size(area) > size(best) ? area : best), regions[0] ?? board);
 }
 
-export function visibleSceneRegion(s: EditorState): Rectangle {
+export function visibleSceneRegion(s: EditorState, mission?: Bounds): Rectangle {
   const board = s.board.getBoundingClientRect();
-  const blockers = [...document.querySelectorAll('.editor-panel, .canvas-top, .transport, .objective')]
+  const controls = '.editor-panel, .canvas-top, .transport, .objective';
+  const blockers = [...document.querySelectorAll(mission ? controls + ', #notice, #reset-mission' : controls)]
     .filter((node) => node.getClientRects().length && getComputedStyle(node).visibility !== 'hidden')
     .map((node) => {
       const rect = node.getBoundingClientRect();
       // Keep the target stable while clipboard progress changes the notice text.
-      return node.matches('.transport')
+      return !mission && node.matches('.transport')
         ? { left: board.left, right: board.right, top: rect.top - 52, bottom: board.bottom }
         : rect;
     });
-  const area = clearSceneRegion(board, blockers);
+  const area = clearSceneRegion(board, blockers, mission);
   return {
     left: area.left - board.left,
     right: area.right - board.left,

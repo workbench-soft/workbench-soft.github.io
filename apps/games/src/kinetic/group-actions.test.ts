@@ -6,6 +6,8 @@ import { actionState } from './group-actions-test-support.ts';
 import { rememberSaveStatus } from './save-status-state.ts';
 import { selectionIds, selectOnly } from './selection-state.ts';
 import type { EditorState } from './state.ts';
+import { planGroupAction, type DuplicateParts } from '../shared/machine-group-actions.ts';
+import { constructionBlocker } from '../shared/machine-construction-blocker.ts';
 
 const mocks = vi.hoisted(() => ({
   tool: vi.fn<(s: EditorState, tool: string) => void>(),
@@ -21,12 +23,11 @@ describe('Group Duplicate and Delete dispatch', () => {
     const before = structuredClone(s.design);
     duplicate(s);
     expect(s.send).toHaveBeenCalledOnce();
-    expect(vi.mocked(s.send).mock.calls[0][0]).toMatchObject({
-      t: 'duplicate-parts',
-      bases: before.parts.slice(0, 2),
-      dx: 24,
-      dy: 24,
-    });
+    const edit = vi.mocked(s.send).mock.calls[0][0] as DuplicateParts;
+    expect(edit).toMatchObject({ t: 'duplicate-parts', bases: before.parts.slice(0, 2) });
+    const copied = planGroupAction(before, s.level, edit).design!.parts.slice(before.parts.length);
+    expect(constructionBlocker(before, copied)).toBeUndefined();
+    expect(Math.hypot(edit.dx, edit.dy)).toBeGreaterThan(0);
     expect(mocks.tool).toHaveBeenCalledWith(s, 'select');
     expect(selectionIds(s)).toEqual(['a', 'b']);
     expect(s.design).toEqual(before);

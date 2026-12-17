@@ -19,7 +19,7 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .victory,
+  .victory:not([hidden]),
   .part,
   button {
     animation: none;

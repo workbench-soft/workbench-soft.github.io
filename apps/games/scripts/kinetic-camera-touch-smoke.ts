@@ -34,7 +34,9 @@ export async function cameraTouchSmoke(a: Page, b: Page, driver: string, gear: s
     await partCount(b, 2);
 
     console.log('Camera touch: fresh single tap');
-    const tap = { id: 4, ...(await boardCentre(a)) };
+    const targetCentre = await boardCentre(a);
+    // The fitted driver occupies the centre; choose clear space to its left without changing the view.
+    const tap = { id: 4, x: targetCentre.x - 240, y: targetCentre.y };
     await send('touchStart', [tap]);
     await send('touchEnd');
     await partCount(a, 3);
@@ -53,10 +55,10 @@ export async function cameraTouchSmoke(a: Page, b: Page, driver: string, gear: s
       const saved = edits.length;
       const restored = await renderedBoard(a);
       await send('touchStart', [point]);
-      await send('touchMove', [{ ...point, x: point.x + 42 }]);
+      await send('touchMove', [{ ...point, x: point.x - 42 }]);
       if (cancel === 'second-finger') {
         await send('touchStart', [
-          { ...point, x: point.x + 42 },
+          { ...point, x: point.x - 42 },
           { id: 6, x: point.x - 50, y: point.y + 50 },
         ]);
         await send('touchEnd');

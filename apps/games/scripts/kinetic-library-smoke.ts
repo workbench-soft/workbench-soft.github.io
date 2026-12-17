@@ -31,6 +31,7 @@ export async function librarySmoke(page: Page) {
   await about.click();
   await favorite.click();
   assert.equal(await favorite.getAttribute('aria-pressed'), 'true');
+  await page.getByRole('button', { name: 'Close Hamster wheel', exact: true }).click();
   await collection.selectOption('favorites');
   await hamster.waitFor({ state: 'visible' });
   await hamster.click();
@@ -47,10 +48,13 @@ export async function librarySmoke(page: Page) {
   await about.click();
   assert.equal(await favorite.getAttribute('aria-pressed'), 'true');
   await favorite.click();
+  await page.getByRole('button', { name: 'Close Hamster wheel', exact: true }).click();
   await hamster.waitFor({ state: 'hidden' });
   await collection.selectOption('recent');
   await hamster.waitFor({ state: 'visible' });
   await collection.selectOption('all');
+  const objective = page.locator('#toggle-objective[aria-expanded="true"]');
+  if (await objective.isVisible()) await objective.click();
   await hamster.dragTo(page.locator('#board'), { targetPosition: { x: 180, y: 180 } });
   await page.waitForFunction(() => document.getElementById('count')?.textContent === '1 / 1');
   await page.locator('#save-status[data-status="saved"]').waitFor({ state: 'attached' });

@@ -3,9 +3,6 @@
   .studio-layout[data-layout='compact'] .tools > #orbit {
     display: none;
   }
-  .studio-layout[data-layout='compact'] > .editor-panel {
-    bottom: 84px;
-  }
   .studio-layout[data-layout='compact'] .panel-header {
     min-height: 44px;
     padding: 0 8px;

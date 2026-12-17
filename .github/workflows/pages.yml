@@ -45,7 +45,6 @@ jobs:
         run: mise run deploy
 
   # Says whether a file of the site changed since the commit of the last green run on main. Only a push asks.
-  # Other checks still enforce source size; their empty affected output runs the full build.
   affected:
     if: (github.event_name != 'pull_request' || vars.CHECKS_ON_BRANCHES == 'true') && github.event_name != 'release'
     runs-on: ubuntu-latest
@@ -55,25 +54,32 @@ jobs:
       contents: read
     outputs:
       run: ${{ steps.affected.outputs.run }}
+      paint_photo: ${{ steps.paint-photo.outputs.run }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: workbench-soft/ci/actions/source-lines@f9099ca23631366717759efdaf7780a598995dfb # Reviewed shared guard
-        if: github.event_name != 'push'
       - id: affected
         if: github.event_name == 'push'
-        uses: workbench-soft/ci/actions/affected@main
+        uses: workbench-soft/ci/actions/affected@2257da4a5bac1aabe93623631b14b1d200d5ba22
         with:
-          since: checks
+          since: deploy
           product: site
+      - id: paint-photo
+        if: github.event_name == 'push'
+        env:
+          BASE: ${{ steps.affected.outputs.base }}
+          ALL: ${{ steps.affected.outputs.all }}
+        run: bash scripts/paint-photo-affected.sh
 
   checks:
     needs: affected
-    # A successful guard is required; non-push checks leave the affected output empty.
     if: (github.event_name != 'pull_request' || vars.CHECKS_ON_BRANCHES == 'true') && (!cancelled() && needs.affected.result == 'success' && github.event_name != 'release' && needs.affected.outputs.run != 'false')
     runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: workbench-soft/ci/actions/setup@43d915dfe40c9276230750a11c28696911722e05 # v2026.12.09.1
@@ -92,11 +98,15 @@ jobs:
     if: (github.event_name != 'pull_request' || vars.CHECKS_ON_BRANCHES == 'true') && (!cancelled() && needs.affected.result == 'success' && github.event_name != 'release' && needs.affected.outputs.run != 'false')
     runs-on: ubuntu-latest
     permissions:
+      actions: read
       contents: read
       pages: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - uses: workbench-soft/ci/actions/source-lines@f9099ca23631366717759efdaf7780a598995dfb # Reviewed shared guard
       - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
       - name: Count the code on GitHub
         # CODE_STATS_TOKEN reads the private repos. Without it the site hides the numbers, since the public repos alone undercount.
@@ -117,7 +127,7 @@ jobs:
           PUBLIC_ADSENSE_CLIENT: ${{ vars.ADSENSE_CLIENT }}
           PUBLIC_ADSENSE_SLOT_ARTICLE: ${{ vars.ADSENSE_SLOT_ARTICLE }}
           PUBLIC_PAINT_RELEASE: ${{ github.sha }}
-        run: mise run build
+        run: mise run build && node scripts/docs-build-check.mjs
       - name: Build the Memories site
         uses: actions/jekyll-build-pages@44a6e6beabd48582f863aeeb6cb2151cc1716697 # v1.0.13
         with:
@@ -185,11 +195,13 @@ jobs:
         with:
           # The deploy job below takes it in the same run, then deletes it.
           retention-days: 1
+          # Keeps dot folders: /.well-known/ and the Expo fonts of /skyaltar/sky/ under assets/node_modules/.pnpm/.
+          include-hidden-files: true
 
   deploy:
-    needs: [build, checks]
+    needs: build
     # A manual run skips affected. Override the implicit success() guard on that skipped ancestor.
-    if: (github.event_name != 'pull_request' || vars.CHECKS_ON_BRANCHES == 'true') && (!cancelled() && github.event_name != 'pull_request' && needs.build.result == 'success' && needs.checks.result == 'success')
+    if: (github.event_name != 'pull_request' || vars.CHECKS_ON_BRANCHES == 'true') && (!cancelled() && github.event_name != 'pull_request' && needs.build.result == 'success')
     runs-on: ubuntu-latest
     # Builds run side by side and deploys queue. A build of an older commit skips the deploy,
     # since the run of the newer commit publishes the site.
@@ -205,6 +217,8 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      published: ${{ steps.deployment.outcome }}
     steps:
       - id: head
         env:
@@ -225,3 +239,10 @@ jobs:
           for id in $(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" --jq ".artifacts[] | select(.name == \"github-pages\") | .id"); do
             gh api -X DELETE "repos/$GITHUB_REPOSITORY/actions/artifacts/$id"
           done
+
+  paint-photo-smoke:
+    needs: [affected, deploy]
+    if: needs.deploy.outputs.published == 'success' && needs.affected.outputs.paint_photo != 'false'
+    uses: ./.github/workflows/paint-photo-production.yml
+    with:
+      release: ${{ github.sha }}

@@ -71,8 +71,8 @@ git config core.hooksPath .githooks   # once per clone: lint runs before each pu
 mise run dev
 ```
 
-- **Check** `mise run check` type checks the pages and scripts.
-- **Test** `mise run test` checks that each language catalog holds the same keys, projects and features as English. It also checks that each project has its architecture in [src/data/architecture/](src/data/architecture/) in every language, with a line for each feature.
+- **Check** `mise run check` runs Astro checks and the strict Paint model-cache and editor TypeScript checks.
+- **Test** `mise run test` runs Vitest under `src/`, including catalog and architecture parity, canonical links, accessibility and Paint regressions. It does not run the separate Games or Edge test suites or browser E2E checks.
 - **Build** `mise run build` writes `dist/`. `mise run preview` serves it.
 - **Deploy** a push to `main` runs [pages.yml](.github/workflows/pages.yml). It builds the site and publishes it. A pull request runs the same build and skips the publish.
 - **Deploy from the PC** `CI=1 mise run deploy` starts `pages.yml` on `main` and waits for the run. The task stops when `HEAD` isn't `origin/main`, so run it after `git checkout --detach origin/main`.
@@ -94,6 +94,21 @@ The browser image editor lives in [public/paint/](public/paint/). See the [Paint
 Kinetic in `apps/games` supports named local projects with revision recovery and portable progress backups.
 Prepared local projects reopen and run offline with the shared physics engine.
 The [local project guide](apps/games/docs/kinetic-local-projects.md) explains saving, transfer, recovery and retention.
+
+## Browser E2E
+
+After `mise x -- pnpm install --frozen-lockfile`, run `mise run e2e` to build
+Astro once and check the app directory and runner setup pages in Chromium.
+Use `mise run e2e -- discovery` or `mise run e2e -- runners` to select one suite,
+as the two existing browser workflows do. The task checks its command routing
+and loopback server first, then installs the existing pinned Playwright and axe
+versions into a disposable directory. Reports and screenshots remain in
+`artifacts/` (or `RUNNER_SCREENSHOTS` for the runner screenshots).
+
+The runner health and clipboard failures use synthetic responses. The tests
+never execute the displayed install commands or enroll a runner. The assembled
+Pages artifact, Paint, Kinetic, native apps and production smoke checks have
+separate verification workflows. Fleet task: `E2E-SITE-01`.
 
 ## Langflip
 

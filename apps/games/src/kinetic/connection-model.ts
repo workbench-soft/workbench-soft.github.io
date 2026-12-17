@@ -41,7 +41,7 @@ export function connectionModel(s: ConnectionState, status?: SaveStatus) {
   const invalid = transmissions.some((link) => {
     const a = parts.get(link.from);
     const b = parts.get(link.to);
-    return !a || !b || !validSpacing(a, b);
+    return !a || !b || !validSpacing(a, b, s.design.space);
   });
   const invalidRope = s.design.links.some((link) => {
     if (link.type !== 'rope') return false;

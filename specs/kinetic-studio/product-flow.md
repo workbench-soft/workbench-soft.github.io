@@ -5,7 +5,7 @@
 - **Landing** the start screen shows a mechanism preview the player can run, then Continue, Campaign, Sandbox and Play together. Help reopens it at any time.
 - **Campaign map** each chapter shows a picture, its difficulty range, a status, solved missions and stars. Continue opens the last mission played.
 - **Progression** every mission stays playable. The map recommends a path, and Skip for now moves past a hard mission without blocking the campaign.
-- **Results** a win shows the mission's stars, parts and run time, a new best, Replay, Next, Campaign map and Invite a friend. A failed run names the reason.
+- **Results** a win shows the mission's stars, parts and run time, a new best, Replay, Next, Campaign map and Invite a friend. A status strip identifies each completed attempt. Wins add a brief sparkle, and a timed-out attempt names the reason.
 - **Platforms** the Android and iOS apps handle the Back button and app resume. Local workshops work there; Kinetic App Links and the native room API wait for W14 native identity, so a link keeps opening the working web page.
 
 ## What it does for the person
@@ -19,7 +19,7 @@ to do next.
 
 1. A first visit opens the landing. The player presses Run preview and watches a ball roll down a ramp into dominoes.
 2. Continue opens the last room or local project. It shows only when one exists.
-3. Campaign opens the map. Sandbox opens a blank workshop. Play together opens a private workshop and its invitation controls.
+3. Campaign opens the map. Main menu offers separate blank 2D and 3D workshops, and badges identify mission and campaign physics modes. Into the Depth is an independent all-3D campaign. Play together opens a private workshop and its invitation controls.
 4. On the map the player picks a chapter, or presses Continue for the last mission played.
 5. Skip for now marks the mission as skipped and opens the next one. The map keeps it playable with a Skipped status.
 6. A win shows stars and run metrics. Next, Replay, Campaign map and Invite a friend follow.
@@ -70,3 +70,9 @@ to do next.
   - The dialog takes its name from the landing title.
   - Continue offers the saved local draft before other online workshops. Connecting to an online workshop already clears the saved draft, so a saved draft is always the newest work.
 - **Docs** `apps/games/docs/features.md`.
+
+### 2026-12-14 Top-left parts and clear attempt results
+
+- Move the existing Parts control to the upper left of the workbench toolbar. Keep the open library on the left in wide and side-dock layouts, with a bounded sheet on narrow screens.
+- Show a labelled result strip for a mission win or timeout. Celebrate a win with a short, decorative sparkle that respects reduced motion. Keep the failure reason, goal count and retry controls available.
+- Verify both results and the Parts control at desktop and phone widths. Update the campaign and feature guides.

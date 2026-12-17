@@ -1,10 +1,10 @@
 import { selectPart } from './kinetic-panel-smoke-support.ts';
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
+import { openCableMission } from './kinetic-cable-room-fixture.ts';
 
 export async function weldSmoke(a: Page, b: Page) {
-  a.once('dialog', (dialog) => void dialog.accept());
-  await a.locator('#level').selectOption({ label: 'Brace a landing platform' });
+  await openCableMission(a, b, -123, 'Brace a landing platform');
   await b.waitForFunction(() => document.getElementById('objective-title')?.textContent === 'Brace a landing platform');
   await a.locator('[data-kind="rigidMount"]').click();
   await a.locator('#place-center').click();
@@ -12,6 +12,7 @@ export async function weldSmoke(a: Page, b: Page) {
   await a.locator('#save-status[data-status="saved"]').waitFor({ state: 'attached' });
   const bracket = await a.locator('#part-picker').inputValue();
   assert.ok(bracket);
+  await selectPart(a, bracket);
   if (!(await a.locator('#precise-panel > details').evaluate((node) => (node as HTMLDetailsElement).open)))
     await a.locator('#precise-panel > details > summary').click();
   await a.locator('#precise-x').fill('430');

@@ -1,8 +1,5 @@
 /* Keep the first illustrated task part reachable on a short portrait phone. */
 @container studio (max-width: 420px) and (min-height: 321px) {
-  .studio-layout[data-layout='compact'] > #library-panel:has(.mission-parts) {
-    height: min(72%, 460px);
-  }
   #library-panel:has(.mission-parts) .panel-body {
     padding: 8px;
   }

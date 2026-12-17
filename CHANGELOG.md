@@ -2,6 +2,85 @@
 
 ## Unreleased
 
+- CI: run the existing site discovery and runner browser journeys through `mise run e2e`, with a portable loopback server and harness tests.
+
+- **Kinetic soundtrack:** Each of the five campaigns rotates its own selection of the 48 existing recordings; changing campaigns fades to the next playlist.
+- Describe the sharp strip and gradual blur in Shuttrix Mini photos and videos.
+- Paint keeps its file-drop area identifiable with a dashed viewport outline and a persistent status-bar hint, even after editing, importing or restoring a project.
+
+- Document local scoped lint adapters, trusted checkout execution and remaining API/cloud limits in the Workspace guide in all nine languages.
+
+- Paint service releases retry transient public-health failures with a bounded budget and report observed release identities without accepting a stale revision.
+
+- Kinetic W03 now records the 306-kind, 142-family catalogue audit, merged mechanical slices and the remaining live-room and physical-device acceptance.
+
+- Paint shared-room staging restores the most recently active V3 membership on startup; explicit leave disables automatic reopening and recoverable live-resume failures open the exact cached projection read-only. V3 creation and production reservation remain gated.
+
+- Paint's upscale browser fixture now substitutes the canonical TypeScript model catalogue as well as its generated browser asset, matching the standalone bundler's source-resolution rule.
+
+- Paint retouch strokes skip no-op dabs and use the engine's moderate default strength until R06 adds its control.
+
+- Kinetic startup keeps its reload handler at module scope so the shared lint gate passes.
+
+- In Paint, drag the divider on the photo to compare both halves. Auto balances shadows against bright backgrounds and adjusts unlocked light and color controls together.
+
+- Paint now compares three strengths for each of five photo styles. Adjust the result from 0% to 200% and save it with the project.
+- **Paint** Liquify pushes, shrinks, enlarges and restores parts of a raster layer in a local project. It works with a mouse, pen, touch or keyboard.
+- **Paint** Tilt Shift blurs around an adjustable sharp band. Preview the effect and apply it to a raster layer in a local project.
+
+- Kinetic: local missions can be reset with confirmation and undone in History.
+
+- Kinetic: reset camera orientation with Ctrl-click or the 3D view menu.
+
+- Kinetic: full-width part details preserve catalogue positions and scroll; mechanical previews repeat, with pause and restart.
+
+- **Paint recovery test** Wait for the blank canvas before releasing the size prompts in the standalone editor.
+
+- **Paint tests** Check manual preview rendering after canceling the opening analysis.
+
+- **Paint** Open Color correction at the top of the right sidebar to compare the original with an automatic edit. Paint adjusts contrast and can raise or lower saturation. Apply saves the editable result.
+
+- **Kinetic soundtrack** The main menu and workshop play separate playlists with smooth transitions. Mute or change the music volume directly from either view.
+
+- Kinetic selects each part after placement so you can move or rotate it immediately. Free workshops still offer repeat placement.
+
+- Kinetic: find Parts at the top left and see clear success or timeout feedback after a mission attempt.
+
+- The design system guide is available from the documentation index in all supported languages.
+
+- **Lumiere Mac downloads** use the Android release date version for the same source.
+
+- Kinetic: collapse mission goals, browse parts in a compact phone panel, and choose compatible connection endpoints by touch.
+
+- Paint: retain recovery protection when the connection that supplied a reopened project closes before adoption.
+
+- Paint: invalidate in-flight autosave checkpoints when recovery storage disconnects and retry safely after reconnect.
+
+- Paint: retry unavailable recovery storage from Recent without reloading or replacing active artwork.
+
+- Paint: distinguish unavailable or pending recovery storage from an empty Recent list and keep manual project saving available.
+
+- Paint: prevent obsolete autosave failures from overwriting a paused or replaced document's recovery status.
+
+- Paint: keep local image creation and import independent of Recent-list read failures.
+
+- Paint: keep the paused autosave notice accurate when restarting or restoring a saved project.
+
+- Paint: keep Recent removal and list errors separate from the active artwork's autosave status.
+
+- Paint: handle failed companion metadata requests without unhandled storage rejections; preserve atomic recovery and deletion.
+
+- Paint: explain what pausing local autosave means for saved projects and new edits.
+
+- Site: use one catalog for documentation links and guide screenshot metadata.
+
+- Paint: retain keyboard focus after removing a recent project, including the final row.
+
+- Paint: distinguish a committed Recent project deletion from a failed subsequent list refresh.
+
+- Paint: keep autosave active for new artwork when the startup Recent list or previous project recovery fails.
+
+- The live Sky Altar sky loads its fonts, and /.well-known/security.txt is served: the Pages upload keeps dot folders.
 - The Sky Altar card opens the live sky in the browser at /skyaltar/sky/, with "Open the sky" in each of the 9 languages.
 - The Sky Altar card on the astrology pages shows a readable Google Play button, styled like the site's other main buttons.
 - The website's not-found page explains the error in its main heading and names the logo's home destination for assistive technology.

@@ -23,13 +23,15 @@ const features: Arch['features'] = {
   'Kinetic first-run choices':
     'El inicio abre la práctica, la campaña o un taller privado editable. Los enlaces directos omiten la selección y un error de creación conserva el diseño anterior.',
   'Kinetic sound mixer':
-    'El estado de audio local separa el volumen general, los efectos y la música. Pausa, reinicio, desconexión y segundo plano liberan los sonidos activos.',
+    'Cada una de las cinco campañas tiene su propia lista de reproducción a partir de 48 grabaciones. El menú y el taller libre conservan sus listas. Usa la nota musical o el control deslizante para silenciar o ajustar la música.',
   'Kinetic friction clutches':
     'El motor físico limita el par transmitido por cada correa en el eje del embrague; la sobrecarga permite el deslizamiento y el desacoplamiento elimina la unión.',
   'Kinetic mechanical parts':
     'Las formas de colisión de Planck definen las aberturas y las juntas limitan el recorrido de los topes.',
   'Kinetic saved part groups':
     'El plano guarda los grupos junto a las piezas y conexiones. Los cambios se registran en el historial de la sala compartida.',
+  'Kinetic 2D and 3D worlds':
+    'El menú crea un plano con el espacio elegido. Las insignias leen los datos de misión o el plano activo; la API de copia usa la versión de esquema correspondiente. Los controles de eje proyectan el rayo del puntero sobre un eje del mundo y reutilizan el movimiento validado y la función de deshacer. Un contador por pasos fijos controla los relés espaciales; la instantánea v3 restaura los pasos restantes. El biestable SET/RESET reutiliza el indicador de actividad guardado y la procedencia SET. El pulsador almacena los pasos restantes en el byte de interruptor de la pieza. La carga de contacto calculada por Rapier determina la fricción sobre la superficie orientada de la cinta. La instantánea del registro conserva la siguiente muestra junto a la salida actual. La instantánea v4 restaura la fase del reloj y la memoria de los circuitos. Las señales controlan la velocidad angular de los motores compatibles alrededor de su eje local. El filtro de contactos de Rapier sigue la cara marcada de la plataforma. Rapier calcula los rayos y actualiza los receptores para el siguiente paso del circuito. Los rotores controlados aplican su límite de par mediante la articulación giratoria. Las transmisiones espaciales comprueban que los ejes sean paralelos y coplanares y transfieren par con la relación que marcan los radios.',
 };
 
 export default features;

@@ -11,6 +11,7 @@ import { localRunStatus, type LocalSimulationContext } from './local-simulation-
 import { advanceLocalSimulation } from './local-simulation-driver.ts';
 import { dispatchLocalSimulation } from './local-simulation-transaction.ts';
 import { registerLocalInspection, refreshLocalInspection } from './inspection-local.ts';
+import { fitMissionOnEntry } from './mission-entry-fit.ts';
 import { onAppBackground } from './app-lifecycle.ts';
 
 export function createLocalSimulation(s: EditorState) {
@@ -76,6 +77,8 @@ export function createLocalSimulation(s: EditorState) {
       localRunStatus(context, blocked ? 'unsupported' : 'idle', blocked);
       context.previous = context.saved = performance.now();
       show();
+      // Measure after the objective and transport have rendered.
+      fitMissionOnEntry(s);
     },
     dispatch: (value: object) => dispatchLocalSimulation(context, value),
     dispose() {

@@ -1,0 +1,99 @@
+.objective {
+  --objective-top: 74px;
+  position: absolute;
+  z-index: 2;
+  top: var(--objective-top);
+  left: 12px;
+  display: flex;
+  flex-direction: column;
+  width: min(300px, calc(100% - 24px));
+  max-height: max(56px, min(50%, calc(100% - var(--objective-top) - var(--transport-clearance, 80px))));
+  overflow: hidden;
+  border: 1px solid #426057;
+  border-radius: 12px;
+  background: #192a38ed;
+  box-shadow: 0 8px 30px #0004;
+  pointer-events: auto;
+  overflow-wrap: anywhere;
+}
+
+.objective-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: none;
+  gap: var(--wbs-layout-control-gap);
+  padding: 4px 8px 4px 12px;
+}
+
+.objective-header strong {
+  display: block;
+  font-size: 1rem;
+}
+
+#goal-progress {
+  display: block;
+  color: #b8c9d9;
+  font-size: 0.875rem;
+}
+
+#toggle-objective {
+  min-width: var(--wbs-size-control-minimum);
+  min-height: var(--wbs-size-control-minimum);
+}
+
+#objective-details {
+  min-height: 0;
+  padding: 12px;
+  border-top: 1px solid #426057;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+#objective-details:not([hidden]) {
+  display: grid;
+  gap: 16px;
+}
+
+#objective-details p {
+  margin: 0;
+}
+
+#objective-details summary {
+  min-height: var(--wbs-size-control-minimum);
+  align-content: center;
+  cursor: pointer;
+}
+
+#objective-details :is(button, summary):focus-visible,
+#toggle-objective:focus-visible {
+  outline: 2px solid #a9f3ba;
+  outline-offset: -2px;
+}
+
+#objective-details button {
+  min-height: var(--wbs-size-control-minimum);
+  max-width: 100%;
+}
+
+.objective-list {
+  margin: 8px 0 0;
+  padding-inline-start: 24px;
+}
+
+.campaign-run-actions {
+  display: grid;
+  gap: var(--wbs-layout-control-gap);
+  margin-block: 12px;
+}
+
+#mission-hint button {
+  margin-block-start: 12px;
+}
+
+@container workbench (max-width: 500px) {
+  .objective {
+    width: min(264px, calc(100% - 16px));
+    left: 8px;
+  }
+}

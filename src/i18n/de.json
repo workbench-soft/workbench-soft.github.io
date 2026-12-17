@@ -31,7 +31,7 @@
     "tools": {
       "title": "Kostenlose Online-Tools",
       "intro": "Nützliche Browser-Tools von Workbench Soft. Keine Installation nötig.",
-      "paintDescription": "Zeichnen und bearbeiten Sie Bilder mit Pinseln, Formen, Auswahlwerkzeugen, Zauberstab und weichem Kopierstempel. Ihre Bilder bleiben auf Ihrem Gerät.",
+      "paintDescription": "Zeichnen und bearbeiten Sie Bilder mit Pinseln, Formen, Auswahlwerkzeugen, Zauberstab und weichem Kopierstempel. Ihre Bilder bleiben auf Ihrem Gerät. Optionale Steuerelemente des schwebenden Dialogs werden erst bei Bedarf geladen. Lokale Fotos bis 50 MP, einschließlich JPEGs der Nikon D850.",
       "openPaint": "Paint öffnen"
     },
     "hero": {
@@ -244,7 +244,7 @@
             ],
             [
               "Ordnen",
-              "Schrittkarten sortieren die Fotos auf dem Handy, verschieben sie in Datumsordner auf dem NAS und machen das Handy frei."
+              "Schrittkarten sortieren die Fotos auf dem Handy, verschieben sie in Datumsordner auf dem NAS und machen das Handy frei. Unter Android zeigen die Karten für Sortierung und Übertragung den aktuellen Schritt, die Dateianzahl und das Ergebnis. Vor der Übertragung wird das Handy erneut geprüft."
             ],
             [
               "Import aus Google Fotos",
@@ -252,7 +252,7 @@
             ],
             [
               "Auf dem NAS sortieren",
-              "Gewählte NAS-Dateien bekommen Datumsnamen und Ordner, auf dem NAS und im Index zugleich."
+              "Gewählte NAS-Dateien bekommen Datumsnamen und Ordner, auf dem NAS und im Index zugleich. Während des Sortierens zeigt die Karte die bearbeiteten Ordner. In der Prüfung ist der alte Pfad rot und der neue grün. Beim Sortieren eines Monats werden Ordner wie 2025/5 und 2025/05 unter 2025/05 zusammengeführt."
             ],
             ["Betrachter", "Fotos und Videos im Vollbild, mit Wischen zum nächsten. Videos laufen direkt vom NAS."],
             [
@@ -492,7 +492,7 @@
             ["Hey Guitar", "„Hey Guitar, play Metallica One.“ Die App antwortet „Listening“ und spielt ihn."],
             [
               "MIDI-Aufnahme",
-              "Nimmt die Töne und Akkorde auf, die Sie spielen. Töne, die die App selbst abspielt, bleiben aus der Aufnahme."
+              "Nimmt die Töne und Akkorde auf, die Sie spielen. Töne, die die App selbst abspielt, bleiben aus der Aufnahme. Tippen Sie auf die separate Gitarrentaste bei den Wiedergabesteuerungen, um eine echte Gitarre über das Mikrofon aufzunehmen und beim Stoppen die Akkorde zu erkennen."
             ],
             ["Looper", "Kurze Loops auf mehreren Kanälen spielen zusammen."],
             ["Quantisierung", "Eine Länge von 1/1 bis 1/64 setzt Raster, Aufnahme und Looper, wie in Cubase."],
@@ -506,7 +506,7 @@
             ],
             [
               "Akkordblatt",
-              "Akkordnamen in Takten, die mit dem Song aufleuchten. Text mit Akkorden einfügen, und er richtet sich am Song aus."
+              "Akkordnamen in Takten, die mit dem Song aufleuchten. Text mit Akkorden einfügen, und er richtet sich am Song aus. Bei bekannten Studioaufnahmen haben verfügbare Liedtexte mit Zeitmarken Vorrang; die angezeigten Akkorde folgen der gespielten Tabulatur. Bei Fingerstyle-Tabulaturen kann die obere Gitarrenmelodie zeigen, auf welcher gesungenen Silbe der Akkord wechselt."
             ],
             [
               "Songs hochladen",
@@ -524,12 +524,16 @@
             ],
             ["MIDI-Export", "Dateien werden heruntergeladen oder gehen über das Teilen-Menü hinaus."],
             [
+              "Kostenlos und Pro",
+              "Spiele integrierte Songs, lies Liedtexte und Tabs und nutze das Stimmgerät kostenlos. In der Web-App sind alle Funktionen verfügbar."
+            ],
+            [
               "Guitar Upscale Pro",
               "Ein Kauf bei Google Play öffnet Aufnahme, Looper, Songimport und Suche sowie Designs in der Android-App und entfernt Werbung. Im Web sind alle Funktionen offen."
             ],
             [
               "Installation und offline",
-              "Eine PWA, die im Querformat als Vollbild öffnet. Das Android-APK aktualisiert sich selbst."
+              "Eine PWA im Vollbild mit Liedtexten im Hochformat und Spielen im Querformat. Die Android-APK aktualisiert sich selbst."
             ],
             [
               "iPhone-App",
@@ -538,7 +542,7 @@
             ["Bildschirmaufbau", "Das Griffbrett füllt den Bildschirm, die Panels schweben über den Ecken."],
             [
               "Wiedergabepanel",
-              "Spielt das Geladene, geht es schrittweise durch, mischt Songs und speichert sie. Das Akkordfeld zeigt über jedem Akkord ein Griffbild. Ein ?song=-Link oder eine andere App wie Lumiere Player öffnet einen Song."
+              "Spielt das Geladene, geht es schrittweise durch, mischt Songs und speichert sie. Das Akkordfeld zeigt über jedem Akkord ein Griffbild. Ein ?song=-Link oder eine andere App wie Lumiere Player öffnet einen Song. Tippe auf die Lautstärketaste, um einen vertikalen Regler mit Stummschaltung und Schließen zu öffnen. Wechsle zwischen Liedtext im Hochformat und Akkorddiagrammen im Querformat, ohne den Song neu zu starten. Im Querformat bleiben die wichtigsten Wiedergabetasten sichtbar. Weitere Bedienelemente sind mit einem Tipp erreichbar. Wähle im Vollbild mit Liedtext Automatisch drehen, um der Bildschirmausrichtung zu folgen, auch auf dem Kopf, sofern unterstützt. Halte im Vollbild mit Liedtext die Ausrichtungstaste gedrückt, um Automatisch drehen, Querformat oder Hochformat zu wählen."
             ],
             ["Easy- und Pro-Modus", "Easy spielt nur die Akkorde eines Songs, damit Anfänger mitschlagen."],
             ["Song-Links", "Ein Menü sucht den offenen Song auf Seiten für Akkorde, Tabs, Videos und Texte."],
@@ -934,7 +938,7 @@
             ],
             [
               "Kinetic: Tonmischer",
-              "Stellen Sie Gesamtlautstärke, Effekte und Musik separat ein, mit leiser Vorschau und erneutem Versuch bei Fehlern. Der Ton beginnt stumm, wartet auf eine Geste und bleibt lokal."
+              "Jede der fünf Kampagnen hat eine eigene Wiedergabeliste aus insgesamt 48 Aufnahmen. Menü und freie Werkstatt behalten ihre Wiedergabelisten. Die Notentaste und der Regler steuern die Musik."
             ],
             [
               "Kinetic: Reibkupplungen",
@@ -947,6 +951,10 @@
             [
               "Gespeicherte Gruppen in Kinetic",
               "Gruppiere ausgewählte Bauteile per Rechtsklick oder löse ihre Gruppierung auf. Verschiebe die Gruppe gemeinsam oder bearbeite ein Bauteil einzeln. Gruppen bleiben beim Speichern erhalten."
+            ],
+            [
+              "2D- und 3D-Welten in Kinetic",
+              "Wähle eine eigene 2D- oder 3D-Werkstatt. Missions- und Kampagnenabzeichen zeigen den Physikmodus; In die Tiefe enthält nur räumliche Missionen. Ziehe am X-, Y- oder Z-Griff eines gewählten 3D-Teils, um es entlang einer Achse zu bewegen. Verbinde in 3D feste oder einstellbare Zeitrelais; Simulationsstände speichern die verbleibende Wartezeit. SET/RESET-Speicher halten den gesetzten Ausgang bis zum Rücksetzen. Ein Impulstaster liefert sechs hohe Takte pro Druck und bewahrt wartende Impulse im Simulationsstand. Förderbänder transportieren Objekte in 3D entlang ihrer Ausrichtung. Taktregister verzögern ein Signal um einen Simulationstakt. Taktgeber und Speicherschaltungen arbeiten in 3D mit demselben festen Zeitschritt. Unterstützte Motorräder und Kraftfelder lassen sich in 3D per Signal steuern. Drehe das Einwegregal, um die tragende Seite zu wählen. Laser und optische Empfänger lassen sich in 3D verdrahten. Steuere die Achsen von Motorzahnrädern und Riemenscheiben in 3D per Signal. Verbinde in 3D Zahnräder und offene Riemen auf parallelen Achsen. Signalgesteuerte Kupplungen kuppeln die Riemen ein und aus. Leichte und schwere Reibkupplungen rutschen bei Überlast durch. Stoßplatten und gewichtete Wippschalter geben ein Signal, wenn eine Last ihren langen Arm in 3D kippt."
             ]
           ]
         }
@@ -985,7 +993,10 @@
             ],
             ["Start bei der Anmeldung", "Schaltet sich beim ersten Start ein, mit einem Schalter im Menü des Symbols."],
             ["Einstellungsdatei", "Ausgenommene Apps und Wörter, die bleiben, in einer TOML-Datei."],
-            ["Ein Wort fortsetzen", "Angehängte Buchstaben zählen als Rest des Wortes, in seiner Sprache."],
+            [
+              "Ein Wort fortsetzen",
+              "An ein Wort angehängte Buchstaben gelten als Fortsetzung des Wortes in seiner Sprache. Unter Windows wird es auch wiederhergestellt, wenn ein dynamischer Editor das Eingabefeld während der Eingabe neu aufbaut; der Text vor dem Cursor bestätigt es."
+            ],
             [
               "Das App-Symbol",
               "Ein dunkelblaues А und Я auf Hologrammfolie, an der exe, den Verknüpfungen und in den Einstellungen."
@@ -1622,7 +1633,10 @@
               "Porträt",
               "Was du antippst, bleibt scharf, nah oder 10 m entfernt, Person oder Ding. Der Rest wird weich, ein Regler stellt die Unschärfe ein."
             ],
-            ["Mini", "Ein Tilt-Shift-Spielzeuglook in Fotos und Videos, mit der Unschärfe schon in der Live-Vorschau."],
+            [
+              "Mini",
+              "Tippe auf das Bild, um den scharfen Streifen im Foto oder Video zu platzieren. Darüber und darunter wird das Bild für den Miniatureffekt allmählich unscharf."
+            ],
             [
               "Makro",
               "Ein Käfer oder ein Tropfen aus 2 bis 3 cm, so groß wie das Telefon es zulässt, mit der Bildbreite in mm."
@@ -1989,7 +2003,7 @@
           "features": [
             [
               "Ordner direkt öffnen und abspielen",
-              "Öffnet sofort einen Ordnerbaum von Handy, USB-Sticks und NAS und spielt eine Datei ohne Einrichtung oder Scan. Die aktuelle Datei bleibt beim Blättern hervorgehoben. Eine Datei aus Explorer oder Finder öffnet ihre Ordner und scrollt zur Datei. Aktueller Titel in der Musikleiste führt zum laufenden Song. Bei jedem neuen Song öffnen sich seine Ordner und die Liste scrollt zu seiner Zeile. Pause und Fortsetzen behalten die Scrollposition."
+              "Öffnet sofort einen Ordnerbaum von Handy, USB-Sticks und NAS und spielt eine Datei ohne Einrichtung oder Scan. Die aktuelle Datei bleibt beim Blättern hervorgehoben. Eine Datei aus Explorer oder Finder öffnet ihre Ordner und scrollt zur Datei. Aktueller Titel in der Musikleiste führt zum laufenden Song. Bei jedem neuen Song öffnen sich seine Ordner und die Liste scrollt zu seiner Zeile. Pause und Fortsetzen behalten die Scrollposition. Mit der nächsten Version lässt sich der Dateibaum in den Einstellungen auf seine Quellen reduzieren und der vorige Ordnerzustand auch nach einem Neustart wiederherstellen. Die Wiedergabe läuft weiter; das automatische Öffnen beim Titelwechsel pausiert bis zur Wiederherstellung. In der nächsten Version aktualisiert die Suche nach dem aktuellen Titel bei Bedarf eine veraltete Dateiliste. Auf dem iPhone zeigt die Musikansicht auch einen geöffneten Titel außerhalb der Mediathek und springt ohne Neustart der Wiedergabe zu ihm."
             ],
             [
               "Optionale Bibliothek und NAS-Suche",
@@ -1997,7 +2011,10 @@
             ],
             ["Fortsetzen", "Jede Datei merkt sich die Stelle, die Liste zeigt den Fortschritt."],
             ["Untertitel und Ton", "Eingebettete Spuren und Dateien im selben Ordner, auch Kyrillisch."],
-            ["Steuerung", "10 oder 30 Sekunden springen, Tempo ändern, Zufall und Wiederholen."],
+            [
+              "Steuerung",
+              "Beschriftete Sprungtasten für 5, 10 und 30 Sekunden sind von der Kapitel- und Buchnavigation getrennt. Wechsel zum vorherigen/nächsten Kapitel oder Buch erfordern eine Bestätigung; Zeitsprünge erfolgen sofort. Wiedergabegeschwindigkeit, Zufall, Wiederholung und lokale Player-Lautstärke bleiben getrennt von der Systemlautstärke gespeichert."
+            ],
             ["Updates", "Findet neue Releases auf GitHub beim Start oder unter Updates."],
             ["Werbung", "Ein Banner auf dem Startbildschirm, mit einmaliger Freischaltung im Play-Build."],
             ["Sprachen", "In 9 Sprachen, nach der Sprache von Telefon oder Browser."],
@@ -2007,7 +2024,7 @@
             ],
             [
               "Player-Tasten",
-              "Kompakte Tasten lassen mehr vom Film sichtbar. Weitere Aktionen liegen unter …, angeheftete Tasten und ihre Reihenfolge bleiben gespeichert. Nach unten wechselt zur nächsten Reihe und blendet die Leiste erst aus der untersten Reihe aus."
+              "Kompakte Tasten lassen mehr vom Film sichtbar. Weitere Aktionen liegen unter …, angeheftete Tasten und ihre Reihenfolge bleiben gespeichert. Nach unten wechselt zur nächsten Reihe und blendet die Leiste erst aus der untersten Reihe aus. Das Menü öffnet sich neben seiner Taste und schließt mit X, Zurück/Escape oder einem Klick bzw. Tipp außerhalb. Es zeigt nur Aktionen, die nicht in der Leiste liegen. Anheften entfernt eine Aktion aus dem Menü, Lösen bringt sie zurück. Sind die Filmsteuerungen ausgeblendet, hält OK auf der Fernbedienung oder die Eingabetaste den Film an oder setzt ihn fort. Die Schaltfläche Zurück erscheint bei pausierter Wiedergabe. Sie und die Zurück-Taste der Fernbedienung führen zur Liste."
             ],
             ["Sponsoren überspringen", "Mit yt-dlp gespeicherte Videos überspringen ihre SponsorBlock-Abschnitte."],
             [
@@ -2021,7 +2038,7 @@
             ["Musikbibliothek", "Ordner auf Handy, USB und NAS in einer Mediathek, im Hintergrund durchsucht."],
             [
               "Musikplayer",
-              "Künstler und Songs liegen auf dem Startbildschirm neben den Laufwerken. Die Player-Leiste bleibt auf jedem Bildschirm außer Video, mit Brotkrumen und Sortierung nach Künstler. Live-Titel werden übersprungen, standardmäßig an."
+              "Künstler und Songs liegen auf dem Startbildschirm neben den Laufwerken. Die Player-Leiste bleibt auf jedem Bildschirm außer Video, mit Brotkrumen und Sortierung nach Künstler. Live-Titel werden übersprungen, standardmäßig an. Unter Android pausiert Musik bei erkannter Mikrofonaufnahme und wird erst nach Ende der Aufnahme und des vorübergehenden Audiofokusverlusts fortgesetzt, sofern du sie nicht selbst pausiert hast."
             ],
             [
               "MusicBrainz und YouTube",
@@ -2029,7 +2046,7 @@
             ],
             [
               "Hörbücher",
-              "Buchordner nach Autor, jedes Buch mit Cover und Fortschritt. Ein Buch geht dort weiter, wo es stoppte, nach einer Pause etwas früher. Nach einem falschen Sprung geht ein Kapitel an derselben Stelle weiter."
+              "Jedes Buch öffnet in einem eigenen Player mit Cover, Kapitelliste und Gesamtfortschritt. Eingebettete Kapitelmarken werden verwendet, sonst gilt jede Audiodatei als Kapitel. Die Kapitelleiste springt nur innerhalb des aktuellen Kapitels; die Buchleiste zeigt nur den Gesamtfortschritt. Kapitel- und Buchwechsel erfordern Bestätigung; die Wiedergabe setzt an der gespeicherten Stelle fort. Auf Android und Google TV aktualisieren verspätet erkannte Kapitelmarken die Liste ohne Neustart der Wiedergabe. Auf Android, Google TV, webOS und dem Desktop spult die Auswahl der einzigen aktuellen Kapitelzeile das Buch nicht zurück."
             ],
             [
               "Videothek",
@@ -2094,11 +2111,23 @@
             ],
             [
               "Vier Startbereiche und Inhaltsfilter",
-              "Zuletzt / Fortsetzen, Favoriten, Geräte und Bibliothek bleiben sichtbar. Filtern Sie Filme, Serien, Zeichentrick, Musik oder Hörbücher unabhängig vom Bereich; Zurück führt von einer Startansicht zu Zuletzt."
+              "Zuletzt / Fortsetzen, Favoriten, Geräte und Bibliothek bleiben sichtbar. Filtern Sie Filme, Serien, Zeichentrick, Musik oder Hörbücher unabhängig vom Bereich; Zurück führt von einer Startansicht zu Zuletzt. Die Auswahl für Ziel und Medientyp besteht aus getrennten, umrandeten Steuerelementen mit sichtbarem Abstand."
             ],
             [
               "Spulen mit dem Headset",
-              "Bluetooth Weiter und Zurück wechseln bei Musik den Titel und spulen bei Filmen und Hörbüchern. Automatik springt beim Antippen 5 Sekunden und beschleunigt, wenn das Gerät langes Drücken meldet. Automatik sowie 5, 10 oder 30 Sekunden stehen direkt unter „Weitere Aktionen“ zur Auswahl."
+              "Weiter und Zurück über Bluetooth oder das System wechseln bei Musik einmal pro Tastendruck den Titel und spulen in Hörbüchern und Filmen. Vor- und Rückspultasten spulen immer. Automatik springt beim Antippen 5 Sekunden und beschleunigt, wenn das Gerät langes Drücken meldet. Automatik sowie 5, 10 oder 30 Sekunden stehen direkt unter „Weitere Aktionen“ zur Auswahl."
+            ],
+            [
+              "Kontextmenüs für Medieneinträge",
+              "Öffne Weitere Aktionen an einer Medienzeile oder nutze Rechtsklick, langes Drücken oder Umschalt+F10. Wiedergabe verwendet dieselbe Aktion wie die Zeile. Eigenschaften zeigen den Speicherort der ausgewählten Datei; der Dateipfad lässt sich kopieren, sofern die Plattform dies unterstützt. Musikzeilen bieten Warteschlangen- und Favoritenaktionen, Ordner behalten Alles abspielen und Zufallswiedergabe, und zuletzt verwendete Einträge lassen sich aus dem Verlauf entfernen, ohne die Datei zu löschen. Unter Windows und macOS öffnet Im Dateimanager anzeigen die ausgewählte Datei im Explorer oder Finder."
+            ],
+            [
+              "Windows-Infobereich",
+              "Das Lumiere-Symbol bleibt im Windows-Infobereich verfügbar, wenn das Fenster geschlossen wird, sodass die Wiedergabe weiterläuft. Ein Klick schaltet die Wiedergabe um; das Menü öffnet das Fenster erneut oder beendet die App. Wenn Windows das Symbol im ausgeblendeten Bereich ablegt, ziehe es neben die Uhr."
+            ],
+            [
+              "iPhone-App",
+              "Lumiere läuft auf dem iPhone ab iOS 17. Die Tabs Filme, Musik und Hörbücher durchsuchen lokale Medien im Dateien-Ordner der App und in über Dateien hinzugefügten Ordnern. Die Wiedergabe setzt gespeicherte Positionen fort, unterstützt Steuerelemente auf dem Sperrbildschirm sowie Sprachbefehle und das optional aktivierbare Hey Lumi; Pro schaltet Sprache nach sieben kostenlosen Tagen dauerhaft frei."
             ]
           ]
         }

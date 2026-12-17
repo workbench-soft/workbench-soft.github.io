@@ -31,6 +31,7 @@ export async function versionedHarness(browser, url, enableV3 = false) {
     hasTouch = false,
     testUpscale = false,
     joinOnly = false,
+    automatic = false,
   } = {}) => {
     const context = await browser.newContext({
       viewport,
@@ -41,7 +42,7 @@ export async function versionedHarness(browser, url, enableV3 = false) {
     contexts.push(context);
     if (!enableV3 || testUpscale) await installVersionedWorkers(context, url);
     await context.route('https://paint-sync.workbench-soft.com/**', (route) => route.abort());
-    return authorizedPage(context, url, content, serviceOrigin, errors, joinOnly ? 'join-only' : enableV3);
+    return authorizedPage(context, url, content, serviceOrigin, errors, joinOnly ? 'join-only' : enableV3, automatic);
   };
   return {
     service,

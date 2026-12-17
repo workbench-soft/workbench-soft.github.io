@@ -48,6 +48,8 @@ export default {
   },
   worksWith: '함께 쓰는 부품',
   example: '예시',
+  pause: '예시 일시 정지',
+  resume: '예시 계속 재생',
   replay: '예시 다시 보기',
   noPairs: '단독으로 쓰거나 어떤 부품과도 함께 쓸 수 있습니다.',
 } satisfies typeof en;

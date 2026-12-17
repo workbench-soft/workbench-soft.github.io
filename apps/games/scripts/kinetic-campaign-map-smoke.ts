@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
 import type { Locator } from 'playwright';
+import { campaignDimension } from '../src/kinetic/mission-dimension.ts';
 import { CAMPAIGN_CHAPTERS, CURATED_CAMPAIGN } from '../src/shared/machine-curated-campaign.ts';
 
 const CHAPTER =
-  /^Chapter (\d\d), (.+)\. (Complete|In progress|Recommended next|Open)\. \d+ of \d+ solved, \d+ of \d+ stars\.$/;
+  /^Chapter (\d\d), (.+)\. (Complete|In progress|Recommended next|Open)\. \d+ of \d+ solved, \d+ of \d+ stars\. · (2D|3D|2D \/ 3D)$/;
 
 export async function campaignMapSmoke(dialog: Locator) {
   const map = dialog.getByRole('navigation', { name: 'Campaign map' });
@@ -20,6 +21,9 @@ export async function campaignMapSmoke(dialog: Locator) {
     const chapter = CAMPAIGN_CHAPTERS[index]!;
     assert.equal(Number(match[1]), chapter.id);
     assert.equal(match[2], chapter.title);
+    const dimension = campaignDimension(CURATED_CAMPAIGN.filter((mission) => mission.chapter === chapter.id));
+    assert.equal(match[4], dimension, 'The accessible chapter label includes its actual physics mode');
+    assert.equal(await button.locator('[data-space-dimension]').textContent(), dimension);
     assert.ok((await button.textContent())!.includes(match[2]!), 'visible chapter title');
     assert.equal(await button.locator('svg.chapter-art').count(), 1);
   }

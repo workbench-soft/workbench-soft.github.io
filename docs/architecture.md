@@ -23,6 +23,10 @@ API responses and private-room state remain outside the offline cache.
 
 See the [local persistence guide](../apps/games/docs/kinetic-local-projects.md) for limits and recovery behavior.
 
+## Paint editor
+
+The `/paint/` route uses `src/paint/editor` and a generated `public/paint/editor-engine.js` bundle. The native modal path opens synchronously. Only the optional floating Inpaint fallback loads `public/paint/modules/inpaint-popover.js`, and only after that mode is requested. Closing during the load invalidates its pending callback; a failed optional load falls back to the native modal. `src/paint/engine-bundle.test.ts` enforces the 90,000-byte gzip budget and excludes the optional drag adapter from the startup bundle.
+
 ## Parts
 
 | Part            | Folder                      | Built by            |

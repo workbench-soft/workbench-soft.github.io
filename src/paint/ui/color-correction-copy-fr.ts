@@ -1,15 +1,14 @@
 import type { CorrectionCopy } from './color-correction-copy-en';
 
+import { styleCopy } from './color-correction-style-copy';
 export const fr = {
+  ...styleCopy.fr,
   title: 'Correction colorimétrique',
   description: 'Ajustez le calque sélectionné sans modifier ses pixels d’origine.',
   auto: 'Correction colorimétrique automatique professionnelle',
   cancelAuto: 'Annuler l’analyse automatique',
   autoWorking: 'Analyse de l’aperçu d’origine…',
   autoCancelled: 'Analyse automatique annulée. Aucune modification automatique appliquée.',
-  before: 'Avant',
-  after: 'Après',
-  split: 'Séparation avant/après',
   apply: 'Appliquer',
   cancel: 'Annuler',
   reset: 'Tout réinitialiser',

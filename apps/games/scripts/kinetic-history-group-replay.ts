@@ -1,3 +1,4 @@
+import { joinFreeWorkshop } from './kinetic-free-workshop-fixture.ts';
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
 import { connected, until } from './kinetic-smoke-helpers.ts';
@@ -26,7 +27,7 @@ export async function historyGroupReplay(source: Page, peers: HistoryWatch[], id
   guest.on('pageerror', (error) => errors.push(error.message));
   try {
     console.log('Group copy recovery: retain an unacknowledged transaction across capability loss and reload');
-    assert.equal((await guest.goto(source.url()))?.status(), 200);
+    await joinFreeWorkshop(source, guest);
     await historyReady(guest, watch);
     await selectGroup(guest, ids);
     const before = historyState(watch);

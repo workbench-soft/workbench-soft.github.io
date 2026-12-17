@@ -3,8 +3,10 @@ import { isRoomBlueprint } from '../src/shared/machine-room-record.ts';
 import { decodeModeState } from '../src/shared/machine-mode-state.ts';
 import { MODE_KEY, type ModeState } from '../src/shared/machine-mode-types.ts';
 import type { RoomStorage } from './machine-room-storage.ts';
+import type { EditReceipt } from './machine-edit-receipts.ts';
+import { validWorldReceipts } from './machine-mode-world-receipts.ts';
 
-export type ModeWorld = { design: Blueprint; rev: number; commands?: string[] };
+export type ModeWorld = { design: Blueprint; rev: number; commands?: string[]; receipts?: EditReceipt[] };
 export type ModeRuntime = { state: ModeState; worlds: Map<string, ModeWorld> };
 
 const WORLD_PREFIX = 'kinetic-mode-world-v1:';
@@ -16,7 +18,9 @@ const isWorld = (value: unknown): value is ModeWorld =>
   !!value &&
   typeof value === 'object' &&
   isRoomBlueprint((value as ModeWorld).design) &&
-  Number.isSafeInteger((value as ModeWorld).rev);
+  Number.isSafeInteger((value as ModeWorld).rev) &&
+  (value as ModeWorld).rev >= 0 &&
+  validWorldReceipts((value as ModeWorld).commands, (value as ModeWorld).receipts, (value as ModeWorld).rev);
 
 // One runtime per room session. Mode state and competitor worlds reload from
 // storage after hibernation or a restart (PRG-S09).

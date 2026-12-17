@@ -3,6 +3,12 @@
 Status: implementation and acceptance in progress. This feature extends the mandatory
 [Paint delivery specification](../docs/paint-delivery-spec.md), especially P25.6–P25.10.
 
+## One-pager
+
+Professional is the default photo style. Choose Natural, Vivid, Cinematic or Premium HDR and adjust strength from 0 to 200%. Color correction opens at the top of the properties sidebar. A fresh draft
+shows the original and automatic result side by side. Apply saves the
+editable settings. Reopening a saved adjustment keeps its values.
+
 ## User contract
 
 - A raster layer MAY hold an ordered stack of up to eight editable color corrections.
@@ -220,3 +226,39 @@ available. Keep the check bounded by the existing sample count.
   change shadows; the browser regression must check the ready shadow
   sample and exact full-frame Apply parity even when the highlight matches
   the previous preview.
+
+## Changes
+
+### 2026-12-14 Compare an automatic correction on opening
+
+- **Why** Flat photos needed a stronger correction and a second click to see it.
+- **Open** Show loading, then run cancellable Auto on a fresh target. Show the
+  result at 50%, or show the existing error and allow a retry. Keep edits and duplicates intact.
+- **Adjust** Measure tone spread and color intensity in the selected pixels.
+  Increase muted colors and temper excessive saturation. Check proposed settings
+  against sampled channel boundaries. Respect locks and manual edits.
+- **Verify** Cover the panel, rendered scenes and worker validation. Update
+  the panel guide, feature list and changelog with the implementation.
+
+### 2026-12-14 Adaptive photo styles
+
+- **Why** A single global adjustment can leave a hazy view flat or amplify noise in shadows.
+- **Flow** Open a fresh target for Professional. Pick a style to rerun analysis on the source.
+  Watch the progress indicator and compare the halves. Adjust strength, cancel or apply.
+- **Analysis** Compare bounded candidates using measured exposure, color and detail.
+  Use scene cues for portraits, landscapes, food and night. Protect warm skin tones.
+- **Render** Combine local tone compression, contrast, haze reduction, curves, selective
+  color, noise reduction and edge sharpening. Keep masks, locks and manual tools.
+  Premium HDR maps tones from one image within the existing sRGB output.
+- **Check** Test tile seams, recipe round trips, preview and export. Update the panel
+  guide and feature list. Keep prior projects readable.
+
+### 2026-12-14 Backlit daylight and direct comparison
+
+- Drag the labeled split across the actual photo with mouse, touch or keyboard.
+  Keep Before and After shortcuts and an accessible centered starting point.
+- Distinguish shadowed subjects under a bright sky from low-key images.
+  Compare coordinated changes to unlocked light and color controls. Preserve
+  black depth, neutral objects and bright detail. Keep individual edits visible.
+- Verify against a shaded foreground, a night scene and a portrait. Check
+  pointer positions in a letterboxed preview and saved image parity.

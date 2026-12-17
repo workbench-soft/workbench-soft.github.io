@@ -31,7 +31,7 @@ export function beginMaskGesture(
   corner: string | undefined,
   width: number,
 ): Gesture {
-  const original = document.createElement('canvas');
+  const original = mask.ownerDocument.createElement('canvas');
   original.width = mask.width;
   original.height = mask.height;
   original.getContext('2d')!.drawImage(mask, 0, 0);

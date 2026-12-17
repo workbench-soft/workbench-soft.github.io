@@ -23,13 +23,15 @@ const features: Arch['features'] = {
   'Kinetic first-run choices':
     'Der Start öffnet Übungen, Kampagne oder eine private bearbeitbare Werkstatt. Projektlinks umgehen die Auswahl; eine fehlgeschlagene Erstellung bewahrt den vorherigen Entwurf.',
   'Kinetic sound mixer':
-    'Der lokale Tonzustand trennt Gesamtlautstärke, Effekte und Musik. Pause, Reset, Trennung und Hintergrundwechsel beenden aktive Töne.',
+    'Jede der fünf Kampagnen hat eine eigene Wiedergabeliste aus insgesamt 48 Aufnahmen. Menü und freie Werkstatt behalten ihre Wiedergabelisten. Die Notentaste und der Regler steuern die Musik.',
   'Kinetic friction clutches':
     'Die Physik begrenzt das übertragene Drehmoment pro Riemen an der Kupplungswelle. Überlast erlaubt Schlupf, Auskuppeln entfernt die Kopplung.',
   'Kinetic mechanical parts':
     'Planck-Kollisionsformen definieren die Öffnungen. Gelenke begrenzen den Federweg der Puffer.',
   'Kinetic saved part groups':
     'Der Bauplan speichert die Gruppenzugehörigkeit zusammen mit Bauteilen und Verbindungen. Gruppenänderungen nutzen den gemeinsamen Versionsverlauf.',
+  'Kinetic 2D and 3D worlds':
+    'Das Menü erstellt einen Bauplan im gewählten Raum. Abzeichen lesen Missionsdaten oder den aktiven Bauplan; die Fork-API nutzt die passende Schemaversion. Die Achsgriffe projizieren den Zeigerstrahl auf eine Weltachse und nutzen die geprüfte Bewegung und Rückgängig-Funktion. Ein Zähler mit festen Simulationsschritten steuert die räumlichen Zeitrelais; Snapshot v3 stellt die verbleibenden Takte wieder her. Der SET/RESET-Speicher nutzt das gespeicherte Aktivitätsbit und die SET-Quelle. Der Impulstaster speichert seine verbleibenden Takte im Schalterbyte des Bauteils. Die von Rapier berechnete Kontaktlast bestimmt die Reibung an der ausgerichteten Bandoberfläche. Der Schnappschuss des Taktregisters speichert den nächsten Abtastwert neben der aktuellen Ausgabe. Schnappschuss v4 stellt die Taktphase und den Schaltungsspeicher wieder her. Elektrische Signale steuern die Winkelgeschwindigkeit unterstützter Motoren um ihre lokale Achse. Der Rapier-Kontaktfilter folgt der markierten Seite des Einwegregals. Rapier-Strahlen aktualisieren optische Empfänger für den nächsten Schaltungstakt. Geschaltete Antriebsrotoren begrenzen das Drehmoment an ihrem Drehgelenk. Räumliche Antriebsverbindungen prüfen parallele Achsen in derselben Ebene und übertragen Drehmoment im Verhältnis der Radien.',
 };
 
 export default features;

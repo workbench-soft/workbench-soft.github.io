@@ -1,8 +1,10 @@
+import { browserStorage } from './library-preferences.ts';
 import { clampPitch, clampYaw } from './camera.ts';
 import { MAX_VIEW_SCALE, MIN_VIEW_SCALE } from './viewport-fit.ts';
 
 export type SavedView = {
   schemaVersion: 1;
+  runId?: string;
   x: number;
   y: number;
   scale: number;
@@ -71,4 +73,15 @@ export function applyView(view: View, saved: SavedView) {
     roll: saved.roll ?? 0,
     orbit: saved.orbit,
   });
+}
+
+export function restoreRunView(view: View, runId: string) {
+  try {
+    const saved = decodeView(browserStorage()?.getItem(VIEW_KEY) ?? null);
+    if (saved?.runId !== runId) return false;
+    applyView(view, saved);
+    return true;
+  } catch {
+    return false;
+  }
 }

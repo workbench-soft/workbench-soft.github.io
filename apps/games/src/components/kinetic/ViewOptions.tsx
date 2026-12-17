@@ -37,7 +37,7 @@ export function ViewOptions({ model, onAction, copy }: Props) {
         event.currentTarget.value = '';
         if (
           menuActions.some(([value]) => value === action) ||
-          (model.orbit && isOrbitStep(action)) ||
+          (model.orbit && (isOrbitStep(action) || action === 'reset-orientation')) ||
           action === 'fit-selection' ||
           action === 'reset-view' ||
           copy.options.some(([quality]) => action === `quality-${quality}`)
@@ -65,6 +65,7 @@ export function ViewOptions({ model, onAction, copy }: Props) {
               {label}
             </option>
           ))}
+          <option value="reset-orientation">{copy.resetOrientation}</option>
         </optgroup>
       )}
       <optgroup label={qualityLabel}>

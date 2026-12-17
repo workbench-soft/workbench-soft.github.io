@@ -39,8 +39,12 @@ export async function fragmentBackupRoundTrip(page: Page, name: string) {
   await panel.getByRole('button', { name: 'Import as separate backup', exact: true }).click();
   await panel.getByText('Imported as a separate local backup.', { exact: true }).waitFor();
   page.once('dialog', (dialog) => void dialog.accept());
+  const originalRoom = new URL(page.url()).searchParams.get('room');
   await row.getByRole('button', { name: 'Open in new workshop', exact: true }).click();
-  await page.waitForURL((url) => url.searchParams.get('room')?.startsWith('p-') === true);
+  await page.waitForURL((url) => {
+    const room = url.searchParams.get('room');
+    return room !== originalRoom && room?.startsWith('p-') === true;
+  });
   return backup;
 }
 

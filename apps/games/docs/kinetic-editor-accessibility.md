@@ -20,6 +20,13 @@ The integrated library exposed tiles taller than their scrollport at native 200%
 and 400% zoom. Short compact panels now use horizontal tiles; very short panels
 keep the icon, full name, availability and dimensions within the same focused
 target. Native checks also cover About, Favorite and the longest catalogue name.
+The grouped library's equal tile height uses `min-block-size`, which is
+`min-height` in horizontal text. It now keeps a 44 px floor, since the 400% run
+measured the very short tile below the target once the floor was dropped.
+Each case opens a new private workshop from the main menu, the only free
+workshop entry since the mission picker lost its free workshop option. A newer
+production deployment cancels an older acceptance run, whose release marker
+check would otherwise fail on the newer commit.
 
 ## Status and evidence
 
@@ -150,11 +157,21 @@ The game now registers the verified shared Vitest matcher and tests real Preact
 library details, library filters, part tiles and placement validation with axe.
 Use `mise x -- pnpm a11y:focused` to run the current rendered DOM audits.
 
-The pinned 0.2.0 interaction checker audits each authored Kinetic suite; the full `mise x -- pnpm a11y:coverage` gate still fails on review cases.
-The codemod's file discovery matches all 258 Vitest Kinetic files, but some
-logic-only suites require classifier fixes and rendered suites need independent
-fixtures before that full command can pass. Focused audits do not certify all
-WCAG 2.2 AA criteria or replace native screen-reader verification.
+The pinned 0.2.0 interaction checker audits each authored Kinetic suite, and
+`mise x -- pnpm a11y:coverage` passes on every file in `src/components/kinetic`.
+The Kinetic editor accessibility workflow runs it before `a11y:focused`, so a
+new rendered interaction fails CI until it sits in its own `describe` with a
+`beforeEach` and one awaited `toBeAccessible()` test. Logic-only suites live in
+`src/kinetic`. Read-only DOM queries for setup sit in `dom-test-support.ts`.
+Focused audits do not certify all WCAG 2.2 AA criteria or replace native
+screen-reader verification.
+
+## Languages
+
+Each rendered string ships in en, ru, de, fr, es, zh, ja, ko and nb.
+`catalog-sync.test.ts` and the literal ratchet in `src/kinetic/i18n` fail on a
+missing language, and the Language setting marks each option with its own
+`lang`. See [the localization spec](../../../specs/kinetic-localization.md).
 
 ## Rendered component interaction inventory
 
@@ -167,3 +184,30 @@ selection, invalid placement and first tutorial step. Native browser, keyboard,
 forced-colour and reduced-motion checks remain independent. Review any mounted
 UI tests still outside this frontend inventory before asserting complete
 coverage or WCAG conformance.
+
+## Rejected edit disclosure target (KUX10)
+
+The native disclosure for rejected edits uses the canonical minimum control size,
+with the larger coarse-pointer target and a visible keyboard focus outline.
+The collaboration browser audit retains its WCAG 2.2 AA axe assertions and
+checks the rendered disclosure dimensions when visible. A prior failure is
+recorded in [collaboration job 151494043412](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49243056301/job/151494043412).
+This change requires fresh browser evidence; physical Android/iOS and screen
+reader acceptance remain open under [KUX10](../../../specs/kinetic-studio/mobile-ux-follow-up.md).
+
+The campaign's saved-blueprint action now aligns the disclosure heading, not
+the potentially tall expanded contents, and focuses that heading without a
+second native scroll. Rejected edits and saved blueprints have separate
+canonical section spacing and native disclosure target sizing. The campaign
+test retains checkpoint content checks and requires the focused heading to
+be unobscured. The full axe gate is unchanged; target-size failures preserve
+the actual scroll ancestors, hit stacks and a failure screenshot.
+
+## Context toolbar clearance (KUX10)
+
+The part suggestion rail is a measured blocker for the anchored context
+toolbar. Resizing the suggestion rail invalidates placement without resizing
+the canvas. When the toolbar cannot fit above the rail, the existing compact
+dock is used; the canonical target sizes, spacing and two-row limit stay.
+The mobile browser regression checks the whole toolbar against the visible
+suggestion rail before capturing evidence, not only button centre hit tests.

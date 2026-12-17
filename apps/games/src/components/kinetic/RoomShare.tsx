@@ -18,9 +18,21 @@ export function RoomShare({ isPrivate, enabled, onShare }: Props) {
       <span class="expanded-header-label" aria-hidden="true">
         {label}
       </span>
-      <span class="compact-header-label" aria-hidden="true">
-        {isPrivate ? t.manage : t.share}
-      </span>
+      <svg
+        class="compact-header-label"
+        aria-hidden="true"
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M19 8v6m-3-3h6" />
+        <circle cx="9" cy="7" r="4" />
+      </svg>
     </button>
   );
 }
