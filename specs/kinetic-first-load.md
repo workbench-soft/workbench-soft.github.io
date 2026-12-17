@@ -12,7 +12,7 @@
 - **Risks** a language file that fails to load leaves English on screen. Search
   by a part's name in another language needs its own small file.
 - **Now** the menu takes 207 KB, inside the budget. The workshop takes 378 KB.
-- **Next** LOAD3 stops growth with a size check. The mission data, 77 KB, is what keeps the workshop over the budget.
+- **Next** the size check stops growth. The mission data, 77 KB, is what keeps the workshop over the budget.
 
 ## Scope and non-goals
 
@@ -116,21 +116,29 @@ Turned down:
 - [x] LOAD2: the menu and the workshop load only the code they use first.
       Depends on: LOAD1. Paths: the import graph of `mount-main-menu.ts` and
       `mount-workshop.ts`. Acceptance: the budget above. Tests: build measurement,
-      browser check of the menu, a mission and a local run. State: implemented, main and deploy pending. Gap: the workshop is 78 KB over, see Changes. Evidence: #2562 and Changes.
-- [ ] LOAD3: the build fails when a screen passes its size limit. Depends on:
+      browser check of the menu, a mission and a local run. State: merged, live on `91309b67`. Gap: the workshop is 78 KB over, see Changes. Evidence: #2562, #2567, [Games run 49976346341](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49976346341). Open: the collaboration browser shard timed out on `91309b67` and is being rerun.
+- [x] LOAD3: the build fails when a screen passes its size limit. Depends on:
       LOAD2. Paths: `apps/games/scripts/`, `package.json`. Acceptance: a limit set
       below the measured size fails the build with the screen and both numbers.
-      Tests: script test. State: planned. Evidence: none.
+      Tests: script test. State: implemented, main pending. Evidence: `scripts/kinetic-first-load-budget.ts` runs in `pnpm build`; limits menu 300 KB, workshop 385 KB; build measured 206.7 KB and 378.0 KB.
 
 ## Continuation
 
 - Updated: 2026-12-17. Baseline: `workbench-soft/workbench-soft.github.io` at
   `2db37585`.
-- Active ownership: branch `kinetic-load-split`.
-- Next: LOAD3. Measured sizes to set the limits from: menu 207 KB, workshop 378 KB.
+- Active ownership: branch `kinetic-size-check`.
+- Next: a new task to load the mission data on demand, which would bring the workshop under 300 KB. Lower the workshop limit with it.
 - Blockers: none.
 
 ## Changes
+
+### 2026-12-17 LOAD3, size check
+
+- **Check** `pnpm build` runs `scripts/kinetic-first-load-budget.ts` after
+  Astro. It sums the gzip size of the page scripts and each screen's chunk with
+  its static imports, and fails with the screen and both numbers.
+- **Limits** menu 300 KB, the budget. Workshop 385 KB, 7 KB above its measured
+  378 KB, until the mission data loads on demand.
 
 ### 2026-12-17 LOAD2, dialogs on demand
 
