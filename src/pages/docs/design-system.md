@@ -35,7 +35,9 @@ The Checkbox contract defines binary and mixed (select-all) variants, including 
 
 Use a flat or raised React Card to group related content. The interactive React variant adds a visible primary link for navigation or a button for a command. Supporting controls keep their own keyboard targets. All three variants use the shared panel spacing. Product and native platform acceptance remain part of the rollout.
 
-React Tooltip adds a short description to a labeled control. It appears on keyboard focus and pointer hover, stays open while the pointer is over the message, and closes on Escape. Use visible text for instructions people need to act. The source implementation is included in the Web UI 0.11.0 candidate.
+React Tooltip adds a short description to a labeled control. It appears on keyboard focus and pointer hover, stays open while the pointer is over the message, and closes on Escape. Use visible text for instructions people need to act. [Web UI 0.11.0](https://github.com/workbench-soft/workspace/releases/tag/web-ui-v0.11.0) includes Tooltip and the interactive Card.
+
+React Tabs switches between sibling panels in a named region. In manual mode, arrow keys move focus and Enter or Space opens the focused panel. Use automatic activation when every panel is immediately available. Labels wrap at narrow widths, and right-to-left interfaces can set the matching arrow order. The source implementation is included in the Web UI 0.12.0 candidate.
 
 Menus, other overlays, navigation, feedback and composed screen patterns remain part of the rollout. Native platform adapters share the interaction and token contracts but require their own acceptance evidence.
 
