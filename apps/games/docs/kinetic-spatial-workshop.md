@@ -32,6 +32,8 @@ Place an **Impact panel** or **Weighted rocker switch** under a falling load. Ai
 
 A switched gear or pulley uses the same wires. A high signal powers its axle. When the signal drops, the wheel coasts.
 
+In a local 3D workshop, **Play** and **Step** wait for the spatial engine on the first run. The controls are temporarily unavailable while it loads.
+
 ## Transfer rotation between axles
 
 Place two gears or two pulleys with parallel axles and align their faces in the same plane. Mesh gears at their outer edges or leave a gap between pulleys. In **Connections**, select the two axle ports and connect them. The preview follows the parts in depth. Gear pairs reverse the direction of rotation. An open belt turns both pulleys in the same direction, with the larger pulley turning more slowly.

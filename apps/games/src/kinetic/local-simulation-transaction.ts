@@ -8,6 +8,7 @@ import { finishLocalSimulation, restoreLocalSimulation } from './local-simulatio
 import { parseRunCommand } from '../shared/machine-run-control-envelope.ts';
 import { runSuccessMessage } from './run-control-feedback.ts';
 import { localRunCopy } from './local-run-copy.ts';
+import { prepareBrowserSpace } from '../shared/spatial/rapier-compat.ts';
 
 export function dispatchLocalSimulation(context: LocalSimulationContext, value: object) {
   if (!localSimulationCommand(value)) return false;
@@ -23,12 +24,16 @@ export async function commitLocalSimulation(context: LocalSimulationContext, val
   const before = context.run!,
     generation = context.generation;
   const wasRunning = before.phase === 'running';
+  const play = 't' in value && value.t === 'play';
+  const command = parseRunCommand(value);
   let rollback: LocalRunRecord | undefined;
   let storageStarted = false;
   freezeLocalRun(context);
   showSaveStatus(context.state, 'local-saving');
   try {
     rollback = await captureLocalRun(before, 0);
+    if (context.generation !== generation) return;
+    if (play || command?.op.t === 'step') await prepareBrowserSpace(before.draft.backup.design);
     if (context.generation !== generation) return;
     const next = applyLocalSimulationOperation(before, value);
     context.run = next;
@@ -38,9 +43,8 @@ export async function commitLocalSimulation(context: LocalSimulationContext, val
     context.persisted = saved;
     showSaveStatus(context.state, 'local-saved');
     localRunStatus(context, 'idle');
-    const command = parseRunCommand(value);
     if (command) updateFeedback('notice', runSuccessMessage(command.op, next.tick));
-    if ('t' in value && value.t === 'play') context.state.sound.unlock();
+    if (play) context.state.sound.unlock();
   } catch (error) {
     if (context.generation !== generation) return;
     await restoreLocalSimulation(context, before, rollback, generation, error, storageStarted, wasRunning);
