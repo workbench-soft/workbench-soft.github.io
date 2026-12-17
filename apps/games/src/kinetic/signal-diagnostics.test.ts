@@ -12,6 +12,11 @@ function status(kind: Kind, count: number, active: string[] = []) {
 }
 
 describe('Electrical diagnosis', () => {
+  it('reports the output state of a belt generator', () => {
+    expect(status('beltGenerator', 0)).toBe('Signal: low');
+    expect(status('beltGenerator', 0, ['target'])).toBe('Signal: high');
+  });
+
   it('distinguishes unconnected, low and powered actuators', () => {
     expect(status('switchedWheel', 0)).toContain('disconnected');
     expect(status('switchedWheel', 1)).toContain('input low');

@@ -6,13 +6,13 @@ import { poweredRotorFixture, POWERED_ROTOR_CHECKPOINTS } from './spatial-powere
 import { transmissionFixture } from './spatial-transmission-fixture.ts';
 import { clutchFixture } from './spatial-clutch-fixture.ts';
 import { rockerFixture } from './spatial-rocker-fixture.ts';
+import { generatorFixture } from './spatial-generator-fixture.ts';
 
 /** Ticks where every platform must report the same position hash (1 s, 10 s, 60 s). */
 export const DETERMINISM_TICKS = [60, 600, 3600] as const;
 export const FIXTURE_COUNT = 20;
 const MOVERS: Kind[] = ['ball', 'marble', 'domino', 'crate', 'block'];
 
-// A seeded LCG keeps the scenes identical on every platform without Math.random.
 function lcg(seed: number) {
   let state = seed >>> 0;
   return () => {
@@ -57,7 +57,6 @@ export function spatialFixture(n: number): Blueprint {
   return { parts, links: [], space: 'spatial' };
 }
 
-/** Steps one fixture and returns its position hash at each determinism tick. */
 export function fixtureHashes(design: Blueprint, checkpoints: readonly number[] = []): string[] {
   const live: Body[] = bodies(design);
   const hashes: string[] = [];
@@ -96,5 +95,6 @@ export function determinismReport(): Record<string, string[]> {
     'fixture-clutches': fixtureHashes(clutchFixture('lightFrictionClutch', 'clock'), POWERED_ROTOR_CHECKPOINTS),
     'fixture-impact-panel': fixtureHashes(rockerFixture('impactPanel'), [55, 100]),
     'fixture-weighted-rocker': fixtureHashes(rockerFixture('rockerSwitch'), [55, 100]),
+    'fixture-belt-generator': fixtureHashes(generatorFixture(3, 'clock'), POWERED_ROTOR_CHECKPOINTS),
   };
 }
