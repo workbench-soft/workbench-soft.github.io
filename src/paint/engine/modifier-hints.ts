@@ -8,7 +8,7 @@ export function modifierHints(t: string, altKey: string, commandKey: string, sel
     hints.push(['shift', 'Shift + drag', 'Equal sides']);
   else if (t === 'transform') hints.push(['shift', 'Shift + drag', 'Keep ratio / snap rotation']);
   else if (t === 'hand') hints.push(['shift', 'Shift + drag', 'Lock pan direction']);
-  if (t === 'clone') hints.push(['alt', altKey + ' + click', 'Set anchor']);
+  if (t === 'clone' || t === 'healing') hints.push(['alt', altKey + ' + click', 'Set anchor']);
   else if (t !== 'inpaint') hints.push(['alt', altKey, 'Temporarily switch Move / previous tool']);
   if (['rect', 'ellipse', 'rectSelect', 'ellipseSelect'].includes(t))
     hints.push(['command', commandKey, 'Draw from center']);

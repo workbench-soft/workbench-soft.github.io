@@ -87,9 +87,15 @@ diverged from main on 2026-12-15; these slices replace it and reuse its ideas.
       the old limit. State: implemented. Evidence: `property-presentation`,
       `retouch-copy` and `drawing-start` tests and
       `paint-browser-retouch-settings.mjs` pass on the built editor.
-- [ ] R06c: Healing source without Alt. Depends on: R06a. A Set source button
+- [x] R06c: Healing source without Alt. Depends on: R06a. A Set source button
       and a touch flow choose the Healing Brush source; the brush outline shows
-      at document scale. State: planned. Evidence: none.
+      at document scale. State: implemented. Before this slice Alt + click
+      started a stroke and failed with "Choose a healing source before
+      drawing". Healing Brush now shares the Clone stamp source flow: Set
+      anchor, a tap or click to pick, Alt/Option + click, the anchor marker
+      and the brush outline. A stroke without a source shows the source hint
+      and changes no pixels. Evidence: `gesture-start-routing.test.ts` and
+      `paint-browser-retouch-healing.mjs` pass on the built editor.
 - [ ] R06d: Acceptance and guides. Depends on: R06b, R06c. Keyboard, touch and
       axe checks at 1280x900, 390x844 and 844x390, and a Retouch section in the
       nine Paint guides. State: planned. Evidence: none.

@@ -16,6 +16,7 @@ import { cancelAi } from './inpaint-dialog.js';
 import { activeLayer } from './document-state.js';
 import { renderOverlay } from './selection-preview.js';
 import { prepareRetouchTool } from './drawing-retouch.js';
+import { sourceTool } from '../engine/gesture-start-routing.js';
 import { canvasLabel, toolStatus } from '../../../public/paint/modules/tool-presentation.js';
 
 export function sampleSharedPresence(point: Point | null) {
@@ -87,7 +88,7 @@ export function choose(t: string, temporary = false, announce = true): boolean {
   if (ui.cloneButton?.isConnected)
     for (const b of document.querySelectorAll<HTMLElement>('[data-tool]'))
       b.setAttribute('aria-pressed', String(b.dataset.tool === t));
-  setPropertyButton('sample', { hidden: t !== 'clone' });
+  setPropertyButton('sample', { hidden: !sourceTool(t) });
   if (announce) say(toolStatus(t, input.selections.has(t), input.shapes.has(t)));
   prepareRetouchTool(t);
   updateGuide();

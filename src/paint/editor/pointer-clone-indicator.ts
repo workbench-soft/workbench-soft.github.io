@@ -6,11 +6,12 @@ import { placeCloneIndicator } from './pointer-modifiers.js';
 import { advancedValue } from './properties.js';
 import { value } from './tool-settings.js';
 import type { Point } from './types.js';
+import { sourceTool } from '../engine/gesture-start-routing.js';
 
 export function updateCloneIndicator(hover: Point | null, panning: boolean) {
   const { cloneCursor: cursor, cloneAnchor: anchor } = surfaces;
   const g = input.gesture;
-  const active = input.tool === 'clone';
+  const active = sourceTool(input.tool);
   const picking = active && (input.sampling || (input.altHeld && input.altReturnTool === null)) && !g;
   ui.toolPalettePort?.update(input.tool, picking);
   if (ui.cloneButton?.isConnected && ui.cloneButton.dataset.sampling !== String(picking))
@@ -28,7 +29,10 @@ export function updateCloneIndicator(hover: Point | null, panning: boolean) {
   const diameter = brush ? brush.width : value('size');
   if (p && !cursor.hidden) placeCloneIndicator(cursor, p, diameter);
   if (!anchor.hidden && input.source) {
-    const sample = p && g?.kind === 'clone' && g.offset ? { x: p.x + g.offset.x, y: p.y + g.offset.y } : input.source;
+    const sample =
+      p && (g?.kind === 'clone' || g?.kind === 'healing') && g.offset
+        ? { x: p.x + g.offset.x, y: p.y + g.offset.y }
+        : input.source;
     placeCloneIndicator(anchor, sample, diameter);
   }
 }

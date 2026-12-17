@@ -1,3 +1,4 @@
+import { sourceTool } from './gesture-start-routing.js';
 import { measurePinch } from './viewport-geometry.js';
 
 type Point = { x: number; y: number };
@@ -36,7 +37,7 @@ export function shouldDeferPointerAction(
     inStage &&
     !onHandle &&
     !space &&
-    (['text', 'wand', 'smart', 'fill', 'eyedropper'].includes(tool) || (tool === 'clone' && sampling))
+    (['text', 'wand', 'smart', 'fill', 'eyedropper'].includes(tool) || (sourceTool(tool) && sampling))
   );
 }
 
