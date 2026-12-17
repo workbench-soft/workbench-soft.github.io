@@ -40,7 +40,6 @@ try {
   await verifyPaintShell(page);
   await verifyLiquifyEditorPort(page);
   await verifyLiquifyEditorHistory(browser, url);
-  await verifyRetouchPalette(browser, url, axe);
   await verifyLiquifyRasterHistory(page);
   await verifyLiquifyPreparedPatch(page);
   await verifyLiquifyPreviewDom(browser);
@@ -48,6 +47,7 @@ try {
   await verifyLiquifyMountedSession(browser);
   if (process.env.PAINT_BROWSER_DIST === '1') {
     await verifyLiquifyPanel(browser, url, axe);
+    await verifyRetouchPalette(browser, url, axe);
     await verifyLiquifyApplyGuards(browser, url);
   }
   await verifyRecentClipboard(browser, url);
