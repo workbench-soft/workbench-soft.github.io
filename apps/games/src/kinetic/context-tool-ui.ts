@@ -2,6 +2,7 @@ import { h, render } from 'preact';
 import { ContextPartTools } from '../components/kinetic/ContextPartTools.tsx';
 import type { EditorState } from './state.ts';
 import { contextGesture, contextToolModel } from './context-tool-model.ts';
+import { goalScreenBounds } from './goal-overlay.ts';
 import { contextPosition } from './context-tool-position.ts';
 import { contextBlockerBounds, selectedContextBounds } from './context-tool-bounds.ts';
 import { selectionActionContext } from './selection-action-context.ts';
@@ -51,7 +52,7 @@ export function updateContextTools(s: EditorState, spatial?: SpatialOptions) {
       ? contextPosition(
           area,
           geometry.anchor,
-          [...geometry.handles, ...contextBlockerBounds(s)],
+          [...geometry.handles, ...contextBlockerBounds(s), ...(spatial ? [] : goalScreenBounds(s))],
           model.showRotate ? 5 : 3,
         )
       : undefined;

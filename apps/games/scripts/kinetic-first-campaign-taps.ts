@@ -12,6 +12,7 @@ export async function firstCampaignTaps(browser: Browser, origin: string) {
   const { kind, level } = firstCampaignFixture();
   for (const [width, height] of [
     [320, 568],
+    [390, 844],
     [844, 390],
   ]) {
     const context = await browser.newContext({ viewport: { width, height }, hasTouch: true, isMobile: true });
@@ -58,6 +59,24 @@ export async function firstCampaignTaps(browser: Browser, origin: string) {
         added.map((p) => p.kind),
         [kind],
       );
+      const tools = page.locator('#context-part-tools');
+      await tools.waitFor({ state: 'visible' });
+      await paint(page);
+      const toolbar = await tools.boundingBox();
+      const current = await board.boundingBox();
+      assert.ok(toolbar && current);
+      const left = current.x + current.width / 2 - camera.x * camera.scale;
+      const top = current.y + current.height / 2 - camera.y * camera.scale;
+      for (const marker of [level.parts[0], ...level.goals]) {
+        const goal = sceneBounds([], [marker]);
+        assert.ok(
+          toolbar.x + toolbar.width <= left + goal.left * camera.scale ||
+            toolbar.x >= left + goal.right * camera.scale ||
+            toolbar.y + toolbar.height <= top + goal.top * camera.scale ||
+            toolbar.y >= top + goal.bottom * camera.scale,
+          'The selected ramp toolbar clears the start and receiver',
+        );
+      }
       await library.tap();
       assert.equal(await stock(), available - 1);
       await choice.tap();

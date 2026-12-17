@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Kinetic keeps the start and receiver clear of floating part controls on phones.
+
 - Kinetic frames mobile missions clear of objectives, notices and reset controls on entry.
 
 - Kinetic keeps your mobile camera position when you rejoin a paused room and return to Edit.
