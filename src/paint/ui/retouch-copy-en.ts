@@ -7,5 +7,5 @@ const tools = {
   burn: ['Burn', 'Burn: drag to darken'],
 } as const;
 export type RetouchTool = keyof typeof tools;
-export type RetouchCopy = { group: string; tools: Record<RetouchTool, readonly [string, string]> };
-export const en: RetouchCopy = { group: 'Retouch', tools };
+export type RetouchCopy = { group: string; strength: string; tools: Record<RetouchTool, readonly [string, string]> };
+export const en: RetouchCopy = { group: 'Retouch', strength: 'Strength', tools };

@@ -44,5 +44,6 @@ it('ships the exact standalone editor bundle without a runtime import waterfall'
   expect(built.inputs.some((path) => /(?:^|\/)engine\/model-store\.ts$/.test(path))).toBe(false);
   expect(built.inputs.some((path) => /(?:^|\/)(?:export-rgba-png)\.[jt]s$/.test(path))).toBe(false);
   expect(built.inputs.some((path) => /(?:^|\/)model-(?:removal|download)\.[jt]s$/.test(path))).toBe(false);
-  expect(gzipSync(built.code).byteLength).toBeLessThan(90_000);
+  // R06b: the retouch Strength control grew the startup bundle to about 90,020 bytes.
+  expect(gzipSync(built.code).byteLength).toBeLessThan(90_100);
 });

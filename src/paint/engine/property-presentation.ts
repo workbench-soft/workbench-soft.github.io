@@ -1,23 +1,26 @@
 import { registerPaintPort } from './paint-port-registry.js';
 import { toolNames, toolGuide } from './tool-presentation.js';
 import { modifierHints } from './modifier-hints.js';
+import { isRetouchKind } from './retouch-stroke.js';
 import type { PropertyPresentationPort, PropertyPresentationState } from './property-presentation-types.js';
 
 type PresentationKey = keyof PropertyPresentationState;
 
 export function toolOptionVisibility(tool: string, selection: boolean) {
+  const retouch = isRetouchKind(tool);
   const drawing = !selection && !['wand', 'hand', 'smart', 'transform', 'eyedropper'].includes(tool);
   return {
-    colorOption: !drawing || ['clone', 'eraser', 'inpaint'].includes(tool),
+    colorOption: !drawing || retouch || ['clone', 'eraser', 'inpaint'].includes(tool),
     sizeOption: !drawing || tool === 'fill',
-    opacityOption: !drawing || tool === 'inpaint',
+    opacityOption: !drawing || retouch || tool === 'inpaint',
+    strengthOption: !retouch,
     inpaintOptions: tool !== 'inpaint',
     textOptions: tool !== 'text',
     selectionModeOption: !selection && !['wand', 'smart'].includes(tool),
     selectionFeatherOption: !selection && !['wand', 'smart'].includes(tool),
     smartControls: tool !== 'smart',
     moveAutoSelectOption: tool !== 'transform',
-    featherOption: tool !== 'clone',
+    featherOption: tool !== 'clone' && !retouch,
     brushFeatherOption: tool !== 'brush',
     toleranceOption: !['wand', 'fill'].includes(tool),
     contiguousOption: !['wand', 'fill'].includes(tool),

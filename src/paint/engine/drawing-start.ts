@@ -24,7 +24,7 @@ export function beginDrawingGesture<C, S, K extends string = string>(
     color: settings.color,
     opacity: settings.opacity,
     feather: settings.feather,
-    strength: settings.strength ?? 0.5,
+    strength: settings.strength,
     filled: settings.filled,
     pointerId: e.pointerId,
   };

@@ -6,7 +6,7 @@ import { beginDrawingGesture } from './engine/drawing-start';
 function fixture() {
   const point = { x: 30, y: 30 };
   const event = { pointerId: 1, pointerType: 'pen', pressure: 0.5, type: 'pointerdown' };
-  const settings = { size: 12, color: '#123456', opacity: 0.4, feather: 0.2, filled: false };
+  const settings = { size: 12, color: '#123456', opacity: 0.4, feather: 0.2, strength: 0.5, filled: false };
   const source = {};
   const state = {};
   const ports = {

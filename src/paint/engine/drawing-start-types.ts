@@ -8,7 +8,7 @@ export type Settings = {
   color: string;
   opacity: number;
   feather: number;
-  strength?: number;
+  strength: number;
   filled: boolean;
 };
 export type Gesture<C, S, K extends string = string> = {
