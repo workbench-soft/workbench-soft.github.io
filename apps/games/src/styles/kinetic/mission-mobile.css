@@ -22,3 +22,13 @@
     display: none;
   }
 }
+
+/* Keep mission controls reachable at high browser zoom. */
+@media (max-width: 599px) and (max-height: 459px) {
+  #editor-layout:has(.objective) {
+    overflow-y: auto;
+  }
+  .studio-layout:has(.objective) {
+    min-height: 420px;
+  }
+}

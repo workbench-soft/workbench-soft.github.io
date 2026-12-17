@@ -6,6 +6,7 @@ This U01 slice adds collapsible, resizable desktop sidebars and a compact panel
 presentation for Parts and Inspector. The layout uses Preact while preserving
 the existing editor islands and canvas. Panel changes are local UI operations;
 they do not edit the shared design or change a blueprint or room protocol.
+At high browser zoom on short, narrow screens, scroll the mission editor vertically to reach the objective, mission reset and simulation controls.
 
 ### Desktop controls
 
