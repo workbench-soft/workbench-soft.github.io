@@ -1,6 +1,6 @@
-import { accessibleMissionControls } from './kinetic-a11y-focus.ts';
 import assert from 'node:assert/strict';
 import type { Browser } from 'playwright';
+import { mobileMissionControls } from './kinetic-mobile-goals.ts';
 import { sceneBounds } from '../src/kinetic/viewport-fit.ts';
 import { firstCampaignFixture, launchFirstCampaign, savedCamera } from './kinetic-first-campaign-gesture.ts';
 import { localCommit } from './kinetic-local-commit-support.ts';
@@ -87,9 +87,7 @@ export async function firstCampaignTaps(browser: Browser, origin: string) {
       assert.deepEqual(await localRunDraft(page), saved, 'Cancel preserves the saved blueprint and revision');
       if (width === 320) {
         await library.tap();
-        await page.setViewportSize({ width, height: 234 });
-        await paint(page);
-        await accessibleMissionControls(page);
+        await mobileMissionControls(page);
       }
       console.log('KUX08 three taps, inventory and cancellation', width, height);
     } finally {

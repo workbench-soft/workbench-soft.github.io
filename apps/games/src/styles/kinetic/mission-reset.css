@@ -42,6 +42,18 @@
     transform: translateX(50%);
   }
 }
-.studio-layout[data-layout='compact'][data-open-panel='none'] .workbench:has(.mission-reset) #notice-panel {
+.studio-layout[data-layout='compact'][data-open-panel='none'] .workbench:has(.mission-reset) {
   --panel-notice-band: clamp(52px, 22cqh, 108px);
+}
+
+@container studio (width < 600px) or (height > 400px) {
+  .studio-layout[data-layout='compact'][data-open-panel='none'] .workbench:has(.mission-reset) .objective {
+    max-height: min(
+      50%,
+      calc(
+        100% - var(--objective-top) - var(--transport-clearance) - var(--panel-notice-band) -
+          var(--wbs-layout-control-gap)
+      )
+    );
+  }
 }
