@@ -30,6 +30,12 @@ Un indicateur de chargement s’affiche à l’ouverture d’une photo. L’édi
 
 Sélectionnez un calque matriciel visible et déverrouillé dans un projet local. Ouvrez **Effet miniature** dans la barre latérale. Réglez le flou et la bande nette dans la prévisualisation. Désélectionnez la zone avant de lancer le réglage.
 
+## Fluidité
+
+Sélectionnez un calque matriciel visible et déverrouillé dans un projet local, puis ouvrez **Fluidité** dans la barre latérale. Choisissez **Pousser**, **Contracter**, **Dilater** ou **Restaurer**, réglez la taille, l’intensité et le contour du pinceau, puis faites glisser sur l’aperçu. **Afficher l’original** compare le résultat avec le calque. **Appliquer** modifie le calque en une seule étape annulable et **Annuler** le laisse intact.
+
+Quand l’aperçu a le focus, les flèches déplacent le pinceau et Maj l’éloigne davantage. Espace commence et termine un trait, Échap l’annule. Plus, moins et zéro règlent le zoom et ajustent l’image. Fluidité ne fonctionne pas encore dans les salons partagés.
+
 ## Correction automatique des couleurs
 
 Ouvrez la correction des couleurs et choisissez **Correction colorimétrique automatique professionnelle**. Auto affiche les valeurs proposées et peut conserver l’exposition pour respecter une ambiance volontairement claire ou sombre. Comparez les aperçus avant et après, puis ajustez les valeurs avant de les appliquer.

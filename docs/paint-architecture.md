@@ -43,6 +43,14 @@ on premultiplied pixels. A gradient keeps a sharp band and a source-atop draw
 preserves alpha. Apply prepares the next composite before replacing the layer
 canvas and recording the previous pixels in history.
 
+## Liquify
+
+The sidebar button loads the panel and the raster session on first use. The
+session edits a copy of the layer, so strokes, comparison and Cancel leave the
+document alone. Apply checks that the layer, document and selection are still
+the ones it opened, then commits one history entry. The preview owns pointer
+and keyboard strokes; the panel only reads session state and sends commands.
+
 ## Library adoption and candidates
 
 | Area                     | Library                                                                                     | Adoption criterion                                                                                                                                   |

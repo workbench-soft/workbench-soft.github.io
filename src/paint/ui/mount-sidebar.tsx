@@ -5,6 +5,7 @@ import { connectPaintPorts } from './paint-grouped-port-lifecycle';
 import { PropertyPanel, type PropertyPanelPorts } from './PropertyPanel';
 import { ColorCorrectionEntry } from './ColorCorrectionEntry';
 import { TiltShiftEntry } from './TiltShiftEntry';
+import { LiquifyEntry } from './LiquifyEntry';
 import { SidebarLayers } from './SidebarLayers';
 import { bindSidebarLayers } from './sidebar-layer-store';
 import type { LayerPort } from './layer-types';
@@ -38,6 +39,7 @@ function mount(ports: Ports) {
       <>
         <ColorCorrectionEntry />
         <TiltShiftEntry />
+        <LiquifyEntry />
         <PropertyPanel ports={ports} stores={stores} modifierHost={modifierHost} />
         <SidebarLayers
           list={ports.list}

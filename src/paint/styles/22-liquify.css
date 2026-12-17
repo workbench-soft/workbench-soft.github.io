@@ -1,0 +1,54 @@
+.liquify-entry {
+  display: grid;
+  gap: var(--wbs-layout-control-gap);
+  padding-block-end: var(--wbs-layout-control-gap);
+}
+.liquify-entry button,
+.liquify-dialog button {
+  min-height: var(--wbs-size-control-minimum);
+}
+.paint-modal-content.liquify-dialog {
+  display: grid;
+  gap: var(--wbs-layout-group-gap);
+  width: min(920px, calc(100% - 24px));
+}
+.liquify-layout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: var(--wbs-layout-section-gap);
+}
+/* The neutral checks show through transparent pixels, as in the Upscale preview. */
+.liquify-viewport {
+  position: relative;
+  height: clamp(180px, 45dvh, 560px);
+  overflow: hidden;
+  touch-action: none;
+  cursor: crosshair;
+  background: repeating-conic-gradient(#bbb 0% 25%, #eee 0% 50%) 50% / 12px 12px;
+  border-radius: var(--wbs-radius-small);
+}
+.liquify-viewport:focus-visible {
+  outline: 2px solid var(--wbs-color-focus);
+  outline-offset: 2px;
+}
+.liquify-controls,
+.liquify-controls fieldset {
+  display: grid;
+  align-content: start;
+  gap: var(--wbs-layout-control-gap);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.liquify-zoom {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--wbs-layout-control-gap);
+}
+.liquify-zoom button {
+  flex: 1 1 auto;
+}
+.liquify-status {
+  min-height: 20px;
+}

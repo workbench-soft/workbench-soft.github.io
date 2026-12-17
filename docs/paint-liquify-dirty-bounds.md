@@ -80,8 +80,7 @@ and verifies exact Redo. After the matching undo history reaches IndexedDB,
 the editor reloads the project and repeats the exact pixel checks through
 the normal Undo and Redo controls.
 
-The localized inspector, shared-mode admission
-and physical acceptance remain open.
+Shared-mode admission and physical acceptance remain open.
 
 ## R02.4 / R06: User-facing inspector plan
 
@@ -101,8 +100,11 @@ and Reconstruct usable on local raster layers. Shared rooms keep the existing
       harness. State: implemented. Evidence:
       five keyboard cases and the mounted Chromium session scenario pass locally.
       The scenario also caught focus changes inside the page discarding a stroke;
-      only the window's own blur does that now. Main checks: pending.
-- [ ] R02.4d: Localized inspector. Depends on: R02.4c.
+      only the window's own blur does that now. Merged in
+      [#2541](https://github.com/workbench-soft/workbench-soft.github.io/pull/2541).
+      Pages, Paint browser quality, Paint service and endurance passed on main
+      `a619fd8b`.
+- [x] R02.4d: Localized inspector. Depends on: R02.4c.
       Paths: `src/paint/ui/Liquify*`, `src/paint/ui/liquify-copy*`,
       `src/paint/ui/mount-sidebar.tsx`, the Paint guides. Acceptance: a sidebar
       button opens the preview with mode, size, strength and feather, Before,
@@ -111,8 +113,11 @@ and Reconstruct usable on local raster layers. Shared rooms keep the existing
       entry; Cancel makes none. The panel code loads on first use. Controls are at
       least 44 px with an 8 px gap, and the layout reflows on a narrow portrait
       and a short landscape screen without page-wide scrolling. Tests: catalog
-      key check, Chromium editor scenario with an axe audit. State: planned.
-      Evidence: none.
+      key check, Chromium editor scenario with an axe audit. State: implemented.
+      Evidence: the editor scenario `scripts/paint-browser-liquify-panel.mjs`
+      passes locally on the built site. It covers a drag, Cancel, a keyboard
+      stroke, Apply, undo and the axe audit at 1280x900, 390x844 and 844x390.
+      The catalog key test passes. Main checks: pending.
 
 Decisions: the inspector reuses the Paint dialog used by Color correction and
 Tilt Shift, since a warp session blocks document edits until Apply or Cancel.

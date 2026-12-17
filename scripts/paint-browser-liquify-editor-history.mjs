@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { bootstrapPaintPage } from './paint-browser-bootstrap.mjs';
 import { openCombinedProject } from './paint-browser-combined-project.mjs';
+import { liquifyEditorProject } from './paint-browser-liquify-project.mjs';
 
 async function waitForLiquifyCheckpoint(page) {
   const deadline = Date.now() + 10_000;
@@ -32,26 +33,7 @@ export async function verifyLiquifyEditorHistory(browser, url) {
   const undo = page.locator('#undo');
   const redo = page.locator('#redo');
   try {
-    const project = await page.evaluate(() => {
-      const width = 96;
-      const height = 64;
-      const canvas = Object.assign(document.createElement('canvas'), { width, height });
-      const context = canvas.getContext('2d');
-      context.fillStyle = '#d64135';
-      context.fillRect(0, 0, 48, height);
-      context.fillStyle = '#3467c2';
-      context.fillRect(48, 0, 48, height);
-      const layer = { name: 'Liquify source', visible: true, locked: false, opacity: 1, blend: 'source-over' };
-      return {
-        format: 'workbench-paint',
-        version: 1,
-        width,
-        height,
-        active: 0,
-        layers: [{ ...layer, png: canvas.toDataURL() }],
-      };
-    });
-    await openCombinedProject(page, Buffer.from(JSON.stringify(project)));
+    await openCombinedProject(page, Buffer.from(JSON.stringify(await liquifyEditorProject(page))));
     const original = await snapshot();
     const preview = await page.evaluate(async () => {
       const { getPaintPort } = await import('/paint/modules/paint-port-registry.js');

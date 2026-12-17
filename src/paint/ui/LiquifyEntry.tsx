@@ -1,0 +1,65 @@
+import { useEffect, useRef, useState } from 'react';
+import { awaitPaintPort } from '../../../public/paint/modules/paint-port-registry.js';
+import type { LocalLiquifySession } from '../editor/liquify-local-session';
+import type { LiquifySessionPort } from '../editor/liquify-port';
+import { correctionCopy } from './color-correction-copy';
+import { liquifyCopy } from './liquify-copy';
+import type { LiquifyPanel } from './LiquifyPanel';
+
+type Opened = { session: LocalLiquifySession; Panel: typeof LiquifyPanel };
+
+export function LiquifyEntry() {
+  const locale = navigator.language;
+  const copy = correctionCopy(locale);
+  const labels = liquifyCopy(locale);
+  const [port, setPort] = useState<LiquifySessionPort>();
+  const [opened, setOpened] = useState<Opened>();
+  const [loading, setLoading] = useState(false);
+  const [reason, setReason] = useState('');
+  const button = useRef<HTMLButtonElement>(null);
+  const mounted = useRef(false);
+  useEffect(() => {
+    mounted.current = true;
+    const stop = awaitPaintPort<LiquifySessionPort>(document, 'liquify-session', (open) => setPort(() => open));
+    return () => {
+      mounted.current = false;
+      stop();
+    };
+  }, []);
+
+  async function open() {
+    if (!port || loading) return;
+    setReason('');
+    setLoading(true);
+    try {
+      const { LiquifyPanel } = await import('./LiquifyPanel');
+      const result = await port();
+      if (!mounted.current) return void result.session?.cancel();
+      if (result.session) setOpened({ session: result.session, Panel: LiquifyPanel });
+      else if (result.reason === 'sharedUnsupported') setReason(labels.shared);
+      else if (result.reason === 'selectionUnsupported') setReason(labels.selection);
+      else setReason(copy[result.reason]);
+    } catch {
+      if (mounted.current) setReason(labels.failed);
+    } finally {
+      if (mounted.current) setLoading(false);
+    }
+  }
+
+  return (
+    <section aria-label={labels.title} className="liquify-entry">
+      <button id="liquify" ref={button} type="button" disabled={!port || loading} onClick={() => void open()}>
+        {labels.title}
+      </button>
+      {(loading || reason) && <p role="status">{loading ? labels.loading : reason}</p>}
+      {opened && (
+        <opened.Panel
+          session={opened.session}
+          locale={locale}
+          close={() => setOpened(undefined)}
+          restoreFocus={() => button.current?.focus({ preventScroll: true })}
+        />
+      )}
+    </section>
+  );
+}

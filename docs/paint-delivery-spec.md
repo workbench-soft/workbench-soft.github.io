@@ -39,8 +39,9 @@ runs they cite. Use these continuation points for the current queue.
   conflict handling, author-local history, reconnect and fresh-device reopen.
 - **P26 / R01–R08:** R02.4b wires the lazy opener into the compiled editor
   entry point. The browser check covers lazy loading and untouched Apply.
-  Continue with the localized inspector, keyboard brush placement and editor
-  recovery. R06
+  R02.4c and R02.4d add the keyboard brush and the localized inspector for
+  local projects. Continue with R07 shared admission, rejected and changed-layer
+  Apply cases and physical acceptance. R06
   palette work is tracked in
   [#2114](https://github.com/workbench-soft/workbench-soft.github.io/pull/2114)
   and [#2245](https://github.com/workbench-soft/workbench-soft.github.io/issues/2245).

@@ -133,12 +133,14 @@ acceptance gates pass.
   contract. The browser regression checks exact Undo/Redo and recovery after
   a real Apply. Actual editor rejection and layer-change cases and shared
   admission remain open.
-- R02.4 / R06 — Pending: connect pointer/pen/touch strokes, the four modes,
-  size/strength/feather, comparison and Apply/Cancel controls. Preserve existing
-  navigation and accessibility; coordinate with the retouch palette PR.
+- R02.4 / R06 — Implemented for local raster layers: the sidebar opens Liquify
+  with pointer, pen, touch and keyboard strokes, the four modes, size, strength,
+  soft edge, comparison, zoom, Cancel and Apply in nine languages. Evidence is in
+  the [inspector plan](paint-liquify-dirty-bounds.md#r024--r06-user-facing-inspector-plan).
+  A palette shortcut waits for the retouch palette PR.
 - R02.5 / R07 / R08 — Pending: verify shared parity or explicit unavailable state,
   representative portrait quality, mobile performance, browser matrix and
-  production revision. Do not advertise Liquify as available before integration.
+  production revision. Describe Liquify as a local-project tool until then.
 
 ### R02.3 / R07 local layer binding checkpoint
 
