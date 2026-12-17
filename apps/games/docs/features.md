@@ -17,7 +17,7 @@
 - **Spatial pulse button:** Select the Pulse button from Power, connect its OUT port and press it during Run or Pause. The output lasts six simulation ticks; another press restarts it. Snapshots preserve queued and remaining ticks.
 
 - **Landing:** The start dialog opens with what Kinetic is, a runnable ball-and-dominoes preview, and four ways in: Continue, Campaign, Sandbox and Play together.
-- **Startup:** A centered pair of meshing gears shows that Kinetic is loading on the web and in the mobile apps. Reduced motion keeps the gears still. A failed or stalled start offers a reload.
+- **Startup:** A centered pair of meshing gears shows that Kinetic is loading on the web and in the mobile apps. Reduced motion keeps the gears still. A failed or stalled start offers a reload. The main menu opens before mission data downloads. Campaigns and Challenges show a loading status and offer Reload if the download fails. [First load](../../../specs/kinetic-first-load.md)
 - **Keyboard navigation:** Static menu and campaign headings do not receive focus. Opening a menu section or campaign focuses its Back button; returning restores focus to the selected mode or campaign.
 - **Continue:** Reopens the newest work from this device: the saved local draft, else the last other online workshop, else the current build.
 - **One chooser:** Below the landing, the start dialog offers only Show me how and three working examples, so each way in appears once.

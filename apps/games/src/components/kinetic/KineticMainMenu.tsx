@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from 'preact/hooks';
+import { useRef, useState } from 'preact/hooks';
 import { menuCopy } from '../../kinetic/menu-copy.ts';
 import type { MenuDestination } from '../../kinetic/menu-data.ts';
 import { useMenuData } from '../../kinetic/menu-data-hook.ts';
@@ -6,6 +6,7 @@ import { launchMenuLesson, launchMenuMission, launchMenuWorkshop, menuEditorUrl 
 import { languageUrl, saveLanguage } from '../../kinetic/language-control.ts';
 import { kineticLang } from '../../kinetic/i18n/lang.ts';
 import { MenuHome, type MenuMode } from './MenuHome.tsx';
+import { MenuMissionContent } from './MenuMissionContent.tsx';
 import { MenuCampaigns } from './MenuCampaigns.tsx';
 import { MenuProjects } from './MenuProjects.tsx';
 import { StarterModes } from './StarterModes.tsx';
@@ -22,14 +23,6 @@ export function KineticMainMenu({ editor }: { editor: URL }) {
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
   const pending = useRef(false);
-  const previousSection = useRef(section);
-  useLayoutEffect(() => {
-    const previous = previousSection.current;
-    if (previous === section) return;
-    previousSection.current = section;
-    const target = section === 'home' ? `button[data-menu-mode="${previous}"]` : '#menu-back';
-    document.querySelector<HTMLButtonElement>(target)?.focus();
-  }, [section]);
   const launch = async (action: () => Promise<URL>) => {
     if (pending.current) return;
     pending.current = true;
@@ -71,7 +64,9 @@ export function KineticMainMenu({ editor }: { editor: URL }) {
           onSelect={select}
         />
       )}
-      {section === 'campaigns' && data && <MenuCampaigns data={data} busy={busy} onChoose={choose} />}
+      {section === 'campaigns' && (
+        <MenuMissionContent>{data && <MenuCampaigns data={data} busy={busy} onChoose={choose} />}</MenuMissionContent>
+      )}
       {section === 'lessons' && (
         <StarterModes
           language={t.lang}
@@ -80,7 +75,11 @@ export function KineticMainMenu({ editor }: { editor: URL }) {
           onExample={(example) => void launch(() => launchMenuWorkshop(editor, example))}
         />
       )}
-      {section === 'challenges' && <MenuChallenges connected={!busy && !!data} onChoose={choose} />}
+      {section === 'challenges' && (
+        <MenuMissionContent>
+          <MenuChallenges connected={!busy && !!data} onChoose={choose} />
+        </MenuMissionContent>
+      )}
       {section === 'projects' && data && <MenuProjects data={data} busy={busy} onOpen={open} />}
       {section === 'settings' && (
         <LanguageSettings

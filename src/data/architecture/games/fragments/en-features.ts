@@ -21,7 +21,7 @@ const features: Arch['features'] = {
   'Party look':
     'Shared CSS sets the night glow, the light pastels and a colour per game. The motion stops under the reduced motion setting.',
   'Kinetic first-run choices':
-    'The starter opens guided practice, campaign or a private editable workshop; explicit project links bypass it. Failed workshop creation preserves the previous design.',
+    'The starter opens guided practice, campaign or a private editable workshop; explicit project links bypass it. Failed workshop creation preserves the previous design. The menu renders after the interface language loads. Campaigns and Challenges request mission data when opened.',
   'Kinetic sound mixer':
     'Each of the five campaigns has its own rotating playlist from 48 recordings. The menu and free workshop retain their playlists. Use the note button or slider to mute or adjust music.',
   'Kinetic friction clutches':

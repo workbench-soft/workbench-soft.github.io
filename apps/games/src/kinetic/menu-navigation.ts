@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import type { MenuMode } from '../components/kinetic/MenuHome.tsx';
 
 export type MenuSection = Exclude<MenuMode, 'workshop' | 'workshop3d'> | 'home';
@@ -13,6 +13,17 @@ export function menuSectionUrl(url: URL, section: MenuSection) {
   const next = new URL(url);
   next.hash = section === 'home' ? '' : section;
   return next;
+}
+
+function useSectionFocus(section: MenuSection) {
+  const previousSection = useRef(section);
+  useLayoutEffect(() => {
+    const previous = previousSection.current;
+    if (previous === section) return;
+    previousSection.current = section;
+    const target = section === 'home' ? `button[data-menu-mode="${previous}"]` : '#menu-back';
+    document.querySelector<HTMLButtonElement>(target)?.focus();
+  }, [section]);
 }
 
 export function useMenuNavigation() {
@@ -33,5 +44,6 @@ export function useMenuNavigation() {
     else history.pushState(null, '', url);
     setSection(next);
   };
+  useSectionFocus(section);
   return [section, select] as const;
 }

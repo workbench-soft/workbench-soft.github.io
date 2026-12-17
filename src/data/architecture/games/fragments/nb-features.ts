@@ -21,7 +21,7 @@ const features: Arch['features'] = {
   'Party look':
     'Felles CSS setter nattlig glød, lyse pasteller og en farge per spill. Bevegelsen stopper med innstillingen for redusert bevegelse.',
   'Kinetic first-run choices':
-    'Oppstartsvalget åpner øving, kampanje eller et privat redigerbart verksted. Direkte lenker hopper over valget; mislykket opprettelse bevarer forrige design.',
+    'Oppstartsvalget åpner øving, kampanje eller et privat redigerbart verksted. Direkte lenker hopper over valget; mislykket opprettelse bevarer forrige design. Menyen vises når grensesnittspråket er lastet. Kampanjer og utfordringer laster oppdragsdata når de åpnes.',
   'Kinetic sound mixer':
     'Hver av de fem kampanjene har sin egen spilleliste fra 48 innspillinger. Menyen og det frie verkstedet beholder spillelistene sine. Noteknappen og glidebryteren demper eller justerer musikken.',
   'Kinetic friction clutches':

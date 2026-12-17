@@ -12,7 +12,8 @@ const features: Arch['features'] = {
   'Android and iOS apps':
     'Capacitor 把构建好的页面打包成原生应用，从本地文件加载页面。应用在游戏 Worker 上打开它们的连接。',
   'Party look': '共享的 CSS 设定夜间光晕、浅色粉彩和每个游戏的颜色。开启减少动态效果时动画会停下。',
-  'Kinetic first-run choices': '启动选择器打开练习、战役或私有可编辑工坊。直接链接绕过选择器，创建失败时保留原有设计。',
+  'Kinetic first-run choices':
+    '启动选择器打开练习、战役或私有可编辑工坊。直接链接绕过选择器，创建失败时保留原有设计。 界面语言加载后即显示菜单。打开战役或挑战时才请求任务数据。',
   'Kinetic sound mixer':
     '五个战役各自拥有从48段录音中分配的专属播放列表。菜单和自由工坊保留原有列表。点击音符按钮可关闭音乐，拖动滑块可调节音量。',
   'Kinetic friction clutches': '物理引擎限制离合器轴处每条皮带传递的扭矩；超载允许打滑，脱开时移除耦合。',

@@ -1,6 +1,6 @@
 ## Start building in Kinetic
 
-1. Open Kinetic for the first time. The chooser explains that machines are made from parts and can be run.
+1. Open Kinetic for the first time. Pick a workshop, lesson or setting as soon as the main menu appears. Campaigns and Challenges load missions when opened. If the load fails, choose Reload in that section or go back to the menu.
 2. Choose **Show me how** for one-action-at-a-time practice, or **Play the campaign** for a clear level goal.
    On a compact campaign screen, tap **Parts** to open the narrow left strip, scroll the part icons and remaining stock, then select a part and place it on the canvas. Use its information action for details or expand the catalogue for filters.
 3. From the main menu choose **Free workshop 2D** or **Free workshop 3D** for a blank private workshop with no win condition. The header confirms the actual physics mode. For an all-3D campaign choose **Into the Depth**. Select **Add parts**, then a part and its position on the scene (or Place at centre). In 3D, select the placed part and drag its X, Y or Z handle; the other two coordinates stay fixed. Change projection if an axis is hidden.
