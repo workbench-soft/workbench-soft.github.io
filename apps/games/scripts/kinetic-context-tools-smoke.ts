@@ -56,27 +56,20 @@ export async function contextToolsSmoke(page: Page, watch: HistoryWatch, touch: 
   const panelRows = new Set(panelButtons.map(Math.round)).size;
   const docked = (await toolbar.getAttribute('data-docked')) === 'true';
   assert.ok(panelRows <= 2, `Common compact controls must fit in at most two rows; observed ${panelRows}`);
-  console.log('KUX11 geometry', {
-    viewport: `${viewport.width}x${viewport.height}`,
-    panelRows,
-    contextRows: rows,
-    docked,
-    minimumGap,
-  });
+  console.log('KUX11 geometry', { viewport, panelRows, contextRows: rows, docked, minimumGap });
   if (process.env.KINETIC_SCREENSHOT_DIR)
     await page.screenshot({
       path: process.env.KINETIC_SCREENSHOT_DIR + `/w07-kux-context-${viewport.width}x${viewport.height}.png`,
     });
-  const turn = await historyCommit(
-    page,
-    [watch],
-    () => page.locator('#part-context-rotate-right').tap(),
-    undefined,
-    'edit',
-  );
-  const rotated = turn.after.design.parts.find((part) => part.id === relay.id);
-  assert.ok(rotated && Math.abs(rotated.a - relay.a - Math.PI / 12) < 0.00001);
-  await historyCommit(page, [watch], () => page.locator('#history-undo').tap(), baseline, 'history-undo');
+  for (const direction of ['right', 'left']) {
+    const button = page.locator('#part-context-rotate-' + direction);
+    const right = direction === 'right';
+    const activate = () => (right ? button.tap() : button.press('Enter'));
+    const turn = await historyCommit(page, [watch], activate, undefined, 'edit');
+    const rotated = turn.after.design.parts.find((part) => part.id === relay.id);
+    assert.ok(rotated && Math.abs(rotated.a - relay.a - ((right ? 1 : -1) * Math.PI) / 12) < 0.00001);
+    await historyCommit(page, [watch], () => page.locator('#history-undo').tap(), baseline, 'history-undo');
+  }
   await page.locator('#part-context-properties').tap();
   await page.locator('#precise-panel > details > summary:focus').waitFor();
   await panelExpanded(page, 'inspector', true);
@@ -96,5 +89,8 @@ export async function contextToolsSmoke(page: Page, watch: HistoryWatch, touch: 
     'delete-parts',
   );
   assert.ok(!deleted.after.design.parts.some((part) => part.id === relay.id));
+  await historyCommit(page, [watch], () => page.locator('#history-undo').tap(), baseline, 'history-undo');
+  const redo = () => page.locator('#history-redo').tap();
+  await historyCommit(page, [watch], redo, deleted.after.design, 'history-redo');
   await historyCommit(page, [watch], () => page.locator('#history-undo').tap(), baseline, 'history-undo');
 }

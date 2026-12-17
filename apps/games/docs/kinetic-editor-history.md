@@ -34,6 +34,10 @@ the camera. The operation does not clear earned campaign progress.
 
 ## Controls
 
+In a shared room, rotating a part by 15° from the compact toolbar creates
+one history step. Undo after deletion restores the part and its links.
+Redo removes them again. Local projects use saved revisions for history.
+
 Undo and Redo are available in the bottom editor bar and in the Inspector's
 history section. The Inspector shows the next action, the retained step counts,
 and why either action is unavailable. Both sets of buttons use the same guards.
