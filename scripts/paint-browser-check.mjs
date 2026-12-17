@@ -16,6 +16,7 @@ import { verifyPaintInteractionChecks } from './paint-browser-interaction-checks
 import { verifyViewportMotion } from './paint-browser-viewport.mjs';
 import { verifyOfflineColdRestart } from './paint-browser-offline-cold-restart.mjs';
 import { verifyLiquifyRasterHistory } from './paint-browser-liquify.mjs';
+import { verifyLiquifyPreparedPatch } from './paint-browser-liquify-prepared-patch.mjs';
 import { verifyLiquifyPreviewDom } from './paint-browser-liquify-dom.mjs';
 import { verifyLiquifyMountedPreview } from './paint-browser-liquify-mount.mjs';
 import { verifyLiquifyMountedSession } from './paint-browser-liquify-session.mjs';
@@ -39,6 +40,7 @@ try {
   await verifyLiquifyEditorPort(page);
   await verifyLiquifyEditorHistory(browser, url);
   await verifyLiquifyRasterHistory(page);
+  await verifyLiquifyPreparedPatch(page);
   await verifyLiquifyPreviewDom(browser);
   await verifyLiquifyMountedPreview(browser);
   await verifyLiquifyMountedSession(browser);
