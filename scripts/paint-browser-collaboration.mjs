@@ -7,6 +7,7 @@ import { verifySharedStatus } from './paint-browser-collaboration-status.mjs';
 import { verifyLocalRecoveryBeforeSharing } from './paint-browser-collaboration-recovery.mjs';
 import { verifySharedLayers } from './paint-browser-collaboration-layers.mjs';
 import { verifySharedPresence } from './paint-browser-collaboration-presence.mjs';
+import { verifyLiquifyUnavailableInRoom } from './paint-browser-liquify-shared.mjs';
 import {
   collaborationBundle,
   collaborationPage,
@@ -40,7 +41,10 @@ export async function verifyCollaboration(browser, url) {
     );
     assert.equal(await digest(first), blankPixels, 'Shared attachment renders the supplied immutable base');
 
-    if (process.env.PAINT_BROWSER_DIST === '1') await verifySharedStatus(first);
+    if (process.env.PAINT_BROWSER_DIST === '1') {
+      await verifySharedStatus(first);
+      await verifyLiquifyUnavailableInRoom(first, () => first.evaluate(() => window.paintCollaboration.rasterCount()));
+    }
     await verifySharedEditing(first, second);
     await verifySharedInteractions(first, second);
     await verifySharedAccess(second);

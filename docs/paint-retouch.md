@@ -132,16 +132,19 @@ acceptance gates pass.
 - R02.3 / R07 — The compiled local editor uses the guarded layer commit
   contract. The browser regression checks exact Undo/Redo and recovery after
   a real Apply. The React inspector also checks a rejected Apply, one exact
-  retry, and a layer change during Apply. Shared admission remains open.
+  retry, and a layer change during Apply.
 - R02.4 / R06 — Implemented for local raster layers: the sidebar opens Liquify
   with pointer, pen, touch and keyboard strokes, the four modes, size, strength,
   soft edge, comparison, zoom, Cancel and Apply in nine languages. Evidence is in
   the [inspector plan](paint-liquify-dirty-bounds.md#r024--r06-user-facing-inspector-plan).
   A palette shortcut waits for the retouch palette PR.
-- R02.5 / R07 / R08 — The browser fixture confirms that a v3 editor sees the
-  local-project requirement in a shared room and can open Liquify after leaving.
-  Shared raster writes, authenticated two-client parity, representative
-  portrait quality, mobile performance and physical acceptance remain open.
+- R02.5 / R07 / R08 — Legacy rooms show the local-project requirement.
+  In the negotiated v3 editor, R02.6 publishes one guarded sparse raster
+  operation through the existing journal. Browser fixtures verify exact
+  Apply, Undo and Redo, viewer and locked-layer denial, stale revision
+  rejection and restoration of the local project. Authenticated two-client
+  parity, portrait quality, mobile performance and physical acceptance remain
+  open.
 
 ### R02.3 / R07 local layer binding checkpoint
 

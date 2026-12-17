@@ -17,8 +17,8 @@ export function useLiquifySession(session: LiquifyPreviewSession, close: () => v
   useEffect(() => {
     if (!host) return;
     const next = mountLiquifySession(host, session, () => {
-      const { phase, busy } = next.commands.state;
-      if (phase === 'closed' && !busy) closing.current();
+      const { phase, busy, error } = next.commands.state;
+      if (phase === 'closed' && !busy && !error) closing.current();
       else redraw((count) => count + 1);
     });
     setMounted(next);

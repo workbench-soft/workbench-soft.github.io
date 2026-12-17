@@ -23,6 +23,7 @@ export const ru: LiquifyCopy = {
   failed: 'Не удалось открыть пластику. Попробуйте ещё раз.',
   inputError: 'Этот предпросмотр больше нельзя менять. Нажмите «Отмена» и откройте пластику снова.',
   applyError: 'Не удалось применить. Слой не изменился. Попробуйте ещё раз или отмените.',
+  sharedApplyError: 'Не удалось подтвердить применение. Проверьте состояние общего проекта.',
   shared: 'Откройте локальный проект для пластики.',
   selection: 'Снимите выделение: на слое есть цветокоррекция.',
 };
@@ -49,6 +50,7 @@ export const de: LiquifyCopy = {
   failed: 'Verflüssigen konnte nicht geöffnet werden. Versuche es erneut.',
   inputError: 'Diese Vorschau lässt sich nicht mehr bearbeiten. Brich ab und öffne Verflüssigen erneut.',
   applyError: 'Anwenden fehlgeschlagen. Die Ebene ist unverändert. Versuche es erneut oder brich ab.',
+  sharedApplyError: 'Anwenden konnte nicht bestätigt werden. Prüfe den Status des gemeinsamen Projekts.',
   shared: 'Öffne für Verflüssigen ein lokales Projekt.',
   selection: 'Hebe die Auswahl auf: Diese Ebene hat eine Farbkorrektur.',
 };
@@ -75,6 +77,7 @@ export const fr: LiquifyCopy = {
   failed: 'Impossible d’ouvrir Fluidité. Réessayez.',
   inputError: 'Cet aperçu n’est plus modifiable. Annulez et rouvrez Fluidité.',
   applyError: 'Échec de l’application. Le calque est inchangé. Réessayez ou annulez.',
+  sharedApplyError: 'Impossible de confirmer l’application. Vérifiez l’état du projet partagé.',
   shared: 'Ouvrez un projet local pour utiliser Fluidité.',
   selection: 'Effacez la sélection : ce calque a une correction de couleur.',
 };

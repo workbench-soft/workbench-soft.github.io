@@ -23,6 +23,7 @@ export function createLiquifyPreviewSession(source, mask, ports) {
     }
     return {
       preview,
+      shared: Boolean(ports.shared),
       get phase() {
         return transaction.phase;
       },

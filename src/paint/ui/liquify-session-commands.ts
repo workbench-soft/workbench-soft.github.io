@@ -22,6 +22,7 @@ export function createLiquifySessionCommands(session: LiquifySessionCommands, pr
   }
   function fail() {
     status.error = true;
+    status.inputFailed ||= closed();
     notify();
   }
   function report() {
@@ -83,9 +84,9 @@ export function createLiquifySessionCommands(session: LiquifySessionCommands, pr
       }
     },
     cancel() {
-      if (status.disposed || status.busy || closed()) return;
+      if (status.disposed || status.busy) return;
       status.error = false;
-      close();
+      if (!closed()) close();
       notify();
     },
     dispose() {
