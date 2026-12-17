@@ -34,6 +34,12 @@ The dashed outline around the drawing area and **Drop images onto canvas** in th
 
 Select a visible, unlocked raster layer in a local project. Open **Tilt Shift** in the sidebar and adjust the blur and the sharp band in the preview. Choose **Apply** to update the layer. **Undo** restores the previous pixels. Clear any active selection before opening the effect.
 
+## Liquify
+
+Select a visible, unlocked raster layer in a local project and open **Liquify** in the sidebar. Choose **Push**, **Pucker (shrink)**, **Bloat (enlarge)** or **Reconstruct (restore)**, set the brush size, strength and soft edge, then drag on the preview. **Show original** compares the result with the layer. **Apply** updates the layer as one undo step, and **Cancel** leaves it unchanged.
+
+With the preview focused, the arrow keys move the brush and Shift moves it further. Space starts and ends a stroke, and Escape drops it. Plus, minus and zero zoom and fit the image. Liquify does not work in shared rooms yet.
+
 ## Color correction
 
 In a local project, choose **Active layer / selection** (the default) or

@@ -30,6 +30,12 @@ En lasteindikator vises når et bilde åpnes. Den lokale redigereren åpner bild
 
 Velg et synlig, ulåst rasterlag i et lokalt prosjekt. Åpne **Miniatyreffekt** i sidepanelet. Juster uskarpheten og det skarpe feltet i forhåndsvisningen. Fjern en aktiv markering før du åpner effekten.
 
+## Flytendegjøring
+
+Velg et synlig, ulåst rasterlag i et lokalt prosjekt og åpne **Flytendegjøring** i sidepanelet. Velg **Skyv**, **Trekk sammen**, **Blås opp** eller **Gjenopprett**, still inn størrelse, styrke og myk kant, og dra på forhåndsvisningen. **Vis original** sammenligner resultatet med laget. **Bruk** endrer laget i ett steg som kan angres, og **Avbryt** lar det være uendret.
+
+Når forhåndsvisningen har fokus, flytter piltastene penselen, med Shift lenger. Mellomrom starter og avslutter et strøk, og Escape forkaster det. Pluss, minus og null zoomer og tilpasser bildet. Flytendegjøring virker ikke i delte rom ennå.
+
 ## Automatisk fargekorrigering
 
 Åpne fargekorrigering og velg **Profesjonell automatisk fargekorrigering**. Auto viser de foreslåtte verdiene og kan beholde eksponeringen i bevisst lyse eller mørke motiver. Sammenlign før og etter og juster verdiene før du bruker dem.

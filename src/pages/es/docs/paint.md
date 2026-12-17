@@ -30,6 +30,12 @@ Al abrir una foto aparece un indicador de carga. El editor local abre imágenes 
 
 Selecciona una capa ráster visible y desbloqueada en un proyecto local. Abre **Efecto miniatura** en la barra lateral. Ajusta el desenfoque y la franja nítida en la vista previa. Borra la selección antes de abrir el efecto.
 
+## Licuar
+
+Selecciona una capa rasterizada visible y desbloqueada en un proyecto local y abre **Licuar** en la barra lateral. Elige **Empujar**, **Contraer**, **Inflar** o **Restaurar**, ajusta el tamaño, la intensidad y el borde del pincel y arrastra sobre la vista previa. **Mostrar original** compara el resultado con la capa. **Aplicar** cambia la capa en un solo paso que puedes deshacer y **Cancelar** la deja igual.
+
+Con el foco en la vista previa, las flechas mueven el pincel y con Mayús avanza más. Espacio inicia y termina un trazo, Escape lo descarta. Más, menos y cero cambian el zoom y ajustan la imagen. Licuar todavía no funciona en salas compartidas.
+
 ## Corrección de color automática
 
 Abre la corrección de color y elige **Corrección de color automática profesional**. Auto muestra los valores propuestos y puede conservar la exposición para mantener una iluminación intencionalmente clara u oscura. Compara el antes y el después y ajusta los valores antes de aplicarlos.
