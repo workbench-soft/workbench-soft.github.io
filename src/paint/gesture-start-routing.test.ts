@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import ts from 'typescript';
 import { describe, expect, it, vi } from 'vitest';
-import { canStartMaskGesture, gestureStartRoute, shouldStartPan } from './engine/gesture-start-routing';
+import { canStartMaskGesture, gestureStartRoute, shouldStartPan, sourceTool } from './engine/gesture-start-routing';
 
 function state(tool: string) {
   return {
@@ -23,12 +23,16 @@ describe('Paint gesture start routing', () => {
     expect(gestureStartRoute(state('text'))).toBe('text');
   });
 
-  it('handles clone sampling and missing source before checking edit access', () => {
-    const clone = state('clone');
-    expect(gestureStartRoute({ ...clone, sampling: true })).toBe('sample');
-    expect(gestureStartRoute(clone)).toBe('missing-source');
-    expect(clone.canEdit).not.toHaveBeenCalled();
-    expect(gestureStartRoute({ ...clone, hasSource: true })).toBe('drawing');
+  it.each(['clone', 'healing'])('handles %s sampling and missing source before edit access', (tool) => {
+    const source = state(tool);
+    expect(gestureStartRoute({ ...source, sampling: true })).toBe('sample');
+    expect(gestureStartRoute(source)).toBe('missing-source');
+    expect(source.canEdit).not.toHaveBeenCalled();
+    expect(gestureStartRoute({ ...source, hasSource: true })).toBe('drawing');
+  });
+
+  it('asks only Clone stamp and Healing brush for a source', () => {
+    expect(['clone', 'healing', 'spotHealing', 'brush'].map(sourceTool)).toEqual([true, true, false, false]);
   });
 
   it('allows selections on locked layers without enabling raster editing', () => {

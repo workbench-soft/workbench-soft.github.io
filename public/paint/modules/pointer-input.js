@@ -1,4 +1,5 @@
 // Generated from src/paint/engine/pointer-input.ts. Do not edit directly.
+import { sourceTool } from './gesture-start-routing.js';
 import { measurePinch } from './viewport-geometry.js';
 export function createTouchTracker() {
   const points = new Map();
@@ -27,7 +28,7 @@ export function shouldDeferPointerAction(inStage, onHandle, space, tool, samplin
     inStage &&
     !onHandle &&
     !space &&
-    (['text', 'wand', 'smart', 'fill', 'eyedropper'].includes(tool) || (tool === 'clone' && sampling))
+    (['text', 'wand', 'smart', 'fill', 'eyedropper'].includes(tool) || (sourceTool(tool) && sampling))
   );
 }
 export function exceedsTouchSlop(origin, current) {

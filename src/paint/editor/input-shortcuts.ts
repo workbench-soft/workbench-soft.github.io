@@ -15,7 +15,7 @@ import { editorDialogIsOpen } from './keyboard-target.js';
 export function toggleCloneSampling() {
   input.sampling = !input.sampling;
   updateGuide();
-  say(input.sampling ? 'Click or tap the image to set the clone anchor.' : 'Anchor selection cancelled.');
+  say(input.sampling ? 'Click or tap the image to set the source.' : 'Anchor selection cancelled.');
 }
 
 export function changeSmartMethod(method: string) {

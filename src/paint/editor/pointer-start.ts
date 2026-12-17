@@ -24,6 +24,7 @@ import { startTransform } from './transform-start.js';
 import { maskMode } from './selection-state.js';
 import { startDrawing } from './drawing-start.js';
 import { beginEditorGesture } from '../engine/gesture-input-start.js';
+import { sourceTool } from '../engine/gesture-start-routing.js';
 
 export function start(e: PointerEvent) {
   const originalTarget = e.target instanceof Element ? e.target : surfaces.viewport;
@@ -36,7 +37,7 @@ export function start(e: PointerEvent) {
       loading: model.loadingProject,
       tool: input.tool,
       space: input.space,
-      sampling: input.sampling || (input.tool === 'clone' && input.altHeld && input.altReturnTool === null),
+      sampling: input.sampling || (sourceTool(input.tool) && input.altHeld && input.altReturnTool === null),
       hasSource: Boolean(input.source),
       isSelection: input.selections.has(input.tool),
     }),

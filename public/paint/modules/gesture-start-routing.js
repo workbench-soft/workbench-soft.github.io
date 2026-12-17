@@ -1,14 +1,15 @@
 // Generated from src/paint/engine/gesture-start-routing.ts. Do not edit directly.
+export const sourceTool = (tool) => tool === 'clone' || tool === 'healing';
 export function gestureStartRoute(state) {
   const { tool } = state;
   if (tool === 'inpaint') return 'inpaint';
   if (state.handle && state.button === 0) return 'resize';
   if (tool === 'fill' || tool === 'eyedropper') return 'point';
   if (tool === 'text') return 'text';
-  if (tool === 'clone' && state.sampling) return 'sample';
+  if (sourceTool(tool) && state.sampling) return 'sample';
   if (tool === 'transform') return 'transform';
   if (tool === 'smart' || tool === 'wand') return tool;
-  if (tool === 'clone' && !state.hasSource) return 'missing-source';
+  if (sourceTool(tool) && !state.hasSource) return 'missing-source';
   if (!state.isSelection && !state.canEdit()) return 'locked';
   return 'drawing';
 }
