@@ -40,6 +40,8 @@ Place two gears or two pulleys with parallel axles and align their faces in the 
 
 Place a signal-controlled belt clutch or a light or heavy friction clutch between two open belts. Wire a switch to its signal input. A high input engages the belts, and a low or disconnected input lets the driven pulleys coast. The friction clutches slip above their torque limit, which you can adjust per belt at the clutch shaft in the sandbox inspector.
 
+Connect a motor pulley to a **Belt generator**, then wire the generator’s signal output to a device. The generator sends HIGH once its shaft reaches 1.2 rad/s in either direction. Its coil slows the shaft, and its belt can slip under load. When the shaft falls below the threshold, the signal goes LOW.
+
 The inspector shows the shared server-confirmed output; it does not activate a control optimistically. Shared switches and buttons have a per-run command limit. Stale run revisions and storage failures are rejected.
 
 ## Limits

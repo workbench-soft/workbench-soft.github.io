@@ -14,6 +14,8 @@ const DEPTH_AXIS: Vector = { x: 0, y: 0, z: 1 };
 const LENGTH_AXIS: Vector = { x: 1, y: 0, z: 0 };
 type Mechanism = { R: RapierApi; world: World; body: RigidBody; model: Body; spec: PartSpec };
 
+export const spatialRotorAxis = (joint: UnitImpulseJoint) => rotate(joint.body1().rotation(), DEPTH_AXIS);
+
 // A fixed axle at a point of the part, turned like the part so both joint frames share its local axes.
 function axle({ R, world, body }: Mechanism, local: Vector): RigidBody {
   const rotation = body.rotation();

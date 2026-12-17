@@ -32,6 +32,8 @@ Spatial rocker sensors use a cuboid collider with the catalogue’s shifted cent
 
 The editor and simulator share the three-dimensional spacing and axle checks. Rapier filters contact only within directly meshed gear pairs. After each solver tick, each acyclic component projects angular speeds onto the radius ratios and transfers the reaction torque. Signal-controlled clutches join or split the rigid components. Friction clutches couple these components with a capped impulse per belt, using the inertia and ratio of the attached axles. The solver rebuilds the active graph from the saved links and signal flags on snapshot recovery. The canvas projects gear lines and open-belt tangents from the current part poses. [W16](../../../specs/kinetic-studio/14-spatial-3d.md)
 
+The belt generator reads the component of angular velocity along its fixed rotor axle. Its proportional braking impulse is applied once per tick. The signal graph consumes that measurement on the next tick. A saved run uses the existing rotor handle and signal flags.
+
 ## Kinetic spatial powered motors
 
 After evaluating wires, the spatial updater sets the angular velocity of each switched kinematic motor along its local axle. An unpowered motor has zero angular velocity. Supported switched fields reuse the same signal and material checks as the existing spatial fan and magnet. [W16](../../../specs/kinetic-studio/14-spatial-3d.md)
