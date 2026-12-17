@@ -8,14 +8,14 @@
 ## Приоритет владельца — мобильный UX (P0)
 
 - [KUX01–KUX06](mobile-ux.md) — PARTIAL: цели, начальное кадрирование между панелями (KUX03), компактная панель деталей, касания, адаптивность и браузерный сценарий. Проверки на физических устройствах и ручная приёмка остаются открытыми.
-- [KUX07–KUX11](mobile-ux-follow-up.md) — OPEN, продолжение от 2026-12-14: P0 контекстные действия (KUX07), регрессия первой миссии (KUX08), измерения на телефоне (KUX09), сквозная production и ручная приёмка (KUX10); P1 дополнительные удобства по результатам приёмки (KUX11). Родители W01/W07/W11/W15; использовать существующие claims, не дублировать backlog.
+- [KUX07–KUX11](mobile-ux-follow-up.md) — PARTIAL, продолжение от 2026-12-14: P0 контекстные действия (KUX07), регрессия первой миссии (KUX08), измерения на телефоне (KUX09), сквозная production и ручная приёмка (KUX10); P1 дополнительные удобства по результатам приёмки (KUX11). Родители W01/W07/W11/W15; использовать существующие claims, не дублировать backlog.
 - KUX11 — PARTIAL. Проверены [сброс локальной миссии и отмена без потери правок](mobile-ux-follow-up.md) в Chromium.
 - KUX07 — PARTIAL. Панель обходит старт и приёмник. Проверяются оба направления поворота и история удаления в общей комнате. Проверки на физических устройствах остаются открытыми.
 - KUX08 — PARTIAL: [#1997](https://github.com/workbench-soft/workbench-soft.github.io/pull/1997), первая миссия в общей комнате и локально, три касания без сброса камеры и проверка остатка. [Проверены прерывания жестов и восстановление локальной попытки и камера при возврате в общую комнату](mobile-ux-follow-up.md). Физические устройства остаются OPEN.
 
-- KUX09 — PARTIAL: [#1996](https://github.com/workbench-soft/workbench-soft.github.io/pull/1996), [Render Quality 49236903722](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49236903722), [raw headless evidence](../../apps/games/docs/evidence/kinetic-kux09-render-9b388078.json); трёхкратный CI matrix и физические профили ещё требуют подтверждения.
+- KUX09 — PARTIAL. [Три повтора на 30, 100 и 240 деталях и профиль первой миссии](mobile-ux-follow-up.md#kux09--результаты-ci) получены. В двух режимах рост p95 выше 10%. Нужны замеры на Android и iPhone.
 
-- KUX10 — PARTIAL: exact-source Chromium/Firefox/WebKit, Games checks and production HTTP passed on `9300b471`. The local Worker passed 2/4/12 sockets. Physical devices, independent C02 playtest, assistive technology, real-device measurements, final screenshot review, live load/recovery and external AutoHeal evidence remain OPEN. [Evidence](mobile-ux-follow-up.md#kux10--automated-release-gate-2026-12-16).
+- KUX10 — PARTIAL. [Проверки браузеров, Games и опубликованных версий](mobile-ux-follow-up.md#kux10--проверенные-ревизии). Открыты физические устройства, C02, внешняя проверка AutoHeal и нагрузка живых комнат.
 
 ## 1. Основные пакеты W01–W15
 

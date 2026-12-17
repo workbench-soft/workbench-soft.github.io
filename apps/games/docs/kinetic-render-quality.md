@@ -65,7 +65,10 @@ repetition on headless Chromium 159 with SwiftShader and 4× CPU throttling,
 not a physical-device baseline. Mean delivered FPS at fit/close zoom was
 11.25/15.13 (Low), 9.47/10.00 (Medium) and 4.97/4.59 (High). Keep these
 samples for comparison; a successful evidence job does not mean the mobile
-frame-time budget was met. The three-repetition CI matrix needs its own run.
+frame-time budget was met.
+The [three-repetition matrix](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49965834685/job/154011915610)
+covers 30, 100 and 240 parts. The [KUX09 comparison](../../../specs/kinetic-studio/mobile-ux-follow-up.md#kux09--результаты-ci)
+flags two fit-view cases above the 10% regression threshold for device retesting.
 
 The existing Chromium mobile-UX smoke also repeats the local first-campaign
 scenario in three fresh browser contexts. It records the observed final menu
