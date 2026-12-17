@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Part } from '../../shared/machine.ts';
 import type { ReferenceWire } from '../../shared/machine-puzzle-builder.ts';
-import { playerDesign } from '../../shared/machine-custom-player-attempt.ts';
+import { playerDesign } from '../../shared/machine-custom-player-design.ts';
 import { createPlayerAttempt } from '../../shared/machine-custom-attempt-record.ts';
 import { runCustomMissionWorker } from '../../kinetic/custom-mission-worker-client.ts';
 import { nearbySearchMessage } from '../../kinetic/custom-mission-search-message.ts';

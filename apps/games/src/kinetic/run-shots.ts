@@ -1,5 +1,5 @@
 import { PARTS } from '../shared/machine.ts';
-import { isShotId, shotParent } from '../shared/machine-launcher-shots.ts';
+import { isShotId, shotParent } from '../shared/machine-shot-id.ts';
 import type { FramePose } from '../shared/machine-space-frame.ts';
 import type { EditorState } from './state.ts';
 

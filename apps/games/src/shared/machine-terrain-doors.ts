@@ -3,6 +3,7 @@ import type { Body } from './machine.ts';
 import type { TerrainPiece } from './machine-terrain-types.ts';
 import { terrainPolygons } from './machine-terrain-geometry.ts';
 import { hasSignal } from './machine-signal-graph.ts';
+import { doorShift } from './machine-terrain-door-shift.ts';
 import { PPM } from './machine-physics-bodies.ts';
 
 // A11: a door slides along its own -y axis by its height while its source
@@ -13,13 +14,6 @@ const doors = new WeakMap<Body[], Door[]>();
 
 export function doorOpening(items: Body[], id: string): number {
   return (doors.get(items)?.find((door) => door.piece.id === id)?.ticks ?? 0) / DOOR_TICKS;
-}
-
-// The shift of an open door in world pixels, for renderers.
-export function doorShift(piece: TerrainPiece, open: number) {
-  const a = piece.a ?? 0;
-  const travel = piece.size.h * open;
-  return { dx: Math.sin(a) * travel, dy: -Math.cos(a) * travel };
 }
 
 export function createDoors(

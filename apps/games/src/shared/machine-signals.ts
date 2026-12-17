@@ -4,7 +4,7 @@ import { sampleRockers } from './machine-rocker-signals.ts';
 import { trackSignalSensors } from './machine-sensor-contacts.ts';
 import { PPM, type Entry } from './machine-physics-bodies.ts';
 import { prepareMechanism } from './machine-mechanism-handlers.ts';
-import { signalState, hasSignal } from './machine-signal-graph.ts';
+import { signalState } from './machine-signal-graph.ts';
 import { signalReadRecorder } from './machine-signal-evidence.ts';
 import { statefulEvaluator } from './machine-stateful-signals.ts';
 import { isStatefulSignal } from './machine-stateful-kinds.ts';
@@ -13,13 +13,7 @@ import { tickRegisters } from './machine-register.ts';
 import { activeInputs, orderedSignalNodes } from './machine-signal-order.ts';
 import { samplePulseButton } from './machine-button-pulse.ts';
 import { registerSignalInspection } from './machine-signal-inspection.ts';
-import { isBroken } from './machine-fire-state.ts';
-export { activeSignals, signalPath } from './machine-signal-graph.ts';
-
-/** An actuator acts while its signal is HIGH; a charge that went off by fire has acted too (G01). */
-export function isPowered(items: Body[], model: Body) {
-  return PARTS[model.kind].signal !== 'actuator' || hasSignal(items, model.id) || isBroken(items, model.id);
-}
+export { activeSignals, isPowered, signalPath } from './machine-signal-graph.ts';
 
 export function configureSignals(world: World, entries: Entry[], items: Body[], links: Link[]) {
   if (!entries.some(({ model }) => PARTS[model.kind].signal)) return () => {};

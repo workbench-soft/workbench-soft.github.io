@@ -1,10 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { EXAMPLE_CYCLE_TICKS, EXAMPLE_TICKS, partExampleLoop } from './part-example-loop.ts';
+import { EXAMPLE_CYCLE_TICKS, EXAMPLE_TICKS, loadExamplePhysics, partExampleLoop } from './part-example-loop.ts';
 
 describe('part example loop', () => {
-  it('advances physics, holds the result and repeats from the same start', () => {
+  it('shows the start until the physics loads, then runs, holds the result and repeats', async () => {
     const loop = partExampleLoop('cushion');
     const start = loop.at(0);
+    expect(loop.at(30)).toBe(start);
+    await loadExamplePhysics();
     const moving = loop.at(30);
     expect(moving).not.toEqual(start);
     const last = loop.at(EXAMPLE_TICKS);

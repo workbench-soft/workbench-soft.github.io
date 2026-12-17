@@ -1,6 +1,6 @@
 import { PARTS, type Body } from './machine.ts';
 import { fieldProfile } from './machine-field-force.ts';
-import { isPowered } from './machine-signals.ts';
+import { isPowered } from './machine-signal-graph.ts';
 import type { MachineSoundLoop } from './machine-sound-types.ts';
 
 export const MAX_SOUND_LOOPS = 4;

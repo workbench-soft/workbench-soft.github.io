@@ -1,4 +1,4 @@
-import { activeSignals } from '../shared/machine-signals.ts';
+import { activeSignals } from '../shared/machine-signal-graph.ts';
 import { drainImpact } from '../shared/machine-impacts.ts';
 import { machineSoundFrame } from '../shared/machine-sound-frame.ts';
 import { drainSoundImpacts } from '../shared/machine-sound-impacts.ts';

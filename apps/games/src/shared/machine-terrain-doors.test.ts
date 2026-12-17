@@ -2,7 +2,8 @@ import { describe, expect, it, vi } from 'vitest';
 import { World } from 'planck';
 import type { Body } from './machine.ts';
 import type { TerrainPiece } from './machine-terrain-types.ts';
-import { createDoors, DOOR_TICKS, doorOpening, doorShift } from './machine-terrain-doors.ts';
+import { createDoors, DOOR_TICKS, doorOpening } from './machine-terrain-doors.ts';
+import { doorShift } from './machine-terrain-door-shift.ts';
 import { PPM } from './machine-physics-bodies.ts';
 
 const signal = vi.hoisted(() => ({ on: false }));

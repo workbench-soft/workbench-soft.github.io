@@ -2,7 +2,7 @@ import { useState } from 'preact/hooks';
 import { PARTS, type Part } from '../../shared/machine.ts';
 import type { PlayerChallenge } from '../../shared/machine-custom-player.ts';
 import type { ReferenceWire } from '../../shared/machine-puzzle-builder.ts';
-import { playerDesign } from '../../shared/machine-custom-player-attempt.ts';
+import { playerDesign } from '../../shared/machine-custom-player-design.ts';
 import { CONNECTION_KINDS, connectionUse, levelConnections } from '../../shared/machine-custom-connections.ts';
 import { connectionCopy } from '../../kinetic/custom-connection-copy.ts';
 

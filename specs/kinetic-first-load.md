@@ -11,8 +11,8 @@
   the menu or the workshop starts. The source catalogues stay as they are.
 - **Risks** a language file that fails to load leaves English on screen. Search
   by a part's name in another language needs its own small file.
-- **Now** with LOAD1 the menu takes 270 KB and the workshop 459 KB.
-- **Next** LOAD2 for the workshop. LOAD3 stops growth with a size check.
+- **Now** the menu takes 203 KB, inside the budget. The workshop takes 399 KB.
+- **Next** the rest of LOAD2 for the workshop. LOAD3 stops growth with a size check.
 
 ## Scope and non-goals
 
@@ -112,12 +112,11 @@ Turned down:
       `apps/games/scripts/kinetic-language-*.ts`, `astro.config.mjs`, `src/kinetic/i18n/`,
       `part-text-copy.ts`, `library-metadata.ts`, `src/pages/kinetic*.astro`.
       Acceptance: flows 1 to 5, and no translated table in the English graph.
-      Tests: plugin test, search test, build measurement, browser check in `ru`. State: implemented, main and deploy pending. Evidence: see Changes.
+      Tests: plugin test, search test, build measurement, browser check in `ru`. State: verified. Evidence: #2558, [Games run 49972040313](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/49972040313), live on `06ff42f2`.
 - [ ] LOAD2: the menu and the workshop load only the code they use first.
       Depends on: LOAD1. Paths: the import graph of `mount-main-menu.ts` and
       `mount-workshop.ts`. Acceptance: the budget above. Tests: build measurement,
-      browser check of the menu, a mission and a local run. State: planned.
-      Evidence: none.
+      browser check of the menu, a mission and a local run. State: partial. Done: the physics engine loads on demand. Left: the campaign dialog and the workshop gap.
 - [ ] LOAD3: the build fails when a screen passes its size limit. Depends on:
       LOAD2. Paths: `apps/games/scripts/`, `package.json`. Acceptance: a limit set
       below the measured size fails the build with the screen and both numbers.
@@ -127,11 +126,25 @@ Turned down:
 
 - Updated: 2026-12-17. Baseline: `workbench-soft/workbench-soft.github.io` at
   `2db37585`.
-- Active ownership: branch `kinetic-language-packs`.
-- Next: LOAD2, the mission data and planck in the menu and workshop graphs.
+- Active ownership: branch `kinetic-load-split`.
+- Next: LOAD2, load the campaign dialog content on demand.
 - Blockers: none.
 
 ## Changes
+
+### 2026-12-17 LOAD2, physics on demand
+
+| Screen   | After LOAD1 | Now      |
+| -------- | ----------- | -------- |
+| Menu     | 269.7 KB    | 202.6 KB |
+| Workshop | 458.9 KB    | 399.4 KB |
+
+- **Cause** two imports pulled in the whole physics engine: the moving part
+  preview, and a helper beside the custom mission checker.
+- **Preview** a part preview shows its first picture at once and moves once the
+  engine arrives. If the engine fails to load, the picture stays still.
+- **Moved code** the pixel scale, shot IDs, door shift, signal power check and
+  player design sit in their own modules, with the same code as before.
 
 ### 2026-12-17 LOAD1, one language per page
 
