@@ -80,7 +80,7 @@ and verifies exact Redo. After the matching undo history reaches IndexedDB,
 the editor reloads the project and repeats the exact pixel checks through
 the normal Undo and Redo controls.
 
-The localized inspector, keyboard brush positioning, shared-mode admission
+The localized inspector, shared-mode admission
 and physical acceptance remain open.
 
 ## R02.4 / R06: User-facing inspector plan
@@ -90,7 +90,7 @@ opener, but no control opens it. The two slices below make Push, Pucker, Bloat
 and Reconstruct usable on local raster layers. Shared rooms keep the existing
 "not available" reason until the R07 admission work lands.
 
-- [ ] R02.4c: Keyboard brush and outline. Depends on: R02.4b.
+- [x] R02.4c: Keyboard brush and outline. Depends on: R02.4b.
       Paths: `src/paint/ui/liquify-*`. Acceptance: with the preview focused,
       arrow keys move the brush (Shift for longer steps), Space or Enter starts
       and ends a stroke, Escape discards the current stroke, and plus, minus and
@@ -98,7 +98,10 @@ and Reconstruct usable on local raster layers. Shared rooms keep the existing
       follows the mouse, pen, touch or keyboard brush at image scale and stays
       visible over light and dark pixels. A brush that leaves the visible area
       pans it back into view. Tests: focused Vitest cases and the Chromium
-      harness. State: planned. Evidence: none.
+      harness. State: implemented. Evidence:
+      five keyboard cases and the mounted Chromium session scenario pass locally.
+      The scenario also caught focus changes inside the page discarding a stroke;
+      only the window's own blur does that now. Main checks: pending.
 - [ ] R02.4d: Localized inspector. Depends on: R02.4c.
       Paths: `src/paint/ui/Liquify*`, `src/paint/ui/liquify-copy*`,
       `src/paint/ui/mount-sidebar.tsx`, the Paint guides. Acceptance: a sidebar

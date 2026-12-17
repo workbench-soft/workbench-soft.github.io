@@ -17,6 +17,9 @@ export type PreviewStrokePorts = {
   onError(error: unknown): void;
 };
 
+// The keyboard owns a stroke like a pointer does, but has no capture to take or release.
+export const keyboardPointer = -1;
+
 export function createLiquifyPreviewStroke(ports: PreviewStrokePorts) {
   let active: number | undefined;
   const queue = createGestureQueue<RetouchPoint>(ports.requestFrame, ports.cancelFrame, (batch) => {
@@ -27,6 +30,7 @@ export function createLiquifyPreviewStroke(ports: PreviewStrokePorts) {
     });
   });
   function release(id: number) {
+    if (id === keyboardPointer) return;
     try {
       ports.release(id);
     } catch (error) {
@@ -74,7 +78,7 @@ export function createLiquifyPreviewStroke(ports: PreviewStrokePorts) {
       if (active !== undefined || !ports.enabled()) return false;
       active = id;
       run(() => {
-        ports.capture(id);
+        if (id !== keyboardPointer) ports.capture(id);
         ports.stroke.begin(point, brush);
       });
       return active !== undefined;

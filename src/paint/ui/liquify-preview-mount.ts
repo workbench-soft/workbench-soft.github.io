@@ -1,39 +1,30 @@
+import { bindLiquifyBrush } from './liquify-preview-brush.js';
+import { attachPreviewCanvas } from './liquify-preview-canvas.js';
 import { bindLiquifyPreviewDom } from './liquify-preview-dom.js';
 import { createLiquifyPreviewViewport } from './liquify-preview-viewport.js';
 
-type Ports = Omit<Parameters<typeof bindLiquifyPreviewDom>[1], 'geometry' | 'navigate'>;
+type Ports = Omit<Parameters<typeof bindLiquifyPreviewDom>[1], 'geometry' | 'navigate'> & {
+  /** Runs when a keyboard stroke starts or ends. */
+  onKeyboardStroke?(): void;
+};
 
 // The host is a dedicated positioned, clipped canvas viewport, with no padding.
 // Its chrome, accessible name, focus and session lifetime remain host-owned.
 export function mountLiquifyPreview(host: HTMLElement, canvas: HTMLCanvasElement, ports: Ports) {
-  if (canvas.parentNode || canvas.ownerDocument !== host.ownerDocument) throw new Error('Expected detached preview.');
-  const style = canvas.getAttribute('style');
-  const width = canvas.width,
-    height = canvas.height;
-  const viewport = createLiquifyPreviewViewport({ width, height }, (view) => {
+  const detach = attachPreviewCanvas(host, canvas);
+  const viewport = createLiquifyPreviewViewport({ width: canvas.width, height: canvas.height }, (view) => {
     canvas.style.transform = `translate(${view.x}px, ${view.y}px) scale(${view.zoom})`;
+    brush.refresh();
   });
-  Object.assign(canvas.style, {
-    position: 'absolute',
-    left: '0',
-    top: '0',
-    width: `${width}px`,
-    height: `${height}px`,
-    maxWidth: 'none',
-    maxHeight: 'none',
-    transformOrigin: '0 0',
-    display: 'block',
-    touchAction: 'none',
-  });
-  host.append(canvas);
+  function geometry() {
+    const { left, top, width, height } = canvas.getBoundingClientRect();
+    return { left, top, width, height, imageWidth: canvas.width, imageHeight: canvas.height };
+  }
   const binding = bindLiquifyPreviewDom(
     canvas,
     {
       ...ports,
-      geometry() {
-        const { left, top, width, height } = canvas.getBoundingClientRect();
-        return { left, top, width, height, imageWidth: canvas.width, imageHeight: canvas.height };
-      },
+      geometry,
       navigate(points) {
         const rect = host.getBoundingClientRect();
         viewport.navigate(
@@ -47,6 +38,14 @@ export function mountLiquifyPreview(host: HTMLElement, canvas: HTMLCanvasElement
     },
     host,
   );
+  const brush = bindLiquifyBrush(host, canvas, viewport, {
+    geometry,
+    brush: ports.brush,
+    stroke: binding.keyboard,
+    zoom,
+    fit,
+    changed: () => ports.onKeyboardStroke?.(),
+  });
   let size = { width: 0, height: 0 };
   function resize() {
     const next = { width: host.clientWidth, height: host.clientHeight };
@@ -59,23 +58,29 @@ export function mountLiquifyPreview(host: HTMLElement, canvas: HTMLCanvasElement
   resize();
   observer.observe(host);
   let disposed = false;
+  function fit() {
+    if (disposed) return;
+    binding.finish();
+    viewport.fit();
+  }
+  function zoom(ratio: number) {
+    if (disposed || !Number.isFinite(ratio) || ratio <= 0) return;
+    binding.finish();
+    viewport.zoom(viewport.state.zoom * ratio);
+  }
   return {
     get view() {
       return viewport.state;
     },
+    get keyboardStroke() {
+      return binding.keyboard.active;
+    },
     finish: binding.finish,
     discard: binding.discard,
     reset: binding.reset,
-    fit() {
-      if (disposed) return;
-      binding.finish();
-      viewport.fit();
-    },
-    zoom(ratio: number) {
-      if (disposed || !Number.isFinite(ratio) || ratio <= 0) return;
-      binding.finish();
-      viewport.zoom(viewport.state.zoom * ratio);
-    },
+    refresh: brush.refresh,
+    fit,
+    zoom,
     pan(dx: number, dy: number) {
       if (disposed) return;
       binding.finish();
@@ -85,10 +90,9 @@ export function mountLiquifyPreview(host: HTMLElement, canvas: HTMLCanvasElement
       if (disposed) return;
       disposed = true;
       observer.disconnect();
+      brush.dispose();
       binding.dispose();
-      canvas.remove();
-      if (style === null) canvas.removeAttribute('style');
-      else canvas.setAttribute('style', style);
+      detach();
     },
   };
 }
