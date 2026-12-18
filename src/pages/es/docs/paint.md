@@ -10,6 +10,16 @@ description: Dibuja, retoca, edita capas y mejora imágenes localmente con IA.
 
 Abre una imagen o un lienzo vacío. Elige pincel, lápiz, borrador, línea, rectángulo, elipse o flecha y ajusta las propiedades. Para el tampón de clonar, mantén Alt (Option en Mac), pulsa el origen y pinta en el destino. El círculo de origen sigue el desplazamiento; el suavizado difumina los bordes. Shift limita los trazos a ocho direcciones, líneas a 45 grados y crea cuadrados o círculos. Ctrl (Command) dibuja desde el centro. Text (T) admite varias líneas, fuente, tamaño, color, opacidad, negrita y cursiva.
 
+## Retoque
+
+El grupo Retoque reúne Dedo, Pincel corrector puntual, Pincel corrector, Tampón de clonar, Suavizado, Sobreexponer y Subexponer. Size, Intensidad y Feather ajustan cada trazo. Con intensidad 0 %, la imagen no cambia.
+
+- **Pincel corrector puntual** toca o pinta sobre una pequeña imperfección, y Paint la rellena con los píxeles de alrededor.
+- **Pincel corrector y Tampón de clonar** pulsa Set anchor y toca el origen, o haz clic en él con Alt (Option en Mac). Después pinta sobre la zona que quieres corregir.
+- **Dedo, Suavizado, Sobreexponer y Subexponer** arrastra para mezclar colores, suavizar la textura fina, aclarar u oscurecer.
+
+Cada trazo se deshace en un solo paso. Las herramientas funcionan con ratón, lápiz o dedo, y los botones responden a Tab, Intro y Espacio.
+
 ## Selección y transformación
 
 Usa rectángulo, elipse, varita mágica o selección inteligente de primer plano/fondo por color. Reemplaza, añade o resta; con la varita, Shift añade y Alt resta. Extrae píxeles seleccionados a otra capa, muévelos y redimensiona con los tiradores de esquina. Shift conserva proporciones; Ctrl/Command escala desde el centro. La selección no reconoce objetos semánticamente. El texto rasterizado sigue siendo píxeles; crea una capa de texto para escribir. No hay OCR ni identificación automática de tipografías.

@@ -10,6 +10,16 @@ description: Tegn, retusjer, rediger lag og forbedre bilder lokalt med KI.
 
 Åpne et bilde eller et tomt lerret. Velg pensel, blyant, viskelær, linje, rektangel, ellipse eller pil, og juster egenskapene. Med klonestempelet holder du Alt (Option på Mac), klikker kilden og maler på målet. Kildesirkelen følger forskyvningen; myke kanter glatter overgangen. Shift begrenser strøk til åtte retninger, linjer til 45 grader og lager kvadrater eller sirkler. Ctrl (Command) tegner fra sentrum. Text (T) støtter flere linjer, skrifttype, størrelse, farge, opasitet, fet og kursiv.
 
+## Retusjering
+
+Gruppen Retusjering har Gni ut, Punktreparasjon, Reparasjonspensel, Klonestempel, Utjevning, Lysne og Mørkne. Size, Styrke og Feather styrer hvert strøk. Med styrke 0 % blir bildet uendret.
+
+- **Punktreparasjon** trykk på eller mal over en liten flekk, så fyller Paint den fra området rundt.
+- **Reparasjonspensel og Klonestempel** trykk Set anchor og trykk på kilden, eller klikk på den med Alt (Option på Mac). Mal så over stedet du vil rette.
+- **Gni ut, Utjevning, Lysne og Mørkne** dra for å blande farger, myke opp fin tekstur, gjøre lysere eller mørkere.
+
+Hvert strøk angres i ett steg. Verktøyene virker med mus, penn og finger, og knappene svarer på Tab, Enter og Mellomrom.
+
 ## Markering og transformasjon
 
 Bruk rektangel, ellipse, tryllestav eller fargebasert smart forgrunns-/bakgrunnsmarkering. Erstatt, legg til eller trekk fra; med tryllestaven legger Shift til og Alt trekker fra. Løft valgte piksler til et eget lag, flytt dem eller dra hjørnehåndtakene for å endre størrelse. Shift beholder proporsjonene, Ctrl/Command skalerer fra sentrum. Smart markering er ikke semantisk objektgjenkjenning. Rastertekst er fortsatt piksler; opprett et tekstlag for å skrive. OCR og automatisk skrifttypegjenkjenning støttes ikke.

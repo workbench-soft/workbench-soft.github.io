@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Paint guides:** each of the 9 Paint guides has a Retouch section that explains the tools, their sliders and how to pick a source.
 - **Paint healing source:** Healing brush picks its source with Set anchor or a tap, like Clone stamp. Before, it could not get a source and every stroke failed.
 - **Paint retouch settings:** retouch tools show Size, Strength and Feather. Strength starts at 50%, and 0% leaves the image unchanged.
 - **Paint retouch tools:** the palette has a Retouch group with Smudge, Spot healing, Healing brush, Clone stamp, Smoothing, Dodge and Burn, named in nine languages. The editor now ships the color module these tools load.

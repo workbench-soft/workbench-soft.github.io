@@ -10,6 +10,16 @@ description: Zeichnen, retuschieren, Ebenen bearbeiten und Bilder lokal mit KI v
 
 Öffnen Sie ein Bild oder eine leere Leinwand. Wählen Sie Pinsel, Stift, Radierer, Linie, Rechteck, Ellipse oder Pfeil und stellen Sie die Eigenschaften ein. Beim Kopierstempel mit Alt (Option auf dem Mac) die Quelle anklicken, dann am Ziel malen. Der Quellkreis folgt dem Versatz; eine weiche Kante erleichtert die Übergänge. Shift beschränkt Striche auf acht Richtungen und erzeugt 45-Grad-Linien, Quadrate oder Kreise. Ctrl (Command) zeichnet vom Mittelpunkt aus. Text (T) unterstützt mehrere Zeilen, Schrift, Größe, Farbe, Deckkraft, Fett und Kursiv.
 
+## Retusche
+
+Die Gruppe Retusche enthält Wischfinger, Bereichsreparatur, Reparaturpinsel, Kopierstempel, Glätten, Abwedler und Nachbelichter. Size, Stärke und Feather steuern jeden Strich. Bei Stärke 0 % bleibt das Bild unverändert.
+
+- **Bereichsreparatur** einen kleinen Makel antippen oder übermalen, und Paint füllt ihn aus der Umgebung.
+- **Reparaturpinsel und Kopierstempel** Set anchor drücken und die Quelle antippen, oder mit Alt (Option auf dem Mac) anklicken. Dann die Stelle übermalen.
+- **Wischfinger, Glätten, Abwedler und Nachbelichter** ziehen, um Farben zu verwischen, feine Struktur zu glätten, aufzuhellen oder abzudunkeln.
+
+Jeder Strich ist ein Rückgängig-Schritt. Die Werkzeuge funktionieren mit Maus, Stift und Finger, und die Schaltflächen reagieren auf Tab, Enter und Leertaste.
+
 ## Auswählen und transformieren
 
 Rechteck, Ellipse, Zauberstab und intelligente Vorder-/Hintergrundauswahl isolieren Pixel anhand ihrer Farbe. Ersetzen, Hinzufügen oder Abziehen ändert die Auswahl; beim Zauberstab fügt Shift hinzu und Alt zieht ab. Ausgewählte Pixel auf eine separate Ebene heben, verschieben oder an Eckgriffen skalieren. Shift erhält die Proportionen, Ctrl/Command skaliert um die Mitte. Die Auswahl erkennt keine semantischen Objekte. Rastertext bleibt ein Pixelbild; zum Tippen eine Textebene erstellen. OCR und automatische Schrifterkennung fehlen.
