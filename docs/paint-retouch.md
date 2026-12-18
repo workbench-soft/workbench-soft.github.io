@@ -98,7 +98,11 @@ diverged from main on 2026-12-15; these slices replace it and reuse its ideas.
       `paint-browser-retouch-healing.mjs` pass on the built editor.
 - [ ] R06d: Acceptance and guides. Depends on: R06b, R06c. Keyboard, touch and
       axe checks at 1280x900, 390x844 and 844x390, and a Retouch section in the
-      nine Paint guides. State: planned. Evidence: none.
+      nine Paint guides. State: partial. The acceptance check is in:
+      `paint-browser-retouch-acceptance.mjs` checks target sizes, no sideways
+      scroll, Enter and Space on the tools, arrow keys on Strength, a touch
+      source pick and axe on the palette and options at each size. It passes
+      on the built editor. The guides are still open.
 
 Liquify stays in the sidebar, where it opens its own preview. The existing
 palette labels are English only; localizing them is outside R06.
