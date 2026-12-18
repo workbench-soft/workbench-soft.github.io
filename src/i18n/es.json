@@ -297,7 +297,7 @@
             ],
             [
               "Personas",
-              "El NAS agrupa las caras por persona, primero las que tienen nombre. Una persona desconocida se puede unir a una con nombre desde su ficha. Una foto o un vídeo puede aparecer en las fichas de varias personas. Revisa las coincidencias dudosas en cada ficha y desasigna varias a la vez."
+              "El NAS agrupa las caras por persona, primero las que tienen nombre. Una persona desconocida se puede unir a una con nombre desde su ficha. Una foto o un vídeo puede aparecer en las fichas de varias personas. Revisa las coincidencias dudosas en cada ficha y desasigna varias a la vez. Ajusta el límite de confianza, mantén pulsado para seleccionar un rango y utiliza la barra de desplazamiento para recorrer listas largas."
             ],
             [
               "Diario de una persona",
