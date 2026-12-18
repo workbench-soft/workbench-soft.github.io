@@ -10,6 +10,16 @@ description: Dessiner, retoucher, gérer des calques et améliorer des images lo
 
 Ouvrez une image ou une toile vide. Choisissez pinceau, crayon, gomme, ligne, rectangle, ellipse ou flèche et réglez les propriétés. Pour le tampon de duplication, maintenez Alt (Option sur Mac), cliquez sur la source, puis peignez à destination. Le cercle source suit le décalage ; le contour progressif adoucit les bords. Shift contraint les traits à huit directions, les lignes à 45 degrés et permet carrés et cercles. Ctrl (Command) dessine depuis le centre. Text (T) permet le texte multiligne, la police, la taille, la couleur, l’opacité, le gras et l’italique.
 
+## Retouche
+
+Le groupe Retouche contient Doigt, Correcteur localisé, Correcteur, Tampon de duplication, Lissage, Densité − et Densité +. Size, Intensité et Feather règlent chaque trait. À 0 % d'intensité, l'image reste inchangée.
+
+- **Correcteur localisé** touchez ou peignez un petit défaut, et Paint le remplit à partir des pixels voisins.
+- **Correcteur et Tampon de duplication** appuyez sur Set anchor puis touchez la source, ou cliquez-la avec Alt (Option sur Mac). Peignez ensuite la zone à corriger.
+- **Doigt, Lissage, Densité − et Densité +** faites glisser pour mélanger les couleurs, adoucir la texture fine, éclaircir ou assombrir.
+
+Chaque trait s'annule en une seule étape. Les outils marchent à la souris, au stylet et au doigt, et les boutons répondent à Tab, Entrée et Espace.
+
 ## Sélection et transformation
 
 Utilisez rectangle, ellipse, baguette magique ou sélection intelligente du premier plan/arrière-plan par couleur. Remplacez, ajoutez ou soustrayez la sélection ; Shift ajoute et Alt soustrait avec la baguette. Extrayez les pixels sur un calque séparé, déplacez-les ou redimensionnez-les par les poignées. Shift conserve les proportions ; Ctrl/Command redimensionne autour du centre. La sélection n’est pas une reconnaissance sémantique. Le texte raster reste constitué de pixels ; créez un calque de texte pour saisir des caractères. Pas d’OCR ni d’identification automatique de police.

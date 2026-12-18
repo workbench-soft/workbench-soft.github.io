@@ -12,6 +12,16 @@ Open an image or start with a blank canvas. Choose the brush, pencil, eraser, li
 
 Hold Shift for eight-direction strokes, 45-degree lines, squares or circles. Hold Ctrl (Command on Mac) to draw shapes around their center. Use the Text tool (T) to type multiline text, set its font, size, color, opacity, bold and italic.
 
+## Retouch
+
+The Retouch group holds Smudge, Spot healing, Healing brush, Clone stamp, Smoothing, Dodge and Burn. Each one sets its stroke with Size, Strength and Feather. Strength 0% leaves the image unchanged.
+
+- **Spot healing** tap or paint over a small blemish, and Paint fills it from the area around it.
+- **Healing brush and Clone stamp** press Set anchor and tap the source, or hold Alt (Option on Mac) and click it. Then paint over the spot to fix.
+- **Smudge, Smoothing, Dodge and Burn** drag to blend colors, soften fine texture, lighten or darken.
+
+Every stroke is one Undo step. The tools work with a mouse, a pen or a finger, and the buttons take Tab, Enter and Space.
+
 ## Select and transform
 
 Select a rectangle or ellipse, or use the magic wand and smart foreground/background selection to isolate a raster object by color. Adjust the selection with Replace, Add or Subtract; the wand also supports Shift-add and Alt-subtract. Lift selected pixels into a separate layer to move them independently. Drag the selected pixels to move them; drag a corner handle to resize. Shift keeps proportions and Ctrl/Command resizes around the center.

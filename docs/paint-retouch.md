@@ -96,13 +96,13 @@ diverged from main on 2026-12-15; these slices replace it and reuse its ideas.
       and the brush outline. A stroke without a source shows the source hint
       and changes no pixels. Evidence: `gesture-start-routing.test.ts` and
       `paint-browser-retouch-healing.mjs` pass on the built editor.
-- [ ] R06d: Acceptance and guides. Depends on: R06b, R06c. Keyboard, touch and
+- [x] R06d: Acceptance and guides. Depends on: R06b, R06c. Keyboard, touch and
       axe checks at 1280x900, 390x844 and 844x390, and a Retouch section in the
-      nine Paint guides. State: partial. The acceptance check is in:
+      nine Paint guides. State: implemented. The acceptance check is in:
       `paint-browser-retouch-acceptance.mjs` checks target sizes, no sideways
       scroll, Enter and Space on the tools, arrow keys on Strength, a touch
       source pick and axe on the palette and options at each size. It passes
-      on the built editor. The guides are still open.
+      on the built editor. The nine Paint guides have a Retouch section after Draw and retouch, with the palette names from the Retouch catalogs. Size and Feather keep their English panel names there, as the panel shows them. Evidence: [#2589](https://github.com/workbench-soft/workbench-soft.github.io/pull/2589) and this PR.
 
 Liquify stays in the sidebar, where it opens its own preview. The existing
 palette labels are English only; localizing them is outside R06.
