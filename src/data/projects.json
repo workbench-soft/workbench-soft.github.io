@@ -173,7 +173,7 @@
           },
           {
             "name": "People",
-            "text": "The NAS groups faces by person, named people first. Merge an unknown face into a named person directly from their card."
+            "text": "The NAS groups faces by person, named people first. Merge an unknown face into a named person directly from their card. A photo or video can appear under everyone it matches. Open a person’s card to review uncertain matches and unassign several together."
           },
           {
             "name": "Journal about a person",

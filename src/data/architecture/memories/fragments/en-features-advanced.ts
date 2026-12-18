@@ -10,7 +10,7 @@ const advanced: Arch['features'] = {
   'Trip list and places map':
     'The trip list joins trips abroad with road trips found in the counts per day. Leaflet in a WebView draws the map from photo counts per small grid cell.',
   People:
-    'A Rust engine on the NAS groups faces with YuNet and SFace. The phone downloads the result and writes names and merges back to the NAS.',
+    'A Rust engine on the NAS groups faces with YuNet and SFace. The phone downloads the result and writes names and merges back to the NAS. The NAS publishes a separate face-group similarity score and samples video frames. The app can unassign several uncertain matches in one WebDAV edit.',
   'Journal about a person':
     "Each person has a JSON file on the NAS, written with If-Match so two apps can add notes. Picked media upload beside it, the day's photos come from the face groups, and a Cloudflare Worker rewrites Google Doc notes and sends app edits back.",
   'Search by what a photo shows':
