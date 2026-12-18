@@ -10,7 +10,7 @@ const advanced: Arch['features'] = {
   'Trip list and places map':
     'Die Reiseliste verbindet Auslandsreisen mit Fahrten im Inland aus den Zahlen pro Tag. Leaflet in einem WebView zeichnet die Karte aus Fotozahlen pro kleiner Rasterzelle.',
   People:
-    'Eine Rust-Engine auf dem NAS gruppiert Gesichter mit YuNet und SFace. Das Handy lädt das Ergebnis und schreibt Namen und Zusammenführungen zurück auf das NAS. Das NAS prüft Stichproben aus Videos und veröffentlicht einen eigenen Ähnlichkeitswert für die Gesichtsgruppe. Die App speichert mehrere Korrekturen in einem WebDAV-Schreibvorgang.',
+    'Eine Rust-Engine auf dem NAS gruppiert Gesichter mit YuNet und SFace. Das Handy lädt das Ergebnis und schreibt Namen und Zusammenführungen zurück auf das NAS. Das NAS prüft Stichproben aus Videos und veröffentlicht einen eigenen Ähnlichkeitswert für die Gesichtsgruppe. Die App speichert mehrere Korrekturen in einem WebDAV-Schreibvorgang. Passe die Konfidenzgrenze an, halte zum Auswählen eines Bereichs gedrückt und springe mit der Bildlaufleiste durch lange Listen.',
   'Journal about a person':
     'Jede Person hat eine JSON-Datei auf dem NAS, geschrieben mit If-Match, damit zwei Apps Notizen hinzufügen können. Gewählte Medien landen daneben, die Fotos des Tages kommen aus den Gesichtergruppen, und ein Cloudflare Worker formuliert Notizen aus dem Google Doc um und schickt Änderungen der App zurück.',
   'Search by what a photo shows':
