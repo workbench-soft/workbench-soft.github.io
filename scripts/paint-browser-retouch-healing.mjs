@@ -28,6 +28,8 @@ export async function verifyRetouchHealingSource(browser, url) {
     await page.locator('.tools[data-paint-react] [data-tool="healing"]').click();
     const sample = page.locator('#sample');
     await sample.waitFor({ state: 'visible' });
+    // The tools load on first pick; their ready message would replace a hint shown earlier.
+    await page.locator('#status', { hasText: 'Retouch tools ready.' }).waitFor({ timeout: 15000 });
     await stroke();
     assert.match(await status(), /choose the source first/);
     assert.deepEqual(await pixels(), original, 'No stroke without a source');

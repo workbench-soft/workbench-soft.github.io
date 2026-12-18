@@ -33,6 +33,7 @@ export async function verifyRetouchAcceptance(browser, url, axe) {
       await tool('dodge').focus();
       await page.keyboard.press('Enter');
       assert.equal(await tool('dodge').getAttribute('aria-pressed'), 'true', 'Enter picks Dodge at ' + label);
+      await page.locator('#status', { hasText: 'Retouch tools ready.' }).waitFor({ timeout: 15000 });
       const strength = page.locator('#strength');
       await strength.focus();
       await page.keyboard.press('ArrowRight');
