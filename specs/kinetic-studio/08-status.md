@@ -1233,9 +1233,9 @@ Further W02 merges and cumulative main evidence (2026-12-14):
   Main Games 48700664627, Pages 48700664795, W04 browser engines
   48700664622, private mission acceptance 48700664677 and deploy
   149701403142 passed on commit `d172190f`.
-- #2213: append-only exact-route revisions for the remaining uniquely
-  resolvable legacy goals; adds 56 revisions and leaves four ambiguous
-  missions unchanged. Main verification is pending.
+- #2213: append-only exact-route revisions for 56 uniquely resolvable
+  legacy goals, merged at `c480822f`. The later Games release `744198fd`
+  contains the changes and passed its main checks and deployment.
 
 Acceptance and ownership boundaries:
 
@@ -1265,11 +1265,13 @@ Acceptance and ownership boundaries:
   and credit. #760–#762 append exact-route revisions. PR #2213 adds 56 more
   revisions where each route maps to one locked part or one inventory-limited
   editable role. Three pneumatic missions already use explicit event evidence
-  and role bindings. Four cases remain ambiguous: `-5` The twins, `-165`
-  Continuous downhill handoff, `-314` Steel chain bead workshop and `-315`
-  Iron chain bead workshop. Their role assignments require explicit initial
-  placement zones and a verified reference. The new variants retain the
-  original solutions and join the all-authored reference corpus.
+  and role bindings. The original missions `-5`, `-165`, `-314` and `-315`
+  keep their historical kind-only semantics and completion credits. #2466
+  pins the separate existing two-role trampoline reference. #2468/#2469
+  append exact role-zoned revisions `-463` to `-465` for the downhill and
+  chain missions; #2513 verifies those revisions against their references
+  and #2514 localizes their text. The original solutions stay published
+  under their existing IDs.
   Server-generated level selection and private forks require reference
   verification (#715). Offline/publication paths and V2 generator integration
   belong to W06/W12. Bounded alternative search and custom authoring validation
@@ -1282,12 +1284,12 @@ Acceptance and ownership boundaries:
   replay engine. Incompatible paused runs restart with the saved blueprint
   retained. Historical solver execution remains unimplemented; old credits
   stay preserved as historical rather than being reverified.
-- Production: main commit `d172190f` deployed successfully through Games
-  48700664627 / deploy 149701403142; Pages 48700664795 passed. This release
-  contains #740, #760–#762 and #1569/#1585. PR #2213 still needs its own
-  main checks, deployment and live source-marker verification. The latest
-  browser catalogue failure 48700664701 timed out in the W18 depth smoke;
-  it does not fail the Games deployment.
+- Production: Games run 50035608740 (checks, build and deploy job
+  154244451261) and Pages 50035608795 succeeded on `744198fd`, a descendant
+  of #2213, #2466, #2468, #2469, #2513 and #2514. The 2026-12-20
+  campaign smoke 50556652020 checked the live release marker `744198fd`,
+  but failed on a heading assertion that included the `2D/3D` badge.
+  Repair #2597 merged at `4cea49ff`; final-source smoke remains unverified.
 
 - W02-C04-ZONES (2026-12-16): focused regression assertions for the
   already-published `Two independent bounce paths` exact-route mission.
@@ -1322,6 +1324,26 @@ Acceptance and ownership boundaries:
 - W02/C04 regression coverage checks the separate authored revisions
   -463 through -465 against their source recipes and exact role contracts.
   The generic revision rule continues to reject ambiguous routes.
+
+W02 exact-route reconciliation, 2026-12-20:
+
+- #2466 merged regression coverage for the existing two-role trampoline
+  example, including original `-5`, at `3d305519`.
+- #2468 merged `Continuous downhill handoff — exact route` (`-463`),
+  with two distinct ramp placement zones, at `2036e228`.
+- #2469 merged exact four-role chain variants (`-464` and `-465`),
+  with terminal-link contact, at `2f8d1251`.
+- #2513 verified all three new revisions and their historical recipes
+  in 11 focused tests, merged at `b8739743`; #2514 localized their
+  titles, descriptions and hints, merged at `96e78ebc`.
+- The public authored catalogue contains 464 entries. Previously published
+  mission IDs and historical completion credit remain intact. Current
+  solver identity guards preserve old completions as historical, without
+  claiming that old physics can be executed by the new solver.
+- The deployed descendant `744198fd` passed Games run 50035608740,
+  including check (games), check (edge) and deploy job 154244451261.
+  Its 2026-12-20 production campaign smoke failed in the title/badge
+  assertion, now corrected by #2597. No exact-source rerun is verified.
 
 W02 remains PARTIAL. Do not close #380 until the open normative criteria
 and relevant integration/production acceptance are verified.
