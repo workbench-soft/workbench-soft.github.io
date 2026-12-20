@@ -1345,6 +1345,15 @@ W02 exact-route reconciliation, 2026-12-20:
   Its 2026-12-20 production campaign smoke failed in the title/badge
   assertion, now corrected by #2597. No exact-source rerun is verified.
 
+- W02-SOLVER-3D (2026-12-20): the shared mission-progress and authored
+  reference contracts now identify spatial missions with the pinned Rapier
+  solver version instead of the unrelated planar Planck version. The decoder
+  accepts both version families. A previously earned 3D completion with the
+  old Planck identity remains credited as historical, without claiming a
+  current solver replay. Planar mission identities and published mission
+  rules are unchanged. Focused positive and version-mismatch tests are
+  included; main CI, deployment and exact-source acceptance remain open.
+
 W02 remains PARTIAL. Do not close #380 until the open normative criteria
 and relevant integration/production acceptance are verified.
 
