@@ -1,6 +1,6 @@
 import { missionRevision as hashMissionRules, MISSION_CONTRACT_VERSION } from './machine-mission-identity.ts';
 import { getLevel, isLevel } from './machine-levels.ts';
-import { REPLAY_ENGINE } from './machine-checkpoint.ts';
+import { missionSolverVersion } from './machine-mission-solver-version.ts';
 
 export type MissionProgressIdentity = Readonly<{
   schemaVersion: typeof MISSION_CONTRACT_VERSION;
@@ -22,7 +22,7 @@ export function decodeMissionProgressIdentity(value: unknown): MissionProgressId
     typeof identity.missionRevision !== 'string' ||
     !/^[a-f0-9]{64}$/.test(identity.missionRevision) ||
     typeof identity.solverVersion !== 'string' ||
-    !/^kinetic-planck-[a-zA-Z0-9.-]{1,100}$/.test(identity.solverVersion)
+    !/^kinetic-(?:planck|rapier3d)-[a-zA-Z0-9.-]{1,100}$/.test(identity.solverVersion)
   )
     return;
   const { schemaVersion, missionId, missionRevision, solverVersion } = identity;
@@ -54,6 +54,6 @@ export async function currentMissionProgressIdentity(missionId: number): Promise
     schemaVersion: MISSION_CONTRACT_VERSION,
     missionId,
     missionRevision: revision,
-    solverVersion: REPLAY_ENGINE,
+    solverVersion: missionSolverVersion(level),
   };
 }

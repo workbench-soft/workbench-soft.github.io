@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { AUTHORED, authoredId } from './machine-authored.ts';
 import { verifyAuthoredReference, REFERENCE_TICK_LIMIT } from './machine-reference-verification.ts';
-import { REPLAY_ENGINE } from './machine-checkpoint.ts';
+import { missionSolverVersion } from './machine-mission-solver-version.ts';
 
 describe('W02 authoritative authored reference corpus', () => {
   for (const [index, puzzle] of AUTHORED.entries()) {
@@ -12,7 +12,7 @@ describe('W02 authoritative authored reference corpus', () => {
       expect({ won: result.won, failure: result.won ? null : result }).toEqual({ won: true, failure: null });
       expect(result.tick).toBeGreaterThan(0);
       expect(result.tick).toBeLessThanOrEqual(REFERENCE_TICK_LIMIT);
-      expect(result.solverVersion).toBe(REPLAY_ENGINE);
+      expect(result.solverVersion).toBe(missionSolverVersion(puzzle.level));
       expect(result.completedGoals).toHaveLength(puzzle.level.goals.length);
       expect(await verifyAuthoredReference(id)).toEqual(result);
     });

@@ -1,5 +1,5 @@
 import { authoredAt } from './machine-authored.ts';
-import { REPLAY_ENGINE } from './machine-checkpoint.ts';
+import { missionSolverVersion } from './machine-mission-solver-version.ts';
 import { partSignature } from './machine-part-settings.ts';
 import type { Authored } from './machine-puzzle-builder.ts';
 import { digest } from './machine-mission-rule-digest.ts';
@@ -20,7 +20,7 @@ export async function referenceMissionContract(id: number, puzzle: Authored) {
     missionId: id,
     missionRevision: revision,
     referenceRevision: reference,
-    solverVersion: REPLAY_ENGINE,
+    solverVersion: missionSolverVersion(puzzle.level),
   } as const;
 }
 
