@@ -4,6 +4,7 @@ import { authoredAt } from '../src/shared/machine-authored.ts';
 import { AUTHORED_LEVELS, authoredId } from '../src/shared/machine-authored-public.ts';
 import { CURATED_CAMPAIGN } from '../src/shared/machine-curated-campaign.ts';
 import { CURATED_SOURCES } from '../src/shared/machine-curated-source.ts';
+import { missionDimension } from '../src/kinetic/mission-dimension.ts';
 
 export async function productionCampaignCatalogue(page: Page) {
   const authored = AUTHORED_LEVELS.map((level, index) => ({ id: authoredId(index), title: level.title }));
@@ -25,13 +26,14 @@ export async function productionCampaignCatalogue(page: Page) {
   const curated = await dialog.locator('[data-campaign-card]').evaluateAll((cards) =>
     cards.map((card) => ({
       id: Number(card.getAttribute('data-campaign-card')),
-      title: card.querySelector('h4')?.textContent,
+      title: card.querySelector('h4')?.firstChild?.textContent?.trim(),
+      dimension: card.querySelector('h4 .space-badge')?.getAttribute('data-space-dimension'),
     })),
   );
   assert.ok(CURATED_CAMPAIGN.length >= 100, 'W05 has at least 100 curated missions');
   assert.deepEqual(
     curated,
-    CURATED_CAMPAIGN.map(({ id, title }) => ({ id, title })),
+    CURATED_CAMPAIGN.map(({ id, title }) => ({ id, title, dimension: missionDimension(id) })),
   );
   await page.keyboard.press('Escape');
   return { curated: curated.length, authored: authored.length };
