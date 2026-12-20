@@ -187,6 +187,10 @@ receiving an inferred revision. Stored historical metadata remains exportable.
 These identifiers describe the design's origin and do not establish victory
 or verified progress.
 
+Older 3D mission blueprints can carry a Planck label from before Kinetic
+recorded the Rapier version. You can open and run these designs when the
+mission rules still match. A paused run still requires a compatible checkpoint.
+
 Local projects and progress belong to the current browser profile and origin.
 Browser cleanup, private browsing, device storage pressure or uninstalling can
 remove them. Keeping exported copies is the supported transfer path. Kinetic
