@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { AUTHORED, authoredId } from './machine-authored.ts';
-import { REPLAY_ENGINE } from './machine-checkpoint.ts';
+import { missionSolverVersion } from './machine-mission-solver-version.ts';
 import { authoredMissionContract, missionRevision, referenceMissionContract } from './machine-mission-contract.ts';
 import { verifyAuthoredReference } from './machine-reference-verification.ts';
 
@@ -8,9 +8,9 @@ describe('W02 mission revision contract', () => {
   it('keeps published mission IDs and binds every reference to its solver', async () => {
     const contracts = await Promise.all(AUTHORED.map((_puzzle, i) => authoredMissionContract(authoredId(i))));
     expect(contracts.map((contract) => contract?.missionId)).toEqual(AUTHORED.map((_puzzle, i) => authoredId(i)));
-    for (const contract of contracts) {
+    for (const [index, contract] of contracts.entries()) {
       expect(contract?.schemaVersion).toBe(1);
-      expect(contract?.solverVersion).toBe(REPLAY_ENGINE);
+      expect(contract?.solverVersion).toBe(missionSolverVersion(AUTHORED[index].level));
       expect(contract?.missionRevision).toMatch(/^[a-f0-9]{64}$/);
       expect(contract?.referenceRevision).toMatch(/^[a-f0-9]{64}$/);
     }
