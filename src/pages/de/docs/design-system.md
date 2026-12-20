@@ -16,6 +16,8 @@ Die Apps von Workbench Soft verwenden dieselben Regeln für Abstände, Typografi
 - **Leitfaden.** Er erklärt die Wahl von Komponenten, Containern, Tokens und Größen. Der Abstand wächst, wenn Elemente weniger eng zusammengehören. Modale Dialoge sind für Entscheidungen gedacht, die den nächsten Schritt blockieren.
 - **Generatoren.** Sie erzeugen CSS-Variablen, TypeScript-Konstanten, Android-Ressourcen in dp und sp sowie Kotlin- und Swift-Konstanten mit Quellrevision und Prüfsumme.
 
+Der Generator erstellt jetzt einen versionierten Datensatz für den öffentlichen Katalog. Er enthält Token-Werte, Hinweise zur Barrierefreiheit, den Plattformstatus je Variante und die veröffentlichte React-API. Die Katalogseiten sind in Arbeit.
+
 ## Einbindung in Apps
 
 1. Regeln, Leitfaden und benötigte Dateien nach `design/vendor/wbs/` synchronisieren.

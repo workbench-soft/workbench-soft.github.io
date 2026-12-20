@@ -16,6 +16,8 @@ Workbench Soft-appene deler regler for avstand, typografi, farger, trykkflater o
 - **Veiledning.** Den forklarer valget av komponenter, beholdere, tokener og størrelser. Avstanden øker mellom elementer med svakere sammenheng. En modal dialog brukes når en beslutning må tas før neste trinn.
 - **Generatorer.** De lager CSS-variabler, TypeScript-konstanter, Android-ressurser i dp og sp og konstanter for Kotlin og Swift. Hver fil inneholder kilderevisjon og kontrollsum.
 
+Generatoren lager nå et versjonert øyeblikksbilde for den offentlige katalogen. Det inneholder tokenverdier, råd om tilgjengelighet, plattformstatus for hver variant og det publiserte React-API-et. Katalogsidene er under utvikling.
+
 ## Slik kobler apper til systemet
 
 1. Synkroniser regler, veiledning og nødvendige filer til `design/vendor/wbs/`.
