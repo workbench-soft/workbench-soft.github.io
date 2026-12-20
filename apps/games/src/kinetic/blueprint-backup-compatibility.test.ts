@@ -4,6 +4,9 @@ import { importableBackup } from '../shared/machine-blueprint-compatibility.ts';
 import { currentMissionProgressIdentity } from '../shared/machine-mission-progress.ts';
 import { levelBlueprint } from '../shared/machine-levels.ts';
 import type { BlueprintBackup } from '../shared/machine-blueprint-backup.ts';
+import { REPLAY_ENGINE } from '../shared/machine-checkpoint.ts';
+import { localRunCompatibility } from './local-run-compatibility.ts';
+import { AUTHORED, authoredId } from '../shared/machine-authored.ts';
 
 const backup: BlueprintBackup = {
   schemaVersion: 1,
@@ -36,5 +39,30 @@ describe('blueprint import compatibility', () => {
     await expect(readBackupFile(file({ ...backup, mission: { ...mission, missionId: 1 } }))).rejects.toThrow(
       'Invalid blueprint backup',
     );
+  });
+
+  it('reopens a saved spatial mission with the old Planck label and keeps its provenance', async () => {
+    const level = authoredId(AUTHORED.findIndex((puzzle) => puzzle.level.space === 'spatial'));
+    const current = (await currentMissionProgressIdentity(level))!;
+    const saved = {
+      ...backup,
+      level,
+      design: levelBlueprint(level),
+      mission: { ...current, solverVersion: REPLAY_ENGINE },
+    };
+    const imported = await readBackupFile(file(saved));
+    expect(imported).toEqual(saved);
+    expect(await localRunCompatibility(imported)).toBeUndefined();
+    await expect(readBackupFile(file({ ...saved, design: { parts: [], links: [] } }))).rejects.toThrow(
+      'different mission or physics version',
+    );
+
+    for (const mission of [
+      { ...saved.mission, missionRevision: '0'.repeat(64) },
+      { ...saved.mission, solverVersion: 'kinetic-rapier3d-old' },
+    ]) {
+      await expect(readBackupFile(file({ ...saved, mission }))).rejects.toThrow('different mission or physics version');
+      expect(await localRunCompatibility({ ...saved, mission })).toMatch(/different mission or physics version/);
+    }
   });
 });

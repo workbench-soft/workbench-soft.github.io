@@ -1354,6 +1354,15 @@ W02 exact-route reconciliation, 2026-12-20:
   rules are unchanged. Focused positive and version-mismatch tests are
   included; main CI, deployment and exact-source acceptance remain open.
 
+- W02-SOLVER-3D / PRG-S08: the blueprint import and local project runner
+  accept a spatial design with the former Planck label when the spatial
+  mission ID and rules digest still match. The stored identity is retained.
+  Checkpoint replay still checks the saved solver-bound hash, and old credit
+  stays historical. A different rules digest or older Rapier version is
+  rejected. The import regression failed on `3f211f8f` before the fix.
+  Local blueprint, run, mission credit, checkpoint and replay checks pass
+  (22 tests). See the [local projects guide](../../apps/games/docs/kinetic-local-projects.md).
+
 W02 remains PARTIAL. Do not close #380 until the open normative criteria
 and relevant integration/production acceptance are verified.
 
