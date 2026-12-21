@@ -39,9 +39,10 @@ export function createV3EditorCommands(options: {
       if (tool === 'hand' || tool === 'eyedropper') return { allowed: true, reason: null };
       if (tool === 'upscale' && options.resize && capture()) return { allowed: true, reason: null };
       const status = options.session().status();
-      if (status.rejected && sharedRasterTools.has(tool))
+      const rasterTool = tool === 'smudge' || sharedRasterTools.has(tool);
+      if (status.rejected && rasterTool)
         return { allowed: false, reason: 'Export or discard the rejected change from Saved shared projects first.' };
-      if (raster && sharedRasterTools.has(tool) && options.role() !== 'viewer' && status.phase === 'ready')
+      if (raster && rasterTool && options.role() !== 'viewer' && status.phase === 'ready')
         return { allowed: true, reason: null };
       if (localTools.has(tool) && options.role() !== 'viewer' && status.phase === 'ready' && !status.busy)
         return { allowed: true, reason: null };

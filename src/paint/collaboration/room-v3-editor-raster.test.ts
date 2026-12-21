@@ -32,7 +32,10 @@ it('keeps the selected raster tool while saving but denies stale, locked, projec
   try {
     await session.connect();
     expect(legacy.access('brush').allowed).toBe(false);
+    expect(legacy.access('smudge').allowed).toBe(false);
     expect(commands.access('brush').allowed).toBe(true);
+    expect(commands.access('smudge').allowed).toBe(true);
+    expect(commands.access('spotHealing').allowed).toBe(false);
     expect(commands.access('clone').allowed).toBe(false);
     expect(commands.raster?.capture(v2Layer)).toMatchObject({ epoch: 1, revision: 1 });
     expect(commands.raster?.capture('unknown')).toBeNull();
@@ -46,6 +49,7 @@ it('keeps the selected raster tool while saving but denies stale, locked, projec
     await expect(commands.raster!.commit(input)).rejects.toMatchObject({ code: 'conflict' });
     role = 'viewer';
     expect(commands.access('brush').allowed).toBe(false);
+    expect(commands.access('smudge').allowed).toBe(false);
     expect(commands.raster?.capture(v2Layer)).toBeNull();
     expect(commands.access('hand').allowed).toBe(true);
     expect(f.requests).toHaveLength(1);

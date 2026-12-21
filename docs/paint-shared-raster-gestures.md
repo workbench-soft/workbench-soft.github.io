@@ -35,6 +35,16 @@ verification, [conflict recovery](paint-shared-conflict-recovery.md) acceptance,
 transitions and the full P25 acceptance matrix remain required.
 Production V3 reservations stay disabled.
 
+## Smudge
+
+Authenticated writers in v3 rooms can Smudge ordinary visible unlocked raster
+layers. Smudge uses the same gesture stamp, bounded raster patch and replay
+as the drawing tools. A zero-strength drag produces no history or write. The
+authenticated local Worker regression checks exact editor convergence,
+author-local Undo/Redo, viewer refusal and replay after an interrupted write.
+V1 and V2 rooms still require a local project for Smudge. V3 physical staging
+remains part of the rollout acceptance.
+
 ## Liquify Apply
 
 The existing v3 raster writer receives a single sparse patch from the detached
