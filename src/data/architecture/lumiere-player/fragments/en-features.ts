@@ -64,7 +64,7 @@ const features: Arch['features'] = {
   'Titles of films, series and books':
     'The film lookup asks Wikidata for the Russian and English title and the year. One function per app builds the line: Titles.label on Android, titleLine on webOS.',
   'Library scan':
-    'Each library folder is a job with a phase. One function turns the jobs into the share done and the time left: ScanProgress.kt on Android and scan-progress.ts on webOS, with the same tests. Folders group by device, and 3 groups run at once.',
+    'Each library folder is a job with a phase. One function turns the jobs into the share done and the time left: ScanProgress.kt on Android and scan-progress.ts on webOS, with the same tests. Folders group by device, and 3 groups run at once. A folder refresh reads the selected subtree and keeps cached entries if a listing fails.',
   'Play all and Shuffle all on a folder':
     'FolderPlay.kt on Android and folder-play.ts on webOS walk the folder and each folder inside it, depth first, in the order of the tree. Songs go to the music queue and videos to the video queue, with shuffle set first.',
   'Breadcrumbs and one level up or down':

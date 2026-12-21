@@ -63,7 +63,7 @@ const features: Arch['features'] = {
   'Titles of films, series and books':
     '映画の検索が Wikidata からロシア語と英語のタイトルと年を取ります。各アプリの 1 つの関数が行を組み立てます。Android は Titles.label、webOS は titleLine です。',
   'Library scan':
-    'ライブラリの各フォルダーは、フェーズを持つジョブです。1 つの関数がジョブから完了した割合と残り時間を計算します。Android では ScanProgress.kt、webOS では scan-progress.ts で、テストは同じです。フォルダーはデバイスごとにまとめ、3 グループを同時に実行します。',
+    'ライブラリの各フォルダーは、フェーズを持つジョブです。1 つの関数がジョブから完了した割合と残り時間を計算します。Android では ScanProgress.kt、webOS では scan-progress.ts で、テストは同じです。フォルダーはデバイスごとにまとめ、3 グループを同時に実行します。 選択したフォルダーとサブフォルダーを読み込みます。読み込みに失敗した場合は保存済みの情報を保持します。',
   'Play all and Shuffle all on a folder':
     'Android の FolderPlay.kt と webOS の folder-play.ts が、フォルダーとその中の各フォルダーをツリーの順に深さ優先でたどります。曲は音楽のキューへ、動画は動画のキューへ送り、シャッフルは先に設定します。',
   'Breadcrumbs and one level up or down':
