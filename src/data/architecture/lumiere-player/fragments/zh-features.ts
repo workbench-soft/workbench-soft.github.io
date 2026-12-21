@@ -48,7 +48,7 @@ const features: Arch['features'] = {
   'iPhone app':
     'iOS 17+ 客户端采用 SwiftUI 和 AVFoundation 原生实现。它使用带安全作用域的文件夹书签、保存本地播放进度，支持锁屏音频、本地化语音命令以及可选启用的 Hey Lumi。',
   'Continue Watching':
-    '两个应用都用保存的播放位置生成列表，最新的在前，最多 20 行。进度达到 95% 视为看完，看完的一集由下一集替代。',
+    '播放记录来自已保存的播放进度。Android Views 与 webOS 和桌面版的共享页面使用设计系统的手风琴组件。最新的一组默认展开。按类型筛选时，条目显示在同一个列表中。',
   'Film look':
     '颗粒层画在视频上方，不占用解码器，因此 HDR 和硬件解码保持不变。在 Android 12 及以上，播放器把影片帧率传给 Surface.setFrameRate。',
   'Caught songs':

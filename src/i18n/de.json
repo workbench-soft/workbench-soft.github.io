@@ -2012,7 +2012,10 @@
               "Optionale Bibliothek und NAS-Suche",
               "Findet das NAS im Netzwerk, sodass nur die Anmeldung fehlt, und lässt seine Freigaben ankreuzen. Ordner für Filme, Serien, Zeichentrick, Musik und Hörbücher sind optional und füllen die Suche."
             ],
-            ["Fortsetzen", "Jede Datei merkt sich die Stelle, die Liste zeigt den Fortschritt."],
+            [
+              "Fortsetzen",
+              "Jede Datei merkt sich die Stelle, die Liste zeigt den Fortschritt. Auf Android, Google TV, LG webOS und am Computer ist der Wiedergabeverlauf nach Inhaltstyp gruppiert. Es ist jeweils eine Gruppe geöffnet."
+            ],
             ["Untertitel und Ton", "Eingebettete Spuren und Dateien im selben Ordner, auch Kyrillisch."],
             [
               "Steuerung",

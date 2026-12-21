@@ -1988,7 +1988,10 @@
               "Biblioteca opcional y búsqueda de NAS",
               "Encuentra el NAS en la red, así que solo falta el usuario, y deja marcar sus carpetas compartidas. Las carpetas de películas, series, dibujos, música y audiolibros son opcionales y alimentan la búsqueda."
             ],
-            ["Reanudar", "Cada archivo recuerda su posición y la lista muestra cuánto se vio."],
+            [
+              "Reanudar",
+              "Cada archivo recuerda su posición y la lista muestra cuánto se vio. En Android, Google TV, LG webOS y escritorio, el historial se agrupa por tipo de contenido. Se abre un grupo a la vez."
+            ],
             ["Subtítulos y audio", "Pistas incrustadas y archivos de la misma carpeta, cirílico incluido."],
             [
               "Controles",

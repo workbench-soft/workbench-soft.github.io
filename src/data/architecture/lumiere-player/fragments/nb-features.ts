@@ -56,7 +56,7 @@ const features: Arch['features'] = {
   'iPhone app':
     'iOS 17+-klienten er en innebygd SwiftUI- og AVFoundation-app. Den bruker sikkerhetsomfangede bokmerker for mapper, lagrer lokale avspillingsposisjoner, støtter lyd på låseskjermen og har lokaliserte talekommandoer samt valgfri Hey Lumi.',
   'Continue Watching':
-    'Begge appene bygger radene fra de lagrede posisjonene, nyeste øverst, opptil 20. En posisjon på 95 % teller som sett, og en sett episode viker for den neste.',
+    'Historikken bygges fra lagrede avspillingsposisjoner. Android Views og den felles siden for webOS og datamaskin bruker trekkspillet fra designsystemet. Den nyeste gruppen åpnes først. Et innholdsfilter viser en flat liste.',
   'Film look':
     'Et kornlag tegnet over videoen belaster ikke dekoderen, så HDR og maskinvaredekoding blir værende. På Android 12 og nyere gir spilleren filmens bildefrekvens til Surface.setFrameRate.',
   'Caught songs':

@@ -56,7 +56,7 @@ const features: Arch['features'] = {
   'iPhone app':
     'El cliente para iOS 17 o posterior es nativo, con SwiftUI y AVFoundation. Usa marcadores de seguridad para las carpetas, guarda las posiciones de reproducción local, admite audio en la pantalla bloqueada e incluye comandos de voz traducidos y Hey Lumi opcional.',
   'Continue Watching':
-    'Las dos apps arman las filas con las posiciones guardadas, las más recientes arriba, hasta 20. Una posición al 95 % cuenta como vista, y un episodio visto deja paso al siguiente.',
+    'El historial se forma con las posiciones de reproducción guardadas. Android Views y la página que comparten webOS y escritorio usan el acordeón del sistema de diseño. Se abre primero el grupo más reciente. El filtro por tipo muestra una lista plana.',
   'Film look':
     'Una capa de grano dibujada sobre el vídeo no le cuesta nada al decodificador, así que el HDR y la decodificación por hardware se mantienen. En Android 12 o más nuevo el reproductor pasa la frecuencia de la película a Surface.setFrameRate.',
   'Caught songs':
