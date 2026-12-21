@@ -1,0 +1,66 @@
+---
+import "../../design/vendor/wbs/tokens.css";
+import { technologyCopy, technologyEntries, technologyGroups } from "../data/engineering/technology";
+import { langOf, pathOf } from "../i18n/locales";
+
+const lang = langOf(Astro.currentLocale);
+const copy = technologyCopy[lang];
+const projectHref = (id: string) => {
+  if (id === "paint") return `${pathOf(lang)}docs/paint/`;
+  if (id === "studio") return "https://github.com/workbench-soft/workbench-soft.github.io";
+  return `#${id}`;
+};
+---
+
+<section class="catalog" aria-labelledby="engineering-technologies">
+  <h3 id="engineering-technologies">{copy.title}</h3>
+  {technologyGroups.map(([group]) => (
+    <details>
+      <summary>{copy.groups[group]}</summary>
+      <dl>
+        {technologyEntries(lang, group).map(({ id, name, description, alternatives, project, product }) => (
+          <div id={`technology-${id}`}>
+            <dt>{name}</dt>
+            <dd>
+              <p>{description}</p>
+              <p><strong>{copy.alternatives}</strong> {alternatives.join(" · ")}</p>
+              <a href={projectHref(project)}>{product}</a>
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </details>
+  ))}
+</section>
+
+<style>
+  .catalog {
+    margin-block-start: var(--wbs-spacing-3xl);
+    font-size: var(--wbs-typography-body-size);
+    line-height: var(--wbs-typography-body-line-height);
+    overflow-wrap: anywhere;
+  }
+  h3 {
+    margin-block: 0 var(--wbs-spacing-md);
+    font-size: var(--wbs-typography-heading-small-size);
+    line-height: var(--wbs-typography-heading-small-line-height);
+  }
+  details { border-block-end: 1px solid var(--line); }
+  summary {
+    min-block-size: var(--wbs-size-control-minimum);
+    padding-block: var(--wbs-spacing-md);
+    cursor: pointer;
+    font-weight: 600;
+  }
+  summary:focus-visible { outline: var(--wbs-border-focus) solid var(--cyan); }
+  dl {
+    display: grid;
+    gap: var(--wbs-spacing-xl);
+    margin-block: var(--wbs-spacing-sm) var(--wbs-spacing-xl);
+    padding-inline-start: var(--wbs-spacing-lg);
+  }
+  dt { color: var(--text); font-weight: 600; }
+  dd { margin: 0; color: var(--soft); }
+  p { margin-block: var(--wbs-spacing-xs); }
+  a { color: var(--cyan); text-decoration: underline; }
+</style>

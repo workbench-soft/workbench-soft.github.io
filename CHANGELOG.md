@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Engineering:** a localized catalog shows where the studio uses each technology, why it fits and what alternatives could serve the same job.
+
 - **Paint guides:** each of the 9 Paint guides has a Retouch section that explains the tools, their sliders and how to pick a source.
 - **Paint healing source:** Healing brush picks its source with Set anchor or a tap, like Clone stamp. Before, it could not get a source and every stroke failed.
 - **Paint retouch settings:** retouch tools show Size, Strength and Feather. Strength starts at 50%, and 0% leaves the image unchanged.

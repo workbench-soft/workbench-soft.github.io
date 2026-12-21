@@ -1,0 +1,297 @@
+{
+  "platforms": [
+    {
+      "id": "workmanager",
+      "name": "Android WorkManager",
+      "alternatives": ["JobScheduler", "AlarmManager"],
+      "project": "lumiere-player",
+      "product": "Lumiere Player"
+    },
+    {
+      "id": "expo",
+      "name": "Expo, React Native, React Native Web",
+      "alternatives": ["Flutter", "Kotlin Multiplatform"],
+      "project": "keeppad",
+      "product": "KeepPad"
+    },
+    {
+      "id": "kotlin",
+      "name": "Kotlin",
+      "alternatives": ["Java", "Flutter platform channels"],
+      "project": "lumiere-player",
+      "product": "Lumiere Player"
+    },
+    {
+      "id": "swift",
+      "name": "Swift, StoreKit 2",
+      "alternatives": ["Objective-C", "RevenueCat"],
+      "project": "spotthecam",
+      "product": "SpotTheCam"
+    },
+    {
+      "id": "capacitor",
+      "name": "Capacitor",
+      "alternatives": ["Expo", "Cordova"],
+      "project": "guitar-upscale",
+      "product": "Guitar Upscale"
+    },
+    {
+      "id": "tauri",
+      "name": "Tauri 2",
+      "alternatives": ["Electron", "Wails"],
+      "project": "media-organizer",
+      "product": "Media Organizer"
+    },
+    {
+      "id": "astro",
+      "name": "Astro, GitHub Pages",
+      "alternatives": ["Eleventy", "Hugo", "Cloudflare Pages"],
+      "project": "games",
+      "product": "Workbench Games"
+    },
+    {
+      "id": "react",
+      "name": "React, Vite",
+      "alternatives": ["Vue and Vite", "SvelteKit"],
+      "project": "consdr",
+      "product": "Consdr"
+    },
+    {
+      "id": "next",
+      "name": "Next.js",
+      "alternatives": ["Astro", "React Router"],
+      "project": "spotthecam",
+      "product": "SpotTheCam"
+    },
+    {
+      "id": "rust",
+      "name": "Rust, WebAssembly",
+      "alternatives": ["C++", "Go", "TypeScript"],
+      "project": "memories",
+      "product": "Memories"
+    },
+    {
+      "id": "languages",
+      "name": "i18next, react-i18next, expo-localization",
+      "alternatives": ["FormatJS", "Lingui"],
+      "project": "keeppad",
+      "product": "KeepPad"
+    },
+    {
+      "id": "design",
+      "name": "Workbench Soft Web UI, Radix, Lucide",
+      "alternatives": ["React Aria", "Material UI", "Heroicons"],
+      "project": "studio",
+      "product": "Workbench Soft site"
+    }
+  ],
+  "data": [
+    {
+      "id": "r2",
+      "name": "Cloudflare R2",
+      "alternatives": ["Amazon S3", "Backblaze B2"],
+      "project": "paint",
+      "product": "Paint"
+    },
+    {
+      "id": "kv",
+      "name": "Cloudflare Workers KV",
+      "alternatives": ["Upstash Redis", "Cloudflare D1"],
+      "project": "spotthecam",
+      "product": "SpotTheCam"
+    },
+    {
+      "id": "cloudflare",
+      "name": "Cloudflare Workers, workers-rs",
+      "alternatives": ["AWS Lambda", "Google Cloud Run"],
+      "project": "tripforge",
+      "product": "Tripforge"
+    },
+    {
+      "id": "d1",
+      "name": "Cloudflare D1",
+      "alternatives": ["Supabase Postgres", "Turso"],
+      "project": "servohop",
+      "product": "ServoHop"
+    },
+    {
+      "id": "durable",
+      "name": "Cloudflare Durable Objects",
+      "alternatives": ["Redis with a room server", "Ably"],
+      "project": "farnear",
+      "product": "Farnear"
+    },
+    {
+      "id": "firebase",
+      "name": "Firebase Auth, Cloud Firestore",
+      "alternatives": ["Supabase Auth and Realtime", "Appwrite"],
+      "project": "tickalot",
+      "product": "Tick-a-Lot"
+    },
+    {
+      "id": "sqlite",
+      "name": "SQLite, expo-sqlite",
+      "alternatives": ["Realm", "IndexedDB"],
+      "project": "memories",
+      "product": "Memories"
+    },
+    {
+      "id": "webdav",
+      "name": "WebDAV",
+      "alternatives": ["SMB", "SFTP"],
+      "project": "memories",
+      "product": "Memories"
+    },
+    {
+      "id": "yjs",
+      "name": "Yjs, y-websocket, y-indexeddb",
+      "alternatives": ["Automerge", "Liveblocks"],
+      "project": "paint",
+      "product": "Paint"
+    },
+    {
+      "id": "local-data",
+      "name": "IndexedDB, idb",
+      "alternatives": ["Dexie", "Origin Private File System"],
+      "project": "paint",
+      "product": "Paint"
+    }
+  ],
+  "media": [
+    {
+      "id": "ffmpeg",
+      "name": "FFmpeg",
+      "alternatives": ["GStreamer", "Android MediaMetadataRetriever"],
+      "project": "memories",
+      "product": "Memories"
+    },
+    {
+      "id": "tract",
+      "name": "tract, YuNet, SFace",
+      "alternatives": ["ONNX Runtime", "OpenCV DNN"],
+      "project": "memories",
+      "product": "Memories"
+    },
+    {
+      "id": "maplibre",
+      "name": "MapLibre, OpenFreeMap",
+      "alternatives": ["Mapbox", "Google Maps SDK"],
+      "project": "servohop",
+      "product": "ServoHop"
+    },
+    {
+      "id": "leaflet",
+      "name": "Leaflet, Supercluster",
+      "alternatives": ["OpenLayers", "MapLibre clustering"],
+      "project": "spotthecam",
+      "product": "SpotTheCam"
+    },
+    {
+      "id": "webrtc",
+      "name": "WebRTC",
+      "alternatives": ["LiveKit", "Daily"],
+      "project": "farnear",
+      "product": "Farnear"
+    },
+    {
+      "id": "onnx",
+      "name": "ONNX Runtime",
+      "alternatives": ["LiteRT", "Core ML"],
+      "project": "shuttrix",
+      "product": "Shuttrix"
+    },
+    {
+      "id": "whisper",
+      "name": "Whisper, MediaPipe, Transformers.js",
+      "alternatives": ["Cloud Speech-to-Text", "TensorFlow.js models"],
+      "project": "farnear",
+      "product": "Farnear"
+    },
+    {
+      "id": "sherpa",
+      "name": "sherpa-onnx",
+      "alternatives": ["Picovoice Porcupine", "Android SpeechRecognizer"],
+      "project": "lumiere-player",
+      "product": "Lumiere Player"
+    },
+    {
+      "id": "exiftool",
+      "name": "ExifTool",
+      "alternatives": ["Exiv2", "exifreader"],
+      "project": "media-organizer",
+      "product": "Media Organizer"
+    },
+    {
+      "id": "audio",
+      "name": "Web Audio, smplr",
+      "alternatives": ["Tone.js", "Web MIDI to a hardware synth"],
+      "project": "guitar-upscale",
+      "product": "Guitar Upscale"
+    },
+    {
+      "id": "notation",
+      "name": "alphaTab, Konva",
+      "alternatives": ["VexFlow", "SVG with D3"],
+      "project": "guitar-upscale",
+      "product": "Guitar Upscale"
+    }
+  ],
+  "operations": [
+    {
+      "id": "releases",
+      "name": "GitHub Releases",
+      "alternatives": ["Cloudflare R2 with an update feed", "Google Play internal testing"],
+      "project": "app-updater",
+      "product": "WBS Updater"
+    },
+    {
+      "id": "bitwarden",
+      "name": "Bitwarden Secrets Manager",
+      "alternatives": ["1Password Secrets Automation", "Doppler"],
+      "project": "agent-skills-private",
+      "product": "Agent Skills"
+    },
+    {
+      "id": "tailscale",
+      "name": "Tailscale",
+      "alternatives": ["ZeroTier", "Headscale"],
+      "project": "archon",
+      "product": "Archon"
+    },
+    {
+      "id": "github-actions",
+      "name": "GitHub Actions",
+      "alternatives": ["GitLab CI", "Buildkite"],
+      "project": "local-ci",
+      "product": "local-ci"
+    },
+    {
+      "id": "mise",
+      "name": "mise, pnpm",
+      "alternatives": ["asdf and npm", "Volta and Yarn"],
+      "project": "ci",
+      "product": "CI"
+    },
+    {
+      "id": "tests",
+      "name": "Vitest, Playwright, axe-core",
+      "alternatives": ["Jest", "Cypress", "Pa11y"],
+      "project": "studio",
+      "product": "Workbench Soft site"
+    },
+    {
+      "id": "quality",
+      "name": "TypeScript, Oxlint, Oxfmt, Knip",
+      "alternatives": ["Flow", "ESLint and Prettier", "Biome"],
+      "project": "ci",
+      "product": "CI"
+    },
+    {
+      "id": "commerce",
+      "name": "AdMob, Play Billing, expo-iap",
+      "alternatives": ["AppLovin MAX", "RevenueCat"],
+      "project": "tickalot",
+      "product": "Tick-a-Lot"
+    }
+  ]
+}

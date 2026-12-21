@@ -90,8 +90,13 @@ so visitors can find details and dependencies for each product.
       the public portfolio. Record any entries that still need a documented use,
       reason or alternative. Check the live Engineering section after publication.
 
-Baseline: `9b66f6cf`. Next: ENG-01, starting with platform, product and
-infrastructure choices. ENG-02 tracks dependency coverage and live acceptance.
+Baseline: `9b66f6cf`. Plan: `d786ff1`. The catalog and nine translation
+files are implemented in the [catalog PR](https://github.com/workbench-soft/workbench-soft.github.io/pull/2627).
+The local build passed. Chrome verified the English page at 1365 px and the
+Russian page at 360 px. Each had 41 entries, four keyboard-operated groups,
+working project links, and no overflow or catalog axe-core violations.
+ENG-01 still needs deployment evidence. ENG-02 tracks coverage across
+remaining project libraries and live acceptance.
 
 ### 2026-11-15 First version
 
