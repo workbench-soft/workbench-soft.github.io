@@ -22,7 +22,7 @@ Memories is an Android app that shows what happened on this day in earlier years
 
 - **Daily reminder** at the time you pick, such as "3 years ago in Japan".
 - **Today** shows the photos of this day in each earlier year, split by place.
-- **Trips** open every photo of a trip abroad with its route on a map.
+- **Trips** open every photo of a trip abroad with its route on a map. Add former homes and their dates under Settings, Home.
 - **Archive** opens any year and month, with the countries you visited.
 - **People** group photos and videos can appear under several people. Open a person’s card to review uncertain matches and unassign several at once with the updated NAS face engine. Adjust the confidence cutoff with the slider and hold a tile to select a range.
 - **Phone backup** uploads the camera folder to dated NAS folders, then frees up the phone.

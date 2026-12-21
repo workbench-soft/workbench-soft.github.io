@@ -6,7 +6,7 @@ const core: Arch['features'] = {
   Today:
     'Eine Abfrage über eine Tabelle mit Fotozahlen pro Tag findet jedes Jahr mit Fotos an diesem Datum. Trigger halten die Tabelle aktuell, also bleiben die Dateizeilen ungelesen.',
   Trips:
-    'Die App schneidet Folgen von Tagen im Ausland aus den Zahlen pro Tag. Der Reiselink öffnet die Fotos vom ersten bis zum letzten Tag.',
+    'Die App schneidet Folgen von Tagen im Ausland aus den Zahlen pro Tag. Der Reiselink öffnet die Fotos vom ersten bis zum letzten Tag. Füge unter Einstellungen und Zuhause den früheren Wohnort und den Zeitraum hinzu. Memories berücksichtigt diesen Wohnort bei Reisen in diesem Zeitraum.',
   Photos:
     'FlashList zeichnet die Kacheln auf dem Bildschirm und einen Bildschirm voraus. Jede Kachel zeigt das kleine EXIF-Vorschaubild aus dem Cache des Handys.',
   'Filter by place':
