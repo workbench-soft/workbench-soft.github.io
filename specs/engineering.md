@@ -128,6 +128,11 @@ It does not establish each package's use, the reason for choosing it or an
 alternative. The organization register row is pending while its index file
 is claimed by the Consdr design progress work.
 
+The package lists link recognized package names to the matching technology
+explanations. Tailscale and Bitwarden also explain the trade-offs of hosting
+the coordination server or replacing the custom secrets transfer with a
+managed GitHub sync.
+
 ### 2026-11-15 First version
 
 - **Why** the owner wants the site to present the studio as a strong
