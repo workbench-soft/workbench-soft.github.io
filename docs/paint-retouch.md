@@ -213,6 +213,18 @@ passed locally in the compiled site and network-blocked offline build in
 Chromium 156. Licensed portrait review and Spot Healing performance remain
 open.
 
+R03 performance evidence runs 48 real taps in the offline compiled editor
+on a synthetic 4000 × 2000 raster. The 24 px brush repaired every defect,
+preserved the distant sample and kept exact Undo/Redo on the final tap.
+There were 48 reads and 48 writes, each at most 122 × 122 pixels. In the
+Linux Cloud run with Chromium 156, pointer handler p95 was 111.1 ms on
+press and 4.2 ms on release. Driver tap p95 varied by batch from 41 to
+1,400 ms, including browser and automation overhead. Browser-process PSS
+was 674 MB after loading and peaked at 1,039 MB in the four post-GC
+samples. These measurements do not measure display presentation, isolate
+copy-on-write or autosave costs, or establish a reference-device budget.
+The existing endurance report now runs the probe on main.
+
 ### R04 implementation checkpoint — 2026-12-14
 
 The anchored Healing Brush kernel transfers donor texture and estimates a robust local affine RGB illumination correction from the paired source and target rings. The second fit downweights outliers crossing the ring; degenerate one-dimensional samples remain finite. The raster adapter reads clipped aligned patches from an immutable source snapshot, retains original alpha and respects soft selection, feather and strength. Synthetic checks cover different gradients, fine texture, isolated outliers, transparent source admission, exact outside pixels and bounded source reads. Anchor UI, gesture integration, history, real portrait review and release remain open; the feature is not yet advertised publicly.
