@@ -43,6 +43,7 @@ export default defineConfig({
   ],
   vite: {
     plugins: [roomLinks, kineticLanguagePacks(), kineticMissionData()],
+    worker: { format: 'es' },
     // Rooms and requested final hints run in `wrangler dev` on port 8787.
     server: {
       proxy: {

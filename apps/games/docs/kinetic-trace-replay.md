@@ -75,7 +75,9 @@ sample independently, so a new switch position cannot reveal a future signal.
 
 ## Isolation and resource use
 
-The replay interface and worker execute on demand. Existing offline preparation
+The replay interface and worker execute on demand. The worker loads Rapier
+when rebuilding a spatial recording and draws the resulting motion in the
+replay canvas. Planar recordings use Planck. Existing offline preparation
 prefetches versioned assets in the background so saved replays can reopen offline.
 The worker builds typed arrays once, transfers their buffers and terminates.
 Closing, replacing or cancelling a preview terminates pending preparation and
