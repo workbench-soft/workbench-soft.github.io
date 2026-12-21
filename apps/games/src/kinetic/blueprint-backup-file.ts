@@ -1,10 +1,20 @@
 import { BACKUP_BYTES, decodeBackup, parseBackup, type BlueprintBackup } from '../shared/machine-blueprint-backup.ts';
 import { importableBackup } from '../shared/machine-blueprint-compatibility.ts';
+import { blueprintBackupsCopy } from '../components/kinetic/blueprint-backups-copy.ts';
 import { localBackupCopy } from './local-backup-copy.ts';
+import { loadMissionData } from './mission-data.ts';
 
 export async function readBackupFile(file: File) {
   if (file.size > BACKUP_BYTES) throw new Error(localBackupCopy().tooLarge);
-  return importableBackup(parseBackup(await file.text()));
+  const backup = parseBackup(await file.text());
+  if (backup.mission) {
+    try {
+      await loadMissionData();
+    } catch (cause) {
+      throw new Error(blueprintBackupsCopy().readFailed, { cause });
+    }
+  }
+  return importableBackup(backup);
 }
 
 export function exportBackup(value: BlueprintBackup) {
