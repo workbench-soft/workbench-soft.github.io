@@ -1,0 +1,66 @@
+---
+import Guide from '../../layouts/Guide.astro';
+import { catalog, catalogHref, entryHref, groupNames, groups, tokenValue, type CatalogPage } from '../../data/design-system/catalog';
+import { catalogLabels } from '../../data/design-system/labels';
+import { pathOf, type Lang } from '../../i18n/locales';
+import ComponentEntry from './ComponentEntry.astro';
+
+interface Props {
+  page: CatalogPage;
+  lang: Lang;
+}
+const { page, lang } = Astro.props;
+const { title, overview, components, patterns, tokens, intro, empty, revision, value, type, layer, alias } = catalogLabels(lang);
+const groupLabels = { components, patterns, tokens };
+const groupName = page.group ? groupLabels[page.group] : title;
+const entryName = page.entry && ('name' in page.entry ? page.entry.name : page.entry.id);
+const token = page.entry && 'value' in page.entry ? page.entry : null;
+const component = page.entry && 'kind' in page.entry ? page.entry : null;
+const entries = page.group ? groups[page.group] : [];
+const frontmatter = {
+  title: entryName ? `${entryName} | ${groupName}` : groupName,
+  description: token?.rationale ?? component?.description ?? intro,
+  descriptionLang: page.entry ? 'en' : undefined,
+};
+---
+
+<Guide frontmatter={frontmatter}>
+  <article data-design-source={catalog.sourceRevision}>
+    <nav aria-label={title}>
+      <ul class="catalog-nav">
+        <li><a href={`${pathOf(lang)}docs/design-system/`}>{overview}</a></li>
+        {page.group && <li><a href={catalogHref(lang)}>{title}</a></li>}
+        {page.entry && page.group && <li><a href={catalogHref(lang, page.group)}>{groupName}</a></li>}
+      </ul>
+    </nav>
+    {!page.group && (
+      <ul>{groupNames.map((group) => (
+        <li><a href={catalogHref(lang, group)}>{groupLabels[group]} ({groups[group].length})</a></li>
+      ))}</ul>
+    )}
+    {page.group && !page.entry && (
+      entries.length ? <ul>{entries.map((entry) => (
+        <li><a href={entryHref(lang, entry.id)}>{'name' in entry ? entry.name : entry.id}</a></li>
+      ))}</ul> : <p>{empty}</p>
+    )}
+    {token && (
+      <>
+        <dl>
+          <dt>{value}</dt><dd><code>{tokenValue(token)}</code></dd>
+          <dt>{type}</dt><dd><code>{token.type}</code></dd>
+          <dt>{layer}</dt><dd><code>{token.layer}</code></dd>
+          {token.alias && <><dt>{alias}</dt><dd><a href={entryHref(lang, token.alias)}><code>{token.alias}</code></a></dd></>}
+        </dl>
+      </>
+    )}
+    {component && <ComponentEntry entry={component} lang={lang} />}
+    <footer><small>{revision} <code>{catalog.sourceRevision}</code></small></footer>
+  </article>
+</Guide>
+
+<style>
+  article { overflow-wrap: anywhere; }
+  .catalog-nav { list-style: none; padding: 0; }
+  .catalog-nav a { display: inline-flex; align-items: center; min-block-size: 2.75rem; }
+  dt { font-weight: 600; }
+</style>

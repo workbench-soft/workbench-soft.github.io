@@ -1,6 +1,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { checkCatalogBuild } from './design-catalog-build-check.mjs';
 
 export const languages = ['en', 'ru', 'de', 'fr', 'es', 'zh', 'ja', 'ko', 'nb'];
 export const guideUrl = (lang, slug) => `/${lang === 'en' ? '' : `${lang}/`}docs/${slug === 'index' ? '' : `${slug}/`}`;
@@ -54,7 +55,10 @@ export function checkGuideBuild(sourceDir = 'src/pages', distDir = 'dist') {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const { pages, errors } = checkGuideBuild();
+  const guides = checkGuideBuild();
+  const catalog = checkCatalogBuild('dist');
+  const pages = guides.pages + catalog.pages;
+  const errors = [...guides.errors, ...catalog.errors];
   for (const error of errors) console.error(error);
   if (errors.length) process.exitCode = 1;
   else console.log(`Verified ${pages} built documentation pages and their internal links/assets.`);

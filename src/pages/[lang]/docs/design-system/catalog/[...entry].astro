@@ -1,0 +1,13 @@
+---
+import CatalogPage from '../../../../../components/design-system/CatalogPage.astro';
+import { catalogPaths } from '../../../../../data/design-system/catalog';
+import { defaultLang, locales } from '../../../../../i18n/locales';
+
+export function getStaticPaths() {
+  return locales.filter((lang) => lang !== defaultLang).flatMap((lang) =>
+    catalogPaths.map((page) => ({ params: { lang, entry: page.route }, props: { lang, page } })),
+  );
+}
+---
+
+<CatalogPage lang={Astro.props.lang} page={Astro.props.page} />
