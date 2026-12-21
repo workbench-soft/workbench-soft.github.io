@@ -225,6 +225,26 @@ samples. These measurements do not measure display presentation, isolate
 copy-on-write or autosave costs, or establish a reference-device budget.
 The existing endurance report now runs the probe on main.
 
+R03 portrait evidence uses the [digest-pinned NASA fixtures](paint-auto-photographic-review.md).
+The [offline runner](../scripts/paint-browser-spot-portrait.mjs) reads those
+local files, injects a known five-pixel-wide defect and drives the compiled
+editor. It exports reference, damaged and repaired crops, records pixel
+error, and checks byte-exact Undo/Redo, alpha and pixels outside the brush
+neighborhood. Set `PAINT_SPOT_ASSETS` to the pinned originals and
+`PAINT_SPOT_OUTPUT` to a result directory. The runner uses Playwright and Sharp
+from `PAINT_BROWSER_TOOLS` and an existing compiled Paint build.
+
+On Chromium 156, the 16 px brush reduced blemish mean RGB error from 118.93
+to 27.24 on Collins and from 85.05 to 17.11 on Jemison. Around a stronger
+shadow on Jemison, the former fallback copied a distinct eye detail after
+the local donor search refused a match. The fallback now interpolates from
+known neighbors. Visual crop review confirmed that the copied detail was
+gone. Mean RGB error around the stress blemish fell from 12.53 with the old
+fallback to 5.22. The blemish error for the corrected stress case was 31.95
+from an original 87.63. Both easier cases rendered identically before and
+after the fallback change. Independent portrait review and physical-device
+performance acceptance remain open.
+
 ### R04 implementation checkpoint — 2026-12-14
 
 The anchored Healing Brush kernel transfers donor texture and estimates a robust local affine RGB illumination correction from the paired source and target rings. The second fit downweights outliers crossing the ring; degenerate one-dimensional samples remain finite. The raster adapter reads clipped aligned patches from an immutable source snapshot, retains original alpha and respects soft selection, feather and strength. Synthetic checks cover different gradients, fine texture, isolated outliers, transparent source admission, exact outside pixels and bounded source reads. Anchor UI, gesture integration, history, real portrait review and release remain open; the feature is not yet advertised publicly.

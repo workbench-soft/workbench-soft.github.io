@@ -32,7 +32,7 @@ function srgb(value) {
   const v = Math.min(Math.max(value, 0), 1);
   return Math.round(255 * (v <= 0.0031308 ? v * 12.92 : 1.055 * v ** (1 / 2.4) - 0.055));
 }
-async function asset(name, directory) {
+export async function loadPhotographyAsset(name, directory) {
   const [url, expected] = assets[name];
   const bytes = directory ? await readFile(join(directory, name)) : await fetchImage(url);
   assert.equal(hash(bytes), expected, name + ' source SHA-256');
@@ -46,7 +46,7 @@ async function fetchImage(url) {
 
 export async function photographyFixtures(sharp, output, directory) {
   const decoded = Object.fromEntries(
-    await Promise.all(Object.keys(assets).map(async (name) => [name, await asset(name, directory)])),
+    await Promise.all(Object.keys(assets).map(async (name) => [name, await loadPhotographyAsset(name, directory)])),
   );
   const gain =
     (amount) =>
