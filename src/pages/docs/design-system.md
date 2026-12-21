@@ -47,6 +47,8 @@ React Alert implements four variants: info, success, warning and danger. Each ke
 
 Menus, other overlays, navigation, remaining feedback and composed screen patterns remain part of the rollout. Native platform adapters share the interaction and token contracts but require their own acceptance evidence.
 
+Use the single-open Accordion to reveal sections in a list. Opening one section closes the previous one. Activating the open header closes it. The web and Android View adapters expose the current state on each header.
+
 The shared Expo Date Picker lets a person choose a date or jump directly to a month or year. It keeps large-text layouts scrollable and preserves the previous value when the picker closes without a selection.
 
 ## Documentation from source
