@@ -10,6 +10,7 @@ import type { Lang } from '../../../i18n/locales';
 import { AlertExample, ButtonExample, CardExample, IconButtonExample, TooltipExample } from './Actions';
 import { CheckboxExample, RadioExample, SegmentedExample, SelectExample, SwitchExample } from './Choices';
 import { DialogExample, TabsExample, TextFieldExample } from './Layouts';
+import { MenuExample, ProgressExample, ToolbarExample } from './Commands';
 import type { ExampleProps } from './types';
 
 const examples: Record<PreviewId, ComponentType<ExampleProps>> = {
@@ -19,12 +20,15 @@ const examples: Record<PreviewId, ComponentType<ExampleProps>> = {
   checkbox: CheckboxExample,
   dialog: DialogExample,
   'icon-button': IconButtonExample,
+  menu: MenuExample,
+  progress: ProgressExample,
   'radio-group': RadioExample,
   'segmented-control': SegmentedExample,
   select: SelectExample,
   switch: SwitchExample,
   tabs: TabsExample,
   'text-field': TextFieldExample,
+  toolbar: ToolbarExample,
   tooltip: TooltipExample,
 };
 

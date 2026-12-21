@@ -38,6 +38,7 @@ const text: Record<Lang, PreviewTranslation> = {
     'An update is available.',
     'Review your changes.',
     'Save failed.',
+    'More actions',
   ],
   ru,
   de,

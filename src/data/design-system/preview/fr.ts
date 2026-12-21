@@ -28,4 +28,5 @@ export default [
   'Une mise à jour est disponible.',
   'Vérifiez vos modifications.',
   'Échec de l’enregistrement.',
+  'Plus d’actions',
 ] satisfies PreviewTranslation;

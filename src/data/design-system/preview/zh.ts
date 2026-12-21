@@ -28,4 +28,5 @@ export default [
   '有可用更新。',
   '请检查更改。',
   '保存失败。',
+  '更多操作',
 ] satisfies PreviewTranslation;

@@ -28,4 +28,5 @@ export default [
   'Ein Update ist verfügbar.',
   'Änderungen prüfen.',
   'Speichern fehlgeschlagen.',
+  'Weitere Aktionen',
 ] satisfies PreviewTranslation;

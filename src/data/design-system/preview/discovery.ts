@@ -7,12 +7,15 @@ const previewIds = [
   'checkbox',
   'dialog',
   'icon-button',
+  'menu',
+  'progress',
   'radio-group',
   'segmented-control',
   'select',
   'switch',
   'tabs',
   'text-field',
+  'toolbar',
   'tooltip',
 ] as const;
 
