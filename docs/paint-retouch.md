@@ -167,7 +167,7 @@ Smudge in shared rooms. These slices extend the R01 and R07 acceptance above.
       per-move p95, maximum read and dirty area, and memory evidence. Label Cloud
       desktop results as such. Run physical desktop and mobile timing when the
       reference hardware is available.
-- [ ] R03a — Verify Spot Healing tap and short-stroke behavior through the
+- [x] R03a — Verify Spot Healing tap and short-stroke behavior through the
       local editor. Use a synthetic defect, preserve neighboring pixels and
       check byte-exact history. This slice has no dependency on shared Smudge.
 
@@ -203,6 +203,15 @@ The smoothing kernel reuses the same brush geometry, with a one-pixel source hal
 ### R03 implementation checkpoint — 2026-12-14
 
 The local Spot Healing kernel uses bounded brush context, the existing uniform/texture/harmonic repair solver, seam matching and a spot-specific donor search. A clipped donor ring can still match a sharp boundary, and donor outlier scoring rejects adjacent blemishes. Repair coverage is independent of feather and selection strength; destination alpha and hidden transparent bytes remain unchanged. The shared raster-dab adapter clips source reads and returns actual changed bounds for later stroke routing. Synthetic checks cover smooth and textured skin, sharp boundaries, transparency, selection, clipped edges, clustered blemishes and no-op dabs. The editor tool, short-stroke routing, history, browser performance and portrait acceptance remain open. No public availability claim is added.
+
+R03a covers the local editor with `scripts/paint-browser-spot-healing.mjs`.
+A tap removes one defect without a source anchor. A short drag repairs two
+nearby defects, including the final position, while preserving the sampled
+neighboring high-contrast edge. Each gesture adds one history entry, and
+Undo and Redo restore the exact raster at both steps. The browser regression
+passed locally in the compiled site and network-blocked offline build in
+Chromium 156. Licensed portrait review and Spot Healing performance remain
+open.
 
 ### R04 implementation checkpoint — 2026-12-14
 
