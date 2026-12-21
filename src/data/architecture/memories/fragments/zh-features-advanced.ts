@@ -8,7 +8,7 @@ const advanced: Arch['features'] = {
   'Trip list and places map':
     '旅行列表把出国旅行和国内自驾合在一起，都来自按天统计。WebView 里的 Leaflet 按小网格的照片数画出地图。 即使日期重叠，出国旅行也会按国家显示在各自的卡片上。',
   People:
-    'NAS 上的 Rust 引擎用 YuNet 和 SFace 分组人脸。手机下载结果，再把名字和合并写回 NAS。 NAS 会抽取视频帧，并发布独立的人脸分组相似度评分。应用通过一次 WebDAV 写入保存多项更正。 调整置信度上限，长按开始范围选择，或拖动滚动条跳到长列表中的任意位置。',
+    'NAS 上的 Rust 引擎用 YuNet 和 SFace 分组人脸。手机下载结果，再把名字和合并写回 NAS。 NAS 会抽取视频帧，并发布独立的人脸分组相似度评分。应用通过一次 WebDAV 写入保存多项更正。 调整置信度上限，长按开始范围选择，或拖动滚动条跳到长列表中的任意位置。 从「人物」打开照片，选中人物的脸会用粗蓝框标出。其他已索引的人脸用虚线框标出。若已知姓名和拍摄时的年龄，也会显示在旁边。',
   'Journal about a person':
     '每个人在 NAS 上有一个 JSON 文件，用 If-Match 写入，两个应用都能添加记录。选中的照片和视频上传到旁边，当天的照片来自人脸分组，Cloudflare Worker 改写 Google 文档里的记录，并把应用里的修改写回去。',
   'Search by what a photo shows':

@@ -285,7 +285,7 @@
             ],
             [
               "Personer",
-              "NAS-en grupperer ansikter etter person, navngitte først. En ukjent person kan slås sammen med en navngitt person direkte fra kortet. Et bilde eller en video kan vises på flere personkort. Gå gjennom usikre treff på kortet, og fjern flere tilordninger på én gang. Juster sikkerhetsgrensen, hold inne for å velge et område, og bruk rullefeltet til å hoppe i lange lister."
+              "NAS-en grupperer ansikter etter person, navngitte først. En ukjent person kan slås sammen med en navngitt person direkte fra kortet. Et bilde eller en video kan vises på flere personkort. Gå gjennom usikre treff på kortet, og fjern flere tilordninger på én gang. Juster sikkerhetsgrensen, hold inne for å velge et område, og bruk rullefeltet til å hoppe i lange lister. Åpne et bilde fra Personer. En tykk blå ramme markerer den valgte personen. Stiplede rammer markerer andre registrerte ansikter. Navn og alder på opptakstidspunktet vises når de er kjent."
             ],
             [
               "Dagbok om en person",
