@@ -171,6 +171,16 @@ currently refuse Smudge. These slices extend the R01 and R07 acceptance above.
       local editor. Use a synthetic defect, preserve neighboring pixels and
       check byte-exact history. This slice has no dependency on shared Smudge.
 
+R01b Cloud baseline uses the generated Smudge kernel on a 4000 × 2000
+striped raster in Chromium 156 on Linux, with a 128 px brush. Across 48
+strokes and 384 moves, batch p95 was 5.7, 7.0, 1.9 and 1.8 ms. The largest
+read was 131 × 131 pixels and the largest dirty region was 19,257 pixels.
+Browser-process PSS was 307 MB before the raster, peaked at 334 MB among
+the samples and ended at 280 MB after release and garbage collection. These
+are point-in-time process samples. The timings measure synchronous kernel
+work and exclude pointer dispatch, composition and presentation. Physical
+desktop and mobile timing remain open.
+
 ### R02 implementation checkpoint — 2026-12-14
 
 The TypeScript Liquify kernel composes a sparse inverse displacement field for Push, Pucker, Bloat and Reconstruct. Preview rendering samples an immutable original through bounded 64-pixel tiles with a 16-tile cache and premultiplied-alpha interpolation. Full-strength reconstruction can release empty field tiles and restore exact original bytes. Focused tests cover identity, cumulative mapping, falloff, opposite radial modes, selection, edge clipping, reconstruction and alpha. A separate multi-dab session now provides reversible Before/After previews, cancellation and bounded 64-pixel before/after patches for a single future editor transaction. Fully reconstructed or byte-identical results emit no commit patches. The standalone module is registered alongside the kernels. A distance-resampled stroke input adapter now converts pointer positions to per-dab deltas, captures brush settings per stroke, and flushes the final short movement on Apply or comparison. Cancel drops pending input; the original preview remains reversible. Actual editor event routing, tool controls, history transaction integration, portrait quality, performance and production acceptance remain open.
