@@ -1435,7 +1435,7 @@
           },
           {
             "name": "Audiobooks",
-            "text": "Each book opens in a dedicated player with its cover, chapter list and whole-book progress. Embedded chapter markers are used when available; otherwise each audio file is a chapter. The chapter timeline seeks within the current chapter; the whole-book bar is read-only progress. Previous/next chapter and book changes require confirmation, and playback resumes from the saved place. On Android and Google TV, late chapter markers update the list without restarting playback. On Android, Google TV, webOS and desktop, the single current chapter row does not rewind the book when selected."
+            "text": "Each book opens in a dedicated player with its cover, chapter list and whole-book progress. Embedded chapter markers are used when available; otherwise each audio file is a chapter. The chapter timeline seeks within the current chapter; the whole-book bar is read-only progress. Previous/next chapter and book changes require confirmation, and playback resumes from the saved place. On Android and Google TV, late chapter markers update the list without restarting playback. On Android, Google TV, webOS and desktop, the single current chapter row does not rewind the book when selected. On Android, Google TV, LG webOS and desktop, Audiobooks opens by author. All books includes titles whose author is unknown."
           },
           {
             "name": "Video library",
@@ -1503,7 +1503,7 @@
           },
           {
             "name": "Four home destinations and a content filter",
-            "text": "Recent / Continue, Liked, Devices and Library stay visible. Filter each independently by films, series, cartoons, music or audiobooks; Back from a home root returns to Recent. The destination and content-type selectors are separate outlined controls with visible space between them."
+            "text": "Recent / Continue, Liked, Devices and Library stay visible. Filter each independently by films, series, cartoons, music or audiobooks; Back from a home root returns to Recent. The destination and content-type selectors are separate outlined controls with visible space between them. Films, Series, Cartoons, Music and Audiobooks start in ascending order by the names on screen. Each library remembers its sort direction."
           },
           {
             "name": "Headset seeking",
