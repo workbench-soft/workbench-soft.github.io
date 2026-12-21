@@ -1,0 +1,54 @@
+.catalog-preview {
+  display: grid;
+  gap: var(--wbs-layout-section-gap);
+  padding: var(--wbs-layout-panel-padding);
+  border: var(--wbs-border-default) solid var(--wbs-color-border);
+  border-radius: var(--wbs-radius-panel);
+  color: var(--wbs-color-text);
+  background: var(--wbs-color-surface);
+  overflow-wrap: anywhere;
+}
+
+.catalog-preview[data-wbs-theme='light'] {
+  color-scheme: light;
+}
+
+.catalog-preview[data-wbs-theme='dark'] {
+  color-scheme: dark;
+}
+
+.catalog-preview-settings {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--wbs-layout-control-gap);
+}
+
+.catalog-preview-settings > label {
+  display: grid;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+.catalog-preview-settings select {
+  min-block-size: var(--wbs-size-control-minimum);
+  max-inline-size: 100%;
+  padding-inline: var(--wbs-layout-control-gap);
+  border: var(--wbs-border-default) solid var(--wbs-color-border);
+  border-radius: var(--wbs-radius-control);
+  background: var(--wbs-color-raised);
+  color: var(--wbs-color-text);
+  font: inherit;
+}
+
+.catalog-preview-settings select:focus-visible {
+  outline: var(--wbs-border-focus) solid var(--wbs-color-focus);
+  outline-offset: var(--wbs-border-focus);
+}
+
+.catalog-preview-example {
+  display: grid;
+  gap: var(--wbs-layout-control-gap);
+  min-inline-size: 0;
+  justify-items: start;
+}

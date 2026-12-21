@@ -19,6 +19,8 @@ const links = (html) => [...html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map((ma
 export function checkCatalogBuild(dist) {
   const errors = [];
   const expected = new Set(locales.flatMap((locale) => routes.map((route) => `/${prefix(locale)}${root}${route}`)));
+  expected.add('/' + root + 'previews.json');
+  expected.add('/' + root + 'previews.md');
   for (const locale of locales) {
     const base = `${prefix(locale)}${root}`;
     const guide = join(dist, prefix(locale), 'docs/design-system/index.html');
@@ -57,5 +59,5 @@ export function checkCatalogBuild(dist) {
       }
     }
   }
-  return { pages: expected.size, errors };
+  return { pages: routes.length * locales.length, errors };
 }

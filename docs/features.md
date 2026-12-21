@@ -6,7 +6,8 @@ The features of <https://workbench-soft.com>. The Memories site and the Langflip
 
 Browse component contracts, variant support by platform, React API examples
 and token values from the reviewed design snapshot. The catalog has direct
-links in all nine site languages.
+links in all nine site languages. Component pages let readers try the published
+Web UI variants in light and dark themes and switch the reading direction.
 
 Guide: [Design system catalog](https://workbench-soft.com/docs/design-system/catalog/).
 
