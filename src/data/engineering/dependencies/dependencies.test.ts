@@ -1,0 +1,24 @@
+import { expect, it } from 'vitest';
+import { locales } from '../../../i18n/locales';
+import { projects } from '../../projects';
+import { dependencyCopy } from './copy';
+import index from './manifest-index.json';
+
+it('lists each known project and dependency at most once', () => {
+  const knownProjects = new Set([...projects.map(({ id }) => id), 'studio', 'paint']);
+  expect(new Set(index.projects.map(({ id }) => id)).size).toBe(index.projects.length);
+  expect(new Date(index.date).toISOString().slice(0, 10)).toBe(index.date);
+
+  for (const { id, packages } of index.projects) {
+    expect(knownProjects.has(id)).toBe(true);
+    expect(packages.length).toBeGreaterThan(0);
+    expect(new Set(packages).size).toBe(packages.length);
+    expect(packages.every((name) => /^[@A-Za-z0-9_.:/-]+$/.test(name))).toBe(true);
+  }
+});
+
+it.each(locales)('%s labels the index and explains its scope', (lang) => {
+  const copy = dependencyCopy[lang];
+  expect(Object.values(copy).every((text) => text.trim())).toBe(true);
+  if (lang !== 'en') expect(copy.lead).not.toBe(dependencyCopy.en.lead);
+});

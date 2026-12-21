@@ -89,6 +89,11 @@ so visitors can find details and dependencies for each product.
 - [ ] ENG-02: Reconcile the catalog with direct dependencies and tools across
       the public portfolio. Record any entries that still need a documented use,
       reason or alternative. Check the live Engineering section after publication.
+- [ ] ENG-03: Add a project library index. List names found in the tracked
+      manifests and catalog files for each sampled project. Show the source date
+      and scope in all 9 languages. Keep the list readable and keyboard accessible
+      at narrow widths. Validate project anchors and show where visitors can read
+      documented examples in the catalog.
 
 Baseline: `9b66f6cf`. Plan: `d786ff1`. The catalog and nine translation
 files are implemented in the [catalog PR](https://github.com/workbench-soft/workbench-soft.github.io/pull/2627).
@@ -103,6 +108,11 @@ browser tools, specialist APIs and delivery utilities audited against public
 architecture records. ENG-02 remains open for the remaining direct dependency
 review. Some manifest entries still need a sourced product use or a practical
 alternative before they can be described in the catalog.
+
+ENG-03 adds a dated snapshot of 464 declared package and tool names across
+35 project lists. The snapshot reads available npm, Cargo, Gradle, Python,
+Swift and .NET manifests. The main technology catalog holds the reviewed
+use cases, trade-offs and alternatives.
 
 ### 2026-11-15 First version
 

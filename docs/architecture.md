@@ -66,6 +66,7 @@ flowchart LR
   - **Test** `catalogs.test.ts` compares each catalog with English: keys, list lengths, `{placeholders}` and empty strings.
   - **SEO** `Base.astro` writes `<html lang>`, `hreflang` alternates and `og:locale`. `@astrojs/sitemap` writes `sitemap-index.xml` with the same alternates.
 - **Components** one Astro file per block: `Nav`, `Hero`, `Marquee`, `Services`, `Projects` with `ProjectPanel`, `Process`, `Engineering`, `Contact` and `Palette`. Engineering renders the metrics and technology catalog at build time. The catalog joins shared technology names, alternatives and project references with locale-specific explanations.
+- **Dependency index** Engineering reads a dated package snapshot in `src/data/engineering/dependencies/manifest-index.json`. It lists names from available npm, Cargo, Gradle, Python, Swift and .NET declarations. Project IDs match the names in the localized project list.
 - **Scripts** each component bundles its own TypeScript. `field.ts` draws the hero terrain. The palette builds its index from the rendered panels, so it finds what the page shows.
 - **Styles** `src/styles/global.css` holds the colours, buttons and the reveal. Each component keeps its own scoped styles.
 - **Counts** the hero counts come from the data at build time, so the HTML holds them before any script runs. The lines of code come from `src/data/code-stats.json`.
