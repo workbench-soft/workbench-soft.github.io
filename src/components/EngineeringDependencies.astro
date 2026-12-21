@@ -1,6 +1,7 @@
 ---
 import { dependencyCopy } from "../data/engineering/dependencies/copy";
 import manifestIndex from "../data/engineering/dependencies/manifest-index.json";
+import { technologyHref } from "../data/engineering/dependencies/technology-links";
 import { projectsIn } from "../i18n";
 import { langOf, tags } from "../i18n/locales";
 
@@ -21,7 +22,10 @@ const date = new Intl.DateTimeFormat(tags[lang], { dateStyle: "medium", timeZone
     <details>
       <summary>{projects.get(id) ?? id}</summary>
       <ul>
-        {packages.map((name) => <li><code>{name}</code></li>)}
+        {packages.map((name) => {
+          const href = technologyHref(name);
+          return <li>{href ? <a href={href}><code>{name}</code></a> : <code>{name}</code>}</li>;
+        })}
       </ul>
     </details>
   ))}

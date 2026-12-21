@@ -1,8 +1,10 @@
 import { expect, it } from 'vitest';
 import { locales } from '../../../i18n/locales';
 import { projects } from '../../projects';
+import { technologyGroups } from '../technology';
 import { dependencyCopy } from './copy';
 import index from './manifest-index.json';
+import { technologyHref, technologyLinks } from './technology-links';
 
 it('lists each known project and dependency at most once', () => {
   const knownProjects = new Set([...projects.map(({ id }) => id), 'studio', 'paint']);
@@ -21,4 +23,11 @@ it.each(locales)('%s labels the index and explains its scope', (lang) => {
   const copy = dependencyCopy[lang];
   expect(Object.values(copy).every((text) => text.trim())).toBe(true);
   if (lang !== 'en') expect(copy.lead).not.toBe(dependencyCopy.en.lead);
+});
+
+it('links known package names to existing technology entries', () => {
+  const ids = new Set(technologyGroups.flatMap(([, entries]) => entries.map(({ id }) => id)));
+  for (const id of technologyLinks.values()) expect(ids.has(id)).toBe(true);
+  expect(technologyHref('expo-sqlite')).toBe('#technology-sqlite');
+  expect(technologyHref('example-unmapped-package')).toBeUndefined();
 });
