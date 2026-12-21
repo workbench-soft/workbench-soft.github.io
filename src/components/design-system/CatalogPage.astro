@@ -34,9 +34,12 @@ const frontmatter = {
       </ul>
     </nav>
     {!page.group && (
+      <>
       <ul>{groupNames.map((group) => (
         <li><a href={catalogHref(lang, group)}>{groupLabels[group]} ({groups[group].length})</a></li>
       ))}</ul>
+      <p><a href="/docs/design-system/catalog/previews.json">JSON</a> · <a href="/docs/design-system/catalog/previews.md">Markdown</a></p>
+      </>
     )}
     {page.group && !page.entry && (
       entries.length ? <ul>{entries.map((entry) => (

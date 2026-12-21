@@ -13,6 +13,7 @@
     "apps/games/worker/worker-configuration.d.ts",
     "/design/",
     "src/data/design-system/vendor/*.json",
+    "src/data/design-system/vendor/preview-tokens.css",
     "/langflip/",
     "/media-organizer/",
     "/memories-mobile/",

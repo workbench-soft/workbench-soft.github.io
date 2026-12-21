@@ -2,6 +2,7 @@
 import { catalog, entryHref, type Component } from '../../data/design-system/catalog';
 import { catalogLabels } from '../../data/design-system/labels';
 import type { Lang } from '../../i18n/locales';
+import CatalogPreview from './CatalogPreview.astro';
 
 interface Props {
   entry: Component;
@@ -13,6 +14,7 @@ const status = { planned, implemented, verified };
 ---
 
 <p lang="en">{entry.purpose}</p>
+<CatalogPreview id={entry.id} lang={lang} />
 <dl>
   <dt>{lifecycle}</dt>
   <dd><code>{entry.lifecycle}</code></dd>

@@ -1,0 +1,21 @@
+---
+import { previewFor, previewIndex } from '../../data/design-system/preview/discovery';
+import { previewLabels } from '../../data/design-system/preview/labels';
+import type { Lang } from '../../i18n/locales';
+import Preview from './preview/Preview';
+
+interface Props {
+  id: string;
+  lang: Lang;
+}
+const { id, lang } = Astro.props;
+const example = previewFor(id);
+const labels = previewLabels(lang);
+---
+
+{example && (
+  <section aria-labelledby="preview" data-preview-package={previewIndex.package.version}>
+    <h2 id="preview">{labels.heading}</h2>
+    <Preview client:visible id={example.id} variants={example.variants} lang={lang} labels={labels} />
+  </section>
+)}
