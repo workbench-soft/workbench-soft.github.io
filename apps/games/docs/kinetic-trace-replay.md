@@ -7,6 +7,9 @@ Worker and local correctness tests, types, strict lint, formatting, the 100-line
 architecture gate and a production build pass. This is not release evidence until
 the final source is deployed and its browser artifacts are reviewed.
 
+Production Chromium verified spatial capture, export and reopening at desktop
+and mobile sizes. [U04 release evidence](../../../specs/kinetic-studio/04-experience.md#u04--spatial-replay-worker).
+
 ## Inspect a running or paused machine
 
 Select a part, open **Live inspection** in Inspector, then enable **Inspect

@@ -158,6 +158,14 @@ regression test checks a planar recording followed by a spatial one,
 the exact final tick and the transferred pose buffers. The replay canvas
 continues to show the planar projection of spatial motion.
 
+[#2611](https://github.com/workbench-soft/workbench-soft.github.io/pull/2611)
+merged at `062ec5e6`. Chromium checked that release before and after the
+test at 1280 × 800 and 390 × 844. Both sessions stepped mission `-357`,
+captured and exported the replay, then opened the exported file in a fresh
+replay session. The recording finished at tick 1, the local run and blueprint
+matched their original records, and both tests opened zero room sockets.
+[Games deployment](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/50704220008/job/156460042874).
+
 ## V01 — Арт-дирекция и 3D (P1)
 
 Цель: цельный стиль игрушечной инженерной мастерской уровня качественной
