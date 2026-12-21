@@ -114,6 +114,10 @@ them, 93 KB. The free workshop reads none of it before a person opens a mission.
   `connection-message.ts`, which keeps message order) and a local project
   (`local-editor-state.ts`). The campaign map waits inside its dialog. The
   menu waits before it mounts, as it lists missions.
+- **Blueprint import** waits for the catalogue before checking a recorded
+  mission revision and solver. If the download fails, the import reports a
+  read error and the player can select the file again. Files without a
+  recorded mission identity can still open a preview while the data loads.
 - **Free workshop** starts without the data and loads it in the background 2 seconds after start, then redraws the side panels.
 - **Mission code** the V2 mission generator and the walled mission texts come in the same load, through holder modules (`machine-v2-deferred.ts`, `walled-text-holder.ts`) that the plugin points their importers at.
 - **Failure** a failed load shows "Missions could not load. Check your connection; Kinetic tries again." in all 9 languages and tries again every 3 seconds. The free workshop keeps working. In the menu a failure shows the startup screen's error and Reload.
@@ -189,6 +193,9 @@ The design snapshot is `90568fb263205b8de2da027e09df094c226bd4ab`.
       Evidence: [#2574](https://github.com/workbench-soft/workbench-soft.github.io/pull/2574),
       main `d1e3b41a`: Games, Pages, browser quality, W04 engines, benchmark
       and V2 corpus passed; live `release.json` shows `d1e3b41a`.
+      Blueprint import follow-up: reproduced an early version rejection on
+      `e7b53275`. Focused tests hold the mission data request, allow unversioned
+      imports before it resolves, and cover download failure and retry.
 
 - [x] LOAD5: the menu and non-mission sections work before the mission files
       arrive. Depends on: LOAD4. Paths: `mount-main-menu.ts`,
