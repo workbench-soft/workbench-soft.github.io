@@ -6,7 +6,7 @@ const core: Arch['features'] = {
   Today:
     'Une requête sur une table de comptes de photos par jour trouve chaque année avec des photos à cette date. Des déclencheurs tiennent ces comptes, donc les lignes de fichiers restent de côté.',
   Trips:
-    'L’app découpe les suites de jours à l’étranger dans les comptes par jour. Le lien du voyage ouvre les photos du premier au dernier jour. Ajoutez un ancien lieu de résidence et ses dates dans Réglages, Domicile. Memories utilise ce lieu pour repérer les voyages de cette période.',
+    'L’app découpe les suites de jours à l’étranger dans les comptes par jour. Le lien du voyage ouvre les photos du premier au dernier jour. Ajoutez un ancien lieu de résidence et ses dates dans Réglages, Domicile. Memories utilise ce lieu pour repérer les voyages de cette période. L’application interroge sa base de lieux hors ligne et applique le domicile correspondant à la date de chaque photo. Les téléphones d’une même galerie NAS partagent ces réglages via WebDAV.',
   Photos:
     'FlashList dessine les vignettes à l’écran et un écran plus loin. Chaque vignette montre la petite miniature EXIF, en cache sur le téléphone.',
   'Filter by place':
