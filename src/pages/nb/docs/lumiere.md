@@ -14,6 +14,8 @@ Når filmkontrollene er skjult, kan du trykke OK på fjernkontrollen eller Enter
 
 ## Serier og fortsett å se
 
+På Android, Google TV, LG webOS og datamaskin grupperer appen avspillingshistorikken etter innholdstype. Med filteret Alle åpnes gruppen med den nyeste oppføringen først. Når du åpner en annen gruppe, lukkes den forrige. Velg en innholdstype for å se oppføringene i en liste.
+
 Åpne serie eller sesong for å se episoder; en mappe starter ikke avspilling. Historikken grupperes etter serie og åpner sist sette sesong også etter siste episode. Velg episoden uttrykkelig. Android/Google TV åpner indeksert sesong eller gjenkjent mappe for direkte avspilte episoder; LG webOS og skrivebord åpner sesongmappen. Eldre Android-dokumenthistorikk uten registrert overordnet mappe kan være uløselig. Filmer og lydbøker fortsetter som vanlig. Velg X og bekreft for å fjerne oppføringen og nullstille posisjonen.
 
 ## Lydbøker
