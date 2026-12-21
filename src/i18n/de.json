@@ -293,7 +293,7 @@
             ["Archiv", "Jedes Jahr und jeder Monat mit der Zahl der Fotos. Ein Tipp öffnet den ganzen Monat."],
             [
               "Reiseliste und Ortskarte",
-              "Das Archiv listet Auslandsreisen und Roadtrips und zeigt jedes Foto mit GPS auf einer Karte, nach Jahr."
+              "Das Archiv listet Auslandsreisen und Roadtrips und zeigt jedes Foto mit GPS auf einer Karte, nach Jahr. Auslandsreisen erscheinen auf eigenen Kacheln pro Land, auch wenn sich die Reisedaten überschneiden."
             ],
             [
               "Personen",

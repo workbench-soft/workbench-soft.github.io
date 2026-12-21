@@ -281,7 +281,7 @@
             ["Arkiv", "Hvert år og hver måned med antall bilder. Et trykk åpner hele måneden."],
             [
               "Reiseliste og stedskart",
-              "Arkivet viser utenlandsreiser og bilturer, og tegner hvert bilde med GPS på ett kart, per år."
+              "Arkivet viser utenlandsreiser og bilturer, og tegner hvert bilde med GPS på ett kart, per år. Utenlandsturer vises på egne kort for hvert land, også når datoene overlapper."
             ],
             [
               "Personer",

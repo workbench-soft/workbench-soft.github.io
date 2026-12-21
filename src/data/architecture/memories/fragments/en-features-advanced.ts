@@ -8,7 +8,7 @@ const advanced: Arch['features'] = {
   Archive:
     'The month list reads the photo counts per day, which triggers keep up to date. A tap queries the files of that month by capture time.',
   'Trip list and places map':
-    'The trip list joins trips abroad with road trips found in the counts per day. Leaflet in a WebView draws the map from photo counts per small grid cell.',
+    'The trip list joins trips abroad with road trips found in the counts per day. Leaflet in a WebView draws the map from photo counts per small grid cell. Trips abroad appear on separate tiles by country, even when their dates overlap.',
   People:
     'A Rust engine on the NAS groups faces with YuNet and SFace. The phone downloads the result and writes names and merges back to the NAS. The NAS publishes a separate face-group similarity score and samples video frames. The app can unassign several uncertain matches in one WebDAV edit. Adjust the confidence cutoff, hold to select a range, and use the scrollbar to jump through long reviews.',
   'Journal about a person':

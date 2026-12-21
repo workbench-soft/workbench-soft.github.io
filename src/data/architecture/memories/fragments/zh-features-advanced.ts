@@ -6,7 +6,7 @@ const advanced: Arch['features'] = {
   'Desktop sorter': '一款带 Rust 后端的 Tauri 应用整理电脑上的文件夹。它链接与手机相同的文件夹规则 crate。',
   Archive: '月份列表读取由触发器维护的每天照片数。点一下就按拍摄时间查询这个月的文件。',
   'Trip list and places map':
-    '旅行列表把出国旅行和国内自驾合在一起，都来自按天统计。WebView 里的 Leaflet 按小网格的照片数画出地图。',
+    '旅行列表把出国旅行和国内自驾合在一起，都来自按天统计。WebView 里的 Leaflet 按小网格的照片数画出地图。 即使日期重叠，出国旅行也会按国家显示在各自的卡片上。',
   People:
     'NAS 上的 Rust 引擎用 YuNet 和 SFace 分组人脸。手机下载结果，再把名字和合并写回 NAS。 NAS 会抽取视频帧，并发布独立的人脸分组相似度评分。应用通过一次 WebDAV 写入保存多项更正。 调整置信度上限，长按开始范围选择，或拖动滚动条跳到长列表中的任意位置。',
   'Journal about a person':

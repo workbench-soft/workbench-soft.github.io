@@ -8,7 +8,7 @@ const advanced: Arch['features'] = {
   Archive:
     'La lista de meses lee los recuentos de fotos por día, que mantienen los disparadores. Un toque pide los archivos del mes por hora de captura.',
   'Trip list and places map':
-    'La lista de viajes une los viajes al extranjero con las escapadas por el país sacadas de los recuentos por día. Leaflet en una WebView dibuja el mapa con recuentos por celda pequeña.',
+    'La lista de viajes une los viajes al extranjero con las escapadas por el país sacadas de los recuentos por día. Leaflet en una WebView dibuja el mapa con recuentos por celda pequeña. Los viajes al extranjero aparecen en tarjetas separadas por país, incluso cuando coinciden las fechas.',
   People:
     'Un motor en Rust en el NAS agrupa las caras con YuNet y SFace. El móvil descarga el resultado y devuelve al NAS los nombres y las fusiones. El NAS analiza fotogramas de vídeo y publica una puntuación de similitud con el grupo facial. La aplicación guarda varias correcciones en una sola escritura WebDAV. Ajusta el límite de confianza, mantén pulsado para seleccionar un rango y utiliza la barra de desplazamiento para recorrer listas largas.',
   'Journal about a person':
