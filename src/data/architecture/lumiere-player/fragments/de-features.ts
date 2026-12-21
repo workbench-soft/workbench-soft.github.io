@@ -56,7 +56,7 @@ const features: Arch['features'] = {
   'iPhone app':
     'Der iOS-17+-Client ist nativ mit SwiftUI und AVFoundation implementiert. Er verwendet Sicherheits-Lesezeichen für Ordner, speichert lokale Wiedergabepositionen, unterstützt Audiowiedergabe auf dem Sperrbildschirm und bietet lokalisierte Sprachbefehle sowie optionales Hey Lumi.',
   'Continue Watching':
-    'Beide Apps bauen die Zeilen aus den gespeicherten Positionen, die neuesten oben, bis zu 20. Ab 95 % gilt eine Position als gesehen, und nach einer gesehenen Folge kommt die nächste.',
+    'Der Verlauf entsteht aus gespeicherten Wiedergabepositionen. Android Views und die gemeinsame Oberfläche für webOS und Desktop nutzen das Akkordeon des Designsystems. Die neueste Gruppe öffnet sich zuerst. Ein Filter zeigt die Einträge eines Typs als einfache Liste.',
   'Film look':
     'Eine Kornschicht über dem Video belastet den Decoder nicht, daher bleiben HDR und Hardware-Dekodierung. Ab Android 12 gibt der Player die Bildrate des Films an Surface.setFrameRate.',
   'Caught songs':

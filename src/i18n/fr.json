@@ -2042,7 +2042,10 @@
               "Bibliothèque facultative et recherche du NAS",
               "Trouve le NAS sur le réseau, il ne reste que l’identifiant, et permet de cocher ses partages. Les dossiers de films, séries, dessins animés, musique et livres audio sont facultatifs et alimentent la recherche."
             ],
-            ["Reprise", "Chaque fichier garde sa position, et la liste montre où vous en êtes."],
+            [
+              "Reprise",
+              "Chaque fichier garde sa position, et la liste montre où vous en êtes. Sur Android, Google TV, LG webOS et ordinateur, l’historique est regroupé par type de contenu. Un seul groupe peut être ouvert à la fois."
+            ],
             ["Sous-titres et audio", "Pistes intégrées et fichiers du même dossier, cyrillique compris."],
             [
               "Commandes",

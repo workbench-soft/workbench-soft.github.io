@@ -1878,7 +1878,10 @@
               "Valgfritt bibliotek og NAS-søk",
               "Finner NAS-en på nettverket, så du bare skriver innloggingen, og lar deg krysse av for delte mapper. Mapper for filmer, serier, tegnefilm, musikk og lydbøker er valgfrie og fyller søket."
             ],
-            ["Fortsett", "Hver fil husker posisjonen, og listen viser hvor langt du kom."],
+            [
+              "Fortsett",
+              "Hver fil husker posisjonen, og listen viser hvor langt du kom. På Android, Google TV, LG webOS og datamaskin grupperes avspillingshistorikken etter innholdstype. Én gruppe kan være åpen om gangen."
+            ],
             ["Undertekster og lyd", "Innebygde spor og filer i samme mappe, kyrillisk også."],
             [
               "Kontroller",

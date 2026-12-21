@@ -56,7 +56,7 @@ const features: Arch['features'] = {
   'iPhone app':
     'The iOS 17+ client is native SwiftUI and AVFoundation. It browses security-scoped folder bookmarks, persists local playback positions, supports lock-screen audio and ships localized voice commands plus opt-in Hey Lumi.',
   'Continue Watching':
-    'Both apps build the rows from the saved places, newest first, up to 20. A place at 95% counts as watched, and a watched episode gives way to the next one.',
+    'Recent builds its rows from saved playback history. Android Views and the shared webOS and desktop page use the design system’s single-open Accordion. The newest group opens first. A type filter shows a flat list.',
   'Film look':
     "A grain layer drawn above the video costs the decoder nothing, so HDR and hardware decoding stay. On Android 12 and newer the player passes the film's frame rate to Surface.setFrameRate.",
   'Caught songs':
