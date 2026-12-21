@@ -64,7 +64,7 @@ const features: Arch['features'] = {
   'Titles of films, series and books':
     'La búsqueda de películas pide a Wikidata el título ruso e inglés y el año. Una función por app arma la línea: Titles.label en Android, titleLine en webOS.',
   'Library scan':
-    'Cada carpeta de la biblioteca es una tarea con una fase. Una función calcula con las tareas la parte hecha y el tiempo que queda: ScanProgress.kt en Android y scan-progress.ts en webOS, con las mismas pruebas. Las carpetas se agrupan por dispositivo, y 3 grupos corren a la vez.',
+    'Cada carpeta de la biblioteca es una tarea con una fase. Una función calcula con las tareas la parte hecha y el tiempo que queda: ScanProgress.kt en Android y scan-progress.ts en webOS, con las mismas pruebas. Las carpetas se agrupan por dispositivo, y 3 grupos corren a la vez. Lumiere lee la carpeta seleccionada y sus subcarpetas. Si no puede leer una de ellas, conserva el índice anterior.',
   'Play all and Shuffle all on a folder':
     'FolderPlay.kt en Android y folder-play.ts en webOS recorren la carpeta y cada subcarpeta en profundidad, en el orden del árbol. Las canciones van a la cola de música y los vídeos a la cola de vídeo, con el modo aleatorio puesto antes.',
   'Breadcrumbs and one level up or down':

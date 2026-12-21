@@ -56,7 +56,7 @@ const features: Arch['features'] = {
   'Titles of films, series and books':
     '电影查询从 Wikidata 获取俄文和英文标题及年份。每个应用用一个函数拼出标题行：Android 上是 Titles.label，webOS 上是 titleLine。',
   'Library scan':
-    '每个媒体库文件夹是一个带阶段的任务。一个函数根据这些任务算出已完成的比例和剩余时间：Android 上是 ScanProgress.kt，webOS 上是 scan-progress.ts，两者使用相同的测试。文件夹按设备分组，同时运行 3 组。',
+    '每个媒体库文件夹是一个带阶段的任务。一个函数根据这些任务算出已完成的比例和剩余时间：Android 上是 ScanProgress.kt，webOS 上是 scan-progress.ts，两者使用相同的测试。文件夹按设备分组，同时运行 3 组。 Lumiere 读取所选文件夹及其子文件夹。读取失败时，保留原有索引。',
   'Play all and Shuffle all on a folder':
     'Android 上的 FolderPlay.kt 和 webOS 上的 folder-play.ts 按树的顺序深度优先遍历文件夹及其每个子文件夹。歌曲进入音乐队列，视频进入视频队列，随机模式会先设置好。',
   'Breadcrumbs and one level up or down':

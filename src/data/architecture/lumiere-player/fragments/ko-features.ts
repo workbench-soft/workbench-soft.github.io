@@ -64,7 +64,7 @@ const features: Arch['features'] = {
   'Titles of films, series and books':
     '영화 조회가 Wikidata에서 러시아어와 영어 제목, 연도를 가져옵니다. 앱마다 함수 하나가 줄을 만듭니다. Android는 Titles.label, webOS는 titleLine입니다.',
   'Library scan':
-    '라이브러리의 각 폴더는 단계를 가진 작업입니다. 함수 하나가 작업들로 끝난 비율과 남은 시간을 계산합니다. Android는 ScanProgress.kt, webOS는 scan-progress.ts이며 테스트는 같습니다. 폴더는 기기별로 묶고 3개 그룹을 동시에 실행합니다.',
+    '라이브러리의 각 폴더는 단계를 가진 작업입니다. 함수 하나가 작업들로 끝난 비율과 남은 시간을 계산합니다. Android는 ScanProgress.kt, webOS는 scan-progress.ts이며 테스트는 같습니다. 폴더는 기기별로 묶고 3개 그룹을 동시에 실행합니다. 선택한 폴더와 하위 폴더를 읽습니다. 읽기에 실패하면 저장된 항목을 유지합니다.',
   'Play all and Shuffle all on a folder':
     'Android의 FolderPlay.kt와 webOS의 folder-play.ts가 폴더와 그 안의 각 폴더를 트리 순서대로 깊이 우선으로 훑습니다. 노래는 음악 대기열로, 동영상은 동영상 대기열로 가며 무작위 재생은 먼저 설정합니다.',
   'Breadcrumbs and one level up or down':

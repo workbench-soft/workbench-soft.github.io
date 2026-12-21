@@ -64,7 +64,7 @@ const features: Arch['features'] = {
   'Titles of films, series and books':
     'Filmoppslaget henter russisk og engelsk tittel og år fra Wikidata. Én funksjon per app bygger linjen: Titles.label på Android, titleLine på webOS.',
   'Library scan':
-    'Hver bibliotekmappe er en jobb med en fase. Én funksjon regner ut andelen som er ferdig og tiden som er igjen fra jobbene: ScanProgress.kt på Android og scan-progress.ts på webOS, med de samme testene. Mapper grupperes etter enhet, og 3 grupper kjører samtidig.',
+    'Hver bibliotekmappe er en jobb med en fase. Én funksjon regner ut andelen som er ferdig og tiden som er igjen fra jobbene: ScanProgress.kt på Android og scan-progress.ts på webOS, med de samme testene. Mapper grupperes etter enhet, og 3 grupper kjører samtidig. Lumiere leser den valgte mappen og undermappene. Hvis en mappe ikke kan leses, beholdes de lagrede oppføringene.',
   'Play all and Shuffle all on a folder':
     'FolderPlay.kt på Android og folder-play.ts på webOS går gjennom mappen og hver mappe inni den, dybde først, i treets rekkefølge. Sanger går til musikkøen og videoer til videokøen, med stokking satt først.',
   'Breadcrumbs and one level up or down':
