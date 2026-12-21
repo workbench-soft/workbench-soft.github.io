@@ -297,7 +297,7 @@
             ],
             [
               "Personen",
-              "Das NAS gruppiert Gesichter nach Person, benannte zuerst. Unbekannte Gesichter lassen sich direkt auf ihrer Karte mit einer benannten Person zusammenführen. Ein Foto oder Video kann bei mehreren Personen erscheinen. Prüfe unsichere Treffer auf der Personenkarte und entferne mehrere Zuordnungen auf einmal. Passe die Konfidenzgrenze an, halte zum Auswählen eines Bereichs gedrückt und springe mit der Bildlaufleiste durch lange Listen. Gesichtsrahmen erscheinen auf Vorschaubildern und in der Vollansicht. Eine Einstellung blendet sie in allen Ansichten ein oder aus. Tippe auf einen Rahmen und bestätige das Entfernen einer falschen Zuordnung."
+              "Das NAS gruppiert Gesichter nach Person, benannte zuerst. Unbekannte Gesichter lassen sich direkt auf ihrer Karte mit einer benannten Person zusammenführen. Ein Foto oder Video kann bei mehreren Personen erscheinen. Prüfe unsichere Treffer auf der Personenkarte und entferne mehrere Zuordnungen auf einmal. Passe die Konfidenzgrenze an, halte zum Auswählen eines Bereichs gedrückt und springe mit der Bildlaufleiste durch lange Listen. Gesichtsrahmen lassen etwas Platz um jedes Gesicht. Vorschaubilder zeigen gespeicherte Namen in kleiner Schrift. Eine Einstellung blendet sie in allen Ansichten ein oder aus. Tippe auf einen Rahmen und bestätige das Entfernen einer falschen Zuordnung."
             ],
             [
               "Tagebuch über eine Person",
