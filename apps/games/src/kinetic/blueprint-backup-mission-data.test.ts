@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { readBackupFile } from './blueprint-backup-file.ts';
 import { loadMissionData } from './mission-data.ts';
 import { currentMissionProgressIdentity } from '../shared/machine-mission-progress.ts';
+import type { BlueprintBackup } from '../shared/machine-blueprint-backup.ts';
 import { levelBlueprint } from '../shared/machine-levels.ts';
 
 vi.mock('./mission-data.ts', () => ({ loadMissionData: vi.fn<typeof loadMissionData>() }));
@@ -24,7 +25,7 @@ describe('mission data for blueprint imports', () => {
     const catalogue = Promise.withResolvers<void>();
     vi.mocked(loadMissionData).mockReturnValue(catalogue.promise);
     const saved = await versioned();
-    const settled = vi.fn<(value: typeof saved) => void>();
+    const settled = vi.fn<(value: BlueprintBackup) => void>();
     const imported = readBackupFile(file(saved)).then(settled);
     await vi.waitFor(() => expect(loadMissionData).toHaveBeenCalledOnce());
     expect(settled).not.toHaveBeenCalled();
