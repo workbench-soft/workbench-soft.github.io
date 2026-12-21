@@ -152,6 +152,25 @@ just outside the mask stays exact, and Undo/Redo restores the sampled RGBA
 bytes. This test also passed locally in both compiled Chromium 156 modes.
 Reference-device and shared-room acceptance remain open.
 
+### R01 continuation plan
+
+Baseline `32986237` includes the local Smudge browser checks. Shared rooms
+currently refuse Smudge. These slices extend the R01 and R07 acceptance above.
+
+- [ ] R01a — Admit Smudge through the existing v3 raster commands only.
+      Keep the legacy room guard. Capture the target generation, revision and
+      layer before drawing. Assert one bounded patch per stroke, no patch for a
+      no-op, exact peer pixels, author-local Undo/Redo and durable reconnect in
+      the authenticated local Worker harness. Keep viewers and locked layers
+      barred by the existing admission checks.
+- [ ] R01b — Measure an 8 MP Smudge workload at a fixed brush size. Record
+      per-move p95, maximum read and dirty area, and memory evidence. Label Cloud
+      desktop results as such. Run physical desktop and mobile timing when the
+      reference hardware is available.
+- [ ] R03a — Verify Spot Healing tap and short-stroke behavior through the
+      local editor. Use a synthetic defect, preserve neighboring pixels and
+      check byte-exact history. This slice has no dependency on shared Smudge.
+
 ### R02 implementation checkpoint — 2026-12-14
 
 The TypeScript Liquify kernel composes a sparse inverse displacement field for Push, Pucker, Bloat and Reconstruct. Preview rendering samples an immutable original through bounded 64-pixel tiles with a 16-tile cache and premultiplied-alpha interpolation. Full-strength reconstruction can release empty field tiles and restore exact original bytes. Focused tests cover identity, cumulative mapping, falloff, opposite radial modes, selection, edge clipping, reconstruction and alpha. A separate multi-dab session now provides reversible Before/After previews, cancellation and bounded 64-pixel before/after patches for a single future editor transaction. Fully reconstructed or byte-identical results emit no commit patches. The standalone module is registered alongside the kernels. A distance-resampled stroke input adapter now converts pointer positions to per-dab deltas, captures brush settings per stroke, and flushes the final short movement on Apply or comparison. Cancel drops pending input; the original preview remains reversible. Actual editor event routing, tool controls, history transaction integration, portrait quality, performance and production acceptance remain open.
