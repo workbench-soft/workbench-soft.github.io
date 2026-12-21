@@ -300,7 +300,7 @@
             ],
             [
               "Personnes",
-              "Le NAS regroupe les visages par personne, les personnes nommées d'abord. Une personne inconnue peut être fusionnée avec une personne nommée depuis sa fiche. Une photo ou une vidéo peut figurer sur les fiches de plusieurs personnes. Vérifiez les correspondances incertaines sur une fiche et retirez-en plusieurs à la fois. Ajustez le seuil de confiance, appuyez longuement pour sélectionner une plage et utilisez la barre de défilement pour parcourir les longues listes."
+              "Le NAS regroupe les visages par personne, les personnes nommées d'abord. Une personne inconnue peut être fusionnée avec une personne nommée depuis sa fiche. Une photo ou une vidéo peut figurer sur les fiches de plusieurs personnes. Vérifiez les correspondances incertaines sur une fiche et retirez-en plusieurs à la fois. Ajustez le seuil de confiance, appuyez longuement pour sélectionner une plage et utilisez la barre de défilement pour parcourir les longues listes. Ouvrez une photo depuis Personnes. Un cadre bleu épais entoure la personne sélectionnée. Des cadres en pointillés entourent les autres visages indexés. Les noms et les âges au moment de la prise de vue s’affichent si disponibles."
             ],
             [
               "Journal d’une personne",

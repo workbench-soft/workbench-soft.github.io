@@ -10,7 +10,7 @@ const advanced: Arch['features'] = {
   'Trip list and places map':
     'Turlisten slår sammen utenlandsturer og bilturer i landet fra tallene per dag. Leaflet i en WebView tegner kartet fra antall bilder per liten rute. Utenlandsturer vises på egne kort for hvert land, også når datoene overlapper.',
   People:
-    'En Rust-motor på NAS-en grupperer ansikter med YuNet og SFace. Telefonen laster ned resultatet og skriver navn og sammenslåinger tilbake til NAS-en. NAS-en undersøker utvalgte videobilder og publiserer en egen likhetspoengsum for ansiktsgruppen. Appen lagrer flere rettelser i én WebDAV-skriving. Juster sikkerhetsgrensen, hold inne for å velge et område, og bruk rullefeltet til å hoppe i lange lister.',
+    'En Rust-motor på NAS-en grupperer ansikter med YuNet og SFace. Telefonen laster ned resultatet og skriver navn og sammenslåinger tilbake til NAS-en. NAS-en undersøker utvalgte videobilder og publiserer en egen likhetspoengsum for ansiktsgruppen. Appen lagrer flere rettelser i én WebDAV-skriving. Juster sikkerhetsgrensen, hold inne for å velge et område, og bruk rullefeltet til å hoppe i lange lister. Åpne et bilde fra Personer. En tykk blå ramme markerer den valgte personen. Stiplede rammer markerer andre registrerte ansikter. Navn og alder på opptakstidspunktet vises når de er kjent.',
   'Journal about a person':
     'Hver person har en JSON-fil på NAS-en, skrevet med If-Match så to apper kan legge til notater. Valgte medier lastes opp ved siden av, dagens bilder kommer fra ansiktsgruppene, og en Cloudflare Worker skriver om notater fra Google-dokumentet og sender endringer fra appen tilbake.',
   'Search by what a photo shows':
