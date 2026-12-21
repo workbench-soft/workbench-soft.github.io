@@ -2052,7 +2052,7 @@
             ],
             [
               "Hörbücher",
-              "Jedes Buch öffnet in einem eigenen Player mit Cover, Kapitelliste und Gesamtfortschritt. Eingebettete Kapitelmarken werden verwendet, sonst gilt jede Audiodatei als Kapitel. Die Kapitelleiste springt nur innerhalb des aktuellen Kapitels; die Buchleiste zeigt nur den Gesamtfortschritt. Kapitel- und Buchwechsel erfordern Bestätigung; die Wiedergabe setzt an der gespeicherten Stelle fort. Auf Android und Google TV aktualisieren verspätet erkannte Kapitelmarken die Liste ohne Neustart der Wiedergabe. Auf Android, Google TV, webOS und dem Desktop spult die Auswahl der einzigen aktuellen Kapitelzeile das Buch nicht zurück."
+              "Jedes Buch öffnet in einem eigenen Player mit Cover, Kapitelliste und Gesamtfortschritt. Eingebettete Kapitelmarken werden verwendet, sonst gilt jede Audiodatei als Kapitel. Die Kapitelleiste springt nur innerhalb des aktuellen Kapitels; die Buchleiste zeigt nur den Gesamtfortschritt. Kapitel- und Buchwechsel erfordern Bestätigung; die Wiedergabe setzt an der gespeicherten Stelle fort. Auf Android und Google TV aktualisieren verspätet erkannte Kapitelmarken die Liste ohne Neustart der Wiedergabe. Auf Android, Google TV, webOS und dem Desktop spult die Auswahl der einzigen aktuellen Kapitelzeile das Buch nicht zurück. Auf Android, Google TV, LG webOS und Desktop zeigt Hörbücher zuerst die Autoren. Unter Alle Bücher stehen auch Titel ohne bekannten Autor."
             ],
             [
               "Videothek",
@@ -2117,7 +2117,7 @@
             ],
             [
               "Vier Startbereiche und Inhaltsfilter",
-              "Zuletzt / Fortsetzen, Favoriten, Geräte und Bibliothek bleiben sichtbar. Filtern Sie Filme, Serien, Zeichentrick, Musik oder Hörbücher unabhängig vom Bereich; Zurück führt von einer Startansicht zu Zuletzt. Die Auswahl für Ziel und Medientyp besteht aus getrennten, umrandeten Steuerelementen mit sichtbarem Abstand."
+              "Zuletzt / Fortsetzen, Favoriten, Geräte und Bibliothek bleiben sichtbar. Filtern Sie Filme, Serien, Zeichentrick, Musik oder Hörbücher unabhängig vom Bereich; Zurück führt von einer Startansicht zu Zuletzt. Die Auswahl für Ziel und Medientyp besteht aus getrennten, umrandeten Steuerelementen mit sichtbarem Abstand. Filme, Serien, Zeichentrick, Musik und Hörbücher erscheinen zuerst aufsteigend nach dem angezeigten Namen. Jede Bibliothek merkt sich ihre Sortierrichtung."
             ],
             [
               "Spulen mit dem Headset",

@@ -1918,7 +1918,7 @@
             ],
             [
               "Lydbøker",
-              "Hver bok åpnes i en egen spiller med omslag, kapittelliste og samlet fremdrift. Innebygde kapittelmarkører brukes når de finnes; ellers er hver lydfil et kapittel. Kapittellinjen søker bare innenfor gjeldende kapittel; boklinjen viser bare samlet fremdrift. Bytte av kapittel eller bok krever bekreftelse; avspillingen fortsetter fra lagret posisjon. På Android og Google TV oppdaterer kapittelmarkører som oppdages sent listen uten å starte avspillingen på nytt. På Android, Google TV, webOS og skrivebord spoles ikke boka tilbake når den eneste gjeldende kapittelraden velges."
+              "Hver bok åpnes i en egen spiller med omslag, kapittelliste og samlet fremdrift. Innebygde kapittelmarkører brukes når de finnes; ellers er hver lydfil et kapittel. Kapittellinjen søker bare innenfor gjeldende kapittel; boklinjen viser bare samlet fremdrift. Bytte av kapittel eller bok krever bekreftelse; avspillingen fortsetter fra lagret posisjon. På Android og Google TV oppdaterer kapittelmarkører som oppdages sent listen uten å starte avspillingen på nytt. På Android, Google TV, webOS og skrivebord spoles ikke boka tilbake når den eneste gjeldende kapittelraden velges. På Android, Google TV, LG webOS og datamaskiner åpnes lydbøker med en liste over forfattere. Alle bøker viser også titler med ukjent forfatter."
             ],
             [
               "Videobibliotek",
@@ -1983,7 +1983,7 @@
             ],
             [
               "Fire hovedvisninger og innholdsfilter",
-              "Nylig / Fortsett, Likte, Enheter og Bibliotek er alltid synlige. Filtrer filmer, serier, tegnefilmer, musikk eller lydbøker uavhengig av visningen; Tilbake fra en hovedvisning går til Nylig. Velgerne for visning og innholdstype er separate, innrammede kontroller med tydelig avstand mellom seg."
+              "Nylig / Fortsett, Likte, Enheter og Bibliotek er alltid synlige. Filtrer filmer, serier, tegnefilmer, musikk eller lydbøker uavhengig av visningen; Tilbake fra en hovedvisning går til Nylig. Velgerne for visning og innholdstype er separate, innrammede kontroller med tydelig avstand mellom seg. Filmer, serier, tegnefilmer, musikk og lydbøker sorteres først stigende etter navnet på skjermen. Hvert bibliotek husker sin egen sorteringsretning."
             ],
             [
               "Spoling med hodesett",
