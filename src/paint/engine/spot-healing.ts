@@ -40,7 +40,8 @@ export function applySpotHealingDab(patch: RetouchPatch, dab: Dab, selection?: R
   const repaired =
     uniformRepair(data, coverage) ??
     spotHealingDonor(patch, coverage, box) ??
-    localInpaint(width, height, data, coverage, true);
+    // A rejected local donor should not be reconsidered by a looser texture search.
+    localInpaint(width, height, data, coverage);
   let minX = right,
     minY = bottom,
     maxX = -1,

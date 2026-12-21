@@ -35,7 +35,7 @@ export function applySpotHealingDab(patch, dab, selection) {
   const repaired =
     uniformRepair(data, coverage) ??
     spotHealingDonor(patch, coverage, box) ??
-    localInpaint(width, height, data, coverage, true);
+    localInpaint(width, height, data, coverage);
   let minX = right,
     minY = bottom,
     maxX = -1,
