@@ -19,7 +19,7 @@ import { verifyRepairEndurance } from './paint-browser-soak-repair.mjs';
 import { verifyRepairCorpus } from './paint-browser-soak-repair-corpus.mjs';
 import { verifyRealFullScopeUI } from './paint-browser-full-scope-real-ui.mjs';
 import { verifyFullSizeCorrectionApply } from './paint-browser-soak-correction-apply.mjs';
-import { verifyLiquifyEndurance } from './paint-browser-soak-liquify.mjs';
+import { verifyRetouchEndurance } from './paint-browser-soak-retouch.mjs';
 import { sampleSoakMemory } from './paint-browser-soak-memory.mjs';
 assert.equal(process.env.PAINT_BROWSER_DIST, '1', 'run against the actual compiled editor');
 const require = createRequire(join(process.env.PAINT_BROWSER_TOOLS, 'package.json'));
@@ -48,7 +48,7 @@ try {
   report.browser = browser.version();
   report.fullResolutionScopes = await verifyRealFullScopeUI(browser, url, undefined, { width: 4000, height: 2000 });
   report.fullSizeCorrectionApply = await verifyFullSizeCorrectionApply(browser, url);
-  report.liquify = await verifyLiquifyEndurance(browser, url);
+  Object.assign(report, await verifyRetouchEndurance(browser, url));
   await persist();
   const context = await browser.newContext({
     viewport: { width: 1280, height: 900 },
