@@ -30,6 +30,7 @@ import { verifySmudge } from './paint-browser-smudge.mjs';
 import { verifySmudgeSelection } from './paint-browser-smudge-selection.mjs';
 import { verifySpotHealing } from './paint-browser-spot-healing.mjs';
 import { verifyRetouchHealingSource } from './paint-browser-retouch-healing.mjs';
+import { verifyHealingTone } from './paint-browser-healing-tone.mjs';
 import { verifyRetouchAcceptance } from './paint-browser-retouch-acceptance.mjs';
 
 const require = createRequire(join(process.env.PAINT_BROWSER_TOOLS, 'package.json'));
@@ -59,6 +60,7 @@ try {
     await verifySmudgeSelection(browser, url);
     await verifySpotHealing(browser, url);
     await verifyRetouchHealingSource(browser, url);
+    await verifyHealingTone(browser, url);
     await verifyRetouchAcceptance(browser, url, axe);
     await verifyLiquifyApplyGuards(browser, url);
   }
