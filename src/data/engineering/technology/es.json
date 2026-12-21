@@ -48,6 +48,27 @@
     "ffmpeg": "Memories extrae fotogramas para buscar vídeos junto con fotos. FFmpeg da al proceso en Rust una interfaz para saltar y descodificar varios formatos.",
     "workmanager": "Lumiere Player revisa carpetas con WorkManager aunque su pantalla esté cerrada. Android programa el trabajo y lo ejecuta cuando puede.",
     "releases": "WBS Updater lee nuevos APK y notas en GitHub Releases. La etiqueta enlaza la descarga y el historial con el código de esa compilación.",
-    "tract": "Memories agrupa fotos por persona en el NAS. El motor en Rust ejecuta los modelos de detección y comparación con tract junto al archivo de fotos."
+    "tract": "Memories agrupa fotos por persona en el NAS. El motor en Rust ejecuta los modelos de detección y comparación con tract junto al archivo de fotos.",
+    "camerax": "Shuttrix usa CameraX para la vista previa y la captura. Camera2 controla los ajustes manuales de exposición.",
+    "opencv": "Shuttrix une panoramas y alinea series de enfoque con OpenCV. Ambas funciones aprovechan rutinas de alineación existentes.",
+    "mlkit": "Shuttrix detecta códigos QR y sujetos de retrato con ML Kit. Los detectores ya preparados ejecutan las dos tareas en el móvil.",
+    "vlc": "Lumiere Player reproduce música y vídeos y explora carpetas SMB con libVLC. Una biblioteca cubre la descodificación y el acceso por red.",
+    "media3": "Lumiere Player lleva la sesión musical con Media3. Android conecta la reproducción con los controles de bloqueo y los botones Bluetooth.",
+    "preact": "Workbench Games dibuja la sala, los juegos y el chat con Preact. Usa componentes de estilo React con un motor ligero.",
+    "chrome-extensions": "Site Sources recoge recursos con la API de extensiones de Chrome y pasa el archivo a Descargas. fflate genera el ZIP en la extensión.",
+    "vscode": "Open in Remote Repo registra comandos y menús con la API de VS Code. esbuild reúne la lógica de enlaces en un archivo para activar la extensión.",
+    "fzf": "git-aliases usa fzf para elegir una rama o un árbol de trabajo. La búsqueda aproximada filtra los resultados dentro de la terminal.",
+    "dependency-updates": "La CI compartida procesa las actualizaciones de Dependabot. Cada PR enlaza el cambio de versión con el archivo de bloqueo y las comprobaciones.",
+    "skia": "Sky Altar dibuja la carta celeste con Skia y calcula posiciones con Astronomy Engine. El dibujo y el cálculo pueden evolucionar por separado.",
+    "compose": "SongCatcher usa Compose para sus pantallas Android. Los componentes declarativos muestran el avance y el resultado a partir del estado de la aplicación.",
+    "song-apis": "SongCatcher identifica la canción y busca datos y letras en servicios distintos. Cada servicio aporta una parte del resultado.",
+    "win32": "Langflip detecta atajos con Win32 aunque otra aplicación tenga el foco. La API nativa conecta el cambio de distribución con el teclado del sistema.",
+    "node": "disk-reorg ejecuta el inventario y los movimientos de archivos con Node.js. Los mismos scripts acceden al sistema de archivos en varios sistemas de escritorio.",
+    "agents": "Workbench Soft realiza tareas de repositorio con agentes y habilidades compartidas. MCP conecta las herramientas y las normas quedan bajo control de versiones.",
+    "dotnet": "La edición anterior de Memories para Windows usaba WPF para las fotos y LiteDB para el índice de fechas. El sincronizador también usaba .NET.",
+    "scripting": "local-ci prepara los ejecutores con PowerShell en Windows y scripts de shell en macOS. Cada script usa las herramientas de servicios y paquetes de su sistema.",
+    "docker": "Un sincronizador anterior de Memories se ejecutaba en Docker junto al archivo del NAS. El contenedor agrupaba el entorno y sus dependencias.",
+    "service-worker": "Consdr guarda la calculadora en caché con un service worker. El navegador puede reabrir una versión ya cargada sin conexión.",
+    "opendata": "МедПоиск usa coordenadas de distritos y estaciones de Wikidata. El mapa con datos de OpenStreetMap muestra las farmacias cerca de esos puntos."
   }
 }

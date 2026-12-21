@@ -83,7 +83,7 @@ names and alternatives across locales. Use semantic headings and a stacked
 layout that wraps at narrow widths. Keep project architecture links available
 so visitors can find details and dependencies for each product.
 
-- [ ] ENG-01: Publish the Engineering technology catalog in all 9 languages.
+- [x] ENG-01: Publish the Engineering technology catalog in all 9 languages.
       Check locale parity, verify public product examples and compare the rendered
       English and Russian pages on desktop and mobile.
 - [ ] ENG-02: Reconcile the catalog with direct dependencies and tools across
@@ -95,8 +95,14 @@ files are implemented in the [catalog PR](https://github.com/workbench-soft/work
 The local build passed. Chrome verified the English page at 1365 px and the
 Russian page at 360 px. Each had 41 entries, four keyboard-operated groups,
 working project links, and no overflow or catalog axe-core violations.
-ENG-01 still needs deployment evidence. ENG-02 tracks coverage across
-remaining project libraries and live acceptance.
+[Pages](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/50917902950)
+and the [browser checks](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/50917902861)
+passed for `07b3b465`.
+The second catalog slice adds native Android components, desktop frameworks,
+browser tools, specialist APIs and delivery utilities audited against public
+architecture records. ENG-02 remains open for the remaining direct dependency
+review. Some manifest entries still need a sourced product use or a practical
+alternative before they can be described in the catalog.
 
 ### 2026-11-15 First version
 

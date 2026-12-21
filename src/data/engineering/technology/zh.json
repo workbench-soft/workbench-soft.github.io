@@ -48,6 +48,27 @@
     "ffmpeg": "Memories 提取视频帧，让视频可以和照片一起搜索。FFmpeg 为 Rust 媒体流程提供统一的定位和解码接口。",
     "workmanager": "Lumiere Player 用 WorkManager 在界面关闭后扫描媒体目录。Android 可以安排任务并在条件满足时执行。",
     "releases": "WBS Updater 从 GitHub Releases 查找新的 APK 和更新说明。发布标签将下载和版本记录关联到构建所用的代码。",
-    "tract": "Memories 在 NAS 上按人物整理照片。Rust 模块通过 tract 运行人脸检测和比较模型，处理在照片库所在的设备上完成。"
+    "tract": "Memories 在 NAS 上按人物整理照片。Rust 模块通过 tract 运行人脸检测和比较模型，处理在照片库所在的设备上完成。",
+    "camerax": "Shuttrix 用 CameraX 管理预览和拍摄，用 Camera2 访问传感器设置以实现手动曝光。",
+    "opencv": "Shuttrix 用 OpenCV 拼接全景并对齐对焦序列。两项功能共用图像配准能力。",
+    "mlkit": "Shuttrix 用 ML Kit 扫描二维码并识别肖像主体。移动端自带的检测功能可在设备上完成这两项任务。",
+    "vlc": "Lumiere Player 用 libVLC 播放音乐和视频并浏览 SMB 共享。同一个库同时处理解码和本地网络访问。",
+    "media3": "Lumiere Player 用 Media3 管理音乐会话。Android 把播放连接到锁屏控件和蓝牙按键。",
+    "preact": "Workbench Games 用 Preact 渲染大厅、游戏和聊天。交互房间可使用类似 React 的组件，同时保持运行时轻量。",
+    "chrome-extensions": "Site Sources 用 Chrome 扩展 API 收集资源并把归档交给下载功能。fflate 在扩展内生成 ZIP。",
+    "vscode": "Open in Remote Repo 用 VS Code API 注册命令和菜单。esbuild 把链接逻辑打包成一个文件供扩展加载。",
+    "fzf": "git-aliases 用 fzf 从终端输出中选择分支或工作树。模糊搜索在终端内缩小候选范围。",
+    "dependency-updates": "共享 CI 处理 Dependabot 的依赖更新。独立的拉取请求把版本变更关联到锁文件差异和检查结果。",
+    "skia": "Sky Altar 用 Skia 绘制星图，用 Astronomy Engine 计算位置。绘制和天文计算可以独立演进。",
+    "compose": "SongCatcher 用 Compose 构建 Android 界面。声明式组件根据应用状态显示识别进度或新结果。",
+    "song-apis": "SongCatcher 通过不同服务识别歌曲并查询曲目信息和歌词。每个服务提供结果的一部分。",
+    "win32": "Langflip 通过 Win32 键盘挂钩捕获其他应用处于前台时的快捷键。原生接口把键盘布局切换连接到系统输入事件。",
+    "node": "disk-reorg 在 Node.js 上运行文件清点和移动命令。同一套脚本可访问多种桌面系统的文件。",
+    "agents": "Workbench Soft 用共享技能组织编码代理完成仓库任务。MCP 统一接入工具，技能规则纳入版本管理。",
+    "dotnet": "早期的 Windows 版 Memories 用 WPF 显示照片，并用 LiteDB 保存日期索引。配套同步程序也运行于 .NET。",
+    "scripting": "local-ci 在 Windows 用 PowerShell，在 macOS 用 shell 脚本安装构建工具。各脚本可调用系统自带的服务和包管理工具。",
+    "docker": "早期的 Memories 同步程序在 NAS 照片库旁的 Docker 容器中运行。容器将运行环境和依赖打包在一起。",
+    "service-worker": "Consdr 使用 Service Worker 缓存计算器。浏览器可以在离线时重新打开已加载的版本。",
+    "opendata": "МедПоиск 从 Wikidata 获取地区和车站坐标。基于 OpenStreetMap 数据的地图展示这些地标附近的药店。"
   }
 }

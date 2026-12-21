@@ -48,6 +48,27 @@
     "ffmpeg": "Memories henter videobilder som kan søkes sammen med fotografier. FFmpeg gir Rust-koden ett grensesnitt for spoling og dekoding i flere formater.",
     "workmanager": "Lumiere Player bruker WorkManager til å skanne mediemapper når skjermen er lukket. Android planlegger og kjører oppgaven når vilkårene er oppfylt.",
     "releases": "WBS Updater finner nye APK-filer og notater i GitHub Releases. Taggen kobler nedlasting og versjonshistorikk til kildekoden.",
-    "tract": "Memories grupperer fotografier etter person på NAS-en. Rust-motoren bruker tract til å kjøre modeller for gjenkjenning og sammenligning ved fotoarkivet."
+    "tract": "Memories grupperer fotografier etter person på NAS-en. Rust-motoren bruker tract til å kjøre modeller for gjenkjenning og sammenligning ved fotoarkivet.",
+    "camerax": "Shuttrix bruker CameraX til forhåndsvisning og opptak. Camera2 gir manuell styring av eksponeringen.",
+    "opencv": "Shuttrix setter sammen panoramaer og justerer fokusserier med OpenCV. Begge funksjonene bruker verktøy for bildejustering.",
+    "mlkit": "Shuttrix finner QR-koder og portrettmotiver med ML Kit. Ferdige mobilmodeller kjører begge oppgavene på telefonen.",
+    "vlc": "Lumiere Player bruker libVLC til lyd, video og SMB-mapper. Ett bibliotek håndterer dekoding og tilgang på lokalnettet.",
+    "media3": "Lumiere Player bruker Media3 til musikkøkten. Android kobler avspillingen til låseskjermen og Bluetooth-knappene.",
+    "preact": "Workbench Games tegner lobby, spill og chat med Preact. Interaktive rom får React-lignende komponenter med en liten kjøretid.",
+    "chrome-extensions": "Site Sources samler ressurser med Chrome-utvidelsens API og sender arkivet til nedlastinger. fflate lager ZIP-filen i utvidelsen.",
+    "vscode": "Open in Remote Repo registrerer kommandoer og menyer med VS Code-API-et. esbuild samler lenkelogikken i én fil for aktivering.",
+    "fzf": "git-aliases bruker fzf til å velge gren eller arbeidstre. Fleksibelt søk filtrerer listen i terminalen.",
+    "dependency-updates": "Felles CI behandler Dependabot-oppdateringer. Egne PR-er kobler hver versjonsendring til endringen i låsefilen og kontrollene.",
+    "skia": "Sky Altar tegner stjernekartet med Skia og beregner posisjoner med Astronomy Engine. Tegning og astronomiske beregninger kan utvikles hver for seg.",
+    "compose": "SongCatcher bruker Compose til Android-skjermene. Deklarative komponenter viser gjenkjenningsstatus og nye treff fra appens tilstand.",
+    "song-apis": "SongCatcher identifiserer låten og slår opp sporinfo og tekst i egne tjenester. Hver tjeneste dekker en del av resultatet.",
+    "win32": "Langflip bruker Win32 til å fange hurtigtasten mens et annet program er aktivt. Systemets tastaturhendelser styrer byttet av oppsett.",
+    "node": "disk-reorg bruker Node.js til å kartlegge og flytte filer. De samme skriptene får tilgang til filer på flere skrivebordssystemer.",
+    "agents": "Workbench Soft løser repooppgaver med agenter og delte ferdigheter. MCP kobler til verktøy, mens reglene ligger i versjonskontrollen.",
+    "dotnet": "Den tidligere Windows-utgaven av Memories brukte WPF til bildevinduet og LiteDB til datoindeksen. Synkroniseringen kjørte også på .NET.",
+    "scripting": "local-ci setter opp byggverktøy med PowerShell i Windows og skallskript på macOS. Hvert skript bruker systemets pakke- og tjenesteverktøy.",
+    "docker": "En tidligere Memories-synkronisering kjørte i Docker ved fotoarkivet på NAS-en. Containeren samlet kjøretid og avhengigheter.",
+    "service-worker": "Consdr mellomlagrer kalkulatoren med en service worker. Nettleseren kan åpne en versjon den har lastet tidligere uten nett.",
+    "opendata": "МедПоиск henter koordinater for bydeler og stasjoner fra Wikidata. Kartet basert på OpenStreetMap viser apotek ved disse stedene."
   }
 }

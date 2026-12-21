@@ -1,6 +1,55 @@
 {
   "platforms": [
     {
+      "id": "preact",
+      "name": "Preact",
+      "alternatives": ["React", "Solid"],
+      "project": "games",
+      "product": "Workbench Games"
+    },
+    {
+      "id": "chrome-extensions",
+      "name": "Chrome Extensions API, fflate",
+      "alternatives": ["Firefox WebExtensions", "JSZip"],
+      "project": "site-sources",
+      "product": "Site Sources"
+    },
+    {
+      "id": "vscode",
+      "name": "VS Code API, esbuild",
+      "alternatives": ["JetBrains Platform SDK", "Rollup"],
+      "project": "open-in-remote-repo",
+      "product": "Open in Remote Repo"
+    },
+    {
+      "id": "compose",
+      "name": "Jetpack Compose",
+      "alternatives": ["Android Views", "Flutter"],
+      "project": "songcatcher",
+      "product": "SongCatcher"
+    },
+    {
+      "id": "win32",
+      "name": "Win32",
+      "alternatives": ["Windows App SDK", "AutoHotkey"],
+      "project": "langflip",
+      "product": "Langflip"
+    },
+    {
+      "id": "dotnet",
+      "name": ".NET, WPF, LiteDB",
+      "alternatives": ["WinUI 3 and SQLite", "Tauri"],
+      "project": "memories-windows",
+      "product": "Memories for Windows"
+    },
+    {
+      "id": "service-worker",
+      "name": "Service Worker, Cache Storage",
+      "alternatives": ["Workbox", "native app cache"],
+      "project": "consdr",
+      "product": "Consdr"
+    },
+    {
       "id": "workmanager",
       "name": "Android WorkManager",
       "alternatives": ["JobScheduler", "AlarmManager"],
@@ -159,9 +208,65 @@
   ],
   "media": [
     {
+      "id": "camerax",
+      "name": "CameraX, Camera2",
+      "alternatives": ["Camera2 alone", "AVFoundation on iOS"],
+      "project": "shuttrix",
+      "product": "Shuttrix"
+    },
+    {
+      "id": "opencv",
+      "name": "OpenCV",
+      "alternatives": ["Halide", "Core Image"],
+      "project": "shuttrix",
+      "product": "Shuttrix"
+    },
+    {
+      "id": "mlkit",
+      "name": "Google ML Kit",
+      "alternatives": ["ZXing", "Vision"],
+      "project": "shuttrix",
+      "product": "Shuttrix"
+    },
+    {
+      "id": "vlc",
+      "name": "libVLC, SMB",
+      "alternatives": ["Media3 ExoPlayer and jcifs-ng", "mpv"],
+      "project": "lumiere-player",
+      "product": "Lumiere Player"
+    },
+    {
+      "id": "media3",
+      "name": "AndroidX Media3",
+      "alternatives": ["MediaSessionCompat", "direct MediaSession API"],
+      "project": "lumiere-player",
+      "product": "Lumiere Player"
+    },
+    {
+      "id": "skia",
+      "name": "React Native Skia, Astronomy Engine",
+      "alternatives": ["SVG", "Swiss Ephemeris"],
+      "project": "skyaltar",
+      "product": "Sky Altar"
+    },
+    {
+      "id": "song-apis",
+      "name": "Shazam, Spotify Web API, LRCLIB",
+      "alternatives": ["AudD", "Apple Music API", "Musixmatch"],
+      "project": "songcatcher",
+      "product": "SongCatcher"
+    },
+    {
+      "id": "opendata",
+      "name": "OpenStreetMap, Wikidata",
+      "alternatives": ["HERE Places", "Google Places"],
+      "project": "medpoisk",
+      "product": "МедПоиск"
+    },
+    {
       "id": "ffmpeg",
       "name": "FFmpeg",
-      "alternatives": ["GStreamer", "Android MediaMetadataRetriever"],
+      "alternatives": ["GStreamer", "PyAV"],
       "project": "memories",
       "product": "Memories"
     },
@@ -237,6 +342,48 @@
     }
   ],
   "operations": [
+    {
+      "id": "fzf",
+      "name": "fzf",
+      "alternatives": ["skim", "gum filter"],
+      "project": "git-aliases",
+      "product": "git-aliases"
+    },
+    {
+      "id": "dependency-updates",
+      "name": "Dependabot",
+      "alternatives": ["Renovate", "Snyk"],
+      "project": "ci",
+      "product": "CI"
+    },
+    {
+      "id": "node",
+      "name": "Node.js",
+      "alternatives": ["Deno", "Bun"],
+      "project": "disk-reorg",
+      "product": "disk-reorg"
+    },
+    {
+      "id": "agents",
+      "name": "Claude Code, Codex, MCP",
+      "alternatives": ["GitHub Copilot CLI", "OpenCode"],
+      "project": "agent-skills",
+      "product": "Agent Skills"
+    },
+    {
+      "id": "scripting",
+      "name": "PowerShell, Bash",
+      "alternatives": ["Python", "Go"],
+      "project": "local-ci",
+      "product": "local-ci"
+    },
+    {
+      "id": "docker",
+      "name": "Docker",
+      "alternatives": ["Podman", "native service"],
+      "project": "memories-windows",
+      "product": "Memories for Windows"
+    },
     {
       "id": "releases",
       "name": "GitHub Releases",

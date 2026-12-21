@@ -48,6 +48,27 @@
     "ffmpeg": "Memories extrait des images des vidéos pour les rendre recherchables avec les photos. FFmpeg donne au traitement Rust une interface pour naviguer et décoder divers formats.",
     "workmanager": "Lumiere Player analyse les dossiers avec WorkManager lorsque son écran est fermé. Android planifie le travail et le lance quand les conditions le permettent.",
     "releases": "WBS Updater lit les nouveaux APK et les notes dans GitHub Releases. Le tag relie le téléchargement et l’historique à la version du code compilée.",
-    "tract": "Memories regroupe les photos par personne sur le NAS. Le moteur Rust utilise tract pour exécuter les modèles de détection et de comparaison près des photos."
+    "tract": "Memories regroupe les photos par personne sur le NAS. Le moteur Rust utilise tract pour exécuter les modèles de détection et de comparaison près des photos.",
+    "camerax": "Shuttrix utilise CameraX pour l’aperçu et la capture. Camera2 donne accès aux réglages manuels d’exposition.",
+    "opencv": "Shuttrix assemble les panoramas et aligne les piles de mise au point avec OpenCV. Les deux fonctions réutilisent les outils d’alignement d’images.",
+    "mlkit": "Shuttrix repère les QR codes et les sujets de portrait avec ML Kit. Les détecteurs mobiles traitent les deux tâches sur l’appareil.",
+    "vlc": "Lumiere Player lit la musique et les vidéos via libVLC et parcourt les partages SMB. Une bibliothèque couvre le décodage et l’accès réseau.",
+    "media3": "Lumiere Player gère sa session musicale avec Media3. Android relie la lecture aux commandes de l’écran verrouillé et aux boutons Bluetooth.",
+    "preact": "Workbench Games affiche le salon, les jeux et le chat avec Preact. Les composants de style React conviennent à une salle interactive avec un petit moteur.",
+    "chrome-extensions": "Site Sources récupère les ressources via l’API d’extension Chrome et confie l’archive aux téléchargements. fflate crée le ZIP dans l’extension.",
+    "vscode": "Open in Remote Repo inscrit ses commandes et menus via l’API VS Code. esbuild assemble la logique des liens dans un fichier pour l’activation.",
+    "fzf": "git-aliases utilise fzf pour choisir une branche ou un arbre de travail. La recherche approximative réduit la liste dans le terminal.",
+    "dependency-updates": "La CI commune traite les mises à jour de Dependabot. Chaque PR lie le changement de version au fichier verrou et aux contrôles.",
+    "skia": "Sky Altar dessine la carte du ciel avec Skia et calcule les positions avec Astronomy Engine. Le rendu et les calculs évoluent séparément.",
+    "compose": "SongCatcher utilise Compose pour ses écrans Android. Les composants déclaratifs affichent l’avancement ou un nouveau résultat d’après l’état de l’application.",
+    "song-apis": "SongCatcher reconnaît le morceau puis consulte des services distincts pour les informations et les paroles. Chaque service fournit une partie du résultat.",
+    "win32": "Langflip détecte le raccourci avec Win32 même dans une autre application. L’API native relie le changement de disposition aux événements clavier utiles.",
+    "node": "disk-reorg exécute son inventaire et ses déplacements de fichiers avec Node.js. Les mêmes scripts accèdent aux fichiers sur plusieurs systèmes de bureau.",
+    "agents": "Workbench Soft confie des tâches de dépôt à des agents avec des consignes communes. MCP relie les outils et les consignes restent versionnées.",
+    "dotnet": "L’ancienne édition de Memories pour Windows utilisait WPF pour les photos et LiteDB pour l’index des dates. L’outil de synchronisation utilisait aussi .NET.",
+    "scripting": "local-ci prépare les runners avec PowerShell sous Windows et des scripts shell sous macOS. Chaque script appelle les outils système et les gestionnaires de paquets locaux.",
+    "docker": "Un ancien service de synchronisation Memories tournait dans Docker près des photos sur le NAS. Le conteneur regroupait le moteur et ses dépendances.",
+    "service-worker": "Consdr met le calculateur en cache via un service worker. Le navigateur peut rouvrir une version déjà chargée sans réseau.",
+    "opendata": "МедПоиск tire de Wikidata les coordonnées des quartiers et des stations. La carte issue d’OpenStreetMap affiche les pharmacies autour de ces repères."
   }
 }
