@@ -227,6 +227,8 @@ Spec: [workbench-soft-site](../specs/workbench-soft-site.md).
 - **Numbers** lines of code, source files, functions, types, tests, modules, files under 100 lines, the median file, specs, doc pages, commits and merged PRs in 30 days, and lines per language.
 - **Limits** without the `CODE_STATS_TOKEN` secret the build skips the count and the numbers stay hidden, the hero lines of code too. A local build without `src/data/code-stats.json` hides the numbers.
 
+The technology catalog groups product frameworks, data services, media libraries and delivery tools. Each entry explains its use and why it fits. It names other options and links to a project with more context. The catalog is available in all 9 site languages.
+
 Spec: [engineering](../specs/engineering.md).
 
 ## Services

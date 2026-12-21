@@ -1,5 +1,6 @@
 ---
 import EngineeringStats from "./EngineeringStats.astro";
+import EngineeringTechnology from "./EngineeringTechnology.astro";
 import RunnerCallout from "./RunnerCallout.astro";
 import { engineeringIn } from "../data/engineering";
 import { langOf } from "../i18n/locales";
@@ -38,6 +39,7 @@ const t = engineeringIn(lang);
         <tbody>{t.stack.rows.map(([job, pick]) => <tr><td>{job}</td><td>{pick}</td></tr>)}</tbody>
       </table>
     </div>
+    <EngineeringTechnology />
   </div>
 </section>
 
