@@ -13,6 +13,8 @@
 - **Access** the count reads private repos with the repo secret
   `CODE_STATS_TOKEN`. Without it, the build skips the count and the site
   hides the numbers, since the public repos alone undercount.
+- **Technology catalog** visitors can see what each technology does in a
+  product or studio workflow, why it fits and what else could do the job.
 
 ## What it does for the person
 
@@ -60,6 +62,36 @@ comments and strings for code.
   numbers. `mise run code-stats` writes the file with the `gh` login.
 
 ## Changes
+
+### 2026-12-22 Technology choices
+
+The existing stack table names default tools by job. Visitors need product
+examples and the trade-offs behind those defaults. They also need to see
+specialist libraries and services that sit outside the default stack.
+
+Add a grouped catalog immediately after the stack table in `#engineering`.
+Each entry names a tool or a set of tools that work together. Give a concrete
+use, a reason tied to that use and plausible alternatives. Alternatives describe
+options for the same job. Treat a past evaluation as fact only when documented.
+Use project architecture pages, tracked manifests and official product docs as
+evidence. Cover internal tooling through public use cases, such as Archon on a
+phone and Bitwarden for release automation.
+
+Render the content at build time in the existing Engineering section. Keep
+localized use and reasoning in 9 catalogs keyed by technology. Share product
+names and alternatives across locales. Use semantic headings and a stacked
+layout that wraps at narrow widths. Keep project architecture links available
+so visitors can find details and dependencies for each product.
+
+- [ ] ENG-01: Publish the Engineering technology catalog in all 9 languages.
+      Check locale parity, verify public product examples and compare the rendered
+      English and Russian pages on desktop and mobile.
+- [ ] ENG-02: Reconcile the catalog with direct dependencies and tools across
+      the public portfolio. Record any entries that still need a documented use,
+      reason or alternative. Check the live Engineering section after publication.
+
+Baseline: `9b66f6cf`. Next: ENG-01, starting with platform, product and
+infrastructure choices. ENG-02 tracks dependency coverage and live acceptance.
 
 ### 2026-11-15 First version
 
