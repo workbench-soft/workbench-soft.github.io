@@ -1,0 +1,10 @@
+---
+import CatalogPage from '../../../../components/design-system/CatalogPage.astro';
+import { catalogPaths } from '../../../../data/design-system/catalog';
+
+export function getStaticPaths() {
+  return catalogPaths.map((page) => ({ params: { entry: page.route }, props: { page } }));
+}
+---
+
+<CatalogPage lang="en" page={Astro.props.page} />

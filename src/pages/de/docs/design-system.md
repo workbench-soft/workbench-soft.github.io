@@ -8,6 +8,8 @@ description: Gemeinsame Regeln, Tokens und Komponenten für Web, Android, iOS, T
 
 Die Apps von Workbench Soft verwenden dieselben Regeln für Abstände, Typografie, Farben, Berührungsziele und Komponenten.
 
+[Designkatalog durchsuchen](/de/docs/design-system/catalog/)
+
 ## Bausteine
 
 - **Regeln.** Unabhängige Bedienelemente haben mindestens 8 px Abstand. Berührungsziele messen 44 px, unter Android 48 dp. Sichtbarer Tastaturfokus, Kontrast nach WCAG 2.2 AA und Platz für lange Übersetzungen und große Schrift gehören dazu.
@@ -16,7 +18,7 @@ Die Apps von Workbench Soft verwenden dieselben Regeln für Abstände, Typografi
 - **Leitfaden.** Er erklärt die Wahl von Komponenten, Containern, Tokens und Größen. Der Abstand wächst, wenn Elemente weniger eng zusammengehören. Modale Dialoge sind für Entscheidungen gedacht, die den nächsten Schritt blockieren.
 - **Generatoren.** Sie erzeugen CSS-Variablen, TypeScript-Konstanten, Android-Ressourcen in dp und sp sowie Kotlin- und Swift-Konstanten mit Quellrevision und Prüfsumme.
 
-Der Generator erstellt jetzt einen versionierten Datensatz für den öffentlichen Katalog. Er enthält Token-Werte, Hinweise zur Barrierefreiheit, den Plattformstatus je Variante und die veröffentlichte React-API. Die Katalogseiten sind in Arbeit.
+Der Generator erstellt jetzt einen versionierten Datensatz für den öffentlichen Katalog. Er enthält Token-Werte, Hinweise zur Barrierefreiheit, den Plattformstatus je Variante und die veröffentlichte React-API.
 
 ## Einbindung in Apps
 

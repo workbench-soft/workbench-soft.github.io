@@ -8,6 +8,8 @@ description: Des règles, des jetons et des composants communs pour le Web, Andr
 
 Les applications Workbench Soft partagent les règles d’espacement, de typographie, de couleur, de zones tactiles et de comportement des composants.
 
+[Parcourir le catalogue du système de design](/fr/docs/design-system/catalog/)
+
 ## Les éléments du système
 
 - **Règles.** Les commandes indépendantes gardent au moins 8 px d’écart. Les zones tactiles mesurent 44 px, ou 48 dp sur Android. Le focus clavier reste visible, le contraste suit WCAG 2.2 AA et la mise en page accueille les traductions longues et les grands caractères.
@@ -16,7 +18,7 @@ Les applications Workbench Soft partagent les règles d’espacement, de typogra
 - **Guide.** Il explique le choix des composants, des conteneurs, des jetons et des tailles. On espace davantage les éléments moins liés. Un dialogue modal sert aux décisions qui empêchent de poursuivre.
 - **Générateurs.** Ils produisent les variables CSS, les constantes TypeScript, les ressources Android en dp et sp et les constantes Kotlin et Swift. Chaque sortie contient une révision source et une somme de contrôle.
 
-Le générateur produit désormais un instantané versionné pour le catalogue public. Il contient les valeurs des jetons, les recommandations d’accessibilité, le statut de chaque variante par plateforme et l’API React publiée. Les pages du catalogue sont en cours de développement.
+Le générateur produit désormais un instantané versionné pour le catalogue public. Il contient les valeurs des jetons, les recommandations d’accessibilité, le statut de chaque variante par plateforme et l’API React publiée.
 
 ## Intégrer le système
 

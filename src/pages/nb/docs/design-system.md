@@ -8,6 +8,8 @@ description: Felles regler, designtokener og komponenter for nett, Android, iOS,
 
 Workbench Soft-appene deler regler for avstand, typografi, farger, trykkflater og komponentenes oppførsel.
 
+[Bla i designkatalogen](/nb/docs/design-system/catalog/)
+
 ## Delene i systemet
 
 - **Regler.** Uavhengige kontroller har minst 8 px mellomrom. Trykkflater måler 44 px, eller 48 dp på Android. Tastaturfokus skal synes, kontrasten følger WCAG 2.2 AA og oppsettet gir plass til lange oversettelser og stor skrift.
@@ -16,7 +18,7 @@ Workbench Soft-appene deler regler for avstand, typografi, farger, trykkflater o
 - **Veiledning.** Den forklarer valget av komponenter, beholdere, tokener og størrelser. Avstanden øker mellom elementer med svakere sammenheng. En modal dialog brukes når en beslutning må tas før neste trinn.
 - **Generatorer.** De lager CSS-variabler, TypeScript-konstanter, Android-ressurser i dp og sp og konstanter for Kotlin og Swift. Hver fil inneholder kilderevisjon og kontrollsum.
 
-Generatoren lager nå et versjonert øyeblikksbilde for den offentlige katalogen. Det inneholder tokenverdier, råd om tilgjengelighet, plattformstatus for hver variant og det publiserte React-API-et. Katalogsidene er under utvikling.
+Generatoren lager nå et versjonert øyeblikksbilde for den offentlige katalogen. Det inneholder tokenverdier, råd om tilgjengelighet, plattformstatus for hver variant og det publiserte React-API-et.
 
 ## Slik kobler apper til systemet
 

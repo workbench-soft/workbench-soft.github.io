@@ -8,6 +8,8 @@ description: Reglas, tokens y componentes comunes para la web, Android, iOS, TV 
 
 Las aplicaciones de Workbench Soft comparten reglas de espaciado, tipografía, color, zonas táctiles y comportamiento de los componentes.
 
+[Explorar el catálogo de diseño](/es/docs/design-system/catalog/)
+
 ## Qué incluye
 
 - **Reglas.** Los controles independientes guardan al menos 8 px de separación. Las zonas táctiles miden 44 px, o 48 dp en Android. El foco del teclado debe verse, el contraste sigue WCAG 2.2 AA y el diseño admite traducciones largas y texto grande.
@@ -16,7 +18,7 @@ Las aplicaciones de Workbench Soft comparten reglas de espaciado, tipografía, c
 - **Guía.** Explica cómo elegir componentes, contenedores, tokens y tamaños. Los elementos menos relacionados llevan más separación. Los cuadros modales se reservan para decisiones que impiden seguir.
 - **Generadores.** Producen variables CSS, constantes TypeScript, recursos Android en dp y sp, y constantes Kotlin y Swift. Cada salida indica la revisión de origen y una suma de comprobación.
 
-El generador ya produce una instantánea versionada para el catálogo público. Incluye valores de tokens, pautas de accesibilidad, el estado de cada variante por plataforma y la API publicada de React. Las páginas del catálogo siguen en desarrollo.
+El generador ya produce una instantánea versionada para el catálogo público. Incluye valores de tokens, pautas de accesibilidad, el estado de cada variante por plataforma y la API publicada de React.
 
 ## Cómo se integra
 

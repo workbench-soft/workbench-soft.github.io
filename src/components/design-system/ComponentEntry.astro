@@ -1,0 +1,72 @@
+---
+import { catalog, entryHref, type Component } from '../../data/design-system/catalog';
+import { catalogLabels } from '../../data/design-system/labels';
+import type { Lang } from '../../i18n/locales';
+
+interface Props {
+  entry: Component;
+  lang: Lang;
+}
+const { entry, lang } = Astro.props;
+const { variants, references, api, examples, planned, implemented, verified, lifecycle, states } = catalogLabels(lang);
+const status = { planned, implemented, verified };
+---
+
+<p lang="en">{entry.purpose}</p>
+<dl>
+  <dt>{lifecycle}</dt>
+  <dd><code>{entry.lifecycle}</code></dd>
+  <dt>{states}</dt>
+  <dd><code>{entry.states.join(', ')}</code></dd>
+</dl>
+
+{entry.sections.map(({ title, items }) => (
+  <section lang="en">
+    <h2>{title}</h2>
+    <dl>{items.map((item) => <><dt>{item.title}</dt><dd>{item.body}</dd></>)}</dl>
+  </section>
+))}
+<section>
+  <h2>{variants}</h2>
+  {entry.variants.map((variant) => (
+    <section>
+      <h3><code>{variant.id}</code></h3>
+      <p lang="en">{variant.purpose}</p>
+      <dl>{variant.platforms.map((platform) => (
+        <><dt><code>{platform.platform}</code></dt><dd>{status[platform.status]}</dd></>
+      ))}</dl>
+      {variant.tokenRoles.length > 0 && (
+        <ul>{variant.tokenRoles.map((id) => <li><a href={entryHref(lang, id)}><code>{id}</code></a></li>)}</ul>
+      )}
+    </section>
+  ))}
+</section>
+{entry.links.length > 0 && (
+  <section>
+    <h2>{references}</h2>
+    <ul>{entry.links.map(({ id, relation }) => (
+      <li><a href={entryHref(lang, id)}><code>{id}</code></a> <span lang="en">({relation})</span></li>
+    ))}</ul>
+  </section>
+)}
+{entry.react.length > 0 && (
+  <section>
+    <h2>{api}</h2>
+    <p><code>{catalog.reactPackage.name}@{catalog.reactPackage.version}</code></p>
+    {entry.react.map((module) => (
+      <section>
+        <h3><code>{module.importPaths.at(-1)}</code></h3>
+        {module.exports.map(({ signatures }) => <pre><code>{signatures.join('\n')}</code></pre>)}
+        <h4>{examples}</h4>
+        {module.examples.map((example) => <pre><code>{example}</code></pre>)}
+      </section>
+    ))}
+  </section>
+)}
+
+<style>
+  dt { font-weight: 600; }
+  dd { margin-inline-start: 1em; margin-block-end: 0.5em; white-space: pre-line; }
+  h3, dd { overflow-wrap: anywhere; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+</style>

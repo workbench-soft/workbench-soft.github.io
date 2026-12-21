@@ -12,6 +12,7 @@
     "**/pnpm-lock.yaml",
     "apps/games/worker/worker-configuration.d.ts",
     "/design/",
+    "src/data/design-system/vendor/*.json",
     "/langflip/",
     "/media-organizer/",
     "/memories-mobile/",

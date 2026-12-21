@@ -2,6 +2,14 @@
 
 The features of <https://workbench-soft.com>. The Memories site and the Langflip page have their own folders.
 
+## Design catalog
+
+Browse component contracts, variant support by platform, React API examples
+and token values from the reviewed design snapshot. The catalog has direct
+links in all nine site languages.
+
+Guide: [Design system catalog](https://workbench-soft.com/docs/design-system/catalog/).
+
 ## Kinetic local mission reset
 
 Reset mission in the bottom-right corner restores the starting design and
