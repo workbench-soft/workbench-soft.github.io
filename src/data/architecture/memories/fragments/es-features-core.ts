@@ -6,7 +6,7 @@ const core: Arch['features'] = {
   Today:
     'Una consulta a una tabla de fotos por día encuentra cada año con fotos en esta fecha. Unos disparadores mantienen esa tabla, así no se leen las filas de archivos.',
   Trips:
-    'La app recorta las rachas de días en el extranjero a partir de los recuentos por día. El enlace del viaje abre las fotos del primer al último día. Añade una residencia anterior y sus fechas en Ajustes, Hogar. Memories usa esa residencia para detectar los viajes de ese periodo.',
+    'La app recorta las rachas de días en el extranjero a partir de los recuentos por día. El enlace del viaje abre las fotos del primer al último día. Añade una residencia anterior y sus fechas en Ajustes, Hogar. Memories usa esa residencia para detectar los viajes de ese periodo. La aplicación busca en la base de lugares sin conexión y usa la residencia de la fecha de cada foto. Los teléfonos de una misma galería comparten la configuración mediante WebDAV.',
   Photos:
     'FlashList dibuja las teselas en pantalla y una pantalla más allá. Cada tesela muestra la pequeña miniatura EXIF guardada en el móvil.',
   'Filter by place':

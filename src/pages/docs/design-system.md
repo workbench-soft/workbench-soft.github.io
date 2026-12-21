@@ -47,6 +47,8 @@ React Alert implements four variants: info, success, warning and danger. Each ke
 
 Menus, other overlays, navigation, remaining feedback and composed screen patterns remain part of the rollout. Native platform adapters share the interaction and token contracts but require their own acceptance evidence.
 
+The shared Expo Date Picker lets a person choose a date or jump directly to a month or year. It keeps large-text layouts scrollable and preserves the previous value when the picker closes without a selection.
+
 ## Documentation from source
 
 The documentation is designed as one reference for both people and AI agents. It belongs here, inside the Workbench Soft documentation, not on a separate website.

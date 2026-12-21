@@ -6,7 +6,7 @@ const core: Arch['features'] = {
   Today:
     'En spørring mot en tabell med antall bilder per dag finner hvert år med bilder på denne datoen. Utløsere holder tabellen oppdatert, så filradene blir ikke lest.',
   Trips:
-    'Appen skjærer ut rekker av dager i utlandet fra tallene per dag. Turlenken åpner bildene fra første til siste dag. Legg til et tidligere bosted og datoene under Innstillinger, Hjem. Memories bruker dette bostedet til å finne turer i den perioden.',
+    'Appen skjærer ut rekker av dager i utlandet fra tallene per dag. Turlenken åpner bildene fra første til siste dag. Legg til et tidligere bosted og datoene under Innstillinger, Hjem. Memories bruker dette bostedet til å finne turer i den perioden. Appen søker i den lokale stedsdatabasen og bruker bostedet som gjelder på fotodatoen. Telefoner med samme NAS-galleri deler innstillingene via WebDAV.',
   Photos:
     'FlashList tegner rutene på skjermen og én skjerm fram. Hver rute viser det lille EXIF-miniatyrbildet fra hurtiglageret på telefonen.',
   'Filter by place':
