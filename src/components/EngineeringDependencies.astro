@@ -1,0 +1,52 @@
+---
+import { dependencyCopy } from "../data/engineering/dependencies/copy";
+import manifestIndex from "../data/engineering/dependencies/manifest-index.json";
+import { projectsIn } from "../i18n";
+import { langOf, tags } from "../i18n/locales";
+
+const lang = langOf(Astro.currentLocale);
+const copy = dependencyCopy[lang];
+const projects = new Map(projectsIn(lang).map(({ id, name }) => [id, name]));
+projects.set("paint", "Paint");
+projects.set("studio", copy.studio);
+const date = new Intl.DateTimeFormat(tags[lang], { dateStyle: "medium", timeZone: "UTC" })
+  .format(new Date(manifestIndex.date));
+---
+
+<details class="dependencies" id="engineering-dependencies">
+  <summary>{copy.title}</summary>
+  <p><time datetime={manifestIndex.date}>{date}</time> · {copy.lead}</p>
+  <a href="#engineering-technologies">{copy.choices}</a>
+  {manifestIndex.projects.map(({ id, packages }) => (
+    <details>
+      <summary>{projects.get(id) ?? id}</summary>
+      <ul>
+        {packages.map((name) => <li><code>{name}</code></li>)}
+      </ul>
+    </details>
+  ))}
+</details>
+
+<style>
+  .dependencies { margin-block-start: var(--wbs-spacing-xl); }
+  .dependencies > summary { font-weight: 600; }
+  details { border-block-end: 1px solid var(--line); }
+  summary {
+    min-block-size: var(--wbs-size-control-minimum);
+    padding-block: var(--wbs-spacing-md);
+    cursor: pointer;
+  }
+  summary:focus-visible { outline: var(--wbs-border-focus) solid var(--cyan); }
+  p { color: var(--soft); margin-block: var(--wbs-spacing-sm); }
+  a { color: var(--cyan); text-decoration: underline; }
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--wbs-spacing-sm) var(--wbs-spacing-lg);
+    padding: 0;
+    margin-block: var(--wbs-spacing-sm) var(--wbs-spacing-lg);
+    list-style: none;
+  }
+  li { color: var(--soft); }
+  code { font: var(--wbs-typography-label-size)/var(--wbs-typography-label-line-height) var(--mono); }
+</style>

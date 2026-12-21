@@ -229,6 +229,8 @@ Spec: [workbench-soft-site](../specs/workbench-soft-site.md).
 
 The technology catalog groups product frameworks, data services, media libraries and delivery tools. Each entry explains its use and why it fits. It names other options and links to a project with more context. The catalog is available in all 9 site languages.
 
+Below the technology catalog, open the project library index and choose a project. The dated snapshot lists direct dependencies and development tools declared in available manifests.
+
 Spec: [engineering](../specs/engineering.md).
 
 ## Services

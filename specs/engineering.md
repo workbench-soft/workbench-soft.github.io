@@ -109,6 +109,11 @@ architecture records. ENG-02 remains open for the remaining direct dependency
 review. Some manifest entries still need a sourced product use or a practical
 alternative before they can be described in the catalog.
 
+ENG-03 adds a dated snapshot of 464 declared package and tool names across
+35 project lists. The snapshot reads available npm, Cargo, Gradle, Python,
+Swift and .NET manifests. The main technology catalog holds the reviewed
+use cases, trade-offs and alternatives.
+
 ### 2026-11-15 First version
 
 - **Why** the owner wants the site to present the studio as a strong
