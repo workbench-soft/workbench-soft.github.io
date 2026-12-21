@@ -297,7 +297,7 @@
             ],
             [
               "Personas",
-              "El NAS agrupa las caras por persona, primero las que tienen nombre. Una persona desconocida se puede unir a una con nombre desde su ficha. Una foto o un vídeo puede aparecer en las fichas de varias personas. Revisa las coincidencias dudosas en cada ficha y desasigna varias a la vez. Ajusta el límite de confianza, mantén pulsado para seleccionar un rango y utiliza la barra de desplazamiento para recorrer listas largas. Abre una foto desde Personas. Un marco azul grueso señala a la persona seleccionada. Los marcos discontinuos señalan los demás rostros indexados. Si se conocen, se muestran el nombre y la edad en la fecha de la foto."
+              "El NAS agrupa las caras por persona, primero las que tienen nombre. Una persona desconocida se puede unir a una con nombre desde su ficha. Una foto o un vídeo puede aparecer en las fichas de varias personas. Revisa las coincidencias dudosas en cada ficha y desasigna varias a la vez. Ajusta el límite de confianza, mantén pulsado para seleccionar un rango y utiliza la barra de desplazamiento para recorrer listas largas. Los marcos de caras aparecen en miniaturas y fotos a pantalla completa. Un mismo ajuste los muestra u oculta en ambas vistas. Toca un marco y confirma para quitar una asignación incorrecta."
             ],
             [
               "Diario de una persona",

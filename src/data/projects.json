@@ -173,7 +173,7 @@
           },
           {
             "name": "People",
-            "text": "The NAS groups faces by person, named people first. Merge an unknown face into a named person directly from their card. A photo or video can appear under everyone it matches. Open a person’s card to review uncertain matches and unassign several together. Adjust the confidence cutoff, hold to select a range, and use the scrollbar to jump through long reviews. Open a photo from People to see a thick blue frame around the selected person. Dashed frames mark other indexed faces, with names and ages when available."
+            "text": "The NAS groups faces by person, named people first. Merge an unknown face into a named person directly from their card. A photo or video can appear under everyone it matches. Open a person’s card to review uncertain matches and unassign several together. Adjust the confidence cutoff, hold to select a range, and use the scrollbar to jump through long reviews. Face frames appear on thumbnails and full photos. Show or hide them with one setting across views. Tap a frame and confirm to remove a wrong assignment. Full photos show names and ages when available."
           },
           {
             "name": "Journal about a person",
