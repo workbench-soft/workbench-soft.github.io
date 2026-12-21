@@ -89,6 +89,11 @@ so visitors can find details and dependencies for each product.
 - [ ] ENG-02: Reconcile the catalog with direct dependencies and tools across
       the public portfolio. Record any entries that still need a documented use,
       reason or alternative. Check the live Engineering section after publication.
+- [ ] ENG-03: Add a project library index. List names found in the tracked
+      manifests and catalog files for each sampled project. Show the source date
+      and scope in all 9 languages. Keep the list readable and keyboard accessible
+      at narrow widths. Validate project anchors and show where visitors can read
+      documented examples in the catalog.
 
 Baseline: `9b66f6cf`. Plan: `d786ff1`. The catalog and nine translation
 files are implemented in the [catalog PR](https://github.com/workbench-soft/workbench-soft.github.io/pull/2627).
