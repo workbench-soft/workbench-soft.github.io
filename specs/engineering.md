@@ -89,7 +89,7 @@ so visitors can find details and dependencies for each product.
 - [ ] ENG-02: Reconcile the catalog with direct dependencies and tools across
       the public portfolio. Record any entries that still need a documented use,
       reason or alternative. Check the live Engineering section after publication.
-- [ ] ENG-03: Add a project library index. List names found in the tracked
+- [x] ENG-03: Add a project library index. List names found in the tracked
       manifests and catalog files for each sampled project. Show the source date
       and scope in all 9 languages. Keep the list readable and keyboard accessible
       at narrow widths. Validate project anchors and show where visitors can read
@@ -113,6 +113,20 @@ ENG-03 adds a dated snapshot of 464 declared package and tool names across
 35 project lists. The snapshot reads available npm, Cargo, Gradle, Python,
 Swift and .NET manifests. The main technology catalog holds the reviewed
 use cases, trade-offs and alternatives.
+
+[The additional technology entries](https://github.com/workbench-soft/workbench-soft.github.io/pull/2629)
+and [the library index](https://github.com/workbench-soft/workbench-soft.github.io/pull/2631)
+were published together by [Pages](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/50919749001)
+from `b922c5b3`. [The browser checks](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/50919748908)
+passed. All 9 public routes returned 62 technology entries and the library
+index. Chrome verified keyboard access, the KeepPad dependency list, project
+links, no catalog overflow and no axe-core violations in English at 1365 px
+and Russian at 360 px.
+
+ENG-02 remains open. The snapshot establishes that packages were declared.
+It does not establish each package's use, the reason for choosing it or an
+alternative. The organization register row is pending while its index file
+is claimed by the Consdr design progress work.
 
 ### 2026-11-15 First version
 
