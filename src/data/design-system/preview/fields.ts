@@ -26,6 +26,7 @@ export const fields = [
   'info',
   'warning',
   'danger',
+  'moreActions',
 ] as const;
 
 type LabelsFor<T extends readonly string[]> = { readonly [Key in keyof T]: string };

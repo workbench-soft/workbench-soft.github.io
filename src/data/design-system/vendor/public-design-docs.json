@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "sourceRevision": "6713dce1e05fb2522c47fc84f2627311648ffd78",
+  "sourceRevision": "7abfb94656060a706e7ff59a454d1af8df31041e",
   "reactPackage": {
     "name": "@workbench-soft/web-ui",
-    "version": "0.14.0"
+    "version": "0.19.0"
   },
   "components": [
     {
@@ -2002,6 +2002,557 @@
       ]
     },
     {
+      "id": "menu",
+      "kind": "component",
+      "name": "Menu",
+      "description": "A list of commands opened by a named control.",
+      "purpose": "Make secondary commands available without giving up workspace space.",
+      "lifecycle": "active",
+      "states": [
+        "disabled",
+        "closed",
+        "open"
+      ],
+      "sections": [
+        {
+          "title": "Selection",
+          "items": [
+            {
+              "title": "When to use",
+              "body": "Group commands behind a labeled trigger."
+            },
+            {
+              "title": "Alternatives",
+              "body": "Use Select when the user chooses a value."
+            },
+            {
+              "title": "Composition",
+              "body": "Move lower priority toolbar commands into the menu as space decreases."
+            }
+          ]
+        },
+        {
+          "title": "Anatomy",
+          "items": [
+            {
+              "title": "trigger",
+              "body": "Required: A named button opens the command list."
+            },
+            {
+              "title": "items",
+              "body": "Required: Each item has a localized label and one command."
+            }
+          ]
+        },
+        {
+          "title": "Accessibility",
+          "items": [
+            {
+              "title": "Role",
+              "body": "menu"
+            },
+            {
+              "title": "Accessible name",
+              "body": "The menu takes its name from the trigger."
+            },
+            {
+              "title": "Focus",
+              "body": "Escape returns focus to the trigger. Outside interaction may move focus to another control."
+            },
+            {
+              "title": "Keyboard",
+              "body": "Arrow keys open the menu or move focus.; Enter or Space runs the focused command.; Escape closes the menu."
+            },
+            {
+              "title": "Announcements",
+              "body": "The trigger exposes whether the menu is open."
+            }
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "id": "action",
+          "purpose": "Open commands from a named trigger.",
+          "tokenRoles": [],
+          "platforms": [
+            {
+              "platform": "android",
+              "status": "planned"
+            },
+            {
+              "platform": "desktop",
+              "status": "planned"
+            },
+            {
+              "platform": "game",
+              "status": "planned"
+            },
+            {
+              "platform": "ios",
+              "status": "planned"
+            },
+            {
+              "platform": "react-native",
+              "status": "planned"
+            },
+            {
+              "platform": "tv",
+              "status": "planned"
+            },
+            {
+              "platform": "web",
+              "status": "implemented"
+            }
+          ]
+        },
+        {
+          "id": "context",
+          "purpose": "Open commands for the selected content.",
+          "tokenRoles": [],
+          "platforms": [
+            {
+              "platform": "android",
+              "status": "planned"
+            },
+            {
+              "platform": "desktop",
+              "status": "planned"
+            },
+            {
+              "platform": "game",
+              "status": "planned"
+            },
+            {
+              "platform": "ios",
+              "status": "planned"
+            },
+            {
+              "platform": "react-native",
+              "status": "planned"
+            },
+            {
+              "platform": "tv",
+              "status": "planned"
+            },
+            {
+              "platform": "web",
+              "status": "planned"
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "id": "semantic.border.default",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.border.focus",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.dark.border",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.dark.focus",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.dark.muted",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.dark.raised",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.dark.text",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.light.border",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.light.focus",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.light.muted",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.light.raised",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.light.text",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.lumiereDark.border",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.lumiereDark.focus",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.lumiereDark.muted",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.lumiereDark.raised",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.lumiereDark.text",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.paintDark.border",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.paintDark.focus",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.paintDark.muted",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.paintDark.raised",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.paintDark.text",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.elevation.overlay",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.layout.controlGap",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.radius.control",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.size.controlMinimum",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.spacing.sm",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.typography.label.lineHeight",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.typography.label.size",
+          "relation": "depends-on"
+        },
+        {
+          "id": "button",
+          "relation": "relates-to"
+        },
+        {
+          "id": "select",
+          "relation": "relates-to"
+        }
+      ],
+      "react": [
+        {
+          "importPaths": [
+            "@workbench-soft/web-ui",
+            "@workbench-soft/web-ui/action-menu"
+          ],
+          "exports": [
+            {
+              "name": "ActionMenu",
+              "kind": "value",
+              "signatures": [
+                "export declare function ActionMenu({ label, items, dir, triggerRef, portalContainer, }: ActionMenuProps): ReactElement;"
+              ]
+            },
+            {
+              "name": "ActionMenuItem",
+              "kind": "type",
+              "signatures": [
+                "export type ActionMenuItem = {\n    id: string;\n    label: string;\n    onSelect: () => void;\n    disabled?: boolean;\n};"
+              ]
+            },
+            {
+              "name": "ActionMenuProps",
+              "kind": "type",
+              "signatures": [
+                "export type ActionMenuProps = {\n    label: string;\n    items: readonly ActionMenuItem[];\n    dir?: \"ltr\" | \"rtl\";\n    triggerRef?: Ref<HTMLButtonElement>;\n    portalContainer?: HTMLElement | null;\n};"
+              ]
+            }
+          ],
+          "examples": [
+            "import { ActionMenu } from \"@workbench-soft/web-ui\";\n<ActionMenu\n  label=\"Export options\"\n  items={[{ id: \"png\", label: \"Export PNG\", onSelect: exportPng }]}\n/>;"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "progress",
+      "kind": "component",
+      "name": "Progress",
+      "description": "A labeled indicator for work in progress.",
+      "purpose": "Show how far a running task has progressed or indicate that its duration is unknown.",
+      "lifecycle": "active",
+      "states": [
+        "loading"
+      ],
+      "sections": [
+        {
+          "title": "Selection",
+          "items": [
+            {
+              "title": "When to use",
+              "body": "Show a task that is already running."
+            },
+            {
+              "title": "Alternatives",
+              "body": "Use Alert for a finished outcome or a failure."
+            },
+            {
+              "title": "Composition",
+              "body": "Keep the task label visible and respect reduced motion."
+            }
+          ]
+        },
+        {
+          "title": "Anatomy",
+          "items": [
+            {
+              "title": "label",
+              "body": "Required: A visible label names the running task."
+            },
+            {
+              "title": "indicator",
+              "body": "Required: A native progress element exposes the current state."
+            },
+            {
+              "title": "status",
+              "body": "Optional: An optional description identifies the current step."
+            }
+          ]
+        },
+        {
+          "title": "Accessibility",
+          "items": [
+            {
+              "title": "Role",
+              "body": "progressbar"
+            },
+            {
+              "title": "Accessible name",
+              "body": "Name the native progress element with its visible task label."
+            },
+            {
+              "title": "Focus",
+              "body": "The indicator does not add a tab stop."
+            },
+            {
+              "title": "Keyboard",
+              "body": "No additional keys specified."
+            },
+            {
+              "title": "Announcements",
+              "body": "Expose a known value through the native element and keep optional status text passive."
+            }
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "id": "determinate",
+          "purpose": "Show how much of a known amount of work has finished.",
+          "tokenRoles": [],
+          "platforms": [
+            {
+              "platform": "android",
+              "status": "planned"
+            },
+            {
+              "platform": "desktop",
+              "status": "planned"
+            },
+            {
+              "platform": "game",
+              "status": "planned"
+            },
+            {
+              "platform": "ios",
+              "status": "planned"
+            },
+            {
+              "platform": "react-native",
+              "status": "planned"
+            },
+            {
+              "platform": "tv",
+              "status": "planned"
+            },
+            {
+              "platform": "web",
+              "status": "implemented"
+            }
+          ]
+        },
+        {
+          "id": "indeterminate",
+          "purpose": "Show activity when the amount of work is unknown.",
+          "tokenRoles": [],
+          "platforms": [
+            {
+              "platform": "android",
+              "status": "planned"
+            },
+            {
+              "platform": "desktop",
+              "status": "planned"
+            },
+            {
+              "platform": "game",
+              "status": "planned"
+            },
+            {
+              "platform": "ios",
+              "status": "planned"
+            },
+            {
+              "platform": "react-native",
+              "status": "planned"
+            },
+            {
+              "platform": "tv",
+              "status": "planned"
+            },
+            {
+              "platform": "web",
+              "status": "implemented"
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "id": "semantic.border.default",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.dark.border",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.dark.surface",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.dark.text",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.light.border",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.light.surface",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.light.text",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.lumiereDark.border",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.lumiereDark.surface",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.lumiereDark.text",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.paintDark.border",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.paintDark.surface",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.paintDark.text",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.layout.controlGap",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.motion.slow",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.radius.pill",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.typography.label.lineHeight",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.typography.label.size",
+          "relation": "depends-on"
+        },
+        {
+          "id": "alert",
+          "relation": "relates-to"
+        }
+      ],
+      "react": [
+        {
+          "importPaths": [
+            "@workbench-soft/web-ui",
+            "@workbench-soft/web-ui/progress"
+          ],
+          "exports": [
+            {
+              "name": "Progress",
+              "kind": "value",
+              "signatures": [
+                "export declare function Progress({ label, value, max, id, status }: ProgressProps): ReactElement;"
+              ]
+            },
+            {
+              "name": "ProgressProps",
+              "kind": "type",
+              "signatures": [
+                "export type ProgressProps = {\n    label: string;\n    value: number | null;\n    max?: number;\n    id?: string;\n    status?: string;\n};"
+              ]
+            }
+          ],
+          "examples": [
+            "import { Progress } from \"@workbench-soft/web-ui\";\n<Progress label=\"Uploading photo\" value={42} status=\"42%\" />;\n<Progress label=\"Preparing export\" value={null} />;"
+          ]
+        }
+      ]
+    },
+    {
       "id": "radio-group",
       "kind": "component",
       "name": "Radio group",
@@ -3898,6 +4449,207 @@
           ],
           "examples": [
             "import { TextField } from \"@workbench-soft/web-ui\";\n\n<TextField\n  label=\"Project name\"\n  hint=\"Choose a descriptive name.\"\n  error={nameError}\n  control={{\n    value: name,\n    onChange: (event) => setName(event.target.value),\n    required: true,\n  }}\n/>;"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "toolbar",
+      "kind": "component",
+      "name": "Toolbar",
+      "description": "A persistent group of commands that adapts to available width.",
+      "purpose": "Keep essential commands reachable as workspace space changes.",
+      "lifecycle": "active",
+      "states": [
+        "default",
+        "overflow"
+      ],
+      "sections": [
+        {
+          "title": "Selection",
+          "items": [
+            {
+              "title": "When to use",
+              "body": "Group persistent commands in an editor or player."
+            },
+            {
+              "title": "Alternatives",
+              "body": "Use Tabs to switch among sibling panels."
+            },
+            {
+              "title": "Composition",
+              "body": "List secondary commands by priority. Move required commands to a dedicated surface if the task stays crowded."
+            }
+          ]
+        },
+        {
+          "title": "Anatomy",
+          "items": [
+            {
+              "title": "group",
+              "body": "Required: A named group contains the visible commands."
+            },
+            {
+              "title": "overflow",
+              "body": "Optional: A named action menu contains eligible secondary commands."
+            }
+          ]
+        },
+        {
+          "title": "Accessibility",
+          "items": [
+            {
+              "title": "Role",
+              "body": "group"
+            },
+            {
+              "title": "Accessible name",
+              "body": "Label the group and the overflow trigger."
+            },
+            {
+              "title": "Focus",
+              "body": "Move focus to the overflow trigger if the focused command moves into the menu."
+            },
+            {
+              "title": "Keyboard",
+              "body": "Tab reaches visible commands and the overflow trigger."
+            },
+            {
+              "title": "Announcements",
+              "body": "No additional announcements specified."
+            }
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "id": "contextual",
+          "purpose": "Show commands for the current selection or task.",
+          "tokenRoles": [],
+          "platforms": [
+            {
+              "platform": "android",
+              "status": "planned"
+            },
+            {
+              "platform": "desktop",
+              "status": "planned"
+            },
+            {
+              "platform": "game",
+              "status": "planned"
+            },
+            {
+              "platform": "ios",
+              "status": "planned"
+            },
+            {
+              "platform": "react-native",
+              "status": "planned"
+            },
+            {
+              "platform": "tv",
+              "status": "planned"
+            },
+            {
+              "platform": "web",
+              "status": "planned"
+            }
+          ]
+        },
+        {
+          "id": "standard",
+          "purpose": "Adapt a persistent command group to available width.",
+          "tokenRoles": [],
+          "platforms": [
+            {
+              "platform": "android",
+              "status": "planned"
+            },
+            {
+              "platform": "desktop",
+              "status": "planned"
+            },
+            {
+              "platform": "game",
+              "status": "planned"
+            },
+            {
+              "platform": "ios",
+              "status": "planned"
+            },
+            {
+              "platform": "react-native",
+              "status": "planned"
+            },
+            {
+              "platform": "tv",
+              "status": "planned"
+            },
+            {
+              "platform": "web",
+              "status": "implemented"
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "id": "semantic.border.focus",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.layout.controlGap",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.size.controlMinimum",
+          "relation": "depends-on"
+        },
+        {
+          "id": "button",
+          "relation": "relates-to"
+        },
+        {
+          "id": "menu",
+          "relation": "relates-to"
+        },
+        {
+          "id": "tabs",
+          "relation": "relates-to"
+        }
+      ],
+      "react": [
+        {
+          "importPaths": [
+            "@workbench-soft/web-ui",
+            "@workbench-soft/web-ui/toolbar"
+          ],
+          "exports": [
+            {
+              "name": "Toolbar",
+              "kind": "value",
+              "signatures": [
+                "export declare function Toolbar({ label, overflowLabel, actions, dir }: ToolbarProps): ReactElement;"
+              ]
+            },
+            {
+              "name": "ToolbarAction",
+              "kind": "type",
+              "signatures": [
+                "export type ToolbarAction = ActionMenuItem & {\n    required?: boolean;\n};"
+              ]
+            },
+            {
+              "name": "ToolbarProps",
+              "kind": "type",
+              "signatures": [
+                "export type ToolbarProps = {\n    label: string;\n    overflowLabel: string;\n    actions: readonly ToolbarAction[];\n    dir?: \"ltr\" | \"rtl\";\n};"
+              ]
+            }
+          ],
+          "examples": [
+            "import { Toolbar } from \"@workbench-soft/web-ui\";\n<Toolbar\n  label=\"Image tools\"\n  overflowLabel=\"More tools\"\n  actions={[{ id: \"save\", label: \"Save\", required: true, onSelect: save }]}\n/>;"
           ]
         }
       ]

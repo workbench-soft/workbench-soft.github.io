@@ -28,4 +28,5 @@ export default [
   '更新があります。',
   '変更を確認してください。',
   '保存できませんでした。',
+  'その他の操作',
 ] satisfies PreviewTranslation;

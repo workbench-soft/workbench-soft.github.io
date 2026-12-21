@@ -52,3 +52,8 @@
   min-inline-size: 0;
   justify-items: start;
 }
+
+.catalog-preview-toolbar {
+  box-sizing: border-box;
+  inline-size: 100%;
+}

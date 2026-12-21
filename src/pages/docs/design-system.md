@@ -27,6 +27,8 @@ Every Workbench Soft app draws from one design system. Spacing, type, color, tou
 
 ## Shared component library
 
+The shared action menu keeps secondary commands in a keyboard-accessible list. The adaptive toolbar keeps required commands visible and moves secondary commands into the menu as space narrows. Try both in the [design catalog](/docs/design-system/catalog/components/menu/#preview).
+
 The shared web library, `@workbench-soft/web-ui`, adapts shadcn/ui source components to Workbench Soft design tokens. It uses native HTML where native behavior is sufficient and Radix primitives where focus management and other complex interactions require them. Consumer apps use a versioned package rather than separate copies of the components.
 
 [Version 0.9.0](https://github.com/workbench-soft/workspace/releases/tag/web-ui-v0.9.0) is published after the [main package checks](https://github.com/workbench-soft/workspace/actions/runs/49731527198) passed, with a verified archive, manifest and SHA-256 checksum. It includes Button, IconButton, Dialog, SegmentedControl, TextField, Checkbox, RadioGroup, Switch, Select, SearchableSelect and Card. All 55 package tests passed. Publication does not establish consumer adoption, physical-device acceptance or native platform support.

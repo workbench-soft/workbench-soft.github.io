@@ -28,4 +28,5 @@ export default [
   'En oppdatering er tilgjengelig.',
   'Se gjennom endringene.',
   'Kunne ikke lagre.',
+  'Flere handlinger',
 ] satisfies PreviewTranslation;

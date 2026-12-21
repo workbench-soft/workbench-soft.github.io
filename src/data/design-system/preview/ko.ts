@@ -28,4 +28,5 @@ export default [
   '업데이트가 있습니다.',
   '변경 사항을 검토하세요.',
   '저장하지 못했습니다.',
+  '추가 작업',
 ] satisfies PreviewTranslation;

@@ -28,4 +28,5 @@ export default [
   'Hay una actualización disponible.',
   'Revisa los cambios.',
   'No se pudo guardar.',
+  'Más acciones',
 ] satisfies PreviewTranslation;
