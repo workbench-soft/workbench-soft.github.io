@@ -296,7 +296,7 @@
             ["Archives", "Chaque année et chaque mois avec le nombre de photos. Un appui ouvre tout le mois."],
             [
               "Liste des voyages et carte des lieux",
-              "L’archive liste les voyages à l’étranger et les road trips, et place chaque photo GPS sur une carte, par année."
+              "L’archive liste les voyages à l’étranger et les road trips, et place chaque photo GPS sur une carte, par année. Les voyages à l’étranger s’affichent sur des cartes distinctes par pays, même lorsque les dates se chevauchent."
             ],
             [
               "Personnes",

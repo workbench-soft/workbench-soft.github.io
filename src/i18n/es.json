@@ -293,7 +293,7 @@
             ["Archivo", "Cada año y mes con el número de fotos. Un toque abre el mes entero."],
             [
               "Lista de viajes y mapa de lugares",
-              "El archivo lista los viajes al extranjero y por carretera, y pone cada foto con GPS en un mapa, por año."
+              "El archivo lista los viajes al extranjero y por carretera, y pone cada foto con GPS en un mapa, por año. Los viajes al extranjero aparecen en tarjetas separadas por país, incluso cuando coinciden las fechas."
             ],
             [
               "Personas",

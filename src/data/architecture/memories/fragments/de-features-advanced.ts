@@ -8,7 +8,7 @@ const advanced: Arch['features'] = {
   Archive:
     'Die Monatsliste liest die Fotozahlen pro Tag, die Trigger aktuell halten. Ein Tipp fragt die Dateien des Monats nach Aufnahmezeit ab.',
   'Trip list and places map':
-    'Die Reiseliste verbindet Auslandsreisen mit Fahrten im Inland aus den Zahlen pro Tag. Leaflet in einem WebView zeichnet die Karte aus Fotozahlen pro kleiner Rasterzelle.',
+    'Die Reiseliste verbindet Auslandsreisen mit Fahrten im Inland aus den Zahlen pro Tag. Leaflet in einem WebView zeichnet die Karte aus Fotozahlen pro kleiner Rasterzelle. Auslandsreisen erscheinen auf eigenen Kacheln pro Land, auch wenn sich die Reisedaten überschneiden.',
   People:
     'Eine Rust-Engine auf dem NAS gruppiert Gesichter mit YuNet und SFace. Das Handy lädt das Ergebnis und schreibt Namen und Zusammenführungen zurück auf das NAS. Das NAS prüft Stichproben aus Videos und veröffentlicht einen eigenen Ähnlichkeitswert für die Gesichtsgruppe. Die App speichert mehrere Korrekturen in einem WebDAV-Schreibvorgang. Passe die Konfidenzgrenze an, halte zum Auswählen eines Bereichs gedrückt und springe mit der Bildlaufleiste durch lange Listen.',
   'Journal about a person':

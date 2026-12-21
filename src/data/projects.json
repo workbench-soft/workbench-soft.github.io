@@ -169,7 +169,7 @@
           },
           {
             "name": "Trip list and places map",
-            "text": "The Archive lists trips abroad and road trips, and draws each photo with GPS on one map, by year."
+            "text": "The Archive lists trips abroad and road trips, and draws each photo with GPS on one map, by year. Trips abroad appear on separate tiles by country, even when their dates overlap."
           },
           {
             "name": "People",
