@@ -249,6 +249,16 @@ performance acceptance remain open.
 
 The anchored Healing Brush kernel transfers donor texture and estimates a robust local affine RGB illumination correction from the paired source and target rings. The second fit downweights outliers crossing the ring; degenerate one-dimensional samples remain finite. The raster adapter reads clipped aligned patches from an immutable source snapshot, retains original alpha and respects soft selection, feather and strength. Synthetic checks cover different gradients, fine texture, isolated outliers, transparent source admission, exact outside pixels and bounded source reads. Anchor UI, gesture integration, history, real portrait review and release remain open; the feature is not yet advertised publicly.
 
+R04 desktop source acceptance keeps Healing Brush active on Alt/Option, as
+for Clone Stamp. Previously the temporary tool binding selected Transform
+before the click could set a Healing Brush anchor. The compiled browser
+regression in `scripts/paint-browser-healing-tone.mjs` checks that the source
+marker appears and choosing the source leaves pixels and history untouched.
+A 50% dab samples a darker textured donor and reduces a narrow wrinkle
+without erasing it or imposing the donor's illumination. The source pixel and
+alpha stay exact, and one Undo/Redo round trip restores every pixel. The
+compiled site and network-blocked offline build passed locally in Chromium 156. Physical Option-key and portrait acceptance remain open.
+
 ### R06/R07 implementation checkpoint — 2026-12-14
 
 The editor now routes Smudge, Spot Healing, Healing Brush, Skin Smoothing, Dodge and Burn through bounded local raster sessions on the active layer. Each session uses the original document snapshot for healing, respects the active selection, tracks actual changed pixel bounds and commits one undo/shared-raster transaction per completed stroke. Click-only spot healing works; short pointer paths flush their final dab; zero-change retouch strokes restore the original copy-on-write layer and create no history entry. Liquify remains a separate multi-stroke Apply/Cancel session and is not yet exposed. Palette, keyboard shortcuts, source selection, settings and shared-raster permission integration are the next slice; browser, mobile and production acceptance remain open.

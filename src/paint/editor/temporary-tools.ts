@@ -5,6 +5,7 @@ import { refreshModifierHints, syncModifiers } from './pointer-modifiers.js';
 import { refreshCloneIndicators } from './pointer-indicators.js';
 import { point } from './viewport-navigation.js';
 import { syncTemporaryToolTransition } from '../engine/temporary-tool.js';
+import { sourceTool } from '../engine/gesture-start-routing.js';
 
 export function syncTemporaryTool(announce = true) {
   if (shared.sharedHold || shared.sharedDocumentEdits?.starting || shared.sharedDocumentEdits?.pending) return false;
@@ -30,7 +31,7 @@ export function setAltHeld(held: boolean) {
   input.altHeld = held;
   syncTemporaryTool();
   refreshModifierHints();
-  if (input.tool === 'clone' && !input.gesture) refreshCloneIndicators(false);
+  if (sourceTool(input.tool) && !input.gesture) refreshCloneIndicators(false);
 }
 
 export function scheduleHoverRefresh() {
@@ -45,7 +46,7 @@ export function trackClonePointer(e: PointerEvent) {
   input.clonePointer = e.pointerType === 'touch' ? null : { clientX: e.clientX, clientY: e.clientY };
   syncModifiers(e);
   if (!input.gesture && e.pointerType !== 'touch') sampleSharedPresence(point(e));
-  if (!input.gesture && (['clone', 'inpaint'].includes(input.tool) || input.shiftHeld || input.hoverLock.axis))
+  if (!input.gesture && (sourceTool(input.tool) || input.tool === 'inpaint' || input.shiftHeld || input.hoverLock.axis))
     scheduleHoverRefresh();
 }
 
