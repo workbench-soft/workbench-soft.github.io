@@ -14,6 +14,8 @@ Lorsque les commandes du film sont masquées, appuyez sur OK sur la télécomman
 
 ## Séries et reprise
 
+Sur Android, Google TV, LG webOS et ordinateur, l’application regroupe l’historique de lecture par type de contenu. Avec le filtre Tout, le groupe contenant l’élément le plus récent s’ouvre en premier. Lorsque vous ouvrez un autre groupe, le précédent se ferme. Sélectionnez un type de contenu pour afficher ses éléments dans une liste.
+
 Ouvrez une série ou une saison pour parcourir ses épisodes ; un dossier ne lance pas la lecture. La reprise regroupe l’historique par série et ouvre la dernière saison regardée, même après le dernier épisode. Sélectionnez un épisode explicitement. Android/Google TV ouvre la saison indexée ou le dossier reconnu des épisodes lus directement ; webOS et ordinateur ouvrent le dossier. Un ancien historique Android sans dossier parent peut être irrésolvable. Films et livres audio reprennent normalement. X et confirmation retirent un élément et réinitialisent sa position.
 
 ## Livres audio

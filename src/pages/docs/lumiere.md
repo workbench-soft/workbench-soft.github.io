@@ -14,6 +14,8 @@ While the film controls are hidden, press the remote’s OK button or Enter to p
 
 ## Series and Continue Watching
 
+On Android, Google TV, LG webOS and desktop, Recent groups playback history by content type. With the All filter, the group with the newest item opens first. Open another group to close the previous one. Choose a content type in the filter to see its items in a flat list.
+
 Open Series and select a show or season to browse its episodes; selecting a folder does not start playback. Continue Watching groups history by show and opens its last watched season, including after its last episode finishes. Choose an episode explicitly to start or resume it. Android and Google TV open the indexed season list, or the actual folder for recognized direct-play episodes. LG webOS and desktop open the season folder. Older Android document-provider history with no recorded parent may not be resolvable.
 
 Standalone films and audiobooks retain their normal resume behavior. To remove an item from Continue, choose the X action and confirm; this resets its saved progress.

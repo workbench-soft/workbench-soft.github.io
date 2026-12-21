@@ -14,6 +14,8 @@ Sind die Filmsteuerungen ausgeblendet, hält OK auf der Fernbedienung oder die E
 
 ## Serien und Weiterschauen
 
+Auf Android, Google TV, LG webOS und Desktop gruppiert die App den Wiedergabeverlauf nach Inhaltstyp. Beim Filter Alle öffnet sich zuerst die Gruppe mit dem neuesten Eintrag. Wenn du eine andere Gruppe öffnest, schließt sich die vorige. Wähle einen Inhaltstyp, um seine Einträge als Liste zu sehen.
+
 Serie oder Staffel öffnen, um Folgen zu sehen; ein Ordner startet keine Wiedergabe. Weiterschauen gruppiert den Verlauf nach Serie und öffnet die zuletzt gesehene Staffel auch nach der letzten Folge. Die Folge ausdrücklich wählen. Android/Google TV öffnet die indizierte Staffel oder den erkannten Ordner direkt abgespielter Folgen, webOS/Desktop den Staffelordner. Alte Android-Dokumentverläufe ohne Elternzuordnung sind eventuell nicht auflösbar. Filme und Hörbücher werden wie gewohnt fortgesetzt. X entfernt einen Eintrag nach Bestätigung und setzt seine Position zurück.
 
 ## Hörbücher

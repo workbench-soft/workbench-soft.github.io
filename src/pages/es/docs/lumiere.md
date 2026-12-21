@@ -14,6 +14,8 @@ Con los controles de la película ocultos, pulsa OK en el mando o Intro para pau
 
 ## Series y continuar viendo
 
+En Android, Google TV, LG webOS y escritorio, la app agrupa el historial de reproducción por tipo de contenido. Con el filtro Todos, se abre primero el grupo con el elemento más reciente. Al abrir otro grupo, se cierra el anterior. Elige un tipo de contenido para ver sus elementos en una lista.
+
 Abre una serie o temporada para ver episodios; la carpeta no inicia reproducción. Continuar agrupa el historial por serie y abre la última temporada vista, incluso tras acabar el último episodio. Elige un episodio explícitamente. Android/Google TV abre la temporada indexada o la carpeta reconocida de episodios reproducidos directamente; webOS y escritorio abren la carpeta. El historial antiguo de Android sin carpeta padre puede no resolverse. Películas y audiolibros reanudan normalmente. X y confirmación eliminan una entrada y reinician la posición guardada.
 
 ## Audiolibros
