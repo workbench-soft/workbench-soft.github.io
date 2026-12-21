@@ -1,5 +1,8 @@
 import { buildReplayIndex } from '../shared/machine-replay-index.ts';
 import { decodeReplayDocument } from '../shared/machine-replay-document.ts';
+import { chooseCompatRapier } from '../shared/spatial/rapier-compat.ts';
+
+chooseCompatRapier();
 
 self.addEventListener('message', async (event: MessageEvent<unknown>) => {
   try {

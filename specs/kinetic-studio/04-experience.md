@@ -148,6 +148,16 @@ pointercancel, двухпальцевый жест, scroll библиотек, p
 - Replay с versioned blueprint, seed и event log; visual interpolation
   не влияет на win. Для длинного replay — bounded storage и seek index.
 
+### U04 — Spatial replay worker
+
+A production capture of spatial mission `-357` on `57da426b` reached
+the replay worker and failed because that worker had no Rapier instance.
+The worker now registers its own lazy Rapier loader. Replay preparation
+validates the file and memory budget before initializing the solver. The
+regression test checks a planar recording followed by a spatial one,
+the exact final tick and the transferred pose buffers. The replay canvas
+continues to show the planar projection of spatial motion.
+
 ## V01 — Арт-дирекция и 3D (P1)
 
 Цель: цельный стиль игрушечной инженерной мастерской уровня качественной

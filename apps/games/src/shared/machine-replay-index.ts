@@ -5,6 +5,7 @@ import { drainSoundImpacts } from './machine-sound-impacts.ts';
 import { hasSignal } from './machine-signal-graph.ts';
 import { finiteReplayBody } from './machine-replay-sample.ts';
 import { validateReplayDocument, type ReplayDocument } from './machine-replay-document.ts';
+import { prepareSpace } from './spatial/rapier-load.ts';
 
 export const REPLAY_SAMPLE_TICKS = 4;
 export const REPLAY_BODY_STRIDE = 6;
@@ -32,6 +33,8 @@ export async function buildReplayIndex(value: ReplayDocument, hooks: Hooks = {})
   const capacity = Math.ceil(end / REPLAY_SAMPLE_TICKS) + 1;
   const bytes = capacity * (2 + parts * (REPLAY_BODY_STRIDE * 4 + 1));
   if (bytes > REPLAY_INDEX_BYTES) throw Error('This replay exceeds the bounded preview memory.');
+  await prepareSpace(design);
+  checkCancellation();
   const ticks = new Uint16Array(capacity),
     poses = new Float32Array(capacity * parts * REPLAY_BODY_STRIDE),
     signals = new Uint8Array(capacity * parts);
