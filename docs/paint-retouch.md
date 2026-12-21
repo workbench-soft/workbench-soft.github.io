@@ -145,6 +145,13 @@ navigation in this workspace. This checkpoint leaves soft selections,
 translucent layers, device timings and shared-room behavior open for editor
 acceptance.
 
+The companion `paint-browser-smudge-selection.mjs` test covers a feathered
+selection on a translucent raster. A 50% Smudge stroke moves less pigment
+and changes alpha less at the feathered edge than in the interior. The pixel
+just outside the mask stays exact, and Undo/Redo restores the sampled RGBA
+bytes. This test also passed locally in both compiled Chromium 156 modes.
+Reference-device and shared-room acceptance remain open.
+
 ### R02 implementation checkpoint — 2026-12-14
 
 The TypeScript Liquify kernel composes a sparse inverse displacement field for Push, Pucker, Bloat and Reconstruct. Preview rendering samples an immutable original through bounded 64-pixel tiles with a 16-tile cache and premultiplied-alpha interpolation. Full-strength reconstruction can release empty field tiles and restore exact original bytes. Focused tests cover identity, cumulative mapping, falloff, opposite radial modes, selection, edge clipping, reconstruction and alpha. A separate multi-dab session now provides reversible Before/After previews, cancellation and bounded 64-pixel before/after patches for a single future editor transaction. Fully reconstructed or byte-identical results emit no commit patches. The standalone module is registered alongside the kernels. A distance-resampled stroke input adapter now converts pointer positions to per-dab deltas, captures brush settings per stroke, and flushes the final short movement on Apply or comparison. Cancel drops pending input; the original preview remains reversible. Actual editor event routing, tool controls, history transaction integration, portrait quality, performance and production acceptance remain open.

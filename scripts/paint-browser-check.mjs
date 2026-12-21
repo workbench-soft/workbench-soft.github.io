@@ -27,6 +27,7 @@ import { verifyLiquifyEditorHistory } from './paint-browser-liquify-editor-histo
 import { verifyRetouchPalette } from './paint-browser-retouch-palette.mjs';
 import { verifyRetouchSettings } from './paint-browser-retouch-settings.mjs';
 import { verifySmudge } from './paint-browser-smudge.mjs';
+import { verifySmudgeSelection } from './paint-browser-smudge-selection.mjs';
 import { verifyRetouchHealingSource } from './paint-browser-retouch-healing.mjs';
 import { verifyRetouchAcceptance } from './paint-browser-retouch-acceptance.mjs';
 
@@ -54,6 +55,7 @@ try {
     await verifyRetouchPalette(browser, url, axe);
     await verifyRetouchSettings(browser, url);
     await verifySmudge(browser, url);
+    await verifySmudgeSelection(browser, url);
     await verifyRetouchHealingSource(browser, url);
     await verifyRetouchAcceptance(browser, url, axe);
     await verifyLiquifyApplyGuards(browser, url);
