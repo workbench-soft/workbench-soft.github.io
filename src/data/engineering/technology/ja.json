@@ -48,6 +48,27 @@
     "ffmpeg": "Memories は動画からフレームを取り出して写真と一緒に検索できるようにします。Rust の処理は FFmpeg で複数形式をシークし、デコードできます。",
     "workmanager": "Lumiere Player は画面を閉じた後のメディア検索に WorkManager を使います。Android が実行条件を満たしたタイミングで処理します。",
     "releases": "WBS Updater は GitHub Releases から新しい APK と更新情報を読み取ります。タグはダウンロードと変更履歴をビルド元のコードに結び付けます。",
-    "tract": "Memories は NAS 上で写真を人物別にまとめます。Rust の処理は tract を使い、写真の保管先で顔の検出と比較を行います。"
+    "tract": "Memories は NAS 上で写真を人物別にまとめます。Rust の処理は tract を使い、写真の保管先で顔の検出と比較を行います。",
+    "camerax": "Shuttrix はプレビューと撮影に CameraX を使います。露出の手動設定には Camera2 のセンサー制御を使います。",
+    "opencv": "Shuttrix はパノラマの合成と焦点を変えた画像の位置合わせに OpenCV を使います。両方で画像の位置合わせ処理を再利用できます。",
+    "mlkit": "Shuttrix は ML Kit で QR コードとポートレートの被写体を見つけます。用意された検出機能で両方を端末上で処理できます。",
+    "vlc": "Lumiere Player は libVLC で音楽や動画を再生し、SMB 共有を閲覧します。ひとつのライブラリでデコードとネットワークアクセスを扱えます。",
+    "media3": "Lumiere Player は Media3 で音楽セッションを管理します。Android が再生をロック画面と Bluetooth の操作に結び付けます。",
+    "preact": "Workbench Games はロビー、ゲーム、チャットを Preact で描画します。小さなランタイムで React に似た部品を使えます。",
+    "chrome-extensions": "Site Sources は Chrome 拡張機能の API で素材を集めてダウンロードに渡します。fflate が拡張機能の中で ZIP を作ります。",
+    "vscode": "Open in Remote Repo は VS Code API でコマンドとメニューを登録します。esbuild がリンク処理をひとつのファイルにまとめます。",
+    "fzf": "git-aliases は fzf でブランチや作業ツリーを選びます。あいまい検索で端末内の一覧を絞り込めます。",
+    "dependency-updates": "共通 CI は Dependabot の依存関係更新を処理します。個別の PR でバージョン変更をロックファイルの差分とチェックに結び付けます。",
+    "skia": "Sky Altar は Skia で星図を描き、Astronomy Engine で位置を計算します。描画と天文計算を別々に開発できます。",
+    "compose": "SongCatcher は Android の画面に Compose を使います。宣言的な部品がアプリの状態から認識中の表示や結果を描きます。",
+    "song-apis": "SongCatcher は曲の特定、曲情報の取得、歌詞の検索に別々のサービスを使います。各サービスが結果の一部を補います。",
+    "win32": "Langflip は別のアプリが前面でも Win32 のキーボードフックでショートカットを検出します。システムの入力イベントから配列を切り替えられます。",
+    "node": "disk-reorg はファイル一覧の作成と移動を Node.js で実行します。同じスクリプトから複数のデスクトップ OS のファイルを扱えます。",
+    "agents": "Workbench Soft は共通スキルを持つエージェントでリポジトリ作業を行います。MCP でツールにつなぎ、手順を版管理します。",
+    "dotnet": "旧 Windows 版 Memories は写真表示に WPF、日付の索引に LiteDB を使っていました。同期ツールも .NET で動作していました。",
+    "scripting": "local-ci は Windows で PowerShell、macOS でシェルスクリプトを使い、ビルド環境を整えます。各 OS のサービス管理とパッケージ管理ツールを呼び出せます。",
+    "docker": "旧版の Memories 同期ツールは NAS の写真保管先で Docker を使っていました。コンテナに実行環境と依存関係をまとめていました。",
+    "service-worker": "Consdr は Service Worker で計算機をキャッシュします。接続がなくても読み込んだ版を開き直せます。",
+    "opendata": "МедПоиск は地域や駅の座標を Wikidata から取得します。OpenStreetMap に基づく地図で目印の近くにある薬局を表示します。"
   }
 }

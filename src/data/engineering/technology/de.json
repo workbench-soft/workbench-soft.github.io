@@ -48,6 +48,27 @@
     "ffmpeg": "Memories extrahiert Videobilder für die gemeinsame Suche mit Fotos. FFmpeg bietet der Rust-Pipeline eine Schnittstelle zum Spulen und Dekodieren mehrerer Formate.",
     "workmanager": "Lumiere Player prüft Medienordner mit WorkManager bei geschlossener Oberfläche. Android plant den Auftrag und startet ihn bei passenden Bedingungen.",
     "releases": "WBS Updater liest neue APK-Dateien und Hinweise aus GitHub Releases. Ein Tag verbindet Download und Versionshistorie mit dem Quellstand.",
-    "tract": "Memories gruppiert Fotos auf dem NAS nach Personen. Die Rust-Komponente führt Erkennungs- und Vergleichsmodelle mit tract direkt beim Fotoarchiv aus."
+    "tract": "Memories gruppiert Fotos auf dem NAS nach Personen. Die Rust-Komponente führt Erkennungs- und Vergleichsmodelle mit tract direkt beim Fotoarchiv aus.",
+    "camerax": "Shuttrix nutzt CameraX für Vorschau und Aufnahme. Camera2 ergänzt manuelle Sensoreinstellungen für die Belichtung.",
+    "opencv": "Shuttrix setzt Panoramen zusammen und richtet Fokusreihen mit OpenCV aus. Beide Funktionen nutzen vorhandene Routinen zur Bildausrichtung.",
+    "mlkit": "Shuttrix erkennt QR-Codes und Porträtmotive mit ML Kit. Vorgefertigte Modelle erledigen beide Aufgaben auf dem Gerät.",
+    "vlc": "Lumiere Player spielt Musik und Videos mit libVLC ab und durchsucht SMB-Freigaben. Eine Bibliothek deckt Decoder und Netzwerkzugriff ab.",
+    "media3": "Die Musiksitzung von Lumiere Player läuft über Media3. Android verbindet die Wiedergabe mit Sperrbildschirm und Bluetooth-Tasten.",
+    "preact": "Workbench Games verwendet Preact für Lobby, Spiele und Chat. React-artige Komponenten passen zum interaktiven Raum und brauchen eine kleine Laufzeit.",
+    "chrome-extensions": "Site Sources sammelt Ressourcen mit Chromes Erweiterungs-API und gibt das Archiv an Downloads weiter. fflate baut die ZIP-Datei in der Erweiterung.",
+    "vscode": "Open in Remote Repo registriert Befehle und Menüs mit der VS-Code-API. esbuild bündelt die Linklogik für die Aktivierung in einer Datei.",
+    "fzf": "git-aliases lässt mit fzf Branches und Worktrees aus der Shell-Ausgabe wählen. Die unscharfe Suche filtert direkt im Terminal.",
+    "dependency-updates": "Die gemeinsamen CI-Abläufe verarbeiten Dependabot-Updates. Eigene PRs ordnen jede Version ihrem Lockfile-Diff und den Prüfungen zu.",
+    "skia": "Sky Altar zeichnet die Himmelskarte mit Skia und berechnet Positionen mit Astronomy Engine. Darstellung und Berechnung bleiben getrennt.",
+    "compose": "SongCatcher nutzt Compose für seine Android-Oberfläche. Deklarative Komponenten zeigen den Erkennungsstatus oder ein neues Ergebnis aus dem App-Zustand.",
+    "song-apis": "SongCatcher erkennt den Titel und sucht Titelinformationen und Liedtext über getrennte Dienste. Jeder Dienst deckt einen anderen Teil des Ergebnisses ab.",
+    "win32": "Langflip erkennt Tastenkürzel über Win32 auch bei aktiver Fremdanwendung. Die native API verbindet den Layoutwechsel mit den Tastaturereignissen.",
+    "node": "disk-reorg startet Dateiinventar und Verschiebebefehle in Node.js. Dieselben Skripte greifen auf mehreren Desktop-Systemen auf das Dateisystem zu.",
+    "agents": "Workbench Soft bearbeitet Repository-Aufgaben mit Agenten und gemeinsamen Skills. MCP bindet Werkzeuge an und die Skills halten Anweisungen im Versionsverlauf.",
+    "dotnet": "Die frühere Windows-Version von Memories nutzte WPF für das Fotofenster und LiteDB für den Datumsindex. Auch die Synchronisierung lief mit .NET.",
+    "scripting": "local-ci richtet Runner unter Windows mit PowerShell und unter macOS mit Shell-Skripten ein. Jedes Skript nutzt die Paketmanager und Dienstwerkzeuge des Systems.",
+    "docker": "Eine frühere Memories-Synchronisierung lief in Docker beim NAS-Fotoarchiv. Der Container bündelte Laufzeit und Abhängigkeiten.",
+    "service-worker": "Consdr speichert den Rechner mit einem Service Worker zwischen. Der Browser kann eine geladene Version ohne Netz erneut öffnen.",
+    "opendata": "МедПоиск übernimmt Koordinaten von Vierteln und Stationen aus Wikidata. Kartenkacheln auf Basis von OpenStreetMap zeigen Apotheken bei diesen Orientierungspunkten."
   }
 }
