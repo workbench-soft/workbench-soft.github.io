@@ -154,10 +154,10 @@ Reference-device and shared-room acceptance remain open.
 
 ### R01 continuation plan
 
-Baseline `32986237` includes the local Smudge browser checks. Shared rooms
-currently refuse Smudge. These slices extend the R01 and R07 acceptance above.
+Baseline `32986237` included the local Smudge browser checks and refused
+Smudge in shared rooms. These slices extend the R01 and R07 acceptance above.
 
-- [ ] R01a — Admit Smudge through the existing v3 raster commands only.
+- [x] R01a — Admit Smudge through the existing v3 raster commands only.
       Keep the legacy room guard. Capture the target generation, revision and
       layer before drawing. Assert one bounded patch per stroke, no patch for a
       no-op, exact peer pixels, author-local Undo/Redo and durable reconnect in
@@ -170,6 +170,15 @@ currently refuse Smudge. These slices extend the R01 and R07 acceptance above.
 - [ ] R03a — Verify Spot Healing tap and short-stroke behavior through the
       local editor. Use a synthetic defect, preserve neighboring pixels and
       check byte-exact history. This slice has no dependency on shared Smudge.
+
+R01a reuses the [v3 gesture writer](paint-shared-raster-gestures.md#smudge).
+In the authenticated local Worker browser test, a writer's Smudge stroke
+created one operation. An independent editor and the author converged on
+the same pixels after the stroke, Undo and Redo. A viewer and a zero-strength
+stroke left the room unchanged. A separate editor's interrupted stroke
+reopened from Saved shared projects and replayed the identical request once.
+The existing target rules still require an ordinary visible unlocked raster
+layer. Physical staging and legacy-room write parity remain open.
 
 R01b Cloud baseline uses the generated Smudge kernel on a 4000 × 2000
 striped raster in Chromium 156 on Linux, with a 128 px brush. Across 48
