@@ -196,6 +196,12 @@ The design snapshot is `90568fb263205b8de2da027e09df094c226bd4ab`.
       Blueprint import follow-up: reproduced an early version rejection on
       `e7b53275`. Focused tests hold the mission data request, allow unversioned
       imports before it resolves, and cover download failure and retry.
+      [#2602](https://github.com/workbench-soft/workbench-soft.github.io/pull/2602)
+      added the import gate and [#2603](https://github.com/workbench-soft/workbench-soft.github.io/pull/2603)
+      fixed the test callback type. On deployed `57da426b`, Chromium held
+      the download, then verified preview, import, Step and exact local
+      checkpoint reload at 1280 × 800 and 390 × 844 without a room socket.
+      See the [release evidence](kinetic-studio/08-status.md#w02-solver-3d--prg-s08--deployed-blueprint-recovery).
 
 - [x] LOAD5: the menu and non-mission sections work before the mission files
       arrive. Depends on: LOAD4. Paths: `mount-main-menu.ts`,
