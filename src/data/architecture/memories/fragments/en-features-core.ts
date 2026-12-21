@@ -6,7 +6,7 @@ const core: Arch['features'] = {
   Today:
     'A query over a table of photo counts per day finds each year with photos on this date. Triggers keep that table counted, so it skips the file rows.',
   Trips:
-    'The app cuts runs of days abroad out of the counts per day. The trip link opens the photos from the first day to the last.',
+    'The app cuts runs of days abroad out of the counts per day. The trip link opens the photos from the first day to the last. In Settings, Home, add a place and the dates you lived there. Memories uses that home when it finds trips during those dates.',
   Photos:
     'FlashList draws the tiles on screen and one screen ahead. Each tile shows the small EXIF thumbnail, cached on the phone.',
   'Filter by place':
