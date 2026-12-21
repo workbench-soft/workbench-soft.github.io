@@ -1363,6 +1363,31 @@ W02 exact-route reconciliation, 2026-12-20:
   Local blueprint, run, mission credit, checkpoint and replay checks pass
   (22 tests). See the [local projects guide](../../apps/games/docs/kinetic-local-projects.md).
 
+### W02-SOLVER-3D / PRG-S08 — deployed blueprint recovery
+
+- [#2599](https://github.com/workbench-soft/workbench-soft.github.io/pull/2599)
+  passed [Games 50596323677](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/50596323677)
+  and deployed `3f211f8f`. [#2601](https://github.com/workbench-soft/workbench-soft.github.io/pull/2601)
+  restored the blueprint version check and passed
+  [Games 50697832594](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/50697832594).
+- [#2602](https://github.com/workbench-soft/workbench-soft.github.io/pull/2602)
+  waits for the mission data during import. [#2603](https://github.com/workbench-soft/workbench-soft.github.io/pull/2603)
+  fixes the test callback type reported by
+  [Games 50698550634](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/50698550634).
+  Local app and Worker type checks passed. Production `57da426b` was
+  confirmed before and after Chromium checks at 1280 × 800 and 390 × 844.
+  Both held the deferred catalogue, imported a 3D blueprint for `-357`
+  with its old Planck label, stepped once, and recovered the same record
+  and tick after reload. Both used local projects with zero room sockets.
+  [Games deploy](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/50698861636/job/156442983715).
+- The catalogue check in the live desktop workshop matched the titles and
+  dimension badges for all 156 curated missions against 464 authored entries.
+  The [shared-room campaign smoke](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/50698046088)
+  skipped the campaign job because the quota guard could not read the write count.
+  The [LocalCI workflow policy](https://github.com/workbench-soft/local-ci/blob/main/dashboard/status/workflow-names.ts)
+  excludes Games from AutoHeal Checks. The workspace register was updated in
+  [workspace #992](https://github.com/workbench-soft/workspace/pull/992).
+
 W02 remains PARTIAL. Do not close #380 until the open normative criteria
 and relevant integration/production acceptance are verified.
 
