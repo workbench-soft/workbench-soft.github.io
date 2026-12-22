@@ -1742,7 +1742,7 @@
             ["Salas guardadas", "Un enlace guardado con un nombre, como Mamá. El mismo enlace sirve siempre."],
             [
               "Pizarra",
-              "Todos dibujan con bolígrafo, rotulador o láser que se desvanece. Al arrastrar se dibuja una línea, una flecha, un rectángulo o un círculo. También pueden borrar y deshacer sus trazos, y ampliar una página en su propia pantalla."
+              "Todos dibujan con bolígrafo, rotulador o láser que se desvanece. Al arrastrar se dibuja una línea, una flecha, un rectángulo o un círculo. También pueden borrar y deshacer sus trazos, y ampliar una página en su propia pantalla. Mantén pulsada Mayús para dibujar un cuadrado o un círculo. Con Ctrl dibujas desde el centro."
             ],
             [
               "Compartir una imagen o un vídeo",
