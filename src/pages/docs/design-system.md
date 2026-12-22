@@ -45,6 +45,8 @@ React Tabs switches between sibling panels in a named region. In manual mode, ar
 
 React Alert implements four variants: info, success, warning and danger. Each keeps meaningful status text visible near the task, with a distinct decorative icon and an optional native corrective action. The alert itself is not a tab stop. Static alerts do not interrupt screen readers; dynamic messages use a stable polite or urgent message region. [Web UI 0.13.0](https://github.com/workbench-soft/workspace/releases/tag/web-ui-v0.13.0) includes all four variants and is published with matching archive, manifest and SHA-256 proof. Main checks and product-level acceptance remain separate, and other platform adapters are planned.
 
+React Popover anchors a bounded, non-modal surface to a named trigger while the underlying work stays visible. The information variant keeps focus on the trigger; the interactive variant moves focus into the surface and offers an explicit close control. Escape, outside activation and the close control dismiss it and restore focus. Web UI 0.21.0 includes both variants; package publication and native platform acceptance remain separate.
+
 Menus, other overlays, navigation, remaining feedback and composed screen patterns remain part of the rollout. Native platform adapters share the interaction and token contracts but require their own acceptance evidence.
 
 Use the single-open Accordion to reveal sections in a list. Opening one section closes the previous one. Activating the open header closes it. The web and Android View adapters expose the current state on each header.
