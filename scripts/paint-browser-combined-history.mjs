@@ -13,11 +13,11 @@ export async function verifyCombinedHistory(browser, url) {
     page.locator('#image').evaluate((c) => Array.from(c.getContext('2d').getImageData(0, 0, c.width, c.height).data));
   const states = [];
   const checkpoint = async () => states.push(await snapshot());
-  const matches = async (expected, label) => {
+  const matches = async (expected, label, tolerance = 0) => {
     const actual = await snapshot();
     assert.equal(actual.length, expected.length);
     const error = actual.reduce((max, value, i) => Math.max(max, Math.abs(value - expected[i])), 0);
-    assert.ok(error <= 1, label + ': maximum channel difference ' + error);
+    assert.ok(error <= tolerance, label + ': maximum channel difference ' + error);
   };
   try {
     await page.goto(url);
@@ -76,7 +76,7 @@ export async function verifyCombinedHistory(browser, url) {
     );
     assert.equal(new Set(keys).size, keys.length, 'duplicate layer gets a distinct key');
     await openCombinedProject(page, saved);
-    await matches(states.at(-1), 'Saved project reopened');
+    await matches(states.at(-1), 'Saved project reopened', 1);
     const reopened = JSON.parse((await saveCombinedProject(page)).toString());
     assert.deepEqual(
       reopened.layers.map((layer) => layer.layerKey),
