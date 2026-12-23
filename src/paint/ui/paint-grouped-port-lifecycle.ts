@@ -1,16 +1,19 @@
 import { connectPaintPort, onPaintPageExit } from './paint-mount-lifecycle';
+import type { PaintPortName, PaintPorts } from '../engine/paint-port-types';
 
 type Dispose = () => void;
+type Names = Record<string, PaintPortName>;
+type PortsOf<Group extends Names> = { [Key in keyof Group]: PaintPorts[Group[Key]] };
 
 /** Attach a root once all of its typed engine ports are available, in any order. */
-export function connectPaintPorts<Ports extends object>(
+export function connectPaintPorts<const Group extends Names>(
   target: EventTarget,
   lifetime: EventTarget,
-  names: { [K in keyof Ports]: string },
-  mount: (ports: Ports) => Dispose | void,
+  names: Group,
+  mount: (ports: PortsOf<Group>) => Dispose | void,
 ): Dispose {
-  const keys = Object.keys(names) as (keyof Ports)[];
-  const ports: Partial<Ports> = {};
+  const keys = Object.keys(names) as (keyof Group)[];
+  const ports: Partial<PortsOf<Group>> = {};
   const remaining = new Set(keys);
   const stops: Dispose[] = [];
   let disposed = false;
@@ -24,11 +27,11 @@ export function connectPaintPorts<Ports extends object>(
   function ready() {
     if (disposed || mounted || remaining.size) return;
     mounted = true;
-    cleanup = mount(ports as Ports);
+    cleanup = mount(ports as PortsOf<Group>);
     if (disposed) cleanup?.();
   }
-  function connect<K extends keyof Ports>(key: K) {
-    const disconnect = connectPaintPort<Ports[K]>(target, lifetime, names[key], (port) => {
+  function connect<K extends keyof Group>(key: K) {
+    const disconnect = connectPaintPort(target, lifetime, names[key], (port) => {
       ports[key] = port;
       remaining.delete(key);
       ready();

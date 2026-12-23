@@ -1,16 +1,15 @@
 import { registerPaintPort } from '../../../public/paint/modules/paint-port-registry.js';
 import * as Dialog from '@radix-ui/react-dialog';
 import { useEffect, useRef, useState } from 'react';
-
-type RenameRequest = { name: string; complete: (name: string) => void };
+import type { RenameLayerRequest } from './layer-types';
 
 export function RenameLayerDialog() {
-  const [request, setRequest] = useState<RenameRequest | null>(null);
+  const [request, setRequest] = useState<RenameLayerRequest | null>(null);
   const [name, setName] = useState('');
   const trigger = useRef<HTMLElement | null>(null);
   const input = useRef<HTMLInputElement>(null);
   useEffect(() => {
-    function open(detail: RenameRequest) {
+    function open(detail: RenameLayerRequest) {
       trigger.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
       setName(detail.name);
       setRequest(detail);

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Paint project files:** a save fails with an error and keeps the project unsaved when the browser cannot encode a layer. Before, Paint wrote a broken file and reported success.
 - **Engineering:** a localized catalog shows where the studio uses each technology, why it fits and what alternatives could serve the same job.
 
 - **Paint guides:** each of the 9 Paint guides has a Retouch section that explains the tools, their sliders and how to pick a source.

@@ -35,6 +35,13 @@ verification, [conflict recovery](paint-shared-conflict-recovery.md) acceptance,
 transitions and the full P25 acceptance matrix remain required.
 Production V3 reservations stay disabled.
 
+## Opened projects
+
+Layers of an opened project file accept strokes in v3 rooms. Such a layer keeps
+an empty object record, for example `{ text: null }`, and still counts as plain
+pixels. Text, extracted objects and layers with a retained original stay
+refused until they have their own operation.
+
 ## Smudge
 
 Authenticated writers in v3 rooms can Smudge ordinary visible unlocked raster
@@ -44,6 +51,14 @@ authenticated local Worker regression checks exact editor convergence,
 author-local Undo/Redo, viewer refusal and replay after an interrupted write.
 V1 and V2 rooms still require a local project for Smudge. V3 physical staging
 remains part of the rollout acceptance.
+
+## Spot Healing
+
+Authenticated writers in v3 rooms can use Spot Healing under the same rules as
+Smudge. `scripts/paint-browser-v3-retouch-parity.mjs` checks one bounded write
+per stroke, exact peer pixels, author-local Undo and Redo, and one exact replay
+after an interrupted write. A viewer, a locked layer and a zero-strength stroke
+send no write. V1 and V2 rooms still require a local project.
 
 ## Liquify Apply
 

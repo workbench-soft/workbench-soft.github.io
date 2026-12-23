@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { awaitPaintPort } from '../../../public/paint/modules/paint-port-registry.js';
+import { awaitEditorPort } from './paint-mount-lifecycle';
 import type { ColorCorrectionPanel } from './ColorCorrectionPanel';
 import { CorrectionTargetSelector } from './CorrectionTargetSelector';
 import { correctionCopy } from './color-correction-copy';
@@ -24,7 +24,7 @@ export function ColorCorrectionEntry() {
   const pending = useRef(false);
   useEffect(() => {
     mounted.current = true;
-    const stop = awaitPaintPort<ColorCorrectionEditorPort>(document, 'color-correction', setPort);
+    const stop = awaitEditorPort(document, 'color-correction', setPort);
     return () => {
       mounted.current = false;
       stop();

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { awaitPaintPort } from '../../../public/paint/modules/paint-port-registry.js';
+import { awaitEditorPort } from './paint-mount-lifecycle';
 import type { EditorLiquifySession } from '../editor/liquify-local-session';
 import type { LiquifySessionPort } from '../editor/liquify-port';
 import { correctionCopy } from './color-correction-copy';
@@ -20,7 +20,7 @@ export function LiquifyEntry() {
   const mounted = useRef(false);
   useEffect(() => {
     mounted.current = true;
-    const stop = awaitPaintPort<LiquifySessionPort>(document, 'liquify-session', (open) => setPort(() => open));
+    const stop = awaitEditorPort(document, 'liquify-session', (open) => setPort(() => open));
     return () => {
       mounted.current = false;
       stop();

@@ -15,6 +15,7 @@ import { verifyPaintFunctionalChecks } from './paint-browser-functional-checks.m
 import { verifyPaintInteractionChecks } from './paint-browser-interaction-checks.mjs';
 import { verifyViewportMotion } from './paint-browser-viewport.mjs';
 import { verifyOfflineColdRestart } from './paint-browser-offline-cold-restart.mjs';
+import { verifyLocalRecovery } from './paint-browser-recovery-check.mjs';
 import { verifyLiquifyRasterHistory } from './paint-browser-liquify.mjs';
 import { verifyLiquifyPreparedPatch } from './paint-browser-liquify-prepared-patch.mjs';
 import { verifyLiquifyPreviewDom } from './paint-browser-liquify-dom.mjs';
@@ -32,6 +33,7 @@ import { verifySpotHealing } from './paint-browser-spot-healing.mjs';
 import { verifyRetouchHealingSource } from './paint-browser-retouch-healing.mjs';
 import { verifyHealingTone } from './paint-browser-healing-tone.mjs';
 import { verifyRetouchAcceptance } from './paint-browser-retouch-acceptance.mjs';
+import { verifyRetouchTools } from './paint-browser-retouch-tools.mjs';
 
 const require = createRequire(join(process.env.PAINT_BROWSER_TOOLS, 'package.json'));
 const { chromium } = require('playwright');
@@ -62,6 +64,7 @@ try {
     await verifyRetouchHealingSource(browser, url);
     await verifyHealingTone(browser, url);
     await verifyRetouchAcceptance(browser, url, axe);
+    await verifyRetouchTools(browser, url);
     await verifyLiquifyApplyGuards(browser, url);
   }
   await verifyRecentClipboard(browser, url);
@@ -80,4 +83,5 @@ try {
   server.close();
 }
 if (offline) await verifyOfflineColdRestart(chromium);
+if (offline) await verifyLocalRecovery(chromium);
 console.log('Paint browser checks passed');
