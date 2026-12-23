@@ -10,7 +10,7 @@
   [delivery specification](../docs/paint-delivery-spec.md), package W04,
   [#1475](https://github.com/workbench-soft/workbench-soft.github.io/issues/1475).
 - **Current state** the audit below is done. The tasks are planned.
-- **Next task** W04.4, then W04.5.
+- **Next task** W04.5, then W04.6.
 
 ## Scope and non-goals
 
@@ -92,9 +92,10 @@ Gaps reproduced or read in the code on the baseline:
       `project-history-loader.test.ts`,
       `scripts/paint-browser-corrupt-recovery-history.mjs`. State: implemented,
       Chromium passed locally on 2026-12-23. That check used to expect a refusal.
-- [ ] W04.4: Smudge, Spot Healing, Healing Brush, Smoothing, Dodge and Burn
+- [x] W04.4: Smudge, Spot Healing, Healing Brush, Smoothing, Dodge and Burn
       strokes survive autosave, reload and project-file reopen with exact pixels
-      and history. Tests: `scripts/paint-browser-recovery-retouch.mjs`. State: planned.
+      and history. Tests: `scripts/paint-browser-recovery-retouch.mjs`. State: verified,
+      no loss found. Chromium passed locally on 2026-12-23.
 - [ ] W04.5: a browser killed, or a tab closed, during a write reopens the last
       complete copy. Tests: `scripts/paint-browser-recovery-crash.mjs`. State: planned.
 - [ ] W04.6: project versions one, two and three reopen from a file and from a
@@ -110,7 +111,7 @@ Gaps reproduced or read in the code on the baseline:
 
 - Updated: 2026-12-23. Baseline: `08947914`.
 - Active ownership: branch claim `paint-w04-recovery` on the feature queue.
-- Next: W04.4.
+- Next: W04.5.
 - Blockers: W04.8 needs physical devices.
 - Decisions for the owner: whether Paint asks the browser for persistent
   storage for projects, as it does for models. Firefox shows a prompt for it.
