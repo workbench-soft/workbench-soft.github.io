@@ -259,6 +259,70 @@ without erasing it or imposing the donor's illumination. The source pixel and
 alpha stay exact, and one Undo/Redo round trip restores every pixel. The
 compiled site and network-blocked offline build passed locally in Chromium 156. Physical Option-key and portrait acceptance remain open.
 
+### R04 and R05 delivery plan (2026-12-23)
+
+Baseline: main `08947914`. The kernels, stroke routing, palette, Size,
+Strength and Feather already ship. Read in the code, the local gaps are:
+
+- **Browser evidence** no compiled-editor check covers Smoothing or the
+  Dodge and Burn pixels. One Burn stroke only proves that the page darkens.
+- **Tonal range** the kernel takes shadows, midtones or highlights.
+  `retouch-session.ts` always passes `all`, and no control picks another.
+- **Source** Healing Brush and Clone stamp share one anchor. Each stroke
+  starts again at that anchor, so sampling is aligned only within a stroke.
+- **Portrait and 8 MP** only Spot Healing has a NASA portrait runner and only
+  Spot Healing, Smudge and Liquify have an 8 MP probe.
+
+Each task is one PR with its tests. Shared rooms (R07) stay with their owner.
+
+- [ ] R05a: Smoothing acceptance. Depends on: none. Paths:
+      `scripts/paint-browser-smoothing*.mjs`, `scripts/paint-browser-check.mjs`,
+      `src/paint/engine/retouch-smoothing.ts` for a defect.
+      Acceptance: on the site and offline builds fine noise drops, a strong
+      edge and a pore-sized dark detail stay, Size, Strength and Feather each
+      change the result, a feathered selection scales it, transparent and
+      outside pixels stay exact. Zero strength adds no history. One stroke is
+      one entry with exact Undo and Redo. State: planned. Evidence: none.
+- [ ] R05b: Dodge and Burn acceptance. Depends on: none. Paths:
+      `scripts/paint-browser-exposure*.mjs`, the same check list,
+      `src/paint/engine/retouch-exposure.ts` for a defect.
+      Acceptance: the R05a list for both directions, plus kept hue and alpha
+      and a bright pixel that Dodge does not clip in any channel.
+      State: planned. Evidence: none.
+- [ ] R05c: Tonal range setting. Depends on: R05b. Paths:
+      `advanced-field-schema.ts`, `property-presentation.ts`,
+      `retouch-session.ts`, `drawing-retouch.ts`, `PaintToolProperties.tsx`,
+      `retouch-copy*.ts`, `public/paint/index.html`, the Paint guides.
+      Acceptance: Dodge and Burn show a Range select with All tones, Shadows,
+      Midtones and Highlights in nine languages, in the React editor and the
+      standalone page. All tones stays the default. A browser check proves
+      each range changes its own tones and leaves the others exact.
+      The startup bundle limit of 90,100 gzip bytes stays.
+      State: planned. Evidence: none.
+- [ ] R04a: Own source and aligned sampling. Depends on: none. Paths:
+      `state-input.ts`, `drawing-start.ts`, `pointer-clone-indicator.ts`,
+      `tool-settings.ts`, `retouch-copy*.ts`, `public/paint/index.html`.
+      Acceptance: Healing Brush and Clone stamp each keep their own source.
+      An Aligned checkbox for Healing Brush keeps one offset across strokes,
+      and the source marker follows that offset between and during strokes.
+      Unchecked, the default, each stroke starts at the source as today.
+      Choosing a source adds no history. State: planned. Evidence: none.
+- [ ] R04b: Portrait acceptance. Depends on: none. Paths:
+      `scripts/paint-browser-healing-portrait*.mjs`.
+      Acceptance: on the digest-pinned NASA portraits a low-strength Healing
+      stroke reduces a wrinkle without erasing it, a full-strength stroke
+      matches the surrounding tone, and pixels outside the brush and alpha stay
+      exact. Smoothing, Dodge and Burn run on the same faces.
+      State: planned. Evidence: none.
+- [ ] R04c / R05d: 8 MP probes. Depends on: none. Paths:
+      `scripts/paint-browser-soak-*.mjs`. Acceptance: Healing Brush,
+      Smoothing, Dodge and Burn run real strokes on a 4000 x 2000 raster in
+      the offline editor. The probe records handler p95 and memory, and
+      asserts a read and write limit of one brush and halo.
+      State: planned. Evidence: none.
+
+Physical devices, independent portrait review and shared rooms stay open.
+
 ### R06/R07 implementation checkpoint — 2026-12-14
 
 The editor now routes Smudge, Spot Healing, Healing Brush, Skin Smoothing, Dodge and Burn through bounded local raster sessions on the active layer. Each session uses the original document snapshot for healing, respects the active selection, tracks actual changed pixel bounds and commits one undo/shared-raster transaction per completed stroke. Click-only spot healing works; short pointer paths flush their final dab; zero-change retouch strokes restore the original copy-on-write layer and create no history entry. Liquify remains a separate multi-stroke Apply/Cancel session and is not yet exposed. Palette, keyboard shortcuts, source selection, settings and shared-raster permission integration are the next slice; browser, mobile and production acceptance remain open.
