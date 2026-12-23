@@ -1,8 +1,4 @@
 import assert from 'node:assert/strict';
-import { createRequire } from 'node:module';
-import { mkdir, writeFile } from 'node:fs/promises';
-import { join, resolve } from 'node:path';
-import { bootstrapPaintPage } from './paint-browser-bootstrap.mjs';
 import { digest } from './paint-browser-collaboration-utils.mjs';
 import { drag } from './paint-browser-move.mjs';
 import { loadPhotographyAsset } from './paint-browser-auto-photography-fixtures.mjs';
@@ -11,14 +7,8 @@ import {
   prepareSpotPortrait,
   writeSpotPortraitCrops,
 } from './paint-browser-spot-portrait-metrics.mjs';
-import { startPaintServer } from './paint-browser-server.mjs';
-import { startOfflineProxy } from './paint-browser-offline.mjs';
+import { openPortrait, output, runPortraits, sharp } from './paint-browser-portrait-run.mjs';
 
-assert.ok(process.env.PAINT_BROWSER_TOOLS && process.env.PAINT_SPOT_ASSETS && process.env.PAINT_SPOT_OUTPUT);
-const require = createRequire(join(resolve(process.env.PAINT_BROWSER_TOOLS), 'package.json'));
-const sharp = require('sharp');
-const { chromium } = require('playwright');
-const output = resolve(process.env.PAINT_SPOT_OUTPUT);
 const cases = [
   { source: 'astronaut.png', name: 'collins', point: { x: 194, y: 126 } },
   { source: 'jemison.jpg', name: 'jemison', point: { x: 258, y: 134 } },
@@ -32,21 +22,8 @@ async function verifyPortrait(browser, url, entry) {
     await loadPhotographyAsset(source, process.env.PAINT_SPOT_ASSETS),
     point,
   );
-  const { page, errors } = await bootstrapPaintPage(browser, url);
+  const { page, errors } = await openPortrait(browser, url, name, fixture, fixture.input);
   try {
-    await page.route('**/*', (route) =>
-      new URL(route.request().url()).origin === new URL(url).origin && route.request().method() === 'GET'
-        ? route.continue()
-        : route.abort(),
-    );
-    await page.locator('#file').setInputFiles({ name: `${name}.png`, mimeType: 'image/png', buffer: fixture.input });
-    await page.waitForFunction(
-      ({ w, h }) => {
-        const canvas = document.querySelector('#image');
-        return canvas.width === w && canvas.height === h;
-      },
-      { w: fixture.width, h: fixture.height },
-    );
     await page.locator('[data-tool="spotHealing"]').click();
     await page.locator('#status', { hasText: 'Retouch tools ready.' }).waitFor();
     await page.locator('#size').fill('16');
@@ -77,22 +54,4 @@ async function verifyPortrait(browser, url, entry) {
   }
 }
 
-process.env.PAINT_BROWSER_DIST = '1';
-await mkdir(output, { recursive: true });
-const { server, url } = await startPaintServer();
-let browser;
-let offline;
-try {
-  offline = await startOfflineProxy(url);
-  browser = await chromium.launch({ executablePath: process.env.PAINT_SPOT_CHROMIUM, proxy: offline.proxy });
-  await offline.verify(browser);
-  const results = [];
-  for (const entry of cases) results.push(await verifyPortrait(browser, url, entry));
-  const report = JSON.stringify({ browser: browser.version(), results }, null, 2) + '\n';
-  await writeFile(join(output, 'metrics.json'), report);
-  console.log(report.trim());
-} finally {
-  await browser?.close();
-  offline?.close();
-  await new Promise((done) => server.close(done));
-}
+await runPortraits(cases, verifyPortrait);
