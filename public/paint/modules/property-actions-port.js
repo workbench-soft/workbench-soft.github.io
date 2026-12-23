@@ -19,7 +19,7 @@ export function createPropertyActions(target) {
     if (!current || Object.keys(patch).every((key) => patch[key] === current[key])) return;
     state[id] = { ...current, ...patch };
     const button = reactOwned ? null : target.getElementById(id);
-    if (button && !button.hasAttribute('data-paint-react')) applyPropertyButton(button, patch);
+    if (button) applyPropertyButton(button, patch);
     for (const listener of listeners) listener(id, state[id]);
   }
   function publish(commands) {

@@ -129,22 +129,26 @@ test: one operation per stroke, no operation at zero strength, exact peer
 pixels, author-local Undo and Redo, viewer and locked-layer refusal, and an
 interrupted stroke replayed once after reopen.
 
-- [ ] R07a: Spot Healing. Depends on: none. Paths:
+- [x] R07a: Spot Healing. Depends on: none. Paths:
       `src/paint/collaboration/room-v3-editor-*`,
       `scripts/paint-browser-v3-retouch-*.mjs`. Acceptance: shared list above.
-      State: planned. Evidence: none.
-- [ ] R07b: Healing Brush. Depends on: R07a. Acceptance: shared list above.
+      State: implemented. Evidence:
+      `paint-browser-v3-retouch-parity.mjs` passes locally for Spot Healing with an
+      owner, an editor and a viewer in independent browsers.
+- [x] R07b: Healing Brush. Depends on: R07a. Acceptance: shared list above.
       Choosing a source, and a stroke without a source, leave the room
-      revision, operations and history unchanged. State: planned. Evidence:
-      none.
+      revision, operations and history unchanged. State: implemented, with the
+      R07d gap below. Evidence: `paint-browser-v3-retouch-parity.mjs` passes
+      locally for Healing Brush, with the source picked through Set anchor.
 - [ ] R07c: Smoothing, Dodge and Burn. Depends on: R07a. Acceptance: shared
       list above for each tool. State: planned. Evidence: none.
 - [ ] R07d: Keep the Healing source between shared strokes. Depends on: R07b.
       Paths: `src/paint/editor/shared-projection-ports.ts`,
-      `src/paint/editor/shared-raster-gesture.ts`. `restore` clears the source,
-      and a v3 room calls it after each stroke and each peer edit. From code
-      reading; R07b confirms it in the browser. State: planned, outside the
-      files of this session.
+      `src/paint/editor/shared-raster-gesture.ts`. In a v3 room `restore` clears
+      the source after each stroke, so the next stroke asks for a source again
+      and paints no pixels. A local project keeps the source. A browser probe
+      on 2026-12-23 showed both. From code reading, a peer edit clears it too.
+      State: open, outside the files of this session.
 - [x] R07e: Strokes in a room made from an opened project. Depends on: none.
       Found while testing R07a. An opened or merged layer keeps an empty object
       record such as `{ text: null }`. V3 rooms took that record for a protected

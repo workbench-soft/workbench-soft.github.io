@@ -24,7 +24,18 @@ describe('Shared Paint tool access', () => {
     const supported = ['brush', 'pencil', 'eraser', 'rect', 'ellipse', 'line', 'arrow', 'fill'];
     for (const role of ['owner', 'editor'] as const) {
       for (const tool of supported) expect(sharedToolAccess(tool, role, true).allowed).toBe(true);
-      for (const tool of ['smudge', 'clone', 'text', 'transform', 'inpaint', 'upscale', 'smart', 'rectSelect'])
+      for (const tool of [
+        'smudge',
+        'spotHealing',
+        'healing',
+        'clone',
+        'text',
+        'transform',
+        'inpaint',
+        'upscale',
+        'smart',
+        'rectSelect',
+      ])
         expect(sharedToolAccess(tool, role, true).allowed).toBe(false);
     }
     for (const tool of supported)
