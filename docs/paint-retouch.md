@@ -385,12 +385,15 @@ Each task is one PR with its tests. Shared rooms (R07) stay with their owner.
       `paint-browser-healing-portrait.mjs` passes on the Collins and Jemison
       portraits in the network-blocked offline build, Chromium 134. The numbers
       are under "Portrait evidence" below.
-- [ ] R04c / R05d: 8 MP probes. Depends on: none. Paths:
+- [x] R04c / R05d: 8 MP probes. Depends on: none. Paths:
       `scripts/paint-browser-soak-*.mjs`. Acceptance: Healing Brush,
       Smoothing, Dodge and Burn run real strokes on a 4000 x 2000 raster in
       the offline editor. The probe records handler p95 and memory, and
       asserts a read and write limit of one brush and halo.
-      State: planned. Evidence: none.
+      State: implemented. Evidence:
+      `paint-browser-soak-retouch-tools.mjs` passes in the offline editor,
+      Chromium 134, and runs with the endurance check. The numbers are under
+      "Large canvas evidence" below.
 
 ### Portrait evidence (2026-12-23)
 
@@ -417,6 +420,21 @@ alpha stayed exact, and each stroke was one exact Undo and Redo.
 - **Source choice** a source whose edge crosses the background, hair or lashes
   carries that color into the healed spot. Pick clean skin.
 
+### Large canvas evidence (2026-12-23)
+
+Each tool draws 12 strokes of 100 px with a 64 px brush on a 4000 x 2000 layer.
+The times are the p95 of 2 runs on a busy desktop PC, so they are not a budget.
+
+| Tool      | Pointer down  | Frame     | Pointer up | Largest read and write |
+| --------- | ------------- | --------- | ---------- | ---------------------- |
+| Healing   | 95 to 118 ms  | 4 to 6 ms | 6 to 7 ms  | 82 x 82 px             |
+| Smoothing | 136 to 144 ms | 3 ms      | 4 ms       | 68 x 68 px             |
+| Dodge     | 56 to 118 ms  | 2 to 3 ms | 3 to 9 ms  | 66 x 66 px             |
+| Burn      | 53 to 69 ms   | 2 ms      | 3 to 4 ms  | 66 x 66 px             |
+
+Heap use went from 5.0 MB to 5.7 MB over 48 strokes. Pointer down includes the
+layer copy that Undo needs. The check asserts the read and write limit and the
+pixels, and it records the times.
 Physical devices, independent portrait review and shared rooms stay open.
 
 ### R06/R07 implementation checkpoint — 2026-12-14
