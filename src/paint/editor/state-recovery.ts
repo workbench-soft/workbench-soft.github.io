@@ -1,7 +1,7 @@
 import type { createUnsavedProjectGuard } from '../engine/unsaved-project-guard.js';
 import type { createAutosaveController } from '../engine/autosave-controller.js';
 import type { DocumentSnapshot } from './types.js';
-import type { RecoveryDatabase, RecoveryView, RecentPanel } from './recovery-types.js';
+import type { EditorRecoveryDatabase, RecoveryView, RecentPanel } from './recovery-types.js';
 
 // Initialized in dependency order by the editor entry point.
 class RecoveryState {
@@ -10,7 +10,7 @@ class RecoveryState {
   // The record versions this tab last read or wrote, by project.
   seenVersions = new Map<string, number>();
   declare originalState: DocumentSnapshot | null;
-  declare recoveryDb: RecoveryDatabase | undefined;
+  declare recoveryDb: EditorRecoveryDatabase | undefined;
   declare recoveryReady: boolean;
   declare recoveryView: RecoveryView;
   declare blendModes: Set<string>;
