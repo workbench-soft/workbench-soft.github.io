@@ -1,0 +1,134 @@
+# Paint React ownership and typed boundaries
+
+Work record for W01 and requirements P01, P02 and P04 of the
+[Paint delivery specification](../docs/paint-delivery-spec.md). Issue
+[#1472](https://github.com/workbench-soft/workbench-soft.github.io/issues/1472).
+
+## One-pager
+
+- **Problem** the compiled editor still finds some UI state and controls by
+  looking them up in the page. The named ports between the engine and React
+  accept any type, so a wrong port compiles.
+- **Outcome** React and the engine exchange state through typed ports and
+  refs. Two Paint workers get checked TypeScript sources.
+- **Current state** the audit below is done against `08947914`. Tasks U01 to
+  U08 are planned.
+- **Next** U01, the typed port names.
+- **Waits for W02** the native controls, the standalone page and its build stay
+  until physical Windows acceptance passes.
+
+## Scope and non-goals
+
+- **In scope** the `src/paint/ui` shell, its mounts, the port registry, the
+  native handoff inside the port modules and the worker entry points.
+- **Unchanged** pixels, pointer samples and gestures stay outside React.
+  Keyboard, focus, file pickers and dialog identity keep their behavior.
+- **Out of scope** retouch options (P26 R04/R05), shared rooms, raster and layer
+  commands, recovery storage. Other sessions own those files.
+
+## Audit at `08947914`
+
+### Gaps to close
+
+- **Port names** `awaitPaintPort<T>(target, name)` trusts the caller's `T`.
+  Publishers accept any object. No check ties `file-port` to `FileCommandPort`.
+- **Ownership read from an attribute** three setting and action ports, and the
+  Recent trigger, read `data-paint-react` to learn who renders a control. The
+  same ports already hold a `reactOwned` flag.
+- **Lookups by ID inside React** the Inpaint preview and title, and the Recent
+  row and rename focus fallbacks, search the page for nodes React rendered.
+- **File pickers** the engine finds `#file`, `#layerFile` and `#projectFile` and
+  clicks them, though React renders all 3 inputs in the compiled editor.
+- **Modal state** `editorDialogIsOpen()` runs
+  `querySelector('[data-paint-modal]')` to decide whether shortcuts, paste and
+  drop are blocked.
+- **Source text tests** `gesture-performance.test.ts` and
+  `module-boundaries.test.ts` match strings of adapter source.
+- **Untyped workers** `inpaint-worker.js` and `smart-selection-worker.js` are
+  handwritten JavaScript that trusts each message.
+- **Loose action IDs** property actions use `Record<string, ...>`, so a missing
+  command fails at the click.
+- **Dead code** no module imports `upscale-form-binding.ts`, which copies native
+  handlers between forms.
+
+### Kept on purpose
+
+- **Hidden form hosts** Inpaint, Upscale and Recent park one form host outside
+  the open dialog. P02 asks for stable form portals, and the browser suite
+  checks that the host survives close and reopen.
+- **Focus capture** each dialog reads `document.activeElement` once as it opens,
+  to return focus there.
+- **Coordinate validity** Smart Selection calls `reportValidity()` on its 2
+  number inputs. P04.1 leaves browser validation in the DOM.
+
+### Waits for W02
+
+- **Duplicate native bindings** the engine binds the file toolbar, tool palette,
+  settings, property actions, layer controls, viewport buttons and Recent
+  trigger. Each port releases them when React claims it. The standalone page
+  needs them, and they also serve clicks made before React has loaded.
+- **Bootstrap markup** `InitialPropertyAction`, `InitialAdvancedSetting`,
+  `InitialLayerActions` and the static palette render controls for those
+  bindings. Removing them first would break early clicks.
+- **Mount handoff** the `claimReact` and `register` calls, and focus restored by
+  ID after a root replaces the static markup, go with the native bindings.
+- **Native views** `native-*.ts`, `inpaint-actions.ts` bindings, prompt
+  fallbacks and `public/paint/index.html`.
+
+## Acceptance
+
+- Types, lint, format, unit tests and the 100-line gate pass for each slice.
+- The generated engine matches its sources, and its gzip size stays under the
+  existing 90,100 byte gate.
+- The browser suite passes in standalone and published modes for each slice
+  that changes behavior or the engine.
+
+## Implementation checklist
+
+- [ ] U01: typed port names for the ports in `src/paint/ui`. Depends on: none.
+      Paths: `paint-port-registry.ts`, a new port map, the mounts and entries.
+      Acceptance: a wrong port type or a misspelled UI port name in a mount fails
+      the type check. Generated JavaScript is unchanged. State: planned.
+- [ ] U02: ownership comes from the port, not an attribute. Depends on: none.
+      Paths: `advanced-settings-port.ts`, `property-actions-port.ts`,
+      `tool-settings-port.ts`, `recent-dialog.ts`, `mount-sidebar.tsx`.
+      Acceptance: the ports make no `hasAttribute` call. React claims before it
+      renders, and native inputs stay live until then. State: planned.
+- [ ] U03: React dialogs focus their own nodes through refs, and the dead form
+      binding goes. Depends on: none. Paths: `InpaintDialog.tsx`,
+      `InpaintPreviewImages.tsx`, `InpaintForm.tsx`, `upscale-form-binding.ts`.
+      Acceptance: focus moves to Apply when a review opens, and only from the form
+      or an unfocused page. State: planned.
+- [ ] U04: React opens its own file pickers. Depends on: U01. Paths:
+      `PaintHeader.tsx`, `FileToolbar.tsx`, `PaintLayers.tsx`, `SidebarLayers.tsx`.
+      Acceptance: Open, Import layer and Open project open one native picker each,
+      and the same file can be chosen twice. State: planned.
+- [ ] U05: open modals are counted by a typed port. Depends on: U01. Paths:
+      `keyboard-target.ts`, a presence port, the React dialogs.
+      Acceptance: shortcuts, paste and drop stay blocked while each React modal is
+      open and work again after it closes. State: planned.
+- [ ] U06: tests assert behavior in place of source text. Depends on: none.
+      Paths: `gesture-performance.test.ts`, `module-boundaries.test.ts`.
+      Acceptance: the shortcut attribute is checked on rendered buttons and the
+      worker URL on a constructed worker. State: planned.
+- [ ] U07: typed worker entries with checked requests. Depends on: none. Paths:
+      worker sources under `src/paint/engine`, `public/paint/*-worker.js`.
+      Acceptance: generated workers match their sources, valid results are the same
+      and a malformed request gets an error reply. State: planned.
+- [ ] U08: property action IDs are a closed type. Depends on: U01. Paths:
+      `property-actions-types.ts`, `PropertyAction.tsx`, `property-panel-types.ts`.
+      Acceptance: an unknown or missing action fails the type check.
+      State: planned.
+
+## Continuation
+
+- Updated: 2026-12-23. Baseline: `workbench-soft.github.io` at `08947914`.
+- Active ownership: `paint-w01-react-ownership` on the feature queue.
+- Next: U01.
+- Blockers: the W02 list waits for physical Windows acceptance.
+
+## Changes
+
+### 2026-12-23 W01 audit
+
+- Recorded the audit and the task IDs before code. No Jira key was handed over.
