@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 export async function verifyPaintInteractionChecks(page, audit) {
   const stage = page.locator('#stage');
   await stage.focus();
+  assert.equal(await page.locator('[data-tool="eraser"]').getAttribute('aria-keyshortcuts'), 'E');
   await page.keyboard.press('e');
   assert.equal(await page.locator('[data-tool="eraser"]').getAttribute('aria-pressed'), 'true');
   await page.locator('#size').focus();

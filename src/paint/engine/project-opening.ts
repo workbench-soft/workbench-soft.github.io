@@ -6,6 +6,7 @@ type LoadedProject<S> = {
   baseline: S;
   past: S[];
   next: S[];
+  damaged?: boolean;
 };
 type Ports<F, S, I> = {
   busy(): boolean;
@@ -26,6 +27,7 @@ type Ports<F, S, I> = {
   refreshHistory(): void;
   refreshRecent(): Promise<unknown>;
   recentOpen(): boolean;
+  damagedNotice(): void;
   say(message: string): void;
   scheduleRecovery(): void;
 };
@@ -44,16 +46,17 @@ export async function openLayeredProject<F extends FileSource, S extends Project
   };
   ports.setLoading(true);
   try {
-    const { record, current, baseline, past, next } = await ports.load(file, draftId);
+    const { record, current, baseline, past, next, damaged } = await ports.load(file, draftId);
     if (!currentGeneration() || !(await ports.confirmDiscard('Open project? Unsaved changes will be lost.'))) return;
     if (!currentGeneration()) return;
     ports.reset(current.width, current.height);
     ports.restore(current);
     ports.setBaseline(baseline);
     ports.replaceHistory(past, next);
-    const name = record?.name || file?.name || 'Recovered artwork';
+    // A damaged record stays as it is. Its readable steps continue as a new project.
+    const name = (record?.name || file?.name || 'Recovered artwork') + (damaged ? ' (2)' : '');
     ports.setName(name);
-    if (draftId) {
+    if (draftId && !damaged) {
       ports.setDraftId(draftId);
       if (record?.baseline && ports.checkpoint(current, past, next)) {
         ports.status('Saved locally: ' + name + '. Original and undo/redo retained.', true);
@@ -75,6 +78,7 @@ export async function openLayeredProject<F extends FileSource, S extends Project
           : 'Legacy draft opened. Its recovered state is the new original.'
         : 'Layered project opened.',
     );
+    if (damaged) ports.damagedNotice();
     return true;
   } catch (error) {
     const message = error && typeof error === 'object' && 'message' in error ? error.message : null;

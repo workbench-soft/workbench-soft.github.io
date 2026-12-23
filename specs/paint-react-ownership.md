@@ -11,9 +11,9 @@ Work record for W01 and requirements P01, P02 and P04 of the
   accept any type, so a wrong port compiles.
 - **Outcome** React and the engine exchange state through typed ports and
   refs. Two Paint workers get checked TypeScript sources.
-- **Current state** the audit below is done against `08947914`. Tasks U01 to
-  U08 are planned.
-- **Next** U01, the typed port names.
+- **Current state** all 8 tasks, U01 to U08, are merged. The audit below was done against
+  `08947914`.
+- **Next** the W02 list, after physical Windows acceptance.
 - **Waits for W02** the native controls, the standalone page and its build stay
   until physical Windows acceptance passes.
 
@@ -89,43 +89,43 @@ Work record for W01 and requirements P01, P02 and P04 of the
       Paths: `paint-port-registry.ts`, a new port map, the mounts and entries.
       Acceptance: a wrong port type or a misspelled UI port name in a mount fails
       the type check. Generated JavaScript is the same
-      program. State: shipped in the PR titled "type the editor port names".
+      program. State: merged, [#2641](https://github.com/workbench-soft/workbench-soft.github.io/pull/2641).
 - [x] U02: ownership comes from the port, not an attribute. Depends on: none.
       Paths: `advanced-settings-port.ts`, `property-actions-port.ts`,
       `tool-settings-port.ts`, `recent-dialog.ts`, `mount-sidebar.tsx`.
       Acceptance: the ports make no `hasAttribute` call. React claims before it
-      renders, and native inputs stay live until then. State: shipped.
+      renders, and native inputs stay live until then. State: merged, [#2649](https://github.com/workbench-soft/workbench-soft.github.io/pull/2649).
 - [x] U03: React dialogs focus their own nodes through refs, and the dead form
       binding goes. Depends on: none. Paths: `InpaintDialog.tsx`,
       `InpaintPreviewImages.tsx`, `InpaintForm.tsx`, `upscale-form-binding.ts`.
       Acceptance: focus moves to Apply when a review opens, and only from the form
-      or an unfocused page. State: shipped.
+      or an unfocused page. State: merged, [#2653](https://github.com/workbench-soft/workbench-soft.github.io/pull/2653).
 - [x] U04: React opens its own file pickers. Depends on: U01. Paths:
       `PaintHeader.tsx`, `FileToolbar.tsx`, `PaintLayers.tsx`, `SidebarLayers.tsx`.
       Acceptance: Open, Import layer and Open project open one native picker each,
-      and the same file can be chosen twice. State: shipped.
+      and the same file can be chosen twice. State: merged, [#2655](https://github.com/workbench-soft/workbench-soft.github.io/pull/2655).
 - [x] U05: open modals are counted by a typed port. Depends on: U01. Paths:
       `keyboard-target.ts`, a presence port, the React dialogs.
       Acceptance: shortcuts, paste and drop stay blocked while each React modal is
-      open and work again after it closes. State: shipped.
-- [ ] U06: tests assert behavior in place of source text. Depends on: none.
+      open and work again after it closes. State: merged, [#2662](https://github.com/workbench-soft/workbench-soft.github.io/pull/2662).
+- [x] U06: tests assert behavior in place of source text. Depends on: none.
       Paths: `gesture-performance.test.ts`, `module-boundaries.test.ts`.
       Acceptance: the shortcut attribute is checked on rendered buttons and the
-      worker URL on a constructed worker. State: planned.
+      worker URL on a constructed worker. State: merged, [#2668](https://github.com/workbench-soft/workbench-soft.github.io/pull/2668).
 - [x] U07: typed worker entries with checked requests. Depends on: none. Paths:
       worker sources under `src/paint/engine`, `public/paint/*-worker.js`.
       Acceptance: generated workers match their sources, valid results are the same
-      and a malformed request gets an error reply. State: shipped.
+      and a malformed request gets an error reply. State: merged, [#2665](https://github.com/workbench-soft/workbench-soft.github.io/pull/2665).
 - [x] U08: property action IDs are a closed type. Depends on: U01. Paths:
       `property-actions-types.ts`, `PropertyAction.tsx`, `property-panel-types.ts`.
       Acceptance: an unknown or missing action fails the type check.
-      State: shipped.
+      State: merged, [#2658](https://github.com/workbench-soft/workbench-soft.github.io/pull/2658).
 
 ## Continuation
 
 - Updated: 2026-12-23. Baseline: `workbench-soft.github.io` at `08947914`.
-- Active ownership: `paint-w01-react-ownership` on the feature queue.
-- Next: U06.
+- Active ownership: none.
+- Next: the W02 list.
 - Blockers: the W02 list waits for physical Windows acceptance.
 
 ## Changes
@@ -192,3 +192,20 @@ Work record for W01 and requirements P01, P02 and P04 of the
   come from one build, and their replies are already checked.
 - Evidence: `paint-browser-ai-real.mjs` ran the actual SlimSAM model twice through
   the generated worker. The annotated photo check did not run.
+
+### 2026-12-23 U06
+
+- `createModuleWorker` starts the 3 workers from a closed list of names. Its test
+  checks the URL, the module type and that each file ships.
+- The palette test reads the rendered buttons. The browser suite reads the attribute
+  in standalone mode too, where the native palette sets it.
+- All U tasks are done. The "Waits for W02" list stays open.
+
+### 2026-12-23 Verification on main
+
+- On `7837d738` the picker, modal shortcut, drop and recognition checks pass. The
+  modal shortcut check runs in the compiled editor only.
+- The full browser suite on main stops earlier, at "stroke previews remain bounded"
+  in `paint-browser-input-latency.mjs`. It fails since [#2654](https://github.com/workbench-soft/workbench-soft.github.io/pull/2654) (W03), which draws
+  whole layers inside a clip. The probe still counts the unclipped area.
+- Open: a full green browser run on main for the merged slices.
