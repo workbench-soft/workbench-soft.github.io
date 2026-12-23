@@ -129,10 +129,12 @@ test: one operation per stroke, no operation at zero strength, exact peer
 pixels, author-local Undo and Redo, viewer and locked-layer refusal, and an
 interrupted stroke replayed once after reopen.
 
-- [ ] R07a: Spot Healing. Depends on: none. Paths:
+- [x] R07a: Spot Healing. Depends on: none. Paths:
       `src/paint/collaboration/room-v3-editor-*`,
       `scripts/paint-browser-v3-retouch-*.mjs`. Acceptance: shared list above.
-      State: planned. Evidence: none.
+      State: implemented. Evidence:
+      `paint-browser-v3-retouch-parity.mjs` passes locally for Spot Healing with an
+      owner, an editor and a viewer in independent browsers.
 - [ ] R07b: Healing Brush. Depends on: R07a. Acceptance: shared list above.
       Choosing a source, and a stroke without a source, leave the room
       revision, operations and history unchanged. State: planned. Evidence:
