@@ -10,6 +10,7 @@ import { verifyV3OpenedProject } from './paint-browser-v3-opened-project.mjs';
 import { verifyV3Resize } from './paint-browser-v3-resize.mjs';
 import { verifyV3ServiceLiquify } from './paint-browser-v3-service-liquify.mjs';
 import { verifyV3ServiceSmudge } from './paint-browser-v3-service-smudge.mjs';
+import { verifyV3RetouchTools } from './paint-browser-v3-retouch-tools.mjs';
 import { verifyRejectedV3Resize } from './paint-browser-v3-rejected-resize.mjs';
 import { editExposure, replaceV3Generation, waitV3Generation } from './paint-browser-v3-service-actions.mjs';
 import { verifyRestoredV3Viewer } from './paint-browser-v3-restored-viewer.mjs';
@@ -28,6 +29,8 @@ export async function verifyV3ServiceBrowser(browser, url) {
     await verifyV3ServiceLiquify({ client, url, content, serviceOrigin, errors });
     phase = 'Smudge converges and reconnects through a real local v3 room';
     await verifyV3ServiceSmudge(harness, url);
+    phase = 'retouch tools converge and reconnect through a real local v3 room';
+    await verifyV3RetouchTools(harness, url);
     let owner = await client();
     phase = 'share and join with correction protocol';
     await shareRoom(owner);

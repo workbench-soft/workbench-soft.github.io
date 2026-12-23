@@ -52,6 +52,14 @@ author-local Undo/Redo, viewer refusal and replay after an interrupted write.
 V1 and V2 rooms still require a local project for Smudge. V3 physical staging
 remains part of the rollout acceptance.
 
+## Spot Healing
+
+Authenticated writers in v3 rooms can use Spot Healing under the same rules as
+Smudge. `scripts/paint-browser-v3-retouch-parity.mjs` checks one bounded write
+per stroke, exact peer pixels, author-local Undo and Redo, and one exact replay
+after an interrupted write. A viewer, a locked layer and a zero-strength stroke
+send no write. V1 and V2 rooms still require a local project.
+
 ## Liquify Apply
 
 The existing v3 raster writer receives a single sparse patch from the detached

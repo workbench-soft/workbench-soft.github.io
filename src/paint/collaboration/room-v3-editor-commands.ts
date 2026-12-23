@@ -4,6 +4,8 @@ import { sharedRasterTools } from './tool-access';
 import { createV3RasterEditorCommands } from './room-v3-editor-raster';
 
 const localTools = new Set(['hand', 'eyedropper', 'rectSelect', 'ellipseSelect', 'lasso', 'wand']);
+// Retouch tools whose strokes passed the shared v3 acceptance. V1 and V2 rooms keep refusing them.
+const retouchTools = new Set(['smudge', 'spotHealing']);
 
 export function createV3EditorCommands(options: {
   session: () => RoomV3Session;
@@ -39,7 +41,7 @@ export function createV3EditorCommands(options: {
       if (tool === 'hand' || tool === 'eyedropper') return { allowed: true, reason: null };
       if (tool === 'upscale' && options.resize && capture()) return { allowed: true, reason: null };
       const status = options.session().status();
-      const rasterTool = tool === 'smudge' || sharedRasterTools.has(tool);
+      const rasterTool = retouchTools.has(tool) || sharedRasterTools.has(tool);
       if (status.rejected && rasterTool)
         return { allowed: false, reason: 'Export or discard the rejected change from Saved shared projects first.' };
       if (raster && rasterTool && options.role() !== 'viewer' && status.phase === 'ready')
