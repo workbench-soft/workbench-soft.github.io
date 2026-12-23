@@ -90,8 +90,7 @@ export async function verifyBlendModes(page) {
     assert.ok(supported, blend + ': browser supports composite operation');
     assert.equal(repeatedError, 0, blend + ': repeated preview is bit-identical');
     assert.equal(outsideError, 0, blend + ': pixels outside dirty region are untouched');
-    // Chromium uses different rounding paths for cropped and whole-image drawImage.
-    assert.ok(partialError <= 1, blend + ': dirty and full premultiplied pixels match within one unit');
+    assert.equal(partialError, 0, blend + ': dirty and full redraws are identical');
     assert.equal(referenceError, 0, blend + ': matches direct canvas composition');
     assert.ok(exportError <= 1, blend + ': transparent PNG preserves premultiplied pixels');
   }

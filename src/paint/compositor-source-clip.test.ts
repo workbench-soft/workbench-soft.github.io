@@ -6,10 +6,10 @@ afterEach(() => {
 });
 
 it.each([
-  ['Apple Computer, Inc.', 'Safari', false],
-  ['Google Inc.', 'Chrome', true],
-  ['', 'Firefox', true],
-])('clips writes and selects the correct source path for %s %s', async (vendor, userAgent, cropSource) => {
+  ['Apple Computer, Inc.', 'Safari'],
+  ['Google Inc.', 'Chrome'],
+  ['', 'Firefox'],
+])('clips a dirty update and draws the whole layer for %s %s', async (vendor, userAgent) => {
   vi.stubGlobal('navigator', { vendor, userAgent });
   const { renderLayersToCanvas } = await import('./engine/layer-compositor');
   const ctx = {
@@ -31,8 +31,6 @@ it.each([
   expect(ctx.rect).toHaveBeenCalledExactlyOnceWith(2, 3, 4, 5);
   expect(ctx.clip).toHaveBeenCalledOnce();
   expect(ctx.clearRect).toHaveBeenCalledExactlyOnceWith(2, 3, 4, 5);
-  expect(ctx.drawImage).toHaveBeenCalledExactlyOnceWith(
-    ...(cropSource ? [canvas, 2, 3, 4, 5, 2, 3, 4, 5] : [canvas, 0, 0]),
-  );
+  expect(ctx.drawImage).toHaveBeenCalledExactlyOnceWith(canvas, 0, 0);
   expect(ctx.restore).toHaveBeenCalledOnce();
 });
