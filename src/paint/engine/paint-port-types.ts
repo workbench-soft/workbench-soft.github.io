@@ -9,6 +9,7 @@ import type { FileCommandPort } from '../ui/file-toolbar-types.js';
 import type { InpaintDialogPort } from '../ui/inpaint-dialog-types.js';
 import type { LayerControlsPort } from '../ui/layer-controls-types.js';
 import type { LayerPort, RenameLayerRequest } from '../ui/layer-types.js';
+import type { ModalPresencePort } from '../ui/modal-presence-types.js';
 import type { PropertyActionsPort } from '../ui/property-actions-types.js';
 import type { RecentDialogPort } from '../ui/recent-dialog-types.js';
 import type { ToolPalettePort } from '../ui/tool-palette-types.js';
@@ -36,6 +37,7 @@ export type PaintPorts = {
   'layer-controls': LayerControlsPort;
   'layer-port': LayerPort;
   'liquify-session': LiquifySessionPort;
+  'modal-presence': ModalPresencePort;
   'property-actions': PropertyActionsPort;
   'property-presentation': PropertyPresentationPort;
   'recent-dialog': RecentDialogPort;

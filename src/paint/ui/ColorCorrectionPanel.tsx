@@ -1,5 +1,6 @@
 import { useRef } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
+import { PaintModalContent } from './PaintModalContent';
 import { correctionTargetCopy } from './color-correction-target-copy';
 import { correctionCopy } from './color-correction-copy';
 import type { CorrectionOpenOptions, ColorCorrectionPanelSession } from './color-correction-panel-types';
@@ -35,9 +36,8 @@ export function ColorCorrectionPanel({
     <Dialog.Root open onOpenChange={(open) => !open && !switching && actions.cancel()}>
       <Dialog.Portal>
         <Dialog.Overlay className="paint-modal-overlay" />
-        <Dialog.Content
+        <PaintModalContent
           className="paint-modal-content"
-          data-paint-modal=""
           data-correction-target={session.targetKind ?? 'layer'}
           data-correction-mode={session.mode}
           data-correction-index={session.index}
@@ -93,7 +93,7 @@ export function ColorCorrectionPanel({
             cancel={actions.cancel}
             apply={() => void actions.apply()}
           />
-        </Dialog.Content>
+        </PaintModalContent>
       </Dialog.Portal>
     </Dialog.Root>
   );

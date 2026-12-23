@@ -11,6 +11,7 @@ import { wheelNavigation } from './viewport-navigation.js';
 import { openFile } from './file-import.js';
 import { initializePhotoDropZone } from './photo-drop-zone.js';
 import { editorDialogIsOpen } from './keyboard-target.js';
+import { publishModalPresence } from './modal-presence.js';
 
 export function toggleCloneSampling() {
   input.sampling = !input.sampling;
@@ -35,6 +36,7 @@ export function selectSmartCoordinates() {
 }
 
 export function initializeInputShortcuts() {
+  publishModalPresence(document);
   surfaces.viewport.addEventListener(
     'wheel',
     (e) => {

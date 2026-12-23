@@ -1,11 +1,11 @@
-import { requestPaintView } from './paint-port-registry.js';
+import { getPaintPort, requestPaintView } from './paint-port-registry.js';
+import type { ModalPresencePort } from '../ui/modal-presence-types.js';
 import type { DropMode } from './file-drop-policy.js';
 
 function nativeDropChoice(ownerDocument: Document, count: number, complete: (mode: DropMode | null) => void) {
   const view = ownerDocument.defaultView;
   const trigger = ownerDocument.activeElement;
   const dialog = ownerDocument.createElement('dialog');
-  dialog.dataset.paintModal = '';
   dialog.setAttribute('aria-labelledby', 'paint-drop-title');
   dialog.setAttribute('aria-describedby', 'paint-drop-description');
   const title = ownerDocument.createElement('h2');
@@ -19,6 +19,7 @@ function nativeDropChoice(ownerDocument: Document, count: number, complete: (mod
     (count > 1 ? ' When replacing, the first image sets the canvas and the rest become layers.' : '');
   const actions = ownerDocument.createElement('div');
   actions.className = 'dialog-actions';
+  const leave = getPaintPort<ModalPresencePort>(ownerDocument, 'modal-presence')?.enter();
   let choice: DropMode | null = null;
   function button(label: string, mode: DropMode | null) {
     const control = ownerDocument.createElement('button');
@@ -39,6 +40,7 @@ function nativeDropChoice(ownerDocument: Document, count: number, complete: (mod
     'close',
     () => {
       dialog.remove();
+      leave?.();
       const target =
         view && trigger instanceof view.HTMLElement && trigger.isConnected && trigger !== ownerDocument.body
           ? trigger

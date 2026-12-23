@@ -1,5 +1,6 @@
 import { registerPaintPort } from '../../../public/paint/modules/paint-port-registry.js';
 import * as Dialog from '@radix-ui/react-dialog';
+import { PaintModalContent } from './PaintModalContent';
 import { useEffect, useRef, useState } from 'react';
 import type { DropChoiceRequest, DropMode } from '../engine/file-drop-policy';
 
@@ -37,9 +38,8 @@ export function DropImageDialog() {
     <Dialog.Root open={request !== null} onOpenChange={(open) => !open && finish(null)}>
       <Dialog.Portal>
         <Dialog.Overlay className="paint-modal-overlay" />
-        <Dialog.Content
+        <PaintModalContent
           className="paint-modal-content"
-          data-paint-modal=""
           onCloseAutoFocus={(event) => {
             event.preventDefault();
             if (trigger.current?.isConnected && trigger.current !== document.body)
@@ -63,7 +63,7 @@ export function DropImageDialog() {
               {multiple ? 'New layers' : 'New layer'}
             </button>
           </div>
-        </Dialog.Content>
+        </PaintModalContent>
       </Dialog.Portal>
     </Dialog.Root>
   );

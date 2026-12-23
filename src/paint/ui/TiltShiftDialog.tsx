@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
+import { PaintModalContent } from './PaintModalContent';
 import type { TiltShiftSession } from '../editor/tilt-shift-port';
 import { tiltShiftFields, type TiltShiftSettings } from '../engine/tilt-shift';
 import { correctionCopy } from './color-correction-copy';
@@ -48,9 +49,8 @@ export function TiltShiftDialog({
     <Dialog.Root open onOpenChange={(open) => !open && !pending.current && close()}>
       <Dialog.Portal>
         <Dialog.Overlay className="paint-modal-overlay" />
-        <Dialog.Content
+        <PaintModalContent
           className="paint-modal-content"
-          data-paint-modal=""
           onCloseAutoFocus={(event) => {
             event.preventDefault();
             restoreFocus();
@@ -93,7 +93,7 @@ export function TiltShiftDialog({
               {copy.apply}
             </button>
           </div>
-        </Dialog.Content>
+        </PaintModalContent>
       </Dialog.Portal>
     </Dialog.Root>
   );
