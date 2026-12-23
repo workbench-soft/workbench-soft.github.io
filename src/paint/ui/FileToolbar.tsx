@@ -1,4 +1,4 @@
-import { useSyncExternalStore } from 'react';
+import { useRef, useSyncExternalStore } from 'react';
 import { useStore } from 'zustand';
 import type { StoreApi } from 'zustand/vanilla';
 import { FileActionButton } from './FileActionButton';
@@ -14,9 +14,10 @@ export function FileToolbar({ port, store, target }: Props) {
   const canRedo = useStore(store, (state) => state.canRedo);
   const { commands } = port;
   const recentOpen = useSyncExternalStore(commands.subscribeRecentOpen, commands.isRecentOpen);
+  const filePicker = useRef<HTMLInputElement>(null);
   const actions = {
     new: commands.newImage,
-    open: commands.openPicker,
+    open: () => filePicker.current?.click(),
     undo: commands.undo,
     redo: commands.redo,
     save: commands.download,
@@ -26,6 +27,7 @@ export function FileToolbar({ port, store, target }: Props) {
       recentOpen={recentOpen}
       toggleRecent={commands.toggleRecent}
       openFile={commands.openFile}
+      filePicker={filePicker}
       sharedProject={
         target && (
           <>
