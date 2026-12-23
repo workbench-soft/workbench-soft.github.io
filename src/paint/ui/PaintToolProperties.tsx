@@ -6,7 +6,7 @@ import { PaintRangeField } from './PaintRangeField';
 import { PaintSmartControls } from './PaintSmartControls';
 import { PaintTextOptions } from './PaintTextOptions';
 import { PaintInpaintOptions } from './PaintInpaintOptions';
-import { paletteLocale, retouchCopy } from './retouch-copy';
+import { paletteLocale, retouchCopy, settingLabel } from './retouch-copy';
 
 export function PaintToolProperties({ controls }: { controls?: PropertyPanelControls }) {
   return (
@@ -48,7 +48,7 @@ export function PaintToolProperties({ controls }: { controls?: PropertyPanelCont
           {controls?.tool(setting.id) ?? (
             <>
               <input id={setting.id} type="checkbox" defaultChecked={setting.initial} />
-              {setting.label}
+              {settingLabel(setting)}
             </>
           )}
         </label>

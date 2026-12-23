@@ -4,7 +4,7 @@ import { ui } from './state-ui.js';
 import { point } from './viewport-navigation.js';
 import { placeCloneIndicator } from './pointer-modifiers.js';
 import { advancedValue } from './properties.js';
-import { value } from './tool-settings.js';
+import { toolValue, value } from './tool-settings.js';
 import type { Point } from './types.js';
 import { sourceTool } from '../engine/gesture-start-routing.js';
 
@@ -29,10 +29,9 @@ export function updateCloneIndicator(hover: Point | null, panning: boolean) {
   const diameter = brush ? brush.width : value('size');
   if (p && !cursor.hidden) placeCloneIndicator(cursor, p, diameter);
   if (!anchor.hidden && input.source) {
-    const sample =
-      p && (g?.kind === 'clone' || g?.kind === 'healing') && g.offset
-        ? { x: p.x + g.offset.x, y: p.y + g.offset.y }
-        : input.source;
+    const stroke = g?.kind === 'clone' || g?.kind === 'healing' ? g : null;
+    const offset = stroke ? stroke.offset : toolValue('aligned') ? input.source.offset : undefined;
+    const sample = p && offset ? { x: p.x + offset.x, y: p.y + offset.y } : input.source;
     placeCloneIndicator(anchor, sample, diameter);
   }
 }

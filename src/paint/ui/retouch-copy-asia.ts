@@ -4,6 +4,7 @@ export const zh: RetouchCopy = {
   group: '修饰',
   strength: '强度',
   range: '范围',
+  aligned: '对齐',
   tones: { all: '全部色调', shadows: '阴影', midtones: '中间调', highlights: '高光' },
   tools: {
     smudge: ['涂抹', '涂抹：拖动以混合附近的颜色'],
@@ -18,6 +19,7 @@ export const ja: RetouchCopy = {
   group: 'レタッチ',
   strength: '強さ',
   range: '範囲',
+  aligned: '調整あり',
   tones: { all: 'すべての階調', shadows: 'シャドウ', midtones: '中間調', highlights: 'ハイライト' },
   tools: {
     smudge: ['指先', '指先：ドラッグして周りの色をなじませます'],
@@ -32,6 +34,7 @@ export const ko: RetouchCopy = {
   group: '리터치',
   strength: '강도',
   range: '범위',
+  aligned: '정렬',
   tones: { all: '전체 톤', shadows: '그림자', midtones: '중간톤', highlights: '하이라이트' },
   tools: {
     smudge: ['손가락', '손가락: 드래그해 주변 색을 섞습니다'],

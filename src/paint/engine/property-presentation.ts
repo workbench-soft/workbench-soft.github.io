@@ -14,6 +14,7 @@ export function toolOptionVisibility(tool: string, selection: boolean) {
     sizeOption: !drawing || tool === 'fill',
     opacityOption: !drawing || retouch || tool === 'inpaint',
     strengthOption: !retouch,
+    alignedOption: tool !== 'healing',
     retouchToneOption: !['dodge', 'burn'].includes(tool),
     inpaintOptions: tool !== 'inpaint',
     textOptions: tool !== 'text',

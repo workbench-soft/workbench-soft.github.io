@@ -17,9 +17,9 @@ export function paletteLocale() {
   return typeof navigator === 'undefined' ? 'en' : navigator.language;
 }
 
-/** The Strength label follows the browser language; the older labels are English only. */
-export function rangeLabel(setting: { id: string; label: string }, locale = paletteLocale()) {
-  return setting.id === 'strength' ? retouchCopy(locale).strength : setting.label;
+/** The retouch settings follow the browser language; the older labels are English only. */
+export function settingLabel({ id, label }: { id: string; label: string }, locale = paletteLocale()) {
+  return id === 'strength' || id === 'aligned' ? retouchCopy(locale)[id] : label;
 }
 
 /** The schema lists the tone values only, so the panel names them here. */

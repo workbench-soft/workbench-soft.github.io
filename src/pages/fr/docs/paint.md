@@ -15,7 +15,7 @@ Ouvrez une image ou une toile vide. Choisissez pinceau, crayon, gomme, ligne, re
 Le groupe Retouche contient Doigt, Correcteur localisé, Correcteur, Tampon de duplication, Lissage, Densité − et Densité +. Size, Intensité et Feather règlent chaque trait. À 0 % d'intensité, l'image reste inchangée.
 
 - **Correcteur localisé** touchez ou peignez un petit défaut, et Paint le remplit à partir des pixels voisins.
-- **Correcteur et Tampon de duplication** appuyez sur Set anchor puis touchez la source, ou cliquez-la avec Alt (Option sur Mac). Peignez ensuite la zone à corriger.
+- **Correcteur et Tampon de duplication** appuyez sur Set anchor puis touchez la source, ou cliquez-la avec Alt (Option sur Mac). Peignez ensuite la zone à corriger. Aligné garde la même distance à la source d’un trait à l’autre avec le Correcteur.
 - **Doigt, Lissage, Densité − et Densité +** faites glisser pour mélanger les couleurs, adoucir la texture fine, éclaircir ou assombrir. Gamme limite Densité − et Densité + aux ombres, aux tons moyens ou aux hautes lumières.
 
 Chaque trait s'annule en une seule étape. Les outils marchent à la souris, au stylet et au doigt, et les boutons répondent à Tab, Entrée et Espace.

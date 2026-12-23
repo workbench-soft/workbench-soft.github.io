@@ -9,7 +9,7 @@ export function toolValue(id: ToolTextKey): string;
 export function toolValue(id: ToolSettingKey): string | boolean;
 export function toolValue(id: ToolSettingKey): string | boolean {
   const value = ui.toolSettingsPort?.getValue(id) ?? ui.toolDefaults[id];
-  if (id === 'contiguous' || id === 'filled') {
+  if (id === 'contiguous' || id === 'filled' || id === 'aligned') {
     if (typeof value === 'boolean') return value;
   } else if (typeof value === 'string') return value;
   throw new TypeError(`Invalid tool setting: ${id}`);

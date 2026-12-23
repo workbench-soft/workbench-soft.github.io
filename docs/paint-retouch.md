@@ -351,14 +351,20 @@ Each task is one PR with its tests. Shared rooms (R07) stay with their owner.
       on the site and network-blocked offline builds in Chromium 134, with the
       German labels at 390 px. The standalone page holds the select in English
       only and hides it, since that page has no Dodge or Burn button.
-- [ ] R04a: Own source and aligned sampling. Depends on: none. Paths:
+- [x] R04a: Own source and aligned sampling. Depends on: none. Paths:
       `state-input.ts`, `drawing-start.ts`, `pointer-clone-indicator.ts`,
       `tool-settings.ts`, `retouch-copy*.ts`, `public/paint/index.html`.
       Acceptance: Healing Brush and Clone stamp each keep their own source.
       An Aligned checkbox for Healing Brush keeps one offset across strokes,
       and the source marker follows that offset between and during strokes.
       Unchecked, the default, each stroke starts at the source as today.
-      Choosing a source adds no history. State: planned. Evidence: none.
+      Choosing a source adds no history. State: implemented.
+      Evidence: `paint-browser-healing-aligned.mjs` passes on the site and
+      network-blocked offline builds in Chromium 134. It compares the pixels of
+      aligned and unaligned strokes and the marker position. Undo, an unchanged
+      stroke and a cancelled stroke keep the source on the same layer. Clone
+      stamp has no Aligned setting. The standalone page shows the label in
+      English only and hides it, since that page has no Healing button.
 - [ ] R04b: Portrait acceptance. Depends on: none. Paths:
       `scripts/paint-browser-healing-portrait*.mjs`.
       Acceptance: on the digest-pinned NASA portraits a low-strength Healing

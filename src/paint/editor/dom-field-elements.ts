@@ -19,6 +19,7 @@ export type FieldElements = Record<
   | 'smartY'
   | 'contiguous'
   | 'filled'
+  | 'aligned'
   | 'snapEnabled'
   | 'rulersEnabled'
   | 'guidesEnabled'

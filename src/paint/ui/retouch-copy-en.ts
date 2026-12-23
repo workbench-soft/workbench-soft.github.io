@@ -13,6 +13,7 @@ export type RetouchCopy = {
   group: string;
   strength: string;
   range: string;
+  aligned: string;
   tones: Record<Tone, string>;
   tools: Record<RetouchTool, readonly [string, string]>;
 };
@@ -20,6 +21,7 @@ export const en: RetouchCopy = {
   group: 'Retouch',
   strength: 'Strength',
   range: 'Range',
+  aligned: 'Aligned',
   tones: { all: 'All tones', shadows: 'Shadows', midtones: 'Midtones', highlights: 'Highlights' },
   tools,
 };
