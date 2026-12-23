@@ -114,6 +114,49 @@ palette labels are English only; localizing them is outside R06.
 - Provide a safe optional duplicate-layer workflow and support save/reopen, recovery and export without silently changing unrelated data.
 - For shared documents, commit deterministic bounded patches using the authorized raster transaction path. Resolve conflicting updates through the existing protocol; never overwrite newer peer edits or bypass permissions. Verify offline replay, two-client equality and local-origin undo. If a shared mode cannot safely support a tool yet, explicitly disable it with a reason and record the parity gap until repaired.
 
+### R07 shared-room tool plan (2026-12-23)
+
+Baseline: main `08947914`. Smudge works in v3 rooms (R01a). Spot Healing,
+Healing Brush, Smoothing, Dodge and Burn are still refused there. V1 and V2
+rooms keep refusing all of them with a reason. Issue:
+[#2246](https://github.com/workbench-soft/workbench-soft.github.io/issues/2246).
+
+Each slice admits its tools in `room-v3-editor-commands.ts` only. The existing
+v3 raster writer keeps the target stamp, the journal and the history.
+
+Shared acceptance for R07a to R07c, in the authenticated local Worker browser
+test: one operation per stroke, no operation at zero strength, exact peer
+pixels, author-local Undo and Redo, viewer and locked-layer refusal, and an
+interrupted stroke replayed once after reopen.
+
+- [x] R07a: Spot Healing. Depends on: none. Paths:
+      `src/paint/collaboration/room-v3-editor-*`,
+      `scripts/paint-browser-v3-retouch-*.mjs`. Acceptance: shared list above.
+      State: implemented. Evidence:
+      `paint-browser-v3-retouch-parity.mjs` passes locally for Spot Healing with an
+      owner, an editor and a viewer in independent browsers.
+- [ ] R07b: Healing Brush. Depends on: R07a. Acceptance: shared list above.
+      Choosing a source, and a stroke without a source, leave the room
+      revision, operations and history unchanged. State: planned. Evidence:
+      none.
+- [ ] R07c: Smoothing, Dodge and Burn. Depends on: R07a. Acceptance: shared
+      list above for each tool. State: planned. Evidence: none.
+- [ ] R07d: Keep the Healing source between shared strokes. Depends on: R07b.
+      Paths: `src/paint/editor/shared-projection-ports.ts`,
+      `src/paint/editor/shared-raster-gesture.ts`. `restore` clears the source,
+      and a v3 room calls it after each stroke and each peer edit. From code
+      reading; R07b confirms it in the browser. State: planned, outside the
+      files of this session.
+- [x] R07e: Strokes in a room made from an opened project. Depends on: none.
+      Found while testing R07a. An opened or merged layer keeps an empty object
+      record such as `{ text: null }`. V3 rooms took that record for a protected
+      object and refused every drawing tool on it. The editor, the journal and
+      the service now share one check, `isV3PlainRaster`. Text, extracted
+      objects and retained originals stay refused. State: implemented.
+      Evidence: `document-v3-raster-append.test.ts` and
+      `paint-browser-v3-opened-project.mjs` pass locally, with exact peer
+      pixels after the stroke, Undo and Redo.
+
 ## R08 — Quality, performance and release
 
 - Add focused kernel, gesture, UI, runtime and integration regression tests. Include licensed portrait fixtures plus synthetic gradients, lines, checkerboards and transparency. Keep unrelated tests intact.
@@ -258,6 +301,74 @@ A 50% dab samples a darker textured donor and reduces a narrow wrinkle
 without erasing it or imposing the donor's illumination. The source pixel and
 alpha stay exact, and one Undo/Redo round trip restores every pixel. The
 compiled site and network-blocked offline build passed locally in Chromium 156. Physical Option-key and portrait acceptance remain open.
+
+### R04 and R05 delivery plan (2026-12-23)
+
+Baseline: main `08947914`. The kernels, stroke routing, palette, Size,
+Strength and Feather already ship. Read in the code, the local gaps are:
+
+- **Browser evidence** no compiled-editor check covers Smoothing or the
+  Dodge and Burn pixels. One Burn stroke only proves that the page darkens.
+- **Tonal range** the kernel takes shadows, midtones or highlights.
+  `retouch-session.ts` always passes `all`, and no control picks another.
+- **Source** Healing Brush and Clone stamp share one anchor. Each stroke
+  starts again at that anchor, so sampling is aligned only within a stroke.
+- **Portrait and 8 MP** only Spot Healing has a NASA portrait runner and only
+  Spot Healing, Smudge and Liquify have an 8 MP probe.
+
+Each task is one PR with its tests. Shared rooms (R07) stay with their owner.
+
+- [x] R05a: Smoothing acceptance. Depends on: none. Paths:
+      `scripts/paint-browser-smoothing*.mjs`, `scripts/paint-browser-check.mjs`,
+      `src/paint/engine/retouch-smoothing.ts` for a defect.
+      Acceptance: on the site and offline builds fine noise drops, a strong
+      edge and a pore-sized dark detail stay, Size, Strength and Feather each
+      change the result, a feathered selection scales it, transparent and
+      outside pixels stay exact. Zero strength adds no history. One stroke is
+      one entry with exact Undo and Redo. State: implemented.
+      Evidence: `paint-browser-smoothing.mjs` passes on the site and
+      network-blocked offline builds in Chromium 134. The kernel needed no fix.
+- [x] R05b: Dodge and Burn acceptance. Depends on: none. Paths:
+      `scripts/paint-browser-exposure*.mjs`, the same check list,
+      `src/paint/engine/retouch-exposure.ts` for a defect.
+      Acceptance: the R05a list for both directions, plus kept hue and alpha
+      and a bright pixel that Dodge does not clip in any channel.
+      State: implemented. Evidence: `paint-browser-exposure.mjs` passes on the
+      site and network-blocked offline builds in Chromium 134. A 100% Dodge
+      keeps the hue of a bright pixel within 12%. The kernel needed no fix.
+- [ ] R05c: Tonal range setting. Depends on: R05b. Paths:
+      `advanced-field-schema.ts`, `property-presentation.ts`,
+      `retouch-session.ts`, `drawing-retouch.ts`, `PaintToolProperties.tsx`,
+      `retouch-copy*.ts`, `public/paint/index.html`, the Paint guides.
+      Acceptance: Dodge and Burn show a Range select with All tones, Shadows,
+      Midtones and Highlights in nine languages, in the React editor and the
+      standalone page. All tones stays the default. A browser check proves
+      each range changes its own tones and leaves the others exact.
+      The startup bundle limit of 90,100 gzip bytes stays.
+      State: planned. Evidence: none.
+- [ ] R04a: Own source and aligned sampling. Depends on: none. Paths:
+      `state-input.ts`, `drawing-start.ts`, `pointer-clone-indicator.ts`,
+      `tool-settings.ts`, `retouch-copy*.ts`, `public/paint/index.html`.
+      Acceptance: Healing Brush and Clone stamp each keep their own source.
+      An Aligned checkbox for Healing Brush keeps one offset across strokes,
+      and the source marker follows that offset between and during strokes.
+      Unchecked, the default, each stroke starts at the source as today.
+      Choosing a source adds no history. State: planned. Evidence: none.
+- [ ] R04b: Portrait acceptance. Depends on: none. Paths:
+      `scripts/paint-browser-healing-portrait*.mjs`.
+      Acceptance: on the digest-pinned NASA portraits a low-strength Healing
+      stroke reduces a wrinkle without erasing it, a full-strength stroke
+      matches the surrounding tone, and pixels outside the brush and alpha stay
+      exact. Smoothing, Dodge and Burn run on the same faces.
+      State: planned. Evidence: none.
+- [ ] R04c / R05d: 8 MP probes. Depends on: none. Paths:
+      `scripts/paint-browser-soak-*.mjs`. Acceptance: Healing Brush,
+      Smoothing, Dodge and Burn run real strokes on a 4000 x 2000 raster in
+      the offline editor. The probe records handler p95 and memory, and
+      asserts a read and write limit of one brush and halo.
+      State: planned. Evidence: none.
+
+Physical devices, independent portrait review and shared rooms stay open.
 
 ### R06/R07 implementation checkpoint — 2026-12-14
 

@@ -1,4 +1,5 @@
 import type { DocumentV3Snapshot } from './document-v3-read';
+import { isV3PlainRaster } from './document-v3-raster-append';
 import type { RasterHistory, RasterHistoryChain } from './room-v3-raster-history-types';
 
 export function lastAuthorRaster(snapshot: DocumentV3Snapshot, memberId: string) {
@@ -17,7 +18,7 @@ export function currentRasterChain(chain: RasterHistoryChain, snapshot: Document
     !layer.deleted &&
     !layer.locked &&
     layer.visible &&
-    snapshot.raster.objects.get(chain.layerId) === null &&
+    isV3PlainRaster(snapshot.raster.objects.get(chain.layerId)) &&
     head?.kind === 'patch' &&
     head.id === chain.head &&
     head.author === memberId
