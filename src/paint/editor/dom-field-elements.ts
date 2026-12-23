@@ -43,6 +43,7 @@ export type FieldElements = Record<
     | 'layerBlend'
     | 'selectionMode'
     | 'inpaintMaskMode'
+    | 'retouchTone'
     | 'smartMethod'
     | 'guideAxis'
     | 'aiMode'

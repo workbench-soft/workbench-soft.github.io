@@ -22,6 +22,12 @@ export function rangeLabel(setting: { id: string; label: string }, locale = pale
   return setting.id === 'strength' ? retouchCopy(locale).strength : setting.label;
 }
 
+/** The schema lists the tone values only, so the panel names them here. */
+export function optionLabel(id: string, option: { value: string; label: string }, locale = paletteLocale()) {
+  const { tones } = retouchCopy(locale);
+  return id === 'retouchTone' ? tones[option.value as keyof typeof tones] : option.label;
+}
+
 /** The localized name and hint of a retouch tool, or null for every other tool. */
 export function retouchText(id: string, locale = paletteLocale()) {
   const { tools } = retouchCopy(locale);

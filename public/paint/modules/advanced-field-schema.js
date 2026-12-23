@@ -23,6 +23,9 @@ export const advancedFields = [
       ['move', 'Move mask'],
     ]),
   }),
+  field('retouchTone', 'select', 'all', {
+    options: ['all', 'shadows', 'midtones', 'highlights'].map((value) => ({ value, label: value })),
+  }),
   field('moveAutoSelect', 'checkbox', true),
   field('smartMethod', 'select', 'fast', {
     describedBy: 'smartHelp',

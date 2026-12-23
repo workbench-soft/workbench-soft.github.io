@@ -16,7 +16,7 @@ Le groupe Retouche contient Doigt, Correcteur localisé, Correcteur, Tampon de d
 
 - **Correcteur localisé** touchez ou peignez un petit défaut, et Paint le remplit à partir des pixels voisins.
 - **Correcteur et Tampon de duplication** appuyez sur Set anchor puis touchez la source, ou cliquez-la avec Alt (Option sur Mac). Peignez ensuite la zone à corriger.
-- **Doigt, Lissage, Densité − et Densité +** faites glisser pour mélanger les couleurs, adoucir la texture fine, éclaircir ou assombrir.
+- **Doigt, Lissage, Densité − et Densité +** faites glisser pour mélanger les couleurs, adoucir la texture fine, éclaircir ou assombrir. Gamme limite Densité − et Densité + aux ombres, aux tons moyens ou aux hautes lumières.
 
 Chaque trait s'annule en une seule étape. Les outils marchent à la souris, au stylet et au doigt, et les boutons répondent à Tab, Entrée et Espace.
 

@@ -334,7 +334,7 @@ Each task is one PR with its tests. Shared rooms (R07) stay with their owner.
       State: implemented. Evidence: `paint-browser-exposure.mjs` passes on the
       site and network-blocked offline builds in Chromium 134. A 100% Dodge
       keeps the hue of a bright pixel within 12%. The kernel needed no fix.
-- [ ] R05c: Tonal range setting. Depends on: R05b. Paths:
+- [x] R05c: Tonal range setting. Depends on: R05b. Paths:
       `advanced-field-schema.ts`, `property-presentation.ts`,
       `retouch-session.ts`, `drawing-retouch.ts`, `PaintToolProperties.tsx`,
       `retouch-copy*.ts`, `public/paint/index.html`, the Paint guides.
@@ -343,7 +343,10 @@ Each task is one PR with its tests. Shared rooms (R07) stay with their owner.
       standalone page. All tones stays the default. A browser check proves
       each range changes its own tones and leaves the others exact.
       The startup bundle limit of 90,100 gzip bytes stays.
-      State: planned. Evidence: none.
+      State: implemented. Evidence: `paint-browser-exposure-range.mjs` passes
+      on the site and network-blocked offline builds in Chromium 134, with the
+      German labels at 390 px. The standalone page holds the select in English
+      only and hides it, since that page has no Dodge or Burn button.
 - [ ] R04a: Own source and aligned sampling. Depends on: none. Paths:
       `state-input.ts`, `drawing-start.ts`, `pointer-clone-indicator.ts`,
       `tool-settings.ts`, `retouch-copy*.ts`, `public/paint/index.html`.

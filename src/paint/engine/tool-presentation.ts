@@ -87,3 +87,9 @@ export function canvasLabel(tool: string) {
     return 'Image editing area. Move: arrows; Shift for 10 pixels; Ctrl or Command plus arrows resize; brackets rotate.';
   return 'Image editing area. Scroll to zoom; Space or middle mouse drag to pan.';
 }
+
+/** Says what a tool that copies from a source waits for. */
+export function sourceMessage(sampling: boolean, source: boolean) {
+  if (sampling) return 'Sampling mode · click the source on the image';
+  return source ? 'Source set · drag to clone, or sample again' : 'No source yet · sample a point first';
+}
