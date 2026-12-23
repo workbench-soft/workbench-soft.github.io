@@ -17,6 +17,7 @@ function waitTabRelease(page) {
     { label: 'Room lock release of the closed tab' },
   );
 }
+
 export async function verifyV3OfflineRaster({
   editor,
   peer,

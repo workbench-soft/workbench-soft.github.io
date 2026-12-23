@@ -6,6 +6,7 @@ import { verifyV3OfflineRaster } from './paint-browser-v3-offline-raster.mjs';
 import {
   assertLockedRefused,
   assertRoomUntouched,
+  assertSourceKept,
   assertViewerRefused,
   chooseRetouch,
   watchCommits,
@@ -85,6 +86,7 @@ export async function verifyV3RetouchParity({ client, content, serviceOrigin, er
         await drag(page, { x: 68, y: 24 }, { x: 72, y: 24 });
       },
     });
+    if (source) await assertSourceKept(owner, commits, () => drag(owner, { x: 28, y: 42 }, { x: 32, y: 42 }));
     console.log(`V3 ${name}: one bounded operation, refusals, exact peer history and durable retry passed`);
   } finally {
     await Promise.all([editor, owner, viewer].map((page) => page.context().close()));

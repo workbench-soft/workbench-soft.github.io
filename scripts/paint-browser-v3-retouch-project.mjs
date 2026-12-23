@@ -25,7 +25,12 @@ export async function openV3RetouchProject(page) {
     base.context.fillRect(29, 57, 3, 3);
     const top = raster(52);
     top.context.fillStyle = '#473329';
-    for (const x of [30, 70]) top.context.fillRect(x - 1, 23, 3, 3);
+    for (const [x, y] of [
+      [30, 24],
+      [70, 24],
+      [30, 42],
+    ])
+      top.context.fillRect(x - 1, y - 1, 3, 3);
     const layer = { visible: true, opacity: 1, blend: 'source-over' };
     return {
       format: 'workbench-paint',
