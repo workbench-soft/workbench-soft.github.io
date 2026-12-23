@@ -116,16 +116,16 @@ Work record for W01 and requirements P01, P02 and P04 of the
       worker sources under `src/paint/engine`, `public/paint/*-worker.js`.
       Acceptance: generated workers match their sources, valid results are the same
       and a malformed request gets an error reply. State: planned.
-- [ ] U08: property action IDs are a closed type. Depends on: U01. Paths:
+- [x] U08: property action IDs are a closed type. Depends on: U01. Paths:
       `property-actions-types.ts`, `PropertyAction.tsx`, `property-panel-types.ts`.
       Acceptance: an unknown or missing action fails the type check.
-      State: planned.
+      State: shipped.
 
 ## Continuation
 
 - Updated: 2026-12-23. Baseline: `workbench-soft.github.io` at `08947914`.
 - Active ownership: `paint-w01-react-ownership` on the feature queue.
-- Next: U08.
+- Next: U05.
 - Blockers: the W02 list waits for physical Windows acceptance.
 
 ## Changes
@@ -167,3 +167,8 @@ Work record for W01 and requirements P01, P02 and P04 of the
 - The engine keeps the lookups for the native buttons and the photo drop zone.
 - `paint-browser-file-pickers.mjs` checks each picker by mouse and by keyboard, and
   the same project chosen twice. It passes in standalone and published modes.
+
+### 2026-12-23 U08
+
+- `PropertyActionId` comes from the button schema. Commands, state and the panel
+  accept only those 19 IDs, and a missing command fails the type check.
