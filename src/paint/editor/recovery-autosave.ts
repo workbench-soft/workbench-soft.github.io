@@ -11,7 +11,9 @@ import { versionCorrectionProject } from '../engine/color-correction-project.js'
 import { createProjectEncoder } from '../engine/project-encoding.js';
 import { encodeRecoveryRaster } from '../engine/recovery-encoder.js';
 import { createRecoveryWriter } from '../engine/recovery-raster-storage.js';
-import { writeRecoveryProject } from '../engine/recovery-drafts.js';
+import { saveRecoveryProject } from '../engine/recovery-drafts.js';
+import { makeProjectId } from './document-state.js';
+import { showRecoveryNotice } from './recovery-notice.js';
 import type { DocumentSnapshot } from './types.js';
 
 export function initializeRecoveryAutosave() {
@@ -38,9 +40,16 @@ export function initializeRecoveryAutosave() {
         versionCorrectionProject(await encode(state, pixels), state.layers),
         state.compositionCorrection,
       ),
-    write: createRecoveryWriter((record) =>
-      recoveryRequest('readwrite', (store) => writeRecoveryProject(store, record)),
-    ),
+    write: createRecoveryWriter(async (record) => {
+      const saved = await recoveryRequest('readwrite', (store) =>
+        saveRecoveryProject(store, record, recovery.seenVersions, makeProjectId),
+      );
+      recovery.seenVersions.set(saved.id, saved.updated);
+      if (saved === record || recovery.recoveryId !== record.id) return;
+      recovery.recoveryId = saved.id;
+      recovery.projectName = saved.name;
+      void showRecoveryNotice('copy');
+    }),
     onStatus: recoveryStatus,
     onError: recoveryError,
     onCheckpoint: () => {
