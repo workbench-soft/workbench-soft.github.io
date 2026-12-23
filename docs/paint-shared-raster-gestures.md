@@ -64,8 +64,12 @@ send no write. V1 and V2 rooms still require a local project.
 
 Healing Brush follows the same rules. Choosing a source stays in the browser and
 sends no write. A stroke without a source paints no pixels and sends no write.
-A v3 room clears the source after each stroke, so the person sets it again.
-Task R07d of the [retouch spec](paint-retouch.md) tracks that gap.
+The source stays on its layer after a stroke, Undo, Redo and a peer edit.
+
+## Smoothing, Dodge and Burn
+
+These tools follow the same rules and pass the same room check, one tool at a
+time.
 
 ## Liquify Apply
 

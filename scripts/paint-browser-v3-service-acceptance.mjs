@@ -16,6 +16,7 @@ import { editExposure, replaceV3Generation, waitV3Generation } from './paint-bro
 import { verifyRestoredV3Viewer } from './paint-browser-v3-restored-viewer.mjs';
 
 export async function verifyV3ServiceBrowser(browser, url) {
+  await verifyV3RetouchTools(browser, url);
   const harness = await versionedHarness(browser, url, true);
   const { client, contexts, errors, serviceOrigin, content, dispose } = harness;
   let phase = 'V3 startup recovery';
@@ -29,8 +30,6 @@ export async function verifyV3ServiceBrowser(browser, url) {
     await verifyV3ServiceLiquify({ client, url, content, serviceOrigin, errors });
     phase = 'Smudge converges and reconnects through a real local v3 room';
     await verifyV3ServiceSmudge(harness, url);
-    phase = 'retouch tools converge and reconnect through a real local v3 room';
-    await verifyV3RetouchTools(harness, url);
     let owner = await client();
     phase = 'share and join with correction protocol';
     await shareRoom(owner);
