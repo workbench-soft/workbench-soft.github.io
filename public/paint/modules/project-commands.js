@@ -22,7 +22,9 @@ export function saveLayeredProject(ports) {
   if (ports.busy()) return false;
   ports.settleOpacity();
   try {
-    ports.download(JSON.stringify(ports.encode()));
+    const contents = JSON.stringify(ports.encode());
+    if (contents.includes('"png":"data:,"')) throw Error();
+    ports.download(contents);
     ports.markSaved();
     ports.say('Layered project saved.');
     return true;

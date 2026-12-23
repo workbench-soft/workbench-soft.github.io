@@ -15,6 +15,7 @@ import { verifyPaintFunctionalChecks } from './paint-browser-functional-checks.m
 import { verifyPaintInteractionChecks } from './paint-browser-interaction-checks.mjs';
 import { verifyViewportMotion } from './paint-browser-viewport.mjs';
 import { verifyOfflineColdRestart } from './paint-browser-offline-cold-restart.mjs';
+import { verifyLocalRecovery } from './paint-browser-recovery-check.mjs';
 import { verifyLiquifyRasterHistory } from './paint-browser-liquify.mjs';
 import { verifyLiquifyPreparedPatch } from './paint-browser-liquify-prepared-patch.mjs';
 import { verifyLiquifyPreviewDom } from './paint-browser-liquify-dom.mjs';
@@ -82,4 +83,5 @@ try {
   server.close();
 }
 if (offline) await verifyOfflineColdRestart(chromium);
+if (offline) await verifyLocalRecovery(chromium);
 console.log('Paint browser checks passed');

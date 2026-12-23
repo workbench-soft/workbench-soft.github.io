@@ -39,6 +39,25 @@ describe('Paint layered project saving', () => {
     }
   });
 
+  it.each([{ png: 'data:,' }, { png: 'data:image/png;base64,AA==', originalRaster: { png: 'data:,' } }])(
+    'keeps the artwork unsaved when a canvas encodes to an empty image',
+    (layer) => {
+      const { ports } = fixture();
+      ports.encode.mockReturnValue({ format: 'workbench-paint', layers: [{ opacity: 1, ...layer }] });
+      expect(saveLayeredProject(ports)).toBe(false);
+      expect(ports.download).not.toHaveBeenCalled();
+      expect(ports.markSaved).not.toHaveBeenCalled();
+      expect(ports.say).toHaveBeenCalledWith('Could not save the layered project.');
+    },
+  );
+
+  it('saves a layer whose name looks like an empty image', () => {
+    const { ports } = fixture();
+    const layer = { opacity: 1, name: '"png":"data:,"' };
+    ports.encode.mockReturnValue({ format: 'workbench-paint', layers: [layer] });
+    expect(saveLayeredProject(ports)).toBe(true);
+  });
+
   it('does not serialize a document during a gesture or project load', () => {
     const { ports } = fixture();
     ports.busy.mockReturnValue(true);
