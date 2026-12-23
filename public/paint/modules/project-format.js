@@ -4,16 +4,17 @@ import { objectMetadata } from './smart-object-layers.js';
 import { validLayerKey } from './project-validation.js';
 import { prepareRetainedPng } from './project-retained-png.js';
 export { projectHeader, validateProject, validateLayer } from './project-validation.js';
-async function portableRaster({ pixelId: _pixelId, png, ...raster }) {
-  return { ...raster, png: (await prepareRetainedPng(png)).url };
+async function portableLayer(layer) {
+  const { originalRaster, pixelId: _pixelId, png, ...rest } = layer;
+  return {
+    ...rest,
+    png: (await prepareRetainedPng(png)).url,
+    ...(originalRaster ? { originalRaster: await portableLayer(originalRaster) } : {}),
+  };
 }
-export async function portableProject({ resized: _resized, ...project }) {
+export async function portableProject({ layers: inputLayers, resized: _resized, ...project }) {
   const layers = [];
-  for (const { originalRaster, ...layer } of project.layers)
-    layers.push({
-      ...(await portableRaster(layer)),
-      ...(originalRaster ? { originalRaster: await portableRaster(originalRaster) } : {}),
-    });
+  for (const layer of inputLayers) layers.push(await portableLayer(layer));
   return { ...project, layers };
 }
 export function layerMetadata(m) {

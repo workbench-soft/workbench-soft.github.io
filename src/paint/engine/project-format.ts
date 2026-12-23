@@ -16,21 +16,28 @@ type MetadataCandidate = ObjectIdentity & {
   text?: Parameters<typeof validText>[0];
 };
 
-async function portableRaster<T extends EncodedRaster>({ pixelId: _pixelId, png, ...raster }: T) {
-  return { ...raster, png: (await prepareRetainedPng(png)).url };
+type PortableLayer<L extends EncodedRaster> = Omit<L, 'png' | 'pixelId' | 'originalRaster'> & {
+  png: string;
+  originalRaster?: PortableLayer<EncodedRaster>;
+};
+
+async function portableLayer<L extends EncodedRaster>(layer: L): Promise<PortableLayer<L>> {
+  const { originalRaster, pixelId: _pixelId, png, ...rest } = layer;
+  return {
+    ...rest,
+    png: (await prepareRetainedPng(png)).url,
+    ...(originalRaster ? { originalRaster: await portableLayer(originalRaster) } : {}),
+  } as PortableLayer<L>;
 }
 
 // A project file is a recovery snapshot with inline PNGs and without its session-only pixel IDs.
-export async function portableProject<L extends EncodedRaster, P extends { layers: readonly L[]; resized: boolean }>({
+export async function portableProject<P extends { layers: readonly EncodedRaster[]; resized: boolean }>({
+  layers: inputLayers,
   resized: _resized,
   ...project
-}: P) {
-  const layers = [];
-  for (const { originalRaster, ...layer } of project.layers)
-    layers.push({
-      ...(await portableRaster(layer)),
-      ...(originalRaster ? { originalRaster: await portableRaster(originalRaster) } : {}),
-    });
+}: P): Promise<Omit<P, 'layers' | 'resized'> & { layers: PortableLayer<P['layers'][number]>[] }> {
+  const layers: PortableLayer<P['layers'][number]>[] = [];
+  for (const layer of inputLayers) layers.push(await portableLayer(layer));
   return { ...project, layers };
 }
 

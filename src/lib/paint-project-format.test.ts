@@ -19,7 +19,7 @@ const portableCanvas = {
   height: 10,
   toBlob: (done: BlobCallback) => done(new Blob([Uint8Array.of(0)], { type: 'image/png' })),
 } as HTMLCanvasElement;
-const encodeProject = async (layers: { id: number; canvas: HTMLCanvasElement }[]) =>
+const encodeProject = async <L extends { id: number; canvas: HTMLCanvasElement }>(layers: readonly L[]) =>
   portableProject(await createProjectEncoder(new WeakSet())({ width: 10, height: 10, layers, activeId: 3 }, new Map()));
 
 stubFileReader();

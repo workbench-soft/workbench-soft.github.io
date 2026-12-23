@@ -3,10 +3,11 @@ export async function encodeProjectSnapshot(state, pixels, ports) {
   const encoded = [];
   for (const item of state.layers) {
     if (!pixels.has(item.canvas)) pixels.set(item.canvas, pixels.size);
+    const pixelId = pixels.get(item.canvas);
     const originalRaster = await ports.encodeSource(item.canvas, pixels);
     encoded.push({
       ...(await ports.encodeLayer(item)),
-      pixelId: pixels.get(item.canvas),
+      pixelId,
       ...(originalRaster ? { originalRaster } : {}),
     });
   }
