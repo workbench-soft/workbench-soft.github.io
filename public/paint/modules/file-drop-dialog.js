@@ -1,10 +1,9 @@
 // Generated from src/paint/engine/file-drop-dialog.ts. Do not edit directly.
-import { requestPaintView } from './paint-port-registry.js';
+import { getPaintPort, requestPaintView } from './paint-port-registry.js';
 function nativeDropChoice(ownerDocument, count, complete) {
   const view = ownerDocument.defaultView;
   const trigger = ownerDocument.activeElement;
   const dialog = ownerDocument.createElement('dialog');
-  dialog.dataset.paintModal = '';
   dialog.setAttribute('aria-labelledby', 'paint-drop-title');
   dialog.setAttribute('aria-describedby', 'paint-drop-description');
   const title = ownerDocument.createElement('h2');
@@ -18,6 +17,7 @@ function nativeDropChoice(ownerDocument, count, complete) {
     (count > 1 ? ' When replacing, the first image sets the canvas and the rest become layers.' : '');
   const actions = ownerDocument.createElement('div');
   actions.className = 'dialog-actions';
+  const leave = getPaintPort(ownerDocument, 'modal-presence')?.enter();
   let choice = null;
   function button(label, mode) {
     const control = ownerDocument.createElement('button');
@@ -38,6 +38,7 @@ function nativeDropChoice(ownerDocument, count, complete) {
     'close',
     () => {
       dialog.remove();
+      leave?.();
       const target =
         view && trigger instanceof view.HTMLElement && trigger.isConnected && trigger !== ownerDocument.body
           ? trigger

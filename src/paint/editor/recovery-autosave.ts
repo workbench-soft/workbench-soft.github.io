@@ -17,6 +17,7 @@ import { showRecoveryNotice } from './recovery-notice.js';
 import type { DocumentSnapshot } from './types.js';
 
 export function initializeRecoveryAutosave() {
+  recovery.seenVersions = new Map();
   const encode = createProjectEncoder(model.resizeHistory, surfaces.rasterTransforms, encodeRecoveryRaster);
   recovery.autosave = createAutosaveController<DocumentSnapshot, unknown>({
     read: () => ({

@@ -1,7 +1,10 @@
 import { expect, it, vi } from 'vitest';
 import { requestDropMode } from './file-drop-dialog.js';
 
+const leave = vi.fn();
+const enter = vi.fn(() => leave);
 vi.mock('./paint-port-registry.js', () => ({
+  getPaintPort: () => ({ enter: () => enter() }),
   requestPaintView: vi.fn(() => false),
 }));
 
@@ -39,7 +42,10 @@ it('creates the drop dialog and restores focus in the supplied owner document', 
   const result = requestDropMode(1, ownerDocument);
   const newLayer = buttons.find((button) => button.textContent === 'New layer')!;
   const click = newLayer.addEventListener.mock.calls[0]?.[1] as (() => void) | undefined;
+  expect(enter).toHaveBeenCalledOnce();
+  expect(leave).not.toHaveBeenCalled();
   click?.();
+  expect(leave).toHaveBeenCalledOnce();
 
   await expect(result).resolves.toBe('layer');
   expect(ownerDocument.body.append).toHaveBeenCalledWith(dialog);
