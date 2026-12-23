@@ -145,6 +145,15 @@ interrupted stroke replayed once after reopen.
       and a v3 room calls it after each stroke and each peer edit. From code
       reading; R07b confirms it in the browser. State: planned, outside the
       files of this session.
+- [x] R07e: Strokes in a room made from an opened project. Depends on: none.
+      Found while testing R07a. An opened or merged layer keeps an empty object
+      record such as `{ text: null }`. V3 rooms took that record for a protected
+      object and refused every drawing tool on it. The editor, the journal and
+      the service now share one check, `isV3PlainRaster`. Text, extracted
+      objects and retained originals stay refused. State: implemented.
+      Evidence: `document-v3-raster-append.test.ts` and
+      `paint-browser-v3-opened-project.mjs` pass locally, with exact peer
+      pixels after the stroke, Undo and Redo.
 
 ## R08 — Quality, performance and release
 
