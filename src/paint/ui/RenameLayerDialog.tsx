@@ -1,5 +1,6 @@
 import { registerPaintPort } from '../../../public/paint/modules/paint-port-registry.js';
 import * as Dialog from '@radix-ui/react-dialog';
+import { PaintModalContent } from './PaintModalContent';
 import { useEffect, useRef, useState } from 'react';
 import type { RenameLayerRequest } from './layer-types';
 
@@ -21,9 +22,8 @@ export function RenameLayerDialog() {
     <Dialog.Root open={request !== null} onOpenChange={(open) => !open && setRequest(null)}>
       <Dialog.Portal>
         <Dialog.Overlay className="paint-modal-overlay" />
-        <Dialog.Content
+        <PaintModalContent
           className="paint-modal-content"
-          data-paint-modal=""
           onOpenAutoFocus={(event) => {
             event.preventDefault();
             input.current?.focus();
@@ -58,7 +58,7 @@ export function RenameLayerDialog() {
               </button>
             </div>
           </form>
-        </Dialog.Content>
+        </PaintModalContent>
       </Dialog.Portal>
     </Dialog.Root>
   );

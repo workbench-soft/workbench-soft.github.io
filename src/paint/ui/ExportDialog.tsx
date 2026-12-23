@@ -1,4 +1,5 @@
 import * as Dialog from '@radix-ui/react-dialog';
+import { PaintModalContent } from './PaintModalContent';
 import { ExportFields } from './ExportFields';
 import { useExportDialog } from './use-export-dialog';
 import type { RegisterExportView } from './export-types';
@@ -9,10 +10,9 @@ export function ExportDialog({ register }: { register: RegisterExportView }) {
     <Dialog.Root open={state.open} onOpenChange={(open) => !open && state.close()}>
       <Dialog.Portal>
         <Dialog.Overlay className="paint-modal-overlay" />
-        <Dialog.Content
+        <PaintModalContent
           id="exportDialog"
           className="paint-modal-content paint-export-dialog"
-          data-paint-modal=""
           data-wbs-theme="paint-dark"
           aria-busy={state.busy}
           onCloseAutoFocus={(event) => {
@@ -47,7 +47,7 @@ export function ExportDialog({ register }: { register: RegisterExportView }) {
               </button>
             </div>
           </form>
-        </Dialog.Content>
+        </PaintModalContent>
       </Dialog.Portal>
     </Dialog.Root>
   );

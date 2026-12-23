@@ -1,4 +1,5 @@
 import * as Dialog from '@radix-ui/react-dialog';
+import { PaintModalContent } from './PaintModalContent';
 import { useCallback } from 'react';
 import type { RefObject } from 'react';
 
@@ -22,10 +23,9 @@ export function UpscaleDialog({ open, formHost, parking, cancel, trigger }: Prop
     <Dialog.Root open={open} onOpenChange={(next) => !next && cancel()}>
       <Dialog.Portal>
         <Dialog.Overlay className="paint-modal-overlay" />
-        <Dialog.Content
+        <PaintModalContent
           id="upscaleDialog"
           className="paint-modal-content paint-upscale-dialog"
-          data-paint-modal=""
           onPointerDownOutside={(event) => event.preventDefault()}
           onCloseAutoFocus={(event) => {
             event.preventDefault();
@@ -39,7 +39,7 @@ export function UpscaleDialog({ open, formHost, parking, cancel, trigger }: Prop
             the image to your configured ComfyUI instance.
           </Dialog.Description>
           <div ref={attach} />
-        </Dialog.Content>
+        </PaintModalContent>
       </Dialog.Portal>
     </Dialog.Root>
   );

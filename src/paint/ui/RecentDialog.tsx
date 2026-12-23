@@ -1,4 +1,5 @@
 import * as Dialog from '@radix-ui/react-dialog';
+import { PaintModalContent } from './PaintModalContent';
 import { useCallback, useLayoutEffect, useRef, useSyncExternalStore } from 'react';
 import { positionRecentDialog } from '../../../public/paint/modules/recent-dialog.js';
 import type { RecentDialogPort } from './recent-dialog-types';
@@ -41,11 +42,10 @@ export function RecentDialog({ open, port, body, parking }: Props) {
     <Dialog.Root open={open} onOpenChange={(next) => !next && port.requestClose()}>
       <Dialog.Portal>
         <Dialog.Overlay className="paint-modal-overlay paint-recent-overlay" />
-        <Dialog.Content
+        <PaintModalContent
           ref={attachContent}
           id="recoveryPanel"
           className="paint-modal-content"
-          data-paint-modal=""
           aria-describedby={undefined}
           onEscapeKeyDown={(event) => {
             if (!port.canDismiss()) event.preventDefault();
@@ -77,7 +77,7 @@ export function RecentDialog({ open, port, body, parking }: Props) {
             </button>
           </div>
           <div ref={attachBody} />
-        </Dialog.Content>
+        </PaintModalContent>
       </Dialog.Portal>
     </Dialog.Root>
   );

@@ -14,6 +14,7 @@ import { createPaintAudit } from './paint-browser-quality-audit.mjs';
 import { verifyPaintFunctionalChecks } from './paint-browser-functional-checks.mjs';
 import { verifyPaintInteractionChecks } from './paint-browser-interaction-checks.mjs';
 import { verifyFilePickers } from './paint-browser-file-pickers.mjs';
+import { verifyModalShortcuts } from './paint-browser-modal-shortcuts.mjs';
 import { verifyViewportMotion } from './paint-browser-viewport.mjs';
 import { verifyOfflineColdRestart } from './paint-browser-offline-cold-restart.mjs';
 import { verifyLocalRecovery } from './paint-browser-recovery-check.mjs';
@@ -67,6 +68,7 @@ try {
     await verifyRetouchAcceptance(browser, url, axe);
     await verifyRetouchTools(browser, url);
     await verifyLiquifyApplyGuards(browser, url);
+    await verifyModalShortcuts(browser, url);
   }
   await verifyRecentClipboard(browser, url);
   await verifyFileDrop(browser, url);

@@ -1,4 +1,5 @@
 import * as Dialog from '@radix-ui/react-dialog';
+import { PaintModalContent } from './PaintModalContent';
 import { useCallback, useRef } from 'react';
 import type { RefObject } from 'react';
 import { attachInpaintDrag } from '../../../public/paint/modules/inpaint-popover.js';
@@ -37,12 +38,12 @@ export function InpaintDialog({ open, mode, formHost, parking, cancel, trigger }
     <Dialog.Root modal={!floating} open={open} onOpenChange={(next) => !next && cancel()}>
       <Dialog.Portal>
         {!floating && <Dialog.Overlay className="paint-modal-overlay" />}
-        <Dialog.Content
+        <PaintModalContent
           ref={attachContent}
           id="aiDialog"
           className={'paint-modal-content paint-inpaint-dialog' + (floating ? ' inpaint-floating' : '')}
           data-paint-react=""
-          data-paint-modal={floating ? undefined : ''}
+          blocksEditor={!floating}
           aria-describedby={undefined}
           onInteractOutside={(event) => event.preventDefault()}
           onOpenAutoFocus={(event) => {
@@ -59,7 +60,7 @@ export function InpaintDialog({ open, mode, formHost, parking, cancel, trigger }
             <Dialog.Title>Inpaint selection</Dialog.Title>
           </div>
           <div ref={attach} />
-        </Dialog.Content>
+        </PaintModalContent>
       </Dialog.Portal>
     </Dialog.Root>
   );
