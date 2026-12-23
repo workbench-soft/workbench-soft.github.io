@@ -1,4 +1,5 @@
 import * as Dialog from '@radix-ui/react-dialog';
+import { PaintModalContent } from './PaintModalContent';
 import type { RefObject } from 'react';
 import type { SharedRoomControlsPort, SharedRoomState } from '../collaboration/shared-room-types';
 import {
@@ -32,9 +33,8 @@ export function SharedRoomDialog({ kind, port, state, busy, close, trigger, tool
         {kind && (
           <>
             <Dialog.Overlay className="paint-modal-overlay" />
-            <Dialog.Content
+            <PaintModalContent
               className="paint-modal-content shared-room-dialog"
-              data-paint-modal=""
               aria-busy={busy}
               onFocusCapture={revealSharedDialogFocus}
               onEscapeKeyDown={(event) => {
@@ -58,7 +58,7 @@ export function SharedRoomDialog({ kind, port, state, busy, close, trigger, tool
               <SharedRoomFeedback error={state.error}>
                 <SharedRoomDialogBody kind={kind} port={port} state={state} busy={busy} close={close} />
               </SharedRoomFeedback>
-            </Dialog.Content>
+            </PaintModalContent>
           </>
         )}
       </Dialog.Portal>
