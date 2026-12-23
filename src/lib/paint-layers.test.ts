@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { bestObjectMask } from '../../public/paint/smart-selection-mask.js';
+import { bestObjectMask } from '../../public/paint/modules/smart-mask-ranking.js';
 import { flood } from '../../public/paint/modules/flood-fill.js';
 import { pixelBounds } from '../../public/paint/modules/pixel-bounds.js';
 import { validText } from '../../public/paint/modules/text-metadata.js';
