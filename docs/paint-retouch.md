@@ -275,14 +275,16 @@ Strength and Feather already ship. Read in the code, the local gaps are:
 
 Each task is one PR with its tests. Shared rooms (R07) stay with their owner.
 
-- [ ] R05a: Smoothing acceptance. Depends on: none. Paths:
+- [x] R05a: Smoothing acceptance. Depends on: none. Paths:
       `scripts/paint-browser-smoothing*.mjs`, `scripts/paint-browser-check.mjs`,
       `src/paint/engine/retouch-smoothing.ts` for a defect.
       Acceptance: on the site and offline builds fine noise drops, a strong
       edge and a pore-sized dark detail stay, Size, Strength and Feather each
       change the result, a feathered selection scales it, transparent and
       outside pixels stay exact. Zero strength adds no history. One stroke is
-      one entry with exact Undo and Redo. State: planned. Evidence: none.
+      one entry with exact Undo and Redo. State: implemented.
+      Evidence: `paint-browser-smoothing.mjs` passes on the site and
+      network-blocked offline builds in Chromium 134. The kernel needed no fix.
 - [ ] R05b: Dodge and Burn acceptance. Depends on: none. Paths:
       `scripts/paint-browser-exposure*.mjs`, the same check list,
       `src/paint/engine/retouch-exposure.ts` for a defect.
