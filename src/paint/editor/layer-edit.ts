@@ -32,7 +32,7 @@ export function changeLayers(action: () => void | false, kind: DocumentV2EditKin
   }
   if (before.activeId !== model.activeId) {
     clearMask();
-    input.source = null;
+    input.sources = {};
     input.sampling = false;
     updateGuide();
   }

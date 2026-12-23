@@ -17,8 +17,8 @@ Hold Shift for eight-direction strokes, 45-degree lines, squares or circles. Hol
 The Retouch group holds Smudge, Spot healing, Healing brush, Clone stamp, Smoothing, Dodge and Burn. Each one sets its stroke with Size, Strength and Feather. Strength 0% leaves the image unchanged.
 
 - **Spot healing** tap or paint over a small blemish, and Paint fills it from the area around it.
-- **Healing brush and Clone stamp** press Set anchor and tap the source, or hold Alt (Option on Mac) and click it. Then paint over the spot to fix.
-- **Smudge, Smoothing, Dodge and Burn** drag to blend colors, soften fine texture, lighten or darken.
+- **Healing brush and Clone stamp** press Set anchor and tap the source, or hold Alt (Option on Mac) and click it. Then paint over the spot to fix. Aligned keeps the distance to the source from one Healing brush stroke to the next.
+- **Smudge, Smoothing, Dodge and Burn** drag to blend colors, soften fine texture, lighten or darken. Range limits Dodge and Burn to shadows, midtones or highlights.
 
 Every stroke is one Undo step. The tools work with a mouse, a pen or a finger, and the buttons take Tab, Enter and Space.
 

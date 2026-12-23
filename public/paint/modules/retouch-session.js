@@ -6,7 +6,7 @@ import { applySmoothingDab } from './retouch-smoothing.js';
 import { applyExposureDab } from './retouch-exposure.js';
 import { createSmudgeStroke } from './smudge-stroke.js';
 import { createRetouchStroke } from './retouch-stroke.js';
-export function createRetouchSession(g, start, ctx, mask) {
+export function createRetouchSession(g, start, ctx, mask, tone = 'all') {
   const brush = (point) => ({
     x: point.x,
     y: point.y,
@@ -34,7 +34,7 @@ export function createRetouchSession(g, start, ctx, mask) {
     return createRetouchStroke(start, g.width, (point) =>
       applyRetouchRasterDab(
         ctx,
-        { ...brush(point), ev: g.strength * (g.kind === 'dodge' ? 0.6 : -0.6), tone: 'all' },
+        { ...brush(point), ev: g.strength * (g.kind === 'dodge' ? 0.6 : -0.6), tone: tone },
         0,
         applyExposureDab,
         mask,

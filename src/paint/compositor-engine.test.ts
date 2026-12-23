@@ -44,7 +44,7 @@ describe('Paint compositor engine', () => {
     expect(ctx.rect).toHaveBeenCalledWith(2, 3, 4, 5);
     expect(ctx.clip).toHaveBeenCalledOnce();
     expect(ctx.clearRect).toHaveBeenCalledWith(2, 3, 4, 5);
-    expect(ctx.drawImage).toHaveBeenCalledExactlyOnceWith(canvas, 2, 3, 4, 5, 2, 3, 4, 5);
+    expect(ctx.drawImage).toHaveBeenCalledExactlyOnceWith(canvas, 0, 0);
     expect(ctx.globalAlpha).toBe(0.5);
     expect(ctx.globalCompositeOperation).toBe('multiply');
     expect(ctx.restore).toHaveBeenCalledOnce();

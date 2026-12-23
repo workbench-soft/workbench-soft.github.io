@@ -1,12 +1,15 @@
 import { awaitPaintPort } from '../../../public/paint/modules/paint-port-registry.js';
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, vi, type Mock } from 'vitest';
 import { createPropertyActions, propertyActionIds } from '../engine/property-actions-port.js';
+import type { PropertyActionId } from './property-actions-types';
+
+type Commands = Record<PropertyActionId, Mock<() => void>>;
 
 describe('Paint property actions', () => {
   it('updates only the affected button and keeps native command fallback', () => {
     const buttons = new Map(
       propertyActionIds.map((id) => [
-        id,
+        id as string,
         {
           textContent: id,
           disabled: false,
@@ -19,7 +22,7 @@ describe('Paint property actions', () => {
       ]),
     );
     const target = Object.assign(new EventTarget(), { getElementById: (id: string) => buttons.get(id)! });
-    const commands = Object.fromEntries(propertyActionIds.map((id) => [id, vi.fn()]));
+    const commands = Object.fromEntries(propertyActionIds.map((id) => [id, vi.fn()])) as unknown as Commands;
     const previous = buttons.get('addGuide')!.onclick;
     const binding = createPropertyActions(target);
     binding.update('sample', { label: 'Set source', pressed: false });

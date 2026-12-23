@@ -3,6 +3,9 @@ import type { RetouchCopy } from './retouch-copy-en';
 export const ru: RetouchCopy = {
   group: 'Ретушь',
   strength: 'Сила',
+  range: 'Диапазон',
+  aligned: 'Выравнивание',
+  tones: { all: 'Все тона', shadows: 'Тени', midtones: 'Полутона', highlights: 'Света' },
   tools: {
     smudge: ['Палец', 'Палец: ведите, чтобы смешать соседние цвета'],
     spotHealing: [
@@ -18,6 +21,9 @@ export const ru: RetouchCopy = {
 export const de: RetouchCopy = {
   group: 'Retusche',
   strength: 'Stärke',
+  range: 'Bereich',
+  aligned: 'Ausgerichtet',
+  tones: { all: 'Alle Töne', shadows: 'Tiefen', midtones: 'Mitteltöne', highlights: 'Lichter' },
   tools: {
     smudge: ['Wischfinger', 'Wischfinger: ziehen, um benachbarte Farben zu verwischen'],
     spotHealing: ['Bereichsreparatur', 'Bereichsreparatur: einen kleinen Makel antippen oder übermalen'],
@@ -30,6 +36,9 @@ export const de: RetouchCopy = {
 export const fr: RetouchCopy = {
   group: 'Retouche',
   strength: 'Intensité',
+  range: 'Gamme',
+  aligned: 'Aligné',
+  tones: { all: 'Tous les tons', shadows: 'Ombres', midtones: 'Tons moyens', highlights: 'Hautes lumières' },
   tools: {
     smudge: ['Doigt', 'Doigt : faites glisser pour mélanger les couleurs voisines'],
     spotHealing: ['Correcteur localisé', 'Correcteur localisé : touchez ou peignez un petit défaut'],

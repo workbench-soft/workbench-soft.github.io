@@ -15,6 +15,7 @@ type Props = {
 
 export function InpaintDialog({ open, mode, formHost, parking, cancel, trigger }: Props) {
   const floating = mode.mode === 'floating';
+  const title = useRef<HTMLDivElement>(null);
   const dispose = useRef<(() => void) | null>(null);
   const attach = useCallback(
     (slot: HTMLDivElement | null) => {
@@ -26,9 +27,8 @@ export function InpaintDialog({ open, mode, formHost, parking, cancel, trigger }
     (node: HTMLDivElement | null) => {
       dispose.current?.();
       dispose.current = null;
-      const handle = node?.querySelector<HTMLElement>('#aiTitle');
-      if (node && handle && mode.mode === 'floating') {
-        dispose.current = attachInpaintDrag(node, handle, mode.anchor);
+      if (node && title.current && mode.mode === 'floating') {
+        dispose.current = attachInpaintDrag(node, title.current, mode.anchor);
       }
     },
     [mode],
@@ -55,7 +55,7 @@ export function InpaintDialog({ open, mode, formHost, parking, cancel, trigger }
           }}
         >
           <div className="eyebrow">Intelligent retouching</div>
-          <div id="aiTitle">
+          <div id="aiTitle" ref={title}>
             <Dialog.Title>Inpaint selection</Dialog.Title>
           </div>
           <div ref={attach} />

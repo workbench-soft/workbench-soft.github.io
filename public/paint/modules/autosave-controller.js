@@ -42,7 +42,7 @@ export function createAutosaveController(options) {
       if (!valid()) return false;
       mark(state, past, next);
       onCommit();
-      if (read().enabled) onStatus('Saved locally: ' + context.name + '. Original and undo/redo retained.');
+      if (read().enabled) onStatus('Saved locally: ' + read().name + '. Original and undo/redo retained.');
       return true;
     } catch {
       const latest = read();

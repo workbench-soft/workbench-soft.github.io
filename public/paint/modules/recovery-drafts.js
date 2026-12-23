@@ -4,6 +4,13 @@ export async function writeRecoveryProject(store, project) {
   await store.put(project);
   await store.put({ id: metadataKey(project.id), name: project.name });
 }
+export async function saveRecoveryProject(store, project, seen, newId) {
+  const last = seen.get(project.id);
+  const own = last === undefined || (await store.index('updated').getAllKeys(last)).includes(project.id);
+  const saved = own ? project : { ...project, id: newId(), name: project.name + ' (2)' };
+  await writeRecoveryProject(store, saved);
+  return saved;
+}
 export async function deleteRecoveryProject(store, id) {
   await store.delete(id);
   await store.delete(metadataKey(id));

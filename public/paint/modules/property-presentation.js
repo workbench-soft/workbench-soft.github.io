@@ -1,6 +1,6 @@
 // Generated from src/paint/engine/property-presentation.ts. Do not edit directly.
 import { registerPaintPort } from './paint-port-registry.js';
-import { toolNames, toolGuide } from './tool-presentation.js';
+import { sourceMessage, toolNames, toolGuide } from './tool-presentation.js';
 import { modifierHints } from './modifier-hints.js';
 import { isRetouchKind } from './retouch-stroke.js';
 export function toolOptionVisibility(tool, selection) {
@@ -11,6 +11,8 @@ export function toolOptionVisibility(tool, selection) {
     sizeOption: !drawing || tool === 'fill',
     opacityOption: !drawing || retouch || tool === 'inpaint',
     strengthOption: !retouch,
+    alignedOption: tool !== 'healing',
+    retouchToneOption: !['dodge', 'burn'].includes(tool),
     inpaintOptions: tool !== 'inpaint',
     textOptions: tool !== 'text',
     selectionModeOption: !selection && !['wand', 'smart'].includes(tool),
@@ -53,11 +55,7 @@ export function createPropertyPresentation(render) {
   return {
     ...port,
     setTool(tool, selection, shape, altKey, commandKey, sampling, source) {
-      const cloneMessage = sampling
-        ? 'Sampling mode · click the source on the image'
-        : source
-          ? 'Source set · drag to clone, or sample again'
-          : 'No source yet · sample a point first';
+      const cloneMessage = sourceMessage(sampling, !!source);
       if (state.tool === tool) return update({ cloneMessage });
       update({
         tool,
