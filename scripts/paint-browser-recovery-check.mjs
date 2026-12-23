@@ -3,9 +3,10 @@ import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import { startPaintServer } from './paint-browser-server.mjs';
 import { verifyProjectEncodeFailure } from './paint-browser-project-encode-failure.mjs';
+import { verifyRetouchRecovery } from './paint-browser-recovery-retouch.mjs';
 import { verifyRecoveryTwoTabs } from './paint-browser-recovery-two-tabs.mjs';
 
-const checks = { encode: verifyProjectEncodeFailure, tabs: verifyRecoveryTwoTabs };
+const checks = { encode: verifyProjectEncodeFailure, tabs: verifyRecoveryTwoTabs, retouch: verifyRetouchRecovery };
 
 /** W04 checks of the compiled editor. They run once per engine, beside the cold restart. */
 export async function verifyLocalRecovery(engine, names = Object.keys(checks)) {
