@@ -5,10 +5,20 @@ export async function loadProjectHistory(file, draftId, ports) {
   const project = draftId ? record?.project : JSON.parse(await file.text());
   const pixels = new Map();
   const current = await ports.decode(project, draftId, pixels);
-  const baseline = record?.baseline ? await ports.decode(record.baseline, draftId, pixels) : current;
-  const past = [];
-  const next = [];
-  for (const entry of (record?.undo || []).slice(-25)) past.push(await ports.decode(entry, draftId, pixels));
-  for (const entry of (record?.redo || []).slice(-25)) next.push(await ports.decode(entry, draftId, pixels));
-  return { record, current, baseline, past, next };
+  let damaged = false;
+  const restore = async (entries) => {
+    const states = [];
+    for (const entry of entries) {
+      try {
+        states.push(await ports.decode(entry, draftId, pixels));
+      } catch {
+        damaged = true;
+      }
+    }
+    return states;
+  };
+  const [baseline = current] = await restore(record?.baseline ? [record.baseline] : []);
+  const past = await restore((record?.undo || []).slice(-25));
+  const next = await restore((record?.redo || []).slice(-25));
+  return { record, current, baseline, past, next, damaged };
 }

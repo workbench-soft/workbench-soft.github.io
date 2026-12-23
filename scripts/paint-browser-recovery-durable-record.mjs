@@ -1,8 +1,8 @@
-export async function durableRecord(page) {
-  return page.evaluate(async () => {
+export async function durableRecord(page, projectId) {
+  return page.evaluate(async (projectId) => {
     const { openRecoveryDatabase, runRecoveryTransaction } = await import('/paint/modules/recovery-store.js');
     const db = await openRecoveryDatabase();
-    const id = sessionStorage.getItem('paint-recent-project');
+    const id = projectId ?? sessionStorage.getItem('paint-recent-project');
     const encode = async (value) => {
       if (value instanceof Blob) return ['Blob', value.type, [...new Uint8Array(await value.arrayBuffer())]];
       if (value instanceof ArrayBuffer) return ['ArrayBuffer', [...new Uint8Array(value)]];
@@ -21,7 +21,7 @@ export async function durableRecord(page) {
     } finally {
       db.close();
     }
-  });
+  }, projectId);
 }
 
 export async function abortNextRecoveryWrite(page) {

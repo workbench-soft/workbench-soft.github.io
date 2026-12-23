@@ -49,6 +49,7 @@ export function projectOpeningFixture() {
       calls.push('recent');
     }),
     recentOpen: vi.fn(() => false),
+    damagedNotice: effect('damaged'),
     say: effect('say'),
     scheduleRecovery: effect('schedule'),
   };
