@@ -15,6 +15,7 @@ export function projectOpeningFixture() {
     baseline: { ...current, raster: {} },
     past: [{ ...current, raster: {} }],
     next: [{ ...current, raster: {} }],
+    damaged: false,
   };
   const ports = {
     busy: vi.fn(() => loading),
@@ -49,6 +50,7 @@ export function projectOpeningFixture() {
       calls.push('recent');
     }),
     recentOpen: vi.fn(() => false),
+    damagedNotice: effect('damaged'),
     say: effect('say'),
     scheduleRecovery: effect('schedule'),
   };

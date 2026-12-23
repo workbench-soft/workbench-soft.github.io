@@ -11,6 +11,7 @@ import { resetCanvas } from './document-reset.js';
 import { restore } from './document-restore.js';
 import { markSaved } from './document-capture.js';
 import { say } from './tool-settings.js';
+import { showRecoveryNotice } from './recovery-notice.js';
 import { requiredElement } from './dom.js';
 import { openLayeredProject } from '../engine/project-opening.js';
 import { loadProjectHistory } from '../engine/project-history-loader.js';
@@ -66,6 +67,7 @@ export async function openProject(file: File | null, draftId: string | null = nu
     refreshHistory,
     refreshRecent: recovery.refreshRecoveryDrafts,
     recentOpen: recovery.recentPanel.isOpen,
+    damagedNotice: () => void showRecoveryNotice('damaged'),
     say,
     scheduleRecovery: recovery.scheduleRecovery,
   });

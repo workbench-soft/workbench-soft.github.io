@@ -16,10 +16,21 @@ export async function loadProjectHistory<P, S, I, C, K = number>(
   const project: P | undefined = draftId ? record?.project : JSON.parse(await file!.text());
   const pixels = new Map<K, C>();
   const current = await ports.decode(project, draftId, pixels);
-  const baseline = record?.baseline ? await ports.decode(record.baseline, draftId, pixels) : current;
-  const past: S[] = [];
-  const next: S[] = [];
-  for (const entry of (record?.undo || []).slice(-25)) past.push(await ports.decode(entry, draftId, pixels));
-  for (const entry of (record?.redo || []).slice(-25)) next.push(await ports.decode(entry, draftId, pixels));
-  return { record, current, baseline, past, next };
+  // The current artwork is intact here. An unreadable older step must not lock it away.
+  let damaged = false;
+  const restore = async (entries: readonly P[]) => {
+    const states: S[] = [];
+    for (const entry of entries) {
+      try {
+        states.push(await ports.decode(entry, draftId, pixels));
+      } catch {
+        damaged = true;
+      }
+    }
+    return states;
+  };
+  const [baseline = current] = await restore(record?.baseline ? [record.baseline] : []);
+  const past = await restore((record?.undo || []).slice(-25));
+  const next = await restore((record?.redo || []).slice(-25));
+  return { record, current, baseline, past, next, damaged };
 }
