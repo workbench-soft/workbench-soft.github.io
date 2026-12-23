@@ -55,7 +55,10 @@ export function saveLayeredProject(ports: SavePorts) {
   if (ports.busy()) return false;
   ports.settleOpacity();
   try {
-    ports.download(JSON.stringify(ports.encode()));
+    const contents = JSON.stringify(ports.encode());
+    // A canvas that cannot be encoded returns an empty data URL instead of throwing.
+    if (contents.includes('"png":"data:,"')) throw Error();
+    ports.download(contents);
     ports.markSaved();
     ports.say('Layered project saved.');
     return true;
