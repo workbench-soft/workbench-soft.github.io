@@ -62,15 +62,15 @@ Autosave and the WebKit redraw were repaired later. The table shows what is left
 ## Acceptance and verification
 
 - `node scripts/paint-browser-exact-raster.mjs <engine>` passes in `chromium`, `firefox` and `webkit` against the compiled build with a zero tolerance.
-- The three-mode browser suite includes the same check in Chromium, and the Firefox and WebKit jobs run it on main.
+- The Chromium, Firefox and WebKit cold restart jobs run the same check on main. The three-mode job stays without it, since that job already uses about 9 of its 10 minutes.
 - Unit tests, type check, lint and the engine bundle budget pass.
 - Physical devices, staging and independent review stay open under W11 and W13.
 
 ## Implementation checklist
 
-- [ ] X01: a gesture and a full redraw give the same pixels. Depends on: none. Paths: `src/paint/engine/layer-compositor.ts`, compositor tests. Acceptance: the Redo rows above are exact in 3 engines. State: planned. Evidence: audit table.
+- [x] X01: a gesture and a full redraw give the same pixels. Depends on: none. Paths: `src/paint/engine/layer-compositor.ts`, compositor tests. Acceptance: the Redo rows above are exact in 3 engines. State: implemented, main checks pending. Evidence: 21 steps match with zero tolerance in Chromium 134, Firefox 135 and WebKit 18.4 on Windows.
 - [ ] X02: a saved project reopens with the same pixels. Depends on: the W04 claim on `project-*.ts`. Paths: `project-format.ts`, `project-commands.ts`, `project-retained-png.ts`, `raster-transform-storage.ts`, `project-save.ts`. Acceptance: the save row is exact in 3 engines, and an edit during a save stays unsaved. State: planned. Evidence: audit table.
-- [ ] X03: the exact check runs in CI in 3 engines. Depends on: X01. Paths: `scripts/paint-browser-exact-*.mjs`, `paint-browser-functional-checks.mjs`, `paint-firefox-recovery.yml`. Acceptance: the check fails on the baseline and passes after X01. State: planned. Evidence: none.
+- [x] X03: the exact check runs in CI in 3 engines. Depends on: X01. Paths: `scripts/paint-browser-exact-*.mjs`, `paint-browser.yml`, `paint-firefox-recovery.yml`. Acceptance: the check fails on the baseline and passes after X01. State: implemented, main checks pending. Evidence: the baseline audit above and the X01 runs.
 - [ ] X04: tool, soft selection and blend results match an independent calculation. Depends on: X03. Paths: `scripts/paint-browser-exact-*.mjs`. Acceptance: expected values come from the compositing formulas, not from the browser. State: planned. Evidence: none.
 - [ ] X05: repeated transforms keep the original pixels. Depends on: X03. Paths: `scripts/paint-browser-exact-*.mjs`, transform modules when a gap appears. Acceptance: many small moves equal one move, and a resize or rotation after others samples the original raster once. State: planned. Evidence: none.
 
@@ -78,7 +78,7 @@ Autosave and the WebKit redraw were repaired later. The table shows what is left
 
 - Updated: 2026-12-23. Baseline: `workbench-soft.github.io` at `08947914`.
 - Active ownership: branch `paint-w03-exact-raster`.
-- Next: X01 with X03.
+- Next: X02, then X04 and X05.
 - Blockers: X02 waits for the W04 claim on the project files.
 
 ## Changes

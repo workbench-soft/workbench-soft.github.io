@@ -30,3 +30,10 @@ jobs:
           PAINT_BROWSER_DIST: '1'
           PAINT_BROWSER_ROOT: dist-paint
         run: node scripts/paint-browser-cold-restart.mjs "$ENGINE"
+      - name: Verify exact tool, selection and layer pixels
+        env:
+          ENGINE: ${{ inputs.engine }}
+          PAINT_BROWSER_TOOLS: ${{ runner.temp }}/paint-browser
+          PAINT_BROWSER_DIST: '1'
+          PAINT_BROWSER_ROOT: dist-paint
+        run: node scripts/paint-browser-exact-raster.mjs "$ENGINE"
