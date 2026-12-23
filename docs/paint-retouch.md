@@ -285,12 +285,14 @@ Each task is one PR with its tests. Shared rooms (R07) stay with their owner.
       one entry with exact Undo and Redo. State: implemented.
       Evidence: `paint-browser-smoothing.mjs` passes on the site and
       network-blocked offline builds in Chromium 134. The kernel needed no fix.
-- [ ] R05b: Dodge and Burn acceptance. Depends on: none. Paths:
+- [x] R05b: Dodge and Burn acceptance. Depends on: none. Paths:
       `scripts/paint-browser-exposure*.mjs`, the same check list,
       `src/paint/engine/retouch-exposure.ts` for a defect.
       Acceptance: the R05a list for both directions, plus kept hue and alpha
       and a bright pixel that Dodge does not clip in any channel.
-      State: planned. Evidence: none.
+      State: implemented. Evidence: `paint-browser-exposure.mjs` passes on the
+      site and network-blocked offline builds in Chromium 134. A 100% Dodge
+      keeps the hue of a bright pixel within 12%. The kernel needed no fix.
 - [ ] R05c: Tonal range setting. Depends on: R05b. Paths:
       `advanced-field-schema.ts`, `property-presentation.ts`,
       `retouch-session.ts`, `drawing-retouch.ts`, `PaintToolProperties.tsx`,
