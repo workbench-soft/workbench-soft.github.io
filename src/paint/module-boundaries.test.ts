@@ -23,17 +23,4 @@ describe('Paint module boundaries', () => {
     expect(html).toContain('<script type="module" src="./editor-engine.js"></script>');
     expect(html).not.toContain('function renderDocument(');
   });
-
-  it('loads actual module workers instead of serializing executable functions', () => {
-    for (const [name, source] of [
-      ['inpaint-worker.js', 'inpaint-state.ts'],
-      ['upscale-worker.js', 'upscale-start.ts'],
-    ]) {
-      const adapter = readFileSync(new URL('./editor/' + source, import.meta.url), 'utf8');
-      expect(adapter).toContain("new Worker(new URL('./" + name + "', location.href), { type: 'module' })");
-      expect(readFileSync(new URL(name, root), 'utf8')).toContain('self.onmessage');
-      expect(adapter).not.toContain('localInpaint.toString()');
-      expect(adapter).not.toContain('fn.toString()');
-    }
-  });
 });

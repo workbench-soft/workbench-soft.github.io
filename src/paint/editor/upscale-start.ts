@@ -2,6 +2,7 @@ import { models } from './state-models.js';
 import { shared } from './state-shared.js';
 import { surfaces } from './state-surfaces.js';
 import { upscale } from './state-upscale.js';
+import { createModuleWorker } from './module-worker.js';
 import { makeCanvas } from './surfaces.js';
 import { allowSharedTool } from './shared-access.js';
 import { discardUpscaleResult } from './upscale-result.js';
@@ -49,7 +50,7 @@ export async function startUpscale() {
       downloadFeedback: modelDownloadFeedback,
       makeCanvas,
       imageData: (pixels, width, height) => new ImageData(pixels, width, height),
-      worker: () => new Worker(new URL('./upscale-worker.js', location.href), { type: 'module' }),
+      worker: () => createModuleWorker('upscale-worker'),
     },
   );
 }
