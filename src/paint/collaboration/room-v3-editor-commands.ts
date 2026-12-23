@@ -5,7 +5,7 @@ import { createV3RasterEditorCommands } from './room-v3-editor-raster';
 
 const localTools = new Set(['hand', 'eyedropper', 'rectSelect', 'ellipseSelect', 'lasso', 'wand']);
 // Retouch tools whose strokes passed the shared v3 acceptance. V1 and V2 rooms keep refusing them.
-const retouchTools = new Set(['smudge', 'spotHealing']);
+const retouchTools = new Set(['smudge', 'spotHealing', 'healing']);
 
 export function createV3EditorCommands(options: {
   session: () => RoomV3Session;

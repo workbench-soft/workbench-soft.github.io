@@ -10,9 +10,6 @@ describe('Paint advanced settings bridge', () => {
       checked = false;
       disabled = false;
       max = '';
-      hasAttribute() {
-        return false;
-      }
       onchange: (() => void) | null = null;
     }
     const fields = new Map(advancedSettingIds.map((id) => [id, new Field()]));

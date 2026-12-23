@@ -18,9 +18,6 @@ describe('Paint tool settings', () => {
       value = '';
       checked = false;
       textContent = '';
-      hasAttribute() {
-        return false;
-      }
     }
     const target = Object.assign(new EventTarget(), {
       elements: new Map<string, Input>(),
@@ -55,5 +52,10 @@ describe('Paint tool settings', () => {
     port.apply('brushFeather', '60');
     expect(storage.setItem).toHaveBeenCalledWith('paint-brush-feather', '60');
     unsubscribe();
+    const lookup = vi.spyOn(target, 'getElementById');
+    port.claimReact();
+    port.apply('size', '90');
+    expect(port.getValue('size')).toBe('90');
+    expect(lookup).not.toHaveBeenCalled();
   });
 });

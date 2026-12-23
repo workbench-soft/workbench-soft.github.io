@@ -60,6 +60,13 @@ per stroke, exact peer pixels, author-local Undo and Redo, and one exact replay
 after an interrupted write. A viewer, a locked layer and a zero-strength stroke
 send no write. V1 and V2 rooms still require a local project.
 
+## Healing Brush
+
+Healing Brush follows the same rules. Choosing a source stays in the browser and
+sends no write. A stroke without a source paints no pixels and sends no write.
+A v3 room clears the source after each stroke, so the person sets it again.
+Task R07d of the [retouch spec](paint-retouch.md) tracks that gap.
+
 ## Liquify Apply
 
 The existing v3 raster writer receives a single sparse patch from the detached

@@ -37,7 +37,9 @@ it('keeps the selected raster tool while saving but denies stale, locked, projec
     expect(commands.access('smudge').allowed).toBe(true);
     expect(legacy.access('spotHealing').allowed).toBe(false);
     expect(commands.access('spotHealing').allowed).toBe(true);
-    expect(commands.access('healing').allowed).toBe(false);
+    expect(legacy.access('healing').allowed).toBe(false);
+    expect(commands.access('healing').allowed).toBe(true);
+    expect(commands.access('dodge').allowed).toBe(false);
     expect(commands.access('clone').allowed).toBe(false);
     expect(commands.raster?.capture(v2Layer)).toMatchObject({ epoch: 1, revision: 1 });
     expect(commands.raster?.capture('unknown')).toBeNull();
@@ -53,6 +55,7 @@ it('keeps the selected raster tool while saving but denies stale, locked, projec
     expect(commands.access('brush').allowed).toBe(false);
     expect(commands.access('smudge').allowed).toBe(false);
     expect(commands.access('spotHealing').allowed).toBe(false);
+    expect(commands.access('healing').allowed).toBe(false);
     expect(commands.raster?.capture(v2Layer)).toBeNull();
     expect(commands.access('hand').allowed).toBe(true);
     expect(f.requests).toHaveLength(1);
