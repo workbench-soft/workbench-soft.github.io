@@ -1,4 +1,3 @@
-import { useEffect } from 'react';
 import type { InpaintPreview } from './inpaint-dialog-types';
 
 const style = {
@@ -11,11 +10,6 @@ const style = {
 } as const;
 
 export function InpaintPreviewImages({ preview }: { preview: InpaintPreview }) {
-  useEffect(() => {
-    const form = document.getElementById('aiForm');
-    if (document.activeElement === document.body || form?.contains(document.activeElement))
-      document.getElementById('aiGenerate')?.focus({ preventScroll: true });
-  }, []);
   return (
     <div id="aiPreview" className="export-sizes">
       {(['before', 'after'] as const).map((side) => (
