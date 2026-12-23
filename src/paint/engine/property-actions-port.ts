@@ -4,7 +4,7 @@ import type { PropertyActionsState, PropertyButtonState } from '../ui/property-a
 
 type NativeButton = Pick<
   HTMLButtonElement,
-  'disabled' | 'title' | 'hidden' | 'textContent' | 'setAttribute' | 'hasAttribute' | 'onclick'
+  'disabled' | 'title' | 'hidden' | 'textContent' | 'setAttribute' | 'onclick'
 >;
 type NativeTarget = EventTarget & { getElementById(id: string): HTMLElement | NativeButton | null };
 type ButtonKey = keyof PropertyButtonState;
@@ -31,7 +31,7 @@ export function createPropertyActions(target: NativeTarget) {
     if (!current || Object.keys(patch).every((key) => patch[key as ButtonKey] === current[key as ButtonKey])) return;
     state[id] = { ...current, ...patch };
     const button = reactOwned ? null : (target.getElementById(id) as NativeButton | null);
-    if (button && !button.hasAttribute('data-paint-react')) applyPropertyButton(button, patch);
+    if (button) applyPropertyButton(button, patch);
     for (const listener of listeners) listener(id, state[id]);
   }
 

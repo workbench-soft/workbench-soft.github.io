@@ -14,7 +14,6 @@ describe('Paint property actions', () => {
           title: '',
           onclick: vi.fn(),
           getAttribute: () => null,
-          hasAttribute: () => false,
           setAttribute: vi.fn(),
         },
       ]),
