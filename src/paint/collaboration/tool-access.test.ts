@@ -27,6 +27,7 @@ describe('Shared Paint tool access', () => {
       for (const tool of [
         'smudge',
         'spotHealing',
+        'healing',
         'clone',
         'text',
         'transform',
