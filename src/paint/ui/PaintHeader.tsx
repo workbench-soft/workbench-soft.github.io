@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { ReactNode, Ref } from 'react';
 import { FileActionButton } from './FileActionButton';
 import type { FileActionId } from './file-toolbar-types';
 
@@ -7,6 +7,7 @@ type Props = {
   recentOpen?: boolean;
   toggleRecent?: () => void;
   openFile?: (file: File) => unknown;
+  filePicker?: Ref<HTMLInputElement>;
   sharedProject?: ReactNode;
 };
 
@@ -17,6 +18,7 @@ export function PaintHeaderContents({
   recentOpen = false,
   toggleRecent,
   openFile,
+  filePicker,
   sharedProject,
 }: Props) {
   return (
@@ -47,6 +49,7 @@ export function PaintHeaderContents({
           Recent
         </button>
         <input
+          ref={filePicker}
           id="file"
           type="file"
           accept="image/*"
