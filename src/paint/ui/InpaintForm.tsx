@@ -1,11 +1,21 @@
-import { useSyncExternalStore } from 'react';
+import { useEffect, useRef, useSyncExternalStore } from 'react';
 import { InpaintPreviewImages } from './InpaintPreviewImages';
 import type { InpaintActions, InpaintFormState } from './inpaint-dialog-types';
 
 export function InpaintForm({ actions, formState }: { actions: InpaintActions; formState: InpaintFormState }) {
   const state = useSyncExternalStore(formState.subscribe, formState.getSnapshot, formState.getSnapshot);
+  const form = useRef<HTMLFormElement>(null);
+  const apply = useRef<HTMLButtonElement>(null);
+  const reviewing = state.preview !== null;
+  // Move focus to Apply for a new review, unless it is in another part of the editor.
+  useEffect(() => {
+    if (!reviewing) return;
+    const focused = document.activeElement;
+    if (focused === document.body || form.current?.contains(focused)) apply.current?.focus({ preventScroll: true });
+  }, [reviewing]);
   return (
     <form
+      ref={form}
       id="aiForm"
       data-paint-react=""
       onSubmit={(event) => {
@@ -77,7 +87,7 @@ export function InpaintForm({ actions, formState }: { actions: InpaintActions; f
         <button id="aiCancel" type="button" onClick={actions.cancel}>
           Cancel
         </button>
-        <button className="primary" id="aiGenerate" type="submit" disabled={state.generateDisabled}>
+        <button ref={apply} className="primary" id="aiGenerate" type="submit" disabled={state.generateDisabled}>
           {state.preview?.labels.apply ?? (state.mode === 'gemini' ? 'Generate' : 'Repair')}
         </button>
       </div>

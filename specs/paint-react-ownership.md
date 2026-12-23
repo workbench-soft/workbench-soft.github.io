@@ -95,11 +95,11 @@ Work record for W01 and requirements P01, P02 and P04 of the
       `tool-settings-port.ts`, `recent-dialog.ts`, `mount-sidebar.tsx`.
       Acceptance: the ports make no `hasAttribute` call. React claims before it
       renders, and native inputs stay live until then. State: shipped.
-- [ ] U03: React dialogs focus their own nodes through refs, and the dead form
+- [x] U03: React dialogs focus their own nodes through refs, and the dead form
       binding goes. Depends on: none. Paths: `InpaintDialog.tsx`,
       `InpaintPreviewImages.tsx`, `InpaintForm.tsx`, `upscale-form-binding.ts`.
       Acceptance: focus moves to Apply when a review opens, and only from the form
-      or an unfocused page. State: planned.
+      or an unfocused page. State: shipped.
 - [ ] U04: React opens its own file pickers. Depends on: U01. Paths:
       `PaintHeader.tsx`, `FileToolbar.tsx`, `PaintLayers.tsx`, `SidebarLayers.tsx`.
       Acceptance: Open, Import layer and Open project open one native picker each,
@@ -125,7 +125,7 @@ Work record for W01 and requirements P01, P02 and P04 of the
 
 - Updated: 2026-12-23. Baseline: `workbench-soft.github.io` at `08947914`.
 - Active ownership: `paint-w01-react-ownership` on the feature queue.
-- Next: U03.
+- Next: U04.
 - Blockers: the W02 list waits for physical Windows acceptance.
 
 ## Changes
@@ -151,3 +151,11 @@ Work record for W01 and requirements P01, P02 and P04 of the
 - The Recent trigger keeps its attribute check. The toolbar and the Recent dialog
   mount apart, and the port has no signal for the toolbar.
 - Evidence: standalone and published browser suites pass together with U03, U04.
+
+### 2026-12-23 U03
+
+- The Inpaint title and Apply button are reached through refs. Focus still moves to
+  Apply only from the form or an unfocused page.
+- Removed `upscale-form-binding.ts`, which no module imported.
+- The Recent row, layer rename and drop dialogs keep a lookup by ID as the last
+  focus fallback. Those targets sit in another React root or in the engine.
