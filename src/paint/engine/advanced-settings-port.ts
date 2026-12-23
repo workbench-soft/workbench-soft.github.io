@@ -5,7 +5,7 @@ import type { AdvancedSettingKey, AdvancedValues } from '../editor/setting-types
 
 type NativeField = Pick<
   HTMLInputElement,
-  'type' | 'checked' | 'value' | 'disabled' | 'max' | 'hasAttribute' | 'addEventListener' | 'removeEventListener'
+  'type' | 'checked' | 'value' | 'disabled' | 'max' | 'addEventListener' | 'removeEventListener'
 >;
 type NativeTarget = EventTarget & { getElementById(id: string): HTMLElement | NativeField | null };
 type Commands = Partial<{ [K in AdvancedSettingKey]: (value: AdvancedValues[K]) => void }>;
@@ -34,7 +34,7 @@ export function bindAdvancedSettings(target: NativeTarget, commands: Commands = 
     if (!current || Object.keys(patch).every((key) => current[key as FieldKey] === patch[key as FieldKey])) return;
     state[id] = { ...current, ...patch };
     const input = reactOwned || fromInput ? null : (target.getElementById(id) as NativeField | null);
-    if (input && !input.hasAttribute('data-paint-react')) applyAdvancedField(input, patch);
+    if (input) applyAdvancedField(input, patch);
     for (const listener of listeners) listener(id, state[id]);
     if (fromInput) (commands as Partial<Record<string, (value: string | boolean) => void>>)[id]?.(state[id].value);
   }

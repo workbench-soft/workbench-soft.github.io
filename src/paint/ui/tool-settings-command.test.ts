@@ -7,10 +7,6 @@ class Field extends EventTarget {
   checked = false;
   type = 'text';
   textContent = '';
-  react = false;
-  hasAttribute() {
-    return this.react;
-  }
 }
 
 describe('Paint tool settings commands', () => {
@@ -36,10 +32,9 @@ describe('Paint tool settings commands', () => {
     const listener = vi.fn();
     const stop = port.subscribe(listener);
     const size = fields.get('size')!;
-    size.react = true;
     port.apply('size', '900');
     expect(port.getValue('size')).toBe('200');
-    expect(size.value).toBe('16');
+    expect(size.value).toBe('200');
     expect(refresh).toHaveBeenCalledOnce();
     port.apply('size', '200');
     expect(listener).toHaveBeenCalledOnce();
@@ -62,6 +57,7 @@ describe('Paint tool settings commands', () => {
     expect(port.getValue('brushFeather')).toBe('60');
     port.apply('size', '24');
     expect(port.getValue('size')).toBe('24');
+    expect(size.value).toBe('12');
     expect(lookup).not.toHaveBeenCalled();
   });
 });
