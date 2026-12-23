@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { bestObjectMask } from '../../public/paint/smart-selection-mask.js';
+import { bestObjectMask } from '../../public/paint/modules/smart-mask-ranking.js';
 
 describe('smart object mask ranking', () => {
   const mask = (indices: number[]) => Uint8Array.from({ length: 16 }, (_, i) => Number(indices.includes(i)));

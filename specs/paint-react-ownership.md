@@ -112,10 +112,10 @@ Work record for W01 and requirements P01, P02 and P04 of the
       Paths: `gesture-performance.test.ts`, `module-boundaries.test.ts`.
       Acceptance: the shortcut attribute is checked on rendered buttons and the
       worker URL on a constructed worker. State: planned.
-- [ ] U07: typed worker entries with checked requests. Depends on: none. Paths:
+- [x] U07: typed worker entries with checked requests. Depends on: none. Paths:
       worker sources under `src/paint/engine`, `public/paint/*-worker.js`.
       Acceptance: generated workers match their sources, valid results are the same
-      and a malformed request gets an error reply. State: planned.
+      and a malformed request gets an error reply. State: shipped.
 - [x] U08: property action IDs are a closed type. Depends on: U01. Paths:
       `property-actions-types.ts`, `PropertyAction.tsx`, `property-panel-types.ts`.
       Acceptance: an unknown or missing action fails the type check.
@@ -125,7 +125,7 @@ Work record for W01 and requirements P01, P02 and P04 of the
 
 - Updated: 2026-12-23. Baseline: `workbench-soft.github.io` at `08947914`.
 - Active ownership: `paint-w01-react-ownership` on the feature queue.
-- Next: U07.
+- Next: U06.
 - Blockers: the W02 list waits for physical Windows acceptance.
 
 ## Changes
@@ -181,3 +181,14 @@ Work record for W01 and requirements P01, P02 and P04 of the
   for styles and browser checks.
 - `paint-browser-modal-shortcuts.mjs` opens 8 modals, sends a tool key to the canvas
   and checks that it is ignored until the modal closes.
+
+### 2026-12-23 U07
+
+- `inpaint-worker.js` and `smart-selection-worker.js` are generated from typed
+  entries in `src/paint/engine` by `scripts/sync-paint-workers.mjs`.
+- `worker-requests.ts` checks each request. A malformed one gets an error reply.
+- The mask ranking moved to `modules/smart-mask-ranking.js`.
+- The colour workers keep their shared message types. The page and those workers
+  come from one build, and their replies are already checked.
+- Evidence: `paint-browser-ai-real.mjs` ran the actual SlimSAM model twice through
+  the generated worker. The annotated photo check did not run.
