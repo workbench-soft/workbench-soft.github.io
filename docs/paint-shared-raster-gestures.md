@@ -35,6 +35,13 @@ verification, [conflict recovery](paint-shared-conflict-recovery.md) acceptance,
 transitions and the full P25 acceptance matrix remain required.
 Production V3 reservations stay disabled.
 
+## Opened projects
+
+Layers of an opened project file accept strokes in v3 rooms. Such a layer keeps
+an empty object record, for example `{ text: null }`, and still counts as plain
+pixels. Text, extracted objects and layers with a retained original stay
+refused until they have their own operation.
+
 ## Smudge
 
 Authenticated writers in v3 rooms can Smudge ordinary visible unlocked raster
