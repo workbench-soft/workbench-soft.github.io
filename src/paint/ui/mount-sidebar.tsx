@@ -68,7 +68,7 @@ function mount(ports: Ports) {
 }
 
 export function installSidebar() {
-  return connectPaintPorts<Ports>(
+  return connectPaintPorts(
     document,
     window,
     {

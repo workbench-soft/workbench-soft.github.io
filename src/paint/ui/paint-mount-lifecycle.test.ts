@@ -6,8 +6,10 @@ function hide(persisted: boolean) {
   return Object.assign(new Event('pagehide'), { persisted });
 }
 
+const name = 'file-port';
+
 function publish(target: EventTarget, port: object) {
-  registerPaintPort(target, 'test', port);
+  registerPaintPort<string>(target, name, port);
 }
 
 describe('Paint UI mount lifecycle', () => {
@@ -18,7 +20,7 @@ describe('Paint UI mount lifecycle', () => {
     const cleanup = vi.fn();
     const mount = vi.fn(() => cleanup);
     if (early) publish(target, port);
-    const stop = connectPaintPort(target, lifetime, 'test', mount);
+    const stop = connectPaintPort(target, lifetime, name, mount);
     if (!early) publish(target, port);
     publish(target, port);
     expect(mount).toHaveBeenCalledExactlyOnceWith(port);
@@ -58,7 +60,7 @@ describe('Paint UI mount lifecycle', () => {
     const target = new EventTarget();
     const lifetime = new EventTarget();
     const mount = vi.fn();
-    connectPaintPort(target, lifetime, 'test', mount);
+    connectPaintPort(target, lifetime, name, mount);
     lifetime.dispatchEvent(hide(false));
     publish(target, {});
     expect(mount).not.toHaveBeenCalled();
