@@ -19,7 +19,7 @@ export function bindToolSettings(target, refreshSize, storage) {
     if (id === colorSetting.id && !/^#[0-9a-f]{6}$/i.test(inputValue)) return;
     const next = setting ? String(normalizeRange(setting, inputValue)) : inputValue;
     const input = reactOwned ? null : target.getElementById(id);
-    if (input && !input.hasAttribute('data-paint-react')) {
+    if (input) {
       if (toggle) input.checked = next;
       else input.value = next;
       if (setting) target.getElementById(id + 'Value').textContent = next + setting.suffix;

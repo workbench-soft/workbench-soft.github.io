@@ -37,13 +37,14 @@ export async function verifyV3RetouchParity({ client, content, serviceOrigin, er
 
     const commits = watchCommits(owner);
     await assertLockedRefused(owner, { tool, settings, source }, before, original, commits);
-    await chooseRetouch(owner, tool, { ...settings, strength: 0 });
+    await chooseRetouch(owner, tool, settings);
     if (source) {
       await drag(owner, from, to);
       await assertRoomUntouched(owner, before, original, commits, 'A stroke without a source');
       await source(owner);
       await assertRoomUntouched(owner, before, original, commits, 'Choosing a source');
     }
+    await owner.locator('#strength').fill('0');
     await drag(owner, from, to);
     await assertRoomUntouched(owner, before, original, commits, 'A zero-strength stroke');
 
