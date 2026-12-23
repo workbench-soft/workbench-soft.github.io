@@ -58,6 +58,6 @@ Kept a copy on the phone? The card "Free up the phone" finds the phone files the
 
 The same Organize tab lists the NAS folders with unsorted photos. "Sort them all" moves them into the layout above. Files only move, and a file whose new folder already holds the same bytes shows once.
 
-Old dated trip exports share one folder in the month the trip started. The sort puts cities and collections in subfolders and merges numbered album copies. The review shows where each file will go. When Memories finds old trip folders at launch, it offers to open this review. You can also choose Rebuild trip folders in Organize to check the NAS and preview just the trip moves.
+Old dated trip exports share one folder in the month the trip started. The sort puts cities and collections in subfolders and merges numbered album copies. The review shows where each file will go. When Memories finds old trip folders at launch, it offers to open this review. In Organize, choose Rebuild trip folders to preview moves for old events. A date or an exact shared title identifies the event. Collections keep their subfolders. When the saved index identifies several countries in one event, each country gets its own folder.
 
 Away from home? The upload works through Tailscale too, see [NAS photos away from home](nas-photos-away-from-home.html).
