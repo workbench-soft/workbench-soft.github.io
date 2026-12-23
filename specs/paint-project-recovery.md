@@ -10,7 +10,7 @@
   [delivery specification](../docs/paint-delivery-spec.md), package W04,
   [#1475](https://github.com/workbench-soft/workbench-soft.github.io/issues/1475).
 - **Current state** the audit below is done. The tasks are planned.
-- **Next task** W04.2, then W04.3.
+- **Next task** W04.3, then W04.4.
 
 ## Scope and non-goals
 
@@ -82,10 +82,11 @@ Gaps reproduced or read in the code on the baseline:
       `scripts/paint-browser-project-encode-failure.mjs`. State: implemented,
       Chromium passed locally on 2026-12-23. The build also drops unused `idb` parts,
       so the engine is 89,581 bytes under the same 90,100 limit.
-- [ ] W04.2: two tabs on one project keep both results. Paths:
+- [x] W04.2: two tabs on one project keep both results. Paths:
       `src/paint/engine/recovery-drafts.ts`, `src/paint/editor/recovery-autosave.ts`,
       `src/paint/editor/project-open.ts`. Tests: `recovery-drafts.test.ts`,
-      `scripts/paint-browser-recovery-two-tabs.mjs`. State: planned.
+      `scripts/paint-browser-recovery-two-tabs.mjs`. State: implemented,
+      Chromium passed locally on 2026-12-23.
 - [ ] W04.3: a damaged history step no longer locks intact artwork. Depends on
       W04.2. Paths: `project-history-loader.ts`, `project-opening.ts`. Tests:
       `project-history-loader.test.ts`,
@@ -108,7 +109,7 @@ Gaps reproduced or read in the code on the baseline:
 
 - Updated: 2026-12-23. Baseline: `08947914`.
 - Active ownership: branch claim `paint-w04-recovery` on the feature queue.
-- Next: W04.2.
+- Next: W04.3.
 - Blockers: W04.8 needs physical devices.
 - Decisions for the owner: whether Paint asks the browser for persistent
   storage for projects, as it does for models. Firefox shows a prompt for it.
