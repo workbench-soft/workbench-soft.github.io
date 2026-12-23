@@ -187,7 +187,7 @@ stroke of every retouch tool.
       list above, and choosing a source sends no write. V1 and V2 rooms keep
       refusing it. If it can't be made safe, it stays refused and the reason is
       recorded here. State: planned. Evidence: none.
-- [ ] R07i: `document-v3-worker-admission.test.ts` fails on a PC with the
+- [x] R07i: `document-v3-worker-admission.test.ts` fails on a PC with the
       `apps/paint` packages installed. Depends on: none. Cause: the test built a
       document with the root Yjs and gave the object to the worker, which loads
       its own copy. The worker then saw an unknown map type and answered
@@ -195,7 +195,9 @@ stroke of every retouch tool.
       without those packages, so main passed. The service is not affected,
       since it always decodes bytes. Acceptance: the test hands over bytes, keeps
       every assertion, and passes with and without the packages.
-      State: planned. Evidence: none.
+      State: implemented.
+      Evidence: with a clean Vitest cache and the packages installed, the old test
+      fails and the new one passes. The new one also passes without the packages.
 
 Open for R07: staging and physical devices, two real accounts on the deployed
 service, and a room in production. V3 rooms stay off in production.
