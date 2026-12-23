@@ -1,15 +1,12 @@
 // Pure mask-ranking logic shared by the worker and unit tests.
-
-/**
- * @param {ArrayLike<number>} data
- * @param {ArrayLike<number>} scores
- * @param {number} w
- * @param {number} h
- * @param {number} x
- * @param {number} y
- * @returns {Uint8Array | null}
- */
-export function bestObjectMask(data, scores, w, h, x, y) {
+export function bestObjectMask(
+  data: ArrayLike<number>,
+  scores: ArrayLike<number>,
+  w: number,
+  h: number,
+  x: number,
+  y: number,
+): Uint8Array<ArrayBuffer> | null {
   if (!Number.isSafeInteger(w) || !Number.isSafeInteger(h) || w <= 0 || h <= 0) return null;
   const size = w * h;
   if (!Number.isInteger(x) || !Number.isInteger(y) || x < 0 || y < 0 || x >= w || y >= h) return null;

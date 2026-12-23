@@ -141,18 +141,19 @@ shows "open in another tab", which is correct, and the check then timed out.
       owner, an editor and a viewer in independent browsers.
 - [x] R07b: Healing Brush. Depends on: R07a. Acceptance: shared list above.
       Choosing a source, and a stroke without a source, leave the room
-      revision, operations and history unchanged. State: implemented, with the
-      R07d gap below. Evidence: `paint-browser-v3-retouch-parity.mjs` passes
+      revision, operations and history unchanged. State: implemented.
+      Evidence: `paint-browser-v3-retouch-parity.mjs` passes
       locally for Healing Brush, with the source picked through Set anchor.
-- [ ] R07c: Smoothing, Dodge and Burn. Depends on: R07a. Acceptance: shared
-      list above for each tool. State: planned. Evidence: none.
-- [ ] R07d: Keep the Healing source between shared strokes. Depends on: R07b.
-      Paths: `src/paint/editor/shared-projection-ports.ts`,
-      `src/paint/editor/shared-raster-gesture.ts`. In a v3 room `restore` clears
-      the source after each stroke, so the next stroke asks for a source again
-      and paints no pixels. A local project keeps the source. A browser probe
-      on 2026-12-23 showed both. From code reading, a peer edit clears it too.
-      State: open, outside the files of this session.
+- [x] R07c: Smoothing, Dodge and Burn. Depends on: R07a. Acceptance: shared
+      list above for each tool. State: implemented. Evidence:
+      `paint-browser-v3-retouch-parity.mjs` passes locally for each tool, 3 runs
+      of 3 on 2026-12-23.
+- [x] R07d: Keep the Healing source between shared strokes. Depends on: R07b.
+      A v3 room used to clear the source after each stroke. R04a in
+      [#2659](https://github.com/workbench-soft/workbench-soft.github.io/pull/2659)
+      keeps it on the same layer. State: implemented. Evidence: the Healing
+      Brush room check strokes again without a new source, after its own stroke,
+      Undo, Redo and a peer edit.
 - [x] R07e: Strokes in a room made from an opened project. Depends on: none.
       Found while testing R07a. An opened or merged layer keeps an empty object
       record such as `{ text: null }`. V3 rooms took that record for a protected
@@ -162,6 +163,11 @@ shows "open in another tab", which is correct, and the check then timed out.
       Evidence: `document-v3-raster-append.test.ts` and
       `paint-browser-v3-opened-project.mjs` pass locally, with exact peer
       pixels after the stroke, Undo and Redo.
+
+Open for R07: staging and physical devices, two real accounts on the deployed
+service, fresh-device restore, save, reopen and export of a room, and a room
+in production. V3 rooms stay off in production. Clone stamp stays refused in
+v3 rooms.
 
 ## R08 — Quality, performance and release
 
@@ -296,7 +302,7 @@ performance acceptance remain open.
 
 ### R04 implementation checkpoint — 2026-12-14
 
-The anchored Healing Brush kernel transfers donor texture and estimates a robust local affine RGB illumination correction from the paired source and target rings. The second fit downweights outliers crossing the ring; degenerate one-dimensional samples remain finite. The raster adapter reads clipped aligned patches from an immutable source snapshot, retains original alpha and respects soft selection, feather and strength. Synthetic checks cover different gradients, fine texture, isolated outliers, transparent source admission, exact outside pixels and bounded source reads. Anchor UI, gesture integration, history, real portrait review and release remain open; the feature is not yet advertised publicly.
+The anchored Healing Brush kernel transfers donor texture and estimates a robust local affine RGB illumination correction from the paired source and target rings. The second fit downweights outliers crossing the ring; degenerate one-dimensional samples remain finite. The raster adapter reads clipped aligned patches from an immutable source snapshot, takes the target ring from the same snapshot so a stroke does not feed its own tone back, retains original alpha and respects soft selection, feather and strength. Synthetic checks cover different gradients, fine texture, isolated outliers, transparent source admission, exact outside pixels and bounded source reads. Anchor UI, gesture integration, history, real portrait review and release remain open; the feature is not yet advertised publicly.
 
 R04 desktop source acceptance keeps Healing Brush active on Alt/Option, as
 for Clone Stamp. Previously the temporary tool binding selected Transform
@@ -369,19 +375,47 @@ Each task is one PR with its tests. Shared rooms (R07) stay with their owner.
       stroke and a cancelled stroke keep the source on the same layer. Clone
       stamp has no Aligned setting. The standalone page shows the label in
       English only and hides it, since that page has no Healing button.
-- [ ] R04b: Portrait acceptance. Depends on: none. Paths:
+- [x] R04b: Portrait acceptance. Depends on: none. Paths:
       `scripts/paint-browser-healing-portrait*.mjs`.
       Acceptance: on the digest-pinned NASA portraits a low-strength Healing
       stroke reduces a wrinkle without erasing it, a full-strength stroke
       matches the surrounding tone, and pixels outside the brush and alpha stay
       exact. Smoothing, Dodge and Burn run on the same faces.
-      State: planned. Evidence: none.
+      State: implemented. Evidence:
+      `paint-browser-healing-portrait.mjs` passes on the Collins and Jemison
+      portraits in the network-blocked offline build, Chromium 134. The numbers
+      are under "Portrait evidence" below.
 - [ ] R04c / R05d: 8 MP probes. Depends on: none. Paths:
       `scripts/paint-browser-soak-*.mjs`. Acceptance: Healing Brush,
       Smoothing, Dodge and Burn run real strokes on a 4000 x 2000 raster in
       the offline editor. The probe records handler p95 and memory, and
       asserts a read and write limit of one brush and halo.
       State: planned. Evidence: none.
+
+### Portrait evidence (2026-12-23)
+
+The [runner](../scripts/paint-browser-healing-portrait.mjs) reads the same
+digest-pinned NASA portraits as the Spot Healing check. It strokes a natural
+smile line with a 12 px brush and the cheek with the tone tools. Crease left is
+the share of the original line depth. Every pixel outside the brush and all
+alpha stayed exact, and each stroke was one exact Undo and Redo.
+
+| Stroke          | Measure      | Collins | Jemison |
+| --------------- | ------------ | ------- | ------- |
+| Healing, 20%    | crease left  | 57%     | 40%     |
+| Healing, 100%   | crease left  | 15%     | -7%     |
+| Smoothing, 100% | texture left | 37%     | 55%     |
+| Dodge, 15%      | luma change  | +12     | +9      |
+| Burn, 15%       | luma change  | -11     | -9      |
+
+- **Defect fixed** each dab took its tone from pixels the same stroke had
+  healed, so a stroke could drift brighter than the skin around it. The tone
+  now comes from the snapshot before the stroke. With the same source the
+  Jemison line went from -32% to -7%.
+- **Strength builds up** dabs overlap, so a 40% stroke removes more than 40% of
+  a line. Use about 20% to soften a wrinkle and keep it.
+- **Source choice** a source whose edge crosses the background, hair or lashes
+  carries that color into the healed spot. Pick clean skin.
 
 Physical devices, independent portrait review and shared rooms stay open.
 

@@ -3,7 +3,7 @@ on:
   pull_request:
     paths:
       - 'public/paint/smart-selection-worker.js'
-      - 'public/paint/smart-selection-mask.js'
+      - 'public/paint/modules/smart-mask-ranking.js'
       - 'scripts/paint-browser-ai-real.mjs'
       - 'scripts/paint-browser-ai-photos.mjs'
       - '.github/workflows/paint-ai-real.yml'

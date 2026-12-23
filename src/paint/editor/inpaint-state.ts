@@ -1,5 +1,6 @@
 import { inpaint } from './state-inpaint.js';
 import { $, optionalElement } from './dom.js';
+import { createModuleWorker } from './module-worker.js';
 import type { InpaintFormSnapshot } from '../ui/inpaint-dialog-types';
 import { createInpaintDialogPort } from '../../../public/paint/modules/inpaint-dialog-port.js';
 import { createInpaintFormState, renderNativeInpaintForm } from '../../../public/paint/modules/inpaint-form-state.js';
@@ -27,10 +28,8 @@ export async function runLocalInpaint(
   if (!context || !maskContext) throw new Error('The repair canvas is unavailable.');
   const pixels = context.getImageData(0, 0, w, h).data;
   const coverage = maskContext.getImageData(0, 0, w, h).data;
-  const result = await runRepairWorker(
-    { w, h, pixels, coverage, texture, blend },
-    signal,
-    () => new Worker(new URL('./inpaint-worker.js', location.href), { type: 'module' }),
+  const result = await runRepairWorker({ w, h, pixels, coverage, texture, blend }, signal, () =>
+    createModuleWorker('inpaint-worker'),
   );
   context.putImageData(new ImageData(result, w, h), 0, 0);
   return crop;
