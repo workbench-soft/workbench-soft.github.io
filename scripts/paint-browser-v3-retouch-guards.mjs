@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { waitRoomSaved } from './paint-browser-authenticated-ui.mjs';
+import { waitRoomPixels, waitRoomSaved } from './paint-browser-authenticated-ui.mjs';
 import { rowNamed } from './paint-browser-collaboration-layer-utils.mjs';
 import { digest } from './paint-browser-collaboration-utils.mjs';
 import { drag } from './paint-browser-move.mjs';
@@ -52,4 +52,14 @@ export async function assertLockedRefused(page, { tool, settings, source }, befo
   await drag(page, { x: 26, y: 58 }, { x: 36, y: 58 });
   await assertRoomUntouched(page, before, pixels, commits, 'A stroke on a locked layer');
   await rowNamed(page, retouchLayers.target).locator('.layer-select').click();
+}
+
+/** The picked source outlives the author's stroke, Undo, Redo and a peer edit. */
+export async function assertSourceKept(page, commits, stroke) {
+  assert.equal(await page.locator('#cloneAnchor').isVisible(), true, 'The room keeps the picked source');
+  const before = { sent: commits.length, pixels: await digest(page) };
+  await stroke();
+  await waitRoomPixels(page, before.pixels, { changed: true });
+  await waitRoomSaved(page);
+  assert.equal(commits.length, before.sent + 1, 'The next stroke needs no new source');
 }
