@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+import { join } from 'node:path';
+import { startPaintServer } from './paint-browser-server.mjs';
+import { verifyExactHistory } from './paint-browser-exact-history.mjs';
+
+const engine = process.argv[2] ?? 'chromium';
+assert.ok(['chromium', 'firefox', 'webkit'].includes(engine), 'Choose chromium, firefox or webkit.');
+const require = createRequire(join(process.env.PAINT_BROWSER_TOOLS, 'package.json'));
+const { server, url } = await startPaintServer();
+const browser = await require('playwright')[engine].launch();
+try {
+  await verifyExactHistory(browser, url);
+  console.log('Exact raster checks passed in ' + engine + ' ' + browser.version());
+} finally {
+  await browser.close();
+  server.close();
+}

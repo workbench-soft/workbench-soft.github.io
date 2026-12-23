@@ -52,8 +52,8 @@ describe('P25 whole visible composition rendering', () => {
     );
     expect(result).toBe(f.surface);
     expect(f.ctx.drawImage.mock.calls).toEqual([
-      [f.bottom, 0, 0, 1, 1, 0, 0, 1, 1],
-      [f.top, 0, 0, 1, 1, 0, 0, 1, 1],
+      [f.bottom, 0, 0],
+      [f.top, 0, 0],
     ]);
     expect(f.ctx.getImageData).toHaveBeenCalledOnce();
     expect(f.ctx.putImageData).toHaveBeenCalledExactlyOnceWith(

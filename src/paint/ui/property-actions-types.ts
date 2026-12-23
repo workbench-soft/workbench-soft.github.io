@@ -1,3 +1,7 @@
+import type { initialPropertyButtons } from '../engine/property-button-schema';
+
+export type PropertyActionId = keyof ReturnType<typeof initialPropertyButtons>;
+
 export type PropertyButtonState = {
   label: string;
   title?: string;
@@ -6,11 +10,11 @@ export type PropertyButtonState = {
   pressed?: boolean;
 };
 
-export type PropertyActionsState = Record<string, PropertyButtonState>;
+export type PropertyActionsState = Record<PropertyActionId, PropertyButtonState>;
 
 export type PropertyActionsPort = {
   claimReact?: () => void;
-  commands: Record<string, () => void>;
+  commands: Record<PropertyActionId, () => unknown>;
   getState: () => PropertyActionsState;
-  subscribe: (listener: (id: string, state: PropertyButtonState) => void) => () => unknown;
+  subscribe: (listener: (id: PropertyActionId, state: PropertyButtonState) => void) => () => unknown;
 };
