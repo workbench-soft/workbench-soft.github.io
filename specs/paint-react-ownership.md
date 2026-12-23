@@ -90,11 +90,11 @@ Work record for W01 and requirements P01, P02 and P04 of the
       Acceptance: a wrong port type or a misspelled UI port name in a mount fails
       the type check. Generated JavaScript is the same
       program. State: shipped in the PR titled "type the editor port names".
-- [ ] U02: ownership comes from the port, not an attribute. Depends on: none.
+- [x] U02: ownership comes from the port, not an attribute. Depends on: none.
       Paths: `advanced-settings-port.ts`, `property-actions-port.ts`,
       `tool-settings-port.ts`, `recent-dialog.ts`, `mount-sidebar.tsx`.
       Acceptance: the ports make no `hasAttribute` call. React claims before it
-      renders, and native inputs stay live until then. State: planned.
+      renders, and native inputs stay live until then. State: shipped.
 - [ ] U03: React dialogs focus their own nodes through refs, and the dead form
       binding goes. Depends on: none. Paths: `InpaintDialog.tsx`,
       `InpaintPreviewImages.tsx`, `InpaintForm.tsx`, `upscale-form-binding.ts`.
@@ -125,7 +125,7 @@ Work record for W01 and requirements P01, P02 and P04 of the
 
 - Updated: 2026-12-23. Baseline: `workbench-soft.github.io` at `08947914`.
 - Active ownership: `paint-w01-react-ownership` on the feature queue.
-- Next: U02.
+- Next: U03.
 - Blockers: the W02 list waits for physical Windows acceptance.
 
 ## Changes
@@ -141,3 +141,13 @@ Work record for W01 and requirements P01, P02 and P04 of the
 - `paint-port-types.test.ts` holds the lines that have to fail the type check.
 - The engine bundle differs only in minified names: 260,575 bytes before and
   after.
+
+### 2026-12-23 U02
+
+- The setting and action ports use their own `reactOwned` flag. They no longer
+  read `data-paint-react` from the page.
+- The sidebar claims the 3 ports before it renders its root. Native inputs work
+  until that moment.
+- The Recent trigger keeps its attribute check. The toolbar and the Recent dialog
+  mount apart, and the port has no signal for the toolbar.
+- Evidence: standalone and published browser suites pass together with U03, U04.

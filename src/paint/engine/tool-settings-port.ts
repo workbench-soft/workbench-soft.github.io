@@ -3,7 +3,7 @@ import { colorSetting, initialToolState, normalizeRange, rangeSettings, toggleSe
 
 import type { SettingValue } from '../ui/tool-settings-types';
 
-type NativeElement = Pick<HTMLElement, 'textContent' | 'hasAttribute' | 'addEventListener' | 'removeEventListener'>;
+type NativeElement = Pick<HTMLElement, 'textContent' | 'addEventListener' | 'removeEventListener'>;
 type NativeInput = NativeElement & Pick<HTMLInputElement, 'value' | 'checked'>;
 type NativeTarget = EventTarget & { getElementById(id: string): NativeElement | null };
 type SettingListener = (id: string, value: SettingValue) => void;
@@ -32,7 +32,7 @@ export function bindToolSettings(
     if (id === colorSetting.id && !/^#[0-9a-f]{6}$/i.test(inputValue as string)) return;
     const next = setting ? String(normalizeRange(setting, inputValue)) : inputValue;
     const input = reactOwned ? null : (target.getElementById(id) as NativeInput | null);
-    if (input && !input.hasAttribute('data-paint-react')) {
+    if (input) {
       if (toggle) input.checked = next as boolean;
       else input.value = next as string;
       if (setting) target.getElementById(id + 'Value')!.textContent = next + setting.suffix;
