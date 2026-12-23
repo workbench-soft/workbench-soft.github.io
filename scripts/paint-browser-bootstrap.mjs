@@ -1,3 +1,5 @@
+import { installDrawArea } from './paint-browser-draw-area.mjs';
+
 export async function bootstrapPaintPage(browser, url) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   const errors = [];
@@ -7,11 +9,12 @@ export async function bootstrapPaintPage(browser, url) {
   page.on('response', (response) => {
     if (response.status() >= 400) networkErrors.push(response.status() + ' ' + response.url());
   });
+  await page.addInitScript(installDrawArea);
   await page.addInitScript(() => {
     const original = CanvasRenderingContext2D.prototype.drawImage;
     window.paintWrites = [];
     CanvasRenderingContext2D.prototype.drawImage = function (...args) {
-      if (this.canvas.id === 'image' && args.length === 9) window.paintWrites.push(args[7] * args[8]);
+      if (this.canvas.id === 'image') window.paintWrites.push(window.paintDrawArea(this, args));
       return original.apply(this, args);
     };
   });

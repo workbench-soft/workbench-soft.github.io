@@ -13,6 +13,7 @@ export async function verifyPaintInteractionChecks(page, audit) {
   const box = await stage.boundingBox();
   const x = box.x + box.width / 2;
   const y = box.y + box.height / 2;
+  await page.evaluate(() => (window.paintWrites = []));
   await page.mouse.move(x, y);
   await page.mouse.down();
   await page.mouse.move(x + 45, y, { steps: 15 });

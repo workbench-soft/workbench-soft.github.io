@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { installDrawArea } from './paint-browser-draw-area.mjs';
 import { drag, pixel } from './paint-browser-move.mjs';
 
 export async function verifyBoundedMove(browser, url) {
@@ -42,12 +43,14 @@ export async function verifyBoundedMove(browser, url) {
     await page.waitForFunction(() => document.getElementById('image').width === 800);
     await page.locator('[data-tool="transform"]').click();
     await page.locator('#snapEnabled').uncheck();
+    await page.evaluate(installDrawArea);
     await page.evaluate(() => {
       const original = CanvasRenderingContext2D.prototype.drawImage;
       window.moveDraws = [];
       CanvasRenderingContext2D.prototype.drawImage = function (...args) {
-        if (args.length === 9 && this.canvas.width === 800 && this.canvas.height === 600) {
-          window.moveDraws.push({ display: this.canvas.id === 'image', area: args[3] * args[4] });
+        const display = this.canvas.id === 'image';
+        if ((display || args.length === 9) && this.canvas.width === 800 && this.canvas.height === 600) {
+          window.moveDraws.push({ display, area: display ? window.paintDrawArea(this, args) : args[3] * args[4] });
         }
         return original.apply(this, args);
       };
