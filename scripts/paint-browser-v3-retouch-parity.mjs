@@ -19,7 +19,7 @@ const rasterBytes = 96 * 64 * 4;
 
 /** Runs one retouch tool through a real local v3 room with an owner, an editor and a viewer. */
 export async function verifyV3RetouchParity({ client, content, serviceOrigin, errors }, url, scenario) {
-  const { name, tool, source, check } = scenario;
+  const { name, tool, source, check, at = { x: 30, y: 24 } } = scenario;
   const settings = { strength: 100, ...scenario.settings };
   const owner = await client();
   const editor = await client({ joinOnly: true });
@@ -48,7 +48,7 @@ export async function verifyV3RetouchParity({ client, content, serviceOrigin, er
     await drag(owner, from, to);
     await assertRoomUntouched(owner, before, original, commits, 'A zero-strength stroke');
 
-    const sample = await pixel(owner, 30, 24);
+    const sample = await pixel(owner, at.x, at.y);
     await owner.locator('#strength').fill(String(settings.strength));
     if (source) await source(owner);
     await drag(owner, from, to);
@@ -56,7 +56,7 @@ export async function verifyV3RetouchParity({ client, content, serviceOrigin, er
     const edited = await waitRoomPixels(owner, original, { changed: true });
     await waitRoomPixels(editor, edited);
     await waitRoomPixels(viewer, edited);
-    check(sample, await pixel(editor, 30, 24));
+    check(sample, await pixel(editor, at.x, at.y));
     const committed = await waitV3Generation(owner, 1);
     assert.equal(committed.revision, before.revision + 1);
     assert.equal(committed.operations, before.operations + 1);

@@ -19,6 +19,24 @@ const scenarios = [
     check: repaired,
   },
   { name: 'Healing Brush', tool: 'healing', source: chooseSource, check: repaired },
+  {
+    name: 'Smoothing',
+    tool: 'smoothing',
+    // A dark grain of the skin texture, away from the blemish.
+    at: { x: 34, y: 24 },
+    check: (before, after) =>
+      assert.ok(after[0] > before[0] && after[0] <= 170, 'The peer sees the grain move toward the skin tone'),
+  },
+  {
+    name: 'Dodge',
+    tool: 'dodge',
+    check: (before, after) => assert.ok(after[0] > before[0], 'The peer sees a lighter area'),
+  },
+  {
+    name: 'Burn',
+    tool: 'burn',
+    check: (before, after) => assert.ok(after[0] < before[0], 'The peer sees a darker area'),
+  },
 ];
 
 export async function verifyV3RetouchTools(harness, url) {
