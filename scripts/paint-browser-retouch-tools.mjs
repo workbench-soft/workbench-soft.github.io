@@ -1,0 +1,6 @@
+import { verifySmoothing } from './paint-browser-smoothing.mjs';
+
+// R04 and R05 pixel, history and selection acceptance on the compiled editor.
+export async function verifyRetouchTools(browser, url) {
+  await verifySmoothing(browser, url);
+}

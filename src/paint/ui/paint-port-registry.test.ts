@@ -61,7 +61,7 @@ describe('Paint direct port registry', () => {
     const mount = vi.fn(() => cleanup);
     connectPaintPort(target, lifetime, 'file-port', mount);
     const port = {};
-    registerPaintPort(target, 'file-port', port);
+    registerPaintPort<string>(target, 'file-port', port);
     expect(mount).toHaveBeenCalledExactlyOnceWith(port);
     expect(dispatch).not.toHaveBeenCalled();
     lifetime.dispatchEvent(new Event('pagehide'));

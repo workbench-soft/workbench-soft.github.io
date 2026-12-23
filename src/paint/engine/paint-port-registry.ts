@@ -1,3 +1,5 @@
+import type { PaintViewRequest, RegisteredPaintPort } from './paint-port-types.js';
+
 // Shared across the standalone engine and bundled React code on the editor target.
 const key = Symbol.for('workbench-soft.paint.port-registry.v1');
 type Receive = (port: unknown) => void;
@@ -16,7 +18,11 @@ function registry(target: EventTarget): Registry {
   return value;
 }
 
-export function registerPaintPort(target: EventTarget, name: string, port: object) {
+export function registerPaintPort<Name extends string>(
+  target: EventTarget,
+  name: Name,
+  port: RegisteredPaintPort<Name>,
+) {
   const { ports, pending } = registry(target);
   ports.set(name, port);
   const waiting = pending.get(name);
@@ -46,7 +52,11 @@ export function awaitPaintPort<T>(target: EventTarget, name: string, receive: (p
   };
 }
 
-export function requestPaintView(target: EventTarget, name: string, request: object) {
+export function requestPaintView<Name extends string>(
+  target: EventTarget,
+  name: Name,
+  request: PaintViewRequest<Name>,
+) {
   const handler = registry(target).ports.get(name);
   if (typeof handler !== 'function') return false;
   handler(request);

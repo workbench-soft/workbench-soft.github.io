@@ -1,5 +1,5 @@
 import { requestPaintView } from './paint-port-registry.js';
-import type { EditorForm, FormField } from '../ui/editor-form-types';
+import type { EditorForm, EditorFormRequest, FormField } from '../ui/editor-form-types';
 
 type TypedForm<K extends string> = Omit<EditorForm, 'fields'> & { fields: (FormField & { id: K })[] };
 type TextFormSource = { value: string; font: string; size: number };
@@ -68,7 +68,7 @@ export function requestEditorForm<K extends string>(
   fallback: (label: string, value: string) => string | null = (label, value) => prompt(label, value),
 ): Promise<Record<K, string> | null> {
   return new Promise((complete) => {
-    if (requestPaintView(target, 'editor-form', { form, complete })) return;
+    if (requestPaintView(target, 'editor-form', { form, complete } as EditorFormRequest)) return;
     const values = {} as Record<K, string>;
     for (const field of form.fields) {
       const value = fallback(field.label, field.value);

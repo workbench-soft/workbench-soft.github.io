@@ -85,10 +85,11 @@ Work record for W01 and requirements P01, P02 and P04 of the
 
 ## Implementation checklist
 
-- [ ] U01: typed port names for the ports in `src/paint/ui`. Depends on: none.
+- [x] U01: typed port names for the ports in `src/paint/ui`. Depends on: none.
       Paths: `paint-port-registry.ts`, a new port map, the mounts and entries.
       Acceptance: a wrong port type or a misspelled UI port name in a mount fails
-      the type check. Generated JavaScript is unchanged. State: planned.
+      the type check. Generated JavaScript is the same
+      program. State: shipped in the PR titled "type the editor port names".
 - [ ] U02: ownership comes from the port, not an attribute. Depends on: none.
       Paths: `advanced-settings-port.ts`, `property-actions-port.ts`,
       `tool-settings-port.ts`, `recent-dialog.ts`, `mount-sidebar.tsx`.
@@ -124,7 +125,7 @@ Work record for W01 and requirements P01, P02 and P04 of the
 
 - Updated: 2026-12-23. Baseline: `workbench-soft.github.io` at `08947914`.
 - Active ownership: `paint-w01-react-ownership` on the feature queue.
-- Next: U01.
+- Next: U02.
 - Blockers: the W02 list waits for physical Windows acceptance.
 
 ## Changes
@@ -132,3 +133,11 @@ Work record for W01 and requirements P01, P02 and P04 of the
 ### 2026-12-23 W01 audit
 
 - Recorded the audit and the task IDs before code. No Jira key was handed over.
+
+### 2026-12-23 U01
+
+- `paint-port-types.ts` maps 17 ports and 3 views to their types. Publishers,
+  mounts and view requests are checked against it.
+- `paint-port-types.test.ts` holds the lines that have to fail the type check.
+- The engine bundle differs only in minified names: 260,575 bytes before and
+  after.

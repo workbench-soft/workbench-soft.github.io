@@ -33,6 +33,7 @@ import { verifySpotHealing } from './paint-browser-spot-healing.mjs';
 import { verifyRetouchHealingSource } from './paint-browser-retouch-healing.mjs';
 import { verifyHealingTone } from './paint-browser-healing-tone.mjs';
 import { verifyRetouchAcceptance } from './paint-browser-retouch-acceptance.mjs';
+import { verifyRetouchTools } from './paint-browser-retouch-tools.mjs';
 
 const require = createRequire(join(process.env.PAINT_BROWSER_TOOLS, 'package.json'));
 const { chromium } = require('playwright');
@@ -63,6 +64,7 @@ try {
     await verifyRetouchHealingSource(browser, url);
     await verifyHealingTone(browser, url);
     await verifyRetouchAcceptance(browser, url, axe);
+    await verifyRetouchTools(browser, url);
     await verifyLiquifyApplyGuards(browser, url);
   }
   await verifyRecentClipboard(browser, url);
