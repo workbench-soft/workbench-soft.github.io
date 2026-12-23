@@ -19,6 +19,7 @@ runs they cite. Use these continuation points for the current queue.
 - **W01 / P01–P04:** Continue from the React shell and typed command evidence.
   Verify direct ownership of remaining UI state and actions, compiled artifact
   parity, and interaction regressions before retiring fallback paths under W02.
+  The audit and task IDs U01-U08 are in [React ownership](../specs/paint-react-ownership.md).
 - **W02 / P02/P19:** Run the compiled build on physical Windows before and
   after a disconnected cold restart. Record project recovery, import/export,
   keyboard interaction and model-cache behavior before removing the fallback.
