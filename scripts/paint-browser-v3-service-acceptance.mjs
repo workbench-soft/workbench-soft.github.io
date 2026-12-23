@@ -6,6 +6,7 @@ import { verifyV2DefaultInV3Harness, versionedHarness } from './paint-browser-ve
 import { verifyLostV3Correction } from './paint-browser-v3-lost-correction.mjs';
 import { verifyV3AutomaticStartup } from './paint-browser-v3-auto-startup.mjs';
 import { verifyV3OfflineRaster } from './paint-browser-v3-offline-raster.mjs';
+import { verifyV3OpenedProject } from './paint-browser-v3-opened-project.mjs';
 import { verifyV3Resize } from './paint-browser-v3-resize.mjs';
 import { verifyV3ServiceLiquify } from './paint-browser-v3-service-liquify.mjs';
 import { verifyV3ServiceSmudge } from './paint-browser-v3-service-smudge.mjs';
@@ -21,6 +22,8 @@ export async function verifyV3ServiceBrowser(browser, url) {
     await verifyV3AutomaticStartup(client, serviceOrigin, content);
     phase = 'V3-compatible editor creates V2 by default';
     await verifyV2DefaultInV3Harness(client);
+    phase = 'a room made from an opened project accepts strokes';
+    await verifyV3OpenedProject(harness);
     phase = 'Liquify converges and reconnects through a real local v3 room';
     await verifyV3ServiceLiquify({ client, url, content, serviceOrigin, errors });
     phase = 'Smudge converges and reconnects through a real local v3 room';

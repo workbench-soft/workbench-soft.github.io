@@ -11,11 +11,18 @@ type RasterBasis = {
 };
 type Writer = { memberId: string; role: 'owner' | 'editor' | 'viewer'; revision: number };
 
+/** An opened or merged layer keeps an empty object record such as { text: null }. It is still plain pixels. */
+export function isV3PlainRaster(object: LayerObject | null | undefined) {
+  if (!object) return object === null;
+  const { text, objectLayer, objectSourceKey, objectOrigin, originalRaster } = object;
+  return !text && !objectLayer && objectSourceKey === undefined && objectOrigin === undefined && !originalRaster;
+}
+
 export function requireV3RasterTarget(raster: RasterBasis, layerId: string, writer: Writer) {
   if (!v2Uuid(writer.memberId) || (writer.role !== 'owner' && writer.role !== 'editor'))
     throw new Error('Raster writer denied.');
   const layer = raster.layers.find((item) => item.id === layerId);
-  if (!layer || layer.deleted || layer.locked || !layer.visible || raster.objects.get(layerId) !== null)
+  if (!layer || layer.deleted || layer.locked || !layer.visible || !isV3PlainRaster(raster.objects.get(layerId)))
     throw new Error('Raster target unavailable.');
 }
 
