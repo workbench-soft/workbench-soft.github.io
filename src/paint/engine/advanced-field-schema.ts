@@ -59,7 +59,10 @@ export const advancedFields = [
   field('liftColor', 'color', '#000000'),
 ];
 
-export const advancedFieldById = Object.fromEntries(advancedFields.map((item) => [item.id, item]));
+// Only the panel reads this map, so the startup bundle drops it.
+export const advancedFieldById = /* @__PURE__ */ Object.fromEntries(
+  /* @__PURE__ */ advancedFields.map((item) => [item.id, item]),
+);
 
 export function initialAdvancedState(): AdvancedSettingsState {
   return Object.fromEntries(
