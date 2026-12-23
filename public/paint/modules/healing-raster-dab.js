@@ -24,7 +24,8 @@ export function applyHealingRasterDab(raster, source, dab, offset, mask) {
         data.set(pixels.subarray(row * w * 4, (row + 1) * w * 4), target);
       }
       const donor = { width: patch.width, height: patch.height, data };
-      return applyHealingBrushDab(patch, donor, local, selection);
+      const original = source.getImageData(left - dx, top - dy, patch.width, patch.height);
+      return applyHealingBrushDab(patch, donor, local, selection, original);
     },
     mask,
   );

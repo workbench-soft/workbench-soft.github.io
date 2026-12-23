@@ -10,12 +10,14 @@ export function applyHealingBrushDab(
   donor: RetouchPatch,
   dab: HealingDab,
   selection?: RetouchSelection,
+  original: RetouchPatch = patch,
 ): DirtyRegion | null {
   const footprint = retouchFootprint(patch, dab, selection, healingBrushHalo);
   if (!footprint || !Number.isFinite(dab.strength) || dab.strength <= 0) return null;
   const { width, height, data } = patch;
-  if (donor.width !== width || donor.height !== height || donor.data.length !== data.length)
-    throw new RangeError('Invalid healing source patch.');
+  for (const item of [donor, original])
+    if (item.width !== width || item.height !== height || item.data.length !== data.length)
+      throw new RangeError('Invalid healing source patch.');
   const { left, top, right, bottom, weight } = footprint;
   const strength = Math.min(1, dab.strength);
   const scale = Math.max(1, Math.min(200, dab.size) / 2);
@@ -23,6 +25,8 @@ export function applyHealingBrushDab(
   const ring = Math.max(2, Math.min(healingBrushHalo, Math.ceil(dab.size / 8)));
   const samples: ToneSample[] = [];
   const source = donor.data;
+  // Pixels this stroke already healed would feed their tone into the next dab.
+  const base = original.data;
   for (let y = Math.max(0, top - ring); y < Math.min(height, bottom + ring); y++) {
     for (let x = Math.max(0, left - ring); x < Math.min(width, right + ring); x++) {
       const dx = x + 0.5 - dab.x;
@@ -30,12 +34,12 @@ export function applyHealingBrushDab(
       const distance = Math.hypot(dx, dy);
       if (distance < outer || distance > outer + ring) continue;
       const i = (y * width + x) * 4;
-      const alpha = Math.min(data[i + 3], source[i + 3]);
+      const alpha = Math.min(base[i + 3], source[i + 3]);
       if (!alpha) continue;
       samples.push({
         x: dx / scale,
         y: dy / scale,
-        delta: [data[i] - source[i], data[i + 1] - source[i + 1], data[i + 2] - source[i + 2]],
+        delta: [base[i] - source[i], base[i + 1] - source[i + 1], base[i + 2] - source[i + 2]],
         weight: alpha / 255,
       });
     }

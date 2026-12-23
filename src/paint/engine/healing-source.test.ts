@@ -19,6 +19,16 @@ describe('Paint healing source admission', () => {
     expect(target.data).toEqual(original);
   });
 
+  it('takes the tone from the snapshot, not from pixels the stroke already healed', () => {
+    const skin = () => [120, 100, 80, 255] as const;
+    const before = testRaster(skin);
+    // An earlier dab of the same stroke left the left half too bright.
+    const during = testRaster((x) => (x < 32 ? ([180, 160, 140, 255] as const) : skin()));
+    applyHealingRasterDab(during, before, dab, { x: 0, y: 0 });
+    expect(during.at(32, 16)).toEqual([120, 100, 80, 255]);
+    expect(during.at(30, 16)).toEqual([120, 100, 80, 255]);
+  });
+
   it('validates aligned patch dimensions', () => {
     const wrong = { width: 1, height: 1, data: new Uint8ClampedArray(4) };
     expect(() => applyHealingBrushDab(patch(testRaster()), wrong, dab)).toThrow(RangeError);
