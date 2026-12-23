@@ -1,0 +1,116 @@
+# Paint accessibility and mobile layout
+
+Work record for W11 and requirement P21 of the
+[Paint delivery specification](../docs/paint-delivery-spec.md). Issue
+[#1482](https://github.com/workbench-soft/workbench-soft.github.io/issues/1482).
+
+## One-pager
+
+- **Problem** at 400% zoom the canvas is 0 px high and the tools can't be
+  reached. 8 of the 10 canvas tools tried ignore the keyboard. Focus gets lost, field
+  borders are too faint and forced colors hide the active tool.
+- **Outcome** the editor works from the keyboard, at 400% zoom and in phone
+  portrait and landscape, checked by browser scripts.
+- **Current state** the audit is done. No task has shipped.
+- **Next** A01.
+- **Stays open** screen readers, real touch and stylus, and the manual WCAG 2.2
+  AA sign-off need a person and devices.
+
+## Scope and non-goals
+
+- **In scope** what an automated browser can check: keyboard, focus, names,
+  roles, status text, contrast, target size, reflow, forced colors, reduced
+  motion and touch emulation. The color correction panel lines of P25.1, P25.3
+  and P25.10 count too.
+- **Out of scope** shared rooms in `src/paint/collaboration`, retouch options,
+  the raster engine and recovery. Other sessions own those files.
+- **Unchanged** pixels, history and file formats. The standalone page stays.
+
+## Audit at `7051ad78`
+
+Compiled editor in Chromium, with 12 states (the editor and its dialogs) at
+1280x900, 640x450 (200%), 320x256 (400%), 390x844 and 844x390 with touch
+emulation. Each gap below was reproduced.
+
+### Gaps to close
+
+- **Reflow** at 320x256 the page can't scroll. The canvas and the tool column
+  are 0 px high, and 29 controls get focus while hidden (WCAG 1.4.10, 2.4.11).
+- **Header** on both phone sizes it takes three rows, 160 px. In landscape that
+  leaves 180 px of canvas. The design rules allow two rows.
+- **Focus in scrolled dialogs** the dialog library focuses the first control
+  without scrolling when Tab wraps. In Export, Upscale, Tilt Shift, Liquify and
+  Color correction that control is off screen (2.4.11).
+- **Lost focus** Undo, Redo, Move layer up and down, and Delete layer drop focus
+  to the page when they disable themselves (2.4.3).
+- **Contrast** field borders in the property panel are 1.55:1 against the panel.
+  The canvas focus ring is 1.62:1 on a white image. Both need 3:1 (1.4.11).
+- **Forced colors** the active tool and the active layer look like the others.
+- **Touch size** with a coarse pointer, layer row buttons are 29x30, fields 34
+  high, check rows 19, sliders 16 and tool buttons 43 wide. The design rules ask
+  for 44.
+- **Names and roles** the canvas area has a name and no role. The zoom button
+  shows "84%" and is named "Actual size" (2.5.3). "Properties" and "Layers" look
+  like headings without being ones (1.3.1).
+- **Keyboard on the canvas** Fill, Eyedropper, Text, Magic wand, the shapes, the
+  selections and the brushes do nothing from the keyboard. Only Smart select and
+  Move do (2.1.1).
+- **Status** Undo, Redo, zoom, layer order and selection commands change the
+  image and announce no result.
+- **Language** the palette is English only outside the Retouch group. Localized
+  parts sit in an English page without a `lang` mark (3.1.2).
+
+### Checked and sound
+
+- axe reports no WCAG violation in the 12 states, apart from one target size
+  failure that the 400% layout causes.
+- Tab order follows the layout. Each focused control shows an indicator.
+- Dialogs keep Tab inside, close on Escape and return focus to their button.
+- With reduced motion no animation or transition runs in the 6 states tried.
+- No state scrolls sideways at 320, 390, 640 or 844 px.
+
+### Left for the coordinator
+
+- **The rest of the editor text** about 55 labels, the tool guides and the status
+  messages exist in English only. They need their own catalog slice.
+
+## Tasks
+
+- [ ] A01: Reflow and header. Depends on: none. The page scrolls when the window
+      is too short for the editor, with a usable canvas and tool strip. The
+      header takes at most two rows on phones. Acceptance: at 320x256 each
+      control can be reached and seen, and the canvas is at least 120 px high.
+- [ ] A02: Contrast and forced colors. Depends on: none. Field borders use the
+      shared border token, the canvas ring has two tones, and pressed tools and
+      the active layer show in forced colors. Acceptance: measured ratios of 3:1
+      and a computed style difference.
+- [ ] A03: Touch targets. Depends on: A01. Each control of the editor and its
+      dialogs is at least 44 px in both axes with a coarse pointer.
+- [ ] A04: Focus. Depends on: none. Dialogs scroll the focused control into view.
+      A button that disables itself hands focus to its neighbor.
+- [ ] A05: Names, roles and headings. Depends on: none.
+- [ ] A06: Palette in nine languages with `lang` marks on localized parts.
+      Depends on: A05. A test compares the catalogs, and checks that each
+      visible label is part of its accessible name.
+- [ ] A07: Keyboard on the canvas. Depends on: A05. Arrow keys move a visible
+      target, Enter clicks or starts and ends a drag, Escape cancels. It goes
+      through the same path as the pointer, so pixels and history match.
+- [ ] A08: Announce results of Undo, Redo, zoom, layer order and selection
+      commands in nine languages. Depends on: A06.
+- [ ] A09: Evidence. Depends on: A01 to A08. Full browser suite in both modes,
+      the Paint guides and the open items.
+
+## Decisions
+
+- **Own checks** each interaction gets its own page and setup in
+  `scripts/paint-browser-a11y-*.mjs`, run by `paint-browser-check.mjs`.
+- **Design snapshot** pin `90568fb2` verifies. Newer source commits change the
+  verifier and add an accordion, so this work needs no new pin.
+- **Labels** results are browser emulation. They don't prove a device or a
+  screen reader.
+
+## Ownership
+
+- Active ownership: `paint-w11-accessibility` on the feature queue.
+
+## Evidence

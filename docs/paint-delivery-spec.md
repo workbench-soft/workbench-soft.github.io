@@ -517,6 +517,7 @@ See [React cutover verification and Windows acceptance](paint-react-cutover.md) 
 
 ### P21 — UX and accessibility (P1; partial, audit and repair)
 
+- W11: the audit and task IDs A01-A09 are in [Paint accessibility](../specs/paint-accessibility.md).
 - P21.1: Apply relevant WCAG 2.2 AA requirements: names/roles/status announcements, keyboard order/shortcuts, focus return/traps, contrast, zoom/reflow, reduced motion and error recovery.
 - P21.2: Desktop/mobile/touch/stylus layout, no horizontal overflow or inaccessible controls, consistent icons/tooltips, smooth viewport movement, clear loading/progress/cancellation, accessible collaboration roles and presence.
 - P21.3: Playwright and axe-core plus manual keyboard, screen-reader and physical-device checks. Document gaps rather than claiming conformance from automated scans alone.
