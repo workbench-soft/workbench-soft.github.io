@@ -129,6 +129,10 @@ test: one operation per stroke, no operation at zero strength, exact peer
 pixels, author-local Undo and Redo, viewer and locked-layer refusal, and an
 interrupted stroke replayed once after reopen.
 
+The replay check waits until the browser frees the closed tab's room lock. On
+the development PC that took up to 6.6 s on 2026-12-23. An earlier reconnect
+shows "open in another tab", which is correct, and the check then timed out.
+
 - [x] R07a: Spot Healing. Depends on: none. Paths:
       `src/paint/collaboration/room-v3-editor-*`,
       `scripts/paint-browser-v3-retouch-*.mjs`. Acceptance: shared list above.
