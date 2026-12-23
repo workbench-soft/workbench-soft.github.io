@@ -1,0 +1,88 @@
+# Paint W03: exact raster tools, selections and layers
+
+Status: in progress. Extends P05, P06 and P07 of the
+[Paint delivery specification](../docs/paint-delivery-spec.md).
+Issue: [#1474](https://github.com/workbench-soft/workbench-soft.github.io/issues/1474).
+
+## One-pager
+
+- **Problem** translucent artwork changes color without an edit. In Chromium and Firefox a brush stroke shows one color and Undo then Redo shows another. In Firefox and WebKit a saved project reopens with different pixels.
+- **Fix** draw each layer the same way in a small update and in a full redraw. Save project pixels with the exact PNG writer that autosave already uses.
+- **How** a test edits translucent layers through the compiled editor in 3 engines and compares every channel with no tolerance.
+- **Risks** a saved project is written after a short wait, so an edit during the wait must stay marked as unsaved.
+- **Next** X02, once the W04 session frees the project files.
+
+## Scope and non-goals
+
+- **In scope** raster tools, selections and masks, transforms, layers, their history, and the pixels of a saved project.
+- **Out of scope** retouch tools (P26), shared rooms (P11 to P18), local recovery (P10), physical devices, stylus and touch hardware.
+
+## Baseline and audit
+
+Baseline: main `08947914`, compiled `dist-paint` build, Windows 11,
+Playwright 1.51.1 with Chromium 134.0.6998.35, Firefox 135.0 and WebKit 18.4.
+The fixture is a 120 x 100 document with 3 translucent layers that cover each alpha level.
+A mismatch is written as pixels changed and the largest channel difference.
+
+| Step                                                                             | Chromium    | Firefox     | WebKit      |
+| -------------------------------------------------------------------------------- | ----------- | ----------- | ----------- |
+| Brush, Redo                                                                      | 2764 px, 13 | 2649 px, 11 | exact       |
+| Pencil, Redo                                                                     | 1554 px, 8  | 1472 px, 8  | exact       |
+| Eraser, Redo                                                                     | 1864 px, 14 | 1814 px, 23 | exact       |
+| Clone, Redo                                                                      | 1068 px, 14 | 1038 px, 12 | exact       |
+| Brush in a soft selection, Redo                                                  | 4865 px, 17 | 4772 px, 13 | exact       |
+| Fill in a soft selection, Redo                                                   | 2718 px, 4  | 2694 px, 4  | exact       |
+| Move a layer, Redo                                                               | 3721 px, 43 | 3790 px, 18 | exact       |
+| Shapes, clear, invert, copy, cut, opacity, blend, order, duplicate, delete, hide | exact       | exact       | exact       |
+| Save a project and reopen it                                                     | exact       | 7556 px, 64 | 6965 px, 37 |
+
+Two causes explain each mismatch:
+
+- **Cropped layer draw** a gesture redraws its changed region with the cropped form of `drawImage`. Chromium and Firefox round a Normal layer below 100% opacity differently there than in a whole-layer draw. A probe over 65,536 color and alpha pairs differs by up to 21 levels in Chromium and 25 in Firefox. The other 15 blend modes are exact.
+- **Browser PNG writer** a saved project uses the browser's own PNG writer and reader. Over the same pairs they change 81,543 channels in Firefox and 95,388 in WebKit. Reading pixels and writing them back as straight RGBA is exact in all 3 engines.
+
+The final acceptance row for P07 named the Firefox drift and a WebKit composite
+difference from [#1490](https://github.com/workbench-soft/workbench-soft.github.io/pull/1490).
+Autosave and the WebKit redraw were repaired later. The table shows what is left.
+
+## Target behavior
+
+- Undo, Redo and a full redraw MUST show the same RGBA values as the gesture that made them.
+- A project saved by Paint MUST reopen with the same RGBA values in Chromium, Firefox and WebKit, including the retained original of a transformed layer.
+- Projects saved by older versions MUST still open. Older versions of Paint MUST be able to open new files.
+- Saving MUST show that it is running. A failed save MUST keep the project marked as unsaved.
+
+## Design and decisions
+
+- **Whole-layer draw** the dirty region stays a clip and each layer is drawn whole inside it, in every browser. WebKit already works this way. On 3200 x 2400 and 8256 x 5504 canvases the median cost of a 90 px update was not higher than the crop. Turned down: a wider tolerance in tests, since it hides the drift.
+- **Exact PNG writer** the portable file keeps its format and version. Only the PNG bytes come from `export-rgba-png`, which any PNG reader opens. The reader takes the straight rows when it finds that layout and falls back to the browser otherwise.
+- **Imported pictures** a PNG made by another app is still decoded by the browser. Canvas stores premultiplied color, so a translucent pixel is rounded once on import. This is an engine limit of 2D Canvas.
+- **Merge down** 8-bit Canvas rounds each blend once, so merging translucent layers above other layers can round differently from the live stack. This is the same engine limit. Undo restores both layers exactly.
+
+## Acceptance and verification
+
+- `node scripts/paint-browser-exact-raster.mjs <engine>` passes in `chromium`, `firefox` and `webkit` against the compiled build with a zero tolerance.
+- The three-mode browser suite includes the same check in Chromium, and the Firefox and WebKit jobs run it on main.
+- Unit tests, type check, lint and the engine bundle budget pass.
+- Physical devices, staging and independent review stay open under W11 and W13.
+
+## Implementation checklist
+
+- [ ] X01: a gesture and a full redraw give the same pixels. Depends on: none. Paths: `src/paint/engine/layer-compositor.ts`, compositor tests. Acceptance: the Redo rows above are exact in 3 engines. State: planned. Evidence: audit table.
+- [ ] X02: a saved project reopens with the same pixels. Depends on: the W04 claim on `project-*.ts`. Paths: `project-format.ts`, `project-commands.ts`, `project-retained-png.ts`, `raster-transform-storage.ts`, `project-save.ts`. Acceptance: the save row is exact in 3 engines, and an edit during a save stays unsaved. State: planned. Evidence: audit table.
+- [ ] X03: the exact check runs in CI in 3 engines. Depends on: X01. Paths: `scripts/paint-browser-exact-*.mjs`, `paint-browser-functional-checks.mjs`, `paint-firefox-recovery.yml`. Acceptance: the check fails on the baseline and passes after X01. State: planned. Evidence: none.
+- [ ] X04: tool, soft selection and blend results match an independent calculation. Depends on: X03. Paths: `scripts/paint-browser-exact-*.mjs`. Acceptance: expected values come from the compositing formulas, not from the browser. State: planned. Evidence: none.
+- [ ] X05: repeated transforms keep the original pixels. Depends on: X03. Paths: `scripts/paint-browser-exact-*.mjs`, transform modules when a gap appears. Acceptance: many small moves equal one move, and a resize or rotation after others samples the original raster once. State: planned. Evidence: none.
+
+## Continuation
+
+- Updated: 2026-12-23. Baseline: `workbench-soft.github.io` at `08947914`.
+- Active ownership: branch `paint-w03-exact-raster`.
+- Next: X01 with X03.
+- Blockers: X02 waits for the W04 claim on the project files.
+
+## Changes
+
+### 2026-12-23 W03 audit
+
+- Audited P05 to P07 in the compiled editor in 3 engines and planned X01 to X05. The Jira project was not reachable from this session, so no ticket key exists.
