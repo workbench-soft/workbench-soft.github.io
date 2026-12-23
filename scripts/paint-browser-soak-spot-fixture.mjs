@@ -7,9 +7,10 @@ export const spots = Array.from({ length: 48 }, (_, i) => ({
   y: 290 + Math.floor(i / 8) * 290,
 }));
 
-export async function openSpotEndurance(page) {
+/** Smoothing keeps strong edges, so its targets need faint skin texture around the spot. */
+export async function openSpotEndurance(page, textured = []) {
   const project = await page.evaluate(
-    ({ width, height, spots }) => {
+    ({ width, height, spots, textured }) => {
       const canvas = Object.assign(document.createElement('canvas'), { width, height });
       const context = canvas.getContext('2d');
       const gradient = context.createLinearGradient(0, 0, width, height);
@@ -17,6 +18,9 @@ export async function openSpotEndurance(page) {
       gradient.addColorStop(1, '#d7a987');
       context.fillStyle = gradient;
       context.fillRect(0, 0, width, height);
+      context.fillStyle = 'rgba(255, 255, 255, 0.08)';
+      for (const { x, y } of textured)
+        for (let row = -20; row < 20; row += 2) context.fillRect(x - 60, y + row, 120, 1);
       context.fillStyle = '#513910';
       for (const { x, y } of spots) context.fillRect(x - 2, y - 2, 5, 5);
       const layer = {
@@ -30,7 +34,7 @@ export async function openSpotEndurance(page) {
       canvas.width = canvas.height = 0;
       return { format: 'workbench-paint', version: 1, width, height, active: 0, layers: [layer] };
     },
-    { width, height, spots },
+    { width, height, spots, textured },
   );
   await openCombinedProject(page, Buffer.from(JSON.stringify(project)));
   await page.locator('[data-tool="spotHealing"]').click();
