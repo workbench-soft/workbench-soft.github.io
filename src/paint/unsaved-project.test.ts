@@ -59,6 +59,16 @@ describe('Paint unsaved projects', () => {
     expect(guard.hasUnsavedChanges()).toBe(true);
   });
 
+  it('keeps an edit made while a save was encoding unsaved', () => {
+    const { state, guard } = fixture();
+    const captured = (state.revision = Symbol());
+    state.revision = Symbol();
+    guard.markSaved(captured);
+    expect(guard.hasUnsavedChanges()).toBe(true);
+    state.revision = captured;
+    expect(guard.hasUnsavedChanges()).toBe(false);
+  });
+
   it('protects uncommitted opacity changes even with current recovery', () => {
     const { state, guard } = fixture();
     Object.assign(state, { original: true, ready: true, current: true, pending: true, opacity: true });

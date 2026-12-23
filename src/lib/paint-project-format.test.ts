@@ -1,23 +1,33 @@
 import { describe, expect, it } from 'vitest';
 import {
-  encodeProject,
+  portableProject,
   projectHeader,
   layerMetadata,
   validateLayer,
   validateProject,
 } from '../../public/paint/modules/project-format.js';
 import { trimHistory } from '../../public/paint/modules/history-budget.js';
+import { createProjectEncoder } from '../../public/paint/modules/project-encoding.js';
+import { stubFileReader } from '../paint/portable-project-fixture';
 import { createRecoveryEncoder } from '../../public/paint/modules/recovery-encoder.js';
 
 const limits = { maxPixels: 1000, maxLayers: 4, maxLayerPixels: 4000 };
 const png = 'data:image/png;base64,AA==';
 const metadata = { name: 'Object', visible: true, locked: false, opacity: 1, blend: 'source-over' };
-const portableCanvas = { width: 10, height: 10, toDataURL: () => png };
+const portableCanvas = {
+  width: 10,
+  height: 10,
+  toBlob: (done: BlobCallback) => done(new Blob([Uint8Array.of(0)], { type: 'image/png' })),
+} as HTMLCanvasElement;
+const encodeProject = async (layers: { id: number; canvas: HTMLCanvasElement }[]) =>
+  portableProject(await createProjectEncoder(new WeakSet())({ width: 10, height: 10, layers, activeId: 3 }, new Map()));
+
+stubFileReader();
 
 describe('Paint project format', () => {
-  it('keeps the existing version and active layer index', () => {
+  it('keeps the existing version and active layer index', async () => {
     const layers = [{ ...metadata, id: 3, canvas: portableCanvas }];
-    const project = encodeProject(10, 10, layers, 3);
+    const project = await encodeProject(layers);
     expect(project).toEqual({ ...projectHeader(10, 10, layers, 3), layers: [{ ...metadata, png }] });
     expect(project.version).toBe(1);
     expect(project.active).toBe(0);
@@ -25,10 +35,10 @@ describe('Paint project format', () => {
     expect(() => validateLayer(project.layers[0], new Set(['source-over']), false)).not.toThrow();
   });
 
-  it('preserves optional persistent layer keys and rejects invalid or duplicate keys', () => {
+  it('preserves optional persistent layer keys and rejects invalid or duplicate keys', async () => {
     const layerKey = '0123456789abcdef0123456789abcdef';
     const layers = [{ ...metadata, id: 3, layerKey, canvas: portableCanvas }];
-    const project = encodeProject(10, 10, layers, 3);
+    const project = await encodeProject(layers);
     expect(project.layers[0].layerKey).toBe(layerKey);
     expect(layerMetadata(project.layers[0])).toMatchObject({ layerKey });
     expect(() => validateProject(project, limits)).not.toThrow();

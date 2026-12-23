@@ -1,14 +1,12 @@
 import { validText } from './text-metadata.js';
 import { objectMetadata } from './smart-object-layers.js';
-import { encodeRasterSource } from './raster-transform-storage.js';
-import { projectHeader, validLayerKey } from './project-validation.js';
+import { validLayerKey } from './project-validation.js';
 import type { ObjectIdentity } from './smart-object-layer-types.js';
-import type { Cache, Raster } from './raster-transform-storage-types.js';
-import { retainedPngs } from './project-retained-png.js';
+import { prepareRetainedPng } from './project-retained-png.js';
 
 export { projectHeader, validateProject, validateLayer } from './project-validation.js';
 
-type PortableLayer = { id: number; canvas: Raster };
+type EncodedRaster = { png: Blob; pixelId?: number; originalRaster?: EncodedRaster };
 type MetadataCandidate = ObjectIdentity & {
   visible: boolean;
   locked: boolean;
@@ -18,26 +16,22 @@ type MetadataCandidate = ObjectIdentity & {
   text?: Parameters<typeof validText>[0];
 };
 
-export function encodeProject<L extends PortableLayer>(
-  width: number,
-  height: number,
-  layers: readonly L[],
-  activeId: number,
-  cache?: Cache<L['canvas']> | null,
-) {
-  return {
-    ...projectHeader(width, height, layers, activeId),
-    layers: layers.map(({ canvas, id: _id, ...metadata }) => {
-      const originalRaster = encodeRasterSource(canvas, cache);
-      const retained = retainedPngs.get(canvas)?.url;
-      return {
-        ...metadata,
-        png: retained ?? canvas.toDataURL('image/png'),
-        ...(retained ? { retainedSourcePng: true } : {}),
-        ...(originalRaster ? { originalRaster } : {}),
-      };
-    }),
-  };
+async function portableRaster<T extends EncodedRaster>({ pixelId: _pixelId, png, ...raster }: T) {
+  return { ...raster, png: (await prepareRetainedPng(png)).url };
+}
+
+// A project file is a recovery snapshot with inline PNGs and without its session-only pixel IDs.
+export async function portableProject<L extends EncodedRaster, P extends { layers: readonly L[]; resized: boolean }>({
+  resized: _resized,
+  ...project
+}: P) {
+  const layers = [];
+  for (const { originalRaster, ...layer } of project.layers)
+    layers.push({
+      ...(await portableRaster(layer)),
+      ...(originalRaster ? { originalRaster: await portableRaster(originalRaster) } : {}),
+    });
+  return { ...project, layers };
 }
 
 export function layerMetadata<M extends MetadataCandidate>(m: M) {

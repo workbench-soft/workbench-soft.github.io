@@ -42,24 +42,28 @@ export function revertToOriginal<S>(ports: ResetPorts<S>) {
   void ports.flushRecovery();
 }
 
-type SavePorts = {
+type SavePorts<S> = {
   busy(): boolean;
   settleOpacity(): void;
-  encode(): unknown;
+  capture(): S;
+  encode(state: S): Promise<unknown>;
   download(contents: string): void;
-  markSaved(): void;
+  markSaved(state: S): void;
   say(message: string): void;
 };
 
-export function saveLayeredProject(ports: SavePorts) {
+export async function saveLayeredProject<S>(ports: SavePorts<S>) {
   if (ports.busy()) return false;
   ports.settleOpacity();
   try {
-    const contents = JSON.stringify(ports.encode());
+    const state = ports.capture();
+    ports.say('Saving project…');
+    const contents = JSON.stringify(await ports.encode(state));
     // A canvas that cannot be encoded returns an empty data URL instead of throwing.
     if (contents.includes('"png":"data:,"')) throw Error();
     ports.download(contents);
-    ports.markSaved();
+    // Edits made while encoding are not in the file, so only the captured state is saved.
+    ports.markSaved(state);
     ports.say('Layered project saved.');
     return true;
   } catch {
