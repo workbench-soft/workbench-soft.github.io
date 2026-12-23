@@ -8,7 +8,7 @@ class RecoveryState {
   declare recoveryId: string;
   declare projectName: string;
   // The record versions this tab last read or wrote, by project.
-  seenVersions = new Map<string, number>();
+  declare seenVersions: Map<string, number>;
   declare originalState: DocumentSnapshot | null;
   declare recoveryDb: EditorRecoveryDatabase | undefined;
   declare recoveryReady: boolean;
