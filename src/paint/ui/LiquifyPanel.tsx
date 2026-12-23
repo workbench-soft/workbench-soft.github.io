@@ -1,5 +1,6 @@
 import { useId } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
+import { PaintModalContent } from './PaintModalContent';
 import type { EditorLiquifySession } from '../editor/liquify-local-session';
 import { correctionCopy } from './color-correction-copy';
 import { liquifyCopy } from './liquify-copy';
@@ -19,9 +20,8 @@ export function LiquifyPanel({ session, locale, close, restoreFocus }: Props) {
     <Dialog.Root open onOpenChange={(open) => !open && !busy && mounted?.commands.cancel()}>
       <Dialog.Portal>
         <Dialog.Overlay className="paint-modal-overlay" />
-        <Dialog.Content
+        <PaintModalContent
           className="paint-modal-content liquify-dialog"
-          data-paint-modal=""
           data-wbs-theme="paint-dark"
           onCloseAutoFocus={(event) => {
             event.preventDefault();
@@ -67,7 +67,7 @@ export function LiquifyPanel({ session, locale, close, restoreFocus }: Props) {
               {copy.apply}
             </button>
           </div>
-        </Dialog.Content>
+        </PaintModalContent>
       </Dialog.Portal>
     </Dialog.Root>
   );
