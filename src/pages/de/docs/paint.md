@@ -16,7 +16,7 @@ Die Gruppe Retusche enthält Wischfinger, Bereichsreparatur, Reparaturpinsel, Ko
 
 - **Bereichsreparatur** einen kleinen Makel antippen oder übermalen, und Paint füllt ihn aus der Umgebung.
 - **Reparaturpinsel und Kopierstempel** Set anchor drücken und die Quelle antippen, oder mit Alt (Option auf dem Mac) anklicken. Dann die Stelle übermalen.
-- **Wischfinger, Glätten, Abwedler und Nachbelichter** ziehen, um Farben zu verwischen, feine Struktur zu glätten, aufzuhellen oder abzudunkeln.
+- **Wischfinger, Glätten, Abwedler und Nachbelichter** ziehen, um Farben zu verwischen, feine Struktur zu glätten, aufzuhellen oder abzudunkeln. Bereich begrenzt Abwedler und Nachbelichter auf Tiefen, Mitteltöne oder Lichter.
 
 Jeder Strich ist ein Rückgängig-Schritt. Die Werkzeuge funktionieren mit Maus, Stift und Finger, und die Schaltflächen reagieren auf Tab, Enter und Leertaste.
 

@@ -23,6 +23,7 @@ export type AdvancedTextKey =
   | 'selectionMode'
   | 'selectionFeather'
   | 'inpaintMaskMode'
+  | 'retouchTone'
   | 'smartMethod'
   | 'snapMargin'
   | 'guideAxis'

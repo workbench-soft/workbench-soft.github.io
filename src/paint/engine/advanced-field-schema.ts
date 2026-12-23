@@ -34,6 +34,10 @@ export const advancedFields = [
       ['move', 'Move mask'],
     ]),
   }),
+  // The panel shows each value in the person's language, through retouch-copy.
+  field('retouchTone', 'select', 'all', {
+    options: ['all', 'shadows', 'midtones', 'highlights'].map((value) => ({ value, label: value })),
+  }),
   field('moveAutoSelect', 'checkbox', true),
   field('smartMethod', 'select', 'fast', {
     describedBy: 'smartHelp',

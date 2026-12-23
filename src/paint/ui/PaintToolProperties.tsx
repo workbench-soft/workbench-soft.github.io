@@ -6,6 +6,7 @@ import { PaintRangeField } from './PaintRangeField';
 import { PaintSmartControls } from './PaintSmartControls';
 import { PaintTextOptions } from './PaintTextOptions';
 import { PaintInpaintOptions } from './PaintInpaintOptions';
+import { paletteLocale, retouchCopy } from './retouch-copy';
 
 export function PaintToolProperties({ controls }: { controls?: PropertyPanelControls }) {
   return (
@@ -32,6 +33,10 @@ export function PaintToolProperties({ controls }: { controls?: PropertyPanelCont
       <PaintRangeField id="brushFeather" controls={controls} />
       <PaintRangeField id="feather" hidden controls={controls} />
       <PaintRangeField id="strength" hidden controls={controls} />
+      <label id="retouchToneOption" hidden={controls?.hidden.retouchToneOption ?? true}>
+        {retouchCopy(paletteLocale()).range}
+        {controls?.advanced('retouchTone') ?? <InitialAdvancedSetting id="retouchTone" />}
+      </label>
       <PaintRangeField id="tolerance" hidden controls={controls} />
       <label id="moveAutoSelectOption" hidden={controls?.hidden.moveAutoSelectOption ?? true}>
         {controls?.advanced('moveAutoSelect') ?? <InitialAdvancedSetting id="moveAutoSelect" />} Auto-select layer
