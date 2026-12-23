@@ -129,6 +129,10 @@ test: one operation per stroke, no operation at zero strength, exact peer
 pixels, author-local Undo and Redo, viewer and locked-layer refusal, and an
 interrupted stroke replayed once after reopen.
 
+The replay check waits until the browser frees the closed tab's room lock. On
+the development PC that took up to 6.6 s on 2026-12-23. An earlier reconnect
+shows "open in another tab", which is correct, and the check then timed out.
+
 - [x] R07a: Spot Healing. Depends on: none. Paths:
       `src/paint/collaboration/room-v3-editor-*`,
       `scripts/paint-browser-v3-retouch-*.mjs`. Acceptance: shared list above.
@@ -137,18 +141,19 @@ interrupted stroke replayed once after reopen.
       owner, an editor and a viewer in independent browsers.
 - [x] R07b: Healing Brush. Depends on: R07a. Acceptance: shared list above.
       Choosing a source, and a stroke without a source, leave the room
-      revision, operations and history unchanged. State: implemented, with the
-      R07d gap below. Evidence: `paint-browser-v3-retouch-parity.mjs` passes
+      revision, operations and history unchanged. State: implemented.
+      Evidence: `paint-browser-v3-retouch-parity.mjs` passes
       locally for Healing Brush, with the source picked through Set anchor.
-- [ ] R07c: Smoothing, Dodge and Burn. Depends on: R07a. Acceptance: shared
-      list above for each tool. State: planned. Evidence: none.
-- [ ] R07d: Keep the Healing source between shared strokes. Depends on: R07b.
-      Paths: `src/paint/editor/shared-projection-ports.ts`,
-      `src/paint/editor/shared-raster-gesture.ts`. In a v3 room `restore` clears
-      the source after each stroke, so the next stroke asks for a source again
-      and paints no pixels. A local project keeps the source. A browser probe
-      on 2026-12-23 showed both. From code reading, a peer edit clears it too.
-      State: open, outside the files of this session.
+- [x] R07c: Smoothing, Dodge and Burn. Depends on: R07a. Acceptance: shared
+      list above for each tool. State: implemented. Evidence:
+      `paint-browser-v3-retouch-parity.mjs` passes locally for each tool, 3 runs
+      of 3 on 2026-12-23.
+- [x] R07d: Keep the Healing source between shared strokes. Depends on: R07b.
+      A v3 room used to clear the source after each stroke. R04a in
+      [#2659](https://github.com/workbench-soft/workbench-soft.github.io/pull/2659)
+      keeps it on the same layer. State: implemented. Evidence: the Healing
+      Brush room check strokes again without a new source, after its own stroke,
+      Undo, Redo and a peer edit.
 - [x] R07e: Strokes in a room made from an opened project. Depends on: none.
       Found while testing R07a. An opened or merged layer keeps an empty object
       record such as `{ text: null }`. V3 rooms took that record for a protected
@@ -158,6 +163,11 @@ interrupted stroke replayed once after reopen.
       Evidence: `document-v3-raster-append.test.ts` and
       `paint-browser-v3-opened-project.mjs` pass locally, with exact peer
       pixels after the stroke, Undo and Redo.
+
+Open for R07: staging and physical devices, two real accounts on the deployed
+service, fresh-device restore, save, reopen and export of a room, and a room
+in production. V3 rooms stay off in production. Clone stamp stays refused in
+v3 rooms.
 
 ## R08 — Quality, performance and release
 

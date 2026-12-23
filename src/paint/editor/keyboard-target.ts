@@ -2,10 +2,11 @@ import { inpaint } from './state-inpaint.js';
 import { recovery } from './state-recovery.js';
 import { surfaces } from './state-surfaces.js';
 import { upscale } from './state-upscale.js';
+import { modalIsOpen } from './modal-presence.js';
 import type { KeyboardTarget } from '../engine/keyboard-routing-types.js';
 
 export function editorDialogIsOpen() {
-  return upscale.upscaleDialog.open || recovery.recentPanel.isOpen() || !!document.querySelector('[data-paint-modal]');
+  return upscale.upscaleDialog.open || recovery.recentPanel.isOpen() || modalIsOpen();
 }
 
 export function keyboardBlocked(event: KeyboardEvent) {

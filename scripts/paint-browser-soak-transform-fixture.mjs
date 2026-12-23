@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { installDrawArea } from './paint-browser-draw-area.mjs';
 
 export const keys = ['0123456789abcdef0123456789abcdef', 'fedcba9876543210fedcba9876543210'];
 const white = [255, 255, 255, 255];
@@ -57,6 +58,7 @@ export async function checkTransformPixels(page, count) {
 }
 
 export async function measureTransformDraws(page) {
+  await page.evaluate(installDrawArea);
   await page.evaluate(() => {
     const original = CanvasRenderingContext2D.prototype.drawImage;
     const counts = { source: 0, display: 0, sourceMax: 0, displayMax: 0, fullCopies: 0, fullDisplay: 0 };
@@ -64,19 +66,15 @@ export async function measureTransformDraws(page) {
     CanvasRenderingContext2D.prototype.drawImage = function (...args) {
       if (this.canvas.width === 4000 && this.canvas.height === 2000) {
         const display = this.canvas.id === 'image';
-        if (args.length === 9) {
-          const area = args[3] * args[4];
-          if (display) {
-            counts.display++;
-            counts.displayMax = Math.max(counts.displayMax, area);
-          } else {
-            counts.source++;
-            counts.sourceMax = Math.max(counts.sourceMax, area);
-          }
-        } else if (args.length === 3 && args[0].width === 4000 && args[0].height === 2000) {
-          if (display) counts.fullDisplay++;
-          else counts.fullCopies++;
-        }
+        if (display) {
+          const area = window.paintDrawArea(this, args);
+          counts.display++;
+          counts.displayMax = Math.max(counts.displayMax, area);
+          if (area >= 4000 * 2000) counts.fullDisplay++;
+        } else if (args.length === 9) {
+          counts.source++;
+          counts.sourceMax = Math.max(counts.sourceMax, args[3] * args[4]);
+        } else if (args.length === 3 && args[0].width === 4000 && args[0].height === 2000) counts.fullCopies++;
       }
       return original.apply(this, args);
     };

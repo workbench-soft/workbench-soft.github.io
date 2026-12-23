@@ -1,7 +1,22 @@
 import assert from 'node:assert/strict';
 import { digest, draw } from './paint-browser-collaboration-utils.mjs';
 import { authorizedPage, waitRoomPixels } from './paint-browser-authenticated-ui.mjs';
+import { waitForBrowser } from './paint-browser-wait.mjs';
 import { waitV3Generation } from './paint-browser-v3-service-actions.mjs';
+
+// The browser frees a closed tab's room lock shortly after close() returns.
+// Until then the editor rightly refuses the project as open in another tab.
+function waitTabRelease(page) {
+  return waitForBrowser(
+    page,
+    async () => {
+      const { held } = await navigator.locks.query();
+      return !held.some(({ name }) => name.startsWith('paint:shared-room:'));
+    },
+    undefined,
+    { label: 'Room lock release of the closed tab' },
+  );
+}
 
 export async function verifyV3OfflineRaster({
   editor,
@@ -41,6 +56,7 @@ export async function verifyV3OfflineRaster({
     const reopened = await authorizedPage(context, url, content, serviceOrigin, errors, 'join-only');
     await reopened.getByRole('button', { name: 'Saved shared projects' }).click();
     const saved = reopened.getByRole('dialog', { name: 'Saved shared projects' });
+    await waitTabRelease(reopened);
     await saved.getByRole('button', { name: 'Reconnect and retry changes' }).click();
     await saved.waitFor({ state: 'hidden' });
     const after = await waitV3Generation(reopened, 1);

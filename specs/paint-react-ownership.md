@@ -104,10 +104,10 @@ Work record for W01 and requirements P01, P02 and P04 of the
       `PaintHeader.tsx`, `FileToolbar.tsx`, `PaintLayers.tsx`, `SidebarLayers.tsx`.
       Acceptance: Open, Import layer and Open project open one native picker each,
       and the same file can be chosen twice. State: shipped.
-- [ ] U05: open modals are counted by a typed port. Depends on: U01. Paths:
+- [x] U05: open modals are counted by a typed port. Depends on: U01. Paths:
       `keyboard-target.ts`, a presence port, the React dialogs.
       Acceptance: shortcuts, paste and drop stay blocked while each React modal is
-      open and work again after it closes. State: planned.
+      open and work again after it closes. State: shipped.
 - [ ] U06: tests assert behavior in place of source text. Depends on: none.
       Paths: `gesture-performance.test.ts`, `module-boundaries.test.ts`.
       Acceptance: the shortcut attribute is checked on rendered buttons and the
@@ -125,7 +125,7 @@ Work record for W01 and requirements P01, P02 and P04 of the
 
 - Updated: 2026-12-23. Baseline: `workbench-soft.github.io` at `08947914`.
 - Active ownership: `paint-w01-react-ownership` on the feature queue.
-- Next: U05.
+- Next: U07.
 - Blockers: the W02 list waits for physical Windows acceptance.
 
 ## Changes
@@ -172,3 +172,12 @@ Work record for W01 and requirements P01, P02 and P04 of the
 
 - `PropertyActionId` comes from the button schema. Commands, state and the panel
   accept only those 19 IDs, and a missing command fails the type check.
+
+### 2026-12-23 U05
+
+- The `modal-presence` port counts open modals. `PaintModalContent` enters while its
+  content is on screen, and the native drop dialog does the same.
+- `editorDialogIsOpen()` no longer queries `[data-paint-modal]`. The attribute stays
+  for styles and browser checks.
+- `paint-browser-modal-shortcuts.mjs` opens 8 modals, sends a tool key to the canvas
+  and checks that it is ignored until the modal closes.
