@@ -31,6 +31,7 @@ export async function openProject(file: File | null, draftId: string | null = nu
         maxFileBytes: 512 * 1024 * 1024,
         readDraft: async (id) => {
           const record = await recoveryRequest('readonly', (store) => store.get(id));
+          if (record?.updated) recovery.seenVersions.set(id, record.updated);
           return record ? { ...record, project: record.project } : record;
         },
         decode: decodeRecoveryState,

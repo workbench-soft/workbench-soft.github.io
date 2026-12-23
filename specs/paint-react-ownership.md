@@ -100,10 +100,10 @@ Work record for W01 and requirements P01, P02 and P04 of the
       `InpaintPreviewImages.tsx`, `InpaintForm.tsx`, `upscale-form-binding.ts`.
       Acceptance: focus moves to Apply when a review opens, and only from the form
       or an unfocused page. State: shipped.
-- [ ] U04: React opens its own file pickers. Depends on: U01. Paths:
+- [x] U04: React opens its own file pickers. Depends on: U01. Paths:
       `PaintHeader.tsx`, `FileToolbar.tsx`, `PaintLayers.tsx`, `SidebarLayers.tsx`.
       Acceptance: Open, Import layer and Open project open one native picker each,
-      and the same file can be chosen twice. State: planned.
+      and the same file can be chosen twice. State: shipped.
 - [ ] U05: open modals are counted by a typed port. Depends on: U01. Paths:
       `keyboard-target.ts`, a presence port, the React dialogs.
       Acceptance: shortcuts, paste and drop stay blocked while each React modal is
@@ -116,16 +116,16 @@ Work record for W01 and requirements P01, P02 and P04 of the
       worker sources under `src/paint/engine`, `public/paint/*-worker.js`.
       Acceptance: generated workers match their sources, valid results are the same
       and a malformed request gets an error reply. State: planned.
-- [ ] U08: property action IDs are a closed type. Depends on: U01. Paths:
+- [x] U08: property action IDs are a closed type. Depends on: U01. Paths:
       `property-actions-types.ts`, `PropertyAction.tsx`, `property-panel-types.ts`.
       Acceptance: an unknown or missing action fails the type check.
-      State: planned.
+      State: shipped.
 
 ## Continuation
 
 - Updated: 2026-12-23. Baseline: `workbench-soft.github.io` at `08947914`.
 - Active ownership: `paint-w01-react-ownership` on the feature queue.
-- Next: U04.
+- Next: U05.
 - Blockers: the W02 list waits for physical Windows acceptance.
 
 ## Changes
@@ -159,3 +159,16 @@ Work record for W01 and requirements P01, P02 and P04 of the
 - Removed `upscale-form-binding.ts`, which no module imported.
 - The Recent row, layer rename and drop dialogs keep a lookup by ID as the last
   focus fallback. Those targets sit in another React root or in the engine.
+
+### 2026-12-23 U04
+
+- Open, Import layer and Open project click a React ref. `openPicker` left the file
+  port, so the engine no longer looks up `#file` for the toolbar.
+- The engine keeps the lookups for the native buttons and the photo drop zone.
+- `paint-browser-file-pickers.mjs` checks each picker by mouse and by keyboard, and
+  the same project chosen twice. It passes in standalone and published modes.
+
+### 2026-12-23 U08
+
+- `PropertyActionId` comes from the button schema. Commands, state and the panel
+  accept only those 19 IDs, and a missing command fails the type check.

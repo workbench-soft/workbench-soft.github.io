@@ -342,7 +342,7 @@ Each task is one PR with its tests. Shared rooms (R07) stay with their owner.
       State: implemented. Evidence: `paint-browser-exposure.mjs` passes on the
       site and network-blocked offline builds in Chromium 134. A 100% Dodge
       keeps the hue of a bright pixel within 12%. The kernel needed no fix.
-- [ ] R05c: Tonal range setting. Depends on: R05b. Paths:
+- [x] R05c: Tonal range setting. Depends on: R05b. Paths:
       `advanced-field-schema.ts`, `property-presentation.ts`,
       `retouch-session.ts`, `drawing-retouch.ts`, `PaintToolProperties.tsx`,
       `retouch-copy*.ts`, `public/paint/index.html`, the Paint guides.
@@ -351,15 +351,24 @@ Each task is one PR with its tests. Shared rooms (R07) stay with their owner.
       standalone page. All tones stays the default. A browser check proves
       each range changes its own tones and leaves the others exact.
       The startup bundle limit of 90,100 gzip bytes stays.
-      State: planned. Evidence: none.
-- [ ] R04a: Own source and aligned sampling. Depends on: none. Paths:
+      State: implemented. Evidence: `paint-browser-exposure-range.mjs` passes
+      on the site and network-blocked offline builds in Chromium 134, with the
+      German labels at 390 px. The standalone page holds the select in English
+      only and hides it, since that page has no Dodge or Burn button.
+- [x] R04a: Own source and aligned sampling. Depends on: none. Paths:
       `state-input.ts`, `drawing-start.ts`, `pointer-clone-indicator.ts`,
       `tool-settings.ts`, `retouch-copy*.ts`, `public/paint/index.html`.
       Acceptance: Healing Brush and Clone stamp each keep their own source.
       An Aligned checkbox for Healing Brush keeps one offset across strokes,
       and the source marker follows that offset between and during strokes.
       Unchecked, the default, each stroke starts at the source as today.
-      Choosing a source adds no history. State: planned. Evidence: none.
+      Choosing a source adds no history. State: implemented.
+      Evidence: `paint-browser-healing-aligned.mjs` passes on the site and
+      network-blocked offline builds in Chromium 134. It compares the pixels of
+      aligned and unaligned strokes and the marker position. Undo, an unchanged
+      stroke and a cancelled stroke keep the source on the same layer. Clone
+      stamp has no Aligned setting. The standalone page shows the label in
+      English only and hides it, since that page has no Healing button.
 - [ ] R04b: Portrait acceptance. Depends on: none. Paths:
       `scripts/paint-browser-healing-portrait*.mjs`.
       Acceptance: on the digest-pinned NASA portraits a low-strength Healing

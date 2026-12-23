@@ -10,7 +10,7 @@ describe('Paint advanced field schema', () => {
     for (const field of advancedFields) {
       expect(ids.filter((id) => id === field.id)).toHaveLength(1);
     }
-    expect(advancedFields).toHaveLength(19);
+    expect(advancedFields).toHaveLength(20);
     expect(advancedFields.find((field) => field.id === 'selectionFeather')).toMatchObject({
       kind: 'number',
       initial: '0',

@@ -1,7 +1,7 @@
 import { useStore } from 'zustand';
 import type { StoreApi } from 'zustand/vanilla';
 import { colorSetting, rangeSettings, toggleSettings } from '../../../public/paint/modules/tool-settings.js';
-import { rangeLabel } from './retouch-copy';
+import { settingLabel } from './retouch-copy';
 import type { ToolSettingsPort, ToolSettingsState } from './tool-settings-types';
 
 type Props = { port: ToolSettingsPort; store: StoreApi<ToolSettingsState> };
@@ -10,7 +10,7 @@ function RangeSetting({ setting, port, store }: Props & { setting: (typeof range
   const value = useStore(store, (state) => String(state[setting.id]));
   return (
     <>
-      {rangeLabel(setting)}
+      {settingLabel(setting)}
       <input
         id={setting.id}
         data-paint-react=""
@@ -52,7 +52,7 @@ function ToggleSetting({ setting, port, store }: Props & { setting: (typeof togg
         checked={checked}
         onChange={(event) => port.apply(setting.id, event.currentTarget.checked)}
       />
-      {setting.label}
+      {settingLabel(setting)}
     </>
   );
 }

@@ -1,6 +1,11 @@
 import { registerPaintPort } from './paint-port-registry.js';
 import { initialPropertyButtons } from './property-button-schema.js';
-import type { PropertyActionsState, PropertyButtonState } from '../ui/property-actions-types';
+import type {
+  PropertyActionId,
+  PropertyActionsPort,
+  PropertyActionsState,
+  PropertyButtonState,
+} from '../ui/property-actions-types';
 
 type NativeButton = Pick<
   HTMLButtonElement,
@@ -8,9 +13,9 @@ type NativeButton = Pick<
 >;
 type NativeTarget = EventTarget & { getElementById(id: string): HTMLElement | NativeButton | null };
 type ButtonKey = keyof PropertyButtonState;
-type Listener = (id: string, state: PropertyButtonState) => void;
+type Listener = Parameters<PropertyActionsPort['subscribe']>[0];
 
-export const propertyActionIds = Object.keys(initialPropertyButtons());
+export const propertyActionIds = Object.keys(initialPropertyButtons()) as PropertyActionId[];
 
 export function applyPropertyButton(button: NativeButton, patch: Partial<PropertyButtonState>) {
   if ('disabled' in patch) button.disabled = patch.disabled!;
@@ -26,7 +31,7 @@ export function createPropertyActions(target: NativeTarget) {
   const nativeStops: (() => void)[] = [];
   let reactOwned = false;
 
-  function update(id: string, patch: Partial<PropertyButtonState>) {
+  function update(id: PropertyActionId, patch: Partial<PropertyButtonState>) {
     const current = state[id];
     if (!current || Object.keys(patch).every((key) => patch[key as ButtonKey] === current[key as ButtonKey])) return;
     state[id] = { ...current, ...patch };
@@ -35,7 +40,7 @@ export function createPropertyActions(target: NativeTarget) {
     for (const listener of listeners) listener(id, state[id]);
   }
 
-  function publish(commands: Record<string, () => unknown>) {
+  function publish(commands: PropertyActionsPort['commands']) {
     for (const id of propertyActionIds) {
       const button = target.getElementById(id) as NativeButton;
       applyPropertyButton(button, state[id]);

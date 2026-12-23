@@ -13,7 +13,7 @@ export function initializeInputState() {
   view.fitMode = true;
   input.selected = false;
   input.selectionBounds = null;
-  input.source = null;
+  input.sources = {};
   input.sampling = false;
   input.altHeld = false;
   input.shiftHeld = false;
