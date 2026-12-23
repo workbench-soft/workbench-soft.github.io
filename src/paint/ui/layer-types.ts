@@ -20,6 +20,8 @@ export type LayerActions = {
   move: (from: number, to: number) => void;
 };
 
+export type RenameLayerRequest = { name: string; complete: (name: string) => void };
+
 export type LayerPort = {
   claimReact?: () => void;
   actions: LayerActions;

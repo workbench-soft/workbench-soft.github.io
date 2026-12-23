@@ -13,7 +13,8 @@ export type RecoveryRecord = {
 export interface RecoverySchema extends DBSchema {
   drafts: { key: string; value: RecoveryRecord; indexes: { updated: number } };
 }
-export type RecoveryDatabase = IDBPDatabase<RecoverySchema>;
+// The editor bundle drops the shortcut methods of idb, such as db.get, so only these are safe to call.
+export type RecoveryDatabase = Pick<IDBPDatabase<RecoverySchema>, 'transaction' | 'close'>;
 export type RecoveryMode = 'readonly' | 'readwrite';
 export type RecoveryStore<M extends RecoveryMode> = IDBPObjectStore<RecoverySchema, ['drafts'], 'drafts', M>;
 export type RecoveryView = {

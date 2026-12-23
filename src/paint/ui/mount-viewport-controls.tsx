@@ -34,7 +34,7 @@ function mount(port: ViewportPort, status: EditorStatusPort) {
 }
 
 export function installViewportControls() {
-  return connectPaintPorts<{ viewport: ViewportPort; status: EditorStatusPort }>(
+  return connectPaintPorts(
     document,
     window,
     { viewport: 'viewport-port', status: 'editor-status' },

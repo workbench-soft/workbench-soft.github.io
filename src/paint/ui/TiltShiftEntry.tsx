@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { awaitPaintPort } from '../../../public/paint/modules/paint-port-registry.js';
+import { awaitEditorPort } from './paint-mount-lifecycle';
 import type { TiltShiftPort, TiltShiftSession } from '../editor/tilt-shift-port';
 import { correctionCopy } from './color-correction-copy';
 import { tiltShiftCopy } from './tilt-shift-copy';
@@ -13,7 +13,7 @@ export function TiltShiftEntry() {
   const [session, setSession] = useState<TiltShiftSession>();
   const [reason, setReason] = useState('');
   const button = useRef<HTMLButtonElement>(null);
-  useEffect(() => awaitPaintPort<TiltShiftPort>(document, 'tilt-shift', (open) => setPort(() => open)), []);
+  useEffect(() => awaitEditorPort(document, 'tilt-shift', (open) => setPort(() => open)), []);
 
   function open() {
     setReason('');
