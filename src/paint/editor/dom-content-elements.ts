@@ -26,6 +26,7 @@ export type ContentElements = Record<
     | 'brushFeatherOption'
     | 'featherOption'
     | 'strengthOption'
+    | 'retouchToneOption'
     | 'toleranceOption'
     | 'moveAutoSelectOption'
     | 'contiguousOption'
