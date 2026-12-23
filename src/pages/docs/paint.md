@@ -18,7 +18,7 @@ The Retouch group holds Smudge, Spot healing, Healing brush, Clone stamp, Smooth
 
 - **Spot healing** tap or paint over a small blemish, and Paint fills it from the area around it.
 - **Healing brush and Clone stamp** press Set anchor and tap the source, or hold Alt (Option on Mac) and click it. Then paint over the spot to fix.
-- **Smudge, Smoothing, Dodge and Burn** drag to blend colors, soften fine texture, lighten or darken.
+- **Smudge, Smoothing, Dodge and Burn** drag to blend colors, soften fine texture, lighten or darken. Range limits Dodge and Burn to shadows, midtones or highlights.
 
 Every stroke is one Undo step. The tools work with a mouse, a pen or a finger, and the buttons take Tab, Enter and Space.
 

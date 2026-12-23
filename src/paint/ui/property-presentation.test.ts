@@ -35,6 +35,13 @@ describe('Paint property presentation', () => {
         featherOption: false,
         strengthOption: false,
       });
+    for (const [tool, hidden] of [
+      ['dodge', false],
+      ['burn', false],
+      ['smoothing', true],
+      ['brush', true],
+    ] as const)
+      expect(toolOptionVisibility(tool, false).retouchToneOption).toBe(hidden);
     expect(toolOptionVisibility('inpaint', false)).toMatchObject({
       inpaintOptions: false,
       opacityOption: true,

@@ -1,5 +1,6 @@
 import type { ChangeEvent } from 'react';
 import type { AdvancedField, AdvancedFieldState } from './advanced-settings-types';
+import { optionLabel } from './retouch-copy';
 
 type Props = {
   field: AdvancedField;
@@ -28,7 +29,7 @@ export function AdvancedFieldControl({ field, state, apply }: Props) {
       <select {...props} {...text}>
         {field.options.map((option) => (
           <option key={option.value} value={option.value}>
-            {option.label}
+            {optionLabel(field.id, option)}
           </option>
         ))}
       </select>

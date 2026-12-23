@@ -2,7 +2,7 @@ import { clamp, linearToSrgb8, luminance, smoothstep, srgbToLinear } from './col
 import type { DirtyRegion } from './dirty-region.js';
 import { retouchFootprint, type RetouchBrush, type RetouchPatch, type RetouchSelection } from './retouch-footprint.js';
 
-type Tone = 'all' | 'shadows' | 'midtones' | 'highlights';
+export type Tone = 'all' | 'shadows' | 'midtones' | 'highlights';
 type Dab = RetouchBrush & { ev: number; tone: Tone };
 
 function tonalWeight(value: number, tone: Tone) {
