@@ -15,7 +15,7 @@ Abre una imagen o un lienzo vacío. Elige pincel, lápiz, borrador, línea, rect
 El grupo Retoque reúne Dedo, Pincel corrector puntual, Pincel corrector, Tampón de clonar, Suavizado, Sobreexponer y Subexponer. Size, Intensidad y Feather ajustan cada trazo. Con intensidad 0 %, la imagen no cambia.
 
 - **Pincel corrector puntual** toca o pinta sobre una pequeña imperfección, y Paint la rellena con los píxeles de alrededor.
-- **Pincel corrector y Tampón de clonar** pulsa Set anchor y toca el origen, o haz clic en él con Alt (Option en Mac). Después pinta sobre la zona que quieres corregir.
+- **Pincel corrector y Tampón de clonar** pulsa Set anchor y toca el origen, o haz clic en él con Alt (Option en Mac). Después pinta sobre la zona que quieres corregir. Alineado mantiene la distancia al origen de un trazo a otro con el Pincel corrector.
 - **Dedo, Suavizado, Sobreexponer y Subexponer** arrastra para mezclar colores, suavizar la textura fina, aclarar u oscurecer. Rango limita Sobreexponer y Subexponer a las sombras, los tonos medios o las iluminaciones.
 
 Cada trazo se deshace en un solo paso. Las herramientas funcionan con ratón, lápiz o dedo, y los botones responden a Tab, Intro y Espacio.

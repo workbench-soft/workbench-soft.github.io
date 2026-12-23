@@ -31,6 +31,7 @@ export type ContentElements = Record<
     | 'moveAutoSelectOption'
     | 'contiguousOption'
     | 'filledOption'
+    | 'alignedOption'
     | 'liftColorOption'
     | 'aiBlendField'
     | 'aiPromptField'

@@ -42,6 +42,8 @@ describe('Paint property presentation', () => {
       ['brush', true],
     ] as const)
       expect(toolOptionVisibility(tool, false).retouchToneOption).toBe(hidden);
+    expect(toolOptionVisibility('healing', false).alignedOption).toBe(false);
+    expect(toolOptionVisibility('clone', false).alignedOption).toBe(true);
     expect(toolOptionVisibility('inpaint', false)).toMatchObject({
       inpaintOptions: false,
       opacityOption: true,

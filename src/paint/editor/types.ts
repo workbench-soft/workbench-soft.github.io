@@ -2,6 +2,7 @@ import type { CompositionCorrectionState } from '../engine/color-correction-comp
 import type { LayerColorCorrection } from '../engine/color-correction-layer.js';
 import type { TextMetadata } from '../engine/text-lifecycle.js';
 import type { BlendMode } from '../collaboration/layer-metadata';
+import type { SourcePoint } from './state-input.js';
 export type { EditorGesture } from './gesture-types.js';
 
 export type Point = { x: number; y: number };
@@ -40,7 +41,7 @@ export type LocalSnapshot = {
   selected: boolean;
   selectionBounds: Bounds | null;
   selection: ImageData | null;
-  source: Point | null;
+  sources: Record<string, SourcePoint>;
   sampling: boolean;
   smartSelectionLayer: number | null;
   smartPickedLayer: number | null;

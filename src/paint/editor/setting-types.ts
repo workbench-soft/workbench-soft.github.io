@@ -1,4 +1,4 @@
-export type ToolBooleanKey = 'contiguous' | 'filled';
+export type ToolBooleanKey = 'contiguous' | 'filled' | 'aligned';
 export type ToolNumberKey =
   | 'size'
   | 'opacity'

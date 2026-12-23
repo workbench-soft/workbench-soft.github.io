@@ -63,7 +63,8 @@ export function startDrawing(p: Point, e: PointerEvent, axis: Axis | null, mode:
       clearLayer,
       captureHealing() {
         if (!input.source) throw new Error('Choose a healing source before drawing.');
-        return input.source;
+        const { x, y, offset } = input.source;
+        return offset && toolValue('aligned') ? { x: p.x + offset.x, y: p.y + offset.y } : { x, y };
       },
       captureClone() {
         if (!input.source) throw new Error('Choose a clone source before drawing.');

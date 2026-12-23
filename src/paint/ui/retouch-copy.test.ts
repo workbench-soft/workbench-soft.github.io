@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest';
 import { liquifyLocales } from './liquify-copy';
 import { advancedFieldById } from '../engine/advanced-field-schema';
-import { optionLabel, rangeLabel, retouchCopy, retouchLocales, retouchText } from './retouch-copy';
+import { optionLabel, settingLabel, retouchCopy, retouchLocales, retouchText } from './retouch-copy';
 import { retouchGroup } from './retouch-palette-items';
 
 it('translates every retouch tool in each language Paint ships', () => {
@@ -11,6 +11,7 @@ it('translates every retouch tool in each language Paint ships', () => {
     expect(copy.group).not.toBe(en.group);
     expect(copy.strength).not.toBe(en.strength);
     expect(copy.range).not.toBe(en.range);
+    expect(copy.aligned).not.toBe(en.aligned);
     expect(Object.keys(copy.tones)).toEqual(Object.keys(en.tones));
     expect(Object.values(copy.tones).filter((tone) => Object.values(en.tones).includes(tone))).toEqual([]);
     expect(Object.keys(copy.tools)).toEqual(Object.keys(en.tools));
@@ -25,8 +26,9 @@ it('localizes only retouch tools and falls back to English', () => {
   expect(retouchText('smudge', 'de-AT')?.[0]).toBe('Wischfinger');
   expect(retouchText('brush', 'de')).toBeNull();
   expect(retouchCopy('no')).toBe(retouchLocales.nb);
-  expect(rangeLabel({ id: 'strength', label: 'Strength' }, 'ja')).toBe('強さ');
-  expect(rangeLabel({ id: 'size', label: 'Size' }, 'ja')).toBe('Size');
+  expect(settingLabel({ id: 'strength', label: 'Strength' }, 'ja')).toBe('強さ');
+  expect(settingLabel({ id: 'aligned', label: 'Aligned' }, 'no')).toBe('Justert');
+  expect(settingLabel({ id: 'size', label: 'Size' }, 'ja')).toBe('Size');
   expect(retouchCopy('pt-BR')).toBe(retouchLocales.en);
   expect(optionLabel('retouchTone', { value: 'shadows', label: 'shadows' }, 'nb')).toBe('Skygger');
   expect(optionLabel('guideAxis', { value: 'x', label: 'Vertical (X)' }, 'nb')).toBe('Vertical (X)');

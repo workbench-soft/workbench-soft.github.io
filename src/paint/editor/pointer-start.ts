@@ -74,7 +74,7 @@ export function start(e: PointerEvent) {
     pointTool: applyPointTool,
     text: placeText,
     sample(point) {
-      input.source = point;
+      input.sources[input.tool] = { x: point.x, y: point.y };
       input.sampling = false;
     },
     guide: updateGuide,
