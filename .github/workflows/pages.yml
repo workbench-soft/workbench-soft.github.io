@@ -39,7 +39,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: main
-      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
       - env:
           GH_TOKEN: ${{ github.token }}
         run: mise run deploy
@@ -82,7 +82,7 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - uses: workbench-soft/ci/actions/setup@43d915dfe40c9276230750a11c28696911722e05 # v2026.12.09.1
+      - uses: workbench-soft/ci/actions/setup@040f9958e02839a76948f3d2ac3aba2b5be9d778 # v2026.12.16.3
       - run: |
           mise run lint
           mise run test
@@ -106,8 +106,8 @@ jobs:
         with:
           fetch-depth: 0
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
-      - uses: workbench-soft/ci/actions/source-lines@f9099ca23631366717759efdaf7780a598995dfb # Reviewed shared guard
-      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
+      - uses: workbench-soft/ci/actions/source-lines@040f9958e02839a76948f3d2ac3aba2b5be9d778 # Reviewed shared guard
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
       - name: Count the code on GitHub
         # CODE_STATS_TOKEN reads the private repos. Without it the site hides the numbers, since the public repos alone undercount.
         env:
@@ -191,7 +191,7 @@ jobs:
           skyaltar-web-v skyaltar-web.tar.gz skyaltar/sky
           LIST
       - if: github.event_name != 'pull_request'
-        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           # The deploy job below takes it in the same run, then deletes it.
           retention-days: 1

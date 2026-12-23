@@ -64,7 +64,7 @@ jobs:
             [[ "$(git rev-parse --verify "refs/tags/v$VERSION^{commit}")" == "$SOURCE_SHA" ]]
           fi
           git checkout --detach "$SOURCE_SHA"
-      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
         with:
           cache: false
           working_directory: desktop
@@ -149,7 +149,7 @@ jobs:
           ref: ${{ env.SOURCE_SHA }}
           token: ${{ secrets.CODE_STATS_TOKEN }}
           persist-credentials: false
-      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
         with:
           cache: false
           working_directory: desktop

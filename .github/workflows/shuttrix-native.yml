@@ -25,7 +25,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
-      - uses: workbench-soft/ci/actions/source-lines@f9099ca23631366717759efdaf7780a598995dfb # Reviewed shared guard
+      - uses: workbench-soft/ci/actions/source-lines@040f9958e02839a76948f3d2ac3aba2b5be9d778 # Reviewed shared guard
         if: matrix.lib == 'onnxruntime'
       # Each build takes about 10 GB, and the image ships tools these builds don't use.
       - name: Free disk space
