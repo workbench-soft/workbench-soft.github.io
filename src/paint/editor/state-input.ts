@@ -3,6 +3,9 @@ import type { createSmartSelectionSession } from '../engine/smart-selection-sess
 import type { Point, Bounds, ClientPoint, EditorGesture, Axis } from './types.js';
 import type { TransformSources } from '../engine/transform-command-types.js';
 
+/** An aligned source keeps the offset of the last completed stroke. */
+export type SourcePoint = Point & { offset?: Point };
+
 // Initialized in dependency order by the editor entry point.
 class InputState {
   declare smartRequest: number;
@@ -13,7 +16,8 @@ class InputState {
   declare selected: boolean;
   selectionVersion = 0;
   declare selectionBounds: Bounds | null;
-  declare source: Point | null;
+  // Clone stamp and Healing brush each keep the source picked for them.
+  declare sources: Record<string, SourcePoint>;
   declare sampling: boolean;
   declare altHeld: boolean;
   declare shiftHeld: boolean;
@@ -33,6 +37,10 @@ class InputState {
   declare transformBounds: Bounds | null;
   declare smartRecognition: ReturnType<typeof createSmartSelectionSession>;
   declare transformSources: TransformSources;
+
+  get source(): SourcePoint | null {
+    return this.sources[this.tool] ?? null;
+  }
 }
 
 export const input = new InputState();

@@ -129,6 +129,10 @@ test: one operation per stroke, no operation at zero strength, exact peer
 pixels, author-local Undo and Redo, viewer and locked-layer refusal, and an
 interrupted stroke replayed once after reopen.
 
+The replay check waits until the browser frees the closed tab's room lock. On
+the development PC that took up to 6.6 s on 2026-12-23. An earlier reconnect
+shows "open in another tab", which is correct, and the check then timed out.
+
 - [x] R07a: Spot Healing. Depends on: none. Paths:
       `src/paint/collaboration/room-v3-editor-*`,
       `scripts/paint-browser-v3-retouch-*.mjs`. Acceptance: shared list above.
@@ -351,14 +355,20 @@ Each task is one PR with its tests. Shared rooms (R07) stay with their owner.
       on the site and network-blocked offline builds in Chromium 134, with the
       German labels at 390 px. The standalone page holds the select in English
       only and hides it, since that page has no Dodge or Burn button.
-- [ ] R04a: Own source and aligned sampling. Depends on: none. Paths:
+- [x] R04a: Own source and aligned sampling. Depends on: none. Paths:
       `state-input.ts`, `drawing-start.ts`, `pointer-clone-indicator.ts`,
       `tool-settings.ts`, `retouch-copy*.ts`, `public/paint/index.html`.
       Acceptance: Healing Brush and Clone stamp each keep their own source.
       An Aligned checkbox for Healing Brush keeps one offset across strokes,
       and the source marker follows that offset between and during strokes.
       Unchecked, the default, each stroke starts at the source as today.
-      Choosing a source adds no history. State: planned. Evidence: none.
+      Choosing a source adds no history. State: implemented.
+      Evidence: `paint-browser-healing-aligned.mjs` passes on the site and
+      network-blocked offline builds in Chromium 134. It compares the pixels of
+      aligned and unaligned strokes and the marker position. Undo, an unchanged
+      stroke and a cancelled stroke keep the source on the same layer. Clone
+      stamp has no Aligned setting. The standalone page shows the label in
+      English only and hides it, since that page has no Healing button.
 - [ ] R04b: Portrait acceptance. Depends on: none. Paths:
       `scripts/paint-browser-healing-portrait*.mjs`.
       Acceptance: on the digest-pinned NASA portraits a low-strength Healing

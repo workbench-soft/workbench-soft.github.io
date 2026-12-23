@@ -7,6 +7,7 @@
 - **Paint project files:** a save fails with an error and keeps the project unsaved when the browser cannot encode a layer. Before, Paint wrote a broken file and reported success.
 - **Engineering:** a localized catalog shows where the studio uses each technology, why it fits and what alternatives could serve the same job.
 
+- **Paint healing source:** Healing brush and Clone stamp each keep their own source, and Undo no longer clears it. Aligned keeps the Healing brush offset from stroke to stroke.
 - **Paint exact colors:** drawing, filling and moving translucent artwork keeps the same colors after Undo and Redo in Chrome, Edge and Firefox.
 - **Paint tonal range:** Dodge and Burn have a Range setting that limits a stroke to shadows, midtones or highlights. All tones stays the default.
 - **Paint guides:** each of the 9 Paint guides has a Retouch section that explains the tools, their sliders and how to pick a source.

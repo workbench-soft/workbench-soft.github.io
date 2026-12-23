@@ -4,6 +4,7 @@ export const ru: RetouchCopy = {
   group: 'Ретушь',
   strength: 'Сила',
   range: 'Диапазон',
+  aligned: 'Выравнивание',
   tones: { all: 'Все тона', shadows: 'Тени', midtones: 'Полутона', highlights: 'Света' },
   tools: {
     smudge: ['Палец', 'Палец: ведите, чтобы смешать соседние цвета'],
@@ -21,6 +22,7 @@ export const de: RetouchCopy = {
   group: 'Retusche',
   strength: 'Stärke',
   range: 'Bereich',
+  aligned: 'Ausgerichtet',
   tones: { all: 'Alle Töne', shadows: 'Tiefen', midtones: 'Mitteltöne', highlights: 'Lichter' },
   tools: {
     smudge: ['Wischfinger', 'Wischfinger: ziehen, um benachbarte Farben zu verwischen'],
@@ -35,6 +37,7 @@ export const fr: RetouchCopy = {
   group: 'Retouche',
   strength: 'Intensité',
   range: 'Gamme',
+  aligned: 'Aligné',
   tones: { all: 'Tous les tons', shadows: 'Ombres', midtones: 'Tons moyens', highlights: 'Hautes lumières' },
   tools: {
     smudge: ['Doigt', 'Doigt : faites glisser pour mélanger les couleurs voisines'],

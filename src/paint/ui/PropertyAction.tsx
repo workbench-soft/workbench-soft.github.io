@@ -1,17 +1,22 @@
 import { useStore } from 'zustand';
 import type { StoreApi } from 'zustand/vanilla';
 import { initialPropertyButtons } from '../../../public/paint/modules/property-button-schema.js';
-import type { PropertyActionsPort, PropertyActionsState, PropertyButtonState } from './property-actions-types';
+import type {
+  PropertyActionId,
+  PropertyActionsPort,
+  PropertyActionsState,
+  PropertyButtonState,
+} from './property-actions-types';
 
 type Props = {
-  id: string;
+  id: PropertyActionId;
   port: PropertyActionsPort;
   store: StoreApi<PropertyActionsState>;
   // Replaces the engine command when React owns the control it opens.
-  run?: () => void;
+  run?: () => unknown;
 };
 
-function PropertyButton({ id, state, run }: { id: string; state: PropertyButtonState; run?: () => void }) {
+function PropertyButton({ id, state, run }: { id: string; state: PropertyButtonState; run?: () => unknown }) {
   return (
     <button
       id={id}
@@ -30,7 +35,7 @@ function PropertyButton({ id, state, run }: { id: string; state: PropertyButtonS
 
 const initial = initialPropertyButtons();
 
-export function InitialPropertyAction({ id }: { id: keyof typeof initial }) {
+export function InitialPropertyAction({ id }: { id: PropertyActionId }) {
   return <PropertyButton id={id} state={initial[id]} />;
 }
 

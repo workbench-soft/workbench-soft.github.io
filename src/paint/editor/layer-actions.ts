@@ -33,7 +33,7 @@ export function selectLayer(id: number) {
   model.activeId = id;
   bindActive();
   refreshDirtyState();
-  input.source = null;
+  input.sources = {};
   input.sampling = false;
   updateGuide();
   renderLayers();

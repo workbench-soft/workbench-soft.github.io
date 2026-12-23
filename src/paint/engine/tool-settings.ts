@@ -14,6 +14,7 @@ export const colorSetting = { id: 'color', label: 'Color', initial: '#20232a' };
 export const toggleSettings = [
   { id: 'contiguous', label: 'Contiguous', initial: true },
   { id: 'filled', label: 'Fill shape', initial: false },
+  { id: 'aligned', label: 'Aligned', initial: false },
 ];
 
 export function normalizeRange(setting: (typeof rangeSettings)[number], input: unknown) {
