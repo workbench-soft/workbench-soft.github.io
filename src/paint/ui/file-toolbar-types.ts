@@ -4,7 +4,6 @@ export type FileCommandPort = {
   claimReact?: () => void;
   commands: {
     newImage: () => unknown;
-    openPicker: () => unknown;
     openFile: (file: File) => unknown;
     toggleRecent: () => void;
     isRecentOpen: () => boolean;

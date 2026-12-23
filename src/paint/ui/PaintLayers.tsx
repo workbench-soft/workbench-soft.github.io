@@ -1,4 +1,4 @@
-import type { ChangeEvent, ReactNode } from 'react';
+import type { ChangeEvent, ReactNode, Ref } from 'react';
 import { InitialLayerProperties, InitialLayerActions, InitialProjectActions } from './InitialLayerControls';
 
 function fileChange(run?: (file: File) => void) {
@@ -18,6 +18,8 @@ type Props = {
   status?: ReactNode;
   openLayerFile?: (file: File) => void;
   openProjectFile?: (file: File) => void;
+  layerPicker?: Ref<HTMLInputElement>;
+  projectPicker?: Ref<HTMLInputElement>;
 };
 
 export function PaintLayersContents({
@@ -28,6 +30,8 @@ export function PaintLayersContents({
   status = 'Checking browser storage…',
   openLayerFile,
   openProjectFile,
+  layerPicker,
+  projectPicker,
 }: Props) {
   return (
     <>
@@ -47,8 +51,16 @@ export function PaintLayersContents({
       <p className="guide" id="recoveryStatus" role="status">
         {status}
       </p>
-      <input id="layerFile" type="file" accept="image/*" hidden onChange={fileChange(openLayerFile)} />
       <input
+        ref={layerPicker}
+        id="layerFile"
+        type="file"
+        accept="image/*"
+        hidden
+        onChange={fileChange(openLayerFile)}
+      />
+      <input
+        ref={projectPicker}
         id="projectFile"
         type="file"
         accept=".paint.json,application/json"
