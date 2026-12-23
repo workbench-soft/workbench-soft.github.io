@@ -1,4 +1,4 @@
-import { memo } from 'react';
+import { memo, useRef } from 'react';
 import { EditorStatus } from './EditorStatus';
 import type { EditorStatusPort } from './editor-status-types';
 import type { StoreApi } from 'zustand/vanilla';
@@ -30,18 +30,27 @@ export const SidebarLayers = memo(function SidebarLayers({
   buttons,
   status,
 }: Props) {
+  const layerPicker = useRef<HTMLInputElement>(null);
+  const projectPicker = useRef<HTMLInputElement>(null);
+  const action = { port: actions, store: buttons };
   return (
     <section className="layer-panel" aria-label="Layers">
       <PaintLayersContents
         properties={<LayerProperties port={controls} store={properties} />}
         list={<LayerList port={list} store={rows} />}
         actions={<LayerActionButtons port={controls} store={properties} />}
-        projectActions={['layerImport', 'projectSave', 'projectOpen'].map((id) => (
-          <PropertyAction key={id} id={id} port={actions} store={buttons} />
-        ))}
+        projectActions={
+          <>
+            <PropertyAction id="layerImport" {...action} run={() => layerPicker.current?.click()} />
+            <PropertyAction id="projectSave" {...action} />
+            <PropertyAction id="projectOpen" {...action} run={() => projectPicker.current?.click()} />
+          </>
+        }
         status={<EditorStatus id="recoveryStatus" port={status} />}
         openLayerFile={controls.commands.openLayerFile}
         openProjectFile={controls.commands.openProjectFile}
+        layerPicker={layerPicker}
+        projectPicker={projectPicker}
       />
     </section>
   );

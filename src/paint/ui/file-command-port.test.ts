@@ -7,7 +7,6 @@ describe('Paint UI command port', () => {
     const target = new EventTarget();
     const commands = {
       newImage: vi.fn(),
-      openPicker: vi.fn(),
       openFile: vi.fn(),
       toggleRecent: vi.fn(),
       isRecentOpen: () => false,
