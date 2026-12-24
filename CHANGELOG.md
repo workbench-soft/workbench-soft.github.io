@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Order form in the light theme:** the fields are light and their hints are readable. They were grey, with a hint contrast of 1.4 to 1.
 - **Studio site buttons:** Send the order, Copy and Show all use the shared button. Each is at least 44 px high. Copy was 22 px and Show all 32 px.
 - **Foldwell:** the simple file explorer has its project entry in 9 languages, and smbj is in the technology catalog.
 - **Paint contrast:** field borders and the canvas focus ring are easier to see. In the high contrast mode of Windows, the active tool and the active layer stand out.
