@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "sourceRevision": "e984ef92aae91b7b8a0045bba22c7e68978d632e",
+  "sourceRevision": "9b057ccae3fd57238244f802ddbe12867963582f",
   "records": [
     {
       "accessibility": {
@@ -3017,7 +3017,7 @@
       ],
       "guidance": {
         "avoidWhen": "The person can choose a relative period from a shorter list.",
-        "compositionNotes": "Compose one picker for each endpoint of a range. The consumer decides how to combine or validate endpoints.",
+        "compositionNotes": "A month keeps 7 columns with the weekday names from 320 up, also with text at twice the size. Reviewed exception: on a phone a day may be narrower than the target, down to 36, and keeps the full height. Compose one picker for each endpoint of a range. The consumer decides how to combine or validate endpoints.",
         "related": [
           "button",
           "dialog",
@@ -3049,11 +3049,13 @@
         "semantic.layout.controlGap",
         "semantic.layout.dialogPadding",
         "semantic.layout.groupGap",
+        "semantic.layout.panelPaddingMinimum",
         "semantic.layout.sectionGap",
         "semantic.radius.control",
         "semantic.radius.dialog",
         "semantic.size.androidTouchMinimum",
         "semantic.size.controlMinimum",
+        "semantic.spacing.xs",
         "semantic.typography.body.size",
         "semantic.typography.headingSmall.lineHeight",
         "semantic.typography.headingSmall.size",

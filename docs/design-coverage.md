@@ -4,9 +4,13 @@ Each page and game, what it takes from the shared design system, and why the
 rest stays local. [design-system.md](design-system.md) lists the controls that
 the studio pages and Paint already share.
 
-The pages use design revision `e984ef92`. A replay of the batch codemod on it
-changes no file. `design/rollout.json` holds each value that stays, with its
+The pages use design revision `9b057cca`. Its tokens equal those of `e984ef92`,
+where a replay of the batch codemod changed no file. `design/rollout.json` holds each value that stays, with its
 reason.
+
+`design/raw-values.json` gives each file its count of raw colors, and a count can
+only fall. The check covers the Kinetic styles and the folders that hold Astro
+pages: a new raw color in a page fails lint.
 
 ## Studio pages
 

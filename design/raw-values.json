@@ -1,8 +1,22 @@
 {
   "roots": [
-    "apps/games/src/styles/kinetic"
+    "apps/games/src/styles/kinetic",
+    "apps/games/src/layouts",
+    "apps/games/src/pages",
+    "src/astrology",
+    "src/components",
+    "src/layouts",
+    "src/legal",
+    "src/pages",
+    "src/runners",
+    "src/testers"
   ],
   "baseline": {
+    "apps/games/src/layouts/Page.astro": 1,
+    "apps/games/src/pages/kinetic-menu.astro": 1,
+    "apps/games/src/pages/kinetic-profile.astro": 1,
+    "apps/games/src/pages/kinetic.astro": 1,
+    "apps/games/src/pages/room.astro": 1,
     "apps/games/src/styles/kinetic/accessibility.css": 4,
     "apps/games/src/styles/kinetic/arrange.css": 4,
     "apps/games/src/styles/kinetic/base.css": 13,
@@ -73,6 +87,24 @@
     "apps/games/src/styles/kinetic/tutorial-preview.css": 1,
     "apps/games/src/styles/kinetic/tutorial.css": 5,
     "apps/games/src/styles/kinetic/view-options.css": 3,
-    "apps/games/src/styles/kinetic/workbench.css": 6
+    "apps/games/src/styles/kinetic/workbench.css": 6,
+    "src/astrology/IndexPage.astro": 1,
+    "src/astrology/Shell.astro": 2,
+    "src/astrology/TodayPage.astro": 2,
+    "src/components/Contact.astro": 5,
+    "src/components/ContactFab.astro": 4,
+    "src/components/ContactForm.astro": 1,
+    "src/components/EngineeringStats.astro": 3,
+    "src/components/Hero.astro": 4,
+    "src/components/Marquee.astro": 2,
+    "src/components/NavAppearance.astro": 2,
+    "src/components/Palette.astro": 4,
+    "src/components/ProjectPanel.astro": 1,
+    "src/components/Services.astro": 1,
+    "src/components/apps/AppLanguage.astro": 1,
+    "src/components/project-panel/ProjectLinks.astro": 4,
+    "src/components/project-panel/ProjectMedia.astro": 1,
+    "src/layouts/Base.astro": 2,
+    "src/runners/commands.css": 2
   }
 }

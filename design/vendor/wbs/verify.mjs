@@ -15,6 +15,7 @@ const commonFiles = [
   "design.dsds.json",
   "guide-tokens.md",
   "guide.md",
+  "raw-count.mjs",
   "raw-values.mjs",
   "snapshot-expo.mjs",
   "snapshot-stacks.mjs",

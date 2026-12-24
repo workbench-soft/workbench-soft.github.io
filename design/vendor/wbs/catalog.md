@@ -67,7 +67,7 @@ Date Picker (primitive, active)
 
 Select one civil date without treating month and year navigation as a committed value.
 
-Token roles: `semantic.border.focus`, `semantic.layout.controlGap`, `semantic.layout.dialogPadding`, `semantic.layout.groupGap`, `semantic.layout.sectionGap`, `semantic.radius.control`, `semantic.radius.dialog`, `semantic.size.androidTouchMinimum`, `semantic.size.controlMinimum`, `semantic.typography.body.size`, `semantic.typography.headingSmall.lineHeight`, `semantic.typography.headingSmall.size`, `semantic.typography.label.lineHeight`, `semantic.typography.label.size`
+Token roles: `semantic.border.focus`, `semantic.layout.controlGap`, `semantic.layout.dialogPadding`, `semantic.layout.groupGap`, `semantic.layout.panelPaddingMinimum`, `semantic.layout.sectionGap`, `semantic.radius.control`, `semantic.radius.dialog`, `semantic.size.androidTouchMinimum`, `semantic.size.controlMinimum`, `semantic.spacing.xs`, `semantic.typography.body.size`, `semantic.typography.headingSmall.lineHeight`, `semantic.typography.headingSmall.size`, `semantic.typography.label.lineHeight`, `semantic.typography.label.size`
 
 - **calendar** — Pick a day without typing a date. (android: implemented; desktop: planned, served by web; game: planned, served by web; ios: implemented; react-native: implemented; tv: planned, served by web and android; web: implemented)
 - **month** — Pick a whole month in one press. (android: implemented; desktop: planned, served by web; game: planned, served by web; ios: implemented; react-native: implemented; tv: planned, served by web and android; web: implemented)
