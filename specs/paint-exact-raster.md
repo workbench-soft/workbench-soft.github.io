@@ -83,15 +83,21 @@ The check paints known pixels and compares them with the W3C blend formulas and 
 - [x] X03: the exact check runs in CI in 3 engines. Depends on: X01. Paths: `scripts/paint-browser-exact-*.mjs`, `paint-browser.yml`, `paint-firefox-recovery.yml`. Acceptance: the check fails on the baseline and passes after X01. State: implemented, main checks pending. Evidence: the baseline audit above and the X01 runs.
 - [x] X04: tool, soft selection and blend results match an independent calculation. Depends on: X03. Paths: `scripts/paint-browser-exact-*.mjs`. Acceptance: expected values come from the compositing formulas, not from the browser. State: implemented for Chromium, main checks pending. Evidence: `paint-browser-exact-calculated.mjs` passes 3 runs of 3 in Chromium 159 on Linux on 2026-12-24. See "Calculated pixels". Firefox and WebKit are open.
 - [x] X05: repeated transforms keep the original pixels. Depends on: X03. Paths: `scripts/paint-browser-exact-*.mjs`, transform modules when a gap appears. Acceptance: many small moves equal one move, and a resize or rotation after others samples the original raster once. State: implemented for Chromium, main checks pending. Evidence: `paint-browser-exact-transforms.mjs` passes with zero tolerance, 3 runs of 3 in Chromium 159 on Linux on 2026-12-24. 10 moves of 1 px equal one of 10 px. A block moved past the edge, or shrunk from 40 x 30 to 10 x 10 px, comes back whole. Turns, a move and a resize equal one draw of the original with the product of their matrices. No gap appeared, so no transform module changed. With the retained original removed from a copy of the built editor, the check fails. Firefox and WebKit are open.
+- [ ] X06: repeated transforms keep the original pixels in Firefox and WebKit. Depends on: X05. Paths: `scripts/paint-browser-exact-*.mjs`. Acceptance: `paint-browser-exact-transforms.mjs` runs in the Firefox and WebKit cold restart jobs with zero tolerance. A step an engine can't repeat is detected by a probe and named in the log. State: planned. Evidence: none.
+- [ ] X07: tool, soft selection and blend results match the formulas in Firefox and WebKit. Depends on: X04. Paths: `scripts/paint-browser-exact-*.mjs`. Acceptance: each engine has its own measured limits, with the reason for each one that is wider than Chromium's. A wrong opacity, soft edge or mask still fails there. State: planned. Evidence: none.
 
 ## Continuation
 
-- Updated: 2026-12-24. Baseline: `workbench-soft.github.io` at `20cfe625`.
-- Active ownership: none.
-- Next: the X04 limits and the X05 check in Firefox and WebKit.
+- Updated: 2026-12-24. Baseline: `workbench-soft.github.io` at `6c289f6e`.
+- Active ownership: branch `paint/w03-exact-raster-engines`.
+- Next: X06, then X07. Measure both in the pinned Firefox 135 and WebKit 18.4 of the cold restart jobs.
 - Blockers: none.
 
 ## Changes
+
+### 2026-12-24 X06 and X07 plan
+
+- Split the open Firefox and WebKit part of X04 and X05 into X06 and X07.
 
 ### 2026-12-24 X05
 
