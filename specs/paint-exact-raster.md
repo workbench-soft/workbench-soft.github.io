@@ -10,7 +10,7 @@ Issue: [#1474](https://github.com/workbench-soft/workbench-soft.github.io/issues
 - **Fix** draw each layer the same way in a small update and in a full redraw. Save project pixels with the exact PNG writer that autosave already uses.
 - **How** a test edits translucent layers through the compiled editor in 3 engines and compares every channel with no tolerance.
 - **Risks** a saved project is written after a short wait, so an edit during the wait must stay marked as unsaved.
-- **Next** X05.
+- **Next** the X04 and X05 checks in Firefox and WebKit.
 
 ## Scope and non-goals
 
@@ -82,16 +82,20 @@ The check paints known pixels and compares them with the W3C blend formulas and 
 - [x] X02: a saved project reopens with the same pixels. Depends on: the W04 claim on `project-*.ts`. Paths: `project-format.ts`, `project-commands.ts`, `project-retained-png.ts`, `raster-transform-storage.ts`, `project-save.ts`. Acceptance: the save row is exact in 3 engines, and an edit during a save stays unsaved. State: implemented, main checks pending. Evidence: `paint-browser-exact-raster.mjs` and `paint-browser-cold-restart.mjs` pass in Chromium 134, Firefox 135 and WebKit 18.4 on Windows on 2026-12-24. A rotated layer in WebKit stays open, see "Design and decisions".
 - [x] X03: the exact check runs in CI in 3 engines. Depends on: X01. Paths: `scripts/paint-browser-exact-*.mjs`, `paint-browser.yml`, `paint-firefox-recovery.yml`. Acceptance: the check fails on the baseline and passes after X01. State: implemented, main checks pending. Evidence: the baseline audit above and the X01 runs.
 - [x] X04: tool, soft selection and blend results match an independent calculation. Depends on: X03. Paths: `scripts/paint-browser-exact-*.mjs`. Acceptance: expected values come from the compositing formulas, not from the browser. State: implemented for Chromium, main checks pending. Evidence: `paint-browser-exact-calculated.mjs` passes 3 runs of 3 in Chromium 159 on Linux on 2026-12-24. See "Calculated pixels". Firefox and WebKit are open.
-- [ ] X05: repeated transforms keep the original pixels. Depends on: X03. Paths: `scripts/paint-browser-exact-*.mjs`, transform modules when a gap appears. Acceptance: many small moves equal one move, and a resize or rotation after others samples the original raster once. State: planned. Evidence: none.
+- [x] X05: repeated transforms keep the original pixels. Depends on: X03. Paths: `scripts/paint-browser-exact-*.mjs`, transform modules when a gap appears. Acceptance: many small moves equal one move, and a resize or rotation after others samples the original raster once. State: implemented for Chromium, main checks pending. Evidence: `paint-browser-exact-transforms.mjs` passes with zero tolerance, 3 runs of 3 in Chromium 159 on Linux on 2026-12-24. 10 moves of 1 px equal one of 10 px. A block moved past the edge, or shrunk from 40 x 30 to 10 x 10 px, comes back whole. Turns, a move and a resize equal one draw of the original with the product of their matrices. No gap appeared, so no transform module changed. With the retained original removed from a copy of the built editor, the check fails. Firefox and WebKit are open.
 
 ## Continuation
 
 - Updated: 2026-12-24. Baseline: `workbench-soft.github.io` at `20cfe625`.
 - Active ownership: none.
-- Next: X05, then the X04 limits in Firefox and WebKit.
+- Next: the X04 limits and the X05 check in Firefox and WebKit.
 - Blockers: none.
 
 ## Changes
+
+### 2026-12-24 X05
+
+- Repeated moves, turns and resizes are checked against the original raster in Chromium. No editor code changed.
 
 ### 2026-12-24 X04
 

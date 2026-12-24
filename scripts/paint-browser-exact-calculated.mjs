@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readArtwork } from './paint-browser-exact-fixture.mjs';
 import { calculatedTools } from './paint-browser-exact-tools.mjs';
 import { assertCalculated, inputRounding, knownPixels, openKnownLayers } from './paint-browser-exact-expected.mjs';
+import { verifyRepeatedTransforms } from './paint-browser-exact-transforms.mjs';
 import { blendModes, blendPixel } from './paint-browser-exact-formulas.mjs';
 
 // Levels out of 255. Two stored inputs, the product and the result each round once.
@@ -48,7 +49,8 @@ async function verifyTools(page) {
 /** Painted pixels against the compositing formulas and the tool geometry, not against another browser draw. */
 export async function verifyCalculatedPixels(browser, url) {
   const errors = [];
-  for (const verify of [(page) => verifyBlends(page, true), (page) => verifyBlends(page, false), verifyTools]) {
+  const blends = [true, false].map((opaque) => (page) => verifyBlends(page, opaque));
+  for (const verify of [...blends, verifyTools, verifyRepeatedTransforms]) {
     const page = await editorPage(browser, url, errors);
     try {
       await verify(page);
@@ -58,4 +60,5 @@ export async function verifyCalculatedPixels(browser, url) {
   }
   assert.deepEqual(errors, []);
   console.log(`Exact pixels: ${blendModes.length} blend modes and ${calculatedTools.length} tools match the formulas`);
+  console.log('Exact pixels: repeated transforms keep and reuse the original raster');
 }
