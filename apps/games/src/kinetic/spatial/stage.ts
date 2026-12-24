@@ -10,17 +10,17 @@ import {
   Mesh,
   MeshBasicMaterial,
   Quaternion,
-  TorusGeometry,
   Vector3,
   type Object3D,
   type Raycaster,
   type Scene,
 } from 'three';
+import { ChuteGhost } from './chute-ghost.ts';
 import { dropLine } from './depth-cues.ts';
+import { turnRings } from './turn-rings.ts';
 import type { Solid } from './solid.ts';
 import { quatToRender, toRender, type Axis } from './types.ts';
 
-const RING_COLORS: Record<Axis, string> = { x: '#e5534b', y: '#57ab5a', z: '#539bf5' };
 export const translucent = (color: string, opacity: number) =>
   new MeshBasicMaterial({ color, transparent: true, opacity, depthWrite: false });
 
@@ -32,21 +32,18 @@ export class SpatialStage {
   private readonly refusal = new LineSegments(new EdgesGeometry(this.box), new LineBasicMaterial({ color: '#f87171' }));
   private readonly shadow = new Mesh(new CircleGeometry(1, 32).rotateX(-Math.PI / 2), translucent('#000000', 0.28));
   private readonly line = new Line(new BufferGeometry(), new LineBasicMaterial({ color: '#f5d76e' }));
-  readonly rings = (['x', 'y', 'z'] as Axis[]).map((axis) => {
-    const ring = new Mesh(new TorusGeometry(1, 0.035, 8, 64), new MeshBasicMaterial({ color: RING_COLORS[axis] }));
-    if (axis === 'x') ring.rotation.y = Math.PI / 2;
-    if (axis === 'y') ring.rotation.x = Math.PI / 2;
-    ring.userData.axis = axis;
-    return ring;
-  });
+  readonly rings = turnRings();
+  private readonly chute: ChuteGhost;
 
   constructor(scene: Scene) {
+    this.chute = new ChuteGhost(scene, translucent('#4ade80', 0.55));
     scene.add(this.floor, this.ghost, this.refusal, this.shadow, this.line, ...this.rings);
   }
 
   dispose() {
     this.floor.removeFromParent();
     this.floor.dispose();
+    this.chute.dispose();
     for (const node of [this.ghost, this.refusal, this.shadow, this.line, ...this.rings]) {
       node.removeFromParent();
       node.geometry.dispose();
@@ -55,6 +52,7 @@ export class SpatialStage {
   }
 
   hide() {
+    this.chute.show(null);
     for (const node of [this.floor, this.ghost, this.refusal, this.shadow, this.line, ...this.rings])
       node.visible = false;
   }
@@ -63,8 +61,10 @@ export class SpatialStage {
   update(floorY: number, focus: Solid | null, ghost: { solid: Solid; refused: boolean } | null, gizmo: boolean) {
     this.floor.visible = true;
     this.floor.position.set(0, -floorY, 0);
-    this.ghost.visible = !!ghost && !ghost.refused;
-    this.refusal.visible = !!ghost && ghost.refused;
+    this.chute.show(ghost);
+    const boxed = !!ghost && !ghost.solid.mesh;
+    this.ghost.visible = boxed && !ghost.refused;
+    this.refusal.visible = boxed && ghost.refused;
     if (ghost) place(ghost.refused ? this.refusal : this.ghost, ghost.solid, 0);
     const target = ghost?.solid ?? focus;
     const cue = target ? dropLine(target, floorY) : null;

@@ -1,5 +1,5 @@
-import type { ResultCopy } from '../result-copy.ts';
-import { forms } from './count-text.ts';
+import type { ResultCopy } from '../../result-copy.ts';
+import { forms } from '../count-text.ts';
 
 export const resultCopyC = {
   ja: {

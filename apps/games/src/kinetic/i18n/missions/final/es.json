@@ -154,5 +154,6 @@
   "campaign.-403.hints.2": "Ajusta una rampa a X 375, Y 391, Z -16, guiñada 90°, alabeo 15°. Ejecuta la máquina.",
   "campaign.-404.hints.2": "Ajusta una rampa a X 240, Y 561, Z 84, guiñada 90°, alabeo 15°. Ejecuta la máquina.",
   "campaign.-405.hints.2": "Ajusta una rampa a X 231, Y 501, Z -118, guiñada 30°, alabeo 15°. Ajusta una rampa a X 235, Y 502, Z 120, guiñada -30°, alabeo 15°. Ejecuta la máquina.",
-  "campaign.-406.hints.2": "Ajusta una rampa a X 207, Y 461, Z 137, guiñada 40°, alabeo 15°. Ejecuta la máquina."
+  "campaign.-406.hints.2": "Ajusta una rampa a X 207, Y 461, Z 137, guiñada 40°, alabeo 15°. Ejecuta la máquina.",
+  "campaign.-466.hints.2": "Traza un canal por X 100, Y 200, Z 0 → X 480, Y 270, Z 0 → X 480, Y 350, Z -260. Pon en marcha la máquina."
 }

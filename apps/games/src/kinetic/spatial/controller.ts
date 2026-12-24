@@ -1,3 +1,4 @@
+import { finishChute } from './chute-draw.ts';
 import type { EditorState } from '../state.ts';
 import { drawSpatial } from './draw.ts';
 import { bindSpatialKeys } from './keyboard.ts';
@@ -25,6 +26,7 @@ export function createController(s: EditorState): SpatialController {
       drawSpatial(state, runtime, now, reducedMotion);
     },
     updatePose: updateSpatialPose,
+    finishDrawing: finishChute,
     hide(state) {
       if (!shown) return;
       shown = false;

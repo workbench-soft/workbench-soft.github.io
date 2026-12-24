@@ -5,6 +5,7 @@ import { catapultCopy } from './catapult-copy.ts';
 import { slackHoistCopy } from './slack-hoist-copy.ts';
 import { latchCopy } from './latch-copy.ts';
 import { chainCopy } from './chain-copy.ts';
+import { drawnPathCopy } from './drawn-path-copy.ts';
 import { runnerCopy } from './runner-copy.ts';
 import { RUNNER_PARTS } from '../shared/machine-runner-catalog.ts';
 import { propCopy } from './prop-copy.ts';
@@ -41,6 +42,7 @@ const LOCALIZED: Partial<Record<Kind, NameCopy>> = {
   longCatapult: catapultCopy,
   chainBead: chainCopy,
   heavyChainLink: chainCopy,
+  drawnChute: drawnPathCopy,
   ...Object.fromEntries(Object.keys(RUNNER_PARTS).map((kind) => [kind, runnerCopy])),
   ...Object.fromEntries(Object.keys(FIRE_PARTS).map((kind) => [kind, fireCopy])),
   ...Object.fromEntries(Object.keys(APPLIANCE_PARTS).map((kind) => [kind, applianceCopy])),
@@ -55,6 +57,7 @@ const LOCALIZED: Partial<Record<Kind, NameCopy>> = {
 
 // Library text of kinds whose description lives in a 9-language catalogue.
 const DETAILS: Partial<Record<Kind, NameCopy>> = {
+  drawnChute: (locale) => drawnPathCopy(locale).detail,
   ...Object.fromEntries(
     Object.keys(RUNNER_PARTS).map((kind) => [kind, (locale?: string) => runnerCopy(locale).detail]),
   ),

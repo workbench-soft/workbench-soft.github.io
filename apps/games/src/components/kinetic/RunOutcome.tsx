@@ -1,4 +1,5 @@
-import type { RunOutcome as Model, runOutcomeCopy } from '../../kinetic/run-outcome-model.ts';
+import type { runOutcomeCopy } from '../../kinetic/run-outcome-copy.ts';
+import type { RunOutcome as Model } from '../../kinetic/run-outcome-model.ts';
 import { MissionAttemptStatus } from './MissionAttemptStatus.tsx';
 
 type Props = {

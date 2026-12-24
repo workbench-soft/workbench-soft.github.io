@@ -6,7 +6,7 @@ The internal `shared/spatial-stroke/` compiler is independent of Rapier, Three.j
 
 The mesh compiler sweeps a rectangular beam or open U-channel. It creates one indexed surface in local physics coordinates and rejects triangles that collapse at Float32 precision. Three.js reflects Y and reverses winding; the static Rapier collider uses the same triangle indices and converts px to metres.
 
-The adapters have no production callers yet. The admission helper recompiles proposed strokes with level-owned profile dimensions, verifies each profile's count and integer material allowance, and caps total parts, nodes and generated segments. Live dispatch still requires world-space swept-volume validation, history, protocol and editor integration. The existing planar and spatial blueprint formats remain unchanged. See the [spatial workshop spec](../../../specs/kinetic-studio/15-spatial-workshop.md).
+The drawn chute (`drawnChute`) is the first part built from this compiler. A part stores only `path`, up to 16 local points. `machine-drawn-path.ts` compiles it once per path into a centred mesh, and physics, rendering, picking and overlap checks all read that mesh, in the browser and in the Worker. `drawn-overlap.ts` tests balls and boxes against the mesh exactly. `SPACE_PROTOCOL` 2 asks older clients to update before they join a spatial room. Planar designs refuse a path. The roll, material allowance and stroke admission helpers still have no production callers. See the [spatial workshop spec](../../../specs/kinetic-studio/15-spatial-workshop.md).
 
 ## Kinetic spatial one-way shelf
 

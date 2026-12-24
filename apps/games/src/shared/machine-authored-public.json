@@ -24270,5 +24270,129 @@
         }
       }
     ]
+  },
+  {
+    "title": "Behind the block",
+    "description": "A stone block hides the cup behind a corner. Draw one chute that takes the ball around it.",
+    "hint": "A chute keeps the ball between its rims, so the track itself can turn into the depth.",
+    "difficulty": "Apprentice",
+    "parts": [
+      {
+        "id": "challenge-ball",
+        "kind": "ball",
+        "x": 140,
+        "y": 120,
+        "z": 0,
+        "a": 0
+      }
+    ],
+    "goals": [
+      {
+        "id": "challenge-ball",
+        "kind": "hole",
+        "x": 494,
+        "y": 620,
+        "z": -478
+      }
+    ],
+    "budget": 1,
+    "inventory": {
+      "drawnChute": 1
+    },
+    "terrainVersion": 1,
+    "space": "spatial",
+    "terrain": [
+      {
+        "id": "floor-left",
+        "shape": "box",
+        "material": "stone",
+        "x": 228,
+        "y": 630,
+        "z": -150,
+        "size": {
+          "w": 456,
+          "h": 20,
+          "d": 1100
+        }
+      },
+      {
+        "id": "floor-right",
+        "shape": "box",
+        "material": "stone",
+        "x": 746,
+        "y": 630,
+        "z": -150,
+        "size": {
+          "w": 428,
+          "h": 20,
+          "d": 1100
+        }
+      },
+      {
+        "id": "floor-back",
+        "shape": "box",
+        "material": "stone",
+        "x": 494,
+        "y": 630,
+        "z": -608,
+        "size": {
+          "w": 76,
+          "h": 20,
+          "d": 184
+        }
+      },
+      {
+        "id": "floor-front",
+        "shape": "box",
+        "material": "stone",
+        "x": 494,
+        "y": 630,
+        "z": -20,
+        "size": {
+          "w": 76,
+          "h": 20,
+          "d": 840
+        }
+      },
+      {
+        "id": "stop-z",
+        "shape": "box",
+        "material": "stone",
+        "x": 494,
+        "y": 600,
+        "z": -527,
+        "size": {
+          "w": 160,
+          "h": 80,
+          "d": 22
+        }
+      },
+      {
+        "id": "block",
+        "shape": "box",
+        "material": "stone",
+        "x": 290,
+        "y": 330,
+        "z": -385,
+        "size": {
+          "w": 220,
+          "h": 580,
+          "d": 630
+        }
+      },
+      {
+        "id": "arch",
+        "shape": "box",
+        "material": "stone",
+        "x": 510,
+        "y": 145,
+        "z": -150,
+        "size": {
+          "w": 220,
+          "h": 210,
+          "d": 24
+        }
+      }
+    ]
   }
 ]

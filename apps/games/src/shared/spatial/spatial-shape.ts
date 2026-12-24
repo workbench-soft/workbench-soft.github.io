@@ -6,6 +6,7 @@ import { PPM } from '../machine-physics-bodies.ts';
 import type { Kind } from '../machine.ts';
 import type { RapierApi } from './rapier-load.ts';
 import { spatialDepth } from './spatial-catalog.ts';
+import { strokeCollider } from './stroke-collider.ts';
 import { IDENTITY } from './spatial-pose.ts';
 
 // The planar world counts a contact once its normal impulse passes 0.01 N s per 1/60 s step.
@@ -23,6 +24,7 @@ function areaPerVolume(spec: PartSpec) {
 
 // Spheres stay balls, discs become cylinders, outlines become slabs as deep as the W08 model.
 function outline(R: RapierApi, spec: PartSpec): ColliderDesc[] {
+  if (spec.mesh) return [strokeCollider(R, spec.mesh, spec.friction ?? 0, spec.restitution ?? 0)];
   const proxy = collisionProxy(spec);
   const half = spatialDepth(spec) / (2 * PPM);
   if (proxy.shape === 'circle') {

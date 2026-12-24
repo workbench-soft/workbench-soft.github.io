@@ -154,5 +154,6 @@
   "campaign.-403.hints.2": "Setz eine Rampe auf X 375, Y 391, Z -16, Gieren 90°, Rollen 15°. Starte die Maschine.",
   "campaign.-404.hints.2": "Setz eine Rampe auf X 240, Y 561, Z 84, Gieren 90°, Rollen 15°. Starte die Maschine.",
   "campaign.-405.hints.2": "Setz eine Rampe auf X 231, Y 501, Z -118, Gieren 30°, Rollen 15°. Setz eine Rampe auf X 235, Y 502, Z 120, Gieren -30°, Rollen 15°. Starte die Maschine.",
-  "campaign.-406.hints.2": "Setz eine Rampe auf X 207, Y 461, Z 137, Gieren 40°, Rollen 15°. Starte die Maschine."
+  "campaign.-406.hints.2": "Setz eine Rampe auf X 207, Y 461, Z 137, Gieren 40°, Rollen 15°. Starte die Maschine.",
+  "campaign.-466.hints.2": "Zeichne eine Rinne durch X 100, Y 200, Z 0 → X 480, Y 270, Z 0 → X 480, Y 350, Z -260. Starte die Maschine."
 }

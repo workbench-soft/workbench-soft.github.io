@@ -2,6 +2,7 @@ import type { Part } from '../../shared/machine.ts';
 import { canEditScene } from '../scene-edit-guard.ts';
 import type { EditorState } from '../state.ts';
 import { MAX_VIEW_SCALE, MIN_VIEW_SCALE } from '../viewport-fit.ts';
+import { removeLastPoint } from './chute-draw.ts';
 import { commitPose } from './commit.ts';
 import { spatialKey } from './keys.ts';
 import { isSpatial } from './mode.ts';
@@ -22,6 +23,7 @@ function selectedPart(s: EditorState): Part | undefined {
 
 /** Moves, lifts or turns the selected part; with a library part chosen, Page keys set the build height. */
 export function spatialKeyDown(s: EditorState, e: KeyboardEvent): boolean {
+  if (e.key === 'Backspace' && removeLastPoint(s)) return true;
   const command = spatialKey(e, stepOf(s));
   if (!command || e.ctrlKey || e.metaKey) return false;
   if (s.placement) {

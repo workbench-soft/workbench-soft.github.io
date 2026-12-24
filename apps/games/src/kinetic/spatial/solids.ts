@@ -4,7 +4,7 @@ import { getLevel } from '../../shared/machine-levels.ts';
 import { quatFromAngle, SPATIAL_DEPTH } from '../../shared/machine-space.ts';
 import { resolveTerrain } from '../../shared/machine-terrain-resolve.ts';
 import type { TerrainPiece } from '../../shared/machine-terrain-types.ts';
-import { bodyDepth } from '../gpu-model-geometry.ts';
+import { spatialDepth } from '../../shared/spatial/spatial-catalog.ts';
 import type { EditorState } from '../state.ts';
 import type { Space } from './overlap.ts';
 import type { Solid } from './solid.ts';
@@ -20,8 +20,10 @@ export function partSolid(part: Part): Solid {
   return {
     id: part.id,
     center: [part.x, part.y, part.z ?? 0],
-    half: [spec.w / 2, spec.h / 2, bodyDepth(part.kind) / 2],
+    half: [spec.w / 2, spec.h / 2, spatialDepth(spec) / 2],
     q: part.q ?? quatFromAngle(part.a),
+    mesh: spec.mesh,
+    ball: spec.sphere,
   };
 }
 

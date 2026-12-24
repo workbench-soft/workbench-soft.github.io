@@ -12,7 +12,7 @@ import { CURATED_PHYSICAL_MISSIONS } from './machine-curated-physical.ts';
 import { WALLED_MISSIONS } from './walled/missions.ts';
 import { SPATIAL_MISSIONS } from './spatial-missions/missions.ts';
 import { WORKSHOP_MISSIONS } from './workshop/missions.ts';
-import { WALLED3D_MISSIONS } from './walled3d/missions.ts';
+import { WALLED3D_LATE_MISSIONS, WALLED3D_MISSIONS } from './walled3d/missions.ts';
 import type { CampaignMission } from './machine-curated-types.ts';
 
 export const CURATED_SOURCES = [
@@ -29,6 +29,7 @@ export const CURATED_SOURCES = [
   ...SPATIAL_MISSIONS,
   ...WORKSHOP_MISSIONS,
   ...WALLED3D_MISSIONS,
+  ...WALLED3D_LATE_MISSIONS,
 ];
 
 export async function publishedCampaign(): Promise<CampaignMission[]> {

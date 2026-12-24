@@ -1,5 +1,5 @@
 import { Ray, Vector3 } from 'three';
-import { extents, orientedBox, type Solid } from './solid.ts';
+import { bounds, extents, orientedBox, type Solid } from './solid.ts';
 import type { SpatialView, Vec3 } from './types.ts';
 
 /** Drop line from a part's lowest point to the floor, and the shadow that marks its spot in depth. */
@@ -26,7 +26,8 @@ export function occluders(eye: Vec3, target: Vec3, solids: Iterable<Solid>, skip
   const hit = new Vector3();
   const found: string[] = [];
   for (const solid of solids) {
-    if (skip.has(solid.id)) continue;
+    // A drawn chute is mostly open, so what lies in its channel stays in sight.
+    if (skip.has(solid.id) || solid.mesh) continue;
     const box = orientedBox(solid);
     if (box.containsPoint(from) || (box.intersectRay(ray, hit) && hit.distanceTo(from) < length)) found.push(solid.id);
   }
@@ -68,4 +69,21 @@ export function hiddenByCut(solid: Solid, view: SpatialView, cut: number, range:
   const depth = solid.center[axis] * sign - extents(solid)[axis];
   const plane = range.far + (range.near - range.far) * cut;
   return depth > plane;
+}
+
+const AXIS: Record<Exclude<SpatialView, 'perspective'>, { axis: 0 | 1 | 2; sign: 1 | -1 }> = {
+  front: { axis: 2, sign: 1 },
+  top: { axis: 1, sign: -1 },
+  side: { axis: 0, sign: 1 },
+};
+
+/** Depth range of the scene along the view, for the depth cut slider. */
+export function depthRange(solids: readonly Solid[], view: SpatialView) {
+  if (view === 'perspective' || !solids.length) return { near: 0, far: 0 };
+  const { axis, sign } = AXIS[view];
+  const ends = solids.flatMap((solid) => {
+    const { min, max } = bounds(solid);
+    return [min[axis] * sign, max[axis] * sign];
+  });
+  return { near: Math.max(...ends), far: Math.min(...ends) };
 }

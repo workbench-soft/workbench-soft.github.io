@@ -1,5 +1,6 @@
 import { ballastFixture } from './spatial-ballast-fixture.ts';
 import { mechanismsFixture } from './spatial-mechanisms-fixture.ts';
+import { drawnChuteFixture } from './spatial-drawn-fixture.ts';
 import { winchesFixture } from './spatial-winches-fixture.ts';
 import { poweredRotorFixture, POWERED_ROTOR_CHECKPOINTS } from './spatial-powered-rotor-fixture.ts';
 import { reactionsFixture } from './spatial-reactions-fixture.ts';
@@ -42,5 +43,6 @@ export function determinismReport(): Record<string, string[]> {
     'fixture-mechanisms': fixtureHashes(mechanismsFixture),
     'fixture-reactions': fixtureHashes(reactionsFixture),
     'fixture-winches': fixtureHashes(winchesFixture),
+    'fixture-drawn-chute': fixtureHashes(drawnChuteFixture),
   };
 }

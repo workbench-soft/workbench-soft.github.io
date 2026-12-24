@@ -1,8 +1,8 @@
 import { placementContext, placementUnchanged } from '../placement-context.ts';
-import { placeSpatial } from './commit.ts';
 import type { EditorState } from '../state.ts';
 import { isSpatial } from './mode.ts';
 import { rayAt, updateGhost } from './pick.ts';
+import { placeUnder } from './place-under.ts';
 import { beginPress } from './pointer-begin.ts';
 import { finishSpatialPointer, moveSpatialPointer } from './pointer-motion.ts';
 import type { SpatialRuntime } from './runtime.ts';
@@ -31,8 +31,7 @@ export function bindSpatialPointers(s: EditorState, runtime: SpatialRuntime) {
   const placeAt = (e: PointerEvent) => {
     if (!placementUnchanged(s, tap?.context)) return;
     if (board.ownerDocument.elementFromPoint(e.clientX, e.clientY) !== board) return;
-    const ghost = updateGhost(s, rayAt(s, runtime.aimed(s), e));
-    if (ghost) placeSpatial(s, ghost.center, ghost.q);
+    placeUnder(s, rayAt(s, runtime.aimed(s), e));
   };
   board.addEventListener(
     'pointerdown',
@@ -41,6 +40,7 @@ export function bindSpatialPointers(s: EditorState, runtime: SpatialRuntime) {
       const session = spatialSession(s);
       tap = undefined;
       finishSpatialPointer(s, false);
+      board.focus({ preventScroll: true });
       board.setPointerCapture(e.pointerId);
       if (e.pointerType === 'touch') session.fingers.set(e.pointerId, { x: e.clientX, y: e.clientY });
       if (session.fingers.size < 2) {

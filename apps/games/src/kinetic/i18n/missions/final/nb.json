@@ -154,5 +154,6 @@
   "campaign.-403.hints.2": "Sett en rampe til X 375, Y 391, Z -16, gir 90°, rull 15°. Kjør maskinen.",
   "campaign.-404.hints.2": "Sett en rampe til X 240, Y 561, Z 84, gir 90°, rull 15°. Kjør maskinen.",
   "campaign.-405.hints.2": "Sett en rampe til X 231, Y 501, Z -118, gir 30°, rull 15°. Sett en rampe til X 235, Y 502, Z 120, gir -30°, rull 15°. Kjør maskinen.",
-  "campaign.-406.hints.2": "Sett en rampe til X 207, Y 461, Z 137, gir 40°, rull 15°. Kjør maskinen."
+  "campaign.-406.hints.2": "Sett en rampe til X 207, Y 461, Z 137, gir 40°, rull 15°. Kjør maskinen.",
+  "campaign.-466.hints.2": "Tegn en renne gjennom X 100, Y 200, Z 0 → X 480, Y 270, Z 0 → X 480, Y 350, Z -260. Start maskinen."
 }

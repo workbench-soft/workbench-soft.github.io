@@ -2772,6 +2772,28 @@
     "par": 2
   },
   {
+    "difficulty": "Apprentice",
+    "concepts": ["drawing in depth", "bend", "clearance"],
+    "estimateMinutes": 5,
+    "twist": "The straight line to the cup runs through the block, so one chute has to turn and duck.",
+    "alternatives": ["the chute nudged 4 px along any axis"],
+    "forbidden": ["a straight chute through the block"],
+    "perturbation": {
+      "position": 4,
+      "angle": 0.03
+    },
+    "chapter": 11,
+    "hints": [
+      "A chute keeps the ball between its rims, so the track itself can turn into the depth.",
+      "Lead the chute right past the block, then away from you under the arch, always downhill."
+    ],
+    "id": -466,
+    "version": 1,
+    "title": "Behind the block",
+    "fingerprint": "e9c9005ab14644f60665045b7e21496b7f904462c5a02f0c84e02236fd0a7d7a",
+    "par": 1
+  },
+  {
     "difficulty": "Engineer",
     "concepts": ["tunnel niche", "jump"],
     "estimateMinutes": 5,
