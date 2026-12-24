@@ -188,7 +188,8 @@ stroke of every retouch tool.
       refusing it. If it can't be made safe, it stays refused and the reason is
       recorded here. State: implemented.
       Evidence: `paint-browser-v3-retouch-parity.mjs` passes locally for Clone
-      Stamp, 3 runs of 3 on 2026-12-23. A clear source area stands in for zero
+      Stamp, 3 runs of 3 on 2026-12-23 and once on main `73694708` on 2026-12-24.
+      A clear source area stands in for zero
       strength, since Opacity starts at 1%.
 - [x] R07i: `document-v3-worker-admission.test.ts` fails on a PC with the
       `apps/paint` packages installed. Depends on: none. Cause: the test built a
