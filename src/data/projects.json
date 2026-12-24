@@ -1994,7 +1994,7 @@
   {
     "id": "neurohop",
     "kind": "client",
-    "repo": "neuroigry",
+    "repo": "neurohop",
     "hue": 35,
     "code": "NRG",
     "name": "NeuroHop",
