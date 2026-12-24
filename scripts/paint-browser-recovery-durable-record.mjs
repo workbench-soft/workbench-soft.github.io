@@ -1,8 +1,10 @@
+import assert from 'node:assert/strict';
+
 export async function durableRecord(page, projectId) {
   return page.evaluate(async (projectId) => {
     const { openRecoveryDatabase, runRecoveryTransaction } = await import('/paint/modules/recovery-store.js');
     const db = await openRecoveryDatabase();
-    const id = projectId ?? sessionStorage.getItem('paint-recent-project');
+    const id = projectId ?? sessionStorage.getItem('paint-recent-project') ?? 'not saved yet';
     const encode = async (value) => {
       if (value instanceof Blob) return ['Blob', value.type, [...new Uint8Array(await value.arrayBuffer())]];
       if (value instanceof ArrayBuffer) return ['ArrayBuffer', [...new Uint8Array(value)]];
@@ -22,6 +24,18 @@ export async function durableRecord(page, projectId) {
       db.close();
     }
   }, projectId);
+}
+
+/** Reads the record itself, since the status can still describe the save before this one. */
+export async function savedSteps(page, undo, redo) {
+  let steps;
+  for (let i = 0; i < 80; i++) {
+    const [record] = await durableRecord(page);
+    steps = [record?.undo.length, record?.redo.length];
+    if (steps[0] === undo && steps[1] === redo) return;
+    await page.waitForTimeout(250);
+  }
+  assert.deepEqual(steps, [undo, redo], 'Autosave stores every step');
 }
 
 export async function abortNextRecoveryWrite(page) {
