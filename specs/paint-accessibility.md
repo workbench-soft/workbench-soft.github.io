@@ -11,8 +11,8 @@ Work record for W11 and requirement P21 of the
   borders are too faint and forced colors hide the active tool.
 - **Outcome** the editor works from the keyboard, at 400% zoom and in phone
   portrait and landscape, checked by browser scripts.
-- **Current state** the audit and A01 are done.
-- **Next** A02.
+- **Current state** the audit, A01 and A02 are done.
+- **Next** A03.
 - **Stays open** screen readers, real touch and stylus, and the manual WCAG 2.2
   AA sign-off need a person and devices.
 
@@ -80,7 +80,7 @@ emulation. Each gap below was reproduced.
       is too short for the editor, with a usable canvas and tool strip. The
       header takes at most two rows on phones. Acceptance: at 320x256 each
       control can be reached and seen, and the canvas is at least 120 px high.
-- [ ] A02: Contrast and forced colors. Depends on: none. Field borders use the
+- [x] A02: Contrast and forced colors. Depends on: none. Field borders use the
       shared border token, the canvas ring has two tones, and pressed tools and
       the active layer show in forced colors. Acceptance: measured ratios of 3:1
       and a computed style difference.
@@ -120,3 +120,8 @@ emulation. Each gap below was reproduced.
   640x450, 390x844 and 844x390. With the old styles it fails, since the canvas is
   0 px high at 320x256. At that size the header still takes four rows. The
   two-row limit is checked on the phone sizes only.
+- **A02, 2026-12-24** `scripts/paint-browser-a11y-contrast.mjs` and
+  `scripts/paint-browser-a11y-forced-colors.mjs` pass in Chromium 134 on the
+  compiled and the standalone editor. Each one fails with the old styles, where a
+  field edge measures 1.55:1. The field check covers the property panel and the
+  New, Export and Upscale dialogs. The standalone page has no New dialog.
