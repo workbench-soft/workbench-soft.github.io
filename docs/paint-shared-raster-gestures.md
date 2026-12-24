@@ -3,7 +3,7 @@
 The optional V3 editor capability now enables brush, pencil, eraser,
 rectangle, ellipse, line, arrow and fill on ordinary visible unlocked
 raster layers for authenticated writers. Local selection and navigation
-remain available. Text, retained raster objects, clone, transforms and
+remain available. Text, retained raster objects, transforms and
 structural changes still require separate versioned operation contracts.
 
 At gesture start the editor captures the layer, epoch and revision.
@@ -70,6 +70,11 @@ The source stays on its layer after a stroke, Undo, Redo and a peer edit.
 
 These tools follow the same rules and pass the same room check, one tool at a
 time.
+
+## Clone Stamp
+
+Clone Stamp follows the Healing Brush rules, with its own source. It copies from
+the active layer only. V1 and V2 rooms still require a local project.
 
 ## Liquify Apply
 
