@@ -19,7 +19,8 @@
 }
 
 .studio-layout[data-layout='compact'] .panel-body {
-  & :is(button, summary, select, input:not([type='checkbox'], [type='radio'], [type='range'])) {
+  /* Part buttons share one measured height (equal-part-heights.ts), always above 44px. */
+  & :is(button:not(.part), summary, select, input:not([type='checkbox'], [type='radio'], [type='range'])) {
     min-height: var(--wbs-size-control-minimum);
   }
   & summary {
