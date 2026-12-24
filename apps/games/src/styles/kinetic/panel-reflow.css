@@ -10,7 +10,14 @@
   .studio-layout[data-layout='compact'] .panel-grip {
     display: none;
   }
+  /* The whole panel scrolls here: under a fixed header not one full control would fit. */
+  .studio-layout[data-layout='compact'] > .editor-panel {
+    display: block;
+    overflow: hidden auto;
+  }
   .studio-layout[data-layout='compact'] .panel-body {
+    height: auto;
+    overflow: visible;
     padding: 4px 10px;
   }
   .studio-layout[data-layout='compact'] #notice {
@@ -29,5 +36,9 @@
   }
   .studio-layout[data-layout='compact']:not([data-open-panel='none']) .transport {
     bottom: 4px;
+  }
+  /* A second row would cover Run. The inspector has its own place button, and Escape cancels. */
+  .studio-layout[data-layout='compact']:not([data-open-panel='none']) #quick-placement {
+    display: none;
   }
 }

@@ -10,9 +10,10 @@ export async function accessibilityFixture(page: Page, watch: HistoryWatch, orig
   await openFreeWorkshop(page, origin);
   await fragmentReady(page, watch);
   await emptyFragmentWorkshop(page, [watch]);
+  // Different heights: Align refuses to push one part into another.
   const source = await fragmentPlace(page, [watch], 'manualSwitch', 240, 220);
-  const latch = await fragmentPlace(page, [watch], 'setResetLatch', 400, 220);
-  const ball = await fragmentPlace(page, [watch], 'ball', 560, 320);
+  const latch = await fragmentPlace(page, [watch], 'setResetLatch', 400, 300);
+  const ball = await fragmentPlace(page, [watch], 'ball', 560, 400);
   await fragmentLink(page, [watch], source, latch, 'SET');
   await selectPart(page, ball);
   await openPanel(page, 'library');

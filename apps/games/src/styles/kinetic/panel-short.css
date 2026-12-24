@@ -22,3 +22,14 @@
   height: 64px;
   min-height: var(--wbs-size-control-minimum);
 }
+
+/* The run menu needs the room of the open panel. The panel returns when the menu closes. */
+@media (max-height: 280px) and (max-width: 560px) {
+  .studio-layout[data-layout='compact'][data-dock='short']:not([data-open-panel='none']):has(.run-options[open]) {
+    --compact-dock-height: 0px;
+
+    > .editor-panel {
+      display: none;
+    }
+  }
+}

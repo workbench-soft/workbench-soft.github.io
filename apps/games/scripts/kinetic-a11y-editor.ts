@@ -20,7 +20,9 @@ export async function accessibleEditor(
   label: string,
 ) {
   const targets: Record<string, unknown> = {};
-  for (const id of ['toggle-library', 'toggle-inspector', 'play', 'pause', 'reset'])
+  // Compact layouts have one Run button, which turns into Pause while the machine runs.
+  const transport = (await page.locator('#pause').count()) ? ['play', 'pause', 'reset'] : ['play', 'reset'];
+  for (const id of ['toggle-library', 'toggle-inspector', ...transport])
     targets[id] = await accessibleTarget(page, '#' + id, 44);
   await nativeOpenPanel(page, 'inspector');
   await nativeAccessibleEditing(page, watch, ids.ball);

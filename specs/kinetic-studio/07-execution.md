@@ -113,17 +113,22 @@ N08 (соревнование). Все четыре режима входят в
       прослушивание звука.
 - [ ] A01: автоматизированные проверки и ручной WCAG checklist,
       screen reader/keyboard/contrast/reflow; критические flows доступны.
-      Автоматические проверки в CI. **Осталось:** NVDA,
+      Автоматические проверки в CI. Масштаб 100, 200 и 400%, контраст,
+      forced colors и работа с клавиатуры пройдены 2026-12-24 в Chromium.
+      **Осталось:** NVDA,
       VoiceOver, TalkBack и вычитка переводов носителями.
 - [ ] N01–N08/S01–S02: authority, rights, recovery, idempotency,
       undo/history, all four multiplayer modes, storage migrations,
       import/export, abuse protection.
-      Правила четырёх режимов и восстановление проверены
-      на локальном Worker. **Осталось:** 2, 4 и 12 игроков в рабочих комнатах.
+      Правила четырёх режимов проверены на локальном Worker. В рабочих
+      комнатах 2, 4 и 12 игроков переподключаются во время прогона, пауза
+      сохраняется ([прогон](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/51611537271), `06878dff`).
+      **Осталось:** полная партия в каждом режиме с людьми.
 - [ ] PRG01–PRG05: durable room/profile state, command receipts, reconnect,
       physics checkpoints, eligible participant credit, recovery UX and
       independent restart/fault/load acceptance for all four modes.
-      **Осталось:** перезапуск и нагрузка в рабочих комнатах.
+      Повторное открытие пустой комнаты и пауза проверены в рабочей версии
+      2026-12-24. **Осталось:** длительная нагрузка.
 - [ ] E01–E04: maintainable architecture, <=100-line target,
       measured performance budgets, no unbounded loops/resources,
       reference device/network reports.
