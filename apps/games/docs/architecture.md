@@ -30,7 +30,7 @@ A part with `massOffsetX` keeps its mass and centroidal inertia and shifts its c
 
 ## Kinetic spatial mechanisms
 
-`spatial-mechanisms.ts` runs latches, cycling slides, air forces and strike marks once a tick, after signals and before the solver step. Their direction and trigger memory live in the running world, not in a snapshot. Recovery replays the run from its start. Tests turn each planar machine a quarter turn into depth and compare both engines. [W16](../../../specs/kinetic-studio/14-spatial-3d.md)
+`spatial-mechanisms.ts` runs latches, cycling slides, air forces and strike marks once a tick, after signals and before the solver step. Their direction and trigger memory live in the running world, not in a snapshot. Recovery replays the run from its start. Impacts and bumped motors read the contact impulses of the previous step. Tests turn each planar machine a quarter turn into depth and compare both engines. [W16](../../../specs/kinetic-studio/14-spatial-3d.md)
 
 ## Kinetic spatial rocker sensors
 

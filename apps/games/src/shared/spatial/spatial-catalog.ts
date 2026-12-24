@@ -13,18 +13,15 @@ export type SpatialIssue = { part: string; reason: PlannedReason } | { link: str
 /** Physical joints and the shared signal graph. */
 const READY_LINKS = new Set<Link['type']>([undefined, 'weld', 'rope', 'wire', 'gear', 'belt']);
 
-// Pipes and containers are plain shapes. The other props act on what they touch.
-const activeProp = ({ prop }: PartSpec) =>
-  !!prop && (prop.mode === 'fragile' || prop.mode === 'scatter' || (prop.mode === 'ball' && !!prop.boost));
+// Motors and mixers are plain rotors, and a treadmill only matters under a running toy.
 const activeDevice = ({ runner, appliance }: PartSpec) =>
-  (!!runner && runner.mode !== 'generator') ||
-  (!!appliance && appliance.mode !== 'motor' && appliance.mode !== 'mixer');
+  runner?.mode === 'treadmill' || (!!appliance && appliance.mode !== 'motor' && appliance.mode !== 'mixer');
 
 export function spatialSupport(kind: Kind): SpatialSupport {
   const spec = PARTS[kind];
   const planned = PLANNED.find(([key]) => spec[key] !== undefined && spec[key] !== false);
   if (planned) return { state: 'planned', reason: planned[1] };
-  return activeProp(spec) || activeDevice(spec) ? { state: 'planned', reason: 'device' } : { state: 'ready' };
+  return activeDevice(spec) ? { state: 'planned', reason: 'device' } : { state: 'ready' };
 }
 
 export function spatialShape(spec: PartSpec): SpatialShape {
