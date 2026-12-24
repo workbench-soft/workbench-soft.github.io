@@ -5,6 +5,7 @@ const sizes = [
   { name: '400% zoom of a wide, short window', width: 480, height: 180 },
   { name: '200% zoom', width: 640, height: 450 },
   { name: 'phone portrait', width: 390, height: 844, touch: true },
+  { name: 'small phone portrait', width: 360, height: 780, touch: true },
   { name: 'phone landscape', width: 844, height: 390, touch: true },
 ];
 

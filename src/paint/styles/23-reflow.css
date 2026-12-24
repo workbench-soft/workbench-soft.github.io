@@ -4,6 +4,21 @@
     flex: 0 1 auto;
   }
 }
+/* Long labels wrap inside their button, so a narrow phone or a wide font keeps two rows. */
+@media (min-width: 351px) and (max-width: 580px) {
+  .shared-room-controls {
+    flex: 1 1 calc(100% - 130px);
+  }
+  .shared-room-controls > .commands {
+    flex-wrap: nowrap;
+  }
+  .shared-room-controls > .commands button {
+    min-width: 0;
+    padding-inline: 8px;
+    line-height: 1.2;
+    white-space: normal;
+  }
+}
 /* At 400% zoom the window is too short for the editor, so the page scrolls around it. */
 @media (max-height: 340px), (max-width: 580px) and (max-height: 560px) {
   :root {

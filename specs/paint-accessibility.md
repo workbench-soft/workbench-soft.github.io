@@ -119,7 +119,9 @@ emulation. Each gap below was reproduced.
   134 on the compiled and the standalone editor. It covers 320x256, 480x180,
   640x450, 390x844 and 844x390. With the old styles it fails, since the canvas is
   0 px high at 320x256. At that size the header still takes four rows. The
-  two-row limit is checked on the phone sizes only.
+  two-row limit is checked on the phone sizes only. The first version still took
+  three rows at 360 px and with the wider fonts of Linux, where main failed. The
+  labels now wrap inside their buttons, and the check covers 360x780.
 - **A02, 2026-12-24** `scripts/paint-browser-a11y-contrast.mjs` and
   `scripts/paint-browser-a11y-forced-colors.mjs` pass in Chromium 134 on the
   compiled and the standalone editor. Each one fails with the old styles, where a
