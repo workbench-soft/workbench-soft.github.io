@@ -2186,6 +2186,26 @@
               "Hver Suno-sang har en mappe med opptakene, teksten og omslaget. Én spiller spiller hvilket som helst opptak. Sangsiden viser stegene Opptak, Tekst, Bilder og video og Utgivelse, og merker det neste. Jobber viser stegene sine og tiden som er igjen. MP3 Upscaler er innebygd i opptakene: gjenoppretting og opprydding av flere opptak, mastring, referanselyd, jevnt tempo, fremdrift og stopp, FLAC- og MP3-eksport og A/B-spiller."
             ],
             [
+              "Én app, tre faner",
+              "Én side samler sangkatalogen, båndet med fliser og videotemaene i tre faner. En kjøring viser steg og fremdrift i fanen sin, og bare én går om gangen."
+            ],
+            [
+              "Oppdater og sorter",
+              "Oppdater laster den åpne fanen på nytt der du er. Sanger og album filtreres etter artist og sorteres etter navn eller siste endring, og album også etter antall sanger. Sporene i et album beholder rekkefølgen."
+            ],
+            [
+              "Avstem sangtekster",
+              "Katalogen sammenligner de lagrede tekstene med det Suno sang, og viser sangene som er ulike. Du velger sangene, og hver av dem får 2 nye covere med den gjeldende teksten. Sammenligningen koster ingen kreditter."
+            ],
+            [
+              "Tømmerhogger",
+              "To kutt tar et klipp ut av en sang. Du drar i merkene, hører på midten og laster den ned som en WAV-fil. Originalen forblir som den var."
+            ],
+            [
+              "Start katalogen og båndet",
+              "Én snarvei starter serveren bak katalogen og båndet. Hvis serveren stopper, starter en åpen side den igjen uten å gjenta en jobb."
+            ],
+            [
               "Album og refrengvideoen",
               "Et album har sangene i rekkefølge, en beskrivelse og egne bilder. Videoen klipper ut refrenget i hver sang og setter dem sammen med overganger og kapitler."
             ],

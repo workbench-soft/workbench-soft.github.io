@@ -2368,6 +2368,26 @@
               "Chaque chanson Suno a son dossier avec ses prises, ses paroles et sa couverture. Un seul lecteur joue n'importe quelle prise. La page d'une chanson montre ses étapes, Prises, Paroles, Visuels et vidéo, Sortie, et marque la suivante. Les tâches montrent leurs étapes et le temps restant. MP3 Upscaler est intégré aux prises : restauration et nettoyage par lots, mastering, référence sonore, tempo régulier, progression et arrêt, exports FLAC et MP3 et lecteur A/B."
             ],
             [
+              "Une application, trois onglets",
+              "Une seule page réunit le catalogue de chansons, la chaîne de tuiles et les thèmes vidéo dans trois onglets. Chaque traitement montre ses étapes et sa progression dans son onglet, un seul à la fois."
+            ],
+            [
+              "Actualiser et trier",
+              "Actualiser recharge l'onglet ouvert sur place. Les chansons et les albums se filtrent par artiste et se trient par nom ou dernière modification, et les albums aussi par nombre de chansons. Les pistes d'un album gardent leur ordre."
+            ],
+            [
+              "Rapprocher les paroles",
+              "Le catalogue compare les paroles enregistrées avec ce que Suno a chanté et liste les chansons qui diffèrent. La personne choisit les chansons, et chacune reçoit 2 nouvelles reprises avec les paroles actuelles. La comparaison ne coûte aucun crédit."
+            ],
+            [
+              "Bûcheron",
+              "Deux coupes sortent un extrait d'une chanson. La personne déplace les repères, écoute le milieu et le télécharge en fichier WAV. L'original reste intact."
+            ],
+            [
+              "Démarrer le catalogue et la chaîne",
+              "Un raccourci démarre le serveur du catalogue et de la chaîne de tuiles. Si le serveur s'arrête, une page ouverte le relance sans répéter de tâche."
+            ],
+            [
               "Albums et la vidéo des refrains",
               "Un album a ses chansons dans l'ordre, une description et ses propres visuels. La vidéo coupe le refrain de chaque chanson et les enchaîne en fondu, avec des chapitres."
             ],
