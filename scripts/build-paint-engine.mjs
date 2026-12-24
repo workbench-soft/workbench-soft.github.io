@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { syncPaintCorrectionRenderer } from './build-paint-correction-renderer.mjs';
 import { syncPaintV3Editor } from './build-paint-shared-v3-editor.mjs';
 import { syncPaintUpscaleWorker } from './build-paint-upscale-worker.mjs';
+import { unusedIdbFeatures } from './paint-engine-idb-plugin.mjs';
 import { paintEngineModules } from './paint-engine-modules.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -41,7 +42,7 @@ export async function buildPaintEngine({ plugins = [] } = {}) {
     legalComments: 'eof',
     write: false,
     metafile: true,
-    plugins: [...plugins, canonicalPaintModules],
+    plugins: [...plugins, canonicalPaintModules, unusedIdbFeatures],
   });
   const code = '// Generated from src/paint/editor/index.ts. Run pnpm paint:engine.\n' + result.outputFiles[0].text;
   const imports = Object.values(result.metafile.outputs).flatMap((output) => output.imports);

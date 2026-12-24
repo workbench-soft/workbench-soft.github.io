@@ -20,7 +20,7 @@ export function bindAdvancedSettings(target, commands = {}) {
     if (!current || Object.keys(patch).every((key) => current[key] === patch[key])) return;
     state[id] = { ...current, ...patch };
     const input = reactOwned || fromInput ? null : target.getElementById(id);
-    if (input && !input.hasAttribute('data-paint-react')) applyAdvancedField(input, patch);
+    if (input) applyAdvancedField(input, patch);
     for (const listener of listeners) listener(id, state[id]);
     if (fromInput) commands[id]?.(state[id].value);
   }

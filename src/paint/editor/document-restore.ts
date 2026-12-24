@@ -16,11 +16,13 @@ import { restoreDocument } from '../engine/document-lifecycle.js';
 import type { DocumentSnapshot } from './types.js';
 
 export function resetCloneState() {
-  input.source = null;
+  input.sources = {};
   input.sampling = false;
 }
 
 export function restore(state: DocumentSnapshot, prepared?: HTMLCanvasElement) {
+  const { width, height } = surfaces.image;
+  const layer = model.layers?.find((item) => item.id === model.activeId)?.layerKey;
   restoreDocument(state, {
     size: () => surfaces.image,
     resize: resizeSurfaces,
@@ -41,7 +43,10 @@ export function restore(state: DocumentSnapshot, prepared?: HTMLCanvasElement) {
       model.activeId = id;
       bindActive();
     },
-    resetClone: resetCloneState,
+    resetClone() {
+      // Undo and a cancelled stroke keep the picked source on the same layer.
+      if (width !== state.width || height !== state.height || layer !== activeLayer().layerKey) resetCloneState();
+    },
     updateGuide,
     renderDocument: prepared ? () => publishCorrectionDisplay(prepared) : renderDocument,
     renderLayers,

@@ -1,6 +1,7 @@
 import { isRetouchKind, type RetouchPoint } from '../engine/retouch-stroke.js';
 import { createCorrectionLoader } from '../engine/color-correction-loader.js';
 import type { DrawingGesture } from './gesture-types.js';
+import { advancedValue } from './advanced-values.js';
 import { input } from './state-input.js';
 import { model } from './state-model.js';
 import { surfaces } from './state-surfaces.js';
@@ -39,7 +40,13 @@ export function prepareRetouchTool(kind: string) {
 export function applyRetouchStroke(g: DrawingGesture, from: RetouchPoint, to: RetouchPoint) {
   if (!isRetouchKind(g.kind) || !runtime) return null;
   if (!g.retouch) {
-    g.retouch = runtime.createRetouchSession(g, from, model.ctx, input.selected ? surfaces.mc : undefined);
+    g.retouch = runtime.createRetouchSession(
+      g,
+      from,
+      model.ctx,
+      input.selected ? surfaces.mc : undefined,
+      advancedValue('retouchTone'),
+    );
     return g.retouch.initialRegion ?? null;
   }
   return g.retouch.move(to);

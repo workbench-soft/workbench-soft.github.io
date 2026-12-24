@@ -68,11 +68,13 @@ describe('Paint R04 healing brush', () => {
 
   it('reads a bounded aligned source and never writes to it', () => {
     const target = testRaster(wrinkle);
-    const source = testRaster(donorBase);
+    // The editor passes the layer as it was before the stroke, so it holds the donor and the target.
+    const source = testRaster((x, y) => (x < 22 ? donorBase(x, y) : wrinkle(x, y)));
     const original = source.data.slice();
     expect(applyHealingRasterDab(target, source, dab, { x: -29, y: 0 })).not.toBeNull();
     expect(target.at(32, 16)[0]).toBeGreaterThan(140);
-    expect(source.maxRead).toBeLessThan(1000);
+    // One brush and halo, 33 px wide, clipped by the 32 px raster height.
+    expect(source.maxRead).toBeLessThanOrEqual(33 * 32);
     expect(source.writes).toBe(0);
     expect(source.data).toEqual(original);
   });

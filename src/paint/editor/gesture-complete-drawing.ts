@@ -4,6 +4,7 @@ import { input } from './state-input.js';
 import { shared } from './state-shared.js';
 import { surfaces } from './state-surfaces.js';
 import { applySelection, selectionFeatherRadius } from './selection-state.js';
+import { toolValue } from './tool-settings.js';
 import { restore } from './document-restore.js';
 import { remember } from './document-reset.js';
 import { renderLayers } from './layer-presentation.js';
@@ -26,6 +27,7 @@ export function completeDrawGesture(g: EditorGesture, cancel: boolean) {
       g.commitRegion = unionRegion(g.commitRegion, region);
       renderDocument(region);
     }
+    if (g.kind === 'healing' && input.source) input.source.offset = toolValue('aligned') ? g.offset : undefined;
   }
   finishDrawingGesture(g, cancel || (isRetouchKind(g.kind) && !g.commitRegion), input.selections.has(g.kind), {
     applySelection(g) {

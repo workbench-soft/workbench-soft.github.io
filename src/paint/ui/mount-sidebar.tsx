@@ -32,6 +32,10 @@ function mount(ports: Ports) {
     ports.advanced.subscribe((id, value) => stores.advanced.setState({ [id]: value })),
     ports.actions.subscribe((id, value) => stores.actions.setState({ [id]: value })),
   ];
+  // From here the ports stop writing to native controls, which the root replaces.
+  ports.tool.claimReact?.();
+  ports.advanced.claimReact?.();
+  ports.actions.claimReact?.();
   const root = createRoot(host);
   host.setAttribute('data-paint-react', '');
   flushSync(() =>
@@ -53,9 +57,6 @@ function mount(ports: Ports) {
       </>,
     ),
   );
-  ports.tool.claimReact?.();
-  ports.advanced.claimReact?.();
-  ports.actions.claimReact?.();
   ports.list.claimReact?.();
   ports.controls.claimReact?.();
   if (focused) document.getElementById(focused)?.focus({ preventScroll: true });
@@ -68,7 +69,7 @@ function mount(ports: Ports) {
 }
 
 export function installSidebar() {
-  return connectPaintPorts<Ports>(
+  return connectPaintPorts(
     document,
     window,
     {

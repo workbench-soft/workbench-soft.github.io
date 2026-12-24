@@ -47,6 +47,17 @@ describe('Paint project opening', () => {
     expect(ports.say).toHaveBeenCalledWith('Recent project opened with its edit history.');
   });
 
+  it('continues a damaged record as a new project and leaves the record alone', async () => {
+    const { ports, loaded, calls } = projectOpeningFixture();
+    ports.load.mockResolvedValueOnce({ ...loaded, record: { name: 'Ink', baseline: {} }, damaged: true });
+    expect(await openLayeredProject(null, 'draft-id', ports)).toBe(true);
+    expect(ports.setName).toHaveBeenCalledWith('Ink (2)');
+    expect(ports.setDraftId).not.toHaveBeenCalled();
+    expect(ports.checkpoint).not.toHaveBeenCalled();
+    expect(calls.indexOf('damaged')).toBeGreaterThan(calls.indexOf('say'));
+    expect(calls.at(-1)).toBe('schedule');
+  });
+
   it('leaves legacy drafts uncheckpointed so their new original will be persisted', async () => {
     const { ports, loaded } = projectOpeningFixture();
     loaded.record = {};

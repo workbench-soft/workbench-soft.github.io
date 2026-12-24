@@ -1,5 +1,6 @@
 import { registerPaintPort } from '../../../public/paint/modules/paint-port-registry.js';
 import * as Dialog from '@radix-ui/react-dialog';
+import { PaintModalContent } from './PaintModalContent';
 import { useEffect, useRef, useState } from 'react';
 import { EditorFormFields } from './EditorFormFields';
 import type { EditorFormRequest, FormValues } from './editor-form-types';
@@ -41,9 +42,8 @@ export function EditorFormDialog() {
         {form && (
           <>
             <Dialog.Overlay className="paint-modal-overlay" />
-            <Dialog.Content
+            <PaintModalContent
               className="paint-modal-content"
-              data-paint-modal=""
               onCloseAutoFocus={(event) => {
                 event.preventDefault();
                 if (trigger.current?.isConnected) trigger.current.focus({ preventScroll: true });
@@ -75,7 +75,7 @@ export function EditorFormDialog() {
                   </button>
                 </div>
               </form>
-            </Dialog.Content>
+            </PaintModalContent>
           </>
         )}
       </Dialog.Portal>

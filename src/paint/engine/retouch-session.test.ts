@@ -17,6 +17,19 @@ describe('Paint lazy retouch session', () => {
     expect(session.move({ x: 50.5, y: 16.5 })).toBeNull();
   });
 
+  it('limits an exposure stroke to the chosen tones', () => {
+    const gesture = { kind: 'burn', width: 8, feather: 0, strength: 1 };
+    const point = { x: 30.5, y: 16.5 };
+    for (const [tone, changes] of [
+      ['shadows', true],
+      ['highlights', false],
+    ] as const) {
+      const raster = testRaster(() => [45, 45, 45, 255]);
+      createRetouchSession(gesture, point, raster, undefined, tone).finish();
+      expect(raster.at(30, 16)[0] < 45).toBe(changes);
+    }
+  });
+
   it('keeps the standalone session in sync with its canonical source', () => {
     const source = readFileSync(new URL('./retouch-session.ts', import.meta.url), 'utf8');
     const runtime = readFileSync(new URL('../../../public/paint/modules/retouch-session.js', import.meta.url), 'utf8');

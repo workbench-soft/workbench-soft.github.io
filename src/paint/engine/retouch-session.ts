@@ -2,7 +2,7 @@ import { applyHealingRasterDab } from './healing-raster-dab.js';
 import { applyRetouchRasterDab } from './retouch-raster-dab.js';
 import { applySpotHealingDab, spotHealingContext } from './spot-healing.js';
 import { applySmoothingDab } from './retouch-smoothing.js';
-import { applyExposureDab } from './retouch-exposure.js';
+import { applyExposureDab, type Tone } from './retouch-exposure.js';
 import { createSmudgeStroke } from './smudge-stroke.js';
 import { createRetouchStroke, type RetouchPoint, type RetouchSession } from './retouch-stroke.js';
 import type { RetouchPatch } from './retouch-footprint.js';
@@ -22,6 +22,7 @@ export function createRetouchSession<P extends RetouchPatch>(
   start: RetouchPoint,
   ctx: SmudgeRaster<P>,
   mask?: SmudgeMask,
+  tone = 'all',
 ): RetouchSession {
   const brush = (point: RetouchPoint) => ({
     x: point.x,
@@ -50,7 +51,7 @@ export function createRetouchSession<P extends RetouchPatch>(
     return createRetouchStroke(start, g.width, (point) =>
       applyRetouchRasterDab(
         ctx,
-        { ...brush(point), ev: g.strength * (g.kind === 'dodge' ? 0.6 : -0.6), tone: 'all' },
+        { ...brush(point), ev: g.strength * (g.kind === 'dodge' ? 0.6 : -0.6), tone: tone as Tone },
         0,
         applyExposureDab,
         mask,

@@ -2,8 +2,15 @@
 
 ## Unreleased
 
+- **Paint recovery:** a project with a damaged Undo or Redo step opens with its artwork and each readable step. The damaged project stays in Recent. Before, it could not be opened.
+- **Paint in two tabs:** a project open in two tabs keeps both results. The second tab saves its work as a separate copy and says so. Before, the last save replaced the other tab's work.
+- **Paint project files:** a save fails with an error and keeps the project unsaved when the browser cannot encode a layer. Before, Paint wrote a broken file and reported success.
 - **Engineering:** a localized catalog shows where the studio uses each technology, why it fits and what alternatives could serve the same job.
 
+- **Paint healing tone:** a Healing brush stroke matches the skin as it was before the stroke. Before, a full-strength stroke could leave a patch brighter than the skin around it.
+- **Paint healing source:** Healing brush and Clone stamp each keep their own source, and Undo no longer clears it. Aligned keeps the Healing brush offset from stroke to stroke.
+- **Paint exact colors:** drawing, filling and moving translucent artwork keeps the same colors after Undo and Redo in Chrome, Edge and Firefox.
+- **Paint tonal range:** Dodge and Burn have a Range setting that limits a stroke to shadows, midtones or highlights. All tones stays the default.
 - **Paint guides:** each of the 9 Paint guides has a Retouch section that explains the tools, their sliders and how to pick a source.
 - **Paint healing source:** Healing brush picks its source with Set anchor or a tap, like Clone stamp. Before, it could not get a source and every stroke failed.
 - **Paint retouch settings:** retouch tools show Size, Strength and Feather. Strength starts at 50%, and 0% leaves the image unchanged.

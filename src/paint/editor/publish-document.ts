@@ -2,7 +2,6 @@ import { model } from './state-model.js';
 import { recovery } from './state-recovery.js';
 import { ui } from './state-ui.js';
 import { newImage, openFile } from './file-import.js';
-import { requiredElement } from './dom.js';
 import { redo, undo } from './document-restore.js';
 import { initializeColorCorrectionPort } from './color-correction-port.js';
 import { layerControlState } from './layer-presentation.js';
@@ -14,7 +13,6 @@ export function initializePublishDocument() {
     document,
     {
       newImage,
-      openPicker: () => requiredElement('file', HTMLInputElement).click(),
       openFile,
       toggleRecent: recovery.recentPanel.toggle,
       isRecentOpen: recovery.recentPanel.isOpen,

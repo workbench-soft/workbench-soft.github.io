@@ -19,6 +19,7 @@ runs they cite. Use these continuation points for the current queue.
 - **W01 / P01–P04:** Continue from the React shell and typed command evidence.
   Verify direct ownership of remaining UI state and actions, compiled artifact
   parity, and interaction regressions before retiring fallback paths under W02.
+  The audit and task IDs U01-U08 are in [React ownership](../specs/paint-react-ownership.md).
 - **W02 / P02/P19:** Run the compiled build on physical Windows before and
   after a disconnected cold restart. Record project recovery, import/export,
   keyboard interaction and model-cache behavior before removing the fallback.
@@ -417,6 +418,8 @@ Merged [#812](https://github.com/workbench-soft/workbench-soft.github.io/pull/81
 
 - P10.2/P04.3 implementation slice (2026-12-05): [bounded project and recovery PNG admission](paint-project-raster-admission.md) validates encoded sizes, PNG headers and expected dimensions before native image decoding or snapshot layer allocation, including retained original rasters. Portable version-one files, recovery Blobs and existing history identities keep their formats. After integrating current main at `ad6ab24`, local verification passed 2,332 tests across 351 files, lint/format, Astro and strict TypeScript checks, and full-site/Paint-only builds. The complete browser/axe suite passed in standalone, published React and externally disconnected local React modes on Chromium 134.0.6998.35 before the latest main integration; combined temporary-tool/admission/feedback checks pass in all three modes afterward, with the final full hosted matrix linked in the PR. The new regression rejects six corrupt/mismatched candidates before native decode while retaining exact artwork, layer identities and Undo/Redo. Real keyboard opening, loading, repeated errors, cancellation and visible focus also pass. [Measured cache reuse and cooperative validation](paint-project-raster-performance.md) keep large-image checks responsive with no new startup requests. Source/runtime parity and the 100-line module gate pass. Implementation and release evidence are tracked in [PR #833](https://github.com/workbench-soft/workbench-soft.github.io/pull/833); P10 remains partial.
 
+- W03 task list, measured gaps and evidence: [exact raster work](../specs/paint-exact-raster.md).
+- W04 task list, reproduced gaps and evidence: [local project recovery](../specs/paint-project-recovery.md).
 - P10.1: Preserve project format and IndexedDB/idb schema compatibility; version/migrate older projects, save atomically, maintain recent projects and autosave coalescing, protect dirty edits and recover after crash/restart.
 - P10.1a (partial, merged in #441 and #455; reload regression passed in browser CI): Recovery preference is an explicit engine value, not a checkbox read during autosave or dirty-state checks. React advanced controls send typed values; native controls retain the same commands. Verify preference persistence on reload and preserve existing project data.
 - P10.2: Test quota/failed writes, corrupt/missing assets, cleanup of unused data, explicit export/import and fallback without data loss; preserve layers, text, original object pixels and metadata.
@@ -514,6 +517,7 @@ See [React cutover verification and Windows acceptance](paint-react-cutover.md) 
 
 ### P21 — UX and accessibility (P1; partial, audit and repair)
 
+- W11: the audit and task IDs A01-A09 are in [Paint accessibility](../specs/paint-accessibility.md).
 - P21.1: Apply relevant WCAG 2.2 AA requirements: names/roles/status announcements, keyboard order/shortcuts, focus return/traps, contrast, zoom/reflow, reduced motion and error recovery.
 - P21.2: Desktop/mobile/touch/stylus layout, no horizontal overflow or inaccessible controls, consistent icons/tooltips, smooth viewport movement, clear loading/progress/cancellation, accessible collaboration roles and presence.
 - P21.3: Playwright and axe-core plus manual keyboard, screen-reader and physical-device checks. Document gaps rather than claiming conformance from automated scans alone.

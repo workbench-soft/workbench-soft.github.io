@@ -55,6 +55,23 @@ describe('Paint project history loading', () => {
     await expect(loadProjectHistory(null, 'draft', ports)).rejects.toThrow('Invalid project');
   });
 
+  it.each([
+    ['original', { past: 25, next: 1, baseline: 'current' }],
+    ['undo29', { past: 24, next: 1, baseline: 'original' }],
+    ['redo', { past: 25, next: 0, baseline: 'original' }],
+  ])('opens intact artwork when %s is unreadable', async (broken, expected) => {
+    const ports = fixture();
+    ports.decode.mockImplementation(async (project) => {
+      if (project === broken) throw new Error('Invalid PNG');
+      return { project };
+    });
+    const result = await loadProjectHistory(null, 'draft', ports);
+    expect(result.damaged).toBe(true);
+    expect(result.current).toEqual({ project: 'current' });
+    expect(result.baseline).toEqual({ project: expected.baseline });
+    expect([result.past.length, result.next.length]).toEqual([expected.past, expected.next]);
+  });
+
   it('keeps standalone runtime synchronized with TypeScript', () => {
     const source = readFileSync(new URL('./engine/project-history-loader.ts', import.meta.url), 'utf8');
     const runtime = readFileSync(

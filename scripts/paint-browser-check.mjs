@@ -13,8 +13,11 @@ import { verifyLargePortraitPhoto } from './paint-browser-large-photo-portrait.m
 import { createPaintAudit } from './paint-browser-quality-audit.mjs';
 import { verifyPaintFunctionalChecks } from './paint-browser-functional-checks.mjs';
 import { verifyPaintInteractionChecks } from './paint-browser-interaction-checks.mjs';
+import { verifyFilePickers } from './paint-browser-file-pickers.mjs';
+import { verifyModalShortcuts } from './paint-browser-modal-shortcuts.mjs';
 import { verifyViewportMotion } from './paint-browser-viewport.mjs';
 import { verifyOfflineColdRestart } from './paint-browser-offline-cold-restart.mjs';
+import { verifyLocalRecovery } from './paint-browser-recovery-check.mjs';
 import { verifyLiquifyRasterHistory } from './paint-browser-liquify.mjs';
 import { verifyLiquifyPreparedPatch } from './paint-browser-liquify-prepared-patch.mjs';
 import { verifyLiquifyPreviewDom } from './paint-browser-liquify-dom.mjs';
@@ -32,6 +35,7 @@ import { verifySpotHealing } from './paint-browser-spot-healing.mjs';
 import { verifyRetouchHealingSource } from './paint-browser-retouch-healing.mjs';
 import { verifyHealingTone } from './paint-browser-healing-tone.mjs';
 import { verifyRetouchAcceptance } from './paint-browser-retouch-acceptance.mjs';
+import { verifyRetouchTools } from './paint-browser-retouch-tools.mjs';
 
 const require = createRequire(join(process.env.PAINT_BROWSER_TOOLS, 'package.json'));
 const { chromium } = require('playwright');
@@ -62,13 +66,16 @@ try {
     await verifyRetouchHealingSource(browser, url);
     await verifyHealingTone(browser, url);
     await verifyRetouchAcceptance(browser, url, axe);
+    await verifyRetouchTools(browser, url);
     await verifyLiquifyApplyGuards(browser, url);
+    await verifyModalShortcuts(browser, url);
   }
   await verifyRecentClipboard(browser, url);
   await verifyFileDrop(browser, url);
   await verifyLargePhoto(browser, url);
   await verifyLargePortraitPhoto(browser, url);
   await verifyPhotoDropZone(browser, url);
+  await verifyFilePickers(browser, url);
   const audit = await createPaintAudit(page, axe);
   await verifyPaintFunctionalChecks({ browser, url, page, axe, audit });
   await verifyPaintInteractionChecks(page, audit);
@@ -80,4 +87,5 @@ try {
   server.close();
 }
 if (offline) await verifyOfflineColdRestart(chromium);
+if (offline) await verifyLocalRecovery(chromium);
 console.log('Paint browser checks passed');

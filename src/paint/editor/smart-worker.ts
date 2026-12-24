@@ -1,7 +1,8 @@
+import { createModuleWorker } from './module-worker.js';
 import type { SmartWorker } from '../engine/smart-selection-session-types.js';
 
 export function createSmartWorker(): SmartWorker {
-  const worker = new Worker(new URL('./smart-selection-worker.js', location.href), { type: 'module' });
+  const worker = createModuleWorker('smart-selection-worker');
   const adapter: SmartWorker = {
     onmessage: null,
     onerror: null,

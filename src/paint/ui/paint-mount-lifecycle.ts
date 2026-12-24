@@ -1,4 +1,5 @@
 import { awaitPaintPort } from '../../../public/paint/modules/paint-port-registry.js';
+import type { PaintPortName, PaintPorts } from '../engine/paint-port-types';
 
 type Dispose = () => void;
 
@@ -58,12 +59,19 @@ export function onPaintPageExit(lifetime: EventTarget, dispose: Dispose): Dispos
   return stop;
 }
 
+// The registry stores any object; this view of it ties each editor port name to its type.
+export const awaitEditorPort: <Name extends PaintPortName>(
+  target: EventTarget,
+  name: Name,
+  receive: (port: PaintPorts[Name]) => void,
+) => Dispose = awaitPaintPort;
+
 // Supports either startup order without mounting a second root on a repeated ready signal.
-export function connectPaintPort<T>(
+export function connectPaintPort<Name extends PaintPortName>(
   target: EventTarget,
   lifetime: EventTarget,
-  name: string,
-  mount: (port: T) => Dispose | void,
+  name: Name,
+  mount: (port: PaintPorts[Name]) => Dispose | void,
 ): Dispose {
   let attached = false;
   let disposed = false;
@@ -74,13 +82,13 @@ export function connectPaintPort<T>(
     disconnect?.();
     cleanup?.();
   });
-  function receive(port: T) {
+  function receive(port: PaintPorts[Name]) {
     if (attached || disposed) return;
     attached = true;
     cleanup = mount(port);
     if (disposed) cleanup?.();
   }
-  disconnect = awaitPaintPort<T>(target, name, receive);
+  disconnect = awaitEditorPort(target, name, receive);
   if (disposed) disconnect();
   return stop;
 }

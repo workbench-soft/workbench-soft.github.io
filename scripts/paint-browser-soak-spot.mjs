@@ -2,12 +2,8 @@ import assert from 'node:assert/strict';
 import { bootstrapPaintPage } from './paint-browser-bootstrap.mjs';
 import { pixel } from './paint-browser-move.mjs';
 import { sampleSoakMemory } from './paint-browser-soak-memory.mjs';
+import { p95 } from './paint-browser-soak-retouch-observer.mjs';
 import { observeSpotEndurance, openSpotEndurance, spots } from './paint-browser-soak-spot-fixture.mjs';
-
-function p95(values) {
-  const sorted = [...values].sort((a, b) => a - b);
-  return sorted[Math.ceil(sorted.length * 0.95) - 1];
-}
 
 export async function verifySpotEndurance(browser, url) {
   const { page, errors } = await bootstrapPaintPage(browser, url);

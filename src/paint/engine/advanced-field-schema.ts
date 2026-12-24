@@ -34,6 +34,10 @@ export const advancedFields = [
       ['move', 'Move mask'],
     ]),
   }),
+  // The panel shows each value in the person's language, through retouch-copy.
+  field('retouchTone', 'select', 'all', {
+    options: ['all', 'shadows', 'midtones', 'highlights'].map((value) => ({ value, label: value })),
+  }),
   field('moveAutoSelect', 'checkbox', true),
   field('smartMethod', 'select', 'fast', {
     describedBy: 'smartHelp',
@@ -59,7 +63,10 @@ export const advancedFields = [
   field('liftColor', 'color', '#000000'),
 ];
 
-export const advancedFieldById = Object.fromEntries(advancedFields.map((item) => [item.id, item]));
+// Only the panel reads this map, so the startup bundle drops it.
+export const advancedFieldById = /* @__PURE__ */ Object.fromEntries(
+  /* @__PURE__ */ advancedFields.map((item) => [item.id, item]),
+);
 
 export function initialAdvancedState(): AdvancedSettingsState {
   return Object.fromEntries(

@@ -17,6 +17,25 @@ export async function writeRecoveryProject<P extends Project>(store: WriteStore<
   await store.put({ id: metadataKey(project.id), name: project.name });
 }
 
+type SavedProject = Project & { updated: number };
+type VersionedStore<P extends Project> = WriteStore<P> & {
+  index(name: 'updated'): { getAllKeys(updated: number): Promise<string[]> };
+};
+
+// Another tab may have replaced the version this tab last read or wrote. Keep both results.
+export async function saveRecoveryProject<P extends SavedProject>(
+  store: VersionedStore<P>,
+  project: P,
+  seen: ReadonlyMap<string, number>,
+  newId: () => string,
+) {
+  const last = seen.get(project.id);
+  const own = last === undefined || (await store.index('updated').getAllKeys(last)).includes(project.id);
+  const saved = own ? project : { ...project, id: newId(), name: project.name + ' (2)' };
+  await writeRecoveryProject(store, saved);
+  return saved;
+}
+
 export async function deleteRecoveryProject(store: Pick<WriteStore<Project>, 'delete'>, id: string) {
   await store.delete(id);
   await store.delete(metadataKey(id));

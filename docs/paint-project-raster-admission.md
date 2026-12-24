@@ -41,7 +41,12 @@ raster metadata and copy-on-write history representation are unchanged.
 Valid existing project and recovery images remain readable. Cached recovery
 pixel identities do not bypass image admission for an incoming snapshot.
 
-A rejected file or recovery record never reaches document replacement. The
+A recovery record with intact current artwork opens even if its baseline or an
+older Undo or Redo raster is rejected. The readable steps continue as a new
+project and the damaged record stays unchanged
+([W04.3](../specs/paint-project-recovery.md)).
+
+A rejected file or current recovery raster never reaches document replacement. The
 current artwork and its Undo/Redo history remain available. Opening announces
 its loading state through the existing live status bar, repeated failures remain
 announceable, and declining discard confirmation reports cancellation. Keyboard
