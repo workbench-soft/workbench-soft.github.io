@@ -85,15 +85,20 @@ The check paints known pixels and compares them with the W3C blend formulas and 
 - [x] X05: repeated transforms keep the original pixels. Depends on: X03. Paths: `scripts/paint-browser-exact-*.mjs`, transform modules when a gap appears. Acceptance: many small moves equal one move, and a resize or rotation after others samples the original raster once. State: implemented for Chromium, main checks pending. Evidence: `paint-browser-exact-transforms.mjs` passes with zero tolerance, 3 runs of 3 in Chromium 159 on Linux on 2026-12-24. 10 moves of 1 px equal one of 10 px. A block moved past the edge, or shrunk from 40 x 30 to 10 x 10 px, comes back whole. Turns, a move and a resize equal one draw of the original with the product of their matrices. No gap appeared, so no transform module changed. With the retained original removed from a copy of the built editor, the check fails. Firefox and WebKit are open.
 - [ ] X06: repeated transforms keep the original pixels in Firefox and WebKit. Depends on: X05. Paths: `scripts/paint-browser-exact-*.mjs`. Acceptance: `paint-browser-exact-transforms.mjs` runs in the Firefox and WebKit cold restart jobs with zero tolerance. A step an engine can't repeat is detected by a probe and named in the log. State: planned. Evidence: none.
 - [ ] X07: tool, soft selection and blend results match the formulas in Firefox and WebKit. Depends on: X04. Paths: `scripts/paint-browser-exact-*.mjs`. Acceptance: each engine has its own measured limits, with the reason for each one that is wider than Chromium's. A wrong opacity, soft edge or mask still fails there. State: planned. Evidence: none.
+- [x] X08: the soft edge of a selection has the same width in each browser. Depends on: none. Paths: `src/paint/engine/mask-feather.ts`. Acceptance: the blur that Paint uses without canvas filters follows a Gaussian of the chosen Feather, as canvas `blur()` does. State: implemented, main checks pending. Evidence: `mask-feather-spread.test.ts` fails before the change and passes after it for a Feather of 2 to 32 px. Found while measuring X07.
 
 ## Continuation
 
 - Updated: 2026-12-24. Baseline: `workbench-soft.github.io` at `6c289f6e`.
 - Active ownership: branch `paint/w03-exact-raster-engines`.
-- Next: X06, then X07. Measure both in the pinned Firefox 135 and WebKit 18.4 of the cold restart jobs.
+- Next: X08, X06, then X07. Measure both in the pinned Firefox 135 and WebKit 18.4 of the cold restart jobs.
 - Blockers: none.
 
 ## Changes
+
+### 2026-12-24 X08
+
+- WebKit 18.4 has no canvas blur, so Paint blurs the mask itself with 3 box passes. Each had the full radius, which spread a Feather of 8 px like 8.5 px and one of 2 px like 2.4 px. The last 2 passes are now 1 px smaller. At a Feather of 8 px, the calculated error of a soft square falls from 9.9 to 3.3 levels. A Feather of 1 px stays rough at up to 20 levels, since a box can't be narrower than a pixel.
 
 ### 2026-12-24 X06 and X07 plan
 

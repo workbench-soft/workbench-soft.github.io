@@ -22,7 +22,9 @@ WebKit also failed the selection feather edge test because Canvas 2D blur did no
 coverage. The new pixel probe checks actual rendered blur, retaining the native fast path when
 supported. Otherwise three separable box passes approximate Gaussian coverage with two byte
 buffers and linear work. The mask still has its original hard boundary and partial coverage cannot
-increase. The fallback's exact blur profile may vary slightly from native Gaussian rendering.
+increase. The passes use the radius once and the radius less 1 px twice, so their combined spread
+matches a Gaussian of the chosen Feather. The remaining difference is a few levels out of 255, and
+more at 1 or 2 px. See X08 in the [exact raster spec](../specs/paint-exact-raster.md).
 
 The integrated writer retains version-two project and color-correction metadata; the added
 regression checks preservation across current and baseline snapshots. The fallback changes
