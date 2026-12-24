@@ -1,14 +1,12 @@
 import { validText } from './text-metadata.js';
 import { objectMetadata } from './smart-object-layers.js';
-import { encodeRasterSource } from './raster-transform-storage.js';
-import { projectHeader, validLayerKey } from './project-validation.js';
+import { validLayerKey } from './project-validation.js';
 import type { ObjectIdentity } from './smart-object-layer-types.js';
-import type { Cache, Raster } from './raster-transform-storage-types.js';
-import { retainedPngs } from './project-retained-png.js';
+import { prepareRetainedPng } from './project-retained-png.js';
 
 export { projectHeader, validateProject, validateLayer } from './project-validation.js';
 
-type PortableLayer = { id: number; canvas: Raster };
+type EncodedRaster = { png: Blob; pixelId?: number; originalRaster?: EncodedRaster };
 type MetadataCandidate = ObjectIdentity & {
   visible: boolean;
   locked: boolean;
@@ -18,26 +16,29 @@ type MetadataCandidate = ObjectIdentity & {
   text?: Parameters<typeof validText>[0];
 };
 
-export function encodeProject<L extends PortableLayer>(
-  width: number,
-  height: number,
-  layers: readonly L[],
-  activeId: number,
-  cache?: Cache<L['canvas']> | null,
-) {
+type PortableLayer<L extends EncodedRaster> = Omit<L, 'png' | 'pixelId' | 'originalRaster'> & {
+  png: string;
+  originalRaster?: PortableLayer<EncodedRaster>;
+};
+
+async function portableLayer<L extends EncodedRaster>(layer: L): Promise<PortableLayer<L>> {
+  const { originalRaster, pixelId: _pixelId, png, ...rest } = layer;
   return {
-    ...projectHeader(width, height, layers, activeId),
-    layers: layers.map(({ canvas, id: _id, ...metadata }) => {
-      const originalRaster = encodeRasterSource(canvas, cache);
-      const retained = retainedPngs.get(canvas)?.url;
-      return {
-        ...metadata,
-        png: retained ?? canvas.toDataURL('image/png'),
-        ...(retained ? { retainedSourcePng: true } : {}),
-        ...(originalRaster ? { originalRaster } : {}),
-      };
-    }),
-  };
+    ...rest,
+    png: (await prepareRetainedPng(png)).url,
+    ...(originalRaster ? { originalRaster: await portableLayer(originalRaster) } : {}),
+  } as PortableLayer<L>;
+}
+
+// A project file is a recovery snapshot with inline PNGs and without its session-only pixel IDs.
+export async function portableProject<P extends { layers: readonly EncodedRaster[]; resized: boolean }>({
+  layers: inputLayers,
+  resized: _resized,
+  ...project
+}: P): Promise<Omit<P, 'layers' | 'resized'> & { layers: PortableLayer<P['layers'][number]>[] }> {
+  const layers: PortableLayer<P['layers'][number]>[] = [];
+  for (const layer of inputLayers) layers.push(await portableLayer(layer));
+  return { ...project, layers };
 }
 
 export function layerMetadata<M extends MetadataCandidate>(m: M) {

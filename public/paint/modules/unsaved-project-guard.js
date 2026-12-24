@@ -11,8 +11,8 @@ export function createUnsavedProjectGuard(options) {
   function needsUnloadListener() {
     return hasUnsavedChanges() || (options.hasOriginal() && !options.isRecoveryCurrent());
   }
-  function markSaved() {
-    savedRevision = options.getRevision();
+  function markSaved(revision = options.getRevision()) {
+    savedRevision = revision;
   }
   async function confirmDiscard(message) {
     options.settleOpacity();

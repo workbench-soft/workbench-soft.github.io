@@ -32,7 +32,7 @@ const arch: Arch = {
     { to: 'Google Play', text: 'Баннер AdMob и покупка отключения рекламы в приложении для Android.' },
     {
       to: 'App Store',
-      text: 'StoreKit продаёт отключение рекламы в приложении для iPhone, когда оно выйдет в App Store.',
+      text: 'StoreKit продаёт отключение рекламы в приложении для iPhone.',
     },
   ],
   design: {

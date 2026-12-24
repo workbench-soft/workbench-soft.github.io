@@ -22,6 +22,9 @@ describe.each(locales)('%s public store links', (lang) => {
       if (project.links.some((link) => play.includes(link))) {
         expect(project.platforms).toContain('Android');
       }
+      if (project.links.some((link) => apple.includes(link))) {
+        expect(project.platforms.some((platform) => platform === 'iOS' || platform === 'iPhone')).toBe(true);
+      }
     }
     expect(projects.find((project) => project.id === 'guitar-upscale')?.links).toEqual(
       expect.arrayContaining([
@@ -34,11 +37,11 @@ describe.each(locales)('%s public store links', (lang) => {
       ]),
     );
     expect(projects.find((project) => project.id === 'consdr')?.links).toContainEqual({
-      href: 'https://apps.apple.com/app/id6839153175',
+      href: 'https://apps.apple.com/au/app/id6839153175',
       label: 'App Store',
     });
     expect(projects.find((project) => project.id === 'property-trends')?.links).toContainEqual({
-      href: 'https://apps.apple.com/app/id6839149962',
+      href: 'https://apps.apple.com/au/app/id6839149962',
       label: 'App Store',
     });
     expect(projects.find((project) => project.id === 'lumiere-player')?.links).toEqual([]);

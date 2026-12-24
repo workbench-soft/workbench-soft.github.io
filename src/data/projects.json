@@ -113,7 +113,7 @@
           },
           {
             "name": "Sort picked photos on the NAS",
-            "text": "Picked NAS files get their dated name and folder, on the NAS and in the index at once. The review shows old paths in red and new paths in green. While sorting, the Organize card names the source folders. Sorting a month combines folders such as 2025/5 and 2025/05 under 2025/05."
+            "text": "Picked NAS files get their dated name and folder, on the NAS and in the index at once. The review shows old paths in red and new paths in green. While sorting, the Organize card names the source folders. Sorting a month combines folders such as 2025/5 and 2025/05 under 2025/05. Sorting old trip exports puts cities and collections inside one trip folder and merges numbered album copies."
           },
           {
             "name": "Viewer",
@@ -260,7 +260,7 @@
         "label": "spotthecam.com"
       },
       {
-        "href": "https://apps.apple.com/app/spotthecam-speed-cameras/id6839152661",
+        "href": "https://apps.apple.com/au/app/spotthecam-speed-cameras/id6839152661",
         "label": "App Store"
       }
     ],
@@ -1715,7 +1715,7 @@
     "name": "Consdr",
     "tagline": "Find out whether a novated lease, car loan or cash purchase costs you less.",
     "lede": "Compare the true cost of all three options in Australia, including tax, FBT, running costs and lost interest. Explore lease terms, see where every dollar goes and share a transparent, source-backed comparison.",
-    "platforms": ["Web", "Android"],
+    "platforms": ["Web", "Android", "iOS"],
     "stack": ["React", "Vite", "Cloudflare Workers", "Service worker"],
     "links": [
       {
@@ -1827,7 +1827,7 @@
     "name": "Property Trends",
     "tagline": "Find the suburbs you can afford and see how their prices have changed.",
     "lede": "Explore Australian property prices and rents on an interactive map, filter by budget and property type, and compare suburb price histories using open data. Jump straight to current listings when a suburb catches your eye.",
-    "platforms": ["Web"],
+    "platforms": ["Web", "iOS"],
     "stack": ["React", "MapLibre", "Open data"],
     "links": [
       {

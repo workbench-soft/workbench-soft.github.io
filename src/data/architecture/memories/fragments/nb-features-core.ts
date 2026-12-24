@@ -25,7 +25,7 @@ const core: Arch['features'] = {
   'Import from Google Photos':
     'Picker API i Google Foto viser bare det personen velger. Appen laster dem ned til kameramappen, og opplastingen tar dem videre.',
   'Sort picked photos on the NAS':
-    'Mappereglene i Rust planlegger ny mappe og nytt navn per fil. En WebDAV MOVE legger den dit, og indeksen på telefonen følger straks etter. I gjennomgangen vises gammel bane i rødt og ny bane i grønt. Mens sorteringen går, viser Organize-overskriften kildemappene. Når du sorterer en måned, samles mapper som 2025/5 og 2025/05 i 2025/05.',
+    'Mappereglene i Rust planlegger ny mappe og nytt navn per fil. En WebDAV MOVE legger den dit, og indeksen på telefonen følger straks etter. I gjennomgangen vises gammel bane i rødt og ny bane i grønt. Mens sorteringen går, viser Organize-overskriften kildemappene. Når du sorterer en måned, samles mapper som 2025/5 og 2025/05 i 2025/05. Når du sorterer gamle reiseeksporter, samles byer og samlinger i én reisemappe. Nummererte albumkopier slås sammen.',
   Viewer:
     'expo-image viser det fulle bildet over miniatyren i hurtiglageret. expo-video strømmer videoer fra NAS-en med områdeforespørsler.',
   'Connect to the NAS':
