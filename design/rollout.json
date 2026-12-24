@@ -824,6 +824,378 @@
         "old": "600",
         "role": "--wbs-weight-semibold",
         "file": "src/components/EngineeringTechnology.astro"
+      },
+      {
+        "selector": ".history",
+        "prop": "padding-left",
+        "old": "12px",
+        "role": "--wbs-spacing-md"
+      },
+      {
+        "selector": "button",
+        "prop": "gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": ".tools",
+        "prop": "padding",
+        "old": "12px",
+        "role": "--wbs-spacing-md"
+      },
+      {
+        "selector": ".tools",
+        "prop": "gap",
+        "old": "4px",
+        "role": "--wbs-spacing-xs"
+      },
+      {
+        "selector": ".tools button",
+        "prop": "padding",
+        "old": "8px",
+        "role": "--wbs-spacing-sm"
+      },
+      {
+        "selector": ".options textarea",
+        "prop": "padding",
+        "old": "8px",
+        "role": "--wbs-spacing-sm"
+      },
+      {
+        "selector": "#textOptions",
+        "prop": "gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": ".section-label",
+        "prop": "margin-top",
+        "old": "8px",
+        "role": "--wbs-spacing-sm"
+      },
+      {
+        "selector": "label",
+        "prop": "gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": "#imageImportFeedback[data-loading]",
+        "prop": "gap",
+        "old": "4px",
+        "role": "--wbs-spacing-xs"
+      },
+      {
+        "selector": "#imageImportFeedback[data-loading]",
+        "prop": "padding",
+        "old": "8px",
+        "role": "--wbs-spacing-sm"
+      },
+      {
+        "selector": "#modifierHints span",
+        "prop": "gap",
+        "old": "4px",
+        "role": "--wbs-spacing-xs"
+      },
+      {
+        "selector": "#modifierHints span",
+        "prop": "border-radius",
+        "old": "4px",
+        "role": "--wbs-radius-small"
+      },
+      {
+        "selector": "#modifierHints kbd",
+        "prop": "font-weight",
+        "old": "700",
+        "role": "--wbs-weight-bold"
+      },
+      {
+        "selector": "#zoom",
+        "prop": "min-width",
+        "old": "44px",
+        "role": "--wbs-size-control-minimum"
+      },
+      {
+        "selector": "dialog",
+        "prop": "padding",
+        "old": "24px",
+        "role": "--wbs-layout-dialog-padding"
+      },
+      {
+        "selector": "dialog",
+        "prop": "border-radius",
+        "old": "12px",
+        "role": "--wbs-radius-panel"
+      },
+      {
+        "selector": ".export-sizes",
+        "prop": "gap",
+        "old": "12px",
+        "role": "--wbs-layout-group-gap"
+      },
+      {
+        "selector": "#upscalePreview",
+        "prop": "border-radius",
+        "old": "4px",
+        "role": "--wbs-radius-small"
+      },
+      {
+        "selector": ".paint-modal-content",
+        "prop": "padding",
+        "old": "24px",
+        "role": "--wbs-spacing-xl"
+      },
+      {
+        "selector": ".paint-modal-content",
+        "prop": "border-radius",
+        "old": "12px",
+        "role": "--wbs-radius-panel"
+      },
+      {
+        "selector": ".paint-modal-content .dialog-actions",
+        "prop": "gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": ".paint-modal-content textarea",
+        "prop": "padding",
+        "old": "8px",
+        "role": "--wbs-spacing-sm"
+      },
+      {
+        "selector": ".options",
+        "prop": "padding",
+        "old": "12px",
+        "role": "--wbs-spacing-md"
+      },
+      {
+        "selector": "header",
+        "prop": "padding",
+        "old": "8px",
+        "role": "--wbs-spacing-sm"
+      },
+      {
+        "selector": ".zoom-controls",
+        "prop": "gap",
+        "old": "4px",
+        "role": "--wbs-spacing-xs"
+      },
+      {
+        "selector": ".layer-panel",
+        "prop": "gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": ".layer-list",
+        "prop": "gap",
+        "old": "4px",
+        "role": "--wbs-spacing-xs"
+      },
+      {
+        "selector": ".layer-row button",
+        "prop": "padding",
+        "old": "4px",
+        "role": "--wbs-spacing-xs"
+      },
+      {
+        "selector": ".shared-project-panel",
+        "prop": "padding",
+        "old": "16px",
+        "role": "--wbs-layout-panel-padding"
+      },
+      {
+        "selector": ".shared-project-panel",
+        "prop": "border-radius",
+        "old": "8px",
+        "role": "--wbs-radius-control"
+      },
+      {
+        "selector": ".shared-project-actions",
+        "prop": "gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": ".shared-project-panel",
+        "prop": "right",
+        "old": "12px",
+        "role": "--wbs-spacing-md"
+      },
+      {
+        "selector": ".shared-participants",
+        "prop": "margin-block",
+        "old": "12px",
+        "role": "--wbs-spacing-md"
+      },
+      {
+        "selector": ".shared-participants ul",
+        "prop": "gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": ".shared-participants li",
+        "prop": "gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": ".shared-room-error",
+        "prop": "padding",
+        "old": "12px",
+        "role": "--wbs-spacing-md"
+      },
+      {
+        "selector": ".shared-identity",
+        "prop": "padding",
+        "old": "12px",
+        "role": "--wbs-spacing-md"
+      },
+      {
+        "selector": "#shortcutHelpButton",
+        "prop": "right",
+        "old": "12px",
+        "role": "--wbs-spacing-md"
+      },
+      {
+        "selector": "#shortcutHelpButton",
+        "prop": "bottom",
+        "old": "8px",
+        "role": "--wbs-spacing-sm"
+      },
+      {
+        "selector": "#shortcutHelpPanel",
+        "prop": "padding",
+        "old": "16px",
+        "role": "--wbs-layout-panel-padding"
+      },
+      {
+        "selector": "#shortcutHelpPanel",
+        "prop": "border-radius",
+        "old": "12px",
+        "role": "--wbs-radius-panel"
+      },
+      {
+        "selector": ".shortcut-help-heading",
+        "prop": "gap",
+        "old": "12px",
+        "role": "--wbs-layout-group-gap"
+      },
+      {
+        "selector": "#shortcutHelpPanel kbd",
+        "prop": "border-radius",
+        "old": "4px",
+        "role": "--wbs-radius-small"
+      },
+      {
+        "selector": "#shortcutHelpPanel",
+        "prop": "padding",
+        "old": "12px",
+        "role": "--wbs-spacing-md"
+      },
+      {
+        "selector": "#recoveryPanel",
+        "prop": "border-radius",
+        "old": "8px",
+        "role": "--wbs-radius-control"
+      },
+      {
+        "selector": ".recent-heading",
+        "prop": "gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": "#recentList button",
+        "prop": "min-height",
+        "old": "44px",
+        "role": "--wbs-component-button-minimum"
+      },
+      {
+        "selector": ".recent-open strong",
+        "prop": "font-weight",
+        "old": "600",
+        "role": "--wbs-weight-semibold"
+      },
+      {
+        "selector": ".recent-settings",
+        "prop": "padding-top",
+        "old": "12px",
+        "role": "--wbs-spacing-md"
+      },
+      {
+        "selector": ".recent-settings",
+        "prop": "margin-top",
+        "old": "12px",
+        "role": "--wbs-spacing-md"
+      },
+      {
+        "selector": "#recentMore",
+        "prop": "margin-top",
+        "old": "8px",
+        "role": "--wbs-spacing-sm"
+      },
+      {
+        "selector": "header,\nfooter",
+        "prop": "gap",
+        "old": "12px",
+        "role": "--wbs-layout-group-gap"
+      },
+      {
+        "selector": ".tools small,\n.eyebrow",
+        "prop": "font-weight",
+        "old": "600",
+        "role": "--wbs-weight-semibold"
+      },
+      {
+        "selector": ".tools [data-tool='clone']",
+        "prop": "gap",
+        "old": "4px",
+        "role": "--wbs-spacing-xs"
+      },
+      {
+        "selector": ":is(.inpaint-floating, .paint-modal-content.inpaint-floating)",
+        "prop": "padding",
+        "old": "12px",
+        "role": "--wbs-spacing-md"
+      },
+      {
+        "selector": ":is(.inpaint-floating, .paint-modal-content.inpaint-floating) form",
+        "prop": "gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": "button,\n  .layer-row button,\n  .layer-actions button",
+        "prop": "min-height",
+        "old": "44px",
+        "role": "--wbs-component-button-minimum"
+      },
+      {
+        "selector": ".paint-modal-content form,\n.paint-modal-content label",
+        "prop": "gap",
+        "old": "12px",
+        "role": "--wbs-layout-group-gap"
+      },
+      {
+        "selector": ".tools button:nth-of-type(6),\n  .tools button:nth-of-type(12),\n  .tools button:nth-of-type(16)",
+        "prop": "margin-top",
+        "old": "8px",
+        "role": "--wbs-spacing-sm"
+      },
+      {
+        "selector": ".shared-upload-preview dl > div",
+        "prop": "gap",
+        "old": "12px",
+        "role": "--wbs-layout-group-gap"
+      },
+      {
+        "selector": ".shared-room-controls > .commands button",
+        "prop": "padding-inline",
+        "old": "8px",
+        "role": "--wbs-spacing-sm"
       }
     ]
   },

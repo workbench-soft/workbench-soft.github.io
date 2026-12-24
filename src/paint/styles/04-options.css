@@ -6,12 +6,12 @@
   color: inherit;
   border: 1px solid var(--rule);
   border-radius: 5px;
-  padding: 8px;
+  padding: var(--wbs-spacing-sm);
   font: inherit;
 }
 #textOptions {
   display: grid;
-  gap: 8px;
+  gap: var(--wbs-layout-control-gap);
 }
 .options {
   width: 252px;
@@ -40,13 +40,13 @@ h2 {
 .section-label {
   border-top: 1px solid var(--rule);
   padding-top: 15px;
-  margin-top: 8px;
+  margin-top: var(--wbs-spacing-sm);
 }
 label {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--wbs-layout-control-gap);
   font-size: 12px;
 }
 .paint-field-slot {

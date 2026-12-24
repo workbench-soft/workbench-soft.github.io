@@ -70,8 +70,8 @@ canvas {
 }
 #imageImportFeedback[data-loading] {
   display: grid;
-  gap: 4px;
-  padding: 8px;
+  gap: var(--wbs-spacing-xs);
+  padding: var(--wbs-spacing-sm);
   background: var(--panel);
   color: var(--muted);
   overflow-wrap: anywhere;

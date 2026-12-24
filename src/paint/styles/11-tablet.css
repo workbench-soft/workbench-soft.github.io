@@ -26,14 +26,14 @@
   .tools button:nth-of-type(6),
   .tools button:nth-of-type(12),
   .tools button:nth-of-type(16) {
-    margin-top: 8px;
+    margin-top: var(--wbs-spacing-sm);
   }
   .options {
     width: 205px;
-    padding: 12px;
+    padding: var(--wbs-spacing-md);
   }
   header {
-    padding: 8px;
+    padding: var(--wbs-spacing-sm);
     gap: 6px;
   }
   .brand {

@@ -3,8 +3,8 @@ body > footer {
 }
 #shortcutHelpButton {
   position: fixed;
-  right: 12px;
-  bottom: 8px;
+  right: var(--wbs-spacing-md);
+  bottom: var(--wbs-spacing-sm);
   width: 36px;
   height: 36px;
   padding: 0;
@@ -25,20 +25,20 @@ body > footer {
   width: min(420px, calc(100vw - 24px));
   max-height: min(640px, calc(100dvh - 64px));
   margin: 0;
-  padding: 16px;
+  padding: var(--wbs-layout-panel-padding);
   overflow: auto;
   overscroll-behavior: contain;
   color: #f7f1e6;
   background: var(--panel);
   border: 1px solid var(--rule);
-  border-radius: 12px;
+  border-radius: var(--wbs-radius-panel);
   box-shadow: 0 12px 40px #0009;
 }
 .shortcut-help-heading {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
+  gap: var(--wbs-layout-group-gap);
 }
 #shortcutHelpPanel h2 {
   margin: 0;
@@ -79,12 +79,12 @@ body > footer {
   color: #f7f1e6;
   background: var(--raised);
   border: 1px solid var(--rule);
-  border-radius: 4px;
+  border-radius: var(--wbs-radius-small);
   font: inherit;
 }
 @media (max-width: 420px) {
   #shortcutHelpPanel {
-    padding: 12px;
+    padding: var(--wbs-spacing-md);
   }
   #shortcutHelpPanel dl {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);

@@ -8,7 +8,7 @@
   display: none;
 }
 .shared-participants {
-  margin-block: 12px;
+  margin-block: var(--wbs-spacing-md);
   padding-block: 10px;
   border-block: 1px solid var(--rule);
 }
@@ -18,7 +18,7 @@
 }
 .shared-participants ul {
   display: grid;
-  gap: 8px;
+  gap: var(--wbs-layout-control-gap);
   max-height: 180px;
   overflow: auto;
   margin: 0;
@@ -28,7 +28,7 @@
 .shared-participants li {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--wbs-layout-control-gap);
 }
 .shared-participant-color {
   flex: none;

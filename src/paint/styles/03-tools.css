@@ -9,15 +9,15 @@ main {
   overflow: auto;
   background: var(--panel);
   border-right: 1px solid var(--rule);
-  padding: 12px;
+  padding: var(--wbs-spacing-md);
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--wbs-spacing-xs);
 }
 .tools small,
 .eyebrow {
   font-size: 10px;
-  font-weight: 600;
+  font-weight: var(--wbs-weight-semibold);
   letter-spacing: 1.7px;
   text-transform: uppercase;
   color: var(--gold);
@@ -30,7 +30,7 @@ main {
 }
 .tools button {
   justify-content: flex-start;
-  padding: 8px;
+  padding: var(--wbs-spacing-sm);
   border-color: transparent;
   background: transparent;
 }
@@ -54,7 +54,7 @@ kbd {
 }
 .tools [data-tool='clone'] {
   position: relative;
-  gap: 4px;
+  gap: var(--wbs-spacing-xs);
 }
 .tools [data-tool='clone'] .clone-key {
   color: var(--gold);
