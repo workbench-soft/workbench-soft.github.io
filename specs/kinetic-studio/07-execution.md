@@ -113,10 +113,11 @@ N08 (соревнование). Все четыре режима входят в
       прослушивание звука.
 - [ ] A01: автоматизированные проверки и ручной WCAG checklist,
       screen reader/keyboard/contrast/reflow; критические flows доступны.
-      Автоматические проверки в CI. Масштаб 100, 200 и 400%, контраст,
-      forced colors и работа с клавиатуры пройдены 2026-12-24 в Chromium.
-      **Осталось:** NVDA,
-      VoiceOver, TalkBack и вычитка переводов носителями.
+      Масштаб 100, 200 и 400%, контраст, forced colors и работа
+      с клавиатуры пройдены 2026-12-24 на рабочей версии `f8cb3bd9`
+      ([прогон](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/51621584982)).
+      **Осталось:** NVDA, VoiceOver, TalkBack и вычитка переводов
+      носителями.
 - [ ] N01–N08/S01–S02: authority, rights, recovery, idempotency,
       undo/history, all four multiplayer modes, storage migrations,
       import/export, abuse protection.
