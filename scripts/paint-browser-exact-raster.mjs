@@ -14,8 +14,7 @@ const browser = await require('playwright')[engine].launch();
 try {
   await verifyExactHistory(browser, url);
   await verifyExactSave(browser, url);
-  // The limits are measured in Chromium only. Firefox and WebKit round and blur in their own way.
-  if (engine === 'chromium') await verifyCalculatedPixels(browser, url);
+  await verifyCalculatedPixels(browser, url);
   console.log('Exact raster checks passed in ' + engine + ' ' + browser.version());
 } finally {
   await browser.close();

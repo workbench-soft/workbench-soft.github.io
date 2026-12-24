@@ -10,7 +10,7 @@ Issue: [#1474](https://github.com/workbench-soft/workbench-soft.github.io/issues
 - **Fix** draw each layer the same way in a small update and in a full redraw. Save project pixels with the exact PNG writer that autosave already uses.
 - **How** a test edits translucent layers through the compiled editor in 3 engines and compares every channel with no tolerance.
 - **Risks** a saved project is written after a short wait, so an edit during the wait must stay marked as unsaved.
-- **Next** the X04 and X05 checks in Firefox and WebKit.
+- **Next** calculated pixels for the pencil, shapes and Clone stamp.
 
 ## Scope and non-goals
 
@@ -66,8 +66,11 @@ The check paints known pixels and compares them with the W3C blend formulas and 
 
 - **Blend modes** all 16 modes at 100% and 60% opacity stay within 3.5 levels, on opaque and on translucent layers. Color dodge, Color burn and Hue are steep for faint colors. A pixel there may also move by what half a level of its stored input changes in the formula.
 - **Tools** the feathered brush and the eraser stay within 3 levels. The brush, the fill and Clear in a soft selection stay within 7, since a browser approximates the Gaussian of the soft edge on both axes.
-- **Sensitivity** in a copy of the built editor, the check fails for a stroke opacity 3% too high, a soft edge 1 px too narrow, an ignored selection mask and a layer opacity 4% too high. It does not notice a layer opacity 2% too high, which is as small as the rounding.
-- **Not covered** Firefox and WebKit, since their limits are not measured. The pencil, shapes and Clone stamp only have the Undo and Redo comparison.
+- **Same limits in each engine** Chromium 134, Firefox 135 and WebKit 18.4 share the limits above. Firefox can store a premultiplied input a full level off, where the others round to half a level, so its allowance for steep modes uses a full level.
+- **Exact input** the known pixels reach the editor as a PNG in Paint's own layout. A PNG from `toDataURL` rounded them twice in Firefox and WebKit.
+- **Whole pointer positions** Firefox and WebKit cut a pointer position to whole pixels. The strokes move in 5 steps, so each point is whole. In 8 steps the line was up to 1 px off.
+- **Sensitivity** in each engine, the painted pixels break the limits when the formulas get a stroke opacity 3 points off, a Feather of 7 or 9 px in place of 8, no selection mask, or a layer opacity of 64% in place of 60%. A few single modes stay inside, such as Soft light at 64%, but the run as a whole fails.
+- **Not covered** the pencil, shapes and Clone stamp only have the Undo and Redo comparison.
 
 ## Acceptance and verification
 
@@ -83,18 +86,22 @@ The check paints known pixels and compares them with the W3C blend formulas and 
 - [x] X03: the exact check runs in CI in 3 engines. Depends on: X01. Paths: `scripts/paint-browser-exact-*.mjs`, `paint-browser.yml`, `paint-firefox-recovery.yml`. Acceptance: the check fails on the baseline and passes after X01. State: implemented, main checks pending. Evidence: the baseline audit above and the X01 runs.
 - [x] X04: tool, soft selection and blend results match an independent calculation. Depends on: X03. Paths: `scripts/paint-browser-exact-*.mjs`. Acceptance: expected values come from the compositing formulas, not from the browser. State: implemented for Chromium, main checks pending. Evidence: `paint-browser-exact-calculated.mjs` passes 3 runs of 3 in Chromium 159 on Linux on 2026-12-24. See "Calculated pixels". Firefox and WebKit are open.
 - [x] X05: repeated transforms keep the original pixels. Depends on: X03. Paths: `scripts/paint-browser-exact-*.mjs`, transform modules when a gap appears. Acceptance: many small moves equal one move, and a resize or rotation after others samples the original raster once. State: implemented for Chromium, main checks pending. Evidence: `paint-browser-exact-transforms.mjs` passes with zero tolerance, 3 runs of 3 in Chromium 159 on Linux on 2026-12-24. 10 moves of 1 px equal one of 10 px. A block moved past the edge, or shrunk from 40 x 30 to 10 x 10 px, comes back whole. Turns, a move and a resize equal one draw of the original with the product of their matrices. No gap appeared, so no transform module changed. With the retained original removed from a copy of the built editor, the check fails. Firefox and WebKit are open.
-- [ ] X06: repeated transforms keep the original pixels in Firefox and WebKit. Depends on: X05. Paths: `scripts/paint-browser-exact-*.mjs`. Acceptance: `paint-browser-exact-transforms.mjs` runs in the Firefox and WebKit cold restart jobs with zero tolerance. A step an engine can't repeat is detected by a probe and named in the log. State: planned. Evidence: none.
-- [ ] X07: tool, soft selection and blend results match the formulas in Firefox and WebKit. Depends on: X04. Paths: `scripts/paint-browser-exact-*.mjs`. Acceptance: each engine has its own measured limits, with the reason for each one that is wider than Chromium's. A wrong opacity, soft edge or mask still fails there. State: planned. Evidence: none.
+- [x] X06: repeated transforms keep the original pixels in Firefox and WebKit. Depends on: X05. Paths: `scripts/paint-browser-exact-*.mjs`. Acceptance: `paint-browser-exact-transforms.mjs` runs in the Firefox and WebKit cold restart jobs with zero tolerance. A step an engine can't repeat is detected by a probe and named in the log. State: implemented, main checks pending. Evidence: the check passes with zero tolerance in Firefox 135 and WebKit 18.4 in a [branch run](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/51568211095) on 2026-12-24. No step needed a probe.
+- [x] X07: tool, soft selection and blend results match the formulas in Firefox and WebKit. Depends on: X04. Paths: `scripts/paint-browser-exact-*.mjs`. Acceptance: the limits are measured in each engine, with the reason for each one that is wider than Chromium's. A wrong opacity, soft edge or mask still fails there. State: implemented, main checks pending. Evidence: the same [branch run](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/51568211095) passes in Chromium 134, Firefox 135 and WebKit 18.4 with the Chromium limits. Only the input allowance of Firefox is wider, see "Calculated pixels".
 - [x] X08: the soft edge of a selection has the same width in each browser. Depends on: none. Paths: `src/paint/engine/mask-feather.ts`. Acceptance: the blur that Paint uses without canvas filters follows a Gaussian of the chosen Feather, as canvas `blur()` does. State: implemented, main checks pending. Evidence: `mask-feather-spread.test.ts` fails before the change and passes after it for a Feather of 2 to 32 px. In the pinned WebKit 18.4, the largest error of Clear in a soft selection fell from 9.7 to 2.9 levels in a [measuring run](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/51567495249). Found while measuring X07.
 
 ## Continuation
 
 - Updated: 2026-12-24. Baseline: `workbench-soft.github.io` at `6c289f6e`.
-- Active ownership: branch `paint/w03-exact-raster-engines`.
-- Next: X08, X06, then X07. Measure both in the pinned Firefox 135 and WebKit 18.4 of the cold restart jobs.
+- Active ownership: none.
+- Next: calculated pixels for the pencil, shapes and Clone stamp.
 - Blockers: none.
 
 ## Changes
+
+### 2026-12-24 X06 and X07
+
+- Repeated transforms, blend modes and tools are checked against calculated pixels in Firefox and WebKit too. The first measurements were off because of the test's own input and pointer steps, not the editor. The one editor defect became X08.
 
 ### 2026-12-24 X08
 

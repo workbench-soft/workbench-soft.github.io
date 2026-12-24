@@ -9,6 +9,8 @@ const box = [
   { x: 30, y: 20 },
   { x: 90, y: 80 },
 ];
+// Firefox and WebKit cut a pointer position to whole pixels. In 5 steps each point of the line is whole.
+const steps = 5;
 const color = '#d02050';
 const paint = [0xd0, 0x20, 0x50, 255];
 const soft = softRectCoverage(...box, 8);
@@ -38,7 +40,7 @@ export const calculatedTools = [
     edge: 'hard',
     async run(page) {
       await use(page, 'brush', { size: 14, opacity: 60, brushFeather: 40, color });
-      await drag(page, a, b);
+      await drag(page, a, b, steps);
     },
     expected: over(scaled(line, 0.6)),
   },
@@ -47,7 +49,7 @@ export const calculatedTools = [
     edge: 'hard',
     async run(page) {
       await use(page, 'eraser', { size: 30, opacity: 35 });
-      await drag(page, a, b);
+      await drag(page, a, b, steps);
     },
     expected: erase(scaled(wide, 0.35)),
   },
@@ -57,7 +59,7 @@ export const calculatedTools = [
     async run(page) {
       await select(page, 8);
       await use(page, 'brush', { size: 30, opacity: 70, brushFeather: 0, color });
-      await drag(page, a, b);
+      await drag(page, a, b, steps);
     },
     expected: over((x, y) => wide(x, y) * soft(x, y) * 0.7),
   },
