@@ -8,6 +8,8 @@ export type SpatialController = {
   draw(s: EditorState, now: number, reducedMotion: boolean): void;
   updatePose(s: EditorState): void;
   hide(s: EditorState): void;
+  /** Puts a drawn chute down; undefined when nothing is being drawn. */
+  finishDrawing(s: EditorState): boolean | undefined;
 };
 
 let controller: SpatialController | null = null;

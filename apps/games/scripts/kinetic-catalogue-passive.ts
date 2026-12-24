@@ -36,6 +36,7 @@ export const PASSIVE_CATEGORIES = [
       ['tunnel-guide', ['marbleTunnel', 'ballTunnel', 'crateTunnel', 'longTunnel']],
       ['corner-guide', ['lowCorner', 'tallCorner', 'wideCorner']],
       ['one-way-guide', ['oneWayShelf']],
+      ['drawn-guide', ['drawnChute']],
       ['pipe-guide', ['pipeStraight', 'pipeElbow', 'pipeBend', 'pipeTee']],
       ['air-pipe', ['rushPipe']],
     ],

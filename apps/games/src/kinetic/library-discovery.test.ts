@@ -12,7 +12,9 @@ describe('Catalogue discovery metadata', () => {
     expect(metadata.purpose).not.toBe(PARTS[kind].name);
     expect(metadata.purpose.length).toBeGreaterThan(20);
     expect(metadata.dimensions).toBe(`${PARTS[kind].w} × ${PARTS[kind].h} px`);
-    expect(find(PARTS[kind].name)).toContain(kind);
+    const inSpace = libraryRows([], -1, 'drawn' in PARTS[kind] ? 'spatial' : 'planar');
+    const named = inSpace.filter(libraryMatcher({ ...defaultLibraryFilter, query: PARTS[kind].name }));
+    expect(named.map((row) => row.kind)).toContain(kind);
   });
 
   it('finds material synonyms without treating a magnet target or icon color as its material', () => {

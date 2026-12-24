@@ -1,7 +1,10 @@
 import { Raycaster, Vector2, Vector3, type Camera, type Ray } from 'three';
 import { quatFromAngle } from '../../shared/machine-space.ts';
+import { drawsPath } from '../drawn-path-draft.ts';
 import { placementDraft } from '../placement-draft.ts';
 import type { EditorState } from '../state.ts';
+import { hoverChute } from './chute-draw.ts';
+import { chuteDistance, isChute, seatUnder } from './chute-pick.ts';
 import { createGhost } from './ghost.ts';
 import { land, pointerRay, restOn } from './ray.ts';
 import { spatialSession } from './session.ts';
@@ -34,9 +37,10 @@ export function pickPart(s: EditorState, ray: Ray): string | null {
   let nearest = Infinity;
   const hit = new Vector3();
   for (const part of s.current.values()) {
-    if (!orientedBox(partSolid(part)).intersectRay(ray, hit)) continue;
-    const distance = hit.distanceTo(ray.origin);
-    if (distance < nearest) [nearest, best] = [distance, part.id];
+    const solid = partSolid(part);
+    if (!orientedBox(solid).intersectRay(ray, hit)) continue;
+    const distance = isChute(solid) ? chuteDistance(solid, ray) : hit.distanceTo(ray.origin);
+    if (distance !== null && distance < nearest) [nearest, best] = [distance, part.id];
   }
   return best;
 }
@@ -46,11 +50,16 @@ export function updateGhost(s: EditorState, ray: Ray) {
   const session = spatialSession(s);
   session.ghost = null;
   if (!s.placement) return;
+  if (drawsPath(s)) return hoverChute(s, ray);
   const q = quatFromAngle(placementDraft(s).angle);
   const probe = { id: 'placement-preview', kind: s.placement, x: 0, y: 0, z: 0, a: 0, q };
-  const surfaces = [...s.current.values()].map((part) => ({ id: part.id, ...bounds(partSolid(part)) }));
+  const solids = [...s.current.values()].map(partSolid);
+  const surfaces = solids.filter((solid) => !solid.mesh).map((solid) => ({ id: solid.id, ...bounds(solid) }));
   const landing = land(ray, surfaces, session.gridY);
-  if (!landing) return;
-  const center = snapToGrid(restOn(landing, extents(partSolid(probe))), s.gridStep);
+  const body = partSolid(probe);
+  const reach = landing ? ray.origin.distanceTo(new Vector3(...landing.point)) : Infinity;
+  const seat = seatUnder(ray, solids, reach, extents(body), !!body.ball);
+  if (!landing && !seat) return;
+  const center = seat ?? snapToGrid(restOn(landing!, extents(body)), s.gridStep);
   return (session.ghost = createGhost(s, center, q)) ?? undefined;
 }

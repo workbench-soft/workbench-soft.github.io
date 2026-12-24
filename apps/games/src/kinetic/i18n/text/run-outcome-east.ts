@@ -1,4 +1,4 @@
-import type { RunOutcomeCopy } from './run-outcome-west.ts';
+import type { RunOutcomeCopy } from '../../run-outcome-copy.ts';
 
 export const runOutcomeEast: Record<'zh' | 'ja' | 'ko' | 'nb', RunOutcomeCopy> = {
   zh: {

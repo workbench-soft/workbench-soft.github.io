@@ -2,6 +2,7 @@ import { planarBlocker } from '../shared/machine-planar-placement.ts';
 import { overlapNotice } from './planar-placement-guard.ts';
 import { PARTS, WORLD, isPart, type Part } from '../shared/machine.ts';
 import { partName } from './part-name.ts';
+import { drawing, drawsPath } from './drawn-path-draft.ts';
 import { placementTextCopy } from './placement-text-copy.ts';
 import { canAddPart } from '../shared/machine-inventory.ts';
 import type { EditorState } from './state.ts';
@@ -38,6 +39,7 @@ export function placementPreview(s: EditorState, point: PlacementPoint, status?:
     ...(point.z === undefined ? {} : { z: point.z }),
     ...(point.q === undefined ? {} : { q: point.q }),
     a: point.q ? 0 : draft.angle,
+    ...(drawsPath(s) ? { path: drawing(s).path } : {}),
   };
   // Spatial callers already snap their landing in all three axes.
   const snap = inside && !point.q ? placementSnap(s, raw) : point;

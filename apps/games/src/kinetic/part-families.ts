@@ -1,6 +1,7 @@
 import { AIR_PARTS } from '../shared/machine-air-catalog.ts';
 import { ANIMAL_PARTS } from '../shared/machine-animal-catalog.ts';
 import { APPLIANCE_PARTS } from '../shared/machine-appliance-catalog.ts';
+import { DRAWN_PARTS } from '../shared/machine-drawn-catalog.ts';
 import { FIRE_PARTS } from '../shared/machine-fire-catalog.ts';
 import { LAUNCHER_PARTS } from '../shared/machine-launcher-catalog.ts';
 import { LIGHT_PARTS } from '../shared/machine-light-catalog.ts';
@@ -16,6 +17,7 @@ export const familyParts: ReadonlySet<string> = new Set(
     AIR_PARTS,
     ANIMAL_PARTS,
     APPLIANCE_PARTS,
+    DRAWN_PARTS,
     FIRE_PARTS,
     LAUNCHER_PARTS,
     LIGHT_PARTS,

@@ -154,5 +154,6 @@
   "campaign.-403.hints.2": "Set a ramp to X 375, Y 391, Z -16, yaw 90°, roll 15°. Run the machine.",
   "campaign.-404.hints.2": "Set a ramp to X 240, Y 561, Z 84, yaw 90°, roll 15°. Run the machine.",
   "campaign.-405.hints.2": "Set a ramp to X 231, Y 501, Z -118, yaw 30°, roll 15°. Set a ramp to X 235, Y 502, Z 120, yaw -30°, roll 15°. Run the machine.",
-  "campaign.-406.hints.2": "Set a ramp to X 207, Y 461, Z 137, yaw 40°, roll 15°. Run the machine."
+  "campaign.-406.hints.2": "Set a ramp to X 207, Y 461, Z 137, yaw 40°, roll 15°. Run the machine.",
+  "campaign.-466.hints.2": "Draw a chute through X 100, Y 200, Z 0 → X 480, Y 270, Z 0 → X 480, Y 350, Z -260. Run the machine."
 }

@@ -17,7 +17,8 @@ it('second touch and lost capture cancel the group; only its owning pointer comm
   s.design.space = 'spatial';
   const editCapabilities = ['translate-parts', SPATIAL_TRANSLATE_CAPABILITY];
   s.revision = { rev: 5, editProtocol: 1, editCapabilities };
-  const board = document.createElement('canvas');
+  const board = document.body.appendChild(document.createElement('canvas'));
+  board.tabIndex = 0;
   board.setPointerCapture = vi.fn<(id: number) => void>();
   Object.assign(s, { board });
   const base = s.design.parts[0];
@@ -45,6 +46,8 @@ it('second touch and lost capture cancel the group; only its owning pointer comm
   };
 
   start(1);
+  // Escape, undo and the other shortcuts work only while the board has the focus.
+  expect(document.activeElement).toBe(board);
   pointer('pointerdown', 2);
   expect(session.drag).toBeNull();
   pointer('pointerup', 1);

@@ -154,5 +154,6 @@
   "campaign.-403.hints.2": "Règle une rampe sur X 375, Y 391, Z -16, lacet 90°, roulis 15°. Lance la machine.",
   "campaign.-404.hints.2": "Règle une rampe sur X 240, Y 561, Z 84, lacet 90°, roulis 15°. Lance la machine.",
   "campaign.-405.hints.2": "Règle une rampe sur X 231, Y 501, Z -118, lacet 30°, roulis 15°. Règle une rampe sur X 235, Y 502, Z 120, lacet -30°, roulis 15°. Lance la machine.",
-  "campaign.-406.hints.2": "Règle une rampe sur X 207, Y 461, Z 137, lacet 40°, roulis 15°. Lance la machine."
+  "campaign.-406.hints.2": "Règle une rampe sur X 207, Y 461, Z 137, lacet 40°, roulis 15°. Lance la machine.",
+  "campaign.-466.hints.2": "Tracez une goulotte par X 100, Y 200, Z 0 → X 480, Y 270, Z 0 → X 480, Y 350, Z -260. Lancez la machine."
 }

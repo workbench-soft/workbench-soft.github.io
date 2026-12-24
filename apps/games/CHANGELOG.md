@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Kinetic: draw a chute through points in 3D. It bends into the depth and carries a ball around obstacles. The new mission Behind the block needs one.
+- Kinetic: Enter, Escape, undo and the other shortcuts work after a click on a 3D board.
+
 - Kinetic keeps the start and receiver clear of floating part controls on phones.
 
 - Kinetic frames mobile missions clear of objectives, notices and reset controls on entry.

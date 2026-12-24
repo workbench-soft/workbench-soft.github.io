@@ -1,6 +1,7 @@
 import { copyPartGroup, groupFields, validPartGroups } from './machine-part-groups.ts';
 import { copyLink, validNamedPort } from './machine-wire-roles.ts';
 import { copyPart } from './machine-part-settings.ts';
+import { MAX_DRAWN_PARTS } from './machine-drawn-path.ts';
 import { isPart, LIMIT, WORLD, type Blueprint, type Link } from './machine.ts';
 import { isHoistType } from './machine-hoist-rules.ts';
 import { validRopeLength } from './machine-rope-rules.ts';
@@ -54,8 +55,9 @@ export function isBlueprint(value: unknown): value is Blueprint {
   if (value.space !== undefined && !isSpace(value.space)) return false;
   if (!partsFitSpace(value.parts as Blueprint['parts'], spaceOf(value as Blueprint))) return false;
   const ids = new Set<string>();
+  let drawn = 0;
   for (const part of value.parts) {
-    if (!isPart(part) || ids.has(part.id)) return false;
+    if (!isPart(part) || ids.has(part.id) || (part.path && ++drawn > MAX_DRAWN_PARTS)) return false;
     ids.add(part.id);
   }
   const linkIds = new Set<string>();

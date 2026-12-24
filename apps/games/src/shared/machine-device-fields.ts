@@ -1,3 +1,4 @@
+import type { DrawnMesh } from './machine-drawn-path.ts';
 import type { RunnerProfile } from './machine-runner-profile.ts';
 import type { ApplianceProfile } from './machine-appliance-profile.ts';
 import type { LightProfile } from './machine-light-profile.ts';
@@ -42,4 +43,8 @@ export type DeviceFields = {
   strike?: true;
   /** G08: offers the Mirrored setting without a stretch axis, such as the desk lamp. */
   mirror?: true;
+  /** W16: the shape follows the part's own drawn path. */
+  drawn?: true;
+  /** That path as a solid, filled in by `shapedSpec`. */
+  mesh?: DrawnMesh;
 };

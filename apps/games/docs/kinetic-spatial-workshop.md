@@ -2,13 +2,17 @@
 
 Build machines in a true 3D workspace. Choose **Free workshop 3D**; existing 2D projects and missions keep their planar physics.
 
-## Draw a spatial stroke
+## Draw a chute
 
-1. Choose a supported part such as a chute or beam and select its work plane: XY, XZ or YZ.
-2. Place the first point on a visible surface, socket or explicit plane. Add points to draw the path. You can change plane through the last point, adjust depth, enter exact coordinates or snap the end to a socket.
-3. The preview uses the same centreline, profile, rounding and end caps as the physical collider. Invalid sharp bends, self-intersections and insufficient radii are highlighted before commit.
-4. Press Enter or **Done** to commit the complete stroke as one undoable action. Backspace removes the last draft point; Escape cancels the draft. Undo restores the previous design and its material allowance.
-5. Orbiting the camera during a draft preserves the placed points. Top, front and side projections help align the design; the physical world remains 3D.
+1. Open **Structure** and choose **Drawn chute**.
+2. Click or tap where the chute starts, then where it turns and ends. Points land on the build height in the perspective and top views, and in the plane of the screen in the front and side views.
+3. Change the height between points with Page Up, Page Down or Shift with the wheel, so the chute runs downhill. You can turn the camera while you draw.
+4. The preview shows the real solid with rounded bends. A bend that is too tight, a wall or another part in the way refuses the point and says why.
+5. Press Enter or **Finish the chute** to place it as one part, which is one undo step. Backspace or a tap on the last point takes that point back. Escape cancels the drawing.
+
+One chute has up to 16 points and one design holds up to 24 chutes. Two chutes may touch, so you can join them. To change a placed chute, undo or delete it and draw it again. You can move and turn it like any other part. A ball placed on a chute sits in the middle of its track.
+
+The mission **Behind the block** in chapter 11 needs one chute that turns into the depth.
 
 Place a one-way shelf with its marked side facing the cargo that should land on it. A load approaching the reverse side can pass through.
 
