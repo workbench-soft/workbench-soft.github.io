@@ -1,11 +1,149 @@
 {
   "schemaVersion": 1,
-  "sourceRevision": "7abfb94656060a706e7ff59a454d1af8df31041e",
+  "sourceRevision": "850d2d653afc08cd45c85fd3d6b0b020925fc981",
   "reactPackage": {
     "name": "@workbench-soft/web-ui",
     "version": "0.19.0"
   },
   "components": [
+    {
+      "id": "accordion",
+      "kind": "component",
+      "name": "Accordion",
+      "description": "Labeled sections with at most one body visible at a time.",
+      "purpose": "Reveal related content sections in place while keeping every header reachable.",
+      "lifecycle": "active",
+      "states": [
+        "focus-visible",
+        "collapsed",
+        "expanded"
+      ],
+      "sections": [
+        {
+          "title": "Selection",
+          "items": [
+            {
+              "title": "When to use",
+              "body": "People need to reveal one group at a time within a list."
+            },
+            {
+              "title": "Alternatives",
+              "body": "Use Tabs when people switch between sibling views in a persistent panel."
+            },
+            {
+              "title": "Composition",
+              "body": "Bind a native button or focusable Android View, or use the Compose or SwiftUI control with localized state names. Keep the header focused during refresh and hide the closed body from focus and accessibility navigation."
+            }
+          ]
+        },
+        {
+          "title": "Anatomy",
+          "items": [
+            {
+              "title": "header",
+              "body": "Required: Name the section and toggle its body."
+            },
+            {
+              "title": "panel",
+              "body": "Required: Hold the items revealed by the header."
+            }
+          ]
+        },
+        {
+          "title": "Accessibility",
+          "items": [
+            {
+              "title": "Role",
+              "body": "button"
+            },
+            {
+              "title": "Accessible name",
+              "body": "Give each header the visible name of its section."
+            },
+            {
+              "title": "Focus",
+              "body": "Keep focus on the activated header and let normal navigation reach the open panel."
+            },
+            {
+              "title": "Keyboard",
+              "body": "Enter, Space or remote OK toggles the focused section."
+            },
+            {
+              "title": "Announcements",
+              "body": "Expose the expanded or collapsed state on the header."
+            }
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "id": "single",
+          "purpose": "Open one section at a time and allow all sections to be closed.",
+          "tokenRoles": [],
+          "platforms": [
+            {
+              "platform": "android",
+              "status": "implemented"
+            },
+            {
+              "platform": "desktop",
+              "status": "planned"
+            },
+            {
+              "platform": "game",
+              "status": "planned"
+            },
+            {
+              "platform": "ios",
+              "status": "implemented"
+            },
+            {
+              "platform": "react-native",
+              "status": "implemented"
+            },
+            {
+              "platform": "tv",
+              "status": "planned"
+            },
+            {
+              "platform": "web",
+              "status": "implemented"
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "id": "semantic.border.focus",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.layout.controlGap",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.size.controlMinimum",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.typography.label.lineHeight",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.typography.label.size",
+          "relation": "depends-on"
+        },
+        {
+          "id": "button",
+          "relation": "relates-to"
+        },
+        {
+          "id": "tabs",
+          "relation": "relates-to"
+        }
+      ],
+      "react": []
+    },
     {
       "id": "alert",
       "kind": "component",
@@ -85,7 +223,7 @@
           "platforms": [
             {
               "platform": "android",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "desktop",
@@ -97,11 +235,11 @@
             },
             {
               "platform": "ios",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "react-native",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "tv",
@@ -120,7 +258,7 @@
           "platforms": [
             {
               "platform": "android",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "desktop",
@@ -132,11 +270,11 @@
             },
             {
               "platform": "ios",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "react-native",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "tv",
@@ -155,7 +293,7 @@
           "platforms": [
             {
               "platform": "android",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "desktop",
@@ -167,11 +305,11 @@
             },
             {
               "platform": "ios",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "react-native",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "tv",
@@ -190,7 +328,7 @@
           "platforms": [
             {
               "platform": "android",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "desktop",
@@ -202,11 +340,11 @@
             },
             {
               "platform": "ios",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "react-native",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "tv",
@@ -527,7 +665,7 @@
           "platforms": [
             {
               "platform": "android",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "desktop",
@@ -539,11 +677,11 @@
             },
             {
               "platform": "ios",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "react-native",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "tv",
@@ -562,7 +700,7 @@
           "platforms": [
             {
               "platform": "android",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "desktop",
@@ -574,11 +712,11 @@
             },
             {
               "platform": "ios",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "react-native",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "tv",
@@ -597,7 +735,7 @@
           "platforms": [
             {
               "platform": "android",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "desktop",
@@ -609,11 +747,11 @@
             },
             {
               "platform": "ios",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "react-native",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "tv",
@@ -632,7 +770,7 @@
           "platforms": [
             {
               "platform": "android",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "desktop",
@@ -644,11 +782,11 @@
             },
             {
               "platform": "ios",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "react-native",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "tv",
@@ -872,7 +1010,7 @@
           "platforms": [
             {
               "platform": "android",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "desktop",
@@ -884,11 +1022,11 @@
             },
             {
               "platform": "ios",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "react-native",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "tv",
@@ -907,7 +1045,7 @@
           "platforms": [
             {
               "platform": "android",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "desktop",
@@ -919,11 +1057,11 @@
             },
             {
               "platform": "ios",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "react-native",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "tv",
@@ -942,7 +1080,7 @@
           "platforms": [
             {
               "platform": "android",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "desktop",
@@ -954,11 +1092,11 @@
             },
             {
               "platform": "ios",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "react-native",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "tv",
@@ -1246,7 +1384,7 @@
           "platforms": [
             {
               "platform": "android",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "desktop",
@@ -1258,11 +1396,11 @@
             },
             {
               "platform": "ios",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "react-native",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "tv",
@@ -1281,7 +1419,7 @@
           "platforms": [
             {
               "platform": "android",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "desktop",
@@ -1293,11 +1431,11 @@
             },
             {
               "platform": "ios",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "react-native",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "tv",
@@ -1401,6 +1539,193 @@
       ]
     },
     {
+      "id": "date-picker",
+      "kind": "component",
+      "name": "Date Picker",
+      "description": "Choose a calendar date with direct month and year navigation.",
+      "purpose": "Select one civil date without treating month and year navigation as a committed value.",
+      "lifecycle": "active",
+      "states": [
+        "default",
+        "pressed",
+        "selected",
+        "focus-visible"
+      ],
+      "sections": [
+        {
+          "title": "Selection",
+          "items": [
+            {
+              "title": "When to use",
+              "body": "A workflow accepts a known calendar date and needs a direct month and year jump."
+            },
+            {
+              "title": "Alternatives",
+              "body": "The person can choose a relative period from a shorter list."
+            },
+            {
+              "title": "Composition",
+              "body": "Compose one picker for each endpoint of a range. The consumer decides how to combine or validate endpoints."
+            }
+          ]
+        },
+        {
+          "title": "Anatomy",
+          "items": [
+            {
+              "title": "heading",
+              "body": "Required: Name the date being picked."
+            },
+            {
+              "title": "month-and-year",
+              "body": "Required: Open direct month, year, decade and century choices."
+            },
+            {
+              "title": "day",
+              "body": "Required: Commit a day from the visible month and announce its full date."
+            },
+            {
+              "title": "cancel",
+              "body": "Required: Dismiss the calendar and preserve the prior value."
+            }
+          ]
+        },
+        {
+          "title": "Accessibility",
+          "items": [
+            {
+              "title": "Role",
+              "body": "Focused dialog with a visible heading and labeled buttons."
+            },
+            {
+              "title": "Accessible name",
+              "body": "Each day has its full localized date."
+            },
+            {
+              "title": "Focus",
+              "body": "Keep keyboard focus visible and let users reach Cancel without selecting a date."
+            },
+            {
+              "title": "Keyboard",
+              "body": "Tab; Enter; Space; Escape"
+            },
+            {
+              "title": "Announcements",
+              "body": "Announce the saved date as selected and expose the month and year controls by name."
+            }
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "id": "calendar",
+          "purpose": "Pick a day without typing a date.",
+          "tokenRoles": [],
+          "platforms": [
+            {
+              "platform": "android",
+              "status": "implemented"
+            },
+            {
+              "platform": "desktop",
+              "status": "planned"
+            },
+            {
+              "platform": "game",
+              "status": "planned"
+            },
+            {
+              "platform": "ios",
+              "status": "implemented"
+            },
+            {
+              "platform": "react-native",
+              "status": "implemented"
+            },
+            {
+              "platform": "tv",
+              "status": "planned"
+            },
+            {
+              "platform": "web",
+              "status": "planned"
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "id": "semantic.border.focus",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.layout.controlGap",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.layout.dialogPadding",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.layout.groupGap",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.layout.sectionGap",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.radius.control",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.radius.dialog",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.size.androidTouchMinimum",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.size.controlMinimum",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.typography.body.size",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.typography.headingSmall.lineHeight",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.typography.headingSmall.size",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.typography.label.lineHeight",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.typography.label.size",
+          "relation": "depends-on"
+        },
+        {
+          "id": "button",
+          "relation": "relates-to"
+        },
+        {
+          "id": "dialog",
+          "relation": "relates-to"
+        },
+        {
+          "id": "select",
+          "relation": "relates-to"
+        }
+      ],
+      "react": []
+    },
+    {
       "id": "dialog",
       "kind": "component",
       "name": "Dialog",
@@ -1490,7 +1815,7 @@
           "platforms": [
             {
               "platform": "android",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "desktop",
@@ -1502,11 +1827,11 @@
             },
             {
               "platform": "ios",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "react-native",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "tv",
@@ -1525,7 +1850,7 @@
           "platforms": [
             {
               "platform": "android",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "desktop",
@@ -1537,11 +1862,11 @@
             },
             {
               "platform": "ios",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "react-native",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "tv",
@@ -1712,6 +2037,279 @@
       ]
     },
     {
+      "id": "empty-state",
+      "kind": "component",
+      "name": "Empty state",
+      "description": "An explanation in place of missing content, with a way forward.",
+      "purpose": "Say why content is missing and what people can do next.",
+      "lifecycle": "active",
+      "states": [
+        "focus-visible",
+        "busy",
+        "empty",
+        "error"
+      ],
+      "sections": [
+        {
+          "title": "Selection",
+          "items": [
+            {
+              "title": "When to use",
+              "body": "A list, a search or a page has no content to show."
+            },
+            {
+              "title": "Alternatives",
+              "body": "Use Progress while content loads and Alert when content is still present."
+            },
+            {
+              "title": "Composition",
+              "body": "Word a load failure and missing access differently. Keep filters and work when people try again, and show the busy state on the action."
+            }
+          ]
+        },
+        {
+          "title": "Anatomy",
+          "items": [
+            {
+              "title": "illustration",
+              "body": "Optional: Decorate the space. Assistive technology skips it."
+            },
+            {
+              "title": "heading",
+              "body": "Required: Name the cause."
+            },
+            {
+              "title": "explanation",
+              "body": "Required: Say what it means and what helps."
+            },
+            {
+              "title": "recovery-action",
+              "body": "Optional: Start, clear the filter or try again."
+            }
+          ]
+        },
+        {
+          "title": "Accessibility",
+          "items": [
+            {
+              "title": "Role",
+              "body": "No role of its own. The title is a heading."
+            },
+            {
+              "title": "Accessible name",
+              "body": "The visible heading."
+            },
+            {
+              "title": "Focus",
+              "body": "Showing the state leaves focus where it is. Only the action takes focus."
+            },
+            {
+              "title": "Keyboard",
+              "body": "Enter or Space activates the recovery action."
+            },
+            {
+              "title": "Announcements",
+              "body": "Announce no results and errors politely when they replace content."
+            }
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "id": "error",
+          "purpose": "The content could not load, or access is missing.",
+          "tokenRoles": [],
+          "platforms": [
+            {
+              "platform": "android",
+              "status": "implemented"
+            },
+            {
+              "platform": "desktop",
+              "status": "planned"
+            },
+            {
+              "platform": "game",
+              "status": "planned"
+            },
+            {
+              "platform": "ios",
+              "status": "implemented"
+            },
+            {
+              "platform": "react-native",
+              "status": "implemented"
+            },
+            {
+              "platform": "tv",
+              "status": "planned"
+            },
+            {
+              "platform": "web",
+              "status": "planned"
+            }
+          ]
+        },
+        {
+          "id": "first-use",
+          "purpose": "No content exists yet.",
+          "tokenRoles": [],
+          "platforms": [
+            {
+              "platform": "android",
+              "status": "implemented"
+            },
+            {
+              "platform": "desktop",
+              "status": "planned"
+            },
+            {
+              "platform": "game",
+              "status": "planned"
+            },
+            {
+              "platform": "ios",
+              "status": "implemented"
+            },
+            {
+              "platform": "react-native",
+              "status": "implemented"
+            },
+            {
+              "platform": "tv",
+              "status": "planned"
+            },
+            {
+              "platform": "web",
+              "status": "planned"
+            }
+          ]
+        },
+        {
+          "id": "no-results",
+          "purpose": "A search or filter matches no item.",
+          "tokenRoles": [],
+          "platforms": [
+            {
+              "platform": "android",
+              "status": "implemented"
+            },
+            {
+              "platform": "desktop",
+              "status": "planned"
+            },
+            {
+              "platform": "game",
+              "status": "planned"
+            },
+            {
+              "platform": "ios",
+              "status": "implemented"
+            },
+            {
+              "platform": "react-native",
+              "status": "implemented"
+            },
+            {
+              "platform": "tv",
+              "status": "planned"
+            },
+            {
+              "platform": "web",
+              "status": "planned"
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "id": "semantic.color.dark.danger",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.dark.muted",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.dark.text",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.light.danger",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.light.muted",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.light.text",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.lumiereDark.danger",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.lumiereDark.muted",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.lumiereDark.text",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.paintDark.danger",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.paintDark.muted",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.paintDark.text",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.layout.controlGap",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.layout.groupGap",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.layout.panelPadding",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.size.controlMinimum",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.typography.body.lineHeight",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.typography.body.size",
+          "relation": "depends-on"
+        },
+        {
+          "id": "alert",
+          "relation": "relates-to"
+        },
+        {
+          "id": "button",
+          "relation": "relates-to"
+        },
+        {
+          "id": "progress",
+          "relation": "relates-to"
+        }
+      ],
+      "react": []
+    },
+    {
       "id": "icon-button",
       "kind": "component",
       "name": "Icon button",
@@ -1792,7 +2390,7 @@
           "platforms": [
             {
               "platform": "android",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "desktop",
@@ -1804,11 +2402,11 @@
             },
             {
               "platform": "ios",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "react-native",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "tv",
@@ -1827,7 +2425,7 @@
           "platforms": [
             {
               "platform": "android",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "desktop",
@@ -1839,11 +2437,11 @@
             },
             {
               "platform": "ios",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "react-native",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "tv",
@@ -1862,7 +2460,7 @@
           "platforms": [
             {
               "platform": "android",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "desktop",
@@ -1874,11 +2472,11 @@
             },
             {
               "platform": "ios",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "react-native",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "tv",
@@ -1897,7 +2495,7 @@
           "platforms": [
             {
               "platform": "android",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "desktop",
@@ -1909,11 +2507,11 @@
             },
             {
               "platform": "ios",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "react-native",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "tv",
@@ -2002,6 +2600,305 @@
       ]
     },
     {
+      "id": "list-row",
+      "kind": "component",
+      "name": "List row",
+      "description": "One item of a list with its text, a visual and a trailing action.",
+      "purpose": "Present an item so people can read it, select it or open it.",
+      "lifecycle": "active",
+      "states": [
+        "default",
+        "hover",
+        "pressed",
+        "selected",
+        "focus-visible",
+        "disabled"
+      ],
+      "sections": [
+        {
+          "title": "Selection",
+          "items": [
+            {
+              "title": "When to use",
+              "body": "People scan items of one kind and act on one of them."
+            },
+            {
+              "title": "Alternatives",
+              "body": "Use Card for items with their own layout, and Radio group for a short fixed choice."
+            },
+            {
+              "title": "Composition",
+              "body": "Place rows in a list that supplies list semantics. Keep the trailing action beside the row target, so neither sits inside the other. Mark a selected row with more than color."
+            }
+          ]
+        },
+        {
+          "title": "Anatomy",
+          "items": [
+            {
+              "title": "leading",
+              "body": "Optional: Show a decorative visual for the item."
+            },
+            {
+              "title": "title",
+              "body": "Required: Name the item."
+            },
+            {
+              "title": "supporting-text",
+              "body": "Optional: Add one line of detail."
+            },
+            {
+              "title": "trailing-action",
+              "body": "Optional: Offer an action of its own beside the row target."
+            }
+          ]
+        },
+        {
+          "title": "Accessibility",
+          "items": [
+            {
+              "title": "Role",
+              "body": "listitem"
+            },
+            {
+              "title": "Accessible name",
+              "body": "Use the title and the supporting text. The trailing action has its own name."
+            },
+            {
+              "title": "Focus",
+              "body": "The row target and the trailing action take focus one after the other. A static row takes none."
+            },
+            {
+              "title": "Keyboard",
+              "body": "Enter or Space activates the focused target."
+            },
+            {
+              "title": "Announcements",
+              "body": "Expose the selected state of a selectable row."
+            }
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "id": "navigable",
+          "purpose": "The row opens its item.",
+          "tokenRoles": [],
+          "platforms": [
+            {
+              "platform": "android",
+              "status": "implemented"
+            },
+            {
+              "platform": "desktop",
+              "status": "planned"
+            },
+            {
+              "platform": "game",
+              "status": "planned"
+            },
+            {
+              "platform": "ios",
+              "status": "implemented"
+            },
+            {
+              "platform": "react-native",
+              "status": "implemented"
+            },
+            {
+              "platform": "tv",
+              "status": "planned"
+            },
+            {
+              "platform": "web",
+              "status": "planned"
+            }
+          ]
+        },
+        {
+          "id": "selectable",
+          "purpose": "The row marks its item as chosen.",
+          "tokenRoles": [],
+          "platforms": [
+            {
+              "platform": "android",
+              "status": "implemented"
+            },
+            {
+              "platform": "desktop",
+              "status": "planned"
+            },
+            {
+              "platform": "game",
+              "status": "planned"
+            },
+            {
+              "platform": "ios",
+              "status": "implemented"
+            },
+            {
+              "platform": "react-native",
+              "status": "implemented"
+            },
+            {
+              "platform": "tv",
+              "status": "planned"
+            },
+            {
+              "platform": "web",
+              "status": "planned"
+            }
+          ]
+        },
+        {
+          "id": "static",
+          "purpose": "Read only. The row takes no tap.",
+          "tokenRoles": [],
+          "platforms": [
+            {
+              "platform": "android",
+              "status": "implemented"
+            },
+            {
+              "platform": "desktop",
+              "status": "planned"
+            },
+            {
+              "platform": "game",
+              "status": "planned"
+            },
+            {
+              "platform": "ios",
+              "status": "implemented"
+            },
+            {
+              "platform": "react-native",
+              "status": "implemented"
+            },
+            {
+              "platform": "tv",
+              "status": "planned"
+            },
+            {
+              "platform": "web",
+              "status": "planned"
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "id": "semantic.color.dark.muted",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.dark.raised",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.dark.surface",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.dark.text",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.light.muted",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.light.raised",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.light.surface",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.light.text",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.lumiereDark.muted",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.lumiereDark.raised",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.lumiereDark.surface",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.lumiereDark.text",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.paintDark.muted",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.paintDark.raised",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.paintDark.surface",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.paintDark.text",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.layout.controlGap",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.size.androidTouchMinimum",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.size.controlMinimum",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.spacing.sm",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.typography.body.lineHeight",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.typography.body.size",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.typography.caption.lineHeight",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.typography.caption.size",
+          "relation": "depends-on"
+        },
+        {
+          "id": "card",
+          "relation": "relates-to"
+        },
+        {
+          "id": "menu",
+          "relation": "relates-to"
+        },
+        {
+          "id": "radio-group",
+          "relation": "relates-to"
+        }
+      ],
+      "react": []
+    },
+    {
       "id": "menu",
       "kind": "component",
       "name": "Menu",
@@ -2078,7 +2975,7 @@
           "platforms": [
             {
               "platform": "android",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "desktop",
@@ -2090,11 +2987,11 @@
             },
             {
               "platform": "ios",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "react-native",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "tv",
@@ -2113,7 +3010,7 @@
           "platforms": [
             {
               "platform": "android",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "desktop",
@@ -2125,11 +3022,11 @@
             },
             {
               "platform": "ios",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "react-native",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "tv",
@@ -2304,6 +3201,468 @@
       ]
     },
     {
+      "id": "panel",
+      "kind": "component",
+      "name": "Panel",
+      "description": "A titled region beside or above the main content.",
+      "purpose": "Keep a secondary view at hand without covering the main content.",
+      "lifecycle": "active",
+      "states": [
+        "focus-visible",
+        "collapsed",
+        "expanded"
+      ],
+      "sections": [
+        {
+          "title": "Selection",
+          "items": [
+            {
+              "title": "When to use",
+              "body": "People need an inspector, goals or navigation next to the main content."
+            },
+            {
+              "title": "Alternatives",
+              "body": "Use Sheet when the width has no room for both. Use Card for content without a toggle."
+            },
+            {
+              "title": "Composition",
+              "body": "Keep the header in place when the body is hidden, so focus stays on the toggle. The app holds the open state and keeps the selection and edits inside the body."
+            }
+          ]
+        },
+        {
+          "title": "Anatomy",
+          "items": [
+            {
+              "title": "heading",
+              "body": "Required: Name the region."
+            },
+            {
+              "title": "actions",
+              "body": "Optional: Hold a few commands for the region."
+            },
+            {
+              "title": "body",
+              "body": "Required: Present content that scrolls on its own when it is long."
+            },
+            {
+              "title": "toggle",
+              "body": "Required: Hide the body and show it again."
+            }
+          ]
+        },
+        {
+          "title": "Accessibility",
+          "items": [
+            {
+              "title": "Role",
+              "body": "region"
+            },
+            {
+              "title": "Accessible name",
+              "body": "Use the visible heading."
+            },
+            {
+              "title": "Focus",
+              "body": "Focus stays on the toggle when the body is hidden."
+            },
+            {
+              "title": "Keyboard",
+              "body": "Enter or Space on the toggle hides or shows the body."
+            },
+            {
+              "title": "Announcements",
+              "body": "Expose the expanded or collapsed state on the toggle."
+            }
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "id": "collapsible",
+          "purpose": "A region in the content flow that folds down to its header.",
+          "tokenRoles": [],
+          "platforms": [
+            {
+              "platform": "android",
+              "status": "implemented"
+            },
+            {
+              "platform": "desktop",
+              "status": "planned"
+            },
+            {
+              "platform": "game",
+              "status": "planned"
+            },
+            {
+              "platform": "ios",
+              "status": "implemented"
+            },
+            {
+              "platform": "react-native",
+              "status": "implemented"
+            },
+            {
+              "platform": "tv",
+              "status": "planned"
+            },
+            {
+              "platform": "web",
+              "status": "planned"
+            }
+          ]
+        },
+        {
+          "id": "docked",
+          "purpose": "A region fixed to an edge of a wide layout.",
+          "tokenRoles": [],
+          "platforms": [
+            {
+              "platform": "android",
+              "status": "implemented"
+            },
+            {
+              "platform": "desktop",
+              "status": "planned"
+            },
+            {
+              "platform": "game",
+              "status": "planned"
+            },
+            {
+              "platform": "ios",
+              "status": "implemented"
+            },
+            {
+              "platform": "react-native",
+              "status": "implemented"
+            },
+            {
+              "platform": "tv",
+              "status": "planned"
+            },
+            {
+              "platform": "web",
+              "status": "planned"
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "id": "component.panel.gap",
+          "relation": "depends-on"
+        },
+        {
+          "id": "component.panel.padding",
+          "relation": "depends-on"
+        },
+        {
+          "id": "component.panel.radius",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.dark.surface",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.dark.text",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.light.surface",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.light.text",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.lumiereDark.surface",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.lumiereDark.text",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.paintDark.surface",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.paintDark.text",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.layout.controlGap",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.radius.none",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.size.controlMinimum",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.typography.body.lineHeight",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.typography.body.size",
+          "relation": "depends-on"
+        },
+        {
+          "id": "accordion",
+          "relation": "relates-to"
+        },
+        {
+          "id": "card",
+          "relation": "relates-to"
+        },
+        {
+          "id": "sheet",
+          "relation": "relates-to"
+        }
+      ],
+      "react": []
+    },
+    {
+      "id": "popover",
+      "kind": "component",
+      "name": "Popover",
+      "description": "A bounded, non-modal surface anchored to a named trigger.",
+      "purpose": "Show supplementary information or controls beside their trigger while keeping the underlying work visible.",
+      "lifecycle": "active",
+      "states": [
+        "default",
+        "closed",
+        "open"
+      ],
+      "sections": [
+        {
+          "title": "Selection",
+          "items": [
+            {
+              "title": "When to use",
+              "body": "A trigger needs a bounded explanation or a small set of controls without leaving the current work."
+            },
+            {
+              "title": "Alternatives",
+              "body": "The decision blocks the task, the content is a single short description, or the panel needs to replace the workspace on a narrow screen."
+            },
+            {
+              "title": "Composition",
+              "body": "Give every surface an accessible name. The information variant keeps focus on the trigger; the interactive variant moves focus into the surface and MUST offer an explicit close control."
+            }
+          ]
+        },
+        {
+          "title": "Anatomy",
+          "items": [
+            {
+              "title": "trigger",
+              "body": "Required: A focusable, independently named control that opens and closes the surface."
+            },
+            {
+              "title": "surface",
+              "body": "Required: A bounded, raised panel positioned near the trigger and kept inside the viewport."
+            },
+            {
+              "title": "heading",
+              "body": "Optional: An optional title that names the surface for assistive technology through the accessible name."
+            },
+            {
+              "title": "content",
+              "body": "Required: Plain information or interactive controls; interactive content requires an explicit close control."
+            }
+          ]
+        },
+        {
+          "title": "Accessibility",
+          "items": [
+            {
+              "title": "Role",
+              "body": "dialog"
+            },
+            {
+              "title": "Accessible name",
+              "body": "Supply an accessible name for the surface on every open; keep the visible or accessible name on the trigger."
+            },
+            {
+              "title": "Focus",
+              "body": "The information variant keeps focus on the trigger. The interactive variant moves focus into the surface without trapping it; Escape, outside activation or the explicit close returns focus to the trigger."
+            },
+            {
+              "title": "Keyboard",
+              "body": "Escape dismisses the surface and restores focus to the trigger.; Tab moves through interactive content and leaves the surface without trapping focus."
+            },
+            {
+              "title": "Announcements",
+              "body": "Opening and closing announce through the dialog role without stealing focus from essential work."
+            }
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "id": "information",
+          "purpose": "Explain a control or condition without interactive content.",
+          "tokenRoles": [],
+          "platforms": [
+            {
+              "platform": "android",
+              "status": "implemented"
+            },
+            {
+              "platform": "desktop",
+              "status": "planned"
+            },
+            {
+              "platform": "game",
+              "status": "planned"
+            },
+            {
+              "platform": "ios",
+              "status": "implemented"
+            },
+            {
+              "platform": "react-native",
+              "status": "implemented"
+            },
+            {
+              "platform": "tv",
+              "status": "planned"
+            },
+            {
+              "platform": "web",
+              "status": "implemented"
+            }
+          ]
+        },
+        {
+          "id": "interactive",
+          "purpose": "Hold controls, links or form fields that act on the anchored task.",
+          "tokenRoles": [],
+          "platforms": [
+            {
+              "platform": "android",
+              "status": "implemented"
+            },
+            {
+              "platform": "desktop",
+              "status": "planned"
+            },
+            {
+              "platform": "game",
+              "status": "planned"
+            },
+            {
+              "platform": "ios",
+              "status": "implemented"
+            },
+            {
+              "platform": "react-native",
+              "status": "implemented"
+            },
+            {
+              "platform": "tv",
+              "status": "planned"
+            },
+            {
+              "platform": "web",
+              "status": "implemented"
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "id": "semantic.border.default",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.dark.border",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.dark.raised",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.dark.text",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.light.border",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.light.raised",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.light.text",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.elevation.overlay",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.layout.groupGap",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.layout.panelPadding",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.motion.normal",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.radius.panel",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.typography.body.lineHeight",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.typography.body.size",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.typography.headingSmall.lineHeight",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.typography.headingSmall.size",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.weight.semibold",
+          "relation": "depends-on"
+        },
+        {
+          "id": "button",
+          "relation": "relates-to"
+        },
+        {
+          "id": "tooltip",
+          "relation": "relates-to"
+        },
+        {
+          "id": "dialog",
+          "relation": "relates-to"
+        }
+      ],
+      "react": []
+    },
+    {
       "id": "progress",
       "kind": "component",
       "name": "Progress",
@@ -2382,7 +3741,7 @@
           "platforms": [
             {
               "platform": "android",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "desktop",
@@ -2394,11 +3753,11 @@
             },
             {
               "platform": "ios",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "react-native",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "tv",
@@ -2417,7 +3776,7 @@
           "platforms": [
             {
               "platform": "android",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "desktop",
@@ -2429,11 +3788,11 @@
             },
             {
               "platform": "ios",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "react-native",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "tv",
@@ -2642,7 +4001,7 @@
           "platforms": [
             {
               "platform": "android",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "desktop",
@@ -2654,11 +4013,11 @@
             },
             {
               "platform": "ios",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "react-native",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "tv",
@@ -2677,7 +4036,7 @@
           "platforms": [
             {
               "platform": "android",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "desktop",
@@ -2689,11 +4048,11 @@
             },
             {
               "platform": "ios",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "react-native",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "tv",
@@ -2895,7 +4254,7 @@
           "platforms": [
             {
               "platform": "android",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "desktop",
@@ -2907,11 +4266,11 @@
             },
             {
               "platform": "ios",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "react-native",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "tv",
@@ -2930,7 +4289,7 @@
           "platforms": [
             {
               "platform": "android",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "desktop",
@@ -2942,11 +4301,11 @@
             },
             {
               "platform": "ios",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "react-native",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "tv",
@@ -3155,7 +4514,7 @@
           "platforms": [
             {
               "platform": "android",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "desktop",
@@ -3167,11 +4526,11 @@
             },
             {
               "platform": "ios",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "react-native",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "tv",
@@ -3190,7 +4549,7 @@
           "platforms": [
             {
               "platform": "android",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "desktop",
@@ -3202,11 +4561,11 @@
             },
             {
               "platform": "ios",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "react-native",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "tv",
@@ -3474,6 +4833,227 @@
       ]
     },
     {
+      "id": "sheet",
+      "kind": "component",
+      "name": "Sheet",
+      "description": "A bounded surface that slides over the edge of the work.",
+      "purpose": "Show tools or an inspector beside visible work, then return to it.",
+      "lifecycle": "active",
+      "states": [
+        "focus-visible",
+        "closed",
+        "open"
+      ],
+      "sections": [
+        {
+          "title": "Selection",
+          "items": [
+            {
+              "title": "When to use",
+              "body": "People pick parts or tools, or edit a selection, on a narrow screen."
+            },
+            {
+              "title": "Alternatives",
+              "body": "Use Dialog for a decision that stops the work, and Panel when the width has room for both."
+            },
+            {
+              "title": "Composition",
+              "body": "Keep the selection, edits and scroll position of the work when the sheet opens or closes. Respect the safe areas. Open the expanded variant only on request."
+            }
+          ]
+        },
+        {
+          "title": "Anatomy",
+          "items": [
+            {
+              "title": "header",
+              "body": "Required: Name the sheet and hold its close control."
+            },
+            {
+              "title": "close-action",
+              "body": "Required: Close or collapse the sheet and return to the work."
+            },
+            {
+              "title": "content",
+              "body": "Required: Scroll on its own inside the bounded height."
+            }
+          ]
+        },
+        {
+          "title": "Accessibility",
+          "items": [
+            {
+              "title": "Role",
+              "body": "dialog"
+            },
+            {
+              "title": "Accessible name",
+              "body": "Use the visible title."
+            },
+            {
+              "title": "Focus",
+              "body": "Move focus inside on open and back to the trigger or the work on close."
+            },
+            {
+              "title": "Keyboard",
+              "body": "Tab reaches the controls inside.; Escape or Back closes the sheet."
+            },
+            {
+              "title": "Announcements",
+              "body": "Announce the title when the sheet opens."
+            }
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "id": "expanded",
+          "purpose": "Long browsing in the full height, opened by an explicit choice.",
+          "tokenRoles": [],
+          "platforms": [
+            {
+              "platform": "android",
+              "status": "implemented"
+            },
+            {
+              "platform": "desktop",
+              "status": "planned"
+            },
+            {
+              "platform": "game",
+              "status": "planned"
+            },
+            {
+              "platform": "ios",
+              "status": "implemented"
+            },
+            {
+              "platform": "react-native",
+              "status": "implemented"
+            },
+            {
+              "platform": "tv",
+              "status": "planned"
+            },
+            {
+              "platform": "web",
+              "status": "implemented"
+            }
+          ]
+        },
+        {
+          "id": "routine",
+          "purpose": "Tools or an inspector in at most 40% of the height of a narrow screen, so the work stays visible.",
+          "tokenRoles": [],
+          "platforms": [
+            {
+              "platform": "android",
+              "status": "implemented"
+            },
+            {
+              "platform": "desktop",
+              "status": "planned"
+            },
+            {
+              "platform": "game",
+              "status": "planned"
+            },
+            {
+              "platform": "ios",
+              "status": "implemented"
+            },
+            {
+              "platform": "react-native",
+              "status": "implemented"
+            },
+            {
+              "platform": "tv",
+              "status": "planned"
+            },
+            {
+              "platform": "web",
+              "status": "implemented"
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "id": "component.panel.gap",
+          "relation": "depends-on"
+        },
+        {
+          "id": "component.panel.padding",
+          "relation": "depends-on"
+        },
+        {
+          "id": "component.panel.radius",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.dark.surface",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.dark.text",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.light.surface",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.light.text",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.lumiereDark.surface",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.lumiereDark.text",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.paintDark.surface",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.paintDark.text",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.elevation.modal",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.layout.controlGap",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.size.controlMinimum",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.typography.body.lineHeight",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.typography.body.size",
+          "relation": "depends-on"
+        },
+        {
+          "id": "dialog",
+          "relation": "relates-to"
+        },
+        {
+          "id": "panel",
+          "relation": "relates-to"
+        }
+      ],
+      "react": []
+    },
+    {
       "id": "switch",
       "kind": "component",
       "name": "Switch",
@@ -3563,7 +5143,7 @@
           "platforms": [
             {
               "platform": "android",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "desktop",
@@ -3575,11 +5155,11 @@
             },
             {
               "platform": "ios",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "react-native",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "tv",
@@ -3856,7 +5436,7 @@
           "platforms": [
             {
               "platform": "android",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "desktop",
@@ -3868,11 +5448,11 @@
             },
             {
               "platform": "ios",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "react-native",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "tv",
@@ -3891,7 +5471,7 @@
           "platforms": [
             {
               "platform": "android",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "desktop",
@@ -3903,11 +5483,11 @@
             },
             {
               "platform": "ios",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "react-native",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "tv",
@@ -4237,7 +5817,7 @@
           "platforms": [
             {
               "platform": "android",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "desktop",
@@ -4249,11 +5829,11 @@
             },
             {
               "platform": "ios",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "react-native",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "tv",
@@ -4272,7 +5852,7 @@
           "platforms": [
             {
               "platform": "android",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "desktop",
@@ -4284,11 +5864,11 @@
             },
             {
               "platform": "ios",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "react-native",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "tv",
@@ -4307,7 +5887,7 @@
           "platforms": [
             {
               "platform": "android",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "desktop",
@@ -4319,11 +5899,11 @@
             },
             {
               "platform": "ios",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "react-native",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "tv",
@@ -4342,7 +5922,7 @@
           "platforms": [
             {
               "platform": "android",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "desktop",
@@ -4354,11 +5934,11 @@
             },
             {
               "platform": "ios",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "react-native",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "tv",
@@ -4454,6 +6034,219 @@
       ]
     },
     {
+      "id": "toast",
+      "kind": "component",
+      "name": "Toast",
+      "description": "A short message that confirms a result and then leaves.",
+      "purpose": "Confirm a noncritical result without stopping the work.",
+      "lifecycle": "active",
+      "states": [
+        "default",
+        "hover",
+        "focus-visible"
+      ],
+      "sections": [
+        {
+          "title": "Selection",
+          "items": [
+            {
+              "title": "When to use",
+              "body": "An action worked and people can go on without an answer."
+            },
+            {
+              "title": "Alternatives",
+              "body": "Use Alert for an error or an action people need to take."
+            },
+            {
+              "title": "Composition",
+              "body": "Show one toast at a time. Give more time when assistive technology asks for it, and pause while the pointer or focus is on the toast. Keep the undo action available elsewhere when losing it matters."
+            }
+          ]
+        },
+        {
+          "title": "Anatomy",
+          "items": [
+            {
+              "title": "message",
+              "body": "Required: Say what happened."
+            },
+            {
+              "title": "undo-action",
+              "body": "Optional: Take the result back."
+            },
+            {
+              "title": "dismiss-action",
+              "body": "Required: Hide the message before its time."
+            }
+          ]
+        },
+        {
+          "title": "Accessibility",
+          "items": [
+            {
+              "title": "Role",
+              "body": "status"
+            },
+            {
+              "title": "Accessible name",
+              "body": "The visible message."
+            },
+            {
+              "title": "Focus",
+              "body": "Showing a toast leaves focus where it is. Its actions stay reachable."
+            },
+            {
+              "title": "Keyboard",
+              "body": "Enter or Space activates undo or dismiss."
+            },
+            {
+              "title": "Announcements",
+              "body": "Announce the message once, politely."
+            }
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "id": "status",
+          "purpose": "Confirm a finished action.",
+          "tokenRoles": [],
+          "platforms": [
+            {
+              "platform": "android",
+              "status": "implemented"
+            },
+            {
+              "platform": "desktop",
+              "status": "planned"
+            },
+            {
+              "platform": "game",
+              "status": "planned"
+            },
+            {
+              "platform": "ios",
+              "status": "implemented"
+            },
+            {
+              "platform": "react-native",
+              "status": "implemented"
+            },
+            {
+              "platform": "tv",
+              "status": "planned"
+            },
+            {
+              "platform": "web",
+              "status": "planned"
+            }
+          ]
+        },
+        {
+          "id": "undo",
+          "purpose": "Confirm a reversible action and offer to take it back.",
+          "tokenRoles": [],
+          "platforms": [
+            {
+              "platform": "android",
+              "status": "implemented"
+            },
+            {
+              "platform": "desktop",
+              "status": "planned"
+            },
+            {
+              "platform": "game",
+              "status": "planned"
+            },
+            {
+              "platform": "ios",
+              "status": "implemented"
+            },
+            {
+              "platform": "react-native",
+              "status": "implemented"
+            },
+            {
+              "platform": "tv",
+              "status": "planned"
+            },
+            {
+              "platform": "web",
+              "status": "planned"
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "id": "component.panel.padding",
+          "relation": "depends-on"
+        },
+        {
+          "id": "component.panel.radius",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.dark.surface",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.dark.text",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.light.surface",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.light.text",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.lumiereDark.surface",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.lumiereDark.text",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.paintDark.surface",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.color.paintDark.text",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.elevation.overlay",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.layout.controlGap",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.size.controlMinimum",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.typography.body.lineHeight",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.typography.body.size",
+          "relation": "depends-on"
+        },
+        {
+          "id": "alert",
+          "relation": "relates-to"
+        }
+      ],
+      "react": []
+    },
+    {
       "id": "toolbar",
       "kind": "component",
       "name": "Toolbar",
@@ -4529,7 +6322,7 @@
           "platforms": [
             {
               "platform": "android",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "desktop",
@@ -4541,11 +6334,11 @@
             },
             {
               "platform": "ios",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "react-native",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "tv",
@@ -4564,7 +6357,7 @@
           "platforms": [
             {
               "platform": "android",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "desktop",
@@ -4576,11 +6369,11 @@
             },
             {
               "platform": "ios",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "react-native",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "tv",
@@ -4733,7 +6526,7 @@
           "platforms": [
             {
               "platform": "android",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "desktop",
@@ -4745,11 +6538,11 @@
             },
             {
               "platform": "ios",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "react-native",
-              "status": "planned"
+              "status": "implemented"
             },
             {
               "platform": "tv",
