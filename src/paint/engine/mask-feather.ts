@@ -31,9 +31,10 @@ export function featherCoverage(data: Uint8ClampedArray, width: number, height: 
   const a = new Uint8Array(count);
   const b = new Uint8Array(count);
   for (let i = 0; i < count; i++) a[i] = data[i * 4 + 3];
-  for (let pass = 0; pass < 3; pass++) {
-    boxPass(a, b, width, height, radius, false);
-    boxPass(b, a, width, height, radius, true);
+  // Three boxes of the full radius spread wider than a Gaussian of that radius. These three match it.
+  for (const reach of [radius, radius - 1, radius - 1]) {
+    boxPass(a, b, width, height, reach, false);
+    boxPass(b, a, width, height, reach, true);
   }
   for (let i = 0; i < count; i++) data[i * 4 + 3] = Math.round((data[i * 4 + 3] * a[i]) / 255);
 }
