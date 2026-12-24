@@ -77,6 +77,9 @@
   }
   @media (max-width: 360px) {
     .nav .wrap { padding-inline: var(--wbs-spacing-sm); }
+    /* Three menus with long names pushed the language button off the screen, so it keeps its globe only. */
+    .nav .games summary svg { display: none; }
+    .nav .lang summary { font-size: 0; }
   }
   /* The menu button took 40 px, so the narrowest phones keep search in the Find chip of Projects, and the language button stays on screen. */
   @media (max-width: 400px) {

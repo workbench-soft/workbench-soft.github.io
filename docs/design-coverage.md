@@ -19,6 +19,9 @@ reason.
 | Guides                                 | Yes    | No buttons                | The language list is links in native `details`                                                 |
 | Sky Altar astrology                    | Yes    | No buttons                | The sign list is a native `select`, since the shared one needs React. The app links use `.btn` |
 
+At 320 px and 200% text the studio pages in the table keep their words on the
+screen. `src/styles/site.css` breaks a word that is wider than the phone.
+
 ## Static pages
 
 | Page                                                                               | What stays local, and why                                                                 |
