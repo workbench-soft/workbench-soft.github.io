@@ -42,6 +42,17 @@ Resolve failures and repeat the affected checks rather than widening tolerances 
 
 **Decision: sign-off blocked.** This review follows [W13](https://github.com/workbench-soft/workbench-soft.github.io/issues/1484). Evidence from an earlier release, a local build or a fixture retains its original scope. Both P0 and P1 requirements must pass against a single recorded site and service pair before acceptance.
 
+### Live release pair with retouch tools (2026-12-24)
+
+The [production smoke](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/51565722698) passed on the live site
+`859de8541296c2900ac37080958dd6511983ea31` and room service
+`6c289f6e8d133b44e2be8447c65184d0f9a93256`, in Chromium 134.0.6998.35, Firefox
+135.0 and WebKit 18.4. All three loaded engine SHA-256
+`a21b4c25b2dbb6935778b255e05c59b3cdec9f043f0b0b08baa30ee016560ffa`. It now also
+covers the 7 retouch brushes and Liquify, see [R08a](paint-retouch.md#r08-released-editor-check-2026-12-24).
+The service part is an identity check. Production collaboration, two-device
+recovery and physical devices remain open.
+
 ### Deployment provenance for separate site and service revisions
 
 The [Pages deployment](https://github.com/workbench-soft/workbench-soft.github.io/actions/runs/48526997966/job/149085475612)
