@@ -24,8 +24,28 @@ shared button the studio colors and the 12 px panel corner.
 | Corner button to the order form           | A floating link. The catalog has no floating action                                    |
 | Project groups, features and architecture | Native `details`, where several can stay open. The shared accordion opens one          |
 
-Kinetic, the party games and Paint have their own surfaces and are not part of
-this list.
+The party games have their own surfaces and are not part of this list.
+
+## Paint
+
+Paint is React and uses the released package `@workbench-soft/web-ui` with the `paint-dark` theme of the snapshot. `src/paint/styles/21-web-ui.css` holds the few rules that keep older dialog styles off the shared controls.
+
+| Shared control | Where                                  |
+| -------------- | -------------------------------------- |
+| `Button`       | The commands of the dialogs            |
+| `Select`       | The export format and the Liquify mode |
+| `Checkbox`     | The export options                     |
+
+| Control that stays local                 | Reason                                                                                               |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Tool palette, layers and command bar     | Dense editor buttons with a shortcut mark or a pressed state. Shared text buttons have no such state |
+| Sliders with a number beside them        | The catalog has no slider                                                                            |
+| Dialog frames                            | They already use Radix, block editor shortcuts and return focus to the canvas                        |
+| Labelled fields in the shared room forms | They keep their own label, limits and order of notes. A later slice can move them                    |
+
+## Kinetic
+
+Kinetic is Preact, and its build fails when the first screen downloads more script than its limit. The shared package needs React and Radix, so Kinetic takes only the shared tokens. Its buttons, dialogs and menus stay local until the system has controls without React.
 
 ## Public design catalog
 
