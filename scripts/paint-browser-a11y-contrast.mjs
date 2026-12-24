@@ -46,8 +46,10 @@ export async function verifyFieldContrast(browser, url) {
       }
     };
     await check('.options', 3);
+    // The standalone page has no New dialog.
+    const react = process.env.PAINT_BROWSER_DIST === '1' ? [['#new', '[role=dialog]:not([popover])', 2]] : [];
     for (const [trigger, dialog, least] of [
-      ['#new', '[role=dialog]:not([popover])', 2],
+      ...react,
       ['#save', '#exportDialog', 3],
       ['#upscale', '#upscaleDialog', 2],
     ]) {
