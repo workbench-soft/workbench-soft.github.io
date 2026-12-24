@@ -1,3 +1,4 @@
+import { Button } from '@workbench-soft/web-ui/button';
 import type { CorrectionCopy } from './color-correction-copy-en';
 
 type Props = {
@@ -13,15 +14,15 @@ type Props = {
 export function CorrectionPanelFooter({ copy, busy, autoBusy, dirty, reset, cancel, apply }: Props) {
   return (
     <div className="dialog-actions">
-      <button type="button" disabled={busy} onClick={reset}>
+      <Button variant="secondary" type="button" disabled={busy} onClick={reset}>
         {copy.reset}
-      </button>
-      <button type="button" disabled={busy} onClick={cancel}>
+      </Button>
+      <Button variant="secondary" type="button" disabled={busy} onClick={cancel}>
         {copy.cancel}
-      </button>
-      <button type="button" disabled={busy || autoBusy || !dirty} onClick={apply}>
+      </Button>
+      <Button variant="primary" type="button" disabled={busy || autoBusy || !dirty} onClick={apply}>
         {copy.apply}
-      </button>
+      </Button>
     </div>
   );
 }

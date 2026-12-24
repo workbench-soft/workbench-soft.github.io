@@ -1,5 +1,6 @@
 import { useId } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
+import { Button } from '@workbench-soft/web-ui/button';
 import { PaintModalContent } from './PaintModalContent';
 import type { EditorLiquifySession } from '../editor/liquify-local-session';
 import { correctionCopy } from './color-correction-copy';
@@ -60,12 +61,12 @@ export function LiquifyPanel({ session, locale, close, restoreFocus }: Props) {
             labels={labels}
           />
           <div className="dialog-actions">
-            <button type="button" disabled={busy} onClick={() => mounted?.commands.cancel()}>
+            <Button variant="secondary" type="button" disabled={busy} onClick={() => mounted?.commands.cancel()}>
               {copy.cancel}
-            </button>
-            <button type="button" disabled={busy || !state?.canApply} onClick={liquify.apply}>
+            </Button>
+            <Button variant="primary" type="button" disabled={busy || !state?.canApply} onClick={liquify.apply}>
               {copy.apply}
-            </button>
+            </Button>
           </div>
         </PaintModalContent>
       </Dialog.Portal>
