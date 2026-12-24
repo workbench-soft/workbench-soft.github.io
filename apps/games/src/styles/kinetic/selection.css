@@ -9,7 +9,7 @@
 }
 .part-properties summary {
   cursor: pointer;
-  min-height: 44px;
+  min-height: var(--wbs-component-button-minimum);
   padding: 14px 0;
 }
 .part-properties summary:focus-visible {
@@ -22,7 +22,7 @@
 .part-properties dl div {
   display: flex;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--wbs-layout-control-gap);
 }
 .part-properties dd {
   margin: 0;
@@ -43,8 +43,8 @@
 #connect-action > button,
 #disconnect-action > button {
   width: 100%;
-  min-height: 44px;
-  margin-top: 8px;
+  min-height: var(--wbs-component-button-minimum);
+  margin-top: var(--wbs-spacing-sm);
 }
 #connection-status:not([hidden]),
 #transmission-warning:not([hidden]) {

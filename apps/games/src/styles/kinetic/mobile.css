@@ -1,6 +1,6 @@
 @media (max-width: 560px) {
   body > header {
-    padding-inline: 8px;
+    padding-inline: var(--wbs-spacing-sm);
   }
   .brand {
     font-size: 12px;
@@ -19,9 +19,9 @@
     display: none;
   }
   .canvas-top {
-    top: 8px;
-    left: 8px;
-    right: 8px;
+    top: var(--wbs-spacing-sm);
+    left: var(--wbs-spacing-sm);
+    right: var(--wbs-spacing-sm);
     justify-content: flex-end;
   }
 }

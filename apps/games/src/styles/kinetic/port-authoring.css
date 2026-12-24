@@ -1,7 +1,7 @@
 .port-authoring {
   display: grid;
-  gap: 8px;
-  margin-top: 12px;
+  gap: var(--wbs-layout-control-gap);
+  margin-top: var(--wbs-spacing-md);
 }
 .port-field {
   display: grid;
@@ -11,17 +11,17 @@
 .port-field select,
 #connection-picker {
   width: 100%;
-  min-height: 44px;
+  min-height: var(--wbs-size-control-minimum);
   font: inherit;
   color: inherit;
   background: #263544;
   border: 1px solid #70879c;
-  border-radius: 8px;
+  border-radius: var(--wbs-radius-control);
   padding: 6px;
 }
 .port-authoring button,
 #unlink-selected {
-  min-height: 44px;
+  min-height: var(--wbs-component-button-minimum);
 }
 #connect-action button[aria-disabled='true'],
 #unlink-selected[aria-disabled='true'],
@@ -44,18 +44,18 @@
 
 .canvas-connection {
   display: grid;
-  gap: 4px;
+  gap: var(--wbs-spacing-xs);
   margin: 0 0 10px;
 }
 .canvas-connection[hidden] {
   display: none;
 }
 #connection-on-board {
-  min-height: 44px;
+  min-height: var(--wbs-size-control-minimum);
   width: 100%;
   border-color: #83b5a0;
   color: #c6fbd1;
-  font-weight: 700;
+  font-weight: var(--wbs-weight-bold);
   white-space: normal;
 }
 .canvas-connection p {

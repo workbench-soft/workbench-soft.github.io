@@ -11,7 +11,7 @@
 }
 .starter-example-grid {
   display: grid;
-  gap: 12px;
+  gap: var(--wbs-layout-group-gap);
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 .tutorial-dialog .starter-card {
@@ -70,8 +70,8 @@
 }
 .starter-guide-options summary {
   cursor: pointer;
-  font-weight: 700;
-  min-height: 44px;
+  font-weight: var(--wbs-weight-bold);
+  min-height: var(--wbs-component-button-minimum);
 }
 @media (max-width: 620px) {
   .starter-example-grid {

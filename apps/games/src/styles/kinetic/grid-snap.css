@@ -2,10 +2,10 @@
 .mechanical-snap-setting {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--wbs-layout-control-gap);
   color: #dce7f1;
   font-size: 12px;
-  min-height: 44px;
+  min-height: var(--wbs-size-control-minimum);
 }
 .snap-settings {
   max-width: 240px;
@@ -21,14 +21,14 @@
   font-size: 11px;
 }
 #grid-snap {
-  min-height: 44px;
+  min-height: var(--wbs-size-control-minimum);
   min-width: 0;
   flex: 1;
   background: #263544;
   color: #edf5ff;
   border: 1px solid #70879c;
   border-radius: 6px;
-  padding: 4px;
+  padding: var(--wbs-spacing-xs);
   font: inherit;
 }
 #grid-snap:focus-visible {

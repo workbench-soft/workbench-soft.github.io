@@ -3,14 +3,14 @@
   position: absolute;
   z-index: 2;
   top: var(--objective-top);
-  left: 12px;
+  left: var(--wbs-spacing-md);
   display: flex;
   flex-direction: column;
   width: min(300px, calc(100% - 24px));
   max-height: max(56px, min(50%, calc(100% - var(--objective-top) - var(--transport-clearance, 80px))));
   overflow: hidden;
   border: 1px solid #426057;
-  border-radius: 12px;
+  border-radius: var(--wbs-radius-panel);
   background: #192a38ed;
   box-shadow: 0 8px 30px #0004;
   pointer-events: auto;
@@ -28,13 +28,13 @@
 
 .objective-header strong {
   display: block;
-  font-size: 1rem;
+  font-size: var(--wbs-typography-body-size);
 }
 
 #goal-progress {
   display: block;
   color: #b8c9d9;
-  font-size: 0.875rem;
+  font-size: var(--wbs-typography-label-size);
 }
 
 #toggle-objective {
@@ -44,7 +44,7 @@
 
 #objective-details {
   min-height: 0;
-  padding: 12px;
+  padding: var(--wbs-spacing-md);
   border-top: 1px solid #426057;
   overflow: auto;
   overscroll-behavior: contain;
@@ -52,7 +52,7 @@
 
 #objective-details:not([hidden]) {
   display: grid;
-  gap: 16px;
+  gap: var(--wbs-layout-section-gap);
 }
 
 #objective-details p {
@@ -78,22 +78,22 @@
 
 .objective-list {
   margin: 8px 0 0;
-  padding-inline-start: 24px;
+  padding-inline-start: var(--wbs-spacing-xl);
 }
 
 .campaign-run-actions {
   display: grid;
   gap: var(--wbs-layout-control-gap);
-  margin-block: 12px;
+  margin-block: var(--wbs-spacing-md);
 }
 
 #mission-hint button {
-  margin-block-start: 12px;
+  margin-block-start: var(--wbs-spacing-md);
 }
 
 @container workbench (max-width: 500px) {
   .objective {
     width: min(264px, calc(100% - 16px));
-    left: 8px;
+    left: var(--wbs-spacing-sm);
   }
 }

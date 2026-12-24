@@ -5,7 +5,7 @@
   padding: 10px;
   background: #17232f;
   border: 1px solid #3b4a5b;
-  border-radius: 8px;
+  border-radius: var(--wbs-radius-control);
 }
 .library-entry p {
   margin: 0;
@@ -29,10 +29,10 @@
 /* Keep its word whole; the wider Parts and Inspector buttons give up the space instead. */
 #quick-placement {
   flex: 0 0 auto;
-  min-width: 44px;
+  min-width: var(--wbs-size-control-minimum);
 }
 .panel-controls :is(#quick-place, #quick-starter-part) {
-  min-width: 44px;
+  min-width: var(--wbs-size-control-minimum);
   max-width: 88px;
   padding: 4px 6px;
   overflow-wrap: anywhere;
@@ -40,14 +40,14 @@
 
 .basic-parts-notice {
   display: grid;
-  gap: 4px;
-  margin-bottom: 8px;
+  gap: var(--wbs-spacing-xs);
+  margin-bottom: var(--wbs-spacing-sm);
 }
 .basic-parts-notice button {
   width: 100%;
-  min-height: 44px;
+  min-height: var(--wbs-component-button-minimum);
   border-color: #a9f3ba;
-  font-weight: 700;
+  font-weight: var(--wbs-weight-bold);
   overflow-wrap: anywhere;
 }
 .basic-parts-notice p {
@@ -63,9 +63,9 @@
 .repeat-placement {
   display: flex;
   align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  margin-bottom: 8px;
+  gap: var(--wbs-layout-control-gap);
+  min-height: var(--wbs-size-control-minimum);
+  margin-bottom: var(--wbs-spacing-sm);
   font-size: 12px;
   line-height: 1.4;
   color: #d0dce7;
@@ -89,5 +89,5 @@
 
 #quick-starter-part {
   border-color: #a9f3ba;
-  font-weight: 700;
+  font-weight: var(--wbs-weight-bold);
 }

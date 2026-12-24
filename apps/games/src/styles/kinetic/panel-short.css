@@ -20,5 +20,5 @@
 
 .studio-layout[data-dock='short'] #clipboard-text {
   height: 64px;
-  min-height: 44px;
+  min-height: var(--wbs-size-control-minimum);
 }

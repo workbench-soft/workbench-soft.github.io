@@ -1,6 +1,6 @@
 #kinetic-home {
-  min-height: 44px;
-  min-width: 44px;
+  min-height: var(--wbs-size-control-minimum);
+  min-width: var(--wbs-size-control-minimum);
   gap: 6px;
   letter-spacing: 0;
 }

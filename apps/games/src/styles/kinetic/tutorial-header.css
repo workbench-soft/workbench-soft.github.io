@@ -2,8 +2,8 @@
   display: none;
 }
 #tutorial-help {
-  min-width: 44px;
-  min-height: 44px;
+  min-width: var(--wbs-size-control-minimum);
+  min-height: var(--wbs-size-control-minimum);
 }
 @media (max-width: 850px) {
   .brand > span,
@@ -12,7 +12,7 @@
     display: none;
   }
   body > header {
-    padding-inline: 8px;
+    padding-inline: var(--wbs-spacing-sm);
   }
   #mission-selector {
     flex: 1;
@@ -20,14 +20,14 @@
   }
   #mission-selector select {
     min-width: 80px;
-    min-height: 44px;
+    min-height: var(--wbs-size-control-minimum);
     width: 100%;
   }
   #campaign-browser-panel {
     flex-shrink: 0;
   }
   #campaign-open {
-    min-height: 44px;
+    min-height: var(--wbs-size-control-minimum);
   }
   .session {
     gap: 6px;
@@ -42,7 +42,7 @@
   }
   body > header {
     gap: 2px;
-    padding-inline: 4px;
+    padding-inline: var(--wbs-spacing-xs);
   }
   .mission,
   .session {
@@ -51,8 +51,8 @@
   #tutorial-help,
   #campaign-open,
   #share {
-    min-width: 44px;
-    padding-inline: 4px;
+    min-width: var(--wbs-size-control-minimum);
+    padding-inline: var(--wbs-spacing-xs);
   }
 }
 @media (max-width: 560px) and (min-height: 401px) {

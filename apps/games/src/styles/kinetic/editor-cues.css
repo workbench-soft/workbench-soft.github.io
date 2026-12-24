@@ -3,7 +3,7 @@
 }
 .inspection-stop {
   color: #ffdc9b;
-  font-weight: 700;
+  font-weight: var(--wbs-weight-bold);
 }
 @media (forced-colors: active) {
   .inspection-stop {

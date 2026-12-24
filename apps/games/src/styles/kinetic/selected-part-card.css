@@ -1,16 +1,16 @@
 .selected-part-card {
   display: grid;
   gap: 6px;
-  padding: 8px;
+  padding: var(--wbs-spacing-sm);
   margin: 8px 0;
   border: 1px solid #709b83;
   background: #20352f;
-  border-radius: 8px;
+  border-radius: var(--wbs-radius-control);
 }
 .selected-part-heading {
   display: grid;
   grid-template-columns: minmax(0, 56px) minmax(0, 1fr);
-  gap: 8px;
+  gap: var(--wbs-layout-control-gap);
   align-items: center;
 }
 .selected-part-heading svg {
@@ -30,7 +30,7 @@
   min-height: 0;
 }
 .selected-part-card button {
-  min-height: 44px;
+  min-height: var(--wbs-component-button-minimum);
   width: 100%;
   padding: 6px 8px;
   white-space: normal;
@@ -38,7 +38,7 @@
 .selected-part-card #context-fit {
   border-color: #83b5a0;
   color: #c6fbd1;
-  font-weight: 700;
+  font-weight: var(--wbs-weight-bold);
 }
 #part-settings-panel:focus-visible,
 .selected-part-card button:focus-visible {

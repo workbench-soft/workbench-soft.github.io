@@ -8,16 +8,16 @@
   overflow-wrap: anywhere;
 }
 .group-selection .two {
-  margin-top: 8px;
+  margin-top: var(--wbs-spacing-sm);
 }
 .group-selection button,
 #group-selection summary {
-  min-height: 44px;
+  min-height: var(--wbs-component-button-minimum);
 }
 #duplicate,
 #delete {
-  min-inline-size: 44px;
-  min-block-size: 44px;
+  min-inline-size: var(--wbs-size-control-minimum);
+  min-block-size: var(--wbs-size-control-minimum);
 }
 #group-selection summary {
   display: list-item;
@@ -33,8 +33,8 @@
 .group-selection-row {
   display: flex;
   align-items: center;
-  min-height: 44px;
-  gap: 8px;
+  min-height: var(--wbs-size-control-minimum);
+  gap: var(--wbs-layout-control-gap);
   padding: 6px 0;
   cursor: pointer;
 }

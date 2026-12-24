@@ -32,7 +32,7 @@
     padding: 6px;
   }
   .campaign-dialog {
-    padding: 16px;
+    padding: var(--wbs-spacing-lg);
   }
   .campaign-dialog-head {
     align-items: start;
@@ -41,14 +41,14 @@
     font-size: 1.2rem;
   }
   .campaign-dialog-head button {
-    padding: 8px;
+    padding: var(--wbs-spacing-sm);
   }
   .campaign-tabs {
     gap: 6px;
   }
   .campaign-tabs button {
     flex: 1;
-    padding: 8px;
+    padding: var(--wbs-spacing-sm);
   }
   .campaign-filters {
     grid-template-columns: minmax(0, 1fr);

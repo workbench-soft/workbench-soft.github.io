@@ -1,6 +1,6 @@
 @container workbench (max-width: 500px) {
   .tools {
-    gap: 8px;
+    gap: var(--wbs-layout-control-gap);
     padding: 3px;
   }
   .tools button {
@@ -19,7 +19,7 @@
 
 #quick-placement:not(:empty) {
   display: flex;
-  gap: 8px;
+  gap: var(--wbs-layout-control-gap);
 }
 
 .panel-controls #quick-cancel-place {
@@ -28,8 +28,8 @@
 
 .studio-layout[data-layout='compact'] .panel-controls #quick-cancel-place {
   display: inline-block;
-  min-width: 44px;
-  padding-inline: 8px;
+  min-width: var(--wbs-size-control-minimum);
+  padding-inline: var(--wbs-spacing-sm);
 }
 
 @container studio (max-width: 380px) {

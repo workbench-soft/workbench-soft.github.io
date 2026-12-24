@@ -3,7 +3,7 @@
 }
 #room-access-panel label {
   display: grid;
-  gap: 4px;
+  gap: var(--wbs-spacing-xs);
   margin: 8px 0;
 }
 #room-access-panel input,
@@ -16,7 +16,7 @@
   background: #202b39;
   border: 1px solid #65798d;
   border-radius: 6px;
-  padding: 8px;
+  padding: var(--wbs-spacing-sm);
 }
 #room-access-panel summary,
 #recent-projects-panel summary {
@@ -46,7 +46,7 @@
 #room-access-panel summary,
 #recent-projects-panel button,
 #recent-projects-panel summary {
-  min-height: 44px;
+  min-height: var(--wbs-component-button-minimum);
 }
 #room-access-panel section > button {
   width: 100%;

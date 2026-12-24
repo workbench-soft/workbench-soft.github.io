@@ -28,8 +28,8 @@
     display: grid;
     place-items: center;
     padding: 0;
-    width: 44px;
-    height: 44px;
+    width: var(--wbs-size-control-minimum);
+    height: var(--wbs-size-control-minimum);
   }
   .session {
     flex: none;
@@ -49,7 +49,7 @@
     display: grid;
     grid-template-columns: 44px minmax(0, 1fr);
     grid-template-rows: 44px 44px;
-    gap: 4px;
+    gap: var(--wbs-spacing-xs);
     padding: 4px 8px;
   }
   body > header > .session {

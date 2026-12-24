@@ -1,11 +1,11 @@
 .tools .view-options {
-  width: 44px;
-  min-width: 44px;
-  height: 44px;
+  width: var(--wbs-size-control-minimum);
+  min-width: var(--wbs-size-control-minimum);
+  height: var(--wbs-size-control-minimum);
   flex: none;
-  padding: 4px;
+  padding: var(--wbs-spacing-xs);
   border: 1px solid #70879c;
-  border-radius: 8px;
+  border-radius: var(--wbs-radius-control);
   background: #263544;
   color: #edf1f7;
   font: inherit;

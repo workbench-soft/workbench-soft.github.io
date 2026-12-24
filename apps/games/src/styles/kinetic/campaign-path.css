@@ -1,11 +1,11 @@
 .campaign-path {
   display: grid;
   gap: 18px;
-  margin-top: 24px;
+  margin-top: var(--wbs-spacing-xl);
 }
 .campaign-path-progress {
   display: grid;
-  gap: 8px;
+  gap: var(--wbs-layout-control-gap);
   color: #cdf1d8;
 }
 .campaign-path-progress progress {
@@ -15,7 +15,7 @@
 }
 .campaign-path-next {
   display: grid;
-  gap: 12px;
+  gap: var(--wbs-layout-group-gap);
   padding: clamp(16px, 4vw, 32px);
   border: 1px solid #719b87;
   border-radius: 14px;
@@ -43,7 +43,7 @@
   color: #132c22;
   border-color: #a9f3ba;
   font-size: 1.1rem;
-  font-weight: 700;
+  font-weight: var(--wbs-weight-bold);
 }
 .campaign-path-play:disabled {
   opacity: 0.55;
@@ -53,7 +53,7 @@
 }
 .campaign-path-levels {
   display: grid;
-  gap: 8px;
+  gap: var(--wbs-layout-control-gap);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -62,15 +62,15 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: 12px;
+  gap: var(--wbs-layout-group-gap);
   border: 1px solid #4d677a;
   border-radius: 10px;
-  padding: 12px;
+  padding: var(--wbs-spacing-md);
   background: #20313e;
 }
 .campaign-path-levels li > div {
   display: grid;
-  gap: 4px;
+  gap: var(--wbs-spacing-xs);
   min-width: 0;
   overflow-wrap: anywhere;
 }

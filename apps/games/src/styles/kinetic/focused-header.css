@@ -15,7 +15,7 @@ body.kinetic-focused > header {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-weight: 700;
+  font-weight: var(--wbs-weight-bold);
 }
 .kinetic-focused #campaign-browser-panel:empty {
   display: none;
@@ -23,8 +23,8 @@ body.kinetic-focused > header {
 @media (max-width: 560px) {
   body.kinetic-focused > header {
     grid-template-rows: 44px;
-    gap: 4px;
-    padding: 4px;
+    gap: var(--wbs-spacing-xs);
+    padding: var(--wbs-spacing-xs);
   }
   body.kinetic-focused > header > .mission {
     grid-row: 1;
@@ -36,7 +36,7 @@ body.kinetic-focused > header {
   }
   .kinetic-focused #tutorial-help {
     position: relative;
-    width: 44px;
+    width: var(--wbs-size-control-minimum);
     padding: 0;
   }
   .kinetic-focused .compact-help-label {
@@ -73,6 +73,6 @@ body.kinetic-focused > header {
 }
 .main-menu details > summary {
   cursor: pointer;
-  min-height: 44px;
+  min-height: var(--wbs-component-button-minimum);
   align-content: center;
 }

@@ -12,7 +12,7 @@
 .pose-readout {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 62px), 1fr));
-  gap: 4px;
+  gap: var(--wbs-spacing-xs);
   margin: 6px 0;
 }
 .pose-readout div {
@@ -29,10 +29,10 @@
 .pose-readout dd {
   margin: 0;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: var(--wbs-weight-semibold);
 }
 .selection-action-help summary {
-  min-height: 44px;
+  min-height: var(--wbs-component-button-minimum);
   padding: 12px 0;
   color: #dbe7f1;
   cursor: pointer;

@@ -34,7 +34,7 @@
 @container studio (min-width: 760px) and (max-height: 400px) {
   .studio-layout[data-dock='side'][data-open-panel='none'] .transport {
     left: auto;
-    right: 12px;
+    right: var(--wbs-spacing-md);
     transform: none;
   }
   .studio-layout[data-dock='side'][data-open-panel='none'] .run-options-panel {
@@ -42,9 +42,9 @@
     transform: none;
   }
   .studio-layout[data-dock='side'][data-open-panel='none'] #notice {
-    left: 12px;
+    left: var(--wbs-spacing-md);
     transform: none;
-    bottom: 12px;
+    bottom: var(--wbs-spacing-md);
     max-width: 36%;
   }
 }

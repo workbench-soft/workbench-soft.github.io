@@ -9,7 +9,7 @@
   gap: 4px 10px;
   align-items: baseline;
   width: 100%;
-  min-height: 44px;
+  min-height: var(--wbs-size-control-minimum);
   margin-top: 10px;
   padding: 8px 12px;
   text-align: left;
@@ -30,7 +30,7 @@
   border-color: #f2d27a;
 }
 .campaign-chapter-status {
-  font-weight: 700;
+  font-weight: var(--wbs-weight-bold);
 }
 .chapter-art .art-ball {
   fill: #f2d27a;
@@ -54,7 +54,7 @@
   letter-spacing: 2px;
 }
 .mission-skipped {
-  margin-left: 8px;
+  margin-left: var(--wbs-spacing-sm);
   color: #f2d27a;
 }
 .mission-star-rules {
@@ -75,7 +75,7 @@
 }
 .victory-best {
   color: #f2d27a;
-  font-weight: 700;
+  font-weight: var(--wbs-weight-bold);
 }
 @media (forced-colors: active) {
   .chapter-art :is(.art-beam, .art-path) {

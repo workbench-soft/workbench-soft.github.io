@@ -39,7 +39,7 @@ body:has(#tutorial-guide) {
 .tutorial-dialog button,
 .tutorial-dialog select,
 .tutorial-guide button {
-  min-height: 44px;
+  min-height: var(--wbs-component-button-minimum);
 }
 .tutorial-dialog button {
   white-space: normal;
@@ -70,8 +70,8 @@ body:has(#tutorial-guide) {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-block: 12px;
+  gap: var(--wbs-layout-control-gap);
+  margin-block: var(--wbs-spacing-md);
 }
 .tutorial-reset output {
   font-size: 14px;

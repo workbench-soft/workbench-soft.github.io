@@ -38,10 +38,10 @@
 .run-outcome-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--wbs-layout-control-gap);
 }
 .run-outcome-actions button {
-  min-height: 44px;
+  min-height: var(--wbs-component-button-minimum);
   flex: 1 1 auto;
 }
 .run-outcome-paused,

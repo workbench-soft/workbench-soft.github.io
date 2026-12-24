@@ -24,7 +24,7 @@
     padding: 8px 12px;
   }
   .tutorial-guide-actions {
-    margin-top: 8px;
+    margin-top: var(--wbs-spacing-sm);
     justify-content: flex-start;
   }
   .tutorial-step-heading h2 {
@@ -33,7 +33,7 @@
 }
 @media (max-width: 560px) {
   #tutorial-help {
-    padding-inline: 8px;
+    padding-inline: var(--wbs-spacing-sm);
   }
 }
 @media (forced-colors: active) {

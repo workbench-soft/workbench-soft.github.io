@@ -51,7 +51,7 @@ a {
   display: block;
   color: #9fb1c4;
   font-size: 9px;
-  margin-top: 4px;
+  margin-top: var(--wbs-spacing-xs);
 }
 .mark {
   background: #a9f3ba;
@@ -69,7 +69,7 @@ a {
 .session {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--wbs-layout-group-gap);
   font-size: 12px;
 }
 #people {
@@ -86,7 +86,7 @@ a {
 .kinetic-privacy-link {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
+  min-height: var(--wbs-size-control-minimum);
   max-width: 100%;
   text-decoration: underline;
 }

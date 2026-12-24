@@ -12,7 +12,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--wbs-layout-control-gap);
   min-height: 60px;
   padding: 8px 12px;
   background: #1a2835;
@@ -26,9 +26,9 @@
 }
 .panel-header button {
   position: relative;
-  min-width: 44px;
-  min-height: 44px;
-  padding: 8px;
+  min-width: var(--wbs-component-button-minimum);
+  min-height: var(--wbs-component-button-minimum);
+  padding: var(--wbs-spacing-sm);
   font-size: 12px;
 }
 .panel-grip {
@@ -54,7 +54,7 @@
 .panel-body .field,
 .panel-body .part-properties dl div {
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--wbs-layout-control-gap);
 }
 .panel-body .two {
   grid-template-columns: repeat(2, minmax(0, 1fr));

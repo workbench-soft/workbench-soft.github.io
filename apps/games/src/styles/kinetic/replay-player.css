@@ -1,6 +1,6 @@
 .replay-player {
   display: grid;
-  gap: 12px;
+  gap: var(--wbs-layout-group-gap);
   min-width: 0;
   margin: 20px 0;
 }
@@ -9,7 +9,7 @@
   width: 100%;
   height: clamp(180px, 42dvh, 420px);
   border: 1px solid #71869b;
-  border-radius: 12px;
+  border-radius: var(--wbs-radius-panel);
   touch-action: none;
   cursor: grab;
   background: #111923;
@@ -19,10 +19,10 @@
 }
 .replay-controls {
   display: grid;
-  gap: 8px;
-  padding: 16px;
+  gap: var(--wbs-layout-control-gap);
+  padding: var(--wbs-spacing-lg);
   border: 1px solid #43596e;
-  border-radius: 12px;
+  border-radius: var(--wbs-radius-panel);
 }
 #replay-timeline {
   width: 100%;
@@ -34,7 +34,7 @@
 }
 .replay-part-readout {
   display: grid;
-  gap: 8px;
+  gap: var(--wbs-layout-control-gap);
 }
 #replay-part-state {
   line-height: 1.7;
