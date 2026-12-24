@@ -38,7 +38,7 @@ export const calculatedTools = [
     edge: 'hard',
     async run(page) {
       await use(page, 'brush', { size: 14, opacity: 60, brushFeather: 40, color });
-      await drag(page, a, b);
+      await drag(page, a, b, 5);
     },
     expected: over(scaled(line, 0.6)),
   },
@@ -47,7 +47,7 @@ export const calculatedTools = [
     edge: 'hard',
     async run(page) {
       await use(page, 'eraser', { size: 30, opacity: 35 });
-      await drag(page, a, b);
+      await drag(page, a, b, 5);
     },
     expected: erase(scaled(wide, 0.35)),
   },
@@ -57,7 +57,7 @@ export const calculatedTools = [
     async run(page) {
       await select(page, 8);
       await use(page, 'brush', { size: 30, opacity: 70, brushFeather: 0, color });
-      await drag(page, a, b);
+      await drag(page, a, b, 5);
     },
     expected: over((x, y) => wide(x, y) * soft(x, y) * 0.7),
   },

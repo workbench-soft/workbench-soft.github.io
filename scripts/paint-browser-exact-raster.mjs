@@ -4,7 +4,8 @@ import { startPaintServer } from './paint-browser-server.mjs';
 import { readArtwork, pixelDifference } from './paint-browser-exact-fixture.mjs';
 import { calculatedTools } from './paint-browser-exact-tools.mjs';
 import { inputRounding, knownPixels, openKnownLayers, size } from './paint-browser-exact-expected.mjs';
-import { blendModes, blendPixel, premultiplied } from './paint-browser-exact-formulas.mjs';
+import { softRectCoverage, strokeCoverage } from './paint-browser-exact-coverage.mjs';
+import { blendModes, blendPixel, erasePixel, premultiplied } from './paint-browser-exact-formulas.mjs';
 import { drawnOnce, moved, resized, turned } from './paint-browser-exact-matrix.mjs';
 const engine = process.argv[2] ?? 'chromium';
 const require = createRequire(join(process.env.PAINT_BROWSER_TOOLS, 'package.json'));
@@ -17,6 +18,21 @@ const open = async () => {
   await page.goto(url);
   await page.waitForFunction(() => document.querySelector('#layerList .layer-row'));
   return page;
+};
+const box = [{ x: 30, y: 20 }, { x: 90, y: 80 }];
+const [A, B] = [{ x: 15, y: 25 }, { x: 100, y: 75 }];
+const paint = [0xd0, 0x20, 0x50, 255];
+const at = (c, i) => c(i % size.width, Math.floor(i / size.width));
+const over = (c) => (p, i) => blendPixel(p, paint, 'source-over', at(c, i));
+const erase = (c) => (p, i) => erasePixel(p, at(c, i));
+const line = strokeCoverage(A, B, 14, 0.4), wide = strokeCoverage(A, B, 30);
+const [s8, s7, s9, s0] = [8, 7, 9, 0].map((f) => softRectCoverage(...box, f));
+const wrong = {
+  'feathered brush at 60%': { 'opacity 63': over((x, y) => line(x, y) * 0.63), 'opacity 57': over((x, y) => line(x, y) * 0.57) },
+  'eraser at 35%': { 'opacity 38': erase((x, y) => wide(x, y) * 0.38), 'opacity 32': erase((x, y) => wide(x, y) * 0.32) },
+  'brush at 70% in a soft selection': { 'feather 7': over((x, y) => wide(x, y) * s7(x, y) * 0.7), 'feather 9': over((x, y) => wide(x, y) * s9(x, y) * 0.7), 'no feather': over((x, y) => wide(x, y) * s0(x, y) * 0.7), 'no mask': over((x, y) => wide(x, y) * 0.7) },
+  'fill at 55% in a soft selection': { 'feather 7': over((x, y) => s7(x, y) * 0.55), 'feather 9': over((x, y) => s9(x, y) * 0.55), 'no mask': over(() => 0.55) },
+  'clear a soft selection': { 'feather 7': erase(s7), 'feather 9': erase(s9), 'feather 6': erase(softRectCoverage(...box, 6)), 'no mask': erase(() => 1) },
 };
 const f1 = (a) => a.map((v) => v.toFixed(1)).join(',');
 function report(label, art, expected, slack = () => 0) {
@@ -49,6 +65,10 @@ for (const opaque of [true, false]) await attempt('blend', async (page) => {
       await page.locator('#layerBlend').selectOption(mode);
       report(`BLEND ${opaque ? 'opaque' : 'transl'} ${pct} ${mode}`, await readArtwork(page),
         (i) => blendPixel(b[i], s[i], mode, pct / 100), (i) => inputRounding(b[i], s[i], mode, pct / 100));
+      if (!opaque) report(`BLEND1 ${pct} ${mode}`, await readArtwork(page),
+        (i) => blendPixel(b[i], s[i], mode, pct / 100), (i) => inputRounding(b[i], s[i], mode, pct / 100, 1));
+      if (pct === 60) report(`WRONG ${opaque} 64% ${mode}`, await readArtwork(page),
+        (i) => blendPixel(b[i], s[i], mode, 0.64), (i) => inputRounding(b[i], s[i], mode, 0.64, 1));
     }
   }
 });
@@ -73,6 +93,7 @@ await attempt('tools', async (page) => {
   for (const { name, run, expected } of calculatedTools) {
     await run(page);
     report('TOOL ' + name, await readArtwork(page), (i) => expected(layer[i], i));
+    for (const [w, fn] of Object.entries(wrong[name] ?? {})) report(`WRONG ${name}: ${w}`, await readArtwork(page), (i) => fn(layer[i], i));
     await page.locator('#undo').click();
     if (await page.locator('#deselect').isEnabled()) await page.locator('#deselect').click();
   }

@@ -38,7 +38,7 @@ const distance = (a, b) => Math.max(...a.map((value, i) => Math.abs(value - b[i]
  * How far the result moves when an input moves by the half level that 8-bit storage already rounds away.
  * Color dodge, Color burn and Hue are steep for faint colors, so they need this instead of a wider limit.
  */
-export function inputRounding(backdrop, source, mode, coverage) {
+export function inputRounding(backdrop, source, mode, coverage, level = 0.5) {
   const expected = blendPixel(backdrop, source, mode, coverage);
   const inputs = [backdrop, source];
   let total = 0;
@@ -46,7 +46,7 @@ export function inputRounding(backdrop, source, mode, coverage) {
     for (const channel of [0, 1, 2]) {
       const moves = [-1, 1].map((sign) => {
         const next = [...pixel];
-        next[channel] = Math.max(0, Math.min(255, next[channel] + (sign * 0.5 * 255) / Math.max(1, pixel[3])));
+        next[channel] = Math.max(0, Math.min(255, next[channel] + (sign * level * 255) / Math.max(1, pixel[3])));
         return distance(expected, blendPixel(...inputs.with(input, next), mode, coverage));
       });
       total += Math.max(...moves);
