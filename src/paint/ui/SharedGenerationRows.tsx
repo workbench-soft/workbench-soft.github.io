@@ -2,6 +2,7 @@ import type { SharedGeneration, SharedGenerations } from '../collaboration/share
 import type { SharedRoomControlsPort, SharedRoomState } from '../collaboration/shared-room-types';
 import { sharedExpiry } from '../collaboration/shared-room-input';
 import { SharedRevokeButton } from './SharedRevokeButton';
+import { Button } from '@workbench-soft/web-ui/button';
 
 const reasons = { resize: 'Before resize', checkpoint: 'Before checkpoint', restore: 'Before restore' };
 type Props = {
@@ -40,7 +41,8 @@ export function SharedGenerationRows({ items, version, port, state, busy, act }:
             <p className="guide">Server recovery copy expires {sharedExpiry(item.expiresAt)}.</p>
             <div className="shared-project-actions">
               {port.recoverGeneration && (
-                <button
+                <Button
+                  variant="secondary"
                   type="button"
                   disabled={busy || (v3 && (!selection || !state.canOpenGeneration))}
                   onClick={() =>
@@ -54,7 +56,7 @@ export function SharedGenerationRows({ items, version, port, state, busy, act }:
                   }
                 >
                   Open previous version for export
-                </button>
+                </Button>
               )}
               {editable && port.restoreGeneration && (
                 <SharedRevokeButton

@@ -5,6 +5,7 @@ import { SharedGenerationRows } from './SharedGenerationRows';
 import { SharedRevokeButton } from './SharedRevokeButton';
 import { useSharedRoomAction } from './use-shared-room-action';
 import { SharedRoomActionError } from './SharedRoomFeedback';
+import { Button } from '@workbench-soft/web-ui/button';
 
 export function SharedGenerationPanel({
   port,
@@ -63,9 +64,15 @@ export function SharedGenerationPanel({
         />
       )}
       {port.generations && (
-        <button type="button" data-shared-list-focus="" disabled={pending} onClick={() => void refresh()}>
+        <Button
+          variant="secondary"
+          type="button"
+          data-shared-list-focus=""
+          disabled={pending}
+          onClick={() => void refresh()}
+        >
           Refresh previous version
-        </button>
+        </Button>
       )}
       {port.generations && !versions && !action.error && <p role="status">Loading previous version…</p>}
       {versions?.retained.length === 0 && <p>No previous server version is available.</p>}
@@ -82,9 +89,9 @@ export function SharedGenerationPanel({
       )}
       <SharedRoomActionError error={action.error} />
       <div className="dialog-actions">
-        <button type="button" disabled={pending} onClick={close}>
+        <Button variant="secondary" type="button" disabled={pending} onClick={close}>
           Close
-        </button>
+        </Button>
       </div>
     </section>
   );

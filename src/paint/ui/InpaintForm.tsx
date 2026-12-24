@@ -1,6 +1,7 @@
 import { useEffect, useRef, useSyncExternalStore } from 'react';
 import { InpaintPreviewImages } from './InpaintPreviewImages';
 import type { InpaintActions, InpaintFormState } from './inpaint-dialog-types';
+import { Button } from '@workbench-soft/web-ui/button';
 
 export function InpaintForm({ actions, formState }: { actions: InpaintActions; formState: InpaintFormState }) {
   const state = useSyncExternalStore(formState.subscribe, formState.getSnapshot, formState.getSnapshot);
@@ -84,12 +85,12 @@ export function InpaintForm({ actions, formState }: { actions: InpaintActions; f
         {state.status}
       </p>
       <div className="dialog-actions">
-        <button id="aiCancel" type="button" onClick={actions.cancel}>
+        <Button variant="secondary" id="aiCancel" type="button" onClick={actions.cancel}>
           Cancel
-        </button>
-        <button ref={apply} className="primary" id="aiGenerate" type="submit" disabled={state.generateDisabled}>
+        </Button>
+        <Button variant="primary" ref={apply} id="aiGenerate" type="submit" disabled={state.generateDisabled}>
           {state.preview?.labels.apply ?? (state.mode === 'gemini' ? 'Generate' : 'Repair')}
-        </button>
+        </Button>
       </div>
     </form>
   );

@@ -3903,6 +3903,246 @@
         "old": "999px",
         "role": "--wbs-radius-pill"
       }
+    ],
+    "elements": [
+      {
+        "element": "button",
+        "className": "primary",
+        "to": "Button",
+        "props": {
+          "variant": "primary"
+        },
+        "file": "src/paint/ui/DropImageDialog.tsx"
+      },
+      {
+        "element": "button",
+        "className": "primary",
+        "to": "Button",
+        "props": {
+          "variant": "primary"
+        },
+        "file": "src/paint/ui/ExportDialog.tsx"
+      },
+      {
+        "element": "button",
+        "className": "primary",
+        "to": "Button",
+        "props": {
+          "variant": "primary"
+        },
+        "file": "src/paint/ui/InpaintForm.tsx"
+      },
+      {
+        "element": "button",
+        "className": "primary",
+        "to": "Button",
+        "props": {
+          "variant": "primary"
+        },
+        "file": "src/paint/ui/JoinProjectForm.tsx"
+      },
+      {
+        "element": "button",
+        "className": "primary",
+        "to": "Button",
+        "props": {
+          "variant": "primary"
+        },
+        "file": "src/paint/ui/ShareProjectForm.tsx"
+      },
+      {
+        "element": "button",
+        "className": "primary",
+        "to": "Button",
+        "props": {
+          "variant": "primary"
+        },
+        "file": "src/paint/ui/UpscaleResult.tsx"
+      },
+      {
+        "element": "button",
+        "to": "Button",
+        "props": {
+          "variant": "secondary"
+        },
+        "file": "src/paint/ui/DropImageDialog.tsx"
+      },
+      {
+        "element": "button",
+        "to": "Button",
+        "props": {
+          "variant": "secondary"
+        },
+        "file": "src/paint/ui/ExportDialog.tsx"
+      },
+      {
+        "element": "button",
+        "to": "Button",
+        "props": {
+          "variant": "secondary"
+        },
+        "file": "src/paint/ui/InpaintForm.tsx"
+      },
+      {
+        "element": "button",
+        "to": "Button",
+        "props": {
+          "variant": "secondary"
+        },
+        "file": "src/paint/ui/JoinProjectForm.tsx"
+      },
+      {
+        "element": "button",
+        "to": "Button",
+        "props": {
+          "variant": "secondary"
+        },
+        "file": "src/paint/ui/ShareProjectForm.tsx"
+      },
+      {
+        "element": "button",
+        "to": "Button",
+        "props": {
+          "variant": "secondary"
+        },
+        "file": "src/paint/ui/UpscaleResult.tsx"
+      },
+      {
+        "element": "button",
+        "to": "Button",
+        "props": {
+          "variant": "secondary"
+        },
+        "file": "src/paint/ui/EditorFormDialog.tsx"
+      },
+      {
+        "element": "button",
+        "to": "Button",
+        "props": {
+          "variant": "secondary"
+        },
+        "file": "src/paint/ui/RenameLayerDialog.tsx"
+      },
+      {
+        "element": "button",
+        "to": "Button",
+        "props": {
+          "variant": "secondary"
+        },
+        "file": "src/paint/ui/TiltShiftDialog.tsx"
+      },
+      {
+        "element": "button",
+        "to": "Button",
+        "props": {
+          "variant": "secondary"
+        },
+        "file": "src/paint/ui/UpscaleModelManager.tsx"
+      },
+      {
+        "element": "button",
+        "to": "Button",
+        "props": {
+          "variant": "secondary"
+        },
+        "file": "src/paint/ui/RecentRecoverySettings.tsx"
+      },
+      {
+        "element": "button",
+        "to": "Button",
+        "props": {
+          "variant": "secondary"
+        },
+        "file": "src/paint/ui/SharedGenerationPanel.tsx"
+      },
+      {
+        "element": "button",
+        "to": "Button",
+        "props": {
+          "variant": "secondary"
+        },
+        "file": "src/paint/ui/SharedGenerationRows.tsx"
+      },
+      {
+        "element": "button",
+        "to": "Button",
+        "props": {
+          "variant": "secondary"
+        },
+        "file": "src/paint/ui/SharedHistoricalProjectPanel.tsx"
+      },
+      {
+        "element": "button",
+        "to": "Button",
+        "props": {
+          "variant": "secondary"
+        },
+        "file": "src/paint/ui/SharedInviteLink.tsx"
+      },
+      {
+        "element": "button",
+        "to": "Button",
+        "props": {
+          "variant": "secondary"
+        },
+        "file": "src/paint/ui/SharedInviteManager.tsx"
+      },
+      {
+        "element": "button",
+        "to": "Button",
+        "props": {
+          "variant": "secondary"
+        },
+        "file": "src/paint/ui/SharedMemberManager.tsx"
+      },
+      {
+        "element": "button",
+        "to": "Button",
+        "props": {
+          "variant": "secondary"
+        },
+        "file": "src/paint/ui/SharedProjectPanel.tsx"
+      },
+      {
+        "element": "button",
+        "to": "Button",
+        "props": {
+          "variant": "secondary"
+        },
+        "file": "src/paint/ui/SharedRecoveryDraft.tsx"
+      },
+      {
+        "element": "button",
+        "to": "Button",
+        "props": {
+          "variant": "secondary"
+        },
+        "file": "src/paint/ui/SharedRecoveryPanel.tsx"
+      },
+      {
+        "element": "button",
+        "to": "Button",
+        "props": {
+          "variant": "secondary"
+        },
+        "file": "src/paint/ui/SharedRecoveryRows.tsx"
+      },
+      {
+        "element": "button",
+        "to": "Button",
+        "props": {
+          "variant": "secondary"
+        },
+        "file": "src/paint/ui/SharedRevokeButton.tsx"
+      },
+      {
+        "element": "button",
+        "to": "Button",
+        "props": {
+          "variant": "secondary"
+        },
+        "file": "src/paint/ui/SharedRoomDialogBody.tsx"
+      }
     ]
   },
   "skipped": [
@@ -5055,6 +5295,28 @@
       "prop": "height",
       "old": "1px",
       "reason": "The size belongs to this drawing or layout, not to a shared control"
+    },
+    {
+      "from": "@workbench-soft/catalog-web-ui",
+      "reason": "Already the shared control"
+    },
+    {
+      "from": "@workbench-soft/web-ui/select",
+      "reason": "Already the shared control"
+    },
+    {
+      "from": "@workbench-soft/web-ui/checkbox",
+      "reason": "Already the shared control"
+    },
+    {
+      "element": "button",
+      "className": "layer-select",
+      "reason": "A list row that opens an item, not an action button"
+    },
+    {
+      "element": "button",
+      "className": "recent-open",
+      "reason": "A list row that opens an item, not an action button"
     }
   ]
 }

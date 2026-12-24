@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react';
 import type { RecoveryView } from './recent-projects-types';
+import { Button } from '@workbench-soft/web-ui/button';
 
 export function RecentRecoverySettings({ view, busy = false }: { view: RecoveryView; busy?: boolean }) {
   const state = useSyncExternalStore(view.subscribe, view.getSnapshot);
@@ -21,7 +22,8 @@ export function RecentRecoverySettings({ view, busy = false }: { view: RecoveryV
           />{' '}
           Automatically save projects locally
         </label>
-        <button
+        <Button
+          variant="secondary"
           id="resetOriginal"
           type="button"
           data-paint-react=""
@@ -29,7 +31,7 @@ export function RecentRecoverySettings({ view, busy = false }: { view: RecoveryV
           onClick={view.reset}
         >
           Revert to original
-        </button>
+        </Button>
       </div>
     </>
   );

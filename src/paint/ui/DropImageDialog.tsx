@@ -3,6 +3,7 @@ import * as Dialog from '@radix-ui/react-dialog';
 import { PaintModalContent } from './PaintModalContent';
 import { useEffect, useRef, useState } from 'react';
 import type { DropChoiceRequest, DropMode } from '../engine/file-drop-policy';
+import { Button } from '@workbench-soft/web-ui/button';
 
 export function DropImageDialog() {
   const [request, setRequest] = useState<DropChoiceRequest | null>(null);
@@ -54,14 +55,16 @@ export function DropImageDialog() {
           </Dialog.Description>
           <div className="dialog-actions">
             <Dialog.Close asChild>
-              <button type="button">Cancel</button>
+              <Button variant="secondary" type="button">
+                Cancel
+              </Button>
             </Dialog.Close>
-            <button type="button" onClick={() => finish('replace')}>
+            <Button variant="secondary" type="button" onClick={() => finish('replace')}>
               Replace all
-            </button>
-            <button className="primary" type="button" onClick={() => finish('layer')}>
+            </Button>
+            <Button variant="primary" type="button" onClick={() => finish('layer')}>
               {multiple ? 'New layers' : 'New layer'}
-            </button>
+            </Button>
           </div>
         </PaintModalContent>
       </Dialog.Portal>

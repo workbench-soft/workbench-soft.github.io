@@ -1,5 +1,6 @@
 import { memo, useSyncExternalStore } from 'react';
 import type { UpscaleActions, UpscaleModelRow, UpscaleModelView } from './upscale-dialog-types';
+import { Button } from '@workbench-soft/web-ui/button';
 
 const ModelRows = memo(function ModelRows({
   rows,
@@ -15,14 +16,15 @@ const ModelRows = memo(function ModelRows({
       {rows.map((row) => (
         <div key={row.id} className="layer-actions">
           <span>{row.label}</span>
-          <button
+          <Button
+            variant="secondary"
             type="button"
             aria-label={(row.downloaded ? 'Delete ' : 'Download ') + row.label}
             disabled={busy}
             onClick={() => activate(row)}
           >
             {row.downloaded ? 'Delete' : 'Download'}
-          </button>
+          </Button>
         </div>
       ))}
     </div>
@@ -39,28 +41,42 @@ export function UpscaleModelManager({ view, actions }: { view: UpscaleModelView;
       </p>
       <ModelRows rows={state.rows} busy={state.busy} activate={view.activate} />
       <div className="dialog-actions">
-        <button id="modelDownloadAll" type="button" disabled={state.busy} onClick={actions.downloadAll}>
+        <Button
+          variant="secondary"
+          id="modelDownloadAll"
+          type="button"
+          disabled={state.busy}
+          onClick={actions.downloadAll}
+        >
           Download all
-        </button>
-        <button
+        </Button>
+        <Button
+          variant="secondary"
           id="modelPersist"
           type="button"
           disabled={state.persistDisabled || state.busy}
           onClick={actions.persist}
         >
           Keep on device
-        </button>
-        <button
+        </Button>
+        <Button
+          variant="secondary"
           id="runtimeDelete"
           type="button"
           disabled={state.runtimeDisabled || state.busy}
           onClick={actions.deleteRuntime}
         >
           Delete runtime
-        </button>
-        <button id="modelDownloadCancel" type="button" hidden={!state.downloading} onClick={actions.cancelDownload}>
+        </Button>
+        <Button
+          variant="secondary"
+          id="modelDownloadCancel"
+          type="button"
+          hidden={!state.downloading}
+          onClick={actions.cancelDownload}
+        >
           Cancel download
-        </button>
+        </Button>
       </div>
       <progress
         id="modelDownloadProgress"

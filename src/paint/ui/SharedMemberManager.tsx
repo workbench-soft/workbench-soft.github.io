@@ -3,6 +3,7 @@ import type { SharedRoomControlsPort } from '../collaboration/shared-room-types'
 import { SharedRevokeButton } from './SharedRevokeButton';
 import { useSharedMembers } from './use-shared-members';
 import { SharedRoomActionError } from './SharedRoomFeedback';
+import { Button } from '@workbench-soft/web-ui/button';
 
 export function SharedMemberManager({ port, busy }: { port: SharedRoomControlsPort; busy: boolean }) {
   const state = useSharedMembers(port);
@@ -14,9 +15,15 @@ export function SharedMemberManager({ port, busy }: { port: SharedRoomControlsPo
         Changing a role ends the member’s current session so they can reconnect with the new role. Revoking access
         disconnects them from this project.
       </p>
-      <button type="button" data-shared-list-focus="" disabled={pending} onClick={() => void state.refresh()}>
+      <Button
+        variant="secondary"
+        type="button"
+        data-shared-list-focus=""
+        disabled={pending}
+        onClick={() => void state.refresh()}
+      >
         Refresh members
-      </button>
+      </Button>
       {!state.members && !state.error && <p role="status">Loading members…</p>}
       <ul className="shared-room-list">
         {state.members?.map((member) => (
@@ -30,13 +37,14 @@ export function SharedMemberManager({ port, busy }: { port: SharedRoomControlsPo
             <p className="guide">Access expires {sharedExpiry(member.expiresAt)}</p>
             {member.role !== 'owner' && (
               <div className="shared-project-actions">
-                <button
+                <Button
+                  variant="secondary"
                   type="button"
                   disabled={pending}
                   onClick={() => void state.update(member.id, member.role === 'viewer' ? 'editor' : 'viewer')}
                 >
                   Make {member.id.slice(0, 8)} {member.role === 'viewer' ? 'an editor' : 'a viewer'}
-                </button>
+                </Button>
                 <SharedRevokeButton
                   label={`Revoke access for ${member.id.slice(0, 8)}`}
                   confirm="Revoke member access"

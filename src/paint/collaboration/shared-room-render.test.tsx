@@ -34,7 +34,7 @@ describe('shared-room accessible presentation', () => {
     expect(form).toContain('type="checkbox"');
     expect(form).toContain('aria-describedby=');
     expect(form).not.toContain('checked=""');
-    expect(form).toContain('disabled="">Upload and create');
+    expect(form).toMatch(/<button[^>]* disabled=""[^>]*><span[^>]*>Upload and create/);
     expect(form).toContain('Display name');
   });
 
