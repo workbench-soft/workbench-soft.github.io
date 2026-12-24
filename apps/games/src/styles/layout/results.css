@@ -33,9 +33,9 @@
 }
 
 .team-text-red {
-  color: var(--red);
+  color: var(--red-text);
 }
 
 .team-text-blue {
-  color: var(--blue);
+  color: var(--blue-text);
 }

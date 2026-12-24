@@ -73,6 +73,14 @@
   background: linear-gradient(transparent 30%, rgb(20 18 31 / 70%));
 }
 
+/* The drawing can be white behind the words, so each line has a dark plate. */
+.overlay-low > * {
+  margin: 0;
+  padding: 4px 14px;
+  border-radius: 14px;
+  background: rgb(20 18 31 / 78%);
+}
+
 .icon-btn-danger {
   background: var(--red);
   border-color: var(--red);

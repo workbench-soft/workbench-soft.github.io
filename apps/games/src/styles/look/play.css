@@ -21,7 +21,7 @@
 
 .msg-guessed {
   font-weight: var(--wbs-weight-semibold);
-  color: var(--ok);
+  color: var(--ok-text);
 }
 
 /* Play */
@@ -29,12 +29,16 @@
 .play-bar {
   border-radius: var(--radius);
   background: linear-gradient(135deg, var(--g1), var(--g2));
-  color: #fff;
+  color: var(--bright-ink);
   box-shadow: 0 14px 30px -16px var(--g1);
 }
 
 .play-bar .muted {
-  color: rgb(255 255 255 / 80%);
+  color: rgb(22 11 51 / 85%);
+}
+
+.play-bar .timer > span {
+  background: var(--solid);
 }
 
 .word {

@@ -76,7 +76,7 @@ a:focus-visible {
   padding: 1px 8px;
   border-radius: var(--wbs-radius-pill);
   background: var(--brand-soft);
-  color: var(--brand);
+  color: var(--brand-text);
   font-size: 12px;
 }
 

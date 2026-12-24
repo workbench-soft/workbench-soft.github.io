@@ -17,13 +17,16 @@
 
 .mode.on {
   background: linear-gradient(135deg, var(--g1), var(--g2));
-  color: #fff;
+  color: var(--bright-ink);
   box-shadow: 0 12px 28px -12px var(--g1);
+}
+
+.mode.on :is(span, .tag) {
+  color: inherit;
 }
 
 .mode.on .tag {
   background: rgb(255 255 255 / 25%);
-  color: #fff;
 }
 
 .mode .mode-pic {

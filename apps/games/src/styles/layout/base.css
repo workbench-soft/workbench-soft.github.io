@@ -59,7 +59,7 @@ body {
 }
 
 a {
-  color: var(--brand);
+  color: var(--brand-text);
 }
 
 h1,
