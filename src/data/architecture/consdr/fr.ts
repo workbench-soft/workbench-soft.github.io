@@ -36,7 +36,7 @@ const arch: Arch = {
     { to: 'Cloudflare', text: 'Héberge le site et gère ses redirections et Web Analytics.' },
     { to: 'Google AdSense', text: 'Annonces automatiques sur le site. Les apps ne chargent pas AdSense.' },
     { to: 'Google Play', text: "La bannière AdMob et l'achat Supprimer les pubs dans l'app Android." },
-    { to: 'App Store', text: "StoreKit vend Supprimer les pubs dans l'app iPhone dès qu'elle sera sur l'App Store." },
+    { to: 'App Store', text: "StoreKit vend Supprimer les pubs dans l'app iPhone." },
   ],
   design: {
     scale: [

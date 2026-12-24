@@ -24,7 +24,7 @@ const arch: Arch = {
     { to: 'Cloudflare', text: 'サイトをホストし、リダイレクトと Web Analytics を動かします。' },
     { to: 'Google AdSense', text: 'ウェブサイトの自動広告。アプリでは AdSense を読み込みません。' },
     { to: 'Google Play', text: 'Android アプリの AdMob バナーと「広告を削除」の購入。' },
-    { to: 'App Store', text: 'iPhone アプリが App Store に出たら、StoreKit が「広告を削除」を売ります。' },
+    { to: 'App Store', text: 'iPhone アプリでは、StoreKit が「広告を削除」を売ります。' },
   ],
   design: {
     scale: [

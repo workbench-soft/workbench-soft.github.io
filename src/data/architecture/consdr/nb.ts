@@ -30,7 +30,7 @@ const arch: Arch = {
     { to: 'Cloudflare', text: 'Er vert for nettstedet og kjører omdirigeringene og Web Analytics.' },
     { to: 'Google AdSense', text: 'Automatiske annonser på nettstedet. Appene laster ikke AdSense.' },
     { to: 'Google Play', text: 'AdMob-banneret og kjøpet Fjern reklame i Android-appen.' },
-    { to: 'App Store', text: 'StoreKit selger Fjern reklame i iPhone-appen når den er i App Store.' },
+    { to: 'App Store', text: 'StoreKit selger Fjern reklame i iPhone-appen.' },
   ],
   design: {
     scale: [
