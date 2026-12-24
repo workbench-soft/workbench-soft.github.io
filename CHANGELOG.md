@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Paint soft selections in Safari:** the soft edge has the width that Feather shows, as in the other browsers. Before, it was too wide, most of all at small values.
 - **Foldwell:** the simple file explorer has its project entry in 9 languages, and smbj is in the technology catalog.
 - **Paint contrast:** field borders and the canvas focus ring are easier to see. In the high contrast mode of Windows, the active tool and the active layer stand out.
 - **Paint at 400% zoom and on phones:** the page scrolls when the window is too short, so the canvas and each control stay reachable. On phones the header takes two rows. Before, it took three, and at 400% zoom the canvas had no height.
