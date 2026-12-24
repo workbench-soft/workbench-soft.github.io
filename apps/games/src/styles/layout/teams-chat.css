@@ -93,3 +93,8 @@
   padding: var(--wbs-spacing-sm);
   border-top: 1px solid var(--line);
 }
+
+.chat-form .btn {
+  flex: none;
+  padding-inline: var(--wbs-spacing-md);
+}

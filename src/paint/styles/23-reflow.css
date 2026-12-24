@@ -1,3 +1,7 @@
+/* With a narrow window or large text the header takes another row, so Export stays on the screen. */
+header {
+  flex-wrap: wrap;
+}
 /* Share, Join and Export fit one row under the file actions, so the header takes two rows. */
 @media (max-width: 850px) {
   .shared-room-controls {

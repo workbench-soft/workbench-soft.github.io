@@ -2,7 +2,7 @@
 
 .animals {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--wbs-layout-control-gap);
   margin: 0 0 16px;
 }
@@ -85,7 +85,8 @@
 }
 
 .settings-fold summary {
-  padding: 8px 0;
+  min-height: var(--wbs-size-control-minimum);
+  padding: 10px 0;
   font-weight: var(--wbs-weight-semibold);
   cursor: pointer;
 }
