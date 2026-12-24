@@ -23,6 +23,11 @@ const pages = [
 /** At 320 px no page scrolls sideways, and the language button stays on the screen. */
 export async function checkReflow(browser, origin) {
   const page = await browser.newPage({ viewport: { width: 320, height: 900 }, reducedMotion: 'reduce' });
+  // The home page asks the live services for their state, and a test keeps away from them.
+  await page.route(
+    (url) => url.origin !== origin,
+    (route) => route.abort(),
+  );
   const failures = [];
   for (const path of pages) {
     const response = await page.goto(origin + path);
