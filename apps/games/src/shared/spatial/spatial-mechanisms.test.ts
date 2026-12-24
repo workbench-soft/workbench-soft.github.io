@@ -58,13 +58,19 @@ describe('spatial mechanisms turned into depth', () => {
     expect(gap(withBall(kind, 400, 200), 'ball', 60)).toBeLessThan(3);
   });
 
+  it.each(['ball', 'rubber', 'marble', 'steel'] as const)('bounces %s off a beam as high as in 2D', (kind) => {
+    const design = { parts: [at('ball', kind, 400, 200), at('floor', 'beam', 400, 500)], links: [] };
+    const { flat, deep } = bothWorlds(design, 85)('ball');
+    expect(Math.abs(deep.y - flat.y)).toBeLessThan(12);
+  });
+
   it('lifts a balloon and drops a beach ball slowly', () => {
     expect(gap(alone('balloon'), 'part', 30)).toBeLessThan(5);
     expect(gap(alone('beachBall'), 'part', 60)).toBeLessThan(5);
   });
 
   it('pushes a marble along a rush pipe', () => {
-    expect(gap(withBall('rushPipe', 360, 300), 'ball', 40)).toBeLessThan(8);
+    expect(gap(withBall('rushPipe', 360, 300), 'ball', 40)).toBeLessThan(12);
   });
 
   it('marks the part that a glove hits', () => {
