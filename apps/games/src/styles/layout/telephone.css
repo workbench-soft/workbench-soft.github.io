@@ -1,0 +1,97 @@
+.overlay {
+  position: absolute;
+  inset: 0;
+  bottom: auto;
+  aspect-ratio: 4 / 3;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--wbs-layout-group-gap);
+  padding: var(--wbs-spacing-lg);
+  border-radius: var(--radius);
+  background: rgb(20 18 31 / 72%);
+  color: #fff;
+  text-align: center;
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--wbs-layout-control-gap);
+}
+
+.gains {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.task {
+  display: grid;
+  gap: var(--wbs-layout-group-gap);
+}
+
+.task-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--wbs-layout-control-gap);
+}
+
+.task-form input {
+  flex: 1 1 240px;
+}
+
+.task-prompt {
+  text-align: center;
+  font-size: 20px;
+}
+
+.wait {
+  text-align: center;
+}
+
+.done-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 16px;
+  list-style: none;
+  padding: 0;
+}
+
+.done-list li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  opacity: 0.6;
+}
+
+.done-list .is-done {
+  opacity: 1;
+}
+
+.album {
+  display: grid;
+  gap: var(--wbs-layout-section-gap);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.entry-by {
+  margin: 0 0 6px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.bubble {
+  display: inline-block;
+  margin: 0;
+  padding: 12px 16px;
+  border-radius: 18px;
+  background: var(--brand);
+  color: var(--brand-ink);
+  font-size: 20px;
+  font-weight: var(--wbs-weight-semibold);
+}

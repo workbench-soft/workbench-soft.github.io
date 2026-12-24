@@ -1,0 +1,68 @@
+.duel {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr) 220px;
+  gap: var(--wbs-layout-group-gap);
+  align-items: start;
+}
+
+.duel-center {
+  display: grid;
+  gap: var(--wbs-layout-group-gap);
+}
+
+.duel-board {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--wbs-layout-control-gap);
+}
+
+.duel-card {
+  min-height: 64px;
+  padding: var(--wbs-spacing-sm);
+  border: 2px solid var(--line);
+  border-radius: var(--wbs-radius-panel);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-weight: var(--wbs-weight-semibold);
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.duel-card:disabled {
+  cursor: default;
+}
+
+.duel-card.target-red {
+  background: var(--red-soft);
+  border: 3px dashed var(--red);
+}
+
+.duel-card.target-blue {
+  background: var(--blue-soft);
+  border: 3px dashed var(--blue);
+}
+
+.duel-card.picked-red {
+  border-color: var(--red);
+  box-shadow: inset 0 0 0 2px var(--red);
+}
+
+.duel-card.picked-blue {
+  border-color: var(--blue);
+  box-shadow: inset 0 0 0 2px var(--blue);
+}
+
+.duel-card.picked-red.picked-blue {
+  border-color: var(--red);
+  box-shadow: inset 0 0 0 4px var(--blue);
+}
+
+.clue {
+  min-height: 1.5em;
+  font-size: 20px;
+}
+
+.team-score {
+  float: right;
+}

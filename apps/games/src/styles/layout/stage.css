@@ -1,0 +1,44 @@
+.stage {
+  position: relative;
+}
+
+.board {
+  display: grid;
+  gap: var(--wbs-layout-control-gap);
+  /* The canvas and the tools fit on one screen. */
+  width: min(100%, calc((100dvh - 260px) * 4 / 3));
+  min-width: min(100%, 300px);
+  margin: 0 auto;
+}
+
+.board-canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  touch-action: none;
+}
+
+.board-edit .board-canvas {
+  cursor: crosshair;
+}
+
+.board-edit .tool-fill {
+  cursor: cell;
+}
+
+.board-surface {
+  position: relative;
+}
+
+/* The shape under the finger, painted over the drawing until release. */
+.board-preview {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border: 1px solid transparent;
+  pointer-events: none;
+}

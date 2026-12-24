@@ -1,0 +1,95 @@
+input,
+select,
+textarea {
+  width: 100%;
+  min-height: var(--wbs-size-control-minimum);
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
+textarea {
+  resize: vertical;
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: 2px;
+}
+
+.field {
+  display: grid;
+  gap: var(--wbs-spacing-xs);
+  margin: 0 0 12px;
+  border: 0;
+  padding: 0;
+}
+
+.field > span,
+.field > legend {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: var(--wbs-layout-control-gap);
+  margin: 0 0 12px;
+}
+
+.check input {
+  width: 20px;
+  min-height: 20px;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.center {
+  text-align: center;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--wbs-layout-group-gap);
+  justify-content: center;
+  align-items: center;
+}
+
+.error {
+  color: var(--red);
+}
+
+.tag {
+  margin-left: 6px;
+  padding: 1px 8px;
+  border-radius: var(--wbs-radius-pill);
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-size: 12px;
+}
+
+.card {
+  padding: var(--wbs-spacing-lg);
+  margin: 0 0 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.ad {
+  min-height: 100px;
+  margin: 24px 0;
+  text-align: center;
+}

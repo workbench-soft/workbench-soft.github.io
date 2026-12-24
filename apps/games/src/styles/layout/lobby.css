@@ -1,0 +1,77 @@
+.lobby {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: var(--wbs-layout-section-gap);
+}
+
+.invite-row {
+  display: flex;
+  gap: var(--wbs-layout-control-gap);
+  flex-wrap: wrap;
+}
+
+.invite-link {
+  flex: 1 1 220px;
+}
+
+.modes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--wbs-layout-control-gap);
+  margin: 0 0 16px;
+}
+
+.mode {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: var(--wbs-spacing-xs);
+  padding: 12px 8px;
+  text-align: center;
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.mode span {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.mode.on {
+  border-color: var(--brand);
+  background: var(--brand-soft);
+}
+
+.mode:disabled {
+  cursor: default;
+}
+
+.settings {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0 16px;
+  margin: 0 0 16px;
+  padding: 12px 0 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+.settings legend {
+  font-weight: var(--wbs-weight-semibold);
+  padding: 0 0 8px;
+}
+
+.settings .field:has(textarea) {
+  grid-column: 1 / -1;
+}
+
+.start {
+  display: grid;
+  justify-items: center;
+  gap: var(--wbs-layout-control-gap);
+  margin: 16px 0;
+}

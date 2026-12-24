@@ -1,0 +1,60 @@
+.game-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--wbs-layout-section-gap);
+  margin: 24px 0;
+}
+
+.game-card {
+  display: block;
+  padding: 20px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  color: var(--text);
+  text-decoration: none;
+  transition: transform 0.15s;
+}
+
+.game-card:hover {
+  transform: translateY(-2px);
+}
+
+.game-art {
+  display: grid;
+  place-items: center;
+  height: 88px;
+  margin: 0 0 16px;
+  border-radius: var(--wbs-radius-panel);
+  font-size: 52px;
+  background: linear-gradient(90deg, var(--brand), var(--accent));
+}
+
+.game-telephone .game-art {
+  background: linear-gradient(90deg, #f06292, var(--accent));
+}
+
+.game-duel .game-art {
+  background: linear-gradient(90deg, var(--red), var(--blue));
+}
+
+.prose {
+  max-width: 720px;
+  margin: 32px auto;
+}
+
+.steps li,
+.prose li {
+  margin: 0 0 8px;
+}
+
+details {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+summary {
+  font-weight: var(--wbs-weight-semibold);
+  cursor: pointer;
+}

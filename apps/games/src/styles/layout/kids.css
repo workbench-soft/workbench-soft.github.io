@@ -1,0 +1,91 @@
+/* Kids mode. Everything a small child taps is at least 44 px, and pictures carry the meaning. */
+
+.animals {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--wbs-layout-control-gap);
+  margin: 0 0 16px;
+}
+
+.animal {
+  aspect-ratio: 1;
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  font-size: 40px;
+  cursor: pointer;
+}
+
+.animal:hover,
+.animal:focus-visible,
+.animal.on {
+  border-color: var(--brand);
+  background: var(--brand-soft);
+}
+
+.mode .mode-pic {
+  font-size: 36px;
+  line-height: 1;
+}
+
+.mode strong {
+  font-size: 14px;
+}
+
+.mode .tag {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+}
+
+.howto {
+  display: flex;
+  align-items: center;
+  gap: var(--wbs-layout-control-gap);
+  margin: 0 0 12px;
+}
+
+.howto ol {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  flex: 1;
+  gap: var(--wbs-layout-control-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.howto li {
+  display: grid;
+  justify-items: center;
+  gap: var(--wbs-spacing-xs);
+  font-size: 13px;
+  text-align: center;
+}
+
+.howto-pic {
+  font-size: 30px;
+}
+
+.kids-switch {
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  background: var(--brand-soft);
+}
+
+.btn-play {
+  min-width: 220px;
+  font-size: 22px;
+}
+
+.wait-host {
+  font-size: 20px;
+  font-weight: var(--wbs-weight-semibold);
+  text-align: center;
+}
+
+.settings-fold summary {
+  padding: 8px 0;
+  font-weight: var(--wbs-weight-semibold);
+  cursor: pointer;
+}

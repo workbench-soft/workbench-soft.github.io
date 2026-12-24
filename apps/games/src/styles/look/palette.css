@@ -1,0 +1,67 @@
+:root {
+  --display: 'Fredoka Variable', 'Fredoka', system-ui, sans-serif;
+  --bg: #fff6fb;
+  --surface: rgb(255 255 255 / 78%);
+  --solid: #ffffff;
+  --text: #24123f;
+  --muted: #6d5c8a;
+  --line: rgb(120 80 200 / 16%);
+  --brand: #7c3aed;
+  --brand-2: #ec4899;
+  --brand-ink: #ffffff;
+  --brand-soft: rgb(124 58 237 / 12%);
+  --accent: #ffb020;
+  --edge: #5b21b6;
+  --radius: 22px;
+  --shadow: 0 1px 0 rgb(255 255 255 / 70%) inset, 0 18px 40px -18px rgb(90 30 160 / 35%);
+  --glow-1: rgb(255 120 200 / 45%);
+  --glow-2: rgb(120 140 255 / 40%);
+  --glow-3: rgb(255 200 90 / 40%);
+  --g1: #7c3aed;
+  --g2: #ec4899;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0c0820;
+    --surface: rgb(30 22 62 / 62%);
+    --solid: #1b1440;
+    --text: #f6f0ff;
+    --muted: #b6a8d9;
+    --line: rgb(190 160 255 / 16%);
+    --brand: #a78bfa;
+    --brand-2: #f472b6;
+    --brand-ink: #160b33;
+    --brand-soft: rgb(167 139 250 / 16%);
+    --edge: #6d28d9;
+    --shadow: 0 1px 0 rgb(255 255 255 / 8%) inset, 0 24px 50px -20px rgb(0 0 0 / 70%);
+    --glow-1: rgb(236 72 153 / 42%);
+    --glow-2: rgb(56 189 248 / 32%);
+    --glow-3: rgb(139 92 246 / 48%);
+  }
+}
+
+/* A colour pair per game, used by the cards, the lobby buttons and the play bar. */
+.game-guess,
+.mode-guess,
+.hero-guess,
+[data-game='guess'] {
+  --g1: #ff4d8d;
+  --g2: #ff9a3c;
+}
+
+.game-telephone,
+.mode-telephone,
+.hero-telephone,
+[data-game='telephone'] {
+  --g1: #14d6b4;
+  --g2: #3b82f6;
+}
+
+.game-duel,
+.mode-duel,
+.hero-duel,
+[data-game='duel'] {
+  --g1: #8b5cf6;
+  --g2: #f43f5e;
+}

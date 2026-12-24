@@ -1,0 +1,94 @@
+/* Room app */
+
+.room-main {
+  max-width: 1200px;
+  padding: var(--wbs-spacing-md);
+}
+
+.room-code {
+  border: 1px solid var(--line);
+  border-radius: var(--wbs-radius-pill);
+  padding: 6px 12px;
+  background: var(--surface);
+  font: inherit;
+  font-size: 14px;
+  color: var(--muted);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.room-code:hover,
+.room-code:focus-visible {
+  border-color: var(--brand);
+  color: var(--text);
+}
+
+.lang-pick {
+  font: inherit;
+  font-size: 14px;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--wbs-radius-control);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.points-rule {
+  margin: 8px 0 0;
+  font-size: 14px;
+}
+
+.room-code b {
+  color: var(--text);
+  letter-spacing: 1px;
+}
+
+.header-tools {
+  display: flex;
+  align-items: center;
+  gap: var(--wbs-layout-group-gap);
+}
+
+.banner {
+  margin: 0;
+  padding: 8px 16px;
+  background: var(--accent);
+  color: #1d1b2c;
+  text-align: center;
+}
+
+.join {
+  max-width: 420px;
+  margin: 24px auto;
+}
+
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.swatch {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  cursor: pointer;
+  padding: 0;
+}
+
+.swatch.on {
+  outline: 3px solid var(--brand);
+  outline-offset: 2px;
+}
+
+.avatar {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  border-radius: 50%;
+  color: #fff;
+  font-weight: var(--wbs-weight-bold);
+  font-size: 14px;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 30%);
+}
