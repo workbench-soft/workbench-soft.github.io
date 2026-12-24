@@ -69,7 +69,7 @@ export function Avatar({
         background: player.color,
         width: `${size}px`,
         height: `${size}px`,
-        fontSize: player.avatar ? `${Math.round(size * 0.6)}px` : undefined,
+        fontSize: player.avatar ? `calc(${Math.round(size * 0.6)}px / var(--text-scale, 1))` : undefined,
       }}
       aria-hidden="true"
     >

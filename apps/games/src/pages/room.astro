@@ -36,7 +36,9 @@ const image = new URL(asset('/og.png'), Astro.site!).href;
     <script>
       import '../game/main.tsx';
       import { followRoomLinks } from '../game/room-links.ts';
+      import { followTextScale } from '../game/text-scale.ts';
       void followRoomLinks();
+      followTextScale();
     </script>
   </body>
 </html>
