@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
-import { fragmentDesign } from '../src/shared/machine-fragment-fixture.ts';
+import { spreadFragment } from '../src/shared/machine-arrange-fixture.ts';
 import { emptyFragmentWorkshop } from './kinetic-fragment-fixture-support.ts';
 import { fragmentInsert } from './kinetic-fragment-support.ts';
 import { pasteFragmentText } from './kinetic-fragment-text-paste.ts';
@@ -8,7 +8,7 @@ import type { HistoryWatch } from './kinetic-history-observer.ts';
 
 export async function arrangeFixture(page: Page, watches: HistoryWatch[]) {
   await emptyFragmentWorkshop(page, watches);
-  const source = fragmentDesign();
+  const source = spreadFragment();
   const result = await fragmentInsert(page, watches, source, () => pasteFragmentText(page, source));
   const ids = result.fragment.parts.map((part) => part.id),
     selected = ids.slice(0, 6);
