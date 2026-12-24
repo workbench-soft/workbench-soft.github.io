@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { chooseCuratedMission } from './kinetic-choose-curated-mission.ts';
 import type { Browser } from 'playwright';
 import { contextToolsSmoke } from './kinetic-context-tools-smoke.ts';
+import { mobileTouchTargets } from './kinetic-mobile-touch-targets.ts';
 import { mobileUxLayout } from './kinetic-mobile-ux-layout.ts';
 import { mobileUxEditLoop } from './kinetic-mobile-ux-edit-loop.ts';
 import { firstCampaignTouch } from './kinetic-first-campaign-touch.ts';
@@ -42,6 +43,7 @@ export async function mobileUxSmoke(browser: Browser, origin: string) {
       });
       await page.locator('#goal-progress').waitFor();
       await historySaved(page);
+      if (touch) await mobileTouchTargets(page);
       await mobileUxLayout(page, width, height);
       if (process.env.KINETIC_SCREENSHOT_DIR)
         await page.screenshot({ path: process.env.KINETIC_SCREENSHOT_DIR + `/w07-kux-parts-${width}x${height}.png` });
