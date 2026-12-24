@@ -79,7 +79,7 @@ describe('spatial catalogue registry (S3D03)', () => {
       links: [],
     };
     expect(spatialDesignIssue(base)).toBeUndefined();
-    const parts = [...base.parts, { id: 'c', kind: 'balloon' as const, x: 0, y: 90, a: 0 }];
+    const parts = [...base.parts, { id: 'c', kind: 'airCompressor' as const, x: 0, y: 90, a: 0 }];
     expect(spatialDesignIssue({ ...base, parts })).toEqual({ part: 'c', reason: 'fluid' });
     const links = [{ id: 'g', from: 'a', to: 'b', length: 100, type: 'gear' as const }];
     expect(spatialDesignIssue({ ...base, links })).toEqual({ link: 'g', reason: 'link' });

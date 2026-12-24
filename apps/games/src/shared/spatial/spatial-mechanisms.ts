@@ -1,0 +1,36 @@
+import type { World } from '@dimforge/rapier3d-deterministic-compat';
+import { hasSignal } from '../machine-signal-graph.ts';
+import { PARTS, type Body } from '../machine.ts';
+import { rapier } from './rapier-load.ts';
+import { spatialAirForces } from './spatial-air-forces.ts';
+import type { SpatialEntry } from './spatial-body.ts';
+import { spatialSlides } from './spatial-slides.ts';
+import { spatialStrikes } from './spatial-strikes.ts';
+
+// A latched part is a fixed body on its hinge until the first HIGH input lets it swing.
+function latches(entries: SpatialEntry[], items: Body[]) {
+  const { RigidBodyType } = rapier();
+  const held = entries.filter(({ model }) => PARTS[model.kind].releaseLatch);
+  return () => {
+    for (const { model, body } of held)
+      if (body.isFixed() && hasSignal(items, model.id)) body.setBodyType(RigidBodyType.Dynamic, true);
+  };
+}
+
+/** Part mechanisms that act once a tick, after signals and before the solver step. */
+export function spatialMechanisms(
+  world: World,
+  entries: SpatialEntry[],
+  items: Body[],
+  colliders: Map<number, Body>,
+): () => void {
+  const updates = [
+    latches(entries, items),
+    spatialSlides(entries, items),
+    spatialAirForces(entries, items),
+    spatialStrikes(world, entries, items, colliders),
+  ];
+  return () => {
+    for (const update of updates) update();
+  };
+}
