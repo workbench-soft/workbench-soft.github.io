@@ -164,10 +164,47 @@ shows "open in another tab", which is correct, and the check then timed out.
       `paint-browser-v3-opened-project.mjs` pass locally, with exact peer
       pixels after the stroke, Undo and Redo.
 
+### R07 local persistence and Clone Stamp plan (2026-12-23)
+
+Baseline: main `7051ad78`. These tasks need no staging, real account or physical
+device. Order: R07i, R07h, then R07f and R07g, so that the saved room holds a
+stroke of every retouch tool.
+
+- [ ] R07f: Save, reopen and export a v3 room with retouch strokes. Depends on:
+      R07h. Paths: `scripts/paint-browser-v3-retouch-persistence.mjs`.
+      Acceptance: against the local Worker, the reopened room, the saved project
+      file and the exported PNG hold the exact pixels. The locked layer keeps
+      its pixels and settings. No step sends a room write. State: planned.
+      Evidence: none.
+- [ ] R07g: Restore that room in a new browser profile after a service restart.
+      Depends on: R07f. Paths: same script. Acceptance: a separate browser
+      process with an empty profile gets the exact pixels and layers, and can
+      paint on. This is local evidence and does not replace a physical device.
+      State: planned. Evidence: none.
+- [x] R07h: Clone Stamp in v3 rooms. Depends on: R07b. Paths:
+      `src/paint/collaboration/room-v3-editor-commands.ts`,
+      `scripts/paint-browser-v3-retouch-*.mjs`. Acceptance: the Healing Brush
+      list above, and choosing a source sends no write. V1 and V2 rooms keep
+      refusing it. If it can't be made safe, it stays refused and the reason is
+      recorded here. State: implemented.
+      Evidence: `paint-browser-v3-retouch-parity.mjs` passes locally for Clone
+      Stamp, 3 runs of 3 on 2026-12-23 and once on main `73694708` on 2026-12-24.
+      A clear source area stands in for zero
+      strength, since Opacity starts at 1%.
+- [x] R07i: `document-v3-worker-admission.test.ts` fails on a PC with the
+      `apps/paint` packages installed. Depends on: none. Cause: the test built a
+      document with the root Yjs and gave the object to the worker, which loads
+      its own copy. The worker then saw an unknown map type and answered
+      `invalid-layer`. A warm Vitest cache can hide it. Pages runs the unit tests
+      without those packages, so main passed. The service is not affected,
+      since it always decodes bytes. Acceptance: the test hands over bytes, keeps
+      every assertion, and passes with and without the packages.
+      State: implemented.
+      Evidence: with a clean Vitest cache and the packages installed, the old test
+      fails and the new one passes. The new one also passes without the packages.
+
 Open for R07: staging and physical devices, two real accounts on the deployed
-service, fresh-device restore, save, reopen and export of a room, and a room
-in production. V3 rooms stay off in production. Clone stamp stays refused in
-v3 rooms.
+service, and a room in production. V3 rooms stay off in production.
 
 ## R08 — Quality, performance and release
 

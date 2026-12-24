@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { installInputProbe } from './paint-browser-input-probe.mjs';
 import { pixel } from './paint-browser-move.mjs';
 
 // Measure actual editor pointer delivery to completed Canvas compositing, not GPU presentation.
@@ -44,37 +45,7 @@ export async function verifyInputLatency(browser, url) {
     const from = point(1300, 1200);
     await page.mouse.move(from.x, from.y);
     await page.mouse.down();
-    await page.evaluate(() => {
-      const canvas = document.getElementById('image');
-      const context = canvas.getContext('2d');
-      const restore = context.restore.bind(context);
-      const draw = context.drawImage.bind(context);
-      const pending = [];
-      const samples = [];
-      const areas = [];
-      let dirtyArea = 0;
-      window.paintInputProbe = { samples, areas };
-      document.getElementById('stage').addEventListener(
-        'pointermove',
-        (event) => {
-          if (event.buttons & 1) pending.push(performance.now());
-        },
-        true,
-      );
-      context.drawImage = (...args) => {
-        if (pending.length)
-          dirtyArea = Math.max(dirtyArea, args.length === 9 ? args[3] * args[4] : canvas.width * canvas.height);
-        return draw(...args);
-      };
-      context.restore = () => {
-        restore();
-        if (!pending.length || !dirtyArea) return;
-        const now = performance.now();
-        for (const start of pending.splice(0)) samples.push(now - start);
-        areas.push(dirtyArea);
-        dirtyArea = 0;
-      };
-    });
+    await installInputProbe(page);
     for (let i = 1; i <= 24; i++) {
       const p = point(1300 + i * 24, 1200);
       await page.mouse.move(p.x, p.y);

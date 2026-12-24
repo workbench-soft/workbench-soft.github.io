@@ -6,13 +6,19 @@ import { drag } from './paint-browser-move.mjs';
 import { retouchLayers } from './paint-browser-v3-retouch-project.mjs';
 import { waitV3Generation } from './paint-browser-v3-service-actions.mjs';
 
-export async function chooseRetouch(page, tool, { strength, size = 14 }) {
+export async function chooseRetouch(page, tool, { strength, size = 14, amount = 'strength' }) {
   await page.locator(`[data-tool="${tool}"]`).click();
   // Only the first pick loads the tools. A later pick shows its own hint at once.
   await page.waitForFunction(() => !document.getElementById('status').textContent.startsWith('Loading retouch tools'));
   assert.equal(await page.locator(`[data-tool="${tool}"]`).getAttribute('aria-pressed'), 'true');
   await page.locator('#size').fill(String(size));
   await page.locator('#feather').fill('50');
+  await page.locator('#' + amount).fill(String(strength));
+}
+
+export async function zeroStrengthStroke(page, stroke, strength) {
+  await page.locator('#strength').fill('0');
+  await stroke();
   await page.locator('#strength').fill(String(strength));
 }
 
