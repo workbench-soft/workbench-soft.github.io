@@ -7,7 +7,13 @@ import type { Body } from '../machine.ts';
 import type { RapierApi } from './rapier-load.ts';
 import { rotate } from './spatial-pose.ts';
 
-export type SpatialEntry = { model: Body; body: RigidBody; rotor?: UnitImpulseJoint; pivot?: UnitImpulseJoint };
+export type SpatialEntry = {
+  model: Body;
+  body: RigidBody;
+  rotor?: UnitImpulseJoint;
+  pivot?: UnitImpulseJoint;
+  slide?: UnitImpulseJoint;
+};
 
 /** The rigid body of one part, the twin of the planar `createEntries` body settings. */
 export function bodyDesc(R: RapierApi, model: Body, spec: PartSpec): RigidBodyDesc {
@@ -28,6 +34,7 @@ export function bodyDesc(R: RapierApi, model: Body, spec: PartSpec): RigidBodyDe
     .setAngvel(type === 'kinematic' ? rotate(rotation, { x: 0, y: 0, z: spin }) : { x: 0, y: 0, z: spin })
     .setLinearDamping(0.06)
     .setAngularDamping(0.12)
+    .setGravityScale(spec.prop?.mode === 'ball' ? (spec.prop.gravity ?? 1) : 1)
     .setCcdEnabled(!spec.fixed);
 }
 
