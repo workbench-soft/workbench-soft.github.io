@@ -1,4 +1,6 @@
 import { PARTS, type Kind, type Part } from '../shared/machine.ts';
+import { spatialSupport } from '../shared/spatial/spatial-catalog.ts';
+import type { Space } from '../shared/machine-space.ts';
 import { getLevel } from '../shared/machine-levels.ts';
 import { inventorySnapshot } from '../shared/machine-inventory.ts';
 import { libraryMetadata } from './library-metadata.ts';
@@ -17,12 +19,14 @@ export const defaultLibraryFilter: LibraryFilter = {
 };
 
 const kinds = Object.keys(PARTS) as Kind[];
+// A part without 3D physics would stand still in a spatial world, so its card stays out.
+const spatialKinds = kinds.filter((kind) => spatialSupport(kind).state === 'ready');
 
-export function libraryRows(parts: Part[], level: number): LibraryRow[] {
+export function libraryRows(parts: Part[], level: number, space?: Space): LibraryRow[] {
   const inventory = getLevel(level)?.inventory;
   const remaining = inventorySnapshot(parts, level);
   const t = libraryRowCopy();
-  return kinds.map((kind) => {
+  return (space === 'spatial' ? spatialKinds : kinds).map((kind) => {
     const available = remaining(kind);
     const allowed = !inventory || Object.hasOwn(inventory, kind);
     return {
