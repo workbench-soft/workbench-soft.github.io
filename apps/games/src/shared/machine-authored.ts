@@ -1,5 +1,4 @@
-import { DOWNHILL_EXACT } from './machine-authored-downhill-exact.ts';
-import { CHAIN_EXACT } from './machine-authored-chain-exact.ts';
+import { LATE_MISSIONS } from './machine-authored-late.ts';
 import { TAIL_MISSIONS } from './machine-authored-tail.ts';
 import { TOY_MISSIONS } from './machine-toy-missions.ts';
 import { GOAL_PART_MISSIONS } from './machine-goal-part-missions.ts';
@@ -93,6 +92,6 @@ const AUTHORED_BASE = [
   ...TOY_MISSIONS,
   ...TAIL_MISSIONS,
 ] as const;
-export const AUTHORED = [...AUTHORED_BASE, ...exactLegacy(AUTHORED_BASE), DOWNHILL_EXACT, ...CHAIN_EXACT] as const;
+export const AUTHORED = [...AUTHORED_BASE, ...exactLegacy(AUTHORED_BASE), ...LATE_MISSIONS] as const;
 export const authoredId = (index: number) => -2 - index;
 export const authoredAt = (id: number): Authored | undefined => AUTHORED[-2 - id];

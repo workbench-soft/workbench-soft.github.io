@@ -1,0 +1,14 @@
+/* The shared Workbench Soft button in the studio palette. It loads after global.css,
+   so its corner and focus ring win over the page-wide focus rule. */
+@import '../../design/vendor/wbs/web-button.css';
+
+.wbs-button {
+  --wbs-color-surface: rgb(var(--tint) / 0.03);
+  --wbs-color-text: var(--text);
+  --wbs-color-muted: var(--muted);
+  --wbs-color-border: var(--line-2);
+  --wbs-color-accent: var(--cyan);
+  --wbs-color-on-accent: var(--bg);
+  --wbs-color-focus: var(--cyan);
+  --wbs-component-button-radius: var(--wbs-radius-panel);
+}

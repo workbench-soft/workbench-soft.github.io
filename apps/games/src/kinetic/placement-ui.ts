@@ -8,6 +8,7 @@ import { placementContext, placementUnchanged } from './placement-context.ts';
 import { readSaveStatus } from './save-status-state.ts';
 import { placeAtCentre } from './placement-action.ts';
 import { observeEditSettlement } from './edit-settlement.ts';
+import { drawing, drawingStatus, drawsPath } from './drawn-path-draft.ts';
 import { settlePlacement } from './placement-confirmation.ts';
 import { updateFeedback } from './feedback-ui.ts';
 import { placementTextCopy } from './placement-text-copy.ts';
@@ -28,15 +29,21 @@ export function placementModel(s: EditorState) {
   const point = draft.kind ? (s.ghost ?? target?.point) : undefined;
   const reason = point ? placementPreview(s, point, status).reason : base;
   const targetValid = s.ghost && target ? placementPreview(s, target.point, status).valid : !!s.ghost || !reason;
-  const canPlace = !base && targetValid;
+  const guide = drawingStatus(s);
+  const drawn = !!guide && drawing(s).points.length > 0;
+  const canPlace = !base && (drawn || targetValid);
   return {
     ...placementDescription(s),
     text: draft.text,
     error: draft.error,
     canPlace,
     suggested: target?.suggested ?? false,
-    state: !draft.kind ? 'idle' : reason ? 'invalid' : 'valid',
-    status: reason || (target?.suggested ? placementTextCopy().suggested : placementTextCopy().ready),
+    finish: drawn,
+    drawn: drawsPath(s),
+    state: !draft.kind ? 'idle' : (drawn ? base : reason) ? 'invalid' : 'valid',
+    status:
+      (drawn ? base || guide : reason || guide) ||
+      (target?.suggested ? placementTextCopy().suggested : placementTextCopy().ready),
   };
 }
 export type PlacementModel = ReturnType<typeof placementModel>;

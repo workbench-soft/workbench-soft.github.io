@@ -1,7 +1,8 @@
 import { h, render } from 'preact';
 import { RunOutcome } from '../components/kinetic/RunOutcome.tsx';
 import type { EditorState } from './state.ts';
-import { runOutcomeCopy, runOutcomeModel, type RetryState } from './run-outcome-model.ts';
+import { runOutcomeCopy } from './run-outcome-copy.ts';
+import { runOutcomeModel, type RetryState } from './run-outcome-model.ts';
 import { cancelAttemptReturn, dismissAttemptDetails } from './attempt-return.ts';
 import { runOutcomeContext, openHint } from './run-outcome-context.ts';
 

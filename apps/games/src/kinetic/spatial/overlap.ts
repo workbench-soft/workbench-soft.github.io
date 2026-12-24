@@ -1,4 +1,5 @@
-import { bounds, orientedBox, type Solid } from './solid.ts';
+import { solidsOverlap } from '../../shared/spatial/drawn-overlap.ts';
+import { bounds, orientedBox, overlapSolid, type Solid } from './solid.ts';
 import type { Vec3 } from './types.ts';
 
 export type Space = { min: Vec3; max: Vec3 };
@@ -15,6 +16,8 @@ export function refusal(candidate: Solid, others: Iterable<Solid>, space: Space)
   let part: Refusal | null = null;
   for (const other of others) {
     if (other.id === candidate.id || !box.intersectsOBB(orientedBox(other))) continue;
+    // The box is only the outline of a drawn chute, whose channel stays open.
+    if ((candidate.mesh || other.mesh) && !solidsOverlap(overlapSolid(candidate), overlapSolid(other), TOUCH)) continue;
     if (other.wall) return { reason: 'wall', id: other.id };
     part ??= { reason: 'part', id: other.id };
   }

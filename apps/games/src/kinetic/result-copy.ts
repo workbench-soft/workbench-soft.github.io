@@ -1,8 +1,8 @@
 import { defineCopy } from './i18n/define.ts';
 import { forms, type CountForms } from './i18n/count-text.ts';
-import { resultCopyA } from './i18n/mission-result-a.ts';
-import { resultCopyB } from './i18n/mission-result-b.ts';
-import { resultCopyC } from './i18n/mission-result-c.ts';
+import { resultCopyA } from './i18n/text/mission-result-a.ts';
+import { resultCopyB } from './i18n/text/mission-result-b.ts';
+import { resultCopyC } from './i18n/text/mission-result-c.ts';
 
 export type ResultCopy = {
   complete: string;

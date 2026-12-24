@@ -34,7 +34,7 @@ export function spatialShape(spec: PartSpec): SpatialShape {
   return proxy.shape;
 }
 
-export const spatialDepth = (spec: PartSpec) => (spec.sphere ? spec.w : SLAB_DEPTH);
+export const spatialDepth = (spec: PartSpec) => (spec.mesh ? 2 * spec.mesh.half[2] : spec.sphere ? spec.w : SLAB_DEPTH);
 
 /** The first part or link of a design that the spatial world can't simulate yet, in ID order. */
 export function spatialDesignIssue(design: Blueprint): SpatialIssue | undefined {

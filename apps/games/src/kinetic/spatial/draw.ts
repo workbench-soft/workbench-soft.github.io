@@ -3,7 +3,8 @@ import { updateSpatialContextTools } from './context-tools.ts';
 import { canEditScene } from '../scene-edit-guard.ts';
 import { enableScene } from '../scene-control.ts';
 import type { EditorState } from '../state.ts';
-import { cutawayEye, cutOpacity, CUT_FADE_MS, hiddenByCut, occluders } from './depth-cues.ts';
+import { paintDrawing } from './chute-overlay.ts';
+import { cutawayEye, cutOpacity, CUT_FADE_MS, depthRange, hiddenByCut, occluders } from './depth-cues.ts';
 import { paintSpatialPulses } from './feedback-pulses.ts';
 import { activeGhost } from './ghost.ts';
 import { paintSpatialCircuitLabels } from './circuit-labels.ts';
@@ -13,28 +14,9 @@ import { spatialPreviewParts } from './group-drag.ts';
 import { paintTriad } from './overlay-2d.ts';
 import type { SpatialRuntime } from './runtime.ts';
 import { FLOOR_Y, spatialSession } from './session.ts';
-import { bounds, type Solid } from './solid.ts';
 import { partSolid } from './solids.ts';
 import { runningFocus, spatialTerrainView } from './terrain-cut.ts';
 import { paintSpatialTransmissions } from './transmission-overlay.ts';
-import type { SpatialView } from './types.ts';
-
-const AXIS: Record<Exclude<SpatialView, 'perspective'>, { axis: 0 | 1 | 2; sign: 1 | -1 }> = {
-  front: { axis: 2, sign: 1 },
-  top: { axis: 1, sign: -1 },
-  side: { axis: 0, sign: 1 },
-};
-
-/** Depth range of the scene along the view, for the depth cut slider. */
-function depthRange(solids: readonly Solid[], view: SpatialView) {
-  if (view === 'perspective' || !solids.length) return { near: 0, far: 0 };
-  const { axis, sign } = AXIS[view];
-  const ends = solids.flatMap((solid) => {
-    const { min, max } = bounds(solid);
-    return [min[axis] * sign, max[axis] * sign];
-  });
-  return { near: Math.max(...ends), far: Math.min(...ends) };
-}
 
 /** One frame of a spatial mission: the 3D scene with its cues, then the corner triad and height knob. */
 export function drawSpatial(s: EditorState, runtime: SpatialRuntime, now: number, reducedMotion: boolean) {
@@ -91,6 +73,7 @@ export function drawSpatial(s: EditorState, runtime: SpatialRuntime, now: number
   paintSpatialBeams(s, camera);
   paintSpatialGoals(s, camera);
   const pulsing = paintSpatialPulses(s, camera, now, reducedMotion);
+  paintDrawing(s, camera);
   paintTriad(s.g, camera, s.height);
   paintSelectionHandles(s, runtime, camera, selected, editable);
   updateSpatialContextTools(s, camera, solids, runtime.knob, runtime.moveHandles);

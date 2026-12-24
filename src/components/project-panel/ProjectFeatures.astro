@@ -39,20 +39,21 @@ let n = 0;
 </ul>
 {
   count > shown && (
-    <button class="more" type="button" aria-expanded="false" data-less={t.less}>
-      {t.more.replace("{n}", String(count))}
+    <button class="wbs-button more" type="button" aria-expanded="false" data-less={t.less}>
+      <span class="wbs-button-label">{t.more.replace("{n}", String(count))}</span>
     </button>
   )
 }
 
 <script>
   for (const b of document.querySelectorAll<HTMLButtonElement>(".proj .more")) {
-    const more = b.textContent!.trim();
+    const label = b.querySelector<HTMLElement>(".wbs-button-label")!;
+    const more = label.textContent!.trim();
     b.addEventListener("click", () => {
       const open = b.getAttribute("aria-expanded") !== "true";
       b.previousElementSibling!.toggleAttribute("data-clip", !open);
       b.setAttribute("aria-expanded", String(open));
-      b.textContent = open ? b.dataset.less! : more;
+      label.textContent = open ? b.dataset.less! : more;
     });
   }
 </script>
@@ -83,17 +84,5 @@ let n = 0;
     color: var(--muted);
   }
   .sub:first-child { padding-top: 0; }
-  .more {
-    margin-top: var(--wbs-spacing-md);
-    cursor: pointer;
-    font: 500 12px var(--mono);
-    letter-spacing: 0.06em;
-    color: var(--acc);
-    background: transparent;
-    border: 1px solid var(--line-2);
-    border-radius: var(--wbs-radius-pill);
-    padding: 8px 14px;
-    transition: border-color 0.2s;
-  }
-  .more:hover { border-color: var(--acc); }
+  .more { --wbs-color-text: var(--acc); margin-top: var(--wbs-spacing-md); }
 </style>

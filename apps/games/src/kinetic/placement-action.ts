@@ -4,6 +4,7 @@ import { placementUnchanged } from './placement-context.ts';
 import { readSaveStatus } from './save-status-state.ts';
 import { updateFeedback } from './feedback-ui.ts';
 import { rememberPlacement, forgetPlacement } from './placement-confirmation.ts';
+import { spatialController } from './spatial/mode.ts';
 import { defaultPlacement } from './starter-ramp-placement.ts';
 import { updatePlacement } from './placement-ui.ts';
 import { placementTextCopy } from './placement-text-copy.ts';
@@ -34,6 +35,8 @@ export function place(s: EditorState, x: number, y: number, expected?: string, s
 }
 
 export function placeAtCentre(s: EditorState, expected?: string, expectedSuggested?: boolean) {
+  const drawn = spatialController(s)?.finishDrawing(s);
+  if (drawn !== undefined) return drawn;
   const { point, suggested } = defaultPlacement(s);
   if (expectedSuggested !== undefined && expectedSuggested !== suggested) {
     updatePlacement(s);

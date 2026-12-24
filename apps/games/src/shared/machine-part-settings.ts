@@ -1,5 +1,8 @@
 import type { Part } from './machine.ts';
 import { instanceParameters, validInstanceParameter } from './machine-instance-parameters.ts';
+import { PARTS } from './machine-catalog.ts';
+import { copyPath, validPath } from './machine-drawn-path.ts';
+import type { PartSpec } from './machine-materials.ts';
 import { normalQuat } from './machine-space.ts';
 export { MAX_DELAY_TICKS, DEFAULT_DELAY_TICKS } from './machine-instance-parameters.ts';
 
@@ -27,6 +30,8 @@ const keys = [
 const mechanical = keys.slice(2, keys.indexOf('size'));
 
 export function validPartSettings(part: Part): boolean {
+  const { drawn }: PartSpec = PARTS[part.kind];
+  if (!validPath(drawn, part.path)) return false;
   const parameters = instanceParameters(part.kind);
   for (const key of keys) {
     const value = part[key];
@@ -45,6 +50,7 @@ export function copyPart(part: Part): Part {
   }
   if (part.z !== undefined) result.z = part.z;
   if (part.q !== undefined) result.q = normalQuat(part.q);
+  if (part.path !== undefined) result.path = copyPath(part.path);
   return result;
 }
 
@@ -56,7 +62,9 @@ export function partSignature(part: Part) {
   while (settings.length && settings.at(-1) === null) settings.pop();
   if (settings.length === 1) settings.push(null);
   // Settings hold scalars only, so a trailing object marks the spatial pose without shifting a slot.
-  const spatial = part.z === undefined && part.q === undefined ? [] : [{ z: part.z ?? 0, q: part.q ?? null }];
+  const path = part.path && { path: part.path };
+  const flat = part.z === undefined && part.q === undefined && !path;
+  const spatial = flat ? [] : [{ z: part.z ?? 0, q: part.q ?? null, ...path }];
   return [...pose, ...settings, ...spatial];
 }
 

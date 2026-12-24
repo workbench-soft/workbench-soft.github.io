@@ -26,7 +26,10 @@ describe('Mission availability discovery', () => {
     expect(spatial.has('ball')).toBe(true);
     expect(spatial.has('longPendulum')).toBe(true);
     expect([...spatial].filter((kind) => spatialSupport(kind).state !== 'ready')).toEqual([]);
-    expect(kindsIn().size).toBe(Object.keys(PARTS).length);
+    // A drawn chute runs through depth, so only the 3D library offers it.
+    expect(spatial.has('drawnChute')).toBe(true);
+    expect(kindsIn().has('drawnChute')).toBe(false);
+    expect(kindsIn().size).toBe(Object.keys(PARTS).length - 1);
     expect(kindsIn('planar')).toEqual(kindsIn());
   });
 

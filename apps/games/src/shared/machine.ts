@@ -1,3 +1,4 @@
+import type { DrawnPath } from './machine-drawn-path.ts';
 import type { PartGroup } from './machine-part-group-types.ts';
 import { validPartSettings } from './machine-part-settings.ts';
 import { PARTS } from './machine-catalog.ts';
@@ -13,10 +14,8 @@ export type Part = {
   x: number;
   y: number;
   a: number;
-  /** Depth in the spatial world only. */
-  z?: number;
-  /** Spatial orientation; it wins over `a` there. */
-  q?: Quat;
+  z?: number; // Depth in the spatial world only.
+  q?: Quat; // Spatial orientation; it wins over `a` there.
   delayTicks?: number;
   switchOn?: boolean;
   driveSpeed?: number;
@@ -38,6 +37,7 @@ export type Part = {
   launchSpeed?: number;
   /** G02 elevation above the barrel axis, in degrees. */
   launchAngle?: number;
+  path?: DrawnPath; // Points of a drawn chute, in the spatial world only.
 };
 export type Body = Part & { vx: number; vy: number; spin: number };
 export type Link = {
