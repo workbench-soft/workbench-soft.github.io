@@ -42,7 +42,7 @@ const [failBefore, failAfter] = t.failed.split("{email}");
   .wide { grid-column: 1 / -1; }
   label { display: grid; gap: 6px; }
   label span { font: 500 12px var(--mono); letter-spacing: 0.04em; color: var(--soft); }
-  textarea, input { width: 100%; box-sizing: border-box; padding: 12px 14px; border: 1px solid var(--line-2); border-radius: var(--wbs-radius-panel); background: rgb(2 3 8 / 0.5); color: var(--text); font: 400 15px var(--sans); }
+  textarea, input { width: 100%; box-sizing: border-box; padding: 12px 14px; border: 1px solid var(--line-2); border-radius: var(--wbs-radius-panel); background: rgb(var(--panel) / 0.6); color: var(--text); font: 400 15px var(--sans); }
   textarea { resize: vertical; min-height: 130px; }
   textarea::placeholder { color: var(--dim); }
   textarea:focus, input:focus { outline: 0; border-color: var(--cyan); box-shadow: 0 0 0 3px rgb(92 242 255 / 0.15); }
