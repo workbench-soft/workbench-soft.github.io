@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceRevision": "29cc1bedf72ca5c06d5fdfc52f6524ea7d2f9b15",
+  "sourceRevision": "1c9fe9d91f75e86a940993862e2f3d5444999b87",
   "reactPackage": {
     "name": "@workbench-soft/web-ui",
     "version": "0.34.0"
@@ -1566,7 +1566,7 @@
             },
             {
               "title": "Composition",
-              "body": "Compose one picker for each endpoint of a range. The consumer decides how to combine or validate endpoints."
+              "body": "A month keeps 7 columns with the weekday names from 320 up, also with text at twice the size. Reviewed exception: on a phone a day may be narrower than the target, down to 36, and keeps the full height. Compose one picker for each endpoint of a range. The consumer decides how to combine or validate endpoints."
             }
           ]
         },
@@ -1707,6 +1707,10 @@
           "relation": "depends-on"
         },
         {
+          "id": "semantic.layout.panelPaddingMinimum",
+          "relation": "depends-on"
+        },
+        {
           "id": "semantic.layout.sectionGap",
           "relation": "depends-on"
         },
@@ -1724,6 +1728,10 @@
         },
         {
           "id": "semantic.size.controlMinimum",
+          "relation": "depends-on"
+        },
+        {
+          "id": "semantic.spacing.xs",
           "relation": "depends-on"
         },
         {
