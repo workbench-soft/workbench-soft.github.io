@@ -4,11 +4,12 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { startOfflineProxy } from './paint-browser-offline.mjs';
 import { startPaintServer } from './paint-browser-server.mjs';
-import { projectAdmissionFixture } from './paint-browser-project-admission-fixture.mjs';
+import { versionedProjects } from './paint-browser-project-versions-fixture.mjs';
 import {
   openAdmissionFile,
   prepareCancellationHistory,
   readAdmissionPixels,
+  saveAdmissionProject,
 } from './paint-browser-project-admission-state.mjs';
 
 const fileName = 'cold-restart.paint.json';
@@ -49,7 +50,8 @@ export async function verifyOfflineColdRestart(chromium) {
   const profile = await mkdtemp(join(tmpdir(), 'paint-cold-restart-'));
   try {
     const checkpoint = await withOfflineEditor(chromium, profile, 0, async (page, url) => {
-      await openAdmissionFile(page, await projectAdmissionFixture(page), fileName);
+      // Version three holds a masked layer correction, a second record and a composition correction.
+      await openAdmissionFile(page, (await versionedProjects(page))[3], fileName);
       await page.waitForFunction(() => document.querySelector('#status').textContent === 'Layered project opened.');
       const original = await readAdmissionPixels(page);
       const { before, later } = await prepareCancellationHistory(page);
@@ -59,7 +61,7 @@ export async function verifyOfflineColdRestart(chromium) {
       }, fileName);
       const id = await recentId(page);
       assert.ok(id, 'autosave assigns an identity');
-      return { url, id, original, before, later };
+      return { url, id, original, before, later, project: await saveAdmissionProject(page) };
     });
 
     await withOfflineEditor(chromium, profile, Number(new URL(checkpoint.url).port), async (page, url) => {
@@ -80,6 +82,7 @@ export async function verifyOfflineColdRestart(chromium) {
         'dashed',
       );
       assert.deepEqual(await readAdmissionPixels(page), checkpoint.before, 'checkpoint pixels survive restart');
+      assert.deepEqual(await saveAdmissionProject(page), checkpoint.project, 'layers, masks and corrections survive');
       await page.locator('#redo').click();
       assert.deepEqual(await readAdmissionPixels(page), checkpoint.later, 'Redo restores the second stroke');
       await page.locator('#undo').click();

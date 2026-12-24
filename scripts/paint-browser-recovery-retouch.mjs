@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { bootstrapPaintPage } from './paint-browser-bootstrap.mjs';
 import { openCombinedProject, saveCombinedProject } from './paint-browser-combined-project.mjs';
 import { drag } from './paint-browser-move.mjs';
-import { durableRecord } from './paint-browser-recovery-durable-record.mjs';
+import { savedSteps } from './paint-browser-recovery-durable-record.mjs';
 import { chooseRetouchTool, openRetouchRaster, readRaster, setRetouchBrush } from './paint-browser-retouch-raster.mjs';
 
 const width = 120;
@@ -43,17 +43,6 @@ async function drawStrokes(page) {
 const assertRaster = async (page, expected, message) =>
   assert.ok((await readRaster(page)).data.equals(expected.data), message);
 
-/** Reads the record itself, since the status can still describe the save before this one. */
-async function savedSteps(page, undo, redo) {
-  let steps;
-  for (let i = 0; i < 80; i++) {
-    const [record] = await durableRecord(page);
-    steps = [record?.undo.length, record?.redo.length];
-    if (steps[0] === undo && steps[1] === redo) return;
-    await page.waitForTimeout(250);
-  }
-  assert.deepEqual(steps, [undo, redo], 'Autosave stores every step');
-}
 async function reload(page) {
   await page.reload();
   await page.locator('#status', { hasText: 'Recent project opened with its edit history.' }).waitFor();
